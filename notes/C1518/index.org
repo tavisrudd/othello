@@ -76,3 +76,11 @@ in aced326cf. The referee checked the dual-basis extension with zero
 base features. [[file:width.org][The identity-kernel realization]] uses the same proof with
 scores scaled by 1/3. Verify that version independently in C1519.
 No novelty, performance or population verdict.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7337-764b-a2fa-49727c52aa5e
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

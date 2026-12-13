@@ -94,3 +94,11 @@ costs need one block action for relative interval width below
   comments in e1c73795a. Precision, conditioning of intermediates
   and actual demand for multiple right sides remain gates for
   Opus. No public scope, release or implementation decision.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-737e-773e-aa44-14dbd37baaf4
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

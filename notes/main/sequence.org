@@ -120,6 +120,11 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    - [[file:../C1535/index.org::*Portfolio decision · 13 December][C1535 · Halpern and Pearl]]. Separate agreement after private
      losses, responsibility for an outage and individual effects
      of an attention intervention. Private results, no added papers.
+   - [[file:../C1534/programme.org][Ranked leads and comparison criteria]]. After the controller comparison,
+     take [[file:../C1536/index.org][C1536 · parallel diagnostics]], [[file:../C1537/index.org][C1537 · common knowledge]],
+     [[file:../C1540/index.org][C1540 · eviction feedback]], [[file:../C1539/index.org][C1539 · outage responsibility]],
+     [[file:../C1538/index.org][C1538 · delayed readings]], [[file:../C1541/index.org][C1541 · paired attention gates]]
+     and [[file:../C1542/index.org][C1542 · observation time]]. Keep the existing paper gates.
 9. Next independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
    bundling the bits result with attention. Preserve the access model.
 10. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.

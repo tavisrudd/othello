@@ -98,3 +98,16 @@ for finiteness, counting the queried restore, initial law and
 endpoint attainment. See the reports for mystery ledgers.
 All leads arise from the requested comparisons. No separate
 incidental entry, priority verdict or promotion to paper.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73ce-74a8-9b24-ddb310822acd
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1532/index.org][C1532 · computational decision theory]]
+- [[file:../C1537/index.org][C1537 · Agreement under private losses]]
+- [[file:../C1539/index.org][C1539 · Responsibility in recovery]]
+- [[file:../C1541/index.org][C1541 · Individual changes in attention gates]]
+
+[[file:../C1534/programme.org][Ranked follow-ups, comparison criteria and application leads]]

@@ -127,3 +127,15 @@ The mystery ledgers separate analytic results from the still
 unknown prices of proof, contention and physical inference.
 [[file:../C1533/index.org][C1533]] checks the strongest mathematical claim against prior
 work. Opus retains implementation choices. No Ergodis changes.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73ab-75c1-9f85-a2d929a15150
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1534/index.org][C1534 · sensing versus computation]]
+- [[file:../C1535/index.org][C1535 · knowledge and intervention]]
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+- [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

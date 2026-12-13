@@ -54,3 +54,11 @@ joint variable-value message theorem distinct. The next comparison
 is compact-support metric entropy, before any priority language.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Keep state bits, working memory and computation per arrival distinct. Include the public clock assumption.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-735b-7454-96d1-33b4f4938187
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

@@ -55,3 +55,11 @@ Private analytical work in notes/C1508/ for [[file:../C1509/index.org][attention
 Derive a check on weights, keys, exponential evaluation, reduction and final rounding. Give a reproducible hand control and explicit refusal criterion. Independently review before using. Route to Ergodis C1693. Throughput and deployed behavior are separate questions.
 
 Read [[file:precision.org][the fixed-point certificate]] and [[file:rare.org][the minority-flag refinement]] together. [[file:astra-precision.org][Astra review]]. Accepted both clarifications in the neutral-slider control and the scope of the minority bound. Route to Ergodis [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]].
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72ca-705e-aa1c-7b2e6fed5476
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

@@ -131,3 +131,11 @@ and time-dependent control, and the count law against extreme
 discrepancy results under conditional sampling. The strongest
 candidate for a dynamics paper is the clock and the bias it
 induces. Keep the quota proof independent until those checks.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7395-7080-a819-c54517149ef4
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1542/index.org][C1542 · When to observe a noisy network]]

@@ -1,0 +1,74 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1536
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 uniform and weighted fixed-size information guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b8-c5ef-76d3-b13f-02825528e46d
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+#+title: C1536 — Certify when a parallel diagnostic batch rivals adaptive sensing
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b8-c5ef-76d3-b13f-02815fdbccef
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Certify when a parallel diagnostic batch rivals adaptive sensing
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b8-c5ef-76d3-b13f-0280f8e66be8
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Private research in notes/C1536/. Start with [[file:../C1534/agency.org][the reviewed derivation]]
+and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
+or release changes. Establish priority before any novelty claim.
+
+* TODO Certify when a parallel diagnostic batch rivals adaptive sensing
+:PROPERTIES:
+:ID: org:01a270b8-c5ef-76d3-b13f-027fb3b82ac2
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+For exactly 64 stale shards among 4096, choose 64 distinct tests
+before the first answer. Under a uniform prior and conditionally
+independent local channels the batch keeps over 98.45% of positive
+optimal adaptive information. The weighted fixed-batch theorem
+uses a different comparator. Check its cap for every possible report.
+
+Compare primary results on adaptive sensing, information submodularity
+and sampling without replacement. Try crossing asymmetric channels
+for a tight example. Track the dependence on budget and prevalence.
+Break exchangeability and report which bound survives. Compare
+top-K local scores, greedy reranking and the best adaptive tree on
+one finite menu. Price the prior fit, scan, selection and waiting
+separately. No inference about the number of faults repaired.
+
+Deliver the strongest surviving statement, a small exact witness
+and a batched workload brief for Opus. Downgrade to an application
+if a known theorem gives the same bound under these hypotheses.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73d9-7657-bcf6-106a6974490e
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1496/index.org][C1496 · calibration ambiguity]]
+- [[file:../C1511/index.org][C1511 · testing versus reconstruction]]
+- [[file:../C1521/index.org][C1521 · Bayesian workload]]
+- [[file:../C1523/index.org][C1523 · Fisher comparison]]
+- [[file:../C1524/index.org][C1524 · fixed-size fitting]]
+- [[file:../C1525/index.org][C1525 · finite KL bounds]]
+- [[file:../C1532/index.org][C1532 · decision cost]]
+- [[file:../C1533/index.org][C1533 · solver budgets]]
+- [[file:../C1534/index.org][C1534 · active inference]]
+- [[file:../C1542/index.org][C1542 · observation timing]]

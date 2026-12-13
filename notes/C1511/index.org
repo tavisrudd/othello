@@ -126,3 +126,11 @@ do not replace independent mathematical and literary reads of
 the future assembled paper. The linked mystery ledgers distinguish
 the settled proof questions from practical settings, priority
 and optimal pair-testing cost.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72ee-73da-8f70-dcf13c3e510f
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

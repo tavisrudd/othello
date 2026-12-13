@@ -1,0 +1,71 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1537
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 common knowledge and the public checksum cost.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b8-c678-7309-bea0-6eabeaaf315e
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+#+title: C1537 — Determine what two receivers can agree on after private erasures
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b8-c678-7309-bea0-6eaa972cd463
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Determine what two receivers can agree on after private erasures
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b8-c678-7309-bea0-6ea9cf5db032
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Private research in notes/C1537/. Start with [[file:../C1535/knowledge.org][the reviewed derivation]]
+and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
+or release changes. Establish priority before any novelty claim.
+
+* TODO Determine what two receivers can agree on after private erasures
+:PROPERTIES:
+:ID: org:01a270b8-c678-7309-bea0-6ea86e496afe
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Two teams receive a forty-symbol word with at most two private
+erasures in total. Each knows at least 34 bits and pooling gives
+35. Only two bits are common even on a clean run. A reliable
+public checksum of four bits restores agreement on the entire word.
+
+Compare the low-weight span quotient with common information,
+distributed knowledge and zero-error side information. Check the
+square of the 12-cube literature before attempting the 15 versus
+16 alphabet question. That distinction cannot change the bit cost.
+Give an explicit chain of confusions and the XOR decoder. Repeat
+with public masks and with a private receipt instead of a public
+announcement. State which agreement guarantees fail.
+
+Deliver a priority table and a two-receiver example with the
+communication assumptions visible. Keep the application if the
+general quotient is already known. No dependency on solving a
+coloring problem.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73e5-7354-84fc-3838c611ea5f
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1493/index.org][C1493 · observable information]]
+- [[file:../C1504/index.org][C1504 · trace basis]]
+- [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
+- [[file:../C1526/index.org][C1526 · forty readings]]
+- [[file:../C1535/index.org][C1535 · knowledge review]]
+- [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]
+- [[file:../C1539/index.org][C1539 · which failures matter]]

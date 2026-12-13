@@ -220,3 +220,11 @@ and the distinction between local subprobability overlap and
 finite joint error. Use this example in preference to a generic
 claim that a shell solver creates the entire improvement.
 Directed arithmetic recheck at 88b573de4 passed the final bracket.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72e2-7540-a0a3-7be441fbb5be
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

@@ -55,3 +55,12 @@ Map compatible inputs, proof limits and high-value tests for the seven targets a
 [[file:2026-12-13-chains.org][Ranked chains, controls and disposition]] · [[file:selection.org][fixed-budget reconstruction]]
 · [[file:fit.org][integer calibration and sensitivity]] · [[file:bridges.org][erasure and stability deductions]].
 Next use C1524 for the fitting priority check. No new paper authorized.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-738a-702f-a6b1-15ef26a01536
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1537/index.org][C1537 · Agreement under private losses]]
+- [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]

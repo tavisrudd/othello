@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1538
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 finite libraries and delayed erasure feedback.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b8-c6cb-742f-9166-31a256534455
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+#+title: C1538 — Test the feedback delay threshold and forty-reading adaptive recovery
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b8-c6cb-742f-9166-31a121c57cd4
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Test the feedback delay threshold and forty-reading adaptive recovery
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b8-c6cb-742f-9166-31a0f5215f82
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Private research in notes/C1538/. Start with [[file:../C1534/discrete.org][the reviewed derivation]]
+and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
+or release changes. Establish priority before any novelty claim.
+
+* TODO Test the feedback delay threshold and forty-reading adaptive recovery
+:PROPERTIES:
+:ID: org:01a270b8-c6cb-742f-9166-319f668325f6
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Ask what an acknowledgment is worth. In the ten-vertex library
+forty distinct adaptively selected readings tolerate any five
+erasures. The specified fixed forty have 153 losing pairs.
+That count does not apply to an optimal fixed design.
+
+Compare against the best available fixed forty under identical
+constraints. Separate unrestricted q-ary probes from the finite
+library. Audit delayed-feedback coding and online erasure codes
+for the sharp d≤q+1 theorem, including the converse with r≥2 and
+H≥r+q and first visibility just before j+d. Test the four-slot
+binary example for both whole-word recovery and one target bit.
+
+Deliver a scope decision for each result, the feedback cost at
+break-even and an Opus example with identical erasure traces.
+Keep a comparator gap explicit if the best fixed design is unknown.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73f2-7436-965b-74d44c62a585
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1503/index.org][C1503 · one-loss design]]
+- [[file:../C1504/index.org][C1504 · balanced trace rows]]
+- [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
+- [[file:../C1526/index.org][C1526 · check syndromes]]
+- [[file:../C1532/index.org][C1532 · acknowledgment timing]]
+- [[file:../C1534/index.org][C1534 · epistemic reward]]
+- [[file:../C1537/index.org][C1537 · two receivers]]

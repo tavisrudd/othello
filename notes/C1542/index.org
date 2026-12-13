@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1542
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 matched equilibrium oscillator experiment.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b8-c822-750c-9d00-60eed0efc30e
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+#+title: C1542 — Separate information-optimal and decision-optimal observation times
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b8-c822-750c-9d00-60edd4c1c0b2
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Separate information-optimal and decision-optimal observation times
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b8-c822-750c-9d00-60ec84f646ad
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Private research in notes/C1542/. Start with [[file:../C1534/physics.org][the reviewed derivation]]
+and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
+or release changes. Establish priority before any novelty claim.
+
+* TODO Separate information-optimal and decision-optimal observation times
+:PROPERTIES:
+:ID: org:01a270b8-c822-750c-9d00-60ebecbf7071
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+In conference-noise-metastability two matched perturbations
+have equal partition functions and limiting relaxation spectra.
+A timed pair of labelled observations distinguishes them.
+Maximizing information calls for an earlier second observation
+than maximizing the probability of choosing the right model.
+
+Compare optimal observation design, reversible chains and
+metastable inference. Separate the exact six-state experiment
+from the weak-noise limit. Check the scaling for independent
+resets, label-blind observations, finite timing resolution and
+imperfect valley labels. Distinguish a positive limiting gap
+from a usable finite-noise threshold.
+
+Deliver a comparison table and a timed experiment with explicit
+costs and scope. Coordinate with the switching comparison before
+a paper decision. The ame_lu control is a separate observation
+threshold example, with no thermodynamic interpretation.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7422-7705-8ae2-c591a5754244
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1492/index.org][C1492 · information versus decision loss]]
+- [[file:../C1530/index.org][C1530 · fixed equilibrium dynamics]]
+- [[file:../C1531/index.org][C1531 · switching priority]]
+- [[file:../C1534/index.org][C1534 · thermal and epistemic objectives]]
+- [[file:../C1536/index.org][C1536 · batch design]]

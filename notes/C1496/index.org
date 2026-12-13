@@ -136,3 +136,11 @@ paper, public claim or priority result has been approved.
   The cover has degrees 21, 14, 28 and 14. The odd component still
   hides fourteen extra partners, so parity alone does not identify
   A₀. No new mystery surfaced. The open boundaries above remain.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-729a-71d3-b59b-ca5178e36818
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

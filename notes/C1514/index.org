@@ -45,3 +45,11 @@ Charge each rack once. Show a rank witness and a cheaper plan that fails. Check 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge shared purchases once and include the optimizer cost. Compare the rank witness with exhaustive search on small inputs.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7312-76b6-afd2-fd51a08255e5
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1539/index.org][C1539 · Responsibility in recovery]]

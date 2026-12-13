@@ -63,3 +63,12 @@ approximation in grid errors. Use independent binary decisions
 conditional on the common intercept, with both limiting endpoints
 for the full-range example. Specify multiplicative error on lift.
 Sections 4–5 remain scouting leads. No change of manuscript scope.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-732b-730c-a6c3-b40b3f19cc17
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]
+- [[file:../C1541/index.org][C1541 · Individual changes in attention gates]]

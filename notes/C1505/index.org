@@ -55,3 +55,11 @@ Test the whole query interval and arbitrary positive reweighting. Separate final
 - [[file:unit.org][Unit inputs and shuffled order]] · [[file:variant.org][wider tolerance]] · [[file:pool.org][pooled slots]].
 - [[file:visual_proof/tokens.pdf][Five plates]] · [[file:README.md][navigation]] · [[file:opus.org][visitor cases]] for [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
 - [[file:brief.org][Proposed opening for attention-subset-cost]] · [[file:2026-12-13-review.org][five reviews and decisions]].
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72be-7245-b3c6-f95ddd19f3e8
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

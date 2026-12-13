@@ -79,3 +79,12 @@ applied comparison for Opus. Use a private report if no paper is justified.
 - [[file:astra-scan.org][Independent check of the scan-three maximum]] accepts the ledger.
   With the stated homogeneous first-exit assumptions two queue
   states attain 8/27 and cannot do better.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-728e-7366-b4f8-63abc25cf79b
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1537/index.org][C1537 · Agreement under private losses]]
+- [[file:../C1541/index.org][C1541 · Individual changes in attention gates]]

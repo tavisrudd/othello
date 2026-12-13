@@ -47,3 +47,11 @@ Check the literature and hypotheses before settling the headline. Link the claim
 Test [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][the attention application]] immediately after C1510. Require a real aggregate-only use before moving paper order.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Distinguish fewer observations from cheaper evaluation. Compare the chord control and [[file:../C1528/panels.org][shared panels]] under matching access.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7306-763b-9c63-4d6b03eb023d
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1541/index.org][C1541 · Individual changes in attention gates]]

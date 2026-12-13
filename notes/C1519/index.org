@@ -57,3 +57,11 @@ Source hygiene · A PDF excerpt command exceeded the output budget on renderer d
 [[file:../C1520/2026-12-13-reserve.org][C1520 · frozen intervention]]. Fails the teacher-specific gate for the single-encoder setup. Retain the mathematics. Require a teacher with residual headroom before further applied work.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge teacher acquisition and feature selection. Compare identical student-only retuning and held-out tasks.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7343-7451-9152-077963ca29e3
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

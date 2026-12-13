@@ -70,3 +70,11 @@ the count range and 64-bit divisor qualifications.
 Cold 0dbb30d6a, revised 615f9c7ce, final rounding 2e8d1ffe7.
 Private review passed. Confirm public scope and align the guide
 before public preparation. Keep all measurements with Opus.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72d6-742c-81ca-1435a4c6eb42
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1540/index.org][C1540 · Learning from eviction failures]]

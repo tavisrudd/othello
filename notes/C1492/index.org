@@ -150,3 +150,11 @@ implementation, novelty verdict or publication approved here.
   explicit logarithm truncation. See the [[file:brief.org::*Updated lead after the cost proof][revised proposal]] and
   [[file:opus.org::*Scale and matched comparison for Ergodis][matched cases]] on [[file:~/src/ergodis-private/notes/C1692/index.org][Ergodis C1692]]. The earlier score question stays
   on [[file:~/src/ergodis-private/notes/C1682/index.org][Ergodis C1682]]. Publication and implementation remain open.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-727e-767d-a9d5-aa2897eed129
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1542/index.org][C1542 · When to observe a noisy network]]

@@ -42,3 +42,12 @@ under processor budgets and threshold policies. Compare exact
 quantifiers including boundary initialization and all window lengths.
 Record primary checks and strongest surviving claim or pre-emption.
 No code, public changes or performance inference.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73b7-764b-9176-c07df825fcf7
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1534/index.org][C1534 · information versus solve value]]
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

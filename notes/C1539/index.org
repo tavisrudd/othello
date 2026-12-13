@@ -1,0 +1,67 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1539
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 causal responsibility and retry effects.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b8-c723-74dd-a376-8f7372faf3ff
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+#+title: C1539 — Certify which failed helpers matter before pricing a recovery
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b8-c723-74dd-a376-8f7251ca6dc9
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Certify which failed helpers matter before pricing a recovery
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b8-c723-74dd-a376-8f713980428c
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+Private research in notes/C1539/. Start with [[file:../C1535/causes.org][the reviewed derivation]]
+and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
+or release changes. Establish priority before any novelty claim.
+
+* TODO Certify which failed helpers matter before pricing a recovery
+:PROPERTIES:
+:ID: org:01a270b8-c723-74dd-a376-8f70e06d6b55
+:ADDED: [2026-12-13 Sun 11:44]
+:END:
+
+For one outage in compositional-recovery, quotient by the healthy
+helpers. Certify all labels excluded from minimal restorations
+before optimizing a single repair. A nonzero score may indicate
+membership in a joint cause without singleton causation.
+
+Check the three contingency definitions and prior results on
+matroid connectivity, shortest circuits and reliability. Reproduce
+the five-point Fano distinction between prescribed and flexible
+targets. Compare a shared basis pass against one forced recovery
+search per helper, including witness costs, preprocessing and a
+changed healthy set. Keep retry probability separate from degree.
+
+Deliver a precise surviving claim and a workload specification.
+Use the [[file:../2026-09-05-c1062-closeout-synthesis.md][reviewed C1062 limitations]].
+Stop any acceleration claim if the direct comparator already
+reuses the same work.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73fd-73fd-a7d6-c640381a84f9
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1512/index.org][C1512 · projective-block-recovery]]
+- [[file:../C1514/index.org][C1514 · surviving-block-loss]]
+- [[file:../C1535/index.org][C1535 · causal analysis]]
+- [[file:../C1537/index.org][C1537 · agreement after failures]]

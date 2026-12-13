@@ -1,0 +1,75 @@
+#+title: What should an agent measure, remember and do? · 13 December 2026
+
+* Decision and reading order
+:PROPERTIES:
+:ID: org:01a270ba-742e-72bc-aad9-2f86a73ee348
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+Read [[file:index.org][C1534 · free energy and active inference]] and
+[[file:../C1535/index.org][C1535 · knowledge and causality]] for the review dispositions.
+Use [[file:../main/sequence.org][the main sequence]] for scheduling and the linked cards for work.
+These are seven investigations. Their count implies no paper count.
+Grades estimate research potential before priority checks. The
+order below favors early tests that could change a release decision.
+
+1. A+ · [[file:../C1536/index.org][C1536 · run many tests at once]]. A retrieval service
+   has one maintenance window. How much information does it
+   sacrifice by dispatching every diagnostic now? The
+   [[file:agency.org][fixed-size model]] gives a quantitative guarantee even against
+   sequential decisions. First try to break it with clustered
+   faults. A cheap scan may remove the reason to run a solver.
+2. A+ · [[file:../C1537/index.org][C1537 · agree without talking]]. Two teams can each
+   recover nearly everything, yet can agree on very little.
+   The [[file:../C1535/knowledge.org][exact knowledge partition]] makes the role of a public
+   message testable. The four-bit cost is settled for this model.
+   The exact alphabet is a secondary question.
+3. A · [[file:../C1540/index.org][C1540 · a miss can teach the wrong lesson]]. The
+   [[file:ml.org][four eviction policies]] give the clearest AI demonstration.
+   Ask who sees the receipt and when. Revealing the true request
+   can eliminate an apparent reason to sacrifice performance.
+4. A · [[file:../C1539/index.org][C1539 · which failures contributed?]] The
+   [[file:../C1535/causes.org][joint cause certificate]] can exclude helpers in one pass.
+   The value of a retry still depends on the other repair attempts.
+   Require a direct baseline with shared preprocessing.
+5. A · [[file:../C1538/index.org][C1538 · when is feedback worth buying?]] Reuse the
+   [[file:discrete.org][forty readings]]. The two-receiver example fixes the sent
+   word. Here each acknowledgment can change the next row.
+   Compare the same price, loss process and terminal target.
+6. A · [[file:../C1541/index.org][C1541 · whose gate decision changed?]] The
+   [[file:../C1535/twins.org][paired gate bounds]] need absolute means. The first product
+   question is whether the application samples gates and records
+   its random seed convention. If yes, move this up for AI.
+7. A · [[file:../C1542/index.org][C1542 · when should we look again?]] In
+   [[file:physics.org][conference-noise-metastability]] the best time for information
+   comes before the best time for a correct decision. Strong
+   physics application. Its deployment depends on finite-noise
+   observability. Check alongside [[file:../C1531/index.org][C1531]].
+
+* Where the ideas meet
+:PROPERTIES:
+:ID: org:01a270ba-742e-72bc-aad9-2f85fdd80496
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+A sensor changes the evidence. A calculation can change the
+action taken from existing evidence. A public receipt changes
+what multiple agents can safely assume about each other. A
+causal comparison needs the mechanism that links two hypothetical
+outcomes for the same unit. Specify these separately before
+assigning a value to another millisecond or another measurement.
+
+- [[file:../C1532/sources.org][Halpern and Pass, Pearl and the computation literature]] and
+  [[file:agency.org][Friston and colleagues]] motivate distinct tests. Preserve
+  [[file:../C1533/index.org][C1533]] for the rolling budget. For late exact results use
+  [[file:../C1532/async.org][the committed history]] and model failed actuation.
+- Keep the [[file:ml.org::*Retained bits needed even for binary policy choices][binary choice memory lower bound]],
+  [[file:ml.org::*Width of a shared recognition model][feasible ridge improvement]] and
+  [[file:physics.org::*Appendix · A quantum control for the information claim][ame_lu observation threshold]] as secondary
+  comparisons. Each has different information available to the decoder.
+- For Opus, separate setup, batch throughput, serial feedback,
+  memory and verification. Use the same accuracy and clock for
+  both policies. Compare a native vectorized scan or packed
+  binary elimination where applicable. No benchmark, speedup,
+  implementation decision or release approval follows from a proof.
+- Record the nearest prior theorem, exact hypotheses, witness,
+  failure case and recommendation on each card. Keep an applied
+  example when a broader general result already covers the math.

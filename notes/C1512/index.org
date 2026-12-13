@@ -45,3 +45,11 @@ State the access model, the order of randomization and the fault promise. Separa
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Separate rows bought, probe rounds and reuse of the survivor factorization across digits.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72fa-72c7-844f-dfe5ba0a796d
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1539/index.org][C1539 · Responsibility in recovery]]

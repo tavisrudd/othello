@@ -126,3 +126,11 @@ and sampling. No public paper scope or speed claim approved.
    follow-up verified the exact sampler and acceptance bound.
    Earlier sufficient counts are superseded. The mystery ledger
    distinguishes proved guarantees from measurements still owed.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-7373-7442-a59e-6c58c540ddfb
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

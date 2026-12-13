@@ -46,3 +46,11 @@ Record primary sources and evidence depth, strongest pre-emption
 and any surviving adjacent result. End with a recommendation
 on a dynamics paper and controls for the proposed experiment.
 Keep the sampled count extremum separate.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-73a0-7677-86bb-37e6348df8c9
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1542/index.org][C1542 · When to observe a noisy network]]

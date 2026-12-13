@@ -68,3 +68,11 @@ and keep the introductory 12 proof as an independent fallback.
 This bounds a condition number. It predicts no specific speedup.
 Next test literature on fixed-size sampling covariance and then
 finite-precision products against the same diagonal baseline.
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-734f-7566-baeb-f116ab2ce4cc
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]

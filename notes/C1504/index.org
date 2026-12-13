@@ -56,3 +56,12 @@ Resolve the polynomial decoding question in [[file:../C1474/2026-12-12-outward-a
 - [[file:other.org][Conditional list at all orders]] · [[file:robust.org][robust lift]] · [[file:comparison.org][passages and known inputs]].
 - [[file:opus.org][Ten-channel fixture for Ergodis C1695]] · [[file:visual_proof/matchings.pdf][visual proof]] · [[file:README.md][navigation]].
 - [[file:brief.org][Proposed charter]] · [[file:2026-12-13-review.org][six independent reads, disposition and gaps]].
+
+* Related work on sensing, knowledge and decisions
+:PROPERTIES:
+:ID: org:01a270ba-72b2-779e-ab1d-98260b19a97a
+:ADDED: [2026-12-13 Sun 11:46]
+:END:
+
+- [[file:../C1537/index.org][C1537 · Agreement under private losses]]
+- [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]
