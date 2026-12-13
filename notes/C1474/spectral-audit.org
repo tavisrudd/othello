@@ -1,0 +1,548 @@
+#+title: C1474 §3 · What balanced fourth traces buy
+#+date: 2026-12-12
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-084116ce835e
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Keep the uniform recovery result as a corollary or short application.
+I would decline a stand-alone research submission on the present evidence.
+The restriction to half-sets matters, and the guarantee holds for one list
+against every signing and every allowed corruption. Once the two local
+inverses and the published slice distance lemma are supplied, the remaining
+argument is a short random sampling bound for a finite class. Neither an
+efficient decoder at that length nor an optimal rate has been established.
+
+I located no exact prior statement of that joint guarantee in the passages
+and screens below. This is a bounded search with gaps, unsuitable for a
+priority claim. *Full text count 0 external, 1 local.* I checked selected theorem statements,
+definitions and proof passages in 17 external PDFs (all marked partial),
+three local documents and four publisher abstracts or excerpts. Counts
+exclude title screens. The verdict rests on positive overlaps, independently
+of forward completeness. Highest-value test within §3 is efficient decoding
+when the entire signing is unknown. The proposed one-vertex test already
+linearizes, as detailed below.
+
+* Precisely what survives
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-0840b0dbca03
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+At revision =05f102de4= I used these local sources.
+
+- Proposal (partial), =notes/C1474/2026-12-12-outward-applications.org=,
+  lines 79–100 only. Referee (full text, local), =notes/C1474/spectral-referee.org=, all sections.
+- C (partial), =papers/conference-cut-spectra/conference_cut_spectra.tex=,
+  lines 398–409, 429–443 and 482–489, exchange theorem, expansion and
+  collective inverse. DOI from its README, 10.5281/zenodo.21766747.
+- P (partial), =papers/clebsch-passages/sections/05-conference-operator.tex=,
+  lines 787–791 and 798–829, aligned faithfulness and start of anchor proof.
+  DOI from its README, 10.5281/zenodo.21682515. I use the local statements,
+  without assuming identical deposited bytes.
+
+** Safe mathematical claims
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-083f7a9c5f58
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+1. For real symmetric zero-diagonal signings of the complete labelled graph,
+   n=2d≥8, write N=binom(n,2). A query on a labelled d-set Y returns
+   T(Y)=tr(S[Y]^4), obtainable even from absolute eigenvalues.
+   C's walk count uses no conference identity here. Its offset is
+   d(d−1)+12 binom(d,3)−8 binom(d,4), and subtracting it gives 32 times
+   the number of aligned four-sets in Y. Each of the three four-cycle
+   products compares two triangle signs. They are all positive precisely
+   when the four triangle signs agree. This identifies C's indicator with
+   P's. Any signing induces a two-graph since each edge occurs twice in
+   the product of the four triangles. Inclusion rank [I] with 4≤d≤n−4
+   and P for n≥7 give the all-signing inverse from the complete vector.
+   In C the conference version is already explicit. P already gives a
+   quadratic one-bit *individual* four-set procedure in the conference
+   setting. At n=8 a half is itself a four-set.
+
+2. Switch by a diagonal sign matrix and allow global negation. The quotient
+   has M=2^(N−n) elements. The two constant diagonals are the switching
+   kernel and negation reverses every triangle product. An extra trusted
+   triangle suffices if that bit matters. Vertex permutations are not in
+   the quotient. IID uniform labelled half-sets with replacement are chosen
+   once, independently of the truth. For any 0<η<1 take
+   m ≥ 2048(2 log M + log(1/η)) with natural logs. With probability ≥1−η
+   every pair of distinct classes differs in ≥ceil(m/512) positions.
+   Nearest Hamming word corrects b<m/1024 arbitrary observed positions
+   even chosen after seeing the list and values. Repetitions count, labels
+   are trusted. Round the other answers to the affine lattice first if
+   their absolute errors are strictly below 16. Exhaustive decoding suffices.
+
+3. For symmetric conference matrices of order n≥10 only, q=n−1,
+   tr(H_Y²)=d−2d(d−1)/q+T(Y)/q² by C. The rounding threshold becomes
+   16/q². Complementary halves have identical data [F], so uniform
+   complementary pairs also work there. General signings can distinguish
+   complements, as one flipped edge in the positive signing shows.
+   The order-ten histogram in the referee tests loss of labels, without
+   proving ambiguity among inequivalent unlabelled types.
+
+** What is direct
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-083e9b6cc52d
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+For any finite family of M distinct slice functions whose pair disagreements
+have measure ≥p, the collision calculation is universal. For 0<a<p a
+binomial lower tail and union bound give failure at most
+M² exp(−m(p−a)²/(2p)) for minimum relative distance ≥a. This calculation
+uses no independence between pairs. Here differences have degree ≤4
+and are nonzero on the slice by C, I and P. [L,B] give
+p ≥ binom(n−8,d−4)/binom(n,d) ≥ 1/256. Set a=1/512. Using 2N log 2
+in place of 2 log M recovers §3 verbatim in strength. The finite bound,
+its exchange induction and the constant 4^(−4) all have predecessors.
+
+[B] even gives p ≥ (1−d^(−ε))/16 for 4≤d^ε, with absolute ε>0.
+Thus any fixed corruption fraction ρ<1/32 is available for sufficiently
+large d by taking 2ρ<a<1/16 and then making p−a uniformly positive.
+The same query order holds with ρ-dependent constants. [M] supplies
+another route. None of these bounds establishes sharp distance for the
+signing family. At n=8 the finite support estimate is already 1/70.
+
+Other immediate consequences are the decision-tree lower bound
+(N−n)/log₂(1+binom(d,4)) for guaranteed exact general recovery, and
+expected ≤256D draws to span D=binom(n,4) columns by testing a normal
+to each proper row span. Only D clean answers need be bought if one
+discards dependent rows in advance. The lower bound leaves a logarithmic
+gap, and counting all signings cannot give it for conference matrices.
+The substantive application is that the logarithm of the number of
+possible dense indicator arrays is quadratic, and a single legal
+measurement list separates that entire class with a constant error margin.
+The count of observations says nothing comparable about running time.
+
+* Primary comparisons and read depth
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-083dc0757638
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Each bracketed item below is *partial* unless marked otherwise. Version,
+access key and exact passages follow. Shared-cache PDF digests are below.
+The implications for §3 are my comparisons. Publication identifiers in
+the forward table do not upgrade a preprint read.
+
+** Slice distance, rank and learning
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-083ca6e1cc6b
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+- [L] Amireddy, Behera, Paraashar, Srinivasan and Sudan, /Low Degree Local
+  Correction Over the Boolean Cube/, arXiv:2411.07374v2, Lemma 5.1.6
+  pp. 52–53 statement and exchange step, Theorem 1.3.1 statement.
+  An Abelian-group polynomial nonzero somewhere on weight k, degree
+  r≤min(k,n−k), has ≥binom(n−2r,k−r) witnesses. They eliminate a
+  coordinate using the slice sum and take a degree-lowering difference.
+  The local corrector in Theorem 1.3.1 has a cube oracle. A corrupted
+  short list on a slice does not supply it.
+- [B] Amireddy, Behera, Srinivasan and Sudan, /A Near-Optimal Polynomial
+  Distance Lemma over Boolean Slices/, ICALP proceedings PDF
+  10.4230/LIPIcs.ICALP.2025.11, abstract and statements of Lemma 2
+  and Theorem 1. Lemma 2 cites [L] and states the balanced bound.
+  Theorem 1 takes t=min(k,n−k), r≤t^ε and gives (t/n)^r(1−t^(−ε))
+  over any Abelian group for a nonvanishing restriction.
+- [M] Same four authors, /Eigenvalue Bounds for Symmetric Markov Chains
+  on Multislices With Applications/, arXiv:2507.10731v1, Theorems 1.4
+  and 4.2 statements. Use 4.2 on a balanced binary alphabet for sums
+  of functions each depending on ≤4 coordinates, giving 1/16−n^(−Ω(1)).
+  The finite-field version alone would require checking nonvanishing
+  after reduction.
+- [T] Amireddy et al., /Low-Degree Testing Over Boolean Slices/,
+  arXiv:2608.21730v1, Theorem 1.1, start of test description and §1.3
+  through Question 1. For an Abelian-group function on the even middle
+  slice, accepts degree ≤r with certainty and rejects δ-far functions
+  with probability Ω_r(δ). The matching restriction and question on
+  gluing compatible restrictions concern access to a function. Testing
+  cannot distinguish two valid codewords by degree alone.
+- [I] Jolliffe, arXiv:2009.05202v1, introduction at Theorem 1 and its
+  statement. Characteristic-zero full rank is recalled there. The rank
+  formula assumes subset size i≤min(k,n−k) in our notation. We work
+  over the reals. No claim of full rank modulo two is needed.
+- [H] Bshouty and Mazzawi, /Optimal Query Complexity for Reconstructing
+  Hypergraphs/, arXiv:1001.0405v1, definitions of search and detecting
+  sets, Lemma 1 and Theorems 1–2 with proof opening. At constant rank r
+  and ≤s edges, arbitrary subsets, exact additive weights, their search
+  bounds are O(s log n/log s) over the reals and
+  O(s log(n^r/s)/log s) for integers bounded by poly(n^r/s).
+  A search set separates pairs. It need not have constant relative
+  distance or fixed weights of the query vectors. Here s can equal
+  binom(n,4). Substituting N for s would count the wrong edges.
+- [H1,H2] *abstract/metadata only* for both, PMLR proceedings abstract
+  excerpts returned by web search. Choi, proceedings.mlr.press/v30/Choi13.html,
+  works with additive observations of weighted graph edges. Stobbe and
+  Krause, proceedings.mlr.press/v22/stobbe12.html, give simultaneous
+  random-set recovery under Fourier sparsity. The natural full-cube
+  count extension has a distinct nonzero top Fourier coefficient for
+  every aligned four-set. Sparsity may thus be quartic. A different sparse
+  extension on the slice would need a separate argument.
+
+** Spectra and the special conference family
+:PROPERTIES:
+:ID: org:01a26dcc-8be5-766d-a22d-083be8cd1ba4
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+- [F] Haemers and Parsaei Majd, /Spectral symmetry in conference matrices/,
+  published PDF 10.1007/s10623-021-00858-8, Theorem 1 and start of
+  proof. In a symmetric orthogonal zero-diagonal matrix the complementary
+  diagonal blocks of equal size have opposite spectra. Normalize by √q.
+- [G] Greaves and Suda, arXiv:2402.17528v2, §2.2 Table 1 and Example 2.3.
+  For a symmetric conference of order 4h+2≥6, order-four determinants
+  are −3 or 5. The −3 family is a 3-(4h+2,4,h−1) design.
+- [J] Vorob’ev, Mogilnykh and Valyuzhenich, arXiv:1706.03987v1,
+  Theorem 4 statement. For a single Johnson eigenspace i, w≥i positive,
+  n≥n₀(i,w), support ≥2^i binom(n−2i,w−i). There is no license in
+  this quantifier to put w=n/2 for all n.
+- [R] Vorob’ev, arXiv:1812.02424v1, Theorem 2 and opening conditions
+  of Theorem 3. Theorem 2 gives uniqueness from a whole ball, w>r≥i,
+  for eigenvalue indexed by i. Theorem 3 treats a sphere under
+  n≥max(w+r+i,2w,w+2r+2) and additional numerical tests. Even the
+  radius-four ball for i=4 and w=d>4 already contains binom(d,4)²
+  points at distance four. Neither observation model is the IID list.
+- [Z] Anonymous, /Fixed-size subset sums/, candidate 0.1.0,
+  10.5281/zenodo.24241302, title page and opening of Theorem 1.1.
+  The support claim there concerns the first Johnson eigenspace.
+- [A] Attas, Boussaïri and Souktani, arXiv:1907.05817v2, Theorem 3.2.
+  Classifies Hermitian matrices with constant order-three or order-four
+  characteristic polynomial under n≥5 or n≥7 respectively.
+- [A1,A2] *abstract/metadata only* for both, published ScienceDirect
+  excerpts. Boussaïri, Souktani and Zouagui, 10.1016/j.laa.2024.04.026,
+  characterize regularity via constancy of the order-(n−2) characteristic
+  polynomial. /The spectral reconstruction problem revisited/, PII
+  S0024379525003933, asks about graph spectrum plus vertex-deletion
+  spectra up to isomorphism. Constancy and deletion questions differ
+  from labelled half-set recovery.
+
+[J,R] are closer for conferences than for arbitrary signings. Here is
+the check. By [G] a difference u of two aligned arrays sums to zero
+over extensions of each triple. For f(Y)=sum_{Q⊂Y, |Q|=4} u(Q), sum f
+over all one-swap neighbours. Internal Q survive (d−4)(n−d) times.
+Terms with one outside point contribute −4(d−3)f(Y) by summing first
+over the internal triple and using its zero extension sum. Thus the
+eigenvalue is (d−4)(n−d−4)−4, exactly index four. This explains why
+the weight threshold in [J] actually matters. General signings lack
+the design cancellation.
+
+** Matrix recovery with richer observations
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-1638e5e19458
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+- [U] Urschel, Brunel, Moitra and Rigollet, arXiv:1703.00539v1, DPP setup,
+  Definition 1, Proposition 1, Assumption 1 and Theorem 1 statements.
+  Proposition 1 is closer than the statistical theorem. For a real
+  symmetric kernel and ℓ≥3, principal minors through ℓ identify it up
+  to diagonal signs iff graph cycle sparsity ≤ℓ. Triangles generate the
+  complete graph's cycle space. Here a three-minor is twice a triangle
+  product, unavailable even in principle from sign-blind data. The
+  statistical guarantee uses independent DPP draws, 0≤K≤I and a lower
+  bound α on nonzero off-diagonal magnitudes.
+- [D] Brunel, arXiv:1811.00465v1, §3.3 condition (6), PMA′1 and
+  Theorem 3 statement. Dense signed-kernel algorithm assumes no
+  nontrivial {0,±1} relation among three cycle products. Two unit
+  products already violate this.
+- [V] Brunel and Urschel, arXiv:2404.06302v2, Condition 1 and discussion,
+  Theorem 2 and hypotheses of Theorem 3. Quadratically many
+  principal-minor probes suffice in their generic magnitude-symmetric
+  class. Condition 1(i) demands unequal absolute products on opposite
+  edge pairs of each nonzero quadrangle. Here both equal one. Theorem 3
+  additionally imposes class parameters α,β,γ and a uniform small error
+  for every supplied minor. This excludes arbitrary gross outliers.
+- [E] Chatterjee et al., arXiv:2410.01961v1, Theorem 1.2. Its two
+  matrices are given, and it decides equality of corresponding principal
+  minors over any field.
+- [Y] Aravind et al., arXiv:2603.04255v1, Theorem 1.1(2), Definition 1.1,
+  Theorems 1.3–1.4. Over |F|>n^6 the general randomized algorithm can
+  evaluate det(A+diag(y)) at chosen arguments. The special order-≤4
+  oracle result assumes density and extension of rank-one disjoint
+  2-by-2 blocks to rank-one cuts (property R). Even when this holds,
+  the oracle includes triangles. A half-set fourth trace cannot in
+  general implement either oracle since it identifies S with −S.
+
+* Bounded extraction and decision gates
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-16376d0687bf
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+One pass on the pre-empted distance step [L,B]. I checked their
+forward branches [M,T,Z], including [T] §1.3 on gluing, and the
+nearby recovery branches [R,V,Y]. No exact pre-emption of the combined
+application met the screen. These are my two candidate tests, without
+allocation or changes to C1474.
+
+** 1. Fast decoding from legal measurements
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-16368cfe878c
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Cheap test, clean data and a known deletion. This is an elementary
+consequence of the referee's block expansion and [I]. It resolves the
+proposed algebraic pilot. The closeout checks full-design conditioning.
+Let v be missing, M the known signing on n−1 vertices and b its incident
+column in a fixed gauge. On Y={v}∪X with |X|=k=d−1 put A=M[X].
+Subtract tr(A⁴)+2k²+4k(k−1) from T(Y) and divide by 8. The remainder is
+
+  sum_{i<j in X} b_i b_j sum_{l in X minus {i,j}} M_il M_jl
+  = sum_{triples t in X} τ_t sum_{pairs ij in t} z_ij,
+
+where τ_t is the product of M on the triangle and z_ij=M_ij b_i b_j.
+Indeed 4 b_Xᵀ A² b_X contributes the known diagonal 4k(k−1), and
+multiplying τ_t by M_ij cancels precisely that edge. Thus the linear
+map on pair variables is the product of triple-to-k inclusion, a
+diagonal ±1 matrix and pair-to-triple inclusion. Each inclusion is
+injective by [I] since 3≤min(k,n−1−k) and 2≤min(3,n−4).
+
+Consequently D₂=binom(n−1,2) independent rows suffice. A nonzero
+normal gives a nonzero degree-≤3 function on the residual slice.
+By [L] each fresh uniform X grows a proper span with probability at
+least binom(n−7,d−4)/binom(n−1,d−1) ≥ 1/64 (each exchange factor is
+at least 1/4). Expected draws ≤64D₂. Buy only independent rows, solve,
+then M_ij z_ij=b_i b_j determines b up to switching at v. This is
+polynomial time in exact arithmetic. Even the same sampled rows for
+all M are not promised by this rank argument. For conferences M²+bbᵀ=qI
+already suffices without queries. The pilot therefore sets a low bar.
+The substantive gate is to remove knowledge of M at quadratic cost.
+The known τ_t diagonal is exactly where this argument breaks. A clean
+efficient full decoder would already change the recommendation. Robust
+efficient decoding would be stronger.
+
+** 2. Determine the actual separation of signings
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-1635e6911d40
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Cheap test, all-positive versus flipping ij. Every half containing ij
+loses binom(d−2,2) alignments and no other half changes. The complete
+relative distance is d(d−1)/(n(n−1)). In any list of halves at least
+one pair ij has inclusion frequency at most this, by averaging. Thus
+even a deliberately chosen list cannot guarantee unique correction
+of b arbitrary errors if 2b reaches that fraction times m. The general
+asymptotic correcting fraction is bounded above by 1/8. [B] gives
+every fixed fraction below 1/32. These witnesses need not be conferences.
+A matching or genuinely signing-specific extremal theorem would be
+substantive. Neither [J] nor a sharp result for unrestricted degree four
+automatically provides it. A further open rate question is whether
+one can remove the log n gap in tests under the same error model.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26dcd-8e93-770f-8e11-09d44c086c3a
+:ADDED: [2026-12-12 Sat 22:08]
+:END:
+
+The ej + tt closeout asked which difficulty survives after separating
+the linear maps and checking their conditioning.
+
+- Settled for the full one-vertex design. Put m₀=n−1 and let W_{r,k}
+  send r-set weights to their sums in k-sets on m₀ points. Its Gram
+  entry on r-sets meeting in j points is binom(m₀−2r+j,m₀−k).
+  Vandermonde expands this as
+  sum_{t=0}^r binom(j,t) binom(m₀−2r,m₀−k−t), taking invalid
+  binomials as zero. Each matrix with entries binom(j,t) is a Gram
+  matrix of t-subset incidences. The t=r term is a multiple of I.
+  Thus the least squared singular value is ≥binom(m₀−2r,k−r).
+  The largest is binom(k,r) binom(m₀−r,k−r) by constant row sum
+  and nonnegativity. Applied to W_{3,k} diag(τ) W_{2,3}, this gives
+  a lower bound (m₀−4) binom(m₀−6,k−3) and upper bound
+  3(m₀−2) binom(k,3) binom(m₀−3,k−3) on the squared singular
+  values. The full map therefore has condition number O(n^(3/2))
+  uniformly in the known signing. This elementary check leaves open
+  the condition number of a selected square subsystem and resistance
+  to gross errors. Those require sampled stability estimates.
+- Settled why dense indicators cost only quadratic observations in
+  the existence proof. The logarithm of the class size enters. The
+  remaining logarithmic gap needs a stronger converse or a shorter
+  design. The 1/32 to 1/8 gap requires control of differences actually
+  realized by signings. A slice extremizer need not be one.
+- Open algorithmic issue. The pilot relies on known triangle products.
+  Removing them while retaining polynomial time and O(n²) measurements
+  is the main unresolved test here. No general hardness claim follows.
+- No existing paper verdict changes. The proposal and referee are
+  private. No public priority sentence, ledger change, manuscript,
+  snapshot, summary, task allocation or card transition is made here.
+  Any later novelty wording needs its owning ledger and renewed coverage
+  of the gaps below.
+
+* Forward checks, search record and access limits
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-1634d379e141
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Screened by title on 2026-12-12. Retain for closer reading work on
+slice support or testing, Johnson recovery, sign or conference inverses,
+or learning from aggregate subset queries or principal minors. I looked
+for the conjunction of labelled balanced probes, fourth traces or an
+equivalent aggregate, uniform separation of all signings modulo the
+two symmetries, quadratic length and adversarial tolerance. Adjacent
+results are compared above. No automatic exclusion by date or venue.
+Titles alone cannot rule out a lemma in a differently framed work.
+
+** Citation graphs
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-16338ce0118f
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Exact seeds and separately observed counts follow. OA gives OpenAlex
+work count / returned titles. CR gives Crossref is-referenced-by-count.
+SS gives Semantic Scholar citationCount. A dash means HTTP 404 for the
+DOI endpoint, never a zero. SS for U uses the arXiv identifier because
+the DOI endpoint failed. SS for L has a separate preprint record.
+
+#+begin_example
+ref DOI                              OA id        OA       CR   SS
+C   10.5281/zenodo.21766747          W7172339422   0/0      -    -
+P   10.5281/zenodo.21682515          W7171665737   0/0      -    -
+L   10.1137/1.9781611978322.187      W4406142551  10/9      1    0
+L   10.48550/arxiv.2411.07374        W4406142551  10/9      -    7
+B   10.4230/lipics.icalp.2025.11     W7110215342   4/3      -    2
+H   10.4230/lipics.stacs.2010.2496   W2963710461   6/6      -   10
+J   10.1016/j.disc.2018.04.018       W2963410367  21/20     7   16
+U   10.48550/arxiv.1703.00539        W2594713864  31/31     -   35
+F   10.1007/s10623-021-00858-8       W3015240324   5/4      1    4
+G   10.5070/c6.68661                 W4392271278   1/1      0    1
+R   10.1016/j.dam.2019.02.034        W2943510543   4/4      0    3
+A1  10.1016/j.laa.2024.04.026        W4396621497   1/1      1    0
+V   10.1016/j.laa.2024.09.004        W4402333473   4/4      2    5
+Y   10.1145/3798129.3800875          W7164003239   1/1      1    1
+T   10.48550/arxiv.2608.21730        W7204216120   0/0      -    0
+#+end_example
+
+All returned OA lists screened. Also screened SS lists for L preprint,
+B, H, V, G, Y and U (7, 2, 10, 5, 1, 1 and 35 returned). Thus the largest
+retrievable list for each was included. B led to Z and T on OA and M
+on SS, demonstrating why counts alone mislead. J led to R and Z, H to
+H1/H2, U and V to D, V, E and Y across the two graphs. A1 led to the
+Hermitian title checked as [A]. For B, L, J and F the larger OA summary
+was short by one in the actual list even on retry. *Forward closure
+remains open.* In particular, OA zeros for C and P have no independent
+confirmation. The deposited versions may differ from today's sources.
+
+Exact GET templates, substituting the table entries literally, were
+
+#+begin_example
+https://api.openalex.org/works/https://doi.org/{DOI}
+https://api.openalex.org/works?filter=cites:{OA id}&per_page=200&select=id,title,doi
+https://api.openalex.org/works?filter=cites:{OA id}&per-page=100
+https://api.crossref.org/works/{DOI}
+https://api.crossref.org/works/{DOI with / replaced by %2F}
+https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount,citations.title,citations.externalIds
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:1703.00539?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/2c3258bfb5fd5aa91c45ae05c0f4b2bf736c32bc/citations?fields=title&limit=100
+#+end_example
+
+Resolved titles before using counts. Only parsed numeric fields on
+successful matching objects counted, and empty OA sets required zero
+meta.count and empty results. CR supplied counts only. Raw CR paths for
+L proceedings and Y returned 429, resolved with encoded slash. SS arXiv
+alias rate limits affected L, B, H and G, so use the listed DOI records.
+The longer SS U query was rate limited, resolved via the paper ID above.
+Additional DOI checks 10.48550/arxiv.2507.03193, 10.48550/arxiv.1001.0405
+and 10.48550/arxiv.2402.17528 gave the same OA ids as B, H, G respectively,
+CR and SS both 404. No independent negative from missing indexes.
+
+** Search strings
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-163220bba87f
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Web search, short results, first ten title entries per request at most,
+including duplicates, counts in parentheses. Read publisher excerpts
+only where marked. The initial discovery query
+="boolean slices" polynomial distance low degree minimum support 2026=
+also screened ten title entries. Pinning and counts used identifiers,
+never the discovery search. No database-wide or recursive search implied.
+
+#+begin_example
+- s0 (10) "boolean slices" low degree distance polynomial minimum support 2026 balanced slice error correction decoding
+- s1 (10) "hypergraph" reconstructing "additive queries" errors hidden graphs robust nonadaptive fixed size subsets
+- s2 (10) spectral reconstruction "Seidel" matrices "principal" submatrices fourth moments two-graphs switching reconstruction balanced subsets
+- s3 (10) "spectra" inverse problem reconstruct graph spectra induced subgraphs random subsets trace spectral queries graph reconstruction
+- t0 (10) "reconstructing" "additive queries" graph "errors" adversarial noise coin weighing hidden graph hypergraphs corruptions
+- t1 (10) "fixed size" "additive queries" graph reconstruction induced subgraphs edges learning queries subsets size k
+- t2 (10) "homogeneous" "two-graphs" reconstruction switching four subsets Seidel "principal minors" determinants -3
+- t3 (10) "principal minors" "magnitude-symmetric" reconstruction signed matrices robust noisy approximate principal minor assignment
+- t4 (10) "spectral reconstruction" characteristic polynomial induced subgraphs fixed order graphs k-spectrally monomorphic two graphs
+- u0 (10) "On reconstruction of eigenfunctions of Johnson graphs" arxiv sphere
+- u1 (10) "Characterization of k-spectrally monomorphic two-graphs" Seidel matrix abstract
+- u2 (10) "error" "reconstructing graphs" edge counting queries adversarial coin weighing nonadaptive noisy queries
+- u3 (10) "fixed-size" "reconstruction" "induced subgraphs" graph determined number of edges k-subsets reconstruction spectral decks sign switching even subgraphs
+- v0 (3) "minimum support" "Johnson graph" "J(2w,w)" degree 4 eigenfunctions 2026
+- v1 (10) "balanced slice" "distance" polynomial tight support low degree 2026 Schwartz Zippel beyond Amireddy
+- v2 (10) "learning Fourier sparse set functions" exact queries polynomials random sampling noise robust graph
+- v3 (10) "nonadaptive" "additive queries" "errors" learning hypergraphs random queries detecting matrices noisy coin weighing correcting
+- w0 (10) "Seidel" "reconstruction" "principal minors" switching two graphs order 4 subsets -tournaments
+- w1 (10) "two-graphs" reconstructing quadruples switching homogeneous 4-sets reconstruction conference sign matrix balanced purity Rudd
+- w2 (10) reconstruct "signed graph" "cycle" signs reconstruction from spectra principal submatrices graph queries
+- w3 (10) "subgraph" "cut queries" graph reconstruction fixed size balanced cut additive noise learning subsets balanced cuts
+- x0 (8) site:proceedings.mlr.press Choi "Polynomial Time Optimal Query Algorithms for Finding Graphs" additive queries
+- x1 (0) site:jmlr.org "Learning Fourier Sparse Set Functions" oracle queries sparse
+- x2 (10) "reconstruction" "Seidel" "principal minors" conference "four" balanced spectral reconstruction sign matrices 2026 inverse submatrices
+#+end_example
+
+zbMATH Open title screens via
+=https://api.zbmath.org/v1/document/_search?search_string={URL-encoded query}&results_per_page=10=
+with the same discriminator, first page only.
+
+#+begin_example
+ti:"spectral reconstruction"             10
+ti:"two-graphs" & ti:monomorphic           1
+ti:"Boolean slices"                        1
+ti:"principal minors" & ti:recovering       1
+ti:"additive queries"                      null result, Entry not found
+#+end_example
+
+MathSciNet NOT COVERED (web app landing page only, no authenticated
+search). Google Scholar NOT COVERED (HTTP 403 for
+=https://scholar.google.com/scholar?q=%22two-graphs%22+%22spectral+reconstruction%22=).
+[A1] zbMATH withheld summary for licensing and the publisher PDF route
+returned HTML. The publisher abstract was available. No full-text
+inference from H1/H2/A1/A2 or any screened title. No universal absence
+claim, including about later versions or differently indexed deposits.
+
+** PDF access
+:PROPERTIES:
+:ID: org:01a26dcc-8be4-706d-8961-1631f4fe08b9
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+Shared =/tmp/persistent/tavis/lit-search=, queried with litcache.py get
+before fetching. Read page ranges or text extracts via Poppler, no scan
+sets. New PDFs ingested there. Manifest verification returned zero problems.
+Web metadata and HTML excerpts have no PDF blob. SHA-256 by cache key follows.
+
+#+begin_example
+L arXiv:2411.07374 e91ef74db781e631f4b7500f057e4411dbb5eca1fbd7de830fd4690f1dff7563
+B 10.4230/LIPIcs.ICALP.2025.11 dec4fd24ecd2ebef812ef16ba5bac1fbb2183e5785e94612a277f3814004a7b8
+M arXiv:2507.10731 064cb0dbd62ae632a71182af7588bc2a81527793e4c953268b66bcf124e56503
+T arXiv:2608.21730 6c4d7634f29c9734f812f5731bae5233ddc95c6862ce1afb627f8e827e84b9b7
+I arXiv:2009.05202 704ce59ca9808d05bd1405f71f651d05ae3b8b6692f3920d1336519190c05578
+H arXiv:1001.0405 65e1a4e535d84d3e4f69445532b9a9e3e7bb130040e8738d0dbfbe30303a7272
+F 10.1007/s10623-021-00858-8 86a4d6e41f62ef224f5a410653120794bf756ad9a9e2dc2aaa4bdc2f4f4c799e
+G arXiv:2402.17528 230c4cb862cd51f0d51f20af91c56f2e7453f2e2472114bda6c42b3a5af99e32
+J arXiv:1706.03987 a0052253407cd379bb142d395be1faba71d3cdcadd8b8314a6025277c0988c99
+R arXiv:1812.02424 dc73437288bfc4d9ccb434908a99e52e7f968f9f5f38acc5bb097b6b31f4066c
+Z 10.5281/zenodo.24241302 5b2596893f500c231ba5486bef17a6c29e9f300862494ae6d8b658414efd3a3f
+A arXiv:1907.05817 a51abeb59f39129514f87c4f28ace738c256679bc866ad3aeb7335662993afe0
+U arXiv:1703.00539 1c9d35cdac5d337f9bdf1f3f6a78213faff375ab6e0d76cd169cb73c182b6c58
+D arXiv:1811.00465 669aeed48765d64ffa94548a373cfbb46c91d29446f32472c598b191a5482321
+V arXiv:2404.06302 29ca1ae69a3a9ea956093c1d37d2b9898c8a011322c9ba00f0efce766e6a6f1a
+E arXiv:2410.01961 b8573d90ea4bd96429832dd6ec2f2a5bf1d8637626f5f7607c301ce429d6aa5c
+Y arXiv:2603.04255 6d6dbc08bc283f7469e622f347c4f2e9c7d41312a9d171822a793934756a4ab6
+#+end_example
