@@ -5,36 +5,59 @@
 * Conditional theorem
 
 Private. Source snapshot 8eb6ede6ded7e5efd1bdbadc849d1600606fde79.
-Use the mathematical and certificate inputs of sym5-griffiths-density,
-sym5-griffiths-exceptional and sym5-griffiths-level3 as stated, with
-the separate C1391 local input as specified below. Assume OpenAI's
-claimed Theorem A. No verification of that proof is asserted.
+
+*Inputs for rational j.* Assume an algorithm listing all rational points
+on smooth projective geometrically integral curves of genus >= 2 over Q.
+Below we derive this conditionally from the prescribed-constant clause of
+the claimed Theorem A, including termination and soundness of its search.
+We have not verified that proof. No higher-dimensional case is needed here.
+
+Import the cycle, specialization, certificate, monodromy, gonality and
+image results of sym5-griffiths-density and sym5-griffiths-exceptional
+as stated. The reduced level-three choice uses sym5-griffiths-level3.
+Identifying the individual cover and computing the content use the
+integral comparison of sym5-griffiths-exceptional.
+
+For a coefficient prime \(\ell\nmid30\), write \(c_\ell\) for the family
+class and \(b_\ell\) for its geometric restriction. Let \(W_\ell\) consist
+of admissible parameters of degree at most four whose specialization
+vanishes over their own field. The finite vanishing exclusion requires
+\(b_\ell\ne0\). Otherwise every such parameter belongs to \(W_\ell\).
+At 7 nonvanishing follows from prop:c7.
+At 31 and 43 we additionally assume C1391's extended detector and
+respective finite computations at 37.
 
 1. For 7 one can compute a finite set of rational j containing
-   \(\Sigma_7\) of seven.tex. Outside it the conclusion requires non-CM
-   and surjective mod 7 for an elliptic curve over Q of that j.
+   \(\Sigma_7\) of seven.tex. Outside it 7 works for every non-CM
+   E/Q of that j with surjective mod-7 representation.
 2. For each of 31 and 43 one can compute a finite set containing
-   \(\Sigma_\ell\) of cofinite.tex. Outside either set the corresponding
-   prime works without any condition on rational j. Thus one can take
-   the intersection. For each successful prime and every E/Q of that j
-   some root w of \(P_j=(X+27)(X+3)^3-jX\) carries \(\ell\)-certificates
-   at degree-one places of Q(w) over a set of rational primes of positive
-   lower density. In particular for every E' over a number field of
-   that j, \(\Pi\mathrm{Griff}^3(E'^5_k)_{\mathbb Q}\) is infinite-dimensional
-   for both \(k=\overline{\mathbb Q},\mathbb C\).
+   \(\Sigma_\ell\) of cofinite.tex. Outside its set that prime works
+   for every E/Q of that j. Outside the intersection at least one works,
+   with no further hypothesis on rational j.
 3. In fact one can compute those defined sets exactly, with either
    specified choice of the level-three set below. These are exclusions
    from sufficient criteria. None computes the exact failure set of
    infinite-dimensionality. A naive height bound is the maximum of 1
    and the heights max(|a|,b) of the resulting reduced j=a/b, b>0.
-   No numerical bound, list of exceptions or practical runtime is claimed.
 
-For the three conclusions only effective rational points on curves
-over Q are needed. The closeout gives an additional result under
-Theorem A through dimension four, computing all \(W_\ell\), including
-nonrational j. Two independent constructions supply the cover input.
-The finite family suffices for (1) and (2). The integral construction
-selects the actual cover for (3).
+For each successful pair \((E,\ell)\) in (1) or (2), some root w of
+\(P_j=(X+27)(X+3)^3-jX\) carries \(\ell\)-certificates at degree-one
+places of Q(w) over a set of rational primes of positive lower density.
+Thus for every E' over a number field of that j,
+\(\Pi\mathrm{Griff}^3(E'^5_k)_{\mathbb Q}\) is infinite-dimensional
+for both \(k=\overline{\mathbb Q},\mathbb C\).
+
+*Scope and cost.* The finite family suffices for containment in (1)–(2).
+Equality in (3) uses the integral construction to identify the cover.
+The separate bounded-degree lemma below lists \(W_\ell\) even for
+nonrational j when \(b_\ell\ne0\), assuming Theorem A through dimension
+four. This includes 7, 31 and 43 under the inputs above.
+
+The five explicit values and a genus-three test input are available now.
+The family search counts \(\ell^{12}\) geometric classes before descent,
+and the fourth configuration cover has degree \(\ell^{24}\) per torsor.
+The proof search has no supplied cost bound. We give no implementation,
+numerical height bound or complete list of exclusions.
 
 * What the December claim gives
 
@@ -97,6 +120,27 @@ and independence up to the known genus (Hilbert polynomial). Regular
 local tuples, transition relations, generating loci and chart covers
 are finite polynomial tests. No rational base point is required.
 
+** Smallest useful test for the curve algorithm
+
+Use the genus-three sheet curve \(Y:z^2=P_8(h)\) of sym5-griffiths-level3,
+lines 68–74. Its projection to the j-line and row 7 are described below.
+Embed by \([S^4:S^3T:S^2T^2:ST^3:T^4:Z]\) with \(h=T/S\),
+\(Z^2=S^8P_8(T/S)\). Use the rational normal quartic minors on
+the first five coordinates and write the homogeneous octic as a
+quadratic in those coordinates. They cannot all vanish. The S and
+T charts are the two smooth double-cover charts by squarefreeness.
+A generating basis of differentials is
+\(dh/z,h\,dh/z,h^2dh/z\), \(z=Z/S^4\). At a simple branch point
+use \(dh/z=2dz/P_8'(h)\), and at infinity use \(1/h,z/h^4\).
+The canonical map is the quadratic Veronese of the base. The
+Theorem A input is now explicit, using schematic closure of the
+projective curve over Z. A first check on any returned cut is inclusion of
+both points at h=0 (z=±3645) and both at infinity (z/h^4=±5).
+All four map to the cusp. Factor the cut and project via \(J_3(y)\),
+then test actual row-7 lifts. This tests the rational-point step
+without a giant torsor. Checking these four points alone cannot
+certify that a proposed cut works.
+
 * Shared finite part and level three
 
 Use setting.tex Lemma 3.1, criterion.tex Lemmas 6.1–6.3 and
@@ -148,10 +192,18 @@ cubic's quadratic coefficient, hence is 7-integral with constant
 term zero modulo 7. But \(P_j(0)=729\) is a unit. This excludes
 the entire orbit without assuming j is 7-integral.
 
-For the original \(\Sigma^{(3)}\) add finite j-images of all eight
-\(X_H(\mathbb Q)\) in Theorem 7.6. For the reduced choice use just
-rows 1,4,7 of genera 257,99,1449 by sym5-griffiths-level3, Theorem
-label thm:five and Corollary cor:sigma. The reduction is for non-CM j.
+Write \(I_r\) for the finite j-images of \(X_{H_r}(\mathbb Q)\) in
+Theorem 7.6. The two choices of \(\Sigma^{(3)}\) satisfy
+\[
+ B\subseteq L_{\rm red}=B\cup I_1\cup I_4\cup I_7
+ \subseteq L_{\rm full}=B\cup\bigcup_{r=1}^8 I_r
+ \subseteq L_{\rm red}\cup\Sigma_{\rm CM}.
+\]
+Indeed off B at non-CM j, sym5-griffiths-level3 (thm:five, cor:sigma)
+eliminates the other five rows. Rows 1,4,7 have genera 257,99,1449.
+The choices may differ at CM values. For exact computation retain CM
+images of every row in the chosen definition.
+
 To build these curves, split \(P_j(y(h))\) over Q(j), then adjoin
 square roots of \(P_8(h_i)\) for all twelve roots. This is the arithmetic
 normal closure \(\Omega\), since \(D/P_8\) is a square. Compute the
@@ -208,11 +260,20 @@ reduction injectively. In particular \(b_{\ell,t}\ne0\). Here 37 is
 1 mod 3, so this is *not* an ell-certificate in Definition 4.1 of
 sym5-griffiths-density. Only the localization is needed.
 
-By torsor.tex Theorems 4.6 and 4.10 this gives \(c_\ell\ne0\) and
-geometric \(b_\ell\ne0\) (the geometric module has no invariants).
-Proposition 5.4(3) in integral.tex then excludes divisibility of
-\(\eta\) by ell. Both primes are 3 mod 4 and >= 23, so meet every
-prime condition in cofinite.tex Theorem 10.1. Either input alone works.
+Each nonzero specialization implies \(c_\ell\ne0\) by torsor.tex
+Theorem 4.6. For any coefficient prime the geometric module has no
+invariants (monodromy at 5 acts by -1), so inflation–restriction gives
+injective restriction. Comparison up to a unit in integral.tex,
+Proposition 5.4(3), gives the test
+\[
+ c_\ell\ne0\quad\Longleftrightarrow\quad b_\ell\ne0
+ \quad\Longleftrightarrow\quad \eta\notin\ell H
+ \quad\Longleftrightarrow\quad \ell\notin P_\eta ,
+\]
+where \(H=H^1(U(\mathbb C),\mathbb T)\) is free over \(\mathbb Z[1/30]\)
+by Theorem 5.5.
+Both 31 and 43 are 3 mod 4 and >= 23, so each separately meets every
+prime condition in cofinite.tex Theorem 10.1.
 
 For \(\ell=31,43\) compute \(N_\ell\) by largeprimes.tex. Take the
 Borel and both Cartan normalizers, and include full scalar preimages
@@ -255,24 +316,24 @@ the indicated twist. We need no conjectural algorithm for arithmetic
    18 coordinates, coboundaries have dimension six since monodromy
    at 5 acts by -1. The same vanishing of invariants makes every
    equivariant automorphism trivial.
-2. Enumerate multiplication tables and actions over number fields
-   on free modules of rank \(\ell^6\) over
-   \(L[t,1/(t(t-5)(t+27))]\). This base is a PID. Test the algebra
-   axioms, unit discriminant, action axioms and the torsor isomorphism
-   \(A\times T\to T\times T\) over U. Test geometric equivariant
-   isomorphism on the generic fibre. Split the finite algebras over
-   \(\overline{\mathbb Q}(t)\) in a common finite extension and test
-   the finite bijections respecting Galois and the action. This is
-   effective by absolute polynomial factorization and primitive
-   elements (or factor the finite generic isomorphism scheme and
-   test for a degree-one factor over the geometric function field).
-   Generic isomorphisms extend by normality. Keep one per class and
-   stop at the exact count. Every geometric model and action has
-   finitely many algebraic coefficients.
+2. Dovetail over number fields L and multiplication tables with
+   actions on free modules of rank \(\ell^6\) over the PID
+   \(L[t,1/(t(t-5)(t+27))]\). At stage n test all encodings of
+   length <= n over a fixed finite alphabet, including the field
+   polynomial and table coefficients. Test the algebra axioms, unit
+   discriminant, action axioms and torsor isomorphism
+   \(A\times T\to T\times T\) over U. For each comparison form the
+   finite étale generic scheme of equivariant isomorphisms. Test for
+   a degree-one factor of its algebra over \(\overline{\mathbb Q}(t)\)
+   by primitive elements and absolute polynomial factorization, keeping
+   t transcendental. A point over an algebraic closure of the whole
+   function field would give no test. Generic isomorphisms extend by
+   normality. Keep one per class and stop at the exact count. Every
+   geometric model and action has finitely many algebraic coefficients.
 3. Pass to a common Galois field L of definition. Test each class
-   against its conjugates. For a fixed class, the unique geometric
-   equivariant isomorphisms to its conjugates are defined over L
-   by uniqueness, and satisfy the cocycle identity for the same
+   against its conjugates. For Galois-fixed classes only, the geometric
+   equivariant isomorphisms to conjugates are defined over L
+   by uniqueness and satisfy the cocycle identity for the same
    reason. Compute them by enumeration over L or generic splitting,
    and descend by taking semilinear invariants (ordinary finite
    Galois descent). The descended model is unique up to isomorphism.
@@ -280,7 +341,8 @@ the indicated twist. We need no conjectural algorithm for arithmetic
    of each scalar line since rescaling the action preserves the
    underlying cover. At most \((\ell^{12}-1)/(\ell-1)\) remain.
 
-The resulting list contains the cover of \(c_\ell\) up to isomorphism.
+When \(b_\ell\ne0\) this list contains the cover of \(c_\ell\) up to
+isomorphism.
 Every retained torsor satisfies the *same* gonality bound. In fact
 the proof of Theorem 4.10 uses only a nonzero geometric class,
 irreducibility and the vanishing of \(H^1(\mathrm{SL}_2,A)\) by
@@ -301,10 +363,11 @@ It uses integral.tex:1–115,156–177, including its comparison up to
 a unit. No period approximation is involved.
 
 - Construct the algebraic maps \(h_i:\mathcal S\to X=R^5_U\)
-  over U. The marking space is \(s^2=t\). Impose the coefficients
-  of the pencil on a universal line in the Grassmannian. On the
-  dense recipe open use the two conic intersections, their indicated
-  images and elliptic sum (torsor.tex:11–86, sym5-griffiths-density
+  over U. On the whole marking space \(s^2=t\) impose vanishing of
+  the coefficients of \((s-1)p_3+6g_3\) on a universal line in the
+  Grassmannian. At \(s=1\) this gives \(g_3=0\). On the dense recipe
+  open use the two conic intersections, their indicated images and
+  elliptic sum (torsor.tex:11–86, sym5-griffiths-density
   Appendix B). Close the graph of each edge map over the whole
   marking space by elimination and saturation. Proposition
   prop:edge-family guarantees an extension, hence the closure is
@@ -357,9 +420,10 @@ a unit. No period approximation is involved.
   \(H^5\) of a fibre on each interval by suspension. Explicitly
   extend a fibre class using the inverse restriction isomorphism
   on the interval and cup with the relative interval generator.
-  Transport is given by the two endpoint restrictions. The
-  ambiguity of the lift is the connecting map from vertex
-  \(H^5\), precisely the cellular coboundary with this transport.
+  For \(e:u\to v\), use terminal fibre coordinates. Transport
+  \(L_e\) is inverse restriction at u followed by restriction at v.
+  The connecting map from vertex \(H^5\) changes the lift by the
+  cellular coboundary \(a_v-L_e a_u\).
   This is the two-column skeletal description of the Leray edge
   class (the bundle is trivial over each edge). Apply P of
   integral.tex on fibre \(H^5\) via the multiplication and
@@ -367,10 +431,12 @@ a unit. No period approximation is involved.
   is \(\eta\). Smith reduction over \(\mathbb Z[1/30]\) in the
   free quotient of Theorem 5.5 even computes its content and
   therefore the entire finite \(P_\eta\) in principle.
-- Reduce modulo ell. On a spanning tree trivialize transports and
+- Test divisibility first. If \(b_\ell=0\), injectivity gives the
+  neutral torsor directly. For \(b_\ell\ne0\), reduce modulo ell.
+  On a spanning tree trivialize transports and
   kill the tree cochain by changing origins. On each remaining
-  oriented edge use the linear transport and translate at the
-  target by its cochain entry (reverse via inverse affine map).
+  oriented edge with entry \(b_e\) use \(x\mapsto L_e x+b_e\)
+  at the target and the inverse affine map for the reverse edge.
   This computes the permutation triple of the torsor by the
   local-system description of \(H^1\). The comparison unit and
   a common sign merely conjugate by a scalar. Changes of origins
@@ -381,20 +447,24 @@ a unit. No period approximation is involved.
   over the *same* graph by connected components over each closed
   interval and endpoint matching, and test simultaneous permutation
   conjugacy. Existence over Q is supplied by Theorem 4.6. A match
-  is an isomorphism over C by [[https://www.math.columbia.edu/~haodong/et.pdf#page=43][Riemann existence]] (SGA 1 XII, 5.1).
+  is an isomorphism over C by Riemann existence
+  ([[https://arxiv.org/pdf/math/0206203#page=267][SGA 1, Exposé XII, Théorème 5.1]]).
   It exists over the algebraic closure by the finite generic
   isomorphism test or by descent of finite polynomial data.
-  There is no twisting ambiguity even after forgetting A.
+  After forgetting A, equivariant uniqueness no longer suffices.
   A geometric deck transformation centralizes all translations,
   hence is a translation itself, and centralizing the linear group
   forces it to be zero. The unique isomorphism descends to Q.
-  Thus the search stops with the right arithmetic cover whenever
-  \(b_\ell\ne0\). For a zero geometric class inflation–restriction
-  instead gives the neutral torsor directly.
+  Thus the search stops with the right arithmetic cover.
 
-This construction also permits selection of an eligible prime without
-C1391, using nonvanishing at 7 and the computed content. It does not
-supply the numerical content here.
+*Without C1391.* The assertion at 7 keeps its hypotheses. Since
+\(b_7\ne0\) forces \(\eta\ne0\), compute the finite set \(P_\eta\).
+Search increasing primes \(\ell\ge23\), \(\ell\equiv3\pmod4\) outside
+\(P_\eta\). Infinitely many primes are 3 mod 4, so the search stops.
+Use largeprimes.tex for that prime and the same construction below to
+obtain an unrestricted rational-j exclusion. We have not run this
+search or computed the content. It gives no advance guarantee for
+31 or 43.
 
 * Fixed-field reduction and omitted fibres
 
@@ -453,9 +523,10 @@ Infinity is outside the question. For a superset one can just
 adjoin the deleted finite rational values. Do not infer vanishing
 from a rational boundary point of a normalized configuration curve.
 
-Write \(L=\Sigma^{(3)}\) for either choice above and \(Z_\ell\)
-for this rational vanishing image. With the finite family instead,
-use the union of its images, which is finite and contains \(Z_\ell\).
+For \(b_\ell\ne0\) write \(Z_\ell=J_3(W_\ell)\cap\mathbb Q\) for
+this rational vanishing image and \(L=\Sigma^{(3)}\) for either choice.
+For the finite family use the union of its images, which is finite
+and contains \(Z_\ell\).
 At seven the required exclusion is \(L\cup Z_7\). At each larger
 prime it is
 \[
@@ -470,37 +541,17 @@ seven.tex:8–26 and cofinite.tex:1–30. For 31 and 43 the image
 hypothesis follows by construction. The two successes need not
 share a root or a certificate prime.
 
-* Smallest useful test
-
-Start with Y, which avoids even normalization of a singular quartic.
-Embed by \([S^4:S^3T:S^2T^2:ST^3:T^4:Z]\) with \(h=T/S\),
-\(Z^2=S^8P_8(T/S)\). Use the rational normal quartic minors on
-the first five coordinates and write the homogeneous octic as a
-quadratic in those coordinates. They cannot all vanish. The S and
-T charts are the two smooth double-cover charts by squarefreeness.
-A generating basis of differentials is
-\(dh/z,h\,dh/z,h^2dh/z\), \(z=Z/S^4\). At a simple branch point
-use \(dh/z=2dz/P_8'(h)\), and at infinity use \(1/h,z/h^4\).
-The canonical map is the quadratic Veronese of the base. The
-Theorem A input is now explicit, using schematic closure of the
-projective curve over Z. A first check on any returned cut is inclusion of
-both points at h=0 (z=±3645) and both at infinity (z/h^4=±5).
-All four map to the cusp. Factor the cut and project via \(J_3(y)\),
-then test actual row-7 lifts. This tests the rational-point step
-without a giant torsor. Checking these four points alone cannot
-certify that a proposed cut works.
-
-* Closeout (ej + tt)
 ** A smaller computable exclusion for the same criterion
 
-The union over *some* vanishing root in cofinite.tex overcounts.
+The union over *some* vanishing root in cofinite.tex can overcount.
 Start with the intersection at 31 and 43. For each non-CM candidate
 j test all three primes including 7 for surjectivity by the splitting
 field of torsion of the displayed j-model. For each root orbit of
 \(P_j\) test admissibility, (b)–(d), and the four-cycle in its own
 stabilizer by splitting the three y-preimages and adjoining their
-sheet square roots over Q(w) as in criterion.tex Lemma 6.3. Use D
-itself where defined. Test nonvanishing by absence of a rational
+sheet square roots over Q(w) as in criterion.tex Lemma 6.3. Keep the
+radicals labelled by h even if values coincide. Use D itself where
+defined. Test nonvanishing by absence of a rational
 lift over Q(w) on the actual cover. Delete j as soon as the conditions
 of cor:route hold together for one pair (ell,w). For fixed prime
 bounds use that prime alone. This also rechecks omitted fibres
@@ -510,17 +561,17 @@ one prime. Thus for the three-prime test one can compute *exactly*
 the residual non-CM failures of this sufficient route. It need not
 be an exact obstruction even to other certificate arguments.
 
-** Beyond rational j — effective bounded-degree points
+* Beyond rational j — effective bounded-degree points
 
-Here use Theorem A through dimension four, beyond its curve case.
-The following general lemma explains why a varying discriminant
-need not obstruct even the full \(W_\ell\).
+*Stronger hypothesis.* Assume the prescribed-constant algorithm of
+Theorem A on smooth projective geometrically integral varieties over Q
+through dimension d. We still use only rational points (r=1).
 
-Let X/Q be a smooth projective geometrically integral curve with
-geometric gonality strictly greater than 2d. Under Theorem A through
-dimension d one can list all closed points of X of degree <= d.
-The gonality bound is a promise. No effective proof of that bound
-or Mordell–Weil generators are inputs.
+*Lemma.* Let X/Q be a smooth projective geometrically integral curve
+of geometric gonality strictly greater than 2d, with d a positive integer.
+One can list all closed points of X of degree <= d. The gonality bound
+is a promise. No effective proof of that bound or Mordell–Weil generators
+are inputs.
 
 *Geometry.* For \(1\le e\le d\) work in \(\mathrm{Sym}^e X\).
 Every positive-dimensional geometric integral subvariety has
@@ -592,15 +643,31 @@ in Theorem B. Decompose the resulting invariant divisors into
 closed points by finite algebra. Conversely each closed point of
 degree e supplies such a divisor of degree e. This proves the lemma.
 
-Apply it with \(X=\bar T_\ell\) for the actual cover and d=4,
-since gonality >= 10. Keep points over admissible w with equal
-residue degree upstairs and downstairs. Equality is equivalent
-to equality of the nested fields. Project and include conjugates.
-This computes *all* \(W_\ell\) of gonality.tex:159–173, even for
-nonrational j. It makes no claim for unrestricted degrees. The
-curve-only argument above is shorter and needs less of the claim.
+** Application to the vanishing set
 
-** Mystery ledger
+Take d=4. Extend the notation of gonality.tex:159–173 to every
+coefficient prime by the same formula
+\[
+ W_\ell=\{w\in U(\overline{\mathbb Q})\text{ admissible}:
+          [\mathbb Q(w):\mathbb Q]\le4,\ b_{\ell,w}=0\}.
+\]
+
+- If \(b_\ell\ne0\), the actual cover has geometrically integral
+  completion \(X=\bar T_\ell\) of gonality >= 10. Apply the lemma
+  through dimension four. Keep points above admissible w with equal
+  residue degrees upstairs and downstairs. The fields are nested, so
+  equality of degrees gives precisely a lift over \(\mathbb Q(w)\).
+  Project and include conjugates. This lists the whole finite
+  \(W_\ell\), including parameters with nonrational j. The case
+  applies to 7, 31 and 43 under the stated inputs.
+- If \(b_\ell=0\), injectivity gives \(c_\ell=0\). Every admissible
+  specialization vanishes, so \(W_\ell\) consists of *all* admissible
+  parameters of degree <= 4, already infinite over Q. Even the rational
+  j-image is infinite since \(J_3\) is nonconstant. Testing divisibility
+  of \(\eta\) decides this branch in principle without Theorem A.
+  No such coefficient prime is exhibited.
+
+* Mystery ledger (ej + tt)
 
 - Settled. A finite arithmetic family is recoverable with a stopping
   count because the geometric invariant space vanishes. Selecting
@@ -612,8 +679,8 @@ curve-only argument above is shorter and needs less of the claim.
   The explicit finite part B collapses to five values by conjugacy
   and a cubic reduction modulo 7.
   The resolvent genus estimate follows from moving divisors. The
-  separate symmetric-power argument removes even the rational-j
-  restriction if higher-dimensional Theorem A is granted.
+  symmetric-power argument removes the rational-j restriction for
+  \(b_\ell\ne0\) under Theorem A through dimension four.
 - Settled. Neither p=37 nor a bounded H1 sieve supplies the sought
   density conclusion by itself. The former supplies two eligible
   coefficients, the latter remains a useful finite check.
