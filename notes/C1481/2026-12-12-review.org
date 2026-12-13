@@ -114,3 +114,25 @@ instances. Clicked each thumbnail and return link with details initially
 closed and initially open. Public placement awaits a real destination.
 The live demo and all comparative timings remain outside this paper.
 See [[file:opus.org][Opus checks]] and [[file:astra-review.org][Astra's source record and mathematical report]].
+
+** Editorial disposition · 13 December
+:PROPERTIES:
+:ID: org:01a26e33-d1ff-74c5-9d39-843121bb2f38
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+The cold reports at =81da8a001= identify the intended question and
+audience. No mathematical blocker. Protect the two-slot discrepancy,
+M=3 reversal, projection warning, lift failure and final triple root.
+The common powers transform remains the central explanation.
+
+- Accept literary major comment on the abstract. Identify the draw
+  probabilities and one rational linear combination explicitly. Keep
+  the bit bound attached to the specialization so h has no hidden role.
+  Update the README lede in lockstep.
+- Accept Astra P1 and the same literary observation. Use n=6 for 11
+  and retain the five-path round trip separately. Check 6<11≤12.
+- Keep the reciprocal proof for self-containment. Trim the two
+  defensive sentences after the receiver example. No claim changes.
+  Keep net prose growth under 5%, compare the protected material,
+  rebuild and compare reader routes before closing.
