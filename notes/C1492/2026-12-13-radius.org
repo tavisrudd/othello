@@ -8,7 +8,7 @@
 
 Use [[file:regional.org][the polarity experiment]]. One draw has weights
 $e^{\psi+\eta}, e^{\psi-\eta}, 1$, observed either in full or with
-the first two outcomes merged. The parameters satisfy $|\psi|\le b$
+the first two outcomes merged. Use n independent draws. The parameters satisfy $|\psi|\le b$
 for fixed $b>0$, $|\eta|\le a_n\to0$. A reconstruction takes the
 n merged labels to a random vector of n full outcomes. It may use
 joint randomness, and need not preserve the input labels. Write
@@ -146,7 +146,8 @@ Taking the difference of the two threshold probabilities proves
 The case of equal endpoints is exact. Compactness of the scaled
 range gives uniformity, including ties at integer thresholds.
 
-For each m=k+1, insert (3) into (2). The uniform error after summing
+For a=0 the singleton has radius zero directly. For a>0 and each
+m=k+1, insert (3) into (2). The uniform error after summing
 and dividing by m is still $o(1)$ independently of k. The function
 $2\Phi(d/2)-1$ increases and is concave for $d\ge0$. Hence k equal
 gaps spanning the interval maximize the limiting expression, and
@@ -197,8 +198,9 @@ conditional TVs because the pattern probabilities agree.
 Fix k and take k+1 equally spaced values from $-a_n$ to $a_n$.
 Apply the union lower bound of (2) to the common output law.
 Each neighboring TV tends to $2\Phi(z/k)-1$ by (3) and bounded
-convergence along subsequences. Thus every kernel has limiting
-lower error at least the kth term of (1). Maximizing over k proves
+convergence along subsequences. The finite-n lower bound is independent
+of the kernel and hence applies to $\Delta_n$ before taking the
+lower limit. This gives at least the kth term of (1). Maximizing over k proves
 (1). No independence of reconstructed signs was imposed.
 
 * Reading the curve

@@ -1,0 +1,160 @@
+#+title: C1492 · Constructing an optimal reconstruction by retaining the longest intervals
+
+* One center with an independently checkable obstruction
+:PROPERTIES:
+:ID: org:01a26e7b-1f9b-71cd-a983-1b0aa182cb15
+:ADDED: [2026-12-13 Sun 01:18]
+:END:
+
+In [[file:2026-12-13-radius.org][the ordered radius lemma]] let the input be n distributions
+$p_1,\ldots,p_n$ on d outcomes. For each x the entries $p_i(x)$
+increase and then decrease, with either part possibly empty and
+ties allowed. The peak position may depend on x. The aim is one
+law q minimizing $\max_i{\rm TV}(q,p_i)$, with TV half the sum
+of absolute differences. The following argument constructs both
+q and a list of indices proving its optimality. It needs neither a
+linear programming subroutine nor an assumed unique center.
+
+Draw $H_i$ under the probability heights in the d outcome columns.
+Give the columns unit width. In each column cut horizontally at
+each input height, including zero at the base. The nonempty strips
+have weights equal to their heights. A strip occurs in a nonempty
+interval of indices $[l,r]$. Ignore boundaries of zero area.
+There are at most nd strips. If the interval property fails,
+the proof below is inapplicable.
+
+To test radius $\lambda\in[0,1]$, demand coverage $b=1-\lambda$
+at every index. Buy parts of strips at unit cost per unit area.
+A center covers $1-{\rm TV}(q,p_i)$ by intersection with $H_i$,
+and can buy at most area one. In the other direction, any purchase
+of area at most one meeting all demands yields a center. Slide the
+purchased parts to the bottom of their columns, keeping their total
+height in each. Every covered area can only increase, since the
+$H_i$ start at zero. Add any missing probability mass. Thus the
+test is equivalent to a capacitated fractional interval cover.
+
+* Buy only when short
+:PROPERTIES:
+:ID: org:01a26e7b-1f9b-71cd-a983-1b09f780c825
+:ADDED: [2026-12-13 Sun 01:18]
+:END:
+
+Scan indices from left to right. If the current purchased area in
+$H_j$ is below b, buy the deficit from the unused portions of strips
+covering j, in decreasing order of their right endpoints. The last
+purchase can be fractional. The available total area at j is one.
+Never refund a purchase. Expired portions still count toward cost.
+Let $L_j$ be the total purchased through j and put $L_0=0$.
+Then
+\[
+ L_j=\max\left(L_{j-1}, b,
+       \max_{i<j,\ i\ge1}\{L_i+b-|H_i\cap H_j|\}\right).       \tag{1}
+\]
+
+For the lower inequality every strip bought by i that remains at
+j also covers i, by consecutiveness. So at least
+$L_i-|H_i\cap H_j|$ of that cost cannot meet the demand at j.
+The other two lower bounds are immediate. The same reasoning
+applies to any cover that buys only at covered indices. Any given
+cover can be put in this form by buying every part at its first
+index. This proves by induction that (1) is a lower bound for every
+cover's total cost at the last step.
+
+For equality, if the scan buys nothing at j, use $L_{j-1}$. If
+it buys and no earlier purchase has expired, the new total is b.
+Otherwise let i be the last earlier index at which it bought a
+positive portion expiring strictly before j. At i it exhausted
+all strips covering both i and j, because they last longer than
+that portion. Their area is exactly the part bought through i
+still present at j. Everything bought later through j is present
+at j by the choice of i. The new total equals
+$L_i-|H_i\cap H_j|+b$. This proves (1).
+
+Since $|H_i\cap H_j|=1-d_{ij}$ with $d_{ij}={\rm TV}(p_i,p_j)$,
+unrolling (1) gives
+\[
+ L_n=\max\left(0,
+  \max_{i_1<\cdots<i_m,\ m\ge1}
+  \left\{1+\sum_{a=1}^{m-1}d_{i_a,i_{a+1}}-m\lambda\right\}
+              \right).
+\]
+Thus the optimum radius is the largest path weight divided by its
+number of vertices. Scanning at this radius and bottom-aligning the
+purchases produces a center. The path independently certifies the
+lower bound by the area of its union. The preceding quantile argument
+in the radius note supplies a second proof.
+
+* A five-column example with a fractional purchase
+:PROPERTIES:
+:ID: org:01a26e7b-1f9b-71cd-a983-1b08149e3e8f
+:ADDED: [2026-12-13 Sun 01:18]
+:END:
+
+Take three uniform laws on successive windows of three outcomes,
+$123$, $234$, $345$. Each positive entry is $1/3$. Neighboring TV
+distances are $1/3$ and the end distance is $2/3$. The best path
+uses only the ends, giving radius $1/3$. The three-vertex path
+gives $2/9$. The scan needs coverage $2/3$. At the first index buy
+columns 3 and 2. At the second both remain. At the third buy column
+4. The center is uniform on 234. This first check needs no split.
+
+For a strict three-alternative obstruction take the following rows.
+\[
+ \begin{pmatrix}
+   1/2&1/4&1/4&0&0\\
+   0&0&1/4&3/4&0\\
+   0&0&1/4&0&3/4
+ \end{pmatrix}.
+\]
+All distances are $3/4$. Any pair gives only $3/8$, whereas the
+three-vertex path gives $1/2$. Buy the shared quarter of column 3
+and a quarter of column 1 at the first index. Then buy a quarter
+each of columns 4 and 5 as they appear. These purchases give total
+one, and the center $(1/4,0,1/4,1/4,1/4)$ has overlap one half
+with every row. There is no need to choose the largest atom first.
+A fractional choice affects the center, while the path fixes its radius.
+
+* An exact algorithm with rational inputs
+:PROPERTIES:
+:ID: org:01a26e7b-1f9b-71cd-a983-1b07a2f5391d
+:ADDED: [2026-12-13 Sun 01:18]
+:END:
+
+Assume a common positive integer denominator D for all probabilities.
+Each $d_{ij}$ is an integer multiple of $1/D$ by the intersection
+formula. The winning slope is a fraction $a/(mD)$ with $1\le m\le n$.
+Two distinct possible slopes are separated by at least $1/(n^2D)$.
+Take as the upper endpoint 1, and check zero first. If zero is
+infeasible, bisect this interval with the scan until its length is
+strictly below that separation. Keep the largest tested infeasible
+endpoint. At that endpoint any violated path must have optimal slope
+since it lies above the lower endpoint and no higher than the upper
+one. Recover one such path from (1) and recompute the optimal slope
+exactly. Run the scan once more there to obtain q. If zero is feasible
+all rows agree, so use the first row and a single vertex.
+
+Sorting each column gives all its distinct heights and interval
+endpoints in $O(nd\log(2n))$ comparisons. Add indices in order of
+decreasing height, maintaining the minimum and maximum active index
+and counting ties together to detect any gap. A priority queue of
+unused strips keyed by last index and a bucket of bought area expiring
+at each index implement the scan in $O(nd\log(2nd))$ operations.
+Discard expired unused strips when they reach the top. Apart from
+one partial purchase per index every removal consumes a strip.
+With $O(\log(2nD))$ bisection tests the scan cost is
+$O(nd\log(2nd)\log(2nD))$ operations.
+
+To produce the path within this bound, record the last buying index
+of any purchased portion as it expires, maintaining the largest such
+index so far. Each partial purchase has its own expiration record.
+When a new purchase occurs store that largest expired index as
+predecessor, or start a new path if none exists. If no purchase
+occurs copy the previous path by reference. These are precisely
+the cases proving equality in (1). One can also check the result
+with the slower recurrence itself. At a dyadic test all strip
+amounts and totals share the denominator D times the dyadic
+denominator. At the final test use mD. Totals are at most n.
+Thus arithmetic on amounts needs $O(\log(2nD))$ bits. This counts
+operations after specifying D and reading the arrays. For unrelated
+denominators the cost of forming a common denominator and its bit
+length must be charged separately. No runtime comparison is implied.
