@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1480
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants one maximum-impact release of the banked algorithms and related mathematics, led by concrete AI demos alongside RF, with visual guides and real-scale comparisons.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e12-8f48-7369-aca8-c4fd8b372855
+:ADDED: [2026-12-12 Sat 23:23]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 23:24]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1480 — Coordinate the held-back mathematics and algorithms with the Ergodis demo release
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e12-8f48-7369-aca8-c4fcc219ab1e
+:ADDED: [2026-12-12 Sat 23:23]
+:END:
+
+Tavis wants all the private algorithms held for Ergodis and their
+mathematics released together. Give AI first billing and retain RF.
+See [[file:../main/sequence.org][authored sequence]] and [[file:../C1479/index.org][C1479]]. Coordinate with
+[[file:~/src/ergodis-private/notes/C1669/index.org][Ergodis C1669]] and [[file:~/src/ergodis-private/notes/C1673/index.org][Ergodis C1673]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e12-8f48-7369-aca8-c4fb9828248a
+:ADDED: [2026-12-12 Sat 23:23]
+:END:
+
+Own =notes/C1480/= and the release entry in =notes/main/sequence.org=.
+The paper cards own manuscripts and evidence. Opus owns architecture
+and implementation in Ergodis and its demos. Tavis controls publication.
+Close after reconciling the held inventory, documented decisions for
+each item and a checked release manifest or explicit disposition.
+
+* TODO Coordinate the held-back mathematics and algorithms with the Ergodis demo release
+:PROPERTIES:
+:ID: org:01a26e12-8f48-7369-aca8-c4faa5bcf995
+:ADDED: [2026-12-12 Sat 23:23]
+:END:
+
+Map results to reader decisions, proofs, demos and evidence. Separate
+checked private derivations from packet leads. Resolve paper boundaries,
+test examples and reconcile software and evidence versions before
+scheduling the announcement. No implementation in Ergodis here.
