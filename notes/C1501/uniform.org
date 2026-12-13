@@ -1,0 +1,156 @@
+#+title: C1501 · A logarithmic overhead for any path count
+#+date: 2026-12-13
+
+* Bound
+:PROPERTIES:
+:ID: org:01a26ecb-2905-710d-93a5-ced160ae0fb4
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+In the model of [[file:upper.org][the sign test]], put $N=n+1$ and choose the least
+nonnegative integer K satisfying $4^K\ge(N+1)^2$. Then the first
+\[
+                      n+3+2K
+\]
+moments suffice for every $n\ge2$. On bounded boxes the inverse
+is uniformly Hölder with the reciprocal of this count as exponent.
+One may always use the shorter of this prefix and the odd-moment
+prefix through $2n+1$ for identification. For $n\le7$ use the
+sharper proof in upper.org. The new overhead over the necessary
+$n+3$ is logarithmic. No optimality of K is asserted.
+
+* A dominant positive scale with a small remainder
+:PROPERTIES:
+:ID: org:01a26ecb-2905-710d-93a5-ced0a0a7a6e4
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+We need a representation of the positive recursion coefficients
+$a_l$ in upper.org. This step uses only finite polynomials and a
+subsequence. For a positive integer m let
+\[
+ f_m(u)=\sum_{j=0}^m {m\choose j}(u/m)^j/j!
+       =\prod_{i=1}^m(1+\alpha_{m,i}u).
+\]
+All $\alpha_{m,i}$ are positive. Indeed
+$f_m(-mx)=e^x(d/dx)^m(e^{-x}x^m)/m!$ by the product rule.
+Integrating against $e^{-x}P(x)$ on the positive half-line gives
+zero for $\deg P<m$ by m integrations by parts. The boundary
+terms vanish by the zero of order m and the exponential decay.
+Unless there are m distinct sign changes, a polynomial having
+only those changes as simple roots contradicts orthogonality.
+
+Order the factors by decreasing $\alpha_{m,i}$. For every fixed
+$l\ge1$, $a_{m,l}=\sum_i\alpha_{m,i}^l$ tends to $a_l$ by taking
+log coefficients, since $f_m$ tends coefficientwise to f.
+Along a subsequence the largest scale tends to $\alpha\le1$.
+It is at least $a_4/a_3=11/16$ in the limit since the ratio of
+consecutive power sums is at most the largest term. Set
+$S_l=a_l/\alpha^l-1$. Then
+\[
+ 0\le S_1\le5/11,\qquad 0\le S_2\le7/121<1/16.
+\]
+The ratio of each remaining scale to the largest is at most the
+square root of the corresponding finite second-moment remainder.
+Thus $S_{l+1}\le S_l/4$ in the limit.
+
+For later use expand
+\[
+ \frac{a_l}{a_{2l}}=\alpha^{-l}\frac{1+S_l}{1+S_{2l}}.
+\]
+The last ratio is 1 plus a signed sum of powers $v^l$, with
+$0\le v\le1$ and total absolute contribution at most
+\[
+                \frac{S_l+S_{2l}}{1-S_{2l}}
+                \le \frac35\,4^{-(l-1)}.                 \tag{5}
+\]
+To interpret the signed sum, first use the finite scales, writing
+$S_{m,l}=\sum_{i>1}(\alpha_{m,i}/\alpha_{m,1})^l$.
+Expand the geometric series in $-S_{m,2l}$ for sufficiently large m.
+The bases v are products of the ratios and their squares, independent
+of l. The sum of absolute contributions is bounded by the finite
+version of the displayed fraction. Apply bounds before taking the
+subsequence limit. Inequality (5) follows from the two initial
+bounds and geometric decay. No exchange of two infinite limits
+or assertion about a limiting enumeration is needed.
+
+* A form with N real roots
+:PROPERTIES:
+:ID: org:01a26ecb-2905-710d-93a5-cecf0a442fea
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Assume $t>t'\ge0$. Put $b=\sqrt{t/\alpha}$ and $r=\sqrt{t'/t}$.
+Define U by its moments, with odd moments zero and
+\[
+ U(Z^{2j})=(-1)^j\frac{1+S_{K+j+1}}{1+S_{2K+2j+2}}
+              \int_r^1 y^{2K+2j+1}\,dy .
+\]
+Write $W=\int_r^1 y^{2K+1}dy$. Use $U/W$ also at $r=1$ by
+continuity. In particular all coefficients extend continuously.
+For $X^2+Y^2=1$, (5) shows that $U((X+YZ)^N)$ differs from
+\[
+                 \int_r^1 y^{2K+1}\Re(X+i yY)^N\,dy       \tag{6}
+\]
+by at most $(3/5)4^{-K}W$. Indeed each finite correction base v
+contributes the same integral with Y replaced by $\sqrt v Y$
+and a signed factor $v^{K+1}$. Its integrand apart from the weight
+has absolute value at most one. Take the finite-scale limit.
+
+Test (6) at $X=\cos\theta$, $Y=\sin\theta$ with
+$\theta=(j+1/2)\pi/(N+1)$ for $j=0,\ldots,N$. Put $p=2K+1$ and
+$A(y)=(-1)^j\Im(X+iyY)^{N+1}$. Then $A(1)=1$ and
+\[
+ 1-A(y)\ge1-|X+iyY|^{N+1}\ge(1-y^2)Y^2 .
+\]
+Integration by parts gives $(-1)^j(N+1)Y$ times (6) as
+\[
+ r^p(1-A(r))+\int_r^1 p y^{p-1}(1-A(y))dy
+ \ \ge\ 2Y^2\int_r^1 y^{p+1}dy\ \ge\ Y^2W .
+\]
+For the last inequality the weighted mean of y is at least its
+value $(p+1)/(p+2)$ at $r=0$. Thus the alternating signed values
+of (6) divided by W are at least $Y/(N+1)\ge1/(N+1)^2$ by the
+chord bound for sine. The error is strictly smaller, uniformly
+even in the limit $r=1$. The N successive intervals therefore
+give N distinct real projective zeros of the form for $U/W$.
+
+* Return to the data
+:PROPERTIES:
+:ID: org:01a26ecb-2905-710d-93a5-cece215b204f
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+For polynomials P of degree at most $n+1$, subtraction of the log
+coefficients gives
+\[
+ I(z^{2K}P)=(-1)^K\,2b^{2K+2}U(P(bZ))
+              +O(\delta)\|P\|_1 .                       \tag{7}
+\]
+Here $\delta$ uses the longer prefix. For $P=z^{2j}$ the coefficient
+on the right before the error is
+$(-1)^{K+j}(a_l/a_{2l})(t^l-(t')^l)/(2l)$ times two,
+where $l=K+j+1$. This equals the required power-sum difference
+divided by $2l$ up to the data error.
+
+Choose Q as in upper.org with k sign changes. Use the real-root
+contraction argument there with $N-2=n-1$ directional derivatives.
+Both signs of the resulting quadratic have a uniform margin over
+all normalized factors and $r\in[0,1]$. Set $M_b=\prod_i(b+r_i)$.
+Choose the direction of negative sign after multiplication by
+$(-1)^K$ for $P=Q(z)(bX+Yz)^2$ in (7). Positivity gives
+\[
+ b^{2K+4} W M_b\le C\delta .
+\]
+Then taking $P=z^2 Q$ gives $\int z^{2K+3}|DQ|\le C'\delta$.
+If $t=t'$ this last inequality follows directly by subtraction.
+The same interval deletion as before gives the bound on sorted
+squared lengths. Since $W\ge(1-r)/(2K+2)$ and $M_b\ge b^k$,
+the estimate also bounds $(\sqrt t-\sqrt{t'})^{2K+k+4}$
+by a constant times $\delta$. The first moment again handles s.
+
+For completeness the odd-only alternative uses $I(z^{2j+1})=0$
+for $0\le j\le n-1$ when the prefixes agree through $2n+1$.
+Test with $\pm z\prod_i(z^2-r_i^2)$, choosing sign to match D.
+The integral is strictly positive unless the sorted lists agree.
+The second and first log coefficients then identify t and s.

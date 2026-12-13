@@ -62,7 +62,7 @@ in absolute value. For $z>0$ let
  I(P)=\int_0^\infty zD(z)P(z)\,dz .
 \]
 In particular $I(z^k)=\sum_i(x_i^{k+2}-y_i^{k+2})/(k+2)$.
-For $t>0$ put $\beta=\sqrt{t+t'}$, $\lambda=t'/\beta^2$ and
+Put $\beta=\sqrt{t+t'}$. For $t>0$ put $\lambda=t'/\beta^2$ and
 $h_j=\sum_{i=0}^j(1-\lambda)^{j-i}\lambda^i$. Define the real functional
 \[
  T(Z^{2j})=(-1)^j\,\frac{a_{j+1}}{2(j+1)a_{2j+2}}h_j,\qquad
@@ -188,7 +188,9 @@ Finally take the two fixed inputs from [[file:lower.org][the fold]] and scale ev
 squared length and both noise eigenvalues by the same $\rho>0$.
 Then H scales by $\rho$. The moment prefixes agree through $n+2$
 and differ at $n+3$ by a nonzero constant times $\rho^{n+3}$.
-Parameter distance scales by $\rho$, proving sharpness at the origin.
+Parameter distance scales by $\rho$, proving uniform sharpness on
+every relative neighborhood of zero. For comparison with zero
+itself each parameter is bounded by the first moment.
 
 * Scope of the method
 :PROPERTIES:
