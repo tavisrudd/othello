@@ -1,0 +1,85 @@
+#+title: C1486 · Which cache answered the query?
+#+date: 2026-12-13
+
+Private handoff to [[file:~/src/ergodis-private/notes/C1680/index.org][Ergodis C1680]]. [[file:proof.org][Proof]] at 371a23b40, T, C, D and H.
+This is an analytic control for tied recovery, with no implementation
+or measurements. Opus owns architecture. Tavis owns disclosure.
+
+* One scalar head, three hypotheses to compare
+:PROPERTIES:
+:ID: org:01a26e41-0858-716f-be44-6556ef984048
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+Probe a synthetic softmax retrieval head with scalar keys in [−1,1].
+The returned value is the key itself, averaged with probabilities
+proportional to mass times exp(qx). Keep δ in (0,1/5]. Set q to
+−1, −1/2, 0, 1/2, 1. These five sites are good in W by C, hence
+in E for three slots since the first five moments include the first
+three and A gives E's upper bound. No small-scale cutoff is needed.
+
+Compare the following pairs separately. Each row is a binary decision
+with equal prior probabilities. Entries in brackets give keys in units
+of δ. The first two rows use equal masses.
+
+| Left | Right | distance | first term of left reply minus right |
+| [−1,−1,2] | [0,0,0] | 2δ matching | 2qδ² |
+| [−1,−1,2] | [−2,1,1] | 2δ matching | 2q²δ³ |
+| [0,2,4] | [1,3,5] | δ transport | −5q⁴δ⁵/16 |
+
+In the last row give the left keys masses (1,10,5)/16 and the right
+(5,10,1)/16. All three distances are exact. The first two follow by
+sorted matching. In the third row the absolute cumulative differences
+on the five gaps are (1,4,6,4,1)/16, summing to one. The first two
+rows have left moments of orders one to three equal to 0, 2δ² and
+2δ³. Reflection keeps the second and negates the third. Expand log Z
+and differentiate. In the last row Z_left−Z_right=(1−exp(qδ))⁵/16.
+The leading terms in the table have uniform remainders O(δ³), O(δ⁴)
+and O(δ⁶), respectively, for |q|≤1. At q=0 both members of each pair
+agree exactly. Other bounded queries cannot change the order.
+
+* A decision with an exact benchmark
+:PROPERTIES:
+:ID: org:01a26e41-0857-7000-8e33-96a83eb06346
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+Ask the observer to identify which member produced the five site means.
+With R independent Gaussian repeats per site of common known standard
+deviation σ, take the nearer vector in Euclidean norm. Projection on the
+line joining the two mean vectors gives exact equal-prior error
+Φ(−√R ||a−b||₂/(2σ)), where a,b are the noiseless five-vectors and Φ
+is the standard normal distribution function. Total calls M=5R. At
+fixed error below one half the required M grows as δ^{-4}, δ^{-6}
+or δ^{-10} as δ shrinks. Halving δ asymptotically multiplies the call
+budget by 16, 64 or 1024. The five-site constants matter. This is a
+two-choice test with known templates. It isolates the obstruction in
+the lower bound without assuming that fitting an unknown cache is easy.
+
+An exact control for a bad design uses two equal scalar keys with
+queries 1 and 2 and centers adjusted as in D. Rescale the keys into
+[−1,1] and probes reciprocally for this separate control. Include zero
+to break the ambiguity. An untied control uses constant values so that
+no number of probes identifies the keys.
+
+* Comparison and boundaries for Opus
+:PROPERTIES:
+:ID: org:01a26e41-0857-7000-8e33-96a77778d6ca
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+- Use identical keys, queries, Gaussian law, precision and total calls
+  across compared decision rules within a row. Record the binary error,
+  uncertainty, repeat counts, preparation, memory and latency separately.
+  Compare a rule using only q=0, a single informative site with the full
+  budget, and the five-site oracle with its exact formula. Keep held-out
+  query residuals distinct from key recovery. A classifier given both
+  templates has information a general estimator lacks.
+- For a free fit report matching in E and W₁ in W, optimizer failures,
+  query coverage, decision errors and residuals on unused sites. Do not
+  claim the estimator attains its asymptotic order from a plotted slope.
+  Stop interpretation if cancellation or optimization error rivals the
+  predicted reply gap. The fifth-order case needs particular care.
+- The separate 72-token compression study in C1680 needs equal-memory
+  controls including overhead, independent regional numerator and
+  denominator bounds, held-out errors and comparison to C1647. This
+  experiment supplies no evidence on that study. Preserve its feature
+  count and elimination cost stop conditions. No conclusion about trained
+  transformer heads, leakage in a deployed system or generic speed.

@@ -1,0 +1,83 @@
+#+title: C1486 · Private visual guide plan
+#+date: 2026-12-13
+
+For a statistical inverse-problems reader. [[file:proof.org][Proof T–H]] at 371a23b40
+and [[file:opus.org][exact scalar control]]. No manuscript, approved scope, baseline PDF
+or public landing destination yet. Reconcile all plates with the approved
+abstract, introduction, labels, byline and verified destination before
+drawing. Main question for the cover and final plate alike is how many
+observations a collision can hide.
+
+* Cover and six plates
+:PROPERTIES:
+:ID: org:01a26e41-0867-74fd-b1dd-6828c232ed55
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+Cover motif (exact example). Pair the triples −1,−1,2 and −2,1,1 in
+units of δ on aligned axes. Their means and spreads agree. Ask which
+probe can distinguish them. Use a provisional private status.
+
+1. /What does the head return?/ Exact example, T and Opus rows one and
+   two. Stack repeated tokens at their true coordinates and mark the
+   barycenter at q=0. Apply q>0 by showing areas proportional to exp(qx)
+   on the same keys. Sum the first three signed power columns. Leave
+   the reader to uncover the first nonmatching column. The split and
+   its reflection agree one order longer than split and center.
+2. /Five gaps, one step of transport./ Visual proof of the distance in
+   Opus row three, H. Draw adjacent unit gaps at scale δ. Stack sixteen
+   equal chips per law, alternating occupied sites. Pair sorted chips.
+   Count crossings per gap, then total their lengths. Use a separate
+   local argument expanding (1−z)⁵ with z=exp(qδ). The reply gap starts
+   at fifth order for q≠0. Can it disappear at all sampled sites?
+3. /Keep the first surviving coefficient./ Local argument, A–C.
+   For the two weighted alternatives divide the partition difference
+   by δ⁵ before sending δ to zero. The polynomial −q⁵/16 survives and
+   its derivative is visible off zero. Show a triangular binomial grid
+   for m=3,d=2 with nodes labeled by their indices. Let the reader
+   eliminate coefficients in degree order. In the eventual paper cite
+   the compact family, small-scale remainder, generic bound and scalar
+   zero count explicitly. The example alone gives no uniform guarantee.
+4. /Try to hide a direction./ Local argument, D. Draw 0, e₁, e₂ and
+   (e₁+e₂)/4 in an equal-unit square. Project the first three along
+   a coordinate axis. The last point forces a third level. Repeat on
+   the diagonal. The positive coordinate-sum calculation in D covers
+   every direction. Include a second inset using the anchored equal
+   pair and delete the fourth probe there. Distinguish the scalar lower
+   bound and stability argument imported from D.
+5. /Where can the estimated keys move?/ Illustration plus local argument,
+   E–G. Keep a projected triple and a separate singleton visible. Draw
+   overlapping disks for the triple, a separate disk for the singleton.
+   Count multiplicities per component along the coefficient segment.
+   Beside this, on one weighted gap g draw the two competing costs g
+   and CΔ g^{1−r}. Their intersection explains the exponent 1/r.
+   Mark the divided-difference bound and projection lift as imported.
+6. /Halve the separation./ Local argument, F–H and Opus control.
+   Align the same three pairs with the fixed Gaussian noise axis.
+   Project the five site means onto the joining line for each binary
+   test. Shrinking δ halves distance but changes the required budget
+   by factors approaching 16, 64 and 1024. Show Mδ^{2l} beside each
+   row. End with the matching upper and lower rates on fixed small
+   neighborhoods for three colliding slots, M^{-1/6} and M^{-1/10}.
+   The first row concerns a comparison to the center. Use a separate
+   citation to the eventual paper for the full estimator and adaptive
+   lower bound.
+
+* Verification still due
+:PROPERTIES:
+:ID: org:01a26e41-0867-74fd-b1dd-68279c5ee12c
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+Use [[file:../visual-proof-design.md][White Atlas]] A4 landscape with STIX Two and IBM Plex Mono.
+Cobalt circles and vermilion open diamonds identify the two laws even
+in grayscale. Keep fixed axes within comparisons. Distinguish projection,
+exact data, limiting diagrams and imported steps at each panel's right
+edge. Headings, orientations, figure labels and conclusions must stand
+alone at print size. No decorative data or invented public URL.
+
+After approval use exact vector sources and review every figure against
+its theorem. Verify metadata, numbering, links, full color and grayscale,
+plate labels and voice. Include the guide PDF, cover, thumbnails, linked
+plates and return jumps in the prescribed README accordion, all images
+regenerated from the final PDF with mathematical alt text. Check print
+and mobile navigation. Obtain a fresh reader's explanation of plate 3
+before sign-off. No build or public deliverable is implied at this stage.
