@@ -1,0 +1,177 @@
+#+title: C1497 · Sharp sampling count with bounded relative input error
+#+date: 2026-12-13
+
+Private analytic supplement to [[file:proof.org][fixed recovery]], [[file:adaptive.org][exact adaptation]]
+and [[file:log-grid.org][the grid count]]. Pending independent review. The parameter h
+below is log spacing. Sample settings are denoted by s_j.
+
+* Statement and cost model
+:PROPERTIES:
+:ID: org:01a26ea4-5902-7002-b1a9-6d364098f759
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+Use F(g)=∫ dμ(x)/(x+g), with μ a positive measure on [0,∞)
+and 0<F(1)<∞. Let the known target set be a closed interval
+[g_0,g_0 exp R], with g_0>0 and R≥1. The algorithm must estimate
+F simultaneously throughout this interval with relative error ≤ε,
+0<ε≤1/2. A reading at any positive s supplies a real number y
+with |y−F(s)|≤2^(−p) F(s). Allow adversarial errors. No independence
+or consistency between errors is needed. The precision p is a uniform
+integer accuracy request. The cost below counts settings and requested
+relative bits. It does not count exponent bits, the representation of
+the settings or the arithmetic of the reconstruction.
+
+With natural logs except where marked, choose
+
+  L = log(4/ε),                       A = min(√R, 2 log(e+L)),
+  K = π² − 8 exp(−A/2)/(1−exp(−A)),   D = L + 2 log(L+1) + 10,
+  h = K/D,                           q = ceil(A/h),
+  C = 6 + qh + log(2q−1),             p = ceil(log₂(2C/ε)).
+
+A fixed set of
+
+  M = ceil(R/h) + 2q + 1
+
+distinct values suffices, with at most 2q values used per target.
+The rule achieves the requested guarantee for every legal input. As
+R→∞ and ε→0 independently,
+
+  M ~ R log(1/ε)/π²,        p = log₂(1/ε) + O(log log L).
+
+More explicitly, for ε=2^(−P), P≥1, the additional accuracy request
+is ceil(log₂(2C)) = log₂ log(P+2) + O(1) uniformly in R≥1.
+The count is optimal to leading order even against deterministic
+adaptation. The leading coefficient of p is necessary by scale
+uncertainty. We do not claim necessity of the additive overhead.
+
+* A local predictor on the grid
+:PROPERTIES:
+:ID: org:01a26ea4-5902-7002-b1a9-6d354551f940
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+Take log settings t_j=log g_0+jh for −q≤j≤ceil(R/h)+q,
+with s_j=exp(t_j). At a grid target output its reading directly.
+At any other target t=log g lying strictly between t_k and t_{k+1}
+use just the block j=k−q+1,…,k+q. In the following all products
+and sums over settings use that block unless indicated otherwise.
+Write a_j=√s_j and
+
+  B(z)=∏_j (z−a_j)/(z+a_j),            b=B(√g),
+  c_j=∏_{i≠j} (a_j−a_i)/(a_j+a_i),    d=2b/(1+b²).
+
+Use the estimate Σ_j w_j y_j with signed weights
+
+  w_j = 2 s_j d / ((g−s_j)c_j).
+
+To check the formula, set z²=−x, W(x)=(B(z)+1/B(z))/2.
+The even expression in z is rational in x with at most simple poles
+at −s_j. At x=−s_j its residue is −2s_j/c_j since
+x+s_j=−(z−a_j)(z+a_j). At −g it equals 1/d. Thus the function
+Q(x)=(1−dW(x))/(x+g) has no pole at −g and vanishes at infinity.
+Its residues are precisely w_j, giving Q(x)=Σ_j w_j/(x+s_j).
+On x≥0 the modulus of B(i√x) is one, so |W|≤1. Integration
+bounds the exact-reading relative error by |d|.
+
+* The exact-reading error is at most ε/2
+:PROPERTIES:
+:ID: org:01a26ea4-5902-7002-b1a9-6d34d9d425c6
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+Put β(u)=tanh(u/4) for u≥0 and f(u)=−log β(u) for u>0.
+Then |b|=∏_j β(|t−t_j|). On each side of t the jth distance
+is ≤jh for 1≤j≤q. As f decreases,
+
+  −h log|b| ≥ 2h Σ_{j=1}^q f(jh) ≥ 2∫_h^A f(u)du.
+
+Here (q+1)h≥A. The full two-sided area is π² by the odd Basel
+sum in log-grid.org. The expansion f(u)=2 Σ_{k≥1 odd} exp(−ku/2)/k
+gives 2∫_A^∞ f ≤ 8 exp(−A/2)/(1−exp(−A)). Thus K bounds the
+area left after dropping both tails from below. Since A≥1 we have
+K>2 (use exp(−1/2)<0.61, exp(−1)<0.37 and π²>9.8).
+Also h<1 by D>12 and K<π².
+
+For the missing center, coth(u/4)≤1+4/u since exp(u/2)−1≥u/2.
+Consequently
+
+  ∫_0^h f(u)du ≤ ∫_0^h log((h+4)/u)du = h(log(1+4/h)+1).
+
+Here 1+4/h ≤ 1+2D ≤ 15(L+1) by L≥2 and log(L+1)≤L.
+It follows that
+
+  −log|b| ≥ D−2 log(1+4/h)−2 ≥ L
+
+since 2 log 15 + 2 < 10. In particular |d|≤2 exp(−L)=ε/2.
+
+* Why the relative amplification grows only logarithmically
+:PROPERTIES:
+:ID: org:01a26ea4-5902-7002-b1a9-6d33ded3fa6b
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+Take n to be a nearest grid index to t in this block, breaking ties
+arbitrarily. Put v=|t−t_n|≤h/2. The key comparison is
+
+  ∏_{i≠n} β(|t−t_i|) ≤ |c_n| ≤ |c_j|   for every j.
+
+For the first inequality pair the points on opposite sides of t_n
+at each distance rh, 1≤r≤q−1. Their factors at t multiply to
+β(rh−v)β(rh+v) ≤ β(rh)² by concavity of log β on (0,∞)
+(its derivative is 1/(2 sinh(u/2))). The one unpaired point is
+qh away from t_n on the side toward t. Its distance from t is
+qh−v, which cannot increase its factor. This also works for q=1.
+For the second inequality set P_l=∏_{i=1}^l β(ih), P_0=1.
+A point with l others to its left has |c_j|=P_l P_{2q−1−l}.
+The ratio after moving one place right is
+β((l+1)h)/β((2q−1−l)h). It is ≤1 up to the central pair
+and ≥1 thereafter. Either central index therefore minimizes |c_j|.
+
+In particular |d|≤2β(v)|c_j| for every j. Comparing the two
+positive kernels at x≥0 gives F(s_j)/F(g)≤max(1,g/s_j). Hence
+
+  |w_j| F(s_j)/F(g) ≤ 4 β(v)/(1−exp(−|t−t_j|)).
+
+For j=n the right side is 4/(1+exp(−v/2))² ≤4. This is the
+cancellation needed arbitrarily close to a grid point. For each
+r=1,…,q there are at most two other indices with |j−n|=r,
+and their log distances are at least (r−1/2)h. Now β(v)≤h/8
+and 1/(1−exp(−u))≤1+1/u. Summing gives
+
+  Σ_j |w_j| F(s_j)/F(g)
+  ≤ 4 + qh + Σ_{r=1}^q 1/(r−1/2) ≤ 6 + qh + log(2q−1)=C,
+
+where the last bound integrates the decreasing function after its
+first term. Thus the measurement errors contribute at most
+C·2^(−p)≤ε/2. Together with the approximation error this proves
+the guarantee. On-grid the sole reading also meets the bound.
+
+* Count, precision and lower bounds
+:PROPERTIES:
+:ID: org:01a26ea4-5902-7002-b1a9-6d32ece4036a
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+As both limits are taken, A→∞ but A/R≤1/√R, K→π² and D/L→1.
+Since qh≤A+h the claimed count follows. For every R≥1 we have
+1≤A≤2 log(e+L), h=Θ(1/L) and q between 1/h and 1+A/h.
+Consequently C=Θ(log(e+L)) uniformly, giving the asserted precision.
+The fixed count and common requested precision together cost Mp
+requested relative bits. This is an upper bound for that accounting
+only. In particular it does not optimize a variable-precision sum.
+
+The exact-reading transcripts are a subset of the allowed responses.
+The deterministic adaptive lower bound in adaptive.org and log-grid.org
+therefore applies, even though the present upper construction uses
+only values. Repeating a value adds no power on the exact branch.
+Even if the repeated visits instead buy consecutive normalized
+derivatives as in that theorem, the same lower count applies.
+
+Finally with 0<η=2^(−p)<1, any fixed legal law divided by 1+η
+or 1−η gives two legal laws. The original law's readings are
+admissible replies to both at every setting. Determinism gives
+the same prediction on both. The difference divided by sum of
+the two true target values equals η at every target, so necessarily
+η≤ε. This proves the leading uniform precision obstruction, even
+with arbitrarily many queries. It leaves the additive gap open.
