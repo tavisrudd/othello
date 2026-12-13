@@ -1,0 +1,105 @@
+#+title: Astra referee report on C1516 opportunities.org §§1–3
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6f12339eae6
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+At f776e1e1e these sections price foresight in a token game, recover a law
+after losing one common logit coefficient, and estimate a change in mean
+attention from noisy aggregate responses. Each reduction preserves the
+obstruction needed for a sharp result. The second permits a complete
+three-decision comparison below.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6f088214340
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+The first gives an exact information benchmark for a designed channel.
+The second quantifies the advantage of dependent reconstruction. The
+third transfers a relative-error guarantee to weighted populations. Their
+practical significance depends on the access models. These results alone
+establish neither empirical performance nor a priority claim.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6ef2b528e82
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+1. C1505 pool.org (P) bounds every fixed plan under uniform endings.
+   Include private coins in the plan. Their independence adds zero
+   information. Under product marginals success has probability q ≤ p,
+   so data processing gives binary KL at (α,q), at least that at (α,p).
+   Each fixed optimal omission pattern has precisely the same binomial
+   count, and randomizing omissions equalizes all ending vectors.
+   Thus the two likelihood multipliers preserve both marginals, even
+   at α=1. The covering argument leaves expected uncovered count ≤1/e.
+2. Prefixwise log normalization contributes exactly the negative variance.
+   The ordered hypotheses of C1492 hold on every grid. The TV derivative
+   estimate and the common conditional lift are valid. For independent
+   Bernoulli trials the subset likelihood is proportional to
+   exp(β |S|) times the product of the offset odds in S.
+3. With h(w)=w F(w²), keep the unrestricted C1500 cone and fix h(1)
+   via its box. This preserves the separation argument. Perturbing both
+   endpoint rays in the interior simplex permits positive finite odds.
+   A uniform reply cap suffices for the finite-prefix argument. The
+   tangent at y=1/3 yields coefficients 40/49 and 45/98 in normalized
+   coordinates. Substitution in (R3) gives (40+125z)/149 in raw units.
+   At z=6/25 the limiting chord and the point mass give 7/20 and 5/7.
+   The common prediction 70/149 has relative error 51/149 at both.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6ee1069397f
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+State the observation and action spaces before each comparison. In §2
+distinguish completion paths from the ordered list certifying the radius.
+In §3 put the normalization beside the definition of the lift.
+
+* Major comment
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6edd1cb2296
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+Specify independent decisions given β, with log odds log(w_i)+β.
+To recover the closed missing-sign example take all real β with limiting
+endpoints. A compact interval of finite logits excludes both point masses.
+The following check settles the proposed unequal example on the full range.
+
+For odds 1,2,4 set t=2 exp(β). The count weights are
+(1,7t/2,7t²/2,t³) with sum D. The two endpoint laws and t=1 give
+radius at least 16/27. Indeed their overlaps with any q sum to at most
+q₀+q₃+(2/9+q₁+q₂)=11/9. Take q=(22,5,5,22)/54.
+Reversal reduces to 0≤t≤1. If P₀≥11/27 this column alone suffices.
+Otherwise t>1/4 and P₁≥P₂≥P₂(1/4)=14/135>5/54, since
+2D−tD'=2+7t/2−t³>0 there. Both extreme columns fit inside q
+and sum to at least 2/9 by 1+t³≥t+t². Overlap is at least 11/27.
+
+For an arbitrary product the smaller endpoint mass is at most 1/8
+by the geometric mean. Uniform on eight subsets attains risk 7/8
+against any target. For one intercept the smaller endpoint mass
+peaks at 1/9 at t=1. This choice attains risk 8/9 since the ratio
+of its subset mass to that at t is D/(9t^|S|) ≥ 1/9 throughout.
+Thus both restrictions have a strict cost even allowing every interior t.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6ec0889fc37
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+Repeat 5H≤M≤6H and s=0 at the all-pass specialization. For a numerical
+grid certificate include any row approximation error in TV. State that z
+is a reading of the lift, with multiplicative tolerance on that lift.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fdb-9bdf-76bf-a333-e6ebcb3b7471
+:ADDED: [2026-12-13 Sun 07:43]
+:END:
+Minor revision for use as a research note. The information and aggregate
+constants stand. The full-range comparison removes ambiguity about which
+lost-intercept family exhibits a strict gap. Journal submission would also
+need a focused application and a separate assessment of prior work.
