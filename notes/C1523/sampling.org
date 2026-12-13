@@ -1,0 +1,173 @@
+#+title: C1523 · Rejective sampling and the bandit application · 13 December 2026
+
+Zero of four primary sources read at full text. Four partial reads from
+shared-cache arXiv PDFs via local text extraction. The direct lower
+bound is already a theorem, with a stronger constant than both versions
+of [[file:../C1521/bayes.org][the Fisher comparison]] including [[file:../C1521/astra-fisher.org][the referee's strengthening]].
+See [[file:priority.org][the main comparison]] for disposition. This is positive attribution
+only. No global priority verdict or certification of the cited proofs.
+
+* Same law under several names
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f906303a16
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Use n items, 0<m<n, positive finite product weights b_i. Write μ=EX
+for the inclusion probabilities of the fixed-size indicator vector X,
+C=Cov X, d_i=μ_i(1−μ_i), D=diag d, T=Σd_i and M=D−ddᵀ/T.
+
+My translation to survey sampling uses independent Bernoulli variables
+with probabilities p_i=a b_i/(1+a b_i). Conditioning their sum to be
+m leaves the same product law for every a>0, since the odds multiply
+to a^m times the product of the selected weights. If the independent
+sample size must have mean m, the sum of p_i increases continuously
+and strictly from zero to n, so exactly one a works. Distinguish p_i
+from μ_i throughout.
+
+** A direct match
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f891e57150
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Tommaso Cesari and Roberto Colomboni, [[https://arxiv.org/abs/2607.13990v2][Sharp Normalized Covariance
+Bounds and Constant-Stretch Correlated Sampling on the Hypersimplex]],
+partial. Preprint v2, 8 September 2026. Read abstract opening, model
+and variance notation immediately preceding §1.2, Theorem 1.1 (2),
+the following Laplacian discussion and Corollary 1.2 (4).
+Cache arXiv:2607.13990.
+SHA-256 57523161dbc548330baef2d4c8523bea4a1526c56d4c5e785be2d664bfc91009.
+
+They explicitly identify the conditional Bernoulli law with rejective
+sampling. Their Σ, v and V are C, d and T here. Theorem 1.1 gives
+C ⪰ M with universally optimal coefficient 1, without separation of
+the marginals from the endpoints. Corollary 1.2 gives ker C=span{1}
+and yᵀC⁺y ≤ Σ y_i²/d_i for every zero-sum y. These are finite exact
+statements for all the positive weights in the local question.
+The local factors 1/6 and 1/4 are weaker. Combining their result with
+the local Laplacian upper bound gives a condition number at most 2.
+
+** Already used for leverage scores
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f77a1b8e6b
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Francesco Bacchiocchi, Tommaso Cesari and Roberto Colomboni,
+[[https://arxiv.org/abs/2608.12231v3][An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits]],
+partial. Preprint v3, 3 November 2026. Read §2 weighted m-set law
+and (3), §5.1 Lemma 1 statement, Appendix B Lemma 2 statement
+and opening proof, proof of Lemma 1 through the expectation
+calculation following (13), and bibliography entry [13].
+Cache arXiv:2608.12231.
+SHA-256 9c1caa493d99fc214e56e4dbef752f723cff4655c8a1cd8f90e2d64c3b058222.
+
+Here their d is our n. Denote their uncentered second moment by
+H=E[XXᵀ] to avoid conflicting notation. Lemma 2 gives H positive
+definite and yᵀH⁻¹y=yᵀC⁺y on the entire zero-sum space. For an
+m-set indicator x this gives
+
+\[
+ x^\top H^{-1}x=1+(x-μ)^\top C^+(x-μ)
+ \le 1+\sum_i (x_i-μ_i)^2/d_i .
+\]
+
+Their proof applies the preceding Corollary 1.2 directly. Lemma 1
+uses the affine upper envelope on binary actions. Its expectation is
+n+1. Their distribution class in (3) imposes λm/n≤μ_i≤1−λ(1−m/n)
+for 0<λ<1. This matters for their further uniform leverage cap. The
+displayed inequality itself follows for every positive product law.
+
+My inference for the local comparison is that using reciprocal marginal
+variances to control inverse quadratic forms already has an application.
+This bound on a scalar action score does not compute the vector C⁺y.
+Even replacing that vector by D⁻¹y without a solve can change the
+answer. For two equiprobable singleton outcomes, D=I/4 and C acts
+as I/2 on contrasts, so the reciprocal diagonal doubles that answer.
+
+* What the survey-sampling formulas control
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f61537793c
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+** Exact upper bound on an inclusion matrix
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f58515a983
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Simon Ruetz and Karin Schnass, [[https://arxiv.org/abs/2212.09391v2][Bounds for matrices of inclusion
+probabilities in rejective sampling]], partial. Preprint v2, 20 August
+2026. Read abstract, opening definition of rejective sampling,
+Theorem 2 statement and the end of the proof of (b) around (10).
+Cache arXiv:2212.09391.
+SHA-256 b6bc63fa3bed5b422b69ac8e26b689e60fbedf1c8167de3fc5bb9700d985abf3.
+
+Theorem 2(b) for rejective sampling with independent probabilities
+in (0,1) bounds H above by μμᵀ+2 diag μ. Thus C ⪯ 2 diag μ.
+This is an exact matrix comparison with a different direction and
+diagonal. In particular μ_i/d_i=1/(1−μ_i) grows without bound
+as μ_i approaches one. Their p. 6 line defining the order has
+a sign inconsistency. My reading of (b) uses the ordinary order,
+consistent with the positive semidefinite difference in (10).
+
+** Entrywise expansion for a dispersed population
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f4c1207835
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Hélène Boistard, Hendrik P. Lopuhaä and Anne Ruiz-Gazen,
+[[https://arxiv.org/abs/1207.5654v1][Approximation of rejective sampling inclusion probabilities and
+application to high order correlations]], partial. Preprint v1, arXiv
+stamp 24 July 2012. Read §2 model (2.1), variance (2.3), sample
+size (2.4) and Theorem 1 (2.8)–(2.9).
+Cache arXiv:1207.5654.
+SHA-256 f48797c7ee4d378b6af201f19bc74e06af499e8fadb7072262e648fd7f429a78.
+
+Write s=Σ p_i(1−p_i) for their d, the variance of sample size
+before conditioning. With Σ p_i=m and s→∞, their Theorem 1(ii)
+at order two gives, uniformly over distinct indices,
+
+\[
+ C_{ij}=-d_i d_j/s + μ_i μ_j O(s^{-2}).
+\]
+
+My comparison distinguishes the two variance totals and the remainder.
+Dividing the error scale by the leading magnitude gives order
+1/[s(1−μ_i)(1−μ_j)], which need not shrink when some coordinates
+approach certainty. The expansion alone supplies neither a uniform
+multiplicative edge estimate nor the finite matrix lower bound at
+small s. This limitation concerns the displayed inference only.
+
+* Search and limits
+:PROPERTIES:
+:ID: org:01a2700a-20a0-7103-b312-50f3e9612465
+:ADDED: [2026-12-13 Sun 08:34]
+:END:
+
+Web text search, 13 December 2026, default ranking and no date filter.
+Seven title and URL entries inspected per short response, 49 total
+including repeats and separate PDF page hits. Screened manually for
+a conditional Bernoulli covariance, second-order inclusion matrix,
+normalized variance or inverse bound. Unselected rows remained at
+abstract/metadata only. Followed one reference from the bandit paper,
+[13], because Appendix B named the pseudoinverse inequality. Each
+PDF key was queried in the shared cache before acquisition. Titles
+and statements above follow the actual cached versions.
+
+#+begin_example
+"rejective sampling" covariance matrix "lower bound" variance Sen Yates Grundy inclusion probabilities
+"conditional poisson sampling" variance lower bound inclusion probabilities design Hájek covariance matrix eigenvalues
+"conditional Bernoulli" "covariance matrix" eigenvalues correlation bound Fisher information log odds sampling
+"rejective sampling" inclusion probabilities bounds nonasymptotic arxiv covariance Ruetz Schnass
+"conditional poisson" "variance" Hájek approximation ratio lower bound high entropy sampling poisson without replacement maximum entropy covariance
+"An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits" covariance lower bound conditional Bernoulli
+Cesari Colomboni covariance pseudoinverse weighted subsets rejective sampling simple eigenvalue bound
+#+end_example
+
+The search did not trace the full historical chain, compare all
+revisions, or audit numerical solvers and their convergence. No
+citation census, deployment claim or lower bound on solve cost.
