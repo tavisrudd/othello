@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1474
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a second pass by the same Astra High agent after its C1473 number-theory report.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d94-80ad-7071-ad8b-119cd92d90d0
+:ADDED: [2026-12-12 Sat 21:06]
+:END:
+#+title: C1474 — Portfolio applications in algebraic statistics, inverse spectral theory and additive combinatorics
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d94-80ad-7071-ad8b-119b754fa7e6
+:ADDED: [2026-12-12 Sat 21:06]
+:END:
+
+Portfolio applications in algebraic statistics, inverse spectral theory and additive combinatorics
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d94-80ad-7071-ad8b-119a0adc305a
+:ADDED: [2026-12-12 Sat 21:06]
+:END:
+
+Same Astra High reader as [[file:../C1473/index.org][C1473]]. Start after committing the
+number-theory report. Keep this second review separate under notes/C1474/.
+Use the published inventory and [[file:../recent-advances-in-math.org][recent advances]].
+Check prior coverage before describing a direction as unexplored.
+
+* TODO Portfolio applications in algebraic statistics, inverse spectral theory and additive combinatorics
+:PROPERTIES:
+:ID: org:01a26d94-80ad-7071-ad8b-1199d773d7fe
+:ADDED: [2026-12-12 Sat 21:06]
+:END:
+
+Look for questions in each field that our existing results could answer.
+
+1. Algebraic statistics. When do a few moments or marginal observations identify a model?
+2. Inverse spectral theory. Which operators can one distinguish from local spectral data?
+3. Additive combinatorics. When do sparse sums or differences determine their generators?
+
+Treat these questions as leads. Check the relevant theorems, scope and
+closest existing work. Rank opportunities within and across fields.
+Give a concrete test and a potential obstruction for each leading
+application. Include negative findings. No manuscript or release changes.
