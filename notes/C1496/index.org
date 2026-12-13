@@ -70,6 +70,10 @@ at d8819d572, with the pair-law qualification in cd03390bf. The
 supplement. Fable checked it separately at c763314a7. Specified fixed
 weights for the limiting separation statement as suggested.
 
+[[file:README.md][Private visual companion]] · [[file:visual_proof/sensors.pdf][Seven plates at 47325c22e]] · [[file:guide.org::#validation][Rendered checks]].
+The seventh plate pairs the perturbation with the abstaining certificate.
+Independent retell pending. The manuscript hold remains.
+
 Fable found no major defect. The review checked the published
 intersection inputs as assumptions, the all-simplex deduction, the
 sampling bounds, all four controls and the zero/tie perturbation.
