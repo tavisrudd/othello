@@ -1,0 +1,249 @@
+#+title: C1480 · Cold referee reports on two visual guides
+#+date: 2026-12-13
+
+Astra · 35dcf8112. I read both covers and all thirteen plates as rendered
+from the two PDF blobs before consulting either manuscript. The first
+two sections record what I could reconstruct from the guides alone.
+The remaining sections compare those readings with main.tex in the
+respective directories. This review covers mathematical communication.
+It does not certify builds, release files or external destinations.
+
+* phasor-moments · agreement.pdf · standalone reading
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b63beb1831f
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b62a9b1aade
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+A reader of exact algorithms or discrete probability who knows formal
+power series asks how to compute agreement probabilities and conditional
+counts without enumerating all pairs of words. Each independent uniform
+angle kills a term unless the two counts match. Summing word weights
+before squaring explains both the six extra crosses and why BC outweighs CC.
+Marking each C in one agreeing batch gives 342/294 expected copies.
+The expected counts add to two, which checks the normalization.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b61981cfaae
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+One logarithm handles both directions. Its degree-k coefficient is a
+universal constant times the kth power sum of the squared scores. Forward,
+one reversed convolution gives all the responses to changes in the log.
+One polynomial then serves every collection. Backwards, exact moments and
+the scale recover the multiset, including repetitions. The recovery loses
+the labels and makes no promise about noisy data.
+
+** Delicate inference retold
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b602c6210c8
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+In plate 04 the derivative with respect to a log coefficient shifts the
+entire original series. Pair that shift with the loss coefficients, then
+differentiate the power sums. For A₂ the resulting derivative in x is
+56 − 2x. Multiplication by x counts occurrences in one batch because
+x = b² already absorbs both copies. Thus at x = 9 we get 342. Changing
+b instead would count twice as many marks after multiplication by b.
+Differentiating the normalized agreement probability would also move the
+denominator. In the single-category example this would erase the signal.
+
+Plate 06 makes another distinction visible. The alternating signs ensure
+that no integer multiplier vanishes, but −33 disappears modulo 11.
+Lift the numerator and multiplier with signs before integer division.
+Exponentiating the recovered negative power sums divided by their orders
+restores every factor, including three identical copies of 1 − z.
+
+* phasor-recurrences · phasor-width.pdf · standalone reading
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5f4ff5ebd6
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5e205ef9db
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+A reader of polynomial recurrences or special functions asks how many
+shifts an eventual recurrence for planar walk moments must span. Group
+equal positive lengths, count reversed steps within each group, then
+count every choice leaving positive sum. This gives the minimum width.
+The minimum number of nonzero terms is one larger even with gaps.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5d4c4623bc
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Parity gives a small enough state. The hard direction is that scalar
+output still detects every occupation at a collision. Five positive
+frequencies can require width eight. At frequency 10 in the other walk
+even the leading wave cancels. Splitting that collision saves no shifts.
+The argument uses fixed lengths, independent uniform angles and polynomial
+coefficients. Zero frequencies are excluded by the parity count.
+
+** Delicate inference retold
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5ca1ed200e
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Averaging separates distinct frequencies only to all asymptotic orders.
+A rapidly decaying component could still be nonzero. Stack independent
+derivative rows until they close under differentiation. Uniqueness fixes
+their common kernel V along the ray. The right inverse grows at most
+polynomially, so correcting a rapidly decaying output puts its constant
+input vector arbitrarily close to that same V. Its distance is constant,
+hence zero. This makes frequency projection an exact symmetry.
+
+The loop logarithm changes one sign at a time. Phase conjugation now
+distinguishes the changes ±2a even where the original sums coincide.
+Commutators distinguish occupations and the arrows connect all nodes.
+A nonzero invariant kernel therefore contains all modes. Applied to the
+scalar selector, this argument gives zero kernel and independent formal
+outputs. At a shared frequency, elimination gives distinct leading powers.
+In the translated operator only derivative orders up to the root
+multiplicity can maximize degree minus order. Its indicial polynomial
+must vanish at all those powers. Each occupation thus costs one root,
+and squaring preserves multiplicity at a positive frequency.
+
+* phasor-moments · manuscript comparison and recommendation
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5b376a0496
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5a3a54d22a
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Plates 01–04 agree with lem:agreement, eq:log and eq:eval. The weighted
+areas sum to 294 and the three marked totals sum to 588. Plate 05's
+residue 5 and prime-denominator example agree with §3. Plate 06 agrees
+with lem:multiplier and the proof of thm:inverse. The positive integer
+hypothesis appears in the lower left of plate 02, as confirmed in the PDF text.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b59a8c60c4d
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+The unchanged grid from the cover through plate 01 makes the extra pairs
+easy to find. The return of 342 on plate 04 lets the reader test the
+calculus against direct counting. Keep both. The move from the precision
+example to a general cost claim is the one place where the guide moves
+faster than the evidence on the page.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b58a704a15f
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+None. Plate 02 restricts the scores to positive integers. I missed the
+word “integer” on first reading and retract my preliminary objection
+to the scope of the bit bound.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b574b5fe41e
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Plate 05 could name the outputs as the first M probabilities and all n
+conditional means at size M and cite thm:prefix-adjoint (Theorem 1.2).
+The denominator argument illustrates an output lower bound for a family.
+The manuscript supplies the upper bound.
+
+Plate 04 treats a linear loss in series coefficients. To connect the
+abstract's rational loss in normalized moments, point to eq:projection
+for the moving total. The existing raw example suffices for the means.
+On plate 06 the precision is in the proof of Theorem 1.3. Naming the
+proof would save a search. Define n before using it in the cost formula.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b564650088c
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Accept as a visual guide. The raw derivative and exact recovery are
+particularly well motivated. The cost bound could be easier to locate
+in the manuscript, but the underlying hypotheses and bound agree.
+
+* phasor-recurrences · manuscript comparison and recommendation
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b553247b4dc
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b54ca58f7de
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Plates 01–02 match thm:width and §2. The two examples give
+(16 − 0)/2 and (18 − 2)/2. Plates 03–04 preserve the kernel argument
+of eq:kernel and the individual length changes of eq:conjugate.
+Plates 05–06 reproduce the highest t coefficient and lem:indicial.
+The nonzero real or imaginary part retains all required real roots
+with multiplicity, so the sparse polynomial argument covers complex
+coefficients. The two corrections on plate 07 sum to 2/3 as in §5.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b534a68344d
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+The transition from the circled equal sums to unequal arrow frequencies
+is the strongest figure. The guide rewards a reader willing to follow
+rational systems and formal solutions. An adjacent reader can still
+check the obstruction in the final two columns of plate 07. The
+schematic pivots allow skipped orders, which matters for the general proof.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b5236b3f581
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+None. The manuscript supplies the asymptotic inputs and formal solution
+details where indicated. I could reconstruct the lower bound without
+assuming that distinct sign choices have distinct sums.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b51e32b311f
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Plate 06 could explicitly give the general term count r + 1 beside the
+nine-term example. The argument already implies the stronger manuscript
+statement that at least r + 1 coefficients attain the maximum degree.
+This is an optional aid to readers moving from the example to the theorem.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fba-a2d9-7272-9124-0b50dba6833e
+:ADDED: [2026-12-13 Sun 07:07]
+:END:
+
+Accept as a visual guide. The argument distinguishes width from term
+count, justifies multiplicity at collisions, and shows exactly why the
+leading cancellation alone cannot settle the question.
