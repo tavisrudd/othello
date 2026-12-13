@@ -34,7 +34,10 @@ superset of the exceptional rational j-values. Membership in that superset
 would still leave the Griffiths question open for an individual curve.
 For the unrestricted cofinite argument the paper also asks for an explicit
 eligible prime outside P_η (sym5_griffiths_exceptional.tex:306–315).
-This route does not determine that prime or enumerate W₇ over arbitrary fields.
+[[file:C1391/index.org][C1391]] reports separate certificates at p = 37 for ℓ = 31 and 43.
+[[file:C1467/index.org][C1467]] checks whether those results supply the needed input for the
+unrestricted argument. The resolvent step concerns rational j-images
+and leaves enumeration of W₇ over arbitrary fields aside.
 
 ** Other limits
 sym3-griffiths-cofinite/sym3_griffiths_cofinite.tex:1241–1248 identifies a separate Cadoret/Mordell–Lang issue. [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-abc-conjecture-December-11-2026/paper.pdf][abc, Thm C]] also retains a field discriminant term.
