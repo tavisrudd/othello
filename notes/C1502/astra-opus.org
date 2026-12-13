@@ -1,0 +1,120 @@
+#+title: C1502 · Astra cold referee report on the projective calibration example
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b6674dd39e1c
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+The opening asks a storage engineer when a reader can recover a
+calibration table cheaply and when the reader must audit every record.
+The erased-line trace introduces the mechanism. Local predictions can
+agree on a false answer, so the algorithm samples several planes and
+reads the star when they conflict. The finite budget section gives the
+main result for this reader. Even a capped adaptive trial can use fewer
+record probes than any randomized nonadaptive reader with the same
+uniform recovery guarantee. The closing decision separates recovery,
+distance certification and storage performance.
+
+I read opus.org at 1e8e480c0 and checked its dependencies in patch.org,
+lift.org, integration.org and access.org at 1293250a5. This is a cold
+source review of a private example. I assessed no rendered edition,
+implementation, empirical timings, priority claim or release package.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b666a487f277
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+The small fixture isolates three different failure modes with one pair
+of lifts. A local fit can lie, the boundary can admit two explanations,
+and even a perfect replay can identify a different sender. The larger
+example makes the asymptotic access comparison meaningful at a specified
+size. It assumes complete transverse data, a fixed frame, a supplied
+index, a static input and private randomness. Physical calibration,
+noisy real coordinates and relative elapsed time lie outside the result.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b6652c1f2291
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+The anchors sum to x+2d in ordinary coordinates. Subtracting this from
+the lifted column leaves 4e₄ and 2e₄ respectively. The first replacement
+differs by 2e₄, the second by 4e₄. The first survives exterior projection
+in P at the first step. At the next step it becomes an erasure, while
+the second survives projection in S. At q=2 the respective vote totals
+are 0+2+2 and 1+2+0. Final replay has weight five. The intermediate
+erasure cannot remove a discrepancy from that replay.
+
+The alternative last digit changes the six lines through x other than
+its join with e₄. In P both punctured differences are supplied, so the
+alternate prediction is exact there and loses both votes for the true
+digit. The clean planes win by two. Conditional on the target and
+prefix, only all-P draws return a unanimous error. The six lines per
+punctured plane are disjoint, giving 19 probes including the erased
+target in a complete star. At equality any strict candidate would have
+at most one observed disagreement. Its distance from either displayed
+word would be at most 1+2+2=5, impossible for a distinct word.
+
+For r=17 the line count is 131071·65535/3=2863245995. Valid payloads
+take 30 bits each, about 10.737 decimal GB in total. The example costs
+65533. The target bound is 262142+136+4760=267038. Each damaged block
+contributes at most six to the sum of contaminated fractions over all
+lines. Uniform target marginals give an expectation below 18T/U<37.
+The first departing sample in the correct-prefix process fixes the
+digit and wrong value, so the eight further matches cost at most
+1/256 without a second union bound over digits. Markov's inequality
+at 1998 is conservative for abort on star 1999. The probe terms are
+14420052 and 392812794, summing to 407232846, below B/6. Earlier
+fallback stars remain cached. The round count therefore also checks.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b6640998a7ac
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+Keep the paired controls and the closing warning about replay. They
+explain why a correct randomized recovery theorem alone cannot justify
+a negative answer on an arbitrary input. The distinction between a
+single sampled target and the random basis for global recovery is clear.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b6630407ebde
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+No mathematical blocker or substantive proof gap found within this
+scope. The comparison uses the complete weighted promise in access.org.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b6621095fdee
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+1. AO1 (minor), finite read budget. The counts 30000 and 5533 may
+   sound like separate contractual maxima. The lower-bound examples
+   in access.org can use 32766 replacements. Identify the displayed
+   split as one example and state that both bounds concern readers
+   covering every array with 2e+s<65534.
+2. AO2 (minor), payload estimate. A complete valid block has even
+   entries. The lift model also admits arbitrary received tuples,
+   including odd entries. Label the 30 bits as valid payload or
+   specify replacements drawn from the packed alphabet. The two
+   lower-bound constructions already use valid symbols.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee8-31bd-73ab-93ee-b66140f31996
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+Minor revision. Both clarifications are local. The fixture is suitable
+for the proposed demonstration, and the probe comparison survives
+independent arithmetic and model checks. No benchmark claim follows.
