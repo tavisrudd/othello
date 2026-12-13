@@ -1,0 +1,89 @@
+#+title: C1491 · Provisional private visual guide plan · 13 December 2026
+
+* Reader and scope
+:PROPERTIES:
+:ID: org:01a26e6a-44ec-7460-a65b-4c03f6d91164
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+For the approximation reader in [[file:brief.org][the proposed charter]], show why one
+accurate measurement can serve several predictions, yet only a bounded
+range of scales. Scope is the fixed-design theorem in [[file:proof.org][cf7891718]].
+Carry [[file:example.org][the retention example]] from its initial comparison to a final
+decision. The adaptive problem has different hypotheses and is outside
+this plan. No approved paper, public source revision, formal title,
+byline, abstract or landing URL. Reconcile all of those before drawing.
+
+* Cover and seven proposed plates
+:PROPERTIES:
+:ID: org:01a26e6a-44ec-7460-a65b-4c02e24cd97d
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- Cover, exact example. Four marks at days 100,200,300,400 and an
+  open mark at 500. Label the two measured budgets above and below.
+  Ask which design guarantees the smaller error. The exact
+  [[file:example.org][six-node calculation]] licenses the eventual answer.
+- 01, exact example. Display each of the four contributions to
+  512 times the error in aligned strips. The first fixed unit is
+  approximation error. Charge the four other terms in order. The
+  total crosses two for 11 bits each but stays below for 8,11,12,12.
+  Could another predictor rescue the first design?
+- 02, local argument. Place six alternating signs at the actual
+  shifted cosine nodes and show the alternating extrema of C_5
+  on [0,1]. Use closed and open markers for opposite signs. Show
+  the pair of midpoint error boxes touching at the common data.
+  The [[file:example.org][orthogonality calculation]] supplies the perturbed masses.
+  The pair forces the loss even with nonlinear prediction. How
+  can a pair evade arbitrary measurement locations?
+- 03, local argument plus from the paper. Mark a finite example
+  of positive j/t on a real axis. Evaluate the factors at their own
+  zeros, then at z=1. Draw a separate exact graph of the damping
+  factor on [0,1]. It depresses the early coordinates. Import the
+  [[file:proof.org::#filter][variation bound]] and the pushforward that makes the two laws.
+  This forces a minimum sum of accurate lag indices for p≤T/2.
+  What is the cost of covering earlier targets too?
+- 04, local argument. Fix one measured j and mark the bands
+  t≤j/2, j/2<t<2j and t≥2j. Pair distances h either side of j
+  and display the separate diagonal charge. The bounded column sum
+  in [[file:proof.org::#lower][the harmonic argument]] lets a reader charge each bought lag
+  once. Summing by target instead shows the logarithm. Which lags
+  attain the bounds?
+- 05, exact example and from the paper. Take T=4096,p=2048,L=4.
+  Then h=16,b=128,d=8. Place 2048 and 2051 on a magnified strip.
+  At t=2051, u=x^16 gives exponent 128+3/16. Expand its fractional
+  factor through eight, then project powers 128 through 136 onto
+  degrees ≤128 by [[file:proof.org::#upper][the Chebyshev estimate]]. Return to ticks
+  16,…,2048. No new residue-specific observations. Which early
+  powers remain?
+- 06, exact example and local argument. In the same input, draw
+  multiples 8 through 23 of each stride 1,2,4,8,16,32 and mark
+  duplicates in the high grid with matching outlines. Day 145
+  uses stride 16 and powers 9 through 17. Add the directly supplied
+  first seven lags. The [[file:proof.org::#upper][union count]] gives both upper costs.
+  State the rates with their p range and distinguish error radii
+  from output atom count in [[file:proof.org::#representation][the quantile argument]]. What does
+  uniform accuracy say about a particular decision?
+- 07, exact example. Restore the opening retention readings and
+  place the service threshold beside the three guaranteed intervals
+  on a common axis. The 11-bit interval crosses it. Draw the two
+  double contacts of u(u−1/2)²(u−1/4)² and sum the four noise
+  charges in [[file:example.org][the local certificate]]. Its lower endpoint still clears
+  the threshold. Close on both answers, the cheaper uniform guarantee
+  and the successful local decision with the other data contract.
+
+* Outstanding visual checks
+:PROPERTIES:
+:ID: org:01a26e6a-44ec-7460-a65b-4c0116662bbc
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Follow [[file:../visual-proof-design.md][White Atlas]] for A4 landscape, STIX Two, IBM Plex Mono,
+specified palette and independent shape and pattern keys. Give each
+panel its own evidence label. Mark magnifications, schematic
+placements and imported inequalities. Verify all ticks, powers, signs,
+constants and normalizations against the approved source. No drawing
+or QA has occurred. Later inspect every PDF and PNG in colour and
+grayscale, proof-test the central inference with a reader and check
+footer links, metadata, numbering, alt text and desktop and phone
+accordion navigation before sign-off.

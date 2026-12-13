@@ -111,11 +111,37 @@ the guaranteed interval at the specified readings. Independently
 assemble the two witness laws using the shifted cosine grid. Verify
 mass, signs, the four midpoint tolerances and target separation in
 exact arithmetic in ℚ(√5) or by the cosine identities above. Test
-uniform 12 bits as a passing control. Distinguish the uniform
-guarantee flag from the local threshold decision. Scaling all five
-days by any common integer leaves this calculation unchanged.
+uniform 12 bits as a passing control. Report three flags separately.
+Check the uniform accuracy guarantee, the threshold decision from
+P’s guaranteed interval and the local decision from the stronger
+bound below. Scaling all five
+days by any common positive integer leaves this calculation unchanged.
 
 This is a direct hand example for one target with a prescribed
 measurement set. It illustrates the allocation question. It is
 neither an empirical result nor a finite test of the asymptotic
 rates. No solver, runtime or working-precision claim.
+
+* A local decision with the globally insufficient design
+:PROPERTIES:
+:ID: org:01a26e6a-44f5-71ce-a9d4-09ee79a5ef26
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Fable's independent check of =475e969f5= suggested this additional
+certificate. With 11 bits at each lag, P's guaranteed interval here is
+(17408 ± 4898)/1048576 and straddles 1/80. At 12 bits per lag it is
+(34816 ± 6946)/2097152 and clears 1/80. These are uniform radius
+bounds applied to the given readings.
+
+For a direct one-sided test integrate u(u−1/2)²(u−1/4)²≥0.
+The two interior contacts match the synthetic support, but the
+inequality is valid for every probability on [0,1]. It gives
+\[
+ c_{500}\ge\tfrac32 c_{400}-\tfrac{13}{16}c_{300}
+          +\tfrac3{16}c_{200}-\tfrac1{64}c_{100}.
+\]
+Substitute the observed values and subtract the 11-bit penalty.
+The lower endpoint is (33−161/64)/2048=1951/131072>1/80.
+So these particular readings still justify keeping the service open.
+The global adversary precludes a uniform accuracy guarantee elsewhere.

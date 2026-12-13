@@ -1,0 +1,228 @@
+#+title: C1491 · Proposed editorial charter · 13 December 2026
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd66b6aff16
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Proposed alias =correlation-precision=. Owner Tavis Rudd. Private
+[[file:proof.org][proof at cf7891718]], [[file:example.org][retention case at 475e969f5]]. No manuscript or baseline
+PDF. Tavis's approval of the alias, readers, split and scope is pending.
+
+Worth developing toward a separate approximation theory paper if
+the literature comparison supports a distinct contribution. The
+matching count and precision rates give one reason for that judgment.
+The explicit signed witness handles unknown locations of expensive
+coordinates, which is stronger than a uniform-precision warning alone.
+The [[file:2026-12-13-adaptive.org][separate adaptive analysis]] has its own model and review.
+
+Primary audience, approximation theorists working on optimal recovery,
+with a specialist analysis journal as provisional venue class. Assume
+polynomial approximation, signed measures and Fourier transforms.
+The question is which Hausdorff moments to buy, at what precision, when
+the last observable lag p precedes a target T. For adjacent time-series
+readers explain once why a positive mixture of geometric decays has
+this representation. Keep deterministic input uncertainty explicit.
+Independence of coordinates in an error box is a geometric convention.
+It supplies no statistical independence assumption.
+
+* Mathematical identity and placement
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd56320fb6c
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+[[file:proof.org::#problem][Principal statement 1]] prices a fixed design simultaneously in
+measurements and summed log precision. Statements 2–3 separate future
+prediction and the full prefix convention. In the fixed-ratio,
+fixed-accuracy regime, the future alone costs a bounded number of
+measurements. Recovering all the early scales costs order log T.
+The main difficulty is charging the expensive measurements individually
+without knowing where the designer will put them.
+
+1. Open with the 43-bit versus 44-bit [[file:example.org][retention choice]]. Define the
+   two cost functions and requested lags before the rates. Place the
+   six-node certificate later as an exact one-target calculation.
+2. Give [[file:proof.org::#dual][the indistinguishable pair]] and the failure of an endpoint rule.
+   State the standard box duality economically. Keep one positive
+   output law separate from unrestricted prediction.
+3. Build the [[file:proof.org::#filter][signed Laplace witness]]. Explain the zeros, the damping
+   and the total variation estimate in that order. Keep Plancherel
+   and the three norm constants in the proof.
+4. Charge the far target by the sum of accurate lag indices, then
+   [[file:proof.org::#lower][sum over earlier targets]] with harmonic weights. Highlight the
+   treatment of a target coinciding with a supplied lag.
+5. Use [[file:proof.org::#upper][shared multiples]] for all residues and a geometric schedule
+   below p/4. Charge shared coordinates only once. Recover the common
+   radius and exact prefix statements as comparisons.
+6. Close with [[file:proof.org::#representation][a compatible law and quantile compression]] and the cost
+   distinctions. The count of modes measures an output property.
+
+Keep the assumptions log 10≤L≤T and 4√(TL)≤p<T alongside the full
+rate, with p≤T/2 for the final-lag lower bound and its near-endpoint
+counterexample. Keep the exact-prefix statement separate. Omit
+generator-specific Hankel questions, benchmark predictions, numerical
+conditioning estimates and sample-size inferences. The comparison
+with the finite-time cosine problem needs only its different target
+and dilation. No positive-law optimality for the number of atoms.
+No existing manuscript passages to protect. Mandatory blocks remain
+unchanged on any authorized draft.
+
+* Calibration record
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd4157e99b2
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Zero of three external sources at full text depth. All =partial=.
+These are positive comparisons and writing decisions. The linked
+versions and shared literature-cache hashes identify the passages.
+Novelty and submission fit remain unassessed.
+
+- Henry J. Brown and Yury Grabovsky, [[https://arxiv.org/pdf/2401.15178][On feasibility of extrapolation of completely monotone functions]],
+  arXiv:2401.15178 v2 (2024), =partial=, introduction lines 84–103,
+  §2 (2.4), Theorem 2.1 and transition to (2.6), lines 197–246
+  of the cache text. They choose a pair of possible functions and
+  state the relative discrepancy model before reducing to an analytic
+  extremum. Their continuous interval and L² constraint give a
+  different risk. Lead here with the pair too, but print the absolute
+  coordinate bounds and the integer lag set before the filter.
+  SHA-256 =ca21f30d9960412cef8d0c450af43e27e252a3bf85c6a7c16c12ee9552f0756c=.
+- Arvind K. Saibaba, [[https://arxiv.org/pdf/2101.06818][Approximating monomials using Chebyshev polynomials]],
+  arXiv:2101.06818 v1 (2021), =partial=, selected introductory
+  observations on binomial tails and §3 Theorem 1 with proof opening
+  and conclusion, lines 72, 90–93, 309–338 and 357–368.
+  Positivity turns the tail into the exact truncation error at the
+  endpoint. Explain that first, then separately charge measurement
+  error in monomial coordinates. Compare via even powers before
+  shifting to the unit interval. Truncation and best approximation
+  have distinct roles.
+  SHA-256 =d0b7ecf5ee5f13dddb93df92732af4c1ed36f0c73840b948d93b6794f841cc03=.
+- Tamás Erdélyi, [[https://people.tamu.edu/~terdelyi/papers-online/revisited4.pdf][The “Full Müntz Theorem” Revisited]],
+  author manuscript =revisited4.pdf=, =partial=, abstract, Theorem
+  1.1 and opening hypotheses of Lemma 4.1 (lines 4–15, 52–61,
+  222–231). Journal DOI =10.1007/s00365-004-0573-6=, online metadata
+  2004. Manuscript date unverified. The theorem states the exponent
+  conditions before the density criterion. The lemma separates
+  exponent ranges explicitly. Define the finite measured set and
+  split at j/t=1 before summing the attenuation. Infinite-system
+  density provides context only.
+  SHA-256 =d82ac6c90e498ee94ee4df471ba1de1fdd8f1838b08016051f03ac22ce936189=.
+
+* Review disposition and mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd373705ed3
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Astra's [[file:astra-review.org][technical report db2ca414e]] on =18b46f184= inferred the intended
+reader, rates and mechanisms. No major defect. Calibration against the
+earlier prefix note left the recommendation unchanged. Sol accepted
+the three distinct minor clarifications, verified at =cf7891718=.
+
+- R1, lines 334–336. The convex hull contains a compatible true
+  moment vector. A noisy vector need not lie in it. The revised
+  [[file:proof.org::#representation][representation section]] says this before invoking finite support.
+- R2, lines 311–320. Count only the extra early readings at O(L)
+  precision. The high schedule pays for overlaps in [[file:proof.org::#upper][the construction]].
+- R3, lines 153–155. State the reciprocal exponential inequality
+  explicitly in [[file:proof.org::#filter][the transform normalization]].
+
+Settled by the fixed-design proof. The residue classes need not each
+have their own measured grid. The fractional-power expansion shares
+the grid. The apparent conflict between bounded and logarithmic cost
+at fixed ratio is resolved by identifying the requested lags. The
+finite example tests the role of uneven error tolerances with a
+six-node adversary. Its optimality for the specified predictor leaves
+global allocation across nonlinear estimators open. Adaptive
+measurement rules, stochastic errors and efficient positive recovery
+require separate arguments.
+
+The example and [[file:guide.org][guide plan]] postdate the cold proof review.
+Fable independently checked the six-node example at =475e969f5= and
+found no major issue. Sol accepted E1, restricting common day scaling
+to positive integers, and E2, separating a threshold flag from the
+accuracy flag. The final section of [[file:example.org][the example]] adds Fable’s
+one-sided polynomial. Expanding its square and summing the absolute
+coefficients gives 161/64 as verified by Sol. The local test passes
+even under the globally insufficient 11-bit design.
+No assembled manuscript, calibrated literary pass or public approval.
+A new cold manuscript review is required before any first release.
+
+* Checklist · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd26a35b6f3
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+The first five dispositions refer to the revision containing this
+brief and the proof and example commits above. Recommendation covers
+the first two boxes, Mathematical identity and placement the third
+and fifth, Calibration record the fourth. A baseline PDF is inapplicable
+before drafting. Remaining items await approval and manuscript work.
+The cold technical check above covers the proof record alone.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd16f9c9713
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e6a-44cc-732c-895a-5bd06ac6936f
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e6a-44cb-71c1-a448-3925ba5a6ab8
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

@@ -52,3 +52,16 @@ modes and sample noise. Work a concrete prediction example.
 Obtain an independent mathematical review. Record evidence, limits and
 disposition. Prepare a calibrated brief, strong visual argument and an
 applied comparison for Opus. Use a private report if no paper is justified.
+
+* Fixed-design evidence · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e6a-44ff-7013-b4a8-2b3777d79c2e
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [[file:proof.org][Fixed-design proof]] · [[file:astra-review.org][Astra technical review]] · [[file:brief.org][proposed charter, dispositions and checklist]].
+- [[file:example.org][Day-500 prediction, split error bars and exact decision test for Opus]]
+  · [[file:guide.org][private guide plan]].
+- [[file:2026-12-13-adaptive.org][Separate adaptive follow-up]]. Its claims and review are distinct.
+  Charter approval, research positioning and manuscript review remain
+  pending. No numerical, publication or priority finding.
