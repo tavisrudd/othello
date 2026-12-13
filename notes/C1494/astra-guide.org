@@ -1,0 +1,173 @@
+#+title: C1494 · Astra visual referee report · 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b09b53e1f4bd
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+I read the cover and seven rendered plates of visual_proof/eviction.pdf
+at 2027ac3f1 before opening the proof draft. The cover asks me to risk a
+deletion. Its crossed-out card returns in plate 6, when I know enough
+to show why even freely changing all remaining weights cannot save it.
+Six slots let me postpone the choice, although five tokens always
+suffice in the answer. The construction also gives an exact randomized
+tradeoff for five slots.
+
+* Significance, audience and scope
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b09a9dcacf9d
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+This is a small counterexample to treating the size of a final weighted
+subset as its online storage requirement. Its strongest explanatory
+feature is that the loss occurs even with unrestricted notes. I infer a
+reader familiar with weighted averages, vectors, Cauchy–Schwarz and
+elementary probability. The exponential rule is taught on the page.
+I would give this to an undergraduate algorithms seminar. I infer no
+claim about typical attention data, general encodings, byte costs or
+speed. The example concerns a specific tolerance and three possible
+completions. I make no priority assessment.
+
+* Unaided retelling
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b09999a72f92
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+1. There are two unit masses at opposite keys in each of three basis
+   directions. A single key-zero mass of 18 follows, with one of three
+   cyclic values. Divide all value labels by three. I can see the arrival
+   before freeing a slot but cannot recover an evicted card. I choose one
+   nonnegative weighting of positive total before learning the query.
+   It must agree with the original tilted average to Euclidean error
+   at most 1/240 throughout the closed interval from −log 2 to log 2.
+2. Rotate the coordinates, triple the outputs and allow error 1/80.
+   In the first coordinate the late card contributes 36 out of the
+   numerator 38 at zero query. Even putting all other mass on the best
+   early row only gives 1+w. The line meets the tolerance threshold at
+   w = 137/240, so over half the normalized mass is immovable under tilt.
+3. At the two ends the total lies strictly between 3/4 and 3/2.
+   A test killing the late value and supported positively on just one
+   sign has numerators in ratio four. Even after normalization the
+   larger reading exceeds twice the smaller. No contributors give zero.
+4. The bottom row alone supplies the third coordinate. The first two
+   rows supply the first coordinate plus twice the second. The tests
+   kill the late card and have equal targets at opposite ends, respectively
+   5/51 and 15/51. Both relative intervals stay inside (2/3,4/3).
+   Hence each group needs both signs. The bottom pair is compulsory,
+   whereas the other group need only supply at least one of each sign.
+5. Drop either upper row and take the indicated masses. The paired keys
+   reduce the query to t in [2,5/2]. The two error vectors have opposite
+   directions in the interior. Their common numerator factor decreases
+   to zero as the denominators grow. Thus both choices pass even at the
+   worst query, zero, and match exactly at both ends.
+6. Any missing card after six arrivals exposes its row to the ending with
+   zero there. Six slots buy the wait until I can choose a safe row.
+   With five slots, choose a row uniformly in advance and discard its
+   cards as they arrive. Two choices work for each fixed ending. Fixing
+   the random seed also limits every policy to at most two successful
+   endings, giving the matching worst-case 2/3 by averaging. The ending
+   must be independent of the draw for the guarantee.
+7. Five, six, five count the known-ending requirement, hidden-ending
+   requirement and minimum final support. Separately, equal averages at
+   one query can move different distances toward the same new value.
+   The one-third and one-half marks depend on the old totals. This
+   illustrates information lost by normalization and supplies no
+   additional storage lower bound.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b0988f133bc4
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+I could reconstruct the proof on the page. The strict inequalities on
+plate 3 matter. Plate 4 uses the two different test norms correctly.
+On plate 5, at t = 2 the first-coordinate cross products give
+154×24 − 38×97 = 10 and 74×24 − 38×47 = −10. These agree with the
+displayed signs. The smaller denominator is at least 24×47 and the
+common vector has norm √42, giving the advertised strict margin. The
+matrix on plate 6 proves achievability for the row policy. The separate
+seed argument is essential for arbitrary policies. I found no missing
+external lemma in the seven-token argument.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b09742f181ef
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+The switch from a signed attack to a narrow allowed band is especially
+effective. I can compare the factor four with the factor two, then use
+the brackets to count compulsory tokens. Plate 5 has the heaviest
+algebra. Its graph shows exactly the scalar that still needs control.
+Plate 6 answers the cover question before plate 7 broadens the context.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b096074a0440
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+None for this finite example. Preserve the distinction between a fixed
+ending and one chosen after seeing the eviction.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b0955d315ad4
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+- Plate 1 places the numeral 1 on the right boundary of the corresponding
+  bars, while the half and double labels have clear backgrounds.
+  A consistent label offset would improve comparison.
+- Plate 6 could say “Choose a row before the first arrival and skip both
+  its tokens.” This eliminates a possible momentary reading in which
+  the policy holds all six before discarding two.
+- The cover and running heads say “visual proof” while the description
+  and count say “visual guide”. Choose one designation consistently.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b09474f93c98
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+Accept with minor presentation edits as a private, self-contained
+explanation of this example. The two-test argument and the six successful
+matrix entries make the decisive deductions available to the reader.
+The suggested changes affect reading ease and scope signalling.
+
+* Calibration after the independent reading
+:PROPERTIES:
+:ID: org:01a26ec5-4d66-77cd-9a34-b0932dbfeeb8
+:ADDED: [2026-12-13 Sun 02:39]
+:END:
+
+I then compared the report with 2026-12-13-seven.org at the same
+revision. The three headline bounds, quantifiers, masses, rescaling,
+signs, error factors, test supports and rotation agree. The proof
+draft gives the successful weights first. The plates reverse that
+order to let the reader discover which row matters. I would keep it.
+
+The draft makes the following refinements explicit.
+
+- The full prefix and the menu of endings can be announced in advance.
+  The cover and plate 1 show that menu. One sentence could stress
+  that only the actual ending is hidden.
+- Four slots fail already at the three displayed queries. This follows
+  from plates 2–4. Adding “even at these three queries” to plate 4
+  would bring out the contrast with plate 5's continuous guarantee.
+- Choosing the random row at the outset uses at most four prefix
+  slots. This confirms the timing clarification above.
+- The affine plane and diameter bound are absent from my retelling.
+  The reader can recover them from the triples, but the guide does
+  not advertise this geometric normalization. It is optional for
+  the stated finite game.
+
+Plate 7's shared-average example is a valid independent calculation
+beyond this proof draft. I would retain its local-argument label.
+No asymptotic statement follows from these plates. My recommendation
+stands for the finite companion only.
