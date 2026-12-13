@@ -39,6 +39,10 @@ When a detector saves the fact of each pulse but loses its sign, what distributi
 
 Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/ordered-reconstruction/. Opus owns implementation and timing.
 
+Current decision · [[file:2026-12-13-charter.org][private-multisampling · proposed companion]].
+Read [[*Proportional sampling · proof and review map][the updated proof and review map]] first for that question.
+The three-sign paper keeps its own question and brief.
+
 * TODO Develop ordered-reconstruction from the missing-sign decoder
 :PROPERTIES:
 :ID: org:01a26fd0-9970-73ca-8131-d022f946c66e
@@ -157,9 +161,52 @@ the boundary and credit Xie and Barron for the coding penalty.
 [[file:2026-12-13-gap.org][Finite-difference rates]] · Fresh Astra accepted ff8bc3de4.
 Applied the index-set and order-of-limits clarifications. The
 [[file:2026-12-13-sharp-gap.org][positive deficit argument]] supersedes the power bound and gives
-the preferred proof. The exact fixed-ratio profile remains open.
+an independent proof. See the subsequent exact profile below.
 Fresh Astra accepted the sharp rate at f4f7a8c75 with minor
 clarifications. Stated both slack bounds locally, distinguished
 the exponential from the error, made padding explicit and gave
 the empirical upper constant. This proof bypasses rigidity.
 Keep rigidity as an independent structural result.
+
+* Proportional sampling · proof and review map
+:PROPERTIES:
+:ID: org:01a2706d-2c33-735b-be50-e815606e6f9b
+:ADDED: [2026-12-13 Sun 10:22]
+:END:
+
+13 December · Scope proposal only. C1510 remains started. The
+comparison is between knowing the law and having one private input
+log. Protect the entire observed block. The release is scored
+jointly after averaging over the input. Fixed k, fixed ratio
+n/N→C≥1 and exp(ε)/N^((k−1)/2)→L strictly positive and finite.
+
+1. [[file:2026-12-13-profile.org][Exact Gaussian profile]] · Fresh Astra accepted 47732c3d8.
+   Applied the omitted-input estimate without privacy amplification,
+   the backup row qualification and the lattice exhaustion detail.
+   The boundary construction covers C=1, including n<N with n/N→1.
+2. [[file:2026-12-13-shells.org][Unique optimizer]] · Fresh Astra accepted 13b2ff4e2. Specified
+   the escaping floor, merged isolated ties and replaced the tail
+   packing estimate with the referee's Tonelli argument. Directed
+   recheck passed that change and the [[file:2026-12-13-shell-sources.org][zero count]] at 63ec7f1ad.
+   O(1+log(1/δ)) shells suffice for loss δ at fixed parameters.
+   This does not locate them. Credit the Gaussian capacity literature.
+3. [[file:2026-12-13-gaussian-gap.org][Short inverse-ratio proof]] · Fresh Astra accepted 381ad6428.
+   Applied radiality, the direct feasibility inequality, directional
+   jump and explicit constant. Prefer this after the profile.
+4. [[file:2026-12-13-budget.org][Slope, strict improvement and fixed-error price]] · Fresh Astra
+   accepted 9ae73ac40. Specified the L convention and which bound
+   uses the uniform empirical estimate. The premium order is 1/C
+   after taking the proportional limit.
+5. [[file:2026-12-13-radial-lp.org][Finite certificates and Opus handoff]] · Fresh Astra accepted
+   6dd2b9dbd. Applied Gaussian and interval qualifications. Directed
+   recheck passed the sharpened derivative and centered-ball prefix
+   bound. Added the superlevel-set reduction for translated balls.
+   Empirical size of the improvement and runtime remain unmeasured.
+
+[[file:2026-12-13-block-privacy.org][Block privacy]] · [[file:2026-12-13-block-simulation.org][Simulation and positive Gaussian deficit]] · [[file:2026-12-13-shell-sources.org][Shell precedents]].
+All three comparisons are bounded. Earlier sampling results supply
+the model and empirical upper comparison. Public randomness cannot
+evade the fixed-message lower bound without decoder side information.
+Astra checked the communication proof and its minimax qualification.
+No novelty verdict. These are extract reviews, not assembled reads.
+The [[file:2026-12-13-charter.org][revised brief]] leaves the author decision open.

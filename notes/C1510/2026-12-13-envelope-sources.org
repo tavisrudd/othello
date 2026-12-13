@@ -210,7 +210,7 @@ input. Conditional on the limiting profile proved in the transition
 note, the block model therefore has that same profile and fixed-risk
 additive term, by squeezing at two fixed neighboring budget offsets.
 The collision bound alone would require $n/N^2\to\infty$ for
-its error to vanish. The proportional-block regime remains open.
+its error to vanish. The [[file:2026-12-13-profile.org][later profile]] settles C≥1.
 
 * Search record and mystery ledger
 :PROPERTIES:
@@ -241,10 +241,9 @@ gave HTTP 429. Neither failure is a zero. No citation closure or
 index-wide claim. MathSciNet, zbMATH and Scholar outside this pass.
 
 The ej and tt pass settled the exact two-draw comparison and the
-order of the empirical intermediary cost. It leaves optimality
-at proportional input sizes, a finite-N remainder for the new
-profile and its priority unsettled. Keep the additive constant
-behind independent review. No manuscript or public verdict changed.
+order of the empirical intermediary cost. For the subsequent proportional result
+and review dispositions see [[file:index.org][the card]]. Finite-N remainders and
+priority remain unsettled. No manuscript or public verdict changed.
 
 * Follow-up · the empirical discrepancy already has a stronger control
 :PROPERTIES:

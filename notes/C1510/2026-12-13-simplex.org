@@ -168,5 +168,5 @@ The one-dimensional proof used disjoint decision cells. Averaging
 tests replaces packing by volume, removing the possible loss in
 higher dimensions. Equal selected mass resolves normalization at
 faces and corners. Sol checked the proposed argument and constants.
-The bounded-W transition and the support cost of a finite menu in
-several dimensions remain separate questions. No timing claim.
+See the [[file:2026-12-13-transition.org][fixed-error transition]]. The support cost of a finite
+menu in several dimensions remains separate. No timing claim.

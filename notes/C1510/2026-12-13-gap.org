@@ -139,5 +139,5 @@ test charges precisely the excess needed on the crossing shell.
 Astra checked the cubic case. Higher differences bring the exponent
 arbitrarily close to the empirical upper bound. The constants are
 order dependent. The [[file:2026-12-13-sharp-gap.org][positive deficit proof]]
-now gives the matching inverse-ratio order. The leading constant
-and a fixed-ratio profile remain open here. No priority assertion.
+now gives the matching inverse-ratio order. The [[file:2026-12-13-profile.org][fixed-ratio profile]] now
+covers C≥1. The large-C leading constant remains open. No priority assertion.

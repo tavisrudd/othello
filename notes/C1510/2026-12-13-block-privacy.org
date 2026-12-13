@@ -288,5 +288,5 @@ The raw-versus-averaged counterexample confirms why the lower
 argument uses the common band before taking expectations. The
 fixed-message transfer separates communication from the loss due
 to unknown p. Both serve as controls. No conclusion on historical
-priority follows. The proportional profile, a matching leading constant
-in its large-C gap and numerical costs remain open.
+priority follows. The [[file:2026-12-13-profile.org][proportional profile]] is now proved for C≥1.
+Its large-C leading constant and numerical costs remain open.

@@ -139,6 +139,6 @@ uniformly in C, proving the claim.
 The nonnegative function of the raw input block is decisive.
 Smoothness alone lost an arbitrarily small power. The same shell
 and the cap before averaging recover it. This gives order only,
-with N first at fixed C. A common proportional-limit profile, a
-sharp coefficient, and a uniform simultaneous limit remain open.
+with N first at fixed C. The [[file:2026-12-13-profile.org][proportional limit]] now exists for C≥1.
+The large-C coefficient and a uniform simultaneous limit remain open.
 No external priority claim.
