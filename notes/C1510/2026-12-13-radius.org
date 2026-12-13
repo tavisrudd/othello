@@ -1,0 +1,268 @@
+#+title: C1510 · Universal codes, TV centers and a growing privacy budget · 13 December 2026
+
+Zero external works read at full text. Four primary partial reads and
+one secondary-only attribution. None of the comparisons establishes
+priority. All calculations transferring a result to the local family
+are our own. Private research record for =ordered-reconstruction=.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd3a9c2895dc
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Put the zero-budget private sampling comparison next to the
+[[file:2026-12-13-length.org][sharp overlap law]]. It gives exactly the full binary problem and a
+useful competing algorithm. The independence penalty and the failure
+of normalized maximum likelihood to optimize TV already have direct
+precedents. The more specific benchmark is the leading overlap when
+it tends to zero, including moving intervals. The same distinction
+suggests a growing-budget extension proved below. Reserve claims
+about its originality pending separate checks. No whole-claim
+pre-emption decision follows from this bounded positive comparison.
+
+* The direct comparator
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd392baa7cbc
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Shahab Asoodeh, [[https://arxiv.org/abs/2612.00407v1][The Role of Dependence in Locally Private Multi-Sampling]],
+partial. Preprint v1, 30 November 2026. Read abstract, Definitions
+2.1–2.2 and intervening TV risk definition, Theorem 3.2 (22)–(23),
+§4 around (42)–(44), Definition 4.1 (47), Proposition 4.2 (48),
+(52)–(53), Theorem 4.3 and the beginning of its packing converse,
+Remark 4.5 pp. 20–21. Cache arXiv:2612.00407.
+SHA-256 bd1c9b081e8f4c96b175478ff1113b9775cb5349c0cf2c23180eb488bf11565a.
+
+A mechanism receives the distribution P and returns a joint law on
+N outputs. Every event probability at any input is at most exp(ε)
+times that at any other input. Risk is worst TV to the N-fold
+product of the input. At ε=0 all output laws coincide. On the binary
+alphabet this is precisely the original full-range missing-sign
+problem. On a general finite alphabet one must restrict the admissible
+inputs to the one-dimensional family for our transfer.
+
+- Independent repetition of the same single sampler gives guaranteed
+  overlap \(2^{-N}\) in the binary zero-budget case by Theorem 3.2.
+  In Remark 4.5 the unrestricted optimum at N=2 has risk 1/2 by
+  equally mixing the two constant strings, compared with 3/5 for
+  normalized maximum likelihood. Credit the exact example.
+- Write \(a=e^\varepsilon\). For the normalized maximum likelihood
+  sampler Proposition 4.2 gives exact worst overlap
+  \(a/(a+C_{N,2}-1)\), with
+  \(C_{N,2}\sim\sqrt{\pi N/2}\) by (53). At zero budget this is
+  \(\sqrt{2/(\pi N)}(1+o(1))\). The sharp full binary TV center
+  has overlap asymptotic to \(2\sqrt{\log N/N}/\pi\), an improvement
+  by a factor asymptotic to \(\sqrt{2\log N/\pi}\).
+- Theorem 4.3 fixes risk α strictly between zero and one. On the
+  binary alphabet the required budget is \((\log N)/2+O_\alpha(1)\).
+  The proof selects disjoint typical regions with fixed tail error
+  smaller than \(1-\alpha\) and applies privacy. That remainder
+  gives no uniform bound at vanishing overlap. Below we use the
+  same testing principle, with variable tails and Fisher spacing.
+
+* What the radius and coding results measure
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd3876bf44ce
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+1. Maxim Raginsky, [[https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf][Shannon Meets Blackwell and Le Cam]],
+   ISIT 2011 proceedings, partial. Rechecked the comparison to
+   extremal channels, Theorem 3, (7) and the radius interpretation.
+   Cache 10.1109/ISIT.2011.6033729.
+   SHA-256 06a6e6d08f83a27b4edb4d7967242a2e186744301e03f89ae59ab29110ddd901.
+   For finite input, deficiency from the constant experiment is the
+   infimum over common laws Q of the greatest TV to a channel row.
+   This identifies the decision problem on a grid. The passage to
+   compact intervals follows as in [[file:2026-12-13-bridge.org][the bridge]]. E. N. Torgersen,
+   [[https://doi.org/10.1214/aos/1176345468][Measures of Information Based on Comparison with Total Information
+   and with Total Ignorance]], secondary only through Theorem 3 and
+   the [[file:../C1492/comparison.org][earlier source record]], entry 1. Original not verified.
+   The cache lookup missed. No uniqueness assertion is needed.
+
+2. Semih Yagli, Yücel Altuğ and Sergio Verdú,
+   [[https://arxiv.org/abs/1701.01103v4][Minimax Rényi Redundancy]], partial. Preprint v4, 24 January 2018.
+   Read abstract opening, (15)–(16), Theorem 2 (54) and the following
+   discussion of masses near faces. Cache arXiv:1701.01103.
+   SHA-256 77e2ba27a0d457b40e773f2485b233eff05b7eeaf5d7a2d83ac6b0b8a4e597cd.
+   Their radius uses Rényi divergence of order \(1+\lambda\).
+   On the binary simplex for fixed \(0<\lambda<\infty\), (54)
+   gives the leading half-logarithm and additive terms
+   \(\log\pi-\log(1+\lambda)/(2\lambda)\) after subtracting
+   \(\tfrac12\log(N/(2\pi))\), with logs in a common base.
+   Boundary mass correction is already a coding technique. Neither
+   optimizing that objective nor changing its order is a TV proof.
+
+3. Jun'ichi Takeuchi and Andrew R. Barron,
+   [[https://arxiv.org/abs/2406.17929v2][Asymptotically Minimax Regret by Bayes Mixtures]], partial.
+   Preprint v2, 24 July 2025. Read the introductory restriction on
+   strings, Fisher and Jeffreys definitions in §II, the definition
+   of strings with fitted parameter in K and Theorem 5 (54).
+   Cache arXiv:2406.17929.
+   SHA-256 10188f3de2011bf79168c1755c1d92dff56488a4be3b10d3eb33a311e3df9282.
+   For an exponential family and compact convex K inside the natural
+   parameter interior, their displayed upper bound on pointwise
+   log regret for strings whose MLE lies in K uses
+   \((d/2)\log(N/(2\pi))+\log C_J(K)\) asymptotically. In one
+   dimension \(C_J(K)\) is our Fisher length. This credits both
+   the volume and the mixture perspective. The restriction on
+   fitted parameters matters for endpoint rows. Even a uniform
+   all-string ratio bound \(P/Q\le B\) directly guarantees only
+   \(1/B\) overlap. The sharp radius here needs a tail argument.
+
+* A positive-budget transfer to the finite score model
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd37c9aa7ce2
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+This is a proposed extension of the [[file:2026-12-13-length.org][local length proof]] in the
+model of Asoodeh's Definition 2.1, using his disjoint-test principle
+for the converse. It needs an independent mathematical read. The
+mechanism now receives the true law. A positive privacy budget cannot
+reveal a setting that was never available to the mechanism.
+
+Let the one-batch law have masses proportional to \(w_y e^{\theta j(y)}\)
+on a fixed finite set with positive weights and nonconstant scores
+in [0,r], minimum zero and maximum r. The log normalizer A has
+\(A''=\sigma^2=\operatorname{Var}_\theta j\). Write s for Fisher
+length from the left endpoint, \(ds=\sigma\,d\theta\), and S for
+total length. Include limiting laws. The allowed interval in s has
+length ℓ, possibly varying with N. Write P_s for the N-batch product
+at s. Choose any joint output laws M_s on the same outcomes with
+\(M_s(E)\le a M_v(E)\) for all events and all s,v in the interval.
+Let \(B_N\) be the supremum of the worst overlap with P_s over such
+mechanisms. For \(a=e^{\varepsilon_N}\ge1\) set
+\[
+ U=\ell\sqrt N,\qquad W=U/a,\qquad H=\sqrt{8\log W}.
+\]
+If \(W\to\infty\), then \(B_N\sim H/W\). This includes every fixed
+budget and arbitrarily slowly diverging W. There is no conclusion
+here for bounded W, growing alphabets or approximate privacy.
+
+** Geometry used in both directions
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd36281cd18e
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Put \(d=(\log W)^{-1/4}\) and \(\rho=\ell/\sqrt U\).
+Trim the parts of the allowed interval within ρ of either global
+endpoint. The remaining length is \((1-o(1))\ell\). For two trimmed
+positions distance \(h\le2H/\sqrt N\) apart the ratio of the largest
+to smallest σ on their segment is \(1+O(H/\sqrt U)=1+o(d)\).
+Indeed \(|d\sigma/ds|=|A'''|/(2A'')\le r/2\). At the left end
+the first positive score j gives \(A''\sim c e^{j\theta}\) with
+c positive. Hence \(s\sim 2\sigma/j\), and the reflected statement
+holds at the other end. Thus S is finite and
+\(\sigma\ge c'\min(s,S-s)\) by compactness. Use \(H=O(\sqrt{\log U})\).
+
+Write θ,η for the two natural parameters and
+\(Z=\log(dP_s/dP_v)\) with s corresponding to θ. Taylor's integral
+formula for A bounds the midpoint Jensen gap between the minimum and
+maximum of \(A''\) times \((\eta-\theta)^2/8\). The analogous
+one-sided remainder has divisor 2. Since h integrates σ, uniformly
+\[
+ -\log\sum_y\sqrt{P_s(y)P_v(y)}
+    =(1+o(d))Nh^2/8,\quad E_s Z=(1+o(d))Nh^2/2,\quad
+ \operatorname{Var}_s Z=O(Nh^2).
+\]
+Here the sum ranges over whole batch sequences. The identities use
+the exponential tilt at the natural midpoint and
+\(\operatorname{Var}_s Z=N(\eta-\theta)^2 A''(\theta)\).
+
+** Converse
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd351b37cabc
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Place \(L\sim U/H\) centers in the trimmed interval with spacing
+\((1+d)H/\sqrt N\). Classify by maximum likelihood among them,
+breaking ties deterministically. Under any center an error requires
+one of its immediate neighbors to have likelihood at least as high,
+by concavity of log likelihood in the natural parameter. Each such
+probability is at most the pair affinity by Markov applied to the
+square root likelihood ratio. Thus the error is at most
+\(2\exp(-(1+o(d))(1+d)^2\log W)=o(H/W)\).
+For the disjoint decision cells \(E_i\), privacy implies
+\(\sum_i M_{s_i}(E_i)\le a\sum_i M_v(E_i)\le a\) at any fixed v.
+At some center the overlap is at most \(a/L\) plus its classification
+error. This gives \(\limsup B_N W/H\le1\).
+
+** Attainment
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd3404e072c6
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Use equally spaced cell midpoints on the trimmed interval with
+cell length at most \((1-d)H/\sqrt N\), rounding their count up.
+On each trimmed-off piece instead take uniform cells of length
+at most \(1/(\sqrt N\log U)\). The two pieces require at most
+\(2+2\sqrt U\log U=o(U/H)\) cells. Thus there are \(J\sim U/H\)
+representative laws \(Q_i\). For input s choose its cell i with a
+fixed tie rule and output the mixture with weights a at i and one
+elsewhere, divided by \(J-1+a\). Every component weight changes by
+a factor at most a, proving the required joint privacy.
+
+Write \(p=a/(J-1+a)\sim H/W\), so \(M_s\ge pQ_i\).
+In an interior cell the log ratio \(\log(dQ_i/dP_s)\) under \(Q_i\)
+has mean at most \((1+o(d))(1-d)^2\log W\) and variance
+\(O(\log W)\). The threshold
+\(\log(1/p)=\log W-\log H+o(1)\) exceeds the mean by at least
+\(d\log W\) eventually. By Chebyshev the probability of exceeding
+it tends uniformly to zero. On the complementary event,
+both laws dominate \(pQ_i\), yielding overlap at least \(p(1-o(1))\).
+
+In a boundary cell the one-batch square-root probability vector has
+speed 1/2 in s by differentiation. Its chord length is at most h/2,
+including endpoint limits. Thus the product affinity is at least
+\((1-h^2/8)^N=1-o(1)\), giving TV \(o(1)\) by Cauchy–Schwarz.
+Overlap with the mixture is at least p times the overlap with the
+representative. This finishes the proof. The construction is in
+real arithmetic. It does not transfer exact rational-grid costs.
+
+For the full binary range \(U=\pi\sqrt N\). Equations (48) and
+(53) above then give normalized maximum likelihood overlap
+asymptotic to \(\sqrt{2\pi}/W\) when \(W\to\infty\). The factor
+\(H/\sqrt{2\pi}\) between these guarantees diverges.
+
+* Search record and limitations
+:PROPERTIES:
+:ID: org:01a27053-6059-740d-9163-bd3328c86ed2
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Web text search on 13 December 2026, default ranking, no date filter.
+First up to six title and URL hits per short response, 103 rows with
+duplicates. Manual discriminator was direct TV risk against a family
+of product laws, a radius from a constant channel or a parametric
+coding asymptotic with boundary control. Remaining rows stayed at
+abstract/metadata only. All four primary PDFs checked by shared cache
+key before fetching and read by local text extraction. No citation
+census or claim based on absence. Check related multi-sampling papers
+and error regimes independently before public positioning.
+
+#+begin_example
+6  "total variation" "information radius" asymptotic universal coding iid minimax distributions parametric Jeffreys
+6  "total variation" "universal coding" minimax distance distributions universal approximation Bernoulli asymptotic overlap TV radius
+6  "total variation" "deficiency" "trivial experiment" asymptotic independent observations approximation reconstruction information radius Le Cam
+6  "variational distance" "minimax" universal coding estimation iid approximation total variation parametric distributions redundancy
+6  "total variation radius" statistical experiments minimax product distributions capacity deficiency redundancy radius binomial
+6  "minimax" "f-divergence" universal coding redundancy parametric families asymptotics total variation Renyi general divergence redundancy capacity
+6  "The Role of Dependence" "Locally Private Multi-Sampling" 2612.00407 TV product Bernoulli minimax
+6  "private" sampling "Bernoulli" "total variation" zero privacy multisampling minimax tv center multiple samples product Bernoulli
+6  site:arxiv.org minimax renyi redundancy universal coding Yagli VERDU Jeffreys parametric distributions regret asymptotic
+1  "zero privacy" "multi-sampling" "TV" locally private minimax dependence NML Bernoulli m-sampler 2026 fixed alphabet 0-LDP sharp
+6  "total variation" minimax prediction "no data" Bernoulli sample prediction minimax densities no observations prior Fisher Bayes total variation
+6  "universal" "distribution" "total variation" "NML" iid distributions minimax locally private sampling regret parametric Jeffreys Bernoulli 2026
+6  "Asymptotically Minimax Regret" Jeffreys exponential families Barron Takeuchi Bayes mixtures arxiv noncompact boundaries
+6  "comparison" "total ignorance" Torgersen product experiments deficiency cardinality repeated observations information radius variation asymptotic Le Cam
+6  "total variation" "universal coding" "minimax" approximation distribution pointwise regret worst case expected redundancy f-divergence optimal prediction Bernoulli common distribution sample complexity
+6  "theta" "radius" "binomial" "total variation" minimax zero privacy minimax center reconstruction parametric families exponential families universal channel deficiency Bernoulli common distribution
+6  "The Role of Dependence in Locally Private Multi-Sampling" sharper bounds locally private minimax exact dependence 2026 fixed alphabet follow-up
+6  "zero" "differential privacy" TV radius zero disclosure information radius total variation channel center product distributions repeated observations uniform asymptotics
+#+end_example
