@@ -1,0 +1,138 @@
+#+title: C1491 · Astra mathematical referee report · 13 December 2026
+
+* Cold reading at 244d19142
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4ee6935cc9
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+I read [[file:2026-12-13-allocation.org][the allocation note]] in full and used [[file:example.org][the example]] for the
+observation model and cosine grid. I withheld the brief and card body.
+This review covers the finite proof by hand. It makes no assessment of
+priority, implementation, the general rates or the assembled manuscript.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4d9c1c71f8
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The opening asks an optimal recovery question for readers in approximation
+theory. How little total precision buys uniform absolute error 1/256 on
+the fifth moment of an arbitrary probability on [0,1]? The design fixes
+four integer exponents in advance for independent worst-case bounds on
+errors in the first four moments. The second paragraph gives the unique
+minimum (0,11,13,13) even against nonlinear competitors. The third previews
+the decisive mechanism. Six points rule out spending much on the first
+moment. Five points then prove that this observation is dispensable.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4ccca7b9d9
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The striking step is to move the left endpoint of the approximation
+interval so that the derivative at zero vanishes. This makes the missing
+reading natural. The dual witness shows just how much imprecision in it
+the argument tolerates. The result gives a useful exact benchmark for
+this one design problem. The opening correctly separates recovery at
+every data vector from a decision at particular readings. Adaptive
+measurements, other days, actual message lengths and a general allocation
+rule lie outside the proof.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4bcbc39fcd
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+1. Every law lifts by the hundredth root. For total variation one and
+   mass zero the two parts each have mass 1/2. Doubling makes the
+   midpoint errors equal to the absolute signed moments. The half gap
+   in the target therefore bounds every estimator from below.
+2. Pairing conjugate tenth roots gives precisely the endpoint weights
+   and interior weights. Cosine products give squared norms 1,1/2,1/2,
+   1/2,1/2,1. I recover the four noise multipliers 50,400,1120,1280
+   from the shifted fifth polynomial. The cubic coefficients 32,−256
+   and quartic coefficient 128 give perturbation bounds 576 and 256
+   before scaling. Testing each at 1/1024 and both at 1/2048 excludes
+   either exponent below 11 and the pair (11,11).
+3. For the second moment alone the perturbation numerators at the two
+   ends are 240 and 432. Inside, 432(1+√5)/4 < 352. Only the last sign
+   changes. The excess variation is 80/1760, so normalization gives
+   m₂=1/368 and 512m₅=752/368=47/23. This excludes b₂≤8. Thus at
+   most 37−23−9=5 bits remain for the first moment.
+4. Writing z=u−1/√5, I get R=z⁵−5v²z³/16+5v⁴z/256. Expansion
+   gives the three stated coefficients. The argument at zero is
+   −cos(π/5), giving constant A, zero derivative and the first of
+   five alternating values. The signs of the predictor and its
+   uniform noise bound agree with this expansion.
+5. The four positive nodes come from the remaining cosines. Multiplying
+   their vanishing polynomial by u gives the support identity, hence
+   the stated equation for m₁. The rational node brackets give the
+   displayed symmetric sum bounds by monotonicity. The three positive
+   terms sum to less than 4.84/2048, below .00321. Thus m₁ is negative
+   with magnitude below .0216 < 1/32, including at b₁=5. All Lagrange
+   numerators evaluate positively under the prescribed functional,
+   since even moments are nonnegative, odd moments negative and m₄
+   strictly positive. Denominators alternate. Integrating R therefore
+   gives A times total variation, and substitution gives A exactly.
+   This proves equality throughout the stated range.
+6. The bounds 1.105⁵/512 > .00321 and 1.106⁵/512 < .00324 suffice.
+   The reference noise sum in units of 1/8192 is (13−√5)/2. The
+   upper estimate is 31.92408. Pairing net additions with removals
+   works even for several changes in one coordinate because costs
+   double and savings halve. The strict lower estimate for every
+   other eligible triple is 32.08482. The reference triple exhausts
+   the budget. This establishes both minimality and uniqueness.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4a144cb796
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The opening makes the order of proof clear. In particular the reader
+knows why a bound of five bits matters before meeting the first witness.
+The last section returns to the units of the design and avoids a search.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a490ddc6d6d
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+No blocking, substantive or minor defects found. As an optional preference
+in “Three necessary precision bounds”, giving the normalized m₂ as
+1/368 would let a reader check both normalized moments with one denominator.
+The present inequality suffices.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e85-caa4-71f2-8b59-1a4840dcf86c
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+No further required changes for this private result. Both extremal
+constructions are explicit, the normalization survives the sign reversal,
+and the exchange argument excludes every remaining competitor with strict
+slack. The finite example merits inclusion as supporting material if that
+scope is chosen. It carries no independent publication recommendation.
+
+* Calibration after freezing the cold report
+:PROPERTIES:
+:ID: org:01a26e86-23c8-73c8-a2d3-124273fceb82
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+The inferred community and deterministic error box match the proposed
+[[file:brief.org][brief]]. Independence here means freedom to vary errors throughout
+the box. The [[file:index.org][card]] calls for a concrete example. The revised proposal
+correctly locates this proof separately from the asymptotic results.
+The earlier brief's open allocation question is settled for exactly
+the prescribed four days with fixed integer choices. If updating the
+brief, the card owner can mark that earlier assessment historical and
+link the finite theorem. Check that the 43-bit minimum remains tied to
+the original predictor and 37 to unrestricted prediction on these days.
+No scope approval or broader inference follows from this review.
