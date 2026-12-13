@@ -10,7 +10,8 @@ reductions only. No manuscript, empirical or priority claim.
 :ADDED: [2026-12-13 Sun 00:49]
 :END:
 
-Read a list of n ≥ 3 positive binary rationals w_i summing to 1.
+Read a list of n ≥ 3 positive rationals w_i summing to 1.
+Encode each as a pair of positive integers in binary, numerator first.
 Let δ = max_i |nw_i−1|. A repeated value costs one input slot for
 each occurrence. Clear denominators by their product B and write
 w_i=b_i/B. The bit length of B is at most the sum of the denominator
@@ -174,7 +175,7 @@ with one to three true occurrences has exactly one slack completion.
 With none it has no completion. This proves the reduction including
 counts. Membership follows by checking the labelled sum.
 
-For an integer L₀>A define
+For an integer L₀>A of polynomial bit length (default A+1) define
 
 \[
  b_{i,0}=L_0 3^i,\quad b_{i,1}=L_0 3^i+u_i,\quad
@@ -255,7 +256,8 @@ by 1+U/(mB₀) lowers it by at most U/(mB₀). The leading term is
 1−1/(4m+2). Both error bounds are below 1/(50n²), whereas
 4/(3n)−1/(4m)=(4m−3)/(12mn)>1/(50n²). Hence the normalized list
 belongs to O. Increasing K by a factor 2^h achieves distance below
-2^{-h} above the obstruction with O(h) additional bits.
+2^{-h} above the obstruction with O(h) additional bits per integer,
+hence O(nh) additional bits in the explicit list for h≥1.
 
 By §B any quarter witness has size m. One pad already loses K−m>S
 from the offset total, more than all tags can restore. Thus a witness
@@ -298,7 +300,10 @@ weights each qualifying vector by ∏ binom(n_j,k_j).
   from C1450 is computable by multiplying these polynomials. Every
   coefficient is at most D≤2^n and the degree is n. In particular,
   for distinct weights and fixed n the order is constant across the
-  reduction. The local rank can depend on every low bit of the data.
+  reduction. The local rank can change under arbitrarily small exact
+  perturbations. In the even construction use two source lists of the
+  same size with different counts and let the common offsets grow.
+  Both normalized lists approach the same uniform point.
 
 Two checks isolate possible false identifications. With four equal
 weights N=4 and q_{1/2}=1. With (1,2,4,7,14)/28 the only quarters are
