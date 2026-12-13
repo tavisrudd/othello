@@ -153,7 +153,7 @@ the first two items. Claim map and proposed route covers the third
 and fifth. Positive comparisons covers the fourth. No baseline PDF
 before drafting. Remaining manuscript, literary and export checks
 are pending author approval and assembly. The technical report and
-[[file:guide.org][guide plan]] do not count as a manuscript review or rendered sign-off.
+[[file:guide.org][private visual checks]] do not count as a manuscript review.
 
 ** Before drafting or substantial revision
 :PROPERTIES:

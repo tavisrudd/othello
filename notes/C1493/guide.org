@@ -106,3 +106,47 @@ the independently checked cut proof to establish necessity. A
 single-word realization and a universal fixed model are different
 questions throughout. Neither run costs nor the separate packet
 experiment supply evidence for these analytic drawings.
+
+* Render checks and scope at 2e6ca56ec
+:PROPERTIES:
+:ID: org:01a26ebd-c632-7504-a365-04bda91e5002
+:ADDED: [2026-12-13 Sun 02:31]
+:END:
+
+[[file:README.md][Private navigation]] · [[file:visual_proof/scans.pdf][Eight plates]] · [[file:visual_proof/scans.tex][Source]].
+The guide uses analytic examples and the reviewed private proof.
+A parcel's state is hidden. The separate crossed-label rows on
+plate 2 and the geometry on plate 5 do not assert that those rows
+come from this queue. The full transition law stays fixed in each
+realization. Only the requested word is guaranteed to attain the
+specified flow. This restriction is independent of how many other
+records could occur.
+
+- Rechecked all probabilities. The crossed rows each give a mass
+  1/4. The moved 1/20 becomes one quarter at likelihood 1/5.
+  The retained flow is 6+4 out of 100 in units of 1/1000.
+  For A,B on plate 5, (3/7)(4/8)=(4/7)(3/8), so posterior weights
+  are equal. The extrema ±1/2000 at the initial queue correspond
+  to posterior readiness 1 and 0. A fixed one-state wait peaks at
+  4/27. In the three-state retry example the events at 2,5,8 have
+  unconditional masses within the conditioned chain of 1/3,2/9,4/27.
+- Ran =make update= and =make check= in visual_proof. Renamed a
+  conflicting TikZ pattern key on the first attempt. The isolated
+  rebuild matched the PDF and all nine PNGs. Verified title, author,
+  month, language setting, page numbers and private footers. No public
+  destination is established. Inspected every page in colour and
+  grayscale, including line styles, repeated layer labels and arrows
+  for the backward pass. The label checker found 16 panels with five
+  exact examples, five visual proofs and six local arguments.
+- Used visual_accordion.py on the private README and checked conversion
+  idempotence, navigation paths, alt text and page sequence. Local
+  Pandoc GFM rendering in Firefox loaded all 17 images. At 1120 and
+  390 pixels every thumbnail opened its plate and every return link
+  worked with both initial fold states. No public index or export.
+- Independent retelling requested using only the PDF. No assembled
+  manuscript or author approval. The [[file:brief.org][existing technical disposition
+  and mystery ledger]] still apply. The cut sum settles the apparent
+  freedom to compress time to a single queue state. The exact optimum
+  for intermediate caps and joint attainability over words remain
+  open in this work. The classical first-exit comparison in
+  [[file:memory.org][memory.org]] rules out treating the objective itself as new.
