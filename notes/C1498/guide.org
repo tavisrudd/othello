@@ -1,0 +1,58 @@
+#+title: C1498 · Private guide plan and checks
+#+date: 2026-12-13
+
+For the numerical probability reader in [[file:brief.org][the proposed charter]]. This
+guide treats [[file:sharp.org][sharp §1]] at cb19a2369, with the four-observation
+[[file:opus.org][control B]] and the Gaussian construction from [[file:proof.org][proof G]] at c6cc80e98.
+What can the first 2r moments of a bounded variable tell us about a
+cubic Gaussian signal? Remember the two different ways to remove
+one pole. The lower bound applies only to a moment information model
+allowing arbitrary positive competitors. No public landing page,
+accepted formal title, manuscript or approved opening yet. Keep
+the two algorithms separate.
+
+* Plate map
+:PROPERTIES:
+:ID: org:01a26e99-3b4f-7305-a235-3382195d2af8
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+- Cover. Plot the exact resolvent at a fixed outer point and the
+  degree-three polynomial touching it at the two Gaussian nodes.
+  The visible positive gap asks how much information is missing.
+- 1. Average the four sign sums cubed and keep the mixed product.
+  Integrate two normals, then replace the remaining normal square
+  and square root by an exponential and two arcsine factors. What
+  does the bounded product reveal? Use Opus B.
+- 2. Match orders zero through three of that product at two atoms.
+  Show the moment equalities and the Gaussian rule by polynomial
+  division. What function lies beyond the matched degrees?
+- 3. At the fixed pole compare two normalized numerators. Replacing
+  the numerator by one minus either produces a polynomial after
+  division. Show the exact degree-three residuals. Which bounds
+  every possible law and which proves a positive gap?
+- 4. Show Chebyshev equioscillation and growth outside the interval.
+  Bound the diameter among matching laws. Then use the node zeros
+  of the second numerator to obtain the exact Gaussian gap in
+  sharp §1 (2). Could it be exponentially smaller?
+- 5. Show why density domination forces mass near the maximum of
+  the squared polynomial. Control extrapolation by the same
+  Chebyshev growth. Both bounds agree to polynomial factors.
+- 6. Balance exponential suppression with the moving pole. Plot
+  the cost in scaled coordinates and exhibit the exact upper and
+  lower integration estimates of sharp §1 (1).
+- 7. Return to four samples. Verify density domination and the
+  explicit scale, compare two moment-only estimates to an
+  independent analytic interval, and state the information boundary.
+
+* Pending verification
+:PROPERTIES:
+:ID: org:01a26e99-3b4f-7305-a235-338152619ba9
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Use [[file:../visual-proof-design.md][White Atlas]]. Check print labels, exact normalizations and plotted
+polynomials, all pages in color and grayscale, final PDF metadata,
+images, links and accordion jumps on desktop and mobile. Obtain
+an independent retelling of the cancellation and the lower bound.
+Reconcile with any later approved proof before publication.
