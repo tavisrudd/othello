@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1544
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:08]
   Note: Independent hand analysis of the two-change floor and physical witness.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:14]
+  Note: Two changes attain and certify 34 losing pairs. Hand proof and tradeoffs in two.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private assessment under notes/C1544/. Use [[file:../C1543/discrete.org][the rev
 and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
 Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]].
 
-* TODO Certify repair quality across nested neighborhoods of physical probes
+* DONE Certify repair quality across nested neighborhoods of physical probes
 :PROPERTIES:
 :ID: org:01a270c1-f390-73b4-8d53-9da748998b0b
 :ADDED: [2026-12-13 Sun 11:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the syndrome projection bound against coding and local
@@ -67,3 +76,25 @@ retain the one-change result as a diagnostic.
 - [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
 
 See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].
+
+* Result · 13 December
+:PROPERTIES:
+:ID: org:01a270d3-ac74-7303-ad94-b531aeb2521a
+:ADDED: [2026-12-13 Sun 12:14]
+:END:
+[[file:two.org][Exact two-replacement optimum and proof]] · From 153 losing
+pairs to 72 to 34 at fixed forty readings. The proof excludes
+33 by parity. One previously good pair is sacrificed. Show the
+same slot law, and distinguish the unrestricted floor of nine.
+For the displayed lists the common information increases from
+two to seven to thirteen bits, while the required public message
+shrinks from four to three to two. Link [[file:../C1537/index.org][the agreement comparison]]
+and [[file:../C1549/index.org][Evolve discovery]] when choosing demonstrations.
+
+A fresh Astra journal-style review confirmed the witness,
+lower bound cases, total variation threshold and four-loss
+reversal. Clarified the constant cut and unordered enumeration.
+The communications table applies the reviewed C1535 argument
+to the verified multiplicities. See the proof for mystery
+ledger, source comparison and checking cost. No run or priority
+claim. These consequences answer the linked programme directly.

@@ -17,7 +17,7 @@ that prevent recovery is *34*. Replace
 \]
 Thus the minima at radii zero, one and two are 153, 72 and 34.
 The gap within radius two is zero. The unrestricted lower bound
-of nine from [[file:../C1534/discrete.org][the fixed-list argument]] leaves a gap of at most
+of nine from [[file:../C1543/discrete.org][the fixed-list argument]] leaves a gap of at most
 25 pairs for an unrestricted search. This result is by hand.
 No runtime or priority claim.
 
@@ -205,7 +205,7 @@ one arbitrary cut, costs at least \(L(3,2)+L(10,2)=21\),
 six above its floor. The inequality follows by balancing
 towards the middle. Hence any insertion containing 345 must
 have K exactly 345 to beat 34. Size five is already present
-and would give a constant cut.
+and would give a constant cut on T.
 
 ** The last possible cost of 33
 :PROPERTIES:
@@ -271,7 +271,7 @@ equality. This conclusion assumes the same loss law for both
 lists. It does not model geometry-dependent acquisition errors.
 
 For a direct unpruned comparison there are
-\(\binom{40}2\binom{212}2=17,445,480\) lists at exactly two
+\(\binom{40}2\binom{212}2=17,445,480\) unordered replacement sets at exactly two
 replacements by distinct unused halves, ignoring order.
 No such search was run. The certificate checks two expansions
 by XOR on the 45 edge coordinates, forty five-bit columns,
@@ -295,3 +295,39 @@ gap. The two-change optimum improves the uniform loss law but
 loses the single-change dominance guarantee. Wider replacements,
 the full-library floor and the best robust design under a
 specified nonuniform loss model remain separate questions.
+
+* What the same two replacements buy two receivers
+:PROPERTIES:
+:ID: org:01a270d3-aa5e-75b3-941d-19f15e2989ed
+:ADDED: [2026-12-13 Sun 12:14]
+:END:
+Keep the [[file:../C1535/knowledge.org][private-mask model]] with at most two erasures in
+total and one reliable public message from a sender who knows
+only the word. The counts below describe the displayed witnesses.
+
+| Replacements | Losing pairs | Column types | Largest class | Common bits | Public bits for full agreement |
+|--------------+--------------+--------------+---------------+-------------+--------------------------------|
+|            0 |          153 |            7 |            13 |           2 |                              4 |
+|            1 |           72 |           12 |             7 |           7 |                              3 |
+|            2 |           34 |           18 |             4 |          13 |                              2 |
+
+The original and [[file:../C1543/discrete.org::*Attaining 72][one-change]] multiplicities are given by their
+respective cuts. The two-change witness has 3+4+2+4+4+1=18
+occupied bins by the six groups above. With b occupied bins,
+equal-column pairs span the within-bin even vectors, dimension
+40−b. The common quotient thus has dimension 35−(40−b).
+For largest class size m the zero word and the m−1 pairs
+through one fixed member require m distinct announcements.
+Conversely, label positions distinctly within each class with
+ceil(log₂ m) bits and announce the XOR at the ones. These
+labels distinguish every confusable pair. This proves the
+fixed-length communication column. It does not optimize common
+knowledge over all designs with a given repair budget.
+
+The unrestricted nine-pair floor uses the same 31 nonzero
+syndromes. It need not be attainable by physical halves.
+For comparison, [[https://arxiv.org/pdf/1411.4590][Abbe, Shpilka and Wigderson, Lemma 2.6]]
+give the classical surviving-rank characterization (partial
+primary check, p. 16 of the PDF). See the [[file:../C1543/discrete.org::*Modern method controls][local search comparison]]
+for rank-preserving mutations and fixing variables outside a
+neighborhood. The physical restrictions do the extra work here.

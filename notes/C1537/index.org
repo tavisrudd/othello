@@ -77,3 +77,6 @@ coloring problem.
 :END:
 
 - [[file:../C1544/index.org][C1544 · Optimal physical repair]]
+
+[[file:../C1544/two.org::*What the same two replacements buy two receivers][C1544 · three exact communication costs]] · Use the 34-pair
+witness to separate agreement, average recovery and dominance.
