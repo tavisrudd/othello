@@ -1,0 +1,192 @@
+#+title: C1510 · Proposed companion private-multisampling · 13 December 2026
+
+* Decision for Tavis
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4ec347459f1
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+Recommend a separate paper under the working alias =private-multisampling=.
+Owner Tavis Rudd. No baseline manuscript or PDF. Source proofs
+197b05ec9, b50e95b7f and bcd333c9c. Proposal only. No author approval of
+the split, title, scope or release. Keep =ordered-reconstruction=
+on the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][existing brief]] with three signs first. The missing setting
+there is unavailable. Here the sampler sees the distribution and
+must limit what a whole synthetic log can disclose about it.
+
+* Reader and opening
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4eb4bb4659b
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+Primary audience · information theory researchers working on
+private simulation. A theory journal or conference is plausible,
+subject to comparison and priority review. Assume familiarity with
+total variation, likelihoods and Gaussian limits. For statistics
+readers, introduce privacy as a bound on the ratio of probabilities
+of each released sequence under any two inputs. The input is one
+whole law. Do not imply a record-level guarantee for a training set.
+
+Example · A team wants synthetic traces of categorical model-routing
+decisions for load testing. Suppose successive requests are iid
+with one fixed but sensitive routing distribution. The sampler
+receives that distribution. How large a joint release is possible
+at a specified privacy budget and TV error? Correlated bursts,
+changing mixtures, estimation from logs and repeated releases are
+outside this contract. This is a proposed use, with no deployment
+or timing evidence.
+
+Lead with the binary case. A realistic-looking frequency in one
+request says little about a whole log. Ask how much of the release
+law must be identical across possible routing distributions. At
+10% allowed error, the optimizing common lower envelope has mass
+approaching 10%. This is a fraction of probability across complete
+logs, never a fraction of requests to edit in place.
+
+* Claim map and spine
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4ea1e56674f
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+1. Principal · [[file:2026-12-13-transition.org::*Decision][fixed-error constant]]. Fix alphabet size and an interior
+   error target. Price the full joint release to additive o(1)
+   in natural-log privacy budget. State the known leading term first.
+2. Enabling · [[file:2026-12-13-transition.org::*One finite envelope for every input][finite envelope]]. Every possible release law lies
+   between a common floor and a multiple of it. Fill the part that
+   improves agreement first. Credit Asoodeh B.4 and C.1 for the
+   projection and finite program.
+3. Bottleneck · [[file:2026-12-13-transition.org::*Two upper bounds][two limits]]. The floor ties up mass but its input-averaged
+   overlap vanishes. The cap limits the probability of a typical
+   empirical frequency. Average these tests over Fisher volume.
+4. Construction · [[file:2026-12-13-transition.org::*A matching floor and cap][Jeffreys prediction]] reaches the Gaussian integral.
+   A negligible reserve covers rare categories and exact zeros.
+   Balance the two bounds and invert at the target error.
+5. [[file:2026-12-13-rigidity.org][What equality forces]]. Every near-optimal common floor converges
+   to the same scaled Jeffreys law on ordered sequences in L¹.
+   Explain why the row guarantee here is only in Fisher average.
+6. Second regime · [[file:2026-12-13-simplex.org][vanishing overlap]] needs a separate uniform tail
+   argument. Give the exact asymptotic gain over the named benchmark
+   in overlap and distinguish it from the fixed-error budget saving.
+
+Keep [[file:2026-12-13-private-menu.org][one-dimensional policy limits]] in reserve. Exclude the ordered
+path algorithm, arithmetic costs for that algorithm and the
+fixed-size marginal solver. Mention the zero-budget connection
+once. No public novelty, finite accuracy or speed claim. No protected
+manuscript passages exist. All standard author blocks remain governed
+by repository rules.
+
+* Calibration and review
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e9699d66fe
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+See [[file:2026-12-13-radius.org][passage locators, links, versions and checksums]]. Provisional
+partial reads only. Asoodeh (2026), Definition 2.1, (48), (53)
+and (54), fixes the privacy and TV conventions and the benchmark.
+State what changes in the remainder term. Yagli, Altuğ and Verdú
+(2018), (54) and following discussion, motivates explicit treatment
+of face corrections. Their Rényi objective differs. Takeuchi and
+Barron (2025), §II and Theorem 5, motivates spelling out the domain
+of the fitted law before using Fisher volume. Preserve that distinction
+at endpoints. See [[file:index.org][review dispositions]]. Mathematical extracts do
+not validate an assembled manuscript or substitute for a literary
+read. The fixed-band method and finite binary program are prior.
+Revisit after a focused comparison on the asymptotic results.
+
+* Opus · what can be shown
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e8ac6b002d
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+Let the visitor choose a trace length, number of routes and error.
+Compare the limiting budget with Asoodeh’s budget-dependent NML
+sampler at the same error. For two routes the frequency histogram
+has N+1 cells. Charge aggregation and the conditional redraw of
+actual ordered logs. Show the two-route two-draw zero-budget
+example from Remark 4.5 as the exact check. Separate asymptotic
+estimates from finite certificates, preferably on different screens.
+
+The Gaussian integral reduces to the volume below a horizontal
+cap plus the tail outside its crossing radius. One monotone scalar
+solve per error and dimension suffices for the limiting constant.
+Reuse it across N and batch independent error queries. An ordinary
+scalar library is the direct control. There is no basis here for
+an AVX or WASM speed headline. A finite sampler still needs a
+normalization and error analysis. Do not advertise this planning
+calculation as a privacy certificate.
+
+* Editorial checklist
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e7cb7d9d3e
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+All boxes remain open until the cited evidence and approval are
+recorded for this proposed companion.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e6a017da78
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [ ] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [ ] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e5dda97491
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a27059-de28-776b-ad03-f4e48dcd9312
+:ADDED: [2026-12-13 Sun 10:01]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

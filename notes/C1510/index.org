@@ -92,3 +92,41 @@ construction and rational mesh design. Applied the common-denominator,
 absolute cumulative target and precision qualifications. The last local
 fair-bit refinement has an internal tail proof. Compare prior work on
 minimax overlap before a priority claim. Independent of fitting novelty.
+
+[[file:2026-12-13-menu.org][Sharp policy count, entropy and short-menu exponent]] · Fresh
+Astra accepted 4fa9a4911 with minor clarifications, applied at
+672b36e4b. A second moment of the scores suffices alongside their
+sum. A separate directed read checked the sampler fallback and
+expected setup qualification. For the unequal-odds example above,
+independent recheck passes. With t=2 exp(β), D(1/4)=135/64.
+On [1/4,1] both middle columns exceed 5/54 because the smaller
+increases from 14/135. The extreme sum is at least 2/9, by
+(1−t)²(1+t)≥0. Below 1/4 the first column alone suffices.
+Reversal covers the rest. The endpoint and t=1 lower bound is
+tight. The proposed count law is also attained by mixing settings
+0,1,∞ with weights 8/21,5/21,8/21 and the same within-count
+conditionals. The product and single-setting controls hold by
+the geometric mean and the likelihood bound in the linked proof.
+
+[[file:2026-12-13-charter.org][Proposed private-multisampling companion and checklist]] · Keep the
+lost-setting question in =ordered-reconstruction=. The new sampler
+sees the distribution and protects its entire release. No author
+approval for a split. Treat all finite projection arguments as prior.
+
+- [[file:2026-12-13-radius.org][Source comparison and growing privacy budget]] · Fresh Astra
+  accepted 1e7c8c3b1 with minor revisions. Clarified the benchmark,
+  cell rounding and asymptotic heading. [[file:2026-12-13-private-menu.org][One-row menu consequence]]
+  received a directed check, including the slow-growth shell sum.
+- [[file:2026-12-13-simplex.org][All fixed categorical alphabets]] · Fresh Astra accepted 9dd3c0cff
+  with minor revisions. Applied the infimum, continuous submeasure
+  and normalization clarifications at 197b05ec9.
+- [[file:2026-12-13-transition.org][Fixed-error budget constant]] · Fresh Astra accepted b50e95b7f
+  with minor revisions. Clarified the moving cutoff, limit formula
+  and inverse parameterization. The finite projection credit now
+  includes Appendix C.1. [[file:2026-12-13-rigidity.org][What equality forces]] uses the slack in
+  the same converse. These reviews cover private proof extracts.
+  External priority, assembled reads and release approval remain open.
+- Fresh Astra accepted the rigidity proof at bcd333c9c. Applied both
+  minor clarifications on summing uniform errors and the excluded
+  strip. The result is on full ordered logs. The individual release
+  law conclusion holds in Fisher average only.

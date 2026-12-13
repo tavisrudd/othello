@@ -73,6 +73,7 @@ fixed η. Summing these contributions to D_N shows
  \sum_{y\ \mathrm{as\ above}}
    (e^{-r\eta-\eta^2/2} x_*J(y)-g(y))_+\to0.
 \]
+The uniform error sums against x_*J of bounded mass.
 Excluded strings have J mass o(1). Indeed the generating input
 under π has min √p_i<3λ with probability O(λ). Otherwise
 Chebyshev and the union bound make the probability of any count
@@ -99,7 +100,8 @@ To replace g by x_*J inside T_p, restrict first to strings within
 fixed radius K/√N of p. Integrating their absolute change gives
 at most O(K^d)‖g−x_*J‖₁ by ball volume and a=O(N^(d/2)).
 Outside, both clipped terms lie between zero and P_p, costing
-at most Pr(χ_d>K)+o(1) on average. Let N grow and then K grow.
+at most Pr(χ_d>K)+o(1) on average. The excluded input strip costs
+at most π(I_N complement), since the integrand is bounded by P_p. Let N grow and then K grow.
 Together with the common part this proves the second claim.
 
 * Mystery ledger · ej and tt
