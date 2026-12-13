@@ -595,3 +595,9 @@ id = "projective_block_recovery"
 dir = "papers/projective-block-recovery"
 main = "main.tex"
 lane = "main"
+
+[[paper]]
+id = "surviving_block_loss"
+dir = "papers/surviving-block-loss"
+main = "main.tex"
+lane = "main"
