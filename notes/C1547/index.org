@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1547
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 14:50]
   Note: Derive the three-request intermediate frontier and test shared errors, independent labels and pooling against the workload assumptions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 14:55]
+  Note: Exact through five requests. Astra accepted with minor clarifications addressed. Linked pooling, correlated-error controls and synthetic inspection handoff.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private assessment under notes/C1547/. Use [[file:../C1543/learning.org][the rev
 and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
 Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]].
 
-* TODO Test coordinated eviction under unreliable batch predictions
+* DONE Test coordinated eviction under unreliable batch predictions
 :PROPERTIES:
 :ID: org:01a270c1-f46f-709c-9c12-9589d93cfa80
 :ADDED: [2026-12-13 Sun 11:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 14:55] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Compare advice-robust policies under the same irreversible
@@ -63,3 +72,15 @@ scoring keep the example as a falsifier of broader claims.
 - [[file:../C1520/index.org][C1520 · Teacher control]]
 - [[file:../C1540/index.org][C1540 · Learning from misses]]
 - [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+
+* Decision · 13 December
+:PROPERTIES:
+:ID: org:01a27167-c2f4-77c3-9764-3d0033c1138f
+:ADDED: [2026-12-13 Sun 14:55]
+:END:
+
+- [[file:frontier.org][Exact curves through five requests]], [[file:frontier.org::*Review and decision][cold review and disposition]]
+  and [[file:frontier.org::*Mystery ledger · ej and tt][remaining questions]].
+- [[file:controls.org][Independent policies, pooled storage and dependent errors]].
+- [[file:workload.org][Opus handoff for Ergodis C1698]]. Keep synthetic until a real
+  operator confirms the separate buffers and prediction deadline.

@@ -5,7 +5,8 @@ When every request must pass, the policy can spend its risk on
 whole batches. For three requests, demand success at least 80% when
 the entire prediction is correct. The best guarantee on every other
 input is 24%. A single draw from 50 equally likely tickets implements
-the optimum. The number 50 is forced even without imposing symmetry.
+the optimum. Fifty is the minimum number of equally likely tickets,
+even without imposing symmetry.
 
 * Decision and result
 :PROPERTIES:
@@ -190,3 +191,51 @@ The last two breakpoints are \(48/53,32/33\).
 These certificates leave the general interior for larger batches
 to the linked finite program. See [[file:controls.org][pooling and label laws]] and
 [[file:workload.org][the inspection scenario]] for the limits of a deployment reading.
+
+* Review and decision
+:PROPERTIES:
+:ID: org:01a27167-c2d1-7059-9856-3404184d55bd
+:ADDED: [2026-12-13 Sun 14:55]
+:END:
+
+Astra's independent cold review of e46011d9d covered this proof,
+[[file:controls.org][the controls]] and [[file:workload.org][the Opus handoff]]. Recommendation · accept for
+private assessment with two minor clarifications. No major defects.
+The referee verified the inverse, equality conditions, joining
+segments, ticket counts, mixture, pooled schedules and conditional
+averages by hand. The minimum seed size and the bound allowing
+delayed eviction under pooling were the strongest contributions.
+The referee found the example effective and the distinction between
+teacher accuracy and consistency clear. Both comments are addressed
+above. The low-C line now uses the same objective throughout and
+the minimum counts equally likely tickets only.
+
+Keep this result private. At 80% consistency, independent choices
+guarantee about 15.4%, a shared trust switch about 17.4%, coordinated
+omissions 24% and pooled storage 40%. An operator who can move
+storage should price that option first. Neither this comparison
+nor the example establishes a solver speedup or priority.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27167-c2d1-7059-9856-3403f6d91e46
+:ADDED: [2026-12-13 Sun 14:55]
+:END:
+
+- Settled · Why 50? The inverse fixes every probability, including
+  one ticket out of 50 for each two-match plan. Counting survivors
+  exposes exactly how the last four tickets equalize the two
+  hardest cases. The fair-bit cost is an expectation only.
+- Settled · Is symmetry hiding a better policy? The upper bounds
+  test arbitrary laws. Uniqueness holds through the second segment
+  but fails on the four-request example above.
+- Settled · Even the entire correctness mask distribution misses
+  dependence among wrong labels. The shuffle test in the controls
+  separates that effect from the effect of correlated mistakes.
+- Open · From six requests onward this analysis gives no general
+  formula for the intervening segments. Demand matching feasible
+  laws and upper tests before extending the closed form.
+- Open · Require evidence of nontransferable storage, early hints
+  and a joint pass decision before promoting the workload. Keep
+  [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]] as the comparison point. No incidental discovery
+  outside the planned tests arose.
