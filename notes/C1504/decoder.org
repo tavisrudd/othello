@@ -1,0 +1,208 @@
+#+title: Seven matchings for balanced spectral recovery
+#+date: 2026-12-13
+
+* Question and guarantee
+:PROPERTIES:
+:ID: org:01a26ef9-5574-70f4-a4b4-8d694c075060
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+A labelled network has $n=2d$ vertices. Its unknown real symmetric
+matrix S has zero diagonal and signs on all off-diagonal positions.
+For a set Y of exactly d labels we can read $\operatorname{tr}(S[Y]^4)$.
+Switching multiplies row and column i by the same sign for each i.
+Both switching and a simultaneous reversal of every edge preserve all
+these readings.
+
+For $d\equiv1\bmod4$, $d\ge5$, there is a deterministic nonadaptive
+list of $O(n^2)$ distinct balanced queries and a polynomial-time decoder
+recovering S up to precisely these ambiguities. It tolerates arbitrary
+corruption of a fixed positive fraction of the answers. Every other
+answer can have additive error strictly less than 16. The guarantee
+holds simultaneously for every signing and every allowed corruption.
+Count time in n for bounded readings, plus input parsing and rounding.
+No conference identity or known induced subgraph is required.
+
+Only one bit from each rounded answer enters the proof. Among designs
+using just that bit the order is necessary, since there are at least
+$2^{\binom n2-n}$ orbits. A full count has up to $1+\binom d4$ values,
+so this argument only gives $\Omega(n^2/\log n)$ there. The counting
+lower bounds concern arbitrary signings.
+
+* What survives rounding
+:PROPERTIES:
+:ID: org:01a26ef9-5574-70f4-a4b4-8d6872c307a9
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+Call four vertices aligned if their four triangle products agree.
+Put $c(Y)$ equal to the number of aligned four-sets in Y. Then
+\[
+ \operatorname{tr}(S[Y]^4)
+ =d(d-1)(2d-3)-8\binom d4 +32c(Y).
+\]
+Closed walks with one or both pairs of opposite vertices equal
+contribute $2d(d-1)^2-d(d-1)$. On each four-set the other walks
+traverse the three cycles eight times each. Each cycle product is
+the product of two triangle signs sharing a diagonal. The three
+cycle products multiply to one and all are positive precisely on
+aligned sets. Their sum is therefore 3 or $-1$. This is the
+fourth-trace expansion of [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::431][conference-cut-spectra]]. Subtract the first
+two terms and round after dividing by 32. Treat invalid data as
+arbitrary bits.
+
+Write $S_{ij}=(-1)^{x_{ij}}$ off the diagonal. Work over $\mathbb F_2$
+from now on. On four vertices the aligned indicator equals
+\[
+             1+\sum_e x_e+\sum_{e\sim f} x_ex_f,
+\]
+where the second sum over products takes each unordered pair of
+distinct incident edges once. Indeed, switch the edges to vertex 4
+positive. The three remaining bits a,b,c must all agree. This has
+indicator $1+a+b+c+ab+bc+ca$. Each new bit, for example a, equals
+$x_{12}+x_{14}+x_{24}$. The three non-star bits occur linearly once.
+Each star bit occurs twice in the linear sum and once squared.
+Among mixed products two non-star bits occur once, two star bits
+three times, and a non-star bit times a star bit once for incident
+edges or twice otherwise. This gives the formula by $x^2=x$.
+
+Upon summing, the coefficients of edges and incident pairs become
+$\binom{d-2}2$ and $d-3$. For the indicated residue these are odd
+and even respectively. The observable bit is thus
+\[
+       f(Y)= c(Y)+\binom d4 = \sum_{i<j\in Y}x_{ij}\pmod 2,           \tag{1}
+\]
+where the sum takes both endpoints in Y. At $d=3\bmod4$ the two
+coefficients vanish. For even d the incident pairs remain.
+
+* From sets to bilinear measurements
+:PROPERTIES:
+:ID: org:01a26ef9-5574-70f4-a4b4-8d67276782b9
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+For a perfect matching with ordered pairs $(u_i,v_i)$ use bit $z_i$
+to choose one endpoint from each pair. The incidence vector of the
+resulting half is $a+Pz$, where a selects all first endpoints and
+column i of P is $e_{u_i}+e_{v_i}$. Write F for (1) on these halves.
+Let X be the symmetric matrix of the bits with zero diagonal.
+For every base z and directions s,t the four readings give
+\[
+ F(z)+F(z+s)+F(z+t)+F(z+s+t)
+       =s^\top A t,\qquad A=P^\top X P.                         \tag{2}
+\]
+Indeed, in a monomial with endpoints i,j only the two cross terms
+$(Ps)_i(Pt)_j+(Pt)_i(Ps)_j$ survive. In particular A is alternating.
+In the clean case the entries above its diagonal suffice. Even
+when halves recur one need query each only once for clean decoding.
+
+* Why seven suffice
+:PROPERTIES:
+:ID: org:01a26ef9-5574-70f4-a4b4-8d66c1e13c8f
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+Label two groups $a_1,\ldots,a_d$ and $b_1,\ldots,b_d$. In each
+group split the edges of the consecutive path into odd and even
+starting positions. Each part leaves one vertex unused. Combine
+one part from each group in all four ways, joining the two unused
+vertices. Add three perfect matchings $a_i b_{\pi(i)}$ with $\pi$
+the identity, the cycle $(1\,2\,\dots\,d)$ and the swap $(1\,2)$.
+
+Suppose a difference X has all seven restrictions zero. In the
+cross matrix $C_{ij}=X_{a_i b_j}$ the first four restrictions give
+zero sum in every adjacent two-by-two rectangle. Thus
+$C_{ij}=C_{i1}+C_{1j}+C_{11}$ by telescoping. Switch the two groups
+by bits $C_{i1}$ and $C_{1j}+C_{11}$ respectively. This clears C
+and preserves every restriction, since a switching adds
+$h\mathbf1^\top+\mathbf1 h^\top$ and $\mathbf1^\top P=0$.
+
+Write U,V for the two internal matrices after switching. The last
+three restrictions assert $U_{ij}=V_{\pi(i)\pi(j)}$ for all i,j.
+They agree for the identity. Conjugating the swap by cycle powers
+gives all consecutive swaps. Thus V is constant off its diagonal
+since these swaps generate all permutations. If that constant is
+one, reversing every edge and switching the first group clears the
+matrix. Conversely the reversal adds $\mathbf1\mathbf1^\top+I$,
+whose restriction is zero since the pairs are disjoint and even.
+This proves the kernel assertion. Solving the binary linear system
+for any representative gives the promised clean decoder.
+
+* Redundancy at constant cost per entry
+:PROPERTIES:
+:ID: org:01a26ef9-5574-70f4-a4b4-8d6565cef9a6
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+Here is a self-contained construction to specify polynomial time and
+the meaning of a constant fraction. We use the usual concatenated
+Reed–Solomon construction, linear-equation decoding and product code.
+No improvement in coding bounds is claimed.
+
+Take $k=\lceil\log_2(2d)\rceil$, $h=\lceil d/k\rceil$.
+Pad a d-bit word with zeros to h symbols in $\mathbb F_{2^k}$ in a
+fixed binary basis. Use these as coefficients of a polynomial of
+degree below h and evaluate at $2h$ distinct field points. The field
+exists by the finite field theorem. An irreducible polynomial of
+degree k can be found by trial division over binary polynomials in
+time polynomial in d.
+
+Encode each symbol by a binary linear code of length $L=16k$ and
+distance at least $L/8$. Grow a basis one vector at a time, avoiding
+balls of radius $L/8-1$ about the current span. Each ball has at
+most $7^{L/8}(1+1/7)^L<2^{3L/4}$ words by weighting the binomial
+sum. Even $2^k$ such balls leave a choice. Every newly added coset
+therefore has the required minimum weight. Enumeration of vectors
+and brute-force nearest-symbol decoding both cost polynomial time
+in d. The resulting injective binary linear map G has N rows and d
+columns with $N=2hL=O(d)$.
+
+Fewer than $N/64$ bit errors spoil fewer than $h/2$ symbols since
+each spoiled block costs at least $L/16$ errors. For received symbols
+$y_i$ at points $t_i$, take $e=\lfloor h/2\rfloor$ and solve
+\[
+   Q(t_i)=E(t_i)y_i,\quad \deg Q<h+e,\quad E\text{ monic of degree }e.
+\]
+A locator vanishing on all errors, padded to degree e, times the true
+polynomial p gives such a Q. For any solution $Q-Ep$ vanishes at
+at least $2h-e\ge h+e$ correct points. Hence division retrieves p.
+Declare a fixed default output for malformed decodings. This includes
+inconsistent padding and failed division.
+
+For each matching read (2) using all ordered pairs of rows of G as
+directions. This encodes A as $G A G^\top$. Decode every row to d
+bits, then each of the d resulting columns to d bits. With fewer
+than $N^2/4096$ damaged entries, fewer than $N/64$ entire rows
+can decode badly. The intermediate answer agrees with $G A$ on
+every other row, so all columns decode exactly.
+
+* Distinct sets and the error budget
+:PROPERTIES:
+:ID: org:01a26ef9-5573-7498-b26c-61651a6719df
+:ADDED: [2026-12-13 Sun 03:36]
+:END:
+
+Skip any symbol with a zero direction or equal directions. It is
+known to be zero. For any other symbol the four offsets in (2) are
+distinct. Choose a new base separately for each such symbol. Every
+previous query excludes at most four bases within this matching,
+even if asked under a different matching. There are at most
+$28N^2$ queries overall. When $2^d>112N^2$, testing at most
+$112N^2+1$ candidate bases per symbol therefore ensures globally
+distinct halves. Only the design enters this choice. Damage to one
+queried set can then spoil at most one product-code entry. A fraction
+strictly below $1/(28\cdot4096)$ of the entire list suffices even
+when all errors hit one matching.
+
+For smaller d take the distinct clean list from (2) for standard
+basis directions above the diagonal at base zero. Since $N\le64d$
+for $d\ge5$, the small branch has $d<64$ (the inequality holds at
+64 and $2^d/d^2$ increases). Its size is below $28\cdot64^2$.
+Thus the very same strict fraction allows no errors there.
+In particular this uniform constant gives no nontrivial correction
+promise at ten vertices. The noiseless reconstruction still applies.
+
+This addresses the [[file:../C1474/2026-12-12-outward-applications.org::98][efficient decoder question]] for one residue class.
+The random design there samples uniform halves. The present guarantee
+uses chosen labelled halves. At other orders failure of this parity
+argument leaves open what full integer readings permit.
