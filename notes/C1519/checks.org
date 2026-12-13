@@ -1,0 +1,206 @@
+#+title: C1519 · What a student can recover without seeing the teacher
+#+date: 2026-12-13
+
+* Direct refits and the sharp width
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26becb638524
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+Hand check of [[file:../C1518/width.org][the width family]] and [[file:../C1518/two-supports.org][the two-support example]] as of
+aced326cf. The width claims pass. The public coordinate template
+also gives away an optimal choice of features.
+
+Use summed squares with unit ridge penalty and metric cap one.
+In the width family the base Gram is the identity on all rows,
+so its query-to-support block vanishes. With dictionary I on each
+block and appended metric $\Theta$, the refitted map is
+\[
+ A'=\Theta(2I+\Theta)^{-1}=Z/3,\qquad
+ \Theta=2Z(3I-Z)^{-1}.
+\]
+The eigenvalue correspondence is increasing from zero to one on
+the unit interval and preserves rank including at the endpoints.
+With zero padding apply this identity to the leading principal
+block of the metric. Its rank cannot exceed the full rank and any
+desired block extends by zeros. One teacher can stack support I
+and query blocks $2L_j$. Its cross block is $2L_j$ and its support
+ridge inverse is $I/2$. Use identity support labels throughout.
+
+For $d=r(r+1)/2$, the matrices $B_j=I+v_jv_j^\top$ from the
+coordinate axes and normalized pair sums have equal trace $r+1$.
+Taking traces in any dependence removes the common identity term.
+Each off-diagonal position then kills its unique pair coefficient,
+and the diagonal kills the remaining coefficients. Write
+$Z=\sum_j a_j B_j$ with $a_j=\langle L_j,Z\rangle_F$ by duality.
+The exact decrease of half squared error in block j is
+\[
+ g_j=a_j/3-\|Z\|_F^2/18.
+\]
+Thus strict gain in every block forces all coefficients positive,
+hence full rank. Repeated objectives change nothing. Under trace
+one the scores $a_j/3$ sum to $1/[3(r+1)]$, giving the claimed
+optimal minimum $1/[3d(r+1)]$ by equalization. Padding can only
+reduce the trace available to this block.
+
+For the general upper bound the potential extra trace equation
+is harmless. At a positive optimal minimum, a score-preserving
+symmetric perturbation within the image must be traceless. Either
+sign is feasible for a small step. Any trace decrease would allow
+rescaling to raise the minimum. When $k(k+1)/2>m$ at rank k there
+is a nonzero such perturbation by dimension. It is indefinite,
+so a finite first boundary step drops rank and preserves the
+scores. Repeat and take a short positive step from zero for the
+actual differentiable losses. Convexity gives necessity by the
+tangent inequality. These arguments concern strict gain.
+
+* Strongest finite gain for the public template
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26bd1806eea4
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+Put $S=\sum B_j$ and $F=\|S\|_F^2$. With J the all-ones matrix,
+\[
+ S=\tfrac12 r(r+2)I+\tfrac12 J,\qquad
+ F=[r(r+3)/2]^2+(r-1)[r(r+2)/2]^2 .
+\]
+Each pair contributes one half to its off-diagonal positions and
+one half to each incident diagonal in addition to its identity
+term. For an improving matrix put $b=\min a_j>0$. Then $Z-bS$
+is positive semidefinite and $\|Z\|_F^2\ge b^2F$ by expanding the
+square and using nonnegative trace of a product of two positive
+semidefinite matrices. Therefore
+\[
+ \min_j g_j\le b/3-b^2F/18\le 1/(2F).
+\]
+For $r\ge2$ equality holds at $Z=3S/F$, since
+$\|S\|_{\rm op}=r(r+3)/2\ge5$ and $F\ge\|S\|_{\rm op}^2$.
+Equality forces $Z=bS$ by the squared norm of the remainder.
+For $r=1$ the proposed unconstrained optimizer exceeds the cap.
+Here $L_1=1/2$ and $Z=1$ gives the maximum $1/9$.
+
+This gives a prespecified student rule using only r and the fixed
+coordinate convention. It needs no teacher evaluation or label
+search on this family. Its prior knowledge of the template must
+be disclosed. Isotropic shrinkage alone misses every pair score
+since the expansion of I has zero pair coefficients.
+
+** Exact two-dimensional control
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26bc62866eaf
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+In order 1, 2, 12 the dual matrices are
+\[
+ L_1=\begin{pmatrix}2/3&-1/2\\-1/2&-1/3\end{pmatrix},
+ \quad L_2=\begin{pmatrix}-1/3&-1/2\\-1/2&2/3\end{pmatrix},
+ \quad L_{12}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Indeed $a_{12}=2Z_{12}$ and the other coefficients follow by
+subtracting that multiple of $B_{12}$ and solving the diagonal
+system. S has diagonal $9/2$ and off-diagonal $1/2$, with
+eigenvalues 5 and 4. The optimal unit-trace margin is $1/27$.
+Along $Z=tS$ the cap permits $0\le t\le1/5$ but strict gain
+requires $0<t<6/41$. The best $t=3/41$ gives gain $1/82$ in
+each block. The metric eigenvalues are $5/18$ and $8/37$.
+Saturating the cap on this ray hurts every objective.
+
+** Conceal the coordinate convention
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26bb7ec28dc6
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+Conjugate every teacher target by the same hidden diagonal sign
+matrix D with first entry fixed to one. Keep all student data
+unchanged. An improving Z must have $DZD$ in the positive
+coefficient cone above. Its off-diagonal entries are strictly
+positive, so the first row of Z reveals every hidden sign.
+Under a uniform independent choice of D a blind randomized rule
+with a single submission succeeds with probability at most
+$2^{1-r}$, attained by guessing D and conjugating the public
+optimizer. This bound assumes no teacher feedback in selection.
+It measures imitation only.
+
+* Changing support
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26bada31aef2
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+In the separate two-episode construction the base kernel is zero,
+so the ridge denominator starts at I. For rank one the cross
+block is $vv^\top V_j^\top$. Multiplication by the inverse scales
+it by $1/(1+\|V_jv\|^2)$. The two target inner products therefore
+have opposite numerators $v_1^2-v_2^2$ and $v_2^2-v_1^2$.
+Neither the cap nor a longer step can give two strict gains.
+At $\Theta=tI$ the first diagonal prediction is
+$(t/(1+t),\sqrt3 t/(1+3t))$ and the second reverses it.
+With common denominator $2(1+t)^2(1+3t)^2$ the gain numerator is
+\[
+ 4t^2(1+t)(1+3t)-t^2[(1+3t)^2+3(1+t)^2]=4t^3.
+\]
+At one the gain is $1/32$. Thus the student-only isotropic rule
+already succeeds here. The teacher can use the same two feature
+coordinates on the two supports because the fits are separate.
+
+* One feature and a task outcome
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26b9f5b3f3ec
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+For a fair task control give the student the same support and
+calibration labels, dictionary, cap and deployment width. Let it
+optimize task gain alone. For squared loss and a unit direction v
+write $Z=t vv^\top$ and let $D_v$ be the prediction change at
+$t=1$ in the [[file:../C1518/astra.org][common linear parameterization]]. With baseline task
+residual E (target minus prediction), the gain is
+$t\langle E,D_v\rangle-t^2\|D_v\|^2/2$. Clip
+$\langle E,D_v\rangle/\|D_v\|^2$ to $[0,1]$ or take zero for a
+zero change. Maximizing over directions dominates every teacher
+choice on that calibration task. This is an oracle comparator.
+For a practical test also match selection cost and isolate the
+effect of tie breaking on sealed examples.
+
+Here is a hand control that gives even the best blind tie rule
+a measurable limitation. In the two-dimensional identity setup
+use one calibration and one sealed query block, each with
+dictionary I. Let $P_\pm$ project onto $(1,\pm1)/\sqrt2$.
+Draw a fair hidden sign s independent of all student information.
+Use calibration task target $I/3$, teacher map $P_s/3$ on the
+calibration block and sealed task target $P_s/3$. The teacher
+map is realized with query features $2P_s/3$ and support I.
+The teacher need only reveal the calibration map.
+
+Every unit projector Z optimizes the rank-one calibration task,
+reducing loss from $1/9$ to $1/18$. Choosing $Z=P_s$ also removes
+the entire imitation loss $1/18$ and gives zero sealed loss.
+For any blind $Z=t vv^\top$ with unit v the expected sealed loss
+conditional on Z is
+\[
+ \mathbb E_s\|Z-P_s\|_F^2/18=(t^2-t+1)/18\ge1/24
+\]
+since $P_++P_-=I$. Equality occurs at $t=1/2$ even without
+knowing s. Blind calibration optima have expected loss $1/18$.
+Even unrestricted blind predictors have minimum expected loss
+$1/36$ at the conditional mean $I/6$. If the sealed sign is
+drawn independently instead, the teacher tie rule also scores
+$1/18$, worse than blind shrinkage.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fe9-9302-75f1-a8c5-26b8196fdcea
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+The width jump survives direct refitting. Teacher necessity fails
+on the public template because its orientation is predictable.
+Concealing it gives a sharp imitation control. The separate task
+example deliberately shares hidden information across teacher
+and sealed outcomes and changes targets between calibration and
+test. It establishes no real-world advantage. The remaining test
+is a paired held-out comparison with a tuned task-only student,
+shuffled teachers and fresh supports as in the proposed brief.
