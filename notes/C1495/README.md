@@ -8,7 +8,7 @@ A meter reports aggregate levels and loses the switch labels. A real load should
 
 The [six plates](visual_proof/peaks.pdf) start with a false two-unit load. They show why disjoint pairs tolerate adversarial edits below one quarter of the clean set. Then the experiment changes to independent retention without contamination. The weakest real peak competes against a quadratic number of two-bit rivals. Their tail rates set the sharp sampling scale for strict ranking.
 
-The dimension is known, the readings are exact, and distinct signed words with digits −1, 0, 1 give distinct totals. Differences are taken up to sign. In the square channel both roots of a reading are lifted together. The sample bound for strict ranking leaves room for other recovery rules. The final uniqueness argument gives no efficient search algorithm.
+The dimension and scale are known, readings are exact real numbers, and distinct signed words with digits −1, 0, 1 give distinct totals. The goal is to recover the step directions up to sign and permutation. The baseline is a nuisance parameter. In the square channel both roots of a reading are lifted together. The sample bound for strict ranking leaves room for other recovery rules. The final uniqueness argument gives no efficient search algorithm.
 
 [![Cover. Two of three length-two edges share the inserted midpoint.](visual_proof/pages/page-1.png)](visual_proof/peaks.pdf)
 

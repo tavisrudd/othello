@@ -107,8 +107,10 @@ three stays at eight. The false peak at two beats it on raw counts.
 \end{panel}\hfill
 \begin{panel}
 \sub{Separate every false load}{visual proof}
-Know $n\ge2$. The clean set consists of $N=2^n$ values
-$c+\sum b_j a_j$ for bits $b_j$ and unknown baseline $c$. Assume
+Know $n\ge2$ and the scale. Work with exact real readings.
+Recover the $n$ steps up to sign and permutation. The clean set
+consists of $N=2^n$ values $c+\sum b_j a_j$ for bits $b_j$ and
+unknown baseline $c$. Assume
 distinct words in $\{-1,0,1\}^n$ give distinct sums of the $a_j$.
 For the example each load exceeds twice the sum of all smaller ones.
 \medskip
@@ -185,7 +187,7 @@ $e+i=2(E+I)$. Plate 1 recovers the steps whenever $E+I<D/4$.
 Halve their absolute values to recover the masses.
 \medskip
 
-The general boundary construction in the private proof keeps the
+The private proof, \emph{Sharpness and detection}, keeps the
 three-quarter overlap when larger powers of ten are appended. Adding
 $I$ observations exclusive to each list gives ambiguity for every
 integral split $E+I=D/4$.
@@ -196,8 +198,9 @@ integral split $E+I=D/4$.
 {Start again with clean data. Retain each of the $D$ distinct observations independently with probability $p$. No insertions occur.}
 \begin{panel}
 \sub{Count independent trials}{visual proof}
-Use $D=N$ on ordinary levels and $D=N/2$ on squares. First take
-ordinary levels. Two bit strings separated by a fixed difference
+Use $D=N$ on ordinary levels and $D=N/2$ on squares. Each clean
+difference graph is already a matching, so count every surviving edge.
+On ordinary levels two bit strings separated by a fixed difference
 must agree on each free bit, shown by a star.
 \begin{fig}
 \foreach \y/\a/\b/\k/\num in {4.32/{0***}/{1***}/1/8,2.58/{01**}/{10**}/2/4, .84/{001*}/{110*}/3/2}{
@@ -241,10 +244,11 @@ edge contributes at most $1/2$.
 \takeaway{Each low-support peak has a binomial law. Different peaks can still share readings.}
 
 \plate{4}{DEPENDENCE}{Pay for each shared endpoint}
-{Rank the positive scores. Success requires the smallest true score to be positive and strictly above every false score.}
+{Take the top $n$ positive scores. Refuse if there are fewer than $n$ or if a tie crosses the cutoff.}
 \begin{panel}
 \sub{Two edges can use three readings}{local argument}
-Work under independent retention. Look only at directions that change
+Success requires the smallest true score to be positive and strictly
+above every false score. Under independent retention, consider only directions that change
 one or two bits. Compare the probabilities that both pictured edges
 survive when they share a vertex and when they do not.
 \begin{fig}
@@ -303,7 +307,7 @@ and $\lambda/4$.
 \takeaway{One error bound controls every event in the two families, including a tie at the cutoff.}
 
 \plate{5}{EXTREMES}{Where does the weakest real peak meet the strongest rival?}
-{Use natural logarithms. Compare $n$ lower tails with $n(n-1)$ upper tails as the number of switches grows.}
+{Let $\lambda/\log n\to c$ as $n$ grows. Compare $n$ lower tails with $n(n-1)$ upper tails. Use natural logarithms.}
 \begin{panel}
 \sub{Balance the two exponents}{local argument}
 At a cutoff $s\lambda$ the Poisson tail rate for mean $a\lambda$ is
@@ -324,7 +328,7 @@ the number of two-bit rivals grows quadratically.
 \captionline{Plots of the displayed functions. The first decreases and
 the second increases. Their crossing $s_0$ satisfies $s_0(1-\log s_0)=3/4$.}
 \medskip
-Put $I=I_{1/2}(s_0)$ and $c_*=1/I$. If $\lambda/\log n\to c>c_*$,
+Put $I=I_{1/2}(s_0)$ and $c_*=1/I$. If $c>c_*$,
 the costs $n e^{-\lambda I}$ and $n(n-1)e^{-2\lambda I}$ vanish
 by Chernoff bounds. Higher supports lose too. Each next rate
 increases by $s_0\log2-2^{-k-1}>I$ for $k\ge2$, beating the
@@ -337,7 +341,8 @@ false cutoff slightly above. The rates times $c$ remain below one
 and two respectively. By Stirling's formula a nearby integer has
 mass $\exp(-\lambda I_a(s)+O(\log\lambda))$. Both expected numbers
 of such hits diverge. Independence on plate 4 gives both hits with
-probability tending to one. At $c=0$ true zeros already prevent success.
+probability tending to one. At $c=0$ at least one true peak scores
+zero with high probability.
 \begin{fig}
 \foreach \j in {0,...,4}{
  \draw[secondary,dotted] ({3.44+1.72*\j},.92)--++(0,3.54);
@@ -353,22 +358,25 @@ probability tending to one. At $c=0$ true zeros already prevent success.
 \captionline{A tie fails. At a positive minimum $h$, the largest rival must
 score strictly below $h$.}
 \medskip
-The private proof locates the bounded window. Put $a=\log(2s_0)$,
+See \emph{Critical window and integer ties} in the private proof.
+Put $a=\log(2s_0)$,
 $b=\log(4s_0)$, $u=1/[2(b-2a)]$ and $v=(-1/2-au)/I<0$.
 The center is $c_*\log n+v\log\log n$. For a fixed displacement the
 limit tracks the fractional part of $s_0\lambda+u\log\log n$ along
 convergent subsequences. At $\lambda=c_*\log n$ success tends to one.
+The ratio limit $c=c_*$ alone leaves the outcome open.
 \end{panel}
 \takeaway{Strict peaks switch from failure to success at the leading scale $\lambda=c_*\log n$.}
 
 \plate{6}{INFORMATION}{What did ranking throw away?}
-{A peak counts pairs. A candidate dictionary has to explain the whole set at once.}
+{Strict ranking needs exponentially many observations. How many suffice to rule out every wrong set of directions?}
 \begin{panel}
 \sub{Specify what gets sampled}{local argument}
 For independent retention the expected sample size at transition is
-$\sqrt{c_*D\log n}$. A uniform sample of $m$ distinct observations
-or $m$ independent uniform draws has the same transition and window
-with $\lambda=m^2/D$.
+$\sqrt{c_*D\log n}$. The proof's \emph{Other sampling access} transfers
+the transition and window to $m$ uniform draws without replacement
+and to $m$ independent uniform draws after deduplication. Both use
+$\lambda=m^2/D$.
 \begin{fig}
 \foreach \x in {2,4,6}{\point{\x}{4.53}}
 \foreach \x/\lab in {2/x,4/x,6/y}\node at (\x,5.03) {$\lab$};
@@ -385,13 +393,15 @@ with $\lambda=m^2/D$.
 $C_xC_y$ for hit counts $C_x,C_y$. Discard zero differences.}
 \medskip
 Near transition, repeated endpoints on one- or two-bit edges have
-expected offending triple count $O(m^3 n^2/D^2)=o(1)$. The separate
-iid proof also controls higher supports and dense sampling. For squares
+expected offending triple count $O(m^3 n^2/D^2)=o(1)$. Keeping every
+repeat in independent uniform draws also gives this transition and
+window. See \emph{Sparse comparison} and \emph{Dense comparison} in
+the iid supplement for the separate transfer proof. For squares
 lift each draw and halve the count, giving $C_x^2/2$ within one class.
 \end{panel}\hfill
 \begin{panel}
 \sub{Test a competing dictionary}{local argument}
-A competing cube with $N$ distinct vertices and different directions
+A competing $n$-step cube with $N$ distinct vertices and different directions
 has a new generator. Its perfect matching has $N/2$ edges. If the
 cubes share $L$ vertices, at most $N-L$ edges can lose an endpoint.
 \begin{fig}
@@ -411,9 +421,11 @@ same overlap bound to squares.}
 There are at most $(1+N^2)^{n+1}$ overlap patterns. Among the $N^2$
 possible equalities between vertices, a basis of at most $n+1$ true
 linear equations fixes all true incidences in the unknown translation
-and steps. Each wrong pattern survives with probability at most
-$e^{-r/4}$ for $r=Dp$ or $m$. A union bound gives uniqueness at
-$r\ge4[(n+1)\log(1+N^2)+\log(1/\eta)]$ with probability at least $1-\eta$.
+and steps. A wrong pattern contains all draws with probability at
+most $(3/4)^m\le e^{-m/4}$, or $e^{-Dp/4}$ under independent retention.
+For $r=m$ or $Dp$, a union bound gives unique directions with
+probability at least $1-\eta$ when feasible and
+$r\ge4[(n+1)\log(1+N^2)+\log(1/\eta)]$.
 \end{panel}
-\takeaway{At fixed confidence, order $n^2$ observations suffice for uniqueness. Strict peak ranking needs exponentially many.}
+\takeaway{At fixed confidence, order $n^2$ observations suffice for unique directions up to sign and permutation. No baseline is sought.}
 \end{document}
