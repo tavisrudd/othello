@@ -1,0 +1,212 @@
+#+title: C1484 · Conditional paired tails in context · 2026-12-13
+
+* What the comparison supports
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2fc1311156
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+One of six public sources read at full text. Four partial reads and one
+secondary attribution with direct abstract access. This is a focused
+positive comparison for 2026-12-13-proof.org and the private packet §2.
+It offers no priority verdict or citation-graph coverage.
+
+Credit the sharp real-mass lattice envelope to Boros and Prékopa via
+the explicit restatement below. The decision question worth leading
+with is how much of the *original* paired tail one can certify while
+retaining only a few statistics within each rounded-score class.
+Explain the additional information supplied by attained extrema,
+spacing and integer multiplicities. Show the four-site example where
+rounding the real bounds leaves three candidate counts and the integer
+rule leaves one. Give the monotonicity guarantee for nested partitions
+and keep the possibility of an undecided result visible.
+
+* Bounded lattice moments
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2e44b6ef17
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+** Boros and Prékopa, Closed Form Two-Sided Bounds for Probabilities that At Least r and Exactly r Out of n Events Occur
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2df455a36a
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: secondary only for the formula, via Ramachandra and
+Natarajan below, pp. 4–5, (1.7) and reference [6]. Direct read depth:
+abstract/metadata only for the published 1989 paper, Mathematics of
+Operations Research 14(2), 317–342. DOI 10.1287/moor.14.2.317.
+The Crossref abstract describes explicit dual vectors and two-sided
+bounds for dual feasible bases. The publisher PDF returned HTTP 403.
+No PDF bytes or hash. Do not cite (1.7) as an equation number in the
+1989 paper. Original statement, numbering and endpoint conventions
+remain to be checked directly.
+
+** Ramachandra and Natarajan, Tight Probability Bounds with Pairwise Independence
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2c233c248f
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: partial. Preprint arXiv:2006.00516v6, 23 November 2022.
+Read the abstract opening, pp. 4–5 from the aggregation discussion
+through the paragraph following (1.7), and reference [6]. Accessed by
+arXiv PDF, extracted text and layout check of p. 5. Cache key
+arXiv:2006.00516, SHA-256
+=a6cabdb8bc3e9bf28e54c674f7a0e81e9e1e4c12a6f22defe29e848e7a9571e9=.
+
+Passage. They describe the maximization over distributions on the
+integers from 0 to n with prescribed first two binomial moments.
+Equation (1.7) states the resulting three-case upper bound. Their
+qualification on tightness concerns the richer problem with specified
+marginal probabilities. The aggregate problem is exactly the relevant
+one here.
+
+Our comparison. Use the remaining mass after endpoint reservation,
+normalize it to one, and substitute n = D, k = r, S₁ = μ and
+2S₂ = ν − μ. Away from zero denominators their breakpoints become
+(Dμ − ν)/(D − μ) and ν/μ. In increasing order of cutoff the values are
+
+1. 1 if ν < (r + D)μ − rD.
+2. ((r + D)μ − ν)/(rD) in the middle, equal to 1 on the first boundary.
+3. E[(X − j + 1)(X − j)] / ((r − j)(r − j + 1)) on the left polygon,
+   where j = ceil((rμ − ν)/(r − μ)).
+
+Thus j = i + 1 off integer rays in the notation of the proof. On an
+integer ray with index y the representing law uses y and r, so either
+valid adjacent pair yields the same value. At y = 0 the published
+restatement's pair extends to −1 and still interpolates at 0 and r.
+Keep the proof's explicit point-mass and small-width guards. Reflect
+about D and use D − r + 1 for the complementary event. This comparison
+uses no independence within a class. It concerns unrestricted real
+masses on the containing lattice. Endpoint reservation, floor and
+ceiling of counts, and integer optimization are distinct steps.
+
+* What the record computes
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2bdd1a6b37
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+** Li and Eisner, First- and Second-Order Expectation Semirings with Applications to Minimum-Risk Training on Translation Forests
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af2ae7653ae0
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: partial. EMNLP 2009 proceedings PDF D09-1005 at ACL
+Anthology. Read the paragraph introducing Table 2 and its variance
+specialization, and Table 2, p. 45. Cache key 10.3115/1699510.1699517,
+SHA-256 =7873f9c57542aa4190c7eed9bddaa77eb0e986fba0908962a09bfa358817b495=.
+
+Passage. Table 2 multiplies weighted cross moments by combining the
+two weighted second moments with both cross products of first moments.
+Addition is componentwise. Our specialization (p,r,s,t) = (C,U,U,V)
+immediately gives C₁V₂ + C₂V₁ + 2U₁U₂. Credit this operation when
+introducing the record. Explain the extrema and gcd of differences
+separately, since they answer support questions.
+
+* Statistical baselines
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af29452ba5c9
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+** Zmigrod, Vieira and Cotterell, Exact Paired-Permutation Testing for Structured Test Statistics
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af280026e87e
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: full text. Published NAACL 2022 proceedings, pp. 4894–4902,
+ACL Anthology PDF 2022.naacl-main.360. Cache key
+10.18653/v1/2022.naacl-main.360, SHA-256
+=d7b14f5610e342fa4070b1d1dd9ee67ee34ed45d73bb45b0257423e47576b280=.
+
+Passage. Sections 2–4, (1)–(4), (7) and Algorithms 2–4 use independent
+equiprobable swaps, reduce additive integer scores to a convolution,
+then sum the mass meeting an inclusive threshold. Theorems 3 and 4
+give DP and recursive FFT operation bounds O(GN²) and
+O(GN log(GN) log N) in their score-range parameterization. Appendix B
+allows multiple additive coordinates. Section 5 uses simulated outputs
+calibrated to tagging data.
+
+Our comparison. Set the local outcomes to ±wᵢ and the final transform
+to the identity. This gives a direct reference algorithm on the same
+tail. Match the decision convention explicitly, since their §2 uses
+p < α and C1484 uses p ≤ α. Count tied local outcomes correctly.
+Distinguish an exact distribution identity from a numerical FFT
+implementation. Require certified arithmetic or an independent count
+for any borderline reference decision. Avoid transferring their
+runtime results to wide integer scores.
+
+** Mehta and Patel, A Network Algorithm for Performing Fisher's Exact Test in r × c Contingency Tables
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af273aaafb5f
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: partial. Published article, DOI 10.1080/01621459.1983.10477989.
+Read §2 from the SP and LP definitions through (2.2)–(2.4) and the
+ensuing recursion, and the opening of §5. Accessed the article via
+web PDF text at
+https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Diaconis/Diaconis4.pdf .
+Direct PDF retrieval returned HTTP 403, so no local bytes or hash.
+
+Passage. A common prefix with extremal possible completions can
+contribute every continuation's mass or none. Otherwise the method
+extends the prefix. Section 5 discusses bounds on completion lengths.
+Their ordering uses contingency-table probabilities.
+
+Our comparison. Adapt this pruning principle to signs as a second
+baseline. For a prefix sum s with remaining absolute weight W, accept
+all continuations when s − W ≥ t and discard all when s + W < t.
+Merge equal states and order by descending absolute weight. Permit
+early stopping on both sides of α using the total unresolved mass.
+This is our implementation proposal for additive scores.
+
+** Hothorn and Hornik, exactRankTests, Exact Distributions for Rank and Permutation Tests
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af269b7a0fcb
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+Read depth: partial. CRAN reference manual version 0.8-37, 8 May 2026.
+Read title and package description, dperm/pperm usage, paired, tol and
+fact arguments and Details through the paired two-sided convention,
+pp. 8–9. Cache key 10.32614/CRAN.package.exactRankTests, SHA-256
+=ddaa6a3f5dcdaa947ed57bc9eb09df752ddcfae99439af383c8bb14196ba84e2=.
+
+Passage. The manual describes the Streitberg–Röhmel shift algorithm
+for integer scores, ties and paired data. It explains scaling and
+rounding to limit statistic error, a size cap and a warning when the
+requested tolerance is infeasible. Its alternative integer mapping
+induces ties and explicitly changes the test.
+
+Our comparison. If |S − S′| ≤ B, then
+P(S′ ≥ t + B) ≤ P(S ≥ t) ≤ P(S′ ≥ t − B).
+Apply this consequence to the exact original threshold t, with the
+same grid and integer scaling as the conditional method. A tolerance
+on statistics alone gives no uniform small error on a tail at a large
+atom. For full-score shift DP use the equivalent subset sum with
+S = 2 sum(selected |wᵢ|) − sum |wᵢ| and divide out the gcd when nonzero.
+
+* Suggested comparison order
+:PROPERTIES:
+:ID: org:01a26e4c-179f-71f1-bdc7-af251d738ce5
+:ADDED: [2026-12-13 Sun 00:26]
+:END:
+
+1. Hold the original inclusive event fixed. Report global rounding
+   bounds, conditional extrema, conditional Cantelli, the lattice
+   envelope, then reservation and integrality separately. Measure
+   interval width and the fraction of decided cases at each step.
+2. Compare time to decision with pruned recursion and with compressed
+   full-score shift DP, sparse and dense where feasible. Include
+   balanced convolution when range permits. Separate preprocessing
+   from repeated thresholds, report peak bytes and count precision,
+   and include refinement and exact fallback costs.
+3. Include observed attainable scores, ties, p = α, near-boundary
+   cases and coarse grids that do poorly. Report an unresolved case
+   as such. A state-count ratio alone gives no runtime conclusion.
