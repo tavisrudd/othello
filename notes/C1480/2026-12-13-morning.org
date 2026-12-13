@@ -147,3 +147,28 @@ record what was read. Follow the cards for source and trust limits.
   work, setup and amortization, hardware, memory and time limits.
   Preserve cases where the competitor wins or the crossover never
   arrives. No speed comparison is established by these notes.
+
+* Local handoff checks · 03:59 Vancouver
+:PROPERTIES:
+:ID: org:01a26f0e-c5e5-70fa-87e8-f183c6d5b996
+:ADDED: [2026-12-13 Sun 03:59]
+:END:
+
+- Both repositories passed =c check=. The Ergodis planning changes
+  passed the prose check. Ergodis 6bacd4de7 pins the reviewed
+  C1505 interaction at Othello c7520f913. Follow C1695 for the
+  distinct ten-channel correction exercise.
+- At Othello 60bd33a91 the navigation pass covered 75 documents.
+  All 1,071 local file references resolved, including the tested
+  explicit Org heading targets. All 35 Othello revision references
+  inspected on Ergodis C1604, C1684, C1688 and C1693 through C1695
+  resolved to Git objects. This checks local navigation only.
+- The four manuscript PDFs opened at 7, 8, 15 and 11 pages in the
+  order above. All 26 guide PDFs were tracked, unchanged against
+  HEAD and matched their individual page image counts. For colour,
+  grayscale and navigation QA use each guide's own record.
+- The next author decision is whether to lead the proposed
+  =attention-subset-cost= paper with the unit-weight example and
+  the pooled consequence. Keep the source and review commitments
+  of the larger proposal. The next software decision is which
+  matched inputs and baselines can be measured on the live site.
