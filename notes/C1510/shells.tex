@@ -1,0 +1,195 @@
+\section{One ball or infinitely many shells}\label{sec:shells}
+
+We prove Theorem~\ref{thm:shells}. Consider placing a little more
+mass at $u$ before convolution. It helps only when the observation
+noise carries it to a point where the smoothed density falls short
+of the target. The probability of this event determines which
+locations receive mass. The comparison of the two Gaussian tails
+then decides whether those locations extend to arbitrarily large radii.
+
+\subsection{The value of mass at a point}
+
+Fix $1\le C<\infty$ and $\lambda>0$. Take a radial maximizer $f$
+as above and write $h=\|f\|_\infty$. Positive overlap and feasibility
+give $h>0$ and $0<\int f<1$. Put
+\[
+ D=\{z:(G*f)(z)<\varphi(z)\},\qquad
+ w=G*\mathbf{1}_D,\qquad t=\int wf .
+\]
+The mass inequality gives $|D|>0$, so $w>0$ and $0<t<1$.
+By symmetry of $G$, $w(u)$ is the probability of landing in $D$
+from $u$, and $t=\int_D(G*f)$.
+
+Smoothing by $G$ gives an analytic function along each ray, both for
+$f$ and for the bounded indicator of $D$. Indeed along any fixed
+unit vector $v$ the kernel at $\zeta v-u$ extends to complex $\zeta$
+with modulus
+\[
+ e^{C(\operatorname{Im}\zeta)^2/2}\,G((\operatorname{Re}\zeta)v-u).
+\]
+On compact sets of $\zeta$ this is bounded by a constant times a
+Gaussian in $u$ of larger variance. Thus the convolutions extend
+to entire functions along the line. Since $\int f<1$, the radial
+function $G*f-\varphi$ is not identically zero. Its zero radii are
+isolated, and the tie set has Lebesgue measure zero.
+
+For any nonnegative bounded integrable $q$, differentiate
+$H((1-s)f+sq)$ at $s=0$ from the right. The difference quotient
+of the integrand is dominated by $G*|q-f|$. The derivative is
+$\int_D(G*(q-f))=\int wq-t$. For feasible $q$ it is nonpositive.
+For general $q\ne0$, divide by $\int q+\|q\|_\infty/\lambda$
+to obtain a feasible function. Concavity and this rescaling give
+\begin{equation}\label{eq:shell-linear}
+ H(q)-H(f)\le\int wq-t
+ \le t\left(\int q+\frac{\|q\|_\infty}{\lambda}-1\right).
+\end{equation}
+
+The function $w$ cannot be constant. Otherwise $f$ would maximize
+mass, yet $\mathbf{1}_A/(|A|+1/\lambda)$ on expanding balls $A$
+has mass tending to one. Thus $\{w=t\}$ is null by the same analytic
+argument. Test the linear bound with $q$ the indicator of
+$\{w>t\}$ inside a ball, then let the radius grow. This yields
+$\int(w-t)_+\le t/\lambda$. Now
+\[
+ t=\int wf
+ \le t\int f+h\int(w-t)_+
+ \le t\left(\int f+h/\lambda\right)\le t.
+\]
+Every inequality is an equality. In particular $f$ must be at its
+cap wherever $w>t$ and vanish wherever $w<t$, up to null sets.
+Writing $S=\{w>t\}$ gives
+\begin{equation}\label{eq:shell-height}
+ f=h\mathbf{1}_S,\qquad
+ h=\frac{1}{|S|+1/\lambda},\qquad
+ \int(w-t)_+=\frac{t}{\lambda},\qquad
+ \int f+\frac h\lambda=1 .
+\end{equation}
+Thus $S$ has finite volume. If $q$ is any other maximizer,
+\eqref{eq:shell-linear} gives $\int wq=t$. The same equality
+argument forces the same set and height, even without assuming
+$q$ radial. The mass $h/\lambda$ pays for the common floor, which
+escapes bounded sets in local coordinates. The set $S$ describes
+the local component before adding the observation noise.
+
+\subsection{Comparing the tails}
+
+Let $v_d$ denote the volume of the unit ball in $\R^d$. At $C=1$
+we have $G=\varphi$. For $r\ge0$ and a unit vector $v$, pair $u$
+with $-u$ to get
+\[
+ \frac{(G*f)(rv)}{\varphi(rv)}
+   =\int e^{-\|u\|^2/2}\cosh(r\,v\cdot u)\,f(u)\,du .
+\]
+The ratio starts below one, increases strictly and tends to
+infinity, since mass off $v^\perp$ is positive. Thus $D$ is a ball.
+Its Gaussian probability $w(rv)$ decreases strictly with $r$.
+Indeed, slice parallel to $v$. In each slice of positive length
+the probability of a symmetric interval for a normal of mean $r$
+decreases strictly for $r>0$, as differentiation at the two ends
+shows. Consequently $S$ is also a ball and
+\begin{equation}\label{eq:shell-ball}
+ B_1(\lambda)=\max_{R>0}
+ H\left(\frac{\mathbf{1}_{\{\|u\|<R\}}}{v_dR^d+1/\lambda}\right)
+\end{equation}
+with a unique maximizing radius.
+
+For $C>1$, suppose instead that $f$ vanishes outside a ball of
+radius $R$. For $r=\|z\|>R$ we would have
+\[
+ \frac{(G*f)(z)}{\varphi(z)}
+ \le C^{d/2}\exp\left(\frac{r^2-C(r-R)^2}{2}\right)
+ \longrightarrow 0 .
+\]
+Now $D$ contains the exterior of a ball. Hence $w(u)\to1$ as
+$\|u\|\to\infty$. Since $t<1$, this would give $S$ infinite
+volume. Thus $S$ is unbounded, yet no interval of occupied radii
+can be unbounded. The zeros of $w(rv)-t$ are finite in every
+compact interval, including intervals containing zero. Merging
+adjacent pieces separated only by isolated equality radii leaves
+infinitely many bounded shells, possibly with a central ball.
+Their widths tend to zero by finite volume.
+
+\subsection{How much of the support suffices?}
+
+In the Gaussian channel with a duty cycle constraint, Zhang, Li
+and Guo \cite[proof of Theorem~1(c), after Lemma~6]{zhang} locate
+nonzero mass points among the zeros of an analytic function.
+Here the zeros mark boundaries of regions carrying positive density.
+We count them using the complex variable method of Dytso, Yagli,
+Poor and Shamai \cite[Theorem~2 and Lemma~4]{dytso} for the
+amplitude constraint. Here a point where $w-t$ is
+positive lets us use Jensen's formula directly.
+
+\begin{corollary}\label{cor:shell-count}
+Fix $d,C,\lambda$. For $0<\delta\le1/2$, truncating $f$ to
+$O_{d,C,\lambda}(1+\log(1/\delta))$ radial intervals gives
+a feasible density with overlap at least $B_C(\lambda)-\delta$.
+Count a central ball as one interval.
+\end{corollary}
+
+\begin{proof}
+We first bound the mass lost at radius $R$. Take $0<\tau\le t$
+and choose $b$ so that a vector of density $G$ has probability
+at most $\tau/2$ of norm greater than $b$. Each $u\in S$ of
+norm at least $R>b$ sends probability at least $\tau/2$ into
+$D\cap\{\|z\|\ge R-b\}$ under Gaussian translation. By Tonelli,
+\[
+ \frac{\tau}{2}\int_{\|u\|\ge R} f(u)\,du
+ \le\int_{D\cap\{\|z\|\ge R-b\}}(G*f)(z)\,dz
+ \le\Pr(\|Z\|\ge R-b),\qquad Z\sim N(0,I_d).
+\]
+Since $\mathbb E e^{\|Z\|^2/4}=2^{d/2}$, we have
+\begin{equation}\label{eq:shell-tail}
+ \int_{\|u\|\ge R}f(u)\,du\le T(R)
+ :=\frac{2^{1+d/2}}{\tau}\exp\left(-\frac{(R-b)^2}{4}\right).
+\end{equation}
+
+For explicit lower bounds on $h$ and $t$, use
+$q_0=\mathbf{1}_{\{\|u\|<1\}}/(v_d+1/\lambda)$ and $H_0=H(q_0)>0$.
+Choose $R_0$ with $\Pr(\|Z\|>R_0)\le H_0/2$.
+Then $H_0\le H(f)\le h v_dR_0^d+H_0/2$, giving
+$h\ge h_*:=H_0/(2v_dR_0^d)$. Since
+$\int_D\varphi\ge\int(\varphi-G*f)=h/\lambda$, choosing $R_1$
+with $\Pr(\|Z\|>R_1)\le h_* /(2\lambda)$ leaves volume at least
+$h_* /(2\lambda\varphi(0))$ of $D$ inside that radius.
+For a unit vector $v$, equation~\eqref{eq:shell-linear} now gives
+\[
+ t\ge\int wq_0\ge
+ G((R_1+1)v)\,\frac{h_*}{2\lambda\varphi(0)}\int q_0=:\tau>0.
+\]
+
+Take $A>b$ with $T(A)\le h_*\tau/(2\lambda)$.
+Since $(w-t)_+\le f/h_*$ almost everywhere and has integral
+$t/\lambda$, its integral inside radius $A$ is at least
+$\tau/(2\lambda)$. Thus the entire function
+$W(\zeta)=w(\zeta v)-t$ has
+\[
+ W(x_0)\ge\gamma:=\frac{\tau}{2\lambda v_dA^d}
+ \quad\text{for some }x_0\in[0,A],\qquad
+ |W(\zeta)|\le 1+e^{C(\operatorname{Im}\zeta)^2/2}.
+\]
+The last bound follows by integrating the absolute kernel over $D$.
+
+For $R\ge A$ choose a circle about $x_0$ of radius
+$2R<\rho<3R$ avoiding zeros. Each real zero in $[0,R]$ lies
+within $R$ of $x_0$. Their number $N_R$, counting multiplicity,
+therefore satisfies
+\[
+ N_R\log 2
+ \le\sum_{\substack{W(a)=0\\|a-x_0|<\rho}}
+ \log\frac{\rho}{|a-x_0|}
+ \le\log(2/\gamma)+9CR^2/2 .
+\]
+Indeed the sum is the circle mean of $\log|W|$ minus $\log|W(x_0)|$.
+Factor out the interior zeros and apply the harmonic mean value
+property to the log modulus of the remaining factor. Each removed
+linear factor has circle mean log modulus $\log\rho$.
+
+Choose $R\ge A$ of order $1+\sqrt{\log(1/\delta)}$ with
+$T(R)\le\delta$. At most $N_R+1$ occupied intervals remain.
+Truncation preserves feasibility and convolution contracts the
+$L^1$ error, so the lost overlap is at most $\delta$.
+\end{proof}
+
+This argument counts the intervals needed for approximation.
+Finding their endpoints requires additional information about $w$.
