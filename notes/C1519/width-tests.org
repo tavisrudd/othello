@@ -57,9 +57,10 @@ The upper bound follows by the two reductions. To attain r equal
 to this minimum, take the r-dimensional construction in that note.
 Extend support and query blocks to p, keep the identity dictionary
 and kernel, and use the first k coordinate columns as labels.
-Embed each teacher target L_j in the leading r by r block with
-zeros elsewhere. Give the teacher identity support and query
-features twice the zero-extended matrices. The gradient on the
+Embed L_j in a p by p teacher map with zeros outside the leading
+r by r block. Its first k columns are the p by k prediction target.
+Give the teacher identity support and query features twice this map.
+The gradient of loss reduction on the
 leading block is L_j/3, zero elsewhere. A strict joint improvement
 forces that block positive definite. A small multiple of the sum of
 the B_j in that block achieves it. Duplicate checks to reach m.
@@ -104,7 +105,9 @@ perturbations of each improvement matrix with operator norm strictly
 below 1/[3d(r+1)] preserve the width obstruction and its attainability.
 Here the cap only limits the step. The test concerns the sign at zero.
 
-This survives the [[file:prior.org][bounded-slice check]]. The matrix diag(I_r,I_(p−r)/(p−r))
+For the original unperturbed scores the [[file:prior.org][bounded-slice check]] is
+inapplicable. The robustness statement concerns strict feasibility
+and width alone. The matrix diag(I_r,I_(p−r)/(p−r))
 for p>r annihilates all D_j in trace pairing. Hence the fixed-score
 slice is unbounded. In contrast there is no common nonzero rank-one
 direction with all scores zero.

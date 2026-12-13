@@ -12,6 +12,13 @@ linear algebra readers. The applied reader needs one distinction
 up front. Matching a teacher more closely may make a student worse
 at the task. Can we improve both on the same fixed calibration set?
 
+After the C1519 comparison, lead with a teacher that answers many
+possible labelings of the same training examples. With just one
+scalar fitted output, [[file:width-tests.org][projection]] already preserves all predictions.
+Credit [[file:prior.org][the classical rank and two-form results]]. The candidate
+contribution is the learning-specific reduction, its inverse,
+the label-sensitive sharp cases and the change of support.
+
 1. Start with a small classifier adapted from a few labeled examples.
    Let the student add one scalar feature from a fixed dictionary.
    Compare the losses for task predictions and copying the teacher.
@@ -33,7 +40,7 @@ Limit the promise to some strict gain on fixed rows under the stated
 feature and loss class. Report feature cost, calibration labels and
 refit cost. For an application test, use an image student and richer
 paired teacher to distinguish similar items in one product category.
-Check [[file:../C1518/controls.org::*First experiment · same graph, wrong owner][the same graph assigned to the wrong objects]] and a tuned
+Start with [[file:signal.org][the noisy teacher test]]. Check [[file:../C1518/controls.org::*First experiment · same graph, wrong owner][the same graph assigned to the wrong objects]] and a tuned
 student-only feature against the [[file:../C1518/astra.org::*6. A decisive first experiment][proposed intervention]] on untouched
 objects. Require a declared effect floor, paired uncertainty and a
 new-support check. A calibration theorem alone cannot decide this.

@@ -1,0 +1,66 @@
+#+title: C1519 · When should a student copy a teacher that can be wrong?
+#+date: 2026-12-13
+
+* A prediction the demo can falsify by hand
+:PROPERTIES:
+:ID: org:01a26feb-a05a-7477-8c8f-44b0893d2485
+:ADDED: [2026-12-13 Sun 08:00]
+:END:
+
+Use [[file:checks.org::*One feature and a task outcome][the two-dimensional tie]]. Every full-strength direction does
+equally well on the calibration task. One of two orthogonal directions
+is useful on a fresh block. The teacher sends a sign indicating which.
+Given that sign, suppose the chance the indicated direction is right
+is q, constant in both cases and at least one half. This is a synthetic
+reliability assumption. The hidden correct sign is marginally fair.
+The student can deploy one added feature with normalized metric
+Z=t vvᵀ, 0≤t≤1, ‖v‖=1. Use half squared error as before.
+
+Blind shrinkage pays 1/24 on average. Following the teacher at full
+strength pays (1−q)/9. It beats the best blind one-feature choice
+precisely for q>5/8. At q=1/2 copying is harmful. Both statements
+refer to optimizing the sealed task in expectation, with no access
+to its labels when choosing the feature.
+
+Given the cue, let P project onto the correct direction and let
+M=E[P | cue]. Its eigenvalues are q and 1−q. Expected loss is
+
+  (1+t²−2t vᵀMv)/18.
+
+The optimal student uses the teacher's indicated direction and
+sets t=q. Its loss is (1−q²)/18. Thus *any* informative cue helps
+a calibrated student against blind shrinkage. Beating the stronger
+blind predictor with no width cap, whose loss is 1/36, requires
+q>1/sqrt(2). At q=1/2 the calibrated rule matches blind shrinkage.
+At q=1 it recovers the teacher ideal. A useful noisy cue and a cue
+worth copying in full are distinct decisions.
+
+* Which comparison did we just make?
+:PROPERTIES:
+:ID: org:01a26feb-a05a-7477-8c8f-44af386319c1
+:ADDED: [2026-12-13 Sun 08:00]
+:END:
+
+Shrinking t trades calibration fit for expected sealed performance.
+If a calibration optimum is mandatory, t=1 and the correct blind
+comparison is 1/18. Then any q>1/2 helps. All t in (0,1] improve
+the calibration task strictly over no feature since the gain is
+(2t−t²)/18. Every such step in the indicated direction also improves
+imitation of the observed teacher. No sealed improvement follows
+from that simultaneous gain alone. With estimated reliability h,
+using t=h in the indicated direction incurs exactly (h−q)²/18
+excess expected loss. Estimate reliability on independent development
+episodes, freeze the rule, and report uncertainty on new blocks.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26feb-a05a-7477-8c8f-44ae823d5bab
+:ADDED: [2026-12-13 Sun 08:00]
+:END:
+
+Why can imitation win in calibration yet lose on new data? A noisy
+teacher resolves a tie but can supply the wrong direction. The
+comparison is sensitive to how strongly a student is allowed to
+act and how strictly it must preserve calibration performance.
+The exact thresholds assume orthogonal alternatives and a specified
+channel. They are hand controls for the protocol, not empirical rates.
