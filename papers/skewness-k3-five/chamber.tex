@@ -1,0 +1,187 @@
+\section{One ordering of the residuals}\label{sec:chamber}
+
+Write \(x_i=(X_i-\bar X)/(\sum_j(X_j-\bar X)^2)^{1/2}\) and
+\(p_j=\sum_i x_i^j\). Orthogonal projection gives an isotropic Gaussian
+on the four-dimensional subspace \(p_1=0\). Thus \(x\) is uniform on
+its unit sphere and \(g_1=\sqrt5\,p_3\). Consider the surface
+\[
+        X:\quad p_1=0,\qquad p_2=w^2,\qquad p_3=0
+           \quad\text{in }\Pj^5_{[x_1:\cdots:x_5:w]}.
+\]
+The real locus \(M\) lies entirely in \(w=1\). Zero is a regular value
+of \(p_3\) on the sphere. Otherwise every coordinate would solve the
+same quadratic. Two distinct values with first and third sums zero
+must be opposites with equal multiplicities, impossible for five
+coordinates. A constant vector is excluded by the first two equations.
+Compactness and coarea now give a smooth density near zero.
+
+\subsection{Chamber and measure}
+
+Let \(b,c\) be the fourth and fifth elementary symmetric functions
+of the residuals. Their monic polynomial on \(M\) is
+\[
+       g(L)-c=L^5-\tfrac12L^3+bL-c .
+\]
+Write \(V=\prod_{i<j}(x_i-x_j)\). For later use put
+\[
+ u=4b,\qquad A=-\frac{500u^2-225u+27}{8},\qquad
+ B=\frac{3125}{4}u^3(u-1/4)^2 .
+\]
+Taking the resultant with \(g'\) gives
+\begin{equation}\label{eq:discriminant}
+ \Delta=V^2=3125c^4+Ac^2+B/3125,\qquad
+ A^2-4B=-\frac{(5u-1)^2(20u-9)^3}{64}.
+\end{equation}
+
+When \(g'\) has four distinct real roots, write its positive roots
+as \(a<d\). A horizontal line of height \(c\) cuts all five branches
+precisely when \(|c|\le\min(g(a),-g(d))\), by oddness.
+At a critical point \(v\), \(g(v)=v^3(1-4v^2)\).
+Since \(a^2+d^2=3/10\) and \(a^2d^2=b/5\), the condition
+\(d\ge1/2\) restricts \(b\) to \([0,1/16]\), including the limiting
+cases. In this interval the two roots \(C_-\le C_+\) of
+\(\Delta=0\) in \(C=c^2\) are \(g(a)^2,g(d)^2\) in some order.
+The active bound switches at \(b=1/20\) by \eqref{eq:discriminant}
+and the opposite choices at the endpoints. Hence one closed ordering
+is mapped homeomorphically, by continuity of the ordered roots, onto
+the disc
+\[
+ \mathcal P=\{0\le b\le1/16,\ |c|\le\sqrt{C_-}\}.
+ \qquad\text{Set}\qquad
+ T=\int_{\mathcal P}\frac{\dd b\,\dd c}{\sqrt{\Delta}} .
+\]
+
+\begin{lemma}\label{lem:normalization}
+The central density is \(d_5=20T/\pi^2\). With a choice of orientation
+on \(M\) the form \(\eta=\dd b\wedge\dd c/V\) has period \(120T\).
+\end{lemma}
+\begin{proof}
+The elementary symmetric functions have Jacobian \(\pm V\).
+Newton's identities give determinant \(-6\) for the first three power
+sums in the first three elementary functions. Thus \(\eta\) equals,
+up to sign, six times the residue of the ambient volume form along
+the three power-sum equations. Adjunction for the complete intersection
+of degrees \(1,2,3\) makes this a nowhere vanishing holomorphic two-form
+on \(X\). Indeed over \(\C\), substituting \(x_6=\ii w\) gives the
+smooth K3 surface of \cite[\S6.4, case 70a, (6.5)]{BH}.
+Orient \(M\) by the real form \(\eta\). Its integral is \(T\) on
+each strict ordering, and the collision arcs have surface measure zero.
+
+In ambient Lebesgue measure, with delta integrals interpreted by coarea,
+\[
+ \int\delta(p_1)\delta(p_2-1)\,\dd x
+       =\frac{2\pi^2}{2\sqrt5},\qquad
+ \int\delta(p_1)\delta(p_2-1)\delta(p_3)\,\dd x=\frac{120T}{6}.
+\]
+The first denominator is the area of the parallelogram of the two
+orthogonal gradients. Divide the second mass by the first and by
+\(\sqrt5\) to obtain the density of \(\sqrt5\,p_3\).
+\end{proof}
+
+\subsection{The norm of the real period}
+
+Write \(\|\omega\|^2=\int\omega\wedge\bar\omega\).
+A real class \(m\) in the plane spanned by \(\Re\omega,\Im\omega\)
+satisfies
+\begin{equation}\label{eq:plane}
+ |\lat{m,\omega}|^2=\tfrac12 m^2\|\omega\|^2,
+\end{equation}
+since the two spanning vectors are orthogonal of equal square. We
+use Poincaré duality to identify cycles with cohomology classes.
+An algebraic component of \(m\) would affect its square while leaving
+the period unchanged. The symmetry here excludes such a component.
+
+Let a permutation act on the \(x_i\) by permutation and on \(w\) by
+its sign. In the affine chart an odd permutation also negates all
+five roots. This negates \(c\) and changes the sign of \(V\), so the
+action fixes \(\eta\) and the oriented class of \(M\). This is the
+symplectic subgroup in case 70a of \cite[\S6.4]{BH}. Its fixed
+cohomology in degree two has rank three. The hyperplane class and the
+period plane account for all three dimensions. Since \(w=0\) misses
+\(M\), the class \([M]\) is orthogonal to the hyperplane class and lies in
+the plane.
+
+Each disc has four boundary arcs. At \(b=c=0\) a triple root occurs.
+There are two double roots at each of the other vertices, one over
+\(1/16\) and two over \(1/20\). A general edge point belongs to two
+chambers, a triple root to six and two double roots to four. Thus
+\[
+ \chi(M)=120-4\cdot120/2+120/6+3\cdot120/4=-10.
+\]
+Multiplication by \(\ii\) identifies the tangent and normal bundles
+with an orientation reversal. Passing from a tangent pair followed
+by its two images to interleaved complex pairs costs one transposition.
+Hence \([M]^2=-\chi(M)=10\), and \eqref{eq:plane} gives
+\begin{equation}\label{eq:source-norm}
+                     \|\eta\|^2=(120T)^2/5 .
+\end{equation}
+
+\section{Which periods are real?}\label{sec:quotient}
+
+The twisted action has invariants \(b,C=c^2,y_0=cV\).
+For general invariant values there are two signs of \(c\) and 60
+orderings with the specified \(V\) for each sign. Thus these invariants
+give the degree-120 quotient map \(\pi\). Set \(x=3125C,\ y=3125y_0\).
+By \eqref{eq:discriminant} the quotient has elliptic model
+\begin{equation}\label{eq:quotient}
+ Y:\quad y^2=x(x^2+Ax+B),\qquad
+ \omega_Y=\frac{\dd b\wedge\dd C}{y_0}
+          =\frac{\dd u\wedge\dd x}{4y}.
+\end{equation}
+We use smooth relatively minimal projective models. Pullback gives
+\(\pi^*\omega_Y=2\eta\). Resolving the rational map and using the
+degree formula in \eqref{eq:source-norm} yields
+\begin{equation}\label{eq:y-norm}
+                 \|\omega_Y\|^2=4\|\eta\|^2/120=96T^2 .
+\end{equation}
+
+Write \(\Tr(Y)=\NS(Y)^\perp\) for the integral transcendental lattice.
+We use the fibre types, canonical bundle and section formulas of
+\cite[\S\S4.4--4.5, Theorems 6.3 and 6.8, Lemma 7.8]{SS}.
+
+\begin{proposition}\label{prop:real}
+The surface \(Y\) is a K3 surface with
+\(\Tr(Y)\simeq\lat{6}\oplus\lat{12}\).
+The axis of square 12 has real period of absolute value \(24T\).
+The real periods over all integral cycles form \(2T\Z\).
+\end{proposition}
+\begin{proof}
+The discriminant \(16B^2(A^2-4B)\) gives fibres
+\(I_6,I_4,I_2,I_3\) at \(u=0,1/4,1/5,9/20\) respectively,
+since \(c_4=16(A^2-3B)\) is a unit there. At infinity use
+\(s=1/u\) and coefficients \(s^4A,s^8B\). The orders of
+\(c_4,c_6,\Delta_{\rm ell}\) are \(3,5,9\), giving type
+\(\mathrm{III}^*\). The minimal discriminant has degree 24 on
+\(\Pj^1\), so the elliptic surface has \(\chi(\mathcal O_Y)=2\)
+and trivial canonical bundle. It is K3, with the usual holomorphic
+form in \eqref{eq:quotient}.
+
+The trivial lattice generated by the fibre, zero section and components
+away from that section has rank \(2+5+3+1+2+7=20\).
+The section group therefore has rank zero. Its torsion injects into
+the component group of the additive fibre, of order two, and
+\((0,0)\) has order two. The trivial lattice has determinant
+\(-6\cdot4\cdot2\cdot3\cdot2=-288\), so \(\det\NS(Y)=-72\).
+
+The index two enlargement leaves the 3-primary discriminant group
+\((\Z/3)^2\) of the \(A_5\) and \(A_2\) summands unchanged.
+Primitivity and unimodularity give the same group on \(\Tr(Y)\).
+Both Smith factors are divisible by 3, so dividing the pairing by 3
+gives an even positive binary lattice of determinant 8. In a reduced
+basis the Gram entries satisfy \(2|b'|\le a'\le c'\) and
+\(a'c'-b'^2=8\). Thus \(a'=2,b'=0,c'=4\). The group rules out
+the determinant-72 lattice \(\lat{2}\oplus\lat{36}\).
+
+Let \(P_6,P_{12}\) be the periods on an orthogonal basis with these
+squares. Isotropy gives \(P_{12}=\pm\ii\sqrt2 P_6\), and
+\eqref{eq:y-norm} gives \(|P_{12}|^2/6=96T^2\). The period group
+on all integral classes has generators \(P_6/6,P_{12}/12\)
+because every integral functional on the primitive lattice extends
+to the unimodular ambient lattice. Their lengths are \(2\sqrt2 T,2T\).
+
+Complex conjugation preserves both axes, since the shortest vectors
+are unique up to sign. It conjugates the periods, which are therefore
+one real and one imaginary. The graph of \(\pi\) sends \([M]\) to
+an integral class with real period \(240T\), by the pullback identity.
+This is no integral multiple of \(2\sqrt2 T\), so \(P_{12}\) is real.
+\end{proof}

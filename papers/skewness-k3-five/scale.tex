@@ -1,0 +1,269 @@
+\section{Two markings and one rational number}\label{sec:comparison}
+
+We now specialize \(\tau\) twice. Both specializations give \(Y\)
+up to isomorphism. The same vector length will pick out the real
+period on all three surfaces.
+
+\subsection{The two parameters}
+
+Write
+\[
+ \alpha_\pm=3\sqrt3\pm\sqrt2,\quad
+ \xi_\pm=\frac{68\pm27\sqrt6}{500},\quad a_\pm=F(\xi_\pm),
+ \qquad
+ \beta_\pm=-\frac{\xi_\pm(1-\xi_\pm)}{27}
+           =-\frac{463\pm182\sqrt6}{125000}.
+\]
+With \(q=e^{2\pi\ii\tau}\), the cubic inversion identities of
+Berndt, Bhargava and Garvan
+\cite[(1.7), Theorem 2.10, Corollary 3.4 and Theorem 4.2]{BBG} give
+\[
+ E_4(\tau)=F(\xi)^4(1+8\xi),\qquad
+ \Delta_{\rm mod}(\tau)=q\prod_{m\ge1}(1-q^m)^{24}
+             =F(\xi)^{12}\xi(1-\xi)^3/27 .
+\]
+Here \(E_4\) has constant term 1. Thus
+\(j(\tau)=27(1+8\xi)^3/(\xi(1-\xi)^3)\).
+In the classical elliptic convention the nome is \(e^{\pi\ii\tau}\).
+At \(\tau=\ii\sqrt2\) the modulus is \(k=\sqrt2-1\)
+\cite[(53)]{WZ}. The Jacobi formulas give
+\begin{equation}\label{eq:jacobi}
+ E_4(\ii\sqrt2)=(2K(k)/\pi)^4(1-k^2(1-k^2))
+             =(2K(k)/\pi)^4\,5k^2,\quad
+ j(\ii\sqrt2)=\frac{256(5k^2)^3}{k^4(1-k^2)^2}=8000.
+\end{equation}
+
+In the cubic parameter the equation \(j=8000\) factors as
+\[
+             (8\xi^2-8\xi+27)(1000\xi^2-272\xi+1)=0 .
+\]
+Both real roots lie between 0 and \(1/2\). On this interval
+\(F(1-\xi)/F(\xi)\) decreases strictly from infinity to 1, by the
+positive series and logarithmic divergence at 1. Hence the two
+modularly equivalent arguments \(\ii\sqrt2,\ii/\sqrt2\) occur at
+\(\xi_-,\xi_+\), respectively.
+
+\subsection{The scalar of an isomorphism}
+
+For these two parameters the vectors in the table are read directly
+from \eqref{eq:marked-form}. In each row \(v\) is algebraic by the
+Lefschetz \((1,1)\) theorem. The orthogonal complement of \(v\)
+in \(L\) has basis \(\gamma,w\), with \(w^2=12\). Since \(M_3\)
+already has rank 19, this complement is the entire transcendental
+lattice.
+\[
+\begin{array}{ccccc}
+\toprule
+ &\tau&v&w&\lat{w,\Omega}/P\\
+\midrule
+ - & \ii\sqrt2  & -6\delta+\delta'  &6\delta+\delta'  &12\\
+ + & \ii/\sqrt2 & -3\delta+2\delta' &3\delta+2\delta' & 6\\
+\bottomrule
+\end{array}
+\]
+Thus both models are singular K3 surfaces, meaning Picard number 20,
+with lattice \(\lat{6}\oplus\lat{12}\) as in
+Proposition~\ref{prop:real}. An isometry can respect either prescribed
+orientation by changing one sign. The Shioda--Inose classification by
+oriented transcendental lattice \cite[Theorem 1.0.5]{Shimada} gives
+isomorphisms \(f_\pm:E_{\beta_\pm}\to Y\) over \(\C\).
+We may take them over \(\overline\Q\). For each complex graph, the
+isomorphism locus in the Hilbert scheme with that Hilbert polynomial
+is nonempty and of finite type over \(\overline\Q\), hence has an
+\(\overline\Q\)-point.
+
+Write \(f_\pm^*\omega_Y=\rho_\pm\Omega_\pm\) for the corresponding
+algebraic scalars. The only classes of square 12 in the transcendental
+lattice are \(\pm w\) in each model. Their periods and the period
+of the corresponding axis on \(Y\) are real. For every choice of
+isomorphisms we therefore have real scalars, with
+\begin{equation}\label{eq:scalars}
+      |\rho_-|=\frac{24T}{12\cdot4\pi^2a_-^2}
+                =\frac{T}{2\pi^2a_-^2},
+ \qquad |\rho_+|=\frac{24T}{6\cdot4\pi^2a_+^2}
+                =\frac{T}{\pi^2a_+^2}.
+\end{equation}
+
+\begin{proposition}\label{prop:rational}
+Put \(b_\pm=\alpha_\pm^2/62500=(29\pm6\sqrt6)/62500\). Then
+\begin{equation}\label{eq:rational}
+       R:=(T/T_*)^2=\rho_-^2/b_-=\rho_+^2/b_+\in\Q_{>0}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since \(1+8\xi_\pm=36\alpha_\pm^2/500\) and
+\(E_4(\ii/\sqrt2)=4E_4(\ii\sqrt2)\), taking positive square roots
+in \eqref{eq:jacobi} gives
+\[
+       \frac{20T_*}{\pi^2}=\frac{16k}{3\pi^2}K(k)^2
+        =\frac4{25}\alpha_-a_-^2=\frac2{25}\alpha_+a_+^2 .
+\]
+Combining with \eqref{eq:scalars} proves the equalities.
+Any automorphism of \(\overline\Q\) carries \(f_-\) to an isomorphism
+on one of the two models, carrying the displayed forms and \(b_-\)
+to their counterparts. The squared quotient has the same value
+for every such isomorphism. Hence it is rational. The conjugation
+acts only on algebraic data. No transport of a period by a field
+automorphism is needed.
+\end{proof}
+
+\section{A denominator from one chart at each prime}\label{sec:local}
+
+We have no equations for \(f_-\). We do know the equation satisfied
+by the coordinates pulled back from \(Y\). At a valuation where the
+source is smooth, differentiation costs nothing. The main issue is
+how much division by the target coordinate \(y\) can cost when the
+cubic acquires a double root.
+
+\subsection{The source valuation}
+
+Work over a number field of definition of \(f_-\). For each prime
+\(\ell\) choose a place above it, with \(v(\ell)=1\).
+At 5 take \(\sqrt6\equiv-1\bmod 5\). The numerators
+\(463-182\sqrt6\) and \(29-6\sqrt6\) have norms \(5^6\) and
+\(5^4\) and their conjugates are units at this place. Both numerators
+are units at 2. Thus
+\[
+\begin{array}{c|ccc}
+ \ell&2&5&\text{other}\\ \hline
+ v(\beta_-)&-3&0&0\\
+ v(b_-)&-2&-2&0
+\end{array}
+\]
+Extend the valuation to the generic point of the special fibre
+of \eqref{eq:flex}, using the written coordinates at odd primes.
+At 2 use \(\tilde x=4x,\tilde y=8y\), so
+\[
+       \tilde y^2+2t\tilde x\tilde y+
+       8\beta_-t^2(t-1)^2\tilde y=\tilde x^3 .
+\]
+In both cases the discriminant remains nonzero as a function of \(t\)
+in the residue field. The reduced generic elliptic curve is smooth
+and geometrically integral. The last partial derivative of the
+equation is a unit at its generic point, even at 2. Thus the other
+two coordinates give a differential basis there.
+
+Measure a differential by the minimum valuation of its coefficients
+in this basis, using the wedge basis in degree two. Implicit
+differentiation preserves the local ring and kills a constant
+uniformizer. Factoring off its powers gives
+\begin{equation}\label{eq:derivatives}
+       v(\dd g)\ge v(g),\qquad
+       v(\Omega_-)=
+         \begin{cases}0&\ell\ne2,\\1&\ell=2.\end{cases}
+\end{equation}
+Indeed the rescaled form has numerator
+\(2\,\dd t\wedge\dd\tilde x\) over the last partial derivative.
+The coordinate derivations extend continuously to the completion.
+We may also extend constants, using the same chart and the generic
+point after base change. All target functions below are pulled back
+by \(f_-\).
+
+\subsection{Estimating the target form}
+
+\begin{lemma}\label{lem:local}
+Suppose \(y^2=G(x)=x(x^2+A'x+B')\), with coefficients rational in
+a base parameter \(s\), with \((A',B')\ne(0,0)\) and \(xy\ne0\). Suppose \(v(\dd s)\ge d\). Put
+\(h=\min(v(A'),v(B')/2)\) and \(e=v(2)\). Then
+\[
+           v\left(\frac{\dd s\wedge\dd x}{y}\right)
+                   \ge d-h/2-e/2 .
+\]
+\end{lemma}
+\begin{proof}
+After a constant extension substitute \(x=\kappa^2 x_1,\ y=\kappa^3 y_1\),
+where \(v(\kappa)=h/2\). This extracts a factor of valuation \(-h/2\)
+from the form. Reuse \(x,y,A',B'\) for the new quantities. Both
+coefficients are now integral and at least one is a unit.
+
+If \(v(x)<0\), then \(v(y)=3v(x)/2\) and \eqref{eq:derivatives}
+suffices. For integral \(x\) we need consider only \(m=v(y)>0\).
+At a simple reduced root use
+\begin{equation}\label{eq:differentiate}
+       \frac{\dd s\wedge\dd x}{y}
+               =\frac{2\,\dd s\wedge\dd y}{G'(x)} .
+\end{equation}
+A triple root would have to be zero, contrary to the unit coefficient.
+
+At a double root the other root is simple and belongs to the residue
+field, since the double root is the reduction of \(x\).
+Lift the simple root by Hensel's lemma to \(\zeta\) in the completion.
+Write
+\[
+          G(X)=(X-\zeta)(X^2+CX+D),\qquad Q=x+C/2 .
+\]
+Then \(v(x-\zeta)=0\). Implicit differentiation gives
+\(\dd s\wedge\dd\zeta=0\), hence
+\(\dd s\wedge\dd C=0\). We may replace \(\dd x\) by \(\dd Q\)
+under the wedge even when 2 is a nonunit. With \(a=v(Q)\), the
+direct estimates from \(x\) and \(Q\) are \(d-m\) and \(d+a-m\).
+
+The two summands of
+\[
+             G'(x)=x^2+Cx+D+(x-\zeta)2Q
+\]
+have valuations \(2m\) and \(e+a\).
+If \(e+a<2m\) and \(a\le m\), equation \eqref{eq:differentiate}
+gives at least \(d+m-a\ge d\). If \(e+a<2m\) and \(a>m\),
+the direct estimate with \(Q\) gives \(d+a-m>d\).
+Finally, when \(e+a\ge2m\), the better direct estimate gives at least
+\[
+             d+\max(-m,m-e)\ge d-e/2 .
+\]
+This last bound also covers cancellation in \(G'(x)\).
+\end{proof}
+
+\begin{proposition}\label{prop:denom}
+The rational number \(R\) of \eqref{eq:rational} satisfies \(8R\in\Z\).
+\end{proposition}
+\begin{proof}
+Use \(s=u\) for integral \(u\), and otherwise \(s=1/u\) with the
+change \(x\mapsto s^4x,\ y\mapsto s^6y\). The two-form in
+\eqref{eq:quotient} changes only by sign in the latter chart.
+
+\emph{Odd primes.}
+For integral \(u\), the coefficients \(A,B\) have no common reduced
+zero except \(u=0\) in characteristic 3. Indeed at 5 the first is a
+unit and elsewhere the only candidates are \(0,1/4\), with
+\(A(0)=-27/8,\ A(1/4)=-1/4\). At the exception \(h\le3v(u)/2\)
+and we may take \(d=v(u)\), so the bound is still nonnegative.
+At infinity put \(r=v(s)>0\). The new second coefficient is
+\((3125/4)s^3(1-s/4)^2\), giving
+\[
+           d=r,\qquad h\le(3r+5\mathbf1_{\ell=5})/2.
+\]
+By Lemma~\ref{lem:local} and \eqref{eq:derivatives},
+\(v(\rho_-)\ge0\) away from 5 among the odd primes, and
+\(v(\rho_-)\ge-5/4\) at the chosen place above 5. There
+\(v(R)\ge-5/2+2=-1/2\). Rationality rounds this up to zero.
+
+\emph{The prime two.}
+First rescale the target coordinates to \(8x,8^{3/2}y\).
+The scalar in \(\omega_Y\) becomes \(\sqrt8/4\), of valuation
+\(-1/2\). The coefficients \(8A,64B\) reduce to \(u+1,u^3\)
+and have no common finite zero. At infinity the second coefficient
+is \(3125s^3(4-s)^2\). Put \(r=v(s)>0,\ l=v(s-4)\). Both
+differentials \(\dd s,\dd(s-4)\) agree, so we may take
+\(d=\max(r,l)\), while \(h\le(3r+2l)/2\). Hence
+\[
+              d-h/2\ge-\min(r,l)/4\ge-1/2
+\]
+since \(v(4)=2\). Including the scalar and the loss \(e/2\)
+in Lemma~\ref{lem:local} gives \(v(f_-^*\omega_Y)\ge-3/2\)
+on either chart. Subtracting \(v(\Omega_-)=1\) gives
+\(v(\rho_-)\ge-5/2\), whence \(v(R)\ge-5+2=-3\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d5}]
+The rational bounds of Lemma~\ref{lem:separation} below give
+\(7<8R<9\). Proposition~\ref{prop:denom} forces \(R=1\), and
+positivity gives \(T=T_*\). Lemma~\ref{lem:normalization} gives the
+first expression in \eqref{eq:answer}. Put \(H=\Gamma(1/8)\Gamma(3/8)\).
+The singular value \cite[(53)]{WZ}
+\[
+          K(k)=\sqrt{\frac{2+\sqrt2}{128\pi}}\,H
+\]
+gives \(d_5=\sqrt2 H^2/(24\pi^3)\).
+The reflection formula and
+\(\sin(\pi/8)\sin(3\pi/8)=\sqrt2/4\) give the Gamma quotient.
+\end{proof}

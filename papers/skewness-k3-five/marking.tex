@@ -1,0 +1,144 @@
+\section{Marking a torus by one intersection}\label{sec:mark}
+
+To compare the form in \eqref{eq:quotient} with a hypergeometric
+period, we need to know the integral cycle of the latter. We find
+a second cycle by moving the parameter once around a node. The two
+cycles span a unimodular plane, so there is no index to determine.
+
+For \(z=-108\beta\) in \(0<z<1\), consider
+\begin{equation}\label{eq:flex}
+ E_\beta:\quad y^2+txy+a_3y=x^3,\quad
+ a_3=\beta t^2(t-1)^2,\qquad
+ \Omega=\frac{\dd t\wedge\dd x}{2y+tx+a_3}.
+\end{equation}
+The discriminant is \(a_3^3(t^3-27a_3)\). At zero the orders of
+\(c_4,c_6,\Delta_{\rm ell}\) are \(3,4,8\), and replacing \(t\)
+by \(1/t\) with the minimal rescaling gives the same equation.
+The fibres are \(\mathrm{IV}^*\) at zero and infinity, \(I_6\)
+at one and \(I_1\) at the two roots of \(t-27\beta(t-1)^2\).
+As for \(Y\), this gives a K3 surface and a holomorphic two-form.
+The line \(y=0\) is a flex tangent, so \((0,0)\) has order three.
+Adjoining this section to the trivial lattice gives an algebraic
+lattice \(M_3\) of rank 19 and absolute determinant \(3^2\cdot6/3^2=6\).
+It is primitive since 6 is square-free. Its orthogonal complement
+\(L\) has signature \((2,1)\) and absolute determinant 6.
+
+Put
+\[
+ F(v)={}_2F_1(1/3,2/3;1;v),\qquad
+ \xi=\frac{1-\sqrt{1-z}}2,\qquad
+ \tau=\frac{\ii F(1-\xi)}{\sqrt3 F(\xi)} .
+\]
+In the next proposition we identify a cohomology class with its vector
+under the intersection pairing.
+
+\begin{proposition}\label{prop:marking}
+There is an integral basis \(\delta,\delta',\gamma\) of \(L\) with
+\(\delta^2=(\delta')^2=0,\ \delta\cdot\delta'=1\) and
+\(\gamma\) orthogonal to them of square 6, in which
+\begin{equation}\label{eq:marked-form}
+       [\Omega]=P(\delta'+\tau\gamma-3\tau^2\delta),
+       \qquad P=(2\pi\ii)^2 F(\xi)^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The torus.}
+Change variables to \(X=x/t^2,\ Y'=y/t^3,\ \lambda=\beta(t-1)^2/t\).
+Then
+\[
+ W^2=(X+\lambda)^2+4X^3,\qquad W=2Y'+X+\lambda,\qquad
+ \Omega=\frac{\dd t}{t}\wedge\frac{\dd X}{W}.
+\]
+Choose an entry point \(z_0=1-\epsilon>z\) close to 1 and fix \(r>1\)
+so close to 1 that \(z_0(r+2+1/r)<4\). Throughout the real approach
+to \(z_0\), \(|t|=r\) implies \(|\lambda|<1/27\). On \(|X|=1/9\)
+we have \(4|X|^3<|X+\lambda|^2\). Use the branch
+\[
+             W=(X+\lambda)(1+4X^3/(X+\lambda)^2)^{1/2}
+\]
+given by the binomial series. This lift of the product of circles
+is the torus \(\delta\). Moving the radius slightly shows
+\(\delta^2=0\). The torus misses the zero section and the reducible
+fibres and pairs trivially with a fibre, so it lies in \(L\).
+Orthogonality to the trivial lattice suffices by finite index.
+
+Give both circles their positive orientations, in the order \(t,X\).
+The inner integral divided by \(2\pi\ii\) is
+\[
+ \sum_{n\ge0}(-1)^n\binom{2n}{n}
+      \Res_{X=-\lambda}\frac{X^{3n}\dd X}{(X+\lambda)^{2n+1}}
+     =\sum_{n\ge0}\frac{(3n)!}{n!^3}\lambda^n.
+\]
+Taking the constant term of \(\lambda^n\) in \(t\) gives
+\[
+ \frac{\int_\delta\Omega}{(2\pi\ii)^2}
+ =\sum_{n\ge0}\frac{(3n)!(2n)!}{n!^5}(-\beta)^n
+ ={}_3F_2(1/3,1/2,2/3;1,1;z)=F(\xi)^2 .
+\]
+Indeed Clausen's identity makes the last series the square of
+\({}_2F_1(1/6,1/3;1;z)\), and the quadratic transformation uses
+\(z=4\xi(1-\xi)\) with \(0<\xi<1/2\).
+
+\emph{The vanishing sphere.}
+The two negative solutions of \(\lambda=1/27\) bracket \(-1\).
+On the intervening segment \(0<\lambda<1/27\). The cubic in \(X\)
+on the right of the double cover has signs \(+,-,+\) at
+\(-1/9,-\lambda,0\), respectively. Thus it has three negative roots
+and \(-1/9\) lies strictly between the leftmost two. At the ends
+those two coalesce at \(-1/9\), leaving the third at \(-1/36\).
+Above the interval joining the leftmost two roots the two real
+sheets form a circle. These circles collapse at the two ends of
+the segment in \(t\), giving a sphere \(S\) in \(L\).
+It contracts to the node as \(z\) tends to 1.
+
+The only common base point of the segment and \(|t|=r\) is
+\(-r\), which lies in the interior by our choice of \(r\). The
+interval in that fibre meets \(|X|=1/9\) only at \(-1/9\).
+Of the two lifts there precisely one lies on \(\delta\). In the
+local coordinates \(t,X\) the real intervals cross the two circles
+transversely. Hence
+\[
+                            |\delta\cdot S|=1 .
+\]
+
+\emph{One circuit.}
+At \(t=-1,\ X=-1/9,\ z=1\) the quadratic variation of \(\lambda\)
+in \(t\) is nonzero. The cubic has a double root with nonzero second
+derivative, and its derivative in \(\lambda\) is nonzero there.
+Thus this is an ordinary double point, smoothed to first order by
+\(z-1\). Approach \(z_0\) on the real line, go once positively around
+1 on the circle of radius \(\epsilon\), and retrace the approach.
+
+Here is why the local Picard--Lefschetz reflection suffices on this
+loop. Over the small parameter disc remove fixed open discs in the
+\(t\)-line about \(0,1,\infty\), retaining the projective fibres
+elsewhere, including the section at infinity. The moving roots stay
+near \(-1\). Choose the removed discs small enough to miss the two
+cycles at entry, in particular with radius below \(r-1\) at 1.
+Their boundaries consist of smooth fibres. Outside a Milnor ball
+at the node the remaining proper family is a submersion with
+boundary over the disc, taking \(\epsilon\) sufficiently small.
+The proper submersion theorem trivializes this exterior. The local
+reflection for a vanishing two-sphere, of square \(-2\), therefore
+transports \(\delta\) to
+\[
+                  \delta'=\delta+(\delta\cdot S)S .
+\]
+This equality persists on including the cycles into the resolved
+surfaces and returning down the real segment. We have used no
+simultaneous resolution at the three removed fibres.
+
+It follows that \((\delta')^2=0\) and \(\delta\cdot\delta'=1\).
+This unimodular plane splits off \(L\), leaving a generator
+\(\gamma\) of square 6. On the small circle the lift \(\xi\)
+stays near \(1/2\), where \(F\) is single-valued. The loop exchanges
+\(\xi\) and \(1-\xi\) without further continuation of \(F\), so
+\[
+       \frac{\int_{\delta'}\Omega}{\int_\delta\Omega}
+              =\frac{F(1-\xi)^2}{F(\xi)^2}=-3\tau^2 .
+\]
+These two periods determine the coefficients along \(\delta',\delta\).
+Isotropy determines the remaining coefficient up to the sign of
+\(\gamma\), which we choose as in \eqref{eq:marked-form}.
+\end{proof}

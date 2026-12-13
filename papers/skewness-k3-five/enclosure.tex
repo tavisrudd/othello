@@ -1,0 +1,123 @@
+\appendix
+\section{How much precision is needed?}\label{sec:enclosure}
+
+\begin{lemma}\label{lem:separation}\evidence{chamber-separation}
+The chamber integral and the elliptic target satisfy
+\[
+        0.290<T<0.314,\qquad 0.299<T_*<0.300 .
+\]
+Consequently \(7<8(T/T_*)^2<9\).
+\end{lemma}
+
+\begin{proof}
+\emph{One variable.}
+In \eqref{eq:discriminant} set
+\[
+ b_0=1/20,\qquad q=-A,\qquad s=|1-20b|(9-80b)^{3/2}/8 .
+\]
+Then \(6250C_\pm=q\pm s\). Substitute
+\(c=\sqrt{C_-}\sin\theta\) and use Gauss's arithmetic-geometric
+mean formula. The integral in \(c\) is
+\[
+ f(b)=\frac{2\sqrt2}{\sqrt{q+s}}
+      K\left(\sqrt{\frac{q-s}{q+s}}\right)
+     =\frac{\pi\sqrt2}{\AGM(\sqrt{q+s},\sqrt{2s})}.
+\]
+The logarithmic singularity at \(b_0\) becomes a common endpoint
+after writing
+\[
+ T=\int_0^1 J(x)\,\dd x,\qquad
+ J(x)=\frac{f(b_0-x/20)}{20}+\frac{f(b_0+x/80)}{80}.
+\]
+
+\emph{Direction of the bounds.}
+The function \(J\) is decreasing and convex. To see this, put
+\(h=|b-b_0|\). With upper signs on the left and lower signs on the right,
+\[
+ q=1/4\pm(25/2)h+1000h^2,\qquad
+ s=(5/2)h(5\pm80h)^{3/2}.
+\]
+Apart from a positive factor the angular integrand is \(H^{-1/2}\),
+where \(H=Cq+(2-C)s,\ C=\cos^2\theta\). Differentiate in \(h\).
+For \(r=\sqrt{5\pm80h}\) we have \(s''=\pm750(r-1/r)\).
+The bounds on \(H,H',H''\) below need only be checked at \(C=0,1\).
+
+On the left \(0<h\le1/20\). We have \(2680\le H''\le4000\),
+\(H'\ge40+2680h\) and \(H\le1/4+hH'\). Hence
+\[
+        3H'^2-2HH''\ge H'(3H'-8000h)-2000>0 .
+\]
+On the right \(0<h\le1/80\). For \(C=1\) the derivative starts
+between 15 and 16 and \(650\le H''\le875\). For \(C=0\) the
+derivative decreases to 25. Thus \(H'\ge15+650h\) in both cases.
+Since \(q\ge s\), integration of the upper derivative bound at
+\(C=1\) gives \(H\le q+s\le1/4+25h\). Consequently
+\[
+         3H'^2-2HH''\ge3(15+650h)^2-1750(1/4+25h)>0 .
+\]
+These inequalities prove the stated monotonicity and convexity.
+
+\emph{The endpoint.}
+For \(0<x\le1/128\), the two substitutions for \(b\) give
+\(0.248\le q<0.256,\ 0.34x\le s<1.5x\) from the
+formulas for \(q,s\). Thus \(q+s<0.27\), and the complementary
+parameter \(2s/(q+s)\) is at least \(x\).
+In the tangent coordinate \(t=\tan\theta\), the integrand for \(K\)
+is bounded by \((1+t^2)^{-1/2}\) up to \(1/\sqrt x\), and by
+\(1/(\sqrt x\,t^2)\) thereafter. The first integral is at most
+\(\log(1+\sqrt2)-\frac12\log x\) and the second equals 1.
+Using \(\log(1+\sqrt2)<0.9\) and
+\(2\sqrt{2/0.248}(1/20+1/80)<0.356\) gives
+\[
+ \frac{J(1/128)}{128}\ \le\int_0^{1/128}J(x)\,\dd x
+ \ \le\frac{0.356}{128}\left(2.4+\tfrac12\log128\right)<0.0135 .
+\]
+
+\emph{Fifteen values.}
+Let \(E_j=J(2^{-j})\) and \(M_j=J(3\cdot2^{-j-1})\).
+The entries have error below 3 in the indicated units.
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\ \hline
+ 1000E_j&164&242&343&460&585&712&839&964\\
+ 1000M_j& &194&282&390&511&638&765&891
+\end{array}
+\]
+Here are exact arithmetic instructions for checking the table and
+\(T_*\). Bracket each square root of a positive rational \(a/b\)
+by consecutive multiples of \(2^{-96}\), starting with numerator
+\(\lfloor\sqrt{\lfloor 2^{192}a/b\rfloor}\rfloor\).
+Apply three simultaneous steps
+\((u,v)\mapsto((u+v)/2,\sqrt{uv})\)
+to the two inputs for each mean, rounding outwards. The mean lies
+between the smaller lower and larger upper endpoint. For the target
+use \(K(k)=\pi/(2\AGM(1,\sqrt{1-k^2}))\).
+Use 32 terms of each alternating series in
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), with the next term bounding
+the error. For \(\log128=14\operatorname{arctanh}(1/3)\) the first
+omitted term times \(9/8\) bounds the positive remainder in the
+series for \(\operatorname{arctanh}\). These bounds give the table
+and \(0.2991058604803<T_*<0.2991058604804\).
+
+On each interval \([2^{-j},2^{1-j}]\), convexity puts the integral
+between the midpoint and trapezoid rules. With the printed entries
+the two sums are \(36741/128000\) and \(15201/51200\).
+The total error allowance on either side is
+\(0.003\cdot127/128=381/128000\). Thus the regular part lies
+between \(0.284\) and \(0.300\). Adding the endpoint bounds, with
+\(J(1/128)>0.961\), gives the claimed interval for \(T\).
+Finally,
+\[
+      7<8(290/300)^2<8(T/T_*)^2<8(314/299)^2<9 .
+      \qedhere
+\]
+\end{proof}
+
+\paragraph{Arithmetic replay.}
+The accompanying \texttt{verification/E-replay.py} checks all fifteen
+intervals, the sums, the endpoint arithmetic and the target by integer
+and rational operations in CPython. The command \texttt{make verify}
+checks the hashes and compares the output with the supplied transcript,
+apart from the interpreter version. The analytic estimates give the
+direction of each bound. The precision they need is set by the
+denominator of the squared period ratio.

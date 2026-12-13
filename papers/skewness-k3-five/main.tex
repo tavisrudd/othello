@@ -1,0 +1,102 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={The central density of Gaussian sample skewness},
+ pdfkeywords={sample skewness, K3 surface, periods, elliptic surface, complex multiplication}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\NS}{NS}
+\newcommand{\evidence}[1]{\ignorespaces}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\AGM}{AGM}
+\newcommand{\lat}[1]{\langle #1\rangle}
+\title{A K3 Period for Sample Skewness\\with Five Observations}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the density at zero of unadjusted sample skewness for
+five independent observations from the same nondegenerate normal law is
+\[
+ \frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)}.
+\]
+The density is a period of a K3 surface. To determine its absolute
+scale without equations for an isomorphism, we mark two conjugate
+elliptic surfaces and bound the denominator of a rational ratio
+of squared periods. A short rational enclosure then singles out
+the value.
+\end{abstract}
+
+\section{The central density}
+
+How often do five normal observations have nearly zero skewness?
+Write \(m_j=\frac15\sum_{i=1}^5(X_i-\bar X)^j\) and
+\(g_1=m_3/m_2^{3/2}\). We use the continuous density near zero.
+
+\begin{theorem}\label{thm:d5}\evidence{chamber-separation}
+Let \(X_1,\ldots,X_5\) be independent with the same normal law of
+positive variance. The density of \(g_1\) at zero is
+\begin{equation}\label{eq:answer}
+ d_5=\frac{16k}{3\pi^2}K(k)^2
+     =\frac{\Gamma(1/8)\Gamma(3/8)}{6\pi\,\Gamma(5/8)\Gamma(7/8)},
+ \qquad k=\sqrt2-1,
+\end{equation}
+where \(K(k)=\int_0^{\pi/2}(1-k^2\sin^2\theta)^{-1/2}\,\dd\theta\)
+uses the modulus. Thus \(\Pr(|g_1|\le h)=2d_5h+o(h)\) as \(h\downarrow0\).
+\end{theorem}
+
+The statistic depends only on the direction of the centered sample.
+At zero the directions form the real locus of a K3 surface. Each
+ordering of the residuals contributes the same integral \(T\), and
+\(d_5=20T/\pi^2\). On passing to a quotient we can recognize the complex
+surface by its lattice. The difficulty is that an isomorphism determines
+the holomorphic form only up to a scalar. Even a complete list of
+period ratios would leave the height of the density undetermined.
+
+Put \(T_*=4kK(k)^2/15\). We shall prove
+\[
+                      8(T/T_*)^2\in\Z.
+\]
+Two conjugate elliptic models of the quotient give the same squared
+ratio. On each model a torus meets a vanishing sphere once. This
+intersection places an explicitly evaluated period in the integral
+lattice. It lets us recognize \((T/T_*)^2\) as a ratio of algebraic
+numbers fixed by conjugation. To bound its denominator, we measure the
+pullback of a two-form at just one valuation over each prime. It then
+suffices to put \(8(T/T_*)^2\) strictly between 7 and 9. The appendix
+does this with fifteen evaluations of an arithmetic-geometric mean.
+
+Lawford \cite[Lemma~3 and Theorem~5]{Lawford} gives the spherical
+measure and expresses the joint density of skewness and kurtosis for
+five observations by an elliptic integral, using the parameter in
+place of the modulus. Our question concerns the value of the marginal
+after integrating out kurtosis. The six-observation case in
+\emph{A K3 Period for the Density of Sample Skewness at Zero}
+\cite{Six} also leads to an absolute period. There zero is a critical
+value. Here it is regular, and the arithmetic comparison takes place
+on the quotient of the surface of ordered residuals.
+
+\input{chamber}
+\input{marking}
+\input{scale}
+\input{enclosure}
+\input{disclosure}
+\input{references}
+\end{document}
