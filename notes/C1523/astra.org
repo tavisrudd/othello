@@ -1,0 +1,270 @@
+#+title: C1523 · A damped solve and a residual check for grouped sampling
+#+date: 2026-12-13
+
+Private analytic transfer. Two tests survive the change of premise in
+[[file:../C1521/bayes.org][C1521]]. First, a one-scalar correction to the diagonal solve can
+remove an arbitrarily bad direction introduced by damping. Second, a
+positive recurrence can check the residual without losing accuracy
+merely because one item is rare. Neither test measures elapsed time.
+
+* Input and prior theorem
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7fb03470cd
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Use Cesari and Colomboni, /Sharp Normalized Covariance Bounds and
+Constant-Stretch Correlated Sampling on the Hypersimplex/,
+[[https://arxiv.org/abs/2607.13990v2][arXiv:2607.13990v2]], Theorem 1.1, pp. 2–3 for the theorem and
+related inverse bound. The cached text identifies v2 on 8 September
+2026. I checked the statements of Theorem 1.1 and Corollary 1.2,
+including the zero-sum restriction. Cache key =arXiv:2607.13990=,
+PDF SHA-256 =57523161dbc548330baef2d4c8523bea4a1526c56d4c5e785be2d664bfc91009=.
+This prior result supplies the sharp lower bound. No priority claim
+is made for the deductions here.
+
+Let \(K_i\) count selections in g groups of positive integer capacities
+\(r_i\), \(N=\sum_i r_i,\ 0<m<N,\ g\ge2\). Give a count vector of
+total m mass proportional to \(\prod_i\binom{r_i}{K_i} b_i^{K_i}\)
+for \(b_i>0\). Put
+\[
+ \mu_i=EK_i,\quad C=\operatorname{Cov}K,\quad
+ d_i=\mu_i(1-\mu_i/r_i),\quad D=\operatorname{diag}(d),
+ \quad T=\sum_i d_i,\quad M(d)=D-dd^\top/T .
+\]
+The law is obtained by summing binary indicators within each group.
+The theorem on those N slots, evaluated on group-constant vectors,
+gives \(G=C-M(d)\succeq0\). On individual slots the excess diagonal is
+\(d_i^2/T\) in slot notation. The PSD two-by-two bound therefore
+implies nonpositive off-diagonals of the slot covariance. Summing
+entries gives \(C_{ij}\le0\) for distinct groups and
+\(\Delta_i=C_{ii}\le d_i\). Also \(C\mathbf1=G\mathbf1=0\).
+
+Work on \(H=\mathbf1^\perp\), with
+\(A=C+\lambda I,\ B=M(d)+\lambda I,\ \lambda\ge0\).
+Use H inverses throughout. For positive damping a nonzero constant
+component of the right side can be solved separately by dividing by
+\(\lambda\). For zero damping the right side must sum to zero.
+
+* How much of the excess survives grouping and damping?
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7ed3760b61
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+The inverse of M on H is the restriction of \(P D^{-1}P\), where P
+subtracts the unweighted mean. Hence
+\[
+ \rho_0=\operatorname{tr}_H(M^{-1}G)
+       =\sum_i G_{ii}/d_i=1-\sum_i(1-\Delta_i/d_i)\in[0,1].
+\]
+For individual slots this trace is one. With groups of identical
+weights it can be much smaller. If all N slots have the same weight
+then \(C=N M(d)/(N-1)\) by exchangeability on slots, so that
+\(\rho_0=(g-1)/(N-1)\). Since \(M\preceq d_{\max}I\),
+\[
+  \rho_\lambda=\operatorname{tr}_H(B^{-1}G)
+      \le \rho_0 d_{\max}/(d_{\max}+\lambda)=:\bar\rho,\qquad
+  B\preceq A\preceq(1+\bar\rho)B .
+\]
+The last step bounds the largest eigenvalue of a positive matrix
+by its trace. For uncertain moments use a verified upper bound,
+with one always valid. The first trial solution
+\(2B^{-1}f/(2+\bar\rho)\) has relative A-norm error at most
+\(\bar\rho/(2+\bar\rho)\) for right side f, by the spectral interval.
+This gives a test for skipping covariance products at low accuracy.
+
+Using the actual group variances \(\Delta\) is also competitive.
+Since \(x^\top M(d)x=\min_c\sum d_i(x_i-c)^2\), we have
+\(M(\Delta)\preceq M(d)\preceq C\). Repeating the trace calculation
+with \(\Delta\) gives one. Both choices thus guarantee condition
+number at most two after the corresponding damping correction.
+
+* Test 1 · one scalar fixes a bad damped direction
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7dd7bd5414
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+For a zero-sum vector f set
+\[
+ y_i=f_i/(d_i+\lambda),\quad u_i=d_i/(d_i+\lambda),
+ \quad S=\sum_i u_i .
+\]
+The same formulas work down to \(\lambda=0\). Direct substitution
+using \(d^\top y=-\lambda\sum_i y_i\) gives
+\[
+ B^{-1}f=y-u\,\frac{\sum_i y_i}{S},\qquad
+ R_d(f)^2:=f^\top B^{-1}f
+   =\sum_i\frac{f_i^2}{d_i+\lambda}
+        +\lambda\frac{(\sum_i y_i)^2}{S}.
+\]
+This costs linear work and avoids dividing by a vanishing damping
+parameter. For the exact trace one can also use
+\(\rho_\lambda=\sum_i G_{ii}/(d_i+\lambda)+
+u^\top G u/(\lambda S)\) at positive damping. This follows by
+tracing the full-space inverse against G, which kills constants.
+The previous upper bound needs no extra covariance product.
+
+Ordinary projected diagonal scaling computes \(Py\), the inverse
+of \(M(d+\lambda\mathbf1)\) on H. It coincides with the corrected
+solve at zero damping. Its squared residual norm omits the second
+term in \(R_d^2\). The worst ratio of corrected to ordinary squared
+norms is
+\[
+              \xi=\frac{gT}{(T+g\lambda)S}.
+\]
+Indeed, under \(\sum f_i=0\), the maximum of
+\((\sum y_i)^2/\sum_i f_i^2/(d_i+\lambda)\) is
+\(\sum_i1/(d_i+\lambda)-g^2/(T+g\lambda)\) by orthogonal projection
+in scaled coordinates. This provides a linear-work diagnostic before
+any solve.
+
+** A hand stress test
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7c62f37bbc
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Take n binary slots, \(m=\lfloor n/2\rfloor\), \(m-1\) weights
+\(n^6\), two active weights 1, and the remaining weights \(n^{-6}\).
+Set \(\lambda=1/n\). Except with probability \(O(n^{-4})\), all
+heavy slots and one active slot are selected. Every exception has a
+selected light slot and a missing heavier one, or a selected active
+slot and a missing heavy one. Each inverted pair costs at most
+\(n^{-6}\) times the reverse probability, with fewer than \(n^2\)
+pairs. Thus the two active d values tend to \(1/4\) and the sum
+of all others is \(O(n^{-3})\).
+
+Take x equal to 1 on both active slots and \(-2/(n-2)\) elsewhere.
+The random scalar \(x^\top K\) is constant off the exceptional event
+and has bounded oscillation. Hence \(x^\top A x\sim 2/n\).
+But \(x^\top M(d+\lambda\mathbf1)x\to 1/3\) by the weighted
+two-group variance with weights tending to \(1/2\) and 1.
+The contrast between the two active slots has quotient tending to 2.
+Ordinary projected diagonal conditioning therefore grows at least
+linearly in n. The corrected system stays within two. One outlier
+does not prove a lower bound on conjugate gradient iterations.
+For an implementation comparison, separate all the heavy and light
+weights by distinct factors in [1,2]. The same estimates survive,
+so an exact-tie shortcut need not decide this test.
+
+* Test 2 · certify products and the final residual
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7bcb6f1a06
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Use the rarer count in each group. Let \(L_i\) be \(K_i\) or
+\(r_i-K_i\) according to which has smaller mean, and \(s_i=1\)
+or \(-1\) accordingly. Then \(\ell_i=EL_i\le2d_i\).
+For a trial vector v choose any center c, set \(a_i=s_i(v_i-c)\)
+and \(Y^\pm=\sum_j \max(\pm a_j,0)L_j\). Because the total is fixed,
+\(Y^+-Y^-\) and \(v^\top K\) differ by a constant. Evaluate
+\[
+ (Cv)_i=s_i\left[E(L_iY^+)-\ell_i EY^+
+                         -E(L_iY^-)+\ell_i EY^-\right].
+\]
+Suppose each of these four nonnegative quantities has relative error
+at most \(\tau\), with certified zero when zero. Charge final signed
+addition separately or use exact dyadic addition. For the resulting
+product error e before this extra charge,
+\[
+ |e_i|\le\tau\left(2\ell_i\sum_j\ell_j|a_j|
+                              +\sum_j|C_{ij}|\,|a_j|\right).
+\]
+Indeed \(\operatorname{Cov}(L_i,L_j)=s_i s_j C_{ij}\). The entrywise
+absolute matrix \(|C|\) has row sums \(2\Delta_i\le2d_i\).
+Thus \(D^{-1/2}|C|D^{-1/2}\) has operator norm at most 2, by
+similarity to \(D^{-1}|C|\) and its row-sum bound. Cauchy–Schwarz gives
+\[
+ \|e\|_{D^{-1}}
+   \le \tau\left(2+2\sum_i\ell_i^2/d_i\right)
+                      \|v-c\mathbf1\|_D
+   \le \tau(2+8T)\|v-c\mathbf1\|_D .
+\]
+At \(c=d^\top v/T\) the last norm equals \(\|v\|_{M(d)}\).
+There is no reciprocal smallest variance in this estimate. The price
+can still grow with total variance. If rounding obscures which count
+is rarer, either choice works in the first bound with its actual
+\(\ell_i\). For an approximate center retain the displayed D norm.
+
+** How to obtain the nonnegative quantities
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7a1876ed02
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Use a positive polynomial product for the normalizer, with leaves
+\(w_{ik}=\binom{r_i}k b_i^k\) at degree k and root coefficient
+\(Z=[z^m]\prod_i\sum_k w_{ik}z^k\). Alongside each leaf keep
+the two marks \(w_{ik}a_i^\pm L_i(k)\). At each convolution
+propagate each mark by the product rule. Root marks are \(Z EY^\pm\).
+Reverse the ordinary and marked circuits to their common leaf
+weights, keeping the coefficients \(a_i^\pm\) fixed. For any of
+the three root outputs F, the weighted derivative
+\(\sum_k L_i(k)w_{ik}\partial F/\partial w_{ik}\)
+inserts that factor \(L_i\). This obtains every required numerator
+in a constant number of passes with only nonnegative sums and products.
+The unmarked pass also supplies both means separately and hence
+\(d_i=EK_i\,E(r_i-K_i)/r_i\) without subtracting nearly equal values.
+Inserting \(L_i^2\) supplies the second moment for the grouped trace.
+
+Direct positive convolution through degree m costs
+\(O(m\sum_i(1+\min(m,r_i)))\) arithmetic in a sequential product,
+or use complements with reciprocal scores and total \(N-m\) if
+smaller. Interval arithmetic with suitable exponents can enclose
+these terms. No comparable relative error guarantee is assumed for
+a fast signed transform. A positive final check can cost more than
+the original iterations. Time that check against a full positive
+solve and against a checked fast alternative on identical inputs.
+
+** An a posteriori test independent of the iteration history
+:PROPERTIES:
+:ID: org:01a2700d-971a-726b-bd7b-4e7974b2506c
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Suppose \(0<d^-\le d\le d^+\) componentwise, and a computed residual
+w differs from \(r=f-Av\in H\) by at most \(\delta_i\) per component.
+Include every rounding error, input conversion and final subtraction
+in these intervals. Set
+\[
+  \widehat r=w-d^-\frac{\sum_i w_i}{\sum_i d^-_i},
+  \qquad \eta^2=\sum_i\delta_i^2/d_i^- .
+\]
+The correction fixes H and is an orthogonal projection in the
+\(\operatorname{diag}(d^-)^{-1}\) norm. Since B increases with d in
+quadratic form order and damping only decreases its inverse,
+\(R_d(\widehat r-r)\le\eta\).
+For nonzero f, writing \(v_*=A^{-1}f\), the bound
+\[
+ \frac{\|v-v_*\|_A}{\|v_*\|_A}
+ \le \sqrt{1+\bar\rho}\,
+        \frac{R_{d^-}(\widehat r)+\eta}{R_{d^+}(f)}
+\]
+follows from \(B\preceq A\preceq(1+\bar\rho)B\) and the triangle
+inequality. Evaluate this final scalar check outward. A verified
+positive lower endpoint for every d is needed. If it fails, increase
+precision or decline the certificate. This checks a returned vector
+even after low-precision iterations or a separate direct solve.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2700e-0bdd-7599-a873-957442c9a3f7
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+- Settled by the prior theorem. The universal lower endpoint is one.
+  The case for a solver rests on the correction or the residual check.
+- Settled algebraically. The gap in damped residual norms is a single
+  direction. The exact diagnostic \(\xi\) is one for uniform d or zero
+  damping, even though the ordinary bound can fail badly in the stress
+  family. The stress family is therefore a test of stopping decisions
+  as well as conditioning.
+- Open. Does the corrected solve plus a checked product save time at
+  the same certified tolerance? First compare the two methods on the
+  stress family and uniform control with identical data, arithmetic
+  and final check. Record false stops, any extra precision, end-to-end
+  time and peak storage. A direct method or ordinary diagonal iteration
+  with the same certificate may win. No computation was run.
