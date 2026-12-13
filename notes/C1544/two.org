@@ -1,0 +1,297 @@
+#+title: C1544 · Two changed readings leave exactly 34 losing pairs · 13 December 2026
+
+* Answer for the nested neighborhood
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94386b4b486d
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+For the [[file:../C1526/bridges.org::*Forty readings for ten vertices][original forty]] binary half-set readings on ten labelled
+vertices, allow at most two replacements by other physical
+halves. Require recovery of all 35 bits after any one marked
+erasure. The minimum number of unordered two-position losses
+that prevent recovery is *34*. Replace
+\[
+            f_0\longmapsto f_{134;345},\qquad
+            f_{53}\longmapsto f_{1235;1234}.
+\]
+Thus the minima at radii zero, one and two are 153, 72 and 34.
+The gap within radius two is zero. The unrestricted lower bound
+of nine from [[file:../C1534/discrete.org][the fixed-list argument]] leaves a gap of at most
+25 pairs for an unrestricted search. This result is by hand.
+No runtime or priority claim.
+
+* Which columns can be split?
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94374cda7c7e
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Use the [[file:../C1543/discrete.org][one-change proof]] and its notation. A physical reading
+\(f_{I;K}\) is the parity of the internal edges of the half
+formed by removing A indices I and adding B indices K. A
+two-digit subscript without a semicolon denotes one exchange.
+In the old check matrix the syndrome types are
+
+- \(e_1,e_2,e_3\) on the five singles apiece at k=3,4,5.
+  Call these classes the three columns of singles.
+- \(e_4\) on the ten-member class V comprising f(B) and the
+  doubles \(f_{12;kl}\) other than \(kl=12\).
+- \(e_5\) on the thirteen-member class T comprising singles at
+  k=1,2 with i≤4 and doubles \(f_{ij;12}\) with i<j≤4 other
+  than \(ij=12\).
+- \(a=e_1+e_2+e_3+e_5\) at f₀ and \(b=e_4+e_5\) at
+  \(f_{12;12}\), each once.
+
+A nonzero check column certifies its single erasure. Equal
+columns are exactly the losing pairs in a full-rank design
+with no zero columns. Write \(L(m,c)\) for the sum of binomial
+pair counts when m objects are distributed as evenly as possible
+in c bins. It is minimal by transferring one object between
+bins differing by at least two.
+
+Project old syndromes modulo the span U of the removed columns.
+The projected checks ignore deleted readings and still hold.
+Extending these checks to a basis of the new checks gives each
+projected class at most \(2^{\dim U}\) new labels, one fewer
+in the zero class. This is the [[file:../C1543/discrete.org::*A general bound during a larger repair][projection bound]].
+
+When the two removed columns are independent, each new reading
+can be written as a sum of old readings, since the old list
+spans. Add old checks to set the two coefficients on the removed
+positions to (1,0) and (0,1) respectively. This normalization
+is possible by independence and changes each coefficient vector
+by a constant on any old syndrome type. With removed columns
+u,v in that order the two inserted positions retain u,v, and
+a retained position with old column h and coefficient bits
+\((\alpha,\beta)\) now has column
+\[
+                         h+\alpha u+\beta v.
+\]
+This is substitution of the missing symbols in the old equations.
+The surviving old rows still span by independence, so these five
+checks suffice. Within an untouched old type the pair of bits
+partitions the positions, independently of normalization.
+
+* Witness and replay
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94366b9d2d9b
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+In the stated order the removed columns are \(a,e_1\).
+Their projected zero class contains f₀ and the five k=3 singles.
+The other types \(e_2,e_3,e_4,e_5,b\) project to distinct
+nonzero vectors, by substituting \(e_1=0,\ e_5=e_2+e_3\).
+
+For the first insertion use the [[file:../C1543/discrete.org::*Attaining 72][triple expansion]].
+Its coefficients are one at f₀, the rectangle of singles
+\(134\times345\), the rectangle \(12\times12\), the shared
+double, the three doubles \(f_{ij;12}\) for \(ij\subset134\)
+and the three \(f_{12;kl}\) for \(kl\subset345\).
+All others are zero. Here a digit string used as a set denotes
+its individual indices.
+
+For the second insertion the retained A vertex is 4. By the
+four-exchange identity recalled below, take all six \(f_{12;kl}\)
+for \(kl\subset1234\), together with singles in
+\(35\times1234\). Eliminate \(f_{51},f_{52}\) by
+\(\sum_i f_{ik}=f_0\). The two f₀ terms cancel. The remaining
+single rectangles are \(124\times12\) and \(35\times34\).
+These two expansions already have identity coefficients on
+the removed positions.
+
+- At k=3 the retained i=1,4 both acquire \(a+e_1\), i=2 keeps
+  \(e_1\), and i=3 acquires a. Including the two inserted
+  positions the sizes are (2,2,2), costing three pairs.
+- At k=4 the sets 134 and 35 split five as (2,1,1,1), costing
+  one. At k=5 the first alone splits five as (3,2), costing four.
+- In V the two marked sets of sizes three and five intersect
+  at pair 34 only. The four sizes are (1,2,4,3), costing ten.
+- In T the sets of sizes seven and six share four single
+  readings. The sizes are (4,3,2,4), costing sixteen.
+- The b position is alone.
+
+No column vanishes. The sum is \(3+1+4+10+16=34\).
+
+* Lower certificate
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-9435bccbcf32
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+** Only one deletion pattern matters
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94348a9a7806
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+If \(\dim U\le1\), even freely splitting each type into two
+bins costs at least 68. Assume two independent removals.
+For untouched original types we may always use separate
+four-bin floors, even when their projections merge, since
+ignoring cross pairs is a relaxation. The size-five, V and T
+floors are 1,8 and 15 respectively.
+
+- Touching T puts at least fourteen in the zero class, costing
+  \(L(14,3)=26\). If V is also touched the zero class alone
+  has at least 23. Otherwise V and the untouched size-five
+  classes give more than enough.
+- Touching V with a size-five class costs at least \(L(15,3)=30\)
+  before T. Touching V with b also puts T in the zero class.
+  With a instead the zero class costs \(L(11,3)=15\), T merges
+  with b costing \(L(14,4)=18\), and three fives cost three.
+- Touching b without V or T merges V and T, costing \(L(23,4)=55\).
+  Touching two size-five classes puts ten in the zero class,
+  costing twelve plus \(1+8+15\) elsewhere.
+
+Thus only a with one size-five class can beat 34. By relabelling
+3,4,5 assume the second deletion is in k=3. As for the witness
+the projected types are separate, and the five relevant floors
+are \(3,1,1,8,15\), totalling 28.
+
+** Restrictions from physical readings
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-943327485524
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Consider one inserted half with B set K of size l. In an old
+expansion set the coefficient of f(B) to zero by adding its
+check if necessary. Comparing internal B edges other than 12
+shows that exactly
+\[
+                      \binom l2-1_{\{1,2\}\subseteq K}
+\]
+members of V are marked. Coefficients in this proof may be
+complemented on a whole type without changing bin counts.
+Edge comparison is legitimate on arbitrary signings because
+every reading is invariant under the gauge.
+
+If \(k\in\{3,4,5\}\) is absent from K, the five single
+coefficients at k are constant. Indeed no double containing
+that B vertex contributes, and at each cross edge the sum
+of the other four single coefficients must vanish. For k=3,
+if either insertion has this property the zero class costs
+at least ten. After normalization the retained four in that
+class start with \(e_1\) and share a constant coefficient
+on one removed column. If the constant coefficient is on
+a it must be zero, forcing all four to \(e_1\) to avoid zero.
+If it is on \(e_1\) it must be one, forcing all four to a.
+In either case they coincide with one inserted column. The
+other floors already give 25. Thus both K must include 3.
+
+An insertion missing k=4 or 5 costs at least four instead of
+one in that column. Two such omissions in different columns
+add six. Two in the same column cost ten instead of one.
+A value below 34 therefore permits at most one omission in
+total from the two copies of 345.
+
+For l=4 with retained A vertex z put
+\(J=\{3,4,5\}\triangle\{z\}\). The [[file:../C1543/discrete.org::*Why no single replacement saves more][four-exchange formula]] is
+\[
+ f_{[5]\setminus\{z\};K}
+   =\sum_{kl\subset K} f_{12;kl}
+       +\sum_{k\in K,i\in J} f_{ik}.
+\]
+Indeed A edges occur evenly, B edges correctly, and the
+cross neighbors at each k in K are the symmetric difference
+of 345 and J. On eliminating missing singles the only T marks
+come from singles. At each included k=1,2 these are the same
+set of at most three rows. Use J when it omits 5 and its
+complement otherwise. If K contains all of 345 only one such
+k occurs. Splitting T by a cut of size at most three, then by
+one arbitrary cut, costs at least \(L(3,2)+L(10,2)=21\),
+six above its floor. The inequality follows by balancing
+towards the middle. Hence any insertion containing 345 must
+have K exactly 345 to beat 34. Size five is already present
+and would give a constant cut.
+
+** The last possible cost of 33
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94323f91c3b8
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+If both K are 345, their V cuts coincide, costing at least
+\(L(10,2)=20\). Otherwise just one omission occurs. One K
+is 345 and the other contains 3 and exactly one of 4,5.
+If the latter has size two or three, both V cuts together
+cover at most five of the ten positions, since they share
+the pair in 345. Five or more positions in one bin already
+cost at least twelve overall in V by balancing the others.
+This adds four above eight on top of the three from the
+omission, reaching at least 35.
+
+Only size four remains for the second K. Its V cut has size
+five with intersection one, so V costs ten. The current lower
+bound is \(28+3+2=33\). Reaching 33 would require that T
+attain its four-bin floor with sizes (3,3,3,4).
+
+This is impossible by parity. For the second insertion the T
+cut consists of identical selections of singles at k=1,2 and
+nothing else. In the balanced case it would have size six
+since it has at most six and every two bins hold at least
+six. Each bin in that cut would then have size three.
+For the first insertion with K=345 the coefficients at
+\(f_{i1},f_{i2}\) also agree for every i<5. To see this,
+compare the cross edges from each A vertex to the two B
+vertices 1 and 2. Doubles involving just one of them have
+coefficient zero by the V formula, and all others cancel
+in the comparison. Thus for each vertex the sum of the
+single coefficient differences at all other vertices is
+zero. At vertex 5 this sums all four differences, forcing
+each individual difference to vanish by subtraction.
+Consequently the intersection of the two cuts is even.
+It cannot be a bin of size three. This proves the floor 34.
+
+* Loss uncertainty and checking cost
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-943111ac5198
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Only one previously recoverable pair becomes bad. It is the
+slot of f₀ together with \(f_{33}\). This follows from the
+zero class above, since all other classes only split. Thus
+120 previously bad pairs become good. The
+[[file:../C1543/discrete.org::*Loss uncertainty and a falsifier][four-loss reversal]] at
+\(f_{13},f_{24},f_{25},f_{31}\) also persists. Their old
+columns sum to a and are independent. The first insertion
+toggles just the first of them, the second toggles none.
+
+For exactly two losses on the same slot labels, the gain in
+recovery probability over the old list under uniform sampling
+is \(119/780\). Over a total variation ball of radius δ about
+uniform it is at least \(119/780-2\delta\), by the range
+[−1,1] of the gain. Strict improvement is guaranteed precisely
+for \(\delta<119/1560\), since moving \(119/1560\) probability
+mass from the 120 rescued pairs onto the new bad pair attains
+equality. This conclusion assumes the same loss law for both
+lists. It does not model geometry-dependent acquisition errors.
+
+For a direct unpruned comparison there are
+\(\binom{40}2\binom{212}2=17,445,480\) lists at exactly two
+replacements by distinct unused halves, ignoring order.
+No such search was run. The certificate checks two expansions
+by XOR on the 45 edge coordinates, forty five-bit columns,
+the deletion groups and the physical cut cases above. Direct
+independent validation can reconstruct raw rows, check rank
+35 and test each of the 40 single and 780 pair removals.
+A count of lists or rank checks supplies no timing comparison.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270d1-febb-7734-b31a-94303afde1b5
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+The old projection floor missed six pairs. One omitted B
+vertex costs three, the physical double pattern costs two
+more, and parity forbids the last balanced allocation in the
+only remaining branch. These charges need not apply separately
+to other branches. The last parity check settles the two-change
+gap. The two-change optimum improves the uniform loss law but
+loses the single-change dominance guarantee. Wider replacements,
+the full-library floor and the best robust design under a
+specified nonuniform loss model remain separate questions.
