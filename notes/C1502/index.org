@@ -48,3 +48,15 @@ local cost, precision lifting, and what can be certified outside
 the promise. Review against a worked small case and give Opus
 a reasoned feasibility test. Require independent technical review
 before treating either theorem as ready for a manuscript proposal.
+
+* Reading order
+:PROPERTIES:
+:ID: org:01a26ef1-17e1-77e3-b716-cab2bba05875
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+- [[file:2026-12-13-disposition.org][All technical reports, decisions and open questions]] · [[file:brief.org][proposed charter]].
+- [[file:visual_proof/access.pdf][Nine-plate proof]] · [[file:README.md][navigation]] · [[file:access.org][randomized recovery]]
+  · [[file:confidence.org][confidence and verification]]. Read [[file:patch.org][the local algorithm]],
+  [[file:integration.org][global integration]] and [[file:lift.org][the lift]] for prerequisites.
+- [[file:opus.org][Exact fixtures and engineering boundaries]] for Ergodis C1688.

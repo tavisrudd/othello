@@ -1,0 +1,62 @@
+#+title: C1502 · Private decoding and access results
+#+date: 2026-12-13
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26ef1-17f6-75af-9709-5a6e697b84a9
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+Propose [[file:brief.org][projective-block-recovery]] with the randomized access theorem
+as the central result. Start Opus with the small [[file:opus.org][calibration example]].
+Ergodis C1688 owns the engineering decision. Leave the larger
+deformation programme, attribution and open directions on C1444.
+
+* Review disposition
+:PROPERTIES:
+:ID: org:01a26ef1-17f6-75af-9709-5a6d8e61dc0d
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+- [[file:patch.org][Uniform line repair]] · [[file:astra-patch.org][Astra]]. Three pencils suffice to interpolate.
+  Exterior votes keep erasures. Specified indexed plane enumeration
+  and failure on empty intersection.
+- [[file:integration.org][Full reconstruction]] · [[file:astra-integration.org][Astra]]. Added quotient directions, dual line
+  lists and key comparisons. The field-operation estimate excludes
+  a dense global solve.
+- [[file:lift.org][Lift through the precision levels]] · [[file:astra-lift.org][Astra]]. Clarified the kernel on
+  nonzero vectors and the source of the first-order oracle. Replay
+  compares against original blocks, including temporary erasures.
+- [[file:access.org][Probe separation]] · [[file:astra-access.org][Astra]]. The baseline depends only on the
+  previous prefix. Count probes separately from sampling work.
+- [[file:confidence.org][Failure probability and testing]] · [[file:astra-confidence.org][Astra]]. Includes the additional
+  one-position testing argument reviewed at 63462549f.
+- [[file:opus.org][Examples]] · [[file:astra-opus.org][Astra]]. Distinguished valid packed payloads, arbitrary
+  received symbols and the full promise from one split. Added the
+  stronger one-discrepancy comparison with hidden erasures.
+- [[file:visual_proof/access.pdf][Nine plates]] · [[file:astra-guide.org][Astra]] · [[file:guide.org][revised checks]]. The first-order guide
+  retains the lower bound requiring no erasures. Technical and
+  visual reviews cover these records, not an assembled manuscript.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26ef1-17f6-75af-9709-5a6cd16bb308
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+- Does covering just one more input bit require a full scan? Even
+  the yes or no proximity decision can hinge on a single altered
+  line. The coupled inputs in confidence.org settle the order.
+- Does the probability of a missed defect grow with digit count?
+  The first departure of the first sampled plane determines the
+  dangerous stage. The same independent planes work across digits.
+- Does missing the full message affect the confidence exponent?
+  Hiding the transcript forces a logarithmic factor until the
+  deterministic pass takes over. Sharp constants remain open.
+- Is the saving large at rank 17? In the fixed indexed model the
+  analytical cap is below the necessary fixed-list probe count.
+  Random reads, cache use and verification have different costs.
+  C1688 must assess whether the saving survives as elapsed time.
+- The number of batches for arbitrary digit lengths and the best
+  dependence on field size remain open. No claim of optimality
+  there. No incidental finding outside the planned coding question.
