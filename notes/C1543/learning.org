@@ -1,0 +1,159 @@
+#+title: C1543 · How much should a cache trust a learned prediction?
+#+date: 2026-12-13
+
+* Coordinate the evictions before training a better predictor
+:PROPERTIES:
+:ID: org:01a270bf-0141-76ed-8350-d97cf626b61c
+:ADDED: [2026-12-13 Sun 11:51]
+:END:
+
+In two requests, require an 80% chance of passing both when both
+predictions are right. With arbitrary wrong predictions, independent
+decisions guarantee at best about 31%. A shared coin choosing between
+full trust and no trust gives 32%. Coordinating which predicted labels
+to discard gives *40%*, the exact optimum. No additional prediction,
+token or feedback is needed.
+
+Use k copies of [[file:../C1509/opening.org][attention-subset-cost]], five original-token slots
+*per request*, all ordinary arrivals before all reveals. Before any
+eviction, receive a vector y predicting the k compulsory labels x.
+Measure the probability of passing every request, over private coins
+with x and y fixed independently of those coins. Require at least C
+when x=y. Maximize the minimum R over all x≠y. Assume
+\(p=(2/3)^k\le C\le1\). Uniform independent evictions achieve p
+without predictions.
+
+Every policy can be replaced without loss by a distribution over
+vectors z of omitted labels. After the ordinary arrivals, for each
+request some token is missing. Choosing its compulsory ending forces
+failure by [[file:../C1505/unit.org][the three-query obstruction]]. Conversely, omit both signs of
+that label from the start, then use the five-token witness on every
+other ending. This passes exactly when \(z_i\ne x_i\) for every i.
+Sample z from the old policy's induced distribution conditional on y
+and the fixed public ordinary order.
+
+* Sharp bounds at both ends and the whole two-request curve
+:PROPERTIES:
+:ID: org:01a270bf-0141-76ed-8350-d97bac672ce0
+:ADDED: [2026-12-13 Sun 11:51]
+:END:
+
+Put \(N=3^k,\ B=2^k\). For every fixed y,
+\[
+ R_{\max}(C)=
+ \begin{cases}
+ (B-C)/(N-1) & p\le C\le 2B/(N+1),\\
+ 1-C+C/B     & B/(B+1)\le C\le1.
+ \end{cases}
+\]
+For k=2 the two ranges meet at 4/5. For larger k the display covers
+the ends only. At the first breakpoint correct advice nearly doubles
+the baseline probability for large k, while the wrong-advice guarantee
+falls by just the fraction \(1/(N+1)\). Both probabilities are small.
+
+1. Each z passes B of the N endings. Sum the success probabilities to
+   obtain \(C+(N-1)R\le B\). At equality the score vector must be R
+   everywhere except y, where it is C. Write \(m(z,y)\) for the
+   number of matching coordinates. The unique distribution giving
+   these scores is
+   \[
+    q(z|y)=\big[R+(C-R)(-1)^{m(z,y)}\big]/B.
+   \]
+   Indeed the pass matrix is the k-fold tensor power of \(J-I\)
+   for the three-by-three all-ones J. Its one-coordinate inverse is
+   \(J/2-I\). The formula follows by inversion and sums to one.
+   Nonnegativity is equivalent to \(C\le2R\), exactly the first range.
+   At its upper end just draw a uniform z conditioned on an even
+   number of matches. Uniform proposals succeed with probability
+   \((N+1)/(2N)\) since the difference of the parity counts is
+   \((2-1)^k=1\).
+2. Average over x differing everywhere from y. A plan passing y
+   passes this test with probability \(1/B\), all others at most one.
+   Thus \(R\le1-C+C/B\). With probability C choose a uniform plan
+   avoiding y in every coordinate. Otherwise discard exactly y.
+   Against d wrong coordinates this scores \(C/2^d\) for \(0<d<k\)
+   and \(1-C+C/B\) at d=k. The last score is smallest throughout
+   the second range.
+
+For any remaining C, an exact linear program uses probabilities
+\(u_j\) of j matches between z and y. Permuting coordinates and
+the two alternative labels within each coordinate preserves the
+constraint and can only improve the minimum. Under this symmetry
+require \(\sum_j u_j=1,\ u_j\ge0,\ u_0\ge C\). Maximize R subject to
+\[
+ R\le \sum_{j=0}^d u_j
+       \frac{\binom dj}{\binom kj}\,2^{-(d-j)},\qquad 1\le d\le k .
+\]
+All j matches must lie in the d wrong positions. The other d−j
+wrong positions each pass with probability one half. This leaves
+k+1 variables of interest even if a proposed heuristic searches all
+\(3^k\) plans.
+
+* Controls and the learning decision
+:PROPERTIES:
+:ID: org:01a270bf-0141-76ed-8350-d97a66d6ab4e
+:ADDED: [2026-12-13 Sun 11:51]
+:END:
+
+For k=2, C=4/5, the parity rule gives each of five plans mass 1/5.
+Four avoid both predictions. One discards both. With one wrong
+prediction two of the four pass. With two wrong predictions one
+of the four and the double discard pass.
+
+- For independent decisions let \(s_i\) be the probability of
+  avoiding prediction i. A wrong ending in each coordinate limits
+  success to \((1-s_1/2)(1-s_2/2)\le(1-\sqrt C/2)^2\) by
+  \(s_1s_2\ge C\) and the arithmetic-geometric mean inequality.
+  Equality uses equal trust and uniform alternatives. Mixing full
+  trust with probability 16/25 and independent uniform evictions
+  otherwise gives \(16/(25\cdot4)+9\cdot4/(25\cdot9)=8/25\).
+- Score the teacher on whole batches. If q is the frequency of both
+  predictions being right, parity gives \(2(1+q)/5\), beating the
+  blind 4/9 exactly when q>1/9. Two predictors can each be right
+  half the time on each request, yet give q=0 when errors alternate
+  and q=1/2 when they coincide. The decision reverses.
+- If, conditional on y, predictions are independently right with
+  probability 4/5 and errors split evenly, avoiding each prediction
+  is Bayes optimal. It passes with probability 81/100 against
+  parity's 82/125. The robust improvement can cost average performance.
+- If the ten slots can be pooled, [[file:../C1505/pool.org][C1505]] already guarantees 2/3
+  without predictions. If only a slider output is required, check
+  [[file:../C1509/2026-12-13-control.org][the aggregate control]]. The separate-slot theorem requires irreversible
+  retention of original evidence.
+
+Rank this test ahead of a new distillation trial. Compare teacher,
+student, and shuffled teacher hints on the same untouched batches,
+charging prediction latency and measuring joint correctness and the
+full error-count distribution. Compare with the exact linear program
+and calibrated full trust. [[file:../C1520/2026-12-13-reserve.org][The earlier teacher control]] and
+[[file:../C1519/index.org][C1519]] set the bar for a stronger independent teacher. [[file:../C1516/opportunities.org][C1516]]
+prices an encoder with access to the future. [[file:../C1540/index.org][C1540]] studies information
+from later receipts. Neither is available to this prediction rule.
+
+* Primary comparison and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270bf-0141-76ed-8350-d979596540d1
+:ADDED: [2026-12-13 Sun 11:51]
+:END:
+
+Partial primary reads on 13 December 2026 after cache misses for
+arXiv:1802.05399 and arXiv:2507.16242. Use the proceedings versions.
+[[https://proceedings.mlr.press/v80/lykouris18a/lykouris18a.pdf][Lykouris and Vassilvitskii, ICML 2018, Theorem 1]] combine robust and
+competitive paging algorithms at a factor-nine overhead in their
+respective bounds. [[https://papers.nips.cc/paper_files/paper/2025/file/b1e7f61f40d68b2177857bfcb195a507-Paper-Conference.pdf][Chen et al., NeurIPS 2025, Corollary 4.2 and Theorem 4.6]]
+preserve perfect-prediction optimality for their specified class and
+bound the competitive ratio under arbitrary errors. Their paging
+cost permits later requests and evictions. Here every irreversible
+choice precedes every reveal, and failure of just one request loses
+the batch. The shared question is how to price unreliable advice.
+No priority assessment. A diagnostic enumerating offsets in a web
+response exceeded the output limit. It was discarded and replaced
+by bounded theorem extracts from the saved response.
+
+- Settled. The parity rule is forced by inversion, including its
+  cutoff. Conditioning on whole-batch accuracy explains the reversal
+  at identical marginal accuracies.
+- Open. The interior for k≥3 has an exact finite program. A general
+  closed form would need matching upper bounds there. Application
+  requires a workload with separate slots and a useful pre-eviction
+  predictor after costs. Neither justifies expanding C1540.
