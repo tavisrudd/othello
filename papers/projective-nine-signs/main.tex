@@ -159,11 +159,10 @@ covers, as in Hajir and Wong \cite[Proposition~1]{hw} and Krumm
 \(L_j/K\) need not cost a single sign. We select subgroups
 by the signs they lack.
 
-For example, suppose the signs form the full kernel \(W\) of a
-projection to a permutation group \(G\). The inverse image of a
-proper subgroup of \(G\) still contains \(W\). Any smaller subgroup
-that loses signs inside that inverse image could go undetected if we
-checked only maximal subgroups of the whole group.
+To see the difficulty, project the full group onto its permutation
+group \(G\), with kernel \(W\) of sign changes. A proper subgroup
+can lose signs and still sit inside a maximal subgroup containing
+all of \(W\). We must keep track of the smaller subgroup too.
 
 Theorem~\ref{thm:genus} gives the least genus among the covers
 that detect a loss. For \(\delta\ge2\) it is exactly \(\delta-1\).
@@ -377,10 +376,16 @@ counts are invariant under conjugation.
 If we condition only on factor degrees, we average the polynomials
 over the compatible classes with weights proportional to class size.
 At primes splitting completely in \(L_j\), the limiting law of
-\(N_1/2\) is binomial with parameters \(4r,3/4\). In particular all
-products are squares with relative density \(2^{-8r}\).
+\(N_1/2\) is binomial with parameters \(4r,3/4\).
 Changing basis preserves the law, since it acts invertibly on the
 uniform sign data. It can change the count at a particular prime.
+
+One frequency recovers the relative degree even at a deficient \(j\).
+Among primes splitting completely in \(L_j\), all products are
+squares at all twelve roots precisely when the prime splits completely
+in \(E_j\), apart from the finite exclusions above. By Chebotarev
+the relative density is \(1/[E_j:L_j]\). Thus a loss of even one
+independent sign at least doubles this frequency from \(2^{-8r}\).
 \section*{AI assistance disclosure}
 This project was developed with extensive assistance from OpenAI Codex and
 Anthropic Claude. Under the author's direction, the systems assisted with
@@ -409,6 +414,9 @@ Ann. Inst. Fourier \textbf{56} (2006).
 \bibitem{krumm}
 D.~Krumm, \emph{A finiteness theorem for specializations of dynatomic
 polynomials}, \href{https://arxiv.org/abs/1805.11152v2}{arXiv:1805.11152v2}.
+\bibitem{lange-ortega}
+H.~Lange and A.~Ortega, \emph{The trigonal construction in the ramified
+case}, \S2. \doi{10.1112/blms.12756}.
 \bibitem{maier}
 R.~S. Maier, \emph{Algebraic hypergeometric transformations of modular
 origin}, Trans. Amer. Math. Soc. \textbf{359} (2007).
