@@ -1,0 +1,64 @@
+#+title: C1478 · Independent validation of skewness-k3-five
+
+* Which version lets a reader recover the proof?
+:PROPERTIES:
+:ID: org:01a26e51-8cc4-7716-ba0b-e5fb0e128942
+:ADDED: [2026-12-13 Sun 00:32]
+:END:
+
+Two fresh readers each received two anonymous rendered manuscripts and
+no brief, initial reports, source diff or review dialogue. The commits
+below identify the exact inputs in papers/skewness-k3-five/main.pdf.
+
+- X · 2e89caec7 · d61e906eb4aa9704c30be726405705af7c55c5b376686f4e36dc257e01d9350a
+- Y · 6de443245 · 019074f53ec16b5f0e001e280003740947b856745871f896f08704db38330afe
+
+Astra, specialist, preferred X with high confidence (9/10). Accept.
+The reader followed the coarea factor, quotient, intersection pairing,
+descent, both local valuation arguments and the numerical appendix.
+Keep X's explicit normalization of the period, conjugation statement,
+sign and quadrature accounting.
+
+Fable, adjacent reader, preferred Y with moderate confidence while
+specifically endorsing those corrections in X. In §§4–5 the reader
+needed to see why an integral index might still be missing and why
+one length relates the two specializations to the real period.
+
+Disposition V1 · accept the two orientation cues. At 8fabf6c17 only
+the start of marking.tex and one sentence in scale.tex differ from X.
+The unimodular plane explains the index. The common length explains
+the identification. Only pages 4 and 6 changed. No proof, displayed
+formula, evidence or mandatory block changed. The combined version
+was checked locally after unblinding. Neither reader saw it blind.
+Final PDF · eaf8bf164ac40ba4278e8e0c37b0076b54a286ee75ca1261268aeba811eb4469.
+
+* What the figures establish
+:PROPERTIES:
+:ID: org:01a26e51-8cc4-7716-ba0b-e5faf936afd0
+:ADDED: [2026-12-13 Sun 00:32]
+:END:
+
+The independent guide reader reconstructed the path from Euler
+characteristic −10 through the norm 96T², periods 240T and 24T,
+one lift and the 12P₋ and 6P₊ identifications, then descent, the
+two local bounds and the strict enclosure isolating the integer 8R.
+The reader correctly distinguished the imported chamber and lattice
+inputs from deductions pictured on the plates.
+
+Disposition V2 · fix the field in plate 6. An automorphism over
+ℚ(√6) cannot exchange the roots. The corrected plate gives the
+automorphism over ℚ, the field of the isomorphisms and the rational
+model and form. Plate 5 now names both rows and the §5 input. See
+[[file:2026-12-12-brief.org][the adjudication and rendered checks]] for d1d9fec48.
+
+* Gate
+:PROPERTIES:
+:ID: org:01a26e51-8cc4-7716-ba0b-e5f95f07c0ec
+:ADDED: [2026-12-13 Sun 00:32]
+:END:
+
+The private manuscript and guide meet the approved brief. The
+[[file:astra-review.org][mathematical]] and [[file:fable-review.org][literary]] reports, replay and brief retain
+their stated source limits. Source access, personal verification,
+final export checks and release remain separate. No incidental lead
+emerged in this validation pass. See the brief's mystery ledger.
