@@ -1,0 +1,147 @@
+#+title: Astra · Independent referee report on positive attention support
+#+date: 2026-12-13
+
+Reviewed [[file:2026-12-13-support.org][the support theorem]] at =7905e6f95=, with
+[[file:compression.org][the companion]] for its imports. I reached the recommendation
+before reading the substantive card and brief. Calibration follows separately.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74bf13aef374
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+For approximation theorists and researchers on attention coresets the
+question is how many input tokens must survive when a single positive
+reweighting must work on an entire query ball. The author determines
+the worst minimum for matching the output jet through order p exactly
+and the leading equivalent for uniform approximation as error tends to
+zero. With M_p monomials the exact caps are 1+d M_p for free values and
+M_{p+1} for tied ones, each clipped at N. In the uniform problem the
+multipliers of (L/log L)^h/h! are d and one respectively. The result
+allows arbitrary optimization of support and weights before querying.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74be6c8209b7
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+The substantive advance over the companion is the lower bound against
+the best admissible subset. An extremal pair of feature matches would
+leave open whether a cleverer selection could evade it. Here an omitted
+label forces a detectable error. The difference between d and one
+has a structural explanation in the single log partition function
+available for tied values. These are worst cases over permitted inputs,
+including repeated keys and split masses. The estimates fix h,d,B with
+B positive. They do not establish an effective advantage on trained
+inputs, a bound on arbitrary decoders, or a priority claim.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74bd1c99f94f
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+1. Both denominators have unit constant term. Multiplication preserves
+   vanishing through p in either direction. With the input fixed, the
+   cross product is linear in the candidate masses. Antisymmetry supplies
+   feasibility and the mass row preserves normalization during elimination.
+   The polynomial cancellation applies to powers of the summed logit
+   by the multinomial expansion. After bounding each pair by its
+   diameter times the relative remainder, the residual positive sum
+   cancels both denominators. The interval has radius 2B, giving one
+   factor exp(2B) for the derivative and another for conversion to
+   relative error. C4 gives exactly the stated divisor 2^p.
+2. The anchor label can be recovered by subtracting the sum of the
+   rescaled output coordinates from one. At zero it is 1/2. Equality
+   there permits analytic division also for the candidate. The group
+   moments then determine the masses relative to the anchor by the
+   triangular binomial evaluations. Restricting to any subset retains
+   column independence. Normalization removes the common scale. The
+   label distances are at most one, and a zero key in each group
+   causes no collision between labels. This includes p=0.
+3. In the tied model each nonconstant Taylor coefficient through order
+   p+1 is detected by at least one gradient component through p.
+   Normalization fixes the constant, and the exponential and logarithm
+   preserve the jet equivalence. The independent simplex evaluations
+   therefore force every distinct mass. The diameter factor two in
+   the common upper estimate is valid.
+4. At the specified queries the exponent is B times the integer dot
+   product divided by p squared. The rectangular divided difference
+   indexed by γ samples only tuples of degree at most |γ|. For any
+   competing Newton index, one coordinate kills it by insufficient
+   degree or by vanishing at all nodes in that coordinate. The inverse
+   denominators in order j sum in absolute value to at most
+   (p²/B)^j times the sum of 1/(b!(j−b)!), giving the crucial 2^j/j!.
+   Multiplication by the basis coefficient bound and summation over
+   γ give exactly (4). The last term bounds K_p from below and,
+   eventually, within a factor p+1 from above. Thus the logarithmic
+   cost is p log p + O(p), despite the mesh of order p to the minus two.
+5. The anchor probability changes by at most √(2d) ε. Subtracting
+   ratios with denominators bounded below by c and c/2 gives the stated
+   C. With s chosen group nodes an absent coefficient has magnitude
+   1/s even after combining copies. No cancellation by other nodes can
+   bypass the coefficient norm estimate. In the tied case integration
+   from the common normalization point costs at most B ε, followed
+   by the Lipschitz factor exp(B). Equal masses on s distinct nodes
+   give the required gap 1/s. Only the free-value proof works as given
+   with the finite endpoint list alone.
+6. At the lower degree the logarithm of either threshold product
+   including ε is −ηL+o(L), uniformly in N. At the upper degree the
+   logarithm of the doubled Taylor certificate divided by ε has the
+   same estimate. Relative to the proposed unclipped equivalent the
+   two caps tend to (1−η)^h and (1+η)^h. Clipping numerator and
+   denominator at the same positive N moves each ratio toward one,
+   covering even N varying across the transition. The singleton
+   case has cost one exactly.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74bc893c7675
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+The passage from exact identifiability to quantitative recovery is
+particularly clear. The same lattice serves both purposes. Separating
+the two roles of positivity, feasible elimination and control of tilted
+probabilities, makes this a useful short technical note.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74bbf842f0c2
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+No major objection. Three optional clarifications would help.
+
+- Declare p a nonnegative integer at first use.
+- For tied examples say explicitly to give equal aggregate masses to
+  distinct nodes before splitting copies. Equal individual masses after
+  uneven replication could invalidate the displayed minimum mass.
+- Replace “first derivative test” in the ledger by “exact matching
+  through order p” to avoid suggesting that only order one is used.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74ba9d5d6111
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+Accept the private mathematical result. The two-sided proof recovers
+the leading constants even in the transition with N. The minor comments
+do not affect its validity. A journal submission would require a
+separate comparison with existing approximation and coreset results.
+
+* Calibration after the verdict
+:PROPERTIES:
+:ID: org:01a26eaf-43f6-776c-a885-74b945637aea
+:ADDED: [2026-12-13 Sun 02:15]
+:END:
+
+The [[file:brief.org][private brief]] centers the earlier proposal on C2–C3 and
+explicitly leaves optimized selection open. The new result addresses
+that gap at the level of asymptotic support. It gives no sharp error
+at each finite support size. Keep the two extremal questions separate
+in any revision. The [[file:index.org][card]] limits this assessment to private research.
+I did not evaluate the independent degree project or external priority.
