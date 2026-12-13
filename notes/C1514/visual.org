@@ -111,3 +111,20 @@ returned HTTP 404 on 13 December. Verify after repository creation.
   proof as a second route to the singleton upper bound.
 - Fresh visual read, review disposition, README integration and
   navigation checks belong with the coordinator.
+
+* Astra visual review of 45fc048ce
+:PROPERTIES:
+:ID: org:01a271c2-51ae-7263-bd13-2732ea48e34f
+:ADDED: [2026-12-13 Sun 16:34]
+:END:
+Accepted the three changes relayed by the coordinator. On plate 10,
+the middle coordinate $\phi(a)v$ loses the kernel of $\phi$ when
+$w\ge2$. It cannot determine the last coordinate. The displayed
+triple now reads as an addition, and the proof names the injective
+map $a\mapsto a+\phi(a)v$ on the original domain. Plate 7 names
+the unit as cut dimensions and plate 8 names the deterministic search.
+
+Reran =make update= and =make check=. The checks passed. Inspected
+the three changed plates in color and grayscale. The other twelve
+page images are byte-identical. Verified 28 labels and all 15 footer
+targets and page positions.

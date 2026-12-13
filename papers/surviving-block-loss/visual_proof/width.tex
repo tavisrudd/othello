@@ -507,10 +507,10 @@ dimension at most $r+d$ by plate 6. Hence
  N_\tau\le \lambda(r+d)+N_j\le\lambda(r+\tau).
 \]
 \end{panel}
-\takeaway{For $q=b=2$, $\tau=4$ requires rank at least $2\cdot15/(3-1/2)-4=8$. Three suffice for a minimal list of rank six.}
+\takeaway{For $q=b=2$, $\tau=4$ requires rank at least $2\cdot15/(3-1/2)-4=8$. Three cut dimensions suffice at rank six for minimal lists.}
 
 \plate{8}{THE SEARCH}{How much work does one cut leave?}
-{Process the $m$ nonzero offers in order. Start at cut zero with no rows at price zero. A skip stays put. A purchase must satisfy plate 3.}
+{The deterministic search takes $m$ nonzero offers in order. Start with zero cut, rows and price. A skip stays put. A purchase must satisfy plate 3.}
 \begin{panel}
 \sub{Generate the next cut}{local argument}
 For incoming cut $U$ and purchased block $W$, take a complement
@@ -643,8 +643,8 @@ most $w+1$ since $a,u$ determine $c$, and $c,u$ determine $a$.
 \node at (2.02,3.52) {$a$};
 \node at (6,3.52) {$\phi(a)v$};
 \node at (9.98,3.52) {$a+\phi(a)v$};
-\draw[solidline,->] (2.61,3.52)--(4.74,3.52);
-\draw[solidline,->] (7.18,3.52)--(8.45,3.52);
+\node[blue] at (4.01,3.52) {$+$};
+\node[blue] at (7.99,3.52) {$=$};
 \node at (2.02,2.45) {$A$}; \node at (6,2.45) {$W$};
 \node at (9.98,2.45) {$C=A,\quad\dim A=\dim C=w$};
 \node at (6,1.1) {$\phi\ne0,\qquad 1+\phi(v)\ne0$};
@@ -652,7 +652,7 @@ most $w+1$ since $a,u$ determine $c$, and $c,u$ determine $a$.
 \captionline{In the equality case all pairs $(a,u)$ and $(c,u)$
 occur. Taking $u=0$ gives $A=C$, and $a=0$ gives $W\subseteq A$.}
 \gap
-Use a linear functional $\phi$ as displayed. The last map is
+Use a linear functional $\phi$ as displayed. The map $a\mapsto a+\phi(a)v$ is
 injective since only multiples of $v$ could vanish and $v$ maps
 to $(1+\phi(v))v$. For $w\ge2$ choose $\phi$ killing $v$.
 For $w=1$ choose $\phi(v)$ outside $\{0,-1\}$ if possible.
