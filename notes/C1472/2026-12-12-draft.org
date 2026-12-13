@@ -116,3 +116,34 @@ assessment covered internal coherence and selected calculations.
 Recommend a standalone specialist paper. No unresolved review blocker
 for the local draft. No general priority claim, effective exceptional
 list or release authorization. Export checks remain separate.
+
+* Local release approval and visual companion
+:PROPERTIES:
+:ID: org:01a26ddf-8639-734f-b965-3c5a946a0f92
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+Tavis approved preparing the local release and visual guide on
+12 December. Authority =c6f259404=. The reviewed manuscript at
+=fd8f606d4= is unchanged. The C1476 follow-up is outside this release.
+First working notes, no assigned DOI. Both mandatory disclosure copies
+match the standard after whitespace normalization. No Lean package,
+data bundle, numerical evidence or verification manifest accompanies
+the article. The illustrative root on plate 2 follows by substitution.
+The guide's six pages are the cover and five plates. It begins with
+the four triples, fixes one sign at −48/35, shows cancellation and
+branch counting, counts the returns in the incidence correspondence
+and ends with the three-ratio criterion and a change of one mark.
+
+Checked the final pages in colour and grayscale, including labels,
+metadata, page numbering and all six unadorned repository links.
+The target https://github.com/tavisrudd/projective-nine-signs returned
+404 before publication. Verify it after Tavis creates the public mirror.
+The pinned =make update check= rebuild matched both PDFs and six images.
+Label check found ten panels. The README accordion passed the markup
+check and local Pandoc rendering in Firefox at desktop and mobile widths
+with all five closed jumps, return links and image loads. Live GitHub
+rendering awaits publication. Plan and audit found 19 public files,
+zero private references. The allowlist comprises the two manuscript
+sources, PDF, guide source, PDF, six PNGs, build script, Makefile,
+two flake files, ignore file, license, README and Zenodo metadata.

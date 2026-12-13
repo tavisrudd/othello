@@ -48,7 +48,7 @@ later gates. Draft approved. No release decision.
 - [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [X] Resolve correctness blockers. Verify affected claims and the reader's route
@@ -83,6 +83,6 @@ support reader choices, with incomplete coverage of later editions.
 7 frozen at =d62689978= for the mathematical read and =79eeae08e=
 for the independent literary read. See [[file:2026-12-12-draft.org][revision ledger]] for the
 rendered version, growth and review record. Items 8–10, 12 and 13
-completed at =fd8f606d4=. Item 11 is inapplicable without a visual
+completed at =fd8f606d4=. Item 11 completed with the visual
 companion. Item 14 remains open because this is private preparation.
 The owning card records this disposition.
