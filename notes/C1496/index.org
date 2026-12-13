@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1496
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release, C1474 second transfer and Ergodis C1686. Address the stated stability and orientation gates before proposing a paper.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e78-bec3-77b1-b400-9bf7d9157fd5
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 01:17]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1496 — Quantify joint mixture and sensor recovery near vanishing covariances
 #+date: 2026-12-13
