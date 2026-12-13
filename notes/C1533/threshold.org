@@ -1,0 +1,125 @@
+#+title: C1533 · The threshold already generates the boundary calendar
+#+date: 2026-12-13
+
+Private comparison for [[file:index.org][C1533]]. Full text count 0.
+Three primary preprints read in part. The strongest overlap is a
+theorem on itineraries inside a paper on observation costs. Its
+starting condition matches the safety boundary after one artificial
+step. Keep the separate [[file:../C1532/modes.org][prefix comparison]] and
+[[file:../C1532/cadence.org][capacity test]] explicit. This check supplies positive
+attribution only. It gives no novelty clearance.
+
+* Matching the equality convention
+:PROPERTIES:
+:ID: org:01a270ea-b56e-762b-8ce5-27c269504a77
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+Christopher R. Dance and Tomi Silander,
+[[https://arxiv.org/abs/1703.10010v1][Optimal Policies for Observing Time Series and Related Restless Bandit Problems]],
+depth =partial=, preprint =arXiv:1703.10010= v1, SHA-256
+=89e514409b4c9cdb4beb0ba49b36468b5845d2fae8fe880aff0f433aef3c83e2=.
+Read the cost objective leading to (4), Theorem 1, §3 Definition 8,
+§3.2 mechanical-word formulas, A1, Theorems 16–17, Appendix A
+statements of Lemmas 46 and 54 and the concluding proof of Theorem 16.
+Theorem 1 optimizes discounted observation and variance costs under
+Condition C. The useful mathematical result here is Theorem 16,
+which needs A1 alone.
+
+Our change of variables for persistent b is x = −w on (−∞,0].
+Put z = −(1−b)/a. The two maps are
+\[
+ \phi_0(x)=ex-b, \quad \phi_1(x)=ax-b, \quad
+ y_1=-b/(1-a)<-b/(1-e)=y_0 .
+\]
+They are strictly increasing contractions with the stated fixed
+points. Definition 8 chooses action 1 at x≥z. That is precisely A
+when aw+b≤1, including equality. The map for action 0 is E.
+Begin at z. The first letter is 1 and its image is −1. Delete this
+artificial first letter. The remaining word starts at the physical
+boundary w₀=1. No transient or choice of a limiting phase remains.
+
+Theorem 16 now gives the lower mechanical word of intercept zero
+for A. In particular its rational case has itinerary (10u) repeated
+when 0u1 is Christoffel and z lies in the closed interval
+[y_{01u},y_{10u}] of composition fixed points. Deleting the initial
+1 leaves repetitions of 0u1. Lemma 46 confirms both endpoints.
+The irrational case leaves the Sturmian word, and the two extreme
+cases leave all A or all E. Writing α for the A rate, the number
+of E calls through t is therefore t−floor(tα) = ceil(t(1−α)).
+Subtract two such counts to obtain the simultaneous window bounds.
+This identifies a direct antecedent for the boundary construction
+and the rational intervals even for nonlinear maps satisfying A1.
+The preprint's concluding proof says non-decreasing where Lemma 54
+and the theorem statement say non-increasing. The word formulas
+used here require no monotonicity assertion about threshold order.
+
+Which optimization remains? The itinerary classifies a given
+feedback rule. To identify 1−α with the minimum rate against all
+feasible words requires an additional comparison. For example,
+apply the prefix argument from modes.org at w₀=1 against the
+calendar from cadence.org to obtain 1−α≤p_*. Its reverse follows
+from the record-low bound since the feedback word is feasible.
+The explicit allowance test B(K/L)≤1 then answers a capacity
+question. This inference is ours. Neither a discounted-cost optimum
+nor the word classification alone supplies that comparison.
+
+* Two different meanings of a schedule
+:PROPERTIES:
+:ID: org:01a270ea-b56e-762b-8ce5-27c1af6a83c6
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+- Nils Vreman, Paolo Pazzaglia, Victor Magron, Jie Wang and Martina Maggio,
+  [[https://arxiv.org/abs/2101.11312v2][Stability of Linear Systems under Extended Weakly-Hard Constraints]],
+  depth =partial=, preprint =arXiv:2101.11312= v2, SHA-256
+  =d252e79e36b83a48abf1953cdecdb325ab76429a3699711b5ca68487edeaa0bc=.
+  Read the four ordinary window constraints between Definitions 1
+  and 2 and Theorem 1 including the start of its proof. Their
+  language includes a maximum count of misses in every fixed-length
+  window. Theorem 1 orders constrained joint spectral radii under
+  dominance of constraints. Our distinction is the quantifier.
+  Certifying the worst allowed word is stronger than finding one
+  safe calendar under a cap. In the two-in-nine example the cap
+  alone admits all A, which fails at the first tick from w₀=1.
+  Both A and E are on-time jobs in the two-mode contract.
+
+- Shamak Dutta, Nils Wilde and Stephen L. Smith,
+  [[https://arxiv.org/abs/2304.02692v2][A Unified Approach to Optimally Solving Sensor Scheduling and Sensor Selection Problems in Kalman Filtering]],
+  depth =partial=, preprint =arXiv:2304.02692= v2, SHA-256
+  =d0fcc73bad8b1f849a3749a8624cdb483ba790315d1184ba5589bc6260222c03=.
+  Read Problem 1 (9), its examples of objectives and the opening
+  of Theorem 1. They minimize a finite sum of weighted covariance
+  traces under linear budget inequalities with a mixed-integer
+  convex formulation. We can put an indicator of each window in
+  a row of H to impose rolling caps on a finite horizon. This
+  observation concerns their constraint language. It gives no
+  equivalence between their loss and a perpetual pointwise bound.
+
+* Search record and limits
+:PROPERTIES:
+:ID: org:01a270ea-b56e-762b-8ce5-27c032674fb9
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+Web search on 13 December 2026, short responses. Inspected the first
+six displayed headings and URLs per query including duplicates and
+fragment headings, 42 entries total. Also inspected opening snippets
+of the first hit in searches 5 and 6. Promoted the direct mechanical
+word connection, the extended window stability result and a finite
+linear-budget formulation for a three-source comparison. Retrieved
+those three PDFs from the arXiv PDF endpoint through the shared
+literature cache. Sections above refer to its text extractions.
+The rest serve only as discovery results.
+
+1. =site:arxiv.org optimal Kalman threshold mechanical words costly observations Dance Silander=
+2. =site:arxiv.org weakly hard control stability consecutive windows (m,k) deadline misses switching=
+3. =site:arxiv.org minimizing number measurements subject to error covariance bound scheduling hard constraint Kalman threshold=
+4. ="mechanical words" "Silander" Kalman costly observations Dance arxiv=
+5. ="sensor scheduling" "bound" "minimum number" Kalman error covariance threshold as late as possible=
+6. ="sensor scheduling" "peak" error variance bounded covariance constraint resource allocation scheduling Kalman filtering=
+7. ="minimum" "event-triggered" "worst-case" communication number bounded estimation error deterministic schedule interval constrained estimation peak estimation scalar=
+
+All three selected texts accessible. Published revisions, citation
+graphs, MathSciNet, zbMATH and Google Scholar NOT COVERED.
+No inference about unexamined results or first publication.
