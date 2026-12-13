@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1540
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 private reports and receipt timing.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270b8-c774-7406-b4ca-58a141df5e10
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 14:21]
+  Note: Compare receipt visibility, deadline timing and actuation with the same report alphabet and privacy cost.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1540 — Determine when learning from a cache miss rewards a worse eviction
 #+date: 2026-12-13
