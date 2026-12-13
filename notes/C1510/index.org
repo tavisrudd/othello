@@ -53,3 +53,5 @@ the best single setting (8/9 worst TV), independent draws (7/8)
 and a joint redraw by count (16/27). These risks use the full range
 with limiting endpoints. Require an independent recheck of the new
 worked calculation before manuscript use.
+
+[[file:../C1520/alternatives.org::*O · A positive temperature changes the answer][C1520 · a single guessed temperature can be minimax]]. Use the missing-intercept example for dependence.

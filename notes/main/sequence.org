@@ -84,11 +84,12 @@ before selling a comparison. [[file:../C1516/opportunities.org][C1516 · Astra x
 Advance the next independent brief if a comparison stalls. Keep every
 paper behind its own charter, proof, editorial and release gates.
 [[file:../C1517/algorithms.org][C1517]] ranks three independent designs from third-party results.
-[[file:../C1518/index.org][C1518]] found a [[file:../C1518/width.org][sharp feature count]] for ridge distillation. Run
-[[file:../C1519/index.org][C1519]] alongside C1506 as the highest-upside research check.
-[[file:../C1519/brief.org][ridge-distillation-width]] is a candidate outside the seven. Check
-[[file:../C1519/2026-12-13-verdict.org][the initial decision]]. A single scalar fit compresses trivially. Test
-multiple labelings and demand a held-out advantage before promotion.
+[[file:../C1520/rounds.org::*Five decisions at a glance][C1520 · five rounds]] keep C1506 then C1509 first. Use the
+[[file:../C1520/alternatives.org][polynomial baseline and shared-intercept control]] for C1509 and C1510.
+[[file:../C1518/width.org][The width result]] survives. Keep [[file:../C1519/brief.org][ridge-distillation-width]] outside
+the seven. The [[file:../C1520/2026-12-13-reserve.org][frozen teacher probe]] lost to student-only selection
+in both support orders. Reopen [[file:../C1519/index.org][the application test]] with a stronger
+independent teacher. [[file:../C1521/index.org][C1521]] examines Bayesian and variational uses separately.
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December

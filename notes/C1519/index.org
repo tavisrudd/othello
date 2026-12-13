@@ -53,3 +53,5 @@ algorithm separate from proof of priority and empirical teacher value.
 Source hygiene · A PDF excerpt command exceeded the output budget on renderer diagnostics. Stopped that method, retained no diagnostic claims and switched to a file-backed log with a bounded check.
 
 [[file:2026-12-13-verdict.org][Decision and open checks]] · [[file:learning.org][Learning precedents]] · [[file:astra-width.org][Width review]] · [[file:signal.org][Noisy teacher]].
+
+[[file:../C1520/2026-12-13-reserve.org][C1520 · frozen intervention]]. Fails the teacher-specific gate for the single-encoder setup. Retain the mathematics. Require a teacher with residual headroom before further applied work.

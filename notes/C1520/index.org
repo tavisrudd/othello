@@ -49,3 +49,6 @@ and a private frozen-feature diagnostic. Neither native Ergodis
 nor Evolve exposes a BERT checkpoint inference and floating-point
 ridge evaluation pipeline. Use NumPy and SciPy for those diagnostics.
 No product performance claim. Keep evidence and decisions here.
+
+[[file:rounds.org][Five decisions, ranks and evidence]] · [[file:alternatives.org][analytical controls]] · [[file:2026-12-13-reserve.org][sealed comparison]].
+All four computational replays matched. [[file:dropout.org][Repair]] and [[file:modular.org][modular rank]] checks are independent hand probes.
