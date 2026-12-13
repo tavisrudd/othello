@@ -88,7 +88,16 @@ whole-assignment argument decides at 1%. At 256 blocks it adds
 nothing to the previous conditional bound. See [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][the independent tests]].
 For an analytic result, start with [[file:../C1488/2026-12-13-selection.org][which noisy moments win at a tie]].
 The competing laws determine the exact local predictor.
-Launch guides and demonstrations remain private pending verification.
+For the second set of decisions read the [[file:../C1480/reading.org][proof map]]. Prioritize
+[[file:../C1492/visual_proof/signs.pdf][C1492 · reconstruction of missing signs]] for the statistics demonstration.
+Plates 2–4 prove optimality and plate 5 shows a decoder that passes
+the obvious tests but fails between them. Follow [[file:../C1492/2026-12-13-binomial.org][the exact algorithm]],
+[[file:../C1492/2026-12-13-search.org][the search cost]] and [[file:../C1492/2026-12-13-wide.org][the scale law]] separately. The activation of
+a larger experiment still depends on numerical and timing checks.
+For the next mathematics decisions compare [[file:../C1491/visual_proof/retention.pdf][C1491 · unique precision schedule]],
+[[file:../C1497/visual_proof/recovery.pdf][C1497 · sharp sampling of positive laws]] and [[file:../C1498/visual_proof/recovery.pdf][C1498 · positive quadrature]].
+The private preparation order does not change the coordinated launch
+scope. Keep demonstrations and charters private pending verification.
 
 Before any handoff for publication, check each manuscript's cold read,
 response, visual inspection, example and exact source revision. Tavis
