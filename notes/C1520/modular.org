@@ -1,0 +1,138 @@
+#+title: C1520 · Fix independent columns before pricing modular deficiencies
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26ff5-d7c7-74a6-b126-11f0fe297f37
+:ADDED: [2026-12-13 Sun 08:11]
+:END:
+
+[[file:../C1517/algorithms.org::*3. Certify rank with incompatible modular partitions][The two-partition test]] can strictly outperform multiplying the
+global rank deficiencies once per prime. A five-column example
+below passes even the stronger challenge of avoiding dependent
+triples. It fails the practical gate. A single pivot choice makes
+the ordinary global divisor sufficient, and one linear relation
+also settles the example.
+
+More generally, with any certified independent set of size d−1,
+testing just its one-column extensions always dominates the flow
+test. It needs only the original local witnesses and products.
+This is especially relevant when the aim is to prove an expected
+exact rank d−1. In that setting the lower certificate is already
+part of the job. Deprioritize a flow implementation.
+
+* Three distinct comparators
+:PROPERTIES:
+:ID: org:01a26ff5-d7c7-74a6-b126-11ef3e42889f
+:ADDED: [2026-12-13 Sun 08:11]
+:END:
+
+Write $H(S)=\prod_{i\in S}H_i$ and
+$D(S)=\prod_g p_g^{(|S\cap g|-r_g)_+}$. Assume $1\le d$ does
+not exceed either matrix dimension. Repeated uses of one prime
+must involve disjoint groups across the whole system.
+
+1. The one-shot global divisor uses
+   $D_0=\prod_p p^{(d-\operatorname{rank}_p A)_+}$
+   against the largest d heights. It can lose information on
+   subsets whose rank drops.
+2. On a given d-set S the actual modular divisor
+   $\prod_p p^{d-\operatorname{rank}_p A_S}$ is a multiple of
+   $D(S)$. At p, bound the rank by the sum of the truncated
+   local ranks plus the number of uncovered columns. Subtract
+   from d. This also shows that one prime with a single group
+   covering all columns contributes no extra information from
+   the partition alone. Computing exact ranks for all subsets
+   independently could still be expensive.
+3. Fix k rationally independent columns B with $k<d$. If rank
+   reaches d, some d-set extending B is independent, by adding
+   columns outside the span. Thus one need test only those
+   extensions. Any product proof on every d-set also works on
+   these. For $k=d-1$ and outside column i the complete test is
+   \[
+      H(B)H_i < D(B)
+        \prod_{g\ni i,\ |B\cap g|\ge r_g}p_g .
+   \]
+   Here $D(B)$ is simply the same counting formula at size k.
+   Count the incidences of B once and check at most two extra
+   prime factors per column. There is no flow optimization.
+   Products have polynomial bit length in the explicit input,
+   since group exponents sum to at most twice the column count.
+   If exact modular divisors are preferred, reduce outside
+   columns against one pivot basis of B per prime to see which
+   raise the rank.
+
+A nonzero modular pivot minor certifies rational independence.
+When a global reduction reaches d−1, it supplies such a core.
+For the common divisor $D_0$ one can do even better than arbitrary
+pivot order. Among modular bases of size d−1 at that prime,
+minimize $H(B)\max_{i\notin B}H_i$ by scanning in increasing
+height, keeping independent columns. To see this, take a competing
+basis containing the greedy prefix. For the next greedy column x
+missing from the competitor, expand x in that basis. Some column
+y outside the prefix has nonzero coefficient, so replacing y by
+x preserves independence. Such a y has height at least that of x
+because it too was independent of the prefix. With M the old
+largest outside height, the new one is at most $\max(M,H_y)$.
+Since $M\ge H_x$ and $H_y\ge H_x$, multiplying this bound by
+$H_x/H_y$ gives at most M. Iterating proves the assertion.
+
+* Exact example with two active groups
+:PROPERTIES:
+:ID: org:01a26ff5-d7c7-74a6-b126-11ee950a01e4
+:ADDED: [2026-12-13 Sun 08:11]
+:END:
+
+Use $d=4$ and five columns. Define $f(x,y,z)=(x,y,z,x+y+z)^\top$.
+Take
+\[
+ U=f(1,0,0),\quad V=f(0,0,1),\quad
+ A=f(19,-19,9),\quad B=f(0,19,8),\quad C=f(19,19,-26).
+\]
+Their ceiling Euclidean heights are $2,2,30,34,40$, from squared
+norms $2,2,884,1154,1542$. At 17 use group UABC of rank two
+and singleton V. At 19 use VABC of rank one and singleton U.
+Indeed in the first group $19z\equiv8y\bmod17$, with U and B
+independent. The second reduces to the V axis. The respective
+global ranks are three and two. Every triple is rationally
+independent. In the first three coordinates U and V together
+need only a nonzero y coordinate. With U alone the three ratios
+$z/y$ are distinct, and with V alone the ratios $x/y$ are
+distinct. For ABC the determinant is $-51\cdot19^2$.
+
+The one-shot divisor is $17\cdot19^2=6137$. The largest height
+product is $2\cdot30\cdot34\cdot40=81600$. Neither active group
+alone proves a local rank loss by its supplied bound, even on
+subsets. At 17 the minimum triple product exceeds 17 and the
+full group exceeds $17^2$. At 19 the minimum products for sizes
+two, three and four exceed $19,19^2,19^3$ respectively.
+
+For the joint test there are only three cases.
+
+- Omit one of ABC. The height product is at most
+  $4\cdot34\cdot40=5440<6137$.
+- Omit V. The product is $81600<17^2\cdot19^2$.
+- Omit U. The product is $81600<17\cdot19^3$.
+
+But U,V,A already form a modular basis at 17. Even the larger
+extension costs just $4\cdot30\cdot40=4800<6137$. The original
+global divisor works with these pivots. Directly, row four is the
+sum of the first three. This is a separation in certificate
+strength from the unconditioned test only.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26ff5-d7c7-74a6-b126-11edfb7a44b0
+:ADDED: [2026-12-13 Sun 08:11]
+:END:
+
+Conditioning on a core turns all high-cost exclusions of its
+members into irrelevant cases. With k independent pivots the
+remaining count is $\binom{n-k}{d-k}$. For a small fixed gap
+this extends to any number of partitions by enumeration. If
+even d−1 pivots are expensive to establish, rational elimination
+to find them may settle the whole problem first. If the true
+rank is below d−1 there is no such core. A uniform cost dominance
+claim in that regime would require a model for obtaining pivots,
+local ranks and witnesses. No speed result or hard instance
+against elimination or nullspace certificates is established.
