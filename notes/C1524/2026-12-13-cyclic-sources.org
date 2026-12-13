@@ -13,15 +13,15 @@ have direct precedents. Credit them. For this particular comparison
 the useful quantities are the number of sweeps, the dependence
 on the box endpoints and the cost of initialization.
 
-The hand deductions below give a cheap start for either method,
+The hand deductions below give a threshold start for either method,
 a sublinear sweep bound for all interior boxes, and a geometric
-bound for the bandit boxes. For a sampling fraction bounded away
+bound for each fixed box. For a sampling fraction bounded away
 from zero and one and fixed bandit mixing parameter, the last bound
 is $O(n\log(n/\tau))$ sweeps for dual accuracy $\tau$ small.
 It holds in arbitrary orders visiting each item once per sweep.
 The [[file:projection.org][simultaneous method]] still at least halves the gap in one exact step.
 The [[file:2026-12-13-passes.org][zero-start example]] still separates those particular trajectories.
-The new proofs need independent checking.
+See the [[file:index.org][card]] for review scope.
 
 * A threshold start even with unequal boxes
 :PROPERTIES:
@@ -71,7 +71,7 @@ tolerance-dependent scalar search costs extra.
 
 Write $\beta=\theta+v$. There is an optimal score vector with
 $\|\beta^*-c\mathbf1\|_\infty\le R_0=2\log(1/\delta)$.
-Indeed, for any optimum, the rates belong to the box. For
+By [[file:projection.org][dual attainment]] an optimum exists. For any optimum, the rates belong to the box. For
 distinct i,j, negative correlation gives
 $\Pr(01)\ge(1-x_i)x_j\ge\delta^2$ for the two indicators.
 Their pattern ratio $\Pr(10)/\Pr(01)=\exp(\beta_i-\beta_j)$
@@ -147,33 +147,35 @@ then $\Delta_{j+1}+\Delta_{j+1}^2/B\le4B/(j+1)$.
 Substitution of $4B/(j+2)$ in the increasing left side gives
 at least the right side, proving induction.
 
-* Geometric bound for the bandit boxes
+* Geometric bound for the bandit boxes and beyond
 :PROPERTIES:
 :ID: org:01a27075-0dc3-730a-9528-6152c78a4df8
 :ADDED: [2026-12-13 Sun 10:30]
 :END:
 
-Now $\ell_i=\lambda m/n$ and $u_i=\ell_i+1-\lambda$ with
-$0<\lambda\le1/2$. If $\|r\|_1\ge1-\lambda$ the linear estimate
-above already gives $\Delta(v)\le R\|r\|_1^2/(1-\lambda)$.
-Otherwise v minimizes G along its common-shift line. Indeed the
-possible sums of box minimizers of $v\cdot z$ form an interval
-with endpoints $\lambda m+(1-\lambda)j$ for integer j, since
-each zero coordinate is free. Some such sum is within
-$1-\lambda$ strictly of m by the residual. The interval must
-contain m, proving the line condition.
+Let γ be the smallest positive distance from m to a sum of
+box vertex coordinates, or infinity if all sums equal m.
+For bandit boxes with $\ell_i=\lambda m/n$, $u_i=\ell_i+1-\lambda$
+and $0<\lambda\le1/2$ this is exactly $1-\lambda$, since the
+sums are $\lambda m+(1-\lambda)j$ for integers j from 0 to n.
+If $\|r\|_1\ge\gamma$ the linear estimate already gives
+$\Delta(v)\le R\|r\|_1^2/\gamma$. Otherwise v minimizes G along
+its common-shift line. Indeed the possible sums of box minimizers
+of $v\cdot z$ form an interval with vertex sums as endpoints.
+Some such sum is at distance strictly less than γ from m by
+the residual. The interval must contain m, proving stationarity
+along the line.
 
 Let $w=\beta-\beta^*$ relative to the chosen optimum, and let
-$w^\perp$ subtract its ordinary mean. When both scores minimize
-on their own shift lines we may choose another optimum at distance
-at most $\operatorname{spread}(w)$ in maximum norm. To see this,
-the minimizing shifts from $\beta^*$ form the closed interval
-between the two central descending order statistics, ranks m
-and $m+1$, of $\theta-\beta^*$. This follows by counting how many
-coordinates have to take each endpoint. The same formula for
-$\beta$ gives an interval containing zero. Since
-$\theta-\beta^*=\theta-\beta+w$, the first interval intersects
-$[\min w,\max w]$ by monotonicity of order statistics. Shift the
+$w^\perp$ subtract its ordinary mean. We can align an optimum
+within $\operatorname{spread}(w)$ in maximum norm. Indeed
+$v^*+\min(w)\mathbf1\le v\le v^*+\max(w)\mathbf1$. At the
+left endpoint the largest minimizing sum is at least m and
+at the right the smallest is at most m, by coordinatewise
+monotonicity. The common-shift objective for the optimum thus
+has a nonpositive left derivative at the first point and a
+nonnegative right derivative at the second. Its minimizer set
+intersects $[\min w,\max w]$, including ties. Shift the
 optimum by a point in this intersection. Consequently
 \[
       \Delta(v)\le\|r\|_1\operatorname{spread}(w)
@@ -188,7 +190,9 @@ change is at most one. The log of Bernoulli variance is
 $\delta/(2e)$ on this segment. By the [[file:../C1523/sampling.org::*A direct match][imported covariance lower bound]]
 (Cesari and Colomboni, depth =partial= in that record,
 =arXiv:2607.13990v2= Theorem 1.1 (2), no additional read),
-the Hessian quadratic form on w is at least
+the Hessian dominates M, where for marginal variances $d_i$
+we have $w^TMw=\min_a\sum_i d_i(w_i-a)^2\ge
+(\min_i d_i)\|w^\perp\|_2^2$. Thus its quadratic form is at least
 $\delta\|w^\perp\|_2^2/(2e)$. Integrate with weight $1-t\ge1/2$
 on that initial segment, using convexity of g and optimality at
 the start to cancel the linear term. This gives
@@ -198,10 +202,10 @@ the start to cancel the linear term. This gives
 Combining both cases,
 \[
  \Delta(v)\le Q\|r\|_1^2,\quad
- Q=\max\{R/(1-\lambda),16e(1+R)/\delta\},\qquad
+ Q=\max\{R/\gamma,16e(1+R)/\delta\},\qquad
  \Delta_{j+1}\le\frac{nQ}{2+nQ}\Delta_j .
 \]
-For the threshold start $R=R_0$. With fixed $\lambda$ and
+For the threshold start $R=R_0$. For bandit boxes with fixed $\lambda$ and
 $m/n$ bounded away from zero and one, Q is bounded, giving the
 announced sweep bound. The same holds from zero when the initial
 score spread is bounded. Fixing $\lambda$ alone permits
@@ -292,7 +296,8 @@ Take generic sublinear convergence and fixed-instance equality
 rates as prior. The two adjacent checks above give an explicit
 start and isolate the shift obstruction for geometric rates.
 The spacing of possible endpoint sums supplies the extra step
-on bandit boxes. Arbitrary boxes can have nearly coincident sums,
+for every fixed box. No vertex enumeration enters the solver.
+Arbitrary boxes can have nearly coincident sums,
 so extending that uniform estimate needs more evidence. Practical
 cost with certified operations and a fair stopping test remains
 open. No new cards, public text or performance claims.
