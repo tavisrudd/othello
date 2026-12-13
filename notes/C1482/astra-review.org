@@ -1,0 +1,186 @@
+#+title: phasor-recurrences · Astra mathematical referee report
+#+date: 2026-12-12
+
+Private C1482. Frozen revision =c67a40c4cd24b57c8df0d5c00b63a6d34797263f=.
+The first pass was independent of the brief, intended audience, prior
+reports and author commentary. The second pass follows below.
+
+* Cold first impression recorded before calibration
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f12d4cda05c
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+Cold first impression, phasor-recurrences §1. Reader is a specialist in holonomic recurrences or planar random walks with comfort in differential equations. Question is whether positive signed-sum collisions shorten a polynomial moment recurrence. The answer counts positive sign profiles after grouping equal lengths, including multiplicities. Parity gives existence, continuation separates colliding modes. Positive lengths, independent uniform angles, eventual polynomial recurrences, zero sums excluded. The 3,1,1,1,10 opening, table and cancellation paragraph work unusually well.
+
+* Original journal report
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f11efef970f
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+Astra cold referee report · phasor-recurrences · c67a40c4c
+
+1. *Inferred reader and purpose.* A reader working on polynomial recurrences, special functions or planar random walks asks whether coincident signed sums save shifts. The minimum width counts positive sign profiles after grouping equal lengths, with repetitions. Parity constructs a recurrence. Continuation and frequency separation force every profile to contribute. The hypotheses are positive lengths, independent uniform directions and eventual polynomial recurrences over ℂ. Zero sums affect the degree bound separately.
+
+2. *Summary and contribution.* Theorem 1.1 (p. 2) determines minimum width, minimum support and the compulsory factor of every leading polynomial. Proposition 3.3 (pp. 5–6) is a substantial intermediate result. It establishes exact differential order for the particular regular Bessel product and independence of the formal solutions within each coincident frequency.
+
+3. *Significance and scope.* The multiplicity claim is the main gain over a count of distinct singular points. The return to the example on p. 7 demonstrates why observing only the leading term of the physical solution can lose information. The literature paragraph distinguishes related upper bounds and the equal-step case well. I assessed the mathematical argument from the paper alone and did not independently verify bibliographic priority.
+
+4. *Correctness.* I found no substantive error. The parity blocks have equal rank by diagonal symmetrization (§2). The delicate step in Lemma 3.2 is sound. The closed derivative system gives a fixed kernel, and the polynomially bounded right inverse rules out a nonzero flat output. Thus frequency projection is legitimate even at collisions. Conjugating the logarithm of monodromy separates the individual raising and lowering operators because the single-step changes are distinct. Their commutators recover all coordinate lines. The formal rotation, cutoff argument at zero, leading symbol and falling-factorial argument in §4 check out. The final correction in §5 sums to \(2/3\).
+
+5. *Exposition and organization.* Keep the opening walk, the two bold entries, the explanation of what survives a collision, Figure 1 and the closing cancellation calculation. Together they make the proof memorable and explain where the usual frequency count fails. The abstract and first two pages give an adjacent reader a useful route into a proof whose main difficulty is analytic.
+
+6. *Major comments.* None.
+
+7. *Minor comments.* On p. 4, lines 268–273, explicitly divide by the highest power of \(t\) before averaging. Otherwise the statement that the exponential sum tends to zero leaves the normalization implicit. On p. 5, lines 301–302, membership of all the \(c_\lambda\) in \(V_b\) immediately gives membership of their phase-weighted sum by linearity. Saying this directly would clarify why a second application of the estimate is unnecessary. These are optional exposition changes.
+
+8. *Recommendation.* Accept with minor editorial polishing. The proof is self-contained at the difficult steps and the main theorem answers a concrete extremal question at full stated generality. No mathematical revision or further referee round appears necessary.
+
+I read the frozen =main.tex= and checked the eight-page =main.pdf= text and placement of the principal results. =README.md= is absent from this revision, so I could not assess its consistency. No edits made.
+
+* Calibrated assessment
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f1093ffb4ab
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+The [[file:index.org][C1482 scope]] authorizes private development against the
+[[file:../C1479/phasor-recurrences.org][C1479 brief]]. I applied =papers/style-guide.md= and
+[[file:../editorial/review-workflow.md][the editorial workflow]]. The card supersedes the brief's earlier
+pending status for that scope. I reviewed the frozen manuscript, not a
+later revision, companion, implementation, deposit or priority claim.
+
+** Audience and scope
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f0fb61a1d99
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+The intended enumerative combinatorialist was among the readers inferred
+on the first pass. The expansion of the two conjugate powers gives
+random-walk readers the required translation. The theorem and first
+example put the lower bound first. Presenting the short parity construction
+before the analytic proof works well because it supplies the symmetric
+coordinates used in that proof. Keep that order. The late return to
+frequency 10 pays off the opening question. The title names the extremal
+problem and the abstract explains collisions. Width, leading degree and
+support are distinct throughout. The manuscript makes no speed claim.
+
+In the first impression, “zero sums excluded” meant excluded from the
+positive count. Lengths admitting zero sums are fully covered. The
+second walk on p. 2 makes this explicit. The brief's seven examples
+belong in the private supporting material. No step of the general proof
+needs them.
+
+** Mathematical stress tests
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f0ebfcd4907
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+The reference for A and C is [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §§1–6]]. I checked the following
+possible failures against the argument in the frozen source.
+
+1. *Loss of rank at zero* (=sec:parity=, lines 158–181). Counting odd
+   states alone would overestimate the width for (1,2,3), which has
+   four odd states and two zero sign profiles. Diagonal symmetrization
+   preserves the parity splitting. The transpose blocks have equal rank,
+   and the signed tensor basis gives rank six in this case, hence three
+   for each block. The state sits in the image, and each successive
+   output row pulls back to that fixed image over ℂ(m). A dependence
+   with vanishing extreme entries still gives an upper bound after
+   translation. At the opposite extreme one length gives D = 2 and
+   width one, as required by a geometric moment sequence.
+
+2. *An invisible remainder* (=lem:pair= and =lem:separation=, lines
+   207–303). A flat term such as exp(−t) could defeat a bare comparison
+   of power series. Here the tail integral has norm at most 1/(4aT)
+   for each fixed a > 0. The truncated residual integrates to one
+   lower order of decay and the differential equation controls higher
+   derivatives. Thus all the derivatives used in B are flat if the
+   series vanishes. On a tail the chosen minor has no zeros or poles.
+   Uniqueness for the closed system makes the kernel constant. The
+   right inverse Φ⁻¹R grows at most polynomially, so distance from the
+   fixed kernel tends to zero. This excludes the proposed remainder.
+   A rational row may have poles elsewhere. The loop avoids them and
+   the row is single-valued.
+
+3. *Additional resonances* (=prop:modes=, lines 338–387). If one
+   length is three times another, a change of three signs can have the
+   same frequency difference as one change. Taking the nilpotent
+   logarithm removes such simultaneous changes, since the factors act
+   on different tensor slots and commute. The real regular solution
+   has nonzero coordinates in both conjugate modes. The rank-one
+   nilpotent therefore has both off-diagonals nonzero. The distinct
+   frequencies ±2a_j separate the operators for continuous real u,
+   including rationally related lengths. Averaging symmetric tensors
+   gives coefficients k_j and n_j−k_j. Interpolation in the commutators
+   separates all the basis lines. The scalar product cannot generate
+   an exceptional lower-order equation, since applying such an
+   operator would give a row whose kernel contains its nonzero
+   coefficient vector. The argument with the derivative rows then
+   rules out that order.
+
+4. *An eventual recurrence failing at index zero* (=eq:operator=,
+   lines 403–431). A point mass at zero would make this a genuine
+   risk. Its moments obey M_m−M_{m+1}=0 for m≥1 and fail at m=0.
+   Here conditioning removes the atom even for matching lengths.
+   A smooth function vanishing near zero is x^M times a smooth
+   function on the interval. Approximation and the uniformly bounded
+   Euler derivatives of the cutoff suffice even if the law has
+   singular density nearby. For j=1 the factor Θ² cancels the
+   factorial and power of four at index m+1 and kills the constant.
+   The full product repeats that cancellation for every j.
+
+5. *Coincident leading powers* (=lem:indicial=, =thm:width=, lines
+   392–399 and 433–484). Rotation is purely formal, with an invertible
+   choice of common phase. It needs no estimate on a different ray.
+   Two independent series can start identically. Subtracting their
+   leading terms exposes the next pivot, and repeated elimination
+   gives distinct exponents. At maximal weight i−j there is at most
+   one monomial of each derivative order. Their falling factorials
+   cannot cancel identically. At zero the symbol has order
+   d+2 ord₀ p, which accounts for the separate inequality. A missing
+   constant term in p causes no problem for positive roots. A nonzero
+   real or imaginary part preserves their multiplicities while its
+   support can only shrink. Neither gaps nor complex coefficients
+   evade the result.
+
+6. *Cancellation and examples* (=fig:changes=, =sec:cancel=). The
+   two profiles at 10 have unit binomial weights. Their first
+   corrections sum to (6−2/3)/8 = 2/3. The endpoint replacement
+   has integrable derivative after subtraction and an error smaller
+   than the leading term, sufficient to identify exact mode constants.
+   In the second example the combined contributions of the two 1s
+   and two 2s are −6, −4, −2, −2, 0, 2, 2, 4, 6. Adding either sign
+   of 4 gives two zeros and positive list 2,2,2,4,6,6,8,10. These
+   counts agree with the [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][C1449 elimination table]]. That report uses
+   F(2t), so its coefficient normalization omits the factor 4^m.
+   This is consistent with =eq:bessel=. I did not replay certificates.
+
+** Editorial findings for disposition
+:PROPERTIES:
+:ID: org:01a26e29-d3e4-7253-b79b-7f0d3f423a01
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+All findings below concern the frozen revision above. The mathematical
+recommendation stands. These independent items are for the managing
+editor and manuscript owner Sol. Final dispositions and revised PDF
+verification belong to the editor's ledger.
+
+- AR1, preference, =lem:separation= lines 268–273. State the division
+  by the current highest power before averaging. This helps a reader
+  who sees decay already at the first negative exponent. Verify that
+  the normalized remainder tends to zero before averaging.
+- AR2, preference, =lem:separation= lines 301–302. Invoke linearity for
+  the sum of phase multiples. This removes the appearance of a second
+  use of the norm bound. Verify that invariance holds for every real u.
+- AR3, minor attribution, §1 lines 119–124. The general reference to
+  width drops hides a specific zero-sum predecessor requested in the
+  brief. Name Verrill Example 15 and the missing last shift. Check
+  the specialization against the original passage before adoption.
+  [[file:../C1449/2026-12-12-width-audit.md][C1449 width audit lines 15–19]] supports this reading and the
+  equal-step comparison. I used the local audit for calibration and
+  did not make a fresh primary-source or novelty determination.
