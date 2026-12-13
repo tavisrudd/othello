@@ -1,0 +1,508 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How many changes can one loop reveal?},
+ pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={A private guide to Local Monodromy of the Projected Cauchy Equation}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / projected-cauchy-monodromy}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,4.35);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\step}[4]{%
+ \draw[#4,line width=2.2pt] (#1,#3)--(#2,#3);
+ \foreach \x in {#1,#2} \fill[#4] (\x,#3) circle (2pt);}
+\newcommand{\levels}{
+ \foreach \x in {0,...,4}{
+  \node[secondary] at ({2.0+2*\x},4.02) {$\x$};
+  \draw[secondary,thin,dotted] ({2+2*\x},.25)--({2+2*\x},3.75);}}
+\newcommand{\chain}[3]{
+ \draw[solidline] ({2+2*#1},#3)--({2+2*#2},#3);
+ \foreach \x in {#1,...,#2} \fill[blue] ({2+2*\x},#3) circle (2.3pt);}
+\newcommand{\chains}{
+ \chain{1}{3}{2.83}\chain{1}{3}{2.23}\chain{1}{3}{1.63}
+ \foreach \y in {1.03,.43} \fill[blue] (6,\y) circle (2.3pt);}
+\newcommand{\bottom}[2]{\draw[red,line width=1pt] (#1,#2) circle (4.6pt);}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / LOCAL MONODROMY}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How many changes\\can one loop reveal?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}Local Monodromy of the Projected Cauchy Equation\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.32cm,>=Stealth]
+\fill[quiet] (.05,2.23) rectangle (9.95,2.81);
+\draw[red,densely dashed,line width=.7pt] (5,.27)--(5,2.26) (5,2.78)--(5,5.04);
+\foreach \x in {0,...,10} \node[secondary] at (\x,2.52) {$\x$};
+\step{0}{1}{3.74}{blue}\step{1}{5}{3.74}{blue}
+\step{5}{7}{3.74}{gold}\step{7}{10}{3.74}{gold}
+\step{0}{2}{1.29}{blue}\step{2}{5}{1.29}{blue}
+\step{5}{6}{1.29}{gold}\step{6}{10}{1.29}{gold}
+\foreach \x/\m in {.5/1,3/4,6/2,8.5/3} \node[above] at (\x,3.84) {$\m$};
+\foreach \x/\m in {1/2,3.5/3,5.5/1,8/4} \node[below] at (\x,1.21) {$\m$};
+\foreach \y in {1.29,3.74} \draw[red,fill=white,line width=1pt] (5,\y) circle (3pt);
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Both rows balance at five. The selected lengths on the left differ.
+Will one trip around zero detect two independent changes?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE COLLISION}{Count two ways to land at zero}
+{Let $X=\sum_{i=1}^n w_i\cos\theta_i$ for positive lengths and independent uniform angles on the circle. Write $L=\sum_i w_i$.}
+\begin{panel}
+\sub{Select a subset}{exact example}
+For lengths $1,2,3,4$, change the selected signs to minus.
+Selected mass $p$ gives signed sum $\lambda=10-2p$.
+\begin{fig}
+\fill[quiet] (5.48,.53) rectangle (6.52,4.1);
+\draw[axis] (.4,1.15)--(11.62,1.15) node[below] {$p$};
+\foreach \x/\s in {0/{\varnothing},1/1,2/2,3/3,4/4,5/14,6/24,7/34,8/134,9/234,10/1234}{
+ \node[below] at ({1+\x},1.05) {$\x$};
+ \node[blue] at ({1+\x},1.92) {$\s$};}
+\foreach \x/\s in {3/12,4/13,5/23,6/123,7/124}
+ \node[blue] at ({1+\x},2.84) {$\s$};
+\draw[highlight] (5.61,1.56) rectangle (6.39,3.20);
+\node[red] at (6,3.78) {$\lambda=0$};
+\end{fig}
+\captionline{Read $14$ as the subset $\{1,4\}$. The two entries in the central column are complements.}
+\medskip
+For repeated lengths use one count $k_j$ per distinct length $a_j$
+of multiplicity $n_j$. Each vector $0\le k_j\le n_j$ is an
+\emph{occupation}. Write $q_\lambda$ for the number giving
+$\lambda=L-2\sum_j k_j a_j$.
+\medskip\par
+With lengths $1,1$, selecting either one gives the same occupation.
+Thus $q_0=1$ in that case.
+\end{panel}\hfill
+\begin{panel}
+\sub{Separate the two points}{exact example}
+Increase 4 to $17/4$. The total rises by $1/4$, but the selected mass
+rises only in the row containing the fourth length.
+\begin{fig}
+\draw[axis] (.7,.91)--(11.5,.91) node[below] {$\lambda$};
+\fill[red] (6,3.7) circle (3pt);
+\node[right] at (6.16,3.7) {two at zero};
+\draw[solidline,->] (5.88,3.56)--(2.25,1.06);
+\draw[other,->] (6.12,3.56)--(9.75,1.06);
+\node[blue] at (2.76,2.88) {$1+17/4$};
+\node[gold] at (9.11,2.88) {$2+3$};
+\foreach \x/\l in {2.1/{-1/4},6/0,9.9/{1/4}}
+ \node[below] at (\x,.83) {$\l$};
+\end{fig}
+\captionline{The two new sums have opposite signs. All other old sums had magnitude at least two.}
+\medskip
+Return to $1,2,3,4$. Take $G(s)=\EE[(s-X)^{-1}]$ on $\Re s>L$.
+Use its least homogeneous linear equation over $\CC(s)$. One positive
+loop about $\lambda$ acts by $M$ on \emph{all} local solutions.
+\medskip\par
+Our question is the dimension of the changes $Mf-f$ as $f$ varies.
+A single branch can show only one such change.
+\end{panel}
+\takeaway{Do both occupations still count when their signed sums coincide and only a scalar equation remains?}
+
+\plate{2}{THE SCALAR ORDER}{A chain loses one place at the Laplace endpoint}
+{Write $B(z)=\prod_j(1+z+\cdots+z^{n_j})$, $D=B(1)$, $b_i=[z^i]B(z)$ and $b=b_{\lfloor n/2\rfloor}$. There are $D$ occupations.}
+\begin{panel}
+\sub{Choose a level in each group}{local argument}
+For one angle put $y=\EE\exp(at\cos\theta)$. Angular integration
+by parts gives $y''+y'/t=a^2 y$. Use the coordinates $(y,y'/a)$.
+\begin{fig}
+\foreach \x/\l in {1.6/0,4.5/1,7.4/2,10.3/3}{
+ \fill[quiet] (\x-.95,1.6) rectangle (\x+.95,2.56);
+ \node at (\x,2.07) {$k=\l$};}
+\foreach \x/\u/\v in {1.6/3/1,4.5/2/2,7.4/1/3}{
+ \draw[solidline,<-] (\x,2.7) to[bend left=25] node[above] {$\u a$} (\x+2.9,2.7);
+ \draw[other,->] (\x,1.45) to[bend right=25] node[below] {$\v a$} (\x+2.9,1.45);}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Three equal lengths. Arrows feed the derivative at their tip. Level $k$ uses $k$ copies of $y'/a$.}
+\medskip
+Tensor these symmetric powers over the groups. The resulting column
+satisfies
+\[
+ Y'=(A-K/t)Y,\quad K_{kk}=|k|,\quad eY=\EE e^{tX}.
+\]
+Here $e$ reads level zero. In row $k$, $A$ takes $(n_j-k_j)a_j$
+from $k+e_j$ and $k_j a_j$ from $k-e_j$ whenever available.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the chain ends}{local argument}
+A second one-angle solution has the form $y\log t$ plus a holomorphic
+term. Its log operator changes one logarithmic factor to a regular one.
+The tensor operator $J$ lowers the level by one.
+\begin{fig}
+\levels\chain{0}{4}{3.43}\chains
+\bottom{2}{3.43}
+\foreach \y in {2.83,2.23,1.63} {\bottom{4}{\y}}
+\foreach \y in {1.03,.43} {\bottom{6}{\y}}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad At $1,2,3,4$ the levels have sizes $1,4,6,4,1$. Each ring marks a vector killed by $J$.}
+\medskip
+Section A of the proof gives $b_j-b_{j-1}$ chains from level $j$
+to $n-j$ for $j\le n/2$, with $b_{-1}=0$. Thus $\dim\ker J=b$.
+\medskip\par
+\argumentlabel{from the paper}\quad The endpoint lemma of
+\emph{sunset-order}, applied in A, gives Laplace order $D-\dim\ker J$.
+A checks simplicity, growth, the meromorphic log gauge and the regular
+vector in $\ker J\cap\im J$.
+\end{panel}
+\takeaway{The Laplace transform of $eY$ is $G$. Its order is $R=D-b$, here $16-6=10$.}
+
+\plate{3}{THE INVISIBLE SOLUTIONS}{Find all six columns the scalar equation forgets}
+{Multiply the $Y$ equation by $t$ before transforming. This kills the endpoint term. The transformed system is $(sI-A)W'=(K-I)W$.}
+\begin{panel}
+\sub{Read the negative powers}{local argument}
+Each $u\in\ker J$ gives a meromorphic solution $Y_u$ without logs.
+The first coordinate $eY_u$ is holomorphic. Form
+$W_u=\res_{t=0} e^{-st}Y_u\,dt$.
+\begin{fig}
+\foreach \x/\a/\b in {1.5/{t^{-1}}/1,4.44/{t^{-2}}/{-s},7.38/{t^{-3}}/{s^2/2},10.32/{t^{-4}}/{-s^3/6}}{
+ \node at (\x,3.55) {$\a$};
+ \draw[solidline,->] (\x,3.04)--(\x,1.37);
+ \node at (\x,.85) {$\b$};}
+\end{fig}
+\captionline{The residue pairs $t^{-j-1}$ with $(-s)^j/j!$. A zero polynomial therefore forces every negative coefficient to vanish.}
+\medskip
+The residue of a total derivative is zero, giving the transformed
+equation. Also $eW_u=0$. Exactly one independent $Y_u$ is holomorphic.
+Indeed $y_0\in\ker K$ and $(hI+K)y_h=Ay_{h-1}$ determines every higher
+coefficient of a power series column.
+\medskip\par
+So this construction gives $b-1$ independent invisible polynomials.
+\end{panel}\hfill
+\begin{panel}
+\sub{Detect the missing constant}{local argument}
+Test each invisible polynomial with the row $e(sI-A)$.
+On every residue column this test is zero, by differentiating
+$e^{-st}eY_u$ and using $eK=0$.
+\begin{fig}
+\foreach \x in {1,2.6,4.2,5.8,7.4}{
+ \draw[blue] (\x-.47,2.6) rectangle (\x+.47,3.51);
+ \draw[blue,->] (\x,2.51)--(\x,1.38);
+ \node at (\x,.94) {$0$};}
+\node at (4.2,3.97) {residue basis};
+\draw[highlight] (9.9,2.6) rectangle (10.84,3.51);
+\draw[red,->] (10.37,2.51)--(10.37,1.38);
+\node at (10.37,.94) {$-1$};
+\node at (10.37,3.97) {constant};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Use the coordinate column at level one for length 1. The test gives $-1$ on this sixth column.}
+\medskip
+In general that constant column for group $j$ solves the system
+because $K$ acts by one. Its first coordinate vanishes, but the test
+gives $-n_j a_j$.
+\medskip\par
+Thus the scalar image has dimension at most $D-b$. At an ordinary
+generic point the rank of the differentiated output rows equals this
+dimension. Their first dependence annihilates $G$, so plate 2 forces equality.
+\end{panel}
+\takeaway{Every scalar solution lifts to the full system. The kernel consists entirely of polynomials.}
+
+\plate{4}{THE RESIDUE}{One flip always leaves the eigenspace}
+{In the two-coordinate basis that diagonalizes the flip, each length contributes $+a$ or $-a$. Thus $A$ has eigenvalues $\lambda$ of multiplicity $q_\lambda$.}
+\begin{panel}
+\sub{Compress the level operator}{local argument}
+Write $P$ for the spectral projection at an occupied $\lambda$.
+In the flip basis the one-slot level matrix becomes
+$\frac12\bigl(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\bigr)$.
+\begin{fig}
+\fill[quiet] (3.98,.26) rectangle (8.02,4.18);
+\node[blue] at (6,3.76) {$\lambda=0$};
+\node at (6,2.77) {$-\, +\, +\, -$};
+\node at (6,1.4) {$+\, -\, -\, +$};
+\draw[solidline,->] (7.27,2.77)--(9.37,2.77);
+\draw[other,->] (4.73,1.4)--(2.63,1.4);
+\node at (10.68,2.77) {$+\, +\, +\, -$};
+\node at (1.32,1.4) {$-\, -\, -\, +$};
+\node at (10.68,3.62) {$+2$};
+\node at (1.32,2.25) {$-2$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Flip the first sign of either balanced occupation. Both outputs leave the shaded eigenspace.}
+\medskip
+Every off-diagonal term of $K$ changes the sum by $\pm2a_j\ne0$.
+Only the $n$ diagonal halves survive. Hence $PKP=(n/2)P$.
+For $r=n/2$, the residue of the full $W$ system satisfies
+\[
+ S=P(K-I),\qquad S^2=(r-1)S .
+\]
+It acts by $r-1$ on $\im P$ even at a collision.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the exponents}{local argument}
+For odd $n$, zero and $r-1$ differ by a noninteger. Section C reduces
+the equation to its pure residue by a holomorphic change of basis.
+A loop multiplies the $r-1$ directions by $-1$.
+\begin{fig}
+\foreach \x/\n/\l in {2.86/3/{1/2},9.01/4/1}{
+ \draw[secondary] (\x,2.31) circle (1.22);
+ \fill[blue] (\x+1.22,2.31) circle (2.8pt);
+ \node at (\x,2.31) {$n=\n$};
+ \node at (\x,.58) {$r-1=\l$};}
+\draw[highlight,->] (4.08,2.31) arc(0:180:1.22);
+\draw[highlight,->] (10.23,2.31) arc(0:356:1.22);
+\node[left] at (1.56,2.31) {$-1$};
+\node[right] at (4.17,2.31) {$1$};
+\node[right] at (10.32,2.31) {$1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Follow $\exp(i\theta(r-1))$. One half-turn separates the signs. A full turn returns to one.}
+\medskip
+The polynomial kernel is fixed by continuation, so every negative
+direction survives. This gives $q_\lambda$ minus signs and
+$R-q_\lambda$ plus signs.
+\medskip\par
+For even $n$, eigenvalues of the loop are all one. A term
+$Q(z)\log z$, $z=s-\lambda$, still changes by $2\pi i Q(z)$.
+\end{panel}
+\takeaway{At even $n$ we must prove that the logarithms occur and that projection cannot hide them.}
+
+\plate{5}{THE FIRST TEST}{A missing logarithm would leave a forbidden pole}
+{Let $n=2r$. Write a dual column of the full system as $(sI-A)^T U$. Then $(sI-A)^T U'=-K^T U$. Its residue is $T=-P^T K^T$.}
+\begin{panel}
+\sub{Locate the obstructed step}{local argument}
+Here $T$ acts by $-r$ on $\im P^T$ and vanishes on a complementary
+kernel. Try $U=z^{-r}\sum_{h\ge0}u_h z^h+V(z)\log z$, starting
+with $u_0\in\im P^T$ and a holomorphic solution $V$.
+\begin{fig}
+\foreach \x/\h/\l in {4/0/{-2},6/1/{-1},8/2/0,10/3/1}{
+ \node[secondary] at (\x,3.77) {$h=\h$};
+ \node at (\x,2.39) {$\h$};
+ \node at (\x,1.01) {$\l$};}
+\node[anchor=west] at (.32,2.39) {$\im P^T$};
+\node[anchor=west] at (.32,1.01) {$\ker T$};
+\draw[blue] (4,2.39) circle (.45);
+\draw[highlight] (7.55,.56) rectangle (8.45,1.46);
+\draw[secondary,->] (4.56,2.42)--(7.38,1.16);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad For $r=2$ the indicial factors are $h$ and $h-2$. The circle admits the initial vector. The square forces $V(0)$.}
+\medskip
+In $zU'=(T+\sum_{j\ge1} T_jz^j)U$, step $h=r$ requires
+\[
+ -T u_r=\sum_{j=1}^r T_j u_{r-j}-V(0).
+\]
+Project to $\ker T$ to fix $V(0)$. The other positive steps invert.
+Section D proves convergence and uniqueness of $V$ from $V(0)$.
+The $q_\lambda$ pole starts, together with $D-q_\lambda$
+holomorphic columns, give a basis. A loop adds $2\pi iV$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Turn a pole into a solution}{local argument}
+If $V(0)=0$ for a nonzero $u_0$, then $V=0$ and $U$ has a pole.
+Take $B_*(t)=\res_{s=\lambda}e^{st}U(s)\,ds$.
+\begin{fig}
+\foreach \x/\l/\p in {1.79/{z^{-1}}/1,5.92/{z^{-2}}/t,10.05/{z^{-3}}/{t^2/2}}{
+ \node at (\x,3.7) {$\l$};
+ \draw[solidline,->] (\x,3.19)--(\x,1.55);
+ \node at (\x,.91) {$e^{\lambda t}\,\p$};}
+\end{fig}
+\captionline{Different negative powers produce different degrees. The highest pole supplies a nonzero leading coefficient.}
+\medskip
+Under this residue $s$ acts as $\partial_t$ and $\partial_s$ as
+$-t$. Respecting their order gives
+\[
+ tB_*'=tA^TB_*+(K^T-I)B_* .
+\]
+Then $-tB_*(-t)$ solves the dual of the $Y$ equation.
+\medskip\par
+\argumentlabel{from the paper}\quad Section A applies the
+\emph{sunset-order} simplicity argument. Neither $Y$ nor its dual
+admits a nonzero exponential times a rational column. Such a column
+would have a nonzero rational annihilating row.
+\end{panel}
+\takeaway{The map $u_0\mapsto V(0)$ is injective. The dual loop has $q_\lambda$ independent changes, each fixed by the loop.}
+
+\plate{6}{THE SECOND TEST}{Could one of these changes vanish in the scalar equation?}
+{Inverse transpose preserves the block sizes. In the original $W$ system each column is $C(z)+Q(z)\log z$. The change is $2\pi iQ(z)$.}
+\begin{panel}
+\sub{Look one degree higher}{local argument}
+The dual basis has at most one log with square-zero variation.
+Its inverse transpose has the same form. Both $C$ and $Q$ are
+holomorphic since $S$ has no negative integer eigenvalue (section E).
+\begin{fig}
+\node[secondary] at (2.3,3.83) {constant};
+\node[secondary] at (8.74,3.83) {coefficient of $z$};
+\foreach \y/\l in {2.64/1,1.13/2}{
+ \node at (.72,\y) {$Q^{(\l)}$};
+ \node at (2.3,\y) {$0$};
+ \draw[secondary,dotted] (2.7,\y)--(5.38,\y);}
+\draw[secondary,thin] (5.7,.53)--(10.87,.53)--(11.7,3.2)--(6.53,3.2)--cycle;
+\draw[solidline,->] (7,1.04)--(10.46,1.04);
+\draw[other,->] (7,1.04)--(7.65,2.76);
+\node at (9.41,2.37) {$\ker A$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad At $n=4,\lambda=0$ both constants vanish. The two arrows represent independent first coefficients in $\ker A$. Their coordinates are schematic.}
+\medskip
+The indicial equations give $Q(0)=SC(0)\in\im P$ and $SQ(0)=0$.
+For $n=4$, $S$ acts by one on $\im P$. Thus $Q(0)=0$, and
+$Q_1\in\im P$ determines the solution since $hI-S$ inverts for
+$h\ge2$. At $n=2$ we use only $Q(0)\in\im P$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try to hide a polynomial}{local argument}
+By plate 3 a lost change would be a nonzero polynomial
+$Q=\sum_{j=0}^d c_j z^j$. It solves the full equation, so
+\[
+ (j+1)(\lambda I-A)c_{j+1}=(K-(j+1)I)c_j.
+\]
+\begin{fig}
+\foreach \x/\l/\p in {1.1/{c_0}/{c_0},4.2/{c_1}/{-c_1},7.3/{c_2}/{2c_2},10.4/{c_3=0}/0}{
+ \node at (\x,3.64) {$\l$};
+ \draw[solidline,->] (\x,3.15)--(\x,1.42);
+ \node at (\x,.86) {$\p$};}
+\draw[red,dashed] (8.92,.31)--(8.92,4.08);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A putative degree-two column. Multiply by $(-1)^j j!$ and retain the first zero after the last term.}
+\medskip
+Put $d_j=(-1)^j j!c_j$. Since $(A-\lambda I)d_0=0$, the recurrence
+through $d_{d+1}=0$ gives a solution of the $Y$ equation,
+\[
+ e^{\lambda t}\sum_{j=0}^d d_j t^{-j-1}.
+\]
+Simplicity excludes this too. No nonzero change lies in the kernel.
+\end{panel}
+\takeaway{For even $n$, $(M-I)^2=0$ and $\rank(M-I)=q_\lambda$. At zero our example has two size-two blocks and six singletons.}
+
+\plate{7}{INFINITY}{Which chain keeps its full length?}
+{Put $x=1/s$. In the transformed equation use $(sI-A)W=x^{-K}U$ and split $A=H+H_+$ into its level-lowering and level-raising parts.}
+\begin{panel}
+\sub{Break the step to level zero}{local argument}
+Section I gives $xU_x=-K[(I-H-x^2H_+)^{-1}-I]U$.
+The residue $Z=-K H(I-H)^{-1}$ is nilpotent.
+$H$ has the chains of $J$ after level-preserving scaling.
+\begin{fig}
+\levels\chains\chain{1}{4}{3.43}
+\fill[blue] (2,3.43) circle (2.3pt);
+\draw[secondary,dashed] (2.2,3.43)--(3.8,3.43);
+\draw[highlight] (2.82,3.24)--(3.18,3.62) (2.82,3.62)--(3.18,3.24);
+\bottom{4}{3.43}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Compare plate 2. The five-chain splits into a singleton and a four-chain. The ring marks its new bottom $u$.}
+\medskip
+The leading downward step from level $h$ is $-(h-1)H$. All
+remaining terms drop farther. Only the step into zero disappears.
+A chain starting at $j>0$ retains length $n-2j+1$.
+\medskip\par
+Thus $\dim\ker Z=b+1$. Section I reduces the local system to
+$x^Z$ by a holomorphic gauge with constant term $I$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Test every power}{local argument}
+For invariant columns $v\in\ker Z$, the coefficient of $x$ in
+the scalar reply is $\ell(v)=e(I-H)^{-1}v$. It vanishes on
+the $b$-dimensional invisible kernel. But $\ell(u)=eHu\ne0$.
+\begin{fig}
+\foreach \x/\h/\a/\b/\c in {5.55/0/16/6/10,6.9/1/9/3/6,8.25/2/5/3/2,9.6/3/1/0/1,10.95/4/0/0/0}{
+ \node[secondary] at (\x,3.9) {$\h$};
+ \node at (\x,2.91) {$\a$};
+ \node[red] at (\x,1.89) {$\b$};
+ \node[blue] at (\x,.75) {$\c$};}
+\foreach \y/\l in {3.9/{power $h$},2.91/{full rank},1.89/{subtract},.75/{scalar rank}}
+ \node[anchor=west] at (.42,\y) {\l};
+\draw[secondary,thin] (.51,1.34)--(11.43,1.34);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Ranks $10,6,2,1,0$ drop by $4,4,1,1$. These drops count blocks of size at least $1,2,3,4$, respectively.}
+\medskip
+For $h<n$, $\ker Z\cap\im Z^h$ contains $u$ and has one dimension
+per block longer than $h$. The invisible kernel is exactly
+$\ker Z\cap\ker\ell$. Thus the quotient subtracts that count minus
+one from $\rank Z^h$. For $h\ge n$ both ranks vanish.
+This keeps the $n$-chain and shortens every other chain by one.
+Exponentiation gives unipotent blocks of those sizes.
+\end{panel}
+\takeaway{The resulting sizes are $n-2j$ with multiplicities $b_j-b_{j-1}$, omitting zero sizes. Here they are $4,2,2,2$.}
+
+\plate{8}{WHAT THE LOOPS REMEMBER}{Can the local classes recover the lengths?}
+{Take all finite Jordan forms and the form at infinity. Away from the signed sums, any finite scalar pole is apparent by plate 3.}
+\begin{panel}
+\sub{Recover the multiplicities}{local argument}
+The longest infinity block gives $n$. Summing finite variation ranks
+gives $D$ because every occupation occurs once. The matrix size gives
+$R$, hence the middle coefficient $b=D-R$.
+\begin{fig}
+\foreach \x/\l in {1.4/1,3.7/4,6/6,8.3/4,10.6/1}{
+ \foreach \i in {1,...,\l} \fill[blue] (\x,{.42+.47*\i}) circle (2.36pt);
+ \node[below] at (\x,.62) {$\l$};}
+\draw[highlight] (5.62,.64) rectangle (6.38,3.52);
+\node[red,right] at (6.56,3.21) {$16-10$};
+\draw[secondary,<->] (1.4,3.89)--(10.6,3.89);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Infinity gives one block of size at least 4 and four of size at least 2. Finite ranks supply the missing middle.}
+\medskip
+For $j<n/2$, count infinity blocks of size at least $n-2j$ to get
+$b_j$ by telescoping. Symmetry completes $B$.
+\medskip\par
+At a primitive $h$th root, $h\ge2$, the zero order of $B$ counts
+groups with $h\mid n_j+1$. Descend from $h=n+1$ to 2, subtracting
+the counts already found for strict multiples. This recovers all $n_j$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Match the classes, change the germ}{exact example}
+Take $1,2,2$ and $1,1,3$. Both have $B=(1+z)(1+z+z^2)$
+and total length five. In each row enumerate the selected masses.
+\begin{fig}
+\foreach \x/\j in {3.4/0,4.84/1,6.28/2,7.72/3,9.16/4,10.6/5}{
+ \node at (\x,3.84) {$\j$};
+ \node at (\x,2.47) {$\j$};
+ \node at (\x,1.02) {$\j$};}
+\foreach \i in {0,1,2} \draw[solidline] ({2.81+2.88*\i},1.94) rectangle ({5.43+2.88*\i},3);
+\foreach \i in {0,1} \draw[other] ({2.81+4.32*\i},.49) rectangle ({6.87+4.32*\i},1.55);
+\node[anchor=west] at (.32,3.84) {$p$};
+\node[anchor=west] at (.32,2.47) {$1,2,2$};
+\node[anchor=west] at (.32,1.02) {$1,1,3$};
+\end{fig}
+\captionline{Top, add 0 or 1 to $0,2,4$. Bottom, add $0,1,2$ to 0 or 3. Each mass occurs once in each row.}
+\medskip
+Thus every marked finite class agrees, with one minus sign at each
+$5-2p$. Both infinity tables are $3,1$.
+\medskip\par
+But the $s^{-3}$ coefficient of $G$ is $\EE X^2=\sum_i w_i^2/2$
+by independence. It is $9/2$ in the first row and $11/2$ in the second.
+This comparison says nothing about a common conjugating basis.
+\end{panel}
+\takeaway{Separate local classes recover the multiplicities. Even with every point marked, they can miss the scalar germ.}
+\end{document}
