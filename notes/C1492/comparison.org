@@ -1,0 +1,169 @@
+#+title: C1492 · Ordered reconstruction in context
+#+date: 2026-12-13
+
+* Decision for the revised brief
+:PROPERTIES:
+:ID: org:01a26ea7-e5da-74b8-95ab-9febf3c52599
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+
+Private comparison for [[file:brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]]. Of seven external works,
+zero were read at =full text= depth. Six were read in selected passages
+and one through a cited account. The five writing comparisons below are
+provisional. No priority verdict or approval to draft follows.
+
+Lead with the need for one law on a parameter curve where all input
+distributions coincide. The TV radius already has precisely this
+decision-theoretic meaning for finite channels. For finite ordered rows,
+standard interval matrix theory gives a short route from the strip
+reduction to the path value. Retain the direct proof for what a reader
+can do with it, namely exhibit both an attaining decoder and an
+obstruction. Then show why a continuous range of biases still admits
+a finite calculation. This is where a reader who knows the classical
+two-binomial formula needs the most help.
+
+* Five passages and the choices they inform
+:PROPERTIES:
+:ID: org:01a26ea7-e5da-74b8-95ab-9fea05a14db3
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+
+1. Maxim Raginsky, [[https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf][Shannon meets Blackwell and Le Cam]], ISIT 2011 proceedings.
+   Depth =partial=, (1), “Comparison to extremal channels”, Theorem 3,
+   (7) and the paragraph explaining the radius. The paper takes TV
+   as the supremum of absolute event differences. With finite input X,
+   comparison from a constant channel gives inf over Q of max over x
+   of TV(Q,W(·|x)). State that orientation immediately, before describing
+   which merged input laws coincide. For the detector this gives a lower
+   bound on a subfamily. The upper bound over the rectangle still needs
+   [[file:2026-12-13-radius.org][its own reconstruction]]. Cache key =10.1109/ISIT.2011.6033729=,
+   SHA-256 =06a6e6d08f83a27b4edb4d7967242a2e186744301e03f89ae59ab29110ddd901=.
+
+   Caution from this comparison. The prose after (7) refers to a unique
+   center. Take rows uniform on {1,2} and on {3,4}. Both the uniform
+   law on all four points and the uniform law on {1,3} attain 1/2,
+   optimal by the triangle inequality. Say “a center”. Raginsky credits
+   Theorem 3 to E. N. Torgersen, [[https://doi.org/10.1214/aos/1176345468][Measures of Information Based on Comparison
+   with Total Information and with Total Ignorance]], depth =secondary only=
+   through the cited Raginsky theorem and [16]. Crossref confirmed title
+   and DOI. Project Euclid served HTML for the PDF and an iframe for
+   the article. The original conventions and further results remain
+   unchecked. Do not attribute the uniqueness assertion to Torgersen.
+
+2. D. S. Hochbaum and A. Levin, [[https://hochbaum.ieor.berkeley.edu/html/pub/cyclical-exactmatchingHL2006.pdf][Cyclical scheduling and multi-shift
+   scheduling]], published Discrete Optimization version. Depth =partial=,
+   §1 paragraphs defining bounded multicover and consecutive ones,
+   §2 opening on pp. 330–331. A schedule is a column with bounded
+   multiplicity. Subtracting neighboring rows converts interval
+   columns to network columns. In [[file:2026-12-13-centers.org][the strip proof]], identify each
+   column of the incidence matrix as a strip, each row as a parameter,
+   the strip's area as capacity and 1−λ as demand. Distinguish the
+   real purchases here from integer scheduling. Cache key
+   =10.1016/j.disopt.2006.02.002=,
+   SHA-256 =03e28af949e64299f2d040dd907a0f6104d9b8d33b7fd68f3a9a739f1e58ce92=.
+
+   Additional check on terminology. R. van Bevern et al.,
+   [[https://elektronaj.github.io/newzutot/papers/cintcov.pdf][Approximability and parameterized complexity of multicover by
+   c-intervals]], author preprint. Depth =partial=, opening discussion
+   of 1-Interval Multicover and the factor-c approximation. The authors
+   explicitly invoke greedy optimality for ordinary interval multicover.
+   This passage does not verify the exact fractional recurrence or
+   priority for the right-endpoint rule. Cache key =10.1016/j.ipl.2015.03.004=,
+   SHA-256 =eb57e1591bba19b891c06155bac2fbf88ae718136fca50526969630e2e3251d2=.
+
+3. J. A. Adell and P. Jodrá, [[https://link.springer.com/article/10.1155/JIA/2006/64307][Exact Kolmogorov and total variation
+   distances between some familiar discrete distributions]], published PDF.
+   Depth =partial=, Theorem 1.1 and proof, §2.2 Proposition 2.3,
+   (2.17)–(2.18). A monotone likelihood ratio makes an upper tail
+   attain TV. For equal trial counts and two distinct interior biases
+   they give the threshold and exact distance. Use this as the two-row
+   calculation. Explain separately how the upper envelope for several
+   selected biases assigns consecutive counts to successive winners,
+   including ties and degenerate endpoint laws. The center problem
+   needs simultaneous control for every bias. Cache key =10.1155/JIA/2006/64307=,
+   SHA-256 =4b4e941b392b213150e29ed3556db60af4ceff9d88cde2a184507722c6f304da=.
+
+4. B. M. Kurkoski and H. Yagi, [[https://arxiv.org/abs/1107.5637v2][Quantization of Binary-Input Discrete
+   Memoryless Channels]], preprint v2. Depth =partial=, opening description
+   of mutual information and Lemma 3, (19) and following conclusion
+   across pp. 4–5. Under strict likelihood-ratio order there exists
+   an optimal quantizer with contiguous cells. In [[file:2026-12-13-binomial.org][the binomial argument]]
+   the partition is a lower-bound witness. The output is one law on
+   counts, lifted by uniform placement. State those two types explicitly
+   to prevent reading the cells as the deployed quantizer. Cache key
+   =arXiv:1107.5637=,
+   SHA-256 =1d68526c8256f1d72abad162148fcfd0c0cc1f2f55f547facbf636d5e6e80709=.
+
+5. X. He, K. Cai, W. Song and Z. Mei, [[https://arxiv.org/abs/1901.01659v4][Dynamic Programming for
+   Sequential Deterministic Quantization of Discrete Memoryless
+   Channels]], preprint v4. Depth =partial=, block-cost discussion
+   before the prefix recursion, Definition 2 and introduction to
+   Algorithm 2, Lemmas 3–4 including (13), Theorem 3 and following
+   discussion. They distinguish block evaluation from partition search
+   and give a quadrangle-inequality route to totally monotone matrices
+   and SMAWK. Keep [[file:2026-12-13-search.org][the search note]] explicit about the oracle. Prove its
+   inequality for the clipped binomial block maximum before invoking
+   any general search technique. Compare signs, invalid triangular
+   entries and tie directions before transferring their leftmost-minimum
+   algorithm to a largest-maximizer convention. Their fixed number of
+   cells does not itself give the stopping rule for the ratio.
+   Cache key =arXiv:1901.01659=,
+   SHA-256 =04972607724a18a81c11f8149bb831e2323be07bdef194e44ab38cbb39adc092=.
+
+* How close is interval covering?
+:PROPERTIES:
+:ID: org:01a26ea7-e5da-74b8-95ab-9fe98cc974c1
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+
+My inference using the interval matrix property in comparison 2.
+This calculation concerns finite ordered rows only. Let A be the row
+by strip incidence matrix and u the strip capacities, so Au=1.
+The dual of the minimum-cost purchase at demand b=1−λ is
+
+\[
+ \max_{y,z\ge0}\ b\sum_i y_i-u^Tz,\qquad A^T y-z\le {\bf1}.
+\]
+
+The primal is feasible by buying everything. Transposition, adjoining
+signed unit columns and imposing sign bounds preserve total unimodularity.
+The dual right side is integral, hence an optimal vertex is integral
+even for real u and b. Take z equal to the positive part of Aᵀy−1.
+Reducing any yᵢ≥2 by one saves one unit of penalty weighted by the
+incident capacities and costs b≤1. Thus 0–1 row prices suffice.
+
+For their support S the penalty counts each selected strip occurrence
+after the first. It equals |S| minus the area of the union of the
+selected rows. In increasing order each row after the first adds
+exactly its TV distance from its predecessor, since any strip shared
+with an earlier selected row also occurs in the predecessor. Thus a
+nonempty support gives 1 plus successive TV sum minus λ|S|. The empty
+support gives zero. Requiring every value to be at most one recovers
+the path ratio. This explains why ordinary interval structure suffices
+for the finite value. Constructing a probability vector from a purchase
+still needs the bottom-alignment argument.
+
+* Coverage and limits
+:PROPERTIES:
+:ID: org:01a26ea7-e5da-74b8-95ab-9fe876b59424
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+
+Positive comparisons only, 13 December 2026. Used web title and
+snippet discovery, Crossref identifier checks and the shared PDF cache.
+Representative literal searches included
+
+- ="total variation" "Chebyshev center" probability distributions minimax binomial=
+- ="total variation" "radius" "deficiency" trivial experiment binomial randomization=
+- ="interval multicover" greedy polynomial interval covering points minimum cardinality=
+- ="binomial distributions" "total variation" exact monotonicity crossing arxiv Adell Jodra=
+- =arxiv quantization binary input channel consecutive likelihood ratios Kurkoski=
+- =arxiv sequential deterministic channel quantization quadrangle inequality Monge=
+
+The cited passages calibrate the meaning of the objective, its finite
+cover formulation and pairwise and partition techniques. No inference
+about priority for continuous binomial centers, [[file:2026-12-13-translates.org][translate densities]],
+the detector limit or [[file:2026-12-13-wide.org][wide windows]] is warranted. The original
+Torgersen text is a priority for further reading. No forward-citation
+enumeration, MathSciNet, zbMATH or Google Scholar coverage. No ledger
+verdict changed.
