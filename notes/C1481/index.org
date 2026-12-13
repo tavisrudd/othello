@@ -51,3 +51,5 @@ Check the statements against the cited evidence and literature. Work
 the difficult inference into the figures. Distinguish examples and
 analytic proofs from software or benchmark claims. Check all rendered
 pages. Link the review record, outstanding issues and demonstration.
+
+- [[file:../../papers/phasor-moments/main.pdf][First manuscript]] · [[file:2026-12-12-review.org][review status, calibration, checks and private plate plan]]
