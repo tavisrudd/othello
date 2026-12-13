@@ -221,3 +221,27 @@ A small table can favor a scan even with two rounds available.
 Higher confidence can reverse the decision at the same table size.
 Both effects follow from the stated bounds. The best finite
 probe constants and the wall-time crossover remain open.
+
+* Source for the five counters
+:PROPERTIES:
+:ID: org:01a271ad-98c4-7320-8d79-a7ab7aee3702
+:ADDED: [2026-12-13 Sun 16:12]
+:END:
+
+One external source checked here, zero read at full text. J. Misra
+and David Gries, [[https://doi.org/10.1016/0167-6423(82)90012-0][Finding repeated elements]], Science of Computer
+Programming 2 (1982), 143–152. Depth =partial=. Inspected the published
+[[https://www.cs.utexas.edu/~misra/scannedPdf.dir/FindRepeatedElements.pdf][author-hosted scan]] directly on p. 143 (bibliographic header and
+abstract), pp. 146–147 (§3 opening, Theorem 1, algorithm (3) and
+immediate discussion). Crossref confirmed the DOI. Cached PDF
+=10.1016/0167-6423(82)90012-0=, SHA-256
+=fbea3df08bcccca5b6ee3162951a11dbbacb29be5db4f20d6304ba95e64b0a62=.
+The extraction has no text. Theorem and algorithm checked against
+the printed page images.
+
+Use key =misra= in the manuscript. The deletion argument on p. 147
+retains every value of frequency strictly above \(1/k\) using at
+most \(k-1\) distinct values between steps. Set k=6. The cyclic
+triple reduction producing the stream and the final vote test are
+the local decoder's steps. The five-counter cancellation itself
+implements algorithm (3).
