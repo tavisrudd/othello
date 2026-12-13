@@ -1,0 +1,29 @@
+#+title: C1514 · surviving-block-loss · Editorial scope
+#+date: 2026-12-13
+
+Tavis Rudd approved the [[file:../C1503/brief.org][minimum-cost spanning charter]] on
+13 December in response to the explicit C1514 question.
+Carry forward the six preparation checks including this approval.
+Baseline 98b03895c in private notes, no earlier paper PDF.
+Use [[file:../C1503/comparison.org][the calibrated comparisons]] and [[file:../C1503/2026-12-13-review.org][technical review decisions]].
+No novelty assertion. Publication remains with Tavis.
+
+* Reader and proof
+:PROPERTIES:
+:ID: org:01a271b9-eab6-7139-a916-73f05e65d156
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+For parameterized algorithms, lead with thm:algorithm. What does
+it cost to ensure full span after one purchased subspace vanishes?
+Explain why full rank alone fails, then give the path, compress
+the relation space, and compress ordinary independence within each
+cut by price. State the varying-field bound. The extremal question
+is about paths, separate from the time complexity of all possible
+algorithms. Retain the exact singleton cap and the grouped gap.
+A coding reader needs the whole projection condition on relations.
+
+Use [[file:../C1503/opus.org][the synthetic checkpoint]] and a regrouping control for the
+guide and Opus. Keep the general theory in the title and abstract.
+Exclude unverified rows, multiple losses, implementation timings
+and arithmetic acquisition. Carry over all protected passages.

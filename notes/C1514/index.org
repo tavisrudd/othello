@@ -59,3 +59,11 @@ Check the literature and hypotheses before settling the headline. Link the claim
 :END:
 
 - [[file:../C1539/index.org][C1539 · Responsibility in recovery]]
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a271b9-eaa0-7388-bf5d-2bea3ef77820
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+Tavis approved the [[file:charter.org][general algorithm charter]] on 13 December.
