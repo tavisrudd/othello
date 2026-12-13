@@ -14,7 +14,8 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
    4,096 collections. Then show how a paired test can decide at 5%
    without reconstructing its whole distribution. Keep the five-path
    channel emulator as the RF example.
-   The three proposed briefs cover part of the release. Their split is open.
+   Tavis authorized private development after the briefs. Follow the
+   reading order below. Keep final publication boundaries open.
 2. Pair each result with a visual guide, a concrete worked example and
    an honest live or recorded demonstration. Include the private work on
    exact sampling, approximation, attention and repeated integral queries.
@@ -30,6 +31,31 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
    scales, crossovers and limits. Coordinate versions, DOI links, release
    notes and announcements before the next core export. Keep the work
    private until Tavis releases it.
+
+** Overnight development order · 12–13 December
+:PROPERTIES:
+:ID: org:01a26e24-a280-71fd-94b0-7ac993f21a2f
+:ADDED: [2026-12-12 Sat 23:43]
+:END:
+
+Read the owning card for current evidence and review disposition.
+Run =c ID= here for state. Use =c route ID= in Ergodis for software.
+The numbers in the two repositories have separate meanings.
+
+1. [[file:../C1481/index.org][C1481 · phasor-moments]] supplies the retrieval identity, the prefix,
+   one gradient and the exact inverse. Demonstrate the small case by
+   hand before scaling up. Ergodis C1670–C1674.
+2. [[file:../C1482/index.org][C1482 · phasor-recurrences]] explains what happens to the recurrence
+   when signed path sums coincide. Ergodis C1677.
+3. [[file:../C1483/index.org][C1483 · weighted-sphere-moments]] separates the sphere and independent
+   phase laws. Ergodis C1676. These three can develop in parallel.
+4. Next check the paired-test decision and conditional sampling branches
+   of [[file:../C1480/ergodis-inventory.org][the broader inventory]]. Keep scalar minimality, hardness and other
+   held results separately scoped in [[file:../C1480/release.org][the release tree]].
+
+Before any handoff for publication, check each manuscript's cold read,
+response, visual inspection, example and exact source revision. Tavis
+will push. Leave public remotes and releases alone.
 
 * December deposit order
 

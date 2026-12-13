@@ -73,3 +73,7 @@ Next reconcile each brief with the owner, validate the expected-count
 identity and statistical endpoints, and pin the matched baselines.
 Software readiness, final paper splits, versions and coordinated
 disclosure remain open. Do not treat the inventory as release approval.
+
+See [[file:../main/sequence.org::*Overnight development order · 12–13 December][the overnight order]] for the three parallel paper cards and next
+branches. Follow each card for the manuscript, guide and reviewer
+decisions. Track live state with =c= in the respective repository.
