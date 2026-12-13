@@ -1,0 +1,133 @@
+#+title: Fable · Cold visual review of Which Frequencies Can the Recorder See?
+#+date: 2026-12-13
+
+* Unaided reading of spectrum.pdf
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-062a2e2e2d11
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+I read the rendered private draft before the proof records. SHA-256
+=cfc6ed32e3dbbeb88372931c7726caffae71b20aa796a48e4a76472ac5086a4e=.
+
+** Summary, contribution and scope
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-062913a2ef01
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+I can predict a correlation from uncertain moments without learning the
+frequencies. The very worst failure has a rigid form. It requires distributions
+on alternating peaks, so that a finite interpolation problem decides when
+the recorder can lose everything. The contribution of the pictures is the
+passage from two touching boxes to an upper bound that exactly matches a
+pair of spectra. I infer a reader familiar with approximation, derivatives
+and probability measures, with graduate interpolation theory needed in
+the middle. A signal engineer could follow 1–4 and 7 independently.
+
+** What I could reconstruct and check
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-0628a00c29f3
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+1. The opening curves meet at zero lag but end two units apart. Power at
+   0 and 1 kHz in the stated proportions gives both moments 10/64.
+   Power at 500 Hz gives 16/64 and 4/64. Identical reports force error
+   at least one for one law. The zero rule matches it.
+2. Extreme responses leave a single adjustable mass. In units of 1/64,
+   center 4 and 16 at 10, then 1 and 16 at 8.5. Halve the radius
+   once more because both laws get an error allowance. I recover the
+   threshold for every N ≥ 2 here.
+3. Any polynomial matching the peak labels must separate the two averages
+   by two. The error budget bounds the separation by twice the weighted
+   coefficient cost. The visible overshoot to −5/3 is harmless on that
+   finite set. I need the private theorem for the converse and the
+   restriction to J nonconstant terms.
+4. The two degrees cost the same at the boundary. After shrinking the
+   allowances, 3/4 satisfies the square constraint but violates the first.
+   I can check tangency at 9/16 and see how shifting the line balances
+   the residual. Convexity gets its explanation on 7.
+5. In the binomial row the nearer entry 20 beats 6. In the other panel
+   the difference crosses downward at 1/4 and upward at 1. Both signed
+   changes are positive. I can check these instances. I need the
+   cardinal derivative identity, the general leading sign and the rule
+   identifying which tied sets can be compared.
+6. The missing horizontal component is quadratic in the angular
+   displacement. The linear scale of that displacement, matching bounds,
+   coefficient 1/(2A), feasibility for unused powers and the separate
+   large-N limit all come from outside this picture.
+7. The 750 Hz point has every positive power ≤ 9/16. Midpoints hide
+   it against DC. Shifting the tangent halves the maximum gap and the
+   first moment error cancels the slope term since 2δ=b. I recover
+   (2+√2)/4 for any positive finite prefix. Earlier lags contract the
+   argument and reduce the slope cost.
+
+** Correctness, exposition and organization
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-0627b1f4de52
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+The examples close cleanly. Most effective is seeing why overshooting
+between peaks on 3 is safe while on 7 the whole graph must fit. The
+sequence changes questions at 3, 5 and 7. The return to the example
+on 4 is welcome. I read the cover as a question about resolving spectra
+until the subtitle corrected me.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-0626c2e7a331
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+1. On 3, “opposite predictions” could mean opposite signs at arbitrarily
+   small separation, especially after the last line of 2. State “responses
+   +1 and −1 at the same report”. Define a J-power choice as an
+   interpolant on all J+1 sites using J distinct degrees from 1 through N.
+   Locate both imported implications precisely.
+2. On 5 I encountered “signed half-difference” without knowing the two
+   laws, the observable being differenced, or the order of subtraction.
+   Show the moment of a signed measure, identify its weights on the
+   old sites and show one equality that makes a degree eligible. Carry
+   that same measure to 6. Qualify the motion by order ε on 6 as an
+   input from the proof. The circle explains the loss conditional on
+   that motion. These changes would let the reader connect the two
+   local arguments to the imported theorem.
+
+** Minor comments and recommendation
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-062557448ff0
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+Define T as the maximum phase and the range of t before scaling on 7.
+Specify the direction of subtraction for Δ on 5. In grayscale the
+dashed curve, open circles and labelled crossings remain useful.
+The private footer has no link. The cover and seven plates are correctly
+counted. I recommend revision before public use. Keep the examples and
+their order. Call the whole a visual guide while reserving “visual proof”
+for the panels whose deductions close on the page.
+
+* Subsequent calibration against private proof records
+:PROPERTIES:
+:ID: org:01a26e9b-9db8-777f-a446-062437d0740a
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+- 2026-12-13-noise.org, “An exact finite test” and “An exponential
+  scale in the final band”, confirms 2–3 with K=N+1 and 6 with θ=0.
+  Separation supplies inequalities at sites. The reduction to sparse
+  interpolation is an additional step. The guide covers 1 ≤ J ≤ N.
+  The no-odd-site and exact saturation regimes lie outside that range.
+- 2026-12-13-selection.org, “Find the least subset” and “Ordering the
+  slopes”, supplies the missing definitions. Take W=(μ₊−μ₋)/2 at the
+  critical pair and select the first i after the previous degree with
+  ∫hⁱ dW=(−1)ᵃdᵢ at rank a. On 4 this gives −1/2 for both powers at
+  rank one. The smaller degree wins. On 5 the displayed difference
+  is P₁₃−P₁₂. The sign comparison agrees under the change of derivative
+  variable at every positive node.
+- 2026-12-13-ties.org and 2026-12-13-selection.org confirm the fixed
+  critical-vector expansion and the choice of angular slopes. State
+  “critical” as minimum cost exactly one. The stronger small-ε result
+  that the least subset alone attains the exact risk even at ties
+  deserves a sentence on 6. The displayed expansion by itself does
+  not convey that result.
+- 2026-12-13-half-cycle.org, “A control with exact radicals”, confirms
+  the final witness and value. The guide proves a special case of the
+  finite noise curve. It does not claim a universal first-moment rule.
+  I found no numerical contradiction. This is a consistency review of
+  the plates, without an independent proof of the imported theorems.

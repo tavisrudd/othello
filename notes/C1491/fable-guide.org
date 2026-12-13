@@ -1,0 +1,127 @@
+#+title: Fable · Cold visual review of Which Retention Readings Should We Buy?
+#+date: 2026-12-13
+
+* Unaided reading of retention.pdf
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-2a01698b0a95
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+I read the rendered private draft before the proof records. SHA-256
+=bb6779dd4f1a458885871de5c8376088fbb3a4752d00a59e0fce1ecd23e48c96=.
+
+** Summary, contribution and scope
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-2a00760d66a0
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+The visual argument explains why the earliest observation can be dropped
+entirely even when buying more accuracy there seems cheap. A flat contact
+deletes a coefficient. A comparison of half a long bar to a whole short
+bar then settles a discrete optimization. I infer mathematically trained
+analytics readers who know polynomials, expectations and basic calculus.
+An approximation theorist will see more in the signed masses. The result
+concerns a synthetic population law and four predetermined offers. The
+service decision for one dashboard is a separate one-sided question.
+
+** What I could reconstruct and check
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-29fff9c15a3e
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+1. With u the probability of lasting 100 days at one fixed rate, averaging
+   successive powers yields the displayed readings and 33/2048 on day
+   500. The buyer commits integer precisions before seeing the answers,
+   seeks absolute error ≤ 1/256 and pays for tolerance.
+2. Subtract a bounded degree-five oscillation with the same leading
+   coefficient. The remaining four powers are observable. The error
+   splits into one unit in 512 and a weighted sum W in the same units.
+   I can check 125/128 < 1 for the 43-bit choice. The first bar
+   condemns only this formula so far.
+3. Alternate signs on six peaks. Doubling each side yields populations.
+   The unadjusted masses cancel low cosine modes. The adjusted masses
+   and their signs are imported. Given those, the dashboard midpoint
+   hides a half-gap (1+W)/512, ruling out every forecast at eleven
+   bits each.
+4. A product with two squared factors gives a lower polynomial touching
+   both hidden rates. The coefficient cost is 161/64. I can check the
+   resulting lower endpoint exceeds 1/80 at these readings even with
+   eleven bits each.
+5. Stretch the interval until an interior maximum reaches zero. The
+   horizontal tangent kills the linear coefficient. The constant is
+   known from total mass. I can check the expansion and the cost D on
+   three readings. Five contacts remain in the physical interval.
+6. I accept the four tests and the signs of the new masses from the
+   allocation proof. I can then count 9+23 unavoidable bits and see
+   −.0216 inside the available tolerance of 1/32. The signs and the
+   integral against R normalize the masses, making D a lower bound too.
+7. Even halving the largest bar saves less than doubling the shortest
+   costs. Further net changes only worsen the trade. The printed bounds
+   on A put the chosen triple below 32 and even the best competitor
+   above 32 in units of 1/8192. Spending 37 on the triple leaves zero
+   for the first day. The final lower endpoint answers the service question.
+
+** Correctness, exposition and organization
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-29fea4da48f5
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+The distinction between failing uniformly and succeeding at these
+readings survives the detour on 4. The repeated graph from 2 to 5 and
+the coefficient plot explain the saving particularly well. I could
+recover the result conditional on the imported mass constructions. This
+is a choice of precisions in a worst-case model. A finite random customer
+count would need more assumptions.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-29fd28fbf789
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+On 6 the words “absolute differences” obscure the factor of two.
+Use “nonzero |m_j| (half-gaps)” and identify m_0 as total signed mass.
+Explain why choosing m_1 is possible. The five support points impose
+one polynomial relation between the six moments. A short line giving
+that relation would connect the picture to the imported interval. The
+last step on 7 then has a transparent premise.
+
+** Minor comments and recommendation
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-29fcd19a63a8
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+“All three designs” would be clearer than “both designs” on 3 when
+looking back at the three bars on 2. Label the quantity on 1 as expected
+fraction remaining within each group. Mark the endpoints on 6 as node
+locations even if the caption already does so. In grayscale the second
+and third fills on 2 are close, but day order and the total labels
+preserve the comparison. The private footer has no link. The sequence
+is complete through 7/7. I recommend minor revision as a visual guide.
+The exact optimization becomes easy to remember even though certifying
+the populations still requires the accompanying proof.
+
+* Subsequent calibration against private proof records
+:PROPERTIES:
+:ID: org:01a26e9b-9fce-7759-9c32-29fb7937d541
+:ADDED: [2026-12-13 Sun 01:53]
+:END:
+- example.org, “Exact minimax certificate for both boxes”, supplies
+  the adjustment on 3. Its two named designs are the 43-bit and
+  44-bit choices. The extra 48-bit bar also passes the sign test by
+  monotonicity. Name the compared pair or include all three explicitly.
+  The local decision and final substitution agree with the last two
+  sections of example.org.
+- 2026-12-13-allocation.org, sections 2–4, confirms the four tests.
+  The exceptional normalization sends 1/352 to 1/368 and the scaled
+  fifth half-gap to 47/23. The identity on the new nodes is
+  m₅=e₁m₄−e₂m₃+e₃m₂−e₄m₁, with eᵢ the elementary symmetric sums of
+  the four positive nodes. It determines m₁ since e₄>0. The record
+  supplies the signs and the strict bound |m₁|<.00324/.15=.0216.
+- Section 5 bounds the two scaled errors by 8192(.00324)+5.382
+  from above and 8192(.00321)+5.381+1.526−2.237/2 from below.
+  Both support the slightly rounded margins on 7. The phrase “other
+  triples” in the drawing should retain the prose qualification
+  “remaining” since the earlier exclusions have a different proof.
+  I found no conflict in the fixed-design result. The guide does not
+  cover an adaptive design or sampling model. This calibration checks
+  agreement with the records and leaves their independent proof review
+  separate.
