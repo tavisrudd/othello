@@ -96,7 +96,8 @@ gap is unchanged. Completing two Gaussian squares gives
 Integrate against exp(−st) on t≥0. By Jensen the transforms for
 both channels lie between exp(−4/v) F_G(s) and F_G(s) at every s,
 where F_G uses noise alone. For any positive relative tolerance choose
-v so exp(4/v)−1 fits. Even a common reply function for the entire
+v so exp(4/v)−1 fits. Use the first channel’s own transform as
+the shared reply. Even a common reply function for the entire
 continuum and five exact moments cannot decide the fixed 1/2 path
 threshold uniformly over unbounded noise. Exact transforms are a
 different experiment.

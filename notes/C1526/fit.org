@@ -1,0 +1,82 @@
+#+title: C1526 · Fit, sample and differentiate at a fixed budget · 13 December 2026
+
+* The arithmetic interface
+:PROPERTIES:
+:ID: org:01a27018-cba2-74f6-b2f1-2c33ccdef2d4
+:ADDED: [2026-12-13 Sun 08:50]
+:END:
+
+Suppose the audit has n records, 0<m<n seats, rational inclusion
+requests b strictly between zero and one summing to m, and desired
+KL error 0<τ<1. Even rational inputs to [[file:../C1524/2026-12-13-fit.org][the half-step]] can give
+irrational updated weights. [[file:../C1485/2026-12-13-proof.org][The exact draw]] expects integers.
+Here is a hand reduction that includes the rounding cost in accuracy.
+
+Start all weights at one. Write h=min(m,n−m). Choose a dyadic
+δ between τ/(16h) and τ/(8h). Take k=ceil(log₂(2n/τ)) steps.
+Each time compute exact inclusion rates x for the current integers
+by C1485 with F(z)=1+z. The square of each proposed weight is
+
+  u_i = w_i² b_i(1−x_i)/[(1−b_i)x_i].
+
+Use the new integers ceil(sqrt(u_i/min_j u_j)/δ). These require
+only rational comparisons and integer square roots, e.g. take
+the ceiling square root of the ceiling of the squared expression.
+Up to common scaling, each new log weight exceeds its ideal value
+by between zero and log(1+δ)≤δ. Between any two m-sets the log
+score errors therefore differ by at most hδ. The log normalizer
+shift is between the minimum and maximum score errors. Thus each
+log probability moves by at most hδ, and the divergence from the
+ideal target law satisfies K_next≤K/2+hδ. From K₀≤n log 2
+we get K_k≤τ/2+2hδ≤τ. Use C1485 to draw exactly from that final
+integer law. It always fills m seats. Its TV error from the ideal
+law is at most sqrt(τ/2). Exact target inclusion rates are not promised.
+
+There is no runaway denominator from successive square roots.
+Let S be the range of log weights, L the range of target logits.
+On excluding item i, the ratio e_m/e_{m−1} lies between
+(n−m)/m times the smallest and largest current weights by counting
+the extensions of each (m−1)-set. Thus the proposed log weights
+
+  (log w_i + logit b_i + log(e_m(−i)/e_{m−1}(−i)))/2
+
+have spread at most S+L/2. Rounding adds at most δ. Consequently
+each integer needs O(1+log(1/δ)+k(L+δ)) bits. Multiply by m and
+include the input size and combinatorial factors when costing
+intermediate subset sums. This controls sizes, without claiming
+a machine-time win. Singleton targets only. Box constraints need
+the separate scalar solve and error accounting in [[file:../C1524/bandit.org][C1524]].
+
+* What the Fisher solve adds
+:PROPERTIES:
+:ID: org:01a27018-cba2-74f6-b2f1-2c32a6edea15
+:ADDED: [2026-12-13 Sun 08:50]
+:END:
+
+Consider a fixed downstream loss L(X) on the sample, and let
+J(b)=E_b L(X) under the fitted law. At the actual achieved interior
+rates the gradient in log weights is g=Cov(X,L). It sums to zero.
+Differentiating the marginal map gives C dθ=db. Therefore
+
+  dJ = dbᵀu,    Cu=g,    u understood modulo constants.
+
+Use [[file:../C1521/bayes.org::*A workload with an exact variational objective][the aggregate quadratic calculation]] for a few squared
+aggregate residuals, or supply g separately. C1485 gives the matrix
+action for [[file:../C1525/2026-12-13-decision.org][C1525]]. One solve scores all small reallocations of seats.
+The derivative is of the smooth fit at the achieved rates, never
+of the discrete rounding or a realized sample.
+
+For exact preconditioned conjugate gradients from zero, after j≥1
+steps the error in the predicted derivative along any zero-sum db is
+at most
+
+  (2j)^(−j) sqrt(Σ db_i²/d_i) sqrt(Var(L)),   d_i=b_i(1−b_i),
+
+using b here for the achieved rates. Indeed the inverse covariance
+form is bounded by the diagonal inverse on contrasts. Also
+uᵀCu=Cov(uᵀX,L)≤sqrt(uᵀCu Var(L)). Combine these with energy
+Cauchy–Schwarz and C1525. This is a local error bound and assumes
+exact products and g. Counting integer bits in the fit does not
+pay for a finite-precision solve. For linear loss a·X return a
+directly. Even for quadratic loss compare the direct solve in C1521.
+A single draw or a request for the rates alone needs no solve.
