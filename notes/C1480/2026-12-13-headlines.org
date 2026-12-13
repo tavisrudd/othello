@@ -111,3 +111,32 @@ and explains why an isomorphism leaves the absolute period unknown.
 The [[file:../../papers/skewness-k3-five/scale.tex::85][rationality]] and [[file:../../papers/skewness-k3-five/scale.tex::214][denominator]] results concern these marked models.
 Keep five in the title. The contrast with six observations explains
 why a claim for arbitrary sample size would mislead.
+
+* Disposition · 13 December
+:PROPERTIES:
+:ID: org:01a270f5-5da6-7535-9ca6-396659001534
+:ADDED: [2026-12-13 Sun 12:50]
+:END:
+Tavis requested these fixes. Carry forward all four approved briefs
+and the [[file:2026-12-13-export.org][release reviews]]. No mathematical change. The earlier line
+references identify the reviewed baselines.
+
+- =phasor-moments= · The bit bound opens the abstract, the general
+  question opens §1 and the receiver follows the lemma. Keep the
+  small count table because it distinguishes two agreement events.
+- =weighted-sphere-moments= · The abstract gives the polynomial
+  output and exact input. Retain the general odd delay result.
+- =phasor-recurrences= · Plate 1 already labels both lists. The
+  README alt text now attaches each count to its length list.
+- =skewness-k3-five= · No change. The two portfolio orientations
+  now state the general questions. Updated verbatim abstracts,
+  README ledes and deposit descriptions together where applicable.
+
+Both rebuilt PDFs retain page counts. Inspected the changed pages
+in the rendered files. Compared pdftotext -layout page by page.
+Only pp. 1–2 and p. 1 respectively changed. All three manuscript
+and guide checks passed in the authority. Verified both disclosure
+forms against the same standards as the first exports. Reviewed
+public path lists, process words, DOI records and v1 listings.
+No verification SHA256SUMS in these three trees. Summary check
+passed. No change to a guide, theorem, citation or author block.
