@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1545
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270c1-f3dd-75ff-a78b-fa6e5f17398f
 :ADDED: [2026-12-13 Sun 11:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:20]
+  Note: Compare a common competitor against replication bounds under unfinished solves.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1545 — Test anytime bounds on expected regret with unfinished scenario solves
 #+date: 2026-12-13
