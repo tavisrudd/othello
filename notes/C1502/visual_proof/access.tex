@@ -95,6 +95,10 @@
 \gap
 One wrong reading can make a whole plane tell a convincing lie.
 How many more lines should we check?
+\gap
+For the first-order code at fixed field size, two rounds cost
+only a constant times the point count in probes. Recovery
+succeeds with probability at least $2/3$ on each promised input.
 \end{minipage}\hfill
 \begin{minipage}{.50\linewidth}
 \centering\begin{tikzpicture}[scale=1.21,>=Stealth,line cap=round]
@@ -235,9 +239,9 @@ in the private line decoder.
 \node at (9,.57) {full};
 \end{fig}
 \captionline{\argumentlabel{illustration}\quad
-Exterior interpolation uses all lines through one point and one
-avoiding it. Full interpolation uses all lines through three
-noncollinear points. Only some joins are drawn.}
+All lines through one point and one avoiding it determine the
+exterior word. All lines through three noncollinear points determine
+the full word. Only some joins are drawn.}
 \gap
 With $\le q-1$ differing lines, at least
 $q^2+q+1-(q-1)(q+1)=q+2$ points avoid them. Three are
@@ -306,7 +310,8 @@ requires at least $(a_*+1)B/D\ge B/2$ probes.
 \end{panel}\hfill
 \begin{panel}
 \sub{Randomness with a fixed list}{visual proof}
-Order the same support uniformly at random. Starting from $A$,
+Draw $(X,L_0)$ uniformly among incident pairs, then order its
+support uniformly at random. Starting from $A$,
 replace the first $a_*$ entries by those of $C$ for one input,
 the first $D-a_*$ for another.
 \begin{fig}
@@ -354,8 +359,11 @@ does a solution leave?
 Two coordinate triples share the line on $a,b$. This is a diagram
 of basis labels. Crossing edges are unrelated.}
 \gap
-By the three-pencil lemma in the line decoder, differences on
-each triple come from a linear map modulo point directions.
+Plate 3 determines blocks. For heights we need the stronger
+kernel statement proved in \emph{Two interpolation facts},
+part 2 of the line decoder (\texttt{patch.org}). On each triple,
+solutions with the same blocks differ by a linear map modulo
+point directions.
 Subtract one global map matching the basis heights. On each triple
 the remaining map takes every basis vector into its own span.
 It is diagonal there.
@@ -593,6 +601,8 @@ Choose $k$ so $A_q\,2^{1-k}\le1/6$. Abort above
 $\lceil6kA_q\rceil$ stars. By Markov, abort costs at most $1/6$.
 With probability at least $1-1/6-1/6=2/3$ neither failure occurs.
 Every target is then correct and the joins recover the message.
+Reject any inconsistent reconstruction. It can occur only
+on a trial already counted as a failure.
 \end{panel}\hfill
 \begin{panel}
 \sub{Charge blocks even on a failed trial}{visual proof}
