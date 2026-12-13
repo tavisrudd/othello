@@ -1,5 +1,5 @@
 #+title: Research and release priorities
-# Keep only prospective order, paper and card links, and essential planning gates. Put evidence and history on the owning cards.
+# Plans only. Keep evidence and history on cards.
 
 * What to do next across the whole programme
 :PROPERTIES:
@@ -7,48 +7,20 @@
 :ID: org:01a270d0-0634-7007-829b-1b69032c395b
 :END:
 
-Use =c ID= for state. Re-rank when a comparison changes the decision
-or a gate clears. If a test stalls, take the next independent one.
-
-1. A · [[file:../C1539/index.org][C1539 · compositional-recovery]]. Test whether one basis calculation
-   excludes failed helpers from every minimal restoration. Compare with
-   a search per helper, including preprocessing and witnesses.
-2. A · [[file:../C1512/index.org][C1512 · projective-block-recovery]], then [[file:../C1514/index.org][C1514 · surviving-block-loss]],
-   if probe access or shared costs change a repair decision.
-3. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]], then [[file:../C1548/index.org][C1548 sampling]].
-   Check physical realizability first.
-4. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified search coverage, [[file:../C1541/index.org][C1541]]
-   a stochastic gate, [[file:../C1513/index.org][C1513 · stieltjes-precision]] aggregate-only access
-   and [[file:../C1519/index.org][C1519 · ridge-distillation-width]] an independent teacher signal.
+1. [[file:../C1539/index.org][C1539 · compositional-recovery]] — exclude irrelevant helpers before pricing repairs.
+2. [[file:../C1512/index.org][C1512 · projective-block-recovery]] → [[file:../C1514/index.org][C1514 · surviving-block-loss]] if the repair choice changes.
+3. [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
+4. Conditional · [[file:../C1546/index.org][C1546 certified coverage]] · [[file:../C1541/index.org][C1541 stochastic gate]] · [[file:../C1513/index.org][C1513 aggregate access]] · [[file:../C1519/index.org][C1519 independent teacher]].
 
 * Coordinate the next Ergodis release
 
-[[file:../C1480/index.org][C1480]] · Include all held algorithms and their mathematics.
-Use the [[file:../C1480/release.org][release tree]], [[file:../C1480/seven-briefs.org][paper briefs]], [[file:../C1480/source-tree.org][source index]], [[file:../C1480/papers.org][published overlaps]],
-[[file:../C1480/ergodis-inventory.org][statistics and ML inventory]] and [[file:../C1480/reading.org][proof map]]. Bring deferrals to Tavis.
-
-- Lead with [[file:../C1509/index.org][C1509 · attention-subset-cost]], then [[file:../C1510/index.org][C1510 · ordered-reconstruction and private-multisampling]].
-  Keep RF and scientific computing in the
-  same launch, including [[file:../C1511/index.org][C1511 · radial-moment-inversion]].
-- Test [[file:../C1524/index.org][C1524 fixed-budget fitting]] before [[file:../C1525/index.org][C1525 Fisher solves]]. Check prior
-  bounds before separate papers, including [[file:../C1522/index.org][C1522 bit cost]]. Compare
-  [[file:../C1538/index.org][C1538 feedback]] with fixed readings for [[file:../C1515/index.org][C1515 · balanced-trace-decoding]].
-- Opus owns [[file:~/src/ergodis-private/notes/ergodis/sequence.org][Ergodis engineering and demos]]. Test [[file:../C1528/index.org][C1528 repeated integrals]]
-  alongside [[file:~/src/ergodis-private/notes/C1672/index.org][Ergodis C1672 phasor comparisons]], then Fisher products.
-  Test [[file:~/src/ergodis-private/notes/C1699/index.org][C1699 probe selection]] and [[file:~/src/ergodis-private/notes/C1700/index.org][C1700 guarded repair]] before learned
-  scheduling of discovery. Keep [[file:../C1547/index.org][C1547]] and [[file:../C1540/index.org][C1540]] synthetic until the
-  storage, timing and observation assumptions match a workload.
-- Use the [[file:../C1480/algorithm-work.org][algorithm and demo criteria]] and [[file:../editorial/checklist.md][editorial gates]]. Check
-  [[file:../novelty-extraction-conventions.md][adjacent claims]] when prior work narrows a result.
+[[file:../C1480/index.org][C1480]] · All held algorithms and mathematics, including statistics. [[file:../C1480/algorithm-work.org::*Release comparisons][Briefs and demo gates]].
+Lead with [[file:../C1509/index.org][C1509 · attention-subset-cost]] → [[file:../C1510/index.org][C1510 · ordered-reconstruction and private-multisampling]]. Include [[file:../C1511/index.org][C1511 · radial-moment-inversion]] for RF.
 
 * Independent research in order
 
-1. cubic-threefolds · [[file:2026-12-12-sunset-d-comparison.md][D · simultaneous descent]]. Check actual physical
-   shifts before proposing a =sunset-monodromy= revision.
-2. clebsch · [[file:../C880/index.org][C880]]. Check the fixed-test bound 9/8 before revising
-   =clebsch-passages=.
+[[file:2026-12-12-sunset-d-comparison.md][sunset-monodromy · physical shifts]] → [[file:../C880/index.org][C880 · clebsch-passages · fixed-test bound]].
 
 * Editorial triage
 
-Review individual assessments against manuscripts and briefs in [[file:../C1465/index.org][C1465]],
-then reconcile the portfolio plan in [[file:../C1466/index.org][C1466]].
+[[file:../C1465/index.org][C1465 individual assessments]] → [[file:../C1466/index.org][C1466 portfolio plan]].

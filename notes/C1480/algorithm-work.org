@@ -143,3 +143,23 @@ evidence, editorial and visual-proof protocols for actual artifacts.
   really are independent from successive solver steps that depend
   on each other. Compare a direct solve and the tied-score control.
   A portfolio of tasks only helps if the fit is actually shared.
+
+* Release comparisons
+:PROPERTIES:
+:ID: org:01a2716b-f68f-703c-bdf3-7038aa04646d
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+Use the [[file:release.org][release tree]], [[file:seven-briefs.org][paper briefs]], [[file:source-tree.org][source index]], [[file:papers.org][published overlaps]],
+[[file:ergodis-inventory.org][statistics and ML inventory]] and [[file:reading.org][proof map]]. Bring deferrals to Tavis.
+Check the [[file:../editorial/checklist.md][editorial gates]] and [[file:../novelty-extraction-conventions.md][adjacent claims]] when prior work narrows a result.
+
+- Compare [[file:../C1524/index.org][C1524 fixed-budget fitting]] before [[file:../C1525/index.org][C1525 Fisher solves]].
+  Check prior bounds before separate papers, including [[file:../C1522/index.org][C1522 bit cost]].
+  Compare [[file:../C1538/index.org][C1538 feedback]] with fixed readings for [[file:../C1515/index.org][C1515 · balanced-trace-decoding]].
+- Opus owns [[file:~/src/ergodis-private/notes/ergodis/sequence.org][Ergodis engineering and demos]]. Test [[file:../C1528/index.org][C1528 repeated integrals]]
+  alongside [[file:~/src/ergodis-private/notes/C1672/index.org][Ergodis C1672 phasor comparisons]], then Fisher products.
+  Test [[file:~/src/ergodis-private/notes/C1699/index.org][C1699 probe selection]] and [[file:~/src/ergodis-private/notes/C1700/index.org][C1700 guarded repair]] before learned
+  scheduling of discovery.
+- Keep [[file:../C1547/index.org][C1547]] and [[file:../C1540/index.org][C1540]] synthetic until the storage, timing and
+  observation assumptions match a workload.
