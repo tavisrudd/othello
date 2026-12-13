@@ -1,4 +1,4 @@
-#+title: C1525 · An exact finite extremal problem and the third step · 13 December 2026
+#+title: C1525 · The exact worst Fisher error at every step · 13 December 2026
 
 * A unique worst node list for each k
 :PROPERTIES:
@@ -17,7 +17,7 @@ For 0=y₀<y₁<⋯<y_k set
 Then U_k is the reciprocal of the minimum of S subject to
 Σ(exp(y_i)−1)≤1. This is a strictly convex minimization in
 the free log nodes. The unique minimum uses the entire budget.
-For k=3 the Fisher supremum equals this answer as well. No
+At every k≥1 the Fisher supremum equals this answer as well. No
 numerical root solve is needed to specify the constant.
 
 ** Reduction to k+1 nodes
@@ -118,18 +118,64 @@ maximum at s₂. Thus every admissible ordered triple of distinct
 positive excesses with sum one works, in particular the unique
 optimizer. The same reasoning recovers the realizations for k=1,2.
 
+* Equal areas force the horizontal line at the optimum
+:PROPERTIES:
+:ID: org:01a27092-8db9-71d7-b9f4-a43c06b9fe86
+:ADDED: [2026-12-13 Sun 11:03]
+:END:
+Now take the unique minimizing node list and set s₀=0.
+Write \(H(u)=\prod_{i=1}^k(u-s_i)\), so Q(u)=(1+u)H(u).
+Let p be the polynomial of degree at most k with p(s_i)=(−1)^i
+for 0≤i≤k. In these excess coordinates S=p(−1). Varying a
+single node s_i for i≥1 and differentiating the interpolation
+conditions gives
+\[
+ \partial_{s_i}S=-p'(s_i)\ell_i(-1),\qquad
+ \ell_i(-1)=\frac{-H(-1)}{(1+s_i)s_i H'(s_i)} .
+\]
+Indeed the coefficient derivative of p vanishes at the other
+nodes and takes value −p'(s_i) at the moving node. At the optimum
+all these partial derivatives equal −ν by the log-coordinate
+stationarity equations and the chain rule. Hence for a common
+nonzero constant c,
+\[
+ p'(s_i)=c(1+s_i)s_i H'(s_i),\qquad
+ p'(u)=c\{u(1+u)H'(u)-(ku+k+1)H(u)\}.
+\]
+For the second identity the right side has degree at most k−1
+because H starts with u^k−u^(k−1) by saturation. The k values
+then suffice. This includes k=1 directly. Integrate over each
+[s_{i−1},s_i]. The boundary term u(1+u)H(u) vanishes even at
+the leftmost endpoint zero. Integration by parts leaves
+\[
+ 2=|p(s_i)-p(s_{i-1})|
+   =|c|(k+2)\int_{s_{i-1}}^{s_i}|(1+u)H(u)|\,du .
+\]
+Thus the k unsigned areas of Q are equal. Yet f'=Q/u^{k+2}
+on the positive half-line. For the consecutive intervals from
+s₁ onward the absolute changes of f strictly decrease, since
+the multiplier u^(−k−2) strictly decreases. Successive extrema
+therefore zigzag in nested intervals. More explicitly each
+later maximum is below the preceding maximum, and each later
+minimum above the preceding minimum. The last two extrema
+are consequently the lowest maximum and the highest minimum.
+Their values differ strictly. For k≥2 any level strictly between
+f(s_{k−1}) and f(s_k) works. For k=1 choose above the minimum.
+This supplies positive odds for the whole optimizing list, and
+the vanishing extra item proves R_k=U_k for every k.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
-:ID: org:01a27091-d4f2-7453-991b-67764a68c0dd
-:ADDED: [2026-12-13 Sun 11:02]
+:ID: org:01a27092-8db9-71d7-b9f4-a43b15c0b381
+:ADDED: [2026-12-13 Sun 11:03]
 :END:
-The finite constant question reduces to two independent issues.
-The trace extremum has a unique list at every k. The remaining
-Fisher issue is realization, settled through the third step.
-For k=4 the first maximum and last minimum need comparison across
-two intervening switches. Interlacing alone does not suffice.
-For example take s₁,s₂ coalescing at a and s₃,s₄ at b with
+The apparent obstruction at k=4 is real for arbitrary spectra.
+For instance take s₁,s₂ coalescing at a and s₃,s₄ at b with
 0<a<b and 2a+2b=1. The integral of f' between the first and
-last switches tends to a strictly positive value, so this
-particular construction fails nearby. That example does not
-test the convex optimum or rule out other sampling laws.
+last switches tends to a strictly positive value. The first
+maximum then lies below the last minimum, precluding this
+horizontal construction. The optimizing equations rule that
+out precisely through equal areas. This settles realization
+at the extremum for all k. The result characterizes the exact
+supremum by a finite strictly convex problem. It does not claim
+a closed form or attainment with all probabilities positive.
