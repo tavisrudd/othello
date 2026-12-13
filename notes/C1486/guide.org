@@ -1,11 +1,11 @@
-#+title: C1486 · Private visual guide plan
+#+title: C1486 · Private visual proof guide
 #+date: 2026-12-13
 
-For a statistical inverse-problems reader. [[file:proof.org][Proof T–H]] at 371a23b40
+For a statistical inverse-problems reader. Original plan at ad51cc649. [[file:proof.org][Proof T–H]] at 371a23b40
 and [[file:opus.org][exact scalar control]]. No manuscript, approved scope, baseline PDF
 or public landing destination yet. Reconcile all plates with the approved
 abstract, introduction, labels, byline and verified destination before
-drawing. Main question for the cover and final plate alike is how many
+publication. Main question for the cover and final plate alike is how many
 observations a collision can hide.
 
 * Cover and six plates
@@ -74,10 +74,37 @@ exact data, limiting diagrams and imported steps at each panel's right
 edge. Headings, orientations, figure labels and conclusions must stand
 alone at print size. No decorative data or invented public URL.
 
-After approval use exact vector sources and review every figure against
+Use exact vector sources and review every figure against
 its theorem. Verify metadata, numbering, links, full color and grayscale,
 plate labels and voice. Include the guide PDF, cover, thumbnails, linked
 plates and return jumps in the prescribed README accordion, all images
 regenerated from the final PDF with mathematical alt text. Check print
 and mobile navigation. Obtain a fresh reader's explanation of plate 3
-before sign-off. No build or public deliverable is implied at this stage.
+before sign-off. No public deliverable is authorized.
+
+* Scope for private rendering · 13 December
+:PROPERTIES:
+:ID: org:01a26e54-013d-722d-88a5-8c5b33e80d7c
+:ADDED: [2026-12-13 Sun 00:35]
+:END:
+
+The approved action here is a private guide to [[file:proof.org][the proof extract]]
+and [[file:opus.org][three scalar examples]] at =aaec8c7ff=, with the four clarifications
+in [[file:fable-review.org][the mathematical report]]. There is no approved paper title or abstract.
+Use the proof title as a working title. Keep the release and charter
+gates in [[file:brief.org][the brief]]. Check all hypotheses against T and all examples
+against the scalar formulas. No empirical claim or implementation.
+
+Use the same cover and plates 1–5 above. Split the proposed final
+plate into two to distinguish a known pair from an unknown cache.
+
+- Plate 6. On the line joining the two vectors of five averaged
+  replies, shade one Gaussian tail beyond the midpoint. Keep the noise
+  scale fixed. Show the three leading powers and square the signal
+  shrinkage to recover the budget factors in [[file:opus.org][the binary tests]].
+  Which conclusions survive when the pair is unknown?
+- Plate 7. Convert a moment uncertainty interval to a matching or
+  transport distance. Compare the reference with the two moving
+  alternatives. See T.3–4 and F–H for upper bounds, bounded adaptive
+  testing and the pointwise qualification. Finish with the two
+  neighborhood exponents at a triple collision.
