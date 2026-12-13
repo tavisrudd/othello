@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1499
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release and Ergodis C1689. Assess mathematical substance and limits without changing the checker or solver.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e78-bfd1-7317-a300-24db69f67509
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 01:35]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1499 — Verify the allocation certificate size bounds and their sharpness offline
 #+date: 2026-12-13
