@@ -1,0 +1,313 @@
+#+title: C1472 — Proof review, claim ledger and readiness
+#+date: 2026-12-12
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af99201a9878
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+Zero external works read at full text. Twelve external sources read in
+part, one catalogue only, four private notes in full and two local paper
+sources in part. [[file:search-record.org][Read depths, access, versions, queries and gaps]].
+This is a directed editorial check against =876041679= and search record
+=758713579=, with the modular source check extended below. No fresh
+combined referee read. No author decision inferred.
+
+Recommend a standalone treatment for parent consideration, conditional
+on independent verification of the combined argument and a second
+check for equivalent rank families. Use the [[file:editorial-brief.org][proposed brief]] and
+[[file:argument-spine.org][spine]]. The case for a paper rests on G, E and Q below, even if the
+quartic ranks turn out to have a direct reference. The visible quartic
+explains how to lose one sign. Excluding every other infinite source of
+loss is what makes it a criterion. Hold drafting pending author approval.
+No priority sentence cleared. No effective result.
+
+* Claim–proof–novelty ledger
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af98e4701ede
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+Sole home of the comparisons. Row identifiers are local to this report.
+A–D and SE, SD are pinned in the search record, as are the external
+keys. All comparisons are my inferences from the listed passages.
+“No match” means only in the indicated screen and readings. Every
+absence judgment is at most “to our knowledge” within that boundary.
+No inference about unread versions, untranslated formulas or citation
+descendants. Proof status is mathematical desk review, with no formal
+or computational evidence claimed.
+
+** M0 — modular input and signs
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af9763212f13
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=lem:modular=, =lem:signs=. A branch code, B generic group. M gives
+the same Hauptmoduls after shifting x. SE and SD supply the arithmetic
+coordinate and the even-sign action already appears in SE. These are
+prior inputs. The simultaneous row construction uses the two simple
+zeros of each q and the span of the generator columns to force the
+whole W over the modular field. LT Theorems 1.1–1.2 bound a division
+index for points on elliptic curves. PP Theorem 1.1 computes degrees
+for fixed torus data. Neither statement settles variation of radicals
+of these twelve function values over a moving projective division
+field. W2, W7, W11, W15, W21, W30 give no basis to claim a general
+Kummer theorem or a new code construction. Keep this as enabling work.
+
+** S — the specialization step
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af969c5a523f
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=lem:loss=. B generic group and specialization. HW Proposition 1
+already filters intermediate fields by reducibility. K Lemma 2.1
+uses images of maximal-subgroup quotients and Faltings to prove
+finiteness of group drops. Credit this method. The adjustment here
+tests W ⊄ H, since the entire modular image can shrink without any
+relative loss. A maximal proper overgroup may contain W and forget
+the failure. Surjection on constants and both implications on the
+unbranched open are necessary. A thin exceptional set alone may be
+infinite, as the (1,2) example demonstrates. No novelty assigned
+to Hilbert irreducibility, the coset criterion or Faltings.
+
+** G — exact least genus
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af956c364419
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=thm:genus=. B sharp genus bound, strengthened from A. For nonzero
+C of distance δ ≥ 2, the least genus among geometrically connected
+deficient quotients in the stated sense is δ−1. The upper bound
+is the single position radical of a minimum word. The lower bound
+requires control over all modular projections and all fibre indices.
+In W1, W4, W7–8, W11, W15, W26 and HW, K, SE no matching general
+distance formula for this tower was located. K already calculates
+or bounds quotient genera in a different permutation family. The
+candidate contribution is the sharp lower bound via translated
+missing flips and two modular deficits. Retain at full strength.
+
+** E — eliminating the other genus-one quotients
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af9482b15b5f
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=prop:equality=, =thm:pairs=. B both equality cases, A conic and
+Faltings argument. Over fixed K, infinite loss at distance two is
+equivalent to infinitude on a weight-two quartic or its −3 twist.
+LO §2 already constructs sections above triples. Its hypotheses
+on genus and branch number differ, so its theorem cannot replace
+the descent and incidence calculation here. W1, W5, W8, W13, W18
+and the readings HW, K, LO did not yield the two-case exhaustion
+or this arithmetic equivalence. Claim only the classification within
+the stated tower. Do not claim an original trigonal construction.
+This is the highest priority for independent verification.
+
+** R — the rational quartic
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af9375d70128
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=prop:rank=. C torsion test and two descents. SS Theorem 2.1 contains
+the entire cubic model at m=(a−b)², n=−3ab after clearing denominators.
+Theorem 2.2 detects points of order greater than two, which permits
+torsion. SS Theorem 3.1 addresses torsion structures. One must still
+test the given point and settle the exceptional ranks. For example
+at (3,−1) the point has order four since its double has U = 0,
+yet the rank vanishes.
+
+L Theorem 1.4 gives an analogous distinguished-point test. Its model
+does not include every member by a rational Weierstrass change.
+At (1,2) the roots here are −1,0,6. The derivative of the cubic at
+the greatest root is 42, a nonsquare. For L with split roots, the
+greatest root is 0 and that derivative is s². Under x ↦ u²x+r
+the root order is preserved and these derivatives change by fourth
+powers. This comparison does not rule out isogenies, twists or a
+different reduction of the rank question.
+
+Z Theorem 2.3 already records the −1 ratio after homogeneity. With
+x=X/Y nonzero, clearing Y⁴ makes (yY²)² an integer, hence yY²
+integral. Take absolute values. Only x=0 and infinity remain.
+No priority claim for this case, the two individual ranks,
+Nagell–Lutz or descent. EC §3.6 supplies the image-size formula.
+W3, W6, W9–10, W12, W14, W16–17, W19–20, W22, W27–28 and W31–39,
+plus the zbMATH title probes, located no exact three-ratio statement
+in the passages checked. This is the least secure negative. RD's
+planar density statement cannot settle a prescribed line. A different
+normalization or a prior result on the isogeny class could settle
+the same ranks. Keep both elementary descents and withhold standalone
+priority for the rank lemma.
+
+** Q — the main criterion
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af922d229613
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=thm:rational=. A and B plus C. Finitely many deficient rational j
+iff there is no singleton and every pair in the code has ratio
+−1, −3 or −1/3. No pre-emption of the combined relative criterion
+located in the union of the G, E, R and M0 screens. Scope is the
+specified q_a, disjoint admissible marked fibres and fixed data.
+Even a pre-existing classification of the quartic ranks would
+leave the geometric necessity in E to compare separately.
+
+** C1 and C2 — corollaries
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af910a02b66e
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+=cor:matching=. C final section. A direct parity-check consequence
+of Q, with the positive-mark case the familiar distinct-column
+bound. No optimality claim outside these binary products.
+
+=cor:factors=. D with A split case. K §1 already explains passing
+from finite exceptional specialization to prime questions via
+Chebotarev. Here the three entries count cycle sums of uniform
+even vectors. Take the table as an application. No independent
+priority search or claim for either corollary or for progressions.
+
+* Directed proof checks and issues
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af90722d8399
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+All findings refer to the spine at =876041679= unless specified.
+This is a check of the supplied arguments. No change to a source
+proof, outside card or validation gate.
+
+- P1, substantive, §2. Accepted clarification in the spine. SE
+  =lem:level-nine=(3) excludes w=5 in the explicit model. Part (4)
+  establishes a global isomorphism from the generic fibre. SD
+  =lem:moduli= extends the coordinate by degree one and explicitly
+  distinguishes model degeneration from a cusp. Use that global
+  cover on the good open. For a nonspecial j the only automorphisms
+  are scalar ±1, so twisting does not affect the cyclic subgroups.
+  Over Z/9 a matrix fixing both coordinate lines and their sum line
+  is scalar. This justifies the projective field description.
+- P2, substantive citation issue, §2. RW Proposition 13 is a
+  prime-level genus result. Cite M for the functions and use SE's
+  projection to the modular coset action. Under complex
+  uniformization the two elliptic stabilizers and the cusp
+  stabilizer act by ST,S,T up to inversion and conjugacy. Reduction
+  gives the transitive PSL action, and the determinant character
+  plus the triple ratios account for the remaining constants.
+  A reviewer should check an exact reference for the uniformization
+  and the versioned SD lemma. The cache entry for RW lists Baran
+  but the cached title page names Rebolledo and Wuthrich. No cache
+  edit. No reliance on the prime-level genus calculation at nine.
+- P3, §2, passes on inspection. Orient the selected row radicals
+  directly. In the specialized étale fibre a permutation moving
+  a root or changing a nonzero radical cannot fix the labelled
+  data. Thus the residue action is faithful and the kernel over
+  L_j is exactly H ∩ W. The constant restriction makes X_H and B₀
+  geometrically connected. Do not take a genus of a disconnected
+  arithmetic quotient.
+- P4, §3, passes. The sum over k_i counts base cosets, not inertia
+  cycles on the entire cover. A fixed flip is absent k_i times
+  by P-stability and transitivity. If a count is one, each translated
+  part has at least two flips on any triple it meets, so no second
+  part fits. Hence intact triples and an injected plane. An orbit
+  of length e upstairs on the base uses the e-step return on one
+  fibre. The cusp bound costs m/2 only once. Mixed counts (1,2)
+  already force positive 2g−2. Equality at distance two leaves
+  precisely (1,1) and (2,2).
+- P5, §4, highest review priority. In (2,2), after passage to one
+  word, the number of wholly active cosets for the ST-fixed line
+  is two if partial lines are absent. Order three fixes both,
+  contradicting zero modular contribution. Otherwise dt=12 forces
+  all touched lines partial, R moves two labels independently,
+  and the sole label gives the position stabilizer. Its intersection
+  with G⁺ has odd order 324/12=27. Undoing the orientation yields
+  only the two constant characters available over K. In (1,1)
+  use N invariant under all of G only in the d=1 case. At d=4
+  the image of R under the affine P action has a unique fixed
+  assignment. The incidence has four rows, diagonal agreement
+  three, off-diagonal one. Hence its transpose composite is [2]
+  on Pic⁰. Require independent checking of descent over K, extension
+  to the completions, and that this gives a finite map even before
+  choosing an origin on X_H. Desk review finds no missing case.
+- P6, §5, passes conditional on the classical integrality input.
+  Completing the square leaves 3(a−b)²x²/4. Recover x from
+  (2V₀−s₀U)/(4U+3D₀²). The integral cubic is monic with a quadratic
+  term. Cite the form of Nagell–Lutz allowing that term. ST metadata
+  alone cannot verify it. If s₀=±4, p is odd and 3s₀²+4p has
+  2-adic valuation two, short of the denominator's four. For even
+  k>2 an odd prime dividing t+4 sees U(2P₀)=16 and
+  3pD₀²=−240 modulo that prime. The duplication numerator before
+  squaring is therefore 16, and V₀(2P₀) is nonzero but divisible
+  by the prime. This tests the point, not the rank at torsion.
+- P7, §5, passes. For A=7 at d=2 the cases odd/odd, odd/even,
+  even/odd give respectively 7, {2,6}, {2,6} mod 8. For A=25 and odd
+  u the cases odd v, v twice odd, 4 dividing v give 3,6,2.
+  The even-u test uses w₀²+2 in {2,3,6}. The two exhibited classes
+  generate {1,−1,3,−3}, so excluding 2 excludes its entire coset.
+  On the dual curves negative abscissas are impossible and zero
+  contributes the square class of 1 or 49. For 7 the congruence
+  forces exactly one of the coprime variables divisible by 7 and
+  leaves valuation one. EC (3.6.2) gives rank 2+0−2=0 in both.
+- P8, §6, passes. At n=1 the optimum includes the zero code. At
+  n=6 with three pairs, three distinct nonzero columns in dimension
+  two suffice. In the factor law Fourier or independence assumptions
+  about primes are unnecessary. A full sign kernel gives a uniform
+  fibre over each fixed modular element by group counting. At a
+  transposition the singleton bit equals the sum of the other two.
+  The root count over the prime field and the count per irreducible
+  factor differ. Weight by conjugacy class size when combining
+  classes. Choice of a labelled prime above p cannot enter the law.
+
+* Review disposition and stop conditions
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af8fcf5a01b9
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+No counterexample or unresolved internal implication found in this
+directed read. P1 is resolved at the local source level. P2 and P6
+still need citation-level verification. P3–P8 require a combined
+independent read, especially P5. Prior component reports in B and C
+do not cover this revision. Parent to arrange independent review
+under separate authorization. No subagents in this pass.
+
+The focused screen supports consideration of the scope in the brief.
+For stronger priority language require a reader familiar with
+concordant forms to compare the entire parameterized family, including
+2-isogenous models, and check exact editions and the omitted indexes.
+No manuscript, snapshot, release summary or registry for the proposed
+alias is being updated. This is the initial ledger. The card and
+brief link here. There is no earlier verdict being reversed.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26da2-4f2d-7593-8522-af8e2fafbac1
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+Explicit ej + tt pass after the argument and comparison checks.
+
+- Settled why equal distance gives opposite arithmetic outcomes.
+  Both opening examples have least genus one. For (1,2) the doubled
+  abscissa is nonintegral, whereas Z independently accounts for
+  (1,−1). Thus even the visible genus-one quotient can decide
+  infinitude differently. Keep the two examples together.
+- Settled why three written ratios give only two descents. Reversing
+  the pair inverts the ratio and scaling changes x,y with weights
+  1,2. The two nontrivial inverse ratios describe one unordered
+  pair up to scaling.
+- Settled the apparent extra exclusion at w=5 and the issue of a
+  possible additional obstruction from four assignments, subject
+  to the P5 review. Agreement counts force a nonconstant map.
+- Open evidence question in R. L's displayed family fails the
+  greatest-root square-class test already at (1,2). The test does
+  not exclude an isogenous model. The appropriate check concerns
+  the whole parameterized family, not individual low ranks.
+- The actual finite sets of deficient j and solvability of twists
+  over general K need additional arithmetic. They fall outside the
+  card. No other unexplained feature affects the proposed scope.

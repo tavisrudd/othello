@@ -79,3 +79,8 @@ The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manus
 - [[file:editorial-brief.org][Proposed brief and review disposition]]
 - [[file:argument-spine.org][Argument spine and verification queue]]
 - [[file:search-record.org][Search record, source readings and calibration]]
+- [[file:2026-12-12-audit.org][Claim–proof–novelty ledger, outstanding checks and recommendation]]
+- [[file:checklist.org][Private checklist and author decisions]]
+
+Proposed scope only. Directed check complete. Combined independent
+review, citation checks and author approval remain open. No manuscript.

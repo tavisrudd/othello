@@ -54,7 +54,9 @@ if ζ₃ is absent from K, otherwise G = G⁺ = PSL₂(Z/9). The geometric
 group is G⁺. The determinant square class acts on ζ₃, visible in ratios
 of roots. Record inertia at 0,1728,∞ as ST,S,T up to conjugacy and
 choice of generator, of orders 3,2,9. Use S acting by (u,v) ↦ (−v,u)
-and T by (u,v) ↦ (u+v,v).
+and T by (u,v) ↦ (u+v,v). Use the global isomorphism of covers,
+including w = 5 where the auxiliary model degenerates. See the
+[[file:2026-12-12-audit.org][source and proof checks]].
 
 =lem:signs= (A,B). Orient each row's three radicals over u = x³ to
 have product ∏(u−a_i³) on its support, using q_a = (x³−a³)/(x−a).

@@ -1,0 +1,88 @@
+#+title: C1472 — Private preparation checklist
+#+date: 2026-12-12
+
+Copied from notes/editorial/checklist.md at =f9151132f=. Completed
+entries refer to the pinned private revisions below. Open boxes identify
+later gates. No authority to draft or release in this round.
+
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26da2-a806-722c-9178-bcae25ad062f
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26da2-a806-722c-9178-bcad559c9fdc
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+* Before export
+:PROPERTIES:
+:ID: org:01a26da2-a806-722c-9178-bcac4b250931
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+* Disposition by checklist position
+:PROPERTIES:
+:ID: org:01a26da2-a806-722c-9178-bcab2841a543
+:ADDED: [2026-12-12 Sat 21:21]
+:END:
+
+1–3 and 5 completed at =876041679=. See [[file:editorial-brief.org][brief]], Decision for Tavis,
+Test the opening and What to remember, and [[file:argument-spine.org][spine]], §§1–6. The
+proposed alias is unassigned and there is no baseline PDF.
+4 provisional at =758713579=, [[file:search-record.org][four calibration readings]]. The passages
+support reader choices, with incomplete coverage of later editions.
+6 pending Tavis. Approval of other projects does not transfer.
+
+7–10 and 12 await a manuscript and frozen evidence. No rendered
+version, cold pass, calibrated pass, growth comparison or revision
+exists. See [[file:2026-12-12-audit.org][proof issues and review disposition]] for the earlier combined
+proof check still needed. Item 11 is inapplicable without a visual
+companion. Items 13–14 remain open because this is private preparation.
+The owning card records this disposition.

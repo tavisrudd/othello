@@ -234,7 +234,9 @@ partial via local source at that baseline.
   modular inertia calculation, refs.bib Density entry and verification
   registry modular-genus. The branch cover there has its own radicand.
 - SD, =sym5-griffiths-density=, local modular-coordinate reference
-  in sym5_griffiths_density.tex near line 700 and refs.bib RuddTower
-  entry only. SE points to a versioned Lemma 3.4. This local reference
-  is insufficient to certify that exact dependency. No conclusion
-  about the text of an uninspected edition.
+  in sym5_griffiths_density.tex near line 700, refs.bib RuddTower
+  entry and machinery.tex =lem:moduli= lines 100–125, 137–144 and
+  162–167. The degree-one extension and Fricke argument explicitly
+  include coordinate 5. SE points to a versioned Lemma 3.4. Match
+  by content locally, then check numbering against that exact version
+  before citing it.

@@ -87,8 +87,8 @@ No existing manuscript passages. All mandatory blocks remain reserved.
 :ADDED: [2026-12-12 Sat 21:11]
 :END:
 
-Provisional reader, title, scope and venue class await Tavis. Literature
-calibration and claim comparison belong to the audit. No priority inference
+Provisional reader, title, scope and venue class await Tavis. See the four
+[[file:search-record.org][calibration readings]] and [[file:2026-12-12-audit.org][claim ledger and review disposition]]. No priority inference
 from the private notes. Request a separate check of the combined proof
 before drafting. After approval and assembly a fresh blind journal-style
 read must test whether the reader recovers the relative question, the
