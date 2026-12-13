@@ -79,7 +79,7 @@
 {\fontsize{11}{14}\selectfont There are ten ways to split six readings into two groups of three. These patterns turn up at the peak of the skewness density, sketched here, and again as the ten singular points of the Segre cubic.\par}
 \finishcols\vfill
 \ruleline
-\footer{A visual guide in eight plates}
+\footer{A sample of our work across 49 papers and one solver}
 
 \startplate{1}{Finite geometry}{clebsch-rigidity}{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus}
 \topic{Erase the six points. Keep what their lines miss.}{One error-correcting code can be recognized from its hardest errors alone. To see why, follow the three checks on a word of six letters.}
@@ -327,7 +327,7 @@ If both one-coin boxes held $v$, even buying both would tell us nothing about $u
 That observation travels well. Keep each price beside the function a block can supply. The paper proves that in a chain of codes these tables can be combined in any grouping, right down to the repair instructions.
 \last{The price tells us which repair is cheapest. The label tells us whether the repair will fit.}
 
-\startplate{7}{Research software}{ergodis}{Ergodis}
+\startplate{7}{Optimization Software}{ergodis}{Ergodis}
 \topic{How fast is Ergodis?}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine} for optimization, scheduling, graph queries, logic and algebra. Its speciality is finding mathematical shortcuts. Even the search that remains can be remarkably fast.}
 \leftcol
 \sub{The same task, two clocks}
@@ -361,8 +361,8 @@ How long does it take to build a model, solve it and extract the answer? Start e
 \tagline{The \link{ergodis/blob/main/BENCHMARKS.md}{benchmark notebook} gives the inputs, timing methods and replay instructions. The interactive charts also compare graph queries with Souffl\'e and structured SAT with Kissat, CaDiCaL and CryptoMiniSat.}
 \last{The 63-task schedule took CP-SAT 48 milliseconds. Ergodis solved it in 20 microseconds.}
 
-\startplate{8}{Research software}{ergodis}{Ergodis}
-\topic{How Ergodis and mathematics amplify each other}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine}. We use it to find structure. The theorems we prove in turn make Ergodis faster.}
+\startplate{8}{Optimization Software}{ergodis}{Ergodis}
+\topic{How Ergodis and mathematics amplify each other}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine}. We build mathematical results from our papers directly into its algorithms, making Ergodis faster and more capable.}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=.85cm,>=Stealth,line cap=round,
   station/.style={align=center,font=\fontsize{14}{16}\selectfont},
@@ -386,7 +386,7 @@ An early scheduling run examined \textbf{172 million} transitions in \textbf{1.2
 We taught Ergodis to work with six counts. On a later run it found the same optimum of 300 requests in \link{ergodis/blob/main/BENCHMARKS.md\#negative-control-tier}{2.16 milliseconds}.
 \rightcol
 \sub{The next turn of the loop}
-Sometimes the clue is a symmetry. Sometimes a few linear equations settle thousands of choices at once. On a bigger problem we get to see where a pattern breaks, and ask what the exceptions have in common.
+The recovery compiler is one example among many. It uses the composition laws proved in \link{compositional-recovery}{Exact Compositional Transfer of Bounded Linear Recovery} to build a repair for a whole code from the repairs available in its parts.
 
 \link{ergodis/blob/main/DESIGN.md}{Evolve} also looks for shortcuts while Ergodis runs. A separate checker must verify that each shortcut preserves the answer before the solver can use it to skip cases.
 \last{One theorem can shorten every later search of the same kind. Each wider search can suggest the next theorem.}
