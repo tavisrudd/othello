@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1478
+:LANE:     clebsch
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved a standalone companion following the C1446 combined verification and exact replay.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26df9-11c6-7447-831d-351efda3a2a2
+:ADDED: [2026-12-12 Sat 22:56]
+:END:
+#+title: C1478 — Prepare the five-observation K3 density companion to skewness-k3
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26df9-11c6-7447-831d-351dd7059b87
+:ADDED: [2026-12-12 Sat 22:56]
+:END:
+
+On 2026-12-12 Tavis approved a standalone companion to =skewness-k3=
+on the five-observation result. Keep the six-observation paper separate.
+The proof and technical review are complete at 91c380302.
+See [[file:../C1446/2026-12-12-verification.org][C1446 verification and referee disposition]],
+[[file:../C1446/2026-12-12-reviewed-input.md][corrected period proof]] and
+[[file:../C1446/2026-12-12-five-sample-e-replay/README.md][exact enclosure]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26df9-11c6-7447-831d-351cd059add8
+:ADDED: [2026-12-12 Sat 22:56]
+:END:
+
+Own =notes/C1478/= and the new companion directory under =papers/= once
+named. Keep the source results and existing papers unchanged. Deliver a
+self-contained manuscript, reproducible evidence and a reviewed local
+release candidate. Publication and DOI decisions remain with Tavis.
+
+* TODO Prepare the five-observation K3 density companion to skewness-k3
+:PROPERTIES:
+:ID: org:01a26df9-11c6-7447-831d-351baa8060ec
+:ADDED: [2026-12-12 Sat 22:56]
+:END:
+
+1. Complete the [[file:2026-12-12-brief.org][private brief, checklist and review record]] using
+   the approved split. Calibrate the exposition and check imported results.
+2. Present the density theorem with its normalization. Incorporate the
+   referee fixes in C1446, including the single loop and both valuation
+   branches. Supply the analytic tail proof alongside the replay.
+3. Obtain a fresh cold referee report on the assembled manuscript, resolve
+   findings and record the rendered and release checks in the brief.
