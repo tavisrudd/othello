@@ -1,0 +1,122 @@
+#+title: C1495 · Supplement · Counting every repeated draw · 13 December 2026
+
+* Same strict peak transition with an iid difference histogram
+:PROPERTIES:
+:ID: org:01a26e7f-dd05-7662-ad80-a6fc55bc1428
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Use the iid uniform draw model and notation of [[file:proof.org::#models][proof.org at 5fea459d4]].
+Here each of m draws counts with its full multiplicity. For vertices
+count unordered draw pairs at each nonzero difference modulo sign.
+For squares lift *each* draw to both roots, count unordered pairs
+of lifted occurrences and divide by two. In both cases discard zero
+differences. Then the [[file:proof.org::#peaks][transition]] and [[file:proof.org::#window][integer window law]] still hold
+with λ=m²/D. This is a separate observation convention. No claim about
+dependent windows or additive measurement noise.
+
+Indeed write C_x for the number of hits of observation x. Each
+ordinary matching edge xy contributes C_x C_y. In the square case
+a full-support edge within one antipodal class x contributes C_x²/2.
+For signed scalar observations without paired lifting, counting
+ordered differences of a specified orientation gives the same
+ordinary score.
+
+* Sparse comparison
+:PROPERTIES:
+:ID: org:01a26e7f-dd05-7662-ad80-a6fbe289e818
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Suppose m≤√D n². With probability tending to one no multiplicity
+exceeds two, by the union bound over triples of equal draws,
+at most m³/D². Also no retained support-one or support-two edge
+has a repeated endpoint. The expected number of offending triples
+of draw indices is O(m³ n²/D²), since for a given vertex there
+are at most n² neighbors on those matchings when n≥5.
+
+We next check simultaneously that no direction has two *distinct*
+ordinary edges with repeated endpoints. Fix two distinct observations
+x,x' that could be repeated. Let h be the Hamming distance between
+their binary labels, choosing arbitrary representatives for squares.
+A direction incident to both must have its support contained in the
+positions where these representatives agree, or in the positions
+where they disagree. Indeed on the support the endpoint bits must
+match the prescribed pattern or its complement. Changing either
+representative globally leaves this alternative unchanged. Each
+support incident to x determines at most one direction modulo sign.
+The number of common directions is therefore at most
+\[
+                      2^{n-h}+2^h.
+\]
+Summed over ordered pairs x,x' this is at most
+\(2D^2(3/2)^n\), by averaging independent uniform binary words.
+For squares one can choose independent fair representatives since
+the sum is invariant under complementing either word.
+
+For each candidate direction the partners of x,x' are uniquely
+determined in its matching. If their edges are distinct all four
+observations are distinct. To realize them with both x and x'
+repeated needs six distinct draw indices, with probability at
+most m^6/D^6 for this configuration. The union bound is
+\[
+         2m^6(3/2)^n/D^4=O(n^{12}(3/4)^n)=o(1).
+\]
+Consequently the scores of supports one and two are unchanged
+from deduplication and every other score increases by at most
+three, since a single edge with both ends doubled has weight four.
+A one-class square score is at most two.
+
+In the critical range λ/log n→c_* the higher scores after
+deduplication are below (s_0−ξ)λ with high probability, by the
+proof for uniform samples. The bounded addition is negligible.
+More explicitly the support-two maximum exceeds
+(s_0−ξ/2)λ with high probability by its independent Poisson
+comparison at this smaller threshold, taking ξ small. The strict
+success event therefore agrees with the deduplicated one with
+probability tending to one. Below threshold a zero true count or
+the support-two obstruction already suffices. Above threshold
+use the same high-support estimate with slack, including when
+λ/log n→∞: in the large-sample sandwich the false cutoff 3λ/8
+can be reduced by a fixed small fraction while keeping all
+strict rate inequalities. Hence the bounded changes are harmless.
+
+* Dense comparison
+:PROPERTIES:
+:ID: org:01a26e7f-dd05-7662-ad80-a6fa8b999f65
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+For m>√D n² sandwich the m draws by prefixes of one infinite iid
+stream with Poisson lengths of means (1±1/20)m independent of the
+stream. Both containments hold with probability tending to one by
+the Poisson variances. Within either prefix the D occupancies are
+independent Poisson with common mean μ_±=(1±1/20)m/D, by the
+multinomial formula. Scores are monotone under prefix inclusion.
+
+Truncate both sets of occupancies at
+R=ceil(10(n+m/D)). By exponential Markov at exponent one,
+the chance any entry is truncated is at most
+\(2D\exp((e-1)\mu_+-R)=o(1)\).
+For either mean μ the truncated expectation is between
+μ Pr(Pois(μ)≤R−1) and μ, by shifting the Poisson mass formula.
+The probability factor is 1−o(1) uniformly here. Products on
+each ordinary matching are independent and lie in [0,R²].
+For a true score on the lower prefix their total mean is at least
+\((1-o(1))(19/20)^2\lambda/2\), while for any false ordinary
+score on the upper prefix it is at most \((21/20)^2\lambda/4\).
+
+Use cutoff 3λ/8. Divide each product by R². For any variable X
+in [0,1], E exp(tX)≤exp((exp(t)−1)E X) by the chord bound,
+including negative t. Independence and the strict gaps in the
+two means give wrong-side probabilities ≤exp(−cλ/R²) for an
+absolute c>0 by the same Chernoff optimization as in the main
+proof. Here λ/R² is bounded below by a positive constant times
+min(λ/n²,D), hence by a constant times n². Union over fewer than
+3^n directions. Full-support square scores are ≤R²/2, also below
+the cutoff. This proves success throughout the dense range.
+
+This argument uses only the main record and elementary probability.
+The external attribution for empirical difference histograms belongs
+in the separate source comparison. All asymptotic statements above
+concern random exact categorical observations.
