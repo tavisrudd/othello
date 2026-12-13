@@ -1,0 +1,110 @@
+#+title: C1503 · Astra referee report on grouped width
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a7d032ac93
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+I reviewed grouped.org at eb78bff01 against width.org and path.org at
+the same revision. For a rank r instance with block dimensions bounded
+by b, the note gives a cap K on cut dimension for every order of every
+robust selection. For b at least two it realizes at least max(b,K−1)
+at each rank, even under inclusion minimality and free reordering.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a6a018c290
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+The improvement replaces dependence on a count of suppliers by a
+bound on the rank consumed by a family that forces many simultaneous
+relations. Both the cut count S and transition bound D in path.org
+can use K. The examples constrain this particular path certificate.
+An exact general optimum and lower bounds on other algorithms remain
+outside the result. The sharper singleton optimum in width.org has
+a minimality hypothesis that matters here.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a51e9d107c
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+The dual coordinate formulation follows by annihilators as in
+width.org, lines 168–176. On restriction to H, the addition map has
+a smaller domain and its kernel embeds in the old kernel. Its image
+is H by minimality, so its nullity is exactly the claimed excess.
+
+For (H), fix one admissible map g on the hyperplane. A normalized
+vector x with f(x)=1 forbids the value −g(x−u) for the image of u.
+All possible failures arise this way because g already works at
+f=0. Even if several vectors forbid the same value, covering the
+whole target requires at least its cardinality in vectors counted
+with multiplicity. Thus deleting the prefix strictly below threshold
+preserves span. Its dimension sum costs at least its weight times
+b/q^{b−1}, including the tie between dimensions one and two at q=2.
+The resulting inequality gives the floor in (G) directly. Partial
+sums give w at most τ, and every cut lies in the rank r ambient space.
+The cost comparison in path.org, lines 137–148, still uses identical
+suffix transitions at fixed cut, so the new cap preserves optimality.
+
+For j at least three, N_j ≤ q^j−1 and the quotient rank fits. At
+j=2 over a larger field, the q+1 projective points still span after
+one omission, the common (b−1)-space prevents double deletion, and
+the nonbinary local bound forces width b+1. In the binary case the
+four distinct hyperplanes have pairwise intersections of dimension
+b−1 and the first three cover since a(v)=c(v)=1 implies (a+c)(v)=0.
+The quotient dimension is 4b−(b+1)=3b−1, within the budget 3b ≤ r.
+In either half of any ordering the summands are independent because
+the opposite pair spans the dual. The two decompositions of a
+central vector, with one negated, give the unique relation mapping to
+it. Condition (P) at both interior steps forces surjectivity to each
+summand. The cover then forces the entire relation space at that cut.
+This correctly excludes the one-unit binary loss. Finally, projection
+preserves (P) under rank padding. A projected zero block equates its
+neighboring cuts, so interleavings cannot evade the lower bound.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a452f60a12
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+The argument separates the universal estimate from sharpness tests
+and reserves a direct cut calculation for exactly the case where the
+general relation comparison could lose a dimension. The dependencies
+are easy to check in this order.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a385b34775
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+None. I found no gap affecting the claims.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a2577c39ef
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+1. At lines 61–65 explicitly keep the threshold-crossing block among
+   the survivors. Only the preceding prefix is deleted.
+2. At line 23 qualify the singleton optimum as applying to minimal
+   robust lists or to obtaining some optimum at nonnegative cost.
+3. At line 93 replace “every other collection after one omission”
+   with “the remaining q spaces after any one omission”.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ef1-6905-73f8-b023-44a1be5e9177
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+Accept as a private technical result. The support argument and the
+binary construction justify the stated precision independently of
+any assumption on typical inputs. The minor edits are optional.
