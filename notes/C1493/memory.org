@@ -1,0 +1,86 @@
+#+title: C1493 · How many hidden queue states can a readiness peak require? · 13 December 2026
+
+* A bounded-memory comparison
+:PROPERTIES:
+:ID: org:01a26e75-5e1c-7547-b233-0a697aa9e113
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+In the [[file:proof.org::#clock][three-block example]] at =e41ac593a=, give C at most m
+detailed states for 1≤m≤t. Let H_m(t) be the largest probability
+of G conditional on a^t from initial block C. Over the permitted
+homogeneous refinements,
+\[
+                  \frac{m}{2et}\le H_m(t)\le\frac m t.
+\]
+Here e is the base of natural logs. In particular fixed positive
+conditional readiness at a chosen late slot requires a linear number
+of states. The constants are bounds. No exact optimum for general
+m,t or priority claim is made.
+
+Every detailed row has the same chance ρ>0 of a, so conditioning
+on the word gives the homogeneous path law with transition matrix
+A_a/ρ. Readiness at time t means the first exit from C is at t.
+Write p_t for its probability. Let h_i(r) be the probability of
+first exit after exactly r steps starting from state i in C under
+this same homogeneous chain. At each time 0≤s<t,
+\[
+ p_t=\sum_{i\in C}\Pr(X_s=i)h_i(t-s)
+\]
+because departure from C precludes return. Sum over the t cuts.
+Each coefficient is at most one, and Σ_{r=1}^t h_i(r)≤1 even if
+exit is not certain. Thus t p_t≤m. Time independence is essential:
+the h_i cannot depend separately on the cut.
+
+For a lower bound put the m states on a directed cycle, with one
+designated exit opportunity every m steps. Set q=ceil(t/m) and
+start in the phase making the first opportunity t−(q−1)m steps
+away, an integer from 1 through m. At each opportunity exit with
+probability 1/q, otherwise advance around the cycle. Lift the
+resulting conditional transitions by multiplying by ρ and putting
+1−ρ on diversion, as in the original model. If q=1 this achieves
+certainty. Otherwise
+\[
+ p_t=\frac{(1-1/q)^{q-1}}q\ge\frac1{eq}\ge\frac m{2et}.
+\]
+Use log(1+1/(q−1))≤1/(q−1) and q≤2t/m. The upper endpoint m=t
+and the exact one-state value agree with the original analysis.
+
+* What problem this is
+:PROPERTIES:
+:ID: org:01a26e75-5e1c-7547-b233-0a686c3330e5
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+The conditional calculation is precisely a classical one-tick
+sequence problem. Use the C-to-C substochastic matrix as the
+zero-output matrix. Complete each row deficit as a one-output
+transition to any internal state. The probability of 0^{t−1}1
+is p_t. Conversely any such pair of output matrices gives a
+conditional chain by directing all one-output mass to G.
+The destination after that output is irrelevant. Randomizing a
+starting state cannot improve the maximum since the probability is
+linear in that distribution.
+
+Zero of two external works read at full text depth. Both are direct
+=partial= comparisons from the indicated PDFs. They identify the
+existing objective. Their specific extremal bounds are not used.
+
+- Lucas B. Vieira and Costantino Budroni,
+  [[https://quantum-journal.org/papers/q-2022-01-18-623/pdf/][Temporal correlations in the simplest measurement sequences]]
+  (2022, DOI 10.22331/q-2022-01-18-623, PDF marked arXiv v2),
+  =partial=, cache lines 157–164 on the one-tick sequence and
+  selected discussion of multicyclic constructions lines 440–443,
+  466–476, 523–526. SHA-256
+  =23da819315ceed5bb7917130fda4d04df4f23d3ede852558636fc6c5cf1fa4ac=.
+- Mirjam Weilenmann, Costantino Budroni and Miguel Navascués,
+  [[https://arpi.unipi.it/retrieve/b365644b-51e2-4607-91de-83ee8a76dc13/PRXQuantum.5.020351.pdf][Optimization of Time-Ordered Processes in the Finite and Asymptotic Regimes]]
+  (PRX Quantum 5, 020351, 2024, DOI 10.1103/PRXQuantum.5.020351),
+  =partial=, cache lines 809–836 on the binary no-input model and
+  terminal reward, 1817–1820 on two-state scaling. SHA-256
+  =02f7f8c9a95a31668be33a022fc0539d7215ba2ae90ce6e718fee71785cc97b7=.
+
+The comparison covers a special case with constant event rate and
+irreversible exit. It does not give the same bound for an arbitrary
+conditioned process. Fable_filter independently checked the cut sum
+and the cycle with the q=1 case in a directed follow-up.
