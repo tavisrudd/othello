@@ -1,0 +1,82 @@
+#+title: C1492 · Private visual argument
+#+date: 2026-12-13
+
+For the statistical methods reader in the [[file:brief.org][proposed charter]]. Anchor
+the plan in [[file:proof.org][A–G]] at 27b3c2536 and [[file:opus.org][the exact detector inputs]] at 96352300a.
+Can we discard polarity and still measure firing intensity with unknown
+bias? The inference to remember is that fitting the bias again can
+erase even the apparent signal left by a merge. End with the separate
+regional decision guarantee. No approved public title, byline, source
+revision, abstract, manuscript, baseline PDF or landing page yet.
+
+* Candidate plates
+:PROPERTIES:
+:ID: org:01a26e6e-7fb5-7470-8ad3-e3b889ca5d87
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+- Cover. Give three reports as ten equal probability units, four
+  positive, one negative and five silent. Slide the first two piles
+  into one bin. The fire rate is still one half. Can it separate
+  intensity from bias? This is the exact endpoint in the example.
+- 1. On the same ten units, show the interest score as +1/2 on the
+  five pulses and −1/2 on the rest. Beside it the nuisance score
+  has values 7/10, −13/10 and −3/10. Replace each block by its mean.
+  The second row becomes 3/5 of the first. Thus the compressed
+  score can be fitted away completely. Where was the hidden cost?
+  Use B and E. Keep each unit equally wide.
+- 2. Draw the two-dimensional centered function plane. Use a
+  horizontal unit axis for the centered firing bit and a vertical
+  axis for the normalized polarity contrast d. In these coordinates
+  the interest vector is (1/2,0) and the nuisance vector is
+  (3/10,√(32/100)). Drop a perpendicular to the nuisance line
+  before projecting onto the firing axis. The squared residual
+  length is 8/41. Its vertical part accounts for only 72/1681.
+  On the horizontal axis the second fit swallows the rest. Mark
+  squared lengths explicitly. Why a factor 41/9? See B(1), C(3).
+- 3. Resolve the discarded unit contrast along the nuisance line
+  and perpendicular to it. Color the squared lengths 32/41 and
+  9/41. Normalizing the short perpendicular component explains the
+  reciprocal in (3). At the center show a separate diagram with
+  the nuisance line vertical. There is no perpendicular component
+  to normalize and no loss. Generalize with orthogonal contrasts
+  and (4) from C. How much can a fixed reconstruction recover?
+- 4. Reverse the polarities of the ten units. The labels have the
+  same distribution under both settings. On a common probability
+  axis mark the two positive masses 1/10 and 4/10 and their midpoint
+  1/4. Every fixed reconstruction maps the common labels to one
+  point. Half the separation forces at least 3/20 error. Fair signs
+  attain it, including between the endpoints by E(7). How do we
+  certify other regions without solving a minimax problem?
+- 5. Put the likelihood ratio before normalization on [1,a], with
+  a=exp D. Use the chord over the absolute-value kink at its mean
+  to replace arbitrary mass by two endpoint masses preserving that
+  mean. Mark the maximizing mean √a. Use D(5) for the resulting TV
+  bound and the affinity chord for the independent product bound
+  D(6). Credit Cohen and Fausti as in the brief. These are guarantees
+  for a fixed kernel. Does uniform efficient equality suffice instead?
+- 6. Display the two rows of forty probability units from the
+  independent channels in the example. Before grouping, circle
+  the smaller entry in each column. Group by first sign, then repeat.
+  A total of eight becomes twenty. Divide by eighty for the two
+  average errors. Under the stated bounded nuisance range the rules
+  based on the second and first signs attain these worst errors
+  respectively. Cite F for equal information everywhere and the
+  nonsingular extension. End with the two distinct checks a proposed
+  compression needs for these two goals.
+
+* Sign-off still required
+:PROPERTIES:
+:ID: org:01a26e6e-7fb5-7470-8ad3-e3b72bc96e48
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+Follow [[file:../visual-proof-design.md][White Atlas]]. Reconcile the plan with the approved opening and
+check all vector projections in probability coordinates. Use equal
+axis units in the centered plane and distinguish schematic regions
+from the measured lengths there. Mark imported results and give
+every figure a grayscale encoding. Inspect all A4 landscape pages
+in color and grayscale. Build the README accordion from the same
+final PDF and check mobile and desktop jumps. Have a fresh reader
+explain the missing second fit and why the common-label midpoint is
+unavoidable. No drawing, rendering or publication implied by this plan.
