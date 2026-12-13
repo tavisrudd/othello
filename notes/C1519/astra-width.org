@@ -1,0 +1,66 @@
+#+title: C1519 · Astra referee report on width and teacher controls
+#+date: 2026-12-13
+
+* Summary, contribution and scope
+:PROPERTIES:
+:ID: org:01a26fea-f33f-70d1-ae5e-c1389332d784
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+I read width-tests.org and checks.org at 11182a4aa against the ridge
+definitions and width construction in C1518. The main contribution is
+the separation of preserving fitted predictions from improving all
+objectives. One scalar fit compresses to one feature on all query rows.
+Multiple label directions can force the triangular width even with a
+fully active dictionary. The controls explain why that fact alone
+supplies no evidence of a practical benefit from consulting a teacher.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fea-f33f-70d1-ae5e-c13792141053
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+The isometric restriction preserves the objective and uniqueness.
+Projection onto the image of Z^(1/2)Q preserves ZQ and the cap.
+Combining this with score-preserving rank reduction gives the stated
+minimum of the two bounds. The leading block witnesses sharpness
+because every positive combination of the B_j is positive definite.
+Reproducing the first k columns of I/3 requires rank at least k.
+
+For trace one, the lower block contributes −s tr(L_j), so the dual
+expansion is of X−sI. The null-vector test gives the claimed negative
+margin. Each score changes by at most the operator norm of its
+perturbation since the direction is positive with trace one. The
+equalizing witness has the matching positive margin. The common
+annihilator certifies unboundedness for p>r in the original example.
+
+The finite optimum follows from the positive remainder Z−bS. The
+cap exception at r=1, the r=2 constants and the two-support gain
+numerator check out. In the concealed template a successful first
+row identifies the sign vector uniquely, giving the sharp single-try
+bound even after conditioning on blind randomization. In the separate
+sealed test the mean projector is I/2. This gives risks 1/24 at
+half strength, 1/18 at full strength and 1/36 at the unrestricted
+mean prediction. Independent signs remove the teacher's advantage.
+
+* Exposition, major and minor comments
+:PROPERTIES:
+:ID: org:01a26fea-f33f-70d1-ae5e-c136f5a5ab91
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+The order works well. The public optimum motivates the concealed
+control, and the separate sealed example states its information
+assumption clearly. I found no major defect.
+
+For precision, call L_j/3 the gradient of loss reduction. Distinguish
+the padded p by p teacher map from its first k columns used as targets.
+Keep the perturbation claim confined to strict width. The unbounded
+slice calculation uses the unperturbed matrices.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fea-f33f-70d1-ae5e-c13565a43518
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+Accept with minor clarifications as an internal mathematical result.
+The sharp constructions and controls justify this scope. Priority
+and generalization to fresh tasks remain outside this review.
