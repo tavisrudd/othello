@@ -1,0 +1,130 @@
+#+title: C1500 · Astra referee report on cone.org
+#+date: 2026-12-13
+
+Cold technical read of cone.org at 22b155e1d with balance.org for
+the model, (B1) and the linear minimax argument.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e5bab4fbff2
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+The note identifies the closed Stieltjes data cone on positive sites
+by a single positive semidefinite matrix. Its reciprocal symmetry
+converts any ambiguity between two laws into ambiguity on the same
+prescribed transcript. Maximizing one coordinate with box constraints
+then determines the minimax relative error for a given query list.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e5acf88b573
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+The strongest point is the passage from closed interpolation data to
+actual indistinguishable laws even in the presence of exact readings.
+This gives a finite proof of the common transcript result and a way to
+certify a fixed design at one target. The argument leaves optimization
+over designs, uniform certification over continua and numerical
+complexity separate. I have not assessed historical priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e592719ac72
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+1. In (C2) the symmetric real kernel is
+   $(w_iw_j+x)/((w_i^2+x)(w_j^2+x))$. The normalized generators
+   converge at infinity, giving compactness of the base. For a dual
+   functional the numerator A is nonnegative on the half-line. If its
+   degree is r and its leading coefficient is L, the leading term of
+   $A(-z^2)$ is $(-1)^r L z^{2r}$, exactly the term from the proposed
+   split with leading coefficient $\sqrt L$. On the imaginary axis
+   the real polynomial $A(t^2)$ has only even root orders, including
+   at zero. Residues are real and the finite generators span by taking
+   residues at the distinct poles in x. This proves the dual identity
+   on every vector, including the generator at infinity.
+
+2. Positive definiteness gives an open neighborhood in data space.
+   The perturbed simplex argument works because the barycentric
+   coordinates of its interior point stay strictly positive by
+   continuity. Mixing with one makes the matrix positive definite
+   while preserving every box, including singletons. At a singular
+   point any nonzero null vector gives a nonzero rational function by
+   uniqueness of residues. Its squared modulus integrates to zero,
+   forcing finite support among the indicated zeros for any actual
+   law. The possible constant term has precisely the extra condition
+   on the sum of the residues. A finite positive solution on the
+   retained sites is sufficient since each atom has finite transform
+   at one and the nonzero data exclude the zero law.
+
+3. Reciprocation is a diagonal congruence. In the geometric mean
+   integral the scalar integrand is $a/(1+u^2a/b)$, with integral
+   $\pi\sqrt{ab}/2$. Thus the box constraints hold for the balanced
+   pair at every occurrence of a repeated query. If the target is also
+   measured exactly, M is one and the error vanishes.
+
+4. For a nonempty list a single bounded positive coordinate controls
+   all others above and away from zero by compactness of the normalized
+   base. The closed maximum exists. The ratio bound applies to every
+   pair sharing a legal transcript. Taking the closure of that
+   transcript's actual target set gives finite positive extrema, so
+   the harmonic mean estimate achieves the upper bound even if the
+   extrema are absent. On (B1) the mixed extremizers approach the
+   matching lower bound. In particular $\Lambda=M^2$ in (B3).
+   Indeed the extended pair realizing $\Lambda$ balances into the
+   boxes, and the mixed pair normalized by its respective target
+   values gives two points of K on one ray with ratio tending to
+   $M^2$. This also verifies linear attainment independently of the
+   contour argument.
+
+5. Determinism fixes the entire list on the reference branch. The
+   lower pair may vary with g and slack since worst-case loss takes
+   suprema over both laws and targets. The upper predictors choose
+   coefficients independently for each target on that one list.
+   No common extremizing pair or optimizing design is required. An
+   empty list has risk one as handled separately in balance.org.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e58e46e2542
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+The order from cone duality through endpoint removal to balancing
+makes clear why a closed optimization computes a supremum over laws.
+The finite proof can be read independently of the analytic construction
+once the observation model and the separation argument are supplied.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e5752cad912
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+None. I found no gap in the endpoint or minimax arguments.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e56b761e1d1
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+1. The explicit identity $\Lambda=M^2$ and its two inequalities above
+   would make the connection to linear attainment transparent.
+2. For a practical upper certificate, group repeated labels and
+   subtract the target coordinate from the proposed majorant to
+   obtain a coefficient vector a. A witness v can be checked by
+   $a_i=2v_i\sum_j v_j/(w_i+w_j)$ for each i. This spells out how
+   to apply (C2) without refactoring the polynomial.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee5-f52d-778d-8da4-3e556bc104a4
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+Accept the technical result. The two optional clarifications would
+make the proof easier to reuse. Neither affects its validity or scope.
