@@ -1,0 +1,170 @@
+#+title: C1492 · Fable mathematical referee report on count partition search
+#+date: 2026-12-13
+
+* Cold reading and contribution
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-7432dbcb6bbc
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+I read =2026-12-13-search.org= at db0bea4a6 with the binomial theorem
+and the gap law in the same revision as named imports. I inferred a
+reader in statistical algorithms who already knows the conditional
+binomial TV problem. Given its exact partition formula, how much
+search buys both a lower certificate and a matching distribution?
+
+For N counts and smallest optimal block count r, the answer is
+$O(Nr\log(2N))$ exact block maxima and elementary operations to
+find the certificate. Afterward one computes penalized prefixes
+in $O(N\log(2N))$ work in the same model. An ordered sweep then
+uses linear numbers of scalar crossings, block evaluations and
+individual probabilities. The mechanisms are an inequality for
+nested blocks, an exchange between partitions of different sizes,
+and a separate order on the winners of the continuous envelope.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-7431273ae489
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+The useful gain is that the size of a shortest certificate controls
+how many dynamic programming layers one needs, while the decoder
+avoids an arrangement of all pairwise crossings. The first result
+alone would leave a substantial construction cost. Both concern
+conditional independent signs and exact oracles. No timing, numerical
+stability, bit complexity, optimal query bound or priority follows.
+The wide-window input is needed only to specialize the complexity.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-74303cbb8dc9
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+1. Lines 34–46. In the first ordering of the two maximizers, a
+   nonempty right extra gains through the last inner mode. If
+   clipping at a takes v beyond that mode, u must coincide with v.
+   In the reverse ordering the left extra declines from v to u,
+   since v lies at or above the first inner mode unless forced to b,
+   which would contradict u>v. The full outer block may have any
+   maximizer. A full inner block leaves no extras. The argument
+   survives exact endpoint probabilities and empty extras.
+
+2. Lines 48–62. For two feasible cuts the preceding layer adds a
+   constant to their difference, so (1) keeps a later cut ahead
+   once tied. Feasibility persists as j grows. Inclusive cut bounds
+   passed down each side of the recursion preserve the largest
+   winner. Intersect with i<j only for the current scan. Each depth
+   pays for at most N units of interval width plus one endpoint per
+   subproblem, even when all cut intervals become singletons.
+   Storing one predecessor per computed state suffices for retrieval.
+
+3. Lines 70–93. The first crossing has a strict interior edge and
+   hence creates two legal edges even at equality of right ends.
+   The x prefix contributes i−1 edges, the bridge one and the y
+   suffix h−i. The other path has i+1+(h−1−i)=h edges. This proves
+   concavity in the required direction. Every later ratio averages
+   the current ratio with increments bounded above by it. Thus a
+   plateau stops at its first point and at most min(N,r+1) layers
+   are needed, including when N=2. In the imported nondegenerate
+   setting R>0. Equal adjacent parameters would allow a merger at
+   unchanged weight and improved ratio. The union dominates the
+   assigned sum and the binomial chain bound caps it at 1+rR.
+   Hence this is a maximizing path. With U=π√m its r−1 gaps have
+   asymptotic count U/√(8 log U), yielding the stated query order.
+
+4. Lines 101–118. The index translation follows by deleting the
+   last block. A new candidate wins the intersection of suffixes
+   against all older feasible cuts. A lost cut cannot revive while
+   the domain shrinks and competitors accumulate. Complete pops
+   cost at most one per insertion in aggregate, front expiration
+   costs constant work per position, and at most one surviving tail
+   interval needs binary search. Exact equality awards the suffix
+   to the new candidate. An empty deque after popping hands over
+   the entire remaining domain.
+
+5. Lines 126–159. At b every clipped witness lies at or before b,
+   so admitting every prefix there respects the imported upper
+   envelope. Before b every active difference uses only declining
+   columns. After b a block mass is linear with nonpositive slope.
+   Thus later candidates win suffixes even across the join. The
+   zero candidate is covered by the empty prefix convention. For
+   j=m the common domain starts at b, avoiding a constant full mass
+   before b. A flat extension at b=1 is settled by the index rule.
+   One can split any crossing test at b and resolve constant pieces
+   by comparison. A tail starting before eligibility retains its
+   ineligible segment. A tie only at an excluded right endpoint
+   contributes zero length. No insertion requires a second partial
+   interval search. Pops amortize as in the discrete case.
+
+6. Lines 161–167. Sweep the largest winning prefix and assign each
+   newly reached column once. For an interval tied with zero, the
+   derivatives of all included columns are nonpositive and sum to
+   zero, hence vanish individually almost everywhere. The imported
+   extraction formula thus integrates each selected column from
+   first entry to extinction, even with tied eligibility times,
+   jumps across several indices or entry on the extension. This
+   gives the stated probability or zero for a missed index.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-742f6cd6abad
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+The ordering of the proofs is effective. Preserve the short exchange
+argument and the separate treatment of integer and continuous domains.
+An implementation reader needs the distinction between scanning a
+feasible cut range and propagating bounds to later outputs.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-742ed0716163
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+No major objection. The following independent minor points are for
+the C1492 editor at db0bea4a6. Disposition is open. The checks below
+concern the reviewed text.
+
+- FS1, lines 10–26 and 157–159. The opening inventory omits the
+  O(N) fixed-parameter block evaluations explicitly paid for later.
+  Include them up front to prevent treating each as one column.
+  Verified by counting comparisons at pops and surviving tails.
+- FS2, lines 10–18 and 88–90. Restate m≥1 and a<b from the import.
+  Otherwise the displayed mode or positive-ratio reasoning loses
+  its premise. The import already dispatches both trivial cases.
+- FS3, lines 138–140. Say nondecreasing for eligibility and winner
+  indices. Clipping gives repeated entry times and a single winner
+  can persist on a whole interval. The weak order suffices.
+- FS4, lines 12–16 and 87–88, preference. If the output is to include
+  parameter values, specify a maximizing argument returned alongside
+  W or charge its recovery for the r chosen blocks. The stated
+  partition output already follows from predecessor indices.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-742dc4247d3b
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+Accept as a private supporting proof with minor clarifications. The
+two amortization arguments and the continuous extraction close the
+gap between finding the optimal value and returning a distribution.
+I found no mathematical blocker. This recommendation covers the
+search note with its stated dependencies.
+
+* Separate calibration after the cold verdict
+:PROPERTIES:
+:ID: org:01a26e9f-f234-7158-bc8f-742c977054b1
+:ADDED: [2026-12-13 Sun 01:58]
+:END:
+
+The revised proposal in =brief.org= places mathematical statisticians
+first and algorithms readers second. My inferred reader matches the
+second. Place search after the binomial theorem as supporting material
+and keep the certificate and attaining law visible in the main route.
+The proposal leaves reconstruction literature calibration and author
+approval open. This review addresses neither priority nor an assembled
+manuscript.
