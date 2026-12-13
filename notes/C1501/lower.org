@@ -13,7 +13,8 @@ This failure occurs over a nonempty open set of moment vectors. Each
 has at least two regular inverse images, with exactly n positive
 pairwise distinct squared lengths in each, no length shared between
 them, and strictly positive unequal Gaussian eigenvalues. The two
-images have different moments of order n+3. This is a population
+images have different moments of order n+3. The exact n chamber lies inside the at-most-n model.
+This is a population
 lower bound. Sufficiency of any longer prefix requires a separate
 global argument.
 
@@ -171,7 +172,8 @@ t'(0)=1. Compare r=h and r=−h for sufficiently small h>0. They give
 exactly equal F. Both have nonzero \(\dot F\), hence the first n+2
 coordinates have invertible full Jacobian at both points. The inverse
 function theorem gives two open images containing their common output.
-Intersect them, shrinking as needed to preserve the strict inequalities
+Choose disjoint inverse neighborhoods and intersect the two images,
+shrinking as needed to preserve the strict inequalities
 below. This proves ambiguity on an open set of attainable moment data.
 
 For any of x_i, t, s, J write Δ for the value on the positive branch

@@ -136,7 +136,7 @@ coefficients gives
  I(z^{2K}P)=(-1)^K\,2b^{2K+2}U(P(bZ))
               +O(\delta)\|P\|_1 .                       \tag{7}
 \]
-Here $\delta$ uses the longer prefix. For $P=z^{2j}$ the coefficient
+Here $\delta$ uses orders one through $n+3+2K$. For $P=z^{2j}$ the coefficient
 on the right before the error is
 $(-1)^{K+j}(a_l/a_{2l})(t^l-(t')^l)/(2l)$ times two,
 where $l=K+j+1$. This equals the required power-sum difference
@@ -153,12 +153,12 @@ $(-1)^K$ for $P=Q(z)(bX+Yz)^2$ in (7). Positivity gives
 \]
 Then taking $P=z^2 Q$ gives $\int z^{2K+3}|DQ|\le C'\delta$.
 If $t=t'$ this last inequality follows directly by subtraction.
-The same interval deletion as before gives the bound on sorted
+The same middle-half estimate as before gives the bound on sorted
 squared lengths. Since $W\ge(1-r)/(2K+2)$ and $M_b\ge b^k$,
 the estimate also bounds $(\sqrt t-\sqrt{t'})^{2K+k+4}$
 by a constant times $\delta$. The first moment again handles s.
 
-For completeness the odd-only alternative uses $I(z^{2j+1})=0$
+For completeness the odd path test uses $I(z^{2j+1})=0$
 for $0\le j\le n-1$ when the prefixes agree through $2n+1$.
 Test with $\pm z\prod_i(z^2-r_i^2)$, choosing sign to match D.
 The integral is strictly positive unless the sorted lists agree.

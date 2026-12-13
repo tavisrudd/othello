@@ -46,3 +46,23 @@ Resolve whether six moments suffice at three paths. Prove sharpness
 or exhibit a counterexample. Test the broader threshold. Specify
 the population model and distinguish identification from numerical
 stability. Require independent checks before recommendation.
+
+* Proof order
+:PROPERTIES:
+:ID: org:01a26ed2-e761-77b2-be48-1f20ed097d64
+:ADDED: [2026-12-13 Sun 02:54]
+:END:
+
+- [[file:lower.org][Open ambiguity at n+2]] · [[file:astra-lower.org][independent fold review]]. The exact n chamber
+  and disjoint inverse neighborhoods are explicit.
+- [[file:upper.org][Sharp count and stability through seven paths]] · [[file:astra-upper.org][independent upper review]].
+  The two-point exponent applies on each relative neighborhood.
+  Direct comparison with the origin is Lipschitz. The guide's
+  middle-half argument simplifies the integral estimate.
+- [[file:uniform.org][Logarithmic overhead for larger lists]] · [[file:astra-uniform.org][review including the sharper margin]].
+  Incorporated the improved exponent estimate and terminology.
+- [[file:inverse.org][Univariate candidate list for every path count]] · [[file:astra-inverse.org][independent review]].
+  Clarified the finite limit and the isotropic candidate.
+- [[file:visual_proof/radial.pdf][Three-path guide]] · [[file:README.md][navigation]] · [[file:guide.org][checks]] · [[file:astra-guide.org][unaided review]].
+  The [[file:opus.org][separate algebraic example]] uses threshold 1/2 on
+  [[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]]. The guide's interior fold uses threshold one.

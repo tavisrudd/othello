@@ -175,10 +175,10 @@ a vanishing path separation or noise gap has been used.
 :END:
 
 If sorted coordinates differ by $\ell>0$ at index i, the interval
-between them has $|D|\ge1$ in its interior. Remove points within
-$\ell/[4(k+1)]$ of zero or of any $r_j$. At least half the interval
-remains. The left side of (4) is at least
-$\ell^{k+4}/(2[4(k+1)]^{k+3})$. Since $k+4\le n+3$, boundedness
+between them has $|D|\ge1$ in its interior. Each switch point lies outside this open interval.
+Its middle half therefore stays at least $\ell/4$ from every root
+and from zero. The left side of (4) is at least
+$\ell^{k+4}/(2\cdot4^{k+3})$. Since $k+4\le n+3$, boundedness
 gives $\ell^{n+3}\le C_2\delta$. Also $M\ge\beta^k$,
 $\beta\ge\sqrt t-\sqrt{t'}$ and $t-t'\ge(\sqrt t-\sqrt{t'})^2$.
 Thus (3) gives the same exponent for the noise half-gap. The

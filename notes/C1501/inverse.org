@@ -16,7 +16,7 @@ physical parameter lists. One univariate polynomial of degree at most
 $\binom m2$ contains every positive noise parameter t in the list.
 Each t admits at most one physical path multiset and noise spectrum.
 The algorithm works with zero noise, collisions and missing paths.
-The extra one covers $t=0$.
+The extra one covers $t=0$, including nonzero isotropic noise.
 
 Use only the first m observations to find candidates. Replay all
 available observations, using the [[file:uniform.org][longer prefix]] when needed for
@@ -70,7 +70,8 @@ $\sqrt{\alpha/t}$ and multiply the form by $\alpha$. Its value at
 $(X,Y)=(\cos\theta,\sin\theta)$ differs from
 $\Re(X+iY)^{d+1}$ by at most $3/5$. For each correction base v
 the term has magnitude bounded by $v|X+i\sqrt vY|^{d+1}\le v$,
-so this uses only (5) at $l=1$. The signs alternate at
+so this uses only (5) at $l=1$. Apply this estimate at the finite
+scales before passing to the subsequence limit, as in uniform.org. The signs alternate at
 $\theta=j\pi/(d+1)$ for $0\le j\le d+1$. The open arcs give
 the claimed distinct directions, with no zero at the endpoints.
 
