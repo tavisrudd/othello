@@ -1,0 +1,138 @@
+#+title: C1500 · Astra referee report on the reciprocal rule
+#+date: 2026-12-13
+
+Reviewed rule.org and its prerequisite cone.org at =1293250a5=.
+I used the model in balance.org, lines 11–33, for the adaptive claim.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a88d8c5224
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+The note determines the exact worst relative error from a finite list
+of noisy values. Its main contribution is a construction of a linear
+rule from any supporting majorant at the upper box optimum. Differentiating
+the majorant along a reciprocal curve supplies the opposite inequality.
+A single sequence of replies then selects a fixed list matching a
+deterministic adaptive policy simultaneously at every target.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a76ecdad64
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+The argument explains why one supporting plane suffices even with
+mixed coefficient signs and noiseless readings. The principle transfers
+to other positive data cones satisfying the stated hypotheses. The
+Stieltjes application allows arbitrary mass subject to finite positive
+F(1). This review assesses the mathematical argument only. It makes no
+priority judgment, algorithmic complexity claim or inference about
+randomization, prescribed mass, or an optimal choice of sample sites.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a6011796da
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+1. The prerequisite is sound. In (C2) the real part of each cross
+   product gives the matrix entry. For the converse the substitution
+   $x=-z^2$ doubles the order of a possible zero at the origin.
+   The other imaginary-axis roots have even order by the sign condition.
+   Conjugate selection and the leading coefficient give the asserted
+   real factor, and distinct poles make the generators span. Compact
+   normalization gives closure, while a small simplex about an interior
+   point survives replacing its vertices by finite conic combinations.
+   Thus mixing toward one works even for exact constraints. Reciprocal
+   congruence and the entrywise integral justify the balancing in (C3–4).
+
+2. A bounded query bounds the entire cone slice by normalization and
+   subsequence compactness. This also bounds minimizing pairs in the
+   separation argument. Scaling the cone makes the separator nonnegative
+   there. Its target coefficient cannot be positive on account of the
+   ray, or zero since both projections contain one. The sign perturbation
+   occurs in the cone alone, so zero-width intervals cause no difficulty.
+   The bound survives target duplication. Passing to a limit and using
+   the optimizer proves (R1), including endpoint saturation.
+
+3. The derivative of the slack at zero is
+   $M^2 h_g-\sum_i a_i u_i^2 h_i$. For negative prices the smallest
+   contribution uses the upper reading, so (R3) divides by $1+\eta_i$.
+   The opposite multiplier is $(1-\eta_i)/(1+\eta_i)=u_i^2$.
+   Positive prices give the inverse multiplier and zero prices drop
+   out. This proves both bounds, also when $M=1$.
+
+4. A common normalized reading $\sqrt{1-\eta^2}$ permits exactly
+   $[1/b,b]$ for the true coordinate. These intervals are nested on
+   repeats. Mixing the optimizer and its reciprocal separately toward
+   one keeps every reply legal. Determinism reproduces all choices
+   and the stop on that history. The pair may depend on the target
+   because the guarantee is pointwise in the worst case. Keeping the
+   full list and ignoring redundant readings preserves its charge.
+   With zero queries unrestricted scale gives error one by predicting
+   zero. In the stated Stieltjes model $dx/(\pi\sqrt{x})$ realizes
+   the global reference function, so the common history terminates.
+
+5. The displayed rational identity follows on clearing denominators.
+   The atom gives normalized entries $(4/3,5/3,4/3)$ in increasing
+   label order. The two normalized coefficients are $125/272$ each.
+   Dividing by the target label two gives the stated raw rule.
+   The normalized common estimate $15/17$ has relative errors $8/17$
+   at both limiting targets. The reverse witness's constant and
+   zero atom give exactly the reciprocal data.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a53fcb1216
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+The sequence from separation to differentiation to the hand example
+works well. The abstract statement would read more independently if
+it gathered the few model assumptions currently inherited by reference.
+The worked example moves briefly between normalized and raw estimates.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a4ba85aebf
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+None. I found no gap affecting the stated Stieltjes result.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a38c89de45
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+1. In the finite principle explicitly assume positive actual inputs,
+   deterministic finite stopping on every legal history, a branchwise
+   charge for the list, and unrestricted pointwise outputs. Keep global
+   realizability of the reference function as a sufficient extra
+   assumption for termination. Finite-site interior realizability alone
+   need not give one law valid for an infinite list.
+2. Justify the last supremum remark directly. Equality at the lower
+   endpoint forces $h=(3/4,3/5,3/4)$ by applying the strictly positive
+   prices to $1/h$. For labels $(1,2,4)$ the vector $(1,-3,2)$ lies in
+   the kernel of $P(h)$. Its partial fraction sum is
+   $-3z/((z+1)(z+2)(z+4))$. By (C2) a finite-site representation
+   without infinity could use only the atom at zero, whose normalized
+   entries are proportional to $(1,1/2,1/4)$. This excludes every
+   alternative representation of the lower endpoint by an actual law.
+3. Label $15/17$ as the normalized estimate and $15/34$ as the raw
+   estimate. Call (R2) an inequality.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee7-c47f-764b-956d-11a20fb16f6b
+:ADDED: [2026-12-13 Sun 03:16]
+:END:
+
+Accept as a private mathematical result with minor expository revisions.
+The supporting-plane argument establishes the advertised sharp rule,
+and the common-history proof works under the stated model. The suggested
+changes would make the assumptions and the example easier to verify
+without changing the theorem.
