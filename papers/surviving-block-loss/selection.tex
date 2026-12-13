@@ -1,0 +1,185 @@
+\section{Selecting the blocks}\label{sec:selection}
+
+The cut records what the next purchase must preserve for recovery.
+A second part of the state records progress toward full rank.
+At a fixed cut we can discard an expensive prefix if every way
+of completing its row list also completes some prefix of no greater cost.
+The replacement may depend on the completion.
+
+\subsection{Generating the next cut}
+
+Use $k=K$ for Theorem~\ref{thm:algorithm}. Whenever a smaller cap
+$k$ suffices for some optimum, substitute it for $K$ in both $S$
+and $D$ throughout this section.
+
+Process the blocks in input order, starting at the zero cut.
+Skipping a block leaves the cut unchanged. To buy a block $W$
+from cut $U$, we need all cuts $T$ of dimension at most $k$
+satisfying \eqref{eq:path}. We can generate them by working
+inside $U+W$.
+
+Choose a complement $A$ of $U\cap W$ in $U$, so that
+$U+W=A\oplus W$. The equality $T+W=U+W$ means that $T$ lies
+in this sum and projects onto $A$. The kernel of the projection
+on $T$ is $J=T\cap W$. For $a\in A$, any two lifts $a+w$ in
+$T$ give the same class of $w$ modulo $J$. This defines a linear
+map $f\colon A\to W/J$. Conversely each subspace $J$ of $W$ and
+each such map give exactly one space
+\[
+  T=\{a+w\mid a\in A,\ w\in W,\ w+J=f(a)\}.
+\]
+It remains to check $\dim A+\dim J\le k$ and $T+U=U+W$.
+The latter check matters even at the first purchase. When $U=0$
+the projection condition alone would allow $T=0$ for any $W$.
+
+Enumerating tuples of at most $b$ vectors in $W$ and taking
+their spans gives all choices of $J$ in at most $(b+1)q^{b^2}$
+attempts, allowing repetitions. For each $J$ there are at most
+$q^{kb}$ maps since $\dim A\le k$. This gives the bound $D$
+on attempts per purchase. We use reduced row bases to identify
+equal cuts.
+
+\subsection{Keeping the cheapest completions}
+
+Fix an ordered basis of each block drawn from its supplied rows.
+A label after processing $i$ blocks consists of the cut $U$,
+the accumulated price and an ordered list of $h$ independent rows
+from the purchases. Initially there is just the empty list at
+cut zero and price zero. A skip copies the label. For each legal
+purchase transition append any subset of the block basis in its
+fixed order, discarding dependent lists. Charge the block price
+once even for the empty subset. Indeed, two equal nonzero blocks
+in rank one require two purchases but only one basis row.
+For every full-rank selection admitting the allowed cuts, some
+such choices produce a basis of $V$, since the union of the
+fixed bases spans $V$.
+
+We use weighted representative families~\cite[Theorem~3]{fomin}
+at each fixed state $(i,U,h)$. Associate to a row list its
+exterior product
+\[
+   v=a_1\wedge\cdots\wedge a_h\in\bigwedge^h V,
+   \qquad d_h=\dim\bigwedge^h V=\binom rh .
+\]
+The empty product is one. Process candidate labels in nondecreasing
+order of cost. Retain a label exactly when its product increases
+the span of the products already retained in that state. Keep the
+actual row list of each retained label, even when elimination
+uses linear combinations of products.
+
+\begin{lemma}\label{lem:completion}
+If a candidate can be completed to a basis at final cut zero,
+some retained label in the same state admits the same suffix
+of transitions and row choices at no greater total cost.
+\end{lemma}
+
+\begin{proof}
+Let $z$ be the exterior product of the $r-h$ rows of the suffix.
+Wedging on the right by $z$ gives a linear functional after
+identifying $\bigwedge^r V$ with the field. It is nonzero on
+the candidate's product. If the candidate was discarded, its
+product lies in the span of earlier retained products of no
+greater cost. The functional must be nonzero on at least one of
+them. That label can follow the same cuts since the next transition
+uses only the cut and the next input block. All suffix purchases
+come after position $i$, so they incur the same additional cost.
+The nonzero final product guarantees independence at every step.
+\end{proof}
+
+\subsection{Optimization and storage}
+
+\begin{proof}[Proof of Theorem~\ref{thm:algorithm}]
+If a feasible family exists, Theorem~\ref{thm:width} gives an
+optimal one admitting the cut bound, taking an inclusion-minimal
+optimum when needed. Follow its path with row choices giving a
+basis. Lemma~\ref{lem:completion} preserves a completion of no
+greater cost through each successive layer. Conversely, a final
+label with $U=0$ and $h=r$ gives full rank, and \eqref{eq:path}
+makes every purchased block redundant. The minimum cost in that
+state is therefore optimal. An empty terminal state proves
+infeasibility.
+
+At most $d_h$ labels survive for each cut and row count. A layer
+thus holds at most $S2^r$ labels. To stay within two layers, sort
+the retained source labels once by cost. Traverse this order twice
+with two cursors. One offers skips at the stored costs. The other
+offers purchases at those costs plus the current block price.
+Merge in cost order, breaking ties arbitrarily. When a purchase
+comes next, generate its updates one at a time and immediately
+test each at its destination. All these updates have equal cost.
+We never need to store the full set of candidates.
+
+Each source label gives at most $1+D2^b$ attempts. Computing the
+$d_h$ minors of a new row list takes $d_h\operatorname{poly}(r)$
+field operations. A dense elimination test takes $O(d_h^2)$ more.
+Cut computations use polynomially many field operations in $r$.
+A balanced search tree on $(U,h)$ suffices within a layer. With
+fixed field encodings the key lengths and the logarithm of the
+layer size are polynomial in $r$ and $\log q$, since
+$S\le(k+1)q^{rk}$ by counting spanning tuples. This also bounds
+the sorting overhead per source label. Together these estimates
+give
+\[
+    mSD\,2^{O(r)}\operatorname{poly}(r,\log q)
+\]
+field and indexing operations after input reduction. The integer
+additions and comparisons involve prices no larger than the sum
+of all input prices. For bounded $q$ and $b$, the cap is
+$O(\log(r+1))$, giving $m\,2^{O(r\log(r+1))}$ operations of the
+stated kinds.
+
+The layer bound counts labels. Dense elimination at all destinations
+can use up to
+\[
+    S\sum_{h=0}^r d_h^2=S\binom{2r}{r}
+\]
+field entries for the pivot vectors. To recover a path one may
+store a predecessor and the local choices for each retained label,
+using at most $O(mS2^r)$ additional records over all layers.
+\end{proof}
+
+\paragraph{Returning only the purchases.}
+Two short lists per label suffice if we only want an optimal family.
+On buying a block, put its index on the first list if it increases
+the span of that list. Otherwise put it on the second list if it
+increases the second span. Use these lists solely for the output.
+The algorithm still charges every purchase and keeps its chosen
+rows. Each list has at most $r$ indices and can be updated by
+ordinary rank tests.
+
+The first list spans all purchases. The second spans all purchases
+outside the first. At a feasible terminal label, losing a first-list
+block therefore leaves the same span as losing it from the entire
+selection. Losing a second-list block leaves the first list intact.
+The two lists together are feasible and cost no more than the
+selection by nonnegativity. At an optimum their cost must be equal.
+
+\subsection{Checking the price}\label{sec:replay}
+
+To check feasibility, recompute the rank before and after deleting
+each purchased block. To check optimality, replay the retained
+layers starting from exactly the single initial label. Check that
+every stored label arises from a stored predecessor by a legal skip
+or purchase. Recompute its cost, list and exterior product. Require
+independence and a nonzero product even at the last layer.
+
+In the other direction, generate all legal updates from the stored
+predecessors. For each candidate product $v$ of cost $c$, check
+\[
+ v\in\operatorname{span}\{v_a\mid
+    a\text{ stored at the same destination state},\
+    \operatorname{cost}(a)\le c\}.
+\]
+The checker can insert all stored products of a given cost before
+testing candidates of that cost. The proof of
+Lemma~\ref{lem:completion} shows that an optimal completion
+survives regardless of tie choices. Compare the recomputed cost of the proposed feasible
+family with the minimum at final cut zero and row count $r$.
+The same checks certify infeasibility if this state is empty.
+
+Even in rank one the cost restriction on the span is essential.
+Take three identical nonzero blocks priced $1,1,4$ in that order.
+The first two survive a loss at cost $2$. A terminal witness buying
+the first and third instead costs $5$ and spans the very same
+exterior space. It cannot account for the cost-$2$ candidate in
+the replay.
