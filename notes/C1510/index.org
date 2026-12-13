@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1510
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 09:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 13:44]
+  Note: Two private papers and seven-plate guides passed manuscript and guide reviews. See 669bead98, f9d219ee5, db8381658 and 457bfe280. C1480 owns public preparation. Keep high-accuracy extension separate.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -25,7 +29,8 @@
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-When a detector saves the fact of each pulse but loses its sign, what distribution can we still reconstruct?
+Which single law best approximates an ordered family? What changes
+when a simulator can use private information about the target?
 
 [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][Editorial brief]] · [[file:../C1492/index.org][C1492 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1692/index.org][Ergodis C1692]].
 
@@ -49,12 +54,18 @@ Tavis approved two distinct papers on 13 December. Work in this order.
 2. [[file:2026-12-13-charter.org][private-multisampling · approved brief]] · How does joint accuracy
    change when a private sampler sees a sample instead of a law?
    [[file:private-multisampling.pdf][Assembled PDF]] · [[file:2026-12-13-multi-review.org][referee dispositions]] · [[file:multi-sources.org][attribution map]] · [[file:multi-guide.org][plate plan]].
+   [[file:private-multisampling/visual_proof/simulation.pdf][Seven-plate guide]] · [[file:2026-12-13-multi-review.org::*Guide validation and release handoff][guide validation and both release handoffs]].
    Keep [[file:2026-12-13-high-accuracy.org][the separately checked high-accuracy result]] private.
 
-* TODO Develop ordered-reconstruction from the missing-sign decoder
+* DONE Develop ordered-reconstruction from the missing-sign decoder
 :PROPERTIES:
 :ID: org:01a26fd0-9970-73ca-8131-d022f946c66e
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 13:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Use the revised recommendation and updated cost proof. Derive the three-sign optimum, then the interval algorithm and certified bit complexity. Keep the score-compression report separate. Test continuous worst cases, rather than just endpoints.

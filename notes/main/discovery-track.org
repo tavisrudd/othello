@@ -129,3 +129,18 @@ higher-order correlations when every two-point autocorrelation
 misses it? Compare one binary sensor and a three-level sensor
 on the affected triple. Evidence · Reasoned autocorrelation
 identity. Higher-order distinguishability remains an open lead.
+
+* 2026-12-13 · Where does the equal-sample transition take place?
+:PROPERTIES:
+:ID: org:01a27125-e161-719f-a855-6bdd7e2c1734
+:ADDED: [2026-12-13 Sun 13:43]
+:END:
+
+Provenance · [[file:../C1510/2026-12-13-high-accuracy.org][C1510 high-accuracy calculation]] c88657709.
+I was comparing the smooth control with the best private sampler
+at fixed sample ratios. The simultaneous approach to equality was
+incidental. At equal sizes the squared optimal radius scales as
+λ^(−2/(d+2)). Above equality the Gaussian control uses variance
+1−1/C. Does matching these scales give a crossover profile as
+C approaches one and λ grows? Evidence · Verified separate
+limits only. Status · Open lead.

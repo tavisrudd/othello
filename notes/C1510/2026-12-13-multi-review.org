@@ -99,3 +99,43 @@ The two asymptotic budget premiums are different. No joint limit
 as C approaches one with the error. Keep this new result in the
 private report outside the approved manuscript. The question came
 directly from the planned comparison with [[file:2026-12-13-two-routes.org][the smooth control]].
+
+* Guide validation and release handoff
+:PROPERTIES:
+:ID: org:01a27125-e154-7348-8976-fb08f23b6ffd
+:ADDED: [2026-12-13 Sun 13:43]
+:END:
+
+[[file:private-multisampling/visual_proof/simulation.pdf][Why Does One Ball Break into Shells?]] · [[file:private-multisampling/README.md][private navigation]] · 457bfe280.
+Seven plates follow db8381658. The cover rings are schematic.
+Fresh Astra read the guide alone and reconstructed the threshold
+equality, the obstruction to a final radius and both bounds on
+the budget premium. Minor revisions applied. Plate 1 specifies
+the infimum and worst case. Plate 7 identifies the single-ball
+class and unbounded support. For plate 5 the requested linear
+approximation label would misdescribe the plotted exponential.
+The caption now explains why the exact curve looks nearly straight.
+
+The paper and guide each reproduced byte for byte from clean builds.
+=make -C notes/C1510/private-multisampling/visual_proof check= also
+reproduced all eight page images. PDF SHA-256
+=4d50a526095a61ffdce6f92b4b2268abb0daf5e2c3a91f0ae474cd0eba015c7d=.
+Inspected every page in color and grayscale, checked title, author,
+language, numbering and eight PDF navigation targets. The standard
+accordion generator converted and verified the staged README.
+Local Firefox at 1120 and 390 px passed all images and open and
+closed jumps and returns.
+
+The prospective github.com/tavisrudd/private-multisampling gave
+HTTP 404 on 13 December. The private PDF links back to the cover.
+Before publication [[file:../C1480/index.org][C1480]] should assemble each manuscript separately
+under papers/ with its own visual_proof subtree. For this paper
+take the TeX inputs beside [[file:private-multisampling.tex][the master]], and the guide and accordion
+under private-multisampling/. For [[file:2026-12-13-ordered-review.org][ordered-reconstruction]] take
+[[file:ordered-reconstruction.tex][its own master and inputs]] and the adjacent visual_proof/ and README.md.
+Do not export the card directory. Use the public build paths and
+standard author blocks, verify each actual URL and change the private
+guide description and internal footers before regenerating. Repeat
+release reads, disclosure diff, visual checks and mirror validation.
+The two private reviews give no external priority or publication
+clearance. No public manuscript or mirror has changed in C1510.
