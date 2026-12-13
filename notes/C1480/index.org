@@ -77,3 +77,8 @@ disclosure remain open. Do not treat the inventory as release approval.
 See [[file:../main/sequence.org::*Overnight development order · 12–13 December][the overnight order]] for the three parallel paper cards and next
 branches. Follow each card for the manuscript, guide and reviewer
 decisions. Track live state with =c= in the respective repository.
+
+- [[file:2026-12-13-validation.org][Blind comparison of the three sets of manuscripts]].
+  Both fresh readers preferred each revised paper. Follow
+  [[file:../C1484/index.org][C1484]] for the statistical decision and [[file:../C1478/index.org][C1478]] for the five-observation
+  companion. The inventory remains open beyond the first three papers.

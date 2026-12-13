@@ -59,5 +59,8 @@ The [[file:../C1479/phasor-recurrences.org][private brief]] governs the first dr
 13 December · [[file:astra-review.org][Astra]] and [[file:fable-review.org][Fable]] recommended local clarifications.
 All six applied under the [[file:edit-brief.org][revision brief]]. [[file:review.org::*13 December · Local revision and freeze][Disposition and checks]]
 cover the preserved baseline =c67a40c4c= and revision =5a7b4171c=.
-Leave open for independent validation and blind comparison. No export.
+Private review scope only. No export.
 - [[file:README.md][Private accordion · PDF, thumbnails and seven plates]]
+
+13 December · [[file:../C1480/2026-12-13-validation.org::*phasor-recurrences][Both fresh readers chose the revision]].
+Private development complete. Tavis retains release and attestation.

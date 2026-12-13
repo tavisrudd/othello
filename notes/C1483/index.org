@@ -60,4 +60,7 @@ Private drafting authorized on 12 December under the
 [[file:astra-review.org][Astra mathematical referee report]].
 [[file:fable-review.org][Fable literary review]] and [[file:edit-brief.org][calibrated edit brief]] led to =09c2bdcd7=.
 [[file:editorial.org::*13 December 2026 revision][Revision checks and dispositions]] include Astra P1.
-Independent validation pending. Keep private.
+Keep private until coordinated release.
+
+13 December · [[file:../C1480/2026-12-13-validation.org::*weighted-sphere-moments][Both fresh readers chose the revision]].
+Private development complete. Tavis retains release and attestation.

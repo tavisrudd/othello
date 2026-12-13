@@ -34,9 +34,9 @@ author verification, public identity, final boundaries and release.
   reference destinations and disclosure source against skewness-peaks.
   No software experiment or external timing input. The Nix toolchain
   reports an upstream deprecation of the TeX package set.
-- [ ] Record independent first readings and calibrated findings,
+- [X] Record independent first readings and calibrated findings,
   adjudication, affected proof checks and final rendered comparison.
-- [ ] Visual QA and demo checks. Keep the visual source private.
+- [X] Visual QA and demo checks. Keep the visual source private.
 - [ ] Before export repeat checklist, disclosure comparison, landing
   page verification, accordion and mirror gates. No public URL supplied.
 
@@ -136,3 +136,40 @@ The common powers transform remains the central explanation.
   defensive sentences after the receiver example. No claim changes.
   Keep net prose growth under 5%, compare the protected material,
   rebuild and compare reader routes before closing.
+
+** Revision and validation
+:PROPERTIES:
+:ID: org:01a26e3a-527d-7501-86d2-1e3a2e878427
+:ADDED: [2026-12-13 Sun 00:07]
+:END:
+
+[[file:fable-review.org][Literary review]] and [[file:astra-review.org][mathematical review]] agree with the brief.
+Implemented the dispositions above at =4b1fb2499=. The only TeX
+changes are lede, two introductory sentences removed and the prime
+example. Source whitespace count including TeX 2615 to 2618.
+All theorem statements, claims, labels, bibliography, protected text
+and disclosure are unchanged. The README matches the abstract after
+expanding the soft-O macro. Clean rebuild and byte check passed.
+Inspected all seven pages. The independent [[file:../C1480/2026-12-13-validation.org::*phasor-moments][blind comparison]]
+supports stopping. The private scope is complete. The public export
+checklist stays open for author approval and coordinated release.
+
+** Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e3a-527d-7501-86d2-1e394895636b
+:ADDED: [2026-12-13 Sun 00:07]
+:END:
+
+- Why does normalizing lose count information? Equation (7) removes
+  the common scale. The gradient annihilates b, while the mark totals
+  in Lemma 1.1 must sum to M times the raw weight. Settled.
+- Does a nonunit at a prime inside the permitted interval refute
+  the inverse? At n=6, 11 divides −33. The signed integer quotient
+  after lifting both lists settles it. No root conditioning result.
+- Cheap extra check in [[file:opus.org][the demo note]]. Differentiate the mean again
+  in the log squared score. The variance is positive, so a collection
+  with a raised score gains mean demand under the stated law.
+- No unresolved mathematical mystery within the two theorems.
+  Real crossovers and exact output costs on the software stack are
+  experimental questions for Ergodis C1672 and C1674. No incidental
+  discovery outside the assigned proof and demonstration.
