@@ -1,0 +1,183 @@
+#+title: C1494 · Sharp output error from positive feature matching
+#+date: 2026-12-13
+
+Private technical proof. The source experiment is Packet III §2.7.
+All calculations below are analytic. No runtime or priority inference.
+
+* C1 · What is preserved
+:PROPERTIES:
+:ID: org:01a26e6d-b0eb-7451-abb6-f544ecba333f
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+For arbitrary real vector values vᵢ of diameter D choose a center q₀ and
+a fixed query subspace E of dimension h. Absorb q₀ into normalized
+weights ρᵢ proportional to pᵢ exp(q₀·kᵢ), pᵢ>0. At q₀+u, u∈E, use
+xᵢ=proj_E kᵢ minus any common shift. The output is
+\[
+ A_\rho(u)=\frac{\sum_i \rho_i e^{u\cdot x_i}v_i}
+                    {\sum_i \rho_i e^{u\cdot x_i}} .
+\]
+The same representation for another probability ν on these tokens
+allows zero weights. A deployment evaluating full logits would multiply
+the original weights by νᵢ/ρᵢ on the retained set. Just deleting tokens
+changes the model.
+
+Match the expectations under ρ and ν of all x^α(1,v), |α|≤p, p≥0.
+The feature matrix has rank c≤C=(1+dim v) binomial(h+p,p). A support
+of size at most c suffices. While retained columns are dependent, choose
+a real dependence. Its entries sum to zero by the constant row. Subtract
+the largest multiple preserving nonnegativity to remove a positive
+entry. This keeps every moment. At a shared center, partial weighted
+sums can be merged if their original mass scales are retained. Changing
+the center requires a new argument.
+
+The worst-case count for *exact matching of this feature family* is
+min(N,C) for N tokens with unconstrained values and projected keys in
+open sets. Evaluation vectors of all monomials span the full polynomial
+dual on any open set, since a polynomial vanishing there is zero. Choose
+a basis of nodes and at each choose affinely independent values. The
+tensor product columns are independent. Arbitrary smaller subsets work
+and small perturbations allow distinct keys. When N>C add distinct
+columns and choose positive weights avoiding the finite union of affine
+spans of fewer than C columns, each of dimension ≤C−2 in the affine
+hull of dimension C−1. Its relative interior is attained by positive
+weights, since a linear surjection is open onto its image. This lower
+bound applies to exact matching on a subset, with no implication for
+approximate output or unrestricted encoders. For v=x the distinct rows
+instead span degrees through p+1, hence at most binomial(h+p+1,p+1).
+This saving need not hold for values containing key components outside E.
+
+* C2 · The sharp diameter bound
+:PROPERTIES:
+:ID: org:01a26e6d-b0eb-7451-abb6-f543d7e7bb32
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+Let B≥0 bound half the logit range at an allowed query. Subtract the
+midpoint so the scalar arguments tᵢ lie in [−B,B]. Each tᵢ is affine
+in xᵢ for fixed u, so C1 still matches powers and their value products.
+For a region ||u||≤R and ||xᵢ||≤K one can take B=RK. An alternative
+is half R times the projected key diameter. Define
+\[
+ \epsilon=\min_{\deg P\le p}\max_{|t|\le B}|1-e^{-t}P(t)|.
+\]
+For B=0 the answer is zero. Otherwise this is a norm approximation in
+a finite-dimensional subspace, hence attained, with 0<ε<1 by strict
+nonpolynomiality and a sufficiently small positive constant approximant.
+Then
+\[
+ \|A_\rho-A_\nu\|\le D\epsilon .
+\]
+The same bound uses any certified relative error ε<1 in place of the
+optimum. For a larger bound the diameter alone suffices.
+
+Project the output discrepancy on a norm-one linear functional attaining
+its norm. Subtract the smallest projected value and scale by its range
+to scalar labels lᵢ∈[0,1], losing at most D. Zero range is trivial.
+Under either probability first tilt by P. Both denominators and label
+numerators agree by C1, so the label mean m is common. The remaining
+tilt e^t/P lies between 1/(1+ε) and 1/(1−ε). Thus the final odds of
+the label mean lie between the original odds m/(1−m) divided and
+multiplied by κ=(1+ε)/(1−ε). This follows by bounding the two positive
+sums for l and 1−l separately. At m=0 or 1 there is no change.
+For original odds y>0 the maximal difference is
+\[
+ \frac{\kappa y}{1+\kappa y}-\frac{y}{\kappa+y}
+ \le\frac{\kappa-1}{\kappa+1}=\epsilon
+\]
+by y+1/y≥2. The positivity and value moments jointly matter here.
+
+* C3 · Attaining the constant
+:PROPERTIES:
+:ID: org:01a26e6d-b0eb-7451-abb6-f5420983d0b7
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+Fix B>0 and a best P. There are p+2 distinct nodes tⱼ in [−B,B] and
+nonzero signed numbers σⱼ annihilating every polynomial through degree p
+such that
+\[
+ \sum_j e^{t_j}\sigma_j=\epsilon\sum_j e^{t_j}|\sigma_j|.
+\]
+Indeed on the compact set where the error has absolute value ε take
+the vectors sign(1−e^{-t}P(t))e^{-t}(1,t,...,t^p). Their convex hull
+contains zero. Otherwise the closest point of the compact convex hull
+to zero gives a polynomial perturbation with a strictly positive signed
+improvement throughout that set. By continuity a small step improves
+a neighborhood uniformly, while on the compact complement the original
+maximum was strictly smaller. Compactness of the hull and representation
+by at most p+2 points follow by eliminating affine dependencies in finite
+convex combinations, then using compactness of the simplex and node set.
+If αⱼ are the convex weights, set σⱼ=αⱼ sign(errorⱼ)e^{−tⱼ}.
+Vanishing moments require at least p+2 distinct nodes by Vandermonde
+independence. Summing the signed extremal errors gives the identity.
+
+Take one query dimension, u=1 and xⱼ=tⱼ. Give both laws node masses
+proportional to |σⱼ|. In the first use labels (1+sign σⱼ)/2, in the
+second the complementary labels. All C1 features match and their tilted
+mean difference is exactly ε. For an actual positive input with a
+reweighted subset, use (1−τ) times the first plus τ times the second
+on their union and retain the second alone, 0<τ<1. The denominators
+coincide at every query and the gap at 1 is (1−τ)ε. The retained p+2
+tokens fit the support cap 2(p+1) and are independent, since each label
+uses at most p+1 distinct nodes and its own Vandermonde rows. This proves
+sharpness as a supremum for admissible matches. It supplies no lower
+bound on a method free to choose the best subset for an input. Repeated
+projected keys with different values are allowed here.
+
+* C4 · Explicit bound and error accounting
+:PROPERTIES:
+:ID: org:01a26e6d-b0eb-7451-abb6-f54135128310
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+Interpolate exp at the p+1 roots of the scaled Chebyshev polynomial of
+the first kind. On [−B,B] their monic node product has sup norm
+B^{p+1}/2^p from cos((p+1)θ) and its leading coefficient. By applying
+Rolle repeatedly to the interpolation error minus a multiple of that
+product, the absolute error is at most
+δ=e^B B^{p+1}/(2^p(p+1)!). Thus use
+\[
+ \epsilon\le\min\{1,e^{2B}B^{p+1}/(2^p(p+1)!)\}.
+\]
+Only the proof changes. The selected tokens can still match monomials.
+For ||v||≤V, D≤2V, giving a sufficient bound smaller by factor 2^{p+1}
+than the packet's uncapped Taylor bound 4V e^{2B}B^{p+1}/(p+1)!.
+
+Off E let missed logit increments have range at most 2η across all
+tokens at this query. In C2 a full evaluation increases each odds
+factor by at most exp(2η), since common increments cancel. With both
+laws evaluated fully, the gap is at most D tanh(atanh ε + η).
+With just one full evaluation against a projected one use η/2 in
+place of η. Indeed the two extreme log odds differ by at most
+2 log κ plus 2η per full evaluation. A logistic interval of length a
+on the log-odds axis has maximum image length tanh(a/4), attained when
+centered at zero by the previous inequality. Apply an ε<1 bound here.
+Even tiny out-of-subspace distances give no such certificate without
+a bound on the missed logits. For two keys with opposite unbounded
+normal components, identical projections and labels zero and one, a
+tiny normal query can make either label dominate.
+
+For rounded feature matches take independently certified uniform bounds
+η_Z,η_N on discrepancies of the sums of P(t) and P(t)v. For instance
+expand the centered polynomial in the feature basis and sum absolute
+coefficient times the norm of each residual. With both laws positive
+and normalized and ||v||≤V, any absolute polynomial error δ gives
+\[
+ \|A_\rho-A_\nu\|\le e^B(4V\delta+\eta_N+V\eta_Z).
+\]
+Indeed true discrepancies are bounded by 2δ+η_Z and 2Vδ+η_N. Subtract
+the ratios using one true denominator ≥e^{−B} and the other true
+output bounded by V. This fallback needs no positive polynomial.
+One can add D tanh(η/2) for each full residual evaluation by separately
+bounding the effect of a tilt of log range 2η. Output arithmetic and
+rounding of stored values need their own error accounting.
+
+* C5 · A small exact control
+:PROPERTIES:
+:ID: org:01a26e6d-b0eb-7451-abb6-f540fcf04e32
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+For p=0 put projected keys at ±B. Give each key equal total mass, with
+label one at +B and zero at −B in the first law and the reverse in the
+second. Both match their mean and the gap at u=1 is tanh B. The best
+constant P=1/cosh B reaches that relative error at both endpoints.
+The mixture in C3 gives the subset version. This example also shows why
+a common mean cannot guarantee accuracy far from the query center.
