@@ -8,9 +8,9 @@
 :END:
 
 Tavis Rudd approved a standalone companion to =skewness-k3= on 12 December.
-The proposed alias is =skewness-k3-five=. No baseline PDF exists.
+The private alias is =skewness-k3-five=. No baseline PDF exists.
 Use [[file:../C1446/2026-12-12-verification.org][C1446 at 91c380302]] for the theorem, normalizations and evidence.
-The audience and placement below are proposals. Venue and release remain open.
+Use the approved private plan below. Venue and release remain open.
 
 * Reader and result
 :PROPERTIES:
@@ -59,20 +59,20 @@ remain pending. Record the exact revision, findings and resolutions here.
 :ADDED: [2026-12-12 Sat 22:56]
 :END:
 
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 * Review and revision
@@ -116,3 +116,55 @@ remain pending. Record the exact revision, findings and resolutions here.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Calibration and working decisions · 13 December
+:PROPERTIES:
+:ID: org:01a26e3a-65c3-71a3-b216-f4b904306883
+:ADDED: [2026-12-13 Sun 00:07]
+:END:
+
+Tavis Rudd owns =skewness-k3-five=. He approved the separate paper on
+12 December and authorized private drafting from this plan. Start from
+=91c380302= and its linked evidence. No prior PDF. Retain the charter's
+reader, scope and split. A short arithmetic geometry article remains
+a working venue class. No specific journal or release authorized.
+
+1. S. Brandhorst and K. Hashimoto, [[https://doi.org/10.5802/ahl.88][Extensions of maximal symplectic
+   actions on K3 surfaces]] (2021). Theorem 1.1 and the end of its proof
+   separate the classification of pairs from the table calculation.
+   §6.4, row 70a and (6.5) place a rank-three invariant lattice next
+   to the complex coordinate model. Identify that action explicitly.
+   Work out the real form and its orientation independently.
+2. M. Schütt and T. Shioda, [[https://arxiv.org/abs/0907.0298v3][Elliptic surfaces]] (2010 version).
+   The opening centers examples. Table 1, Theorem 6.3 and Lemma 7.8
+   move from valuations to components and then to sections. Keep the
+   two fibre lists short. Spend space where the 3-primary group rules
+   out the other determinant-72 lattice. Use singular in the sense of
+   §13.1 and make orientation explicit as in [[https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf][Shimada]], Theorem 1.0.5.
+3. S. Lawford, [[https://arxiv.org/abs/2609.29976v1][Exact finite-sample geometry of the Jarque–Bera
+   statistic]] (2026). The introduction distinguishes two sources of
+   singularities. Lemma 3 normalizes the sphere. Theorem 5 and the
+   quartic integral in its proof give the joint density in power sums.
+   Give the Jacobian to the marginal here and flag the switch from
+   parameter after Corollary 2 there to modulus here.
+4. J. G. Wan and I. J. Zucker, [[https://carmamaths.org/resources/jon/LatticeSums/Ksums.pdf][Integrals of K and E from lattice sums]]
+   (2014 manuscript). Formula (1) fixes the modulus. Theorem 1 uses
+   the Eisenstein correspondence before evaluating integrals. Page
+   14, (53), gives both the singular modulus and its Gamma value.
+   Separate the candidate value from the proof of the absolute scale.
+
+The decisive step is bounding the pullback on a single smooth chart.
+The squared period ratio is rational only after the second marking
+accounts for the other embedding. Expose this before local estimates.
+Keep the two double-root branches and one monodromy circuit visible.
+The arithmetic appendix supports the theorem via a rational table
+with the existing replay. No Lean coverage. Use the sibling paper's
+local evidence pattern. Omit eta products and any broader priority,
+optimal denominator or explicit isomorphism claim. Protect the
+byline, disclosure, citation and license. Hold the review gates open.
+
+Read the cited passages in the sources above and (1.7), Theorem 2.10,
+Corollary 3.4 and Theorem 4.2 of [[https://qseries.org/fgarvan/papers/alternativebases.pdf][Berndt, Bhargava and Garvan]]. The latter
+fix the cubic nome and modular normalization. [[file:../main/2026-12-12-five-sample-e-return.md][Import notes]] corroborate
+these readings. The original Shioda–Inose chapter was access limited.
+Use the precise oriented classification as stated by Shimada.
