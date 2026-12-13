@@ -17,6 +17,7 @@
 - [2026-12-13 Sun 02:33] [[file:../C1492/index.org][C1492]] — Proved and reviewed the reconstruction radius, algorithm, bit cost and guide. Ergodis C1692 and C1480 retain measurement and publication decisions.
 - [2026-12-13 Sun 02:33] [[file:../C1496/index.org][C1496]] — Private sensor proofs and visual guide reviewed and corrected. C1480 holds manuscript scope.
 - [2026-12-13 Sun 02:33] [[file:../C1499/index.org][C1499]] — Private certificate size analysis verified. C1480 retains planning. No implementation or admission change.
+- [2026-12-13 Sun 02:33] [[file:../C1495/index.org][C1495]] — Private ranking, sampling and translation results checked. Guide revised. C1480 retains scope and full DP11 comparison.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

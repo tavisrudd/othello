@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1495
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release, C1474 first transfer and Ergodis C1687. Verify dictionary recovery and the comparison with earlier signal processing.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:16]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:33]
+  Note: Private ranking, sampling and translation results checked. Guide revised. C1480 retains scope and full DP11 comparison.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1495/ only. Private proof and review work. Do not edit
 Ergodis or its demos. No manuscript before author scope approval.
 Do not assume a dedicated paper, priority, deployment or speedup.
 
-* TODO Prove sharp robustness and sampling limits for corrupted subset-sum dictionaries
+* DONE Prove sharp robustness and sampling limits for corrupted subset-sum dictionaries
 :PROPERTIES:
 :ID: org:01a26e78-be5a-73cd-aeb2-6b1ae919a043
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the adversarial threshold including sharpness for centered
@@ -76,3 +85,8 @@ sampling, with the adversarial model treated separately.
 [[file:fable-guide.org][Fable's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
 Revised guide at 6d7585c9f. The separate translation check responds
 to the reader's scope question and postdates the review.
+
+[[file:astra-translation.org][Independent translation review]] accepts the supplement for
+clean exact levels with distinct vertices. With known positive step
+signs the recovered baseline is the minimum of the compatible full
+cube. The sample itself may omit it.
