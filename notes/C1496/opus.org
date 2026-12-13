@@ -1,0 +1,104 @@
+#+title: C1496 · Exact controls for a blinded sensor panel
+#+date: 2026-12-13
+
+Private comparison brief for Opus. See [[file:proof.org][proof A–H]] at f494c08f8.
+This is a constructed diagnostic. A real application would need
+evidence for the 364-support law, the orbit symmetry and independent
+channels conditional on the entire support.
+
+* Channel fixture
+:PROPERTIES:
+:ID: org:01a26e81-cf80-70eb-a341-d25b62cd2ddd
+:ADDED: [2026-12-13 Sun 01:25]
+:END:
+
+Use the 78 labelled inputs and concurrence rows of B. Give 26 sensors
+each of magnitudes 1/8, 1/4 and 1/2. Alternate signs by input index,
+take means 1/2 and set b_i=1/2−(2/13)g_i. Both endpoints are
+admissible for both global orientations. Apply a fixed secret permutation
+of the sensors. Report the permutation only to the evaluator. Population
+pairs have joint-one probability 1/4+g_i g_j k_r/1183. Their other three
+entries follow from the means. Geometric mean gain magnitude is 1/4.
+The exact multiplicative corrections in C are 2,1,1/2 respectively.
+The corrected scaled pairs B_{ij} have absolute value |k_r|/16.
+
+* Three stress tests and a control
+:PROPERTIES:
+:ID: org:01a26e81-cf80-70eb-a341-d25a2a5f1bda
+:ADDED: [2026-12-13 Sun 01:25]
+:END:
+
+Use relation order 0,1,3,9,10,12. The field operations below apply to
+matrix products modulo two, with ordinary integer counts specified
+separately.
+
+- Two zero relations. For w=(2,4,4,3)/13 the signed values are
+  (0,−8,−10,8,−1,0). A zero edge has no sign. A row has 21 zeros
+  off the diagonal, and the absolute color eight has degree 28.
+  With X=A_1+A_9 the binary X⁴+X⁸ is A_{12}+A_9. Its support
+  intersects that of its square in A_9. Now count ordinary two-step
+  paths in A_9. Count zero singles out A_0.
+- One large merged color. For w=(19,15,60,10)/104 one gets
+  (7,−9/2,−17,7,7,−7). The 49-valent absolute color seven includes
+  A_0. The other two colors together give S. Its integer square
+  has count eight on A_9+A_{10}. The support of this pair intersects
+  its binary square in A_{10}. Its integer square then singles out A_0
+  at count zero.
+- A tie with the negative backbone. For w=(8,39,41,3)/91 one gets
+  (−20/7,−20/7,−96/7,7,7,−7). The common absolute color seven is
+  F. Its ordinary square has count 20 exactly on A_0.
+- Uniform w gives (−2,−17/2,−17/2,11,−21/4,5/4). Here the
+  isolated degree-seven color works without taking any powers.
+
+For every test withhold the global sign, then repeat revealing one
+true sign. Before orientation the two models have identical pair
+tables. In the correct orientation the population distinct ordered
+third moments after division by the three gains sum to 2376/169.
+With all signs reversed the sum is its negative.
+
+* What cannot be certified
+:PROPERTIES:
+:ID: org:01a26e81-cf80-70eb-a341-d25930ae155e
+:ADDED: [2026-12-13 Sun 01:25]
+:END:
+
+In the first test transfer h/13 from the second to the third weight,
+0<h<1. The old zero values become k_0=4h and k_{12}=−h. A coupling
+of orbit draws agrees with probability 1−h/13. On agreement use the
+same support and the same sensor randomness. Thus even the N-vector
+data laws have total variation at most Nh/13 by a union bound.
+For any fixed N the best equal-prior test of this pair of parameters
+has error at least (1−Nh/13)/2. Letting h decrease to zero proves
+that no finite N uniformly classifies the exact zero pattern at
+error below 1/2. The same perturbation breaks the ±8 tie. Geometry
+is recoverable precisely without requiring either classification.
+
+* Comparison request and stop conditions
+:PROPERTIES:
+:ID: org:01a26e81-cf80-70eb-a341-d258c4cf802a
+:ADDED: [2026-12-13 Sun 01:25]
+:END:
+
+Compare the isolated-degree rule to the merged-color recovery, first
+at the population values and then on independently drawn binary panels.
+Separate these checks.
+
+1. Compare centered log scaling on surviving entries, absolute row
+   balancing from C, and known-magnitude scaling as an oracle. Supply
+   all 3003 pairs to each. Record any zero thresholds. An empirical
+   threshold has no role in the proof.
+2. Check geometry by the labelled A_0 matrix, allowing the automorphism
+   group. Report the sup weight error, maximum relative gain error
+   after one common sign and maximum intercept error in that orientation.
+   Repeat with one known sign and with the aggregate third-moment rule.
+3. Distinguish errors from calibration, color cuts, matching and
+   orientation. Include the near-zero path above and both a dead
+   pair of sensors and shared bit flips as outside-model controls.
+   Do not score exact zero classification as a promised output.
+4. Compare the achievable errors to a simple direct threshold and
+   a calibrated baseline at the same sample budget. A failure on an
+   exact instance requires diagnosis before any statistical run.
+   Hold a real application if the support family is unsupported,
+   conditional independence fails, practical samples cannot resolve
+   the corrected colors, or known-sign calibration makes the proposed
+   comparison irrelevant. No empirical performance is claimed here.
