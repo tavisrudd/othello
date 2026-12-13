@@ -1,0 +1,94 @@
+#+title: C1490 · Two eight-path calibration lists
+#+date: 2026-12-13
+
+Private hand calculation for Opus. See [[file:proof.org][proof A–G]] at beeaa3e53.
+No implementation, benchmark or external release requested.
+
+* The controlled change
+:PROPERTIES:
+:ID: org:01a26e62-6fe5-745a-be09-69dc28bce940
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Consider a receiver model with eight fixed positive path amplitudes
+and independent uniform phases. Normalize the amplitudes to sum to one.
+Can a calibration that preserves mean received power, path count and
+recurrence width change whether the power density is smooth at 1/4?
+
+Set b=4096. For each entry d use amplitude (b+d)/(8b). Both lists use
+the same four positive offsets P. The remaining offsets are −P in case A
+and −Q in case B.
+
+\[
+ P=(1,4,6,7),\qquad Q=(2,3,5,8).
+\]
+
+Both sets sum to 18 and have square sum 102. Thus both lists are
+normalized, with distinct entries, and δ≤8/b=1/512<2^{-8}. With
+H=|Σw_j exp(iθ_j)|², averaging kills the cross terms and gives
+
+\[
+ {\mathbb E}H=\sum w_i^2=(8b^2+204)/(8b)^2
+\]
+
+in either case. This is one matched moment. For an exact positive
+control, the next one differs. The update of §G gives
+E H²=2(Σw_i²)²−Σw_i⁴. The cube and fourth-power sums for P are 624
+and 3954, those for Q are 672 and 4818. Hence E_B H²−E_A H² is
+(192b−864)/(8b)^4.
+
+* At one quarter
+:PROPERTIES:
+:ID: org:01a26e62-6fe5-745a-be09-69dbeb7a4d40
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Only a pair can reach 2b in raw units. Its offsets must sum to zero.
+A has four opposite pairs. B has none. Thus by §B the power law is
+singular at 1/4 for A and smooth there for B. Its normalized local
+Fourier coefficient is 4 or 0 respectively. The same two counts apply
+to the projection at 1/2 and the whitened sphere statistic at 2/√3.
+These are three different laws.
+
+* At one half
+:PROPERTIES:
+:ID: org:01a26e62-6fe4-77e3-81c2-a198e2809319
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Only four entries can sum to 4b. Three members of P total at least 11,
+and three of Q at least 10. Both exceed every single offset magnitude.
+A balance therefore chooses two positives and two negatives. The sorted
+pair sums are identical for P and Q, each attained once within each set.
+
+\[
+ 5,\quad7,\quad8,\quad10,\quad11,\quad13 .
+\]
+
+For example, P reaches 8 as 1+7 and Q as 3+5. Each choice of a positive
+pair determines a unique negative pair. Both cases have six balanced
+subsets, hence three complement pairs. The imported formulas of §§E–F
+give r=(256−6)/2=125 and r_T=124 for both. The scalar order for both
+is 256−70=186, but the rank at 1/2 changes from four to zero. This
+last comparison depends on the scalar result under review in C1489.
+
+* Comparison request
+:PROPERTIES:
+:ID: org:01a26e62-6fe4-77e3-81c2-a19781492bbe
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Opus can use just the two lists of integer numerators and common
+denominator 32768 as a correctness test. Independently enumerate the
+256 labelled masks per list, recording all masks at sums 8192 and
+16384. For balance retain only masks omitting the first label, checking
+that complements recover all masks. Compare against the pair lists
+above. Verify the two moments with the integer prefix update of §G,
+then derive the widths separately from the balance counts. Report raw
+counts, complement counts, moment numerators at denominators (8b)^2
+and (8b)^4, and all discrepancies. No floating tolerance is appropriate.
+
+This task checks the discrete inputs and the prefix calculation.
+It cannot validate stationary phase or the imported recurrence and
+monodromy theorems. It measures neither finite-sample distinguishability
+nor the behavior of a measured physical channel.
