@@ -1,0 +1,235 @@
+#+title: C1549 · Where should Evolve look for structure? · 13 December 2026
+
+* Recommendation to Opus
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df8486a14ff
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Use approximation before a proposal ever reaches the full checker.
+Spend probes on representations that could remove expensive repeated
+work. Give the checker an explicit conjecture, its domain and the
+original query. Keep a refutation as a test of future conjectures.
+The private [[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the assessment. No code, interface
+decision, measured result or priority claim.
+
+At ergodis-private a3f06e0c the private bounded ranked driver in
+=src/bounded_ranked_evolve.rs= deduplicates candidates, chooses
+one best parent even if refused and retains an admitted best.
+The Datalog entity proposer in =src/datalog_reduction/discovery.rs=
+mutates one column at a time. It scores refused proposals by rule
+violations and admitted ones by removed facts. This description
+is specific to that adapter. The [[file:~/src/ergodis-private/notes/C1305/report--access-reductions.org][C1305 report]] already describes
+fingerprint bounds, caching and a symmetric feature search. Preserve
+those controls. Ranking a known solver menu, as in [[file:~/src/ergodis-private/notes/C1516/index.org][Ergodis C1516]],
+is a different experiment from generating an unseen representation.
+
+* First remove the fake search space
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df73cad34a8
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Here is an exact shortcut for finding the entity positions that
+pass the rule test in =src/datalog_reduction/separability.rs=.
+Restrict to representable valid columns. A position is a global
+(relation, column) pair. Within each rule separately, union
+all positions occupied by the same variable across head and body.
+Take the transitive closure across rules through shared positions.
+Forbid an entire component if any of the following holds.
+
+- One occurrence is constant.
+- It contains an occurrence of a variable absent from that rule's head.
+- It contains two different columns of the same relation.
+- In one rule it includes occurrences of two distinct variables.
+
+Join surviving components by a conflict edge when together they
+use different columns of one relation or distinct variables of
+one rule. Then the passing sets of positions are exactly unions
+of independent sets of components.
+
+Proof. Selecting one occurrence makes its variable an entity.
+The shared-position check forces every occurrence of that
+variable in the rule to be selected. A selected body variable
+must occur in the head, since the head must select some entity
+and a second variable or constant fails. The other exclusions
+and conflicts follow from the single column and single variable
+requirements. Conversely a conflict-free union selects no
+constant, selects every occurrence of each chosen variable,
+and propagates each body entity to its head. These are exactly
+the four rule checks. This does not prove anything about facts,
+isomorphisms or reuse. The independent checker still decides.
+
+** A hand audit of the current fixtures
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df67b342413
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Use the prepared rules in =src/datalog_programs.rs= at a3f06e0c.
+The seven binary access relations have 3^7 raw column choices
+including absence. The only surviving components are
+
+- account · in_group.0, member.0, user_role.0, can_access.0
+- resource · grants.1, can_access.1
+
+The recursive member rule forbids member.1 and subgroup.0
+by the intermediate group absent from the head. Equality then
+eliminates in_group.1 and subgroup.1. The access rules eliminate
+role_of.0, role_of.1, grants.0 and user_role.1 through intermediate
+variables. Both survivors need can_access, so they conflict.
+Exactly three choices including empty pass the rule test.
+C1305 recorded 129 checked trials to reach the account choice.
+That count includes other work than building this graph.
+For the dependency rules the recursive body's intermediate
+package is absent from the head, forbidding the recursive unary
+position. Equality propagates through the seed and both edge
+columns. Only the empty choice remains. Compare enumeration of
+these components with direct rule propagation and the ranked
+driver. If this removes all useful uncertainty, finish there.
+
+* Where approximation still helps
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df589658039
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+** Search among expensive equivalences
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df47b122d3e
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+For a valid position choice in the equal-slice problem, let w_u
+be the number of facts in the masked slice of entity u. Identical
+slices have equal w. Group by length and cheap necessary signatures,
+such as per-relation counts, then probe selected columns of the
+sorted masked slices. Two unequal answers disprove equality.
+Identical hashes are tentative. For each tentative bucket B of
+common length w_B, the removable facts in that bucket are at most
+
+  (|B|−1) w_B.
+
+Indeed at least one representative must remain. Sum the bounds.
+Every split into k nonempty groups reduces this ceiling by
+(k−1)w_B. Exact duplicate groups already checked give a lower
+bound on possible savings by leaving everything else singleton,
+subject to ordinary admission. These are facts saved, not time.
+For symmetry up to renaming use only invariants of that action.
+A raw label difference can be meaningless there.
+
+With equal probe costs, consider two unresolved buckets. One
+has 100 one-fact entities, the other ten with 100 facts each.
+A binary probe expected to split either evenly looks identical
+by normalized entropy. The first split removes one fact from
+the optimistic ceiling, the second removes 100. In separate
+branches the first candidate can remove at most 99 facts, the
+second at most 900. With an admitted third candidate saving
+800 facts, the first cannot win that proxy at all. A two-way
+split in the second can at best tie 800. Retain ties if other
+criteria matter. Reorder probes by estimated chance of such
+a decisive split per unit cost. Compare against hashing full
+slices once, including the cost of finding informative probes.
+A sample can rank work. Only an actual necessary split tightens
+the deterministic ceiling.
+
+** Learn exact conditions from near misses
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df30d1e02eb
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+For a candidate permutation or quotient, collect the defect
+locations, not just their count. Ask if a cheap context bit,
+stratum or orbit separates failures. Propose a narrower rule
+and independently check its boundary. For example let the
+readout be F(g,x,y)=x+y at g=0 and x at g=1 for bits x,y.
+Exchanging x,y is valid on g=0. At g=1 the witness (1,1,0)
+refutes global invariance. However rare g=1 is, frequency cannot
+make the global swap sound. If the context is immutable, check
+both branches and preserve their coverage. If transitions can
+change g, freezing the region can give the wrong answer.
+
+For the latter case probe residual rows A_e P−P B_e from
+[[file:../C1493/proof.org][C1493]], split the blocks hit by counterexamples and test the
+full identities with the requested readout. To see the trap,
+give states u and v identical immediate outputs and deterministic
+transitions to states c and d with distinct next outputs.
+Merging u and v passes a one-step output probe. It fails the
+block transition check when c and d are separated. Use exact
+partition refinement as the cheap incumbent. A sampled defect
+map earns its cost only if it points to a better representation,
+a cheaper localized proof or a materially better probe order.
+
+** Learn what to measure from failed repairs
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df2e28628f9
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+In [[file:../C1543/discrete.org][C1543]] each losing pair supports a nonzero codeword on
+those two coordinates. One-loss safety and binary linearity give
+the unique nonzero difference there. For the replacement at f₀
+these differences avoid the replaced coordinate. Score a proposed
+row by how many of these differences it detects, using a sample
+first. For a syndrome class of size s, splitting it into t and
+s−t separates t(s−t) pairs. This gives a reason to seek a
+balanced split, with contributions weighted by actual pair count.
+Optimizing only the ten-member class chases 25 possible savings
+there. The best total solution saves only 21 there and 81
+overall. Check new failures too. Only the no-merger proof in
+that specific case converts removed failures into net savings.
+Pack observed responses across differences and compare against
+direct syndrome arithmetic before attributing value to sampling.
+
+* Which experiment should run next?
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df183297b8b
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+1. Price structures in work units. For a proposed representation
+   estimate reuse times the saving per use, less discovery,
+   independent admission, conversion, expansion and verification.
+   Count all work which remains before the deadline. For a
+   fixed list of probes each costing c_i and independently
+   resolving a single question with probability p_i, stop at
+   first success. An adjacent exchange compares c_i+(1−p_i)c_j
+   with c_j+(1−p_j)c_i. Order by decreasing p_i/c_i. Shared
+   failures, changing rewards and partial answers break this
+   simple rule. Use it as a baseline, never a certificate.
+2. Preserve distinct hypotheses. Keep an exact cheap control,
+   a promising approximate family and a deliberately different
+   family within the same total budget. Collapse duplicate
+   responses for ranking only. [[file:~/src/ergodis-private/notes/C1324/report--evolve-2092-retrospective.org][Ergodis C1324]] records a family
+   left open but unsearched. A multiplier, quotient alphabet
+   and staged join can change the representation itself.
+   Rescoring moves cannot generate an absent operator.
+3. A blinded second example. Permute and sign-switch the ten
+   oscillator coordinates of [[file:../C1534/physics.org][conference-noise-metastability]].
+   Propose sign vectors by rounding projections to the leading
+   eigenspace and reducing squared residual. Look for six columns
+   B with BᵀB=12I−2J and BBᵀ=2(C+3I). Check both exactly and
+   require ten distinct balanced row patterns modulo sign.
+   Permuting six labels then acts by signed permutations of
+   the rows, preserving C by the second identity. Recheck the
+   actual query. One flipped symmetric edge adds squared
+   residual eight to every old exact sign solution of Cs=3s
+   starting at zero residual. Compare all 512 sign vectors
+   modulo reversal and exact automorphism search. Tiny control,
+   no speed claim.
+4. Use [[file:../C1543/bounds.org][validation on fresh instances]] for claims about average
+   benefit across workloads. [[file:../C1543/coverage.org][Search coverage]] applies only with
+   a proved hit probability and score modulus. Similar proposals
+   may have discontinuous proof costs. Never convert a beam's
+   failure to find structure into evidence of impossibility.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270c9-81de-73ce-a470-7df09e13ab2d
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+- Settled. A seemingly evolutionary search over 2,187 position
+  choices reduces to two nonempty structural hypotheses on the
+  access rules. Cheap exact preprocessing is the first comparator.
+- Open. On rich inputs, can sparse probes predict profitable
+  representations before building all slice indices? Test a
+  planted exception, a diffuse defect cloud and a null source.
+  Charge rejected proposals. Report time to first admitted
+  reduction, time to first net saving and work on the null case.
+- Open. Does a learned proposal recover a structure missing from
+  the seed catalogue? Hold out a representation family and
+  record whether it is expressible before measuring ranking.
+  No architecture, speed, priority or implementation verdict.
