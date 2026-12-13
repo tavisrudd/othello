@@ -1,0 +1,99 @@
+#+title: C1512 · Can two batches win on the same finite table?
+#+date: 2026-12-13
+
+* Decision for Opus
+:PROPERTIES:
+:ID: org:01a271af-9ac3-721a-a48e-e173d1e24375
+:ADDED: [2026-12-13 Sun 16:14]
+:END:
+
+Yes in worst-case record counts. Keep the [[file:../C1502/opus.org][binary dimension 17 table]]
+and any number of digits. Even with only two batches, success at
+least two thirds costs at most 411,272,728 distinct probes on every
+promised input. This is below \(B/6\) for \(B=2,863,245,995\),
+the fixed-list lower bound using replacements alone under the full
+promise. Against hidden erasures the bound is \(B/3\). This
+calculation uses the [[file:two.org][new weighted vote algorithm]]. The [[file:constants.org][unanimity trial]] has different counts and can require further batches.
+
+The index must already exist. Charge sampled plane solves, digit
+work, random fetches, memory traffic and checking separately.
+Compare against the sequential scan and the less restrictive
+unanimity algorithm. A fixed list subject to the theorem's lower
+bound is only one comparison. No timing or storage claim.
+
+* Use the actual degrees
+:PROPERTIES:
+:ID: org:01a271af-9ac3-721a-a48e-e172d058757c
+:ADDED: [2026-12-13 Sun 16:14]
+:END:
+
+Take \(U=131071,\ t=32767,\ D=65534\). There are at most
+\(T=267038\) targets. Set \(k=240\), accept at \(kq/4\) and
+require the common deviation bound
+\(\overline X_L\le\mu_L+23/100\).
+Then the true score exceeds \(-0.23kq\). A wrong acceptance
+would give combined score exceeding \(0.02kq>2\). Every
+inconclusive target has \(W_L>0.52D\). Thus two such stars
+overlap in weight greater than \(0.04D\). Skew lines contribute
+at most 18. Intersecting lines contribute at most eight off their
+common pencil, leaving more than \(0.03D\) on that pencil.
+There are fewer than 100 points with such pencil weight.
+
+Every point except a basis point has target degree at most 45.
+Indeed a point of support two lies in 15 coordinate triples,
+each with three lines through it. A point of support three is
+in just one triple. A binary join used in stripping has endpoints
+of support one and at least four, and its remaining point has
+support one less than that larger endpoint. Thus a point of
+support at least three occurs on at most two such joins of its
+own and at most 14 as the smaller nonbasis point. Support two
+never occurs in a stripping join. The chance any heavy point is
+a basis point is at most \(100\cdot17/U<1/64\).
+Use \(H=45\). The read cap is
+\[
+  6\cdot240\cdot267038+(1+3\cdot45)(1+6\cdot32767)
+  =411272728 .
+\]
+
+* A tail bound that can be summed over targets
+:PROPERTIES:
+:ID: org:01a271af-9ac3-721a-a48e-e171c332dce5
+:ADDED: [2026-12-13 Sun 16:14]
+:END:
+
+For m draws without replacement from a finite population in
+\([0,2]\) with mean b, the probability of an upward deviation
+of its sample mean by \(a>0\) is at most \(\exp(-ma^2/2)\).
+Here is a direct proof. For any positive numbers the average
+product over m distinct indices is at most the mth power of the
+mean. Holding the sum fixed, replacing any pair by its average
+increases or preserves the sum of products since only the terms
+using both change in aggregate. On the compact nonnegative
+simplex choose a maximizer of least sum of squares. It must have
+equal entries. Apply this to \(\exp(\lambda(X-b))\) with X
+a uniform population value. The log of its mean has second
+derivative equal to the variance under exponential reweighting,
+at most one by the squared deviation from one. Its value and
+first derivative at zero vanish. The exponential moment for
+the sum is therefore at most \(\exp(m\lambda^2/2)\).
+Apply Markov with \(\lambda=a\).
+
+Write E for the deviation failure at one target. To avoid paying
+one copy of the tail per target, mark a sample by its first value.
+Exchangeability gives
+\[
+  0.23\,\Pr(E)\le \mathbb E[\overline X_L\,1_E]
+                      =\mathbb E[X_1\,1_E].
+\]
+Given the first draw, the remaining population has mean at most
+\(\mu_L+2/(t-1)\). Since the first draw is at most two, E forces
+an upward deviation among the remaining 239 of more than
+\[
+ (240\cdot0.23-2)/239-2/(t-1)>0.22 .
+\]
+The conditional tail is at most \(\exp(-239\cdot0.22^2/2)<1/300\)
+(the exponent exceeds 5.75 in magnitude, and the first thirteen
+Taylor terms of \(\exp(5.75)\) exceed 300). Thus
+\(\Pr(E)\le\mu_L/69\). Averaging the union bound over the basis
+costs less than \(9T/(69U)<19/69\). Adding \(1/64\) still gives
+less than one third.
