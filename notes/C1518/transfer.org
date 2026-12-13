@@ -138,8 +138,9 @@ in s=1−1/t, starting at zero. On [s_i,s_{i+1}) the negative
 term −s U²L/(1−s) can only decrease. Growth of the positive term
 is at most (s_{i+1}−s_i) R² ‖K‖_op in operator norm. Include the
 last interval ending at one without evaluating the singular endpoint.
-Thus the largest sampled eigenvalue underestimates D² by at most
-mesh times R² ‖K‖_op, plus any certified eigensolver error.
+If M is the computed maximum, ε a uniform absolute eigenvalue
+error and B a certified upper bound on ‖K‖_op, report the interval
+[max(0,M−ε), M+ε+mesh R² B] for D².
 This exact per-head test does not produce a common linear map.
 
 * Sharpness at fixed head norm · referee observation

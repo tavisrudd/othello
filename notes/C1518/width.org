@@ -1,0 +1,86 @@
+#+title: C1518 · Exactly how many features can joint improvement require?
+#+date: 2026-12-13
+
+* Sharp width for every number of objectives
+:PROPERTIES:
+:ID: org:01a26fe1-cdad-74b6-8cb6-eb28a05bf965
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Use the [[file:astra.org::*Joint criterion and width][common support and ridge parameterization]] at eb0544c68.
+Fix a dictionary of width p≥1, and m≥1 differentiable convex
+prediction losses. Among instances admitting simultaneous strict
+improvement the largest minimum number of appended features is
+
+  min(p, floor((sqrt(8m+1)−1)/2)).
+
+The claim concerns some strict improvement in every objective.
+It imposes no prescribed size of gain. The worst cases below use
+disjoint query groups evaluated against a single teacher.
+
+* Preserve the optimal first-order margin
+:PROPERTIES:
+:ID: org:01a26fe1-cdad-74b6-8cb6-eb27fefb46f4
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Take the trace-one optimizer X in the joint criterion with γ>0.
+Whenever its rank k has k(k+1)/2>m, choose the nonzero symmetric
+perturbation supported on its image and orthogonal to the m score
+matrices as in the proof. Choose its sign to have nonpositive trace.
+It then has a negative eigenvalue. Move to the first rank drop.
+The m positive scores remain fixed and trace has not increased.
+The new matrix cannot be zero. Renormalizing therefore preserves
+or increases every score. Since γ was optimal the minimum remains γ.
+Repeat. This also recovers the width upper bound without sacrificing
+the margin. Use a short step for the actual nonlinear objectives.
+
+* A family that needs all those features
+:PROPERTIES:
+:ID: org:01a26fe1-cdad-74b6-8cb6-eb268c20ba9d
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Write r for the claimed number, d=r(r+1)/2. Start in r dimensions.
+Take the r coordinate unit vectors and all normalized sums of two
+distinct coordinate unit vectors. For each such vector v_j put
+B_j=I+v_j v_jᵀ. These d positive definite matrices form a basis
+of real symmetric matrices. In a vanishing combination the trace
+forces the coefficients to sum to zero. The off-diagonal entries
+then kill the pair coefficients and the diagonal kills the rest.
+
+Use the trace-dual basis L_j, so ⟨L_i,B_j⟩ equals one for i=j
+and zero otherwise. Requiring ⟨L_j,Z⟩>0 for all j forces
+
+  Z = Σ_j ⟨L_j,Z⟩ B_j
+
+to be positive definite. Conversely the sum of all B_j has positive
+scores. Scale it down to fit the cap and obtain strict improvement.
+
+Realize these scores with unit ridge penalty and metric cap, identity
+student kernel, r support rows and d disjoint groups of r query rows.
+Give each block the same identity dictionary. As in the [[file:astra.org::*A realizable third goal that forces width two][three-group example]]
+the fitted map on each group is Z/3. A teacher with identity support
+features and group features 2L_j has fitted map L_j. The loss
+‖L_j−Z/3‖²_F/2 therefore has improvement gradient L_j/3 at zero.
+One may take identity support labels. This construction uses no
+freedom to prescribe an unattainable teacher.
+
+Repeat objectives if m>d. For p>r pad the dictionary with zero
+columns. The first r principal block of any improving Z must
+still have rank r, and the inverse metric transformation preserves
+rank. These two operations cover every m and p.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fe1-cdad-74b6-8cb6-eb257dd29f13
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Two losses always admit one direction if feasible. Three can
+need two. Six can need three. The jump occurs exactly when enough
+linear tests can force a whole positive definite block. The result
+does not require an empirical explanation of representation convergence.
+With a change of training rows see [[file:two-supports.org][the separate obstruction]].
+A prescribed gain, general retraining or unseen tasks requires a
+different argument. No priority or practical gain is established.
