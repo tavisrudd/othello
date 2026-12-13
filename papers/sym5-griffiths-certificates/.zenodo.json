@@ -1,0 +1,24 @@
+{
+  "title": "Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants",
+  "description": "We prove that for all but finitely many j in a fixed number field with a real place or a place of odd local degree above 3, every elliptic curve E over a number field of that invariant has infinite-dimensional symmetric-fifth summand in the rational codimension-three Griffiths group of its fifth power over both the algebraic closure of the rationals and the complex numbers. We characterize the fields where degree-one certificates suffice outside a finite set, count obstructions by height and prove two limiting densities of certificate primes for rational j.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "algebraic cycles",
+    "Griffiths groups",
+    "elliptic curves",
+    "Galois representations",
+    "modular curves",
+    "Chebotarev density"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

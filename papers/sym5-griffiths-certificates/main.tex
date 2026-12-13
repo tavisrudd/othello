@@ -1,0 +1,1107 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants},
+ pdfauthor={Tavis Rudd},pdfsubject={Number fields and densities of certificate primes}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\C}{\mathbf C}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\GK}[1]{\operatorname{Gal}(\overline{\Q}/#1)}
+\newcommand{\Gr}{\operatorname{Griff}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\low}{\underline\delta}
+\newcommand{\upp}{\overline\delta}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{Symmetric-Fifth Griffiths Groups\\for Algebraic \(j\)-Invariants}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that if a number field \(F\) has a real place or a place of odd
+local degree above \(3\), then for all but finitely many \(j\in F\) and
+every elliptic curve \(E\) over a number field with invariant \(j\), the
+symmetric-fifth summand of the rational Griffiths group of codimension-three
+cycles on \(E^5\) is infinite-dimensional over both \(\overline\Q\) and \(\C\).
+This condition on \(F\) is exact for obtaining certificates at a positive
+lower density of primes. A conic detects the obstruction, and ramification
+forces independent sign choices above the lines of \(E[3]\).
+We count the obstructed parameters by height. For rational \(j\), the lower
+and upper densities of certificate primes tend to \(3/16\) or \(3/8\) as
+height grows, according as \(E[3]\) has a transitive or intransitive
+Galois action on its lines.
+\end{abstract}
+
+\section{Which fields admit certificates?}\label{sec:intro}
+
+What happens to the symmetric-fifth Griffiths group when the field of
+the \(j\)-invariant has no real place? Compare \(\Q(\sqrt{-2})\) and
+\(\Q(i)\). Over the first field a local test proves infinite-dimensionality
+for all but finitely many \(j\). Over the second, infinitely many \(j\)
+fail the test at \emph{every} prime. The difference is that \(3\) splits
+in the first field and is inert in the second.
+
+For \(L=\overline\Q\) or \(\C\), write \(\Gr^3(E_L^5)_\Q\) for homologically
+trivial codimension-three cycles modulo algebraic equivalence, with
+rational coefficients. With \(O\) the origin of \(E\), put
+\[
+ \pi_1=\Delta_E-O\times E-E\times O,\qquad
+ \Pi=\left(\frac1{120}\sum_{\sigma\in S_5}\sgn(\sigma)\sigma\right)
+       \circ\pi_1^{\otimes5}.
+\]
+Permuting degree-one classes introduces a sign, so this correspondence
+selects \(\Sym^5 H^1(E)\) in degree five.
+
+\begin{theorem}\label{thm:cycles}
+Let \(F\) be a number field with a real place or a place \(v\mid3\) for
+which \([F_v:\Q_3]\) is odd. Outside a finite subset of \(F\), every
+\(j\in F\) has the following property. For every elliptic curve \(E\)
+over a number field with \(j(E)=j\),
+\[
+ \dim_\Q \Pi\Gr^3(E_L^5)_\Q=\infty
+ \qquad (L=\overline\Q,\ \C).
+\]
+\end{theorem}
+
+The field \(F\) bounds the parameters. The cycles may require extensions
+of arbitrarily large degree. The method starts with one good reduction
+of an auxiliary curve. To find it we need an element of Galois that
+exchanges two lines in \(E[3]\) and fixes the other two. Over \(\Q\)
+complex conjugation does this. Over a general field we can decide whether
+such a transposition exists by comparing two quadratic characters.
+
+\subsection{The test at a root}
+Work inside \(\overline\Q\subset\C\). Put
+\[
+ P_j(W)=(W+27)(W+3)^3-jW,\qquad
+ J_3(w)=\frac{(w+27)(w+3)^3}{w}.
+\]
+For each root \(w\) of \(P_j\) put \(k=\Q(j)\) and \(K=k(w)=\Q(w)\).
+A degree-one place \(v\mid p\) means \(K_v=\Q_p\).
+We count \(p\) if at some such place \(w\) is integral and
+\((p,w\bmod v)\) is an \(\ell\)-certificate for a prime \(\ell\nmid30\).
+The precise local conditions are recalled in Section~\ref{sec:test}.
+
+The link to cycles comes from \emph{Infinite-Dimensional Symmetric-Fifth
+Griffiths Groups for Almost All Elliptic Curves over \(\Q\)}
+\cite[Definition~4.1 and Theorem~4.2]{density}. In the case used here,
+if the root model \(R_w\) of invariant \(j\) is non-CM and \(w\bmod v\ne5\),
+one such certificate gives the conclusion of Theorem~\ref{thm:cycles}
+at \(j\). Indeed one takes the parameter \(w\) itself on the residue
+cycle, with return offset zero. The theorem produces independent
+spaces of cycle classes of unbounded dimension, whose direct sum
+injects after extension to \(\C\). It allows any number field \(K\).
+
+The paper \emph{Infinite-Dimensional Symmetric-Fifth
+Griffiths Groups for All but Finitely Many Rational \(j\)-Invariants}
+\cite[Theorem~1.1]{exceptional} proves the cofinite result over \(\Q\)
+and ends with the question about fields
+without real places. The following criterion answers it for certificates
+at the roots of \(P_j\). Densities of rational primes are natural
+densities relative to all rational primes, with lower and upper limits
+when necessary.
+
+\begin{theorem}[Field criterion]\label{thm:fields}
+Fix a number field \(F\). For \(j\in F\) test the following conditions
+in \(k=\Q(j)\).
+\begin{align}
+ &\sqrt{-3}\in k, \label{eq:constant}\\
+ &j=t^3,\qquad (t+6)^2+3s^2=-108
+       \quad\text{for some }t,s\in k. \label{eq:conic}
+\end{align}
+If either holds, no root supplies a certificate at any degree-one
+place, even after extending its field or varying \(\ell\).
+
+There is a prime \(\ell\) depending only on \(F\) such that, apart from
+finitely many \(j\in F\), whenever both conditions fail, a single root
+\(w\) supplies \(\ell\)-certificates over a set of rational primes of
+positive lower density. The conclusion about cycles holds at every
+such \(j\) outside the finite set.
+
+Consequently certificates occur with positive lower density for all
+but finitely many \(j\in F\) if and only if
+\[
+            \B:\quad X^2+3Y^2+3Z^2=0
+\]
+has no \(F\)-point. Equivalently, the quaternion algebra \((-1,-3)\)
+is nonsplit over \(F\), or \(F\) satisfies the local hypothesis of
+Theorem~\ref{thm:cycles}.
+\end{theorem}
+
+The obstruction concerns the test alone. In particular, the dimension
+of the cycle group at an obstructed \(j\) remains undecided by this
+argument. Testing in \(F\) can give a wrong answer even for rational
+\(j\). For instance \(t=-6,\ s=6i\) gives \(j=-216\) in
+\eqref{eq:conic} over \(\Q(i)\), but neither obstruction holds over \(\Q\).
+
+\subsection{How often does the test succeed?}
+There are two counts. Write \(H\) for absolute multiplicative Weil
+height and \(d=[F:\Q]\). When \(\B(F)\ne\varnothing\) and
+\(\sqrt{-3}\notin F\), the number of failures up to height \(B\) has
+order \(B^{d/3}\) among order \(B^{2d}\) parameters
+(Theorem~\ref{thm:height}). Thus in \(\Q(i)\) the loss has order
+\(B^{2/3}\) among order \(B^4\).
+
+For the second count let \(j\in\Q\). Write \(A(j,S)\) for the set of
+rational primes counted at any root with \(\ell\in S\), and \(A(j)\)
+when all coefficient primes are allowed. Count a prime once, regardless
+of the number of places or coefficients that work.
+
+\begin{theorem}[Two limiting densities]\label{thm:limits}
+Put
+\[
+ D(j)=
+ \begin{cases}
+ 3/16 &\text{if \(P_j\) is irreducible over \(\Q\)},\\
+ 3/8  &\text{otherwise}.
+ \end{cases}
+\]
+For every \(\epsilon>0\) there is a finite set \(S\) of coefficient
+primes such that for all but finitely many \(j\in\Q\)
+\[
+ (1-\epsilon)D(j)\le\low A(j,S)
+       \le\upp A(j)\le D(j).
+\]
+For any prescribed integer \(r\ge1\) one may require \(r\) distinct coefficients
+from \(S\) at the same root and place in the lower bound.
+\end{theorem}
+
+Thus along either stratum both densities of \(A(j)\) tend to the
+indicated fraction as \(H(j)\to\infty\). The finite exceptional set
+can depend on the accuracy. The theorem gives no equality at an
+individual \(j\). Section~\ref{sec:count} proves the analogous result
+for prime ideals of \(\Q(j)\) and explains the effect of projection
+to rational primes.
+
+\subsection{Four lines and two signs}
+Label the lines \(1,2,3,4\). The three partitions record how to group
+them in pairs. Independently, each line has three lifts to cyclic
+subgroups of order nine. Each lift carries two sheets.
+\[
+\begin{array}{cc}
+ \text{opposite pairs}&\text{cyclic orders up to rotation}\\[3pt]
+ 12\mid34 & 1324,\ 1423\\
+ 13\mid24 & 1234,\ 1432\\
+ 14\mid23 & 1243,\ 1342
+\end{array}
+\qquad\qquad
+\begin{array}{c}
+ \text{six sheets over line \(1\)}\\[4pt]
+ \begin{array}{ccc} h_1&h_2&h_3\\
+    +\ \ - & +\ \ - & +\ \ -
+ \end{array}
+\end{array}
+\]
+On the left are the orientations of a square with labelled vertices,
+as in the necklace description of Rebolledo and Wuthrich
+\cite[Introduction]{rw}. Reversal preserves the opposite pairs.
+On the right the signs distinguish the sheets over each lift.
+The partition fixed by a cyclic group of order four gives the conic
+in \eqref{eq:conic}. Once there is a transposition, say \((34)\), it
+fixes one lift over line \(1\) and one over line \(2\). At either
+fixed lift we want Frobenius to exchange the two sheets.
+
+Why can we prescribe both signs? A missing sign forces ramification
+on a quotient of the sheet cover. Four branch values bring the
+Euler characteristic to zero in the borderline case. The fibres at
+\(0\) and \(\infty\) then force genus at least three, so Faltings'
+theorem gives all signs outside a finite set. The two exchanges now
+have probability \(1/2\) each, independently. At least one occurs
+with probability \(3/4\). To approach this bound we vary the
+coefficient prime while holding the sheet action fixed.
+
+For comparison, Shnidman and Sweeting prove infinite rank on \(E^3\)
+for a height-density-one set of rational Legendre parameters
+\cite[Theorem~C]{ss}. Their discussion before Theorem~13.2 mentions
+odd residue degree above three for that argument. They also prove
+rank at least one on \(E^3\) for a height-density-one set of parameters
+in a twisted family over a number field \cite[Corollary~C]{sf}.
+Taking an exterior product with \(E\) and a point to pass to \(E^5\)
+gives zero under \(\pi_1^{\otimes5}\).
+
+The arithmetic of individual exceptional curves over \(\Q\) is studied
+in \emph{Three-Adic Images and the Level-Three Exceptional Curves of the
+Symmetric-Fifth Griffiths Problem} \cite[Corollary~2]{level}.
+Here we need finiteness of the parameters with missing signs.
+We neither determine the rational points of those quotients nor obtain
+an effective height threshold.
+
+\section{The transposition and the conic}\label{sec:conic}
+
+Suppose \(j\ne0,1728\) and take any elliptic curve of invariant \(j\)
+over \(k=\Q(j)\). The roots of \(P_j\) correspond equivariantly to
+the four lines of \(E[3]\) by \cite[Lemma~3.4]{density} and
+\cite[Lemma~6.1]{exceptional}. Twisting acts by scalars on torsion,
+so the action on lines depends only on \(j\). Write \(D\le S_4\) for
+its image. Under \(\PGL_2(\F_3)=S_4\) the sign is the determinant
+modulo three, since \(\PSL_2(\F_3)=A_4\). By the Weil pairing this is
+the cyclotomic character \(\chi_3\).
+
+The modular curves behind the test are explicit. Caraiani and Newton
+\cite[Proposition~7.1.3(1),(3)]{cn} give the map \(J_3\) for a line
+and \(j=t^3\) for the normalizer of a nonsplit Cartan at three.
+In the proof of their Proposition~7.2.1, p.~98, they give the Cartan
+cover itself as \(y^2=-3(t^2+12t+144)\). Setting \(y=3s\) gives
+\eqref{eq:conic}. The normalizer preserves the opposite pairs, while
+the Cartan preserves an orientation. The following derivation by
+the quartic resolvent explains why the test needs the second cover.
+
+\begin{lemma}\label{lem:transposition}
+The group \(D\) has no transposition precisely on the union of
+\eqref{eq:constant} and \eqref{eq:conic}. When \(\sqrt{-3}\notin k\),
+the obstruction is equivalent to \(D\) being cyclic of order four.
+\end{lemma}
+
+\begin{proof}
+The sign is trivial precisely in \eqref{eq:constant}. Otherwise, if
+there is no transposition, there must be a four-cycle. The possible
+orders are \(4,8,12,24\). A Sylow two-subgroup of \(S_4\) contains
+transpositions, and the index-two subgroup is even. This leaves
+the rotations of a square. They preserve the partition into opposite
+pairs. We identify this subgroup by its action on the two blocks.
+
+Write \(u=w+9\). The quartic becomes
+\[
+ u^4-216u^2+(1728-j)u+9j-3888.
+\]
+For a partition let \(z\) be the square of the sum in either block.
+The two sums are opposites. Factoring as
+\((u^2-au+b)(u^2+au+c)\) gives \(z=a^2\),
+\(b+c=z-216,\ a(b-c)=1728-j,\ bc=9j-3888\). Hence
+\[
+ z^3-432z^2+(62208-36j)z-(1728-j)^2=0.
+\]
+The three partitions have distinct sums up to sign, since equality
+would identify two roots. Substitution gives the three solutions
+\[
+ z=t^2+12t+144,\qquad t^3=j,\qquad (t-12)z=j-1728.
+\]
+The last identity recovers \(t\) from \(z\). In particular a partition
+is defined over \(k\) exactly when its corresponding \(t\) lies in \(k\).
+
+On the order-eight stabilizer of the partition, the character
+exchanging the blocks acts on \(a=\sqrt z\). Its equalizer with the
+sign has order four, since a transposition within one block separates
+them. It contains the four-cycle rotating the square with these
+opposite pairs. Thus the equalizer is exactly the rotation group.
+As the sign on \(D\) is nontrivial, equality of the two characters on
+\(D\) means \(k(\sqrt z)=k(\sqrt{-3})\), or \(z=-3s^2\) for \(s\in k\).
+Completing the square gives \eqref{eq:conic}. Conversely this equality
+puts \(D\) inside the rotations, and its odd element generates them.
+\end{proof}
+
+On either locus every line stabilizer in \(D\) is even, since an odd
+permutation fixing a letter would be a transposition. For every root
+\(w\), the character \(\chi_3\) is therefore trivial on \(\GK K\).
+Thus \(\sqrt{-3}\in K\). Neither \(K\) nor any extension embeds in
+\(\Q_p\) for \(p\ge5\) with \(p\equiv2\bmod3\), as \(\Q_p\) then
+has no primitive cube root of unity. This proves the negative assertion
+of Theorem~\ref{thm:fields}, even at primes ramified in a normal
+closure. The two excluded values \(0,1728\) are rational and satisfy
+neither obstruction.
+
+\begin{proposition}\label{prop:local}
+The conic \(\B\) has no \(F\)-point exactly when \(F\) has a real
+place or a place of odd local degree above \(3\).
+\end{proposition}
+\begin{proof}
+A point at \(Z=0\) gives \(\sqrt{-3}\). Otherwise on setting \(Z=1\)
+we ask whether \(-3\) is a norm from the quadratic algebra obtained
+by adjoining \(\sqrt{-3}\). Since \(3\) is a norm, this is the norm
+test for \(-1\), equivalent to splitting of \((-1,-3)\). It also
+holds when the algebra is split. The substitution
+\((X,Y,Z)=(t+6,s,6)\) gives exactly the affine equation
+in \eqref{eq:conic}.
+
+Apply Hasse--Minkowski. A real place obstructs a point. Away from
+\(3\) at finite places, adjoining a primitive cube root of unity
+is split or unramified. In the unramified case every unit is a norm,
+also in residue characteristic two. Lift a solution of the residue
+norm equation and correct it one power of the uniformizer at a time
+using surjectivity of the residue trace.
+
+At \(v\mid3\) let \(e,f\) be the ramification index and residue degree.
+If \(f\) is even, \(-1\) is a square by Hensel's lemma. If \(e\)
+is even, \(-3\) is a unit times a square and again the quadratic
+algebra is split or unramified. If both are odd, the valuations of
+\(x^2\) and \(3y^2\), when nonzero, have opposite parity. In
+\(x^2+3y^2=-1\) the minimum must be zero, so \(x\) is a unit and
+\(3y^2\) reduces to zero. This would make \(-1\) a square in
+\(\F_{3^f}\), which is impossible.
+\end{proof}
+
+It is the local degree \(ef\) that matters. For instance
+\(\Q(\sqrt{-3})\) has residue degree one at three but ramification
+index two, and contains the forbidden constant.
+For an imaginary quadratic field the local condition is therefore
+splitting of \(3\). The polynomial \(X^2+2\) has two simple roots
+modulo \(3\), whereas \(\Q(i)\) has the point \((0:i:1)\) on \(\B\).
+To infer infinitely many failures from a point we must still check
+that the resulting \(j\)'s generate the right field. We do this
+by counting them in Section~\ref{sec:height}.
+
+\section{Ramification forces all eight signs}\label{sec:signs}
+
+We recall the cover from \cite[Lemmas~6.1--6.3, 7.1 and
+Proposition~7.4]{exceptional}. Write \(J\) for the variable on the
+\(j\)-line. The order-nine subgroups over the line of \(w\) are
+given by \(y(h)=w\), where
+\[
+ q=h^2+9h+27,\qquad x(h)=h^3/q,\qquad y(h)=hq=(h+3)^3-27.
+\]
+The map \(h\mapsto J_3(y(h))\) is \(X_0(9)\to X(1)\). Set
+\[
+ J_1(w)=\frac{(w+27)(w+243)^3}{w^3},\qquad
+ \delta_0(w)=\frac{-2(w-5)(w^2-486w-19683)}{w+243}.
+\]
+For \(J'=J_1(y(h))\) the two sheets over \(h\) are the square roots of
+\[
+ \Delta(h)=5J'\bigl(J'-J_1(5)\bigr)\delta_0(y(h))\delta_0(729/x(h)).
+\]
+The norm of \(\Delta\) down to the \(w\)-line is a square. Choose
+the labels over each triple so that the product of the three sheets
+labelled \(+\) is the same rational function of \(w\). Each line \(L\) then
+contributes a plane of possible sign changes,
+\[
+ M_L=\{(a,b,c)\in\F_2^3:a+b+c=0\},\qquad
+ M=\bigoplus_L M_L,\qquad G=\PGL_2(\Z/9\Z).
+\]
+The three nonzero vectors of \(M_L\) each flip two pairs of sheets.
+We call these vectors flips and index them by the position omitted.
+
+The following monodromy data are the inputs from
+\cite[Proposition~7.4 and \S7]{exceptional}. They use the square-class
+and branch calculations there. The Galois closure \(\Omega/\Q(J)\)
+on the \(24\) sheets has group \(\Gamma=M\rtimes G\), where \(G\)
+permutes positions. Its constant field is \(\Q(\sqrt{-3})\) and
+the geometric group is the kernel of the mod-three sign. At four
+distinct additional branch values the inertia generators are flips.
+At \(1728,0,\infty\) they are conjugate, up to inversion, to
+\(S,ST,T\) acting without sign changes, where
+\[
+ S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+Only the latter two branch values will be needed for a lower bound
+on the remaining ramification.
+
+\begin{theorem}[Missing signs]\label{thm:genus}
+For \(H\le\Gamma\) let \(X_H\) be the smooth projective curve with
+function field \(\Omega^H\). If \(H\) surjects onto the constant-field
+group and \(M\not\subset H\), then \(g(X_H)\ge3\).
+\end{theorem}
+
+\begin{proof}
+Let \(P\) be the image of \(H\) in \(G\), \(N=H\cap M\),
+\(m=[M:N]\ge2\), and \(b=[G:P]\). Consider the tower
+\[
+ X_H\xrightarrow{\ m\ } B=X_{M\rtimes P}
+          \xrightarrow{\ b\ }\PP^1_J .
+\]
+Both curves are geometrically connected by the assumption on
+constants. We work geometrically. The geometric group is transitive
+on the same coset sets as the arithmetic group, so we may compute
+inertia there.
+
+\emph{The four extra fibres.}
+Let \(R\) be the flips outside \(N\). It is nonempty because the
+flips span \(M\). Conjugation by \(H\) on \(M\) factors through \(P\),
+so \(R\) is \(P\)-stable. The translates \(gR\), indexed with
+multiplicity by \(gP\in G/P\), cover each of the twelve flips the
+same number \(a\) of times by transitivity. Thus
+\(b|R|=12a\) and \(a\ge1\).
+
+A flip fixes each base coset \(gP\). On the \(m\) points above it
+the action is translation by its class in \(M/gN\), where \(gN\)
+denotes the image of the subspace under \(g\). Indeed \(M\) acts
+transitively on this fibre with stabilizer \(gN\). Exactly \(a\)
+fibres have nonzero translation, each contributing \(m/2\) to the
+relative ramification. Summing over the four values gives
+\begin{equation}\label{eq:hurwitz}
+ 2g(X_H)-2=2m\bigl(g(B)-1+a\bigr)+R_{\rm mod},
+\end{equation}
+where \(R_{\rm mod}\) is the relative contribution above \(0,1728,\infty\).
+If \(a\ge2\) or \(g(B)>0\), the right hand side is at least four.
+
+\emph{The borderline partition.}
+For \(a=1\) the translates partition the twelve flips. A part meeting
+a triple of flips contains at least two of them, since any two in the
+corresponding subspace would force the third into it. Thus each
+triple lies wholly in one part. This gives a block system on four
+lines for \(S_4\). A two-line block would meet a translate in just
+one line. Hence \(b=1\) or \(4\), and \(P\) is \(G\) or the full
+stabilizer of one line, respectively. Call a line active at \(gP\)
+if its triple lies in \(gR\). All lines are active for \(b=1\).
+For \(b=4\) just the line labelling the coset is active.
+
+On an active line the three flips have distinct nonzero images in
+\(M/gN\), since the sum of any two is the third. If an inertia
+generator has a base orbit of length \(e\), its \(e\)-th power
+acts on one fibre by an affine permutation. Its linear part is the
+action by conjugation on the translation group \(M/gN\), irrespective
+of the choice of origin. The cycles of this return permutation give
+the relative ramification indices over that point of \(B\).
+In particular, if a power of the return cycles the three active
+flips, its linear part has order divisible by three. The return then
+has a cycle of length at least three and contributes at least two.
+
+\emph{Two returns.}
+At zero, \(ST\) fixes one line modulo three and cycles its three
+lifts. A fixed lift would give an eigenvalue modulo nine satisfying
+\(X^2-X+1=0\), impossible since \(-3\) is no square modulo nine.
+Take the fixed base coset with this line active. The return contributes
+at least two.
+
+At infinity take the coset with the line through \((0,1)\) active.
+Its orbit under \(T\) has length \(e=1\) or \(3\). The power \(T^3\)
+cycles the lifts \((3u,1)\) for \(u\in\F_3\), and is a power of
+the return \(T^e\). This contributes at least two more. Now
+\(R_{\rm mod}\ge4\) in \eqref{eq:hurwitz}, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+Fix a number field \(k\) omitting \(\sqrt{-3}\). Outside finitely
+many \(j\in k\) the specialized sheet group over \(k\) contains \(M\).
+Over the splitting field of the twelve positions the sign extension
+then has degree \(2^8\).
+\end{corollary}
+\begin{proof}
+Base change to \(k\) preserves the geometric group and the full
+constant quotient, hence the arithmetic group. At an unbranched
+\(k\)-point the specialization group \(H\) surjects onto the
+constant quotient. It fixes the coset \(H\) on \(\Gamma/H\), so
+the point lifts to \(X_H(k)\). For each \(H\) missing signs this
+set is finite by Theorem~\ref{thm:genus} and Faltings' theorem
+\cite{faltings}. There are only finitely many subgroups.
+\end{proof}
+
+\section{From a fixed line to a certificate}\label{sec:test}
+
+We return to \(k=\Q(j)\). Before using the sign calculation, discard
+\(0,1728\), the branch values, and the \(j\)-images of any of the
+following degeneracies, over \(\overline\Q\):
+\[
+ w\in\{0,5,-27,-3,1,\infty\},\quad
+ J_1(w)\in\{0,1728,J_1(5),\infty\},\quad
+ \Delta(h)\in\{0,\infty\}\quad(y(h)=w).
+\]
+These exclusions are finite and apply to every root simultaneously
+\cite[Lemmas~3.1, 6.1--6.3]{exceptional}. We also omit CM invariants in \(F\).
+Their finiteness follows here from the linear image argument in
+Proposition~\ref{prop:all-roots}. Indeed the CM endomorphisms are
+defined over an extension of degree at most two and their order
+modulo \(\ell\) embeds into the endomorphisms of \(E[\ell]\)
+(an endomorphism killing \(E[\ell]\) factors through multiplication
+by \(\ell\)). Its dimension two contradicts the scalar centralizer
+of \(\SL_2(\F_\ell)\), which survives restriction of index two.
+
+\subsection{The local conditions}
+For a root \(w\) and \(d_w=w-5\) the model is
+\[
+ R_w:\quad Y^2=X^3-27d_w^2(w+3)(w+27)X
+                   +54d_w^3(w+27)(w^2+18w-27).
+\]
+We use the direct cycle \(X_w\) of \cite[\S2]{density} on \(R_w^5\).
+It is the half-trace over the markings \(s^2=w\) of the projected
+difference between a Fano surface cycle and its image under negation.
+The good-residue condition of \cite[Definition~2.6]{density} ensures
+this construction specializes. It requires
+\(\bar w(\bar w+27)(\bar w-5)(\bar w+3)\ne0\) and, at both markings,
+defined marking parameters with \(s\ne1\) and
+\(\theta^2+3\theta+9\ne0\) for \(\theta=6/(s-1)\), smooth cubic
+threefold, separable incidence cubic and nonempty incidence open
+as a scheme. At each admissible \(w\) only finitely many places
+fail goodness \cite[Lemma~4.3]{exceptional}.
+
+For \(\ell\nmid30\), the certificate of \cite[Definition~4.1]{density}
+requires the following at a good residue \(\bar w\in\F_p\).
+\begin{enumerate}
+\item \(p\ge5,\ p\ne\ell,\ p\equiv2\bmod3\).
+\item The trace \(a=p+1-\#R_{\bar w}(\F_p)\) is nonzero and divisible
+by three. No elliptic curve over \(\F_p\) of trace \(a\) has invariant
+\(1728\).
+\item The class of the reduced direct cycle is nonzero in
+\(H^1(\F_p,\Sym^5 T_\ell(R_{\bar w})(-2))\), with covariant Tate module.
+\item The two siblings of the step into \(\bar w\) on the residue
+cycle each have trace \(-(a^2-2p)\) over \(\F_{p^2}\) on their
+root models.
+\end{enumerate}
+The step and its siblings come from the \(3\)-isogeny correspondence
+of \cite[\S3.2]{density}. We describe them explicitly below in
+the range used for counting.
+
+For a line fixed by a sheet element, the three positions above it
+and their even sign changes give a group
+\(\F_2^2\rtimes S_3\simeq S_4\), acting on the six sheets as on the
+six pairs of four letters. This is a \emph{local} \(S_4\), distinct
+from the group permuting the four lines. Call a fixed line
+\emph{eligible} if the local action is a four-cycle. By
+\cite[Lemma~6.3]{exceptional} this means that the element is odd
+on the three positions and exchanges the sheets at the unique fixed
+position. Indeed the square then flips the two moved positions.
+The sign of the permutation of the positions is \(\chi_3\).
+
+\begin{lemma}[Necessary sheet condition]\label{lem:necessary}
+For fixed \(j\) as above, outside finitely many rational primes
+independent of \(\ell\), a certificate at a degree-one place of
+\(K=\Q(w)\) requires that the corresponding line be eligible for
+Frobenius.
+\end{lemma}
+\begin{proof}
+Exclude primes of bad reduction, ramification in the sheet field,
+and collisions, zeros or poles affecting the preceding finite data
+at any root. Choose a prime in the sheet field above the given
+place. Its arithmetic Frobenius fixes \(w\) and has
+\(\chi_3=-1\), so exactly one position \(h_0\) over \(w\) is fixed.
+
+To recover the predecessor put \(J'=J_1(\bar w)\). The four roots of
+\[
+ (X+27)(X+243)^3-J'X^3
+\]
+are \(\bar w\) and the three \(729/x(\bar h_i)\) by
+\cite[Lemma~6.1]{exceptional}. The only other rational root is
+\(729/x(\bar h_0)\). The forward step from \(x(\bar h_0)\) selects
+\(\bar w\), since \(J_3(x(\bar h_0))=J'\) and it takes the other
+rational root. Injectivity of the step
+\cite[Proposition~3.7]{density} identifies this as the predecessor.
+The two nonrational roots are the siblings. By the sibling trace
+formula \cite[Proposition~3.9]{density}, as applied in
+\cite[proof of Theorem~6.4, condition~(5)]{exceptional}, their trace is
+\[
+                \left(\frac{\Delta(\bar h_0)}p\right)(a^2-2p).
+\]
+Since \(2p\) is no square, the symbol must be \(-1\). Frobenius
+therefore exchanges the two sheets over \(h_0\). None of these
+exclusions or implications used the coefficient prime.
+\end{proof}
+
+\subsection{A sufficient affine condition}
+Put \(V_\ell=\Sym^5\F_\ell^2\otimes\det^{-2}\), of dimension six.
+After choosing a basis for \(R_w[\ell]\), the class of \(X_w\)
+modulo \(\ell\) gives \(b_{\ell,w}\in H^1(K,V_\ell)\). A representative
+cocycle and the torsion representation give the affine action
+\[
+                 z\longmapsto \rho(g)z+b_{\ell,w}(g).
+\]
+A change of representative conjugates by a translation. Let
+\(C_\ell\subset V_\ell\rtimes\GL_2(\F_\ell)\) consist of pairs
+\((v,\rho)\) for which \(\rho\) has distinct eigenvalues in \(\F_\ell\)
+and \(v\notin(\rho-1)V_\ell\).
+
+For \(\ell\equiv3\bmod4\), \cite[Theorem~6.4]{exceptional} gives
+the following implication outside finitely many places of \(K\)
+depending on \(w,\ell\). At a degree-one place with nonzero trace,
+an eligible line and Frobenius in \(C_\ell\) give an \(\ell\)-certificate.
+The absence of an affine fixed point detects a nonzero class already
+modulo \(\ell\), and split distinct eigenvalues rule out trace \(a\)
+at invariant \(1728\). We use only this direction for the affine
+condition. The theorem allows arbitrary \(K\).
+
+\begin{proposition}[Simultaneous specialization]\label{prop:all-roots}
+Fix \(F\). Let \(S\) be any finite set of primes satisfying
+\begin{equation}\label{eq:primes}
+ \ell\ge31,\qquad \ell\equiv7\bmod12,\qquad
+ \ell\text{ unramified in }F,\qquad \ell\notin P_\eta,
+\end{equation}
+where \(P_\eta\) is the finite set of divisors of the integral class
+in \cite[Theorem~5.5]{exceptional}. Outside finitely many \(j\in F\),
+for every root \(w\) and every \(\ell\in S\), the affine image over
+\(K\) contains
+\[
+                  U_\ell=V_\ell\rtimes\SL_2(\F_\ell).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix one of the finitely many subfields \(k=\Q(j)\subset F\) and one
+\(\ell\). The restriction on degree is \([K:k]\le4\). In particular
+the absolute degree bounds in \cite[Corollaries~6.6 and 8.6]{exceptional}
+cannot simply be applied to \(K\).
+
+\emph{The class.}
+By \cite[Theorems~4.6, 4.10 and 5.5]{exceptional} the class on the
+parameter line is geometrically nonzero modulo \(\ell\) and specializes
+to \(b_{\ell,w}\). Its affine torsor is geometrically connected and
+its smooth completion has geometric gonality at least ten
+\cite[Corollary~8.5]{exceptional}. These geometric assertions persist
+over \(k\). Vanishing at \(w\) over \(K\) would give a point of the
+torsor of degree at most four over \(k\). Since \(10>2\cdot4\),
+Faltings--Frey \cite[Theorem~9]{ehk} leaves only finitely many
+such points. Discarding all their \(j\)-images removes vanishing at
+\emph{any} root, including roots in different orbits.
+
+\emph{The linear image.}
+Choose an elliptic curve \(E/k\) of invariant \(j\). The determinant
+on \(E[\ell]\) is surjective, since every nontrivial subfield of
+\(\Q(\zeta_\ell)\) ramifies at \(\ell\). By
+\cite[Propositions~9.1 and 9.2]{exceptional} a proper image lies in
+one of finitely many groups of full determinant whose modular curves
+are geometrically connected of genus at least two. These are the
+Borel and Cartan normalizer cases and the exceptional projective
+images enlarged by scalars. A basis in which the image lies in such
+a subgroup has Galois-stable orbit modulo the subgroup. This defines
+a \(k\)-point on its coarse modular curve. Faltings over \(k\)
+therefore removes only finitely many \(j\).
+
+After restriction to \(K\) the image has index at most four. Its
+intersection with \(\SL_2(\F_\ell)\) has index at most four there.
+The coset action modulo the center forces the projected intersection
+to be all of \(\PSL_2(\F_\ell)\), by simplicity and order greater
+than \(4!\). The intersection then has index at most two in a perfect
+group, so contains all of \(\SL_2\). Twisting \(E_K\) to \(R_w\)
+preserves commutators and hence preserves this inclusion.
+
+\emph{Translations.}
+The pure translations in the affine image form a stable subspace,
+hence are zero or all of \(V_\ell\) by
+\cite[Lemma~4.9]{exceptional}. In the zero case the cocycle descends
+to the linear image. The central element \(-I\) acts by \(-1\)
+on \(V_\ell\), so comparing the cocycle on \((-I)g\) and \(g(-I)\)
+makes it a coboundary, contrary to nonvanishing. This proves the
+assertion after taking the finite union over \(k,\ell\).
+\end{proof}
+
+\section{Varying the coefficient prime}\label{sec:affine}
+
+For reductions of points on algebraic groups, Bruin and Perucca
+\cite[Theorem~20]{bruin} express a density as a sum over cosets of
+products under hypotheses on Kummer degrees. Here we fix a single
+root, its sheet action and all the determinants before multiplying
+probabilities. The determinant can depend on the action on the sheets. We first
+count in each determinant fibre, then show that fixing the entire
+solvable part leaves independent choices at distinct coefficients.
+
+\begin{lemma}\label{lem:fibre}
+Let \(\ell\equiv7\bmod12\) be prime. In the full affine fibre of
+determinant \(d\in\F_\ell^\times\) the proportion in \(C_\ell\) is
+\[
+ \pi_\ell(d)=\frac1{\ell-1}
+    \sum_{\substack{\{\alpha,\beta\}\subset\F_\ell^\times\\
+                     \alpha\ne\beta,\ \alpha\beta=d}}
+        (1-\ell^{-m(\alpha,\beta)}),\qquad
+ m(\alpha,\beta)=\#\{0\le i\le5:\alpha^{3-i}\beta^{i-2}=1\}.
+\]
+It is at least \(1/\ell\), and at least \(8/49\) for \(\ell=7\).
+\end{lemma}
+\begin{proof}
+Each unordered split pair gives a class with centralizer of order
+\((\ell-1)^2\), occupying \(1/(\ell-1)\) of the determinant fibre.
+The displayed exponents give the six eigenvalues on \(V_\ell\).
+Thus \((\rho-1)V_\ell\) has codimension \(m\), and the fraction of
+translations giving a fixed point is \(\ell^{-m}\). For \(d\ne1\)
+take \((1,d)\) at \(i=2\). For \(d=1\) take the two primitive cube
+roots at \(i=1\). One such pair gives at least
+\((1-\ell^{-1})/(\ell-1)=1/\ell\).
+
+At seven the cube-root pair works at \(1,4\). If \(d\) has order
+three, \((1,d)\) works at \(2,5\), and for order two it works at
+\(0,2,4\). Thus \(m\ge2\) gives at least \((1-7^{-2})/6=8/49\).
+For order six there is a second pair \((d^{-2},d^3)\) at \(i=0\),
+giving at least \(2/7\) between the two pairs.
+\end{proof}
+
+\begin{lemma}[Independence over a solvable extension]\label{lem:product}
+Fix \(w\) and a finite set \(S\) of primes \(\ell\ge7\). Suppose the
+affine image over \(K\) contains \(U_\ell\) for each \(\ell\in S\).
+Let \(B/K\) be finite Galois and solvable, containing the fields of
+all these determinants. Over \(B\) the joint affine image is exactly
+\(\prod_{\ell\in S}U_\ell\).
+\end{lemma}
+\begin{proof}
+Each \(U_\ell\) is perfect. Its linear subgroup is perfect and
+commutators with \(-I\) give every translation, since multiplication
+by two is invertible. For a single prime the quotient of the image
+over \(K\) by the image over \(B\) is a quotient of
+\(\operatorname{Gal}(B/K)\). It kills \(U_\ell\) by solvability.
+Conversely the determinant is fixed over \(B\). This proves equality
+in each projection.
+
+A nontrivial simple quotient of \(U_\ell\) is nonabelian, so it
+kills the normal abelian group of translations and then the center
+of \(\SL_2\). Hence it is \(\PSL_2(\F_\ell)\). These simple groups
+have different orders for distinct primes. If the joint image were
+proper, at the first step of adjoining a factor where surjectivity
+failed, Goursat's lemma would give a common nontrivial quotient of
+that factor and the previous product. Take a simple quotient of it.
+The commuting normal images of the previous factors imply that a
+nonabelian simple quotient comes from just one factor. This contradicts
+the distinct orders.
+\end{proof}
+
+For use below take \(B\) to be the compositum of the specialized
+sheet field over \(k\), the field of \(R_w[9]\) over \(K\), and
+the determinant fields for \(S\). It is Galois and solvable over
+\(K\). Indeed the sheet group lies in \(\Gamma\), the kernel of
+reduction modulo three on level nine is a \(3\)-group, and
+\(\GL_2(\F_3)\) is solvable. The determinants add an abelian extension.
+Conditional on any realized restriction to \(B\), uniform lifts
+therefore give a uniform coset of the product in
+Lemma~\ref{lem:product}. This is a product of full affine determinant
+fibres. For primes in the progression of Lemma~\ref{lem:fibre} the
+probability of missing \(C_\ell\) at every coefficient is at most
+\begin{equation}\label{eq:failure}
+                      q(S)=\prod_{\ell\in S}(1-1/\ell).
+\end{equation}
+No independence of determinants has been assumed.
+
+\section{Counting primes}\label{sec:count}
+
+For \(j\in F\) let \(A_k(j,S)\) count prime ideals \(\mathfrak p\)
+of \(k=\Q(j)\) for which some root \(w\) supplies a certificate at
+a degree-one place of \(K\) over \(\mathfrak p\), with coefficient
+in \(S\). Write \(A_k(j)\) for the unrestricted set. Take natural
+densities among all prime ideals of \(k\) ordered by absolute norm.
+Higher residue degrees have density zero. Put
+\[
+ D_k(j)=
+ \begin{cases}
+ 0 &\text{on \eqref{eq:constant} or \eqref{eq:conic}},\\
+ 3/16 &\text{otherwise, if \(P_j\) is irreducible over \(k\)},\\
+ 3/8 &\text{in the remaining cases}.
+ \end{cases}
+\]
+
+\begin{proposition}\label{prop:eligible}
+Outside a finite subset of \(F\), the density of prime ideals
+at which Frobenius has at least one eligible line is \(D_k(j)\).
+When this is positive, one can choose a single orbit of lines
+giving density at least \(3/16\).
+\end{proposition}
+\begin{proof}
+On the two obstructed loci there is no transposition. Elsewhere
+apply Corollary~\ref{cor:full} over each possible \(k\). For a
+uniform element of the specialized sheet group to have an eligible
+line, it must fix a line and have negative sign on the four lines.
+Thus its image in \(D\) must be a transposition.
+
+Conversely a transposition fixes two lines. For any given lift to
+the projective level-nine image, exactly one of the three positions
+over each fixed line is fixed. In the full \(M\)-coset the sign at
+each fixed position is uniform, since one can flip it together with
+a moved position of its triple. The two choices are independent,
+being in different summands. Of the four equally likely outcomes,
+three give at least one eligible line. Chebotarev therefore gives
+the density
+\begin{equation}\label{eq:share}
+           \frac34\frac{\#\{\text{transpositions in }D\}}{|D|}.
+\end{equation}
+
+To evaluate it, join two letters when their transposition belongs
+to \(D\). The edge transpositions generate the full symmetric group
+on each component, and \(D\) permutes the components. There is at
+least one edge by Lemma~\ref{lem:transposition}. If \(D\) is transitive,
+either the graph is connected and \(D=S_4\), or two disjoint edges
+are interchanged and \(|D|=8\). The transposition shares are \(6/24\)
+and \(2/8\). If \(D\) is intransitive, the component sizes are
+\(3+1,2+1+1,2+2\), with shares \(3/6,1/2,2/4\). Indeed a swap of
+the two isolated letters in the middle case would, after cancelling
+any action on the edge, give another edge. This proves the formula.
+
+In the transitive case there is just one orbit of roots. In either
+case with a singleton, that line is fixed by every transposition
+and is eligible with conditional probability \(1/2\), giving \(1/4\).
+For two invariant pairs, the transposition on one pair fixes both
+letters of the other, giving density \((1/4)(3/4)=3/16\) for either
+chosen pair.
+\end{proof}
+
+\begin{theorem}[Prime ideals]\label{thm:ideals}
+For fixed \(F\), any nonempty finite \(S\) satisfying \eqref{eq:primes}
+gives, outside a finite subset of \(F\),
+\begin{equation}\label{eq:sandwich}
+ (1-q(S))D_k(j)\le\low A_k(j,S)
+       \le\upp A_k(j)\le D_k(j).
+\end{equation}
+Given \(\epsilon>0\) and an integer \(r\ge1\), one can choose \(S\)
+depending only on \(F,\epsilon,r\) to obtain the lower bound
+\((1-\epsilon)D_k(j)\) with \(r\) distinct coefficients at the
+same root and place. One may even require this at each eligible
+line, with coefficients allowed to depend on the line.
+\end{theorem}
+
+\begin{proof}
+The zero case follows from the field obstruction. Discard the finite
+exceptions to Proposition~\ref{prop:eligible}, the geometric exclusions
+of Section~\ref{sec:test} and the finite exceptions for \(S\) in
+Proposition~\ref{prop:all-roots}. Lemma~\ref{lem:necessary} gives the
+upper bound even for the union over all coefficient primes, because
+its discarded primes are independent of \(\ell\).
+
+For the lower bound take a finite Galois extension of \(k\) containing
+the sheet field, all the fields \(B\) used after Lemma~\ref{lem:product},
+and all the affine fields for every root and coefficient in \(S\).
+Choose a uniform Galois element and condition first on its sheet
+action. If it has an eligible line, select one using this action alone.
+It fixes the corresponding root \(w\), so all lifts lie in the
+subgroup over \(K\). Condition further on the restriction to \(B\)
+for this root. The lifts map uniformly onto the product coset in
+Lemma~\ref{lem:product}, since the overfield is Galois over \(K\)
+and restriction onto the joint image over \(B\) is surjective.
+The probability of at least one affine success at this \(w\) is
+at least \(1-q(S)\).
+
+The selection need not respect conjugation. The event we count is
+the existence of a successful fixed root, which does respect it.
+Conjugation transports the root, its sheets and its cycle class
+together by \cite[Theorem~4.6]{exceptional}. Outside ramification,
+the fixed roots correspond to degree-one places over \(\mathfrak p\)
+in the root fields, one place for each fixed letter in a given orbit.
+This is the Frobenius orbit description on the embeddings of \(K\)
+over \(k\). For \(\mathfrak p\) of absolute degree one these are
+also degree-one places over \(\Q\). Chebotarev thus counts a union
+of conjugacy classes without dividing by the number of roots.
+
+Remove the finitely many bad places in the sufficient conditions.
+The places of trace zero for each \(R_w/K\) have density zero by
+Serre's open image theorem \cite[\S4.4, Th\'eor\`eme~3]{serre}.
+Indeed the trace-zero sets modulo \(3^n\) have proportions tending
+to zero in an open subgroup of \(\GL_2(\Z_3)\), and Chebotarev
+applies at every finite level. Their degree-one places project to a
+null set by the prime ideal theorem, since their norms are unchanged.
+There are only finitely many roots. The sufficient implication in
+Section~\ref{sec:test} now gives \eqref{eq:sandwich}.
+
+The reciprocal sum of primes \(7\bmod12\) diverges by Chebotarev
+in \(\Q(\zeta_{12})\) and partial summation. The other conditions in
+\eqref{eq:primes} remove finitely many primes. Thus \(q(S)\) can be
+made arbitrarily small. Conditional on eligibility somewhere, the
+number of eligible lines is one or two with probabilities \(2/3,1/3\)
+by the two signs. Given the sheet action each such line has failure
+probability at most \(q(S)\). Averaging the union bound gives at most
+\(4q(S)/3\) for failure on any of them. Choose \(r\) disjoint batches
+with \(q<3\epsilon/(4r)\) each and take their union for \(S\).
+A second union bound proves the last assertion. All successes on a
+given line use the same place. We have used no joint distribution
+across different lines.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limits} and the positive assertion
+of Theorem~\ref{thm:fields}]
+Over \(\Q\) both obstructions are empty, and
+Theorem~\ref{thm:ideals} gives Theorem~\ref{thm:limits} directly.
+In general, projection to rational primes preserves the upper bound
+and costs at most a factor \([k:\Q]\) in the lower bound. Indeed
+each \(p\) has at most that many prime ideals above it and the two
+counting functions for all primes are asymptotic by the prime ideal
+theorem. Several prime ideals can occur over the same rational prime.
+
+Restrict the lower-bound proof to the orbit chosen in
+Proposition~\ref{prop:eligible}. Its fixed letters represent places
+of a single root field \(K\) for any chosen representative \(w\).
+Taking one prime \(\ell\) as in \eqref{eq:primes} gives rational
+lower density at least \(3/(16\ell[F:\Q])\) outside the finite
+exceptions and the two loci. The certificate theorem recalled in
+Section~\ref{sec:intro} applies at \(w\). This proves the positive
+assertion. If \(\B(F)\) is empty then neither locus occurs in any
+subfield, proving Theorem~\ref{thm:cycles}. The converse for
+cofiniteness follows from the height count below.
+\end{proof}
+
+\subsection{A single coefficient at seven}
+The following estimate needs no assertion about the full sign group.
+It applies even when other roots have vanishing classes.
+
+\begin{corollary}\label{cor:seven}
+Let \(E/\Q\) be non-CM with surjective mod-seven image and let
+\(w\) be an admissible root of \(P_{j(E)}\) with
+\(J_1(w)\notin\{0,1728,J_1(5)\}\) and all three \(\Delta(h_i)\)
+finite and nonzero. Suppose \(b_{7,w}\ne0\) and the local \(S_4\)
+image over \(K=\Q(w)\) contains a four-cycle. The rational primes
+giving a \(7\)-certificate at \(w\) have lower density at least \(1/49\),
+and at least \(2/49\) if \([K:\Q]=1\) or \(3\).
+\end{corollary}
+\begin{proof}
+These are the hypotheses of \cite[Corollary~6.6]{exceptional} at
+seven. The index, twist and translation arguments of
+Proposition~\ref{prop:all-roots} give \(U_7\). A subgroup containing
+a four-cycle has order \(4,8\) or \(24\). It contains the cycle and
+its inverse, and in order \(24\) all six four-cycles. The share is
+therefore at least \(1/4\). Conditioning on this local action and
+the determinant as in Lemma~\ref{lem:product}, Lemma~\ref{lem:fibre}
+gives lower density at least \((1/4)(8/49)=2/49\) over \(K\) after
+the same negligible deletions. Each successful rational prime away
+from ramification has a transposition on the four lines and hence
+at most two degree-one places in the chosen orbit. A singleton
+orbit contributes at most one. For a cubic orbit the remaining
+singleton already accounts for one fixed line, leaving at most one
+in the cubic orbit as well.
+\end{proof}
+
+\section{How many parameters does the conic exclude?}\label{sec:height}
+
+Let \(N_F(B)\) count \(j\in F\) of height at most \(B\) for which
+the rational primes giving certificates at the roots have lower
+density zero, even allowing every coefficient prime. This counts
+failures of the method. For the cycle conclusion we obtain only
+upper bounds on failures, allowing also the finite exclusions.
+
+\begin{theorem}\label{thm:height}
+Write \(d=[F:\Q]\). Among the \(\asymp_F B^{2d}\) parameters of
+height at most \(B\), the following estimates hold.
+\begin{enumerate}
+\item If \(\B(F)=\varnothing\), then \(N_F(B)=O_F(1)\).
+\item If \(\B(F)\ne\varnothing\) and \(\sqrt{-3}\notin F\), then
+\(N_F(B)\asymp_F B^{d/3}\). The count of distinct values from
+\eqref{eq:conic} tested over \(F\) differs from \(N_F(B)\) by
+\(O_F(B^{d/6})\).
+\item If \(\sqrt{-3}\in F\), all but \(O_F(B^d)\) parameters
+fail the test.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a fixed number field \(L\), Schanuel's theorem
+\cite[Theorem~3]{schanuel} gives
+\(\#\{u\in L:H(u)\le X\}\asymp_L X^{2[L:\Q]}\), since the height
+relative to \(L\) is \(H^{[L:\Q]}\). The first case follows from
+the positive assertion already proved. In the last case every
+\(j\) generating \(F\) fails by \eqref{eq:constant}, and the finitely
+many proper subfields each have degree at most \(d/2\).
+
+In the middle case parametrize \(\B\) over \(F\) by \(\PP^1\).
+Projection to \(t\) has degree two, so \(f:u\mapsto t(u)^3\)
+has degree six. Olechnowicz \cite[Theorems~1.3 and 2.1]{olech}
+gives asymptotics for the parameters and for the distinct values
+of such a morphism, respectively. For the order estimate it suffices
+that \(H(f(u))\asymp_F H(u)^6\) for this fixed parametrization and
+that each fibre has at most six points. Indeed coprime homogeneous
+forms for \(f\) give the local upper bound on the sup norm, and
+B\'ezout identities for powers of each coordinate give the lower
+bound, with unit constants outside finitely many places. Schanuel's
+estimate gives order \(B^{d/3}\) distinct finite values.
+
+The issue is how often a value comes from the conic over \(F\)
+but loses its witness over \(\Q(j)\). We bound \emph{all} values
+in proper subfields. Fix \(L\subsetneq F\) of index \(e\) and
+suppose \(t,s\in F\) satisfy \eqref{eq:conic} with \(j\in L\).
+
+\emph{Index two.} The nontrivial automorphism sends \(t\ne0\) to
+a cube root of unity times \(t\), necessarily \(t\) itself. Thus
+\(t\in L\) and \(s^2\in L\). Writing \(F=L(\sqrt a)\) gives
+\(s\in L\) or \(s\in\sqrt a L\). The two conics
+\[
+            (t+6)^2+3c y^2=-108,\qquad c=1,\ a,
+\]
+are smooth. Each with an \(L\)-point gives the same degree-six
+bound over \(L\), hence \(O_F(B^{d/6})\) values.
+
+\emph{Index three.} If \(t\notin L\), then \(F=L(t)\) and
+\(X^3-j\) is irreducible. Taking norms in
+\(t^2+12t+144=-3s^2\) gives
+\[
+ (j-1728)^2=(-3)^3 N_{F/L}(s)^2,
+\]
+by \((t-12)(t^2+12t+144)=j-1728\). Here \(j\ne1728\) by
+irreducibility, so \(\sqrt{-3}\in L\), a contradiction. Thus
+\(t\in L\), and \(s\in L\) by odd degree. This costs
+\(O_F(B^{d/9})\) values.
+
+\emph{Index at least four.} For each nonzero \(t\), form the list
+of ratios \(\sigma(t)/t\) over the \(L\)-embeddings of \(F\) in
+a normal closure. All are cube roots of unity. Equal lists give
+a quotient in \(L\), so the possible \(t\)'s lie on finitely many
+lines \(bL\). On each, \(t=b\lambda\) implies
+\(H(\lambda)\le H(1/b)B^{1/3}\). This gives
+\(O_F(B^{2d/(3e)})=O_F(B^{d/6})\) values.
+
+Every value left after these deletions generates \(F\), hence
+really is obstructed. Conversely any witness over a smaller field
+is also a witness over \(F\). The two directions of the certificate
+test now give the stated error, absorbing the finite exceptions.
+\end{proof}
+
+This proves the remaining equivalence in Theorem~\ref{thm:fields}.
+The subfield error can have the indicated size. In \(\Q(i)\) the
+twist \((t+6)^2-3y^2=-108\) has the rational point \((-6,6)\).
+Its rational parametrization gives order \(B^{1/3}\) rational values
+admitted by the conic over \(\Q(i)\), none obstructed over \(\Q\).
+
+Two questions remain distinct. At an obstructed parameter every
+root field rules out the required residue characteristics. Can other
+cycles prove infinite-dimensionality there? Even at an unobstructed
+parameter, attaining the density in \eqref{eq:share} for that one
+\(j\) requires more than finiteness at each coefficient. For instance,
+the product argument would suffice under full signs and the geometric
+hypotheses if at one representative of every orbit the affine images
+contained \(U_\ell\) for a common set of primes \(7\bmod12\) with
+divergent reciprocal sum. The missing uniformity concerns the
+specializations of the cycle class as \(\ell\) varies.
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\bibitem{bruin}
+P.~Bruin and A.~Perucca,
+\emph{Reductions of points on algebraic groups, II},
+\href{https://arxiv.org/abs/1802.08527v1}{arXiv:1802.08527v1}.
+\bibitem{cn}
+A.~Caraiani and J.~Newton,
+\emph{On the modularity of elliptic curves over imaginary quadratic fields},
+\href{https://arxiv.org/abs/2301.10509v4}{arXiv:2301.10509v4}.
+\bibitem{ehk}
+J.~S.~Ellenberg, C.~Hall and E.~Kowalski,
+\emph{Expander graphs, gonality, and variation of Galois representations},
+Duke Math. J. \textbf{161} (2012), 1233--1275.
+\href{https://arxiv.org/abs/1008.3675}{arXiv:1008.3675}.
+\bibitem{faltings}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366.
+\bibitem{olech}
+M.~Olechnowicz, \emph{Heights and morphisms in number fields},
+\href{https://arxiv.org/abs/2411.13522v1}{arXiv:2411.13522v1}.
+\bibitem{rw}
+M.~Rebolledo and C.~Wuthrich,
+\emph{A moduli interpretation for the non-split Cartan modular curve},
+\href{https://arxiv.org/abs/1402.3498v2}{arXiv:1402.3498v2}.
+\bibitem{density}
+T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups
+for Almost All Elliptic Curves over \(\Q\)}, Zenodo (2026).
+\doi{10.5281/zenodo.24909205}.
+\bibitem{exceptional}
+T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups
+for All but Finitely Many Rational \(j\)-Invariants}, Zenodo (2026).
+\doi{10.5281/zenodo.24942644}.
+\bibitem{level}
+T.~Rudd, \emph{Three-Adic Images and the Level-Three Exceptional Curves
+of the Symmetric-Fifth Griffiths Problem}, Zenodo (2026).
+\doi{10.5281/zenodo.24955034}.
+\bibitem{schanuel}
+S.~H.~Schanuel, \emph{Heights in number fields},
+Bull. Soc. Math. France \textbf{107} (1979), 433--449.
+\doi{10.24033/bsmf.1905}.
+\bibitem{serre}
+J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini
+des courbes elliptiques}, Invent. Math. \textbf{15} (1972), 259--331.
+\bibitem{ss}
+A.~Shnidman and N.~Sweeting,
+\emph{Nonvanishing of modified diagonal classes via semistable reduction},
+\href{https://arxiv.org/abs/2612.00336v1}{arXiv:2612.00336v1}.
+\bibitem{sf}
+A.~Shnidman and N.~Sweeting,
+\emph{Griffiths non-vanishing in families of triple products of curves},
+\href{https://arxiv.org/abs/2612.00332v1}{arXiv:2612.00332v1}.
+\end{thebibliography}
+\end{document}
