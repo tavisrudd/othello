@@ -1,0 +1,448 @@
+#+title: C1487 · Minimum recurrence width under certified distortion · 13 December 2026
+
+Private proof record. Scope limited to mean replacement and the feasibility
+tests below. No priority, numerical stability, implementation or timing claim.
+
+* Problem and conclusions
+:PROPERTIES:
+:CUSTOM_ID: results
+:ID: org:01a26e50-2377-7234-9f82-dae0734c3c5a
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+Input consists of n ≥ 3 positive binary rationals w_i summing to 1, a
+nonnegative rational squared budget B, and when required an independently
+specified rational 0 < ε ≤ 1 or a nonnegative integer threshold K. Here
+binary encoding allows arbitrary denominators. Partition the labelled
+indices into nonempty blocks and replace each w_i by its block mean y_i.
+Feasibility means E = Σ(w_i−y_i)² ≤ B. Singletons ensure feasibility.
+Merge equal means, even from different blocks. This preserves y and E.
+Denote the distinct resulting means by u_j, their multiplicities by n_j.
+
+Set
+\[
+ D=\prod_j(n_j+1),\qquad
+ q=\#\{k\in\mathbb Z^s:0\le k_j\le n_j,\quad
+                       \sum_j u_j k_j=1/2\}
+\]
+where s counts distinct means. An occupation gets weight one, independent
+of the number of labelled choices. Complementation pairs all unbalanced
+occupations. Our two integer objectives are
+\[
+ H=(D-q)/2,\qquad S=H-1.
+\]
+Their minimizers coincide. Ratios must still account for the subtraction.
+
+Imported facts only for the interpretation as widths. For the phasor
+power |Σ y_i exp(iθ_i)|² with independent uniform angles, C1449 gives H
+for its moment sequence. For the cubic Σ x_i³/√y_i with x uniform on the
+Euclidean unit sphere perpendicular to √y, C1452 gives S for its even
+moments (substitute x_i=√y_i X_i). These are least shift spans of nonzero
+eventual recurrences with polynomial coefficients over ℂ, after removal
+of empty endpoint shifts. Repetition and additive collisions are allowed.
+The combinatorial conclusions below use just the displayed definitions.
+
+- *A.* A fully polynomial approximation scheme returns a feasible partition
+  of product at most (1+ε) times minimum. A scheme for either actual width
+  returns a feasible partition within the same factor in
+  \(2^{O(\epsilon^{-2}\log(2/\epsilon))}\operatorname{poly}(L)\)
+  bit time, L the full input bit length. No exact objective value is
+  required in the output.
+- *B.* For each width, deciding whether a feasible partition has width
+  at most K is NP-complete with unary K. Hardness persists for pairwise
+  distinct inputs in any fixed rational neighborhood |nw_i−1| < ρ,
+  ρ > 0. A deterministic fully polynomial scheme for either width,
+  even returning just a partition, implies P = NP. A sorted interval
+  optimum need not exist.
+- *C.* The same results hold with the budget replaced by the planar or
+  improved sphere certificate below, with rational time and tolerance.
+  The feasible set defined by the actual error is outside these claims.
+
+* C · Finite error certificates
+:PROPERTIES:
+:CUSTOM_ID: error
+:ID: org:01a26e50-2377-7234-9f82-dadf36a11b6e
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+Write δ=w−y, μ=min w_i and w(s)=y+sδ for 0≤s≤1, so all path weights are
+at least μ. Each observable below is smooth along the path. Its mean
+first derivative vanishes at zero. Indeed the function of weights is
+permutation invariant and smooth on the positive simplex. Its differential
+at y has the same value on every within-block permutation of δ. The
+average of these directions is zero. Smoothness for the moving sphere
+also follows locally by projecting a fixed frame onto the moving
+hyperplane and orthonormalizing near any basepoint. Compactness permits
+differentiation under both expectations.
+
+For the planar observable E_θ cos(t|Σ w_i exp(iθ_i)|), the radial and
+tangential Hessian eigenvalues of cos(t|z|) are −t²cos(t|z|) and
+−t sin(t|z|)/|z|. Both have absolute value at most t², including the
+common limit at zero by the even series. The expected squared speed
+of the planar point is Σδ_i²=E by independence. Integrate the second
+derivative with weight (1−s). For |t|≤T the error is at most ET²/2.
+The coefficient is sharp as T decreases to zero whenever E>0, since
+the second moments differ by Σw_i²−Σy_i²=E.
+
+For the sphere use the characteristic function of the cubic C. Along
+the path put a=√w(s), transport x by x'=(a'aᵀ−a(a')ᵀ)x. This skew
+generator carries a along itself since a·a'=0, preserving uniform
+sphere measure by orthogonality. Hence x'=−ab with b=a'·x,
+b'=a''·x. Suppressing s, differentiation gives
+\[
+ C'=-\tfrac12\sum_i\delta_i x_i^3 w_i^{-3/2}-3b,\qquad
+ C''=\tfrac34\sum_i\delta_i^2 x_i^3 w_i^{-5/2}
+      +\tfrac32 b\sum_i\delta_i x_i^2/w_i-3a''\cdot x.
+\]
+Indeed the x derivative in C' uses Σx_i²=1. We have
+|b|≤√E/(2√μ), ‖a''‖≤E/(4μ^{3/2}) and Σ|x_i|^r≤1 for r≥2.
+Thus |C|≤μ^{-1/2}, |C'|≤2√E μ^{-3/2}, |C''|≤9E μ^{-5/2}/4.
+For the latter the three respective bounds are (3E/4) times
+μ^{-5/2}, μ^{-3/2}, μ^{-3/2}. Symmetry under inversion permits
+using cosine. Bounding |sin(tC)| first by 1 and then by |tC|, and
+integrating as before, gives the smaller of
+\[
+ E\left(\frac{9T}{8\mu^{5/2}}+\frac{2T^2}{\mu^3}\right),
+ \qquad \frac{25ET^2}{8\mu^3}.
+\]
+
+T and tolerance τ are nonnegative. Test ≤ τ inclusively. For the first
+sphere expression require τ−2ET²/μ³ nonnegative before comparing its
+square with 81E²T²/(64μ⁵). Either test suffices for the improved bound.
+Every test is monotone in E with μ fixed by the original input. T=0
+accepts all partitions. For positive T and τ=0 only E=0 passes.
+
+A squared budget can be realized exactly by planar T=1, τ=B/2. For
+the improved sphere test take T=μ and τ=25B/(8μ). Indeed the quadratic
+bound is the smaller whenever T≤√μ. This also transfers hardness to
+the quadratic test by itself. The single mixed test can be realized in
+the reduction below even when its multiplier is irrational, as shown at
+the end of the record.
+
+* A · Product optimization
+:PROPERTIES:
+:CUSTOM_ID: product
+:ID: org:01a26e50-2377-7234-9f82-dadebcb75f1b
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+After sorting w, there exists an interval partition minimizing D.
+Start with any feasible merged solution and fix its ordered centers
+and capacities. Uncrossing two assignments x≤y to centers v≥u by
+putting x at u and y at v changes cost by −2(y−x)(v−u)≤0. Bubble
+sort the center labels including ties. Refit each interval by its
+mean, which minimizes squared error by completing the square. Interval
+means are nondecreasing. Equal ones are consecutive and merging
+decreases the unmerged product since (a+1)(b+1)>a+b+1 for positive
+sizes. Applied to an optimum this proves the assertion. This argument
+controls no balanced counts.
+
+Given 0<η≤1 let γ=1+η/(2n). For an interval of length a set
+c_a=min{k≥0 : γ^k≥a+1}. Precompute by multiplying rationals and
+comparing integers. The total rounded cost of any partition is bounded by
+\[
+ n+n\log 2/\log\gamma\le n+4n^2/\eta
+\]
+since a+1≤2^a and log(1+x)≥x/2 for x∈[0,1]. Use the ceiling of the
+right side as the table limit. Powers have bit lengths polynomial
+in L and 1/η. For each prefix i and total cost c store the minimum
+unmerged squared error F(i,c). The empty prefix has cost and error zero.
+Other empty states, negative costs and unattained entries have value
+infinity. For each i>0 use
+\[
+ F(i,c)=\min_{1\le a\le i}
+ \big[F(i-a,c-c_a)+\sum_{h=i-a+1}^i w_h^2-
+            (\sum_{h=i-a+1}^i w_h)^2/a\big].
+\]
+Record one predecessor attaining each finite minimum. The last interval
+decomposition proves the invariant by induction. Prefix sums give the
+two sums. With a common input denominator R (product suffices) every
+attainable error is a multiple of 1/(R² n!), of polynomial bit length
+since errors are at most 1. Fixed denominators or reduced fractions
+avoid intermediate growth. Feasibility comparisons above also use
+polynomial bit length.
+
+Take the least cost with feasible F(n,c), backtrack and merge equal
+means. The table has O(n³/η) states and ≤n transitions per state.
+The unmerged product is at most γ^c. On the merged interval optimum
+the rounded power is at most D_min γ^n. Therefore the output product
+is at most D_min exp(η/2)≤(1+η)D_min by the logarithm inequality.
+This proves the fully polynomial claim at η=ε, including boundary ties.
+
+* A · From products to widths
+:PROPERTIES:
+:CUSTOM_ID: concentration
+:ID: org:01a26e50-2377-7234-9f82-dadd660c4555
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+First D≥n+1 by merging, and q≤D/2 by fixing all counts except one.
+In particular widths are positive for n≥4 by integrality. For n=3,
+one class has D=4,q=0 and otherwise D≥6 so both widths are positive.
+
+A useful finite bound for n≥4 and at least two classes is q≤D/4.
+Fix the other counts and examine a positive-slope-weight equation
+ui+vj=c in a rectangle with side lengths a+1≤b+1 and distinct u,v>0.
+At most one point per row works, proving the bound for b≥3. In a
+2 by 2 square the four masses differ. Three collinear solutions in a
+3 by 3 square would exhaust rows and columns in reverse order, forcing
+u=v. In a 2 by 3 rectangle two solutions require u=2v. For exactly
+two classes this rectangle requires n=3. Among three or more distinct
+means some pair has ratio other than 2 in either order (use any three
+in increasing order). Choose such a pair before conditioning.
+
+For s≥2 merging down to two classes gives D≥2n. Thus H≥3n/4 for
+n≥4, whereas one class gives H=⌊(n+1)/2⌋ by direct counting.
+Return the grand mean when feasible. Otherwise with D_* from a width
+optimum, a product scheme of tolerance η/2 gives
+\[
+ H_{out}/H_*\le\tfrac43(1+\eta/2),\qquad
+ S_{out}/S_*\le\frac{(1+\eta/2)D_*/2-1}{3D_*/8-1}
+ \le\tfrac32(1+\eta).
+\]
+The last ratio decreases with D_*≥8 for η>0, giving its bound at 8.
+These finite guarantees do not need a width evaluator.
+
+For asymptotic accuracy, every fiber of the occupation mass satisfies
+\[
+ q/D\le 2^{-n}\binom n{\lfloor n/2\rfloor}\le 1/\sqrt{n+1}.
+\]
+Here q on the left can count any one fiber. Positivity makes it an
+antichain in a product of chains ordered coordinatewise. Decompose this
+product into saturated chains whose endpoint ranks sum to n. For a
+rectangle, remove the bottom row followed by the right edge counting
+the common corner once, then repeat on the remainder. The lower rank
+increases by one and the upper rank decreases by one each time. To
+adjoin a factor use this construction on each old chain times the new
+factor, with the old chain's rank offset. Every resulting chain visits
+rank ⌊n/2⌋ once. Thus the fiber has at most the size of that level.
+
+Dividing the level size by D gives the middle atom of the sum of
+independent discrete uniforms on [0,n_j]. Center all variables, retaining
+their integer or half-integer lattices. A symmetric unimodal law on
+either such lattice is a mixture of centered consecutive uniforms:
+subtract successive heights moving from the center out, multiplying
+each difference by the number of sites in its centered interval.
+Convolution preserves symmetric unimodality since counts of pairs in
+two intervals rise, possibly plateau, then fall symmetrically.
+For the central event (both central sites if n is odd), conditional
+on one summand x the probability is therefore nonincreasing in |x|
+and symmetric. Indeed it sums the remaining law over a centered window
+shifted by −x, another such convolution. Replacing that summand by a
+centered fair binomial of the same length increases or preserves mass
+in every centered interval since its largest probabilities occur there,
+with average at least the overall average. Hence it increases or preserves
+the event probability by summing successive height differences. Repeat
+for each factor, then halve both probabilities if n is odd by symmetry.
+This gives the first inequality. For the second the central probability
+at 2h+1 and 2h+2 equals that at 2h times (2h+1)/(2h+2).
+Induct from zero using (2h+1)(2h+3)≤(2h+2)².
+
+If n+1≥(8/ε)² run the product scheme at η=ε/4. For either objective
+its output ratio is bounded by
+\[
+ \frac{1+\epsilon/4}{1-1/\sqrt{n+1}-2/(n+1)}\le 1+\epsilon.
+\]
+Indeed the optimum uses D_*≥n+1, and the loss in the denominator is
+at most 5ε/32. For smaller n enumerate all labelled partitions (at
+most n^n), merge, test feasibility and count each feasible q exactly
+using D≤2^n occupations. Sums of rational means use denominators
+dividing R n!. This proves A, with a polynomial exponent independent of ε.
+
+* B · Unary membership and the reduction
+:PROPERTIES:
+:CUSTOM_ID: unary
+:ID: org:01a26e50-2377-7234-9f82-dadc6148bcd8
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+Guess a partition. Merge equal rational means and test feasibility.
+Since q≤D/2, reject D>4(K+1). Otherwise at most 4(K+1) occupations
+give an exact polynomial verifier for unary K, for either objective.
+D itself has at most n+1 bits. This argument gives no polynomial
+verifier for general binary K.
+
+Start with NP-complete exact 0–1 knapsack (source below). Coefficients
+may be taken positive by complementing variables at negative coefficients,
+adjusting the target by subtracting those coefficients and deleting
+zero terms. Trivial out-of-range or empty cases can be mapped to
+fixed yes or no instances. Thus take k≥1 positive integers h_j and a
+target W between zero and their sum. Put L_0=1+Σh_j. Replace item j,
+0≤j<k, by the pair L_0 3^j, L_0 3^j+h_j. The resulting 2k distinct
+positive integers t_i have sum A. Set U=L_0 Σ3^j+W. The units residue
+modulo L_0 cannot carry. The base-three digits of the quotient force
+exactly one selection per pair. Hence the problem of selecting k of
+these t_i with sum U is NP-hard, with 0≤U≤A. Bit lengths grew by O(k)
+plus the cost of the original sum.
+
+Fix p≥1 integral and put a=2p+1. Let m be the first power of two above
+\(10^5(p+2)^2(k+1)^2\), n=2m. Use unnormalized dyadic entries z_i.
+Choose e=2^{-t} with t least such that 2^t>100A. Start with
+
+- low list, m−2k copies of p and k of p−1/2,
+- middle list, p+1/2+e t_i for every i,
+- high list, m−2k copies of p+1 and k of p+3/2.
+
+Subtract eU from one entry at p−1/2 and e(A−U) from one at p+3/2.
+Within each remaining group of identical values of size h add
+(2j−h−1)2^{-b}, 1≤j≤h, with b least such that
+\(2^b>\max(100pm,100m^2,4m/e)\). These sum to zero and have
+magnitude below min(1/(100p),1/(100m),e/4). A separated singleton
+was at distance at least e from its former value. If a correction
+vanishes, distribute offsets across the entire equal group.
+All entries are positive and distinct. The successive low/middle and
+middle/high gaps exceed 0.45. The total is am by cancellation of the
+corrections. Define
+\[
+ E_0=\sum z_i^2-mp^2-m(p+1)^2,\qquad
+ w_i=z_i/(am),\qquad B=E_0/(am)^2 .
+\]
+
+To check E_0, provisionally assign the low list and any k middle items
+to p and the remainder to p+1. Group sums are mp+Δ and m(p+1)−Δ,
+Δ=e(Σ_selected t_i−U) with |Δ|<1/100. Expanding squares, E_0 equals
+this assigned squared error minus 2Δ. The 4k off-center entries have
+absolute deviations between 0.48 and 0.52. All other entries contribute
+at most 2m/(100m)² in total. Hence 0<E_0<2k. Each |nw_i−1|<2/p,
+so fix p>2/ρ if needed. The list length is polynomial and each raw
+entry has O(log(2Apm)) bits. The normalization and budget are exact
+rational operations of polynomial bit cost.
+
+On a yes instance choose the witnessing middle items. Then Δ=0,
+the means really are p and p+1 in raw units, and the distortion
+attains E_0. The two multiplicities are m,m, so set
+\[
+ D_0=(m+1)^2,\quad
+ q_0=2\lfloor m/(2(p+1))\rfloor+1,\quad K_0=(D_0-q_0)/2 .
+\]
+Indeed the offsets of the two balanced counts from m/2 are
+((p+1)j,−pj) for integers j in the indicated range. The target is
+K_0 for H and K_0−1 for S, both polynomial even in unary.
+
+* B · Why every low-width partition contains the witness
+:PROPERTIES:
+:CUSTOM_ID: exclusion
+:ID: org:01a26e50-2377-7234-9f82-dadbbf0cfd0d
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+Suppose H≤K_0 on a feasible partition. Use raw units for all means and
+errors, with balanced mass am/2. Merge first. In each central cloud
+of m−2k entries near p or p+1, every assignment outside its radius
+1/4 window costs at least (1/4−1/100)². As E_0<2k, at least
+ℓ=m−50k entries from each cloud go to their own window. These are
+disjoint, so there are at least two means.
+
+Three or more means require D≥2ℓ(ℓ+1). Indeed blocks of total size r
+contribute at least r+1, or at least 2r if split, by merging. Either
+one window splits or an outside block gives a factor of at least two.
+The finite concentration bound yields
+\[
+ H\ge3D/8\ge3\ell(\ell+1)/4>(m+1)^2/2
+\]
+since ℓ≥0.99m and m≥100. This contradicts the target.
+
+Write the two remaining means u<v with sizes m+d,m−d, |d|≤50k.
+Using the ℓ central entries in each window and their common fitted
+mean gives
+\[
+ |u-p|,\ |v-(p+1)|\le 1/(100m)+\sqrt{2k/\ell}<1/(16p).
+\]
+The last inequality follows from ℓ≥0.99m and the lower bound on m.
+Write v/u=b'/c in lowest positive terms. If b'≤p+1 then c≤p, and
+the only possible ratio is (p+1)/p. Indeed different fractions differ
+by at least 1/(pc)≥1/p², whereas
+\[
+ |v/u-(p+1)/p|\le(2p+1)/(16p^2(p-1/(16p)))<1/p^2.
+\]
+If b'≥p+2, distinct balanced solutions differ in their first count by
+at least b', by subtracting their integer equations. Therefore
+\[
+ q\le 1+(m+50k)/(p+2),\qquad
+ q_0-q\ge m/((p+1)(p+2))-50k/(p+2)-2>(50k)^2 .
+\]
+The positive term alone exceeds 10^5(k+1)². Since D=D_0−d²,
+2(H−K_0)=q_0−q−d²>0, a contradiction. This forces v/u=(p+1)/p.
+
+The sum of the first group now equals
+\[
+ (m+d)u= pam(m+d)/(am-d),
+\]
+using the total am. It is dyadic. The odd part of am−d divides
+pam(m+d), hence divides pa(a+1)m² by reduction modulo that odd part.
+As m is a power of two, this odd part is at most pa(a+1). If d≠0,
+|d|<m implies that the exact powers of two dividing am−d and d
+coincide. The odd part would be at least
+\[
+ (am-|d|)/|d|\ge am/(50k)-1>pa(a+1)
+\]
+by the chosen m. Consequently d=0 and the fitted means are exactly
+p,p+1. Their width is exactly the target.
+
+The smallest m entries sum to within 1/100 of mp. Compare any m-set
+with these by pairing removed entries with incoming ones. All changes
+are nonnegative. Omitting any low entry or including any high entry
+forces a change above 0.45 by a list gap. Thus the first group of
+sum mp contains the low list and k middle items. Its mass equation
+is Δ=0 and recovers a source witness. Together with the forward
+construction this proves unary NP-completeness and binary NP-hardness.
+
+An FPTAS returning just a feasible partition, used at ε=1/(2K_0),
+would on yes instances give width at most its respective target plus
+1/2. Integrality forces attainment. From the lower group extract and
+verify the middle subset, rejecting malformed outputs and unsuccessful
+witnesses. Every no-instance fails this check. Since 1/ε is polynomial
+this decides the NP-hard source in polynomial time. Equivalently the
+gap for H is K_0 versus at least K_0+1, and for S it is K_0−1 versus
+at least K_0. It shrinks in relative terms. This gives no constant
+inapproximability factor.
+
+For a failure of contiguity take the intermediate subset instance
+k=1, t=(1,2), U=2. It requires the larger middle item in the lower
+group. Any interval optimum, after merging consecutive equal means,
+would split at m and take the smaller item. This is impossible.
+No large instance needs to be generated.
+
+Finally a reduction using only the first sphere test is also possible.
+Take T=1 and call its positive multiplier C_μ. For common input
+denominator R set J=R² n!. All E and the constructed B are multiples
+of 1/J since B differs from Σw_i² by the squared fitted norm with the
+two prescribed rational centers p/(am),(p+1)/(am), and R can include am.
+Choose τ=ceil(J B C_μ)/J. Then
+\(B C_\mu\le\tau<B C_\mu+1/J\le(B+1/J)C_\mu\)
+since C_μ≥1. Thus exactly the same partitions pass. Compute the ceiling
+by integer bisection with the sign and squaring test above. A starting
+upper bound is ceil(4JB/μ³) since μ≤1. All bit lengths are polynomial.
+This proves the remaining assertion of C.
+
+* Provenance, dependencies and limits
+:PROPERTIES:
+:ID: org:01a26e50-2377-7234-9f82-dada6e257585
+:ADDED: [2026-12-13 Sun 00:31]
+:END:
+
+Two of five named sources read at full text depth. Local hashes are
+SHA-256 of the private notes as checked on 13 December 2026.
+
+- [[file:../C1453/2026-12-12-certified-clustering.md][C1453 certified clustering]], =full text=, 12 December 2026 §§1–4,
+  supplies the estimates, product grid and concentration proof.
+  =91b0245bf7ce6b692f02df7f80142fb00243bb57e1abeb388ec7d6010d23d1b6=
+- [[file:../C1453/2026-12-12-width-gap.md][C1453 width gap]], =full text=, 12 December 2026 §§1–4,
+  supplies the reduction, constants and contiguity witness.
+  =890218e8a7b11771172281c54dc3d10a9735d71d397f65081879cd63aba2e965=
+- [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 oscillatory rank]], =partial=, 12 December 2026 §1 definitions and
+  result lines 5–20 and §5 selected conclusion lines 93–95. Width
+  theorem imported without rechecking its analytic proof.
+  =a3090ea02f37490836fe0e136c5b94083ae72512ed0184146bcfeb796351d722=
+- [[file:../C1452/2026-12-12-airy-transfer.md][C1452 Airy transfer]], =partial=, 12 December 2026 §1 lines 5–29,
+  selected §2 width discussion lines 61–63. Same import boundary.
+  =d0105d80e8e050d78046f3ccee3442ce9093697e1d3eadd6ea26c91aba6ec16e=
+- R. M. Karp, [[https://cgi.di.uoa.gr/~sgk/teaching/grad/handouts/karp.pdf][Reducibility Among Combinatorial Problems]], =partial=,
+  1972 scan pp. 91, 93–95 viewed directly, especially §4 Definition 5,
+  Main Theorem and item 18 KNAPSACK. Imports exact 0–1 equality hardness.
+  Local literature-cache key =10.1007/978-1-4684-2001-2_9=, PDF SHA-256
+  =778c8b3507620a68154bc74b29810e0de6d2c4dd7ee5d24b84c7e7ba61404b81=.
+
+Everything here is analytic. No computation, timing or enumeration
+result is needed. The proof does not classify binary membership, strong
+hardness, unconstrained fitted centers or actual error optimization.
