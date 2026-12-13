@@ -1,0 +1,223 @@
+#+title: C1497 · Proposed charter for positive-chain evaluation
+#+date: 2026-12-13
+
+* Identity and approval
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-29826a5425b3
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Provisional alias =positive-chain-evaluation=. Owner Tavis Rudd.
+Private proposal only. No manuscript, baseline PDF, confirmed public
+destination, approved split or approval to draft. The published
+[[file:../../papers/sunset-order/README.md][sunset-order]] has its own scope. Leave it intact. Source revision
+4277627ea, with [[file:proof.org][technical record]], [[file:controls.org][inputs, evidence and Opus controls]]
+and [[file:astra-review.org][independent review]] at 7da88dfab of 95df68859 and b9058c9d8.
+The separate [[file:adaptive.org][adaptive supplement]] at 98b457858 awaits its own review.
+
+The primary reader works in certified numerical analysis. A numerical
+mathematics journal is plausible if comparison establishes sufficient
+interest. The question is what precision costs when both the dimension
+and the threshold gap vary. Assume complex integration, the trapezoid
+rule and binary arithmetic. Spell out which parameter measures accuracy,
+including the input denominator length. For the neighboring Feynman
+integrals reader, give the rapidity normalization and the conversion
+from a physical gap to a dimensionless gap once. Preserve I(s), M,
+a=M², g=a−s and y_n=0 throughout. Use K₀ and I₀ for the two radial
+functions. Reserve F(g) for sample reuse.
+
+* Result and manuscript map
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-29810c8d8516
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+The principal theorem is [[file:proof.org::*A bit upper bound for one value][A bit upper bound for one value]]. For explicit
+positive rational masses, real rational s<a and integer P≥1, relative
+enclosure width 2^(−P) costs polynomially many bit operations in total
+input length and P. The hardest step is keeping a fixed complex strip
+even at very negative s while controlling the cost of each node.
+The exponential order possible for a closed equation puts no such
+requirement on this evaluation algorithm.
+
+1. Open with (1,2), where I(5)=π/4 yet I(9−g) grows as π/√(2g).
+   Use the elementary substitution and the input perturbation bound in
+   [[file:proof.org::*The normalization and the input][The normalization and the input]]. Explain why a relative guarantee
+   requires knowing which side of the threshold the inputs specify.
+2. Normalize masses and bound I below on a cube. In
+   [[file:proof.org::*Radial integral][Radial integral]] count the Jacobian and the powers of two before
+   changing the integration path.
+3. Expand the rotation argument. Show how the extra K₀ and the
+   physical mass factors enter the same decay sector. Keep the
+   vanishing-arc estimates beside the drawing.
+4. Use [[file:proof.org::*Quadrature bound][Quadrature bound]] to turn strip width into a mesh, then show
+   that strip mass and the cost of representing very small gaps enter
+   through their logarithms.
+5. End with [[file:proof.org::*Node arithmetic, including very large arguments][Node arithmetic]]. Make the scaled inner integrals and
+   the discard test visible. Charge precision before comparing the
+   absolute error to the cube lower bound. Put constants for the
+   telescoping product in a verification appendix.
+
+Include the certified panel rule only as a short corollary if reuse
+is important to the reader. The exact information theorem is a
+separate approximation question. Its general measures can evade data
+in ways unavailable to a given mass list. Hold the full theorem and
+adaptive extension for a separate positioning decision. Retain the
+operator construction privately for comparison. Omit supplied timings,
+the 16-mass log and unimplemented workloads from the argument. No
+claim of optimal bit cost, practicality, priority or complex kinematics.
+There is no approved prose to carry over. All mandatory blocks remain
+protected. Tavis would decide audience, alias and scope before drafting.
+
+* Calibration from actual passages
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-298029902875
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Three external works inspected partially, zero in full. The texts
+are selected passages from cached primary PDFs. These are positive
+writing comparisons only. There is no novelty verdict.
+
+- L. N. Trefethen and J. A. C. Weideman, [[https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf][The Exponentially Convergent Trapezoidal Rule]] (2014), =partial=, §5 Theorem 5.1, equations
+  (5.5)–(5.6), cache text lines 1379–1398. Their numerator is twice
+  a uniform integral bound on shifted lines. State that parameter
+  before the step size and charge truncation separately. The paper's
+  quadrature estimate alone does not price the Bessel evaluations.
+  SHA-256 =378ed15ee9b822bc222dac0e90cacf689d56cc21be7710bbce715dd1e6d2324b=.
+- Gert Almkvist, [[https://arxiv.org/pdf/0808.1480][Apéry, Bessel, Calabi-Yau and Verrill]],
+  arXiv:0808.1480v1 (2008), =partial=, introduction lines 1–34.
+  The moment integral precedes the cosh definition of K₀ and the
+  multidimensional representation. Here start with the physical
+  integral, then keep the cosh formula adjacent to the radial one
+  so a reader can check the constants in either direction.
+  SHA-256 =d2f1d187ffde18fe9015bb9bf57d872e38f788583554d140eb2f24f9f00630bb=.
+- Jonathan E. Moussa, [[https://arxiv.org/pdf/1909.06911][Minimax separation of the Cauchy kernel]],
+  arXiv:1909.06911v2 (2020), =partial=, abstract and Theorem 1,
+  lines 1–9, 37–55. He minimizes maximum relative pointwise error
+  over rank-r separated functions on disjoint ordered compact sets,
+  obtaining a Zolotarev number. State which poles and measurements
+  are fixed before quoting a sample risk. A future information
+  treatment needs a comparison of free pole designs, compactification
+  and rational extremals as well as the positive-law lower bound.
+  SHA-256 =690459cdd2290b54ffd9ddc34a9c08a18d453582315cb577d6ea02d65f96329c=.
+
+* Visual argument
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-297f2a2028b1
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Private plan only for the bit theorem. Use White Atlas A4 landscape,
+STIX Two and IBM Plex Mono with the specified print palette. Keep
+the provisional status visible on the cover, by the claim and in
+any future README. No computation or external theorem required in
+these drawings. Plate labels refer to the proof sections above.
+
+1. Cover and question. On the exact (1,2) s-axis mark 5 and 9 and
+   slide a point from 5 to 9−g. Compare g with a fixed uncertainty
+   bar. When can that bar cross 9? The normalization section gives
+   the two exact values and the asymptotic, labeled as a limit.
+2. Radial integral. Move to s=−16, normalized p=4/3. Draw a ray
+   at angle θ with projections cos θ and p sin θ. The ordinary
+   absolute-value strip estimate loses its decay when tan θ≥1/p.
+   Increase p in the formula. How can the two contributions add?
+3. Radial integral. Hold the axes fixed and mark −i times the ray.
+   Rotate both by π/4. Show the two arguments at ±π/4, the arc
+   and its inward return and the phase ω². The real projections now
+   both exceed half the modulus throughout a 1/8 angular margin.
+   Put the boundary identity and both arc bounds by the rotation.
+   What grid does that margin buy?
+4. Quadrature bound. Map that wedge by log radius to the horizontal
+   strip. Draw a schematic mesh and mark both cutoffs on the real
+   axis. Place the two analytic error estimates beside the matching
+   spacings. Polynomially many nodes suffice. Can one node still
+   cost too much?
+5. Node arithmetic. Return to 9−g. Pair exponential factors on a
+   logarithmic scale, leaving −(1−p)r. Show the dilation of the K₀
+   variable and the bounded-width strip in the new coordinate.
+   Label the envelope an estimate. Combine the product error and
+   cube lower bound to end on the exact relative-width theorem.
+
+At drafting, verify destination, title, byline and date, then perform
+independent figure checks and White Atlas colour and grayscale
+inspection of every rendered plate, metadata, links, numbers and
+accordion navigation. No guide, build or export has been attempted.
+
+* Checklist disposition
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-297e694c3f8c
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+First five checks use 4277627ea and the sections above in order,
+identity and approval for the first two, result and manuscript map
+for the third and fifth, calibration for the fourth. The cold read
+inferred numerical analysis and approximation audiences and recommended
+the bit result first. The plan adopts that emphasis. This is a proof
+read only. All manuscript review, rendering and release boxes remain
+pending. Approval and any changed scope trigger a fresh review cycle.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-297d6d575c89
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-297c9de5d09c
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e93-dbf0-7213-9cfd-297bdf2da3e8
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
