@@ -8,11 +8,13 @@
 
 Recommend a separate paper under the working alias =private-multisampling=.
 Owner Tavis Rudd. No baseline manuscript or PDF. Source proofs
-197b05ec9, b50e95b7f, bcd333c9c, 3ec02453b and f4f7a8c75. Proposal only. No author approval of
+197b05ec9, b50e95b7f, bcd333c9c and f4f7a8c75. Revised focus
+after 47732c3d8, 13b2ff4e2, 9ae73ac40 and 381ad6428.
+Proposal only. No author approval of
 the split, title, scope or release. Keep =ordered-reconstruction=
 on the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][existing brief]] with three signs first. The missing setting
-there is unavailable. Here the sampler sees the distribution and
-must limit what a whole synthetic log can disclose about it.
+there is unavailable. Here compare knowing a distribution with
+having one log drawn from it. Both releases must protect their input.
 
 * Reader and opening
 :PROPERTIES:
@@ -26,7 +28,7 @@ subject to comparison and priority review. Assume familiarity with
 total variation, likelihoods and Gaussian limits. For statistics
 readers, introduce privacy as a bound on the ratio of probabilities
 of each released sequence under any two inputs. The input is one
-whole law. Do not imply a record-level guarantee for a training set.
+whole law or one whole observed block. Do not imply a record-level guarantee for a training set.
 
 Example · A team wants synthetic traces of categorical model-routing
 decisions for load testing. Suppose successive requests are iid
@@ -40,8 +42,8 @@ or timing evidence.
 
 Lead with the binary case. A realistic-looking frequency in one
 request says little about a whole log. Ask how much of the release
-law must be identical across possible routing distributions. At
-10% allowed error, the optimizing common lower envelope has mass
+law must be identical across possible routing distributions. When the law is known, at
+10% allowed error the optimizing common lower envelope has mass
 approaching 10%. This is a fraction of probability across complete
 logs, never a fraction of requests to edit in place.
 
@@ -51,33 +53,32 @@ logs, never a fraction of requests to edit in place.
 :ADDED: [2026-12-13 Sun 10:01]
 :END:
 
-1. Principal · [[file:2026-12-13-transition.org::*Decision][fixed-error constant]]. Fix alphabet size and an interior
-   error target. Price the full joint release to additive o(1)
-   in natural-log privacy budget. State the known leading term first.
-2. Enabling · [[file:2026-12-13-transition.org::*One finite envelope for every input][finite envelope]]. Every possible release law lies
-   between a common floor and a multiple of it. Fill the part that
-   improves agreement first. Credit Asoodeh B.4 and C.1 for the
-   projection and finite program.
-3. Bottleneck · [[file:2026-12-13-transition.org::*Two upper bounds][two limits]]. The floor ties up mass but its input-averaged
-   overlap vanishes. The cap limits the probability of a typical
-   empirical frequency. Average these tests over Fisher volume.
-4. Construction · [[file:2026-12-13-transition.org::*A matching floor and cap][Jeffreys prediction]] reaches the Gaussian integral.
-   A negligible reserve covers rare categories and exact zeros.
-   Balance the two bounds and invert at the target error.
-5. [[file:2026-12-13-rigidity.org][What equality forces]]. Every near-optimal common floor converges
-   to the same scaled Jeffreys law on ordered sequences in L¹.
-   Explain why the row guarantee here is only in Fisher average.
-6. Payoff · [[file:2026-12-13-block.org][when data can replace the law]]. No fixed number of
-   input examples per output suffices to attain that constant.
-   Lead this argument with the [[file:2026-12-13-sharp-gap.org][sharp inverse-ratio loss]]. The cap
-   applies before averaging over data. Compare three neighboring
-   input laws on the same outputs where clipping starts. Keep the
-   third-difference proof as a private independent route. Show the
-   empirical upper bound alongside the converse.
+1. Question · How many examples do we need to release a useful
+   synthetic log? Specify the two input models. Use the [[file:2026-12-13-three.org][exact binary example]] for the known-law model. Credit Asoodeh B.4 and C.1.
+2. Benchmark · [[file:2026-12-13-transition.org][fixed-error constant]]. The floor ties up probability
+   and the cap limits typical frequencies. Balance them to price
+   a release when the law is known. State the known leading term.
+3. Principal · [[file:2026-12-13-profile.org][exact observed-block profile]]. In the proportional
+   regime, conditioning on input counts leaves a Gaussian error.
+   The privacy cap constrains a density before convolution. Explain
+   how the common band pays for rare categories at the boundary.
+4. Memorable consequence · [[file:2026-12-13-shells.org][one ball or infinitely many shells]].
+   Show the local noise law before smoothing. Do not identify the
+   shells with output frequencies or individual records. At C=1
+   a single radius suffices. Every fixed C>1 changes the geometry.
+5. Practical price · [[file:2026-12-13-gaussian-gap.org][inverse-ratio loss]] and [[file:2026-12-13-budget.org][budget premium]]. Use
+   the Gaussian ramp proof. The additional budget falls strictly
+   with C. State the order of limits next to the result.
+6. Verification · [[file:2026-12-13-radial-lp.org][finite certificates]] and [[file:2026-12-13-shell-sources.org][how many shells suffice]].
+   Keep the distinction between existence and computing their
+   locations. Give the visitor a strong single-ball control.
 
-Supporting section · [[file:2026-12-13-simplex.org][vanishing overlap]] needs a separate uniform
-tail argument. Give the exact asymptotic gain over the named
-benchmark in overlap and distinguish it from fixed-error savings.
+Appendix candidates · [[file:2026-12-13-rigidity.org][full-string rigidity]] concerns the known-law
+model, with the individual-row conclusion only in Fisher average.
+[[file:2026-12-13-simplex.org][Vanishing overlap]] needs its own uniform tail proof. Keep both
+as supporting results if they fit. Keep the [[file:2026-12-13-sharp-gap.org][raw-block proof]] and
+third-difference route as independent private checks. Avoid
+stretching the main argument to include [[file:2026-12-13-block-privacy.org][communication costs]].
 
 Keep [[file:2026-12-13-private-menu.org][one-dimensional policy limits]] in reserve. Exclude the ordered
 path algorithm, arithmetic costs for that algorithm and the
@@ -105,8 +106,9 @@ not validate an assembled manuscript or substitute for a literary
 read. The fixed-band method and finite binary program are prior.
 The [[file:2026-12-13-constant-sources.org][comparison with prescribed floors]] explains why the limiting
 shape alone fails on constant strings. Credit Xie and Barron for
-the coding penalty. The proportional-block converse still needs
-a dedicated priority review.
+the coding penalty. The [[file:2026-12-13-block-privacy.org][privacy]] and [[file:2026-12-13-block-simulation.org][simulation]] comparisons are
+bounded. Credit the [[file:2026-12-13-shell-sources.org][Gaussian capacity precedents]] for analytic
+support and zero counting. Full priority remains open.
 
 * Opus · what can be shown
 :PROPERTIES:
@@ -124,7 +126,7 @@ case use [[file:2026-12-13-three.org][three decisions]] and let the active event
 [[file:2026-12-13-envelope-sources.org][the finite LP and empirical comparison]]. Separate asymptotic
 estimates from finite certificates, preferably on different screens.
 
-The Gaussian integral reduces to the volume below a horizontal
+For the known-law case the Gaussian integral reduces to the volume below a horizontal
 cap plus the tail outside its crossing radius. One monotone scalar
 solve per error and dimension suffices for the limiting constant.
 Reuse it across N and batch independent error queries. An ordinary
@@ -132,6 +134,15 @@ scalar library is the direct control. There is no basis here for
 an AVX or WASM speed headline. A finite sampler still needs a
 normalization and error analysis. Do not advertise this planning
 calculation as a privacy certificate.
+
+For the observed-block case take 100,000 released routes as an
+illustrative scale and switch from 100,000 to 200,000 observed
+decisions. Label results as limits at ratios one and two. Show
+[[file:2026-12-13-radial-lp.org][upper and lower bounds]] for the *same* ratio, alphabet and
+budget offset. Reuse the table across budget queries. Report
+an unresolved single-ball gap if finite precision cannot decide
+it. Never compare runs with different information as software
+speedups.
 
 * Editorial checklist
 :PROPERTIES:

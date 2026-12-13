@@ -17,11 +17,12 @@ with c,K>0 depending only on d and λ. The finite-sample
 [[file:2026-12-13-sharp-gap.org][positive deficit proof]] is an independent route. Here the
 profile removes all moving-parameter and boundary arguments.
 
-Take an optimizer f and set h=‖f‖∞, q=G*f, e=B_∞−B_C.
+Take a radial optimizer f and set h=‖f‖∞, q=G*f, e=B_∞−B_C.
+The centered Gaussian G has covariance I/C.
 Then B_C≤min(1−h/λ,F(h)) where F(h)=∫min(φ,h).
 Thus e≥0 and h−h₀≤λe. If h<h₀, use
 F(h₀)−F(h)≥v_d r^d(h₀−h) to obtain |h−h₀|=O(e).
-Since ∫q=1−h/λ by [[file:2026-12-13-shells.org][saturation]], we get
+Since ∫q≤1−h/λ by feasibility, we get
 \[
  \|q-\min(q,\varphi)\|_1=O(e),\qquad
  \|\min(q,\varphi)-\min(h,\varphi)\|_1=F(h)-B_C=O(e).
@@ -77,7 +78,8 @@ The total absolute mass integrated over lines is at most
      K_0= E|Z^2-1|+2r h_0 v_{d-1}r^{d-1}
 \]
 for scalar standard normal Z and v₀=1. Indeed at most two
-crossings each cost ≤r h₀ and the transverse projection is
+crossings each cost h₀√(r²−‖y‖²)≤r h₀ for transverse location
+y. The transverse projection is
 a radius-r ball. In particular the first derivative on almost
 every line has bounded variation.
 
@@ -86,7 +88,7 @@ of that line's second derivative measure against the translate
 of (t−|·|)₊, by integrating twice. Its L¹ norm is at most
 K₀ t² by Tonelli. Average this bound over Gaussian translations
 with covariance I/C and use symmetry to get
-‖G*T−T‖₁≤K₀ d/(2C). This proves the claim.
+‖G*T−T‖₁≤K₀ d/(2C). Thus K=dK₀/4 works.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
