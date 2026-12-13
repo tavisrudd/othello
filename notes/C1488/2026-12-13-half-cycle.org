@@ -1,0 +1,94 @@
+#+title: C1488 · When can another moment first help over half a cycle?
+
+* The finite noise curve
+:PROPERTIES:
+:ID: org:01a26e64-3aab-7454-8f68-580f30d4ba92
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Take $0<T\le\pi$, a law on $[0,1]$, known total mass, and raw
+moments through degree $N\ge1$ each observed within δ. Write
+$f(x)=\cos(T\sqrt x)$ and $a=1-f(1)$. Let u in $(0,1)$ be the unique
+solution of $f'(u)=-a$. Put $b=\min(1,\max(u,2\delta))$ and
+$c=\max(0,b-2\delta)$.
+
+For the first moment alone the exact minimax error for the whole
+interval is
+\[
+ R_1(\delta)=\frac{1-ac-f(b)}2 .
+\]
+Two laws attain the endpoint gap. The first has mass c at 1 and
+the rest at 0. The second is concentrated at b. For N observed
+positive powers the radius $R_N$ satisfies
+\[
+ R_N(\delta)=R_1(\delta)
+ \quad\Longleftrightarrow\quad
+ \delta\ge\frac{u-u^N}{4}.
+\]
+Thus even an arbitrarily long finite list of additional powers with
+the same absolute accuracy is useless for reducing this worst radius
+once $\delta\ge u/4$. Conversely at smaller δ a sufficiently high
+degree strictly improves it. This statement compares a prefix to its
+first moment alone. It does not order successive strict improvements.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a26e64-3aab-7454-8f68-580e38aa5005
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+The function f decreases strictly. Its derivative at positive x is
+$-(T^2/2)\sin v/v$ for $v=T\sqrt x$, with the continuous limit at
+zero. As $\sin v-v\cos v$ starts from zero and has derivative
+$v\sin v>0$ inside $(0,\pi)$, f is strictly convex. Its secant slope
+is strictly between its endpoint derivatives, giving the asserted u.
+
+Fix the mean m. The lowest possible response is $f(m)$ by convexity
+and the highest is $1-am$ by the endpoint chord. Strict convexity
+gives unique attaining laws, including at the two endpoints. For a
+lower-response law of mean x the most favorable compatible mean for
+the higher response is $(x-2\delta)_+$. Hence maximize
+\[
+ 1-a(x-2\delta)_+-f(x).
+\]
+This increases strictly up to $\min(1,2\delta)$. Beyond the break
+the derivative is $-a-f'(x)$, positive below u and negative above.
+The unique maximizing x is b, and c is the corresponding other mean.
+The half-difference and endpoint arguments of [[file:2026-12-13-noise.org][the threshold proof]]
+give the full-time formula. Equivalently at T a line of slope
+$f'(b)$ for $2\delta<1$ with its intercept adjusted to center the
+residual attains the bound. Indeed this slope lies between $-a$ and
+zero. The residual minimum is at b and a maximum is at 0. At b=u
+the two endpoints tie. Half the residual range plus $\delta|f'(b)|$
+is $(1-f(b)+f'(b)(b-2\delta))/2$, as claimed. Use the constant
+midrange for $2\delta\ge1$. For smaller times scale the line as in
+the threshold proof.
+
+For the additional powers, compactness and uniqueness force any pair
+attaining the old radius at T to be the same pair up to order. Its
+degree-i discrepancy is $|c-b^i|$. When $2\delta\ge u$ we have
+$c=0$ and $b^i\le b\le2\delta$. Otherwise $b=u,c=u-2\delta$, so
+all differences obey the bound exactly when $u-2\delta-u^N\le
+2\delta$. The equivalence follows. Compactness gives strict inequality
+if that unique pair is lost. As before, endpoint contraction is valid
+because we use coordinatewise raw power errors.
+
+* A control with exact radicals
+:PROPERTIES:
+:ID: org:01a26e64-3aab-7454-8f68-580dfb858115
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+At $T=\pi$ take $\delta=9/32$. The candidate $b=9/16$ has
+$f'(b)=-\pi\sqrt2/3>-2$ (for example $\pi<4$ and $\sqrt2<3/2$).
+Thus $b>u$ and $c=0$. A zero frequency and a single mode at three
+quarters of the band edge produce responses 1 and $-\sqrt2/2$.
+At every positive degree i the common reading $(9/16)^i/2$ is
+compatible with both. The exact radius for every finite N is
+$(2+\sqrt2)/4$. The line construction proves the upper half of
+the claim. A pair of indistinguishable spectra alone would only have
+proved the lower bound.
+
+At $T=\pi$ and $u/2\le\delta\le1/2$ this gives the full formula
+$R_N=(1-\cos(\pi\sqrt{2\delta}))/2$. Taking $2\delta=1-\epsilon$
+recovers the tied [[file:2026-12-13-selection.org][local prediction]] and the coefficient $\pi^2/16$.
