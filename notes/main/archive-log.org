@@ -57,6 +57,7 @@
 - [2026-12-13 Sun 14:27] [[file:../C1540/index.org][C1540]] — Verified exact flag threshold, matched 3/40 miss increase, literature comparison and private Opus handoff. No deployment claim.
 - [2026-12-13 Sun 14:55] [[file:../C1547/index.org][C1547]] — Exact through five requests. Astra accepted with minor clarifications addressed. Linked pooling, correlated-error controls and synthetic inspection handoff.
 - [2026-12-13 Sun 15:06] [[file:../C1539/index.org][C1539]] — Schedule and return windows reviewed. Direct algorithms share the underlying graph methods.
+- [2026-12-13 Sun 16:22] [[file:../C1512/index.org][C1512]] — Two batches at all precisions. Paper and guide checked and exported locally at v0.1.0.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

@@ -197,3 +197,25 @@ authority build passed the warning gate. See final checks below.
   metadata.related_identifiers.identifier:*projective-block-recovery*
   returned zero records on 13 December. No DOI badge. Check public
   links after Tavis creates the destination.
+
+* Local handoff
+:PROPERTIES:
+:ID: org:01a271b7-1864-7205-9995-e3e9df612897
+:ADDED: [2026-12-13 Sun 16:22]
+:END:
+
+- [X] Source =5747b65706c287588e87ce89667fba21c4fc5184=,
+  [[file:~/src/math-papers/projective-block-recovery/README.md][standalone repository]] =200e0e843832049214769cf13b48550724298300=,
+  lightweight unsigned tag =v0.1.0= pointing directly at the commit.
+  SSH-form origin set locally. No remote operation or DOI registration.
+- All 33 source files compared byte for byte. Exporter verified the
+  36 files including its three generated files before and after
+  clean replay of =make check= and =make -C visual_proof check=.
+  Content SHA-256 =8f1314d4ac4b55b28a8f2e78de96514bed1f92fde83f28f9147c6c231eef63d6=.
+  Article =ea20fa71d8b1dcc59c8e735a28ad8806c83188d063a35e8272c10c7f6cd6c83c=.
+  Guide =5b49e11ae4ffde3a3ded6cb68b20fb77b08d5991a7b4acc01d0c0ef13df741c5=.
+- Portfolio mirror =93373d2dc821b5ebcf2391d7d4fdf16b7464dd7e=
+  matches the authority outside Git metadata. 63 manuscripts in
+  59 repositories across nine areas. No publication. Once public,
+  verify the repository and guide destinations before adding the
+  concept badge and first-release record.

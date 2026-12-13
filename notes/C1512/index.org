@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1512
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 16:06]
   Note: Verify access model, fixed-field constants and prior bounds before the editorial decision.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 16:22]
+  Note: Two batches at all precisions. Paper and guide checked and exported locally at v0.1.0.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -40,10 +44,15 @@ Can a second round of reads rescue a corrupted calibration table?
 
 Private work in notes/C1512/. Target =projective-block-recovery=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/projective-block-recovery/. Opus owns implementation and timing.
 
-* TODO Develop projective-block-recovery around the probe separation
+* DONE Develop projective-block-recovery around the probe separation
 :PROPERTIES:
 :ID: org:01a26fd0-99fa-7004-8e8a-1554b4d17474
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 16:22] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 State the access model, the order of randomization and the fault promise. Separate first-order recovery, lifting, high confidence and full verification. Check the fixed-field constants.
@@ -77,3 +86,5 @@ Tavis approved the [[file:charter.org][general recovery charter]] on 13 December
 
 [[file:review.org][Claim ledger and review decisions]] · [[file:comparison.org][literature]] · [[file:visual.org][guide checks]]
 · [[file:finite.org][two-batch demo bound]] · [[file:constants.org][unanimity baseline]].
+
+[[file:../../papers/projective-block-recovery/main.pdf][Paper]] · [[file:../../papers/projective-block-recovery/visual_proof/access.pdf][Visual guide]] · [[file:review.org::*Local handoff][verified local export]].
