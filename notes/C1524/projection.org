@@ -1,0 +1,136 @@
+#+title: C1524 · Fit inclusion rates by half-steps · 13 December
+
+* Task and model
+:PROPERTIES:
+:ID: org:01a2700b-f54f-7562-b585-e5ecdbae7f38
+:ADDED: [2026-12-13 Sun 08:36]
+:END:
+
+Choose exactly m of n items, 0<m<n. The probability of a set is
+proportional to exp(θ·X) for its indicator X. Put A(θ)=log Z,
+μ(θ)=∇A(θ). Given a base parameter θ, seek the distribution
+nearest in KL to that law among distributions whose inclusion
+probabilities lie in a box [l,u]. Take 0<l_i≤u_i<1 with
+Σ l_i≤m≤Σ u_i. A singleton box specifies all marginal rates.
+
+Consider the dual minimization in [[file:../C1523/sampling.org][the bandit comparison]],
+with unrestricted correction v and
+
+  G(v)=A(θ+v)+g(v),    g(v)=−min_{l≤y≤u} v·y.
+
+The minimum defining g is over the entire box, without a sum
+constraint. This is the piecewise linear penalty from the
+box constraints. Minimize G by the following repeated step.
+
+1. Compute x=μ(θ+v) by one marginal pass. Write a_i=logit x_i−2v_i.
+2. Choose a scalar c so that z_i=clip(sigmoid(a_i+c),l_i,u_i)
+   sums to m. A solution exists, including when an entire interval
+   works. Finite brackets are min_i(logit l_i−a_i) and
+   max_i(logit u_i−a_i).
+3. Replace v by w with w_i=(logit z_i−a_i−c)/2.
+   The actual new marginals are μ(θ+w), generally different from z.
+
+Each exact step halves or better the gap to the optimal dual
+value. In particular to match fixed target rates b, just update
+the log weights by (logit b−logit x)/2, modulo the common shift.
+The full distribution satisfies
+
+  KL(p_b ∥ p_next) ≤ KL(p_b ∥ p_current)/2,
+
+where p_b denotes the unique product-weight law with marginals b.
+No covariance solve, rate parameter or minimum-marginal-dependent
+iteration factor occurs. Operations here allow exact real arithmetic
+and scalar exponentials and logarithms. Approximate roots are below.
+
+* Why the geometry gives a factor of two
+:PROPERTIES:
+:ID: org:01a2700b-f54f-7562-b585-e5ebb43a7aba
+:ADDED: [2026-12-13 Sun 08:36]
+:END:
+
+Let S be the closed hypersimplex and F=A* on S, the negative maximum
+entropy at specified marginals. To see the interior parametrization,
+S is the convex hull of the indicators since two fractional entries
+permit a mass transfer and a single fractional entry is impossible.
+For interior x the dual A(θ)−θ·x grows at least linearly at infinity
+on 1⊥ by the positive relative inradius at x. Its Hessian is the
+covariance C, positive there since the indicators affinely span S.
+This gives a unique solution modulo constants. The Gibbs identity
+gives the entropy interpretation and the KL projection, with finite
+normal multipliers at the constrained optimum because the feasible
+set is polyhedral inside the relative interior. Indeed minimize
+F(y)−θ·y there. At a minimizer the gradient modulo constants is a
+vector v* minimized as a linear objective on the box at y by the
+normal cone of the box intersected with the sum hyperplane. Hence
+μ(θ+v*)=y and 0∈∂G(v*).
+
+Let φ(x)=Σ[x_i log x_i+(1−x_i)log(1−x_i)]. On tangent vectors
+of zero sum, the inverse covariance is the Hessian of F.
+For d_i=x_i(1−x_i), D=diag d and M=D−ddᵀ/Σd_i, the inverse
+of M on the tangent space has quadratic form Σ h_i²/d_i, since
+M D⁻¹h=h there. By Cesari and Colomboni Theorem 1.1 and (3),
+M≤C≤2M. For the upper bound subtract the d-weighted mean before
+applying the normalized Laplacian bound. Integrating the two
+inverse inequalities along segments gives
+
+  Bφ(y,x)/2 ≤ BF(y,x) ≤ Bφ(y,x),
+
+where B is the Bregman divergence, first argument y. Use interior y
+throughout or take segment limits to the boundary. For two interior
+laws BF(y,x) equals KL(p_y ∥ p_x). Thus the sum of the individual
+binary divergences supplies a computable certificate in either order.
+
+* A separable upper bound with one scalar multiplier
+:PROPERTIES:
+:ID: org:01a2700b-f54f-7562-b585-e5ea69148dcc
+:ADDED: [2026-12-13 Sun 08:36]
+:END:
+
+For a convex potential J define
+  R_J(s)=sup_{y∈S} [s·y−B_J(y,x)].
+
+Consequently R_φ(s) ≤ R_F(s) ≤ R_φ(2s)/2 and
+R_F(s)=A(θ+v+s)−A(θ+v). A majorant of G(w) is
+
+  Q(w)=A(θ+v)+R_φ(2(w−v))/2+g(w).
+
+At the stated update the maximizing y in R_φ is z by its
+logit equations and sum constraint. Also z minimizes w·y over
+the box since w_i is positive on lower clipping, negative on
+upper clipping and otherwise zero. Thus 0∈∂Q(w). Evaluating
+instead at the midpoint of v and v* yields
+
+  G(w) ≤ min Q ≤ [A(θ+v)+A(θ+v*)+g(v)+g(v*)]/2.
+
+For equality targets the dual gap is exactly the KL in the
+first display by the exponential-family formula.
+
+* Finite bisection and an externally checkable stopping rule
+:PROPERTIES:
+:ID: org:01a2700b-f54f-7562-b585-e5e90e4fdf10
+:ADDED: [2026-12-13 Sun 08:36]
+:END:
+
+Replace R_φ(2(w−v))/2 by its scalar-dual expression minimized
+over c,
+
+  (Σ log(1−x_i+x_i exp(2(w_i−v_i)+c)) − mc)/2.
+
+The expression is exact at the sum-constrained optimizer. For
+fixed c, minimizing this joint majorant in w gives step 3 with
+the clipped z even before the sum is correct. The minimized
+function of c has derivative (Σz_i−m)/2 by uniqueness in w.
+It is n/2-Lipschitz. Bisection to bracket length 2ξ/n gives
+gap recurrence Δ_next≤Δ/2+ξ. Taking ξ=τ/4 and
+k≥max(0,ceil(log₂(2Δ₀/τ))) gives Δ_k≤τ, with no steps when
+the initial bound is already ≤τ. For a singleton box no scalar
+search is necessary to determine the law.
+
+A direct stopping check uses current x and correction v. For
+every comparator q in the box the discrepancy
+
+  KL(q∥p_{θ+v})+KL(p_{θ+v}∥p_θ)−KL(q∥p_θ)
+
+equals v·(x−E_q X). It is at most v·x+g(v), possibly negative.
+Check the required relaxed feasibility and this inequality
+directly with one marginal pass. Negative discrepancy is allowed.

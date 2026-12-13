@@ -1,0 +1,78 @@
+#+title: C1524 · Solving the bandit projection with marginal passes · 13 December
+
+* Contract
+:PROPERTIES:
+:ID: org:01a2700d-0976-7323-ae2b-dd799c51596d
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Take [[file:../C1523/sampling.org][Bacchiocchi, Cesari and Colomboni v3]] Algorithm 1 and
+Appendix D.1. My use of the cached PDF is partial, text lines
+808–883, 1130–1178 and 3017–3364 in part including (60)–(66),
+(69) and (72). Zero new full texts. The authors supply the dual,
+the ellipsoid comparison and the gap-to-feasibility argument.
+Use n in place of their dimension d. The proposed change is only
+how to solve this projection, assuming exact arithmetic.
+
+Let U be uniform on m-subsets, T≥1 and KL(U∥p_θ)≤T. Put
+r=m/n, 0<η≤1/(256n), λ=128ηn, l_i=λr, u_i=1−λ(1−r),
+ε_p=η/T, B=4nT, τ=ε_p²/(2B²). Start [[file:projection.org][the iteration]] at v=0.
+Use ξ=τ/4 and ceil(log₂(2T/τ)) steps. The output weights θ+v
+deliver inclusion rates between λr/2 and 1−λ(1−r)/2 and
+the approximate KL inequality (66) with tolerance ε_p.
+
+* Proof and cost
+:PROPERTIES:
+:ID: org:01a2700d-0976-7323-ae2b-dd781c38d79b
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+Jensen under U gives
+  G(v)−G(0) ≥ (1−λ) min(r,1−r) ‖v‖₁ − T.
+Thus Δ₀≤T. The gap recurrence gives Δ≤T at every step
+and hence ‖v‖₁≤B. The final gap is at most τ.
+For an optimal correction v* with x*=μ(θ+v*), identity (72) is
+
+  Δ = KL(p_{θ+v*} ∥ p_{θ+v}) + v·x* + g(v).
+
+Both terms are nonnegative. Pinsker gives ‖x−x*‖∞≤sqrt(τ/2)
+=ε_p/(2B)≤λ/(2n). This gives the relaxed box. The direct
+discrepancy bound v·x+g(v) is at most B sqrt(τ/2)+τ≤ε_p.
+No ellipsoid assumption enters the argument.
+
+The scalar bracket has length polynomial in n,T,1/η. Indeed
+max_X θ·(X−r1)≤T+log binom(n,m) by the uniform KL hypothesis.
+Since r1+(e_i−e_j)/n belongs to S, parameter spread is at most
+n(T+n log 2). Adding v costs at most 2B more. For scores β,
+the odds at i are exp(β_i) e_{m−1}(exp β_{−i})/e_m(exp β_{−i}).
+Count each size-m product m times by adding one index. This bounds
+the log odds in absolute value by spread(β)+|logit r|.
+The clipping logits are bounded by log(n/λ). Thus each marginal
+pass needs O(log(nT/η)) bisections of O(n) scalar operations each.
+There are O(log(nT/η)) marginal passes. C1485's product tree
+and derivative circuit, or a balanced product tree and reverse
+differentiation, give quasi-linear arithmetic per marginal pass
+with fast polynomial multiplication. Charge exponentials, logs
+and scalar sigmoid evaluations separately. The assertion is about
+this projection alone. No improvement to the regret theorem or
+end-to-end complexity is inferred without accounting for the other
+linear algebra and sampling steps.
+
+* Robust surrogate check
+:PROPERTIES:
+:ID: org:01a2700d-0976-7323-ae2b-dd773b829965
+:ADDED: [2026-12-13 Sun 08:37]
+:END:
+
+If available logits logit x_i have absolute errors ≤δ, replace x
+in the scalar surrogate by the sigmoid of these approximate logits.
+For any fixed w,c each logarithmic summand becomes a difference of
+softplus values at two arguments shifted by the same error. Its
+derivative in the shared shift lies between −1 and 1. The surrogate
+therefore changes by at most nδ/2 uniformly. The gap recurrence
+becomes Δ_next≤Δ/2+ξ+nδ by comparing minima in both directions.
+For instance ξ=τ/8 and δ=τ/(8n) preserve the preceding guarantee.
+Compute log odds from the positive included and excluded sums
+separately. Obtaining certified logits and clipping signs, and
+bounding update rounding, are separate finite-precision obligations.
+No stability claim about an FFT implementation is made.

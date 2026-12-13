@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1524
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1523 priority judo. Use the sharp Cesari–Colomboni theorem to replace a general optimization step in m-set learning with marginal passes and scalar clipping.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2700b-05ca-7194-9153-88385b495460
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1524 — Half-step marginal fitting and box-constrained KL projection for weighted subsets
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2700b-05ca-7194-9153-8837f5c4217e
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Half-step marginal fitting and box-constrained KL projection for weighted subsets
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2700b-05ca-7194-9153-8836a6d97f14
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Private proof and comparison in notes/C1524/. Require independent review and retain numerical limitations.
+
+* TODO Half-step marginal fitting and box-constrained KL projection for weighted subsets
+:PROPERTIES:
+:ID: org:01a2700b-05ca-7194-9153-8835f2512cef
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Use [[file:../C1523/index.org][the sharp imported spectrum]] to fit desired inclusion rates and test the box projection against the exact bandit contract.

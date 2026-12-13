@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1525
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1523 priority judo. Test exact CG contraction from sharp prior spectrum, including damping and grouped counts.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2700b-0611-73c8-8752-c087ab75c6be
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1525 — Sharp convergence of preconditioned subset Fisher solves
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2700b-0611-73c8-8752-c086d0bb278d
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Sharp convergence of preconditioned subset Fisher solves
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2700b-0611-73c8-8752-c08591a12038
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Private proof and comparison in notes/C1525/. Require independent review and retain numerical limitations.
+
+* TODO Sharp convergence of preconditioned subset Fisher solves
+:PROPERTIES:
+:ID: org:01a2700b-0611-73c8-8752-c084304a1ef3
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Use [[file:../C1523/index.org][the spectral comparison]]. Test the sharp iteration envelope, active assumptions and damping. No timing claims.
