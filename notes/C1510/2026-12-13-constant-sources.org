@@ -248,3 +248,32 @@ of the restricted-floor calculation before manuscript use.
 5  Jeffreys mixture multinomial exact maximum regret all symbols identical Krichevsky regret boundary factor half log 2 Xie Barron no Bayes asymptotically minimax
 5  Xie Barron asymptotic minimax regret data compression 2000 doi 10.1109.18
 #+end_example
+
+* Independent recheck and scope
+:PROPERTIES:
+:ID: org:01a27061-3240-7572-86d2-62bbaee27fec
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+For the proposed =private-multisampling= companion. Parent rechecked
+the fixed-shape upper bound at the vertex and the attaining row.
+Another way to see the decreasing increments is to differentiate
+the Jensen gap at a real n>0. Its derivative is
+1/(n+1/2)−∫₀¹1/(n+t) dt≤0 by convexity, with continuity of the
+gap down to zero. This gives the same submultiplicative bound.
+Stirling gives the stated 2^(−d/2) ratio. This fixed-shape loss
+is compatible with the forced L¹ limit. It is the reason to keep
+the boundary reserve in the construction.
+
+Additional comparison filter · Web, 13 December 2026. Two queries
+returned 17 headings pooled. Screened the first 16 by title,
+including duplicates, for the observed-block problem.
+
+- "user-level" "multi-sampling" local privacy Asoodeh block size TV minimax samplers finite input exact risk
+- "private sampling" "user-level" sample amplification local differential privacy joint total variation simulation multinomial
+
+Selected the previously checked [[file:2026-12-13-envelope-sources.org][Asoodeh §6 and Appendix B.8]].
+Skipped repeats, public-prior sampling already distinguished there,
+data release, query processing, conference index and Markov estimation.
+No additional full text. This is a positive comparison only. Broader
+simulation and sample-amplification priority questions remain open.
