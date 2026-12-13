@@ -47,7 +47,8 @@ traverse the three cycles eight times each. Each cycle product is
 the product of two triangle signs sharing a diagonal. The three
 cycle products multiply to one and all are positive precisely on
 aligned sets. Their sum is therefore 3 or $-1$. This is the
-fourth-trace expansion of [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::431][conference-cut-spectra]]. Subtract the first
+fourth-trace expansion of [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::431][conference-cut-spectra]], proof of
+=thm:general-exchange-rigidity=. Subtract the first
 two terms and round after dividing by 32. Treat invalid data as
 arbitrary bits.
 
@@ -70,7 +71,7 @@ Upon summing, the coefficients of edges and incident pairs become
 $\binom{d-2}2$ and $d-3$. For the indicated residue these are odd
 and even respectively. The observable bit is thus
 \[
-       f(Y)= c(Y)+\binom d4 = \sum_{i<j\in Y}x_{ij}\pmod 2,           \tag{1}
+       f(Y)= c(Y)+\binom d4 = \sum_{i,j\in Y,\ i<j}x_{ij}\pmod 2,           \tag{1}
 \]
 where the sum takes both endpoints in Y. At $d=3\bmod4$ the two
 coefficients vanish. For even d the incident pairs remain.
@@ -136,7 +137,10 @@ for any representative gives the promised clean decoder.
 
 Here is a self-contained construction to specify polynomial time and
 the meaning of a constant fraction. We use the usual concatenated
-Reed–Solomon construction, linear-equation decoding and product code.
+Reed–Solomon construction, Berlekamp–Welch decoding and product code.
+Fix lexicographic order on bit strings, including coefficient lists.
+Take first choices in this order throughout, break nearest-word ties
+accordingly and set free variables in linear solves to zero.
 No improvement in coding bounds is claimed.
 
 Take $k=\lceil\log_2(2d)\rceil$, $h=\lceil d/k\rceil$.
@@ -174,7 +178,8 @@ directions. This encodes A as $G A G^\top$. Decode every row to d
 bits, then each of the d resulting columns to d bits. With fewer
 than $N^2/4096$ damaged entries, fewer than $N/64$ entire rows
 can decode badly. The intermediate answer agrees with $G A$ on
-every other row, so all columns decode exactly.
+every other row, so all columns decode exactly. Repeat for all seven
+matchings and solve the binary equations of the preceding section.
 
 * Distinct sets and the error budget
 :PROPERTIES:
@@ -202,7 +207,8 @@ Thus the very same strict fraction allows no errors there.
 In particular this uniform constant gives no nontrivial correction
 promise at ten vertices. The noiseless reconstruction still applies.
 
-This addresses the [[file:../C1474/2026-12-12-outward-applications.org::98][efficient decoder question]] for one residue class.
-The random design there samples uniform halves. The present guarantee
+The [[file:../C1474/2026-12-12-outward-applications.org::98][earlier question]] asked whether quadratic query count and polynomial
+decoding can coexist for a wholly unknown signing. This settles one
+residue class. The earlier random design samples uniform halves. The present guarantee
 uses chosen labelled halves. At other orders failure of this parity
 argument leaves open what full integer readings permit.

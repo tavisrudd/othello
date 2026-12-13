@@ -1,0 +1,84 @@
+#+title: The exact clean bit budget for balanced traces
+#+date: 2026-12-13
+
+* A basis made of nearby halves
+:PROPERTIES:
+:ID: org:01a26efd-60a0-776c-8d54-b7b89c03d03e
+:ADDED: [2026-12-13 Sun 03:40]
+:END:
+
+Use [[file:decoder.org][the rounded bit (1)]] for $n=2d$, $d\ge5$, $d=1\bmod4$.
+With no bad bits exactly
+\[
+                         D=\binom{2d}2-2d
+\]
+queries suffice and are necessary in this binary model, even against
+adaptive choice of sets in the lower bound for exact recovery. There
+is a nonadaptive list and a decoder using $O(D)$ binary operations
+after rounding. Every query differs from one fixed half in at most
+two exchanges. The cost excludes forming traces or writing out each
+half as d labels. A base list and the changes use $O(D)$ label words.
+
+Partition into $A=\{a_1,\dots,a_d\}$ and $B=\{b_1,\dots,b_d\}$.
+Let U,V denote their internal bit matrices and C the cross matrix.
+Switch to make the last row and last column of C zero. This is always
+possible by adding $C_{id}$ to row i and $C_{dj}+C_{dd}$ to column j
+using the original entries. A remaining switching preserving the zeros
+must use a common bit at all vertices and acts trivially. Global
+reversal followed by switching the A vertices preserves C and flips
+every internal edge. Require $U_{12}=0$. The representative is unique
+and has D free bits, so the binary decision tree needs depth at least D.
+
+* One exchange finds every cross edge
+:PROPERTIES:
+:ID: org:01a26efd-60a0-776c-8d54-b7b77f0026ea
+:ADDED: [2026-12-13 Sun 03:40]
+:END:
+
+Take the bit $f_0=f(A)$. Use $f_{ik}$ for the bit after replacing
+$a_i$ by $b_k$. Take only $i<d$ and all k. Write
+\[
+ D_{ik}=f_0+f_{ik}=u_i+c_k+C_{ik},\qquad
+ u_i=\sum_{j\ne i}U_{ij},\quad c_k=\sum_j C_{jk}.
+\]
+The changed edges prove the identity. The column sum of D is zero
+because the degrees sum to zero and d is odd. Recover the omitted
+entry in each column, hence also the missing single readings. The
+normalized zeros now give
+\[
+ u_i=D_{id},\qquad c_k=D_{dk}+u_d,\qquad
+ C_{ik}=D_{ik}+u_i+c_k.
+\]
+Here $D_{ik}$ denotes a bit, distinct from the scalar count D.
+
+* Two exchanges join the internal edges
+:PROPERTIES:
+:ID: org:01a26efd-60a0-776c-8d54-b7b61415d675
+:ADDED: [2026-12-13 Sun 03:40]
+:END:
+
+Write $f_{ij;kl}$ for removing $a_i,a_j$ and adding $b_k,b_l$,
+using increasing indices in each pair. Polarizing (1) gives
+\[
+     f_0+f_{ik}+f_{jl}+f_{ij;kl}
+            =U_{ij}+V_{kl}+C_{il}+C_{jk}.
+\]
+This time use only the following double exchanges.
+
+1. Remove indices 1 and 2, insert every pair in B. Read all V
+   directly since the removed edge is our zero.
+2. Insert indices 1 and 2, remove every pair within the first
+   $d-1$ indices of A except 12 and 13. Read the corresponding U
+   entries since $V_{12}$ is known.
+
+The sum of all U edges among the first $d-1$ indices is $f_0+u_d$.
+It determines the skipped edge 13. For each $i<d$ its known degree
+$u_i$ now fixes $U_{id}$. Each sum can be formed in a single pass
+over its entries. All sets are distinct, with total count
+\[
+  1+d(d-1)+\binom d2+\binom{d-1}2-2=2d^2-3d=D .
+\]
+Every bit vector of length D occurs. No bad bit can be detected from
+this list alone. Use the redundant [[file:decoder.org][seven-matching construction]]
+for a uniform positive corruption fraction. The clean list alone
+also needs no assumption about a known part of the signing.
