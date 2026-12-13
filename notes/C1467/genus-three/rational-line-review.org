@@ -1,0 +1,216 @@
+#+title: C1467 — Independent referee report on the rational-line addendum
+#+date: 2026-12-12
+#+author: Astra
+
+Private review of rational-line.org at 67055f94e.
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-569b92fa8b5c
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The addendum establishes an exact classification of the local Galois image on the four oriented letters above a specified rational order-three line. Subject to the stated exclusions and the eight-point theorem for \(Y\), the possibilities are the dihedral group of order eight, \(S_4\), and a point stabilizer \(S_3\). The corresponding four-cycle densities are \(1/4,1/4,0\).
+
+The principal arithmetic consequence is that every rational cyclic nine-isogeny in scope supplies the required level-three four-cycle on its own order-three line. More generally, the existence of a rational letter characterizes failure of the four-cycle condition on a specified rational line.
+
+I have treated the eight-point result as an input. My assessment concerns the deduction from that result and the imported Galois actions.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-569afd2e5257
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The deduction is useful and substantially sharper than eliminating the genus-1449 auxiliary curve alone. It gives a direct positive certificate throughout an arithmetic locus and identifies the precise remaining local obstruction on the rational three-isogeny locus.
+
+The classification also explains why two different transitive images yield the same density. The argument is elementary once the oriented action and the rational-point calculation are available.
+
+The scope is appropriately restricted to the level-three condition. The result establishes neither the remaining coefficient-prime conditions nor the complete rational support of the letters curve.
+
+There is a further inexpensive consequence for curves with two rational lines, described below.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-56996fa48476
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+** 1. The specific local action
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5698ec757cc5
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The identification with the required local \(S_4\) is valid.
+
+By the definition in §1 of sym5-griffiths-level3, the four letters are the oriented triples of sheet choices. After choosing the prescribed labels, they can be written
+\[
+000,\quad 011,\quad 101,\quad 110.
+\]
+Each coordinate gives a partition into two pairs. The three partitions are distinct, and the two blocks of each partition are precisely the two sheets above its corresponding cyclic order-nine lift.
+
+Consequently the action on lifts is the natural action of \(S_4\) on its three pair partitions, with kernel the normal Klein four group. This construction is equivariant under the oriented action of Lemma 7.1 of sym5-griffiths-exceptional.
+
+In particular, the four letters realize exactly the action of Lemma 6.3(2) of sym5-griffiths-exceptional. The six sheets correspond to the six two-element subsets of the letters. Lemma 6.3(3) therefore applies directly. A four-cycle is odd on the lifts and exchanges the two sheets above its unique fixed lift.
+
+This last identification is important because it connects the abstract permutation calculation to the actual arithmetic certificate.
+
+** 2. Complex conjugation
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-569785d242ee
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The argument is correct. Complex conjugation acts on \(E[9]\) with eigenvalues \(+1,-1\). Since two is invertible modulo nine, the two eigenspaces split the module. A rational line is invariant under conjugation and hence is one of the two reduced eigenlines.
+
+Choosing the first eigenvector above that line, conjugation sends the slope \(3k\) to \(-3k\). Its action on the three lifts is a transposition. Its action on the four letters has order dividing two and projects nontrivially to \(S_3\), so it is a transposition in \(S_4\).
+
+This excludes precisely the involutions in the Klein kernel that would otherwise undermine the subsequent classification.
+
+** 3. Rational lift
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5696b29797e8
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+A rational lift gives a Galois-invariant pair partition. Its two sheets must be exchanged by some Galois element. Otherwise both sheets would be rational, producing rational points of \(Y\) over the specified finite \(j\).
+
+The eight-point input excludes this possibility. Its finite images are \(0\) and \(-12288000\), both outside the stated scope.
+
+The partition stabilizer has order eight. The transposition supplied by complex conjugation must act within one block. Conjugating it by an element exchanging the blocks gives the transposition within the other block. These two generate the full blockwise kernel of order four. Surjectivity onto the block exchange then gives the full partition stabilizer.
+
+This group is dihedral of order eight. Exactly two of its elements are four-cycles. It is transitive on the letters and fixes no letter.
+
+The argument also shows that the rational lift is unique, since complex conjugation fixes exactly one lift.
+
+** 4. No rational lift
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5695ddf9c1a3
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The action on three lifts has no fixed point and is therefore transitive. The presence of a transposition makes its image \(S_3\).
+
+The intersection of the local image with the normal Klein four group is invariant under conjugation by the quotient \(S_3\). The quotient permutes the three nonidentity elements transitively. Thus the intersection is trivial or the full Klein group.
+
+In the latter case the image has order 24 and is \(S_4\). In the former it has order six and is isomorphic to \(S_3\). Its unique subgroup of order three fixes a unique letter. Normality makes that letter invariant under the whole image, which is consequently its full point stabilizer.
+
+The fixed-letter counts and four-cycle counts in both rows are correct. The three rows exhaust the possibilities.
+
+** 5. Exact exclusions and specialization
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5694bbe8eece
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The reference to the explicit finite part of Proposition 7.8 of sym5-griffiths-exceptional is sufficient, provided it is understood literally as all the exclusions preceding the eight auxiliary-curve images. These comprise
+
+- \(0,1728\),
+- \(J_3(5)=16384/5\) and \(J_3(1)=1792\),
+- the rational \(J_3(w)\) for which \(J_1(w)\in\{0,1728,J_1(5)\}\),
+- the rational \(j\)-values at zeros and poles of \(D\),
+- the rational roots of the quartic specified in Lemma 6.2(3).
+
+The non-CM hypothesis is retained separately.
+
+In particular, \(-12288000\) is already excluded as a branch value and independently by the non-CM hypothesis. There is no additional exceptional value introduced by the eight-point input.
+
+These exclusions ensure the specialization is unbranched and the sheet choices are defined. They also supply the admissibility and auxiliary hypotheses required by the published reduction. In this setting a rational point of the normalized letters curve above the specified line is equivalent to a fixed letter in the specialized fibre. There is no unresolved normalization issue.
+
+** 6. Density
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5693e35a032a
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The density assertion is correct. Since the line is rational, its stabilizer is the entire absolute Galois group of \(\mathbb Q\). The finite extension cut out by the action on its letters is therefore Galois over \(\mathbb Q\) with group \(G\).
+
+The four-cycles form a conjugacy-invariant subset of \(G\). Chebotarev gives natural density
+\[
+\frac{2}{8}=\frac14,\qquad
+\frac{6}{24}=\frac14,\qquad
+\frac{0}{6}=0
+\]
+in the three respective cases.
+
+These are unconditional densities among rational primes for the specified line, with ramified primes omitted. No independence between different lines or additional Frobenius conditions is needed or implied.
+
+** 7. Consequences for the exceptional set
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5692af9d3e1d
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The genus-1449 contribution can be omitted in Proposition 7.8 directly from the eight-point input. Away from the explicit exclusions, containment in the row-seven subgroup would supply a rational lift and a fixed sheet, which the eight-point input forbids.
+
+The independent removal of the in-scope rational cyclic nine-isogeny locus is also justified. Even if a \(j\)-value occurs in another auxiliary image, the positive certificate on the specified line suffices for Proposition 7.8.
+
+The statement that an exceptional image must yield a rational letter on every rational line follows immediately.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-5691ca39c783
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The statement-first organization works well. The table is particularly effective because it separates the arithmetic input, fixed-point obstruction, group structure and density.
+
+The proof is concise without concealing a difficult subgroup classification. Its main opportunity for improvement is to make the connection between the local permutation calculation and the published four-cycle criterion explicit.
+
+The consequences section would benefit from distinguishing the one-rational-line and two-rational-line cases. The latter allows a stronger conclusion at essentially no cost.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-56909a642447
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+** 1. Qualify the assertion about sufficiency
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-568f050f370e
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+The sentence “This necessary condition need not suffice” merits revision. The proof establishes necessity in general. It supplies no arithmetic counterexample to sufficiency, and there is an important case in which sufficiency follows immediately.
+
+Suppose there are two distinct rational order-three lines. Every Galois element fixes both. An element giving a local four-cycle has determinant \(-1\) modulo three by Lemma 6.3 of sym5-griffiths-exceptional. It is diagonal in a basis along the two rational lines. Its projective action on \(E[3]\) therefore fixes exactly two lines, since its eigenvalues are distinct modulo three.
+
+Those two lines are necessarily the two rational ones. Hence a four-cycle cannot be supplied on either remaining line.
+
+It follows that, in the two-rational-line case, the global level-three image avoids the four-cycle certificate if and only if both rational lines carry rational letters.
+
+The case of exactly one rational line leaves open the possibility that an element fixes an additional nonrational line and supplies the certificate there. The present proof does not settle whether this possibility occurs for the arithmetic specializations under consideration.
+
+I recommend replacing the unqualified sentence with this distinction. At minimum, say that sufficiency has not been established in the one-rational-line case.
+
+This is a qualification of the consequences section. It does not affect the classification or density theorem.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-568e23bcaf83
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+1. Cite Lemma 6.3(2)–(3) of sym5-griffiths-exceptional explicitly alongside the orientation rule. A single sentence identifying sheets with two-element subsets would complete the bridge to the certificate.
+
+2. Displaying the four binary triples would make the distinctness and equivariance of the three partitions immediate.
+
+3. Distinguish the normal Klein four kernel of the action on all three partitions from the order-four kernel of the action on the two blocks of one partition. They are different subgroups of \(S_4\), although both are Klein four groups.
+
+4. Specify that the density is taken in the finite Galois extension cut out by the four-letter action. This prevents a possible reading as a simultaneous density for all arithmetic conditions.
+
+5. For a standalone version, reproduce the explicit exclusions or give a precise pointer to the defining paragraph in the proof of Proposition 7.8. The present reference is adequate for a private addendum.
+
+6. The introductory and closing statements about pending independent review are administrative and can be updated when the review disposition is recorded.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26d6b-a30c-725c-8708-568d7ab05bf1
+:ADDED: [2026-12-12 Sat 20:21]
+:END:
+
+*Accept subject to minor revision.*
+
+The central theorem is correct, the imported action is the right one, the eight-point input is used within its scope, and the exclusions and densities withstand scrutiny. The result provides a worthwhile strengthening of the level-three reduction through a short and transparent argument.
+
+The only substantive revision concerns the wording of the global sufficiency claim. The two-rational-line case admits a stronger exact conclusion, while the one-rational-line case warrants an explicit reservation. Neither issue requires new computation or a change to the main proof.
