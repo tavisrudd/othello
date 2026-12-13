@@ -1,0 +1,162 @@
+#+title: C1521 · Astra referee report on fixed-cardinality natural gradients
+#+date: 2026-12-13
+
+Cold mathematical read of [[file:bayes.org][bayes.org]], revision
+=f430fe1de7ba5ff34cc32149de63984114fe6cca=. The assessment covers
+the first application, from the Fisher bound through the direct solve.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73f4b430b669
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+I read this as a result for researchers in variational inference and
+numerical linear algebra. Can an exact-size random set have such
+uneven inclusion probabilities that Fisher solves become expensive
+even after scaling each coordinate by its standard deviation?
+For a product of positive weights conditioned on cardinality, the
+answer is no in the energy norm and exact arithmetic. A graph
+Laplacian comparison gives condition number at most 12 on the
+identifiable space. The proof uses a counting identity for two
+independent sets, then controls the nearly deterministic regime by
+swaps. Gaussian measurements of a few aggregates give a concrete use
+for the solve, including an exact expression for the gradient.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73f32a574678
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The useful advance is a uniform guarantee for a cheap preconditioner.
+Projected diagonal scaling already gives the undamped method. A
+balanced product tree with differentiation is a serious competing
+way to compute its inputs. The draft makes both points clearly.
+The bound controls a linear solve at fixed parameters. It gives no
+iteration bound for optimizing the variational objective, no posterior
+accuracy guarantee and no floating-point speedup by itself.
+I did not assess priority or the two other applications.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73f2a0caab5b
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+1. Fixing intersection and union fixes the weight of a pair of sets.
+   The ratio of the two split counts is \(k/(k+1)\), including zero
+   at \(k=0\). Thus \(w_{ij}>0\) for all distinct indices. At
+   \(m=1,n-1\) the remaining set is deterministic and \(K=0\).
+   This includes \(n=2\), where the normalized nonzero eigenvalue is
+   exactly 2. At equal weights the nonzero eigenvalues are all
+   \(n/(n-1)\) by symmetry, the zero row sums and the normalized trace.
+2. Adjacent-size monotonicity and the unit Lipschitz bound give
+   \(EK\le T+1\). Summing over unordered pairs gives \(T/(T+2)\),
+   exactly \(1/6\) at \(T=2/5\). In the second regime the swap
+   estimate follows from \(\mu_i(1-\mu_j)\le (b_i/b_j)AB\) and
+   \(AB\le t/q\). The two orders in the variance cancel its half.
+   The cross sum divided by \(t\) dominates the centered energy.
+   Here \(t>0\), and \(q^3>(3/5)^3>1/6\). The stated proof passes.
+3. Conjugating \(M\) by \(D^{-1/2}\) gives the orthogonal projector
+   off \(\sqrt d\). The covariance has exactly the constant kernel
+   before scaling, since every pair is an edge. On the quotient,
+   \(D^{-1}g\) is a valid representative for zero-sum \(g\).
+   For \(\lambda>0\) the inverse correction denominator is
+   \(T-\sum_i d_i^2/(d_i+\lambda)=\lambda\sum_i d_i/(d_i+\lambda)\).
+   Inverting the sandwich gives the stated residual factors \(1/2,6\).
+   The step \(12/13\) maps the spectral endpoints to \(11/13,-11/13\).
+   Grouping repeated binary coordinates preserves both forms and gives
+   precisely the stated \(d_i=\mu_i(1-\mu_i/r_i)\) for capacities.
+4. The score is \(X-\mu\). Differentiation cancels the two mean
+   terms from the entropy expression. The derivative of
+   \(u^\top C u\) is \(\partial_u^2\mu\) by symmetry of the third
+   derivative. The proposed exponential truncated through degree two
+   gives the correct factor of two. The resulting gradient sums to
+   zero since \(\sum_i\mu_i=m\). Hence the undamped solve indeed
+   computes a natural gradient modulo constants.
+5. The displacement signs follow from \(b_iP_{01}=b_jP_{10}\).
+   Multiplying the block identity through by the elimination matrices
+   gives the displayed generators for the Schur complement and the
+   rectangular factor. On a tied group, the aggregate diagonal is
+   \(|G|d_i+|G|(|G|-1)C_{ij}\). Its sum and the separate contrast
+   eigenvalue reproduce the hand example even for unequal right sides.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73f1f27dae1b
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The separation of likelihood, gradient, solve and competing products
+helps readers identify where any saving could arise. Preserve the
+paragraph on comparisons. In a shorter presentation the direct solver
+could follow the main application as a separate algebraic result.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73f00362ebcc
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+No blocking defect. I offer a tighter constant using the draft's own
+pair identity. The following is optional and independent of my verdict
+on the submitted proof.
+
+For \(T\ge2/3\) the first estimate already gives \(C\succeq M/4\).
+Otherwise take the same \(H,L,t\), and fix \(i\in L,j\in H\).
+Write \(p=P_{01}\), \(u=\mu_i(1-\mu_j)\) and \(w=w_{ij}\).
+Conditional on \(01\), the remaining set has size \(m-1\).
+Let \(z\) be its expected number of selected low items. Its expected
+number of missing high items is also \(z\), so \(EK\le2z\) by bounding
+each remaining variance by the corresponding error probability.
+Every outcome outside \(01\) selects at least one low item. Thus
+\[
+ t\ge 1-p+pz,\qquad p\ge1-t\ge1/3.
+\]
+Consequently
+\[
+ 1+EK-p\le 3-p-2(1-t)/p\le4tp.
+\]
+For the last inequality, \((1+4t)p^2-3p+2(1-t)\) is affine in
+\(t\in[1-p,2/3]\). Its endpoint values are
+\(p(1-p)(4p-1)\ge0\) and \((11p^2-9p+2)/3>0\).
+As \(P_{10}=u+w\), Jensen gives
+\[
+ w\ge (u+w)p/(1+EK),\qquad w\ge u/(4t).
+\]
+Summing over cross pairs now supplies the required \(1/t\) for the
+draft's two-side centered energy. This proves \(M/4\preceq C\preceq2M\).
+If adopted, the condition number becomes at most 8, the upper residual
+factor becomes 4 and step \(8/9\) leaves at most \(7/9\) of the error.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73ef390e2cdc
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+- F1, arithmetic model. The objective contains \(\log Z\), and values
+  of \(b\) may have to be formed from \(\eta\). State the extra scalar
+  logarithm and up to \(n\) exponentials separately from the field
+  operations, or return a symbolic expression. The bit bounds for
+  rational data in C1485 do not supply those operations.
+- F2, natural gradient. Add one sentence identifying the score, the
+  zero-sum gradient and the quotient equation \(Cv=g\). Positive
+  damping changes the metric. This distinction matters for readers
+  applying the ELBO formula to optimization.
+
+Both are clarifications for the author. The algebra above supplies
+the checks. Editorial disposition remains with the owner of C1521.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27003-0c62-740a-b74e-73eebc06135c
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+Minor revision. The spectral claim and its inference application
+survive the endpoint and concentration checks. Clarifying the cost
+model and the natural-gradient equation would make the result usable
+on its own. The proposed stronger constant is optional. Any claim
+about elapsed time should await the matched comparisons in the draft.
