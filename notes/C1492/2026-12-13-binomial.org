@@ -1,0 +1,257 @@
+#+title: C1492 · An exact finite algorithm for any number of missing polarities
+#+date: 2026-12-13
+
+* Experiment and result
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97ec1ddcf62e
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+Condition on m recorded pulse locations. Their original signs are
+independent with one unknown positive probability $p\in[a,b]\subseteq
+[0,1]$. Reconstruct their joint law using a single randomization
+independent of p. Measure error by total variation, half the sum
+of absolute probability differences. This is a conditional problem.
+For fixed firing locations the observations supply no further data.
+
+Write $P_p(i)=\binom mi p^i(1-p)^{m-i}$ for $0\le i\le m$, including
+the continuous endpoint values. Recording the count can only decrease
+TV. Lifting any count by uniform placement preserves its TV to each
+model because within each count both lifted laws are uniform. We
+therefore need one count distribution q minimizing the worst TV to
+the continuous family of binomials. If $m=0$ or $a=b$ use the given
+law. Assume henceforth $m\ge1$ and $a<b$.
+
+For a nonempty consecutive count block B let
+$W(B)=\max_{a\le p\le b}P_p(B)$. The exact error is
+\[
+ R=\max_{\mathcal B}
+       \frac{\sum_{B\in\mathcal B}W(B)-1}{|\mathcal B|},        \tag{1}
+\]
+over partitions of $0,\ldots,m$ into nonempty consecutive blocks.
+A maximizing partition certifies the lower bound. The construction
+below returns a matching q by a finite comparison of polynomials.
+There is no discretization of the parameter and no optimization
+over arbitrary sets of patterns.
+
+* Computing the lower certificate
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97eb59c8b9e1
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+If q has error at most λ then $q(B)\ge W(B)-\lambda$ for each B.
+Sum over a partition. This proves necessity. For sufficiency, the
+difficulty is that TV can use a disconnected set. We will control
+all sets simultaneously by constructing an overlap of at least $1-R$.
+
+For $B=[l,h]$ the derivative of its mass is m times
+\[
+ P^{m-1}_p(l-1)-P^{m-1}_p(h),
+\]
+where the superscript gives the trial count and missing indices
+contribute zero. This follows by telescoping the derivatives of
+the binomial probabilities. For $0<l\le h<m$ the unconstrained
+maximizing odds are
+\[
+ \left[\binom{m-1}{l-1}/\binom{m-1}{h}\right]^{1/(h-l+1)}.
+\]
+Indeed the right term overtakes the left as the odds increase.
+For a proper initial or final block take p zero or one respectively.
+The whole set has constant mass. For every proper block the maximizer
+lies between $l/m$ and $h/m$ by the individual modes. Clip the
+maximizing probability to $[a,b]$. The maximizing probabilities
+for consecutive disjoint blocks are consequently ordered.
+
+Compute the largest sum on each prefix with each possible block count
+by trying the start of the last block and adding its weight to the
+best preceding sum. The empty prefix has value zero with zero blocks.
+Keep maximizing predecessors. This takes $O((m+1)^3)$ additions and
+comparisons given W. A cut after count zero gives $R>0$ because
+$(1-p)^m$ decreases. Also $R<1$ since every weight is at most one.
+
+* Budgets for an ordered chain
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97ea0e8568c9
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+Let $H_s$ be the area below the row $P_s$ in unit-width columns, for
+$a\le s\le b$. Ignore boundaries of zero area. A point at height y
+in column i belongs exactly when $P_s(i)\ge y$. This holds on an
+interval of s because each column is unimodal. Extend the rows by
+$P_v=(b+1-v)P_b$ on $[b,b+1]$, keeping the interval property.
+The extension just gives every height an exit. Put
+$I(s,v)=|H_s\cap H_v|$ for $s\le v$. Times beyond b are never
+new statistical models.
+
+For $a\le t\le b$, let L(t) be the largest union area of an increasing
+nonempty chain of original rows ending at t, less R per row. For a
+fixed list the union area sums the largest probability in each
+column. These maxima can be assigned in consecutive blocks, in row
+order. Indeed for $s<t$ the ratio $P_t(i)/P_s(i)$ increases with i
+for interior parameters. The cross-product inequalities persist at
+the endpoints. In columns with a positive maximum choose the latest
+maximizer. A decrease of its index would violate the inequality or
+the tie rule. Assign zero columns consistently. Rows assigned no
+columns still incur the penalty.
+
+Consequently $1-R\le L(t)\le1$ by (1). Drop any empty earlier row. If the final row is
+empty it can be retained as one extra row for the moment. Equivalently
+allow at most $m+2$ rows, deleting repetitions that cost R. The
+maximum exists by compactness with weakly increasing lists. L is
+nondecreasing since moving the last row right adds
+$1-I(s,t)$ to the previous union when the penultimate row is s.
+This expression is nondecreasing by the interval property. It is
+continuous in the last row and Lipschitz uniformly over earlier
+chains, since every column is polynomial. For clarity, comparing
+$t_1<t_2$ clip all later positions in an optimizing chain for $t_2$
+to $t_1$. The change in union is bounded by the sum of the column
+Lipschitz constants times $t_2-t_1$. Repeated rows may be removed.
+Finally $L(b)=1$ since the maximizing partition for (1) has at
+least two blocks and its last block chooses b. Its ordered maximizing
+rows attain at least the partition sum before charging R per row.
+
+Define the expired area
+\[
+ E(v)=\max(0,\max_{a\le s\le\min(v,b)}(L(s)-I(s,v))) .
+\]
+Appending a final row gives $L(t)=1-R+E(t)$ for $t\le b$, because
+the earlier part of the chain meets the final row just where its
+last row meets it. A repeated last row cannot improve a maximum.
+Thus $E(a)=0$, $E(b+1)=1$. E is continuous, nondecreasing and
+Lipschitz by the same bounds, using a fixed domain beyond b.
+If $E(v)>0$ let $\sigma(v)$ be the last maximizing s, otherwise use
+$-\infty$. This selector is nondecreasing. For $s_1<s_2\le v$,
+$I(s_2,v)-I(s_1,v)$ counts heights present at $s_2,v$ and absent
+at $s_1$. This area can only decrease with v. Later candidates
+therefore stay at least as good once tied or ahead.
+
+* A finite envelope
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97e97b97dca2
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+Put $F_v(j)=\sum_{i=0}^j P_v(i)$ including the extended rows. Let
+$A_j$ be the best sum of $W(B)-R$ on a partition of $0,\ldots,j$,
+already available from the prefix computation. Then
+\[
+ E(v)=\max(0,\max_j(A_j-F_v(j))),                              \tag{2}
+\]
+using only $0\le j\le m$ with $j/m\le v$ when $v\le b$,
+and all j when $v>b$.
+
+Indeed the definition of E maximizes the area of the earlier union
+outside $H_v$, less its row charges. The extra area lies in a
+prefix, by the same cross-product comparison with the terminal row
+(including a scaled terminal row). Before b every positive excess
+column satisfies $i/m<v$, since that column must have declined.
+Assign the earlier winners there in consecutive blocks. This gives
+the upper bound in (2). Conversely take the maximizing partition
+on any allowed prefix. Its block maximizers all lie at or before
+$\min(v,b)$ by the mode bounds and clipping. The area outside the
+terminal row is at least the sum of their block masses less the
+terminal prefix mass. Repetitions can only reduce the charges when
+removed. This proves (2).
+
+* Choosing the heights
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97e84d56b237
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+For $E(v)>0$ put
+\[
+ J(v)=\{i:P_{\sigma(v)}(i)>P_v(i)\},
+\]
+using the empty set when $E(v)=0$. Before b a positive excess
+requires $\sigma(v)<v$. After b membership still requires that
+the column is on its descending side. Once a column enters J it remains selected until its
+height is zero. Indeed suppose $P_s(i)>P_v(i)>0$ and take $v'>v$
+while the column remains positive. Its height decreases strictly
+after v. If $s\le\sigma(v')\le v$, unimodality gives
+$P_{\sigma(v')}(i)\ge P_v(i)>P_{v'}(i)$. If $\sigma(v')>v$,
+use strict decrease and $\sigma(v')<v'$. Here $s=\sigma(v)$
+and E remains positive. Zero heights contribute nothing.
+
+Take
+\[
+ q_i=\int_a^{b+1}{\bf1}\{i\in J(v)\}[-P'_v(i)]\,dv .            \tag{3}
+\]
+These are nonnegative. Each selected column keeps the heights from
+zero up to the height where selection begins. At almost every v,
+\[
+ E'(v)=\sum_{i\in J(v)}-P'_v(i).
+\]
+For positive E hold the maximizing s fixed. It lies strictly before
+v. The function $L(s)-I(s,\cdot)$ touches E from below. At a tie
+$P_s(i)=P_v(i)$ with nonzero derivative, its right derivative would
+exceed its left derivative, since the negative minimum is convex in
+the varying height. Such a contact cannot occur where E is
+differentiable. Otherwise ordinary differentiation gives the formula.
+On the zero set both sides vanish almost everywhere. Thus q sums to
+one.
+
+To check its overlap with an original row t, only exits $v\ge t$
+can contribute. Among them the heights in that row satisfy
+$P_t(i)\ge P_v(i)$ on the descending side. Up to
+$w=\inf\{v\ge t:\sigma(v)\ge t\}$ every selected exit is in the
+row, by unimodality. After w every exit in the row is selected,
+apart from ties of zero area. Indeed its height is below the value
+at the intermediate selector, again by unimodality. For a fixed
+t each positive height tie on a strictly descending branch occurs
+at most once per column. Ties at the moving selector with nonzero
+derivative were excluded almost everywhere above. Set w to $b+1$
+if the set is empty. The overlap therefore equals
+\[
+ E(w)-E(t)+I(t,w)\ \ge\ L(t)-E(t)=1-R .
+\]
+Here $I(t,w)$ counts the heights in t that have still to exit at w.
+This proves sufficiency even for disconnected test sets.
+
+* Extracting q from (2)
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97e7c7990238
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+On each open piece of (2) with positive E use its winning prefix j
+in place of J in (3). To justify this, at an interior point of the
+piece an actual maximizing chain in E assigns a prefix of excess
+columns, as in the upper bound for (2). The excess of its union
+might include columns where only an earlier row wins. At the moving
+boundary only columns for which the last row exceeds the terminal
+one enter the derivative. In fact, if any earlier row exceeds the
+terminal height, the last row does too, except at a tie or on a zero
+column. This follows from unimodality between that earlier row and v.
+At a differentiability point a tie in a varying column is excluded
+as above. Thus the union prefix represents J up to zero derivatives.
+Two different prefixes cannot give the same polynomial on an
+open interval before b, since their difference is the mass of a
+proper nonempty block, which is nonconstant. On the extension a
+tie of identical polynomials changes only zero columns. Zero pieces
+require no purchases. Hence (3) just sums endpoint differences
+on these pieces.
+
+For algebraic a,b split at the eligibility endpoints, b, and real
+roots of the distinct pairwise polynomial differences in (2),
+including comparisons to zero. All coefficients are algebraic by
+the block formula. There are $O((m+1)^3)$ candidate breakpoints
+by degree, ignoring identical functions. Exact ordering and evaluation
+give a finite algebraic algorithm. This is a count of candidates,
+without a polynomial bit-cost or floating-point stability claim.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e94-ae74-73fe-8f98-97e64f9dcebe
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+For the [[file:2026-12-13-centers.org][three-pulse control]] a partition into the two singleton
+ends and the middle pair has masses $1,3/4,1$. It gives $7/12$.
+That lower bound already matches the direct construction. Ordered
+blocks provide the certificate for every m. The [[file:2026-12-13-translates.org][exit calculation]]
+explains how to turn a certificate into a full center without assuming
+its discrepancy has a single sign interval. Numerical root isolation
+costs, stable interval enclosures and implementation remain open.
