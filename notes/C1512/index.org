@@ -68,3 +68,12 @@ Check the literature and hypotheses before settling the headline. Link the claim
 
 Tavis approved the [[file:charter.org][general recovery charter]] on 13 December.
 [[file:two.org][Two batches at all precisions]] · [[file:../C1502/guide.org][first-order guide]] · [[file:../C1502/opus.org][worked case]].
+
+* Evidence
+:PROPERTIES:
+:ID: org:01a271b6-58b2-75cd-a201-4e7a4cb9d208
+:ADDED: [2026-12-13 Sun 16:21]
+:END:
+
+[[file:review.org][Claim ledger and review decisions]] · [[file:comparison.org][literature]] · [[file:visual.org][guide checks]]
+· [[file:finite.org][two-batch demo bound]] · [[file:constants.org][unanimity baseline]].

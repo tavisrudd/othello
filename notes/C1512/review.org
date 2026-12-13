@@ -157,3 +157,43 @@ authority build passed the warning gate. See final checks below.
   sampling and checking. Measure full sequential scans, the
   earlier unanimity trial and the two-batch method separately.
   No incidental discovery beyond the planned questions.
+
+* First export checklist · 5747b6570
+:PROPERTIES:
+:ID: org:01a271b6-58bd-7003-b9a6-df27ae1cc864
+:ADDED: [2026-12-13 Sun 16:21]
+:END:
+
+- [X] Approved charter and earlier six preparation checks in the
+  linked brief supersede the original pending status. [[file:charter.org][C1512 approval]]
+  addresses the last box. No remaining scope issue.
+- [X] Frozen assembly, two independent cold reads and separate
+  calibrations, issue ledger and direct manuscript recheck above.
+  The two reports cover all proofs and the assembled article.
+- [X] Guide 6602cb02e · [[file:visual.org][plate plan, color, grayscale and reproducibility]].
+  A fresh Astra guide reader reconstructed the false local prediction,
+  common event and intersection argument from the guide before
+  checking the manuscript. Recommendation accept after three local
+  edits. Plate 3 now compares the correct two words, plate 7 casts
+  one vote for the entire fiber and plate 8 supplies the pivot,
+  defect and section locator. All resolved. No new proof claims.
+- [X] Matched abstract, README lede, citation title, metadata,
+  byline and license. Standard disclosure byte match with
+  balanced-trace-decoding and word match for both surfaces against
+  sym5-griffiths-density. Process sweep clear. The phrase about
+  when the adversary fixes the array is mathematical. No unverified
+  imported proof. The guide and article both passed byte rebuilds.
+- [X] All thirteen closed and open thumbnail jumps and returns
+  passed in Firefox at 1120 and 390 pixels, all images loaded
+  and matched. Guide numbering, PDF targets and accordion checked.
+  Verified the new map node in a Firefox rendering with 64 nodes
+  including software and nine groups. Summary checker passed.
+- [X] Export plan and audit at 5747b6570 gave zero findings.
+  Allow top-level README, license, metadata, pinned build files,
+  main PDF and nine TeX files, plus the visual Makefile, access
+  source and PDF, and fourteen page PNGs. No Lean claim or
+  certificate manifest. Repository identity only in trust registry.
+  The intended GitHub URL returned 404. The Zenodo API query
+  metadata.related_identifiers.identifier:*projective-block-recovery*
+  returned zero records on 13 December. No DOI badge. Check public
+  links after Tavis creates the destination.
