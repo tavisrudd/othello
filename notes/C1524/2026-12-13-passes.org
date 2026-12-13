@@ -1,0 +1,84 @@
+#+title: C1524 · When one coordinate beats a logarithmic number of passes · 13 December 2026
+
+* An exact iteration lower bound
+:PROPERTIES:
+:ID: org:01a27054-3051-73a6-b0ff-c3a56bf07fbe
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+Use [[file:2026-12-13-box.org::*A ceiling in the actual bandit family][the four-item box example]], with fixed λ and s decreasing to zero.
+Apply the [[file:projection.org][exact simultaneous iteration]] from zero. Set
+\[
+ t_* = \operatorname{logit}\ell-\operatorname{logit}s,\quad
+ q=(2-\ell)/3,\qquad
+ T=\max(1,\mathrm{KL}(U\Vert p_\theta)).
+\]
+Then T∼log(1/s)/2 by grouping the six pairs according to inclusion
+of the first item. In particular t_*∼2T. The first iterate satisfying
+even the relaxed box of the [[file:bandit.org][bandit contract]] takes
+\(\log_2 T+O_\lambda(1)\) simultaneous passes. One exact cyclic
+coordinate suffices for the full projection. Every cyclic order
+reaches it within one sweep because the other three rates stay
+inside the original box both before and after that update.
+
+Indeed write v=(t,0,0,0) and δ=t_*−t. For 0≤t≤t_* the actual first
+rate x has logit logit(ℓ)−δ and the remaining rates are y=(2−x)/3.
+The common shift c=logit(q)−logit(y) is nonpositive. The adjusted
+first logit is logit(x)−2t+c≤logit(ℓ), so its auxiliary rate clips
+to ℓ and the others equal q. The same form of v persists, with
+\[
+             t'=t+(\delta-c)/2,\qquad \delta'=(\delta+c)/2.
+\]
+Here −c vanishes at δ=0 and has derivative
+\(x(1-x)/(3y(1-y))\le 3/8\)
+since y lies between q and 2/3 and q≥1/2. Thus 0≤δ'≤δ/2 and
+the induction is valid. Also −c≤C=logit(2/3)−logit(q), giving
+\[
+             2^{-k}t_*-C\le\delta_k\le 2^{-k}t_* .
+\]
+The other rates already satisfy the relaxed box, and the first
+does so exactly when δ≤logit(ℓ)−logit(ℓ/2), a fixed positive
+threshold. This proves the count. The direct discrepancy bound
+v·μ(θ+v)+g(v) from the bandit contract equals t(x−ℓ)≤0.
+Thus the first relaxed-feasible iterate already meets the requested
+comparator inequality. Its correction obeys t≤t_*≤4nT by the same
+optimal-correction bound. This does not certify the smaller dual
+gap used as a sufficient stopping rule. Consequently the logarithmic
+dependence on T in the exact method cannot be eliminated in general
+even at fixed dimension. This is a worst case for this iteration
+from zero. It imposes no such cost on a hybrid or a warm start.
+
+* Comparator memory and decision for Opus
+:PROPERTIES:
+:ID: org:01a27054-3051-73a6-b0ff-c3a437221fdc
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+For [[file:2026-12-13-box.org::*Existing general operations and a cheap sequential comparator][the cyclic sweep]], let h=min(m,n−m) and store suffixes only at
+block boundaries every b items. Rebuild the b internal suffixes
+from the right boundary just before entering a block. No item
+there or to its right has changed yet. Carry one updated prefix
+forward. The reconstruction visits each factor at most once more
+per sweep, so arithmetic stays O(nh) while polynomial workspace
+falls to O(h(b+n/b)) words, O(h√n) at b=⌈√n⌉. Charge the n input,
+output and correction entries separately. Word size and accumulated
+error still need measuring. The serial dependence between coordinate
+updates remains.
+
+Use the four-item family as a losing control for simultaneous
+updates. Compare both cyclic memory choices against a parallel
+marginal pass on dense violations too. Charge an identical final
+check of accuracy, report memory traffic and include ordering
+and preparation time. These are test recommendations only.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27054-3051-73a6-b0ff-c3a3c33d6420
+:ADDED: [2026-12-13 Sun 09:54]
+:END:
+
+A nearly tight single step need not repeat. Here symmetry keeps
+the entire exact trajectory one dimensional, settling that issue.
+The same symmetry explains the cyclic win. An ordering-independent
+bound for general cyclic sweeps and a crossover measured at common
+precision remain open. No speedup or broad priority claim.

@@ -67,3 +67,12 @@ slope signs, the order of limits and arbitrary unbounded choices
 across inputs. Clarified finite-R marginals. The guarantee concerns
 two global nonnegative exponents chosen for a single step. It does
 not bound multi-step strategies or coordinate-specific corrections.
+
+[[file:2026-12-13-box.org][Bandit boxes and cyclic KL corrections]] · [[file:2026-12-13-passes.org][Pass count and checkpoint memory]].
+Fresh Astra accepted 3a283d3ed with minor clarifications. Applied
+the complement transform and charged a fresh marginal pass. The
+directed follow-up checked the recurrence and checkpoint argument
+and supplied the every-order and comparator refinements. On this
+family one sweep wins against log₂ T + O(1) exact simultaneous
+passes from zero. Use this as the losing control for Opus. Keep
+the general rate and the actual hardware comparison separate.

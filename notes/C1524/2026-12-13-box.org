@@ -129,7 +129,10 @@ Then $x/(1-x)=e^{\theta_i}E_{m-1}/E_m$. Update the scalar above
 and multiply the prefix by the new linear factor. This costs
 $O(nm)$ arithmetic per sweep and $O(nm)$ storage for suffixes.
 Complementing gives the analogous smaller degree when $n-m<m$.
-All polynomial sums are nonnegative. The control has sequential
+Negate scores and corrections and replace each interval by
+[1−u_i,1−ℓ_i] under complementation. A checked sweep adds P(n)
+for a fresh marginal pass, preserving the order with the truncated
+recurrence. All polynomial sums are nonnegative. The control has sequential
 dependencies and the cited convergence statement supplies no
 pass count for this specialization. Check the relaxed box and
 the same comparator tolerance with a fresh marginal pass.
@@ -219,4 +222,4 @@ a performance claim. The next comparison is a whole sweep with
 suffix reuse versus the simultaneous step at the same output
 contract. Numerical error, adaptive ordering, comparable sweep
 rates and priority of the particular simultaneous guarantee remain
-unsettled. The hand examples need independent review.
+unsettled. See [[file:2026-12-13-passes.org][the iteration count]] and [[file:index.org][review disposition]].
