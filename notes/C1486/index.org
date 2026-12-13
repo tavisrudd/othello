@@ -55,10 +55,9 @@ decisions explicit. Follow the linked C1480 release boundaries.
 Private [[file:proof.org][proof T–H]] frozen at 371a23b40 for independent technical review.
 [[file:brief.org][Proposed charter, calibration, checklist and current review status]] ·
 [[file:opus.org][three exact controls for Opus]] · [[file:guide.org][private guide plan]]. No manuscript,
-demo or publication authorized. Keep STARTED for independent findings
-and their disposition.
+demo or publication authorized. The private review record follows.
 
-** Mystery ledger · preliminary
+** Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a26e42-1d3c-7344-b66e-b610b0b8cc18
 :ADDED: [2026-12-13 Sun 00:15]
@@ -68,4 +67,23 @@ The unequal behavior of arbitrary distinct probes in E and W is real
 The two-atom count is sharp in any dimension (D). For d>1 and n>2
 the general lower and sufficient counts need not coincide in this proof.
 Useful design constants and efficient fitting remain unverified.
-Repeat the closeout pass after independent review.
+The extra small-case gain is that in two free atoms a direction with
+only two projected probe sites diagnoses a bad fixed design immediately.
+A design with three distinct projections on every line escapes it by
+Section D. The higher-dimensional general count remains open, as does
+the size of useful constants. Both lie outside this proof check. No
+incidental item to record separately.
+
+** Technical disposition
+:PROPERTIES:
+:ID: org:01a26e45-a372-7516-a0ae-2a7a83511e81
+:ADDED: [2026-12-13 Sun 00:19]
+:END:
+The [[file:fable-review.org][cold and calibrated report]] accepts the proof with four local
+clarifications. Adopt all four. W means a measure supported on at most
+n points. Every reference location is interior to K. Distinguish equal
+weights from coincident locations and Section E from model E. Fixed
+nonzero scalar sites achieve the stated orders. Moving sites approaching
+zero can do worse. These edits preserve the proof, finite-list scope,
+fixed-radius quantifiers and known-template Gaussian example. A fresh
+review of any future manuscript and the proposed charter remain open.

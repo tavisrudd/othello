@@ -34,7 +34,7 @@ Gaussian output noise, fixed cardinality and dimension, positive fixed
 neighborhood radius and interior reference beside the theorem. W merges
 repetitions, E retains multiplicity. No general untied identification,
 high-dimensional efficiency, noise robustness beyond the model, or
-priority claim. These are paper-and-pencil deductions pending review.
+priority claim. These are paper-and-pencil deductions reviewed at the proof level.
 
 * Reader and placement
 :PROPERTIES:
@@ -109,8 +109,7 @@ These excerpts do not verify all proofs or establish priority.
 :ID: org:01a26e42-1d30-7751-842f-f00644a4be50
 :ADDED: [2026-12-13 Sun 00:15]
 :END:
-The proof revision freezes T–H only. Independent technical cold read and
-issue disposition pending. This cannot stand in for the first manuscript
+The proof revision freezes T–H only. See [[file:fable-review.org][the independent technical report]] and [[file:index.org][the disposition]]. This cannot stand in for the first manuscript
 review. Check standard theorem references, source comparisons and the
 fixed-radius distinction before publication. No computation supports an
 empirical claim. Any later timing or training statement needs separate

@@ -35,7 +35,10 @@ rows have left moments of orders one to three equal to 0, 2δ² and
 and differentiate. In the last row Z_left−Z_right=(1−exp(qδ))⁵/16.
 The leading terms in the table have uniform remainders O(δ³), O(δ⁴)
 and O(δ⁶), respectively, for |q|≤1. At q=0 both members of each pair
-agree exactly. Other bounded queries cannot change the order.
+agree exactly. No bounded choice can improve the displayed signal orders.
+Each fixed nonzero scalar probe attains them. A sequence of probes
+approaching zero can weaken the signal. For example, q=δ in the first
+row gives 2δ³ to leading order by the expansion of the tilted mean.
 
 * A decision with an exact benchmark
 :PROPERTIES:
@@ -48,13 +51,13 @@ deviation σ, take the nearer vector in Euclidean norm. Projection on the
 line joining the two mean vectors gives exact equal-prior error
 Φ(−√R ||a−b||₂/(2σ)), where a,b are the noiseless five-vectors and Φ
 is the standard normal distribution function. Total calls M=5R. At
-fixed error below one half the required M grows as δ^{-4}, δ^{-6}
+fixed positive error below one half the required M grows as δ^{-4}, δ^{-6}
 or δ^{-10} as δ shrinks. Halving δ asymptotically multiplies the call
 budget by 16, 64 or 1024. The five-site constants matter. This is a
 two-choice test with known templates. It isolates the obstruction in
 the lower bound without assuming that fitting an unknown cache is easy.
 
-An exact control for a bad design uses two equal scalar keys with
+An exact control for a bad design uses two equally weighted scalar keys with
 queries 1 and 2 and centers adjusted as in D. Rescale the keys into
 [−1,1] and probes reciprocally for this separate control. Include zero
 to break the ambiguity. An untied control uses constant values so that

@@ -8,8 +8,8 @@ radius in R^d. A query returns a vector
  A_\mu(q)=\nabla\log Z_\mu(q),\qquad Z_\mu(q)=\int e^{q\cdot x}\,d\mu(x).
 \]
 Thus values equal keys. In E, μ is an equally weighted n-slot list with
-repetitions, considered up to permutation. In W, μ is a probability with
-at most n atoms, identified after merging. Use maximum Euclidean distance
+repetitions, considered up to permutation. In W, μ is a probability supported on
+at most n points of K, identified after merging. Use maximum Euclidean distance
 under optimal matching in E and mean transport distance W₁ in W. Both
 parameter spaces are compact, by the compact list representation with
 a closed weight simplex in W. A vanishing weight costs at most its mass
@@ -41,7 +41,8 @@ for every pair. The upper bound holds on every bounded query region.
    evenly up to rounding for M observations, or take independent queries
    from a fixed bounded distribution with density bounded below by a
    positive constant on a nonempty open ball, independently of the errors.
-   At an interior reference take a sufficiently small fixed closed metric
+   Assume each distinct reference location lies in the interior of K.
+   Take a sufficiently small fixed closed metric
    ball of positive radius. The minimax expected distance on that ball is
    of order M^{-1/(2k)} in E, where k is the largest reference multiplicity,
    and M^{-1/(2r)} in W, where r=2(n−s)+1 and s is the number of distinct
@@ -176,7 +177,7 @@ only on projected queries. Any d probes can be made coincident by
 projecting orthogonally to their differences. If fewer are present,
 collapse them all. Thus fewer than d+m−1 probes cannot work for n≥2.
 
-Two equal keys have form c±a. Zero and the d coordinate probes multiplied
+Two equally weighted keys have form c±a. Zero and the d coordinate probes multiplied
 by any fixed t>0 suffice. Indeed the grid proof already gives small t.
 For general t, all queries and keys can be compared directly as follows.
 Write S=aaᵀ. The i-th offset from the zero reply is
@@ -337,14 +338,14 @@ fixed Lagrange polynomials on a separating line of degree s−1, Lipschitz
 on K. Therefore W₁ is O(√Δ). This covers all W with s<n.
 
 In E the degree 2s need not be available. For small Δ isolate each
-reference cluster on a projection as in E, with a circle of fixed small
+reference cluster on a projection as in Section E, with a circle of fixed small
 radius about each projected center aⱼ. The projected root polynomials
 p and p₀ of estimate and truth differ by O(Δ) in coefficients. Both stay
 uniformly away from zero on these circles by separation and closeness.
 Thus p'/p−p₀'/p₀ is uniformly O(Δ) there. Integrating it against
 (z−aⱼ)² dz/(2πi) bounds the sum of squared projected displacements in
 that cluster by O(Δ), by partial fractions with multiplicity. Lift via β.
-For s=n use E directly in either model. Taking expectations proves T.4.
+For s=n apply Section E directly in either model. Taking expectations proves T.4.
 
 * H · Matching lower bounds and limits
 :PROPERTIES:
