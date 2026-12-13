@@ -1,0 +1,111 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Minimum-Cost Spanning Families Resilient to One Subspace Loss}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A purchase supplies a subspace of a finite vector space. We seek
+a minimum-cost family that still spans after any one purchase is
+lost. For a fixed finite field and bounded purchase dimension, we
+prove that the problem admits a deterministic algorithm with rank
+dependence $2^{O(r\log(r+1))}$ and linear dependence on the number
+of candidates after input reduction. The algorithm carries a small
+space of partial sums across each cut in the input order. Relations
+must project onto every purchased subspace, so that a whole missing
+block can be replaced. We determine the sharp worst-case cut
+dimension for inclusion-minimal resilient families of single vectors.
+For larger blocks our upper and lower bounds differ by at most one
+dimension.
+\end{abstract}
+
+\section{Paying once and losing the whole purchase}\label{sec:question}
+
+Suppose a supplier offers two independent vectors for a single
+price. A basis can record which vectors it uses, but it says
+nothing about replacing both at once. For example, over the binary
+field take two copies of the pair $x,y$ of basis vectors. Grouped
+as $(x,y),(x,y)$ they survive either loss. Grouped as $(x,x),(y,y)$
+they fail after either loss, although removing any one vector still
+leaves a basis. Reducing each offer to its row space retains the
+distinction.
+
+Let $V=\mathbb F_q^r$ for a prime power $q$ and $r>0$. Each indexed
+block offers a known subspace $W$ of $V$ at a nonnegative integer
+price. The charges add over chosen blocks. A selection is
+\emph{robust} if it spans $V$ and still spans after deletion of
+any one selected block. The lost index is known and surviving
+rows are correct. Equal spaces at different indices remain distinct
+offers. Discard zero spaces and write $m$ for the remaining count.
+If none remain, the instance is infeasible. Otherwise let $b$ be
+the maximum block dimension.
+
+\begin{theorem}\label{thm:algorithm}
+There is a deterministic algorithm returning a minimum-cost robust
+selection or reporting infeasibility. Put
+\[
+ K=\min\{r,b+\lfloor\log_q(1+r/b)\rfloor\},\qquad
+ S=\sum_{i=0}^K \genfrac{[}{]}{0pt}{}{r}{i}_q,\qquad D=(b+1)q^{b^2+Kb},
+\]
+where \(\genfrac{[}{]}{0pt}{}{r}{i}_q\) counts the $i$-dimensional subspaces of $V$.
+After reading and reducing the input blocks, the algorithm uses
+\[
+                m S D\,2^{O(r)}\,\mathrm{poly}(r,\log q)
+\]
+field and elementary indexing operations, with integer additions
+and comparisons on costs of polynomial bit size. For fixed $q,b$
+the bound is $m\,2^{O(r\log(r+1))}$ in these operations.
+Two adjacent layers of at most $S2^r$ retained labels each suffice,
+apart from elimination storage, input and witness records.
+\end{theorem}
+
+\paragraph{What crosses a cut.}
+A relation among selected blocks chooses one vector from each with
+sum zero. If the entries of several relations span a particular
+block, the other blocks can supply any vector lost with it.
+Follow these relations from left to right. At a cut remember only
+the space spanned by their partial sums. The main question is how
+few relations can cover \emph{all} blocks at once. A bound on this
+number gives a small family of possible cuts, regardless of the
+order of the offers.
+
+A second test must ensure that the chosen blocks span $V$ in the
+first place. Within each cut the algorithm keeps independent rows
+at different prices. Exterior products allow it to discard an
+expensive choice whenever cheaper choices preserve every possible
+independent completion. The cut handles the loss condition, while
+the exterior product handles ordinary rank.
+
+\paragraph{Related work.}
+Bentert, Fomin, Golovach and Morelle~\cite[Theorem~1]{bentert}
+study minimum cardinality under element failures. They give a
+parameterized algorithm in the rank and failure budget even with
+independence-oracle access. Kundu, Nandi and Saurabh
+\cite[Theorem~2 and Corollary~1]{kundu} treat weighted choices
+with safe and vulnerable elements. Their represented-matroid
+result allows arbitrary fields and more than one failure.
+At fixed field size and fixed failure budget their corollary gives
+a $2^{O(r^2)}$ rank factor times a polynomial in the input size.
+In the common case of one failure with every element vulnerable,
+Theorem~\ref{thm:algorithm} gives $2^{O(r\log(r+1))}$ at fixed
+field size. Here a single index can also control several independent
+rows under one price and one failure. We use the weighted
+representative families of Fomin, Lokshtanov, Panolan and
+Saurabh~\cite[Theorem~3]{fomin} after fixing the cut space.
+
+\input{paths}
+\input{bound}
+\input{selection}
+\input{extremal}
+\input{disclosure}
+\input{references}
+\end{document}

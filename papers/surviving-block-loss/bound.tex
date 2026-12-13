@@ -1,0 +1,73 @@
+\subsection{Charging a shared point only once}
+
+For the sharper bound, we must count distinct points while paying
+for dimensions. Two difficulties arise. Restriction to $H$ can
+destroy intersections, and $\dim H$ itself may be large. A block
+that keeps its full dimension $b$ keeps its shared point. A block
+that shrinks has fewer points per dimension. To control $\dim H$
+we first set aside whole blocks until the codimension is close
+to $\tau$.
+
+\begin{proof}[Proof of \eqref{eq:paired}]
+Assume $\tau\ge b$. Starting with zero, adjoin whole $T_i$ to a
+span $A$ until its codimension $d$ in $H$ first satisfies
+$d\le\tau$. Since $\dim H\ge\tau$ and a step adds at most $b$
+dimensions, $0\le j=\tau-d\le b-1$. In particular $d\ge1$.
+Let $I$ index all $T_i$ not contained in $A$. The other blocks
+span $A$, so \eqref{eq:restricted} implies
+\begin{equation}\label{eq:outside}
+                       \sum_{i\in I}a_i\le r+d .
+\end{equation}
+
+Count pairs of a nonzero form vanishing on $A$ and a vector in the
+union on which it takes the value one. Each vector outside $A$
+has exactly $q^{d-1}$ such forms. Lemma~\ref{lem:support} gives
+at least $(q^d-1)q^{\tau-1}$ pairs. Dividing by $q^{d-1}(q-1)$
+shows that the union has at least $N_\tau-N_j$ points outside $A$.
+
+Give each such point total weight one, shared equally by the
+blocks containing it. A block with $a_i=b$ equals $S_i$, so its
+shared point still belongs to another $T_h$. If that point is in
+$A$ it contributes nothing. Otherwise the block receives at most
+one half for it. Thus its weight is at most $N_b-1/2$.
+For $1\le a<b$ we have
+\[
+                  N_a/a\le (N_b-1/2)/b .
+\]
+Indeed $N_a/a$ averages $1,q,\ldots,q^{a-1}$ and increases with
+$a$. For $b\ge2$ the last term $q^{b-1}$ exceeds the average of
+the preceding terms by at least one. The inequality for smaller
+blocks also gives $N_j\le j(N_b-1/2)/b$, including $j=0$.
+Hence
+\[
+ N_\tau-N_j\le\frac{N_b-1/2}{b}\sum_{i\in I}a_i
+             \le\frac{N_b-1/2}{b}(r+d).
+\]
+Adding the bound for $N_j$ proves \eqref{eq:paired}. At $b=1$
+this reads $2N_\tau-\tau\le r$.
+\end{proof}
+
+For example, over the binary field with $b=2$ and $r=6$ the
+first bound permits $\tau=4$. A minimal list with $\tau=4$
+would need rank at least $2\cdot15/(3-1/2)-4=8$. Thus three
+dimensions suffice here. Section~\ref{sec:extremal} gives a
+matching example.
+
+\begin{corollary}\label{cor:integer}
+For a minimal list with $\tau\ge b\ge2$, write
+$r+\tau=ub+s$ with $0\le s<b$. Then
+\[
+                  N_\tau\le u(N_b-1/2)+N_s.
+\]
+\end{corollary}
+\begin{proof}
+Keep the weights $N_a$ for $a<b$ and $N_b-1/2$ for $a=b$.
+The parts $a_i$ for $i\in I$ together with $j$ have total size
+at most $r+\tau$ by \eqref{eq:outside}. Their weights sum to
+at least $N_\tau$. Pad with ones to reach $r+\tau$.
+The successive weight increments are $1,q,\ldots,q^{b-1}$ with
+the last reduced by one half. They increase, so shifting a unit
+from a smaller positive part to a larger one below $b$ (breaking
+ties arbitrarily) can only increase the sum. At termination
+there are $u$ full parts and at most one remainder.
+\end{proof}

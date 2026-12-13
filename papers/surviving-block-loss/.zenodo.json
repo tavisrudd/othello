@@ -1,0 +1,23 @@
+{
+  "title": "Minimum-Cost Spanning Families Resilient to One Subspace Loss",
+  "description": "A purchase supplies a subspace of a finite vector space. We seek a minimum-cost family that still spans after any one purchase is lost. For a fixed finite field and bounded purchase dimension, we prove that the problem admits a deterministic algorithm with rank dependence 2^O(r log(r+1)) and linear dependence on the number of candidates after input reduction. The algorithm carries a small space of partial sums across each cut in the input order. Relations must project onto every purchased subspace, so that a whole missing block can be replaced. We determine the sharp worst-case cut dimension for inclusion-minimal resilient families of single vectors. For larger blocks our upper and lower bounds differ by at most one dimension.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "fault tolerance",
+    "finite fields",
+    "representative families",
+    "rank parameter",
+    "subspace arrangements"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

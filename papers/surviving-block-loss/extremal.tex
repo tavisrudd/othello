@@ -1,0 +1,208 @@
+\section{How narrow can the cuts be?}\label{sec:extremal}
+
+A path may seem to have much more freedom than a fixed list of
+relations. At each step it can choose a new basis of the cut.
+The next proposition shows why this freedom saves little once
+the cuts are at least as large as the blocks.
+
+\begin{proposition}\label{prop:transport}
+Let $b_0$ be the largest dimension actually present in a robust
+list. In every order,
+\[
+ \lceil b_0/2\rceil\le w\le\tau\le \max(b_0,w),
+\]
+with the last upper bound increased by one if $q=2$ and $b_0=w$.
+\end{proposition}
+\begin{proof}
+The first inequality follows from $W_i\subseteq U_{i-1}+U_i$
+and the second from Lemma~\ref{lem:partial}. Take a narrowest
+path. At a step with spaces $A=U_{i-1}, B=W_i, C=U_i$, form
+\[
+ L=\{(u,v,z)\in A\oplus B\oplus C:u+v=z\},\quad
+ p=\max(\dim A,\dim B,\dim C),\quad h=\dim L-p.
+\]
+All three coordinate projections are onto by \eqref{eq:path}.
+Their kernels meet pairwise in zero and each has dimension at
+least $h$. We seek a $p$-space in $L$ still projecting onto all
+three spaces. If $h=0$, take $L$.
+
+For $h>0$, choose an $h$-space $H_i$ in each kernel. It suffices
+to map $L$ linearly to an $h$-space $F$ by a map invertible
+on each $H_i$. Its kernel will then complement every $H_i$.
+The intersection of $H_3$ with $H_1\oplus H_2$ projects injectively
+to each summand. Choose identifications of both summands with $F$
+so this intersection becomes the diagonal on a subspace of $F$,
+by matching the two projections of a basis.
+
+If $q^h>2$, identify $F$ with $\mathbb F_{q^h}$ and choose
+$t\ne0,-1$ there. On the first two summands use
+$(x,y)\mapsto x+ty$. This is injective on the diagonal.
+Complete the image of a basis of the intersection to a basis of
+$F$ to extend the map invertibly over $H_3$. Extend arbitrarily
+to the rest of $L$.
+
+For $q=2,h=1$ three independent lines work by sending their
+generators to one. If one kernel has dimension at least two, the
+plane of two lines from the other kernels meets it in at most
+a line. Hence we can choose independent lines. The only exception
+is three coplanar kernel lines. Their generators sum to zero,
+so no functional takes value one on all three. A $p$-space
+would be the kernel of just such a functional. We use $L$ itself
+in this case, of dimension $p+1$, and all three coordinates have
+dimension $p$.
+
+Let $a$ be the largest dimension used over the steps. Map
+$\mathbb F_q^a$ onto each chosen local space. The two maps to an
+internal cut are surjective. Moving from left to right, precompose
+the next triple by a domain automorphism matching these maps.
+Such an automorphism matches kernel bases and lifts of a common
+basis of the cut. On every input the equations $u+v=z$ now
+telescope from zero to zero. The block coordinates thus define
+a map into $R$ projecting onto every block. Hence $\tau\le a$.
+An exception can exceed $\max(b_0,w)$ only when the block and
+both cuts attain that maximum, forcing $b_0=w$.
+\end{proof}
+
+For example, take $V=H\oplus T\oplus T$ over the binary field,
+where $\dim H=1$ and $\dim T=b-1$. Add $H$ to each of the two
+copies of $T$ and to their diagonal to make three blocks.
+Any two span $V$. The two internal cuts must be the end blocks
+and these work, so $w=b$. At the middle step $L$ identifies
+with $R$ since the field is binary. The kernel lines correspond
+to placing the same nonzero vector of $H$ in two positions and
+zero in the third. Their generators sum to zero, so $\tau=b+1$.
+
+\subsection{Families that force wide cuts}
+
+\begin{theorem}\label{thm:sharp}
+Fix $1\le b\le r$. Among minimal robust lists of rank $r$
+with block dimensions at most $b$, the maximum of $w$ is $d_*$
+for $b=1$. For $b\ge2$ it lies between $\max(b,K-1)$ and $K$.
+The lower examples force the stated widths in every order and
+may be given unit prices.
+\end{theorem}
+
+\begin{proof}
+The upper bounds follow from Theorem~\ref{thm:width}.
+We construct the examples from their dual spaces.
+Take subspaces $S_i$ spanning $E$ even after any one omission.
+Embed $E^*$ by simultaneous restriction in $\bigoplus_i S_i^*$
+and take the quotient by its image as $V$. Every summand embeds
+in $V$, since a functional vanishing on the other spaces vanishes
+everywhere. Use its image as $W_i$. The relation space identifies
+with $E^*$ and projects onto every block by extension of
+functionals. The list is robust with rank given by
+\eqref{eq:excess}. If every $S_i$ shares a point with another,
+every block is indispensable by the double deletion test.
+If the union covers $E$, then $\tau=\dim E$.
+
+We can increase the rank by adding a direct summand with two
+copies of each basis line. Each pair is compulsory. Projecting
+a path back to the original space preserves \eqref{eq:path},
+and steps with zero block have identical adjacent cuts. Removing
+them gives a path of no greater width in the original order.
+
+\paragraph{Single vectors.}
+Set $d=d_*$ and take two copies of every point of
+$E=\mathbb F_q^d$. This gives rank $2N_d-d\le r$ and $\tau=d$.
+Proposition~\ref{prop:transport} forces $w=d$ except possibly
+when $q=d=2$. In this case there are six positions and every
+nonzero relation has weight four, since a nonzero functional
+vanishes on exactly one of the three points.
+
+Suppose a width-one path exists. Write $u_i$ for the nonzero
+vector of its cut, or zero at a zero cut, and $v_i$ for the
+nonzero block vector. By \eqref{eq:path} either
+\[
+ u_i=u_{i-1}+v_i\qquad\text{or}\qquad u_i=u_{i-1}=v_i .
+\]
+Indeed two distinct lines force the third line in their plane.
+The second rule must occur, since otherwise all six vectors
+sum to zero. At its first occurrence the prefix through that
+position sums to zero, so the position is at least four.
+At its last occurrence the suffix starting there sums to zero,
+so the position is at most three. This is impossible.
+
+\paragraph{Larger blocks.}
+Put $j=\lfloor\log_q(1+r/b)\rfloor$. For $j\le1$ two copies
+of a $b$-space suffice before increasing the rank, since the first
+cut must equal the first block. For $j\ge2$ take
+$E=H\oplus F$ with $\dim H=b-1$ and $\dim F=j$.
+Use $H\oplus X$ for every point $X$ of $F$.
+These spaces meet in $H$, cover $E$, and still span after any
+one omission since the remaining points span $F$. This gives
+\[
+ \tau=b+j-1,\qquad bN_j-(b+j-1)\le b(q^j-1)\le r
+\]
+for the relation dimension and the rank before padding.
+Proposition~\ref{prop:transport} forces $w=\tau$ unless $q=j=2$.
+
+\paragraph{The binary case $j=2$.}
+Here $r\ge3b$. In dimension $b+1$ use four hyperplanes with
+normals $a,c,a+c,d$ for independent forms $a,c,d$. The first
+three cover $E$, any two span $E$, and any two meet nontrivially.
+The construction gives rank $3b-1$ and $\tau=b+1$.
+
+In any order each half of the four primal blocks forms a direct
+sum. Indeed a relation supported on one half vanishes as a
+functional on the other two hyperplanes. The intersection of
+the half spans therefore identifies with $R$ by taking the two
+unique decompositions with opposite signs. The central cut lies
+in this intersection. Since the outer internal cuts equal the
+end blocks, adding either block of a half to the central cut
+spans that half by \eqref{eq:path}. Thus the cut projects onto
+each summand in both decompositions. It gives a relation subspace
+of dimension at least $\tau$, proving $w=b+1$.
+\end{proof}
+
+For $q=b=2$ the four hyperplanes already force width three at
+rank five. Adding a pair of identical lines on a new axis gives
+the promised rank-six example. For general blocks the remaining
+one-dimensional gap concerns the best uniform cap for these paths.
+The constructions give no lower bound for algorithms using other
+certificates.
+
+\subsection{When the shared-point bound is exact}
+
+For two-dimensional blocks, concentrating all intersections on
+one common line can waste rank. Instead we can pair the blocks
+so that each shares exactly one point with just one other block.
+
+\begin{proposition}
+Over the binary field with $b=2$, for every positive multiple
+$t$ of four the least rank of a minimal robust list forcing
+width at least $t$ in every order is
+\[
+                    \frac45(2^t-1)-t .
+\]
+\end{proposition}
+\begin{proof}
+Since $\tau\ge w$, inequality \eqref{eq:paired} gives the lower
+bound, its right side increasing for $\tau\ge4$.
+First take a binary four-space and fix a two-space $L$.
+Match the three three-spaces through $L$ bijectively to the three
+points of $L$. In each three-space take the two two-spaces
+through its assigned point other than $L$. They meet in that
+point and together cover all four points outside $L$ in their
+three-space. Different pairs have no common point. All six
+spaces thus cover the four-space, and after one omission the
+two intact pairs span two distinct three-spaces, hence still
+span the four-space.
+
+For $t=4a$, view $\mathbb F_{16}^a$ as a binary $t$-space.
+Its one-dimensional spaces over $\mathbb F_{16}$ partition the
+nonzero vectors into sets of size fifteen. Apply the construction
+inside each such binary four-space. The resulting dual family
+covers the ambient space and spans after any omission. The
+quotient construction gives a minimal list of rank
+$12(2^t-1)/15-t$ with $\tau=t$. Proposition~\ref{prop:transport}
+gives $w=t$ in every order.
+\end{proof}
+
+Over $\mathbb F_3$ the same matching in dimension four uses four
+three-spaces and three two-spaces per assigned point besides $L$.
+Each triple covers the nine points outside $L$ in its three-space.
+This gives width four at rank $24-4=20$. The integer refinement
+matters here. At rank nineteen with $\tau=4$,
+Corollary~\ref{cor:integer} would give $40\le11(4-1/2)+1$.
+Larger $\tau$ already require higher rank by \eqref{eq:paired}.

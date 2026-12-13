@@ -1,0 +1,147 @@
+\section{A certificate along the input order}\label{sec:paths}
+
+Consider a list $W_1,\ldots,W_\ell$ of selected blocks in input
+order. A \emph{path} consists of subspaces $U_0,\ldots,U_\ell$
+of $V$ with $U_0=U_\ell=0$ and
+\begin{equation}\label{eq:path}
+ U_{i-1}+W_i=U_{i-1}+U_i=W_i+U_i\qquad(1\le i\le\ell).
+\end{equation}
+Its width is the maximum cut dimension $\dim U_i$. At a single
+step any two of the three spaces together span the third.
+
+\begin{lemma}\label{lem:path}
+A list admits a path exactly when deleting any one block preserves
+its span.
+\end{lemma}
+\begin{proof}
+Along a path the left cut at a block lies in the span of earlier
+blocks by induction from the left. Its right cut lies in the span
+of later blocks by induction from the right. Their sum contains
+the block, which proves redundancy.
+
+Conversely take at each cut the intersection of the spans on
+its two sides. Write $A,B$ for the spans strictly before and
+after block $W$. The adjacent cuts are $U=A\cap(W+B)$ and
+$T=(A+W)\cap B$. Writing $u=w+b$ for $u\in U$ puts $b=u-w$
+in $T$. Thus $U\subseteq W+T$ and symmetrically $T\subseteq U+W$.
+Redundancy gives $W\subseteq A+B$. In a decomposition $w=a+b$,
+we have $a\in U$ and $b\in T$. This gives the last inclusion.
+\end{proof}
+
+The intersections in this proof can be much wider than necessary.
+Let
+\[
+ R=\ker\left(\bigoplus_{i=1}^{\ell}W_i\longrightarrow V,\qquad
+                         (w_i)_i\longmapsto\sum_i w_i\right).
+\]
+For a robust list, each coordinate projection $R\to W_i$ is onto.
+Let $\tau$ be the least dimension of a subspace of $R$ on which
+all these projections remain onto. In coding terms, every vector
+in an erased block must occur in some relation with the survivors.
+
+\begin{lemma}\label{lem:partial}
+The minimum path width $w$ in any fixed order satisfies $w\le\tau$.
+\end{lemma}
+\begin{proof}
+Take a witnessing subspace of relations. Map it to $V$ by summing
+entries through position $i$, and take the image as $U_i$. Each
+partial sum equals the preceding sum plus the current entry.
+All three projections onto $U_{i-1},W_i,U_i$ are onto, so
+\eqref{eq:path} holds. The total sum vanishes.
+\end{proof}
+
+\section{How many relations suffice?}\label{sec:width}
+
+Write $N_j=(q^j-1)/(q-1)$, the number of points in a vector
+space of dimension $j$. A point here is a one-dimensional subspace.
+Call a robust list \emph{minimal} if no proper sublist is robust.
+
+\begin{theorem}\label{thm:width}
+For every robust list of rank $r$ with block dimensions at most
+$b$, in every order,
+\[
+ w\le\min(r,\tau),\qquad
+ \tau\le b+\lfloor\log_q(1+r/b)\rfloor .
+\]
+For a minimal robust list there is the additional bound
+\begin{equation}\label{eq:paired}
+          r\ \ge\ \frac{bN_\tau}{N_b-1/2}-\tau
+          \qquad\text{if }\tau\ge b .
+\end{equation}
+In particular for $b=1$ some optimum, whenever feasible, has
+width at most
+\[
+                   d_*=\max\{d\ge1:2N_d-d\le r\}.
+\]
+\end{theorem}
+
+Every optimum can be reduced to a minimal one without increasing
+the cost. The theorem bounds the dimension the algorithm must
+allow. We prove later that the singleton cap is sharp.
+
+\subsection{The dual directions}
+
+Put $E=R^*$ and let $S_i\subseteq E$ be the image of $W_i^*$
+under the dual of coordinate projection. These spaces span $E$
+because the projections separate relations. Surjectivity gives
+$\dim S_i=\dim W_i$, and rank-nullity gives
+\begin{equation}\label{eq:excess}
+                      \sum_i\dim S_i-\dim E=r.
+\end{equation}
+A subspace of $R$ projects onto $W_i$ exactly when its annihilator
+in $E$ meets $S_i$ only at zero. Thus $\tau$ is the smallest
+number of linear coordinates on $E$ that jointly distinguish the
+vectors within each $S_i$. Equivalently, their common kernel must
+avoid every point of the union.
+
+Minimality has a useful consequence. For each $i$, some $j\ne i$
+must make deletion of both $i,j$ lose rank. Indeed deletion of
+$i$ alone preserves rank and destroys robustness. The remaining
+blocks after deleting both span $V$ exactly when
+$R\to W_i\oplus W_j$ is onto, since this asks whether arbitrary
+entries at the two positions can be cancelled by all the others.
+Dually the rank loss says $S_i\cap S_j\ne0$. Thus every $S_i$
+in a minimal list shares at least one point with another block.
+
+\subsection{A restriction that still needs all the coordinates}
+
+Choose a subspace $H\subseteq E$ of smallest dimension for which
+the family $T_i=S_i\cap H$ still needs $\tau$ linear coordinates.
+The $T_i$ span $H$, since otherwise we could restrict to their
+span. Write $a_i=\dim T_i$. The addition map on $\bigoplus_i T_i$
+has kernel contained in that on $\bigoplus_i S_i$. Consequently
+\begin{equation}\label{eq:restricted}
+                      \sum_i a_i-\dim H\le r.
+\end{equation}
+
+\begin{lemma}\label{lem:support}
+Each nonzero linear form $f$ on $H$ takes the value one on at
+least $q^{\tau-1}$ distinct vectors in $\bigcup_i T_i$.
+\end{lemma}
+\begin{proof}
+On $\ker f$ we can distinguish the vectors within each restricted
+block by a map to $\mathbb F_q^{\tau-1}$, by minimality of $H$.
+Take $u$ with $f(u)=1$. To extend this linear map we must choose
+the image of $u$. A vector $x$ in the union with $f(x)=1$ forbids
+one image, the negative of the image of $x-u$. These are all
+obstructions, since any new nonzero kernel vector in a block scales
+to such an $x$. No extension works. All $q^{\tau-1}$ images must
+therefore be forbidden.
+\end{proof}
+
+\begin{proof}[Proof of the first bound in Theorem~\ref{thm:width}]
+We may assume $\tau>b$. Give each nonzero $T_i$ weight $q^{a_i-1}$.
+Any form nonzero on $T_i$ takes the value one there exactly that
+many times. By Lemma~\ref{lem:support}, removing blocks of total
+weight strictly below $q^{\tau-1}$ leaves a spanning family in $H$.
+Otherwise a nonzero form could annihilate the remainder.
+
+Take blocks in any order, stopping just before the first that would
+reach or cross the threshold. Such a block exists by the lemma.
+The removed weight is at least $q^{\tau-1}-q^{b-1}$. Since
+$j/q^{j-1}$ is nonincreasing for positive integers $j$, the removed
+dimensions sum to at least $b(q^{\tau-b}-1)$. The surviving
+dimensions sum to at least $\dim H$. Now \eqref{eq:restricted}
+gives $r\ge b(q^{\tau-b}-1)$. Apply Lemma~\ref{lem:partial}
+and the ambient bound $w\le r$.
+\end{proof}
