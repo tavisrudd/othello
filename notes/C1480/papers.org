@@ -1,0 +1,66 @@
+#+title: Eleven new manuscripts in ten paper directories · five broad fields
+
+Count taken 12 December 2026 at 23:34 Vancouver, previous 35 hours.
+Compare 026bf6431 with f41016860. Count each new main manuscript PDF
+once. The two sunset-monodromy manuscripts share one deposit. Private
+TeX copies, later revisions, visual companions and proposal briefs
+add no items. Each paper is assigned to one broad primary field.
+The deposit links come from the local paper records. This is a separate
+window from the [[file:release.org][algorithm index]] starting at 15:00 yesterday.
+
+* Algebraic geometry
+:PROPERTIES:
+:ID: org:01a26e1e-d48c-76d2-8e63-69d69c28d90c
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../../papers/cubic-theta-notes/main.pdf][cubic-theta-notes · Theta reconstruction and degenerations]]
+  [[https://doi.org/10.5281/zenodo.25111797][Deposit]] · [[file:../../papers/cubic-theta-notes/README.md][Paper overview]] · [[file:../C1439/index.org][C1439]]
+
+* Arithmetic geometry and number theory
+:PROPERTIES:
+:ID: org:01a26e1e-d48c-76d2-8e63-69d50d54d3b6
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../../papers/projective-nine-signs/main.pdf][projective-nine-signs · Square roots over projective 9-division fields]]
+  [[https://doi.org/10.5281/zenodo.25144046][Deposit]] · [[file:../../papers/projective-nine-signs/README.md][Paper overview]] · [[file:../C1472/index.org][C1472]]
+- [[file:../../papers/sym5-griffiths-certificates/main.pdf][sym5-griffiths-certificates · Symmetric-fifth Griffiths groups for algebraic j-invariants]]
+  [[https://doi.org/10.5281/zenodo.25144270][Deposit]] · [[file:../../papers/sym5-griffiths-certificates/README.md][Paper overview]] · [[file:../C1467/index.org][C1467]]
+
+* Finite geometry and combinatorics
+:PROPERTIES:
+:ID: org:01a26e1e-d48c-76d2-8e63-69d4954efd77
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../../papers/punctured-conic-reconstruction/main.pdf][punctured-conic-reconstruction · A conic from two punctured cubes]]
+  [[https://doi.org/10.5281/zenodo.25141307][Deposit]] · [[file:../../papers/punctured-conic-reconstruction/README.md][Paper overview]] · [[file:../C1015/index.org][C1015]]
+- [[file:../../papers/symplectic-graph-reconstruction/main.pdf][symplectic-graph-reconstruction · Recognition from affine designs]]
+  [[https://doi.org/10.5281/zenodo.25136068][Deposit]] · [[file:../../papers/symplectic-graph-reconstruction/README.md][Paper overview]] · [[file:../C1447/index.org][C1447]]
+
+* Probability and mathematical statistics
+:PROPERTIES:
+:ID: org:01a26e1e-d48c-76d2-8e63-69d3076ace0c
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../../papers/skewness-k3/main.pdf][skewness-k3 · Six normal observations, central density and K3 period]]
+  [[https://doi.org/10.5281/zenodo.25111166][Deposit]] · [[file:../../papers/skewness-k3/README.md][Paper overview]] · [[file:../C1445/index.org][C1445]]
+- [[file:../../papers/skewness-distribution/main.pdf][skewness-distribution · Reconstruction at fixed sample size]]
+  [[https://doi.org/10.5281/zenodo.25112671][Deposit]] · [[file:../../papers/skewness-distribution/README.md][Paper overview]] · [[file:../C1445/index.org][C1445]]
+- [[file:../../papers/skewness-peaks/main.pdf][skewness-peaks · Rare peaks from graph moments]]
+  [[https://doi.org/10.5281/zenodo.25141297][Deposit]] · [[file:../../papers/skewness-peaks/README.md][Paper overview]] · [[file:../C1445/index.org][C1445]]
+
+* Mathematical physics
+:PROPERTIES:
+:ID: org:01a26e1e-d48c-76d2-8e63-69d2eaedb3c2
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../../papers/sunset-order/sunset-order.pdf][sunset-order · Picard–Fuchs order]]
+  [[https://doi.org/10.5281/zenodo.25128649][Deposit]] · [[file:../../papers/sunset-order/README.md][Paper overview]] · [[file:../C1455/index.org][C1455]]
+- [[file:../../papers/sunset-monodromy/sunset-monodromy.pdf][sunset-monodromy · Integral monodromy]]
+  [[https://doi.org/10.5281/zenodo.25133022][Deposit]] · [[file:../../papers/sunset-monodromy/README.md][Paper overview]] · [[file:../C1458/index.org][C1458]]
+- [[file:../../papers/sunset-monodromy/sunset-congruence.pdf][sunset-monodromy · Congruence images]]
+  [[https://doi.org/10.5281/zenodo.25133022][Deposit]] · [[file:../../papers/sunset-monodromy/README.md][Paper overview]] · [[file:../C1459/index.org][C1459]]

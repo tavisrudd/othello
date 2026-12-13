@@ -1,0 +1,1154 @@
+#+title: Source tree · private notes since 11 December 2026, 15:00 Vancouver
+
+Use [[file:release.org][the annotated release index]] for meaning and card assignments.
+This appendix tracks source paths changed in the Git window through
+Othello f41016860 and Ergodis e8e757cec. Start 2026-12-11T22:00Z.
+Use commit time and current paths. A touch can be a rename, citation,
+administrative update or correction. It does not date a discovery.
+Scope is Markdown, Org and TeX under notes. Exclude frozen queues,
+legacy and archive trees, builds and generated evidence. Code and
+certificate bundles are reached from the corresponding reports.
+Older untracked Ergodis cards are linked separately in [[file:ergodis-inventory.org][the inventory]].
+Three earlier names now have successors in the current tree.
+
+* Othello · 442 paths
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfb160374d68
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+** Cross-lane references
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfb0b16debfb
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../2026-07-14-clebsch-discovery-track.md][2026-07-14-clebsch-discovery-track.md]]
+- [[file:../2026-08-01-clebsch-golden-paper-review.md][2026-08-01-clebsch-golden-paper-review.md]]
+- [[file:../2026-08-01-cross-lane-fusion-candidates.md][2026-08-01-cross-lane-fusion-candidates.md]]
+- [[file:../2026-08-01-external-chat-artifact-gap-review.md][2026-08-01-external-chat-artifact-gap-review.md]]
+- [[file:../2026-08-05-c876-two-graph-literature-audit.md][2026-08-05-c876-two-graph-literature-audit.md]]
+- [[file:../2026-08-05-c877-paper-iv-deep-novelty-audit.md][2026-08-05-c877-paper-iv-deep-novelty-audit.md]]
+- [[file:../2026-08-06-c864-phase-five-published-papers.md][2026-08-06-c864-phase-five-published-papers.md]]
+- [[file:../2026-08-09-c898-characteristic-five-stabilizer-doc-sweep.md][2026-08-09-c898-characteristic-five-stabilizer-doc-sweep.md]]
+- [[file:../2026-08-12-c909-quantum-additions-literature-priority-audit.md][2026-08-12-c909-quantum-additions-literature-priority-audit.md]]
+- [[file:../2026-08-12-c909-quantum-scholar-zbmath-closure-audit.md][2026-08-12-c909-quantum-scholar-zbmath-closure-audit.md]]
+- [[file:../2026-08-15-cubic-threefolds-discovery-track.md][2026-08-15-cubic-threefolds-discovery-track.md]]
+- [[file:../2026-08-22-c925-marked-rees-shadow.md][2026-08-22-c925-marked-rees-shadow.md]]
+- [[file:../2026-08-29-small-gems-publishable-sweep.md][2026-08-29-small-gems-publishable-sweep.md]]
+- [[file:../2026-08-30-c1015-match9-global-obstruction.md][2026-08-30-c1015-match9-global-obstruction.md]]
+- [[file:../2026-08-30-c1018-ergodis-hunt-log.md][2026-08-30-c1018-ergodis-hunt-log.md]]
+- [[file:../2026-08-30-c1018-hunt-plane12.md][2026-08-30-c1018-hunt-plane12.md]]
+- [[file:../2026-08-30-c1018-hunt-prs-deepholes.md][2026-08-30-c1018-hunt-prs-deepholes.md]]
+- [[file:../2026-08-30-c1018-hunt-transversal-css.md][2026-08-30-c1018-hunt-transversal-css.md]]
+- [[file:../2026-08-30-c1018-target-scout.md][2026-08-30-c1018-target-scout.md]]
+- [[file:../2026-08-31-c1018-hunt-qldpc-sweep.md][2026-08-31-c1018-hunt-qldpc-sweep.md]]
+- [[file:../2026-08-31-c1020-brouwer-exceptional-census.md][2026-08-31-c1020-brouwer-exceptional-census.md]]
+- [[file:../2026-08-31-dye-1991-preemption-surface-sweep.md][2026-08-31-dye-1991-preemption-surface-sweep.md]]
+- [[file:../2026-09-07-complete-ports-literature-audit.md][2026-09-07-complete-ports-literature-audit.md]]
+- [[file:../2026-09-12-snapshot-screen-for-macready.md][2026-09-12-snapshot-screen-for-macready.md]]
+- [[file:../2026-09-22-c1211-min-plus-design.org][2026-09-22-c1211-min-plus-design.org]]
+- [[file:../2026-09-22-c1214-independent-completeness.org][2026-09-22-c1214-independent-completeness.org]]
+- [[file:../2026-09-22-c1215-api-migration.org][2026-09-22-c1215-api-migration.org]]
+- [[file:../2026-09-22-c1215-replay-shape-validation.org][2026-09-22-c1215-replay-shape-validation.org]]
+- [[file:../2026-09-22-ergodis-architectural-review.org][2026-09-22-ergodis-architectural-review.org]]
+- [[file:../2026-09-22-ergodis-phase1-remediation.org][2026-09-22-ergodis-phase1-remediation.org]]
+- [[file:../2026-09-22-ergodis-phase2-remediation.org][2026-09-22-ergodis-phase2-remediation.org]]
+- [[file:../2026-09-23-c1194-implementation.org][2026-09-23-c1194-implementation.org]]
+- [[file:../2026-09-24-c1205-transferable-rel-evidence.org][2026-09-24-c1205-transferable-rel-evidence.org]]
+- [[file:../2026-09-24-c1216-datalog-rel-module-abi.org][2026-09-24-c1216-datalog-rel-module-abi.org]]
+- [[file:../2026-09-24-c1218-rel-crate-boundary.org][2026-09-24-c1218-rel-crate-boundary.org]]
+- [[file:../2026-09-25-c1217-relational-support-proof.org][2026-09-25-c1217-relational-support-proof.org]]
+- [[file:../export-and-mirror-conventions.md][export-and-mirror-conventions.md]]
+- [[file:../openai-math-2026-12-12-portfolio-comparison.org][openai-math-2026-12-12-portfolio-comparison.org]]
+- [[file:../recent-advances-in-math.org][recent-advances-in-math.org]]
+- [[file:../visual-proof-design.md][visual-proof-design.md]]
+- [[file:../work-summary-results-snapshot.md][work-summary-results-snapshot.md]]
+
+** C1015 — star interpolation plus parity-pencil closure classifies all 396 one-factorizations…
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfaff1788a2f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1015/2026-12-12-ambient-extension.md][2026-12-12-ambient-extension.md]]
+- [[file:../C1015/2026-12-12-editorial-brief.org][2026-12-12-editorial-brief.org]]
+- [[file:../C1015/2026-12-12-erased-labels.org][2026-12-12-erased-labels.org]]
+- [[file:../C1015/2026-12-12-pencil-comparison.md][2026-12-12-pencil-comparison.md]]
+- [[file:../C1015/2026-12-12-pencil-dispatch.md][2026-12-12-pencil-dispatch.md]]
+- [[file:../C1015/2026-12-12-pencil-referee.md][2026-12-12-pencil-referee.md]]
+- [[file:../C1015/2026-12-12-punctured-cubes.org][2026-12-12-punctured-cubes.org]]
+- [[file:../C1015/2026-12-12-triangular-completion.md][2026-12-12-triangular-completion.md]]
+- [[file:../C1015/2026-12-12-two-charts-comparison.md][2026-12-12-two-charts-comparison.md]]
+- [[file:../C1015/2026-12-12-two-charts-geometry-audit.md][2026-12-12-two-charts-geometry-audit.md]]
+- [[file:../C1015/2026-12-12-two-charts.md][2026-12-12-two-charts.md]]
+- [[file:../C1015/index.org][index.org]]
+
+** C1339 — Paper B heights: Beilinson-Bloch height determinant of A,B vs L''(Sym^5 E,3)/2 and the Bloch-Kato leading-te
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfae10f4f4b4
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1339/literature-arch-tools.org][literature-arch-tools.org]]
+- [[file:../C1339/literature-tools.org][literature-tools.org]]
+
+** C1412 — conference-noise-metastability round 3: thm:cap for plateau sets, general-d Markov theorem, literature, smal
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfadcaaf6136
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1412/index.org][index.org]]
+
+** C1436 — Paper VI Lean formalization: bring icosahedral-cubic-pencil to the series formal standard (kernel-checked ma
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfacc33d1e13
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1436/index.org][index.org]]
+
+** C1439 — Theta reconstruction packet: adapt code to repeatability standards and audit
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfab87c10798
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1439/2026-12-11-c1439-conference-segre.md][2026-12-11-c1439-conference-segre.md]]
+- [[file:../C1439/2026-12-11-c1439-conference-unitary.md][2026-12-11-c1439-conference-unitary.md]]
+- [[file:../C1439/2026-12-11-c1439-cross-field-checks.md][2026-12-11-c1439-cross-field-checks.md]]
+- [[file:../C1439/2026-12-11-c1439-cyclic-transfer.md][2026-12-11-c1439-cyclic-transfer.md]]
+- [[file:../C1439/2026-12-11-c1439-dihedral-minimal-class.md][2026-12-11-c1439-dihedral-minimal-class.md]]
+- [[file:../C1439/2026-12-11-c1439-double-cusp.md][2026-12-11-c1439-double-cusp.md]]
+- [[file:../C1439/2026-12-11-c1439-embedding-comparison.md][2026-12-11-c1439-embedding-comparison.md]]
+- [[file:../C1439/2026-12-11-c1439-five-hafnians.md][2026-12-11-c1439-five-hafnians.md]]
+- [[file:../C1439/2026-12-11-c1439-junction-k3-periods.md][2026-12-11-c1439-junction-k3-periods.md]]
+- [[file:../C1439/2026-12-11-c1439-mixed-reconstruction.md][2026-12-11-c1439-mixed-reconstruction.md]]
+- [[file:../C1439/2026-12-11-c1439-nodal-reconstruction.md][2026-12-11-c1439-nodal-reconstruction.md]]
+- [[file:../C1439/2026-12-11-c1439-nodal-stack.md][2026-12-11-c1439-nodal-stack.md]]
+- [[file:../C1439/2026-12-11-c1439-one-cusp.md][2026-12-11-c1439-one-cusp.md]]
+- [[file:../C1439/2026-12-11-c1439-partitions.md][2026-12-11-c1439-partitions.md]]
+- [[file:../C1439/2026-12-11-c1439-rank-two-check.md][2026-12-11-c1439-rank-two-check.md]]
+- [[file:../C1439/2026-12-11-c1439-reconstruction-audit.md][2026-12-11-c1439-reconstruction-audit.md]]
+- [[file:../C1439/2026-12-11-c1439-referee-and-prior-art-review.md][2026-12-11-c1439-referee-and-prior-art-review.md]]
+- [[file:../C1439/2026-12-11-c1439-seven-directions.md][2026-12-11-c1439-seven-directions.md]]
+- [[file:../C1439/2026-12-11-c1439-skewness-bound.md][2026-12-11-c1439-skewness-bound.md]]
+- [[file:../C1439/2026-12-11-c1439-skewness-cycle.md][2026-12-11-c1439-skewness-cycle.md]]
+- [[file:../C1439/2026-12-11-c1439-skewness-odd-primes.md][2026-12-11-c1439-skewness-odd-primes.md]]
+- [[file:../C1439/2026-12-11-c1439-skewness-period.md][2026-12-11-c1439-skewness-period.md]]
+- [[file:../C1439/2026-12-11-c1439-theta-reconstruction.md][2026-12-11-c1439-theta-reconstruction.md]]
+- [[file:../C1439/2026-12-11-c1439-transverse-inverse.md][2026-12-11-c1439-transverse-inverse.md]]
+- [[file:../C1439/2026-12-11-c1439-two-cusp-normalization.md][2026-12-11-c1439-two-cusp-normalization.md]]
+- [[file:../C1439/2026-12-11-c1439-unmarked-embedding.md][2026-12-11-c1439-unmarked-embedding.md]]
+- [[file:../C1439/2026-12-11-c1439-working-notes.md][2026-12-11-c1439-working-notes.md]]
+- [[file:../C1439/2026-12-12-visual-guide.md][2026-12-12-visual-guide.md]]
+- [[file:../C1439/index.org][index.org]]
+- [[file:../C1439/proof--segre-r10-marked-chart-theorem.md][proof--segre-r10-marked-chart-theorem.md]]
+
+** C1440 — Residue code lifting packet: adapt code to repeatability standards and audit
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfaa7f529050
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1440/2026-12-11-c1440-residue-code-lifting.md][2026-12-11-c1440-residue-code-lifting.md]]
+- [[file:../C1440/index.org][index.org]]
+
+** C1441 — Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa9f9c1a9e8
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1441/index.org][index.org]]
+
+** C1442 — Track Tavis’s Voisin follow-up and the Gong–Xu overlap for cubic-stabilization-m1
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa831a2fe6d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1442/index.org][index.org]]
+
+** C1443 — icosahedral-cubic-pencil Lean stepping stones: classical theorems as named conditional hypotheses (pilot thm
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa79c830c45
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1443/2026-12-11-lean-ecosystem-check.md][2026-12-11-lean-ecosystem-check.md]]
+- [[file:../C1443/index.org][index.org]]
+
+** C1444 — Deformation ceiling and binary deformation-code packet: adapt code to repeatability standards, audit priorit
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa6e64482ba
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1444/2026-12-11-c1444-deformation-ceiling.md][2026-12-11-c1444-deformation-ceiling.md]]
+- [[file:../C1444/2026-12-12-lemma-p-elementary-proof.md][2026-12-12-lemma-p-elementary-proof.md]]
+- [[file:../C1444/2026-12-12-marked-quotient-comparison.md][2026-12-12-marked-quotient-comparison.md]]
+- [[file:../C1444/index.org][index.org]]
+- [[file:../C1444/lit/2026-12-11-luck-1970-extraction.md][lit/2026-12-11-luck-1970-extraction.md]]
+- [[file:../C1444/lit/2026-12-12-cronheim-access.md][lit/2026-12-12-cronheim-access.md]]
+
+** C1445 — skewness-k3 — short paper on the exact density at zero for six normal observations
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa597ea9490
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1445/2026-12-11-bad-primes/report.md][2026-12-11-bad-primes/report.md]]
+- [[file:../C1445/2026-12-11-cm-factorization.md][2026-12-11-cm-factorization.md]]
+- [[file:../C1445/2026-12-11-distribution-audit.md][2026-12-11-distribution-audit.md]]
+- [[file:../C1445/2026-12-11-distribution-release.md][2026-12-11-distribution-release.md]]
+- [[file:../C1445/2026-12-11-distribution-v0.2.0.md][2026-12-11-distribution-v0.2.0.md]]
+- [[file:../C1445/2026-12-11-distribution-v0.3.0.md][2026-12-11-distribution-v0.3.0.md]]
+- [[file:../C1445/2026-12-11-distribution-v0.4.0.md][2026-12-11-distribution-v0.4.0.md]]
+- [[file:../C1445/2026-12-11-elliptic-slope.md][2026-12-11-elliptic-slope.md]]
+- [[file:../C1445/2026-12-11-fast-weighted-moments.md][2026-12-11-fast-weighted-moments.md]]
+- [[file:../C1445/2026-12-11-first-preprint.md][2026-12-11-first-preprint.md]]
+- [[file:../C1445/2026-12-11-five-form-check.md][2026-12-11-five-form-check.md]]
+- [[file:../C1445/2026-12-11-full-distribution.md][2026-12-11-full-distribution.md]]
+- [[file:../C1445/2026-12-11-integral-monodromy.md][2026-12-11-integral-monodromy.md]]
+- [[file:../C1445/2026-12-11-minimal-differential-order.md][2026-12-11-minimal-differential-order.md]]
+- [[file:../C1445/2026-12-11-moment-order-and-five.md][2026-12-11-moment-order-and-five.md]]
+- [[file:../C1445/2026-12-11-order-audit.md][2026-12-11-order-audit.md]]
+- [[file:../C1445/2026-12-11-rf-moment-applications.md][2026-12-11-rf-moment-applications.md]]
+- [[file:../C1445/2026-12-11-second-period.md][2026-12-11-second-period.md]]
+- [[file:../C1445/2026-12-12-adelic-audit.md][2026-12-12-adelic-audit.md]]
+- [[file:../C1445/2026-12-12-adelic-closure.md][2026-12-12-adelic-closure.md]]
+- [[file:../C1445/2026-12-12-ai-packet-triage.md][2026-12-12-ai-packet-triage.md]]
+- [[file:../C1445/2026-12-12-algorithmic-packet-triage.md][2026-12-12-algorithmic-packet-triage.md]]
+- [[file:../C1445/2026-12-12-ambient-indices.md][2026-12-12-ambient-indices.md]]
+- [[file:../C1445/2026-12-12-attention-degree-drop.md][2026-12-12-attention-degree-drop.md]]
+- [[file:../C1445/2026-12-12-attention-order-degree.md][2026-12-12-attention-order-degree.md]]
+- [[file:../C1445/2026-12-12-attention-priority.md][2026-12-12-attention-priority.md]]
+- [[file:../C1445/2026-12-12-attention-search.md][2026-12-12-attention-search.md]]
+- [[file:../C1445/2026-12-12-bm-input.md][2026-12-12-bm-input.md]]
+- [[file:../C1445/2026-12-12-congruence-audit.md][2026-12-12-congruence-audit.md]]
+- [[file:../C1445/2026-12-12-distribution-v0.5.0.md][2026-12-12-distribution-v0.5.0.md]]
+- [[file:../C1445/2026-12-12-distribution-v0.6.0.md][2026-12-12-distribution-v0.6.0.md]]
+- [[file:../C1445/2026-12-12-distribution-v0.7.0.md][2026-12-12-distribution-v0.7.0.md]]
+- [[file:../C1445/2026-12-12-distribution-v0.8.0.md][2026-12-12-distribution-v0.8.0.md]]
+- [[file:../C1445/2026-12-12-exponential-separation.org][2026-12-12-exponential-separation.org]]
+- [[file:../C1445/2026-12-12-finite-attention-queries.md][2026-12-12-finite-attention-queries.md]]
+- [[file:../C1445/2026-12-12-flajolet-packet-triage.md][2026-12-12-flajolet-packet-triage.md]]
+- [[file:../C1445/2026-12-12-nilpotent-congruences.md][2026-12-12-nilpotent-congruences.md]]
+- [[file:../C1445/2026-12-12-noisy-correlation-prefix.md][2026-12-12-noisy-correlation-prefix.md]]
+- [[file:../C1445/2026-12-12-rare-peak-comparison.org][2026-12-12-rare-peak-comparison.org]]
+- [[file:../C1445/2026-12-12-seven-surface-and-two.md][2026-12-12-seven-surface-and-two.md]]
+- [[file:../C1445/2026-12-12-skewness-peaks-brief.org][2026-12-12-skewness-peaks-brief.org]]
+- [[file:../C1445/2026-12-12-skewness-peaks-disposition.md][2026-12-12-skewness-peaks-disposition.md]]
+- [[file:../C1445/2026-12-12-skewness-peaks-evidence.org][2026-12-12-skewness-peaks-evidence.org]]
+- [[file:../C1445/2026-12-12-skewness-peaks-release.org][2026-12-12-skewness-peaks-release.org]]
+- [[file:../C1445/2026-12-12-skewness-peaks-review.org][2026-12-12-skewness-peaks-review.org]]
+- [[file:../C1445/2026-12-12-skewness-release-readiness.md][2026-12-12-skewness-release-readiness.md]]
+- [[file:../C1445/2026-12-12-skewness-window-comparison.md][2026-12-12-skewness-window-comparison.md]]
+- [[file:../C1445/2026-12-12-skewness-window-review.md][2026-12-12-skewness-window-review.md]]
+- [[file:../C1445/2026-12-12-sunset-packet-triage.md][2026-12-12-sunset-packet-triage.md]]
+- [[file:../C1445/2026-12-12-tied-attention-recovery.md][2026-12-12-tied-attention-recovery.md]]
+- [[file:../C1445/algorithmic-packet/README.md][algorithmic-packet/README.md]]
+- [[file:../C1445/algorithmic-packet/research_report.md][algorithmic-packet/research_report.md]]
+- [[file:../C1445/audit-geary.md][audit-geary.md]]
+- [[file:../C1445/audit-geometric-antecedents.md][audit-geometric-antecedents.md]]
+- [[file:../C1445/audit-modern-statistics.md][audit-modern-statistics.md]]
+- [[file:../C1445/audit-mulholland.md][audit-mulholland.md]]
+- [[file:../C1445/audit-orders-airy.md][audit-orders-airy.md]]
+- [[file:../C1445/audit-orders-cycles.md][audit-orders-cycles.md]]
+- [[file:../C1445/audit-orders-groups.md][audit-orders-groups.md]]
+- [[file:../C1445/audit-orders-statistics.md][audit-orders-statistics.md]]
+- [[file:../C1445/editorial-brief.md][editorial-brief.md]]
+- [[file:../C1445/editorial-evidence.md][editorial-evidence.md]]
+- [[file:../C1445/five-sample-geometry.md][five-sample-geometry.md]]
+- [[file:../C1445/index.org][index.org]]
+- [[file:../C1445/order-audit-searches.md][order-audit-searches.md]]
+- [[file:../C1445/sampling-literature.md][sampling-literature.md]]
+
+** C1446 — Prove the five-sample central skewness density closed form on Mukai's S5 K3
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa4f3275713
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1446/2026-12-11-c1446-conjecture3-followup.md][2026-12-11-c1446-conjecture3-followup.md]]
+- [[file:../C1446/2026-12-11-c1446-correspondence.md][2026-12-11-c1446-correspondence.md]]
+- [[file:../C1446/2026-12-11-c1446-d5-closed-form.md][2026-12-11-c1446-d5-closed-form.md]]
+- [[file:../C1446/2026-12-11-c1446-explicit-fibrations.md][2026-12-11-c1446-explicit-fibrations.md]]
+- [[file:../C1446/2026-12-12-five-sample-e-replay/README.md][2026-12-12-five-sample-e-replay/README.md]]
+- [[file:../C1446/2026-12-12-reviewed-input.md][2026-12-12-reviewed-input.md]]
+- [[file:../C1446/2026-12-12-verification.org][2026-12-12-verification.org]]
+- [[file:../C1446/index.org][index.org]]
+
+** C1447 — Building rigidity: first-order thickenings of rank>=3 Moufang buildings are arithmetic (W_2); explain dim H^
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa3a29c6930
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1447/2026-12-12-affine-design-comparison.md][2026-12-12-affine-design-comparison.md]]
+- [[file:../C1447/2026-12-12-c1447-formcarry-report.md][2026-12-12-c1447-formcarry-report.md]]
+- [[file:../C1447/2026-12-12-c1447-graph-reconstruction.md][2026-12-12-c1447-graph-reconstruction.md]]
+- [[file:../C1447/2026-12-12-c1447-proof-review-codex-astra.md][2026-12-12-c1447-proof-review-codex-astra.md]]
+- [[file:../C1447/2026-12-12-c1447-proof-review-prompt.md][2026-12-12-c1447-proof-review-prompt.md]]
+- [[file:../C1447/2026-12-12-c1447-reach-ceiling-codex-astra.md][2026-12-12-c1447-reach-ceiling-codex-astra.md]]
+- [[file:../C1447/2026-12-12-c1447-reach-ceiling-prompt.md][2026-12-12-c1447-reach-ceiling-prompt.md]]
+- [[file:../C1447/2026-12-12-c1447-review-codex-astra.md][2026-12-12-c1447-review-codex-astra.md]]
+- [[file:../C1447/2026-12-12-c1447-review-prompt.md][2026-12-12-c1447-review-prompt.md]]
+- [[file:../C1447/2026-12-12-c1447-stage2-report.md][2026-12-12-c1447-stage2-report.md]]
+- [[file:../C1447/2026-12-12-c1447-symplectic-rigidity-proof.md][2026-12-12-c1447-symplectic-rigidity-proof.md]]
+- [[file:../C1447/2026-12-12-ddg-citation-check.md][2026-12-12-ddg-citation-check.md]]
+- [[file:../C1447/2026-12-12-graph-gluing-referee-astra.md][2026-12-12-graph-gluing-referee-astra.md]]
+- [[file:../C1447/2026-12-12-graph-gluing.md][2026-12-12-graph-gluing.md]]
+- [[file:../C1447/2026-12-12-graph-priority.md][2026-12-12-graph-priority.md]]
+- [[file:../C1447/2026-12-12-graph-referee-astra.md][2026-12-12-graph-referee-astra.md]]
+- [[file:../C1447/2026-12-12-graph-refinement.md][2026-12-12-graph-refinement.md]]
+- [[file:../C1447/2026-12-12-intrinsic-recognition-parity-referee.org][2026-12-12-intrinsic-recognition-parity-referee.org]]
+- [[file:../C1447/2026-12-12-intrinsic-recognition-referee.org][2026-12-12-intrinsic-recognition-referee.org]]
+- [[file:../C1447/2026-12-12-intrinsic-recognition.org][2026-12-12-intrinsic-recognition.org]]
+- [[file:../C1447/2026-12-12-literary-referee.org][2026-12-12-literary-referee.org]]
+- [[file:../C1447/2026-12-12-mathematical-referee.org][2026-12-12-mathematical-referee.org]]
+- [[file:../C1447/2026-12-12-symplectic-graph-reconstruction-brief.org][2026-12-12-symplectic-graph-reconstruction-brief.org]]
+- [[file:../C1447/2026-12-12-visual-guide.org][2026-12-12-visual-guide.org]]
+- [[file:../C1447/index.org][index.org]]
+
+** C1448 — General-field collapse: H^1_ext(PG(r-1,k)) = Exal_Z(k,k) for any field k, r>=4; higher levels via chain ring
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa2c0cfae0f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1448/index.org][index.org]]
+
+** C1449 — Determine minimal phasor recurrence width when signed sums collide
+:PROPERTIES:
+:ID: org:01a26e1e-d4a5-7361-b2ff-cfa13ed7a434
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1449/2026-12-12-oscillatory-rank.md][2026-12-12-oscillatory-rank.md]]
+- [[file:../C1449/2026-12-12-width-audit.md][2026-12-12-width-audit.md]]
+- [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][elimination/2026-12-12-c1449-elimination.md]]
+- [[file:../C1449/index.org][index.org]]
+- [[file:../C1449/visual-proof/phasor-width.tex][visual-proof/phasor-width.tex]]
+
+** C1450 — Test whether scalar phasor monodromy retains collision multiplicity
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-4862b0eca563
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1450/2026-12-12-cauchy-literature.md][2026-12-12-cauchy-literature.md]]
+- [[file:../C1450/2026-12-12-scalar-cauchy.md][2026-12-12-scalar-cauchy.md]]
+- [[file:../C1450/index.org][index.org]]
+
+** C1451 — Classify the counting cost of singularities and recurrence width
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-48610da27167
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1451/2026-12-12-fixed-targets.md][2026-12-12-fixed-targets.md]]
+- [[file:../C1451/2026-12-12-hardness-audit.md][2026-12-12-hardness-audit.md]]
+- [[file:../C1451/enumeration/2026-12-12-c1451-enumeration.md][enumeration/2026-12-12-c1451-enumeration.md]]
+- [[file:../C1451/index.org][index.org]]
+
+** C1452 — Decide cancellation at colliding weighted skewness critical values
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-4860d3b8ee1b
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1452/2026-12-12-airy-audit.md][2026-12-12-airy-audit.md]]
+- [[file:../C1452/2026-12-12-airy-transfer.md][2026-12-12-airy-transfer.md]]
+- [[file:../C1452/2026-12-12-two-way-delay.md][2026-12-12-two-way-delay.md]]
+- [[file:../C1452/index.org][index.org]]
+- [[file:../C1452/visual-proof/hidden-collision.tex][visual-proof/hidden-collision.tex]]
+
+** C1453 — Certify moment costs, adjoints and finite time approximation bounds
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485f4ddffa55
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1453/2026-12-12-algorithm-audit.md][2026-12-12-algorithm-audit.md]]
+- [[file:../C1453/2026-12-12-approximation-audit.md][2026-12-12-approximation-audit.md]]
+- [[file:../C1453/2026-12-12-certified-clustering.md][2026-12-12-certified-clustering.md]]
+- [[file:../C1453/2026-12-12-clustering-audit.md][2026-12-12-clustering-audit.md]]
+- [[file:../C1453/2026-12-12-ergodis-handoff.md][2026-12-12-ergodis-handoff.md]]
+- [[file:../C1453/2026-12-12-exact-transform.md][2026-12-12-exact-transform.md]]
+- [[file:../C1453/2026-12-12-finite-time.md][2026-12-12-finite-time.md]]
+- [[file:../C1453/2026-12-12-width-gap.md][2026-12-12-width-gap.md]]
+- [[file:../C1453/clustering/2026-12-12-report.md][clustering/2026-12-12-report.md]]
+- [[file:../C1453/index.org][index.org]]
+- [[file:../C1453/inverse/2026-12-12-c1453-inverse.md][inverse/2026-12-12-c1453-inverse.md]]
+- [[file:../C1453/jacobi/2026-12-12-report.md][jacobi/2026-12-12-report.md]]
+- [[file:../C1453/phasor/2026-12-12-c1453-phasor.md][phasor/2026-12-12-c1453-phasor.md]]
+- [[file:../C1453/scaled/2026-12-12-scaled.md][scaled/2026-12-12-scaled.md]]
+- [[file:../C1453/sphere/2026-12-12-sphere.md][sphere/2026-12-12-sphere.md]]
+
+** C1454 — Compute the even local variation rank after scalar descent
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485e85ce3ac0
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1454/2026-12-12-even-variation.md][2026-12-12-even-variation.md]]
+- [[file:../C1454/index.org][index.org]]
+
+** C1455 — Determine minimum recurrence degree and radial scalar order for weighted planar walks
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485d4131eec8
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1455/2026-12-12-banana-audit.md][2026-12-12-banana-audit.md]]
+- [[file:../C1455/2026-12-12-geometry-audit.md][2026-12-12-geometry-audit.md]]
+- [[file:../C1455/2026-12-12-hodge-reading.md][2026-12-12-hodge-reading.md]]
+- [[file:../C1455/2026-12-12-lairez-reading.md][2026-12-12-lairez-reading.md]]
+- [[file:../C1455/2026-12-12-limits-sources.md][2026-12-12-limits-sources.md]]
+- [[file:../C1455/2026-12-12-order-closeout.md][2026-12-12-order-closeout.md]]
+- [[file:../C1455/2026-12-12-projective-certificate.md][2026-12-12-projective-certificate.md]]
+- [[file:../C1455/2026-12-12-radial-degree-audit.md][2026-12-12-radial-degree-audit.md]]
+- [[file:../C1455/2026-12-12-radial-order.md][2026-12-12-radial-order.md]]
+- [[file:../C1455/2026-12-12-radial-zero-infinity.md][2026-12-12-radial-zero-infinity.md]]
+- [[file:../C1455/2026-12-12-sunset-order-v0.1.0.md][2026-12-12-sunset-order-v0.1.0.md]]
+- [[file:../C1455/2026-12-12-three-step-frontier.md][2026-12-12-three-step-frontier.md]]
+- [[file:../C1455/2026-12-12-uncut-affine.md][2026-12-12-uncut-affine.md]]
+- [[file:../C1455/2026-12-12-vanhove-reading.md][2026-12-12-vanhove-reading.md]]
+- [[file:../C1455/index.org][index.org]]
+- [[file:../C1455/sunset/sunset-guide.tex][sunset/sunset-guide.tex]]
+- [[file:../C1455/sunset/sunset-order.tex][sunset/sunset-order.tex]]
+
+** C1456 — Determine the sunset monodromy group and Hodge numbers at fixed positive masses
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485c750d05c3
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1456/2026-12-12-factorial-audit.md][2026-12-12-factorial-audit.md]]
+- [[file:../C1456/2026-12-12-group-closeout.md][2026-12-12-group-closeout.md]]
+- [[file:../C1456/2026-12-12-limits-audit.md][2026-12-12-limits-audit.md]]
+- [[file:../C1456/2026-12-12-monodromy-audit.md][2026-12-12-monodromy-audit.md]]
+- [[file:../C1456/2026-12-12-sunset-factorial.md][2026-12-12-sunset-factorial.md]]
+- [[file:../C1456/2026-12-12-sunset-group.md][2026-12-12-sunset-group.md]]
+- [[file:../C1456/2026-12-12-sunset-hodge.md][2026-12-12-sunset-hodge.md]]
+- [[file:../C1456/index.org][index.org]]
+
+** C1457 — Compute the sunset vanishing sphere orbit and its integral pairing
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485bda9aafbc
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1457/2026-12-12-integral-mirror-audit.md][2026-12-12-integral-mirror-audit.md]]
+- [[file:../C1457/2026-12-12-lattice-closeout.md][2026-12-12-lattice-closeout.md]]
+- [[file:../C1457/2026-12-12-lauricella-audit.md][2026-12-12-lauricella-audit.md]]
+- [[file:../C1457/2026-12-12-odd-saturation.md][2026-12-12-odd-saturation.md]]
+- [[file:../C1457/2026-12-12-real-cut.md][2026-12-12-real-cut.md]]
+- [[file:../C1457/2026-12-12-saturation-sources.md][2026-12-12-saturation-sources.md]]
+- [[file:../C1457/2026-12-12-sphere-lattice.md][2026-12-12-sphere-lattice.md]]
+- [[file:../C1457/index.org][index.org]]
+
+** C1458 — Test arithmeticity of fixed-mass sunset monodromy via the sphere orbit
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485a07381f15
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1458/2026-12-12-arithmeticity-closeout.md][2026-12-12-arithmeticity-closeout.md]]
+- [[file:../C1458/2026-12-12-arithmeticity-comparison.md][2026-12-12-arithmeticity-comparison.md]]
+- [[file:../C1458/2026-12-12-arithmeticity.md][2026-12-12-arithmeticity.md]]
+- [[file:../C1458/2026-12-12-orthogonal-sources.md][2026-12-12-orthogonal-sources.md]]
+- [[file:../C1458/2026-12-12-symplectic-sources.md][2026-12-12-symplectic-sources.md]]
+- [[file:../C1458/2026-12-12-two-singletons.md][2026-12-12-two-singletons.md]]
+- [[file:../C1458/index.org][index.org]]
+- [[file:../C1458/sunset/integral-guide.tex][sunset/integral-guide.tex]]
+- [[file:../C1458/sunset/sunset-monodromy.tex][sunset/sunset-monodromy.tex]]
+
+** C1459 — Determine the congruence closure of odd-edge sunset monodromy at fixed generic masses
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485910edb863
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1459/2026-12-12-comparison.md][2026-12-12-comparison.md]]
+- [[file:../C1459/2026-12-12-congruence-closeout.md][2026-12-12-congruence-closeout.md]]
+- [[file:../C1459/2026-12-12-congruence.md][2026-12-12-congruence.md]]
+- [[file:../C1459/2026-12-12-csp-source.md][2026-12-12-csp-source.md]]
+- [[file:../C1459/2026-12-12-five-edges.md][2026-12-12-five-edges.md]]
+- [[file:../C1459/2026-12-12-generators-source.md][2026-12-12-generators-source.md]]
+- [[file:../C1459/2026-12-12-winding.md][2026-12-12-winding.md]]
+- [[file:../C1459/index.org][index.org]]
+- [[file:../C1459/sunset/level-guide.tex][sunset/level-guide.tex]]
+- [[file:../C1459/sunset/sunset-congruence.tex][sunset/sunset-congruence.tex]]
+
+** C1460 — Audit the uncut sunset equation, affine monodromy and optimal nonlinear order
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-48588b81ca5f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1460/2026-12-12-discrete-translations.md][2026-12-12-discrete-translations.md]]
+- [[file:../C1460/2026-12-12-joint-order.md][2026-12-12-joint-order.md]]
+- [[file:../C1460/2026-12-12-polynomial-source.md][2026-12-12-polynomial-source.md]]
+- [[file:../C1460/2026-12-12-source-comparison.md][2026-12-12-source-comparison.md]]
+- [[file:../C1460/2026-12-12-uncut-audit.md][2026-12-12-uncut-audit.md]]
+- [[file:../C1460/index.org][index.org]]
+
+** C1461 — Determine the exact uncut translation lattice at three edges and test five edges
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-48571fa30ba5
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1461/2026-12-12-five-edge-kernel.md][2026-12-12-five-edge-kernel.md]]
+- [[file:../C1461/2026-12-12-meridian-lifts.md][2026-12-12-meridian-lifts.md]]
+- [[file:../C1461/2026-12-12-odd-kernel.md][2026-12-12-odd-kernel.md]]
+- [[file:../C1461/2026-12-12-quartic-cover.md][2026-12-12-quartic-cover.md]]
+- [[file:../C1461/2026-12-12-translation-closeout.md][2026-12-12-translation-closeout.md]]
+- [[file:../C1461/index.org][index.org]]
+
+** C1462 — Extend sunset-order v0.2.0 to the uncut integral and sharp nonlinear order
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-48567ff982d3
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1462/2026-12-12-sunset-order-v0.2.0.md][2026-12-12-sunset-order-v0.2.0.md]]
+- [[file:../C1462/index.org][index.org]]
+
+** C1463 — Check closed sunset monodromy for a separate working-notes release
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485529486436
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1463/2026-12-12-sunset-monodromy-v0.1.0.md][2026-12-12-sunset-monodromy-v0.1.0.md]]
+- [[file:../C1463/index.org][index.org]]
+
+** C1464 — Look up Zenodo DOIs by GitHub repository and support repository sync and release archiving
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-4854e453eb91
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1464/index.org][index.org]]
+
+** C1465 — Triage individual paper assessments against current manuscripts and editorial briefs
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-485376960820
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1465/index.org][index.org]]
+
+** C1466 — Triage portfolio editorial plan and sequence cross-paper revisions
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-48524c741ceb
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1466/index.org][index.org]]
+
+** C1467 — sym5-griffiths-exceptional and sym5-griffiths-level3 — exceptional sets
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-4851fa624853
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1467/2026-12-12-amplification.org][2026-12-12-amplification.org]]
+- [[file:../C1467/2026-12-12-companion-release.org][2026-12-12-companion-release.org]]
+- [[file:../C1467/2026-12-12-effective-griffiths.org][2026-12-12-effective-griffiths.org]]
+- [[file:../C1467/2026-12-12-factor-signs.org][2026-12-12-factor-signs.org]]
+- [[file:../C1467/2026-12-12-full-signs.org][2026-12-12-full-signs.org]]
+- [[file:../C1467/2026-12-12-height.org][2026-12-12-height.org]]
+- [[file:../C1467/2026-12-12-independent-referee.org][2026-12-12-independent-referee.org]]
+- [[file:../C1467/2026-12-12-kummer-codes.org][2026-12-12-kummer-codes.org]]
+- [[file:../C1467/2026-12-12-number-fields.org][2026-12-12-number-fields.org]]
+- [[file:../C1467/2026-12-12-three-ratios.org][2026-12-12-three-ratios.org]]
+- [[file:../C1467/amplification-review.org][amplification-review.org]]
+- [[file:../C1467/companion-cold.org][companion-cold.org]]
+- [[file:../C1467/companion-literary.org][companion-literary.org]]
+- [[file:../C1467/complement/2026-12-12-complement.org][complement/2026-12-12-complement.org]]
+- [[file:../C1467/editorial-brief.org][editorial-brief.org]]
+- [[file:../C1467/genus-three/2026-12-12-genus-three.org][genus-three/2026-12-12-genus-three.org]]
+- [[file:../C1467/genus-three/2026-12-12-referee.org][genus-three/2026-12-12-referee.org]]
+- [[file:../C1467/genus-three/rational-line-review.org][genus-three/rational-line-review.org]]
+- [[file:../C1467/genus-three/rational-line.org][genus-three/rational-line.org]]
+- [[file:../C1467/index.org][index.org]]
+- [[file:../C1467/kummer-review.org][kummer-review.org]]
+- [[file:../C1467/literature/2026-12-12-comparison.org][literature/2026-12-12-comparison.org]]
+- [[file:../C1467/number-fields-review.org][number-fields-review.org]]
+- [[file:../C1467/row1-referee.org][row1-referee.org]]
+- [[file:../C1467/sign-kernel-check.org][sign-kernel-check.org]]
+
+** C1468 — punctured-conic-reconstruction — prepare the standalone working paper and local DOI release
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-4850de5af783
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1468/2026-12-12-comparison.org][2026-12-12-comparison.org]]
+- [[file:../C1468/2026-12-12-release.org][2026-12-12-release.org]]
+- [[file:../C1468/calibrated.org][calibrated.org]]
+- [[file:../C1468/cold-report.org][cold-report.org]]
+- [[file:../C1468/editorial-brief.org][editorial-brief.org]]
+- [[file:../C1468/index.org][index.org]]
+
+** C1469 — papers/summary — editorial brief for the portfolio, visual guides and atlas
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-484f96386af8
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1469/editorial-brief.org][editorial-brief.org]]
+- [[file:../C1469/index.org][index.org]]
+
+** C1470 — Portfolio atlas — trace mathematical objects and questions as journeys between papers
+:PROPERTIES:
+:ID: org:01a26e1e-d4a4-74cc-ab28-484e1d97eea5
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1470/2026-12-12-preview.org][2026-12-12-preview.org]]
+- [[file:../C1470/index.org][index.org]]
+
+** C1471 — Remove Org startup folding controls across the workspace
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4be34276d386
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1471/index.org][index.org]]
+
+** C1472 — Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4be29b9f59b9
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1472/2026-12-12-audit.org][2026-12-12-audit.org]]
+- [[file:../C1472/2026-12-12-draft.org][2026-12-12-draft.org]]
+- [[file:../C1472/argument-spine.org][argument-spine.org]]
+- [[file:../C1472/checklist.org][checklist.org]]
+- [[file:../C1472/combined-referee.org][combined-referee.org]]
+- [[file:../C1472/editorial-brief.org][editorial-brief.org]]
+- [[file:../C1472/index.org][index.org]]
+- [[file:../C1472/manuscript-cold.org][manuscript-cold.org]]
+- [[file:../C1472/rank-comparison.org][rank-comparison.org]]
+- [[file:../C1472/search-record.org][search-record.org]]
+
+** C1473 — Review the published portfolio for applications to number theory
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4be190f79baf
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1473/2026-12-12-number-theory.org][2026-12-12-number-theory.org]]
+- [[file:../C1473/coverage.org][coverage.org]]
+- [[file:../C1473/index.org][index.org]]
+
+** C1474 — Portfolio applications in algebraic statistics, inverse spectral theory and additive combinatorics
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4be076bdfbed
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1474/2026-12-12-outward-applications.org][2026-12-12-outward-applications.org]]
+- [[file:../C1474/coverage.org][coverage.org]]
+- [[file:../C1474/erasures-audit.org][erasures-audit.org]]
+- [[file:../C1474/erasures-referee.org][erasures-referee.org]]
+- [[file:../C1474/index.org][index.org]]
+- [[file:../C1474/mixture-audit.org][mixture-audit.org]]
+- [[file:../C1474/mixture-referee.org][mixture-referee.org]]
+- [[file:../C1474/spectral-audit.org][spectral-audit.org]]
+- [[file:../C1474/spectral-referee.org][spectral-referee.org]]
+
+** C1475 — Review remaining arithmetic and cross-field leads from the portfolio surveys
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bdf990f5a30
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1475/index.org][index.org]]
+
+** C1476 — Triage arithmetic tensor geometry and proof search across open cards, papers and Ergodis
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bde5dcbb042
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1476/2026-12-12-ergodis.org][2026-12-12-ergodis.org]]
+- [[file:../C1476/2026-12-12-portfolio.org][2026-12-12-portfolio.org]]
+- [[file:../C1476/full-image-check.org][full-image-check.org]]
+- [[file:../C1476/index.org][index.org]]
+
+** C1477 — Check Appozai Conjectures-Solved for connections to our papers and open work
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bddc767e11f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1477/index.org][index.org]]
+
+** C1478 — Prepare the five-observation K3 density companion to skewness-k3
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bdc3262b831
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1478/2026-12-12-brief.org][2026-12-12-brief.org]]
+- [[file:../C1478/index.org][index.org]]
+
+** C1479 — Compare three editorial briefs for the Ergodis moment papers
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bdb7b7e30a9
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1479/2026-12-12-decision.org][2026-12-12-decision.org]]
+- [[file:../C1479/examples.org][examples.org]]
+- [[file:../C1479/index.org][index.org]]
+- [[file:../C1479/non-rf-uses.org][non-rf-uses.org]]
+- [[file:../C1479/phasor-moments.org][phasor-moments.org]]
+- [[file:../C1479/phasor-recurrences.org][phasor-recurrences.org]]
+- [[file:../C1479/weighted-sphere-moments.org][weighted-sphere-moments.org]]
+
+** C1480 — Coordinate the held-back mathematics and algorithms with the Ergodis demo release
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bda88f4324c
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1480/index.org][index.org]]
+
+** clebsch
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd90939e108
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../clebsch/index.org][index.org]]
+
+** cubic-threefolds
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd8e10bf0fe
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../cubic-threefolds/findings.org][findings.org]]
+- [[file:../cubic-threefolds/index.org][index.org]]
+
+** editorial
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd7af730785
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../editorial/checklist.md][checklist.md]]
+- [[file:../editorial/editorial-charter-template.md][editorial-charter-template.md]]
+- [[file:../editorial/editorial-identity-guide.md][editorial-identity-guide.md]]
+- [[file:../editorial/prompts/00-context-envelope.md][prompts/00-context-envelope.md]]
+- [[file:../editorial/prompts/01-mathematical-referee.md][prompts/01-mathematical-referee.md]]
+- [[file:../editorial/prompts/02-literary-referee.md][prompts/02-literary-referee.md]]
+- [[file:../editorial/prompts/03-managing-editor.md][prompts/03-managing-editor.md]]
+- [[file:../editorial/prompts/04-revising-author.md][prompts/04-revising-author.md]]
+- [[file:../editorial/review-workflow.md][review-workflow.md]]
+
+** gem-mining
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd68cb4f847
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../gem-mining/index.org][index.org]]
+
+** handoffs
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd53a6e6b8b
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../handoffs/2026-07-29-projective-cap-c80-lookup.md][2026-07-29-projective-cap-c80-lookup.md]]
+
+** main
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd4723e0e23
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../main/2026-12-12-chatgpt-briefs.md][2026-12-12-chatgpt-briefs.md]]
+- [[file:../main/2026-12-12-cubic-stabilization-m1-visual-review.org][2026-12-12-cubic-stabilization-m1-visual-review.org]]
+- [[file:../main/2026-12-12-five-sample-e-return.md][2026-12-12-five-sample-e-return.md]]
+- [[file:../main/2026-12-12-five-sample-e-review.md][2026-12-12-five-sample-e-review.md]]
+- [[file:../main/2026-12-12-older-results-review.md][2026-12-12-older-results-review.md]]
+- [[file:../main/2026-12-12-priority-coordination.md][2026-12-12-priority-coordination.md]]
+- [[file:../main/2026-12-12-rigidity-b-review.md][2026-12-12-rigidity-b-review.md]]
+- [[file:../main/2026-12-12-sunset-a-review.md][2026-12-12-sunset-a-review.md]]
+- [[file:../main/2026-12-12-sunset-d-comparison.md][2026-12-12-sunset-d-comparison.md]]
+- [[file:../main/2026-12-12-sunset-d-review.md][2026-12-12-sunset-d-review.md]]
+- [[file:../main/2026-12-12-visual-guide-review.org][2026-12-12-visual-guide-review.org]]
+- [[file:../main/editorial-briefs/README.md][editorial-briefs/README.md]]
+- [[file:../main/editorial-briefs/conference-noise-metastability.md][editorial-briefs/conference-noise-metastability.md]]
+- [[file:../main/editorial-briefs/cubic-theta-notes.md][editorial-briefs/cubic-theta-notes.md]]
+- [[file:../main/editorial-briefs/icosahedral-cubic-pencil.md][editorial-briefs/icosahedral-cubic-pencil.md]]
+- [[file:../main/editorial-briefs/skewness-distribution.md][editorial-briefs/skewness-distribution.md]]
+- [[file:../main/editorial-briefs/sunset-monodromy.md][editorial-briefs/sunset-monodromy.md]]
+- [[file:../main/editorial-briefs/sunset-order.md][editorial-briefs/sunset-order.md]]
+- [[file:../main/editorial-briefs/visual-guides-2026-12-12.md][editorial-briefs/visual-guides-2026-12-12.md]]
+- [[file:../main/index.org][index.org]]
+- [[file:../main/sequence.org][sequence.org]]
+- [[file:../main/visual-guide-previews/cubic-stabilization-m1/bridge.tex][visual-guide-previews/cubic-stabilization-m1/bridge.tex]]
+- [[file:../main/visual-guide-previews/cubic-stabilization-m1/review.org][visual-guide-previews/cubic-stabilization-m1/review.org]]
+- [[file:../main/visual-guide-sources/README.md][visual-guide-sources/README.md]]
+- [[file:../main/visual-guide-sources/arcs_complete_outside_conic/secant-defects.tex][visual-guide-sources/arcs_complete_outside_conic/secant-defects.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/README.md][visual-guide-sources/clebsch-rigidity/golden-ratio/README.md]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/cover.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/cover.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/gold0.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/gold0.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/gold1.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/gold1.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/gold2.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/gold2.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/gold3.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/gold3.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/guide.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/guide.tex]]
+- [[file:../main/visual-guide-sources/clebsch-rigidity/golden-ratio/plane.tex][visual-guide-sources/clebsch-rigidity/golden-ratio/plane.tex]]
+- [[file:../main/visual-guide-sources/cubic-stabilization-m1/afterwards/guide.tex][visual-guide-sources/cubic-stabilization-m1/afterwards/guide.tex]]
+- [[file:../main/visual-guide-sources/cubic-stabilization-m1/comparison/guide.tex][visual-guide-sources/cubic-stabilization-m1/comparison/guide.tex]]
+- [[file:../main/visual-guide-sources/cubic-stabilization-m1/stabilization/guide.tex][visual-guide-sources/cubic-stabilization-m1/stabilization/guide.tex]]
+- [[file:../main/visual-guide-sources/cubic-stabilization-m1/stabilization/plan.org][visual-guide-sources/cubic-stabilization-m1/stabilization/plan.org]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/coda.tex][visual-guide-sources/summary/clebsch-series/coda.tex]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/guide.tex][visual-guide-sources/summary/clebsch-series/guide.tex]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/icosa.tex][visual-guide-sources/summary/clebsch-series/icosa.tex]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/plates.tex][visual-guide-sources/summary/clebsch-series/plates.tex]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/programme-map.tex][visual-guide-sources/summary/clebsch-series/programme-map.tex]]
+- [[file:../main/visual-guide-sources/summary/clebsch-series/sections.tex][visual-guide-sources/summary/clebsch-series/sections.tex]]
+- [[file:../main/visual-guide-sources/summary/research-programme/icosa.tex][visual-guide-sources/summary/research-programme/icosa.tex]]
+- [[file:../main/visual-guide-sources/summary/research-programme/introduction.tex][visual-guide-sources/summary/research-programme/introduction.tex]]
+
+** open-problems
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd38b8fde54
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../open-problems/local-results-index.md][local-results-index.md]]
+- [[file:../open-problems/plausible-bridges/projective-planes.md][plausible-bridges/projective-planes.md]]
+- [[file:../open-problems/results-crosswalk.md][results-crosswalk.md]]
+
+** priority
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd2c973dc22
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../priority/index.org][index.org]]
+
+** relconic
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd18cbfb362
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../relconic/index.org][index.org]]
+
+* Ergodis · 44 paths
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bd086f7285d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+** C1638
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bcf3217738d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1638/index.org][index.org]]
+- [[file:~/src/ergodis-private/notes/C1638/report--certora-kernel.org][report--certora-kernel.org]]
+- [[file:~/src/ergodis-private/notes/C1638/scratch.org][scratch.org]]
+
+** C1652 — Eliminate two-occurrence variables before the parity matrix
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bce2159c25b
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1652/index.org][index.org]]
+- [[file:~/src/ergodis-private/notes/C1652/report--contraction.org][report--contraction.org]]
+- [[file:~/src/ergodis-private/notes/C1652/scratch.org][scratch.org]]
+
+** C1658 — Attribute the remaining parity instructions on the large Frobenius circulants
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bcd408b76e8
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1658/index.org][index.org]]
+
+** C1659 — Explain precisely why Z3 is fast and Ergodis slow on the wisas losses
+:PROPERTIES:
+:ID: org:01a26e1e-d4a3-70a1-b882-4bccc5d4b0fd
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1659/index.org][index.org]]
+- [[file:~/src/ergodis-private/notes/C1659/report--wisas-z3.org][report--wisas-z3.org]]
+- [[file:~/src/ergodis-private/notes/C1659/scratch.org][scratch.org]]
+
+** C1660 — Let arithmetic bounds assign the comparisons they imply in the general SMT search
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30f62aaf3cf
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1660/index.org][index.org]]
+
+** C1661 — Give function applications with equal normalized arguments one term
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30e830ce988
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1661/index.org][index.org]]
+
+** C1662 — Pass arithmetic-implied equalities to early congruence
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30d91c55f61
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1662/index.org][index.org]]
+
+** C1663 — Re-measure wisas and decide the portfolio's second arm on short files
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30c84ad3683
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1663/index.org][index.org]]
+
+** C1664 — Derive proved counting bounds during SMT preparation
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30b507956ce
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1664/index.org][index.org]]
+- [[file:~/src/ergodis-private/notes/C1664/report--astra-diagnosis.org][report--astra-diagnosis.org]]
+
+** C1665 — Keep pure Boolean let sharing out of arithmetic state
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30ad7ff29c0
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1665/index.org][index.org]]
+
+** C1666 — Preserve arithmetic equality structure during normalization
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b309b920741d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1666/index.org][index.org]]
+
+** C1667 — Feed recent theory conflicts into branch priority
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b308c946a15e
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1667/index.org][index.org]]
+
+** C1668 — Compile probabilistic objectives into certified capacity scores for mixed-precision training
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b3077e089c69
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1668/index.org][index.org]]
+
+** C1669 — Coordinate the fast moment algorithms paper with an Ergodis release
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b3069fcbe53a
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1669/index.org][index.org]]
+- [[file:~/src/ergodis-private/notes/C1669/report--release-plan.org][report--release-plan.org]]
+
+** C1670 — Word-size prime arithmetic and truncated power series in the core
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b3053ba469e2
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1670/index.org][index.org]]
+
+** C1671 — Exact phasor moment prefix, loss gradient and polynomial inverse in the core
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b304c181fe63
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1671/index.org][index.org]]
+
+** C1672 — Compare the fast phasor moments with the direct recurrence
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b303a8152f52
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1672/index.org][index.org]]
+
+** C1673 — Plan live phasor WASM demos against recorded exact competitors
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b30211735bf4
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1673/index.org][index.org]]
+
+** C1674 — Check exact expected retrieval counts under a hard passage budget
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b301ddb2fdbf
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1674/index.org][index.org]]
+
+** C1675 — Assess conditional sampling and differentiation with fixed totals
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b3003b8888e6
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1675/index.org][index.org]]
+
+** C1676 — Check exact weighted skewness moments and inverse recovery
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2ff16e684ec
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1676/index.org][index.org]]
+
+** C1677 — Test signed-sum collision certificates and recurrence width
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2fe1e950d1f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1677/index.org][index.org]]
+
+** C1678 — Assess certified compression by grouping nearly equal weights
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2fd01fe00cd
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1678/index.org][index.org]]
+
+** C1679 — Assess finite-time spectral prediction from a moment prefix
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2fc85545133
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1679/index.org][index.org]]
+
+** C1680 — Evaluate positive local attention compression and tied-key recovery
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2fb3f3e56df
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1680/index.org][index.org]]
+
+** C1681 — Test noisy predictive memory at a fixed forecast horizon
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2fac8f7a11d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1681/index.org][index.org]]
+
+** C1682 — Assess task-specific statistical compression and likelihood loss
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2f9890883d9
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1682/index.org][index.org]]
+
+** C1683 — Test exact quotient filters for latent-state sequences
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2f89cfe3f0d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1683/index.org][index.org]]
+
+** C1684 — Assess operator generation and certified repeated integral queries
+:PROPERTIES:
+:ID: org:01a26e1e-d4a2-762f-a55f-b2f71188fc1c
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1684/index.org][index.org]]
+
+** C1685 — Assess digit algorithms and positive resummation for skewness moments
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b931046170
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1685/index.org][index.org]]
+
+** C1686 — Evaluate latent-mixture recovery with unknown sensor channels
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b89f95d1e2
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1686/index.org][index.org]]
+
+** C1687 — Assess corrupted subset-sum dictionary reconstruction
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b779e2c027
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1687/index.org][index.org]]
+
+** C1688 — Assess local projective decoding and successive precision lifts
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b608806946
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1688/index.org][index.org]]
+
+** C1689 — Evaluate suffix bounds for allocation certificate sizes offline
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b574ed7aab
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1689/index.org][index.org]]
+
+** C1690 — Select exact gradient and inverse workloads for feature sketches and receivers
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b4adab11cb
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1690/index.org][index.org]]
+
+** ergodis
+:PROPERTIES:
+:ID: org:01a26e1e-d4a1-7560-9299-76b3a1c58e24
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/ergodis/sequence.org][sequence.org]]

@@ -1,0 +1,177 @@
+#+title: Ergodis release · private algorithm and paper index
+#+date: 2026-12-12
+
+* Read this first
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e81509abed8
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- Start at [[file:../main/sequence.org][main sequence]] and [[file:index.org][Othello C1480]]. Tavis wants one coordinated
+  release of the held algorithms and their mathematics. Give AI and
+  statistical inference the first two examples. Keep RF and scientific
+  computing in the same release. The paper split remains provisional.
+- [[file:../C1479/opus-cases.pdf][Eight mockups]] · [[file:../C1479/examples.org][cases, derivation, comparison rules and guide outlines]]
+  · [[file:../C1479/2026-12-12-decision.org][paper split]] · [[file:papers.org][eleven manuscripts by field]] · [[file:source-tree.org][source tree]].
+- This is a navigation index, not a second queue. Othello C numbers
+  and Ergodis C numbers belong to different repositories. In Othello
+  run =c 1480= for coordination or =c 1479= for the provisional briefs.
+  In =~/src/ergodis-private= run =c 1669= for release coordination and
+  =c ID= for each linked assignment. Check live cards before dispatch.
+  The new cards cover private feasibility work. Opus owns architecture,
+  code and the existing Pages demos. Tavis owns public release.
+- Window begins Friday 11 December 2026 at 15:00 Vancouver time, UTC−07.
+  The tree distinguishes in-window changes from older linked packets.
+  “Published” below uses local deposit records. A private proof can
+  overlap a public theorem. A packet example is not a measured product.
+- First joint check. Reproduce all six two-slot outcomes and the shares
+  in the retrieval case. Independently check the endpoints of the
+  statistical test. These are the two decisions to put on the homepage
+  if they pass. Measure the full scale ladder before choosing any speedup.
+  Browser time remains separate from recorded matched comparisons.
+
+* 1 · AI and machine learning
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e803c4b963b
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+** Exactly 64 passages from 4,096 collections
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7f3e09e2fa
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1479/examples.org][Case 1]] · [[file:~/src/ergodis-private/notes/C1674/index.org][Ergodis C1674]] tests the expected counts using the
+  [[file:~/src/ergodis-private/notes/C1671/index.org][C1671]] fixed-total gradient. Exact integer scores, repeated draws
+  allowed, no source capacities. The casebook gives the two-slot
+  derivation. The release does not yet have a retrieval-quality result.
+- [[file:~/src/ergodis-private/notes/C1675/index.org][C1675]] owns the more general fixed-size sampler, positive coefficients,
+  conditional Bernoulli subsets, multinomial occupancy, the Bessel
+  specialization, reverse gradients and covariance actions. Read
+  [[file:../C1445/2026-12-12-flajolet-packet-triage.md][Packet IV triage §3]] and [[file:~/Downloads/flajolet_research_packet.zip][Packet IV §§3,8]]. Validate rational sampling
+  costs separately. [[https://doi.org/10.5281/zenodo.25141298][skewness-peaks]] uses the graph counts. The
+  general sampling algorithm remains private.
+
+** Attention, prediction and the rest of Packet III
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7ea6cf52f5
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/Downloads/ai_research_packet.zip][Packet III]] · [[file:../C1445/2026-12-12-ai-packet-triage.md][intake and file hashes]]. Archive and Markdown hashes
+  rechecked. The twelve directions are not twelve implemented results.
+- [[file:~/src/ergodis-private/notes/C1680/index.org][C1680]] · directions 1 and 5. Positive local key/value compression,
+  inverse reconstruction and mechanistic identification. In §2.7 the
+  supplied 72-token synthetic problem retains 18 tokens matching 18
+  features. On [−1,1] the stated uniform error bound is 0.00033370061.
+  The 2,001-point grid maximum is about 0.00000007375. Compare actual
+  memory and latency. The support bound can exceed the input count.
+  [[file:../C1445/2026-12-12-tied-attention-recovery.md][Collision recovery]] and [[file:../C1445/2026-12-12-finite-attention-queries.md][finite experiments]] distinguish equal
+  and unknown masses. [[file:../C1445/2026-12-12-attention-order-degree.md][Order and degree]] · [[file:../C1445/2026-12-12-attention-degree-drop.md][degree drop]] · [[file:../C1445/2026-12-12-attention-priority.md][priority limits]].
+- Directions 2, 11 and 12. Incidence attention realizes the K5 quartic
+  in a controlled learning experiment. [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] supplies a period.
+  Learning transitions and physical associative memory remain hypotheses.
+  No deployable optimizer follows. Use the calibration example only.
+- [[file:~/src/ergodis-private/notes/C1681/index.org][C1681]] · directions 3 and 10. [[file:../C1445/2026-12-12-noisy-correlation-prefix.md][Prefix length versus precision]] for
+  positive spectral measures. Separate nonlinear state dimension,
+  linear memory, exact Hankel rank and finite-horizon approximation.
+- Direction 4 maps additive binary keys to factored logistic marginals.
+  Use [[file:~/src/ergodis-private/notes/C1675/index.org][C1675]] for fixed totals. Coupled keys need a separate model.
+- Directions 6–9. [[file:~/src/ergodis-private/notes/C1690/index.org][C1690]] covers random-phase features and inverse examples.
+  [[file:~/src/ergodis-private/notes/C1678/index.org][C1678]] covers resolution-dependent clustering. [[file:~/src/ergodis-private/notes/C1677/index.org][C1677]] supplies collision
+  challenges for verifiable mathematical discovery. [[file:~/src/ergodis-private/notes/C1679/index.org][C1679]] covers
+  spectral return and quantum hopping. No generic dropout or quantum
+  advantage claim. See [[file:../C1479/non-rf-uses.org][matched batches, LayerNorm and rotation pooling]].
+- [[file:ergodis-inventory.org][Ergodis inventory]] · C1668 mixed-precision training, C1689
+  certificate-size check, earlier C1647 parity tapes, Muon and adaptive
+  attention, C1649 latent circuits. Check representative variance ties,
+  activation lifetimes and baseline traces before any promotion.
+
+* 2 · Statistics and exact inference
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7d43022746
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+** Can a decision be certified without the whole distribution?
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7c796a50c6
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1648/index.org][C1648]] · [[file:ergodis-inventory.org::*Statistics together · earlier packet linked by the new review][statistics packet details]]. In 256 synthetic sign flips,
+  2,685 coarse cells suffice to separate the revised bound from 5%.
+  Use a valid sign-flip design, verify exact fractions, and benchmark
+  network and shift solvers. Earlier background explicitly included.
+- [[file:~/src/ergodis-private/notes/C1682/index.org][C1682]] · Fisher loss, nuisance-aware scores and likelihood
+  reconstruction. Test a region before extrapolating a local identity.
+- [[file:~/src/ergodis-private/notes/C1683/index.org][C1683]] · exact quotient filters. Check the 24-to-6 control and the
+  perturbed transition. Reject unsupported within-block outputs.
+- [[file:~/src/ergodis-private/notes/C1686/index.org][C1686]] · 78 binary sensors and four latent weights. [[file:other-notes.org][C1474 comparison]]
+  distinguishes [[file:../../papers/q13-passant-code/README.md][q13-passant-code]] from noisy observation channels.
+- [[file:~/src/ergodis-private/notes/C1687/index.org][C1687]] · recover a corrupted subset-sum dictionary by matching.
+  [[https://doi.org/10.5281/zenodo.25130889][sunset-order]] treats intact spectra. Test the quarter threshold.
+
+** Gaussian skewness, rare events and arithmetic
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7ba899ab4f
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] treats six observations. [[file:../C1446/2026-12-12-verification.org][C1446]] verifies the
+  five-observation scale. [[file:../C1478/index.org][C1478]] is approved separately. A paper,
+  not an Ergodis evaluator. Do not present the fifth as published.
+- [[https://doi.org/10.5281/zenodo.25115445][skewness-distribution v0.6.0]] covers the ordinary law, orders and
+  monodromy. [[file:../C1445/2026-12-12-distribution-v0.8.0.md][Local v0.8.0]] covers adelic refinements. No independent
+  release inference from the local tag. See [[file:../C1445/index.org][version record]].
+- [[file:~/src/ergodis-private/notes/C1676/index.org][C1676]] · [[file:../C1479/weighted-sphere-moments.org][weighted-sphere-moments brief]] · [[file:../C1445/2026-12-11-fast-weighted-moments.md][centering and inverse]]
+  · [[file:../C1452/2026-12-12-airy-transfer.md][Airy transfer]] · [[file:../C1452/2026-12-12-two-way-delay.md][sharp two-way delay]]. Recover weights from n−1
+  exact nonconstant even moments at known n. Test with the scaled,
+  triangular and Wick controls. Unequal weighting of iid data differs.
+- [[https://doi.org/10.5281/zenodo.25141298][skewness-peaks]] covers rare-peak transfer. Its [[file:../C1445/2026-12-12-skewness-peaks-evidence.org][evidence map]]
+  separates graph and sample measures. C1675 covers conditional draws.
+  [[file:~/src/ergodis-private/notes/C1685/index.org][C1685]] covers digit algorithms and Borel evaluation from [[file:../C1445/2026-12-12-flajolet-packet-triage.md][Packet IV]].
+  Keep good-prime restrictions and numerical errors explicit.
+
+* 3 · Exact transforms, complexity and applications
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e7ab7b9530d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1479/phasor-moments.org][phasor-moments brief]] · [[file:../C1453/2026-12-12-exact-transform.md][prefix and reverse costs]] · [[file:../C1453/2026-12-12-ergodis-handoff.md][six replay bundles]].
+  [[file:~/src/ergodis-private/notes/C1670/index.org][C1670]] owns arithmetic. [[file:~/src/ergodis-private/notes/C1671/index.org][C1671]] owns forward, signed adjoint and
+  polynomial inverse. [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] compares internal routes. [[file:~/src/ergodis-private/notes/C1673/index.org][C1673]] plans
+  live demos with recorded competitors. [[file:~/src/ergodis-private/notes/C1690/index.org][C1690]] covers workload selection.
+  Keep [[file:../C1445/2026-12-11-rf-moment-applications.md][diffuse-path calibration and receiver sweeps]] distinct from
+  the known-total noiseless inverse. No public algorithm paper yet.
+- [[file:../C1479/phasor-recurrences.org][phasor-recurrences brief]] · [[file:~/src/ergodis-private/notes/C1677/index.org][C1677]]. [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]] proves multiplicities.
+  [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] gives scalar order and odd variation. [[file:../C1454/2026-12-12-even-variation.md][C1454]] resolves
+  even resonance. [[file:../C1451/2026-12-12-fixed-targets.md][C1451]] separates counting from evaluation.
+  [[file:../C1455/2026-12-12-order-closeout.md][C1455]] connects degree to the published sunset order. Assign the
+  extra scalar and complexity results an explicit release home before
+  finalizing the narrower brief. Width gives no timing lower bound.
+- [[file:~/src/ergodis-private/notes/C1678/index.org][C1678]] · [[file:../C1453/2026-12-12-certified-clustering.md][grouping with distortion control]] · [[file:../C1453/2026-12-12-width-gap.md][selection barrier]].
+  Separate surrogate cost from true width. [[file:~/src/ergodis-private/notes/C1679/index.org][C1679]] · [[file:../C1453/2026-12-12-finite-time.md][Gaussian quadrature and finite-time error]]. Check the support and precision assumptions.
+
+* 4 · Periods, codes and other transfers
+:PROPERTIES:
+:ID: org:01a26e1e-d496-73dd-84bd-6e79fdac264b
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[https://doi.org/10.5281/zenodo.25130889][sunset-order v0.2.0]] includes the closed order and positive chain,
+  polynomial forcing and joint results. [[file:../C1460/2026-12-12-uncut-audit.md][C1460]] and [[file:../C1445/2026-12-12-sunset-packet-triage.md][Packet V]]
+  lead to [[file:~/src/ergodis-private/notes/C1684/index.org][C1684]] for operator construction and repeated integral
+  queries. Check relative error at threshold independently.
+- [[https://doi.org/10.5281/zenodo.25133023][sunset-monodromy]] contains two manuscripts on closed periods,
+  including the finite congruence test. [[file:../C1461/2026-12-12-translation-closeout.md][Actual shifts]] remain private
+  behind [[file:../main/2026-12-12-sunset-d-comparison.md][simultaneous descent review]]. Keep the index 192 distinct from
+  the physical index. No demonstrated solver dependency for the latter.
+- [[file:other-notes.org][Other Othello branches and publications]] · [[file:~/src/ergodis-private/notes/C1688/index.org][C1688]] tests projective
+  decoding and lifting. [[file:~/src/ergodis-private/notes/C1604/index.org][C1604]] owns prime selection with the [[file:../C1476/full-image-check.org][C1476]]
+  check beyond [[https://doi.org/10.5281/zenodo.25144047][projective-nine-signs]]. [[file:~/src/ergodis-private/notes/C1689/index.org][C1689]] owns offline certificate
+  bounds. [[file:ergodis-inventory.org][Solver inventory]] includes C1664 and the unchanged-checker
+  gate. Pure proofs, blocked proposals and unrelated private material
+  remain cross-references, never automatic authorizations to disclose.

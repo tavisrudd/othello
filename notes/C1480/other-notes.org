@@ -1,0 +1,103 @@
+#+title: C1480 · Other Othello research since 11 December
+#+date: 2026-12-12
+
+Private inventory through =d931b5ac5=. Window begins 2026-12-11 15:00
+Vancouver (22:00 UTC). I screened changed Git paths and new untracked
+notes, grouped substantive research by question, and checked selected
+card and report passages. The main inventory covers C1445–C1463 and
+C1479. Excluded frozen files, archive material, formatting, portfolio
+presentation, tooling, and review copies of the same claims. References
+to existing papers identify overlaps. Only Tavis can select new disclosures.
+This is a record of candidates and dependencies, with no independent
+replay, novelty clearance, or finding that every item was held for Ergodis.
+
+* Learning, statistics and reconstruction
+:PROPERTIES:
+:ID: org:01a26e1e-d480-713d-8f66-e135feb7aee7
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1474/2026-12-12-outward-applications.org::19][C1474 · latent mixture and sensor calibration]]. Infer four orbit
+  probabilities, hidden geometry and unknown affine binary observation
+  channels on 78 features from labelled population pair marginals. The
+  [[file:../C1474/mixture-referee.org::10][review]] accepts calibration before labelling with a qualification on
+  equivalent permutations and admissible gain orientations. A candidate
+  statistical learning benchmark. Finite-sample stability at vanishing
+  nuisance covariances remains open. [[file:../../papers/q13-passant-code/README.md][q13-passant-code]] covers clean
+  uniform supports.
+- [[file:../C1474/2026-12-12-outward-applications.org::55][C1474 · recover a subset-sum dictionary]]. Match translated pairs under
+  distinct ternary differences. Fewer than N/4 insertions plus deletions
+  suffice, with ambiguity at equality. A replacement costs two.
+  [[file:../C1474/index.org::66][Review disposition]] gives this first priority among the three transfers.
+  Recheck sampling and earlier work before any proposal.
+  [[file:../../papers/sunset-order/README.md][sunset-order]] already treats the intact signed-square spectrum.
+- [[file:../C1474/2026-12-12-outward-applications.org::79][C1474 · balanced spectral queries]]. Read fourth traces of half-size
+  principal restrictions of an unknown signing with adversarial errors.
+  [[file:../C1474/index.org::83][Efficient decoding at quadratic query count]] remains open. Separate the
+  complete inverse in [[file:../../papers/conference-cut-spectra/README.md][conference-cut-spectra]] and individual minor tests
+  in [[file:../../papers/clebsch-passages/README.md][clebsch-passages]]. The [[file:../main/2026-12-12-older-results-review.md::17][C880 triangle argument]] supports a separate
+  fixed-test upper bound with leading constant 9/8. No matching lower bound.
+- [[file:../C1015/index.org::28][C1015 · sparse conic recovery after deletion]]. The q−1 construction
+  and arbitrary surviving sets of size at least 7q/8 with tests chosen
+  after deletion feed [[file:../../papers/punctured-conic-reconstruction/README.md][punctured-conic-reconstruction]]. Count as released.
+- [[file:../C1439/2026-12-11-c1439-skewness-bound.md::1][C1439 · six-observation ordinate and switching constant]]. The chain
+  connects conference geometry, a real cycle, period normalization, odd
+  valuations and a finite bound. Compare [[file:../../papers/skewness-k3/README.md][skewness-k3]]. Keep the
+  [[file:../C1439/2026-12-11-c1439-junction-k3-periods.md][junction and small-sample period leads]] distinct from the five-observation
+  companion in [[file:../C1478/index.org::23][C1478]]. The earlier junction note records quartic Gibbs
+  masses in dimensions three and four and K3-type structures at sample
+  sizes seven, eight and ten. It predates the five-observation proof.
+
+* Codes, lifting and exact fixtures
+:PROPERTIES:
+:ID: org:01a26e1e-d480-713d-8f66-e1348218be27
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1444/index.org::36][C1444 · local patch and nonlinear lifting decoders]]. Binary error and
+  erasure recovery via Fano planes, then successive precision lifts.
+  [[file:../C1444/index.org::53][General prime-power version]] has distance q(q^(r−2)−1)/(q−1) with
+  2e+s below distance. [[file:../C1444/index.org::96][Finite rank and integrator checks]] include
+  reconstruction and corruption rejection at r=4,5 for q≤5. Distinguish
+  the [[file:../C1444/2026-12-12-lemma-p-elementary-proof.md][general proof]] from those instances. The [[file:../C1444/index.org::125][remaining gates]] remain open. See [[file:../C1444/index.org::30][incidence lifting and parallel repetition]] for the GHZ transfer, finite-pattern rates
+  and mixed-characteristic carry obstruction.
+- [[file:../C1440/2026-12-11-c1440-residue-code-lifting.md::27][C1440 · residue-code reconstruction and projector fixtures]]. Johnson
+  edge codes and CSS parameters, Paley factorization and Smith checks,
+  signed subline eigenvectors and tight frames, simultaneous denominator
+  flags and local lifts modulo p^6. The report lists exact finite scopes.
+  [[file:../C1440/index.org::38][Hankel collision and prior-art decisions]] remain open.
+- [[file:../C1439/index.org::31][C1439 · arithmetic frames and theta reconstruction]]. Nodal and cuspidal
+  reconstruction, transverse inverse and normalization, marked Segre
+  charts and [[file:../C1439/2026-12-11-c1439-partitions.md][partition certificates]] intersect [[file:../../papers/cubic-theta-notes/README.md][cubic-theta-notes]].
+  [[file:../C1439/2026-12-11-c1439-cross-field-checks.md::26][Binary code reconstruction]] and [[file:../C1439/2026-12-11-c1439-conference-unitary.md][five-mode rigidity and variance]]
+  are separate structural checks. Track the [[file:../C1439/2026-12-11-c1439-unmarked-embedding.md][unmarked nodal embedding]],
+  [[file:../C1439/2026-12-11-c1439-dihedral-minimal-class.md][dihedral minimal class]] and [[file:../C1439/2026-12-11-c1439-cyclic-transfer.md][conditional cyclic transfer]] separately.
+
+* Selection, search and arithmetic certificates
+:PROPERTIES:
+:ID: org:01a26e1e-d480-713d-8f66-e133c279875e
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1476/2026-12-12-ergodis.org::316][C1476 · allocation certificate size]]. Bound suffix breakpoints before
+  solving. [[file:../C1476/2026-12-12-ergodis.org::403][Theoretical payload example]] falls from 277200140 to at
+  most 22624 bytes with unchanged dense workspace. Test Ergodis C1668
+  on real payload-only refusals before considering any gate change.
+  [[file:../C1476/2026-12-12-ergodis.org::464][Planar cut pricing]] needs an explicit caller. [[file:../C1476/2026-12-12-ergodis.org::601][Local proof gluing]]
+  informs Ergodis C1664 without establishing a new fast rule.
+- [[file:../C1476/full-image-check.org::11][C1476 · rank reduction]] builds on [[file:../../papers/projective-nine-signs/README.md][projective-nine-signs]]. With full
+  projective image, linear factors suffice and sign rank is eight times
+  factor-row rank. A smaller-image counterexample blocks unrestricted
+  use. [[file:../C1476/2026-12-12-ergodis.org::266][Ergodis C1604 candidate]] charges and erases all rows at one
+  prime together. Separate discovering primes from optimizing known rows.
+- [[file:../C1467/index.org::62][C1467 · exceptional sets]]. Conditional effective exclusions, independent
+  genus-three and row-one point computations, isogeny tests, sign kernels,
+  prime amplification and local obstruction criteria. Compare the
+  released [[file:../../papers/sym5-griffiths-certificates/README.md][sym5-griffiths-certificates]] and the point results reserved
+  for [[file:../../papers/sym5-griffiths-level3/README.md][sym5-griffiths-level3]]. [[file:../C1467/index.org::100][Kummer codes, factor residues and three ratios]] also trace the route into [[file:../C1472/index.org][C1472]]. Check individual claims
+  against the deposit before treating any as unpublished.
+- [[file:../C1473/2026-12-12-number-theory.org::13][C1473 · other transfers]]. Elliptic sections and ranks, local Waring
+  numbers from syndrome methods, integral Tate defects and splitting
+  costs for norm tori. [[file:../C1476/2026-12-12-portfolio.org::15][C1476]] adds parity and cusp tests, moving
+  height and conditional period questions. [[file:../C1475/index.org][C1475]] and [[file:../C1477/index.org][C1477]] are
+  follow-up reviews. Treat the [[file:../openai-math-2026-12-12-portfolio-comparison.org::8][external intersections]] as leads.

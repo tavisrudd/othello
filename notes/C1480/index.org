@@ -52,3 +52,24 @@ Map results to reader decisions, proofs, demos and evidence. Separate
 checked private derivations from packet leads. Resolve paper boundaries,
 test examples and reconcile software and evidence versions before
 scheduling the announcement. No implementation in Ergodis here.
+
+* Read the release index first
+:PROPERTIES:
+:ID: org:01a26e1e-d474-736c-8b80-b73c262ef80d
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:release.org][Annotated release tree and next checks]] · [[file:papers.org][published overlaps and 35-hour count]]
+- [[file:ergodis-inventory.org][AI, statistics, solver controls and older research packets]]
+- [[file:other-notes.org][Other Othello transfers]] · [[file:source-tree.org][complete source path appendix]]
+- [[file:../C1479/opus-cases.pdf][Eight private mockups]] · [[file:../C1479/examples.org][cases and comparison rules]]
+- Ergodis C1674–C1690 were allocated in its private repository at
+  =e8e757cec=. These are assessments. Existing cards retain ownership.
+  Check =c route ID= there before acting. C1646–C1649 and their links
+  existed locally but were untracked at inventory time. Do not recreate
+  or stage those cards from this checkout.
+
+Next reconcile each brief with the owner, validate the expected-count
+identity and statistical endpoints, and pin the matched baselines.
+Software readiness, final paper splits, versions and coordinated
+disclosure remain open. Do not treat the inventory as release approval.

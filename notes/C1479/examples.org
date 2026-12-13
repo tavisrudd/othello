@@ -53,8 +53,7 @@ quality, learned logits, hard per-source caps and exact sampling separate.
 
 Flip the sign of each of 256 paired query-block differences. Require
 a design permitting independent sign flips. Compare conditional bounds
-at a fixed 5% threshold. In the broad-jitter example in [[file:~/Downloads/statistical-structure-packet.zip][the statistics
-packet]], RESEARCH.md §2, the first interval crosses 5% and the second
+at a fixed 5% threshold. In the broad-jitter example in [[file:~/Downloads/statistical-structure-packet.zip][the statistics packet]], RESEARCH.md §2, the first interval crosses 5% and the second
 does not, at identical cell count. The extra label carries residual
 moments. Show the case still undecided at a threshold inside the new
 interval. Replay exact endpoints before claims. The supplied statistic
@@ -150,8 +149,7 @@ raw lab measurements and from a live weighted-sphere implementation.
   native hardware with interleaved runs. Distinguish sampled estimates
   at a stated accuracy from exact results. Show losses and crossovers.
 - C1672 compares internal methods. Add a tuned external baseline for each
-  timed task. For the polynomial workload investigate [[https://flintlib.org/doc/nmod_poly.html][FLINT modular series
-  and multipoint evaluation]]. Name the actual implementation and version.
+  timed task. For the polynomial workload investigate [[https://flintlib.org/doc/nmod_poly.html][FLINT modular series and multipoint evaluation]]. Name the actual implementation and version.
   A custom FLINT implementation tests that implementation. Do not infer
   an off-the-shelf tool result. Give the direct method symmetry shortcuts.
 - Show the visitor's local WASM run first. Match the case and exact result

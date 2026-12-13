@@ -1,0 +1,166 @@
+#+title: Ergodis algorithms and linked experiments · private C1480 index
+
+* AI and RF decisions in the window
+:PROPERTIES:
+:ID: org:01a26e1e-d466-7039-aea9-f5ae9e623af4
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- *Which tensors deserve more bits?* [[file:~/src/ergodis-private/notes/C1668/index.org::*Scope and gate][Ergodis C1668]] proposes a private
+  allocation adapter. For one scalar direction with independent symmetric
+  errors, minimizing successive even moments through order eight reduces
+  to four additive cumulant priorities. The first test pits equiprobable
+  ±1 against zero with probability 3/4 and ±2 with probability 1/8 each.
+  Both variances equal one. Fourth moments are one and four. Count how
+  often variance ties actually change decisions. Compare sampling and
+  exhaustive convolution at each small budget. The [[file:~/src/ergodis/docs/capacity-selection-certificates.md][capacity checker]]
+  exists. Translation from laws, witness replay and a realistic benchmark
+  remain open. No training improvement, tail ordering or shared-noise
+  guarantee follows.
+- *Will its certificate fit?* [[file:../C1476/2026-12-12-ergodis.org::345][C1476, suffix choices]] bounds changes of
+  the exact budget envelope by feasible suffix choices. In the eight-family
+  example a conservative 277,200,140-byte estimate falls to an upper bound
+  of 22,624 bytes for 511 breakpoints. Dense workspace still needs
+  257,600,448 bytes by formula. Check against emitted certificates offline
+  before proposing any admission change. [[file:../C1476/2026-12-12-ergodis.org::430][Rare-error control]] tests fixed
+  noise and fixed expected error count separately.
+- *Can five RF paths be recovered?* [[file:~/src/ergodis-private/notes/C1673/index.org::*Scope and gate][C1673]] proposes recovering lengths
+  from five radial moments and total 16. Verify the repeated root by
+  forward replay. Changing 3 to 4 in (3,1,1,1,10) breaks a collision.
+  A separate wide signed-gradient challenge needs measured browser limits.
+  These are proposed demonstrations. The capacity pilot above and
+  retrieval-slot allocation have different assumptions and objectives.
+
+* Exact operations and release evidence
+:PROPERTIES:
+:ID: org:01a26e1e-d466-7039-aea9-f5adb42ef401
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1669/report--release-plan.org::*Validation gates][C1669 validation]] and [[file:~/src/ergodis-private/notes/C1670/index.org::*Progress][C1670 arithmetic]] record branch work on Montgomery
+  fields, prime selection, number-theoretic transforms and truncated
+  products. The snapshot reports two chunks awaiting integration review.
+  Check series operations, transposed products, multipoint evaluation and
+  signed Chinese remaindering before treating the package as available.
+- [[file:~/src/ergodis-private/notes/C1671/index.org::*Scope and gate][C1671]] owns exact phasor prefixes, fixed-total loss gradients and the
+  squared-length polynomial inverse. [[file:../C1453/2026-12-12-ergodis-handoff.md::16][C1453 inverse gates]] distinguish
+  polynomial recovery from numerical root recovery. The whitened sphere
+  has a separate reciprocal-weight inverse and different scaling. Its
+  private fixtures do not establish a shipped sphere implementation.
+- [[file:~/src/ergodis-private/notes/C1672/index.org::*Scope and gate][C1672]] compares direct and fast Ergodis methods. External speedups
+  need matched native runs, exact agreement, disclosures of losses and
+  recorded timeouts. Keep live browser times separate. [[file:~/src/ergodis-private/notes/C1669/index.org::*Context][C1669]] records
+  approval of the demonstration and paired release. Paper choice, label
+  and disclosure order remain open.
+
+* Statistics together · earlier packet linked by the new review
+:PROPERTIES:
+:ID: org:01a26e1e-d465-71cb-bd7e-bb9c5f3332f3
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+[[file:~/src/ergodis-private/notes/C1648/index.org::*Context][C1648]] links [[file:~/Downloads/statistical-structure-packet.zip][statistical-structure-packet.zip]]. The following locators
+refer to =RESEARCH.md= inside it. Evidence is packet-reported. No
+independent rerun here. [[file:../C1476/2026-12-12-ergodis.org::442][C1476]] requires finite conditional controls.
+
+- *Randomization tests, §2 lines 17–59.* Carry conditional counts, two
+  residual moments and exact ranges with rounded scores. Combine range
+  tests and one-sided variance inequalities. Refine undecided cells or
+  fall back to exact counts. The packet reports 72 small enclosures
+  checked by meet-in-the-middle enumeration. On 256 synthetic variables
+  with 2,685 states the displayed interval shrinks from about
+  [0.01570, 0.07281] to [0.03316, 0.03904], deciding a 5% test.
+  Use exact endpoints in =code/tail_bounds.py=. Compare network and
+  shift solvers on trial designs including label costs.
+- *Fisher compression, §3 lines 60–76.* Accumulate score covariance lost
+  inside each fibre. Rank-one merge increments support monotone pruning.
+  The packet reports 100 rational identity checks. A useful real partition
+  and search-cost comparison remain open.
+- *Nuisance-aware compression, §3 lines 77–86.* Preserve the projected
+  efficient score. A four-state example keeps efficient information one
+  while losing nuisance information. Test task-specific reductions against
+  full-score compression. See =code/check_geometry.py=.
+- *Likelihood reconstruction, §4 lines 87–102.* Reconstruct within each
+  fibre from an anchor conditional law. A feature oscillation bound D
+  gives relative entropy at most D²/8 and total variation at most D/4
+  per observation. A sign example retains full information at zero and
+  only 20% at one. Specify the parameter region and cumulative error.
+- *Hidden-state filtering, §5 lines 103–116.* Check eventwise identities
+  \(A_e P=P B_e\) for block masses. The packet reports 24 states reduced
+  to six, 1,000 block comparisons and one detected perturbation.
+  Check symbolic parameter identities and practical savings on real models.
+  Within-block posterior quantities require extra labels.
+- *Research leads, §§6–7.* Test nonnegative connectivity of conditioned
+  fibres, residual bounds for damped natural gradients, matrix frontiers
+  for experimental design, Bayesian elimination over smaller separators
+  and randomization controls for latent alignment. These need separate
+  baselines and real inputs. A lattice basis alone cannot certify Markov
+  moves. A residual bound certifies only the chosen linear solve.
+
+* Earlier AI and algebra packets · linked background
+:PROPERTIES:
+:ID: org:01a26e1e-d465-71cb-bd7e-bb9bad60021e
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:~/src/ergodis-private/notes/C1647/index.org::*Scope and gate][C1647]] and [[file:~/Downloads/ml-research-packet.zip][ml-research-packet.zip]], =notes/01-parity-tapes.md=.
+  Recover a normal BF16 operand from the retained rounded product,
+  reproducible multiplier and one parity bit under range assumptions.
+  The packet reports 4,736,164 reconstructions without mismatch. Check
+  rounding boundaries, escapes, activation lifetime and fused SwiGLU
+  peak memory and step time against recomputation.
+- Same packet, =notes/02-muon.md= and =notes/03-attention.md=. Cubic
+  first-step substitution for a quintic Muon update has 18 interval
+  certificates over 78 leaves. Adaptive attention uses block variance,
+  mixed moments and weighted anchors, with 3,392 toy refinements.
+  Require real optimizer traces, admission rates and matched-error
+  decode latency including metadata. =AGENDA.md= lines 35–70 also proposes
+  exact top-k exclusions, shared-prefix adjoints, incremental Gram updates,
+  directional error propagation, architecture quotients and schedule tests.
+  Distinguish these from the [[file:~/Downloads/ai_research_packet.zip][December 12 AI packet]].
+- [[file:~/src/ergodis-private/notes/C1649/index.org::*Context][C1649]] and [[file:~/Downloads/latent-circuit-packet.zip][latent-circuit-packet.zip]], =code/recognize.py=.
+  Bilinear recognition has 12 synthetic controls. Extraction from a
+  trained model and end-to-end hybrid execution gains remain untested.
+- [[file:~/src/ergodis-private/notes/C1646/index.org::*Context][C1646]] and [[file:~/Downloads/torus-compiler-packet.zip][torus-compiler-packet.zip]], =THEORY.md= and =RESULTS.md=.
+  Branch on necessary character collisions through a rational solution.
+  Verify saturation, coverage and integral quotient charts. The packet
+  reports 55 systems. Compare sparse elimination and tuned baselines.
+- [[file:~/src/ergodis-private/notes/C1639/index.org::*Context][C1639]] covers local norm tests, orbit-span dynamic programming,
+  defect localization and distance tests. The [[file:~/src/ergodis-private/notes/C1639/intake/00-overview/DISPOSITION.md][correction register]]
+  limits the [[file:~/src/ergodis-private/notes/C1639/intake/03-code/reference-v2-corrected.py][reference implementation]] to its admitted scope.
+  Exact-rank feasibility needs a separate check. Complete action and
+  optimality certificates and comparative performance remain open.
+
+* Other work touched in the window
+:PROPERTIES:
+:ID: org:01a26e1e-d465-71cb-bd7e-bb9a29d1af45
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+- [[file:../C1476/full-image-check.org::*Verdict][C1476 independent check]] supports a possible [[file:~/src/ergodis-private/notes/C1604/index.org][C1604]] measurement example.
+  Under full specialized projective image, sign rank is eight times
+  factor-row rank. The same measured rank can hide loss for a smaller
+  image. Compare [[file:../../papers/projective-nine-signs/geometry.tex::206][projective-nine-signs, lemma loss]]. Verify the image
+  separately and measure the cost of obtaining useful rows.
+- [[file:~/src/ergodis-private/notes/C1664/report--astra-diagnosis.org::*Verdict][C1664 counting bounds]] and [[file:~/src/ergodis-private/notes/C1659/report--wisas-z3.org][C1659 solver comparison]] distinguish
+  strengthened probes from proofs on original input. Derive the bound
+  on disjoint adjacent pairs and replay it independently. Related solver
+  work covers [[file:~/src/ergodis-private/notes/C1638/index.org][dispatch]], [[file:~/src/ergodis-private/notes/C1660/index.org][bound propagation]], [[file:~/src/ergodis-private/notes/C1661/index.org][term sharing]],
+  [[file:~/src/ergodis-private/notes/C1662/index.org][implied equality]], [[file:~/src/ergodis-private/notes/C1663/index.org][portfolio choice]], [[file:~/src/ergodis-private/notes/C1665/index.org][Boolean sharing]],
+  [[file:~/src/ergodis-private/notes/C1666/index.org][normalization]] and [[file:~/src/ergodis-private/notes/C1667/index.org][conflict activity]]. [[file:~/src/ergodis-private/notes/C1652/index.org][Parity contraction]]
+  missed its regression gate. [[file:~/src/ergodis-private/notes/C1658/index.org][Attribution]] remains open. These
+  engineering changes have no identified paired paper in this scan.
+
+* Scope of this scan
+:PROPERTIES:
+:ID: org:01a26e1e-d465-71cb-bd7e-bb99972ecd0e
+:ADDED: [2026-12-12 Sat 23:37]
+:END:
+
+Ergodis-private through =2aa94f19e=. Author times from 11 December 2026,
+15:00 Vancouver (22:00 UTC), including C1652 at 15:00:47 local. Reviewed
+changed card names, reports and work-note paths, screened live titles
+and checked local changes separately. C1646–C1649 are untracked local
+cards stamped 9 December. Their links require this checkout. Packet
+dates precede the window. Keep all private material out of export trees.
+This index records evidence and gaps. Tavis decides release scope.

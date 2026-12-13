@@ -4,13 +4,17 @@
 
 Tavis, 12 December · Coordinate *all* algorithms held for Ergodis and
 their supporting mathematics with the next Ergodis release. Lead with
-AI. Keep RF as a second way in. Announce the papers through problems
-readers can solve in their browsers. [[file:../C1480/index.org][C1480 owns the release map]].
+AI and statistics. Keep RF and scientific computing in the same launch.
+Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../C1480/index.org][C1480]] owns coordination.
+[[file:../C1480/papers.org][Published overlaps]] · [[file:../C1480/source-tree.org][private sources since 11 December at 15:00 Vancouver]]
+· [[file:../C1479/opus-cases.pdf][eight proposed screens]].
 
 1. Reconcile the full inventory with [[file:../C1479/index.org][C1479’s provisional briefs and examples]].
    The proposed first demonstration allocates 64 retrieval slots across
-   4,096 collections. The second recovers a five-path channel profile.
-   The three proposed papers are part of the release. Their split is open.
+   4,096 collections. Then show how a paired test can decide at 5%
+   without reconstructing its whole distribution. Keep the five-path
+   channel emulator as the RF example.
+   The three proposed briefs cover part of the release. Their split is open.
 2. Pair each result with a visual guide, a concrete worked example and
    an honest live or recorded demonstration. Include the private work on
    exact sampling, approximation, attention and repeated integral queries.
@@ -18,7 +22,9 @@ readers can solve in their browsers. [[file:../C1480/index.org][C1480 owns the r
 3. Opus owns Ergodis architecture, code and demos in the existing GitHub
    Pages site. Ergodis C1669 coordinates software, C1670–C1672 cover the
    arithmetic, operations and comparison, and C1673 covers demo planning.
-   Othello supplies the papers, examples, visual plans and evidence.
+   C1674–C1690 map the additional assessments. See [[file:../C1480/ergodis-inventory.org][statistics and ML]]
+   for earlier packets including Ergodis C1648. Othello supplies papers,
+   examples, visual plans and evidence. Read cards in their owning repo.
 4. Show live WebAssembly beside recorded competitors on identical inputs.
    Use matched measurements for speedups. Link exact checks, realistic
    scales, crossovers and limits. Coordinate versions, DOI links, release
