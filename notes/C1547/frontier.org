@@ -24,9 +24,8 @@ on marked vectors z suffices and dominates the original policy, using
 the same coins. Use a deterministic tie rule for marking.
 
 Fix y. Require success at least C on y and maximize the minimum
-success R over \(x\ne y\). Write \(B=2^k,N=3^k\). For \(C\le B/N\)
-uniform z gives the best *joint floor* B/N. We trace the efficient
-tradeoff from \(B/N\) to 1. For three requests it is
+success R over \(x\ne y\). Write \(B=2^k,N=3^k\). We trace the
+tradeoff from the blind floor \(B/N\) to 1. For three requests it is
 \[
  R=\begin{cases}
  (8-C)/26 & 8/27\le C\le4/7,\\
@@ -54,6 +53,17 @@ The outside lines follow from the linked endpoint proofs.
 At \(C=4/5\), give each of the eight plans avoiding y five
 tickets, each of the six plans matching twice one ticket, and
 y four tickets. One shared draw chooses all three omissions.
+Count winning tickets for any fixed truth with the indicated
+number of mistakes. The two rightmost columns tie because the
+last four tickets pay out only on a complete miss.
+
+| Predictions discarded | No errors | One | Two | Three |
+|-----------------------+-----------+-----+-----+-------|
+| None                  |        40 |  20 |  10 |     5 |
+| Two                   |         0 |   0 |   2 |     3 |
+| All                   |         0 |   0 |   0 |     4 |
+| Total out of 50       |        40 |  20 |  12 |    12 |
+
 A uniform blind draw mixed with full trust needs trust weight
 \(68/95\) to reach the same C. Its worst score is only
 \(33/190\), attained when all predictions fail. Coordinating
@@ -69,6 +79,10 @@ number of fair bits gives the exact law since 1/50 is not dyadic.
 :END:
 
 The first segment is \((B-C)/(N-1)\) up to \(C_0=2B/(N+1)\).
+It even extends down to zero if one permits success on correct
+advice to fall below the blind floor. The same sum bound applies
+and the parity construction gives probabilities \(C/B\) on even
+j and \((2R-C)/B\) on odd j, both still nonnegative.
 Let e be the largest even integer at most k and put
 \[
  D=N-1-2k,\qquad C_1=B/(k+1+D(e-1)/(2e)).
