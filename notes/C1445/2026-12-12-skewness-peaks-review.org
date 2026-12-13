@@ -1,0 +1,231 @@
+#+title: skewness-peaks · Independent referee reports and disposition
+#+date: 2026-12-12
+
+* Review identity
+Cold revision =1db16798c4ff623e3cb6174c77b334f12af6eaaa=.
+PDF SHA-256 =2b3fbfe85a8ccdfb51e980234738e0a766eb49e59c9d82b77e4246d7029422d6=.
+Two fresh, isolated read-only Codex Astra sessions with no history.
+The mathematical referee used gpt-6.3-astra, the literary referee
+gpt-6.2-astra. Both received the journal report requirement at the
+outset, the respective editorial role prompt, the public manuscript
+and README, and access to the PDF. No charter, review history, evidence
+notes or venue information. Neither report is an external peer review.
+Separate calibrated passes saw the corresponding cold report, brief,
+evidence, style guide and frozen sources. The four texts follow below
+with trailing spaces stripped.
+
+* Managing editor disposition
+Both readers inferred the approved question and the distinction between
+identifying events and evaluating their probabilities. Both recovered
+the audience, fixed-interval scope and the absence of a coupling. The
+mathematical referee found no mandatory changes. The literary referee
+recommended minor revision. Neither established priority. Source checks
+are accounted for in [[file:2026-12-12-skewness-peaks-evidence.org][the evidence record]]. No conflict with approval.
+
+Edit brief for the paper worker, frozen revision above. Keep the
+opening comparison, forest argument, the two error estimates, the
+two polynomial bases and the final odds multiplier. No proof changes.
+No duplicates or open correctness objections. Verify by source diff,
+abstract comparison, proof check and rendering. Revised paper
+=aaa0a1bf0d4cf3f12343bb21bd411a7a867d6057=.
+
+- L1 minor, proof map after =thm:transfer=. Accepted. The rough powers
+  hid the origin of the centres. Replace them with one step at fixed s.
+  Checked against =eq:rows= by cancelling falling products, and
+  =eq:radial= by the gamma recurrence. The multiplier is
+  (m+1)/(m+1−s) times (√n b₁/2)(m+1/2) divided by the three consecutive
+  factors starting at ν+3m. The latter ratio tends to 12c in relative
+  terms. The high-difference argument remains essential. Closed.
+- L2 minor, abstract and README. Accepted. Two signs could be mistaken
+  for the two peaks. Name the scaled square and tilt directly. Ledes
+  now identical, including mathematical notation. Closed.
+- L3 preference, transition definition. Accepted. Fold uniqueness into
+  the definition and retain the interval. The derivative of the
+  difference is positive there and its endpoint signs differ. Closed.
+
+TeXcount words in text on main.tex via stdin, 2896 to 2902 (+0.21%).
+No changed proof, theorem, reference, scope or protected text.
+
+* Cold mathematical report
+#+begin_example
+  # Independent referee report
+
+  **Manuscript** — *Recovering Rare Peaks of Sample Skewness from Graph Moments*
+  **Revision** — `1db16798c`
+  **Review stage** — Cold, independent
+  **Recommendation** — **No further required changes**
+
+  ## 1. Source and coverage
+
+  I read the supplied complete TeX manuscript, disclosure and README. I examined both principal theorems, the two supporting lemmas, the transition corollary and their proofs. I did not inspect the rendered PDF or consult external literature. The mathematical arguments are sufficiently self-contained to permit substantive review under these restrictions.
+
+  ## 2. Cold identity
+
+  The following is my initial reading, recorded before detailed proof examination.
+
+  | Aspect | Inference and first indication |
+  |---|---|
+  | Intended reader | Probabilists and asymptotic statisticians, particularly those interested in rare events, moment methods and random combinatorial structures. The title and abstract establish this audience. |
+  | Question | Can individual contributions to a high moment be identified with actual sample events when one contribution lies below ordinary asymptotic error bounds? Section 1, opening paragraph. |
+  | Principal result | Two probabilities under power-biased normal sample skewness agree, separately and to exponentially small relative error, with probabilities concerning the largest component of a flow-weighted cubic pairing. Abstract and Theorem 1.1. |
+  | Decisive mechanism | Preserve the combinatorial row index across moment orders, control high finite differences of the resulting factorial ratios, and apply a polynomial separating the two concentration regions. Abstract and discussion following Theorem 1.1. |
+  | Boundaries | A fixed neighbourhood of a specified transition, fixed separating thresholds and sufficiently small component cutoffs. The comparison concerns separate probability laws and supplies neither a coupling nor an identification of an exceptional observation. Section 1. |
+
+  ## 3. Mathematical assessment
+
+  ### Summary, significance and scope
+
+  The principal contribution is the recovery of **relative accuracy for each event separately**, including an exponentially suppressed event. The explicit odds, conditional fluctuation laws and logarithmically displaced transition window make the result substantial beyond the underlying moment enumeration.
+
+  The transfer argument is particularly interesting. It addresses a genuine information problem in asymptotic moment analysis and may have applications elsewhere, although the manuscript establishes its effectiveness only for the model considered.
+
+  ### Correctness and completeness
+
+  **Gaussian reduction and graph enumeration.** I verified the radial normalization, Wick expansion and inclusion-exclusion argument. The spanning-forest count works over the cyclic group for composite as well as prime \(n\). The connected-component exponential formula has the correct labelled normalization. The four-vertex counts \(54+81=135\) give the claimed leading coefficient \(15/n\).
+
+  **Graph asymptotics.** Lemma 3.1 withstands examination. The loop factorial moments yield the required \(e^{-1}\) factor. The cut enumeration correctly excludes the singleton bridge case after imposing looplessness, and the remaining fixed-size contributions begin at order \(N^{-1}\). The geometric and entropy estimates cover the intervening sizes.
+
+  I independently recovered the Stirling prefactor and saddle curvature
+  \[
+  -F_x''(v)=\frac{2v-1}{v(1-v)}.
+  \]
+  Their combination gives the claimed denominator \(\sqrt{2v-1}\). The small-component estimate is uniform even when the remaining vertex count approaches zero. The merging inequality supplies the necessary exponential suppression relative to *both* principal contributions after restricting the parameter interval.
+
+  **Transfer theorem.** This is the most consequential proof. The fixed denominator \(m\) in the retained-row definition is essential and consistently maintained. The discarded-row estimate covers newly available rows at higher orders. The analytic logarithm exists on the asserted discs, and the trigamma bound gives the required uniform second-derivative control.
+
+  The finite-difference integral and Cauchy estimate support degrees proportional to \(m\). The parameter choices are logically ordered. In particular, the absolute exponential accuracy is established before the final restriction on \(|F_c(t)|\), avoiding circular dependence when converting to relative error. The proof correctly reserves positivity arguments for the actual sample law.
+
+  **Conditional limits and transition.** I verified the phase derivatives, variance factors and cancellation of the graph normalization under integer shifts. Negative shifts are legitimate under the tilted law. Convex interpolation and one-mesh extrapolation adequately extend the lattice estimates to real moment-generating-function arguments. The logarithmic displacement, limiting odds and integer-subsequence construction follow as stated.
+
+  ### Evidence and unresolved uncertainties
+
+  The proofs use standard imported mathematical results, including Wick's formula, Stirling asymptotics, gamma-function identities and moment-generating-function convergence. I checked their applicability here. No essential computational certificate, finite search or software trust assumption enters the proofs.
+
+  The historical comparisons and precise external attributions remain independently unverified. The manuscript distinguishes related condensation and polynomial approximation results from its own transfer question proportionately. I found no internal evidence against its positioning, but cannot establish bibliographic priority from the supplied material.
+
+  ## 4. Prioritized findings
+
+  **Blocking — None identified.**
+
+  **Substantive — None identified.**
+
+  **Minor — None requiring correction.**
+
+  I found no unsupported essential inference or exceptional case requiring a mathematical amendment. Several estimates are compressed, especially the cut-bound summation and the uniform saddle approximation, but their intermediate steps are reconstructible from the displayed expressions.
+
+  ## 5. Exposition and organization
+
+  The opening example gives an unusually effective explanation of why ordinary relative moment asymptotics are inadequate. The progression from exact enumeration through graph asymptotics to event recovery is coherent.
+
+  Three passages work particularly well. The distinction between the two experiments prevents an erroneous interpretation of the graph representation. The explicit warning about positivity of the row functionals resolves a genuine potential objection. The final explanation of the factor \(b/a\) connects the discrete transition window directly to power biasing.
+
+  The manuscript is economical without sacrificing the principal logical dependencies.
+
+  ## 6. Editorial recommendation
+
+  **No further required changes.**
+
+  The principal theorem is mathematically interesting, its strongest accuracy claim is supported by the proof, and the conditional results and transition analysis are convincing. The exposition makes the central difficulty accessible while retaining sufficient technical detail for specialist scrutiny. Subject to the stated limitation concerning external literature verification, I recommend acceptance on mathematical and expository grounds.
+#+end_example
+
+* Cold literary report
+#+begin_example
+  # Astra referee report · *Recovering Rare Peaks of Sample Skewness from Graph Moments*
+
+  **Cold inference.** I read the paper as addressed to a probabilist who knows Gaussian moments and saddle-point estimates. Its question is whether the smaller of two contributions to a high moment can be identified with an event in the sample space. The promised result is a relative estimate for each peak probability, even when one peak is exponentially rare. The decisive idea is to follow the same graph terms through successive moment orders, then use a polynomial to distinguish their contributions. The comparison concerns probabilities in separate experiments near a specified transition. What drew me on was the prospect of measuring the width of a peak that an accurate total moment could miss altogether.
+
+  **Coverage.** I read the supplied title, abstract, full TeX, disclosure and README for revision `1db16798c`, including the proofs and closing corollary. I inspected text from the ten-page PDF and visually examined its theorem page, p. 2. Visual judgments are limited to that page. Charter and venue calibration are N/A.
+
+  ### Mathematical assessment
+
+  **Contribution and significance.** Under the \(2m\)-power tilt of normal sample skewness \(G\), a threshold separates two concentration regions of \(Y=\sqrt n\,G^2\). Theorem 1.1 identifies each region’s probability with a largest-component probability in a flow-weighted cubic pairing, to exponentially small relative error. Theorem 1.2 evaluates those probabilities to relative error \(O(m^{-1/2})\) and gives a conditional Gaussian weak limit on each side. The distinction between the two errors matters. It tells the reader how much precision comes from identifying the events and how much survives evaluation of the counts.
+
+  The scope is well drawn. The threshold lies strictly between the limiting centres, \(m/\sqrt n\) stays in a sufficiently small fixed neighbourhood of \(c_*\), and the graph comparison identifies neither an individual observation nor a coupling. The related-work discussion makes the paper’s particular question intelligible to readers of condensation results. Historical priority was outside this cold read.
+
+  **Correctness.** On the provisional assumption requested, I found no specific defect to refer to the managing editor. Two consequential steps are explicit. The polynomial inequality is applied to the sample law, where positivity is available. The passage from absolute to relative error then uses a lower bound for the smaller graph probability and a final restriction of the neighbourhood. These explanations are essential to the stated theorem.
+
+  ### Literary assessment
+
+  **Exposition and organization.** The opening example, with contributions \(1\) and \(e^{-\eta m}\), earns its place. In two sentences it gives the reader a test to apply to every approximation that follows. The routine spanning-forest argument in §2 also deserves protection. Choosing free labels and solving inward makes the power of \(n\) in Wick’s expansion mean something immediately. In the harder §4.4, expanding the same polynomial in ordinary powers for one error and in centred powers for the other brings the proof together economically.
+
+  The most delightful passage is the last. The factor \(n\) in the odds shifts the balance by a growing number of integer orders, yet a *single* extra order has the transparent effect \(e^{2t_*}=b/a\). Multiplication by one more power of \(Y\) explains the answer. I would preserve that observation at the close.
+
+  Scores use 5 for substantial friction, 7 for good specialist writing, 9 for exceptional writing and 10 for a rare benchmark.
+
+  | Dimension | Score | Evidence |
+  |---|---:|---|
+  | Structure | 8 | The two main theorems appear together on p. 2 with distinct jobs. |
+  | Spine | 9 | The opening question returns precisely when §3 sets aside the evaluated counts. |
+  | Clarity | 8 | The two experiments are vivid. The origin of the two centres takes longer to see. |
+  | Elegance | 9 | The flatness of one polynomial serves both peaks. |
+  | Precision of expression | 9 | The statements distinguish relative errors, moving centres and conditional weak limits. |
+  | Surprise and delight | 9 | The final odds multiplier gives the transition a sample-space interpretation. |
+  | Rhythm | 8 | Short interpretive passages sustain the long graph estimate, especially at the single-component saddle. |
+  | Economy | 8 | Most qualifications do work. One early verification interrupts the approach to the first theorem. |
+
+  ### Prioritized editorial findings
+
+  1. **Principal comment, moderate reader cost, minor revision.** In the proof map after Theorem 1.1, I understood why rows must stay fixed before I understood why they detect *these* centres. The smallest remedy is to substitute the one-step example for the sentence about \(a^k\) and \(b^k\). The falling-factor ratio is \((m+1)/(m+1-s)\). Near \(s/m=0\) it contributes about one, and near \(s/m=t(c)\) it contributes about \(1/(1-t(c))\). With the common radial factor near \(12c\), both centres come into view. Keep the next paragraph on high differences. A one-step calculation motivates the separator but cannot justify its growing degree.
+  2. **Minor comment, abstract.** “Each of two peak probabilities” briefly leaves open whether the peaks are the two signs of skewness. Name the scaled square \(Y=\sqrt n\,G^2\) at first mention of the peaks. This costs one formula and preserves the accessible opening sentence.
+  3. **Minor comment, §1.** The monotonicity check defining \(t_*\) interrupts the passage from the two experiments to their comparison. Fold it into the definition as a uniqueness clause. Retain the interval \((1/2,1)\), which selects the branch.
+
+  **Opening architecture.** Keep the numerical example and its question first. Let the tilted sample supply the quantity to be recovered, introduce the graph experiment through its largest-component question, then give the constants and state the comparison. The existing order largely achieves this. The one-step row calculation belongs after the theorem, where the reader has a reason to want the mechanism.
+
+  **Editorial recommendation.** Accept after minor literary revision, subject to mathematical refereeing. The abstract clarification and the one-step example would repay their small cost. No structural revision or further expansion is needed.
+#+end_example
+
+* Calibrated mathematical pass
+#+begin_example
+  **C1445 · `1db16798c` · Calibrated mathematical disposition**
+
+  **Recommendation — No further required changes.**
+
+  The cold report recovers the approved mathematical identity accurately. Its primary readership, opening obstruction, principal theorem, decisive mechanism and scope boundaries agree with the charter. The broader interest it identifies among asymptotic statisticians is consistent with the intended adjacent readership.
+
+  The supplied manuscript and evidence map support that assessment. In particular:
+
+  - `thm:transfer` preserves separate exponentially accurate relative comparisons, including the rarer event. The fixed row denominator, whole-line polynomial envelope and final neighbourhood restriction address the essential inference.
+  - `thm:peaks` distinguishes the saddle approximation’s relative \(O(m^{-1/2})\) error from the stronger transfer estimate. Restricted signed shifts justify conditioning even on the exponentially rare side.
+  - `cor:shift` retains the logarithmic displacement and integer phases without extending the interpretation to a coupling or exceptional observation.
+
+  The compressed cut summation and saddle estimates identified in the cold report are routine at the charter’s intended research-journal pace. Neither warrants expansion. No terminology or convention creates an identified mathematical ambiguity.
+
+  **Evidence boundary.** The source record supports the limited contextual comparisons and polynomial attribution. The cold referee’s reservation about independent literature verification remains appropriate. No priority claim or essential imported rare-event theorem requires escalation. I have not independently reopened those sources.
+
+  **Findings —** No blocking, substantive or minor mathematical repair required. No charter disagreement. Preserve the successful proof structure and all protected author, attestation, license and citation material unchanged.
+#+end_example
+
+* Calibrated literary pass
+#+begin_example
+  **C1445 · `1db16798c` · Accept after two minor literary revisions.**
+
+  Astra’s cold inference matches the approved brief. The title names the recovery problem, and the opening \(1+e^{-\eta m}\) example tells a rare-event probabilist why each peak needs its own relative estimate. Astra distinguished exponential accuracy in the event comparison from \(O(m^{-1/2})\) accuracy in the saddle evaluation. The final \(b/a\) odds multiplier makes the finite-size shift memorable.
+
+  The four partial exemplar checks support specific choices. Smith motivates retaining the rare contribution. Armendáriz–Grosskinsky–Loulakis motivates distinguishing exponential balance from finer centring. Wu–Yang supports explaining what the step bound buys before estimating coefficients. The Frostig–Musco–Musco–Sidford identity sits beside the polynomial, followed by the paper’s own real-line bound.
+
+  1. In the abstract and matching README lede, identify the peaks at first mention as those of \(Y=\sqrt n\,G^2\). This resolves the possible reading as opposite signs of skewness.
+  2. After Theorem 1.1, replace the rough \(a^k,b^k\) sentence with the one-step calculation. At fixed row \(s\), the falling-factor ratio \((m+1)/(m+1-s)\), multiplied by the radial factor near \(12c\), explains both moving centres. Retain the high-difference paragraph to justify growing degree.
+
+  Keep the radius-to-flow argument for adjacent readers. Sample-law positivity and the final neighbourhood restriction are proof-essential. Compressing the monotonicity check is optional. These repairs complete the literary brief. Preserve the author’s attestation, byline, license and citation verbatim.
+#+end_example
+
+* Blind opening validation
+Independent fresh Astra sessions, order reversed, no review dialogue.
+Full TeX supplied for both versions with judgment requested on the
+opening through the two principal statements. The rare-event
+probabilist (gpt-6.3-astra) chose A = =aaa0a1bf0= over B = =1db16798c=
+for specialist confidence, citing the normalization of a single row.
+The sample statistician (gpt-6.2-astra) chose B = =aaa0a1bf0= over
+A = =1db16798c= for accessibility, citing the explicit scaled square
+and the source of both centres. Neither identified a major issue.
+
+- V1 minor, duplicate finding from both readers, =eq:odds=. Accepted
+  by the paper worker. A reader could conflate balance of rates with
+  comparable masses. At =4b3c6c2e4= the text beside the odds gives the
+  logarithmic shift and points to =cor:shift=. Verified by the factor n
+  and phase slope 2t_* there. Only p. 2 changed in the rendered
+  comparison from =aaa0a1bf0=. Closed.
+
+Final count 2909 versus 2896 (+0.45%). The two theorems, two lemmas,
+corollary and text from Related work through the end agree byte for
+byte with the cold version. No substantive unresolved issue.

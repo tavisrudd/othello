@@ -1,0 +1,103 @@
+#+title: skewness-peaks · Local manuscript release record
+#+date: 2026-12-12
+
+* Disposition
+Local sources ready at =4b3c6c2e4d926d104f76cb76b8dcfccf260cba6f=.
+[[file:../../papers/skewness-peaks/main.pdf][Ten-page PDF]] SHA-256
+=06c462d68d57c7c0fd73256c1699d06b282ad9248b8ccc963f7e7020bbfd5adc=.
+[[file:2026-12-12-skewness-peaks-brief.org][Brief and checklist]], [[file:2026-12-12-skewness-peaks-evidence.org][source evidence]],
+[[file:2026-12-12-skewness-peaks-review.org][full independent cold reports and disposition]].
+Approved separate paper under =2878ea67a=. No public deposit metadata.
+The coordinating worker owns export registration, portfolio, local
+mirror checks, mirror commit and tag. None attempted in this work.
+The author owns publication and final attestation. Leave C1445 STARTED.
+
+* First-round style and verification checks
+All locations below refer to the source above unless otherwise stated.
+
+1. Editorial brief. Approved question, readership, split and proof
+   recorded before assembly at =805fb0ddf=. No change to scope.
+2. Stylistic model. First paragraph gives 1 versus exp(−ηm). The
+   calculation following =thm:transfer= explains both centres.
+3. Governing principles. The event comparison precedes evaluation
+   and widths. The graph estimate explicitly keeps its own error.
+4. Layering and two-track presentation. The two experiments and
+   one-step example on pp. 1–2 orient adjacent readers. The forest
+   argument on p. 3 explains the change to graph language. The
+   exact estimates in §§3–4 justify all retained and discarded rows.
+5. Introduction, abstract and default opening. Both theorems on
+   p. 2, then context and related work on p. 3. All baseline
+   abstract claims remain. Standalone paper, no programme front matter.
+6. README math, DOI and citation. Abstract equals lede exactly,
+   including the scaled square, powers and error orders. Checked
+   bracing and supported commands. All relative targets exist.
+   The author, title and date agree. New pre-deposit citation has
+   no badge or DOI. No mirror or public URL supplied for this paper.
+7. Theorems and proofs. Stable semantic labels on all five statements.
+   Display references use TeX numbering. Compared all statement
+   blocks to =1db16798c=, unchanged. Checked the small-cut summation,
+   varying order domain, gamma disc, relative-error division and
+   conditional transform argument against the evidence record.
+8. Computational and formal evidence inapplicable. All estimates
+   are analytical. No generated data, empirical or formal claim.
+9. AI disclosure. Compared disclosure.tex and LICENSE byte for byte
+   with =skewness-k3=. README AI assistance and License blocks match
+   the same source, with disclosure immediately before Citation.
+   The TeX disclosure immediately precedes the bibliography. Author
+   and date match the standard lines. Protected blocks unchanged
+   across editorial revisions. Repeat protected-text gate at export.
+10. Process details. Searched the manuscript and README for process
+    terms, private methods and identifiers. No occurrences outside
+    the mandated disclosure. The release uses only LICENSE, Makefile,
+    README.md, disclosure.tex, flake.lock, flake.nix, main.pdf, main.tex.
+11. Literature, novelty and tone. Six precise contextual attributions,
+    evidence and partial-read boundaries linked above. Exact polynomial
+    credited in §4.1. No priority verdict. No citation of unrelated work.
+12. Terminology and notation. Divisor n, fixed D, vertex-pair sizes,
+    moving centres and phase made explicit. Title case, December 2026.
+13. Figures, tables, exact data and visual companion inapplicable.
+    The single row multiplier and paired ratios give the comparisons
+    directly. No separate illustration or data set is needed.
+14. Sentence and paragraph review. Read the opening and section
+    transitions, retained the example and replaced the rough powers
+    with the one-step argument. Prose growth +0.45% by TeXcount.
+15. Conclusion. The last mathematical paragraph identifies the
+    limiting odds multiplier with b/a. The transition includes
+    integer phases. No claim about one extreme coordinate.
+16. Revision protocol. Two isolated journal reports, separate
+    calibrated readings, reversed blind choices and final disposition
+    in the review record. Compared first and revised page renderings
+    throughout, including the final p. 2 clarification. Checked the
+    page breaks and PDF title, author, six reference destinations and
+    numbering. Internal TeX references resolved. External destination
+    strings checked against the sources, no live-link availability test.
+    No floats. No journal page constraint supplied.
+
+Build in =papers/skewness-peaks/= with =make update= then =make check=.
+Each uses the shared pinned Nix flake and three pdfLaTeX passes in a
+fresh temporary directory. Byte comparison passed on all three
+assemblies. No final TeX warnings or overfull boxes. Nix warns that
+the shared TeX Live scheme is deprecated. The pinned build works.
+No change to the common toolchain.
+
+* Mystery ledger · ej + tt
+Post-review check at =4b3c6c2e4=. Two questions give inexpensive tests
+of the interpretation.
+
+- Settled. Why can a total estimate hide the smaller mass even when
+  both graph terms are known? The estimates on ordinary coefficients
+  and centred powers are paid separately on exact rows before taking
+  ratios. The order of restriction in §4.4 matters.
+- Settled. Could the centres or the logarithmic displacement be read
+  off without mistaking a rate for a probability? The one-step ratio
+  gives both centres, while the factor n delays comparability when
+  descending in m. Expanding at the rate crossing gives the explicit
+  displacement on p. 2. At the shifted crossing the odds multiplier
+  is b/a. These checks agree with the conditional limits and final
+  corollary. The compact-threshold observation after the proof of
+  =thm:transfer= also bounds the mass in the gap relative to either side.
+- Open outside scope. A maximum-coordinate statement requires joint
+  sample estimates. The maximal parameter interval and optimal
+  exponential rate would require quantitative control of the row and
+  polynomial losses beyond the existence argument. Neither is needed
+  for the approved claims. No new incidental lead or separate task.
