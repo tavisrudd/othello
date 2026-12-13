@@ -75,7 +75,7 @@ below 2^(−23). Therefore
 
 Undo the power of two and the common factor 2^60 exactly. For
 the resulting v use [v/(1+ε),v/(1−ε)]. Its width relative to its
-lower endpoint is 2ε/(1−ε)<2^(−20). Preserve outward rounding on
+lower endpoint is 2ε/(1−ε)<2^(−20). Preserve outward rounding and recheck the width on
 display. The preconditions include validated node solves. This
 argument does not turn an uncontrolled quadrature into one.
 
@@ -100,7 +100,7 @@ the low halves of eight 64-bit lanes and broadcast each coefficient.
 Accumulate at width 64. Do not use a saturating dot product.
 Compare a portable integer loop, AVX2, AVX-512 and a verified
 floating-point Clenshaw implementation. Count table generation,
-interval refinements, scaling, the 128 solves and final enclosure
+interval refinements, scaling, the 128 distinct solves, retries, declined cases, fallbacks and final enclosure
 conversion. Report cold and amortized times separately at 1, 257
 and 4,097 queries. Also compare shared-grid validated quadrature
 and a single anchor with all moment costs included. If the node

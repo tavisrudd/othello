@@ -1,0 +1,164 @@
+#+title: C1528 · Where wider arithmetic changes the algorithm · 13 December 2026
+
+* Decision for Opus
+:PROPERTIES:
+:ID: org:01a27025-6a66-771b-aa33-a3328469e0d8
+:ADDED: [2026-12-13 Sun 09:03]
+:END:
+
+1. [[file:panels.org][C1497 → Ergodis C1684]]. Best bounded first test. For 4,097
+   queries, 128 certified node solves plus a uniform 512 by 16
+   times 16 by 8 integer product and one endpoint. The important
+   saving to test is fewer and less precise node solves. Widening
+   the final sum alone can only accelerate that final fraction.
+2. [[file:../C1485/2026-12-13-proof.org::*One covariance action and its lift][C1485]] + [[file:../C1521/bayes.org][C1521]] + [[file:../C1527/fit.tex][C1527]] → [[file:~/src/ergodis-private/notes/C1675/index.org][Ergodis C1675]].
+   Highest potential across applications if many loss directions
+   use the same fit. Convert repeated differentiations to products
+   with fixed matrices, or reuse polynomial trees at large degree.
+3. [[file:~/src/ergodis-private/notes/C1672/index.org][Ergodis C1672]]. Establish the phasor crossover with the current
+   prime family first. Test batched residues before redesigning
+   modular arithmetic. Do not attribute existing optimizations to
+   the new schedule.
+4. Lower priority. [[file:../C1520/alternatives.org][Attention slider]] can stream two six-moment
+   reductions and evaluate many degree-five queries in parallel.
+   The answer alone loses the original records. For [[file:../C1527/network.tex][network bits]],
+   pack independent instances of the same checks into bit planes.
+   Send exchanges from a base half if the device allows it. Sending
+   every full list can dominate a linear XOR decoder. Count the
+   remote B reading separately. For [[file:../C1527/lift.tex][line bundles]], reuse the survivor
+   factorization for each new digit. Digits themselves are serial.
+
+All are proposals. No Ergodis or demo edits and no timing evidence.
+The local checkout is the comparison baseline. The engineering
+choices and validation plan remain with Opus.
+
+* Turn a derivative into two products with the same feature table
+:PROPERTIES:
+:ID: org:01a27025-6a66-771b-aa33-a331950a65ca
+:ADDED: [2026-12-13 Sun 09:03]
+:END:
+
+Use C1485 notation and M>0. Let a=(M!)^s, G(z)=∏ F(b_i z),
+f_j=[z^j]G with f_j=0 for negative j, c_k=[z^k] log F(z).
+Put H=a f_M>0. For k=1,…,M define
+
+  W_{ik}=k c_k b_i^k,   T_{kl}=f_{M−k−l},
+  N_i=a Σ_k W_{ik} f_{M−k},   D_i=a Σ_k k W_{ik} f_{M−k}.
+
+For log-weight perturbation v, log G has derivative
+Σ_l (Wᵀv)_l z^l through degree M. Thus the derivative of f_{M−k}
+is (T Wᵀv)_k. Differentiating the evaluation points as well gives
+
+  dot N = D ⊙ v + a W T Wᵀ v,     dot H=Nᵀv,
+  Cov(K) v = dot N / H − N(Nᵀv)/H².
+
+This is a diagonal plus a structured term and a centering term.
+The last row and column of T vanish. For M=1 this leaves precisely
+categorical variance and centering. At fixed-size binary selection
+F=1+z, W is just alternating signed powers of the item weights.
+Do not omit D, even for repeated weights. A contrast of two equal
+scores cancels in Wᵀv but need not cancel in the true answer.
+
+For a batch V of B directions replace both products with matrix
+multiplications. T is constant on antidiagonals, so its middle
+multiply can use a short reversed convolution or a dense triangle.
+A direct schedule costs O(nMB+M²B+nB) field operations after setup.
+With g distinct scores sum V within each tie for the first product,
+use g rows of W, then scatter and add the per-item diagonal term.
+This changes nM to gM in both products and retains O(nB) work.
+The last term can use the grouped sums. A hand-sized example
+n=4096, M=64 with distinct scores has 2 MiB of 64-bit W per prime.
+At 64 distinct scores that table occupies 32 KiB. These are table
+sizes alone, not working sets or bandwidth measurements.
+
+- Tile V by direction with contiguous lanes for a fixed prime.
+  For very few directions compare vectorizing across items and
+  across independent primes. Generate power tiles on demand if
+  reading W twice costs more than recomputation. Charge both passes.
+- Test B=1,2,8,32 for independent aggregate measurements or distinct
+  losses. Consecutive steps of one Krylov solve cannot be batched
+  this way. A new fit changes W, T and D. A changed direction alone
+  leaves all three intact. Near ties cannot be merged as exact ties.
+- Floating-point signed powers can catastrophically cancel.
+  The identity is exact in characteristic zero and over suitable
+  C1485 primes before divisions. Lift the signed integer outputs
+  H,N,dot H,dot N to the C1485 bounds before rational normalization.
+  Intermediate W,T,D can remain residues. Preserve score and
+  direction denominator clearing. Never assume H is a unit.
+  Compare the positive recurrence, exact modular work and verified
+  floating point separately. Near-full binary samples admit a
+  complement with reciprocal scores, charging any extra bit growth.
+
+* Large degree and modular decisions
+:PROPERTIES:
+:ID: org:01a27025-6a66-771b-aa33-a330619168dc
+:ADDED: [2026-12-13 Sun 09:03]
+:END:
+
+Sol's alternate schedule avoids materializing W. Compute Wᵀv by
+weighted power sums, multiply G by the log derivative through degree
+M and form dot R from the changed coefficients of R in C1485.
+At fixed points evaluate only dot R and use
+
+  dot N_i=b_i[dot R(b_i)+v_i(R(b_i)+b_i R′(b_i))].
+
+Cache R and R′ evaluations. Product trees and reversed root inverses
+depend on the points and precision, so retain them per bounded prime
+tile when amortized. Distinguish depth for M+1 and M terms at powers
+of two. Benchmark against dual trees and the [[file:../C1521/bayes.org::*A direct alternative for many right sides][direct solve]], with
+identical true residual checks and all preparation charged.
+
+Local core b61c6b08, read-only. =crates/modular/src/tree.rs=
+lines 87–92 and 161–166 build products inside the block loops.
+=crates/modular/src/ntt.rs= lines 21–27 cap primes below 2^62
+and use schoolbook for shorter length through 32. In
+=src/phasor_moments.rs= lines 202–217, 264–281 and 346–366
+the existing code already uses ties, cached columns and variable
+CRT prefixes. Preserve these advantages in every control.
+
+For an AVX-512IFMA test, the low multiply-add reads 52 significant
+bits per factor and adds the low 52 product bits. A single call
+cannot replace current full-residue multiplication. Compare a
+separate suitable smaller prime family with a proven reduction and
+lazy-sum bound, versus current scalar Montgomery plus independent
+prime workers. Charge the new prime count, root availability, CRT
+traffic and signed reconstruction. First compare simple widening
+products for bounded smaller operands. No ISA decision follows from
+register width alone.
+
+* Local machine and stop rules
+:PROPERTIES:
+:ID: org:01a27025-6a66-771b-aa33-a32fb6c53fff
+:ADDED: [2026-12-13 Sun 09:03]
+:END:
+
+Local lscpu and /proc/cpuinfo on 13 December report Ryzen AI 9 HX 370,
+AVX2, AVX-512F/DQ/IFMA/BW/VL, GFNI and VPOPCNTDQ among other flags.
+Sysfs index3 lists 16 MiB shared by logical CPUs 0–3,12–15 and
+8 MiB by 4–11,16–23. [[https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-hx-370.html][AMD specification]] lists four Zen 5 and
+eight Zen 5c cores. Test each cache group and both combined, with
+one worker per physical core before SMT. Check effective affinity,
+clock and energy limits on the actual benchmark host. Keep portable
+fallbacks and browser numbers distinct. See [[https://kernel.org/doc/rustdoc/latest/core/arch/x86_64/fn._mm512_mul_epi32.html][signed widening multiply]]
+and [[https://doc.rust-lang.org/stable/core/arch/x86_64/fn._mm512_madd52lo_epu64.html][IFMA low product]] for lane semantics.
+
+Compare scalar and wide implementations of the same algorithm, then
+compare the best versions of different algorithms. Require identical
+output semantics and precision. Report wall time, cycles, instructions,
+cache misses and peak bytes when available. Separate cold setup,
+reused work and validation. Reject a microkernel win if the complete
+calculation loses. Only consider accelerator transfer for large
+independent batches already demonstrating reuse. Include packing,
+host transfers and validation in any accelerator comparison.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27025-6a66-771b-aa33-a32e49e282f5
+:ADDED: [2026-12-13 Sun 09:03]
+:END:
+
+The ej and tt pass made the eight-panel table exact at fixed width
+and exposed the small middle matrix in the Fisher product. The first
+proof passed a directed independent check. The fastest regime for
+either is unknown. The next gate is a timed implementation with the
+controls above under [[file:~/src/ergodis-private/notes/C1684/index.org][C1684]] and C1675 in the owning repository.
