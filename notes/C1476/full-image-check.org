@@ -1,0 +1,300 @@
+#+title: C1476 · Independent check of the C1472 full-image and rank tests
+#+date: 2026-12-12
+
+Private directed check at =4e5614084=. The split-prime argument is in
+=2026-12-12-portfolio.org=, lines 197–250. The proposed reduction to r
+columns is in =2026-12-12-ergodis.org=, lines 51–241. I use the definitions
+in =papers/projective-nine-signs/main.tex=, lines 88–120, and the action
+and specialization in =geometry.tex=, especially =lem:modular=,
+=lem:signs=, =lem:loss= and lines 456–464.
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f173d0c453fe
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+Both tests pass. For full specialized projective image the sign rank is
+eight times the rank of the factor rows. Linear factors suffice. The
+square test in the root algebra actually computes the annihilator of
+the factor rows for *every* image. Its equivalence to sign loss needs
+more. Below, identical rank-four measurements certify 32 signs at one
+rational j and coexist with sign loss at another for the same Hamming
+code and marks. No error in the existing paper follows.
+
+* Which image and which rank?
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f172ab304a39
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+Use the paper's admissible rational marks and j, a basis of its code C,
+and D=X³(X³−24)³−j(X³−27). Write A=ℚ[X]/(D), L=L_j and E=E_j.
+Let P=Gal(L/ℚ) in the prescribed action and N=Gal(E/L).
+Put V=𝔽₂^r. A functional c on V selects a combination of basis words.
+Write F_c for the product after cancellation. At position x the product
+of the selected basis evaluations differs from F_c(x) by a square
+in ℚ(x), by the denominator in =eq:word-radical=.
+
+Use odd p with integral data, D separable modulo p and all basis
+evaluations units at every position. This ensures unramifiedness by
+étale root lifting and adjoining square roots of units. For a monic
+irreducible factor f of degree d record the r nonsquare bits in its
+residue field. The norm to 𝔽_p is the resultant Res(f,F) for each
+basis product F. Raising that norm to (p−1)/2 gives F^((p^d−1)/2)
+at a root, which proves the symbol rule.
+
+Let B in V be the span over all such factors and primes. Then
+\[
+ B^\perp=\{c:F_c\in A^{\times 2}\}.
+\]
+Indeed A is a product of root fields. A square in each field stays
+square at every good prime ideal since its square root is a local unit.
+Conversely a nonsquare in one component K gives a quadratic extension
+of K. Chebotarev gives inert prime ideals of positive density there.
+Those of absolute residue degree at least two contribute only
+O([K:ℚ]√X) ideals of norm at most X. Outside the finite exclusions a
+degree-one inert ideal gives a linear factor of D detecting c. Thus
+linear factors alone span B, even for reducible D. Any further finite
+exclusions leave this span unchanged.
+
+For any nonzero functional c, a polynomial h in ℚ[X] of degree below
+12 with h² ≡ F_c modulo D certifies deficiency. It supplies a relation
+at one position independent of the triple relations.
+The converse below is where the group matters.
+
+* Independent proof under P = G = PGL₂(ℤ/9)
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f171d59d9d18
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+By specialization the labelled sign group N is a P-submodule of
+W=M⊗V. Indeed conjugation permutes positions, independently of the
+chosen lift, and the prescribed triple products impose even parity.
+Distinct roots and nonzero evaluations suffice even when two radical
+values coincide. A is now a field.
+
+1. The kernel R of reduction to S₄ has order 27. On any two triples
+   it surjects onto the product of their rotation groups. On the
+   coordinate lines use the two opposite elementary matrices with
+   off-diagonal entry 3, then conjugate. Summing the actions of the
+   order-nine kernel of one rotation projects onto just that triple.
+   On every other even plane the sum vanishes by 1+ρ+ρ²=0 for a
+   rotation ρ. These projections preserve N.
+2. The triple stabilizer acts on its plane as GL₂(𝔽₂), by rotation
+   and reflection (translation by 3 and negation over zero). Its
+   linear span contains both off-diagonal matrix units by subtracting
+   the identity from transvections, and their products give the two
+   diagonal units. Thus both coordinates range independently over
+   a common subspace U of V. Transitivity identifies U across triples.
+   Hence N=M⊗U, of dimension 8 dim U. This argument uses no
+   semisimplicity of the whole group in characteristic two.
+3. For x a root, c kills U exactly when F_c(x) is square in L.
+   This is the sign of the product radical under N, since projection
+   at x maps N onto U. Here is a direct descent avoiding a choice of
+   lifts. The stabilizer of x has order 648/12=54. Its determinant
+   modulo squares is onto (use negation fixing zero), so its kernel
+   has odd order 27. Hence the only quadratic subfield of L over
+   ℚ(x) is ℚ(x,√−3), by =lem:modular=. If F_c(x) were square only
+   upstairs it would equal −3 times a square in ℚ(x). Take norms
+   down to ℚ(u), u=x³. This extension has degree three by transitivity
+   on the lifts. The norm is the triple product, a nonzero square.
+   That would make −3 square in ℚ(u), impossible even in ℚ(x).
+   Thus c kills U exactly when F_c is square in A.
+
+Taking annihilators gives B=U and log₂[E:L]=8 dim B. This proves
+the asserted r-row certificate and its converse including U=0.
+Dovetailing rows and rational square witnesses terminates once the
+image is known. Mere failure to find either by a deadline is inconclusive.
+
+The proposed cocycle proof also checks out. Modulo N the specialized
+group is a graph. In W/N the R-invariants vanish. For its cocycle b,
+summing b(ts)=b(t)+t b(s) over s in R gives b(t)=a−ta on R,
+a the sum of b(s). After subtraction, normality forces every value
+to be R-fixed. Lifting a only changes permitted signs. Coboundaries
+telescope on cycles, and pure flips tensored with U appear up to
+permutation by Chebotarev. This also explains why split primes alone
+suffice under full image. The reflection cannot simply be dropped.
+For PSL₂ the stabilizer acts on the plane through rotations, allowing
+graphs of a commuting nonbinary scalar in 𝔽₄ between two copies.
+Transporting that graph to all triples is well defined and gives an
+abstract submodule outside the asserted tensor form.
+
+* Certifying the image
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f170f128955a
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+A good irreducible quartic in u supplies a 4-cycle on blocks. A good
+degree-nine factor of D gives an element whose order is divisible
+by nine. Since R has exponent three, its reduction has order three
+in S₄ and its cube is nontrivial in R. The reduced subgroup has
+order divisible by 12 and contains an odd permutation, hence is S₄.
+Now P∩R is a nonzero invariant subspace of the traceless matrices
+over 𝔽₃ under conjugation (scalar addition uniquely fixes the trace).
+For either elementary off-diagonal e the difference of conjugations
+by 1+e and 1−e, divided by two, gives [e,−]. Thus the subspace is
+an ideal. Bracketing with diag(1,−1) separates the three basis lines
+by distinct eigenvalues and any line generates all three. So P=G.
+Conversely a lift of a 4-cycle and translation by one give the two
+tests by Chebotarev. For squarefree D the proposed gcd degree
+difference for p⁹ and p³ counts exactly the degree-nine contribution.
+
+* Two hand-checkable specializations with identical rows
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f16f569822eb
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+Take the systematic binary Hamming generator [I₄ | Q] with rows of Q
+equal to 110, 101, 011, 111. The parity check [Qᵗ | I₃] has the seven
+distinct nonzero columns. Put a(t)=(2t−1)/(1−t²) and take marks in order
+
+  31, 124, a(−157), 21, a(−108), a(−325), a(−542).
+
+The four a(t) are distinct in (0,1) and satisfy q_{a(t)}(1)=(1+t a(t))²
+by (1−t²)a(t)=2t−1.
+Their J-values are negative and distinct. For the large marks the
+values are distinct and exceed 1728. Indeed the derivative in u of
+u(u−24)³/(u−27) is 3(u−24)²(u²−36u+216)/(u−27)². Both j=59 and
+j₀=J(1)=12167/26 are therefore admissible.
+
+Both reduce to 3 at 7 and 28 at 31, away from 0 and 1728. The mark
+residues are (3,5,0,0,0,0,0) and (0,0,12,21,0,0,0), respectively.
+The nonzero mark cubes are −1 at 7 (a pole) and 23 at 31 (image 29).
+Thus no q vanishes anywhere on the fibre. Coincident mark residues
+are harmless under the direct unit test. All listed roots have cube 1.
+Zero mark residues contribute squares. This leaves only two evaluations
+per row, in columns 1,2 at 7 and 3,4 at 31.
+
+| p | x | two q residues | bits |
+|---+---+----------------+------|
+| 7 | 1 | 6, 3           | 1100 |
+| 7 | 2 | 5, 4           | 1000 |
+|31 | 1 | 2, 29          | 0001 |
+|31 | 5 | 12, 13         | 0011 |
+
+For j=59 the quartic at 5 is u⁴+3u³+3u²+2u+3, with no root.
+A monic quadratic pair would have constants 1,3 or 2,4. In the
+first case the linear coefficients have sum 3 and product 4,
+impossible. In the second they are 1,2 in some order and the
+linear term is 3 or 0. At 7 the quartic is
+(u−1)(u³+6u²+5u+3). The cubic has no root and its root has norm
+4, a noncube in 𝔽₇. Adjoining a cube root thus gives degree nine.
+Both image checks pass, so the four rows prove [E:L]=2³².
+
+At j₀ the rational root 1 prevents full image. The third generator
+uses precisely marks 3,6,7. Its value there is square by construction,
+so log₂[E:L] ≤ 31. Yet B=V by the very same rows. In particular there
+is no nonzero square witness in the whole algebra A. This is an
+arithmetic counterexample to both ungated converses. It is consistent
+with =thm:rational=, which permits finitely many exceptions.
+
+* Split-prime fallback and the GRH cutoff
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f16ec1088498
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+For arbitrary P use one coherent ordering of the 12r labels in L.
+A row here has 12r entries, one for each basis product at each root,
+at a degree-one prime ideal of L. Include all ideals above each good
+split p, equivalently all P-conjugate labellings of one. Arbitrary
+permutations between primes can falsify rank. Each row is a sign
+element of N. Any functional nonzero on N extends to the ambient
+coordinates and cuts out L(√α)/L for a product α of those evaluations.
+Degree-one inert ideals exist by the same density argument as above.
+Thus the rows span exactly N. Rank 8r certifies fullness unconditionally.
+An extra square relation independent of the 4r disjoint triple relations
+certifies loss. This works even if P is intransitive.
+
+I checked Grenié–Molteni, =https://arxiv.org/pdf/1709.07609#page=2=,
+Theorem 1.1 (1.5), including its unramified prime-power version.
+Write K for the field being tested, m=[K:ℚ], and T for a finite
+exclusion set containing 2, ramification, bad reductions, denominators
+and all support of the evaluations. Use natural logs and put
+\[
+ b=2\log|D_K|+m\log(4\prod_{p\in T}p).
+\]
+At each prime ideal normalize the valuation of α to 0 or 1 by a
+local square. The relative discriminant exponent is at most
+2v(2)+1 from the quadratic order and zero away from T. Summing
+residue degrees over p costs at most m, and the norm of (4) is 4^m.
+Thus log |D_{K(√α)}| ≤ b, including at dyadic places.
+
+Assume the Dedekind GRH input of that theorem for the quadratic
+extensions being tested over K. For the inert class its left side
+is |2ψ_C(X)−X|. The following strict inequality suffices for X≥2.
+\[
+ X-\sqrt X\left[(\log X/(2\pi)+2)b+
+ 2m(\log^2 X/(8\pi)+2)\right]
+ >2m(\sqrt X+|T|)\log X.
+\]
+Indeed one prime ideal contributes at most log X over its powers,
+so one rational prime costs at most m log X. Discard p in T and
+terms of absolute residue degree times exponent at least two, the
+latter over p≤√X. The factor two comes from the normalization.
+This leaves a degree-one inert prime for *each* nonzero character,
+with no union bound. The portfolio's range suffices. Even
+O((2+b)² log²(2+b)) suffices for bounded m, since |T|=O(b)
+and after division by √X the dominant error is O(b log X).
+This bounds a prime range, with no cost estimate for finding the image.
+
+For the fallback take K=L. For the reduced test take K=A under full
+image and use the linear-factor proof above. This needs only degree
+24 quadratic top fields and m=12. Even |D_A| can be replaced by the
+absolute discriminant of a monic integral defining polynomial after
+clearing the generator's denominators by scaling and excluding primes
+of that scaling. Without full image one can still use the component
+fields to recover B, with no general conclusion that dim N=8 dim B.
+
+* Consequences for the existing paper
+:PROPERTIES:
+:ID: org:01a26ddf-ca80-73c3-b594-f16dab59c027
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+=cor:factors= assumes full *relative degree*. Then the whole sign
+kernel occurs above the actual P, so every permutation fibre gives
+uniform even signs. Cycle sums give its table, regardless of P.
+The split all-square density 1/[E:L] also survives deficiency, since
+it counts the identity among elements of N. Neither statement needs
+GRH or P=G. At full relative degree and conditional on splitting,
+two free positions per triple give eight uniform independent vectors
+in V. Spanning is invariant under conjugation, so its relative density
+for r≤8 is ∏_{i=0}^{r−1}(1−2^{i−8}), above 0.94 at r=4.
+One such prime can certify reduced rank after the image check. A
+single 12r-bit row still contributes at most one dimension to the
+fallback matrix.
+
+The separate uniformity paragraph in the portfolio is compatible
+with =lem:loss=. For fixed number field and length, M=648·2^(8n)
+bounds the group order. At most 2^M subgroups contribute, with
+geometrically connected quotients of degree ≤M and at most n+3
+branch values, so 2g−2≤(n+1)M. In the finite case a genus-zero
+quotient with a point or a genus-one quotient with a point and
+positive rank would contradict finiteness by finite fibres off a
+finite set. Uniform elliptic torsion and the assumed uniform bounds
+for the remaining finitely many genera suffice. This is conditional
+and gives no enumeration of the paper's exceptions.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26ddf-ca7f-7110-bd3d-b1825baf97a1
+:ADDED: [2026-12-12 Sat 22:28]
+:END:
+
+- Settled (ej). The cheaper degree-12 test already has its own
+  conditional cutoff. The discriminant of L is avoidable there.
+- Settled (tt). What prevents a square from appearing only after
+  passing to L? The odd part of the point stabilizer leaves just the
+  cyclotomic twist, killed by the odd triple norm. The two examples
+  show why a full row span alone cannot replace the image hypothesis.
+- No unresolved step remains in the directed implications. The
+  deficient control has smaller image. It does not decide existence
+  of a deficient full-image specialization for these particular
+  marks. That would require both image witnesses and a nonzero
+  square identity modulo D. No claim about its existence, timing,
+  or an independent implementation is used here.
