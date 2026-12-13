@@ -1,0 +1,115 @@
+#+title: C1535 · Two readers, forty readings and only two common bits · 13 December 2026
+
+* Which facts can both teams act on without talking?
+:PROPERTIES:
+:ID: org:01a270b3-644a-7148-a386-1b890fcc9fcc
+:ADDED: [2026-12-13 Sun 11:38]
+:END:
+Use [[https://arxiv.org/abs/cs/0006009][Halpern and Moses]] on distributed knowledge as motivation
+(abstract checked). Take two teams, an agreed simultaneous cutoff
+and the following common model. An encoder broadcasts a word w of
+a binary linear code C. Each team sees its own unerased coordinates
+and its own erasure mask. Every pair of masks with at most s
+erasures TOTAL is possible for every word. No other signals.
+A fact is common knowledge if constant on the connected component
+of worlds under steps preserving either team's local view. This
+definition includes all finite orders of mutual knowledge.
+
+For each word the no-loss world connects to every mask pair by
+changing one mask at a time. A step preserving one view can
+change the word only by a codeword of weight at most s. Conversely
+every such difference is realized by erasing its support at one
+team alone. Hence the exact common word is the coset
+
+   w + D_s,   D_s = span{v in C : wt(v)≤s}.
+
+Every commonly known function of w factors through this coset,
+including nonlinear decisions. In fact two local rules required
+to agree at every world also factor through it, since their
+common answer stays fixed across each step. Under a uniform
+prior the number of common bits is dim C−dim D_s. No prior is
+needed for the partition. With specific restricted mask families
+one must check connectivity again.
+
+* Exact staircase for the forty readings
+:PROPERTIES:
+:ID: org:01a270b3-644a-7148-a386-1b88b6ac5513
+:ADDED: [2026-12-13 Sun 11:38]
+:END:
+Use the [[file:../C1526/bridges.org::*Forty readings for ten vertices][C1526]] binary [40,35] construction and the
+[[file:../C1534/discrete.org::*Ten vertices][syndrome counts]] in C1534. Label the check coordinates so
+the first three check columns of singles, the fourth checks
+doubles and the fifth is the remaining check. The syndrome
+types are e₁,…,e₅ with multiplicities 5,5,5,10,13 and
+a=e₁+e₂+e₃+e₅, b=e₄+e₅ each once.
+
+- s=0,1. All 35 bits are common because every column is nonzero.
+- s=2. Every team knows at least 34 independent bits, and pooled
+  views always recover 35 (at most one common erasure). Yet
+  just TWO bits are common even when no losses actually occur.
+  Equal-column pairs span the even subspace of each class,
+  dimension 40−7=33 in total. The two singleton values at a,b
+  specify the coset since they determine the other five parities.
+- s=3,4. Only the a value remains common. After reducing modulo
+  equal-column pairs the three nonzero possible class parity
+  patterns have minimum weights 3 (b plus its units), 5 (a
+  plus its units), and 6 (both plus their four unmatched units).
+- s≥5. No nonconstant common fact about the word survives.
+
+* Four extra public bits restore all 35
+:PROPERTIES:
+:ID: org:01a270b3-644a-7148-a386-1b87af14beb4
+:ADDED: [2026-12-13 Sun 11:38]
+:END:
+At s=2 let a sender knowing w alone announce one reliable public
+message, received as common knowledge. The message must separate
+any pair differing in two equal-syndrome positions, since one
+receiver can confuse them. In the largest class fix position 1.
+The zero word and the twelve words supported on {1,i}, i≠1,
+are pairwise confusable. Even 13 messages cannot suffice. Each
+translate of this clique within the 4096 even patterns would
+use each color once. Counting translates through each vertex
+would force 13 to divide 4096.
+
+Assign distinct four-bit labels within each class, reusing labels
+between classes. Announce the XOR of labels at ones. Every
+confusable pair separates. Each receiver now
+decodes uniquely, so all 35 bits are common. This proves exactly
+four fixed-length bits, leaving the minimum alphabet between
+14 and 16. No assumption of a reliable public channel can be
+silently dropped. If both views are pooled privately the task
+is different again.
+
+* The cost of knowing
+:PROPERTIES:
+:ID: org:01a270b3-644a-7148-a386-1b86e799bc9a
+:ADDED: [2026-12-13 Sun 11:38]
+:END:
+[[https://arxiv.org/abs/cs/0702011][Halpern and Pucella]] distinguish approaches to logical omniscience
+(abstract). Here knowing the facts in a cell is semantic. To make
+one linear fact algorithmically available, give a combination of
+visible rows and public XORs equalling its target row. A null
+vector of that observation matrix moving the target certifies
+ambiguity. Neither certificate prices the search. For a deadline
+use the [[file:../C1532/sources.org][Halpern–Pass comparison]] to price a procedure before
+assuming its output is available. In [[file:../C1522/entropy.org][C1522]] a state collision
+with a query gap above twice tolerance precludes even unlimited
+decoding. That obstruction survives every time budget. In
+[[file:../C1534/discrete.org][C1534]] an acknowledgment changes the next available query.
+This is a different channel from a public checksum.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b3-644a-7148-a386-1b85bf8c1b8a
+:ADDED: [2026-12-13 Sun 11:38]
+:END:
+The large drop is generated by chains of small confusions.
+Making the mask pair public would leave at least 34 common
+bits at s=2 and all 35 at zero losses. The exact alphabet is
+a coloring question. On the largest even class alone one
+needs a coloring of the even 13-cube at distance two. Conversely
+a coloring there extends to smaller classes by zero padding
+and translating odd parity to even by one fixed flip. Sum the
+colors modulo the palette size over classes. Only one class
+changes per confusing pair. Thus the reduction is exact.
+No priority or chromatic-number claim beyond the bounds here.
