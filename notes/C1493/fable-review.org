@@ -1,0 +1,198 @@
+#+title: C1493 · Fable mathematical referee report · 13 December 2026
+
+* Cold pass
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0fc3536b2a1
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+Reviewed proof.org at e41ac593a and example.org at 731ec3d82.
+I sent the verdict and suggested edits before reading the card and
+control record. This is a review of private mathematical material.
+
+** Inferred reader, question, result, mechanism and limits
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0fb4ceceab5
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+I read this as a note for probabilists and practitioners of finite
+hidden Markov inference. What can a filter certify after discarding
+detail within a block? The strongest result gives all terminal
+posterior payoffs for one word when only independent convex row
+restrictions and the initial block law survive. Prefix flows admit a
+homogeneous realization with t states per block at horizon t. In
+general one block needs all t. The construction uses hidden time
+layers. The obstruction uses the impossibility of revisiting a state
+on a path to a certain first exit at the prescribed time. The model
+class permits arbitrary destinations within each block. It has no
+fixed total state budget or constraints linking distinct rows.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0fa65dd742f
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+Three different prediction problems receive different answers.
+Labelled lumpability characterizes exact joint output for every
+initial law. A global reset direction per exceptional event suffices
+when only posteriors are wanted. For approximate rows, even a sharp
+joint bound deteriorates after conditioning. Finally a flow
+polytope and a backward optimization solve the uncertainty problem.
+The distinction between an externally timed policy and a single
+homogeneous chain with limited memory makes the last result useful.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0f957480f9f
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+The note explains when a small representation changes a decision
+even with exact event likelihoods. The parcel example isolates the
+effect without needing a fitted model. The construction can depend
+on the word. It gives no simultaneous extremizer over words or
+prefixes and no general sharp interval for a known detailed chain.
+I make no judgment on priority or deployment.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0f82624427a
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+1. Point masses force equality of the joint rows, including zero
+   rows. Block selectors commute through the indicator in the stated
+   sense, so labelled equality extends to paths. For likelihoods,
+   PR fixes the reachable columns under the span test and induction
+   by prepending is valid. For posteriors, mixing a second direction
+   detects even a zero versus positive row in a block. Strictly
+   positive representative weights keep every possible true prefix
+   possible. The extra support condition handles impossible words.
+   Polynomial necessity uses the ambient open box. Derivative claims
+   keep the initial block law matched as a function.
+2. The coupling gives a survival lower bound at every step. On a
+   word, each one-sided deficit is at most d_t. Dividing the common
+   mass by the larger likelihood yields precisely the stated bound.
+   The one-step witness attains it and the iid example separates
+   event-blind lumping from posterior recovery.
+3. Aggregation uses convexity. Conversely, one occupied layer per
+   time and block therefore suffices, including t=1. Empty rows
+   of flow impose no choice, and closing the clock affects only a
+   subsequent step. Normalizing vertices reweights by their mass.
+   Inverting these weights on the positive vertices proves closedness
+   and attainment even when zero is feasible.
+4. Signed terminal values cause no problem because all row weights
+   are nonnegative. Strict signs certify strict crossings. A tie
+   can come solely from an impossible word. Maximizing mass second
+   works by the same induction, also for the negated lower test.
+   A lexicographic optimum exists at a vertex on each optimizing
+   face. The scaled linear program remains equivalent even if
+   feasible scales are unbounded.
+5. Constant event rate makes conditioning on the entire word
+   homogeneous. A repeated queue state would permit an earlier exit
+   with positive probability and a continuation into F. Randomized
+   starts and transitions cannot remove that path. At a cap the
+   conditional probability is continuous on compact data. The
+   one-state formula and the separate t=1 case are correct.
+   At three scans the maximum 4/27, word mass 1/1000 and centered
+   extrema ±1/2000 agree with the example.
+6. Dense arithmetic counts use a supplied partition and rows.
+   Backward storage omits the retained word, row tables and possible
+   policy trace as disclosed. Bit growth and online updates are
+   outside the stated estimates.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0f750fb01d0
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+The contracts make the different quantifiers easy to audit. I would
+lead a research presentation with the memory result and retain the
+parcel example alongside it. The exact-output tests can then explain
+which simpler problems permit a fixed quotient.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0f6a48b6906
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+No correctness blocker or substantive revision. For a public version
+keep the single-word and free-destination qualifications beside the
+main claim. The following independent preferences concern the frozen
+versions above. They are optional for the author and editor.
+
+- F1, bounds. Put the scale ≥1 explicitly among the LP constraints
+  to help translation to a solver. It already follows from final
+  mass one and monotonicity of total prefix mass.
+- F2, clock. Display α Q^{t−1}(1−Q1) for a queue start α and
+  conditional queue submatrix Q. This makes the compactness argument
+  transparent even with unrestricted G and F detail.
+- F3, example, backward calculation. Define s as the number of
+  backward steps there. It indexes forward time in the proof.
+  Substitution of s=3 recovers the displayed initial value.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e75-3f7f-74d7-862c-b0f5a8707f6e
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+Accept as a private proof with optional minor clarifications. The
+sharp realization and obstruction survive scrutiny. A journal case
+would need a separate comparison with existing robust inference
+results and a decision about the intended audience.
+
+* Calibration after reporting
+:PROPERTIES:
+:ID: org:01a26e75-3f7e-7524-8385-ac825b3d566d
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+The private scope in index.org agrees with the inferred mathematical
+scope. It also asks for a controlled perturbation and an applied
+comparison. The parcel screen is synthetic and the illustrative
+control threshold is selected after inspection. The proof and
+examples cover the requested mathematical distinctions. No approved
+paper charter or finished visual companion was assessed.
+
+For replay/ at feed84e7b I reviewed 2026-12-13-control.org and ran
+the following there with CPython 3.13.18.
+
+#+begin_src sh
+sha256sum -c SHA256SUMS
+python3 -I -B check.py --check --archive ~/Downloads/statistical-structure-packet.zip
+#+end_src
+
+All four hashes and the replay passed. The transfer keeps event mass
+27/93 while changing one coordinate of the posterior from 6/27 to
+7/27 and another by the opposite amount. At word 00 the fixed
+model's largest ratio 108208781/735952136 is below 4/27, and policy
+01 gives 327338353/2207856408 above it. Reweighting by likelihood
+justifies the first comparison for all starts in block zero. This
+checks the recorded replay with its original inputs. I did not
+implement a third reconstruction.
+
+** Separate follow-up on Sol's proposed extension
+:PROPERTIES:
+:ID: org:01a26e75-3f7e-7524-8385-ac8179d5f2b7
+:ADDED: [2026-12-13 Sun 01:11]
+:END:
+
+After the cold verdict Sol supplied a quantitative strengthening.
+It checks out. Under the conditional chain let g_i(r) be first
+release mass at r from queue state i, and p_t the release mass at t.
+For each 0≤s<t, summing Pr(X_s=i) g_i(t−s) over queue states gives
+p_t because there is no return. Sum over s and use Pr(X_s=i)≤1
+and Σ_{r=1}^t g_i(r)≤1. This gives t p_t≤m for m queue states.
+For 1≤m≤t a cycle with one exit opportunity per lap can start
+so the opportunities occur at t−(q−1)m through t in steps of m,
+where q=ceil(t/m). Exit with probability 1/q on each opportunity.
+For q≥2 the last opportunity receives (1−1/q)^{q−1}/q ≥1/(eq)
+by log(1+u)≤u at u=1/(q−1). Since q≤2t/m this is at least
+m/(2et). For q=1 deterministic exit works. This supplies the order
+of the optimum and a uniform gap under a smaller cap. It supersedes
+the need for F2 if adopted. No exact intermediate optimum follows.
