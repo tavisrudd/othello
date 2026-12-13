@@ -1,0 +1,224 @@
+#+title: C1494 · The cost of irreversible eviction in positive attention summaries
+#+date: 2026-12-13
+
+* The online model
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c7fa40d316
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+In the [[file:2026-12-13-support.org][subset problem]] fix positive integers h,d and query radius
+$B>0$. Tokens arrive with positive, unnormalized masses. The final
+attention uses the normalized masses. A deterministic rule retains
+a set of original tokens after each arrival. A dropped token cannot
+be used in the final output unless a copy arrives again. The rule
+may use arbitrary auxiliary information to decide which tokens
+to retain and how to reweight them. The final output must be an
+attention law supported on the surviving tokens with nonnegative
+weights fixed before queries. Charge the largest number of retained
+tokens after any step. This is a restriction on which original
+tokens can appear in the output, with no charge or lower bound
+on the size of an auxiliary sketch. Assume exact real arithmetic.
+
+For streams of length N the worst minimum budget achieving uniform
+Euclidean error ε on $\|u\|_2\le B$ is
+\[
+ (1+o(1))\min\left(N,\ \frac{d+1}{h!}
+       \left(\frac{L}{\log L}\right)^h\right),\qquad
+ L=\log(1/\varepsilon)\to\infty.                              \tag{1}
+\]
+The estimate is uniform in N and holds even if the stopping length
+is known. In contrast the offline coefficient is d. The lower bound
+already holds if the rule sees all but the final token together,
+chooses which of them survive, and learns the last token only then.
+The last token may be a heavy one. The tied model $v_i=x_i$ has
+coefficient one online as well as offline.
+
+The upper bound follows by retaining all scalar and value-weighted
+moments through degree p using the [[file:compression.org][C1 elimination]]. Preserve the
+original total mass when adding the next observation. The support
+never exceeds $(d+1)\binom{h+p}h$ after the update. Use degree
+$p=\lceil(1+\eta)L/\log L\rceil$ for fixed $\eta>0$ and the
+uniform exponential remainder, then let η go to zero. For tied
+values preserve key moments through $p+1$. The tied lower bound
+is already true offline.
+
+* Two grids with a separating polynomial
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c61de939ff
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+Let $p\ge1$ be an integer. In $[0,1]^h$ use the grid indices
+\[
+ \mathcal I=\{\alpha\in\mathbb Z_{\ge0}^h:|\alpha|\le p,\
+                      \alpha_1<p\},\qquad
+ n_p=\binom{h+p}h-1.
+\]
+On grid A use the p distinct real roots in $[0,1]$ of
+$T_p(2y-1)=1/2$ as first-coordinate nodes. On grid B use those
+for $-1/2$. Here $T_p(\cos t)=\cos(pt)$. Order each list increasingly,
+starting with index zero. In every other coordinate use nodes $j/p$
+for $j=0,\ldots,p$. Each multi-index selects its tuple from these
+lists. The polynomial $1/2-T_p(2y_1-1)$ vanishes on A and equals
+one on B. Its complement reverses the roles.
+
+On either grid, every node has a cardinal polynomial of total
+degree at most p equal to one at that node and zero at the others.
+The sum of the absolute monomial coefficients of each such polynomial
+and each separator is at most $\exp(O_h(p))$. To verify this, the
+Chebyshev recurrence gives the bound for the separators. On the
+first coordinate list the product of distances from any node to
+all the others is at least $4^{-p}$. Indeed divide the derivative
+of $T_p(2y-1)$ in absolute value at the node by its leading coefficient
+$2^{2p-1}$. The derivative has magnitude at least $\sqrt3\,p$ by the
+cosine formula. For the equally spaced lists the product is
+$j!(p-j)!/p^p\ge(2e)^{-p}$, using the binomial sum and
+$p!\ge(p/e)^p$. Deleting factors cannot decrease these products.
+
+Use tensor Newton interpolation on the downward closed set
+$\mathcal I$, as in the [[file:2026-12-13-support.org][finite query calculation]]. Each box
+$\beta\le\alpha$ lies inside it. The divided difference of a unit
+data vector is either zero or one product of inverse denominators,
+at most $\exp(O_h(p))$. Each Newton polynomial has coefficient
+absolute sum at most $2^p$ and there are at most $(p+1)^h$ terms.
+This proves the claim. In particular all these polynomials are
+bounded by $\exp(O_{h,B}(p))$ on any fixed box depending on h,B.
+
+* From keys to this grid
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c57b898660
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+Set $t=B/p$, $s=e^{t/\sqrt h}-1$ and
+$Y_i(x)=(e^{t x_i}-1)/s$. Map each grid tuple y to the unique key
+with $Y(x)=y$ in $[0,1/\sqrt h]^h$. These keys have norm at most
+one. Sums of two keys map into $[0,1+e^{B/\sqrt h}]^h$.
+For a separator or cardinal polynomial Q, expansion of $Q(Y(x))$
+uses exponentials $e^{t\beta\cdot x}$ with $|\beta|\le p$ and
+coefficient absolute sum at most
+\[
+                  \exp(p\log p+O_{h,B}(p)).                   \tag{2}
+\]
+Indeed each substituted factor has absolute coefficient sum $2/s$
+and $s\ge B/(p\sqrt h)$. The corresponding queries $t\beta$
+are all allowed. Thus a discrepancy bounded by δ on these exponential
+tests changes the Q integral by at most δ times (2). For a measure
+of small total variation on sums of two keys the direct bound
+$\exp(O_{h,B}(p))$ suffices instead. The distinction saves an
+entire factor of order $\exp(p\log p)$.
+
+* Which final token exposes an eviction?
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c4168de1cb
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+Take $d+1$ affinely independent value labels $v_0=0$ and
+$v_j=e_j/4$ for $j=1,\ldots,d$. Put label zero on grid A, and
+each other label on its own copy of grid B. Use any
+$\min(N-1,(d+1)n_p)$ distinct labelled tokens, of equal masses
+summing to one. For $N>1+(d+1)n_p$ split masses among copies to
+fill the first $N-1$ slots. The case $N=1$ is trivial.
+
+Suppose a labelled token is now unavailable, meaning all its copies
+were discarded. Let k be its label. Choose a label l on the opposite
+grid, even if no prefix token has that label. Append a zero-key
+token of mass H and value
+\[
+ c=(1+\tau)v_l-\tau v_k,\qquad
+ \tau=\exp(-p\sqrt{\log(p+1)}),\qquad H=\tau^{-3}.
+\]
+The diameter including c is at most one since
+$\|c-v_i\|\le(1+\tau)\sqrt2/4$ for every prefix label. All inputs
+have a common length and even the same total mass. Only the final
+value is chosen in response to the eviction.
+
+Write $\lambda_j$ for the affine barycentric coordinates in the
+simplex of labels. The affine tests
+\[
+ g=1-\lambda_l/(1+\tau),\qquad
+ f=\lambda_k+\tau\lambda_l/(1+\tau)
+\]
+both vanish at c and have Lipschitz constants bounded in terms of
+d alone. On the original vertices $g\ge\tau/(1+\tau)$ and $g\le1$.
+The function f is one on label k, $\tau/(1+\tau)$ on l and zero
+elsewhere. This choice works even for scalar values.
+
+At query zero the true g average is at most $1/H$. Any summary
+of error ε therefore assigns total probability at most
+$O_d((1/H+\varepsilon)/\tau)$ to all prefix tokens. Assume
+$\varepsilon H\le1$ and p sufficiently large. The suffix must
+have positive weight. Rescale the summary to give it mass H.
+In that normalization the total prefix mass is $O_d(1/\tau)$.
+
+* Recovering the missing token
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c3b3f3ff32
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+Use Z,W for the prefix mass measures of the input and summary,
+and F,G for those measures weighted by f. Write a hat for evaluation
+of a measure against $e^{u\cdot x}$. Since f is affine and zero at c,
+\[
+ \left|\frac{\widehat F}{H+\widehat Z}
+        -\frac{\widehat G}{H+\widehat W}\right|\le C_d\varepsilon .
+\]
+On the whole query ball the two denominators are $O_{h,d,B}(H)$.
+Cross multiply and divide by H. The transform of
+\[
+             F-G+H^{-1}(F*W-G*Z)
+\]
+is bounded in magnitude by $O_{h,d,B}(\varepsilon H)$.
+The convolution term including its factor has total absolute mass
+$O_d(1/(\tau H))=O_d(\tau^2)$ and support on sums of keys.
+By (2) and the separate bound on this support, every test Q above
+satisfies
+\[
+ \left|\int Q(Y(x))\,d(F-G)(x)\right|
+ \le \varepsilon H\exp(p\log p+O(p))+\tau^2\exp(O(p)).         \tag{3}
+\]
+All constants may depend on h,d,B. If
+$\varepsilon\le\exp(-(1+\xi)p\log p)$ for fixed $\xi>0$,
+then $\varepsilon H\le1$ and (3) is $o(\tau)$ for all sufficiently
+large p.
+
+Use the separator that vanishes on k's grid and equals one on l's.
+In F the l contribution is at most τ, so in G it is at most
+$\tau+o(\tau)$ by (3) and nonnegativity. Other labels besides
+k,l have zero f weight. Now take the cardinal polynomial of the
+missing node on k's grid. Its k contribution in F is at least
+$1/((d+1)n_p)$ and its k contribution in G is zero. On the other
+grid the total possible interference is at most $\tau\exp(O(p))$,
+which is smaller than every inverse power of p. This contradicts
+(3). Thus no such token can have been evicted.
+
+Taking $p=\lfloor(1-\eta)L/\log L\rfloor$ for any fixed
+$0<\eta<1$ makes the displayed assumption hold for a fixed
+positive ξ depending on η. For large N the resulting bound
+$\min(N-1,(d+1)n_p)$ suffices to leading order. To obtain
+uniformity including small N, also use the offline lower bound
+$\min(N,1+dM_p)$ from the [[file:2026-12-13-support.org][support theorem]] at the same p,
+where $M_p=\binom{h+p}h$. It gives exactly N when $N\le1+dM_p$.
+Otherwise subtracting one from N has vanishing relative effect.
+Letting η decrease to zero proves (1).
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26eb1-b8cd-71c4-b50a-35c24818619e
+:ADDED: [2026-12-13 Sun 02:17]
+:END:
+
+Even a prefix stored with arbitrary side information can face a
+single final value requiring a discarded token. The two Chebyshev
+levels make the scalar case possible. Merely recovering the target
+group by interpolating a cross-multiplied output error would amplify
+the convolution term too much. Its known mass and support avoid
+that loss. When values equal keys, the shared potential already
+attains the offline leading coefficient by a mergeable moment
+construction. No gap is claimed for that case. These are worst-case
+token counts with arbitrary positive masses. They say nothing yet
+about random arrivals, bounded weight ratios, lossy auxiliary
+sketches used by a different decoder, trained heads or latency.
