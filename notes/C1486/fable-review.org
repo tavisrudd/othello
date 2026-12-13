@@ -1,0 +1,174 @@
+#+title: C1486 · Fable mathematical referee report
+#+date: 2026-12-13
+
+* Cold report on proof.org at 371a23b40
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d5300958f3ab
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+I read the entire private derivation (lines 1–387) under the mathematical
+referee prompt before seeing the card, charter, examples or other reviews.
+The following records the assessment returned before calibration.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52f74642957
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+For readers in finite mixture identification, statistical inverse problems
+and mathematical attention, lines 5–16 ask how well vector observations of
+an exponentially tilted mean determine a finite distribution. Lines 23–54
+give the two main answers. Suitable finite designs control moment distance
+in both directions. Collision patterns then determine minimax exponents on
+fixed neighborhoods. Lines 66–98 give the decisive mechanism. Divide
+differences between two varying fields by moment distance and take a
+compact closure. A nonzero Taylor coefficient survives every collision.
+Sections E–H convert the resulting gain into recovery guarantees.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52e9e0a070c
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+The strongest contribution is uniform gain through singular configurations.
+The scalar arbitrary-site result for free masses and the two-atom directional
+characterization are particularly useful. Risk on a fixed neighborhood and
+risk at its center are carefully distinguished. The common random-design
+estimator requires no density oracle. The minimum site count in general
+dimension for more than two slots remains unresolved here. Tying, bounded
+queries, fixed model size and fixed noise level matter. Line 4 disclaims
+priority and runtime claims.
+
+** Correctness and evidence
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52d24e0b36a
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+- A–B. Padded zero weights preserve the projected recurrence. The E
+  derivative integral removes division by a vanishing norm. D(0)=2 gives
+  the leading gradient with unit factor. The closure keeps the unit moment
+  direction, so compactness gives uniform Taylor signal. Translation is
+  invertible on differences because the mass difference vanishes. Fixing
+  one key removes d parameters even with padding. At a multiple zero the
+  lowered derivative defines a regular hypersurface containing the subset
+  with that minimal derivative. Independent query blocks give the required
+  codimension.
+- C–D. The Wronskian sign survives partial blocks. Represented roots
+  duplicate pure exponentials and all remaining roots lie on the same side
+  of each removed extreme. The b term survives the final block. Rolle thus
+  covers the normalized limits. Restriction to a line gives the lower
+  count. In the free two-atom proof the perpendicular projection controls
+  angle times variance, exactly the factor needed for both tilt and tensor
+  errors. Singletons require no division by their variance. Compactness
+  with the full site list handles changing duplicate projections. The
+  scalar E failure is valid for n=2.
+- E–G. The projection can depend on the pair because its distortion bound
+  is uniform. The separated disk components retain their root counts. A
+  short interval omits s−1 occupied slots of each law even if omitted nodes
+  coincide across laws. Higher divided differences thus incur only fixed
+  denominators. The random-design subcover is chosen before seeing data.
+  Bounded tests transfer the same radii to empirical averages. The
+  exceptional probability contributes O(1/M) to expected moment error.
+  No concentration claim for a fitted random function is needed. At a
+  fixed E reference, contour sums of real squared displacements cannot
+  cancel.
+- H. The constant-term perturbation and parity split include k=1 and r=1.
+  Alternating cumulative discrepancies give exactly wδ in transport even
+  with unchanged atoms. The common conditional policy adds no divergence
+  to the Gaussian answer terms, including for randomized adaptive queries.
+  The lower bound concerns fixed neighborhoods and a common bounded range.
+  Pointwise optimality is left open.
+
+I checked the applications of standard results locally, including
+semialgebraic dimension and stratification, invariance of domain,
+polynomial approximation, the entropy chain rule and Pinsker's inequality.
+I did not independently check their sources. The evidence is analytic.
+No certificate or computation enters this assessment.
+
+** Exposition, findings and recommendation
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52c7a11b995
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+The ordering from compactness to design to inference works well. Preserve
+the argument allowing distant light atoms (262–267) and the uniform
+random-design argument (305–318). No major comments or blocking defect
+under the finite-list interpretation. Three minor findings follow.
+
+1. M1, lines 11–15. A probability with at most n atoms could literally
+   have a diffuse part. A uniform law on an interval has no atoms and
+   evades the recurrence. The list representation makes the intended
+   reading recoverable. Specify a probability supported on at most n
+   points of K.
+2. M2, lines 44–46 and 354–370. Interior in the topology of the model
+   would fail to express the geometric condition for the perturbations.
+   Require every distinct reference location to lie in the interior of K.
+   Neither distinct slots nor positive padded weights are necessary.
+3. M3, lines 179 and 347. “Two equal keys” suggests coincident locations.
+   Use “two equally weighted keys.” Write “apply Section E” to avoid
+   confusion with the equal-weight model.
+
+Recommendation at the cold stage was minor revision. These clarifications
+leave the proof and scope intact. I did not assess priority, literature
+positioning or computational feasibility.
+
+* Calibrated assessment
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52b745e68d5
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+After returning the cold report I read brief.org at eba9530f0 and opus.org
+and guide.org at ad51cc649. The charter is proposed and awaits approval.
+
+** Fit and examples
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52afb8d7b52
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+The proposed emphasis on T.3 for statistical inverse problems fits the
+cold reading. The cold extract gives substantial prominence to the design
+results too. Leading with the reflected triple and T.3 makes the proposed
+hierarchy clearer. Sampling the closure of normalized pairs explains why
+injectivity alone would leave the gain unproved. This distinction and the
+fixed positive neighborhood radius should survive any reorganization.
+
+I checked the three binary examples algebraically. For the first triple
+the mean vanishes, the variance is 2δ² and the third cumulant is 2δ³.
+Reflection reverses the third cumulant. Thus comparison with the center
+starts at 2qδ² and comparison with the reflection at 2q²δ³. Sorted
+matching gives 2δ in both cases. For the weighted pair the five absolute
+cumulative differences sum to one. Differentiating the leading partition
+difference −q⁵δ⁵/16 gives the stated −5q⁴δ⁵/16. The five-site list
+inherits the W lower gain in E and at least one fixed site has a nonzero
+leading coefficient in each row. The projected Gaussian standard deviation
+is σ/√R. For any fixed target error strictly between zero and one half,
+the stated exact error and asymptotic budget factors 16, 64 and 1024
+follow. The guide distinguishes these known-template tests from estimation
+and correctly labels the example's limited role in the uniform argument.
+
+** Additional minor finding and limitations
+:PROPERTIES:
+:ID: org:01a26e44-953e-72c9-9f62-d52928b10624
+:ADDED: [2026-12-13 Sun 00:18]
+:END:
+
+M4, opus.org, end of the first section. “Other bounded queries cannot
+change the order” is too broad if the queries may vary with δ. Taking
+q=δ reduces the first gap to order δ³, and q=0 erases all three gaps.
+State that bounded queries cannot improve the indicated orders and that
+each fixed nonzero site attains them. M3 applies also to the bad-design
+control in opus.org.
+
+The recommendation remains minor revision. I checked the guide's
+mathematical comparisons only. No rendered plates, implementation,
+measurements or manuscript were reviewed. I did not verify the three
+literature comparisons against their originals or assess the separate
+compression study. This review confers no author approval or publication
+clearance and cannot replace a cold read of the eventual manuscript.
