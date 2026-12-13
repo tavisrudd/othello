@@ -1,0 +1,83 @@
+\section{A common lower and upper bound}
+
+We work with empirical proportions throughout. Let $P_p^N(y)$
+be the multinomial probability of output proportions $y$. In the
+sample experiment average over all orderings of the input given
+its proportions $q$. Their conditional distribution is uniform
+for every $p$ giving them positive probability. This averaging
+preserves the privacy inequalities on every pair of input types.
+Randomly permuting the output preserves privacy and cannot increase
+the error by convexity and symmetry. Conversely a private count
+rule lifts to strings by uniform placement conditional on counts.
+The overlap is then exactly the count overlap. This last reduction
+applies also when the input is the law.
+
+\begin{lemma}\label{lem:band}
+On a finite output space privacy is equivalent to a common measure
+$g$ of mass $x\in[1/a,1]$ such that $g\le K_u\le ag$ for all inputs.
+Given the band, the largest overlap of a probability row in it
+with a prescribed probability law $P$ is
+\[
+ \min\{1-x+\ov(P,g),\ov(P,ag)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+We recall the band projection of Asoodeh
+\cite[Appendices B.4 and C.1]{asoodeh}. Take $g(y)=\inf_u K_u(y)$.
+The privacy inequalities imply the cap, and the converse follows
+by summing over events. Starting from $g$, each unit of mass put
+below the target gains one unit of overlap. The available gain is
+\[
+ \sum_y\min\{(P(y)-g(y))_+,(a-1)g(y)\}
+ =\ov(P,ag)-\ov(P,g).
+\]
+Use up to $1-x$ here, then distribute any remainder within the cap,
+which has total capacity $ax\ge1$. A fixed order gives a measurable
+choice of rows.
+\end{proof}
+
+When $p$ is known, optimize this expression at $P=P_p^N$ by first
+taking the infimum over $p$ and then maximizing over $g$. The
+maximum exists by compactness and uniform continuity. When the
+input is a sample, one choice of row for each $q$ must serve
+every $p$ capable of producing it. This constraint is the source
+of the convolution in Theorem~\ref{thm:profile}.
+
+\subsection{Three binary outputs}
+
+For known $p$ the finite binary program of Asoodeh
+\cite[Appendix C.1]{asoodeh} already shows a change of active
+constraint at three draws. We evaluate it here. The answer is
+\[
+ R=1-\Bknown(3,a)
+   =\max\left\{\frac{7}{4(a+2)},\frac{17}{9(a+3)}\right\}.
+\]
+At zero budget the output cannot depend on $p$ and the reconstruction
+error is $7/12$. At $a=53/5$ the event setting the interior cap
+switches from the pair of middle counts to a singleton.
+
+Indeed, by averaging the mechanism with its reflection we may
+take $g=(u,v,v,u)$. Lemma~\ref{lem:band} requires
+$g(E)-P(E)\le R$ and $P(E)-ag(E)\le R$ for every event $E$,
+and these suffice given the mass restriction. At $p=0$ use
+count zero and its complement. The two middle counts together
+peak at $3/4$ for $p=1/2$, and count one peaks at $4/9$ for
+$p=1/3$. Hence
+\[
+ R\ge u+2v,\qquad au\ge1-R,\qquad
+ av\ge\max\{(3/4-R)/2,4/9-R\}.
+\]
+Substitution gives the two lower bounds. For their maximum choose
+$u,v$ by equality in the last two inequalities. Then $u+2v=R$,
+and the floor mass is $R+u=1/a+(1-1/a)R$.
+
+For the cap, any event containing an extreme count has excess at
+most $1-au$. The middle constraints and reflection cover the rest.
+For the floor, any event missing an extreme costs at most $u+2v$.
+Both extremes alone cost at most $2u-1/4$, since their combined
+probability is at least $1/4$. Adding one middle count gives
+cost at most $2u+v-5/9$ by the singleton bound. Both costs are at
+most $R$, since $u-2v\le1/(4a)$ and $u-v\le5/(9a)$.
+The full event has no positive excess. Thus the two cap constraints
+exchange roles exactly where their lower bounds cross.
