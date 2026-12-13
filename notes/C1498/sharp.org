@@ -1,0 +1,179 @@
+#+title: C1498 · Sharp limits for the two restricted input models
+#+date: 2026-12-13
+
+Private closeout supplement to [[file:proof.org][proof C and G–H]] and the [[file:opus.org][analytic controls]].
+Each result specifies exactly what information the algorithm can use.
+Neither is a priority or implementation claim.
+
+* 1. Positive quadrature with an exact outer integral
+:PROPERTIES:
+:ID: org:01a26e94-2dd2-722b-bbb3-9d1e0daa9dff
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Let μ be a probability law on [0,K], K>0, and s>0 fixed. Put
+\[
+ J_s(\mu)=\int_0^\infty e^{-u}\int_0^K
+             \frac{d\mu(y)}{1+suy}\,du,\qquad
+ a=sK,\qquad R=(2r/\sqrt a)^{2/3}.
+\]
+Assume μ dominates c times the uniform probability law on [0,K]
+for some c>0. Let ν_r denote its r-node Gaussian quadrature measure.
+Write W_r for the diameter of the possible values of J_s among
+all probability laws on [0,K] agreeing with μ in orders 0,...,2r−1.
+For every r≥1,
+\[
+ \frac{c\, e^{-3R-1}}
+ {32r^3(2r+1)^2(1+a(R+1))}
+ \le J_s(\mu)-J_s(\nu_r)\le W_r
+ \le 4(3R e^{1/a}+1)e^{-3R}.                               \tag{1}
+\]
+Thus the logarithm of either the Gaussian error or the ambiguity
+width, divided by r^{2/3}, tends to −3(4/a)^{1/3}. Any deterministic
+estimate given only K, s and these 2r moments has worst absolute
+error over that moment class at least W_r/2 by the triangle
+inequality. The upper estimate for W_r uses no domination assumption.
+The competitors may be atomic. The lower bound does not restrict a
+method given additional structure, such as a specified beta product.
+
+** Upper bound for every pair of matching laws
+:PROPERTIES:
+:ID: org:01a26e94-2dd2-722b-bbb3-9d1d32eba60b
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Fix u>0. Write x=2y/K−1 and x_0=−1−2/(au), corresponding to
+y=−1/(su). Use the Chebyshev polynomial T_{2r}. The expression
+\[
+ \frac{1-T_{2r}(x)/T_{2r}(x_0)}{1+suy}
+\]
+is a polynomial in y of degree at most 2r−1 by cancellation at
+x_0. The pointwise approximation error on [0,K] is bounded by
+1/|T_{2r}(x_0)|. Set b=asinh(1/√(au)), so x_0=−cosh(2b).
+Since |T_{2r}(x_0)|=cosh(4rb), the difference between the two
+resolvent averages is at most 4 exp(−4rb).
+
+For x≥0, asinh x≥x/√(1+x²) by integrating its decreasing derivative.
+It follows that
+\[
+ u+4rb\ge u+\frac{4r}{\sqrt{1+au}}\ge 3R-1/a .
+\]
+Indeed the unconstrained minimum of v+4r/√(av) over v>0 is 3R
+at v=R. Use v=u+1/a. Integrate over 0≤u≤3R and bound the remaining
+exponential tail by dropping exp(−4rb). This gives the last bound
+in (1). The endpoint u=0 incurs zero error.
+
+** Lower bound for the Gaussian error
+:PROPERTIES:
+:ID: org:01a26e94-2dd2-722b-bbb3-9d1c9c8fba98
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Let p be the degree-r monic orthogonal polynomial for μ. Its zeros
+are the quadrature nodes. Write y_0=−1/(su). The expression
+\[
+ \frac{1-p(y)^2/p(y_0)^2}{1+suy}
+\]
+is again a polynomial of degree at most 2r−1 and at every node it
+equals the resolvent. Thus the exact error of the inner rule is
+\[
+ \frac1{p(y_0)^2}\int\frac{p(y)^2}{1+suy}\,d\mu(y)>0 .       \tag{2}
+\]
+In particular integration over a short u interval gives a lower
+bound on the whole error without cancellation.
+
+For completeness put M=max_{[0,K]}|p|. Expand p in T_j(x).
+The constant coefficient has magnitude at most M and the other
+coefficients at most 2M by cosine orthogonality. At x_0 the jth
+polynomial has magnitude cosh(2jb)≤exp(2rb), giving
+|p(y_0)|≤(2r+1)M exp(2rb). On [−1,1], |T'_j|≤j² by
+|sin(jt)|≤j|sin t| and continuity. Consequently |p'|≤4Mr³/K
+on [0,K]. On an interval of length K/(8r³) to one side of a
+maximizer of |p| we have |p|≥M/2. Such a side fits even at an
+endpoint. Domination yields ∫p² dμ≥cM²/(32r³).
+
+For R≤u≤R+1, the upper bound asinh x≤x gives
+u+4rb≤R+1+4r/√(aR)=3R+1. Insert the last estimates in (2), use
+1+suy≤1+a(R+1), and integrate e^{-u} times (2) over this unit
+interval. Since ν_r is a probability measure with the same prefix,
+this proves all of (1).
+
+** Application to three and four observations
+:PROPERTIES:
+:ID: org:01a26e94-2dd2-722b-bbb3-9d1b6336ddfd
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+For independent A of law Beta(t,1−t) and B of law Beta(1−t,t),
+0<t<1, the density of AB at 0<x<1 is
+\[
+ c_t^2 x^{-t}\int_x^1 v^{t-1}(1-v)^{-t}(v-x)^{t-1}\,dv,
+ \qquad c_t=1/\mathrm{B}(t,1-t).
+\]
+This follows by substituting B=x/v and including the Jacobian 1/v.
+Drop the factors x^{-t} and v^{t−1}, each at least one, and put
+v=x+(1−x)z. The remaining integral is B(t,1−t). Hence KAB
+dominates c_t times uniform probability on [0,K]. By proof H and
+Opus B the two exact unbounded-cubic characteristic values are
+J_s(law(KAB)) at (K,t)=(27,1/3) and (72,1/2) respectively.
+For the latter use the direct arcsine law, since the shifted law
+of proof F has a different kernel. The lower bound here concerns
+Gaussian quadrature in y with exact integration in u. No lower
+bound for arbitrary signed Euler kernels or all skewness models
+is inferred.
+
+* 2. Worst-case linear digit size from the block law alone
+:PROPERTIES:
+:ID: org:01a26e94-2dd2-722b-bbb3-9d1ac7c55963
+:ADDED: [2026-12-13 Sun 01:45]
+:END:
+
+Fix p prime and r≥1. Assume only the block law (1) of proof B over
+ℤ/(p^r), the one-digit c(0)=1 and the rule forbidding longer blocks
+with final zero. The dimension bound (2) of proof C is attained
+for some padded-word sequence in this class, namely
+\[
+ p^{\lfloor r/2\rfloor}+
+ \sum_{i=1}^{\lfloor(r-1)/2\rfloor}p^i .                     \tag{3}
+\]
+There is no assertion of attainment by constant terms of Laurent
+polynomials. For example the five-sample sequence modulo eight
+uses two coordinates against the worst-case bound of four.
+
+For r=1 use the one-coordinate digit product. For r≥2 take all
+block weights zero except c(0)=1 and some length-r words assigned
+p^{r−1}, as specified below. Define a by summing over block
+decompositions. Appended zeros must stand alone, hence the word
+function is well defined on indices. Group the crossing matrix of
+proof C by the length i of the left word and the length of the right
+word. Only the blocks at i+(r−i)=r can be nonzero, for 1≤i<r.
+Permute the lengths into diagonal order. Each block is p^{r−1}
+times a zero-one matrix, with p^i rows and (p−1)p^{r−i−1}
+eligible columns since the final digit is nonzero. The number of
+its nonzero Smith factors equals the rank of that zero-one matrix
+over the field, by lifting invertible field row and column operations.
+The following choices make that rank the smaller of the two dimensions
+for every cut simultaneously. All comparisons are on digit symbols.
+
+- Even r=2k. Allow precisely words
+  \(x_1\cdots x_{k-1}\,z\,x_1\cdots x_{k-1}\,z\)
+  with z≠0. For i<k every row has a completion, and each column
+  determines the entire row via the repeated symbols. Row supports
+  are nonempty and disjoint. For i≥k every eligible column occurs
+  and each row has at most one completion. The column supports are
+  nonempty and disjoint.
+- Odd r=2k+1 with k≥1. Allow precisely words
+  \(x_1\cdots x_{k-1}\,x_k\,(x_k+z)\,x_1\cdots x_{k-1}\,z\)
+  with z≠0 and the middle symbol reduced modulo p. For i≤k every
+  row occurs. The suffix determines all repeated symbols and both
+  x_k+z and z, so it determines the row. For i≥k+1 the prefix
+  determines z by subtraction and all remaining symbols by copying.
+  Every eligible suffix can occur since the copied symbols and z
+  are free. This again gives disjoint supports on the smaller side.
+
+Thus the exact minimum from the finite Smith test is one plus
+\(\sum_{i=1}^{r-1}\min(p^i,(p-1)p^{r-i-1})\).
+For i≤floor((r−1)/2) the first term is the smaller or tied. The
+remaining terms telescope, giving (3). This lower bound uses the
+padded-input linear model only. It gives no lower bound for computing
+one coefficient, the number of deterministic states, or running time.
