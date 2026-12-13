@@ -2,7 +2,7 @@
 #+date: 2026-12-13
 
 Private analytic supplement to [[file:proof.org][fixed recovery]], [[file:adaptive.org][exact adaptation]]
-and [[file:log-grid.org][the grid count]]. Pending independent review. The parameter h
+and [[file:log-grid.org][the grid count]]. Reviewed in [[file:astra-stability.org][the independent stability report]]. The parameter h
 below is log spacing. Sample settings are denoted by s_j.
 
 * Statement and cost model
@@ -18,7 +18,9 @@ F simultaneously throughout this interval with relative error ≤ε,
 0<ε≤1/2. A reading at any positive s supplies a real number y
 with |y−F(s)|≤2^(−p) F(s). Allow adversarial errors. No independence
 or consistency between errors is needed. The precision p is a uniform
-integer accuracy request. The cost below counts settings and requested
+integer accuracy request. Count each scalar reading separately, including
+a repeated derivative in the exact-oracle comparison. For the fixed value
+grid the cost below counts settings and requested
 relative bits. It does not count exponent bits, the representation of
 the settings or the arithmetic of the reconstruction.
 
@@ -39,7 +41,7 @@ R→∞ and ε→0 independently,
 
   M ~ R log(1/ε)/π²,        p = log₂(1/ε) + O(log log L).
 
-More explicitly, for ε=2^(−P), P≥1, the additional accuracy request
+More explicitly, for ε=2^(−P), integer P≥1, the additional accuracy request
 is ceil(log₂(2C)) = log₂ log(P+2) + O(1) uniformly in R≥1.
 The count is optimal to leading order even against deterministic
 adaptation. The leading coefficient of p is necessary by scale
