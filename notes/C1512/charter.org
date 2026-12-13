@@ -1,0 +1,41 @@
+#+title: C1512 · projective-block-recovery · Editorial decisions
+#+date: 2026-12-13
+
+Tavis Rudd approved the [[file:../C1502/brief.org][proposed charter]] on 13 December in reply
+to the explicit C1512 scope question. Carry forward its checklist,
+audience, evidence, calibration and exclusions. No manuscript baseline.
+The approved headline concerns randomized two-batch whole-message
+recovery under the fixed fault promise. Keep precision lifting and
+verification separate. Publication remains with Tavis.
+
+* Proof and reader
+:PROPERTIES:
+:ID: org:01a271ab-5dbc-7535-a816-fc6f5f46a6b9
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+The private [[file:two.org][precision extension]] at 980139d1e strengthens the upper
+bound within that scope. First-order and lifted records admit the
+same batch count. The new proof replaces the need for an extra batch
+at each digit. Preserve the older unanimity argument for finite
+engineering comparisons on the card. Lead with the general theorem
+thm:access for query complexity readers. A coding reader needs the
+distinction between local block repair and choosing which records
+to inspect to recover every symbol.
+
+1. Fix the record oracle, frame and all faults before private coins.
+   Show why a single hidden change defeats fixed lists.
+2. Derive local set votes and sparse integration in the first-order
+   geometry. Preserve the exceptional projected plane in the proof.
+3. Show how returning a complete record gives successive digit
+   observations under the same raw fault budget.
+4. A simultaneous score estimate makes every undecided line carry
+   most of that budget. Two such lines meet at a heavily hit point.
+   Cap the target degree there to prefetch all future requests.
+5. Separate confidence amplification from full verification.
+   Keep the [[file:../C1502/opus.org][calibration table]] and [[file:../C1502/guide.org][first-order visual]] as instances.
+
+Astra's cold technical review accepted the weighted sample argument,
+overlap, degree bound and induction. Corrected a mangled logarithm,
+made the good event explicit and distinguished solve failure from
+noisy observations. This review covers only the private extension.

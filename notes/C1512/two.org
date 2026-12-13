@@ -22,12 +22,12 @@ of digits. This strengthens the *upper* batch count of C1502.
 Its lower bounds already apply. Fixed lists with private randomness
 and deterministic adaptive policies each need order B at fixed q.
 The [[file:../C1502/confidence.org][confidence argument]] gives the sharp randomized probe order
-\(\Theta_q(\min\{B,U[punctured plane votes]og(1/\delta)\})\) with the same two batches
+\(\Theta_q(\min\{B,U\log(1/\delta)\})\) with the same two batches
 for \(0<\delta\le1/3\), by parallel independent repetitions or a
 full scan. Testing whether the input satisfies the promise remains
 a separate full-order problem.
 
-The reason the batch count stops at two is geometric. A line that
+The reason the batch count stops at two is geometric. On the good sampling event, a line that
 ever needs extra data must see most of the original fault budget
 in its neighborhood. Any two such lines meet at a point carrying
 substantial fault weight. Once the first line asks for help, we can
@@ -74,8 +74,7 @@ Condition on the target set for the sampling bound and then average.
 With failure probability at most \(128A/k=1/6\), all targets
 simultaneously satisfy the displayed upper deviation limit.
 
-At a digit with the correct earlier prefix, apply the [[file:../C1502/patch.org][punctured
-plane votes]] to each sampled plane, with no vote for L itself.
+At a digit with the correct earlier prefix, apply the [[file:../C1502/patch.org][punctured plane votes]] to each sampled plane, with no vote for L itself.
 Use the fixed-prefix digit reduction of C1502. Earlier mismatches
 become erasures. Each current weighted cost is bounded by its
 original weight. The true digit block scores at least \(q-w_P\)
@@ -129,8 +128,10 @@ whose *target degree* is at most H. This is a computable condition
 using only the target list. It requires no knowledge of the faulty
 points. There are at most \(1+(q+1)H\) stars. Use the full decoder
 for these targets now and on all later digits. Keep using the
-sampled votes elsewhere. Abort on any uncovered failure, impossible
-solve or inconsistency. With no failure, batch one suffices.
+sampled votes elsewhere. Abort on any uncovered failure, inconsistent determining-block
+solve or violation of the frame constraints. Disagreement with
+a noisy record alone does not trigger abort. Omit the final
+certification scan of the full decoder. With no failure, batch one suffices.
 
 On both good events every other target ever failing the threshold
 with a correct prefix meets L at a heavy point of degree at most H.

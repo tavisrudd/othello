@@ -59,3 +59,12 @@ Check the literature and hypotheses before settling the headline. Link the claim
 :END:
 
 - [[file:../C1539/index.org][C1539 · Responsibility in recovery]]
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a271ab-5dcb-73aa-b9f4-b656a27dafa9
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Tavis approved the [[file:charter.org][general recovery charter]] on 13 December.
+[[file:two.org][Two batches at all precisions]] · [[file:../C1502/guide.org][first-order guide]] · [[file:../C1502/opus.org][worked case]].
