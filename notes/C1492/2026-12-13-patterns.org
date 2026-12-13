@@ -1,0 +1,88 @@
+#+title: C1492 · All optimal reconstructions of three lost signs
+#+date: 2026-12-13
+
+* The complete set
+:PROPERTIES:
+:ID: org:01a26e88-2e26-7508-9fb4-7b6e8910118e
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+In the [[file:2026-12-13-centers.org][conditional three-pulse experiment]], one shared probability
+$p\in[0,1]$ generates three independent signs. A decoder with no
+information about $p$ chooses a joint distribution $Q$ on the eight
+sign patterns. Call the constant patterns the ends and the six other
+patterns the interior. Put
+\[
+ p_0=(4-\sqrt7)/3,\qquad c=p_0^2(1-p_0)+3(p_0-1/2)^2.
+\]
+
+A distribution attains the smallest worst TV error $7/12$ exactly when
+
+- each end has probability $5/12$, and
+- each individual interior pattern has probability at most $c$.
+
+In particular the six interior probabilities sum to $1/6$. The cap
+is strictly between $1/12$ and $1/8$. Consequently two interior
+patterns suffice, and one cannot suffice. One may use a complementary
+pair with probability $1/12$ each. The resulting four-pattern rule
+can preserve global sign symmetry while breaking exchangeability.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a26e88-2e26-7508-9fb4-7b6d6d2c8dbc
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+For $p=0,1$ the two ends must each have mass at least $5/12$ if
+the worst error is at most $7/12$. At $p=1/2$ the overlap at the
+ends totals only $1/4$, and all remaining mass of the decoder is at
+most $1/6$. Thus the error bound is sharp if attained and the two
+end masses are forced. In what follows fix these two masses.
+
+Write $h(p)=p^2(1-p)$. For $p\le1/2$ the smaller interior pattern
+probability is $h(p)$, attained by patterns with two positive signs.
+If $(1-p)^3\ge5/12$ that endpoint suffices on its own. Otherwise the
+end overlap is
+\[
+ p^3+(1-p)^3=1/4+3t^2,\qquad t=1/2-p .
+\]
+The loss of interior overlap relative to $1/6$ is
+$\sum_x(Q(x)-P_p(x))_+$ over the six interior patterns. Thus it
+must be at most $3t^2$. Equivalently, for every subset S of the
+interior one must have $Q(S)\le P_p(S)+3t^2$, by taking precisely
+the positive differences.
+
+For two or more patterns the right side is at least
+\[
+ 2h(p)+3t^2=1/4-t/2+2t^2+2t^3\ge7/32>1/6 .
+\]
+For a singleton it is at least $h(p)+3t^2$. This function has
+derivative $-3p^2+8p-3$, so its minimum on $[0,1/2]$ occurs at
+$p_0\in(2/5,1/2)$. At this point both ends are below $5/12$.
+Every two-positive singleton therefore requires the cap $c$,
+and the reflected parameter $1-p_0$ forces the same cap on each
+one-positive singleton. Conversely the cap handles every singleton
+on both halves by reflection of the true probabilities, regardless
+of any asymmetry in Q. This proves the characterization.
+
+Finally $c<1/8$ by strict minimization against $p=1/2$, and
+$2c\ge7/32$ by the displayed two-pattern bound. This proves the
+support assertion. For count laws, any split of the interior sixth
+between counts one and two works. Uniform placement assigns each
+pattern at most $1/18$. Only the equal split is invariant under
+count reversal.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e88-2e26-7508-9fb4-7b6c19151acb
+:ADDED: [2026-12-13 Sun 01:32]
+:END:
+
+The [[file:astra-three.org][review of the three-count proof]] raised the distinction between
+two symmetries. The missing condition on full patterns is an individual
+cap. The binding parameter lies strictly between a pure law and the
+fair law. The three original test rows alone would give the looser
+cap $1/8$. For example putting $1/8$ on one two-positive pattern
+and $1/24$ on its complement passes all three rows but fails at
+$p_0$. No numerical optimization enters this argument. The location
+of larger-count binding subsets is a separate problem.

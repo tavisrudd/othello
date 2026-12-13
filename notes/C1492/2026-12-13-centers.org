@@ -231,7 +231,9 @@ can overlap by at most a quarter at the two ends together, so both
 ends must have exactly $5/12$. Splitting the remaining sixth need
 not be unique. For example a sufficiently small transfer between
 the two middle outcomes preserves the lower bound above, since
-$3/32>1/12$. The symmetric choice is unique among symmetric centers.
+$3/32>1/12$. The symmetric choice is unique among count laws invariant under
+count reversal. In fact [[file:2026-12-13-patterns.org][the full characterization]] allows every
+count split and specifies exactly which placements also work.
 
 No independent assignment of signs, even with three different
 fixed probabilities $p_i$, can match that radius. The two endpoint

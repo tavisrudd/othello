@@ -61,8 +61,8 @@ applied comparison for Opus. Use a private report if no paper is justified.
 :END:
 
 [[file:proof.org][Finite proofs A–G]] frozen at 27b3c2536. [[file:regional.org][Independent-draw threshold]]
-at d4184d930. Both sent for independent technical review. Record the
-review and disposition separately. [[file:opus.org][Exact detector controls and Opus
+at d4184d930. [[file:astra-review.org][Independent review]] accepted both with
+clarifications on disconnected sets and provenance at ad3afa90a. [[file:opus.org][Exact detector controls and Opus
 comparison]] at 96352300a. [[file:brief.org][Proposed charter, calibration and checklist]]
 and [[file:guide.org][visual plan]] at e1f6f45b6 with later regional addenda.
 The recommended home is a private report. No manuscript, experiment,
@@ -86,9 +86,13 @@ implementation, novelty verdict or publication approved here.
 - Closeout question. Can joint random reconstruction defeat independent
   polarity loss? The supplement gives both endpoint equivalences on
   the shrinking rectangle, using disjoint empirical-mean events along
-  the constant-firing curve. Its intermediate bounds do not coincide.
-  The exact critical-window value is open and unnecessary for either
-  equivalence. The many-alternative lower bound uses unknown intensity.
+  the constant-firing curve. [[file:2026-12-13-radius.org][The exact critical window]] now follows
+  from the ordered path formula. [[file:astra-radius.org][Technical review]] accepted the proof.
+  Unknown intensity is essential to the constant-firing construction.
+- [[file:2026-12-13-centers.org][Computing the center]] and [[file:fable-centers.org][review]] give a witness and a matching
+  law. [[file:astra-three.org][The extension review]] checked the scan bound and the
+  three-pulse example. Clarified uniqueness on count laws. See
+  [[file:2026-12-13-patterns.org][the separate characterization of optimal sign patterns]].
 - The finite tanh inequality already appears in Cohen and Fausti,
   Theorem 5.1 with twice our TV normalization. See the brief for the
   other calibration passages. No claim that the projection identities
