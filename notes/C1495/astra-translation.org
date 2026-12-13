@@ -1,0 +1,98 @@
+#+title: C1495 · Astra referee report on translation and baseline uniqueness
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d935e4776ecd
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+I reviewed the translation supplement in 2026-12-13-guide-review.org,
+lines 95–118 at ee40796b2, against the model and information argument
+in proof.org. The supplement extends the random sample guarantee to
+uniqueness of the entire clean real level set. With positive steps this
+also identifies the baseline.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d93418e59a11
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+The distinction matters because two different level sets can have
+identical directions. The extension closes that ambiguity at the
+existing sufficient sample size. It assumes known n, a ternary-injective
+true cube, distinct vertices of each competing n-step cube and clean
+sampling of exact levels. The minimum argument uses the order on the
+reals. This review covers neither squared data nor a decoding algorithm.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d93306cd8ce5
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+Replacing step a by −a and baseline c by c+a exchanges the two
+endpoints in that coordinate. Thus even the complete set cannot recover
+the original sign choice. After orienting every step positively, equal
+directions up to permutation leave only a translation t to consider.
+
+For nonzero t the map from x in C intersect (C+t) to (x,x−t) is a
+bijection onto ordered pairs in C of difference t. If t occurs, its
+unique ternary word of weight k fixes both bits on each of k coordinates.
+Each remaining coordinate admits two equal-bit choices. The overlap is
+therefore exactly 2^(n−k), at most N/2 with equality for one step.
+
+For a new direction the competitor's N/2 disjoint edges lose at most
+N minus the overlap in edges when restricted to C. The surviving edges
+number at most N/4 by the same count with k at least two. This proves
+the common 3N/4 upper bound. The affine incidence equations already allow
+a free translation. A basis of true rows with their right sides recovers
+all incidences by consistency in its span, and no true row lies outside
+that span. Padding the basis with empty slots gives at most (1+N²)^(n+1)
+patterns for both cases together.
+
+Each wrong pattern misses at least N/4 true levels. Independent retention
+misses all those levels with probability at most exp(−Np/4). With either
+uniform draw convention the corresponding bound is (3/4)^m, since even
+without replacement each successive conditional hit probability is at
+most 3/4. The stated union bound and sufficient r follow unchanged.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d932a3ecdccf
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+The order from sign ambiguity to overlap to sampling keeps the two
+sources of ambiguity separate. The link to the information argument
+makes the counting step easy to check.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d931476ede6d
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+None. The proof covers the additional competitors without increasing
+the number of patterns used in the probability estimate.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d930cca19bc9
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+For readers tempted to estimate the baseline by the sample minimum,
+one optional sentence could emphasize that the unique compatible
+full cube may have an unobserved minimum.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ec0-288d-73a2-a75b-d92f857b3a44
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+Accept as written for the stated exact-level model. The additional
+case has a sharp overlap bound and fits the original counting argument.
+The optional clarification has no bearing on validity.
