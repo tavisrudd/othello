@@ -62,5 +62,8 @@ the proof and evidence dependencies, and alternatives to three papers.
 - [[file:phasor-moments.org][phasor-moments]] · [[file:phasor-recurrences.org][phasor-recurrences]] · [[file:weighted-sphere-moments.org][weighted-sphere-moments]]
 - [[file:non-rf-uses.org][Additional non-RF examples]] · [[file:../C1480/index.org][Wider release inventory]]
 
-Each brief holds its pending checklist. Approval of the split and
-fresh assembled manuscript reviews remain open.
+The original briefs preserve the decisions as of proposal time.
+For subsequent private development and fresh assembled reviews see
+[[file:../C1481/index.org][phasor-moments]], [[file:../C1482/index.org][phasor-recurrences]], [[file:../C1483/index.org][weighted-sphere-moments]]
+and [[file:../C1480/2026-12-13-validation.org][the blind comparisons]]. Final public scope and release decisions
+remain with Tavis. See [[file:../C1480/2026-12-13-morning.org][the 13 December handoff]].

@@ -89,3 +89,23 @@ application. Include negative findings. No manuscript or release changes.
 
 All three comparisons are bounded. No priority clearance, paper approval
 or change to the deposit order follows from this ranking.
+
+** Follow-up proofs · 13 December
+:PROPERTIES:
+:ID: org:01a26f0e-606a-75af-92a8-e45730b88424
+:ADDED: [2026-12-13 Sun 03:59]
+:END:
+
+The ranking above describes the initial comparisons. Before allocating
+a successor, check these private results and their separate limits.
+
+- [[file:../C1495/index.org][C1495]] distinguishes the sharp matching radius from the
+  [[file:../C1495/proof.org::60][smaller raw-count threshold]]. [[file:../C1496/index.org][C1496]] treats the specified
+  sensor family and [[file:../C1496/certificate.org][a certificate that can abstain]].
+- [[file:../C1504/index.org][C1504]] answers the efficient balanced-query question for
+  arbitrary signings when the half size is one modulo four.
+  [[file:../C1504/clean.org][Exact clean bit count]] · [[file:../C1504/decoder.org][polynomial error correction]].
+  [[file:../C1504/robust.org][The all-residue extension]] assumes a supplied anchor set.
+- [[file:../C1501/index.org][C1501]] develops the noisy radial inverse in §4. See
+  [[file:../C1501/upper.org][the sharp range]] and [[file:../C1501/uniform.org][the all-size bound]]. No claim of
+  a sharp count beyond seven paths.

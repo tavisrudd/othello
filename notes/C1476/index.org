@@ -71,3 +71,17 @@ recommendations only. Both reports await parent review.
 [[file:full-image-check.org][Independent full-image test]] at =73e8b3283= confirms the reduction
 under full projective image and gives a counterexample to removing
 that condition. Keep this extension separate from C1472 v0.1.0.
+
+** Release follow-up · 13 December
+:PROPERTIES:
+:ID: org:01a26f0e-607c-7234-a24b-4165aef6bc3e
+:ADDED: [2026-12-13 Sun 03:59]
+:END:
+
+- [[file:../C1503/index.org][C1503]] optimizes supplied row blocks against one group loss.
+  Read [[file:../C1503/opus.org][the rack and prime controls]] before assessing practical
+  thresholds. This assumes the rows have been certified.
+- [[file:../C1499/proof.org::220][C1499]] refines the eight-family estimate to 44 actual
+  recurrence records. The pinned implementation refuses the
+  example, so the implied sizes remain counterfactual.
+- [[file:../C1480/2026-12-13-morning.org][C1480 handoff]] tracks the larger release and source limits.
