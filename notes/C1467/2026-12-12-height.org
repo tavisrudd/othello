@@ -1,0 +1,86 @@
+#+title: C1467 — Counting the conic obstruction by absolute height
+#+date: 2026-12-12
+
+Private addendum to [[file:2026-12-12-number-fields.org][the number-field theorem]].
+This argument concerns failures of the positive-density certificate
+route. It gives only upper bounds for failures of the cycle conclusion.
+
+* Three regimes
+:PROPERTIES:
+:ID: org:01a26d76-ce4a-7197-b5af-54d0d41465f5
+:ADDED: [2026-12-12 Sat 20:33]
+:END:
+
+Write \(d=[F:\mathbb Q]\), and use absolute multiplicative Weil height
+H. Among \(j\in F\) of height at most B, let N(B) count the parameters
+where the degree-one certificate method of the number-field theorem
+does not give a positive lower density of rational primes (even allowing
+all coefficient primes). Constants may depend on F.
+
+1. If the conic has no F-point, \(N(B)=O(1)\).
+2. If the conic has an F-point but F omits \(\sqrt{-3}\), then
+   \(N(B)\asymp B^{d/3}\) out of order \(B^{2d}\) parameters.
+3. If F contains \(\sqrt{-3}\), all but \(O(B^d)\) parameters fail
+   this test. In particular this last assertion is about the test,
+   with no inference of finite-dimensionality.
+
+In the second case the map from the obstructing conic has degree six.
+One must check that its values really generate the field often enough.
+Counting all values and ignoring the ground field would leave a gap.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a26d76-ce4a-7197-b5af-54cfb4aaa0ab
+:ADDED: [2026-12-12 Sat 20:33]
+:END:
+
+Use Schanuel's estimate \(\#\{x\in L:H(x)\le X\}\asymp X^{2[L:\mathbb Q]}\)
+for each fixed number field L. For the normalization and exponent see
+the statement of Schanuel's formula on the first page of
+[[https://www.ma.rhul.ac.uk/mwidmer/Publications/theta_problem.pdf][Schanuel's theorem for heights defined via extension fields]]
+(partial consultation of the displayed estimate only).
+There are finitely many subfields of F. Values failing to generate
+F lie in their proper union, giving the third claim. The first is the
+cofinite result.
+
+In the middle case parametrize the smooth split conic over F by
+\(\mathbb P^1\). Its t-coordinate has degree two and \(j=t^3\) has
+degree six. For any fixed morphism of degree n from the projective
+line to itself, \(H(f(u))\asymp H(u)^n\). Indeed two coprime
+homogeneous forms representing f bound the local sup norm above,
+and homogeneous Bezout identities for powers of both coordinates
+bound it below. The constants are one outside finitely many places.
+The map has fibres of size at most six. Hence the number of values
+is of order \(B^{d/3}\).
+
+Fix a proper subfield L of index e. If \(e\ge3\), Schanuel alone
+for j is too weak when e is three. Instead \(t^3=j\in L\), so
+\(H(t)\le B^{1/3}\). The possible nonzero t in F lie on finitely
+many one-dimensional L-subspaces. Indeed for each L-embedding of
+F into its normal closure the ratio of the image of t to t is a
+cube root of unity. Equal lists of ratios give a quotient in L.
+Counting on these lines gives \(O(B^{2d/(3e)})\), of lower order.
+
+If \(e=2\), then \(t\in L\) because the nontrivial automorphism
+can only multiply t by a cube root of unity in F, necessarily one.
+Write \(F=L(\sqrt a)\). Since \(s^2\in L\), either \(s\in L\) or
+\(s\in\sqrt a L\). Thus the pairs descend to one of two smooth conics
+over L, obtained by substituting \(s=y\) or \(s=\sqrt a y\).
+Discard a conic with no L-point. Each remaining one has the same
+degree-six count over L, \(O(B^{d/6})\). This completes the proper
+subfield exclusion. All remaining values have \(\mathbb Q(j)=F\),
+so they are genuinely obstructed; conversely any obstruction of
+type 2 over a subfield already appears in the image over F.
+The finite exceptional set does not affect the estimate.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d76-ce4a-7197-b5af-54cebe9d5972
+:ADDED: [2026-12-12 Sat 20:33]
+:END:
+
+The power d/3 comes from the quadratic parametrization followed by
+cubing. A quadratic subfield was the borderline case for counting
+cube roots alone. Its two twists settle that case. This gives order
+of growth, not a leading constant. The individual cycle conclusion
+on the obstructed locus is unknown here.
