@@ -1,0 +1,199 @@
+#+title: C1522 · Bits required by future attention queries · 13 December
+
+* Precise target
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-6933b3d0d701
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Fix key and value dimensions h,d≥1 and a query radius B>0.
+A prefix has T unit tokens with Euclidean key and value norms at
+most one. T is public. Its state functions on ‖q‖≤B are
+
+  Z(q)=mean exp(q·x),    N(q)=mean v exp(q·x).
+
+An encoder sends a fixed-length binary message once. An arbitrary
+decoder seeing only the message, public parameters, query and
+suffix must return the final normalized vector within Euclidean
+error ε simultaneously for all q and all common suffixes of bounded
+tokens. For the upper bound allow the larger family with extra denominator
+t≥0 with numerator tg, ‖g‖≤1, both measured in prefix mean units.
+The target is (N+tg)/(Z+t). No continuity, retained subset, run time
+or workspace constraint. This is a deterministic worst-case question.
+
+Use natural logs L=log(1/ε), P=L/log L, and M_p=binom(h+p,h).
+For every T≥M_floor(P), uniformly in T, the minimum message length
+in bits as ε→0 is
+
+  (1+o(1)) (d+1) L P^h / ((h+1)! log 2).
+
+Even the two suffixes of T identical copies of (0,0) or (0,e₁)
+suffice for the lower bound. The queries in that proof form one
+fixed set of M_floor(P) points shared by the two suffixes. The
+coefficient d+1 counts the numerator coordinates and the mass.
+The result concerns aggregate information about keys and values.
+It does not require the decoder to store any particular coordinate.
+
+* Upper bound · spend fewer bits on higher degrees
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-693266318637
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+For each of the d+1 scalar functions store its moments of degree
+k≤m, one per multi-index α, before division by α!. Every moment
+is in [−1,1]. Use m=ceil((1+η)P) with fixed η>0. The exponential
+tail is at most exp(B) B^(m+1)/(m+1)! = o(ε) per coordinate.
+A moment error at most
+
+  δ_k = c ε k! / [(m+1)(sqrt(h) B)^k]
+
+contributes at most c ε/(m+1) from the whole degree, by the
+multinomial theorem and ‖q‖₁≤sqrt(h) B. Use zero when δ_k≥1,
+otherwise a uniform grid. Choose fixed c small in terms of B,d.
+Indeed Z≥exp(−B), and subtracting ratios costs at most
+(‖ΔN‖+|ΔZ|)/(exp(−B)−|ΔZ|), uniformly in t,g.
+
+In natural units each scalar costs at most
+
+  [L−k log p]₊ + O_{η,h,B,d}(p+log(m+1)),    p=floor(P),
+
+including binary rounding. This follows from log k!=k log p+O(p)
+uniformly for 0≤k≤m. The scaled sum over α is the Riemann sum of
+(1−Σ x_i)₊ on the nonnegative orthant since p log p/L→1.
+Its integral is 1/(h+1)!. The remainder is o(L p^h).
+
+* Lower bound · independent changes of keys and values
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-6931cadc02e8
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Let p=floor(P), n=M_p. Use the lower set I of h-dimensional
+nonnegative integer indices of total degree at most p. Split T
+among these n types as evenly as possible, giving masses
+w_i≥1/(2n). Vary independently a real parameter s_i near zero
+and d coordinates v_i in [−1/(2√d),1/(2√d)]. All copies of a
+type agree. Put b=B/2 and a=b/4. Define keys componentwise by
+
+  x_i(s_i)=(p/b) log(1+a(i+s_i e₁)/p²),   q_j=(b/p)(j+e₁).
+
+Here e₁ denotes the first coordinate in the relevant space.
+For |s_i|≤1/2 and sufficiently large p the norm constraints hold
+by |log(1+z)|≤2|z| for |z|≤1/2 and ‖i‖≤p. Let V(s) have entries
+exp(q_j·x_i(s_i)), rows j and columns i. The shifted exponent
+keeps every first query coordinate nonzero.
+
+** The determinant and its stability
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-69307a8c0d5a
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Remove the shift by factoring 1+a(i₁+s_i)/p² out of each column.
+The remaining entries are monomials of multidegree j evaluated
+at 1+a(i+s_i e₁)/p². The unshifted evaluation matrix at s=0
+has absolute determinant
+
+  ∏_{j∈I} (a/p²)^|j| j!,
+
+where j! is a product of factorials. Indeed replace each monomial
+by the product of monic Newton polynomials with roots
+1+a l/p² for 0≤l<j_k in coordinate k. This triangular row change
+has determinant one. In total-degree order the resulting matrix
+is triangular with the stated diagonal. Consequently
+
+  log |det V(0)| = −(Σ_{j∈I}|j|) log p + O(n p).
+
+The column factors contribute O(n/p). Uniformly in j use
+log j!=|j| log p+O_h(p). The exact sum of degrees is
+h binom(h+p,h+1)=n h p/(h+1).
+
+We can vary each key by exp(−O(p)) in parameter units without
+losing that determinant scale. To see this, write a shifted column
+in coordinates of the unperturbed columns. Before the column
+factors, these coordinates are the cardinal polynomials
+
+  l_k(y)=binom(p−Σ y_j,p−|k|) ∏_j binom(y_j,k_j)
+
+at y=i+s_i e₁. Indeed they equal Kronecker deltas at all nodes
+and have total degree at most p. Throughout the given range
+the absolute value of a factor of degree r is at most (2p)^r/r!
+for large p, and that of its derivative at most r(2p)^(r−1)/r!.
+The product and its directional derivative are exp(O_h(p)) by
+the multinomial theorem, since the degrees sum to p. Restoring
+the ratio of column factors preserves that derivative bound.
+
+Hence V(s)=V(0)(I+E(s)), with spectral norm of E at most 1/2
+throughout |s_i|≤exp(−Cp), for a sufficiently large fixed C.
+The polynomial factor n from entrywise bounds is harmless. This
+also holds for every average of those matrices. In particular
+|det V(s)|≥2^(−n)|det V(0)|.
+
+** Volume really measures distinguishable information
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-692f5eb811ef
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+The sampled Z vector has Jacobian in s equal to
+
+  diag((j₁+1)a/p²) V(s) diag(w_i/(1+a(i₁+s_i)/p²)).
+
+For fixed values of all other parameters the displayed i-th column
+depends only on s_i. Integrating on the line segment between two
+parameter vectors averages these columns. After the fixed left
+diagonal and V(0) are removed and each column divided by w_i,
+the result differs from identity in spectral norm by at most
+1/2+O(1/p) because the reciprocal column factors are 1+O(1/p).
+Thus the average Jacobian is nonsingular. This proves injectivity
+of the Z map, not merely local invertibility. With s recovered
+each of the d sampled numerator vectors determines its value
+coordinates by the invertible matrix V(s) diag(w).
+
+The full Jacobian is block triangular. Its determinant in absolute
+value has log at least
+
+  (d+1) log |det V(0)| − O(n log p)
+
+uniformly on the parameter box. The key box itself costs O(np)
+in log volume and the value box O_d(n). By change of variables
+the image in (d+1)n real dimensions therefore has log volume
+at least −(d+1) n h p log p/(h+1) − O(np).
+
+For either suffix the sampled output is (N+g)/(Z+1).
+Subtract the two responses to read off 1/(Z+1) in one coordinate.
+Since exp(−B)≤Z≤exp(B), two histories sharing a message have all
+sampled Z and N entries within O_B(ε) of each other. Each message
+therefore covers at most a box of volume (C_B ε)^((d+1)n).
+No measurability of the encoder is necessary. Subtract the log
+box volume from the image log volume. The required log count is
+
+  ≥ (d+1)n [L − h p log p/(h+1) − O(p)].
+
+As n∼p^h/h! this matches the upper bound. Dividing by log 2
+converts to bits.
+
+* Boundary checks and extensions
+:PROPERTIES:
+:ID: org:01a26ffe-527b-7156-abeb-692e72f9afb5
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+The lower construction survives dyadic input rounding to a fixed
+multiple of ε in every coordinate, with a sufficiently small
+constant depending on h,d,B. The keys and values have slack in
+the unit balls. The mean value theorem bounds the changes of Z,N
+by O(ε) uniformly, regardless of T. If two rounded histories
+share a message the corresponding unrounded samples therefore
+still lie in a common O(ε) box. This costs O(L) fractional bits
+per input coordinate. No precision constraint on working arithmetic
+or claim of uniform tightness for smaller T is implicit.
+
+If only values vary on the fixed public lattice with public
+multiplicities, the same proof
+using d blocks and the public denominator gives coefficient d.
+If only the perturbed keys vary and every prefix value is zero, the
+second suffix alone reads the mass and gives coefficient one
+by the same proof. In this latter case all current outputs vanish.
+The two costs add at leading order on the joint family.

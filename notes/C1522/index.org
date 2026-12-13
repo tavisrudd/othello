@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1522
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1506 comparison to He and Yu §VI-C(ii). Test the finite-message question on bounded fixed dimensions, prefix length known, arbitrary decoders.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ffc-ef02-7030-a40d-e293309400f0
+:ADDED: [2026-12-13 Sun 08:19]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1522 — Sharp bit cost for a bounded attention history under common appends
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ffc-ef02-7030-a40d-e292af6c11b1
+:ADDED: [2026-12-13 Sun 08:19]
+:END:
+
+Sharp bit cost for a bounded attention history under common appends
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ffc-ef02-7030-a40d-e291e27ccdbd
+:ADDED: [2026-12-13 Sun 08:19]
+:END:
+
+Private proof in notes/C1522/. Distinguish the finite-message model from retained originals, real-coordinate widths and practical compression.
+
+* TODO Sharp bit cost for a bounded attention history under common appends
+:PROPERTIES:
+:ID: org:01a26ffc-ef02-7030-a40d-e290b28a7f80
+:ADDED: [2026-12-13 Sun 08:19]
+:END:
+
+Derive matching entropy bounds under two fixed physical suffixes and full bounded continuations. Stress-test quantization, length and the leading constant. Require an independent mathematical read. No priority claim.
+
+[[file:entropy.org][Bit proof]] · [[file:horizon.org][single-token and zero-prefix variants]].
