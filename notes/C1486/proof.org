@@ -1,0 +1,387 @@
+#+title: C1486 · Finite measurements of a tied softmax mean
+#+date: 2026-12-13
+
+Private derivation for mathematical checking. No priority or runtime claim.
+Fixed n,d ≥ 1. Keys belong to a fixed closed Euclidean ball K of positive
+radius in R^d. A query returns a vector
+\[
+ A_\mu(q)=\nabla\log Z_\mu(q),\qquad Z_\mu(q)=\int e^{q\cdot x}\,d\mu(x).
+\]
+Thus values equal keys. In E, μ is an equally weighted n-slot list with
+repetitions, considered up to permutation. In W, μ is a probability with
+at most n atoms, identified after merging. Use maximum Euclidean distance
+under optimal matching in E and mean transport distance W₁ in W. Both
+parameter spaces are compact, by the compact list representation with
+a closed weight simplex in W. A vanishing weight costs at most its mass
+times the diameter in transport.
+
+* T · Claims and quantifiers
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2ded15f247ba
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+Write m=n in E, m=2n−1 in W. Let Δ be Euclidean distance between vectors
+of all raw monomial moments of degrees 1 through m. A finite list Q is
+good if, with fixed positive constants,
+\[
+ c\Delta\le\max_{q\in Q}|A_\mu(q)-A_\nu(q)|\le C\Delta
+\]
+for every pair. The upper bound holds on every bounded query region.
+
+1. A small positive dilation of the nonnegative integer simplex of order
+   m−1 is good. With P=nd in E and P=n(d+1)−1 in W, almost every list of
+   2P−d+1 queries in any open ball is good. In scalar W any m distinct
+   probes are good. In scalar E some n probes are good.
+2. For n≥2 every injective fixed design needs at least d+m−1 probes.
+   This is attained for d=1 and for n=2. For two free atoms a list is good
+   exactly when its projection on every line has at least three distinct
+   coordinates. Arbitrary distinct scalar probes need not work in E.
+   For n=1 a single observation site suffices in any dimension.
+3. Add independent N(0,σ²I) errors with fixed σ>0. Repeat a good list
+   evenly up to rounding for M observations, or take independent queries
+   from a fixed bounded distribution with density bounded below by a
+   positive constant on a nonempty open ball, independently of the errors.
+   At an interior reference take a sufficiently small fixed closed metric
+   ball of positive radius. The minimax expected distance on that ball is
+   of order M^{-1/(2k)} in E, where k is the largest reference multiplicity,
+   and M^{-1/(2r)} in W, where r=2(n−s)+1 and s is the number of distinct
+   reference atoms. One estimator per experiment and model serves all
+   these neighborhoods. The lower bounds hold even for randomized adaptive
+   queries in a common bounded set independent of M. Constants can depend
+   on all fixed data, including reference and design or query law.
+4. At the reference itself the estimators have upper bounds M^{-1/4}
+   when k>1 or s<n and M^{-1/2} otherwise. These pointwise upper bounds
+   say nothing about optimal risk if the truth is given to the estimator.
+
+* A · Compactness after division
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2decf80b1b43
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+Projected powers through n in E determine each projected list by Newton
+identities. In W use powers through 2n−1 including the common mass and
+Lagrange interpolation on the projected union. Choosing a projection
+injective on that union proves Δ separates.
+
+For different measures retain both lists, Δ and the unit moment difference
+u=(mom μ−mom ν)/Δ. Pad W with zero weights. Take the ordinary compact
+closure of this semialgebraic graph in the enlarged coordinates. The
+quotient H=(Zμ−Zν)/Δ extends there, jointly real analytic locally in the
+ambient coordinates and q. Here are formulas justifying that assertion.
+
+- In W let p₀=0 and obtain p₁,...,p_{2n−1} from u by expanding projected
+  powers (q·x)^j. Continue by the monic recurrence with polynomial
+  ∏ᵢ(t−q·xᵢ)(t−q·yᵢ), taking the product over both lists. On the graph
+  these are the normalized power differences. The sum ∑ pⱼ/j! is the
+  first coordinate of the exponential of the forward shift companion
+  matrix applied to the initial vector. This holds even at repeated roots
+  and zero weights. Each term has degree j in q by the recurrence.
+- In E use n times the projected moments to form the monic root polynomial
+  by Newton identities. For its companion C, Φ=n^{-1} tr exp C equals Z
+  by triangularization, also at multiple roots. Φ is entire in moment
+  coordinates and q. Integrate its moment derivative in direction u from
+  mom ν to mom ν+Δu with uniform parameter t in [0,1]. The resulting
+  analytic function extends H, without division by Δ on the diagonal.
+
+Through degree m the Taylor coefficients of H at zero equal u_α/α!
+for nonconstant monomials and the constant is zero, by continuity of
+derivatives. With D=Zμ+Zν, set
+\[
+ F=\frac{D^2}{2Z_\mu Z_\nu}\nabla(H/D).
+\]
+Direct differentiation gives F=(Aμ−Aν)/Δ on the graph. At every limit
+point the real denominators are positive. If the leading homogeneous
+term of H has degree h, that of F is its gradient, of degree h−1≤m−1.
+Hence no member vanishes throughout an open ball. The family is compact
+on bounded closed boxes in every fixed finite derivative norm. This
+proves the uniform upper estimate. A list missing the common-zero
+condition for every member has a positive lower gain by compactness.
+
+* B · Small grids and generic probes
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2deb72b03b17
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+At the nonnegative integer nodes |α|≤m−1, products of binomial
+polynomials indexed by the same set have a triangular evaluation matrix
+with diagonal one. Thus evaluation controls the polynomial coefficient
+norm. The Taylor coefficients of F through degree m−1 have norm uniformly
+bounded below by A. Scaling the nodes by ε≤1 leaves polynomial signal
+at least c ε^{m−1}, while the uniform remainder is O(ε^m).
+The grid has binomial(d+m−1,d) sites.
+
+Translate both lists by minus the first key of the first list, using
+a ball about zero of twice the original radius. Translation cancels in
+the response difference. It acts on moment differences by an invertible
+triangular linear map with bounded inverse for bounded shifts, by the
+binomial formula. It suffices to prove goodness for translated pairs.
+Their graph has dimension at most 2P−d because one key is fixed, even
+with padded slots. Use the standard semialgebraic dimension and smooth
+stratification theorems (closure preserves dimension, and a semialgebraic
+graph has its domain's dimension). These apply to the polynomial moment
+graph and its closure. No semialgebraicity of the exponential is needed.
+
+On each smooth parameter stratum consider F(qᵢ)=0 at N sites. At each site
+choose a scalar component with some nonzero partial of least order there.
+Analyticity ensures one exists. Lower that multi-index by one in an active
+coordinate. The resulting derivative vanishes with nonzero partial in
+that coordinate. For those fixed choices the incidences lie locally on a
+smooth locus of codimension N by the independent query blocks. Countably
+many choices and coordinate patches suffice. Projection to query space
+has measure zero if N>2P−d since each smooth patch has dimension less
+than Nd. Compactness now gives the generic conclusion.
+
+* C · Scalar free masses, including confluent limits
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2dea49e563d0
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+In scalar W the derivatives H^{(j)}(0)=pⱼ(1) obey the recurrence in A.
+Consequently H lies in the span of t^i exp(at) over listed roots a and
+0≤i<their multiplicities, by the constant coefficient differential
+equation. D is a nonnegative combination of the pure exponentials, with
+some coefficient at b strictly positive.
+
+Start a basis with D, append root blocks below b in increasing root order,
+then blocks above b in decreasing order, using ascending powers in each.
+End with the positive powers at b. All leading Wronskians are nonzero.
+Indeed expand D in the first column. Represented roots give duplicates
+even partway through a block. For each remaining root a the confluent
+Vandermonde formula has the same sign, since the only sign dependence
+on a is ∏(c−a) over appended columns, with remaining roots between the
+removed extremes. The b term survives. In the final block only b survives.
+The formula follows by coalescing exponential columns via divided
+differences, yielding the powers divided by positive factorials, while
+the internal Vandermonde factors cancel.
+
+Divide by D, then differentiate all but the first column. The leading
+Wronskian of length j is the old one of length j+1 divided by D^{j+1}
+by the product rule and expansion at the constant column. Repeating this
+operation with each successive first function and applying Rolle proves
+that a nonzero combination of l such functions has at most l−1 distinct
+zeros. Thus (H/D)' has at most 2n−2 zeros, since A excludes an identically
+zero derivative. This proves the scalar W claim on the entire closure.
+
+* D · Sharp low-cardinality designs and counterexamples
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2de9b30b1046
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+In one dimension the open set of ordered distinct keys, with positive
+independent weights when free, has dimension m. A continuous injection
+into fewer scalar coordinates is impossible by invariance of domain
+(pad with zeros). In dimension d restrict keys to a fixed line through
+the ball center. Replies have only one varying coordinate and depend
+only on projected queries. Any d probes can be made coincident by
+projecting orthogonally to their differences. If fewer are present,
+collapse them all. Thus fewer than d+m−1 probes cannot work for n≥2.
+
+Two equal keys have form c±a. Zero and the d coordinate probes multiplied
+by any fixed t>0 suffice. Indeed the grid proof already gives small t.
+For general t, all queries and keys can be compared directly as follows.
+Write S=aaᵀ. The i-th offset from the zero reply is
+S eᵢ tanh(t aᵢ)/aᵢ with ratio t at zero. Its i-th entry
+√z tanh(t√z), z=aᵢ², has derivative bounded below on a bounded interval,
+including derivative t at zero. Recover each z stably and divide out the
+smooth positive ratio. This controls the raw second moment S+ccᵀ.
+
+Distinctness alone fails. For scalar probes 1,2 the response gap
+g(a)=a(tanh(2a)−tanh(a)) is positive inside (0,∞), tends to zero at both
+ends and takes some positive value twice. Choose the two centers
+c=−a tanh(a), making both first replies zero. The resulting different
+caches agree at both probes on a sufficiently large fixed key interval.
+Rescale keys down and probes up inversely for a smaller interval.
+
+For two free atoms suppose every unit direction sees at least three
+distinct projected sites. Necessity follows from the scalar lower bound.
+For sufficiency write a nonsingleton support as b+uT, where u is a unit
+vector, b perpendicular to u and T a bounded scalar random variable.
+Its replies are b+u f(q·u), with f the scalar tilted mean. On the fixed
+query range f' is tilted variance comparable to v=Var T, uniformly by
+bounded likelihood ratios and the variational characterization of
+variance. The range of projected probes has positive uniform width by
+compactness. Thus reply diameter is comparable to v. A singleton has
+diameter zero and can use any direction.
+
+For two laws let η be the maximum reply discrepancy and take the one
+with larger variance v first. When v=0 both are points. Otherwise choose
+the first direction u and the other direction w with u·w≥0. Project a
+diameter pair of first replies perpendicular to w. Their difference
+after projection has length at most 2η, so v|u−w|≤Cη. This remains valid
+when the second law is a singleton. Write its scalar variance as v₂≤v.
+
+Project both laws onto u. For the second law the actual scalar reply
+projected onto u differs from the tilted mean of its projected law at
+q·u by at most C v₂ |q·w−(q·u)(u·w)|≤Cη, using its scalar derivative.
+For the first there is equality. By C the projected moments through
+degree three differ by O(η). Uniformity in u follows by taking the
+minimum over the compact product of directions and scalar normalized
+closure, keeping all projected sites, even duplicates. Perpendicular
+mean components differ by O(η) too, since the second reply's displacement
+from its mean has length at most C v₂ along w, and the first has none
+perpendicular to u. Finally each central tensor of order j=2,3 is a
+scalar times the corresponding direction's tensor power. Its coefficient
+has magnitude at most C times its variance. Replacing the second tensor
+by its projection onto u in every factor costs at most C v₂ |u−w|.
+Thus all central and hence raw moments through degree three differ by
+O(η), proving goodness.
+
+Take zero, the d coordinate vectors and their sum divided by 2d.
+If a projection takes only two values they must be zero and some a≠0,
+with at least one coordinate equal to a. The last probe projects strictly
+between them. This gives d+2 sites, still valid after a common nonzero
+dilation. The directional condition here is specific to two free atoms.
+
+* E · Local conversion from moments to distances
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2de8372bf436
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+For any pair choose a unit direction preserving every distance among
+both supports and the reference centers up to a fixed lower factor β>0
+depending only on n,d. Exclude the finitely many thin equatorial bands
+for their nonzero differences, with widths small enough that their
+union has measure below one. In d=1 take direction 1. Use small disjoint
+reference balls with projections uniformly separated for all such chosen
+directions. All projected moment differences through m are O(Δ).
+
+In E restrict both lists to a neighborhood retaining the prescribed
+counts nⱼ in the balls. The two projected monic root polynomials have
+coefficient differences O(Δ) by Newton identities. Roots along their
+coefficient segment stay bounded by the monic root bound. At each such
+root the first polynomial is O(Δ). Its product formula places the root
+within O(Δ^{1/n}) of some first root. For small Δ the other clusters
+therefore contribute factors uniformly bounded below. This improves the
+distance to O(Δ^{1/nⱼ}) in cluster j. Each connected component of the
+union of these closed disks about the first roots retains its root count
+along the segment by root continuity, including multiplicities. Its
+diameter is at most 2nⱼ times the disk radius in that cluster. Match
+within components and lift the permutation at cost factor 1/β. This
+proves a bound CΔ^{1/k}, including larger Δ by boundedness.
+
+In W each reference ball must contain mass of each law for a sufficiently
+small W₁ neighborhood, since moving a whole reference atom outside costs
+at least its mass times the radius. A short projected interval can meet
+at most one such ball's projection. It omits at least s−1 occupied sites
+of each law, so contains at most 2(n−s+1)=r+1 distinct union nodes.
+This argument allows arbitrarily light atoms far from the reference.
+
+Rescale by a fixed factor so projected support has diameter at most one.
+At a consecutive gap g interpolate the indicator of the left nodes by
+its Newton polynomial on all distinct projected union nodes. Divided
+differences of positive order vanish on strings confined to one side.
+Each crossing recursion divides by at least g for orders up to r, and
+by a fixed positive span above r since then at least r+2 nodes occur.
+Thus monomial coefficients are O(g^{-r}) by the bounded Newton basis.
+The cumulative mass discrepancy is at most min(1,CΔ g^{-r}). Monotone
+coupling transports its absolute amount across each gap, by matching
+successive quantile intervals. Each cost is O(Δ^{1/r}) by splitting at
+g=Δ^{1/r}. There are at most 2n−1 gaps and the direction lifts this
+coupling at cost factor 1/β. The case Δ=0 follows by separation.
+
+* F · A common estimator, including random queries
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2de77d6688bd
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+For fixed designs minimize the maximum error against the site averages
+over the whole model up to 1/M. The expected maximum noise is O(M^{-1/2})
+as the number of sites is fixed. Goodness and the triangle inequality
+give expected Δ of that order. For this and the next fit use the first
+element of a fixed countable dense list within the tolerance of the
+countable infimum. This gives measurable estimates by continuity.
+
+For random queries the following argument avoids a density oracle.
+Enumerate vector polynomials with rational coefficients clipped by
+Euclidean projection onto the unit ball as φₐ, a≥1. They approximate
+any continuous vector function of norm at most one on a fixed query box
+by polynomial approximation. Minimize up to 1/M over the whole model
+\[
+ \sum_{a=1}^M 2^{-a}\left|M^{-1}\sum_i
+  \phi_a(Q_i)\cdot(Y_i-A_\nu(Q_i))\right|.
+\]
+The expected criterion at truth is O(M^{-1/2}) by conditional variance.
+For each normalized F in A some test has nonzero population correlation
+by approximation of a rescaling of F, since F is nonzero on some part
+of the open ball of positive density. On a small sup-norm neighborhood
+that test still works. More precisely choose a center, a test and
+radius below one quarter of the absolute correlation. Take a finite
+subcover by compactness. With probability 1−O(1/M) every chosen empirical
+center correlation is within a quarter of its population magnitude by
+boundedness and Chebyshev. On that event all normalized differences
+have weighted empirical absolute correlation sum bounded below by a
+common positive constant once M includes the finitely many indices.
+The tests have norm at most one, so the same radii control empirical
+variation. Multiplying by Δ and using the triangle inequality bounds
+the estimated Δ by a constant times twice the truth criterion plus
+tolerance. On the exceptional event use bounded Δ. This proves the same
+uniform expected moment bound without a search over the query law.
+
+Choose the claimed neighborhood strictly inside the one used in E.
+Leaving the larger one costs a uniform positive moment discrepancy by
+compactness and separation. Its probability is O(M^{-1/2}) by Markov.
+Inside apply E and Jensen, outside use the bounded diameter.
+
+* G · Pointwise improvement
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2de67b97a3a2
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+For either model with s<n and moments available through degree 2s use
+the polynomial ∏ⱼ |x−cⱼ|² at fixed distinct reference centers cⱼ.
+On K this dominates a positive constant times squared distance to the
+nearest center. Integrating against the estimate costs O(Δ), Δ measured
+from truth. Move the estimated mass to nearest centers at cost O(√Δ).
+Projected masses there differ from the true ones by O(√Δ) by applying
+fixed Lagrange polynomials on a separating line of degree s−1, Lipschitz
+on K. Therefore W₁ is O(√Δ). This covers all W with s<n.
+
+In E the degree 2s need not be available. For small Δ isolate each
+reference cluster on a projection as in E, with a circle of fixed small
+radius about each projected center aⱼ. The projected root polynomials
+p and p₀ of estimate and truth differ by O(Δ) in coefficients. Both stay
+uniformly away from zero on these circles by separation and closeness.
+Thus p'/p−p₀'/p₀ is uniformly O(Δ) there. Integrating it against
+(z−aⱼ)² dz/(2πi) bounds the sum of squared projected displacements in
+that cluster by O(Δ), by partial fractions with multiplicity. Lift via β.
+For s=n use E directly in either model. Taking expectations proves T.4.
+
+* H · Matching lower bounds and limits
+:PROPERTIES:
+:ID: org:01a26e3e-d8c9-7693-a357-2de56b053f49
+:ADDED: [2026-12-13 Sun 00:12]
+:END:
+In E perturb the constant term of a fixed monic real polynomial with k
+distinct real roots by a small fixed nonzero amount. Simple roots persist
+and the two lists match powers through k−1 by Newton identities. Scale
+by δ along one line through a largest center. Other clusters stay fixed.
+Matching distance is a positive constant times δ for small δ, since
+cross-cluster matching then costs more. This also works for k=1.
+
+In W replace one reference atom of mass w at c by the even versus odd
+sites c+jδv along a unit vector, 0≤j≤r, giving selected sites weights
+w binomial(r,j)/2^{r−1}. Each has n−s+1 sites there. The partition
+difference is w 2^{1−r} exp(q·c)(1−exp(δ q·v))^r. Alternating partial
+binomial sums have absolute values binomial(r−1,j), before scaling, so
+the scalar transport cost is wδ. Projection along v gives that lower
+bound even with the unchanged atoms, whose cumulative differences cancel.
+Coupling changed sites along the line attains it.
+
+Both pairs stay in the fixed neighborhoods for small δ. By expansion of
+monomials around the center their Δ is O(δ^l), l=k or r, respectively.
+Thus all bounded queries give discrepancies O(δ^l) by A. Conditional
+Gaussian relative entropy per answer is squared discrepancy divided by
+2σ². Query kernels agree conditional on a common history, even for
+randomized policies. The chain rule bounds total relative entropy by
+CMδ^{2l}. Choose δ a small constant times M^{-1/(2l)} so total variation
+is below one half by Pinsker. Testing by the nearer estimate forces at
+least one expected loss of order δ. Neither growing query ranges nor
+shrinking neighborhoods are covered.
+
+Untied values break the inference. Constant values erase the entire key
+configuration. Even with nonconstant fixed values, translating all keys
+adds a common logit offset and preserves every reply. In W, measures
+(1−ε)δ₀+εδ_a and (1−ε)δ₀+εδ_b at distinct fixed nonzero keys a,b
+(in a translated coordinate system) approach each other in response
+despite their separated light sites. Uniform individual slot recovery
+would give a false conclusion there.
