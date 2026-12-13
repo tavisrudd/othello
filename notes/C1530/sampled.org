@@ -1,0 +1,322 @@
+#+title: C1530 · A sampled quota controller and its largest count gap · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e28363cd9361
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Feedback from realized counts can control cumulative imbalance.
+For equal quotas the largest pairwise count gap through T rounds
+obeys the following path law for fixed positive gain η.
+\[
+                 M_T=\sqrt{2\log T/\eta}+O(1)
+                 \qquad\text{almost surely}.
+\]
+It permits bounded adaptive score offsets and bounded feedback
+delay. Thus no fixed all-time tolerance holds. At the scale of the
+[[file:../C1525/audit.org][audit example]], with unit gain, equal base scores and current feedback,
+the probability of any gap exceeding eight through a million
+rounds is below one in ten thousand. For unequal predictable
+interior targets there is a separate exponential square bound.
+
+This is a private mathematical control. It changes the conditional
+selection law each round. It is inappropriate if the contract
+requires independent repeated samples or specified exact conditional
+inclusion rates at each round. The [[file:../C1524/2026-12-13-variance.org][static projection]] addresses a
+different contract. No implementation, timing or priority claim.
+
+* Controller and observations
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e282620fa4fb
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+There are n items and each accepted draw contains exactly m
+distinct items with \(0<m<n\). Let \(\mathcal X\) be the set
+of their binary indicators. Before draw t+1 choose from past
+information rates \(b_t\in[0,1]^n\) summing to m, a score offset
+\(\theta_t\) of oscillation at most B, and a common integer
+delay \(0\le l_t\le\min(t,L)\). Let
+\[
+ D_0=0,\qquad D_{t+1}=D_t+b_t-X_{t+1},\qquad
+ s_t=\theta_t+\eta D_{t-l_t}.
+\]
+Positive D means owed service. The conditional probability of
+\(X_{t+1}=x\) given this information is proportional to
+\(\exp(s_t\cdot x)\) on \(\mathcal X\). Arbitrary common score
+shifts cancel. The same proof covers non-product samplers whose
+log probability ratio between any two sets differing by one swap
+differs from \(\eta D_{t-l_t}\cdot(x-y)\) by at most B.
+Indeed normalization cancels in all swap comparisons. This
+version assumes positive probability throughout.
+
+Every accepted indicator must be recorded exactly once. Stale
+feedback here uses an old cumulative balance, with subsequent
+observations eventually counted. Repeating a stale sample,
+using expected counts instead of observations or discarding
+late observations changes the model. No sensor noise is hidden
+inside B. Only deviations in the conditional log odds of a swap
+are included there.
+
+* Equal rates · two finite horizon inequalities
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e28195ac4f50
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Suppose \(b_t=(m/n)\mathbf1\) throughout. Write \(N_i(t)\)
+for the count of item i through round t. Then
+\(D_i-D_j=N_j-N_i\). Put
+\[
+ R_t=\max_i N_i(t)-\min_i N_i(t),\quad
+ M_T=\max_{0\le t\le T}R_t,\quad A=B+\eta L,\quad
+ a=\lceil A/\eta\rceil.
+\]
+For positive integers K,T,
+\[
+ \Pr(M_T\ge a+K)
+ \le Tm(n-m)\exp[-\eta K(K-1)/2],                                      \tag{1}
+\]
+\[
+ \Pr(M_T<K)
+ \le \exp\{-\lfloor T/K\rfloor
+       \exp[-(A+\log n)K-\eta K(K-1)/2]\}.                            \tag{2}
+\]
+
+** Upper bound by a single ordered pair
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e280d3d39144
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Let \(k=N_i-N_j\). Each move is up one, down one or a hold.
+The delayed difference differs by at most L. Pairing subsets
+by exchanging i and j shows that conditional up and down
+probabilities satisfy
+\[
+            p_+\le e^{A-\eta k}p_- .
+\]
+No independence of successive pair decisions is required.
+For \(0\le r\le K\) set
+\[
+        F(r)=\sum_{s=0}^{r-1}\exp[\eta s(s+1)/2].
+\]
+Starting just after an upcrossing from a to a+1, stop at the
+first return to a or hit of a+K. The stopped \(F(k-a)\)
+is a supermartingale. At interior r its up increment divided
+by the magnitude of its down increment is \(e^{\eta r}\).
+Its initial value is one. Stopping also at the finite horizon
+bounds the conditional success probability by
+\(1/F(K)\le e^{-\eta K(K-1)/2}\), including K=1.
+The counts start tied, and at most m(n−m) ordered pairs move
+up on any draw. Sum the conditional bounds over upcrossings,
+taking expectations. Every hit requires such an excursion. This
+proves (1), even if another pair's decisions influence later scores.
+
+** Lower bound by forcing extreme choices
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27f50b7450f
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+At spread k choose a most selected i and a least selected j,
+distinct even at a tie. A draw including i and excluding j
+increases the spread by exactly one. Any draw can be mapped
+to such a draw with at most one swap. For a draw containing
+neither, insert i for an arbitrary selected item. For both,
+replace j by an absent item. For j alone exchange it for i.
+Keep already suitable draws. Use deterministic tie breaks.
+Every suitable output has at most n preimages, counting itself,
+the reverse exchange, at most n−m−1 replacements for i and
+at most m−1 replacements by j.
+
+All current pair differences are at most k in magnitude. Hence
+the cost in conditional log probability of any such swap is at
+most \(A+\eta k\). Summing over preimages gives conditional
+probability of increasing the spread at least
+\(e^{-A-\eta k}/n\). From any spread below K, consecutive
+successes until K take at most K rounds. The product of the
+bounds for levels 0 through K−1 is a lower bound even if some
+initial factors are skipped. Apply it conditionally to each
+successive K-round block, using \(1-x\le e^{-x}\), to get (2).
+
+** Sharp growth over time
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27e05993302
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Take \(T_j=2^j,\ u_j=\sqrt{2\log(T_j)/\eta}\). Use
+\(K=\lceil u_j+1\rceil\) in (1). The bound is at most
+\(m(n-m)e^{-\eta u_j/2}\), summable over j.
+In (2) take \(K=\lfloor u_j-c\rfloor\) for large j, with
+\(c=(A+\log n)/\eta\). At the unrounded value the exponent
+cost \((A+\log n)K+\eta K(K-1)/2\) equals
+\(\log T_j-\eta u_j/2+O(1)\). Rounding down only lowers it.
+Thus the exponent magnitude in (2) is at least a positive
+constant times \(e^{\eta u_j/2}/u_j\), also giving summable
+failure probabilities. The first Borel–Cantelli lemma and
+monotonicity between dyadic horizons prove the opening formula,
+since \(u_{j+1}-u_j\to0\). Constants are for fixed n,m,B,L,η.
+This controls a running maximum. It predicts no monotone growth
+of the instantaneous error.
+
+* Unequal rates · cumulative drift and a fixed-time tail
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27db65e9e48
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Allow arbitrary predictable \(b_t\) with
+\(\rho\le b_{ti}\le1-\rho\) for a fixed \(\rho>0\). Let
+\(h=\min(m,n-m)\) and define
+\[
+ c_0=\eta h+h(B+2\eta L)+\log\binom nm,\quad
+ r_0=(c_0+1)/(\eta\rho),\quad V(d)=e^{\eta\|d\|_2^2/2}.
+\]
+For every time t and radius r≥0,
+\[
+ \Pr(\|D_t\|_2\ge r)
+ \le \left(1+\frac{e^{c_0+\eta r_0^2/2}}{1-e^{-1}}\right)
+                                  e^{-\eta r^2/2}.                   \tag{3}
+\]
+The prefactor can be large. Use (1) for the equal-rate workload.
+
+To prove (3) let \(d=D_t,\ b=b_t\) and choose \(x_*\) maximizing
+\(d\cdot x\) over the indicators. The capped sum polytope is
+their convex hull, since any vertex with a fractional entry
+would have two fractional entries admitting a transfer. For
+nonzero d the vector \(b+\rho d/\|d\|_2\) is in this polytope,
+using zero sum of d. Hence
+\(d\cdot(x_*-b)\ge\rho\|d\|_2\), also true at zero.
+Two indicators differ by at most h swaps. Each delayed pair
+difference has error at most 2L. Comparing each possible outcome
+to the maximizer and using that its probability is at most one,
+\[
+ \Pr(X_{t+1}=x\mid\text{past})
+ \le \exp\{\eta d\cdot(x-x_*)+h(B+2\eta L)\}.
+\]
+Also \(\|b-x\|^2\le2h\) by convexity. Multiply by
+\(V(d+b-x)/V(d)\) and sum. The dependence on \(d\cdot x\)
+cancels exactly, giving
+\[
+ \mathbb E[V(D_{t+1})\mid\text{past}]
+ \le V(d)e^{c_0-\eta\rho\|d\|_2}.
+\]
+Outside the ball of radius r₀ this contracts by at least the
+factor \(e^{-1}\). Inside, the right side is bounded by
+\(e^{c_0+\eta r_0^2/2}\). Iteration from zero and Markov's
+inequality prove (3).
+
+In particular the mean square discrepancy is uniformly bounded.
+Taking \(r=\sqrt{4\log(t+1)/\eta}\) gives summable tails, hence
+\(D_t=O(\sqrt{\log(t+1)})\) almost surely. Realized frequencies
+track the average requested rates with error tending to zero
+even when those rates have no limit. This does not bound the
+distance of the next conditional rates to the latest request.
+
+* Exact stationary check at half occupancy
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27c4a9eb3a4
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+As an additional check let n=2m, rates all one half, fixed θ,
+zero delay and the exact product sampler. For
+\(y=x-\mathbf1/2\) put \(Z(s)=\sum_y e^{s\cdot y}\).
+The chain on the reachable lattice has a stationary probability
+proportional to
+\[
+              Z(\theta+\eta d)\exp(-2\theta\cdot d-\eta\|d\|^2).
+\]
+Indeed \(d\to d-y\) is reversed by the allowed −y. Multiplying
+the weight by the transition probability gives exponent
+\(-2\theta\cdot d-\eta\|d\|^2+(\theta+\eta d)\cdot y\),
+unchanged upon replacing \((d,y)\) by \((d-y,-y)\).
+The sum is finite by Gaussian decay on the half-integer grid.
+Paths are reversible in support and the reachable class is
+irreducible. It has period two since all coordinates alternate
+between integers and half-integers and two-step returns exist.
+Starting from zero cannot converge in total variation to the
+stationary law. Periodicity and long-run quota balance coexist.
+
+* Failure controls
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27be4501d3a
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+- A fixed law with exact conditional marginals and independent
+  draws has coordinate discrepancy variance \(T b_i(1-b_i)\)
+  for constant b. Replacing the observed draw by its conditional
+  mean can leave a computed state identically zero in this case.
+- If the recorded increment is \(b-X+\delta\) with nonzero
+  zero-sum bias δ and b+δ interior, (3) applies to the recorded
+  balance. The true deficit divided by time converges almost
+  surely to −δ. For two items and one draw take b=(1/2,1/2)
+  and \(\delta=(1/20,-1/20)\). The first item receives 55 percent
+  in the limit. A bounded score offset did not have this effect.
+- Even arbitrarily small fixed conditional TV error can invalidate
+  the sharp maximum law. Independently each round, with probability
+  ε in (0,1), force a fixed subset instead of the requested draw.
+  This perturbs conditional TV by at most ε. In disjoint blocks of
+  length \(k=\lfloor\log T/(2|\log\epsilon|)\rfloor\) for large T,
+  the probability of no fully forced block is at most
+  \(\exp(-\lfloor T/k\rfloor\epsilon^k)\). This is summable along
+  dyadic horizons. Across a forced block a fixed inside versus
+  outside count difference increases by k. At least one endpoint
+  has magnitude ≥k/2. Hence \(M_T=\Omega(\log T)\) almost surely
+  by monotonicity. A uniform additive error guarantee cannot
+  substitute for bounded log swap errors.
+
+* Paired audit for Opus
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e27ac392f9d8
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Use the [[file:../C1525/audit.org][4,096 collections and 64 distinct selections]].
+First set every requested rate to 1/64, B=0, η=1, L=0.
+With \(T=10^6,\ K=9\), (1) gives
+\(10^6\cdot64\cdot4032\,e^{-36}<10^{-4}\), already using
+\(e>2.7\). A delay of at most three raises the certified
+upper gap from eight to eleven at the same confidence. The
+controller must be permitted to change the conditional rates.
+The static box used for a single audit is not guaranteed here.
+
+- Compare independent uniform sampling, current integral feedback,
+  three-round stale feedback, biased recording and forced draws.
+  Replay the same external requests, use independent complete
+  replications and report the actual indicators. Record both the
+  internal state and separately reconciled service counts.
+- For unequal rates use the 32 donor-recipient bank pairs. Transfer
+  1/4 expected slot per pair from each donor bank to its recipient,
+  spreading each change equally over 64 members. The two rates
+  are 3/256 and 5/256. Reverse roles on a declared schedule.
+  Retain (3) with ρ=3/256. For an additional sharp check apply
+  the pair argument within banks whose members have identical
+  target histories. Their up/down comparisons retain delay cost
+  ηL. The union of such ordered pairs is a subset of those counted
+  in (1), so the same upper bound applies to within-bank gaps.
+- Report achieved swap odds or their certified error bounds, count
+  spread over time, quota discrepancy, current inclusion rates,
+  maximum lag, lost events and score range. Keep timeout and
+  overflow outcomes visible. The predicted tail is an upper bound
+  under the hypotheses, not a predicted exceedance frequency.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27096-c6af-777f-9bcf-e2797c78bf16
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+
+Single-pair odds and one-swap repair explain the common quadratic
+exponent for the largest gap. The additive bounded remainder
+survives adaptive offsets and delays. The exact half-occupancy
+law explains why a stationary calculation can coexist with failure
+of distributional convergence from a fixed start. An arbitrary
+small TV floor can change the extreme-value scale. Remaining gaps
+include sharp maxima for unequal targets, useful dimension dependence
+of (3), and the cost of certifying rare swap probabilities at actual
+precision. The paired workload is a proposal for Opus.
