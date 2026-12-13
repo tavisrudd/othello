@@ -1,0 +1,158 @@
+#+title: C1496 · Astra independent visual referee report
+#+date: 2026-12-13
+
+I read all eight rendered pages of visual_proof/sensors.pdf at 47325c22e
+before opening the proof records. I recorded the following reading first.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdc3c93e3577
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+The cover poses a concrete inverse problem. Which seven of 21 indistinguishable
+partners belong together? The answer is to keep ties intact, use the whole
+panel to recover a graph, then use the graph to calibrate the readings.
+A second ambiguity, reversal of all gains, can survive every pair comparison.
+
+* Significance, scope and inferred audience
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdc2ab70310a
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+This gives a reader a reason to care about exact recovery on the boundary of
+a mixture simplex. A procedure requiring determination of every zero could
+fail at arbitrarily close alternatives. Graph recovery can still succeed.
+I would hand this to a graduate reader of probability or discrete mathematics
+comfortable with covariance, matrix products and convexity. The fixed design
+is an input. I could not reconstruct the four families from the guide.
+I infer independent repeats with fixed channels and a guarantee for this one
+design. I see no claim of efficient matching or general sensor identifiability.
+
+* Unaided retelling and correctness by plate
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdc18e0f859b
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+1. Of 78 bits, twelve are on. Each sensor has a signed response slope.
+   Conditional independence makes the off-diagonal covariances products of
+   two slopes and a template number after scaling. I can count the cover
+   rows using the table, and all three example corrections give 1/2.
+   The design, constant marginals and covariance table are inputs.
+2. Fit one positive factor per row with product one. Balanced row totals give
+   stationarity. Subtract the two sums on a wedge to compare its ends, so
+   zero sums and centering force zero perturbation. Universal wedges and
+   negative edges on S are supplied. Quantitative stability and the band
+   width are imported. I can check the no-split inequality, since 2δ is at
+   most 0.00001 and (2−δ)/25000 exceeds 0.000079.
+3. Squaring over two elements cycles one part and eventually repeats the
+   other. From the supplied laws I can cancel the repeat and see the only
+   shared column of the remaining two patterns. The red box correctly
+   changes the operation from matrix multiplication to intersection.
+   General cancellation and the available relations are inputs.
+4. Back over the integers, only one column of the displayed square has no
+   paths. Its degree is seven. With the imported closure under path counts,
+   this identifies the sought graph. I can also trace the two eights and
+   the unique twenty. The path tables, other squares and case where all of
+   F meets S require the paper.
+5. Match the graph. Uniqueness of the relation names under a different
+   matching is imported. Minus signs preserve the sign along an edge and
+   plus signs flip it. Both rows work and give the same corrected products.
+   A fixed total forces covariance row sums including the diagonal to vanish.
+   I can check −154, the scale, and substitution in the displayed inverse.
+   Deriving that inverse requires the template.
+6. In the latent centered cube the all-equal and exactly-two-equal terms
+   total −2Q. The rest sum to 2Q, positive here, and global reversal negates
+   the normalized observed total. I can check the population argument and
+   read the powers four and six from the two accuracy thresholds. Perturbation
+   bounds and matching lower bounds require the paper.
+7. The example separates the two zero classes immediately. The stated
+   coupling explains why a uniform test cannot track exact zeros. Intervals
+   covering one shared value connect, so connected components cannot break
+   up a relation. The illustrated gap alone does not certify seven neighbors.
+   The enclosure procedure, matching test and probability control are inputs.
+   Failure can mean abstention, and the error guarantee is unconditional.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdc074abd657
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+The return to the 21 zeros is earned. The two panels on plate 3 let the
+reader perform the most surprising operation, including the change in
+multiplication rule. On plate 4 the empty column is the answer. The sign
+tree and cube then give two short arguments that stand on their own.
+I inspected the cover and all seven plates in color and grayscale. Hollow
+marks, boxes, alignment and dashes carry the comparisons in both. The
+private status is clear. I found no clipping or numbering issue.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdbffe4fa8a8
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+No substantive correction to the mathematics identified. The most
+important clarification concerns plate 4. The opening degree argument
+silently needs every count class to be a union of whole relations. The
+last sentence of the right panel supplies this only after the argument
+has been used. Move that input to the opening and credit B. A simple
+explanation is that the template symmetries take any pair in a relation
+to any other and carry their paths along. This also explains why trying
+unlabelled bands is safe. It is the bridge to the certificate on plate 7.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdbe2ea9c3af
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+- On plate 5 name S in the heading or orientation. A reader following the
+  previous conclusion might try the newly recovered seven edges, all of
+  which have zero covariance on the cover. Matching reveals the other
+  edges, and those carry the signs.
+- On plate 6 put the sum over triples in the heading. “Three distinct
+  readings” can sound like a claim about a single observation. Also say
+  the lower-bound comparison holds the means fixed when reversing gains.
+  The intercept adjustment matters. The body already gives both cues.
+- On plate 7 the slopes are given. To let readers check them directly,
+  print the two relevant concurrence pairs for families two and three.
+  This would also give a first concrete glimpse of the design.
+
+* Separate calibration against the private records
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdbd05c8390f
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+- proof.org A–C agrees on support sampling, nonzero signed gains, all
+  weights including zeros, scaling by 1183, the supplied floor for the
+  uniform sample bound, and the error constants. B yields the six cover
+  values from the four rows. The two-step comparison supplies rigidity.
+  Quantitative control additionally uses the Hessian estimate in C.
+- B, D and E license closure, cancellation, and both exceptional branches.
+  For the second example the scaled weights are (19,15,60,10)/8, giving
+  (7,−9/2,−17,7,7,−7). Squaring the two-slot sum modulo two keeps
+  A10 in the intersection. B gives both displayed integer rows on the
+  right. D confirms the zero and four tests. I treated the underlying
+  q13-passant-code identities as inputs, without rechecking the original
+  intersection tables. E supplies a genuine extra inequality argument
+  for the mixed band. The displayed signed sum by itself would not suffice.
+- F–H confirm the group ambiguity, sign propagation on S, row scale,
+  inverse, population endpoint restriction, ordered triple normalization,
+  fixed-confidence powers and simultaneous bounds. H's reversal comparison
+  uses adjusted intercepts. The guide selects the geometry and orientation
+  costs and omits the separate lower bounds for continuous estimation.
+- B gives (0,2) and (4,1) in columns 0 and 12 of rows two and three.
+  Multiplication by 13 converts a transfer h/13 into slopes 4 and −1,
+  agreeing with opus.org. certificate.org A–B supports the last panel.
+  Coverage implies unsplit relations even when the diameter argument
+  securing existence of a hit is unavailable. No gain floor is supplied
+  to this check. The nonzero-gain assumption remains in force.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ebb-7fd2-77db-b1af-fdbc03aecd90
+:ADDED: [2026-12-13 Sun 02:28]
+:END:
+Minor revision as a private guide. The worked example supports a faithful
+retelling of the proof strategy, including its failure and abstention
+conditions. Earlier placement of the invariance input would remove the
+main obstacle to following the generalization unaided. No additional
+plate seems necessary. This review covers the companion alone.
