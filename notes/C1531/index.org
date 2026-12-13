@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1531
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1530 review. Establish which control and dynamics claims justify a companion to conference-noise-metastability.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2709b-1d62-712c-9c75-04c4d02c2ec8
+:ADDED: [2026-12-13 Sun 11:12]
+:END:
+#+title: C1531 — Assess priority of equilibrium-preserving switching and correlation-driven control drift
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2709b-1d62-712c-9c75-04c34090b981
+:ADDED: [2026-12-13 Sun 11:12]
+:END:
+
+Assess priority of equilibrium-preserving switching and correlation-driven control drift
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2709b-1d62-712c-9c75-04c2c48e650f
+:ADDED: [2026-12-13 Sun 11:12]
+:END:
+
+Private comparison under notes/C1531/. Read [[file:../C1530/index.org][C1530]],
+[[file:../C1530/switching.org][the balanced clock]] and [[file:../C1530/drift.org][the two-group controller]].
+No public paper, implementation or conference-lane edits.
+
+* TODO Assess priority of equilibrium-preserving switching and correlation-driven control drift
+:PROPERTIES:
+:ID: org:01a2709b-1d62-712c-9c75-04c1ca99837f
+:ADDED: [2026-12-13 Sun 11:12]
+:END:
+
+Compare state-dependent reversible mixtures, modulation of
+Markov conductance, periodic driving and rectification of
+correlated noise. Trace generic facts separately from the
+physical realization and uniform observable error theorem.
+Record primary sources and evidence depth, strongest pre-emption
+and any surviving adjacent result. End with a recommendation
+on a dynamics paper and controls for the proposed experiment.
+Keep the sampled count extremum separate.
