@@ -25,7 +25,7 @@ of Aubry Algorithm 15 line 41, excluding its separate probability
 rescaling. Do not claim the equality iteration.
 Credit the dense asymptotic estimate to the [[file:2026-12-13-odds-sources.org][published expansion]]
 via its order-two term. See the [[file:2026-12-13-variance.org][explicit finite bounds]] for unequal
-odds and the three-pass example. Priority remains open.
+odds and the two-update example. Priority remains open.
 The [[file:split.org][unbounded one-step KL ratio]] for the full step does not
 contradict contraction in a different metric. The two-item cycle
 is real. At n=2 project the first inclusion probability onto

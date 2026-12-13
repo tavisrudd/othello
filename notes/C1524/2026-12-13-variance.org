@@ -7,7 +7,7 @@
 :END:
 
 Use the [[file:2026-12-13-full-step.org][full odds step]] on a feasible box
-0<l_i≤u_i<1 with Σl_i≤m≤Σu_i and 0<m<n. Let Δ=G−min G for the
+0<l_i≤u_i<1 with Σl_i≤m≤Σu_i and 0<m<n. Write β=θ+v, F_i=β_i−logit x_i and Δ=G−min G for the
 [[file:projection.org][box dual]]. Write D=Σ x_i(1−x_i) for the sum
 of marginal variances under the fixed-size law at β. This is
 not the variance of the number selected, which is zero. For D>2
@@ -135,6 +135,46 @@ The first pair of bounds only requires V>0 and 2≤m≤n−2.
 Indeed the reciprocal argument never needed V>1 before the
 substitution H≤1/V. Keep H≤(1−exp(−V))/V when V is small.
 
+** Sharper derivative for rare items
+:PROPERTIES:
+:ID: org:01a2707f-0151-7485-9803-4b90c9c51ad7
+:ADDED: [2026-12-13 Sun 10:41]
+:END:
+Write B=|X∩Y| and let p be the largest reduced rate. For each
+set S put a_S=Pr(S⊆X). Then
+\[
+ H=\frac1{r+1}\sum_{j=0}^r
+       \frac{\sum_{|S|=j}a_S^2}{\binom rj}
+ \le\frac1{(r+1)(1-p)},\qquad
+ |\partial_b H|\le\frac{p}{(r+1)(1-p)^2}.
+\]
+Indeed expand 1/(r+1−B) by integrating
+\(t^{r-B}(t+(1-t))^B\) over [0,1]. After expectation the
+binomial moment of order j is the sum of squared probabilities
+displayed above. Each a_S≤p^j and their sum at level j is
+\(\binom rj\). Conditioning on those j inclusions raises their
+rates and lowers all others by successive negative covariances.
+As the total is fixed, the directional log derivative of a_S,
+the change in expected b-score, has magnitude at most j.
+In the derivative of the sum of squares replace 2a_S by
+2a_S−p^j as the derivatives of the a_S sum to zero.
+Bounding by jp^j times the level sum proves the second bound.
+The reduced law conditions on one inclusion and one exclusion.
+After the inclusion each remaining rate is at most P, so the
+additional exclusion gives p≤P/(1−P).
+
+Also with t the joint inclusion probability of i,k,
+\[
+ |q_i-q_k|=\frac{t}{x_ix_k}|x_i-x_k|,\qquad
+             1-H\le\frac{t}{x_ix_k}\le1 .
+\]
+The upper bound is negative correlation. The conditional odds
+of i given k included divided by those given k excluded are
+\(E_{r-1}E_{r+1}/E_r^2=1-H\). The corresponding ratio of
+probabilities is at least as large, and the unconditional rate
+lies between them. Thus in the field bound one may replace
+P by the spread of rates.
+
 ** A one-sided sufficient condition
 :PROPERTIES:
 :ID: org:01a2707d-ee4a-77be-a24c-f4cdeb7f9a80
@@ -172,7 +212,7 @@ F(β). The chosen scalar may be within ζ of any exact root for
 this estimated field. Apply the clipping formula with these
 values. Allow an additional score error at most ρ per item after
 clipping, preserving each correction's sign and keeping zeros
-exactly zero. Equivalently for this proof it suffices that the
+exactly zero. More generally it suffices that the
 same z minimizes the rounded correction over the box. Denote E=osc(β−β*) and
 J=osc(F(β)−F(β*)). Put
 U=J+ξ+ζ+2ρ, s=min(m,n−m), and
@@ -213,7 +253,7 @@ most s/2 since Σx_i(1−x_i)≤s. Its quadratic form on d is at
 most sU²/2 by the first bound. Integration with weight 1−t
 charges at most sU²/4 for joint KL, proving the gap estimate.
 
-From β=0 the first J is at most 1/(D*−2) since F(0) is constant.
+For D*>2, from β=0 the first J is at most 1/(D*−2) since F(0) is constant.
 Subsequently along the segment to the optimum every logit changes
 by at most E from its optimal value, by the averaging derivative
 of F. Binary log variance is one-Lipschitz in the logit, hence
@@ -225,7 +265,39 @@ when the denominator is positive. This also yields bounded passes
 for every fixed polynomial accuracy when D* grows at least as a
 positive power of n and field and scalar errors are small enough.
 
-* Three passes for a proposed retrieval audit
+** Centering the error for a tighter gap
+:PROPERTIES:
+:ID: org:01a2707f-0151-7485-9803-4b8f1d67e71a
+:ADDED: [2026-12-13 Sun 10:41]
+:END:
+Write a_i for the final score rounding error and f_i=δ_i+a_i.
+The hull of all f_i, d_i and zero has width at most U. Before
+rounding each d_i lies between zero and δ_i, and a scalar
+perturbation translates the field interval by at most ζ.
+Rounding expands each end by at most ρ. Let c be the midpoint
+of this hull, so |c|≤U/2. Put A_i=d_i−c and B_i=f_i−c.
+Then B_i−A_i=logit x*_i−logit z_i.
+
+Along the segment to the new law every logit changes by at most
+U, so the marginal variances are at most M_i=x*_i exp(U).
+The Laplacian quadratic form is at most twice Σ M_i A_i² by
+squaring edge differences. Thus joint KL costs at most Σ M_i A_i².
+Write x*_i−z_i=σ_i(B_i−A_i) with 0≤σ_i≤M_i by the logistic
+secant. Combining with the centered part of the slack costs
+at most
+\[
+ \sum_i ((M_i-\sigma_i)A_i^2+\sigma_i A_iB_i)
+       \le m e^U U^2/4.
+\]
+The remaining slack is c times the sum error. Between the
+estimated exact scalar and the actual scalar each clipped rate
+is at most M_i by alignment and changes by at most M_i ζ.
+Consequently
+\[
+                  \Delta_{\rm new}\le m e^U(U^2/4+U\zeta/2).
+\]
+
+* Two updates with one marginal computation for a proposed retrieval audit
 :PROPERTIES:
 :ID: org:01a27079-f9b8-70b3-8efd-7fc95f35e834
 :ADDED: [2026-12-13 Sun 10:36]
@@ -240,21 +312,56 @@ Bernoulli model in Ergodis C1675. The earlier [[file:../C1480/release.org::*Exac
 allows repeated collections and has a different law.
 
 Here D*≥64(1−1/32)=62. Begin at uniform scores. Allow
-ξ+ζ+2ρ≤10^(−8) per pass in the preceding model. The first
-envelope is at most 1/1920+10^(−8)<1/1000 by P*≤1/32.
-On E≤1/1000 the segment has D≥62·999/1000 and
-P≤1000/(999·32). Thus D−2>59, P<1/31 and the derivative
-multiplier is below (2.24·60/59+1)/(31·59)<1/500.
-This preserves the region. At pass three
+ξ+ζ+2ρ≤10^(−8) per update. The initial field is constant
+and may be absorbed into the scalar. No marginal table is
+needed for the first update. By the spread estimate,
 \[
- U\le\frac{1}{1920\cdot500^2}+\frac{500}{499}10^{-8}<1.3\cdot10^{-8}.
+ U_1\le(1/32-1/128)/60+10^{-8}<0.0004 .
 \]
-Since L≤Σu_i=128 and s=64, the dual gap is below
-48(1.3·10^(−8))² < 10^(−12). The actual logit error is at most U
-by the averaging derivative of F. Thus each achieved rate differs
-from the optimum by at most (exp(U)−1)/32 < 5·10^(−10), since
-log sigmoid is one-Lipschitz. This is joint KL and marginal
-accuracy, without a guarantee of exact feasibility or a timing.
+Throughout the next segment P≤exp(0.0004)/32<0.0313, hence
+p<0.033. With h=1/(64·0.967), the sharper derivative gives
+\[
+ \operatorname{osc}\partial_b F
+ \le 0.0313\left(\frac{0.033}{64\cdot0.967^2(1-h)^2}
+                         +\frac h{1-h}\right)<0.00054 .
+\]
+Thus U₂≤0.0004·0.00054+10^(−8)=2.26·10^(−7). The centered
+gap estimate with ζ≤10^(−8) gives Δ₂<9·10^(−13).
+The actual logit error is at most U₂ by the averaging derivative
+of F. Each achieved rate differs from the optimum by at most
+(exp(U₂)−1)/32 < 8·10^(−9). This certifies joint KL from the optimum to the returned law and
+marginal accuracy. Exact feasibility and timing remain separate.
+Charge a second marginal computation if actual final rates
+are requested. A third update gives U₃<1.3·10^(−8) by the
+same multiplier, for applications needing tighter rates.
+
+** Why the first update alone can fail
+:PROPERTIES:
+:ID: org:01a2707f-0151-7485-9803-4b8ed62f7692
+:ADDED: [2026-12-13 Sun 10:41]
+:END:
+Split the collections equally between target rates 1/128 and
+3/128. Set θ to their logits. Their sum in probability is 64,
+so the exact first update leaves θ unchanged. Suppose every
+actual inclusion rate were within 10^(−6) of its target.
+For a cross-group pair D>62 by the maximum rate bound. Hence
+H≤1/61 and H≥1/64 by Jensen since A≤63. The field difference
+is at least
+\[
+ H|q_i-q_k|\ge (1/64)(60/61)(2/128-2\cdot10^{-6})>0.00023 .
+\]
+Yet each field is the target logit minus the actual logit.
+On the two respective tolerance intervals the logit derivatives
+are below 130 and 44. The field difference is thus at most
+0.000174, a contradiction. Both groups have constant rates
+and equal size, so their deviations are opposite. The higher
+target has the larger actual rate by the weight ordering, and
+its field is smaller by the deleted-pair formula (q_high is
+smaller than q_low, and F_high uses q_low).
+Thus the lower group falls below its floor by more than
+10^(−6). Pinsker forces gap above 2·10^(−12) to any feasible
+optimum. This distinguishes one update from two for this rule,
+without asserting an oracle lower bound.
 
 ** Precision contract for Opus
 :PROPERTIES:
@@ -286,7 +393,7 @@ field. A small residual alone need not certify distance near a
 plateau. Use directed enclosures, exact endpoint sums for a
 fully clipped plateau and higher precision when undecided.
 Check the correction signs and score error as well. If any
-check fails, withhold the three-pass certificate. Charge these
+check fails, withhold the two-update certificate. Charge these
 checks, scalar reductions, prefix and suffix traffic and all
 fallbacks to the live run. Batch independent audits for SIMD.
 Report single-instance latency separately from throughput.
@@ -302,6 +409,6 @@ gain comes from conditioning on one selection. It controls both
 the first error and every later derivative by the maximum rate,
 even when some targets are arbitrarily rare. This settles a
 one-sided sparse regime beyond the bounded-ratio proof. The
-[[file:2026-12-13-odds-sources.org][asymptotic comparison]] deserves credit. Neither necessity of
-three passes nor machine accuracy has been established. Opus
+[[file:2026-12-13-odds-sources.org][asymptotic comparison]] deserves credit. The two-group
+control separates one update from two. Machine accuracy is open. Opus
 owns the measured comparison. Priority remains open.
