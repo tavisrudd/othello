@@ -1,0 +1,373 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Far Apart Can the Answers Be?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to The Precision Price of Almost Critical Stieltjes Sampling},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / stieltjes-precision}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dotat}[2]{\fill[blue] (#1,#2) circle(3pt);}
+\newcommand{\openat}[2]{\draw[red,fill=white,line width=1.2pt] (#1,#2) circle(3.2pt);}
+\newcommand{\sq}[2]{\draw[red,fill=white,line width=1.1pt] (#1,#2) ++(-.10,-.10) rectangle ++(.20,.20);}
+\newcommand{\lft}[3]{\node[anchor=west] at (#1,#2) {#3};}
+\newcommand{\rt}[3]{\node[anchor=east] at (#1,#2) {#3};}
+\newcommand{\cell}[3]{\node at (#1,#2) {#3};}
+\newcommand{\caplab}[1]{\argumentlabel{#1}\quad}
+\newcommand{\joinpanels}{\end{panel}\hfill\begin{panel}}
+\newcommand{\hg}{h_\ast}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / FINITE STIELTJES SAMPLING}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How far apart can\\the answers be?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual proof of the finite recovery rule\\from a private research draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}The Precision Price of Almost Critical\\Stieltjes Sampling\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{30pt}
+
+Two instruments report the same scaled reading.\\
+How much could they both be hiding?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[secondary,dashed] (4.28,.62)--(4.28,6.6);
+\foreach \y in {2,4.9}{
+\draw[solidline] (.5,\y)--(4.28,\y);
+\draw[highlight] (4.28,\y)--(11,\y);
+\draw[blue,thick] (.5,\y)++(0,-.15)--++(0,.3);
+\draw[red,thick] (11,\y)++(0,-.15)--++(0,.3);
+\dotat{2.39}{\y}\sq{7.64}{\y}
+\cell{2.39}{\y+.5}{$3/4$}
+\cell{7.64}{\y+.5}{$4/3$}
+\fill[ink] (4.28,\y) circle(2.2pt);}
+\rt{.36}{4.9}{$s=1$}\rt{.36}{2}{$s=16$}
+\cell{4.28}{7}{\large common reading $24/25$}
+\cell{.5}{1.5}{$27/50$}\cell{11}{1.5}{$128/75$}
+\end{tikzpicture}
+\par\vspace{10pt}\raggedright
+\captionline{\caplab{exact example}Each large dot and open square marks a possible scaled truth.
+Allow a relative error of $7/25$ in either direction. The two ranges
+touch at just one reading on each line.}
+\end{minipage}
+\par\vfill\repo\hfill\mono{A visual proof in six plates}
+
+\plate{1}{TWO READINGS}{Hide the value at four}
+{Read at $s=1$ and $16$. Each reply may miss by $7/25$ of the true value. Try to predict $F(4)$ with the smallest worst relative error.}
+\begin{panel}
+\sub{Put the two sites on one scale}{exact example}
+\begin{fig}
+\foreach \x/\lab in {3.4/1,6.8/2,10.2/4}{
+\draw[quiet,line width=1pt] (\x,4.25)--(\x,.6);
+\cell{\x}{3.55}{$\lab$}}
+\foreach \y/\lab in {4.75/{site $s$},3.55/{$w=\sqrt{s}$},2.35/{reply $y_s$},1.15/{$z_w=w y_s$}}{\lft{.05}{\y}{\lab}}
+\cell{3.4}{4.75}{$1$}\cell{6.8}{4.75}{$4$}\cell{10.2}{4.75}{$16$}
+\cell{3.4}{2.35}{$24/25$}\cell{6.8}{2.35}{\color{red}hidden}\cell{10.2}{2.35}{$6/25$}
+\cell{3.4}{1.15}{\color{blue}$24/25$}\cell{6.8}{1.15}{\color{red}$?$}\cell{10.2}{1.15}{\color{blue}$24/25$}
+\draw[blue,->] (4.4,2.25)--node[right]{$\times1$} (4.4,1.25);
+\draw[blue,->] (11,2.25)--node[right]{$\times4$} (11,1.25);
+\end{fig}
+\captionline{The middle column labels the prediction. Multiply the truth by the same factor as the reply, so the relative error stays unchanged.}
+\gap
+Take all Stieltjes transforms
+\[
+ F(s)=\int_{[0,\infty)}\frac{d\mu(x)}{s+x},\qquad
+ \mu\ge0,\quad 0<F(1)<\infty .
+\]
+Mass and scale are free. Write $h_w=wF(w^2)$. The hidden truth is $h_2=2F(4)$. We will first work in these scaled units.
+\joinpanels
+\sub{Run the error bars backwards}{exact example}
+\begin{fig}
+\fill[blue!6] (4,1) rectangle (7.6,4.6);
+\draw[blue,thick] (4,1) rectangle (7.6,4.6);
+\dotat{4}{1}\sq{7.6}{4.6}
+\draw[other] (5.543,1)--(5.543,2.543)--(4,2.543);
+\fill[ink] (5.543,2.543) circle(2pt);
+\lft{5.7}{2.55}{$(1,1)$}
+\rt{3.8}{1}{$3/4$}\rt{3.8}{4.6}{$4/3$}
+\cell{4}{.52}{$3/4$}\cell{7.6}{.52}{$4/3$}
+\cell{2.6}{2.8}{$h_4$}\cell{5.8}{.53}{$h_1$}
+\lft{7.9}{4.6}{both high}
+\lft{.4}{.98}{both low}
+\end{fig}
+\captionline{The square tests the two error constraints alone. The dot and square at opposite corners will give the extreme target values, one in the limit.}
+\gap
+A scaled reading $24/25$ means
+\[
+ (18/25)h_w\le24/25\le(32/25)h_w .
+\]
+Divide by the factors on the outside. Either queried truth can lie between $3/4$ and $4/3$ as far as its own reading is concerned. But both must come from the same measure.
+\end{panel}
+\takeaway{How far can the middle value rise or fall while the outside values stay in this square?}
+\plate{2}{ONE MOVING ATOM}{Why one end of the interval stays open}
+{Compare the middle value with the sum of its neighbours. First put all the mass at one point $x$, then average.}
+\begin{panel}
+\sub{Bend the half-line into a unit interval}{visual proof}
+\begin{fig}
+\draw[axis] (1.5,.85)--(11.6,.85) node[right]{$t$};
+\draw[axis] (1.5,.85)--(1.5,5.1);
+\draw[other] (1.5,4.225)--(6.25,4.225)--(6.25,.85);
+\draw[solidline] plot[domain=0:1,samples=80,variable=\u] ({1.5+9.5*\u},{.85+13.5*\u*(1-\u)});
+\dotat{1.5}{.85}\sq{6.25}{4.225}\openat{11}{.85}
+\rt{1.3}{4.225}{$5/8$}\rt{1.3}{.85}{$2/5$}
+\cell{1.5}{.39}{$0$}\cell{6.25}{.39}{$1/2$}\cell{11}{.39}{$1$}
+\cell{6.25}{4.83}{\color{red}$x=4$}
+\node[fill=white] at (6.25,2.34){$\dfrac25+\dfrac9{10}t(1-t)$};
+\end{fig}
+\captionline{Exact ratio for an atom, with $t=x/(x+4)$. The right endpoint corresponds to infinity. Only $x=0$ attains the lower level.}
+\gap
+Put $k_w(x)=w/(x+w^2)$. For a unit atom,
+\[
+ \frac{k_2}{k_1+k_4}=\frac{2(x+1)(x+16)}{5(x+4)^2}.
+\]
+For any law, $h_2/(h_1+h_4)$ averages this curve with weights $(k_1+k_4)d\mu$. Hence
+\[
+ \tfrac25(h_1+h_4)\le h_2\le\tfrac58(h_1+h_4).
+\]
+\joinpanels
+\sub{Keep the low corner fixed}{exact example}
+\begin{fig}
+\draw[axis] (1.8,.85)--(11.45,.85);
+\draw[axis] (1.8,.85)--(1.8,5);
+\draw[other] (1.8,4.2)--(3,4.2)--(3,.85);
+\draw[solidline] (3,4.2)--(10.7,.85);
+\openat{10.7}{.85}\dotat{3}{4.2}
+\rt{1.6}{.85}{$3/5$}\rt{1.6}{4.2}{$15/16$}
+\cell{3}{.36}{$1/2$}\cell{10.7}{.36}{$1$}
+\cell{6.85}{.35}{$T=X/(X+4)$}
+\cell{8.3}{4.35}{$h_1=h_4=3/4$}
+\cell{8.3}{3.53}{$h_2=\frac35+\frac{27}{40}(1-T)$}
+\lft{2}{4.91}{$h_2$}
+\end{fig}
+\captionline{At $X=4$ there is one atom. As $X$ grows, put mass at zero too. The middle value falls while both outside readings stay possible.}
+\gap
+For $X\ge4$ assign these masses to $0$ and $X$ in order.
+\[
+ \frac{3(X-4)}{5X},\qquad \frac{3(X+1)(X+16)}{20X}.
+\]
+Substitution gives the line above. Reaching $3/5$ would require both queried truths to equal $3/4$ and all mass to lie at zero. But mass at zero gives $h_1=4h_4$.
+\gap
+At the high corner put mass $20/3$ at $4$. Then $h_1=h_4=4/3$ and $h_2=5/3$, the upper bound.
+\end{panel}
+\takeaway{The same replies permit a middle value of $5/3$ and values arbitrarily close to $3/5$ from above.}
+
+\plate{3}{RELATIVE LOSS}{Where should the estimate go?}
+{Draw an interval of acceptable estimates around each truth. Widen both by the same percentage until the intervals touch.}
+\begin{panel}
+\sub{Let the two errors meet}{exact example}
+\begin{fig}
+\draw[secondary,dashed] (3.9375,1.1)--(3.9375,4.75);
+\draw[solidline] (1.7625,3.9)--(3.9375,3.9);
+\draw[highlight] (3.9375,1.7)--(9.97917,1.7);
+\openat{2.85}{3.9}\sq{6.95833}{1.7}
+\cell{2.85}{4.49}{$3/5$}\cell{6.95833}{2.3}{$5/3$}
+\cell{3.9375}{.66}{$15/17$}
+\lft{4.36}{3.9}{$(1+e)\cdot3/5$}
+\rt{3.55}{1.7}{$(1-e)\cdot5/3$}
+\fill[ink] (3.9375,3.9) circle(2pt);\fill[ink] (3.9375,1.7) circle(2pt);
+\end{fig}
+\captionline{The upper row uses the limiting low truth. An interval around a larger truth is wider for the same relative allowance $e$. Both rows use one scale.}
+\gap
+An answer on these replies must serve both cases. Even in the limit we need
+\[
+ (1-e)\frac53\le(1+e)\frac35 .
+\]
+Equality gives $e=8/17$ and a common scaled estimate of $15/17$. Any smaller error fails for an actual pair by taking $X$ sufficiently large.
+\joinpanels
+\sub{Make the rule work on every reply}{visual proof}
+\begin{fig}
+\cell{5.95}{4.93}{$S=h_1+h_4,\qquad Z=z_1+z_4$}
+\cell{3}{3.92}{lower bound on the ratio}\cell{9}{3.92}{upper bound on the ratio}
+\cell{3}{2.89}{$\dfrac{Z}{h_2}\ge\dfrac{18/25}{5/8}$}
+\cell{9}{2.89}{$\dfrac{Z}{h_2}\le\dfrac{32/25}{2/5}$}
+\foreach \x in {3,9}{\draw[secondary,->] (\x,2.23)--node[right]{$\times125/272$}(\x,1.21);}
+\cell{3}{.67}{\color{blue}$9/17=1-e$}
+\cell{9}{.67}{\color{red}$25/17=1+e$}
+\end{fig}
+\captionline{Divide the bounds on $Z/S$ from the instrument by the opposite bounds on $h_2/S$ from the parabola. Both denominators are positive.}
+\gap
+Take $\widehat h_2=(125/272)Z$. The two columns trap its ratio to the truth between $1-e$ and $1+e$ for every law and every allowed pair of errors. Return to raw units by dividing by two.
+\[
+ \widehat F(4)=\frac{125}{544}(y_1+4y_{16}).
+\]
+The original readings $24/25$ and $6/25$ give $15/34$.
+\end{panel}
+\takeaway{For these two fixed settings the minimax relative error is $8/17$, even allowing nonlinear predictors.}
+\plate{4}{ANY FINITE LIST}{One reply that fits two opposite truths}
+{Now choose any nonempty finite list of positive sites $s_i$ and relative tolerances $0\le\eta_i<1$. The hidden target can be any positive site.}
+\begin{panel}
+\sub{Invert the reply interval}{local argument}
+\begin{fig}
+\cell{6}{4.95}{$b_i=\sqrt{(1+\eta_i)/(1-\eta_i)}$}
+\foreach \y/\l/\r/\op in {3.65/{1/b_i}/{z_i^\circ}/{1+\eta_i},2.1/{b_i}/{z_i^\circ}/{1-\eta_i}}{
+\cell{2.1}{\y}{$\l$}
+\draw[solidline,->] (3.2,\y)--node[above]{$\times(\op)$}(7.1,\y);
+\cell{8}{\y}{$\r$}}
+\draw[highlight] (8.8,3.65)--(9.2,3.65)--(9.2,2.1)--(8.8,2.1);
+\lft{9.35}{2.88}{same reply}
+\cell{6}{.67}{$z_i^\circ=\sqrt{1-\eta_i^2}$}
+\end{fig}
+\captionline{Both paths give the scaled reply $z_i^\circ$. Every truth between the endpoints allows it too. At an exact query both endpoints are one.}
+\gap
+Write $w_i=\sqrt{s_i}$, $h_i=w_iF(s_i)$ and $z_i=w_i y_{s_i}$, now indexing by query. Denote the scaled target by $\hg$. The replies above constrain the true query vector to
+\[
+ B=\prod_i[1/b_i,b_i].
+\]
+Keep the tightest tolerance at repeated sites for this box and for prediction. All the original replies remain feasible. At each query the adversary may choose any $z_i$ between $(1-\eta_i)h_i$ and $(1+\eta_i)h_i$, independently even on repeats.
+\joinpanels
+\sub{Turn the entire vector upside down}{local argument}
+\begin{fig}
+\cell{5.95}{4.88}{$P(h)_{ij}=\dfrac{h_i+h_j}{w_i+w_j},\qquad D=\diag(1/h_i)$}
+\cell{2.2}{3.52}{$P(h)\succeq0$}
+\draw[solidline,->] (3.7,3.52)--node[above]{$D\,\cdot\,D$}(7.25,3.52);
+\cell{9.5}{3.52}{$P(1/h)\succeq0$}
+\draw[quiet,line width=1pt](.5,2.84)--(11.5,2.84);
+\cell{2.2}{2.22}{queries in $B$}\cell{9.5}{2.22}{queries in $B$}
+\cell{2.2}{1.07}{\color{red}target $M$}\cell{9.5}{1.07}{\color{blue}target $1/M$}
+\draw[secondary,<->](4,1.08)--node[above]{reciprocate}(7.65,1.08);
+\end{fig}
+\captionline{Use distinct labels including the target. The finite cone lemma (C1) in the private notes identifies the closure $C$ of true data with $P(h)\succeq0$. Its nonzero vectors are positive.}
+\gap
+Maximize $\hg$ in $C$ over the box, obtaining $M\ge1$ at $u$. One bounded query bounds every coordinate by the two-by-two minors. The reciprocal $1/u$ is feasible too.
+\gap
+Mix each slightly toward the interior vector $\mathbf1$. By the same lemma, interior vectors come from actual laws. The queries stay in the box. As the mixing vanishes, the targets approach $M$ and $1/M$. For worst relative error $e$ the common replies force $(1-e)M\le (1+e)/M$. Thus
+\[
+                 e\ge (M^2-1)/(M^2+1).
+\]
+\end{panel}
+\takeaway{The worst pair can be approached on one prescribed set of replies. Can a linear rule always match it?}
+
+\plate{5}{SUPPORT AT CONTACT}{A single supporting plane gives two inequalities}
+{Let $u$ maximize the target over the box, with $u_\ast=M$. Find a linear upper bound tight there, then move away from the contact point.}
+\begin{panel}
+\sub{Price the box at a corner}{local argument}
+\begin{fig}
+\fill[blue!6] (1.35,.7)--(10.75,3.98)--(10.75,1.63)--cycle;
+\fill[red!6] (3.9,2.55) rectangle (6.65,4.97);
+\draw[highlight] (3.9,4.97)--(3.9,2.55)--(6.65,2.55)--(6.65,4.97);
+\draw[solidline] (1.35,.7)--(11.1,4.103);
+\draw[blue] (1.35,.7)--(10.75,1.63);
+\draw[secondary,dashed] (6.65,2.55)--(6.65,.7);
+\draw[axis] (1.35,.7)--(11.4,.7);\draw[axis] (1.35,.7)--(1.35,5);
+\draw[other] (1.35,2.55)--(3.9,2.55);
+\rt{1.18}{2.55}{$M$}\rt{1.2}{4.8}{$\hg$}
+\cell{5.27}{4.08}{above $M$}
+\cell{5.27}{.32}{$B$}\cell{10}{.32}{query}
+\sq{6.65}{2.55}\lft{6.86}{2.38}{$u$}
+\cell{9.21}{2.09}{$C$}\cell{9.4}{4.16}{support}
+\end{fig}
+\captionline{\caplab{illustration}The one-query sketch shows the order of contact. With many queries the sign of each coefficient selects its own box face.}
+\gap
+Use a copy of the target coordinate if it is queried. Separate $C$ from $B\times[M+\epsilon,\infty)$ in query and target coordinates. The sets have positive distance by boundedness over bounded boxes. The separating inequality on the cone is homogeneous. The upward ray and the shared queries $\mathbf1$ force a strictly negative target coefficient.
+\gap
+Normalize it to $-1$. Then $\hg\le\sum a_i h_i$ on $C$ and $\max_B\sum a_i h_i<M+\epsilon$. Let $\epsilon$ decrease to zero.
+\joinpanels
+\sub{Differentiate on the feasible side}{local argument}
+\begin{fig}
+\cell{2.1}{4.75}{$u$}
+\draw[solidline,->] (2.7,4.75)--node[above]{invert}(4.8,4.75);
+\cell{5.62}{4.75}{$1/u$}
+\draw[solidline,->] (6.5,4.75)--node[above]{add}(8.62,4.75);
+\cell{10.08}{4.75}{$1/u+\tau h$}
+\draw[solidline,->] (10.08,4.33)--node[right]{invert}(10.08,3.04);
+\rt{10.6}{2.62}{$v_j(\tau)=\dfrac{u_j}{1+\tau u_j h_j}$}
+\lft{.55}{2.64}{$h\in C,\quad\tau\ge0$}
+\draw[quiet,line width=1pt] (.4,1.87)--(11.6,1.87);
+\cell{2.95}{.94}{$v_j(0)=u_j$}
+\cell{8.93}{.94}{$v'_j(0)=-u_j^2 h_j$}
+\end{fig}
+\captionline{All operations stay in $C$. The path may leave the box since the upper bound holds on the entire cone. Here $j$ includes the target.}
+\gap
+The coefficients stay bounded. Perturb the queries from one by $-\rho\,\mathrm{sign}(a_i)$ for fixed small $\rho>0$ using interiority. The target stays at least $1-\rho$, so
+$\rho\sum|a_i|\le M+\epsilon-1+\rho$. Take a convergent subsequence. At $u$ the limit satisfies $M\le\sum a_i u_i\le M$, giving contact.
+\gap
+Now $\sum a_i v_i-v_\ast$ starts at zero and stays nonnegative. Its right derivative gives
+\[
+             \sum_i a_i u_i^2 h_i\le M^2\hg .
+\]
+\end{panel}
+\takeaway{The coefficients that bound the target from above also bound it from below after a factor of $u_i^2$ on each query.}
+\plate{6}{FIXING THE LIST}{The factor from the derivative is exactly the price of noise}
+{Choose the error signs that minimize a linear estimate. Reverse every sign. Watch the same two factors from the supporting plane appear.}
+\begin{panel}
+\sub{Read down either column}{visual proof}
+\begin{fig}
+\cell{5.78}{4.95}{\color{blue}$a_i>0$}
+\cell{9.66}{4.95}{\color{red}$a_i<0$}
+\foreach \y/\lab in {4.02/{contact $u_i$},3.03/{minimizing factor $d_i$},2.05/{maximizing factor $D_i$},.68/{ratio $D_i/d_i$}}{\lft{.08}{\y}{\lab}}
+\foreach \x/\b/\lo/\hi/\r in {5.78/{b_i}/{1-\eta_i}/{1+\eta_i}/{b_i^2},9.66/{1/b_i}/{1+\eta_i}/{1-\eta_i}/{1/b_i^2}}{
+\cell{\x}{4.02}{$\b$}\cell{\x}{3.03}{$\lo$}\cell{\x}{2.05}{$\hi$}
+\draw[secondary,thin] (\x-1.28,1.48)--(\x+1.28,1.48);
+\cell{\x}{.68}{$\r=u_i^2$}}
+\end{fig}
+\captionline{Contact maximizes $\sum a_i h_i$ over the box, so a positive coefficient uses the high face and a negative one the low face. Drop zero coefficients.}
+\gap
+Set $e=(M^2-1)/(M^2+1)$. For arbitrary scaled observations take
+\[
+ \widehat h_\ast=(1-e)\sum_i a_i z_i/d_i.
+\]
+At its minimum, $z_i=d_i h_i$, so the estimate is at least $(1-e)\hg$. At its maximum, $z_i=D_i h_i$. The derivative bounds the estimate by
+$(1-e)M^2\hg=(1+e)\hg$. Divide by the square root of the target site to predict the raw transform.
+\joinpanels
+\sub{Follow the policy once}{local argument}
+\begin{fig}
+\cell{6}{4.91}{Reference law $d\mu(x)=dx/(\pi\sqrt{x})$}
+\cell{6}{3.92}{$w F(w^2)=\dfrac2\pi\displaystyle\int_0^\infty\dfrac{dt}{1+t^2}=1$}
+\draw[quiet,line width=1pt] (.4,3.08)--(11.6,3.08);
+\foreach \x/\i in {1.68/1,5.94/2,10.26/m}{
+\cell{\x}{2.53}{$(s_{\i},\eta_{\i})$}
+\draw[solidline,->] (\x,2.1)--(\x,1.35);
+\cell{\x}{.8}{$\sqrt{1-\eta_{\i}^2}\big/\sqrt{s_{\i}}$}}
+\draw[secondary,->] (2.99,.9)--(4.95,2.36);
+\cell{8.12}{1.67}{$\cdots$}
+\end{fig}
+\captionline{Substitute $x=w^2t^2$. Every displayed raw reply is legal for this one law. Each next choice and the finite stopping decision depend only on earlier replies.}
+\gap
+Use any deterministic policy stopping finitely on every legal branch. Its cost depends only on the list of sites and tolerances. This branch fits its worst-case budget. Freeze the list, including repeats. For each target, Plate 4 gives laws following this very branch and forcing its error bound in the limit. The left panel matches that bound on all replies.
+\gap
+Take the supremum over the requested targets. The list stays fixed, while coefficients and witness laws may depend on the target. With no queries, free scaling forces error one, attained by predicting zero.
+\end{panel}
+\takeaway{With adversarial relative errors and unrestricted predictions, a fixed linear rule matches or improves every such policy.}
+\end{document}

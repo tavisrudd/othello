@@ -1,0 +1,88 @@
+#+title: C1500 · A private second guide to the finite theorem
+#+date: 2026-12-13
+
+* Scope and plan
+:PROPERTIES:
+:ID: org:01a26eed-8cd7-7298-a159-7e3b9d802249
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Pin cf66bb505, [[file:../rule.org][rule]], [[file:../cone.org][cone]] and [[file:../balance.org][balance]]. The reader in
+[[file:../brief.org][the proposed charter]] wants a finite decision with a worst-case
+guarantee. Show why an adaptive choice of positions and tolerances
+can be frozen at no extra worst-case list cost. The price at one
+corner controls both noisy extremes by reciprocation. Secondary
+guide only. No paper, abstract, public repository or landing URL
+exists here. Keep the private footer unlinked. Use the provisional
+research title from [[file:../guide.org][the other guide]], Tavis Rudd, December 2026.
+
+- Cover and 1. Make two admissible error intervals touch. Undo the
+  unequal scale factors to get the actual readings, then invert the
+  intervals into a square. What can happen in the middle? Rule,
+  Two measurements, and balance B1.
+- 2. Plot one atom's ratio as an exact quadratic, take its weighted
+  average, then move an atom outward. The lower endpoint stays open.
+  How can one estimate cover the full gap? Rule, Two measurements.
+- 3. Meet the relative bands and scale the sum of the observations.
+  Check the raw estimator and all admissible replies. Can a single
+  branch work beyond this example? Rule R3 and Two measurements.
+- 4. Invert the canonical reply to a reciprocal box. Import the
+  finite cone test C1 and interior representation. Conjugate the matrix,
+  move both witnesses inward and compare the targets. Which linear
+  rule achieves this obstruction? Cone C1, C3, C4 and rule R1.
+- 5. Support the cone over the box. Differentiate the reciprocal path
+  at contact to reverse the inequality. Where do noise factors enter?
+  Rule R1 and R2, including the separation limit.
+- 6. Match signed endpoints and read the ratios down the columns.
+  Freeze the decisions on one legal branch and take the supremum
+  across targets. Rule R3 and balance, Exact finite statement.
+
+* Direct check of the open end
+:PROPERTIES:
+:ID: org:01a26eed-8cd7-7298-a159-7e3ab0ec851b
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Write t=x/(x+4). The single-atom ratio is
+2(x+1)(x+16)/(5(x+4)²)=2/5+9t(1−t)/10. Equality below requires
+support at zero, inconsistent with both readings at their lower
+feasible truths. At X>4 take masses 3(X−4)/(5X) at zero and
+3(X+1)(X+16)/(20X) at X. Substitution gives both queried normalized
+truths 3/4 and middle value 3/5+27/(10(X+4)), decreasing to 3/5.
+The graph uses X/(X+4), hence a straight segment. Both masses are
+positive and finite for each X. No mass at infinity is asserted.
+
+* Validation and pending independent read
+:PROPERTIES:
+:ID: org:01a26eed-8cd7-7298-a159-7e39dbc52f74
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+The only imported mathematical step is the real cone description
+with interior realization, explicitly attributed on Plate 4. Plate 5
+draws a schematic contact at M, while separation uses M+ε and a
+limit. In the example the raw replies are 24/25 and 6/25. Scaling
+multiplies the latter by four. The contact rule is 125/272 times
+the scaled sum, then division by two gives the raw target estimate
+15/34. A general policy keeps its own branch list. Repeated queries
+stay charged even when the predictor uses only the tightest one.
+
+- Built and independently rebuilt with =make -C visual_proof update=
+  and =make -C visual_proof check= from this directory. Fixed epoch,
+  three LaTeX passes per build, pinned phasor-moments shell. No
+  diagnosed warnings. Identical PDF and seven 180 dpi PNGs with
+  matching file sets. Rechecked PDF metadata, date, English language,
+  plate order, private status and absence of external links.
+- Compared to the Clebsch cover and first plate. Inspected the
+  final seven pages in colour and grayscale, including the open
+  endpoint, the break in the dashed line behind the parabola formula,
+  superscripts, captions and footers. The repository label checker
+  passed all twelve panels. Four exact examples, three visual proofs,
+  five local arguments, plus the marked contact illustration.
+- Generated the standalone accordion via =visual_accordion.convert=
+  and checked idempotence, relative files, distinct alt texts,
+  page order and PDF links. Firefox loaded all thirteen images in
+  the rendered README at widths 1120 and 390. Each of the six jumps
+  opened at its plate from both states and returned to the strip.
+- Await an independent PDF-only retelling before editorial sign-off.
+  No public index, paper, release or prior guide changed.
