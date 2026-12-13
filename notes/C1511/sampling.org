@@ -1,0 +1,175 @@
+#+title: C1511 · Estimating the decision instead of the raw sixth moment
+
+* Two channels with unknown added noise
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a70e0da42209
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+Use the [[file:direct.org][two-candidate contract]], with independent uniform phases,
+independent centered Gaussian noise, unknown extra covariance
+vI₂ for 0≤v≤1 and N independent power samples. The mean μ=8+2v.
+Let a=10.8 and define
+\[
+ L_j(x)=\sum_{i=0}^j\binom ji(-x)^i/i!,\qquad W=L_6(H/a).
+\]
+The difference of the expectations of W is g/(720a^6), since
+the first five moments coincide. This is a polynomial control
+variate using the same raw data. With g>885 the half difference
+exceeds 3.8·10^(−7) (a^6<1,587,000). The following proof gives
+a uniform second moment below two, and prices the unknown mean.
+
+** A Gaussian envelope by tilting before convolution
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a70de8146922
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+Write Y=X+G where X is the path sum and G has the full covariance
+Σ. For any real vector h the density at y satisfies
+\[
+ e^{h\cdot y} p_Y(y)\le
+ (2\pi\sqrt{\det\Sigma})^{-1}
+ \exp(h^T\Sigma h/2)\,E e^{h\cdot X}.
+\]
+This follows by completing the square in the translated Gaussian
+and bounding its remaining density by its maximum. The angular
+average gives \(E e^{h\cdot X}=\prod_i f(x_i|h|^2/4)\)
+with f as in [[file:settings.org][the transform proof]], bounded by exp(P₁|h|²/4).
+The largest noise eigenvalue plus P₁/2 is μ/2+√t<5.4.
+Also √det Σ>2.7, since the smallest trace is above 5.53
+and t<.145. Set h=y/5.4. Thus p_Y is at most twice
+the density of N(0,5.4I₂), under which H/a is unit exponential.
+The squared norm of L₆ in that weight is one. Indeed
+\(e^{-x}L_j(x)=(d/dx)^j(e^{-x}x^j)/j!\) by expansion.
+Integration by parts j times against L_j gives one, with all
+boundary terms zero. This proves E W²<2.
+
+** Pay for learning the common noise
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a70cdd4d567d
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+Use the average W and subtract its population midpoint at the
+empirical mean clipped into [8,10]. For fixed μ the midpoint
+is E_A W−g/(1440a^6). Its derivative in μ is
+−(6/a) E_A L₅(H/a), since
+\[
+ E L_j(H/a)=(-1)^j j! a^{-j}
+ [z^j]\exp(-az)\sum_i M_i z^i/(i!)^2
+\]
+and differentiation in μ inserts z. For A the shifted series
+has log coefficients through five
+\[
+ \mu-a,\quad t_A-1/2,\quad 2/9,\quad
+ -11/96-t_A^2/4,\quad 19/300 .
+\]
+Their absolute values are bounded by 2.8, .4, .23, .12, .064.
+Consequently the absolute fifth coefficient is at most
+\[
+ 2.8^5/120+.4(2.8)^3/6+.23(2.8)^2/2
+       +(.12+.4^2/2)2.8+.064+.4\cdot.23<5 .
+\]
+Thus the midpoint slope is at most 3600/a^6 < .0023.
+Since Var H<101, the RMS difference between the resulting
+statistic and its signed population half gap is at most
+\[
+ (\sqrt2+.0023\sqrt{101})/\sqrt N<1.44/\sqrt N
+\]
+by the triangle inequality, even on the same samples.
+At N=1.5·10^13 this is below the half gap. At N=3·10^14
+the probability of the wrong sign is below .05 by the second
+moment bound. Both assume exact arithmetic. The RMS sufficient
+count is over 90 times smaller than the [[file:direct.org::*What a raw sample mean costs][necessary worst-case count]]
+for the empirical raw sixth moment even with known v. Compare
+each at its own half gap. This comparison gives no lower bound
+on the samples needed for the optimal two-candidate test.
+
+* The statistical rate over the full box
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a70b866c1863
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+On any bounded box containing a relative neighborhood of zero
+in the model of [[file:settings.org][the fixed-setting theorem]], 2≤n≤7, d=n+3, the
+minimax expected maximum error for squared lengths and noise
+eigenvalues from N iid powers has order N^(−1/(2d)).
+Constants depend on the box. This is estimation over the model,
+a different question from deciding between the two rows above.
+
+** Upper bound from bounded observations
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a70aa4c502ce
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+Estimate the d fixed readings by averages on the same N observations.
+Their expected maximum error is at most √(d/(4N)) by summing
+variances. Choose a fit within N^(−1/2) of the infimum max error
+on a countable dense model list, taking the first qualifying one
+for measurability. Its reading error against truth is at most
+twice the empirical error plus N^(−1/2). The sharp inverse
+estimate and Jensen give the upper bound. No numerical complexity
+for computing this fit is asserted.
+
+** Lower bound even with access to individual powers
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a7090597a81f
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+Take the two regular fits of [[file:../C1501/lower.org][the fold]] with matching moments
+through d−1. Form the smoothed powers of √ρ Y+G as in
+[[file:adaptive.org][the adaptive proof]] for fixed small v>0. Their parameter
+distance is a positive constant times ρ. Relative to a unit
+exponential reference for X=||√ρ Y+G||²/(2v), each density is
+\[
+               r(x)=E[e^{-u} f(ux)],\qquad u=\rho H/(2v).
+\]
+This follows by integrating the translated Gaussian in polar
+coordinates conditional on the original power H. It is bounded
+below by E exp(−u), at least 1/2 for sufficiently small ρ.
+For u,w≥0 direct integration gives
+\[
+ \int_0^\infty e^{-x} e^{-u-w} f(ux) f(wx)\,dx=f(uw).
+\]
+Indeed after multiplying by exp(u+w) the coefficient at u^i w^j
+on the left is (i+j)!/(i!j!)². On the right this is the
+binomial convolution Σ_k binom(i,k)binom(j,k)/(i!j!).
+With independent latent powers in the products, the squared
+distance in the exponential weight is therefore
+\[
+ \int e^{-x}(r_A-r_B)^2\,dx
+  =\sum_{j\ge d}(\rho/(2v))^{2j}(\Delta m_j)^2/(j!)^2
+  =O(\rho^{2d}).
+\]
+Each product integral separately converges for small ρ, since
+both original powers have a positive exponential moment and
+hence m_j≤C j! K^j. This justifies subtraction after nonnegative
+termwise integration. Dividing by r_B costs at most two, so the
+one-draw chi-square divergence is O(ρ^{2d}). For N draws one
+plus this divergence raises to the Nth power by independence.
+With ρ=c N^(−1/(2d)) for c small, total variation stays below
+1/2 by Cauchy–Schwarz. Nearest-parameter classification from any
+estimator then has sum of errors at least 1/2, and on a mistake
+the parameter error is at least half the separation. This proves
+the lower bound. A lower bound for samples cannot be inferred
+from an adversarial relative oracle alone.
+
+* Handoff and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27088-b846-7369-ba51-a7082a7503ea
+:ADDED: [2026-12-13 Sun 10:52]
+:END:
+For Opus compare the raw sixth statistic and L₆ on identical
+samples. Evaluate L₆ by a fixed polynomial in H/a. Vectorize
+over draws, keep the paired mean, report reduction and rounding
+error and evaluate the midpoint from low-degree coefficients.
+Use the analytic bounds for scale. The counts remain too large
+for a live sampling promise. A small simulation illustrates
+scatter only. Separate bounded Stieltjes readings, which attain
+the box rate but have no usable constant here, from the unbounded
+Laguerre statistic with an explicit pair guarantee.
+
+Gaussian tilting and orthogonality explain the variance saving.
+The same radial kernel gives the squared density distance and
+the matching statistical exponent, closing the gap between
+individual power samples and fixed readings at the level of
+rates. The best test at the physical two-row scale and useful
+finite settings for the full box remain open. No priority claim.
