@@ -1,0 +1,33 @@
+#+title: Sharp Support Bounds for Offline and Streaming Softmax Attention · plate plan
+#+date: 2026-12-13
+
+[[file:brief.org][Approved brief]] · [[file:../../papers/attention-subset-cost/main.tex][ce1711ce8]] · Tavis Rudd, December 2026.
+For approximation and streaming researchers. How many originals
+must survive a still unknown ending? Count eligible pairs after
+inspection. Arbitrary memory and final refitting do not restore one
+evicted pair. Aim for the two leading constants and the tied exception.
+No byte lower bound. [[https://github.com/tavisrudd/attention-subset-cost][Intended repository]] returned HTTP 404 on 13 December.
+Keep the guide private until the link can be verified.
+
+1. Cover · Two distributions with the same value. Append a unit
+   mass at zero. Compare ratios to motivate the missing denominator
+   in [[file:../../papers/attention-subset-cost/stream.tex][§3]]. No inference against refitting yet.
+2. One · Match keys across three labels and compare endings.
+   The imported endpoint obstruction and deletion table in
+   [[file:../../papers/attention-subset-cost/game.tex][thm:seven-tokens]] imply the finite gap. How does it scale?
+3. Two · Pair terms of the crossed numerator. Count the triangle
+   of exponents. Eliminate a column. What survives a future addition?
+   [[file:../../papers/attention-subset-cost/finished.tex][thm:finished and the ratio equations]].
+4. Three · Separate mass and value rows, append to both, and
+   subtract two endings. Use the He and Yu construction as credited
+   in §3. Where does the tempting lower bound assume fixed weights?
+5. Four · Read two levels of a Chebyshev cubic and isolate one
+   point on one grid. See why the tests must be separate. How can
+   one control interference? §3, Two grids and eq:test.
+6. Five · Place a heavy ending outside the label simplex, then
+   intersect success requirements on a common tape. Use the paper's
+   error and interference bounds. How many types does this force?
+   §3, One ending and thm:stream.
+7. Six · Compare the neighboring degree counts and cap by N.
+   Read the scalar logarithmic derivative in the tied case.
+   Cite thm:finished, thm:stream and [[file:../../papers/attention-subset-cost/construction.tex][thm:bits]] for the numerical scope.
