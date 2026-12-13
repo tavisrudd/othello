@@ -1,0 +1,24 @@
+{
+  "title": "When Do Square Roots over Projective 9-Division Fields Retain Full Degree?",
+  "description": "We characterize the products of marked quadratics whose square roots retain maximal relative degree over the projective 9-division field for all but finitely many rational j. The minimum distance of the binary space of products determines the least genus of a quotient detecting a loss of degree. In the genus-one case the criterion over the rationals reduces to three ratios of marks.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "arithmetic geometry",
+    "Galois specialization",
+    "division fields",
+    "modular curves",
+    "binary codes",
+    "elliptic curves"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

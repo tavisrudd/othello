@@ -1,0 +1,314 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Where did the eighth sign go?},
+ pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={When Do Square Roots over Projective 9-Division Fields Retain Full Degree?}}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/projective-nine-signs}{\mono{github.com/tavisrudd/projective-nine-signs}}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{cobalt}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\sz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{cobalt}\ttfamily\sz{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sz{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\sz{9.5}{11.5}\itshape #1}}
+\newcommand{\sub}[2]{\par\noindent\hbox to \linewidth{{\sz{16}{18}#1}\hfil\hspace{6pt}\argumentlabel{#2}}\par\smallskip}
+\newcommand{\ruleline}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sz{23}{26}#3\par}\vspace{5pt}
+ {\sz{12}{14}#4\par}\vspace{11pt}\ruleline\vspace{14pt}}
+\newcommand{\takeaway}[1]{\par\vfill\ruleline\vspace{10pt}
+ {\centering\sz{13}{16}\bfseries #1\par}
+ \vspace{14pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\raggedright}{\end{minipage}}
+\newcommand{\D}{\mathcal D}
+\tikzset{>=Stealth,axis/.style={->,secondary},flow/.style={->,cobalt,thick},
+ ghost/.style={ochre,dashed,thick},every node/.style={inner sep=2pt}}
+\newcommand{\startfig}{\par\vspace{10pt}\begingroup\centering}
+\newcommand{\stopfig}{\par\endgroup\vspace{10pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\point}[2]{\fill[cobalt] (#1,#2) circle (3pt);}
+\newcommand{\hole}[2]{\draw[red,line width=1pt,fill=white] (#1,#2) circle (3pt);}
+\newcommand{\sq}[2]{\draw[ochre,line width=1pt,fill=white] (#1,#2) ++(-3pt,-3pt) rectangle ++(6pt,6pt);}
+\newcommand{\refs}[1]{{\color{secondary}\sz{9.5}{11.5}#1}}
+\newcommand{\gap}{\par\vspace{9pt}}
+\newcommand{\signnode}[3]{\node[draw=#2,circle,fill=white,line width=1pt,text=#2,minimum size=7mm] at #1 {\large $#3$};}
+\newcommand{\trio}[3]{
+ \draw[secondary!55,line width=.8pt] (0,1.15)--(-1,-.58)--(1,-.58)--cycle;
+ \signnode{(0,1.15)}{cobalt}{#1}
+ \signnode{(-1,-.58)}{cobalt}{#2}
+ \signnode{(1,-.58)}{ochre}{#3}}
+\newcommand{\markrow}[3]{\foreach \v [count=\i from 0] in {#3}{
+ \ifnum\v=1 \fill[#2] (1.65*\i,#1) circle(6pt);\else
+ \draw[secondary!65] (1.65*\i,#1) circle(6pt);\fi}}
+\begin{document}
+\color{ink}\sz{10.5}{13}
+\abovedisplayskip=8pt\belowdisplayskip=8pt
+\abovedisplayshortskip=6pt\belowdisplayshortskip=7pt
+\mono{VISUAL GUIDE / PROJECTIVE NINE-DIVISION}\par
+\vfill
+\begin{minipage}[c]{.45\linewidth}
+ {\sz{33}{38}Where did the\\eighth sign go?\par}
+ \vspace{15pt}
+ {\sz{15}{19}A visual guide to the proof\par}
+ \vspace{29pt}
+ {\sz{13}{16}When Do Square Roots over Projective\\9-Division Fields Retain Full Degree?\par}
+ \vspace{9pt}
+ \mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}
+\hfill\argumentlabel{illustration}\par
+\startfig
+\begin{tikzpicture}[scale=1.38]
+ \begin{scope}[shift={(-2,1.7)}]\trio{+}{-}{-}\end{scope}
+ \begin{scope}[shift={(2,1.7)}]\trio{-}{+}{-}\end{scope}
+ \begin{scope}[shift={(-2,-1.7)}]\trio{-}{-}{+}\end{scope}
+ \begin{scope}[shift={(2,-1.7)}]\trio{+}{+}{+}
+ \draw[red,very thick] (-1,-.58) circle(.365);
+ \draw[red] (-1.3,-.79)--(-1.7,-1.23)--(-2.15,-1.23)
+ node[left,text=red]{fixed};\end{scope}
+\end{tikzpicture}
+\stopfig
+\captionline{Each triangle has an even number of minus signs. Choose the two blue signs and the third follows. What happens if the circled sign has to stay put?}
+\end{minipage}
+\vfill
+\ruleline\vspace{14pt}\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{THE TRIPLES}{Twelve square roots, eight choices at most}
+{A field symmetry can change a square root's sign. It must respect every product we already know.}
+\begin{panel}
+\sub{Where the triples come from}{local argument}
+Start with a rational number $j$. Work in the splitting field $L$ of the equation of
+\[
+ J(x)=\frac{x^3(x^3-24)^3}{x^3-27}=j.
+\]
+Take a rational mark $a\ne0$ and put $q_a(x)=x^2+ax+a^2$.
+Use distinct finite values $J(a)$, and exclude $0,1728$ from both the values and $j$. Also exclude $j=J(a)$ for each mark.
+\startfig
+\begin{tikzpicture}
+\foreach \i in {1,2,3,4}{
+ \node at (3*\i,2.8) {$u_{\i}$};
+ \foreach \k in {-1,0,1}{\draw[secondary!55] (3*\i,2.45)--(3*\i+.92*\k,.65);
+ \point{3*\i+.92*\k}{.65}}}
+\node at (7.5,0){$x^3=u_i$};
+\end{tikzpicture}
+\stopfig
+\captionline{First solve a quartic in $u=x^3$. Each root has three cube roots. On an elliptic curve of invariant $j$, these index the three cyclic subgroups of order nine above one subgroup of order three (Lemma 2.1).}
+\gap
+Multiply $(x-a)q_a(x)=u-a^3$ over a triple. The three factors $x-a$ multiply to $u-a^3$, so
+\[
+                 \prod_{x^3=u} q_a(x)=(u-a^3)^2.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the allowed flips}{visual proof}
+Let $F$ be a product of the quadratics on the left. Choose a square root of $F(x)$ at each position. On every triple their product belongs to $L$, since its square is the square of a known element of $L$.
+\gap
+Write $-$ for a change of sign and $+$ for no change. A symmetry fixing $L$ must preserve the product. Here is the entire list for one triple.
+\startfig
+\begin{tikzpicture}
+ \begin{scope}\trio{+}{+}{+}\end{scope}
+ \begin{scope}[shift={(3,0)}]\trio{+}{-}{-}\end{scope}
+ \begin{scope}[shift={(6,0)}]\trio{-}{+}{-}\end{scope}
+ \begin{scope}[shift={(9,0)}]\trio{-}{-}{+}\end{scope}
+\end{tikzpicture}
+\stopfig
+\captionline{Read the two blue signs first. Each possible pair occurs once.}
+\gap
+Four triples give at most $4^4=256$ patterns. Each symmetry is determined by its pattern, since the square roots generate the extension. The extension is Galois, so counting symmetries gives its degree over $L$.
+\gap
+Could some of these patterns be impossible even though all four products stay fixed?
+\end{panel}
+\takeaway{The four triples leave room for eight independent signs. We still have to find out how many occur.}
+\plate{2}{ONE VISIBLE RELATION}{A square hiding in plain sight}
+{Try two marks, $1$ and $2$. We can choose a root first and let it tell us which $j$ to take.}
+\begin{panel}
+\sub{Pin down one sign}{exact example}
+Take $x=-48/35$ and $j=J(x)$. This $j$ is negative, while both marked values are positive. Clear the denominators and look at the two quadratics separately.
+\startfig
+\begin{tikzpicture}
+\foreach \i/\a/\b/\c/\r in {1/1/1680/1225/43,0/2/3360/4900/62}{
+ \node[anchor=west] at (0,2*\i) {$35^2q_{\a}(x)$};
+ \node at (2.35,2*\i) {$=$};
+ \node at (5.35,2*\i) {\large $2304-\b+\c$};
+ \node at (8.35,2*\i) {$=$};
+ \node[cobalt] at (9.65,2*\i) {\Large $\r^2$};}
+\draw[red] (8.95,-.52)--(10.4,-.52)--(10.4,2.52)--(8.95,2.52);
+\end{tikzpicture}
+\stopfig
+So $\sqrt{q_1(x)q_2(x)}=\pm2666/1225$. Both choices are rational. Every symmetry fixes whichever one we chose.
+\startfig
+\begin{tikzpicture}
+ \begin{scope}\trio{+}{+}{+}\end{scope}
+ \begin{scope}[shift={(3,0)}]\trio{+}{-}{-}\end{scope}
+ \foreach \i in {0,3}{\draw[red,thick] (\i,1.15) circle(.49);}
+ \node[align=left,anchor=west] at (5,.35) {At most two here.\\At most four on each other triple.};
+\end{tikzpicture}
+\stopfig
+\captionline{Put the rational root at the top. Of the four patterns on plate 1, only the first two keep its sign.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Does this keep happening?}{from the paper}
+The rational points on $y^2=q_1(x)q_b(x)$ supply examples just like the one on the left. A single $j$ accounts for at most twelve $x$'s. So infinitely many points force infinitely many drops.
+\startfig
+\begin{tikzpicture}
+\foreach \y/\b/\rankword/\lab in {3/2/positive/infinitely many,0/-1/zero/finitely many}{
+ \node[anchor=west] at (0,\y+1.1) {\large $b=\b$};
+ \draw[secondary!40] (0,\y+.62)--(11,\y+.62);
+ \node[anchor=west] at (0,\y) {\rankword\ rank};
+ \node[anchor=east,cobalt] at (11,\y) {\large \lab\ points};}
+\end{tikzpicture}
+\stopfig
+\captionline{Proposition 5.1 gives the ranks. Both curves have rational points at infinity, so the rank decides infinitude.}
+\gap
+For $b=2$ we have our answer. For $b=-1$, a search for rational roots misses a whole class of possibilities. What if a product of radicals at several different roots belongs to $L$? Its sign would be fixed too.
+\end{panel}
+\takeaway{At our chosen $j$ the degree is at most $2\cdot4^3=128$. A hidden relation could lower it further.}
+
+\plate{3}{MINIMUM DISTANCE}{How small can a hidden relation be?}
+{Allow several products at once. Mark the factors in each product with dots. Multiplying two rows cancels any factor they share.}
+\begin{panel}
+\sub{Test every combination}{exact example}
+Here are two products on four marks. Take either row alone, or multiply them together. These are all the nonempty choices.
+\startfig
+\begin{tikzpicture}
+\foreach \i in {1,...,4}{\node at (1.65*\i-1.65,4.8) {$q_{a_{\i}}$};}
+\markrow{3.65}{cobalt}{1,1,1,0}
+\markrow{2.35}{cobalt}{1,1,0,1}
+\markrow{.55}{red}{0,0,1,1}
+\draw[secondary!55] (-.7,1.58)--(8,1.58);
+\foreach \y/\lab in {3.65/A,2.35/B,.55/AB}{\node[anchor=east] at (-1,\y){$\lab$};}
+\foreach \y/\n in {3.65/3,2.35/3,.55/2}{\node at (7,\y) {\n\ factors};}
+\foreach \i in {0,1.65}{\draw[ochre] (\i-.36,2) rectangle (\i+.36,4);}
+\end{tikzpicture}
+\stopfig
+\captionline{The outlined factors occur twice. Removing their squares leaves the last two marks, a pair invisible in either original row.}
+\gap
+Call the smallest positive number of factors left $\delta$, the minimum distance. Here $\delta=2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the branch points}{local argument}
+Take a shortest product $F$. The curve $y^2=F(x)$ has two sheets. Each quadratic has two distinct zeros, and different marks have disjoint zeros. Each zero joins the sheets.
+\startfig
+\begin{tikzpicture}
+\foreach \n/\y in {1/4,2/2,3/0}{
+ \node at (-1.55,\y) {$\delta=\n$};
+ \foreach \h in {-.22,.22}{\draw[cobalt,thick] (-.3,\y+\h)--(7.2,\y+\h);}
+ \foreach \i in {1,...,\n}{\foreach \j in {0,1}{
+ \draw[red,thick] (2.3*\i-1.95+.93*\j,\y-.22)--(2.3*\i-1.95+.93*\j,\y+.22);
+ \hole{2.3*\i-1.95+.93*\j}{\y}}}
+ \node[anchor=west] at (7.65,\y) {$g=\the\numexpr\n-1\relax$};}
+\end{tikzpicture}
+\stopfig
+\captionline{\argumentlabel{illustration} \quad Each ring counts one branch point. The rows omit the gluing and the locations of the zeros.}
+\gap
+There is no branching at infinity. Riemann--Hurwitz gives $2g-2=-4+2\delta$, hence $g=\delta-1$. This constructs one curve on which a sign is lost.
+\gap
+Theorem 2.3 proves the reverse bound for \emph{every} quotient detecting a loss, including relations spread across roots.
+\end{panel}
+\takeaway{At distance three or more, every detecting curve has genus at least two. Faltings gives finiteness.}
+\plate{4}{THE GENUS-ONE CASE}{Four choices leave a trace on one curve}
+{For a pair of marks $Y$ has equation $y^2=q_a(x)q_b(x)$. Proposition 4.1 also allows a curve $X$ recording three signs at once. Can it give infinitely many new exceptions?}
+\begin{panel}
+\sub{Choose one point from each pair}{visual proof}
+Over a typical triple, each root gives two points on $Y$, one for each sign. Label the points so that choosing all three plus signs gives the prescribed product. A row below is one of the four possible choices on $X$.
+\startfig
+\begin{tikzpicture}
+\foreach \i in {0,1,2}{
+ \draw[secondary!35] (3*\i-.52,.35) rectangle (3*\i+1.62,5.8);
+ \node at (3*\i+.55,6.25){Root \the\numexpr\i+1\relax};
+ \node at (3*\i,5.25){$+$};\node at (3*\i+1.1,5.25){$-$};}
+\foreach \y/\lab/\a/\b/\c in {4.25/A/0/0/0,3.15/B/0/1/1,2.05/C/1/0/1,.95/D/1/1/0}{
+ \node at (-1.25,\y){$\lab$};
+ \foreach \i/\v in {0/\a,1/\b,2/\c}{
+ \draw[secondary!30] (3*\i+1.1-1.1*\v,\y) circle(2pt);
+ \point{3*\i+1.1*\v}{\y}}}
+\foreach \x/\y in {0/3.15,3/2.05,6/.95}{
+ \draw[red,line width=.9pt] (\x,\y) circle(.21);}
+\end{tikzpicture}
+\stopfig
+\captionline{Compare row $A$ with each of the others. The rings show the one shared choice in each comparison. Any two different rows disagree twice.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Go across and come back}{local argument}
+Start at $A$. Visit each of its three chosen points on $Y$. From each point return to \emph{all} rows that chose it.
+\startfig
+\begin{tikzpicture}
+\node at (-.5,2){\Large $A$};
+\foreach \i/\lab in {0/D,1/C,2/B}{
+ \draw[flow] (0,2)--(2.3,2*\i);
+ \node at (3.15,2*\i) {$+_{\the\numexpr3-\i\relax}$};
+ \draw[flow] (4,2*\i)--(6.35,2*\i+.36);
+ \draw[flow] (4,2*\i)--(6.35,2*\i-.36);
+ \node[cobalt] at (6.8,2*\i+.36){$A$};
+ \node at (6.8,2*\i-.36){$\lab$};}
+\node[align=left] at (9.4,2){$3A+B+C+D$\\[6pt]$=2A+$\\one whole fibre};
+\end{tikzpicture}
+\stopfig
+\captionline{The three returns to $A$ come from its own three points. Each other row receives one visit.}
+\gap
+Repeat from a point $A'$ in another fibre. On subtracting, the two whole fibres cancel up to linear equivalence. We are left with $2(A-A')$.
+\gap
+Thus the round trip doubles divisor classes of degree zero. It cannot be constant. Section 4 turns the outward trip into a finite map to the Jacobian of $Y$, which we can identify with $Y$ using a point at infinity.
+\end{panel}
+\takeaway{Infinitely many rational points on $X$ force infinitely many on $Y$. Their $j$-values need not agree.}
+
+\plate{5}{THE RATIONAL TEST}{Only three ratios let a pair survive}
+{Return to rational marks and the exclusions on plate 1. For $r$ independent products modulo squares the largest possible relative degree is $2^{8r}$.}
+\begin{panel}
+\sub{Which pairs pass?}{from the paper}
+A single surviving factor gives a conic with a rational point, hence infinitely many exceptions. For two factors, Section 4 reduces infinitude to the quartic or its twist. The twist $y^2=-3q_a(x)q_b(x)$ has no real points.
+\gap
+Proposition 5.1 gives all rank-zero ratios. Fix $a=1$ and vary $b$.
+\startfig
+\begin{tikzpicture}
+\draw[secondary,->] (-5,0)--(4.7,0) node[right] {$b$};
+\foreach \x/\lab in {-4.5/-3,-1.5/-1,-.5/{-\frac13}}{
+ \point{\x}{0}
+ \node[above=5pt] at (\x,0){$\lab$};}
+\draw[secondary] (0,-.12)--(0,.12) node[below=6pt] {$0$};
+\hole{3}{0}\node[above=5pt] at (3,0){$2$};
+\draw[cobalt] (-4.5,-.32)--(-4.5,-.72)--(-.5,-.72)--(-.5,-.32);
+\node[cobalt] at (-2.5,-1.22){rank zero};
+\node[red] at (3,-1.22){positive rank};
+\end{tikzpicture}
+\stopfig
+\captionline{The three solid points exhaust rank zero. The ring marks the example on plate 2.}
+\gap
+Theorem 1.1 tests for full degree outside a finite set. Cancel squares in every combination. Reject a singleton. Accept a pair only for a ratio $-1$, $-3$ or $-1/3$. Larger supports add no further test.
+\end{panel}\hfill
+\begin{panel}
+\sub{Change one mark}{exact example}
+Keep the two products on plate 3. We can change the answer without changing a single dot in the diagram.
+\startfig
+\begin{tikzpicture}
+\foreach \y/\b in {3.85/2,.45/-1}{
+ \foreach \i/\a in {0/4,1/5,2/1,3/\b}{\node at (1.65*\i,\y+.88) {$\a$};}
+ \markrow{\y}{cobalt}{0,0,1,1}
+ \draw[secondary!55] (2.8,\y-.49) rectangle (5.45,\y+1.33);}
+ \node[anchor=west,red] at (6,4.45){$1/2$ fails};
+ \node[anchor=west] at (6,3.8){Infinitely many drops};
+ \node[anchor=west,cobalt] at (6,1.03){$-1$ passes};
+ \node[anchor=west] at (6,.38){Finitely many drops};
+\end{tikzpicture}
+\stopfig
+\captionline{The columns name the marks. The dots show the only pair left by multiplication. The two original rows each have weight three.}
+\gap
+Both lists satisfy the exclusions on plate 1 by substitution into $J$. In the second list all sixteen independent signs are available outside a finite set. The proof leaves that set undetermined.
+\end{panel}
+\takeaway{The dots tell us which pairs to inspect. Arithmetic decides which of them cost us a sign infinitely often.}
+\end{document}

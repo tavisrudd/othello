@@ -1045,3 +1045,11 @@ paper_ids = ["sym5_griffiths_certificates"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "projective-nine-signs"
+source = "papers/projective-nine-signs"
+paper_ids = ["projective_nine_signs"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
