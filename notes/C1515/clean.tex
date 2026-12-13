@@ -1,13 +1,8 @@
 \section{A basis within two exchanges of one half}\label{sec:clean}
 
 Suppose first that every bit in \eqref{eq:bit} is correct.
-The map from edge bits to the table of all such readings is the
-binary inclusion matrix of pairs in $d$-sets, with rows indexed by
-the sets. Its rank $D$ is classical. In the inclusion rank formula
-\cite[Theorem~1]{jolliffe}, the terms of indices zero and one drop
-out because $\binom d2$ and $d-1$ are even. The term of index two
-contributes $\binom n2-n$. We give a direct choice of basis and an
-inverse that takes linear time in the number of readings.
+We construct a basis attaining the rank bound and an inverse
+that takes linear time in the number of readings.
 
 \begin{theorem}\label{thm:clean}
 Let $n=2d$ with $d\ge5$ and $d\equiv1\pmod4$. Exactly $D$ clean

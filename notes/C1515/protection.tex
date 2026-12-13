@@ -1,7 +1,7 @@
 \section{Protecting distinct queries}\label{sec:protection}
 
 We prove Theorem~\ref{thm:robust}. Let $G$ be the $N$ by $d$
-matrix of a binary linear code with $N=O(d)$, admitting a decoder
+matrix of a binary linear code with $N\le64d$, admitting a decoder
 that corrects fewer than $N/64$ bit errors. We give an elementary
 construction below. For each matching, take every ordered pair of
 rows of $G$ as the two directions in \eqref{eq:cube}, viewing
@@ -28,13 +28,9 @@ at different positions of the codeword.
 There are at most $28N^2$ queries across all seven matchings.
 When $2^d>112N^2$, testing the first $112N^2+1$ candidate bases
 therefore suffices at each step. All choices can be made before
-any measurement. Fix the order of matchings and process array
-positions in row order. Throughout the construction enumerate
-bit strings and coefficient lists lexicographically, take the first
-available choice, break ties in that order and set free variables
-in linear solves to zero.
+any measurement.
 
-By \eqref{eq:bit}, an additive trace error strictly below $16$
+By \eqref{eq:trace} and the rounding rule, an additive trace error strictly below $16$
 in absolute value leaves the bit unchanged. Count every other
 reading as possibly corrupted. If the fraction corrupted is strictly
 less than $1/(28\cdot4096)$, fewer than $N^2/4096$ entries can
@@ -48,6 +44,29 @@ $N$ by $d$ array agrees with $GA$ outside those rows. Decoding
 each of its $d$ columns therefore recovers $A$ exactly. Repeat
 for all seven matchings and solve for $X$ by Lemma~\ref{lem:seven}.
 
+\subsection{The remaining sizes}
+
+At $d=64$ we have
+$2^d>112(64d)^2$, and $2^d/d^2$ increases thereafter. Thus the
+case $2^d\le112N^2$ occurs only for $d<64$. For these sizes take
+the coordinate pairs above the diagonal in \eqref{eq:cube} at base
+zero for each matching, querying each distinct set once. The list
+has at most $28\binom d2<28\cdot4096$ sets, so the same strict
+fraction permits no corrupted answers. Lemma~\ref{lem:seven} applies
+directly.
+
+In both cases the list has length $O(n^2)$. Its construction,
+binary decoding and final linear solve take polynomial time in $n$,
+apart from reading and rounding the supplied data. The list depends
+only on $d$, so the guarantee holds for every signing and every
+allowed pattern of errors.
+
+Fix the order of matchings and process array
+positions in row order. Throughout the construction enumerate
+bit strings and coefficient lists lexicographically, take the first
+available choice, break ties in that order and set free variables
+in linear solves to zero.
+
 \subsection{A binary code of linear length}
 
 We use concatenation~\cite{forney} with a Reed--Solomon outer
@@ -56,7 +75,7 @@ code~\cite{rs}. Put
  k=\lceil\log_2(2d)\rceil,\qquad h=\lceil d/k\rceil,\qquad
  L=16k,\qquad N=2hL .
 \]
-Pad the $d$ input bits by trailing zeros to $hk$ bits and read
+Since $k\le d$, we have $N=32hk\le64d$. Pad the $d$ input bits by trailing zeros to $hk$ bits and read
 them as $h$ symbols in $\mathbb F_{2^k}$ in a fixed binary basis.
 Use these symbols as coefficients in increasing degree of a
 polynomial $p$ of degree below $h$. Evaluate at $2h$ distinct
@@ -101,21 +120,3 @@ $p$. Remove the padding to obtain the $d$ bits. On failure of a
 solve, division, degree check or padding check return the zero
 word. This gives a deterministic row or column decoder even on
 inputs beyond its guarantee.
-
-\subsection{The remaining sizes}
-
-Since $k\le d$ we have $N=32hk\le64d$. At $d=64$ we have
-$2^d>112(64d)^2$, and $2^d/d^2$ increases thereafter. Thus the
-case $2^d\le112N^2$ occurs only for $d<64$. For these sizes take
-the coordinate pairs above the diagonal in \eqref{eq:cube} at base
-zero for each matching, querying each distinct set once. The list
-has at most $28\binom d2<28\cdot4096$ sets, so the same strict
-fraction permits no corrupted answers. Lemma~\ref{lem:seven} applies
-directly. In particular this fraction alone promises no correction
-at ten vertices.
-
-In both cases the list has length $O(n^2)$. Its construction,
-binary decoding and final linear solve take polynomial time in $n$,
-apart from reading and rounding the supplied data. The list depends
-only on $d$, so the guarantee holds for every signing and every
-allowed pattern of errors.

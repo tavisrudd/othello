@@ -14,12 +14,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much of a symmetric sign matrix can we recover by reading
+How much of a symmetric sign matrix with zero diagonal
+can we recover by reading
 the fourth spectral moment on half its indices at a time?
 For order $n=2d$ with $d\ge5$ and $d\equiv1\pmod4$, a deterministic
 nonadaptive list of $O(n^2)$ distinct principal submatrices suffices
 even when an adversary corrupts a fixed positive fraction of the
-readings. The matrix has zero diagonal. Recovery takes polynomial
+readings. Recovery takes polynomial
 time up to switching and global reversal. One bit per rounded
 trace suffices. In this binary model the exact clean cost is
 $D=\binom n2-n$, attained using at most two exchanges from a
@@ -68,16 +69,18 @@ containing both endpoints to 164. We will derive these numbers
 below. Now allow all the signs to vary. The clean decoder uses
 35 bits and accepts every possible word, so it cannot detect even
 one flipped bit. Reading all 252 halves instead gives twenty
-disjoint votes per coefficient and corrects nine arbitrary bad
+disjoint votes on each required parity of the four edges between
+two pairs of labels. This corrects nine arbitrary bad
 readings (Proposition~\ref{prop:vote}).
 
-Three budgets arise from the same reduction of a trace to an edge
-parity. Section~\ref{sec:clean} attains the binary rank by local
-exchanges. Section~\ref{sec:matchings} shows that seven families
-of halves suffice to determine every sign up to the two symmetries.
-Section~\ref{sec:protection} protects those families against a
-constant fraction of errors. Section~\ref{sec:checks} returns to
-the clean basis when only a fixed number of errors need correction.
+The common operation is to change two choices independently.
+Each trace gives an edge parity. Summing the four parities cancels
+every edge except those joining the two changes. In the clean
+basis of Section~\ref{sec:clean} we reuse the same starting half.
+With faulty data that reuse is dangerous. Sections~\ref{sec:matchings}
+and~\ref{sec:protection} let us move each test to fresh halves
+without changing its value. Section~\ref{sec:checks} shows how few
+additional checks suffice for a fixed error budget.
 All query counts charge for distinct halves. The binary operation
 counts start after acquisition and rounding.
 
