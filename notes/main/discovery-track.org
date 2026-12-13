@@ -55,3 +55,27 @@ density could invalidate this forecast.
 
 Evidence · Reasoned derivative bound. Untested outside C1510.
 Status · Open lead.
+
+* 2026-12-13 · A collision statistic from a stopped comparison
+:PROPERTIES:
+:ID: org:01a2707f-c967-73ef-8827-845f14a3b32b
+:ADDED: [2026-12-13 Sun 10:42]
+:END:
+Provenance · [[file:../C1524/2026-12-13-variance.org::*Sharper derivative for rare items][C1524 reciprocal expansion]], 0c9dc2082.
+I was bounding a derivative, not looking for a way to measure
+agreement between two ranked outputs with limited access.
+
+For two sets X,Y of size r, read X in uniform random order until
+the first failed membership query against Y. Let L count successes
+before stopping, including L=r if all match. Given the sets,
+E[(L+1)/(r+1)] = 1/(1+|X∖Y|) by the first position of a uniformly
+placed failure. This also works with dependent sets. The rare-item
+calculation implies that independent weighted samples with all
+rates ≤p require at most 1/(1−p) expected queries by summing
+the prefix success bounds. A very long successful prefix might
+instead flag dependence between ostensibly independent replicas.
+
+Discriminator · Shared high-rate items can also make runs long.
+Does conditioning on reported inclusion rates allow a useful
+dependence test when the second system exposes only membership?
+Evidence · Reasoned identity. The diagnostic is an open lead.
