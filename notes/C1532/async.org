@@ -1,0 +1,170 @@
+#+title: C1532 · Late exact answers as feedback on the next tick
+
+* The physical error and the numerical defect
+:PROPERTIES:
+:ID: org:01a270a6-6982-7060-9659-403c91410f3c
+:ADDED: [2026-12-13 Sun 11:24]
+:END:
+Use the fixed linear Fisher model and C norm in [[file:modes.org][the two-mode contract]].
+Let u_t be the physical score error on the quotient. The sensor
+delivers a delayed residual \(g_t=C u_{t-1}+n_t\). The exact
+answer *for that report* is \(z_t=C^{-1}g_t\). It can differ
+from the true delayed error by \(C^{-1}n_t\). Let f_t be the
+result actually chosen for the nominal command by its cutoff,
+either certified approximate or timely exact. Define
+\(\delta_t=z_t-f_t\). A late checked solve reveals δ_t for
+that snapshot even if the state has changed since. Until then
+require a certificate \(\|\delta_t\|_C\le D_t\), for instance
+from the true residual in the two-mode contract.
+
+Apply the command f_t+c_t, including a correction for known
+past error. The actuator and unmodeled motion contribute ξ_t.
+At γ=3/8 compare to an ideal loop y started at the same pair
+of states with exact sensing, actuation and solves. Their common
+known forcing cancels. With d_t=u_t−y_t the difference obeys
+\[
+ d_{t+1}=d_t-\gamma d_{t-1}-\gamma c_t+
+             \gamma\delta_t+\omega_t,\qquad
+ \omega_t=\xi_t-\gamma C^{-1}n_t .
+\]
+Here d₋₁=d₀=0. An additive bound
+\(P_t\ge\|\xi_t\|_C+\gamma\|n_t\|_{C^{-1}}\)
+is sufficient for ω_t. The ideal loop is a benchmark and need
+not be observed. Only the δ part is revealed by later computation.
+A receipt for execution or a state observation may refine ω.
+For this calculation actions are unconstrained or the specified
+correction lies within a checked feasible set. The uncertainty
+bounds must hold for the applied command. See [[file:uncertain.org][the actuator example]]
+when the outcome radius itself depends on the chosen command.
+
+* What is optimal at the next deadline?
+:PROPERTIES:
+:ID: org:01a270a6-6982-7060-9659-403befa395d9
+:ADDED: [2026-12-13 Sun 11:24]
+:END:
+Use worst absolute tracking distance in C norm at the *next*
+tick. At decision time t collect known contributions to
+\(d_t-\gamma d_{t-1}+\gamma\delta_t+\omega_t\) into m_t.
+Suppose the remaining possibilities form a ball of radius R_t.
+Then
+\[
+ \max\|d_{t+1}\|_C=\|m_t-\gamma c_t\|_C+R_t .
+\]
+Equality follows by aligning an allowed disturbance with the
+center displacement. Without constraints the unique minimizer
+is c_t=m_t/γ. For a nonempty closed convex feasible action set
+project f_t+m_t/γ onto it in C norm and subtract f_t. If only
+an outer ball is known this minimizes its certified bound.
+Correlations, stale information or hard constraints can make
+the true feasible set smaller. A finite set of compatible
+scenarios instead gives a smallest enclosing ball problem for
+the correction center, constrained to the allowed commands.
+Include the full state and continuation checks separately.
+
+For a single missed correction with all older numerical errors
+cleared and zero physical disturbances, d_{t+1}=γδ_t. If that
+packet returns by the next cutoff, add δ_t to f_{t+1}. This
+cancels its known contribution to d_{t+2}. The delay line still
+contains d_{t+1}. When the next nominal direction is exact and
+no new error occurs, add −γδ_t at t+2 to cancel that echo.
+Replaying the old entire z_t is not this correction.
+
+The loss matters. To minimize the next two-state Lyapunov norm
+with known d_t,d_{t−1} and a centered current uncertainty ball,
+target d_{t+1}=d_t/2 instead of zero, since the squared norm is
+\(\|d_{t+1}-d_t/2\|_C^2+\|d_t\|_C^2/8\).
+The same single late packet then calls for half the first
+correction. Neither rule claims optimal future utility or
+authorizes a correction that violates a current safety margin.
+
+* Background solves can finish out of order
+:PROPERTIES:
+:ID: org:01a270a6-6982-7060-9659-403aa08bc200
+:ADDED: [2026-12-13 Sun 11:24]
+:END:
+Let h₀=h₁=1 and h_j=h_{j−1}−γh_{j−2} for j≥2. Unroll the
+difference equation. At deadline t, the center above includes
+all previously applied corrections and the known defects:
+\[
+ m_t=-\gamma\sum_{i<t} h_{t-i} c_i+
+            \gamma\sum_{i\le t,\ {\rm known}} h_{t-i}\delta_i .
+\]
+Here leave physical uncertainty centered at zero, with no
+assumption that it has zero statistical mean. For timely exact
+f_t the current defect vanishes. If a current defect is already
+known it enters once. Keep IDs and do not count a late result
+twice. Previously known contributions can be updated by the
+same order-two recurrence, adding each new packet at its age.
+With unconstrained cancellation the remaining error obeys
+\[
+ \|d_{t+1}\|_C\le
+ \gamma\sum_{i\le t,\ {\rm unknown}}|h_{t-i}|D_i
+              +\sum_{i\le t}|h_{t-i}|P_i .
+\]
+Use the triangle inequality, or take equality as a worst case
+for independent full balls with no other constraints on the
+history. The controller can retain a conservative tail for
+discarded packets, never treating missing work as completed.
+For constant bounds D,P the right side is at most
+\((\gamma D+P)\sqrt3/(1-\sqrt\gamma)\), since
+\[
+ h_j=(\sqrt\gamma)^j\sin((j+1)\theta)/\sin\theta,\qquad
+ \cos\theta=1/(2\sqrt\gamma),\quad \sin\theta=1/\sqrt3 .
+\]
+Thus the strip of possible tracking errors has a finite width
+even when no additional answers arrive, conditional on the
+uniform defect and physical bounds. If every missed exact solve
+finishes by the very next decision the numerical contribution
+is at most γD_t. For a fixed missed tick i, the reduction in
+this additive uncertainty budget from resolving it at t is
+γ|h_{t−i}|D_i. This prices a single next-decision certificate
+when the correction is feasible and all else is held fixed.
+It is not a complete scheduler for a shared processor.
+
+** Relative errors can be closed without a fixed state bound
+:PROPERTIES:
+:ID: org:01a270a6-6982-7060-9659-4039d960c17e
+:ADDED: [2026-12-13 Sun 11:24]
+:END:
+Suppose the verified solve error is at most one third of
+\(\|z_t\|_C\). Let Y bound the entire ideal trajectory, N bound
+the sensor error in inverse C norm, and P bound physical terms.
+For every finite horizon let H bound the maximum deviation so
+far, taking the actual maximum including the current endpoint.
+Then \(D_i\) can be taken as \((Y+H+N)/3\) in the analysis.
+The inequality on the maximum gives
+\[
+ H\le L\{\gamma(Y+H+N)/3+P\},\qquad
+ L=\sqrt3/(1-\sqrt{3/8}).
+\]
+Since Lγ/3<.56 this bounds H uniformly by
+\(L(\gamma(Y+N)/3+P)/(1-L\gamma/3)\).
+The argument is pathwise, including arbitrary completion order.
+It requires the additive physical model and feasible unconstrained
+cancellation at every deadline. A resource-limited controller
+must check these separately. The result bounds distance to a
+specified delayed reference, not cumulative realized service.
+A common bias in observations may persist forever.
+
+* Opus controls and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a6-6982-7060-9659-4038bd968173
+:ADDED: [2026-12-13 Sun 11:24]
+:END:
+Test timely exact, one missed tick with its two corrections,
+delayed out-of-order completion and permanent cancellation.
+Report the current error separately from the delayed coordinate.
+With γ=3/8, h₂=5/8, h₃=1/4, h₄=1/64 and h₅=−5/64.
+A stale packet can have almost no value now and more value
+one tick later. Its correct sign can reverse. Compare against
+always finishing the oldest task. Accounting must include
+reservations for the next sensor update, proof and dispatch,
+memory, cancellations and unused completed results.
+
+The one-tick echo and sign reversal follow from the same
+characteristic polynomial as the delayed controller. The
+remaining uncertainty after a verified late result comes from
+the observation and physical execution model. A finite-horizon
+objective with constraints and changing inference needs the
+joint model in [[file:uncertain.org][the uncertainty contract]]. There is no general
+claim that every stale computation should finish.
