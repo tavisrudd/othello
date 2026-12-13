@@ -51,3 +51,5 @@ hypotheses and practitioner claims distinct. No training or product edits.
 [[file:2026-12-13-rings.org][Every neighbor agrees]] · [[file:sources.org][Primary sources]].
 
 [[file:transfer.org][Norm-controlled transfer]] · [[file:sources.org::*Decoder comparison · follow-up on 13 December][decoder comparison]].
+
+[[file:astra-geometry.org][Geometry referee]]. Accepted the scale correction and added the fixed-margin control, separate caps and sharpness. [[file:controls.org][Empirical controls]] · [[file:two-supports.org][Two-support obstruction]].

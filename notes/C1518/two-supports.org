@@ -1,0 +1,70 @@
+#+title: C1518 · Two training sets can require two new features
+#+date: 2026-12-13
+
+* A change in the labeled examples changes the answer
+:PROPERTIES:
+:ID: org:01a26fdf-f2b0-728a-b82c-ef71613b9f0e
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Consider two disjoint episodes. In each, two labeled support rows
+are used for ridge regression with penalty one, then the fitted
+predictor is evaluated on two query rows. The score is half the
+squared Frobenius distance to a teacher's matrix mapping support
+labels to query predictions. Equivalently use the two columns of
+the identity as targets on the support. The initial student has
+zero kernel. Both episodes must use the same appended features
+from a two-column dictionary U with a metric 0 ≤ Θ ≤ I. The
+added kernel is UΘUᵀ. One new scalar feature means rank at most one.
+
+Take the query dictionary to be I in both episodes. In the first
+let the support dictionary be V₁=diag(1,√3), and in the second
+V₂=diag(√3,1). The teacher prediction matrices are
+
+  D₁=diag(1,−1/√3),   D₂=diag(−1/√3,1).
+
+A single teacher realizes these on disjoint rows. Give each support
+identity features and each query block 2D_j. The ridge inverse on
+either support is I/2.
+
+* One feature always hurts at least one objective or leaves it unchanged
+:PROPERTIES:
+:ID: org:01a26fdf-f2b0-728a-b82c-ef7012ef5441
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+The student's matrix in episode j is
+
+  A_j = Θ V_jᵀ (I+V_j Θ V_jᵀ)⁻¹.
+
+For Θ=vvᵀ this equals vvᵀ V_jᵀ/(1+‖V_j v‖²). Consequently
+⟨D_j,A_j⟩ has numerator v₁²−v₂² on the first episode and its
+negative on the second, both with positive denominators.
+Strict improvement requires ⟨D_j,A_j⟩ > ‖A_j‖²_F/2 in each.
+No such v exists, even without the metric cap.
+
+* Two features improve both
+:PROPERTIES:
+:ID: org:01a26fdf-f2b0-728a-b82c-ef6fa3edc08c
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Set Θ=I. Then A₁=diag(1/2,√3/4) and A₂ reverses these entries.
+In either case ⟨D_j,A_j⟩=1/4 and ‖A_j‖²_F=7/16. The loss falls
+by exactly 1/32 on both. In fact for Θ=tI the gain is
+
+  t/(1+t) − t/(1+3t) − (t²/2)[(1+t)⁻²+3(1+3t)⁻²].
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fdf-f2b0-728a-b82c-ef6e42758003
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+The first derivatives for the two objectives cancel at zero.
+So do the quadratic terms on the isotropic ray. On a common
+denominator 2(1+t)²(1+3t)² the numerator simplifies to 4t³.
+Thus every t in (0,1] improves both objectives. An infinitesimal
+first-order rejection would miss even these arbitrarily small
+improvements. A common support in the one-feature theorem has a
+real role. Sharing only the dictionary and penalty does not suffice.

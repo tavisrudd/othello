@@ -141,3 +141,21 @@ last interval ending at one without evaluating the singular endpoint.
 Thus the largest sampled eigenvalue underestimates D² by at most
 mesh times R² ‖K‖_op, plus any certified eigensolver error.
 This exact per-head test does not produce a common linear map.
+
+* Sharpness at fixed head norm · referee observation
+:PROPERTIES:
+:ID: org:01a26fe0-2388-707d-8bd7-27a1720ac768
+:ADDED: [2026-12-13 Sun 07:48]
+:END:
+
+On the circle the residual Gram matrix has rank one, so the
+spectral bound equals the Frobenius bound at the least-squares
+scale. Put h=δ₀/sqrt(1+δ₀²). The unit vertical teacher head has
+logits ±h. Even without a student cap the best squared residual
+per row is h², because the sign vector is orthogonal to all student
+columns and the constant. At fixed n the teacher Gram norm divided
+by n stays bounded away from zero as h tends to zero. The power
+1/2 on 1−c² therefore cannot be increased uniformly. The loss gap
+to the zero student logit is log 2 minus binary entropy at sigmoid(h).
+Its derivative in h is h sigmoid(h)(1−sigmoid(h)), giving h²/8+O(h⁴).
+Thus the curvature constant on mean squared error is sharp as well.
