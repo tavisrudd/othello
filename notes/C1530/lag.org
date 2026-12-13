@@ -1,0 +1,116 @@
+#+title: C1530 · One approximate Fisher step can be safer than a full late correction
+
+* A delay guarantee that allows a different solve on every call
+:PROPERTIES:
+:ID: org:01a27099-cead-727f-810a-5dbf26d7de86
+:ADDED: [2026-12-13 Sun 11:10]
+:END:
+Consider a fixed interior mean target x*, corresponding to scores
+β* modulo constants. Write x(β) for the fixed-size mean and
+A(β)=∂x/∂β for its Fisher covariance on the quotient. Work first
+with the linearized model A=A(β*), positive definite there.
+Use the A norm throughout. Assume the residual arrives one full
+round late. At round t let u,v be the current and previous score
+errors. The exact inverse correction for the previous residual
+would be v. Suppose the controller returns w with
+\[
+                    \|w-v\|_A\le e\|v\|_A+b_t .
+\]
+This allows nonlinear, time-varying, adversarial error within
+the certificate. There need not be a common inverse matrix.
+The controller subtracts γw from the current score. A target
+move or additive actuator perturbation after this step has
+norm bounded by a_t.
+
+At γ=3/8, even e=1/3 permits strictly contracting delayed dynamics.
+For comparison, at γ=1 an exact delayed correction has period
+six in the nonzero linear modes. More accuracy in the direction
+alone cannot repair that gain choice.
+
+* A two-state energy
+:PROPERTIES:
+:ID: org:01a27099-cead-727f-810a-5dbe3937a254
+:ADDED: [2026-12-13 Sun 11:10]
+:END:
+For 1/4<γ<1 set
+\[
+ V(u,v)=\|u\|_A^2-\langle u,v\rangle_A+\gamma\|v\|_A^2
+       =\|u-v/2\|_A^2+(\gamma-1/4)\|v\|_A^2.
+\]
+This is a squared norm and V(u−γv,u)=γV(u,v). With W=√V,
+the triangle inequality gives
+\[
+ W_{t+1}\le q W_t+\gamma b_t+a_t,\qquad
+ q=\sqrt\gamma+\frac{\gamma e}{\sqrt{\gamma-1/4}} .
+\]
+For γ=3/8 and e=1/3 this is (√6+√2)/4<1. Thus a bounded
+additive error budget B on γb_t+a_t gives
+\(W_t\le q^t W_0+B(1-q^t)/(1-q)\).
+For moving targets use v relative to its own past target and
+the previous residual with that same target. Charge the next
+target displacement in a_t. This conclusion assumes the same
+metric and directional certificate at every step.
+
+The [[file:../C1523/extremes.org::*Exact one- and two-step suprema][one-step Fisher bound]] gives e≤1/3 in exact arithmetic
+from a zero solve guess, even though the CG steplength depends
+on the right side. The preconditioner uses the Fisher comparison
+credited in [[file:../C1523/sampling.org::*A direct match][C1523]]. In a numerical implementation verify the
+relative solve error with [[file:../C1525/direct.org::*Opus comparison and stop rules][true residual enclosures]]. A zero
+residual input should return zero. A nonzero absolute solve
+floor enters b_t. Do not infer e from a recursive residual.
+For a uniform stability margin any e≤.35 works since
+√(3/8)+.35(3/8)√8<1.
+
+* Local nonlinear transfer with explicit slack
+:PROPERTIES:
+:ID: org:01a27099-cead-727f-810a-5dbd9534f954
+:ADDED: [2026-12-13 Sun 11:10]
+:END:
+For the true mean map at a stale score β*+v let C=A(β*+v)
+and z=C⁻¹(x(β*+v)−x*). Assume throughout the score segment
+\[
+             (1-\delta)A\preceq A(\beta^*+tv)
+                       \preceq(1+\delta)A,\quad 0\le t\le1 .
+\]
+Then
+\[
+ \|z-v\|_A\le\frac{2\delta}{1-\delta}\|v\|_A .
+\]
+Indeed integrate the Hessian difference from C along the segment
+and invert C in A-normalized coordinates. A solve with
+\(\|w-z\|_C\le e_0\|z\|_C\) therefore supplies the required e with
+\[
+ e\le d+e_0\sqrt{\frac{1+\delta}{1-\delta}}(1+d),
+ \qquad d=\frac{2\delta}{1-\delta}.
+\]
+For δ=.004 and e₀=1/3 this is below .35. The local check
+can also allow e₀=.335. Let h=min(m,n−m). It suffices that
+h osc v≤log(1.004), since the log weight of a subset changes
+by a quantity of range at most h osc v. The likelihood ratios
+on the whole segment lie in exp(±h osc v). Apply these bounds
+to the minimum over constants of the mean squared deviation of
+each linear observable. This proves the covariance comparison
+including the lower bound because 1/1.004≥.996.
+
+For a fixed target, choose W₀ and B/(1−q) small enough that
+the whole W ball of the larger radius satisfies the segment
+test on v. Such a radius exists by norm equivalence on the
+fixed quotient, since A is positive definite. Induction now
+justifies the local estimate at every time. This is conservative
+and gives no global nonlinear claim. A sample residual can
+have a large inverse-Fisher norm for rare items. The pathwise
+hypothesis must be checked or replaced by a stochastic argument.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27099-cead-727f-810a-5dbc261c839c
+:ADDED: [2026-12-13 Sun 11:10]
+:END:
+The hidden state is the previous error. Including it in the
+energy converts a nominal rotation and contraction to a stable
+bound even for a changing solver. This is why a fixed-matrix
+linearization is unnecessary here. The example isolates gain
+from solve accuracy. It does not rank two gains by long-run
+service bias. Use the [[file:drift.org][colored input example]] and [[file:sampled.org][actual counts]]
+for that separate question. Optimal robust gain with variable
+latency remains open. No priority claim.
