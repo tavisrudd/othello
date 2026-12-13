@@ -1,0 +1,208 @@
+#+title: C1514 • Hand checks and direct controls for surviving-block-loss
+#+date: 2026-12-13
+
+* What to show
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-559054aa355d
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+Keep the [[file:../C1503/opus.org][nine-rack example]] at 98b03895c. Give the reader one more
+switch. Swap the physical locations of two fragments and leave all
+prices and all row vectors alone. The same seven-unit purchase
+survives loss of any individual row in either layout. It survives
+one rack loss only in the original. The new minimum costs ten.
+The scrambled singleton pilot also has a strong direct solution.
+
+These are hand arguments for [[file:index.org][C1514]] and [[file:~/src/ergodis-private/notes/C1604/index.org][Ergodis C1604]]. They assume
+correct rows and one identified loss. Prices are synthetic. There is
+no benchmark, arithmetic acquisition claim or implementation here.
+
+* Replay the original
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-558fb36bceef
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+Let $m=r/2\ge2$. Use one pair of binary coordinates per index. The
+global racks A, B and C hold respectively all $x_i$, all $y_i$ and
+all $x_i+y_i$, for prices $1,1,p$ with $p\ge0$. Local racks
+$U_i,V_i,D_i$ repeat their respective rows at $2,2,3$. A record
+may be a whole string. The same linear calculation acts on every bit.
+
+For each pair two distinct directions give rank two. Deleting any
+of A, B, C from the triple leaves two such directions everywhere.
+The survivor ranks are $2m,2m,2m$. XOR the other two strings at
+each index to recover any missing one. In the [[file:../C1503/path.org::*A path of subspaces][cut test]] the path is
+$0,X,\Delta,0$ for X the x space and $\Delta$ the diagonal. The
+three equal sums at each step are respectively X, the whole space,
+and $\Delta$. Initial full rank is checked separately.
+
+- With C, the other racks must span rank $2m$ after its loss.
+  No one rack can. The least price is two, uniquely A and B.
+- Without C, fixing the choices of A and B separates the pairs.
+  With both global racks present, each pair needs either $D_i$
+  or both $U_i,V_i$, at least three. With only A, both $V_i,D_i$
+  are compulsory because they alone see $y_i$. These suffice with
+  A. Exchange x and y for only B. With neither global rack, all
+  three local racks are needed for each pair.
+
+Thus the four minima without C are $2+3m,1+5m,1+5m,7m$.
+The optimum is $\min(p+2,2+3m)$, with both displayed winners at
+$p=3m$. At $p=3m-1$ the costs for ranks 4, 6, 8, 10 are 7, 10, 13,
+16. For arbitrary prices on this layout use the eight choices of
+global racks. For each, test the eight local subsets per pair
+against every deletion incident to that pair and sum the minima.
+Ranks add over pairs. The universal quantifiers over failures and
+pairs commute, so a shared loss needs no independence assumption.
+
+For the nine-rack instance A and B cost two, give rank four and
+fall to rank two after either loss. A, B and $D_1$ cost five,
+also give rank four and fall to rank three on deleting A.
+Toggling $x_2$ preserves all survivors. Even adding $U_2$ for
+a total of seven fails on deletion of B, when $y_2$ is invisible.
+Buying both D racks with A and B works at eight.
+
+* Separate the price effect from the failure effect
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-558e2e5463a4
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+Each original rack contributes at most one row to a given pair.
+If some rack loss leaves a deficient pair, deleting its one row
+there already witnesses failure. The converse follows by monotonicity
+of rank. Even the two simultaneous missing x strings in the example
+therefore cannot distinguish row and rack resilience. Shared prices
+do matter. At $p=5$ each pair priced in isolation would choose
+A, B and its D for five. Merging those purchases costs eight
+once duplicate charges are removed. Joint optimization costs seven.
+
+Swap $x_2$ on A with $y_1$ on B. The local racks and C stay put.
+A now has both coordinates of pair one and B those of pair two.
+The multiset of purchased rows for A, B, C is unchanged. After
+losing A the survivors have rank three. Toggling both $x_1,y_1$
+leaves the surviving XOR unchanged. This is a null vector with
+support two, although every coordinate still appears somewhere.
+
+Fix the decision about C. For each pair let R denote its two-row
+rack. All remaining decisions now separate by pair.
+
+| C | R | Cheapest local additions | Cost including R, excluding C |
+|---+---+--------------------------+-------------------------------|
+| yes | yes | one of U, V | 3 |
+| yes | no | U and V | 4 |
+| no | yes | U and V | 5 |
+| no | no | U, V and D | 7 |
+
+With R, its loss requires two independent external rows. Without R,
+one surviving direction after a deletion is insufficient. With C
+present and R absent, D duplicates C, so U and V are both needed.
+Each displayed choice works under all losses. Consequently the new
+grouped optimum is $\min(p+6,10)$. At five the winner is A, B and
+all four U and V racks. Its cost is ten. A reader who tests only
+single rows still reports seven. C and at most one other
+rack give at most four rows, insufficient after a loss. Without C, each
+independent pair needs at least three rows, costing at least four
+with its two-row rack and seven without. A, B, C attain seven.
+
+* A direct competitor for every scrambled binary pilot
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-558d7e7b4259
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+Assume $r\ge2$ and the two full passes through the nonzero binary
+vectors. Preserve labels. The costs in any permutation consist of
+$r$ ones, one two, $2^r-2-r$ threes and $2^r-1$ fours.
+Every such permutation admits an optimum supported
+on a single spanning circuit. The following direct test certifies
+the price without enumerating all surviving subsets.
+
+1. Find a minimum price basis by increasing cost and denote its
+   price by $\beta$. For each price threshold greedy attains the
+   rank of the prefix, the most entries any basis can use there.
+   Summing the consequent lower bounds proves optimality.
+   Append the binary sum of the basis. It is nonzero and distinct
+   from its members by independence and $r\ge2$. A copy exists
+   for at most four. The unique dependence uses every row, so
+   deleting any row leaves a basis. This costs at most $\beta+4$.
+2. Every feasible purchase has at least $r+1$ rows. With at least
+   $r+2$ it contains a row costing at least three. Delete that row.
+   The rest contains a basis and at least one more row. Thus the
+   original price was at least $\beta+4$. Such a plan cannot improve
+   the first witness.
+3. At size $r+1$ test rank r and zero XOR of all selected vectors.
+   This is equivalent to survival. The nullspace of relations has
+   dimension one, and every coordinate must occur in the relation.
+   First check the unique set of $r+1$ entries costing less than
+   three. If it passes, it attains the absolute floor $r+2$.
+4. Any remaining strict improvement has a row priced at least three.
+   Delete a dearest row. The others form a basis, so by integrality
+   this row costs exactly three and the basis costs $\beta$.
+   Conversely any minimum basis whose XOR has a price-three copy
+   realizes $\beta+3$. Check for this possibility. If it fails,
+   the first witness at $\beta+4$ is optimal.
+
+In the common case of independent unit rows, step 4 takes one
+lookup since their basis is unique. With dependencies it is
+essential to consider ties. Here is a bounded exact version.
+
+Let a be the rank of the unit rows and b the rank after adding
+the price-two row. The rows costing at most three span. A proper
+hyperplane contains at most $2(2^{r-1}-1)$ available copies while
+there are $2^r-1$ rows priced at most three. Thus
+$\beta=a+2(b-a)+3(r-b)$. Equality requires exactly a units,
+the two if and only if $b>a$, and $r-b$ threes. Enumerate each
+independent a-subset of units and add the two where required.
+Call these b rows the prefix. To complete step 4 we need exactly
+$h=r+1-b$ price-three labels whose XOR equals the prefix XOR.
+Check the combined rank r on each hit. This criterion is exact
+by step 3. For $h>1$ split into halves by increasing label,
+match complementary XOR sums and require the last label of the
+first half to precede the first of the second. Include the empty
+half when appropriate. Many collisions can remain. Report the
+number of hits needing a rank test and the actual peak storage.
+
+| r | least possible b from copy count | largest h | threes | largest half-list size |
+|---+----------------------------------+-----------+--------+------------------------|
+| 4 | 2 | 3 | 10 | 45 |
+| 6 | 3 | 4 | 56 | 1540 |
+| 8 | 3 | 6 | 246 | 2450980 |
+
+Indeed $r+1\le2(2^b-1)$ and the last column is
+$\binom{2^r-2-r}{\lceil h/2\rceil}$ at maximal h. These are
+per-list bounds before filtering, independent of the digest.
+They give no wall-time estimate or assurance that all join pairs
+fit a budget. Retain the proposed stopping rules. This direct
+comparison exploits binary addition, a complete catalogue and
+the price profile. It says nothing comparable about arbitrary
+supplied blocks.
+
+* Remaining controls
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-558cecc0263a
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+- Unshuffled, the unit basis and its sum at two realize $r+2$,
+  including $r=2$. Six additional copies per vector at five
+  do not change this. Keeping the cheapest two equal spaces
+  preserves feasibility and optimum for a single loss. Replace
+  a lone copy by the cheapest, and any larger multiplicity by
+  two, leaving the direction through any one deletion. Keep
+  original labels for replay. This reduction applies to equal
+  whole purchases, never to individual rows within different racks.
+- For the supplied arithmetic rows the minors in order are
+  $-3,-5,6$, all nonzero modulo seven. The relation $(5,3,1)$
+  gives $(14,7)=0$ in the field. Two rows suffice without loss.
+  All three suffice and are necessary for a single erasure.
+  No arithmetic origin or validity follows from this check.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a271ba-4ddf-712f-b5ac-558b3b88d476
+:ADDED: [2026-12-13 Sun 16:26]
+:END:
+The ej and tt check asked whether the original comparison isolates
+shared outages and whether scrambling removes the cheap witness.
+The swap settles the first issue. The basis plus one completion
+and the exact tie search settle the second structurally. No
+mathematical gap remains for these controls. The actual digest
+instances, tie counts, running times and any crossover are for
+Opus. None was computed or assumed here.
