@@ -182,7 +182,7 @@ The vector $A$ has no prescribed point.
 
 \begin{lemma}\label{lem:diagonal}
 Write $a,b,c$ for the first three basis elements in the first chart.
-In direction $a+b$ retain just
+In direction $a+b$ use
 \[
  \{c,c+a+b\},\qquad \{c+a,c+b\},\qquad \{a,b\}.
 \]
@@ -339,6 +339,8 @@ hyperoval. Indeed $N$ lies on no conic chord, and the $q+1$ other
 points seen from any one point of this arc exhaust its pencil.
 For each point off the hyperoval list all pairs whose chords pass
 through it. A deletion drops just the pairs using deleted labels.
+In this section a full block asks for concurrence of all surviving
+chords in one such list.
 A \emph{completion} adds the missing labelled points to form an arc
 realizing every original list by concurrent chords.
 
@@ -436,11 +438,14 @@ diagonals of Section~\ref{sec:cube} force characteristic two.
 These are first-chart directions since translating preserves pairs.
 
 \emph{Choosing the other chords.}
-In either chart translate the surviving coordinates to a set $T$
-containing zero. Use the binary matrix of the nontrivial equations
+In each chart choose a surviving label as root and translate its
+coordinate to zero. Write $T$ for the translated set.
+Use the binary matrix of the nontrivial equations
 \eqref{eq:triple} on $M-1$ variables, one per nonzero element of $T$.
 By Lemma~\ref{lem:dense} its kernel consists of the restrictions of
-binary linear functionals on $\F$, of dimension $d$. Choose a basis
+binary linear functionals on $\F$. Since $|T|>q/2$, the set $T$
+spans $\F$ over $\bin$, so restriction preserves dimension $d$.
+Choose a basis
 of $M-1-d$ rows. Retain every root pair $\{0,x\}$, $x\ne0$, and
 for each chosen triple $x,y,z=x+y$ retain
 \[
@@ -505,6 +510,7 @@ Rescaling the last two coordinates by $\sigma(t_0)$ and $\sigma(t_0)^2$
 gives~\eqref{eq:model}. Conversely that model satisfies all the tests.
 \end{proof}
 
+\newpage
 \begin{proposition}\label{prop:cost}
 A choice of blocks forcing this classification over every field uses
 at least $M$ pair occurrences. A fixed choice on $\F^\times$ that
@@ -541,7 +547,8 @@ AI-assisted material, and assumes responsibility for all content.
 \begin{thebibliography}{9}
 \bibitem{BHP}
 J. Bamberg, T. Harris and T. Penttila,
-\href{https://doi.org/10.1515/jgth-2018-0028}{On abstract ovals with Pascalian secant lines}.
+\href{https://doi.org/10.1515/jgth-2018-0028}{On abstract ovals with Pascalian secant lines},
+\emph{J. Group Theory} \textbf{21} (2018), 1051--1064.
 \bibitem{BDP}
 P. Biondi, N. Durante and T. Penttila,
 \href{https://doi.org/10.1007/s00022-024-00720-x}{Harmonic ovals},
