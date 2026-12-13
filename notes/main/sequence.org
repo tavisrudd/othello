@@ -105,8 +105,8 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Resume [[file:../C1510/index.org][C1510]] with =ordered-reconstruction= and the separate
-=private-multisampling= paper, then [[file:../C1511/index.org][C1511]] before the next research test.
+Resume [[file:../C1510/index.org][C1510]] with the [[file:../C1510/ordered-reconstruction.pdf][ordered-reconstruction assembly]] and its guide.
+Then develop [[file:../C1510/2026-12-13-charter.org][private-multisampling]] separately, followed by [[file:../C1511/index.org][C1511]] before the next research test.
 [[file:../C1509/2026-12-13-review.org::*Release reads and disposition · 13 December][C1509 passed editorial review]]. [[file:../C1480/index.org][C1480]] owns the coordinated export.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
@@ -235,9 +235,12 @@ The earlier cards retain the proofs, examples, briefs and reviews.
    Credit He and Yu for repeated compression. Lead with the cost
    of losing eligibility even when the final weights can change.
    [[file:../C1508/index.org][C1508 arithmetic]] gates the retrieval example alone.
-2. [[file:../C1510/index.org][C1510]] · [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]]. Which missing signs can change
-   the answer? Follow [[file:../C1492/brief.org::*Updated lead after the cost proof][the cost proof]] through the continuous worst case.
-   Also test [[file:../C1516/astra-transfer.org::*Major comment][the lost common setting]] in an AI sampler.
+2. [[file:../C1510/index.org][C1510]] · [[file:../C1510/ordered-brief.org][ordered-reconstruction]]. Which one law best approximates
+   every setting? A short list of settings certifies the unavoidable
+   error. The binomial algorithm returns a law that attains it.
+   Use [[file:../C1516/astra-transfer.org::*Major comment][the lost common setting]] for a separate AI sampler demonstration.
+   In [[file:../C1510/2026-12-13-charter.org][private-multisampling]] the sampler has information but must
+   protect the entire input. Compare a known law with a sample.
 3. [[file:../C1511/index.org][C1511]] · [[file:../C1501/brief.org][radial-moment-inversion]]. Could an extra signal path
    be hiding in the noise? Show why five readings agree and the sixth
    distinguishes two fits. State which sharpness claims are proved.

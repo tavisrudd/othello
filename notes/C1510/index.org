@@ -39,9 +39,14 @@ When a detector saves the fact of each pulse but loses its sign, what distributi
 
 Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the linked decisions. Tavis approved the general theory and algorithm scope on 13 December 2026 for drafting under papers/ordered-reconstruction/. Opus owns implementation and timing.
 
-Current decision · [[file:2026-12-13-charter.org][private-multisampling · proposed companion]].
-Read [[*Proportional sampling · proof and review map][the updated proof and review map]] first for that question.
-The three-sign paper keeps its own question and brief.
+Tavis approved two distinct papers on 13 December. Work in this order.
+1. [[file:ordered-brief.org][ordered-reconstruction · brief]] · Which one law works best when the
+   setting is unknown? [[file:ordered-reconstruction.tex][Source]] · [[file:ordered-reconstruction.pdf][private assembly]] · [[file:ordered-sources.org][source audit]].
+   The general path theorem comes first. Three missing signs
+   illustrate the cost of imposing independence.
+2. [[file:2026-12-13-charter.org][private-multisampling · approved brief]] · How does joint accuracy
+   change when a private sampler sees a sample instead of a law?
+   Read [[*Proportional sampling · proof and review map][the updated proof and review map]] before assembly.
 
 * TODO Develop ordered-reconstruction from the missing-sign decoder
 :PROPERTIES:
@@ -68,14 +73,14 @@ worked calculation before manuscript use.
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare full outcomes with count states. Charge the exact conditional redraw. See [[file:../C1527/recovery.tex][the fixed three-slot case]].
 
 [[file:2026-12-13-bridge.org][13 December · proposed application and charter integration]].
-Keep the three-sign opening and the binomial bit bound. In the
+Use three signs after the general result and retain the bit bound. In the
 six-document example three policies mixed once tie the optimal
 count decoder. For N batches with a single lost setting, the
 [[file:2026-12-13-bridge.org::*How many independent components are necessary?][policy count proof]]
 and [[file:2026-12-13-bridge.org::*Exact replay cost and controls][exact replay controls]]
 are new private checks. Obtain an independent mathematical read,
-compare mixture results, then settle inclusion with Tavis. No draft
-approval or product change.
+compare mixture results, then settle inclusion with Tavis. The menu
+extension remains outside the approved manuscripts.
 
 Astra mathematical report on 7b2188c45 lines 1–299, followed by
 calibration against the proposed charter. Minor revision. The
@@ -174,7 +179,7 @@ Keep rigidity as an independent structural result.
 :ADDED: [2026-12-13 Sun 10:22]
 :END:
 
-13 December · Scope proposal only. C1510 remains started. The
+13 December · Approved companion scope. C1510 remains started. The
 comparison is between knowing the law and having one private input
 log. Protect the entire observed block. The release is scored
 jointly after averaging over the input. Fixed k, fixed ratio
@@ -209,7 +214,7 @@ the model and empirical upper comparison. Public randomness cannot
 evade the fixed-message lower bound without decoder side information.
 Astra checked the communication proof and its minimax qualification.
 No novelty verdict. These are extract reviews, not assembled reads.
-The [[file:2026-12-13-charter.org][revised brief]] leaves the author decision open.
+The [[file:2026-12-13-charter.org][revised brief]] records approval for drafting. Release remains separate.
 
 [[file:2026-12-13-two-routes.org][Best two-route demonstration]] · Fixed C=16 and λ=32.
 The displacement can be shifted freely in the uniform-interval
