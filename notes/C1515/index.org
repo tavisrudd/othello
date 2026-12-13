@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1515
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26fd0-9ac9-74c5-9327-0496439fb426
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:31]
+  Note: Connect the reviewed 35 and 252 reading controls to forty protected readings. Private evidence only, manuscript charter pending.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1515 — Develop balanced-trace-decoding from half-network measurements
 #+date: 2026-12-13
