@@ -1,0 +1,176 @@
+#+title: C1494 · What an attention summary is allowed to keep
+#+date: 2026-12-13
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c9a1177512
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Private writing comparison for [[file:2026-12-13-support.org][the support theorem]] and
+[[file:compression.org][feature matching]]. Five primary works, zero read at =full text=
+depth. All five passage checks are provisional. This is a positive
+comparison only. It makes no priority judgment.
+
+Open with the output and the allowed summary. The keys and values
+are fixed. One choice of positive masses on retained indices must
+work simultaneously throughout the query ball. The cost counts
+indices, with unrestricted precision in the masses. Fix key dimension
+h, value dimension d and query radius B before taking ε to zero.
+The relative asymptotic is uniform in the input length N. State
+separately that tied values replace the factor d by one.
+
+Here is a diagnostic example of my own. Use n≥2 equal-mass tokens,
+all with the same zero key. Give one value 1 and the rest 0. Every
+query returns 1/n. At error 1/(2n), deletion and renormalization
+must keep the exceptional token, and then 1/s−1/n ≤ 1/(2n) requires
+at least 2n/3 survivors. Two tokens with masses 1/n and 1−1/n are
+exact. A synthesized token could simply return 1/n. Even this scalar
+case separates three resource models. A bit budget would also have
+to price the encoded masses, indices and any access to the input.
+
+* Five passages for editorial calibration
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c846ed5d40
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+** Uniform approximation after deletion
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c7ed6bad0f
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Edo Liberty, Alexandr Andoni and Eldar Kleiner,
+[[https://arxiv.org/abs/2605.05602v1][Nearly Optimal Attention Coresets]]. Depth =partial=, preprint v1,
+§1 problem definition and (1), §3 Theorem 3, Theorem 7 statement
+on pp. 8–9 and opening of its proof. Cache key =arXiv:2605.05602=,
+SHA-256 =7d98f7bc9e2d34e0e4fae1ec219fa20ad8838bd2720b58caf776e672ad153305=.
+
+Their coreset evaluates ordinary attention on a subset. The halving
+argument controls exponential sums simultaneously on a ball.
+Theorem 7 concerns a subset algorithm succeeding with constant
+probability for each query. It assumes key and value dimensions
+greater than one, radius ρ≥2 and ε sufficiently small relative to the
+inverse square root of value dimension. Its minimum includes both
+a radius cutoff and a key-dimension cutoff. Quoting only the branch
+proportional to 1/ε would obscure those restrictions. Specify
+reweighting before comparing rates. A lower bound for deletion can
+fail for optimized masses, even on the very same input.
+
+** Kernel thinning and a lower bound that survives reweighting
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c65582127b
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Ofek I. Cohen, [[https://arxiv.org/abs/2609.06327v3][Query-Oblivious Coresets for Softmax Attention:
+Improved Bounds and Efficient Constructions]]. Depth =partial=,
+preprint v3, §1 definitions and (4), Theorems 1.1, 1.3 and 1.4,
+Lemma 3.5 and proof with the following halving recursion, §6 opening
+through the weighted mean calculation. Cache key =arXiv:2609.06327=,
+SHA-256 =0bc401f461720e9c326233d84e34304471df6feeb8629d02918505e562378387=.
+
+The centered keys and values have norm at most one in (4).
+A balanced signing controls the numerator, denominator and number
+of retained points. Lemma 3.5 propagates the denominator across
+halvings and bounds the normalized error. Theorem 1.3 gives a
+fixed-key-dimension signing bound for the scalar exponential sum.
+The main coreset guarantee is unweighted. Show exactly where the
+new construction changes the permitted actions. In the feature
+certificate mass moves along a linear dependence. In the output
+certificate the constraints themselves depend on the original law.
+
+Theorem 1.4(b) and §6 explicitly cover a relevant weighted obstruction.
+At zero query take d coordinate vectors with equal input masses.
+The minimum error on s≤d of them is √(1/s−1/d), even allowing new
+weights. To impose diameter one here, divide all values by √2, which
+divides this error by √2. Thus an order min(d,ε⁻²) obstruction
+already survives reweighting. It levels off at fixed d. Explain why
+the simplex lattice in the support proof needs many query locations
+to force an increasing number of atoms.
+
+** What finite positive cubature already gives
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c5b163fd8b
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Christian Bayer and Josef Teichmann,
+[[https://arxiv.org/abs/math/0502473v2][The proof of Tchakaloff’s theorem]]. Depth =partial=, preprint v2,
+Corollary 2 and Theorem 2 opening. Cache key =arXiv:math/0502473=,
+SHA-256 =58b258713c29a68c09f93d1d5f0bdff409f2804435ca1861133b9ded2c1ccb47=.
+
+Corollary 2 selects positive weights at original points of a
+full-measure set to reproduce a finite vector of integrals with at
+most as many nodes as coordinates. On a finite index set choose a
+basis of the feature rows including the constant. This immediately
+gives the rank upper bound of the feature certificate. It applies
+again once the original law is fixed and the cross-multiplied output
+derivatives are expressed as token columns. Credit the selection step
+explicitly. Explain the reduction from (1+d)M_p separate moments to
+1+dM_p constraints for the output, then distinguish sufficiency from
+the matching lower bound over all weighted subsets.
+
+** Analytic approximation and the logarithmic scale
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c48604c73e
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Yun Ma, Yihong Wu and Pengkun Yang,
+[[https://arxiv.org/abs/2404.08913v2][On the best approximation by finite Gaussian mixtures]].
+Depth =partial=, preprint v2, abstract, definition (1), Assumption 1,
+Theorem 1 and discussion of (4). Cache key =arXiv:2404.08913=,
+SHA-256 =e02e3e067ddf451f0dbdf40873cad0ecf5ee5b6bd388e2e89965cb7f62e5ef93=.
+
+For mixing laws on a fixed bounded interval of positive length they
+obtain order L/log L, L=log(1/ε), for the number of components under
+the specified mixture losses, including squared Hellinger. Their
+abstract identifies local moment matching and a low-rank lower-bound
+method. Definition (1) permits general atomic approximants. Use this
+as a precedent for the scale. The one-dimensional Gaussian mixture
+density loss and uniform error in normalized attention on a query
+ball require separate comparisons. Neither the leading coefficient
+nor the restriction to original tokens follows from the shared scale.
+
+** Streaming memory
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c3e18c67da
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Justin Y. Chen, Ying Feng, Piotr Indyk, Michael Kapralov, Ekaterina
+Kochetkova and Boris Prokhorov,
+[[https://arxiv.org/abs/2606.07205v1][Towards Tight Bounds for Streaming Attention]]. Depth =partial=,
+preprint v1, §1 discussion of bits, Definition 2.2, §2.1 discussion
+of Taylor moments, Theorem 7.1 statement. Cache key =arXiv:2606.07205=,
+SHA-256 =0636b951a3f9c660f6ba7cc6926bfbfea69aad4682486682ef5707fa20d76c3d=.
+
+Definition 2.2 asks for a probabilistic answer at each stream prefix
+with tolerance ε times the softmax vector norm times the Frobenius
+norm of the value matrix. Theorem 7.1 treats growing dimensions and
+links accuracy to stream length. They also describe summarizing a
+Taylor expansion by moments. State absolute Euclidean error and
+diameter normalization here. A support lower bound permits no
+conclusion against an unrestricted sketch. Conversely, a space lower
+bound needs an encoding argument and compatible quantifiers before
+it constrains support with exact real weights.
+
+* Coverage
+:PROPERTIES:
+:ID: org:01a26eb2-8b8c-7491-baf7-69c298ec5815
+:ADDED: [2026-12-13 Sun 02:18]
+:END:
+
+Web discovery on 13 December 2026 used public terminology, including
+
+- =arxiv attention coreset lower bound weighted subset softmax cache query=
+- =arxiv attention coreset kernel thinning lower bounds bounded key discrepancy=
+- =arxiv quadrature approximation moment matching bounded compact support Gaussian mixture lower bound log log=
+
+The five comparisons above use the shared cache PDF versions.
+Publication versions and proof appendices were not checked. No
+exhaustive search, citation enumeration, MathSciNet, zbMATH or Google
+Scholar coverage. No conclusion on priority for the sharp constants,
+the derivative counts, tied keys or the subset lower bound.
