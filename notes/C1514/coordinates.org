@@ -1,0 +1,244 @@
+#+title: surviving-block-loss • Coordinates for one ordered sweep
+#+date: 2026-12-13
+
+Private hand proof for [[file:index.org][C1514]]. Use the supplied order and the given
+finite field throughout. The construction is a minimal-span generator
+matrix argument. It does not choose the order or make a timing claim.
+
+* Result
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-7333d9bf1235
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+After reducing the input, three scans suffice to prepare a sequence
+of small matrices and masks. At a block of dimension $b_i$ the
+subspace work uses at most $d_{i-1}+b_i$ coordinates, where $d_j$
+is the dimension of the intersection of the spans of the first $j$
+offers and the remaining offers. This is computed from all offers,
+independently of the eventual purchase. The setup still reads the
+ambient coordinates. Prices, field operations and returning the
+answer have their own costs.
+
+* Two scans to expose the coordinates
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-73323af6caca
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+Write the supplied vectors as columns of a matrix with $r>0$ rows.
+Within each offer retain a basis drawn from its columns. Keep their
+original indices for reconstruction if needed. A zero offer is
+dispensable at nonnegative price. Discard it without merging equal
+nonzero offers. Let $G$ be the resulting $r$ by $N$ matrix, with
+$N=\sum_{i=1}^m b_i$. If $N<r$, reject.
+
+1. Start with an identity row transformation. Scan columns from
+   the left. In the transformed current column, if any as yet
+   unpivoted row is nonzero, swap one such row to the first
+   unpivoted position and use it to clear all rows below. Apply
+   the same operations to the transformation. The rows still
+   waiting are zero on the entire scanned prefix. Reject unless
+   there are $r$ pivots. The first nonzeros $\ell_j$ of the
+   transformed rows are now distinct and increasing in row order.
+2. Keep that transformation and scan from the right. Initially
+   every row awaits a right endpoint. At a column hitting some
+   waiting rows, choose the hit with greatest $\ell_j$. Clear
+   this column in the other waiting rows by adding multiples of
+   the chosen row, update the transformation, and record this
+   column as the chosen row's right endpoint $h_j$. Freeze that
+   row. A changed row received a row starting strictly later,
+   so its first nonzero stays fixed. All waiting rows remain zero
+   strictly to the right, and after this step also at the current
+   column. Invertibility forces every row eventually to be frozen.
+
+Call the final transform $D$. Each row of $DG$ has a distinct
+first and a distinct last nonzero. This allows internal zeros.
+An invertible change of ambient coordinates preserves all joins,
+intersections, ranks and loss tests. It also leaves ownership of
+each column intact.
+
+At a boundary after column $k$, including boundaries 0 and $N$,
+let $P,S$ be the spans of the full prefix and suffix in these
+coordinates. With $e_j$ the coordinate vectors,
+\[
+ P=\langle e_j:\ell_j\le k\rangle,\qquad
+ S=\langle e_j:h_j>k\rangle,\qquad
+ F=P\cap S=\langle e_j:\ell_j\le k<h_j\rangle .
+\]
+For the first equality the other rows restrict to zero and the
+indicated rows are independent on the prefix by their distinct
+first nonzeros. Thus the column span fills precisely this coordinate
+space. The second equality follows by reading from the right.
+At an offer boundary $\dim F=d_i$. No intermediate boundary
+inside a purchase is a decision point.
+
+* Feasibility before search
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-73315ba47b4e
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+After the rank test, reject exactly when some row interval
+$[\ell_j,h_j]$ lies inside one offer. That transformed row is a
+nonzero functional vanishing on every other offer. Even buying
+everything fails after losing this one. Omitting it also fails
+to span before a loss.
+
+Conversely, if buying everything fails after one loss, a nonzero
+functional annihilates the surviving columns. It yields a nonzero
+linear combination of rows supported entirely in the lost block,
+since the full matrix has rank $r$. The first nonzero of any such
+combination is the least first endpoint among participating rows.
+No cancellation is possible there. The analogous maximum rule
+holds for the last nonzero. Thus every participating row has its
+interval inside this block. If the test passes, buying everything
+is feasible. Nonnegative prices concern optimization only.
+
+In fact, deleting all columns of any interval $[a,c]$ drops
+rank by exactly the number of rows with $\ell_j\ge a$ and
+$h_j\le c$. Those rows form a basis of the combinations vanishing
+outside the interval, by the same extremal endpoint argument and
+independence of the rows. This gives every individual loss rank
+in a single scan of endpoints. It does not assert that the
+optimizer handles multiple losses.
+
+A further free split occurs at $d_i=0$. There $V=P\oplus S$,
+so spanning before and after a loss is equivalent to the separate
+conditions on the two sides. Their optimal prices add. For a zero
+summand the empty selection suffices.
+
+* Third scan and the local matrices
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-73300543b02b
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+For the next block, occupying columns $[a,c]$, use the following
+ordered coordinate list $E_i$.
+
+- Begin with the old boundary list $F$ after $a-1$.
+- Append the axes with first endpoint in $[a,c]$, in increasing
+  first-endpoint order. There are at most $b_i$ of these.
+- Mark every axis of this list with last endpoint in $[a,c]$.
+  Removing marked axes in stable order gives the next list $F'$.
+
+In particular $E_i$ consists precisely of axes with
+$\ell_j\le c$ and $h_j\ge a$. All transformed columns of this
+offer are supported there. Write $W$ for their span, $p_i$ for
+the length of $E_i$ and $J$ for its marked coordinates. Then
+$p_i\le d_{i-1}+b_i$. The suffix $S'$ after the block is obtained
+from the old suffix $S$ by removing $J$, and
+$S=W+S'$. For any subspace of the local list, intersection with
+$S'$ imposes zero on $J$.
+
+Emit the number of appended axes, the mark mask, and the $p_i$
+by $b_i$ matrix of these columns, with the block size and price.
+The input-order transformation is fixed after scan two. Compute
+only its indicated rows on these columns. An inverse table for
+last endpoints and stable compaction of the list suffice. First
+endpoints are already sorted. The recipient needs no ambient
+axis indices. If using a prescribed width cap, it suffices to
+emit its minimum with the next list length.
+
+* Using a record
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-732f8ebdf73b
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+Let $X$ span the purchased prefix. A possible completion requires
+$X+S=V$. Keep $A=X\cap S$ and the path cut $U$. The local path
+rule implies $U\subseteq X$ by induction from the left and
+$U\subseteq S$ by induction from any successful right end. Thus
+$U\subseteq A\subseteq F$. The initial lists and spaces are empty.
+
+- A skip needs $X+S'=V$. Under the old condition this is equivalent
+  to $A+S'=S$, or surjectivity of $A$ onto the marked coordinates
+  $J$. Indeed any decomposition of $s\in S$ as $x+s'$ has
+  $x\in X\cap S$. Also require $U$ to vanish on $J$. Keep that
+  cut and use $A'=A\cap S'$.
+- A purchase automatically gives $(X+W)+S'=V$. Use
+  $A'=(A+W)\cap S'$. To see the identity, if $x+w\in S'$ then
+  $x\in S$ since $w\in S$. A next cut $T$ must lie in $F'$
+  and obey $U+W=U+T=W+T$. All these sums lie in $E_i$, and the
+  rule forces $T\subseteq A'$. Check the width cap if present.
+
+For either update form a basis of $B=A$ or $A+W$. Take the kernel
+of the map from basis coefficients to marked coordinates, then
+write those combinations on the surviving coordinates. Merely
+dropping marked coordinates computes a projection and can give a
+false rank. For example, the span of $(1,1)$ has zero intersection
+with the second axis, although its projection fills that axis.
+
+A quotient at the new cut also needs only local coordinates.
+Reduce a basis of $A'$ by pivots of $T$ in $F'$ and retain the
+nonpivot coordinates of the remainders. These are coordinates of
+$A'/T$ in $F'/T$. A skip uses $T=U$. The stored cut and quotient
+basis recover the full $A'$ by adjoining the cut to any lifts.
+
+* Operation and bit costs
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-732e70d257e5
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+Let $M$ count all raw columns, $m_0$ the raw offers, and
+$L=\lceil\log_2 q\rceil$. Assume fixed-length field encodings,
+a supplied presentation with arithmetic cost $C(L)$ bit operations
+per field operation, and nonnegative binary prices with $B$ total
+input bits. Include the actual block headers and field presentation
+in the input size $I$, in bits. In particular the dense column
+payload is $MrL$ bits. A usual polynomial-basis presentation permits
+polynomial $C(L)$ by polynomial arithmetic and Euclidean inversion.
+No field construction is charged to this argument.
+
+- Ordinary incremental elimination within offers takes
+  $O(Mr^2)$ field operations. The two endpoint scans take
+  $O(Nr^2+r^3)$ more, applying the current $r$ by $r$ transform to
+  each column and updating it at most $2r$ times. On a full-rank
+  input $N\ge r$, so this is $O(Nr^2)$. The third scan needs
+  $O(\sum_i r p_i b_i)$ field operations. Here $p_i\le r$ as
+  well. The endpoint, mask and list work fits within
+  $O(m_0+Mr^2)$ elementary indexing operations.
+- With bit-cost random access and addresses of $O(\log(2+I))$
+  bits, a conservative total setup bound is
+  $O(I+(m_0+Mr^2)(C(L)+\mathrm{poly}(\log(2+I))))$ bit operations.
+  For the rank rejection, test $M<r$ before allocating a dense
+  transform. The three scans assume forward and backward access
+  to the reduced columns. One can spool them in $O(NrL)$ bits
+  plus boundaries. Scratch apart from input, spool and output
+  uses $O(r^2L+r\log(2+I))$ bits plus field arithmetic workspace.
+  Endpoint tables need only $r$ entries each. Prices can be
+  copied separately.
+- A sequential local table uses
+  $O(B+\sum_i[p_i b_i L+p_i+\log(2+b_i)+\log(2+p_i)])$ bits,
+  with self-delimiting lengths. This includes the optional local
+  cap. An original offer index map for removed zero offers can
+  be kept separately as an $m_0$-bit mask.
+- Per attempted local transition, basis changes, sums, intersections,
+  the marked-coordinate test and canonical reduced keys need
+  $O(p_i^3)$ field operations and $O(p_i^2)$ field elements of
+  scratch by dense elimination. This excludes enumeration of
+  transitions and representative-family elimination. For the latter
+  the exterior vector at quotient rank $h$ has
+  $\binom{d_i-\dim T}{h}$ entries, each a minor of a local matrix.
+  No basis subset of the paid block is needed in this update.
+- Prices fit in $P=\lceil\log_2(2+\sum_i c_i)\rceil$ bits for
+  retained prices $c_i$. Additions and comparisons take $O(P)$
+  bit operations. Keys cost $O(p_i^2L+\log(2+p_i))$ bits.
+  To interpret field-operation bounds in bits also charge local
+  indexing. For example, a layer of $n$ records using at most $z$
+  bits per record including local elimination data needs addresses
+  of $O(\log(2+nz))$ bits in that layer. Local algebra and addressing
+  use the active dimensions, field encoding and price sizes. Global
+  stream offsets and output identifiers can still depend on input
+  length. A retained witness may name a predecessor by its ordinal
+  within the preceding layer and a purchase bit. Keep the layers
+  for traceback if desired and restore omitted zero offers from
+  the mask. This extra storage is separate from two working layers.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a271d1-b2af-758f-a7a6-732d5840ef83
+:ADDED: [2026-12-13 Sun 16:51]
+:END:
+The ej and tt check isolated two extra consequences of distinct
+endpoints. A single interval detects every fatal block, and a zero
+boundary splits the price exactly. Both are proved above. No further
+proof gap remains in the coordinate construction. Finding a better
+ordering and measuring any speedup are separate questions.
