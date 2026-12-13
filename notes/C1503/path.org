@@ -134,7 +134,7 @@ once even for the empty subset. Drop dependent results. Skipping
 adds nothing. One can realize every full-rank selection by choosing
 an appropriate basis from the union of those fixed bases.
 
-For each new cut and h process the candidates in increasing cost,
+Use the [[file:comparison.org::*Compressing ordinary independence labels][weighted representative-family method]]. For each new cut and h process the candidates in increasing cost,
 retaining a candidate exactly when its exterior product increases
 the span of the retained products. If a discarded product could
 be completed to a basis by a specified suffix, wedging by that
@@ -150,8 +150,12 @@ shortening and width proofs give optimality or infeasibility.
 At most $\sum_h\binom rh=2^r$ labels survive per U. Each has at
 most $1+D2^b$ candidate updates. Exterior coordinates are minors
 and ordinary elimination in these dimensions costs $2^{O(r)}$
-operations per update. To avoid sorting all m costs together,
-sort per layer, using fixed field element encodings for keys.
+operations per update. Sort the retained source layer once by cost. Merge two cost streams,
+one of skips at the stored costs and one of paid batches at those
+costs plus the same block price. Expand each paid batch lazily and
+immediately reduce each update at its destination. This avoids a
+third array of uncompressed updates. Use fixed field element
+encodings for keys.
 The logarithm of the largest layer size is polynomial in r and
 $\log q$, since $S\le(r+1)q^{r^2}$. This proves the bound. One
 may store the selected indices as a separate witness, or use
@@ -166,9 +170,10 @@ include these records.
 
 Check feasibility by independent rank tests after deleting each
 paid block. To check optimality by replay, verify each layer
-starting from the empty product, enumerating all dimension-legal
+starting from precisely the cost-zero empty product at cut zero, enumerating all dimension-legal
 transitions. Every stored label must have a paying or skipping
-predecessor and the declared cost and exterior product. Each
+predecessor and the declared cost and exterior product. Reject
+dependent lists or zero products even in the terminal layer. Each
 generated label must lie in the span of stored products in its
 own state with no larger cost. This suffices by the same suffix
 argument even when different tie breaks retain different bases.

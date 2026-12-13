@@ -1,0 +1,75 @@
+#+title: C1503 · The selection problem and its two compression steps
+#+date: 2026-12-13
+
+Three external preprints, zero full text, three partial. This is a
+bounded positive comparison for the proposed algorithm. No priority
+claim. The motivating [[file:../C1476/2026-12-12-ergodis.org::266][C1476 grouped model]] was read at lines 266–315.
+The external passages below are in the shared cache. The parameter
+q below denotes field size, regardless of notation in the source.
+
+* Surviving element failures
+:PROPERTIES:
+:ID: org:01a26eec-eceb-719c-91bb-a5c4f938c019
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Matthias Bentert, Fedor V. Fomin, Petr A. Golovach and Laure Morelle,
+[[https://arxiv.org/abs/2506.22010][Fault-Tolerant Matroid Bases]]. Depth =partial=.
+Preprint v1, 27 June 2025. Key =arXiv:2506.22010=, SHA-256
+=c880cffe8600e42c40fbbaa9ac589f1a0036ae9be0ba72f5fc99ef48cecb0455=.
+Read opening abstract through the parameter statement and §1.1
+through Theorem 1 and its first explanatory sentence. Minimum
+cardinality with element failures has a parameterized algorithm
+in rank and failure count even in the independence-oracle model.
+This gives the natural starting question for an algorithms reader.
+
+Madhumita Kundu, Soumi Nandi and Saket Saurabh,
+[[https://arxiv.org/abs/2611.16333][When Elements Fail: Weighted Fault-Tolerant Matroid Bases]].
+Depth =partial=. Preprint v1, 12 November 2026.
+Key =arXiv:2611.16333=, SHA-256
+=8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea=.
+Read abstract through the represented-field bound, the introduction
+around Theorem 2 and Corollary 1, and the scenario discussion in
+the overview at layout extraction lines 281–288.
+
+Theorem 2 treats weighted choices and safe or vulnerable elements
+over arbitrary fields. Corollary 1 states a $2^{O(r^2)}$ dependence
+at fixed field and fixed failure budget, times a polynomial in input
+size. Their scenario discussion also distinguishes count from size.
+In our one-loss, all-vulnerable singleton specialization the [[file:path.org][path
+algorithm]] has $2^{O(r\log(r+1))}$ dependence for fixed fields.
+This compares displayed bounds in that regime. Our proof does not
+supply their arbitrary-budget conclusion. A paid block contributing
+several independent rows also has a single activation price. It
+cannot simply be priced as a list of unrelated elements.
+
+* Compressing ordinary independence labels
+:PROPERTIES:
+:ID: org:01a26eec-eceb-719c-91bb-a5c3368a6a2c
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Fedor V. Fomin, Daniel Lokshtanov, Fahad Panolan and Saket Saurabh,
+[[https://arxiv.org/abs/1304.4626][Efficient Computation of Representative Sets with Applications in Parameterized and Exact Algorithms]].
+Depth =partial=. Preprint v4, 22 February 2016. Key =arXiv:1304.4626=,
+SHA-256 =e062f769765620e8512b60479e5363c69bd3b2c500d0f4c7de9e8f0241efe520=.
+Read Theorem 1 and its weighted transition, Theorem 3 and opening
+proof with retained-column span and the completion argument
+(layout lines 145–161, 674–692 and 714–723). Credit the weighted
+representative-family method at the first exterior-product reduction.
+This controls ordinary independence after a subspace state is fixed.
+The proof obligation specific to this problem is why a short chain
+of cuts encodes survival after deleting a whole paid block.
+
+* Further positioning
+:PROPERTIES:
+:ID: org:01a26eec-eceb-719c-91bb-a5c28cd30198
+:ADDED: [2026-12-13 Sun 03:22]
+:END:
+
+Search terms concerned fault-tolerant matroid bases and weighted
+linear representative families. No exhaustive screen. Check later
+versions, direct one-loss bounds, matroid flows, critical exponents,
+code trellises and earlier grouped activation problems before a
+manuscript novelty assertion. Preserve the distinction between
+enumerating a witness and verifying all cost comparisons.
