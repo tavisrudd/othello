@@ -90,3 +90,38 @@ a likely favorable control for ordinary exact counting. Include a near
 threshold case that actually needs refinement. A timeout gives a
 censored observation, never a fabricated elapsed time. No release
 comparison until measured and checked.
+
+* Make whole assignments the decisive comparison
+:PROPERTIES:
+:ID: org:01a26e62-6418-74ae-a54e-59c4a4bcb563
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Use the [[file:2026-12-13-packing.org][packing theorem]] and [[file:visual_proof/decision.pdf][plates 6–7]] between reveals 2 and 3.
+This is a separate randomized design with a prespecified 1% rule.
+The replay [[file:packing-replay/2026-12-13-packing-replay.org][at 827c7a617]] checks all three fixtures.
+
+- Nine blocks. Six magnitude-23 blocks plus 22, 17, 12. Flip 22.
+  Keep 145 inclusive. The rounded real count is in [4,6] of 512.
+  Make the fractional 3/11 dot at score site 11 visible. Ask which
+  whole assignment could carry it. Move four surplus units into one
+  column. They give at most 20, but the record needs 30. Five units
+  are necessary. Packing closes the interval to [4,4]. Five were
+  allowed. Hold the 1% line fixed throughout.
+- Six blocks. An optional reflected example. With four remaining
+  assignments the reflected threshold is 2, J=10 and Q=30. Packing
+  requires three surplus units. At most three can fail the original
+  test, so at least one succeeds among the four. The original [2,3]
+  becomes [3,3] of 64. A separate hypothetical 3.5% decision therefore
+  goes from undecided to do not reject. This is the opposite direction
+  from nine blocks. It does not affect the earlier 5% conclusion.
+- At 256 blocks the packed endpoints equal the rounded endpoints in
+  all 65 ambiguous cells. Show this equality. The large example
+  demonstrates conditioning and the small ones explain integrality.
+  The cell counts alone cannot establish computational advantage.
+
+Use exact integer square root, check the residual inequality once,
+and allow a full last slot. Record bit lengths and the cost of this
+step. Compare whole-assignment packing with the rounded real solution
+at the same input, cutoff and resolution. The interval brackets second
+moments. The four-site rule can eliminate further values.

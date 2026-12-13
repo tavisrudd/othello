@@ -65,3 +65,7 @@ claims from a count of states.
   · [[file:visual-plan.org][plate plan]].
 - [[file:README.md][Private guide and thumbnails]] · [[file:visual_proof/decision.pdf][Can we stop at five percent?]]
   · [[file:visual-plan.org][proof map and rendered checks]].
+- [[file:2026-12-13-packing.org][Whole-assignment theorem and sharp gain]] · [[file:astra-packing.org][independent referee]]
+  · [[file:packing-replay/2026-12-13-packing-replay.org][replay, two decisions and large control]].
+- [[file:brief.org][Proposed editorial charter, disposition and open gates]] · [[file:sources.org][comparison]].
+  Private proof work complete. Hold the manuscript for charter approval.

@@ -1,0 +1,167 @@
+#+title: C1484 · Conditional Moment Bounds for Paired Randomization Tests
+
+* Proposed charter
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13e2e3aadc81
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+Tavis Rudd. Working alias =paired-randomization-bounds=. Private
+development, no baseline manuscript or PDF. Author approval remains
+open for the title, scope and paper. Use the proof records at
+[[file:2026-12-13-proof.org][320847e44]] and [[file:2026-12-13-packing.org][b0dfdc85e]], the [[file:sources.org][source ledger]] and
+[[file:packing-replay/2026-12-13-packing-replay.org][independent finite checks at 827c7a617]].
+
+Write for computational statisticians interested in exact randomization
+tests. Aim at a statistical computing journal. Assume conditioning and
+finite probability. Define the dynamic program by its effect on one
+block. A ranking engineer needs to see why coarsening the internal
+state preserves the original inclusive event and why the randomization
+unit matters. Independent fair block swaps under a sharp null are a
+design assumption. Deployment logs alone cannot supply that design.
+
+Principal result, proposed label =thm:whole-assignments=. After
+reserving one copy of each attained endpoint, intersect the classical
+moment bound with a whole-assignment packing bound and its reflection.
+The retained integer counts are precisely those with two integer
+histograms bracketing the observed second sum at fixed count and first
+sum on the containing lattice. The interval tightens under nested
+refinement. At cutoff one, the largest reduction of the floored upper
+count is attained for every width D and grows as D/4. A shrinking
+probability gain can accompany that growing count gain.
+
+1. Open with the nine-block tie at 145. The six possible successes
+   after rounding are too many. Four are enough to reject at 1%.
+2. Show the six stored integers and update by a signed shift or a
+   product. Use exact input scores and carry residual moments.
+3. Reserve the two endpoints. Recall the sharp real-mass bound by
+   drawing its triangle. Show why a fractional atom can evade rounding.
+4. Invert the convex cost of concentrating the surplus. Reflect for
+   failures. The hard direction is sufficiency. Real feasibility
+   gives an integral cheapest fill and the surplus test gives an
+   integral most expensive fill. The two can differ.
+5. Pool the two lists separately in parent coordinates. Explain why
+   preserving the sum matters. Show the four-site obstruction and
+   the exact small-width elimination. Prove the sharp gain family.
+6. Use [[file:replay/2026-12-13-paired.org][256 blocks]] to show where conditioning alone decides the test.
+   Include the unresolved 3.5% decision. Put [[file:lattice-replay/2026-12-13-lattice.org][extreme-point checks]],
+   [[file:packing-replay/2026-12-13-packing-replay.org][multiset checks]] and all exact fractions in verification material.
+
+Protect ties, gcd normalization, assignment multiplicities, the
+possibility of inconclusive output, and the distinction between
+bracketing and realizing a second moment. Cut general permutation
+tests, asymptotic inference, a universal gain claim and all speed
+comparisons until matched. Keep the [[file:opus.org][benchmark and demo design]]
+separate. Retain mandatory author text verbatim at drafting.
+
+* Calibration and review
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13e19c9f9434
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+All passages, source revisions, read depths and limits are in
+[[file:sources.org][the positive comparison]]. Provisional pending original-source checks
+and a search for direct predecessors of the fixed-count packing test.
+
+- Zmigrod, Vieira and Cotterell, Algorithms 2–4. Use the inclusive
+  event and the exact additive null distribution as the control.
+  Explain what can be decided before that distribution is complete.
+- Hothorn and Hornik, manual pp. 8–9. Distinguish rounding the
+  statistic itself from grouping while enclosing the original event.
+- Li and Eisner, Table 2. Credit the moment product and explain the
+  separate support information supplied by extrema and spacing.
+- Ramachandra and Natarajan, (1.7). Attribute the real-mass triangle
+  bound to Boros and Prékopa through this restatement. The original
+  formula has only secondary coverage. Use the diagram to expose
+  what is lost by allowing fractional assignments.
+
+The [[file:astra-review.org][first review]] required an explicit division guard. Incorporated.
+The [[file:astra-packing.org][second review]] accepts both directions, refinement and the exact
+finite maximum. Clarified that the lists stay on the grid, may induce
+a coarser spacing, and must undo the child normalization. Count integer
+square root among arithmetic operations, with operand-dependent bit
+cost. Retain [[file:visual-plan.org][render checks at 0c09858c5]]. Both reads are technical.
+No assembled manuscript, literary review or public release.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13e09d81fe10
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+- Settled. Does the improvement require a synthetic moment vector
+  impossible for signs? The family with an observed flip at x=1
+  realizes the finite maximum on the single-negative cell.
+- Settled. Can the gain go the other way? The reflected six-block
+  example raises the lower endpoint. The nine-block example lowers
+  the upper one. The replay also finds brackets containing infeasible
+  endpoints. The four-site calculation proves the obstruction directly.
+- Open. Frequency of material gains outside the demonstrations and
+  time to decision versus full-score methods require matched controls
+  on realistic randomized designs. Ergodis C1648 owns the comparison.
+  The evidence provides no runtime or priority result. No separate
+  incidental discovery from this check.
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13dfb8087acf
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13de006dfd31
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a26e62-640d-723c-a5ad-13dd1620ddac
+:ADDED: [2026-12-13 Sun 00:51]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
