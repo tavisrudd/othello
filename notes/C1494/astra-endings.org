@@ -1,0 +1,161 @@
+#+title: Astra · Referee report on Two endings suffice against random eviction
+#+date: 2026-12-13
+
+Cold reading of 2026-12-13-two-endings.org at 8a624538e, with
+2026-12-13-eviction.org and 2026-12-13-support.org for the imports.
+Line references without a file name refer to the first document.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-9606383c3301
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+I infer an audience of approximation theorists and researchers studying
+streaming attention. Can an algorithm that chooses surviving original
+tokens at random beat the deterministic support cost if the input is
+fixed independently of its randomness? With a hard cap, per-stream
+success above one half, and a single realized summary for the query
+ball, the answer is no to leading order. Two possible continuations
+force complementary sets of prefix labels. Identical copies implement
+a large suffix mass, and a uniform perturbation bound transfers the
+obstruction to dyadic inputs.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-960535cdfa9e
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+The argument removes the need for an adversary that sees evictions.
+It also separates the roles of token count, weight range and input
+precision. For fixed h,d,B the leading multipliers of
+$(L/\log L)^h/h!$ are d offline and d+1 online for arbitrary values,
+and one in both tied models, subject to the length cap. The arbitrary
+online equal-mass argument requires long streams. The results concern
+irreversible deletion and positive reweighting. They leave expected
+cost, per-query success, synthesized pairs, random order and the
+precision of internal arithmetic open. I make no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-960468ae8743
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+1. The imported obstruction survives the simultaneous use of all nodes.
+   For a fixed ending, the affine g bounds total prefix probability
+   at zero by $O_d((1/H+\varepsilon)/\tau)=o(1)$. Normalizing the
+   surviving suffix to H therefore costs $O_d(1/\tau)$ prefix mass.
+   The convolution correction has variation $O_d(1/(\tau H))$ since
+   each product contains just one summary measure. Testing it directly
+   on sums of keys costs $\exp(O(p))$. Only the full transform error
+   pays $\exp(p\log p+O(p))$. The Newton boxes stay within the downward
+   closed grid and deleting factors of modulus at most one preserves
+   the denominator lower bounds. Thus eviction (3) is uniform over
+   cardinal tests. The separator bounds the opposite label's weighted
+   mass, so even after cardinal amplification it contributes less than
+   the inverse-polynomial missing mass. A missing label other than k,l
+   is simpler since its barycentric coordinate kills every other label
+   and the suffix. This includes partially occupied grids and absent
+   partner labels. For d=1 there are no extra labels.
+2. The streams agree through the cut, including length and any disclosed
+   total mass. A common random tape gives the same state there, and the
+   two success events intersect with probability at least the sum of
+   their probabilities minus one. No independence is needed. On that
+   intersection each distinct prefix pair survives at least once, since
+   neither suffix can restore it. The hard cap applies at the cut.
+   The offline obstruction covers small N and tied inputs even for one
+   successful realization. Moment elimination supplies deterministic
+   upper bounds in both models.
+3. With $q=N/[r(1+H_0)]$ the inequality $b\le q<b+1\le2b$ gives
+   precisely the claimed interval for H. The suffix count $N-rb$ is
+   positive and common to both streams. Combining identical copies
+   leaves every normalized output unchanged. The growth hypothesis
+   dominates $\log r+\log(1+H_0)$ for fixed degree slack. Offline,
+   balanced counts differ by a factor at most two. The anchor's mass
+   is at least $1/(2s)$ before tilting, and its zero key leaves the
+   numerator unchanged. Subtracting ratios costs $O_{B,d}(s^2)$ and
+   an omitted label loses at least half an anchor. For tied values
+   integration along query segments bounds the partition error, and
+   the smallest omitted mass is at least $1/(2s)$. All these losses
+   are polynomial in p, uniformly in N.
+4. For fixed positive total weight the normalized probability ratios
+   lie in the specified interval even with zero entries excluded.
+   Centering bounds the probability contribution by twice their
+   absolute discrepancy sum. The coordinate error supplies the other
+   term. Taking dyadic mesh at most a sufficiently small constant
+   times ε gives the claimed bits and the triangle inequality gives
+   $2\varepsilon$. A rounded survivor lifts to its original index.
+   The Chebyshev angle spacing, cosine difference formula and lower
+   derivative of the inverse map give key separation of order at least
+   $p^{-2}$. The suffix label gap dominates ε as well. In the tied
+   case rounding the common vector preserves equality and the unit
+   ball. One sentence on untied diameter needs correction below.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-9603f58d19bd
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+The order from information available at the cut to actual token counts
+to input representation is effective. Retain the distinctions between
+a fixed stream and a realized summary, and between fractional input
+bits and arithmetic inside the algorithm. A one-line reminder that
+k is the target and l the interfering label would ease the first read.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-96021dfded1f
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+No substantive obstruction to the stated asymptotics.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-9601a3b3c205
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+1. Lines 104–105. The offline untied construction in support lines
+   101–104 has diameter exactly one whenever two different nonzero
+   labels occur. The claimed fixed margin is false. The author can
+   restrict the margin statement to the streaming examples. For the
+   offline examples truncation sends each nonzero label to $a e_j$
+   with the same $0\le a\le1/\sqrt2$. Verify the two possible distances
+   a and $\sqrt2 a$ are at most one. This closes the gap without
+   changing the bit count or the construction.
+2. Optional strengthening. For each l choose k=0 if l is nonzero and
+   k=1 otherwise. Each of the d+1 endings forces all labels except
+   possibly l by the same tests. Below the full prefix cap at most
+   one ending can succeed on a common tape. Summing the marginal
+   success probabilities therefore gives at most one. This proves
+   the same lower bound for success strictly above $1/(d+1)$ if the
+   author wants a dimension-dependent extension. The two-ending
+   argument already proves the advertised guarantee.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-960004fe21e3
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+Accept the private mathematical result after the local diameter
+correction. The success quantifiers and the transfer to finite input
+precision are justified. The optional extension is independent of
+acceptance.
+
+* Separate calibration after the cold verdict
+:PROPERTIES:
+:ID: org:01a26eb6-7104-7326-92c6-95ff259ef082
+:ADDED: [2026-12-13 Sun 02:22]
+:END:
+
+The card and provisional brief concern private work. The reader
+overlaps the proposed approximation audience, but the earlier brief
+centers on the error of feature matching. The present obstruction
+quantifies over every surviving subset and reweighting. Preserve that
+distinction in any later scope decision. I found no approved charter
+specific to these endings. This review confers no manuscript approval.
