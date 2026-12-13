@@ -1,0 +1,293 @@
+#+title: C1506 · What has to survive eviction?
+#+date: 2026-12-13
+
+* Scope and conclusion
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c8965e46c6d2
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+External literature read at full text: *0 of 10*. Nine PDF preprints and
+one HTML article were read in targeted portions, all marked partial below.
+The comparisons use statements and selected proofs, without auditing
+whole papers. This is a positive model comparison, with no priority
+verdict or forward-citation claim.
+
+Lead with a choice that has to be made before the input is complete.
+An algorithm may remember the entire prefix and still be unable to use
+an original it discarded. The quantity priced here is eligibility for
+the final answer. A total-memory bound, an offline subset bound, a
+bound on lost attention mass and a gap between knowing and hiding a
+query distribution each answer a different question.
+
+Internal comparison points, all partial for this audit at =fc6ddd592=:
+
+- [[file:../C1494/2026-12-13-seven.org][C1494]], Exact finite game and The adversary chooses a missing label.
+  Six unit-mass ordinary tokens, special mass 18, tolerance 1/240.
+- [[file:../C1505/unit.org][C1505]], Ordinary input masses and the witness, test and arrival
+  arguments. All seven masses one, tolerance 1/8000, scalar query
+  in $[-\log(6/5),\log(6/5)]$. In both games one final nonnegative
+  reweighting of retained originals must work simultaneously on the
+  interval. Inspect the arrival before enforcing the cap. Count surviving
+  originals after each arrival. Auxiliary information is unrestricted.
+  Five suffice in hindsight. With the reveal last a deterministic
+  guarantee needs six and five attain worst-case success 2/3 against
+  fixed endings. Under uniform permutation independent of the ending,
+  the unit game gives 20/21 with five. The random object is the order.
+- [[file:../C1505/variant.org][Alternative]], Replacement parameters and Consequence. Same
+  resource with another unit example. [[file:../C1505/pool.org][Batch]], A batch with one common
+  memory limit. Outputs stay resident with a common budget. Tokens are
+  request-specific. At $M=5H$ the best worst-case probability of no
+  failure is $(2/3)^{\lceil H/2\rceil}$ under its prescribed reveal schedule.
+
+** A diagnostic for the comparison
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c89529b4eb14
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+My calculation on the unit game. For any one label, dropping both
+its original tokens removes exactly $t/(1+3t)$ of the dense attention
+mass at every query, where $t=e^u+e^{-u}$. The three losses are
+identical as functions. Yet exactly two of those three omissions
+admit a successful reweighting for each fixed ending.
+
+Keeping the original weights on the survivors fails for *all three*
+omissions. Rotate the special vector to $(20,-19,0)$ and multiply
+outputs by 32. At zero, with scaled target $A$, deleting label $i$
+changes the output by $2(A-e_i)/5$. Its first component is at least
+$(2/5)(22/7-1)=6/7$, hence the actual norm error is at least 3/112.
+This separates both a dropped-mass score and a forced-weight replay
+from the feasibility test. It concerns the three whole-pair deletions.
+
+* Comparators closest to eviction
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c8949943d813
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+The PDF links pin the preprint version on the title page. Each key
+below is the shared literature-cache identifier followed by the PDF
+SHA-256, rehashed against the manifest. Read via the cached Poppler
+text, with line ranges referring to that extraction. No published
+version is substituted for a preprint. The statements below describe
+those versions. The relevance judgments are mine.
+
+1. Duong et al., [[https://arxiv.org/abs/2606.23961v1][Forget Without Compromise: Nexus Sampling for Streaming KV-Cache Eviction Under Fixed Budgets]].
+   *partial*, v1, §2.1 streaming view and block granularity, §4
+   opening of Lemma 4.1 and Proposition 4.3 (119–157, 310–325,
+   371–397). =arXiv:2606.23961=
+   =8a824735de546bc65920999cc569d8de1aea9fcbeff034f118eee891b71ef7e5=.
+   Positions disappear irreversibly when the budget binds. Their
+   implementation scores blocks of 32 against a recent query window.
+   Proposition 4.3 controls one eviction step via an inclusion-adjusted
+   estimate of a future utility total and a bound involving score error.
+   This supplies a concrete precedent for permanent loss. The guarantee
+   does not turn one retained subset into a uniform output approximation.
+
+2. TMLS AI Research, [[https://www.tmls.nyc/research/kv-eviction-competitive-analysis][KV-Cache Eviction as an Online Caching Problem: Competitive Analysis and a New Policy]].
+   *partial*, HTML dated 23 July 2026, direct web rendering, title,
+   abstract excerpts, §3 no-refetch definition and surrogate discussion
+   (rendered lines 26–36, 199–205), glimpse of Theorem 2 at 288.
+   No PDF key or hash for the live HTML. Its no-refetch model permanently
+   loses evicted tokens and prices the absent attention mass. Recompute
+   permits a miss to be serviced. Keep the competitive claims in their
+   own cost model. The equal-loss calculation above explains why the
+   no-refetch cost also misses the present obstruction.
+
+3. Gu and Shi, [[https://arxiv.org/abs/2608.25230v3][Trust the Mass: Forced Weights in KV-Cache Eviction]].
+   *partial*, v3, abstract and §2 Definition 2.1, Lemma 2.1 and
+   Proposition 2.1 (16–28, 84–109). =arXiv:2608.25230=
+   =980ff93f7c4aa833db49e063628d504d52769b344c309039e21e9252ed6a42cf=.
+   For one query row they explicitly separate renormalizing inherited
+   masses from distance to the convex hull under newly solved weights.
+   They state NP-completeness of zero error for a forced-weight subset
+   of size half the input, even for uniform masses and integer points on
+   a line. That hardness does not follow for free weights. Conversely,
+   solving a separate convex hull problem per query need not give one
+   common set of base weights before the query is known.
+
+4. Wang, [[https://arxiv.org/abs/2604.17935v1][How Much Cache Does Reasoning Need? Depth–Cache Tradeoffs in KV-Compressed Transformers]].
+   *partial*, v1, Definition 2.1, Remark 2.2, stage event and
+   Theorems 3.8–3.9, Definition 4.6 and start of Remark 4.7
+   (123–154, 313–357, 644–657). =arXiv:2604.17935=
+   =b01e5e9bd98ff6bf6814e435470b78bec1ab4398bf4cb41c97a44f63ea15739f=.
+   A shared subset is available at each layer. In the pointer task,
+   Theorem 3.9 gives success $s/n$ for an optimal locality-respecting
+   adaptive controller under the stated uniform permutation. The
+   permutation specifies the destinations to be hit. A layer may
+   select new positions. This is a different random experiment from
+   a fixed set of labelled tokens arriving in random order.
+
+5. Haverbeck et al., [[https://arxiv.org/abs/2607.01520v2][The risk of KV cache compression]].
+   *partial*, v2, Problem Statement I, Definitions 3.5–3.7,
+   Assumption 4.1, Theorems 4.6–4.7, Algorithms 1–2 excerpts,
+   Proposition 5.1, Theorem 5.3 statement, Lemma B.8 and its two-atom
+   construction (189–205, 265–266, 312–345, 362–368, 465–545,
+   601–648, 678–697, 2759–2781, 3056–3125). =arXiv:2607.01520=
+   =02ff4ee10342a9990d51edb17b7677004dbb0be7ae3c97b1f83c090b54cafd79=.
+   Algorithm 2 emits a K-atomic summary at chunk boundaries while
+   Proposition 5.1 charges order $K\log(t/K)$ live atoms for long
+   streams. This directly motivates separating output from storage.
+   Their minimax loss averages squared error over a query law and
+   random seed. Theorem 4.7 separates access to the law from ignorance
+   of it under Assumption 4.1 and $K\ge50$. Lemma B.8 matches zero
+   and one specified lookup query using two atoms with opposite keys
+   and values. The proof constructs a new value by dividing the lookup
+   response by a hyperbolic tangent. It does not require that both
+   pairs be retained input tokens. The final obstacle in our games
+   is a hidden part of the input even with the entire query set known.
+
+* What general memory bounds buy
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c89379de17d2
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+6. Haris and Onak, [[https://arxiv.org/abs/2502.15955v1][Compression Barriers in Autoregressive Transformers]].
+   *partial*, v1, Theorems 1–2 and approximation footnote, start of
+   §2.1, §3.1 Theorem 8 and opening reduction, Corollary 9
+   (98–149, 420–428, 473–474). =arXiv:2502.15955=
+   =d22b9fedb694e781ca0a9e7b5859da4d45473c903b346ca1079db1d25051605a=.
+   Theorem 8 states an $\Omega(nd)$-bit lower bound for
+   $d=\Omega(\log n)$, success 9/10 and coordinatewise multiplicative
+   accuracy at the final token. The proof distinguishes two separated
+   coordinate ranges. Theorem 2 restricts access to preselected score
+   entries and bounds time. Neither is a conversion from memory bits
+   to retained originals with arbitrary extra memory.
+
+7. Kochetkova et al., [[https://arxiv.org/abs/2502.07861v3][Streaming Attention Approximation via Discrepancy Theory]].
+   *partial*, v3, Eq. (2), §3 Theorems 3.1–3.2 and opening of
+   Algorithm 1, Appendix C opening and initial INDEX reduction
+   (162–181, 413–488, 3385–3434). =arXiv:2502.07861=
+   =fc0acb0bdaadd9934f95393db81e7040ced693817b33d4bf5a08ad07e7fbd990=.
+   BalanceKV uses separate numerator and denominator estimators.
+   Equation (2) bounds Euclidean error by $\epsilon\|p\|_2\|V\|_F$
+   with softmax probability vector p. Theorem 3.2 states a space
+   lower bound $\Omega(\min\{\epsilon^{-2},d\exp(2r^2/\sqrt d)\})$
+   with query and key norms at most r, $r^2\le d$, success 0.999.
+   Alice sends the algorithm's state. Bob issues a final query. This
+   argument prices information, without requiring a common summary
+   evaluated by the original softmax formula for all queries.
+
+8. Chen et al., [[https://arxiv.org/abs/2606.07205v1][Towards Tight Bounds for Streaming Attention]].
+   *partial*, v1, abstract, Definitions 2.1–2.2, opening of Theorem
+   2.1, Remark 2.1 and probability convention, Theorem 7.1 and
+   §7.2 opening through the start of Lemma 7.7 (28–37, 377–399,
+   432–451, 455–463, 5022–5046, 5683–5710). =arXiv:2606.07205=
+   =0636b951a3f9c660f6ba7cc6926bfbfea69aad4682486682ef5707fa20d76c3d=.
+   Definition 2.2 uses the same norm product. The lower-bound
+   convention even allows all stream data at once, with 0.99 success.
+   In the small-radius regime of Theorem 7.1, $r=\log^{o(1)} n$,
+   $d=\Theta(\log^a n)$ with fixed $a>2$, and polynomially small
+   accuracy $n^{-100}<\epsilon<n^{-c}$ for small fixed $c>0$,
+   the lower bound has scale
+   $\widetilde\Omega(\min\{n,(1/\epsilon)^{1-1/a-o(1)}\})$.
+   The result concerns growing dimensions and the size of a message.
+   It cannot by itself isolate a cost of irreversible decisions.
+
+9. Liberty, Andoni and Kleiner, [[https://arxiv.org/abs/2605.05602v1][Nearly Optimal Attention Coresets]].
+   *partial*, v1, abstract opening, Eq. (1), introductory statements
+   and discussion, Theorem 7 through start of proof (1–10, 53–80,
+   100–112, 762–778). =arXiv:2605.05602=
+   =7d98f7bc9e2d34e0e4fae1ec219fa20ad8838bd2720b58caf776e672ad153305=.
+   The all-query Euclidean approximation is a close output criterion.
+   Theorem 7 uses subsets in the original attention formula and
+   quantifies over queries with constant probability. Its stated
+   restrictions include both dimensions above one, radius at least
+   two and small tolerance. It does not price a hidden final token or
+   establish a lower bound for arbitrary base reweighting in our game.
+
+10. Cohen, [[https://arxiv.org/abs/2609.06327v3][Query-Oblivious Coresets for Softmax Attention: Improved Bounds and Efficient Constructions]].
+    *partial*, v3, Eq. (2), Theorem 1.4 and discussion, opening of
+    Proposition 1.5, §6 mean floor, Fact 6.1 and proof of Theorem
+    1.4(c) (60–70, 207–237, 855–906). =arXiv:2609.06327=
+    =0bc401f461720e9c326233d84e34304471df6feeb8629d02918505e562378387=.
+    The mean floor explicitly survives weighting at query zero.
+    Theorem 1.4(c) transfers the communication bounds of [8] to
+    query-oblivious unweighted subsets. Alice sends indices into
+    public keys and their Boolean values. This conversion is why
+    merely saying that bits and tokens differ would be insufficient.
+
+** How far the transfer reaches
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c8925fb67e3c
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+My conditional observation about [10], separate from its statement.
+Suppose public keys, Boolean values, absolute logit bound $R$ over
+all allowed queries, and an answer using at most s original atoms with
+fixed nonnegative weights of positive sum. Assume $0<\epsilon\le1$.
+Normalize weights to a probability vector p. For
+$D=\lceil4s e^{2R}/\epsilon\rceil$, round $Dp_i$ down and raise as
+many entries with positive fractional part as needed to total D.
+Then the new probability vector h satisfies $\|h-p\|_1\le s/D$.
+With factors $a_i=\exp(\mathrm{logit}_i)$ and original summary
+answer y, the change is exactly
+\[
+ \frac{\sum_i(h_i-p_i)a_i(v_i-y)}{\sum_i h_i a_i}.
+\]
+Its magnitude is at most $e^{2R}s/D\le\epsilon/4$ since values
+and y lie in $[0,1]$. This holds simultaneously over queries.
+
+For n public positions the selected indices, bits and rounded masses
+therefore cost $O(s(\log(2n)+R+\log(1/\epsilon)))$ bits. When
+$R+\log(1/\epsilon)=O(\log n)$ this is still $O(s\log n)$.
+For the balanced Boolean strings in [10] the norm product in [8]
+is at least $1/\sqrt2$. A uniform absolute error $\epsilon$ before
+rounding therefore meets that test with parameter $2\epsilon$ after
+rounding. Apply a communication lower bound only where that adjusted
+parameter and the public-input assumptions hold. This observation
+needs only an offline transmitted summary, with no extra information
+at evaluation time. It supplies neither an exact constant nor a
+separation between offline and irreversible support. I have not
+independently proved the underlying communication reductions.
+
+* Search and coverage, 13 December 2026
+:PROPERTIES:
+:ID: org:01a26fd6-b8b7-74fd-adc0-c89159797c85
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+Web discovery used the following public queries verbatim. Each count
+is the number of displayed title and URL rows screened, in rank order
+including duplicates, capped at nine except the first at twelve.
+Targeted selection used the title or visible heading and URL for
+attention space bounds, coreset transfers, eviction with a formal
+objective, or deterministic versus randomized cache selection.
+Hardware, modality-specific applications and repeated hits were
+deprioritized. The screen was for examples, with no rejection verdicts.
+
+- 12 · arxiv streaming attention compression lower bounds online eviction KV cache memory 2025 2026
+- 9 · site:arxiv.org "streaming" attention compression lower bounds 2025 memory KV cache compression
+- 9 · site:arxiv.org "eviction" "competitive" KV-cache online lower bound irreversible 2026 attention
+- 9 · "space complexity" "attention" streaming balancekv compression lower 2025 arxiv kvformer
+- 9 · "KV cache" "eviction" "lower bound" adversarial attention theory irreversible arxiv minimax
+- 7 · site:arxiv.org "compression" "memory" "attention" "Index" autoregressive transformers KV cache lower bound Haris
+- 0 · site:arxiv.org "eviction" "irrevocable" KV cache attention theoretical guarantees streaming algorithm competitive ratio
+- 9 · "Limits of KV Cache Compression" arxiv On Autoregressive transformers Haris
+- 9 · arxiv KV-cache "online" eviction "irrevocable" guarantee theory attention additive errors
+- 9 · "Compression barriers in autoregressive transformers" arXiv
+- 8 · site:arxiv.org Haris Onak KV cache lower bounds compression barriers 2502
+- 9 · "KV-Cache Eviction as Online Caching" theorem competitive ratio policy preprint regret
+- 1 · site:arxiv.org "streaming attention" "KV" coreset lower bound 2026 bounded eviction
+- 9 · "risk of kv cache compression" preprint lower bound arxiv
+- 9 · "attention coresets" "streaming" online KV-cache eviction query compression 2026
+
+The zero records no parsed title row, an inconclusive screen. The
+initial cache title filter =attention|kv.cache= (case insensitive)
+returned five rows. [8] and [9] supplied the two relevant cache
+entries, with [8]'s bibliography at extraction line 6353 pointing to
+[6]. Remaining papers were identified by web rows. All nine intended
+PDFs were accessible using cache lookup followed on misses by the
+arXiv PDF endpoint. HTML [2] has no DOI or arXiv key established here.
+No graph enumeration, institutional indexes, proceedings comparison,
+published-version check or exhaustive survey. Capacity units, accuracy
+normalization, probability quantifiers and access to original tokens
+must be rechecked before carrying an asymptotic bound into another model.
+
+Search hygiene incident. A diagnostic accidentally enumerated string
+indices for a web response, exceeding the output budget. Discarded
+that diagnostic. Recovered the title rows with a bounded filter on
+the saved response. No inference rests on the diagnostic.
