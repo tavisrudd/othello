@@ -31,6 +31,7 @@
 - [2026-12-13 Sun 08:15] [[file:../C1520/index.org][C1520]] — Five ranked probe rounds complete. Four replay bundles pass. Keep attention first, require independent teacher evidence.
 - [2026-12-13 Sun 08:28] [[file:../C1506/index.org][C1506]] — Comparison complete with explicit attribution, scoped decisions and adjacent C1522 result. No priority verdict.
 - [2026-12-13 Sun 08:28] [[file:../C1521/index.org][C1521]] — Bayesian report and referee filed. Bound 8 checked. Benchmark and novelty remain separate.
+- [2026-12-13 Sun 08:41] [[file:../C1523/index.org][C1523]] — Prior bound is stronger. Credit Cesari and Colomboni. Adjacent pass retained C1524 and C1525.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

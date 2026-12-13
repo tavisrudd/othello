@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1523
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis continues C1521. Check the spectral theorem and sharper constants, with priority judo on any overlap.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:31]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 08:41]
+  Note: Prior bound is stronger. Credit Cesari and Colomboni. Adjacent pass retained C1524 and C1525.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Fisher spectral priority and sharpness for fixed-size sampling
 
 Private comparison and analytical proofs in notes/C1523/. No product edits. Require independent checks and record remaining gaps.
 
-* TODO Fisher spectral priority and sharpness for fixed-size sampling
+* DONE Fisher spectral priority and sharpness for fixed-size sampling
 :PROPERTIES:
 :ID: org:01a27007-74ac-775f-8d51-1eef09c1a16f
 :ADDED: [2026-12-13 Sun 08:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 08:41] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Continue [[file:../C1521/index.org][C1521]]. Compare the normalized covariance bounds, probe sharpness and isolate what survives prior work.
