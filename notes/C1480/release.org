@@ -137,12 +137,12 @@
 :END:
 
 - [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] treats six observations. [[file:../C1446/2026-12-12-verification.org][C1446]] verifies the
-  five-observation scale. [[file:../C1478/index.org][C1478]] has the private
-  [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five manuscript]] and [[file:../C1478/README.md][guide]]. No public release assumed.
+  five-observation scale. [[https://doi.org/10.5281/zenodo.25156731][skewness-k3-five]] · [[file:../C1478/index.org][C1478]]
+  · [[file:../../papers/skewness-k3-five/visual_proof/five.pdf][guide]].
 - [[https://doi.org/10.5281/zenodo.25115445][skewness-distribution v0.6.0]] covers the ordinary law, orders and
   monodromy. [[file:../C1445/2026-12-12-distribution-v0.8.0.md][Local v0.8.0]] covers adelic refinements. No independent
   release inference from the local tag. See [[file:../C1445/index.org][version record]].
-- [[file:~/src/ergodis-private/notes/C1676/index.org][C1676]] · [[file:../C1479/weighted-sphere-moments.org][weighted-sphere-moments brief]] · [[file:../C1445/2026-12-11-fast-weighted-moments.md][centering and inverse]]
+- [[file:~/src/ergodis-private/notes/C1676/index.org][C1676]] · [[https://doi.org/10.5281/zenodo.25156703][weighted-sphere-moments]] · [[file:../C1479/weighted-sphere-moments.org][brief]] · [[file:../C1445/2026-12-11-fast-weighted-moments.md][centering and inverse]]
   · [[file:../C1452/2026-12-12-airy-transfer.md][Airy transfer]] · [[file:../C1452/2026-12-12-two-way-delay.md][sharp two-way delay]]. Recover weights from n−1
   exact nonconstant even moments at known n. Test with the scaled,
   triangular and Wick controls. Unequal weighting of iid data differs.
@@ -158,14 +158,14 @@
 :ADDED: [2026-12-12 Sat 23:37]
 :END:
 
-- [[file:../C1479/phasor-moments.org][phasor-moments brief]] · [[file:../C1453/2026-12-12-exact-transform.md][prefix and reverse costs]] · [[file:../C1453/2026-12-12-ergodis-handoff.md][six replay bundles]].
+- [[https://doi.org/10.5281/zenodo.25156719][phasor-moments]] · [[file:../C1479/phasor-moments.org][brief]] · [[file:../C1453/2026-12-12-exact-transform.md][prefix and reverse costs]] · [[file:../C1453/2026-12-12-ergodis-handoff.md][six replay bundles]].
   [[file:~/src/ergodis-private/notes/C1670/index.org][C1670]] owns arithmetic. [[file:~/src/ergodis-private/notes/C1671/index.org][C1671]] owns forward, signed adjoint and
   polynomial inverse. [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] compares internal routes. [[file:~/src/ergodis-private/notes/C1673/index.org][C1673]] plans
   live demos with recorded competitors. [[file:~/src/ergodis-private/notes/C1690/index.org][C1690]] covers workload selection.
   Keep [[file:../C1445/2026-12-11-rf-moment-applications.md][diffuse-path calibration and receiver sweeps]] distinct from
   the known-total noiseless inverse. [[file:../C1481/index.org][C1481 · phasor-moments]] carries
-  the revised private paper and guide.
-- [[file:../C1479/phasor-recurrences.org][phasor-recurrences brief]] · [[file:~/src/ergodis-private/notes/C1677/index.org][C1677]]. [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]] proves multiplicities.
+  the review record for the paper and guide.
+- [[https://doi.org/10.5281/zenodo.25156682][phasor-recurrences]] · [[file:../C1479/phasor-recurrences.org][brief]] · [[file:~/src/ergodis-private/notes/C1677/index.org][C1677]]. [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]] proves multiplicities.
   [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] gives scalar order and odd variation. [[file:../C1454/2026-12-12-even-variation.md][C1454]] resolves
   even resonance. [[file:../C1451/2026-12-12-fixed-targets.md][C1451]] separates counting from evaluation.
   [[file:../C1455/2026-12-12-order-closeout.md][C1455]] connects degree to the published sunset order. Assign the

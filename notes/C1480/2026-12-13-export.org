@@ -189,3 +189,38 @@ own seven-region organization.
   =b3a71daa1d4c67c4a8760a19f061276d1b569bcab1f7aada7a409e129f05ef96=.
 - Manuscript SHA-256 =eaf8bf164ac40ba4278e8e0c37b0076b54a286ee75ca1261268aeba811eb4469=.
 - Guide SHA-256 =0c2cc9b71a30f139d87d6f63f3aff96c608bd88b25e0f5625b4925bf7b593fdd=.
+
+* Zenodo deposits and metadata refresh
+:PROPERTIES:
+:ID: org:01a26fc5-27b9-7585-96a4-cb71ac627c12
+:ADDED: [2026-12-13 Sun 07:18]
+:END:
+
+Verified the four GitHub v0.1.0 repository URLs against Zenodo,
+including each concept record and its complete versions listing
+on 13 December. Each returned one version. The authority refresh
+at 3b8c42a28 adds the concept badges and permanent first-release
+dates and links. The reviewed PDFs, verbatim abstracts, author
+lines, disclosures, citation and license blocks are unchanged.
+
+The [[file:../../papers/summary/README.md][catalogue]] and [[file:../../papers/summary/ABSTRACTS.md][abstract entries]] match the four records.
+The portfolio mirror is c7588a7. Both summary checks pass with
+57 manuscripts, 53 repositories and eight areas. These papers
+were already counted. All four badge images returned the expected
+identifiers. Repeated the disclosure, allowlist, plan, audit,
+sync, verification, build, guide, evidence and clean-tree checks.
+Local patch tags are direct successors of the first releases.
+Tavis controls remote updates.
+
+- [[https://doi.org/10.5281/zenodo.25156719][phasor-moments]] · [[https://doi.org/10.5281/zenodo.25156720][first release 2026-12-13]]
+  =v0.1.1= at =d3b4301f91c6a7cbe4e34538fe8d8265fdb7fc67=.
+  Exported-content SHA-256 =997c90547d7927e4199fca0b365e759a35d134a0330049ce1ed5d398e33b63ec=.
+- [[https://doi.org/10.5281/zenodo.25156682][phasor-recurrences]] · [[https://doi.org/10.5281/zenodo.25156683][first release 2026-12-13]]
+  =v0.1.1= at =ef9d574573bb5d0a1965b3179dc31ee00843db38=.
+  Exported-content SHA-256 =dfa58fc871b12f31d683dda787766ddaacf2b816a40355f93d3392151d5d6d37=.
+- [[https://doi.org/10.5281/zenodo.25156703][weighted-sphere-moments]] · [[https://doi.org/10.5281/zenodo.25156704][first release 2026-12-13]]
+  =v0.1.1= at =547f47c1283e38b0e569fe207fc652e5ca521e1b=.
+  Exported-content SHA-256 =6f9a1b23ec1f236382ec8e3c753e9ec0001bff8dbbea5465723eb6db72d4df16=.
+- [[https://doi.org/10.5281/zenodo.25156731][skewness-k3-five]] · [[https://doi.org/10.5281/zenodo.25156732][first release 2026-12-13]]
+  =v0.1.1= at =6be0e156ccf92ba76b6da060740f1dac0d9ccb66=.
+  Exported-content SHA-256 =449291fc5d7f9cf288458f2b0daa66e1542cb5594a24bd224290a76675643402=.
