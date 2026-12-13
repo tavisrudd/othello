@@ -62,7 +62,7 @@ probe can distinguish them. Use a provisional private status.
    citation to the eventual paper for the full estimator and adaptive
    lower bound.
 
-* Verification still due
+* Verification plan
 :PROPERTIES:
 :ID: org:01a26e41-0867-74fd-b1dd-68279c5ee12c
 :ADDED: [2026-12-13 Sun 00:14]
@@ -108,3 +108,44 @@ plate into two to distinguish a known pair from an unknown cache.
   alternatives. See T.3–4 and F–H for upper bounds, bounded adaptive
   testing and the pointwise qualification. Finish with the two
   neighborhood exponents at a triple collision.
+
+* Private rendering and checks · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e5c-1a9c-7288-b26a-bd000a003fbd
+:ADDED: [2026-12-13 Sun 00:44]
+:END:
+
+Frozen at =3f92ee1c4= against [[file:proof.org][the reviewed proof]] and [[file:opus.org][scalar comparisons]]
+at =aaec8c7ff=. See the [[file:README.md][accordion]], [[file:visual_proof/attention.pdf][PDF]], [[file:visual_proof/attention.tex][vector source]] and [[file:visual_proof/Makefile][build]].
+PDF SHA-256 =8507ed75c8b95b627293ed5110faea8e2ec05caca4299df295fe105ed3db6154=.
+
+- Checked the reflected triples and alternating masses against the
+  first differing moments. Plate 3 separates a scalar limiting quartic
+  from the planar interpolation example. Plates 4 and 5 distinguish
+  probe sufficiency from inversion. Plate 6 projects two known Gaussian
+  laws onto the line joining their means. The tail area gives the error.
+  Noise falls as the inverse square root of repeats, so losing a factor
+  of eight in the gap costs a factor of 64 in calls. Plate 7 treats
+  a whole neighborhood and distinguishes its risk from pointwise error.
+  The budget factors are limits. No empirical or runtime claim follows.
+- From this directory, =make -C visual_proof update= regenerated the
+  PDF and eight 180 dpi images. =make -C visual_proof check= reproduced
+  them byte for byte without TeX warnings. Inspected all pages in color
+  and grayscale, including the chip paths, dashed projections, root
+  counts and shaded tail. Verified A4 landscape, title, author, private
+  footer and numbering 1/7 through 7/7. Checked for duplicate text at
+  identical coordinates after correcting the label over the disks.
+- =notes/main/visual-guide-sources/check_labels.py= accepted the cover
+  and fourteen panels. Two are exact examples, nine local arguments,
+  one a visual proof and two results imported from the private proof.
+  Used the conversion function in =papers/scripts/visual_accordion.py=
+  on the card README and checked that a second pass leaves it unchanged.
+- In local CommonMark previews with Firefox 159.0.1 at widths 1120 and
+  390 pixels, checked the relative file targets, cover, seven thumbnails,
+  seven corresponding images in order, and both directions of every
+  jump with the accordion initially closed and initially open. This
+  checks browser navigation locally. No public destination exists.
+- Pending independent guide-only retelling, especially the uniform
+  signal argument on plate 3 and the testing calculation on plate 6.
+  The working title and proof references remain provisional. No
+  manuscript, deployment, export or publication is implied.

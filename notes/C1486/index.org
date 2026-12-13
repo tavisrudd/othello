@@ -54,7 +54,8 @@ decisions explicit. Follow the linked C1480 release boundaries.
 
 Private [[file:proof.org][proof T–H]] frozen at 371a23b40 for independent technical review.
 [[file:brief.org][Proposed charter, calibration, checklist and current review status]] ·
-[[file:opus.org][three exact controls for Opus]] · [[file:guide.org][private guide plan]]. No manuscript,
+[[file:opus.org][three exact controls for Opus]] · [[file:guide.org][guide checks]] ·
+[[file:README.md][accordion]] · [[file:visual_proof/attention.pdf][seven-plate PDF]]. No manuscript,
 demo or publication authorized. The private review record follows.
 
 ** Mystery ledger · ej and tt
