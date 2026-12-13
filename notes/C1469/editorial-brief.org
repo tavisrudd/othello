@@ -343,6 +343,12 @@ Let the reader discover why it matters.
   =cubic-stabilization-m1= and =cubic-stabilization-irrationality=. One
   extra variable always falls short for smooth complex cubic threefolds.
   Two suffice for a particular family. Algebraic geometry is the region.
+- Give each paper a landing page where readers can see the question,
+  the visual guide and the manuscript together. In both editions of the
+  [[file:../C1470/index.org][atlas]], link to the GitHub repository homepage for now. Switch each
+  paper to its own GitHub Pages site once the site is live and checked.
+  Keep the manuscript ID stable through the switch. When offering a PDF,
+  link directly to the file so readers can use their own viewer.
 - Present Ergodis as broad exact optimization and reasoning software.
   Show it scheduling jobs, solving logic problems and repairing codes.
   Faster searches expose
