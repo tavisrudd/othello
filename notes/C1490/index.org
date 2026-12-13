@@ -101,3 +101,13 @@ alias, release placement and any future manuscript remain unapproved.
   locations before carrying the scalar consequences into a manuscript.
   The [[file:../C1451/2026-12-12-hardness-audit.md][unequal-step comparison]] remains open for priority. No timing
   conclusion or empirical validation is implied.
+
+* Supplementary checks
+:PROPERTIES:
+:ID: org:01a26ea9-f368-7798-b9fd-f03b0842b5c8
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+[[file:reflection-check.org][Independent factorization check]] of the post-review reflection identity at
+591159291. Accepted for the private example. The scalar and width
+consequences remain separate imports.

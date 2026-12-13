@@ -1,0 +1,51 @@
+#+title: C1490 · Independent check of the four-offset control
+#+date: 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a26ea9-f374-77c8-80ec-fc253745fbee
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Accept [[file:opus.org::*Why the match is exact · 2026-12-13][the reflection extension]] at 591159291 as an exact private
+control under its stated hypotheses. This check supplements the Fable
+review of the reductions, which predates the extension. No width or
+monodromy theorem is rechecked here. Their consequences remain conditional
+on the separate inputs in [[file:proof.org::*E. Independent analytic inputs and where they enter][§E]]. They are unnecessary for the guide.
+
+* Checks by factorization
+:PROPERTIES:
+:ID: org:01a26ea9-f374-77c8-80ec-fc24b6610f2a
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Suppose the four distinct integers p_i lie strictly between 0 and c,
+sum to 2c, and P is disjoint from Q=c−P. With integer b>256c,
+the two offset lists (P,−P) and (P,−Q) each sum to zero. Their
+positive normalized weights are distinct within each list and have
+δ<c/b<1/256. For every subset the total offset magnitude is below
+8c<b. A raw sum kb therefore requires exactly k labels. At k=2
+the opposite offsets yield four witnesses versus none. At k=4 the
+triple sums exceed c in both positive sets, so precisely two labels
+of each sign must occur. A reflected pair sum is the complementary
+pair sum. Two equal sums in P from different pairs would require
+disjoint pairs summing to c, contradicting P disjoint from Q. The
+same holds in Q. Each side has six distinct pair sums, hence six
+balanced labelled subsets per list and three complement pairs.
+
+Write z_i=p_i−c/2, so Σz_i=0. Raw negative-side amplitudes change
+from d−z_i to d+z_i, d=b−c/2. Their square sums differ by 4dΣz_i=0.
+Their fourth-power sums differ (B minus A) by 8dΣz_i³. Section G
+of proof.org gives the second power moment as twice the squared mean
+minus the fourth-power sum of normalized amplitudes. Thus the claimed
+difference is −8dJ/(8b)^4, where J=Σz_i³.
+
+Eliminate z_4=−z_1−z_2−z_3. Expanding the remaining cube gives directly
+
+  J = −3(p_1+p_2−c)(p_2+p_3−c)(p_3+p_1−c).
+
+Every factor is nonzero by disjointness. This verifies the quartic
+argument independently and ties the obstruction to precisely the
+pair sums used above. For c=9, p_1,p_2,p_3=1,4,6 the factors are
+−4,1,−2 and J=−24, giving (192b−864)/(8b)^4. The guide uses only
+these elementary identities and the restricted power theorem in §B.
