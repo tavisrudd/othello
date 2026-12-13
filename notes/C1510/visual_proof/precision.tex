@@ -1,0 +1,144 @@
+\plate{6}{PRECISION}{A late switch loses little mass}
+{Watch count $i$ enter a winning prefix. Even a small rounding error can move the switch many grid points.}
+\begin{panel}
+\sub{Compare the two winners}{local argument}
+Take the largest winning prefix at each grid point $x_k$.
+Its index never decreases in either system. Mark the first
+entries of count $i$ in order, $r<h$, exact or rounded first.
+\begin{fig}
+\node[anchor=west] at (.1,5.02) {Winning index reaches $i$};
+\foreach \y/\txt in {3.94/earlier,2.96/later}{
+  \node[anchor=east] at (1.65,\y) {\txt};
+  \draw[secondary,thin] (1.95,\y)--(11.6,\y);
+  \foreach \k in {0,...,11} \draw[secondary] (1.95+.86*\k,\y-.07)--++(0,.14);
+}
+\draw[solidline] (3.67,3.94)--(11.6,3.94);
+\draw[solidline] (10.55,2.96)--(11.6,2.96);
+\fill[blue] (3.67,3.94) circle (3pt);
+\fill[blue] (10.55,2.96) circle (3pt);
+\draw[red,thick,fill=white] (9.58,2.85) rectangle (9.8,3.07);
+\node[blue] at (3.67,4.43) {$j\ge i$};
+\node[red] at (9.69,3.45) {$l<i$};
+\foreach \x/\txt in {3.67/r,9.69/h-1,10.55/h}{
+  \node at (\x,2.44) {$\txt$};
+}
+\draw[red,thick] (3.67,2.09)--++(0,-.18)--(9.69,1.91)--++(0,.18);
+\node[red] at (6.68,1.51) {both prefixes eligible};
+\node at (3.67,.65) {$G_j-G_l\ge 0$};
+\node at (9.69,.65) {$G_j-G_l\le 2\eta$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The exact system enters first here. The dots mark entry.
+The square marks the last winner below $i$ in the other system.}
+\gap
+Since $l<i\le j$ and eligibility starts are ordered and unchanged,
+both winners can compete at both points. Call their exact score
+difference $C=G_j-G_l$. A score error at most $\eta$ moves a
+difference by at most $2\eta$.
+\gap
+If rounding leads instead, we have $C(x_r)\ge-2\eta$ and
+$C(x_{h-1})\le0$. Either way, only one comparison uses rounded
+scores. Thus
+\[
+ C(x_{h-1})-C(x_r)\le2\eta .
+\]
+\nextpanel
+\sub{Add the drops}{local argument}
+From $x_r$ to $x_{h-1}$ every count from $l+1$ through $j$ is
+past its peak. Subtract the prefix scores from plate 5.
+Thus $C(v)=A_j-A_l-\sum_{t=l+1}^j P_v(t)$.
+\begin{fig}
+\foreach \x/\t/\y/\z in {1.25/l+1/1.8/1.46,3.62/l+2/3.2/2.58,6/i/4.45/3.38,8.38/j-1/3.65/2.73,10.75/j/2.1/1.61}{
+  \draw[blue,thick,fill=blue!5] (\x-.76,.56) rectangle (\x+.76,\y);
+  \fill[pattern=north east lines,pattern color=gold] (\x-.75,\z) rectangle (\x+.75,\y);
+  \draw[blue,thick] (\x-.76,\z)--(\x+.76,\z);
+  \node at (\x,.23) {$\t$};
+}
+\draw[red,thick] (6.88,4.45)--++(.18,0)--(7.06,3.38)--++(-.18,0);
+\node[anchor=west,red] at (7.27,4.19) {one drop};
+\draw[secondary,thin] (.34,.56)--(11.66,.56);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+From the earlier heights remove the hatching to get the later heights.}
+\gap
+The hatched area is the increase in $C$, at most $2\eta$.
+The marked drop alone can cost no more. For mesh $1/M$ or finer
+the last step to $x_h$ costs at most $m/M$ since each column is
+$m$-Lipschitz.
+\gap
+\sub{Certify the answer}{from the paper}
+For $m\ge1$, integer $P\ge1$ and rational $0\le a<b\le1$
+with numerators and denominators of at most $H$ bits, Theorem 4.1
+uses $(m+1)\,\mathrm{poly}(P+H+\log(m+1))$ bit operations,
+including order corrections, block maxima and normalization.
+\end{panel}
+\takeaway{One interval of width at most $2^{-P}$ contains the partition lower bound, the optimum and the returned law's worst error.}
+
+\plate{7}{DEPENDENCE}{Fair signs can agree more often}
+{Keep each reconstructed sign fair. Change only how the signs depend on one another. What happens at the two extreme settings?}
+\begin{panel}
+\sub{Count the two constant strings}{exact example}
+For three signs use the law $(10,2,2,10)/24$ from plate 3.
+Place the plus signs uniformly given their count. Symmetry gives
+each sign probability $1/2$ of being positive.
+\begin{fig}
+\node[anchor=west] at (3.97,5.05) {Probability in units of $1/24$};
+\foreach \y/\str in {3.99/{---},2.05/{+++}}{
+ \node at (.65,\y-.32) {$\str$};
+ \node[anchor=east] at (3.72,\y) {joint};
+ \node[anchor=east] at (3.72,\y-.68) {independent};
+ \draw[blue,thick,fill=blue!12] (4,\y-.23) rectangle (10.6,\y+.23);
+ \draw[gold,thick,pattern=north east lines,pattern color=gold] (4,\y-.91) rectangle (5.98,\y-.45);
+ \node[blue] at (11.07,\y) {$10$};
+ \node[gold] at (6.38,\y-.68) {$3$};
+}
+\draw[secondary] (4,.61)--(10.6,.61);
+\foreach \x in {0,...,10} \draw[secondary] (4+.66*\x,.54)--++(0,.14);
+\foreach \x in {0,5,10} \node at (4+.66*\x,.22) {$\x$};
+\end{fig}
+\captionline{At $p=0$ the target puts all its mass on the first string.
+At $p=1$ it chooses the second. Each bar therefore gives an endpoint overlap.}
+\gap
+Plate 4 proves that the joint law keeps at least $10/24$ overlap
+throughout $[0,1]$. Independent fair draws give each of the eight
+strings probability $1/8$, just $3/24$.
+\gap
+\sub{Try unequal biases}{local argument}
+With $m$ independent outputs of biases $q_i$, the two endpoint
+overlaps multiply to $\prod_i q_i(1-q_i)\le4^{-m}$. At least one
+is at most $2^{-m}$. Fair independent signs guarantee that much
+everywhere. Sum $\min(x,2^{-m})\ge x\,2^{-m}$ over target masses $x$.
+\nextpanel
+\sub{Space out the competing settings}{from the paper}
+For $m$ trials let the common input bias $p$ range over $[0,1]$.
+Use angle $\theta=2\arcsin\sqrt p$. Seek a path maximizing
+the sum of successive TV distances per vertex. Write $R_m$ for the radius.
+\begin{fig}
+\node at (6,4.98) {Angular gaps};
+\draw[secondary] (.57,3.55)--(11.43,3.55);
+\foreach \x in {.57,1.77,2.97,4.17,5.37,6.63,7.83,9.03,10.23,11.43}
+ \fill[blue] (\x,3.55) circle (2.6pt);
+\draw[<->,red,thick] (2.97,4.12)--(4.17,4.12);
+\node[red] at (3.57,4.57) {$h_m$};
+\node at (.57,3.09) {$0$};
+\node at (11.43,3.09) {$\pi$};
+\node at (6,2.37) {For two settings an angle $h$ apart};
+\node at (6,1.56) {$\displaystyle\text{overlap}\ \le\ \cos(h/2)^m\ \le\ e^{-mh^2/8}$};
+\node at (6,.57) {$\displaystyle h_m=\frac{\sqrt{8\log(\pi\sqrt m)}}{\sqrt m}
+ \qquad e^{-mh_m^2/8}=\frac{1}{\pi\sqrt m}$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Schematic spacing. For each fixed relative tolerance about $h_m$,
+the fraction of optimal gaps outside it tends to zero.}
+\gap
+Replace each minimum by the geometric mean. Summing by the
+binomial theorem gives the cosine bound. Divide the range into
+$k=\lfloor\pi/h_m\rfloor$ equal gaps. Each is at least $h_m$, so
+the overlaps sum to at most $k/(\pi\sqrt m)$, tending to zero.
+By plate 1, $1-R_m\le(1+\text{sum of overlaps})/(k+1)$.
+\gap
+Theorem 5.2 proves that optimal paths have $\pi/h_m$ gaps
+asymptotically, with typical length $h_m$. Corollary 5.3 gives
+the resulting best worst-case overlap $1-R_m$.
+\end{panel}
+\takeaway{On the full bias interval the optimal worst overlap is asymptotic to $2\sqrt{\log m}/(\pi\sqrt m)$. Independence limits it to $2^{-m}$ exactly.}
