@@ -1,0 +1,192 @@
+#+title: C1524 · What rejective expansions give the full odds solver · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-096e45cfa778
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+Zero full texts. One partial primary check, two historical results
+at secondary depth and linked earlier algorithm checks. Bounded
+positive comparison only.
+
+The dense influence estimate in [[file:2026-12-13-full-step.org][the full step]] follows directly
+from the order-two expansion below. Even without bounded weight
+ratios, deleting one coordinate in the order-one expansion gives
+the needed row comparison whenever total marginal variance grows.
+This second deduction also puts the first iterate near the answer.
+Credit the expansion and the existing simultaneous odds correction.
+Separate the clipped scalar adjustment, convergence argument,
+tolerances and any elementary proof from those precedents. The
+bounds below are hand deductions conditional on the cited expansions.
+They need independent checking.
+
+* Direct dense implication
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-096d6a6bca31
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+Write n for population size and m for the integer sample size.
+Choose independent Bernoulli probabilities
+\(p_i=\operatorname{sigmoid}(\beta_i+s)\) with sum m, using a
+common scalar s. Conditioning their sum on m gives the desired
+weighted law. Write x for its marginal vector, C for its covariance,
+\(a_i=p_i(1-p_i),\ d=\sum a_i,\ D_i=x_i(1-x_i),\ D=\sum D_i\).
+For the deleted score F of the linked note the influence matrix is
+\(P_{ii}=0,\ P_{ij}=-C_{ij}/D_i\) off the diagonal by differentiation.
+
+If the weight ratio is bounded and m/n stays interior, the p's stay
+interior by their odds ratios and mean. Thus d is of order n. The
+x's stay interior as well by (2.11) below. Theorem 1(ii), (2.9),
+for distinct i,j gives
+\[
+  C_{ij}=-D_iD_j/d+x_ix_j O(d^{-2}),\qquad
+  P_{ij}=D_j/d+O(n^{-2}).
+\]
+Two rows therefore differ in total absolute mass by O(1/n), charging
+two exceptional positions O(1/n) each. The older (2.2) with
+o(1/d) in the bracket gives only o(1) by this route. For equality
+boxes, combining the sharper estimate with the existing odds update
+and the bounded score path gives the dense constant-pass consequence
+for inverse-polynomial accuracy. The order of the contraction is
+attained at equal weights, where the derivative on centered vectors
+is multiplication by −1/(n−1).
+
+* Uneven weights by two neighboring conditioning sizes
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-096cfb270955
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+For d tending to infinity put \(b=\sum_i p_i a_i/d\).
+By (2.11), inversion and the same expansion for all complements,
+uniformly in j,
+\[
+ x_j=p_j+a_j(p_j-b)/d+O(a_j/d^2).                         \tag{A}
+\]
+Indeed inversion first leaves error O(p_j/d²). Complementing
+changes b to 1−b, preserving the displayed correction after
+subtraction from one, with error O((1−p_j)/d²). Use the smaller.
+In particular D=d+O(1) and
+\(\operatorname{logit}x_j-\operatorname{logit}p_j=O(1/d)\).
+
+Conversely D cannot diverge along bounded d. For independent
+count K, conditioning gives \(D\Pr(K=m)\le d\) by measuring
+squared deviations from p. To bound the atom below, call p's above
+one half high and take k=m minus their count. By complementing
+if needed (carrying ties to the opposite class), assume k≥0.
+The probability of all highs and no lows is at least exp(−4d)
+since the sum of minority probabilities is at most 2d and each
+is at most one half. The low probabilities sum to at least k.
+The elementary symmetric function of degree k in the low odds
+is at least one. Indeed sum ordered products of distinct low
+probabilities, with available total at least k−j after j choices,
+then divide by k factorial. Thus the event of all highs and k
+lows already has probability at least exp(−4d).
+
+Delete i. For j distinct from i, P_ij is the difference of j's
+conditional inclusion probabilities at sizes m and m−1 on this
+smaller population, directly by differentiating the two log
+partitions. Adjust the remaining canonical logits by t so their
+sum of probabilities has the required mean. Both shifts exist
+for large d since d≤min(m,n−m). Their magnitudes are O(1/d).
+Indeed at t=0 the mean differs by at most one, with derivative
+d−a_i, and every variance changes by a factor between
+exp(−|t|) and exp(|t|). Integrate to ±2/d for large d. Throughout
+this interval the derivative is d+O(1), so the difference of
+the shifts is 1/d+O(1/d²).
+
+At either shift the remaining variance sum is d+O(1), each
+variance is \(a_j(1+O(1/d))\), and b changes by O(1/d) since
+the numerator changes by O(1) including the deletion. Consequently
+the correction in (A) differs from the original correction by
+O(a_j/d²) at both endpoints. Subtract (A) for the two sizes,
+integrating the independent variance to compare the p terms.
+This yields
+\[
+           P_{ij}=a_j/d+O(a_j/d^2),\qquad j\ne i.
+\]
+No differentiation of a remainder is needed. The asserted
+uniformity uses (A) along arbitrary sequences with d diverging,
+including selected deletions and complements. Any unbounded ratio
+to the error scale could be selected along such a sequence.
+Summing as before gives row differences O(1/D).
+
+* What this buys for the box
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-096b2c66cc84
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+Let stars denote the solution. If D* diverges, (A) implies
+osc F(β*)=O(1/D*) since canonical log odds differ from β* by
+a constant. At the uniform start F is constant. Thus the linked
+scalar alignment puts the first exact output within O(1/D*)
+in oscillation of the optimum regardless of its score spread.
+
+On the entire unit oscillation neighborhood the adjusted canonical
+logits differ from the optimal canonical logits coordinatewise
+by at most one, since the common shift restores the same mean.
+Hence d is comparable to d* throughout. Integrate the row bound
+on segments there and apply scalar alignment again. For D*
+sufficiently large each further exact pass contracts by O(1/D*).
+The linked quadratic gap estimate gives O_j(n/(D*)^{2j}) after
+j fixed positive passes. In particular D*≥n^ε for fixed ε>0
+suffices for a constant pass count at any fixed polynomial
+accuracy. This includes sparse selections with bounded optimal
+odds ratio and polynomially growing smaller sample side, since
+the canonical probabilities and complements are comparable to
+their means then. No uniform vanishing rate follows here when
+that side stays bounded. The elementary argument on the card
+addresses that separate regime. Root rounding, achieved rate
+checks and arithmetic costs still require their own analysis.
+
+* Source depth and search
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-096afed57173
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+- Hélène Boistard, Hendrik P. Lopuhaä and Anne Ruiz-Gazen,
+  [[https://arxiv.org/abs/1207.5654v1][Approximation of rejective sampling inclusion probabilities and application to high order correlations]],
+  depth =partial=, preprint v1, cache =arXiv:1207.5654=, SHA-256
+  =f48797c7ee4d378b6af201f19bc74e06af499e8fadb7072262e648fd7f429a78=.
+  Checked §2 (2.1)–(2.4), Lemma 1 statement, (2.7), Theorem 1,
+  (2.8)–(2.11), end of §3, §4.1 opening and historical references.
+  Import their asymptotic statements. No full proof audit.
+- J. Hájek, Asymptotic theory of rejective sampling with varying
+  probabilities from a finite population (1964), Theorem 5.2, depth
+  =secondary only= via the attribution at (2.2) above. J. Hájek,
+  Sampling from a finite population (1981), Theorem 7.4, depth
+  =secondary only= via the same passage. No original text used.
+- [[file:2026-12-13-scaling.org::*The older formulas and outstanding access][Earlier source audit]] and [[file:comparison.org::*Which update?][algorithm entries 2–3]] supply the exact
+  versions and access record. Bondesson, Traat and Lundqvist
+  (2006), p. 706, depth =secondary only= for the update via
+  Aubry (2026), depth =partial= there, (40)–(45), Algorithm 15
+  lines 9–28 and 41. Credit the simultaneous odds correction.
+  The separate probability rescaling can alter the law. A rate
+  for unrescaled odds does not certify that implementation.
+  No new read or new attribution of convergence to either source.
+
+Web, 13 December 2026. Screened first five headings and URLs per
+query, 15 entries including repeats, counting retried retrievals
+once. Sought the correlation precision and existing fitting rule,
+following the matched primary preprint in cache and previous
+algorithm records. No forward closure or priority inference.
+
+- ="rejective sampling" "inclusion probabilities" Boistard approximation Hájek d asymptotic pair=
+- ="conditional poisson" "Bondesson" weights iterative convergence sampling probabilities logistic update=
+- ="rejective sampling" fitting inclusion probabilities log odds contraction estimation rate weights iterative algorithm=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27079-2e63-722d-a88f-0969da11656e
+:ADDED: [2026-12-13 Sun 10:35]
+:END:
+
+The loss from dividing by tiny variances is removable by using
+the one-item expansion twice on neighboring sample sizes. The
+same formula controls the starting error. Bounded D with very
+uneven odds and effective finite constants remain beyond this
+comparison. No additional task or novelty claim.
