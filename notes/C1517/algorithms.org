@@ -1,0 +1,248 @@
+#+title: C1517 · Three algorithms suggested by the external methods
+#+date: 2026-12-13
+
+Independent private pass. The sole starting pool was
+notes/recent-advances-in-math.org (12 December). Each proposal takes
+a construction or a question from that briefing. The deductions here
+stand or fall on the finite arguments below. No external headline
+claim, priority finding, software change or benchmark is assumed.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56c3977e29f6
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+1. Try the placement cut first. It turns an unusual geometric cost
+   into a discrete optimizer and has a tiny exhaustive reference.
+   The first engineering question is whether this cost tracks traffic.
+2. For ML, test dropout after grouping updates. Pairing can turn two
+   unsafe directions into a safe step. A matching solves the design
+   problem for a prescribed guarantee.
+3. For exact computation, test local modular deficiencies against a
+   global height. Two conflicting partitions can still be optimized
+   together. Demand one certificate missed by easier tests.
+
+These are hypotheses about useful algorithms. Literature checks
+would need to cover submodular placement, robust aggregation and
+determinantal divisors respectively before attributing any advance.
+
+* 1. Place shared tensors by one cut
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56c224a19337
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Source idea. Section 2.9.4 lines 458–472 assigns a shared index the
+half-perimeter of its convex hull times its bit width. Section 2.9.1
+lines 416–419 limits what the cited formal statements cover. Use
+the formula as a proposed objective without assuming the simulation
+theorem or identifying it with physical communication.
+
+Input. Each operation i may run at one of an ordered list of sites
+$p_i+t_{i\ell}v$ in the plane, with arbitrary unary costs. The
+direction v is common and the offsets are increasing. Each shared
+tensor e has a nonnegative weight $b_e$ and a list of consumers
+including its producer. Minimize unary costs plus the sum of
+$b_e$ times the half-perimeters of their chosen sites. A segment
+costs its length. There are no hard capacity constraints.
+
+** Why a minimum cut works
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56c1f645a157
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+For direction $u_\theta=(\cos\theta,\sin\theta)$ let W be the
+range of projected sites in a tensor. Its geometric cost per bit is
+$\tfrac12\int_0^\pi W(\theta)\,d\theta$. Indeed the total variation
+of projection around a convex polygon equals twice its width and a
+single edge contributes twice its length after angular integration.
+
+At one fixed angle the sign of $v\cdot u_\theta$ fixes the order
+of *every* operation's projected sites. Reverse the direction when
+needed. For each consecutive gap in the sorted projected values of
+the tensor, charge its width exactly when some selected sites are
+above the gap and some below. An operation’s side of a gap is a
+threshold on its site label, possibly constant.
+
+Use a binary node per label threshold. An implication chain
+enforces legal choices. Differences of unary costs are terminal
+arcs after a constant shift. For one gap of weighted cost c, introduce
+nodes a and b. Each threshold node implies a, and b implies each
+threshold node. The arc a → b of capacity c pays precisely when
+both sides are occupied after minimizing over a,b. Constants are
+fixed at terminals. Implications can cost more than the sum of
+finite capacities. One minimum cut returns the labels. This charges
+the entire group once, including when many consumers share a site.
+
+Two options for controlling the integration cost follow.
+
+- Exact in real arithmetic. Split angles whenever two candidate
+  projections exchange order or the common sign changes. The order
+  is fixed between consecutive events. Integrate each gap by taking
+  the scalar product of its two-site difference with the integrated
+  direction on that arc. The weights are nonnegative. Irrational
+  capacities still need a certified numerical treatment.
+- Finite approximation. Use m equally spaced angular midpoints with
+  weight $\pi/(2m)$. If $D_e$ bounds the diameter of all candidate
+  sites of e, its width is $D_e$-Lipschitz in angle, by taking the
+  maximum over projected differences. The uniform objective error
+  is at most $\pi^2\sum_e b_eD_e/(8m)$. Twice that error bounds
+  optimization regret. Add twice a uniform rounding bound if using
+  rational capacities. Report the cut and bound together.
+
+** First disproof attempt
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56c0896fe1a8
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Use eight operations with three labels each on parallel rails,
+two overlapping four-consumer tensors and nonconstant site costs.
+Enumerate all $3^8$ assignments. A cut worse than the certified
+interval refutes the reduction or implementation. Compare against
+generic submodular minimization and a mixed integer formulation
+on the same objective. Compare placement by pairwise clique costs
+and by a multicast tree on a measured or simulated fabric separately.
+Stop the systems claim if the geometric optimum increases actual
+traffic. Large fan-out can make the gap construction itself costly.
+
+For a boundary test take two choices $(0,0),(1,0)$ and
+$(0,1),(0,0)$. The four pair costs satisfy
+$c_{00}+c_{11}=2>\sqrt2=c_{01}+c_{10}$. A fixed-order cut
+argument cannot simply ignore the parallel direction. Hard capacity
+limits also change the problem. The prospective contribution is a
+direct cut for this shared geometric cost with a finite error bound.
+
+* 2. Schedule safe mixtures of client updates
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56bff296734b
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Source idea. The null-cone appendix lines 679–691 groups terms so
+every union satisfies the desired inequality. In a finite pool
+each helper may be used only once. Here the application is a
+synchronous training round with dropped groups or an ensemble of
+candidate parameter updates.
+
+Input. At a fixed model let $\Delta_i$ be available client updates.
+For each protected differentiable loss j supply a gradient $g_j$
+and a valid gradient Lipschitz bound $L_j$ throughout the convex
+hull of the proposed steps and zero. Prescribe a decrease margin
+$m_j\ge0$. A surviving pair must commit both updates atomically.
+The output is a maximum-value disjoint collection of pairs safe
+under arbitrary subsequent loss of whole pairs.
+
+For each pair let $a=(\Delta_i+\Delta_k)/2$. Keep the edge only if
+for every j
+
+\[
+ g_j^Ta+L_j\|a\|^2/2\le -m_j .
+\]
+
+Compute a maximum-weight matching on the remaining graph with
+predeclared edge values. Every convex combination of any nonempty
+subset of surviving pair averages meets the same inequalities
+by convexity. Integrating the directional derivative bounds the
+actual loss changes by their left sides. On an empty round take
+no step. This optimizes the stated pair certificate. It provides
+no statistical guarantee on future examples.
+
+If the supplied gradient has a certified Euclidean error radius
+$\epsilon_j$, add $\epsilon_j\|a\|$ to the left side. An empirical
+curvature estimate alone is insufficient for a worst-case claim.
+The graph may cost quadratic work in client count. Compare it with
+arbitrary pairing, filtering individual updates, dropping a whole
+round, clipping and optimizing one aggregate followed by a fresh
+check after dropout. The last baseline matters whenever repair is
+allowed.
+
+First test $f(w)=\|w\|^2/2$ at $(1,0)$ with updates
+$(-1,2),(-1,-2)$. Each alone increases loss, their average
+reaches zero. Then try eight updates and two conflicting quadratic
+losses. Exhaust the matchings and surviving subsets at fixed
+margins. Reject a coverage gain that depends on counting zero
+progress, omitting a protected loss or dropping individual members
+after matching.
+
+A sharp change appears at triples. Given a 3-partition instance
+with target B, use scalar updates $a_i-B/3$ at the minimum of
+$w^2/2$ with zero margin. A triple is safe exactly when its
+three numbers sum to B. Complete triple coverage solves that
+partition problem. The possible gain is to design redundancy
+before dropout with an exact pair optimum and transparent limits.
+
+* 3. Certify rank with incompatible modular partitions
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56be17c24be0
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Source ideas. The interpolation determinant in §2.6 lines 301–308
+and the use of different local combinations in §2.9.4 lines 477–484.
+The algorithm only needs integer determinants and elementary flow.
+
+Input. An integer matrix A, target d and integer upper bounds
+$H_i>0$ on column Euclidean norms. For each of two families
+partition columns into groups. At each group g supply a prime
+$p_g$ and verified upper bound $r_g$ on its column rank modulo
+that prime. A prime can occur more than once provided its groups
+are disjoint. Output a proof that rank is below d or return
+inconclusive with a most expensive column set S.
+
+For d chosen columns S and any d rows, group g contributes at least
+$(|S\cap g|-r_g)_+$ factors of $p_g$ to the minor. Within the
+group subtract modular combinations of basis columns using integer
+lifts. Each remaining dependent column is now divisible by the
+prime. Disjoint groups using one prime can do this simultaneously.
+Distinct primes may use different operations. Hadamard bounds
+the determinant by the product of chosen column norms. Therefore
+all d-minors vanish if
+
+\[
+ \max_{|S|=d}
+ \frac{\prod_{i\in S}H_i}
+      {\prod_g p_g^{(|S\cap g|-r_g)_+}}<1 .
+\]
+
+Represent column i by a capacity-one arc between its two groups,
+with profit $\log H_i$. Source-to-left and right-to-sink arcs have
+$r_g$ free units followed by units costing $\log p_g$. Send d
+units with maximum profit. Integral flows select the desired
+sets. Comparisons of sums of these logs can use cross-products
+of integers. A certificate consists of modular rank witnesses,
+the flow, absence of improving residual cycles via potentials and
+one strict product comparison. Exact bit cost needs accounting.
+
+First test two partitions whose incidence graph has a Hall deficit
+although both families have at least d groups of rank one. Compare
+flow and brute force over all d-subsets on a twelve-column instance.
+Then require a matrix for which this certificate wins against
+ordinary modular rank products, direct rational elimination,
+integer nullspace witnesses and applying the same test separately
+to each group. If global elimination already wins on the data,
+stop. Merely improving an abstract score is insufficient.
+
+Three arbitrary partitions can encode three-dimensional matching
+in the *score optimization*. Give each triple a column, each
+coordinate a capacity-one group, equal heights and a distinct
+prime for each family. Avoiding all penalties means finding a
+matching of size d. This says nothing about hardness of matrix
+rank. The possible advance is certified pooling across incompatible
+local bounds with an efficiently verified combinatorial optimum.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26fdc-beef-733d-aa0e-56bd3f5d9477
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+The central structural questions have finite answers. Common
+projection order makes the geometric objective a cut. Convexity
+protects whole pairs after dropout. Two families make the local
+rank score a flow. The open gaps are respectively a credible
+traffic model, useful simultaneous margins at realistic curvature,
+and a matrix on which local certificates beat simpler witnesses.
+Resolve these before promoting any of the three applications.
