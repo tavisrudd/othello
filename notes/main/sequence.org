@@ -78,17 +78,20 @@ binary validation test to one weighted optimization. For Opus
 use [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] and the [[file:../C1545/controls.org][cheaper paired control]]. All four have private
 proof reviews. They establish no measured speedup or priority.
 
-1. A+ · [[file:../C1537/index.org][C1537 agreement]] and [[file:../C1515/index.org][C1515 balanced-trace-decoding]].
-   Use the same forty positions to show the 4, 3 and 2 public
-   bit costs. Compare [[file:../C1549/index.org][Evolve discovery]] with exact controls.
-   Keep [[file:../C1538/index.org][adaptive readings]] separate.
-2. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
+[[file:../C1537/frontier.org][C1537 · agreement frontier]] changes the preferred repair after
+one public bit. At two replacements the 14-bit designs reach
+at most 25 after the message. The 13-bit pair-optimal witness
+reaches 26. The [[file:../C1515/transport.org][same frontier handles a transmission flip]]
+after clean acquisition. [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
+awaits the charter decision. Keep [[file:../C1538/index.org][adaptive readings]] separate.
+
+1. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
    and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
-3. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
+2. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
    decision distinguishes the propositions.
-4. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
+3. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
    [[file:../C1548/index.org][C1548 sampling]]. Check the physical realization first.
-5. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
+4. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
    [[file:../C1541/index.org][C1541]] a stochastic gate, [[file:../C1513/index.org][C1513]] aggregate-only access
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.

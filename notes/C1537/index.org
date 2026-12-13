@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1537
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 common knowledge and the public checksum cost.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:26]
   Note: Compare agreement, public communication and pooled decoding under private losses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:33]
+  Note: Reviewed linear agreement frontier, exact public alphabets and incompatible choices at zero and one bit. See frontier.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private research in notes/C1537/. Start with [[file:../C1535/knowledge.org][the 
 and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
 or release changes. Establish priority before any novelty claim.
 
-* TODO Determine what two receivers can agree on after private erasures
+* DONE Determine what two receivers can agree on after private erasures
 :PROPERTIES:
 :ID: org:01a270b8-c678-7309-bea0-6ea86e496afe
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Two teams receive a forty-symbol word with at most two private
@@ -86,3 +95,34 @@ coloring problem.
 
 [[file:../C1544/two.org::*What the same two replacements buy two receivers][C1544 · three exact communication costs]] · Use the 34-pair
 witness to separate agreement, average recovery and dominance.
+
+* Decision · 13 December
+:PROPERTIES:
+:ID: org:01a270e5-122c-724d-8683-978747bdf679
+:ADDED: [2026-12-13 Sun 12:33]
+:END:
+Start with [[file:frontier.org][the complete 3 by 5 tradeoff]]. Allowing one
+public bit changes which two replacements to buy. Among designs
+attaining 14 common bits unaided, one public bit gets at most 25.
+Another design gives 13 and then 26. Two bits restore all 35
+on that second design. The encoding may be nonlinear. Partial
+scores count independent linear facts.
+
+- [[file:agreement.org][Receiver example, ambiguity chain and XOR decoder]] · Includes
+  public masks, private receipts, exact message alphabets and
+  expected-length lower bounds for uniform words.
+- [[file:repair.org][Physical proof]] · Nineteen column types are possible. Every
+  design attaining nineteen has at least 38 bad pairs.
+- [[file:sources.org][Attribution table]] · Credit the general common-part and
+  graph principles. Best and Brouwer settle the older 15 or
+  16 question at 16. No novelty claim for those principles.
+- [[file:../C1515/transport.org][C1515 · a hidden transmission error]] · The same conflict
+  relation applies after clean acquisition. Keep the sensor
+  and transmission promises separate.
+
+Two fresh Astra journal-style reads accepted with minor edits.
+Applied the receipt quantifiers, exclusion of a duplicate or
+reinserted half, and the fixed alphabet convention. The second
+reader checked all interior maxima and the incompatibility.
+Mystery ledgers are in the reports. No separate incidental lead
+or performance verdict. Public paper scope remains undecided.

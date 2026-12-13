@@ -1,0 +1,121 @@
+#+title: C1515 · Protecting clean readings against a transmission flip · 13 December 2026
+
+* Decision for Ergodis C1695
+:PROPERTIES:
+:ID: org:01a270e4-94ad-7454-b223-fb7e80322d5e
+:ADDED: [2026-12-13 Sun 12:32]
+:END:
+Keep acquisition and communication separate. On the ten-channel
+example the target is the 35-bit signing modulo switching and
+global reversal. All statements about bit counts after rounding
+refer to the parity interface, without using other trace values.
+Throughout the forty-reading optimization use only distinct
+physical halves with rank 35 and recovery after every one
+marked erasure. Radius r permits replacing at most r halves
+of the [[file:../C1526/bridges.org][original forty]] by unused halves. The list is public and fixed
+before the signing is chosen.
+
+| Promise | Acquired halves | Extra transmitted bits | Guarantee |
+|---------+-----------------+------------------------+-----------|
+| Clean parity | 35 | 0 | All 35 bits, no error detection |
+| One marked acquisition loss | 40 | 0 | All 35 bits for any of the safe lists |
+| One hidden transmission flip after clean acquisition | 40 | 2 | All 35 bits for the 34-pair repair |
+| Same flip, unrestricted re-encoding | 35 | 6 | All 35 bits using 41 transmitted bits |
+| Nine arbitrary corrupted readings | 252 | 0 | All 35 bits by the full-table vote |
+
+The first and last rows use [[file:../C1504/opus.org][the ten-channel fixture]] and
+[[file:../C1504/checks.org::*A direct finite correction rule][the direct finite rule]]. The forty-slot receiver keeps each raw
+parity visible. A downstream processor can localize a transmission
+fault even if it is a checksum bit. If only the signing matters
+and the links may carry arbitrary encoded data, use the cheaper
+41-bit control. No timings or physical sensor claims.
+
+* The same frontier for a single unknown flip
+:PROPERTIES:
+:ID: org:01a270e4-94ad-7454-b223-fb7da0353a26
+:ADDED: [2026-12-13 Sun 12:32]
+:END:
+Let w be a clean forty-bit word. Send (w,M(w)) with an arbitrary
+deterministic b-bit suffix. One transmitted bit anywhere may
+flip, or none. A decision F(w) must be recovered with zero error.
+This is possible exactly when M separates every pair of words
+differing in two equal-syndrome positions for which F differs.
+
+Proof. Two binary radius-one balls meet exactly at center
+distance at most two. The raw word has minimum distance at
+least two by one-erasure safety. Distinct centers can therefore
+conflict only for raw words at distance two with identical
+suffix. Conversely each such pair has a received word one
+flip from either, obtained by changing just one of the differing
+raw bits. This proves both directions, including nonlinear
+decisions and encoders. The same conflict test governs two
+private erasures and a reliable public checksum in
+[[file:../C1537/agreement.org][C1537]]. Thus the entire [[file:../C1537/frontier.org][linear decision frontier]]
+applies even though the receiver problem has changed.
+
+For the linear construction give the old column h_i a label l_i
+and send the XOR of labels at the ones. In the extended check
+matrix the old positions have columns (h_i,l_i) and the b new
+positions have columns (0,e_j). Every column is nonzero.
+If labels distinguish all members of each original class,
+all columns are distinct. Zero syndrome means no flip under
+the promise. Otherwise the syndrome names the single bad slot.
+With fewer bits, flip any position named by the syndrome.
+All alternatives differ by a pair within one label group, so
+the group parities still decode. Refuse an impossible syndrome.
+Two flips can imitate one and are outside this guarantee.
+
+** The exact price of preserving raw slots
+:PROPERTIES:
+:ID: org:01a270e4-94ad-7454-b223-fb7ca39e00ea
+:ADDED: [2026-12-13 Sun 12:32]
+:END:
+Keeping all forty slots, the smallest possible transmitted
+lengths for full one-flip correction at radii 0,1,2 are 44,43,42.
+This follows from the public alphabet bounds and the construction
+above. At radius two, the 38-pair witness is better if no suffix
+is available and only the number of guaranteed linear facts
+matters. With one suffix bit the 34-pair witness wins, 26 to 25.
+With two it recovers all 35, while the other gives 33.
+
+For unrestricted encoding, disjoint one-error balls require
+2^35 (N+1)≤2^N. This fails at N=40 and hence at every smaller
+positive length. At N=41 take 41 distinct nonzero six-bit columns,
+including all six unit vectors in the parity positions. The
+binary matrix has rank six. Its code has distance at least
+three. Send the 35 clean coordinates and solve for the parity
+bits by XOR. This is the classical shortened Hamming control.
+The one-bit excess for the two-replacement design buys preservation
+of these particular forty measured parity slots. It is not an
+advantage over unrestricted coding.
+
+* Rejection control for the same example
+:PROPERTIES:
+:ID: org:01a270e4-94ad-7454-b223-fb7ba0bd5cb5
+:ADDED: [2026-12-13 Sun 12:32]
+:END:
+Use the [[file:../C1544/two.org][34-pair witness]]. The slots formerly holding f₀ and
+f₃₃ are now a losing pair. Let d be their two-bit indicator.
+Both w and w+d are legal clean words. A one-bit alteration
+of either can produce the same intermediate vector v. If
+the sender first sees v and then appends any function of v,
+the two worlds yield the same message. The full signing cannot
+be recovered. Thus the two extra bits cannot repair an unknown
+acquisition error when computed after that error. Require a
+separate reliable reference or acquire more information.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270e4-94ad-7454-b223-fb7a7b990c68
+:ADDED: [2026-12-13 Sun 12:32]
+:END:
+- Settled. The agreement and transmission problems have identical
+  conflicts because no two raw words differ in a single slot.
+  This also proves the limitation under a bad acquisition.
+- Settled. Preserving the raw slots costs one additional bit at
+  radius two relative to a clean, freely encoded message.
+- Open. Can further physical half readings supply comparably
+  cheap checks against acquisition errors at this finite order?
+  [[file:../C1504/checks.org][The general fixed-error construction]] and full-table vote
+  do not by themselves identify the smallest ten-channel list.
+  No priority or performance claim.
