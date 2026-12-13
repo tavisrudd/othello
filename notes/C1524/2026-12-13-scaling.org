@@ -1,0 +1,233 @@
+#+title: C1524 · Simultaneous scaling and a limit on adaptive damping · 13 December 2026
+
+* Decision and coverage
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e6a66d4e4c
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+Zero sources read at full text depth. The positive comparison below
+adds one direct scaling formula at partial depth. The two historical
+attributions still rely on secondary evidence. The new deduction is
+a lower bound even for a choice of exponents tailored to each pair
+of laws. It needs independent review.
+
+Credit the antecedents in [[file:comparison.org][the first comparison]] for the inclusion
+and odds updates. Simultaneous adjustment of both margins with
+fractional powers also follows from a general published prescription.
+Separate its allowed step from the [[file:split.org][sharp split theorem]]. Do not make
+a claim of priority for the formula, the rate or the box solver.
+No manuscript, ledger verdict or public surface changes here.
+
+* A published prescription and its exact specialization
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e55bb2dd5a
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+Johannes von Lindheim and Gabriele Steidl,
+[[https://arxiv.org/abs/2305.07071v1][Generalized Iterative Scaling for Regularized Optimal Transport with Affine Constraints: Application Examples]],
+depth =partial=, preprint v1, pp. 5–6 problem (3.3), normalization
+(3.4), redundant row construction, iteration (3.5) and descent
+inequality (3.6). PDF text via shared cache =arXiv:2305.07071=,
+SHA-256 =054fdb21e73e6f7f08647096a3c8b832af759165b42cbd46069d881bd423e5f1=.
+The specialization here is mine.
+
+Index columns of A by size-m subsets S of n items. For each i use
+two rows $s1_{i\in S}$ and $t1_{i\notin S}$ with targets $s b_i$
+and $t(1-b_i)$. Drop all zero rows. If
+\[
+                  ms+(n-m)t\le1,\qquad s,t\ge0 ,
+\]
+append the nonnegative constant slack in this inequality as a row
+with the same target when positive. Each column and the target sum
+to one. For a normalized current product law p with inclusion rates
+x, (3.5) multiplies its subset probabilities by
+\[
+       \prod_{i\in S}(b_i/x_i)^s
+       \prod_{i\notin S}((1-b_i)/(1-x_i))^t .
+\]
+Factoring out the product of all exclusion terms gives exactly
+the normalized update in split.org. Any common scaling of the
+current law cancels in (3.5) since the columns sum to one.
+Normalization after an update therefore leaves its later normalized
+iterates unchanged. Equal exponents $1/n$ are available directly.
+For $n>2$, equal halves violate this particular normalization.
+This observation does not limit other ways to encode the constraints.
+
+For comparison let $D_+=\sum b_i\log(b_i/x_i)$ and
+$D_-=\sum(1-b_i)\log((1-b_i)/(1-x_i))$. The discrepancy on
+the right of (3.6) is $sD_++tD_-$. The same joint divergence
+decrease follows throughout $s+t\le1$ from the first two endpoint
+arguments in split.org. Indeed each endpoint decreases K by at
+least the corresponding D, and convexity in log weights interpolates
+the two endpoints and the identity. At equal halves the sum
+$D_++D_-\ge K$ from [[file:projection.org][the entropy comparison]] suffices.
+This separates the general scaling mechanism, the wider step region
+and the comparison turning progress into geometric contraction.
+
+* Even an oracle choosing the two exponents cannot improve the worst factor
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e41367f7d4
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+Take the one-step problem of split.org and permit arbitrary
+nonnegative finite s and t chosen after seeing both laws, with
+no bound on their sum. Both exponents must be common across
+coordinates. The supremum over input pairs of the infimum of
+$K'/K$ is exactly $1/2$ already for two draws from four items.
+The same holds for each fixed $2\le m\le n-2$. For one draw or
+one omission the respective one-sided rule solves the problem
+in one step.
+
+The upper bound is the half-step. To prove the lower bound fix
+$a>1/2$, put $\delta=1/(2a+4)$ and use current log weights
+\[
+             z=L(a,1/2,-1/2,-a),\quad L\longrightarrow\infty .
+\]
+Take target rates $b=(1-\delta,1-\delta,\delta,\delta)$.
+They are realized by target weights $(r,r,1,1)$ since the last
+two rates are each $(2r+1)/(r^2+4r+1)$ and decrease continuously
+from one half to zero for r from one to infinity. Let H be the
+target entropy. The joint divergence at any candidate log weights y is
+\[
+       K(y)=\log\sum_{i<j}\exp(y_i+y_j)-b\cdot y-H .
+\]
+The term 12 dominates at z and $K(z)=\delta(2a+1)L+O_a(1)$.
+
+Let $u_i=\log(b_i/x_i)$ for the current rates x. Reversing the
+indices and complementing preserves the current law. Thus
+$x_{5-i}=1-x_i$, and the updated log weights are
+$y_i=z_i+s u_i-t u_{5-i}$. Comparing the largest pair containing
+each item with pair 12 gives
+\[
+       u_1,u_2=O_a(1),\quad u_3=L+O_a(1),\quad
+       u_4=(a+1/2)L+O_a(1).
+\]
+Use just the two terms 12 and 13 as separate lower bounds on
+the log partition. With $q=s+t$ this gives the exact inequality
+\[
+ K(y)\ge\delta(2a+1)L-H-\delta q U+\max(0,qV-L),
+ \qquad U=u_3+u_4-u_1-u_2,\quad V=u_3-u_2 .
+\]
+Here $U/L\to a+3/2$, $V/L\to1$, and $\delta(a+3/2)<1$.
+For large L the right side decreases up to $q=L/V$ and increases
+afterwards. This minimizes a lower bound valid even for unbounded
+choices of q. After dividing by $K(z)$ the limiting lower bound
+is $(a-1/2)/(2a+1)$. Let a grow to get one half. Reversing the
+order of the two limits is unnecessary.
+
+For general m add $m-2$ items with log weight R and $n-m-2$
+items with log weight $-R$ in both laws. Hold a,L fixed first.
+Each law converges as R grows to the old one with the added high
+items compulsory and the added low items absent. Each exceptional
+probability of an added item is between fixed positive multiples
+of $e^{-R}$ by a single exchange with the original four items
+and the finite sum over all subsets. Thus the added log ratios
+are bounded, and any contributions of order $R e^{-R}$ vanish.
+In particular K converges to its four-item value.
+
+Use the same two log-partition terms extended by the compulsory
+items. Each lower affine function of s,t has intercept and both
+slopes converging to those of its four-item counterpart. Indeed
+the coefficients on the added items in each subset indicator
+minus target vector are $O(e^{-R})$, and entropy is continuous
+on this finite simplex. For each affine function separately,
+replace its two slopes by their minimum to obtain a lower bound
+in q. At large fixed L the two limiting slopes have opposite
+strict signs and the intersection is positive. The minimum of
+the maximum occurs at that intersection and converges as R grows.
+The same lower bound follows by taking R first, L next, a last.
+This avoids assuming that an optimizer stays bounded as extra
+items become nearly deterministic.
+
+* The older formulas and outstanding access
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e35e032c0d
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+- X.-H. Chen, A. P. Dempster and J. S. Liu,
+  [[https://doi.org/10.1093/biomet/81.3.457][Weighted finite population sampling to maximize entropy]],
+  depth =secondary only= for the iteration. OUP publication metadata
+  only for the original, Biometrika 81 (1994), 457–469. The source
+  below points specifically to [23] Eq. 7. The algebra of the
+  inclusion-only recurrence is directly checked in the later
+  1997 source recorded at =partial= depth in [[file:comparison.org::*Which update?][entry 1]].
+  Keep the original's equation and convergence claim unverified.
+- L. Bondesson, I. Traat and A. Lundqvist,
+  [[https://doi.org/10.1111/j.1467-9469.2006.00497.x][Pareto Sampling versus Sampford and Conditional Poisson Sampling]],
+  depth =secondary only= for p. 706 via [29] below. Wiley metadata
+  only for the 2006 paper itself. The rescaling and stopping rules
+  in the later algorithm need separate attribution.
+- P. Aubry, [[https://doi.org/10.1016/j.mex.2025.103780][published MethodsX implementation article]],
+  depth =partial=, shared-cache DOI =10.1016/j.mex.2025.103780=,
+  SHA-256 =8e3e278c81f4378da606a58d9d654a874b6a1363ed12c9ea174d5527655a1aa0=.
+  Rechecked the last paragraph of p. 15 and reference [23].
+  For pp. 16–19, 42 and [29] p. 48 see [[file:comparison.org::*Which update?][entry 2]].
+  The transition between pp. 15 and 16 names two references.
+  Equation (40) is attached to the second.
+- [[https://www.statistikuasociacija.lv/workshop2006/papers/Workshop2006_01_Bondesson.pdf#page=3][The related 2006 workshop PDF]], depth =partial= via web PDF
+  viewer, §2 PDF page 3 opening adjusted conditional Poisson
+  paragraph and §5 page 6 opening on second-order designs.
+  The former gives the fitting problem. The latter discusses
+  another system. This is not the original journal passage.
+  No DOI or arXiv cache key established for the workshop file.
+- [[https://arxiv.org/abs/1104.3618v2][Fienberg and Rinaldo on log-linear estimation]], depth =partial=
+  via web PDF viewer, v2 p. 25 search context around (18)
+  only. No update attribution drawn from that fragment. Cache
+  =arXiv:1104.3618=, SHA-256
+  =dae086e41124dbbf2faf62d62f6fe9feeeac8d85db37c7f16d9b9279bd9826ee=.
+
+* Search record · 13 December 2026
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e2917bfd00
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+Positive lookup only. Web title and URL screen selecting original
+articles, public PDFs and explicit scaling recurrences. The counts
+are entries inspected including duplicate URLs, in order of display.
+Only the first query also inspected entries beyond ten.
+
+- 21 ="1994" Chen Dempster Liu Weighted finite population sampling maximize entropy pdf=
+- 10 ="Pareto sampling" "conditional poisson" 2006 Bondesson Lundqvist filetype:pdf weights 706=
+- 10 ="conditional poisson" weights "iterative" sampling "odds" exponent damping inclusion Bondesson convergence=
+- 10 ="conditional Bernoulli" "odds" prescribed inclusion probabilities square root fixed size fitting update Chen iterative scaling=
+- 10 =inclusion probabilities "conditional Poisson" prescribed weights adjustment whittaker approximate full updates "Bondesson" rescale=
+- 10 ="weighted finite population sampling" "Chen" iterative proportional fitting parameter weighted without replacement authors Harvard PDF odds=
+- 1 ="Weighted finite population sampling to maximize entropy" author Jun Liu publications site:harvard.edu pdf=
+- 10 ="Pareto Sampling versus Sampford" Umea diva fulltext Lundqvist thesis adjustment algorithm Traat=
+- 10 ="iterative scaling" "damping" parallel update log linear models simultaneous marginal constraints fractional exponents GIS=
+- 6 =site:arxiv.org "generalized iterative scaling" log linear features GIS update parallel constraints convergence=
+- 7 =site:arxiv.org "iterative scaling" GIS KL projection affine constraints Sinkhorn Update=
+- 10 ="conditional Bernoulli" fitting "iterative scaling" inclusion complement logarithm weights simultaneous updates fixed-cardinality=
+- 10 ="rejective sampling" "inclusion probabilities" damped algorithm odds ratio "conditional Poisson" adjustment convergence=
+
+For each historical DOI above retrieved Crossref works metadata
+and OpenAlex works locations by DOI. The latter returned two and
+three locations respectively, none with a PDF URL. Shared-cache
+misses for both and for =10.2307/2337119=. OUP article and PDF
+HEAD returned 403, JSTOR stable PDF returned an HTML type.
+Wiley PDF HEAD returned 403 and TDM HEAD returned 400. The
+Umeå record =urn:nbn:se:umu:diva-7839= returned a challenge page.
+Two secondary leads at DiVA, records 216730 and 479020, depth
+=abstract/metadata only= from web results, had inaccessible PDF
+searches. No exhaustive citation graph, independent index coverage
+or dated priority inference. Access failures remain gaps.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27044-e959-7766-b0c8-a3e1b1b8110c
+:ADDED: [2026-12-13 Sun 09:38]
+:END:
+
+The simultaneous update has a simple general scaling origin at
+short steps. A data-dependent choice of two global powers cannot
+beat the half-step uniformly in one move. The small lower example
+uses two competing subsets, a different obstruction from the
+one-draw cycling example. Coordinate-dependent steps, multistep
+performance and the constrained projection literature remain open.
+An improvement in an application requires a comparison with the
+best applicable direct method. No timing claim.
