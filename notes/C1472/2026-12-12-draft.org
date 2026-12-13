@@ -163,3 +163,13 @@ region tabs after inspecting the first rendering. Atlas rebuild and
 catalogue checks passed, 53 manuscripts in 49 repositories and seven
 areas. All 15 changed summary files match. Publish the paper before
 the updated summary. Record concept and first-deposit DOIs later.
+
+Zenodo follow-up. The API and version listing confirm the title,
+GitHub tag and first deposit on 2026-12-13, version DOI
+=10.5281/zenodo.25144047=, concept DOI =10.5281/zenodo.25144046=.
+The GitHub landing page now returns 200. Metadata authority =a56812999=,
+paper mirror =9b944f3= tagged =v0.1.1= locally, portfolio =e724ed8=.
+Both disclosure checks, accordion, catalogue and mirror rebuild passed.
+Manifest before and after the clean build
+=707fdc2b0801f3ad015a52cb2b5220c1489ad3f174775fd5a7656e33907794c9=.
+The manuscript and guide are unchanged. No further release made.
