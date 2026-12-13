@@ -1,0 +1,243 @@
+#+title: C1467 — Referee report on the number-field theorem and height addendum
+#+date: 2026-12-12
+
+Private mathematical review of 2026-12-12-number-fields.org at 76209be91
+and 2026-12-12-height.org at 3b0f09ed4. Line references use those texts.
+I checked the cited results in sym5-griffiths-exceptional, the certificate
+statement in sym5-griffiths-density, and the two local notes on signs and
+determinants. I take the underlying cycle construction and the published
+computational inputs as given. This report makes no priority assessment.
+
+* Contribution and significance
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b69312f3d8a7
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+For arithmetic geometers the question in sym5-griffiths-exceptional
+(final open problem and levelthree.tex, rem:ninth) is whether the loss
+of complex conjugation ruins the cofinite argument. The draft identifies
+the genus-zero obstruction by an explicit conic and separates two
+totally imaginary examples, Q(√−2) and Q(i), that the real-place test
+cannot distinguish. The height result gives this distinction quantitative
+content. A split conic can obstruct infinitely many parameters and still
+leave density one by height accessible.
+
+The precise conclusion I would accept is the following. For each fixed
+number field F there are one coefficient prime ℓ and a finite set Σ_F.
+For every j in F outside Σ_F test the two loci over k = Q(j). Off their
+union there is a single root w, fixed before counting primes, giving
+ℓ-certificates at places of K = Q(w) with K_v = Q_p above a set of
+rational primes of positive lower density. Every elliptic curve of that
+invariant over any number field then has infinite-dimensional
+Π Griff³(E⁵) with rational coefficients after base change to both
+Q̄ and C. On the union no such place at a certificate prime exists,
+even varying w and ℓ. The equivalence with nonsplitting of (−1,−3)
+concerns cofinite access to this method. The actual Griffiths conclusion
+on the obstructed locus stays open. There is no uniform exceptional set
+over varying F, nor a requirement that v extend to a degree-one place
+over F, in the assertion under review.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b6926c2ffaed
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+** 1. Resolvent and necessity (lines 57–104)
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b691be1d2cba
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+The calculation is correct for j ≠ 0,1728. For a depressed quartic with
+coefficients p,q,r in degrees 2,1,0, the factorization gives
+z(z+p)²−4rz−q² = 0. Here z(t) = t²+12t+144 and
+(t−12)z(t) = j−1728, proving nonvanishing and distinguishing the three
+values. Thus a k-rational partition is equivalent to a cube root in k.
+On its order-eight stabilizer the block character acts on the pair sum.
+Its equalizer with sign has order four (a within-block transposition
+distinguishes them) and contains a four-cycle. Since sign cuts out
+k(√−3), equality on D means z = −3s² when sign is nontrivial.
+Nontrivial sign then forces all of C4. Conversely a C4 fixes its
+opposite-pair partition. The subgroup argument excluding orders 8,12,24
+is sound. Retain the hypothesis √−3 ∉ k for the C4 equivalence.
+
+The converse in lines 35–38 can be sharpened to zero primes. If D has
+no transposition, every line stabilizer in D is even, since an odd
+permutation fixing a letter is a transposition. Hence χ₃ is trivial
+on G_K for every root w, so √−3 belongs to K. Such K cannot embed in
+Q_p for p ≡ 2 mod 3, p ≥ 5. This uses only condition (1) of the
+certificate and works even at primes ramified in a normal closure.
+It also rules out using a different residue on the cycle through the
+same root or enlarging its field. The two degenerate j are rational
+and on neither locus.
+
+** 2. Full signs and the local four-cycle (lines 112–118)
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b690c0ea623e
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+Expand this step. Only the first theorem of 2026-12-12-full-signs.org
+transfers here. Its rational-prime fractions and automatic existence
+of a transposition over Q cannot be imported over k. By prop:local-classes
+the geometric group has index two and quotient χ₃. If √−3 ∉ k the
+arithmetic group remains Γ, and each specialization surjects on the
+constant quotient. For a subgroup missing signs the quotient is thus
+geometrically connected when it occurs as a specialization group.
+The genus proof is geometric. The four extra inertias contribute 2km
+in the notation of that note, and in the borderline partition the
+active triple gives distinct nonzero flip images. The order-three
+actions at zero and infinity then add at least four. No complex
+conjugation enters. Faltings over fixed k removes finitely many j,
+and F has finitely many subfields.
+
+Choose either fixed line of a transposition in D. Any lift lies in
+the image of G_K and transposes two of the three level-nine positions
+over that line by criterion.tex, lem:s4(1). If the remaining position
+has the wrong sign, multiply by an available flip on it and one moved
+position. This keeps the line action and exchanges the two sheets at
+the fixed position. Lem:s4(3) gives a four-cycle in the local S4.
+Distinguish this S4 from the permutation group on the four lines.
+
+** 3. Fixed-field base change (lines 120–157)
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b68ff54eb580
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+I find no further obstruction. The printed cor:route assumes E/Q,
+thm:galois-image assumes [K:Q] ≤ 4, and cor:bounded-degree uses
+absolute degree. The draft correctly reuses their proofs. In detail,
+
+- Choose ℓ once for F by Dirichlet and finiteness of P_η
+  (integral.tex, thm:almost-all-primes). Unramifiedness gives full
+  cyclotomic determinant over every k by total ramification at ℓ.
+  The full-determinant modular curves with scalars have the same
+  geometric genera over k. A stable orbit of bases gives a k-point
+  on the coarse quotient. Faltings applies for each of finitely
+  many groups. Omit CM values of bounded degree by CM class-number
+  finiteness. Restriction to K has index at most four, so the
+  SL₂ argument and invariance of commutators under twisting apply.
+- torsor.tex, thm:family-class, covers every characteristic-zero
+  field. Geometric connectedness and gonality ≥ 10 survive base
+  change. Vanishing over K supplies a point of degree ≤ 4 over k,
+  so Faltings–Frey applies over k. No factor [k:Q] enters this bound.
+- The central −I argument forces full translations. Goursat kills
+  translations and SL₂ in the common quotient of 2,3-power order.
+  Thus for a fixed local element one may use any matrix of a
+  compatible determinant and any translation. The determinant index
+  over K is ≤ 4, although the chosen progression even avoids using it.
+
+Chebotarev over K suffices. Higher residue degrees and trace zero
+cost density zero as in cor:route. At most [K:Q] places project to
+one rational prime. There is no extra splitting constraint in F.
+The Frobenius criterion (thm:frobenius-conditions) allows general K.
+The result thm:certificate in sym5-griffiths-density, certificates.tex, lines
+42–68, permits this K and gives exactly the claimed two geometric
+conclusions with t = w and m₀ = 0.
+
+** 4. Sharpness and height (lines 165–191 and addendum lines 37–74)
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b68ef3771932
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+With √−3 absent the conic asks that −3 be a norm from F(√−3).
+Since 3 is a norm, this is the stated quaternion test. In odd local
+degree at 3 the valuations of the two summands have opposite parity,
+and the unit term would reduce to a square equal to −1 in odd
+residue degree. This proves the example even when y need not be
+integral in a ramified extension. The primitive-value argument works
+also for nonnormal F, by comparing embeddings rather than automorphisms.
+
+All three height estimates hold. I checked Schanuel, /Heights in
+number fields/, Theorem 3 (https://numdam.org/item/10.24033/bsmf.1905.pdf),
+and the absolute normalization in Frei–Widmer, opening display
+(https://www.ma.rhul.ac.uk/mwidmer/Publications/theta_problem.pdf).
+Relative height over L is absolute height to the power [L:Q]. Thus
+the exponent on the line is 2[L:Q]. The conic projection has degree
+two, cubing has degree three, and bounded fibres and two-sided height
+comparison give order B^{d/3} distinct finite values over F.
+
+For [F:L] = 2 the claimed O(B^{d/6}) is correct. For t ≠ 0 the
+quotient σ(t)/t lies in μ₃(F) = {1}, so t belongs to L. Writing
+s = x+y√a gives 2xy = 0. Both resulting conics
+(t+6)²+3c y² = −108, c = 1 or a, are smooth after homogenization.
+Each with an L-point has an L-parametrization of degree one onto
+the conic, and the map to j still has degree six. Thus each gives
+O((B^{1/6})^{2[L:Q]}) = O(B^{d/6}). This counts even the twist
+whose s does not descend. The untwisted count alone would miss it.
+
+For index e ≥ 3 the lists of conjugate ratios are finite and equal
+lists imply the quotient lies in L by separability. On each fixed
+line t = bλ, H(λ) ≤ H(1/b) B^{1/3}. Hence the proposed exponent
+2d/(3e) is valid. In regime three every primitive j fails, and all
+proper subfields together contribute O(B^d). These are estimates
+for the method. Only upper bounds on actual cycle failures follow.
+
+* Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b68d831b716d
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+1. Keep the order obstruction, sufficiency, sharpness, counting.
+   Define P_j and J₃ at first use. Name the finite exclusions from
+   the proof of prop:level-three through the branch values, taking
+   all algebraic bad values in F instead of just the rational ones.
+   Replace its eight quotient curves by the missing-sign quotients.
+2. Use “positive lower density” consistently in lines 31–33. The
+   proof need not establish a natural density for the full success set.
+   The stronger subset wording can also be justified as below.
+3. In the addendum line 57, direct counting of j is too weak for
+   e = 3,4,5 and borderline at 6. The supplied line argument covers
+   them all. Say “subfield of index two” in the ledger to avoid
+   confusion with a field of absolute degree two.
+4. Distinguish the uncomputed P_η in this proof from any general
+   impossibility of finding an eligible prime. The Faltings steps
+   supply no effective exceptional-height bound.
+
+* Mystery ledger — ej + tt closeout
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b68c6a3ade08
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+- The density wording can be settled inside a finite quotient.
+  For compatible determinant d choose eigenvalues (1,d) if d ≠ ±1,
+  (ζ,ζ⁻¹) if d = 1, and (−ζ,ζ²) if d = −1, with ζ of order three.
+  Each pair is distinct with nonzero trace and gives eigenvalue one
+  on the twisted fifth power (index 2,1,1 respectively). Choose a
+  translation outside the image of ρ−1. Lift the joint element to
+  the normal closure over Q fixing K. Its rational Chebotarev class
+  supplies a positive-density subset after finite exclusions, since
+  a prime above p with this representative restricts to degree one
+  on K. Trace zero is already excluded modulo ℓ.
+- In the middle regime the proper-subfield loss in the conic image
+  is actually O(B^{d/6}) in total. Only index three needs improvement.
+  If t is outside L then F = L(t), and the norm of z(t) is
+  (j−1728)² by the resolvent. But z(t) = −3s² has norm
+  (−3)³ N(s)², impossible since √−3 is absent. Here j = 1728
+  cannot arise with t outside L. Thus t and then s descend to L
+  by odd degree, giving O(B^{d/9}). Indices ≥ 4 already suffice.
+  The aggregate bound is sharp for F = Q(i), L = Q. The twist
+  (t+6)²−3y² = −108 has point (−6,6), hence order B^{1/3}
+  rational j-values, none obstructed over its minimal field.
+- The exact obstruction to the degree-one method is settled up to
+  the finite positive-direction exclusions. No unresolved field
+  change remains in these arguments. Deciding actual cycles on the
+  obstructed locus requires evidence independent of this prime test.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26d79-15e1-732f-aea7-b68ba3758744
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+Minor revision. The classification and counting argument withstand
+the field changes. The main revision is to state precisely which part
+of the signs theorem transfers and show the fixed-line lift. The
+remaining clarifications and stronger estimates are local. I see no
+mathematical reason to withhold the fixed-field result on that account.
