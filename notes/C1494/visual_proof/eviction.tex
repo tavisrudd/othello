@@ -1,0 +1,420 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Token Can You Delete?},
+ pdfauthor={Tavis Rudd},pdfsubject={Irreversible Eviction in Weighted Attention}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / attention-subset-cost}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\card}[4]{
+ \node[draw=#3,rounded corners=2pt,minimum width=1.98cm,minimum height=.83cm,fill=#3!7,text=#3] at (#1,#2) {#4};}
+\newcommand{\gridprefix}{
+ \node at (3.3,4.97) {key $-1$};
+ \node at (6,4.97) {key $+1$};
+ \foreach \y/\i in {3.92/0,2.57/1,1.22/2}{
+  \node[left] at (1.85,\y) {row $\i$};
+  \card{3.3}{\y}{blue}{$e_{\i}$}
+  \card{6}{\y}{blue}{$e_{\i}$}}}
+\newcommand{\latevalues}{
+ \node at (9.83,4.97) {one late value};
+ \foreach \y/\lab in {3.92/{(0,2,-1)},2.57/{(-1,0,2)},1.22/{(2,-1,0)}}
+ {\card{9.83}{\y}{red}{$\lab$}}}
+\newcommand{\cut}[2]{
+ \draw[highlight] (#1-.87,#2-.32)--(#1+.87,#2+.32)
+ (#1+.87,#2-.32)--(#1-.87,#2+.32);}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / WEIGHTED ATTENTION}\par\vfill
+\begin{minipage}{.469\linewidth}
+{\sizeat{34}{39}Which token can\\you delete?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Irreversible Eviction in Weighted Attention\par}
+\vspace{12pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.495\linewidth}
+\centering\begin{tikzpicture}[x=1cm,y=1.14cm,>=Stealth]
+\gridprefix\latevalues
+\cut{3.3}{1.22}
+\draw[red,->,thick] (8.6,1.22)--(7.25,1.22);
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Six tokens arrive before the last value is known. Delete the lower
+left token and the last choice on the right defeats every reweighting.
+The drawing shows three times each value.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE RULES}{Six tokens arrive before the decision that matters}
+{You can change the weights of the tokens you keep. You cannot restore a token once you delete it. How many slots do you need?}
+\begin{panel}
+\sub{Three possible endings}{exact example}
+Use three coordinates numbered $0,1,2$. In the drawing $e_i$ has a one
+in position $i$ and zeros elsewhere. Divide every displayed value by three.
+\begin{fig}
+\gridprefix\latevalues
+\node[blue] at (4.65,.22) {mass 1 each};
+\node[red] at (9.83,.22) {key 0, mass 18};
+\end{fig}
+\captionline{The first six tokens are the same in every game. Exactly
+one of the three red tokens arrives last.}
+\vspace{8pt}
+A slot holds one original token after an arrival. You may inspect
+the next token before making room. You may also keep notes, but
+only retained tokens can enter your answer.
+\end{panel}\hfill
+\begin{panel}
+\sub{One choice for every query}{exact example}
+A query $u$ multiplies the mass of key $x$ by $e^{ux}$. Return the
+weighted average of the values $v_i$ with those adjusted masses.
+\begin{fig}
+\foreach \x/\u in {3.8/{-\log 2},6.83/0,9.86/{\log 2}}
+ \node at (\x,4.78) {$\u$};
+\foreach \y/\key/\a/\b/\c in {3.7/{-1}/2/1/{1/2},2.41/0/1/1/1,1.12/{+1}/{1/2}/1/2}{
+ \node at (1.15,\y) {key $\key$};
+ \foreach \x/\val in {3.8/\a,6.83/\b,9.86/\c}{
+  \fill[blue!17] (\x-1.12,\y-.4) rectangle ({\x-1.12+1.12*\val},\y+.4);
+  \node at (\x,\y) {$\val$};}}
+\end{fig}
+\captionline{Mass multipliers at three queries. Bar length is proportional
+to the multiplier. Reversing the query exchanges the two signs.}
+\vspace{8pt}
+Choose nonnegative weights $w_i$, with positive total, before $u$.
+For every $|u|\le\log 2$ the Euclidean distance from
+$\sum_i w_i e^{ux_i}v_i/\sum_i w_i e^{ux_i}$ to the original
+average must be at most $1/240$.
+\end{panel}
+\takeaway{The ending can change which tokens you keep. The query cannot.}
+
+\plate{2}{THE MIDDLE QUERY}{The last token must carry more than half the weight}
+{Rotate the coordinates so the last value is $(2,-1,0)/3$. From now on triple all values and outputs. The allowed error becomes $1/80$.}
+\begin{panel}
+\sub{The first coordinate at zero}{visual proof}
+At $u=0$ the seven masses add to $24$. Of the six early tokens only
+the first row contributes to coordinate zero. Write $c=(2,-1,0)$.
+\begin{fig}
+\node[anchor=west] at (.65,4.8) {original mass};
+\fill[red!22] (.7,3.45) rectangle (8.62,4.25);
+\fill[blue!24] (8.62,3.45) rectangle (9.5,4.25);
+\fill[quiet] (9.5,3.45) rectangle (11.26,4.25);
+\foreach \i in {0,...,24} \draw[white] ({.7+.44*\i},3.45)--++(0,.8);
+\node at (4.66,3.85) {$18$};
+\node at (9.06,3.85) {$2$};
+\node at (10.38,3.85) {$4$};
+\foreach \x/\v/\r in {4.66/2/36,9.06/1/2,10.38/0/0}{
+ \draw[secondary,->] (\x,3.26)--node[right] {$\times\v$} (\x,2.17);
+ \node at (\x,1.76) {$\r$};}
+\node at (6,.57) {$\displaystyle \frac{36+2+0}{24}=\frac{19}{12}$};
+\end{fig}
+\captionline{The shaded blocks belong to the last token, the first row
+and the other two rows. Each small division represents one unit of mass.}
+\vspace{8pt}
+Euclidean error bounds the error in each coordinate. The summary
+must reach at least $19/12-1/80$ in this coordinate alone.
+\end{panel}\hfill
+\begin{panel}
+\sub{The best possible contribution}{visual proof}
+Normalize the new weights to sum to one. Give $c$ weight $w$.
+All other first coordinates are at most one.
+\begin{fig}
+\draw[axis] (1.15,.75)--(11,.75) node[right] {$w$};
+\draw[axis] (1.15,.75)--(1.15,5.1);
+\draw[solidline] (1.15,.75)--(10.35,4.75);
+\node[blue,above left] at (9.85,4.5) {$1+w$};
+\draw[highlight,dashed] (1.15,3.03333)--(10.35,3.03333);
+\node[red,above right] at (1.16,3.04) {$19/12-1/80$};
+\draw[secondary,densely dotted,thick] (5.75,.75)--(5.75,2.75)--(1.15,2.75);
+\fill[ink] (5.75,2.75) circle (2pt);
+\fill[red] (6.40167,3.03333) circle (2.2pt);
+\foreach \x/\v in {1.15/0,5.75/{1/2},10.35/1} \node[below] at (\x,.74) {$\v$};
+\foreach \y/\v in {.75/1,2.75/{3/2},4.75/2} \node[left] at (1.13,\y) {$\v$};
+\end{fig}
+\captionline{Even the upper bound at $w=1/2$ falls below the required
+level. The vertical scale starts at one.}
+\vspace{8pt}
+The summary cannot exceed $2w+(1-w)$. Hence
+\[
+ w\ge \frac{19}{12}-\frac1{80}-1=\frac{137}{240}>\frac12.
+\]
+\end{panel}
+\takeaway{Every feasible answer includes the late token. Its large mass also limits what the denominator can do.}
+
+\plate{3}{THE TWO ENDS}{A single sign leaves a visible imbalance}
+{Measure a linear combination of output coordinates. Choose it to vanish on $c$ and to be nonnegative on all six early tokens.}
+\begin{panel}
+\sub{The denominator moves by less than twofold}{visual proof}
+At each endpoint $u=\pm\log2$ the late mass stays fixed. Each other
+mass is halved or doubled. Write $Z_-,Z_+$ for the new totals.
+\begin{fig}
+\node at (6,4.93) {extreme totals at $w=1/2$};
+\foreach \y/\w/\lab in {3.79/1.6/{3/4},2.27/6.4/{3/2}}{
+ \fill[red!22] (.75,\y-.39) rectangle (3.95,\y+.39);
+ \fill[blue!22] (3.95,\y-.39) rectangle ({3.95+\w},\y+.39);
+ \node at (2.35,\y) {late};
+ \node at ({3.95+.5*\w},\y) {early};
+ \node[right] at ({3.95+\w},\y) {$\lab$};}
+\draw[axis] (.75,.8)--(11.3,.8);
+\foreach \x/\v in {.75/0,3.95/{1/2},7.15/1,10.35/{3/2}}
+ \node[below] at (\x,.8) {$\v$};
+\end{fig}
+\captionline{As $w$ increases, the smallest possible total rises and
+the largest falls. The bars show the limiting case excluded on plate 2.}
+\vspace{6pt}
+Since $w>1/2$, each total satisfies
+\[
+ \tfrac34<w+\tfrac{1-w}2\le Z_\pm\le w+2(1-w)<\tfrac32 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{The numerator moves fourfold}{visual proof}
+Suppose all the positive contributions to our test come from
+key $+1$. Write $a>0$ for their sum at the middle query.
+\begin{fig}
+\foreach \y/\w/\lab/\at in {4.1/2/{a/2}/{-\log 2},2.6/8/{2a}/{+\log 2}}{
+ \node[left] at (2,\y) {$\at$};
+ \fill[blue!22] (2.1,\y-.38) rectangle ({2.1+\w},\y+.38);
+ \node[right] at ({2.1+\w},\y) {$\lab$};}
+\node at (6,1) {$\displaystyle
+ \frac{2a/Z_+}{(a/2)/Z_-}=4\,\frac{Z_-}{Z_+}>2$};
+\end{fig}
+\captionline{The bars give the two numerators. Even the most favorable
+change in the denominator leaves a ratio above two.}
+\vspace{8pt}
+For key $-1$ the same argument exchanges the endpoints. If there
+are no positive contributions the test reads zero at both ends.
+These are the only possibilities when one sign is missing.
+\end{panel}
+\takeaway{To force both signs, find a test whose two readings must be positive and within a factor of two.}
+
+\plate{4}{TWO TESTS}{Two disjoint groups need both signs}
+{Write $z=(z_0,z_1,z_2)$ for a tripled value or output. Use the linear tests $f(z)=z_2$ and $g(z)=z_0+2z_1$.}
+\begin{panel}
+\sub{Which tokens can contribute?}{visual proof}
+Both tests vanish on $c=(2,-1,0)$. Each early token contributes to
+exactly one of them. The number on a card is its test value.
+\begin{fig}
+\foreach \x/\lab in {3/{-1},5.75/{+1}} \node at (\x,5) {key $\lab$};
+\foreach \y/\i/\val/\col in {3.93/0/1/blue,2.57/1/2/blue,1.21/2/1/red}{
+ \node[left] at (1.65,\y) {row $\i$};
+ \foreach \x in {3,5.75} {\card{\x}{\y}{\col}{$\val$}}}
+\draw[solidline] (7,4.33)--(7.31,4.33)--(7.31,2.18)--(7,2.18);
+\draw[highlight] (7,1.61)--(7.31,1.61)--(7.31,.81)--(7,.81);
+\node[right,blue] at (7.6,3.25) {$g$ needs both signs};
+\node[right,red] at (7.6,1.21) {$f$ needs both signs};
+\end{fig}
+\captionline{The bottom row is the entire support of $f$. The top
+two rows share the burden for $g$.}
+\vspace{8pt}
+At either endpoint each original row has adjusted mass $2+1/2$.
+The total is $18+3(5/2)=51/2$. Hence the target readings for
+$f,g$ are $5/51$ and $15/51$.
+\end{panel}\hfill
+\begin{panel}
+\sub{How close must the readings be?}{visual proof}
+Divide each reading by its own positive target. The Euclidean
+tolerance $1/80$ allows errors of $1/80$ for $f$ and $\sqrt5/80$ for
+$g$ before division, by Cauchy--Schwarz.
+\begin{fig}
+\fill[quiet] (3,1.3) rectangle (10,4.8);
+\foreach \x/\lab in {3/{2/3},6.5/1,10/{4/3}}{
+ \draw[secondary,dashed] (\x,1.11)--(\x,4.81);
+ \node[below] at (\x,1.1) {$\lab$};}
+\foreach \y/\lab/\w/\col in {3.85/f/1.33875/red,2.28/g/0.99785/blue}{
+ \node[left] at (1.73,\y) {$\lab$};
+ \draw[\col,line width=2pt] (6.5-\w,\y)--(6.5+\w,\y);
+ \foreach \s in {-1,1}\fill[\col] ({6.5+\s*\w},\y) circle (2.6pt);}
+\end{fig}
+\captionline{The possible readings at either endpoint, relative to
+the target. Both intervals lie strictly inside the shaded band.}
+\vspace{8pt}
+Indeed $51/400<1/3$ and $51\sqrt5/1200<1/3$.
+Each ratio is below $(4/3)/(2/3)=2$. Plate 3 forces one token
+of each sign in each group.
+\end{panel}
+\takeaway{Four early tokens and the last token are necessary. Both tokens in the row where $c$ has a zero are compulsory.}
+
+\plate{5}{TWO CHOICES}{With the ending known, five tokens suffice}
+{The compulsory row is row 2. Drop either of the other two rows. The remaining masses must change, including the mass of the late token.}
+\begin{panel}
+\sub{Two sets of weights}{exact example}
+The numbers give the new mass of each retained token. A dash
+marks a deletion. The late value $c$ has key zero.
+\begin{fig}
+\foreach \x/\lab in {3.42/{-1},5.52/{+1},8.4/{-1},10.5/{+1}}
+ \node at (\x,4.99) {$\lab$};
+\foreach \y/\row/\a/\b in {4/0/{-}/6,2.99/1/6/{-},1.98/2/4/2}{
+ \node[left] at (1.9,\y) {row $\row$};
+ \foreach \x/\v in {3.42/\a,5.52/\a,8.4/\b,10.5/\b}
+ \node[fill=blue!10,minimum width=1.8cm,minimum height=.78cm] at (\x,\y) {$\v$};}
+\node[left] at (1.9,.77) {late};
+\foreach \x/\v in {4.47/77,9.45/31}
+ \node[fill=red!13,minimum width=3.9cm,minimum height=.78cm] at (\x,.77) {$\v$};
+\end{fig}
+\captionline{The left choice drops row 0. The right choice drops row 1.
+A common rescaling cancels from the weighted average.}
+\vspace{8pt}
+Write $t=e^u+e^{-u}$. A pair of unit masses weighs $t$ after
+the query. The original tripled answer is
+\[
+ A(t)=\frac{(36+t,-18+t,t)}{18+3t}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Check the whole interval}{local argument}
+The two tripled answers are $(154,-77+6t,4t)/(77+10t)$ and
+$(62+6t,-31,2t)/(31+8t)$. Subtract $A(t)$ from each.
+\begin{fig}
+\draw[axis] (1.27,.85)--(11.4,.85) node[right] {$t$};
+\draw[axis] (1.27,.85)--(1.27,5.03);
+\draw[solidline] plot[domain=2:2.5,samples=41] ({1.27+18*(\x-2)},{.85+1.8*\x*(5-2*\x)});
+\foreach \x/\lab in {1.27/2,5.77/{9/4},10.27/{5/2}} \node[below] at (\x,.83) {$\lab$};
+\foreach \y/\lab in {.85/0,2.65/1,4.45/2} \node[left] at (1.24,\y) {$\lab$};
+\node[blue] at (8.6,3.84) {$t(5-2t)$};
+\fill[blue] (1.27,4.45) circle (2pt);
+\fill[blue] (10.27,.85) circle (2pt);
+\end{fig}
+\captionline{The common scalar factor decreases from two at $u=0$
+to zero at both extreme queries. Here $2\le t\le5/2$.}
+\vspace{6pt}
+The differences are $\pm t(5-2t)(5,-4,-1)/[(18+3t)D]$ with
+$D=77+10t$ on the left and $D=31+8t$ on the right. The plus
+sign goes with the left choice. Either norm is at most
+$2\sqrt{42}/(24\cdot47)<1/80$.
+\end{panel}
+\takeaway{The two endpoint answers agree exactly with the target. The largest error occurs in the middle.}
+
+\plate{6}{THE ORDER OF ARRIVAL}{The ending can make any earlier token compulsory}
+{Restore the three possible endings. For each one, the zero coordinate identifies a row that must survive intact.}
+\begin{panel}
+\sub{Choose which token to lose}{visual proof}
+A five-slot policy has already lost a token after six arrivals.
+The ending with a zero in its row makes that loss fatal.
+\begin{fig}
+\gridprefix\latevalues
+\foreach \y in {1.22,2.57,3.92}
+ \draw[red,->,thick] (8.6,\y)--(7.23,\y);
+\cut{3.3}{1.22}
+\node at (6,.29) {The lower ending defeats this deletion.};
+\end{fig}
+\captionline{A cyclic permutation preserves distances and the query
+interval. Rotate the two tests on plate 4 along with the coordinates.}
+\vspace{7pt}
+With six slots, wait for the ending. Read the incoming token,
+drop two early tokens using plate 5 and retain the last token.
+Only five slots remain occupied.
+\end{panel}\hfill
+\begin{panel}
+\sub{Choose a row at random}{visual proof}
+Suppose the ending is fixed independently of the policy's random
+choices. Discard both tokens of a uniformly chosen row before
+the last arrival.
+\begin{fig}
+\node at (7.49,5) {zero coordinate of the ending};
+\foreach \x/\j in {5/0,7.5/1,10/2} \node at (\x,4.23) {$\j$};
+\foreach \y/\i in {3.32/0,2.19/1,1.06/2}{
+ \node[left] at (3.5,\y) {drop row $\i$};
+ \foreach \x/\j in {5/0,7.5/1,10/2}{
+ \ifnum\i=\j \card{\x}{\y}{red}{fails}
+ \else \card{\x}{\y}{blue}{works}\fi}}
+\end{fig}
+\captionline{Each column has two successes. On those entries rotate
+the matching set of weights from plate 5.}
+\vspace{7pt}
+For the reverse bound, fix the random choices of any five-slot
+policy. Some row has a missing token, so at most two endings work.
+Average over the random choices. The three success probabilities
+sum to at most two. At least one is at most $2/3$.
+\end{panel}
+\takeaway{Six slots guarantee success. With five slots the best worst-case probability against a fixed ending is exactly $2/3$.}
+
+\plate{7}{THE GUARANTEE}{What changes when the last token arrives?}
+{A retained subset must answer every query with one set of weights. The difference between five slots and six comes entirely from the timing of the choice.}
+\begin{panel}
+\sub{The same seven inputs}{visual proof}
+Compare the number of original tokens that can survive between
+arrivals with the number in the final weighted answer.
+\begin{fig}
+\foreach \y/\lab/\num in {4.05/{ending known}/5,2.39/{ending hidden}/6,0.73/{final answer}/5}{
+ \node[left] at (3.27,\y) {\lab};
+ \foreach \i in {1,...,6}{
+ \pgfmathsetmacro{\xx}{2.95+1.25*\i}
+ \ifnum\i>\num
+ \draw[secondary,dashed] (\xx-.47,\y-.4) rectangle (\xx+.47,\y+.4);
+ \else
+ \draw[blue,fill=blue!14] (\xx-.47,\y-.4) rectangle (\xx+.47,\y+.4);
+ \fi}
+ \node at (11.54,\y) {$\num$};}
+\end{fig}
+\captionline{Solid boxes count required slots for deterministic success.
+The last row gives the smallest final answer after a successful policy.}
+\vspace{7pt}
+The extra slot buys the right to decide later. Computing more
+accurate weights cannot recover a missing sign. A method allowed
+to return a different encoding faces a different question.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why the denominator matters}{local argument}
+Suppose two prefixes produce exactly the same vector $A$ at a
+particular query. Their unnormalized total masses are $Z$ and $Z'$.
+Add the same token with value $b$ and adjusted mass $s>0$.
+\begin{fig}
+\draw[ink] (1.05,2.68)--(11,2.68);
+\foreach \x/\lab in {1.05/A,11/b}{
+ \fill[ink] (\x,2.68) circle (2pt);
+ \node[below] at (\x,2.48) {$\lab$};}
+\fill[blue] (4.36667,2.68) circle (3pt);
+\draw[blue] (4.36667,2.98)--++(0,.83);
+\node[above,blue] at (4.36667,3.81) {$Z=2s$};
+\draw[red,thick] (6.025,2.68) circle (3pt);
+\draw[red] (6.025,2.38)--++(0,-.83);
+\node[below,red] at (6.025,1.55) {$Z'=s$};
+\end{fig}
+\captionline{The updated averages lie one third and one half of the
+way from $A$ to $b$ for the indicated masses.}
+\vspace{7pt}
+Each updated answer has the form $A+s(b-A)/(Z+s)$.
+For $b\ne A$ unequal masses give different results. A summary
+that preserves only the prefix answer can lose information needed
+at the next arrival.
+\end{panel}
+\takeaway{The proof counts original tokens. It gives no bound on general memory in bytes or on the time to answer a query.}
+\end{document}

@@ -1,0 +1,33 @@
+#+title: C1494 · Which token can you delete?
+#+date: 2026-12-13
+
+* Scope and reading test
+:PROPERTIES:
+:ID: org:01a26ec3-bf7b-709e-96d5-7fbc19bcd2aa
+:ADDED: [2026-12-13 Sun 02:37]
+:END:
+
+The [[file:visual_proof/eviction.pdf][private guide]] proves the [[file:2026-12-13-seven.org][finite example]] on its own. A reader who
+knows weighted averages should be able to choose a deletion, prove
+the loss with two linear tests, reweight after seeing the ending and
+justify the fixed-ending probability. Plate 7 gives a reason to study
+the [[file:2026-12-13-eviction.org][general theorem]]. It makes no asymptotic or bit claim. Keep both
+the forward approximation and algebraic identification plans in
+[[file:controls.org][the earlier record]] distinct. Public title and destination await approval.
+
+* Production checks
+:PROPERTIES:
+:ID: org:01a26ec3-bf7b-709e-96d5-7fbbcc527467
+:ADDED: [2026-12-13 Sun 02:37]
+:END:
+
+- In visual_proof run =make update= followed by =make check= with
+  the pinned phasor-moments toolchain. Three passes each, no build
+  warnings, identical PDF and eight 180 dpi PNGs. Verified metadata,
+  A4 landscape layout, numbering and every page in color and gray.
+  The guide uses a private footer. No external links in the PDF.
+- The panel checker counted three exact examples, nine visual proofs
+  and two local arguments. The cover shows the tripled values.
+- [[file:README.md][Navigation]] uses the repository accordion and its idempotence check.
+  Firefox loaded all eight pages at widths 1120 and 390. Checked all
+  seven jumps and returns with the section initially open and closed.
