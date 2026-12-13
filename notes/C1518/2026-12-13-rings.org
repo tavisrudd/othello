@@ -111,3 +111,23 @@ a fixed cap the logit gap in this construction vanishes as δ shrinks.
 A fixed-margin, norm-controlled comparison is the next serious test.
 Allowing nonlinear adaptation, updating features or moving to unseen
 examples changes the question. No novelty or speed claim.
+
+* Fixed-margin control · referee extension
+:PROPERTIES:
+:ID: org:01a26fdf-1527-7251-980b-aa3b922ddc53
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Keep four short arcs centered at 0, π/3, π, 4π/3. Put m generic
+points in each of the first two and include their antipodes.
+Use one constant label per arc, in order +,−,+,−. Choose the
+arcs so every dot product differs by less than 1/16 from that of
+the arc centers. All same-label versus opposite-label comparisons
+have gap at least 1/2−2/16 before lifting. Within each label the
+ranking is unchanged. The lift of height 1/4 shifts the numerator
+of a cross-label comparison by at most 1/8, preserving every rank.
+The vertical teacher of norm sqrt(17) gives unit margins for every m.
+Both class means still vanish. The student optimum for log loss
+remains log 2. Hard accuracy can reach 3/4 by isolating one arc
+and cannot exceed it since any circular interval has imbalance at
+most m. No convergence of CKA to one is claimed in this control.

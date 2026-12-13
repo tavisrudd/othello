@@ -79,7 +79,8 @@ where δ₀ is the lift height. Use a=1/(1+δ₀²). Since Ly=0,
 the sharp scalar residual budget is nδ₀²/(1+δ₀²). The unit
 vertical head attains it and no student slope can improve it.
 The large logit scale in the negative control exactly cancels
-this shrinkage. At fixed teacher norm the defect must instead
+this shrinkage. With bounded teacher rows, fixed teacher norm and the student
+allowance from the CKA scale, the defect must instead
 vanish in mean square as c tends to one.
 
 * Mystery ledger · ej + tt
@@ -98,3 +99,45 @@ Its squared operator norm divided by test count certifies the worst
 unit-head mean squared error on those rows. Compare with ordinary
 ridge tuned on validation data, direct label training and shuffled
 pairings. Population inference and nonlinear heads remain open.
+
+* Separate caps · exact per-head test
+:PROPERTIES:
+:ID: org:01a26fdf-1538-7737-ad51-f5f4f7aa115e
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+For balanced signs y let the raw teacher row be y_i e₁ and the raw
+student row be β y_i e₁+sqrt(1−β²)e₂ for 0<β≤1. Both have norm one.
+After centering, CKA is exactly one, yet for teacher logits R y
+and student cap U the best mean squared error is (R−βU)₊².
+Here the CKA allowance would require U=R/β.
+
+For independent caps define D as the worst Euclidean residual over
+teacher heads of norm at most R, choosing a separate best student
+head of norm at most U for each. By the projection observation in
+the referee report,
+
+  D = max_{‖x‖≤1} (R sqrt(xᵀKx) − U sqrt(xᵀLx)).
+
+Indeed distance to the closed student ellipsoid is the greatest
+excess over its support function on the unit ball. A unit normal
+from the nearest point gives equality outside, and zero suffices
+inside. Maximize over teacher heads to obtain the formula.
+
+This gives a one-parameter eigenvalue test. For A,B≥0,
+
+  (sqrt A − sqrt B)₊² = sup_{t≥1} [(1−1/t)A − (t−1)B].
+
+For A≤B use t=1. For A>B>0 choose sqrt(A/B). When B=0 take
+the limit. Exchanging the two suprema therefore gives
+
+  D² = sup_{t≥1} λ_max((1−1/t)R²K − (t−1)U²L).
+
+The value at t=1 is zero. For a certified finite bracket sample
+in s=1−1/t, starting at zero. On [s_i,s_{i+1}) the negative
+term −s U²L/(1−s) can only decrease. Growth of the positive term
+is at most (s_{i+1}−s_i) R² ‖K‖_op in operator norm. Include the
+last interval ending at one without evaluating the singular endpoint.
+Thus the largest sampled eigenvalue underestimates D² by at most
+mesh times R² ‖K‖_op, plus any certified eigensolver error.
+This exact per-head test does not produce a common linear map.
