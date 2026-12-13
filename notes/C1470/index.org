@@ -49,11 +49,17 @@ the parent. No publication, new dependencies or site architecture needed.
 :END:
 
 Let the reader see where each journey starts, how to follow it and
-what changes at each stop. Use existing paper locations and links. Make
+what changes at each stop. Keep the existing paper locations. Make
 the mathematical reason for each crossing explicit. Distinguish an object
 reappearing from a shared method, an application or an open question.
 Avoid inventing chronological or logical dependence. Keep unrelated marks
 quiet and current paper titles and individual headlines accessible.
+
+In both the interactive atlas and its PDF, every link to a paper opens
+the paper's GitHub repository homepage. Check titles, towns, lists and
+journey stops against the repository inventory. Papers sharing a repository
+keep distinct identities and share its homepage. Verify the rendered links
+and PDF annotations. Preserve internal navigation and the atlas download.
 
 Check route geometry and interaction in Firefox at desktop and phone
 widths, links, keyboard navigation, correspondence with print, and the
