@@ -3,7 +3,8 @@
 
 Private mathematical proposal. The answer is *yes whenever any
 width can* for a precise class of ridge learners on a fixed support.
-One scalar minimization finds a feature or certifies impossibility.
+One scalar minimization finds a direction or certifies impossibility.
+Choose the step separately, using a smoothness bound when available.
 There is no corresponding assertion here about trained networks,
 unseen data or convergence to a universal representation.
 
@@ -154,11 +155,12 @@ bilinear minimax on the two compact convex sets,
 
 When positive, choose X attaining it. If X has rank r with
 $r(r+1)/2>m$, there is a nonzero symmetric perturbation supported
-on its image with zero pairing against all m matrices. Choose its
-sign to have a negative direction and move until the first zero
-eigenvalue. All m pairings stay positive. Repeat, then renormalize
-to trace one. This preserves strict positivity, though it can
-change the margin. A sufficiently short step from zero along X
+on its image with zero pairing against all m matrices. This
+perturbation is traceless. Otherwise take a small step decreasing
+trace and normalize back to trace one. All positive pairings then
+increase, contradicting optimality. It therefore has a negative
+direction. Move to the first rank drop and repeat. All scores
+and trace are unchanged. A sufficiently short step from zero along X
 then improves every loss.
 
 ** Two objectives without a semidefinite solver
@@ -187,7 +189,9 @@ With known operator-norm error radii $e_j$ for estimated matrices
 $\widehat L_j$, run the positive test on $\widehat L_j-e_j I$.
 These are the exact worst directional scores over independent
 error balls for a positive semidefinite X of trace one. Use their
-lower scores in the step bound. A negative semidefinite mixture of
+lower scores in the step bound with a uniform upper bound on the
+curvature times squared prediction step for every admissible
+realization. A negative semidefinite mixture of
 $\widehat L_j+e_j I$ rules out improvement for every realization.
 These are deterministic perturbation bounds. Deriving radii for
 statistical sampling would require assumptions on the episodes.
@@ -361,7 +365,9 @@ Changing the normalization of ridge loss changes the scaling.
    equally budgeted student-only and shuffled controls, with
    uncertainty across independently sampled tasks or supports.
    Reject teacher-specific value if a reshuffled teacher works
-   equally well. If only imitation improves, retain a response
+   equally well within a prespecified equivalence margin. Report
+   unresolved if uncertainty prevents a decision. If only imitation
+   improves, retain a response
    matching result. If only the original support benefits, retain
    a support-specific adaptation result.
 

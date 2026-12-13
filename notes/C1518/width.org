@@ -33,7 +33,10 @@ The m positive scores remain fixed and trace has not increased.
 The new matrix cannot be zero. Renormalizing therefore preserves
 or increases every score. Since γ was optimal the minimum remains γ.
 Repeat. This also recovers the width upper bound without sacrificing
-the margin. Use a short step for the actual nonlinear objectives.
+the margin. In fact every such perturbation at the positive optimum is
+traceless, since any decrease of trace would allow a strict increase
+in the minimum on normalization. Use a short step for the actual
+nonlinear objectives.
 
 * A family that needs all those features
 :PROPERTIES:
@@ -64,7 +67,10 @@ the fitted map on each group is Z/3. A teacher with identity support
 features and group features 2L_j has fitted map L_j. The loss
 ‖L_j−Z/3‖²_F/2 therefore has improvement gradient L_j/3 at zero.
 One may take identity support labels. This construction uses no
-freedom to prescribe an unattainable teacher.
+freedom to prescribe an unattainable teacher. For trace-one X
+the d scores sum to 1/[3(r+1)] by expanding X in the basis and
+taking traces. The normalized sum of B_j equalizes them, giving
+exact margin 1/[3d(r+1)] before padding.
 
 Repeat objectives if m>d. For p>r pad the dictionary with zero
 columns. The first r principal block of any improving Z must

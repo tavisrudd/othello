@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1519
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1518. Exact width theorem is a candidate. Check prior art and the value of a real teacher before promotion.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fe1-edcc-729e-ade9-bcd94c517682
+:ADDED: [2026-12-13 Sun 07:50]
+:END:
+#+title: C1519 — Test the one-feature distillation theorem against prior work and teacher controls
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fe1-edcc-729e-ade9-bcd8e93251dd
+:ADDED: [2026-12-13 Sun 07:50]
+:END:
+
+Test the one-feature distillation theorem against prior work and teacher controls
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fe1-edcc-729e-ade9-bcd713c76a3e
+:ADDED: [2026-12-13 Sun 07:50]
+:END:
+
+Private checks in notes/C1519/. No changes to Ergodis or demos. Keep a new manuscript behind the charter decision.
+
+* TODO Test the one-feature distillation theorem against prior work and teacher controls
+:PROPERTIES:
+:ID: org:01a26fe1-edcc-729e-ade9-bcd6ef109019
+:ADDED: [2026-12-13 Sun 07:50]
+:END:
+
+Read the [[file:brief.org][candidate brief]] and [[file:../C1518/index.org][C1518 evidence]]. First audit the exact
+claim against semidefinite rank reduction, multicriteria descent,
+ridge model selection and feature augmentation. Test sharpness
+and the two-support obstruction independently. Record pre-emption
+and adjacent extraction if necessary. Keep recognition of a useful
+algorithm separate from proof of priority and empirical teacher value.

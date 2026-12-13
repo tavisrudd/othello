@@ -84,7 +84,10 @@ before selling a comparison. [[file:../C1516/opportunities.org][C1516 · Astra x
 Advance the next independent brief if a comparison stalls. Keep every
 paper behind its own charter, proof, editorial and release gates.
 [[file:../C1517/algorithms.org][C1517]] ranks three independent designs from third-party results.
-[[file:../C1518/index.org][C1518]] tests representation convergence and knowledge distillation.
+[[file:../C1518/index.org][C1518]] found a [[file:../C1518/width.org][sharp feature count]] for ridge distillation. Run
+[[file:../C1519/index.org][C1519]] alongside C1506 as the highest-upside research check.
+[[file:../C1519/brief.org][ridge-distillation-width]] is a candidate outside the seven. Check
+prior work and the value of the teacher before changing the order.
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December

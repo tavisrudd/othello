@@ -53,3 +53,10 @@ hypotheses and practitioner claims distinct. No training or product edits.
 [[file:transfer.org][Norm-controlled transfer]] · [[file:sources.org::*Decoder comparison · follow-up on 13 December][decoder comparison]].
 
 [[file:astra-geometry.org][Geometry referee]]. Accepted the scale correction and added the fixed-margin control, separate caps and sharpness. [[file:controls.org][Empirical controls]] · [[file:two-supports.org][Two-support obstruction]].
+
+Start with [[file:astra.org][Astra xhigh · the single feature test]], then [[file:width.org][exact width for every objective count]] and [[file:two-supports.org][why a shared support matters]]. The ridge claim is about
+strict improvement on fixed rows. The negative direction covers the
+entire permitted dictionary at every width. Changing which examples
+fit the head can break it. [[file:astra-caps.org][Separate caps and obstruction referee]] accepted
+with the two-sided numerical interval now in the transfer note.
+Next [[file:../C1519/index.org][C1519]] tests the [[file:../C1519/brief.org][candidate paper]] before any promotion.
