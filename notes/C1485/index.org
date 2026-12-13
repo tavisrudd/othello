@@ -56,3 +56,4 @@ decisions explicit. Follow the linked C1480 release boundaries.
   Private proof for mathematical review. The random-bit allowance is
   one additive constant per vector. It assumes a consumable stream.
 - [[file:opus.org][Opus · scripted fair-bit decisions, score response, controls and scale]]
+- [[file:brief.org][Proposed charter, visual route and checklist]] · [[file:sources.org][calibrations and comparison controls]].

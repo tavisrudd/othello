@@ -1,0 +1,98 @@
+#+title: C1485 · Exact Sampling and Covariance Actions at a Fixed Total
+#+date: 2026-12-13
+
+* Proposed charter
+:PROPERTIES:
+:ID: org:01a26e46-86c5-73c5-83e1-297923fef9bd
+:ADDED: [2026-12-13 Sun 00:20]
+:END:
+
+Working alias =fixed-total-sampling=. Tavis Rudd. Private development
+authorized in the overnight instruction. No prior PDF. The particular
+charter, split, title and target are proposals. Hold manuscript drafting
+for author approval. [[file:2026-12-13-proof.org][Analytic proof at 0585c5f2c]] · [[file:opus.org][worked control at 90c0b95b6]]
+· [[file:sources.org][comparison at ab5b2450d]]. This record serves the project checklist.
+
+Write for readers of exact algorithms and random variate generation.
+They will ask which coefficients a single sample actually needs,
+which arithmetic is exact, and how much randomness is spent. Assume
+generating series, divide and conquer, bit complexity and entropy.
+For a machine learning reader explain early that a derivative is an
+expected count, and that differentiating it measures the response to
+a score change under a fixed budget. Keep the integer sample distinct.
+
+The proposed main label =thm:adaptive-draw= covers one exact allocation
+with a common formal series, positive scores, feasible total, binary
+inputs as specified in the proof, and an unbiased stream. Charge bit
+complexity after denominator clearing. Protect the decision when the
+normalizer vanishes and forced branches when a factor has gaps.
+The companion result =thm:covariance= concerns one direction and the
+exact kernel under common supports.
+
+1. Ask where the two slots go. A diagonal of products gives the law of
+   the split. Materializing every child array would waste most entries.
+2. Take a formal log and evaluate its dilation sums by a rational
+   quotient. Recover integer coefficients via a provably large modulus.
+3. Charge each active parent for its own mass. Disjointness bounds
+   the total per level. Include prefix preparation in the first draw.
+4. Keep one interval across pending subtrees. The divisibility
+   invariant is the critical step. Otherwise one cannot infer the
+   finite precision of all boundaries from the root weight.
+5. Read fair bits up to containment. Separate the classical entropy
+   bound from the bit complexity of computing successive boundaries.
+6. Differentiate the same circuit with a moving evaluation point.
+   Show the kernel by exchanging any two different counts.
+
+The smallest illustration uses integer scores 1,4,9 and s=2.
+Bits 10 force BC in the specified traversal. The means are fractional.
+The covariance column adds to zero. Include a forced infeasible
+example. Leave trained-system output, general position-dependent
+interactions, floating accuracy and measured crossovers outside.
+No prior-art exclusion. Preserve the standard disclosure, attribution,
+license and byline for any approved paper.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a26e46-86c5-73c5-83e1-29788d59c433
+:ADDED: [2026-12-13 Sun 00:20]
+:END:
+
+[[file:sources.org][Sol's reading ledger]] gives actual locators and checksums. Zero
+full texts read for this comparison. Five partial and one secondary.
+Use the split in Tarlow et al. §5.3 before discussing fast arithmetic.
+Follow the separation of setup and repeated draws in SIMPLE,
+Propositions 1 and 2. Credit the global random-bit resource to the
+interval construction in Devroye and Gravel, Algorithm 3 and Theorem 3.
+Follow Pearlmutter's opening by specifying a direction before any
+derivative formula. Compare a positive-factor fast sampler only within
+its own normalization and distributional assumptions. The combination
+of adaptive access, exact integer sizes and one global bit stream is
+the proposed focus. No claim of first use of any ingredient.
+
+* Draft visual route
+:PROPERTIES:
+:ID: org:01a26e46-86c5-73c5-83e1-2977ad9817ad
+:ADDED: [2026-12-13 Sun 00:20]
+:END:
+
+Cover · a dyadic subinterval sits inside one allocation. Ask when it
+becomes safe to stop. Six proposed plates for the private proof record.
+
+1. Model and exact example. Choose M=2 and compare two count diagonals
+   to obtain 241,52,1. Ask what is needed for the next split.
+2. Integer prefixes. Show one column per order. Pair the score factors
+   and track the same degree through log and exp. Why can we truncate?
+3. Adaptive tree. Assign 6 slots to 8 sources, with parent totals
+   (5,1), then (2,3,1,0). Compare requested lengths with full arrays.
+   Explain both work and storage, leaving bit complexity explicit.
+4. Decode the three subintervals. Reveal why the outstanding subtree
+   product divides the interval length. Overlay bits 10 and 01.
+5. Expose the two thin edge regions in an output interval. Count
+   still unresolved prefixes at a dyadic depth. Sum the entropy
+   bound and separate exceptional bit histories from expected cost.
+6. Change log score C. Show the three signed components of the response
+   and where the common direction goes. Exchange two counts to see why
+   no other direction vanishes unless the outcome is deterministic.
+
+Public alias and URL are pending. Keep any worked guide under C1485,
+mark it private and link it only to the analytic note and controls.
