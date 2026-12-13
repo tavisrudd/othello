@@ -1,0 +1,160 @@
+#+title: Why does one ball break into shells? · private-multisampling
+#+date: 2026-12-13
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a27120-3a3b-71e0-89e1-b24bfba33869
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+[[file:index.org][C1510]] · [[file:2026-12-13-charter.org][approved brief]] · [[file:private-multisampling.tex][Private Simulation of Product Laws from a Known Law or an Observed Sample]]
+at ca4e1cdae38c95c557cebe735a00cbe88f7b2f49. Main guide for an
+information theorist asking what sampling error adds to the privacy
+budget for a joint release. The picture to remember is a bounded
+noise law whose Gaussian blur falls short everywhere far out.
+That shortfall forces the optimizer to put mass beyond every cutoff.
+
+Unnumbered cover. Use the question above, private guide status,
+full paper title and “Tavis Rudd / December 2026”. /Illustration/
+on the right. Compare a filled disk to a schematic radial section
+with gaps and an open-ended axis. The marks represent local noise
+before smoothing. No optimal radii, number of visible shells, central
+occupancy or spacing can be inferred. No public landing page verified.
+Pin the final paper revision and check the repository before linking.
+
+* Seven plates
+:PROPERTIES:
+:ID: org:01a27120-3a3b-71e0-89e1-b24a84c16edf
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+1. *Where can probability go?* /Local argument/ · [[file:band.tex][lem:band]]
+   and [[file:private-multisampling.tex][opening]]. Compare two possible whole inputs, each
+   a categorical law in the first experiment or a block of n
+   observations in the second. Align rows of output count probabilities.
+   Every row must lie between g and ag, a=exp(ε). Start at g and
+   raise entries toward the target until each meets the target or
+   its cap. With x=∑g, at most 1−x mass is free. Show the gain
+   as the area between the two clipped rows, crediting Asoodeh's
+   band projection. Uniform conditional placement recovers strings.
+   Privacy is row by row. Joint TV uses the output averaged over
+   the observed sample at each true law. Where does x go at scale?
+
+2. *Pay for the height before smoothing.* /From the paper/ ·
+   [[file:known.tex][lem:fisher, lem:cap-average]], [[file:profile.tex][sec:profile]], thm:known and thm:profile.
+   Fix k=d+1. Let N grow, a/(VN^{d/2})→λ>0 finite, V the simplex
+   Fisher volume. In local coordinates the target is the standard
+   Gaussian φ. The common floor escapes bounded sets in Fisher
+   average. With the law known, lower a horizontal cap λx until
+   the area F(λx)=∫min(φ,λx) equals 1−x. Keep this clipped curve.
+   With n/N→C≥1 finite, add the sample displacement to the local
+   output displacement. Conditional on the input type, the former
+   has limiting Gaussian density G of covariance I/C under the
+   Fisher prior. Align f and G*f on the same scale. Enforce
+   ∫f+‖f‖∞/λ≤1 on the left. Shade H(f)=∫min(φ,G*f) on the right.
+   The paper proves the reduction and covers the simplex faces.
+   Which locations earn their height?
+
+3. *Move a little mass.* /Local argument/ · [[file:shells.tex][eq:shell-linear, eq:shell-height]].
+   At a radial optimum shade D where G*f<φ. Center a Gaussian at
+   u and trace the fraction w(u) landing in D. That is the marginal
+   benefit. Put t=∫wf and h=‖f‖∞. /From the paper/ · The first
+   variation gives ∫(w−t)₊≤t/λ. Analyticity and nonconstancy give
+   isolated tie radii. /Local argument/ · Let the reader find where
+   equality must hold in t≤t∫f+h∫(w−t)₊≤t. Fill to h wherever
+   w>t and leave w<t empty. The occupied volume fixes the height
+   1/(|S|+1/λ) for S={w>t}. Every other optimizer attains equality
+   for this same w, forcing uniqueness up to null sets. How far
+   can S reach? Label any threshold sketch /illustration/.
+
+4. *Try to stop at a last radius.* /Local argument/ · [[file:shells.tex][Comparing the tails]].
+   At C=1 pair u and −u. Along a ray rv the ratio (G*f)/φ is
+   an integral of cosh(r v·u) against exp(−‖u‖²/2)f(u). It starts
+   below one and increases to infinity. D is a ball. Slide a
+   Gaussian across its parallel slices to see w decrease and S
+   become a ball too. For C>1 assume S ends at R. Outside R,
+   compare exponents r²/2 and C(r−R)²/2. The ratio is at most
+   C^{d/2} exp((r²−C(r−R)²)/2)→0. Now D contains the entire tail.
+   Moving farther out gives w→1>t, contradicting finite volume.
+   Isolated ties and unbounded occupancy force infinitely many
+   bounded shells, possibly a central ball. Merge isolated ties.
+   Draw the hypothetical cutoff and contradiction, never guessed
+   optimal boundaries. How much overlap must smoothing cost?
+
+5. *Three strips across a corner.* /Local argument/ · [[file:premium.tex][Smoothing a corner]],
+   [[file:2026-12-13-gaussian-gap.org][proof detail]]. Fix λ. On a radial slice mark φ(r)=h₀ where
+   h₀=λ(1−B∞), T=min(φ,h₀). Subtract from the cap to reveal the
+   ramp (h₀−φ)₊. /From the paper/ · For loss e=B∞−B_C the actual
+   deficit u=h−G*f differs from that ramp by O(e) in local radial
+   absolute integral near r. /Local argument/ · Take s=δ/√C with
+   small fixed δ. Shift the strip r+(s/4,s/2) inward and outward
+   by s. Mark the three ramp integrals 0, Θ(s²), O(s²). Positivity
+   of h−f and the translated Gaussian identity give
+   u(z)²≤exp(Cs²)u(z−sv)u(z+sv) along unit v. Integrate and use
+   Cauchy–Schwarz. The middle strip needs Ω(s²)−O(e) but can get
+   only O(√(e(s²+e))). Thus e≥c/C. Can one match that order?
+
+6. *Turn the loss into a budget.* /Local argument/ · [[file:premium.tex][eq:loss, eq:budget-cont and thm:premium]]. Smooth T itself, feasible because
+   ∫T+h₀/λ=1. Pair opposite translations. The first derivatives
+   cancel away from the corner. /From the paper/ · Integrating the
+   second difference, including the derivative jump at each crossing,
+   costs O(1/C). On an /illustration/ with horizontal axis log λ,
+   mark the two crossings of overlap 1−α for fixed 0<α<1. The
+   sample curve has slope at most one and the known curve has
+   positive local slope. The loss upper bound holds uniformly nearby.
+   Hence both budgets equal (d/2)log N+log(Vλ_*)+o(1), using
+   λ∞=F^{-1}(1−α)/α or B_C(λ_C)=1−α. Their limiting difference
+   log(λ_C/λ∞) is positive and Θ(1/C) as C grows *after* the
+   proportional limit. For strict decrease, blur the earlier
+   optimizer by the missing variance when C increases. It stays
+   feasible and reproduces the old output, but is positive everywhere
+   and cannot be optimal. Must we locate infinitely many switches?
+
+7. *Bound every ball in one pass.* /From the paper/ · [[file:shells.tex][cor:shell-count]]
+   and [[file:radial.tex][prop:radial-certificate, eq:radial-balls]]. At fixed d,C,λ,
+   O(1+log(1/δ)) intervals suffice for loss δ if their locations
+   are known. /Local argument/ · Instead draw prescribed shells
+   and one column of the Gaussian transition table A per input
+   midpoint. Spread each feasible mass over its shell volume V_j.
+   Midpoints evaluate the blur. They are never feasible point masses.
+   Shade successive column sums ∑_{ℓ≤j}A_{iℓ}V_ℓ. Each prefix at its
+   allowed height tests a centered ball. Layer intersections justify
+   centering. /From the paper/ · Include mesh, partial-shell and
+   tail allowances before comparing the unrestricted lower bound
+   to the best-ball upper bound. At fixed C>1 sufficiently fine
+   bounds separate them without identifying one optimal radius.
+   These certificates concern the Gaussian limit alone.
+
+* Opus controls after the argument
+:PROPERTIES:
+:ID: org:01a27120-3a3b-71e0-89e1-b24943f10d9a
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+- Keep the [[file:band.tex][exact finite three-draw switch]] at a=53/5 separate from
+  limiting curves. At a=1 check joint TV 7/12. In the known-law
+  view compare Asoodeh's normalized maximum likelihood sampler at
+  matched error. Charge count aggregation and uniform redraw.
+- [[file:2026-12-13-two-routes.org][Private two-route inequalities]] and [[file:index.org][review disposition]] supplement
+  the pinned manuscript. Let a load-test visitor set the interval
+  width and offset for iid binary routing. Hold d=1,C=16,λ=32.
+  Show the central event for half-width ≥3/2 and the tail event
+  below it. Even allowing unit mass, every uniform interval has
+  limiting error above 4%. For the feasible Gaussian of variance
+  15/16 use mass 32/(32+√(8/(15π))). Observation variance 1/16
+  brings it to the target shape. Error falls below 1.275%. The
+  optimum exceeds 1.165% error, leaving less than 0.11 percentage
+  points for further optimization. Attribute the large improvement
+  to the smooth control. Keep these inequalities off the main
+  plates unless the manuscript incorporates the comparison.
+- Switch C=1 to C=2 to examine the shape change. Reuse A across λ
+  at fixed d,C and mesh. Show both brackets with outward rounding.
+  Report unresolved gaps where intervals overlap. Keep elapsed
+  time separate. No deployment guarantee or measured speed claim.
+
+Use [[file:../visual-proof-design.md][White Atlas]] A4 landscape, STIX Two and IBM Plex Mono. Carry cobalt
+solid target, ochre dashed cap and vermilion hatched deficit through
+print and interaction. Mark every schematic and imported result.
+Ask a fresh reader to identify what the shells describe and explain
+the middle strip. Check color, grayscale, metadata, actual repository
+links, numbering and thumbnail returns against the final PDF.
