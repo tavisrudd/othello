@@ -56,30 +56,13 @@ Private work in notes/C1509/. Target =attention-subset-cost=. Carry forward the 
 
 Use the [[file:../C1505/brief.org][equal-mass opening]] with the revised C1494 proposal. Check [[file:../C1506/index.org][priority]] and [[file:../C1507/index.org][proof objections]] before freezing claims. [[file:../C1508/index.org][Finite precision]] gates the numerical example alone. Distinguish final support from peak retention and arbitrary memory.
 
-Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+[[file:opening.org][Opus controls]] · [[file:2026-12-13-control.org][Answer-only comparator]] · [[file:../C1520/alternatives.org::*A · a log auditor can retain moments][C1520]].
+Measure setup and reuse separately. A rescan alone is an insufficient baseline.
 
-[[file:brief.org][Combined editorial record]] · [[file:opening.org][three reader decisions and Opus controls]] · [[file:../main/sequence.org::#programme-order][order]].
+[[file:../../papers/attention-subset-cost/main.pdf][Manuscript]] · [[file:2026-12-13-review.org][Cold reads and dispositions]] · [[file:2026-12-13-attribution.org][Attribution]] · [[file:atlas.org][Guide]].
+Keep the private assembly frozen and measurements with Opus.
 
-[[file:../C1506/streaming.org][Streaming comparisons]] · [[file:../C1507/2026-12-13-decisions.org][Proof decisions]] · [[file:../C1508/astra-precision.org][Numerical referee]] and [[file:../C1508/precision.org::*Hand control at the neutral slider][control]].
-
-[[file:../C1520/alternatives.org::*A · a log auditor can retain moments][C1520 · compare a polynomial query against the retained rows]]. Explain why retaining original evidence matters.
-
-Apply [[file:../C1506/2026-12-13-decision.org][the comparison decision]] and the [[file:brief.org::*Comparison decision · 13 December][updated brief]] before assembly.
-
-[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare retained evidence with moment-only answers. Time construction and reuse separately.
-
-[[file:2026-12-13-control.org][Checked answer-only comparator]] · [[file:opening.org][Opus mode distinction]].
-A fixed-point polynomial is sufficient when no original rows are
-requested. Do not claim the eight-row method wins on timing from
-a comparison against rescanning alone.
-Astra checked the Taylor remainder and fixed-point ranges. Applied
-the count range and 64-bit divisor qualifications.
-
-[[file:attention-subset-cost.pdf][Private assembly · 12 pages]] · [[file:attention-subset-cost.tex][source]] · [[file:2026-12-13-review.org][two cold reads, revisions and validation]].
-Cold 0dbb30d6a, revised 615f9c7ce, final rounding 2e8d1ffe7.
-Use [[file:../../papers/attention-subset-cost/main.pdf][the assembled manuscript]] at ce1711ce8 and the [[file:2026-12-13-review.org::*Manuscript source · ce1711ce8][assembly checks]].
-The private copy is frozen. Keep measurements with Opus.
-[[file:2026-12-13-review.org::*Release reads and disposition · 13 December][Release reads and dispositions]] · [[file:2026-12-13-attribution.org][Source audit]] · [[file:atlas.org][Six-plate plan and guide]].
+[[file:report--details.org::*Comparators, manuscript revisions and release checks][Comparators, manuscript revisions and release checks]].
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:

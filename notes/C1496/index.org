@@ -30,7 +30,7 @@
 :END:
 
 [[file:../C1480/release.org][Release tree]] · [[file:~/src/ergodis-private/notes/C1686/index.org][Ergodis C1686]].
-[[file:../C1474/index.org::78][C1474 stability gate]] · [[file:../C1474/2026-12-12-outward-applications.org::19][latent model]]
+[[file:../C1474/index.org::*Comparative decision after independent audits][C1474 stability gate]] · [[file:../C1474/2026-12-12-outward-applications.org::19][latent model]]
 · [[file:../C1474/mixture-referee.org][prior review]] · [[file:../C1474/mixture-audit.org][comparison]].
 
 * Scope and gate
@@ -71,33 +71,12 @@ controls and a reason to stop if the use case fails.
 :ADDED: [2026-12-13 Sun 01:29]
 :END:
 
-[[file:proof.org][Proof A–H]] frozen at f494c08f8. [[file:opus.org][Four controls and an impossibility
-test]] at a3ad57fce. [[file:fable-review.org][Independent mathematical review and recheck]]
-at 43025dbbf. [[file:brief.org][Proposed charter, calibration and checklist]] and [[file:guide.org][plate plan]]
-at d8819d572, with the pair-law qualification in cd03390bf. The
-[[file:certificate.org][data-dependent certificate]] at cd03390bf is a separate closeout
-supplement. Fable checked it separately at c763314a7. Specified fixed
-weights for the limiting separation statement as suggested.
+[[file:proof.org][Proof]] · [[file:certificate.org][Abstaining certificate]] · [[file:fable-review.org][Review]] · [[file:brief.org][Brief]] · [[file:opus.org][Opus controls]].
+[[file:README.md][Guide]] · [[file:astra-guide.org][Independent read]] · [[file:guide.org::#disposition][Disposition]].
+Keep the paper on hold. The fixed 78-sensor law alone gives no
+deployment guarantee.
 
-[[file:README.md][Private visual companion]] · [[file:visual_proof/sensors.pdf][Revised seven plates]] · [[file:guide.org::#validation][Rendered checks]].
-The seventh plate pairs the perturbation with the abstaining certificate.
-[[file:astra-guide.org][Astra’s independent retell]] · [[file:guide.org::#disposition][Disposition and revised checks]]. The manuscript hold remains.
-
-Fable found no major defect. The review checked the published
-intersection inputs as assumptions, the all-simplex deduction, the
-sampling bounds, all four controls and the zero/tie perturbation.
-Adopted the minor changes to A at 032753402. The finite fit takes
-a supplied lower gain bound, the estimator specifies its failure and
-tie decisions, and the collision example is linked. Fable verified
-these edits. The brief now says at most two joint laws, since
-endpoint feasibility can exclude a global reversal.
-
-The core proof passed the private technical gate. Any manuscript
-remains on hold. The result is specific to the fixed 78-sensor law
-from [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code]]. The source enumeration was not replayed here.
-Neither the conservative constants nor the template-matching step
-establish a useful deployment. No empirical performance, dedicated
-paper, public claim or priority result has been approved.
+[[file:report--details.org::*Verification and review decisions][Verification and review decisions]].
 
 ** Mystery ledger · ej and tt · 2026-12-13
 :PROPERTIES:
@@ -105,37 +84,10 @@ paper, public claim or priority result has been approved.
 :ADDED: [2026-12-13 Sun 01:29]
 :END:
 
-- Settled. The zero and fused classes previously outside the generic
-  inverse all admit an invariant degree-seven hit. Binary squaring
-  separates a split among 9,10,12. If those three stay together their
-  signed sum seven and the two integral squares handle the exceptions.
-- Settled. An arbitrarily small change in mixture weights can alter
-  the exact zero pattern and destroy a tie. The coupling in Opus
-  shows why there is no uniform exact test for this pattern. The
-  decoder only needs the hidden geometric relation, which survives.
-- Settled. With nonzero channels the remaining absolute sign costs a
-  different power of the gain floor. Known sign and unknown sign have
-  sample powers four and six, respectively, at fixed confidence for
-  the corresponding tasks. Reversing all gains erases every even
-  difference and leaves the first possible signal at order three.
-- Closeout question. Can an incomplete numerical fit ever be certified
-  without the worst-case design bound? The supplement gives a
-  deterministic curvature check and interval-based inference on one
-  simultaneous moment event. It permits abstention. Outward rounding, acceptance frequency and
-  feasible sample budgets remain separate gates.
-- Two dead sensors allow an invisible transposition. The exact
-  classification with one dead sensor lies outside the nonzero-gain
-  model. No extension to unknown support families or correlated
-  channels follows. The [[file:../C1474/mixture-audit.org][prior comparison]] also keeps novelty open.
-- Final ej + tt after [[file:guide.org::#disposition][companion revision]]. Settled why the certificate
-  needs no small diameter to validate a hit. Every component is a
-  union of whole relations on the moment event. Its row degree is
-  constant and is a multiple of 14 or seven more than one. Exactly
-  one component has odd degree, since exactly one contains A₀.
-  This gives a quick consistency check on interval grouping.
-  The cover has degrees 21, 14, 28 and 14. The odd component still
-  hides fourteen extra partners, so parity alone does not identify
-  A₀. No new mystery surfaced. The open boundaries above remain.
+Open questions include one dead sensor, outward rounding,
+acceptance rates and feasible sample budgets.
+
+[[file:report--details.org::*Gain thresholds, dead sensors and certificate limits][Gain thresholds, dead sensors and certificate limits]].
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:

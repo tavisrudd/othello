@@ -30,7 +30,7 @@
 :END:
 
 [[file:../C1480/release.org][Release tree]] · [[file:~/src/ergodis-private/notes/C1687/index.org][Ergodis C1687]].
-[[file:../C1474/index.org::66][C1474 comparison and gates]] · [[file:../C1474/2026-12-12-outward-applications.org::55][dictionary proof]]
+[[file:../C1474/index.org::*Comparative decision after independent audits][C1474 comparison and gates]] · [[file:../C1474/2026-12-12-outward-applications.org::55][dictionary proof]]
 · [[file:../C1474/erasures-referee.org][technical review]] · [[file:../C1474/erasures-audit.org][prior-work log]].
 
 * Scope and gate
@@ -71,22 +71,8 @@ controls and a reason to stop if the use case fails.
 :ADDED: [2026-12-13 Sun 01:27]
 :END:
 
-- [[file:proof.org][Strict separation, mixed corruption budgets and information boundary]]
-  · [[file:iid-multiplicities.org][iid multiplicity supplement]] · [[file:astra-review.org][Astra technical review]].
-- [[file:sources.org][Direct comparisons and DP11 access gap]] · [[file:example.org][four-load control for Opus]].
-- [[file:brief.org][Proposed charter, dispositions and checklist]] · [[file:guide.org][private visual plan]].
-  Technical review passed. DP11 full text, research positioning and
-  author approval remain open. No manuscript or priority verdict.
+[[file:proof.org][Sharp corruption radius]] · [[file:iid-multiplicities.org][Sampling]] · [[file:astra-review.org][Review]] · [[file:astra-translation.org][Translation check]].
+[[file:brief.org][Brief]] · [[file:example.org][Opus controls]] · [[file:README.md][Guide]] · [[file:2026-12-13-guide-review.org][Disposition]].
+Keep the manuscript on hold for [[file:sources.org][DP11 access]], comparison and author approval.
 
-[[file:README.md][Private guide and navigation]] · [[file:visual_proof/peaks.pdf][Six plates]] · [[file:guide.org::*Rendered draft and checks · 13 December 2026][Scope and checks]]
-at 3366a4967. This draft addresses strict peak ranking under exact
-sampling, with the adversarial model treated separately.
-
-[[file:fable-guide.org][Fable's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
-Revised guide at 6d7585c9f. The separate translation check responds
-to the reader's scope question and postdates the review.
-
-[[file:astra-translation.org][Independent translation review]] accepts the supplement for
-clean exact levels with distinct vertices. With known positive step
-signs the recovered baseline is the minimum of the compatible full
-cube. The sample itself may omit it.
+[[file:report--details.org::*Sampling, translation and guide reviews][Sampling, translation and guide reviews]].

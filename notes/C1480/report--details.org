@@ -1,0 +1,57 @@
+#+title: C1480 · Supporting details and decisions
+
+[[file:index.org][C1480 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Release handoffs, comparisons and export checks
+:PROPERTIES:
+:ID: org:01a2716c-64a9-74e8-971d-6dd857014bd8
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+- Ergodis C1674–C1690 were allocated in its private repository at
+  =e8e757cec=. These are assessments. Existing cards retain ownership.
+  Check =c route ID= there before acting. C1646–C1649 and their links
+  existed locally but were untracked at inventory time. Do not recreate
+  or stage those cards from this checkout.
+
+Next reconcile each brief with the owner. The private proof records
+below cover the expected-count identity and statistical endpoints.
+Pin and measure the matched baselines before making speed claims.
+Software readiness, final paper splits, versions and coordinated
+disclosure remain open. Do not treat the inventory as release approval.
+
+See [[file:../C1481/index.org][phasor-moments]], [[file:../C1482/index.org][phasor-recurrences]], [[file:../C1483/index.org][weighted-sphere-moments]] and
+[[file:release.org][the release plan]]. Follow each card for the manuscript, guide and reviewer
+decisions. Track live state with =c= in the respective repository.
+
+- [[file:2026-12-13-validation.org][Blind comparison of the three sets of manuscripts]].
+  Both fresh readers preferred each revised paper. Follow
+  [[file:../C1484/index.org][C1484]] for the statistical decision and [[file:../C1478/index.org][C1478]] for the five-observation
+  companion. The inventory remains open beyond the first three papers.
+
+- [[file:reading.org][Proof and review map for the second group]] · Follow each theorem to its evidence before drafting.
+- Start the AI and statistics comparison with [[file:../C1494/opus.org][irreversible eviction]]
+  and [[file:../C1492/opus.org][joint reconstruction]]. Ergodis [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] and [[file:~/src/ergodis-private/notes/C1692/index.org][C1692]] own feasibility.
+  Follow [[file:reading.org::*Additional visual proofs by question][the guide links]] and check each owning card for review scope.
+- [[file:classification.org][Direct K3 classification source]] · [[file:../C1500/rule.org][finite prediction theorem]]
+  · [[file:../C1502/access.org][adaptive access]] · [[file:../C1503/index.org][one lost group]] · [[file:../C1504/index.org][balanced spectral decoder]]
+  · [[file:../C1505/index.org][seven equal masses]]. Follow the [[file:reading.org][reading map]] for claims and reviews.
+
+- [[file:2026-12-13-doi-refresh.org][Five verified deposits and v0.1.1 local DOI badges]] · all five
+  GitHub destinations, including balanced-trace-decoding, returned HTTP 200.
+- [[file:2026-12-13-approximation-export.org][Three first exports and one disclosure patch]] · [[file:2026-12-13-radial-export.org][radial-moment-inversion and Zenodo lookup]].
+  Independent follow-up verified the five manifests, lightweight tags at HEAD,
+  clean mirrors, all manuscript and guide PDF bytes and summary parity.
+- [[file:2026-12-13-balanced-export.org][balanced-trace-decoding]] · [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][guide checks and cold read]]. Independent
+  verification passed for the tagged clean mirror, both PDFs, all
+  fourteen PNGs and the portfolio.
+- [[file:../C1509/2026-12-13-review.org::*Export handoff][attention-subset-cost · export handoff]].
+- [[file:../C1510/2026-12-13-multi-review.org::*Guide validation and release handoff][C1510 · two reviewed assemblies exported locally]].
+  [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]] have distinct masters,
+  guides and review records.
+- [[file:2026-12-13-export.org][First standalone exports and mirror checks]] follow the morning handoff.
+  [[file:2026-12-13-headlines.org][General results and example placement · directed review of all four papers]].
+
+- [[file:seven-briefs.org][Seven algorithm papers and editorial briefs]] · [[file:../C1509/opening.org][reader decisions]].

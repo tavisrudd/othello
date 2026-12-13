@@ -67,11 +67,9 @@ Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward th
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Contrast the 35 clean bits with the full 252-reading vote. Verify the parity restriction, query counts and known inclusion rank. Keep the all-residue result conditional on supplied anchors.
-
-Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
-
-[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Separate acquiring traces from packed parity decoding. Compare clean, erased and corrupted inputs under their own guarantees.
+Compare 35 clean bits with the full 252-reading vote.
+Separate [[file:../C1480/algorithm-work.org][acquisition and parity decoding]]. Other residues require supplied anchors.
+[[file:report--details.org::*Acquisition and parity controls][Acquisition and parity controls]].
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:
@@ -95,34 +93,11 @@ Check the literature and hypotheses before settling the headline. Link the claim
 :ID: org:01a270e5-5b35-7254-aa6f-a230da386a0d
 :ADDED: [2026-12-13 Sun 12:33]
 :END:
-Retain [[file:../C1504/brief.org][the approved charter]] and [[file:../C1504/2026-12-13-review.org][six earlier review dispositions]].
-The [[file:transport.org][transmission comparison]] is an optional application.
-Use [[file:../C1537/frontier.org][the physical tradeoff]] for partial budgets.
+[[file:../C1504/2026-12-13-review.org][Technical reviews]] · [[file:../C1504/comparison.org][Inclusion rank]] · [[file:../C1537/frontier.org][C1537 physical tradeoff]].
+The parity argument assumes d at least five and one modulo four.
+Keep [[file:transport.org][transmission after acquisition]] outside the manuscript.
 
-- [[file:../C1504/decoder.org::*What survives rounding][Observable]] · At d=5 edge multiplicity is three and
-  incident-pair multiplicity two. The rounded aligned count
-  plus five reduces to edge parity. In general retain d≥5,
-  d=1 modulo 4. Other residues need [[file:../C1504/other.org][additional hypotheses]].
-- [[file:../C1504/comparison.org][Known inclusion rank]] · The binary dimension at ten
-  vertices is 45−10=35. Credit the inclusion theorem. Use
-  [[file:../C1504/clean.org][the constructive basis]] for the exact parity cost.
-- [[file:../C1504/checks.org::*A direct finite correction rule][Finite corruption control]] · For each coefficient, choosing
-  three of six remaining vertices gives twenty disjoint votes.
-  Nine corrupted readings leave at least eleven correct votes.
-  The full table costs 252 acquisitions. Forty safe readings
-  tolerate one known erasure. A checksum generated after an
-  unmarked acquisition error cannot restore the missing evidence.
-
-Tavis approved the general recovery brief on 13 December. Use the
-[[file:../C1504/visual_proof/matchings.pdf][seven-matchings guide]] for the quadratic decoder. Keep the optional
-transmission comparison outside this manuscript. Public release
-and its validation remain separate.
-
-A fresh Astra journal-style read confirmed the transmission
-argument conditional on C1537. Restricted the entire optimization
-to full-rank one-erasure-safe lists and distinguished acquisition
-from transmission. The comparison and its open physical question
-are recorded in the report's mystery ledger.
+[[file:report--details.org::*Access assumptions and transmission review][Access assumptions and transmission review]].
 
 * Assembled draft and remaining visual work
 :PROPERTIES:

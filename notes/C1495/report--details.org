@@ -1,0 +1,31 @@
+#+title: C1495 · Supporting details and decisions
+
+[[file:index.org][C1495 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Sampling, translation and guide reviews
+:PROPERTIES:
+:ID: org:01a2716c-64c7-779c-bb2a-b7efab28547e
+:ADDED: [2026-12-13 Sun 15:00]
+:END:
+
+- [[file:proof.org][Strict separation, mixed corruption budgets and information boundary]]
+  · [[file:iid-multiplicities.org][iid multiplicity supplement]] · [[file:astra-review.org][Astra technical review]].
+- [[file:sources.org][Direct comparisons and DP11 access gap]] · [[file:example.org][four-load control for Opus]].
+- [[file:brief.org][Proposed charter, dispositions and checklist]] · [[file:guide.org][private visual plan]].
+  Technical review passed. DP11 full text, research positioning and
+  author approval remain open. No manuscript or priority verdict.
+
+[[file:README.md][Private guide and navigation]] · [[file:visual_proof/peaks.pdf][Six plates]] · [[file:guide.org::*Rendered draft and checks · 13 December 2026][Scope and checks]]
+at 3366a4967. This draft addresses strict peak ranking under exact
+sampling, with the adversarial model treated separately.
+
+[[file:fable-guide.org][Fable's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
+Revised guide at 6d7585c9f. The separate translation check responds
+to the reader's scope question and postdates the review.
+
+[[file:astra-translation.org][Independent translation review]] accepts the supplement for
+clean exact levels with distinct vertices. With known positive step
+signs the recovered baseline is the minimum of the compatible full
+cube. The sample itself may omit it.

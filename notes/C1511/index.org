@@ -67,83 +67,38 @@ Private work in notes/C1511/. Target =radial-moment-inversion=. Carry forward th
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Open with two fits agreeing through five readings. Distinguish the two example thresholds and verify the sixth-reading gap. Separate sharpness for two through seven paths from all-size sufficiency and population moments from measured data.
-
-Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
-
-[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare direct moments and noisy transform access at the same threshold. Count acquisition and numerical precision.
+Distinguish the sharp range of two through seven paths from all-size
+sufficiency. Compare [[file:../C1480/algorithm-work.org][matched precision and acquisition cost]].
+[[file:report--details.org::*Manuscript and comparison checks][Manuscript and comparison checks]].
 
 * Receiver results and review map
 :PROPERTIES:
 :ID: org:01a2708b-994d-7370-8701-1728d5b414a5
 :ADDED: [2026-12-13 Sun 10:55]
 :END:
-Private findings for =radial-moment-inversion=, 13 December.
-Keep the original [[file:../C1501/brief.org][proposed charter and editorial checklist]] and
-[[file:../C1501/visual_proof/radial.pdf][interior guide]] at threshold one. For [[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]] use the
-[[file:../C1501/opus.org][algebraic pair]] at threshold 1/2. The two questions differ.
-Which candidate is present? How many readings identify any
-allowed channel? One sign can decide the first. Six readings
-are needed in the worst case for the second at three paths.
+Use threshold one for the [[file:../C1501/visual_proof/radial.pdf][interior guide]] and 1/2 for the
+[[file:../C1501/opus.org][algebraic pair]] in [[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]].
+[[file:report--details.org::*Two receiver questions][Two receiver questions]].
 
 ** Evidence and dispositions
 :PROPERTIES:
 :ID: org:01a2708b-994d-7370-8701-1727f8388a95
 :ADDED: [2026-12-13 Sun 10:55]
 :END:
-1. [[file:direct.org][Raw precision]] · Sol at 994a40545. Fresh Astra verified the
-   gap, uncertainty budget and sample bounds by hand. Specified
-   isotropic independent broadening and the fifth-moment check
-   at df9e7e5bb. Keep the different sample criteria explicit.
-2. [[file:receiver.org][Opus controls and sign proof]] · Fresh Astra at 10a3d1cac
-   accepted the sign and caught a sum bound exceeding the claimed
-   Stieltjes upper limit. At 80c8b2ba6 both seventh-order Taylor
-   remainders have the same sign. Their difference costs at most
-   the larger bound. Substitution gives an upper bound below
-   1110 and a lower bound above 600. Clarified sample margin
-   and Laplace notation. No claim of best setting or timing.
-3. [[file:settings.org][Deterministic fixed settings]] · Fresh Astra at 414ba5f57
-   accepted the signed interpolation, contour argument and
-   sharp exponent conditional on [[file:../C1501/upper.org][C1501]]. Clarifications at
-   c8aa6d729. [[file:adaptive.org][Adaptive receivers]] · Fresh Astra at 783edebbb
-   accepted the uniform adversary assuming the [[file:../C1501/lower.org][regular fold]].
-   Tightened padding and separation wording at c8aa6d729.
-   Count exact positive Stieltjes settings or a prefix of moments
-   interleaved with them. No unrestricted measurement lower bound.
-4. [[file:sampling.org][Laguerre statistic and minimax risk]] · Fresh Astra at 31b4a07fb
-   accepted the constants, Gaussian comparison and density argument
-   under the linked hypotheses. Clarified scaling and risk constant
-   at df9e7e5bb. The rate concerns iid powers, with constants
-   depending on the bounded parameter box.
-5. [[file:anchors.org][Terra's comparison]] at 57e5fbf67 · Credit prior generic
-   pointwise and simultaneous sampling results. Distinguish
-   settings shared by all inputs, the deterministic adaptive
-   lower bound and statistical risk. Five partial primary checks
-   do not settle priority, especially for the statistical results.
+[[file:direct.org][Precision]] · [[file:receiver.org][Opus controls]] · [[file:settings.org][Fixed settings]] · [[file:adaptive.org][Adaptive receivers]] · [[file:sampling.org][Sampling cost]].
+[[file:anchors.org][Comparison limits]] apply separately to identification and statistical risk.
+
+[[file:report--details.org::*Receiver proofs and technical dispositions][Receiver proofs and technical dispositions]].
 
 ** Proposed change to the brief
 :PROPERTIES:
 :ID: org:01a2708b-994d-7370-8701-17268f5e1e8d
 :ADDED: [2026-12-13 Sun 10:55]
 :END:
-One paper. State the identification problem for unknown noise,
-the sharp range and the distinction between population queries
-and finite samples. Illustrate with two indistinguishable
-five-moment fits and a sixth-reading decision. Use the bounded
-sign to expose how much easier a two-candidate question can be.
-Then ask what the receiver needs without a shortlist. Make the
-sharp count and error exponent central for 2≤n≤7. Follow the
-original sign proof with the uniform transfer and adaptive
-obstruction. End with the sampling price. Keep the algorithm,
-all-size sufficient count and pair arithmetic in supporting
-sections. The higher-size sharp count is still open.
+Tavis approved one paper including measured data and receiver settings.
+The sharp count beyond seven paths remains open.
 
-This extends the [[file:../C1501/brief.org][proposal]] to measured data and receiver settings.
-Tavis approved the expanded scope on 13 December. Release remains open. The five technical reads
-do not replace independent mathematical and literary reads of
-the future assembled paper. The linked mystery ledgers distinguish
-the settled proof questions from practical settings, priority
-and optimal pair-testing cost.
+[[file:report--details.org::*Expanded scope and limits][Expanded scope and limits]].
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:
