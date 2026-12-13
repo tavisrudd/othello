@@ -1,0 +1,98 @@
+#+title: C1492 · When the polarity error can be repaired over many draws
+#+date: 2026-12-13
+
+Private closeout supplement to [[file:proof.org::*E. One merge that loses a whole direction][proof E]] at 27b3c2536. No simulation.
+The question is whether allowing one joint random reconstruction of
+all n observations can improve the scale in (6).
+
+* A. Exact threshold for vanishing error
+:PROPERTIES:
+:ID: org:01a26e6f-5c3b-7672-ba27-a48cbad47d44
+:ADDED: [2026-12-13 Sun 01:05]
+:END:
+
+Use the three outcomes with weights exp(ψ+η), exp(ψ−η), 1. Retain
+only firing versus silence. On |ψ|≤b, |η|≤a with b>0 fixed, define
+
+\[
+ \Delta_n(a,b)=\inf_K\sup_{\psi,\eta}
+ \operatorname{TV}\left(p_{\psi,\eta}^{\otimes n},
+                    K(p_{\psi,\eta}^T)^{\otimes n}\right).
+\]
+
+The supremum is over this rectangle. The kernel acts on the entire
+vector of labels, may use joint randomness, and need not preserve
+any label. It may depend on n,a,b but must be parameter-independent.
+Use TV=½Σ|p−q|. For any sequence a=a_n>0 tending to zero,
+
+- Δ_n→0 if and only if n a_n²→0.
+- Δ_n→1 if and only if n a_n²→∞.
+
+For n a_n²→τ strictly between zero and infinity, the lower and upper
+limits of Δ_n are bounded respectively from below and above by
+
+\[
+ \tfrac12(1-e^{-\tau/3}),\qquad \sqrt{1-e^{-\tau/4}}.
+\]
+
+These are bounds. No exact intermediate limit is claimed.
+
+* B. A curve invisible to the firing bit
+:PROPERTIES:
+:ID: org:01a26e6f-5c3b-7672-ba27-a48b925581fc
+:ADDED: [2026-12-13 Sun 01:05]
+:END:
+
+Independent fair signs for the fired labels give the upper bound
+\(\sqrt{1-\operatorname{sech}^{2n}(a/2)}\) by (6), since all conditional
+log-ratio oscillations against η=0 are at most 2a.
+
+Eventually log cosh a≤b. Restrict the parameter to the curve
+ψ=−log cosh η, |η|≤a. There the two pulse probabilities are
+(1±tanh η)/3 and silence has probability 1/3. Every point gives
+the same Bernoulli firing probability 2/3. Every reconstruction
+therefore produces the same probability law R on outcome vectors
+throughout this curve.
+
+At η=±a the full one-draw laws have affinity ρ=(1+2 sech a)/3.
+For n draws their TV is at least 1−ρ^n, since the smaller of two
+probabilities is at most their geometric mean and affinities multiply.
+By the triangle inequality at least one endpoint is at distance
+≥(1−ρ^n)/2 from R. Thus
+
+\[
+ \frac{1-((1+2\operatorname{sech}a)/3)^n}{2}
+ \le\Delta_n(a,b)\le
+ \sqrt{1-\operatorname{sech}^{2n}(a/2)} .
+\]
+
+As a→0, log ρ=−a²/3+O(a⁴) and 2 log sech(a/2)=−a²/4+O(a⁴).
+This proves the intermediate bounds and the equivalence at zero,
+including oscillating sequences by taking subsequences. The upper
+bound also shows that convergence to one requires n a_n²→∞.
+
+* C. Many invisible alternatives
+:PROPERTIES:
+:ID: org:01a26e6f-5c3b-7672-ba27-a48a2d4f7ae2
+:ADDED: [2026-12-13 Sun 01:05]
+:END:
+
+Along this same curve assign C=+1,−1,0 to the three outcomes. Its
+mean fills [−v,v] with v=(2/3)tanh a and its variance is at most one.
+Choose m≥2 equally spaced means including both endpoints. Around
+each mean take the event that the empirical average lies at distance
+strictly below v/(m−1). The m events are disjoint. Under the associated
+full law each has probability at least 1−(m−1)²/(nv²) by Chebyshev.
+One of them has probability at most 1/m under the common R. Hence
+
+\[
+ \Delta_n(a,b)\ge 1-\frac{(m-1)^2}{nv^2}-\frac1m .
+\]
+
+When n a_n²→∞, also nv²→∞. Taking m=1+floor((nv²)^{1/3}) for all
+sufficiently large n proves convergence to one. The two endpoints
+alone would only give a lower bound tending to one half. The extra
+alternatives are available because ψ can vary over the stipulated
+interval. The argument does not establish convergence to one when
+ψ is known. It concerns reconstruction of full data, not the error
+of any specified estimator of ψ.
