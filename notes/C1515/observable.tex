@@ -1,0 +1,62 @@
+\section{What survives rounding}
+On four labels call the set aligned if its four triangle products
+agree. Let $c(Y)$ count the aligned four-sets in $Y$. Then
+\begin{equation}\label{eq:trace}
+ T(Y)=d(d-1)(2d-3)-8\binom d4+32c(Y).
+\end{equation}
+This walk count also occurs in the study of conference
+matrices~\cite{conference}. Here it uses only the entry conditions
+on $S$. Closed walks with either pair of opposite vertices equal
+contribute $2d(d-1)^2-d(d-1)$ by inclusion and exclusion.
+On each four-set the remaining walks traverse three cycles eight
+times apiece. Each cycle sign is the product of two triangle signs
+sharing a diagonal. The three cycle signs multiply to one. All
+are positive precisely on aligned sets, so their sum is $3$ or
+$-1$. This proves \eqref{eq:trace}. For $d=5$ the expression is
+$100+32c(Y)$. One reversed edge in an otherwise positive half
+spoils exactly three of its five four-sets.
+
+Subtract the known constant in \eqref{eq:trace}, divide by 32 and
+round to the nearest integer. This recovers $c(Y)$ under the
+strict error bound in Theorem~\ref{thm:robust}. Break ties
+deterministically and replace invalid data by zero. We use only
+one bit of the result.
+
+Let $X=(x_{ij})$ be symmetric over $\mathbb F_2$ with zero diagonal
+and $S_{ij}=(-1)^{x_{ij}}$ for $i\ne j$. On four labels the
+indicator of alignment in this field is
+\[
+ 1+\sum_e x_e+\sum_{e\sim f}x_e x_f ,
+\]
+where $e\sim f$ runs over unordered pairs of distinct incident
+edges. Indeed switch all edges to label four positive. The three
+remaining bits $a,b,c$ must agree, with indicator
+$1+a+b+c+ab+bc+ca$. Substitute
+$a=x_{12}+x_{14}+x_{24}$ and its analogues. Each nonstar edge
+appears linearly once. Each star edge occurs twice linearly and
+once squared. Two nonstar edges occur together once, two star
+edges three times. A mixed pair occurs once for incident edges
+and twice otherwise. Use $x_e^2=x_e$ to obtain the formula.
+
+Summing over four-sets in $Y$ gives multiplicities
+$\binom{d-2}2$ for an edge and $d-3$ for an incident pair.
+For $d\equiv1\pmod4$ these are odd and even, respectively. Thus
+\begin{equation}\label{eq:bit}
+ f(Y)=c(Y)+\binom d4=\sum_{\substack{i,j\in Y\\ i<j}}x_{ij}
+ \quad\text{in }\mathbb F_2 .
+\end{equation}
+For $d\equiv3\pmod4$ both multiplicities vanish modulo two.
+For even $d$ the incident pairs survive. These observations limit
+the reduction. They leave open what the full integer readings
+can achieve outside our residue class.
+
+The parity map is the inclusion matrix of pairs against halves,
+up to transpose. Its binary rank is $D=\binom n2-n$ by the
+classical inclusion rank formula~\cite[Theorem~1]{jolliffe}.
+Indeed the terms of indices zero and one drop out because
+$\binom d2$ and $d-1$ are even. Chain decompositions give another
+route to inclusion matrix structure~\cite{chains}. We will give
+an explicit basis with a direct inverse. The distinction between
+bits and full readings matters. Each exact trace has at most
+$1+\binom d4$ possible values, so counting $2^D$ classes gives
+only an $\Omega(n^2/\log n)$ lower bound for exact trace queries.
