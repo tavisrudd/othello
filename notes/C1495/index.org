@@ -55,3 +55,16 @@ Obtain an independent mathematical review for proof results. Record
 evidence, limits and disposition. For a paper candidate propose a
 calibrated charter and visual argument. Give Opus a concrete example,
 controls and a reason to stop if the use case fails.
+
+* Private findings · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e83-8d17-70d9-9d61-d6e85df6f413
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+- [[file:proof.org][Strict separation, mixed corruption budgets and information boundary]]
+  · [[file:iid-multiplicities.org][iid multiplicity supplement]] · [[file:astra-review.org][Astra technical review]].
+- [[file:sources.org][Direct comparisons and DP11 access gap]] · [[file:example.org][four-load control for Opus]].
+- [[file:brief.org][Proposed charter, dispositions and checklist]] · [[file:guide.org][private visual plan]].
+  Technical review passed. DP11 full text, research positioning and
+  author approval remain open. No manuscript or priority verdict.

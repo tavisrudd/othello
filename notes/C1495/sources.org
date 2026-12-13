@@ -1,0 +1,141 @@
+#+title: C1495 · Difference histograms and sampling access · 13 December 2026
+
+* Assessment and scope
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cba11edb894
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+Zero of four external works read at full text depth in this check.
+Three primary PDFs read in part. DP11 read at abstract and metadata
+depth, with a second, explicitly indirect attribution below.
+This is a positive comparison. It does not discharge priority,
+forward-citation closure or the outstanding DP11 full-text gate.
+The [[file:../C1474/erasures-audit.org][C1474 audit]] (=partial=, lines 1–35, 49–67, 130–144, 205–280,
+301–318, 367–396, hash in [[file:proof.org][proof provenance]]) is the preceding audit
+and includes the bounded extraction after the clean recovery overlap.
+Its full reads are not counted as full reads by this reviewer.
+
+Credit the clean most-frequent-difference idea and difference
+injectivity before presenting any rates. The specific statements to
+compare further are mixed contamination at the exact radius, the
+support-one versus support-two transition with its integer window,
+and transfer to the precise iid score definition. The overlap bound
+already precludes treating the peak transition as a general sampling
+lower bound. None of this requires a claim of absence.
+
+* DP11 access and substantive boundary
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cb95565caf8
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+K. I. Diamantaras and T. Papadimitriou,
+[[https://doi.org/10.1007/s11265-010-0555-9][Blind Deconvolution of Multi-Input Single-Output Systems Using the Distribution of Point Distances]],
+Journal of Signal Processing Systems 65 (2011), 525–534.
+=abstract/metadata only=, direct Springer abstract and metadata on
+13 December 2026. The abstract identifies the most likely nonzero
+differences with mixing columns up to sign in a PAM-driven convolutive
+MISO problem and uses the block-Toeplitz structure to recover ordering.
+Its qualitative discussion of sample size supplies no quantitative
+comparison by itself. The attribution of Delta-independence to DP11
+is =secondary only= via DP13 (=partial= below), assumption 4, the
+sentence referring to [15] and reference [15].
+
+- The journal abstract text had 770 characters, SHA-256
+  =1f4483c87aef0ee9802c1da568b5db77c3b6972e578556990149a365fa145cb0=.
+  For this locator strip HTML tags in the Springer article response,
+  unescape entities, take the last line starting with the abstract's
+  opening words “In this paper we present a new blind”, strip outer
+  whitespace and encode in UTF-8 without a trailing newline.
+- Cache lookup by DOI missed. The [[https://link.springer.com/content/pdf/10.1007/s11265-010-0555-9.pdf][publisher PDF route]] returned HTML.
+  The [[https://people.iee.ihu.gr/~kdiamant/publications.js][first author's publication record]] listed a null URL. The
+  [[https://sites.google.com/view/kdiamantaras/publications/journals][author journal list]] led to the DOI. OpenAlex W2015558101
+  returned the DOI location without a PDF, and Semantic Scholar
+  648f7179e8642469ff1d0dea2d79526c301e762f marked the item closed.
+  Searches for the title with PDF, authors and DOI did not obtain
+  the article. Another binary-source paper is not this article.
+- Keep the finite-data comparison explicitly open. Before a priority
+  claim, obtain the article and check the observation windows,
+  independence, sample reuse, score ties, assumptions on noise and
+  any rate statements. The older proceedings and citation gaps in
+  C1474 remain separate.
+
+* What the primary passages support
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cb8d4d63f4e
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+** DP13 · the clean binary calculation
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cb7d6271cd6
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+K. I. Diamantaras and T. Papadimitriou,
+[[https://www.eurasip.org/Proceedings/Eusipco/Eusipco2013/papers/1569746407.pdf][Blind Identification of PAM-MIMO Systems Based on the Distribution of Output Differences]],
+EUSIPCO 2013 paper 1569746407. =partial=, §§3–5 selected passages,
+assumption 4, equations (10)–(12), Algorithm 1, opening noise model
+and reference [15]. Poppler text lines 207–222, 235, 246–258,
+258–301, 325–348, 358–364, 628–631, with equations read through
+the probability calculation. Shared cache key =10.5281/zenodo.43687=,
+PDF SHA-256
+=12b1bf9039db9d491c7dcf465a4d83494ab2f5f15b5ed81e9d7fe9f631503e96=.
+
+Specialize to an instantaneous scalar sum of independent fair binary
+sources. Each coordinate of an oriented input difference is zero
+with probability 1/2 and each sign with probability 1/4. Hence a
+fixed support-k word has probability 2^{−n−k}. Under their
+Delta-independence the output has the same probability. Multiplying
+by N² gives N/2^k oriented pairs for that direction. Modding out
+by sign and counting unordered pairs leaves the same count.
+Their noiseless ranking takes signed columns after the zero peak.
+Thus the clean ranking has a direct predecessor. Their following
+additive measurement-noise discussion is a different input model
+from inserting and deleting distinct exact levels.
+
+** Scalar histogram on a finite alphabet
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cb6ad787955
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+M. Rostami, M. Babaie-Zadeh, S. Samadi and C. Jutten,
+[[https://hal.science/hal-00605698v1/file/p713-rostami.pdf][Blind Source Separation of Discrete Finite Alphabet Sources Using a Single Mixture]],
+SSP 2011, HAL v1. =partial=, §3.1, difference multiset and
+histogram selection, Poppler lines 186–211, printed p. 714.
+Key =10.1109/SSP.2011.5967801=, PDF SHA-256
+=f238fbbf92b21b1e6e21641d8a93f76a238e0b9b228e403b8e1a5805d0966363=.
+
+The procedure removes zero entries, forms a histogram and uses its
+most frequent differences. State whether the same measured level
+counts several times. In the ordinary iid scalar specialization
+retaining repetitions means an edge xy contributes C_x C_y.
+Collapsing the data into a set replaces this by an indicator.
+The [[file:iid-multiplicities.org][iid supplement]] addresses exactly that difference under independent
+uniform draws. Dependence across sliding windows, rounding and
+convolutive model identification are outside the transfer.
+
+** Process-level Poisson comparison
+:PROPERTIES:
+:ID: org:01a26e83-8d22-746a-88a0-9cb56fbaa4bb
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+R. Arratia, L. Goldstein and L. Gordon,
+[[https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf][Two Moments Suffice for Poisson Approximations: The Chen-Stein Method]],
+Annals of Probability (1989), =partial=, process discussion and
+Theorems 2–3 overview on printed pp. 10–11, Theorem 2 statement
+and opening partition step, text lines 148–167 and 188–225.
+Key =10.1214/aop/1176991491=, PDF SHA-256
+=2e6b4c8ae61ddd723ec3ffe6d196bd89159dc056da6519cd79f2f8a05fc7f7a8=.
+
+Theorem 2 compares the Bernoulli process to independent Poisson
+variables, then groups indices. Here the indices are edges, the
+neighborhood consists of incident edges and grouping gives scores.
+Joint approximation by local dependence is an established tool.
+The elementary telescoping proof in [[file:proof.org::#peaks][the private record]] supplies its
+own constants and specifies exactly which edges are approximated.
+That order of exposition makes it possible to see why a separate
+union bound over all possible score thresholds is unnecessary.

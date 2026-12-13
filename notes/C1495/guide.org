@@ -1,0 +1,74 @@
+#+title: C1495 · Private visual guide plan · 13 December 2026
+
+* Scope
+:PROPERTIES:
+:ID: org:01a26e83-8d0c-7102-b8fc-85c0f041c728
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+For the [[file:brief.org][proposed reader]], reveal how one matching geometry both
+limits adversarial damage and makes a random peak law tractable.
+Cover [[file:proof.org][the main proof at dee9abce5]] and the [[file:iid-multiplicities.org][iid supplement]].
+No manuscript, public revision or verified landing page exists.
+Recheck the headline results, abstract, introduction, title,
+author and status before drawing.
+
+* Cover and six proposed plates
+:PROPERTIES:
+:ID: org:01a26e83-8d0c-7102-b8fc-85bf09a82068
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+- Cover, exact example. Put five meter levels on one measured axis.
+  Draw the two length-two edges sharing the inserted middle point.
+  Ask whether an extra load really exists. Source [[file:example.org][four loads]].
+- 01, exact example. Restore the four translated groups. Keep their
+  local scales aligned and label the offsets. Cross off one edge at
+  each inserted midpoint. The false score drops from ten to seven,
+  below eight. Import the [[file:proof.org::#corruption][strict mixed threshold]]. How much can
+  any decoder lose?
+- 02, visual proof of the three-mass obstruction. Pair signed roots
+  at the origin for 1,10,100 and 1,11,99. Identify equal absolute
+  values and erase each exclusive pair. Three of four squares coincide
+  with the maximum still present. The general shear is in
+  [[file:proof.org::#corruption][the sharpness argument]]. What changes if observations vanish
+  independently?
+- 03, local argument. Freeze one bit and then two. Show 2^{n−1}
+  versus 2^{n−2} independent vertex pairs by marking the free bits.
+  Identify opposite edges on a separate square-channel panel and
+  isolate a full-support half edge. This gives the two binomial
+  means in [[file:proof.org::#peaks][the sampling theorem]]. Can one treat different
+  directions as independent?
+- 04, local argument and from the paper. Two differently patterned
+  edges share one vertex. Their joint retention probability is p³,
+  while disjoint pairs give p⁴. Mark the dependency neighborhood
+  and import the joint total variation estimate for n≥5. The
+  approximation covers all the small-support scores at once.
+  Which false direction wins?
+- 05, local argument. On common axes over 1/4<s<1/2 plot the
+  analytic rates I_{1/2}(s) and I_{1/4}(s)/2. Mark their crossing
+  implicitly. The factor two counts the exponent of n for
+  support-two candidates. A separate integer strip puts the false
+  maximum at the true minimum and then one below. Only the second
+  configuration succeeds. Import the [[file:proof.org::#window][window formula]] and
+  higher-support bound. Does every access model pay this price?
+- 06, from the paper and local argument. Show the same repeated
+  endpoint twice, first collapsed and then counted. Use the
+  [[file:iid-multiplicities.org][supplement]] for the iid transfer. For the [[file:proof.org::#information][overlap bound]] draw
+  a competitor's perfect matching and mark how many edges survive
+  in the true cube. Close with polynomial uniqueness versus the
+  exponential scale of strict peaks, without a search-time claim.
+
+* Outstanding checks
+:PROPERTIES:
+:ID: org:01a26e83-8d0c-7102-b8fc-85beac9f2110
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+Use [[file:../visual-proof-design.md][White Atlas]], A4 landscape, STIX Two and IBM Plex Mono,
+with the specified palette, independent shapes and line patterns.
+Assign one evidence label per panel. Check exact incidences,
+projection pairings and rate normalization. Mark examples, projections
+and imported results. Reader test, metadata, links, numbering, colour
+and grayscale PDF and PNG checks and desktop and phone README
+accordion inspection remain pending. No rendering is implied.
