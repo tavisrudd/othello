@@ -323,7 +323,18 @@ formal paper title and language to the actual language. Hide link borders.
 Put a relative PDF link in the top navigation. After the opening paragraph,
 give the reader a short `## Visual companion` section with a question, the
 precise scope, status where relevant, and a link to the PDF. Embed the
-cover and **every** plate in reading order. Each image opens the PDF.
+cover and **every** plate in reading order. Each full-size image opens the PDF.
+
+Use one accordion per guide, following `papers/cubic-stabilization-m1/README.md`.
+Keep the full cover and a strip of thumbnails visible above a closed
+`<details>` element. The summary gives the number of plates, excluding the
+cover. Each thumbnail links to the corresponding plate inside the fold.
+Give each plate an ↑ Thumbnails link back to its own strip. Give every
+guide its own anchor prefix. Preserve the paired anchors used for local
+rendering and GitHub's `user-content-` prefix.
+
+For a new guide, first write the PDF-linked images as consecutive
+paragraphs with a blank line between pages. For example, a plate looks like this.
 
 ```markdown
 [![Plate 1. The two solid columns have exponent zero and survive on the divisor.](visual_proof/pages/page-2.png)](visual_proof/cubic-guide.pdf)
@@ -334,6 +345,13 @@ describing the mathematical action or conclusion. Include essential
 conditions in words. With several guides, give each a descriptive heading,
 its own PDF link and separate page paths. Count covers when reporting
 images, exclude them when reporting plates.
+
+Run `python3 papers/scripts/visual_accordion.py --write papers/<alias>/README.md`
+to convert the flat page list. Run it again without `--write` to check the
+markup. For a new collection, register the distinct guide labels in the
+script’s `LABELS` mapping in reading order. Check the cover, strip, closed and open jumps, and return links
+in Firefox at desktop and phone widths. Add the guide and its paper to
+`papers/summary/GUIDES.md`, then run `python3 papers/scripts/check_summary.py`.
 
 1. Keep the TeX, vector inputs, final PDF and page images under
    `visual_proof/`. Start from a working paper's preamble and layout
@@ -403,7 +421,7 @@ reader's place and make the starting state recoverable.
   together. Use the preamble, first two pages and footer as the reference.
   See also `papers/skewness-distribution/visual_proof/distribution_visual_proof.tex`.
 - **Publication examples.** See `papers/conference-noise-metastability/README.md`
-  for embedded plates and `papers/sunset-monodromy/` for multiple guides.
+  for one accordion and `papers/cubic-stabilization-m1/README.md` for several.
   Check all counts against the new files.
 
 The originals illustrate the intended effect. This guide and the in-tree

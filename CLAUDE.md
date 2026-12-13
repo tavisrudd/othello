@@ -137,11 +137,13 @@ exact drawings, projections, schematics, imported results and estimates.
   A related source lives in
   `papers/conference-noise-metastability/visual_proof/noise_visual_proof.tex`.
 
-For a paper README with a visual companion, follow the embedding pattern in
-`papers/conference-noise-metastability/README.md`. Link the companion PDF in
-the opening navigation. After the lede, give a short Visual companion section
-with the scope, PDF link and all pages in order as relative PNG embeds with
-specific mathematical alt text. Regenerate the images from the same final
+For each visual companion, follow the accordion in
+`papers/cubic-stabilization-m1/README.md`. Link its PDF in the opening
+navigation. Give the reader mathematical context, show the cover and
+thumbnail strip, then collapse the remaining plates. Each thumbnail
+jumps to its plate and each plate links back to the strip. Use
+`papers/scripts/visual_accordion.py` as described in the design guide.
+Give each relative PNG specific mathematical alt text. Regenerate the images from the same final
 PDF and verify links, order and correspondence. Keep drafts on the private
 card until the paper scope is approved.
 
