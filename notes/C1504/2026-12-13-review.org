@@ -1,0 +1,69 @@
+#+title: C1504 · Independent checks and decisions
+#+date: 2026-12-13
+
+* Which questions have answers?
+:PROPERTIES:
+:ID: org:01a26f06-7a84-7285-b9d9-41c39571e909
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+- At $d=1\bmod4$ every signing is covered. [[file:clean.org][Clean parity]] costs
+  exactly $\binom{2d}2-2d$ labelled halves. [[file:checks.org][Fixed t]] adds only
+  logarithmic redundancy at fixed t with design and decoding
+  polynomial for fixed t. [[file:decoder.org][A constant error fraction]] costs
+  quadratic length and polynomial time. Its uniform fraction is
+  small. Use the separate full-table vote for ten vertices.
+- At all residues, [[file:other.org][a supplied anchor set]] gives a clean list and
+  [[file:robust.org][a five-bit lift]] gives robust decoding. No promise that every
+  signing has such an anchor. Constants depend on its size.
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a26f06-7a84-7285-b9d9-41c20aef832d
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+1. [[file:astra.org][Main cold read]] accepted the proof. Incorporated the trace
+   locator, coding names, tie rules and final solve at 0405ccb99.
+2. [[file:astra-clean.org][Clean proof]] accepted. Restated the observable and target
+   at 945c98dad. The bit count has a [[file:comparison.org][known rank explanation]].
+3. [[file:astra-anchor.org][Anchor review]]. At cd7004fce added the switching convention,
+   the r≤12 exclusion, sampling precision and a short rational
+   rank proof. Checked the imported labelled inverse from
+   =clebsch-passages= through its seven-set overlap argument.
+4. [[file:astra-robust.org][Lift review]]. Clarified repeated encoder indices, timing of
+   the anchor promise, trace rounding and sampling. Included an
+   explicit sufficient random fraction on the large branch.
+5. [[file:astra-checks.org][Fixed-error and fixture review]]. Recorded the integer test
+   for the hitting length and rational field for the incidence
+   comparator at cd7004fce. No experimental results.
+6. [[file:astra-guide.org][Cold guide retelling]]. Adopted all clarifications. Moved
+   the two impossible diagonal errors on plate 9 and separated
+   schematic correction capacity from the theorem. See [[file:guide.org][guide QA]].
+
+These are private technical reviews. The assembled text, comparison
+with related bases, query models and coding literature, and final
+scope need separate decisions. No manuscript approval is recorded.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26f06-7a84-7285-b9d9-41c16e1aa5de
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+The ej and tt pass asked why the clean construction spends a bit
+on every dimension and whether extra errors require constant-factor
+overhead. The coding argument alone obscures the rank. The two-swap
+basis exposes it and shows that every erroneous word can still
+look valid. The fixed-t construction and sphere bound settle the
+order of the overhead. At ten vertices each coefficient has twenty
+disjoint votes. The full-table control corrects nine errors without
+any search over signings.
+
+The next obstruction is the parity reduction itself. It loses
+information in other residues. Lifting the second differences
+retains the needed signed rectangles under the anchor hypothesis,
+but a switched constant signing violates that hypothesis. A general
+all-residue polynomial decoder at quadratic length is still open
+here. So is the information cost with all integer levels available.
+No incidental discovery to route outside C1504.
