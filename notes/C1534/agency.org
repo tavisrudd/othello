@@ -1,0 +1,166 @@
+#+title: C1534 · Which diagnostics should we run before seeing any answers? · 13 December 2026
+
+* Three objectives
+:PROPERTIES:
+:ID: org:01a270b1-7a21-7795-aa50-e81f81418365
+:ADDED: [2026-12-13 Sun 11:36]
+:END:
+Private derivations, no priority or speed claim. Use natural logs.
+
+- For data already observed, F(q)=E_q log(q/p(X,data)) equals
+  KL(q||posterior) minus log evidence. Negate the [[file:../C1521/bayes.org::*A workload with an exact variational objective][C1521 ELBO]]
+  for a computable example. Independent Gaussian aggregate readings
+  introduce cross terms. The objective can be exact while the
+  variational posterior misses those interactions.
+- For one future experiment a with known likelihood and exact
+  predictive Bayes updates, fix G(a)=E[−log C(Y)]−I(X;Y|do(a)).
+  Use a positive normalized preference C on a common report space,
+  including nulls, and add any explicit action costs in nats.
+  This is the epistemic and pragmatic convention in
+  [[https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/][Smith, Friston and Whyte, Appendix A.12]] (partial check).
+  Substituting log q(X|Y) for log posterior in the information
+  reward loses exactly E KL(posterior||q), the other KL direction
+  from variational fitting. This follows by subtraction.
+- Equilibrium −ε log Z uses a physical noise scale. See
+  [[file:physics.org][the equal-partition example]]. None of the above
+  equalities derives one choice of preferences from physics.
+
+[[https://pubmed.ncbi.nlm.nih.gov/33626312/][Friston et al., Sophisticated Inference]] (abstract) consider recursive
+planning. [[https://arxiv.org/abs/2512.21129][Active inference and artificial reasoning]] (abstract) treats
+information about model structure. Below X is a static hidden set.
+The results concern its information alone. For [[file:../C1493/proof.org][C1493]] equality of
+every output likelihood at each parameter preserves information
+about that parameter, by Bayes. For a block Z=f(X), the loss in
+state information is I(X;Y|Z), zero exactly when the predictive
+rows coincide within each supported block. A fair bit copied into
+a report has the same marginal output as a fresh coin and differs
+by one bit of information. Check the target before compressing.
+
+* A certificate from one number per sensor
+:PROPERTIES:
+:ID: org:01a270b1-7a21-7795-aa50-e81e1089095c
+:ADDED: [2026-12-13 Sun 11:36]
+:END:
+Suppose exactly m of n retrieval shards are stale, 0<m<n. Give
+each m-set probability proportional to the product of positive
+weights on its members. Write X for the indicator vector and x
+for its means. A single diagnostic on i has a known finite
+strictly positive channel W_i from X_i to Y_i. Reports are
+independent given X. No revisits. For a fixed batch S compute
+
+  L(S) = Σ_{i in S} I(X_i;Y_i)
+
+from x and the individual channel tables. Let J(S)=I(X;Y_S).
+Then L/2 ≤ J ≤ L. If m=64 and all prior and realized posterior
+inclusion rates are at most .0313, replace 2 by 1.00054.
+
+Proof. Conditional independence gives L−J=ΣH(Y_i)−H(Y_S)≥0.
+Every posterior is another product-weight law, with each queried
+weight multiplied by W_i(y|1)/W_i(y|0). By [[file:../C1525/audit.org::*A bound for an entire finite change without computing the fit][C1525]] the posterior
+KL to the prior dominates the sum of its binary marginal KLs
+divided by the stated constant. For the unrestricted constant,
+indicator covariance is a Laplacian with edge weights −Cov(X_i,X_j)
+by negative correlation (Newton's inequality on the other weights)
+and fixed total. Its quadratic form is bounded by twice the
+degree form by (u−v)²≤2u²+2v². Center at the degree-weighted mean
+to get C_cov ≤ 2M in the notation there, then invert and integrate.
+Taking expectations gives Σ_i I(X_i;Y_S) divided by the constant.
+Discard unqueried terms and retain only Y_i in each remaining term.
+
+Thus the K largest local scores attain at least the reciprocal
+factor of the best fixed K. Selection takes linear work after
+scoring, with no enumeration of sets or report vectors. For known
+expected preference cost c the interval for G is [c−L,c−L/factor].
+Overlaps leave the ranking open. A sufficient cap test for n=4096
+is that the largest possible updated weight is at most twice the
+smallest, including unchanged weights and the prior. Swapping two
+items bounds their inclusion ratio by two, hence max rate ≤2m/n.
+For n=2,m=1 near-perfect copies approach the factor two.
+A shared error breaks the entropy argument. A pooled noiseless
+test of exactly one hit among the first two of four uniform
+items with m=2 gives positive information yet leaves every single
+inclusion unchanged by complementation.
+
+* A stronger uniform guarantee, including adaptive competition
+:PROPERTIES:
+:ID: org:01a270b1-7a21-7795-aa50-e81dbc41a6a8
+:ADDED: [2026-12-13 Sun 11:36]
+:END:
+For uniform m-sets put p=m/n. No likelihood ratio bound is needed.
+Fix K≤n. Write L* for the top K sum and S* for those sensors.
+For any adaptive procedure asking up to K distinct sensors,
+including randomized choices based only on past reports, let
+A be the supremum of full transcript information. Then
+
+  (1−δ)L* ≤ J(S*) ≤ A ≤ n L*/(n−K+1),
+  δ = (K−1)/[4(n−1)(n−K+1)p(1−p)].
+
+For the upper bound, condition on the independent random tape.
+After j queries all remaining items are exchangeable. Their
+common probability t satisfies t≤m/(n−j) and 1−t≤(n−m)/(n−j).
+Write f_i(t) for binary-input channel information. Concavity
+(entropy of a mixture minus affine conditional entropy) and zero
+endpoint values give f_i(t)≤f_i(p) max(t/p,(1−t)/(1−p)).
+The next conditional gain is exactly f_i(t). Apply the chain
+rule and bound the sum of initial scores on every path by L*.
+
+For the lower bound order the fixed sensors by decreasing f_i(p).
+The conditional probability t of the next item is the conditional
+expectation given earlier reports of (m−R)/(n−j), where R counts
+actual hits in the first j. Thus E t=p and
+Var(t)≤p(1−p)j/[(n−1)(n−j)] by hypergeometric variance.
+Let P_t be the output law and b(y)=P(X_i=1|Y_i=y) at prior p.
+The loss f_i(p)−E f_i(t)=E KL(P_t||P_p) is at most
+
+  Var(t) E_{P_p}(b−p)² / [p²(1−p)²],
+
+since P_t/P_p−1=(t−p)(b−p)/[p(1−p)] and KL≤χ².
+Binary Pinsker gives 2 E(b−p)²≤f_i(p). Sum these losses,
+replace n−j by n−K+1 and use that the score-weighted average
+of j is at most (K−1)/2 by opposite ordering. This proves δ.
+
+For 64 stale shards among 4096, run 64 distinct diagnostics.
+δ<.000063, so the batch earns over 99.993% of the best fixed
+information and over 98.45% of adaptive information. These are
+guarantees under the model. They give neither wall time nor
+a guarantee on how many stale shards the operator repairs.
+For a demonstration compare one batched scan with sequential
+reranking, include prior fitting and report latency separately,
+and break exchangeability by clustering stale shards.
+
+* Observation, calculation and execution
+:PROPERTIES:
+:ID: org:01a270b1-7a21-7795-aa50-e81c08ec1dbf
+:ADDED: [2026-12-13 Sun 11:36]
+:END:
+An independent fair nuisance bit and a fair fault bit are hidden.
+Reading the nuisance gives log 2 nats. A report of the fault with
+error 1/4 gives less. A command matching the fault earns one,
+but the actuator flips the command independently with probability
+e<1/2. The nuisance leaves success at 1/2. The fault report raises
+it by (1−2e)/4. With report-only epistemic reward plus β times
+success, the fault report wins exactly when β(1−2e)/4>h(1/4)
+for binary entropy h. This objective excludes a success receipt.
+
+At fixed known history, a deterministic exact solve from that
+history adds zero environmental information to an ideal observer.
+It may improve the implemented policy. Compare its timely expected
+improvement net of resource and delay costs with acting now under
+[[file:../C1532/uncertain.org][C1532]] and its [[file:../C1532/async.org][late-result rule]]. Include the
+actual executed command and both uncertainties when reconditioning.
+If completion time itself depends on a hidden state, timing can
+be evidence too. A certified objective gap bounds possible gain,
+without guaranteeing any positive value from waiting.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b1-7a21-7795-aa50-e81b16633fd9
+:ADDED: [2026-12-13 Sun 11:36]
+:END:
+- Settled. Dependence between reports is the exact redundancy
+  penalty. Uniform sampling controls it even for strong sensors.
+- Open. Is the adaptive factor tight for crossing asymmetric
+  channels? Compare against the best fixed batch on the same
+  menu. Ordered or identical channels can hide the issue.
+- No transfer to endogenous action effects, repeated probes or
+  misspecified priors without a separate argument.
