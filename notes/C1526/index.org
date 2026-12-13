@@ -42,3 +42,7 @@ Private comparison under notes/C1526/ and a link in notes/main/sequence.org. No 
 :END:
 
 Map compatible inputs, proof limits and high-value tests for the seven targets and nearby candidates including C1524 and C1525. Rank and close after checking the strongest chains.
+
+[[file:2026-12-13-chains.org][Ranked chains, controls and disposition]] · [[file:selection.org][fixed-budget reconstruction]]
+· [[file:fit.org][integer calibration and sensitivity]] · [[file:bridges.org][erasure and stability deductions]].
+Next use C1524 for the fitting priority check. No new paper authorized.

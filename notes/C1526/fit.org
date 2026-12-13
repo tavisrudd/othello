@@ -12,7 +12,7 @@ KL error 0<τ<1. Even rational inputs to [[file:../C1524/2026-12-13-fit.org][the
 irrational updated weights. [[file:../C1485/2026-12-13-proof.org][The exact draw]] expects integers.
 Here is a hand reduction that includes the rounding cost in accuracy.
 
-Start all weights at one. Write h=min(m,n−m). Choose a dyadic
+Start all weights at one. Write h=min(m,n−m). Choose a power of two
 δ between τ/(16h) and τ/(8h). Take k=ceil(log₂(2n/τ)) steps.
 Each time compute exact inclusion rates x for the current integers
 by C1485 with F(z)=1+z. The square of each proposed weight is
@@ -76,7 +76,8 @@ using b here for the achieved rates. Indeed the inverse covariance
 form is bounded by the diagonal inverse on contrasts. Also
 uᵀCu=Cov(uᵀX,L)≤sqrt(uᵀCu Var(L)). Combine these with energy
 Cauchy–Schwarz and C1525. This is a local error bound and assumes
-exact products and g. Counting integer bits in the fit does not
+exact products and g. C1485’s bit bounds require rational
+directions. General real losses require a suitable arithmetic model. Counting integer bits in the fit does not
 pay for a finite-precision solve. For linear loss a·X return a
 directly. Even for quadratic loss compare the direct solve in C1521.
 A single draw or a request for the rates alone needs no solve.

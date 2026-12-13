@@ -51,6 +51,11 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
 :ADDED: [2026-12-13 Sun 07:38]
 :END:
 
+For combinations see [[file:../C1526/2026-12-13-chains.org][C1526 · ranked chains across all seven]].
+Lead experiment for [[file:../C1510/index.org][C1510]] and [[file:../C1524/index.org][C1524]] together · [[file:../C1526/selection.org][recover a three-slot draw]]. [[file:../C1526/fit.org][Integer fit and sensitivity]]
+· [[file:../C1526/bridges.org][two erasure designs and a signal stability limit]]. Private tests,
+with the existing paper order and charters unchanged.
+
 Start with [[file:../C1509/opening.org][the three reader questions]]. This is the order for new
 papers within [[file:../C1480/release.org][the whole release]]. The four deposits above are separate.
 Run =c ID= for state. Each target card owns the next editorial pass.

@@ -1,0 +1,151 @@
+#+title: C1526 · Combinations across the seven algorithm targets · 13 December 2026
+
+* Start here
+:PROPERTIES:
+:ID: org:01a2701a-2385-7307-89d5-00299f5d1365
+:ADDED: [2026-12-13 Sun 08:51]
+:END:
+
+Ranked by the next useful test. Grades are judgment about additional
+value after controls. Keep the seven paper charters and order intact.
+These are private deductions from linked local results. No external
+papers read for this comparison, no priority verdict, no benchmarks.
+
+1. A · [[file:selection.org][C1524 → C1510 → C1485]]. Recover an audit lottery after a
+   preference setting is lost. Fit a baseline, solve a four-count
+   game, draw exactly three documents. Best fixed weights cost 19/20
+   worst TV, the count mixture 44/69. The advance over the earlier
+   example is a hard budget, with an explicit sampler and transfer
+   bound. The general counting trick is already implicit in C1510.
+   Ask Opus to show two extreme settings and the neutral one, then
+   let a slider challenge the mixture. Display overlap as well as TV.
+   High residual error is itself the warning. No production inference.
+2. A− · [[file:fit.org][C1524 → C1485 → C1521 → C1525]]. Allocate audit seats, draw
+   exactly from the rounded law, then ask which small exchange in
+   requested inclusion rates would reduce expected squared imbalance.
+   First compare direct inversion and the elementary fitting baselines
+   on identical accuracy. Only the sensitivity stage needs a solve.
+3. A− · [[file:bridges.org::*Forty readings for ten vertices][C1515 → C1514]]. balanced-trace-decoding gives the rows,
+   surviving-block-loss gives the purchase criterion. Forty readings
+   tolerate one known loss for ten vertices. Erase any one reading
+   and recover it by XOR. Then show two indistinguishable flips.
+   Check 36–39 before claiming minimum cost. This is the simplest
+   extra demonstration with a visible recovery action.
+4. A− theory · [[file:bridges.org::*Even all positive sites can miss the sixth-order distinction][C1511 × C1513]]. radial-moment-inversion supplies
+   a pair that stieltjes-precision cannot uniformly separate under
+   relative noise, even given a continuum of sites. On a compact
+   family the inverse exponent cannot exceed 1/6. Test a matching
+   upper estimate under explicit noise and path constraints.
+5. B+ · [[file:bridges.org::*One row test covers every precision][C1512 → C1514]]. projective-block-recovery gives one
+   row test that suffices at all digit precisions and is necessary
+   at the last digit. Price bundles under known loss. Start with a
+   small structured candidate list and compare the coordinate pencils.
+   Exponential rank dependence is a serious barrier.
+6. B+ · [[*Which sources should the reader see?][C1509 → C1524 → C1485]]. Use attention-subset-cost
+   before query time, then draw citations after query time. Fits a
+   display budget exactly. The stored subset can itself be biased
+   for source coverage. The extra layer needs a reason to prefer
+   this law to simpler sampling with the same inclusion rates.
+
+* Which sources should the reader see?
+:PROPERTIES:
+:ID: org:01a2701a-2385-7307-89d5-0028c65c673a
+:ADDED: [2026-12-13 Sun 08:51]
+:END:
+
+Take [[file:../C1509/brief.org][C1509]] as given. Fix a query and a finished weighted subset.
+Let p_i be its normalized positive attention masses. Display exactly
+m distinct sources while estimating its weighted answer on vectors
+of norm at most one. Assume at least m sources, returning all if equal.
+
+Peel off any source whose mass is at least the remaining mass divided
+by the remaining seats. Give it its original mass and a guaranteed
+seat. Repeat. If r seats and tail mass W remain, fit inclusion rates
+b_i=r p_i/W on that tail. Return the guaranteed contributions plus
+W/r times the sum of selected tail vectors. At ideal rates this is
+a convex combination with exactly the desired expectation.
+
+For the product-weight fit the mean squared error is at most
+2(W/r)² Σ b_i(1−b_i) ≤ 2W²/r by [[file:../C1523/priority.org][the covariance upper bound]]
+applied coordinatewise. The same bound with achieved rates holds
+around the actual mean of a rounded fit. Its mean moves by at most
+2W sqrt(τ/2) by TV under the [[file:fit.org][rounding guarantee]]. Add any initial
+C1509 deterministic error to the bias in norm. A direct control
+is a random grid with unit spacing and a uniform starting offset
+on cumulative intervals of lengths b_i. It also fills r seats
+with the right marginals. Its dependence on source order matters.
+
+A separating example uses 2r equal masses, r≥2, alternating values
++1,−1. The fixed-order grid always picks a single sign, squared
+error one. The product law is uniform without replacement and
+gives squared error 1/(2r−1) in expectation by expanding the square
+using pair expectation −1/(2r−1). Random permutation before the grid
+ties the product law here. Test unequal masses against that baseline
+before selling the comparison. A single realized display has no
+simultaneous all-query guarantee. A document already evicted cannot
+be displayed. [[file:../C1522/tracking.org][C1522]] tracks an answer in its restricted common-value
+model and [[file:../C1520/alternatives.org][the polynomial control]] stores statistics. Neither
+representation alone supplies the original documents.
+
+* Other combinations and stopping rules
+:PROPERTIES:
+:ID: org:01a2701a-2385-7307-89d5-00276f5afeed
+:ADDED: [2026-12-13 Sun 08:51]
+:END:
+
+- C1513 with [[file:../C1497/proof.org][C1497]] and [[file:../C1521/bayes.org::*3 · A scalar service for a Gaussian noise parameter][C1521]]. Predict selected positive
+  trace and quadratic readings for a fixed Gaussian matrix, then
+  use certified panels to integrate a log likelihood. Finite target
+  estimates alone give no uniform panel guarantee. Evidence needs
+  a determinant anchor. Compare cached spectra and shifted solves.
+  For attention, [[file:../C1520/alternatives.org::*S · the two-reading example admits an elementary competitor][the chord control]] already prices the simple
+  two-reading case. Require a real aggregate-only multi-site task.
+- [[file:../C1517/algorithms.org::*2. Schedule safe mixtures of client updates][Gradient pairing]] → C1524. First certify a disjoint matching,
+  then sample a fixed number of whole matched pairs with exposure
+  targets. Every nonempty survivor average retains the original
+  convex safety certificate. Dropping individual clients breaks it.
+  This adds exposure control only. It does not optimize the matching
+  for those rates. Compare repair if survivors can be rematched.
+- [[file:../C1518/width.org][C1518]] × gradient pairing. Use ridge-distillation-width score
+  matrices to test individual feature directions and equally
+  weighted pairs at a common fit. A strictly positive score for
+  every objective on every admitted pair stays positive for any
+  convex mixture of surviving pairs by linearity in the PSD update.
+  Compactness and differentiability at the base give a common small
+  step for a positive finite margin. Rank may grow with survivors.
+  Recompressing after losses changes the fixed-feature contract.
+  [[file:../C1520/2026-12-13-reserve.org][The failed teacher control]] remains decisive for the application.
+  Representation agreement alone cannot identify unseen task gains.
+- [[file:../C1517/algorithms.org][Placement and modular rank]]. Once the C1514 purchases are frozen,
+  placement can optimize separate geometric traffic under its common
+  direction hypothesis. There is no joint cost certificate. The
+  modular test bounds integer rank from above. Erasure recovery
+  requires a lower bound over the actual residue field. Do not
+  substitute the former for the latter. Likewise the two 35-record
+  examples have incompatible ranks and widths.
+- [[file:../C1493/proof.org][C1493]] before a Bayesian likelihood remains valid only if the
+  quotient survives parameter changes. In the selection example
+  it is the parameter-independent conditional law that permits
+  lifting a count center. A quotient preserving just a forecast
+  need not reconstruct the underlying sample.
+
+* Review and mystery ledger
+:PROPERTIES:
+:ID: org:01a2701a-2385-7307-89d5-0026ceccb7c6
+:ADDED: [2026-12-13 Sun 08:51]
+:END:
+
+Sol checked the two algebraic interfaces and Terra the signal pair.
+Astra separately checked [[file:bridges.org][both constructions and the stability proof]]
+and [[file:selection.org][the recovery constants and uniform transfer]], plus the
+[[file:fit.org][integer fit and sensitivity]]. Applied the power-of-two and rational
+direction qualifications, the score
+scaling, zero-count and common-reply clarifications. These are
+directed checks of private deductions. No cold manuscript review.
+
+The ej and tt pass exposed three places a composition could fail.
+Integer rounding and calibration under later preference changes now
+have explicit bounds. A randomized grid tie blocks a blanket citation
+advantage. The minimum balanced redundancy, matching stability exponent,
+practical cost of fitting and solver priority remain open as above.
+No incidental observation outside the requested search.
