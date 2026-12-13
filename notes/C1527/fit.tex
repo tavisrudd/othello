@@ -72,14 +72,15 @@ The middle supremum is attained at $b$ by the choice of $s$.
 
 \paragraph{Why stop halfway?}
 For any fixed multiplier $0\le\alpha\le1/2$ in place of $1/2$,
-convexity in log weights gives worst ratio $K_{\rm next}/K\le1-\alpha$.
+consider all interior current and target laws with $K>0$.
+Convexity in log weights gives worst ratio $K_{\rm next}/K\le1-\alpha$.
 For one draw with current probabilities $(u,(1-u)/2,(1-u)/2)$ and
 uniform target, the updated first probability has order $u^{1-\alpha}$.
 The leading coefficient of $\log(1/u)$ in $K$ changes from $1/3$
 to $(1-\alpha)/3$ as $u\downarrow0$. The bound is sharp.
 For two items, current first probability $u$ and target $b_1$,
 the new log odds are $(1-2\alpha)\ell(u)+2\alpha\ell(b_1)$.
-For $\alpha>1/2$ the limiting ratio is
+For $\alpha>1/2$ the limiting ratio as $u\downarrow0$ is
 $(2\alpha-1)(1-b_1)/b_1$, unbounded as $b_1\downarrow0$.
 
 \subsection{Keeping the sampler exact after rounding}

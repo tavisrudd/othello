@@ -49,6 +49,11 @@ plus the true mass outside. This proves the upper bound.
 \clearpage
 \subsection{A single distribution that covers every peak}
 
+A peak near mean $\mu$ will cover order $\sqrt{\mu L}$ cells on
+the left half of the range, away from the edge. Giving each cell
+mass of order $1/\sqrt{N\mu}$ makes their combined mass independent
+of the peak's location. We add extra protection at the edges.
+
 For $0\le j\le 3N$ put $d_j=1+\min(j,3N-j)$.
 Use the following unnormalized weights, with a sufficiently large
 fixed constant $K$,

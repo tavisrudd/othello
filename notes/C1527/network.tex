@@ -2,7 +2,7 @@
 
 An instrument activates five of ten labelled channels at a time.
 Thirty-five carefully chosen bits determine the network up to its
-invisible symmetries. Lose any one and the reconstruction is ambiguous.
+invisible symmetries. Lose any one of these bits and the reconstruction is ambiguous.
 Five extra readings suffice to recover from one known erasure. Which
 five should we buy?
 
@@ -21,7 +21,9 @@ $2d(d-1)^2-d(d-1)$. On four distinct vertices the three cycle
 products multiply to one. All three equal one exactly on aligned sets.
 Their sum is therefore 3 or $-1$, with eight walks per cycle.
 
-Subtract the known terms, divide by 32 and round. Over $\mathbb F_2$
+Subtract the known terms, divide by 32 and round. We retain only
+the parity of the resulting count. All lower bounds and ambiguity
+claims here concern these bits. Full traces can carry more information. Over $\mathbb F_2$
 the alignment indicator is $1+\sum_e x_e+\sum_{e\sim f}x_ex_f$,
 summing unordered incident edge pairs. To check, switch signs at
 vertices to make the edges to vertex four positive. The remaining
