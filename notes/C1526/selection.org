@@ -35,12 +35,14 @@ For J the number of A items the unnormalized masses are
   a_j t^j,    a_j=e_j(A)e_{m−j}(B).
 
 Given J, draw independently in the two groups with totals j and
-m−j, using [[file:../C1485/2026-12-13-proof.org][C1485]] with F(z)=1+z. These conditional distributions
+m−j, using [[file:../C1485/2026-12-13-proof.org][C1485]] with F(z)=1+z for positive totals and integer-rescalable
+weights. Zero totals are deterministic. General real weights
+need their own sampling oracle. These conditional distributions
 do not involve t. Counting cannot increase TV, and lifting any
 count distribution by those same conditional laws preserves TV
 exactly by summing on disjoint fibers. Therefore the minimax values
 are identical even against arbitrary competing laws on subsets.
-Each count probability has log derivative in log t equal to
+Each attainable count probability has log derivative in log t equal to
 j−E[J], nonincreasing because the mean derivative is Var(J).
 Thus [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]] applies, including its finite-grid
 version. There are at most m+1 rows of count data per setting
@@ -66,9 +68,8 @@ The smallest overlap is at most 25/69.
 For the upper bound use reversal to restrict t≤1. Write P for the
 normalized count law. If P₀≥25/69 we are done. Otherwise t>1/8
 since P₀(1/8)=512/1269>25/69. For t≤1/4,
-P₀≥64/275>25/69−19/138. If P₁≥19/138 this suffices.
-If P₁ is smaller, P₀+P₁ is at least its value 232/275 at 1/4
-by stochastic ordering. For 1/4≤t≤1, P₁≥P₂≥42/275>19/138
+P₀≥64/275>25/69−19/138. Also P₁/P₀=21t/2>21/16, so both
+inner and outer contributions needed here are available. For 1/4≤t≤1, P₁≥P₂≥42/275>19/138
 since the mean count is at most 3/2. Both outer probabilities
 fit under the corresponding center masses, and their sum is
 at least 2/23 by 1+t³≥t+t². This proves the guarantee.
@@ -83,6 +84,8 @@ outcomes. Fitting more accurately cannot eliminate this gap.
 
 To replay, draw J by an exact uniform integer in [1,138] cut into
 the four indicated lengths, then use the two conditional samplers.
+Scale the A weights to (1,2,4) and leave B at (1,1,1). The scale
+factor cancels within each fixed count.
 No independence across selected items is assumed. This is the
 fixed-budget analogue of [[file:../C1516/astra-transfer.org][the earlier shared-intercept example]].
 A common multiplier on all six items cancels. A restricted range

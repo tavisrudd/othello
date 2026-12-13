@@ -1,0 +1,118 @@
+#+title: C1526 · Two erasure designs and a stability obstruction · 13 December 2026
+
+* Forty readings for ten vertices
+:PROPERTIES:
+:ID: org:01a27017-dd9b-7657-ad72-06f6de004cdb
+:ADDED: [2026-12-13 Sun 08:49]
+:END:
+
+Sol’s construction combines [[file:../C1504/clean.org][balanced-trace-decoding]] with the
+single known loss criterion in [[file:../C1503/path.org][surviving-block-loss]]. Adopt the clean
+proof’s notation. For d≥5 congruent to 1 mod 4 keep the D=2d²−3d
+basis readings. Add the d−2 singles f_{dk} for k≥3, the omitted
+double f_{13;12}, and f(B). Total D+d. The last reading can be
+far from A, so the locality claim of the basis alone changes.
+
+Here are all d parity checks over the binary field. Indices on
+doubles are increasing within each pair.
+
+1. For each k≥3, sum_i f_{ik}=f₀. Each internal edge of A occurs
+   d−2 times, each incident cross edge d−1 times.
+2. Sum_{k<l} f_{12;kl}=f(B). Every edge internal to the remaining
+   A vertices occurs binom(d,2) times and each cross edge occurs
+   d−1 times. Both multiplicities are even.
+3. Sum_{i<j<d} f_{ij;12}=f₀+sum_{i<d}(f_{i1}+f_{i2}).
+   To see this without a gauge, sum the two sides together. On the
+   left internal edges avoiding a_d occur binom(d−3,2) times,
+   those touching it binom(d−2,2) times, both odd. The B edge
+   occurs binom(d−1,2) times, even. Cross edges to b₁,b₂ from
+   i<d occur binom(d−2,2) times, odd, and from a_d an even
+   number of times. On the right the singles cancel their internal
+   edges in pairs and give exactly the same cross counts modulo two.
+
+Every reading participates. The double 12;12 appears in two
+checks and is bought once. Recover a known erasure by XOR, then
+run the original decoder. The total check length is O(D). The
+checks are independent since each has its own added reading.
+They span all checks since the original D readings remain free.
+One unknown flip is detected. It cannot always be corrected since
+f(B) and f_{12;34} have the same syndrome.
+
+At d=5 this gives 40 instead of 70 by full duplication. The simple
+rank lower bound is 36. No optimality claim. For a costed collection
+of bundles use the actual gauge-fixed rows of each bundle as one
+candidate in C1514. Test every survivor span. The singleton design
+alone does not protect an arbitrary bundle outage.
+
+* One row test covers every precision
+:PROPERTIES:
+:ID: org:01a27017-dd9b-7657-ad72-06f5f91d5834
+:ADDED: [2026-12-13 Sun 08:49]
+:END:
+
+Sol’s second chain starts at [[file:../C1502/lift.org::*The normalized linear system][projective-block-recovery]]. Let U be
+the point count, r the vector dimension. Stack the rows of the
+normalized map δ for every line in a purchasable bundle, over the
+residue field. The requisite rank is (U−r−1)(r−1), by the fixed
+frame and one fixed pivot per remaining point. Use the C1514
+one-loss test on these row spaces at the supplied bundle costs.
+
+In the unramified lift model of length n≥2, this is necessary and
+sufficient for recovering every normalized lift after any one
+known bundle loss with otherwise exact records. Given each previous
+digit, subtract the records of its chosen lift and convert the
+next residual by the anchor factors and W_L coordinates as in
+[[file:../C1502/lift.org::*One digit and the distance][the digit equation]]. Full rank then determines the new heights.
+Conversely a nonzero normalized survivor kernel field added at
+digit n−1 preserves every surviving record and changes the lift.
+This proves necessity even for nonlinear reconstruction.
+
+At q=2,r=4 the rank is 30, with two rows per line, hence at least
+16 singleton lines to survive one loss. The 35 available lines
+cannot be identified with the 35 free binary readings above.
+This purchase model differs from adaptive corrupted probes. Check
+the parameter cost in C1514 before attempting an optimization.
+
+* Even all positive sites can miss the sixth-order distinction
+:PROPERTIES:
+:ID: org:01a27017-dd9b-7657-ad72-06f43e01b79f
+:ADDED: [2026-12-13 Sun 08:49]
+:END:
+
+Terra’s test combines [[file:../C1501/opus.org][radial-moment-inversion]] with the observations
+in [[file:../C1500/rule.org][stieltjes-precision]]. Take the two channel vectors Y in that exact
+example. Their powers H=‖Y‖² have equal moments through five,
+mean 8 and distinct sixth moments. Observe only
+F(s)=E[1/(s+H)] for positive s, with bounded relative errors.
+
+Add independent Gaussian noise G with component variance v>0
+to both channels. Conditional on Y, the k-th power moment of the
+new squared norm is monic of degree k in H by expansion and rotation
+invariance. Thus the first five moments still agree and the sixth
+gap is unchanged. Completing two Gaussian squares gives
+
+  E exp(−t‖Y+G‖²) = E exp(−tH/(1+2vt)) / (1+2vt).
+
+Integrate against exp(−st) on t≥0. By Jensen the transforms for
+both channels lie between exp(−4/v) F_G(s) and F_G(s) at every s,
+where F_G uses noise alone. For any positive relative tolerance choose
+v so exp(4/v)−1 fits. Even a common reply function for the entire
+continuum and five exact moments cannot decide the fixed 1/2 path
+threshold uniformly over unbounded noise. Exact transforms are a
+different experiment.
+
+For a compact family instead use √δ Y+G with v=1 and 0<δ≤1.
+Expand the exponential through degree five. Lower terms cancel
+and the absolute remainder for a nonnegative argument x is at most
+x⁶/6!. Dividing by either transform, the relative discrepancy
+uniformly over s is at most
+
+  exp(4δ) δ⁶ (E H_A⁶+E H_B⁶)/(2⁶ 6!).
+
+The squared path lists differ by a constant times δ. Thus on this
+compact family including the zero-path limit no inverse Hölder
+exponent greater than 1/6 works for squared strengths in sup norm
+from uniform relative transform error, even with five exact moments.
+The threshold now scales with δ. No matching upper bound follows.
+If the monitor can measure moments directly, show the original
+sixth reading alongside this barrier to extrapolating it.
