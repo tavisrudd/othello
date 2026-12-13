@@ -1,0 +1,134 @@
+#+title: C1500 · Astra referee report on balance.org
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-9262f4db2110
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+I reviewed balance.org at 2c87cf06f independently. A single legal
+answer rule selects a finite branch of each deterministic policy.
+For that branch the authors identify the exact pointwise minimax
+error and attain it with linear prediction. The central step replaces
+a pair realizing a radial ratio in a compactified problem by two
+genuine transforms compatible with the chosen branch.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-92612071b383
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+This eliminates adaptive choice of both location and precision for
+worst-case list costs on the unrestricted cone. It leaves the
+optimization of the list, including any asymptotic precision overhead,
+open. The proof needs adversarial relative intervals, free prediction
+and unconstrained scaling. I draw no priority conclusion.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-9260d61ea94f
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+1. Normalizing by F(g) gives a probability measure even when the
+   original measure is infinite. Each coordinate error can be held
+   fixed in the average. Conversely, averaging independent box choices
+   gives a permitted relative error by a positive weighted average in
+   each coordinate. A weight p at infinity is approximated by mass
+   p(X+g) at X, preserving normalization. This suffices for the linear
+   supremum. It would give no direct guarantee of identical exact
+   readings, a difficulty addressed separately below.
+
+2. For a nonempty list, compactness and positive coordinate minima
+   bound the dilation parameter and give a maximizing pair. Projecting
+   this pair gives b ≥ Λa when a > 0. Strict separation for λ > Λ
+   gives b < λa after orientation, hence a > 0 even in lower dimension.
+   Centering the projected interval and taking λ down to Λ yields
+   (B3). The objective dominates the support norm on the span minus
+   one, so the minimum exists even for duplicate exact queries.
+
+3. Each rational H_j maps the open right half-plane into itself.
+   The principal roots have arguments strictly between ±π/4, so the
+   quotient G has positive real part. For q = G the real numerator
+   after rationalizing the damping map is
+   d(1+|q|²)+(1+d²)Re q > 0. Also
+   |1+dq|²−d²|q+d|² = 1−d⁴+2d(1−d²)Re q > 0.
+   Replacing q by its inverse gives the reciprocal bound. Regular
+   boundary points have nonzero purely imaginary H_j, allowing local
+   continuation. Neither damped denominator vanishes there since the
+   limiting quotient has nonnegative real part and is nonzero.
+
+4. The residue at w is −H(w)/2. Clockwise orientation therefore gives
+   iπH(w), while the vertical integral is
+   2iw times the integral of Re H(it)/(w²+t²) over t > 0.
+   Substitution x = t² gives precisely the displayed density.
+   At fixed d the missing arcs contribute O(radius) at each finite
+   exception and O(1/radius) at infinity. No uniform bound as d tends
+   to zero is needed. This step removes the compactifying constant
+   before the lower bound is applied to the original class.
+
+5. The reference density gives 1/√s by x = s t². The answer multiplier
+   lies in [1−η,1+η]. Damping preserves the reciprocal interval at each
+   chosen site and fixes one, including every noiseless constraint.
+   The policy therefore encounters the very same finite transcript.
+   The two target values have ratio tending to Λ. For predictions with
+   both relative errors at most r, the triangle inequality bounds the
+   difference of the values by r times their sum. This proves the
+   required lower bound in the supremum, including Λ = 1.
+
+6. The list is selected before g. The pair of laws may depend on g
+   and the desired slack. Taking the supremum over g is valid since
+   one can choose a minimizing coefficient vector separately at each
+   target, for example the unique least-norm minimizer by convexity.
+   No measurability requirement or single extremizing law is needed.
+   Stopping before any query is unconditional and scaling gives risk
+   one for the best predictor. The selected list costs no more than
+   the policy's worst branch under any charge on the settings list.
+
+7. The two polynomial inequalities have a strictly positive common
+   denominator on x ≥ 0 and recover the endpoint at infinity by a
+   limit. The auxiliary variables can only worsen the inequalities
+   when enlarged. The one-reading endpoints and estimator agree with
+   centering the interval, including g = s.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-925f00f3ce46
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+The order makes the role of compactification clear. The separate
+finite check appropriately limits certification to one target at a
+time. The distinction between sharing a branch and sharing a pair of
+extremizers deserves emphasis in the opening statement.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-925e0d10d6c4
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+None. I found no gap affecting the theorem or its stated domain.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-925df6a4314c
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+Use “both admit the specific replies (B1)” to avoid a possible reading
+of “exactly” as uniqueness. For positive tolerance there may be many
+common answers. Explicitly allowing the pair to depend on g and the
+slack would make the quantifiers especially clear.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee4-8600-75d5-8acc-925c6a874afc
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+Accept the finite result for use in the private analysis. The proof
+establishes the reduction even for exact and repeated readings. The
+minor wording suggestions do not affect the argument.
