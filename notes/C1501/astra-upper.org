@@ -1,0 +1,138 @@
+#+title: C1501 · Astra referee report on the quadratic sign test
+#+date: 2026-12-13
+
+Reviewed upper.org and its prerequisite lower.org at 61daca8ac.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64cb8fd970b4
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+For a known upper bound n between two and seven on the number of
+paths, the first n+3 moments of squared radius identify all sorted
+squared lengths and both ordered noise eigenvalues. A quadratic test
+controls the noise contribution even when some lengths coincide or
+vanish. In combination with the fold, this proves both the minimal
+prefix length and the optimal uniform inverse exponent near zero.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64cac824369d
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+The same argument handles exact and perturbed population data within
+the model. Constants can depend on n and the bounded parameter box.
+The result gives no sampling rate, orientation estimate, or guarantee
+for data outside the model image. The extension criterion beyond seven
+is sufficient only. This report assesses mathematical validity and
+does not assess priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64c9a0ed39b3
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+1. The projection in lower.org uses the correct Gaussian exponent
+   because twice the directional variance is s+(v−w)cos(2θ). The
+   calculation extends to singular covariances. The Riccati recursion
+   yields positive a_j. For even k=2j the normalized log difference
+   equals I(z^k) minus
+   (-1)^j a_{j+1}(t^{j+1}−(t')^{j+1})/((j+1)a_{2j+2}).
+   This gives the sign and factor two in (1), including T(1)=1.
+   The logarithm and exponential truncated at a fixed order give
+   polynomial maps with bounded derivatives on enclosing boxes.
+
+2. The complete symmetric sums obey h_j=h_{j−1}−w h_{j−2} with
+   h_0=h_1=1. The binomial factors and A,B agree with the recursion.
+   Substituting the stated preceding endpoints successively bounds
+   1000 times a_7,a_8,a_9,a_10 inside (75,77), (51,54), (35,38),
+   (24,27), respectively. These imply both claimed bounds on C,E.
+   For the upper polynomial at u=1/5 the two endpoint values are
+   below −7/10 and −1/5 respectively. The lower polynomial at u=1
+   exceeds 3 at both endpoints. At u=4 the upper bound is below
+   −140. The constant term stays positive even at w=1/4. Thus all
+   eight roots are simple throughout the closed interval.
+
+3. In direction-adapted coordinates a simple root at infinity drops
+   the affine degree by one. Differentiation then gives m−2 finite
+   simple roots by Rolle and degree counting, plus a simple root at
+   infinity. The other case gives m−1 finite simple roots. The six
+   derivatives multiply (2) by 8!/2!, so its determinant is strictly
+   negative. Normalization keeps every direction nonzero, including
+   padding and either overall sign. Compactness gives a common
+   negative eigenvalue bound even for coincident factors.
+
+4. Zero extension counts the jumps of both padded lists. The variation
+   bound gives k≤n−1 whenever D is nonzero. When D vanishes the
+   constant choice works. With β positive, substituting βZ into the
+   test extracts precisely β²M. Positivity of I and t≥t' give (3).
+   The normalized coefficient norm is at most one by submultiplicativity.
+   Applying (1) to z²Q thus costs at most a constant times δ by (3),
+   proving (4). When both gaps vanish the noise term drops out directly.
+
+5. Between two distinct corresponding order statistics the counts
+   differ by at least one. The discarded length is at most ℓ/2.
+   The remaining integrand is at least (ℓ/[4(k+1)])^{k+3}, giving
+   exactly the displayed lower bound. In (3) the left side dominates
+   (√t−√t')^{k+4}. Boundedness permits the common power n+3 in both
+   estimates and absorbs the first moment error in the trace estimate.
+   This argument needs no lower bound on any positive parameter.
+
+6. In lower.org the small-node velocities tend to 4 and −1. At a
+   large node the extra inverse power follows from D_t(q S)=0,
+   leaving nonzero limiting numerator 12. The moving-node contribution
+   to the derivative is 14, giving 130/11 in total. Hence the fold
+   and transverse next coordinate hold at fixed finite inputs for
+   each n≥2. The two regular inverse branches persist on an open
+   intersection. Scaling all squared lengths and eigenvalues by ρ
+   multiplies the vector in law by √ρ and its squared radius by ρ.
+   Any proposed exponent α>1/(n+3) would require ρ=O(ρ^{(n+3)α})
+   on a single fixed box containing a relative neighborhood of zero.
+   For n=1 the stated cube root and interior compensation are valid.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64c84c8d1873
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+The separation of the binary form argument from the step function
+estimate makes it easy to see where the restriction n≤7 enters.
+The reference to lower.org supplies both the transform and the
+specific collision required to disprove stronger uniform estimates.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64c7c134df4e
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+None. The proof establishes the stated quantifiers, including the
+closed boundary and the distinction between an upper bound on the
+number of paths and a requirement of exactly n positive lengths.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64c6606949e8
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Replace “sharpness at the origin” by “uniform sharpness on every
+relative neighborhood of zero.” For comparison against zero itself
+each parameter in the conclusion is bounded by E[H], giving a
+pointwise Lipschitz estimate. The statement already gets this right.
+Define β=√(t+t') before restricting to t>0 so the later case β=0
+uses an explicitly defined quantity.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eca-a6fb-73b3-8b65-64c5246da4d7
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Accept the private technical result with minor wording edits. The
+two-point distinction is worth preserving in any later exposition.
+No additional mathematical gate is needed for this upper bound.
