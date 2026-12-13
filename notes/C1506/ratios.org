@@ -1,0 +1,173 @@
+#+title: C1506 · Weighted original tokens and the cost of future queries · 13 December 2026
+
+Zero of three primary sources read at full text. Three partial reads
+from the cached arXiv PDFs via their extracted text. Positive comparison
+only. No priority verdict or claim about other versions.
+
+* Direct overlap
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e283e3df204e
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Credit the generic weighted moment construction in
+[[file:../C1494/compression.org][the feature certificate]] to the attention-specific precedent below,
+including the factorial approximation rate and repeated recompression.
+The comparison for [[file:../C1494/2026-12-13-support.org][the support theorem]] should focus on the difference
+between preserving two functions and preserving just their quotient.
+Write M_p=binom(h+p,h) for h key coordinates.
+
+Jun He and Deying Yu, [[https://arxiv.org/abs/2611.38381v2][Append-Observational Geometry and Nonlinear Widths
+of Softmax Attention States]], partial. Preprint v2, 2 December 2026.
+Read Table II, Definition 1 (5)–(6), Definition 2 (20) and the
+encoder continuity discussion, §V.A Taylor paragraph following (67),
+§V.C (70), Theorem 21 (71)–(72) and its elimination step,
+Corollary 22 (73) and its induction, bibliography entry [7].
+Cache arXiv:2611.38381.
+SHA-256 e899e59e904b2f510efd4dca104595533bc0f85b57b7d694fca0fedf30347a35.
+
+For a continuous positive kernel on compact domains, take a real
+separable approximation with m continuous key features spanning
+the constant and pointwise relative error γ<1. For positive weighted
+atoms with value norms at most M, their (70) stores all g(k)(1,v).
+Theorem 21 selects at most m(d+1) positively weighted original
+atoms, matching those sums exactly in value dimension d. The true
+kernel on the reduced atoms gives error at most min(2M,4Mγ) even
+in their relaxed common-append distance. This takes a supremum over
+queries, common extra mass t≥0 and common extra value of norm at most
+M. Taking t=0 gives the ordinary output guarantee. Corollary 22
+maintains this support and error for every horizon by reducing after
+each append or disjoint merge in exact arithmetic. Additive moments
+are preserved at each step. There is no per-step kernel error to sum.
+
+** Transfers to the local model, my deductions
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e2825d127561
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+- For diameter-one values subtract a fixed original value throughout
+  the comparison, so M=1. Both predictions shift by the same constant.
+  Unit keys and query radius B give absolute inner product at most B.
+  Their Taylor paragraph gives m=M_p and γ≤exp(2B)B^(p+1)/(p+1)!.
+  Taking γ≤ε/4 suffices. At fixed positive B, Stirling gives
+  p=(1+o(1))L/log L for the first sufficient degree as L=log(1/ε)
+  grows. The generic coefficient is (d+1)/h! with the trivial cap N.
+- Their elimination step uses only linear dependence, so the feature
+  rank suffices. Matching numerator and denominator derivatives through
+  p implies matching the output derivatives by formal division, since
+  the denominator at zero is positive. For v=k each value feature
+  multiplies a monomial by one coordinate. The joint span lies in
+  degree p+1, giving at most M_{p+1} atoms immediately. This recovers
+  the tied upper coefficient 1/h! as well.
+- The separate local targets are the output-only upper count 1+dM_p,
+  worst-case necessity, and the sharp uniform asymptotic including
+  its cap in N. Definition 2 counts continuous real encoder coordinates
+  under the append distance. A discontinuous choice of indices with
+  arbitrary positive masses for the current output has different
+  admissibility and error. That width definition cannot directly
+  certify the local support lower bound.
+
+For a diagnostic take equally weighted scalar keys ±1 with both
+values zero. One original token gives the exact current output.
+Append an atom of mass one at key zero with value one to both
+probability histories. The outputs become 1/(1+cosh u) and
+1/(1+exp(±u)). Their first derivatives at zero differ. This tests
+a frozen summary followed by a common append. An encoder that may
+change the old weights after the append is a separate question.
+
+* Two nearby ratio methods
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e281c2ddf1a8
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+** A fixed row and a tail statistic
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e280c5ac9482
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Chiwun Yang and Xiaoyu Li, [[https://arxiv.org/abs/2608.21541v2][Beyond Sparse Weights: When Is Attention
+Compressible?]], partial. Preprint v2, 28 November 2026. Read abstract,
+(4) and Theorem 2.7 (5)–(7), Theorem C.2 statement. Located from
+entry [7] above and checked the newer PDF directly.
+Cache arXiv:2608.21541.
+SHA-256 5e1ecc1fa69e357909198ef379ab1a45d5455ca430380269de7c5f15c1d327ce.
+
+For a fixed realized row and nonempty proper retained set, their
+renormalized output minus the original equals omitted probability
+times the difference of conditional means on retained and omitted
+tokens. Theorem C.2 fixes strictly positive probabilities and k<n
+retained positions. Linear sketches of variable values enabling
+full output and every retained sub-budget truncated sum need at
+least (k+1)d scalar coordinates, attained by retained values plus
+the conditional tail mean. Even nonlinear decoding is allowed.
+
+My transfer gives a diameter-one deletion error at most the omitted
+mass for each query. This depends on keeping the original conditional
+weights. Changing relative weights adds a second error on the
+retained set. The tail statistic depends on the realized query and
+can synthesize a value. The dimension bound also asks for many
+outputs for a fixed row while letting the values vary. It gives a
+different guarantee from selecting once for a whole query ball.
+
+** A logit bias alongside changed values
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e27f45bdbc0f
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+Soumia Bouyahiaoui et al., [[https://arxiv.org/abs/2607.16213v1][SelKV]], partial. Preprint v1, PDF dated
+21 July 2026. Read end of §3.5 (4)–(5), §3.6 (6), Algorithm 1
+steps 2–7 and decoding. Cache arXiv:2607.16213.
+SHA-256 06437ef2bb4815d415a3539cdf16be344eeb4463084dc5ab9046e094f756aabc.
+
+A retained position receives a bias α log R_i derived from prefill
+attention routed through merge gates. The stated grouped-query rule
+averages ratios over heads and takes α=0.5. The algorithm merges
+values by gated averaging and repositions keys.
+
+My translation is exact for the bias alone whenever R_i is finite
+and positive. Multiply each retained unnormalized mass by R_i^α,
+then normalize. Thus additive logit correction already implements
+positive weights. An original-pair control must freeze both the key
+and the value, including key position. Copying the full algorithm
+would alter the stored records. No empirical comparison here.
+
+* Search scope and remaining work
+:PROPERTIES:
+:ID: org:01a26ffe-4963-7750-a4e9-e27ef2acd90b
+:ADDED: [2026-12-13 Sun 08:21]
+:END:
+
+On 13 December 2026 used web text search, default ranking and no
+date filter. Inspected the first up to seven title and URL entries
+per short response, counting duplicate and separate page hits.
+Manual discriminator was an explicit weighted token rule, moment
+preservation, or a normalized-output comparison. Other hits stayed
+at abstract/metadata only. The reference follow-up was one targeted
+entry [7], selected for its compression question. The three PDF
+keys were queried in the shared cache before fetching.
+
+#+begin_example
+7  "attention" "coreset" weighted reweighting original tokens KV query agnostic subset ratio softmax multiplicity log bias
+7  "2611.06055" "attention" arxiv or 10.3390/math14234345
+7  "KV cache" "reweighting" subset preserve attention softmax query independent weighted eviction optimal transport multiplicity
+7  "10.3390/math14234345" softmax attention
+7  "weighted coresets" "softmax attention" original key values reweighting 2026 log bias kernel sparse
+5  site:arxiv.org attention compression "logit bias" mass preserve original tokens renormalization query-independent multiplicity KV dictionary
+7  "original atoms" softmax attention "moment" compression positive coreset append fixed-degree query
+7  "softmax attention" "moment matching" KV Cache subset positive weights compression rigorous query-independent Nov 2026 fixed dimension
+0  "weighted subset" or "weighted tokens" softmax attention "coreset" exponential approximating normalized attention fixed dimension 2026 log weights cache compression
+6  site:arxiv.org "KV" "multiplicities" token importance weighted original tokens retain representative attention mass added log weights softmax bias compensation
+2  site:arxiv.org "KV" "reweighting" original tokens attention approximation bias multiplicity learned retained softmax compression attention denominator
+6  site:arxiv.org "attention" compression "biases" subset log weights optimize retained keys values KV compression nonnegative least squares normalizer
+#+end_example
+
+The two identifiers in the targeted searches, arXiv:2611.06055 and
+10.3390/math14234345, each remained at abstract/metadata only
+(web title and URL). No theorem inference from them. No citation
+census, proof audit of all constants, or general quadrature search
+here. The support lower bounds, output-only coefficient and finite
+precision require their own comparisons.
