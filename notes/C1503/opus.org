@@ -42,8 +42,8 @@ A, B and both D racks. If C and A are absent, each $x_i$ occurs
 only in $U_i$ and $D_i$. Both are compulsory, costing ten before
 any y-only purchases. Exchanging x and y covers the remaining case.
 
-Let the reader drag the price of C. At any nonnegative price p the
-optimum is $\min(p+2,8)$. At six both plans work. Show the exact
+Let the reader drag the price of C in integer steps. At any nonnegative price p the
+optimum is $\min(p+2,8)$. Both plans are feasible throughout. At six both minimize cost. Show the exact
 recovery after the visitor disables one rack. Then try a bad plan
 A, B, $D_1$ and remove A. Two different values of $x_2$ leave the
 same surviving data. A test of initial rank alone misses this.
@@ -60,8 +60,8 @@ $-3,-5,6$, nonzero modulo seven. Two suffice without loss. All
 three are necessary and sufficient to tolerate any one erasure.
 Equivalently the nonzero relation with coefficients $(5,3,1)$
 has full support. These supplied vectors exercise selection only.
-Use the card's independent evidence requirements before presenting
-an actual arithmetic certificate, including image and factor checks.
+For actual certificates see the [[file:../C1476/2026-12-12-ergodis.org::244][proposed arithmetic controls]],
+including the image and factor checks.
 
 * A finite comparison
 :PROPERTIES:
@@ -70,11 +70,13 @@ an actual arithmetic certificate, including image and factor checks.
 :END:
 
 Assess block selection on identical row lists and costs. Compare
-direct subsets, projective multicover and the [[file:grouped.org][bounded path]].
+direct subsets, projective multicover and the [[file:path.org][path algorithm]]
+with its [[file:grouped.org][grouped width bound]].
 Preserve supplied row origins and group identifiers. At every size
 report parsing, rank tests, duplicate reduction, states reached,
 subspace transitions, retained labels, certificate bytes and replay
-time. Independent feasibility is cheaper than optimality replay.
+time. A feasibility checker tests every deletion. Checking optimality
+may require repeating the search. The direct proofs below are cheap.
 
 1. For $r=4,6,8,10$ repeat the two-fragment construction with
    $r/2$ pairs and C costing $3r/2-1$. The proof above gives
@@ -88,14 +90,25 @@ time. Independent feasibility is cheaper than optimality replay.
    four on the second pass. For $r\ge2$ one needs at least $r+1$
    rows. At most r cost one. The r basis vectors and their sum
    attain $r+2$ with one relation using all entries. Then scramble
-   costs with a recorded seed for the proper search comparison.
+   the full two-pass cost list, including both labelled copies. Assign
+   the costs in their original order to positions i sorted by SHA-256
+   of the ASCII string =C1503/r/i= with r and i replaced by decimal
+   rank and one-based position without leading zeros. Use ascending
+   digest bytes then i. Save the lists for the search comparison.
    Keep $r=4,6,8$ as proposed pilot sizes, stopping on resource
    limits. Distinguish the easy price witness from the search.
 3. Large lists with identical row spaces may retain only the two
    cheapest copies per space for this promise. If a solution used
    more, two copies suffice to leave the space after any one loss.
+   For this control append six more copies per vector at cost five
+   to each unshuffled singleton list. The optimum stays put.
    Apply the same preprocessing to every arm. Its cost and savings
    belong outside the solver comparison.
+
+Suggested pilot limits per method and input are 60 seconds and
+512 MiB, fixed before solving. Record first feasible time separately
+from certified optimality. On exit give bounds with witnesses where
+available and label unresolved objectives unknown.
 
 Neither the rank exponent nor the number of input subsets measures
 browser time. Label recorded baselines, use identical instances and

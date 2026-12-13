@@ -19,8 +19,8 @@ $b\ge2$, there are inclusion-minimal examples of rank exactly r
 in which every order requires width at least $\max(b,K-1)$.
 Thus one can reduce the cap in the algorithm to K, and at most
 one further dimension of universal improvement remains for the
-class with arbitrary ranks at most b. The singleton optimum has
-its own sharper formula in width.org.
+class with arbitrary ranks at most b. For minimal robust singleton lists the exact
+width bound is sharper. See [[file:width.org][the singleton argument]].
 
 * A family on which every linear functional has large support
 :PROPERTIES:
@@ -59,8 +59,9 @@ strictly below $q^{\tau-1}$ leaves a family spanning H. Otherwise
 a nonzero f annihilating the rest would violate (H).
 
 Add nonzero blocks in any order until the next would bring total
-weight to or above that threshold, omitting that next block. The
-stopping point exists by (H). The omitted block weighs at most
+weight to or above that threshold. Delete only this strict prefix.
+The next block stays among the survivors. Such a crossing exists
+by (H). The crossing block weighs at most
 $q^{b-1}$, so the chosen weight is at least $q^{\tau-1}-q^{b-1}$.
 The remaining dimensions sum to at least $\dim H$. Since
 $j/q^{j-1}$ is nonincreasing for positive integers j,
@@ -90,7 +91,7 @@ example suffices. For $j\ge3$ take the final family in width.org
 with $d=j$. Its rank $bN_j-(b-1+j)$ is at most
 $b(q^j-1)\le r$. Its width is $b+j-1$, as required. At $j=2$
 and $q>2$ the same construction with d=2 works. Its dual spaces
-still meet and cover, every other collection after one omission
+still meet and cover, the remaining q spaces after any one omission
 still spans the dual, and there is no binary exception. Thus its
 width is $b+1$ and its rank is $bq-1$.
 
