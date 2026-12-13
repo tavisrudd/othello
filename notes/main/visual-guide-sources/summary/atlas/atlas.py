@@ -86,7 +86,7 @@ areas = {
     "QI": ("Quantum information", "#654F77", 429, 709),
     "ST": ("Statistics", "#805C18", 861, 419),
     "FI": ("Mathematical physics", "#395D83", 862, 749),
-    "E": ("Computation", teal, 167, 766),
+    "E": ("Optimization", teal, 167, 766),
 }
 
 
@@ -724,7 +724,7 @@ def fieldnames(focus=None):
         ("FI", "Mathematical Physics", 19, -7, -3),
         ("QI", "Quantum Information", 19, 7, 0),
         ("FG", "Finite Geometry", 19, 6, -3),
-        ("E", "Computation", 19, -5, 6),
+        ("E", "Optimization", 19, -5, 6),
     ]
     for a, t, z, arc, theta in labels:
         _label, _c, x, y = areas[a]
