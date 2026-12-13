@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1475
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a later review of the other leads while C1472 and the three C1474 results receive independent reviews.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26da9-6327-729d-a6a2-bd0103d05c88
+:ADDED: [2026-12-12 Sat 21:29]
+:END:
+#+title: C1475 — Review remaining arithmetic and cross-field leads from the portfolio surveys
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26da9-6327-729d-a6a2-bd0056208c1a
+:ADDED: [2026-12-12 Sat 21:29]
+:END:
+
+Review remaining arithmetic and cross-field leads from the portfolio surveys
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26da9-6327-729d-a6a2-bcffe52ff9b8
+:ADDED: [2026-12-12 Sat 21:29]
+:END:
+
+Deferred portfolio review. Write private Org reports under =notes/C1475/=.
+Read [[file:../C1473/2026-12-12-number-theory.org][C1473 at a7bf11268]] and [[file:../C1474/2026-12-12-outward-applications.org][C1474 at c41320438]].
+Exclude C1472 and C1474 §§1–3, already assigned independent reviewers.
+Keep private algorithm work separate from any publication proposal.
+
+* TODO Review remaining arithmetic and cross-field leads from the portfolio surveys
+:PROPERTIES:
+:ID: org:01a26da9-6327-729d-a6a2-bcfe8099f56c
+:ADDED: [2026-12-12 Sat 21:29]
+:END:
+
+1. Check the section identity, index-two obstruction and simultaneous
+   rank growth in =icosahedral-cubic-pencil= and =sym5-fano-family=.
+   Separate failure of generation from determination of the full lattice.
+2. Reconstruct the local Waring bound from Reed–Solomon syndromes.
+   Check both the lifting step and sharpness over the stated rings.
+3. Audit integral Tate defects, splitting costs for norm tori and the
+   proposed arithmetic Frobenius comparison. Revisit the Fourier and
+   reconstruction observations in C1473 §5 if they give a new application.
+4. Verify C1474 §4 on radial moments with unknown Gaussian anisotropy,
+   including collisions and the four-moment counterexample.
+
+Return a ranked decision for each lead with the exact source, strongest
+justified claim, nearest precedent, missing input and smallest useful
+next test. Keep negative findings. No manuscript changes or new releases.
