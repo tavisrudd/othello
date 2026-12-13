@@ -1,0 +1,183 @@
+#+title: C1500 · What exact separation already buys
+#+date: 2026-12-13
+
+Private positive comparison. Zero of four external sources read in full.
+All four are preprints inspected at selected primary passages. Their
+versions, local cache keys and PDF digests appear below. Line numbers
+refer to the cache's extracted text. Public searches covered Stieltjes
+reconstruction, Cauchy kernel separation, regularized Shannon sampling
+and worst case tractability with noisy linear information. The unit of
+comparison is the stated result at the locator. Other sections, later
+versions, citation chains and priority are outside this pass.
+
+The strongest overlap is exact. A Cauchy skeleton gives the minimax
+relative error for fixed linear recovery on the entire Stieltjes class
+with noiseless observations. It already explains the leading sample
+scale. The question to foreground here is the effect of adversarial
+relative errors near that scale, even when the sampling procedure
+chooses locations and precisions after seeing earlier replies.
+
+* Exact recovery benchmark and the corresponding noise bound
+:PROPERTIES:
+:ID: org:01a26ed8-fc32-7010-91f8-2af6ac8d8268
+:ADDED: [2026-12-13 Sun 03:00]
+:END:
+
+Jonathan E. Moussa, [[https://arxiv.org/pdf/1909.06911v2][Minimax separation of the Cauchy kernel]].
+Read depth =partial=. Preprint v2, 2 October 2020. Cached PDF
+arXiv:1909.06911, SHA-256
+=690459cdd2290b54ffd9ddc34a9c08a18d453582315cb577d6ea02d65f96329c=.
+Read the statement of Theorem 1 and (1.2)–(1.4) on pp. 1–2,
+the interval convention at line 670, selected passages of §3.1
+around (3.2) and (3.4) and §4.1 on the row weights and (4.4)–(4.5) and the interval
+example at lines 1357–1361. Checked (3.4) and (4.5) again via PDF
+layout extraction on pp. 8 and 13.
+
+Moussa identifies the minimax pointwise relative error among rank
+at most m separated approximations of the Cauchy kernel on ordered
+compact sets with their Zolotarev number. Equation (1.4) realizes
+the approximant with sampled rows and columns. Equation (3.4)
+reports interval bounds. Equation (4.5) defines a condition number
+for a floating point error estimate.
+
+** Transfer to the local model
+:PROPERTIES:
+:ID: org:01a26ed8-fc32-7010-91f8-2af5244c53c3
+:ADDED: [2026-12-13 Sun 03:00]
+:END:
+
+Here is our deduction from those formulas. Set a=g₀, b=a exp R,
+choose 0<λ<1 by a/b=4λ/(1+λ)² and put
+\[
+ c=\frac{2b}{1-\lambda},\qquad T(z)=\frac{z+\lambda c}{c-z}.
+\]
+Then T maps [a,b] onto X=[λ,1] and the compactified negative
+half-line onto Y=[−1,−λ]. Write u=T(g), v=T(−x), C(u,v)=1/(u−v).
+The identity
+\[
+ \frac1{g+x}=A(g)B(x)C(u,v),\quad
+ A(g)=\frac{c(1+\lambda)}{c-g},\quad B(x)=\frac1{c+x}
+\]
+shows why unrestricted total mass causes no difficulty.
+The measure B dμ is finite by 0<F(1)<∞.
+
+Take the minimizing rows uᵢ and columns vᵢ of (1.4). With
+\(w(u)=C(u,\mathbf v)C(\mathbf u,\mathbf v)^{-1}\)
+and \(s_i=T^{-1}(u_i)\), the integrated skeleton predicts
+\[
+ \widehat F(g)=A(g)\sum_i w_i(u)F(s_i)/A(s_i).
+\]
+Positivity integrates a pointwise relative bound without loss.
+Conversely test any fixed linear combination of m values at
+positive sites on unit atoms at x. After division by A(g)B(x)
+its kernel has rank at most m. Each factor
+\((c+x)/(s_i+x)\) extends continuously to v=−1 with value 1,
+even for sites outside [a,b]. Thus the worst relative error on
+these atoms bounds the error on the entire compact rectangle.
+Theorem 1 gives the reverse inequality. The resulting noiseless
+minimax error for fixed linear sampling is exactly \(Z_m(\lambda)\).
+
+In particular (3.4) gives
+\[
+ Z_m(\lambda)\le4\exp[-\pi^2m/\log(4/\lambda)],\qquad
+ \log(4/\lambda)=R+\log16-2\log(1+\lambda).
+\]
+This yields the leading sufficient count \(R\log(1/\varepsilon)/\pi^2\)
+as both logs grow. The rank argument applies to the fixed linear
+class. An adaptive procedure can see different sites on different
+atoms.
+
+For the same skeleton and arbitrary adversarial choices of relative
+error bounded by η, the additional worst perturbation at g, divided
+by F(g) and maximized over measures, is exactly
+\[
+ \eta\sup_{v\in Y}\sum_i |w_i(u)|\,\frac{u-v}{u_i-v}.
+\]
+Indeed the ratio for a given measure is the average of the displayed
+sum against the normalized positive kernel measure after aligning
+the error signs. Atoms approach the supremum. Taking each summand's
+maximum separately and maximizing over u gives Moussa's
+\(\eta\kappa_m(X,Y)\) from (4.5) as an upper bound. This application
+to oracle errors is our deduction. An estimate for this particular
+skeleton and a cost lower bound against every adaptive procedure
+have different quantifiers.
+
+* Feasible Stieltjes data
+:PROPERTIES:
+:ID: org:01a26ed8-fc32-7010-91f8-2af4b05cc9d8
+:ADDED: [2026-12-13 Sun 03:00]
+:END:
+
+Yury Grabovsky, [[https://arxiv.org/pdf/2101.02775v5][Reconstructing Stieltjes functions from their approximate values: a search for a needle in a haystack]].
+Read depth =partial=. Preprint v5, 24 March 2022 arXiv stamp.
+Cached PDF arXiv:2101.02775, SHA-256
+=78bb494efe5a6cb91f7118410d081923f1af5087abc468d48d9aa6ef5534b7ab=.
+Read the introduction around (1.5)–(1.6), lines 169–212, and
+§2, the representation in Theorem 2.3 and feasibility criterion
+at the start of Theorem 2.4, lines 278–290 and 311–316.
+
+Equation (1.5) minimizes squared residuals over the cone of feasible
+samples. In (2.2) the local model takes γ=0 and F(g)=f(−g).
+Theorem 2.4 tests exact feasibility at distinct upper half-plane
+points by two positive semidefinite matrices. The real negative
+evaluation points here lie outside that stated node hypothesis.
+For the local adversary, a reply y instead imposes the interval
+\(y/(1+\eta)\le F(s)\le y/(1-\eta)\).
+The relevant ambiguity is the largest separation anywhere on the
+target interval between candidates sharing all such reply intervals.
+Even a zero least squares residual leaves this question open.
+
+* Stability of localized sinc sampling
+:PROPERTIES:
+:ID: org:01a26ed8-fc32-7010-91f8-2af3a4723ea4
+:ADDED: [2026-12-13 Sun 03:00]
+:END:
+
+Melanie Kircheis, Daniel Potts and Manfred Tasche,
+[[https://arxiv.org/pdf/2203.09973v2][On regularized Shannon sampling formulas with localized sampling]].
+Read depth =partial=. Preprint v2, 21 September 2022.
+Cached PDF arXiv:2203.09973, SHA-256
+=41f5571f9221fa6ffc76b3bba02747c2ff3fec6aa532715ec2b57f30154a2555=.
+Read the introduction's outline at lines 158–164 and §3, Theorem
+3.4 through (3.30)–(3.31), p. 12, lines 1322–1331.
+
+For the specified bandlimited class, regular grid of rate L and
+admissible window φ, those inequalities add at most
+\(e(2+L\widehat\phi(0))\) to the clean uniform error under
+sample perturbations bounded in absolute value by e. Here L denotes
+their grid rate. The same separation between bias and amplification
+is useful in the local upper bound U. Applying it on log scale here
+requires control of sample magnitude relative to target magnitude,
+and a finite budget for the ends of the interval. A bandlimited
+hypothesis would also require a separate approximation argument.
+
+* Precision as a decision on a transcript
+:PROPERTIES:
+:ID: org:01a26ed8-fc32-7010-91f8-2af27287ab81
+:ADDED: [2026-12-13 Sun 03:00]
+:END:
+
+Leszek Plaskota and Paweł Siedlecki,
+[[https://arxiv.org/pdf/2303.16328v1][Worst case tractability of linear problems in the presence of noise: linear information]].
+Read depth =partial=. Preprint v1, 28 March 2023.
+Cached PDF arXiv:2303.16328, SHA-256
+=694fcc3cbd27846e0a57b56267f27ad3c5a532aa0fee6f643c3fd97015fa95e9=.
+Read the opening model and cost discussion at lines 5–8 and 17–24,
+the information model leading to (1) at lines 69–83 and 111–118,
+and the deterministic radius argument at (3) and immediately after,
+lines 287–330, p. 5.
+
+The authors allow successive functionals, absolute tolerances and
+stopping to depend on previous replies, with a cost per requested
+precision. In their Hilbert ball model with arbitrary norm-bounded
+linear information, freezing decisions on the zero transcript gives
+nonadaptive information of no greater deterministic radius or cost.
+This is a particularly close methodological precedent.
+
+In the local model, zero is an impossible reply for η<1. The
+transcript \(s^{-1/2}\) instead fixes one branch, and positive
+competitors must remain within each relative tolerance on that
+branch. The variable precision argument charges the excess bits on
+the retained queries on this branch. This proves a worst case cost
+obstruction without asserting equivalence of adaptive and fixed
+sampling for the positive cone.
