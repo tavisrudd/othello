@@ -58,6 +58,55 @@ risk and horizon. Per-tick failure probabilities need a joint
 argument, for example summable conditional budgets at most the
 declared total by a union bound.
 
+** A checkable certificate when effects are uncertain
+:PROPERTIES:
+:ID: org:01a270a7-334c-74ad-841d-2c9c6feabaad
+:ADDED: [2026-12-13 Sun 11:25]
+:END:
+For a finite rational model and a fixed horizon, take nodes to
+be observed histories including remaining budgets, pending work
+and deadlines. A candidate returns one control per reachable
+history. It cannot branch on unreported successes. Check each
+reachable hidden trajectory for hard constraints, including
+the effect of every admissible missed completion. For expected
+loss under one specified kernel, evaluate the candidate tree by
+backward expectation to obtain U. For a lower certificate provide
+terminal lower bounds and numbers L at earlier histories with
+\[
+ L(h)\le c(h,u)+\sum_y P(y\mid h,\operatorname{do}(u)) L(h,u,y)
+\]
+for every permitted action u. Here c is its conditional expected
+immediate cost including execution and computation charges once.
+An omitted action needs a checked exclusion or a bound covering
+it. Relaxing constraints in the lower problem is allowed if the
+action set only expands, with valid losses throughout. Induction
+certifies L(root)≤optimum≤U. Equality proves an optimal policy,
+and a gap within budget proves the approximate contract. Tree size,
+model calibration and verification costs are material. This proof
+uses one joint probabilistic model. It does not replace a robust
+optimization over unknown persistent parameters by independent
+per-tick adversaries.
+
+** What a late computation cannot buy
+:PROPERTIES:
+:ID: org:01a270a7-334c-74ad-841d-2c9b47679b0c
+:ADDED: [2026-12-13 Sun 11:25]
+:END:
+For a scalar correction against uncertain signed error X with
+random gain G, assume squared loss (X−Gu)², finite second
+moments and a joint conditional law of (X,G) invariant to the
+choice of u. At each information state with E[G²]>0 the
+optimal unconstrained command is E[GX]/E[G²], clipped for a
+closed command interval. Completing the square shows the
+unconstrained irreducible loss is E[X²]−E[GX]²/E[G²].
+The extra loss for a numerical miss of size h from the
+unconstrained optimum is E[G²]h². The cross moment matters
+when overload affects both observation and actuator quality.
+An exact solve of these moments cannot eliminate the first
+loss. A new observation may change it. When command size
+itself changes the outcome distribution use the intervened
+kernel for each choice instead. The ratio no longer follows.
+
 * What can be certified before and after an asynchronous solve
 :PROPERTIES:
 :ID: org:01a270a5-8ad3-71de-a000-e3efd7a4eca9
