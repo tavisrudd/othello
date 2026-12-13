@@ -1,0 +1,167 @@
+#+title: C1502 · Astra referee report on the uniform star decoder
+#+date: 2026-12-13
+
+Reviewed notes/C1502/patch.org at 5899cc096 independently from its definitions.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-24843a807fe6
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+The note recovers one specified projective line block from its incident
+planes under a sharp weighted error and erasure bound. Its strongest idea
+is that a punctured plane can retain information about a projection even
+after it loses the ability to determine the full block. A single set vote
+captures that information. A short stream of intersections then suffices
+to recover the block without searching the block alphabet.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-2483001a1c31
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+The cost bound is uniform in the field size and linear in the number of
+planes up to a polynomial in q and r. This matters because even in vector
+dimension three the alphabet grows as q to the power q minus one. The
+guarantee concerns one line under a local promise. The note appropriately
+reserves global certification for a separate check. This report assesses
+mathematical validity and algorithmic cost. It makes no priority judgment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-248222830e8c
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+** Interpolation and distance
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-2481c9f10985
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Zero defect on a line means that the homogeneous height projected modulo
+that line agrees there with a linear map, since the given basis and its
+nonzero combinations cover all points. Passing to the exterior quotient
+therefore permits linear interpolation on the avoiding line and at the
+pencil center. Their direct sum spans the plane. After subtraction, every
+join has zero endpoint values and hence zero exterior height throughout.
+
+For three pencils the side opposite the first center provides the avoiding
+line. Lift the exterior map to the ambient space and subtract it. After
+killing the three internal basis values, the height on each coordinate
+side has zero missing coordinate. Adding a multiple of the opposite basis
+vector changes the height only in the span of that vector and the original
+point. Thus it preserves the stated difference of ratios. Homogeneity
+makes the ratio argument well defined. Subtracting the diagonal map with
+entries given by a lift at (1,1,1) normalizes all three differences at
+once. Evaluating at (1,u,uv) gives the displayed identity for arbitrary
+nonzero u,v. The common homomorphism has image killed by both q-1 and p.
+This settles full support, and the side constraint settles two-coordinate
+support. Basis points were already normalized. This works over extensions
+and for the trivial multiplicative group at q=2.
+
+The union bound on exceptional lines leaves more than a line of clean
+points for the full test and at least one clean center for the exterior
+test. Among its q squared avoiding lines at least one is clean. The
+punctured bounds follow by deleting one position. For distinct target
+blocks one nonzero component determines the only possible exceptional
+plane by its direction modulo L. Disjointness away from L now gives qt.
+A height change outside L affects exactly the lines through its point
+except the unique join containing the change vector. Their count is
+(1+q+...+q^{r-2})-1 = qt. Erasing this support proves sharpness in
+every parity. For odd qt one can also erase one difference and split
+the rest evenly.
+
+** Search and scoring
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-248047a1f35f
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+A fit at either threshold has enough clean lines even after marking L.
+Enumeration includes the required clean configuration and solving gives
+a unique word whenever consistent. Distinct fits would violate the
+twice-distance lower bound for their summed costs. In particular the
+full fit has cost at most the true cost. The two possible losses from
+its score D are 2(D-1) and 2D. The corresponding lower bounds on true
+cost exceed c by exactly those amounts. In the exterior-only branch the
+full failure gives cost at least q-1 and a projection miss forces at
+least q+1. With no votes the projected true cost already reaches q.
+Keeping erasures on projection is essential.
+
+For r=3 the sole projected word has cost equal to the erasure count.
+The universal set vote is valid, and only one such position exists.
+For q=2 the full threshold is zero and the three off-line centers can
+still be chosen noncollinear. At (q,r)=(2,3) one erased punctured line
+can leave the universal vote and the read singleton. Erasing L instead
+leaves the exact full fit and its two votes. Both recover correctly.
+
+** Recovery and complexity
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-247fa16c4953
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+A pair of different blocks can share at most one vote. Their combined
+score thus cannot exceed two. The guaranteed score of at least two
+identifies a unique block even when the integer margin is minimal.
+For m at least three each position occurs in three cyclic windows,
+including at m=3. Every pair of hits emits the true block. Consequently
+its multiplicity exceeds m/2 in at most 3m emissions. Removing groups
+of six distinct elements cannot eliminate it. Rescoring at most five
+survivors completes the argument. With two votes the promise forces
+both to contain the answer.
+
+Enumerate planes by normalized nonzero directions in V/L. Each has
+O(q^2) points and lines, O(q^6) candidate triples and O(q^4) candidate
+pencil and line pairs. Even solving from scratch uses only O(r q^2)
+height variables and O(r q^3) scalar equations per system. Checking
+extensions costs polynomial work as well. At most qt+1 votes occur.
+Each intersection, comparison and membership test uses polynomially
+many field operations on block coordinates. These counts justify
+the claimed bound with indexed access to incident blocks and standard
+field enumeration. No global search or sorting is needed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-247e2390a9d1
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+The progression from determining configurations to distances, then
+scores and recovery, makes the local and global arguments easy to
+audit. The spare unit from the target line explains why an ordinary
+strict majority estimate alone would leave a uniqueness issue.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-247dc8d9edbc
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+None. The proof covers the full stated range and the recovery step
+preserves the cost bound.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26edc-4888-77fa-a2d1-247cec0ff75b
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+1. In the two-vote instruction, state that an empty intersection gives
+   failure. This only affects behavior outside the promise.
+2. Mention normalized directions in V/L and indexed access to star
+   blocks when stating the operation count. This makes the input
+   convention and linear dependence on t explicit.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26edc-4887-758d-9b9b-2335af8424c6
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Accept as a local decoding result. The distance witness, constructive
+interpolation and short recovery argument jointly establish the claimed
+guarantee. Both suggestions are optional clarifications.
