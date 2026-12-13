@@ -1,0 +1,326 @@
+#+title: C1543 · Replace one physical parity probe and certify the best possible repair · 13 December 2026
+
+Zero of two external works read at full text. Both partial.
+Private hand argument and bounded methodological comparisons.
+No priority or implementation claim.
+
+* Decision for Opus
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaf1913b42f7
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Use the [[file:../C1526/bridges.org::*Forty readings for ten vertices][forty readings on ten vertices]] as a fixed-cost test.
+Replace the base half by the half obtained by swapping out
+indices 1,3,4 and bringing in 3,4,5. This keeps all 35 bits
+recoverable after *any one* marked erasure. The number of
+unrecoverable unordered pairs falls from 153 to 72 out of 780.
+No single replacement by another physical half does better.
+
+The gain holds without a uniform distribution on pairs. Under
+a common loss process on slot positions the new list is never
+worse on any pattern of up to three erasures. Four can reverse
+the ranking. A longer search should return both a feasible list
+and a bound for its declared neighborhood. For example the
+best within two replacements lies in [28,72] by the hand
+certificates below. This interval does not certify global quality.
+
+The representation matters. All one-loss-safe binary lists of
+this length and dimension have minimum distance two, since 40
+nonzero check columns cannot be distinct in five bits. A search
+rewarding minimum distance alone is flat here. Count losing pairs
+and use the geometry of the actual allowed probes to bound the
+best remaining gain.
+
+* State, objective and certificates
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaf0b500da54
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Use the [[file:../C1504/clean.org][balanced trace decoder]] after valid rounding. Label
+the vertices by two halves A and B of size five. The reading
+\(f_{I;K}\) is the parity of internal edge bits on
+\((A\setminus A_I)\cup B_K\), with equally many removed and
+inserted vertices. Write f₀ for f(A), and \(f_{ik}\) for a
+single exchange. The binary gauge quotient has dimension 35.
+The old list consists of
+
+- f₀ and the singles except \(f_{51},f_{52}\),
+- all \(f_{12;kl}\) for k<l, and \(f_{ij;12}\) for i<j≤4,
+  counting their common reading once,
+- f(B).
+
+Use the [[file:../C1534/discrete.org::*Ten vertices][five independent checks]] and their
+[[file:../C1535/knowledge.org::*Exact staircase for the forty readings][syndrome classes]]. In check coordinates the old columns are
+
+- \(e_1,e_2,e_3\) with five singles each for k=3,4,5 respectively,
+- \(e_4\) with the nine \(f_{12;kl}\) other than \(kl=12\), and f(B),
+- \(e_5\) with eight singles for k=1,2 and the five other
+  \(f_{ij;12}\) with i<j≤4,
+- \(a=e_1+e_2+e_3+e_5\) at f₀ and \(b=e_4+e_5\) at \(f_{12;12}\).
+
+Full rank and all columns nonzero certify one-loss recovery.
+An erased subset is recoverable exactly when its columns are
+independent, since an ambiguity is a nonzero codeword supported
+there. Pair loss counts thus sum \(\binom m2\) over class sizes m.
+
+For any single replacement in position i write the new reading
+as a binary sum of old readings with coefficients v. This is
+possible by full rank. Arrange \(v_i=1\) by adding an old check
+through i if needed. The old symbol is now the new one plus the
+indicated other symbols. Substitution keeps column \(h_i\) fixed
+and changes each other \(h_j\) to
+\[
+                         h_j+v_j h_i.
+\]
+This invertible coordinate change preserves rank and yields a
+direct decoder. Reject any zero column. An old class can split
+in two, saving \(u(m-u)\) pairs if u of its m positions toggle.
+Mergers can only reduce the saving. Adding a different valid
+check representation does not change the decoding objective.
+
+* Attaining 72
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaef1d9543a6
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Remove f₀. Set \(I=\{1,3,4\}, K=\{3,4,5\}, P=\{1,2\}\).
+The physical replacement has expansion
+\[
+ f_{I;K}=f_0+
+ \sum_{i\in I,k\in K}f_{ik}+\sum_{i,k\in P}f_{ik}
+ +f_{12;12}+
+ \sum_{ij\subset I} f_{ij;12}+\sum_{kl\subset K} f_{12;kl},
+\]
+where pairs are unordered and distinct. To check edges, the
+four contributions of edge 12 in B cancel, and each edge of
+K appears once. For an internal A edge with t endpoints in I,
+the terms with removed pair 12 cancel each other and the two
+single sums together contribute \(3(3-t)\) modulo two. Including
+f₀ and the remaining doubles gives \(1+3(3-t)+\binom{3-t}2\),
+odd only at t=0. A cross edge to K occurs with parity one
+exactly from outside I by the first single sum. A cross edge
+to P has contributions from the second single sum, the shared
+double and the I doubles with respective parities
+\(1_{i\in P},1_{i\notin P},1\), summing to zero.
+
+No two distinct old types other than a differ by a, and a
+occurs only in the fixed position. Hence there are no mergers
+or zero columns. The toggled counts in the five repeated classes
+are 3,3,3,3,7. Thus the saving is
+\[
+                  3(3\cdot2)+3\cdot7+7\cdot6=81 .
+\]
+There are now twelve distinct columns. Under the private-loss
+model of [[file:../C1535/knowledge.org][C1535]] the even subspaces inside their classes have
+total dimension 40−12. The common linear information with up
+to two private losses is therefore \(35-(40-12)=7\) bits, up
+from two. This conclusion uses that model's connected-view
+argument, not an independent-channel assumption.
+
+* Why no single replacement saves more
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaeecc390bea
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+The five largest possible class savings sum to
+\(3\cdot6+25+42=85\). Replacing a member of a repeated class
+forbids splitting that class, since toggling any other copy
+would make it zero. This loses at least six of the 85. Removing
+the b position leaves the 23 members of classes four and five
+in only two possible bins, costing at least
+\(\binom{11}2+\binom{12}2=121\) losing pairs. Only f₀ remains.
+
+Let l be the exchange size of the new physical half. Sizes zero
+and five are already present. Duplicating a retained probe cannot
+help the following bounds either. For \(l\le3\), comparing
+internal B edges in any expansion determines the coefficient
+of each \(f_{12;kl}\) with \(kl\ne12\). It is the indicator
+of \(kl\subset K\) plus the coefficient of f(B). Thus up to
+complementation the ten-member class has at most three toggles.
+Its saving is at most 21, giving the claimed ceiling 81.
+
+For l=4 the half consists of one A vertex z and four B vertices
+indexed by K. Put \(J=\{3,4,5\}\mathbin{\triangle}\{z\}\).
+An expansion before replacing missing singles is
+\[
+ f_{[5]\setminus\{z\};K}
+   =\sum_{kl\subset K}f_{12;kl}+\sum_{k\in K,i\in J} f_{ik}.
+\]
+Internal A edges cancel by even multiplicities and the B edges
+are correct. For each k in K the first sum has cross neighbors
+3,4,5 and the second toggles exactly J since its size is even.
+For missing singles use \(f_{5k}=f_0+\sum_{i<5}f_{ik}\).
+If the resulting coefficient of f₀ is zero add the check
+\(f_0+\sum_i f_{i3}=0\). That only complements a full class.
+
+If K misses one of 3,4,5 its five-member class cannot split,
+losing at least six from 85. Otherwise K contains exactly one
+of 1,2. For that index the singles use at most three positions
+of the last class. Indeed J has size two or four, and in the
+four case it contains 5, so substitution leaves just one.
+If J has size two including 5, substitution leaves three.
+No \(f_{ij;12}\) from that last class is used. The saving there
+is at most \(3\cdot10=30\), below 42 by twelve. This exhausts
+the possibilities and proves one-replacement optimality.
+
+* A general bound during a larger repair
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaed1d28ce1d
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Let H and H' be full check matrices for old and new lists of
+equal size and rank. Fix the positions R allowed to change.
+Project old columns modulo the span U of old columns in R.
+The projected check equations ignore R, so they still hold
+on the new list. The projected checks have rank
+\(5-\dim U\) here. Extend this independent set to a check
+basis for the new list. Thus each old projected class can split
+into at most \(2^{\dim U}\) bins. The zero class has one fewer
+because the all-zero column is forbidden. This argument works
+verbatim with any binary redundancy in place of five. No
+invertible multi-position substitution is required.
+
+For m entries and c permitted bins, write \(m=ct+u,\ 0\le u<c\).
+The minimum possible collision count is
+\[
+                 L(m,c)=c\binom t2+ut .
+\]
+Moving one entry from a larger to a smaller bin proves the
+balanced allocation bound. A nonempty zero-capacity class is
+infeasible. Sum L over projected classes. This lower bound is
+valid even if the physical library cannot realize the balancing.
+
+For two changes, first relax to four bins per original class
+without mergers. This costs at least \(3\cdot1+8+15=26\).
+If a repeated class is touched it is in the zero projection
+and has at most three bins. A size-five class then costs two
+instead of one. If the other removed position is a singleton,
+these six together belong to the zero projection and cost at
+least three, increasing the 26 by two. If the other
+removed position instead belongs to another repeated class
+each costs at least one extra, and two positions of the *same*
+class give dimension one and at most one nonzero bin there.
+A touched ten- or thirteen-member class alone adds more than
+two by the three-bin formula. If both singleton positions
+are removed the fourth and fifth classes project together and
+\(L(23,4)>28\). Hence 28 is a valid floor, including smaller
+repairs by the preceding single-change result.
+
+For a specified pool of repair neighborhoods, certify each
+lower bound before pruning that neighborhood. Within a fixed
+R, freeze every other position and search over *actual* unused
+halves or a declared parental union. Verify rank, singles and
+pair counts on the resulting list. The minimum of the live
+branch bounds and the incumbent cost is a global lower bound
+only for a fully covered search domain. An unvisited neighborhood
+cannot be silently dropped. A time-limited feasible solution is
+an upper bound. No selected candidate needs a heuristic confidence
+score in place of a check.
+
+* Loss uncertainty and a falsifier
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaec34baaa70
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+For any common distribution on erased positions of size at most
+three the proposed replacement cannot destroy successful recovery.
+When position f₀ is erased the two available row lists agree.
+Otherwise a previously independent set of erased columns can
+become dependent only if its old span contains a. Covering the
+first three coordinates of a forces \(e_1,e_2,e_3\) and those
+alone lack its fifth coordinate.
+
+At four losses take the slots \(f_{13}, f_{24}, f_{25}, f_{31}\)
+in single-exchange notation. Their old columns are the first
+three units and the fifth. Only the first toggles. Their new
+sum vanishes. An adversary concentrated there reverses the
+ranking. Geometry-dependent failure probabilities also require
+a new comparison, since the changed slot observes a different half.
+
+For iid erasures of probability ε the whole-word recovery
+probability improves by at least
+\[
+         81\epsilon^2(1-\epsilon)^{38}-\binom{40}4\epsilon^4 .
+\]
+Count the newly recovered exact pairs and charge every fourfold
+or larger loss against the gain by a union bound. For
+\(0<\epsilon\le1/64\) this exceeds \(10\epsilon^2\) using
+\((1-\epsilon)^{38}\ge1-38\epsilon\).
+The same calculation uses only a lower bound on the rescued
+pair-pattern mass and an upper bound on larger-loss mass if
+independence is dropped.
+
+* Modern method controls
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaebbde4b61d
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+- Carlet, Mariot, Manzoni and Picek, [[https://arxiv.org/abs/2211.11551v1][Evolutionary Strategies for the Design of Binary Linear Codes]].
+  Partial, shared litcache PDF extraction, =arXiv:2211.11551=
+  v1, 21 November 2022, SHA-256
+  =48210999d930748e9d5a2de416854aa15a482bcf4114d8d2f196f530cb437969=.
+  Read title, fitness definition (9), its complexity discussion
+  and §4.3 through the three-step mutation. The fitness uses
+  low-degree algebraic normal form coefficients. Mutation
+  replaces a generator row by a vector outside the surviving
+  span. Credit the rank-preserving search principle. Here the
+  selectable objects are physical readings. Arbitrary generator
+  mutations can leave the library. Use a checked syndrome change.
+- Huang, Ferber, Tian, Dilkina and Steiner, [[https://arxiv.org/abs/2212.08183v2][Local Branching Relaxation Heuristics for Integer Linear Programs]].
+  Partial, shared litcache PDF extraction, =arXiv:2212.08183=
+  v2, 31 May 2023, SHA-256
+  =e0625e05b7771522eeedb1d977f4b8040a5dba764c5316e5613198b127ef6a08=.
+  Read title, Algorithm 1 steps 1–7 and the deterministic
+  LB-RELAX description following Algorithm 2. They fix the
+  variables outside a selected neighborhood and use large
+  relaxation changes to nominate variables. Compare their
+  freeze-and-repair pattern with choosing R by its proved
+  collision floor. No assertion of a useful LP relaxation
+  for these physical probes.
+
+13 December 2026 web screen. First five title links per search
+including repeats, fifteen hits. Manual choice for direct linear
+code variation or explicit integer repair neighborhoods.
+No exhaustive search or forward citation closure.
+
+#+begin_example
+5  site:arxiv.org exact repair large neighborhood search integer programming local branching neighborhood selection ML diving
+5  site:arxiv.org local search optimizing linear codes parity check columns minimum distance binary genetic algorithm representation recombination
+5  site:arxiv.org coding theory local search exchange linear code construction generator matrix greedy minimum distance
+#+end_example
+
+* Priorities and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270bf-fb6b-7689-805b-eaea76cec87f
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+1. Test the old and improved lists with an independent row
+   construction. Check each rank after one or two losses,
+   record the four-loss reversal and validate all raw rounded
+   bits before coding. Keep the [[file:../C1534/discrete.org][adaptive forty]] separate.
+   Its stronger result requires prompt receipts.
+2. Compare unrestricted single changes, random and bound-ordered
+   two-change neighborhoods, exact enumeration on declared small
+   pools and recombination restricted to the union of two lists.
+   Charge candidate generation, verification, lower bounds,
+   search and delivery. Report incumbent and remaining bound
+   against work. Include reuse across relabellings and true
+   physical costs. No speed ordering has been established.
+3. For [[file:../C1503/path.org][surviving-block-loss]], freeze common purchases and compare
+   exact repair over the parental union against the full path
+   optimizer. Pay once per purchased block. A block need not
+   be scalar, so the binary collision certificate cannot simply
+   be imported.
+
+The extra common bits and low-loss dominance come from splitting
+classes without mergers. Four losses expose the limitation. The
+best two-replacement value, attainable global optimum and benefit
+over exact enumeration at realistic dimensions remain open.
