@@ -56,3 +56,36 @@ Give a concrete test and a potential obstruction for each leading
 application. Include negative findings. No manuscript or release changes.
 
 [[file:2026-12-12-outward-applications.org][Outward applications in three fields]] · [[file:coverage.org][Portfolio coverage]]
+
+* Comparative decision after independent audits
+:PROPERTIES:
+:ID: org:01a26dd1-cb49-733f-9e5b-abe42386a947
+:ADDED: [2026-12-12 Sat 22:13]
+:END:
+
+1. *Pursue the sharp corruption threshold first.* For an exact translated
+   subset-sum set of size N with distinct ternary differences, maximum
+   matching recovers the directions when deletions plus insertions
+   total less than N/4. A replacement costs two. At equality the same
+   observations can come from two different sets of directions. The
+   squared version has its own sharp centered example. The clean
+   difference histogram already appears in the signal-processing
+   literature. Before proposing a short paper, check the earlier
+   signal-processing papers (especially DP11) and independently test
+   the raw-count counterexample and new sampling claims. No claim of
+   optimal sampling across all decoders.
+   [[file:erasures-referee.org][Proof review]] · [[file:erasures-audit.org][Novelty audit and comparisons]].
+2. *Hold the mixture paper.* The new question is joint identification
+   of weights, geometry and admissible channel orientations. Scaling
+   alone has precedents. Test quantitative error bounds for squared
+   covariances when nuisance entries vanish, including the margins
+   needed to recover labels. [[file:mixture-referee.org][Proof review]] · [[file:mixture-audit.org][Novelty audit and comparisons]].
+3. *Keep balanced spectral recovery as an application.* A uniform
+   guarantee survives, but the sampling step follows quickly from
+   known slice distance. The next test is efficient decoding with
+   quadratically many queries for a wholly unknown signing. A known
+   deletion gives the decoder extra information.
+   [[file:spectral-referee.org][Proof review]] · [[file:spectral-audit.org][Novelty audit and comparisons]].
+
+All three comparisons are bounded. No priority clearance, paper approval
+or change to the deposit order follows from this ranking.
