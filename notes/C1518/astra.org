@@ -1,0 +1,383 @@
+#+title: C1518 · Can one new student feature improve imitation and the task?
+#+date: 2026-12-13
+
+Private mathematical proposal. The answer is *yes whenever any
+width can* for a precise class of ridge learners on a fixed support.
+One scalar minimization finds a feature or certifies impossibility.
+There is no corresponding assertion here about trained networks,
+unseen data or convergence to a universal representation.
+
+The evidence boundary is in notes/C1518/sources.org. In particular,
+decoder interpretations of representation measures have precedent.
+The question here concerns a constrained change to the student,
+tested on query rows disjoint from the rows fitting a head. The
+teacher never supplies a deployed feature. No priority search,
+benchmark, training or publication decision accompanies this note.
+
+* 1. What exactly should transfer?
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b79332eb68bc
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+A student sees some paired examples S with labels Y. It adapts
+by ridge regression and predicts on disjoint query rows Q. Fix
+the convention of summed squared losses and penalty $\lambda>0$.
+With student Gram K its prediction is AY, where
+
+\[
+ B=(K_{SS}+\lambda I)^{-1},\qquad A=K_{QS}B.
+\]
+
+Build the teacher map T in the same way from teacher features.
+One possible training goal is to match the answers a teacher
+*would give* under a range of support labels. For example
+$\|(T-A)W\|_F^2$ is the mean squared discrepancy for labels
+with second moment $WW^\top$. W=I prices all support directions
+equally. W=Y prices only the observed task. Pick this distribution
+before testing. The two goals can disagree.
+
+Use a second loss against **actual task outcomes** on separately
+labelled calibration queries. A perfect teacher copy can be a bad
+predictor, and a student can improve without the teacher. Require
+both losses to decrease, then test teacher value against a student
+using exactly the same calibration labels without teacher access.
+
+* 2. The exact set of student changes
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b79230d608b1
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Provide a fixed dictionary U of p features computable from student
+inputs. Examples include a frozen intermediate layer and a fixed
+bank of nonlinear functions of the last layer. Append features
+$UV$ and refit the ridge head on the same S. Constrain
+$\Theta=VV^\top$ by $0\preceq\Theta\preceq\tau I$ with $\tau>0$.
+The minimum appended width for a given metric is its rank. The
+dictionary scale and the cost of computing U are part of the model.
+
+Set
+
+\[
+ R=U_S^\top B,\quad G=R U_S,\quad C=U_Q-AU_S,\quad
+ H=(\tau^{-1}I+G)^{-1}.
+\]
+
+Then the adapted map is exactly
+
+\[
+ A'=A+CMR,\qquad
+ M=\Theta^{1/2}(I+\Theta^{1/2}G\Theta^{1/2})^{-1}\Theta^{1/2}.
+\]
+
+Indeed multiply the right side by
+$K_{SS}+\lambda I+U_S\Theta U_S^\top$ and use
+$M+MG\Theta=\Theta$. The cross term left over is
+$U_Q\Theta U_S^\top$, as required by the appended features.
+An apparent student direction with zero residual C or no support
+activation through R makes no change.
+
+The possible M are precisely $0\preceq M\preceq H$, with the
+same rank as Θ. For positive definite matrices this follows by
+inverting $M^{-1}=\Theta^{-1}+G$. The forward implication extends
+by continuity, mixing Θ toward $\tau I$. For the converse put
+
+\[
+ \Theta=M^{1/2}(I-M^{1/2}GM^{1/2})^{-1}M^{1/2}.
+\]
+
+The inverse exists. The middle matrix before inversion dominates
+$\tau^{-1}M$ by $M\preceq H$, and acts as the identity on the
+kernel of M. Mixing M toward H now proves the bound on Θ by
+continuity. Both formulas preserve rank. Thus we may optimize over
+$M=H^{1/2}ZH^{1/2}$, $0\preceq Z\preceq I$. Every feasible Z
+can be turned back into features.
+
+* 3. One new feature or no width helps
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b791bea730ff
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+For the same S take m objectives
+
+\[
+ f_j(Z)=\ell_j(F_j+P_j Z Q_j)
+\]
+
+with convex differentiable losses on predictions. Here $F_j$ is
+the baseline prediction, $P_j$ selects the relevant rows of
+$CH^{1/2}$ and $Q_j=H^{1/2}R W_j$ selects label directions.
+Different query sets and different label matrices are allowed.
+The support, student kernel, dictionary and penalty are fixed.
+Squared prediction loss and softmax cross-entropy on ridge scores
+are examples. This does not cover refitting by logistic regression.
+
+Let $\operatorname{sym}(L)=(L+L^\top)/2$ and define the symmetric
+improvement matrices
+
+\[
+ L_j=-\operatorname{sym}(P_j^\top\nabla\ell_j(F_j)Q_j^\top).
+\]
+
+For half squared error to target $F_j+D_j$ the gradient is $-D_j$.
+Define
+
+\[
+ \gamma=\min_{a_j\ge0,\ \sum a_j=1}
+             \lambda_{\max}\left(\sum_j a_j L_j\right).
+\]
+
+** Joint criterion and width
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b7908ec84001
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+All objectives can improve strictly if and only if $\gamma>0$.
+Whenever possible there is a solution of width r satisfying
+$r(r+1)/2\le m$. In particular for two objectives, **one appended
+feature suffices**. This guarantees some strict improvement. The
+optimal magnitude of improvement may require more features.
+
+Convexity gives $f_j(0)-f_j(Z)\le\langle L_j,Z\rangle$ in the
+trace inner product. Any negative semidefinite mixture of the
+$L_j$ therefore certifies impossibility at *every* width. Conversely
+consider positive semidefinite X of trace one. By finite-dimensional
+bilinear minimax on the two compact convex sets,
+
+\[
+ \max_X \min_j \langle L_j,X\rangle
+   =\min_a\max_X\left\langle\sum_j a_j L_j,X\right\rangle=\gamma .
+\]
+
+When positive, choose X attaining it. If X has rank r with
+$r(r+1)/2>m$, there is a nonzero symmetric perturbation supported
+on its image with zero pairing against all m matrices. Choose its
+sign to have a negative direction and move until the first zero
+eigenvalue. All m pairings stay positive. Repeat, then renormalize
+to trace one. This preserves strict positivity, though it can
+change the margin. A sufficiently short step from zero along X
+then improves every loss.
+
+** Two objectives without a semidefinite solver
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78f1e34fc1c
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Minimize $\lambda_{\max}(tL_1+(1-t)L_2)$ on $[0,1]$. At an
+interior minimum the smallest and largest Rayleigh quotients of
+$L_1-L_2$ on the top eigenspace straddle zero. Indeed the maximum
+eigenvalue is the maximum of the affine unit-vector scores. Its
+one-sided slopes are the extreme active slopes, by compactness
+of the unit sphere. Take a unit vector v in this eigenspace
+with zero difference, interpolating between orthogonal extreme
+eigenvectors if necessary. Then both scores equal γ. At t=0
+use a top vector with nonnegative difference, at t=1 one with
+nonpositive difference. Both scores are at least γ.
+
+This yields $X=vv^\top$ directly. A numerical solver should return
+either independently checked positive scores, a certified
+negative semidefinite mixture, or unresolved. A small positive
+estimated eigenvalue is insufficient near degeneracy.
+
+With known operator-norm error radii $e_j$ for estimated matrices
+$\widehat L_j$, run the positive test on $\widehat L_j-e_j I$.
+These are the exact worst directional scores over independent
+error balls for a positive semidefinite X of trace one. Use their
+lower scores in the step bound. A negative semidefinite mixture of
+$\widehat L_j+e_j I$ rules out improvement for every realization.
+These are deterministic perturbation bounds. Deriving radii for
+statistical sampling would require assumptions on the episodes.
+
+** How far to step and what to deploy
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78ee1d5a8ee
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Assume each loss has β_j-Lipschitz gradient along the prediction
+segment. Write $g_j=\langle L_j,X\rangle>0$ and
+$d_j=P_jXQ_j$. Use
+
+\[
+ \eta=\min\left(1,\min_{j:\beta_j>0}
+                      \frac{g_j}{\beta_j\|d_j\|_F^2}\right),
+ \qquad Z=\eta X.
+\]
+
+Ignore an empty inner minimum. Integrating the derivative makes
+every decrease at least $\eta g_j/2$. Half squared loss has β=1.
+For rank one put $u=H^{1/2}v$. The single new scalar feature is
+
+\[
+ x\longmapsto
+ \sqrt{\frac{\eta}{1-\eta u^\top G u}}\;U(x)u .
+\]
+
+The denominator is positive by the inverse argument above.
+Refit once. Large p may make building U, whitening and eigenvalue
+checks more expensive than the added width suggests. A feature
+linear in an existing student layer can change regularization
+without adding any new span. Price that baseline explicitly.
+
+* 4. Controls that could disprove an overstatement
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78db1c9e67b
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+** A realizable third goal that forces width two
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78c9b48eb8c
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Take $\lambda=\tau=1$, student kernel the identity on all rows,
+two support rows and three disjoint query pairs. Give the support
+and each query pair dictionary rows $I_2$. Then A=0, B=R=G=I/2,
+$H=2I/3$, and each pair's adapted map is $Z/3$.
+
+Take unit directions $v_j$ at 0, 60 and 120 degrees and
+$D_j=v_jv_j^\top-I/3$. Use one teacher with support features
+$I_2$ and query-pair features $2D_j$. Its ridge maps are exactly
+$D_j$. Set each loss to $\|D_j-Z/3\|_F^2/2$. Its improvement
+matrix is $D_j/3$.
+
+For any unit v, some direction satisfies
+$|v_j^\top v|^2\le1/4$ because the three unoriented axes are
+equally spaced. The corresponding score is negative. Thus no
+rank-one choice helps every pair. With $Z=\eta I$ the decrease
+on every pair is $\eta(1-\eta)/9$ for $0<\eta<1$. Dropping
+the third objective allows the bisector of the first two axes.
+Taking two opposite target matrices instead gives an impossibility
+certificate by averaging them.
+
+** Pooling support sets breaks the global certificate
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78b97471b35
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+Use two scalar episodes with zero base kernel, $\lambda=\tau=1$,
+and one common metric $0\le\theta\le1$. Give the first episode
+support and query feature values 3 and 1/3, the second 1 and 1.
+The adapted predictions for unit labels are $\theta/(1+9\theta)$
+and $\theta/(1+\theta)$. Set regression targets to −1 and 9/10.
+The pooled half squared loss has derivative $1-9/10>0$ at zero.
+Yet at $\theta=1$ it decreases by
+$-1/10-1/200+9/20-1/8=11/50$.
+There is no common linearizing M here. Across different supports,
+a common positive first-order direction is still sufficient locally.
+Failure of that search cannot certify global impossibility.
+If the support-specific matrices G are identical, the common
+linearization works again. See notes/C1518/two-supports.org for
+a distinct failure of the one-feature conclusion itself.
+
+* 5. A second way to test convergence
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b78a75961f70
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+What behavior completely determines adaptation on this finite pool?
+Record what each example predicts on every other example when
+given the unit label by itself. Set the diagonal to one by convention.
+The resulting matrix is
+
+\[
+ D=(K+\lambda I)\operatorname{diag}(K+\lambda I)^{-1},
+\]
+
+where diag retains the diagonal as a matrix. Every disjoint-support
+map is $A=D_{QS}D_{SS}^{-1}$ by cancellation. Thus agreement on
+singleton transfers is *equivalent* to agreement of all these ridge
+adaptations. Symmetry recovers the shifted Gram up to one positive
+scale per connected component of its nonzero off-diagonal pattern.
+Indeed the ratios of corresponding diagonal entries must agree
+across every edge. Prescribing the original norms fixes these scales.
+
+Approximate agreement is more delicate. For E the teacher minus
+student difference of singleton tables,
+
+\[
+ T-A=(E_{QS}-A E_{SS})(D_{\rm teacher,SS})^{-1}.
+\]
+
+Inspect this residual, support size and conditioning before treating
+small per-entry error as sufficient. Take even m support rows and
+balanced signs s. Student rows are all $e_1$, teacher rows are
+$\sqrt{1-1/m}\,e_1+s_i e_2/\sqrt m$. Both use one query $e_2$.
+All row norms are one. At fixed positive λ every singleton entry
+difference is at most $\max(2/m,1/\sqrt m)/(1+\lambda)$.
+Yet support labels $s/\sqrt m$ of norm one give student prediction
+zero and teacher prediction $1/(1+\lambda)$. The teacher support
+Gram has eigenvalue one in this label direction. Even the teacher
+linear function generating the support labels has norm one.
+This illustrates accumulation across weak signals at fixed penalty.
+Changing the normalization of ridge loss changes the scaling.
+
+* 6. A decisive first experiment
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b789c64f4bb5
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+1. **Verify the algebra first.** Refit the explicit width-one and
+   width-two controls before and after the step. Compare the
+   predicted decrease, direct refits, the full convex optimization
+   over Z and a brute-force angular search at p=2. Test the pooled
+   counterexample. Any violated certified bound stops the experiment.
+2. **Freeze the intervention.** Use paired frozen teacher and
+   student features, one support S, disjoint calibration queries
+   and sealed test queries. Predeclare feature scales, dictionary,
+   layers, ridge penalty, support label distribution and two losses.
+   Spend calibration labels equally across methods. Fit on S,
+   select the new feature using calibration only, then refit on S.
+   Report held-out results separately for that S and for new
+   supports with the feature frozen. Only the calibration comparison
+   on the original S has the deterministic guarantee.
+3. **Beat the direct alternative.** Compare to student-only
+   optimization of one feature on the same calibration labels,
+   tuning the original ridge penalty, a learned metric on the old
+   span, a matched rank-one adapter, ordinary logit distillation,
+   distance/angle matching and the full dictionary fit. Use the
+   same information, search budget and deployment accounting.
+   Teacher input to the adaptation loss is supplementary. Charge
+   teacher evaluations and retaining any additional student layer.
+4. **Break the pairing while preserving easy structure.** Shuffle
+   teacher identities within label and difficulty strata, rerun
+   all selection, and compare another seed of the student as
+   teacher. Split results by teacher right/wrong and baseline
+   student right/wrong. Include tasks requiring a cue absent from
+   student inputs. Measure calibration-to-test loss changes, along
+   with neighbor overlap across k, centered Gram alignment and
+   singleton residuals. Keep evaluation strata and layer search
+   fixed across nulls.
+5. **Decision.** Advance a practitioner claim only if the real
+   paired teacher improves held-out task loss beyond the strongest
+   equally budgeted student-only and shuffled controls, with
+   uncertainty across independently sampled tasks or supports.
+   Reject teacher-specific value if a reshuffled teacher works
+   equally well. If only imitation improves, retain a response
+   matching result. If only the original support benefits, retain
+   a support-specific adaptation result.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26fe1-4a95-7711-8063-b788455da86c
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+
+- Settled in the frozen ridge model. A one-feature improvement
+  test can decide feasibility at every width for two objectives.
+  A third protected stratum can force a second feature. Exact
+  singleton behavior determines every disjoint adaptation, while
+  uniformly small entry errors can accumulate.
+- Open. Does a real teacher choose a direction that labelled
+  calibration alone misses? Does the gain survive changing supports?
+  How much survives paying for the dictionary? The held-out
+  comparisons above are the gates. Universal representation
+  convergence would require a separate population argument.
