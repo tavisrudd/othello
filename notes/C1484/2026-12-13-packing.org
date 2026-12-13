@@ -22,9 +22,11 @@ We shall enclose precisely the integers k for which there are two
 N-element multisets of such scores, each with sum J and k successes,
 with sums of squares on opposite sides of Q, allowing equality.
 Call this the bracket condition. The lists can differ. One must not
-infer that Q itself is achievable at k. The calculation takes a
+infer that Q itself is achievable at k. The lists must stay on the
+recorded grid. Each may generate a coarser spacing of its own. The calculation takes a
 bounded number of integer operations, including an integer square
-root, for any D. It needs no extra record fields.
+root, for any D. Bit costs depend on operand length. The
+calculation needs no extra record fields.
 
 * A bound from packing the surplus
 :PROPERTIES:
@@ -114,9 +116,10 @@ no missing integers in the bracket interval.
 :ADDED: [2026-12-13 Sun 00:37]
 :END:
 
-Before normalization take child lists at any accepted counts.
+Take child lists at any accepted counts. Use the actual scores of
+a range-settled child as both lists.
 Choose all the low second sums together, then all the high ones.
-Restore reserved endpoints in both lists. In the parent's units each
+Restore reserved endpoints and undo child normalization in both lists. In the parent's units each
 child score is an affine function of its own normalized score with
 positive slope, or is constant. Both child lists have the specified
 count and first sum, so the sign of the second-sum discrepancy is
@@ -191,6 +194,38 @@ is at most $\lceil (D-r)^2/(4Dr)\rceil$. At $r=D$ the first-moment
 test adds nothing. Reflection gives the corresponding bound on the
 other side. The example at r=1 attains the asymptotic leading
 coefficient 1/4 in D for this one-sided gain.
+
+** Exact worst gain for a cutoff one step above zero
+:PROPERTIES:
+:ID: org:01a26e57-8a52-7799-8380-6cf13a41c77f
+:ADDED: [2026-12-13 Sun 00:39]
+:END:
+
+At r=1 the largest possible decrease of the upper count, relative
+to the floored real bound, for any given $D\ge2$ is
+\[
+ G_D=\left\lfloor\frac{D-2+\lfloor(D-1)^2/4\rfloor}{D}\right\rfloor .
+\]
+For C=0 the gain vanishes. Otherwise P=L−1 is nonnegative. Both C
+and $F(P)$ are even, so $C\ge F(P)+2$. The rounded real upper count
+is at most $J-\lceil C/D\rceil$. Thus the gain is at most
+\[
+ \max\{0,L-\lceil C/D\rceil\}
+ \le\left\lfloor\frac{D-2+s(D-1-s)}{D}\right\rfloor
+ \le G_D,\qquad s=P\bmod(D-1).
+\]
+
+For $D\ge3$ take $p=\lfloor(D-1)/2\rfloor$. After reservation use p
+zeros and the three values $1,2,p+1$. These are realizable by the
+same sign construction with $B=2D+1$ after adding back 0 and D.
+Then $N=p+3$, $J=N+1$ and $C=p(p+1)+2\ge D$, since $D\le2p+2$.
+The middle-triangle formula applies, including equality with the
+all-success bound. The real upper count is $J-C/D$. Now $F(p)=C-2$
+and $F(p+1)\ge C$, even at the full-slot boundary. Hence $L=p+1$.
+The upper gain is exactly $G_D$, and three actual successes remain.
+For $D=2$ the formula gives zero and the real bound is already exact.
+This finite refinement uses Astra's suggestion to add the score 2.
+The nine-block demonstration above instead keeps the 1% crossing.
 
 * Where the test stops
 :PROPERTIES:
