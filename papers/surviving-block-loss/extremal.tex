@@ -165,9 +165,39 @@ certificates.
 
 \subsection{When the shared-point bound is exact}
 
-For two-dimensional blocks, concentrating all intersections on
-one common line can waste rank. Instead we can pair the blocks
-so that each shares exactly one point with just one other block.
+The half-point charge in \eqref{eq:paired} predicts the geometry
+of every equality case. Even the restriction to $H$ and the
+choice of $A$ in the proof turn out to be unnecessary at equality.
+
+\begin{corollary}\label{cor:equality}
+For a minimal list with $\tau>b\ge2$, equality in
+\eqref{eq:paired} holds exactly when the dual blocks are
+$b$-spaces in pairs meeting in one point, with the unions of
+the pairs partitioning the points of $E$. Then $\tau\ge2b$.
+\end{corollary}
+\begin{proof}
+At equality, the strict discount for dimensions below $b$ forces
+$j=0$ and $a_i=b$ for every $i\in I$. Each such block receives
+$N_b-1/2$ units, so it misses $A$ on points and shares exactly
+one point with exactly one other block.
+
+Equality in \eqref{eq:outside} forces equality in
+\eqref{eq:restricted} and makes the $T_i$ outside $I$ sum
+directly to $A$. The nested addition kernels in the restriction
+argument thus coincide. Every shared vector of two original
+blocks belongs to $H$, since placing it and its negative in
+their two positions gives an addition kernel vector. By minimality
+every block has such a nonzero vector. No index outside $I$ can
+supply one, either within the direct sum or with a block missing
+$A$ on points. Thus $A=0$, all $S_i=T_i$, and $E=H$ has
+dimension $d=\tau$. The count gives all $N_\tau$ points.
+
+Conversely a partition as stated gives $\tau=\dim E$ and
+$2N_b-1$ points per pair, so \eqref{eq:excess} gives equality.
+Two proper subspaces cannot cover a vector space, so at least
+two pairs occur. Blocks from different pairs meet trivially,
+giving $\tau\ge2b$.
+\end{proof}
 
 \begin{proposition}\label{prop:paired-threshold}
 Over the binary field with $b=2$, for every positive multiple

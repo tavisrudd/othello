@@ -1,0 +1,81 @@
+#+title: C1514 · Which configurations attain the half-point bound?
+#+date: 2026-12-13
+
+* Equality criterion
+:PROPERTIES:
+:ID: org:01a271c2-5940-7765-90c9-775edeb6e65f
+:ADDED: [2026-12-13 Sun 16:34]
+:END:
+
+Private derivation for [[file:../../papers/surviving-block-loss/bound.tex][eq:paired]] and [[file:../../papers/surviving-block-loss/extremal.tex][prop:paired-threshold]].
+Fix $t>b\ge2$. A minimal list with $\tau=t$ can attain
+$r=bN_t/(N_b-1/2)-t$ exactly when the points of a vector
+$t$-space can be partitioned into unions of two $b$-spaces
+meeting in exactly one projective point. The individual spaces
+in different pairs must be disjoint on points. In fact the original dual list itself
+has this form, as Terra observed in the independent check. At $t\ge b+2$ it applies to the least
+rank forcing width at least $t$ in every order as well. Indeed
+the rank bound is strictly increasing above $b$ and transport
+then forces $w=\tau$.
+
+** Necessity
+:PROPERTIES:
+:ID: org:01a271c2-5940-7765-90c9-775dd8cb27a2
+:ADDED: [2026-12-13 Sun 16:34]
+:END:
+
+Use $A,H,d,j,I$ from the published argument. Equality forces
+$j=0$ and every block indexed by $I$ to have dimension $b$,
+since the point-per-dimension estimate for each smaller positive
+part is strict. Every such block receives exactly $N_b-1/2$
+units. It therefore has no point in $A$, and exactly one shared
+point of multiplicity two. This pairs the blocks. Exactly $N_t$
+distinct points lie outside $A$.
+
+The shorter proof in =cor:equality= uses saturation of
+\eqref{eq:restricted}. Every two-term addition relation on the
+$S_i$ already lives on the $T_i$. Equality in \eqref{eq:outside}
+makes the $T_i$ outside $I$ sum directly. They cannot share points
+with one another or with a block missing $A$. Minimality leaves
+only $I$, so $A=0$ and $E=H$. Thus no projection is necessary.
+
+For an independent check on the partition conclusion, temporarily
+omit the saturation argument. Project these distinct points to $H/A$, of dimension $t$. Every
+hyperplane in the quotient misses exactly $q^{t-1}$ projected
+points counted with multiplicity. Indeed equality in the support
+sum forces equality for each nonzero form annihilating $A$, and
+each nonvanishing projective point has one representative at
+value one. Thus every hyperplane contains weight $N_{t-1}$.
+
+Fix a quotient point of weight $z$. Sum the hyperplane weights
+over all hyperplanes through it. This gives
+\[
+ N_{t-1}^2=z N_{t-1}+(N_t-z)N_{t-2}.
+\]
+The constant assignment one solves this equation and
+$N_{t-1}>N_{t-2}$ makes the solution unique. Hence projection
+introduces no new coincidences and misses no point. Each block
+projects injectively. This proves necessity.
+
+** Sufficiency and checks
+:PROPERTIES:
+:ID: org:01a271c2-5940-7765-90c9-775cfc0af8fb
+:ADDED: [2026-12-13 Sun 16:34]
+:END:
+
+Use the constituent spaces as dual blocks. Deleting one leaves
+every point outside that proper subspace covered. Those points
+span, since translating a single exterior vector by the subspace
+recovers it by differences. The quotient construction therefore
+applies. The union covers all points, each block has a mate, and
+each pair accounts for $2N_b-1$ distinct points. This gives
+minimality, $\tau=t$ and the displayed rank.
+
+At least two pairs are necessary since two proper subspaces cannot
+cover a vector space. Take one block from each. They are disjoint
+on points, so $2b\le t$ and $2N_b-1$ divides $N_t$.
+For $q=b=2$ this says $5$ divides $2^t-1$, equivalent to
+$4$ dividing $t$ since $2^2=-1$ modulo five. The four-space
+construction therefore gives all cases of exact equality for
+these parameters. Rounding the bound up can lead to a different
+attainment problem. Neither direction settles those ranks.
