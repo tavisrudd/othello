@@ -77,3 +77,33 @@ as secondary. Do not open the reserved test during screening.
 A positive result licenses testing adaptation, never a claim that
 distillation works generally. Use within-support-class owner swaps
 and uniform relabeling tests in later rounds.
+
+Results at the frozen split in 441dd1a6e. Block 12 gets 16/16
+calibration labels right versus 9/16 for block 4. Sum of squared
+class errors averaged over words is 0.4393 versus 0.8750. This
+creates room to teach. It says nothing yet about successful transfer.
+See [[file:2026-12-13-screen.org][the screening evidence]]. [[file:dropout.org][Independent dropout check]] confirms the
+first demotion. A modular certificate can beat one-shot full-matrix
+ranks but a known independent core bypasses its flow step.
+
+Ceiling after 2 · D P A O G T S M. M loses the scalable advantage
+when the core is already available. D earns a direct comparison.
+
+* Round 3 · does the teacher beat tuning the student?
+:PROPERTIES:
+:ID: org:01a26ff4-f46a-77ea-b9cc-4bd465898b5f
+:ADDED: [2026-12-13 Sun 08:10]
+:END:
+
+Probe order D P A O S T M G. Use positions 4–5 once. Fit a scalar
+combination of block 3 features alongside block 4 with cap one.
+Use the same support and λ=0.1. Maximize the worst first-order
+gain across the mean squared task and dense teacher-map losses.
+Use the largest step up to one that stays at or before each
+directional quadratic minimizer. Compare with the same procedure
+using only task gradients, teacher support and calibration pairs
+swapped within classes, unmodified block 4, all block 3 features
+appended, and block 4 penalty tuned on calibration over
+{0.001,0.01,0.1,1,10}. Lower test task loss decides. Reserve
+positions 6–7. A loss against the student-only direction or
+retuning blocks promotion on this evidence.

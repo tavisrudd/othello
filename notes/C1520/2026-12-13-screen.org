@@ -1,0 +1,28 @@
+#+title: C1520 · Frozen diagnostic on one checkpoint
+
+From notes/C1520 run
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with numpy==2.5.4 --with scipy==1.18.1 python screen.py | cmp - screen.json
+sha256sum -c screen.sha256
+#+end_src
+
+Use CPython 3.14.3 and the local Hugging Face snapshot of
+BAAI/bge-small-en-v1.5 at 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a.
+The script gives cache paths and verifies all three hashes. Input
+words and positions were committed in 441dd1a6e. The private script
+reads native checkpoint arrays and applies the twelve BERT blocks
+in float64 to [CLS], one known token and [SEP]. No pooling beyond
+unit normalization of CLS. This diagnostic requires floating array
+inference outside native Ergodis and Evolve. No timing comparison.
+All outputs use fixed order with no random seed.
+
+The [[file:rounds.org][round 2 result]] passes the screening rule. The JSON mse is
+squared error summed over classes and averaged over 16 words.
+The field right is the count of largest predictions matching the
+group. Re-evaluating the first batch separately checks batching.
+An SVD verifies each support solve. These checks trust the explicit
+encoder equations, checkpoint, NumPy and SciPy. No independent
+encoder implementation was used. This is a selected vocabulary
+diagnostic within one network. It cannot establish general transfer
+or a trend across models. Byte counts accompany SHA-256 hashes.
