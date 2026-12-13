@@ -107,7 +107,9 @@ The closest point of the convex hull in the all-band proof is $v_I$.
 :END:
 
 Apply the [[file:2026-12-13-onset.org][analytic peak construction]] to the I basis alone. Its constant
-is λ. The residual has height $1-\lambda$ and alternating sign at
+is λ. On this span define $D_I(p)=\sum_{a=1}^J(-1)^a d_{i_a}
+[h^{i_a}]p$. The predictor $p_\lambda=\lambda P_I+O(\lambda^2)$
+has cost $D_I(p_\lambda)$ for small positive λ. The residual has height $1-\lambda$ and alternating sign at
 the sites $z_j(\lambda)=j\pi-\lambda s_jv_{I,j}+O(\lambda^2)$.
 The implicit equations work because the selected value matrix is
 invertible. The last site moves inward if it is an endpoint. Write
@@ -132,7 +134,11 @@ two laws on opposite sets of peaks compatible in *all* N coordinates.
 Equality for I fixes their half-difference on the selected span,
 hence fixes both lists of weights uniquely. The pair attains the
 polynomial upper bound as in the analytic construction, now with
-all observations available. Equality forces any worst pair at T
+all observations available. Explicitly
+\[
+ R=1-\lambda+(1-\epsilon)D_I(p_\lambda).
+\]
+Equality forces any worst pair at T
 onto the same signed peaks and determines its selected moments.
 This proves the result. No uniqueness is implied for the estimator
 on observations outside that pair.

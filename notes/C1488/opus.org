@@ -1,0 +1,105 @@
+#+title: C1488 · Can two vibration spectra predict opposite readings?
+
+* The instrument
+:PROPERTIES:
+:ID: org:01a26e65-3314-74ca-8abd-51474e4ba9df
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+A synthetic vibration recorder keeps normalized power moments of
+frequency from DC through 1 kHz. It discards the spectral bins.
+Ask for the normalized autocorrelation of the signal at a lag of
+one millisecond. Can the stored summary even settle the sign?
+
+Specify the model, including DC. Each independent phase is uniform.
+For a discrete spectrum with masses $p_i$ at frequencies $f_i$ in Hz
+take the real signal
+\[
+ X(s)=\sum_i\sqrt{2p_i}\cos(2\pi f_i s+\phi_i).
+\]
+Averaging over the phases kills cross terms. The product identity
+leaves covariance $\sum p_i\cos(2\pi f_i\tau)$ at lag τ and variance
+one, also for $f_i=0$ with its random constant offset. This is an
+ensemble expectation. Subtracting a run's time mean would remove
+the DC contribution and change the model. Do not use this example
+for prefiltered AC data. No measured field data or sampling law.
+
+Use $h=(f/1000)^2$ and $t=2\pi\,1000\,\tau$ with τ in seconds.
+The stored quantities are $m_i=\sum p_j h_j^i$. Mass is exact.
+Errors are bounds on the reported moments, individually and before
+any change of basis. Separate these from roundoff.
+
+* Three reveals for the same instrument
+:PROPERTIES:
+:ID: org:01a26e65-3314-74ca-8abd-51463fac55e3
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+1. Show two readings $13/64$ and $7/64$, each within $3/64$.
+   Let the visitor drag a lag marker from zero to one millisecond.
+   Reveal the two compatible spectra. A has masses 27/32 at DC
+   and 5/32 at 1 kHz. B has all its power at 500 Hz. At half a
+   millisecond the responses are 11/16 and 0. At one millisecond
+   the exact answers are +1 and −1. The same observation must serve
+   both. No algorithm can guarantee error below one. Show the
+   midpoint observation as the actual moments of the equal mixture.
+2. Add a third power with the same tolerance. The two intervals at
+   that power separate, since $5/32-1/64=9/64>6/64$. More strongly,
+   the [[file:2026-12-13-noise.org][three-site proof]] raises the global saturation threshold from
+   $3/64$ to $15/256$. All compatible responses now admit some
+   worst-case gain over zero. This does not certify their signs.
+   At the original two powers and just below the threshold, use
+   [[file:2026-12-13-onset.org][the local gain formula]] only as an asymptotic.
+3. Reset the horizon to half a millisecond, allow any finite number
+   of powers and set their errors to $9/32$. Compare DC alone with
+   750 Hz alone. Give each degree i the midpoint $(9/16)^i/2$.
+   At the final lag the answers are 1 and $-\sqrt 2/2$. The
+   [[file:2026-12-13-half-cycle.org][line and chord proof]] gives the exact minimax radius
+   $(2+\sqrt2)/4$. Now adding powers at the same accuracy never
+   helps. Make this a separate experiment with clearly reset fields.
+
+* What to compare in Ergodis C1679
+:PROPERTIES:
+:ID: org:01a26e65-3314-74ca-8abd-5145997af097
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+[[file:~/src/ergodis-private/notes/C1679/index.org][C1679]] owns the feasibility decision. Opus owns implementation.
+For real scale, propose a deterministic spectrum with bins
+$j=0,\ldots,B-1$ at $1000j/(B-1)$ Hz. Assign rational weights
+proportional to $1+(j\bmod 17)$, then normalize. Use B=4097,
+65537 and 1048577 with lag grids of 257 and 4097 points from
+zero to one millisecond. These are suggested workloads only.
+
+- If all bins are available, time the exact-input preprocessing
+  separately. Match the same spectrum, requested lags and absolute
+  error. Compare direct cosine sums, cosine transforms on these
+  commensurate grids and reuse of the quadrature rule. The raw sum
+  is a poor sole baseline. Include a second nonuniform grid with
+  squared relative frequencies and compare nonuniform fast transforms
+  where available. Publish any crossover or loss. For known bins an
+  information-theoretic obstruction for unknown spectra does not apply.
+- For a synopsis-only query, let every method read the same prefix.
+  Time construction, repeated evaluation and certification separately.
+  Include the zero and midrange predictions, the best available
+  approximation with a proved uniform remainder and the Gaussian
+  first-missed-moment bound. Give every method the same extra moment
+  when using that sharper bound. Distinguish the quantity being
+  minimized from a certificate for one approximation. Compare
+  exact arithmetic with exact arithmetic and controlled approximations
+  at the same total tolerance.
+- Verify the [[file:../C1453/2026-12-12-finite-time.md][C1453 Jacobi control]] including the size-nine positivity
+  failure. Reject inconsistent exact moments. For observations with
+  reported error intervals, a failed central moment matrix does not
+  rule out a compatible law inside the box. Treat infeasibility,
+  saturation, inconclusive arithmetic and verified error as distinct.
+- For the unknown law use an adversarial pair as a lower certificate
+  and a residual supremum plus coefficient penalty as an upper one.
+  A sampled maximum is insufficient. Show both and the remaining gap.
+  At a tied threshold use [[file:2026-12-13-selection.org][the least critical support]] only in its proved
+  local regime. Numerical continuation alone cannot certify that regime.
+  The half-cycle control has an explicit finite range.
+
+No timings, throughput or implementation readiness are asserted.
+Only replay a recorded competitor beside live WASM when inputs, output
+guarantees, costs, machine details and timing provenance are explicit.
