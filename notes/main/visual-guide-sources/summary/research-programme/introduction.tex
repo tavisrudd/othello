@@ -12,23 +12,24 @@
   pdfsubject={Seven observations on codes, dynamics, statistics, geometry and Ergodis}}
 \pagestyle{empty}
 \newcommand{\mono}[1]{{\color{blue}\ttfamily\fontsize{9}{11}\selectfont #1}}
+\newcommand{\repo}[1]{\href{https://github.com/tavisrudd/#1}{\mono{github.com/tavisrudd/#1}}}
+\def\destination{math-papers-summary}\def\companion{}
 \newcommand{\footer}[1]{\par\begingroup\setlength{\parskip}{0pt}
-  \vspace{14pt}\noindent\href{https://github.com/tavisrudd/math-papers-summary}{\mono{github.com/tavisrudd/math-papers-summary}}\hfill\mono{#1}\par\endgroup}
+  \vspace{14pt}\noindent\repo{\destination}%
+  \companion
+  \hfill\href{https://github.com/tavisrudd/math-papers-summary}{\mono{#1}}\par\endgroup}
 \newcommand{\ruleline}{{\color{rule}\hrule height .8pt}}
 
 
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\color{ink}
-\newcommand{\argument}[1]{{\color{muted}\fontsize{9.5}{11.5}\selectfont\itshape\mbox{#1}}}
-\newcommand{\paneltitle}[2]{\noindent\hbox to \linewidth{%
-  \fontsize{16}{18}\selectfont #1\hskip 6pt plus 1fil\argument{#2}}\par}
-\newcommand{\sub}[2]{\par\paneltitle{#1}{#2}}
+\newcommand{\sub}[1]{\par{\fontsize{16}{18}\selectfont #1\par}}
 \newcommand{\captiontext}[1]{{\color{rule}\hrule height .75pt}\vspace{2mm}{\fontsize{9.5}{11.5}\selectfont\color{muted}#1\par}}
 \newcommand{\leftcol}{\begin{minipage}[t]{.483\textwidth}\raggedright\vspace{0pt}\setlength{\parskip}{6pt}}
 \newcommand{\rightcol}{\end{minipage}\hfill\begin{minipage}[t]{.483\textwidth}\raggedright\vspace{0pt}\setlength{\parskip}{6pt}}
 \newcommand{\finishcols}{\end{minipage}}
 \newcommand{\closingnote}[1]{\vfill\ruleline\vspace{10pt}{\centering\fontsize{13}{16}\selectfont\bfseries #1\par}}
 \newcommand{\link}[2]{\href{https://github.com/tavisrudd/#1}{\textcolor{blue}{\textbf{#2}}}}
-\newcommand{\startplate}[4]{\newpage\def\numplate{#1}\mono{0#1 / #2 / }\link{#3}{#4}\par\vspace{8pt}}
+\newcommand{\startplate}[4]{\newpage\def\numplate{#1}\def\destination{#3}\def\companion{}\mono{0#1 / #2 / }\link{#3}{#4}\par\vspace{8pt}}
 \newcommand{\topic}[2]{{\fontsize{22}{25}\selectfont #1\par}\vspace{4pt}
   {\fontsize{12}{14}\selectfont #2\par}\vspace{11pt}\ruleline\vspace{13pt}}
 \newcommand{\last}[1]{\finishcols\closingnote{#1}\footer{\numplate/7}}
@@ -39,24 +40,51 @@
 \begin{document}\fontsize{11.5}{14}\selectfont
 \mono{RESEARCH PROGRAMME / MATHEMATICS AND COMPUTATION}\par\vfill
 \leftcol
-\vspace{10mm}
+\vspace{29mm}
 {\fontsize{36}{40}\selectfont The Hidden Structure\\of Hard Problems\par}
 \vspace{3mm}{\fontsize{15}{19}\selectfont How much can we forget and still\\get the right answer?\par}
 \vspace{5mm}\mono{Tavis Rudd / December 2026}
 \rightcol
-\makebox[\linewidth][r]{\argument{exact example}}\par
-\centering\input{icosa.tex}\par\vspace{2mm}
-\raggedright\captiontext{Opposite vertices of an icosahedron give six axes. The rings pick out one pair in this projection. The sixty rotations act on the six axes just as the symmetries of a certain error-correcting code act on its six positions.}
+\centering
+% Fix the top point in the first triple. Its two companions run through
+% the ten pairs among the other five vertices. The second triple is forced.
+\begin{tikzpicture}[line cap=round,line join=round]
+\foreach \a/\b/\c/\e/\f [count=\k from 0] in {
+ 1/2/3/4/5,1/3/2/4/5,1/4/2/3/5,1/5/2/3/4,2/5/1/3/4,
+ 2/4/1/3/5,2/3/1/4/5,3/4/1/2/5,3/5/1/2/4,4/5/1/2/3}{
+ \begin{scope}[shift={({90-36*\k}:4.59)}]
+  \foreach \j in {0,...,5}\coordinate (v\j) at ({90-60*\j}:1.02);
+  \draw[muted!25,thin] (0,0) circle(1.02);
+  \filldraw[fill=blue!9,draw=blue,line width=1.05pt] (v\c)--(v\e)--(v\f)--cycle;
+  \fill[red,opacity=.085](v0)--(v\a)--(v\b)--cycle;
+  \draw[red,line width=1.05pt](v0)--(v\a)--(v\b)--cycle;
+  \foreach \j in {0,\a,\b}\fill[red](v\j)circle(2.55pt);
+  \foreach \j in {\c,\e,\f}\filldraw[draw=blue,fill=white,line width=1.1pt](v\j)circle(2.25pt);
+ \end{scope}}
+% Profile after the six-sample guide, plate 4. Vertical and horizontal scales differ.
+\begin{scope}[shift={(0,-.91)},scale=.568]
+ \foreach \sgn in {-1,1}{
+  \begin{scope}[xscale=\sgn]
+   \path[fill=blue!6] (0,0)--(0,3.58) .. controls (.83,2.94) and (1.9764,2.23) .. (1.9764,1.66)
+     .. controls (1.9764,1.09) and (3.85,.30) .. (5,0)--cycle;
+   \draw[blue,line width=1.3pt] (0,3.58) .. controls (.83,2.94) and (1.9764,2.23) .. (1.9764,1.66)
+     .. controls (1.9764,1.09) and (3.85,.30) .. (5,0);
+  \end{scope}}
+ \draw[muted!55](-5.2,0)--(5.2,0);
+ \draw[red,densely dotted,thick](0,0)--(0,3.58);
+ \fill[red](0,3.58)circle(6pt);
+\end{scope}
+\end{tikzpicture}\par\vspace{3mm}
+\raggedright
+{\fontsize{11}{14}\selectfont There are ten ways to split six readings into two groups of three. These patterns turn up at the peak of the skewness density, sketched here, and again as the ten singular points of the Segre cubic.\par}
 \finishcols\vfill
-\ruleline\vspace{10pt}
-{\fontsize{13}{16}\selectfont The codebook is gone. Someone kept the check readings for just the hardest errors.\\
-With those few readings we can write the codebook again, up to a change of coordinates.\par}
+\ruleline
 \footer{A visual guide in seven plates}
 
 \startplate{1}{Finite geometry}{clebsch-rigidity}{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus}
-\topic{Erase the six points. Keep what their lines miss.}{Here is the code from the cover. Each of the six positions leaves its own telltale pattern on three checks.}
+\topic{Erase the six points. Keep what their lines miss.}{One error-correcting code can be recognized from its hardest errors alone. To see why, follow the three checks on a word of six letters.}
 \leftcol
-\sub{The hardest errors}{exact example}
+\sub{The hardest errors}
 Change one letter. As the size of the error varies, the three readings scale together, so we can mark its direction by a single point. Allow up to two changes and we can reach the whole line joining the two points.
 \begin{drawing}[6.55]
 \begin{scope}[shift={(1.28,1.24)},scale=.46]
@@ -79,7 +107,7 @@ Change one letter. As the size of the error varies, the three readings scale tog
 \end{drawing}
 \tagline{Arithmetic is modulo eleven. Read $y$ to the right and $z$ upwards from zero. The strip is $[0:1:z]$ followed by $[0:0:1]$. The rings trace $xz=y^2$. No three squares are collinear in this arithmetic.}
 \rightcol
-\sub{Why twelve is so special}{local argument}
+\sub{Why twelve is so special}
 Of the 133 points, the rings alone need three changes. Could we have guessed how many there would be? Each of fifteen lines covers ten places besides its endpoints. Now count the overlaps.
 \begin{drawing}[4.28]
 \foreach \x/\a in {1.4/0,4.8/1,8.2/2}{
@@ -99,10 +127,10 @@ The rings trace a parabola, with one point at infinity. Since a nonsingular coni
 \last{The shape of the twelve holes singles out one code up to permuting and rescaling its positions.}
 
 \startplate{2}{Dynamics}{conference-noise-metastability}{Noise Chooses Six States: Barrierless Switching of Ten Kuramoto Oscillators}
-\topic{A landscape with thirty level paths}{Ties between equally good corrections reveal a pattern of signs called a conference matrix. A larger one turns up in a system of clocks.}
+\topic{Noise picks six states out of a continuum}{Ties between equally good corrections reveal a pattern of signs called a conference matrix. A larger one turns up in a system of clocks.}
 \leftcol
-\sub{Thirty roads, all at the minimum}{illustration}
-The six positions give way to ten clocks. Nine identical oscillators sit on a grid. Those in the same row or column attract, the others repel. A tenth attracts all nine.
+\sub{Thirty paths, all at the same energy}
+Nine identical oscillators sit on a square grid. Pairs in a common row or column attract. The other pairs repel. A tenth attracts all nine.
 \begin{drawing}[6.5]
 \foreach \x in {0,1,2}\foreach \y in {0,1,2}{
 \draw[blue!45,thin](.65+\x,2.2)--(.65+\x,4.2)(.65,2.2+\y)--(2.65,2.2+\y);}
@@ -122,7 +150,7 @@ The six positions give way to ten clocks. Nine identical oscillators sit on a gr
 \tagline{Ignore a common rotation. At each black dot every oscillator is in step or half a turn out. The red paths join one pair of these states. Only the black dots are junctions.}
 Pick any two of the six states. There are two ways to travel between them without once leaving the lowest energy. Why, then, should the system linger at the ends?
 \rightcol
-\sub{Where would a little noise take you?}{local argument}
+\sub{Where would a little noise take you?}
 Noise explores a neighbourhood of each minimum. A quadratic energy confines a coordinate to width $\sqrt{\varepsilon}$. A quartic one allows $\varepsilon^{1/4}$, much wider when the noise strength $\varepsilon$ is small.
 \begin{drawing}[4.94]
 \foreach \j in {0,...,8}{
@@ -147,9 +175,9 @@ The junction wins by a factor of order $1/\sqrt{\varepsilon}$. A separate calcul
 \last{Noise selects six states by volume. Switching takes time of order $\varepsilon^{-3/2}$ even though the barrier is zero.}
 
 \startplate{3}{Statistics}{skewness-k3}{A K3 Period for the Density of Sample Skewness at Zero}
-\topic{A corner where we might expect a smooth curve}{Another place to look for crowding is near a perfectly balanced sample. Take six independent readings from the same normal distribution.}
+\topic{The exact height of a statistical corner}{Take six independent readings from the same normal distribution. How often do they balance almost perfectly?}
 \leftcol
-\sub{Three above, three below}{illustration}
+\sub{Three above, three below}
 Subtract the sample mean and divide by the root mean square of the six deviations. The average cube of the resulting numbers is the skewness $G$. A smooth bell curve gave us the readings. Yet the density of $G$ has a sharp corner at zero.
 \begin{drawing}[4.55]
 \draw[muted,thin,->](.55,.56)--(11.42,.56)node[right]{$G$};
@@ -166,7 +194,7 @@ Subtract the sample mean and divide by the root mean square of the six deviation
 
 There is a curious stillness at $(1,1,1,-1,-1,-1)$. Move the six numbers a little, keeping their sum zero. All six squares are $1$, so to first order the sum of cubes changes by three times the change in the sum. That is zero. All twenty arrangements leave their mark at the same place.
 \rightcol
-\sub{How high is the corner?}{local argument}
+\sub{How high is the corner?}
 To find the height $d$ we have to look at the whole set of samples of skewness zero. Its geometry leads to a K3 surface. Comparing two integrals leaves just one uncertainty. For the expression $D$ below, $R=(d/D)^{24}$ must be a power of two with integer exponent.
 \begin{drawing}[3.6]
 \draw[muted,thin,->](.45,1.5)--(11.55,1.5)node[right]{$R$};
@@ -181,12 +209,13 @@ The certified interval in red admits just one power of two. So $R=1$, and the he
    =\verm{0.68910\ldots}.
 \]}
 \tagline{Here $\chi(a)$ is the Kronecker symbol $\bigl(\frac{-120}{a}\bigr)$. The number line is drawn to scale.}
-\last{Between half and two there is only one power of two. A rough bound has fixed an exact value.}
+\last{Twenty balanced arrangements explain the corner. A K3 period gives its exact height.}
 
 \startplate{4}{Algebraic geometry}{cubic-stabilization-m1}{One-Stabilization Irrationality and Hodge Conservation for Fano Threefolds}
-\topic{How many spare variables does a cubic need?}{Pair each of our twenty arrangements with its negative. The ten pairs mark the ten singular points of the cubic threefold of zero skewness.}
+\def\companion{\quad\repo{cubic-stabilization-irrationality}}
+\topic{What changes between one spare variable and two?}{Pair each of our twenty arrangements with its negative. The ten pairs mark the ten singular points of the cubic threefold of zero skewness.}
 \leftcol
-\sub{A trace that survives the first step}{from the paper}
+\sub{A trace that survives the first step}
 Now take any smooth complex cubic threefold $X$. It has no reversible parametrization by rational functions. Give each point a projective line of its own. Might that extra freedom make the product rational?
 \begin{drawing}[5]
 \foreach \x/\y in {1.6/2.5,5.65/3.33,5.65/1.67}{
@@ -202,7 +231,7 @@ If the fourfold were rational, it would have to match the count for projective s
 
 The paper settles this question for all seventeen families of smooth complex Fano threefolds of Picard rank one. The eight rational families stay rational. The other nine stay irrational.
 \rightcol
-\sub{A whole family comes together}{exact example}
+\sub{A whole family comes together}
 Watch four cubics in a family with parameter $t$. Even with a spare variable, no two can be turned into one another by reversible rational substitutions. Give each a second and all four become rational.
 \begin{drawing}[5]
 \foreach \x/\t in {1.35/5,4.45/7,7.55/11,10.65/13}{
@@ -218,8 +247,8 @@ The companion \link{cubic-stabilization-irrationality}{Two-Variable Rationalizat
 \startplate{5}{Arithmetic geometry}{sym5-griffiths-density}{Infinite-Dimensional Symmetric-Fifth Griffiths Groups for Almost All Elliptic Curves over $\mathbb Q$}
 \topic{One small prime and an inexhaustible supply of cycles}{A single prime told two cubics apart. A different prime gives us a glimpse of the geometry of five copies of an elliptic curve taken together.}
 \leftcol
-\sub{An elliptic curve with 21 points}{exact example}
-We can start with a curve small enough to draw point by point. Work modulo $23$. Twenty points fit in the square. One more lies at infinity.
+\sub{Twenty points and one at infinity}
+Modulo $23$, the whole curve is small enough to draw point by point. Notice how the dots come in pairs, one above the other.
 \begin{drawing}[6.27]
 \begin{scope}[shift={(.75,.77)},scale=.23]
 \draw[muted,thin](0,22.5)--(0,0)--(22.5,0);
@@ -239,7 +268,7 @@ We can start with a curve small enough to draw point by point. Work modulo $23$.
 
 Some algebraic cycles are invisible in cohomology. How many remain distinct if we allow them to move in algebraic families? The Griffiths group measures what survives.
 \rightcol
-\sub{How the exceptional set shrinks}{local argument}
+\sub{How the exceptional set shrinks}
 The point count tells us where to look. A separate computer-assisted calculation detects a nonzero class. Following related curves along chains of degree-three maps produces arbitrarily many independent classes.
 
 The prime $23$ has company. At $23$ and $47$, the paper gives conditions each covering one eighth of rational $j$-invariants ordered by height.
@@ -260,9 +289,9 @@ For a positive proportion of primes $q$ at least $1/(q+1)$ is covered. The sum o
 \last{For almost every elliptic curve over $\mathbb Q$ by height, even the symmetric-fifth part of this group is infinite-dimensional.}
 
 \startplate{6}{Coding theory}{compositional-recovery}{Exact Compositional Transfer of Bounded Linear Recovery}
-\topic{The second-cheapest way to mend a word}{Back at the codebook, there is a danger in keeping too little. Suppose we wrote down only the cheapest way to repair each bit.}
+\topic{The second-cheapest way to mend a word}{Return to error-correcting codes. What goes wrong if we keep only the cheapest way to repair each bit?}
 \leftcol
-\sub{Four copies of each bit}{exact example}
+\sub{Four copies of each bit}
 Someone has made four copies of each of two bits $u$ and $v$, and four copies of their sum. The top left copy is lost. Each surviving box shows the price of reading it.
 \begin{drawing}[5.96]
 \foreach \y/\t in {4.75/u,3.04/v,1.33/{u+v}}{
@@ -279,7 +308,7 @@ Someone has made four copies of each of two bits $u$ and $v$, and four copies of
 \end{drawing}
 \tagline{Each pair has been copied again, so the row falls into two pairs. Adding the bits you have read is free. Here $1+1=0$.}
 \rightcol
-\sub{The other two rows suffice}{visual proof}
+\sub{The other two rows suffice}
 At first a single coin buys the neighbour. Cover that box with a finger. Another copy of $u$ would cost four coins. We can do better.
 \begin{drawing}[4.16]
 \node[blue]at(2.34,3.37){one coin};
@@ -293,16 +322,16 @@ At first a single coin buys the neighbour. Cover that box with a finger. Another
 \node[muted,right]at(8.67,1.36){$v+v=0$};
 \end{drawing}
 \tagline{One coin now buys either $v$ or $u+v$. Neither determines $u$ on its own. The two together do, so two coins are necessary and sufficient.}
-Two boxes with identical price tags proved useful together because their contents differed. Two copies of $v$ would have been useless.
+If both one-coin boxes held $v$, even buying both would tell us nothing about $u$.
 
 That observation travels well. Keep each price beside the function a block can supply. The paper proves that in a chain of codes these tables can be combined in any grouping, right down to the repair instructions.
 \last{The price tells us which repair is cheapest. The label tells us whether the repair will fit.}
 
 \startplate{7}{Research software}{ergodis}{Ergodis}
-\topic{A theorem finds its way into a tool. What comes back?}{The tables of repair costs were among the first things built into Ergodis. They suggest a question we can put to the tool itself.}
+\topic{A theorem finds its way into a tool. What comes back?}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine} written in Rust. It began with a question. How cheaply can we recover a missing bit?}
 \leftcol
-\sub{From mathematics to Ergodis}{from the paper}
-Ergodis is an exact solver. Its recovery compiler can take a code apart, price the repairs in each piece and put them together again. When a helper fails, ask for another repair. Back comes an equation you can check in the original bits.
+\sub{From mathematics to Ergodis}
+A price alone tells us too little. We need to know which bit or sum of bits it buys. \link{ergodis}{Ergodis} keeps these labels as it combines repairs across a code. Ask how to replace a lost bit and it gives back an equation you can check by hand.
 \begin{drawing}[6.03]
 \node[blue,font=\large]at(6,5.12){Mathematics};
 \node[red,font=\large]at(6,.85){Ergodis};
@@ -311,12 +340,12 @@ Ergodis is an exact solver. Its recovery compiler can take a code apart, price t
 \node[blue,align=center]at(3.87,3.04){rules for\\combining\\repairs};
 \node[red,align=center]at(8.12,3.04){examples\\and independent\\checks};
 \end{drawing}
-\tagline{Can two encoders produce exactly the same set of binary words and still differ in the cost of a repair? In the solver's \link{ergodis/blob/main/examples/data/f4-scalar-separation.json}{four-element field example}, the costs in the same outer code are one and two.}
+\tagline{In the solver's \link{ergodis/blob/main/examples/data/f4-scalar-separation.json}{four-element field example}, two encoders produce exactly the same set of binary words. Fit them into the same outer code and one repair costs twice as much as the other.}
 \rightcol
-\sub{From Ergodis back to mathematics}{from the paper}
-On a product of elliptic curves, one can ask whether a class in cohomology comes from an algebraic cycle. If we insist on whole-number coefficients, even dividing an answer by two can get us into trouble.
+\sub{From Ergodis back to mathematics}
+An unexpected use turned up on products of elliptic curves. Which integral Hodge classes come from algebraic cycles? A construction that gives twice the desired class can leave the original question open.
 
-The paper proves that every integral Hodge class in codimension at most four is algebraic, however many curves we take. Ergodis helped with exploration and gave a second way to check a finite calculation in the appendix.
+In \textbf{codimension at most four}, every such class comes from a cycle, however many curves we take. Ergodis helped explore the problem and gave us a second way to check a calculation in the appendix.
 \begin{drawing}[4.57]
 \node at(6,4.05){same binary matrices};
 \foreach \x/\t in {2.53/{PARI/GP},9.47/{Ergodis}}{
@@ -326,5 +355,5 @@ The paper proves that every integral Hodge class in codimension at most four is 
 \node[red,font=\large]at(6,.74){262 ranks agreed};
 \end{drawing}
 \tagline{\link{elliptic-integral-hodge}{The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves}. The \link{elliptic-integral-hodge/tree/main/verification}{independent replay} checks ranks on shared inputs. No proof in the paper depends on Ergodis.}
-\last{When two repairs cost the same, can the solver discover for itself which distinction it must remember?}
+\last{Can a solver learn to spot what it can safely forget?}
 \end{document}

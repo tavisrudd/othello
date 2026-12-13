@@ -9,8 +9,17 @@ import tempfile
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("action", choices=("check", "update"))
 args = parser.parse_args()
-url = "https://github.com/tavisrudd/math-papers-summary"
-count = 8
+footers = [
+    ("math-papers-summary",),
+    ("clebsch-rigidity",),
+    ("conference-noise-metastability",),
+    ("skewness-k3",),
+    ("cubic-stabilization-m1", "cubic-stabilization-irrationality"),
+    ("sym5-griffiths-density",),
+    ("compositional-recovery",),
+    ("ergodis",),
+]
+count = len(footers)
 with tempfile.TemporaryDirectory() as work:
     tmp = Path(work)
     for _ in range(2):
@@ -26,9 +35,19 @@ with tempfile.TemporaryDirectory() as work:
     pdf = tmp / "guide.pdf"
     info = subprocess.check_output(["pdfinfo", pdf], text=True)
     links = subprocess.check_output(["pdfinfo", "-url", pdf], text=True)
-    linked = {int(row.split()[0]) for row in links.splitlines() if row.rstrip().endswith(url)}
-    if not re.search(rf"^Pages:\s+{count}$", info, re.M) or linked != set(range(1, count+1)):
-        raise SystemExit(f"Check page count and repository links: {linked}")
+    if not re.search(rf"^Pages:\s+{count}$", info, re.M):
+        raise SystemExit("Unexpected page count")
+    targets = {(int(cols[0]), cols[-1]) for row in links.splitlines()
+               if (cols := row.split()) and cols[0].isdigit()}
+    text = subprocess.check_output(["pdftotext", "-layout", pdf, "-"], text=True)
+    for page, repos in enumerate(footers, 1):
+        footer = text.split("\f")[page - 1].strip().splitlines()[-1]
+        for slug in repos:
+            url = f"github.com/tavisrudd/{slug}"
+            if url not in footer or (page, "https://" + url) not in targets:
+                raise SystemExit(f"Missing footer or link on page {page}: {url}")
+        if (page, "https://github.com/tavisrudd/math-papers-summary") not in targets:
+            raise SystemExit(f"Missing portfolio link on page {page}")
     subprocess.run(["pdftoppm", "-r", "180", "-png", pdf, tmp / "page"], check=True)
     pages = Path("pages")
     expected = [pages / f"page-{n}.png" for n in range(1, count + 1)]
