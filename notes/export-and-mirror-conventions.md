@@ -208,6 +208,14 @@ For a repository with multiple manuscripts append `__` and the similarly
 normalized PDF stem to each ID. Review the subject assignments and rendered
 diagram separately. The checker compares the recorded categories.
 
+Keep `papers/summary/GUIDES.md` in step with each new visual companion.
+Link the guide PDF and its manuscript, including secondary guides. Run
+`python3 papers/scripts/check_summary.py --refresh` to recompute the
+portfolio header and refresh existing DOI and deposit fields from the
+paper READMEs. The command validates the proposed changes before writing.
+Keep dates of specific mathematical revisions attached to their historical
+citations. The refresh does not advance them to the latest release.
+
 `papers/summary/` is the authority for the public portfolio summary published at
 `~/src/math-papers/math-papers-summary`. Edit it there and nowhere else; the
 mirror is downstream like any other. Every paper export updates the summary

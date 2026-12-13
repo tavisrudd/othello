@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from check_summary import audit
+from check_summary import audit, guide_errors, refresh
 
 
 class PortfolioTest(unittest.TestCase):
@@ -38,6 +38,28 @@ flowchart LR
 
     def test_nested_companion_counts_but_software_does_not(self):
         self.assertEqual(audit(self.readme, self.abstracts, self.sources), ([], {"Area": 2}, 1))
+
+    def test_refresh_does_not_redate_historical_citations(self):
+        history = "[independent proof](https://doi.org/10.5281/zenodo.98)"
+        readme = self.readme.replace("2 manuscripts", "42 manuscripts") + history
+        abstracts = self.abstracts.replace("first release", "Originally published")
+        updated = refresh(readme.replace("zenodo.12", "zenodo.99"),
+                          abstracts.replace("2026-01-01", "2025-12-31"), self.sources)
+        self.assertEqual(updated[0], self.readme + history)
+        self.assertEqual(updated[1], abstracts.replace("Originally published", "First public deposit"))
+        self.assertEqual(refresh(*updated, self.sources), updated)
+
+    def test_guide_coverage_and_paper_pairing(self):
+        root = self.sources["two-papers"]
+        folder = root / "visual_proof"
+        folder.mkdir()
+        (folder / "guide.pdf").touch()
+        summary = root / "summary"
+        repo = "https://github.com/tavisrudd/two-papers/blob/main/"
+        row = f"[Guide]({repo}visual_proof/guide.pdf) · [Paper]({repo}one.pdf)\n"
+        self.assertEqual(list(guide_errors(row, summary, self.sources)), [])
+        for bad in ("", row * 2, row.replace("one.pdf", "missing.pdf")):
+            self.assertTrue(list(guide_errors(bad, summary, self.sources)))
 
     def test_drift(self):
         for old, new, diagnostic in [
