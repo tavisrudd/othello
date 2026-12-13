@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1484
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 launch, Ergodis C1648 and C1479 case 2. Tavis requests statistics, proofs first, visual guides and private editorial preparation.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e2e-ef96-761b-ba4f-8bc1e320874c
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 23:55]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1484 — Verify paired randomization bounds and prepare the statistical decision paper and demo
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e2e-ef96-761b-ba4f-8bc0f7e522a7
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+[[file:../C1480/ergodis-inventory.org][C1480 statistics]] · [[file:../C1479/examples.org][paired retrieval evaluation]] ·
+[[file:~/src/ergodis-private/notes/C1648/index.org][Ergodis C1648]] · [[file:~/Downloads/statistical-structure-packet.zip][research packet]], §2.
+Tavis requested development of the statistics papers in EV order,
+with rigorous proofs, visual explanations and notes for Opus.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e2e-ef96-761b-ba4f-8bbfc014c94c
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+Own notes/C1484/ for private mathematical development, evidence and
+editorial assessment. Keep Ergodis code and demos untouched. Require
+a calibrated brief, author scope decision and a mathematical result
+worth a paper before moving to papers/. No performance or priority
+claims from a count of states.
+
+* TODO Verify paired randomization bounds and prepare the statistical decision paper and demo
+:PROPERTIES:
+:ID: org:01a26e2e-ef96-761b-ba4f-8bbe668f6208
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+1. Check the conditional tail proof, including ties, finite lattice
+   effects, extremal records, and conditioning on the design.
+2. Derive and test sharper bounds and monotone refinement. Compare
+   the mathematics with relevant existing work before pitching it.
+3. Replay the synthetic example with exact endpoints and a distinct
+   observed-score example. Give Opus honest comparison controls.
+4. Prepare a brief and visual argument with explicit review gates.
