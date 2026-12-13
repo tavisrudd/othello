@@ -1,0 +1,84 @@
+#+title: C1532 · The exact plan arrives one dispatch late · 13 December 2026
+
+* Two decisions before noon
+:PROPERTIES:
+:ID: org:01a270a4-546a-76cc-86b7-47c2ff1c10af
+:ADDED: [2026-12-13 Sun 11:22]
+:END:
+
+Keep [[file:shift.org][the four-resource shift]], including the mandatory inspection,
+the hard no-miss rule, d=1/32 per job crossing noon and the 1/16
+allowed loss. Split morning dispatch into two ticks. A₂ must be
+bound on tick zero. Other morning choices remain open until tick
+one, when the emergency flag H becomes known.
+
+Add two explicitly priced outside options for B alone. At tick
+one B can finish that morning on a separate lane for 3/64.
+Alternatively a guaranteed standby can finish it in the afternoon
+for 1/32, also paying the ordinary deferral charge. Neither
+uses local capacity. Fees are synthetic loss inputs, payable only
+on use. Include them in the objective of *both* solvers.
+
+Start the full exact solve in the background. Protect the time
+and resources to check and issue the approximate assignment.
+If E is ready and verified before the first cutoff, use the
+original shift optimum. Bind A₂ to 3, later A₁ to 2, A₃ to 4
+and B to 1. Carry C. Cost is 2/64 for either flag. This remains
+optimal because avoiding all deferrals requires outside service
+costing more than d.
+
+* Timeout and optimal correction
+:PROPERTIES:
+:ID: org:01a270a4-546a-76cc-86b7-47c13644dff3
+:ADDED: [2026-12-13 Sun 11:22]
+:END:
+
+On timeout bind A₂ to 2. The checked fallback finishes A₁ on 1
+and A₃ on 3 and carries B,C. Use local afternoon service for
+both if H=0 and standby for B if H=1. Costs are 4/64 and 6/64.
+Both satisfy all deadlines and the gap is at most 4/64=1/16.
+The standby guarantee and execution reserve must already be
+valid when A₂ is committed.
+
+At tick one the locked A₂ forces A₁ to 1. Neither B nor C can
+run locally this morning. C must cross noon. This proves the
+following exhaustive continuation comparison.
+
+- H=0. Local afternoon capacity suffices. Carry both for 4/64.
+  Early outside service would cost 5/64.
+- H=1. Inspection, emergency and C exhaust afternoon resource 1.
+  B requires outside service. Morning service costs 5/64 in total
+  versus 6/64 for standby. Dispatch B externally now.
+
+The correction saves 1/64 in the heavy case. The remaining loss
+of 3/64 relative to timely E in that case is irrecoverable.
+If H remains hidden at the second decision and its conditional
+probability is p, minimize expected loss by choosing early service
+when \(5<4+2p\), with indifference at equality. A worst-case
+criterion chooses early service. If the flag will be known and
+a correction is otherwise unavailable, its expected saving over
+fallback is p/64 before incremental compute and checking charges.
+
+* Reject stale replay
+:PROPERTIES:
+:ID: org:01a270a4-546a-76cc-86b7-47c047177adb
+:ADDED: [2026-12-13 Sun 11:22]
+:END:
+
+The old exact witness assigns A₁ to 2, now occupied. Applying
+its uncommitted rows overbooks resource 2 by one. If rejecting
+that conflict consumes the outside morning option, the checked
+heavy fallback costs 1/64 more than fresh recourse. The late
+answer supplies a bound on the original problem. To claim a
+current optimum, fix committed rows, debit their loads, insert
+observations and verify a matching feasible continuation and
+bound on that residual problem. The two rows above can be cached.
+Price this direct comparison against any second search.
+
+Remove both outside options and take H=1. The same locked prefix
+leaves two jobs for one spare afternoon unit. Exactly one misses
+even with unlimited computation. With these options absent from
+the outset, the timeout action is inadmissible under the hard
+contract. If they disappear after commitment, report invalidation
+of the reserve assumption. No stale or fresh certificate creates
+capacity.
