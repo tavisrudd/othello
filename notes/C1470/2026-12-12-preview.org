@@ -1,0 +1,109 @@
+#+title: C1470 · Journeys through the atlas
+#+date: 2026-12-12
+
+Private preview for Tavis. [[file:index.org][C1470]] stays STARTED for review.
+[[file:../C1469/editorial-brief.org][Portfolio brief]]. Local authority only. Implementation =8fd856432=,
+compared with =247ea613f=. The mirror, publication and shared inventory
+remain with the parent.
+
+* Reading the map
+
+Open these directly in Firefox.
+
+- =file:///home/tavis/src/othello/papers/summary/docs/index.html#papers=
+- =file:///home/tavis/src/othello/papers/summary/docs/index.html#r0=
+- =file:///home/tavis/src/othello/papers/summary/docs/index.html#q4=
+- =file:///home/tavis/src/othello/papers/summary/atlas/atlas.pdf= (Objects on
+  pages 14–19, Questions on 20–27, the same two examples on 14 and 24).
+
+Six objects or ideas and eight questions make 14 reading paths with 41
+stops, including Ergodis as software. The order follows a mathematical
+question. It makes no claim about the order of discovery. Each drawn
+window uses the original geography and paper coordinates. Towns, letters
+and titles open the source repositories. Online, expand a headline for
+the individual result. In print, follow the blue catalogue number beside
+a title to its regional entry. The atlas download retains its own target.
+
+The six objects and eight questions keep their existing fragment IDs.
+Each journey gets one continuous curve and an arrow per leg. The site
+uses a crop of the finished PDF for each path. The full map, region
+overlays, sites and headline source are unchanged. In =atlas.py= the
+manuscript ID indexes =url= for both editions. Links retain that ID even
+where the destination coincides. That lookup is the place to change
+destinations if individual sites go live.
+
+* Why these stops
+
+Evidence comes from the public =papers/summary/= catalogue, =ABSTRACTS.md=
+and =THREADS.md= at the comparison revision. Numbers below are atlas sites.
+The regional question references stay separate from the stops. A reader
+can follow the change in question without attributing the first result
+to the other stops or to the surrounding region.
+
+- =#r0= and =#q4=. “The Six-Point Icosahedral Carrier” and “Why the Skewness
+  Density Has a Corner”. The ten splits index oscillators. They explain
+  no dynamics. In the sample problem the real Segre cubic itself returns.
+  Its nodes account for the corner, while the height needs the whole level.
+- =#r1= through =#r3=. “The Six-Point Icosahedral Carrier” and the linked
+  abstracts. Distinguish the conic missed by chords from a conic through
+  the original points, the order-six matrix from its larger relative, and
+  the two triples in the pencil from one another.
+- =#r4= and =#q1=. “Elliptic Curves and Level Three” and entries 09, 12,
+  13 and 15. The height comparison is a draft numerical result. The
+  isogeny tower takes up a cycle again, independently of the height puzzle.
+- =#r5= and =#q2=. “From Sample Skewness to Feynman Integrals” and entries
+  24–27. Counting branches is the common method. The transfer within the
+  sunset series uses the closed order and then a lattice calculation.
+  The final test requires distinct subset sums and excludes the opening
+  equal-sum example.
+- =#q0= and =#q3=. Entries 01–02 and 27–28. One extra variable fails for
+  every smooth complex cubic threefold. Two suffice for a particular
+  family. In statistics the slopes and the height are different problems.
+- =#q5= and =#q6=. “Mechanisms Shared across Areas” and entries 45, 41,
+  47 and 48. The two reconstructions use different pair data. The quantum
+  code result actually invokes the rigidity theorem.
+- =#q7=. Entry 49 and README “Research Software”. The paper determines
+  what a block retains. Ergodis uses the composition laws to recover a
+  cheapest repair.
+
+* Verification
+
+All new test files and browser profiles used =/tmp/journeys.7juuZEyn/=.
+These scratch files are local conveniences. The atlas regeneration and
+link checks live in the committed generator.
+
+- =make -C notes/main/visual-guide-sources/summary/atlas check= passed
+  after update. =git diff --check= and =c check= passed. The final PDF
+  SHA-256 is =bd1c1cc79b5d119c98a71489e314ed28bbf41bbc628eb943462d1b32ecfe8ff9=.
+- Firefox at 1340 × 844 and in a 390 × 844 frame, using the existing
+  =/tmp/white-atlas.qKeJHf/envff=. All 23 views at each width, 273 rendered
+  repository anchors per width including software. Verified catalogue
+  identities, link targets, map hits, title and headline correspondence,
+  overflow, keyboard selection and focus, Escape, zoom and fit, disclosure,
+  next, regional question and return. WebDriver touch passed for navigation,
+  zoom, fit and a stop. The click was intercepted locally to inspect its
+  destination. No live remote availability check. Recheck with
+  =python /tmp/journeys.7juuZEyn/fire.py all= after sourcing the environment.
+- Independent =uv run --no-project /tmp/journeys.7juuZEyn/audit.py= matched
+  49 manuscript IDs to 45 active repositories including three shared
+  roots. All 352 manuscript annotations point to those roots. Seven
+  software links, 27 portfolio links and 375 internal annotations checked.
+  The atlas download and catalogue link are separate. The audit compared
+  stop prose and full titles with PDF text, mapped towns to source
+  coordinates and sampled each leg at 101 points for clearance.
+- All 27 landscape A4 pages rendered in colour and grayscale at 1600 px,
+  inspected as contact sheets with separate map and browser reviews.
+  Checked page sequence, metadata, link bounds and contrast. Three tight
+  label clearances found by sampling were corrected before the final pass.
+  Scratch renders are in =color/= and =gray/=, Firefox examples in
+  =r0-desktop.png=, =r0-phone.png=, =q4-desktop.png= and =q4-phone.png=.
+- =papers/scripts/visual_accordion.py papers/summary/README.md= passed.
+  The parent summary Makefile expects =guide.pdf= and =pages/= at the
+  private source directories and stops at a missing =guide.pdf=. Both
+  guides passed its unchanged =make check= in =/tmp/journeys.7juuZEyn/guides/=
+  with links to the authoritative renders under =papers/summary/visual_proof/=.
+- =papers/scripts/check_summary.py= reports one external mismatch.
+  =punctured-conic-reconstruction= is active in =papers/repositories.toml=
+  but absent from the portfolio. The same checker passed in scratch
+  with the inventory at =247ea613f= and the current 49 manuscripts.
+  Coordinate that addition separately before publication.
