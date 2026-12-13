@@ -1,0 +1,187 @@
+#+title: C1488 · Astra independent referee report
+#+date: 2026-12-13
+
+* Cold report as delivered before calibration
+:PROPERTIES:
+:ID: org:01a26e52-837a-71cc-9ff3-81052d6d9ab7
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+#+begin_example
+**Cold referee report on 78a92493e, notes/C1488/2026-12-13-noise.org**
+
+1. **Summary and contribution.** The natural audience is readers in approximation theory, optimal recovery and moment problems. The question is when bounded coordinatewise errors in a finite raw-moment prefix permit two probability laws with opposite extreme cosine responses. The paper reduces unit minimax error to finite separation at alternating extremal sites. A support reduction gives a test over sparse interpolants. In the last band it constructs explicit adverse laws and obtains the sharp uniform asymptotic for the common tolerance.
+
+2. **Significance and scope.** The strongest feature is the combination of an exact criterion for unequal tolerances, including zeros, and an explicit exponential scale with its prefactor. The result detects the onset of any improvement. It says little about the size of that improvement or sampling requirements. These limits are well stated. I have not evaluated originality against the literature.
+
+3. **Correctness.** I found no counterexample or substantive proof gap. The endpoint contraction preserves compatibility at the pair level. Compactness justifies the strict alternative. The separating margin and the two factors of two in the fixed-time example are correct. The support reduction terminates even when dropping a column reduces the rank of earlier constraints, since the set of tight sites only grows and the support only shrinks. At \(K=1\) the first two regimes exhaust all times. At \(N=1\) the last-band answer reduces to \(\delta_*=(\pi/T)^2/2\), as forced by the two point masses. At \(\Gamma=1\) interpolation gives the claimed signed discrepancies even with exact coordinates. The central-binomial calculation uses variance \(N/2\). Multiplying the two prefactors gives \(1/\sqrt{2\pi N}\) for \(P(-1)\) at \(a=1\), and the derivative gives the claimed \(-\theta\pi/2\) after inversion. The uniform remainder is justified up to the open upper endpoint. At that endpoint a new site appears and the noiseless regime takes over.
+
+4. **Exposition and organization.** The progression from minimax reduction through interpolation and explicit examples to the asymptotic is effective. The numerical example makes the measurement convention easy to check. The transition from sparse feasibility to a single interpolant in the last band is particularly clear.
+
+5. **Major comments.** None.
+
+6. **Minor comments.**
+   - Lines 236–237 overstate necessity. The endpoint argument needs invariance of the allowed discrepancy set under \(d_i\mapsto s^i d_i\) for \(0\le s\le1\). Raw coordinate boxes suffice, as do other sets such as Euclidean balls. Say that the argument *uses* this contraction property. An invertible basis change with the error set transported exactly preserves the problem.
+   - Lines 154–156 understate a general fact. Every midpoint observation used here is realized by the half-mixture of its two laws, simultaneously in every observed degree. This also removes the incidental division-by-zero issue of the two-moment formula at zero mass away from the origin.
+   - Lines 94–96 could simply say “Freeze all currently zero coefficients. The constant term is positive since \(p(0)\ge1\).” At lines 104–106, explicitly count tight sites and lost terms to avoid any concern about rank after deletion.
+   - State \(K\in\mathbb N,\ K\ge1\) explicitly. In the binomial example the even-index law has response \((-1)^K\), so the roles reverse for odd \(K\). The present “opposite” is correct.
+
+7. **Recommendation.** Accept after minor revision as a private mathematical note. The theorem, constants and examples withstand scrutiny. The sole overstatement concerns the necessity of the error model in the closing discussion. No new proof is needed.
+#+end_example
+
+* Calibrated second pass
+:PROPERTIES:
+:ID: org:01a26e52-837a-71cc-9ff3-8104d26354a8
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+I then read the [[file:index.org][C1488 card]], [[file:../C1453/2026-12-12-finite-time.md][finite-time note]] and
+[[file:../C1453/2026-12-12-approximation-audit.md][approximation comparison]]. The two C1453 files agree with revision
+78a92493e. This is an independent analytic check. I did not replay the
+Jacobi programs or recheck the cited PDFs, historical search or priority.
+
+** Contribution and scope
+:PROPERTIES:
+:ID: org:01a26e52-837a-71cc-9ff3-8103612efea7
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+The card asks what a moment prefix alone certifies. The distinction
+between a bound for every law and a lower bound against arbitrary
+laws is essential. All upper bounds apply to the stated walk and
+sphere after scaling. The lower bounds allow laws outside either
+family. For example, two known equal steps have a fixed return law,
+so their model-specific information radius is zero even at the
+unrestricted saturation time. The comparison properly assigns general
+duality, alternation and principal quadrature to existing theory.
+Its unresolved band question concerns the earlier §§1–5. Section 6
+resolves the simultaneous all-laws band. No priority conclusion follows.
+
+** Correctness of the finite-time claims
+:PROPERTIES:
+:ID: org:01a26e52-837a-71cc-9ff3-8102bf0d5c5e
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+1. Support and units (§1). The triangle inequality gives the walk
+   upper endpoint one, approached by aligned angles. Its lower endpoint
+   can be positive for an overweight step. For the cubic set
+   \(u_i=x_i/\sqrt{w_i}\). Weighted mean zero and second moment one
+   make the constraint gradients independent. At an extremum the
+   \(u_i\) solve a common quadratic with leading coefficient three.
+   Both roots occur. For positive-root mass \(p\), they are
+   \(\sqrt{(1-p)/p}\) and \(-\sqrt{p/(1-p)}\). Their weighted third
+   moment is \((1-2p)/\sqrt{p(1-p)}\), strictly decreasing with
+   derivative \(-1/[2(p(1-p))^{3/2}]\). A lightest singleton realizes
+   the maximum, and negation realizes the minimum. The sphere for
+   \(n\ge3\) is connected and its uniform measure has full support.
+   Thus its continuous cubic fills the stated closed interval.
+   The crude bound follows also from \(\sum |x_i|^3\le1\).
+   Physical time \(\tau\) corresponds to \(t=B\tau\). For three equal
+   weights \(B=1/\sqrt2\), so with two supplied moments the common
+   quadrature bracket holds for \(|\tau|\le\sqrt2\,z_2\).
+
+2. Gaussian recovery and recurrence (§1). With at least M support
+   points the size-M Gram matrix is positive definite. For exactly
+   M points the monic nodal product is orthogonal. Otherwise the
+   sign-change argument forces M distinct interior roots. Division
+   and Lagrange squares give exactness and positivity. At earlier
+   rank loss a zero-norm polynomial confines every representing law
+   to its roots. In that case use the recovered support polynomial
+   for the recurrence, or any monic degree-M multiple if retaining
+   the symbol \(\pi_M\). The eventual width claim holds for the
+   atomic output moments. After shifting indices, every positive
+   atom forces a distinct root of each shift polynomial obtained by
+   collecting a power of the index. The largest exponential dominates
+   successively. A zero atom drops out after index zero.
+
+3. Constants (§2). Subtracting the monic square gives the missed
+   moment with positive sign. The normalized integral for \(F_k\)
+   has successive cosine-series coefficient ratio
+   \(-1/[(2j+2)(2j+2k+1)]\), agreeing with the differentiated series
+   after extracting the stated factor. Hermite division by \((2M)!\)
+   cancels the derivative numerator. This gives \(d_M/(4M)!\)
+   multiplying \(t^{4M}\), attained to leading order. The shifted
+   monic Chebyshev norm is \(2^{1-2M}\). Half endpoint weights in
+   the discrete cosine sum annihilate modes 1 through \(2M-1\),
+   giving equality for its square \(2^{2-4M}\). The continuous
+   arcsine average halves that value. At \(M=1\) these are exactly
+   variances \(1/4\) and \(1/8\). At \(M=8\) the arcsine norm is
+   \(2^{-31}\). Decreasing only moment 16 by \(2^{-30}\) changes
+   that square integral to \(-2^{-31}\), preserving the size-eight
+   principal block as claimed in §5.
+
+4. Bracket and sharp endpoint (§§2, 6). The series ratio gives the
+   stated oscillator for \(s^K F_K(s)\). Positivity and positive
+   slope persist to \(\sqrt{K(K-1)}\) by convexity. Over the next
+   quarter period the sine kernel and initial slope exclude a first
+   zero even at the right endpoint. Eventual positive lower bound
+   on the oscillator coefficient forces a first zero, simple by
+   uniqueness away from zero. Through that zero \(f_t^{(K)}\ge0\)
+   for even K. Gaussian interpolation has a square factor and
+   Lobatto has a square times \(h(h-1)\), giving opposite signs.
+   The modified rule needs moments through \(2M-3\) of the weighted
+   measure, hence \(2M-1\) of the original for \(M\ge2\).
+   Endpoint positivity tests have degree \(2M-1\). Smaller interior
+   support of size \(r<M-1\) uses a vanishing nonnegative polynomial
+   of degree \(2r+2\le2M-2\). For \(M=1\) Lobatto is the endpoint
+   chord. For every \(t>z_K\) place \(M+1\) distinct masses within
+   a closed interval where \(t\sqrt h\) lies just beyond the simple
+   zero. All Gaussian nodes and all remainder arguments stay there.
+   At least one support point is off-node, making the integrated
+   remainder strictly negative. This refutes universal simultaneous
+   bracketing immediately, without resolving any fixed prefix.
+
+5. Exact minimax (§§3, 5). The signed binomial sum is
+   \(2(-1)^K\sin^{2K}(t/(2K))\) in even-minus-odd order. Both laws
+   normalize to one, and matching uses \(2(K-1)<2K\). Interpolation
+   at shifted Chebyshev zeros gives \(2^{1-2K}T^{2K}/(2K)!\).
+   Interpolation of the at most K extremal signs below threshold and
+   compactness give strict improvement. At \(K=1\) half-range gives
+   the quoted sine square. For \(L=\log(1/\epsilon)\), the sine chord
+   yields \(L\le2K\log(\pi K/T)\). The split at \(K=L\) is valid.
+   The factorial estimate yields \(2(eT/(4K))^{2K}\), with leading
+   factor four for the Gaussian version. Increasing the absolute
+   constant absorbs either since \(L\ge\log2\), and even rounding
+   preserves the order. The comparison's even symmetrization and
+   Chebyshev substitution give the same approximation space.
+   Symmetrized frequency quadrature matches through degree \(4M-1\)
+   including the odd moments by cancellation.
+
+6. Noise and interval output (§§4, 6). The compact symmetric convex
+   hull represents the signed unit ball after projection. Separation
+   at height \(r+\eta\) forces positive last coefficient by comparison
+   to the feasible point of height r. The box support contributes
+   exactly \(\sum\delta_j|c_j|\). Mass zero gives each Jordan part
+   mass at most one half, so doubling and common padding recover two
+   probabilities with twice the discrepancies and response difference.
+   This checks the normalization also for zero tolerances. Pointwise
+   midpoint envelopes are Lipschitz on each nonempty observation
+   fibre. Scaling the power by \((t/T)^2\) confirms the endpoint for
+   raw boxes, independently of choosing an estimator. At zero time
+   the exact answer is one and the error is zero.
+
+** Major and minor comments, editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e52-837a-71cc-9ff3-8101e1084ec5
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+No major mathematical issue emerged. Keep the cold report's minor
+changes. Specify the support polynomial convention in the rank-deficient
+case and qualify “no useful time information” in §5 as a worst-case
+uniform statement. Some prefixes, such as exact zero first moment,
+already determine the law.
+
+A counterexample makes the basis caveat concrete. Measure \(h\) with
+tolerance \(1/2\) and \(h^2-h\) exactly. At \(\pi\) the atoms at zero
+and one share admissible data and give opposite responses. At
+\(\sqrt2\pi\) only atoms at zero and \(1/2\) can give those extremes.
+Their exact coordinates are zero and \(-1/4\), so compactness forces
+strict endpoint improvement. The interval radius stays one.
+
+Accept the private mathematics after minor clarification. The calibrated
+scope supports the sharp support bound, the common bracket and its
+endpoint, the information threshold, and the noisy criterion. It leaves
+numerical stability, model-specific necessity, performance and priority
+outside the verdict.
