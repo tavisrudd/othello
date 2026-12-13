@@ -1,0 +1,181 @@
+#+title: C1492 · Searching only the necessary count partitions
+#+date: 2026-12-13
+
+* Cost model
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0b10e104d73
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+Use the [[file:2026-12-13-binomial.org][binomial reconstruction theorem]]. There are $N=m+1$ counts,
+numbered $0,\ldots,N-1$. Let $W(i,j)$ denote its maximum mass for
+the half-open block $[i,j)$, $0\le i<j\le N$. A block query returns
+this value on the given probability interval $[a,b]$. Count these
+queries and real additions, comparisons and divisions separately
+from the cost of evaluating a block. For the center, also count
+single-crossing root queries on a monotone interval.
+
+If r is the smallest number of blocks attaining the radius R, we
+can recover the optimal ratio and a witnessing partition with
+$O(Nr\log(2N))$ block queries and elementary real operations.
+The prefix budgets need $O(N\log(2N))$ further such work. Recovering
+the attaining law from those budgets needs only $O(N)$ scalar
+crossing queries and $O(N)$ individual probability evaluations.
+All operations refer to exact values. Comparing algebraic numbers,
+isolating roots and evaluating binomial sums can be expensive.
+These bounds do not count bit operations or give a timing forecast.
+
+* Why the favored cut moves right
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0b086c7bc92
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+For $i\le j<k\le l$ the weights satisfy
+\[
+ W(i,k)+W(j,l)\ \ge\ W(i,l)+W(j,k).                           \tag{1}
+\]
+Take u maximizing the outer block and v maximizing the inner block.
+If $u\le v$, evaluate the left pair at u and v respectively. Moving
+the right extra block $[k,l)$ from u to v cannot decrease its mass.
+In fact each of its column modes lies at or above $k/m$ and the
+inner maximizer is at most $(k-1)/m$ before clipping. If the lower
+constraint forces it higher then $u=v=a$. For $u>v$ evaluate the
+left pair at v and u respectively. The left extra block $[i,j)$
+cannot lose on moving from u to v by the reflected argument.
+Empty extras give equality. This proves (1) even with clipping.
+
+Put $V_h(j)$ equal to the best weight of a partition of $[0,j)$
+into h blocks and $V_h=V_h(N)$. Use $V_1(j)=W(0,j)$.
+For $h\ge2$ and $j\ge h$,
+\[
+ V_h(j)=\max_{h-1\le i<j}\{V_{h-1}(i)+W(i,j)\}.
+\]
+The largest maximizing cut i is nondecreasing in j. Indeed a later
+cut's advantage over an earlier one is nondecreasing by (1), and
+new cuts enter only on the right. Compute the middle output of a
+range by scanning its permitted cut interval. Use the winning cut
+as the upper cap for the outputs to the left and the lower cap for
+those to the right. Intersect with the feasible cuts at every scan.
+At each recursion depth the intervals have disjoint interiors, so
+their total length including shared endpoints is $O(N)$. There are
+$O(\log(2N))$ depths. Save predecessors for the winning path.
+
+* Stop at the first nonincrease
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0af5b30dcfe
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+The values $V_h$ are concave in the integer h. To see this, take
+maximizing paths of lengths $h-1$ and $h+1$ edges from 0 to N,
+with cut positions $x_i$ and $y_i$ starting at index zero. For
+$2\le h<N$, choose the first $i\ge1$ with $x_i\ge y_{i+1}$.
+It exists since $x_{h-1}=N>y_h$. Then
+\[
+ x_{i-1}\le y_i<y_{i+1}\le x_i.
+\]
+Replace the outer and inner edges by $x_{i-1}\to y_{i+1}$ and
+$y_i\to x_i$, exchanging the suffixes. Both paths now have h
+edges. Their combined weight cannot fall by (1). Hence
+$2V_h\ge V_{h-1}+V_{h+1}$.
+
+If $(V_{h+1}-1)/(h+1)\le(V_h-1)/h$, the next increment
+$V_{h+1}-V_h$ is at most the current ratio. Every later increment
+is at most that much too. No subsequent ratio can be larger.
+Thus the first nonincrease or reaching N suffices. This proves the
+claimed layer count. Each optimal block supplies an ordered maximizing
+parameter, and their union path attains the radius. Two equal adjacent
+parameters would permit merging their blocks without reducing weight,
+strictly increasing the positive ratio. Thus the path has $r-1$
+gaps. In particular for unrestricted bias the [[file:2026-12-13-wide.org][wide-window law]] gives
+$r\sim\pi\sqrt m/(2\sqrt{\log m})$. The query count in that regime
+is $O(m^{3/2}\sqrt{\log m})$.
+
+* Get all prefix budgets after learning R
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0ae17c632db
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+Use $D_0=0$ and $D_j=\max_{i<j}(D_i+W(i,j)-R)$, so
+$D_j=A_{j-1}$ in the inclusive indexing of the binomial theorem.
+Compute $D_1,\ldots,D_N$ from left to right. Maintain the upper
+envelope of available candidates on the unprocessed integer indices
+as intervals in a deque. Break ties toward the larger cut. By (1)
+the winner index is nondecreasing. The candidate for cut zero
+initially owns every position. After processing j, delete this
+position at the front, dropping its interval if empty. Insert the
+new candidate j on positions $j+1,\ldots,N$ if any remain.
+
+Against each existing candidate the new one wins a suffix, hence
+it wins a suffix against their maximum. Remove complete last intervals
+when it wins at their left ends. On the first remaining last interval
+test its right end. If it wins there use binary search for the first
+win and truncate. Otherwise only the removed intervals are replaced.
+Append the new nonempty suffix, if any. Every complete deletion occurs
+once per inserted candidate and at most one binary search occurs per
+insertion. This gives the asserted prefix cost.
+
+* The center has an ordered list of entry times
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0ad22c07d1d
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+In the finite envelope (2) of the binomial proof introduce candidates
+$G_j(v)=A_j-F_v(j)$ on $[e_j,b+1]$, where
+$e_j=\min(b,\max(a,j/m))$. Include the constant zero with index
+$-1$ and domain starting at a. Eligibility at exactly b can be
+extended to every column. The maximizing rows for any prefix all
+lie at or before b and its charge less terminal mass is bounded by
+$E(b)$ by the same union argument. For $i<j$ the difference
+\[
+ G_j(v)-G_i(v)=A_j-A_i-P_v([i+1,j])
+\]
+is nondecreasing on their common domain, using $A_{-1}=0$ here
+and inclusive counts on the right. Indeed all these columns are
+on their declining sides or on the linear extension. Entering
+domains have increasing left endpoints. The largest winning index
+therefore only increases.
+
+Insert candidates by increasing j, storing winner intervals and
+their left endpoints on a stack. The new candidate can win only
+a suffix starting no earlier than $e_j$. Pop an entire final
+interval if its start is eligible and the candidate wins there.
+If the stack remains, compare on the eligible part of its last
+interval. If that part is empty it contributes no new wins. If
+the candidate wins throughout that part the switch is at $e_j$.
+If it wins only at the right or beyond a crossing, solve for the
+first tie there. Otherwise its suffix consists only of the popped
+part. Use one-sided limits when an interval is open on the right
+and discard isolated endpoints of zero integration length.
+Each insertion needs at most one partial comparison after all
+complete pops. Each crossing involves one block mass at a fixed
+level, on its monotone branch or its linear continuation. The
+stack uses a linear number of root and endpoint comparisons.
+Endpoint comparisons may require evaluation of a block probability
+at a specified parameter, in addition to its maximum. Count these
+also as $O(N)$ block evaluations.
+
+When a sweep over the final intervals first reaches an index at
+least i, record its starting point $v_i$. Formula (3) gives
+$q_i=P_{v_i}(i)$ by integration down to zero at $b+1$. If the
+index is never reached put $q_i=0$. On zero envelope pieces the
+only ties that could start a column prematurely have zero derivative
+throughout that piece, changing no integral. This proves the
+construction cost.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e9a-e292-7257-98ea-f0ac0556af23
+:ADDED: [2026-12-13 Sun 01:52]
+:END:
+
+One inequality proves both monotone cut motion and the first valid
+stopping point. A separate monotonicity in the exit coordinate lets
+the decoder skip all pairwise root lists. A faster search does not
+make the algebraic primitives cheap. A representative comparison
+must charge block evaluations, all precision escalation near ties,
+interval certification and the final decoder. No implementation is
+part of this proof.
