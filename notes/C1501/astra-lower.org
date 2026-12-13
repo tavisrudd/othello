@@ -1,0 +1,112 @@
+#+title: C1501 · Astra referee report on lower.org
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f979e667980b
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+I reviewed notes/C1501/lower.org at 4c5313544. For every fixed n≥2
+the first n+2 population moments of squared radius have two regular
+fits over a nonempty open set. Both fits have n distinct positive
+squared lengths and strictly positive unequal noise eigenvalues.
+The two supports are disjoint. The next moment separates these fits.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f978ca230db3
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+The construction rules out identification even after excluding ties,
+zero lengths and degenerate covariance. It also rules out uniqueness
+almost everywhere in the observed prefix. The open set can depend on n.
+At n=3 the result supplies the lower half of a possible six-moment
+theorem. Global sufficiency and estimation risk remain separate issues.
+This report assesses the proof only.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f977bd3e3641
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+The directional Gaussian variance is (s+(v−w)cos(2θ))/2. At argument
+2√u its exponential average gives exactly exp(su)f(tu²). The series
+identity follows from (u∂_u)²f=uf. The raw-to-Y diagonal is
+1/((j!)² j b_j). The first n+1 rows differentiated in (s,x) have
+determinant ∏x_i times the ordinary Vandermonde, so t parametrizes
+the fixed-prefix curve. On polynomials of degree below n, evaluation
+against the weights x_i ẋ_i agrees with D_t. Subtracting D_t from
+weighted evaluation on the next two monomials therefore gives the
+negative D_t of their quotient times Q. This confirms both signs in (2).
+
+At the limiting pair the weights are (4,−2). The polynomial q has
+derivative −3z+7 along the curve, giving 14−24/11=130/11. For each
+distant node, R=qS_i−zqS_i/x_i gives the extra inverse power of x_i
+in its velocity. In fact ẋ_i/ε⁴ tends to
+12/(λ_i⁴ ∏_{j≥3,j≠i}(1−λ_i/λ_j)). This finite nonzero limit verifies
+both smallness and eventual motion. All limiting functional evaluations
+involve bounded degrees for fixed n. The implicit function argument
+only uses the extended polynomial at ε=0. The fold itself lies at
+finite nodes with ε fixed before choosing h.
+
+The normalized square root is positive near the fold and the r
+coordinate has derivative one there. At ±h, the residual derivative
+is nonzero by the chain rule. Disjoint inverse neighborhoods can thus
+be chosen, and their common image is open. Odd differences give the
+stated cubic remainders. The strict gaps across different indices
+persist by continuity and those across corresponding indices follow
+from the nonzero velocities. Since the same holds for the J difference,
+all these inequalities persist on a smaller common image. Triangularity
+gives the stated raw moment factor.
+
+For the three-node example I obtain g₁ through g₆ equal to
+1, −1/2, 1/3, −11/48, 19/120, −473/4320. Consequently D_t(z⁴)
+at 11/12 is (1440/473)(11/12)²=110/43. The weights (5,−4,1)
+give moments (2,0,−2) in degrees zero through two. The derivative
+of the product of nodes is 6(5−1+1/9)=74/3 and the sum derivative
+is 10/3. Hence F″=148/3−20/3−144/11=976/33, while
+J′=22−110/43=836/43. The quadratic and linear coefficients in the
+last comparison follow by halving and doubling respectively.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f97626fe7d37
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+The separate stages of finding a critical point and moving with
+the prefix fixed are especially effective. The explicit example
+makes the distinction between a single critical fit and two regular
+fits easy to verify.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f9753431288c
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+None. I found no mathematical gap.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f974bd907684
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+For a wider audience, state explicitly that the exact n chamber is
+a submodel of the at-most-n model in C1474 §4. In the branch argument,
+mention that the two inverse neighborhoods may be chosen disjoint.
+Both points already follow from the text.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ec8-d87e-7713-8a4d-f973577682e0
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+Accept the private lower bound as proved. The strict inequalities and
+regularity give a robust obstruction and the example checks the
+normalizations independently. The suggested clarifications are optional.
