@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1471
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants no #+startup folding controls in our Org files, including overview. Preserve unrelated settings.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 20:20]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 20:23]
+  Note: Removed all 16 startup folding directives at d1060d619. Workspace instructions updated at a02eef5b1. No remaining Org startup controls.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -37,10 +41,15 @@ Remove only startup visibility controls in workspace Org files. Check
 templates and generators, preserve other options and validate the diff
 against the original files. Record the preference in AGENTS.md.
 
-* TODO Remove Org startup folding controls across the workspace
+* DONE Remove Org startup folding controls across the workspace
 :PROPERTIES:
 :ID: org:01a26d6a-eb20-745b-b0e4-af488a3edfcd
 :ADDED: [2026-12-12 Sat 20:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 20:23] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 The initial inventory contained 14 overview and two showall directives.
