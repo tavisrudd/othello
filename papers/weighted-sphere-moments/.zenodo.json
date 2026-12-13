@@ -1,0 +1,26 @@
+{
+  "title": "Survival of Singularities in Weighted Sample Skewness",
+  "description": "We prove that every critical value of the weighted cubic on a centered unit sphere is a singularity of its density. This is the law of standardized skewness for independent Gaussian measurements of a common mean with known relative precisions. As n varies, two contributions at a shared height can cancel for any prescribed positive odd number of successive orders before a term survives. We separate the oscillations of a product of Airy functions on three rays and transfer their multiplicities to the sphere. These multiplicities determine the least differential order of the characteristic function and the least recurrence width of the even moments. Despite generically exponential width, the first n − 1 nonconstant even moments determine the n weights, with quasi-linear arithmetic in both directions.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "sample skewness",
+    "weighted moments",
+    "Gaussian measurements",
+    "critical values",
+    "Airy functions",
+    "stationary phase",
+    "moment recurrences",
+    "inverse problems"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

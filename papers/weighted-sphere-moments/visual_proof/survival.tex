@@ -1,0 +1,477 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={Can two singularities cancel?},
+ pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Survival of Singularities in Weighted Sample Skewness}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/weighted-sphere-moments}{\mono{github.com/tavisrudd/weighted-sphere-moments}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / WEIGHTED SKEWNESS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Can two singularities\\cancel?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{28pt}
+{\sizeat{13}{16}Survival of Singularities in\\Weighted Sample Skewness\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=.72cm,y=1cm,>=Stealth]
+ \draw[secondary,<->] (0,5)--(3,5) node[midway,above] {$3$};
+ \draw[secondary,dashed] (3,4.92)--(3,.55);
+ \foreach \a/\b/\v in {0/3/3,3/4/1,4/5/1,5/6/1,6/16/10}{
+  \draw[secondary] (\a,3.2) rectangle (\b,4.3);
+  \node at ({(\a+\b)/2},3.75) {$\v$};}
+ \filldraw[solidline,fill=blue!10] (0,3.2) rectangle (3,4.3);
+ \node[blue] at (1.5,3.75) {$3$};
+ \foreach \a/\b/\v in {0/1/1,1/2/1,2/3/1,3/6/3,6/16/10}{
+  \draw[secondary] (\a,1.1) rectangle (\b,2.2);
+  \node at ({(\a+\b)/2},1.65) {$\v$};}
+ \foreach \a in {0,1,2}{
+  \filldraw[highlight,fill=red!8] (\a,1.1) rectangle ({\a+1},2.2);
+  \node[red] at ({\a+.5},1.65) {$1$};}
+ \draw[secondary,<->] (0,.4)--(3,.4) node[midway,below] {$1+1+1$};
+ \node[anchor=west,blue] at (3.6,4.96) {one lab reads high};
+ \node[anchor=west,red] at (3.6,.4) {three labs read high};
+\end{tikzpicture}\par\vspace{14pt}\raggedright
+\captionline{\argumentlabel{exact example} Each bar shows the same five
+laboratories in a different order. Width is relative precision. The two
+groups on the left have the same total precision. At their common
+critical value the leading terms cancel.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{GAUSSIAN MEASUREMENTS}{What makes the two groups meet?}
+{Use independent normal readings of one quantity. Their variances are inversely proportional to the five precisions.}
+\begin{panel}
+\sub{Remove the mean and scale}{local argument}
+Normalize the precisions to weights $w_i$ of sum one. Multiplying
+each reading by $\sqrt{w_i}$ makes the noise isotropic. The common
+mean now points along the unit vector $\sqrt w$.
+\begin{fig}
+\draw[axis] (.7,1.1)--(11.25,1.1);
+\draw[axis] (3,0.25)--(3,5.02) node[right] {$\sqrt w$};
+\draw[->,secondary,line width=1pt] (3,1.1)--(9,4.5);
+\draw[other,->] (9,4.5)--(9,1.1);
+\draw[blue,line width=1pt,->] (3,1.1)--(9,1.1);
+\draw[highlight,->] (3,1.1)--(5.25,1.1);
+\draw[secondary] (8.7,1.1)--(8.7,1.4)--(9,1.4);
+\node[anchor=east] at (8.95,4.85) {whitened reading};
+\node[anchor=west] at (9.15,2.85) {project};
+\node[red] at (4.1,.62) {unit direction};
+\node[blue] at (8.05,.62) {residual};
+\end{fig}
+\captionline{\argumentlabel{illustration} A plane through the mean axis
+and one residual. After projection the uniform direction in the
+orthogonal space is the point $(\sqrt{w_i}X_i)_i$.}
+\medskip
+The weighted skewness is $T=\sum_i w_iX_i^3$ on
+\[
+ \sum_i w_iX_i=0,\qquad \sum_i w_iX_i^2=1.
+\]
+The same model works for $n\ge3$ positive weights. Weighting independent, identically distributed readings
+unequally generally gives a different law.
+\end{panel}\hfill
+\begin{panel}
+\sub{Solve for the two levels}{exact example}
+At a stationary point, Lagrange multipliers give $3X_i^2=b+cX_i$.
+There must be two levels. Call the weight at the upper level $p$.
+For both choices on the cover $p=3/16$.
+\begin{fig}
+\draw[axis] (.45,1.2)--(11.4,1.2) node[right] {$X_i$};
+\draw[secondary] (3.3,1)--(3.3,1.4);
+\node[below] at (3.3,1) {$0$};
+\draw[solidline,line width=2pt] (1.8,1.2)--(1.8,4.45);
+\draw[highlight,line width=2pt] (9.8,1.2)--(9.8,1.95);
+\fill[blue] (1.8,1.2) circle(2.6pt);
+\draw[red,fill=white,thick] (9.7,1.1) rectangle (9.9,1.3);
+\node[above] at (1.8,4.55) {mass $13/16$};
+\node[above] at (9.8,2.05) {mass $3/16$};
+\node[below] at (1.8,.98) {$-3/\sqrt{39}$};
+\node[below] at (9.8,.98) {$13/\sqrt{39}$};
+\draw[secondary,<->] (3.3,3.35)--(9.8,3.35)
+ node[midway,above] {distance $13/\sqrt{39}$};
+\end{fig}
+\captionline{Horizontal distances and vertical masses are in reciprocal
+ratios. Multiply each level by its mass and add to get zero.
+The weighted squares sum to one.}
+\medskip
+Write $\lambda=1-2p$. The two levels are
+$(\pm1+\lambda)/\sqrt{1-\lambda^2}$. Cubing and averaging gives
+\[
+ h(\lambda)=\frac{2\lambda}{\sqrt{1-\lambda^2}}
+            =\frac{10}{\sqrt{39}}\quad\text{here}.
+\]
+\end{panel}
+\takeaway{The critical height remembers the mass of the upper group. It forgets how many labs are in it.}
+
+\plate{2}{THE FIRST TERM}{Count directions before adding the arrows}
+{Near the common height, look at the Fourier transform of the density with a smooth cutoff. Take positive time and the sign $e^{itT}$.}
+\begin{panel}
+\sub{The signs of the curvature}{local argument}
+The mean and radius constraints force the weighted displacements
+to sum to zero separately on each level. A block of $l$ entries
+therefore contributes $l-1$ directions.
+\begin{fig}
+\foreach \y/\label in {4.2/{one high},1.55/{three high}}{
+ \node[anchor=west] at (0,\y) {\label};
+ \foreach \x in {3.8,6.8,9.8}{
+  \draw[secondary!55] ({\x-1.1},\y)--({\x+1.1},\y);}}
+\foreach \x/\y in {3.8/4.2,6.8/4.2,9.8/4.2,9.8/1.55}{
+ \draw[solidline,domain=-1:1,variable=\xvar,samples=30] plot ({\x+\xvar},{\y-.75*\xvar*\xvar});
+ \node[above,blue] at (\x,\y) {$-$};}
+\foreach \x in {3.8,6.8}{
+ \draw[highlight,dashed,domain=-1:1,variable=\xvar,samples=30] plot ({\x+\xvar},{1.55+.75*\xvar*\xvar});
+ \node[below,red] at (\x,1.55) {$+$};}
+\end{fig}
+\captionline{\argumentlabel{illustration} Quadratic sections at the two
+points. The constrained Hessian has eigenvalues $+6/s$ on the upper
+block and $-6/s$ on the lower, where $s=\sqrt{1-\lambda^2}$ (§2).}
+\medskip
+The singleton is a maximum, with signature $-3$. The triple is a
+saddle, with signature $+1$. Both have three tangent directions
+and the same absolute Hessian determinant.
+\end{panel}\hfill
+\begin{panel}
+\sub{One eighth-turn per sign}{exact example}
+By stationary phase (§2), each positive direction turns the arrow
+through $+\pi/4$ and each negative one through $-\pi/4$. The common
+size factor is proportional to $t^{-3/2}$.
+\begin{fig}
+\draw[axis] (3.4,2.7)--(8.6,2.7);
+\draw[axis] (6,.2)--(6,5.2);
+\draw[secondary!50] (6,2.7) circle(2cm);
+\draw[highlight,->] (6,2.7)--++(45:2);
+\draw[solidline,->] (6,2.7)--++(225:2);
+\node[anchor=west,red] at (7.65,4.23) {triple\quad$e^{i\pi/4}$};
+\node[anchor=east,blue] at (4.35,1.15) {singleton\quad$e^{-3i\pi/4}$};
+\end{fig}
+\captionline{Remove the common oscillation $e^{iht}$ and divide by
+the common positive amplitude. Each pattern occurs once. The two
+remaining arrows add to zero.}
+\medskip
+Smoothness would require every inverse power to vanish.
+Call $K$ the number of missing powers from the start of the expansion.
+We know only $K\ge1$ so far.
+\end{panel}
+\takeaway{Opposite arrows remove the leading term. To decide smoothness, compare the entire series.}
+
+\plate{3}{THE TRANSFER}{Restore two variables and the integral factors}
+{Write $y_i=m+RX_i$. Restoring the weighted mean $m$ and radius $R$ replaces a constrained integral by one with independent coordinates.}
+\begin{panel}
+\sub{Two choices in every coordinate}{local argument}
+At large positive $\rho$, take the phase $\rho\sum_i w_i f(y_i)$
+with $f(y)=y^3/3-y$. Each integral is now an Airy integral
+with just two stationary points.
+\begin{fig}
+\draw[axis] (.5,2.7)--(11.5,2.7) node[right] {$y$};
+\draw[axis] (6,.3)--(6,5.1) node[right] {$f$};
+\draw[solidline,domain=-2.03:2.03,samples=100] plot ({6+2.4*\x},{2.7+2.55*(\x*\x*\x/3-\x)});
+\draw[other] (3.6,4.4)--(3.6,2.7) node[below] {$-1$};
+\draw[other] (8.4,1)--(8.4,2.7) node[above] {$+1$};
+\fill[blue] (3.6,4.4) circle(2.5pt) node[above=3pt] {$2/3$};
+\draw[highlight,fill=white] (8.3,.9) rectangle (8.5,1.1);
+\node[below,red] at (8.4,.85) {$-2/3$};
+\end{fig}
+\captionline{Exact cubic. Choose the right point for each high reading.
+The total phase divided by $\rho$ is $(1-p)2/3-p\,2/3=2\lambda/3$.}
+\medskip
+Expand the same sum in the restored coordinates:
+\[
+ m^3/3-m+mR^2+R^3 T/3 .
+\]
+Thus the angular time is $t=\rho R^3/3$. Near one selected height $h$,
+the other two variables are stationary at $m=-\lambda$, $R=s$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cover the earlier columns}{local argument}
+Write $C_j$ for angular coefficients and $D_j$ for product coefficients,
+after taking out their phases and leading powers. Each extra correction
+costs at least one power of $\rho^{-1}$.
+\begin{fig}
+\foreach \x/\v in {3/0,5.2/1,7.4/2,9.6/3}
+ \node at (\x,4.95) {$C_{\v}$};
+\foreach \j in {0,...,3}{
+ \node at (.9,{4.02-\j}) {$D_{\j}$};
+ \foreach \k in {0,...,3}{
+ \ifnum\k=\j
+  \filldraw[solidline,fill=blue!8] ({2.24+2.2*\k},{3.64-\j}) rectangle ({3.76+2.2*\k},{4.40-\j});
+  \node[blue] at ({3+2.2*\k},{4.02-\j}) {$a_\j$};
+ \else
+  \ifnum\k<\j \node at ({3+2.2*\k},{4.02-\j}) {$*$};
+  \else \node[secondary] at ({3+2.2*\k},{4.02-\j}) {$0$};\fi
+ \fi}}
+\draw[red,thick,dashed] (1.95,.43) rectangle (6.2,4.64);
+\end{fig}
+\captionline{A row lists the multipliers of the $C_j$. Stars allow
+earlier corrections. If $C_0=C_1=0$, cover the dashed block.
+Row two now reads $D_2=a_2 C_2$.}
+\medskip
+The two-variable Hessian has determinant $-4$ and signature zero.
+Stationary phase contributes $\pi/\rho$. Proposition 4.1 gives
+\[
+ a_j=\frac{\pi |S^{n-2}|s^{n-2}}{\sqrt{\prod_i w_i}}
+       (s^3/3)^{-(n-2)/2-j}>0 .
+\]
+\end{panel}
+\takeaway{The baseline changes from $t^{-(n-2)/2}$ to $\rho^{-n/2}$. The first surviving index stays fixed.}
+
+\plate{4}{THREE RAYS}{Can all the product coefficients vanish?}
+{A single ray distinguishes different frequencies. It leaves the singleton and the triple together. The Airy equation gives two more rays.}
+\begin{panel}
+\sub{Rotate the two lines}{local argument}
+For one weight $a$, the equation $Y''+a^2 zY=0$ is unchanged by
+$z\mapsto\omega z$, $\omega=e^{2\pi i/3}$. On initial slopes
+$Y'(0)/Y(0)$ this is a third-turn.
+\begin{fig}
+\draw[axis] (2.85,2.6)--(9.15,2.6);
+\draw[axis] (6,.2)--(6,5.15);
+\draw[secondary!45] (6,2.6) circle(1.98cm);
+\foreach \a/\txt in {0/{u},120/{\omega u},240/{\omega^2u}}{
+ \draw[solidline] (6,2.6)--++(\a:1.98);
+ \fill[blue] (6,2.6)++(\a:1.98) circle(2.6pt);
+ \node at ($(6,2.6)+(\a:2.58)$) [fill=white] {$\txt$};}
+\foreach \a in {0,120,240}
+ \draw[highlight,->] ($(6,2.6)+({\a+6}:1.98)$) arc[start angle={\a+6},delta angle=107,radius=1.98cm];
+\end{fig}
+\captionline{Normalize a nonzero finite slope $u$ by its length and
+rotate the axes to put it on the right. The orbit has three points.
+A pair cannot contain it.}
+\medskip
+The conjugate waves are independent, so neither has zero or infinite
+slope. No wave line can belong to the pairs on all three rays.
+This forces mixing in both directions. The paper isolates one weight $a$ at a time by averaging against the frequencies $\pm2a$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move one sign at a time}{from the paper}
+Lemma 3.1 turns this mixing into separate one-step moves for each
+distinct weight. Here are the choices from precision 3 and the three
+units, with precision 10 kept low.
+\begin{fig}
+\foreach \x in {0,...,3}{
+ \node at ({3+2.2*\x},.62) {$\x$};
+ \draw[<->,secondary] ({3+2.2*\x},1.95)--({3+2.2*\x},3.6);}
+\foreach \y/\v in {1.6/0,3.95/1}{
+ \node at (1.25,\y) {$\v$};
+ \foreach \x in {0,...,2}
+  \draw[<->,secondary] ({3.4+2.2*\x},\y)--({4.8+2.2*\x},\y);
+ \foreach \x in {0,...,3}{
+  \pgfmathtruncatemacro{\mass}{3*\v+\x}
+  \node at ({3+2.2*\x},\y) {$\mass$};}}
+\draw[solidline] (3,3.95) circle(.34cm);
+\draw[highlight] (9.26,1.26) rectangle (9.94,1.94);
+\node at (6.3,.08) {units selected};
+\node[anchor=west] at (.35,4.91) {threes selected};
+\node[anchor=east,secondary] at (11.5,4.91) {entries give total};
+\end{fig}
+\captionline{Each cell is one occupation. The marked cells share mass
+$3/16$. Following the arrows reaches every cell. A second copy
+accounts for selections including 10.}
+\medskip
+The paper proves that any exact identity would split into individual
+cells. Its proof uses a rational inverse to exclude errors smaller than
+every power. The formal series at each frequency are independent.
+\end{panel}
+\takeaway{No shared height loses its whole series. Plate 3 transfers that conclusion to the sphere.}
+
+\plate{5}{THE FIRST SURVIVOR}{Turn the next arrows into a density}
+{Return to the five labs. The singleton and triple both have mass $3/16$. Compare their reciprocal precisions.}
+\begin{panel}
+\sub{The first odd discrepancy}{from the paper}
+For exactly two occupations whose leading terms cancel, Theorem 5.1
+gives the delay. Compare sums of odd inverse powers in increasing
+order until they differ. A common scale cannot change equality.
+\begin{fig}
+\foreach \y/\p in {4.35/{3},2.7/{1+1+1}}{
+ \node[anchor=east] at (2.15,\y) {$\p$};}
+\draw[solidline,fill=blue!8] (2.55,4) rectangle (3.45,4.7);
+\node[right] at (3.65,4.35) {$1/3$};
+\foreach \x in {0,1,2}{
+ \draw[highlight,fill=red!6] ({2.55+2.7*\x},2.35) rectangle ({5.25+2.7*\x},3.05);
+ \node at ({3.9+2.7*\x},2.7) {$1$};}
+\draw[secondary,dashed] (3.45,3.9)--(3.45,3.16) (3.45,2.24)--(3.45,1.12)
+ (10.65,2.24)--(10.65,1.12);
+\draw[secondary,<->] (3.45,1.4)--(10.65,1.4) node[midway,below] {difference $8/3$};
+\end{fig}
+\captionline{Widths are reciprocal precisions, on one common scale.
+The first powers already differ. Here $K=1$.}
+\medskip
+Why odd powers? The two scalar waves are conjugate. In the logarithm
+of their amplitude ratio the even coefficients cancel. Every odd
+coefficient is nonzero, by the scalar differential equation.\\[6pt]The paper constructs examples with two occupations and arbitrarily large odd delay by matching the early odd sums.
+\end{panel}\hfill
+\begin{panel}
+\sub{The two signs now agree}{exact example}
+Use the relative corrections from §5.1, in units of $i s/(6t)$.
+The singleton contributes $-33/4$ and the triple $31/12$, each
+multiplying its own leading arrow.
+\begin{fig}
+\draw[axis] (2.9,1.25)--(10.8,1.25);
+\draw[axis] (7.6,.35)--(7.6,5);
+\draw[solidline,->,line width=2pt] (7.6,1.25)--(5.125,3.725);
+\draw[highlight,dashed,->,line width=2pt] (5.125,3.725)--(4.35,4.5);
+\node[anchor=west,blue] at (6.65,2.75) {$99$};
+\node[anchor=east,red] at (4.36,3.85) {$31$};
+\node[anchor=east] at (4.1,4.72) {$3\pi/4$};
+\node[anchor=west] at (8.1,1.85) {start};
+\end{fig}
+\captionline{Arrows placed head to tail. Their lengths have ratio
+$99:31$. The common phase comes from turning the first arrow backward
+and the second forward by a quarter-turn.}
+\medskip
+The term at $t^{-5/2}$ survives. By the local Fourier calculation in
+§5.1 the singular part is a positive multiple of
+$(h-x)_+^{3/2}$ modulo twice continuously differentiable functions.
+\end{panel}
+\takeaway{The missing leading term buys one derivative. The density is $C^1$ but fails to be $C^2$ at $10/\sqrt{39}$.}
+
+\plate{6}{ORDER AND WIDTH}{Count the two threes twice}
+{Choose zero or one three, zero through three units and zero or one ten. This gives $D=2\cdot4\cdot2=16$ occupations.}
+\begin{panel}
+\sub{Pair the complements}{exact example}
+List the eight totals below half the full precision. Write their
+complements directly underneath. Selecting none or all gives
+zero radius, so cross out that column.
+\begin{fig}
+\foreach \i/\v in {0/0,1/1,2/2,3/3,4/3,5/4,6/5,7/6}{
+ \pgfmathtruncatemacro{\opp}{16-\v}
+ \node at ({1.55+1.28*\i},4) {$\v$};
+ \node at ({1.55+1.28*\i},1.55) {$\opp$};
+ \draw[secondary,<->] ({1.55+1.28*\i},3.52)--({1.55+1.28*\i},2.03);}
+\draw[secondary,thick] (1.15,1.1)--(1.95,4.45) (1.15,4.45)--(1.95,1.1);
+\foreach \y in {1.55,4}{
+ \draw[solidline] (5.39,\y) circle(.38cm);
+ \draw[highlight] (6.29,{\y-.38}) rectangle (7.05,{\y+.38});}
+\node at (6,4.98) {selected precision};
+\node at (6,.52) {remaining precision};
+\end{fig}
+\captionline{One column per pair of occupations. The two marked
+columns have identical totals. The underlying selections differ.}
+\medskip
+There are fourteen entries left, paired into seven columns.
+The opposite heights have the same square. No selection has
+precision eight, so none has height zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{A double root survives squaring}{from the paper}
+For $m_l=\mathbb E T^{2l}$ consider a polynomial recurrence
+$\sum_j P_j(l)m_{l+j}=0$. Let $p(x)=\sum_j [l^d]P_j(l)x^j$ with $d=\max\deg P_j$. Width measures the span of shifts $j$.
+\begin{fig}
+\draw[secondary] (.72,1.42)--(.72,1.58);\draw[axis] (.45,1.5)--(11.6,1.5) node[right] {$x$};
+\foreach \x/\lab in {{4/15}/{4/15},{36/55}/{36/55},{4/3}/{4/3},{100/39}/{100/39},{36/7}/{36/7},{196/15}/{196/15}}{
+ \fill[secondary] ({.72+.78*\x},1.5) circle(2.4pt);}
+\draw[solidline] ({.72+.78*100/39},1.5) circle(.16cm);
+\draw[highlight] (2.56,1.9) rectangle (2.88,2.22);
+\draw[secondary] (2.72,2.3)--(2.72,3.5)--(4.1,3.5);
+\node[anchor=west] at (4.22,3.5) {$\displaystyle (x-100/39)^2\mid p(x)$};
+\node[below] at (.72,1.3) {$0$};
+\node[below] at (10.91,1.3) {$196/15$};
+\end{fig}
+\captionline{Squared heights on a linear scale. Stacking marks multiplicity.
+Theorem 1.2 and Lemma 6.1 force two factors at one location.
+Six distinct locations alone would give only six factors.}
+\medskip
+For any positive weights, group equal entries with counts $n_j$.
+Put $D=\prod(n_j+1)$ and let $q_0$ count half-mass occupations.
+The minimum differential order of $\phi(t)=\mathbb E e^{itT}$ is
+$D-2$. The minimum shift width is $(D-q_0)/2-1$.
+\end{panel}
+\takeaway{Our five labs require order 14 and width 7. Can four even moments still recover every weight?}
+
+\plate{7}{RECOVERY}{One coefficient comes for free}
+{Suppose we know the sample size and the exact even moments. Undo the centering step and recover a polynomial of the weights.}
+\begin{panel}
+\sub{Undo a triangular calculation}{from the paper}
+In §8, Gaussian averaging expresses a series $G$ as a sum of
+columns $I_j$, each multiplied by a known positive factor times
+$m_j$. Column $j$ starts at power $u^j$ with coefficient one.
+\begin{fig}
+\foreach \i in {0,...,4}{
+ \node at ({3.25+1.78*\i},5.07) {$I_{\i}$};
+ \node[anchor=east] at (1.92,{4.25-.9*\i}) {$u^{\i}$};
+ \foreach \j in {0,...,4}{
+  \ifnum\j=\i
+   \node[blue,draw=blue,minimum size=.65cm] at ({3.25+1.78*\j},{4.25-.9*\i}) {$1$};
+  \else
+    \ifnum\j<\i \node at ({3.25+1.78*\j},{4.25-.9*\i}) {$*$};
+    \else \node[secondary] at ({3.25+1.78*\j},{4.25-.9*\i}) {$0$};\fi
+  \fi}}
+\end{fig}
+\captionline{Read the first five coefficients. Stars denote known
+entries depending only on sample size. Columns beyond $I_4$ cannot
+affect any row shown.}
+\medskip
+The raw series factors as $G=\prod_i A(u/w_i)$. Taking logarithms
+turns products into sums. Here $A$ is the series of one Gaussian cube (§8). Divide each positive-degree coefficient of $\log G$ by its nonzero
+counterpart in $\log A$ to get $\sum_i w_i^{-j}$ for $j=1,\ldots,4$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Use the normalization once}{local argument}
+From these four sums Newton's identities give the first four
+elementary symmetric functions $e_j$ of the reciprocal weights.
+For $Q(u)=\prod_i(1-u/w_i)$ only the last coefficient is missing.
+\begin{fig}
+\foreach \i/\txt in {0/1,1/{-e_1},2/{e_2},3/{-e_3},4/{e_4},5/{-e_5}}{
+ \node at ({1+2*\i},4.32) {$u^\i$};
+ \node at ({1+2*\i},3.45) {$\txt$};}
+\draw[solidline] (.2,2.9)--(9.8,2.9);
+\draw[highlight,->] (9,2.73)..controls(9,1.58)and(11,1.58)..(11,2.73);
+\node[red] at (10,1.45) {change sign};
+\node at (4.75,1.56) {$\displaystyle e_4=e_5\sum_{i=1}^5 w_i=e_5$};
+\end{fig}
+\captionline{Each term of $e_4$ omits one reciprocal from the full
+product $e_5$. Omitting $1/w_i$ multiplies that product by $w_i$.}
+\medskip
+Divide by the leading coefficient. For the labs the monic result is
+\[
+ (u-3/16)(u-1/16)^3(u-10/16).
+\]
+The repeated factor records three labs of equal precision. The
+argument assumes exact moments. In §8, fast changes of polynomial basis give quasi-linear arithmetic in either direction.
+\end{panel}
+\takeaway{For known $n$, the first $n-1$ nonconstant even moments recover all normalized weights with multiplicity.}
+\end{document}
