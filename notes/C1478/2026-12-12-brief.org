@@ -97,7 +97,7 @@ The local revision record below distinguishes further validation.
 - [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route
@@ -345,10 +345,50 @@ explicit isomorphism equations are required. No incidental lead.
 :ADDED: [2026-12-13 Sun 00:24]
 :END:
 
-Independent validation of the revised paper and an independent
-retelling of the guide remain with the coordinator. No unresolved
+The record of independent manuscript comparisons and the
+guide retelling belongs to the coordinator. No unresolved
 correctness objection was raised in the two reports. The cited
 orientation theorem was checked in Shimada. Original chapter access
 was limited as noted above. Public landing link, public summary
 entry, final author checks, export and local mirror checks are
 outstanding. No distribution, mirror, DOI or release authorized.
+
+* Adjudication after independent readings · 13 December
+:PROPERTIES:
+:ID: org:01a26e4e-5810-73a3-9573-b0d5652a786b
+:ADDED: [2026-12-13 Sun 00:29]
+:END:
+
+The coordinating editor retained the revised opening, explicit twist,
+Galois quantifier and corrected count at =2e89caec7=. Where preferences
+differed on §§4–5, both readers wanted the integral index and common
+vector length to stay visible. Terra combined these cues at =8fabf6c17=.
+Section 4 keeps the nineteenth-to-twentieth class motivation, identifies
+the hypergeometric torus and explains why no index remains. Section 5
+points to the common length before the two specializations. The text
+starting with the family equation and the comparison from §5.1 onward
+is unchanged. The 11-page PDF has SHA-256
+=eaf8bf164ac40ba4278e8e0c37b0076b54a286ee75ca1261268aeba811eb4469=.
+Compared all pages by rendered pixels. Only pages 4 and 6 changed.
+Inspected both. The unchanged proofs and evidence, =make update=,
+=make check= and standard disclosure checks pass.
+
+The independent guide reader caught an incorrect base field on plate
+6 at =3f46c0821=. An automorphism over ℚ(√6) fixes √6. The two
+parameters are exchanged over ℚ by negating √6. In =d1d9fec48= the
+guide specifies this automorphism and the isomorphisms over the
+algebraic closure. The quotient model and its form are defined over
+ℚ by =eq:quotient= with the rational polynomials of §2. Plate 5 now
+marks the minus and plus rows and credits §5 for membership in the
+transcendental lattice. These edits affect only the guide. The paper
+already used the correct base field and direction of conjugation.
+
+New guide PDF SHA-256
+=c952915d5520353cbcd3758d0f8b89b29832412aad0be2df8eaea84e2354798a=.
+Only plates 5 and 6 differ in color or grayscale. Inspected both modes.
+All nine regenerated PNGs matched the rebuilt PDF, with only page
+images 6 and 7 changed. The label check again found 16 panels. The
+accordion conversion is idempotent. Rechecked all 17 image instances
+and all thumbnail and return jumps with the fold open and closed in
+Firefox at 1120 and 390 px. The separate independent validation record
+belongs to the coordinator. The private release gates remain in force.

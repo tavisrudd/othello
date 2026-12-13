@@ -59,6 +59,6 @@ release candidate. Publication and DOI decisions remain with Tavis.
 
 Private paper =skewness-k3-five= · [[file:../../papers/skewness-k3-five/main.pdf][manuscript]] · [[file:../../papers/skewness-k3-five/verification/README.md][replay]].
 [[file:astra-review.org][Mathematical report]] and [[file:fable-review.org][literary report]] cover =6de443245=.
-[[file:2026-12-12-brief.org][Charter, issue ledger and checklist]] record the revision =2e89caec7=.
-[[file:README.md][Visual companion and build]] · [[file:visual_proof/five.pdf][guide PDF]] · [[file:demo.org][demo notes]].
+[[file:2026-12-12-brief.org][Charter, issue ledger and checklist]] record the revisions through =8fabf6c17=.
+[[file:README.md][Visual companion and build, d1d9fec48]] · [[file:visual_proof/five.pdf][guide PDF]] · [[file:demo.org][demo notes]].
 Independent validation and author release gates remain open.

@@ -1,7 +1,7 @@
 #+title: C1478 · Show why the scale is exact
 #+date: 2026-12-13
 
-Private demonstration notes for [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]], revision =2e89caec7=.
+Private demonstration notes for [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]], revision =8fabf6c17=.
 Use the [[file:visual_proof/five.pdf][eight plates]] alone. No implementation or new numerical data needed.
 
 * Three moves
