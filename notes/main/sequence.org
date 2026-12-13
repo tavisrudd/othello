@@ -97,16 +97,20 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    population model. [[file:../C1511/sampling.org][Sampling cost]] explains why exact identification
    can still be impractical. Keep the [[file:../C1527/signal.tex][unbounded-noise obstruction]].
    Expanded charter pending. Opus has the precision controls.
-6. Next independent proof · [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence
-   precedents, direct inversion and [[file:../C1528/hardware.org][batched actions]]. Move up on
-   evidence of many independent losses at a fixed fit.
-7. [[file:../C1522/index.org][C1522]] · Check metric entropy for bounded histories before
+6. [[file:../C1525/index.org::*Exact extremum and direct solver · proof and review map][C1525 · Fisher sensitivity]]. The [[file:../C1525/finite.org][equal-area proof]] realizes
+   the exact worst case at every step. Prioritize a separate
+   numerical analysis scope after priority review. Give Opus
+   the [[file:../C1525/direct.org][direct solver]] and [[file:../C1525/audit.org][coverage cost without fitting]].
+7. [[file:../C1530/index.org][C1530 · long-run controller stability]]. Tavis's current
+   question. Connect [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]] to sampled
+   feedback and test how implementation errors accumulate.
+8. Next independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
    bundling the bits result with attention. Preserve the access model.
-8. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
+9. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
    Follow with [[file:../C1515/index.org][C1515]] if a 40-reading erasure demonstration can inform
    purchase decisions. Investigate [[file:../C1513/index.org][C1513]] as a separate paper when
    an aggregate-only multi-site user needs the stronger theorem.
-9. [[file:../C1519/index.org][C1519]] and [[file:../C1517/algorithms.org][other ML and algebra leads]]. Keep the width result.
+10. [[file:../C1519/index.org][C1519]] and [[file:../C1517/algorithms.org][other ML and algebra leads]]. Keep the width result.
    Reopen the teacher application on evidence of independent signal.
    Pairing needs pre-loss commitments, placement a measured cost model,
    and modular rank an instance missed by the simpler control.

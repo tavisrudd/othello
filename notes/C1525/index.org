@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1525
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1523 priority judo. Test exact CG contraction from sharp prior spectrum, including damping and grouped counts.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 11:07]
+  Note: Exact worst CG error for every k, direct controls and sparse sensitivity reviewed. See proof and review map.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Sharp convergence of preconditioned subset Fisher solves
 
 Private proof and comparison in notes/C1525/. Require independent review and retain numerical limitations.
 
-* TODO Sharp convergence of preconditioned subset Fisher solves
+* DONE Sharp convergence of preconditioned subset Fisher solves
 :PROPERTIES:
 :ID: org:01a2700b-0611-73c8-8752-c084304a1ef3
 :ADDED: [2026-12-13 Sun 08:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 11:07] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Use [[file:../C1523/index.org][the spectral comparison]]. Test the sharp iteration envelope, active assumptions and damping. No timing claims.
@@ -48,3 +57,40 @@ Both referee clarifications applied. Check trace-class precedents for
 the rate and determinant refinement before promotion.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Check [[file:../C1528/hardware.org][fixed-weight batching]] against direct solves and tied groups. Report true residuals and serial dependencies.
+
+* Exact extremum and direct solver · proof and review map
+:PROPERTIES:
+:ID: org:01a27096-9efd-76e3-b351-ae9f355b2713
+:ADDED: [2026-12-13 Sun 11:07]
+:END:
+Private comparison complete, 13 December. Recommend a separate
+numerical linear algebra paper if the priority review clears.
+Lead with [[file:finite.org][the exact error at every k]]. The rank restriction of
+one-draw covariance might have improved the general positive
+trace bound. Equal areas show why it cannot. Follow with
+[[file:sharp.org][the matching first two asymptotic terms]] and end with
+[[file:direct.org][the exact direct control]] to distinguish sharp error from work.
+Use [[file:audit.org][the audit sensitivity experiment]] with Ergodis C1675.
+A finite shift of coverage can be priced within 0.054 percent
+from target rates alone in the capped example. Local quadratic
+costs need one block action for relative interval width below
+2^(−32) in exact arithmetic. Neither is a measured speedup.
+
+- Fresh Astra accepted [[file:finite.org][the convex reduction]] at 44d525c15.
+  A second cold read at d1d2d25ba confirmed the all-k realization
+  subject to correcting the power in the derivative to k+1.
+  Corrected both trace regimes at 815d4dc9c. Directed recheck
+  accepted these, the stationarity certificate and fixed-size
+  padding. The integration coefficient remains k+2.
+- Fresh Astra accepted [[file:sharp.org][the two-term estimate]] at 3e3d1404e.
+  Directed recheck confirmed the Fisher separation in e1c73795a
+  and [[file:trace.org][Terra's trace comparisons]] at 4d1a3b32b assuming the cited
+  results. Added the matching order-k loss by the central shift.
+  Credit prior spectral and Krylov results. Partial primary
+  readings leave priority of the extremal results open.
+- Separate fresh Astra reads accepted [[file:direct.org][Sol's direct algorithms]]
+  at 06ecf1cc2 and [[file:audit.org][the sparse bounds]] at 578b52fe4. Setup for the
+  optional inverse includes diagonal recovery. Addressed minor
+  comments in e1c73795a. Precision, conditioning of intermediates
+  and actual demand for multiple right sides remain gates for
+  Opus. No public scope, release or implementation decision.
