@@ -47,3 +47,15 @@ count? Try oversampling and prove the dependence on excess density.
 Seek a converse, including nonlinear or adaptive recovery, or state
 the precise restricted domain. Record any remaining gap and give a
 checkable example for Ergodis C1684. Require independent review.
+
+* Private result and review
+:PROPERTIES:
+:ID: org:01a26ed7-02fb-7739-bb57-be24c6e49f38
+:ADDED: [2026-12-13 Sun 02:58]
+:END:
+
+- [[file:proof.org][Common precision and warped grid]] · [[file:astra-proof.org][Astra review]] · [[file:control.org][C1684 fixture]].
+- [[file:variable.org][Adaptive choices of bits]] · [[file:astra-variable.org][Astra review]].
+- [[file:endpoint.org][The endpoint charge]] · [[file:astra-endpoint.org][Astra review]].
+- [[file:brief.org][Proposed editorial brief]] · [[file:guide.org][Supplemental visual plan]] · [[file:README.md][Private reader route]] · [[file:visual_proof/precision.pdf][Nine-plate guide]].
+- [[file:2026-12-13-disposition.org][Technical dispositions, scope, guide QA, checklist and mystery ledger]].
