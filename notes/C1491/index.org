@@ -83,3 +83,5 @@ applied comparison for Opus. Use a private report if no paper is justified.
   minimax claim over all estimators. [[file:astra-allocation.org][Independent review]] accepted
   the proof. Displayed the normalized second moment as suggested.
   The [[file:example.org][service example]] now evaluates the winning design.
+
+- [[file:guide.org][Guide checks]] · [[file:visual_proof/retention.pdf][Retention in seven plates]] · [[file:README.md][Navigation]].

@@ -122,3 +122,24 @@ Use the revised route only after the five-node proof is checked.
 A possible separate general guide should give distinct panels for
 the common center, sparse interpolation and exact step corrections.
 The four-day problem does not prove an asymptotic rate.
+
+* Private guide · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e8c-f9a3-750a-a319-609dce523a87
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+[[file:README.md][Navigation]] · [[file:visual_proof/retention.pdf][Seven plates]] · [[file:visual_proof/retention.tex][Authoritative source]].
+Read [[file:astra-allocation.org][the review]] with the two proof notes named on plates 3 and 6.
+The new design has an exact lower bound. The varying-precision
+asymptotics are a separate result. The proof assumes a fixed rate
+per customer and worst-case population error, with dates fixed.
+
+- Ran =make update= and =make check= in visual_proof. Fixed a TeX
+  dimension overflow by scaling before multiplication. The isolated
+  rebuild matched the PDF and eight PNGs. Checked metadata, all
+  fourteen labels, numbering, all pages in color and grayscale.
+- Generated the README with visual_accordion.py. Checked idempotence.
+  Firefox at 1120 and 390 pixels loaded the images and followed
+  every thumbnail and return link with both initial fold states.
+- Await an unaided retelling. The landing page and title remain open.

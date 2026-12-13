@@ -1,0 +1,447 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Retention Readings Should We Buy?},
+ pdfauthor={Tavis Rudd},pdfsubject={An Optimal Precision Budget for Day 500}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / correlation-precision}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\wave}[1]{
+ \draw[axis] (.55,2.74)--(11.75,2.74) node[below] {$u$};
+ \draw[secondary,dotted] (1.85,.65)--(1.85,4.84);
+ \draw[secondary,dotted] (11,.65)--(11,4.84);
+ \node[below left] at (1.85,2.74) {$0$};
+ \node[above right] at (11,2.74) {$1$};
+ \foreach \y in {.74,4.74} \draw[secondary,dashed] (.86,\y)--(11.32,\y);
+ \draw[solidline,domain=0:180,samples=180,variable=\t]
+      plot({11-4.575*(1+#1)*(1-cos(\t))},{2.74+2*cos(5*\t)});
+ \foreach \j in {0,...,5}
+  \fill[ink] ({11-4.575*(1+#1)*(1-cos(36*\j))},{2.74+2*cos(180*\j)}) circle (2.4pt);}
+\newcommand{\shiftwave}{
+ \fill[quiet] (.88,.44) rectangle (1.85,5.05);
+ \wave{.10557281}
+ \draw[highlight] (.87,4.74)--(2.92,4.74);
+ \node[red,above right] at (1.84,4.76) {zero slope};
+ \node[below] at (.87,.74) {$-a$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / OPTIMAL RECOVERY}\par\vfill
+\begin{minipage}{.469\linewidth}
+{\sizeat{34}{39}Which retention readings\\should we buy?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}An Optimal Precision Budget for Day 500\par}
+\vspace{12pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.495\linewidth}
+\centering\begin{tikzpicture}[x=1.06cm,y=1.45cm,>=Stealth]
+\shiftwave
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{illustration}\quad
+A shift to the left makes the curve horizontal at zero. That flat
+contact removes an entire reading from the optimal forecast.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE QUESTION}{How many customers will still be here on day 500?}
+{A service stays open if more than $1/80$ of its original customers remain. Its dashboard sells four readings at selectable precision.}
+\begin{panel}
+\sub{Each customer has a rate}{exact example}
+A customer still present at the start of a day stays through it
+with fixed probability $x$. Departures are permanent. Put $u=x^{100}$.
+\begin{fig}
+\foreach \j/\lab in {0/0,1/100,2/200,3/300,4/400,5/500}{
+ \draw[quiet,line width=1pt] (1+2*\j,.76)--(1+2*\j,4.85);
+ \node[below] at (1+2*\j,.69) {\lab};
+ \fill[blue] (1+2*\j,{.8+4*pow(.5,\j)}) circle (2.5pt);
+ \draw[red,thick] (1+2*\j,{.8+4*pow(.25,\j)}) circle (3.6pt);}
+\draw[axis] (.6,.8)--(11.55,.8);
+\draw[solidline,domain=0:5,samples=70] plot({1+2*\x},{.8+4*pow(.5,\x)});
+\draw[highlight,densely dashed,domain=0:5,samples=70] plot({1+2*\x},{.8+4*pow(.25,\x)});
+\node[blue] at (5.6,3.42) {$u=1/2$};
+\node[red] at (2.05,1.22) {$u=1/4$};
+\node[left] at (.75,4.8) {$1$};
+\node at (9,4.52) {fraction remaining};
+\end{fig}
+\captionline{Synthetic population. Each curve accounts for half the starting
+customers. Only the marked days enter the calculation.}
+\vspace{9pt}
+The population fraction after $100i$ days is $c_i=\mathbb E[u^i]$.
+Any probability law on $[0,1]$ is allowed. The hidden two-rate example
+gives $c_5=33/2048$. We have to predict it without knowing the rates.
+\end{panel}\hfill
+\begin{panel}
+\sub{What a bit buys}{exact example}
+A reading $y_i$ comes with $|y_i-c_i|\le 2^{-b_i}$. Choose integers
+$b_i\ge0$ before seeing the readings. Zero lets us skip the day.
+\begin{fig}
+\foreach \j/\d/\v in {0/100/{3/8},1/200/{5/32},2/300/{9/128},3/400/{17/512}}{
+ \node at (1.28+2.55*\j,4.68) {day \d};
+ \node[blue] at (1.28+2.55*\j,3.94) {$\v$};
+ \draw[secondary,->] (1.28+2.55*\j,3.45)--(6,2.43);}
+\node[draw=blue,rounded corners=2pt,inner sep=7pt] at (6,2) {predict day 500};
+\foreach \y/\w/\b in {.55/2.2/b,1.12/1.1/{b+1}}{
+ \draw[solidline,|-|] (6-\w,\y)--(6+\w,\y);
+ \node[left] at (3.3,\y) {$\b$ bits};
+ \fill[ink] (6,\y) circle (2pt);}
+\end{fig}
+\captionline{The four synthetic readings are exact fractions. The two intervals illustrate how an extra bit halves a reading's tolerance.}
+\vspace{9pt}
+Buy the fewest bits guaranteeing $|\widehat c_5-c_5|\le1/256$ for
+every population and every allowed error. We charge for accuracy.
+The contract says nothing about storage, sampling or censoring.
+\end{panel}
+\takeaway{Every extra bit halves one error bar. The four errors have very different effects on the forecast.}
+
+\plate{2}{A FIRST FORECAST}{Forty-three well-placed bits beat forty-four equal ones}
+{Write $C_k(u)=T_k(2u-1)$, where $T_k(\cos\theta)=\cos(k\theta)$. Its absolute value is at most one on $[0,1]$.}
+\begin{panel}
+\sub{Replace the missing power}{local argument}
+The leading term of $C_5$ is $512u^5$. Subtracting $C_5/512$ from
+$u^5$ leaves a polynomial whose average uses only the readings.
+\begin{fig}
+\wave{0}
+\node[left] at (1.6,4.74) {$1$};
+\node[left] at (1.6,.74) {$-1$};
+\node[blue] at (7.82,4.12) {$C_5$};
+\end{fig}
+\captionline{The six equal peaks in absolute value are crucial. Each
+can support an adversarial population on the next plate.}
+\vspace{8pt}
+Averaging and substituting the readings gives
+\[
+ P=\frac{1-50y_1+400y_2-1120y_3+1280y_4}{512}.
+\]
+The curve contributes at most $1/512$ of error. That leaves another
+$1/512$ to cover all four measurement errors.
+\end{panel}\hfill
+\begin{panel}
+\sub{Spend the remaining allowance}{exact example}
+Put $d_i=2^{-b_i}$. In units of $1/512$, the noise costs at most
+$W=50d_1+400d_2+1120d_3+1280d_4$. Aim for $W\le1$.
+\begin{fig}
+\draw[highlight,dashed] (8.1,.43)--(8.1,4.83);
+\node[red,above] at (8.1,4.83) {allowance};
+\foreach \y/\b/\a/\c/\d/\e/\total in {
+ 3.8/{11,11,11,11}/50/400/1120/1280/{2850/2048},
+ 2.25/{8,11,12,12}/400/400/560/640/{125/128},
+ .7/{12,12,12,12}/25/200/560/640/{1425/2048}}{
+ \node[right] at (.44,\y+.57) {$(\b)$};
+ \foreach \l/\r/\col in {0/\a/gold!38,\a/{\a+\c}/blue!22,{\a+\c}/{\a+\c+\d}/gold!68,{\a+\c+\d}/{\a+\c+\d+\e}/blue!55}{
+  \draw[ink,thin,fill=\col] ({.6+(\l)/2048*7.5},\y-.24) rectangle ({.6+(\r)/2048*7.5},\y+.24);}
+ \node at (10.24,\y+.57) {$\total$};}
+\end{fig}
+\captionline{Each bar adds the costs in day order. Equal precision
+spends too much of the allowance on the last two days.}
+\vspace{9pt}
+The second row works. For this particular formula $P$, the worst
+error reaches $(1+W)/512$ by taking $u=1$ with adverse errors.
+Can a different forecast rescue the first row?
+\end{panel}
+\takeaway{An upper bound above the target leaves a question. To rule out every forecast we need two populations.}
+
+\plate{3}{THE OBSTRUCTION}{Two populations give exactly the same dashboard}
+{Let $m_i$ be half the difference of the two populations' $i$th moments. When $|m_i|\le d_i$, both populations can report the midpoint.}
+\begin{panel}
+\sub{Put opposite signs at adjacent peaks}{local argument}
+Take $u_j=(1+\cos(j\pi/5))/2$, $j=0,\ldots,5$. At these points
+$C_5(u_j)=(-1)^j$. First put mass $1/10$ at each end and $1/5$
+inside, with these alternating signs.
+\begin{fig}
+\draw[axis] (.6,2.72)--(11.66,2.72) node[above] {$u$};
+\foreach \j in {0,...,5}{
+ \pgfmathsetmacro{\xx}{6+5*cos(36*\j)}
+ \pgfmathsetmacro{\yy}{2.72+cos(180*\j)*ifthenelse(mod(\j,5)==0,1,2)}
+ \ifodd\j
+ \draw[highlight] (\xx,2.72)--(\xx,\yy);
+ \draw[red,thick] (\xx,\yy) circle (3pt);
+ \node[below,red] at (\xx,\yy-.1) {$-$};
+ \else
+ \draw[solidline] (\xx,2.72)--(\xx,\yy);
+ \fill[blue] (\xx,\yy) circle (3pt);
+ \node[above,blue] at (\xx,\yy+.1) {$+$};
+ \fi}
+\node at (3.6,4.52) {population A};
+\node at (8.48,.93) {population B};
+\end{fig}
+\captionline{Exact starting masses, before the adjustment for noise.
+Twice the positive masses give A. Twice the absolute negative masses give B.}
+\vspace{7pt}
+The signed sum of $C_k$ is zero for $k<5$ and one for $k=5$.
+Indeed the cosine product rule reduces the sums to averages over
+the ten equally spaced angles of a circle.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move the moments to the limits}{from the paper}
+Adjust the masses to set $(m_1,m_2,m_3,m_4)=(-d_1,d_2,-d_3,d_4)$.
+Keep zero total signed mass and signed sum one against $C_5$.
+\begin{fig}
+\foreach \j/\y in {1/4.8,2/3.98,3/3.16,4/2.34}{
+ \node[left] at (1.87,\y) {$c_\j$};
+ \draw[secondary] (3,\y)--(9,\y);
+ \fill[blue] ({6+3*cos(180*\j)},\y) circle (2pt);
+ \draw[red,thick] ({6-3*cos(180*\j)},\y) circle (2pt);
+ \fill[ink] (5.92,\y-.08) rectangle (6.08,\y+.08);}
+\draw[secondary,dashed] (6,1.84)--(6,5.08);
+\node[below] at (6,1.88) {common readings};
+\draw[highlight,<->] (1.55,.54)--(10.45,.54);
+\node[above,fill=white] at (6,.54) {target gap $2(1+W)/512$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Each reading has its own scale. Both error intervals
+reach the black square. The target has no reported value.}
+\vspace{7pt}
+See the six-node certificate in the example note. The four lower cosine modes make the adjustment. They preserve
+the signs if $120d_1+432d_2+576d_3+256d_4\le1$, as in both
+designs. Substitution in $C_5$ gives $512m_5=1+W$. Some error
+must be at least $m_5$, even for a nonlinear rule.
+\end{panel}
+\takeaway{Eleven bits on every day fail the uniform target. An adversary can force the same answer for two incompatible forecasts.}
+
+\plate{4}{A DIFFERENT QUESTION}{Can we decide to keep this service open anyway?}
+{Return to the four readings on plate 1. Eleven bits apiece fail somewhere, but these particular readings need only a lower bound.}
+\begin{panel}
+\sub{Touch the two hidden rates}{local argument}
+For every $u$ between zero and one the product
+$H(u)=u(u-1/4)^2(u-1/2)^2$ is nonnegative. The two squares
+force contact without a change of sign.
+\begin{fig}
+\draw[axis] (1,.83)--(11.45,.83) node[right] {$u$};
+\draw[axis] (1,.83)--(1,4.93);
+\draw[solidline,domain=0:.625,samples=140] plot({1+16*\x},{.83+2600*\x*(\x-.25)^2*(\x-.5)^2});
+\foreach \x/\lab in {1/0,5/{1/4},9/{1/2},11/{5/8}}{
+ \node[below] at (\x,.76) {$\lab$};}
+\foreach \x in {1,5,9}\fill[red] (\x,.83) circle (2.8pt);
+\node[blue] at (5.5,4.32) {$H(u)$};
+\end{fig}
+\captionline{Magnified vertical scale on $[0,5/8]$. Beyond the
+right edge all five factors are positive.}
+\vspace{8pt}
+Average the expanded product and rearrange to get
+\[
+ c_5\ge\tfrac32 c_4-\tfrac{13}{16}c_3+\tfrac3{16}c_2-\tfrac1{64}c_1 .
+\]
+This inequality holds even for customers with entirely different rates.
+\end{panel}\hfill
+\begin{panel}
+\sub{Subtract the worst possible loss}{exact example}
+The right side evaluated on the readings is $33/2048$.
+To cover all errors subtract the sum of absolute coefficients
+times $1/2048$.
+\begin{fig}
+\draw[axis] (.8,1.45)--(11.59,1.45);
+\foreach \x/\t in {1/{1.2},3/{1.3},5/{1.4},7/{1.5},9/{1.6},11/{1.7}}
+ \draw[secondary] (\x,1.55)--(\x,1.35) node[below] {$\t\%$};
+\draw[highlight,dashed] (2,1.59)--(2,4.64);
+\node[above,red] at (2,4.64) {cutoff $1.25\%$};
+\draw[solidline,<->] ({6.76989746},3.15)--({9.2265625},3.15);
+\draw[secondary,dotted] ({6.76989746},1.5)--++(0,1.65);
+\draw[secondary,dotted] ({9.2265625},1.5)--++(0,1.65);
+\node[above] at (8,3.38) {error allowance};
+\node[below] at (6.16,3.06) {floor};
+\node[below] at (9.96,3.06) {estimate};
+\end{fig}
+\captionline{The guaranteed lower bound stays above the service cutoff.
+Both use the starting population as denominator.}
+\vspace{8pt}
+\[
+ c_5\ge \frac{33-161/64}{2048}=\frac{1951}{131072}>\frac1{80}.
+\]
+The adversary on plate 3 can choose a different set of readings.
+It cannot overturn this decision.
+\end{panel}
+\takeaway{Keep the service open. For a uniform forecast, we still have to find the cheapest design.}
+
+\plate{5}{THE SHIFT}{Remove the first reading by making the slope vanish}
+{The first forecast used all four readings. A polynomial with no linear term has no use for the first moment, whatever the population.}
+\begin{panel}
+\sub{Move a peak to zero}{local argument}
+Stretch the Chebyshev interval from $[0,1]$ to $[-a,1]$ about
+the right endpoint. The first interior peak lands at zero when
+$a=1-2/\sqrt5$.
+\begin{fig}
+\shiftwave
+\end{fig}
+\captionline{The graph is divided by its peak height $A$. The shaded
+extension contains no customers. Five extrema remain in the physical interval.}
+\vspace{7pt}
+Set $A=(1+a)^5/512$. Scaling restores the leading coefficient one.
+\[
+ R(u)=A\,T_5\!\left(\frac{2u-1+a}{1+a}\right).
+\]
+Now $R'(0)=0$ and $R(0)=A$. The larger peak height is the price
+of removing the first reading.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read off the new forecast}{local argument}
+With $s=\sqrt5$, put $p_2=(3-s)/2$, $p_3=(1+s)/2$, $p_4=s$.
+Expansion gives $R(u)=u^5-p_4u^4+p_3u^3-p_2u^2+A$.
+\begin{fig}
+\draw[secondary] (1.2,2.9)--(11.44,2.9);
+\foreach \i/\x/\v/\lab in {1/2/0/0,2/4.6/.381966/p_2,3/7.2/-1.618034/{-p_3},4/9.8/2.236068/p_4}{
+ \draw[solidline,line width=6pt] (\x,2.9)--(\x,{2.9+.88*\v});
+ \node at (\x,.52) {day \i00};
+ \node[right] at (\x+.16,{2.9+.88*\v}) {$\lab$};}
+\draw[red,thick] (2,2.9) circle (4pt);
+\end{fig}
+\captionline{Signed coefficients of the readings, to scale. The
+constant term of the forecast is $-A$ because total mass is one.}
+\vspace{7pt}
+Average $u^5-R(u)$ and substitute the readings. This gives
+\[
+ \widehat c_5=p_2y_2-p_3y_3+p_4y_4-A,\qquad
+ D=A+p_2d_2+p_3d_3+p_4d_4 .
+\]
+The absolute error is at most $D$. To prove optimality we must
+exclude other forecasts that put day 100 back in.
+\end{panel}
+\takeaway{A horizontal tangent saves a measurement. The five surviving extrema will prove that the saving is real.}
+
+\plate{6}{THE LOWER BOUND}{A 37-bit budget leaves at most five bits for day 100}
+{Test any proposed design costing at most 37. The six old peaks first force a minimum spend. The five new ones then give the exact error.}
+\begin{panel}
+\sub{Tests on the old grid}{from the paper}
+Use the signed masses on plate 3 with smaller moment differences.
+Each test below would force $512m_5>2$ if the indicated tolerances
+were allowed.
+\begin{fig}
+\node[right] at (.1,4.96) {nonzero absolute differences};
+\node at (7.25,4.96) {$512m_5$};
+\node at (10.38,4.96) {required};
+\foreach \y/\a/\b/\c in {
+ 4/{|m_2|=1/368}/{47/23}/{b_2\ge9},
+ 3.05/{|m_3|=1/1024}/{1+1120/1024}/{b_3\ge11},
+ 2.1/{|m_4|=1/1024}/{1+1280/1024}/{b_4\ge11},
+ 1.15/{|m_3|=|m_4|=1/2048}/{1+2400/2048}/{b_3+b_4\ge23}}{
+ \draw[quiet,thick] (.25,\y+.48)--(11.75,\y+.48);
+ \node[right] at (.1,\y) {$\a$};
+ \node[red] at (7.25,\y) {$\b$};
+ \node[blue] at (10.38,\y) {$\c$};}
+\end{fig}
+\captionline{The last two days need eleven bits each and cannot
+both stop there. Unlisted moment differences through order four vanish.}
+\vspace{7pt}
+The allocation proof, section 2, starts with $m_2=1/352$. One mass changes sign.
+Dividing by the new total absolute mass $23/22$ gives $1/368$.
+The other tests preserve every sign. Thus at most $37-9-23=5$
+bits remain for day 100.
+\end{panel}\hfill
+\begin{panel}
+\sub{Hide the unused moment}{from the paper}
+At the five physical extrema set $m_0=0$ and $(m_2,m_3,m_4)=
+(d_2,-d_3,d_4)$. Choose $m_1$ to make $m_5=D$.
+\begin{fig}
+\draw[secondary] (.76,3.74)--(11.26,3.74);
+\foreach \x/\sign in {1/+,3.764/-,7.18/+,9.944/-,11/+}{
+ \node[blue] at (\x,4.34) {$\sign$};
+ \fill[ink] (\x,3.74) circle (2.5pt);}
+\node[below] at (1,3.68) {$0$};
+\node[below] at (11,3.68) {$1$};
+\node at (6,3.06) {signs of the five masses};
+\draw[solidline,|-|] (1,1.68)--(11,1.68);
+\draw[highlight,line width=3pt] (2.544,1.68)--(6,1.68);
+\foreach \x/\lab in {1/{-1/32},6/0,11/{1/32}}\node[below] at (\x,1.47) {$\lab$};
+\node[above,red] at (4.27,1.84) {range enclosing $m_1$};
+\end{fig}
+\captionline{Top, node positions. Bottom, the guaranteed tolerance
+for day 100 contains the entire red interval $[-.0216,0]$.}
+\vspace{7pt}
+The support identity gives $-.0216<m_1<0$. Interpolation gives
+alternating masses, so their signs agree with $R$. Their integral
+against $R$ equals $A$, hence their absolute masses sum to one.
+The two populations force error $D$. Section 4 of the allocation proof gives the bounds and signs.
+\end{panel}
+\takeaway{For every design still in contention, the forecast on plate 5 has the smallest possible worst error.}
+
+\plate{7}{THE LAST BIT}{Only one 37-bit design works}
+{Use units of $1/8192$. The target error is now 32. Start with 11 bits on day 200 and 13 each on days 300 and 400.}
+\begin{panel}
+\sub{Try every possible exchange}{visual proof}
+The three noise costs are $4p_2,p_3,p_4$. Removing a bit doubles
+that day's cost. Adding a bit halves it.
+\begin{fig}
+\foreach \y/\lab/\v in {4.42/200/1.527864,3.31/300/1.618034,2.2/400/2.236068}{
+ \node[left] at (1.66,\y) {\lab};
+ \fill[blue!35] (1.9,\y-.25) rectangle ({1.9+3.92*\v},\y+.25);
+ \draw[ink] (1.9,\y-.25) rectangle ({1.9+3.92*\v},\y+.25);
+ \draw[ink,thick] ({1.9+1.96*\v},\y-.25)--++(0,.5);}
+\draw[solidline,|-|] (1.9,1.12)--(6.283,1.12);
+\node[right] at (6.42,1.12) {largest saving};
+\draw[highlight,|-|] (1.9,.41)--(7.89,.41);
+\node[right] at (8,.41) {least loss};
+\end{fig}
+\captionline{Bar lengths show noise cost. Each tick marks half.
+Even half the longest bar is shorter than the shortest full bar.}
+\vspace{8pt}
+Every net removal costs more than $1.526$. Every net addition saves
+less than $2.237/2$. Later moves in the same direction cost more or
+save less. Any different triple within budget needs at least one
+removal and can add at most as many bits as it removes.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the margin}{local argument}
+The noise terms sum to $(13-\sqrt5)/2$. Using
+$.00321<A<.00324$ places the winner below $31.925$ and every
+remaining competitor above $32.084$.
+\begin{fig}
+\draw[axis] (.85,1.34)--(11.51,1.34);
+\foreach \x/\lab in {1/{31.8},3.5/{31.9},6/{32},8.5/{32.1},11/{32.2}}
+ \draw[secondary] (\x,1.44)--(\x,1.24) node[below] {$\lab$};
+\draw[ink,dashed] (6,1.47)--(6,4.89);
+\node[above] at (6,4.88) {target};
+\draw[solidline,|->] (4.125,3.67)--(.98,3.67);
+\node[blue,above] at (2.68,3.78) {chosen design};
+\draw[highlight,|->] (8.1,2.49)--(11.14,2.49);
+\node[red,above] at (9.28,2.61) {other triples};
+\end{fig}
+\captionline{The arrows show one-sided bounds in units of $1/8192$.
+The margin survives even the cheapest exchange.}
+\vspace{7pt}
+Only $(0,11,13,13)$ works within 37 bits. On our dashboard the
+lower endpoint is
+\[
+ \frac{102-41\sqrt5}{512}-A-D>\frac1{80}.
+\]
+This proves the service decision as well. The design theorem covers
+the four specified days and integer precisions chosen in advance.
+\end{panel}
+\takeaway{Skip day 100. Buying the other three readings at 11, 13 and 13 bits gives the unique cheapest uniform guarantee.}
+\end{document}
