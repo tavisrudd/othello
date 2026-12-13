@@ -1,0 +1,138 @@
+#+title: C1532 · The exact long-run budget for certified corrections · 13 December 2026
+
+* A decision about sustained compute capacity
+:PROPERTIES:
+:ID: org:01a270a1-57ad-731c-a487-0535c21c9c02
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+Use the [[file:modes.org][two certified modes]] with a common one-tick deadline,
+baseline service every tick, and one extra token for E. Let
+0<e<a<1 be the multipliers for exact and approximate solves.
+The scalar certificate evolves as
+\[
+ w_t=c_t w_{t-1}+b,\qquad c_t\in\{a,e\},\qquad 0\le w_t\le1 .
+\]
+Here b>0 is a common worst-case allowance. If the contract
+allows every sequence 0≤b_t≤b, constant b is an admissible
+test and monotonicity makes it sufficient as well. This is a
+minimum compute budget for the stated certificate, with no
+assertion that the underlying plant attains the upper envelope.
+Assume b≤1−e, otherwise even all E eventually fails.
+
+Set r=e/a. For 0≤p≤1 define
+\[
+ B(p)=b\sum_{j\ge0} a^j r^{\lfloor jp\rfloor},\qquad
+ p_*=\min\{p:B(p)\le1\}.
+\]
+Then every feasible schedule from every w₀∈[0,1] has lower
+asymptotic density of exact solves at least p_*. There exists
+a schedule from w₀=1 attaining that density. In fact the
+schedule can meet the rolling allowance of at most ceil(Lp_*)
+exact calls in every consecutive window of length L, for
+every L at once. If the hardware allows at most K exact
+solves in any L ticks, feasibility for indefinite operation
+is equivalent to B(K/L)≤1 for integers 0≤K≤L.
+
+* Proof by looking back at a low-budget prefix
+:PROPERTIES:
+:ID: org:01a270a1-57ad-731c-a487-05340c4a0c4b
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+Write N(t) for the number of E calls through t, N(0)=0.
+Unrolling the recurrence gives
+\[
+ w_t=a^t r^{N(t)} w_0+
+     b\sum_{j=0}^{t-1}a^j r^{N(t)-N(t-j)} .
+\]
+If the lower density is below some p<p_*, the sequence N(t)−pt
+is unbounded below. At its successive strict record lows,
+every suffix of length j has at most floor(jp) exact calls.
+Thus w_t dominates the partial sum for B(p), which eventually
+exceeds one. This contradiction proves the lower bound by
+taking p strictly between a purported smaller density and p_*.
+A rolling allowance K in L implies upper density ≤K/L by
+partition into blocks.
+
+B is nonincreasing and right continuous by the geometric
+majorant. Since B(1)≤1 the minimum exists. Fix any p with
+B(p)≤1. Choose the exact calls by
+\[
+                    N(t)=\lceil pt\rceil .
+\]
+Differences of ceilings are either floor or ceiling of the
+increment, giving the rolling allowance and at least floor(jp)
+calls in every suffix. For w₀=0 the bound follows immediately.
+For w₀=1, the tail of B(p) starting at j=t is at least
+\(a^t r^{\lceil tp\rceil} B(p)\), since
+\(\lfloor(t+i)p\rfloor\le \lceil tp\rceil+\lfloor ip\rfloor\).
+Consequently
+\[
+ w_t\le B(p)+a^t r^{\lceil tp\rceil}(1-B(p))\le1 .
+\]
+This proves sufficiency even starting at the boundary. The same
+schedule works for all smaller initial bounds.
+
+* A finite arithmetic certificate for a rational service level
+:PROPERTIES:
+:ID: org:01a270a1-57ad-731c-a487-053333a8a712
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+For p=K/L put z=a^{L−K} e^K. Group consecutive L terms:
+\[
+ B(p)=\frac{b\sum_{j=0}^{L-1} a^j r^{\lfloor jK/L\rfloor}}{1-z}.
+\]
+For reduced 0<K/L≤1 the left limit B(p−) equals
+\(B(p)+b(r^{-1}-1)z/(1-z)\). Indeed the floor drops by one
+at positive multiples of L and only there in the left limit.
+Dominated convergence applies as before. If B(p)≤1<B(p−),
+the exact optimum p_* is p even among arbitrary nonperiodic,
+history-dependent schedules. This computation uses two rational
+inequalities, not enumeration of binary schedules.
+
+** Two exact calls in nine ticks
+:PROPERTIES:
+:ID: org:01a270a1-57ad-731c-a487-05325aa970c5
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+Take a=97/100, e=62/100 and b=1/10 as in the worked linear
+model. With p=2/9 use the repeating word
+\[
+                       E\,A\,A\,A\,E\,A\,A\,A\,A .
+\]
+For z=e²a⁷ and U=(1+a+a²+a³+a⁴)+ea⁴(1+a+a²+a³),
+B(2/9)=U/[10(1−z)]. Straight rational products give
+.310<z<.311 and 6.80<U<6.82. For example a⁴=.88529281,
+.8079<a⁷<.8081 and 3.823<1+a+a²+a³<3.824.
+Thus B(2/9)<.99 and
+\[
+ B((2/9)^-)>\frac{.680+.1(.56)(.310)}{.690}>1 .
+\]
+So two expensive calls per nine ticks suffice, and even a
+slightly smaller long-run fraction cannot support this contract.
+The word begins with E to cover a start at the boundary. The
+online trigger in the companion note can spend later from
+a smaller observed error. Prefix economy and a rolling cap
+are distinct requirements.
+
+* Opus test and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a1-57ad-731c-a487-053129db5229
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+Price an exact slot as the additional verified cost above the
+baseline. Compare fixed cadence to feedback on both a quiet
+trace and repeated maximal disturbances. Show the certified
+radius separately from the observed error. Confirm the cadence
+by rational replay. Stress a missing E slot and an extra tick
+of verifier latency with the finite-horizon reserve rule.
+If prices or the delay regime change, this density alone does
+not price the new problem.
+
+The discontinuity at a rational capacity explains why small
+changes to the required solve fraction can matter. The lower
+bound uses simultaneous suffix shortages at record times.
+The upper bound uses a schedule that meets every suffix quota
+to integer rounding. This closes the constant-budget question
+without fitting a disturbance distribution. Priority relative
+to balanced sequences, threshold control and scheduling remains
+open. Runtime and bit growth remain empirical questions.
