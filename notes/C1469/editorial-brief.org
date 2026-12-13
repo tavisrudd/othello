@@ -1,0 +1,465 @@
+#+title: Editorial brief — Research programme website
+#+date: 2026-12-12
+
+Private · [[file:index.org][C1469, main]] · =papers/summary/= and the research programme website.
+Tavis supplied the direction through “Governing principle”. The closing
+examples reflect the manuscript checks below. The implementation notes
+separate settled choices from proposals. Review of the assembled brief is pending.
+
+* Purpose
+:PROPERTIES:
+:ID: org:01a26d31-033b-705b-bc42-0a99335c8a3b
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+The website should invite readers into the mathematics, communicate the
+intellectual character of the research programme, and provide natural
+routes from curiosity to specialist investigation.
+
+It is not primarily a publication catalogue, a research CV, or a showcase
+of AI capabilities. The mathematical discoveries are the protagonists.
+
+* Audience
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e45a1f46fe03
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Write for mathematically curious readers across disciplines, including
+researchers encountering unfamiliar fields.
+
+Assume intelligence and curiosity, but not specialist knowledge of every
+subject represented. Introduce unfamiliar mathematical concepts through
+concrete examples, pictures and questions before naming them formally.
+
+Specialists should find the mathematics sufficiently precise and substantial
+to reward their attention. Non-specialists should be able to understand why
+a result is interesting without first acquiring an entire discipline.
+
+Accessibility must come from better exposition, not dilution.
+
+* Intellectual identity
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e45964c4e6f3
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+The programme investigates the hidden structures of mathematical problems.
+
+- What does a representation remember, and what does it forget?
+- How much of an object can be reconstructed from partial information?
+- When does local information determine global structure?
+- How can a small witness produce a surprisingly broad conclusion?
+- What unexpected mathematical structures lie behind familiar phenomena?
+
+Computational tractability is an important consequence of discovering
+structure, but it is not the sole purpose of the programme.
+
+Let particular mathematical objects and discoveries establish this
+identity rather than repeatedly describing the research philosophy.
+
+* Voice
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e4587284423b
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Our stylistic models are Conway's imaginative vitality, Milnor's transparency,
+Atiyah's conceptual vision, Hardy's literary restraint, Serre's economy and
+Strogatz's ability to reveal deep mathematics through simple phenomena.
+
+The voice should be curious, assured, natural, precise and occasionally delightful.
+
+Prefer
+
+- A concrete mathematical question to an abstract declaration of research objectives.
+- An unexpected example to a claim of significance.
+- A revealing equation or diagram to a paragraph of explanation.
+- Natural English to ceremonial academic language.
+- Intellectual surprise to promotional enthusiasm.
+
+Avoid institutional research-programme prose, technical inventories,
+inflated significance claims, defensive qualifications, forced whimsy
+and generic AI-generated transitions.
+
+Use /The Hidden Structure of Hard Problems/ as the principal literary calibration
+exemplar. Use /Noise Chooses Six States/ and /Geometry from Absence/ as
+examples of accessible specialist exposition.
+
+* Information architecture
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e457809954a0
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Preserve the established Discover → Explore → Investigate structure.
+
+** Introduction
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e45607ff3891
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+A short, personal account of what motivates the research and how it is
+conducted. Explain the role of AI and Ergodis naturally, without making
+the technology the central subject.
+
+Retain the curiosity-driven origins of the programme — the queens game,
+the discovery of useful finite-geometric structure, and the subsequent
+exploration of the Clebsch configuration. This history deserves its own
+concise section rather than an expanded introductory manifesto.
+
+** Discover
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e455bc6e9a78
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Give readers a small number of compelling mathematical puzzles through
+which to enter the programme.
+
+The principal entry points should include
+
+- How can the hardest decoding errors reveal a hidden geometry?
+- Why does noise select six states when no energy barrier separates them?
+- What hidden geometry governs the distribution of sample skewness?
+- Why might a more expensive local repair be essential to a cheaper global solution?
+- Can an obstruction to rationality survive an extra dimension?
+- How can one local arithmetic witness produce infinitely many independent classes for almost all elliptic curves?
+
+Each entry should lead with the phenomenon, supply a concise explanation
+of its mathematical interest, and link to the relevant visual guide and
+manuscript.
+
+Do not rank these entry points solely by mathematical significance.
+Their purpose is to invite exploration.
+
+** Explore
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e454ff989350
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Present the research clusters, the mathematical atlas, the visual-guide
+collection and the connections between papers.
+
+Organize related papers around shared questions and mathematical objects
+rather than chronology alone.
+
+The reader should be able to follow an intellectual thread from one
+subject into another without repeatedly returning to the publication catalogue.
+
+** Investigate
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e453ec12db7c
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Provide complete access to manuscripts, abstracts, theorem statements,
+repository sources, computational evidence, formalizations and publication
+history.
+
+Technical completeness belongs here. It should not dominate the entrance
+to the website.
+
+* Visual guides
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e452f6158bb3
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+The visual guides are central to the website's editorial identity.
+
+They are not infographics or illustrated abstracts. They should make
+mathematical reasoning visible.
+
+Use the established White Atlas visual language and maintain consistent
+typography, mathematical colour semantics and restrained composition
+across printable and interactive editions.
+
+Interactive controls should reveal mathematical operations, such as
+constructing a configuration, counting incidences, changing coordinates,
+inspecting a determinant or testing a reconstruction.
+
+Every principal visual should answer a mathematical question or illuminate
+an inference. Avoid decorative diagrams, generic flowcharts and illustrations
+that merely repeat the accompanying text.
+
+Distinguish exact constructions, schematic explanations, heuristic
+arguments and results imported from the manuscripts.
+
+* Paper descriptions
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e45188ecf662
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Every paper should have a clear editorial identity.
+
+- What is the central question?
+- What is the principal contribution?
+- What makes the result surprising?
+- What decisive idea makes the proof work?
+- Who would find it interesting, and why?
+
+Short website descriptions should communicate this identity rather than
+compress the complete abstract.
+
+Preserve manuscript abstracts separately. Do not duplicate their technical
+inventories in introductory descriptions.
+
+Avoid promoting a striking subsidiary result into the paper's central identity.
+For example, Clebsch I (=clebsch-rigidity=) concerns rigidity and reconstruction
+from deep-hole syndromes. The golden ratio is a beautiful discovery within its proof.
+
+* Common Threads
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e450d4a39b6d
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Treat Common Threads as a mathematical synthesis, not a collection of
+thematic associations. When connecting papers, distinguish
+
+- Shared combinatorial indexing.
+- Identical mathematical objects or varieties.
+- Common invariants.
+- Transferable proof techniques.
+- Actual applications of one paper's results in another.
+
+Explain what each connection reveals and where it stops.
+
+A shared number or visual resemblance is an invitation to investigate,
+not evidence of a substantive mathematical relationship.
+
+* Design principles
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44f2340c35e
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+The website should feel like a contemporary mathematical atlas or an
+elegant scholarly publication.
+
+Prioritize mathematical legibility, generous but purposeful whitespace,
+restrained typography and consistent visual hierarchy.
+
+Let the mathematical figures provide visual interest. Avoid dashboard
+aesthetics, excessive cards, decorative gradients, badges, promotional
+graphics and gratuitous animations.
+
+Make the discovery questions immediately visible. Large covers and
+introductory artwork should not delay access to the mathematics.
+
+Provide direct, stable links to manuscripts, printable visual guides,
+interactive editions and source repositories.
+
+* Precision, status and evidence
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44e7c4f5ed5
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Preserve clear distinctions between mathematical proofs, imported theorems,
+formally verified statements, exact computations, numerical illustrations
+and provisional research.
+
+Make manuscript status and AI involvement readily discoverable without
+repeatedly interrupting the mathematical narrative.
+
+Do not describe public deposits as peer-reviewed publications. Do not
+suggest that computational reproduction establishes the correctness of
+an entire mathematical argument.
+
+Generate manuscript counts, version references and publication metadata
+from authoritative inventories wherever possible.
+
+The website should communicate confidence through precision, not through
+assurances.
+
+* Editorial workflow
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44db357042d
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Evaluate additions against the existing architecture and the intended
+reader's experience.
+
+Prefer replacing weaker material to accumulating new explanations.
+
+Protect particularly successful questions, passages, diagrams and
+mathematical examples from unnecessary rewriting.
+
+Resolve technical concerns in the appropriate manuscript, verification
+document or research notes. Do not turn the website into a collective
+response to referee objections.
+
+Periodically check for inconsistent terminology, redundant descriptions,
+broken links, outdated metadata and discrepancies between the website and
+the current manuscripts.
+
+* Governing principle
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44cabec95a0
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+The website should make a mathematician want to explore a neighbouring
+field, and make a curious non-specialist want to understand the mathematics.
+
+Its character should emerge from the discoveries themselves — ten oscillators
+switching without energy barriers among six states selected by weak noise,
+fifteen chords whose missed points reveal a hidden configuration,
+a familiar statistical quantity that reveals unexpected geometry.
+
+Show the phenomenon. Reveal the structure. Explain why it works.
+Let the reader discover why it matters.
+
+* Implementation notes · private
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44b98ef4d5c
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+** Settled choices
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e44a9a1cab80
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+- Protect all four paragraphs of the approved [[file:../../papers/summary/README.md][README]] Intro (lines 9–15).
+  Keep “I’m on a quest”, the move to “we”, Conway, the counterexample and
+  the return to Ergodis. Write like a naturalist. Watch one object, notice
+  an oddity and follow it into unfamiliar territory. Give blurbs the
+  context to see it. Cut plate summaries, grant language and cute asides.
+- Keep /The Hidden Structure of Hard Problems/ immediately below Intro.
+  Keep Intro · Discover · Explore · Investigate, all guides and Ergodis
+  visible from the top. Preserve the cover, strip and closed accordion.
+- Keep the field map uncluttered. Use Papers, Objects and Questions in
+  [[file:../../papers/summary/atlas/atlas.pdf][print]] and [[file:../../papers/summary/docs/index.html][online]]. Put actual titles and individual headlines in regional
+  views. Attach a question to the papers that answer it. “How many extra
+  variables does it take to make a cubic threefold rational?” belongs to
+  =cubic-stabilization-m1= and =cubic-stabilization-irrationality=. One
+  extra variable always falls short for smooth complex cubic threefolds.
+  Two suffice for a particular family. Algebraic geometry is the region.
+- Present Ergodis as broad exact optimization and reasoning software.
+  Show it scheduling jobs, solving logic problems and repairing codes.
+  Faster searches expose
+  patterns and counterexamples. Proved shortcuts let the solver search
+  larger cases. Name the implemented composition laws in =compositional-recovery=.
+  Keep the browser demo, comparisons, replay methods and source links visible.
+
+** Calibration at the pinned revision
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e449e8c46a44
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+- [[file:../../papers/summary/visual_proof/research-programme/guide.pdf][The Hidden Structure of Hard Problems]], plate 6. “Cover that box with a
+  finger.” The reader loses the cheap copy of u, then buys v and u + v
+  for two coins. Let the reader feel why the next choice matters.
+- [[file:../../papers/conference-noise-metastability/visual_proof/noise_visual_proof.pdf][Noise Chooses Six States]], visual guide, plate 2. “The junction opens up
+  three extra directions.” Explain the extra room before the quartic formula.
+  [[file:../../papers/conference-noise-metastability/body.tex][conference-noise-metastability]], =thm:main=, gives thirty minimum-energy
+  arcs and weak-noise selection of six binary states for ten oscillators.
+- [[file:../../papers/clebsch-rigidity/visual_proof/guide.pdf][Geometry from absence]], cover. “Join six points in pairs.” Reverse the
+  question and look at what the fifteen chords miss. In [[file:../../papers/clebsch-rigidity/clebsch_rigidity.tex][clebsch-rigidity]],
+  =thm:rigidity=, start with six points in PG(2,11), no three collinear.
+  If the missed points lie on a conic, they fill it and determine the
+  Clebsch hexagon up to projective equivalence.
+- [[file:../../papers/summary/THREADS.md][Common Threads]], “Why the Skewness Density Has a Corner” and “From Sample
+  Skewness to Feynman Integrals”. Ten splits label oscillators. Identifying
+  opposite zero-skewness directions gives the real Segre cubic. The labels
+  alone explain no dynamics. =skewness-distribution= and =sunset-order=
+  share an invariant (least homogeneous linear order) and a technique
+  (count independent branches). For an actual transfer, =sunset-monodromy=
+  uses the closed order and geometric realization from =sunset-order=.
+
+** Proposals for review
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e4485ba504ea
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+- Put the six question links in the website's Discover navigation, reachable
+  without scrolling past artwork. Try the brief queens-to-Clebsch history
+  beside the Clebsch series in Discover. Confirm historical detail with Tavis.
+- Sample blurb for =skewness-k3= (programme guide, plate 3). “Take six
+  independent readings from the same normal distribution. How often do
+  they almost balance? We started with a smooth bell curve, yet the
+  density of sample skewness has a sharp corner at zero. An integral on
+  a K3 surface gives its exact height.” In the specialist entry specify
+  unadjusted skewness and the period. Keep the full
+  distribution question with =skewness-distribution=.
+
+** Checklist for additions and revisions
+:PROPERTIES:
+:ID: org:01a26d31-033a-7159-9e2f-e4479fcf39af
+:ADDED: [2026-12-12 Sat 19:17]
+:END:
+
+Adapted from [[file:../editorial/checklist.md][the paper checklist]], [[file:../../papers/style-guide.md][style guide]] and [[file:../visual-proof-design.md][White Atlas]].
+All checked items refer to =393c05cadd3417d0472ea20868647c775b24571c=
+(12 December 2026). Paths below start at =papers/summary/= unless specified.
+
+- [X] Tavis Rudd · =summary= · public portfolio. Baselines are the README,
+  linked atlas and programme PDF above. Audience, placement and calibration
+  are recorded here. A journal target, single theorem, proof sequence and
+  single manuscript PDF are inapplicable to this collection. Use each
+  paper's own brief, theorem labels, qualifications and evidence.
+- [X] Local baseline only. =papers/scripts/check_summary.py= passed for 49
+  manuscripts including companions, 45 repositories and seven areas.
+  =papers/scripts/visual_accordion.py= checked the README (programme and
+  Clebsch series). Neither check establishes rendering or remote availability.
+- [ ] Record Tavis's disposition here before substantial revision. Freeze
+  source and renders. For a reorganization follow [[file:../editorial/review-workflow.md][review workflow]]. Give
+  fresh Astra or Fable the site cold. Can a newcomer retell the puzzle
+  and a specialist reach the precise claim? Compare with the brief only
+  afterwards. Log each issue, owner, remedy and recheck privately. Explain
+  like-for-like prose growth over 5%. First-paper referee review belongs
+  to the manuscript card. No manuscript or guide revision in this round.
+- [ ] Check =papers/repositories.toml= against the public paper, current PDF
+  and repository README. Match title, author, status, abstract anchor,
+  concept DOI and immutable first deposit date/v1 DOI. Preserve pinned
+  historical citations. Reconcile README area, row, quantifier and PDF
+  with [[file:../../papers/summary/ABSTRACTS.md][ABSTRACTS.md]] orientation, verbatim abstract (allow notation changes)
+  and attribution from the owning claim ledger. Count distinct manuscript
+  PDFs, including companions. Exclude guides, alternate editions and Ergodis.
+- [ ] Check every headline against its theorem and [[file:../../papers/summary/VERIFICATION.md][verification route]].
+  Mark working notes, conjectures, conditions and estimates locally.
+  Separate prose, cited inputs, Lean coverage, checked certificates and
+  trusted runs. For timings retain workload, comparator, settings, subset,
+  statistic and replay link. README “Research Software” and programme
+  plate 7 report 5.41× by geometric mean over 580 jointly decided
+  SMT-LIB 2025 QF_UFLIA cases against Z3 with proofs enabled. Recheck
+  against the linked benchmark record before reuse.
+- [ ] Pair each guide with its manuscript in [[file:../../papers/summary/GUIDES.md][GUIDES.md]]. Check thread
+  links and Mermaid nodes (one per manuscript plus ERG). When a second
+  manuscript joins a repository, use =check_summary.py=’s =node_id= for
+  both and update incoming links. In
+  =notes/main/visual-guide-sources/summary/atlas/= reconcile =sites.txt=,
+  =headlines.json=, =routes.json= and =questions.json= with catalogue IDs.
+  Regenerate PDF, map, web art and =docs/data.js= from source. Check
+  every affected landmark, trail, question, individual headline and return.
+- [ ] From repository root run the following read-only checks for the
+  affected surfaces. Review any intentional refresh separately.
+
+  #+begin_src sh
+  uv run --no-project --python '>=3.11' python -B papers/scripts/check_summary.py
+  uv run --no-project --python '>=3.11' python -B papers/scripts/visual_accordion.py papers/summary/README.md
+  make -C notes/main/visual-guide-sources/summary check
+  make -C notes/main/visual-guide-sources/summary/atlas check
+  #+end_src
+
+- [ ] Test rendered math and links on desktop and phone, keyboard and
+  touch. Check PDF metadata, colour and grayscale, specific alt text,
+  final PDF-to-PNG order, closed/open thumbnail jumps and returns.
+  Label visual proof, local argument, exact example, illustration,
+  heuristic, numerical evidence and “from the paper” at their true scope.
+- [ ] Before release resolve blockers, check for private findings, paths
+  and process details, and preserve disclosures and all mandatory text
+  verbatim. Stop on any disclosure mismatch. Record checks, source,
+  mirror commit and tag under [[file:../export-and-mirror-conventions.md][export conventions]] when applicable.
+  Export, mirror sync and publication are outside this private brief.
+  Tavis controls publication.
