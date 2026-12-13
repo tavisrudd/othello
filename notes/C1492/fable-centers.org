@@ -1,0 +1,134 @@
+#+title: C1492 · Fable referee report on the centers construction, 2026-12-13
+
+* Independent report at b2818a70f
+:PROPERTIES:
+:ID: org:01a26e7c-8f00-70ed-a8c8-99b28333578e
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+I read only 2026-12-13-centers.org before recording this assessment.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce6c86c347a
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+The intended audience appears to be readers of finite probability and
+algorithms. Given row distributions whose column heights are unimodal
+in one supplied order, can we produce both a minimax TV law and a short
+proof of its optimality? The note gives an affirmative answer. A fractional
+interval cover bought in order of latest expiration attains a path bound.
+Bisection with a rational separation bound then recovers an exact optimum,
+a center and a witnessing subsequence without tabulating the distance matrix.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce5e7f929fd
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+The constructive upper bound and cheap witness extraction are the main
+payoff. The result requires a common order, allows different peak locations
+and ties, and selects one minimizer. Finding an order, describing the full
+set of minimizers, empirical speed and priority are outside the argument.
+The method is attractive as a companion to a radius theorem. Standalone
+journal significance would require a separate literature comparison.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce4efc53da7
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+Bottom alignment preserves column mass and maximizes overlap separately
+with every initial segment. Buying at first availability makes any static
+cover admissible for the prefix lower bounds. For the upper bound, a
+purchase expiring before j forces exhaustion of all contemporaneous strips
+lasting to j. Choosing the last such purchase leaves no later expired cost.
+This also handles equal endpoints and buying another piece of a partially
+used strip. Skipping a purchase preserves the path by reference. When a
+purchase does occur, its chosen predecessor actually bought, so its path
+ends there. Expiration records must maximize buying time over all past
+expirations, as stated. A single row and identical rows correctly return
+radius zero. With disjoint supports the cost is nb and the full path gives
+radius (n-1)/n.
+
+I obtain 1/3 and 1/2 in the examples. At index three in the first example,
+column 5 is also a valid tie choice. In the second, taking column 2 in place
+of the purchased part of column 1 gives another optimal law. The strict
+infeasible endpoint excludes any smaller distinct path slope by the stated
+separation even if the right endpoint equals the optimum. The dyadic
+denominator need grow only to at most 2n²D. Scaling total cost by that
+denominator and D therefore fits the stated amount bit bound. Recovering
+edge weights directly along one path costs O(nd) more operations.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce30efbb365
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+The order from geometry to equality, examples and implementation works
+well. A title referring to latest expiration would identify the actual
+greedy rule. An older strip can be longer overall yet expire sooner.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce289e32f81
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+No blocking defect. Make the unrolling at lines 73–81 explicit. A maximizing
+prefix at i may end at k<i after copying. For k<i<j, consecutiveness gives
+H_k ∩ H_j ⊆ H_i ∩ H_j, hence d_kj ≥ d_ij. Extending the actual path thus
+dominates the ostensible extension, and every genuine extension is among
+the bounds. Equivalently, use the equality witnesses above for attainment.
+For a self-contained certificate, the union gains d_ij at each successive
+step by the same inclusion. A center of area one misses at most mλ of
+that union by subadditivity.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce107182c09
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+Specify insertion at l and expiration just before r+1. Count stale unused
+removals once per strip even when no capacity was consumed. Distinguish
+O(log(2nd)) bits for addresses from the amount bound, especially for
+large sparse alphabets. These are operation counts, with bit costs of
+individual operations additional. Positive n and d are implicit.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8ce0c2d0e01d
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+Accept as a technical companion after minor clarification. The scan and
+certificate survive the endpoint, tie, fractional and arithmetic checks.
+The short missing transition in the path formula is readily supplied.
+
+* Calibration after the independent report
+:PROPERTIES:
+:ID: org:01a26e7c-8eff-704c-a9a0-8cdf7cf9a2a6
+:ADDED: [2026-12-13 Sun 01:19]
+:END:
+
+I then read 2026-12-13-radius.org and the C1492 card. The finite part
+of (2) matches exactly, including TV normalization and the divisor m.
+The union argument requested above is already in that lemma, so a precise
+cross-reference suffices. Its quantile proof is logically independent
+of the greedy construction. The compact-interval extension also applies
+to radii obtained from the scan by using increasingly fine finite grids.
+A grid center has worst-case error on the interval at most its grid
+radius plus the TV modulus of continuity at the mesh size.
+
+The exact rational algorithm concerns an explicitly supplied finite table.
+The conditional signs in the application vary continuously in η and can
+have irrational probabilities. No complexity bound for the full critical
+window reconstruction follows from this table bound. The card's private
+scope is appropriate. Its ledger still describes the intermediate value
+as open and should be updated once the separate radius review clears.
+My recommendation concerns the finite construction only.
