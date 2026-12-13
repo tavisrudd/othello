@@ -20,7 +20,8 @@ If $U_m\to\infty$, then
  1-R_m\sim H_m/U_m,\qquad
  k_m\sim K_m
 \]
-for the number $k_m$ of gaps in any maximizing ordered path.
+for the number $k_m$ of gaps in any path maximizing total successive TV divided by vertex
+count, equivalently minimizing the overlap expression below.
 In particular for the full range of biases the best worst overlap
 is asymptotic to $2\sqrt{\log m}/(\pi\sqrt m)$. By comparison the
 best product imputation has worst overlap $2^{-m}$. Indeed the
@@ -48,11 +49,13 @@ Let O denote overlap, one minus TV. By the [[file:2026-12-13-radius.org][ordered
        \frac{1+\sum_{j=1}^k O(P_{\theta_{j-1}},P_{\theta_j})}{k+1}.
 \]
 Here $P_\theta$ is the full product law. Count reduction gives
-identical overlaps. A maximizing path for the radius exists, for
-example by the maximizing block partition and its ordered maximizing
-parameters. Its union has area at least the sum of the block maxima,
-so the sum of successive TVs divided by the vertex count reaches
-the radius. Repeated rows can be removed.
+identical overlaps. A maximizing path exists. Indeed the union under
+the count probabilities has area at most $m+1$, so the ratio
+of successive TV sum to vertex count is at most $m/(k+1)$.
+The two endpoints give a positive value, leaving only finitely
+many k to check. Each weakly ordered parameter simplex is compact,
+and a repeated parameter would strictly reduce any positive ratio
+compared with the path obtained by deleting that repetition.
 
 Suppress m on U,H,K. For one gap h the sum of square roots of the
 products of the two probabilities, over all sign patterns, is exactly

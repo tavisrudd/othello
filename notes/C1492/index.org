@@ -126,3 +126,7 @@ implementation, novelty verdict or publication approved here.
   including monotone roots, separately from their evaluation cost.
 
 - [[file:visual_proof/signs.pdf][Three missing signs]] · [[file:README.md][Navigation]] · [[file:guide.org][Visual checks]].
+- [[file:astra-wide.org][Wide-window review]] and [[file:fable-search.org][search review]] accepted. Added the
+  direct compactness argument and stated the maximizing objective.
+  Restored all costs in the opening inventory, including returning
+  maximizing arguments, and clarified clipping, ties and exclusions.

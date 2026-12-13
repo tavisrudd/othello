@@ -7,10 +7,10 @@
 :ADDED: [2026-12-13 Sun 01:52]
 :END:
 
-Use the [[file:2026-12-13-binomial.org][binomial reconstruction theorem]]. There are $N=m+1$ counts,
+Use the [[file:2026-12-13-binomial.org][binomial reconstruction theorem]]. Assume $m\ge1$ and $a<b$. There are $N=m+1$ counts,
 numbered $0,\ldots,N-1$. Let $W(i,j)$ denote its maximum mass for
 the half-open block $[i,j)$, $0\le i<j\le N$. A block query returns
-this value on the given probability interval $[a,b]$. Count these
+this value and a maximizing parameter on the given probability interval $[a,b]$. Count these
 queries and real additions, comparisons and divisions separately
 from the cost of evaluating a block. For the center, also count
 single-crossing root queries on a monotone interval.
@@ -20,7 +20,8 @@ can recover the optimal ratio and a witnessing partition with
 $O(Nr\log(2N))$ block queries and elementary real operations.
 The prefix budgets need $O(N\log(2N))$ further such work. Recovering
 the attaining law from those budgets needs only $O(N)$ scalar
-crossing queries and $O(N)$ individual probability evaluations.
+crossing queries, $O(N)$ block evaluations at specified parameters
+and $O(N)$ individual probability evaluations.
 All operations refer to exact values. Comparing algebraic numbers,
 isolating roots and evaluating binomial sums can be expensive.
 These bounds do not count bit operations or give a timing forecast.
@@ -135,9 +136,8 @@ $E(b)$ by the same union argument. For $i<j$ the difference
 \]
 is nondecreasing on their common domain, using $A_{-1}=0$ here
 and inclusive counts on the right. Indeed all these columns are
-on their declining sides or on the linear extension. Entering
-domains have increasing left endpoints. The largest winning index
-therefore only increases.
+on their declining sides or on the linear extension. The domain left endpoints are nondecreasing. The largest winning
+index is therefore nondecreasing.
 
 Insert candidates by increasing j, storing winner intervals and
 their left endpoints on a stack. The new candidate can win only
