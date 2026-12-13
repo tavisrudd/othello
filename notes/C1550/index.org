@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1550
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested lit after C1514 boundary compression and eventual periodicity. Decide paper positioning and split.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a271d6-4e45-7545-be49-d1c302889f7a
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 16:56]
+  Note: Compare exact theorem scopes and identify priority ceilings.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1550 — Audit surviving-block-loss algorithms and extremal thresholds
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a271d6-4e45-7545-be49-d1c215d4c54f
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+[[file:../C1514/index.org][C1514 · surviving-block-loss]] · Assess the case for separate algorithms and geometry articles.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a271d6-4e45-7545-be49-d1c129138b74
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+Private audit under notes/C1550/. Link from C1514. No public edits.
+
+* TODO Audit surviving-block-loss algorithms and extremal thresholds
+:PROPERTIES:
+:ID: org:01a271d6-4e45-7545-be49-d1c008b5b3fc
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+Compare theorems and proof mechanisms. Pin evidence, limits and split recommendation.
