@@ -1,6 +1,5 @@
 #+TITLE: C1215 Demand, checker and Rel driver API migration
 #+DATE: 2026-09-22
-#+STARTUP: overview
 
 * Status and scope
 

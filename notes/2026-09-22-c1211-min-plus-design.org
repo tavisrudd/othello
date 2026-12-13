@@ -1,6 +1,5 @@
 #+TITLE: C1211 — Min-plus relational evaluator and certificate design
 #+DATE: 2026-09-22
-#+STARTUP: overview
 
 * Status and decision
 

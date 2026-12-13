@@ -2,7 +2,6 @@
 #+DATE: 2026-09-24
 #+AUTHOR: Codex
 #+TODO: TODO INPROGRESS REVIEW BLOCKED | DONE
-#+STARTUP: overview
 
 * Scope and authority
 

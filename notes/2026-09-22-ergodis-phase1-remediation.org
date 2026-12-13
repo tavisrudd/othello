@@ -1,7 +1,6 @@
 #+title: Ergodis architecture review — Phase 1 implementation plan and record
 #+date: 2026-09-22
 #+author: Tavis Rudd / Codex
-#+startup: overview
 
 * Scope and decision
 

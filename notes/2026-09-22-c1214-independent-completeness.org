@@ -1,7 +1,6 @@
 #+title: Ergodis — independently implemented ranked completeness
 #+date: 2026-09-22
 #+author: Tavis Rudd / Codex
-#+startup: overview
 
 * Status and scope
 

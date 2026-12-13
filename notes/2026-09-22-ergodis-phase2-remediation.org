@@ -1,7 +1,6 @@
 #+title: Ergodis architecture review — Phase 2 protection and API audit
 #+date: 2026-09-22
 #+author: Tavis Rudd / Codex
-#+startup: overview
 
 * Scope and authority
 

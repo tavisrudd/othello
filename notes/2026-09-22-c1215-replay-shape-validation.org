@@ -1,7 +1,6 @@
 #+title: Ergodis — public stratified record replay shape validation
 #+date: 2026-09-22
 #+author: Tavis Rudd / Codex
-#+startup: overview
 
 * Status and bounded scope
 

@@ -1,6 +1,5 @@
 #+TITLE: Tools and methods for the Beilinson–Bloch–Kato leading term of Sym^5 h^1(176c2)(3)
 #+DATE: 2026-12-04
-#+STARTUP: showall
 
 * Scope and evidence key
 Tools/methods survey (not novelty). Target: 2x2 BB height matrix <A_i,B_j> of two

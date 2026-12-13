@@ -1,6 +1,5 @@
 #+TITLE: Recent advances in mathematics, 2025 to December 2026 (research briefing)
 #+DATE: 2026-12-12
-#+STARTUP: overview
 
 * How to read this briefing
 - Compiled 2026-12-09 from web searches and primary sources (arXiv abstract pages, lab posts,

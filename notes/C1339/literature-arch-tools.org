@@ -1,6 +1,5 @@
 #+TITLE: Tools and theory for the three archimedean Haar means I_ij (Sym^5 176c2 regulator)
 #+DATE: 2026-12-04
-#+STARTUP: showall
 
 * Scope and reading ledger
 Goal: evaluate or bypass I_ij = \int_{E(C)^5} log|f_ij| d\mu (Haar), div f_ij = T_ij + [-1]^*T_ij,
