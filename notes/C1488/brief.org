@@ -194,3 +194,23 @@ Whole proposed selection result with exact examples. Seven plates.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Render and evidence checks
+:PROPERTIES:
+:ID: org:01a26e6d-fdf6-72f2-81ce-feef47c22ae6
+:ADDED: [2026-12-13 Sun 01:03]
+:END:
+
+The [[file:README.md][guide]] now has seven plates. Plate 2 uses the moment boxes
+and the one-dimensional range. Plate 3 uses their alternating points
+on the cosine curve instead of repeating the hulls. Plate 6 imports
+the exact selection formula and distinguishes the two limits.
+Moved the unit-height label off the axis on plate 1, shortened the
+separation conclusion and gave the slope eligibility rule on plate 5.
+Inspected eight pages in colour and grayscale. All fourteen argument
+labels, metadata, plate numbers and private footers checked.
+In visual_proof, =make update= and =make check= reproduced the PDF
+and the eight 180 dpi images. Accordion conversion was idempotent.
+In Firefox at 1120 and 390 px checked all images and both directions
+of the seven jumps with the fold initially open and closed. Hold
+the public destination and final title for author decisions.

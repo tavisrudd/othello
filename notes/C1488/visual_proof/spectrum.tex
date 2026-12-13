@@ -1,0 +1,407 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Frequencies Can the Recorder See?},
+ pdfauthor={Tavis Rudd},pdfsubject={Predicting a Cosine Response from Inexact Power Moments}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / cosine-moment-recovery}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\traces}{
+ \draw[axis] (.9,2.7)--(11.5,2.7);
+ \draw[axis] (.9,.49)--(.9,5.05);
+ \foreach \y/\t in {.7/-1,2.7/0,4.7/1}\node[left] at (.84,\y) {$\t$};
+ \foreach \x/\t in {.9/0,5.9/{1/2},10.9/1}{
+   \draw[secondary!65,dotted] (\x,.7)--(\x,4.7);
+   \node[below] at (\x,.52) {$\t$};}
+ \draw[solidline,domain=0:1,samples=90] plot({.9+10*\x},{2.7+2*(27+5*cos(360*\x))/32});
+ \draw[highlight,densely dashed,domain=0:1,samples=90] plot({.9+10*\x},{2.7+2*cos(180*\x)});
+ \fill[blue] (10.9,4.7) circle (2.5pt);
+ \draw[red,thick] (10.9,.7) circle (2.5pt);
+ \node[blue] at (8.9,4.95) {A};
+ \node[red] at (8.9,1.58) {B};
+ \node[above] at (8.48,2.7) {lag in ms};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / SPECTRAL PREDICTION}\par\vfill
+\begin{minipage}{.469\linewidth}
+{\sizeat{34}{39}Which frequencies can\\the recorder see?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Predicting a Cosine Response from\\Inexact Power Moments\par}
+\vspace{12pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.495\linewidth}
+\centering\begin{tikzpicture}[x=1.06cm,y=1.45cm,>=Stealth]
+\traces
+\draw[<->,secondary] (11.64,.73)--(11.64,4.67);
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Two vibration spectra fit the same two readings. After one millisecond
+their normalized correlations are as far apart as possible. Plate 1
+gives the frequencies and the errors.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE RECORDING}{Two readings leave room for opposite predictions}
+{A synthetic recorder keeps the first two moments of $h=(f/1000)^2$, with frequency $f$ in Hz between 0 and 1000. Total power is one.}
+\begin{panel}
+\sub{Two ways to spend the power}{exact example}
+Spectrum A divides its power between a random constant offset
+and the top frequency. Spectrum B uses just the halfway frequency.
+\begin{fig}
+\foreach \y/\s in {.85/B,3.05/A}{
+ \draw[axis] (1.2,\y)--(11.5,\y);
+ \node[left] at (1,\y) {\s};
+ \foreach \x in {1.7,6.3,10.9}\draw[secondary] (\x,\y-.09)--++(0,.18);}
+\foreach \x/\v/\c/\y in {1.7/{27/32}/blue/3.05,10.9/{5/32}/blue/3.05,6.3/1/red/.85}{
+ \draw[\c,line width=2.4pt] (\x,\y)--++(0,{1.48*(\v)}) node[above,\c] {$\v$};}
+\foreach \x/\t in {1.7/0,6.3/500,10.9/1000}\node[below] at (\x,.64) {$\t$ Hz};
+\end{fig}
+In units of $1/64$, A gives $(10,10)$ and B gives $(16,4)$
+for the means of $h$ and $h^2$. The recorder reports $(13,7)$.
+Each reading may be wrong by three units. Both spectra fit.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow both correlations}{exact example}
+Independent uniform phases give the power average of
+$\cos(2\pi f\tau)$ at lag $\tau$ in seconds. The constant offset
+stays in the ensemble average. No time mean is subtracted.
+\begin{fig}\traces\end{fig}
+At one millisecond A gives $+1$ and B gives $-1$. Whatever
+number the recorder predicts from these readings, one error is
+at least one. Predicting zero always keeps the error within one.
+\end{panel}
+\takeaway{At this accuracy the worst error is exactly one, even if the recorder may use any prediction rule.}
+
+\plate{2}{THE THRESHOLD}{Slide one mark to fit all the measured powers}
+{Write $z=2\pi f/1000$ at one millisecond. Only $z=0,2\pi$ give response $+1$. Only $z=\pi$ gives $-1$.}
+\begin{panel}
+\sub{The first point of contact}{visual proof}
+The positive spectrum must split between $h=0$ and 1.
+If its mass at 1 is $u$, every positive moment is $u$.
+The negative spectrum has moments $4^{-i}$ in degree $i$.
+\begin{fig}
+\begin{scope}[shift={(3.48,.47)},scale=.232]
+ \draw[axis] (0,0)--(20,0) node[right] {$64m_1$};
+ \draw[axis] (0,0)--(0,20) node[above] {$64m_2$};
+ \draw[blue,thick] (0,0)--(18,18);
+ \draw[blue,thick,fill=blue!8] (7,7) rectangle (13,13);
+ \draw[red,thick,dashed,fill=red!6] (13,1) rectangle (19,7);
+ \fill[blue] (10,10) circle (9pt);
+ \draw[red,thick] (16,4) circle (9pt);
+ \fill[ink] (13,7) circle (8pt);
+ \draw[secondary,->] (25,11)--(13.8,7.3);
+ \node[right] at (24,12) {$(13,7)$};
+ \node[left,blue] at (6.5,11) {$(10,10)$};
+ \node[left,red] at (12.7,3.1) {$(16,4)$};
+\end{scope}
+\end{fig}
+The boxes of possible reports meet when each coordinate differs
+by at most $2\delta$. Minimize the larger distance from $u$ to
+$1/4$ and $1/16$. Their midpoint gives $u=10/64$ and $\delta=3/64$.
+\end{panel}\hfill
+\begin{panel}
+\sub{One more degree}{visual proof}
+A third power adds the smaller target $1/64$. The endpoints of
+the new range again determine its best center. Read the ruler in
+units of $1/64$.
+\begin{fig}
+\foreach \y/\l/\u/\n in {4/4/10/2,1.65/1/8.5/3}{
+ \draw[secondary!65] (.95,\y)--(11.3,\y);
+ \draw[solidline] ({.95+.61*\l},\y)--({.95+.61*16},\y);
+ \foreach \x in {\l,16}{\fill[blue] ({.95+.61*\x},\y) circle (2.7pt);
+  \node[below] at ({.95+.61*\x},\y-.12) {$\x$};}
+ \draw[red,thick] ({.95+.61*\u},\y-.24)--++(0,.48) node[above] {$u\cdot64=\u$};
+ \node[left] at (.86,\y) {$\n$};}
+\draw[fill=white,blue] (3.39,1.65) circle(2.4pt);
+\node[below] at (3.39,1.52) {$4$};
+\end{fig}
+The least possible maximum difference is half the spread.
+The tolerance for one spectrum is half that difference.
+With $N\ge2$ powers, opposite responses are possible exactly when
+$\delta\ge(1/4-4^{-N})/4$.
+\end{panel}
+\takeaway{The third power raises the threshold from $3/64$ to $15/256$. A smaller worst error need not settle the sign.}
+
+\plate{3}{THE CERTIFICATE}{A polynomial puts the two kinds of peaks on opposite sides}
+{Use $z=T\sqrt h$, $0\le h\le1$. The target is the average of $\cos z$. We know total mass and the first $N$ positive powers within errors $d_i$.}
+\begin{panel}
+\sub{Which sites can carry the extremes?}{local argument}
+Averages of $+1$ and $-1$ require all the mass on the corresponding
+peaks. For $J=\lfloor T/\pi\rfloor$, label $x_j=(j\pi/T)^2$ by
+$s_j=(-1)^j$, from $j=0$ through $J$.
+\begin{fig}
+\draw[axis] (.9,2.7)--(11.57,2.7) node[right] {$h$};
+\draw[secondary,thin] (.9,.4)--(.9,5);
+\draw[secondary!70,dotted] (.9,.9)--(10.9,.9) (.9,4.5)--(10.9,4.5);
+\draw[blue,thick,domain=0:1,samples=100] plot({.9+10*\x*\x},{2.7+1.8*cos(360*\x)});
+\foreach \x/\y/\t in {.9/4.5/0,3.4/.9/{1/4},10.9/4.5/1}{
+ \fill[blue] (\x,\y) circle(2.8pt);
+ \node[above] at (\x,\y+.12) {$\t$};}
+\node[left] at (.8,4.5) {$+1$};
+\node[left] at (.8,.9) {$-1$};
+\node at (7.72,1.31) {$T=2\pi$};
+\end{fig}
+For any $P(h)=1+\sum c_i h^i$ interpolating the labels,
+the two averages of $P$ differ by two. Compatible measurements
+force this difference to be at most $2\sum d_i|c_i|$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Pay for each coefficient}{exact example}
+On the three sites take $P(h)=1-32h(1-h)/3$.
+Only its values at the marked sites enter this test.
+\begin{fig}
+\draw[axis] (.9,3.16)--(11.57,3.16) node[right] {$h$};
+\draw[secondary,thin] (.9,.37)--(.9,5);
+\draw[secondary!70,dotted] (.9,1.78)--(10.9,1.78) (.9,4.54)--(10.9,4.54);
+\draw[highlight,domain=0:1,samples=90] plot({.9+10*\x},{3.16+1.38*(1-32*\x*(1-\x)/3)});
+\foreach \x/\y in {.9/4.54,3.4/1.78,10.9/4.54}\fill[ink] (\x,\y) circle(2.8pt);
+\node[left] at (.8,4.54) {$+1$};
+\node[left] at (.8,1.78) {$-1$};
+\node at (6,4.58) {same three values};
+\node[below] at (5.9,.89) {$-5/3$};
+\end{fig}
+The cost at equal error $\delta$ is $64\delta/3$. Below $3/64$
+the two peak laws cannot agree within tolerance. At equality
+plate 1 supplies the pair. Between peaks $P$ may leave $[-1,1]$.
+The general converse below uses the separation theorem in the private proof.
+\end{panel}
+\takeaway{For $1\le J\le N$, opposite predictions are possible exactly when every $J$-power choice costs at least one.}
+
+\plate{4}{THE TIE}{Two powers tie at the boundary. Only one can follow the moving peak.}
+{Use $T=\pi$ and errors $d_1=d_2=1/2$. A law at zero and a law at one are compatible. Now reduce both errors to $(1-\epsilon)/2$.}
+\begin{panel}
+\sub{Try each degree alone}{exact example}
+At the original sites $0,1$ both $1-2h$ and $1-2h^2$ give
+the right signs and cost one. Keep the first law at zero.
+How far out can the second point move?
+\begin{fig}
+\foreach \y/\x/\h/\a in {3.8/6.525/{h=9/16}/1,1.64/8.4/{h=3/4}/2}{
+ \draw[axis] (.9,\y)--(11.43,\y);
+ \fill[blue] (.9,\y) circle (3pt);
+ \draw[red,thick] (\x,\y) circle (3pt);
+ \node[red,above] at (\x,\y+.21) {$\h$};
+ \node[above] at (2.86,\y+.21) {degree $\a$};
+ \node[below] at (.9,\y-.11) {$0$};
+ \node[below] at (10.9,\y-.11) {$1$};}
+\draw[blue,dashed,thick] (6.525,.86)--(6.525,3.56);
+\draw[red,<->] (6.55,1.04)--(8.37,1.04);
+\node[below,red] at (7.46,1.03) {too far};
+\end{fig}
+Here $1-\epsilon=9/16$. The first constraint requires $h\le9/16$.
+The second requires $h^2\le9/16$. Both hold at $9/16$. The
+degree-two choice $3/4$ breaks the first constraint.
+\end{panel}\hfill
+\begin{panel}
+\sub{See the displaced extremum}{local argument}
+Subtract a line $p(h)$ with slope $-\pi\sqrt2/3$ from
+$\cos(\pi\sqrt h)$. The derivatives agree at $b=9/16$.
+Choose the intercept to give opposite residuals at $0$ and $b$.
+\begin{fig}
+\draw[axis] (.9,2.7)--(11.46,2.7) node[right] {$h$};
+\draw[secondary,thin] (.9,.42)--(.9,4.95);
+\pgfmathsetmacro{\m}{3.14159265*sqrt(2)/3}
+\pgfmathsetmacro{\height}{(1+sqrt(2)/2-\m*9/16)/2}
+\foreach \s in {-1,1}\draw[secondary,densely dashed] (.9,{2.7+4*\s*\height})--(10.9,{2.7+4*\s*\height});
+\draw[solidline,domain=0:1,samples=95] plot({.9+10*\x*\x},{2.7+4*(cos(180*\x)-1+\height+\m*\x*\x)});
+\fill[blue] (.9,{2.7+4*\height}) circle (3pt);
+\draw[red,thick] (6.525,{2.7-4*\height}) circle (3pt);
+\draw[red,dotted,thick] (6.525,2.7)--(6.525,{2.7-4*\height});
+\node[above] at (6.525,2.7) {$b$};
+\node[left] at (.8,4.44) {$E$};
+\node[left] at (.8,.96) {$-E$};
+\node at (7.6,4.9) {residual};
+\end{fig}
+The residual is convex. Its other endpoint is lower than its
+value at zero because the line's slope exceeds $-2$.
+These two peaks therefore give the uniform error $E$.
+Plate 7 adds the cost of the measurement.
+\end{panel}
+\takeaway{One peak moves in from the endpoint. Following the wrong constraint would produce an inadmissible pair.}
+
+\plate{5}{THE SLOPE ORDER}{Why do smaller exponents win a tie?}
+{Use $J$ positive powers and a constant to interpolate alternating signs at $x_j=(j\pi/T)^2$. Compare signed slopes $(-1)^j P'(x_j)$ for $j>0$.}
+\begin{panel}
+\sub{Pair the neighbors of a node}{local argument}
+For consecutive powers the even polynomial in $y=T\sqrt h/\pi$
+interpolates alternating signs at the integers from $-J$ to $J$.
+Take $J=3$ and stand at $j=1$.
+\begin{fig}
+\foreach \i/\b in {-3/1,-2/6,-1/15,0/20,1/15,2/6,3/1}{
+ \draw[secondary] ({6+1.54*\i},.86)--++(0,{.125*\b});
+ \fill[blue] ({6+1.54*\i},{.86+.125*\b}) circle(2.6pt);
+ \node[above] at ({6+1.54*\i},{.93+.125*\b}) {$\b$};
+ \node[below] at ({6+1.54*\i},.78) {$\i$};}
+\draw[axis] (.75,.86)--(11.3,.86);
+\draw[red,thick,dashed] (7.54,.75)--(7.54,4.82);
+\draw[<->,blue,thick] (6,4.15)--(9.08,4.15);
+\node[anchor=east,blue] at (5.75,4.16) {$20>6$};
+\node[above,red] at (7.54,4.8) {stand here};
+\end{fig}
+Put $b_k=\binom{2J}{J+k}$, zero outside the row.
+Differentiating the cardinal polynomials pairs the terms at odd
+distance $r$. Each contributes $2(b_{j-r}-b_{j+r})/(r b_j)$
+to the signed slope in $y$. The left entry is closer to the center,
+so none is negative and the nearest pair is strict.
+\end{panel}\hfill
+\begin{panel}
+\sub{Increase just one exponent}{local argument}
+Keep $T=2\pi$. Change degrees $(1,2)$ to $(1,3)$. The difference
+between the two interpolants is $\Delta=(128/15)h(h-1/4)(h-1)$.
+\begin{fig}
+\draw[axis] (.9,3.15)--(11.51,3.15) node[right] {$h$};
+\draw[solidline,domain=0:1,samples=100] plot({.9+10*\x},{3.15+3.8*(128/15)*\x*(\x-.25)*(\x-1)});
+\foreach \x/\t in {.9/0,3.4/{1/4},10.9/1}\fill[ink] (\x,3.15) circle (2.5pt) node[above=4pt] {$\t$};
+\draw[highlight,->] (2.56,3.66)--(4.24,2.64);
+\draw[highlight,->] (10.42,1.982)--(11.38,4.318);
+\node at (5.65,4.63) {slope falls at $1/4$, rises at $1$};
+\node[blue] at (5.2,1.24) {$\Delta$};
+\end{fig}
+In general the difference has at most $J+1$ positive powers
+and vanishes at the $J$ positive sites. Descartes' rule forces
+simple roots and alternating coefficients. The selection proof
+fixes the leading sign as $(-1)^J$. Every signed slope increases.
+The first eligible degree at rank $a$ is the next whose signed
+half-difference equals $(-1)^a$ times its tolerance.
+\end{panel}
+\takeaway{Among tied choices, the lowest eligible exponents give the smallest slopes in absolute value at every positive site.}
+
+\plate{6}{FIRST USEFUL PRECISION}{The first improvement is quadratic}
+{Decrease a fixed critical error vector by a fraction $\epsilon$. Track the time angles of the alternating peaks for fixed $T$ and a fixed number of moments.}
+\begin{panel}
+\sub{Moving a cosine maximum}{local argument}
+At an old peak the cosine is flat. Move by angle $s$.
+Its loss in signed height is $1-\cos s$. This equals the
+horizontal distance marked on the unit circle, in radius units.
+\begin{fig}
+\draw[axis] (2,.77)--(10.7,.77);
+\draw[axis] (3.55,.41)--(3.55,5.21);
+\draw[blue,thick] (7.55,.77) arc (0:90:4);
+\draw[solidline] (3.55,.77)--(5.95,3.97);
+\fill[blue] (5.95,3.97) circle(3pt);
+\draw[secondary,dotted] (5.95,.77)--(5.95,4.35) (7.55,.77)--(7.55,4.35);
+\draw[red,thick,<->] (5.95,4.28)--(7.55,4.28) node[midway,above] {$1-\cos s$};
+\draw[secondary] (4.35,.77) arc (0:53.1301:.8);
+\node at (4.64,1.33) {$s$};
+\node[below] at (5.95,.7) {$\cos s$};
+\node[below] at (7.55,.7) {$1$};
+\end{fig}
+Let $R$ denote the smallest possible worst error. The two peak
+laws lose a weighted average of these heights.
+Each angle moves by order $\epsilon$, so the leading loss is
+quadratic, since $1-\cos s=s^2/2+O(s^4)$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Matching the two bounds}{from the paper}
+The private selection proof uses the least critical powers from
+plate 5. Let $v_j$ be the interpolant's derivative in the angle
+at $j\pi$, and $w_j$ the signed half-difference of the original laws.
+\begin{fig}
+\foreach \x/\t/\u in {2.4/{predictor}/{residual and noise},9.6/{pair of laws}/{half the response gap}}{
+ \node[blue] at (\x,4.76) {\t};
+ \node at (\x,4.12) {\u};
+ \draw[secondary,->] (\x,3.65)--({6-.39*(6-\x)},2.89);}
+\node at (6,2.36) {$R=1-\lambda+(1-\epsilon)D_I(p_\lambda)$};
+\draw[secondary,->] (6,1.95)--(6,1.36);
+\node[blue] at (6,.83) {$1-R=\epsilon^2/(2A)+O(\epsilon^3)$};
+\end{fig}
+Here $A=\sum |w_j|v_j^2>0$. The predictor has constant
+$\lambda=\epsilon/A+O(\epsilon^2)$ and $D_I$ charges its coefficients
+at the original tolerances. The proof uses the new peaks to show
+that all unused measurements stay compatible.
+\par\vspace{7pt}A different limit in the threshold proof fixes $T=\pi N$
+as $N$ grows. Then the common critical error itself shrinks as
+$\sqrt{2\pi N}\exp[-N(\log 2+\pi/2)]$.
+\end{panel}
+\takeaway{This expansion holds for fixed $N,T$. A finite reduction in noise needs its own bound.}
+
+\plate{7}{HALF A CYCLE}{No number of additional powers helps in this example}
+{Reset the horizon to half a millisecond. Take $T=\pi$ and allow error $9/32$ on every positive power. The band still runs from DC to 1 kHz.}
+\begin{panel}
+\sub{A pair for every number of powers}{visual proof}
+Put all power at DC or all at 750 Hz. The two values of $h$
+are 0 and $b=9/16$. Every positive power of $b$ is at most $b$.
+\begin{fig}
+\foreach \i in {1,2,3,4}{
+ \pgfmathsetmacro{\xend}{1.9+9.2*pow(.5625,\i)}
+ \draw[secondary!50] (1.9,{5.78-1.19*\i})--(11.1,{5.78-1.19*\i});
+ \node[left] at (1.59,{5.78-1.19*\i}) {$i=\i$};
+ \draw[solidline] (1.9,{5.78-1.19*\i})--(\xend,{5.78-1.19*\i});
+ \fill[blue] (1.9,{5.78-1.19*\i}) circle(2.6pt);
+ \draw[red,thick] (\xend,{5.78-1.19*\i}) circle(2.6pt);
+ \fill[ink] ({(1.9+\xend)/2},{5.78-1.19*\i}) rectangle ++(.07,.07);}
+\draw[red,dashed] (7.075,.66)--(7.075,4.95);
+\node[right,red] at (7.28,4.59) {$2\delta=9/16$};
+\node at (8.95,2.17) {gap $b^i$};
+\end{fig}
+Report the midpoint $b^i/2$ each time. At the last lag the two
+answers are 1 and $-\sqrt2/2$. Half their difference forces
+$R\ge(2+\sqrt2)/4$ for every finite prefix.
+\end{panel}\hfill
+\begin{panel}
+\sub{A line proves the other direction}{visual proof}
+Let $f(h)=\cos(\pi\sqrt h)$. It is convex since $\sin z/z$
+decreases on $[0,\pi]$. The tangent at $b$ has slope
+$m=-\pi\sqrt2/3>-2$, above the slope of the chord.
+\begin{fig}
+\draw[axis] (.9,3.29)--(11.42,3.29) node[right] {$h$};
+\draw[secondary] (.9,.44)--(.9,5.06);
+\draw[other] (.9,4.77)--(10.9,1.81);
+\draw[solidline,domain=0:1,samples=90] plot({.9+10*\x*\x},{3.29+1.48*cos(180*\x)});
+\draw[highlight] (.9,{3.29+1.48*(-sqrt(2)/2+3.14159265*sqrt(2)*3/16)})
+ --(10.9,{3.29+1.48*(-sqrt(2)/2-3.14159265*sqrt(2)*7/48)});
+\draw[secondary,dotted] (6.525,3.29)--(6.525,2.2435);
+\fill[red] (6.525,2.2435) circle (2.6pt);
+\node[above] at (6.525,3.29) {$b$};
+\node[gold] at (3.5,4.62) {chord};
+\node[red] at (4.95,1.55) {tangent};
+\draw[<->,red] (1.06,3.48)--(1.06,4.6);
+\node[left] at (.8,4.77) {$1$};
+\node[left] at (.8,1.81) {$-1$};
+\end{fig}
+The largest vertical gap above the tangent is $1-f(b)+mb$ at
+zero. Shift the tangent up by half this gap. The worst residual
+plus noise is $[1-f(b)+mb]/2+|m|b/2=[1-f(b)]/2$.
+For earlier lags scale $h$ by $(t/T)^2$.
+\end{panel}
+\takeaway{The first moment alone attains the lower bound. A known spectral family would pose a different problem.}
+\end{document}

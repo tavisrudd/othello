@@ -63,3 +63,6 @@ a precise comparison task. Withhold performance and priority claims.
 - [[file:brief.org][Charter, five referee dispositions, proof route and guide plan]].
   Scope awaits author approval. Use the selection result in place
   of the intermediate convex minimization argument.
+- [[file:README.md][Seven-plate private companion]] · [[file:visual_proof/spectrum.pdf][Which frequencies can the recorder see?]]
+  The corrected cosine, endpoint pair and half-cycle proof share
+  the same normalized time and power conventions.
