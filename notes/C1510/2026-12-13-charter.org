@@ -107,7 +107,9 @@ Compare the limiting budget with Asoodeh’s budget-dependent NML
 sampler at the same error. For two routes the frequency histogram
 has N+1 cells. Charge aggregation and the conditional redraw of
 actual ordered logs. Show the two-route two-draw zero-budget
-example from Remark 4.5 as the exact check. Separate asymptotic
+example from Remark 4.5 as the exact check. For an interactive
+case use [[file:2026-12-13-three.org][three decisions]] and let the active event switch. Credit
+[[file:2026-12-13-envelope-sources.org][the finite LP and empirical comparison]]. Separate asymptotic
 estimates from finite certificates, preferably on different screens.
 
 The Gaussian integral reduces to the volume below a horizontal

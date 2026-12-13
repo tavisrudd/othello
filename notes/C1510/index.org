@@ -130,3 +130,12 @@ approval for a split. Treat all finite projection arguments as prior.
   minor clarifications on summing uniform errors and the excluded
   strip. The result is on full ordered logs. The individual release
   law conclusion holds in Fisher average only.
+
+[[file:2026-12-13-envelope-sources.org][Envelope attribution, two draws and observed blocks]] · Directly
+credit Appendix C.1 for the finite binary LP. Use the final
+Johnson–Gavalakis–Kontoyiannis comparison for the empirical rate.
+Astra checked Terra's two-draw optimum, empirical Taylor proof,
+resampling lower example and transfer. The fixed-error result
+carries to n/N→∞ when privacy protects the entire input block.
+[[file:2026-12-13-three.org][Three draws · exact switch and Opus controls]] · The active event
+changes at exp(ε)=53/5. Compare joint errors at matched privacy.

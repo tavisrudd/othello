@@ -245,3 +245,45 @@ order of the empirical intermediary cost. It leaves optimality
 at proportional input sizes, a finite-N remainder for the new
 profile and its priority unsettled. Keep the additive constant
 behind independent review. No manuscript or public verdict changed.
+
+* Follow-up · the empirical discrepancy already has a stronger control
+:PROPERTIES:
+:ID: org:01a2705e-4a93-7311-b8f3-117ca241e18e
+:ADDED: [2026-12-13 Sun 10:05]
+:END:
+
+Read this before using the block estimate above. The empirical
+approximation rate is prior. Oliver Johnson, Lampros Gavalakis
+and Ioannis Kontoyiannis, [[https://doi.org/10.1017/jpr.2025.27][Relative entropy bounds for sampling with
+and without replacement]], Journal of Applied Probability 62 (2025),
+1578–1593. Partial publisher HTML read, (6), (16)–(18), Proposition
+2 and Corollary 1, including the paragraph applying Pinsker.
+Their Proposition 2 takes the distribution of the empirical measure
+as mixing law. The original urn bound in (6) is credited there
+to Stam (1978), secondary here. No independent check of Stam.
+
+Apply Corollary 1 to n iid inputs and the first N of them, with
+their c=k and their sample length k=N in our notation. Their
+P_N is the true product and M is exactly the empirical intermediary
+averaged over the input block. Thus for 2≤N≤n, Pinsker yields
+\[
+ \operatorname{TV}(p^{\otimes N}, E\hat p^{\otimes N})
+ \le\sqrt{\frac{(k-1)N(N-1)}{4(n-1)(n-N+1)}} .
+\]
+This improves the leading upper constant from the direct Taylor
+proof when n/N→∞. Use the minimum with the other estimates for
+finite inputs. Credit the rate and retain the short proof as a
+cross-check. The distinct consequence here is to carry the sharp
+fixed-error constant to privacy of an entire observed block via
+Asoodeh's input construction. The Bernoulli resampling example
+only checks the intermediate approximation. No priority claim.
+
+Search record · 13 December 2026, web, one query
+“finite exchangeable sequences Diaconis Freedman sampling without
+replacement total variation alphabet sharp constant relative entropy
+Stam bounds urn sampling”. Screened the first eight result headings
+for a direct empirical-mixture bound. Selected the first result
+(publisher version), omitted duplicates and broader exchangeability
+settings. Cache misses for 10.1214/aop/1176994663, 10.1017/jpr.2025.27
+and arXiv:2404.06632. Read the publisher passages above, no new
+full texts. No search for absence or second extraction.
