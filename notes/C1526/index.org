@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1526
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks which results combine and what the combinations add
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 08:51]
+  Note: Ranked cross-target chains. Checked the three-slot experiment, integer fit and sensitivity, erasure designs and signal obstruction. Priority remains on C1524.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Chains across the algorithm targets and Bayesian results
 
 Private comparison under notes/C1526/ and a link in notes/main/sequence.org. No product work.
 
-* TODO Chains across the algorithm targets and Bayesian results
+* DONE Chains across the algorithm targets and Bayesian results
 :PROPERTIES:
 :ID: org:01a27014-6704-7304-9497-3ee53a844b00
 :ADDED: [2026-12-13 Sun 08:45]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 08:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Map compatible inputs, proof limits and high-value tests for the seven targets and nearby candidates including C1524 and C1525. Rank and close after checking the strongest chains.

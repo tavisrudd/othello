@@ -32,6 +32,7 @@
 - [2026-12-13 Sun 08:28] [[file:../C1506/index.org][C1506]] — Comparison complete with explicit attribution, scoped decisions and adjacent C1522 result. No priority verdict.
 - [2026-12-13 Sun 08:28] [[file:../C1521/index.org][C1521]] — Bayesian report and referee filed. Bound 8 checked. Benchmark and novelty remain separate.
 - [2026-12-13 Sun 08:41] [[file:../C1523/index.org][C1523]] — Prior bound is stronger. Credit Cesari and Colomboni. Adjacent pass retained C1524 and C1525.
+- [2026-12-13 Sun 08:51] [[file:../C1526/index.org][C1526]] — Ranked cross-target chains. Checked the three-slot experiment, integer fit and sensitivity, erasure designs and signal obstruction. Priority remains on C1524.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
