@@ -1,0 +1,209 @@
+#+title: C1484 · Keep the number of assignments integral before taking the moment envelope
+
+* The question
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01bc8623a9bd
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+A cell has a known count, sum, sum of squares, attained extrema and
+spacing. When bounding the number of assignments in an inclusive
+upper tail, we can use the integer count at a second stage. Fix a
+candidate tail count and the sum. How large can the sum of squares
+be for that many whole assignments?
+
+Use the normalization and endpoint reservation of [[file:2026-12-13-proof.org][the first proof]].
+After reservation write N for the remaining count, J for the sum
+and Q for the sum of squares. Every score x is an integer from 0 to
+D. We know the record comes from an actual multiset. Let $1\le r\le D$
+and count $x\ge r$. Trivial cells and N=0 were already settled.
+
+We shall enclose precisely the integers k for which there are two
+N-element multisets of such scores, each with sum J and k successes,
+with sums of squares on opposite sides of Q, allowing equality.
+Call this the bracket condition. The lists can differ. One must not
+infer that Q itself is achievable at k. The calculation takes a
+bounded number of integer operations, including an integer square
+root, for any D. It needs no extra record fields.
+
+* A bound from packing the surplus
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01bbdab39550
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+Start from the floor of the real-mass upper count in the first proof.
+Take its minimum with the following U. If $r=D$ set $U=\lfloor J/r\rfloor$.
+Otherwise let $M=D-r$ and $C=\max(0,Q-rJ)$. Divide
+\[
+ C=qMD+h,\qquad 0\le h<MD .
+\]
+Take b to be the least nonnegative integer with $b(b+r)\ge h$ and set
+\[
+ L=qM+b,\qquad U=\left\lfloor\frac{J-L}{r}\right\rfloor .
+\]
+Here $b\le M$. Compute the floor of the positive-root expression
+$(\sqrt{r^2+4h}-r)/2$ with an integer square root, then increment
+once if the inequality fails. Allow b=M. For a lower bound reflect
+to D−x, with sum $DN-J$, second sum $D^2N-2DJ+Q$ and threshold
+$D-r+1$. Subtract that combined upper count from N. Restore one
+success to both bounds for the two reserved endpoints together.
+
+To prove the upper bound put $y=(x-r)_+$ and $P=\sum y$.
+If k assignments succeed then $P\le J-rk$ and
+\[
+ Q-rJ=\sum x(x-r)\le\sum y(y+r)\le F(P).
+\]
+For $P=aM+s$, $0\le s<M$, write $F(P)=aMD+s(s+r)$.
+Transferring a unit from the smaller of two interior surpluses to
+the larger increases their sum of squares and preserves the sum.
+Consequently the maximum packs a full M into each of $a$ slots and
+the remainder into at most one other slot. F increases strictly
+on the nonnegative integers, including at a multiple of M. Its
+least argument with $F(P)\ge C$ is L. This proves the assertion.
+At $r=D$ every success consumes D and no surplus is possible.
+
+* Why the two bounds characterize the bracket condition
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01bab06c2832
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+Suppose k is an integer between the combined endpoints before
+restoration. The feasible real tail counts form an interval by
+convexity. Thus a real histogram with count N, sum J, second sum Q
+and tail k exists. In particular,
+\[
+ kr\le J\le kD+(N-k)(r-1).
+\]
+
+The minimum second sum at fixed N,J,k is the same for real masses
+and whole assignments on the integer grid. Begin with k scores at
+r and N−k at zero. Each unit added at x costs $2x+1$ in the second
+sum. Fill levels in order of increasing cost, up to r−1 below the
+cut and D above it. Formally the number crossing each unit edge is
+bounded by its group size, and the counts along a group must be
+nonincreasing. Cheapest edges first respects this order, so it even
+solves the relaxation that drops the order constraints. Capacities
+and the J−kr units to add are integral. The resulting edge counts
+are realized by whole assignments, by moving a nested subset one
+step farther at each level. This gives a list with second sum ≤Q.
+
+For the maximum there are two cases.
+
+- If $J\le kD$, take all failures at zero. The successes start at
+  r and carry $J-rk\le kM$ units of surplus. For $r<D$ pack those
+  units as above. The second sum equals $rJ+F(J-rk)$, which is at
+  least Q by the upper test. When $r=D$ we must have $J=kD$ and
+  the second sum is $DJ\ge Q$.
+- If $J>kD$, reflect. The reflected sum is less than $(N-k)D$.
+  Apply the preceding argument to the reflected upper test. Its
+  large second sum gives a large original second sum too, since
+  reflection adds the same $D^2N-2DJ$ to every candidate.
+
+This proves sufficiency. Conversely convexly mixing two bracketing
+histograms at fixed k certifies real feasibility. The surplus proof
+applied to the list with the larger second sum gives the upper test
+at Q, since L is nondecreasing in Q. The same list has larger
+reflected second sum too. It proves the lower test. Hence there are
+no missing integers in the bracket interval.
+
+* What remains true after a split
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01b94c9866dc
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+Before normalization take child lists at any accepted counts.
+Choose all the low second sums together, then all the high ones.
+Restore reserved endpoints in both lists. In the parent's units each
+child score is an affine function of its own normalized score with
+positive slope, or is constant. Both child lists have the specified
+count and first sum, so the sign of the second-sum discrepancy is
+preserved. The lists lie on the parent grid. The parent's actual
+extrema are attained in both unions because child extrema are
+mandatory. Reserve one copy of each distinct parent endpoint again.
+The two remaining lists bracket the parent second sum with the same
+tail count. This proves monotone refinement, including singleton
+children, different spacings and thresholds between sites. An actual
+witness for an integer-optimized child can serve as both its lists.
+Thus one may continue to use the exact rule through four sites,
+where all children of a small parent are small.
+
+* An attainable cutoff where the decision changes
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01b89ffbbc75
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+Take nine independent sign swaps of magnitudes
+\[
+ 23,23,23,23,23,23,22,17,12 .
+\]
+Negate the 22 only. The sum 189 becomes 145. Use this observed
+cutoff, including equality. At scale 23 all nine labels round to one.
+Two negatives cost at least twice 24, so only the all-positive
+assignment and the one-negative cell can contribute. Its scores are
+$143+2x$, with six zeros and one each of 1, 6 and 11 in x units.
+Reserve 0 and 11. Then $N=7,J=7,Q=37,r=1,D=11$.
+
+The real-mass bound in the middle triangle is $(12J-Q)/11=47/11$.
+Rounding down allows four, plus the two known successes. This leaves
+6/512 against the 1% rule. Packing needs $P(P+1)\ge30$ and hence
+at least five units. At most two of the seven remaining assignments
+can succeed. Even the lower bound is two by Cauchy–Schwarz,
+$k\ge J^2/Q=49/37$, since all failures are zero. Thus the record
+proves the tail is 4/512. The magnitudes 22, 17 and 12 and the
+all-positive assignment give the direct check. The design is an
+illustration, with the 1% rule fixed for that illustration.
+
+* How much can rounding alone miss?
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01b7489f7070
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+For any integer $m\ge1$, put $D=2m+1$ and $B=2D+1$. Take magnitudes
+B−x with x consisting of m+1 zeros and one each of 1, m+1 and D.
+Use the observed sign flip at x=1. All labels round to one at scale
+B. Even twice the smallest magnitude exceeds B. The same single
+cell is active, now with $N=J=m+2$, $Q-J=m(m+1)$ after reservation.
+The two endpoints and the site 1 certify the normalization. The
+packing test gives $L=m$ and exactly two remaining successes are
+attained. The real upper count before flooring is
+$N-m(m+1)/(2m+1)$ by the middle triangle, so rounding alone leaves
+$\lfloor(m-1)/2\rfloor$ additional possible successes at the top.
+The gap grows linearly in D. The corresponding probability gap
+divides this by $2^{m+4}$ and tends to zero.
+
+This order cannot be improved for the gain over the rounded upper
+count. For $r<D$ write u for that count. A real histogram obeys
+$Q-rJ\le D(J-ru)$ by $y(y+r)\le Dy$ together with the low-score
+term, or directly by the quadratic majorant on $0,r,D$.
+Indeed use the real optimum and then round k down, increasing the
+right side. Also $J-ru\ge0$. For every nonnegative integer P,
+\[
+ F(P)=DP-s(M-s)\ge DP-M^2/4,\qquad s=P\bmod M.
+\]
+Increasing $J-ru$ by $r\lceil M^2/(4Dr)\rceil$ therefore suffices
+to reach C. The number of successes removed from the upper count
+is at most $\lceil (D-r)^2/(4Dr)\rceil$. At $r=D$ the first-moment
+test adds nothing. Reflection gives the corresponding bound on the
+other side. The example at r=1 attains the asymptotic leading
+coefficient 1/4 in D for this one-sided gain.
+
+* Where the test stops
+:PROPERTIES:
+:ID: org:01a26e56-07e1-76b6-9439-01b628db77c6
+:ADDED: [2026-12-13 Sun 00:37]
+:END:
+
+Even with the exact spacing, a second sum can fall strictly between
+two achievable values. On the four sites of the first proof take the
+residual histogram $(1,2,2,1)$ with $J=9,Q=19$, cutoff 2.
+At k=2, four failures at 1 and successes at 2 and 3 give second
+sum 17. Three failures at 1, one at 0 and two successes at 3 give
+21. The bracket accepts 2. The integer rule forces 3, since
+$k=(Q-J)/2-2z$ is odd and the only feasible z is 1. Restoring
+0 and 3 preserves spacing one. This is why the small-width rule
+and the bracket test are complementary.
