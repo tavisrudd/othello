@@ -1,0 +1,109 @@
+#+title: C1535 · Did changing the attention offset change this decision? · 13 December 2026
+
+* Two aggregate experiments and one missing joint law
+:PROPERTIES:
+:ID: org:01a270b4-409a-7599-a2d7-a5f6cbf8df8b
+:ADDED: [2026-12-13 Sun 11:39]
+:END:
+Start with [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][C1516]]. Freeze rows, keys and group membership.
+For a positive row odds x and offsets 0<s<t put u=x/(s+x),
+v=x/(t+x). Suppose a randomized gate samples one group with
+these probabilities. A deterministic attention share alone is
+not a binary decision. Interpret U,V as potential binary gate
+outputs on the same row. Observe absolute means A=E u and B=E v,
+not only their ratio. Assume these means are feasible. Require
+the two conditional marginals above at every x. Do not assume
+a joint random seed convention.
+
+The fraction of baseline selections prevented by the larger offset
+is P(U=1,V=0)/A. In the style of [[https://arxiv.org/abs/1301.3898][Tian and Pearl]] (abstract
+checked, experimental and observational bounds), first determine
+the feasible mass D=P(U=1,V=0). The sharp closed interval over
+finite populations with arbitrary positive real mixing weights is
+
+   A−B ≤ D ≤ min{A, 1−B, r(A−B)/(r−1)},   r=√(t/s)>1.
+
+Here sharp means closure at the given exact means. The third term
+can improve the ordinary two-Bernoulli bound. For s=1,t=4 take
+equal masses at x=1/2 and x=8. Then A=11/18, B=7/18. The upper
+bound drops from 11/18 to 4/9. Thus even the sign of the change
+in every row probability leaves a range of individual effects.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a270b4-409a-7599-a2d7-a5f51a9394e8
+:ADDED: [2026-12-13 Sun 11:39]
+:END:
+A common uniform threshold attains A−B for every population.
+The largest conditional D is min(u,1−v), attained by using
+opposite ends of the unit interval. With k=t/s write
+v=g(u)=u/[k−(k−1)u], a strictly convex curve. Its intersection
+with u+v=1 is P=(r,1)/(r+1). On either side of P,
+
+  min(u,1−v) ≤ r(u−v)/(r−1).
+
+On the left this is v≤u/r. On the right it is v≤r u−(r−1).
+Both follow from the chords from P to (0,0) and (1,1)
+respectively. Taking expectations proves all three bounds.
+
+If (A,B) lies inside the triangle of the endpoints and P,
+mix those three points. At each vertex the third plane is
+tight for the conditional maximum. In the strict interior,
+move endpoints slightly inward along the curve and recompute
+positive barycentric weights, keeping both means exact. On
+either lower chord the same limit is available. Indeed, on
+the left chord move the zero endpoint to a small positive
+abscissa and solve for a second abscissa just above that of P
+so the secant at A still has height B. This is possible by
+continuity and strict convexity, since moving the left endpoint
+inward lowers the secant and moving the right endpoint outward
+raises it. Reflect for the right chord. The diagonal except
+endpoints is infeasible since v<u. P itself is allowed.
+
+For a feasible point below the left chord with A left of P,
+mix P with a point on the left arc. Moving that point from
+abscissa A toward zero sweeps the entire required range by
+continuity. Both points have conditional maximum u, giving A.
+The right arc gives 1−B by the same secant construction.
+These cases exhaust the region between the curve and diagonal.
+Randomizing the coupling fills intermediate masses.
+
+* What the implementation decides
+:PROPERTIES:
+:ID: org:01a270b4-409a-7599-a2d7-a5f47652ba90
+:ADDED: [2026-12-13 Sun 11:39]
+:END:
+- Same threshold across both runs gives D=A−B. Independent fresh
+  uniforms conditional on the row give D=t(A−B)/(t−s), since
+  u(1−v)=t(u−v)/(t−s). Neither needs access to the rows.
+- Opposite uniforms maximize changes conditional on each row,
+  but that conditional optimum need not be recoverable exactly
+  from two means. With known rows use their actual average.
+- For a factual selection divide D by A. A factual row identity,
+  an observed seed or a changed downstream key distribution
+  changes the question. The report is about a specified gate,
+  with no claim about the model's generated tokens.
+- For [[file:../C1493/proof.org][C1493]] compare kernels for each allowed intervention.
+  If A_{a,y}P=P B_{a,y} for every action and report, induction
+  along each fixed transcript multiplies the same action
+  probabilities under an observed-history policy. It preserves
+  all such transcript laws. A twin query additionally fixes
+  a coupling across actions, as this gate demonstrates.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b4-409a-7599-a2d7-a5f35d6485ae
+:ADDED: [2026-12-13 Sun 11:39]
+:END:
+- Two means suffice for independent reruns because a product of
+  two distinct resolvents is a divided difference. For any
+  distinct offsets s_i and conditionally independent reruns,
+  the all-selected probability equals
+  Σ_i A(s_i) (−s_i)^(k−1)/Π_{j≠i}(s_j−s_i) for k offsets.
+  Multiply by Π(x+s_i), cancel x and check the polynomial of
+  degree ≤k−1 at −s_i. Subsets plus inclusion-exclusion give
+  the entire joint law. Repeated offsets can require derivatives.
+- Close offsets amplify rounding. A certified noisy-site version
+  must propagate the joint feasible moment region and specify
+  whether the baseline is known. Compare [[file:../C1500/rule.org][C1500]] before proposing
+  a workload. No claim of priority or measured acceleration.
