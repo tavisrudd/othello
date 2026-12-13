@@ -1,0 +1,230 @@
+#+title: phasor-moments · C1481 · Fable literary referee · 13 December 2026
+
+* Cold literary referee report
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c71f66fbe4
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+Coverage. At =81da8a001= I read all of =main.tex= and =README.md= and
+inspected the rendered layout of all seven pages of =main.pdf=. I saw
+no charter, earlier reviews, calibration examples, evidence map or venue
+instructions. I did not independently check cited publications, priority,
+code or build reproducibility.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c6dca07cb0
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+I inferred a primary audience in computer algebra and exact algorithms,
+with adjacent readers in probability and planar random walks. The question
+is how to compute an entire moment prefix and all sensitivities of one
+scalar response when both the order and the number of paths grow. The
+opening gives this an attractive probabilistic interpretation. Two batches
+agree on counts, possibly in different orders. What does each category
+receive on average among agreements?
+
+Theorem 1.2 supplies the prefix and one scalar loss gradient in quasi-linear
+algebraic work, with an explicit bit bound. The decisive idea is that
+factorial normalization creates a product whose logarithm acts diagonally
+on the power sums of the squared lengths. Reading the transformation
+backwards gives a convolution and one multipoint evaluation. Theorem 1.3
+uses the same diagonal relation in the inverse direction. Lifting both
+lists to integers before division makes modular nonunits harmless.
+
+I would remember the tiny example in which the wrong derivative gives
+means summing to zero and the inverse example in which three equal paths
+survive as a triple root. The hypotheses include positive integer lengths,
+independent uniform phases and, for recovery, known scale and admissible
+exact moments. The gradient is for one scalar loss. The inverse recovers
+an unlabeled multiset with multiplicity through its polynomial. Phase
+observations, noisy recovery and a full Jacobian lie outside these claims.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c547357c09
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+The paper’s appeal is the combination of a familiar generating function
+with a precise account of which derivatives and divisions survive exact
+arithmetic. The two-path lower bound gives the bit cost a useful point
+of comparison for explicit fractions. Its restriction to the prefix is
+well stated. The agreement example gives readers a reason to want all
+the sensitivities at once. For readers arriving from random walks, the
+relative cost when both parameters grow is the reason to keep reading.
+Audience and charter comparison remains pending.
+
+** Correctness, provisional
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c427a83dac
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+I found no apparent substantive mathematical blocker in this literary
+reading. The distinction between fixed-total derivatives and the gradient
+of a normalized loss is especially well handled. The coefficientwise
+comparison in Lemma 3.1, the reversal index in (5) and the reason both
+inverse lists must be lifted are all intelligible. One example warrants
+a scope clarification below. This is neither a mathematical certification
+nor a priority assessment.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c3436e0882
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+| Dimension | Score | Evidence |
+| Structure | 8 | Both theorems fit on p. 2, with their main limitations nearby. |
+| Spine | 8 | Equation (3) supports both directions. The fuller gradient result is harder to infer from the abstract. |
+| Clarity | 9 | The count table and the three-term reversal remove genuine ambiguities. |
+| Elegance | 9 | One power-sum identity accounts for seemingly separate tasks. |
+| Precision of expression | 8 | Strong treatment of scale and derivative conventions. The opening leaves the probability-to-length correspondence implicit. |
+| Surprise and delight | 9 | The modulus 27 example exposes how a wrong derivative passes a natural check. |
+| Rhythm | 7 | The detailed integer reciprocal estimate briefly displaces the main argument across pp. 4–5. |
+| Economy | 8 | The paper ends with mathematics and avoids a redundant recap. A few introductory sentences could work harder. |
+
+The PDF is easy to navigate. The table fits comfortably, the main
+statements occupy one page, and the complete mathematical ending falls
+on p. 6. No obvious display or float issue emerged at overview scale.
+
+Protect the 9/49 versus 1/7 comparison, the M=3 instance of (5), the
+zero-sum consequence of (7), the failed lift modulo 27, and the final
+triple root. Each shows readers exactly what a plausible misunderstanding
+would cost.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c2785e3496
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+Moderate, abstract and README lede, lines 23–34. The title promises
+gradients. The first quantified result offers conditional means, then
+“the gradient calculation” appears without a function to differentiate.
+Readers can reasonably infer that only one moment is differentiated.
+The same passage does not quite say how the draw probabilities are
+obtained from the lengths. Give the probabilities as $b_i/B$ and identify
+the general output as the gradient of one weighted sum of moments. Keep
+the displayed cost attached to the existing specialization, since
+arbitrary weights introduce $h$. Make the same change to the README.
+This would resolve the chief ambiguity without another proof map.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c17c9d02af
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+1. Low, p. 6, lines 382–388. The prime 11 kills $C_4$, yet a reader
+   trying the inverse at n=4 will find 11 outside the stated prime
+   interval. Anchor the example at n=6, where $6<11\le12$ and the
+   fourth coefficient is needed. The example is valid as a statement
+   about integration now. The small adjustment would demonstrate the
+   obstruction inside the prescribed algorithm.
+2. Low, pp. 4–5, lines 284–296. The rounded reciprocal proof consumes
+   more attention than the series doubling argument. If an appropriate
+   precise citation is available, consider replacing the estimate with
+   that citation, or place the estimate after the tree argument as a
+   separate paragraph. Preserve the division cost and its justification.
+   Keeping the self-contained proof is defensible.
+3. Optional, p. 2, lines 104–107. The two sentences limiting the retrieval
+   interpretation repeat what “As a simple model” already conveys. The
+   $A_2$ identity is the useful transition here. Removing the disclaimer
+   would leave the modeling assumption intact.
+
+Opening architecture. Retain the two-slot question and table. Let the
+gap between 9/49 and 1/7 motivate the cost of enumerating categories.
+Connect counts to phase moments with the existing orthogonality lemma.
+Use the receiver’s polynomial response to introduce the weighted scalar
+loss, then distinguish its gradient from fixed-total derivatives. This
+is substantially the existing order. The abstract can make the connection
+clearer without adding a new introductory section.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3c0ad6e8e58
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+Minor revision. The main argument is compact, the examples earn their
+place, and the paper gives an unusually clear account of what normalization
+can conceal. I would resolve the abstract’s gradient ambiguity and locate
+the prime example inside the algorithm’s range. I see no literary reason
+for structural revision or expansion.
+
+* Calibrated literary report
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3bfd4ecce3c
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+I then read [[file:../C1479/phasor-moments.org][the C1479 brief]] and [[file:2026-12-12-review.org][the C1481 record]].
+This comparison uses their reported partial passage checks. I have not
+independently inspected those works, the visual companion or revisions.
+The audience is provisional and authorization covers private development.
+
+** Reader and contribution
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3be5e7de13b
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+The cold reading recovered the intended symbolic computation audience,
+=thm:prefix-adjoint= and the exact output of =thm:inverse=. The certified
+object is the monic polynomial $\prod_i(t-b_i^2)$, with multiplicities.
+Factoring it, fitting sample data and identifying individual channels
+carry no stated algorithmic guarantee here.
+
+The adjacent reader I picked was closer to probability than receiver
+design. The retrieval question and the title explain that reading. The
+two profiles on p. 1 still give a receiver designer a concrete reason
+to continue. Their equal peak and mean power leave the quadratic
+response undecided. Lemma 1.1 selects equal exponents and the first
+sentence of §2 separates the counts, completing the intended bridge.
+For this reader “path lengths” could suggest propagation distances.
+An optional one-time identification of the phasor lengths as amplitudes
+at the receiver example would suffice. No engineering background section
+or change to the proposed title is warranted.
+
+** Calibration evidence and editorial judgment
+:PROPERTIES:
+:ID: org:01a26e34-5156-778d-a4ce-d3bd6e95498c
+:ADDED: [2026-12-13 Sun 00:00]
+:END:
+
+The controls from Borwein et al. §2 and Verrill §3 help explain the
+importance of growing both parameters in §1.2. Brent §13 supports
+keeping the standard series doubling treatment compact. The concrete
+coefficient extraction in (5) makes the link to Bostan et al. §§3–5
+legible even to a reader unfamiliar with transposition. Those choices
+work at the assumed level of polynomial arithmetic and complex numbers.
+The examples already carry the motivation. A survey of receiver models,
+benchmarks or numerical conditioning would distract from this question.
+
+1. Correctness-essential. Preserve the distinction between derivatives,
+   signed lifting and the $h$ term for general losses. The self-contained
+   brief tips the balance toward retaining the rounded reciprocal argument.
+   Its pacing cost remains, but no replacement source has been checked
+   here. Keep the explicit output bound confined to the prefix.
+2. Audience-essential. The manuscript editor should name the scalar
+   response and $b_i/B$ in both ledes. Verify that a reader can identify
+   the two output regimes from either lede and that the simpler bit cost
+   still belongs to the conditional-count specialization.
+3. Adjacent-reader help. The editor should place the prime 11 example
+   at n=6. Check $6<11\le12$ and $11\mid C_4$ independently of the
+   five-path round trip. C1481 reports this separation on plate 6.
+   Check the wording against that plate when comparing the final renders.
+   The amplitude gloss is optional.
+4. Redundant qualification. The retrieval caveat could be shortened
+   while retaining the explicit model assumption. This is a preference,
+   with no effect on the recommendation.
+
+The cold scores stand. The intended examples, reversal indices and
+modulo-27 warning all earned protection independently. Minor revision
+remains appropriate. After the ledes and prime example are checked
+against the rendered text, I see no need for further literary revision.
+The managing editor owns disposition and final comparison.
