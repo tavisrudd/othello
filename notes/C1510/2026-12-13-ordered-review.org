@@ -1,0 +1,147 @@
+#+title: ordered-reconstruction · private assembly and review · 13 December 2026
+
+* Decision and reading order
+:PROPERTIES:
+:ID: org:01a27114-7ee6-702e-bd3a-358c2dd08c86
+:ADDED: [2026-12-13 Sun 13:24]
+:END:
+
+[[file:ordered-reconstruction.pdf][Revised private paper]] · [[file:ordered-reconstruction.tex][master]] · [[file:ordered-brief.org][approved brief]] · [[file:ordered-guide.org][guide plan]].
+C1510 stays started. The source and PDF at 669bead98 replace
+be21e2d55. Retain the general theorem and binomial payoff together.
+The [[file:2026-12-13-charter.org][private-multisampling charter]] asks a different question.
+
+1. §1 Theorem 1.1 · The excess union area per vertex gives a
+   lower bound for any center. The finite scan meets the price.
+   The last expired purchase gives a predecessor for a witness.
+   Compactness supplies the common law for continuous families.
+   See [[file:../C1492/2026-12-13-centers.org][finite argument]] and [[file:../C1492/2026-12-13-radius.org][compact limit]].
+2. [[file:binomial.tex][§2 Theorem 2.1]] · The witness becomes a partition by likelihood
+   ratio order. The selector proves overlap on all events. The
+   cumulative envelope computes the law. See [[file:../C1492/2026-12-13-binomial.org][full derivation]].
+3. [[file:search.tex][§3 exact search]] · [[file:../C1492/2026-12-13-search.org][Cut motion and stopping]] count real queries.
+   [[file:precision.tex][§4 Theorem 4.1]] · [[file:../C1492/2026-12-13-rounding.org][Two corrections]] preserve the two orders.
+   [[file:../C1492/2026-12-13-bits.org][Peak integrals and mode calculation]] pay for the evaluations.
+   The output is a table with a common denominator. No sampling
+   speed or finite benchmark follows.
+4. [[file:windows.tex][§5 Theorems 5.1 and 5.2]] · From §1 directly. Uniform smooth
+   replacement extends the positive bounded-window result to
+   drifting intervals with m min(a,1−b) tending to infinity.
+   Vanishing width in scaled angle needs no boundary condition.
+   The [[file:../C1492/2026-12-13-wide.org][growing-window result]] allows both endpoints.
+
+[[file:ordered-sources.org][Source record]] · Zero of eight works at full-text depth.
+Seven partial, one secondary. [[file:ordered-refs.tex][Five citations]] identify the finite
+comparison problem, covering precedents, pairwise calculation
+and quadrangle inequality method. All proofs stand on their own.
+No negative search conclusion, priority finding or graph closure.
+
+* Cold reads and adjudication
+:PROPERTIES:
+:ID: org:01a27114-7ee6-702e-bd3a-358ba2bcc2ff
+:ADDED: [2026-12-13 Sun 13:24]
+:END:
+
+Two separate fresh Astra referees received the 15-page be21e2d55
+assembly, all six sources and the shared editorial context, with
+the brief and earlier reports withheld. Both returned journal
+reports and recommended minor revision. After the cold reports
+each compared the [[file:ordered-brief.org][assembly brief]], [[file:../C1492/brief.org][revised scope]] and [[file:../C1492/comparison.org][passage evidence]].
+Both identified the common-law question, increasing path formula,
+role of interval superlevels, mathematical statistics audience
+and secondary algorithms audience from the opening. Keep the
+direct scan and the exact versus bit distinction. A second
+interval-integrality proof is optional and would repeat the role
+of the greedy construction.
+
+- Mathematical referee · The [[file:../editorial/prompts/01-mathematical-referee.md][mathematical read]] found no essential
+  gap. Particular checks included strict path shortening, zero
+  columns, derivative ties, the exit extension, clipped maxima,
+  integer concavity, both rounding corrections, stability at a
+  switch, peak integral bit costs and boundary strips. The reader
+  verified the broader asymmetric hypothesis and matched citation
+  uses to the passage record. No independent external priority audit.
+- Literary referee · The [[file:../editorial/prompts/02-literary-referee.md][literary read]] valued the visible union
+  identity, distinction between an obstruction and a law, and the
+  dependence payoff. Structure, spine, clarity, precision and
+  economy 8/10 each. Elegance and surprise 9, rhythm 7. The long
+  bit argument interrupts the statistical route. Preserve its
+  details and give readers a direct path to §5.
+
+Accepted edits, in dependency order, with no change in claims.
+
+1. §1 · Keep the opening theorem together and point to both
+   reading routes. Clarify the cap on each extreme atom. The
+   [[file:../C1492/2026-12-13-patterns.org][pattern warning]] belongs after the independent comparison.
+   Under nonuniform placement the four-string law passes all
+   three test rows but loses 35/5832 in overlap at 4/9. Both
+   readers checked the arithmetic. Its sign marginals differ.
+2. §2 · Distinguish consecutive blocks from all events. Avoid
+   implying a failure for three-count splits. Replace first
+   selected height by supremum. Already at m=1 the first column
+   is selected strictly after 1/2 on the full interval. Set the
+   two contributions E(w)−E(t) and I(t,w) together on page 6.
+   Retain the contact and common-zero qualifications.
+3. §4 · Grid points x_k distinguish the two systems from the
+   continuous entry v_i. Recheck both switch inequalities.
+4. §5 · Rely on §1 for attainment and independent outputs. Retain
+   the full-range consequence and its normalization.
+
+Directed mathematical and literary validation at 669bead98 confirmed resolution
+without regression. These are manuscript reads, separate from a
+visual proof review and any public release decision.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a27114-7ee6-702e-bd3a-358a0e5c7e96
+:ADDED: [2026-12-13 Sun 13:24]
+:END:
+
+From notes/C1510 use TeX Live 2025 pdfTeX with an empty temporary
+output directory. Set SOURCE_DATE_EPOCH=1797206400 and run
+=pdflatex -halt-on-error -interaction=nonstopmode -output-directory=DIR ordered-reconstruction.tex=
+three times with DIR replaced by that directory. The final log
+has no unresolved references, box warnings or compilation errors.
+Clean replay was byte-identical. Both revisions have 15 pages. Poppler layout extraction and wc -w gave
+8533 to 8493 tokens including math, a proxy for length. Inspected
+both page montages, first theorem and crossing pagination. PDF
+title and author match the source. Revised PDF SHA-256
+=2464e0202205b1bb89e6ad5b0144592a5845db21d6196c93d6ed685ba7aba037=.
+Private draft only. No public author blocks, README, mirror,
+deployment or Ergodis change here.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27114-7ee6-702e-bd3a-35896705ecb8
+:ADDED: [2026-12-13 Sun 13:24]
+:END:
+
+- Why can a short list suffice? The ej pass retained a maximizing
+  row per outcome. This preserves the union exactly and weakly
+  improves the ratio. No discretization assumption is needed.
+- What does every solution share? The tt pass summed the block
+  inequalities at equality. Every optimal partition fixes each
+  block mass, with grouped TV at most (r−1)η for excess error η.
+  Within-block freedom remains real. For three signs the entry
+  rule gives middle masses ((1−s)/6,s/6), s=(3+√7)/6. Reflection
+  and averaging give the symmetric law. The mathematical reader
+  verified these entry values for [[file:ordered-guide.org][plate 5]].
+- No unresolved correctness mystery from these reads. A positive
+  bounded angular width at a sparse boundary falls outside the
+  normal theorem. It would need a separate limiting experiment.
+  No new research task here. The two direct refinements belong to
+  this planned proof review. No incidental discovery to append.
+
+* Next handoff
+:PROPERTIES:
+:ID: org:01a27114-7ee6-702e-bd3a-3588704e9b44
+:ADDED: [2026-12-13 Sun 13:24]
+:END:
+
+Produce and review the seven plates, then assemble the companion.
+For Opus show the contrast between passing a few rows and proving
+all of them. Keep independent block evaluations available for
+batching. Preserve the order of the prefix updates and the exact
+rational checks in any vectorized comparison. Charge preprocessing,
+precision escalation, table output and any conditional redraw.
+No timing claim. The [[file:../C1480/index.org][release coordinator]] owns export checks.
