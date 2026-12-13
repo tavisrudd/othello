@@ -1,0 +1,235 @@
+#+title: C1539 · From relevance to a smallest restoration
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2716f-f8bc-7630-8971-3ce4dea8b492
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Zero full-text reads. Seven partial PDF reads and one secondary-only thesis reference. This is a bounded
+comparison for [[file:index.org][C1539]] and the [[file:../C1535/causes.org][outage model]], with no priority verdict.
+
+Use the component test as a baseline. The basis graph, component
+merges, construction of a common circuit and restriction to one
+component before a shortest-circuit search all have direct precedents.
+For a fixed recovery order also compare with ordinary bottleneck
+paths. Distinguish the application to a residual target space from
+the graph algorithms. No speed or deployment conclusion follows.
+
+* Which conclusions transfer?
+:PROPERTIES:
+:ID: org:01a2716f-f8bc-7630-8971-3ce367d981fe
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+1. *One outage.* Fix healthy labels up and write φ(A) for success
+   after restoring A. If even restoring everything fails, the
+   function is constant zero. Otherwise it is semicoherent in [6].
+   Calling the residual system coherent in the stricter sense of
+   [7] already assumes away irrelevant labels. A minimal restore
+   is a minimal path set. A label is relevant exactly when it
+   belongs to one, by shrinking a successful pivotal configuration.
+   This says nothing by itself about singleton actual causation.
+2. *Linear prescribed recovery.* In the healthy quotient, attach
+   the generic target column t of the linked derivation. Its incident
+   basis coordinates are the union of those used by a target basis.
+   Apply [1,2] to the resulting matroid. The component of t identifies
+   the relevant labels in one pass. A common circuit supplies one
+   inclusion-minimal restore. The number of graph edges traversed
+   does not give the least number of helpers. An honest comparator
+   reuses the basis and component partition for every label. Charge
+   separately for outputting actual witnesses.
+3. *Pricing a relevant label i.* The distance in [3] between i and
+   t is the minimum restore size through i plus one. At threshold
+   r helpers the decision problem in [4] has unit weights, terminals
+   {i,t}, circuit budget r+1 and excess budget r−1. Apply its
+   algorithm only with a regularity justification for the augmented
+   matroid. Neither an input matrix over a field nor a binary helper
+   matrix establishes that hypothesis. Adding a generic target can
+   also change the field of representation. A choice among target
+   subspaces needs its own reduction.
+4. *A known repair order.* The greedy basis scan in [1] accepts an
+   arbitrary order. In the proposed application the accepted basis
+   prefix spans the repaired prefix. Quotienting by it removes
+   precisely the corresponding basis rows. Previously skipped
+   columns of that prefix have no surviving coordinates. This is
+   the reason to check the order assumption before using [5].
+   Give each vertex its last active stage, with the fixed target
+   present throughout, and each edge the lesser endpoint lifetime.
+   A path survives through stage j exactly when its minimum capacity
+   is at least j. Maximizing this minimum from t computes the last
+   connected stage for every reachable helper. Use a distinct
+   sentinel for never connected. This is ordinary single-source
+   bottleneck search once the nested graphs are justified. For
+   integer stage labels compare with inserting edges in reverse
+   order and merging components. A different repair order may
+   invalidate the basis-prefix property.
+5. *Retry value.* For independent retries on the other failed
+   labels with success probability p, the benefit of forcing i up
+   is the reliability importance in [7], evaluated at those
+   probabilities. Differentiate the multilinear reliability in
+   coordinate i before setting probabilities equal. Differentiating
+   along the common diagonal instead adds all the components.
+   Alternatively, for n failed labels weight each size-r critical
+   path vector of [7] by \(p^{r-1}(1-p)^{n-r}\). The first nonzero
+   size is the smallest restore through i. Every critical vector
+   of that size is minimal, since shrinking preserves i. Thus its
+   count gives the leading coefficient. This deduction uses the
+   retry law. The minimum alone cannot price a finite-p decision.
+
+These are applications and inferences here. The sources below are
+credited only for the specified input results.
+
+* Source records
+:PROPERTIES:
+:ID: org:01a2716f-f8bc-7630-8971-3ce23a7009ab
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Access via direct PDF download to the shared cache after key checks.
+Each key is followed by the SHA-256 of the PDF. Locators refer to the
+versions read.
+
+1. Stein Krogdahl, [[https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/OCR/CS-TR-75-495-ocr.pdf][The Dependence Graph for Bases in Matroids]].
+   Depth =partial=. Stanford technical report, May 1975. Checked
+   abstract, §6 definition and Lemmas 8–9, component and circuit
+   algorithms on printed pp. 15–16 and §7 coordinate example.
+   Verified the scan images on PDF pp. 4, 17, 19–21 for the statements,
+   algorithms and representation. Also checked the closing graphic question
+   and proofreading note on printed p. 27 against PDF p. 31.
+   Lemma 9 identifies both component
+   partitions. The algorithm inserts independent elements and merges
+   fundamental circuits on dependent insertions. The witness argument
+   shortens a chain of overlapping circuits.
+   =stanford:CS-TR-75-495=
+   =d4ac12205bd82f57c4dcd72dfea73bb097a3b89b8333e906bf396521cea949ac=
+2. Manuel Aprile and Roberto Ronco, [[https://arxiv.org/abs/2611.23624v1][Matroid Connectedness and Component Decomposition]].
+   Depth =partial=. Preprint v1, PDF pp. 4 and 6, fundamental graph
+   definition, Theorem 1 and Theorem 2 with opening proof paragraph.
+   They distinguish explicit construction from finding exchanges
+   that merge components. Their near-linear bound counts independence
+   queries. Matrix elimination has separate costs. Also checked
+   final remarks on pp. 12–13 and reference 17 on p. 14.
+   =arXiv:2611.23624=
+   =e3f1450722a7ec011fc7511d2652f9ea1f3db0e69a1b021e8e6df8a633a8e468=
+3. Tomáš Gavenčiak, Daniel Král’ and Sang-il Oum,
+   [[https://arxiv.org/abs/1108.5457v1][Deciding First Order Logic Properties of Matroids]].
+   Depth =partial=. Preprint v1, distance definition pp. 7–8 and
+   Theorem 11 with the component and decomposition steps on p. 17.
+   Also checked the restriction argument on p. 3, Theorem 3 on p. 7,
+   Corollary 12 on p. 19 and closing text on pp. 21–22. The two-element circuit
+   test on regular matroids is fixed-parameter tractable in the
+   length limit. Their proof first excludes disconnected terminals
+   and restricts to the shared component.
+   =arXiv:1108.5457=
+   =0c24e88f5c8846bed955077976289ce00ab9afa4800fcbdaeb4b0f500b1c7faa=
+4. Fedor V. Fomin, Petr A. Golovach, Daniel Lokshtanov and Saket Saurabh,
+   [[https://arxiv.org/abs/1607.05516v1][Spanning Circuits in Regular Matroids]].
+   Depth =partial=. Preprint v1, introduction pp. 2–3 and §5
+   Theorem 4, PDF p. 18. Also checked §7 on extensions to other
+   classes, Theorem 6 statement and closing questions, pp. 34–35,
+   and reference 16, p. 36. Weighted Minimum Spanning Circuit allows
+   a prescribed terminal set and uses excess weight as parameter
+   on regular matroids.
+   =arXiv:1607.05516=
+   =677bddd9aa125a4105536210f10c469af311a44257710daa5edd5edaead78547=
+5. Ran Duan, Kaifeng Lyu, Hongxun Wu and Yuanhang Xie,
+   [[https://arxiv.org/abs/1808.10658v1][Single-Source Bottleneck Path Algorithm Faster than Sorting for Sparse Graphs]].
+   Depth =partial=. Preprint v1, §1 opening definition, §1.1 opening
+   discussion and Theorem 1, pp. 1–2. The authors define the maximum
+   of minimum edge capacities, discuss the undirected tree reduction
+   and give a directed single-source algorithm. No specialized directed
+   algorithm is required here.
+   =arXiv:1808.10658=
+   =2dcfcc6690519c3e0b775996f10b43f4e0f8831f76ea9120b636d60eef958faf=
+6. Jean-Luc Marichal, [[https://arxiv.org/abs/1401.0803v2][Structure functions and minimal path sets]].
+   Depth =partial=. Preprint v2, p. 1 semicoherence and equation (3),
+   p. 3 Theorem 1, equation (8). The multilinear structure function
+   is given by inclusion-exclusion on unions of minimal path sets.
+   =arXiv:1401.0803=
+   =cec9e3136630455352a40cba2fa5b277a24b7722abffe02b32a27ae6d04fc962=
+7. Krzysztof J. Szajowski and Małgorzata Średnicka,
+   [[https://arxiv.org/abs/2101.08205v1][Operation comfort vs. the importance of system components]].
+   Depth =partial=. Preprint v1, pp. 9–10 coherence and equations
+   (1)–(7), pp. 16–18 Definitions 5–6, equation (38) and size counts
+   before Theorem 6, p. 27 relevance following Definition 14.
+   Equation (6) equates reliability importance to expected pivotality.
+   Definition 6 distinguishes minimal path sets from critical vectors.
+   Use the defining vector condition to avoid mixed subscripts in the
+   subsequent count display.
+   =arXiv:2101.08205=
+   =762261dba3f08a235192b6edd5fd09b584930fe88ec1391ae23fa78ff0e13eb0=
+
+8. W. H. Cunningham, A combinatorial decomposition theory.
+   Depth =secondary only=. Waterloo thesis, 1974, p. 5.16 as cited
+   by [1], printed p. 27. Krogdahl describes its component algorithm
+   as essentially the same. The targeted thesis search gave no
+   verified direct thesis PDF within the limit. Attribution here
+   is to Krogdahl, with no independent check of the thesis.
+
+* Bounded adjacent comparison
+:PROPERTIES:
+:ID: org:01a27170-f74b-7670-a8b1-e514d5bc0a48
+:ADDED: [2026-12-13 Sun 15:05]
+:END:
+
+The immediate claim of a general new component screen or of a new
+two-terminal prefilter fails against [1] and [3]. The surviving
+application is to identify which restoration question the screen
+answers after fixing the healthy set and representing the prescribed
+target. Two direct citation links delimit the follow-up.
+
+- [1] closes with a graphic representation question and the note
+  crediting [8]. [2] cites the later published version of [1] at
+  reference 17 and adopts the component identity as Theorem 1.
+  Its final remarks concern the general connectivity decision and
+  rank-oracle query costs. Changing an explicit matrix through an
+  ordered series of contractions uses different input access.
+- [3] uses a regular decomposition in the proof of Theorem 11.
+  Corollary 12 already constructs the entire graph of terminal
+  pairs within a length limit in the regular case for fixed limit.
+  Its closing pages finish the logic algorithm. [4] cites the
+  conference version at reference 16, extends the terminal set and
+  in §7 asks about broader matroid classes and fixed terminal counts.
+  These are historical questions in that version. A filter for
+  nonzero scores would not settle a shortest-circuit question.
+
+The linked references in [2] and [4] concern published versions.
+Depth for those versions is =secondary only= through [2, reference 17
+and Theorem 1] and [4, reference 16 and introduction] respectively.
+The direct checks above use the report and preprint versions.
+
+Keep two tests with [[file:index.org][C1539]]. For one predetermined repair order,
+compare the bottleneck pass with reverse component merging on the
+same graph. Count basis construction, edge generation and witness
+costs in both. For arbitrary returns, test a repair outside the
+chosen basis. Require an updated representation or a proof that
+the same deletions remain sound. Neither candidate alone improves
+the static component theorem. No new work allocation follows here.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a2716f-f8bc-7630-8971-3ce1707e85db
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Web search, 13 December 2026. Screened the first five heading and
+URL entries per query below, 45 entries including repeats. Selected
+direct PDF treatments by the presence of a component algorithm,
+prescribed-circuit decision, bottleneck formulation or a reliability
+definition applicable to these tests. The Stanford report supplies
+the scanned primary text. For the other six sources the versions
+checked are preprints. The seven cited PDFs were accessible. See [8] for the thesis gap.
+No journal-version comparison, citation enumeration or priority
+search. MathSciNet, zbMATH Open and Google Scholar not covered.
+
+- =matroid fundamental graph connected components shortest path circuit Krogdahl algorithm arxiv=
+- =site:arxiv.org matroid shortest circuit containing two prescribed elements spanning circuit Fomin minimum circuit terminals=
+- =site:arxiv.org coherent system minimal path sets relevant component Birnbaum importance pivotal=
+- =matroid "shortest circuit" "two" through given elements minimum regular matroid Space Cover two elements prescribed circuit=
+- =coherent systems component relevant minimal path sets reliability pivotal importance Marichal arxiv relevance path=
+- =site:arxiv.org directed single source widest path bottleneck path Duan Dijkstra=
+- =site:arxiv.org Gavenčiak two circuits through two elements matroid "first order" matroids=
+- =Krogdahl dependence graph for bases matroids Stanford pdf 1975 report=
+- ="A combinatorial decomposition theory" Cunningham thesis 1974 Waterloo matroid pdf=
