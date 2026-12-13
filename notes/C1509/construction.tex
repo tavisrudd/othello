@@ -113,7 +113,8 @@ log is unknown.
 
 \paragraph{Rounding the retained weights.}
 After the exact reduction both budgets allow query evaluation on
-the grid $1/Q$ with $Q=2^{28}$. For nonnegative masses $a,b$ of
+the grid $1/Q$ with $Q=2^{28}$. Round to nearest throughout, breaking ties to even.
+For nonnegative masses $a,b$ of
 positive total let $F(a)=\sum v_j a_j/\sum a_j$. Subtract the
 two fractions to get
 \[
