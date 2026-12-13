@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1477
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested an independent Sol comparison of https://github.com/Appozai/Conjectures-Solved against our research.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26dca-a044-747d-88cc-74c50f8a8ea7
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 22:05]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1477 — Check Appozai Conjectures-Solved for connections to our papers and open work
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26dca-a044-747d-88cc-74c4c1afc1e4
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Check Appozai Conjectures-Solved for connections to our papers and open work
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26dca-a044-747d-88cc-74c312ef3486
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Check Appozai Conjectures-Solved for connections to our papers and open work
+:PROPERTIES:
+:ID: org:01a26dca-a044-747d-88cc-74c21450e022
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
