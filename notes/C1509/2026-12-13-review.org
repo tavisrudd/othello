@@ -153,3 +153,21 @@ Layout text from page 3 onward matches the earlier PDF byte for byte
 with pdftotext -layout -f 3. Updated PDF SHA-256
 3479a3ae413e2d25e0ad306f05210cb2e675bf87fbcbefac090780cc94839a46.
 No changed proof or release. Full release review remains open.
+
+* Release preparation · 13 December
+:PROPERTIES:
+:ID: org:01a270f6-accd-77e8-99fc-5452dc05aaee
+:ADDED: [2026-12-13 Sun 12:52]
+:END:
+Sol checked the abstract against the deterministic and randomized
+hypotheses. State deterministic streaming in the abstract. Keep
+the randomized success conditions in the theorem. Terra checked
+the finite guide. It covers the seven-token result, including
+random order. The general support bounds require separate treatment.
+
+Title case and metadata aligned. Automatic equation numbers replace
+manual tags. Same two-pass build as above. Inspected pages 1 and 6–9,
+the only changed pages. After label substitution and whitespace
+normalization all text after page 1 matches the previous PDF.
+Private PDF SHA-256
+dac164a7235bc61a6dd128339998cfb46fcd2ae09d5f288383742cad8e5e7fb4.
