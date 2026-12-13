@@ -1,0 +1,160 @@
+#+title: C1539 · When does a failed helper stop mattering?
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2716e-c38f-729d-b6f4-3732edb4305d
+:ADDED: [2026-12-13 Sun 15:03]
+:END:
+
+A repair desk can rule out every label that occurs in no minimal
+restoration of a prescribed linear target. With a known schedule of
+returns to service it can also give each label one expiry time.
+This single list answers the relevance question after every prefix,
+including labels that become irrelevant while still down.
+
+The key step is choosing a basis in return order. The quotient by
+every prefix then deletes rows of the same matrix. A widest path
+from a target vertex records how long a helper remains connected.
+This is a private deduction for [[file:../../papers/compositional-recovery/README.md][compositional-recovery]]. No priority,
+timing, implementation or general causal inference claim.
+
+* Contract and static certificate
+:PROPERTIES:
+:ID: org:01a2716e-c38f-729d-b6f4-3731b9e8c769
+:ADDED: [2026-12-13 Sun 15:03]
+:END:
+
+Restrict linear functionals to the allowed message space first.
+Each label supplies one vector over a field with exact arithmetic.
+All initially healthy labels remain available. Quotient by their
+span. There are n failed labels, including possible zero vectors
+and parallel copies. A prescribed target subspace T must be
+contained in the span of available vectors. For any prefix call
+a still failed i relevant if some inclusion-minimal additional
+restoration contains it. If success already holds the sole minimal
+restoration is empty. If even all helpers cannot span T, a functional
+annihilating every helper and nonzero on T certifies impossibility
+for every prefix. Both cases give no relevant labels.
+
+Otherwise choose a basis B among failed labels. Express the others
+and generators of T in these coordinates. Build a bipartite graph.
+On one side put B, on the other all remaining labels and a root t.
+Join a label to its nonzero coordinates. Join t to the union of the
+nonzero coordinates of the target generators.
+
+Exactly the labels in the root component are relevant. To see why,
+temporarily represent t by a formal combination of target generators
+with distinct algebraically independent coefficients. Its support
+is exactly that union. Reducing modulo any helper span shows that
+spanning this one column is equivalent to spanning T. Minimal
+restorations are independent and correspond exactly to circuits
+through t with t removed. Components span disjoint coordinate blocks.
+Conversely a shortest path from t to i gives a circuit through both.
+Cancel the intervening basis rows in order using the successive
+nonbasis columns. The path has no chord, so these rows each force
+the next nonzero coefficient. Fill the residual with basis columns.
+All coefficients are forced up to scale, and a basis endpoint
+survives. See the [[file:../C1535/causes.org::*A certificate for all zero scores][full path proof]]. The support test itself works
+in the original field, even over two elements.
+
+Thus one cut certifies all exclusions together. Check that the
+target is on the root side and the two helper ranks add to the
+whole rank. For exactness on the positive side also provide a
+rooted spanning tree there. Check the coordinate matrix against
+the original input before trusting either certificate.
+
+* One expiry per label for an entire schedule
+:PROPERTIES:
+:ID: org:01a2716e-c38f-729d-b6f4-3730b6d6409f
+:ADDED: [2026-12-13 Sun 15:03]
+:END:
+
+Assign each failed label i a return stage \(a_i\) in \(1,\ldots,L\).
+Ties are allowed. Use \(L+1\) for labels that stay down. At stage
+s, \(0\le s\le L\), all labels with \(a_i\le s\) have returned.
+Process vectors by increasing stage, breaking ties arbitrarily,
+keeping each rank increase. Complete the basis using the labels
+that stay down. Give the root capacity \(L+1\) and each label
+capacity \(a_i\). Set
+\[
+ d_i=\max_{P:t\leadsto i}\ \min_{v\in P} a_v,\qquad
+ a_t=L+1,\quad d_t=L+1 ,
+\]
+with empty maximum zero. Then i is relevant at s exactly when
+\(s<d_i\). Thus \(d_i=0\) excludes i from the outset. A label
+with \(d_i=L+1\) is relevant through the final stage.
+
+Proof. By construction the basis labels already returned span every
+returned vector. In basis coordinates quotienting by these labels
+deletes just their rows. The remaining basis vectors stay independent
+and span the residual helpers. Delete returned nonbasis columns as
+well. The graph of the new problem is exactly the original graph
+induced by vertices of capacity greater than s. This holds also for
+the target support, which simply loses the deleted coordinates.
+If the target vanishes the root is isolated. The static certificate
+applies at every stage. A surviving path is precisely one with all
+capacities greater than s. This proves the formula and independence
+from tie breaking. In an arbitrary monotone system the same one-way
+loss of relevance follows by shrinking a restoration together with
+earlier returns. Deleting i from that union still fails. Linearity
+supplies the common graph.
+
+** Checking every stage without listing the paths
+:PROPERTIES:
+:ID: org:01a2716e-c38f-729d-b6f4-372f9ae8b189
+:ADDED: [2026-12-13 Sun 15:03]
+:END:
+
+After the coordinate check, verify that B is a basis and every
+nonbasis helper uses only rows returned no later than itself.
+This suffices for the prefix span property. Given the graph with
+m edges, check integer labels \(0\le d_i\le a_i\), the root value,
+and for both orientations of every edge uv check
+\(d_v\ge\min(d_u,a_v)\). Induction along paths bounds every
+path value above by the reported endpoint value. Require each
+positive nonroot vertex to have a parent on an edge with equality,
+reaching the root with no cycle. Those paths attain the reported
+values. A checker can verify the tree and inequalities in
+\(O(n+m)\) time. A parent path need not be chordless. To extract
+a minimal restoration at a requested stage take a fresh shortest
+path in the surviving graph before applying the cancellation proof.
+
+Compute d by expanding the largest tentative capacity first, starting
+at t and relaxing the displayed inequality. At extraction, a better
+path would already have offered a higher value to its first unsettled
+vertex. With stages compressed to consecutive integers, buckets
+scanned downwards and a handle per vertex give \(O(n+m+L)\) time
+and space. A final parent is set on a strict improvement from a
+settled vertex. The certificate therefore has linear size in labels
+in addition to the matrix. Reading out every label at every stage
+still costs \(n(L+1)\) entries.
+
+** Five helpers and a change of order
+:PROPERTIES:
+:ID: org:01a2716e-c38f-729d-b6f4-372e718028bc
+:ADDED: [2026-12-13 Sun 15:03]
+:END:
+
+Take three independent binary symbols. Let A,B,C supply their unit
+vectors in that order, D supply A+B and E supply B+C. Ask for A.
+All are down. Restore B,A,C,D,E in that order. The graph is the
+path t,A,D,B,E,C. Cutting B at stage one separates the last two
+vertices, even though C and E return much later.
+
+| Failed label | A | B | C | D | E |
+|--------------+---+---+---+---+---|
+| Return       | 2 | 1 | 3 | 4 | 5 |
+| Expiry       | 2 | 1 | 1 | 2 | 1 |
+
+The original minimal sets are A alone, BD and CDE. After B returns
+they become A alone or D alone. After A returns nothing else is
+needed. In particular, knowing a cheapest repair at the outset
+would miss four relevant labels.
+
+If D comes back first, deleting its column from the old graph
+incorrectly isolates B from the target. In the new quotient B=A,
+so B alone suffices. Pivot D into the basis before contracting it
+or rebuild in the revised order. The list certifies a specified
+schedule, with no promise for adaptive reordering, new failures,
+changing targets or helpers supplying inseparable vector bundles.
