@@ -1,0 +1,218 @@
+\section{A fixed set of bounded readings}\label{sec:settings}
+
+To replace power moments by readings $R(z)=\E[z/(z+H)]$, compare
+two models in the given box. Throughout this section $2\le n\le7$
+and $d=n+3$. Write $\Delta$ for first minus second and put
+$\delta=\max_{1\le j\le d}|\Delta m_j|$. The required expansion is
+\begin{equation}\label{eq:setting-expansion}
+ \Delta R(z)=\sum_{j=1}^d(-1)^j\Delta m_j\,z^{-j}
+          +O(\delta z^{-d-1})\qquad(z\ge1).
+\end{equation}
+The factor $\delta$ matters. Expanding the two readings separately
+gives a remainder that can exceed the whole difference between nearby
+models. We will use the sign test again, this time to bound a
+difference of transforms.
+
+\subsection{What the expansion buys}
+
+First suppose \eqref{eq:setting-expansion} holds. Retain the first
+$p$ moments, $0\le p<d$, and choose distinct positive
+$a_1,\ldots,a_{d-p}$. At $z=Sa_i$ subtract the known terms through
+degree $p$ from the reading difference. The remaining vector is
+\[
+ \left((-1/a_i)^j\right)_{\substack{1\le i\le d-p\\p<j\le d}}
+ \left(S^{-j}\Delta m_j\right)_{p<j\le d}
+ +O(\delta S^{-d-1}).
+\]
+The matrix is Vandermonde after row scaling. Invert it and multiply
+coordinate $j$ by $S^j$. The resulting errors are $O(\delta/S)$.
+For all sufficiently large $S$ they are at most $\delta/2$ in
+maximum norm. Thus the norm of the mixed data difference bounds
+$\delta$ up to a factor depending on the design and the box.
+The converse follows from \eqref{eq:setting-expansion}. For $p=d$
+the comparison is immediate.
+
+Theorem~\ref{thm:main} now gives the inverse exponent $1/d$.
+For a fixed design each $R(z)$ lies between $z/(z+m_1)$ and one
+by Jensen's inequality. Absolute and relative errors in these
+readings are therefore comparable on the box. The constants need
+not stay small as the settings grow or approach one another.
+
+To see sharpness on boxes containing a relative neighborhood of zero,
+take the pair from Theorem~\ref{thm:fold}. Multiply the squared
+lengths and the noise eigenvalues of both models by $\rho>0$.
+This replaces $H$ by $\rho H$, leaving the first $d-1$ moments
+equal between models. At any fixed $z>0$, geometric division of
+$z/(z+\rho H)$ through degree $d-1$ has remainder bounded in
+absolute value by $(\rho H/z)^d$. Thus every finite fixed list
+of settings gives differences $O(\rho^d)$, while the parameter
+distance is proportional to $\rho$.
+
+\subsection{From the sign test to smooth functions}
+
+Order the models so $t\ge t'$. Use $D,I,Q,k,\beta,M,T$ from
+\eqref{eq:functional}, \eqref{eq:gap} and \eqref{eq:weighted},
+with $k=\deg Q$, $\ell=k+2\le n+1$. Use
+$M=\prod_i(\beta+r_i)$ also at $\beta=0$, where terms involving
+$T$ are omitted. Take $[0,L]$ containing all the squared lengths
+and switch points.
+
+\begin{lemma}\label{lem:smooth-transfer}
+For $g\in C^{2\ell}[0,L]$ with Taylor polynomial $A$ of degree
+at most $\ell-1$ at zero,
+\[
+ I(g)=2\Delta t\,T(A(\beta Z))+O(\delta\|g\|_{C^{2\ell}}).
+\]
+The bound is uniform in the switch points.
+\end{lemma}
+
+\begin{proof}
+Interpolate $g$ at zero twice and at the $k$ roots of $Q$,
+with multiplicities. The polynomial $P$ of degree less than $\ell$
+satisfies
+\[
+ g(x)-P(x)=x^2Q(x)J(x),\qquad
+ \|J\|_{C^{\ell-1}}\le C\|g\|_{C^{2\ell}} .
+\]
+Indeed, up to sign, $J$ is the divided difference on those nodes
+and $x$. For nodes $u_0,\ldots,u_\ell$ this difference is the integral
+of $g^{(\ell)}(\sum_{j=0}^\ell \theta_j u_j)$ over
+$\theta_1,\ldots,\theta_\ell\ge0$ with sum at most one and
+$\theta_0=1-\sum_{j=1}^\ell\theta_j$. Integrating first in
+$\theta_\ell$ gives the divided difference recursion by the
+fundamental theorem of calculus. Continuity covers repeated nodes.
+Differentiation in the last node gives the stated bound.
+
+By \eqref{eq:weighted} the error in replacing $I(g)$ by $I(P)$
+is $O(\delta\|g\|_{C^{2\ell}})$. To replace $P$ by $A$ on the
+other side of \eqref{eq:functional}, truncate $x^2Q(x)J(x)$
+at degree $\ell-1$. After substituting $x=\beta Z$, the polynomial
+factor has coefficient norm $\beta^2 M$ since the roots are
+nonnegative. Thus
+\[
+ \|(A-P)(\beta Z)\|_1\le C\|g\|_{C^{2\ell}}\beta^2M .
+\]
+The unscaled calculation also bounds $\|P\|_1$ by
+$C\|g\|_{C^{2\ell}}$. Apply \eqref{eq:functional} to $P$ and use
+\eqref{eq:gap} to absorb $\Delta t\,\beta^2M$ into $O(\delta)$.
+\end{proof}
+
+\subsection{Cancellation in the logarithm}
+
+The projection identity gives an entire function
+\[
+ B(\zeta)=\E f(-\zeta H)
+ =e^{-s\zeta}f(t\zeta^2)\prod_i f(-\zeta x_i).
+\]
+Indeed the series of absolute values is bounded by
+$\exp(2\sqrt{|\zeta|H})$, integrable locally uniformly in $\zeta$
+by the Gaussian tail. We claim that for some $a>0$, $0<\eta<a$
+and integer $N$ depending only on the box and $n$,
+\begin{equation}\label{eq:frequency-comparison}
+ |\Delta B(\zeta)|\le C\delta(1+|\zeta|)^N
+ \quad\text{on }|\zeta|\le2a
+ \quad\text{and on }\zeta=u+i\eta,\ u\ge a .
+\end{equation}
+The displacement by $i\eta$ avoids real zeros without any lower
+bound on the noise.
+
+For now suppose the individual factors do not vanish along their
+parameter intervals. Choose logarithms continuously from parameter
+zero, where the log is zero, and put
+\[
+ g_\zeta(x)=\frac{\partial_x\log f(-\zeta x)+\zeta}{x},
+ \qquad h_\zeta(v)=\log f(v\zeta^2).
+\]
+The first quotient extends across zero. Integrating its numerator
+against $D$ gives the difference of the chosen logarithms of $B$ as
+\[
+ -\zeta\Delta m_1+I(g_\zeta)+h_\zeta(t)-h_\zeta(t').
+\]
+The even coefficients of $g_\zeta$ at degree $2j$ are
+$(2j+2)b_{2j+2}\zeta^{2j+2}$. The definition of $T$ therefore gives
+for its Taylor polynomial $A$ in Lemma~\ref{lem:smooth-transfer}
+\[
+ 2\Delta t\,T(A(\beta Z))
+ =-\sum_{2j<\ell}b_{j+1}\zeta^{2j+2}
+       \bigl(t^{j+1}-(t')^{j+1}\bigr).
+\]
+These terms cancel the Taylor terms of $h_\zeta$ through degree
+$q=\lceil\ell/2\rceil$. Taylor expansion of its derivative and
+integration from $t'$ to $t$ bound the residual by
+$C\|h_\zeta\|_{C^{q+1}}\Delta t\,\beta^{2q}$.
+Since $2q\ge\ell$ and $M\ge\beta^k$, \eqref{eq:gap} bounds this
+by $C\delta\|h_\zeta\|_{C^{q+1}}$.
+
+\subsection{A contour avoiding the path zeros}
+
+Take $a$ so small that all factors involving $f$ stay within
+$1/2$ of one on $|\zeta|\le2a$. The required smooth norms there
+are bounded. On the ray $\zeta=u+i\eta$, use the angular average
+\[
+ f(v\zeta^2)=\operatorname{avg}_{\theta}
+    \exp(2\sqrt v\,\zeta\cos\theta).
+\]
+Choose $\eta$ so small that the cosine of every phase is at least
+$1/2$ over the allowed range of $v$. The modulus is then at least
+$f(vu^2)/2$. For $v\ge(1+|\zeta|)^{-2}$ each fixed number of
+$v$ derivatives is bounded by $f(vu^2)$ times a polynomial in
+$1+|\zeta|$, by differentiating the integral. For smaller $v$
+use the power series on $|v\zeta^2|\le1$ and $f(vu^2)\ge1$.
+The derivatives of the logarithm thus grow at most polynomially,
+as does the logarithm itself by integration from zero.
+
+For a path write $w=\zeta x$. The average
+$f(-w)=\operatorname{avg}_\theta\exp(2i\sqrt w\cos\theta)$
+is uniformly bounded since $|\operatorname{Im}\sqrt w|$ is
+bounded even on unit disks about these $w$. Cauchy's estimate
+also bounds its derivatives in $w$. To control its reciprocal,
+put $y(v)=f(-wv)$ for $0\le v\le1$. The series gives
+$(vy')'=-wy$. Multiply by $\overline y$, integrate by parts
+and take imaginary parts to get
+\[
+ |y'(1)y(1)|\ge\eta x\int_0^1|y(v)|^2\,dv .
+\]
+The integral is at least $c/(1+|w|)$ by restricting to
+$v\le c_0/(1+|w|)$ with $c_0$ small. For $|w|\ge c_0$ we have
+$x\ge c_0/|\zeta|$ and $|y'(1)|\le C|w|$. For $|w|<c_0$ the
+series bounds $|y(1)|$ away from zero. Thus $1/f(-w)$ has at
+most polynomial growth. The same holds for the required derivatives
+of $\log f(-\zeta x)$ in $x$. Dividing the vanishing numerator of
+$g_\zeta$ by $x$ costs just one more derivative by integration.
+
+These estimates bound the log difference by $C\delta(1+|\zeta|)^N$.
+On the entire strip $u\ge a$, $0\le\operatorname{Im}\zeta\le\eta$,
+the path factors are bounded and $|e^{-s\zeta}f(t\zeta^2)|\le1$
+since $s\ge2\sqrt t$. Along the straight segment between the
+two chosen logarithms the exponential has modulus at most the
+larger endpoint modulus. Integrating along this segment proves
+\eqref{eq:frequency-comparison}.
+
+\subsection{Returning to the readings}
+
+For $q>0$ the Laplace transform satisfies
+\[
+ \mathcal L(q)=\E e^{-qH}
+   =q^{-1}\int_0^\infty e^{-\zeta/q}B(\zeta)\,d\zeta .
+\]
+First integrate the series for fixed $H$, when the integrated
+absolute sum is $e^{qH}$. Then average using $|f(-\zeta H)|\le1$
+for real $\zeta\ge0$.
+
+Subtract from $\Delta B$ its Taylor polynomial through degree $d$.
+On $[0,a]$ the error is $O(\delta\zeta^{d+1})$ by
+\eqref{eq:frequency-comparison} and Cauchy's estimate. Move the
+remaining integral to the segment from $a$ to $a+i\eta$ and
+the horizontal ray there. The far vertical edge vanishes by the
+strip bound and exponential decay. On the displaced contour the
+error is $O(\delta(1+|\zeta|)^N)$, increasing $N$ to include the
+polynomial. Its integral against the Laplace kernel is exponentially
+small in $1/q$ times $\delta$ for small $q$, and
+$O(\delta(1+q)^N)$ for $q\ge1$. Thus
+\begin{equation}\label{eq:laplace-comparison}
+ \Delta\mathcal L(q)=\sum_{j=1}^d(-q)^j\Delta m_j/j!
+       +O\bigl(\delta q^{d+1}(1+q)^N\bigr).
+\end{equation}
+Finally integrate at $q=v/z$ against $e^{-v}\,dv$ on $[0,\infty)$.
+The left side becomes $\Delta R(z)$ and the integral of $v^j$
+against this weight is $j!$, proving \eqref{eq:setting-expansion}.
