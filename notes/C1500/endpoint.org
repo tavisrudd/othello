@@ -77,7 +77,7 @@ In either case
 Thus the reference reply has relative error at most 2^(−p_j)
 for both laws, by dividing the perturbation bound by one minus
 itself. Induction on replies reproduces the choices of settings,
-precisions and stopping time. At a point attaining b, the difference
+precisions and stopping time. At a point attaining b, the absolute difference
 of the two target values divided by their sum is q>ε. This
 contradicts simultaneous success and proves the claim.
 
@@ -130,7 +130,7 @@ fraction of the cost of every surplus full-precision query for
 the endpoint charge.
 
 If r+1>d/√P, then (1−γ)rP/d≥(1−γ)(√P−P/d).
-Otherwise W3 yields B/d≥log₂(1+log P)−O(1).
+Otherwise (2) of [[file:variable.org][W1–W3]], including its bounded-ratio case, yields B/d≥log₂(1+log P)−O(1).
 Since P/d=O(1) uniformly here, either case pays at least
 d[log₂(1+log P)−O(1)]. Replacing d by N and absorbing O(P)
 into O(N) proves the lower bound of (7).
