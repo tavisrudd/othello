@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1494
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated AI release and Ergodis C1680. Separate the forward compression certificate from inverse identifiability.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e5e-4410-775f-a0e2-0c97fa3134b3
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+#+title: C1494 — Check positive attention compression and the limits of degree-based identification
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e5e-4410-775f-a0e2-0c96511049b9
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+[[file:../C1480/release.org][Release inventory]] · [[file:~/src/ergodis-private/notes/C1680/index.org][Ergodis C1680]].
+[[file:../C1445/2026-12-12-ai-packet-triage.md][AI Packet III §§2,5]] · [[file:../C1445/2026-12-12-attention-order-degree.md][order and degree]] · [[file:../C1445/2026-12-12-attention-degree-drop.md][degree drop]]
+· [[file:../C1445/2026-12-12-attention-priority.md][prior work]] · [[file:../C1486/index.org][C1486 finite tied-key experiment]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e5e-4410-775f-a0e2-0c9562aed99d
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+Own notes/C1494/ for private proofs, example, assessment and review.
+Manuscript scope awaits author approval. No Ergodis or demo changes,
+publication, priority or performance claims.
+
+* TODO Check positive attention compression and the limits of degree-based identification
+:PROPERTIES:
+:ID: org:01a26e5e-4410-775f-a0e2-0c94533c52de
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+Check the positive compression guarantee, the query neighborhood,
+the dimensional cost of exact feature preservation and what degree
+can identify. Distinguish arbitrary values from tied keys, generic
+from exceptional inputs, scalar restrictions from vector queries.
+Do not force independent results into a single paper.
+
+Obtain an independent mathematical review. Record evidence, limits and
+disposition. Prepare a calibrated brief, strong visual argument and an
+applied comparison for Opus. Use a private report if no paper is justified.

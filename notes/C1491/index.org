@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1491
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated algorithm release and Ergodis C1681. Verify the Packet III deterministic extrapolation theorem, with proofs first.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e5e-432b-7730-9f88-1c97ee1670e7
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+#+title: C1491 — Determine the precision cost of extrapolating a positive correlation prefix
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e5e-432b-7730-9f88-1c965599acdb
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+[[file:../C1480/release.org][Release inventory]] · [[file:~/src/ergodis-private/notes/C1681/index.org][Ergodis C1681]].
+[[file:../C1445/2026-12-12-noisy-correlation-prefix.md][C1445 prefix theorem]] · [[file:../C1445/2026-12-12-ai-packet-triage.md][AI Packet III §§4.6–4.7]].
+Compare [[file:../C1488/index.org][C1488]] for a different spectral query.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e5e-432b-7730-9f88-1c9571483252
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+Own notes/C1491/ for private proofs, example, assessment and review.
+Manuscript scope awaits author approval. No Ergodis or demo changes,
+publication, priority or performance claims.
+
+* TODO Determine the precision cost of extrapolating a positive correlation prefix
+:PROPERTIES:
+:ID: org:01a26e5e-432b-7730-9f88-1c94fcc1c546
+:ADDED: [2026-12-13 Sun 00:46]
+:END:
+
+Check the minimax prefix and precision rates, constants and horizons.
+Separate the bits per entry, working precision, total bits, output
+modes and sample noise. Work a concrete prediction example.
+
+Obtain an independent mathematical review. Record evidence, limits and
+disposition. Prepare a calibrated brief, strong visual argument and an
+applied comparison for Opus. Use a private report if no paper is justified.
