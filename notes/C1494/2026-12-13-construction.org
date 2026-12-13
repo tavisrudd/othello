@@ -1,0 +1,150 @@
+#+title: C1494 · One input pass and controlled integer sizes
+#+date: 2026-12-13
+
+* What the construction retains
+:PROPERTIES:
+:ID: org:01a26eb9-532b-7284-8c65-32b190ae29e0
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+Assume the [[file:2026-12-13-support.org][normalized subset model]] with fixed h,d,B. Suppose keys,
+values and unnormalized masses are dyadics whose integer and fractional
+parts each use at most H bits, signs separately. Weights are strictly
+positive. A fixed degree $p\ge0$ determines $M_p=\binom{h+p}h$.
+There is a one-pass construction with the following guarantees.
+
+- After each arrival at most $(d+1)M_p$ original tokens suffice.
+  The current law preserves every scalar and value-weighted key
+  moment through degree p, including both degree-zero constraints.
+- After the last arrival at most $1+dM_p$ of those same tokens
+  suffice for the direct output certificate at degree p. Keep
+  the larger representation until the end if using this guarantee.
+- For tied values equal to keys the analogous single bound is
+  $M_{p+1}$ throughout.
+- Construction costs $N\operatorname{poly}(p,H,\log(2N))$ bit
+  operations and $\operatorname{poly}(p,H,\log(2N))$ bits of
+  working memory, including retained token records. This bound
+  is for producing rational weights and indices. It excludes
+  exponentials when responding to a query.
+
+In particular at any fixed B, taking the degree just above
+$L/\log L$ as in the support theorem gives a cost polynomial in
+input precision and log accuracy per token. Working support
+and final support are different resources. This construction
+attains the two leading coefficients simultaneously.
+
+* Keep the denominators short
+:PROPERTIES:
+:ID: org:01a26eb9-532b-7284-8c65-32b09ba186cf
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+Scale every column of monomials and value-weighted monomials by
+$2^{(p+1)H}$ to make an integer matrix. Use the same scale for the
+tied-key matrix. Scale each arriving mass by $2^H$. Maintain the
+target column sum with these integer masses, and a representation by
+linearly independent surviving columns and positive rational weights.
+Each scaled entry and target coordinate has
+$O((p+2)(H+1)+\log(2N))$ bits by the product and sum bounds.
+The scaled constant row remains common to all columns.
+
+On arrival append one column and its scaled positive weight. If
+dependent there is exactly one direction of dependence up to scale,
+since the old columns were independent. It has both signs. Subtract
+the largest nonnegative multiple keeping all weights nonnegative.
+At least one column with nonzero coefficient disappears. The surviving
+columns are independent, since every relation before removal was
+a multiple of this one. Discard all zeros including ties.
+
+For r surviving columns choose r independent rows and solve the
+square system against the exact target. By uniqueness these are the
+same positive weights. By the determinant formula every numerator
+and common denominator has at most
+\[
+          O(r((p+2)(H+1)+\log(2N)+\log(2r)))
+\]
+bits. Recompute from the integer target or reduce the exact fractions
+after every step. This prevents a denominator growing with the number
+of evictions. A dependence vector also admits the same bit bound
+by solving for the incoming column on the old basis and clearing
+the common denominator. Comparing ratios and applying one multiple
+therefore needs only polynomial length.
+
+For clarity, pivot selection and solving need only polynomially
+many rational operations of polynomial length. After any row and
+column pivot permutations the uneliminated Schur entry is the
+determinant of the pivot block bordered by its row and column divided
+by the pivot determinant. This follows by subtracting the solution
+of the pivot block from the last row in the bordered determinant.
+The same description holds for a right hand side column. The
+determinants are bounded by $r!$ times the rth power of the maximum
+absolute entry at order r. Thus ordinary elimination with reduction
+after each rational operation has polynomial intermediate lengths,
+including products before reduction. One may compute determinants
+for the final solution by the same elimination. There is no need to
+enumerate minors to find a nonzero pivot.
+
+* Reduce the output at the end
+:PROPERTIES:
+:ID: org:01a26eb9-532b-7284-8c65-32afc705b0bc
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+Use the [[file:2026-12-13-support.org][linear constraints for the ratio]]. For each surviving
+token j and $|\alpha|\le p$ its d-vector is the weighted sum of
+$(v_i-v_j)(x_i+x_j)^\alpha$ over the input i. Expand the power.
+The stored integer target contains every needed input moment.
+Leave masses unnormalized, multiplying all equations by the same
+positive total if necessary. These columns have polynomial bit
+length by the same dyadic bounds. The current summary is feasible
+because its scalar and vector moments agree with those of the input.
+Alternatively expand both factors of the antisymmetric sum.
+
+Apply the same positive elimination to these columns, retaining a
+constant row. If there are many dependent columns, process this
+small weighted list one at a time with independent survivors. All
+starting weights have the common denominator just established.
+Clear it once. Every new exact prefix target has polynomial length,
+so the preceding determinant argument applies again. The output
+indices are original tokens. At $p=0$ the last reduction simply
+retains the mean by at most $1+d$ positive points.
+
+* Residual certificate for a proposed summary
+:PROPERTIES:
+:ID: org:01a26eb9-532b-7284-8c65-32ae2d3f56a2
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+An implementation may prefer to find weights approximately and
+then certify them. In the unit-diameter model normalize both sets
+of masses. For each multi-index let
+\[
+ R_\alpha=\sum_{i,j}\rho_i\nu_j(v_i-v_j)(x_i+x_j)^\alpha .
+\]
+These require only ordinary and vector moments of the two sets
+separately. Take any polynomial $\sum_{k=0}^p a_k z^k$ with
+relative exponential error δ on $[-2B,2B]$. Then
+\[
+ \sup_{\|u\|_2\le B}\|A_\rho(u)-A_\nu(u)\|_2
+ \le\delta+e^{2B}\sum_{k=0}^p |a_k| B^k
+       \sum_{|\alpha|=k}\binom{k}{\alpha}\|R_\alpha\|_2 .
+\]
+Expand the polynomial in the cross product of the two normalizers.
+The exponential remainder costs at most δ times that product by
+the value diameter. Each $|u^\alpha|\le B^{|\alpha|}$, and the
+normalizer product is at least $e^{-2B}$. These prove the bound.
+Certified positivity and an independent bound for the error in
+evaluating the final ratio remain necessary.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26eb9-532b-7284-8c65-32ad1fd3fdf4
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+An intermediate elimination can appear to compound fraction sizes at
+each update. Re-solving on an independent support replaces that
+history by a determinant of bounded dimension. The last reduction
+is legal because the full mixed moments survive until the final
+step. Repeating it prematurely would require a separate invariance
+argument. No fixed throughput or machine-word claim follows.
