@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1499
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release and Ergodis C1689. Assess mathematical substance and limits without changing the checker or solver.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:35]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:33]
+  Note: Private certificate size analysis verified. C1480 retains planning. No implementation or admission change.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1499/ only. Private proof and review work. Do not edit
 Ergodis or its demos. No manuscript before author scope approval.
 Do not assume a dedicated paper, priority, deployment or speedup.
 
-* TODO Verify the allocation certificate size bounds and their sharpness offline
+* DONE Verify the allocation certificate size bounds and their sharpness offline
 :PROPERTIES:
 :ID: org:01a26e78-bfd1-7317-a300-24d88e61f2d0
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check all inequalities, breakpoints, saturation and representation

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1492
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated statistics release and Ergodis C1682. Verify local and regional information guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 00:58]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:33]
+  Note: Proved and reviewed the reconstruction radius, algorithm, bit cost and guide. Ergodis C1692 and C1480 retain measurement and publication decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1492/ for private proofs, example, assessment and review.
 Manuscript scope awaits author approval. No Ergodis or demo changes,
 publication, priority or performance claims.
 
-* TODO Develop nuisance-aware score compression and uniform likelihood checks
+* DONE Develop nuisance-aware score compression and uniform likelihood checks
 :PROPERTIES:
 :ID: org:01a26e5e-436f-766c-b3a3-459f539fc8b9
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:33] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Prove the loss from merging and the preservation criterion for a

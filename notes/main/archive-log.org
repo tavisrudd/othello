@@ -14,6 +14,9 @@
 - [2026-12-03 Thu 11:30] [[file:../C1312/index.org][C1312]] — Documented public Lean artifact practices and a one-theorem comparator pilot.
 - [2026-12-12 Sat 20:23] [[file:../C1471/index.org][C1471]] — Removed all 16 startup folding directives at d1060d619. Workspace instructions updated at a02eef5b1. No remaining Org startup controls.
 - [2026-12-13 Sun 00:51] [[file:../C1484/index.org][C1484]] — Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
+- [2026-12-13 Sun 02:33] [[file:../C1492/index.org][C1492]] — Proved and reviewed the reconstruction radius, algorithm, bit cost and guide. Ergodis C1692 and C1480 retain measurement and publication decisions.
+- [2026-12-13 Sun 02:33] [[file:../C1496/index.org][C1496]] — Private sensor proofs and visual guide reviewed and corrected. C1480 holds manuscript scope.
+- [2026-12-13 Sun 02:33] [[file:../C1499/index.org][C1499]] — Private certificate size analysis verified. C1480 retains planning. No implementation or admission change.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
