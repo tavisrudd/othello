@@ -12,8 +12,9 @@ each helper can return at any integer stage in its stated interval
 \([l_j,u_j]\subseteq[1,L+1]\), in any combination, ties allowed.
 Use the [[file:relevance.org][same expiry convention]]. For each i the possible expiry
 times are exactly the integers from \(d_i(l)\) to \(d_i(u)\).
-In fact a single feasible schedule for each p simultaneously
-realizes *every* expiry clipped to p within its respective range:
+For each integer \(0\le p\le L+1\), one feasible schedule
+simultaneously realizes the projection of p onto each label's
+expiry interval.
 \[
  a_j(p)=\min(u_j,\max(l_j,p)),\qquad
  d_i(a(p))=\min(d_i(u),\max(d_i(l),p)).
@@ -28,8 +29,8 @@ one at the earlier stage. Removing i would still fail. Thus later
 returns can only delay expiry. For \(s<p\), the clipped schedule
 has exactly the healthy set of the latest schedule at stage s.
 For \(s\ge p\), it has that of the earliest. Comparing these
-two stage ranges proves the identity, even for an arbitrary fixed
-monotone success rule. A label initially irrelevant always has
+two stage ranges proves the identity for any fixed monotone
+success rule depending only on the available set. A label initially irrelevant always has
 expiry zero. Individual ranges need not form a joint box. Two
 interchangeable copies of the target both expire at the first
 return, so unequal expiries are impossible.
@@ -62,7 +63,9 @@ A still failed i can be pivotal if some R containing it remains
 necessary in the following sense. Add R to the returned set.
 With i removed this must fail, so every S avoiding i must still
 lack some member outside R. Equivalently the innermost maximum
-exceeds the stage for every such S. Conversely any current minimal
+exceeds the stage for every such S. Shrinking the added helpers
+to a minimal restoration cannot discard i since its deletion
+already fails. Conversely any current minimal
 restoration using i yields such an R by shrinking its union with
 the returns. This proves the formula. Minima and maxima preserve
 a common perturbation bound. Moving every return time by at most

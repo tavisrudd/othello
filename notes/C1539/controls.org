@@ -150,8 +150,9 @@ specification. No operator data or performance measurements.
    coefficients are scalar multiples of one target row. Accumulate
    the residual in \(O(br+rg)\) field operations per path by summing
    the scalar multiples first and adding their common factor to
-   each target row. Alternatively check independence and the
-   spanning condition after every single deletion by elimination.
+   each target row. Alternatively use elimination to check that
+   the full witness spans the target and every single deletion
+   fails to span it.
    Report output bytes. A full stage by label table and many
    restoration lists can dominate a shared certificate.
 6. Measure elapsed setup, memory traffic, graph work, checker,
@@ -159,8 +160,11 @@ specification. No operator data or performance measurements.
    inputs compare packed row XOR and word scans with sparse
    adjacency. For scheduled runs record fill from respecting return
    order. A changed initial healthy span, an off-order return or
-   a new outage requires revalidation. Rebuild unless the prefix
-   span test still holds for the new data.
+   a new outage requires revalidation. Recheck coordinates against
+   the healthy span and rebuild if the prefix span test fails.
+   Even with unchanged coordinates, recompute or recheck expiries
+   and parents against the revised capacities. Swapping A and B
+   in the chain preserves the basis but changes A's expiry to 1.
 
 The benefit is a verifiable answer to a smaller question. A direct
 linear solver has the same certificate available. Drop any speed

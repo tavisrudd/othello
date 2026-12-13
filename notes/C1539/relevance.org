@@ -158,3 +158,53 @@ so B alone suffices. Pivot D into the basis before contracting it
 or rebuild in the revised order. The list certifies a specified
 schedule, with no promise for adaptive reordering, new failures,
 changing targets or helpers supplying inseparable vector bundles.
+
+* Review and disposition
+:PROPERTIES:
+:ID: org:01a27171-ac80-7613-ad9d-98b984050c6e
+:ADDED: [2026-12-13 Sun 15:06]
+:END:
+
+Two independent Astra cold reads accepted the private analysis
+with minor clarifications. At 5853c0ece the first verified the
+prefix quotient, certificate, cost bounds, contingency cases and
+Fano calculation. The reviewer singled out the compact certificate
+and fair direct baseline. [[file:controls.org][The workload and comparisons]] now specify
+the single-deletion check and require fresh expiry checks even
+when the basis survives. At 467c2f4d4 the second verified the
+[[file:windows.org][return-window proof]], including empty cases, ties, the perturbation
+bound and the universal basis condition. The reviewer preferred
+the simultaneous projection identity. The text now specifies its
+direction, fixed success rule and why shrinking retains i. Neither
+review covers priority. See [[file:precedents.org][direct precedents and access limits]].
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27171-ac80-7613-ad9d-98b85935c375
+:ADDED: [2026-12-13 Sun 15:06]
+:END:
+
+- Settled · The static component filter and the graph routines
+  have precedents. In the [[file:precedents.org::*Bounded adjacent comparison][bounded comparison]] the ordered schedule
+  passes by prefix contraction. Arbitrary reuse fails on the
+  D-first test. Under interval uncertainty two endpoint schedules
+  still suffice. No additional card or speed claim.
+- Settled · A single stage of timing error changes any expiry by
+  at most one stage, even across a basis change. Endpoint intervals
+  describe individual labels. A shared crew can exclude schedules
+  required for sharpness.
+- Scope check · If the prescribed target is the entire residual
+  helper span, every nonzero helper extends to a basis, hence is
+  relevant. For grouped purchases, a relevant group must contain
+  a relevant row for ordinary containment. Shrink a minimal group
+  solution to minimal rows and it must still use each group. The
+  converse fails. One group supplies both u and v, another supplies
+  only v. To obtain both independent symbols only the first group
+  is minimal, even though the second group's v can occur in a
+  minimal row set. Thus [[file:../C1514/index.org][C1514]] needs its own group and loss analysis.
+  [[file:../C1512/index.org][C1512]] asks which probes to purchase before the rows are known.
+- Open · Measure setup, fill, verification and output against the
+  same shared-work baseline on a real trace before promoting a
+  demonstration. Any paper proposal needs a dedicated comparison
+  of the schedule and window statements. No unresolved correctness
+  issue or separate incidental lead emerged from the planned tests.
