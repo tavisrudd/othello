@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1494
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated AI release and Ergodis C1680. Separate the forward compression certificate from inverse identifiability.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:00]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:46]
+  Note: Private inverse and forward results, streaming cost and seven-token guide verified. C1480 retains publication decisions. Ergodis C1693 owns feasibility.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1494/ for private proofs, example, assessment and review.
 Manuscript scope awaits author approval. No Ergodis or demo changes,
 publication, priority or performance claims.
 
-* TODO Check positive attention compression and the limits of degree-based identification
+* DONE Check positive attention compression and the limits of degree-based identification
 :PROPERTIES:
 :ID: org:01a26e5e-4410-775f-a0e2-0c94533c52de
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:46] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the positive compression guarantee, the query neighborhood,
