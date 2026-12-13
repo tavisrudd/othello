@@ -1,0 +1,153 @@
+#+title: C1501 · From radial moments to a quadratic-size list
+#+date: 2026-12-13
+
+* Result and cost model
+:PROPERTIES:
+:ID: org:01a26ecf-913e-721c-b14e-4a865345fc1b
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Use [[file:upper.org][the population model]] for any $n\ge2$. With $m=n+3$, the
+first m moments of squared radius leave at most
+\[
+                     1+\binom m2
+\]
+physical parameter lists. One univariate polynomial of degree at most
+$\binom m2$ contains every positive noise parameter t in the list.
+Each t admits at most one physical path multiset and noise spectrum.
+The algorithm works with zero noise, collisions and missing paths.
+The extra one covers $t=0$.
+
+Use only the first m observations to find candidates. Replay all
+available observations, using the [[file:uniform.org][longer prefix]] when needed for
+uniqueness. For $2\le n\le7$ there is already at most one answer.
+An empty list rejects exact data under the model. All root operations
+below are exact real algebraic operations for rational input. This
+is a degree and list-size bound, with no timing, conditioning or
+floating-point claim.
+
+* Two unknowns suffice
+:PROPERTIES:
+:ID: org:01a26ecf-913e-721c-b14e-4a851c2dfa05
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Let $L_k$ be the given log coefficients and $q=\sum x_i$ the unknown
+total squared length of the paths. Through degree m in z form
+\[
+ \sum_{j=0}^m H_j(q,t)z^j =
+ \exp\left(-qz-\sum_{k=2}^m\frac{L_k}{k b_k}z^k+
+            \sum_{2l\le m,\,l\ge1}\frac{b_l}{2l b_{2l}}t^l z^{2l}
+       \right) \pmod {z^{m+1}} .
+\]
+Each $H_j$ has weighted degree at most j with weights one for q and
+two for t. Its leading term in q is $(-q)^j/j!$. Further,
+$\partial_q H_j=-H_{j-1}$ for $j>0$.
+
+At a physical point with exactly d positive squared lengths the
+right side is the truncated product $\prod_{i=1}^d(1-x_i z)$,
+since the exponent specifies its log. Thus $H_d\ne0$ and $H_j=0$
+for $d<j\le m$. The value q is a root of $H_m(\cdot,t)$ of
+multiplicity exactly $m-d$. Moreover it is the largest real root.
+Indeed at $q+u$ for $u>0$ the product is multiplied by $e^{-uz}$,
+and all terms contributing to degree m have sign $(-1)^m$, with
+at least one nonzero.
+
+* A positive noise parameter forces a root to split
+:PROPERTIES:
+:ID: org:01a26ecf-913e-721c-b14e-4a84450f96f8
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Define a functional V by
+\[
+ V(Z^{2j})=(-1)^j(a_{j+1}/a_{2j+2})t^j,\qquad V(Z^{2j+1})=0 .
+\]
+For $t>0$ the form $V((X+YZ)^{d+1})$ has $d+1$ distinct real
+projective roots. In fact take the scale $\alpha$ and signed
+expansion (5) of [[file:uniform.org][the arbitrary-count proof]]. Rescale Y by
+$\sqrt{\alpha/t}$ and multiply the form by $\alpha$. Its value at
+$(X,Y)=(\cos\theta,\sin\theta)$ differs from
+$\Re(X+iY)^{d+1}$ by at most $3/5$. For each correction base v
+the term has magnitude bounded by $v|X+i\sqrt vY|^{d+1}\le v$,
+so this uses only (5) at $l=1$. The signs alternate at
+$\theta=j\pi/(d+1)$ for $0\le j\le d+1$. The open arcs give
+the claimed distinct directions, with no zero at the endpoints.
+
+Now $Q(Z)=\prod_{i=1}^d(Z-x_i)$ has only real linear factors.
+Apply the derivative argument of upper.org d times, with directions
+$(-x_i,1)$. The final nonzero linear form is proportional to
+$X V(Q)+Y V(ZQ)$. In particular these two evaluations cannot both
+vanish. This also works for $d=0$ directly.
+
+Differentiate the exponential at fixed q and data. The logarithmic
+derivative in t has coefficient $b_l t^{l-1}/(2 b_{2l})$ at degree
+$2l$, equal to $-V(Z^{2l-2})$. Convolution with the product gives
+\[
+ \partial_t H_{d+2}=-V(Q),\qquad
+ \partial_t H_{d+3}=-V(ZQ).
+\]
+Consequently a root of multiplicity $m-d$ cannot continue with that
+multiplicity along a differentiable branch over t. Both coefficients
+would stay zero. Their q derivatives vanish at the physical point,
+so their t derivatives would have to vanish together.
+
+* One polynomial for all strata
+:PROPERTIES:
+:ID: org:01a26ecf-913e-721c-b14e-4a83b0ec33fb
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Let $F(q,t)=(-1)^m m! H_m(q,t)$, monic in q. Form the Newton sums
+$P_j(t)$ of its m complex roots with multiplicities, including
+$P_0=m$. The coefficient of $q^{m-i}$ has degree at most
+$\lfloor i/2\rfloor$ in t. Newton's identities give
+$\deg_t P_j\le\lfloor j/2\rfloor$ by induction. Compute
+\[
+ D_h(t)=\det(P_{i+j}(t))_{0\le i,j<h},\qquad 1\le h\le m .
+\]
+Every determinant term has degree at most $\binom h2$.
+Take the largest h for which $D_h$ is not the zero polynomial.
+It exists since $D_1=m$.
+
+At a fixed t with exactly k distinct complex roots, all larger
+determinants vanish. The k by k matrix is the square Vandermonde
+matrix of the distinct roots times the diagonal of their positive
+multiplicities times the ordinary transpose. Thus $D_k(t)\ne0$.
+In particular the selected h is the maximum distinct count and
+$D_h$ detects every drop. This argument does not assume that
+smaller principal minors are nonzero or that all roots are real.
+
+If $D_h(t)\ne0$, the distinct count is locally constant. Use
+disjoint small disks around the roots. Each disk retains its total
+multiplicity by continuity of polynomial roots, hence contains just
+one distinct root. For a real root of multiplicity e its continuation
+is real by conjugation and differentiable by applying the implicit
+function theorem to $\partial_q^{e-1}F$. The preceding obstruction
+therefore forces $D_h(t)=0$ at every physical $t>0$.
+
+* Exact reconstruction
+:PROPERTIES:
+:ID: org:01a26ecf-913e-721c-b14e-4a8248850033
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+1. Isolate the positive real roots of $D_h$ and include zero separately.
+   One may first restrict to $4t\le L_1^2$ when $L_1\ge0$, since
+   $L_1=q+s$. Negative $L_1$ is inconsistent.
+2. For each t take only the largest real root q of F. Discard if
+   absent, negative or if $s=L_1-q<2\sqrt t$.
+3. Require the coefficients past n to vanish. Form
+   $X^n+H_1 X^{n-1}+\cdots+H_n$ with the evaluated coefficients.
+   Require n nonnegative real roots counted with multiplicity.
+   They include any zero padding. Recover the noise eigenvalues
+   $s/2\pm\sqrt t$.
+4. Replay the log coefficients, including all extra observations.
+   Keep exactly the matches. The product identity proves necessity.
+   Reconstructing a physical input and replaying proves sufficiency.
+
+All determinants concern the measured prefix, including the
+selection of h. Using only the ordinary discriminant without
+checking whether it vanishes identically would leave a gap. Factoring
+floating approximations of $F$ is particularly delicate because
+the desired root has multiplicity at least three.
