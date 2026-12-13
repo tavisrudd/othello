@@ -1,0 +1,78 @@
+#+title: C1522 · From real coordinates to retained bits · 13 December
+
+* Bounded extraction from He and Yu
+:PROPERTIES:
+:ID: org:01a27004-3ce5-7397-8774-95e8e843bc49
+:ADDED: [2026-12-13 Sun 08:27]
+:END:
+
+Zero of four items read at full text, three partial primary reads
+and one metadata screen. Claim scope only. Do not describe the
+open questions as solved in general. Keep [[file:../C1506/2026-12-13-decision.org][the parent comparison]]
+with this record. No statement of originality or priority.
+
+- Jun He and Deying Yu, [[https://arxiv.org/abs/2611.38381v2][Append-Observational Geometry and Nonlinear Widths of Softmax Attention States]].
+  Partial, v2, Table II and Theorem 1, finite-bit discussion
+  around Definition 2, §V.C Theorem 21 and Corollaries 22–24 in
+  part, §VI.C scope and problems, especially (ii). Versioned PDF,
+  layout extraction lines 170–197, 417–435, 1413–1432, 1474–1530,
+  1823–1861. Cache arXiv:2611.38381, SHA-256
+  =e899e59e904b2f510efd4dca104595533bc0f85b57b7d694fca0fedf30347a35=.
+  Credit common-append identifiability via two values and the
+  positive recompression theorem. Their numerical treatment includes
+  weight precision. They explicitly ask for bounds involving key and
+  value coordinates. Our message counts the whole code, including
+  keys and values, without imposing a per-coordinate encoding.
+- Same authors, [[https://arxiv.org/abs/2612.10650v1][Finite-Horizon Observability and Streaming Complexity of Softmax Attention]].
+  Partial, v1, 7 December 2026. Abstract and introduction in part,
+  Theorems 6, 11 and 12 in part, scope and open problems. Cached
+  text lines 11–55, 684–695, 1309–1337, 1638–1647 and 1814–1834.
+  Cache arXiv:2612.10650, SHA-256
+  =16acc4233c2e7734c3a8a847b7bf66169a5ff521654bbcb361a9e59a7e91528c=.
+  Credit finite-horizon distinguishability, saturation, the public
+  clock and the separation between tracking and terminal memory.
+  Their Theorem 11 uses an orthogonal cyclic dictionary, fixed
+  tolerance in the stated asymptotic and constant historical values.
+  They ask about arbitrary historical key domains. [[file:tracking.org][Our response]]
+  allows every key in a fixed-dimensional ball, a public constant
+  historical value, all queries in a fixed ball, vanishing error,
+  log H=o(log(1/ε)), deterministic states and free arithmetic.
+  It does not extend their randomized strong-tracking law.
+- Fuchang Gao, Wenbo V. Li and Jon A. Wellner, [[https://sites.stat.washington.edu/jaw/JAW-papers/jaw-gao-li.procAMS.10.pdf][How many Laplace transforms of probability measures are there?]]
+  Partial, December 2010 journal version, abstract, opening
+  definition and Theorem 1.1, lines 1–18 and 132–151. Cache
+  10.1090/S0002-9939-2010-10448-3, SHA-256
+  =8897c986a124b6d6ff6596b60d98607c1d556ab3ae1623371f16cb1d9143caa1=.
+  Their one-dimensional transform class permits mixing on the
+  nonnegative half-line. Theorem 1.1(ii) gives order L³ for
+  Lebesgue L² on [0,1]. Our support is bounded and the queries
+  use a uniform norm. No inference between the two constants.
+- Wang and Li, [[https://arxiv.org/abs/2611.31728v1][Sharp Hellinger Risk of the Multivariate Gaussian NPMLE]].
+  Abstract/metadata only via arXiv. Estimation risk under a
+  tail condition. No inference about deterministic code length.
+
+* Coverage and remaining gates
+:PROPERTIES:
+:ID: org:01a27004-3ce5-7397-8774-95e7046e0e36
+:ADDED: [2026-12-13 Sun 08:27]
+:END:
+
+Web search 13 December, no date filter. Ranked title and URL lists
+with repeated hits. Selected direct suffix memory comparisons
+and entropy results for mixtures or Laplace transforms. Literature
+cache queried before retrieval. Counts describe search responses.
+The second He–Yu preprint was located through topic search and
+credits the first in its introduction. No citing-set enumeration.
+
+- 20 entries
+  - =metric entropy gaussian mixture sharp constant covering number bounded mixing distribution log log Fisher density dimension minimax entropy Gaussian RKHS small ball=
+  - =softmax attention memory bits fixed dimension bounded keys streaming optimal precision bits log epsilon memory bounds append He Yu arXiv=
+- 19 entries
+  - ="softmax attention" "fixed dimension" "bits" Taylor log log epsilon streaming optimal polynomial "memory" arxiv=
+  - ="metric entropy" "Laplace transforms" bounded interval compactly supported measures covering numbers exponential mixtures=
+
+Next check sharp compact-domain analytic-function entropy,
+Gaussian mixture transforms, finite-bit attention lower bounds
+and subsequent versions. The [[file:../C1506/streaming.org::*What general memory bounds buy][earlier bit comparison]] gives growing
+dimension and error conventions. No MathSciNet, zbMATH or Google
+Scholar coverage, systematic citation closure or release clearance.

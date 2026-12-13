@@ -6,7 +6,8 @@
 :ADDED: [2026-12-13 Sun 08:22]
 :END:
 
-Use [[file:entropy.org][the prefix model]]. Permit suffixes of at most H≥1 tokens.
+Use [[file:entropy.org][the prefix model]]. Assume T≥M_floor(P) for the joint bound and integer H≥1.
+Permit suffixes of at most H tokens.
 Put λ=min(1,H/T). The two proofs of distinguishability need
 only suffixes made of min(T,H) zeros or that many copies of
 (0,e₁). Their output difference is λe₁/(Z+λ). Recovering
@@ -31,8 +32,9 @@ moments deterministically in one pass for log T=o(L).
 Use the public count and independently round each arriving
 scalar monomial contribution to the nearest multiple of δ_k
 from the upper-bound proof (drop the coordinate if δ_k≥1).
-Sum the signed integer indices exactly. Dividing the resulting
-sum by the count gives mean error at most δ_k/2 on every
+Sum the signed integer indices exactly. Multiply by δ_k and
+divide the resulting
+sum by the count. This gives mean error at most δ_k/2 on every
 retained coordinate at every nonempty prefix. Each accumulator
 costs at most log T+O(1) extra natural units beyond the static
 budget. There are O(P^h) entries. Thus the total extra cost is
@@ -54,7 +56,7 @@ and T≥M_floor(R/log R), the minimum message length in bits is
 
   (1+o(1)) R (R/log R)^h / ((h+1)! log 2).
 
-For the lower bound repeat the key-only determinant construction
+For the lower bound repeat the key-only determinant construction in entropy.org
 at scale R. A single repeated e₁ suffix as above forces each
 Z sample to O_B(ε/λ), enough for exactly that volume calculation.
 For the upper bound the only needed prefix function is Z. For

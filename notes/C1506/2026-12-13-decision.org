@@ -1,0 +1,133 @@
+#+title: C1506 · What an attention paper can claim after the comparison
+
+* Recommendation to C1509
+:PROPERTIES:
+:ID: org:01a27003-15c4-7540-9c96-042312ee735f
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+Lead with the price of waiting for an unknown ending. An algorithm
+may record the entire past and still be forbidden to put an evicted
+original in the answer. Separate that eligibility question from
+how many bits suffice to remember the past. The latter belongs to
+[[file:../C1522/index.org][C1522]]. No priority verdict. All underlying comparisons are
+partial. This pass adds two partial primary reads, one abstract
+screen, zero full-text reads. Related records overlap.
+
+* Claim decisions
+:PROPERTIES:
+:ID: org:01a27003-15c4-7540-9c96-042274c2af0c
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+1. **Credit the precedent.** [[file:ratios.org::*Direct overlap][He and Yu v2, Theorem 21 and Corollary 22]]
+   give the weighted original-token construction with numerator
+   and mass features, including indefinite exact recompression.
+   Their Taylor features yield the (d+1)/h! upper coefficient.
+   Rank reduction also supplies the tied upper coefficient. Remove
+   generic support sufficiency and merge stability as candidate
+   contributions. Preserve the separate [[file:../C1494/2026-12-13-construction.org][rational construction]] for
+   supplied degree, including its own complexity and precision scope.
+2. **Current output.** Keep the exact min(N,1+dM_p) derivative
+   count and sharp leading d/h! uniform support result. Explain
+   how cross multiplication reduces the feature count when the
+   last token has arrived. Cite [[file:transfers.org][the selection comparison]] and
+   [[file:offline.org][the two-token difference between keys and pairs]]. The hard
+   lower bound permits arbitrary nonnegative new masses.
+3. **Unknown ending.** Match the cited upper with the irreversible
+   lower bound. The online policy can reoptimize weights after
+   seeing the ending. It need never answer on the prefix and can
+   even choose different final weights for each ending. No fixed
+   surrogate law for all futures is required. This explains why
+   the same upper bound still needs a separate lower proof.
+   Keep the cap by N and the [[file:../C1507/2026-12-13-decisions.org][mass, probability and length conditions]].
+4. **Tied case.** The offline count min(N,M_{p+1}) and leading
+   1/h! coefficient leave no first-order increase online.
+   State the diameter change. Distinguish exact moment selection
+   from the matching necessity for approximate normalized output.
+5. **Demonstration.** [[file:streaming.org::*A diagnostic for the comparison][All three deletions lose equal mass]]. Every
+   inherited-weight answer fails. Reweighting repairs two. Keep the
+   [[file:../C1505/pool.org][pooled game]] and [[file:../C1520/alternatives.org][polynomial baseline]]. Charge preparation
+   independently of evaluation. No timing, general model quality
+   or arbitrary-sketch lower bound follows from support counts.
+
+* Kernel comparisons
+:PROPERTIES:
+:ID: org:01a27003-15c4-7540-9c96-04213ea198ed
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+- Yan Zheng and Jeff M. Phillips, [[https://arxiv.org/abs/1702.03644v2][Coresets for Kernel Regression]].
+  Partial, preprint v2, Nadaraya–Watson definition and Theorems
+  3.5–3.6, cached text lines 75–109 and 769–795. The latter theorem
+  uses a uniform sample for regression at a density threshold.
+  My transfer for the Gaussian kernel exp(−‖x−q‖²/2) on compact
+  balls is exact. Reweight the input by exp(−‖x‖²/2) and cancel
+  exp(−‖q‖²/2) in the ratio. The converse uses the inverse change.
+  Bounded domains give a positive density floor. Credit the ratio
+  problem separately from optimized weights and lower bounds.
+  Cache arXiv:1702.03644, SHA-256
+  =7ece86a96202145d7e1499779144f4e25f6178885be39b62b2da5c31d2917c9f=.
+- Satoshi Hayakawa, Harald Oberhauser and Terry Lyons,
+  [[https://arxiv.org/abs/2107.09597v4][Positively Weighted Kernel Quadrature via Subsampling]].
+  Partial, preprint v4, Theorem 1 discussion and Remark 1 with
+  initial algorithm explanation, text lines 284–333 and 399–430.
+  Recombination already selects at most d points of a finite
+  probability law to match d−1 test functions. Apply this after
+  constructing the ratio columns. Credit their arithmetic work
+  separately from bit growth under repeated exact elimination.
+  Cache arXiv:2107.09597, SHA-256
+  =16d091d7de42cac0817ba9a660ca72a0908ac0499986c5f978454a79ef6e3972=.
+- Barletta and Dytso, [[https://arxiv.org/abs/2610.21726v1][Fisher Information and Support Complexity of Gaussian Mixtures]].
+  Abstract/metadata only, arXiv v1 opening abstract on Fisher
+  information. No deduction about approximation support.
+
+Web discovery, 13 December, all dates. Ranked title and URL lists
+including repeated hits, screened for empirical positive quadrature,
+Gaussian mixture complexity and normalized regression. Consulted
+arXiv metadata and cached version PDFs where specified.
+
+- 24 entries
+  - =Gaussian kernel density estimation weighted coresets small error log log moment matching lower bound bounded data fixed dimension=
+  - =weighted positive quadrature approximation exponential kernel compact domain spectral decay Tchakaloff uniform error finite support subsampling=
+- 10 entries
+  - =site:arxiv.org positive kernel quadrature subsampling recombination Hayakawa Gaussian exponential eigenvalues Caratheodory error rates=
+  - =site:arxiv.org approximation multivariate Gaussian mixtures finite support moments mixing distribution log log lower bound dimension=
+- 1 entries
+  - ="weighted coresets" "KDE" Gaussian lower bound tight error bounded domain fixed dimension exponential accuracy weighted kernel density estimates site:arxiv.org=
+  - ="coresets" "kernel regression" Nadaraya Watson positive subset query approximate bounded Gaussian bandwidth weighted coreset site:arxiv.org=
+
+* Priority judo · one bounded extraction
+:PROPERTIES:
+:ID: org:01a27003-15c4-7540-9c96-04201c252675
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The generic weighted upper is pre-empted. Start from the source's
+own open questions. [[file:../C1522/comparison.org][The direct follow-up and source notes]] cover
+the finite-bit question and the later finite-dictionary horizon
+result. Two tests survived.
+
+1. Fix one summary before either of two distinct, equal-mass,
+   zero-key appends. Matching degree-p output derivatives after
+   each recovers through p the reciprocal of 1+Z by subtraction
+   in any differing value coordinate. Formal inversion recovers
+   Z and multiplication recovers N. The sharp rank is (d+1)M_p
+   before the input cap. Use all simplex keys at each of d+1
+   affinely independent small values. The moments separate the
+   labels by affine inversion, then recover each label's weights
+   by simplex interpolation. Any subset of the independent
+   columns also works for the lower witness, and duplicates give
+   every larger N. This is a short bridge lemma for C1509. It
+   does not prove the adaptive reweighting lower bound.
+2. Allow arbitrary binary messages instead of original records.
+   The [[file:../C1522/entropy.org][shifted simplex volume proof]] gives a matching lower constant.
+   [[file:../C1522/tracking.org][A changing grid]] tackles the unbounded-length constant-value
+   case in the follow-up's public-clock model. Only C1522 was
+   allocated here. Keep both results behind their own comparison.
+
+The claim of generic invention is retired. No public manuscript,
+ledger, snapshot or public summary is being revised. Private
+decisions are routed to C1509 and main. The two controls, residual
+scope and future checks belong there. No broad citation closure.
+MathSciNet, zbMATH and Google Scholar not covered by this pass.

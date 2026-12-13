@@ -1,0 +1,89 @@
+#+title: C1522 · Bounded future, unlimited past · 13 December
+
+* Exact asymptotic for deterministic tracking with a public clock
+:PROPERTIES:
+:ID: org:01a27002-189c-7237-bb20-10040cb60f93
+:ADDED: [2026-12-13 Sun 08:25]
+:END:
+
+Use the unit ball of keys in fixed dimension h, fixed query radius
+B>0 and positive fixed value dimension. Every prefix token has the
+same publicly known value v, ‖v‖≤1. Suffixes are external probes
+of at most H≥1 ordinary tokens with arbitrary unit-ball values.
+The state must achieve Euclidean error at most ε simultaneously
+for all allowed queries and probes at all nonempty prefix lengths
+through T. Count worst-case retained bits with a free public clock
+and free arithmetic at update and decode time. Permit any state
+coding. In the [[file:entropy.org][notation of the bit proof]] suppose log H=o(L)
+and T≥M_floor(P), with no upper bound on T.
+
+Then the minimum deterministic state size in bits is
+
+  (1+o(1)) L P^h / ((h+1)! log 2).
+
+The result also covers a stream with no specified last step.
+Choose the precision for ε and H. No global bound on the age
+of the stream is needed. This is strong tracking of the state
+of a constant-value history. The probes are hypothetical suffixes.
+They do not become part of the next constant-value prefix.
+
+* Lower bound at one early time
+:PROPERTIES:
+:ID: org:01a27002-189c-7237-bb20-1003101c1807
+:ADDED: [2026-12-13 Sun 08:25]
+:END:
+
+Stop at n=M_floor(P), so log n=o(L). Place the n keys as in the
+key-only determinant construction with multiplicity one. Ask for
+one more token of key zero with value e or −e, for a fixed unit
+vector e. Subtraction cancels the shared prefix value and gives
+2e/(nZ+1). Therefore histories in one state have their sampled Z
+within O_B(n ε). This replaces L by L−O(log n) in the message-box
+step at the same lattice and leaves the scalar leading term intact.
+No special alignment of v and e is needed.
+
+* Upper bound · coarsen the sum itself at every arrival
+:PROPERTIES:
+:ID: org:01a27002-189c-7237-bb20-10024fc80380
+:ADDED: [2026-12-13 Sun 08:25]
+:END:
+
+Take the scalar moment thresholds δ_k and degree from the
+[[file:horizon.org][one-pass argument]], with a small constant c fixed below. At time
+t use grid spacing g_t=δ_k max(1,t/H) for the unnormalized sum of
+one monomial of degree k. Start at zero. Add the true contribution
+to the previous reconstructed sum and round to the nearest multiple
+of g_t. Use a fixed tie rule. Store the signed index only. The
+previous spacing is known from the clock. Once g_t≥1 drop that
+coordinate permanently and estimate its mean by zero.
+
+Until dropping, absolute sum error is at most Σ_{j≤t} g_j/2 ≤ t g_t/2.
+After dropping, mean error is at most 1≤g_t. Each live index has
+magnitude at most t/g_t+t/2 ≤ 3H/(2δ_k). Thus relative to the
+static scalar budget each coordinate costs at most log H+O(1)
+extra natural units, even if the stream has arbitrary length.
+No terminal rounding of the *mean* is needed.
+
+The reconstructed exponential mean Z̃ has error at most
+2c ε max(1,t/H) for sufficiently small ε by the same multinomial
+and tail estimates. Clip it into [exp(−B),exp(B)] before use.
+A suffix gives extra mean mass u≤exp(B)H/t and value average w (set w=0 for the empty suffix).
+The answer is v+u(w−v)/(Z+u). Its dependence on Z throughout
+the clipped interval has Lipschitz constant at most
+C_B min(1,H/t), for instance C_B=2 exp(3B). Choose 2c C_B≤1.
+The scales cancel. This proves the uniform guarantee, and
+O(P^h)(log H+O(1))=o(L P^h) finishes the bit count.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a27002-189c-7237-bb20-10010bf5d3e3
+:ADDED: [2026-12-13 Sun 08:25]
+:END:
+
+The early stream forces the full leading cost even if a late
+terminal answer is independent of the history to tolerance.
+A finer age grid costs no retained age bits because the clock
+is external. The trick fails for general varying values because
+the numerator also controls the current output at full strength.
+No clock-free or randomized lower bound is claimed. Exponentially
+long suffix horizons can make the extra log H term significant.

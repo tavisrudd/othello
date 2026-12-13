@@ -44,3 +44,11 @@ Private proof in notes/C1522/. Distinguish the finite-message model from retaine
 Derive matching entropy bounds under two fixed physical suffixes and full bounded continuations. Stress-test quantization, length and the leading constant. Require an independent mathematical read. No priority claim.
 
 [[file:entropy.org][Bit proof]] · [[file:horizon.org][single-token and zero-prefix variants]].
+
+[[file:comparison.org][Scope and two direct precedents]] · [[file:tracking.org][arbitrary stream length and bounded future]].
+Independent referees for [[file:astra.org][entropy]], [[file:astra-horizon.org][horizon]] and [[file:astra-tracking.org][tracking]].
+Accepted minor clarifications on access, relaxation, public counts,
+the key-only witness, grid decoding and empty suffix. The tracking
+result needs a public clock and a common historical value. Keep the
+joint variable-value message theorem distinct. The next comparison
+is compact-support metric entropy, before any priority language.
