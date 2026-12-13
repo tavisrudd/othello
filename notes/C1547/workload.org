@@ -1,0 +1,170 @@
+#+title: C1547 · Three cameras, one inspection packet
+#+date: 2026-12-13
+
+* Opus handoff · would the team change the predictor or the eviction rule?
+:PROPERTIES:
+:ID: org:01a27164-4ca6-7531-925d-0b3d0ad9fbbd
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Start with a proposed visual inspection workload. Three edge cameras
+see the front, side and back of the same parcel. Each captures two
+views of three regions, the printed address, routing barcode and seal.
+A later sorting instruction names one region per camera for inspection.
+The review service requires both original crops of that region from
+each camera. One missing crop sends the whole parcel to manual review.
+
+The proposed devices have separate buffers. Each can retain five
+equal-sized captures, including a final context frame. It can exchange
+a small command before capture but cannot stream, borrow storage or
+recapture the parcel during the burst. The instruction is fixed upstream
+before the private eviction draw. Neither the retained crops nor the
+prediction can influence it. Check these dependencies with a prospective
+operator before treating the story as a workload trace.
+
+This is a proposed evidence contract. A crop is a retained original,
+and the pass criterion is delivery of the required evidence. Classifier
+accuracy, a correct parcel decision and elapsed inspection time are
+separate outcomes. For the mathematical attention version use the exact
+[[file:../C1505/unit.org][seven-token instance]] in [[file:../C1509/opening.org][attention-subset-cost]]. There the pair is forced
+by the error tolerance. Here a reviewer explicitly requests both views.
+Neither model establishes that a real vision network needs these crops.
+
+** What the teacher can know
+:PROPERTIES:
+:ID: org:01a27164-4ca6-7531-925d-0b3c365e00af
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+1. Split training, calibration and evaluation by run and time. Keep a
+   parcel and its three views together. Train from past instructions.
+   At inference give the teacher a low-resolution preview from each
+   camera and the station's advertised sorting profile. A shared stale
+   profile can mislead all cameras. Do not give it the pending instruction,
+   final context, downstream result or an identifier that retrieves them.
+2. Before the first eviction, freeze a vector y of three predicted
+   regions. Send that same vector to the competing policies. A coordinator
+   privately samples a vector z of regions to discard and sends one
+   region ID to each device. Charge the slowest delivery, including
+   synchronization. If a barrier fails, all devices need a specified
+   executable fallback. Record partial delivery separately. The joint
+   guarantee assumes the sampled plan actually executes.
+3. Each camera drops both views of its chosen region as they arrive.
+   All cameras finish their ordinary captures before any instruction
+   is revealed. Each then retains its context frame. Check the five-slot
+   cap after every arrival. Score one only if all three required pairs
+   survive. Keep the three packets resident until batch completion.
+4. Log the true vector x, report y, action z, instruction commitment
+   and reveal times, and all delivery deadlines. Separate report errors,
+   late commands and hardware errors. A teacher seeing x before eviction
+   is a [[file:../C1516/opportunities.org][foresight control]]. A [[file:../C1540/opus.org][later receipt]] cannot help this batch.
+
+With at most five retained crops at the end of the ordinary sequence,
+each camera has lost at least one view. Pick one broken region per
+camera. Dropping just those three pairs passes every ending the original
+policy could pass. Thus the [[file:../C1543/learning.org][omission model]] applies to the proposed
+contract. Its guarantee ranges over fixed x and y independent of the
+private draw. If real instructions are restricted, the worst case over
+all 27 endings may be conservative.
+
+* Demo · keep the teacher at 50 percent accuracy
+:PROPERTIES:
+:ID: org:01a27164-4ca6-7531-925d-0b3b776bf3ca
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Show three camera strips, each with three paired crops. Freeze y. Let
+the viewer drag one discarded pair per strip. Reveal the 27 possible
+instructions as three 3 by 3 grids. Each deterministic plan lights
+eight cells. Shade by the probability of serving the whole packet
+when the coordinator randomizes. Keep correct advice, worst wrong
+advice and average service in distinct readouts.
+
+Use the first breakpoint of the [[file:../C1543/learning.org][reviewed frontier]]. Draw uniformly from
+the eight plans matching no prediction and the six matching exactly
+two. Each matching coordinate means deliberately discarding the
+predicted region. All eight plans in the first group pass perfect
+advice, giving 4/7. Every wrong vector passes in four of fourteen plans,
+giving 2/7. Verify by counting each column. With required consistency
+4/7 the sum of all 27 scores is eight, so the other 26 cannot average
+more than 2/7. This proves the displayed floor is optimal at this setting.
+
+Now change only the joint law of the labels given y. In each wrong
+position choose uniformly between its two alternatives, independently
+conditional on the error positions. Each camera's prediction remains
+correct half the time. Write q for the chance all three are right.
+The coordinated rule averages \(2(1+q)/7\). Blind independent uniform
+omissions give 8/27 for each x, so the ranking changes at q = 1/27.
+
+| Synthetic source of errors | q | Coordinated batch pass |
+|----------------------------+---+------------------------|
+| One fair switch makes all three right or all three wrong | 1/2 | 3/7 |
+| Independent true labels with probabilities (1/2,1/4,1/4) in prediction-first order | 1/8 | 9/28 |
+| Choose one or two wrong equally often, then choose positions uniformly | 0 | 2/7 |
+
+In the last row blind wins on average. In the independent row full
+trust, dropping a uniform alternative at each camera, gives
+\((3/4)^3=27/64\) on average, beating the coordinated rule while
+guaranteeing only 1/8 when every prediction is wrong. Full trust
+maximizes that average because each conditional factor is maximized
+by dropping a least likely region. A worst-case guarantee and a mean
+score answer different questions.
+
+* Physical controls and stop rules
+:PROPERTIES:
+:ID: org:01a27164-4ca6-7531-925d-0b3a582c0d40
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+- With the same five slots per device show blind, full trust, a shared
+  lottery between the two, independent advice-aware draws and the exact
+  symmetric linear program. Match the perfect-advice requirement when
+  ranking worst-case floors. At 4/7 mix full trust with probability
+  52/133 and blind otherwise, solving
+  \(w+(1-w)8/27=4/7\). Its worst floor is
+  \(w/8+(1-w)8/27\), attained when all predictions are wrong.
+  For independent draws avoid each prediction with probability
+  \((4/7)^{1/3}\), splitting the alternatives evenly. The same
+  all-wrong test gives \((1-(4/7)^{1/3}/2)^3\). Show blind as a
+  reference below the required consistency. Compare average service
+  against a policy selecting z by the joint law fitted on calibration
+  batches, including the shared-profile case.
+- For a physical challenge allow a common fifteen-slot buffer. In the
+  [[file:../C1505/pool.org][pooled attention game]] one can retain 6, 4, 4 tokens, resolve the
+  full request first and end with 5, 5, 5. This already gives 4/9
+  without hints, above the separate-slot blind 8/27. This also works for
+  crops with known reveal order, even if only the two requested views
+  and context must remain afterwards. Before any reveal at least three
+  crops are missing. Under independent uniform instructions, omissions
+  in two or more cameras limit success to at most 4/9. Losses confined
+  to one camera leave at most one complete pair there, limiting success
+  to 1/3. Averaging bounds the blind worst-case floor by 4/9 as well.
+  Price transfers and test a sixth slot per camera if either change
+  is physically available.
+- Compare teacher, smaller student, frozen profile alone, shuffled
+  whole vectors and no hints on the same untouched parcels. Charge
+  previews, fitting amortized over a declared volume, scratch and
+  resident bytes, memory traffic, transfer and checking. Match hardware,
+  power or worker budgets, cutoff and randomization access. Report
+  joint correctness, all four error counts, conditional label patterns,
+  completed packets, deadline misses and manual reviews. Keep timed-out
+  parcels in the denominator. Use paired evaluation at the independent
+  run level if a profile persists across parcels.
+- For [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]] this is a small control for a proposed policy.
+  Compare a frozen ordering, equal-budget simple search and direct
+  exact solution before crediting a learned ordering. Check plan mass,
+  consistency and every ending independently. Reject a proposed repair
+  that uses a sixth slot or negative mass. A confidently wrong report
+  on all three cameras tests full trust. Report time to first checked
+  feasible policy, target gap and full bound separately, charging
+  unsuccessful proposals and verification. A direct table suffices
+  at the illustrated point. Keep [[file:../C1543/opus.org][the existing search comparison]]
+  if the table leaves no useful role for search.
+
+Stop the deployment claim if the operator can recover evicted originals,
+lend slots, act after a reveal, score cameras independently, or use
+features alone. Stop the learned-policy recommendation if cheaper
+controls meet the same service target after costs or if the hint arrives
+too late. If no operator confirms the boundary, keep this as a synthetic
+counterexample to choosing a teacher by marginal accuracy. No deployment,
+timing result or solver advantage is asserted.
