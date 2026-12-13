@@ -1109,3 +1109,11 @@ paper_ids = ["private_multisampling"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "radial-moment-inversion"
+source = "papers/radial-moment-inversion"
+paper_ids = ["radial_moment_inversion"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

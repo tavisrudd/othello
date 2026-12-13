@@ -577,3 +577,9 @@ id = "private_multisampling"
 dir = "papers/private-multisampling"
 main = "main.tex"
 lane = "main"
+
+[[paper]]
+id = "radial_moment_inversion"
+dir = "papers/radial-moment-inversion"
+main = "main.tex"
+lane = "main"
