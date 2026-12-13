@@ -1,0 +1,153 @@
+#+title: C1510 · Gaussian support comparisons and a finite shell count · 13 December 2026
+
+Zero of three primary works read at full text. Three partial reads.
+Bounded positive comparison for =ordered-reconstruction=. No priority
+verdict. Use alongside [[file:2026-12-13-shells.org][the shell characterization]].
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2706b-267e-71dc-9657-c0ba5fd971b4
+:ADDED: [2026-12-13 Sun 10:20]
+:END:
+
+Credit the analytic support arguments in Gaussian channel capacity
+and specifically the zero-count method below. Infinite locally finite
+sets of atoms and finite families of concentric spheres already occur
+in channel results. Here an occupied interval of radii carries a
+positive constant spatial density. Its *endpoints* come from zeros.
+The input budget controls the sum of mass and scaled density height.
+The objective is overlap after convolution with a prescribed Gaussian.
+A direct transfer gives a finite shell approximation in every fixed
+dimension with the original budget intact.
+
+* Primary comparisons
+:PROPERTIES:
+:ID: org:01a2706b-267e-71dc-9657-c0b9d1a03104
+:ADDED: [2026-12-13 Sun 10:20]
+:END:
+
+Preprint PDFs read in shared litcache text extractions. SHA-256
+values below identify the PDF bytes.
+
+- Zhang, Li and Guo, [[https://arxiv.org/abs/1209.4687v1][Capacity of Gaussian Channels with Duty Cycle and Power Constraints]],
+  =arXiv:1209.4687= v1, 21 September 2012,
+  =a24c844c173db8a0a39ab3965f8114fc6c81d3411015336f0412fbd9a3b94f2d=.
+  Partial, Theorem 1 (5) and §IV proof excerpts following Lemma 6
+  at (69), the finite support argument around (72)–(73) and the
+  multiplier comparison at (76). For scalar white Gaussian noise,
+  ideal duty cycle at most 1−q with 0<q<1 and power γ>0, the
+  mutual-information optimizer is unique, symmetric, uses full
+  power and has infinitely many atoms, finitely many per compact
+  interval. Nonzero input atoms are zeros of an analytic optimality
+  function. Their argument against finite support uses a power
+  multiplier. Here the trigger for unbounded support is the reversal
+  of the Gaussian tail comparison at C>1.
+
+- Dytso, Yagli, Poor and Shamai, [[https://arxiv.org/abs/1901.03264v4][The Capacity Achieving Distribution for the Amplitude Constrained Additive Gaussian Channel. An Upper Bound on the Number of Mass Points]],
+  =arXiv:1901.03264= v4, 15 November 2019,
+  =b8afba7ce75ce6466f638f4fb5e29d6f75b182794195eb479396f9baeac350a2=.
+  Partial, abstract opening, Theorem 2 through (14), Remark 2,
+  Lemma 4 (70) and its introductory paragraph. For standard vector
+  noise and ‖X‖≤A they bound the number of discrete radii in the
+  unique radial capacity maximizer by a quadratic in A at fixed
+  dimension. Credit their complex zero counting. Their Lemma 4
+  states a disk bound of Tijdeman. We use an elementary centered
+  Jensen argument with a lower bound provided by the privacy budget.
+  The sole use of R below is truncation of a fixed optimizer. Changing
+  the constraint first could change the optimizer.
+
+- Ma, Wu and Yang, [[https://arxiv.org/abs/2404.08913v2][On the best approximation by finite Gaussian mixtures]],
+  =arXiv:2404.08913= v2, 7 April 2025,
+  =e02e3e067ddf451f0dbdf40873cad0ecf5ee5b6bd388e2e89965cb7f62e5ef93=.
+  Partial, §1 opening model and (2), Assumption 1, (6)–(8)
+  including Theorem 2 and ensuing discussion. For standard Gaussian
+  convolution on the line and fixed sufficiently large subgaussian
+  parameter the worst-case atomic approximation count for squared
+  TV has order log(1/δ) at squared error δ. Take δ=ε². In d=1
+  normalize f by its positive mass and dilate by √C so G becomes
+  standard. The shell tail bound gives a finite subgaussian parameter
+  since the normalized tail is bounded by a constant times a shifted
+  Gaussian tail. Thus their upper bound gives O(log(1/ε)) atoms
+  for TV approximation of the normalized *output*. Atomic input
+  violates the density constraint. Their worst-case lower bound
+  supplies no lower bound on the shells needed here.
+
+* Direct transfer · logarithmically many feasible shells suffice
+:PROPERTIES:
+:ID: org:01a2706b-267e-71dc-9657-c0b82950e28d
+:ADDED: [2026-12-13 Sun 10:20]
+:END:
+
+Fix d≥1, C≥1 finite and λ>0. Write \(f=h\mathbf1_{\{w>t\}}\)
+as in the shell characterization, with \(w=G*\mathbf1_D\).
+For every 0<δ≤1/2, a feasible constant-height union of at most
+\(O_{d,C,\lambda}(1+\log(1/\delta))\) radial intervals attains
+overlap within δ of the optimum. Count a central ball as one.
+This is an existence and truncation bound. It does not locate the
+intervals.
+
+Use the parameter-only bounds τ≤t and h₀≤h from the shell note,
+both strictly positive. Choose b with G-tail at b below τ/2.
+For real R>b that note's Tonelli bound and the exponential moment
+of the squared standard normal norm give
+\[
+ \int_{\|u\|\ge R} f(u)\,du\le T(R)
+ :=\frac{2^{1+d/2}}{\tau}\exp(-(R-b)^2/4).
+\]
+Indeed the moment at 1/4 equals \(2^{d/2}\). Fix A>b with
+\(T(A)\le h_0\tau/(2\lambda)\). Since
+\((w-t)_+\le f/h_0\) almost everywhere and its integral is t/λ,
+the integral inside A is at least τ/(2λ). Radiality and continuity
+give a real \(x_0\in[0,A]\) with
+\[
+ w(x_0 e_1)-t\ge m:=\tau/(2\lambda v_d A^d)>0 .
+\]
+
+Let \(F(z)=w(ze_1)-t\), entire by Gaussian convolution. Taking
+absolute values of the complex kernel in the integral for w gives
+\[
+ |F(z)|\le 1+\exp(C(\Im z)^2/2).
+\]
+For R≥A take a circle centered at x₀ of radius ρ between 2R
+and 3R avoiding zeros. All real zeros in [0,R] lie within R of
+x₀. Jensen's formula gives, counting multiplicities,
+\[
+ N_{[0,R]}\log 2
+ \le \sum_{|a-x_0|<\rho,\ F(a)=0}\log\frac{\rho}{|a-x_0|}
+ \le \log(2/m)+9CR^2/2 .
+\]
+Indeed the sum equals the circle mean of log|F| less log|F(x₀)|.
+Factor out the finitely many interior zeros and apply harmonic
+mean value to the log modulus of the remaining nonvanishing factor.
+Each removed linear factor contributes circle mean log ρ.
+
+Truncate f at \(R\ge A\) with \(T(R)\le\delta\), choosing
+\(R=O_{d,C,\lambda}(1+\sqrt{\log(1/\delta)})\). There are at most
+\(1+N_{[0,R]}\) occupied intervals after truncation. The budget
+cannot increase, and L¹ contraction bounds the lost overlap by δ.
+No sharp count, uniformity as the parameters vary or computational
+runtime is implied.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a2706b-267e-71dc-9657-c0b7c39cdade
+:ADDED: [2026-12-13 Sun 10:20]
+:END:
+
+13 December 2026, web search. First up to five title links per query,
+38 displayed hits including duplicates. Manual title and snippet
+screen for infinite Gaussian channel support, amplitude-constrained
+radial counts or finite location mixtures under TV. No exhaustive
+citation tracing, journal reconciliation or general search for
+constrained approximation by densities. Counts are displayed hits.
+
+#+begin_example
+5  Gaussian channel capacity "infinitely many" mass points duty cycle Gaussian discrete input arXiv
+5  site:arxiv.org Gaussian channel capacity amplitude constraints concentric shells number support points Dytso
+5  site:arxiv.org best approximation Gaussian mixtures total variation finite mixture Ma Wu Yang
+5  site:arxiv.org Gaussian channel optimal "infinite number" concentric shells Gaussian input constraints
+3  site:arxiv.org "Capacity of Gaussian Channels With Duty Cycle" Zhang
+5  "infinite number of concentric" Gaussian channels capacity achieving input distribution shells constraints complex
+5  "Gaussian" "concentric shells" "countably infinite" channel capacity duty cycle vector additive Gaussian
+5  "Gaussian mixture" "total variation" optimal mixing distribution bounded density projection Gaussians variational problem
+#+end_example
