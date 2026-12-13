@@ -1,0 +1,177 @@
+#+title: C1524 · A box where every cyclic order takes n log n sweeps · 13 December 2026
+
+* Exact contract and comparison
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74bb54877bdb
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+Use the [[file:projection.org][box dual]] for m=n/2 and the [[file:bandit.org][bandit parameters]]
+λ=1/2, η=1/(256n), T=3n. The box is [1/4,3/4] in every
+coordinate. There are bounded-spread inputs on which, starting
+with zero correction, the [[file:2026-12-13-box.org][exact cyclic solver]] needs
+Θ(n log n) sweeps to reach dual gap n^(−p) for every fixed p>0.
+Each sweep visits every coordinate exactly once. Permutations
+may adapt to the entire history. In particular this applies
+to the stated dual tolerance τ=η²/(32 n² T⁴), of order n^(−8).
+The simultaneous method with the same start takes O(log n)
+marginal passes, including the [[file:projection.org::*Finite bisection and an externally checkable stopping rule][finite scalar tolerance]].
+
+These are pass counts for the same objective accuracy. A sweep
+and a simultaneous pass both admit O(nm) recurrence work, with an
+additional O(n log n) bisection cost per simultaneous pass here.
+No runtime conclusion follows. This is not a lower bound against
+general coordinate algorithms or against a cheaper output contract.
+In fact the base law already passes the relaxed test (66) and
+relaxed feasibility. Keep the distinction in every comparison.
+
+* Inputs with two free marginals
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74ba0dcc89fb
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+Let n=4s+2, s≥1, with two groups of 2s items and two free
+items. Choose β* with marginals 1/4 in the first group, 3/4
+in the second and 1/2 on the free pair. Existence follows from
+the interior parametrization. Write δ=1/10 and ε=δ/10^6.
+Take v* entries in [δ/2,δ] on the first group and [−ε,0] on
+the second, zero on the free pair. Use θ=β*−v* as base.
+The two groups can each have distinct base weights. KKT gives
+the optimum correction v* at θ. We call the two groups active,
+including any upper endpoint with zero multiplier.
+
+The weight ratio at β* is at most 9. In fact for two distinct
+indices i,j the weight ratio equals the ratio of probabilities
+of the patterns 10 and 01. To see the bound for a ratio ≥1,
+write these probabilities as x_i(1−x_j)+a and x_j(1−x_i)+a,
+where a is minus their covariance and nonnegative as shown below.
+The ratio is at most the corresponding ratio of odds. Thus the
+log spread of θ is at most log 9+δ+ε<3 and KL(U∥p_θ)≤3n
+by bounding the range of subset log weights. The proof uses
+no growing condition number of the base weights.
+
+* The exact update averages errors
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74b9bfbea6f2
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+For a log-weight vector β define F_i by
+\[
+     \operatorname{logit}x_i(\beta)=\beta_i-F_i(\beta_{-i}).
+\]
+In weight variables w=exp β it is log of the ratio of elementary
+symmetric polynomials of degrees m and m−1 omitting i. Its
+partial derivatives in the other log weights are
+\[
+ p_{ij}=-\operatorname{Cov}(X_i,X_j)/[x_i(1-x_i)].
+\]
+They sum to one by shift invariance. If the weight ratio is ≤R,
+then
+\[
+           1/[R(n-1)]\le p_{ij}\le R/(n-1).
+\]
+Indeed minus the covariance equals
+\[
+      w_i w_j(E_{m-1}^2-E_{m-2}E_m)/Z^2
+\]
+where E omits both indices. In the bracket, a monomial with
+2a single factors and m−1−a squared factors has coefficient
+binom(2a,a)−binom(2a,a−1)>0, using zero for invalid indices.
+This proves the sign. Swapping omitted j for k matches the
+monomials in the two numerators, changing the weight factor
+by (w_j/w_k)^(1−b) for b=0,1,2. Thus any two row entries
+differ by a factor at most R. Their sum gives the bounds.
+
+Write e=v*−v for the current errors, initially v*. Whenever
+−ε≤e_i≤δ the segment from β* to β*−e has weight ratio at
+most R=20. The difference F_i(β*_{−i})−F_i(β*_{−i}−e_{−i})
+is a weighted average A_i of the other errors with the above
+bounds by integration. In particular the current logit differs
+from the optimal logit by A_i−e_i. For coordinate minimization
+remove the old correction first. Its untilted logit is the
+optimal logit plus A_i−v_i*. Thus
+\[
+ e_i^{\rm new}=\begin{cases}
+   \min(v_i^*,A_i)&\text{first group},\\
+   \max(v_i^*,A_i)&\text{second group},\\
+   0&\text{free pair}.
+ \end{cases}
+\]
+No opposite face can be reached since δ+ε<log 3. This proves
+the invariant inductively. It also shows the initial rates are
+in [1/8,7/8], and v=0 gives zero comparator discrepancy.
+
+* One sweep puts every active error above a constant
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74b8ce21ba79
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+Before the first s visits to lower items have been completed,
+every update sees at least s other untouched lowers. Since
+s/(n−1)≥1/5, its average is at least δ/(10R)−ε≥δ/(20R).
+In particular those first s lowers finish the sweep with at
+least this error. Afterward every remaining coordinate sees
+all s of them. Its average is at least δ/(100R²)−ε≥δ/(200R²).
+Thus all active errors finish above b=δ/(200R²), and all are
+nonnegative thereafter. The bounds also hold mid-sweep in the
+following sense. Before the first s lower visits are completed,
+at least s untouched lowers still have error ≥δ/2. Later at
+least s already visited lowers have error ≥δ/(20R).
+
+* The two free items govern the decay
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74b796d67cfc
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+At the start of a subsequent sweep suppose every active error
+is ≥b' with 0<b'≤b. Write a_j for the positive part of its
+relative shortfall below b' just after the jth active visit,
+namely (1−e_i^{new}/b')₊. The two free errors are always zero.
+The lower clipping threshold v_i* on the first group exceeds b',
+and on the second group the update can only raise the average.
+Consequently, with q=R/(n−1),
+\[
+           a_j\le q(2+\sum_{l<j}a_l)\le2q(1+q)^{j-1}.
+\]
+Thus throughout a sweep the running minimum over active errors
+is at least b'(1−K/n) for a constant K independent of every
+ordering, for all sufficiently large n. After j further sweeps
+the lower bound is b(1−K/n)^j. For a free item its logit is
+A_i, at least (n−2)/(R(n−1)) times the active minimum.
+During the first sweep the s witnesses give a positive constant
+lower bound by the same averaging argument. Since logits stay
+bounded, the free marginal error is bounded below by a fixed
+positive multiple of the corresponding lower bound. Projection
+to this Bernoulli marginal and Pinsker therefore give a dual
+gap lower bound of order at least (1−K/n)^(2j) after the first
+sweep. This implies Ω(n log n) sweeps even with intermediate checks.
+
+Conversely if the maximum active error is M after the first
+sweep, each subsequent update is at most
+M(1−2/(R(n−1))) due to the free pair. After a sweep this holds
+for the new maximum. The correction signs always match the
+optimal faces, so the dual gap equals KL from the optimal law.
+Integrating the log partition Hessian along the segment gives
+gap ≤n M²/4, since a covariance Laplacian with maximum diagonal
+1/4 has norm at most 1/2. This proves O(n log n) sweeps.
+The same argument gives the corresponding order for maximum
+marginal error n^(−p), using the bounded logit differences.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27073-5b20-73b7-82c9-74b6b4fb4d57
+:ADDED: [2026-12-13 Sun 10:28]
+:END:
+
+The two free items fix the global level. The active coordinates
+almost preserve a common error and each sweep leaks only order
+1/n of it. Permuting visits cannot prevent the first sweep from
+creating this error. Repeatedly visiting a subset before touching
+the other group, a joint shift of a group, a different start or
+a specialized solver is outside the lower bound. The [[file:2026-12-13-passes.org][one-correction
+family]] reverses the ranking. No general claim about cyclic rates,
+bandit running time or priority.
