@@ -25,6 +25,8 @@
 :ADDED: [2026-12-12 Sat 19:10]
 :END:
 
+See the [[file:editorial-brief.org][approved standalone editorial brief]] and [[file:2026-12-12-comparison.org][bounded comparison and claim ledger]].
+
 Tavis approved the [[file:../C1015/2026-12-12-editorial-brief.org][C1015 editorial brief]] on 12 December 2026. Prepare
 /Reconstructing a Conic from Two Punctured Cubes/ as a short standalone
 working paper for finite geometers with one new DOI. Lead with the q−1

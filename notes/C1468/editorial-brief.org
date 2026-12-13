@@ -1,0 +1,131 @@
+#+title: Reconstructing a Conic from Two Punctured Cubes — approved editorial brief
+#+date: 2026-12-12
+
+* Decision and baseline
+
+Tavis Rudd approved =punctured-conic-reconstruction= on 2026-12-12 as one
+standalone working paper with both theorems and its own future DOI. See
+[[file:index.org][C1468]] at 4f51f7f1f and the [[file:../C1015/2026-12-12-editorial-brief.org][historical proposal]]. No previous manuscript or
+baseline PDF. Tavis retains publication and deposit decisions. No venue chosen.
+Return any change of audience, split or mathematical scope to him.
+
+* Reader and opening
+
+Finite geometers studying arcs, embeddings and rigidity in Desarguesian
+planes want to know which secant incidences force a finite subplane even
+when the ambient field is unknown. Write a short specialist article at
+the level of /Designs, Codes and Cryptography/ or /Finite Fields and Their
+Applications/. Assume projective frames, elementary finite fields and
+linear algebra. For a combinatorial reader draw how a matching becomes
+concurrent chords. Keep K distinct from the label field. Use projectivities
+over K, fixing labels throughout. Allow extra incidences.
+
+Place seven points at the nonzero binary triples. A corner is missing.
+What do three directions still tell us? Read the labels as elements of
+F₈, invert them and repeat. The two missing origins will turn out to
+determine a frame together with the nucleus and one surviving point.
+
+* Claim and proof map
+
+Lead with =thm:cubes= on the opening spread. For q=2^d, d≥3, the q−1
+labelled points of an arc in PG(2,K) need just 2d+1 blocks and
+4q−5−2d pair occurrences (21 when q=8). Each embedding of F_q into K
+gives exactly one labelled class [1:σ(t):σ(t)²]. There are d or none.
+Neither relabelling nor semilinear maps enter the equivalence.
+
+1. Root at full support. Two extremal parents determine each further lift.
+2. Compare midpoints across a damaged square to force characteristic two.
+3. Expand additive maps in Frobenius powers. The hardest step is ruling
+   out coincident origins by projecting both spans to their common quotient.
+4. The cyclic runs in the exponents leave two consecutive powers. Keep
+   the d=3 endpoint and both neighbours explicit.
+5. Use the centre lines to recover the nucleus and descend the frame.
+   Follow with unique completion under the full labelled lists and the
+   two one-deletion bounds. Evidence through here is the [[file:../C1015/2026-12-12-punctured-cubes.org][proof and review]]
+   at 94091261f.
+6. Close with =thm:erasures=. Any M≥7q/8 nonzero labels suffice with
+   ≤8(M−1)−6d+12 pair occurrences chosen after erasure. A row basis
+   restores additivity and consecutive missing frequencies restore the
+   reciprocal equations. Separate the fixed-test obstruction. See the
+   [[file:../C1015/2026-12-12-erased-labels.org][extension and review]] at f05144d96, including clarifications to e40180789.
+
+Use short geometric sentences around the algebra. Show what is schematic.
+The proofs are internal. No computational or formal claims. Exclude the
+order-ten classification, census, workflow and algorithmic history, arbitrary
+unlabelled completions, priority and best-constant claims. Leave the extra
+direction and maximal erasure radius open. Preserve author, disclosure,
+citation and licence blocks verbatim under the repository conventions.
+
+* Calibration
+
+The [[file:2026-12-12-comparison.org][comparison and evidence ledger]] gives depths, identifiers and access limits.
+
+- Korchmáros, Pace and Sonnino (2018), /One-factorisations of complete
+  graphs arising from ovals in finite planes/, abstract and Theorem 5.5.
+  They start with an oval and construct representations. Pose the reverse
+  question before graph terminology.
+- Biondi, Durante and Penttila (2024), /Harmonic ovals/, §4, Lemma 4.5
+  and Theorem 4.15. Their symmetry involves ambient elations. Say exactly
+  what a concurrence asks for before discussing two axes.
+- Nagy (2021), /Embeddings of Ree unitals in a projective plane over a
+  field/, Theorem 1(i)–(ii) and §2. Separate the subplane conclusion
+  from equivalence and specify allowed automorphisms before giving a count.
+
+* Checklist and gates
+
+Opening six checks refer to 4f51f7f1f and the evidence revisions above.
+The two research reads cover extracts only. Freeze the assembled source
+and PDF for a fresh Astra or Fable journal report. Withhold this brief
+until the independent reading is recorded. Link the comparison of readings,
+issue dispositions and validation from C1468 before local release.
+* Before drafting or substantial revision
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

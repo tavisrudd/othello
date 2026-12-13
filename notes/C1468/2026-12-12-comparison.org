@@ -1,0 +1,135 @@
+#+title: C1468 — exact hypotheses and claim ledger
+#+date: 2026-12-12
+
+* Scope and result
+
+External works read in full in this pass: 0. Five primary texts checked
+in part. No direct implication of either theorem found in the passages
+checked. This is a bounded comparison. Priority remains open. No published
+claim of absence. The earlier [[file:../C1015/2026-12-12-two-charts-comparison.md][direct]] and [[file:../C1015/2026-12-12-two-charts-geometry-audit.md][geometric]] comparisons supplied
+leads (internal working copies at 4f51f7f1f, partial, direct items 1–4
+and geometric items 1–2, 4–5 and their source rows).
+
+* Primary checks
+
+Access via the shared lit-search cache, litcache.py get by key, SHA-256
+recomputed on each PDF, passages read in the paired text extractions.
+The statements in each first sentence below describe the source. The
+comparisons are my deductions. None is needed as a proof input.
+
+1. Korchmáros, Pace and Sonnino, /One-factorisations of complete graphs
+   arising from ovals in finite planes/. =partial=,
+   published JCTA 160 (2018), 62–83, header, abstract opening and
+   Theorem 5.5 with transition from Propositions 5.3–5.4.
+   =10.1016/j.jcta.2018.06.006=
+   =30399d2ed0aee41d37cac7c184a7f512aabc4919ddd49dfb917d2b8bf947e401=.
+   They represent one-factorisations using an oval in a finite plane
+   and obtain specified line and conic representations in odd order.
+   Our vertices form a prescribed odd-sized arc with incomplete matchings.
+2. Giulietti and Montanucci, /On Hyperfocused Arcs in PG(2,q)/,
+   =partial=, preprint =arXiv:math/0601488= v1 (2006), header,
+   Definition 5.2, Theorem 5.3 and start of §5.1.
+   =feb9f148d51c22df3f9ba35867137a0870ca220b1b233c03b0319de720c263f9=.
+   They embed vertices and factors injectively, with concurrent chords
+   for every perfect matching of a factorization, and treat noncollinear
+   centres on 6, 8 or 10 vertices in even order. Here centres are inferred
+   and two partial families share the same labels.
+3. Biondi, Durante and Penttila, /Harmonic ovals/, =partial=, published
+   J. Geom. 115 (2024), 22, header, §4 symmetry definition, Lemma 4.3
+   statement, translation and Moufang definitions, Theorem 4.4, Lemma
+   4.5 statement and Theorem 4.15.
+   =10.1007/s00022-024-00720-x=
+   =ba2257c69d0b8b30f6e63b89013af48d0340926ac349e1fbf7b6ab120b0a3b09=.
+   Two distinct symmetric tangents characterize Moufang ovals and these
+   are conics in finite even Pappian planes. This addresses the conicity
+   step once an oval with both ambient elation actions is available.
+   Neither a full oval nor the actions are given on q−1 points.
+4. Nagy, /Embeddings of Ree unitals in a projective plane over a field/,
+   =partial=, published FFA 74 (2021), 101875, introduction from the
+   Ree action through Theorem 1, §2 dual model through its identification.
+   =10.1016/j.ffa.2021.101875=
+   =99e5b60d981c80fe358bad28ebbfe5d6cf18b4f19a50fe8480966c74477aed30=.
+   Theorem 1(i)–(ii) gives subfield, subplane and uniqueness up to design
+   automorphisms and projectivities. The dual model uses 63 external
+   points and 28 external lines of the order-eight hyperoval. Seven
+   labelled points with 21 chord occurrences supply no such line lists.
+   We fix labels. No use or assessment of part (iii).
+5. Bamberg, Harris and Penttila, /On abstract ovals with Pascalian
+   secant lines/, =partial=, UWA accepted manuscript, abstract and
+   Theorem 1.1 statement.
+   =10.1515/jgth-2018-0028=
+   =5dfeb843d0cd9342c6689aa96168f44e9bed7b37b0004248cb509658884351c7=.
+   They recognize abstract conics from regularity and Pascalian secants.
+   Our question is the placement of the given points in the ambient
+   plane and the descent of a labelled frame.
+
+* Screen and gap
+
+Web search 2026-12-12, first three indexed result titles per query
+in order, 18 positions including repetitions, URLs below for identity.
+Promote titles suggesting a geometric recognition theorem from partial
+chord lists, two additive or translation families, reciprocal
+parametrizations or adversarial erasures, plus the exact-title access
+lead. The calibration papers came from the internal brief. No citing
+set enumerated. Stop after these six queries and the five checks above.
+Search ranking, title-only screening and terminology limit the result.
+No inference about completeness in algebraic coding or additive extension
+literature. MathSciNet NOT COVERED (institutional), Google Scholar NOT
+COVERED (automated access), structured zbMATH outside scope.
+
+Abatangelo and Raguso (1981), /Una caratterizzazione degli archi chiusi
+giacenti su una conica di un piano Pascaliano di caratteristica due/,
+=abstract/metadata only=, indexed Bari record 11586/222746 (title,
+authors, date, no associated file). Original inaccessible. The title
+suggests a conic hypothesis. No conclusion here about its actual scope.
+No new source PDFs downloaded. Result URLs identify screen positions
+only, without implying a visit or a reading of those works.
+
+#+begin_example
+"hyperoval" "secants" embedding one-factorization concurrence projective plane punctured conic
+  https://people.math.harvard.edu/~elkies/M165.24/notes.html
+  https://ajc.maths.uq.edu.au/pdf/78/ajc_v78_p352.pdf#page=14
+  https://cecas.clemson.edu/~keyj/Key/DCCckdRR.pdf#page=6
+
+"oval" "two" translation tangents elations conic additive arc arbitrary field partial embeddings
+  https://www2.mathematik.tu-darmstadt.de/~ehartmann/circlegeom.pdf#page=44
+  https://link.springer.com/article/10.1007/s00022-024-00720-x
+  https://web.mat.upc.edu/simeon.michael.ball/IFG.pdf#page=21
+
+"hyperfocused arcs" linear sets secants partial matchings additive embeddings conics
+  https://eta.bibl.u-szeged.hu/4763/1/2010-0012_56_08.pdf#page=20
+  https://link.springer.com/article/10.1007/s10623-021-00900-9
+  https://eta.bibl.u-szeged.hu/4763/1/2010-0012_56_08.pdf#page=19
+
+"linearized polynomials" reciprocal maps inverse finite fields additive maps inversion conic characterization
+  https://www.sciencedirect.com/science/article/pii/S0021869313006066
+  https://www.sciencedirect.com/science/article/pii/S1071579714000409
+  https://www.sciencedirect.com/science/article/pii/S107157971300035X
+
+"erasure" reconstruction conic arc finite fields partial secants projective geometry Vandermonde
+  https://eccc.weizmann.ac.il/report/2017/183/download/#page=2
+  https://www.mdpi.com/2673-9909/6/2/31
+  https://www.matpic.com/essays/the-longest-code-that-survives-every-erasure/
+
+"Una caratterizzazione degli archi chiusi" Raguso Abatangelo pdf 1981 conica
+  https://ricerca.uniba.it/handle/11586/222746
+  https://ricerca.uniba.it/cris/rp/rp14776
+  https://media.accademiaxl.it/memorie/S5-VXXXI-P1-2009/Korchmaros89-112.pdf#page=23
+#+end_example
+
+* Claim–proof–novelty ledger
+
+- =thm:cubes= and completion. [[file:../C1015/2026-12-12-punctured-cubes.org][94091261f]], full internal proof and review
+  disposition. Two binary bases plus one direction on q−1 nonzero
+  labels over arbitrary K force the embedding. Uniqueness of completion
+  uses all reference lists. One-deletion counts 2d+1 and 2d+2.
+  No such implication located in checks 1–5. Priority unresolved.
+- =thm:erasures= and pair costs. [[file:../C1015/2026-12-12-erased-labels.org][f05144d96]], full internal proof and review
+  disposition. Adaptive row selection and missing character equations
+  extend the same conclusion to M≥7q/8 with linear cost. Fixed tests
+  require quadratically many pairs at the stated erasure budget.
+  Checks 1–5 supply no such recovery step. Priority and best constants
+  unresolved. Both rows are internal proofs with no empirical dependency.
+
+First assessment for this alias. No change to an earlier verdict or
+public surface. Keep both priority assessments here alone.
