@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1539
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 causal responsibility and retry effects.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 15:01]
   Note: Check existing connectivity results and cost of certifying all excluded helpers.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 15:06]
+  Note: Schedule and return windows reviewed. Direct algorithms share the underlying graph methods.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private research in notes/C1539/. Start with [[file:../C1535/causes.org][the rev
 and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
 or release changes. Establish priority before any novelty claim.
 
-* TODO Certify which failed helpers matter before pricing a recovery
+* DONE Certify which failed helpers matter before pricing a recovery
 :PROPERTIES:
 :ID: org:01a270b8-c723-74dd-a376-8f70e06d6b55
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 15:06] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 For one outage in compositional-recovery, quotient by the healthy
@@ -71,3 +80,13 @@ reuses the same work.
 - [[file:../C1514/index.org][C1514 · surviving-block-loss]]
 - [[file:../C1535/index.org][C1535 · causal analysis]]
 - [[file:../C1537/index.org][C1537 · agreement after failures]]
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27171-d420-77b4-864e-9b1e0038e109
+:ADDED: [2026-12-13 Sun 15:06]
+:END:
+
+Keep the [[file:relevance.org][schedule certificate]] and [[file:windows.org][exact return windows]] private.
+[[file:controls.org][Workload and matched controls]] · [[file:precedents.org][prior results]] · [[file:relevance.org::*Review and disposition][two cold reviews]].
+Require real traces before claiming a practical benefit.
