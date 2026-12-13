@@ -374,7 +374,7 @@ later row. The endpoint laws occupy only the outer columns.
 \begin{panel}
 \sub{Turn a partition into a bound}{visual proof}
 Suppose a decoder q has TV error at most $R$. For every block B,
-test it at the bias maximizing that block's mass. Then
+at most $R$ of its mass can go unmatched. At the bias maximizing the block,
 $q(B)\ge W(B)-R$.
 \begin{fig}
 \foreach \x in {0,...,8}\node at (1.37+1.15*\x,4.75) {$\x$};
@@ -403,7 +403,7 @@ covering even disconnected tests.
 {Back at three pulses, imagine sweeping the possible bias $v$ from zero to one. At each switch a new group of columns starts contributing.}
 \begin{panel}
 \sub{Keep the highest curve}{from the paper}
-The binomial proof, sections 4 and 5, gives the expired mass as
+The binomial proof, sections 4--6, gives the expired mass as
 the largest of $0$, $5/12-(1-v)^3$ and $v^3-5/12$ here.
 It measures selected probability already lost as the sweep advances.
 \begin{fig}
@@ -431,8 +431,9 @@ $3h(1-h)=1/6$ with $h>2/3$, so $h=(3+\sqrt7)/6$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Reflect the answer}{exact example}
-Take the mass of count zero at $v_0$ and the two middle masses
-at $h$. Give the remaining probability to count three.
+A count keeps its height when it joins the winning prefix. At $v_0$
+count zero enters. At $h$ the prefix grows to counts zero through
+two. Count three receives the balance.
 \begin{fig}
 \foreach \y/\tag/\cut in {4.42/forward/10.23616,2.82/reverse/13.76384,1.22/average/12}{
  \node[left] at (2.1,\y) {\tag};

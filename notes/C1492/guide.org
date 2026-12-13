@@ -150,4 +150,12 @@ color and grayscale, metadata, numbering and fourteen panel labels.
 The visual_accordion.py conversion was idempotent. Firefox navigation
 at 1120 and 390 pixels loaded every image and followed each thumbnail
 and return link with the details initially open and closed.
-Await an unaided reader and a confirmed public destination.
+A public destination remains open.
+
+[[file:astra-guide.org][Astra's unaided read and calibration]] passed the three reader tests.
+On plates 6 and 7 added the unmatched-mass explanation, the rule for
+taking heights when a column enters the winning prefix and the section
+on extracting the law. Narrowed the navigation summary to the lower
+bound for general m and the worked three-pulse construction. Rebuilt
+and rechecked all labels, exact raster matches, the two revised
+plates in color and grayscale, and both Firefox widths and fold states.

@@ -6,7 +6,7 @@ A vibration logger stores three pulses without their signs. The signs were indep
 
 ## Visual companion
 
-The [seven plates](visual_proof/signs.pdf) use total variation to measure the largest error over all biases. A three-row obstruction proves that no decoder can beat 7/12. A fourth test defeats a tempting alternative that passes every row in the obstruction. The last two plates explain how a partition of the counts leads to a decoder for any number of pulses. The general sufficiency argument is in the binomial proof.
+The [seven plates](visual_proof/signs.pdf) use total variation to measure the largest error over all biases. A three-row obstruction proves that no decoder can beat 7/12. A fourth test defeats a tempting alternative that passes every row in the obstruction. The last two plates give a lower bound for any number of pulses and show how the decoder works for three. The general sufficiency argument is in the binomial proof.
 
 [![Cover. Two triples of pulses have opposite signs and exactly the same absolute heights.](visual_proof/pages/page-1.png)](visual_proof/signs.pdf)
 

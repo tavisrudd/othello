@@ -130,3 +130,4 @@ implementation, novelty verdict or publication approved here.
   direct compactness argument and stated the maximizing objective.
   Restored all costs in the opening inventory, including returning
   maximizing arguments, and clarified clipping, ties and exclusions.
+- [[file:astra-guide.org][Unaided read]] and [[file:guide.org][revisions to the final two plates]].
