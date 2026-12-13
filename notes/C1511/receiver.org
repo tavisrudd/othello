@@ -79,8 +79,11 @@ expand through degree seven. The sixth term contributes
 \]
 to the scaled gap. Its multiplier lies between 1−49h/s and
 one by convexity. The seventh and remainder cost at most
-450000/s and 3.2·10^9/s² respectively by the alternating
-Taylor remainder at nonnegative arguments and the gamma integrals.
+450000/s and 1.6·10^9/s² respectively. Indeed for x≥0
+the remainder of exp(−x) after degree seven lies in [0,x⁸/8!].
+Thus the difference of the two expected remainders costs at
+most the larger eighth-moment bound times q⁸/8!. Integrate
+using q≤r/s and the eighth gamma integral.
 With 885<g<904 these bounds prove the comparison.
 
 For known v, absolute radius 250/s^6 suffices, while 600/s^6
