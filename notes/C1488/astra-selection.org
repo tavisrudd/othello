@@ -1,0 +1,85 @@
+#+title: C1488 · Astra independent referee report on exact selection at ties
+#+date: 2026-12-13
+
+* Cold report before calibration
+:PROPERTIES:
+:ID: org:01a26e61-b389-70c4-9aca-4bfb48cbe493
+:ADDED: [2026-12-13 Sun 00:50]
+:END:
+
+I read the [[file:2026-12-13-selection.org][selection proof]] at =0cf80687f= with only the
+[[file:2026-12-13-noise.org][finite separation]], [[file:2026-12-13-onset.org][moving peaks]] and [[file:2026-12-13-ties.org][all-band]] proofs as mathematical inputs.
+
+*Audience and question.* Optimal recovery and approximation theorists
+want to know which tied moment constraints determine the exact radius
+just below saturation.
+
+*Summary and contribution.* For fixed \(1\le J=\lfloor T/\pi\rfloor\le N\)
+and critical \(d\ge0\), the componentwise least minimizing J-set alone
+minimizes the slope norm. Its analytic branch gives an exact minimax
+predictor and a unique extremal pair up to order at T for small radial
+decreases.
+
+*Significance and scope.* This advances the quadratic coefficient to
+exact local selection even with zero tolerances. There is no conclusion
+about uniformity, global continuation, estimator uniqueness, efficiency
+or priority.
+
+*Correctness.* I found no gap.
+
+1. Equality against W imposes rankwise eligibility even at zero cost,
+   so greedy induction works.
+2. At consecutive powers the scaled Lagrange derivative has the stated
+   positive paired-binomial sum, including \(j=J\). In a unit move the
+   new term has union rank \(a+1\), so Descartes forces sign \((-1)^J\)
+   at the top and simple positive roots with derivative sign \((-1)^j\).
+   Raising from largest rank down avoids collisions. Positive \(|w_j|\)
+   gives strict exposure of the least slope vector.
+3. Differentiating actual moved interpolation at fixed original W gives
+   the claimed cross product. Finiteness separates inactive sets.
+   Analytic normalization uses \(G'_I(0)=A>0\), with a fixed zero peak
+   and inward last peak at \(T=J\pi\).
+4. Alternating-label separation grants full compatibility. Equality on
+   the selected span fixes moments even for exact coordinates. The
+   signed disjoint peak supports and invertibility fix the pair. The
+   singleton example's costs and radius check.
+
+*Exposition and organization.* The progression from greedy selection
+through slope comparison to compatibility is clear.
+
+*Major comments.* None.
+
+*Minor comments.* Near lines 109–118, write
+\(D_I(p)=\sum_a(-1)^a d_{i_a}[h^{i_a}]p\) and
+\(p_\lambda=\lambda P_I+O(\lambda^2)\) to distinguish the residual
+predictor from \(P_{I,\lambda}\). Near lines 128–135 one could give
+\(R=1-\lambda+(1-\epsilon)D_I(p_\lambda)\) directly. The linked
+proofs already supply both.
+
+*Editorial recommendation.* Accept the mathematical result as written.
+The suggested clarifications would make the construction easier to use.
+
+* Second pass after the cold report
+:PROPERTIES:
+:ID: org:01a26e61-b389-70c4-9aca-4bfabc38c072
+:ADDED: [2026-12-13 Sun 00:50]
+:END:
+
+The [[file:index.org][card]] concerns deterministic raw moment errors. The upper bound
+also applies to restricted families obeying those errors. Sharpness
+here uses arbitrary probability laws on the compact power interval.
+Neither realizability of the worst pair by a specific walk or sphere
+nor a physical query interval follows. This review assesses the
+selection proof only. The separate support, quadrature, application
+and editorial work remains outside its scope.
+
+[[file:fable-ties.org][Fable's calibration]] gives the same least-set and strict derivative
+arguments, with L denoting the selection note's I. The note preserves
+the crucial change from prescribed linear motions to actual analytic
+peaks. Their first velocities suffice to select the winning cost.
+Separation then verifies every omitted constraint at the moved sites.
+The one-sided caution survives in the singleton example. The analytic
+continuation is that of the winning branch, while the minimum of
+continued costs can have a corner. Equality of the normalized functional
+with the signed moment functional is needed only on the winning span.
+My recommendation stands.
