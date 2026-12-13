@@ -1,0 +1,276 @@
+#+title: C1518 · When should agreement predict transfer?
+#+date: 2026-12-13
+
+* Finding
+:PROPERTIES:
+:ID: org:01a26fdf-53fc-73c5-8a74-23b306377ac7
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+External sources read at full text: *0 of 8*. All eight are partial
+reads of cached preprints. Specific statements and experiments are
+compared below. No priority verdict, independent replication or claim
+about a published edition.
+
+The strongest experiment I would run asks whether the *identity* of
+a teacher's neighbours helps a student distinguish previously unseen
+examples inside the same broad category. Make the false teacher as
+strong as possible. Give it the same graph, every spectrum and the
+same distribution of edge lengths within each pair of categories.
+Only change which individual owns which row. Then test on new
+objects with an independent criterion. This targets the useful part
+of convergence that a high agreement score could easily miss.
+
+The following distinctions matter together.
+
+- A significant match does not establish a trend with model size.
+  A trend at one gallery density need not survive a denser gallery.
+- Shared edges can coexist with different distances. A spanning
+  tree repeats many of the local edges by construction.
+- A teacher may already agree with a student on the easy structure.
+  That agreement may leave little to teach. Conversely, successful
+  relational transfer can escape a nearest-neighbour score.
+- Even exact geometry does not specify an interface. Two centered
+  feature matrices X and −X have identical Gram matrices, distances
+  and neighbour lists. A fixed bias-free binary readout flips on
+  every nonzero margin. Refitting its sign repairs the example.
+  This short control tests readout identification, without claiming
+  that the underlying information has been lost.
+
+* First experiment · same graph, wrong owner
+:PROPERTIES:
+:ID: org:01a26fdf-53fc-73c5-8a74-23b211798701
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+My proposal, unrun. Use a corpus with multiple views of each physical
+object, coarse labels, and independently scored fine attributes.
+A student sees single images. The teacher can see a richer view or
+caption. Predeclare which fine distinctions are visible in the student
+view. Hide fine labels from all optimization including layer search.
+Split by object and acquisition source before fitting anything.
+Use held-out views of unseen objects as queries. Rank a disjoint
+gallery within the true coarse class by an independently verified
+fine attribute. Exclude the query object and its duplicates. Score
+top-one attribute agreement, macro-averaged over balanced classes.
+A second endpoint uses a held-out source with changed backgrounds.
+Check that the teacher beats the label-only baseline on this target
+and that a student with explicit fine supervision could improve.
+Otherwise the experiment may have no headroom.
+
+1. Fix a teacher layer and a student training objective on development
+   data. Keep hard labels and any ordinary logit distillation identical
+   across the true and scrambled relational runs. Form a teacher graph
+   or Gram matrix G on training objects. Use a fixed permutation P
+   within coarse class, source and nuisance strata, moving each
+   object's views as a block. Use balanced view counts. Train against
+   $PGP^\top$ with the same sampling and weight schedule as G.
+   A block permutation preserves the complete unlabelled geometry.
+   Use the same shuffled teacher throughout a run. Fresh per-batch
+   noise would make a weaker control. Report fixed points and tiny
+   strata. Verify the shuffle actually destroys the fine association.
+2. Run hard-label training, tuned soft-target distillation, label
+   centroids, same-budget self-distillation from another seed, and
+   distance-plus-angle relational distillation. For a new relational
+   loss, repeat the owner shuffle for its strongest ordinary relational
+   competitor. Match initialization pairs, augmentation, updates,
+   optimization search and teacher data. Include a zero auxiliary
+   weight in the baseline search. Report gradient scale and compute.
+3. Use paired seeds and a prespecified practical effect floor. On
+   untouched data require a gain over *both* the scrambled arm and
+   the strongest development-selected baseline with uncertainty that
+   accounts for seeds and shared objects. A difference caused only
+   by hurting the scrambled student fails. A win on broad labels
+   alone supports a coarser claim. A gain that follows background
+   under the source switch implicates the shortcut. If the claim is
+   specifically cross-model universality, repeat with a disjoint
+   teacher family and require the same sign on new objects.
+4. Only then ask which agreement predicts the gain. Fix layers and
+   projections on training data. Compare the teacher's dominant modes,
+   residual modes and a random subspace matched in dimension with
+   target energy normalized. Compare shared nearest-neighbour edges
+   with bridges left after the nearest-neighbour forest is removed.
+   Match edge count and loss scale and report degree, length and class
+   profiles. A bridge advantage that vanishes on matching those
+   profiles weakens an interpretation in terms of long-range structure.
+   Skip this comparison if there are too few common bridges.
+
+Cheap stop before student training. Freeze the same query objects.
+Grow deduplicated galleries at fixed k and separately at fixed k/N.
+Report overlap, excess over a restricted random pairing, and independent
+same-modality seed ceilings at each size. Recompute the *whole* layer
+maximum under each null draw with one coherent permutation across
+layers. Also score a locked layer. Repeat within coarse class and
+with multiple admissible matches per query. If only the coarse or
+best-layer result survives, retire the fine-convergence explanation.
+A teacher with useful private information can still be worth testing.
+
+A distinct positive control for a stronger theory. Keep the raw examples
+and views available to each encoder fixed. Randomize which observations
+constitute positive pairs for one modality by swapping endpoints within
+class, preserving positive degrees. Fit equal-dimensional whitened
+embeddings on shared versus rewired pair graphs. Check the empirical
+spectral gap. Fit one orthogonal map on separate spanning anchors,
+evaluate held-out residuals and transfer a frozen readout through it.
+Include random maps, a trained linear adapter and a flexible adapter
+with equal validation opportunities. Where the gap is tiny, vary the
+pair graph across seeds and compare retained subspaces before claiming
+that coordinates are unstable. A flexible-only rescue is evidence for
+a weaker relation than a single rotation. A modality that erases a
+distinction violates the injectivity premise of [8].
+
+* Evidence and limits
+:PROPERTIES:
+:ID: org:01a26fdf-53fc-73c5-8a74-23b12087cc86
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Links identify the title-page arXiv versions. Keys and SHA-256 refer
+to the shared literature cache. Locators include line ranges in the
+cached Poppler extraction. Numbers are the authors' reports. Controls
+and interpretations above are my suggestions.
+
+1. Gröger, Wen and Brbić, [[https://arxiv.org/abs/2602.14486v2][Revisiting the Platonic Representation Hypothesis: An Aristotelian View]].
+   *partial*, v2, abstract, §5.2 Eq. (14), calibration guidance,
+   Fig. 5 and limitations (586–598, 698–713, 1241–1264, 1410–1416).
+   =arXiv:2602.14486=
+   =0940f4362afe43e85c41dd23ae3c0a2ee9d3fea63e1c1e35238ddd7c7151ddb0=.
+   They permute sample correspondence consistently across all layers
+   and calibrate the aggregate. Across 204 vision–language pairs the
+   apparent size trend largely disappears for global spectral measures
+   while local neighbourhood measures keep a trend. Exchangeability
+   matters. Unrestricted shuffling can test an easier question than
+   correspondence conditional on class or source.
+
+2. Koepke et al., [[https://arxiv.org/abs/2604.18572v3][Back into Plato's Cave: Examining Cross-modal Representational Convergence at Scale]].
+   *partial*, v3, abstract, introduction summary, §3.2 scaling setup,
+   Fig. 2, §4 Figs. 10–12 discussion and concluding caveat
+   (97–113, 244–269, 275–281, 775–808, 830–838).
+   =arXiv:2604.18572=
+   =36f4da6f09b2d595591691e15df45aa650ebd4cdc0b58bbc132aef38df39fb48=.
+   With WIT-1024 queries retained as galleries grow, small fixed-k
+   overlap falls, while a neighbourhood of about one percent is
+   much steadier. Non-bijective matches complicate the interpretation.
+   In Fig. 12 the cross-modal rank agreement reaches 0.75 at three
+   modes then falls to 0.55 as more are added. Those three modes
+   already carry 80% of CKA weight. A coherent tail within each
+   modality can therefore be hidden by the dominant shared directions.
+
+3. Hosseini et al., [[https://arxiv.org/abs/2604.21836v1][Modulating Cross-Modal Convergence with Single-Stimulus, Intra-Modal Dispersion]].
+   *partial*, v1, abstract, §§2.5–2.6, Figs. 1–2 and discussion
+   excerpts (170–195, 254–263, 285–293, 422–432).
+   =arXiv:2604.21836=
+   =d250586fd795030e539e4ace9b02bb1ca47ca606f794f53c6ee10a5b895e3bde=.
+   Selecting low-dispersion stimuli using aligned vision features can
+   raise cross-modal CKNNA nearly twofold. Their WIT experiment
+   compares rank and principal-component selection. In a new comparison,
+   set stimulus strata with models excluded from evaluation and report
+   unselected as well as selected results.
+
+4. You et al., [[https://arxiv.org/abs/2609.27252v1][What Converges in the Platonic Representation Hypothesis? Structure over Geometry]].
+   *partial*, v1, abstract opening, introduction on spanning trees,
+   §§4.1–4.3, Figs. 2–3 (119–123, 541–579, 636–671).
+   =arXiv:2609.27252=
+   =6c976e00a34e153b17f158a1e9bd0e1239f9e75bb2e2f37c9c1ae438cf67ea70=.
+   The calibrated neighbour and minimum-spanning-tree overlap scores
+   correlate at Spearman 0.968 over 204 pairs. At the strictest
+   distance tolerance tested, 89.7% of local and 40.2% of global
+   alignments remain significant. These are fractions of pairs
+   passing tests, not fractions of matched edges. Weighting by a
+   stricter tolerance mechanically lowers absolute scores. Compare
+   the model-size trend and null-calibrated effect at each tolerance.
+
+5. Shi et al., [[https://arxiv.org/abs/2610.20286v1][From Plato to Aristotle: Toward a General Theory of Representation Hypotheses]].
+   *partial*, v1, abstract opening, Propositions 1–2 and empirical
+   discussion of Figs. 2c and F.3 (243–268, 415–453, 950–968).
+   =arXiv:2610.20286=
+   =d5ba65273035da08c55019e3b0fe98178e965843bfd63f2b6bea09acf8ed0a23=.
+   With distinct distances the nearest-neighbour forest lies inside
+   the spanning tree. The authors already run the bridge comparison.
+   At 2,047 inputs the reported median forest share of common tree
+   edges is 87.5% at mid-depth and 88.9% at the last layer. Bridge
+   overlap exceeds the null in 93% and 100% of pairs respectively,
+   yet the last-layer BLOOMZ size trend remains unresolved after
+   Holm correction (p = 0.23). This is a particularly useful example
+   of agreement without a demonstrated scaling trend.
+
+6. Usama and Chang, [[https://arxiv.org/abs/2605.23315v1][Convergence Without Understanding: When Language Models Agree on Representations but Disagree on Reasoning]].
+   *partial*, v1, abstract, §§2.2–2.3, §3.1 and Table 2 excerpt,
+   §3.3, limitations and Appendix B sample-size discussion
+   (127–144, 250–266, 294–305, 308–335, 551–580, 748–759, 934–942).
+   =arXiv:2605.23315=
+   =0e6b4ae371d87e640d9fa44ff35632d6bee4cf2eddbfbbca634b88c1b189620a=.
+   Across the 14-model main panel the harder bin (0–4 correct,
+   201 problems) has mean CKA 0.897 versus 0.830 in the easier
+   bin (10–14 correct, 224 problems). The bins include models being
+   evaluated. The paper reports a sample-size stability check.
+   It also reports 66% probe transfer against 62.9% majority and
+   55% permutation baselines. The 1.5% flip-rate result has a tiny
+   universally solved set, just five problems. A relaxed analysis
+   gives 5.5%. I would treat these as warnings against using agreement
+   alone. They do not settle whether shared information is causal.
+   Use a separate model panel to define difficulty, match problem
+   counts and domain, and compare ablation with random subspaces
+   matched in rank and removed activation energy. Measure changes in
+   log odds as well as answer flips. Compare a retrained readout.
+
+7. Shimizu et al., [[https://arxiv.org/abs/2608.27877v1][Relational Knowledge Distillation Brings DNN Representations Close Enough to Humans to Be Aligned Without Supervision]].
+   *partial*, v1, abstract and introduction excerpts, §3.1 Table 1
+   and preceding text, §3.2.1 and Fig. 4 discussion (15–33, 137–154,
+   604–630, 825–840, 846–876). =arXiv:2608.27877=
+   =4fd10b5f85fcf66431ea282720b2fe4dbc49336173fd677519b4d97bd4267f22=.
+   Training uses human similarity judgments on ImageNet. Evaluation
+   uses 1,249 THINGS objects after concept filtering. Across five
+   CLIP variants, top-one object matching by Gromov–Wasserstein
+   transport goes from 0.560–2.96% to 13.1–19.5% after relational
+   distillation. Local human–network neighbour overlap changes little.
+   The unsupervised step is matching, while the student received
+   human relations in training. A demanding baseline for a new
+   relational loss should include this distance-and-angle objective.
+   This is a positive transfer example on a matching endpoint.
+   A claim of better independent task decisions requires another test.
+
+8. Balestriero, [[https://arxiv.org/abs/2610.39302v1][Proving and Improving the Platonic Representation Hypothesis with JEPAs]].
+   *partial*, v1, abstract opening, §2 Theorem 1, Eq. (1) setup,
+   Propositions 1–2 and caveat about the distributional constraint
+   (229–242, 268–313, 337–345). =arXiv:2610.39302=
+   =083cc4228dffbf946af1a82d9f5817633eb4bb2a38d923b8320478453a3a6838=.
+   Under injective rendering of a finite world, a common positive-pair
+   law and uniqueness of population minimizers up to rotation, the
+   optimal encoders agree up to a rotation. Squared loss with whitening
+   and a spectral gap supplies a concrete uniqueness condition.
+   The author explicitly distinguishes the full distributional
+   constraint. Even in the whitened case unpaired first and second
+   moments leave the rotation unidentified, while paired spanning
+   anchors identify it. This is a useful conditional positive theory
+   with testable failure modes, distinct from a claim about scale alone.
+
+* Search record and gaps
+:PROPERTIES:
+:ID: org:01a26fdf-53fc-73c5-8a74-23b00de761b6
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+13 December 2026. Web discovery used these verbatim queries. Counts
+are the first title or heading and URL rows displayed and screened
+(up to nine per query, including repeated URLs and versions).
+
+- 9 · site:arxiv.org "Platonic Representation Hypothesis" fails bias critique alignment counterexample
+- 9 · site:arxiv.org "Platonic Representation Hypothesis" revisiting convergence refuting null models baselines
+- 9 · "Platonic representation" convergence "alignment" challenge confounder nearest neighbors 2026 debunked
+- 3 · site:arxiv.org models "representational convergence" similarity illusion geometric confounds performance 2026
+- 5 · site:arxiv.org "representational similarity" "knowledge distillation" predicts transfer teacher student counterexample 2025 alignment
+- 7 · site:arxiv.org "Platonic Representation Hypothesis" negative controls shared information memorization shortcut random models
+- 0 · site:arxiv.org "representational alignment" "null" convergence artifacts biases random permutations CKA 2026
+- 9 · site:arxiv.org "Platonic Representation Hypothesis" counterexamples scaling data model size convergence test causal 2026
+
+Favoured direct critiques with calibration or scale interventions,
+formal alternatives with distinguishable assumptions, and examples
+where alignment and utility could separate. The zero indicates no
+parsed title rows and is inconclusive. Screen size is not database
+coverage. The original hypothesis paper and classical distillation
+comparisons belong to the companion pass. No exhaustive citation or
+venue search, no reanalysis of data, no claim that the experiment is
+unprecedented. All eight intended preprints were available. For each
+identifier, queried the shared cache before downloading from the arXiv
+PDF endpoint. All eight hashes were verified against the manifest.
