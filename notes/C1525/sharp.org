@@ -1,0 +1,178 @@
+#+title: C1525 · The first two terms of worst-case energy error · 13 December 2026
+
+* Result
+:PROPERTIES:
+:ID: org:01a2708e-2d84-7622-8da4-7e6961a6682c
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+For the exact preconditioned conjugate gradient error supremum
+R_k of [[file:../C1523/extremes.org][the Fisher proof]], as k tends to infinity,
+\[
+ R_k=\frac{(2k)^{-k}}{e}
+          \left(1+\frac{5}{4k}+O(k^{-2})\right).
+\]
+The same expansion holds for the supremum over all finite
+A=I+F with F positive semidefinite and trace at most one.
+The upper bound therefore includes the grouped and damped
+systems in the cited proof. The lower bound needs only a single
+draw on k+2 items in the undamped family, in a limit of positive
+weights. This is a statement about the specified iteration.
+Direct division is available for the lower examples.
+
+* Why the compression must look like a path
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90d0a15accc2
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+Use the [[file:../C1523/extremes.org::*Why the k-step bound improves on a fixed interval][energy Lanczos compression]] J of order k+1 with
+off-diagonal entries β_i>0. Early termination costs zero.
+Write H=J−I, a_i=H_{ii}, B the leading k by k block of H,
+and b=1/(2k). The earlier characteristic polynomial bounds
+the ratio by
+\[
+ b^k\exp(-h)/\det(I+B),\qquad
+ h=-\sum_{i=1}^k\log(\beta_i/b).
+\]
+Put x_i=β_i/b. Testing H on alternating signs gives Σx_i≤k.
+Thus h≥0. For h≥1 the bound already suffices, so take h≤1.
+Now h=k−Σx_i+Σ(x_i−1−log x_i), both parts nonnegative.
+Each x_i lies in a fixed compact subinterval of (0,∞), hence
+Σ(x_i−1)²=O(h) by the quadratic minimum at one.
+
+With β₀=β_{k+1}=0 set l_i=β_{i−1}+β_i. For the alternating
+vector u we have uᵀHu=tr H−2Σβ_i≤h/k. Cauchy–Schwarz in H gives
+\[
+ |a_i-l_i|\le\sqrt{a_i h/k}.
+\]
+Since l_i=O(1/k), this forces a_i=O(1/k) uniformly and therefore
+a_i=l_i+O(√h/k). The missing last diagonal is b+O(√h/k),
+and tr H≥1−h/k. Consequently
+\[
+ \operatorname{tr}B\ge 1-\frac1{2k}-O(\sqrt h/k),
+ \qquad
+ \operatorname{tr}B^2=\frac3{2k}+O(\sqrt h/k+k^{-2}).
+\]
+For the second identity replace each β_i by b and each a_i by
+the corresponding path degree times b. Each square costs
+O(√h/k²) in error, with k−1 doubled off-diagonal squares and
+k diagonal squares in B. The inequality log(1+x)≥x−x²/2
+on x≥0 now gives
+\[
+ -h-\log\det(I+B)
+ \le -1+\frac5{4k}-h+O(\sqrt h/k+k^{-2})
+ \le -1+\frac5{4k}+O(k^{-2})
+\]
+by completing the square in √h. This proves the upper estimate.
+
+* Realizing the correction with one draw
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90cfc401ca97
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+Put n=k+1. First use n positive probabilities, then append an
+item whose probability tends to zero. Let
+\[
+ P(x)=\frac{\cos((n+1/2)\theta)}{\cos(\theta/2)}
+     =U_n(x)-U_{n-1}(x),\qquad x=\cos\theta ,
+ \qquad U_j(\cos\theta)=\frac{\sin((j+1)\theta)}{\sin\theta}.
+\]
+P has n simple roots y_i in (−1,1) and leading coefficient 2^n.
+Choose odds z_i=c(1+y_i) with Σ z_i/(1+z_i)=1 by monotonicity.
+Use probabilities z_i/(1+z_i) as weights. For excess t=λ−1
+and x=t/c−1, the [[file:../C1523/extremes.org::*A matching family from one draw][one-draw determinant]] equals
+\[
+ (c/2)^n Q(x),\qquad
+ Q=(1+x)P'-(n-1)P=U_n+2nU_{n-1}.
+\]
+The last equality follows by differentiating the cosine quotient.
+There is one root x₀=−1−1/c corresponding to λ=0 and n−1
+interlacing roots x_j in (−1,1). The extra item adds λ=1
+in the limit, since its off-diagonal couplings vanish after
+normalization. For instance scale all n probabilities by 1−ε
+and give the last item probability ε. The n limiting positive
+eigenvalues are distinct, so the interpolation bound passes
+to the supremum by continuity.
+
+** The scale from the outlying root
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90ceea5ebb67
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+Write x₀=−(r+1/r)/2 with r>1. The sine recurrence gives
+\[
+ 2n=r\frac{1-r^{-2n-2}}{1-r^{-2n}}.
+\]
+The ratio multiplying r lies between one and (n+1)/n by
+averaging the decreasing geometric terms. Thus r≥n and
+r=2n+O(n^{1-2n}) as n grows. In particular
+\[
+                   1/c=k+1/(4n)+O(n^{-3}).
+\]
+
+** The interior roots and their slopes
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90cd158892c8
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+For θ in [0,π] define D=|2n+exp(iθ)| and φ=arg(2n+exp(iθ))
+using the branch with φ(0)=0. Then
+\[
+ \sin\theta\, Q(\cos\theta)=D\sin(n\theta+\phi).
+\]
+Here φ and its derivative are O(1/n) uniformly, and φ(π)=0.
+Thus θ_j=jπ/n+O(n^{-2}) for j=1,…,n−1, with x_j=cos θ_j.
+At each root
+\[
+ \frac1{(1+x_j)|Q'(x_j)|}
+ =\frac{1-x_j}{D(\theta_j)(n+\phi'(\theta_j))}
+ =\frac{1-x_j}{2n^2}\left(1-\frac{x_j}{2n}+O(n^{-2})\right).
+\]
+We have Σ x_j=O(1/n) and Σ x_j²=(n−2)/2+O(1/n) by summing
+the unperturbed cosines. At the endpoint |Q(−1)|=2n²−n−1.
+Consequently
+\[
+ W=\frac1{|Q(-1)|}+\sum_{j=1}^{n-1}\frac1{(1+x_j)|Q'(x_j)|}
+   =\frac1{2n}\left(1+\frac1{4n}+O(n^{-2})\right).
+\]
+Inside the common factor 1/(2n²), the interior terms sum
+to n−1+1/4+O(1/n) and the endpoint restores 1+O(1/n).
+
+** Energy interpolation
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90cc0535c046
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+Write Λ for the product of the n limiting positive eigenvalues.
+The monic polynomial of all eigenvalues in the limit is
+\((\lambda-1)(c/2)^n Q((\lambda-1)/c-1)\).
+Its derivative at a positive root equals that root times the
+derivative of the positive-root polynomial. Therefore the sum
+of absolute Lagrange weights at zero is S=Λ(2/c)^n W.
+By the trace identity the positive excesses sum to one.
+Their squares sum to c²Σ(1+x_j)²=3/(2k)+O(k^{-2}),
+and the sum of cubes is O(k^{-2}) by the maximum excess.
+Thus
+\[
+ \log\Lambda=1-3/(4k)+O(k^{-2}),\qquad
+ \frac{(2/c)^nW}{(2k)^k}
+ =\frac{k}{n}\left(1+\frac1{4k}+O(k^{-2})\right)
+               \left(1+\frac1{4n}+O(n^{-2})\right)
+ =1-\frac1{2k}+O(k^{-2}).
+\]
+The [[file:../C1523/extremes.org::*A matching family from one draw][initial energy allocation]] forces relative error at least
+1/S. This gives the claimed two terms without assuming that
+every positive trace-one spectrum is a subset spectrum.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2708e-2d83-7200-beb7-90cb0f53ad04
+:ADDED: [2026-12-13 Sun 10:58]
+:END:
+The alternating test explains the first factor 2 per iteration.
+A near-maximizer has small diagonal variation about the path,
+so the lost last diagonal and the quadratic trace term explain
+1/2 and 3/4 in the correction. Changing the odds polynomial
+and adding a limiting item make both terms attainable. The
+finite-k maximizer beyond k=2 is still unknown here. Neither
+rounding nor a practical speed advantage follows from this
+extremal example. Compare trace-class literature before priority.
