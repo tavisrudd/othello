@@ -47,3 +47,10 @@ test that would change the order in [[file:../main/sequence.org][main]]. Keep pr
 from established results. Leave implementation to Opus.
 
 [[file:opportunities.org][Astra xhigh report]] · follow-up [[file:../C1517/index.org][independent algorithms]] and [[file:../C1518/index.org][representations and distillation]].
+
+[[file:astra-transfer.org][Independent review of sections 1–3]]. Accept the corrections.
+Use 5H ≤ M ≤ 6H and s=0 for the all-pass case. Include row
+approximation in grid errors. Use independent binary decisions
+conditional on the common intercept, with both limiting endpoints
+for the full-range example. Specify multiplicative error on lift.
+Sections 4–5 remain scouting leads. No change of manuscript scope.

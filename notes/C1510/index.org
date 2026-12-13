@@ -45,3 +45,11 @@ Use the revised recommendation and updated cost proof. Derive the three-sign opt
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 Read [[file:../C1516/opportunities.org::*2. Reconstruct a sampler after its shared setting was lost][the missing sampler setting]] as an AI application. Check the unequal-odds case before promoting it.
+
+[[file:../C1516/astra-transfer.org::*Major comment][Exact unequal-odds control]]. A batch lost the setting that adjusted
+all three approval probabilities together. Redrawing each independently
+loses the correlation. For offsets with odds 1, 2 and 4, compare
+the best single setting (8/9 worst TV), independent draws (7/8)
+and a joint redraw by count (16/27). These risks use the full range
+with limiting endpoints. Require an independent recheck of the new
+worked calculation before manuscript use.

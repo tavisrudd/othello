@@ -29,3 +29,43 @@ extraction. Each identifier without its version is the arXiv cache key.
    81–84 and 253–265. Use normalized centered Gram inner products
    with the linear kernel. No debiased estimator is implied.
    SHA-256 =ed7da67c8a73d90966d91f0d4e9c006e9113d113fe16d77fbde1022a90c38bea=.
+
+* Decoder comparison · follow-up on 13 December
+:PROPERTIES:
+:ID: org:01a26fde-9275-76b7-ac25-449b5341544c
+:ADDED: [2026-12-13 Sun 07:46]
+:END:
+
+One further primary work partial, zero full reads. Five partial
+works in this record overall. Harvey, Lipshutz and Williams,
+[[https://arxiv.org/abs/2411.08197v1][What Representational Similarity Measures Imply about Decodable Information]],
+v1, Propositions 1–2, centered kernel alignment and GULP discussion,
+Proposition 3 statement. Cached text lines 293–322, 431–450 and
+586–598, =arXiv:2411.08197=, SHA-256
+=f29ea7157cf1ad9f660b18148ac3ddb941f516b384f4d6055789e2b951a0382f=.
+Direct metadata and version PDF after title screening. The GULP
+result is used only as described by Harvey et al. here. The original
+GULP paper has not been independently checked in this pass.
+
+Credit the existing decoder interpretation. Proposition 1 uses the
+extreme eigenvalues of the symmetrized product of decoding kernels
+for alignment of the decoded signals. Proposition 2 averages over
+targets. Their linear CKA interpretation is normalized average
+decoding similarity under a quadratic weight convention. The GULP
+passage gives an average squared discrepancy for regularized maps.
+[[file:transfer.org][The head transfer check]] asks for one directional conversion within
+a coupled norm and residual budget on paired rows. When comparing
+adaptation, specify the support used for fitting and the query rows
+used for testing. A generic observation that kernels predict decoder
+agreement would be insufficient as a paper claim.
+
+Web discovery in returned titles and URLs, all dates. Sought a
+direct analytic relation between similarity and linear readouts.
+First two queries together, 20 entries. Third alone, 3 entries.
+Fourth alone, 18 entries. Repeated hits included. Promoted the one
+direct decoder comparison above. No database or citation closure.
+
+- "CKA" "transfer" representation similarity linear probe bounds alignment kernel ridge prediction guarantees classifier
+- "representation similarity" uniform readout error ridge regression prediction kernels representational alignment linear decoding bounds
+- site:arxiv.org "representations" "linear decoding" similarity predictions GULP measures representation predictive distance decoding regularization
+- "GULP" prediction differences representation similarity regularized linear transfer "duality" representational geometry readouts

@@ -48,3 +48,5 @@ would be new if successful. Keep novelty and speed provisional.
 This is independent of [[file:../C1516/index.org][the seven-paper review]]. Do not change its scope.
 
 After the external-only pass continue with [[file:../C1518/index.org][C1518]].
+
+[[file:algorithms.org][Three independent designs and disproof tests]]. Treat all as proposals. Test the traffic objective against measured cost before pursuing placement.
