@@ -1,0 +1,340 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Many Bits Choose a Batch?},
+ pdfauthor={Tavis Rudd},pdfsubject={Exact Sampling and Covariance Actions at a Fixed Total}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / fixed totals}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\lineup}[1]{
+ \foreach \lo/\hi/\t in {0/81/CC,81/225/BC,225/241/BB,241/277/AC,277/293/AB,293/294/AA}{
+  \filldraw[blue,fill=blue!8] (.35+.038*\lo,#1) rectangle (.35+.038*\hi,#1+.69);}
+ \foreach \m/\t in {40.5/CC,153/BC,259/AC}\node at (.35+.038*\m,#1+.345) {\t};
+ \foreach \m/\u/\t in {233/8.7/BB,285/10.75/AB,293.5/11.81/AA}{
+  \draw[secondary,thin] (.35+.038*\m,#1+.69)--(\u,#1+1.18);
+  \node[above] at (\u,#1+1.18) {\t};}}
+\newcommand{\bitrow}[4]{
+ \filldraw[red,fill=red!7] (.35+.038*#1,#3) rectangle (.35+.038*#2,#3+.53);
+ \node[red] at (.35+.019*#1+.019*#2,#3+.265) {#4};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / EXACT SAMPLING}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How many bits\\choose a batch?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Exact Sampling and Covariance Actions\\at a Fixed Total\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+{\centering\begin{tikzpicture}[x=1cm,y=1.18cm,>=Stealth]
+\lineup{3.65}
+\bitrow{147}{294}{2.08}{first bit 1}
+\bitrow{147}{220.5}{.76}{next bit 0}
+\draw[red,dashed] (.35+.038*147,.76)--++(0,2.89)
+ (.35+.038*220.5,.76)--++(0,2.89);
+\node[blue] at (3.04,1.05) {BC already certain};
+\draw[axis] (4.86,1.05)--(5.69,1.05);
+\end{tikzpicture}\par}
+\vspace{12pt}
+\captionline{\argumentlabel{exact example}\quad
+Two retrieval slots can go to three collections in six ways.
+The first bit keeps the right half. The second takes the left
+half of what remains. Every point there gives one B and one C.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE SPLIT}{One diagonal spends the whole budget}
+{For two slots take scores $b=(1,4,9)$. Give counts $k$ of sum two the weight $\binom{2}{k_A,k_B,k_C}^2\prod b_i^{k_i}$.}
+\begin{panel}
+\sub{Which totals can live together?}{exact example}
+Group A on the left, B and C on the right. The right group has
+weight $4+9=13$ for one slot and $4^2+4\cdot4\cdot9+9^2=241$
+for two. A alone has weight one at every total.
+\begin{fig}
+\foreach \i in {0,1,2}{
+ \node at (4+2.22*\i,4.99) {$\i$};
+ \node at (2.41,4.08-1.46*\i) {$\i$};
+ \foreach \j in {0,1,2}{
+  \draw[secondary!42] (3+2.22*\j,3.48-1.46*\i) rectangle ++(2,1.2);}}
+\foreach \i/\j/\t in {0/2/241,1/1/52,2/0/1}{
+ \draw[draw=blue,fill=blue!10] (3+2.22*\j,3.48-1.46*\i) rectangle ++(2,1.2);
+ \node[blue] at (4+2.22*\j,4.08-1.46*\i) {$\t$};}
+\node at (1,2.62) {A};
+\node at (10.87,5) {B and C};
+\end{fig}
+Only the diagonal adds to two. At its center the factor
+$\binom{2}{1}^2=4$ turns $1\cdot13$ into 52.
+\end{panel}\hfill
+\begin{panel}
+\sub{Split the weight again}{exact example}
+Sum the three entries to get 294. Inside each strip below, use
+increasing B count to order the choices.
+\begin{fig}
+\node[anchor=west] at (.35,5.07) {slots for A};
+\foreach \i/\j/\a in {0/241/0,241/293/1,293/294/2}{
+ \draw[blue,fill=blue!8] (.35+.038*\i,3.55) rectangle (.35+.038*\j,4.29);}
+\node at (4.9,3.92) {zero};
+\node at (10.5,3.92) {one};
+\node at (11.4,4.95) {two};
+\draw[axis] (11.4,4.68)--(11.5,4.31);
+\foreach \i in {0,241,293,294}\draw[secondary,dashed] (.35+.038*\i,3.55)--(.35+.038*\i,1.65);
+\lineup{.96}
+\node at (5.7,.3) {$81+144+16+36+16+1=294$};
+\end{fig}
+With no A, B and C take two slots. Their three weights are
+81, 144 and 16. With one A, the remaining slot goes to C or B
+with weights 36 and 16 after the common factor of four.
+\end{panel}
+\takeaway{To choose a split of $m$ slots, each child needs its coefficients only through degree $m$.}
+
+\plate{2}{THE PREFIX}{Separate the scores from the common series}
+{Choose a fixed integer $s\ge0$, positive integer scores $b_i$ and nonnegative integers $\alpha_k$ with $\alpha_0=1$.}
+\begin{panel}
+\sub{One rule per collection}{local argument}
+For a group V define its weight at total m by
+\[
+ H_m(V)=(m!)^s[z^m]\prod_{i\in V}F(b_i z),
+ \qquad F(z)=\sum_{k=0}^M\frac{\alpha_k z^k}{(k!)^s}.
+\]
+\begin{fig}
+\foreach \y/\t/\u in {4.68/{1+z}/{each source at most once},3.06/{1+z+z^2/2}/{two independent draws},1.44/{1+z+z^2/4}/{the opening example}}{
+ \node[anchor=west,blue] at (.18,\y) {$\t$};
+ \draw[axis] (3.45,\y)--(4.65,\y);
+ \node[anchor=west] at (4.9,\y) {\u};}
+\node[secondary] at (5.95,.44) {series through degree two};
+\end{fig}
+For the last row $s=2$ and every $\alpha_k=1$. In general, to
+assign j to the left child U and $m-j$ to T, use weight
+$\binom mj^s H_j(U)H_{m-j}(T)$. A zero weight gets no interval.
+\end{panel}\hfill
+\begin{panel}
+\sub{Combine a column at a time}{exact example}
+On B and C with $s=2$ the formal logarithm of F begins
+$z-z^2/4$. Dilation multiplies the second coefficient by the
+square of the score.
+\begin{fig}
+\foreach \a/\y/\v/\w in {B/4.76/4/16,C/3.5/9/81}{
+ \node[anchor=west] at (.45,\y) {\a};
+ \node[blue] at (5,\y) {$\v z$};
+ \node[blue] at (8.87,\y) {$-\w z^2/4$};}
+\draw[secondary] (.52,2.84)--(11.48,2.84);
+\node at (1.74,2.11) {log product};
+\node at (5,2.11) {$13z$};
+\node at (8.87,2.11) {$-97z^2/4$};
+\node at (6,.82) {$4\,[z^2]\exp(13z-97z^2/4)=2\cdot13^2-97=241$};
+\end{fig}
+At any degree k the column sum is $[z^k]\log F$ times
+$\sum_{i\in V} b_i^k$. A single quotient supplies every power sum
+through m from $Q=\prod_{i\in V}(1-b_i z)$ via $-zQ'/Q$.
+\end{panel}
+\takeaway{Shared coefficients make a short prefix possible. A zero root weight $H_M$ means there is no feasible allocation.}
+
+\plate{3}{ADAPTIVE WORK}{A level of the tree never spends more than six slots}
+{Eight collections share six slots in this illustration. Each node displays the mass assigned by its parent.}
+\begin{panel}
+\sub{Follow the assigned totals}{exact example}
+Split six into five and one, then split again. A zero ends the
+computation for that whole subtree.
+\begin{fig}
+\foreach \i in {0,...,7}{
+ \draw[secondary!50] (.83+1.47*\i,.58)--({1.565+2.94*floor(\i/2)},1.98);}
+\foreach \i in {0,...,3}{
+ \draw[secondary] (1.565+2.94*\i,1.98)--({3.035+5.88*floor(\i/2)},3.42);}
+\foreach \x in {3.035,8.915}\draw[secondary] (\x,3.42)--(5.975,4.89);
+\foreach \x/\y/\n in {5.975/4.89/6,3.035/3.42/5,8.915/3.42/1,1.565/1.98/2,4.505/1.98/3,7.445/1.98/1}{
+ \node[circle,draw=blue,fill=white,minimum size=19pt] at (\x,\y) {$\n$};}
+\node[circle,draw=red,dashed,fill=white] at (10.385,1.98) {$0$};
+\foreach \i/\n in {0/1,1/1,2/3,3/0,4/0,5/1,6/0,7/0}
+ \node[fill=white] at (.83+1.47*\i,.58) {$\n$};
+\end{fig}
+The last two zeros are known at once. Every other leaf belongs
+to a split of mass 2, 3 or 1. Each level has no more than six
+units to distribute.
+\end{panel}\hfill
+\begin{panel}
+\sub{Charge a prefix to its parent}{local argument}
+An active parent with m slots requests two arrays of length $m+1$.
+Count the entries, including degree zero, at each split level.
+\begin{fig}
+\foreach \y/\a/\n in {4.72/{6}/14,3.42/{5+1}/16,2.12/{2+3+1}/18}{
+ \node at (1.5,\y) {$\a$};
+ \foreach \j in {1,...,\n}{
+  \draw[blue,fill=blue!10] (2.65+.38*\j,\y-.22) rectangle ++(.33,.44);}
+ \node at (10.92,\y) {$\n$};}
+\node at (6,.71) {$2\sum (m+1)=2\sum m+2\,\#\{\text{active parents}\}$};
+\end{fig}
+Disjoint children also use at most n input scores per level.
+Balanced bisection and fast formal series give $\widetilde O(n+M)$
+ring operations for the whole sample. The bit size of an integer
+coefficient still matters.
+\end{panel}
+\takeaway{The work follows the occupied branches. Repeated draws may favor a competitor that saves its full tables.}
+
+\plate{4}{A SINGLE INTERVAL}{The second bit can finish the whole draw}
+{Read independent fair bits to locate one uniform point. Keep every boundary on the original scale, even when changing subtrees.}
+\begin{panel}
+\sub{Try the bits 1 and 0}{exact example}
+A 1 keeps the right half. A 0 keeps the left half of the surviving
+interval. Compare both edges with the six final allocations.
+\begin{fig}
+\lineup{3.46}
+\bitrow{147}{294}{2.24}{1}
+\bitrow{147}{220.5}{1.13}{10}
+\draw[secondary,dashed] (.35+.038*147,1.13)--++(0,2.33)
+ (.35+.038*220.5,1.13)--++(0,2.33);
+\node at (6,.48) {$[147,220.5)\subset[81,225)$};
+\end{fig}
+So 10 gives BC. Try 01 instead. It leaves $[73.5,147)$,
+which straddles 81. Either CC or BC is still possible.
+The number of bits depends on the path.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why the cuts stay integral}{local argument}
+Suppose two pending groups have weights $H_m(V)$ and $H_l(W)$.
+The remaining interval length is an integer multiple of their product.
+\begin{fig}
+\node at (6,4.8) {$D\cdot H_m(V)\cdot H_l(W)$};
+\draw[axis] (6,4.36)--(6,3.64);
+\node at (6,3.22) {choose j in V with probability $w_j/H_m(V)$};
+\draw[axis] (6,2.75)--(6,2.03);
+\node[blue] at (6,1.61) {$D\cdot\binom mj^s\cdot H_j(U)\cdot H_{m-j}(T)\cdot H_l(W)$};
+\node at (6,.53) {the factor for W survives};
+\end{fig}
+Initially $D=1$ and only the root is pending. Each split cancels
+one normalizer and replaces it by integer factors. Absorb leaf
+weights into D. Every final interval has exactly the weight of
+its allocation.
+\end{panel}
+\takeaway{Spend bits on the final allocation. A new subtree never needs a fresh uniform point.}
+
+\plate{5}{RANDOMNESS}{Only the two edges can ask for another bit}
+{Divide by the root weight $H_M$ so the whole line has length one. Given an allocation of probability $p$, the point lies uniformly in its interval.}
+\begin{panel}
+\sub{Look at the unresolved pieces}{local argument}
+After k bits, the point is in one of $2^k$ equal cells. If that cell
+lies inside the allocation interval, the draw is over.
+\begin{fig}
+\foreach \k/\n/\y in {2/4/4.34,3/8/2.9,4/16/1.46}{
+ \node at (.7,\y+.28) {$\k$};
+ \fill[blue!10] (3.1,\y) rectangle (9.32,\y+.56);
+ \foreach \j in {0,...,\n}{
+  \draw[secondary!70] (1.5+10*\j/\n,\y-.09)--++(0,.74);}
+ \draw[secondary] (1.5,\y)--++(10,0);}
+\node at (.7,5.25) {$k$};
+\foreach \y/\l/\r in {4.34/4/9,2.9/4/9,1.46/3.375/9}{
+ \fill[red!28] (3.1,\y) rectangle (\l,\y+.56);
+ \fill[red!28] (\r,\y) rectangle (9.32,\y+.56);}
+\foreach \x in {3.1,9.32}\draw[red,thick] (\x,1.29)--(\x,5.06);
+\node at (6,.57) {two edge pieces together have length at most $2\cdot2^{-k}$};
+\end{fig}
+For the number T of bits this gives
+\[
+ \Pr(T>k\mid K)\le\min(1,2^{1-k}/p).
+\]
+The bound charges the uncertainty of the whole vector K once.
+\end{panel}\hfill
+\begin{panel}
+\sub{Add the tail probabilities}{local argument}
+Write $-\log_2 p=a+f$ with integer a and $0\le f<1$.
+For $k=0,\ldots,a+1$ charge one each. Then the bound halves
+at every step.
+\begin{fig}
+\foreach \i in {0,...,4}{
+ \draw[blue,fill=blue!9] (.5+1.08*\i,1.4) rectangle ++(.82,2.68);}
+\foreach \i in {0,...,4}{
+ \draw[red,fill=red!10] (5.9+1.08*\i,1.4) rectangle ++(.82,{2.68*2^(-.5-\i)});}
+\node at (3.05,4.63) {$a+2$ terms};
+\node at (8.9,4.63) {remaining sum $2^f$};
+\node at (5.93,.67) {shown for $a=3$ and $f=1/2$};
+\end{fig}
+Since $2^f\le1+f$, the conditional expectation is at most
+$-\log_2p+3$. Average over all allocations. The result is
+the Shannon entropy of K in bits plus at most three.
+\end{panel}
+\takeaway{The expected overhead is bounded. A point arbitrarily close to a cut may still demand many bits.}
+
+\plate{6}{SENSITIVITY}{A fixed total leaves a direction with no response}
+{Change the logarithm of the third score in $(1,4,9)$. How do the three expected counts move at that instant?}
+\begin{panel}
+\sub{Mark C a second time}{exact example}
+A logarithmic derivative of an allocation weight multiplies it by
+its count of C. Differentiating the normalizer as well subtracts
+the product of the means.
+\begin{fig}
+\draw[secondary] (5.6,.58)--(5.6,5.12);
+\foreach \y/\t/\m in {4.49/A/-219,3.14/B/-648,1.79/C/867}{
+ \node at (.39,\y) {\t};
+ \draw[blue,fill=blue!12] (5.6,\y-.28) rectangle ++(.0053*\m,.56);
+ \node at (5.6+.0053*\m,\y+.63) {$\m$};}
+\node at (5.6,.33) {zero};
+\end{fig}
+The bars show $2401\cdot\operatorname{Cov}(K_i,K_C)$.
+For example $\mathbb E[K_A K_C]=36/294$ and the product of
+means is $(9/49)(57/49)$. The difference is $-219/2401$.
+All three responses sum to zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{Exchange two different counts}{local argument}
+A direction v gives zero variance precisely when $v\cdot K$
+is constant on all feasible outcomes. Every source has the same
+allowed counts, and all its scores are positive.
+\begin{fig}
+\foreach \x/\t in {3/{i},9/{j}}{
+ \node at (\x,5.03) {source $\t$};}
+\foreach \x/\y/\t in {3/4/a,9/4/b,3/1.61/b,9/1.61/a}{
+ \node[circle,blue,draw=blue,minimum size=19pt] at (\x,\y) {$\t$};}
+\draw[axis] (3.44,3.82)--(8.56,1.8);
+\draw[axis] (8.56,3.82)--(3.44,1.8);
+\node[fill=white] at (6,2.83) {$a\ne b$};
+\node at (6,.52) {$(a-b)(v_i-v_j)=0$};
+\end{fig}
+Whenever two counts differ, we can put them at any two sources
+and then swap them. Hence every $v_i$ must be equal. If no counts
+can differ, the allocation is deterministic and every direction
+has zero variance.
+\end{panel}
+\takeaway{One covariance action answers one perturbation. No full matrix is needed to see the fixed-budget constraint.}
+\end{document}

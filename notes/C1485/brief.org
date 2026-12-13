@@ -159,3 +159,19 @@ mark it private and link it only to the analytic note and controls.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Private visual verification
+:PROPERTIES:
+:ID: org:01a26e4a-549d-722a-a2db-749886934dc6
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The [[file:README.md][private companion]] follows the proposed six plates. Corrected
+the fill on the weight diagonal and made the right unresolved strip
+wider before freezing. Checked all pages in colour and grayscale, all
+12 labels, title, numbering, author and private footer. Both targets
+in visual_proof reproduced seven pages and identical 180 dpi PNGs.
+The private accordion uses =visual_accordion.py= via =convert=.
+Idempotence and the six pairs of links passed in Firefox 157 with
+details initially open and closed at widths 1120 and 390. Recheck
+against any approved manuscript, with a verified public destination.

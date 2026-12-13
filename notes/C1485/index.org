@@ -57,3 +57,4 @@ decisions explicit. Follow the linked C1480 release boundaries.
   one additive constant per vector. It assumes a consumable stream.
 - [[file:opus.org][Opus · scripted fair-bit decisions, score response, controls and scale]]
 - [[file:brief.org][Proposed charter, visual route and checklist]] · [[file:sources.org][calibrations and comparison controls]].
+- [[file:README.md][Private six-plate accordion]] · [[file:visual_proof/allocation.pdf][How many bits choose a batch?]].
