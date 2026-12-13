@@ -83,3 +83,48 @@ on four outcomes and all four rules on two outcomes. Report the
 minima, the minimizing rules and any discrepancy. These checks cover
 the tabulated points only. The regional steps are analytic. A routine
 returning one scalar quality score would conflate the two guarantees.
+
+* New control · three pulses, one shared bias
+:PROPERTIES:
+:ID: org:01a26e80-b9f2-720d-bdd5-4b5097adeebc
+:ADDED: [2026-12-13 Sun 01:24]
+:END:
+
+A vibration logger records when pulses occur but loses the sign of
+each peak. Condition on the same three recorded pulse locations.
+The unknown positive-sign probability p is common to the three
+independent original signs. Allow p from 0 to 1. Reconstruct the
+whole triple in distribution. The decision is how to impute, without
+claiming to recover the actual lost signs.
+
+- Default to independent fair imputation. In count order 0 through
+  3, display (1,3,3,1)/8. At p=0 only the first bar overlaps. Error
+  7/8. Give the visitor three separate coin controls. The product
+  inequality in the [[file:2026-12-13-centers.org][proof]] rules out improving the worst error that way.
+- Draw a single random count from (5,1,1,5)/12, then place the
+  positives uniformly. Individual reconstructed signs remain fair.
+  The dependence increases the two extreme probabilities to 5/12.
+  The worst error is exactly 7/12. Vary p to show overlap. The three
+  models 0, 1/2 and 1 are the matching lower certificate.
+- Label the closed full-bias family separately from the n-draw
+  rectangle. The [[file:2026-12-13-radius.org][critical limit]] concerns an unknown firing rate and
+  shrinking bias. The finite example isolates just the conditional
+  signs. A reconstruction guarantee for a vector is a different
+  metric from Fisher loss or classification accuracy.
+
+For a larger comparison let the rows be binomial count probabilities
+for p=j/(n−1) and j=0,...,n−1, with n rows and d=1+number of pulses.
+Each count column is unimodal by differentiation. Choose, for
+example, n=65,257,1025 and 8,32,128 pulses. A common denominator is
+$(n-1)^{d-1}$. Report the finite-grid radius. For a continuous
+comparison, a coupling with shared uniform random numbers costs at
+most $(d-1)|p-p'|$ in TV. Thus the nearest-grid upper penalty is
+$(d-1)/(2(n-1))$, capped at one along with the total. Do not label
+a grid optimum as the exact continuous answer without a further proof.
+
+Compare the interval scan against the exact LP for a common center
+and the independent increasing-path dynamic program. Include sorting,
+verification, memory and denominator lengths. Check the output law,
+worst overlap and the path giving the same radius. Refuse the scan
+if a column's superlevel indices have a gap. This is a proposed
+benchmark for [[file:~/src/ergodis-private/notes/C1682/index.org][Ergodis C1682]], with no implementation or timing claim.
