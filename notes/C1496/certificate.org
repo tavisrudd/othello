@@ -1,0 +1,131 @@
+#+title: C1496 · A data-dependent acceptance test for incomplete fits
+#+date: 2026-12-13
+
+Private closeout supplement to [[file:proof.org][the uniform theorem]] at 032753402.
+The sufficient sample size there is a worst-case bound. This test
+can abstain. It uses a proposed fit and an observable curvature bound
+in place of an exact minimizer, with no supplied numerical gain floor.
+The nonzero-gain model in A is still necessary for this proof. No trial
+of certificate acceptance or floating-point implementation is reported.
+
+* A. Enclose the unknown balancing point
+:PROPERTIES:
+:ID: org:01a26e84-c976-736a-907e-7318d5ba0a37
+:ADDED: [2026-12-13 Sun 01:28]
+:END:
+
+Use the empirical moment event in proof G. It holds with probability
+at least 1−α regardless of which subsequent checks pass. Write
+ε=3549t for the simultaneous error in each scaled off-diagonal pair.
+Take any candidate log corrections z summing to zero. Put, for i≠j,
+
+\[
+ B_{ij}=\widehat C_{ij}\exp(z_i+z_j),\qquad
+ E_{ij}=\epsilon\exp(z_i+z_j),\qquad d_i=\sum_{j\ne i} E_{ij}.
+\]
+
+Use zero diagonals. Let P project onto the zero-sum space by subtracting
+the mean. Form the observed row absolute sums h_i=Σ_j |B_{ij}|. Let λ
+be any certified lower bound on the minimum of
+
+\[
+ \sum_{i<j}|B_{ij}|(u_i+u_j)^2
+ \quad\text{over }\sum_i u_i=0,\quad\|u\|_2=1 .
+\]
+
+Choose R>0. Accept the radius if
+\[
+ \lambda>2\max_i d_i,\qquad
+ \|Ph\|_2+\|d\|_2 <
+ R\exp(-2R)(\lambda-2\max_i d_i).                          \tag{1}
+\]
+
+Indeed at z the population objective in proof C has projected gradient
+norm at most the left side. The Hessian perturbation in each unit
+direction has absolute value at most
+Σ_{i<j} E_{ij}(u_i+u_j)² ≤ 2Σ_i d_i u_i².
+In the radius-R ball each population edge coefficient remains at least
+exp(−2R) times its value at z. Integration along any unit zero-sum ray
+from z shows the population derivative is strictly positive at R.
+The population stationary point z^* from proof C therefore has
+‖z−z^*‖₂<R by convexity. This argument works on the whole zero-sum
+space.
+
+* B. Verify a discrete hit without interclass separation
+:PROPERTIES:
+:ID: org:01a26e84-c976-736a-907e-73177f553c36
+:ADDED: [2026-12-13 Sun 01:28]
+:END:
+
+For the true β and signs of proof C, set
+
+\[
+ L_{ij}=e^{2R} E_{ij}+(e^{2R}-1)|B_{ij}|,\qquad L=\max_{i<j} L_{ij}.
+\]
+
+Here exponentials have their usual meaning. By A the true balancing
+factors differ from the candidates by factors in [exp(−R),exp(R)].
+Thus |B_{ij}−βs_i s_j k_{r(i,j)}|≤L_{ij}. Connect any two off-diagonal
+entries whose intervals
+\[
+ [\max(0,|B_{ij}|-L_{ij}),\ |B_{ij}|+L_{ij}]
+\]
+overlap. Use connected components as colors, with an unordered pair
+counted once. Every true relation lies wholly inside one component
+because its common absolute value belongs to all its intervals. One
+may instead use the common radius L and split at gaps exceeding 2L.
+
+Run the invariant tests of D–E on those colors. Require a degree-seven
+off-diagonal hit and verify a template match. Every color is a union
+of true relations on the event, hence every membership test based on
+their products, counts and intersections is invariant. The degree
+argument alone forces any hit to equal A_0. No small diameter condition
+is needed for validity of a hit. That condition was used for guaranteed
+existence. Return inconclusive if no hit occurs.
+
+* C. Carry intervals through the inverse
+:PROPERTIES:
+:ID: org:01a26e84-c976-736a-907e-731624e4973c
+:ADDED: [2026-12-13 Sun 01:28]
+:END:
+
+After a verified match take the S edges on which |B_{ij}|>L_{ij}.
+Require a connected graph and propagate relative signs on these edges
+using k_r≤−2. With either resulting orientation, for each row i the
+quantity
+\[
+ -\frac1{154}\sum_{j\ne i}s_i s_j B_{ij}
+\]
+estimates β to within Σ_{j≠i}L_{ij}/154. Intersect all resulting closed
+intervals with [0,1]. Require a nonempty interval [l,u] with l>0 before
+division. Each gain magnitude is in
+\[
+ [\sqrt l\exp(-z_i-R),\ \sqrt u\exp(-z_i+R)] .
+\]
+For relation r intersect the intervals
+\((s_i s_j B_{ij}+[-L_{ij},L_{ij}])/[l,u]\)
+over its pairs. Use interval arithmetic in the affine formulas of F
+and the mean intervals of radius t in the channel formulas. An
+orientation can be excluded if an endpoint interval misses [0,1].
+For a triple check enclose every empirical centered triple by radius
+13t. Divide these intervals by the signed gain products in a proposed
+orientation and sum over ordered distinct triples. Exclude the
+orientation if the resulting sum interval misses 2376/169. Report both
+orientations if both survive, or use an independently supplied true
+sign. Abstain on any unresolved required check or inconsistency.
+
+On the common event the true orientation and parameters are never
+excluded. Thus the probability of a false certificate is at most α.
+This is an unconditional coverage statement, not conditional coverage
+among accepted panels. Trying several fits and radii on the same
+panel costs no extra probability here since every deduction follows
+from the same event. Changing sample size by optional stopping would
+need a different simultaneous guarantee.
+
+On the moment event with fixed nonzero gains, candidates converging to z^* and t→0 allow
+radii tending to zero in (1) if λ approaches the true minimum there.
+The gradient bound tends to zero and the limiting curvature is positive
+by proof C. With errors tending to zero the finitely many distinct
+true magnitudes eventually have disjoint interval components, so D–E
+guarantee a hit. This limit explains the role of the acceptance test.
+It supplies no practical sample-size prediction.

@@ -79,7 +79,7 @@ These calibrate the presentation. None supplies an imported proof step.
 - Ibrahim and Fu (2021 v2), [[https://arxiv.org/abs/2006.16912v2][Recovering Joint Probability of Discrete
   Random Variables from Pairwise Marginals]], introduction and Theorem 2.
   Put the observation pattern, active masses and exact output together.
-  Distinguish our two possible joint laws from joint PMF recovery.
+  Distinguish at most two possible joint laws from joint PMF recovery.
 - Gu and Xu (2019 v3), [[https://arxiv.org/abs/1803.04353v3][Partial Identifiability of Restricted Latent
   Class Models]], §1 and §3 Theorem 3.1. Specify exactly which
   components are learned at each stage. Their response restriction
