@@ -1,0 +1,177 @@
+#+title: C1501 · Astra · Visual referee report · 13 December 2026
+
+* Independent reading
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f694a502246
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+I read the nine rendered pages of visual_proof/radial.pdf at d196af1fc
+(blob 1798afc3756af33e4e4f835c81a583749bf47a85) in colour and grayscale.
+The assignment flagged plates 2 and 6 for later comparison. I recorded
+this section before opening either proof note. I consulted no earlier review.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f68caae3dd2
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+The receiver loses phase. Five unknowns suggest five power moments might
+suffice. A pair of regular inverse branches defeats even a yes/no test
+about the weakest path. A sixth observation distinguishes the pair. The
+most interesting contribution is the further argument excluding *every*
+other fit, by making a quadratic both nonnegative and sign-changing.
+The last page uses the same pair to show how poorly conditioned the
+inverse can be.
+
+** Significance, audience and scope
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f675384eb9b
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+I infer a mathematically trained reader in inverse problems, comfortable
+with generating functions, the analytic inverse theorem and directional
+derivatives. The radio question supplies a use for exact identifiability.
+The answer concerns consecutive population moments of squared length,
+sorted powers (zero padding allowed) and the two noise eigenvalues.
+Neither the orientation of the covariance nor a finite-sample guarantee
+is recoverable from this argument. The worked case is three. The guide
+reports the sharp result for two through seven and a lower obstruction
+for every n at least two. I infer no upper threshold beyond seven.
+
+** Unaided retelling
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f660a9694eb
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+1. Average over a test direction and take a logarithm. The triangular
+   change preserves each prefix. Trace occupies row one, anisotropy the
+   even rows. The two noise parameters can be read off once paths agree.
+2. Vary t while fixing rows one through four. Multiplying the three
+   velocities by successive path powers makes the row totals 2, 0, -2
+   and then zero. Freeze the cubic with the three initial paths as roots.
+   The adjusted fifth derivative involves x times velocity times that
+   cubic. At the initial point only its differentiated cubic contributes
+   from the paths, giving positive curvature after the noise correction.
+   The sixth row already has positive slope.
+3. Absorb the positive analytic factor into a new coordinate. Equal
+   heights at opposite signs give two regular inverse charts whose images
+   overlap openly. The weakest powers straddle one and row six separates
+   them. The all-n construction is imported.
+4. Sweep the sorted lists. Of six possible units of variation, entry and
+   exit consume two. Each sign reversal costs at least two more. Put one
+   root per reversal and choose the overall sign to make DQ nonnegative.
+5. Unequal anisotropies force the first five weighted integrals by
+   subtraction. After scaling, two spare degrees permit any linear square
+   multiplying Q. The resulting quadratic would be nonnegative everywhere.
+6. Three sign tests and symmetry force four distinct real quartic roots.
+   Each factor of Q gives a derivative direction, including a constant
+   factor. Rotate coordinates afresh for each step and apply Rolle,
+   keeping a possible simple root at infinity. Two surviving distinct
+   lines force the forbidden sign change.
+7. Equal anisotropies make the integrals vanish directly. A sorted
+   mismatch gives an interval with a strict sign and hence positive
+   integral against Q. This recovers all paths and then trace. The
+   imported octic extends the argument through seven paths.
+8. Given the imported weighted error bound, the middle half of a mismatch
+   stays away from zero and all roots. This gives a sixth-power lower
+   bound on moment error on bounded boxes. Shrinking the two fits preserves
+   five equalities and scales the remaining difference by the sixth power,
+   proving uniform sharpness even near zero. Comparing only with zero is easier.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f659dc70060
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+The local calculations are reproducible. In particular the cubic is frozen
+before differentiating, the noise correction survives, and the quadratic
+contradiction uses the strictly positive multiplier only in the unequal
+case. The reported larger-n and quantitative inputs require the notes.
+I found no mathematical blocker in the worked example.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f648a6782bc
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+The repeated parabola pays off on plate 3. The question about a distant
+fit marks the precise change of quantifier. The count example explicitly
+disclaims moment equality. The step heights, open rings, sign intervals
+and thick middle segment remain readable in grayscale. I saw no collision
+or clipped formula. Numbering and private footers are consistent.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f6316b79dde
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+None for a private companion with the stated imports. A standalone proof
+of the general result would require substantially more than these plates.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f62489b7c24
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+- Plate 3's mention of adding paths after the triple briefly left me
+  wondering how the two-path case enters. Name the starting case.
+- Plate 4 reuses Q for a new polynomial. A fresh symbol on plate 2 would
+  avoid the momentary impression that its three fixed roots carry over.
+- Plate 7 could specify that padding by constants adds derivatives in u
+  without raising the degree tested against the observed data.
+- The running label says visual proof while the description says guide.
+  I would use visual guide throughout given the explicit imports.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f6157e516a5
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+Accept as a private visual guide with minor clarifications. A reader can
+check both the local obstruction and the global contradiction for three
+using the supplied transformed rows. The quantitative input and larger
+range are visibly distinguished. Public navigation remains outside this
+private version.
+
+* Subsequent source calibration
+:PROPERTIES:
+:ID: org:01a26ed2-4f73-7093-afc4-9f60eed230b5
+:ADDED: [2026-12-13 Sun 02:53]
+:END:
+- Plate 1 agrees with lower.org, Coordinates for the first n+1
+  observations. In particular the even noise coefficients are
+  b_r/(2r b_{2r}), giving −2, 12/11 and −480/473.
+- Plate 2 gives a valid shorter route than the moving polynomial in
+  lower.org, An explicit three-path fold. In the fixed linear combination
+  Y₅−6Y₄+11Y₃−6Y₂ the first path derivative is Σ xᵢ ẋᵢ Q(xᵢ).
+  Differentiating this expression with Q frozen yields terms
+  (ẋᵢ²+xᵢ ẍᵢ)Q(xᵢ) and xᵢ ẋᵢ² Q′(xᵢ). Only the first group vanishes
+  at the base point. The slopes 2, −1, 2 give 50−8+2/3, and the
+  noise derivative −144t/11+12 contributes −144/11 to curvature.
+  This recovers 976/33. Row six gives 22−110/43 = 836/43. The cover
+  and plate 3 use half the curvature and the full sixth slope correctly.
+- Plate 3's generalization corresponds to lower.org, Construction for
+  all n. The two fixed small powers are 1 and 2, with n−2 large powers.
+  The three-path drawing is a separate finite example. This confirms
+  the value of specifying the starting pair in that caption.
+- Plates 4 and 5 reproduce upper.org (1) for n=3 and zero error.
+  The ratio w₀ is λ(1−λ), giving h₂=1−w₀. The strict case licenses
+  both divisions. No strictness assumption survives on plate 7.
+- Plate 6 independently establishes the degree-four case of upper.org,
+  Eight real directions. Indeed ∂ᵤ⁴F = 1680 B, so it is also a positive
+  rescaling of a derivative of the octic. The binomial coefficient six
+  gives −36/11. The constant lies in [180/473,240/473], sufficient
+  for the three tests even at either endpoint. Two more derivatives
+  contribute 4·3 = 12. A constant padding factor gives a nonzero
+  horizontal direction. Changing coordinates at each step preserves
+  distinct projective roots, including the possible one at infinity.
+  No degree-eight observed data are used for three paths.
+- Plate 7 imports the correct five signs and range. The separate one-path
+  count in upper.org is outside the advertised question. Plate 8 uses
+  upper.org (4) and simplifies its trimming argument correctly. Every
+  chosen sign-change root is outside the open mismatch interval because
+  D has strict constant sign there. The central half therefore suffices.
+  The eigenvalue estimate and compactness step remain imported. The
+  two-fit scaling matches Read out the inverse modulus.
+
+The calibration leaves my recommendation unchanged.
