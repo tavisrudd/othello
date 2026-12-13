@@ -1,0 +1,113 @@
+#+title: C1514 • How much must cross the cut?
+#+date: 2026-12-13
+
+* Scope and source
+:PROPERTIES:
+:ID: org:01a271c0-6ae0-702e-b866-a03c2535eb01
+:ADDED: [2026-12-13 Sun 16:32]
+:END:
+For a parameterized algorithms reader of =surviving-block-loss=.
+How much must a minimum-price search remember to survive any one
+block loss? The prefix needs both the cut condition and a way to
+finish an independent set. Projecting the relation space onto a
+whole block must still supply every direction in it. At fixed field
+and bounded block dimension the search takes a factor exponential
+in order r log(r+1) times the number of blocks in the stated
+operation model. Width lower bounds apply to the path certificate.
+They do not imply time lower bounds for other methods.
+
+Use the [[file:charter.org][approved charter]], [[file:../C1503/brief.org][brief]] and [[file:controls.org][two layouts]] at 7e412e987.
+Adapt the [[file:../C1503/guide.org][reviewed singleton proof]] e4a537423 as plates 2–4 and
+9–14. Give the grouped bound and the optimizer their own argument.
+The private visual review applies only to the original singleton
+guide. Request a fresh reader for the expanded sequence.
+
+* Sequence, image descriptions and proof sources
+:PROPERTIES:
+:ID: org:01a271c0-6ae0-702e-b866-a03b53b112c3
+:ADDED: [2026-12-13 Sun 16:32]
+:END:
+The Fano plane on the cover pairs the six visible marks along
+lines through the open centre. Why would a selection algorithm
+need a projection?
+
+1. Move two fragments between racks and delete A. The same six
+   rows give rank four or three after loss and optimal prices
+   seven or ten. What must a certificate remember? [[file:controls.org][Hand proof]].
+2. Three vectors modulo seven give nonzero pair determinants.
+   Take successive sums of the full relation. Can we check such
+   a path locally? [[file:../C1503/opus.org::*Arithmetic control][Supplied vectors]], arithmetic checked in controls.
+3. Three equal sums force a paid block into the span of its
+   neighbors. Prefix and suffix intersections give the converse.
+   What prevents a deficient answer? Local rule (P).
+4. A determinant test separates two prefixes with the same suffix.
+   Simultaneous relation sums give low-dimensional cuts. How few
+   relations suffice? Exterior elimination and partial sums.
+5. Restricting relations to a block gives a dual subspace. Count
+   forbidden extensions across a hyperplane. How much dimension
+   does this force? Grouped bound (G), support inequality.
+6. Keep the block crossing the threshold. The earlier blocks fit
+   inside the dimension excess. Compare the width cap to the lower
+   examples. How does this control search size? (G) and grouped
+   lower construction.
+7. Count incidence dots by rows and columns, then split the charge
+   for the same point across all blocks containing it. At binary
+   rank six with blocks of dimension two, minimality makes three
+   relations suffice. Use =eq:paired=. What does a smaller cap buy?
+8. Decompose a next cut into intersection and graph, then count
+   retained labels by rank. What can improve for singleton blocks?
+   =thm:algorithm= and its transition and storage arguments.
+9. Six binary rows have two independent relations. Their partial
+   sums span dimension two at the middle. Can a path do better?
+10. Draw a graph of a functional at an equal-cut step, then match
+   the shared maps between steps. What escapes the binary case?
+11. Pass to coefficient columns. Removing two rows drops rank
+    exactly when the corresponding dual points coincide. How
+    few points can occur under minimality?
+12. A projection from the missing binary point merges three pairs.
+    Iterate until all joining lines are full. Can we attain the
+    resulting rank threshold?
+13. Double every projective point and take a quotient. The table
+    recovers the six-row example at rank four. Can it pause?
+14. In a binary width-one path a first pause needs a prefix of
+    four while the last needs a suffix of four. The intervals
+    rule out any ordering. This proves the sharp singleton cap.
+
+The last six plates inherit the proof locators and exact incidence
+checks in [[file:../C1503/guide.org::*Sequence and evidence][the earlier sequence]]. Use only hand arguments and
+supplied vectors. No arithmetic acquisition or timings.
+
+Master [[file:../../papers/surviving-block-loss/main.tex][source]] at blob =36b6280ec0620c2f8683823a51bfa99b7b21e85f=.
+Read the rack comparison as a concrete application of =sec:question=.
+Use =eq:path= for plate 3, =lem:support= and =thm:width= for
+plates 5 and 6, =prop:transport= for plate 10 and =thm:sharp=
+for the final rank threshold. Only the upper bound is proved on
+the grouped pages. Locate the imported lower bound in the paper.
+The intended URL https://github.com/tavisrudd/surviving-block-loss
+returned HTTP 404 on 13 December. Verify after repository creation.
+
+* Rendered checks and review handoff
+:PROPERTIES:
+:ID: org:01a271c0-6ae0-702e-b866-a03a28395c6c
+:ADDED: [2026-12-13 Sun 16:32]
+:END:
+- [[file:../../papers/surviving-block-loss/visual_proof/width.tex][TeX]] and [[file:../../papers/surviving-block-loss/visual_proof/width.pdf][guide]]. In =visual_proof/=, =make update= and
+  =make check= reproduced all 15 pages and their 180 dpi PNGs.
+  Reviewed cover and plates in color and grayscale. Header and
+  footer sequence, A4 landscape, author, title, subject, date,
+  one intended HTTPS target per page and all 28 panel labels pass.
+- Checked the rack price comparison against the hand argument.
+  The three binary planes require three relations but width two.
+  The common point 100 occurs three times. Its three one-third
+  shares count it once. The dot-product array uses the same order
+  of seven binary coordinates on both axes, four marks per row
+  and column. The table bounds the worst case. Plate 7 improves
+  the minimal-list bound at rank six. The further infinite family
+  and the grouped transport proof remain in the manuscript.
+- Checked =paths=, =bound=, =selection= and =extremal= against
+  source blobs 2b34d2276, fd2947d5e, 9e93202e4 and 225958da9
+  respectively. Grouped lower construction imported from
+  =thm:sharp=. Plates 11–12 provide the earlier direct projection
+  proof as a second route to the singleton upper bound.
+- Fresh visual read, review disposition, README integration and
+  navigation checks belong with the coordinator.
