@@ -1,0 +1,86 @@
+#+title: C1522 · Astra referee report on tracking.org · 13 December 2026
+
+Reviewed blob d954bfb32594ac74aeaba7e0e8d5e649af857589 with the definitions
+and arguments in horizon.org and entropy.org.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d928e37f0ad0
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The note determines the leading deterministic memory cost for simultaneous
+attention probes at every age of a constant-value stream. It matches the
+scalar entropy lower bound by rounding running sums on grids that grow
+coarser as the influence of the probes decreases.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d9272d5149c6
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The useful advance over the fixed-length estimate is removal of any upper
+bound on stream age. The free clock, public constant value and fixed probe
+horizon for each tolerance are material assumptions. The result concerns
+retained bits only. I have made no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d926adf28354
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+At the common age n the two output differences for histories sharing a
+state differ by at most 4ε. Inverting gives a sample diameter at most
+2ε(ne^B+1)^2/n. The injective scalar Jacobian argument in entropy.org
+uses only the keys and survives unchanged. The extra n log n loss in
+log volume is negligible.
+
+At any live age t, the rounding errors add in sum units with absolute
+total at most t g_t/2. Since g_t<1, t/2≤t/(2g_t) and t/g_t≤H/δ_k.
+This gives one finite index range valid at every age. Clock and degree
+alone decide when to discard an entry. Even after all entries disappear,
+the mean error per coordinate stays within the stated growing allowance.
+Clipping can only improve the approximation. The derivative norm is at
+most 2u/(Z+u)^2, bounded by both 2e^B and 2e^(3B)H/t. This cancels the
+growth at every time on the same trajectory. No accumulation across
+decodes or dependence on a final time enters the argument.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d9251e60e766
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+The progression from a single common age to a uniform streaming code is
+effective. The references supply the needed degree, thresholds and volume
+estimate. Stating the accuracy requirement locally would ease separate use.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d9245122920b
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+None. The proof covers the unbounded stream with the claimed coefficient.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d92349e29937
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+Repeat that Euclidean error ≤ε holds simultaneously for every query of
+norm ≤B and every permitted suffix. For the empty suffix set u=0 and
+w=0 explicitly, since the value average would otherwise be undefined.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27002-ed65-7643-af2a-d92235952afe
+:ADDED: [2026-12-13 Sun 08:26]
+:END:
+
+Accept as a technical result with minor clarifications. The matching bounds
+use the same model and the proof addresses the main risk of error growth
+over arbitrarily many updates.
