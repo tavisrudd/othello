@@ -46,3 +46,5 @@ Private analytical work in notes/C1506/ for [[file:../C1509/index.org][attention
 Extend [[file:../C1494/comparison.org][the earlier passage checks]]. Record versions, cache evidence, search coverage and precise gaps. Give C1509 a claim-by-claim disposition. Follow the literature audit rules and use the bounded extraction pass if a claim is pre-empted.
 
 [[file:streaming.org][Streaming comparison and three equal deletions]] · [[file:../C1494/comparison.org][earlier offline checks]]. Reconcile the weighted offline claim separately before priority wording.
+
+[[file:offline.org][Offline comparison and claim decisions]]. Keep the weighted quadrature and priority checks open.

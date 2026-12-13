@@ -1,0 +1,82 @@
+#+title: C1506 · When does a retained key count as a retained record?
+#+date: 2026-12-13
+
+* Decision for attention-subset-cost
+:PROPERTIES:
+:ID: org:01a26fd9-8fc8-7564-86e1-6f31e819e84f
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+One additional primary source, zero read at full text depth. This
+is a partial positive comparison. Use it with [[file:streaming.org][ten streaming checks]]
+and [[file:../C1494/comparison.org][five earlier comparisons]], which overlap. Do not sum the counts.
+
+Take two records with the same zero key and values zero and one.
+The target is one half for every query. A single retained original
+always returns zero or one. Allow the stored value to be recomputed
+and a single key now suffices exactly. With identical keys the
+exponential Gram matrix consists of ones. Choosing one pivot gives
+a Nyström row W=(1,1), so WV=1 and W1=2. The output is one half
+and lies inside the clipping interval. This is the algebra of the
+compression step with one pivot supplied. It assumes no particular
+automatic rank or temperature selection on degenerate inputs.
+
+Tobias Schröder and Lester Mackey, [[https://arxiv.org/abs/2602.10056v2][WildCat]], preprint v2, 1 June
+2026. Depth partial. Consulted the abstract, §2.1 factorization,
+Nyström formula, Algorithm 1 and Theorem 1 statement, Algorithms 2–4
+in part, and the opening of Theorem 2. In particular Algorithm 2
+returns selected keys with WV and W1. Algorithm 3 uses these for
+the numerator and denominator and clips the answer. Credit this
+as a compressed representation using selected keys. The output
+definition alone does not enforce the original-pair restriction.
+
+* Claim decisions
+:PROPERTIES:
+:ID: org:01a26fd9-8fc8-7564-86e1-6f301fb0db69
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+1. Credit positive finite selection to the [[file:../C1494/comparison.org::*What finite positive cubature already gives][cubature result]].
+   Locate the work in deriving output constraints and matching
+   necessity. Treat the logarithmic scale as having precedent.
+2. [[file:../C1494/comparison.org::*Kernel thinning and a lower bound that survives reweighting][Cohen]] already gives a weighted obstruction at zero. Preserve it.
+   The growing-support question fixes dimensions and radius, then
+   drives uniform error down. Check further weighted results before
+   claiming precedence for a sharp coefficient. The [[file:streaming.org::*How far the transfer reaches][bit transfer]]
+   is conditional and should stay distinct from the fixed-dimension proof.
+3. Use [[file:streaming.org::*Comparators closest to eviction][Haverbeck et al.]] for the distinction between live and final
+   atoms. The hidden event here is an input suffix. The query set
+   stays fixed. Cite the irreversible models there before presenting
+   the [[file:streaming.org::*A diagnostic for the comparison][equal losses]] and the price of eligibility.
+4. No priority verdict. Next check weighted exponential-kernel
+   quadrature and direct ratio approximation, then trace citations
+   by version. No exhaustive index, full proof or forward-citation
+   check in this pass. No deployment or throughput conclusion.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a26fd9-8fc8-7564-86e1-6f2f07e19a66
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+13 December. Web search, default text and metadata, no date filter.
+Screened returned title and URL entries for original-pair retention,
+simultaneous softmax approximation or positive quadrature. Counts
+include repeats. The first two strings ran together (20 entries),
+then the last two individually (8 and 6 entries). Discovery results
+alone carry no evidentiary weight.
+
+- softmax attention weighted coreset fixed dimension optimal size subset query oblivious Taylor moment matching lower bound attention
+- weighted subset softmax attention coresets optimal log log epsilon bounded dimension exponential kernel quadrature attention 2026
+- "weighted" "coresets" softmax attention reweight positive weights subset compression fixed dimension site:arxiv.org
+- attention softmax KV cache "moment matching" coreset quadrature positive weights site:arxiv.org
+
+Two adjacent leads left at search-result depth, [[https://arxiv.org/abs/2611.06055][arXiv 2611.06055]]
+and [[https://doi.org/10.3390/math14234345][10.3390/math14234345]]. No inference from either. The two
+earlier coreset papers are covered in the linked passage record.
+The new read came from the weighted-construction reference in
+[[https://arxiv.org/abs/2609.06327v3][Cohen v3]], related work and bibliography [30], partial, cache
+=arXiv:2609.06327=, hash recorded in [[file:streaming.org][entry 10]].
+Direct arXiv metadata and [[https://arxiv.org/pdf/2602.10056v2][versioned PDF]], local text and layout
+extractions, key =arXiv:2602.10056=, SHA-256
+=1e25bf09e2ddd465107eb068f44c4153b2bf1f51c087e0a8af6dc800f8b09403=.
