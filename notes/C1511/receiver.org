@@ -1,0 +1,123 @@
+#+title: C1511 · A sign the noise cannot change · 13 December 2026
+
+* One bounded statistic for the two channels
+:PROPERTIES:
+:ID: org:01a2708a-26ce-74d9-be2a-c816cbd12772
+:ADDED: [2026-12-13 Sun 10:53]
+:END:
+For the [[file:direct.org][worked pair]] take the observed squared envelope H.
+Compute
+\[
+             W=f(-27H/20),\qquad f(w)=\sum_{j\ge0} w^j/(j!)^2 .
+\]
+The angular representation in [[file:settings.org][the receiver proof]] gives |W|≤1.
+At z=27/20 the expectation is
+\[
+ E W=e^{-\tau z} f(tz^2)\prod_i f(-zx_i).
+\]
+For every finite independent centered Gaussian noise covariance
+the first two factors are strictly positive. They change how
+hard the sign is to measure, never which sign occurs.
+
+Channel A gives a positive expectation. Channel B gives a
+negative expectation. Thus the sign alone distinguishes the two
+path lists even without assuming their specially matched noise.
+It does not test an arbitrary three-path channel at threshold 1/2.
+
+Here are strict margins for the matched pair plus 0≤v≤1.
+On [0,1.51] the derivative of f(−x) in x is at most −1+x/2
+by the alternating series, hence negative. For A the two unit
+powers give the same factor, bounded below by
+\(1-1.35+1.35^2/4-1.35^3/36>.036\).
+For B we have zb<.92 and 1.5<zc<1.51 by the [[file:direct.org::*Hand bounds for the difference][algebraic brackets]].
+The cubic lower sum at .92 exceeds .26. The quartic upper sum
+at 1.5 is below −.02. As τ≤8, exp(−τz)≥exp(−10.8)>1/60000
+(use e<2.72 and exp(.2)>1.2, so 2.72^11/1.2<60000), while f(tz²)≥1. Both
+absolute expectations therefore exceed 2·10^(−8).
+
+For example an absolute radius 10^(−8) suffices to read the sign.
+With independent draws and exact arithmetic N=6·10^16 suffices
+for a wrong-sign probability below .05 by variance ≤1 and
+Chebyshev. This is a conservative sufficient count. The
+[[file:sampling.org][Laguerre statistic]] gives a better explicit count if the
+noise family is specified. For unbounded noise, the sign is
+still exact at population level but the margin can tend to zero.
+
+* A Stieltjes control at the same threshold
+:PROPERTIES:
+:ID: org:01a2708a-26ce-74d9-be2a-c81509ef9998
+:ADDED: [2026-12-13 Sun 10:53]
+:END:
+Use the same two rows and range of v. The following deliberately
+large setting gives a certified comparison point. It does not
+optimize over settings. For s=4096,
+\[
+             500<s^6(R_A(s)-R_B(s))<1200,\qquad
+             R(s)=E[s/(s+H)].
+\]
+Strip off independent common Gaussian covariance (2.3+v)I₂.
+The residual laws exist since the original smaller eigenvalues
+exceed 2.3 by the bounds on t and the trace. Their mean power
+is 3.4. Their moments through five agree and their sixth gap is
+still g by the common exponential factor. Write U_j for their
+power moments and Δ for A minus B. Then
+\[
+ |\Delta U_7|\le49(3.4)g+(7!)^2 |b_7|\,|\Delta P_7|<450000 ,
+ \qquad U_8<1.6\cdot10^9 .
+\]
+Indeed in exponentiating the log series the only lower-order
+difference entering degree seven is the sixth times the first.
+Here |b₇|<.011 by the [[file:../C1501/upper.org::*Eight real directions][coefficient recurrence]], and |ΔP₇|<1
+by the bounds on b,c. For the eighth use [[file:direct.org::*Scale, tolerance and unknown added noise][the exponential bound]]
+with μ=3.4 and t<.145, so the exponential factor is below 2.1.
+
+In the [[file:../C1527/signal.tex][Gaussian integral]] for R put r=st, h=4.6+2v,
+q=r/(s+hr). After subtracting the two residual Laplace transforms,
+expand through degree seven. The sixth term contributes
+\[
+ g\int_0^\infty e^{-r} r^6 (1+hr/s)^{-7}\,dr/6!
+\]
+to the scaled gap. Its multiplier lies between 1−49h/s and
+one by convexity. The seventh and remainder cost at most
+450000/s and 3.2·10^9/s² respectively by the alternating
+Taylor remainder at nonnegative arguments and the gamma integrals.
+With 885<g<904 these bounds prove the comparison.
+
+For known v, absolute radius 250/s^6 suffices, while 600/s^6
+allows overlap. For unknown v use the clipped first moment μ
+and the midpoint at that mean. Its slope is at most 1/s.
+Indeed differentiation in μ adds the Gaussian heat generator
+one quarter of the planar Laplacian, by differentiating the
+density and integrating by parts. Applied to s/(s+|y|²)
+it gives s(|y|²−s)/(s+|y|²)^3. Thus e_R+e_μ/s≤250/s^6
+suffices including midpoint error in e_R. With empirical
+readings on the same iid data the RMS error of the centered
+statistic is ≤(1/2+√101/s)/√N. For example
+N≥20(0.51 s^6/250)² suffices for wrong-sign probability
+below .05. This pessimistic guarantee supplies no necessary
+sample count and no verdict about optimized settings.
+
+* Opus handoff and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2708a-26ce-74d9-be2a-c814628dc5ff
+:ADDED: [2026-12-13 Sun 10:53]
+:END:
+Ask whether the third path is reportable for these two candidates.
+Keep the threshold at 1/2. First show five identical readings.
+Then let the user change the common noise. Show the raw sixth
+gap beside its growing error bars, and the sign of the bounded
+statistic beside its shrinking margin. Keep zero visible. Use
+a separate switch for the deliberately large Stieltjes setting
+whose two readouts can round to the same value. Show uncertainty
+when intervals touch. Distinguish evaluating population formulas
+from averaging data. Give the exact input, arithmetic precision
+and sample assumptions for each result.
+
+The product explains the sign reversal. Repeated equal paths
+contribute a square while a single longer path falls across a
+zero. An implementation can batch independent powers but must
+price bounded-function evaluation, cancellation, reductions,
+precision fallback and midpoint calculation. No observed speed
+or field-trace claim. Best finite settings and sample constants
+remain open. This paired example is separate from the threshold
+one interior guide and the universal identification count.
