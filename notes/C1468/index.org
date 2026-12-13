@@ -63,3 +63,7 @@ The assembled paper at 5ec24bccd received an independent [[file:cold-report.org]
 (minor revision) and [[file:calibrated.org][calibrated reading]]. The [[file:2026-12-12-release.org][disposition and validation record]]
 closes the comments at 461c69000. Both theorems and the approved scope
 stand. Seven-page clean rebuild and scoped audit passed.
+
+[[file:2026-12-12-release.org::*Verified local release][Local release verified]]. Mirror =~/src/math-papers/punctured-conic-reconstruction=
+at 477bd70, local tag =v0.1.0=. The [[file:../../papers/punctured-conic-reconstruction/main.pdf][paper]] and [[file:../../papers/punctured-conic-reconstruction/README.md][README]] are ready for
+Tavis. No publication or DOI. Portfolio and routing remain with the parent.

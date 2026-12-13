@@ -135,3 +135,27 @@ excluding every such pair. The erasure radius and minimum constants
 also remain open. The missing-frequency argument proves sufficiency,
 and the degree obstruction bounds fixed tests only. No claim of
 sharpness for the threshold and no new task allocated.
+
+* Verified local release
+
+Review record 049445ccf precedes materialization from 461c69000.
+Final disclosure diffs against the standard TeX and README were empty.
+The scoped exporter plan, audit, materialize and verify succeeded.
+The local standalone root is
+=/home/tavis/src/math-papers/punctured-conic-reconstruction=.
+The twelve expected files were present. All ten manuscript-tree files
+matched the authority byte for byte. The other two are the exporter's
+provenance and manifest. The canonical SHA-256 computed from the sorted
+authority path and hash records agrees with the export verification.
+
+- Content =f5f66f714ff2401457a90e28f23f2b06565b16c1e39ad8fd3ce74dfbf5a6e73a=
+- PDF =778f0a1a49c57761031f0fe26f93c9dd01a8dcd0e9fa9f91d149fc483f3ff55c=
+- Mirror main and lightweight unsigned local tag =v0.1.0= both resolve
+  to =477bd70f77a58321c461fb96c09ff4496361e133=.
+- Origin =git@github.com:tavisrudd/punctured-conic-reconstruction.git=.
+
+Clean standalone tree before and after =make check=. The recreated
+seven-page PDF has the recorded hash. The tracked PDF compares equal
+to the authority. Rechecked the tag and twelve tracked paths with
+=python3 papers/scripts/export-paper-repos.py verify --root ~/src/math-papers/punctured-conic-reconstruction=.
+No SSH, push, public release or DOI. Tavis retains those decisions.
