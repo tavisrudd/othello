@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1526
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks which results combine and what the combinations add
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27014-6704-7304-9497-3ee840d787b6
+:ADDED: [2026-12-13 Sun 08:45]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:45]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1526 — Chains across the algorithm targets and Bayesian results
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27014-6704-7304-9497-3ee76b01a581
+:ADDED: [2026-12-13 Sun 08:45]
+:END:
+
+Chains across the algorithm targets and Bayesian results
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27014-6704-7304-9497-3ee6dae24d9a
+:ADDED: [2026-12-13 Sun 08:45]
+:END:
+
+Private comparison under notes/C1526/ and a link in notes/main/sequence.org. No product work.
+
+* TODO Chains across the algorithm targets and Bayesian results
+:PROPERTIES:
+:ID: org:01a27014-6704-7304-9497-3ee53a844b00
+:ADDED: [2026-12-13 Sun 08:45]
+:END:
+
+Map compatible inputs, proof limits and high-value tests for the seven targets and nearby candidates including C1524 and C1525. Rank and close after checking the strongest chains.
