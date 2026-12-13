@@ -1,0 +1,99 @@
+#+title: C1512 · projective-block-recovery · Evidence and editorial decisions
+#+date: 2026-12-13
+
+* Review scope
+:PROPERTIES:
+:ID: org:01a271b2-4a32-74cf-a79c-e6f05530d92e
+:ADDED: [2026-12-13 Sun 16:17]
+:END:
+
+[[file:charter.org][Approved brief]] and [[file:../C1502/brief.org][inherited checklist]]. First assembly 2711c8d72,
+revised manuscript e592f14f4. Both PDFs frozen in Git. The
+[[file:../../papers/projective-block-recovery/main.pdf][thirteen-page paper]] makes the same oracle available to the
+competing readers. Fixed field size controls the constants.
+Private [[file:comparison.org][source comparison]] and [[file:constants.org][counter and constant checks]].
+Use [[file:two.org][the two-batch extension]] for precision. The older account
+of extra batches in the comparison applies to the unanimity
+algorithm alone.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a271b2-4a32-74cf-a79c-e6ef73f7de1d
+:ADDED: [2026-12-13 Sun 16:17]
+:END:
+
+All mathematical statements are proved in the text. No Lean claim,
+machine enumeration, measured timing or external decoding theorem.
+The five-counter attribution credits the earlier rule and the article
+includes its proof. The four other citations situate the question
+using the checked passages. No literature absence inference.
+
+- thm:access · [[file:../../papers/projective-block-recovery/main.tex][opening]] and [[file:../../papers/projective-block-recovery/limits.tex][converses]]. A cap on every transcript
+  and complete fixed records. Erasures discovered by probing for
+  B/3. Replacements alone suffice for B/6. See [[file:../C1502/access.org][couplings]] and
+  [[file:../C1502/confidence.org][confidence proof]]. prop:verification changes the output contract.
+- lem:plane, lem:plane-distance, lem:votes, lem:extract, prop:star ·
+  [[file:../../papers/projective-block-recovery/planes.tex][local proof]]. Preserve the exceptional projected plane, erasures
+  in zero quotients and the cyclic triple bound. [[file:../C1502/patch.org][Underlying proof]].
+- prop:integration · [[file:../../papers/projective-block-recovery/records.tex][heights]], [[file:../../papers/projective-block-recovery/integration.tex][diagonal gluing and two joins]].
+  The target list alone suffices only after correcting its records.
+- prop:lift · [[file:../../papers/projective-block-recovery/lift.tex][precision]]. Original frame, normalized pivots, coefficient
+  records and a correct prefix. The [[file:../C1502/lift.org][earlier lifting note]] and
+  [[file:../C1502/brief.org::*Provisional writing comparisons][distance argument]] are internal derivations reproved in the text.
+- lem:sample, lem:threshold, lem:overlap · [[file:../../papers/projective-block-recovery/batches.tex][two batches]].
+  A sample of distinct planes, the same raw fault event across
+  digits and degree control at fixed heavy points cover all future
+  uncertainty without conditioning on the first failure.
+
+* Independent cold reads and calibrated decisions
+:PROPERTIES:
+:ID: org:01a271b2-4a32-74cf-a79c-e6ee42b3cb91
+:ADDED: [2026-12-13 Sun 16:17]
+:END:
+
+Both fresh Astra readers independently read the entire 2711c8d72
+assembly, README and PDF before seeing the charter or prior work.
+Mathematical review used the rendered text and pagination. Literary
+review inspected the rendered pages at overview scale. Both inferred
+whole-message query complexity at the correction radius. Both
+identified the heavy-pencil overlap and the use of one event over
+all digits, and kept bit cost and promise testing separate. Both
+confirmed fit after seeing the brief and comparison. Neither made
+a priority assessment.
+
+Mathematical recommendation · No required changes. Checked the
+full proof, score thresholds, ties, smallest dimension, frame
+perturbations, confidence and verification. The calibrated reader
+also checked [[file:finite.org][the finite two-batch calculation]] independently by hand,
+including the distinct-sample exponential bound and both caps.
+
+Literary recommendation · Minor revision. Structure, clarity,
+precision and rhythm 8/10. Spine, elegance, mathematical surprise
+and economy 9/10. Protect the opening discrepancy, prefix simulation,
+binary explanation, combined-score limit, cyclic triples, unknown
+heavy points and closing verification comparison.
+
+The managing decision was four surgical edits. All resolved by
+the coordinating authoring agent at e592f14f4.
+
+1. L1, moderate navigation friction. The end of prop:integration
+   now points first-order readers past the ring argument and gives
+   the line-cost invariant. Preserve the shared digit proof.
+2. L2, minor. Define block once at the start of the plane section
+   so the reader can count records without changing units.
+3. M1 and L3, minor and duplicate. The example after
+   lem:plane-distance supplies the change. Corrected the decoder
+   reference and retained the frame and last-digit pointers.
+4. L4, minor. Bound coverage probabilistically in the abstract,
+   README and metadata. Leave the unconditional read cap intact.
+5. C1, scope. Keep the 35-record example with the guide and
+   [[file:../C1502/opus.org][worked case]]. It uses the scan branch and cannot demonstrate the
+   asymptotic gap. No example-specific title or abstract.
+
+The two reads were followed by separate calibrated replies.
+No new theorem or substantial reorganization followed cold review.
+No second blind preference trial for these four local edits.
+Compared the two 13-page renderings page by page at overview
+scale. Page 2 retains the theorem and the split vote rule is
+readable. No floats or unregistered numbered displays. The
+authority build passed the warning gate. See final checks below.
