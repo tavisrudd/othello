@@ -129,3 +129,33 @@ full-size image PDF links, mathematical alt text, order, cover and
 thumbnail strip. Local Firefox with Pandoc GFM at 1120 and 390 px
 loaded 19 images. Tested nine jumps and returns from both folded
 and open states at both widths. No public summary or export.
+
+* Independent guide disposition
+:PROPERTIES:
+:ID: org:01a26ef8-52b4-75aa-9813-68a11cab97cc
+:ADDED: [2026-12-13 Sun 03:34]
+:END:
+
+[[file:astra-guide.org][Astra's report at 0a8b472e9]] accepts a6c5f8085 after unaided reading
+and calibration. The reviewer recovered the loss and rank checks,
+the graph construction, projection monotonicity and the every-order
+binary obstruction. All four clarifications accepted.
+
+- Plate 5 now prints dim A = dim C = w at the equality case.
+- Plate 7 gives the successive difference q^j−1 of N_j−j.
+  Its closing inequality explicitly assumes an inclusion-minimal
+  purchase, keeping the factor two tied to plate 6.
+- Plate 9 states why projecting away padding still leaves an order
+  of the six original rows. Interleaving cannot avoid the obstruction.
+
+Reran update and isolated check. PDF and ten PNGs reproduced byte
+for byte. Inspected the three changed plates in colour and grayscale.
+The other seven PNGs are unchanged. Verified all 18 panel labels,
+metadata, language, A4 dimensions, private footers, page numbering,
+accordion idempotence and relative links. Firefox again passed all
+nine jumps and returns from both fold states at 1120 and 390 px.
+Approximate alphabetic prose tokens excluding figures, commands
+and formulae went from 2210 to 2225. Revised PDF SHA-256
+=1e7ce14b02ee3db9e35a91c34b5f4ea2402be62f7727a8a683cc62faebd516e6=.
+No outstanding guide issue. The approval concerns this private
+singleton argument only.

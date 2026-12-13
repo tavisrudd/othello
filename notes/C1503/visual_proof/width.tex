@@ -330,7 +330,7 @@ most $w+1$ since $a,u$ determine $c$, and $c,u$ determine $a$.
 \draw[solidline,->] (2.61,3.52)--(4.74,3.52);
 \draw[solidline,->] (7.18,3.52)--(8.45,3.52);
 \node at (2.02,2.45) {$A$}; \node at (6,2.45) {$W$};
-\node at (9.98,2.45) {$C=A$};
+\node at (9.98,2.45) {$C=A,\quad\dim A=\dim C=w$};
 \node at (6,1.1) {$\phi\ne0,\qquad 1+\phi(v)\ne0$};
 \end{fig}
 \captionline{In the equality case all pairs $(a,u)$ and $(c,u)$
@@ -464,9 +464,10 @@ Continue until every joining line is full. The union of the
 remaining directions with zero is closed under addition, so
 it fills the span. In final dimension $j$ only zero avoids all
 points. Hence $j\ge\tau$. Write $N_j=(q^j-1)/(q-1)$.
-We have $L-s\ge N_j-j\ge N_\tau-\tau$.
+The quantity $N_j-j$ increases by $q^j-1$ from $j$ to $j+1$.
+Thus $L-s\ge N_j-j\ge N_\tau-\tau$.
 \end{panel}
-\takeaway{Since $s\ge\tau$, the original rank satisfies $r=l-s\ge2L-s\ge2N_\tau-\tau$.}
+\takeaway{For an inclusion-minimal purchase, $s\ge\tau$ gives $r=l-s\ge2L-s\ge2N_\tau-\tau$.}
 
 \plate{8}{THE REVERSE CONSTRUCTION}{Can every point have exactly one partner?}
 {For any $d\ge1$, write down every projective direction in $\F_q^d$ twice. Use one representative $p_i$ twice for each pair.}
@@ -571,7 +572,8 @@ The prefix through $i$ and the suffix from $j$ both sum to zero.
 \captionline{The prefix needs four positions, so $i\ge4$.
 The suffix needs four, so $j\le3$. Yet $i\le j$ in any ordering.}
 \gap
-Thus the binary example also forces width two. For a given rank
+The binary example forces width two. Even with padding,
+projection leaves some order of these six rows. For a given rank
 $r>0$, take the largest $d$ with $2N_d-d\le r$ on plate 8.
 For the upper bound, drop dispensable rows from an optimum at
 no added cost. Plates 3 and 7 give width at most $d$.
