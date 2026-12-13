@@ -90,7 +90,7 @@ theorem, using monotonicity in the allowed budget.
 :ADDED: [2026-12-13 Sun 10:18]
 :END:
 
-Write B_∞ for the [[file:2026-12-13-transition.org][known-law profile]] with argument L=Vλ
+Write B_∞(λ)=B(Vλ) for the [[file:2026-12-13-transition.org][known-law profile]] with argument L=Vλ
 and λ_∞=F^{-1}(1−α)/α for its inverse. At λ_∞ the
 [[file:2026-12-13-sharp-gap.org][positive deficit bound]] gives a shortfall at least c/C for
 C≥2. The continuity inequality above implies
@@ -109,7 +109,7 @@ fixed A suffices for all large C. This proves the order.
 :END:
 
 Both inputs strictly help. The slope uses precisely the optimal
-common mass and the linear certificate value. The premium order
-requires the uniform-in-budget upper comparison, while the lower
+common mass and the linear certificate value. The upper premium bound here
+uses the uniform-in-budget upper comparison, while the lower
 bound uses just the known-law crossing. The constant of the
 premium remains open. No implementation or priority claim.

@@ -147,3 +147,48 @@ for fixed tolerance. The two certificates price the unresolved
 tail and grid instead. How finely one must resolve rings in
 practice, certified normal-tail costs, and any hardware benefit
 remain open.
+
+* Can the shells beat every single ball?
+:PROPERTIES:
+:ID: org:01a2706b-7e56-7792-8a0f-bd6298bcb5a5
+:ADDED: [2026-12-13 Sun 10:20]
+:END:
+
+For a matched control use the best constant density on a centered
+ball, over all radii. At each radius take the greatest feasible
+height. The objective is monotone in that height. For C=1 this
+control is optimal. For C>1 it is strictly worse. Indeed its
+score is continuous in positive radius by L¹ continuity, tends
+to zero at zero by the mass constraint and at infinity by the
+vanishing height and Gaussian domination. Thus its supremum is
+attained. Equality would contradict [[file:2026-12-13-shells.org][uniqueness and the support theorem]].
+
+To certify the strict difference, order the input shells from
+inside to outside. For every prefix ending at index j put
+\[
+ h_j=(1/\lambda+\sum_{l\le j}V_l)^{-1},\qquad
+ P_j=\sum_i\min(p_i,h_j\sum_{l\le j} A_{il} V_l).
+\]
+The best ball score is at most
+\[
+               \max_j P_j+E+Q+\lambda\max_j V_j.
+\]
+In fact radii above S can be cut back to S at cost Q in the
+upper argument and the inside height only increases on replacing
+it with the saturated one. For an intermediate radius round down
+to the preceding shell boundary, including radius zero with
+score zero. The deleted part costs at most λ times its volume
+and the retained height can only increase. Group the resulting
+prefix as in the upper certificate. Conversely each prefix attains
+at least exp(−D)P_j−E. Thus comparing the unrestricted lower
+certificate with this upper bound can establish a strict gain
+over all single balls. With exact optima and sufficiently accurate
+enclosures a positive gap will eventually be resolved for any
+fixed C>1, refining the grid after the tails are controlled.
+
+All prefix scores together cost O(IJ) operations and O(I)
+accumulator storage by visiting each input column once. No extra
+optimizer is needed for this control. With intervals use upper
+p_i, V_l and A_il and an upper bound on h_j from lower bounds
+on its denominator in the upper certificate. An unresolved
+comparison is a legitimate outcome at a chosen work limit.
