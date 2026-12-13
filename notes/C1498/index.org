@@ -1,0 +1,51 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1498
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480 release and Ergodis C1685. Establish the mathematical guarantees and usefulness of the two Packet IV methods separately.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e78-bf6e-757d-878c-a64a50264104
+:ADDED: [2026-12-13 Sun 01:15]
+:END:
+#+title: C1498 — Validate prime-power digit extraction and positive resummation for skewness
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e78-bf6e-757d-878c-a6495788fdcd
+:ADDED: [2026-12-13 Sun 01:15]
+:END:
+
+[[file:../C1480/release.org][Release tree]] · [[file:~/src/ergodis-private/notes/C1685/index.org][Ergodis C1685]].
+[[file:../C1445/2026-12-12-flajolet-packet-triage.md][Packet IV and prior checks]]
+· [[file:../C1445/2026-12-12-skewness-peaks-evidence.org][skewness-peaks evidence]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e78-bf6e-757d-878c-a6483d2acfca
+:ADDED: [2026-12-13 Sun 01:15]
+:END:
+
+Own notes/C1498/ only. Private proof and review work. Do not edit
+Ergodis or its demos. No manuscript before author scope approval.
+Do not assume a dedicated paper, priority, deployment or speedup.
+
+* TODO Validate prime-power digit extraction and positive resummation for skewness
+:PROPERTIES:
+:ID: org:01a26e78-bf6e-757d-878c-a647c04d4aaf
+:ADDED: [2026-12-13 Sun 01:15]
+:END:
+
+Check the digit argument, state complexity and prime restrictions
+separately from the real integral. Prove or delimit what positive
+quadrature certifies. Find small analytic controls. Assess whether
+each is a paper result or a supporting algorithm only.
+
+Obtain an independent mathematical review for proof results. Record
+evidence, limits and disposition. For a paper candidate propose a
+calibrated charter and visual argument. Give Opus a concrete example,
+controls and a reason to stop if the use case fails.
