@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1493
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated statistics release and Ergodis C1683. Distinguish block inference, output and perturbation.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e5e-43d5-704f-af65-871e7b278f34
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 01:00]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1493 — Certify exact and approximate quotient filters for hidden state models
 #+date: 2026-12-13
