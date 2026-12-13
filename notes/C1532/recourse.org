@@ -75,13 +75,14 @@ expires. These are explicit outcome assumptions. The hard rule
 still holds in every branch, including an incorrect report.
 
 Put p=Pr(H=1 given R). Success saves 1/64 in the heavy case and
-loses 1/64 in the light case. Thus request exactly when
+loses 1/64 in the light case. For expected loss prefer a request when
 \[
           p q_1-(1-p)q_0>64c,
 \]
 where c is the incremental decision cost in loss units, with
-ties indifferent. For the original hard loss tolerance check
-dispatch costs separately if c enters the hard objective.
+ties indifferent. This treats c as separate from the hard
+dispatch budget. If c counts toward that budget, a possible
+heavy failure already exhausts its slack and rules out c>0.
 With a half prior and report sensitivity and specificity both
 3/4, a positive report gives p=3/4. For c=0 and both success
 rates 3/4, request. If instead q₁=1/4 and q₀=1, the same report
