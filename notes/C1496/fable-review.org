@@ -161,3 +161,89 @@ I verified the changes to proof.org at 032753402. Part A now supplies
 links the example and defines failure and tie conventions. The
 minimum-norm choice is unique by convexity of the minimizer set and
 strict convexity of squared norm. This resolves my minor comments.
+
+* Directed follow-up on certificate.org at cd03390bf
+:PROPERTIES:
+:ID: org:01a26e86-4610-77b5-947c-4cf254cc9417
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+This is a separate review of the new acceptance test against proof.org
+at 032753402. I checked the deterministic implications and their
+statistical interpretation. I assume a valid certified curvature bound
+and rigorous enclosures. I have no implementation or acceptance-rate
+evidence.
+
+** Radius and geometry
+:PROPERTIES:
+:ID: org:01a26e86-4610-77b5-947c-4cf154f98939
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+The absolute-value map is 1-Lipschitz. The event in proof G therefore
+bounds the gradient error componentwise by d, and orthogonal projection
+cannot increase its Euclidean norm. Summing the inequality
+(u_i+u_j)²≤2(u_i²+u_j²) over weighted edges gives exactly the claimed
+2 max d_i Hessian loss. A displacement of norm R changes each log edge
+coefficient by at most 2R on nonzero edges. Zero edges remain zero.
+Integrating the resulting lower curvature bound yields a strictly
+positive directional derivative at distance R. A stationary point on
+that ray at or beyond R would violate convexity. The true balancing
+point is stationary on the entire zero-sum space even when some gains
+attain the extremes allowed in the original optimization.
+
+The difference between the true balanced entry and B is the sum of
+a rescaled empirical error and a change in multiplier on B. Their
+bounds add to the stated L_{ij}. The interval for each magnitude
+contains β|k_r|. Thus merging by overlap preserves whole relations.
+The uniform-radius gap rule has the same no-splitting property.
+Invariant operations on these classes still produce unions of relations.
+Only A_0 has degree seven among such unions. A hit certifies the
+geometry regardless of the diameter, and no hit permits abstention.
+
+** Continuous parameters and coverage
+:PROPERTIES:
+:ID: org:01a26e86-4610-77b5-947c-4cf0c2aeda88
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+The strict S-edge test excludes sign errors on the selected connected
+graph. Both global choices give identical products of vertex signs.
+The signed row identity encloses β in every row interval and β≤1.
+A strictly positive lower endpoint makes all divisions legitimate.
+The gain intervals follow from |g_i|=√β exp(−z_i^*). Intersections
+over pairs and interval evaluation of the affine inverse preserve
+the true values even though the intervals share observations. The
+correct orientation survives both endpoint and ordered triple tests
+because its population sum is 2376/169. The gain product intervals
+avoid zero in either orientation. No test requires selecting a
+unique orientation when the evidence is inconclusive.
+
+Every implication holds simultaneously for every candidate and radius
+on the same raw moment event. This proves the unconditional false
+certificate bound for a fixed panel size. It gives no bound on error
+conditional on acceptance or under unrestricted optional stopping.
+
+** Limit and verdict
+:PROPERTIES:
+:ID: org:01a26e86-4610-77b5-947c-4cef408f2fb9
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+For a fixed model the limiting curvature is positive. If the residual
+on the left of (1) is q, radii √q+t tend to zero and eventually work
+since q/(√q+t) tends to zero. Then L tends to zero. With fixed weights
+the distinct true magnitudes have a positive gap whenever there are
+at least two, giving the stated eventual separation.
+
+Minor clarification for lines 125–130. Specify fixed weights as well
+as fixed gains for the separation sentence. A sequence of weights can
+approach a collision, as in the transfer in opus.org. Even then, two
+overlapping intervals put their true magnitudes within 4L. Contracting
+each true relation gives at most five steps per simple path, hence
+component diameter at most 20L/β in |k_r| units. For fixed gains this
+eventually falls below 0.01, enough for D–E without distinct classes
+ever separating.
+
+Accept the certificate with this clarification of the limiting regime.
+The finite-panel guarantee is unaffected.
