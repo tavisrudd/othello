@@ -171,3 +171,28 @@ the only changed pages. After label substitution and whitespace
 normalization all text after page 1 matches the previous PDF.
 Private PDF SHA-256
 dac164a7235bc61a6dd128339998cfb46fcd2ae09d5f288383742cad8e5e7fb4.
+
+* Manuscript source · ce1711ce8
+:PROPERTIES:
+:ID: org:01a270f8-3758-76ce-b064-a18474d2d9a1
+:ADDED: [2026-12-13 Sun 12:54]
+:END:
+The [[file:../../papers/attention-subset-cost/main.tex][manuscript]], [[file:../../papers/attention-subset-cost/main.pdf][12-page PDF]] and [[file:../../papers/attention-subset-cost/README.md][README]] now live under
+=papers/attention-subset-cost/=. Edit there. Keep private assembly
+6e3bff158 as the comparison copy. The [[file:brief.org][approved brief]] and the
+[[*Reader route and evidence][claim and source map]] remain in force. Title, abstract and first
+example follow the 13 December scope decision.
+
+The four proof inputs match byte for byte. Extracted body text
+from the abstract to the end of §4 matches after ignoring running
+heads, feet and whitespace. Checked rendered first and last pages.
+The standard disclosure and README copy match =phasor-moments=.
+Navigation, manuscript metadata and pinned make check passed.
+PDF SHA-256
+73cb533f727d1d8c3537841f16f904216a5ed0be4c3011aa0d073e0fd07e6e63.
+
+Still open before first export · align the visual companion with
+the full scope, finish the attribution and release review on the
+assembled version, then register, verify and synchronize. No new
+publication, identifier or public performance claim. The portfolio
+checker passes with the existing released set.

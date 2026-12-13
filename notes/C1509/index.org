@@ -68,8 +68,8 @@ the count range and 64-bit divisor qualifications.
 
 [[file:attention-subset-cost.pdf][Private assembly · 12 pages]] · [[file:attention-subset-cost.tex][source]] · [[file:2026-12-13-review.org][two cold reads, revisions and validation]].
 Cold 0dbb30d6a, revised 615f9c7ce, final rounding 2e8d1ffe7.
-Private review passed. Tavis approved the scope on 13 December. Align the guide
-with the approved scope. Keep all measurements with Opus.
+Use [[file:../../papers/attention-subset-cost/main.pdf][the assembled manuscript]] at ce1711ce8 and the [[file:2026-12-13-review.org::*Manuscript source · ce1711ce8][remaining release checks]].
+The private copy is frozen. Keep measurements with Opus.
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:
