@@ -56,4 +56,7 @@ heights. One can recover deterministically by applying
 Proposition~\ref{prop:star} to every determining line and integrating.
 All stars together cost at most $B$ distinct reads and
 $U t\,\mathrm{poly}(q,r)=B\,\mathrm{poly}(q,r)$ field operations.
-The next question is how to avoid reading most of these stars.
+For the first-order problem one can go directly to
+Section~\ref{sec:batches} to see how to avoid reading most stars.
+For lifted points we first need one fact about precision. At each
+digit the fault cost on a line is at most its original cost.

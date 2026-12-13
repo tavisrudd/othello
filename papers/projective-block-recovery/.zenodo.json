@@ -1,0 +1,23 @@
+{
+  "title": "Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius",
+  "description": "We study the number of records needed to recover a whole message from a corrupted array indexed by the lines of a finite projective space. Each record measures how the lifted points on one line depart from linearity. For a fixed field and U points, we prove that two batches of randomized reads suffice with O(U) probes at the full unique decoding radius. Both fixed randomized lists and deterministic adaptive strategies require Ω(U²) probes for the same success probability of two thirds. With probability at least two thirds, the first inconclusive local vote, if any, identifies enough lines to cover every later request for data. The bounds hold at every finite precision when a probe returns the complete record. Deciding whether the input meets the fault promise requires order U^2 probes even with randomized adaptation.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "query complexity",
+    "adaptive decoding",
+    "finite projective geometry",
+    "block errors",
+    "erasures"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

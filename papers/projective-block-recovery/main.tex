@@ -21,8 +21,8 @@ from linearity. For a fixed field and $U$ points, we prove that two
 batches of randomized reads suffice with $O(U)$ probes at the full
 unique decoding radius. Both fixed randomized lists and deterministic
 adaptive strategies require $\Omega(U^2)$ probes for the same success
-probability of two thirds. The first inconclusive local vote locates
-a set of lines that covers every later request for additional data.
+probability of two thirds. With probability at least two thirds, the first inconclusive local vote, if any,
+identifies enough lines to cover every later request for data.
 The bounds hold at every finite precision when a probe returns the
 complete record. Deciding whether the input meets the fault promise
 requires order $U^2$ probes even with randomized adaptation.
