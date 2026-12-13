@@ -73,7 +73,8 @@ $v_{I,0}=0$. These facts persist in the convex hull, so $A>0$.
 The minimizing v is unique by strict convexity. Along each segment
 from v towards $v_I$ the squared norm cannot initially decrease.
 Consequently $\langle v,v_I\rangle_w\ge A$, with equality on every
-vertex used with positive weight in a convex representation of v.
+$v_I$ used with positive weight in a convex representation of v.
+Indeed the corresponding weighted average of the left sides is A.
 
 * A predictor attaining the coefficient
 :PROPERTIES:
@@ -147,7 +148,7 @@ interpolation equations gives
  \left.\frac{d}{d\lambda}c(P_{I,\lambda})\right|_0
    =\langle v,v_I\rangle_w .
 \]
-Each cost is analytic nearby. Thus $G=1+A\lambda+O(\lambda^2)$,
+Each cost is analytic nearby. Thus $G=1+A\lambda+O(\lambda^2)$ as $\lambda\downarrow0$,
 and G is strictly increasing near zero since each contender has
 positive derivative there. Choose its unique positive local solution
 of $G(\lambda)=1/(1-\epsilon)$. Then $\lambda=\epsilon/A+O(\epsilon^2)$.
@@ -188,7 +189,9 @@ proves strict slack since $W(B)=W(h^k)$.
 The analytic construction in [[file:2026-12-13-onset.org][the last-band proof]] now uses the I
 basis in place of the consecutive powers. The value block stays
 invertible, the last peak moves inward and the cost functional on I
-uses signs by rank in I. All omitted constraints hold by continuity
+uses signs by rank in I. The moved signed functional agrees with
+the scaled cost functional on this selected span only. All omitted
+constraints hold by continuity
 and the strict slack. The two bounds again agree exactly.
 
 At a tie this shortcut can fail. Take $J=1,T=\pi,N=2,d_1=d_2=1/2$.

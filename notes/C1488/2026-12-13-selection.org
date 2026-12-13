@@ -1,0 +1,153 @@
+#+title: C1488 · Which tied moments give the exact predictor?
+
+* The lowest available exponents win
+:PROPERTIES:
+:ID: org:01a26e60-629e-76b7-aecc-fcf4fa9c88e8
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Use the hypotheses, notation and strict cardinal signs in
+[[file:2026-12-13-ties.org][the all-band proof]]. For a critical error vector d write
+$W(p)=\sum w_j p(x_j)$ for the signed half-difference of the unique
+critical pair. Here $x_j=(j\pi/T)^2$ and $0\le j\le J$.
+Among all critical J-element subsets there is a least subset I in
+componentwise order. It alone gives the closest slope vector.
+For all sufficiently small positive ε, the exact unrestricted
+minimax error under tolerances $(1-\epsilon)d$ is attained by the
+analytic predictor using just I and the constant. The worst pair
+at time T is unique up to order. Even at a tie the subcritical
+radius therefore extends analytically across zero. The saturated
+branch for $\epsilon\le0$ stays constant.
+
+The observation arose in Fable's calibration of the all-band argument.
+The proof below keeps the finite separation test for the unused
+moments, avoiding any assumption of strict slack at the original tie.
+
+* Find the least subset
+:PROPERTIES:
+:ID: org:01a26e60-629e-76b7-aecc-fcf3e7024a6d
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+In increasing order a set $i_1,\ldots,i_J$ is critical exactly when
+\[
+ W(h^{i_a})=(-1)^a d_{i_a}\quad (1\le a\le J).
+\]
+Indeed its interpolant has nonzero coefficients of these signs by
+the cardinal minor calculation. Evaluation by W gives one, equal to
+its cost precisely when each inequality is tight. This criterion
+still holds for zero errors. Pick the earliest eligible index at
+each successive rank after the one already chosen. By induction the
+chosen index is no larger than the index of that rank in any fixed
+critical set, so the greedy choice never runs out. Equivalently take
+the componentwise minimum of all minimizing sets. This rule assumes
+the critical weights W or the minimizing sets have already been
+found. It makes no claim about the cost of finding them.
+
+* Ordering the slopes
+:PROPERTIES:
+:ID: org:01a26e60-629e-76b7-aecc-fcf26a9f554b
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+For any J-element subset B let $P_B$ interpolate $s_j=(-1)^j$
+on the sites using 1 and those powers. Define
+$v_{B,j}=\partial_z[P_B((z/T)^2)]_{z=j\pi}$.
+We claim
+\[
+ s_jv_{B,j}>0\qquad (1\le j\le J),
+\]
+and each of these numbers increases strictly when B is increased
+componentwise, with at least one strict increase in exponent.
+
+First take $B=(1,\ldots,J)$. The even polynomial
+$Q(y)=P_B((\pi y/T)^2)$ of degree at most $2J$ interpolates $(-1)^k$
+at the consecutive integers $-J,\ldots,J$. Put
+$b_k=\binom{2J}{J+k}$ inside this interval and zero outside.
+The reciprocal products of node differences are proportional to
+$(-1)^k b_k$, by multiplying the factors on either side of k.
+Differentiate the Lagrange expansion of $Q(y)-Q(j)$ at j.
+For $k\ne j$ the derivative of the kth cardinal polynomial there
+is the ratio of those reciprocal products at k and j divided by
+$j-k$. Only opposite parity contributes. Pair the terms at equal
+distance on either side to get
+\[
+ \pi s_jv_{B,j}=s_j Q'(j)
+   =\frac{2}{b_j}\sum_{\substack{1\le r\le2J\\r\ {\rm odd}}}
+      \frac{b_{j-r}-b_{j+r}}{r}>0 .
+\]
+Indeed $|j-r|<j+r$ and the binomial row decreases strictly away
+from its center until it reaches zero. The first pair is strict.
+
+Increase one exponent at rank a by one into a vacant position.
+The new interpolant minus the old has zero constant, at most J+1
+nonzero terms and the J distinct positive roots $x_1,\ldots,x_J$.
+It is nonzero because the new power has coefficient of sign $(-1)^a$.
+By Descartes' rule all J+1 terms occur, their signs alternate and
+the J roots are simple with no other positive root. The new exponent
+occupies position a+1 in the ordered union, so the leading coefficient
+has sign $(-1)^J$. Crossing the roots from the right shows that the
+derivative at $x_j$ has sign $s_j$. The change to z multiplies it by
+a strictly positive factor for $j>0$. This proves the claim by
+successive unit moves, raising the largest required exponent first.
+
+In particular, for the least critical I, the absolute nonzero slopes
+are strictly smaller than those of every other critical B, with
+matching signs. All slopes at zero vanish. Thus with
+$A=\sum |w_j|v_{I,j}^2>0$ we have
+\[
+ \sum |w_j|v_{I,j}v_{B,j}>A\qquad (B\ne I\text{ critical}).
+\]
+The closest point of the convex hull in the all-band proof is $v_I$.
+
+* Why all the unused powers stay compatible
+:PROPERTIES:
+:ID: org:01a26e60-629e-76b7-aecc-fcf14c69e316
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Apply the [[file:2026-12-13-onset.org][analytic peak construction]] to the I basis alone. Its constant
+is λ. The residual has height $1-\lambda$ and alternating sign at
+the sites $z_j(\lambda)=j\pi-\lambda s_jv_{I,j}+O(\lambda^2)$.
+The implicit equations work because the selected value matrix is
+invertible. The last site moves inward if it is an endpoint. Write
+$P_{B,\lambda}$ for the interpolant of the labels $s_j$ on these
+actual moved power sites using any B with the constant. Set
+$G_B(\lambda)=c(P_{B,\lambda})$. In particular $G_I$ coincides
+with the weight normalizer in the selected branch by the cardinal
+signs. At zero the derivative for every critical B is
+\[
+ G_B'(0)=\sum |w_j|v_{I,j}v_{B,j}.
+\]
+This is the differentiation of the interpolation equations in the
+all-band proof. It uses only the first derivatives of the positions.
+For small positive λ the minimum of the finitely many costs is
+therefore attained uniquely by I. Noncritical sets start strictly
+above one. Every other critical set has a strictly larger derivative.
+
+Choose the small solution of $G_I(\lambda)=1/(1-\epsilon)$.
+The minimum cost on the moved sites with the actual tolerances
+is exactly one. The separation theorem for alternating labels gives
+two laws on opposite sets of peaks compatible in *all* N coordinates.
+Equality for I fixes their half-difference on the selected span,
+hence fixes both lists of weights uniquely. The pair attains the
+polynomial upper bound as in the analytic construction, now with
+all observations available. Equality forces any worst pair at T
+onto the same signed peaks and determines its selected moments.
+This proves the result. No uniqueness is implied for the estimator
+on observations outside that pair.
+
+* A tie that tests the choice
+:PROPERTIES:
+:ID: org:01a26e60-629e-76b7-aecc-fcf0a225aa16
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+For $T=\pi$, $N=2$ and $d_1=d_2=1/2$, both singleton choices minimize.
+Along the linear displacement in the all-band proof the two costs
+are $(1-4\lambda/\pi^2)^{-2}$ and $(1-4\lambda/\pi^2)^{-4}$.
+Their minimum has different one-sided derivatives at zero under
+continuation. The degree-one branch wins on the required positive
+side. Its moved site is $1-\epsilon$ in h units, so the exact local
+radius is $(1-\cos(\pi\sqrt{1-\epsilon}))/2$. The degree-two branch
+would require a site violating the degree-one constraint.
