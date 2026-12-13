@@ -1,0 +1,163 @@
+#+title: C1496 · Fable independent mathematical referee report
+#+date: 2026-12-13
+
+* Cold report on proof.org at f494c08f8
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78c19df7a272
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+I read the proof and the intersection table in
+papers/q13-passant-code/passant_code_q13.tex, lines 663–685, before
+seeing the card, examples or proposed charter. I take the cited template
+theorems, orbit data and table as inputs. This review does not assess
+priority or independently certify the source enumeration.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78c01a17514f
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+I infer an audience of finite geometers and readers studying statistical
+inverse problems. Can unknown independent binary channels conceal both
+the labelling and the orbit weights of this particular support design?
+Pairs identify the geometry modulo PGL(2,13), the mixture and the
+channels up to feasible common reversal. One known sign or the aggregate
+third moments settle orientation. The central contribution is uniform
+recovery even at weights where entire covariances vanish or coincide.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78bfb049ee6c
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+A fixed subgraph controls diagonal scaling even while the observed
+covariance pattern changes. Binary matrix powers then extract geometry
+from coarse classes of absolute values. This avoids a separate statistical
+decision for every equality between relations. The result concerns the
+promised 78-coordinate experiment. Fixed-confidence small-gain powers
+are informative even though the sufficient constants and exhaustive
+matching give little guidance on realistic sample sizes or runtime.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78be2de980fe
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+1. I obtain the displayed A_0 F and A_0² F rows by linear combination
+   of the source products. Removing 7F gives F². The correction in S²
+   is 78−2·50=−22. In particular eight common neighbors suffice and
+   twelve is the maximum for distinct vertices.
+2. Summing over ordered walks charges each undirected edge at most
+   8·28 times. The resulting form bound is 156/28. Half this exceeds
+   5/2, and the projected gradient bound 77√78 is below 681. Along
+   any feasible segment reaching 300ρ the increase in derivative
+   exceeds the initial error for positive ρ. This also handles boundary
+   gains. The bound from rescaling is at most (44400+3)ρ.
+3. The cut exceeds the full within-relation spread. Five steps of
+   length at most (37+δ)/25000+2δ give diameter below 0.01.
+   Reduction of the table cycles the three binary squares. The common
+   square W has neither diagonal nor A_0 part, and FW=0 kills its last
+   three components. Squaring in its remaining span gives W or zero.
+   A proper nonempty subset of the cycle gives two terms in Z and
+   one in the intersection. The integer counts distinguishing A_0
+   are unique in each of the three relevant rows.
+4. For monochromatic F the two square tests cover separation from S.
+   With a shared color the signed sum 7 first forces two positive
+   terms. In the all-positive case E and R imply x,y>2. In the mixed
+   case D≥−2 forces D positive. A y tie gives x near 10 and u>4,
+   impossible in the simplex. An x tie gives y near 5.75 and
+   |k_0−5|≤4(0.015+0.0175)=0.13. This isolates A_0. The argument
+   never divides by a disappearing coefficient.
+5. The kernel implication and group invariance give both inclusions
+   for the matching ambiguity. The connected negative graph fixes
+   relative signs. Row summation costs 77δ/154 in relative scale.
+   The inverse for b has absolute coefficient sum two in the three
+   used h coordinates, sufficient for the stated weight bound.
+6. Testing both endpoint pairs gives exactly the stated iff. The
+   ordered triple sum is 2376/169. The errors from the empirical
+   products use 1+2 and 1+6+6 respectively. The sampling contribution
+   to the orientation statistic is below 0.48 and the gain contribution
+   is at most 0.30. Uniform control permits reuse of observations.
+7. For the testing witnesses each density factor is at least 1/2.
+   Vanishing singleton coefficients and parity under reversal give
+   the quadratic and cubic orders. The weight shift stays admissible.
+   For gains, (1+4ε)(1−ε)>1+ε throughout the stated range. The
+   disjoint success sets therefore yield the claimed testing bounds.
+   Two dead sensors can be exchanged invisibly, whereas a template
+   transposition would force at least 27 common S neighbors.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78bd4b911ff1
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+The proof order follows the information available to the estimator.
+The distinction between a subgraph used in analysis and one known to
+the estimator is especially helpful. A single worked example of a
+zero coinciding with a separate absolute-value tie would ease the
+transition from scaling to the binary calculation.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78bc64b00d9b
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+No major objection. For a standalone account state explicitly that a
+lower gain bound is supplied for finite fitting. Specify an arbitrary
+fallback on a failed match, inconsistent inferred signs, nonpositive
+scale or an orientation tie. These cases cannot affect the guarantee
+on the relevant good event.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78bbb4694cad
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+Accept the private proof. Minor exposition revisions would help wider
+circulation. The uniformity in the weights and the matching gain powers
+justify preserving this result. Its value as a standalone article
+depends on the independent interest of the fixed experiment.
+
+* Second pass after disclosure of the task
+:PROPERTIES:
+:ID: org:01a26e83-8b9b-75ed-9f81-78badaccd4dc
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+The card asks for finite recovery near vanishing covariances, with
+orientation, separation and sampling assumptions explicit. The proof
+meets that mathematical gate. It assumes the support law and conditional
+independence. It provides no goodness-of-fit test for those assumptions.
+The algebraic statistics readership proposed in brief.org fits the
+argument. Describe the pair-compatible full laws as at most two because
+endpoint feasibility can exclude one.
+
+I checked opus.org at a3ad57fce. The three equal-sized sensor groups
+give geometric mean 1/4, hence corrected absolute scale 1/16. The
+largest endpoint displacement from 1/2 is 11/26 in either orientation.
+All four displayed k rows follow by substitution. In the first case
+zero degree is 7+14 and the ±8 class produces A_{12}+A_9 under the
+binary polynomial. In the second the complement of the merged class
+is S and the two-term intersection yields A_{10}. The third uses
+the count 20 in F². Uniform weights leave degree seven visible.
+The ordered triple sum agrees with my independent calculation above.
+
+The transfer changes k_0, k_{12} and k_9 to 4h, −h and 8−h while
+k_1 stays −8. Coupling the shared orbit mass gives the claimed Nh/13
+upper bound on total variation. Thus arbitrarily close alternatives
+also preclude uniform exact tie detection. These examples supply the
+requested illustration. They justify a controlled comparison, with
+practical utility and evidence for the model still open.
+
+I verified the changes to proof.org at 032753402. Part A now supplies
+γ for fitting, explains the common bound for population comparisons,
+links the example and defines failure and tie conventions. The
+minimum-norm choice is unique by convexity of the minimizer set and
+strict convexity of squared norm. This resolves my minor comments.
