@@ -1,0 +1,177 @@
+#+title: C1494 · Astra referee report on the one-pass construction and analytic controls
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c982d5a3b00
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+Cold reading of 2026-12-13-construction.org with 2026-12-13-support.org
+and compression.org at 7865dd1f5. I checked opus.org and the linked
+seven-token formulas at 541d980f8 separately. I formed the recommendation
+before consulting the brief or any prior referee report.
+
+I infer an audience in constructive approximation and streaming algorithms.
+Can one keep the prefix information required for future arrivals, deliver
+a smaller final attention summary, and pay only polynomial bit costs?
+Yes for bounded dyadic input at fixed dimensions. The key is to retain
+a basis of mixed moments until the last update. Then a second positive
+elimination can use the now fixed constraints on the quotient. Rebuilding
+weights from the integer target makes the cost independent of the history
+of intermediate rational expressions.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c97e6b17dc7
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+This fills a genuine gap between an existence statement for positive
+subsets and an exact streaming construction. The guarantee concerns
+retained original tokens after updates, with separate polynomial work
+storage. It assumes the relevant coordinates and masses are already
+dyadic. Center tilting arbitrary input by exponentials can violate that
+assumption. There is no prediction for fixed-word stability, time to
+evaluate queries, or competitiveness with sketches using other decoders.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c96e4bc1b5f
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+1. Write m for the row count. In the mixed case m=(d+1)M_p, in the
+   tied case m=M_{p+1}. Degree p+1 is the largest number of dyadic
+   factors in any entry. After scaling, entries are bounded by
+   2^{2(p+1)H}, and the target by N times this times 2^{2H}.
+   The common positive constant row tracks total mass. At p=0 the
+   mixed matrix tracks the mean and the tied matrix tracks first
+   moments. The initial positive column is nonzero.
+2. Appending to an independent family gives nullity at most one.
+   The constant row forces a nonzero relation to have both signs.
+   The minimum positive weight-to-positive-coefficient ratio kills
+   at least one nonzero coordinate of that relation. Any survivor
+   relation extended by zeros must then vanish, including in a tie.
+   Thus there are at most m survivors and at most m+1 candidates.
+3. For b-bit entries including the target, a nonsingular r-row minor
+   gives a common denominator and Cramer numerators of at most
+   O(r(b+log(2r))) bits by the factorial bound. The same bound
+   covers the cleared incoming relation. One update uses only a
+   constant number of products per weight once the limiting ratio
+   is chosen. Pivoting on coefficients gives the stated bordered
+   determinant formula even for a rectangular matrix with an extra
+   target column. Reducing after each operation bounds intermediate
+   products. Recomputing determinants individually still takes
+   polynomially many bit operations. Fixed h,d make m polynomial
+   in p. Storing the matrix, scaled sums, basis records, indices
+   and solve workspace fits the stated bound. The last normalization
+   divides by a scaled total with O(H+log(2N)) bits.
+4. For the last reduction each cross column uses terms
+   binom(α,β) x_j^{α−β}(T_β−v_j S_β), where T,S are the original
+   unnormalized vector and scalar moments. Substitution of the
+   survivor moments gives zero in aggregate by antisymmetry.
+   There are at most M_p terms per component, with coefficient
+   sum at most 2^p. The original mass and at most p+1 other dyadic
+   factors permit a common scale 2^{(p+2)H} before the constant
+   row is added. Clearing the initial basis denominator once gives
+   integer weights of polynomial length. Every prefix target of this
+   second list sums at most m products. The same proof now applies
+   with 1+dM_p rows and no reread. This terminal polynomial work
+   fits the overall N times polynomial bound for N at least one.
+5. The quotient difference times the denominator product is exactly
+   the cross sum. Relative approximation costs δ after division by
+   positivity and unit diameter. Multinomial expansion of the rest,
+   |u^α|≤B^{|α|} and Z_ρ Z_ν≥exp(−2B) give the stated residual
+   bound, including degree zero. A tied diameter of two would double
+   the remainder term. Rounded records would need separate control.
+
+* Independent control checks
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c95b442c694
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+- In tripled coordinates the zero-query first coordinate is 19/12.
+  The late mass fraction must be at least 7/12−1/80>1/2. Hence both
+  endpoint normalizers lie strictly between 3/4 and 3/2. With a
+  single sign the numerator ratio is four. With no surviving sign
+  the compulsory reading is zero and fails directly. The endpoint
+  targets 5/51 and 15/51 exceed three times the respective allowances
+  1/80 and √5/80. Each disjoint test therefore needs both signs.
+  The two table substitutions give residual vectors with opposite
+  numerators t(5−2t)(5,−4,−1) and the stated denominators. On
+  [2,5/2] the numerator factor decreases from two to zero as both
+  denominators grow. The original error is at most
+  2√42/(3·24·47)<1/240. Each deleted row fails on its unique
+  compulsory ending and succeeds on the other two with the indicated
+  weights. The fixed-ending randomized statement follows by averaging.
+- Both grid sizes give exact dyadic scores within ±(1−1/N).
+  The modular multiplier is coprime to 257. Each full period has
+  nine flags below the midpoint or 27 above it. Even bounding each
+  incomplete period by a full period preserves the asserted excess.
+  For degree five, h=d=1 gives twelve rows. The half-range 1/2
+  yields e/1474560 < 1.87 ppm. For degree seven the cross argument
+  has radius one. Eight monomials and mass give nine rows following
+  sixteen working rows. The bound e²/5160960 < 1.47 ppm follows
+  even with e replaced by 11/4. Conservative remaining allowances
+  are 0.13 and 0.53 ppm respectively. The linked 72-record fixture
+  has two output coordinates, hence eighteen degree-five rows.
+  Its quoted Euclidean bound follows from multiplying the first
+  scalar estimate by 2√2. These are analytic checks only.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c9499b2d54b
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+The order from prefix invariant to bit sizes to final reduction makes
+the proof easy to audit. The residual test belongs beside the exact
+result because its extra error costs are explicit. The separate controls
+give an applied reader useful tests of failure and scaling.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c9343d58714
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+No major correctness objection. I suggest three minor clarifications.
+
+1. Identify the two coefficients explicitly as (d+1)/h! during updates
+   and d/h! at output, both 1/h! for tied keys. Link the online result.
+   These upper coefficients match the unrestricted real model. At
+   fixed H the finite alphabet alone caps the number of distinct pairs,
+   so a fixed-H growing support lower bound would be unwarranted.
+2. Replace “just above” by the first p passing the Taylor test (doubled
+   for tied keys). Its negative log bound is p log p + O_B(p), giving
+   p ~ L/log L. A rounded L/log L alone need not pass.
+3. Present the two five-token rows as witnesses without suggesting
+   uniqueness. When displaying endpoint ratios, handle absence of
+   both signs before dividing. The zero-query weight is a normalized
+   fraction. The raw weights may be scaled freely.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c92fb862d6f
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+Accept as a private constructive result with minor clarifications.
+The exact two-stage method and proposed controls support that use.
+A publication decision would need a comparison with related constructive
+methods. The proposed benchmark provides no measured evidence yet.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26ebc-9ce4-7285-90db-8c9123c2d5a1
+:ADDED: [2026-12-13 Sun 02:29]
+:END:
+
+The audience in brief.org for a possible approximation note fits the
+proof. The Opus comparison addresses a second, applied audience with
+a distinct question about total cost under common accuracy constraints.
+Keep the analytic controls and construction available independently of
+any manuscript or implementation decision. This review covers neither
+novelty nor the separate derivative identification proposal.
