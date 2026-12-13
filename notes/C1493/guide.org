@@ -1,0 +1,82 @@
+#+title: C1493 · Provisional private guide plan · 13 December 2026
+
+* Why a scan history can hide a clock
+:PROPERTIES:
+:ID: org:01a26e77-2f4e-7364-9109-1018ede55666
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+A guide for the robust inference reader in [[file:brief.org][the proposed brief]].
+Cover the exact output tests, rare-event obstruction and especially
+the sharp single-word interval and its memory cost. Primary sources
+are [[file:proof.org][the private proof]] and [[file:example.org][three scans]] at =e0dd74bb7= plus
+[[file:memory.org][the quantitative comparison]] at =96c337904=. No manuscript, approved
+formal title, byline, abstract, public source revision or verified
+landing URL exists. Recheck the whole story before any drawing.
+
+* Cover and six plates
+:PROPERTIES:
+:ID: org:01a26e77-2f4e-7364-9109-1017ea0d89af
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+- Cover, exact example. Three identical local scan marks, a queue
+  and one collection slot. Show the common word probability 1/1000.
+  Ask whether the parcel could be ready with certainty. The
+  [[file:example.org][parcel model]] supplies every assumption.
+- 01, local argument. Align two detailed source rows by destination
+  and label. Sum over each destination block first. Compare the
+  resulting event strips using [[file:proof.org::#exact][the labelled identity]]. Move the
+  a mass between G and F while moving equal b mass the other way.
+  Unlabelled sums agree but the normalized a strip has disjoint
+  supports. What can a small row discrepancy protect?
+- 02, local argument and from the paper. Draw a common mass rectangle
+  for a word of probability p and mark η in a different hatching.
+  Magnify that word to unit width. The unmatched piece now occupies
+  η/p. Quote [[file:proof.org::#rare][the general coupling bound]] with its positive-word
+  condition. How can we avoid a vacuous answer on rare records?
+- 03, local argument. Fix a word before drawing any choices. Give
+  each block one lane and each step a column. Split prefix mass
+  among labelled rows and retain the observed slices. Show the
+  reverse construction by reading each column as separate hidden
+  states. The last arrows return to layer zero. This realizes the
+  [[file:proof.org::#bounds][flow]] in a homogeneous model for that word with free internal
+  destinations. What happens when the terminal vector is normalized?
+- 04, local argument and exact example. In two terminal coordinates
+  project positive vectors onto the line of unit mass along their
+  rays. Mark the origin separately. A centered threshold line
+  compares signs without division. Show the zero tie and use the
+  [[file:example.org][three backward steps]] to obtain ±1/2000 at the starting block.
+  Which of these choices fit one queue state?
+- 05, visual proof of the stated three-step example. Compare a
+  single wait loop and three distinct queue stages. Show
+  v²(1−v)≤4/27 by its derivative and exhibit deterministic release
+  on step three. Shortcut a repeated queue state on a successful
+  path. Early release expires. The [[file:proof.org::#clock][equal-rate condition]] makes every
+  displayed positive path possible under conditioning. What is the
+  cost of a less concentrated readiness peak?
+- 06, local argument. Lay out t cuts with remaining times in reverse
+  order. In each queue-state row multiply occupancy by the first-exit
+  mass at that remaining time. Each column sums to the same p_t.
+  Dropping the occupancy factors leaves row sums at most one, hence
+  t p_t≤m. Draw the retry cycle for m=3,t=8 with opportunities
+  2,5,8 and exit chance 1/3. Cite [[file:memory.org][the general lower estimate]].
+  Close on the sharp certainty requirement, t queue states for t
+  scans, and the difference between possible and fixed models.
+
+* Before rendering
+:PROPERTIES:
+:ID: org:01a26e77-2f4e-7364-9109-101674e43a5e
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Use the [[file:../visual-proof-design.md][White Atlas standard]] for A4 landscape, STIX Two, IBM Plex
+Mono, margins and palette. Keep a and b distinct by labels and line
+patterns. Use an independent shape for selected block mass. Reserve
+right-edge evidence labels per panel. Label any projected view and
+magnification. Verify scaled widths and every probability against
+the pinned source. No PDF, PNG or navigation check is implied here.
+Before sign-off inspect in colour and grayscale, have a reader
+reconstruct the hidden layers from the plate, verify metadata,
+numbering and footer links and check the README accordion and
+mathematical alt text on desktop and phone.

@@ -1,0 +1,220 @@
+#+title: C1493 · Proposed editorial charter · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47d0a2416c03
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Keep as a private technical report for now. Proposed alias
+=quotient-filter-memory=. Owner Tavis Rudd. No manuscript, baseline
+PDF or public landing page. Approval of the audience, scope, split
+and any paper is pending.
+
+For a possible methods paper address robust inference researchers in
+applied probability. They know finite Markov chains, conditioning,
+convexity and dynamic programming. If a team retains the possible
+labelled transition rows per block, how much can the posterior still
+vary? For the adjacent model-reduction reader explain once why
+replacing a detailed model by a class of hidden refinements changes
+which transitions may occur on successive visits. Introduce the
+positive-likelihood convention before discussing uncertainty.
+
+The strongest candidate is the relationship between finite homogeneous
+realizations and posterior intervals for one observed word. A separate
+assessment of prior results on imprecise filters, time-expanded models
+and finite-memory clocks is needed before a journal claim. Known
+aggregation, threshold recursion and time copies alone give weak
+grounds for a standalone paper. The exact clock objective already
+has a literature. No priority conclusion here.
+
+* Claim map and proposed route
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47cf92382a8c
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Use [[file:proof.org::#bounds][the row constraints and terminal polytope]] at =e0dd74bb7=
+as principal result. The memory requirement is the payoff. Put the
+fixed word, unrestricted internal destinations and unrestricted
+hidden cardinality in the headline statement.
+
+1. Start with [[file:example.org][the three scans]]. The likelihood stays at 1/1000.
+   A fixed single queue state gives at most 4/27 probability of a
+   parcel being ready. Three hidden stages give certainty.
+2. Name the outputs. [[file:proof.org::#exact][Labelled row equality]] buys exact reduction.
+   Separate likelihood-only and posterior-only queries. Keep the
+   reset exception, with its zero-likelihood convention. Relegate
+   parameter identities to a short appendix.
+3. Show [[file:proof.org::#rare][the disjoint posteriors]] when event labels are discarded.
+   Explain why rare words need a likelihood denominator. Then ask
+   for a sharp interval with only joint row information.
+4. Mix rows into prefix flows and realize them in the opposite
+   direction by making time a hidden coordinate. The decisive step
+   is keeping a single homogeneous transition law for the entire
+   specified word. Read terminal blocks before layer zero is reused.
+5. Normalize only positive terminal masses. Give the centered test,
+   including a zero tie and a separate possibility check.
+6. Show why a smaller hidden realization can fail, by
+   [[file:proof.org::#clock][shortcutting a repeated state]] or using the stronger
+   [[file:memory.org][cut sum and periodic construction at 96c337904]]. This last calculation
+   needs an irreversible exit and equal event rates. It gives an
+   order bound. The exact intermediate maximum remains open here.
+
+Keep the [[file:replay/2026-12-13-control.org][packet replay at feed84e7b]] as verification. A useful secondary
+example is the threshold that separates one fixed model from its
+row class after two observations. Keep the 16-fold dense entry
+count with its cost assumptions. Cut general speed claims, continuous
+time, identification from data and any implication that an interval
+optimizer can answer every word with the same hidden chain. No
+existing manuscript prose to protect. Preserve all mandatory text
+if drafting is approved.
+
+* Positive comparisons and writing calibrations
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47ce464fac4f
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Zero of four works at full text depth. All =partial=, from primary
+PDFs in the shared literature cache. The two additional clock
+comparisons have their own access and depth record in [[file:memory.org][memory.org]].
+
+- L. B. White, R. Mahony and G. D. Brushe,
+  [[https://users.cecs.anu.edu.au/~u4033888/Mahony_Robert/2000_WhiMahBru-J13.pdf][Lumpable Hidden Markov Models—Model Reduction and Reduced Complexity Filtering]],
+  IEEE Transactions on Automatic Control 45 (2000), DOI
+  10.1109/9.895565. Printed p. 2300 viewed directly, §III and
+  Theorem 2 equations (10)–(13). Their two-block formulation puts
+  a block row-sum condition next to an unnormalized recursion.
+  Credit the established mechanism. Specify event timing and
+  orientation because their observation model factors through the
+  destination state, while the present matrices allow joint rows.
+  SHA-256 =f28837f1ce925a9d2fb9e6eaaa1d56cbb2912852ec1ab971f971ebfeefc8ba3c=.
+- G. de Cooman, F. Hermans, A. Antonucci and M. Zaffalon,
+  [[https://arxiv.org/pdf/1008.2514][Epistemic irrelevance in credal nets: the case of imprecise Markov trees]],
+  arXiv:1008.2514 v1 (2010), §3.2 opening, cost discussion and
+  §9.1 opening, cache lines 432–441, 1179–1187, 1340–1348.
+  Their conditional lower expectation compares a centered payoff
+  times an observation indicator with zero. Separate that familiar
+  operation and its repeated bisection cost from the specific
+  finite refinement theorem. Do not equate the two model classes.
+  SHA-256 =8540188dd3b932f7da2e31d4328ad962b1fb4f5b98de36d8f1cfa7ec8b05c227=.
+- J. De Bock, [[https://arxiv.org/pdf/1701.08661][Credal Networks under Epistemic Irrelevance]],
+  arXiv:1701.08661 v2 (2017), §9.1 discussion around (36), cache
+  lines 2237–2254. The infimum restricts to models assigning
+  positive probability to the evidence. State that choice beside
+  the normalized interval and explain the empty case explicitly.
+  SHA-256 =7dba725805e12839a8d666e003fdda3776c89df7a2e1dccf6bf734ae0477063d=.
+- J. Grand-Clément, N. Si and S. Wang,
+  [[https://arxiv.org/pdf/2411.08435][Dynamic Programming–Compatible Uncertainty Sets in Robust Markov Decision Processes]],
+  arXiv:2411.08435 v2 (2026), Remark 3, selected lines 1405–1412,
+  1427–1439. Use the title on this version. They make state
+  copies at each epoch to translate between stationary and
+  finite-horizon policies. Credit time expansion. Explain exactly
+  why the present terminal observation allows layer reuse and why
+  a cap on hidden states can change the answer.
+  SHA-256 =426ad6d13808e1a935b2964b16d56937200f4d204beba9d5bae14509d56a24ea=.
+
+* Review disposition and mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47cd127ad5d1
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+[[file:fable-review.org][Fable's independent technical report at 3e01e1bda]] accepted the
+private result. The proof was frozen at =e41ac593a= and the parcel
+case at =731ec3d82=. The quantitative extension received a separate
+directed check. Sol accepted all three minor issues at =e0dd74bb7=.
+
+- F1. LP implementation could miss the scale constraint. Explicitly
+  require c≥1 in [[file:proof.org::#bounds][the normalized system]]. Nonincreasing prefix mass
+  verifies this inequality.
+- F2. The [[file:proof.org::#clock][compactness argument]] now gives the exact queue formula.
+  Q^{t−1} accounts for waiting and 1−Q1 for departure.
+- F3. In [[file:example.org][the parcel example]] s counts backward steps. At s=3
+  the bound has magnitude 1/2000 as required.
+
+Settled. A homogeneous hidden chain can realize a layer-specific
+policy for a fixed word. The t-state obstruction has a quantitative
+explanation through the cut sum. The two-event control shows exactly
+where the fixed-model bound is tighter. Still open in this work are
+sharp smaller-cap bounds in general and joint attainment across words.
+The linear-program result certifies neither. The literature comparison
+above does not settle a publishable distinction.
+
+* Checklist · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47ccd84805d1
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+First five dispositions at this brief's revision. Decision covers
+the first two items. Claim map and proposed route covers the third
+and fifth. Positive comparisons covers the fourth. No baseline PDF
+before drafting. Remaining manuscript, literary and export checks
+are pending author approval and assembly. The technical report and
+[[file:guide.org][guide plan]] do not count as a manuscript review or rendered sign-off.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47cbaee620e3
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47ca756342d3
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e77-2f43-724b-98a4-47c937b4a856
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

@@ -53,3 +53,15 @@ what state or observation restrictions are essential.
 Obtain an independent mathematical review. Record evidence, limits and
 disposition. Prepare a calibrated brief, strong visual argument and an
 applied comparison for Opus. Use a private report if no paper is justified.
+
+* Private findings · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e77-2f27-752d-8959-2a5dae7c2104
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+- [[file:proof.org][Proof and boundaries]] · [[file:memory.org][quantitative first-exit bound]] · [[file:fable-review.org][independent review]].
+- [[file:replay/2026-12-13-control.org][Exact 24-state replay and two-event gap]] · [[file:example.org][three-scan example and Opus comparison]].
+- [[file:brief.org][Proposed charter, technical dispositions and checklist]] · [[file:guide.org][visual plan]].
+  Keep as a private report pending assessment of distinct contribution
+  and author approval. No manuscript, software change or public claim.
