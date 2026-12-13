@@ -1,0 +1,600 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Where Should the Extra Bits Go?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to The Precision Price of Almost Critical Stieltjes Sampling},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / stieltjes-precision}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/9}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\band}{
+ \fill[blue!7] (.45,1.35) rectangle (8.45,4.2);
+ \foreach \i in {-16,...,25}
+  {\draw[secondary] ({4.45+.25*\i},1.26)--++(0,.18);}
+ \draw[secondary] (.45,1.35)--(10.7,1.35);
+ \foreach \i in {-16,0,7,14,16,18,25}
+   \node[below] at ({4.45+.25*\i},1.2) {$\i$};}
+\newcommand{\pairs}{
+ \foreach \j in {2,...,9}{
+   \fill[blue] ({8.45-.25*\j},2.1) circle(2.6pt);
+   \draw[red,thick] ({8.45+.25*\j-.072},2.028) rectangle ++(.144,.144);
+ }}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / STIELTJES SAMPLING}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Where should the\\extra bits go?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}The Precision Price of Almost Critical\\Stieltjes Sampling\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t in {0/spread,6.75/concentrated}{
+ \begin{scope}[xshift=\x cm]
+ \node at (2.45,6.9) {\large\t};
+ \foreach \i in {0,...,7}{
+  \draw[blue,fill=blue!8] ({.62*\i},.65) rectangle ++(.51,1.72);
+  \node[blue] at ({.62*\i+.255},1.5) {$P$};}
+ \end{scope}}
+\foreach \i in {0,...,7}{
+ \draw[red,fill=red!15] ({.62*\i},2.45) rectangle ++(.51,.43);
+ \draw[red,fill=red!15] (9.23,{2.45+.5*\i}) rectangle ++(.51,.43);}
+\node at (2.45,.1) {$8(P+1)$};
+\node at (9.2,.1) {$7P+(P+8)$};
+\node at (5.78,.1) {$=$};
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Each outlined block above the common base buys one more bit on a reading.
+Both bills agree. Could one exceptionally precise reading let us spend less overall?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in nine plates}
+
+\plate{1}{THE GAME}{You may change your mind after every reading}
+{Choose a positive setting and a precision. After the last reply, predict the whole curve on one interval.}
+\begin{panel}
+\sub{What the instrument promises}{local argument}
+The unknown curve is a Stieltjes transform of a positive measure
+on $[0,\infty)$, with $0<F(1)<\infty$. Its scale and mass are free.
+\[
+ F(g)=\int\frac{d\mu(x)}{x+g},\qquad
+ |y_j-F(s_j)|\le 2^{-p_j} F(s_j).
+\]
+\begin{fig}
+\draw[axis] (.55,2.25)--(11.55,2.25) node[below] {$t$};
+\draw[solidline,line width=3pt] (2.35,2.25)--(9.4,2.25);
+\foreach \x/\l in {2.35/0,9.4/R} \node[below] at (\x,2.08) {$\l$};
+\foreach \x/\p in {1.2/P,3.3/{P+1},5.85/{P+8},8.2/P,10.5/P}
+ {\draw[highlight] (\x,2.4)--(\x,3.1);
+ \node[above] at (\x,3.1) {$\p$};}
+\node[blue] at (5.85,1.25) {all targets};
+\node[secondary] at (5.85,.43) {$t=\log(g/g_0)$};
+\node at (5.85,4.7) {bits requested};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Settings can fall outside the window. The ticks give one possible list,
+with no assertion of accuracy.}
+\gap
+Fix $g_0>0$, $R\ge1$, and integer $P\ge2$. For every law and every
+legal sequence of replies we require relative error at most
+$\varepsilon=2^{-P}$ simultaneously on $0\le t\le R$.
+Charge only the requested bits $p_j\ge1$, all integers.
+\end{panel}\hfill
+\begin{panel}
+\sub{Answer by the same rule every time}{visual proof}
+Always reply $y(s)=1/\sqrt s$. This is a legal curve, from
+$d\mu=dx/(\pi\sqrt{x})$ by the substitution $x=su^2$.
+The deterministic strategy now produces a fixed, finite list.
+\begin{fig}
+\foreach \y/\l/\lo/\hi in {3.75/{1-a}/.75/5.28,1.65/{1+a}/6.72/11.25}{
+ \draw[solidline,line width=2pt] (\lo,\y)--(\hi,\y);
+ \foreach \x in {\lo,\hi} \draw[blue,thick] (\x,\y-.15)--(\x,\y+.15);
+ \node[above] at ({.5*(\lo+\hi)},\y+.34) {true value $\l$};}
+\draw[red,densely dashed] (5.28,.85)--(5.28,4.25) (6.72,.85)--(6.72,4.25);
+\draw[highlight,<->] (5.28,2.7)--(6.72,2.7);
+\node at (6,.36) {disjoint permitted answers};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The intervals show their ordering. Widths are schematic.
+Divide target values by the reference value.}
+\gap
+Suppose two laws fit the list and give $1-a$ and $1+a$ at one target,
+with $\varepsilon<a<1$. Then
+\[
+ (1-a)(1+\varepsilon)<(1+a)(1-\varepsilon).
+\]
+Every past reply was possible for both laws. By induction the
+chosen settings, precisions and stopping decision agree.
+The one prediction has to lie in both intervals.
+\end{panel}
+\takeaway{To defeat an adaptive strategy we need two laws that fit just one list.}
+
+\plate{2}{ONE TURN}{Hide a ripple between the readings}
+{Wrap the target interval once around a circle. A peak anywhere on that circle now has a target.}
+\begin{panel}
+\sub{Two positive laws}{local argument}
+Write $L=P\log 2$, $N=RL/\pi^2$ and $n=\lfloor N/2\rfloor$.
+Take any real trigonometric polynomial $f$ of degree at most $n$
+with maximum absolute value one. Try the pair
+\[
+                   \sqrt g F_\pm(g)=1\pm a f(2\pi t/R).
+\]
+\begin{fig}
+\draw[axis] (.8,2.65)--(11.35,2.65);
+\draw[solidline] plot[domain=0:360,samples=121] ({1+\x/36},{2.65+1.47*cos(2*\x)});
+\draw[red,dashed,line width=1.2pt] plot[domain=0:360,samples=121] ({1+\x/36},{2.65-1.47*cos(2*\x)});
+\foreach \x/\l in {1/0,6/{R/2},11/R}
+ {\node[below] at (\x,.84) {$\l$};}
+\draw[secondary,<->] (6,1.25)--(6,4.05);
+\node[fill=white] at (6,2.65) {$2a$};
+\node[blue] at (6,4.68) {$1+a$};
+\node[secondary] at (.42,2.65) {$1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $n\ge2$ use $f(\theta)=\cos(2\theta)$. Vertical displacement
+from one is drawn in units of $a$.}
+\gap
+For $a$ just above $\varepsilon$ these are legal laws. We use the
+strip argument in V2 of the private proof. It needs
+$a\cosh(2\pi^2 n/R)<1$, possible since
+$\varepsilon\cosh L=(1+\varepsilon^2)/2<1$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Which readings could detect a peak?}{local argument}
+At $\theta_j=2\pi\log(s_j/g_0)/R$, put $z=a|f(\theta_j)|$.
+Both true values allow the reference reply if
+\[
+ \frac{z}{1-z}\le2^{-p_j},\qquad\text{or}\qquad
+ z\le\frac1{1+2^{p_j}}.
+\]
+\begin{fig}
+\node at (6,4.94) {$A_j=2^{p_j-P}+\varepsilon$};
+\foreach \y/\l/\x/\v in {3.68/{P-1}/4.1/{1/2+\varepsilon},2.48/P/6.1/{1+\varepsilon},1.28/{P+1}/10.1/{2+\varepsilon}}{
+ \node[left] at (1.01,\y) {$\l$};
+ \draw[blue,line width=3pt] (1.1,\y)--(\x,\y);
+ \node[above] at (2.6,\y+.04) {$\v$};}
+\draw[red,dashed,thick] (5.1,.62)--(5.1,4.22);
+\node at (5.1,.22) {$1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Lengths use $P=2$. The formulas above the bars show which side
+of one each weight occupies.}
+\gap
+If every $A_j|f(\theta_j)|<1$, we can raise $a$ a little above
+$\varepsilon$ and still hide both laws on this finite list.
+Plate 1 rules that out. Readings with $p_j<P$ have $A_j<1$
+and cannot prevent this move. Keep only the other $M$ readings.
+\end{panel}
+\takeaway{Every unit ripple has a retained reading with $A_j |f(\theta_j)|\ge1$.}
+
+\plate{3}{THE SPARE DIMENSIONS}{How much freedom is left above the band?}
+{There are $d=2n+1$ real coefficients. Plate 2 makes the retained samples injective, so $M=d+r$ with $r\ge0$.}
+\begin{panel}
+\sub{A linear witness}{local argument}
+At any test angle $u$ the value $f(u)$ is a linear functional of
+the weighted readings $A_j f(\theta_j)$ of norm at most one in
+the maximum norm. Extend it to all of $\mathbb R^M$ by Hahn--Banach.
+\begin{fig}
+\foreach \i in {0,...,6}{
+ \draw[blue] (1.35+\i*1.56,3.8) circle(.09);
+ \draw[secondary] (1.35+\i*1.56,3.67)--(6.03,1.47);}
+\node at (6.03,4.61) {weighted readings};
+\fill[red] (6.03,1.38) circle(.09);
+\node at (6.03,.68) {$f(u)$};
+\node[fill=white] at (6.03,2.83) {$\sum_j |T_{uj}|\le1$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+One row of weights for one test angle. Seven inputs are shown.
+The coefficients may have either sign.}
+\gap
+Stack the rows into $T$. Write $v_b=(e^{ib\theta_j})_j$ and
+$e_b=(e^{ibu})_u$. By the sine and cosine identities,
+\[
+             T\diag(A_j)v_b=e_b\qquad(-n\le b\le n).
+\]
+This identity follows from success even for nonlinear strategies.
+\end{panel}\hfill
+\begin{panel}
+\sub{Project away the forced modes}{visual proof}
+Take $4n+1$ equally spaced test angles. With the mean square norm
+on this grid, the modes $e_b$ for $-2n\le b\le2n$ are orthonormal
+by a geometric sum.
+\begin{fig}
+\band
+\foreach \i in {-16,...,16}
+ {\draw[blue,line width=1.1pt] ({4.45+.25*\i},1.55)--++(0,1.14);}
+\foreach \i in {17,...,25}
+ {\draw[red,dashed,thick] ({4.45+.25*\i},1.55)--++(0,1.14);}
+\node[blue] at (4.45,3.58) {33 independent modes};
+\node[red] at (9.8,4.65) {project here};
+\draw[red,->] (9.8,4.27)--(9.8,2.96);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Use $n=16$ and $M=34$. The solid strokes mark the entire low band.
+Nine higher frequencies are shown on the right.}
+\gap
+The image of $T$ contains all $d$ low modes, yet has dimension
+at most $M$. Projection onto any set of high coordinates kills
+those $d$ independent vectors. The projected image has dimension
+at most $M-d=r$. For the example that leaves at most one.
+\end{panel}
+\takeaway{Every output through $T$ obeys this rank bound, even after we change the inputs.}
+
+\plate{4}{REVERSE THE COEFFICIENTS}{A large weight can spoil a row bound}
+{We want a polynomial $Q$ with $Q(0)=1$ that makes all $A_j|Q(z_j)|$ small, where $z_j=e^{-i\theta_j}$.}
+\begin{panel}
+\sub{Start with orthogonal columns}{local argument}
+Put the weighted modes into a matrix $X$, from $n$ down to $-n$,
+dividing by $\sqrt d$. Factor it as $X=UG$ with orthonormal columns
+in $U$ and upper triangular $G$ with positive pivots $\rho_l$.
+\begin{fig}
+\foreach \i/\p in {0/1,1/z,2/{z^2},3/{z^3}}{
+ \node at (2.12+2.5*\i,4.65) {$\p$};
+ \draw[blue] (1.13+2.5*\i,1.45) rectangle ++(1.98,2.68);
+ \node[blue] at (2.12+2.5*\i,2.79) {$Q_{\i}(z)/\rho_{\i}$};}
+\draw[highlight,->] (7.12,1.2)--(7.12,.72)--(2.12,.72);
+\node[below] at (4.62,.68) {subtract earlier columns};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The first four columns. In row $j$ the common factor is
+$A_j e^{in\theta_j}/\sqrt d$ and $z=z_j$.}
+\gap
+After removing earlier directions from $z^l$ only lower powers
+have changed. The residual polynomial $Q_l$ is monic of degree $l$.
+Normalizing the column divides it by $\rho_l$. All pivots are
+positive by injectivity.
+\end{panel}\hfill
+\begin{panel}
+\sub{Bring the one to the front}{visual proof}
+Conjugate the coefficients and read them backwards. The leading
+one of $Q_l$ becomes the constant term of $R_l$. Watch the same
+operation in degree three.
+\begin{fig}
+\foreach \i/\a/\b in {0/a/1,1/b/{\bar c},2/c/{\bar b},3/1/{\bar a}}{
+ \node at (2.11+\i*2.56,4.99) {$z^{\i}$};
+ \node at (2.11+\i*2.56,4.08) {$\a$};
+ \node at (2.11+\i*2.56,.92) {$\b$};}
+\foreach \i in {0,1,2}
+ \draw[secondary,->] (2.11+\i*2.56,3.73)--(9.79-\i*2.56,1.26);
+\draw[highlight,->] (9.79,3.73)--(2.11,1.26);
+\draw[highlight] (9.79,4.08) circle(.27) (2.11,.92) circle(.27);
+\node at (.72,4.08) {$Q_3$};
+\node at (.72,.92) {$R_3$};
+\end{fig}
+\captionline{At $|z|=1$, the reversed polynomial equals
+$z^l\overline{Q_l(z)}$. Thus $|R_l(z)|=|Q_l(z)|$ at every reading.}
+\gap
+Each row of $U$ has squared norm at most one since $UU^*$ is an
+orthogonal projection. Read across that row for any $k\le d$.
+\[
+       \sum_{l<k}\rho_l^{-2} A_j^2 |R_l(z_j)|^2\le d .
+\]
+\end{panel}
+\takeaway{We can average the reversed polynomials without losing the constant term.}
+
+\plate{5}{THE COST OF THE AVERAGE}{Which pivots can we afford to use?}
+{Reserve the last $h$ columns for a frequency shift. Average the first $k=d-h$ polynomials.}
+\begin{panel}
+\sub{One polynomial for all the readings}{local argument}
+Give $R_l$ weight $\rho_l^{-2}/W$, with
+$W=\sum_{l<k}\rho_l^{-2}$. The average $Q$ has degree at most
+$k-1$ and constant term one.
+\begin{fig}
+\foreach \i/\a in {0/30,1/40,2/45,3/48}{
+ \draw[blue,fill=blue!7] (1.62+2.45*\i,1.25) rectangle ++(1.34,.067*\a);
+ \node at (2.29+2.45*\i,.77) {$R_\i$};
+ \node at (2.29+2.45*\i,1.25+.067*\a+.32) {$\a/163$};}
+\draw[secondary] (.87,1.25)--(11.05,1.25);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $d=5$, $k=4$ use the fifth roots of unity and five extra copies of 1 with equal weights.
+Up to scale the Gram matrix is the identity plus the all-ones matrix.
+Leading minors of order $m$ then equal $m+1$, so inverse squared
+pivots are proportional to $1/2,2/3,3/4,4/5$.}
+\gap
+The square of an average is bounded in modulus by the average
+of squared moduli. Apply plate 4, then arithmetic--geometric mean.
+\[
+ D=\max_j A_j|Q(z_j)|\le\sqrt{d/W}
+       \le\sqrt{d/k}\Big(\prod_{l<k}\rho_l\Big)^{1/k}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Protect the omitted corner}{local argument}
+The product of all pivots is the column volume of $X$. Before row
+weighting, each column has norm $\sqrt{M/d}$. Every maximal minor
+gains at most $\prod_j A_j$, since $A_j\ge1$. By Cauchy--Binet,
+\[
+              \prod_{l<d}\rho_l\le(M/d)^{d/2}\prod_j A_j.
+\]
+\begin{fig}
+\foreach \x/\s in {1/G,7/{G^{-1}}}{
+ \begin{scope}[shift={(\x,.56)}]
+ \fill[blue!7] (0,4)--(4,4)--(4,0)--cycle;
+ \draw[blue] (0,0) rectangle (4,4);
+ \draw[blue,dashed] (0,4)--(4,0);
+ \draw[highlight] (2.9,0) rectangle (4,1.1);
+ \node at (2,4.47) {$\s$};
+ \node at (1.03,1.13) {$0$};
+ \end{scope}}
+\draw[red,<->] (5.28,1.13)--(6.72,1.13);
+\node[red] at (6,2.11) {invert};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The last $h$ diagonal entries invert. The outlined blocks are
+inverses by triangularity. Sizes are schematic.}
+\gap
+Use plate 3 now at $d$ equally spaced tests, so $TX$ is unitary.
+Since $TU=(TX)G^{-1}$, the Frobenius norm of $G^{-1}$ is at most
+$\sqrt d$. Its corner determinant in modulus is at most $(d/h)^{h/2}$
+by averaging squared singular values.
+\end{panel}
+\takeaway{The first $k$ pivots cost at most $(M/d)^{d/2}(d/h)^{h/2}\prod_j A_j$ in product.}
+
+\plate{6}{A ONE-SIDED SHIFT}{How far can we slide a mode?}
+{Return to the $4n+1$ tests. Multiply each input by $Q(z_j)$ and form $Z=T\diag(A_jQ(z_j))$. Its absolute row sums are at most $D$.}
+\begin{panel}
+\sub{Keep the bottom in view}{exact example}
+Use $n=16$, $d=33$, $M=34$. Reserve $h=9$, so $k=24$ and
+$Q$ has degree at most 23. Start with frequency $16-9=7$.
+\begin{fig}
+\band
+\foreach \i in {-16,...,7}
+ \fill[blue] ({4.45+.25*\i},2.08) circle(1.7pt);
+\draw[highlight] (6.2,2.08) circle(.16);
+\draw[highlight,->] (6.17,3.16)--(.48,3.16);
+\node at (3.33,3.72) {23 steps};
+\node at (8.8,4.75) {start at 7};
+\draw[red,->] (8.25,4.48)--(6.37,2.29);
+\end{fig}
+\captionline{Dots mark possible frequencies. Multiplication by
+$z^{23}$ reaches $-16$. The constant term leaves 7 where it was.}
+\gap
+Every term lies inside the band. Thus $T$ reconstructs the whole
+product by plate 3. Its Fourier coefficient at 7 is exactly one,
+even if the other coefficients are large.
+\end{panel}\hfill
+\begin{panel}
+\sub{Pair across the upper edge}{visual proof}
+Let $\lambda_b$ be the coefficient of $e_b$ in $Zv_b$.
+For every $r<j\le h\le n$, the input frequency $n-j$
+moves only within the band, since $n-h-(k-1)=-n$.
+\begin{fig}
+\band\pairs
+\foreach \j in {2,...,9}
+ \draw[secondary,thin] ({8.45-.25*\j},2.29) arc[start angle=180,end angle=0,radius=.25*\j cm];
+\node[blue] at (3,3.33) {$\lambda_{n-j}=1$};
+\node[red] at (8.45,5) {compare $\lambda_{n+j}$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $r=1$ and $h=9$ the eight arcs pair $j=2,\ldots,9$.
+The squares mark eight high coordinates.}
+\gap
+So $\lambda_{n-j}=Q(0)=1$. On the high side we cannot assert
+individual values. But all columns of $Z$ lie in the image of $T$,
+so their high projections still span at most $r$ dimensions.
+\end{panel}
+\takeaway{The constant term fixes every low diagonal in the comparison. The original image bounds the high rank.}
+
+\plate{7}{THE HARMONIC SUM}{Let the low side count up}
+{Give the pair at distance $j$ weight $1/j$. The low sum is harmonic. There are two different reasons the other terms stay small.}
+\begin{panel}
+\sub{High modes share a small space}{local argument}
+Take the columns $Zv_{n+j}$ for $r<j\le h$ in those same high
+coordinates. Divide each column by $j$. The resulting square matrix
+$Y$ has rank at most $r$ and diagonal $\lambda_{n+j}/j$.
+\begin{fig}
+\foreach \i in {2,...,9}{
+ \draw[blue,fill=blue!10] (1.08+1.24*\i-2.48,1.01) rectangle ++(.68,{7/\i});
+ \node at (1.42+1.24*\i-2.48,.53) {$\i$};}
+\draw[secondary] (.67,1.01)--(11.14,1.01);
+\node at (7.73,4.28) {column bound in units of $D$};
+\node at (11.13,.53) {$j$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $j=2,\ldots,9$ the bars have heights $1/j$. Each unscaled
+column has norm at most $D$ by the row bound and orthogonality.}
+\gap
+Pair $Y$ with the orthogonal projection onto its range. By
+Cauchy--Schwarz, when $r>0$,
+\[
+ |\operatorname{tr}Y|\le\sqrt r\,\|Y\|_F
+     \le D\sqrt{r\sum_{j>r}j^{-2}}\le D.
+\]
+For $r=0$ the projection is zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{Paired phases cancel}{local argument}
+In $\lambda_b$ a row entry $Z_{u,l}$ contributes
+$Z_{u,l}e^{ibv}$ before averaging over $u$, with $v=\theta_l-u$.
+Subtract the phases at $n-j$ and $n+j$.
+\begin{fig}
+\draw[secondary] (3,2.69) circle(1.91);
+\draw[secondary,dashed] (.62,2.69)--(5.1,2.69);
+\draw[blue,->,thick] (3,2.69)--(4.35,1.34);
+\draw[blue,->,thick] (3,2.69)--(4.35,4.04);
+\draw[highlight,->] (4.35,3.94)--(4.35,1.44);
+\node[right] at (4.54,4.17) {$e^{ijv}$};
+\node[right] at (4.54,1.23) {$e^{-ijv}$};
+\node at (8.62,3.25) {after removing $e^{inv}$};
+\node[red] at (8.62,2.31) {$-2i\sin(jv)$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $jv=\pi/4$ the chord points down. For every angle the real
+parts agree.}
+\gap
+By V3, $\left|\sum_{j=r+1}^h\sin(jv)/j\right|\le1+\pi$.
+For $0<v\le\pi$, terms up to $1/v$ cost at most one. Beyond
+that, geometric sums cost at most $\pi/v$ and summation by parts
+gives $\pi$. Use symmetry and periodicity for other angles.
+The weighted diagonal difference costs at most $2(1+\pi)D$.
+\end{panel}
+\takeaway{Adding back the high trace gives $\log((h+1)/(r+1))\le\sum_{j=r+1}^h 1/j\le(2\pi+3)D$.}
+
+\plate{8}{THE BILL}{Spend bits or spend readings}
+{Now choose $h$. It must be large enough for the harmonic sum to grow and small enough to leave nearly all the pivots.}
+\begin{panel}
+\sub{Take the geometric mean}{local argument}
+Put $x=d/(r+1)$. For $x\ge16$ use
+$h=\lceil\sqrt{d(r+1)}\rceil$ and $k=d-h$. This gives
+$h\le n$, $k\ge d/2$ and $h/d\le2/\sqrt x$.
+\begin{fig}
+\draw[secondary] (.77,2.83)--(11.25,2.83);
+\foreach \i in {1,...,33}
+ \draw[secondary] ({.77+.3275*(\i-1)},2.71)--++(0,.24);
+\foreach \i/\l in {2/{r+1},9/h,33/d}{
+ \fill[blue] ({.77+.3275*(\i-1)},2.83) circle(2.7pt);
+ \node[below] at ({.77+.3275*(\i-1)},2.52) {$\i$};
+ \node[above] at ({.77+.3275*(\i-1)},3.08) {$\l$};}
+\draw[red,<->,thick] (1.12,4.24)--(3.37,4.24);
+\node at (7.1,4.24) {$\log(h/(r+1))\ge\tfrac12\log x$};
+\node at (6,1.04) {$k=33-9=24$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $d=33$ and $r=1$, round $\sqrt{66}$ up to 9.
+The axis counts columns on a linear scale.}
+\gap
+Let $B=\sum_{p_j\ge P}(p_j-P)$. Plates 5 and 7 imply
+\[
+ \log_2(1+\log x)-O(1)\le \log_2 D\le B/k+O(1).
+\]
+For the upper bound use $\log_2 A_j\le p_j-P+1$ on retained
+rows, $M\le2d$ and $(h/d)\log(d/h)\le1$.
+\end{panel}\hfill
+\begin{panel}
+\sub{What if we buy more readings?}{local argument}
+Multiply by $k/d$. The loss is bounded since
+$\log_2(1+\log x)/\sqrt x$ stays bounded. For $x<16$ use $B\ge0$.
+With $\log^+x=\max(0,\log x)$ we obtain
+\[
+       B/d\ge\log_2(1+\log^+x)-O(1).
+\]
+\begin{fig}
+\node at (6,4.76) {extra full readings $r$};
+\draw[secondary] (6,4.27)--(6,3.89)--(2.86,3.89)--(2.86,3.39)
+ (6,3.89)--(9.14,3.89)--(9.14,3.39);
+\node at (2.86,2.97) {$r+1\le d/\sqrt P$};
+\node at (9.14,2.97) {$r+1>d/\sqrt P$};
+\node[blue] at (2.86,2.08) {$\log x\ge\tfrac12\log P$};
+\node[red] at (9.14,2.08) {$(r+1)P/d>\sqrt P$};
+\node[blue] at (2.86,.94) {charge $B$};
+\node[red] at (9.14,.94) {charge half of $rP$};
+\end{fig}
+\captionline{Each branch pays at least $d[\log_2(1+\log P)-O(1)]$.
+Indeed $P/d=O(1)$ for $R\ge1$ and large $P$.}
+\gap
+The first $d$ retained readings already cost $dP$.
+Even after setting aside half the surplus reading charge,
+the extra bill per leading query grows without bound.
+\end{panel}
+\takeaway{Concentrating bits cannot remove the $\log_2(1+\log P)$ term. What does the length of the window add?}
+
+\plate{9}{THE TWO ENDS}{Can cheap readings pay for the ends?}
+{Take $P\ge128$. Count only the $m_*$ readings with $p_j\ge P/64$. The others can be arbitrarily numerous.}
+\begin{panel}
+\sub{Suppress the exterior}{local argument}
+Write $w=\sqrt g$, $w_0=\sqrt{g_0}$ and $w_R=w_0e^{R/2}$.
+Put a zero at each counted setting and taper the product once,
+with $a=L/64+\log 2$.
+\[
+ G(w)=e^{-a(w_0/w+w/w_R)}
+       \prod_{\rm counted}\frac{w-\sqrt{s_j}}{w+\sqrt{s_j}}.
+\]
+\begin{fig}
+\fill[blue!6] (3.5,.85) rectangle (8.5,4.74);
+\draw[axis] (.63,.85)--(11.46,.85) node[below] {$t$};
+\foreach \x/\t in {3.5/0,8.5/R}{
+ \draw[secondary,dashed] (\x,.85)--(\x,4.74);
+ \node[below] at (\x,.85) {$\t$};}
+\draw[solidline] plot[domain=-2:6,samples=90] ({3.5+1.25*\x},{.85+1.27*exp(-.5*\x)});
+\draw[red,dashed,line width=1.25pt] plot[domain=-2:6,samples=90] ({3.5+1.25*\x},{.85+1.27*exp(.5*(\x-4))});
+\draw[secondary,dotted] (.83,2.12)--(11.17,2.12);
+\node[left] at (.83,2.12) {$1$};
+\node[blue] at (4.27,3.93) {$e^{-t/2}$};
+\node[red] at (7.73,3.93) {$e^{(t-R)/2}$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $R=4$ the two terms cross one at opposite ends.
+For any $R$, outside the interval at least one exceeds one.}
+\gap
+Thus $|G|\le e^{-a}$ outside. If the maximum on the closed
+window exceeded $\varepsilon$, scale $G$ down to a maximum just
+above $\varepsilon$ and below $e^{-a}$. Then $1\pm G$ after scaling
+would fool every cheaper reading too, since $e^{-a}\le1/(1+2^{p_j})$ there. E1 supplies positivity as
+on plate 2. Hence $|G|\le\varepsilon$ on the window.
+\end{panel}\hfill
+\begin{panel}
+\sub{Collect the remaining charge}{local argument}
+Integrate $-\log |G|\ge L$ in $t$. Give the first and last unit
+intervals an extra density $1/8$ each. By V1 each zero contributes
+at most $\pi^2$. The two exponentials have combined integral at
+most four before weighting. Thus
+\[
+ \pi^2m_*\ge(R+1/4)L-5a\ge(R+1/8)L.
+\]
+\begin{fig}
+\node at (6,4.89) {bits charged before extras $B$};
+\fill[blue!12] (.69,1.08) rectangle (5.66,4.14);
+\fill[gold!16] (5.66,1.08) rectangle (8.74,4.14);
+\fill[red!15] (5.66,1.08) rectangle (11.31,1.94);
+\draw[secondary] (.69,1.08) rectangle (5.66,4.14)
+ (5.66,1.94) rectangle (8.74,4.14)
+ (5.66,1.08) rectangle (11.31,1.94);
+\node at (3.17,2.61) {$dP$};
+\node at (7.2,3.05) {$\frac{63}{64}rP$};
+\node at (8.49,1.51) {$(m_*-d)P/64$};
+\foreach \x/\l in {5.66/d,8.74/M,11.31/{m_*}}
+ \node[below] at (\x,.98) {$\l$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The three charges are disjoint. Areas are schematic.
+The thin strip covers every counted reading beyond the first $d$.}
+\gap
+Its cost is at least $(\log 2)P^2/(512\pi^2)-O(P)$.
+Plate 8 uses the top block and $B$. In the other direction, the
+fixed grid in U with surplus parameter $1/P$ suffices. Write
+$H=N[P+\log_2(1+\log P)]$. E3 gives absolute $c,C>0$ below.
+\end{panel}
+\takeaway{The least worst-case bit charge $S$ satisfies $H+cP^2-CN\le S\le H+CP^2+CN$.}
+\end{document}
