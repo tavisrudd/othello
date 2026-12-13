@@ -1,5 +1,7 @@
 # Survival of Singularities in Weighted Sample Skewness
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156703-blue.svg)](https://doi.org/10.5281/zenodo.25156703) · Originally published 2026-12-13 ([10.5281/zenodo.25156704](https://doi.org/10.5281/zenodo.25156704))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/survival.pdf) · [TeX source](main.tex) · [Build](#build)

@@ -1,5 +1,7 @@
 # A K3 Period for Sample Skewness with Five Observations
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25156731-blue.svg)](https://doi.org/10.5281/zenodo.25156731) · Originally published 2026-12-13 ([10.5281/zenodo.25156732](https://doi.org/10.5281/zenodo.25156732))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/five.pdf) · [TeX source](main.tex) · [Arithmetic replay](verification/README.md) · [Build](#build)
