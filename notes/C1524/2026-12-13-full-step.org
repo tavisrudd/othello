@@ -10,10 +10,11 @@ Use the [[file:projection.org][fixed-size law and box dual]]. The input is a vec
 base log weights and a feasible box of inclusion rates [l,u]
 strictly inside (0,1) coordinatewise. All laws choose exactly m
 of n items, with 0<m<n. For every n≥3 the iteration below converges
-in log weights modulo constants. For fixed 0<α<1/2 with
-α≤l_i≤u_i≤1−α, the error in log weights contracts by O_α(1/n)
-per pass from the uniform start. Consequently every fixed
-inverse-polynomial dual tolerance n^(−p) takes O_{α,p}(1)
+in log weights modulo constants. When B=max logit u_i−min logit l_i
+stays bounded, the error in log weights contracts by O_B(1/n)
+per pass from the uniform start. This includes fixed m and
+l_i,u_i of order m/n as n grows. Consequently every fixed
+inverse-polynomial dual tolerance n^(−p) takes O_{B,p}(1)
 marginal passes as n grows, for arbitrary finite θ.
 
 This is an exact-real arithmetic result allowing logarithms and
@@ -104,14 +105,14 @@ Use the [[file:projection.org][binary divergence comparison]]. For the last ineq
 the logit differences are F(β')−F(β)−c, straddling zero by the
 equal sums. Binary log-partition curvature is at most 1/4.
 
-* Why rows nearly coincide in dense selection
+* Why rows nearly coincide at every sample size
 :PROPERTIES:
 :ID: org:01a27076-2d4d-7345-891b-fef0a4fce266
 :ADDED: [2026-12-13 Sun 10:32]
 :END:
 
-Suppose the weight ratio is at most R and
-αn≤m≤(1−α)n. Constants here may depend on α,R, never on n.
+Suppose the weight ratio is at most R. Constants here may depend
+on R, never on n or the selected size m.
 For any vector b in [0,1]^n and any i≠k we claim
 \[
                   |\partial_b(F_i-F_k)|=O(1/n).
@@ -120,8 +121,8 @@ This is a uniform bound on differences of averages. It is
 stronger than knowing that individual entries are small.
 
 Fix i,k and let E_j denote the elementary symmetric polynomial
-on the remaining N=n−2 items, with r=m−1. Consider sufficiently
-large n so r and N−r are both of linear size. Write
+on the remaining N=n−2 items, with r=m−1. Use zero outside
+the valid degree range. Write
 \[
  P=\partial_k F_i=
  \frac{w_k(E_r^2-E_{r-1}E_{r+1})}
@@ -136,7 +137,7 @@ the size and their sum increases by one. The monotonicity follows
 from log concavity of the elementary coefficients omitting that
 item, by the positive discriminant expansion in the row formula.
 The two sums use convex combinations of these derivatives and
-the extra term b_k when k is included.
+the extra term b_k when k is included. Omit terms with zero E.
 
 It remains to control the log derivative of
 \[
@@ -149,27 +150,37 @@ population and A=|X∖Y|. In each monomial of E_r² there are
 1−binom(2A,A−1)/binom(2A,A)=1/(A+1) of its coefficient.
 This proves the identity even for repeated weights.
 
+Let t=min(r,N−r). If r>N/2 take both complements, replacing
+the weights by their reciprocals. This preserves the weight
+ratio bound and A, since the original two sets have equal
+cardinality. In either description X,Y now denote independent
+t-sets. The score in the differentiated expectation becomes
+b·(X+Y) or its negative up to an additive constant. For t=0
+the reciprocal is deterministic.
+
 Condition on X. The mass ratio at A=j+1 versus j is at least
 \[
-             (r-j)(N-r-j)/(R(j+1)^2).
+             (t-j)(N-t-j)/(R(j+1)^2).
 \]
 Swap an element of X∩Y for one outside X∪Y in Y. Count forward
-and reverse choices and use the weight ratio. For some fixed
-c₀>0 the ratio exceeds two up to 2c₀ n, giving an exponentially
-small probability that A<c₀ n. Also Var A=O(n). Conditional on X
-this follows by pairwise negative covariance in Y for the sum
-on X. The conditional mean is a constant minus a weighted sum
-on X with coefficients in [0,1], so has variance O(n) too.
+and reverse choices and use the weight ratio. Since N−t≥t,
+for fixed small c₀>0 depending only on R, the ratio exceeds
+two up to 2c₀ t for all sufficiently large t. Thus the lower
+tail A≤c₀ t is exponentially small in t by iterating the ratio.
+Also Var A=O(t). Conditional on X this follows by pairwise
+negative covariance in Y for the sum on X. The conditional
+mean is a constant minus a weighted sum on X with coefficients
+in [0,1], of variance O(t) by the same argument.
 
-For independent copies A,A' apply the difference formula for
-variance. When both exceed c₀ n the reciprocal difference is
-at most |A−A'|/(c₀ n)², and otherwise the bounded error costs
-exponentially little (the same tail estimate includes equality).
-Hence Var(1/(A+1))=O(n^(−3)). The derivative of the expectation
-is its covariance with b·(X+Y), of variance O(n) by the same
-negative covariance. Cauchy–Schwarz gives derivative O(1/n).
-Since the expectation is at least 1/(r+1), the log derivative
-is bounded as asserted.
+For independent copies A,A' use the difference formula for
+variance. When both exceed c₀ t the reciprocal difference is
+at most |A−A'|/(c₀ t)², and otherwise the bounded error costs
+exponentially little. Hence Var(1/(A+1))=O_R((t+1)^(−3)),
+enlarging the constant for bounded t. Its expectation has
+derivative equal up to sign to the covariance with b·(X+Y),
+a score of variance O(t). Cauchy–Schwarz gives derivative
+O_R(1/(t+1)). Since the expectation is at least 1/(t+1),
+the log derivative is bounded as asserted.
 
 Finally F_i−F_k is the integral of P as log w_k runs from β_i
 to β_k with all the other N weights fixed. Differentiate this
@@ -180,10 +191,15 @@ the preceding argument with b_k=0, and the length is ≤log R.
 This proves the claim.
 
 Subtracting constants and rescaling directions to [0,1] gives
-osc d≤(K_{α,R}/n) osc(β−β*) by integration. For interior box
-endpoints bounded as in the statement, m/n is automatically
-in [α,1−α] and R is fixed. For the finitely many smaller n
-one may increase K. The geometric bound still applies there.
+osc d≤(K_R/n) osc(β−β*) by integration. For bounded B the
+needed R is bounded even when m/n approaches zero or one.
+The order cannot be improved uniformly. At uniform weights all
+off-diagonal derivatives equal 1/(n−1) by symmetry. The derivative
+on the quotient is −I/(n−1), which is realized locally for
+equality fitting. To witness it from zero, take the target rates
+of a log-weight perturbation tending to zero along a nonconstant
+direction. The first error divided by the initial error in
+oscillation tends to 1/(n−1) for each fixed n.
 
 * Finite scalar precision and costs
 :PROPERTIES:
@@ -192,12 +208,14 @@ one may increase K. The geometric bound still applies there.
 :END:
 
 For exact roots, after j passes the gap is at most
-\(n B^2(K_{\alpha,R}/n)^{2j}/2\).
+\(n B^2(K_R/n)^{2j}/2\).
 For fixed p>0 any fixed integer j>(p+1)/2 suffices for gap
 ≤n^(−p) once n is large enough. This is asymptotic. The proof
 does not give a recommended crossover size.
 
-For finite root tolerance ζ, sort the 2n breakpoints
+If B=0 all bounds coincide with m/n and the uniform law is
+optimal. Any c works since z is constant.
+For B>0 and finite root tolerance ζ, sort the 2n breakpoints
 θ_i−F_i−logit u_i and θ_i−F_i−logit l_i. Search their values
 by binary search, evaluating the sum at each trial. If no
 breakpoint gives equality, the two adjacent bracketing values
@@ -214,8 +232,9 @@ This adds at most ζ to the oscillation recurrence and at most
 nζ to the exact-step gap since each subgradient component has
 magnitude ≤1. For large n use R=exp(2B+1), K/n≤1/2 at that
 R, and ζ=n^(−p−2). Induction keeps spread error ≤B+1.
-The jth exact-step oscillation bound before scalar error becomes
-at most B(K/n)^j+2ζ, by the geometric sum. Thus the same fixed j
+For E_j=osc(β_j−β*), D_j=osc(F(β_{j−1})−F(β*)), q=K/n,
+we have D_j≤q E_{j−1}, E_j≤D_j+ζ and Δ_j≤nD_j²/2+nζ.
+Thus D_j≤B q^j+2ζ by the geometric sum. The same fixed j
 suffices. At moderate sizes one may retain the original
 [[file:projection.org][half-step guarantee]] as the fallback. These arithmetic counts
 do not address finite precision of computed marginals.
@@ -228,9 +247,11 @@ do not address finite precision of computed marginals.
 
 The apparent conflict with the full-step KL counterexample is
 settled by the error metric, initialization, box assumptions
-and n=2 exception. The dense gain comes from cancellation
+and n=2 exception. The gain comes from cancellation
 between two deleted-coordinate influences. It survives unequal
-bounds and arbitrary base spread. The [[file:2026-12-13-slow.org][cyclic barrier]] uses the same
-box family, with a different natural start. Compare equal starts
-as well. Finite constants, numerical robustness, prior rate
+bounds and arbitrary base spread. For the [[file:2026-12-13-slow.org][cyclic barrier]] the same zero
+correction start β₀=θ has initial oscillation error at most
+δ+ε, independent of n. The identical proof uses R=exp(B+δ+ε+1).
+Thus the bounded pass count holds on that family at equal start
+and equal dual tolerance. Finite constants, numerical robustness, prior rate
 theorems and end-to-end timing remain open.
