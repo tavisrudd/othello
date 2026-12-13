@@ -2,8 +2,13 @@
 
 Private inventory for Tavis. The scope is each paper directory with tracked work
 on 11 or 12 December 2026, Vancouver time, including revisions to existing papers
-and their formal supplements. The portfolio summary is an index. Research
-candidates without manuscripts have separate reader proposals below.
+and their formal supplements. Research candidates without manuscripts have
+separate reader proposals below.
+
+For `papers/summary/` and the research website, start with the
+[portfolio editorial brief](../../C1469/editorial-brief.org). It covers
+the introduction, six entry questions, atlas, visual guides, Common
+Threads and the route from each result to its evidence.
 
 Use the named brief before a substantive revision. The owning card records
 prior approvals. A proposed hierarchy, venue or split awaits Tavis's decision.
@@ -15,6 +20,7 @@ in the owning card. Use `c --lane main next` for order.
 
 | Paper and private brief | Primary reader | Question for the opening | Current authority |
 |---|---|---|---|
+| [punctured-conic-reconstruction](../../C1468/editorial-brief.org) | Finite geometers studying arcs and incidence rigidity | How can two incomplete cubes of chords force both a conic and its field? | C1468. Approved standalone scope from C1015, including recovery after erasure. |
 | `conference-noise-metastability.md` | Steven Strogatz and rigorous synchronization researchers | Why does weak noise select six states, and how does the system switch between them? | C1412. `notes/C1412/paper-brief.md` controls the reader and scope. The new file supplements those decisions. |
 | `icosahedral-cubic-pencil.md` | Algebraic geometers studying equivariant Pfaffian presentations | Which members of the pencil admit the specified presentations, and how is completeness proved? | C1436 covers the formal supplement. Keep its coverage separate from the manuscript theorem. |
 | `cubic-theta-notes.md` | Algebraic geometers studying period maps and compactified moduli | What can be reconstructed from a limiting intermediate Jacobian? | C1439. Preserve the public working-notes boundary. The proposed journal focus is provisional. |
@@ -47,10 +53,6 @@ and approval steps for each candidate that becomes a paper.
   Start with what can change when residue data are fixed. Explain the Witt
   carry and the extra characteristic-two class. Compare abstract coordinatization
   and marked equivalence separately.
-- **C1015.** Finite geometers studying projective representations of incidence
-  structures. Start with the missing vertex and two overlapping families of
-  matchings. Distinguish arbitrary ambient fields, fixed labels and unlabelled
-  uniqueness. Keep the older pencil result as context.
 - **C1445 high moments.** Probabilists studying rare events and sharp asymptotics.
   Introduce the competition between small components and one large component.
   Explain which sample statements follow by transfer and which rare graph
