@@ -98,3 +98,20 @@ implementation, novelty verdict or publication approved here.
   other calibration passages. No claim that the projection identities
   or the bounds are new. Search cost, robustness to fitted models and
   useful real-data partitions remain untested under the C1682 boundary.
+
+** Construction after the critical limit
+:PROPERTIES:
+:ID: org:01a26e97-0890-77a8-9838-b777badfbe94
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+- [[file:2026-12-13-patterns.org][All optimal sign patterns]] and [[file:fable-patterns.org][review]]. Added the TV convention and
+  the uniform placement identity. The [[file:astra-three.org][scan review]] also led to an
+  explicit instruction to finish every scan.
+- [[file:2026-12-13-translates.org][Explicit density for a continuous translation family]] and [[file:astra-translates.org][review]].
+  Adopted the integer convention and added the referee's proof of
+  asymmetric tails. [[file:2026-12-13-phases.org][Every transition in the normal radius]] is a separate
+  extension. The limiting density is no finite-sample decoder.
+- [[file:2026-12-13-binomial.org][Exact binomial construction]] · [[file:opus.org][controls at three pulses]] · [[file:brief.org::*Revised recommendation · reconstruction as a separate question][proposed new charter]]
+  · [[file:guide.org::*Separate private reconstruction guide · seven plates][seven-plate plan]]. Read the path argument before the continuous
+  one. No statement of priority, benchmark or approval to publish.

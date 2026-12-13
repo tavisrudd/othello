@@ -100,3 +100,36 @@ intervals slowly to force the reconstruction error to one. Pair this
 with the small-na² upper bound. What if local task information is
 preserved everywhere? Return to the two-channel test. This adds a
 separate scale question and leaves the one-draw calculations intact.
+
+* Separate private reconstruction guide · seven plates
+:PROPERTIES:
+:ID: org:01a26e97-0884-71dd-a760-2e6017ae94a0
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+Proposed for =ordered-reconstruction=. Start with a three-pulse
+logger. The full-bias control is exact. The earlier local score
+plan is for =score-compression= only. A reader should recover why
+three rows rule out every better joint decoder, why the bound holds
+between them, and why testing a candidate needs more than those rows.
+
+1. Give three fixed pulse locations and eight possible signs. Collapse
+   by counts with multiplicities 1,3,3,1. Show overlap and TV on one
+   pair of rows. A synthesized sign is no assertion of historical fact.
+2. Force any fixed product law to lose at one endpoint. Draw equal
+   marginals with sharply different joint probabilities for all alike.
+3. Display the two ends and the fair row as 24-unit masses. Collect
+   counts 1 and 2 into the middle block. Its demand and the two end
+   demands exceed one by 7/4. Divide among the three laws.
+4. Supply the matching law. Outside the middle interval one endpoint
+   suffices. Inside, show how the two middle bins contribute exactly
+   their allocated mass and the endpoints always supply a quarter.
+5. Distinguish count assignment from pattern assignment. Show a four-
+   pattern optimal law, a failing transfer that passes the three rows,
+   and the polynomial minimum at the extra test bias.
+6. Extend from three to arbitrary m by drawing an ordered partition
+   across binomial rows. Show why maxima come in count order. Tell
+   the reader exactly what the partition proves without a decoder.
+7. Work through the three-pulse expired-area envelope, both switch
+   locations and the resulting asymmetric law. Reflection recovers
+   the opening center. Refer to the proof for general sufficiency.

@@ -181,3 +181,56 @@ a possible second result for the technical report after review.
 Keep its fixed positive intensity range and shrinking bias range
 beside the claim. Do not infer the exact intermediate limit or a
 minimax risk for a fixed task. No scope approval has been given.
+
+* Revised recommendation · reconstruction as a separate question
+:PROPERTIES:
+:ID: org:01a26e97-0876-775f-aa26-fdeca3423342
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+Proposed alias =ordered-reconstruction=. No manuscript authority,
+approved title or public destination. Retain =score-compression= as
+a private report on the earlier, local question. The new work asks
+what single distribution one can return after a recording loses all
+evidence of a parameter along a curve. That loss can be measured even
+when the local score calculation is exact. Do not require a detector
+reader to learn efficient scores to understand a lost pulse.
+
+- Reader. A mathematical statistician who knows total variation and
+  randomization. Secondary reader, an algorithms researcher who can
+  verify optimality by a short list of probability vectors. The
+  adjacent applied reader starts with the vibration logger in [[file:opus.org][the controls]].
+- Main claim. In a one-parameter ordered family with interval superlevel
+  sets in each outcome, the best worst TV error is an increasing-path
+  weight divided by the vertex count, maximized over all paths. Order
+  is a hypothesis. TV uses half the absolute variation throughout.
+- Mechanism. Turn each probability column into horizontal strips.
+  A strip covers consecutive rows. Charge the uncovered area on any
+  selected path, then fill deficits with strips lasting furthest. The
+  witness path and the output distribution give independent lower
+  and upper checks. For continuously varying binomial probabilities,
+  the witness reduces to a partition of the ordered counts. The
+  envelope of expired mass constructs the matching distribution.
+- Opening evidence. Draw the three-pulse model and the two endpoints.
+  Add the fair row and count the uncovered area. Then prove why the
+  three selected rows suffice for the optimum but can miss a defect
+  in an arbitrarily chosen decoder. Dependence matters, even holding
+  every imputed sign marginal fair.
+- Proposed order. [[file:2026-12-13-centers.org][Constructive finite theorem]], [[file:2026-12-13-binomial.org][continuous binomial algorithm]],
+  [[file:2026-12-13-radius.org][unknown-intensity critical limit]]. Introduce the compact family
+  argument before passing to the limit. State the curve of constant
+  firing and the reason a general kernel has a common output there.
+  Use [[file:2026-12-13-translates.org][the explicit translate center]] after the normal limit. Move
+  [[file:2026-12-13-phases.org][switch locations]] and [[file:2026-12-13-patterns.org][all eight pattern assignments]] to supporting
+  sections if they obscure the ordered-family theorem.
+- Scope. A conditional center and the unknown-intensity detector
+  minimax risk are different objects. Keep fixed m, the critical
+  scaling and the subsequent large-z expansion separate. Exact
+  algebraic feasibility gives no bit-cost, timing or deployment
+  guarantee. The data are synthetic. No measured Ergodis advantage.
+- Open decisions. Compare the reconstruction claim directly with
+  earlier work on statistical experiments, variation centers and
+  interval covering. The initial score comparisons do not calibrate
+  this different claim. Keep the earlier checklist as a blank gate
+  for this proposed split. Obtain author approval, then fresh cold
+  assembled reviews and guide checks before any release decision.
