@@ -1,0 +1,99 @@
+#+title: C1467 — A quarter of the local group, or one rational letter
+#+date: 2026-12-12
+
+Private addendum after the referee report. Independent review pending.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26d69-4359-7544-b6de-0b544b50624d
+:ADDED: [2026-12-12 Sat 20:19]
+:END:
+
+Let E over Q be non-CM with j outside the explicit finite part of
+Proposition 7.8 in sym5-griffiths-exceptional, before adjoining the
+eight auxiliary curves. Fix a rational cyclic subgroup L of order
+three. Write G for the Galois image on its four letters, as in the
+definition in §1 of sym5-griffiths-level3. The alternatives are exact.
+
+| Rational order-nine lift of L | Rational letters over L | G | Fraction of four-cycles |
+|-------------------------------+-------------------------+---+-------------------------|
+| yes                           |                       0 | dihedral of order 8 | 1/4 |
+| no                            |                       0 | S4 | 1/4 |
+| no                            |                       1 | S3 | 0 |
+
+Thus every rational cyclic 9-isogeny in scope supplies the level-three
+four-cycle on its own order-three line. More generally, the only
+obstruction on a specified rational line is a rational point of the
+normalized letters curve above that line. By Chebotarev the last column
+also gives the density of unramified rational primes giving a four-cycle
+on that line. A different line can still supply the global certificate.
+This says nothing by itself about the other coefficient primes.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a26d69-4359-7544-b6de-0b532518e38b
+:ADDED: [2026-12-12 Sat 20:19]
+:END:
+
+The three lifts of L to cyclic order-nine subgroups are the three
+partitions of the four letters into pairs. Each partition sorts the
+letters by which of the two sheets they select on that lift. By the
+orientation rule of Lemma 7.1 in sym5-griffiths-exceptional, any two
+of these binary choices determine the third. Thus the action on lifts
+is the usual quotient S4 → S3 with kernel the Klein four group V.
+Complex conjugation acts as a transposition on the three lifts.
+Indeed in an eigenbasis with the first vector reducing to L the
+lifts have slopes 0, 3, 6 modulo nine, and conjugation negates them.
+On the letters it is an involution with nontrivial projection, so it
+too is a transposition.
+
+Suppose a lift is rational. Its two sheets are conjugate. Otherwise
+we would have a rational point of Y at the given j, whereas the
+[[file:2026-12-12-genus-three.org][eight-point calculation]] gives only cusps and j equal to 0 or
+−12288000. The latter value is excluded already at the branch locus.
+Thus G preserves a partition into two pairs and interchanges the pairs
+transitively. It contains a transposition, which must act within a pair.
+Conjugating by a pair exchange gives the other within-pair
+transposition. These generate the order-four kernel of the action on
+the two pairs, so G is the full order-eight partition stabilizer.
+Of the four exchanges exactly two square to the simultaneous flip,
+hence are four-cycles.
+
+Without a rational lift the action on three lifts is transitive and
+contains a transposition. It is S3. This quotient permutes the three
+nonidentity elements of V transitively, so G intersects V in either
+V or the identity. In the former case G is S4 and six of its 24
+elements are four-cycles. In the latter G has order six. Its normal
+subgroup of order three fixes a unique letter, necessarily fixed by
+all of G. This gives exactly the point stabilizer S3. The converse
+follows since a four-cycle fixes no letter and the other two groups
+contain four-cycles. All fibres here are unbranched.
+
+* Consequences and limits
+:PROPERTIES:
+:ID: org:01a26d69-4359-7544-b6de-0b52aba0764b
+:ADDED: [2026-12-12 Sat 20:19]
+:END:
+
+The level-three exceptional set of the published reduction can omit
+the entire genus-1449 contribution and, separately, all non-CM j
+in scope admitting a rational cyclic 9-isogeny, even where another
+row might have contributed. For the rational 3-isogeny locus the next
+target is the rational letters over rational lines. An exceptional
+image must yield such a letter at every rational line at once.
+This necessary condition need not suffice. No conclusion is drawn
+for curves without a rational line from this test alone.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d69-4359-7544-b6de-0b516b55452f
+:ADDED: [2026-12-12 Sat 20:19]
+:END:
+
+The common quarter has a group explanation. The two possible
+transitive images have respectively two and six four-cycles in groups
+of orders eight and 24. The open issue is the actual rational support
+of the letters curve and the simultaneous constraint over distinct
+rational lines. The new deduction uses the imported oriented action,
+the reviewed point calculation and ordinary Chebotarev. No novelty
+search or independent review of this addendum has been made.

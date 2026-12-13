@@ -72,3 +72,5 @@ Vojta inequality. Its conclusion for row 7 is four rational cusps
 and no finite rational points. [[file:genus-three/2026-12-12-referee.org][Independent review]] found no substantive gap under the
 stated imports. Both minor comments addressed. The corrected signed
 logarithm agrees with a direct evaluation at 30P. Certificate replay passed.
+
+[[file:genus-three/rational-line.org][Rational 3-isogeny lines and the one-quarter dichotomy]]. Private follow-up to the reviewed point count. Check independently before use.
