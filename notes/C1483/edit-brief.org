@@ -1,0 +1,22 @@
+#+title: weighted-sphere-moments · 12 December · local revision after two readings
+
+The mathematical and literary first readings of =cf14c9b8d= recover
+[[file:../C1479/weighted-sphere-moments.org][the intended story]]. Keep the laboratories, the distance estimate,
+the exact transform boundary, the delay proof, the detailed ratio and
+the final recovered coefficient. No change of theorem or split.
+
+1. Before the waves in the three-ray lemma explain why one frequency
+   decomposition cannot separate colliding occupations and how two
+   more rays move between neighbors. Preserve every estimate and the
+   derivative matrix argument. Avoid an assertion that averaging alone
+   suffices.
+2. Abstract and README together. Specify that n varies for unbounded
+   delay. Preserve the odd-order qualification. In the worked example
+   specify that 16/15 and 1024/1125 refer to the relative precisions.
+3. Motivate the triangular map by multiplication by z on strictly
+   negative powers. Preserve the constant exception. Defer the optional
+   contractions heading unless it improves the rendered break.
+4. Terra owns the local revisions once calibration is complete.
+   Compare the nearby formulas, hypotheses and units, aim under 5%
+   net new prose, rebuild and inspect affected pages and disclosures.
+   Freeze both versions for blind comparison. Tavis owns release.

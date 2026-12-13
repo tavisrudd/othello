@@ -1,0 +1,19 @@
+#+title: phasor-recurrences · 12 December · local revision after two readings
+
+Both [[file:astra-review.org][mathematical]] and [[file:fable-review.org][literary]] readings of =c67a40c4c= match
+[[file:../C1479/phasor-recurrences.org][the brief]]. No proof blocker or change of scope. Preserve the opening,
+bold tens, Figure 1, distance estimate and closing cancellation.
+
+1. Lemma 3.2. Explain the rational row from a candidate annihilator
+   before defining its kernel. Make division by the highest power
+   explicit. Conclude phase-weighted membership by linearity. Preserve
+   formal versus exact distinctions and the fixed closed space.
+2. Credit Verrill Example 15 explicitly after checking the passage.
+   Replace the ambiguous physical solution with the Bessel product.
+   Name scalar indices m+1 through m+r+1 at the end of §2. Keep the
+   eventual shift and factorial conversion.
+3. Sol owns these local clarifications. Check each against the adjoining
+   displays, exact hypotheses and references. No other restructuring.
+   Aim under 5% net new prose. Freeze the revised PDF, rebuild cleanly,
+   check affected pages and disclosures and record disposition on C1482.
+   Preserve both snapshots for blind comparison. Tavis owns release.
