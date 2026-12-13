@@ -1,0 +1,102 @@
+#+title: C1487 · Seven freely jointed links · exact case for Opus · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26e52-ea7d-700d-9eb0-645d3899393e
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+A modeler of a freely jointed chain in the plane replaces link lengths
+by group means before deriving a moment recurrence. Suppose the seven
+links have independent uniform directions, with no closure constraint
+or excluded volume. Endpoint distance R is in units of total length.
+Keep the average of cos(tR) within 1/96 for |t|≤2 using the planar
+certificate. Can the fitted moments of R² have shift span at most 14?
+This is a synthetic model. No claim about laboratory fit or a speedup.
+
+Take lengths (1,1,2,2,3,3,4)/16. The exact squared budget is 1/192
+since T²/2=2. Work in sixteenths for the arithmetic, multiplying
+the squared budget by 256 to get 4/3. This input is from the
+[[file:../C1453/2026-12-12-certified-clustering.md][C1453 counterexample, §4]] (=full text=, hash in [[file:proof.org][proof.org]]).
+Below is a separate analytic optimality certificate. It needs no
+partition enumeration program or previous computational totals.
+
+* Why a larger product wins
+:PROPERTIES:
+:ID: org:01a26e52-ea7d-700d-9eb0-645c69263a1d
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+Group 1122 | 33 | 4, where digits denote lengths. Fitted means
+(3/2,3,4) cost 1 in raw squared units. The product D is 5·3·2=30.
+Balance would require 3i+6j+8k=16 with k=0 or 1. Neither 16 nor 8
+is divisible by 3, so q=0 and H=15.
+
+Instead group 112 | 233 | 4. The means are 4/3,8/3,4 with errors
+2/3,2/3,0. The budget holds at equality. Now D=4·4·2=32.
+The half-mass equation i+2j+3k=6 has two solutions in each layer
+of the square 0≤i,j≤3. At k=0 they are (2,2),(0,3), and at k=1
+they are (3,0),(1,1). Thus H=(32−4)/2=14. For the corresponding
+sphere moment widths subtract one, giving 14 and 13 respectively.
+The planar error certificate makes no assertion about the sphere.
+
+* Hand proof over arbitrary partitions
+:PROPERTIES:
+:ID: org:01a26e52-ea7d-700d-9eb0-645ba988cdce
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+Merge equal means before counting. Any block containing two digits
+at distance at least two costs at least 2, since even those two
+alone have minimum squared error 2. Thus no block spans more than
+one unit. No five digits fit, and the only four-digit possibilities
+are 1122 and 2233. Each costs 1. Two blocks cannot suffice since
+they must have sizes 4 and 3. The complements 334 and 114 cost
+at least 2/3 each. A single block also fails.
+
+Three blocks therefore have sizes 421, 331 or 322 up to order.
+
+- For 421 the remaining pair must be identical since a distinct
+  pair costs at least 1/2. Besides the first partition above,
+  2233 | 11 | 4 is possible. Here 5i+2j+8k=16 with i≤4,j≤2,k≤1.
+  Parity forces i even. Values 0,2,4 respectively leave 16,6,−4,
+  none attainable by 2j+8k. Both product minimizers have H=15.
+- For 331, fix the singleton count. A line of solutions in the
+  4 by 4 square of counts has at most two points. Three would
+  require two steps along a primitive integer direction of absolute
+  coordinates both one, forcing equal means. Thus q≤4 and H≥14.
+- For 322, D=36. The quarter bound of [[file:proof.org::#concentration][A]] gives q≤9, and parity
+  gives q≤8. Hence H≥14.
+- Four or more classes have D≥5·2³=40, by merging down to four
+  then moving units to a largest class until all others have size
+  one. A move from b≥2 to a≥b reduces the product since
+  (a+2)b < (a+1)(b+1). The quarter bound gives H≥15.
+
+This proves that D_min=30 and H_min=14, even with optimal
+tie-breaking among product minimizers. The second displayed fit
+also happens to be contiguous. Failure of contiguity is a separate
+claim, proved by the construction in [[file:proof.org::#exclusion][B]].
+
+* Comparison request for Ergodis C1678
+:PROPERTIES:
+:ID: org:01a26e52-ea7d-700d-9eb0-645abe7fc84e
+:ADDED: [2026-12-13 Sun 00:34]
+:END:
+
+Use the same ordered input, budget and rational predicate for all
+runs. Keep this private until authorized. Compare an exact labelled
+partition reference, an exact interval product solver tracking ties,
+and a rational cost-grid implementation at ε=1/20. For this small
+input the actual-width scheme takes its exhaustive branch. Report
+the grid separately as a product algorithm. Since 30·(1+1/20)<32
+and the next feasible product is 32, its product here must be 30.
+
+For every returned fit expose block indices, merged rational means,
+raw and normalized E, D, each balanced occupation, q, H and S.
+Compare objective values rather than forcing one order among tied
+fits. Check the two displayed fits explicitly. With raw budget
+4/3−1/1000 the second fit must fail and the first still passes.
+At raw budget 0 return the unchanged vector after merging, and on
+a permutation of the inputs retain the optimal objective values.
+Use exact arithmetic for acceptance and treat any floating
+approximation as diagnostic. No timing inference from seven entries.
