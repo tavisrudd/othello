@@ -1,0 +1,151 @@
+#+title: C1510 · Two routes, one guaranteed separation · 13 December 2026
+
+* Can a single uniform interval do the job?
+:PROPERTIES:
+:ID: org:01a2706e-9159-72b4-9118-64e166c5778b
+:ADDED: [2026-12-13 Sun 10:23]
+:END:
+
+Use the [[file:2026-12-13-profile.org][observed-block limit]] for two model routes, n/N→16
+and a/√N→32π. Thus d=1, C=16, λ=32. Both competitors know
+only the input sample and must protect the entire block. The
+error here is one minus the Gaussian overlap, the limiting joint
+TV objective. Observational noise has standard deviation 1/4.
+
+- One feasible Gaussian local density gives error below 1.3%.
+- Every constant local density on one interval gives error above
+  4%, even if the interval is shifted and its mass is chosen freely
+  up to one. This relaxation favors the interval.
+- Therefore the best single-interval error is over three times
+  the optimal error. The improvement already holds with a smooth
+  Gaussian control. It does not measure the additional gain from
+  finding the [[file:2026-12-13-shells.org][exact shell optimizer]].
+- Even the exact optimum can save less than 0.11 percentage points
+  beyond the Gaussian here. Use the Gaussian as the practical
+  control for any further claim.
+
+These are inequalities for the limiting optimization. Neither
+a finite-log guarantee nor a runtime ratio is intended. The
+class restriction refers to the limiting displacement density f,
+before convolution. It places no lower bound on a candidate
+whose realized displacement density is a mixture of intervals.
+
+* A feasible smooth control
+:PROPERTIES:
+:ID: org:01a2706e-9159-72b4-9118-64e0f54e7582
+:ADDED: [2026-12-13 Sun 10:23]
+:END:
+
+Write φ for standard normal density. Take f=s times the centered
+Gaussian density of variance 15/16. Its unscaled height
+H=√(8/(15π)) is less than 5/12. With s=32/(32+H) the mass
+plus height divided by λ equals one. Convolution with the observation
+noise gives sφ exactly. Its risk is
+\[
+                1-s=H/(32+H)<5/389<0.013.
+\]
+As in the attainment proof, finite approximations can truncate,
+leave height slack and protect the boundary. Directly adding
+unbounded noise to a count is not the private construction.
+
+* A test for every interval
+:PROPERTIES:
+:ID: org:01a2706e-9159-72b4-9118-64dfbc39e487
+:ADDED: [2026-12-13 Sun 10:23]
+:END:
+
+By symmetry and decreasing Gaussian density, the overlap for
+fixed width and height is greatest at the centered interval.
+Indeed each superlevel set after smoothing is an interval about
+the same center, by integrating the Gaussian over an interval.
+Integrate intersections with the centered superlevel intervals
+of φ. Increasing the mass to one can only increase overlap.
+So compare the target Z standard normal with Y=X+W for independent
+X uniform on [−R,R] and W normal of variance 1/16. The overlap
+loss dominates the target excess on any event.
+
+If R≥3/2 the density of Y is at most 1/3. On [−3/4,3/4] it
+has mass at most 1/2. The target mass is at least
+\[
+  2\varphi(0)\left(3/4-(3/4)^3/6\right)>0.54
+\]
+by exp(−v)≥1−v. This gives a deficit strictly above 0.04.
+
+If R≤3/2 the probability of |Y|>2 is greatest at R=3/2.
+Indeed Pr(|x+W|≤2) decreases with |x|. Couple X as R times
+a common uniform variable on [−1,1]. At R=3/2, conditioning
+on W and using symmetry gives
+\[
+ \Pr(|Y|>2)\le \tfrac23 E(W-1/2)_+
+         =\tfrac16 E(Z-2)_+\le\varphi(2)/24 .
+\]
+The final bound integrates u φ(2+u)≤u φ(2)exp(−2u) on u≥0.
+For t>0, integrating by parts gives
+\(\Pr(Z>t)=\varphi(t)/t-\int_t^\infty\varphi(u)/u^2\,du\),
+hence Pr(Z>t)≥t φ(t)/(1+t²). Thus the target excess is at least
+\[
+        (4/5-1/24)\varphi(2)
+        >(4/5-1/24)\,(0.398/7.4)>0.04.
+\]
+The numerical inequalities use 3.14<π<22/7 and exp(2)<7.4
+(sum through degree seven and bound the tail starting at degree
+eight by a geometric series with ratio 2/9). No fitted values
+or floating-point optimization enter this comparison.
+
+* How close is the Gaussian to the optimum?
+:PROPERTIES:
+:ID: org:01a2706e-d35d-7786-9d58-fbdf160cd987
+:ADDED: [2026-12-13 Sun 10:24]
+:END:
+
+For any feasible f write e for its overlap deficit and h for its
+height. Since overlap cannot exceed mass, the budget implies
+h≤32e. The smoothed density also has height at most h. Apply the
+central test [−1/3,1/3] to the subprobability. The target excess
+is at most e, so
+\[
+ e\ge\frac{2(0.398)(1/3-1/162)}{1+64/3}>0.01165.
+\]
+On the other hand π>3.14 gives H<0.413, hence the Gaussian costs
+less than 0.413/32.413<0.01275. The absolute gain left for
+optimization is less than 0.00110. This is a bound for the
+specified parameters, not a uniform approximation theorem.
+
+* Opus · what to show
+:PROPERTIES:
+:ID: org:01a2706e-9159-72b4-9118-64deead6b630
+:ADDED: [2026-12-13 Sun 10:23]
+:END:
+
+A load-test team needs a synthetic log of binary routing choices.
+Hold λ and the sample ratio fixed. Ask the visitor to tune the
+width and position of a uniform noise interval. Centering is
+already best. For a wide interval the middle is too flat. For
+a narrow one the tails are too light. Change the reference event
+at half-width 3/2. Then overlay the variance-matched Gaussian.
+Both controls include the same observational smoothing. Give
+each its best feasible mass at the chosen shape. Keep the
+relaxed unit-mass proof as an upper bound on interval overlap,
+clearly separate from the feasible private control.
+
+Use N=100,000 output decisions and n=1,600,000 input decisions
+only as an illustrative pair. State ε=log(32π√N) in natural units.
+This budget grows with N and is not a recommendation for deployment.
+Keep the [[file:2026-12-13-radial-lp.org][certified limiting LP]] separate from the hand inequalities.
+Use it to bracket how much the optimal density still gains over
+the Gaussian. Use the [[file:2026-12-13-three.org][three-draw game]] for exact finite probabilities.
+No third-party product or software speed claim follows.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2706e-9159-72b4-9118-64dd6bc37342
+:ADDED: [2026-12-13 Sun 10:23]
+:END:
+
+At C=1 a centered uniform interval is exactly optimal in this
+dimension. At C=16 it can lose by a large factor. Even if the
+budget factor λ grows arbitrarily large after the profile limit,
+the same interval obstruction stays above four percent while
+the Gaussian control costs H/(λ+H). The error ratio is unbounded
+in this iterated limit. The test above bounds the gain beyond the Gaussian at λ=32.
+Its exact size is still unknown.
