@@ -1,0 +1,209 @@
+#+title: C1545 · One weighted optimization can certify the competing policies · 13 December 2026
+
+* Recommendation for Ergodis C1697
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46ffb180312b
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+Start with a schedule that either meets a service requirement or
+misses it. The solver already knows how to maximize the number of
+successful scenarios in this proposed workload. To test a bound
+on mean regret, change how much each success is worth, depending
+on whether the incumbent succeeded there. This statement concerns
+the mathematical objective. First check whether the actual route
+accepts weights and enforces a single policy across scenarios.
+
+For binary rewards and one scenario per block, a verified optimum
+of one weighted sum gives the exact worst-case numerator of the
+[[file:../C1543/bounds.org::*Reuse one comparator across a changing search][common competitor product]] for one fixed bet. A verified upper
+bound suffices during a solve. Continuous rewards give a one-sided
+bound. The guarantee covers repeated inspection of the evidence
+and replacement of partial bounds by stronger valid ones.
+
+* Reduce the statistical check to a weighted sum
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46fe40e60de3
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+Let the fixed finite nonempty policy class include every nominee.
+Each policy respects the original observation timing. The common
+law of future scenarios is fixed. For each validation block i,
+choose the positive size and policy x_i using the past, then draw
+fresh independent scenarios. Let c_i and v_i(y) be the realized
+block-average rewards of x_i and challenger y on that same block,
+in [0,1]. Let V be the expected reward on a fresh scenario. Set
+y* to one fixed maximizer of V and g_i=V(y*)−V(x_i).
+
+Fix 0<λ<1 and 0<δ<1 before validation. Define
+\[
+ A_i=1+\lambda c_i,\qquad w_i=\log(A_i/(A_i-\lambda )).
+\]
+For 0≤v≤1 the concavity of log gives
+\[
+ \log(A_i-\lambda v)\ge \log A_i-w_i v.
+\]
+At v=0,1 this is equality. Thus a checked upper bound
+U_t≥max_y Σ_{i≤t} w_i v_i(y) gives
+\[
+ L_t=\sum_{i\le t}\log A_i-U_t
+ \le \min_y\sum_{i\le t}\log(1-\lambda (v_i(y)-c_i)).
+\]
+If all challenger rewards are binary and U_t is exact, equality
+holds. This requires binary block values, ordinarily singleton
+blocks. A multi-scenario average of binary values need not be
+binary. No current-block outcome is used to set the bet. The
+weights are computed after observation to verify a deterministic
+inequality simultaneously for all challengers.
+
+For y* the product of (1−λ(v_i(y*)−c_i))/(1−λg_i) is a
+nonnegative mean-one martingale, by conditional expectation.
+Stop at the first crossing of 1/δ up to any finite horizon and
+let that horizon increase. With probability ≥1−δ, at all t≥1
+the product stays below 1/δ. The arithmetic-geometric mean
+inequality on the denominators now gives
+\[
+ \frac1t\sum_{i\le t}g_i
+ \le \frac{1-\exp((L_t+\log \delta )/t)}{\lambda }.
+\]
+Cap at one. Only the unknown fixed y* is used in that event.
+Repeated comparisons of valid lower bounds on its log product
+do not require a penalty per solver call, per cell or per policy.
+Different bets or different validation procedures need joint
+protection if selecting the best after inspection. For a fixed
+positive λ the bound may plateau. Compare a prespecified grid
+with split error or a mixture before using it at many scales.
+
+* What a dispatcher can actually deploy
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46fd7edbbd75
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+For a single fixed nominee the left side is its mean regret.
+For changing nominees the left side is the mean regret of drawing
+one recorded policy uniformly before a fresh deployment. Independent
+randomization must itself be allowed. A different final plan z
+chosen after inspecting the run requires a transfer argument.
+
+If one can certify that, for every possible new scenario s,
+\[
+ t^{-1}\sum_{i\le t}R(x_i,s)-R(z,s)\le d_t,
+\]
+then the same upper bound plus d_t applies to z by integration.
+This deterministic comparison is valid even for data-dependent z
+and t. Enforce feasibility separately. In a linear capacitated
+service model a feasible arithmetic average can give d_t=0
+if decisions are divisible, the common feasible set is convex
+and payoff is concave. An integer dispatch can break this.
+For example an alternating list of two opposite specialists
+earns 1/2 on each of two states on average. Either specialist
+alone loses 1/2 against that mixture on one state. If no useful
+transfer is available, validate the frozen final plan afresh.
+
+* A regime in which the weights carry information
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46fc5b1c93ec
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+Use four demand states. A schedule serves two of them, one
+chosen from {1,3} and one from {2,4}. Allow the incumbent
+{1,2} and the single changes {2,3}, {1,4} only. The comparison
+forbids the double change. Each earns one on a served state
+and zero otherwise. Consider a prefix with equal counts of
+each state. The data need not have been drawn from a uniform
+law. At λ=1/2 every schedule has equal unweighted total.
+
+- Permitting a different rival per state gives product 1/4
+  per quartet. Each missed state has a winning competitor.
+- The old [−1,1] chord and one unweighted optimum give (3/4)².
+- A competitor's success earns weight log(3/2) on an incumbent
+  success and log 2 on a miss. Either permitted swap beats the
+  incumbent once and loses once per quartet. Its product is
+  3/4. This is the exact minimum. Allowing the double change
+  reduces it to (3/4)² without changing the unweighted optimum.
+
+Thus an exact unweighted optimum alone loses evidence about
+overlap. With 32 such quartets and δ=1/16 the three respective
+regret bounds are
+\[
+ 2(1-2^{-1/32}p^{1/4}),\quad
+ p\in\{1/4,9/16,3/4\}.
+\]
+Only the third is below 1/5. For the last comparison raise
+the inequality 2^{-1/32}(3/4)^{1/4}>9/10 to power 32.
+The first two fail even at zero confidence penalty.
+
+** A simpler comparison that can win
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46fbc97d1a5f
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+With a known conditional range of length b>0 for every realized
+difference v_i(y*)−c_i, fixed before seeing the block, Hoeffding's
+lemma gives a second time-uniform certificate. For fixed η>0,
+exponentiate ηΣ(g_i−v_i(y*)+c_i)−tη²b²/8. The resulting
+supermartingale and the same crossing argument give
+\[
+ t^{-1}\sum g_i\le
+ t^{-1}\max_y\sum(v_i(y)-c_i)+\eta b^2/8+\log(1/\delta )/(t\eta ).
+\]
+Any checked upper bound can replace the maximum. For the
+quartets b=2, t=128, δ=1/16 the smallest expression over η
+is sqrt(log 16/64)>1/5. This is a lower limit on this
+comparator's displayed bound for the example. It is not a
+post-hoc guarantee obtained by selecting η after seeing data.
+
+For the two-state constant half-reward example in C1543 the
+known range has length one. On a balanced prefix of 128
+observations the same δ and η=2/5 give .05+log(16)/51.2,
+strictly less than 2(1−2^(−1/32) sqrt(15/16)) for λ=1/2.
+Thus the simple control can win. Compare both at the same
+declared error allocation. These standalone comparisons each
+spend δ and do not authorize selecting their minimum at δ.
+
+* Price verification and unfinished blocks
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46fa129b792e
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+- A safe default for U_t is Σw_i. If a block has not returned
+  even c_i, use zero for it and let the rival score one there.
+  This lower-bounds the unknown product factor by 1−λ.
+  An old upper bound plus the full weights of later blocks
+  remains valid if the old weights are unchanged. Revising a
+  weight requires rechecking or bounding its increase. Keep
+  all generated blocks in order. Never drop slower scenarios.
+- Integer coefficients suffice for a conservative certificate.
+  Use a positive scale Q and verified ceilings of Qw_i. Divide
+  an upper bound in these units by Q. Exact rounding adds less
+  than t/Q to U_t relative to the exact weighted optimum, hence
+  at most 1/(λQ) to the unclipped regret bound when the upper
+  bound is otherwise exact and L_t≤0. The latter follows with
+  a frozen incumbent in the class. More generally first cap
+  L_t at zero for this rounding comparison. Round Σlog A_i
+  down and the reported loss up. Verify all coefficient ranges.
+- With binary nominees there are just two weights. Group identical
+  payoff columns and aggregate by the two incumbent outcomes.
+  Retain original decision coupling across groups. Compare two
+  counters per type against materializing a new dense objective.
+  Record the cost of reweighting, proving an upper bound, and
+  checking it at the deadline. This is a proposed baseline.
+- A stop using only unfinished-solve bounds can be too conservative.
+  Test the [[file:controls.org][out-of-order example]] against these defaults. If the full
+  finite law is known and small, optimize its expectation directly.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270db-9592-7656-8282-46f961afa493
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+- Settled. Endpoint interpolation gives an exact conversion for
+  binary challenges, even when the incumbent reward varies.
+  Conditional reward range alone can also make a cheaper control
+  win. The four-state proof distinguishes these regimes.
+- Settled. A late plan may inherit mixture evidence by pointwise
+  dominance with a certified deficit. Its observed sample average
+  alone cannot support the transfer.
+- Open. How often does better statistical evidence survive the
+  cost of a weighted solve? Compare the same deadline, confidence
+  target and allowed policy class on a real scheduling menu. No
+  claim of novelty, speed or deployment calibration here.
