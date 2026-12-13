@@ -1,0 +1,176 @@
+#+title: C1486 · Proposed editorial charter for tied-attention-recovery
+#+date: 2026-12-13
+
+Private proposal. Owner Tavis Rudd. Working alias =tied-attention-recovery=
+pending approval. No paper directory, baseline PDF, previous dedicated
+charter or approved public destination identified in the linked release
+records. [[file:proof.org][Proof]] 371a23b40. [[file:opus.org][Example]] and [[file:guide.org][guide]] ad51cc649. [[file:../C1480/release.org][Release context]].
+Calibration below has zero full-text reads and three partial reads.
+No priority inference or commitment to draft.
+
+* Mathematical identity
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f0096216a1ac
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+The proposed principal theorem is T.3, sharp local expected recovery loss
+from finitely many noisy evaluations of the exponentially tilted mean.
+The decisive step is to divide *two varying* response fields by their
+moment distance and retain a nonzero Taylor coefficient after collision.
+The memorable consequence is that two splitting triples can be harder to
+distinguish than either is from a point mass.
+
+1. Recover the finite moment order by projection and interpolation (A).
+2. Extend normalized differences across collisions (A). Explain why simply
+   separating actual pairs misses the limiting directions.
+3. Sample that compact family with a fixed positive gain (B–D).
+4. Convert moment error to matching or transport in a neighborhood (E).
+5. Fit without knowing the center and test the matching lower pair (F–H).
+
+T.1–2 give design results. Keep the two-key sharp dimension count and the
+bad scalar probes together. T.4 gives the pointwise comparison. Present
+the random-design extension with F. State bounded queries, independent
+Gaussian output noise, fixed cardinality and dimension, positive fixed
+neighborhood radius and interior reference beside the theorem. W merges
+repetitions, E retains multiplicity. No general untied identification,
+high-dimensional efficiency, noise robustness beyond the model, or
+priority claim. These are paper-and-pencil deductions pending review.
+
+* Reader and placement
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f00875bf0571
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+Primary audience is statisticians studying inverse problems for finite
+atomic measures. A mathematical statistics or inverse problems journal
+is a plausible class, with fit provisional until source comparisons and
+independent review. The reader knows two-point testing, compactness,
+Wasserstein distance and polynomial interpolation. Define the response
+as the gradient of log Z before introducing attention vocabulary. For
+an adjacent machine learning reader show once why tying values to keys
+produces this field and how free weights model logit offsets. Use M for
+sample size, n for the atom budget and s for the number of distinct
+reference atoms. State loss, neighborhood and order of quantifiers first.
+
+Lead with the reflected triple and center in the example, then T.3 and
+the positive gain that makes a finite experiment possible. Expand the
+limiting directions, scalar zero count and free-weight gap proof in the
+main text. Keep the two-key probe geometry as a worked design section.
+Move empirical test details and generic stratification to supporting
+proofs if necessary. The visual guide should explain which comparison
+changes the exponent. Omit compression, differential algebra, benchmark
+claims, release logistics and a general transformer survey. Preserve
+mandatory author text when a paper exists. No manuscript passages exist
+to protect. Tavis decides scope, split, audience, alias and venue.
+
+* Calibration and attribution
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f0071b240e06
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+Chosen from [[file:../C1445/2026-12-12-attention-search.md][C1445 records 2, 3 and 6]] for the estimation question, smooth
+obstruction and finite sampling argument respectively. Accessed cached
+pdftotext extractions on 13 December. Ranges below are extraction lines.
+Rehashed the corresponding PDFs against cache entries. All observations
+concern these versions only. Writing choices are this reader's inferences.
+These excerpts do not verify all proofs or establish priority.
+
+- Philippe Heinrich and Jonas Kahn, [[https://arxiv.org/abs/1507.04313v1][Optimal Rates for Finite Mixture Estimation]]
+  (2015). Partial. Cache =arXiv:1507.04313=, SHA-256
+  =8ee054e7dc058451f3f1d0efa93f3202469f02652426c13ce9bd4c4b0359a794=.
+  Title and opening abstract, introduction 84–98, Theorem 3.2 and opening
+  of 3.3 at 485–512, proof opening 1056–68. Their discussion stresses
+  uniform comparison of pairs. The lower-bound statement uses a shrinking
+  neighborhood and i.i.d. mixture data. Give our fixed-radius experiment
+  separately. In F explicitly separate both compact sets by a joint
+  minimum so that the argument works uniformly over true parameters.
+- Yair Davidson and Nadav Dym, [[https://arxiv.org/abs/2406.06984v3][On the Hölder Stability of Multiset and Graph Neural Networks]]
+  (2025). Partial. Cache =arXiv:2406.06984=, SHA-256
+  =61c79dffa05eafc44f7572ab43f40de289e75eefb4533f85138f14b8f0538b4f=.
+  Header, introduction 144–60, Theorem 3.3 and transition 351–64,
+  experiment setup 535–41, proof opening 1211–26. They motivate the
+  smooth-feature obstruction with equal lower moments before stating
+  a lower-Hölder exponent in expectation. Credit this obstruction.
+  Give our two triples before the quotient argument, then distinguish
+  finite-design gain from an expected feature inequality.
+- Tal Amir, Steven J. Gortler, Ilai Avni, Ravina Ravina and Nadav Dym,
+  [[https://arxiv.org/abs/2306.06529v2][Neural Injective Functions for Multisets, Measures and Graphs via a Finite Witness Theorem]]
+  (2023). Partial. Cache =arXiv:2306.06529=, SHA-256
+  =0203f7a2175563422d6bd16638ce3df6b1c691ef99e8117613eee27f55fe6aeb=.
+  Header, introduction 41–53, Theorem 3.3 opening 340–51, Theorem 3.4
+  opening 367–75, proof setup 388–98, experiments 669–79, appendix
+  reduction 1486–94. Their analytic feature example parameterizes signed
+  atomic measures and separates sampled conditioning from injectivity.
+  Explain exactly where our parameter graph includes limiting normalized
+  pairs and why sampled pairs alone cannot measure a uniform minimum.
+
+* Review and evidence boundaries
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f00644a4be50
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+The proof revision freezes T–H only. Independent technical cold read and
+issue disposition pending. This cannot stand in for the first manuscript
+review. Check standard theorem references, source comparisons and the
+fixed-radius distinction before publication. No computation supports an
+empirical claim. Any later timing or training statement needs separate
+evidence. No manuscript or release approval has been granted here.
+
+* Checklist · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f005be5b8209
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+Preparatory decisions refer to this brief and the revisions above. Boxes
+are retained from [[file:../editorial/checklist.md][the checklist]] with their supplemental instructions
+incorporated by reference.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f00458b28818
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Opening, 371a23b40 and ad51cc649. No PDF exists.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+  Reader and placement, proof T at 371a23b40.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+  Mathematical identity and T–H at 371a23b40. General minimum query counts
+  for d>1 and n>2, growing query ranges and useful constants remain open here.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Calibration above, proof 371a23b40. All three comparisons are partial.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+  Reader and placement with guide ad51cc649.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f003f285fdb5
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+- [ ] Freeze the exact review revision. Follow the review workflow and role prompts.
+  Proof frozen at 371a23b40. Manuscript freeze pending author approval and drafting.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset, withholding brief, reviews and author intent.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Explain same-scope prose growth above 5%.
+- [ ] For a visual companion, use the White Atlas standard and record rendered checks.
+  Plan only at ad51cc649, pending a manuscript and approval.
+- [ ] Resolve correctness blockers and verify affected claims and reading route.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e42-1d30-7751-842f-f002ce7e94fe
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+- [ ] Record the disposition of the checklist on the owning card.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Tavis controls all publication.

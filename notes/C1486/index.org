@@ -51,3 +51,21 @@ AI example, a visual explanation and an honest comparison for Opus.
 Obtain independent mathematical review and record disposition.
 Record assumptions and evidence gaps. Leave author and release
 decisions explicit. Follow the linked C1480 release boundaries.
+
+Private [[file:proof.org][proof T–H]] frozen at 371a23b40 for independent technical review.
+[[file:brief.org][Proposed charter, calibration, checklist and current review status]] ·
+[[file:opus.org][three exact controls for Opus]] · [[file:guide.org][private guide plan]]. No manuscript,
+demo or publication authorized. Keep STARTED for independent findings
+and their disposition.
+
+** Mystery ledger · preliminary
+:PROPERTIES:
+:ID: org:01a26e42-1d3c-7344-b66e-b610b0b8cc18
+:ADDED: [2026-12-13 Sun 00:15]
+:END:
+The unequal behavior of arbitrary distinct probes in E and W is real
+(proof C–D). The fixed-center and moving-pair rates coexist (G–H).
+The two-atom count is sharp in any dimension (D). For d>1 and n>2
+the general lower and sufficient counts need not coincide in this proof.
+Useful design constants and efficient fitting remain unverified.
+Repeat the closeout pass after independent review.
