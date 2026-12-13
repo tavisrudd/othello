@@ -138,3 +138,43 @@ cover and strip. Pandoc GFM in local headless Firefox loaded all 19
 images and ten full-size PDF links at widths 1120 and 390 px.
 Tested every thumbnail from both open and folded states and every
 return jump. Both viewports fit without horizontal scrolling.
+
+* Guide review disposition · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26ee9-1c73-7325-bf68-5e35291a75cd
+:ADDED: [2026-12-13 Sun 03:18]
+:END:
+
+Astra read the frozen PDF f2bd41b69 unaided before calibration.
+The [[file:astra-guide.org][report at dc3098f88]] recovers the intended distinction between
+an exact plane fit and reliable prediction, the role of a uniform
+basis and the deterministic rescue. The first-order proof had
+no mathematical blocker. Accepted all five suggestions at b1983867d.
+
+1. The cover states first-order, fixed field size, two rounds,
+   linear probe cost and success at least 2/3 per promised input.
+2. Plate 5 cites [[file:patch.org::*Two interpolation facts][Two interpolation facts, proof of part 2]].
+   Height differences on the coordinate triple come from linear
+   maps modulo point directions. Uniqueness of the plane word
+   alone would leave that inference unjustified.
+3. Plate 4 now draws the incident pair uniformly before ordering
+   its support uniformly. This puts each line among the differences
+   with probability at most 2/B. Keep the B/6 argument using only
+   errors so the obstruction applies even without erasures.
+4. Plate 3 explicitly says which word each pattern determines.
+5. Plate 9 rejects inconsistent reconstruction. If all target
+   predictions are correct and the cap is respected, true heights
+   give a solution, so this rejection costs no extra failure term.
+
+Rebuilt with update and check, including a byte comparison of the
+complete 180 dpi page set. Rendered the cover and plates 3, 4, 5
+and 9 in colour and grayscale. The other five images are unchanged.
+The label audit passed all 18 panels. Rechecked metadata, numbering,
+A4 dimensions, private footers, all relative paths and accordion
+idempotence. Local Firefox again passed all nine jumps and returns
+from open and folded states at 1120 and 390 px. Approximate guide
+prose tokens rose from 2228 to 2300, excluding commands, figures
+and formulae. Final PDF SHA-256
+=d7a32c19ed2eb7f0b6786afa856226cf6ccc4b4bc615f33de6330418b75f963a=.
+No further guide revision identified. Manuscript and release
+decisions remain separate.
