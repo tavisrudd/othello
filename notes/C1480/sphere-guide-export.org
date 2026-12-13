@@ -1,0 +1,139 @@
+#+title: C1480 · Astra referee report on weighted-sphere-moments
+#+date: 2026-12-13
+
+Reviewed at =cfd3ef39d=. I read the rendered cover and seven plates of
+=visual_proof/survival.pdf= before consulting the manuscript. This report
+concerns the mathematical and expository merits of the visual companion.
+
+* Summary and contribution · first reading
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b81a09fc32e
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+I infer an audience of mathematical statisticians and analysts familiar with
+Fourier transforms and stationary phase. When one precise lab and three
+less precise labs carry equal total weight, can their opposite contributions
+remove a singularity of the skewness density? The first term disappears.
+Some later term must survive. The general setting is a centered unit sphere
+with positive normalized weights, n at least three. Independent Gaussian
+measurements of a common mean with variance inversely proportional to
+precision give the spherical law. Arbitrary reweighting of identically
+distributed observations need not give that law.
+
+The guide also explains why the number of ways to reach a height matters
+for differential order and recurrence width, while only n−1 exact
+nonconstant even moments suffice to recover the normalized weights with
+multiplicity when n is known. This is an algebraic statement. It makes
+no claim about reconstruction from noisy estimates.
+
+* Delicate inference · first reading
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b80572bef19
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+At mass 3/16 the singleton has three downward directions and the triple
+has two upward and one downward. Their phases differ by π and their
+absolute amplitudes agree. This decides only the leading coefficient.
+Restoring mean and radius turns the cubic into independent scalar phases.
+At a fixed height the earlier angular coefficients can affect later
+product coefficients, but each correction costs an inverse power. If
+columns 0 and 1 vanish, row 2 reads D₂ = a₂ C₂ with a₂ positive.
+The same argument works at every row. A wholly vanishing angular series
+would give a wholly vanishing product series at this frequency.
+
+One ray groups the two choices together. Rotation through thirds cannot
+preserve a pair of nonzero finite slopes. The grid shows what independent
+one-step changes in the counts would reach. The paper supplies those
+moves and the exclusion of errors smaller than all powers. This last
+point is essential. Independence of actual functions alone would leave
+open cancellation of an entire asymptotic series. Formal independence
+at the frequency rules that out. Back in the example the reciprocal
+sums already differ. The next two arrows point together and the surviving
+left-hand power 3/2 gives exactly one continuous derivative.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7f22afdf00
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+The same two highlighted groups explain both a missing coefficient and
+a repeated root. This makes a useful distinction between how early an
+oscillation is heard and how many independent contributions occur at
+its frequency. The recovery plate answers a natural question raised by
+the large recurrence. The guide explains the mechanism and identifies
+the deeper results that require the paper.
+
+* Correctness · comparison with the manuscript
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7ee5535362
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+- =main.tex= and =oscillations.tex=, §§1–2. The displayed levels have
+  weighted mean zero, second moment one and third moment 10/√39.
+  Hessian signs, signature phases and the initial power agree.
+- =oscillations.tex=, Lemma 3.1 and Proposition 4.1. The high level
+  selects +1, hence phase −2/3 for that coordinate before weighting.
+  The total is 2λ/3. The transfer factor includes the sphere area,
+  weight Jacobian and time rescaling with the correct exponent.
+- =collisions.tex=, Theorem 5.1 and §5.1. The odd discrepancy test is
+  restricted to two occupations after leading cancellation. Multiplying
+  the two opposite arrows by the respective imaginary corrections gives
+  phase 3π/4 and length ratio 99 to 31, consistent with the positive
+  left-hand power modulo C².
+- =main.tex=, Theorem 1.2, and =orders.tex=, §§6–7. Six distinct
+  nonzero squared heights supply seven factors, including two at
+  100/39. D = 16 and q₀ = 0 give order 14 and width 7.
+- =recovery.tex=, §8, and Theorem 1.3. With u = 1/x the columns start
+  at u to their index. The last coefficient follows from e₄ = e₅
+  because the weights sum to one. The factored monic polynomial retains
+  all three equal roots. The arithmetic claim concerns exact operations.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7d4332b168
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+The two bars on the cover invite a comparison before any notation appears.
+The return to those bars with reciprocal widths makes the first discrepancy
+visible. Plate 4 is the steepest transition. Its explicit attribution of
+the passage to formal series keeps the reader from mistaking connectivity
+of a finite grid for a proof of analytic independence. The two triangular
+arrays have distinct jobs, and the captions distinguish them successfully.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7c2ed76f12
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+None. I found no mathematical contradiction or missing step presented as
+proved by a drawing.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7bfeedc0a2
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+1. Plate 5 says “arbitrarily large odd delay”. Theorem 5.1 is stronger.
+   “As n varies every positive odd delay occurs” would preserve the full
+   quantifier and remove any possible fixed-size reading.
+2. Plate 6 could specify “homogeneous linear differential order over
+   ℂ(t)” at the minimum-order claim. The coefficient field matters when
+   readers encounter this page separately.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fbb-6e2e-713b-8729-8b7af4aad8ce
+:ADDED: [2026-12-13 Sun 07:08]
+:END:
+
+Accept as a visual guide. The cancellation, the need for formal independence
+and the gain of one derivative can all be retold from these pages. The two
+small wording suggestions would improve precision on a subsequent pass.
+Neither requires holding the companion.
