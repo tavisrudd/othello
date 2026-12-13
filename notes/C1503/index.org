@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1503
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 and C1476 linked to Ergodis C1604, grouped measurement selection in the held private algorithms
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ee8-67d0-7539-b496-ccb0d0939aef
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 03:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1503 — Optimize prime groups with a certified rank guarantee after any one loss
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ee8-67d0-7539-b496-ccafb7d2cdde
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+[[file:../C1476/2026-12-12-ergodis.org::266][C1476 grouped model]] · [[file:../C1480/release.org][launch context]] · [[file:~/src/ergodis-private/notes/C1604/index.org][Ergodis C1604]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ee8-67d0-7539-b496-ccaed8375c7f
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+Private proof, charter, Opus examples and guide in notes/C1503/.
+No software changes, prime searches, public claims or manuscript.
+
+* TODO Optimize prime groups with a certified rank guarantee after any one loss
+:PROPERTIES:
+:ID: org:01a26ee8-67d0-7539-b496-ccadeccb153c
+:ADDED: [2026-12-13 Sun 03:17]
+:END:
+
+Minimize nonnegative additive cost on known row blocks over a finite
+field. Require full rank even after one whole block disappears. Give
+a checkable algorithm, bounds on state and transition counts and a
+group-loss example. Separate measurement discovery from selection.
+Require independent proof review and specify the limits of the method.
