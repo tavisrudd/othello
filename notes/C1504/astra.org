@@ -1,0 +1,151 @@
+#+title: Astra referee report on Seven matchings for balanced spectral recovery
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de905359524f
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+Cold reading of =notes/C1504/decoder.org=, lines 1–208 at =0d71673f3=.
+
+- Reader and question (title, lines 10–15). A reader in signed graph
+  theory or discrete inverse problems wants to reconstruct a labelled
+  complete signing from fourth traces on sets containing half the vertices.
+- Result (17–30). For n = 2d, d at least five and congruent to one modulo
+  four, deterministic nonadaptive quadratic sampling and polynomial decoding
+  suffice modulo switching and global sign. A single design works uniformly,
+  with strict error below 16 on all but a constant fraction of answers.
+- Mechanism (54–95, 105–129, 172–195). Parity eliminates the interaction
+  terms. Varying one endpoint per matched pair turns four readings into a
+  bilinear measurement. Seven matchings identify the quotient. The freedom
+  to move the base makes product coding work against corruption of actual
+  queries even if an adversary targets one matching.
+- Boundaries (26–30, 75–76, 197–208). The quadratic lower bound uses one
+  bit per answer. The decoder needs chosen labelled halves. It gives no
+  general full-count lower bound of quadratic order, positive correction
+  count at every size, or conclusion of impossibility for other residues.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8f3d0f6b8e
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+The attractive contribution is the explicit interface between geometry of
+the allowed queries and ordinary error correction. The rectangle argument
+eliminates most unknowns cheaply, and shifting bases protects against
+reuse of a single corrupted set. Both are worth presenting to a discrete
+mathematics audience. The proof establishes asymptotic efficiency. The
+inner search alone may enumerate 2^(16k) vectors, so practical efficiency
+would require separate evidence. I see no claim of optimality for seven
+matchings or for the correction radius.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8e69fabcfe
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+I checked the following directly from the draft.
+
+1. Switching acts by diagonal conjugation and sign reversal preserves an
+   even power. At most 2^(n−1) distinct switches and two global signs act
+   on 2^binom(n,2) inputs. Counting possible transcripts on exact data
+   yields both stated lower bounds even without orbit freeness.
+2. Lines 38–76. Inclusion-exclusion for repeated opposite vertices gives
+   d(d−1)(2d−3). The other contribution on each four-set is 24 or −8,
+   yielding spacing 32 and the strict rounding threshold. After switching,
+   the fourth triangle has product equal to the product of the first
+   three. Thus equality of the three residual signs suffices. Expanding
+   the quadratic indicator gives one square per star variable, three
+   occurrences per pair of star variables and the stated incident versus
+   disjoint multiplicities. For d = 4m+1 the linear coefficient is
+   (4m−1)(2m−1) and the quadratic one is 4m−2. For d = 4m+3 both
+   are even. For even d the quadratic one is odd.
+3. Lines 84–129. Polarization leaves precisely the two ordered cross terms
+   per undirected edge. Every pair of consecutive path edges in opposite
+   groups occurs together in one matching. Consequently every adjacent
+   rectangle vanishes, which forces the cross block to be a sum of row
+   and column potentials. The switch removing them preserves all seven
+   forms. Identity identifies the residual blocks, and cycle and swap
+   force constancy on unordered pairs. Reversal followed by a group
+   switch removes the remaining constant. Conversely P has even columns
+   and zero binary Gram matrix, so reversal also lies in the kernel.
+   The resulting linear system has polynomial dimensions.
+4. Lines 142–170. There are enough evaluation points since 2h ≤ 2d ≤ 2^k.
+   Trial division up to degree k/2 suffices to test irreducibility.
+   Raising the ball estimate per coordinate to the eighth power gives
+   7(8/7)^8 < 64. Hence the union bound costs at most 2^(13L/16)
+   candidates, and each added coset avoids small weights. All brute
+   force here is exponential only in k. With N = 2hL, dividing N/64
+   by L/16 gives h/2. Even with ties counted as failures, fewer than
+   h/2 spoiled symbols fit the locator budget. A monic padded locator
+   exists, and 2h−e ≥ h+e forces the polynomial identity for every
+   solution. This includes odd h and h = 1.
+5. Lines 172–203. A failed row costs at least N/64 corrupt entries,
+   leaving fewer than N/64 failures per intermediate column. Repeated
+   or zero directions create no difficulty. For other pairs binary
+   independence gives four different offsets. A previous set can be a
+   transversal in at most one way within the current matching, forbidding
+   at most four translations. Thus the candidate bound works globally.
+   Fewer than 1/(28·4096) of at most 28N² readings translate to fewer
+   than N²/4096 damaged entries even under concentration. Since k ≤ d
+   and hk < d+k, N ≤ 64d. At d = 64, 112(64d)² < 2^64, and the ratio
+   2^d/d² increases thereafter. The fallback uses at most 28 binom(d,2)
+   queries, below 28·4096. The integer error budget there is zero.
+
+The finite field existence theorem is a standard import. I used no
+computational evidence. I checked the trace identity independently. I did
+not verify the linked source attributions, the account of the other design
+or literature priority. None is needed to establish this theorem.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8dea6ad4c9
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+The opening fixes the equivalence relation before making the recovery
+claim. The clean argument gives a reason to care about the later coding
+details. In particular, keeping the base arbitrary in (2) pays off in the
+last section. Preserve this order.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8ca99f2908
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+No blocking or substantive mathematical issue found. The uniformity in
+the unknown and in the corruption pattern follows from the deterministic
+placement and worst-case counting. No probabilistic assumption is missing.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8b256a7992
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+- A1 (minor, lines 50, 138–139, 205–207). The final private cross-reference
+  leaves an outside reader unable to identify the earlier question.
+  For standalone circulation, state that question inline or omit the
+  comparison. Give a stable reference to the trace expansion and identify
+  the polynomial decoding step as Berlekamp–Welch for readers following
+  the coding provenance.
+- A2 (preference, lines 142–172, 190–192). Determinism is easy to infer
+  but choices remain implicit. Fix enumeration order, tie-breaking and
+  free variables once. End the product decoding paragraph by directing
+  the reader back to the seven-form linear solve. This would make the
+  full decoding order immediately implementable.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26efa-f322-7526-a7d3-de8ac0e4a1d9
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+Minor revision for a standalone short note. The algebra and quantitative
+guarantees support the central result as written. The remaining concern
+is making the context accessible outside the private working directory.
+A journal priority judgment would require separate literature comparison.
