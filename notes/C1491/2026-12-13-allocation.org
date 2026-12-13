@@ -1,0 +1,169 @@
+#+title: C1491 · The unique 37-bit design for day 500 · 13 December 2026
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d65a4960db7
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+In the [[file:example.org][retention example]] let u=x^{100} and let c_i be the mean
+of u^i under an arbitrary probability law on [0,1]. Choose four
+nonnegative integers b_i before any observations. A reading y_i has
+absolute error at most d_i=2^{-b_i}. A zero bit allocation permits
+omission since a common reply works for all laws. Require absolute
+error at most 1/256 for c_5 on every admissible input.
+
+The minimum total is 37 bits. The only feasible allocation at or below
+this total is (0,11,13,13), even allowing arbitrary nonlinear prediction.
+It buys days 200, 300 and 400. This is a uniform accuracy requirement
+for a single target. Deciding a threshold at one given data vector,
+changing the permitted days or using fractional bits are other problems.
+
+The proof has two steps. Six nodes force enough spending on the last
+three readings that the first can receive at most five bits. In this
+range a five-node witness attains the error of a predictor ignoring
+the first reading. Its exact risk makes integer allocation elementary.
+
+* Three necessary precision bounds
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d64d4f4eb4f
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Use the [[file:proof.org::#dual][signed-measure principle]]. A signed measure with mass zero,
+total variation one and moments |m_i|≤d_i through order four forces
+error at least |m_5|. Indeed, twice its positive and negative parts
+are probability laws with common midpoint readings.
+
+On the [[file:example.org][six-node grid]] u_j=(1+cos(jπ/5))/2, j=0,…,5, use the weights
+w_j=1/10 at the ends and 1/5 inside. Write C_k=T_k(2u−1) with T_k the
+Chebyshev polynomial. For auxiliary radii r_i≥0 let ℓ on degree ≤4
+take the values (0,−r_1,r_2,−r_3,r_4) on successive monomials from
+degree zero. Give node j the signed mass
+\[
+ w_j\left(C_5(u_j)+2\sum_{k=1}^4\ell(C_k)C_k(u_j)\right).
+\]
+Cosine orthogonality gives moments ℓ through degree four and integral
+one against C_5. Thus 512m_5=1+50r_1+400r_2+1120r_3+1280r_4.
+Total variation equals one if the parenthesis has alternating signs
+starting positive, since C_5(u_j)=(−1)^j.
+
+1. With only r_3=1/1024 or only r_4=1/1024, the perturbation in
+   parentheses is bounded by 576/1024 or 256/1024 respectively.
+   These follow by summing twice the absolute coefficients of u³
+   or u⁴ in C_1,…,C_4. In both cases 512m_5>2. Hence b_3,b_4≥11.
+2. With r_3=r_4=1/2048 and other r_i zero, the bound is 832/2048
+   and 512m_5=1+2400/2048>2. Hence b_3+b_4≥23.
+3. With only r_2=1/352 the perturbation is
+   (16C_2−96C_3+320C_4)/352. At every interior node its absolute
+   value is at most 432 cos(π/5)/352<1 because none of 2j,3j,4j
+   is a multiple of five. At j=0 the perturbation is positive.
+   At j=5 it is 432/352, reversing this one sign. Total variation
+   therefore increases from the integral against C_5 by
+   2(432/352−1)/10=1/22. Divide the measure by 23/22.
+   Its second moment is ≤1/352<1/256 and its scaled fifth moment
+   is (1+400/352)·22/23=47/23>2. Hence b_2≥9.
+
+At total ≤37, a feasible design must consequently have b_1≤5.
+
+* An approximation with no linear term
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d632a3be3a5
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Put s=√5, a=1−2/s=tan²(π/10), v=1+a and A=v^5/512. Extend the
+Chebyshev interval to [−a,1] so that its first interior extremum is
+at zero. The derivative there vanishes. Direct expansion gives
+\[
+ R(u)=A T_5((2u-1+a)/v)
+     =u^5-p_4u^4+p_3u^3-p_2u^2+A,
+ \qquad (p_2,p_3,p_4)=((3-s)/2,(1+s)/2,s).
+\]
+On [0,1] we have |R|≤A. Thus the prediction
+p_4 y_4−p_3 y_3+p_2 y_2−A has error at most
+\[
+ D=A+p_2d_2+p_3d_3+p_4d_4.
+\]
+
+* Why the first reading cannot help in the remaining range
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d62edb4c1aa
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Assume b_1≤5, b_2≥9 and b_3,b_4≥11. We prove the exact minimax risk
+is D. Use the five successive extrema of R in [0,1], namely
+\[
+ 0,\quad t_1=(5-s)/10,\quad t_2=(s-1)/2,\quad t_3=2/s,\quad t_4=1.
+\]
+These follow by setting the Chebyshev argument equal to cos(jπ/5)
+for j=4,3,2,1,0. The values of R are A,−A,A,−A,A.
+Let e_i denote the elementary symmetric sums of the four positive
+nodes. On this support u^5=e_1u^4−e_2u^3+e_3u²−e_4u. Prescribe
+\[
+ m_0=0,\quad m_2=d_2,\quad m_3=-d_3,\quad m_4=d_4,\qquad
+ m_1=\frac{-A+(e_3-p_2)d_2+(e_2-p_3)d_3+(e_1-p_4)d_4}{e_4}.
+\]
+The support identity now gives m_5=D.
+
+Here and below all terminating decimals are rational bounds. Squaring
+gives 2.236<s<2.237. Hence 1.105<v<1.106 and .00321<A<.00324
+by taking fifth powers. The first three positive nodes lie respectively
+in (.276,.277), (.618,.619), (.894,.895). Substitution gives
+\[
+ 2.7<e_1<2.8,\quad 2.7<e_2<2.8,\quad 1.1<e_3<1.15,\quad e_4>.15.
+\]
+The three positive contributions to the numerator of m_1 sum to less
+than .77/512+(1.19+.57)/2048<.00321. Consequently
+−1/32<−.00324/.15<m_1<0, so |m_1|≤d_1.
+
+To realize these moments, assign to each node the value of its
+degree-four Lagrange basis polynomial under the functional with
+moments m_0,…,m_4. Interpolation gives precisely those moments.
+Each monic numerator is the product of four factors u−t over the
+other nodes, all nonnegative. Its coefficients alternate weakly,
+with leading coefficient one. Its functional value is strictly
+positive because m_4>0 and the other signed contributions are
+nonnegative. The denominators have signs +,−,+,−,+ in node order.
+The masses therefore agree in sign with R. Since their integral
+against R is D−p_4d_4−p_3d_3−p_2d_2=A, their total variation is
+exactly one. This proves the matching lower bound.
+
+* The last bit
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d615b9de717
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Measure error in units of 1/8192. The target is 32. At (0,11,13,13)
+the three noise contributions are 4p_2,p_3,p_4. Each lies strictly
+between 1.526 and 2.237 and their sum is (13−s)/2. In particular
+\[
+ 8192D < 8192(.00324)+5.382 < 32.
+\]
+Every other triple with total ≤37 must remove at least one bit
+from this triple. Each bit removed costs more than 1.526 in these
+units. Each bit added elsewhere saves less than 2.237/2. Count
+only net changes in each coordinate, so there are at most as many
+additions as removals. The resulting error satisfies
+\[
+ 8192D > 8192(.00321)+5.381+1.526-2.237/2 > 32.
+\]
+The necessary precision bounds put every feasible competitor in
+the range where D is exact. The original triple spends all 37 bits,
+so b_1 must be zero. This proves uniqueness.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e7f-6ef0-70be-8be8-1d60aed4b232
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+The unused first day is explained by the stationary left extremum
+and the size of the witness's first moment. The sign reversal at
+zero on the six-node grid costs exactly 1/22 of extra variation,
+small enough to force nine bits on day 200. The integer exchange
+margin proves uniqueness as well as optimality. No mystery remains
+for this fixed four-day integer design. The argument is a hand
+proof and makes no numerical solver or sampling claim.
