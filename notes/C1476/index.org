@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1476
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a full-context Astra 6.3 xhigh portfolio review followed by a dedicated Ergodis assessment of the recent advances and circulating claims.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26dbe-d55b-7252-a312-5edb667dfe0a
+:ADDED: [2026-12-12 Sat 21:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 21:52]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1476 — Triage arithmetic tensor geometry and proof search across open cards, papers and Ergodis
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26dbe-d55b-7252-a312-5edaea90d1a9
+:ADDED: [2026-12-12 Sat 21:52]
+:END:
+
+Triage arithmetic tensor geometry and proof search across open cards, papers and Ergodis
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26dbe-d55b-7252-a312-5ed91a06594d
+:ADDED: [2026-12-12 Sat 21:52]
+:END:
+
+Read [[file:../recent-advances-in-math.org][the advances briefing]], especially §2.9 and the Maxwell appendix,
+and [[file:../openai-math-2026-12-12-portfolio-comparison.org][the earlier comparison]]. Use the full conversation for context.
+Write private reports here only. Other lanes, papers and Ergodis are
+read-only. Keep unverified inputs explicit.
+
+* TODO Triage arithmetic tensor geometry and proof search across open cards, papers and Ergodis
+:PROPERTIES:
+:ID: org:01a26dbe-d55b-7252-a312-5ed81dda4a35
+:ADDED: [2026-12-12 Sat 21:52]
+:END:
+
+1. Review open cards across lanes, new and pending papers, then the
+   existing catalogue. Include C1472–C1475. Rank concrete transfers
+   against current priorities. Show hypotheses, missing steps, affected
+   claims and smallest decisive tests. Separate genuine applications
+   from analogies, overlap risks and unsupported claims.
+2. After the portfolio report, give Ergodis a separate assessment.
+   Read its own current docs, benchmarks, architecture and relevant cards.
+   Test the tensor cost functional, arithmetic comparison, proof enumeration
+   and compactness against actual use cases. Identify actionable kernels,
+   prerequisites, falsifiable benchmarks and limits. Keep private details local.
+3. Link both reports here. Recommend the highest-value next actions
+   without changing scope, making new cards or altering release order.
