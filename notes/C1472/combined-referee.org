@@ -1,0 +1,452 @@
+#+title: C1472 — Independent referee report on coded Galois specialization
+#+date: 2026-12-12
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b1bf5053949
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+I recommend *minor revision on mathematical grounds*. I found no counterexample
+to the stated theorems. The two points most in need of proof in a full account
+are the treatment of coincident specialized values and the descent from four
+assignments to a quartic. Both admit short arguments below.
+
+I reviewed =notes/C1472/argument-spine.org= at
+=87604167904f3f12166524eed971be35ba2a54ae=. Line references below are to
+that version. I used the mathematical parts of the C1467 notes dated
+2026-12-12 on Kummer codes, full signs, three ratios and factor signs.
+I reconstructed §4 directly from the group action, without the linked
+assessment. This is a review of the combined proof, including its imports,
+rather than a judgment on the presentation of a finished manuscript.
+
+The invariant is the degree over the specialized splitting field of the
+twelve positions. For a binary code of dimension r the maximum is 2^(8r).
+The paper relates the least genus of a quotient detecting a drop to the
+minimum weight δ. For δ ≥ 2 the least genus is exactly δ−1. At δ = 2 it
+identifies the curves that can give infinitely many drops over a fixed
+number field. Over Q this becomes an explicit prohibition of singletons
+and of all pairs except those with ratios −1, −3 or −1/3. There are also
+an optimal dimension formula and a conditional distribution at primes.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b1ad4b563a7
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+The strongest part is the converse at distance two. A conic or quartic
+produces examples quite easily. Ruling out other infinite sources requires
+controlling subgroups with small modular projection, affine actions on the
+fibres, and arithmetic forms of genus-one curves. The conclusion survives
+specializations where the projective image drops. This makes the result
+more useful than a sufficient condition on the code alone.
+
+There is a close methodological precedent in David Krumm, /Explicit
+Hilbert Irreducibility/, §2, especially propositions 2.3 and 2.5
+(https://arxiv.org/pdf/1610.03528). The passage through decomposition
+groups and degree-one places is standard. Here the subgroup test is
+relative to W and the proof computes a sharp genus bound for that test.
+The even signs on a single row already have a close counterpart in
+=sym5-griffiths-exceptional=, levelthree.tex. The rational classification
+and the exclusion of further genus-one obstructions deserve centre stage.
+This comparison is limited and carries no priority verdict.
+
+Finiteness is for fixed marks, code and field. There is no effective list
+of exceptional j, no uniformity in K, and no assertion that every individual
+drop comes from a weight-two point. Over K a twist with positive Jacobian
+rank still needs a K-point. The prime law assumes full relative degree
+at the particular j in question.
+
+* Correctness and major comments
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b190bdc6838
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+** 1. Modular input, signs and specialization (lines 48–78)
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b185b6faf45
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+I checked =sym5-griffiths-exceptional=, criterion.tex, lemma
+=lem:level-nine= (especially (4)), and levelthree.tex, lines 90–113,
+against the coordinate convention in =sym5-griffiths-density=,
+machinery.tex, lemma =lem:moduli=. Maier, /On Rationally Parametrized
+Modular Equations/, tables 4 and 6 (https://arxiv.org/abs/math/0611041),
+independently gives the maps. The forgetful parameter is
+w = h(h²+9h+27) = (h+3)³−27. The other degeneracy map h³/(h²+9h+27)
+is easy to confuse with the present x = h+3. The j-map here uses w in
+(w+27)(w+3)³/w. This distinction fixes the choice of cusp.
+
+The level-nine lemma identifies the generic Galois set over Q(j).
+Extend the resulting isomorphism by normalization over the j-line.
+On the open away from 0, 1728 and infinity the cover is étale. Each
+geometric fibre parametrizes cyclic order-nine subgroups since the only
+automorphisms of a representative elliptic curve are ±1, acting trivially
+on subgroups. This also makes the identification Galois equivariant for
+any twist. In particular the exclusion w = 5 in the auxiliary model in
+part (3) creates no extra exception. A matrix fixing both coordinate
+lines and their diagonal is scalar, so the splitting field is exactly
+the projective division field.
+
+I import modular uniformization. The stabilizers at the elliptic points
+and cusp act as ST, S and T at 0, 1728 and infinity up to conjugacy and
+generator. Reduction of SL₂(Z) gives SL₂(Z/9) by elementary generators.
+Modulo ±I its order is 12·27 = 324. The kernel of reduction on this
+projective group consists of I+3A with trace A zero modulo three.
+The full projective linear group has twice the order. The Weil pairing
+identifies the determinant modulo squares with the action on ζ₃, since
+the squares of units modulo nine are exactly the units 1 modulo three.
+Ratios of positions in a triple already exhibit ζ₃. Thus the geometric
+and arithmetic images and the constant field in §2 follow over either K.
+
+For one q_a the triple product is (x³−a³)². Orient the *row* radicals
+directly by the indicated product, including over K without ζ₃. The
+prescription is equivariant even when the triple is permuted oddly.
+At a mark the only odd valuations occur at ζ₃a and ζ₃²a, both simple.
+Distinct marked values rule out interference. Over the geometric local
+field all units are squares, so simultaneous odd entries give one inertia
+vector e ⊗ v_i. Transitivity gives its twelve conjugate labels and the
+columns span. This realizes W in the geometric kernel. The oriented upper
+bound and surjectivity onto the modular image now imply equality with
+the whole semidirect product, including its pure permutations. No choice
+of a splitting of H follows from this. At modular places the positions
+are units for the radicals or have even pole order, so the lifted inertia
+orders are unchanged. This last assertion alone does not specify the
+translations of the lifts, and the proof needs no such specification.
+
+*Necessary clarification at lines 74–76.* Radical values can coincide.
+Take a = 1, b = 2, both unit rows and x = −3. Then J(x) = −51³/2 is
+allowed (the two marked values are positive), yet q_1(x) = q_2(x) = 7.
+This refutes a reading in which all numerical labels remain distinct.
+The following suffices. At an allowed K-point the decomposition group D
+identifies with the residue Galois group by unramifiedness. The residues
+generate a subfield E_j. Any element fixing that subfield fixes every
+position since the twelve roots remain distinct. It then acts in each
+specified row at each position by a sign, necessarily positive since
+the residue there is nonzero. Thus the kernel is trivial, proving equality
+with the residue field. Restricting to the positions gives
+D ∩ W = Gal(E_j/L_j), and D maps onto the constant group.
+
+Finally the geometric group is transitive on Γ/H precisely when H covers
+the constants. The allowed fibre has a K-point precisely when D fixes
+a coset, or D lies in a conjugate of H. In this case D ∩ W is proper
+if H ∩ W is proper. Conversely take H = D. This proves the exact union
+on the stated open, with no further discriminant exclusions.
+
+** 2. Sharp genus bound (lines 86–120)
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b17b171c4ee
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+N is P-stable by conjugation in H. Over gP the W-orbit is a torsor with
+stabilizer g·N. For a cycle of length l on the base cosets the relative
+ramification contribution is m minus the number of cycles of the l-th
+power on one fibre. Indeed each such cycle gives one point above the
+base point, with relative index equal to its length. This proves the
+return rule also for affine lifts. At a mark every base coset is fixed.
+Counting translates with multiplicities gives 12k_i = dr_i and a nonzero
+translation contributes m/2. Hence line 97 is exact.
+
+A functional annihilating N and nonzero on e ⊗ V for some flip e
+produces a nonzero word on evaluation at the columns. Its support lies
+among the positive counts. If each is at least two the lower bound is
+m(δ−2) ≥ 2(δ−2). Otherwise the translates for an index with k_i = 1
+partition the flips. Two flips sum to the third on each line, so every
+nonempty intersection has size at least two and the whole triple stays
+together. Primitivity gives d = 1 or 4. The active plane injects, hence
+m ≥ 4.
+
+ST fixes one line modulo three and no lift of it since −3 is nonsquare
+modulo nine. T³ cycles (3a,1) over the line (0,1). In each case the
+unique coset active for the chosen line is fixed by the indicated
+element. The order-three affine action has at most m/4 fixed points
+because its linear part minus identity is invertible on that plane.
+Its deficit is at least (2/3)(3m/4) = m/2. For T the return time is
+one or three and cubing cannot increase a permutation's deficit.
+The two places supply at least m in total. Thus the bound becomes
+m(s−2)/2 ≥ 2(δ−2), including mixed counts.
+
+Equality in the minimum is attained by K(x,√F_c(x)) for a minimum
+word. The 2δ simple roots are distinct by admissibility and infinity
+is unbranched. The field is geometrically integral and its stabilizer
+misses a flip. This proves both inequalities. Faltings applies to the
+finite collection when δ ≥ 3. For δ = 1 the point (0,a_i) parametrizes
+a smooth conic even though its own j is excluded. Only finitely many
+points are lost. A square for any nonzero word annihilates a nonzero
+coordinate functional on W, also for a word outside the chosen basis.
+
+** 3. Exhaustion and descent at δ = 2 (lines 128–167)
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b161613dad2
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+Infinitely many exceptions require one quotient with infinitely many
+K-points. By the bounds and Faltings it has genus one. In both bounds
+g(B₀) must vanish. With no count one we need s = 4 and no modular
+deficit. With a count one we need s = 2 and precisely the two lower
+bounds at 0 and infinity. Thus the alternatives really are (2,2) and
+(1,1). There is no third mixed case.
+
+Let i,j be the two indices. The annihilator of the other columns gives
+a nonzero subcode supported there, necessarily the line spanned by 11
+because singleton words are forbidden. All flips tensored with any
+other column lie in N. Quotienting by M ⊗ U₀ therefore leaves the same
+coset action and the single pair word c. Concretely, products of the
+chosen radicals divided by the repeated q factors give its oriented
+radicals over K. This explains why this step introduces no twist.
+In the remaining M, the reduction kernel R rotates the triples on
+any two specified lines independently. The two elementary unipotents
+with off-diagonal entry 3 do this on the coordinate lines. Use double
+transitivity of A₄ to transport them.
+
+*** Two active cosets per flip
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b15eb925986
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+Here dr = 24, where r in this paragraph counts missing flips. If all
+affected lines lose all three flips, ST permutes the two active cosets
+for its fixed line and fixes both by odd order. Each contains an injected
+plane, contradicting zero modular deficit. Let t > 0 count lines losing
+two flips and mark the position omitted by the sole surviving flip on
+each. Each translated mark is well defined by P-stability. Transitivity
+on positions gives dt ≥ 12, while 2dt ≤ dr = 24. Equality excludes
+entirely missing planes. If t ≥ 2 then d ≤ 6, yet two independently
+rotatable marks on fixed lines give at least nine distinct translates.
+Hence t = 1 and d = 12. The other planes lie in N and on the marked
+plane its intersection is a line. Thus m = 2 and P is the full
+position stabilizer by index.
+
+Inside M ⋊ P modulo N the residual C₂ has trivial P-action. H/N is a
+graph over P and its character kills P ∩ G⁺ of order 324/12 = 27.
+The remaining quotient is exactly the constant group. For the trivial
+character the invariant is the radical at the marked x. For the other,
+when available, multiply it by √−3. Each invariant together with x
+generates a degree-24 field over K(j), the required index. This proves
+the two claimed K-forms, including the case of just one form.
+
+*** One active coset per flip
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b145bd7a3f5
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+For d = 1 the lack of relative ramification at 1728 makes the affine
+S-action the identity. S has no fixed line modulo three. Equal images
+of a flip and its S-translate in M/N are impossible since R can rotate
+one and fix the other, and the first plane injects. Thus d = 4, P is
+the line stabilizer, N consists of the three inactive planes and m = 4.
+
+Over this line H/N maps isomorphically onto P and acts affinely on the
+four oriented sign assignments. The inverse image of R under that
+isomorphism has a fixed assignment by averaging in characteristic two.
+It is unique since a three-cycle fixes no nonzero even vector. Normality
+makes it H-fixed. The action on the four lines and their assignments
+is transitive by the modular action and translations. The index 16 now
+proves H is the entire assignment stabilizer. This argument allows
+arbitrary initial translations.
+
+*Recommended proof of descent.* Over a common étale open of the w-line,
+an assignment selects one of the two signed points on Y_c at each of
+three positions, with prescribed product. Incidence with the six points
+is Galois invariant because the prescribed product belongs to K(w).
+Take the closure and normalize the incidence, with finite projections
+p to X_H and q to Y_c. The three selected points give a K-map to
+Sym³(Y_c) on that open. Subtract three copies of either rational
+infinity and pass to Pic⁰. Properness extends this map on the smooth
+curve. No rational origin on X_H is needed.
+
+On divisor classes the correspondence is A = q_* p^* and its transpose
+is B = p_* q^*. For a geometric point z over the open, BA on divisors
+gives 2[z] plus the full fibre over w(z). Indeed there are three self
+agreements and one with each other assignment. Subtract the formula
+for a second point over *any* good fibre. The two whole fibres are
+linearly equivalent by pullback from the projective line. These
+differences generate Pic⁰ over the algebraic closure by moving divisors
+off finitely many points. Thus BA = [2]. This avoids any assumption
+about intersections of closures at the bad fibres. In particular the
+map to Jac(Y_c) cannot be constant. It is finite, so infinitely many
+K-points give infinitely many on Y_c, using its rational infinity.
+
+Conversely each quartic maps finitely to j. For the twist divide its
+ordinate by √−3 in L_j, present from the triple ratios. Either curve
+therefore supplies a relation on the allowed open. This finishes both
+directions over K.
+
+** 4. Rank and matching (lines 175–214)
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b13df769c14
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+Over Q both quadratics are strictly positive on the real line and the
+twist has leading coefficient −3, excluding real points also at infinity.
+For the untwisted curve the square completion is
+y² = (x²+s₀x/2+p)² + 3D₀²x²/4. It gives
+(4U+3D₀²)x²+2s₀Ux = U(U−4p), hence exactly the stated model and inverse
+x = (2V₀−s₀U)/(4U+3D₀²). The roots are distinct by pD₀ ≠ 0 and
+D₀²+3p > 0. Smooth completion handles the exceptional denominator.
+The point (0,p) maps to P₀.
+
+With coprime integral a,b and s₀ ≠ 0, duplication gives
+U(2R) = (U(R)²+3pD₀²)²/(4V₀(R)²) when V₀(R) ≠ 0. The integral
+monic cubic version of Nagell–Lutz applies with the quadratic term
+present. See /G1CRPC: Rational Points on Curves/, theorem 4.10
+(https://www.cise.ufl.edu/research/SpaceTimeUncertainty/Spatial3D/crem03.pdf#page=34).
+No minimality assumption or translation introducing thirds is needed.
+Torsion makes (3s₀²+4p)/(4s₀) integral since its square is. Thus
+s₀ divides 4. Odd s₀ gives odd numerator, and for ±4 its valuation
+at two is exactly two. This leaves ±2 and, after normalization, the
+positive even k in the text. For k > 2 the displayed double has
+nonzero ordinate. Writing k = 2h, h²+1 is odd or twice an odd integer
+greater than one. At an odd prime dividing t+4 the duplication numerator
+before squaring reduces to 256−240 = 16, while the ordinate vanishes
+modulo that prime. The finite point 4P₀ would be nonintegral. Thus
+P₀ has infinite order outside the list, including at (1,2).
+
+For the two remaining models I used the usual isogeny image maps
+O ↦ 1, (0,0) ↦ B, otherwise (U,V₀) ↦ U modulo squares. For a source
+on the maps and rank product see Gang Yu, /Rank 0 Quadratic Twists of
+a Family of Elliptic Curves/, §2, (2.1)–(2.2)
+(https://www.math.kent.edu/~yu/research/comp.pdf#page=3).
+The quartic test follows directly by substituting U = d(u/v)² with
+coprime u,v. Outside primes dividing B an odd valuation of U is
+impossible by the cubic equation, so squarefree d divides B.
+
+The original images contain −1 and −3 from −4,−3 in the first model
+and −16,−12 in the second (−12 is the abscissa of P₀). The only
+remaining generator to exclude is 2. Here is the complete parity check
+for d = 2, giving the right side modulo eight.
+
+| u   | v             | (7,12) | (25,144) |
+|-----+---------------+--------+----------|
+| odd | odd           |      7 |        3 |
+| odd | 0 modulo 4    |      2 |        2 |
+| odd | 2 modulo 4    |      6 |        6 |
+| even | odd          | 2 or 6 |   0 or 4 |
+
+In the last entry put u = 2w₀. After division by four the right side
+is 8w₀⁴+25w₀²v²+18v⁴, hence 2, 3 or 6 modulo eight. The dual curves
+have negative right side at negative U. Their constants are 1 and 49.
+For d = 7 in the second, reduction gives −u²v² modulo seven. Exactly
+one variable must be divisible by seven and the quartic then has
+valuation one. Both image products are 4·1 = 4 = 4·2^rank. This proves
+rank zero, completing the three-ratio classification by Mordell–Weil.
+
+For a full-rank parity check, zero columns correspond to singletons
+and equal columns to pairs. Opposite signs forbid a third equal column.
+A matching thus saves at most ν labels, and a maximum matching attains
+that saving. For l = n−ν ≥ 1 the required dimension ceil(log₂(l+1))
+is at most l, so the labels can include a basis. This handles zero
+code and small lengths as well as the six-mark example.
+
+** 5. Factor signs (lines 215–240)
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b123ae50f9f
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+Fix a good odd prime, excluding denominators, root collisions, ramification
+and zero evaluations. With full relative degree the oriented embedding
+above any particular modular element has exactly |W| lifts. For uniform
+counting these run through all even vectors independently per triple
+and row. Chebotarev permits this count after conditioning on a conjugacy
+class because the statistic is conjugacy invariant and every representative
+has the same counts. No assertion about the density of a particular
+labelled lift is necessary.
+
+Transport around t triples gives one uniform even vector. On a return
+cycle of length e the sum of its entries is the sign bit of Frobenius
+to power te on a chosen radical, testing the square in F_(p^(te)).
+Changing radical labels adds a coboundary whose cycle sum is zero.
+Permuting positions just permutes cycles. The identity return has zero
+or two negative entries with weights 1/4 and 3/4. A transposition has
+two equal cycle bits, each fair. A three-cycle has sum zero. This proves
+the table, the product, the class-size mixture normalized within a
+pattern, and the split Bin(4r,3/4) law for half the count.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b11cb0d6b2f
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+State the rational criterion first and illustrate it with (1,2) and
+(1,−1). Then state the number-field criterion and define the quotient
+family before announcing the genus minimum. A short diagram with degrees
+m and d and a separate diagram X_H → P¹_w ← Y_c with degrees four and
+six would help keep the two towers distinct. Give the equality argument
+its own section. The prime law can stand independently after the signs
+lemma, with a reminder of the extra hypothesis on the chosen j.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b10b66f4dd4
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+1. Reserve r for the code dimension and write r_i for flip counts even
+   after reducing to one word. Define the deficit of a permutation on
+   m letters as m minus its number of cycles, including fixed points.
+2. State that the pure permutation lift takes the chosen radical at x
+   to the chosen radical at gx. The actual inertia lift may translate.
+3. Distinguish relabelling from changing basis. A basis change preserves
+   the distribution by invertibility on W. It can change a particular
+   count. For example at identity modular Frobenius take two rows with
+   one nonzero even vector and one zero on a triple, zero elsewhere.
+   Adding the first row to the second changes the count from two to
+   four. Full degree and Chebotarev realize the conjugacy class.
+4. In the rank argument specify that the dual constants refer to the
+   linear coefficients of the cubics. Write the two even-v cases
+   separately to prevent a lost residue 6.
+
+* Evidence boundary and recommendation
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b0fc7ddeac5
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+- Reconstructed here from the stated inputs are the group and genus
+  arguments, both equality cases and their descent, the rational
+  calculation, matching and the conditional prime law.
+- Imported are the modular interpretation and uniformization, Weil
+  pairing, standard function-field and Jacobian theory, Riemann–Hurwitz,
+  Faltings, Mordell–Weil, Nagell–Lutz, two-isogeny descent and Chebotarev.
+  The references above identify the specific formulas and conventions
+  I checked. In particular the rank calculation uses actual rational
+  images, without a local-to-global assertion for quartics.
+- I did not verify a particular printing of Silverman–Tate, audit
+  computational certificates in related work, or conduct a priority
+  search. None is required for the deductions above. I found no
+  remaining unverified implication in the combined argument subject
+  to the listed imports.
+
+I would support acceptance after minor revision if the full text includes
+the residue-field and incidence arguments and the affine return rule.
+These are essential for assessing the result in its stated generality,
+but the repairs use the existing hypotheses. The sharp bound and the
+arithmetic exhaustion together justify publication in a specialist
+arithmetic geometry or number theory journal. The present proof outline
+alone is too compressed to serve as that article.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26daf-4425-7691-9118-7b0e358e5a74
+:ADDED: [2026-12-12 Sat 21:35]
+:END:
+
+The closing checks resolved two apparent ambiguities. Numerical collisions
+of radicals really occur, but the indexed action still detects the whole
+residue group. The assignment curve also has a direct check on its
+arithmetic form. Over w = −27 the order-three inertia acts on its four
+assignments with one fixed point and one three-cycle. The unique
+unramified point there is K-rational by Galois invariance. In particular
+even a proof using an origin on this curve could supply one. The divisor
+argument above already suffices. No genuine mystery remains within the
+stated claims.
