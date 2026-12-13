@@ -237,3 +237,102 @@ binary specialization. No separate manuscript recommended.
   uses the precise point deficit. No extrapolation or claim
   of priority. No incidental lead outside the requested question
   emerged on review of the main discovery track.
+
+* Mystery ledger · tt and second ej pass
+:PROPERTIES:
+:ID: org:01a271d5-bf26-7762-a504-8682bceb5e37
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+These are private, post-export results. They supersede the
+earlier recommendation to treat the binary result alone as the
+next revision. Keep the verified v0.1.0 intact. No changes to
+Ergodis or its demonstrations.
+
+** Algorithm and demo
+:PROPERTIES:
+:ID: org:01a271d5-bf26-7762-a504-868109df705d
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+- Settled · [[file:frontier.org][Boundary states and connected example]] and
+  [[file:coordinates.org][Sol's local coordinates]] at d159267be and ecb90c3d7.
+  Independent derivations of the quotient rule agreed. Retain
+  the span available to the other side and quotient by the cut
+  before exterior elimination. Both skip and purchase update
+  it exactly. The same state works on a supplied branch tree.
+  Setup must still read the ambient representation.
+- Directed Astra check passed on the sweep, setup, connected
+  example, full-span comparator, tree fork and complexity.
+  Clarified the independent exterior summands at an intermediate
+  skip and gave a plane leaf whose dimension exceeds the narrow
+  path width. The earlier path bounds are sufficient only when
+  backed by an appropriate certificate on the chosen structure.
+- Opus · Show the live dimension at each cut and the retained
+  count on the connected rank-64 family. Keep the 254 input
+  offers visible in groups. Label the old count as proved and
+  display a stop marker for any measured comparator. Include
+  the stronger rank-viability comparator and direct optimum.
+  Record preprocessing, elimination, memory and witness replay
+  separately. Packed masks for births and deaths, compact
+  quotient bases and batching small matrices are hypotheses
+  to measure. Eleven labels is a layer bound, not a byte count.
+  The dramatic separation depends on order and comparator.
+  No claim against the fastest existing tool or a particular
+  implementation.
+- Open · The effect of finding a low-width ordering and building
+  tree embeddings needs measurement. Any speed claim still needs
+  end-to-end evidence including the best direct controls.
+
+** Geometry and proof
+:PROPERTIES:
+:ID: org:01a271d5-bf26-7762-a504-86803497a85a
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+- Settled · [[file:tiles.org][Terra's multiplicative construction and lift]] at
+  41829f38f and [[file:stability.org][stability and exact transfer]] at d159267be.
+  The lift first proves periodicity for covers. Near the rank
+  bound the critical restriction must contain a complete space
+  of the target dimension. Repairing intersections uses exactly
+  the slack available in the addition kernel. Thus even the
+  rank threshold has the least eventual period specified by
+  the divisibility test. For two-dimensional blocks the binary
+  and ternary periods are four and six. The ternary partition
+  already attains rank 202 at width six.
+- Fresh Astra journal-style read accepted the reduction, moment
+  argument, clean-plane extension, repair, arithmetic and period
+  proof with minor expository changes. The source check of the
+  assumed Weil estimate is recorded separately in stability.org.
+  A second directed check passed the forest alternative and
+  quantitative constants. Adopted the tighter edge cost 2b−1
+  from that check. Use this elementary argument first. Keep
+  the cubic calculation as a separate check, and print the
+  matching repair just once in any future manuscript.
+- Open · Determine the nonzero offsets and a stabilization
+  threshold. Start with ternary two-spaces. The stability
+  theorem is quantitative while the eventual constancy proof
+  leaves the last strict decrease unknown. No general formula
+  for the missing offsets follows from divisibility.
+- Discovery discriminator · The geometry, preprocessing and
+  counterexamples directly answered the requested questions.
+  Reviewed the main track. No unrelated observation to append.
+
+** Editorial decision still open
+:PROPERTIES:
+:ID: org:01a271d5-bf26-7762-a504-867fa350d498
+:ADDED: [2026-12-13 Sun 16:56]
+:END:
+
+Highest EV is a scoped prior-work comparison before expanding
+the paper. Check represented-matroid branch decompositions,
+trellis state spaces, weighted representative families and
+fault-tolerant selection on the algorithm side. Check projective
+partitions, critical exponents, blocking sets, character
+constructions and stability on the extremal side. No absence
+claim from the directed checks. Preserve the optimization
+headline. A separate extremal article is now plausible if the
+comparison supports independent interest. Its general result
+would be eventual periodicity and quantitative stability, with
+binary thresholds as the complete example. Scope, split and
+new cold reviews precede any release change.
