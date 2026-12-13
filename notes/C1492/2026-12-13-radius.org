@@ -1,0 +1,223 @@
+#+title: C1492 · An exact reconstruction radius in the critical window
+
+* The result
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-01500698b03c
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+Use [[file:regional.org][the polarity experiment]]. One draw has weights
+$e^{\psi+\eta}, e^{\psi-\eta}, 1$, observed either in full or with
+the first two outcomes merged. The parameters satisfy $|\psi|\le b$
+for fixed $b>0$, $|\eta|\le a_n\to0$. A reconstruction takes the
+n merged labels to a random vector of n full outcomes. It may use
+joint randomness, and need not preserve the input labels. Write
+$\Delta_n$ for its smallest worst-case total variation error over
+the rectangle, with TV equal to half the sum of absolute differences.
+
+Suppose $na_n^2\to\tau\in(0,\infty)$. Put
+\[
+ w_*=\frac{2e^b}{1+2e^b},\qquad z=\sqrt{w_*\tau}.
+\]
+With Φ the standard normal distribution function, the exact limit is
+\[
+ \Delta_n\ \longrightarrow\
+ R(z)=\max_{k\ge1,\ k\ {\rm integer}}
+     \frac{k}{k+1}\{2\Phi(z/k)-1\}.                           \tag{1}
+\]
+The integer k counts gaps between competing alternatives, so k=1
+means two alternatives. The maximum is attained because each term
+is positive and the terms tend to zero. Knowing the signs would
+distinguish those alternatives. Observing the firing pattern cannot
+do so on a curve of constant firing probability. The hard part is
+showing that no more complicated obstruction increases the limit.
+
+* Radius of an ordered family
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-014feb7880f3
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+Here is a finite-space lemma. Let $p_t$ be probability vectors on a
+fixed finite set, with t in a compact interval I and each component
+continuous. Suppose for each outcome x and height y the level set
+$\{t:p_t(x)>y\}$ is an interval, possibly empty. Then
+\[
+ \min_q\sup_{t\in I}{\rm TV}(p_t,q)
+ =\sup_{\substack{m\ge1\\t_1<\cdots<t_m\ \text{in }I}}
+ \frac1m\sum_{\ell=1}^{m-1}{\rm TV}(p_{t_\ell},p_{t_{\ell+1}}).
+                                                               \tag{2}
+\]
+Here q ranges over all probability vectors. The same formula holds
+on a finite ordered parameter set with the consecutive-level property.
+
+To prove (2), draw the region $H_t$ under the probability heights
+$p_t(x)$ in the columns $x\times[0,1]$, with counting measure in x
+and length vertically. Each has area one. Two differ in either
+direction by area TV. In an increasing list, any point covered
+earlier and again now must also have been covered immediately before,
+by the interval property. Consequently
+\[
+ \left|\bigcup_{\ell=1}^m H_{t_\ell}\right|
+ =1+\sum_{\ell=1}^{m-1}{\rm TV}(p_{t_\ell},p_{t_{\ell+1}}).
+\]
+A proposed center of area one leaves at least this area minus one
+to be covered outside it. Summing its distances to the m laws proves
+the lower bound, with no assumption on the center.
+
+For the converse first take a finite parameter set. The radius equals
+the supremum over priors of the minimum average distance. For a
+direct separation proof, take the upward closure of vectors of
+distances to a common q. It is convex by convexity of the distances
+and closed by compactness of the simplex. Any constant vector strictly
+below the radius can be strictly separated from this set. The
+separating coefficients for a lower bound must be nonnegative by
+upward closure, so normalize them to a prior. Let the constant tend
+to the radius. The other inequality is immediate.
+
+Fix a prior and let $P(x,y)$ be the probability that the point
+$(x,y)$ belongs to a random region. The minimum average TV is one
+minus the maximum integral of P over a region of area one under some q.
+Choose a level $0\le\alpha\le1$ with area above it at most one and
+area at or above it at least one. This is possible for a finite
+step function. Take the points above that level and fill the remaining
+area from ties, starting from the bottom of each tied segment.
+The resulting set is under a probability vector because P decreases
+in each column. It maximizes the integral since no omitted point has
+larger value than an included one. Using $\int P=1$, the minimum
+average distance is therefore
+\[
+ 1-\alpha-\int(P-\alpha)_+=\int\min(P,\alpha)-\alpha.
+\]
+The case $\alpha=0$ gives zero. For $\alpha>0$, put the prior on
+$[0,1)$ in parameter order by its quantile function t. At any point
+$(x,y)$ the covering quantiles form an interval of length P.
+Its image modulo α has length $\min(P,\alpha)$, up to endpoints.
+Consequently
+\[
+ \int\min(P,\alpha)=
+ \int_0^\alpha\left|\bigcup_{\substack{j\ge0\\r+j\alpha<1}}
+                       H_{t(r+j\alpha)}\right|\,dr .
+\]
+The index j is integral. For almost every r the union is nonempty.
+If the right side of (2) is C, a list with m terms has union area
+at most $1+mC$, also with repetitions by deleting duplicates.
+The integral of its length in terms, m, over r is exactly one.
+Subtracting α proves the desired upper bound. For a compact interval
+use finite grids of mesh tending to zero. Continuity is uniform in
+TV, so the radii of the grids converge to the radius of the interval.
+Existence of a minimizing q follows from compactness.
+
+* The conditional sign experiment
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-014ed7448521
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+Given a particular firing pattern with l firings the signs have
+product law $P_{\eta,l}$ of l independent signs with probabilities
+$e^{\pm\eta}/(2\cosh\eta)$. The log probability of a sign vector
+with sum S is
+\[
+ \eta S-l\log(2\cosh\eta).
+\]
+It is concave in η, so (2) applies. Write $r_l(a)$ for its TV radius
+on $[-a,a]$. At l=0 it is zero. It is nondecreasing in l by projection
+of any proposed center onto fewer coordinates.
+
+For $l\to\infty$ and $a\sqrt l\to z_0<\infty$ one has, uniformly
+for $-a\le u\le v\le a$,
+\[
+ {\rm TV}(P_{u,l},P_{v,l})
+   =2\Phi((v-u)\sqrt l/2)-1+o(1).                            \tag{3}
+\]
+For $v>u$ the likelihood comparison is a threshold on S at
+$l[\log\cosh v-\log\cosh u]/(v-u)$. Divided by $\sqrt l$ this
+equals $\sqrt l((u+v)/2+O(a^3))$ by averaging
+$\tanh t=t+O(t^3)$ on the interval. Under parameter θ equal to
+u or v, the mean of $S/\sqrt l$ is $\sqrt l(\theta+O(a^3))$ and
+the variance tends to one. The centered sum converges to the
+standard normal for every such parameter sequence. For example,
+the characteristic function of one centered sign divided by
+$\sqrt l$ is $1-s^2\operatorname{sech}^2\theta/(2l)+O_s(l^{-3/2})$
+at any fixed argument s, by boundedness. Raise to the lth power.
+Taking the difference of the two threshold probabilities proves
+(3) along every subsequence where the scaled endpoints converge.
+The case of equal endpoints is exact. Compactness of the scaled
+range gives uniformity, including ties at integer thresholds.
+
+For each m=k+1, insert (3) into (2). The uniform error after summing
+and dividing by m is still $o(1)$ independently of k. The function
+$2\Phi(d/2)-1$ increases and is concave for $d\ge0$. Hence k equal
+gaps spanning the interval maximize the limiting expression, and
+the corresponding parameters are available. We conclude
+\[
+ r_l(a)\to R(z_0).
+\]
+Here $R(0)=0$. The convergence in the scaled endpoint follows also
+from a common Lipschitz bound $\sqrt{2/\pi}$ on all functions in
+the maximum (1).
+
+* Upper bound for arbitrary unknown intensity and bias
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-014dec0b926d
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+Keep the observed firing pattern. When it has l firings, draw the
+entire sign vector from a minimizing center in (2) for $P_{\eta,l}$
+on $[-a_n,a_n]$. This defines one parameter-independent kernel. The
+error is at most $\mathbb E r_M(a_n)$ where M has binomial law with
+n trials and success probability
+\[
+ w(\psi,\eta)=\frac{2e^\psi\cosh\eta}{1+2e^\psi\cosh\eta}.
+\]
+By monotonicity of the radius in l and a common-uniform coupling,
+the expectation is bounded by that at $w(b,a_n)\to w_*$. There
+$M/n\to w_*$ in probability and $a_n\sqrt M\to z$. The conditional
+limit and boundedness give an upper limit $R(z)$, for instance by
+taking almost surely convergent subsequences.
+
+* Lower bound even for kernels that change all the labels
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-014cfd7ee346
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+Restrict to $\psi=b-\log\cosh\eta$, inside the rectangle for all
+sufficiently large n. The firing probability is constantly $w_*$.
+Every kernel therefore produces the same unconditional law for
+every point on this curve. The full laws in η have the same
+consecutive-level property. Each vector's log probability is a
+constant from its firing pattern plus the conditional concave
+log probability above. Adjacent full laws have TV equal to the
+expectation, over $M\sim{\rm Bin}(n,w_*)$, of the corresponding
+conditional TVs because the pattern probabilities agree.
+
+Fix k and take k+1 equally spaced values from $-a_n$ to $a_n$.
+Apply the union lower bound of (2) to the common output law.
+Each neighboring TV tends to $2\Phi(z/k)-1$ by (3) and bounded
+convergence along subsequences. Thus every kernel has limiting
+lower error at least the kth term of (1). Maximizing over k proves
+(1). No independence of reconstructed signs was imposed.
+
+* Reading the curve
+:PROPERTIES:
+:ID: org:01a26e77-b04f-7007-add1-014beca45a85
+:ADDED: [2026-12-13 Sun 01:14]
+:END:
+
+The formula is a finite check at any fixed positive z. Terms with
+$k+1>\sqrt{2/\pi}\,z/(\Phi(z)-1/2)$ cannot improve on k=1, using
+the normal density at zero as an upper bound. For $0<z\le1$,
+$k=1$ suffices. Indeed $\Phi(z)-1/2\ge z(1-z^2/6)/\sqrt{2\pi}$
+by $e^{-x^2/2}\ge1-x^2/2$. Every $k\ge2$ term is at most
+$2z/(3\sqrt{2\pi})$. For large z the first term is below one
+half while the second tends to two thirds. The number of required
+alternatives is unbounded as $z\to\infty$, since every fixed k gives
+at most $k/(k+1)$ whereas taking $k=\lfloor\sqrt z\rfloor$ makes
+(1) tend to one.
+
+These are analytic comparisons for a finite model. They concern
+uniform reconstruction of the full vector, with no assertion about
+the risk of any particular estimator, computation time or priority.
