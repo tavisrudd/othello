@@ -1,0 +1,244 @@
+#+title: C1478 · Mathematical referee report for skewness-k3-five
+#+date: 2026-12-13
+
+* Recommendation and record
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f78e0a75c6c
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+Minor revision. No blocking or substantive issue found. Two local
+imprecisions concern normalization and the count of AGM evaluations.
+Of eight external works recorded below, zero were read at full text,
+six were read in part, one through a secondary source and one at
+bibliographic depth only. The submitted manuscript itself was read in
+full. This is a mathematical review, with no priority verdict.
+
+Review object: papers/skewness-k3-five at
+=6de44324524e2321b7014976fa8fc9eb03ec6440=, main.pdf, 11 pages,
+SHA-256 =019074f53ec16b5f0e001e280003740947b856745871f896f08704db38330afe=.
+I read main.tex and all its inputs, README.md, the verification guide,
+evidence map, replay, transcript, checksums and Makefile. I sampled
+page openings by PDF text extraction and counted the pages. I did
+not rebuild the PDF, inspect visual layout, or run a different
+implementation. I applied the editorial context envelope and
+mathematical referee prompt. The two stages below concern this same
+revision. The first was delivered before seeing the brief.
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f7771fdc94f
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+** Identity, summary and contribution
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f761325bc30
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The title and opening question invite mathematical statisticians.
+The argument principally serves arithmetic geometers and specialists
+in exact periods. The abstract and =thm:d5= ask for the continuous
+central density of unadjusted sample skewness for five independent
+observations of one nondegenerate Gaussian law. They give both
+elliptic and gamma expressions. The paragraphs immediately following
+the theorem locate the difficulty in fixing the absolute scale of a
+K3 period. Two integral markings, algebraic conjugation and
+differential estimates force a squared ratio onto a grid. The appendix
+separates the possibilities. The final introductory paragraph
+distinguishes the marginal value from a joint density and the regular
+five-observation case from the critical six-observation case.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f752c575973
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The exact value is a worthwhile specialist result. The most
+transferable contribution is the recovery of the absolute scale
+without finding explicit isomorphisms. The statistical conclusion
+properly concerns a local density and first-order small-window
+probability. Lawford's Lemma 3 and Theorem 5 support the narrow
+comparison. I did not assess priority or independently verify the
+six-observation comparison.
+
+** Correctness and evidence
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f7494825b2c
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+1. In =lem:normalization= the sphere mass is π²/√5 and Newton's
+   determinant contributes 1/6 on each of 120 chambers. The factor
+   1/√5 for the statistic leaves 20T/π². The two-value test excludes
+   a critical point at zero. The endpoint stabilizers give Euler
+   characteristic −10 and the real orientation gives square 10.
+   The twisted permutation preserves the form and real cycle.
+   The invariant rank then puts the cycle in the period plane.
+2. On the quotient the pullback factor two and degree 120 give
+   96T² for the squared norm. In =prop:real= the fibre multiplicities
+   including infinity and order-two torsion yield absolute determinant
+   72. The index-two extension preserves the two factors at 3.
+   Dividing the even pairing by 3 and reducing gives the claimed
+   lattice. Passing to its dual is essential. The graph period 240T
+   excludes the real generator of length 2√2 T.
+3. In =prop:marking= the contour inequalities are strict, and the
+   sphere meets one lift transversely. Excising the fixed bad fibres
+   leaves both cycles inside a family to which the local
+   Picard–Lefschetz calculation applies. The unimodular plane eliminates
+   an otherwise genuine index ambiguity. The single loop exchanges the
+   two arguments of F. Isotropy fixes the last coefficient up to sign.
+4. The two specializations give primitive complements of the stated
+   lengths. The orientation and descent arguments justify using the
+   classification over the algebraic closure. Both cubic modular
+   normalizations and the singular elliptic value agree with the
+   cited formulas. In =prop:rational= squaring removes the sign of the
+   unique square-12 axis. Galois acts only on algebraic data.
+5. In =lem:local= the simple cofactor lifts even in residue
+   characteristic two. The shifted differential is valid under the
+   wedge. The estimate in the last branch survives cancellation in
+   the derivative. The generic source chart at 2 costs one valuation
+   unit for the form. At 5 rationality permits rounding −1/2 up to
+   zero. Both finite and infinite charts give the required 8R integral.
+6. I checked the convexity inequalities, endpoint majorant, dyadic
+   weights, error propagation and strict inequalities in =lem:separation=.
+   In the paper directory =make verify= passed with CPython 3.13.18,
+   matching both SHA-256 entries and the transcript after version
+   normalization. The script checks exact integer and rational
+   operations under the analytic estimates proved in the appendix.
+   It supplies no independent geometric certification. The final
+   gamma conversion uses the stated modulus and reflection identity.
+
+The review uses standard coarea, adjunction, lattice duality,
+Picard–Lefschetz theory, hypergeometric transformations and elliptic
+identities as mathematical inputs. I checked their local applicability
+without independently proving those general theorems.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f73a82f74e6
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The first-page diagnosis of scalar ambiguity, the geometric intersection
+argument, the treatment outside the Milnor ball and the final paragraph
+of =prop:rational= each address a reason a tempting shorter argument
+might fail. Preserve these explanations. The local estimate and
+arithmetic appendix can be assessed separately.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f721bf2f863
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+No major comments. I recommend minor revision for these two items.
+
+- M1, minor, main.tex line 40 and README lede. “The density is a period”
+  could suggest an integral of the indicated algebraic form over an
+  integral cycle. In fact ∫_M η = 120T = 6π² d₅. Use “normalized K3
+  period” or its equivalent. The body already supplies the formula.
+- M2, minor, main.tex line 84 and verification/evidence.json role for
+  =chamber-separation=. Fifteen counts values of J. Each uses two
+  arithmetic–geometric means, and the target uses one more. Describe
+  fifteen quadrature values computed using the AGM. The printed table,
+  code and bounds agree.
+
+Neither change affects the theorem, proof or numerical evidence.
+I see no reason to require a new mathematical argument.
+
+* Calibrated report
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f7177e5f8c9
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+I read =2026-12-12-brief.org= after delivering the cold report and
+compared its calibration and dependency list with the reviewed sources
+and =chamber-separation= map. I also consulted the geometry and import
+paragraphs of =notes/main/2026-12-12-five-sample-e-return.md= in this
+stage only. The cold conclusion stands.
+
+1. The arithmetic-geometry reader and adjacent probability reader match
+   the brief. The cold reading first identified the statistic, then
+   absolute normalization, precisely the intended order. Divisor five,
+   continuous density, the modulus convention and factor 1/6 are visible.
+   The real chamber precedes the change to complex models.
+2. The five causal steps and dependencies in the charter are present.
+   The compact fibre lists leave room for the 3-primary and real-axis
+   tests. The marking and double-root treatment merit the space given
+   them. The second row in the comparison explains why rationality is
+   available before one uses a single place above each prime.
+3. The calibration against the complex model, elliptic-surface formulas,
+   power-sum density and singular modulus is reflected in the text.
+   The proof keeps integral and dual periods distinct. M1 matters to
+   this audience precisely because the absolute differential scale
+   is central. The term “singular” and the two nome conventions are
+   handled locally. No further explanatory layer is required.
+4. The appendix and evidence map have the intended limited role.
+   M2 concerns the name of the counted quantity. The charter does
+   not require an optimal denominator, explicit isomorphism, eta
+   product, or a novelty claim. I found no scope drift. I have not
+   independently rerun the earlier Arb comparison mentioned in the
+   brief. No Lean proof is claimed.
+5. Disposition for the coordinating editor, both items open at the
+   reviewed revision. For M1 compare the revised abstract and README
+   against =lem:normalization=. For M2 compare the introductory count
+   and evidence description against the two terms defining J and
+   the two branches of =sample=, then rerun =make verify=. Leave the
+   table and arithmetic unchanged. These are local corrections within
+   the brief. This review does not validate a later revision.
+
+* Source access and limitations
+:PROPERTIES:
+:ID: org:01a26e47-1733-76d5-bc40-7f70cc9779a3
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The following eight entries count distinct external works. PDF excerpts
+were consulted by the web reader or shared cache. The hashes refer to
+the exact downloaded cache copies, including copies obtained for the
+calibrated pass. Web extracts alone do not certify byte identity.
+Additional passage checks in calibration include the cubic nome,
+the section quotient and the explicit group action. The access keys
+below are for =/tmp/persistent/tavis/lit-search=. This is a check of
+specified imports, with no inference from absence of search results.
+
+1. Lawford, partial, =arXiv:2609.29976= v1, shared cache text,
+   Lemma 3 and Theorem 5 through (15), sphere and joint-density
+   conventions. SHA-256
+   =23469c802029574a20cd16b40a9853a3cdaf3278a8b26e94b9cb362aa75ec63a=.
+2. Brandhorst–Hashimoto, partial, =arXiv:1910.05952= v3, web and
+   cached PDF text, §6.4 row 70a and (6.5), projective action.
+   SHA-256
+   =4edd12e18c9ee11b49a28f6f8a985ce70d1c3934a33854aa380abf471c72bde4=.
+   I used the preprint after the published PDF lookup returned no
+   usable passage. I did not collate the published version.
+3. Schütt–Shioda, partial, =arXiv:0907.0298= v3, web and cached
+   text, Theorems 6.3, 6.8 and Lemma 7.8 on sections, canonical
+   bundle and additive torsion. SHA-256
+   =eeac47d53b52e96a1d2457a131dcce474332dd6b226e4dcd944575e995aa44b1=.
+4. Shimada, partial, Theorem 1.0.5 on oriented classification,
+   web and author preprint text. The two consulted versions are
+   =arXiv:math/0611208= v2, SHA-256
+   =2bd07d7b6f8d8bc1bb3dd9b93cffc74caa0ddd060696565ef02ff08786db232e=,
+   and =url:home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf=,
+   SHA-256
+   =ae2ba800e7e749dc22086683e5a95f4c60ad7ae09716d6ab9794326e47b76c93=.
+5. Shioda–Inose, secondary only, original classification chapter
+   via Shimada (partial, Theorem 1.0.5, reference [30] above).
+   I did not access the chapter. The paper cites Shimada directly.
+6. Berndt–Bhargava–Garvan, partial, web and cached author PDF
+   =url:qseries.org/fgarvan/papers/alternativebases.pdf=,
+   (1.7), Theorem 2.10, Corollary 3.4 including the displayed
+   product identity in its proof, and Theorem 4.2. SHA-256
+   =4f3fcefe598e60429e2f1de9b66aa48870de2cfd28e8189768afe64c1bcfb761=.
+   No collation with a separate journal copy.
+7. Wan–Zucker, partial, =arXiv:1410.7081= v1, web PDF p. 14,
+   (53), singular nome, modulus and gamma value. SHA-256
+   =84033948ea7231d45b1efafaa4963ff81f3382123cf16d0a9d50dea17648399e=.
+8. Rudd, =skewness-k3=, abstract/metadata only, citation metadata
+   from references.tex, DOI 10.5281/zenodo.25111167. I did not
+   inspect that deposit or verify its critical-value comparison.
