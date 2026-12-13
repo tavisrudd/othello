@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1536
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 uniform and weighted fixed-size information guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:08]
   Note: Cross-programme priority. Test the adaptive comparison and scope for fixed-size diagnostics.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:13]
+  Note: A single batch retains over 99.85 percent in the stated uniform model. Reviewed adaptive proof and weighted limits.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private research in notes/C1536/. Start with [[file:../C1534/agency.org][the rev
 and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
 or release changes. Establish priority before any novelty claim.
 
-* TODO Certify when a parallel diagnostic batch rivals adaptive sensing
+* DONE Certify when a parallel diagnostic batch rivals adaptive sensing
 :PROPERTIES:
 :ID: org:01a270b8-c5ef-76d3-b13f-027fb3b82ac2
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:13] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 For exactly 64 stale shards among 4096, choose 64 distinct tests
@@ -87,3 +96,25 @@ if a known theorem gives the same bound under these hypotheses.
 
 - [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]
 - [[file:../C1546/index.org][C1546 · Randomized search coverage]]
+
+* Decision · 13 December
+:PROPERTIES:
+:ID: org:01a270d3-0d30-71fb-a9f9-864877eb5c4a
+:ADDED: [2026-12-13 Sun 12:13]
+:END:
+Use [[file:terminal.org][one common terminal count]] for the headline guarantee.
+A single parallel batch earns over 99.85% of positive optimal
+adaptive information in the uniform 64-of-4096 model with 64
+local tests. [[file:limits.org][The four-shard example]] separates fixed, greedy
+and optimal adaptive decisions and shows how unequal weights
+break the uniform comparison. The prior-cap bound survives.
+For Opus use the test menu in limits.org before the large
+case. Charge any fitted priors and serial latency separately.
+The [[file:../C1534/agency.org][earlier comparison]] remains valid and weaker.
+
+A fresh Astra journal-style review accepted both results after
+minor clarification. Added the conditional entropy calculation
+for a changed prior and evaluated the envelope on the small
+menu. See the reports for positive source comparisons and
+mystery ledgers. Independent priority and deployment validation
+remain open. No incidental finding outside this question.

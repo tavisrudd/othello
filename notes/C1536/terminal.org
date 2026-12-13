@@ -142,10 +142,17 @@ channel noise preserves the strict inequality by continuity.
 - Settled. Revealing actual statuses only in the proof gives
   one terminal count, preventing a different favorable history
   from being charged independently to each choice.
-- Open. The top-K envelope grants knowledge of T before the
-  first test. Compare it with the actual optimum for crossing
-  channels. A small bound on information loss alone cannot
-  justify an operational deadline or a gain from SIMD.
+- Settled for the [[file:limits.org][four-item example]] before smoothing. In bits
+  the two values of T are 1/3 and 2/3 with equal probability.
+  Set q=(1−(log₂3)/2)/6. Differentiating h(t/2)−t gives
+  tangent values a+q and a−q for A, d(a−q) and d(a+q)
+  for C and b in both cases for B. Hence the envelope is
+  b+(1+d)(a+q)/2, between .656 and .657 bits. Both maximizing
+  pairs include B, which can go first without knowing T. The
+  actual optimum is below .625. Tangent curvature and a possible
+  erasure leave slack even with the first choice fixed.
+- Open. A small bound on information loss alone cannot justify
+  an operational deadline or a gain from SIMD.
 - For Opus, score tables in one parallel pass, charge logarithms
   and selection. The uniform guarantee requires no hypergeometric
   sweep. Use the support endpoints first for the optional tighter

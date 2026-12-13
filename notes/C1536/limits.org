@@ -125,7 +125,11 @@ The probability of any departure from all 62 heavy and exactly
 two of the four is at most \(2^{4096}/M\), since the six desired
 sets have weight M^{62} each and every other set has weight at
 most M^{61}. Conditional on the desired event the active four
-are uniform. Coupling as above makes the additional change in
+are uniform. For a fixed deterministic tree the conditional
+report entropy given the hidden set averages the same function
+in [0,log₂9] under the two laws, hence changes by at most
+2^(−904) log₂9. For unconditional report entropy use the
+coupling above. Together these make the additional change in
 two-step information less than 10^{−7} and likewise for each
 single score. Consequently the optimal adaptive value exceeds
 .6236, whereas \(nL^*/(n-K+1)<.6226\), using L* the top two
