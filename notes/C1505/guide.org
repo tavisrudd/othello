@@ -37,3 +37,53 @@ the local noise guide's short steps. Distinguish the two analytical
 witnesses from an enumeration of successful supports. The claimed
 resource counts retained originals only. No measured performance,
 general attention guarantee or paper release is implied.
+
+* Freeze and checks, 13 December 2026
+:PROPERTIES:
+:ID: org:01a26f08-c3ab-7425-b51d-ca8e9876fb47
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+The [[file:visual_proof/tokens.pdf][private supplement]] and [[file:README.md][navigation]] at 09a00714e follow the
+plan at 2d749f1ba. No public destination has been supplied. The
+footer is plain text and the PDF has no link annotations. Submitted
+for independent retelling. That check remains separate from the
+following author-side tests.
+
+- Plate 2 uses the two positive reweightings on their retained
+  supports. At $t=s$ numerator and denominator are unchanged.
+  The lines show the signed denominator changes on the same
+  vertical scale. They are not plots of norm error.
+- Plate 3 allows unequal weights on the two signs. The open right
+  endpoint of the gap is strict because the zero-query estimate
+  gives $w>1/9$. The second test can see different labels at the
+  two signs. This argument need not classify all successful sets.
+- Plate 4's circles assert existence after a specified whole-label
+  omission. Additional losses need not work. Plate 5's rows use
+  the first *ordinary* arrival so they remain defined even when
+  the reveal comes first. Conditional on each reveal position,
+  each row has probability two sixths for any fixed ending.
+  At arrival six, inspection before eviction makes the policy
+  possible even when the incoming ordinary token is itself a
+  member of the discarded pair.
+- Ran =make -C notes/C1505/visual_proof update= and =check=. Three
+  TeX passes in the pinned phasor-moments environment. No box,
+  character or warning diagnostics. Byte comparison passed for
+  the PDF and all six PNGs at 180 dpi. PDF SHA-256
+  =8557167168810a70b824518f15fd1129f67ef0b4574fb1221c69db494b2d1f38=.
+- Inspected all six pages in colour and grayscale. Verified A4
+  landscape media, text bounds, title, author, subject, English
+  language, STIX Two and Plex Mono, numbering, private status and
+  absence of links using PyMuPDF. Repository checker
+  =notes/main/visual-guide-sources/check_labels.py= passed for
+  ten panels, eight visual proofs, one local argument and one
+  exact example.
+- Used the convert function of =papers/scripts/visual_accordion.py=
+  on the private README and confirmed idempotence. Checked the
+  01 cover and both runs of 02 through 06 against PDF order. Seven
+  PDF links include opening navigation and six full-page images.
+  Inspected the rendered strip. A local Pandoc GFM render in Firefox
+  loaded eleven images at widths 1120 and 390 without horizontal
+  overflow. Every thumbnail opened the correct plate from both
+  initial disclosure states and all return links reached the strip.
+  These are local browser checks only.
