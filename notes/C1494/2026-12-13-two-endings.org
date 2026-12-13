@@ -14,7 +14,8 @@ query ball with one realized set of weights. The adversary need
 not observe the random choices. No claim is made about expected
 support, expected error or a fresh randomization for every query.
 
-Keep the same prefix and grids. Fix the two possible endings
+Keep the same prefix and grids. Here k denotes the label we force
+and l the interfering label. Fix the two possible endings
 before any eviction. In the notation of the proof they are
 \[
   (k,l)=(0,1),\qquad (k,l)=(1,0).
@@ -39,6 +40,19 @@ cap. When N is small use the deterministic offline obstruction,
 which rules out even a single successful output below its bound.
 The upper construction is deterministic. The tied case likewise
 follows from its offline obstruction.
+
+There is a useful strengthening from the [[file:astra-endings.org][referee]]. Use one ending per
+interfering label l, with $k=1$ when $l=0$ and $k=0$ otherwise.
+In each case k and l are on opposite grids. Success forces all k
+nodes as before and every other label except l by the corresponding
+barycentric test. For any two distinct endings the required sets
+together cover the prefix. With a smaller cap at most one ending
+can therefore succeed on the same random tape. The sum of success
+probabilities is at most one. The same leading lower bound holds
+for success probability strictly greater than $1/(d+1)$ on each
+stream. This is a sufficient condition, with no converse claimed.
+The replication and truncation arguments below apply to this finite
+collection of endings as well.
 
 * Equal input masses
 :PROPERTIES:
@@ -101,8 +115,10 @@ examples can be supplied with $O_{h,d,B}(1+L)$ fractional bits.
 For the streaming lower bound use the two fixed suffixes, and
 round the common prefix identically. Round every coordinate toward
 zero on a dyadic mesh of width δ. This preserves the unit ball
-for the keys. The untied examples have a fixed margin below
-diameter one, so still obey the diameter bound for small enough δ.
+for the keys. The online labels have a fixed margin below diameter
+one. In the offline example the original axis labels can be
+exactly one unit apart. Truncation sends them to $a e_j$ for the
+same $a\le1/\sqrt2$, so the diameter stays at most one.
 For tied examples use the rounded keys as the values.
 
 Here is the needed uniform comparison for any nonnegative weights

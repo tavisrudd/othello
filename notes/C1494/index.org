@@ -87,3 +87,12 @@ configurations, measured cost and prior-work clearance remain open.
   answers a different question. The new lower bound quantifies over
   every reweighting of the best chosen original subset. The tied
   argument uses whole line segments in query space.
+- [[file:2026-12-13-eviction.org][Irreversible eviction]] · [[file:fable-eviction.org][cold review]]. Specified the
+  order of optimization, key radius and value diameters. One
+  deterministic eviction policy must serve every allowed stream.
+- [[file:2026-12-13-two-endings.org][Fixed endings, equal masses and finite precision]] · [[file:astra-endings.org][review]].
+  Corrected the offline diameter argument. Truncating the common
+  length of the axis labels respects the non-strict boundary.
+  Included the referee's extension to success above $1/(d+1)$.
+  Equal input masses online have a separate sufficient length
+  condition. The lower bound counts tokens, not auxiliary bits.
