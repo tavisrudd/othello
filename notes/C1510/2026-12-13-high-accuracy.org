@@ -1,0 +1,128 @@
+#+title: private-multisampling · The price of high accuracy after the proportional limit
+#+date: 2026-12-13
+
+* Question and status
+:PROPERTIES:
+:ID: org:01a2711f-c9a3-73d5-b74b-c576d7813c35
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+Private C1510 ej and tt check after assembling [[file:private-multisampling.pdf][the paper]] at
+ca4e1cdae. How much can the optimal shells improve on the smooth
+control in [[file:2026-12-13-two-routes.org][the two-route example]] as the required error falls?
+Use [[file:profile.tex][the Gaussian problem]] at fixed dimension d and fixed finite
+C≥1. All statements take the proportional limit first. No claim
+for finite releases, novelty or uniformity as C approaches one.
+
+Put E_C(λ)=1−B_C(λ), let φ be the standard d-dimensional Gaussian
+density, G the density of covariance I/C and v_d the unit ball
+volume. The following two laws concern the same joint TV loss.
+
+* Extra observations · the leading error is the price of the Gaussian peak
+:PROPERTIES:
+:ID: org:01a2711f-c9a3-73d5-b74b-c5755b2a2fff
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+Fix C>1. Write γ for the centered density of covariance (1−1/C)I
+and H=γ(0). Then
+\[
+ \lambda E_C(\lambda)\to H,\qquad
+ \log(\lambda_C/\lambda_\infty)\to
+ \frac d2\log\frac C{C-1}\qquad(\alpha\downarrow0).
+\]
+
+Indeed the scaled Gaussian λγ/(λ+H) is feasible and convolves
+to λφ/(λ+H). Its loss is H/(λ+H). Conversely let f be an
+optimizer of height h. Feasibility gives h≤λE_C since overlap
+cannot exceed mass. Thus h≤H. Also ‖G*f−φ‖₁≤2E_C because the
+smoothed mass is at most one. So the masses tend to one and the
+normalized convolved measures tend in TV to the standard normal.
+Divide characteristic functions by the nowhere zero characteristic
+function of G and apply the continuity theorem. The normalized
+inputs converge weakly to γ, and so do the original subprobabilities.
+On a fixed ball around zero the limiting average density is at
+most liminf h. Shrinking the ball gives liminf h≥H. This squeezes
+λE_C and h to H. For known laws λ_∞=F⁻¹(1−α)/α and
+F⁻¹(1−α)→φ(0). Inverting the preceding asymptotic gives the
+premium. The improvement over the smooth control is o(1/λ).
+
+One cannot replace weak convergence by TV convergence for the
+optimal local inputs. The [[file:shells.tex][shell theorem]] gives f=h 1_S, so on any
+compact annulus bounded away from the origin and of positive
+volume the pointwise error from γ is eventually bounded below
+by a positive constant. In fact, since h→H and h≤H, one gets
+\[
+ \int\min(f,\gamma)\to H^{-1}\int\gamma^2=2^{-d/2}.
+\]
+Indeed replacing min(h,γ) by γ on S costs at most
+(H−h)|S|=o(1), and ∫_S γ=∫γ f/h converges by weak convergence.
+Thus the TV distance between the normalized local input and γ
+tends to 1−2^{-d/2}. The smoothed laws converge in TV.
+
+* Equal sample sizes · balancing mass against blur
+:PROPERTIES:
+:ID: org:01a2711f-c9a3-73d5-b74b-c5744b81a0dc
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+For C=1 we have
+\[
+ E_1(\lambda)\sim K_d\lambda^{-2/(d+2)},\qquad
+ K_d=\min_{s>0}\mathbb E\left[
+ \left(\frac1{v_d s^d}+\frac{s^2}{2(d+2)}(d-\|Z\|^2)\right)_+
+ \right]
+\]
+with Z standard Gaussian. The minimizing s is unique. Thus the
+premium diverges as
+\[
+ \log(\lambda_1/\lambda_\infty)
+ =\frac d2\log(1/\alpha)+\frac{d+2}{2}\log K_d
+   -\log\varphi(0)+o(1).
+\]
+
+By [[file:shells.tex][the ball theorem]] optimize over f=(1−δ)U_R, where U_R
+is uniform probability on the ball of radius R, and
+δ=1/(1+λv_d R^d). Write t=λ^{-1/(d+2)}. For R=st with s
+on compact subsets of (0,∞), δ=t²/(v_d s^d)+O(t⁴).
+In L¹,
+\[
+ \varphi*U_R=\varphi+\frac{R^2}{2(d+2)}\Delta\varphi+O(R^4).
+\]
+Taylor expand translations through cubic order. Odd terms vanish
+by symmetry. The direction covariance is R²I/(d+2) by radial
+integration, and Gaussian fourth directional derivatives have
+uniformly bounded L¹ norm. Since Δφ=(‖z‖²−d)φ, integrating
+the positive part of φ−(1−δ)φ*U_R and dividing by t² gives
+the displayed objective with uniform O(t²) remainder.
+
+It remains to keep optimal s away from zero and infinity.
+The trial s=1 yields O(t²) error. The lost mass δ is a lower
+bound, so R≥c t. Also ‖φ*U_R−φ‖₁≤2E_1+δ=O(t²).
+This forces R→0. Otherwise along a subsequence R tends to a
+positive finite limit or infinity. In the finite case the
+convolution cannot equal φ by its larger covariance and it
+varies continuously in L¹. At infinity the density is at most
+1/(v_d R^d), excluding convergence on a fixed ball. Now the
+L¹ expansion above, with ‖Δφ‖₁>0, forces R≤C' t.
+Compactness proves the minimum formula and its positive value.
+In u=s² the integrand before positive part is strictly convex.
+The positive part preserves convexity and on ‖Z‖²<d it remains
+strictly convex. The expected value grows at zero and infinity
+by restricting to ‖Z‖²<d/2. Hence the minimizer is unique and
+the scaled optimal radius converges to it. Inversion gives the
+stated premium.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2711f-c9a3-73d5-b74b-c573e135e180
+:ADDED: [2026-12-13 Sun 13:37]
+:END:
+
+Why can smooth noise be so close to optimal with visibly different
+inputs? Gaussian smoothing erases the distinction in the high
+accuracy limit even though the unsmoothed TV gap stays positive.
+The crossover when C−1 and α vanish together is still open here.
+These estimates suggest comparing the extra variance 1−1/C
+with the squared optimal radius at equality. No joint scaling
+claim or new work allocation. Keep this check private pending review.
