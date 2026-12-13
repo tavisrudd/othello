@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1514
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26fd0-9a87-7019-a267-1e8c00ee6414
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 16:23]
+  Note: Check the grouped width gap, price accounting and shared-failure witnesses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1514 — Develop surviving-block-loss for shared failures
 #+date: 2026-12-13
