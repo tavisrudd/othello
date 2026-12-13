@@ -1,0 +1,394 @@
+#+title: C1490 · Exact recognition and counting near equal weights
+#+date: 2026-12-13
+
+Private verification of [[file:../C1451/2026-12-12-fixed-targets.md][C1451]] at 4819d6a60. Analytic and binary
+reductions only. No manuscript, empirical or priority claim.
+
+* A. Statement and encodings
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb5e22b8d081
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Read a list of n ≥ 3 positive binary rationals w_i summing to 1.
+Let δ = max_i |nw_i−1|. A repeated value costs one input slot for
+each occurrence. Clear denominators by their product B and write
+w_i=b_i/B. The bit length of B is at most the sum of the denominator
+bit lengths. Exact integer arithmetic therefore tests positivity,
+normalization, distinctness, and each restriction below in polynomial
+time, even with nonreduced fractions. Use two distinct-weight domains.
+
+- E. n=4m, δ < 2^{-n}.
+- O. n=4m+1, δ < 4/(3n).
+
+Here m ≥ 1. A further domain F uses distinct weights, even n, and
+δ < 2^{-n}. For each stated problem reject inputs outside its domain
+and return zero there for a function. Our reductions always produce
+valid instances. Output integers in binary. NP hardness uses many-one
+reductions. A parsimonious reduction preserves the entire number of
+accepting witnesses. A metric reduction here uses one function value
+followed by polynomial-time arithmetic on the input and that answer.
+
+For independent uniform angles put Z=Σw_i exp(iθ_i), X=Re Z, H=|Z|².
+Independently let x be uniform on the unit sphere in the orthogonal
+complement of (√w_i)_i and put T=Σx_i³/√w_i. Use these fixed targets.
+
+\[
+ (X,1/2),\qquad (H,1/4),\qquad (T,2/\sqrt3).
+\]
+
+Singular means the law admits no smooth density representative on any
+neighborhood of the target, using zero extension outside its support.
+
+1. On E and separately O, each singularity decision is NP-complete.
+   For each law the integer obtained by normalizing the local Fourier
+   coefficient in §B is parsimoniously #P-complete. These results use
+   only §§B–D below. The same decisions are NP-complete on all inputs
+   by the separate noncancellation results in §E below.
+2. With the analytic inputs in §E below, rank of local variation at
+   1/2 for the minimal scalar Cauchy equation is parsimoniously
+   #P-complete, and nonidentity NP-complete, on E, O and all inputs.
+   On odd inputs the rank also counts eigenvalues −1 with multiplicity.
+3. For the moments of H and the even moments of T, the respective
+   minimum widths r and r_T have common deficit
+   \(L=2^{n-1}-r=2^{n-1}-1-r_T\).
+   Under the width theorems in §E, on F and on all inputs, L is
+   parsimoniously #P-complete, L>0 is NP-complete, and each raw
+   width is #P-complete under metric reductions. See §F below.
+4. A prefix through index h of the moments of H is computable in
+   polynomial bit time in the input length and h. See §G below.
+
+All equations and laws are specified by the weights alone. No equation
+expansion, root isolation, real oracle, approximation tolerance or choice
+of a particular density value on a null set is part of the encoding.
+
+* B. One certificate for three singularities
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb5dab6a9925
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Let N count labelled subsets of mass 1/4. On either domain E or O
+all such subsets have size m. Indeed δ < 4/(3n) in both cases, and
+
+\[
+ (m-1)(1+\delta)< n/4 < (m+1)(1-\delta).
+\]
+
+For n=4m the right-hand loss is at most (m+1)/(3m) ≤ 2/3.
+For n=4m+1 it is less than 4(m+1)/(3(4m+1)) ≤ 8/15.
+The left-hand gain is less than 1/3 in either case.
+
+For law Y and target y choose a smooth cutoff χ equal to one near y
+with compact support avoiding every other critical value. For H avoid
+zero too. Let d be the parameter dimension after removing any rotation
+symmetry and V its volume. Let J denote the absolute Hessian determinant
+in volume coordinates and σ the positive minus negative index at one
+critical point. Define
+
+\[
+ C_Y=\lim_{t\to+\infty}t^{d/2} e^{-ity}
+       {\mathbb E}[\chi(Y)e^{itY}],\qquad
+ K_Y=\frac{(2\pi)^{d/2} e^{i\pi\sigma/4}}{V\sqrt{J}}.
+\]
+
+The constants use the following formulas even when the fiber is empty.
+
+- X. d=n, V=(2π)^d, J=∏w_i, σ=2m−n.
+- H. d=n−1, V=(2π)^d, J=(2s)^d(∏w_i)/s for s=1/2,
+  σ=2m−n+1.
+- T. d=n−2, V=vol(S^{n−2}), J=(4√3)^d, σ=2m−n.
+
+For X the angles are 0 or π at a critical point. Signs ε_i give
+value 1−2p for p the mass of the negative set. At 1/2 this gives
+p=1/4. The diagonal Hessian entries are −ε_i w_i.
+
+For H fix the last angle by common rotation. The difference angles
+are independent uniform conditional on that last angle. At a positive
+critical value all phasors align with or against their sum. This follows
+by differentiating, since the last derivative vanishes with the others
+by invariance. Orient the sum positively to read the negative set,
+then rotate back to put the last angle at zero. The two orientations
+of a line produce no extra factor of two. Write v_i=ε_i w_i, Σv_i=s>0.
+The target requires s=1/2. The full Hessian is 2(vvᵀ−s diag v).
+It kills the constant vector. On vᵀu=0 its quadratic form is that of
+−2s diag v, whose orthogonal complement to this hyperplane is the
+negative constant direction. Thus on the quotient there are m positive
+and n−m−1 negative directions. Deleting the last row and column,
+the diagonal determinant acquires the factor 1−Σ_{i<n}v_i/s=v_n/s
+by the rank-one determinant formula. This gives J above.
+
+For T put u_i=x_i/√w_i. The constraints are weighted mean zero and
+second moment one. At a stationary point u_i²=αu_i+β. Weighted summation,
+then summation after multiplying by u_i, give β=1 and α=T. Both roots
+must occur. If the positive set has mass p the levels are √((1−p)/p)
+and −√(p/(1−p)), giving T=(1−2p)/√(p(1−p)), strictly decreasing with
+the required value at p=1/4. Conversely each such assignment is critical.
+The tangent space splits into within-group variations orthogonal to
+the corresponding subvectors of √w. In x coordinates the constrained
+Hessian restricts diag(6u_i−3T) to those groups. It is +4√3 on m−1
+directions and −4√3 on n−m−1 directions.
+
+These lists are finite at and near the targets. Each witness contributes
+exactly one critical point. The nondegenerate stationary phase formula
+with positive Fourier sign gives C_Y=N K_Y. Indeed in Morse coordinates
+the Jacobian at the point is 1/√J. Each unit signed quadratic contributes
+(2π/t)^{1/2} exp(±iπ/4) by the Fresnel integral. Fourier inversion of the
+smooth compact amplitude multiplies its transform by a quadratic phase
+of modulus one whose argument is O(|ξ|²/t). Replacing it by one costs
+O(1/t) after integration by rapid decay.
+Off the stationary charts, integration by parts along ∇Y/|∇Y|² gives
+rapid decay. Thus the limit is independent of χ. If N>0 this excludes
+smoothness even on an arbitrarily small neighborhood. If N=0, compactness
+and local submersion coordinates give a smooth density there, possibly zero.
+
+The output is the integer C_Y/K_Y. Guessing one bit per label and checking
+4Σ b_i=B on the selected entries proves #P membership and gives the NP
+certificate. This definition needs no binary encoding of π or of C_Y.
+
+* C. Counting source with unique extensions
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb5cf36ff257
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Use m positive binary integers u_i with total A and target t∈[0,A].
+Count labelled subsets summing to t. To see parsimonious hardness, start
+with any deterministic polynomial-time verifier on a fixed polynomial
+number of witness bits. Unroll its bounded computation into a Boolean
+circuit by local tape, head and state updates with halting states held
+fixed. For each fan-in at most two gate forbid each inconsistent assignment
+to its input and output wires by a clause of length at most three.
+Fix constants and require the acceptance bit by unit clauses. The wire
+extension of any accepting witness is unique. Keep even unused witness
+variables. One extra variable forced true ensures a nonempty construction.
+
+Give every variable a decimal digit of target one, every nonempty clause
+a digit of target four. For each variable offer two entries, one per truth
+value. Each contributes one to that variable digit and the number of
+literal occurrences it satisfies in each clause. Add two separate entries
+per clause of values one and two in its digit alone. Even taking all
+entries produces at most two and six respectively in any digit, so there
+are no carries and the target lies in the stated interval. Each clause
+with one to three true occurrences has exactly one slack completion.
+With none it has no completion. This proves the reduction including
+counts. Membership follows by checking the labelled sum.
+
+For an integer L₀>A define
+
+\[
+ b_{i,0}=L_0 3^i,\quad b_{i,1}=L_0 3^i+u_i,\quad
+ P=L_0\sum_{i=1}^m3^i,\quad U=P+t,\quad S=2P+A .
+\]
+
+Here b_{i,j} denote raw tags before normalization. All tags are distinct
+even when the u_i repeat. Their combined low part A is smaller than L₀.
+After division by L₀ the quotient of any subset sum has ternary digits
+0,1,2 at places i. The target U requires one tag per pair and low sum t.
+Thus the subsets of tags at U correspond bijectively to source witnesses.
+All constructions below have polynomial bit size. In particular the
+largest ternary place takes O(m) bits.
+
+* D. Realizing a quarter with distinct positive entries
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb5bed9f1a20
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+** Even
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb5a1579cd7c
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Use 2m−1 small pads A+j, j=1,...,2m−1, with sum W. Choose L₀=A+W+1.
+Append also c=4U−S−W=2P+4t−A−W. Then c>U and c exceeds the largest
+tag, since P≥3L₀ and that tag is at most P+A. Every small pad is below
+L₀. The 4m raw entries are distinct and total 4U. At U the large pad
+is impossible. No low carry is possible among the rest, and each small
+pad exceeds t. Exactly the tag solutions survive.
+
+Add the common offset B₀=4U·2^n+1, then divide by the sum. A quarter
+before normalization must now total mB₀+U. Every raw subset sum is in
+[0,4U], so its cardinality must be m, exactly as for the tag solutions.
+For raw entry a the relative deviation is |a−4U/n|/(B₀+4U/n)
+≤ 4U/B₀ < 2^{-n}. The same argument allows any polynomial number of
+precision bits in place of n.
+
+** Odd and the sharp obstruction
+:PROPERTIES:
+:ID: org:01a26e60-c475-7497-9091-eb59ebc64fe9
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+For n=4m+1 a size k quarter witness forces δ≥|n/(4k)−1| by averaging
+over that subset. The minimum is 1/(4m), since at m+1 the bound is
+3/(4m+4), strictly larger, and each side is monotone. Equality forces
+all m selected entries to coincide. Thus for distinct entries and m>1
+only an infimum is possible. For m=1 equality occurs at (10,6,7,8,9)/40.
+
+Use L₀=A+1 and write C=4U−S>0. The following choice removes the
+rounding step in the original construction. Choose
+
+\[
+ K=100n^2(S+4U+n),\qquad B_0=(2m+1)K+C.
+\]
+
+Use the 2m tags shifted by B₀, and the 2m+1 pads B₀−K+j for −m≤j≤m.
+The entries are distinct, positive, and total 4mB₀+4U since Σj=0.
+Their average is μ=(4mB₀+4U)/n. The largest upward deviation divided
+by μ is bounded by
+
+\[
+ \frac{B_0+S}{\mu}-1
+ \le \frac1{4m}+\frac{nS}{4mB_0}.
+\]
+
+For the downward deviation use
+\[
+ \frac{B_0-K-m}{\mu}\ge
+ \frac{n}{4m}\frac{2m}{2m+1}
+ -\frac{n}{4m}\frac{m+U/m}{B_0}.
+\]
+Indeed K≤B₀/(2m+1), and dividing a nonnegative number at most one
+by 1+U/(mB₀) lowers it by at most U/(mB₀). The leading term is
+1−1/(4m+2). Both error bounds are below 1/(50n²), whereas
+4/(3n)−1/(4m)=(4m−3)/(12mn)>1/(50n²). Hence the normalized list
+belongs to O. Increasing K by a factor 2^h achieves distance below
+2^{-h} above the obstruction with O(h) additional bits.
+
+By §B any quarter witness has size m. One pad already loses K−m>S
+from the offset total, more than all tags can restore. Thus a witness
+uses only tags with raw sum U, and conversely every such choice works.
+This proves the odd parsimonious reduction and the sharp infimum over
+instances admitting a witness (take t=0).
+
+* E. Independent analytic inputs and where they enter
+:PROPERTIES:
+:ID: org:01a26e60-c474-70c1-bee4-52493315917c
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Group equal lengths a_j with multiplicities n_j. An occupation vector
+has 0≤k_j≤n_j. Put λ_k=Σ(n_j−2k_j)a_j and let q_z count vectors with
+λ_k=z. Write D=∏(n_j+1). For a fixed z, use fixed-length binary blocks
+of ceil(log₂(n_j+1)) bits, rejecting out-of-range values. Each vector
+has one encoding. Thus q_{1/2} and q_0 are #P functions. All reductions
+for q_{1/2} land on distinct lengths where it equals N. In general N
+weights each qualifying vector by ∏ binom(n_j,k_j).
+
+- [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §§1, 5–6]] supplies the width formula for H and survival to
+  some order at every signed frequency for X, hence at positive squared
+  frequencies for H. [[file:../C1452/2026-12-12-airy-transfer.md][C1452 §§1, 4–8]] supplies the T width and singular
+  support at 2λ/√(1−λ²), |λ|<1, for the same whitened metric.
+  At our three targets this proves unrestricted singularity iff N>0.
+  Guessing a labelled witness suffices. The restricted reductions already
+  give NP hardness. No unrestricted claim about positivity of C_Y follows.
+- For \(G(s)={\mathbb E}(s-X)^{-1}\), take the minimal homogeneous
+  linear scalar equation over ℂ(s), with M its positive local monodromy
+  about s=1/2 on the full solution space. Ordinary or apparent points
+  have M=I. [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450 §1]] and [[file:../C1454/2026-12-12-even-variation.md][C1454 §1]], under separate verification in
+  [[file:../C1489/index.org][C1489]], give rank(M−I)=q_{1/2}. In odd size M is semisimple with
+  eigenvalues among ±1. In even size (M−I)²=0 and the rank counts
+  size-two blocks. Thus the occupation verifier gives membership and
+  §D gives hardness for the corresponding rank and nonidentity problems.
+  This transfer alone needs the scalar local theorems. It uses neither
+  a global group computation nor any assumption about a selected branch.
+- In contrast, the scalar equation order D−[z^{floor(n/2)}]∏(1+...+z^{n_j})
+  from C1450 is computable by multiplying these polynomials. Every
+  coefficient is at most D≤2^n and the degree is n. In particular,
+  for distinct weights and fixed n the order is constant across the
+  reduction. The local rank can depend on every low bit of the data.
+
+Two checks isolate possible false identifications. With four equal
+weights N=4 and q_{1/2}=1. With (1,2,4,7,14)/28 the only quarters are
+{7} and {1,2,4}. For each law the two absolute stationary constants
+are identical, while the signatures differ by four. Their leading
+coefficients cancel exactly. The analytic inputs still detect a singularity.
+Thus even distinctness alone cannot replace the cardinality argument.
+
+* F. Width, its complement and the factor two
+:PROPERTIES:
+:ID: org:01a26e60-c474-70c1-bee4-5248e95c36a8
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+Width means the least shift span d of an eventual relation
+Σ_{j=0}^d P_j(h)M_{h+j}=0 with P_j∈ℂ[h] and P_0 P_d nonzero.
+For M_h=E H^h and M_h=E T^{2h}, respectively, the imported results give
+
+\[
+ r=(D-q_0)/2=\#\{k:\lambda_k>0\},\qquad
+ r_T=r-1=\#\{k:0<\lambda_k<1\}.
+\]
+
+Complementation gives the first count. Only the all-zero vector has
+λ=1. Both are #P counts by the occupation verifier. Both are positive
+on valid inputs, since a smallest weight is below 1/2. The upper bounds
+2^{n−1} and 2^{n−1}−1 are attained even on F. Add a common integer
+offset larger than 2^n times the raw total to distinct powers of two
+and normalize. A balanced split would require half cardinality and then
+half of an odd raw total, impossible.
+
+For distinct weights the deficit L=q_0/2 counts balanced subsets up to
+complement, with the first label excluded to fix orientation. Here is a
+verifier for L even with repetitions. Guess one sign word per complement
+pair by requiring first sign positive. Accept every zero sum. Otherwise
+orient the word to positive sum by negating it if necessary. Reject
+precisely if in each group of equal weights all minus signs occur before
+all plus signs in input order. There is exactly one rejected pair per
+positive occupation vector, because the positive orientation is unique
+and sorting fixes all positions within a group. Thus the accepted count
+is 2^{n−1}−r. This proves membership without assuming #P is closed under
+subtraction. Any repetition gives D<2^n and hence L>0 automatically.
+
+For hardness first append A+1 to the source of §C, increasing t by A+1.
+This element is forced. Reuse m,A,t for the new parameters, so 2t−A
+equals twice the old target plus one. Form the tags of §C with L₀=A+1.
+Append V=S+1 and V+c with c=2U−S=2t−A>0. All entries are distinct.
+The half total is V+U. A half subset uses exactly one large entry,
+since S<V and U<S. Choosing V asks for U among the tags. Choosing
+V+c asks for S−U and gives exactly their complements. Every such choice
+has size m+1. Thus each original solution contributes one complement
+pair, including when the old target was zero or the entire source sum.
+
+For n=2m+2 add B₀>2^n times the raw total to every entry (one above
+this bound suffices), then normalize. Exactly as in §D a balanced split
+must have half cardinality and the same raw half sum. This is a valid
+F instance. Its deficit equals the source count parsimoniously.
+Positivity therefore gives NP completeness. Computing the count from
+a single raw width uses subtraction from its known maximum. A
+parsimonious mapping into valid raw widths would fail on any zero-count
+source. Even using invalid inputs as zeros would give a polynomial
+satisfiability test by domain recognition. No unconditional separation
+of complexity classes is needed.
+
+* G. Cost of computing a prefix
+:PROPERTIES:
+:ID: org:01a26e60-c474-70c1-bee4-524722ff4688
+:ADDED: [2026-12-13 Sun 00:49]
+:END:
+
+With the cleared integers in §A let R_{i,h}=E|Σ_{j≤i} b_j exp(iθ_j)|^{2h}.
+Start with R_{0,0}=1 and R_{0,h}=0 for h>0. Expanding the two conjugate
+powers kills all terms with unequal new angle exponents. Hence
+
+\[
+ R_{i,h}=\sum_{j=0}^h {h\choose j}^{\!2} b_i^{2j} R_{i-1,h-j},
+ \qquad {\mathbb E}H^h=R_{n,h}/B^{2h}.
+\]
+
+Every summand is a nonnegative integer and R_{i,h}≤B^{2h} by the triangle
+inequality. Through h this takes O(n(h+1)²) arithmetic operations with
+O(1+h log B) bits per operand using Pascal rows and successive powers.
+This is a prefix bound measured in h, with no claim polynomial in log h.
+Likewise counting labelled subsets by integer mass through B takes
+O(nB) additions by including or excluding one label. For occupations,
+convolve once per group with 1+z^b+...+z^{n_j b}, where b=B a_j.
+The sum of the numbers of terms over groups is at most 2n, and counts
+take O(n) bits. The dependence on B is pseudopolynomial. Very small
+relative perturbations can still encode exponentially large B.
+
+No strong hardness, floating-point instability bound, runtime lower
+bound for moment evaluation, or ability to locate a singularity from
+finite samples follows from these exact decision and function results.
