@@ -92,3 +92,38 @@ This task checks the discrete inputs and the prefix calculation.
 It cannot validate stationary phase or the imported recurrence and
 monodromy theorems. It measures neither finite-sample distinguishability
 nor the behavior of a measured physical channel.
+
+* Why the match is exact · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e65-46f0-7628-91fa-878ec820b174
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+An optional identity from the closeout pass, separate from the reviewed
+numerical example at f27d6d822. Let P be any four distinct positive
+integers smaller than c whose sum is 2c. Take Q={c−p : p∈P} disjoint
+from P. Use integer b>256c in the two lists above. Our example takes c=9.
+
+Reflection about c/2 preserves the sum and square sum of P. A reflected
+pair has sum 2c−p_i−p_j, the sum of the other two members of P. The six
+pair sums are distinct. Any equal sums from different pairs would have
+to be disjoint by distinctness, so each would be c, contradicting
+disjointness of P and Q. Three members of either set sum to more than c.
+Thus the same proof gives equal mean power and six balanced subsets for
+both lists, with four versus zero quarter witnesses. The equal width
+and the unequal local ranks follow under precisely the imports above.
+
+One further moment always separates these examples. Write z_i=p_i−c/2
+and J=Σ z_i³. The cube and fourth-power sums of P minus those of Q are
+2J and 4cJ by expansion using Σz_i=0. Consequently
+
+\[
+ {\mathbb E}_B H^2-{\mathbb E}_A H^2
+    =-\frac{(8b-4c)J}{(8b)^4}.
+\]
+
+If J were zero the third elementary symmetric function of the z_i would
+be J/3=0 by Newton's identity. Their monic quartic would be even since
+the first elementary symmetric function is also zero. Its roots would
+then be invariant under negation, forcing P=Q. In the concrete lists
+J=−24, which recovers the earlier difference.

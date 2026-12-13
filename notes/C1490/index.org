@@ -53,3 +53,51 @@ dependencies on C1489.
 Record evidence and limits, independent technical review, dispositions
 and a calibrated editorial brief. Give Opus one concrete example and
 a precise comparison task. Withhold performance and priority claims.
+
+** Private verification · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e65-4702-72b9-86fd-672ad6afab5f
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+[[file:proof.org][Proof A–G]] frozen at beeaa3e53, clarified at e99c4d7d3.
+[[file:fable-review.org][Independent mathematical review and recheck]] at 09676ca2f.
+[[file:brief.org][Proposed exact-counting charter and checklist]] · [[file:guide.org][private applied guide plan]]
+at 8c20f5249 · [[file:opus.org][Opus example and comparison task]] at f27d6d822 with a
+subsequent reflection identity. No manuscript, implementation or export.
+
+Fable found no major issue. Adopted all four clarifications in the
+reviewed proof. F1 in §D separates additional bits per integer from
+those in the full list. F2 in §A encodes fractions as binary pairs.
+F3 in §C bounds the tag parameter length. F4 in §E gives the exact
+perturbation argument with equal-size source lists. The reviewer
+verified all four. This is a proof review only. The charter, proposed
+alias, release placement and any future manuscript remain unapproved.
+
+** Mystery ledger · ej and tt · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e65-4702-72b9-86fd-67297edec649
+:ADDED: [2026-12-13 Sun 00:54]
+:END:
+
+- Settled. On repeated lengths the complement of the width count
+  still has a direct verifier. Orient each nonzero sign pair positively
+  and reject its sorted representative. Section F identifies precisely
+  one rejected pair per positive occupation, including when some
+  groups are balanced. A zero sum bypasses sorting.
+- Settled. The odd-size floor comes from averaging over a quarter
+  subset. The centered arithmetic progression in §D attains arbitrary
+  slack with polynomial bit length. Distinct weights exclude equality
+  for m>1. The exact m=1 endpoint is exhibited.
+- Closeout question. Why do both eight-path lists agree on the mean
+  and all six pair sums? Reflection about the common mean sends each
+  pair sum to its complement. The [[file:opus.org::*Why the match is exact · 2026-12-13][four-offset identity]] extends the
+  match and proves separation at the second power moment by an even
+  quartic test. It was derived after review and remains a private
+  hand calculation outside the frozen claims.
+- No further unresolved inference in the restricted reductions.
+  Unrestricted survival, width and scalar variation remain separate
+  analytic imports identified in §E. Check [[file:../C1489/index.org][C1489]] and citable release
+  locations before carrying the scalar consequences into a manuscript.
+  The [[file:../C1451/2026-12-12-hardness-audit.md][unequal-step comparison]] remains open for priority. No timing
+  conclusion or empirical validation is implied.
