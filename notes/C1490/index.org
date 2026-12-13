@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1490
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e4b-24bb-71eb-ac3b-4ca43f3d13c2
 :ADDED: [2026-12-13 Sun 00:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:46]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1490 — Verify fixed-target counting and singularity complexity near equal weights
 #+date: 2026-12-13
