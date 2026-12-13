@@ -1,0 +1,228 @@
+#+title: C1492 · Bit complexity of reconstruction on the whole bias interval
+#+date: 2026-12-13
+
+* Result
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b9aa9260ce7
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Use the [[file:2026-12-13-rounding.org][rounded block algorithm]]. Given $m\ge1$, rational $0\le a<b\le1$
+with numerators and denominators of at most H bits, and integer
+$P\ge1$, put $B=P+H+\lceil\log_2(m+1)\rceil$. A deterministic
+algorithm uses $(m+1)\operatorname{poly}(B)$ bit operations to
+return a rational count law of worst TV error at most $R+2^{-P}$
+and a bracket of length at most $2^{-P}$ for the exact radius R.
+The bracket can include the worst error of the returned law as
+in the rounded result. This includes all binomial probability and
+block-maximum queries. The output specifies uniform placement
+conditional on the count. No random drawing is required.
+
+It suffices to return answers as integer multiples of $2^{-q}$
+with absolute error at most $2^{-q}$ for $q=O(B)$ in time polynomial
+in B. Round a deterministic rational approximation with error at most
+$2^{-q-2}$ to the nearest multiple, breaking ties downward and
+clipping. Grid arguments have rational representations of $O(B)$
+bits even though the grid cardinality can be exponential in B.
+Testing eligibility at an index is a rational comparison.
+
+* A peaked polynomial with short local expansions
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b99ae57734b
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Take integers $l,r\ge0$, $n=l+r\ge1$, $u=l/n$, and
+\[
+ f(t)=\frac{t^l(1-t)^r}{u^l(1-u)^r},\qquad 0\le t\le1 ,
+\]
+omitting factors of exponent zero. Its maximum is one. We show
+that any subinterval integral with rational endpoints can be evaluated
+within $5\cdot2^{-K}$ in time polynomial in K, the bit length of n,
+and the endpoint lengths, for integer $K\ge3$.
+
+For real $0<x<1$ put $D(x)=-\log f(x)$ and
+$d(x)=\min(x,1-x,|x-u|)$. We have
+\[
+ D(x)\ge\frac{(x-u)^2}{2}
+ \left(\frac l{\max(x,u)^2}+
+       \frac r{\max(1-x,1-u)^2}\right).
+\]
+Integrate $D''(s)=l/s^2+r/(1-s)^2$ from the minimum u with the
+linear Taylor weight. At an endpoint minimum the linear term is
+nonnegative and the absent summand is omitted. Since $d(x)\le x$
+and $d(x)\le|x-u|$, $d(x)\max(x,u)\le 2x|x-u|$, and similarly
+at the other end. Consequently
+\[
+ d(x)^2\left(l/x^2+r/(1-x)^2\right)\le8D(x).
+\]
+For $|y|\le d(x)/2$ taking absolute values in the polynomial gives
+\[
+ \log|f(x+iy)|\le -D(x)+\tfrac12y^2
+              (l/x^2+r/(1-x)^2)\le0.
+\]
+This bound needs no continuation of a complex logarithm.
+
+At a real expansion center s with $d(s)>0$, the disk of radius
+$d(s)/4$ stays inside this region since d is one-Lipschitz.
+Thus on $|t-s|\le d(s)/8$ the Taylor tail from degree K onward
+has magnitude at most $2^{1-K}$. Indeed the coefficient of degree
+j times the disk radius to power j is the jth Fourier coefficient
+of the polynomial on the circle, of modulus at most one. Sum the
+geometric tail.
+
+Split each nonempty segment between successive distinct points
+of $\{0,u,1\}$ at its midpoint. On each half of length L use
+distances from the adjacent outer endpoint. Discard distances
+below $L2^{-K}$. In each remaining dyadic band $[w,2w]$ split
+into eight equal pieces and expand at each midpoint s. Throughout
+the half the distance to the adjacent endpoint equals d. Hence
+$d(s)\ge w$ and the half-width is $w/16$. Intersect the pieces
+with the requested interval, keeping the original centers. The
+discarded length totals at most $2^{-K}$ and $0\le f\le1$. At
+most $32K$ pieces remain.
+
+* Computing coefficients without huge factorials
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b984f7f79b4
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+On each piece write
+\[
+ f(s+h)=f(s)(1+h/s)^l(1-h/(1-s))^r .
+\]
+Compute the coefficients $c_j$ through degree $K-1$ of the last
+two factors' product exactly by the binomial formula. All have
+polynomial bit length. For example the numerator of $\binom lj$
+before division by $j!$ has at most $j\log_2(n+1)+1$ bits. All
+centers and clipped endpoints have polynomial length. Integrate
+the truncated product termwise between these rational endpoints.
+A sum of polynomially many rationals of polynomial length can use
+their product denominator with polynomial length. This applies
+also to adding the pieces.
+
+The exact value $f(s)$ might have an enormous denominator.
+Compute it with a positive binary mantissa and a signed binary
+exponent, rounding down with p significant bits. Evaluate
+$(s/u)^l((1-s)/(1-u))^r$ by repeated squaring, omitting absent
+factors. Round each rational base by integer division with relative
+error below $2^{1-p}$. Unfolding the powers into a product tree
+counts at most $2n$ roundings with multiplicity, including the final
+multiplication. Thus the relative error is at most $2n\,2^{1-p}$
+by the product inequality. Choose $p=K+\lceil\log_2(n+1)\rceil+5$.
+The exponents need polynomially many bits, since their magnitudes
+are at most n times a polynomial in the base lengths and p.
+Only the mantissas are multiplied. No exponentially long shift for
+an intermediate addition is needed.
+
+Replacing $f(s)$ by that rounded value in the truncated product
+costs at most $2^{-K}$ pointwise. Indeed the true truncated polynomial
+has modulus at most two on the piece by the coefficient bound.
+For very small values avoid conversion to a rational with enormous
+denominator. Compute
+\[
+ A=\left\lceil1+\sum_{j<K}|c_j|\right\rceil,\qquad
+ J=K+2+\lceil\log_2 A\rceil.
+\]
+The integer J is polynomial in the data lengths and K. Since $|h|\le1$
+the unscaled truncated product has modulus at most A. When the
+mantissa and exponent give a value below $2^{-J}$, the true $f(s)$
+is below $2^{1-J}$. Replacing it directly by zero costs less than
+$2^{-K}$ pointwise. Otherwise conversion to a rational uses at most
+$J+p+O(1)$ bits because the rounded value is at most one.
+
+The integral error from discarded lengths, Taylor truncation and
+mantissa replacement is at most $2^{-K}+2^{1-K}+2^{-K}$, within
+the promised bound.
+
+* Binomial probabilities
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b973f225fca
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+For $0\le j<m$ the cumulative probability through j is the ratio
+\[
+ F_p(j)=\frac{\int_p^1 f(t)\,dt}{\int_0^1 f(t)\,dt},
+ \qquad l=j,\quad r=m-1-j.
+\]
+Differentiate the cumulative sum as in the [[file:2026-12-13-binomial.org][block proof]], and use
+its values one and zero at the two endpoints. When $m=1$ use
+$f=1$ directly. For $n\ge1$ the denominator is at least $1/(8n)$.
+Move from u toward the farther endpoint by at most $1/(4n)$.
+The factor that decreases has relative base at least $1-1/(2n)$
+because its original base is at least a half. Its power remains
+at least $1/2$ by Bernoulli's inequality. The other factor cannot
+decrease. Integrate over that length.
+
+If numerator and denominator have error at most e and the denominator
+is at least $1/(8m)>2e$, the ratio error is at most $32me$ because
+the true numerator is between zero and the denominator. Choose
+$K=q+\lceil\log_2(m+1)\rceil+14$ in the integral routine. This
+leaves slack for subtracting two cumulative values, multiplying by
+the linear extension factor and rounding only at the end. Empty
+and complete prefixes have exact values before scaling.
+
+* Locating a block maximum
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b96d27495e8
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+The [[file:2026-12-13-binomial.org][derivative formula]] gives the endpoint choices. For an
+interior block $[i,j]$ the maximizing log odds before clipping are
+\[
+ y=\frac{\log\binom{m-1}{i-1}-\log\binom{m-1}{j}}{j-i+1}.
+\]
+It suffices to approximate the maximizing probability within
+$\gamma=2^{-q-6}/m$, since the derivative of a consecutive block
+probability is bounded in absolute value by m. Clip to $[a,b]$,
+which cannot increase the location error.
+
+For $\log(k!)=\sum_{t=1}^k\log t$ group the integers into bands
+$2^d\le t<2^{d+1}$, clipping the final band at k. Expand
+$\log t=\log(3\cdot2^{d-1})+\log(1+x)$ with
+$x=t/(3\cdot2^{d-1})-1$ and $|x|\le1/3$. The tail after degree L
+is at most $2\cdot3^{-L}$. The constant is
+$d\log2+\log(3/2)$. Evaluate these two fixed logarithms with
+$\log z=2\sum_{j\ge0}v^{2j+1}/(2j+1)$ at $v=(z-1)/(z+1)$,
+from the geometric series. Their tails after L terms are bounded
+by $3\cdot3^{-2L}$. Sum the polynomial over every clipped band
+exactly. The integer sums of powers through L follow successively
+by telescoping $(t+1)^{j+1}-t^{j+1}$ and dividing by $j+1$ after
+the lower sums are known. The sums have $O((L+1)\log_2(m+2))$
+bits and all expansion coefficients have polynomial length. Taking
+$L=O(q+\log(m+1))$ with the displayed geometric bounds makes the
+accumulated error below $\gamma/32$ per log factorial. Include
+$\log(0!)=0$. This yields a rational approximation to y within
+$\gamma/4$.
+
+The unconstrained interior maximum lies in $[1/m,1-1/m]$ by the
+mode bounds. Thus $|y|\le\log m$. Evaluate the exponential of its
+rational approximation by Taylor summation. Polynomially many terms
+suffice. After twice the argument magnitude the absolute terms
+decrease by at least a factor two at each step and no individual
+term exceeds $em$ where e here is Euler's number. Stop once twice
+the first omitted absolute term bounds the tail by $\gamma/4$ in
+this decreasing range. Clip the result below at zero and apply
+$z\mapsto z/(1+z)$. This map on nonnegative reals and the logistic
+map on the real line are both one-Lipschitz. The resulting probability
+error is below γ. Arithmetic takes polynomial time on rationals of
+polynomial length. Evaluating the block there and rounding as above
+gives the promised query.
+
+* Accounting and mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26eaa-5d3a-73e9-90bc-0b9540178e1e
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+A direct query could require a sum of m probabilities or the explicit
+construction of a binomial coefficient with Θ(m) bits. Local analytic
+bounds and polynomial sums avoid both. The remaining rounded
+algorithm has $(m+1)\operatorname{poly}(B)$ bit cost, including
+the rational output. The explicit factor m pays for a count table.
+A shorter implicit output might have other complexity. Conservative
+polynomial degrees give no evidence of a practical crossover,
+memory budget or acceleration in a browser.
