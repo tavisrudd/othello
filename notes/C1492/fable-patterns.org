@@ -1,0 +1,120 @@
+#+title: C1492 · Fable referee report on All optimal reconstructions of three lost signs
+#+date: 2026-12-13
+
+* Cold reading and summary of contribution
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a6a2fe4660a
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+I read 2026-12-13-patterns.org at e18797eb4 in isolation, including its
+closing example. The natural reader studies finite statistical decision
+problems. Which fixed joint laws minimize worst total variation distance
+from three independent signs with a common unknown success probability?
+The complete answer fixes both constant masses at 5/12 and imposes the
+same sharp upper bound on each other atom. A subset argument eliminates
+all possible collective constraints. A single biased parameter and its
+reflection then determine the bound. This covers arbitrary dependence
+in the reconstruction, even when the rule violates exchangeability.
+It treats a fixed conditional experiment with no information about the
+parameter. It does not settle reconstruction across strata or larger
+sample sizes.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a6912e08b43
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+The informative step is the separation between certifying a radius and
+characterizing every center. The pure laws and the fair law certify the
+radius, yet miss a restriction on how the interior mass may be placed.
+This yields a compact example where imposing exchangeability would hide
+the smallest support. The result merits inclusion as an exact finite
+example or lemma. I have assessed neither publication priority nor the
+significance of any wider theory.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a68bebcede2
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+1. Lines 36–40. For error at most 7/12 the endpoint tests leave at
+   most 1/6 elsewhere. At the fair law the overlap is at most
+   1/4 + 1/6 = 5/12. Equality forces exhaustion of the sixth and thus
+   both endpoint masses. Attainability follows from the later example.
+2. Lines 42–57. Once neither end alone suffices, the overlap equals
+   1/4 + 3t² + 1/6 minus the sum of the interior excesses. The excess
+   sum is the maximum subset difference, including the empty set.
+   The displayed two-atom lower bound equals
+   7/32 + 2(t−1/8)² + 2t³. Hence even putting the whole sixth on a
+   larger subset would satisfy that subset's inequality.
+3. Lines 59–66. The derivative increases strictly on the half interval
+   and changes sign between 2/5 and 1/2. The larger end probability
+   at the root is below (3/5)³, so the active formula applies there.
+   The singleton bounds are necessary for each orientation and
+   sufficient without any symmetry of Q. At the proposed cap equality
+   is feasible by assigning the balance of the sixth to another atom.
+4. Lines 68–73 and 81–88. Doubling the cap adds an extra nonnegative
+   3t² to the two-atom bound at the minimizer. Thus c ≥ 7/64 > 1/12,
+   while strict improvement over the midpoint gives c < 1/8.
+   The complementary pair works. Uniform placement within counts
+   preserves TV against a law uniform in each count class, since the
+   within-class differences have constant sign. Every split works.
+   The closing counterexample passes the fair law with equality and
+   exceeds the error target at p₀ by exactly 1/8 − c, since its second
+   interior atom has mass 1/24 below p₀(1−p₀)².
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a6753b72534
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+The theorem comes early and the proof makes the potentially troublesome
+subset constraints easy to inspect. The last example explains why one
+needs a new parameter even after deriving a tight lower bound. Keep it
+near the theorem if this argument moves into a longer text.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a66bd8ed262
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+No major comments. Two optional clarifications for a standalone reader
+belong to the author. Define P_p as the product sign law and state
+TV = 1 minus the sum of pointwise minima before line 36. After line 71
+mention the within-count constant-sign argument above. Verify the first
+by recovering the fair-law calculation and the second by summing the
+three equal contributions in each interior count class.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a6518f39593
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+Accept as a private mathematical note. The proof is complete and the
+example explains the gain over count-level analysis. The clarifications
+are expository. A journal decision on a larger manuscript would require
+its context and independent review.
+
+* Separate calibration after the cold verdict
+:PROPERTIES:
+:ID: org:01a26e89-d042-740f-814d-6a64855aa6d1
+:ADDED: [2026-12-13 Sun 01:34]
+:END:
+
+The proposed brief in brief.org targets statisticians designing
+compressed observations and leads with the efficient-score correction.
+The inferred decision-theory reader overlaps that audience. This
+calculation belongs beside the separate decision guarantee. A detector
+reader needs the transition from three recorded firings to the missing
+polarities and the assumption that their common conditional bias ranges
+over the entire unit interval. The brief's TV convention agrees with the
+overlap calculation. In line with its emphasis on quantifiers, keep the
+decoder fixed across p and distinguish this conditional optimum from a
+product bound or an optimum over the entire detector experiment.
+No approved charter or assembled manuscript was available for comparison.
