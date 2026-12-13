@@ -1,0 +1,58 @@
+#+title: C1473 · Portfolio coverage · 12 December 2026
+
+Catalogue order in [[file:../../papers/summary/ABSTRACTS.md][ABSTRACTS.md]], including its nested computational companion. Each link points to the local abstract. D gives the first deposit number under 10.5281/zenodo. for the hosting repository. P means pending. A means abstract/metadata only, T means partial, with theorem or passage in the report. Each last column is my assessment.
+
+| # | Local paper | Deposit | Read | Use or limiting condition |
+|---+---+---+---+---|
+| 1 | [[file:../../papers/summary/ABSTRACTS.md::21][cubic-stabilization-m1]] | D21909944 | A | Hodge obstruction survives embedding into C. No converse descent for rationality. |
+| 2 | [[file:../../papers/summary/ABSTRACTS.md::35][cubic-stabilization-irrationality]] | D21937491 | A | Potential toric ranks already separate arithmetic fibres. Try conductor statistics only with a new counting target. |
+| 3 | [[file:../../papers/summary/ABSTRACTS.md::45][cubic-theta-notes]] | D25111798 | A | Working notes. Bitangent fields could track branches, but descent of the theta jets needs proof. |
+| 4 | [[file:../../papers/summary/ABSTRACTS.md::55][cubic-stabilization-m1 / six-axis-cubic-pencil]] | D21909944 | A | Geometric minimal classes give no field of definition of a decomposition of the diagonal. |
+| 5 | [[file:../../papers/summary/ABSTRACTS.md::65][cubic-gluing-resolvent]] | D22051121 | A | Cyclic root cover supplies cyclic cubic fields. A fixed rational map needs comparison with classical generic cubics. |
+| 6 | [[file:../../papers/summary/ABSTRACTS.md::75][cm-divisor-threshold]] | D24785810 | T | Ramification predicts ordinary product defects given rational Tate comparison. Divided powers still need cycles. |
+| 7 | [[file:../../papers/summary/ABSTRACTS.md::87][elliptic-integral-hodge]] | D24770028 | T | Integral Tate classes, arbitrary divisibility defects, descent test in §3. |
+| 8 | [[file:../../papers/summary/ABSTRACTS.md::99][blown-up-theta-lattice]] | D22036586 | A | Orders two and three point to integral nearby cycles. Need an arithmetic model at bad reduction. |
+| 9 | [[file:../../papers/summary/ABSTRACTS.md::111][discrepancy-one-flips]] | D21924799 | A | Complex asymptotic normalization alone supplies no integral Frobenius. |
+| 10 | [[file:../../papers/summary/ABSTRACTS.md::123][hodge-atom-marker-ledger]] | D22036391 | A | Formal operation laws require an arithmetic realization functor. |
+| 11 | [[file:../../papers/summary/ABSTRACTS.md::133][cubic-stabilization-m1 / cubic-framed-monodromy]] | D21909944 | A | Conditional monodromy refinement has no independent arithmetic input. |
+| 12 | [[file:../../papers/summary/ABSTRACTS.md::145][sym3-griffiths-cofinite]] | D24956773 | A | Bounded-degree j control could feed uniformity questions. No effective exceptional list. |
+| 13 | [[file:../../papers/summary/ABSTRACTS.md::155][sym5-fano-selmer]] | D24802772 | A | Single rank-two benchmark for motivic leading terms. Higher-twist nonvanishing needs new input. |
+| 14 | [[file:../../papers/summary/ABSTRACTS.md::169][sym5-fano-heights]] | D24852206 | A | A two-adic volume discrepancy is a target, not evidence for exact equality. |
+| 15 | [[file:../../papers/summary/ABSTRACTS.md::181][sym5-fano-family]] | D24882644 | T | Simultaneous Mordell–Weil and symmetric fifth lower bounds in §1. |
+| 16 | [[file:../../papers/summary/ABSTRACTS.md::191][sym5-griffiths-tower]] | D24886194 | A | Monomial representations are useful for twisted Selmer lower bounds subject to seed. |
+| 17 | [[file:../../papers/summary/ABSTRACTS.md::201][sym5-griffiths-all-depth]] | D24990696 | A | Conditional all-depth maps supply separate Artin twists. Check coefficient primes before combining. |
+| 18 | [[file:../../papers/summary/ABSTRACTS.md::211][sym5-griffiths-density]] | D24909206 | A | Thin families already treated. Height ordering cannot be changed to conductor without estimates. |
+| 19 | [[file:../../papers/summary/ABSTRACTS.md::221][sym5-griffiths-exceptional]] | D24942645 | A | Gonality gives finite bad sets. Effective descent would be inbound. |
+| 20 | [[file:../../papers/summary/ABSTRACTS.md::231][sym5-griffiths-certificates]] | P | A | Pending. Avoid the coded specialization problem on C1472. |
+| 21 | [[file:../../papers/summary/ABSTRACTS.md::241][sym5-griffiths-level3]] | D24955035 | A | Elliptic covers are concrete descent targets. See advances comparison. |
+| 22 | [[file:../../papers/summary/ABSTRACTS.md::251][optimal-selmer-fields]] | D24989955 | T | Exact least degrees for split subtori in §4. |
+| 23 | [[file:../../papers/summary/ABSTRACTS.md::261][sym5-fano-second-fibre]] | D24886284 | A | Second numerical benchmark needs local factors, heights and vanishing. |
+| 24 | [[file:../../papers/summary/ABSTRACTS.md::271][sym3-bst-comparison]] | D24886220 | A | Symmetric cube benchmark still conditional. No forced central zero. |
+| 25 | [[file:../../papers/summary/ABSTRACTS.md::283][sunset-order]] | D25128650 | A | Recurrence may feed congruences. Differential order alone gives no integral recurrence modulo p. |
+| 26 | [[file:../../papers/summary/ABSTRACTS.md::293][sunset-monodromy]] | D25133023 | A | Full geometric group suggests Frobenius tests after comparison. |
+| 27 | [[file:../../papers/summary/ABSTRACTS.md::303][sunset-monodromy / sunset-congruence]] | D25133023 | T | Five-edge congruence theorem gives exact finite quotients in §5. |
+| 28 | [[file:../../papers/summary/ABSTRACTS.md::315][skewness-distribution]] | D25112672 | T | Thin orthogonal example, compare geometric and arithmetic closure in §5. |
+| 29 | [[file:../../papers/summary/ABSTRACTS.md::325][skewness-k3]] | D25111167 | T | Discriminant −120 suggests inert-prime trace test. CM identification leaves a twist. |
+| 30 | [[file:../../papers/summary/ABSTRACTS.md::335][skewness-peaks]] | D25141298 | A | Rare-event asymptotics need an arithmetic counting measure. |
+| 31 | [[file:../../papers/summary/ABSTRACTS.md::347][clebsch-rigidity]] | D21652793 | A | Single-field decoder gives no density over varying primes. |
+| 32 | [[file:../../papers/summary/ABSTRACTS.md::359][clebsch-rigidity / computational companion]] | D21652793 | A | Field-order uniqueness explicitly cuts off a varying-prime family. |
+| 33 | [[file:../../papers/summary/ABSTRACTS.md::369][clebsch-factorization]] | D21682218 | A | Two exceptional orbits constrain finite moments. See the cubics below. |
+| 34 | [[file:../../papers/summary/ABSTRACTS.md::383][clebsch-passages]] | D21682516 | A | Square class of 5J₀ detects splitting. Distribution needs a family avoiding square pullbacks. |
+| 35 | [[file:../../papers/summary/ABSTRACTS.md::397][chordal-conference-reconstruction]] | D21895531 | T | Golden pair gives quadratic splitting outside bad primes. Fixed √5 makes this routine. |
+| 36 | [[file:../../papers/summary/ABSTRACTS.md::407][icosahedral-cubic-pencil]] | D25031480 | A | Pencil sections and presentation divisibility in §1. |
+| 37 | [[file:../../papers/summary/ABSTRACTS.md::417][conference-cut-spectra]] | D21766748 | A | Paley specialization might measure character correlations, but two spectral moments do not bound incomplete sums. |
+| 38 | [[file:../../papers/summary/ABSTRACTS.md::429][conference-noise-metastability]] | D24986562 | T | Real diffusion time has no supplied local-field analogue. |
+| 39 | [[file:../../papers/summary/ABSTRACTS.md::439][clebsch-cubic-phase]] | D22666173 | A | Exact additive derivatives and Fourier moments in §5. |
+| 40 | [[file:../../papers/summary/ABSTRACTS.md::451][high_weight_grs_cosets]] | D21682070 | T | Sharp local sums of powers in §2. |
+| 41 | [[file:../../papers/summary/ABSTRACTS.md::465][arcs_complete_outside_conic]] | D21682568 | A | Incidence ceilings need an arithmetic family of point sets to improve a sieve. |
+| 42 | [[file:../../papers/summary/ABSTRACTS.md::477][secant_hyperplane_defects]] | D22556907 | A | Admissible sections constrain complete caps. General arithmetic subsets lack completeness. |
+| 43 | [[file:../../papers/summary/ABSTRACTS.md::487][integral_secant_arcs]] | D22087680 | A | Line-code congruences exploit characteristic. No lift of the equality case supplied. |
+| 44 | [[file:../../papers/summary/ABSTRACTS.md::497][q13-passant-code]] | D21783971 | A | Reconstruction at 13 constrains one finite scheme. |
+| 45 | [[file:../../papers/summary/ABSTRACTS.md::511][symplectic-graph-reconstruction]] | D25136069 | T | Witt versus dual numbers can read ramification truncated at length two. |
+| 46 | [[file:../../papers/summary/ABSTRACTS.md::521][continuation-graph-rigidity]] | D22651106 | A | Reconstructs a number field abstractly, without identifying a preferred place. |
+| 47 | [[file:../../papers/summary/ABSTRACTS.md::531][m0n-forgetful-rigidity]] | D24607949 | T | Recovers the absolute Galois action from an abstract configuration graph in §5. |
+| 48 | [[file:../../papers/summary/ABSTRACTS.md::545][equivariant-robust-completion]] | D22051736 | A | Degree-two closed points with incidence exclusions. No height bounds over number fields. |
+| 49 | [[file:../../papers/summary/ABSTRACTS.md::557][punctured-conic-reconstruction]] | D25141308 | A | Embedding test in characteristic two detects a finite constant subfield. |
+| 50 | [[file:../../papers/summary/ABSTRACTS.md::569][ame_lu]] | D21681857 | A | Unitary rigidity lacks an arithmetic orbit or height. |
+| 51 | [[file:../../papers/summary/ABSTRACTS.md::583][mds_css_transversal_groups]] | D21766798 | A | Cross-ratio subfield controls a finite group. The code conductor is unrelated to an Artin conductor. |
+| 52 | [[file:../../papers/summary/ABSTRACTS.md::595][compositional-recovery]] | D22051904 | A | Witness composition needs actual arithmetic local conditions before descent can use it. |

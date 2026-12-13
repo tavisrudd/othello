@@ -52,3 +52,5 @@ Separate direct applications, plausible extensions and analogies.
 Rank by mathematical payoff, originality risk and cost to verify.
 Include a coverage record, negative findings and one recommended next move.
 Leave manuscripts, mirrors, other cards and sequencing unchanged.
+
+[[file:2026-12-12-number-theory.org][Number theory applications]] · [[file:coverage.org][Coverage of 52 manuscripts]]

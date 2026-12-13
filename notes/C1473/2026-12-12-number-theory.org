@@ -1,0 +1,120 @@
+#+title: What can a number theorist use? · C1473
+#+date: 2026-12-12
+
+* Recommendation
+
+Start with the two sections in §1. A group-law identity answers the generation question in =icosahedral-cubic-pencil= negatively. It also connects two kinds of rank in =sym5-fano-family=. The strongest result outside arithmetic geometry is §2, an exact Waring number over a discrete valuation ring. Its lower bound uses two digits.
+
+[[file:coverage.org][Coverage and deposit evidence]] counts 52 manuscripts at =68be0afba=, 51 with a first-deposit link and one pending (=sym5-griffiths-certificates=, also identified as awaiting release in [[file:../main/sequence.org::5][main]]). There are 51 level-three headings plus a level-four companion in =papers/summary/ABSTRACTS.md=. Repository DOIs can repeat. This is catalogue status, including public working notes, without an independent DOI or version audit. I excluded the separate C1472 coded sign and genus problem. Ergodis is software.
+
+Read depth is zero complete research papers, one complete internal briefing, and the partial or abstract/metadata reads in the table and source notes. I checked selected statements and their applicability, without replaying certificates. The deductions below are mine, subject to the cited inputs. Risk measures how easily existing theory could supply the same conclusion. No priority verdict.
+
+| Rank | Question and audience | Status | Payoff | Overlap risk | Verification cost |
+|------+-----------------------+--------+--------+--------------+-------------------|
+| 1 | Which points generate, and can ordinary and motivic ranks grow together? Elliptic surfaces and Selmer groups | Direct | High | Medium, elementary law but specific cycles | Low for identities, medium for exact lattice |
+| 2 | How many pure powers over a local ring? Local Diophantine solubility and apolarity | Direct | High | Medium, classical secants and lifting | Low |
+| 3 | How far do integral Tate classes escape products? Integral cycles and isogeny lattices | Direct after defining Hom, descent partly open | High | High for comparison, lower for exact defect examples | Low to medium |
+| 4 | How much base change buys split rank? Algebraic tori | Direct | Medium | High, exact change of representation | Low |
+| 5 | Which finite quotient tests Frobenius? Arithmetic monodromy | Extension | High | Medium | High, requires an integral comparison |
+
+* 1. Two elliptic points hiding in a cubic pencil
+
+** The calculation
+
+Use [[file:../../papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex::594][eq:Rz]], [[file:../../papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex::847][the two sections]], =thm:torsor= and [[file:../../papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex::933][cor:specialization]]. Work first over Q(h), with z=h², d=z−5, and
+  R_z : y²=x³−27d²(z+3)(z+27)x+54d³(z+27)(z²+18z−27).
+Write P=P₁(h)=(3d(z−12h−9),−108hd²) and P'=P₁(−h).
+The addition slopes for P with P' and −P' are 3d and 0 respectively. Thus
+  Q=P+P'=(3d(z+3),−108d²),
+  D=P−P'=(−6d(z−9),108hd²).
+Adding P' to Q has slope 3d(h+1)/(h−1), giving
+  x(Q+P')=3d(h−3)(h³+h²+19h+3)/(h−1)²,
+  y(Q+P')=864hd²/(h−1)³.
+In particular P₂=−P−2P'=−D−3P'. These are generic identities of sections. At h=1 the pole gives O as in the source.
+
+Both Q and D have infinite order. At either geometric place h²=−27 the coefficients of x and 1 have valuation one. An integral point reducing to the cusp would have x,y of positive valuation, impossible by the constant term. Every section thus specializes into the smooth additive group of the cuspidal cubic, including the origin for a nonintegral section. Its reduction kernel is the formal group, torsion-free in residue characteristic zero by the linear term of multiplication by n. Hence even geometric generic torsion is zero. The involution h ↦ −h fixes Q and negates D, so they are independent. Consequently so are P,P'.
+
+This resolves one of the [[file:../../papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex::1176][closing questions]]. The pair P₁,P₂ misses P' by index exactly two inside ⟨P,P'⟩. It cannot generate R_z(Q(h)), regardless of its full rank. The presentation torsor tests D up to sign since [3]=φ̂φ. After specializing to a nonzero rational h, D is in φ̂E_z(Q) exactly when the cubic has a rational root, equivalently
+  h=(5−9ρ²)/(ρ(ρ²+3)) for some rational ρ ≠ 0.
+This is a test on a specific point. A nonsplit fibre alone would not prove positive rank. The parameters h admitting a root number O(H^(2/3)) up to multiplicative height H by the degree-three height law (coprime homogeneous forms bound the cancellation by their resultant). The exponent is sharp by bounded fibres.
+
+** What transfers to twists and Selmer groups
+
+The source gives φ from R_z to E_z of degree three. In [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::992][sym5-fano-family, § on the z-line]], w=729/z and δ=(5z−729)/(z−5), and R_w is isomorphic to the twist E_z^δ. Thus the trace point Q(z) and its reciprocal Q(w) give nontorsion points respectively on E_z and E_z^δ over Q(z). On the cover u²=δ they belong to opposite eigenspaces. This proves rank at least two on the u-line over Q(u). Nonconstant j follows from [[file:../../papers/icosahedral-cubic-pencil/icosahedral_cubic_pencil.tex::612][prop:hauptmodul]].
+
+By specialization [S], omitting finitely many rational parameters suffices for those Mordell–Weil lower bounds. Combine with the paper's computer-assisted [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::64][thm:family-selmer]] and [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::1010][thm:zline]].
+
+- For rational u of height ≤ H, outside O(H^(3/2) log H) exceptions, E_u(Q) has rank ≥ 2 AND the Bloch–Kato group for Sym⁵ V₇(E_u)(−2) has dimension ≥ 2. On u in 7+11155 Z the latter holds throughout, the former cofinitely. Example of the boundary: u=7 is covered by the cycle test alone.
+- For rational z with the same size of exceptional set, E_z and E_z^δ each have a rational point of infinite order AND a nonzero class for the corresponding symmetric fifth. Over Q(√δ) both lower bounds are two. The twist varies with the curve.
+- There is also the anti-invariant D at z and at w. Since w/z=(27/z)², these give points in the z and zδ twist spaces. Thus all four twists by 1,z,δ,zδ have positive rank for all but finitely many rational z by [S] applied to each descended section. When the square classes are independent the biquadratic field gives rank ≥ 4. We have only two symmetric-fifth classes here.
+
+First attack for a follow-up: compute the Shioda pairing of P,P' and bound the rational rank separately in the invariant and anti-invariant parts. At z=0,∞,5,−27 the discriminant and j suggest I₁,I₃,I₀*,II. Verify minimality and component hits first. A third independent section, or a divisible primitive combination, would immediately defeat the stronger basis conjecture. A specialization lower bound alone cannot finish this. No assertion of generation by P,P', no analytic-rank inference.
+
+* 2. From Reed–Solomon syndromes to an exact local Waring number
+
+Let O be a complete discrete valuation ring with uniformizer π and finite residue field of order q and characteristic p. Take odd d ≥ 5 with p>d, gcd(d,q−1)=1. Set r=d+1=2m and assume q ≥ 6r−16+floor(2√(6r−18)). For integral binary forms of degree d, count summands L(X,Y)^d with L integral linear, no scalar weights.
+
+- The maximum minimum length for primitive forms is d.
+- The maximum over all forms is d+1. Already modulo π² the same two maxima hold.
+
+Input: [[file:../../papers/high_weight_grs_cosets/sections/01-introduction.tex::26][high_weight_grs_cosets, thm:main]], s=0. In binomial coordinates the power vectors are exactly the normal rational curve. All binomial coefficients are units. Nonzero residue scalars are dth powers. Thus each nonzero reduction is a sum of k ≤ d powers at distinct projective directions, and a conjugate-secant interior point requires d. When k<m append m−k pairs L^d+(−L)^d using fresh directions. This costs 2m−k ≤ d terms in total. For zero reduction start with m pairs, costing 2m.
+
+The Jacobian of the sum has columns dL^(d−1)X and dL^(d−1)Y. The annihilator in the dual binary forms has a double zero at each chosen direction, also at infinity in its own chart. Since 2m>d the annihilator vanishes. Fix spare variables and lift an invertible minor digit by digit. This proves both upper bounds, and residue reduction gives primitive sharpness.
+
+For the other lower bound take α in F_(q²) outside F_q and let C be the sum of the powers at (1,α) and (1,α^q). Lift C arbitrarily and target π times that lift. Suppose at most d terms suffice modulo π². Group primitive terms by their reduced direction. Independence of ≤d distinct Vandermonde columns forces cancellation within every group, so each group has at least two terms. Terms reducing to zero disappear modulo π². Dividing by π and reducing leaves C in the sum of the tangent planes to the affine power cone at ≤m−1 rational directions: lift one representative per group, expand the terms about scalar multiples of it, and retain the constant and linear terms. This includes any carry in the scalar sum.
+
+That is impossible. Multiply the squared linear factors vanishing at these directions, padding to degree d−2 with rational linear factors. Call the result G. Both XG and YG kill every such tangent plane. Evaluating on C would force G to vanish at both conjugate points by the nonsingular two-by-two evaluation matrix. A split rational product cannot do this. In particular the unrestricted upper bound uses just lifting and this obstruction. The coding theorem is essential here for the primitive upper bound.
+
+Small decisive test: d=5, q=29, threshold 28. Take C=(X+√2Y)^5+(X−√2Y)^5 since 2 is nonsquare. Over Z_29, C costs five and 29C costs six, distinguishable modulo 841. Check next whether the primitive maximum stays five when the scalar power map is not onto, beginning with q=31. One cannot absorb arbitrary scalar coefficients there. Fractional coefficients, unrestricted linear forms over the fraction field and small-characteristic divided powers are different problems.
+
+* 3. Integral Tate classes with specified defects
+
+For products A of elliptic curves over a number field K let T_ℓ be the union of open-subgroup invariants in H^{2k}_ét(A_Ḱ,Z_ℓ(k)). Use [L] for rational Tate in every degree after every finite extension. The comparison is exact integrally as lattices: the rational union is precisely the rational Hodge span tensored with Q_ℓ (divisor classes are defined over finite extensions and generate rationally). Intersect with integral cohomology under Betti–étale comparison. Cohomology is free and the integral Hodge lattice saturated. In particular taking this intersection does not saturate the smaller subgroup generated by products of integral divisors.
+
+[[file:../../papers/elliptic-integral-hodge/sections/05-all-degrees.tex::242][elliptic-integral-hodge, prop:abelian-generation]] and [[file:../../papers/elliptic-integral-hodge/sections/01-introduction.tex::37][thm:four-curve-powers]] give cycles over a single finite extension K' defining all geometric homomorphisms among the factors. Indeed any complex abelian subvariety is the image of an integral multiple of a rational idempotent by complete reducibility. Hom is unchanged on extending algebraically closed fields in characteristic zero. Thus the subvariety descends to K'. For every ℓ the cycle map with Z_ℓ coefficients onto T_ℓ works in codimension or dimension ≤4, in all degrees for non-CM geometric multiplicities ≤9, and in all degrees on powers of a product of four curves. Over K itself corestriction works on K-invariants if ℓ does not divide [K':K]. For non-CM factors only, Hom lattices between pairs have rank ≤1 so K'/K may be taken multiquadratic. This gives descent at every odd ℓ.
+
+A concrete test for integral-cycle specialists: fix a non-CM elliptic curve over Q, take four distinct cyclic order-ℓ quotients for ℓ≥3 and extend the field to define all Hom. Between any pair the least isogeny degree is ℓ² (compose through the center, degree one would identify kernels by rank-one Hom). Hence the formula in =thm:four-curve-powers= gives ρ_ℓ=1 and D=ℓ. The multilinear Tate quotient by divisor products is cyclic of order ℓ, filled by one projected abelian surface. On equal nth powers the total quotient has exponent ℓ^n. Even the [[file:../../papers/elliptic-integral-hodge/sections/06-tree-criterion-and-fixed-prime-generators.tex::452][cor:unbounded-order]] construction works arithmetically: start with that algebraic E and realize its finite-index slot lattices by isogenies over finite extensions. The defect there survives products of lower positive degrees.
+
+The genuine remaining test is descent at two. Twist four mutually isogenous non-CM factors with product of the four sign characters trivial but some pair characters nontrivial. Test whether the primitive invariant projection has a K-cycle representative. Averaging can lose a factor two. This is separate from the known one-cycle result [B] and from failure of integral surjectivity [M]. For [[file:../../papers/cm-divisor-threshold/sections/threshold.tex::18][cm-divisor-threshold, thm:all-degree-threshold]], given rational Hodge/Tate comparison the same intersection transfers the exact test k≥ℓ and some e_v≥ℓ for the maximal-order full-group hypotheses there. It does not make a divided power an algebraic cycle.
+
+* 4. Exact splitting cost for norm tori
+
+For arithmetic groups and rationality of tori, let F/K have degree n, M/F be quadratic and T=Res_{F/K} Res¹_{M/F} G_m. Suppose the normal closure has full permutation action C₂^n ⋊ H on the n conjugate pairs of embeddings. The cocharacter lattice has basis differences within pairs. Its invariant rank over L is the dimension of a maximal L-split subtorus, since the fixed lattice is saturated. By [[file:../../papers/optimal-selmer-fields/optimal_selmer_fields.tex::63][optimal-selmer-fields, thm:general]] the minimum [L:K] for split rank ≥r is 2^r times the minimum pointwise r-stabilizer index in H. No Selmer detector is needed. For H=S_n this is 2^r n!/(n−r)!, even allowing fields outside the closure. With transitive H a normal subgroup fixing a nonzero vector fixes the span of its translates, hence everything by independent signs. A Galois L giving rank one or more must contain the closure.
+
+Smallest test n=2: a quartic pair field with dihedral closure of order eight needs degree four for one split direction, eight for both. If M is obtained by composing F with one independent quadratic K-field, that quadratic field already gives the invariant sum. Check the full sign group before using the bound. This changes the arithmetic question but requires essentially no new group theory.
+
+* 5. Other transfers and failures
+
+- Arithmetic monodromy. [[file:../../papers/sunset-monodromy/five.tex::1][sunset-monodromy, sunset-congruence, th:five]] gives level 48 for five positive masses with distinct subset sums on the full middle lattice modulo torsion. Thus every modulus coprime to 6 gets full symplectic image by integral symplectic reduction and CRT. At 3 the source gives a fixed vector. For masses 1,2,4,8,16 first exhibit a smooth model over a momentum open and identify the same integral subsystem étale locally at 3 and 5. The fixed line would be arithmetic-stable by normality of geometric monodromy, but Frobenius can scale the vector. Full geometric image at 5 would force full arithmetic image inside each attained multiplier coset. No Frobenius distribution is proved here. [[file:../../papers/skewness-distribution/seven.tex::9][skewness-distribution, thm:seven]] gives the control case where congruence data can hide thinness. In [[file:../../papers/skewness-k3/main.tex::107][skewness-k3]] the imported lattice diag(6,20) suggests testing trace zero at good inert primes for Q(√−30). Need the descended transcendental representation and twist before identifying a modular form.
+- Additive Fourier analysis. [[file:../../papers/clebsch-cubic-phase/sections/01-trades.tex::180][clebsch-cubic-phase, prop:conic-input]] gives the quartic and octavic cubics over 7 and 11. [[file:../../papers/clebsch-cubic-phase/sections/02-spectrum.tex::22][thm:hessian and prop:spectra]] give the derivative Fourier supports and the computer-assisted rank counts N_r. For f=e_p(F) and normalized averages, ||f||_{U²}⁴=||f||_{U³}⁸=p^(−k) Σ N_r p^(−r). Indeed the squared mean of each derivative is p^(−r), and its U² fourth power is the sum of p^r fourth powers of p^(−r/2). Thus the two common values are 78835/1977326743 and 7151076991/11^19. This is a benchmark for analytic rank, with no uniform cancellation theorem in p.
+- Reconstruction. [[file:../../papers/m0n-forgetful-rigidity/m0n_forgetful_rigidity.tex::115][m0n-forgetful-rigidity, thm:main]] over Q̄ gives Aut(G_n)=S_n × G_Q for n≥5. With pointwise convergence the field factor has its usual topology by normalizing three marks and varying the others. It is the centralizer of the given permutation factor. Recovering that factor intrinsically needs a separate argument. [[file:../../papers/symplectic-graph-reconstruction/reconstruction.tex::210][symplectic-graph-reconstruction, ring models and thm:iso]] distinguishes the length-two reductions for unramified and ramified local fields with fixed finite residue field (use the paper's rank ≥3 range). Higher ramification indices all give dual numbers at this depth.
+
+* What the advances briefing changes
+
+Read [[file:../recent-advances-in-math.org][recent-advances-in-math.org]] in full, including its techniques index. All underlying announcements here are secondary only via the indicated entries. I use them to ask questions and retain their reported uncertainty. No result above depends on their verification.
+
+| Entry | Direction | Ranking decision |
+|-------+-----------+------------------|
+| [[file:../recent-advances-in-math.org::30][1.1]] and [[file:../recent-advances-in-math.org::489][4.2]] | Outward control family | Their rank-stability problem elevates §1. Our δ extension forces growth, excluding this family as stable witnesses on that cover. No H10 implication. |
+| [[file:../recent-advances-in-math.org::308][2.6, 002 and 006]] | Compare quantifiers | Even granting the low-corank BSD and Goldfeld claims, the moving z family is outside a fixed-curve twist average. Rank ≥2 rules out a low-corank shortcut on the u-line. Neither claim treats the symmetric fifth. |
+| [[file:../recent-advances-in-math.org::324][2.6, 032]] and [[file:../recent-advances-in-math.org::383][2.9.1, 382]] | Inward if established, outward stress test | Rational CM algebraicity and general Mumford–Tate would widen inputs. They cannot see the integral indices in §3. Product elliptic comparison already suffices. The briefing excludes the general period-orbit and Mumford–Tate claims from comparator scope. |
+| [[file:../recent-advances-in-math.org::207][1.6]], [[file:../recent-advances-in-math.org::131][1.4]] and [[file:../recent-advances-in-math.org::420][2.9.2, 383]] | Inward | Conditional algorithms, statement-only announcements and claimed effective Vojta have different status. They might bound points in sym5-griffiths-level3 after explicit model and exception checks. That reverses the requested direction and lowers the priority here. |
+| [[file:../recent-advances-in-math.org::67][1.3]] and [[file:../recent-advances-in-math.org::438][2.9.3, 384]] | Inward only | Dedekind rather than Dirichlet scope matters to effective nonabelian Frobenius searches. Neither supplies geometric comparison in §5. Locating possible Artin poles would not remove them. |
+| [[file:../recent-advances-in-math.org::44][1.2]] and [[file:../recent-advances-in-math.org::479][4.1]] | Rejected analogies | A finite conference spectrum lacks a Weil explicit formula. Products of elliptic curves lack a generic big irreducible residual surface representation. Neither moves up. |
+
+* Evidence notes
+
+Internal T entries are partial source reads at the linked passages above. All other papers are abstract/metadata only through the local summary. The web checks used positive comparisons only. No forward-citation or absence search, no MathSciNet, no fetched files or cache writes. Web passages below were inspected as indexed text. No conclusion depends on a search miss.
+
+- [S] [[https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=468][Hindry–Silverman, C.20, Theorem 20.3]], partial via web, linked copy p.457, statement for nonconstant j, number field and curve. Original specialization paper secondary only via this statement.
+- [L] [[https://msp.org/ent/2022/1-1/ent-v1-n1-p03-p.pdf#page=5][Li–Zhang, A note on Tate's conjectures for abelian varieties]], partial via web, published version §2 p.43 proof of Theorem 1.3, including its rational divisor-generation discussion. Underlying Mumford–Tate input secondary only there.
+- [B] [[https://arxiv.org/abs/2202.05230v2][Beckmann–de Gaay Fortman]], partial, cached arXiv:2202.05230 v2, introduction around Theorem 1.6 and its consequences for Jacobians, SHA-256 ab63a64cc5be9444c4eb36609f4831e662e0f95b19e9be07d5ddb5d7d82f9fbc.
+- [M] [[https://arxiv.org/abs/2509.06707v1][Milne]], partial, cached arXiv:2509.06707 v1, opening definition and theorem, SHA-256 c88922beb8d73b3e8ca899c67c36adfec1ca309ef147f27c4c0b58739fc6c1cc. Failure of integral Hodge implies failure over some finite extension. No converse used.
+
+* Mystery ledger
+
+Closeout (ej + tt). Reverse the question in §2. How badly can reduction underestimate length? The same obstruction settles the extremal primitive gap. Take X^d+πC. With ≤d−1 terms the reduced direction X must occur by independence after adjoining X to the list. All other directions occur at least twice. There are ≤m−1 directions altogether. Subtract X^d in its own group and repeat the tangent argument. Thus this primitive form costs d although its reduction costs one. The jump d−1 is largest possible. Conversely if the residue length is ≥m, the minimal representation already lifts with unchanged length. Intermediate strata and the nonsurjective power map remain the precise local gaps.
+
+- The missing factor two in the section lattice is settled. Under the involution the pair Q,D has a half-sum P, while the given pair P,P₂ misses P'. The geometry selecting the presentation section and saturation of ⟨P,P'⟩ still require the pairing and component test of §1.
+- Rational comparison does not account for the ℓ^n divisor defect. The four quotient curves settle existence at odd ℓ. Integral descent at two still needs the signed-twist test in §3.
+- Exact split cost has no remaining mystery under full signs. Geometric versus arithmetic monodromy needs the model and multiplier test in §5. No separate incidental lead or new allocation.
