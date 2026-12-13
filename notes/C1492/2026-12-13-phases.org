@@ -1,0 +1,97 @@
+#+title: C1492 · How many alternatives determine the normal radius?
+#+date: 2026-12-13
+
+* The integer structure
+:PROPERTIES:
+:ID: org:01a26e95-e619-7281-8a2e-e15d98dfe943
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+Write $f(x)=2\Phi(x)-1$, where Φ is the standard normal distribution
+function. Put $c=\sqrt{2/\pi}$, so $f'(x)=c\exp(-x^2/2)$. The
+[[file:2026-12-13-radius.org][critical reconstruction curve]] at $z>0$ is the greatest of
+\[
+ R_k(z)=\frac{k}{k+1}f(z/k),\qquad k=1,2,\ldots .
+\]
+Each k counts gaps between $k+1$ equally spaced alternatives.
+Every positive integer wins on a nonempty open interval. The
+winners change in order, two adjacent integers tying at each
+transition. Given z, one scalar equation reduces the calculation
+to at most two integer candidates.
+
+Indeed set $x=z/k$ and allow real k temporarily. The objective is
+$zf(x)/(z+x)$. Its derivative in x has the sign of $z-G(x)$, where
+\[
+ G(x)=f(x)/f'(x)-x,\qquad G'(x)=x f(x)/f'(x).
+\]
+The function G increases strictly from zero to infinity. Write
+$u=G^{-1}(z)$. The integer maximizer is among the floor and ceiling
+of $z/u$, dropping zero. The function $z/u=G(u)/u$ increases
+strictly from zero to infinity because
+\[
+ G(u)/u=\int_0^1\bigl(\exp((1-v^2)u^2/2)-1\bigr)\,dv .
+\]
+In particular each integer k is the strict winner at the z where
+$z/u=k$.
+
+Between successive such points, only k and $k+1$ can win. The
+ratio $R_{k+1}/R_k$ increases strictly. Up to a positive constant
+it equals
+\[
+ \frac{\int_0^{k/(k+1)}e^{-x^2v^2/2}\,dv}
+      {\int_0^1 e^{-x^2v^2/2}\,dv},\qquad x=z/k.
+\]
+Its logarithmic derivative in x is x times the difference of the
+weighted means of $v^2$ on the full and shorter intervals, strictly
+positive. Hence there is exactly one transition $z_k$ between them.
+The envelope has unequal one-sided derivatives there. No three-way
+ties or skipped phases occur.
+
+* Scale and first correction
+:PROPERTIES:
+:ID: org:01a26e95-e619-7281-8a2e-e15c0a46a53b
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+As $z\to\infty$, the integer optimum has $k\sim z/\sqrt{2\log z}$.
+More precisely, with $w=\sqrt{2\log z}$,
+\[
+ 1-R(z)=\frac1z\left(w+\frac{1+\log c}{w}+o(1/w)\right).
+\]
+The switch points satisfy
+\[
+ (z_k/k)^2=2\log k+\log\log k+\log(4/\pi)+o(1).
+\]
+
+For the proof use $f'(u)=f(u)/(z+u)$ and $u/z\to0$ from the integral
+above. Taking logarithms gives $u^2=2\log z+2\log c+o(1)$, so
+$u=w+(\log c)/w+o(1/w)$. Rounding $z/u$ to an adjacent integer
+changes x by $O(u^2/z)$. On that neighborhood the second derivative
+of $zf(x)/(z+x)$ is $O(u/z)$ since $f''(x)=-xf'(x)$ and
+$f'(x)=O(1/z)$ uniformly there by $u^3/z\to0$. The loss from
+rounding is $O(u^5/z^3)=o(1/(zu))$ by stationarity.
+
+Integration by parts gives
+$1-f(u)=f'(u)/u-\int_u^\infty f'(x)/x^2\,dx$.
+The integral is at most $(1-f(u))/u^2$. Thus
+$1-f(u)\sim1/(zu)$. The continuous objective loses
+$[u+z(1-f(u))]/(z+u)$ from one. Combining this identity with the
+rounding estimate proves the stated correction.
+
+Finally at $z=z_k$ the ratio $z/u$ lies between k and $k+1$.
+Thus $u^2=2\log k+2\log u+2\log c+o(1)$ and
+$u^2\sim2\log k$ because $\log u=o(u^2)$. We have
+$(z_k/k)^2-u^2=O(u^2/k)=o(1)$. Substitution gives the switch formula.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e95-e619-7281-8a2e-e15b0ddc7f8a
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+Every new obstruction adds exactly one alternative. The continuous
+optimizer predicts the exact pair to compare, with the first loss
+from rounding below the order of the normal tail. The statement
+concerns the limiting normal curve. It supplies no uniform remainder
+for finite sample sizes with growing z and no estimate of machine
+precision required to decide a near tie.
