@@ -101,3 +101,23 @@ of the interpretation.
   exponential rate would require quantitative control of the row and
   polynomial losses beyond the existence argument. Neither is needed
   for the approved claims. No new incidental lead or separate task.
+
+* Local mirror and tag
+
+Registered and exported from =eac4007209fafa088de1d1e24bdded5cbfe9209e=.
+The eight reviewed files match =4b3c6c2e4= and the mirror byte for byte.
+The TeX and README disclosures match the standard sym5-fano-selmer
+form after whitespace normalization. The formal-proof variant does
+not apply. The scoped plan and audit had zero findings.
+
+- Mirror =/home/tavis/src/math-papers/skewness-peaks= on main
+- Commit =0d64c866133cafbf67d989e44a0059b9551d4c94=, lightweight tag =v0.1.0=
+- Origin =git@github.com:tavisrudd/skewness-peaks.git=
+- Export content SHA-256 =02deaacb1326aa5fb7b1a66f357a655587e1d28419a65da19274123a219ef959=
+- =make check= in the clean mirror rebuilt all ten pages byte for byte.
+  Nix reported a future deprecation of its TeX Live package alias.
+  The pinned build passed. The tree remained clean.
+- =python3 papers/scripts/export-paper-repos.py verify --root ~/src/math-papers/skewness-peaks=
+  verified eleven files including the three exporter additions.
+
+Tavis controls publication. No GitHub push or DOI deposit was made.
