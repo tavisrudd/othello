@@ -1,0 +1,240 @@
+#+title: C1472 — Search record, source readings and editorial calibration
+#+date: 2026-12-12
+
+* Coverage and method
+:PROPERTIES:
+:ID: org:01a26d9f-f9bd-7502-9974-b229060ee15e
+:ADDED: [2026-12-12 Sat 21:18]
+:END:
+
+Zero external sources read at full text. All targeted passages below
+were read in part, except the book catalogue which is metadata only.
+The four private research notes were read in full. Use the claim ledger
+for all priority judgments. This is a targeted comparison, with no
+forward-citation census or claim to database completeness.
+
+Web search on 2026-12-12. The log gives query ID, returned result blocks,
+number screened and verbatim query. Screened first 12 for W1–3, then
+first 10 or all if fewer, in returned order, duplicates retained.
+Screen on title or leading 91 characters of the result heading, inspect
+selected URL/snippet matches, then read the passages specified below.
+W1–3 used medium results, others short. Initial parser attempts on W1–3
+were discarded and the queries repeated. The counts refer to the retained
+runs. Selection by hand for a finite specialization theorem via low genus,
+Kummer degrees over torsion, branch codes, the modular map, the assignment
+correspondence, or the same quartic, a rational-distance model or split
+cubic with a distinguished point. W40–42 check proof inputs only. Stop
+after checking the named neighbors and testing the quartic also in
+homogeneous, translated cubic and geometric terms. Formula search is
+noisy and can miss different models and older scans. These are screens
+of ranked results, never counts of distinct papers.
+
+#+begin_example
+W1   20   12   specialization covers Galois group finite exceptional set genus one Faltings Müller Neftin Zieve
+W2   28   12   Kummer extensions torsion division fields elliptic curves specialization maximal degree square roots projective 9 division fields
+W3   16   12   elliptic curves rank "x^2+ax+a^2" "x^2+bx+b^2" rational distances 60 degrees Eisenstein quartic
+W4   17   10   "Galois groups" "exceptional set" specialization finite genus Krumm dynatomic curves Hilbert irreducibility Faltings
+W5   21   10   "trigonal construction" ramified double cover genus 1 tetragonal Jacobian Recillas correspondence
+W6   14   10   "elliptic curves" "60 degrees" rank rational distances two points quartic triangle 120 rational points
+W7   18   10   "X0(9)" Kummer square roots modular covers specialization binary code genus division fields Galois
+W8   18   10   Krumm Faltings "dynatomic" finiteness exceptional specializations genus lower bound arxiv
+W9   18   10   "x(x" "(a-b)^2" "3ab" elliptic curves rank rational triangles concordant forms 120 degrees
+W10   20   10   "rational distances" equilateral triangle fixed side rational line quartic elliptic rank 60 120 degrees
+W11   18   10   binary codes genus Galois covers "minimum distance" elementary abelian 2 curves fibre products genus quotient
+W12   15   10   "rational distances" "line" fixed two points rational distance line elliptic curve infinitely many points Bremner rational distances collinear
+W13   15   10   "trigonal construction" ramified Recillas "tetragonal" Jacobian explicit correspondence trigonal P1 4 points hyperelliptic
+W14   20   10   elliptic curves "a² + ab + b²" full 2-torsion rank 60 degree triangles rational sides 3ab
+W15   17   10   "Kummer" "specialization" abelian covers rational functions square roots Hilbert irreducibility finite exceptional Faltings Galois groups elliptic
+W16   14   10   "Rational configuration problems and a family of curves" arxiv rational lines slopes elliptic
+W17   17   10   "rational distances" line rational angle two points elliptic curve "rank" 60 degrees rational configuration
+W18   15   10   "trigonal construction" bigonal "simple" double cover ramified same fiber 4 Pantazis Donagi arxiv
+W19   14   10   "Rational configuration problems" generalization rational distances "Love" arbitrary quadratic form angle points line rank conic
+W20   12   10   "rational distances" "two" "line" points "Love" elliptic curves angle two lines rational distance sets anchors Schwartz arxiv
+W21   12   10   "Kummer" Galois extension specialization "division fields" elliptic curve "square roots" modular units x-coordinates radicals 9-torsion
+W22   15   10   elliptic curves rank Eisenstein norm product "x² + x + 1" quartic rational points 120 triangles 60 degree rational distance integral
+W23   15   10   "X0(9)" "24" "27" j-map cyclic modular curve rational parametrization Maier Hauptmodul modular equations
+W24   16   10   modular curves congruence subgroup "permutation" "elliptic points" S T cosets modular group PSL2Z Farey symbols cusp widths
+W25   17   10   arxiv elliptic curves "9" rational parametrization X0(9) "j" isogenies t^3-24
+W26   13   10   "genus" Galois specialization "finite exceptional" elliptic curves modular covers "Faltings" Zywina specialization Galois images curves
+W27   19   10   "concordant forms" "elliptic curves" torsion classification rational solution Euler theta arxiv
+W28   2   2   "concordant forms" "3ab" "elliptic" Euler rank -3mn pair difference squares
+W29   17   10   "Specialization of Galois groups and integral points on elliptic curves" exceptional curves theorem Krumm
+W30   14   10   "Kummer" "torsion fields" multiplicative group division fields elliptic curves roots of rational numbers over torsion
+W31   18   10   "x(x+9)(x+16)" rank elliptic curves concordant forms torsion 4 3 7
+W32   19   10   "x(x+3)(x+4)" rank elliptic curve "x^4+x^2+1" rational Fermat Euler
+W33   18   10   "x^4+x^2+1" rational points elliptic curve Euler squares Fermat rational solutions
+W34   10   10   "x(x-9)(x+7)" elliptic rank 0 "concordant" θ-congruent numbers
+W35   15   10   "x^4+x^2y^2+y^4" square Euler Diophantine proof Fermat impossible integers
+W36   17   10   "x^4 + x^2 y^2 + y^4" "square" Pocklington Euler Fermat no solutions infinite descent
+W37   10   10   "x(x+9)(x+16)" rank elliptic 336 4 torsion LMFDB Heron triangle 3 4 elliptic curve "rank zero"
+W38   6   6   "Zelator" "x2" "y6" equation A note 435 DOI Canad math bull
+W39   7   7   site:cambridge.org "Zelator" "A Note on the Diophantine Equation" K Zelator y^6 z^e
+W40   14   10   site:link.springer.com Silverman Tate rational points elliptic curves descent rank computation Chapter III 2 isogeny Nagell Lutz
+W41   15   10   elementary 2-isogeny descent "rank" formula square classes quartic elliptic curves Silverman Tate Chapter III rational points notes
+W42   18   10   site:math.uconn.edu nagell lutz theorem elliptic curve x^3 ax^2 coefficients integral torsion rational points
+#+end_example
+
+zbMATH Open API, GET https://api.zbmath.org/v1/document/_search with
+search_string below and results_per_page=6, first page only. Screened
+returned titles with the same discriminator. Numbers are rows inspected
+from successful JSON responses, not hit totals. The single unavailable
+title in the Eisenstein set supplied no evidence. HTTP 404 is logged as
+a coverage gap. The first query also served as a connection test.
+
+#+begin_example
+1   ti:"specializations of dynatomic polynomials"
+6   ti:"specialization" & ti:"Galois"
+6   ti:"Kummer" & ti:"elliptic curves"
+404 ti:"rational distances" & ti:"elliptic"
+404 ti:"rational distance" & ti:"line"
+1   ti:"rational configuration"
+5   ti:"concordant forms"
+4   ti:"Eisenstein" & ti:"triples"
+404 ti:"Galois" & ti:"exceptional set"
+4   ti:"trigonal construction"
+#+end_example
+
+MathSciNet NOT COVERED (institutional access), Google Scholar NOT COVERED
+(automated access restrictions). No citation graph negative. No private
+documents sent. The C1472-only Org write limit excludes cache writes.
+Used existing cache read-only after consulting its README. On misses
+used indexed browser text only, with no local PDF downloads. Thus no
+local hashes for those versions. The cache lookup used the identifiers
+below where available, and title search in the cache for the web book
+chapter. Do not count indexed passages as archived primary copies.
+Recheck and cache the exact cited editions under broader authorization
+before reliance in a manuscript. No unpublished comparison supplied.
+
+* Four calibration readings
+:PROPERTIES:
+:ID: org:01a26d9f-f9bd-7502-9974-b228426713ec
+:ADDED: [2026-12-12 Sat 21:18]
+:END:
+
+Each writing decision is my inference from the indicated passage.
+Calibration is provisional. The records double as the audit bibliography.
+
+- HW (W1), partial, published PDF via indexed browser, Farshid Hajir
+  and Siman Wong, /Specializations of one-parameter families of
+  polynomials/ (2006), https://doi.org/10.5802/aif.2208. Introduction
+  pp. 1128–29 around Theorem 1, §2 Proposition 1 and the test-polynomial
+  paragraph, §5 Lemma 10 statement and start of proof. Proposition 1
+  tests the intermediate fields where a particular polynomial becomes
+  reducible. Lemma 10 extracts a divisibility consequence for the
+  splitting degree. Specify the failure being detected before choosing
+  subgroups. Keep the order of the modular image out of the definition
+  of failure.
+- K (W8), partial, indexed preprint, David Krumm, /A finiteness theorem
+  for specializations of dynatomic polynomials/ (2019 version),
+  https://arxiv.org/abs/1805.11152v2. Abstract, §1 around Problems
+  1.2–1.3, Theorem 1.4 and strategy, §2 Lemma 2.1 with proof.
+  The introduction separates the thin exceptional set from finiteness
+  for periods 5,6,7,9. The lemma passes from maximal subgroups to
+  rational points and Faltings. Use that order of questions, then
+  explain why the relative problem tests H missing W, including
+  subgroups inside proper inverse images.
+- LT (W2), partial, indexed preprint, Davide Lombardo and Sebastiano
+  Tronto, /Explicit Kummer Theory for Elliptic Curves/ (2019),
+  https://arxiv.org/abs/1909.05376v1. Abstract and §1 definitions,
+  Theorems 1.1–1.2 and proof outline, p. 4 discussion of prime-power
+  degrees. They distinguish the torsion field from the extension
+  adjoining division points of a fixed point. Put [E_j:L_j] in the
+  first example and spell out which generators vary. Avoid the bare
+  phrase “elliptic Kummer extension” for radicals of function values.
+- L (W16), partial, indexed preprint, Jonathan Love, /Rational
+  configuration problems and a family of curves/ (2023 version),
+  https://arxiv.org/abs/2310.02534v2. Opening definition, Proposition
+  1.3, Theorem 1.4 and remarks following it, §3.5 start of torsion
+  proof pp. 10–11 through the possible orders and division-polynomial
+  test. The curve has equation y²=x³+(1+r²+s²)x²+s²x. The theorem
+  classifies when (−1,r) has infinite order. The following discussion
+  allows positive rank even when the point is torsion. Separate the
+  torsion test from the two rank-zero proofs. No conclusion about a
+  later version.
+
+* Other source readings
+:PROPERTIES:
+:ID: org:01a26d9f-f9bd-7502-9974-b227f7617c8a
+:ADDED: [2026-12-12 Sat 21:18]
+:END:
+
+- M (W23), partial, Robert S. Maier, /Algebraic Hypergeometric
+  Transformations of Modular Origin/, 2007 published AMS PDF in browser,
+  https://doi.org/10.1090/S0002-9947-07-04128-1. Title and appendix
+  on Hauptmoduls, normalization and N = 3 entry. His x₉ is h and
+  x₃ = h(h²+9h+27) = w, with j = (w+3)³(w+27)/w. This matches
+  the analytic map. Use the moduli argument for arithmetic descent.
+- RW, partial, Marusia Rebolledo and Christian Wuthrich, /A moduli
+  interpretation for the non-split Cartan modular curve/, cache key
+  arXiv:1402.3498, v2, SHA-256
+  =10cee9475c4fc778526ef1d0c11bb8e73647b2305eb7897d7613ee7ca545eaed=.
+  Read cached extraction, title, §3 ramification passage and genus
+  formula leading to Proposition 13. The title page supplies the
+  authors. The cache author field is wrong. The population there is
+  prime level, so give the coset argument at nine directly.
+- LO (W5,W13), partial, Herbert Lange and Angela Ortega, /The trigonal
+  construction in the ramified case/, published PDF via Humboldt
+  repository in browser, https://doi.org/10.1112/blms.12756. Abstract,
+  §1 setup and theorem discussion, §2 opening through diagram (2.1)
+  and the eight sections of a generic triple. Their double cover is
+  branched in two points over a trigonal curve of genus at least three
+  in §2. Our degree-two map is branched in four points over a line.
+- PP (W30), partial, Flavio Perissinotto and Antonella Perucca,
+  /Kummer theory for products of one-dimensional tori/, 2023 published
+  browser PDF https://doi.org/10.5802/pmb.51. §1 Theorem 1.1 and
+  §4 opening including Remark 4.1. Fixed torus and finitely generated
+  subgroup, computing degrees after adjoining torsion and division
+  points for n dividing m.
+- SS (W27), partial, indexed preprint, Erich Selder and Karlheinz
+  Spindler, /On θ-congruent numbers, rational squares in arithmetic
+  progressions, concordant forms and elliptic curves/,
+  https://arxiv.org/abs/1408.1522v2. §2 Theorems 2.1 (model) and 2.2,
+  example on p. 6, §3 Theorem 3.1(i) and start of (ii).
+  E(m,n) is y²=x(x+m)(x+n). Their concordance criterion uses order
+  greater than two, including finite order. Preserve signs when
+  translating roots.
+- RD (W10), partial, published Springer HTML,
+  /Rational distances from given rational points in the plane/,
+  https://doi.org/10.1007/s10711-025-01019-0. Introductory r=2,3
+  discussion and Theorem 1(i)–(iii) on density for three non-aligned
+  points. Our variable is on a fixed line and only a product need
+  be square. No inference from planar density to that line.
+- Z (W35,W39), partial, Konstantine Zelator, /A Note on the Diophantine
+  Equation x² + y⁶ = zᵉ, e ≥ 4/, 2012 published browser PDF,
+  https://doi.org/10.4153/CMB-2011-114-6. Title and p. 436 around
+  Theorem 2.3. Records impossibility of X⁴+X²Y²+Y⁴=Z² for positive
+  integers, with earlier attribution. No primary historical attribution
+  checked. Retain the local descent.
+- ST (W40), abstract/metadata only, publisher catalogue and contents,
+  Joseph H. Silverman and John T. Tate, /Rational Points on Elliptic
+  Curves/, second edition https://doi.org/10.1007/978-3-319-18588-0.
+  The book text was unavailable in that view. No theorem pinpoint
+  verified there.
+- EC (W41), partial, web chapter PDF at
+  https://johncremona.github.io/book/fulltext/chapter3.pdf,
+  /Elliptic Curve Algorithms/, online version, edition unconfirmed.
+  §3.6 discussion of local vs global points and Method 1 through
+  (3.6.2). The coefficients c,d and c′,d′ correspond to A,B and
+  −2A,A²−4B. The two global image dimensions sum to rank plus two.
+  Homogenize the displayed quartic with coprime coordinates.
+
+* Local sources
+:PROPERTIES:
+:ID: org:01a26d9f-f9bd-7502-9974-b22696c9ff82
+:ADDED: [2026-12-12 Sat 21:18]
+:END:
+
+At =f9151132f= the four Org files A–D in [[file:argument-spine.org][the spine]] are full text,
+working tree checked against each named revision. The following are
+partial via local source at that baseline.
+
+- SE, =sym5-griffiths-exceptional=, criterion.tex Lemma
+  =lem:level-nine= parts 1,3,4 and the proof transition from 3 to 4,
+  levelthree.tex sign action and =prop:local-classes= through the
+  modular inertia calculation, refs.bib Density entry and verification
+  registry modular-genus. The branch cover there has its own radicand.
+- SD, =sym5-griffiths-density=, local modular-coordinate reference
+  in sym5_griffiths_density.tex near line 700 and refs.bib RuddTower
+  entry only. SE points to a versioned Lemma 3.4. This local reference
+  is insufficient to certify that exact dependency. No conclusion
+  about the text of an uninspected edition.

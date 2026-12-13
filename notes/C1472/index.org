@@ -78,3 +78,4 @@ The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manus
 
 - [[file:editorial-brief.org][Proposed brief and review disposition]]
 - [[file:argument-spine.org][Argument spine and verification queue]]
+- [[file:search-record.org][Search record, source readings and calibration]]
