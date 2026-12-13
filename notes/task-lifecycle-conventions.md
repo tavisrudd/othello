@@ -30,13 +30,24 @@ at `notes/C<ID>/index.org` and belongs to one lane under `notes/<lane>/`.
 - Card-owned scheduling (`SCHEDULING_SCHEMA: 1`): manage priority, prerequisites,
   and groups with `c <ID> priority`, `c <ID> deps`, and `c <ID> groups`.
 
+## Keep the card short
+
+Use `notes/C<ID>/index.org` for the objective, scope, acceptance gate,
+next decision or concise outcome, and links to the relevant briefs,
+reports and reviews. Put detailed arguments, work logs, measurements
+and review responses in linked files beside the index. Reuse an
+existing report when it covers the same work.
+
+Leave automatic metadata and logbooks to `c`. A short transition note
+is enough. Avoid repeating the state history in the card body.
+
 ## Completing a task
 
 When a card's acceptance gate is met:
 
 1. Mark completed task headings with `c todo` and close any open clock (`c clock-out`).
-2. Record evidence and outcomes under the owning card (or a linked
-   `notes/C<ID>/report--<slug>.org` for substantial write-ups).
+2. Summarize the outcome on the card and link its evidence, for example
+   `notes/C<ID>/report--<slug>.org`.
 3. Close the card with `c set <ID> done --note "Brief result or commit reference"`.
    This removes its lane status symlink and appends a dated entry to
    `notes/<lane>/archive-log.org`.

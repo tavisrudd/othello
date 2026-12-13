@@ -27,6 +27,8 @@ completion line from each =c set ID done --note RESULT=.
 
 Use =c --lane main next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
+- [[file:../task-lifecycle-conventions.md][Keep card indexes short]]. Link the reports for details and logs.
+  Let =c= track state and history. Keep =sequence.org= forward-looking.
 - [[file:editorial-briefs/README.md][Private paper briefs and intended readers]] · December 11–12 inventory and review gates.
 - Use local subagents for independent research comparisons and review. The [[file:../editorial/checklist.md][required editorial checklist]] governs preparation and export. [[file:../C1465/index.org][C1465]] covers individual assessments and [[file:../C1466/index.org][C1466]] covers portfolio planning.
 - [[file:2026-12-12-chatgpt-briefs.md][Historical external packet convention]] applies only on request.
