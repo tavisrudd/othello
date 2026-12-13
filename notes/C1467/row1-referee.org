@@ -1,0 +1,447 @@
+#+title: Independent Astra referee report — C1467 global row 1 exclusion
+#+date: 2026-12-12
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26d83-952d-70d7-b0c1-fa6d0109ffc7
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+*Accept subject to minor revision.*
+
+The exclusion is mathematically convincing within its stated computer-assisted trust boundary. I found no substantive defect. In particular, I independently recovered both Cassels pairing matrices by evaluating the local Hilbert symbols from the quartics. The most delicate global obstruction survives that check.
+
+My recommendation concerns the private result at =eba03d321= in =notes/C1467/complement/= alone. It does not assess a proposed manuscript or make a priority judgment.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26d83-952d-70d7-b0c1-fa6c6de559f9
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The result excludes every finite rational specialization outside the branch locus whose image lies in a conjugate of the complement \(H_1\) in the setting of =sym5-griffiths-level3=.
+
+The argument has four principal steps.
+
+1. The normal subgroup of order 27 in the ambient complement singles out a compatible choice of sheets. This strengthens the earlier local squareclass dichotomy to simultaneous squares without requiring full specialized projective image.
+2. Norms over residue disks, together with a dyadic obstruction, restrict the squarefree part of \((j+c)B(j)\) to four possibilities.
+3. Two associated elliptic curves have rank zero and trivial torsion. A third is eliminated by a finite Mordell–Weil sieve with explicitly controlled index.
+4. On the remaining curve, simultaneous squareness forces a particular global Kummer class. Its local character contradicts the radical of the Cassels pairing.
+
+The conclusion is uniform in height.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26d83-952d-70d7-b0c1-fa6be882be06
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+This is a substantial strengthening of the bounded exclusion in =sym5-griffiths-level3=. The obstacle concerns a quotient of genus 257, yet the argument reaches a global conclusion through comparatively small auxiliary arithmetic objects.
+
+I consider the ambient-complement observation and the final use of a single local character particularly effective. The former removes a genuine ambiguity in the previous approach. The latter replaces the need to determine an explicit Mordell–Weil generator on the most difficult auxiliary curve.
+
+The stated boundary is appropriate. The argument does not enumerate the omitted compactification fibres, settle another row, or require a non-CM hypothesis beyond whatever is needed in downstream applications of the result.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6ed60477c1f
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+** 1. Group action and imported hypotheses
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6ece26bcb66
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+I checked the relevant definitions, theorem statements, branch values and denominator argument against the specified source revision =d1060d619= of =sym5-griffiths-level3=.
+
+The letter definition gives precisely the affine torsor used here. The linear translation space is the direct sum of four even-weight triples. The order-27 congruence kernel acts transitively on each triple, so its invariant subspace is zero. Averaging over this odd-order group in characteristic two produces a unique fixed point. Normality then makes it invariant under the entire complement.
+
+This reasoning works for every subgroup of every conjugate. It avoids any assumption about the size of the specialized congruence kernel.
+
+A slot stabilizer consequently fixes its assigned sheet. On the unbranched locus the normalized double-cover model identifies this with squareness in the corresponding root field. The passage to local fields is valid.
+
+The imported denominator theorem applies under the stronger square condition. Its arguments at 3 and 5 address precisely the integrality needed here. The explicit branch exclusions agree with the cited model, and the irreducibility of the branch cubic excludes additional rational branch values.
+
+The underlying identification of the sheet action with the imported arithmetic Galois action remains an external mathematical input. I checked its use against the specified source, without undertaking a new proof of that source's upstream results.
+
+** 2. Residue disks and branch parity
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6ebab950536
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The norm argument correctly handles ramified root fields. In an unramified base extension containing a simple root of \(P\), the quotient \(P(t)/(t-\gamma)\) is a unit inside the relevant disk. The valuation of its norm contributes zero. The square norm of \(P(t)\) therefore gives the required even valuation after summing over irreducible factors.
+
+The exceptional-prime analysis is sound.
+
+- At 5 the constant reduction of \(B\) and the simple roots of \(A\) give the required conclusion.
+- At 11 and 251 the rescaled irreducible quadratics separate the double branch clusters over unramified quadratic extensions. Equivariance supplies both conjugate values from the indicated simple quadratic factors.
+- At 31 the two paired disks give even valuations of the two products. Writing the valuations of \(j+c,j-\beta_+,j-\beta_-\) as \(s,t,u\), the conclusions are \(s+t=s+u=0\) modulo two. In particular \(t+u=0\). For \(d=1\), the additional parity of \(s+t+u\) forces all three to be even.
+
+The distinction between individual parity and product parity at 31 is preserved correctly. The denominator cases also introduce no additional squarefree support.
+
+** 3. Dyadic obstruction
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6ea16c4087a
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+I checked the four cases using the displayed coefficient residues and normalized valuation \(v(2)=1\).
+
+- For \(r=13\), \(v(z)=1/3\). In \(T/z^4-1\), the term \(t_1/z^3\) has valuation one, strictly below every competing term. A square with residue one would require a correction of valuation \(1/2\), impossible in the totally ramified cubic extension.
+- For \(r=14\), \(v(z)=2/3\). The equation gives \(z^3/4\equiv1\) to valuation at least \(2/3\). Since \(t_1/4\) and \(t_4\) have equal residue, the terms \(t_1z+t_4z^4\) cancel to valuation at least \(10/3\). The constant term of valuation three dominates. Three is outside twice the value group.
+- For \(r=15\), the substitution \(z=2b\) gives the three simple residue roots of \(b^3=1\). Choosing residue \(\zeta^2\) leaves \(T/8\) nonzero modulo the maximal ideal.
+- For \(r\ge16\), an odd-degree factor exists in the degree-three disk. Its ramification index is odd. The constant term again dominates with valuation three.
+
+The resulting \(r\le12\) bound is justified. The unit computations modulo eight give exactly the four signed classes claimed, including the cases of negative dyadic valuation.
+
+** 4. Elliptic models, ranks and torsion
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e9d593b7e9
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The substitution into the monic cubic is correct, including the factor \(a\) in the ordinate. The excluded value \(-c\) ensures that a candidate maps to an affine point.
+
+I independently initialized the descent data for each minimal model and applied =bnfcertify= to the actual cubic field object returned by =ellrankinit=. Every field had discriminant \(-108\), class number one and successful certification. The resulting rank outputs agreed with the report.
+
+| d   | Selmer dimension | Pairing rank | GP interval |
+|-----+------------------+--------------+-------------|
+| 1   |                3 |            2 | [1,1] (*)   |
+| -3  |                1 |            0 | [1,1]       |
+| -31 |                2 |            2 | [0,0]       |
+| 93  |                0 |            0 | [0,0]       |
+
+(*) Read the first interval as a software return value. See the independent replay addendum below for the parity qualification on its lower endpoint.
+
+The rank-zero eliminations follow from trivial torsion. No assumption concerning finiteness of the full Tate–Shafarevich group is needed.
+
+The proof uses only the upper bounds together with the explicit point in the \(d=-3\) case. In particular, the absence of a returned generator in the effort-zero \(d=1\) computation does not weaken the argument.
+
+** 5. Independent Cassels pairing calculation
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e8d187c7a0
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+This was the principal computational issue in my review.
+
+I checked the specified PARI source tarball against the stated SHA-256 digest and examined the pairing and Selmer-cover control flow. The basis order and subsequent pairwise-sum order agree with the interpretation in the report.
+
+I then performed a separate calculation of the pairings from the reduced quartics, using their cubic invariants, rational local arguments and explicit quadratic Hilbert-symbol formulas. This calculation used the PARI-generated quartics and their pairwise sums as inputs. It did not use PARI's reported pairing entries to evaluate the symbols.
+
+For reproducibility, I translated the quartics by \(x\mapsto x+1\), multiplied the lower-invariant forms by four to equalize invariants, and normalized the auxiliary quadratic to positive leading coefficient. With \(I,J\) the common binary-quartic invariants, I used
+\[
+ T(u)=u^3-3Iu+J,\qquad
+ z(g)=b^2+\frac{4a}{3}(u-2c)
+\]
+for \(g=ax^4+bx^3+cx^2+dx+e\). The square root of the product of the three cubic invariants supplies the auxiliary quadratic in Fisher's pairing formula.
+
+The negative local symbols in this normalization were as follows. The symbol \(\infty\) denotes the real place.
+
+| Twist | Pair | Places with negative symbol | Binary pairing |
+|-------+------+-----------------------------+----------------|
+| 1     | 1,2  | 2, 131, 16561               |              1 |
+| 1     | 1,3  | \(\infty\), 31              |              0 |
+| 1     | 2,3  | \(\infty\), 31, 131         |              1 |
+| -31   | 1,2  | 2, 107, 17191               |              1 |
+
+The individual places depend on normalization. Their parity gives the invariant result. The calculation yields
+\[
+ C_1=
+ \begin{pmatrix}
+ 0&1&0\\
+ 1&0&1\\
+ 0&1&0
+ \end{pmatrix},
+ \qquad
+ C_{-31}=
+ \begin{pmatrix}
+ 0&1\\
+ 1&0
+ \end{pmatrix}.
+\]
+
+The radical of \(C_1\) is exactly \(\langle(1,0,1)\rangle\).
+
+I also checked the character rows directly through the cubic invariants of the normalized quartics. The unique residue roots of the resolvent cubic are 32 at 47 and 3 at 41. Evaluating the three invariant squareclasses gives respectively
+\[
+ (-1,-1,-1),\qquad (+1,-1,+1).
+\]
+These agree with the local cover-map calculation and both annihilate the radical.
+
+This is an independent evaluation of the pairing arithmetic and the local character rows. It shares the original descent's production of the Selmer representatives and uses the same underlying pairing formula. It is not an independent implementation of the entire 2-descent.
+
+** 6. The global Kummer class
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e7328f1369
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The pure cubic realization of \(\beta\) gives
+\[
+ N_{K/\mathbf Q}(D)=\frac{B(j)}{5^8(j+c)^3}.
+\]
+For \(d=1\) this is a positive square.
+
+The valuation arguments outside the exceptional primes and at 31 are sufficient. At 5 the Newton polygon gives the stated valuations \(-1,-9\), with even parity after the factor of 5 is included. At 2 and 3 the unique totally ramified places have residue degree one, so the square norm controls the individual valuation.
+
+Class number one reduces the remaining ambiguity to a unit squareclass. Positivity of the norm leaves the classes of \(1\) and \(\alpha-1\). Since \(r=12\), the asserted lower bound on \(v_2(\beta)\) implies \(D\equiv1\pmod{\alpha^2}\). Every unit square has that congruence, while \(\alpha-1\) does not. This proves the required triviality.
+
+The identity
+\[
+ X-\rho=-\rho D/5
+\]
+therefore forces the nonsquare character at 47. It is an identity of nonzero field elements, so reduction to \(X\equiv\rho\) introduces no exception.
+
+The local character is a homomorphism on squareclasses. Rational Kummer images lie in the pairing radical. The computed character vanishes there. The contradiction is complete.
+
+** 7. The Mordell–Weil sieve for \(d=-3\)
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e6de7f51fb
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The index argument is correct and sufficient.
+
+At 557 the reduction of \(G\) has order 12 in a group of order 564. Divisibility by 2 or 3 would require an element of order 24 or 36, respectively. Neither order divides 564. The reductions at 7 and 263 exclude divisibility by 5 and 47 by the same argument.
+
+Consequently, if \(G=mH\) for a generator \(H\), multiplication by \(m\) is invertible in every reduced group used by the sieve. All rational points therefore admit a common parameter modulo 36. This is stronger than merely knowing the order of \(G\) at each prime and is exactly the required statement.
+
+The reduction lists and successive survivor sets are consistent. The checker verifies the nonsquare witnesses by finite-field exponentiation, checks irreducibility, and distinguishes the repeated-factor case.
+
+At 71 the exceptional factor above 1728 is handled correctly. The unit part of a rational 71-adic number is square in the unramified quadratic residue extension. Adjoining the square root of \(j-1728\) consequently preserves the residue field. The simple root of \(L\) lifts through the indicated equation, and the nonsquare residue of \(P\) persists.
+
+The identity reduction and the possibility of denominators are accounted for. No saturation at further primes is needed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e5aa172725
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The organization follows the mathematical dependencies well. The separation between the general parity mechanism, exceptional-prime analysis, and the two positive-rank arguments makes the scope of each computation clear.
+
+The strongest explanatory feature is the explicit distinction between a statement about the ambient complement and a statement about a specialized subgroup. The sieve's index discussion is similarly valuable.
+
+The pairing section currently requires more implementation-specific knowledge than the rest of the argument. Its mathematical logic is short, but the evidentiary connection between the program output and the abstract pairing could be made substantially easier to audit.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e48e5e2930
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+1. *Preserve an independently checkable pairing witness.*
+
+   I found no error in the pairing. Nevertheless, its role is decisive for two twists. The present certificate records the matrices and the three basis quartics, while the auxiliary pairwise-sum quartics and local symbol calculations remain implicit in the PARI execution.
+
+   I recommend retaining the auxiliary quartics, the normalization convention and a compact local-symbol table in the eventual evidence package. This would allow a reader to verify the crucial pairing calculation independently of PARI's debug-output format. The independent calculation above demonstrates that such a check is feasible.
+
+2. *Make the descent certification connection explicit.*
+
+   The separate certification of the pure cubic field is mathematically appropriate. A particularly transparent implementation would additionally certify the actual field object from each initialized descent. I verified that these certifications succeed. This would remove any residual uncertainty about the correspondence between the separately certified field and the internal descent data.
+
+Neither comment identifies a mathematical obstruction to accepting the exclusion.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e38db02609
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+1. State explicitly that valuations in the dyadic argument are normalized by \(v(2)=1\) throughout, including the contradiction from odd ramification index.
+2. In the 31-adic argument, display the three parity equations in the \(d=1\) case. This makes the passage from paired products to individual even valuations immediate.
+3. In the elliptic table, distinguish the third output of =ellrank= from the complete pairing matrix. The former supplies a dimension, while the final character argument requires the latter with a specified basis.
+4. Give an exact bibliographic locator for the binary-quartic pairing formula and the radical property when this proof is prepared for an external reader.
+5. Preserve the restriction to the unbranched open set in any downstream summary. The point at \(j=1728\) used for the sieve is an auxiliary elliptic-curve point.
+
+* Final assessment
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e2bfb058db
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The argument delivers the claimed global exclusion under the stated imported model and computational dependencies. The delicate dyadic cancellation, exceptional residue disks, Mordell–Weil index control and Cassels radical all withstand independent scrutiny.
+
+The residual issues concern auditability and exposition. I recommend acceptance with minor revision.
+* Independent replay addendum from the coordinating reviewer
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e151068174
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The preceding journal report is the fresh read by gpt-6.3-astra, with
+the software interval labelled and cross-referenced above. I performed
+a second calculation separately. My recommendation is also *minor
+revision*. One precision issue in the rank discussion deserves attention
+before reuse. No change to the exclusion is needed.
+
+** Rank qualification
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6e0970b91f8
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+For \(d=1\), the return value is =[1,1,2,[]]=. In the pinned PARI 2.17.3
+source, =src/basemath/ellrank.c= lines 2009–2015, the number of points
+found less the torsion dimension is increased by one when the residual
+dimension has odd parity. This accounts for the first 1 here. The source
+tarball agrees with the SHA-256 given in the reviewed note.
+
+The unconditional argument from these descent data gives rank at most
+one. An odd-dimensional Selmer group with one-dimensional radical does
+not itself prove that the radical comes from a rational point. That
+last implication would need extra input, for instance finiteness of the
+2-primary Tate–Shafarevich group. Keep the GP output as a transcript
+and quote only the upper bound as a mathematical result on this twist.
+The rational Kummer image lies in the radical in either case. For
+\(d=-3\) the point at 1728 supplies the lower bound directly.
+
+** Independent bound on all four Selmer groups
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6df84640a72
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The replay uses the given cubic field and the actual minimal-model
+coordinate \(r\) of the root corresponding to \(\rho\). The change
+of coordinates divides \(X-\rho\) by a rational square. The code checks
+the cubic equation, field, fundamental unit and class number. At 7 and
+19 the four minimal models all have good reduction and group orders
+5 and 21 respectively. The reduction injections on rational torsion
+at these odd good primes give trivial torsion throughout.
+
+Here are details of the upper bound to make its independence testable.
+
+1. Use the ordinary norm-kernel model of \(H^1(\mathbf Q,E[2])\)
+   in \(K^\times/K^{\times2}\). At good odd primes the Kummer image
+   has even valuations. Indeed for integral abscissa the other two
+   factors are units at a root of simple reduction, and for a pole the
+   abscissa has even valuation. The same conclusion follows by
+   continuity. Take \(S\) over the divisors of twice the minimal
+   discriminant.
+2. Start with the unit \(\alpha-1\). Over each rational prime in \(S\)
+   omit one prime of odd residue degree and take a principal generator
+   \(\pi\) for each remaining prime. Use \(\pi N(\pi)\) as a column.
+   Multiplication by the norm projects to the square-norm subspace
+   since the degree is odd. In the valuation basis its kernel is
+   spanned by the rational prime, whose omitted component is odd here
+   (the primes are unramified or totally ramified of degree three).
+   The unit of negative norm is eliminated. This accounts for every
+   global candidate modulo squares.
+3. At each \(p\), sample exact rational \(t\) for which the minimal
+   cubic at \(t\) is a nonzero square in \(\mathbf Q_p\). Impose on a
+   candidate \(u\) the linear condition
+   \[
+     \prod_{v\mid p}(u,t-r)_v=1.
+   \]
+   This uses local Tate duality for the self-dual Kummer image. On the
+   even-weight subspace of three signs, the dot product gives the Weil
+   pairing (distinct nonzero vectors pair nontrivially). Restricting
+   the induced three-coordinate cup product therefore gives precisely
+   the displayed product, by corestriction of local invariants.
+   Each sample gives a necessary condition. Sampling can stop at any
+   point without invalidating an upper bound. Approximate roots only
+   propose values of \(t\), which are then checked exactly.
+4. The global binary matrices have (column count, rank) equal to
+   \((31,28),(31,30),(29,27),(29,29)\) in the order \(1,-3,-31,93\).
+   The resulting bounds \(3,1,2,0\) are attained by the verified
+   independent quartics below, the nontorsion point for \(-3\), or
+   the zero group. This calculation needs no rank routine.
+
+** Pairing witnesses and basis identification
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6dedcb5a424
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+I used Tom Fisher, /On binary quartics and the Cassels–Tate pairing/,
+[[https://arxiv.org/pdf/2208.14977][§2, Theorem 3.1 and Remarks 3.2–3.3]].
+The pinned =twists.gp= reduced quartic lines, omitting the =-3= line,
+supply nine candidate forms. The first six are for \(1\), the final
+three for \(-31\). All coefficients are literals in =audit.gp=. The
+code verifies the proposed sums and independence without relying on
+the debug pairing or the order of the sum lines being correct.
+
+I kept the original variable and multiplied the lower-invariant
+quartics by four. For minimal coefficients \(A_4,A_6\) this gives
+\(I=-48A_4,\ J=-1728A_6,\ \varphi=-12r\). Fisher's Jacobian is the
+minimal short model scaled by 6, with root \(-3\varphi=36r\).
+Thus the squareclass \(z(g)\) has the required Kummer convention.
+Equivalently, the Hessian coordinate \(3h/(4g)\) differs from
+\(-3\varphi\) by \(9G/(4g)\), and \(z(g)G=H^2\).
+
+The checker proves local solubility of each form by exact tests at
+infinity, 2, 3, 5, 7 and every discriminant prime. At remaining primes
+the smooth genus-one reduction has a point by Hasse and Hensel.
+For each pair it checks the exact square root of the product of the
+three cubic invariants in \(K\). It extracts the \(\varphi^2\)
+coefficient in Fisher's formula, removes rational content and
+normalizes the leading sign. Those scalar changes preserve the product
+by reciprocity. The places checked also include every prime dividing
+the leading coefficient of the second
+quartic. At every other prime one can choose a smooth reduction
+avoiding the two possible zeros of the primitive quadratic by the
+Hasse bound for \(p\ge11\). Both arguments of the symbol are then
+units. Explicit rational Hilbert-symbol formulas agree with GP, with
+0 denoting infinity in the certificate. The negative places agree
+entry by entry with the fresh report. This removes dependence on the
+implementation of the debug pairing.
+
+** Mystery ledger and closeout (ej + tt)
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6dd65d9dbc7
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+- Could the obstruction be a failure of local solubility of the forced
+  class? Settled in the opposite direction. Among the seven nonempty
+  basis products, exactly mask 7 represents \(-5\rho\) modulo squares.
+  The replay checks this in the global cubic field. The forced class
+  is itself Selmer, with vector \((1,1,1)\). Pairing it with the first
+  basis element gives \(1+0=1\). This is a direct alternative end to
+  the proof and explains why both local character checks succeed.
+- Could an index factor outside 2 and 3 invalidate the sieve? Settled
+  by the auxiliary reductions and by repeating the sieve. At 71 the
+  replay explicitly checks the quadratic factor, the derivative of
+  \(L\) and both unit characters. The four survivor counts are
+  12, 6, 4 and 0, starting with all 36 classes. There is no height
+  parameter.
+- No unexplained case remains for the claimed open set. The exact
+  lower bound for \(E_1\) is outside the exclusion and remains
+  uncertified by this replay. An explicit nontorsion point or an
+  independent rank theorem would settle that extra question.
+
+** Replay record
+:PROPERTIES:
+:ID: org:01a26d83-952c-7367-b8fa-b6dcad77b350
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+Reviewed tree =eba03d32186bf6f45d5f01aea8233d7e59561600=, directory
+=notes/C1467/complement/=. Its SHA256SUMS and original check passed
+on a clean extraction. The separate replay below is self-contained.
+It uses PARI/GP 2.17.3 for certified number fields, local symbols,
+polynomial and finite-field arithmetic and minimal models. Native
+Ergodis and Ergodis-Evolve lack the number-field descent and quartic
+pairing operations required here. The replay uses seed 1 and calls
+neither =ellrank= nor =ell2cover=. Its trust boundary includes the
+standard descent, local duality and pairing results above, the
+imported sheet action and GP's underlying arithmetic. No upstream
+monodromy computation or claim about other rows is included.
+
+From =notes/C1467/row1-check/= run
+
+#+begin_src bash
+set -euo pipefail
+sha256sum -c SHA256SUMS
+gp -fq audit.gp </dev/null 2>&1 | cmp - certificate.txt
+#+end_src
+
+To regenerate the compact transcript use
+=gp -fq audit.gp </dev/null >certificate.txt= and require the final
+=audit complete= line and empty stderr. SHA256SUMS covers =audit.gp=
+(9339 bytes) and =certificate.txt= (1131 bytes).
