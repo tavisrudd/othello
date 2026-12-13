@@ -19,8 +19,13 @@ each label $e_i/3$, with unit masses. The seventh token has key
 zero and mass 18. Its value is one of the three cyclic permutations
 of $(2,-1,0)/3$. Choose a positive reweighting of original tokens,
 allowing zero for omissions, before seeing u. Require error at most
-$1/240$ simultaneously on the whole query interval. The three
-possible endings and the entire prefix can be known in advance.
+$1/240$ simultaneously on the whole query interval. For key $x_i$, value $v_i$ and nonnegative summary
+mass $w_i$, not all zero, return
+\[
+ \frac{\sum_i w_i e^{u x_i}v_i}{\sum_i w_i e^{u x_i}} .
+\]
+Use the original masses for the target. The three possible endings
+and the entire prefix can be known in advance.
 
 - Given the ending, exactly five tokens are necessary and sufficient.
 - If prefix eviction is irreversible and the ending is still unknown,
@@ -75,7 +80,8 @@ can be dropped, even though the allowable one depends on the ending.
 :ADDED: [2026-12-13 Sun 02:23]
 :END:
 
-Let S be any proposed summary in the unscaled coordinates, with
+Continue with values multiplied by three. Let S be any proposed
+summary, with
 weights normalized at query zero. At zero the target's first
 coordinate is $19/12$. Only c has first coordinate above one.
 If w is its summary weight, then $1+w\ge19/12-1/80$, hence

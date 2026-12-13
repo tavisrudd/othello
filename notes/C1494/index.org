@@ -96,3 +96,8 @@ configurations, measured cost and prior-work clearance remain open.
   Included the referee's extension to success above $1/(d+1)$.
   Equal input masses online have a separate sufficient length
   condition. The lower bound counts tokens, not auxiliary bits.
+- [[file:2026-12-13-seven.org][Seven tokens and three fixed endings]] · [[file:fable-seven.org][review]]. Verified
+  all three budgets and the exact randomized value. Corrected the
+  description of the tripled coordinates and stated the query rule.
+  [[file:comparison.org][The source comparison]] covers weighted, unweighted and
+  general memory models. No priority conclusion.
