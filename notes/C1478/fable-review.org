@@ -1,0 +1,218 @@
+#+title: C1478 · Fable literary referee · skewness-k3-five
+#+date: 2026-12-13
+
+* Cold literary referee report · papers/skewness-k3-five · 6de443245
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-36996548a995
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+** Coverage and first inference
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-36985af36b1a
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+I read the TeX from the title through Appendix A, references and README,
+checked the 11-page PDF’s page breaks, and visually inspected pp. 1, 7, 9
+and 10. The primary reader appears to be a specialist in arithmetic geometry
+or explicit periods, with a secondary audience in exact distribution theory.
+The question is how frequently five independent observations from a common
+nondegenerate Gaussian law have nearly zero unadjusted skewness. Theorem 1.1
+gives the exact continuous density there as a gamma quotient. The hinge is
+the move from identifying a complex surface to fixing the absolute scale of
+its differential. Integral cycles, two conjugate models and one valuation per
+prime force \(8(T/T_*)^2\) to be integral. Even a coarse enclosure then
+determines the scale exactly. The theorem concerns the central value and
+resulting small-window asymptotic. It offers neither a formula for the whole
+marginal density nor equations for the isomorphisms. No charter, calibration,
+reviews or author intent were supplied. Audience comparison awaits the
+separate pass.
+
+** Contribution, significance and provisional correctness
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-3697b150c222
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The most memorable result for a geometer is that the unknown scalar can be
+recovered without constructing the isomorphism. For a statistician the reward
+is the exact marginal value after kurtosis disappears. The comparison with
+Lawford and the six-observation case is proportionate. I provisionally
+assume correctness. I did not independently verify external theorems or
+replay the arithmetic. One count in the introduction needs a precision
+check below.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-36969e0e5349
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The opening page makes a complete short argument for continuing to read.
+The question, statistic, theorem, obstruction and integer test fit together
+naturally. Section 2 gives the statistical normalization real mathematical
+weight. Section 3’s final exclusion by irrationality, §4’s transverse
+intersection and §5’s two-row table make the lattice calculation intelligible.
+The main loss of momentum occurs at the transition from the quotient \(Y\)
+to the family \(E_\beta\). The reader knows why an integral cycle matters,
+yet has little sense why this particular family can supply one for \(Y\)
+until §5. Section 6 restores orientation with its opening explanation of the
+denominator problem. Appendix A permits a clean return to the small integer test.
+
+| Dimension            | Score | Evidence                                                                      |
+|----------------------+-------+-------------------------------------------------------------------------------|
+| Structure            |     9 | Theorem on p. 1, enclosure deferred until its precision has meaning             |
+| Proof spine          |     8 | Clear scalar problem, briefly obscured at the choice of family                  |
+| Clarity              |     8 | Geometric intersection and valuation cases unusually legible                  |
+| Elegance             |     9 | One intersection removes the index ambiguity                                   |
+| Precision of expression |  8 | Modulus convention and algebraic conjugation explicit, one count imprecise     |
+| Surprise and delight |     9 | \(7<8R<9\) converts a rough estimate into an exact evaluation                  |
+| Rhythm               |     8 | Effective short proof headings, dense change of models                         |
+| Economy              |     9 | Little duplicated explanation, short literature comparison                     |
+
+** Passages to preserve
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-369560ea0e1a
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+Keep the sentence on p. 1 explaining why a complete list of period ratios
+still leaves the density height unknown. Preserve the crossing at
+\(t=-r,\ X=-1/9\) and its two lifts in §4, the last two sentences of
+Proposition 5.1’s proof restricting conjugation to algebraic data, and
+“Rationality rounds this up to zero” in Proposition 6.2. Each expresses a
+potentially expensive inference in a few words.
+
+** Major and minor comments, in priority order
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-369485abf3c1
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+1. Principal editorial issue, moderate. At the start of §4, explain the choice
+   of \(E_\beta\) by moving the substance of §5’s opening forward. The generic
+   rank-19 algebraic lattice leaves room for one extra algebraic direction,
+   and the two specializations will recover the quotient’s lattice with the
+   real axis marked. This gives the reader a reason to follow the calculation
+   before introducing \(F,\xi,\tau\). Keep the isomorphism conditional on the
+   later lattice calculation. No additional survey or derivation of the family
+   is needed.
+2. Minor factual precision, p. 1 and Appendix A. The opening promises “fifteen
+   evaluations of an arithmetic-geometric mean.” The displayed table has
+   fifteen sampled values of \(J\), each combining two values of \(f\), each
+   given by an AGM, with the target separate. Refer to fifteen values of the
+   transformed integrand. The distinction avoids implying a specific operation
+   count or a discrepancy with the replay.
+3. Minor terminology, p. 1. “Fixed by conjugation” can suggest ordinary complex
+   conjugation, insufficient to explain rationality. Name invariance of the
+   squared quotient under every Galois automorphism, as the proof already does.
+   Preserve the distinction between the quotient and its individual algebraic
+   factors.
+4. Optional adjacent-reader help, §2 to §3. At the first use of the twisted
+   permutation action, move forward the information that it will also supply
+   the quotient. A reader who has just counted 120 orderings could otherwise
+   conflate the ordinary chamber permutations with the symplectic action.
+   Keep the explicit sign calculation.
+
+** Opening architecture
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-369380ffb565
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+Retain the present question, statistic and theorem including the small-window
+interpretation. Move directly from uniform directions to the common chamber
+integral, then the missing scale. Let the integer test stand alone in display.
+Use the remaining paragraph for the marked integral cycles, Galois invariance,
+denominator and fifteen sampled values. Leave the literature comparison on
+p. 2. The README already follows the primary claim closely.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-36928a769b54
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+Accept subject to minor editorial revisions and independent mathematical
+review. The central idea and most demanding inferences already read well.
+Correct the two precision points and give the family choice an earlier
+motivation. No substantial restructuring or further general exposition is
+warranted.
+
+* Calibrated second pass · same revision
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-36917bc7f72f
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+I read [[file:2026-12-12-brief.org][the C1478 brief]] after returning the cold report. This comparison uses
+its recorded exemplar passages and claim dependencies. I have not independently
+audited the cited literature. The cold scores and recommendation stand.
+
+** Reader and scope
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-3690d07eaa81
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+The inferred audience matches the proposed short arithmetic geometry article.
+The statistical question draws attention first, then the height of the density
+makes the intended scale problem concrete on the same page. The title names
+both interests. Theorem =thm:d5= and the README identify the population, the
+divisor and the central value. The theorem fixes the modulus convention.
+The coefficient \(1/6\) is visible in the abstract and theorem. The proof
+reaches the real chamber before it requires a reader to follow a change of
+elliptic model. The assumed familiarity with lattices and elliptic surfaces
+fits the technical pace. No venue-specific judgment is possible.
+
+The five steps in the brief were recoverable cold. In particular §6 explains
+the gain from a smooth source chart before pricing the double root. The
+second marking and the local estimate have distinct roles in the argument.
+The finite check is confined to the needed enclosure. I found no suggestion
+of a sharp denominator, broader priority, explicit isomorphism or formal proof.
+
+** Calibration against the brief’s examples
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-368f9b2f2896
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+- The Brandhorst–Hashimoto §6.4 model appears beside the complex coordinate
+  substitution. The orientation and normal-bundle sign are worked out on the
+  real locus, so an imported lattice classification need not decide them.
+- In the manner identified in Schütt–Shioda Table 1 and Theorem 6.3, §3 moves
+  rapidly from fibres to sections. The extra lines on the 3-primary group buy
+  a specific distinction at determinant 72. Keep the Picard-number gloss on
+  “singular” and the orientation check beside the Shimada citation in §5.2.
+- Lawford Lemma 3 and Theorem 5 provide a precise comparison for the passage
+  to a marginal. The chamber Jacobian and the switch to modulus answer the
+  adjacent reader’s normalization question once.
+- The separation of candidate and absolute value identified in the brief’s
+  Wan–Zucker comparison works particularly well. The cubic versus elliptic
+  nome distinction in §5.1 belongs next to the inversion identities. Moving
+  this technical material to the opening would obscure the scalar problem.
+
+** Disposition for the coordinating editor
+:PROPERTIES:
+:ID: org:01a26e47-a1b6-7741-9e2e-368e711f200c
+:ADDED: [2026-12-13 Sun 00:21]
+:END:
+
+1. Proof-essential explanations already present include the integral index,
+   the monodromy circuit, the two embeddings, both double-root estimates and
+   the direction of the enclosure. Retain them. Resolve the two introductory
+   precision points against =prop:rational= and the fifteen entries in
+   =lem:separation=. No change to the proof or replay is indicated by this
+   literary read.
+2. For the primary reader, preview the purpose of the rank-19 lattice in §4.
+   Refer to the exhibited sublattice to avoid implying a separate theorem
+   about generic Picard rank. Verify that §5.2 still proves the specialization
+   and identification, and that §5’s opener no longer duplicates the cue.
+3. For adjacent readers the §2 action cue remains optional. The existing
+   sign calculation suffices. Check that the ordinary ordering count remains
+   distinct from the twisted action if the cue is added.
+4. An account of the fibration search, elementary lattice background,
+   additional priority disclaimers or a second proof map would distract
+   this reader. Preserve the current split. No further editorial change
+   appears necessary once the local issues above are disposed of.
