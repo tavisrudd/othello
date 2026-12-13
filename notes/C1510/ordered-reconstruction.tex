@@ -1,0 +1,194 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\TV}{TV}
+\title{Minimax Reconstruction of Ordered Families\\in Total Variation}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which single distribution best approximates every law in a family?
+Consider laws on a finite space indexed by finitely many ordered
+settings or varying continuously over a compact interval. Assume
+each outcome probability rises and then falls, with its own peak.
+We prove that the minimax total variation error equals the maximum,
+over increasing paths, of the sum of successive distances divided
+by the number of vertices. A witness needs at most one vertex per
+outcome. For binomial laws on any closed bias interval we construct
+an attaining distribution from a partition of the counts and an
+envelope of cumulative probabilities. With rational endpoints of at
+most $H$ bits, we certify both a reconstruction and the optimum to
+error $2^{-P}$ in $(m+1)\operatorname{poly}(P+H+\log(m+1))$ bit
+operations for $m$ trials. Over the full bias range the best worst-case
+overlap is asymptotic to $2\sqrt{\log m}/(\pi\sqrt m)$. Independent
+reconstruction of the individual trials achieves only $2^{-m}$.
+\end{abstract}
+
+\section{One law for every setting}\label{sec:path}
+Suppose an experiment has the same observation law at every setting
+$t$, but the distribution $P_t$ that we wish to reproduce depends on
+$t$. Any randomized reconstruction has one output law $q$ throughout
+this family. Conversely, we can generate any such $q$ by ignoring the
+observation. On a finite outcome space $\mathcal X$ the error is therefore
+\[
+ R=\min_q\sup_t\TV(P_t,q),\qquad
+ \TV(P,q)=\tfrac12\sum_{x\in\mathcal X}|P(x)-q(x)|
+         =1-\sum_x\min(P(x),q(x)).
+\]
+We call a minimizing law a center. The sum of the minima is the overlap.
+For finite parameter sets this is the comparison of a constant channel
+with the target channel \cite[Theorem~3 and (7)]{raginsky}.
+If the observation law is constant only on a subfamily, its radius
+gives a lower bound for the larger problem.
+
+Order the settings. We require that whenever $s<t<u$,
+\begin{equation}\label{eq:order}
+ P_t(x)\ge\min\{P_s(x),P_u(x)\}\qquad(x\in\mathcal X).
+\end{equation}
+In other words, the settings at which a given outcome reaches a
+given height form an interval. No order on the outcomes is required.
+
+\begin{theorem}\label{thm:path}
+Let the settings be a nonempty finite ordered set or a compact real
+interval on which the probabilities are continuous. Under
+\eqref{eq:order},
+\begin{equation}\label{eq:path}
+ R=\max_{k\ge1,\ t_1<\cdots<t_k}
+ \frac{1}{k}\sum_{j=1}^{k-1}\TV(P_{t_j},P_{t_{j+1}}).
+\end{equation}
+Some maximizing list has at most $|\mathcal X|$ vertices.
+For $n$ finite settings a greedy scan constructs both a center and
+a maximizing list in at most $n$ passes.
+\end{theorem}
+
+The denominator counts vertices. A pair of settings gives half their
+distance, but a third setting can force a larger error. We first
+show how to see this obstruction. Section~\ref{sec:binomial} turns it
+into an exact decoder for a continuum of binomial laws.
+Sections~\ref{sec:search} and~\ref{sec:precision} distinguish exact
+comparisons from computation with a prescribed bit budget.
+
+\subsection{Area that a single law cannot cover}
+Draw one column of width one per outcome. Let $H_t$ be the region
+under the heights $P_t(x)$. Each row of probabilities thus gives a
+region of area one. When rows arrive in increasing order, a point in
+the new region that has appeared before must also lie in the preceding
+region, by \eqref{eq:order}. Hence
+\begin{equation}\label{eq:union}
+ \left|\bigcup_{j=1}^k H_{t_j}\right|
+ =1+\sum_{j=1}^{k-1}\TV(P_{t_j},P_{t_{j+1}}).
+\end{equation}
+A law at distance at most $\lambda$ from every row misses area at
+most $\lambda$ in each region. The union has area at most $1+k\lambda$.
+This proves the lower bound.
+
+For example, take three independent signs with common probability
+$p\in[0,1]$ of a plus sign. All signs were erased. It suffices to
+reconstruct the count of plus signs, since forgetting their positions
+contracts total variation and placing the plus signs uniformly
+conditional on the count preserves distance to each model.
+At settings $0,1/2,1$ the count laws are
+\[
+ \frac18\begin{pmatrix}
+ 8&0&0&0\\ 1&3&3&1\\ 0&0&0&8
+ \end{pmatrix}.
+\]
+The successive distances are both $7/8$. Thus the three rows require
+error at least $7/12$, whereas any two require at most $1/2$ by
+taking their midpoint.
+
+The count law $(5,1,1,5)/12$ attains $7/12$ on the entire interval.
+By symmetry take $p\le1/2$. If $(1-p)^3\ge5/12$, the first count
+alone gives the required overlap. Otherwise $p>1/4$ since
+$27/64>5/12$. Each middle probability is at least $3/32>1/12$,
+and the extreme probabilities sum to $1-3p(1-p)\ge1/4$, both below
+$5/12$. Together they give overlap at least $5/12$.
+
+Every sign in the reconstruction is marginally fair. Making the
+signs independent would be costly. For $m$ trials with independent
+imputed probabilities $p_i$, the probabilities assigned to the
+two constant strings multiply to $\prod_i p_i(1-p_i)\le4^{-m}$.
+At one endpoint the overlap is at most $2^{-m}$. Uniform strings
+attain this bound since every target law has some atom of mass
+at least $2^{-m}$.
+
+\subsection{Constructing the center on finitely many rows}
+Number the rows $1,\ldots,n$. Cut each outcome column horizontally
+at its distinct probability heights and at zero. Every resulting
+strip occurs in consecutive rows. To test error $\lambda\in[0,1]$,
+buy portions of strips at unit cost per unit area, requiring coverage
+$c=1-\lambda$ in each row. A center of error at most $\lambda$
+can do this for cost at most one. Conversely slide the purchased
+parts to the bottom of each column. This only increases their
+intersection with each row. If the cost is at most one, complete
+the heights to a probability vector by adding the missing mass.
+
+This is a fractional interval covering problem with capacities.
+For the consecutive-ones formulation see \cite[Sections 1--2]{cover}.
+Greedy optimality for integral interval multicover is discussed
+in \cite{greedy}.
+We give the scan because its purchases also produce a witness for
+the radius. At row $j$, buy just the deficit, taking unused strips
+present there in decreasing order of last occurrence. Buy a fraction
+of the last strip if necessary. Area one is available in the row
+including prior purchases.
+
+Let $L_j$ be the cumulative cost, including expired purchases,
+$L_0=0$, and $I(i,j)=|H_i\cap H_j|$. Then
+\begin{equation}\label{eq:scan}
+ L_j=\max\bigl(\{L_{j-1},c\}\cup
+       \{L_i+c-I(i,j):1\le i<j\}\bigr).
+\end{equation}
+Indeed every purchase through $i$ still present at $j$ also covers
+$i$. At most $I(i,j)$ of that earlier cost can meet the demand at
+$j$. This proves all lower inequalities. If the scan buys nothing
+at $j$, equality holds with $L_{j-1}$. If it buys and no purchase
+has expired, the total is $c$. Otherwise take the last earlier row
+$i$ at which it bought any portion expiring before $j$. To reach
+that portion it exhausted every strip covering both $i$ and $j$.
+All later purchases through $j$ are still present. The total is
+therefore $L_i+c-I(i,j)$.
+
+Since $c-I(i,j)=\TV(P_i,P_j)-\lambda$, each path gives a lower
+bound on $L_n$ equal to one plus its weight minus $\lambda$ per
+vertex. Conversely at each buying row the equality case either
+starts a path or appends the row to a path ending at the earlier
+buying row $i$. Between purchases carry the same path forward.
+Thus for $c>0$ some path attains the bound. At the largest ratio
+in \eqref{eq:path} the cost is one, proving sufficiency.
+
+Start at $\lambda=0$. If a full scan costs more than one, raise
+$\lambda$ to the ratio of its attaining path. This never overshoots
+the optimum. At the new price the previous path has zero excess.
+If another scan fails, its path must have fewer vertices, since
+a path at least as long with positive excess would have beaten
+the old path at the old price. A single vertex cannot force an
+increase. Including the final successful scan gives at most $n$
+passes. Keep the last path that raised the price, or any single
+vertex if zero already worked.
+
+For a continuous family, take the supremum over finite paths.
+At this radius every finite set of constraints on $q$ is feasible.
+The closed constraints have a common point by compactness of the
+probability simplex. In either setting, retain one maximizing row
+per column in any given path. The union area stays fixed while
+the vertex count can only fall, so \eqref{eq:union} shows that
+the ratio cannot decrease. This gives the asserted length bound.
+Maximize on each compact set of weakly ordered settings
+and remove repetitions. For zero radius use one vertex.
+This proves Theorem~\ref{thm:path}.
+
+\input{binomial}
+\input{search}
+\input{precision}
+\input{windows}
+\input{ordered-refs}
+\end{document}
