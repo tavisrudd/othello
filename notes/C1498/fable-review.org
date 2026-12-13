@@ -1,0 +1,240 @@
+#+title: C1498 · Fable independent mathematical referee report
+#+date: 2026-12-13
+
+Private review of proof.org at 7e636d2d6 and opus.org at 661cac11d.
+I read the arguments and checked the controls by hand. The first pass
+preceded inspection of the task's editorial aims.
+
+* Cold reading, summary and contribution
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4afada8ce148
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+I infer a reader in computational combinatorics or applied probability
+who has exact moments of a centered Gaussian cubic. What can a short
+prefix tell this reader about a remote coefficient or an actual
+characteristic value? These questions need different hypotheses.
+
+For the specified integral scalings the answer to the first is a
+prime-power digit representation. Its exact minimum linear dimension
+comes from the Smith factors of a finite matrix of blocks crossing a
+cut. For the second the answer for every n≥3 is an exact integral of
+an Euler derivative of a compact Stieltjes transform. Positive rules
+on the two measures give an absolute analytic error bound. The
+arithmetic answer does not bound the real error. The characteristic
+value concerns C, with its random radial factor, distinct from G.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af9ec766f04
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The most useful arithmetic step is the compression to crossing
+blocks including their torsion. The modulo-eight example makes both
+the gap to the constructive bound and the failure of field reduction
+visible. Cost to obtain the prefix remains material. Minimal linear
+dimension alone settles neither runtime nor minimum state count.
+
+The stronger independent mathematical story is the integral repair
+of the divergent series. Distributional factorization resolves the
+identification problem that matching all coefficients would leave
+open. The explicit rate makes the consequence quantitative. Its
+constants can deteriorate with n or s. The work gives no priority,
+performance, conditioning or certified decimal result.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af87814b801
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+** Coefficients and blocks
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af7fb30c49b
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The residual projection has rank n−1, and the scaling gives covariance
+nI−J and R² equal to the unscaled residual sum of squares. This yields
+the gamma shape and the factor 8^m. The Wick count uses labelled slots
+and opposite characters, so a loop forces a forbidden zero third
+label. At n=3 the count is binom(2m,m)(3m)!. At n=4 it is
+6^{2m}((2m)!/(2^m m!))³. At n=5 the integer imbalance matrix has
+determinant five. Equal opposite counts leave multiplicities m+j and
+2m−j for the two independent matchings. Division by (2m)!m! gives
+all three stated β's. Splitting the last Laurent factor in B leaves
+binomial factors binom(m+j,j) and binom(2m−j,m−j), as required.
+
+The triangle and box tests work, including the phasor specialization
+where differences against the distinguished index supply ±e_i.
+The ghost telescope scales each chosen support into d_i p^i P. A cut
+after l forces its lower exponent into p^l times the lattice and into
+M P with M<p^l, hence zero. Translation removes exactly the common
+substitution above the cut. Covering every internal gap charges at
+least length minus one, including at p=2. A final zero cannot cover
+its left gap. These observations justify the padded block formula
+independently of a citation.
+
+** Representation, minimum and arithmetic restrictions
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af60061c161
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The middle is unique for each length. Pending strings of length j
+number (p−1)p^{j−1}, and their nonempty total plus the boundary is
+p^{floor(r/2)}. A fixed middle digit leaves at most p^{l−1} pairs.
+Summing geometrically gives the stated sparse cost, with prefix
+recursion costing O(r p^r). At r=1 only the boundary survives.
+
+The cut in H is exhaustive and disjoint. Crossing contributions have
+one nonempty suffix and one nonempty prefix. Ordering by length gives
+identity diagonal blocks in both finite outside factors, with the
+empty row and column included. Thus short rows generate all full
+rows and short columns detect their relations. In particular the
+finite Smith calculation really controls the infinite row module M.
+For each nonzero ideal p^i R its quotient by p^{i+1} R contributes
+one dimension to M/pM. An arbitrary d-coordinate realization bounds
+this generator count by d because its reachable row submodule inside
+R^d admits at most d generators by elimination over the chain ring.
+In reverse, chosen lifts of digit shifts on generators intertwine
+evaluation on every word, even if lifts differ by relations. Hence
+(3) is an equality for the stated model, including nonfree modules.
+
+In D put t=p^{r−1}. The initial degree is at most (t+1)(t−1).
+Before section the upper bound is
+(t²−1)+(pt−1)+((p−1)t−1)(t−1)=pt²−1. The lifted Frobenius identity
+supplies exactly the denominator power t+1 after section. The
+smallest exponent case p=2,r=1 gives zero as allowed. This argument
+is conditional on the ratio identity and independent of minimality.
+
+The scaling and precision warnings in E are correct. In particular
+v₂ binom(2m,m)=s₂(m), and at n=5 the spherical denominator uses
+(2)_{3m}=(3m+1)!. The Pascal and phasor prefix costs count ring
+operations. Modulo four the only crossing factor is 2 and a run of
+one or more zeros before a single one gives 2.
+
+** Integral identification
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af5cbfec789
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+A nonzero third moment direction exists by the k=1 extremizer,
+and its neighborhood has positive probability. This justifies
+the divergence lower bound. Taylor through degree 2M−1 gives the
+claimed absolute remainder. The constraint gradients on the sphere
+are independent, so the two-level extremum gives the support K.
+
+Triplication of rising factorials supplies 8·27/4=54 and the shift
+ratio P. More importantly, at imaginary exponent it gives the
+characteristic function of the log product with scale 27. Factoring
+the three gamma laws leaves a squared normal divided by two and two
+exponentials. The conditional normal variance in the cosine argument
+is 108s G²(∏V_j)UW, giving exp(−sYUW). This checks the factor of
+two independently. Integrating against the derivative of t^q e^{-t}
+gives q(F_{q+1}−F_q)=3s F'_q with vanishing boundaries. Polynomial
+domination on positive compact intervals and bounded Euler kernels
+suffice for iteration and passage to zero. No inference from formal
+series equality to equality of functions occurs.
+
+** Error and controls
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af4efcf77e5
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The sign-change proof needs a support point off the polynomial's
+roots, supplied by more than r points. Orthogonality, division and
+cardinal squares then give the claimed exactness and positivity.
+The outer moments follow by integration by parts. In the complex
+h disk the argument of 1+z has magnitude at most δ. Thus
+Re v≥γ|v|. Summing the cosine series gives the displayed resolvent
+with prefactor 1/v. Since |v+1|≤2|v|, one has
+1−|q|≥γ/(2|v|) and |q|^{2r}≤exp(−γr/D). The two measures cost a
+factor two in the tail, giving 8/γ. The second variable adds its
+own term under a positive rule of mass one. Cauchy on the analytic
+differences gives C_P only once. One discarded tail costs e^{-U},
+two cost twice this, and D=O(r^{1/3}) for the proposed cutoff.
+Differentiating the perturbed resolvent in t gives the additional
+e^δ in (6). Telescoping the two masses and product of nodes proves
+that budget. At n=4 the sign change at 1/5 is real.
+
+For H the compact product has the claimed moments by triplication.
+The first two after mixing with U are 6 and 180. Jensen and the
+quadratic majorant give the advertised endpoints. In opus.org the
+symmetric binomial sums through seven agree with the table. Modulo
+eight the crossing rows are (2,4) and twice that row. Multiplying
+M_0^h by M_1 from the boundary gives 4+2(2^h−1), including h=0.
+The listed remote tests follow from the spacing of ones. The packet
+recurrence is an auxiliary comparison target, unused in this proof.
+
+The four sign rows reproduce the covariance and leave exactly six
+mixed terms. Successive normal integrations give the factor 36.
+The arcsine integral and UA law convert it to 72UAB. The two second
+moments before scaling by s² are 180 and 1458. Cauchy–Schwarz gives
+the upper endpoints 1−3/65 and 1−18/181. The lower endpoints and
+zero argument agree. These are analytic checks of the proposed
+controls. No numerical implementation was tested.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af3259a8b86
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The separation in A and the sign-changing example in G prevent the
+most plausible misreadings. Keep the log-characteristic argument and
+the explicit distinction between M/pM and reducing entries. The
+modulo-eight realization would make a good running example for C.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af2847b43f2
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+No mathematical blocker. A combined publication would need a reason
+why the same reader needs both algorithms. Sharing the moment prefix
+alone supplies a weak editorial connection.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af149dde7a5
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+1. In H use the enclosing intervals [0,K] and [0,U] for nodes and
+   representatives. Gaussian nodes in general belong to the convex
+   hull and need not belong to the support itself.
+2. Keep the recurrence explicitly auxiliary in any reuse of opus.org.
+   Its general validity is outside this review and unnecessary for
+   every listed residue. The existing comparison-only wording suffices.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4af057c950a3
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+Accept as a private mathematical validation. Retain the digit method
+as a supporting algorithm absent a use for the minimum. Consider the
+real result independently if an application needs the unbounded cubic.
+Its direct identification and quantitative rate merit consideration
+together. I would defer a combined paper and any production commitment.
+
+* Second pass against the task
+:PROPERTIES:
+:ID: org:01a26e8f-dd67-75d0-bcae-4aef93cfa6c9
+:ADDED: [2026-12-13 Sun 01:40]
+:END:
+
+The C1498 scope and gate match the inferred questions and limits.
+No approved manuscript charter accompanied the two reviewed files.
+The application gate in opus.org is appropriate. For the private
+record the only optional clarification is H's interval wording, owned
+by the proof author and checked by the unchanged derivative estimate
+on t≥0. The recurrence needs no change. A later manuscript would
+require its own calibration, evidence and cold read.
