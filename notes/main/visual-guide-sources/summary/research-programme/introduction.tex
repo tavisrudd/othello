@@ -331,7 +331,7 @@ That observation travels well. Keep each price beside the function a block can s
 \topic{How fast is Ergodis?}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine} for optimization, scheduling, graph queries, logic and algebra. Its speciality is finding mathematical shortcuts. Even the search that remains can be remarkably fast.}
 \leftcol
 \sub{The same task, two clocks}
-How long does it take to build a model, solve it and extract the answer? Start each solver with the same data already loaded. Each step to the right below multiplies the speedup by ten.
+How long does it take to build a model, solve it and extract the answer? Across these four workloads, Ergodis ran \textbf{127 to 2,439 times faster} than the leading solvers shown below.
 \begin{drawing}[6.96]
 \foreach \x/\val in {5.05/1,6.8/10,8.55/100,10.3/{1{,}000}}{
  \draw[muted!32,thin](\x,.82)--(\x,6.41);
@@ -348,7 +348,7 @@ How long does it take to build a model, solve it and extract the answer? Start e
  \fill[blue](\endx,\y)circle(2.75pt);
  \node[above,blue,fill=white,inner sep=1pt]at(\endx,\y+.18){\bfseries\shown$\times$};}
 \end{drawing}
-\tagline{\href{https://tavisrudd.github.io/ergodis/demos/benchmarks}{\textcolor{blue}{\textbf{Explore the live benchmark charts}}}. For each of the four application examples, divide the named solver's median time by that of Ergodis. Seven runs per solver on the same machine.}
+\tagline{\href{https://tavisrudd.github.io/ergodis/demos/benchmarks}{\textcolor{blue}{\textbf{Explore the live benchmark charts}}}. Each grid interval represents a tenfold increase in speedup. We compare median times from loaded input to answer over seven runs per solver on the same machine.}
 \rightcol
 \sub{On established problems}
 \link{ergodis/blob/main/BENCHMARKS.md\#smt-lib-qf_uflia-against-z3}{SMT-LIB 2025}\quad On the 580 problems in the QF\_UFLIA suite that both solvers decided, Ergodis was \textbf{5.41$\times$ faster} than Z3 with proofs enabled, by geometric mean. An independent checker accepted all 580 Ergodis certificates.
