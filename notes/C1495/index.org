@@ -68,3 +68,7 @@ controls and a reason to stop if the use case fails.
 - [[file:brief.org][Proposed charter, dispositions and checklist]] · [[file:guide.org][private visual plan]].
   Technical review passed. DP11 full text, research positioning and
   author approval remain open. No manuscript or priority verdict.
+
+[[file:README.md][Private guide and navigation]] · [[file:visual_proof/peaks.pdf][Six plates]] · [[file:guide.org::*Rendered draft and checks · 13 December 2026][Scope and checks]]
+at 3366a4967. This draft addresses strict peak ranking under exact
+sampling, with the adversarial model treated separately.

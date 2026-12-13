@@ -72,3 +72,44 @@ projection pairings and rate normalization. Mark examples, projections
 and imported results. Reader test, metadata, links, numbering, colour
 and grayscale PDF and PNG checks and desktop and phone README
 accordion inspection remain pending. No rendering is implied.
+
+* Rendered draft and checks · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26eb7-3e22-74ab-88cd-ce26b9b222d3
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+Private freeze 3366a4967, six plates and an unnumbered cover.
+Use the private footer. No public destination or approved manuscript
+exists. The guide assumes exact scalar readings. Its proofs concern
+the meter and positive-mass models in proof.org at dee9abce5.
+
+1. The four translates from example.org use identical horizontal units.
+   Breaking the two arcs at an inserted endpoint makes the disjoint
+   count visible. The strict midpoint bound is proved on this plate.
+2. The exclusive square readings are crossed off on a categorical
+   axis of root magnitudes. The proof record supplies the extension
+   to larger dimension and mixed edits.
+3. Bit patterns count the trials. The second panel pairs bitwise
+   complements and distinguishes full support from a projected pair.
+4. The conditional argument from the joint Poisson comparison replaces
+   the planned citation. It pays once for all low-support scores.
+5. The rate plot uses the displayed analytic formulas, with the
+   crossing specified implicitly. Dots inside squares mark ties.
+   The guide states the shift and lattice qualification. The limiting
+   sum, tightness and full high-support argument remain in proof.org.
+6. The access transfer is imported from the main proof and the
+   iid supplement at 408bd9db1. The last diagram shows four edges
+   of a competing cube with two endpoints outside. The bound is for
+   uniqueness. No search cost or contamination model is inferred.
+
+The isolated Makefile update and check reproduced the PDF and seven
+180 dpi images byte for byte with no TeX diagnostics. Inspected the
+cover and each plate in colour and grayscale, including numbering,
+title and author. Checked the six common signed roots on plate 2 by the two
+lists in example.org (three common absolute values with both signs).
+The label checker found twelve panel labels. The cover labels its
+example. The private README uses visual_accordion.convert with an
+idempotence check. All 13 images loaded in local GFM rendering in
+Firefox at 1120 and 390 pixels. Each of six jumps and returns worked
+in both initial fold states. Reader disposition is separate.
