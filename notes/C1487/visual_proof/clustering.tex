@@ -1,0 +1,437 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Fit Gives the Shorter Recurrence?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Minimum Recurrence Width under Certified Distortion},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / Minimum recurrence width}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\skipline}{\par\vspace{7pt}}
+\newcommand{\sites}[2]{%
+ \foreach \i in {0,...,#1}\foreach \j in {0,...,#2}
+   \draw[blue,line width=.8pt,fill=white] (\i,\j) circle(2.3pt);}
+\newcommand{\layers}[1]{%
+ \foreach \k in {0,1}{
+ \begin{scope}[shift={({3+6*\k},2.65)},scale=#1]
+ \begin{scope}[shift={(-1.5,-1.5)}]
+ \draw[quiet,line width=.9pt] (0,0) grid (3,3);
+ \ifnum\k=0 \draw[highlight] (0,3)--(3,1.5);\else
+ \draw[highlight] (0,1.5)--(3,0);\fi
+ \sites{3}{3}
+ \ifnum\k=0 \fill[red] (0,3) circle(3.4pt) (2,2) circle(3.4pt);\else
+ \fill[red] (1,1) circle(3.4pt) (3,0) circle(3.4pt);\fi
+ \node[below] at (1.5,-.18) {$i=0,\ldots,3$};
+ \node[rotate=90,above] at (-.18,1.5) {$j=0,\ldots,3$};
+ \node[above] at (1.5,3.18) {$k=\k$};
+ \end{scope}\end{scope}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / CLUSTERING WITH AN ERROR BUDGET}\par\vfill
+\begin{minipage}{.467\linewidth}
+{\sizeat{36}{40}Which fit gives the\\shorter recurrence?\par}
+\vspace{18pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}Minimum Recurrence Width under Certified Distortion\par}
+\vspace{13pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.494\linewidth}
+\begin{fig}\layers{1.24}\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Seven links have fitted lengths proportional to $1,1,1,2,2,2,3$.
+Take $i$ short links, $j$ medium links and $k$ long ones.
+Which choices take half the total length? Each solid dot marks a way
+to reach six. Count each triple just once.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{SEVEN LINKS}{How much can we change the lengths?}
+{A freely jointed chain has seven independent uniform directions in the plane.
+We want a short recurrence for the fitted moments of squared endpoint distance.}
+\begin{panel}
+\sub{Spend the same budget two ways}{exact example}
+Measure lengths in sixteenths. Replace each group by its average.
+A filled dot marks the original length, a ring the fitted length.
+Read the vertical gaps and square them.
+\begin{fig}
+\foreach \r/\name in {0/A,1/B}{
+\begin{scope}[shift={(1.35,{3.2-2.88*\r})},x=1.55cm,y=.64cm]
+\node at (-.73,1.5) {\textbf{\name}};
+\foreach \y in {0,...,3}{
+ \draw[quiet] (-.37,\y)--(6.37,\y);
+ \node[left] at (6.96,\y) {\the\numexpr\y+1\relax};}
+\ifnum\r=0
+ \draw[solidline] (-.35,.5)--(3.35,.5) (3.65,2)--(5.35,2);
+\else
+ \draw[solidline] (-.35,.33333)--(2.35,.33333) (2.65,1.66667)--(5.35,1.66667);
+\fi
+\draw[solidline] (5.65,3)--(6.35,3);
+\foreach \i/\y/\a/\b in {0/0/.5/.33333,1/0/.5/.33333,2/1/.5/.33333,3/1/.5/1.66667,4/2/2/1.66667,5/2/2/1.66667,6/3/3/3}{
+ \pgfmathsetmacro{\fit}{(1-\r)*\a+\r*\b}
+ \draw[highlight] (\i,\y)--(\i,\fit);
+ \draw[blue,fill=white,line width=1pt] (\i,\fit) circle[radius=3.65pt];
+ \fill[ink] (\i,\y) circle[radius=2pt];}
+\end{scope}}
+\end{fig}
+\captionline{In A the groups are $1122\mid33\mid4$, in B they are $112\mid233\mid4$.
+A ring around a dot means zero error.}
+\skipline
+A costs $4(1/2)^2=1$. Each triple in B costs
+$2(1/3)^2+(2/3)^2=2/3$, so B costs $4/3$. Divide by $16^2$ to
+get squared errors in units of total length.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the average response close}{from the paper}
+For positive lengths $w_i$ summing to one, write $R_w$ for the distance
+between the ends. Let $y_i$ be the fitted lengths and
+$E=\sum_i(w_i-y_i)^2$. Section C of the private proof gives
+\[
+ \left|\mathbb E\cos(t R_w)-\mathbb E\cos(t R_y)\right|
+ \le \tfrac12 T^2E\qquad (|t|\le T).
+\]
+Why squared error? At the fitted lengths symmetry makes the first
+variation vanish. Along the straight path back to the input, the
+expected squared speed of the endpoint is $E$ by independence.
+The Hessian of $\cos(t|z|)$ has norm at most $t^2$.
+Integrating twice supplies the factor $1/2$.
+\skipline
+Ask for error at most $1/96$ throughout $|t|\le2$. The certificate requires
+\[
+ 2E\le 1/96 \quad\Longleftrightarrow\quad
+ 256 E\le 4/3 .
+\]
+Both fits qualify. B spends the last fraction of the allowance.
+\skipline
+We optimize over fits passing this test. The actual response error
+could be smaller. The sphere model on the next plate uses a separate
+certificate in Section C.
+\end{panel}
+\takeaway{With both fits allowed, we can choose by recurrence width. What do we need to count?}
+\plate{2}{BALANCE}{Four hits can outweigh two extra choices}
+{Merge groups with equal means. For each distinct length choose a count from zero to its multiplicity. Record only counts, even when several links share a length.}
+\begin{panel}
+\sub{A has fewer choices}{exact example}
+The fitted lengths in sixteenths are $3/2,3,4$, with multiplicities
+$4,2,1$. Half the total is eight. Multiply by two and look for
+\[
+ 3i+6j+8k=16 .
+\]
+\begin{fig}
+\foreach \k in {0,1}{
+\begin{scope}[shift={({3+6*\k},2.65)},scale=1.04]
+\begin{scope}[shift={(-2,-1)}]
+\draw[quiet,line width=.9pt] (0,0) grid (4,2);
+\ifnum\k=0 \draw[highlight] (1.33333,2)--(4,.66667);\else
+\draw[highlight] (0,1.33333)--(2.66667,0);\fi
+\sites{4}{2}
+\node[below] at (2,-.18) {$i=0,\ldots,4$};
+\node[rotate=90,above] at (-.18,1) {$j=0,\ldots,2$};
+\node[above] at (2,2.18) {$k=\k$};
+\end{scope}\end{scope}}
+\end{fig}
+\captionline{Each line misses every dot. Neither $16$ nor $16-8$ is a multiple of three.}
+\skipline
+Of $D=5\cdot3\cdot2=30$ choices, $q=0$ balance.
+Taking the remaining links pairs each choice below half with one above.
+This gives $H=(D-q)/2=15$ pairs.
+\end{panel}\hfill
+\begin{panel}
+\sub{B leaves fewer pairs}{exact example}
+The lengths $4/3,8/3,4$ occur $3,3,1$ times.
+Divide the half-length equation by $4/3$ and look for
+\[
+ i+2j+3k=6 .
+\]
+\begin{fig}\layers{1.04}\end{fig}
+\captionline{Two hits per layer. Of $D=4\cdot4\cdot2=32$ choices, $q=4$ balance.
+This leaves $H=(32-4)/2=14$ pairs.}
+\skipline
+\argumentlabel{from the paper}\quad
+For any such fit with $n\ge3$ links, width means the least shift span of a nonzero eventual recurrence with polynomial coefficients (private proof, Problem and conclusions). It is $H$ for moments of $R_y^2$,
+and $S=H-1$ for even moments of $\sum_i x_i^3/\sqrt{y_i}$ with $x$
+uniform on the unit sphere perpendicular to $\sqrt y$.
+\end{panel}
+\takeaway{B gives the shorter recurrence. Can minimizing the product of the count ranges still help?}
+
+\plate{3}{THE PRODUCT}{Swapping puts the data in order}
+{Take $n\ge3$ positive rational weights summing to one. Partition them into arbitrary groups with $E\le B_0$ for rational budget $B_0\ge0$. First minimize $D=\prod_j(n_j+1)$ for group sizes $n_j$.}
+\begin{panel}
+\sub{Sort the assigned centers}{local argument}
+Freeze the fitted centers and their capacities. In sorted data, swap
+a pair of inverted assignments. Each line connects a datum to its assigned center. Compare the squared errors.
+\begin{fig}
+\foreach \a/\title in {0/crossed,1/ordered}{
+ \begin{scope}[shift={({1+4*\a},1.35)}]
+ \node at (1.1,3.6) {\title};
+ \foreach \x/\lab/\second in {0/x/u,2.2/y/v}{
+ \node[above] at (\x,2.5) {$\lab$};
+ \node[below] at (\x,0) {$\second$};}
+ \ifnum\a=0\draw[other] (0,2.5)--(2.2,0) (2.2,2.5)--(0,0);
+ \else\draw[solidline] (0,2.5)--(0,0) (2.2,2.5)--(2.2,0);\fi
+ \foreach \x in {0,2.2}\fill[ink] (\x,2.5) circle(2pt) (\x,0) circle(2pt);
+ \end{scope}}
+ \draw[solidline,fill=blue!8] (9,1.35) rectangle (11.2,3.85);
+ \node[above] at (10.1,3.85) {$y-x$};
+ \node[rotate=90,above] at (9,2.6) {$v-u$};
+ \node at (10.1,2.6) {saving$/2$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Lines show assignments in order only.
+For $x\le y$ and $u\le v$ the saving equals twice the indicated area.}
+\[
+ (x-v)^2+(y-u)^2-(x-u)^2-(y-v)^2=2(y-x)(v-u).
+\]
+Repeat to sort. Refit each interval to its mean, which minimizes its
+error. Merge adjacent equal means. This can only reduce $D$ since
+$(a+1)(b+1)>a+b+1$. Thus some product optimum uses intervals.
+\end{panel}\hfill
+\begin{panel}
+\sub{Round the product, keep the error exact}{local argument}
+For $0<\eta\le1$ set $\gamma=1+\eta/(2n)$.
+Charge an interval of length $a$ the least integer $c_a$ with
+$\gamma^{c_a}\ge a+1$. Add charges to approximate multiplication.
+\begin{fig}
+ \foreach \i in {0,...,7}{
+ \draw[blue,fill=blue!6] ({1+1.25*\i},2.45) rectangle ++(1.25,.9);}
+ \draw[highlight,fill=red!5] (7.25,2.45) rectangle (11,3.35);
+ \node at (9.125,2.9) {last $a$ entries};
+ \node at (4.125,3.87) {previous prefix};
+ \draw[solidline,->] (7.25,2.25)--(7.25,1.36);
+ \draw[highlight,->] (11,3.54)--(11,4.37);
+ \node[below] at (7.25,1.33) {$F(i-a,c-c_a)$};
+ \node[above] at (11,4.38) {$F(i,c)$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad One candidate cut at $i-a$ for $i=8$, $a=3$.
+Try every last interval.}
+\skipline
+Store the least squared error $F(i,c)$ for a prefix of length $i$ at
+total charge $c$, before merging. Start with $F(0,0)=0$ and all other empty entries infinite. Add the last interval's error to
+its predecessor. Backtrack from the least feasible final charge and merge.
+\skipline
+Each rounded factor overshoots by at most $\gamma$. The total loss factor is at most $\gamma^n\le1+\eta$.
+Section A bounds the charges by $n+4n^2/\eta$ and proves polynomial
+bit cost in input length and $1/\eta$.
+\end{panel}
+\takeaway{This gives a fully polynomial approximation scheme for the product. The swap gives no control over balance.}
+\plate{4}{THE WIDTHS}{How many hits can a positive sum have?}
+{In the count grid, moving right or up adds a positive length. Trace any path made of these moves. It can hit half the total at most once.}
+\begin{panel}
+\sub{Peel off a row and an edge}{local argument}
+In B, fix $k$ and start at the lower left. Walk right to the wall,
+then up. Repeat inside the rectangle left over. The four paths have
+one feature in common.
+\begin{fig}
+\begin{scope}[shift={(1.6,.55)},scale=1.36]
+ \draw[other] (-.22,3.22)--(3.22,-.22);
+ \foreach \i in {0,1,2}{
+ \pgfmathsetmacro{\m}{3-\i}
+ \draw[solidline,-{Stealth[length=6pt]}] (0,\i)--(\m,\i)--(\m,3.19);}
+ \foreach \i in {0,...,3}\foreach \j in {0,...,3}
+ \fill[blue] (\i,\j) circle(2.5pt);
+ \foreach \i in {0,...,3}
+ \draw[highlight] (\i,{3-\i}) circle(5pt);
+ \node[below] at (1.5,-.06) {$i$};
+ \node[left] at (-.12,1.5) {$j$};
+\end{scope}
+\node[anchor=west] at (6.9,4.65) {ranks $i+j$ visited};
+\foreach \i in {0,...,3}{
+ \node[anchor=west] at (6.9,{3.85-.88*\i}) {path \the\numexpr\i+1\relax};
+ \pgfmathtruncatemacro{\last}{6-\i}
+ \foreach \j in {0,...,6}{
+  \ifnum\j<\i\else\ifnum\j>\last\else
+  \node at ({8.7+.46*\j},{3.85-.88*\i}) {$\j$};\fi\fi}
+ \draw[highlight] (10.08,{3.85-.88*\i}) circle(7pt);}
+\end{fig}
+\captionline{Each path visits rank three once. The last path consists of the
+upper left dot alone. Rings mark the middle rank, regardless of mass.}
+\skipline
+Every peel raises the first rank by one and lowers the last by one.
+To add a count, peel each old path times the new range in the same
+way. The endpoint ranks still sum to $n$. Each path therefore meets
+rank $\lfloor n/2\rfloor$ once, bounding $q$ by the size of that rank.
+\end{panel}\hfill
+\begin{panel}
+\sub{Choose the algorithm by size}{from the paper}
+Section A bounds the middle rank as a fraction of $D$. For independent
+uniform counts, replacing each by a fair binomial with the same range
+can only increase the central probability. Hence
+\[
+ \frac qD\le 2^{-n}\binom n{\lfloor n/2\rfloor}\le\frac1{\sqrt{n+1}}.
+\]
+Let $0<\epsilon\le1$ be rational. To approximate either width, compare
+$n+1$ with $(8/\epsilon)^2$.
+\skipline
+\textbf{Below.} Try every labelled partition. Merge, test and count
+exactly. This includes $n=3$, where the separate bound $q\le D/4$
+for multiple classes can fail.
+\skipline
+\textbf{At or above.} Use the product scheme with $\eta=\epsilon/4$.
+If $D_*$ is the product at a width optimum, then
+$D_{\rm out}\le(1+\epsilon/4)D_*$ and $D_*\ge n+1$ by merging.
+For $S$ allow for the extra subtraction of one. Either width ratio is at most
+\[
+ \frac{1+\epsilon/4}{1-1/\sqrt{n+1}-2/(n+1)}\le1+\epsilon.
+\]
+The loss in the denominator is at most $5\epsilon/32$. For input bit
+length $L$, both branches fit within
+$2^{O(\epsilon^{-2}\log(2/\epsilon))}\operatorname{poly}(L)$ bit time.
+We return a feasible partition. No exact score is required.
+\skipline
+For a unary threshold $K$ even the decision problem is in NP.
+Fix all counts but one to see $q\le D/2$. A width at most $K$
+requires $D\le4(K+1)$, so the verifier can test a proposed partition
+and count all hits. Section B proves NP-hardness for both widths.
+\end{panel}
+\takeaway{For fixed accuracy we have polynomial time. Could the cost also be polynomial in inverse accuracy?}
+
+\plate{5}{FORCING A RATIO}{A short recurrence needs closely spaced hits}
+{Section B encodes an NP-hard problem. From $2k$ distinct positive integers $t_i$ choose $k\ge1$ with sum $U$.}
+\begin{panel}
+\sub{Put the choice in the middle}{from the paper}
+Fix an integer $p\ge1$. Let $m$ be the first power of two above
+$10^5(p+2)^2(k+1)^2$. Build $n=2m$ distinct dyadic lengths, shown
+before normalization. The middle lengths are $p+1/2+e t_i$ for tiny dyadic $e>0$.
+\begin{fig}
+\foreach \x/\lab/\count in {1.9/low/m-k,6/middle/2k,10.1/high/m-k}{
+ \node at (\x,4.95) {\lab};
+ \node at (\x,4.25) {$\count$};
+ \draw[blue,fill=blue!6] ({\x-1.32},3.1) rectangle ++(2.64,.68);}
+ \draw[highlight] (6,3.05)--(6,3.83);
+ \draw[solidline,->] (1.9,2.94)--(3.2,1.24);
+ \draw[solidline,->] (5.3,2.94)--(3.63,1.24);
+ \draw[other,->] (10.1,2.94)--(8.8,1.24);
+ \draw[other,->] (6.7,2.94)--(8.37,1.24);
+ \node at (3.4,.81) {$m$ at mean $p$};
+ \node at (8.6,.81) {$m$ at mean $p+1$};
+ \node at (5.23,3.44) {$k$};\node at (6.74,3.44) {$k$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Counts only. The middle split depicts
+a chosen subset, in arbitrary order. Box widths carry no scale.}
+\skipline
+The low list sums to $mp-k(p+1/2)-eU$. Adding the chosen items
+gives $mp$ precisely for a witness. Total mass is $(2p+1)m$.
+Normalize by this total. Set the raw error budget to the sum of
+squared raw lengths minus $[mp^2+m(p+1)^2]$ and divide by the total squared.
+A witness gives exactly this error.
+\skipline
+Even distinct inputs with $|nw_i-1|<\rho$ suffice for any fixed
+rational $\rho>0$. Section B takes $p>2/\rho$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the spacing between hits}{local argument}
+At those means the balanced counts start at $(m/2,m/2)$ and step
+by $(p+1,-p)$ in either direction. Set
+\[
+ q_0=1+2\left\lfloor\frac{m}{2(p+1)}\right\rfloor,\quad
+ D_0=(m+1)^2,\quad K_0=(D_0-q_0)/2.
+\]
+\begin{fig}
+\foreach \x/\step/\drop in {1/3/2,7/4/3}{
+\begin{scope}[shift={(\x,1.45)},scale=.93]
+ \draw[quiet] (0,0) grid (4,3);
+ \draw[solidline,->] (0,\drop)--(\step,0);
+ \draw[other] (0,\drop)--(0,0)--(\step,0);
+ \sites{4}{3}
+ \fill[red] (0,\drop) circle(3.4pt) (\step,0) circle(3.4pt);
+ \node[below] at (2,-.21) {run $\step$};
+\end{scope}}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Ratios $3/2$ and $4/3$
+give runs three and four. Steps only.}
+\skipline
+Section B forces a feasible fit with $H\le K_0$ to have two means near $p,p+1$ with sizes $m\pm d$, $|d|\le50k$. If their ratio differs from $(p+1)/p$, Section B forces its reduced
+form $b/c$ to have $b\ge p+2$. The mass equation fixes $ci+bj$,
+so distinct hits differ by at least $b$ horizontally. Thus $q\le1+(m+50k)/(p+2)$, giving $q_0-q>(50k)^2$ by
+the choice of $m$. Since $D=D_0-d^2$, this gives $2(H-K_0)=q_0-q-d^2>0$, impossible.
+\end{panel}
+\takeaway{A wider step loses more hits than the product saves. The ratio must be $(p+1)/p$. What forces equal sizes?}
+\plate{6}{RECOVERING THE CHOICE}{The denominator fixes the sizes}
+{For a feasible $H\le K_0$, let the smaller mean be $u$ in raw units and its group size $m+d$. The ratio fixes $u$ once we know $d$. Use the fact that every group sum is dyadic.}
+\begin{panel}
+\sub{Try to keep a nonzero imbalance}{local argument}
+Put $a=2p+1$. Total mass $am$ and means $u,(p+1)u/p$ give
+\[
+ (m+d)u=\frac{pam(m+d)}{am-d}.
+\]
+The odd part $r$ of $am-d$ divides the numerator. Replace $d$ by
+$am$ modulo $r$. Since $m$ is a power of two, $r$ divides $pa(a+1)$.
+\begin{fig}
+\draw[axis] (.45,2.65)--(11.65,2.65) node[above left] {$r$};
+\draw[solidline,<-] (.65,3.4)--(4.02,3.4)--(4.02,2.65);
+\draw[highlight,->] (7.98,2.65)--(7.98,1.9)--(11.35,1.9);
+\node at (4.02,2.18) {$pa(a+1)$};
+\node at (7.98,3.16) {$am/(50k)-1$};
+\node at (2.35,4.02) {dyadic sum};
+\node at (9.65,1.27) {$d\ne0$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Only the order matters. Section B
+checks the strict gap using the lower bound on $m$.}
+\skipline
+If $0<|d|\le50k<m$, the largest power of two dividing $am-d$
+also divides $d$ and is at most $|d|$. Hence
+$r\ge am/|d|-1$. The two ranges miss. So $d=0$, $u=p$ and the
+lower group must sum to $mp$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read off the witness}{from the paper}
+The smallest $m$ entries sum to within $1/100$ of $mp$.
+Omitting a low entry or including a high one raises this sum by
+more than $0.45$ (Section B). Thus the lower group takes all lows
+and exactly $k$ middle items summing, in the original integers, to $U$.
+\begin{fig}
+\foreach \x/\lab in {1.5/low,4.5/t_1=1,7.5/t_2=2,10.5/high}{
+\node at (\x,4.68) {$\mathrm{\lab}$};}
+\draw[solidline,->] (1.5,4.12)--(2.72,1.15);
+\draw[solidline,->] (7.5,4.12)--(3.28,1.15);
+\draw[other,->] (4.5,4.12)--(8.72,1.15);
+\draw[other,->] (10.5,4.12)--(9.28,1.15);
+\node at (3,.65) {lower group};\node at (9,.65) {upper group};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad With $k=1$ and $U=2$ the lower
+group needs the larger middle item. No sorted interval optimum exists here.}
+\skipline
+Section B bounds $K_0$ by a polynomial in the source size. At
+$\epsilon=1/(2K_0)$ a scheme on a yes instance could overshoot
+$K_0$ for $H$ or $K_0-1$ for $S$ by at most $1/2$.
+Widths are integers. Check the subset directly in the returned partition.
+On a no instance this check always fails.
+\end{panel}
+\takeaway{Both widths admit polynomial time at fixed accuracy. A deterministic fully polynomial scheme for either would imply P = NP.}
+\end{document}
