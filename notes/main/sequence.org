@@ -2,12 +2,17 @@
 
 * First release priority · Ergodis, the algorithms and their mathematics
 
-13 December · [[file:../C1480/2026-12-13-approximation-export.org][Three new local exports and one disclosure refresh]]
-plus [[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]] and [[file:../C1480/2026-12-13-balanced-export.org][balanced-trace-decoding]] bring the portfolio
-to 62 manuscripts in 58 repositories across nine areas. Five new
-v0.1.0 mirrors, one v0.3.1 refresh. The five new GitHub pages returned 404 and
-Zenodo gave no matching repository records. Recheck destinations
-before public distribution. No remote writes.
+13 December · 62 manuscripts in 58 repositories across nine areas.
+The [[file:../C1480/2026-12-13-approximation-export.org][three new approximation and simulation papers]] and
+[[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]] now have Zenodo deposits. Verified each
+public v0.1.0 tag against its local commit and each concept and
+first-release DOI against the Zenodo versions API. All eight
+resolver links returned the intended records. The four local
+[[file:../C1480/index.org][v0.1.1 mirrors]] add the badges. The earlier 404s for these four
+are resolved. The [[file:../C1480/2026-12-13-balanced-export.org][balanced-trace-decoding local v0.1.0]] still
+has no public GitHub page visible or matching Zenodo record.
+Recheck that repository before adding a DOI. The existing
+secant_hyperplane_defects concept and first release are unchanged.
 
 13 December · [[file:../C1480/2026-12-13-export.org::*Zenodo deposits and metadata refresh][Four Zenodo deposits verified]]. Local v0.1.1 tags
 add the DOI badges. The updated portfolio and paper mirrors are
