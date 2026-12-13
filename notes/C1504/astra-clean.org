@@ -1,0 +1,132 @@
+#+title: Astra cold referee report on The exact clean bit budget for balanced traces
+#+date: 2026-12-13
+
+* First reading
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f38e195756d
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+I read this as a short result for combinatorial reconstruction and
+query complexity readers. The title and lines 10–20 ask how few
+balanced subsets suffice when each supplies one correct bit. The
+answer is exactly D = binom(2d,2) − 2d, even allowing adaptive
+selection, with a fixed list and linear work in its length to invert
+the replies. Lines 22–30 reveal the target as the switching and
+reversal class of an arbitrary labelled signing. The trick first
+becomes visible at lines 38–47. Degrees recover missing single
+exchanges, then paired exchanges expose the internal edges (60–76).
+The result assumes d ≥ 5 congruent to 1 modulo 4. The limit on
+detecting corruption comes into focus at lines 81–84.
+
+I read clean.org in full and decoder.org lines 1–77 at 0405ccb99
+under notes/C1504. This is a source review of the clean result.
+No venue, rendered copy or charter was supplied. I did not assess
+the seven-matching theorem, bibliographic priority or external
+attribution. The displayed derivation suffices to check the trace
+input directly.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f37ca2460d5
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+There are as many independent binary readings as free signing bits
+after normalization. The contribution is an explicit basis within
+two exchanges of a prescribed half and a cheap inverse. The proof
+also explains why the entire reply space is used.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f366b676d60
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+Dimension counting alone leaves open whether such local queries
+span, and even a rank proof could leave a dense linear solve.
+The simultaneous locality and simple inversion give the result
+value as a short companion to the corruption theorem. The converse
+applies to worst-case exact recovery using the specified bit.
+A decoder retaining the full rounded count gets a richer alphabet.
+The proof makes no optimality claim there or on restricted signings.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f3578929b5b
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+The repeated-vertex walk count and the two possible four-cycle
+sums in decoder.org give spacing 32. Switching a four-set at a
+star reduces alignment to equality of three bits. In expanding
+the equality indicator, the squared star variables restore their
+linear coefficients and disjoint pairs cancel. For d = 4t+1,
+binom(d−2,2) = (4t−1)(2t−1) is odd and d−3 is even. This checks
+the precise bit including its known constant. Each vertex switch
+affects d−1 edges in a queried set containing it, and reversal
+affects d(d−1)/2 edges. Both numbers are even.
+
+The normalized cross zeros form a spanning tree. They consume
+2d−1 switches modulo the common sign. Reversal compensated on A
+toggles both internal graphs, so the extra zero removes exactly
+one more freedom. Equivalently (d−1)^2 + 2 binom(d,2) − 1 = D.
+The resulting distinct classes require distinct leaves even if
+each next query depends on all previous replies.
+
+For each column the sum of the single differences is twice the
+internal edge sum plus (d+1)c_k, hence zero. Completion therefore
+precedes any use of the omitted readings. The zero last column
+gives all u_i, including u_d. The zero last row then determines
+c_k. In the double difference only edges joining the two disjoint
+exchange pairs survive. This checks both cross subscripts. Fixing
+the first removed pair exposes all V, and fixing the inserted
+pair then exposes the indicated U edges without duplicating the
+first family. The remaining internal sum determines U_13, and each
+remaining star edge has its own degree equation.
+
+At d = 5 the counts are 1, 20, 10 and 4, totaling 35, and edge
+13 is available to skip. For every allowed d the distinct families
+sum to D. The sums and lookups cost O(D) bit operations under the
+stated exclusions. Injectivity between two sets of size 2^D proves
+surjectivity, so even one flipped reply imitates a clean transcript
+of another class. I found no mathematical gap.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f346fbdaee7
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+The order of normalization, singles and doubles matches the actual
+decoder. In particular, the final use of the base reading explains
+the otherwise surprising omission of edge 13. Keep that explanation
+next to the count.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f3377e0ef27
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+None for the result as a companion to decoder.org. The clean proof
+requires only the model and equation (1) from that note.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f3256bdaa21
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+AC1 (minor, lines 10–17). The opening quantifies a cost before
+identifying what is recovered. A reader entering here has to follow
+the link to distinguish the returned bit from the rounded count
+and infer the target from the normalization. Name the arbitrary
+labelled signing up to switching and global reversal in the opening
+and display the induced edge parity there. Retain the link for its
+trace derivation. This also makes the adaptive lower bound easy to
+state as a separate worst-case sentence.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26efe-dc30-74b5-b801-4f314f8ce1b8
+:ADDED: [2026-12-13 Sun 03:42]
+:END:
+Minor revision. I would accept this as a short companion result
+after the local clarification AC1. The proof achieves the exact
+bound constructively, and its failure to detect errors follows
+from the same count. No additional experiment or proof is needed
+for these conclusions.
