@@ -1,0 +1,113 @@
+#+title: Algorithm work · reader questions, cost and evidence
+#+date: 2026-12-13
+
+Tavis’s standing direction for the whole Ergodis algorithm programme.
+Use this at selection, proof review, writing and handoff. Keep the
+actual order in [[file:../main/sequence.org][main sequence]]. Opus owns design choices and implementation.
+
+* Choose the next useful decision
+:PROPERTIES:
+:ID: org:01a2703b-3d41-754b-b81a-beb88dac9fea
+:ADDED: [2026-12-13 Sun 09:27]
+:END:
+
+Compare across papers, software opportunities, proof gaps and demos.
+Prioritize the next bounded step by what it can change, the chance
+of success, reach across applications and cost of finding out.
+A quick comparison that could retire three claims can outrank the
+largest speculative speedup. Reassess after a decisive result.
+A blocked implementation need not block an independent proof.
+
+For every candidate ask which earlier result supplies its input,
+what information survives the handoff, and where an assumption
+fails. Try marking the quantities that matter and taking coefficients
+before enumerating cases. Ask what happens with scale or shared
+parameters. [[file:../C1527/flajolet.org][Worked examples]]. Credit prior work and test the
+nearest surviving improvement when the original claim is taken.
+
+* Write the brief before the headline
+:PROPERTIES:
+:ID: org:01a2703b-3d41-754b-b81a-beb793657100
+:ADDED: [2026-12-13 Sun 09:27]
+:END:
+
+1. Give a named user, a decision, a workload and the cost of a
+   wrong answer. Specify available observations, allowed queries,
+   output, accuracy, confidence or exactness, and a useful scale.
+2. Identify the expensive operation. Which work disappears by proof?
+   Which intermediate depends only on the shared input? Count setup,
+   marginal cost per new request, peak storage and data movement.
+   Identify what stays serial. Include the ordinary direct solution.
+3. Look for an equivalent computation that fits the machine. Check
+   contiguous access, independent batches, cache reuse, reduced
+   precision with a proved range, SIMD, threads and accelerator
+   transfers where relevant. Keep an accurate portable control.
+   A sound reason to stop can be the most useful result of this pass.
+4. In the paper state the mathematical guarantee in its cost model.
+   Derive the numerical error and range if smaller words enable it.
+   If evidence is about information or sample complexity, say what
+   information is counted. Leave untested hardware proposals in the
+   private brief. For a lower bound, give the stronger access model
+   that defeats it. A purely mathematical result needs no timing claim.
+5. In the guide expose the inference that removed work. In the demo
+   let the visitor change size, reuse, precision or the missing input.
+   Show a tiny check, a real-scale case and a case where the direct
+   method wins or the guarantee fails. Keep the same task throughout.
+
+* What produced the benefit?
+:PROPERTIES:
+:ID: org:01a2703b-3d41-754b-b81a-beb6c5dd2183
+:ADDED: [2026-12-13 Sun 09:27]
+:END:
+
+Separate three comparisons, when meaningful.
+
+- Same contract, different algorithm. Count exact outputs, calls,
+  memory and work. Include symmetry, reuse and tuning for both.
+- Same algorithm, different implementation. Compare scalar or
+  portable, batched and native vector paths. Identify the actual
+  processor, lane widths, compiler, workers, data layout and fallbacks.
+- Same decision, whole calculation. Include acquisition, construction,
+  packing, transfers, reconstruction, verification and output. Report
+  cold and reused times. For constant setup S and per-query costs
+  a and b, reuse wins when S+qa<qb. If a≥b, this model has no win
+  for nonnegative S. Measure around the predicted crossover.
+
+For live WASM and recorded competitors follow [[file:../C1479/examples.org::*Evidence for any public comparison][the existing rules]].
+Label the local run and recorded machine visibly. Publish a ratio
+only from matched runs. Never attribute a native instruction to a
+browser run without evidence. Show a verified counter immediately
+even if no matched timing is yet available. Follow the repository
+evidence, editorial and visual-proof protocols for actual artifacts.
+
+* Reusable handoff
+:PROPERTIES:
+:ID: org:01a2703b-3d41-754b-b81a-beb58df97b3e
+:ADDED: [2026-12-13 Sun 09:27]
+:END:
+
+- Decision and input family, including the smallest check.
+- Theorem, required access, error and verification evidence.
+- Work removed and what must still be read, built, stored and moved.
+- Shared inputs, independent operations, serial dependencies and width.
+- Tuned alternatives, full-cost measurement, failure and stop cases.
+- Live case, matched recording and what the visitor can vary.
+- Strongest supported sentence today and evidence still missing.
+
+* Two examples of how to tell the story
+:PROPERTIES:
+:ID: org:01a2703b-3d41-754b-b81a-beb4dd793e9f
+:ADDED: [2026-12-13 Sun 09:27]
+:END:
+
+- [[file:../C1528/panels.org][Repeated integrals]]. A threshold scan needs 4,097 guaranteed
+  answers. Positivity allows 128 certified node solves and reuse
+  of one interpolation table. Eight panels share the same positions,
+  which allows eight independent exact sums. Compare direct validated
+  quadrature and shared-grid quadrature. The 617 figure is an older
+  upper budget. Dividing it by 128 does not measure a speedup.
+- [[file:../C1528/hardware.org][Fisher products]]. Ask which source should gain a seat. Fit once,
+  then score many proposed transfers. Separate loss gradients that
+  really are independent from successive solver steps that depend
+  on each other. Compare a direct solve and the tied-score control.
+  A portfolio of tasks only helps if the fit is actually shared.

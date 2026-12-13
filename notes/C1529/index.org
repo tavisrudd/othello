@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1529
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests this framing throughout algorithm work, papers and demos
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27039-7300-71cf-9609-d9d23a4d04b8
+:ADDED: [2026-12-13 Sun 09:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 09:25]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1529 — Hardware-aware framing across algorithm papers and demo briefs
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27039-7300-71cf-9609-d9d1956d9ec3
+:ADDED: [2026-12-13 Sun 09:25]
+:END:
+
+Hardware-aware framing across algorithm papers and demo briefs
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27039-7300-71cf-9609-d9d069750694
+:ADDED: [2026-12-13 Sun 09:25]
+:END:
+
+Private main sequence, release and demo briefs, linked targets and C1529. No product implementation.
+
+* TODO Hardware-aware framing across algorithm papers and demo briefs
+:PROPERTIES:
+:ID: org:01a27039-7300-71cf-9609-d9cf78891c5c
+:ADDED: [2026-12-13 Sun 09:25]
+:END:
+
+Tavis, 13 December. Carry the hardware-aware framing through all
+algorithm work, papers and demos. Rank the next steps together by
+overall expected value. Preserve the existing paper charters.
