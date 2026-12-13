@@ -11,6 +11,7 @@
   release of the held algorithms and their mathematics. Give AI and
   statistical inference the first two examples. Keep RF and scientific
   computing in the same release. The paper split remains provisional.
+- [[file:reading.org][Proof and review map for the second group]] · Follow each theorem to its evidence before drafting.
 - [[file:../C1479/opus-cases.pdf][Eight mockups]] · [[file:../C1479/examples.org][cases, derivation, comparison rules and guide outlines]]
   · [[file:../C1479/2026-12-12-decision.org][paper split]] · [[file:papers.org][eleven manuscripts by field]] · [[file:source-tree.org][source tree]].
 - This is a navigation index, not a second queue. Othello C numbers

@@ -82,3 +82,5 @@ decisions. Track live state with =c= in the respective repository.
   Both fresh readers preferred each revised paper. Follow
   [[file:../C1484/index.org][C1484]] for the statistical decision and [[file:../C1478/index.org][C1478]] for the five-observation
   companion. The inventory remains open beyond the first three papers.
+
+- [[file:reading.org][Proof and review map for the second group]] · Follow each theorem to its evidence before drafting.

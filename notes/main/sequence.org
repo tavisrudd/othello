@@ -68,6 +68,15 @@ The numbers in the two repositories have separate meanings.
    quotient filters. [[file:../C1494/index.org][C1494]] examines forward attention compression
    and degree restrictions separately from C1486.
 
+9. Read [[file:../C1495/index.org][C1495 · dictionary peak recovery]] with Ergodis C1687 and
+   [[file:../C1496/index.org][C1496 · sensor calibration]] with Ergodis C1686. Check the
+   estimator assumptions before designing a comparison.
+
+10. [[file:../C1497/index.org][C1497 · repeated positive chains]] maps to Ergodis C1684,
+    [[file:../C1498/index.org][C1498 · digit extraction and resummation]] to C1685 and
+    [[file:../C1499/index.org][C1499 · allocation certificate size]] to C1689. Inspect
+    [[file:../C1480/reading.org][the proof and review map]] before picking up an item.
+
 For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
 [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
 Find the mathematical and literary referee reports on each card.

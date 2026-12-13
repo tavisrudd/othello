@@ -1,0 +1,47 @@
+#+title: Which proofs support the next Ergodis demonstrations?
+#+date: 2026-12-13
+
+Begin with [[file:release.org][the inventory]] for sources and existing papers. Use [[file:../main/sequence.org][the sequence]]
+for work order. Run =c ID= in the repository that owns the number.
+The Ergodis numbers below belong to ~/src/ergodis-private. Opus owns
+implementation and measurements. These private notes establish no timings.
+
+* Read the proof before choosing the headline
+:PROPERTIES:
+:ID: org:01a26e85-6319-701d-b2f8-c413d171e1e3
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+1. [[file:../C1492/2026-12-13-radius.org][C1492 · exact reconstruction after discarding signs]] and [[file:../C1492/astra-radius.org][independent review]].
+   Start with [[file:../C1492/2026-12-13-centers.org][three missing signs]]. Compare joint imputation with independent
+   draws. The unrestricted three-sign comparison and the bounded
+   asymptotic parameter range are different experiments.
+2. [[file:../C1491/2026-12-13-variable.org][C1491 · buying precision adaptively]] and [[file:../C1491/astra-variable.org][review]]. The [[file:../C1491/example.org][retention decision]]
+   is easier than uniform recovery. Read [[file:../C1491/2026-12-13-allocation.org][the integer allocation proof]]
+   separately. A bit measures absolute error tolerance in a query.
+3. [[file:../C1494/compression.org][C1494 · positive attention summaries]] and [[file:../C1494/astra-compression.org][review]]. Compare a sufficient
+   error bound with the observed error separately. The [[file:../C1494/2026-12-13-ratio.org][algebraic degree ratio]]
+   concerns parallel rows and another notion of complexity.
+4. [[file:../C1495/proof.org][C1495 · peak ranking]] and [[file:../C1495/iid-multiplicities.org][repeated draws]] map to Ergodis C1687.
+   [[file:../C1495/astra-review.org][Review]] and [[file:../C1495/sources.org][source comparisons]] constrain any claim about earlier methods.
+5. [[file:../C1496/proof.org][C1496 · calibration]] maps to Ergodis C1686. Match [[file:../C1496/opus.org][the sensor example]]
+   to the assumptions in [[file:../C1496/fable-review.org][the review]]. Check the [[file:../C1496/certificate.org][extra certificate]]
+   separately before using it.
+6. [[file:../C1488/visual_proof/spectrum.pdf][C1488 · seven plates on vibration spectra]] leads to [[file:../C1488/2026-12-13-selection.org][the tie proof]]
+   and [[file:../C1488/2026-12-13-half-cycle.org][the first useful extra measurement]]. Keep the noise theorem
+   separate from [[file:../C1487/index.org][C1487 on clustering]].
+
+* Before handoff
+:PROPERTIES:
+:ID: org:01a26e85-6319-701d-b2f8-c41275153c48
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+- Consult the owning card for review scope, author decisions and the
+  next checks. A report covers its recorded revision and listed extensions.
+  New lemmas require their own review. New charters need author approval.
+- For scientific computation open [[file:../C1497/index.org][C1497]] with Ergodis C1684 and
+  [[file:../C1498/index.org][C1498]] with C1685. For certificate size open [[file:../C1499/index.org][C1499]] with C1689.
+- On every screen distinguish a mathematical guarantee from a measured
+  speedup. Use identical inputs, error targets and output checks. Label
+  recorded competitor runs and live browser runs, hardware and setup costs.
