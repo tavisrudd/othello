@@ -1,0 +1,22 @@
+export SOURCE_DATE_EPOCH = 1767225600
+export FORCE_SOURCE_DATE = 1
+SHELL := /bin/bash
+.PHONY: check update render
+check update:
+	nix develop 'path:../../papers/skewness-k3-five#manuscript-pdf' --command $(MAKE) render ACTION=$@
+render:
+	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	for pass in 1 2 3; do \
+	 pdflatex -halt-on-error -interaction=nonstopmode -file-line-error \
+	  -output-directory="$$tmp" visual_proof/five.tex >"$$tmp/run.log" || \
+	    { tail -n 12 "$$tmp/run.log"; exit 1; }; \
+	done; \
+	if grep -m 8 -E 'Overfull|Underfull|LaTeX Warning:|Package .* Warning:|Missing character:' "$$tmp/five.log"; then exit 1; fi; \
+	test "$$(pdfinfo "$$tmp/five.pdf" | awk '/^Pages:/ {print $$2}')" = 9; \
+	mkdir "$$tmp/pages"; pdftoppm -r 180 -png "$$tmp/five.pdf" "$$tmp/pages/page"; \
+	if test "$(ACTION)" = update; then \
+	 mkdir -p visual_proof/pages; cp "$$tmp/five.pdf" visual_proof/; \
+	 cp "$$tmp/pages/"*.png visual_proof/pages/; \
+	fi; \
+	cmp "$$tmp/five.pdf" visual_proof/five.pdf; \
+	diff -qr "$$tmp/pages" visual_proof/pages
