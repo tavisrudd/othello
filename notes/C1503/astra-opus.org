@@ -1,0 +1,109 @@
+#+title: Astra referee report on the C1503 Opus examples
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36aa94a06b29
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+I reviewed notes/C1503/opus.org at dfb491e35. A synthetic checkpoint
+example gives an exact price threshold for switching between two
+redundant storage plans. A three-row arithmetic control and two scalable
+families separate verification of a known answer from solver comparisons.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a9d0414695
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+The strongest feature is the failed plan. Its intact rank looks perfect
+and a single identified outage hides an entire string. This explains the
+point of charging and losing whole blocks without requiring the visitor
+to understand the search algorithm. The examples support a private
+demonstration and a prospective comparison. They provide no measurements
+of deployment costs, solver speed or arithmetic validity of the inputs.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a834eb2836
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+Write n = r/2 for the number of pairs, with n at least two. Buying C
+requires a further cost of at least two after its deletion. Only A and B
+can attain that bound. Without C, buying A and B forces either D or both
+singletons per pair, so the unique cheapest such plan costs 2+3n.
+Omitting A as well forces all U and D racks at cost 5n or more. The
+symmetric argument covers B, and 5n exceeds 2+3n. Thus the only switch
+is at p = 3n, with exactly two minimizers there. At n = 2 this gives
+seven at p = 5 and eight at p = 6. The larger controls at p = 3n−1
+indeed cost 3n+1. The A,B,C cuts are correct because either adjacent
+pair spans the ambient space. With A gone from A,B,D₁, no remaining
+record involves x₂.
+
+The three rows agree with Ergodis C1604, index.org lines 23–25.
+The ordered minors are −3, −5 and 6. Weighting the rows by 5,3,1
+gives (14,7), hence zero modulo seven. Rank two makes the relation
+unique up to scale. In the binary singleton control any surviving
+basis needs r rows, so the purchase needs at least r+1. Only r rows
+cost one and the sum row costs two. It replaces any one basis vector,
+proving the advertised minimum. For equal spaces, retain the cheapest
+representative if the solution uses one and the two cheapest if it
+uses more. In the latter case every deletion still leaves a copy.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a7e42cd268
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+The order from outage to recovery, then price and independent checks,
+works well. Put the failed plan next to the successful recovery to let
+the reader compare the same outage directly. At the tie say that both
+plans minimize cost. Both remain feasible at every price.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a6bcdcbdfa
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+No mathematical obstacle to using these examples. Before treating the
+comparison as a reproducible experiment, specify which costs are shuffled
+across which labelled copies, save the resulting lists and fix per-method
+time and memory limits. Separate first feasible output from proof of
+optimality and report bounds or unknowns on timeout. The two-copy family
+cannot itself show duplicate savings. Give the third arm an explicit
+multiplicity above two if measuring that effect. The shared preprocessing,
+analytic baseline and adverse high-dimensional blocks are good controls.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a5ab9d7e5c
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+1. Lines 63–64 attribute image and factor checks to an unclear source.
+   Ergodis C1604 at 62d24386c asks that acceptance evidence be defined.
+   Cite the applicable arithmetic protocol separately or describe the
+   checks as proposed for the intended application.
+2. Link the algorithm in line 73 to path.org and identify grouped.org as
+   the width result. Line 77 should distinguish what replay entails.
+   A feasibility checker can test each deletion directly. An analytic
+   optimality proof can also be inexpensive, so no strict timing order
+   follows here.
+3. If the price slider invokes the integer-cost algorithm, specify integer
+   ticks. The elementary price formula itself holds for real prices too.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ef4-1422-75d0-b436-36a488ff7166
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+Accept for private use after minor revision. The independent optima and
+failure witnesses justify the demonstration. The citation and timing
+qualifications are local edits. The experimental details can wait until
+a benchmark is commissioned.
