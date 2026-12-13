@@ -1,0 +1,461 @@
+#+title: C1500 · The precision price of almost critical Stieltjes sampling
+#+date: 2026-12-13
+
+Private technical record for independent review. All estimates are
+analytic. The count concerns the value oracle of [[file:../C1497/stability.org][C1497]], with the
+quantifiers below. No priority or implementation claim.
+
+* Result
+:PROPERTIES:
+:ID: org:01a26ec6-1123-749b-8ee5-f314339f58a9
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Take all positive measures μ on [0,∞) with 0<F(1)<∞, where
+\[
+                     F(g)=\int\frac{d\mu(x)}{x+g}.
+\]
+The overall scale and total mass are free. Fix g₀>0 and R≥1.
+Estimate F simultaneously on [g₀,g₀ exp R] with relative error
+at most ε, 0<ε≤1/2. Before predicting, a deterministic procedure
+may make at most m queries anywhere on the positive real axis,
+each selected using the earlier replies. At s a query returns y
+with |y−F(s)|≤η F(s) for a common 0<η<1. The guarantee is for
+every admissible reply sequence. Repeating a query costs another
+value. Algorithms, encodings of real numbers and reconstruction
+arithmetic have no cost in this model. Count queries and requested
+relative precision. All logs are natural except where marked.
+
+Write
+\[
+ L=\log(1/\varepsilon),\qquad N=RL/\pi^2,\qquad
+ \Delta=m/N-1,\qquad K=\varepsilon/\eta .
+\]
+
+** Upper bound U
+:PROPERTIES:
+:ID: org:01a26ec6-1123-749b-8ee5-f313da3dfbe7
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+For every 0<δ≤1 the following suffice, using a fixed list of
+distinct values and a linear estimator per target.
+\[
+ m\le 1+\frac{(R+31)(L+6)}{\pi^2}(1+\delta),
+ \qquad K\ge 2 C_\delta,\quad
+ C_\delta=3e^{\pi/4}\left(1+\frac{2+\log(5/\delta)}\pi\right).
+\]
+Here the upper bound on m describes the cost of the construction.
+Equivalently an allowed budget at least the floor of the displayed
+count suffices. In fact the relative error is at most ε/8+C_δ η.
+
+** Converse V
+:PROPERTIES:
+:ID: org:01a26ec6-1123-749b-8ee5-f3129897d3ac
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Every successful procedure, including nonlinear and adaptive ones,
+satisfies K≥1 and
+\[
+ m\pi^2\ge (R+1/4)\operatorname{arcosh}(1/\varepsilon).
+\]
+For n=floor(N/2) and r=m−(2n+1) we have r≥0 and
+\[
+              \log\frac{n+1}{r+1}\le(2\pi+3)(K+\varepsilon).
+\]
+In particular K≥c(1+log⁺(1/Δ)) for an absolute c>0, where
+log⁺(x)=max(0,log x). The proof uses only the adaptive branch
+on which every reply is s^(−1/2).
+
+** Tradeoff
+:PROPERTIES:
+:ID: org:01a26ec6-1123-749b-8ee5-f3110ba3f7fe
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Take ε=2^(−P), integer P≥1, and η=2^(−P−b) with integer overhead b.
+Take R,P→∞ independently.
+
+1. A bounded b cannot achieve m~N. Conversely any prescribed b→∞
+   suffices for m~N, however slowly it diverges.
+2. For a budget floor((1+δ)N), 0<δ≤1 and
+   δ≥200(1/R+1/L), the least overhead is
+   \[
+                \log_2(1+\log(1/\delta))+O(1).
+   \]
+   In particular a slowly vanishing excess can substantially reduce
+   the overhead of a direct interpolation rule at near-critical density.
+   For smaller budgets the converse still applies. The constants
+   at the feasibility boundary are not optimized.
+
+Indeed Δ≥1/(4R) and Δ≥1/(2L), since
+arcosh(1/ε)=L+log(1+√(1−ε²))≥L+1/2. Thus NΔ≥1/(2π²),
+r+1≤NΔ+2 and n+1≥N/2. Substitution in V gives
+log(1/Δ)≤(2π+3)(K+ε)+log(2(1+4π²)), sufficient with K≥1.
+For part 1 take δ=exp(−2^b/16) in U once b is large, since
+2C_δ≤2^b eventually. For part 2 use U with δ/2 in place of δ.
+The budget assumption implies R,L≥200. Writing s=1/R+1/L,
+(1+31/R)(1+6/L)≤1+32s and 1/N≤s. Therefore
+1/N+(1+δ/2)(1+32s)≤1+δ. Rounding the required precision upwards
+costs less than one additional bit. V gives the lower bound also
+when the procedure uses fewer queries than its budget.
+
+The proof of V is independent of the upper construction.
+
+* V1 · Payment for the ends of the interval
+:PROPERTIES:
+:ID: org:01a26ec6-1123-749b-8ee5-f310bbd6d94e
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Scaling any reference law by 1/(1+η) and 1/(1−η) leaves the original
+readings admissible for both. The difference of the two target
+values divided by their sum is η. This ratio is the smallest relative
+error possible for one answer on two positive values, by intersecting
+the two permitted intervals. Hence K≥1 and at least one query is
+needed, the latter also following by unrestricted scaling.
+
+Use the exact reference branch in [[file:../C1497/adaptive.org][C1497, One branch determines the lower bound]].
+For completeness, write the list of positive settings on this branch
+as s_j, padded arbitrarily to m, and
+\[
+ B(w)=\prod_j\frac{w-\sqrt{s_j}}{w+\sqrt{s_j}}.
+\]
+For real |a|<1 the functions
+\[
+ H_a(w)=\frac{1+a B(w)}{1-a B(w)},\qquad
+ F_a(g)=H_a(\sqrt g)/\sqrt g
+\]
+give allowed measures. Indeed H_a is bounded with positive real
+part on the right half-plane, continuous up to the axis and real
+on the positive ray. For w>0, integrating H_a(z)/(w²−z²) around
+a clockwise right semicircle gives
+\[
+ \frac{H_a(w)}{w}=\frac{1}{\pi}\int_\mathbb R
+ \frac{\Re H_a(iy)}{w^2+y^2}\,dy
+ =\int_0^\infty\frac{\Re H_a(i\sqrt x)}{\pi\sqrt x}
+                  \frac{dx}{w^2+x}.
+\]
+The residue is −H_a(w)/(2w) and the arc vanishes. The same identity
+holds for bounded H with conjugate symmetry analytic up to the
+imaginary axis except at zero, by excising a vanishing half circle
+there. We use it again below.
+
+All the F_a give exact reference replies on the branch, so they
+generate the same queries. At each target g compare F_a and F_{−a}
+and send a↑1. Their difference-to-sum obstruction tends to
+2|B(√g)|/(1+B(√g)²). Put t=log(g/g₀), t_j=log(s_j/g₀),
+f(v)=−log tanh(|v|/4), f(0)=∞. Equivalently, success implies
+\[
+ \sum_j f(t-t_j)\ge\operatorname{arcosh}(1/\varepsilon)
+                 \quad(0\le t\le R).
+\]
+As in [[file:../C1497/log-grid.org][C1497, Two independent limits]], expansion gives
+f(v)=2 Σ_{k positive odd} exp(−k|v|/2)/k off zero,
+so the full line integral is 8 Σ_{k positive odd}1/k²=π².
+
+Use the density
+\[
+ 1_{[0,R]}+\tfrac18 1_{[0,1]}+\tfrac18 1_{[R-1,R]} .
+\]
+Each translate still integrates to at most π². To check the left
+edge, for any center u the integral over t≤0 is at least
+4 exp(−max(u,0)/2), by integrating just the first term up to
+min(0,u). For u≤2, eight times this lower bound exceeds π².
+For u>2 the integral over [0,1] is at most
+2 exp(−(u−1)/2)/(1−exp(−1)), again less than eight times the
+tail bound. Reflect for the right edge. The two extra terms are
+therefore paid for by the two disjoint omitted tails, even if their
+supports inside the interval overlap. The total weight R+1/4 proves V1.
+
+* V2 · Bounded relative errors force a norming inequality
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75dbfe6a4010
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+On the same branch put θ_j=2π t_j/R modulo 2π. Consider any real
+trigonometric polynomial p of degree ≤n with supremum norm one on
+the circle. We claim
+\[
+                 1\le(K+\varepsilon)\max_j|p(\theta_j)|.
+                 \tag{1}
+\]
+The log period is exactly the target length, so every maximum has a
+target representative, even when some queries lie outside.
+
+First, |Re p(u+iv)|≤cosh(nv) for real u,v. Indeed
+(p(u+z)+p(u−z))/2 is a degree ≤n polynomial in cos z bounded by
+one on [−1,1]. At cosh v≥1 it is bounded by the Chebyshev value
+T_n(cosh v)=cosh(nv). For n≥1 this follows by interpolation at
+cos(jπ/n): beyond 1 the Lagrange basis signs are (−1)^j, precisely
+the values of T_n. Degree zero is immediate.
+
+If (1) failed we could choose a>ε close enough to ε so that
+a max_j |p(θ_j)|≤η/(1+η) and a cosh(2π² n/R)<1.
+This is possible since ε cosh L=(1+ε²)/2<1. On Re w>0 define
+\[
+ H_\pm(w)=1\pm a p\left(\frac{4\pi}{R}
+                       \log(w/\sqrt{g_0})\right).
+\]
+The principal logarithm keeps the imaginary part of the argument
+within ±2π²/R. These bounded analytic functions have positive real
+part and conjugate symmetry. V1's contour gives two positive laws
+with values (1±a p(2πt/R))/√g. At the selected settings the
+relative discrepancy of the reference reply from either value is
+at most [η/(1+η)]/[1−η/(1+η)]=η. Thus induction keeps the whole
+adaptive branch unchanged. At a target where |p|=1, the two-value
+obstruction is a>ε, impossible. This proves (1). In particular the
+sample evaluations are injective on this real vector space of
+dimension d=2n+1. Thus r=m−d≥0.
+
+* V3 · The price of a small dimension surplus
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75daf0bf2a6a
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Here is an elementary sampling lemma. If a list of m angles satisfies
+(1) with constant A in place of K+ε for all real unit-norm p, then
+\[
+                      \log((n+1)/(r+1))\le(2\pi+3)A .
+\]
+Only r<n needs proof. Use J=4n+1 equally spaced test angles u_l=2πl/J
+for 0≤l<J, with normalized Euclidean inner product on their values.
+For each u_l, evaluation of p is a linear functional of norm ≤A
+on the image of the sample map in real ℓ∞^m. Extend it with the same
+bound by finite-dimensional Hahn–Banach. The resulting real J by m
+matrix T has absolute row sums ≤A. Complexify T and define
+\[
+ v_k=(e^{ik\theta_j})_j,\quad e_k=(e^{iku_l})_l,\quad
+ \lambda_k=J^{-1}\sum_l e^{-iku_l}(T v_k)_l .
+\]
+For −n≤k≤n we have T v_k=e_k by the real sine and cosine identities.
+These d columns are orthonormal and λ_k=1.
+
+On indices k=n+j, r<j≤n, take the square matrix of the columns
+T v_k in those same high Fourier coordinates. Its diagonal is λ_k.
+Its rank is at most r since high-coordinate projection kills the
+d-dimensional low-frequency subspace of im T. All the modes used
+are distinct modulo J. Each column has Euclidean norm ≤A by Bessel's
+inequality and the row bound. Multiplying column n+j by 1/j, then
+bounding absolute trace by square root of rank times Frobenius norm,
+gives
+\[
+ \left|\sum_{j=r+1}^n\lambda_{n+j}/j\right|
+       \le A\sqrt{r\sum_{j=r+1}^n j^{-2}}\le A .
+\]
+For r=0 the projected matrix is zero. The trace inequality follows
+by pairing with the orthogonal projection onto the matrix range.
+
+For any angle v,
+\[
+ \left|\sum_{j=r+1}^n\sin(jv)/j\right|\le1+\pi .
+\]
+Reduce to 0<v≤π. Terms with j≤1/v cost at most one in total.
+For the rest, geometric partial sums are bounded by 1/sin(v/2)≤π/v.
+Abel summation from an index larger than 1/v costs at most π.
+At v=0 the sum vanishes. Expanding λ in the next difference uses
+this sine sum at v=θ_j−u_l (with the sample index independent of
+the summation variable), multiplied by a unit phase and by 2i.
+The row bound therefore gives
+\[
+ \left|\sum_{j=r+1}^n (\lambda_{n-j}-\lambda_{n+j})/j\right|
+       \le 2(1+\pi)A.
+\]
+The low terms are all one. Combining the two bounds proves the lemma
+since Σ_{j=r+1}^n 1/j ≥ log((n+1)/(r+1)). Taking A=K+ε proves V.
+The matrix T here certifies a consequence of a successful strategy.
+No linearity of that strategy was assumed.
+
+* U1 · A change of grid with a matching analytic weight
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75d9f2f41590
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+In the log coordinate let
+\[
+ \alpha=(L+6)/\pi,\qquad \tau=(1+\delta)\alpha,\qquad
+ \omega=\delta\alpha,\qquad
+ E(z)=e^{-z/4}+e^{(z-R)/4},\qquad
+ \phi(z)=z+e^{(z-R)/4}-e^{-z/4}.
+\]
+Thus τ−ω=α, τ>2, and φ′(u)=1+E(u)/4 on the real axis.
+The map φ is strictly increasing and onto there. Take the real
+nodes u_j defined by τφ(u_j)=jπ for all integers j, retaining only
+−8≤u_j≤R+8. Query g₀ exp u_j at these nodes. The number retained
+is at most 1+(τ/π)(R+16+2e²), which proves the cost in U.
+
+For a target 0≤t≤R use the weight
+\[
+ D_t(z)=E(z)-E(t)-E'(t)(z-t),\qquad
+ W_t(z)=\exp\{-\tau D_t(z)-(z-t)^2/(4\pi)\}
+                  \operatorname{sinc}(\omega(z-t)),
+\]
+where sinc v=sin(v)/v with sinc 0=1. At a sampled target simply
+return the reading. Else estimate
+\[
+ H(t)=\sqrt{g_0 e^t}\,F(g_0 e^t)
+\]
+by summing the scaled readings √(g₀ exp u_j)y_j with coefficients
+\[
+ a_j(t)=\frac{(-1)^j\sin(\tau\phi(t))}
+                   {\tau\phi'(u_j)(t-u_j)}W_t(u_j).
+\]
+Divide by √(g₀ exp t) to estimate F. The two roles of the weight
+are separate. The sinc factor limits sensitivity to far samples.
+The tangent subtraction gives D_t(u)≥0 on the real line and large
+positive values in the tails. On shifted contours φ compensates for
+the possible growth of that same factor. This permits a fixed collar
+at each end, even as δ decreases.
+
+For 0≤|v|≤2π and z=u+iv, direct expansion gives
+\[
+ |\Im\phi(z)|=|v|+E(u)\sin(|v|/4),\qquad
+ \Re D_t(z)=D_t(u)-E(u)(1-\cos(v/4)).
+\]
+As 1−cos y≤sin y for 0≤y≤π/2, on any portion where
+|sin(τφ(z))|≥c exp(τ|Im φ(z)|) we have
+\[
+ \frac{|W_t(z)|}{|\sin(\tau\phi(z))|}
+ \le c^{-1}\exp\left\{-\alpha|v|-\tau D_t(u)
+          +\frac{v^2-(u-t)^2}{4\pi}\right\}.                 \tag{2}
+\]
+Here |sinc z|≤exp(|Im z|) by integration of cosine.
+For |v|=π or 2π one may use c=1/3 by the hyperbolic sine bound.
+For vertical segments at τφ(u)=(j+1/2)π one may use c=1/6.
+Indeed if τ|Im φ(z)|≥1 the hyperbolic sine bound suffices.
+Otherwise τ|Re φ(z)−φ(u)|≤τ E(u)(1−cos(v/4))<1, so the
+sine modulus is at least cos 1>e/6. The formulas also show that
+there are no nonreal zeros of sin(τφ(z)) in this strip.
+
+* U2 · Approximation, one positive kernel at a time
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75d8e0d162c9
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Fix x≥0 and put
+\[
+ k(z)=\frac{\sqrt{g_0} e^{z/2}}{x+g_0 e^z}.
+\]
+For real u, k(u)/k(t)≤exp(|u−t|/2) by comparing denominators.
+On the two lines v=±2π the modulus is exactly k(u).
+For x>0 there are two simple poles inside this strip, at
+z=u_*±iπ with u_*=log(x/g₀). Their residue magnitudes are 1/√x,
+whose ratio to k(t) is 2 cosh((u_*−t)/2)≤2 exp(|u_*−t|/2).
+At x=0 there are no poles.
+
+For t off the grid integrate counterclockwise
+\[
+ k(z)\frac{W_t(z)\sin(\tau\phi(t))}
+             {(z-t)\sin(\tau\phi(z))}
+\]
+around rectangles with the horizontal sides above and the vertical
+sides of (2) tending to ±∞. The two vertical integrals tend to zero.
+For fixed x and sufficiently distant u the kernel modulus there is
+at most 3k(u), by dominance of the larger denominator term (immediate
+for x=0). Then (2) and the Gaussian suffice. The residue at t is k(t)
+and each grid residue is −a_j(t)k(u_j). The other residues are those
+from the two poles of k.
+
+Write d=u−t. We use
+\[
+ e^{|d|/2-d^2/(4\pi)}\le e^{\pi/4},\qquad
+ \int_{\mathbb R}e^{|d|/2-d^2/(4\pi)}\,dd\le4\pi e^{\pi/4}
+\]
+by completing the square on each half-line. In units of k(t), the
+sum of the absolute extra residues is at most
+\[
+ 2\cdot 2\cdot(3/\pi)e^{\pi/4}e^{\pi/4}e^{-\pi\alpha}
+ \le 20 e^{-\pi\alpha}.
+\]
+The first exponential pays for the imaginary displacement and the
+second for the real kernel ratio with the Gaussian. The horizontal
+integrals in the same units, including the 1/(2π) contour factor,
+cost at most
+\[
+ \frac{2}{2\pi}\frac{3}{2\pi}\,4\pi e^{\pi/4}
+       e^{\pi}e^{-2\pi\alpha}\le 110 e^{-2\pi\alpha}.
+\]
+
+To bound the omitted grid terms take u≤−8. The contribution to D_t(u)
+from the first exponential alone is
+\[
+ e^{-u/4}-e^{-t/4}(1+(t-u)/4)\ge e^{-u/4}-1+u/4
+                                  \ge e^2-3>4 .
+\]
+The second term contributes nonnegatively by convexity. Reflection
+gives the same estimate for u≥R+8. For every omitted u_j, therefore,
+\[
+ \frac{|a_j(t)|k(u_j)}{k(t)}\le
+ \frac{e^{-4\tau}}{8\tau\phi'(u_j)}
+             e^{|u_j-t|/2-(u_j-t)^2/(4\pi)} .
+\]
+Use the adjacent grid interval toward the target. Its length is at
+most π/τ<2. On this interval φ′ decreases toward the target, so the
+length is at least π/(τφ′(u_j)). The Gaussian with the linear term
+increases toward the target there, since |u−t|>6>π. The intervals
+have disjoint interiors. Integrating over them gives an absolute tail
+bound of e^(π/4)exp(−4τ)/2, in particular ≤2 exp(−πα). This also
+justifies absolute convergence of the series used in the contour limit.
+
+Adding the three estimates, the finite estimator on exact data has
+relative error for this kernel at most
+\[
+ 22 e^{-\pi\alpha}+110 e^{-2\pi\alpha}<\varepsilon/8,
+\]
+since πα=L+6. This bound holds for each x, so positivity and finite
+summation give the same relative bound after integrating against μ.
+
+* U3 · Relative input error
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75d7db536edf
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+For target t off the grid write v_j=|j−τφ(t)/π|. On the real
+segment between t and u_j the maximum derivative of φ is at most
+max(φ′(u_j),φ′(t)) by convexity of E. Since 1≤φ′ and φ′(t)≤3/2,
+\[
+ \frac{|\sin(\tau\phi(t))|}
+      {\tau\phi'(u_j)|u_j-t|}
+ \le \frac32\min\!\left(1,\frac1{\pi v_j}\right).
+\]
+Also φ′≤1+2e²/4<5 throughout the retained interval. Hence
+ω|u_j−t|≥δπ v_j/(5(1+δ)), and the sinc modulus is at most
+min(1,4/(δ v_j)). Combining with the kernel comparison and D_t≥0,
+\[
+ \frac{|a_j(t)|k(u_j)}{k(t)}
+ \le \frac32 e^{\pi/4}
+       \min\!\left(1,\frac1{\pi v_j}\right)
+       \min\!\left(1,\frac4{\delta v_j}\right).
+\]
+Each unit interval [l,l+1) contains at most two v_j counted with
+multiplicity. The first interval costs at most 3 exp(π/4).
+For the others take b=ceil(4/δ) and sum
+\[
+ \sum_{l\ge1}\frac1l\min(1,4/(\delta l))
+ \le 1+\log b+4/(\delta b)\le 2+\log(5/\delta).
+\]
+This proves Σ_j |a_j(t)|k(u_j)≤C_δ k(t). Again integrate against μ.
+The input errors thus contribute at most C_δ η relatively. On-grid
+the error is at most η directly. This proves U.
+
+* Limits of the statement
+:PROPERTIES:
+:ID: org:01a26ec6-1122-70a2-bd4a-75d6c15908bc
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+The lower bound covers deterministic adaptive values at arbitrary
+positive real settings and arbitrary reconstruction. It does not
+treat randomized failure probabilities, derivative oracles, known
+total mass, a specific mass-list family or a sum of varying precision
+costs. The upper rule uses exact settings, exact coefficients and
+exact sums. Constructing their certified approximations is a separate
+bit problem. The result isolates the effect of bounded relative
+measurement noise. The independent limits and the restriction on
+the finite budget in the tradeoff above are both material.
