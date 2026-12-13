@@ -1,0 +1,350 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can We Stop at Five Percent?},
+ pdfauthor={Tavis Rudd},pdfsubject={Conditional Moment Bounds for Paired Randomization Tests}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / paired randomization}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\bands}[1]{
+ \draw[axis] (.6,.84)--(11.7,.84);
+ \foreach \p in {0,1,...,8}{
+  \draw[secondary] (.6+1.32*\p,.74)--++(0,.2);
+  \node[below] at (.6+1.32*\p,.71) {$\p\%$};}
+ \draw[red,line width=1.2pt] (.6+1.32*#1,.84)--++(0,4.02)
+  node[above,red] {rule $#1\%$};
+ \foreach \l/\h/\y/\c/\t in {1.612829/7.2802624/3.8/secondary/ranges,3.316317/3.903677/2.05/blue/moments}{
+  \draw[\c,line width=2.2pt] (.6+1.32*\l,\y)--(.6+1.32*\h,\y);
+  \foreach \u in {\l,\h}\draw[\c,line width=1pt] (.6+1.32*\u,\y-.17)--++(0,.34);
+  \node[anchor=west,\c] at (.6,\y+.42) {\t};}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / PAIRED RANDOMIZATION}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Can we stop at\\five percent?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Conditional Moment Bounds for\\Paired Randomization Tests\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+{\centering
+\begin{tikzpicture}[x=1.08cm,y=1.36cm,>=Stealth]
+\bands{5}
+\node[anchor=west,blue] at (7.62,2.05) {entirely below};
+\node[anchor=east] at (10.2,4.25) {crosses};
+\end{tikzpicture}\par}
+\vspace{12pt}
+\captionline{\argumentlabel{numerical evidence}\quad
+A synthetic comparison of 256 pairs gives two bounds on the same
+upper-tail probability. The lower bar already settles the decision.
+Its endpoints come from the exact rational replay on plate 6.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{THE TIE}{Three successes are allowed. A fourth would change the decision.}
+{Six independently randomized blocks compare two rankers. Under the sharp null, all $2^6=64$ choices of signs are equally likely.}
+\begin{panel}
+\sub{Flip one sign}{exact example}
+The score magnitudes are 100 through 105. Only the second block is
+negative in our observation. Its sign change removes $2\cdot101$
+from the all-positive sum of 615.
+\begin{fig}
+\foreach \j in {0,1,...,5}{
+ \pgfmathtruncatemacro{\w}{100+\j}
+ \pgfmathtruncatemacro{\v}{615-2*\w}
+ \pgfmathsetmacro{\u}{1+1.98*\j}
+ \node at (\u,4.85) {$-\w$};
+ \draw[axis] (\u,4.31)--(\u,3.46);
+ \node at (\u,3.04) {$\v$};
+ \draw[secondary!50] (\u,2.67)--(\u,1.71);
+ \fill[ink] (\u,1.71) circle(2pt);}
+\draw[secondary] (.35,1.71)--(11.6,1.71);
+\draw[blue,thick] (.36,2.37)--(.36,1.08)--(3.64,1.08)--(3.64,2.37);
+\draw[red,thick] (2.98,3.04) circle(.45);
+\node at (2,.55) {both count};
+\node at (8,.55) {below 413};
+\end{fig}
+The observed score is 413. A tie belongs to the event $S\ge413$.
+One negative gives two successes. All positive gives one more.
+Two negatives give at most $615-2(100+101)=213$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Now hide the six scores}{exact example}
+Round each magnitude to 100 and group by the number of negative
+signs. Keep the true range of scores in each group.
+\begin{fig}
+\foreach \y/\t/\n/\lab in {4.6/{none}/1/{615},3.15/{one}/6/{405\ \text{to}\ 415},1.7/{two or more}/57/{\le213}}{
+ \node[anchor=west] at (.18,\y) {\t};
+ \node at (8.05,\y) {$\n$};
+ \node at (10.65,\y) {$\lab$};}
+\foreach \i in {0,...,56}{
+ \fill[secondary] ({3.45+.17*mod(\i,19)},{1.93-.22*floor(\i/19)}) circle(1.4pt);}
+\foreach \i in {0,...,5}\draw[blue,thick] (3.48+.52*\i,3.15) circle(.13);
+\fill[blue] (3.48,4.6) circle(3pt);
+\node at (8.05,5.25) {count};
+\node at (10.65,5.25) {score};
+\node at (6,.58) {$3/64 < 5\% < 4/64$};
+\end{fig}
+Only the six hollow circles are unresolved. If we can certify at
+most two successes among them, we can stop. Can we do it without
+recovering their individual scores?
+\end{panel}
+\takeaway{For the rule $p\le 1/20$, bounding the integer count can be enough. Independent fair signs are essential.}
+
+\plate{2}{A QUADRATIC}{The curve may dip below zero between the dots}
+{In the unresolved group write $S=405+2X$. We seek $X\ge4$. Both endpoints of the integer range $0,\ldots,5$ occur.}
+\begin{panel}
+\sub{Set aside the endpoints}{exact example}
+Keep the number of records, the sum of $X$ and the sum of $X^2$.
+Remove one observation at 0 and one at 5. The latter contributes
+one definite success.
+\begin{fig}
+\foreach \x/\t in {5/{\#},7.65/{\sum X},10.25/{\sum X^2}}
+ \node at (\x,4.97) {$\t$};
+\foreach \y/\t/\a/\b/\c in {3.94/all/6/15/55,2.95/removed/2/5/25,1.57/remaining/4/10/30}{
+ \node[anchor=west] at (.4,\y) {\t};
+ \node at (5,\y) {$\a$};
+ \node at (7.65,\y) {$\b$};
+ \node at (10.25,\y) {$\c$};}
+\draw[secondary] (.4,2.3)--(11.38,2.3);
+\node[blue] at (6,.47) {$\sum (X-1)(X-2)=30-3\cdot10+2\cdot4=8$};
+\end{fig}
+The four remaining observations can still include either endpoint.
+Their total quadratic cost is eight. How much does one success cost?
+\end{panel}\hfill
+\begin{panel}
+\sub{Every success costs at least six}{local argument}
+Plot $q(x)=(x-1)(x-2)$. At integer points its two adjacent roots
+leave no room for a negative value.
+\begin{fig}
+\draw[axis] (.6,1)--(11.6,1) node[right] {$x$};
+\draw[red,dashed] (1,2.92)--(10.75,2.92) node[right] {$6$};
+\draw[blue,thick,domain=0:5,samples=81] plot ({1+1.9*\x},{1+.32*(\x-1)*(\x-2)});
+\foreach \x in {0,...,5}{
+ \node[below] at (1+1.9*\x,.95) {$\x$};
+ \fill[blue] (1+1.9*\x,{1+.32*(\x-1)*(\x-2)}) circle(2.4pt);}
+\foreach \x in {4,5}\draw[red,thick] (1+1.9*\x,{1+.32*(\x-1)*(\x-2)}) circle(.16);
+\node[red] at (7.5,4.58) {successes};
+\draw[axis] (7.87,4.22)--(8.46,3.21);
+\end{fig}
+Two further successes would cost twelve. At most $\lfloor8/6\rfloor=1$
+can fit. Add the reserved 5 and the all-positive assignment.
+The resulting bound is $p\le3/64$.
+\end{panel}
+\takeaway{The two moments paid for the quadratic. Knowing that the number of successes is an integer settled the test.}
+
+\plate{3}{THE RECORD}{Two groups can have a finer spacing together}
+{Write each magnitude as $w_i=g a_i+r_i$. The exact signed sum is $S=gA+E$, where $A$ and $E$ are the corresponding signed sums.}
+\begin{panel}
+\sub{Translate an entire group}{local argument}
+Group assignments by the coarse label $A$. Within a group store the
+count $C$, sums $U=\sum E$ and $V=\sum E^2$, extreme residuals $L,H$
+and spacing $d=\gcd\{E-L\}$.
+\begin{fig}
+\foreach \i in {0,2,3,5}{
+ \draw[axis] (1+1.45*\i,4.22)--(2.65+1.45*\i,2.05);
+ \fill[blue] (1+1.45*\i,4.22) circle(2.5pt);
+ \fill[red] (2.65+1.45*\i,2.05) circle(2.5pt);}
+\node[blue] at (1,4.85) {$L$};
+\node[blue] at (8.25,4.85) {$H$};
+\node[red] at (2.65,1.4) {$L+e$};
+\node[red] at (9.9,1.4) {$H+e$};
+\node at (6,.45) {all differences stay fixed};
+\end{fig}
+For a new sign, shift the label by $\pm a_i$ and add $e=\pm r_i$
+with that sign. The sums become
+\[
+ U+eC,\qquad V+2eU+e^2 C.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Merge at a common label}{exact example}
+Pool two disjoint groups. Add their counts and moment sums.
+Both rows below have spacing four. The bottom row has spacing two.
+\begin{fig}
+\foreach \x in {0,4,8}{
+ \fill[blue] (1+.97*\x,4.75) circle(2.5pt);
+ \fill[blue] (1+.97*\x,1.26) circle(2.5pt);}
+\foreach \x in {2,6,10}{
+ \draw[red,thick] (1+.97*\x,3.33) circle(2.6pt);
+ \draw[red,thick] (1+.97*\x,1.26) circle(2.6pt);}
+\foreach \x in {0,2,...,10}
+ \node at (1+.97*\x,.65) {$\x$};
+\draw[axis] (1,4.47)--(2.73,3.47);
+\node at (5.8,2.34) {$\gcd(4,4,2)=2$};
+\end{fig}
+The offset between the two minima supplies the missing difference.
+Every cross difference is that offset plus two internal differences.
+The merged spacing is therefore
+\[
+ \gcd(d_1,d_2,|L_1-L_2|).
+\]
+\end{panel}
+\takeaway{Store six integers per occupied label. For a nonconstant group, $X=(E-L)/d$ now lies on the integer grid.}
+
+\plate{4}{THE MOMENT POLYGON}{Which three dots would make the bound tight?}
+{Let each integer $x$ carry a dot at $(x,x^2)$. A distribution has its mean and second moment at the weighted center of those dots.}
+\begin{panel}
+\sub{Draw the fan from four}{exact example}
+For the four remaining observations on plate 2, mark the point
+$P=(10/4,30/4)$. Join the cutoff vertex $v_4$ to the other vertices.
+The ray from $v_4$ through P exits between $v_1$ and $v_2$.
+\par\vspace{8pt}{\centering
+\begin{tikzpicture}[x=1.79cm,y=.234cm,>=Stealth]
+\draw[axis] (-.21,0)--(5.75,0) node[right] {$\mu$};
+\draw[axis] (0,-1.1)--(0,27.3) node[above] {$\nu$};
+\fill[blue!13] (1,1)--(2,4)--(4,16)--cycle;
+\draw[secondary] (0,0)--(1,1)--(2,4)--(3,9)--(4,16)--(5,25)--cycle;
+\draw[secondary,dashed] (0,0)--(4,16);
+\draw[blue,thick] (1,1)--(4,16)--(2,4)--cycle;
+\draw[red,->,thick] (4,16)--(1.66667,3);
+\foreach \i in {0,...,5}{
+ \fill[blue] (\i,\i*\i) circle(2.3pt);
+ \node[below right] at (\i,\i*\i) {$v_{\i}$};}
+\fill[red] (2.5,7.5) circle(2.9pt);
+\node[red,left] at (2.43,7.9) {$P$};
+\node[align=left] at (1.48,20.5) {$v_x=(x,x^2)$};
+\end{tikzpicture}\par}\vspace{5pt}
+\captionline{The fan selects the two consecutive roots 1 and 2 of
+our quadratic. Its third point is the cutoff 4.}
+\end{panel}\hfill
+\begin{panel}
+\sub{Read off an attaining law}{local argument}
+Put mass on just these three sites. Check its two coordinates by
+averaging the vertices.
+\begin{fig}
+\foreach \x/\v/\f/\h in {2/1/{1/6}/1,6/2/{1/2}/3,10/4/{1/3}/2}{
+ \draw[blue,fill=blue!10] (\x-.65,1.35) rectangle ++(1.3,\h);
+ \node at (\x,1.35+\h+.41) {$\f$};
+ \node at (\x,.84) {$x=\v$};}
+\draw[secondary] (.5,1.35)--(11.5,1.35);
+\end{fig}
+\[
+ \tfrac16(1,1)+\tfrac12(2,4)+\tfrac13(4,16)=(2.5,7.5).
+\]
+This law reaches $1/3$, precisely the upper bound $8/(6\cdot4)$.
+The quadratic equals six times the event indicator at all three
+sites. For the other side reflect $X$ to $5-X$. A miss means
+$5-X\ge2$, including equality.
+\end{panel}
+\takeaway{The best real masses need not be multiples of $1/4$. Four equally likely assignments cannot realize a third.}
+
+\plate{5}{INTEGER COUNTS}{Rounding the answer can leave impossible counts}
+{With two blocks of each magnitude 100, 101, 102 and 103, keep the eight ways to flip exactly one sign. Use $S=606+2X$.}
+\begin{panel}
+\sub{One free parameter}{exact example}
+There are two assignments at each site $0,1,2,3$. Set aside one
+at each end. Vary the remaining counts without changing their
+sum or either moment.
+\begin{fig}
+\foreach \x/\t/\a/\b in {2.6/0/1/{-1},5/1/2/{+3},7.4/2/2/{-3},9.8/3/1/{+1}}{
+ \node at (\x,5.01) {$x=\t$};
+ \foreach \k in {1,...,\a}\fill[blue] (\x,3.38+.44*\k) circle(3pt);
+ \node[red] at (\x,2.72) {$\b$};}
+\node at (1,3.92) {start};
+\node at (1,2.72) {move};
+\draw[secondary!50] (.4,2.13)--(11.6,2.13);
+\node at (6,1.52) {$(1,2,2,1)+t(-1,3,-3,1)$};
+\node at (6,.62) {$-2/3\le t\le2/3$};
+\end{fig}
+The move sums to zero even after multiplication by $x$ or $x^2$.
+Three independent constraints on four counts leave only this line.
+Its final count $1+t$ forces integer $t$, hence $t=0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Only four is possible}{exact example}
+At cutoff $X\ge2$ the full tail count along the line is $4-2t$,
+including the success we set aside. Compare three ways to bound it.
+\begin{fig}
+\foreach \i in {2,3,4,5,6}{
+ \draw[secondary!35] (2.18*\i-2.7,.87)--++(0,4.28);
+ \node at (2.18*\i-2.7,.46) {$\i$};}
+\foreach \y/\lo/\hi/\t in {4.35/2.666667/5.333333/{real masses},2.94/3/5/{rounded},1.53/4/4/{integer records}}{
+ \node at (6.02,\y+.48) {\t};
+ \draw[blue,very thick] (2.18*\lo-2.7,\y)--(2.18*\hi-2.7,\y);
+ \foreach \z in {\lo,\hi}\fill[blue] (2.18*\z-2.7,\y) circle(2.5pt);}
+\end{fig}
+If we split a group, any feasible child histograms pool to a
+feasible parent histogram. Each old endpoint remains attained. The statement here concerns histograms on the prescribed lattice, without a separate condition on their greatest spacing.
+Consequently an exact integer calculation on every child can only
+narrow the parent interval.
+\end{panel}
+\takeaway{For four lattice sites, optimize over integer moves first. Rounding the real interval alone gives $[3,5]$.}
+
+\plate{6}{THE DECISION}{Same data. Which question can we answer?}
+{The private replay uses 256 synthetic blocks. The 144 positive and 112 negative signs give the observed sum $34{,}252{,}743$.}
+\begin{panel}
+\sub{A rule fixed at five percent}{numerical evidence}
+At scale $g=100{,}000$ there are 2,685 occupied final groups.
+In 65 groups the exact range leaves the outcome unresolved.
+\begin{fig}
+\bands{5}
+\end{fig}
+The range interval crosses the rule. The conditional moment bound
+uses the first two moments within each group. Rounding outward gives
+\[
+ 3.3163\%\le p\le3.9037\%.
+\]
+The entire interval is inside the rejection region.
+\end{panel}\hfill
+\begin{panel}
+\sub{A different rule at 3.5 percent}{numerical evidence}
+Keep the same observed sum and the same replay. Change only the
+hypothetical decision threshold.
+\begin{fig}
+\bands{3.5}
+\end{fig}
+Now both intervals cross the rule. Further refinement is needed.
+For this example the simpler conditional variance inequality already
+achieves the first decision. The sharper lattice calculation changes
+neither verdict.
+\vspace{8pt}
+\captionline{All three plots use the exact integer and rational
+replay, C1484, 13 December 2026. The signs were chosen to illustrate
+a cutoff. They give no evidence of a real ranking gain.}
+\end{panel}
+\takeaway{Prespecify the rule in a real test. Both bars enclose one exact tail probability.}
+\end{document}

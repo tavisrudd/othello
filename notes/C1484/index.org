@@ -63,3 +63,5 @@ claims from a count of states.
   · [[file:lattice-replay/2026-12-13-lattice.org][LP and monotonicity checks]].
 - [[file:opus.org][Opus · threshold, score, examples and comparison controls]]
   · [[file:visual-plan.org][plate plan]].
+- [[file:README.md][Private guide and thumbnails]] · [[file:visual_proof/decision.pdf][Can we stop at five percent?]]
+  · [[file:visual-plan.org][proof map and rendered checks]].

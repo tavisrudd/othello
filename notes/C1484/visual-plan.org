@@ -29,3 +29,16 @@ Cover motif · Two probability bars, one crosses the rejection threshold.
 Readers should be able to see the decision before reading an equation.
 The guide stays private with its evidence. At a public destination,
 recheck the title, evidence registry, URLs, links and announcement.
+
+Checked the private draft against the proof, including the 413 tie,
+the floor 8/6, the triangle (1,2,4) with barycentric weights
+(1/6,1/2,1/3), and optimal integer count four on the second example.
+The cover and plate 6 display the outward interval from the private
+replay. Repositioned the cover label to keep it clear of the threshold.
+All seven pages inspected in colour and grayscale. Label audit passed
+on 12 panels. Verified title, byline, numbering and private footer.
+=make update= and =make check= in visual_proof rendered identical
+PDF and PNGs. Used =visual_accordion.py= with =convert=, checked
+idempotence and loaded every image in Firefox 157 at 1120 and 390 px.
+All six thumbnail and return paths passed from both initial fold states.
+The eventual public page needs a verified landing link.
