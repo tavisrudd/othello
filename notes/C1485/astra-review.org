@@ -1,0 +1,202 @@
+#+title: C1485 · Astra mathematical referee report
+#+date: 2026-12-13
+
+* Cold technical review
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27bcaafa1f23
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+** Source and coverage
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27bb5a7bd40e
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+I read all 276 lines of [[file:2026-12-13-proof.org][the private proof]] at 0585c5f2c.
+I checked the arguments algebraically. I did not inspect the originating
+packet, =phasor-moments=, any implementation, outside literature, or a
+charter. I take the multiplication and division complexity assumptions
+in lines 66–69 as hypotheses. Attribution and novelty remain unassessed.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27bab26f2e97
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The title and lines 9–17 address readers in exact random generation and
+computational combinatorics. The question is how to sample a product-weighted
+count vector at fixed total with a single entropy allowance while retaining
+efficient exact arithmetic. Lines 25–52 specify the model and its encoding
+limits. Lines 60–86 promise near-linear polynomial work, bit costs accounting
+for coefficient growth, expected fair-bit use bounded by entropy plus three,
+and exact means, covariance action and kernel. The decisive mechanisms are
+additive power sums for local prefixes (111–130), conservation of assigned
+mass at each tree depth (132–151), integer interval refinement across the
+entire traversal (159–183), and differentiation at moving evaluation points
+(239–252).
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b9ecd4824c
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The useful result is the simultaneous cost accounting. Adaptive branch
+choices preserve the polynomial budget, and one global interval avoids a
+separate random-bit overhead per split. The covariance theorem adds a useful
+structural conclusion even with gaps in the common support. The scope is
+appropriately limited to positive scores, common nonnegative coefficients
+and fixed \(s\), with bit costs after denominator clearing. There is no
+claim to priority or measured speed.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b86210fe1a
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The central claims hold under the stated arithmetic assumptions. The
+approximation \(A'\) and lift bound work even at \(s=0\) and when all
+positive-degree coefficients vanish. Formal series require only units
+through \(M\). At each depth both child requests together charge at most
+twice the active mass plus linear index work. Skipping zero weights
+preserves the normalizer invariant, and mass-zero subtrees contribute one.
+The final intervals have the exact multinomial weights, including when
+\(n=1\). The conditional dyadic tail sums as claimed using \(2^f\le1+f\).
+The unconditional tail controls repeated comparisons and expected space
+without independence assumptions. A block costs quasi-linear time in its
+digit length, and forming the starting remainder fits the per-comparison
+bound by a shift and division. The signed lift covers both derivatives
+since \(|v\cdot k|\le M\|v\|_\infty\). Moving both the evaluation points
+and coefficients gives the required derivative even at coincident scores.
+The transposition argument correctly uses support symmetry alone.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b7339d4f0a
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The proof is easy to audit because it separates exact interval lengths,
+random-bit consumption and computational cost. Lines 162–168 and 247–250
+are especially effective. They identify why integer endpoints survive
+arbitrary traversal and why repeated scores are harmless.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b6409aa74e
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+No blocking or substantive defect found.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b5709dcfd7
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+- A1, lines 46–48. Specify /nonnegative/ rational base coefficients.
+  Denominator clearing preserves signs, so unrestricted rational
+  coefficients need not encode admissible inputs.
+- A2, lines 73–86 and 239–245. Explicitly restrict probabilities, moments
+  and the kernel dichotomy to \(H_M>0\). Lines 33–34 already give the
+  correct infeasibility exit, but the detached numbered claims could be
+  read unconditionally.
+- A3, lines 216–223. Clarify that the optional end-of-block comparison
+  operates on a final block truncated at the terminating digit. Reading
+  random bits against padded zeros after a dyadic boundary terminates
+  would violate the no-overreading premise. With boundary \(1/2\), a
+  matching first bit already settles the comparison. The primary
+  digit-by-digit rule is correct. Deleting the optional sentence also
+  resolves the ambiguity.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b4769627c6
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+Minor revision. The proof supports the stated complexity and probability
+conclusions with the explicit feasibility convention. The three local
+clarifications suffice for this technical note. No new mathematical
+argument or computational evidence is needed for the conditional claims.
+
+* Calibrated mathematical review
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b3a029c134
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+I then read [[file:brief.org][the proposed brief]] at af36b9ddf, [[file:sources.org][the comparison ledger]]
+at ab5b2450d and [[file:opus.org][the worked controls]] at 90c0b95b6. The brief remains
+a proposal. This report covers a technical extract. Any assembled
+manuscript still needs its own independent cold review.
+
+** Fit and evidence
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b251eb3482
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+The audience, main question, first-draw accounting and supporting role
+of covariance match the cold reading. The proposed example supplies a
+useful bridge to readers interested in learning. The derivative of log
+normalizer in a log score gives a mean. Its derivative in a direction
+gives the response of that mean. This distinction matters for the control
+below. The proof does not require assumptions on the downstream loss.
+
+The ledger appropriately separates the conditional diagonal, global
+interval entropy guarantee and directional differentiation from the
+specific cost analysis. In applying the diagonal formula to the worked
+integer prefixes, retain the binomial power. Ordinary coefficient arrays
+already include factorial denominators. The binary subset control can
+use the product polynomial directly. Setup and repeated costs should be
+separate, with the feasibility pass charged once in a cold draw. The
+positive-mixture comparison remains conditional on its own hypotheses.
+I assessed the ledger's use of comparisons without independently checking
+its five partial readings or its secondary attribution. No priority or
+performance conclusion follows.
+
+** Independent checks of the controls
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b1f74e6c15
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+- The six weights in traversal order are 81, 144, 16, 36, 16, 1.
+  They sum to 294 and give root groups 241, 52, 1. Prefix 10 confines
+  the point to [147,220.5), inside BC. Prefix 01 gives [73.5,147),
+  crossing 81 while fixing A at zero. Only the choice CC versus BC is
+  unresolved. Withholding a complete vector is correct.
+- Counting multiplicities gives first numerators (54,192,342) and
+  mixed second numerators with C of (36,144,504), all over 294.
+  Subtracting the mean products recovers (-219,-648,867)/2401,
+  whose sum is zero. Differentiating in the original log score doubles
+  this vector because the score was squared once.
+- The subset weights 4,9,36, multinomial reduction and gapped support
+  AA, BB, CC all check. For four slots the subset list must extend
+  through degree four as (1,1,0,0,0). With three sources the product
+  has degree three, so the infeasibility exit applies.
+
+** Disposition and recommendation
+:PROPERTIES:
+:ID: org:01a26e49-84bf-7214-add9-27b03100e559
+:ADDED: [2026-12-13 Sun 00:24]
+:END:
+
+Retain minor revision. The proof author can verify A1 against the input
+domain, A2 against the four-slot subset example and A3 against the
+equal-weight two-outcome split, which consumes exactly one bit.
+
+A4 (minor, =opus.org=, “Same data, different questions”). The wording
+“a unit change” may suggest a finite difference. The demonstration
+owner should label the displayed column as the derivative per unit of
+log score at the current point. A finite slider step needs recomputed
+means. Verify this distinction by multiplying the C score by \(r\).
+Its mean becomes \((180r+162r^2)/(33+180r+81r^2)\), with log derivative
+\(867/2401\) at \(r=1\). This nonlinear expression also checks the
+factor of two for a slider on the unsquared score. No blocker arises
+from the controls.
