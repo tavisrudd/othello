@@ -1,0 +1,129 @@
+#+title: C1494 · Which memory will the last token need?
+#+date: 2026-12-13
+
+* First screen · a choice with consequences
+:PROPERTIES:
+:ID: org:01a26eba-5567-7580-adf3-aeab0fcab84c
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+
+The [[file:2026-12-13-seven.org][seven-token control]] is a synthetic weighted attention head.
+Give the visitor six cards. Rows are three evidence labels, columns
+are the two possible key signs. A late record will enter with a
+large prior weight and one of three known value vectors. The visitor
+can see all three possibilities before the choice.
+
+1. Ask which token to evict under a five-slot cap. Once a token
+   disappears, reveal the ending with a zero in that token's
+   coordinate. With a uniform hidden ending instead, keep the
+   reveal independent of the choice.
+2. Move between queries $-\log2,0,\log2$. At the middle query the
+   late token needs more than half the weight. At the ends, one
+   surviving sign in the compulsory row forces a ratio above two,
+   while the permitted interval forces it below two. Show the
+   failed inequality even after allowing arbitrary reweighting.
+3. Undo the eviction and reveal the ending first. Show the two
+   admissible five-token choices by switching the table row in the
+   proof. Sweep the whole query interval. Display the residual
+   factor $t(5-2t)$ with $t=e^u+e^{-u}$. Its maximum occurs at
+   the middle. The endpoints match exactly. This is why sampled
+   endpoint agreement alone is a weak check.
+4. Reverse the order again. Choosing a whole row uniformly to
+   discard succeeds on exactly two endings in three against each
+   fixed ending. Display the exact table of successes. A simulation
+   can illustrate it, with no role in certifying the bound.
+
+Report errors in the original coordinates, with target $1/240$.
+The proof triples coordinates for arithmetic. Restore the factor
+of three for every display. The six slots count retained original
+tokens after an update. Neither auxiliary storage nor the transient
+arrival is included. No timing claim arises from this game.
+
+* Scale screen · replay a retrieval audit
+:PROPERTIES:
+:ID: org:01a26eba-5567-7580-adf3-aeaae3d128c6
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+
+An evaluation team wants to know how much of a retrieval head's
+attention falls on passages that human reviewers flagged as
+unsupported. Cache one scalar compatibility score x and one binary
+review flag v per record. For each review setting u show
+\[
+       \frac{\sum_i v_i\exp(u x_i)}{\sum_i\exp(u x_i)} .
+\]
+This measures a weighted fraction of flagged records. It estimates
+neither the accuracy of the underlying language model nor a clinical
+or operational risk. At zero the records have equal weight. Increasing
+u favors higher scores. Negative u reverses the preference as a stress
+control. Restrict the slider to $[-1/2,1/2]$. The setting is a
+one-dimensional change of logits, not general vector attention.
+
+Use two planned synthetic sizes $N=2^{16},2^{20}$. In record order
+$i=0,\ldots,N-1$ set $x_i=(2i+1-N)/N$. For the flag use the least
+nonnegative residue $r_i$ of $73i+19$ modulo 257. Set $v_i=1$ if
+$r_i<9$ in the lower half of ranks or $r_i<27$ in the upper half.
+Use zero otherwise. This describes an artificial excess of unsupported
+passages among highly ranked records. A scripted rank pattern is a
+checkable fixture. For external validity repeat with independently
+labelled passages and a fixed trained retrieval score if available,
+reporting the population and every preprocessing choice separately.
+
+** Why a short list can answer the entire slider
+:PROPERTIES:
+:ID: org:01a26eba-5567-7580-adf3-aea95407ad99
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+
+Use a target absolute error of two parts per million for the fraction.
+Compare two different choices of features on the exact inputs.
+
+- The [[file:compression.org][scalar and value moment rule]] at degree five needs at most
+  twelve retained records. The Chebyshev bound is
+  $e/(2^{11}6!)<1.87\cdot10^{-6}$ using $e<11/4$.
+- The [[file:2026-12-13-support.org][direct output rule]] at degree seven needs at most nine
+  records for the final answer. Its bound is
+  $e^2/(2^7 8!)<1.47\cdot10^{-6}$ by the same inequality. The
+  [[file:2026-12-13-construction.org][one-pass construction]] may keep sixteen records before
+  final reduction. A twelve-record degree-five state alone has
+  no such degree-seven guarantee.
+
+Both arguments use exact weights. Include all representation,
+moment and evaluation errors in any reported certificate. If the
+remaining error allowance cannot be justified, mark the output
+inconclusive. The two support bounds hold for arbitrary flags
+and scores within these bounds. Neither is an assertion that a
+dataset requires that many tokens. The formulas do not predict a
+latency ratio. No runs are reported here.
+
+* Matched comparison for Opus
+:PROPERTIES:
+:ID: org:01a26eba-5567-7580-adf3-aea82127aeb1
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+
+- Start with the [[file:controls.org][72-token packet]] and the two controls above.
+  Keep direct output and separate moment preservation as distinct
+  options. Leave software design and architecture to Opus.
+- Compare full weighted softmax with an optimized batched evaluation,
+  a strong weighted subset or approximation baseline, the positive
+  separate moment rule and the direct rule. Keep an unweighted
+  selection as a separate control. Where queries or support restrictions
+  differ, show the different task explicitly. Include a polynomial
+  summary without original tokens when only the scalar answer matters.
+- Match score range, error target, available input, batch size,
+  precision, cache reuse and fallback. Include read, preprocessing,
+  verification, weight and index bytes, work storage, query latency
+  and end-to-end time at 1, 32, 1,024 and 16,384 distinct settings.
+  Plot total time including construction against number of queries.
+  Show the first measured crossover, or its absence. Report the cost
+  of loading the original records separately if already cached.
+- Allow recorded competitor timings only with the same inputs,
+  environment disclosure and correctness checks. Label the live
+  WebAssembly run separately. Record an optimized native comparison
+  separately from browser evidence. Do not infer a multiplier by
+  dividing two token counts.
+- For a clear negative control move outside the slider range.
+  Disable the guarantee until recomputed. Another control varies
+  the head along an unmeasured direction. The original low-dimensional
+  premise then needs a separate missed-increment bound as in C4.
