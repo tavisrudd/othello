@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1493
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated statistics release and Ergodis C1683. Distinguish block inference, output and perturbation.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 01:00]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:37]
+  Note: Private proof and plates checked including the scan-three extremum. C1480 retains publication decisions.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,10 +43,15 @@ Own notes/C1493/ for private proofs, example, assessment and review.
 Manuscript scope awaits author approval. No Ergodis or demo changes,
 publication, priority or performance claims.
 
-* TODO Certify exact and approximate quotient filters for hidden state models
+* DONE Certify exact and approximate quotient filters for hidden state models
 :PROPERTIES:
 :ID: org:01a26e5e-43d5-704f-af65-871bc3c0db5c
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:37] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Prove the exact all-input criterion and identify admissible outputs.
@@ -67,3 +76,6 @@ applied comparison for Opus. Use a private report if no paper is justified.
   [[file:astra-guide.org][Astra’s retell]] · [[file:guide.org::#retell][disposition]] · [[file:guide.org::#final-ledger][final ledger and two-state hand check]].
   Keep as a private report pending assessment of distinct contribution
   and author approval. No manuscript, software change or public claim.
+- [[file:astra-scan.org][Independent check of the scan-three maximum]] accepts the ledger.
+  With the stated homogeneous first-exit assumptions two queue
+  states attain 8/27 and cannot do better.
