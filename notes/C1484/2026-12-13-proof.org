@@ -137,7 +137,8 @@ possible tail probability under that relaxation. For $D=1$ the
 answer is $\mu$. For $D\ge2$ use the points $v_x=(x,x^2)$.
 
 1. If $\nu\le r\mu$, the mean satisfies $\mu\le r$ by Jensen.
-   Equality $\mu=r$ forces the point mass at r. When $r=1$ the
+   Inside this region only, $\mu=r$ forces the point mass at r.
+   Return one immediately in that case. When $r=1$ the
    inequality forces support on 0 and 1, giving upper bound $\mu$.
    Otherwise put
    \[
@@ -222,3 +223,87 @@ and the two moments determine all weights by a Vandermonde system.
 The relaxation is then exact. More generally it is exact whenever
 the moment point lies on an edge of the polygon, because all
 representing laws are confined to that edge by its supporting line.
+
+* Where integer data are strictly stronger than rounded bounds
+:PROPERTIES:
+:ID: org:01a26e3c-ea01-772c-969c-21c5d234c88a
+:ADDED: [2026-12-13 Sun 00:10]
+:END:
+
+Astra provided the following witness during the independent
+[[file:astra-review.org][proof review]]. Take two copies each of 100 through 103 and consider
+the cell with a single negative sign. Its full sum before switching
+a sign is 812. Scores in this cell have the form $606+2X$, with
+$X=0,1,2,3$. Query $X\ge2$. The four sites have two assignments
+each. After reservation the histogram is $(1,2,2,1)$. Every real
+histogram on these sites with the same moments has the form
+\[
+ (1,2,2,1)+t(-1,3,-3,1),\qquad -2/3\le t\le2/3 .
+\]
+The direction annihilates the three moment rows and these rows have
+rank three by the Vandermonde determinant. The residual tail is $3-2t$.
+Rounding and restoring the reserved success gives the interval $[3,5]$.
+In contrast the fourth coordinate forces an integral t, hence $t=0$.
+There are exactly four successes in this cell.
+
+** Four-site integer rule
+:PROPERTIES:
+:ID: org:01a26e3c-ea01-772c-969c-21c420525d7f
+:ADDED: [2026-12-13 Sun 00:10]
+:END:
+
+The same calculation solves the entire four-site case, using a bounded
+number of integer operations. After reservation let N, J and Q denote
+the remaining count, sum and sum of squares. Set $K=(Q-J)/2$, integral
+because $x^2-x$ is even. If the remaining count at 3 is z, elimination
+gives the unique candidate
+\[
+ (N-J+K-z,\ J-2K+3z,\ K-3z,\ z).
+\]
+The feasible integers are exactly
+\[
+ \max(0,\lceil(2K-J)/3\rceil)\le z\le
+ \min(N-J+K,\lfloor K/3\rfloor).
+\]
+For cutoffs 1, 2, 3 the remaining tails are respectively
+$J-K+z,K-2z,z$. Evaluate both endpoints and restore the reserved
+success. The middle cutoff can skip integers between its extremes.
+
+To see that this really preserves the stored spacing, recall that
+after restoration both 0 and 3 occur. The interior count is
+$(3J-Q)/2$. It is positive for a genuine record of normalized
+width three, since endpoints alone give spacing three. Hence every
+candidate contains 1 or 2 as well. Its spacing is one. For width
+two the corresponding count is $2J-Q$, and for width one the two
+endpoints suffice. For width four this argument stops. The histograms
+$(1,4,0,4,1)$ and $(2,0,6,0,2)$ have count 10, sum 20 and sum
+of squares 52, with the same extrema but spacings one and two.
+
+Use exact integer endpoints through width three and the earlier
+rounded relaxation for larger widths. This still tightens under
+refinement. A child of a small parent has no more lattice sites than
+its parent. Thus all the children of an integer-optimized parent are
+integer-optimized too, and their feasible histograms pool to integer
+parent histograms. The spacing check above applies. If the parent
+uses the real relaxation the previous containment argument already
+suffices. These are optimal endpoints for integer histograms on at
+most four sites matching a single record. They make no assertion that
+one fixed sign system realizes all combinations across cells.
+
+* Validation and remaining gates
+:PROPERTIES:
+:ID: org:01a26e3c-ea01-772c-969c-21c349c4e95b
+:ADDED: [2026-12-13 Sun 00:10]
+:END:
+
+- [[file:astra-review.org][Astra's independent proof read]] accepts the argument with the
+  division guard now explicit. Equality of the mean and cutoff
+  alone is insufficient. Put equal mass at 0 and 2 with cutoff 1.
+  Then $\mu=1,\nu=2$ and the upper bound is 1/2 in the middle triangle.
+- [[file:replay/2026-12-13-paired.org][Packet replay and signed observation]] at =4d6a1c8b4=.
+- [[file:lattice-replay/2026-12-13-lattice.org][Independent LP, refinement and packet checks]] at =48c3f0ceb=
+  cover the earlier real relaxation and rounding. They predate the
+  four-site integer extension and do not certify it.
+- At the packet's original cutoff the principal improvement is from
+  conditional moments. A lattice refinement barely changes the answer.
+  Compare against strong algorithms before making performance claims.

@@ -59,3 +59,5 @@ claims from a count of states.
 - [[file:2026-12-13-proof.org][Record invariant, six-block example and exact extremal proof]].
   Initial proof for review. The sharpness statement concerns the
   real-mass relaxation. The decision bounds also use count rounding.
+- [[file:astra-review.org][Astra review and four-site extension]] · [[file:replay/2026-12-13-paired.org][signed observation and exact replay]]
+  · [[file:lattice-replay/2026-12-13-lattice.org][LP and monotonicity checks]].
