@@ -3,7 +3,7 @@
 
 Copied from notes/editorial/checklist.md at =f9151132f=. Completed
 entries refer to the pinned private revisions below. Open boxes identify
-later gates. No authority to draft or release in this round.
+later gates. Draft approved. No release decision.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -24,7 +24,7 @@ later gates. No authority to draft or release in this round.
   Keep priority evidence in the owning ledger.
 - [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 * Review and revision
 :PROPERTIES:
@@ -75,14 +75,14 @@ later gates. No authority to draft or release in this round.
 
 1–3 and 5 completed at =876041679=. See [[file:editorial-brief.org][brief]], Decision for Tavis,
 Test the opening and What to remember, and [[file:argument-spine.org][spine]], §§1–6. The
-proposed alias is unassigned and there is no baseline PDF.
+working alias is projective-nine-signs and there is no baseline PDF.
 4 provisional at =758713579=, [[file:search-record.org][four calibration readings]]. The passages
 support reader choices, with incomplete coverage of later editions.
-6 pending Tavis. Approval of other projects does not transfer.
+6 approved for drafting on 12 December after the combined review at =81b903b76=.
 
 7–10 and 12 await a manuscript and frozen evidence. No rendered
 version, cold pass, calibrated pass, growth comparison or revision
 exists. See [[file:2026-12-12-audit.org][proof issues and review disposition]] for the earlier combined
-proof check still needed. Item 11 is inapplicable without a visual
+proof check, now completed. Item 11 is inapplicable without a visual
 companion. Items 13–14 remain open because this is private preparation.
 The owning card records this disposition.

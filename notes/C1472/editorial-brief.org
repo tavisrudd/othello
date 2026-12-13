@@ -1,4 +1,4 @@
-#+title: C1472 — Proposed editorial brief
+#+title: C1472 — Editorial brief
 #+date: 2026-12-12
 
 * Decision for Tavis
@@ -7,8 +7,8 @@
 :ADDED: [2026-12-12 Sat 21:11]
 :END:
 
-Proposed only. Owner Tavis Rudd. Working alias =projective-nine-signs=,
-unassigned. No manuscript, baseline PDF, prior charter or approval.
+Approved for drafting by Tavis on 12 December 2026. Owner Tavis Rudd. Working alias =projective-nine-signs=,
+for the standalone draft. No prior manuscript or PDF.
 Baseline =f9151132f=, with the four source revisions on [[file:index.org][the card]].
 Use [[file:argument-spine.org][the argument spine]] for exact statements and evidence.
 
@@ -87,9 +87,9 @@ No existing manuscript passages. All mandatory blocks remain reserved.
 :ADDED: [2026-12-12 Sat 21:11]
 :END:
 
-Provisional reader, title, scope and venue class await Tavis. See the four
+Draft scope as above. See the four
 [[file:search-record.org][calibration readings]] and [[file:2026-12-12-audit.org][claim ledger and review disposition]]. No priority inference
-from the private notes. Request a separate check of the combined proof
+from the private notes. The combined proof passed independent review with minor repairs
 before drafting. After approval and assembly a fresh blind journal-style
 read must test whether the reader recovers the relative question, the
 three ratios, the role of the hidden quotient and the ineffective boundary.

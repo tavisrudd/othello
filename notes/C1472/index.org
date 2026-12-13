@@ -46,9 +46,9 @@ Private follow-up to [[file:../C1467/index.org][C1467]]. Read in order
 :ADDED: [2026-12-12 Sat 20:58]
 :END:
 
-Write only under =notes/C1472/=. Keep the results separate from
+Draft under =papers/projective-nine-signs/= with private records in =notes/C1472/=. Keep the results separate from
 =sym5-griffiths-certificates= and from the point calculations.
-The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manuscript or DOI decision yet.
+The [[file:../main/sequence.org][deposit order]] prioritizes the audit. Draft approved. No DOI or release decision yet.
 
 * TODO Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
 :PROPERTIES:
@@ -82,5 +82,6 @@ The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manus
 - [[file:2026-12-12-audit.org][Claim–proof–novelty ledger, outstanding checks and recommendation]]
 - [[file:checklist.org][Private checklist and author decisions]]
 
-Proposed scope only. Directed check complete. Combined independent
-review, citation checks and author approval remain open. No manuscript.
+[[file:combined-referee.org][Combined proof review]] at =81b903b76= recommends minor revision.
+Tavis approved drafting on 12 December after this review. Incorporate
+the indexed-specialization repair. No publication approval implied.
