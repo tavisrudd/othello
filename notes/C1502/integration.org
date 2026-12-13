@@ -1,0 +1,129 @@
+#+title: C1502 · A full decoding pass from the coordinate pencils
+#+date: 2026-12-13
+
+* Statement and counting
+:PROPERTIES:
+:ID: org:01a26edc-1739-7348-a86d-4abd3f2953ff
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Use [[file:patch.org][the star decoder]] and the normalization in [[file:lift.org][the lifting proof]].
+Write $U=(q^r-1)/(q-1)$ for the number of points, $J=(q^{r-1}-1)/(q-1)$
+for the number of lines through one point and $B=UJ/(q+1)$ for the
+number of line blocks. Here $J=1+qt$ and $U=1+qJ$, with t planes
+through a line. Assume indexed access to the input, or build the
+index once. Reduced row bases and projective coordinate normalization
+give canonical keys, sortable in $O(\log B)$ comparisons per item,
+which is polynomial in q and r.
+
+Decoding all B blocks independently would inspect t planes per block.
+It suffices to decode only the at most $rJ$ lines containing a
+coordinate point. Indeed
+\[
+                 rJt/B=r(q+1)t/U<r(q+1)/q^2 .
+\]
+The entire pass below, including interpolation and replay, costs
+$B\,\mathrm{poly}(q,r)$ field operations. Thus for fixed q it is
+linear up to powers of the logarithm in the input block count.
+The polynomial dependence on q is important. This is an upper bound,
+with no assertion about constants or the exponent optimal in q.
+
+* Change anchors without knowing the heights
+:PROPERTIES:
+:ID: org:01a26edc-1739-7348-a86d-4abc7024596f
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Suppose the decoded pencil blocks are consistent. For vectors u and
+v spanning such a line, let
+\[
+       E(u,v)=h(u+v)-h(u)-h(v)\pmod{\langle u,v\rangle}.
+\]
+To compute E use the decoded block to assign the images of the two
+chosen anchors zero in the quotient. Assign each remaining point
+its measured component at $x+cy$, extending by homogeneity. The
+difference from the true projected heights is a linear function
+of the two coordinates on the line. Hence it cancels in E.
+All applications below use coordinate functionals vanishing on the
+line in question, so the choice of representative of E is immaterial.
+
+* One small linear system per pair
+:PROPERTIES:
+:ID: org:01a26edc-1739-7348-a86d-4abba87f5316
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Choose heights with $h(e_i)=0$ and $h(\mathbf1)=0$ modulo each
+of those points, as justified in lift.org. Choose zero vector
+representatives at the coordinate points.
+
+Fix $i\ne j$ and any third index k. In the coordinate plane on
+$i,j,k$ solve the three decoded pencils for point heights modulo
+the points. These are constraints only on the $q^2+q+1$ points
+of that plane. Impose zero at the three basis points. If there is
+no solution, report failure. Two solutions differ on that plane
+by a linear map modulo point directions, by the three-pencil
+argument of patch.org. The map is diagonal into that plane since
+it must take the basis points into themselves as vector subspaces.
+
+Consequently the functions on nonzero a
+\[
+ f_{ij}(a)=h_i(e_i+a e_j)-h_j(e_i+a e_j)/a
+\]
+computed by this solve and by the true global solution differ by
+a constant. Subtract the value at one to obtain the exact
+$f_{ij}(a)-f_{ij}(1)$. There are at most $r(r-1)$ solves of
+polynomial size in q,r. They need no global consistency between
+their chosen diagonal gauges.
+
+* Recover every component
+:PROPERTIES:
+:ID: org:01a26edc-1739-7348-a86d-4aba5ebf6ffb
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+For $x_i x_j\ne0$ define $\phi_x(v)=v_i/x_i-v_j/x_j$.
+Begin at $u=x_i e_i+x_j e_j$ and append the other nonzero
+coordinates of x successively as $v=x_k e_k$. At each step
+$\phi_x$ vanishes on $\langle u,v\rangle$ since u already has
+the specified entries i and j. The ratio difference therefore
+increases by $\phi_x(E(u,v))$. Denote the sum by $R_{ij}(x)$.
+Homogeneity and the all-ones normalization give
+\[
+ \phi_x(h(x))=f_{ij}(x_j/x_i)-f_{ij}(1)
+                  +R_{ij}(x)-R_{ij}(\mathbf1).
+\]
+The value at $\mathbf1$ merely fixes the unknown diagonal constant.
+With i the pivot and its height component set to zero, this recovers
+every other component on the support of x.
+
+If $x_j=0$, sum the nonzero coordinates of x starting with any one.
+The jth coordinate functional annihilates each joining line, so
+$h_j(x)$ is just the sum of the jth components of the corresponding
+E values. For a single coordinate the sum is empty. Thus every
+point requires polynomial work in q,r, and $U\le(q+1)B$.
+
+* Acceptance
+:PROPERTIES:
+:ID: org:01a26edc-1739-7348-a86d-4ab9dd859d0d
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Run the local decoders on the coordinate pencils and integrate as
+above. Re-encode on every line. Accept only if the number of erased
+blocks plus twice the disagreements is strictly below qt. For a
+received word within that radius of some codeword, every queried star
+meets its own radius. Each pencil block is therefore correct. The
+small solves are consistent and the reconstructed heights yield that
+codeword. Conversely an accepted re-encoding witnesses existence, and
+the minimum distance gives uniqueness. A failure at any point rules
+out a word in the stated radius. This does not detect every pattern of
+channel errors beyond the promise.
+
+Substitute this pass for the first-order oracle in lift.org. At every
+digit retain the reconstructed normalized heights directly, without
+a dense global solve. Enforce the frame and compare the induced
+linear word with the proposed one. Include each digit's residual
+construction and the final full-precision check. With polynomial
+ring operations in the digit length and field parameters, the total
+cost remains $B\,\mathrm{poly}(n,q,r)$ for n digits.
