@@ -44,3 +44,11 @@ Private main sequence, release and demo briefs, linked targets and C1529. No pro
 Tavis, 13 December. Carry the hardware-aware framing through all
 algorithm work, papers and demos. Rank the next steps together by
 overall expected value. Preserve the existing paper charters.
+
+[[file:../C1480/algorithm-work.org][Standing questions for research, papers and Opus]] · [[file:../main/sequence.org::#programme-order][current programme order]].
+Linked from the coordination card, release tree, proof map, examples,
+all seven targets and the active adjacent candidates.
+
+The first comparison was [[file:../C1524/comparison.org][C1524]]. Its [[file:../C1524/split.org][asymmetric guarantee]] survives
+the two controls. Then [[file:../C1509/2026-12-13-control.org][C1509]] established a fixed-point competitor.
+Re-ranked the next actions on that evidence. No Ergodis changes.

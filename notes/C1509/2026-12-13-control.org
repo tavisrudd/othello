@@ -1,0 +1,105 @@
+#+title: C1509 · What if the auditor only needs the flagged share? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2703e-ef6f-7409-93ce-436a4326f8a2
+:ADDED: [2026-12-13 Sun 09:31]
+:END:
+
+For the [[file:../C1508/precision.org][binary audit fixture]] add a strong answer-only control to
+[[file:opening.org][the seven-token and retrieval handoff]]. For 1≤N≤2^20 records
+with Q=2^28, grid scores |x_i|≤1, flags v_i in {0,1} and any
+slider |u|≤1/2, a single pass stores fifteen signed totals plus
+the count. It then answers any slider query with absolute share
+error below one part per million in fixed-width arithmetic.
+It keeps no original row. This settles the rounding question for
+a degree-seven alternative to [[file:../C1520/alternatives.org::*A · a log auditor can retain moments][the degree-five control]], which
+has fewer coefficients but a tighter remaining precision budget.
+
+* Integer recipe
+:PROPERTIES:
+:ID: org:01a2703e-ef6f-7409-93ce-4369fbb3c892
+:ADDED: [2026-12-13 Sun 09:31]
+:END:
+
+Use nearest rounding throughout. For each row start at 1 and
+multiply by its score seven times, rounding back to multiples of
+1/Q after each multiply. Add the grid integers separately to the
+ordinary and flagged totals for each power from zero through seven.
+The ordinary zeroth total is NQ and need not be stored. For each
+list divide the k-th integer total by N k! and round to an integer.
+The resulting grid values approximate the coefficients of the
+degree-seven exponential average. Keep either the original totals
+or the finished coefficients, depending on whether updates continue.
+
+Round u to the same grid and evaluate each list by Horner, rounding
+each product before the addition. Divide the flagged result by the
+ordinary result, rounding the ratio once more. No exponential or
+individual passage lookup remains at query time.
+
+Each rounded power stays within [−1,1]. Totals have magnitude at
+most 2^48. Form N k! in 64 bits since 2^20·5040 exceeds 2^32. Grid coefficients have
+magnitude at most one. Horner intermediates at the grid points stay
+within [−2,2] by induction since the endpoints are representable.
+Every pre-rounding product and the numerator shifted for final
+division have magnitude at most 2Q²=2^57. Signed 64-bit arithmetic
+suffices. The powers and coefficients fit signed 32 bits after
+rounding. Include sign-aware rounding in any vector implementation.
+
+* Error proof
+:PROPERTIES:
+:ID: org:01a2703e-ef6f-7409-93ce-436886891578
+:ADDED: [2026-12-13 Sun 09:31]
+:END:
+
+Put h=1/(2Q). Measured in real units, each k-th power error is
+at most kh by induction. Each coefficient error is at most
+kh/k!+h≤2h, interpreting the first term as zero for k=0.
+At the rounded slider their combined effect is at most 4h by the
+geometric series. Rounded products contribute at most 2h more.
+Each exact exponential average varies with derivative at most
+exp(1/2)<2. The slider therefore costs at most 2h. Taylor remainder
+on [−1/2,1/2] is at most 2/(256·8!). Each of the two averages is
+within E=8h+2/(256·8!)<2.1·10^(−7) of its true value.
+
+The exact denominator is at least exp(−1/2)>1/2. The exact share
+lies in [0,1], so subtracting the two ratios gives absolute error
+at most 2E/(1/2−E)+h<10^(−6), including the final division.
+This bound covers all flags, including none and all.
+
+* What to compare
+:PROPERTIES:
+:ID: org:01a2703e-ef6f-7409-93ce-43672965ce31
+:ADDED: [2026-12-13 Sun 09:31]
+:END:
+
+For answer-only queries benchmark the direct scan, the rounded
+polynomial and the original-record summary at the same required
+two-ppm tolerance, including setup and verification. The polynomial
+uses seven successive multiplications per row (the first is a copy),
+and two seven-stage evaluations per query. Vectorize across rows
+or independent queries, never across dependent Horner stages.
+Count a separate direct geometric-sum control if the synthetic
+period-257 flag formula and evenly spaced grid are given to the
+algorithm. The lower and upper halves each decompose into residue
+classes, and each class contributes a geometric series. Use the
+count at zero and stable or certified evaluation near zero.
+
+For evidence inspection the reader must be able to open a source
+passage. The polynomial cannot supply that service. Compare methods
+on the same eligibility and provenance contract. Keep the earlier
+online game separate. Its three possible endings are fixed before
+play. It allows auxiliary information but forbids restoring evicted
+originals. These are three different user questions.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2703e-ef6f-7409-93ce-4366548ca9f0
+:ADDED: [2026-12-13 Sun 09:31]
+:END:
+
+The ej and tt check settled whether the simpler polynomial control
+requires arbitrary precision. It does not on this grid. The unknown
+crossover belongs to Opus under the [[file:../C1480/algorithm-work.org][programme comparison rules]].
+No timing is asserted. The degree-five fixed-point optimum is open
+and unnecessary for this control.

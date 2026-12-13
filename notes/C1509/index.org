@@ -58,3 +58,10 @@ Check the literature and hypotheses before settling the headline. Link the claim
 Apply [[file:../C1506/2026-12-13-decision.org][the comparison decision]] and the [[file:brief.org::*Comparison decision · 13 December][updated brief]] before assembly.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare retained evidence with moment-only answers. Time construction and reuse separately.
+
+[[file:2026-12-13-control.org][Checked answer-only comparator]] · [[file:opening.org][Opus mode distinction]].
+A fixed-point polynomial is sufficient when no original rows are
+requested. Do not claim the eight-row method wins on timing from
+a comparison against rescanning alone.
+Astra checked the Taylor remainder and fixed-point ranges. Applied
+the count range and 64-bit divisor qualifications.

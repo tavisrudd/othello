@@ -75,3 +75,11 @@ share error, 0.0002 percentage points. Never infer label accuracy,
 an LLM memory ratio or a speedup. For Opus, compare with a full pass
 and a precomputed polynomial baseline. Price preparation separately
 and show the first query count at which total cost wins, if any.
+
+Offer an answer-only mode and an inspection mode. In the first,
+give the [[file:2026-12-13-control.org][fifteen-total fixed-point control]] the same log and precision target.
+In the second, let the visitor open a retained passage, inspect its
+flag and compare its new weight with the original. Distinguish a
+witness for the summary from evidence that the underlying flags are
+correct. If the original log remains searchable, include the index,
+fetch and storage cost in the comparison.
