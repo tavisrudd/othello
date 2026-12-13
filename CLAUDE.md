@@ -433,6 +433,11 @@ rg -n 'C210|210' ..
 
 ## Org cards (`c`), lanes, and task IDs
 
+When Tavis says “get a sub to …” or names a worker such as Luna, Terra,
+Sol or Astra, reuse the matching C card or run `c new` first in the owning
+lane. Start the task in a sub-agent, using the requested model when named.
+Keep the main session focused on its current work while the agent runs.
+
 Default to Org (`.org`) for new documents inside `notes/C<ID>/`, including
 reports, briefs and reviews. Preserve existing links when converting a document.
 
