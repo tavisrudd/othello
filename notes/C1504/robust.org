@@ -1,0 +1,206 @@
+#+title: Correcting balanced traces with anchors at every even order
+#+date: 2026-12-13
+
+* Result and price of the promise
+:PROPERTIES:
+:ID: org:01a26f00-9212-7001-99fb-00207dbfbd44
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Assume the [[file:other.org][anchor hypothesis]]. Among n=2d vertices, d at least four,
+a specified set R of fixed size r cannot be partitioned into four
+or fewer parts each switchable to a constant signing. Its signs are
+unknown. Read the aligned count on each chosen labelled half. This
+is equivalent to a fourth trace rounded as in [[file:decoder.org][the parity decoder]].
+
+There is a deterministic two-batch algorithm with $O_r(n^2)$ distinct
+queries and polynomial work for fixed r recovering the signing up to
+switching and global reversal. It tolerates fewer than $\eta_r$ times
+the number of queries in arbitrary bad answers, for some $\eta_r>0$.
+Alternatively a randomized nonadaptive design works simultaneously
+for all promised inputs and allowed errors with probability at least
+$1-\exp(-n^2)$ over its construction. In this latter version we allow
+repetitions and count errors by position. Both guarantees concern
+a potentially very small constant. No anchor search is included.
+
+The key is to recover the fourth differences of [[file:other.org][the clean argument]]
+from coded second differences. Modulo two alone the sign of a
+difference is lost. We recover five bits successively.
+
+* Freeze two of the four swaps
+:PROPERTIES:
+:ID: org:01a26f00-9212-7001-99fb-001f91be260f
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+For each choice of two disjoint ordered pairs in R, fix their order.
+On the remaining $2m=n-4$ labels use any m-set Z. Complete Z by
+choosing one endpoint of each pair. Take the alternating sum H(Z)
+of the four counts, with the first member of each pair positive.
+A four-set missing either pair cancels. Thus H is the sum over
+unordered pairs in Z of integer weights $K_{ij}$, each an alternating
+sum of four aligned indicators. Regard K as symmetric off diagonal.
+
+For four distinct remaining labels u,v,w,x we need
+\[
+                 K_{uw}-K_{ux}-K_{vw}+K_{vx}.                   \tag{R}
+\]
+This is the desired four-swap difference. It lies in $[-8,8]$.
+Every requested four-swap difference has at least two pairs
+entirely in R. We can reorder pairs without changing the sign
+and reverse any ordered pair at the price of a minus sign.
+
+For a perfect matching of the remaining labels choose the second
+endpoint at bit zero and the first at bit one. On this cube H has
+an integer multilinear expression
+\[
+        H(z)=c+\sum_i b_i z_i+\sum_{i<j} a_{ij}z_i z_j.
+\]
+Its mixed coefficients are exactly (R) for the two matched pairs.
+We first recover them modulo 32. No bound on the constant or linear
+terms is required.
+
+* Carrying the linear coefficients
+:PROPERTIES:
+:ID: org:01a26f00-9212-7001-99fb-001e78b6400b
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Use the injective binary linear encoder G from [[file:decoder.org::*Redundancy at constant cost per entry][the coding construction]]
+on m bits with N rows. It decodes strictly fewer than $N/64$ bit
+errors. We may restrict to large m here. Use the following separate
+groups of evaluations in each cube, chosen in advance.
+
+1. For every ordered pair s,t of rows of G with distinct nonzero
+   values, ask H at $z,z\oplus s,z\oplus t,z\oplus s\oplus t$.
+   The base z may be different for every pair. The omitted entries
+   of the alternating product are known zeros.
+2. For every nonzero row s, ask for N pairs $H(w),H(w\oplus s)$,
+   with separately chosen bases. Zero rows have known linear value.
+
+One evaluation of H costs four raw counts. Work with integer answers
+after rounding, replacing invalid replies by a fixed integer. Assume
+fewer than $N^2/4096$ bad raw answers in total and disjoint raw
+positions for these evaluations.
+
+Suppose the lower j bits of every b and a are known, initially
+$j=0$. From each evaluation subtract its known nonconstant terms
+using the representatives $0,\ldots,2^j-1$. Subtract the two values
+in each pair, or take the alternating sum of the four in each
+quartet. The constant cancels. Divide the combined difference by
+$2^j$ and reduce modulo two, declaring zero for a failed division.
+On uncorrupted groups this gives the same differences of the binary
+quadratic polynomial of bit j of the coefficients. The XOR steps
+act as translations in this binary calculation.
+
+Quartets yield $G A_j G^\top$ where $A_j$ is symmetric with zero
+diagonal and off-diagonal entries the j-th bits of a. At most
+one product entry is damaged per bad raw position. The product
+decoder recovers all $A_j$. In each pair now remove the two
+contributions of that binary quadratic part. The resulting bit is
+$s^\top b^{(j)}$, independent of w, where $b^{(j)}$ is the vector
+of j-th bits of b. Take a majority among the N copies, breaking ties
+by zero. Fewer than $2N/4096<N/64$ rows can be wrong. Decode G to
+obtain $b^{(j)}$. This proves the induction through $j=4$. Reusing
+the same answers for five bit levels is valid because the error
+positions stay inside the same original support. Retaining the
+linear terms prevents their carries from corrupting later rounds.
+
+* Seven matchings still determine all rectangles
+:PROPERTIES:
+:ID: org:01a26f00-9212-7001-99fb-001dff809a67
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Split the remaining labels into groups P,Q of size m. As in
+[[file:decoder.org::*Why seven suffice][the binary construction]], combine odd and even path edges in the
+two groups in all four ways. Complete their union to a perfect
+matching arbitrarily on unused vertices, whose total number is
+even. Use also the three bipartite matchings for identity, cycle
+and swap. Work now over $\mathbb Z/32$.
+
+For explicit recovery let C be the P by Q cross table. Rectangle
+differences of consecutive rows and columns from the first four
+matchings give
+\[
+           C'_{ij}=C_{ij}-C_{i1}-C_{1j}+C_{11}
+\]
+by summation. This normalization subtracts a table $g_u+g_v$
+from K on all distinct vertices using $g_{P_i}=C_{i1}$ and
+$g_{Q_j}=C_{1j}-C_{11}$. Such a table contributes zero to every
+rectangle. The normalized internal tables U,V are unknown.
+
+Orient the bipartite pairs from P to Q. Adding back the two
+known normalized cross entries to each measured rectangle gives
+$U_{ij}+V_{\pi(i)\pi(j)}$ for all three permutations. Subtract
+the identity result to obtain the differences between V entries
+related by each generator. The graph on unordered pairs is
+connected since consecutive swaps generate all permutations.
+Set one V entry to zero and propagate by addition along a spanning
+tree. Then use the identity to obtain U. This changes V by one
+constant and U by its negative. All rectangles remain unchanged.
+Indeed the table of changes on distinct vertices equals
+$t(1_Q(u)+1_Q(v)-1)$ for a suitable t. No division by two occurs.
+Thus all (R) are known modulo 32. The interval $[-8,8]$ contains
+at most one representative of each class. Use the clean list
+algorithm with these recovered signed integers.
+
+* Counting raw positions
+:PROPERTIES:
+:ID: org:01a26f00-9212-7001-99fb-001cda1a86ab
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Let J be seven times the number of choices of the two frozen
+ordered pairs, counting both orders if used. It depends only on r.
+The first batch has at most $24JN^2$ raw queries. For large n they
+can be distinct even across all J cubes. Within a group the distinct
+offsets give distinct halves, including the four choices on frozen
+pairs. Each previously used half rules out at most 16 bases for a
+new group. Thus $2^m>384JN^2$ suffices. Scan a polynomial prefix
+of the bases in fixed order. The first batch then succeeds whenever
+the total number of errors is below $N^2/4096$.
+
+Put $L=2^{\binom r2}$ and $B=\binom L2$. Merge equivalent list
+members. For each remaining pair deterministically choose $N^2$
+new distinct balanced witnesses on which their counts disagree.
+Indeed a nonzero difference on the middle slice has degree at
+most four and support fraction at least $1/256$ by the transposition
+argument in [[file:../C1474/2026-12-12-outward-applications.org::87][C1474]]. Nonvanishing uses the same two imported
+inverses as [[file:other.org][the clean list proof]]. Take n large enough that
+$\binom{n}d/256>(24J+B)N^2$. To construct a witness, apply that
+proof's conditional expectation method to the square of the count
+difference, setting it to zero on all used sets. Subtract their
+individual squared values over the number of feasible completions
+whenever the corresponding used set is consistent with the prefix.
+The expectation stays computable in polynomial time and starts
+positive. No answers from this second batch enter its construction.
+
+Choose the list member with fewest mismatches on this batch. If
+there is only one, return it immediately. Otherwise each rival
+differs at $N^2$ or more places. The first-batch error budget is
+already below half this distance. Thus a fraction strictly below
+$1/(4096(24J+B))$ of all positions suffices. Fix default behavior
+on inconsistent data, including an empty list.
+
+For the nonadaptive alternative take $M=8192 n^2$ independent
+uniform balanced queries in advance for the second batch. For
+each inequivalent pair its disagreement count has mean at least
+$M/256$. The lower Chernoff bound and a union bound give failure
+probability at most
+$\exp(n(n-1)\log 2-M/2048)<\exp(-n^2)$
+for simultaneous distance at least $M/512$. Select by fewest
+mismatches as before. It suffices that the total number of errors
+be below $\min(N^2/4096,M/1024)$. Since $m\le N\le64m$ for
+$m\ge5$, the ratio to $24JN^2+M$ is bounded below by a positive
+constant depending only on r. Repeated halves here cost separate
+positions and are charged separately when wrong.
+
+For the finitely many smaller n failing either size test or $m<5$,
+use every balanced query and exhaust all signings. Full labelled
+inversion gives uniqueness. Decrease $\eta_r$ for both algorithms
+so that no error is allowed on this finite branch. The two displayed
+size tests eventually hold since their left sides grow exponentially
+and the right sides at most quadratically at fixed r. The uniform
+claim is asymptotic. Exhausting the guesses on 32 anchors alone
+precludes a practical solver recommendation from this proof.

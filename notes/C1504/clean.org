@@ -7,7 +7,12 @@
 :ADDED: [2026-12-13 Sun 03:40]
 :END:
 
-Use [[file:decoder.org][the rounded bit (1)]] for $n=2d$, $d\ge5$, $d=1\bmod4$.
+Recover an arbitrary labelled signing up to switching and global
+reversal on $n=2d$ vertices, $d\ge5$, $d=1\bmod4$. Each labelled
+half returns [[file:decoder.org][the rounded bit (1)]]
+\[
+ f(Y)=\sum_{i,j\in Y,\ i<j}x_{ij}\pmod2,\qquad S_{ij}=(-1)^{x_{ij}}.
+\]
 With no bad bits exactly
 \[
                          D=\binom{2d}2-2d
