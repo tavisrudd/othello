@@ -1,0 +1,247 @@
+#+title: C1510 · Import the finite privacy envelope · 13 December 2026
+
+* Decision and read depth
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f880a6d075c4
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+Zero full texts. Four partial primary preprint checks. The fixed-band
+TV projection and the full finite binary envelope are already in the
+direct comparator, including arbitrary common lower vectors and
+redistribution when clipping leaves residual mass. Credit both
+explicitly in [[file:2026-12-13-transition.org][the fixed-error argument]]. Extending the finite proof to
+arbitrary output vectors is immediate. Keep the claim under review
+on the limiting overlap profile and the additive constant for the
+closed categorical simplex. No priority verdict.
+
+* Direct comparison
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87fd0f73a52
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+Shahab Asoodeh, [[https://arxiv.org/abs/2612.00407v1][The Role of Dependence in Locally Private Multi-Sampling]],
+depth =partial=, preprint v1, text from shared PDF =arXiv:2612.00407=,
+SHA-256 =bd1c9b081e8f4c96b175478ff1113b9775cb5349c0cf2c23180eb488bf11565a=.
+Passages checked for this question follow, with PDF page numbers.
+Use N for the number of released draws, n for an observed input
+block, k for alphabet size and $a=\exp\varepsilon$.
+
+1. Appendix C.1, pp. 45–46, entire subsection. For the binary
+   count law the author uses a common vector b bounded above by
+   every row and below by every row divided by a. Its sum belongs
+   to $[1/a,1]$. The exact minimax program has one pair of linear
+   constraints per count event, using its maximum and minimum
+   binomial probabilities. Its proof gives the TV projection
+   directly for probability vectors, including redistribution
+   within the coordinate intervals. In our notation the row risk is
+   \[
+   \max\left\{\sum_y(g_y-P_y)_+,\ \sum_y(P_y-ag_y)_+\right\}.
+   \]
+   Subtract this from one to get exactly the two overlap terms in
+   the transition note. Taking g to be the row supremum divided
+   by a instead of the row infimum also works. The count-to-string
+   lift distributes mass uniformly within each type. Averaging
+   permutations cannot hurt the risk by convexity and preserves
+   privacy, so this reduction is lossless. For larger alphabets
+   replace binomial event extrema by multinomial ones. None of
+   these changes warrants a separate finite-method claim.
+2. Theorem 5.1 and following discussion pp. 21–22, Appendix B.4
+   pp. 39–41 and start of B.5. For likelihood ratios in a prescribed
+   band relative to a continuous reference, the paper optimizes
+   the common scalar floor and clips a rescaled *joint* likelihood
+   ratio to attain both TV constraints. The converse for a finite
+   test family takes a pointwise minimum over output densities
+   and averages both positive-part inequalities. The fixed-reference
+   projection argument alone is not the extent of the overlap.
+   Import C.1 for arbitrary finite floors where a scalar rescaling
+   of a sparse target might fail to fill the band.
+3. Proposition 4.2 (48) p. 17 and (52)–(53) p. 18 give the exact
+   worst TV risk of the normalized maximum likelihood mixture,
+   $(C_{N,k}-1)/(a+C_{N,k}-1)$, and the asymptotic size of the
+   Shtarkov sum. Theorem 4.3 (54)–(55) p. 19 fixes the minimax
+   leading term at fixed error, with bounded remainder. After the
+   proof p. 20 the author explicitly distinguishes the unresolved
+   exact risk. Example 4.4 and Remark 4.5 pp. 20–21 include a
+   finite-budget illustration and binary N=2 zero-budget separation.
+   Theorem 5.7 (64)–(66) p. 25 has a different linear and square-root
+   budget regime for the continuous likelihood-band problem.
+4. Theorem 6.1 (68) and comparison p. 27, Appendix B.8 empirical
+   construction p. 44 and concluding collision bound p. 45.
+   I also checked the closing empirical discussion before the
+   disclosure and references and the citations [PAL24], [GLA25],
+   [ZDA25]. The direct question used here is the one on p. 20.
+
+My comparison of constants uses $d=k-1$,
+$V=\pi^{k/2}/\Gamma(k/2)$ and the transition note's
+$F(c)=\int\min(\varphi,c)$ for standard normal density in d
+dimensions. Inverting the cited mixture risk at fixed
+$0<\alpha<1$ gives the additive term
+$\log(V\varphi(0)(1-\alpha)/\alpha)$. The proposed minimax term
+$\log(VF^{-1}(1-\alpha)/\alpha)$ uses an additional argument.
+For $0<c<\varphi(0)$ the integral strictly exceeds $c/\varphi(0)$
+by comparison with $c\varphi(z)/\varphi(0)$. This distinguishes
+the two constants, even though their leading logarithms agree.
+The finite LP alone does not justify the Gaussian limit or its
+uniform extension to the boundary.
+
+* Three directly cited controls
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87e66afe117
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+- Hyun-Young Park, Shahab Asoodeh and Si-Hyeon Lee,
+  [[https://arxiv.org/abs/2410.22699v1][Exactly Minimax-Optimal Locally Differentially Private Sampling]],
+  depth =partial=, preprint v1, §III.A Theorem III.1 (7)–(8)
+  and its immediate floor and cap explanation pp. 3–4.
+  Shared cache =arXiv:2410.22699=, SHA-256
+  =4a98bb2cc45c06ca940a59f025cbb9c97974df9b42f75f18e3a3f1ec98c47ada=.
+  Here the target is a single law on k points. Substituting TV
+  gives risk $(k-1)/(a+k-1)$. Applying that result to all laws
+  on strings enlarges the target class beyond iid products.
+- Hrad Ghoukasian, Bonwoo Lee and Shahab Asoodeh,
+  [[https://arxiv.org/abs/2510.09485v1][Locally Optimal Private Sampling: Beyond the Global Minimax]],
+  depth =partial=, preprint v1, Definition 2.3 p. 4 and Theorem
+  3.5 p. 6. Shared cache =arXiv:2510.09485=, SHA-256
+  =8dc1f382a7cedb5a0a5433995ee275fff335984b071ba860147fa603a2236797=.
+  The finite result inspected mixes a single input law with the
+  uniform law under a functional privacy constraint.
+- Behnoosh Zamanlooy, Mario Díaz and Shahab Asoodeh,
+  [[https://arxiv.org/abs/2411.08791v2][Locally Private Sampling with Public Data]],
+  depth =partial=, preprint v2, opening of Theorem 1 p. 4,
+  Theorem 2 across pp. 5–6 including Algorithm 1 and its conclusion.
+  Shared cache =arXiv:2411.08791=, SHA-256
+  =49b1781fe89cff9b490eae2f530d53264a04949aef0e2cd25b5f7551194815fc=.
+  Their mechanism in this passage preserves a public prior q,
+  $qK=q$, and their utility formula depends on its smallest mass.
+  This is an additional constraint and a different target contract.
+
+* Bounded extraction · two hand tests
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87dffbd04cb
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+Treat the finite formula as prior. The open risk comparison in §4
+and the observed-block transfer in §6 suggest the following two
+checks. Both arguments below are my deductions from the cited
+formulas. No further cards or new novelty claims.
+
+** Two binary draws at any budget
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87cba46f665
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+By symmetry average a feasible count floor with its reversal.
+Convexity of the constraints permits $(u,v,u)$. The maximum forced
+addition over all input probabilities is $u+v$. Indeed endpoint
+events give that value for a mixed pair of cells containing the
+middle cell and one extreme. The other two-cell event gives
+$2u-1/2\le u$ since $2u+v\le1$. Singletons and the full set
+cannot do better. The forced removal bound is the maximum of
+$1-au$ and $1/2-av$, with zero allowed. The other events either
+contain an extreme or are empty. Thus a feasible risk r satisfies
+\[
+       r\ge u+v\ge(1-r)/a+(1/2-r)/a.
+\]
+Equality holds at
+\[
+      r=\frac{3}{2(a+2)},\qquad
+      u=(1-r)/a,\qquad v=(1/2-r)/a .
+\]
+Indeed $r\le1/2$ and $2u+v=(5a+1)/(2a(a+2))$ lies in
+$[1/a,1]$ for $a\ge1$. The mixture in Remark 4.5 has
+$C_{2,2}=5/2$, giving $3/(2a+3)$ at general budget.
+This elementary evaluation of Appendix C.1 recovers the stated
+zero-budget optimum and separates the risks at every finite budget.
+
+** The same fixed-error constant from a sampled input block
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87ba28f1f97
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+Keep the empirical mechanism of Appendix B.8. In its notation the
+extra TV cost is bounded by the distance of
+$\mathbb E[\hat p^{\otimes N}]$ from $p^{\otimes N}$, where
+$\hat p$ uses n iid draws. For $n\ge N$ we can replace the
+collision bound by its minimum with
+\[
+                 \sqrt{N(N-1)/2}\,(k-1)/n .
+\]
+To prove this discard zero-probability letters, put $h=\hat p-p$,
+$q_t=p+th$, and $D(t)=q_t^{\otimes N}$. The first derivative at
+zero averages to zero. At $0\le t<1$, the ratio $D''(t)/D(t)$
+under iid $X_i$ of law $q_t$ is
+\[
+              2\sum_{i<j}(h/q_t)(X_i)(h/q_t)(X_j).
+\]
+Different pairs are orthogonal since each factor has mean zero.
+Cauchy–Schwarz gives
+$\|D''(t)\|_1\le\sqrt{2N(N-1)}\sum h_i^2/q_{t,i}$.
+Taylor's integral remainder supplies the factor $1-t$,
+cancelling the loss from $q_t\ge(1-t)p$. Take half the absolute
+sum, then expectations, using $\sum\mathbb E h_i^2/p_i\le(k-1)/n$.
+The endpoint follows directly by polynomial continuity.
+
+For the intermediary the order $N/n$ is necessary at fixed
+alphabet size at least two. Take $N\ge2$ and a binary law with
+one probability $1/N$. Let J count distinct original indices in N
+resamples with replacement. The increase in the all-zero probability
+is
+\[
+ \mathbb E(1-1/N)^J-(1-1/N)^N
+ \ge (1-1/N)^N\,\mathbb E(N-J)/N .
+\]
+The probability the next index repeats after i draws is
+$1-(1-1/n)^i\ge i/(2n)$ for $i<N\le n$ by the first two
+inclusion-exclusion terms. Thus $\mathbb E(N-J)\ge N(N-1)/(4n)$
+and $(1-1/N)^N\ge1/4$. This comparison concerns the empirical
+intermediary alone. It gives no lower bound on excess minimax
+risk.
+
+At fixed k and $n/N\to\infty$ the upper discrepancy tends to
+zero uniformly in privacy budget. The other side of Theorem 6.1
+still holds by averaging every private block mechanism over its
+input. Conditional on the limiting profile proved in the transition
+note, the block model therefore has that same profile and fixed-risk
+additive term, by squeezing at two fixed neighboring budget offsets.
+The collision bound alone would require $n/N^2\to\infty$ for
+its error to vanish. The proportional-block regime remains open.
+
+* Search record and mystery ledger
+:PROPERTIES:
+:ID: org:01a2705c-832d-70c3-8426-f87a242a6cbc
+:ADDED: [2026-12-13 Sun 10:04]
+:END:
+
+13 December 2026. Titles and URLs of the first four web results
+for each query, duplicates included, selecting the named direct
+comparators and looking for statements on finite-alphabet joint TV.
+
+- ="Exactly Minimax-Optimal Locally Differentially Private Sampling" arxiv=
+- ="Locally Optimal Private Sampling" Ghoukasian arxiv=
+- ="Locally Private Sampling with Public Data" arxiv=
+- ="The Role of Dependence in Locally Private Multi-Sampling" minimax exact additive constant finite alphabet NML=
+- ="locally private" "multi-sampling" additive sharp minimax joint TV risk fixed alphabets Fisher distribution=
+
+Queried the shared cache before obtaining the four PDFs. The first
+was present and three preprints were added. No publication-version
+comparison. The bounded forward check for =arXiv:2612.00407=
+resolved the title at =https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2612.00407=.
+The query =https://api.openalex.org/works?filter=cites:W7242029872&per-page=10&select=id,title=
+returned HTTP 200 and count zero. Crossref
+=https://api.crossref.org/works/10.48550/arXiv.2612.00407=
+gave HTTP 404 and Semantic Scholar
+=https://api.semanticscholar.org/graph/v1/paper/ARXIV:2612.00407?fields=title,citationCount=
+gave HTTP 429. Neither failure is a zero. No citation closure or
+index-wide claim. MathSciNet, zbMATH and Scholar outside this pass.
+
+The ej and tt pass settled the exact two-draw comparison and the
+order of the empirical intermediary cost. It leaves optimality
+at proportional input sizes, a finite-N remainder for the new
+profile and its priority unsettled. Keep the additive constant
+behind independent review. No manuscript or public verdict changed.
