@@ -28,12 +28,12 @@ replay, novelty clearance, or finding that every item was held for Ergodis.
 - [[file:../C1474/2026-12-12-outward-applications.org::55][C1474 · recover a subset-sum dictionary]]. Match translated pairs under
   distinct ternary differences. Fewer than N/4 insertions plus deletions
   suffice, with ambiguity at equality. A replacement costs two.
-  [[file:../C1474/index.org::66][Review disposition]] gives this first priority among the three transfers.
+  [[file:../C1474/index.org::*Comparative decision after independent audits][Review disposition]] gives this first priority among the three transfers.
   Recheck sampling and earlier work before any proposal.
   [[file:../../papers/sunset-order/README.md][sunset-order]] already treats the intact signed-square spectrum.
 - [[file:../C1474/2026-12-12-outward-applications.org::79][C1474 · balanced spectral queries]]. Read fourth traces of half-size
   principal restrictions of an unknown signing with adversarial errors.
-  [[file:../C1474/index.org::83][Efficient decoding at quadratic query count]] now has a
+  [[file:../C1474/index.org::*Comparative decision after independent audits][Efficient decoding at quadratic query count]] now has a
   [[file:../C1504/decoder.org][solution for half size one modulo four]] and an [[file:../C1504/robust.org][all-residue
   theorem with extra anchors]]. General recovery outside that class
   without the anchor promise remains open here. Separate the
