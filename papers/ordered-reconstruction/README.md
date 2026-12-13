@@ -1,5 +1,7 @@
 # Minimax Reconstruction of Ordered Families in Total Variation
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166997-blue.svg)](https://doi.org/10.5281/zenodo.25166997) · Originally published 2026-12-13 ([10.5281/zenodo.25166998](https://doi.org/10.5281/zenodo.25166998))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide](visual_proof/ordered.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)

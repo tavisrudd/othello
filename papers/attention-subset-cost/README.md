@@ -1,5 +1,7 @@
 # Sharp Support Bounds for Offline and Streaming Softmax Attention
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25166984-blue.svg)](https://doi.org/10.5281/zenodo.25166984) · Originally published 2026-12-13 ([10.5281/zenodo.25166985](https://doi.org/10.5281/zenodo.25166985))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/support.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)

@@ -1,5 +1,7 @@
 # Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167016-blue.svg)](https://doi.org/10.5281/zenodo.25167016) · Originally published 2026-12-13 ([10.5281/zenodo.25167017](https://doi.org/10.5281/zenodo.25167017))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/radial.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
