@@ -1,0 +1,123 @@
+#+title: C1505 · Astra cold referee report on Which Pair Can You Discard?
+#+date: 2026-12-13
+
+* Summary and contribution · unaided reading
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bcedf0d5df0a
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+I read the cover and five plates of =visual_proof/tokens.pdf= at
+=09a00714e= before seeing =unit.org=. I infer a reader interested in
+streaming attention who knows elementary probability, exponentials and
+vector norms. How much storage does one lose by having to discard original
+tokens before learning which pair matters?
+
+Six ordinary tokens form three opposite-key pairs. A seventh, equally
+weighted token at key zero picks one of three rotations. Its zero coordinate
+names the pair that must survive. Scale by 32 and fold opposite queries
+onto one short interval. Moving the weights in a direction that preserves
+the midpoint answer gives two ways to delete a whole pair. The short
+interval controls the error of both choices.
+
+Why must any summary respect that zero? A large coordinate at the central
+query forces substantial special weight. Two linear tests erase the
+special value and see disjoint sets of ordinary tokens. Either test fed
+by a single key sign would vary too much between extreme queries, even
+allowing the denominator to compensate. Each needs both signs. One can
+only get its two signs from the zero-coordinate pair. Hence five suffice
+in hindsight and four cannot work.
+
+With the reveal last, even losing one ordinary token rules out one ending.
+Six slots guarantee success. Five win with optimal worst-case probability
+2/3 by skipping a uniformly chosen label. Under uniform random order,
+the first ordinary label supplies that choice for free if the reveal comes
+last. Otherwise one can choose a witness in time. A deterministic policy
+loses only in one of 21 equally likely cells for each fixed ending.
+Averaging the late-reveal obstruction over the prefix orders gives the
+matching upper bound of 20/21 against even randomized policies.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bcec0b1a3fa1
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+The example separates the cost of ignorance from the cost of approximation
+with equal initial masses. The permission to remember everything except
+the right to reuse an evicted original makes the obstruction especially
+clean. It concerns this family, irreversible retention, inspection on
+arrival, free reweighting and one final summary for the entire query
+interval. It gives no general memory bound in bits or claim about
+compression using synthetic tokens. I assess the exposition and argument
+here, without a priority assessment.
+
+* Correctness and comparison with unit.org
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bcebdb91de34
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+All three headline results, their quantifiers and the policies agree.
+The guide gives the scaled values and tolerance explicitly. Its omission
+of the separate diameter estimate does not affect the claims it makes.
+On plate 2 the change in the denominator equals the scalar perturbation
+because the coordinates of c sum to one. Cross multiplication leaves
+the factor t in the displayed error. The two plotted endpoint heights
+1.58 and 1.663 match the ratio 19/20 to drawing precision.
+
+On plate 3 the strict special-weight bound and increasing denominator
+ratio give a one-sign ratio above 276/265, whereas the error permits at
+most 507/493. The second test may draw its two signs from different
+labels. Plate 4 correctly distinguishes a single forced loss from the
+stronger condition under which dropping a whole column leaves a witness.
+Plate 5 uses the incoming sixth token legally even when it completes the
+pair being dropped. Conditional on each special position, symmetry gives
+the three rows equal probability, including when the special comes first.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bcea2994a63a
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+The cover asks a question one can answer by following the same three
+columns through the weights, tests and loss matrix. The most useful
+transition is from the boxes on plate 3 to the diagonal crosses on plate 4.
+The final grid then lets the reader count the exceptional event directly.
+I inspected the pinned PDF in colour and grayscale. The boxes, line
+patterns and crosses remain distinct. The cover and plate numbering
+agree. The private footer has no public link.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bce9f45609a7
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+None. The guide stands on its own for the stated game.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bce863512394
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+1. Plate 3 right already says the axis shows ordering schematically.
+   Prefix the caption with /illustration/ to distinguish the schematic
+   spacing from the rigorous comparison in the panel.
+2. The cover and PDF subject abbreviate the source title. Unless the
+   shorter title is intentional, use the full title from =unit.org=
+   in both places. Check the cover line break and metadata after editing.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f0a-a267-7551-9f06-bce7cc2474c0
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+Accept as a private visual guide with minor presentation corrections.
+The argument earns both upper bounds and exhibits matching policies.
+Keep the five-plate sequence and the distinction between arbitrary
+weights and the symmetric witness construction. This review covers
+the pinned companion only. Any assembled paper needs its own review.
