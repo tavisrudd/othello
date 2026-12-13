@@ -102,6 +102,17 @@ def keys(a):
     return [k for k, v in sites.items() if v[0] == a]
 
 
+def interval(items):
+    numbers = [sites[k][1] for k in items]
+    if numbers == ["00"]:
+        return "E"
+    ranges = []
+    for _, group in itertools.groupby(enumerate(numbers), lambda pair: int(pair[1]) - pair[0]):
+        run = [number for _, number in group]
+        ranges.append("–".join((run[0], run[-1])) if len(run) > 1 else run[0])
+    return ", ".join(ranges)
+
+
 def xy(k):
     return sites[k][2:4]
 
@@ -580,6 +591,7 @@ def roads(active=None):
         [7, 6, 10, 8, 11, 9, 3],
         [19, 20, 21, 17, 18, 23, 22, 15, 12, 14, 13, 19],
         [17, 16, 15],
+        [17, 52],
         [40, 41, 43, 44, 42, 45, 46, 47, 39, 40],
         [42, 48, 39],
         [30, 31, 32, 36, 33, 35, 37],
@@ -807,6 +819,7 @@ placement = {
     49: (15, 4, "Gates"),
     50: (-16, 5, ""),
     51: (14, 6, "Repair"),
+    52: (14, 6, ""),
     0: (14, 5, "Ergodis"),
 }
 
@@ -845,11 +858,11 @@ def overview():
     y = 305
     for a in order:
         label, c, _x0, _y0 = areas[a]
-        n = [sites[k][1] for k in keys(a)]
+        numbers = interval(keys(a))
         line([(1180, y - 30), (1558, y - 30)], pale)
         town(1193, y - 2, a, 0.92)
-        tx(1218, y, "E" if a == "E" else n[0] + "–" + n[-1], 16, "D", c)
-        tx(1283, y, label, 21, "B", c)
+        tx(1218, y, numbers, 16, "D", c)
+        tx(max(1283, 1218 + width(numbers, "D", 16) + 12), y, label, 21, "B", c)
         tx(
             1218,
             y + 26,
@@ -1056,9 +1069,6 @@ def region(a, part, chunk):
     dest = chapter(a, part)
     title, c, *_ = areas[a]
     chunks = groups(a)
-
-    def interval(items):
-        return sites[items[0]][1] + "–" + sites[items[-1]][1] if len(items) > 1 else "E"
 
     g.bookmarkPage(dest)
     g.addOutlineEntry(title + ("  /  " + interval(chunk) if len(chunks) > 1 else ""), dest, 1)
@@ -1348,7 +1358,13 @@ def export(root):
         for k, (a, n, _, _, s) in sites.items()
     }
     fields = {
-        a: {"label": areas[a][0], "color": areas[a][1], "members": keys(a), "window": windows[a]}
+        a: {
+            "label": areas[a][0],
+            "color": areas[a][1],
+            "members": keys(a),
+            "window": windows[a],
+            "range": interval(keys(a)),
+        }
         for a in order
     }
     links = {key: hotspots[key] for key in views}

@@ -50,4 +50,5 @@ FG 48 160 452 Punctured cubes | punctured_conic_reconstruction
 QI 49 502 648 Local unitaries | ame_lu
 QI 50 406 666 Transversal gates | mds_css_transversal_groups
 QI 51 329 623 Repair costs | compositional_recovery
+AR 52 868 272 Certificates | sym5_griffiths_certificates
 E 00 150 712 Ergodis | ERG
