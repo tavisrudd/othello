@@ -1,0 +1,94 @@
+#+title: C1490 · Fable mathematical referee
+#+date: 2026-12-13
+
+* Cold read
+:PROPERTIES:
+:ID: org:01a26e64-83d6-7633-9d18-d0de05d1daab
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Sent to the card lead and Terra before seeing the card, charter or example.
+I read [[file:proof.org][proof.org]] and checked the transfer against [[file:../C1489/proof.org][C1489, T]] at beeaa3e53.
+The following is my original report.
+
+#+begin_quote
+Cold referee report for beeaa3e53, before calibration. Audience and question — complexity theorists and analysts asking whether exact local singularities and global recurrence widths stay hard arbitrarily near equal positive weights. Summary and contribution — labelled quarter sums control three normalized stationary coefficients and local decisions on E/O, occupations control scalar variation, and complement pairs encode the common width deficit on F. Significance and scope — a genuine parsimonious transfer with a sharp odd obstruction and a useful separation between local rank, equation order and finite prefixes. Unrestricted survival and width formulas remain imported analytic hypotheses. No novelty assessment. Correctness — I found no substantive defect. Hessian amplitudes, signatures, rotation quotient, one-point correspondence, and cancellation example check out. Gate slack is unique even for repeated literals or unused witnesses. Tags and both pad constructions exclude carries and unintended choices, including m=1 and endpoint targets. The forced append gives c=2t_old+1, so a balanced pair contributes once. First-sign anchoring then positive orientation rejects one sorted word per positive occupation even with repeats and self-complementary zero occupations. Valid raw widths are positive, #P membership is direct, and the arithmetic recovery is metric. C1489 proof lines 13–36 match the asserted full-space transfer. Exposition and organization — good modular separation of local and imported results and clear warnings about counting labels. Major comments — none. Minor comments — lines 257–258 say O(h) extra bits. This is per integer, with O(nh) added bits in the explicit list. Specify numerator/denominator pairs encoded in binary at line 13 to exclude a dyadic reading, and explicitly pick L₀=A+1 for the generic construction or require polynomial bit length. Replace the informal ‘every low bit’ (301) with sensitivity to arbitrarily small exact perturbations. Recommendation — accept the private proof with minor clarifications. No change of theorem or reduction model required.
+#+end_quote
+
+* Calibrated read
+:PROPERTIES:
+:ID: org:01a26e64-83d6-7633-9d18-d0ddec3ff219
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+I compared the card and [[file:brief.org][proposed brief]] (blob 08c1c7bb82acbf6653629ea0d090892e5bdf6cd4)
+with the proof and [[file:opus.org][worked example]] at f27d6d822. No venue or charter
+has author approval. There is no assembled manuscript or rendered PDF.
+This review covers the private mathematical argument only.
+
+The question and complexity audience are visible in A, especially the
+domain conventions and A.1. I initially gave equal prominence to the
+three laws and to width. The proposed emphasis on H in E is stronger
+for an exact counting audience. B makes the rotation quotient and
+common phase visible together, so readers can see precisely why one
+labelled subset contributes one common nonzero summand. The second
+example in E shows what fails outside the cardinality restriction.
+Keep that comparison. In D the arbitrarily close approach for fixed odd
+n is to the positive obstruction 1/(4m). Only in the even construction
+can one approach equal weights arbitrarily closely at fixed n.
+
+The eight-path example makes this order of presentation practical.
+The offset sums 18 and square sums 102 match. Only opposite pairs
+reach a quarter, giving four or zero. Both pair-sum lists are
+5,7,8,10,11,13, so six halves give three complement pairs in each case.
+The differences in the signed cube and fourth-power totals are −48
+and 864. Thus the proposed control for the second moment has numerator
+192b−864. This is a check by identities, independent of the requested
+mask enumeration. The short-prefix algorithm in G uses h as a value.
+Its nonnegative partial sums never exceed B^{2h}. Neither this algorithm
+nor the two lists imply a sampling or runtime lower bound.
+
+At beeaa3e53 I also checked the statements in C1449 §1 and C1452 §1.
+The H theorem covers the positive target. For X the asserted finite
+survival at a signed frequency suffices, by localization away from the
+other finitely many frequencies. For T the map x_i=√w_i X_i carries
+the specified metric to the round one and h(1/2)=2/√3. The eventual
+shift spans match F. C1489 T uses the full scalar solution space and
+counts occupation vectors, including when several have one frequency.
+I checked application of these inputs, leaving their proofs to their
+own reviews. A.1 on E and O stands independently. The brief's plan
+to separate the imported consequences is appropriate. I did not audit
+priority, external exemplars or public availability.
+
+* Findings for Terra
+:PROPERTIES:
+:ID: org:01a26e64-83d6-7633-9d18-d0dcbf35febc
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Each item refers to the cold revision. These are independent local
+clarifications. None requires a change to the maps or the hypotheses.
+
+- F1, minor, D lines 257–258. Multiplying K by 2^h increases the
+  bit length of each affected numerator and denominator by O(h).
+  Charging this once for an explicit list understates its possible
+  growth. Give O(nh) for the full list.
+- F2, minor, A line 13. Binary rational can suggest a dyadic. The
+  general normalizing totals in D may have odd factors. Specify a
+  pair of binary integers to make the input model unambiguous.
+- F3, minor, C lines 177–190. An arbitrary L₀>A need not have short
+  binary encoding. Qualify the size assertion by the bit length of
+  L₀. Both actual choices in D and the one in F already suffice.
+- F4, minor, E line 301. A universal reading of individual bit
+  sensitivity would depend on the encoding, including unreduced
+  fractions. State the invariant fact about arbitrarily small changes.
+  In the worked pair, increasing b preserves the two ranks while
+  shrinking the distance between the two lists.
+
+Terra accepted F1–F4 in e99c4d7d3. I checked all four replacement
+passages against beeaa3e53. The explicit list bound, pair encoding
+and polynomial tag length now agree. The two source instances of
+equal size in the revised E can use m=1 with targets zero and one
+on the list (2). As the offsets grow the two ranks stay one and zero.
+All four items are resolved. No further changes required for the
+private proof.
