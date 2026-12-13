@@ -1,0 +1,190 @@
+#+title: C1491 · Astra referee report on adaptive precision · 13 December 2026
+
+* Cold mathematical report
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bd0681b9fe4
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+I read [[file:2026-12-13-variable.org][the variable-accuracy proof]] at =e8e909b12=, consulting
+[[file:2026-12-13-adaptive.org][the adaptive note]] and [[file:proof.org][the fixed-design proof]] for imports only.
+Line references below use that revision. I delivered the report before
+reading the card, charter or previous reviews. The later checks and
+calibration appear separately below.
+
+** Inferred audience, question and theorem
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bcfc6dbbc9d
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+For researchers in information-based complexity and moments, what
+total log precision does a deterministic adaptive oracle need to
+predict all integer lags through T with adversarial errors? I read
+(1) as a uniform two-sided bound in the stated p-window for direct
+prediction. Its mechanisms are variation-weighted interpolation, a
+common-center obstruction and an exact step adversary.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bce5c4b6b4b
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+The crossover at $D=1/\epsilon$ converts the cost of resolving all
+dyadic intervals into the cost of locating sparse drops. The most
+substantial step is realizing the abstract search answers by
+probabilities even after arbitrarily precise queries.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bcda1620eed
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+This gives a coherent parameter-uniform result beyond fixed-accuracy
+asymptotics. Its implications concern the deterministic pathwise
+oracle alone. I have made no external priority assessment.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bcca1805568
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+I find the stated theorem sound. The upper proof uses disjoint
+interiors at each depth and the telescoping masses immediately before
+the leaves. Rounding retains half the real mesh, the degree d
+exponential term gives exactly the inequality on line 80, and
+coefficient growth costs only $O(L)$ per node.
+
+In lines 108–134 the contour orientation and pole sign cancel, both
+arc estimates vanish and the density envelope is integrable at both
+ends. The common center dominates all dyadic target perturbations.
+The diagonal $H/(2b)$ and both tails give a uniform harmonic charge.
+Constants can be fixed in the stated order and the bounded-U packing
+is uniform.
+
+In lines 209–245 the denominator perturbation is at most
+$2\eta_s(1+r)$, leaving a uniform sector margin. Repeated lags cause
+no difficulty. The geometric-mean estimate yields precisely
+$r^{3/4}/(1+r)^{3/2}$ up to the stated factor. The fixed reserve
+pays for every chosen signed correction, and disjoint baseline ranges
+and geometric tails control cheap replies without an m factor.
+
+Enlarged spans are disjoint, only one reduction is possible per query,
+and threshold freezes charge distinct surviving choices. Integer-target
+separation survives both corrections. Every finite prefix has a
+completion, so finite worst cost bounds every prefix. A completion
+after the last expensive query realizes a hypothetical infinite tail.
+Both imported estimates and the packing tree support the required ranges.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bcbbcc06ce6
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+The progression from one center to exact step responses to a search
+tree works well.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bcaf29f49ce
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+None blocking.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc9f6191fa3
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+1. At lines 168–169 refer directly to the sector bound on line 113,
+   since (2) names the inverse-density estimate.
+2. At lines 343–346 make explicit that every finite prefix extends to
+   an admissible terminating run, hence its cost is at most B even
+   before infinite-path legality is established.
+3. At line 75 specify the direct fallback uses the same or
+   $\epsilon/16$ radius.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc8f25561d5
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Accept with minor clarifications as a mathematical research note.
+The distinctive many-block lower bound withstands the checks above.
+
+* Post-cold check of proposed sharpenings
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc7b5412e54
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+These are separate checks of proposals supplied after the reading.
+They extend beyond the sole assertion (1) in the reviewed revision.
+
+** Exact adaptive query count
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc67131e7e9
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Count distinct exact queries by caching. Treat all as expensive. The
+imported final-lag obstruction survives with I all queried lags, as
+does the common-center argument. In the many-block regime take
+$m=\max(1,\lfloor U/32\rfloor)$ and $\gamma=1/(2m)$. For $U\ge32$,
+$\gamma\ge16/U$, and for $10\le U<32$, $\gamma=1/2$. With
+$R\ge128$ and corrections at most $1/64$ per completion, the minimum
+unscaled gap $128/129-1/2-2/64>0.46$ yields more than $2\epsilon$
+even at $U=10$. The reserve fits because $2m\gamma=1$, and
+$m\le U/10$ still permits the same packing for large $D/U$.
+For bounded U and bounded $D/U$, the laws concentrated at zero and
+one force at least one query. The upper algorithms can use exact
+answers. This gives count
+\[
+ \Theta\bigl(A+\min(D,U)(1+|\log(D/U)|)\bigr).
+\]
+
+** Positive-law output
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc5ddcbc657
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+Shrink $\epsilon$ to $\epsilon/4$ only inside the early algorithm,
+keeping the original partition and p-window. Every feasible law then
+lies within $\epsilon/4$ of the common predictions at all lags
+(the high-lag bound is $3\epsilon/16$). Quantile rounding at
+$M=\lceil1/\epsilon\rceil$ fits the remaining budget. Alternatively
+enumerate finite probability laws with rational supports and weights
+until all moments through T differ from the predictions by less than
+$\epsilon/2$. Density and the $\epsilon/4$ slack guarantee termination
+without exact feasibility selection. This gives no efficiency estimate.
+
+* Calibration after the report
+:PROPERTIES:
+:ID: org:01a26e76-9dc4-760e-a0bd-2bc42b849c8a
+:ADDED: [2026-12-13 Sun 01:13]
+:END:
+
+The [[file:index.org][card]] asks for a minimax analysis of positive correlation
+prefixes. The [[file:brief.org][proposed charter]] centers on fixed designs for
+approximation theorists working on optimal recovery. My inferred
+audience overlaps that readership. A time-series reader would benefit
+from the charter's proposed explanation of positive mixtures of
+geometric decays. The adaptive proof supplies the separate argument
+called for by the charter. Its savings concern early lags, while the
+imported final-lag lower bound uses $p\le T/2$. The full p-window
+already implies $T>16L$.
+
+Total log precision prices requested radii. Exact adaptive query
+count is a second objective, and quantile compression concerns output
+modes. Neither extension addresses working precision, sampling noise,
+efficient recovery or optimal mode count. This private review does
+not assess the applied example, authorize a manuscript or resolve
+research positioning.
