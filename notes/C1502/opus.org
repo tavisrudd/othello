@@ -129,11 +129,14 @@ the original was sent. The radius certifies proximity to the input.
 
 For a larger synthetic instance take q=2, r=17 and three digits.
 There are \(U=131071\) points, \(J=65535\) lines per point,
-\(B=UJ/3=2863245995\) records and \(D=65534\). A complete record
+\(B=UJ/3=2863245995\) records and \(D=65534\). A complete valid record
 has fifteen even residues modulo eight, or thirty packed payload
 bits before erasure markers, indexing and alignment. This is about
 10.7 decimal GB of payload. A budget of 30000 replacements and
-5533 erasures still lies strictly inside the radius.
+5533 erasures still lies strictly inside the radius. This is one
+example. The bounds compare readers required to handle every array
+with $2e+s<65534$. Arbitrary received tuples can also have odd
+entries. Budget their storage separately.
 
 The following are analytical ceilings for this fixed instance.
 Keep the actual target count in the averaging argument. It is at most
@@ -155,6 +158,18 @@ nonadaptive worst-case lower bound for success at least two thirds
 on every promised array. The deterministic lower bound is B/2.
 The recovery trial uses one initial batch and at most two further
 batches. Its input must be fixed before the random choices.
+
+For the same example the stronger $B/3$ nonadaptive lower bound
+in [[file:access.org][the access proof]] even works if 30000 and 5533 are separate caps
+and erasures are revealed only on a read. In a uniformly ordered
+minimum support erase the first 5533 positions on both inputs.
+Split the next 60000 evenly, using the same values in both arrays,
+half from each original. Use the respective originals on the sole
+remaining difference. The two inputs cost exactly the advertised
+amounts. Their one discrepancy is marginally uniform. A fixed
+random list must see it with probability at least one third.
+The deterministic $B/2$ assertion above uses the full weighted
+promise.
 
 * Feasibility decision
 :PROPERTIES:

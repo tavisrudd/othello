@@ -80,7 +80,7 @@ expected probes on a particular yes instance, with
 $s=D\bmod 2$ and $e=(D-s)/2-1$. This is linear in B for fixed
 $\delta$. The erasure pattern may be known for free.
 
-Indeed start with any valid array, erase s positions and corrupt
+Indeed start with any exact codeword, erase s positions and corrupt
 e other positions. It is a yes instance. Change any one of the
 remaining $B-s-e$ pristine blocks. The old word now has e+1
 observed disagreements. A word within the promised radius could

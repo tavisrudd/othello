@@ -1,0 +1,162 @@
+#+title: C1502 · Proposed charter for projective-block-recovery
+#+date: 2026-12-13
+
+Tavis Rudd owns this proposal. Private scope, awaiting approval.
+No manuscript, public title, destination or baseline PDF.
+Proof revisions 5899cc096, 49158f7c2, 6a8a168b3, 5dc068082
+and 63462549f, with checks and follow-ups on [[file:index.org][the card]].
+The wider deformation programme and its citation audit remain on
+[[file:../C1444/index.org][C1444]]. Do not imply that those gates have passed.
+
+* Reader and contribution
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-16621013f6ed
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Aim first at theoretical computer scientists studying query complexity
+and coding. An adjacent finite geometer needs a concrete account of
+which line records the reader may inspect and what an additional
+round permits. Open with the [[file:opus.org][35-record calibration table]]. Distinguish
+recovering the complete message on promised inputs from testing
+the promise. No physical measurements or speed claims.
+
+Center the [[file:access.org::*The separation][separation in probes]] and [[file:confidence.org][the confidence theorem]].
+For a fixed field the line count is quadratic in the point count.
+Two batches of randomized probes suffice in the first-order model
+at constant error using only the order of the point count. Both a
+fixed randomized list and deterministic adaptive recovery require
+the order of the line count. The striking distinction survives
+asymptotically even when all precision digits share a record.
+The tower can require more batches under the displayed algorithm.
+
+1. Start from an incident point and line and move the point. The
+   remaining pencil gives exact distance and two lower bounds.
+2. Three clean pencils in a plane determine the local word. Separate
+   the exterior projection from the internal field of heights.
+3. When a plane is inconclusive, reinterpret its partial information
+   as a set of possible blocks. A margin of two and short intersections
+   give a uniform algorithm over growing fields.
+4. Sparse target lines determine the heights. Randomize the basis
+   before drawing a few planes through each target.
+5. Prove the hard inference by fixing the first sampled plane's
+   first departure. Its stage and suggested wrong value are fixed
+   before testing the other planes. No union bound over digits.
+6. End by distinguishing recovery from certification. One fresh
+   error can change a yes to a no. Include the [[file:lift.org][digit argument]]
+   and [[file:integration.org][integration details]] as supporting results.
+
+Keep the incidence lifting games and cohomology proofs separate.
+The last-digit argument uses measured coefficients, not just a flag
+for broken incidence. Preserve all mandatory blocks when authorized.
+
+* Provisional writing comparisons
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-166114323ba4
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Two external sources, zero full text, two partial. Public searches
+concerned adaptivity in local decoding and testing. No negative
+search conclusion or priority verdict.
+
+- Guy Goldberg, [[https://doi.org/10.4230/LIPIcs.ICALP.2024.74][Linear Relaxed Locally Decodable and Correctable Codes Do Not Need Adaptivity and Two-Sided Error]].
+  Depth =partial=. Published ICALP 2024 PDF. Cache key
+  =10.4230/LIPIcs.ICALP.2024.74=, SHA-256
+  =faa3224e68f884001ed16a5dff5ce7999e9acfb4fd224c7ae8639313874942e0=.
+  Abstract, Theorems 1 and 2, Definition 4 and the lead to Theorem 5.
+  The nonadaptive reduction permits relaxed local outputs with an
+  extra query in those statements. Put the requirement to return
+  the entire message on every promised array before claiming a gap.
+- Clément L. Canonne and Tom Gur, [[https://arxiv.org/abs/1702.05678][An Adaptivity Hierarchy Theorem for Property Testing]].
+  Depth =partial=. Preprint v1, 19 February 2017. Key =arXiv:1702.05678=,
+  SHA-256 =be61a003f584de8549a92d3cf9de907445235b58184a432dabd82e86620b1467=.
+  Introduction, round convention and informal Theorem 1.1 at layout
+  lines 120–136. Their k-round adaptivity uses k+1 batches. Use
+  “two batches” for the first-order theorem to avoid counting
+  conventions. Distinguish recovery from their testing question.
+- Internal calibration, depth =partial=. [[file:../C1444/2026-12-11-c1444-deformation-ceiling.md::121][C1444 §4, lines 121–158]]
+  at f4101686. The split between a single exceptional plane and
+  all other planes explains the local score. Keep that split before
+  the algorithm. Credit the earlier distance and lifting arguments
+  and identify the uniform decoder, access and confidence proofs
+  separately. A wider comparison of global recovery remains open.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-16601264cd88
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+The five preparatory items below refer to the header, Reader and
+contribution and the provisional comparisons above. The assembled
+paper gates remain pending.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-165f2aab2604
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-165e7e2cc18b
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26eee-0180-7699-b649-165dcbc189d4
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

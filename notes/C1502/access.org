@@ -27,7 +27,7 @@ numbers of probes have constants independent of the digit length.
   suffice. In general one can use the initial round and at most
   one further round per digit recovered.
 
-For an arbitrary failure probability see [[file:confidence.org][the sharp confidence cost]].
+For $0<\delta\le1/3$ see [[file:confidence.org][the sharp confidence cost]].
 The full pass gives the matching upper bound for the first two.
 The randomized upper algorithm has polynomial work per probed
 block up to factors polynomial in q, r and the digit length,
@@ -69,6 +69,13 @@ algorithm using the same coins on the two arrays. With worst-case
 budget M the probability of hitting a difference is at most $2M/B$
 by independence of the chosen queries and the input pair. Correctness
 on both arrays has probability at least $1/3$, hence $M\ge B/6$.
+
+With erasures learned only by probing, the same coupling gives
+$M\ge B/3$. Erase the first $D-1$ positions in the random support
+order in both A and C, leaving one uniformly located discrepancy.
+This costs $D-1$ for each explanation. The preceding $B/6$ bound
+uses no erasures and remains useful when erasure locations would
+be supplied for free.
 
 Finally use uniform exact inputs. There are
 $q^{l(r-1)(U-r-1)}$ messages, where $l=1$ for the first-order code
