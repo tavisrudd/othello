@@ -1,0 +1,372 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Pair Can You Discard?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Seven Equally Weighted Tokens},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / equal masses}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\tok}[3]{\node[circle,draw=blue,thick,inner sep=0pt,minimum size=.63cm] at (#1,#2) {$#3$};}
+\newcommand{\boxc}[3]{\node[draw=gold,thick,inner sep=5pt] at (#1,#2) {$#3$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / ATTENTION}\par\vfill
+\begin{minipage}{.46\linewidth}
+{\sizeat{36}{40}Which pair can\\you discard?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{28pt}
+{\sizeat{13}{16}Seven Equally Weighted Tokens\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\gap
+You have five slots. Six ordinary tokens arrive.
+The last token will tell you which pair you had to keep.
+How often can you win?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \i in {0,1,2}{
+ \tok{2+2*\i}{5.3}{\i}
+ \tok{2+2*\i}{3.6}{\i}}
+\node at (.52,5.3) {$-1$};\node at (.52,3.6) {$+1$};
+\node at (4,6.45) {ordinary labels};
+\boxc{9.19}{4.45}{(20,-19,0)}
+\node at (9.19,6.45) {one ending};
+\draw[highlight,->] (10,4.03)--(10,2.57)--(6,2.57)--(6,3.1);
+\draw[secondary,dashed] (5.4,3.04) rectangle (6.6,5.86);
+\node at (6,1.65) {keep both signs of label 2};
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+The zero in the last coordinate singles out the third column.
+Rotate the three coordinates and a different column becomes compulsory.
+Each circle is an original token.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{THE GAME}{One summary must answer every query}
+{Each token has a scalar key $k$ and a vector value $v$. The input masses are all one. The scalar query satisfies $|u|\le\log(6/5)$.}
+\begin{panel}
+\sub{Choose originals before seeing $u$}{exact example}
+The circles give the labels $i$ of the ordinary tokens.
+Their values are $e_i/32$ for the three coordinate vectors
+$e_0,e_1,e_2$. The special value is $c/32$, with $c$ any cyclic
+rotation of $(20,-19,0)$.
+\begin{fig}
+\foreach \i in {0,1,2}{
+ \tok{3.45+2.34*\i}{4.63}{\i}
+ \tok{3.45+2.34*\i}{.86}{\i}}
+\boxc{5.79}{2.75}{c}
+\foreach \k/\y/\val in {-1/4.63/{e^{-u}},0/2.75/1,+1/.86/{e^u}}{
+ \node at (1.1,\y) {$k=\k$};
+ \node at (10.57,\y) {$\val$};}
+\end{fig}
+\captionline{Each token in a row gets the exponential factor at
+the right. The key-zero token has no extra input weight.}
+\gap
+Give retained originals nonnegative weights of positive sum.
+Use zero for the rest. With $j$ indexing tokens, return
+\[
+ B_w(u)=\frac{\sum_j w_j e^{uk_j}v_j}{\sum_j w_j e^{uk_j}} .
+\]
+For every allowed $u$, this must lie within Euclidean distance
+$1/8000$ of the output with seven unit weights. Only the final
+summary is tested.
+\end{panel}\hfill
+\begin{panel}
+\sub{Fold the query interval in half}{visual proof}
+Multiply outputs by 32. The tolerance is now $1/250$.
+Rotate coordinates so $c=(20,-19,0)$ and put $\one=(1,1,1)$.
+Each same-label pair supplies the same total mass
+$t=e^u+e^{-u}$. The scaled target is
+\[
+                   A(t)=\frac{c+t\one}{1+3t}.
+\]
+\begin{fig}
+\node at (6,4.98) {$u$};
+\foreach \x/\l in {1.42/{-\log(6/5)},6/0,10.58/{\log(6/5)}} \node at (\x,4.26) {$\l$};
+\draw[solidline,->] (1.42,3.85)--(9.64,1.64);
+\draw[solidline,->] (10.58,3.85)--(10.17,1.64);
+\draw[other,->] (6,3.85)--(2.07,1.64);
+\draw[secondary,thick] (2,1.39)--(10,1.39);
+\foreach \x/\l in {2/2,6/{s=121/60},10/{61/30}}{
+ \fill[ink] (\x,1.39) circle(2.5pt);
+ \node at (\x,.77) {$\l$};}
+\node at (11.13,1.39) {$t$};
+\end{fig}
+\captionline{Both extreme queries give $6/5+5/6=61/30$.
+The minimum is 2 at zero. The midpoint $s$ on the lower line
+lies within $1/60$ of every possible $t$.}
+\gap
+Online, a slot holds one original after an arrival. Inspect the
+incoming token before replacing any. An eviction is permanent.
+Auxiliary information and later changes of weight are unrestricted.
+\end{panel}
+\takeaway{First see all seven tokens. Can five originals reproduce the target exactly at $s$ and closely on both sides?}
+
+\plate{2}{TWO WITNESSES}{Move mass until a whole column disappears}
+{In scaled coordinates the ordinary values are $e_0,e_1,e_2$ and the special value is $c=(20,-19,0)$. Keep the two signs of a label equally weighted.}
+\begin{panel}
+\sub{One change with two stopping points}{visual proof}
+Give each sign of label $i$ weight $1-\rho c_i$ and the special
+token weight $1+\rho s$. The ordinary numerator loses $\rho t c$.
+The special numerator gains $\rho s c$. They cancel at $t=s$.
+\begin{fig}
+\foreach \x/\l in {1.32/{\rho},3.62/0,5.64/1,7.66/2,10.18/c}
+ \node at (\x,4.63) {$\l$};
+\draw[secondary] (.43,4.03)--(11.73,4.03);
+\foreach \x/\v/\w in {1.32/{1/20}/{-1/19},3.62/0/{39/19},5.64/{39/20}/0,7.66/1/1,10.18/{1+s/20}/{1-s/19}}{
+ \node at (\x,3.02) {$\v$};
+ \node at (\x,1.33) {$\w$};}
+\draw[highlight] (3.62,3.02) circle(.44) (5.64,1.33) circle(.44);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Read across one row. Each ordinary entry is used twice, once
+per key sign. Each circled zero drops two originals. The other
+five weights are strictly positive.}
+\gap
+The denominator also changes by $\rho(s-t)$ since the components
+of $c$ sum to one. Both rows give the exact target at both queries
+with $t=s$. They omit different labels.
+\end{panel}\hfill
+\begin{panel}
+\sub{Bound both errors at once}{local argument}
+Write $D=1+3t$ and $\delta=\rho(s-t)$. Subtract the target from
+the reweighted output. The difference is
+\[
+ \frac{c+t\one+\delta c}{D+\delta}-\frac{c+t\one}{D}
+      =\frac{\delta t(3c-\one)}{D(D+\delta)} .
+\]
+\begin{fig}
+\draw[secondary,->] (.74,2.65)--(11.44,2.65) node[right] {$t$};
+\draw[solidline] (1.47,4.23)--(10.53,1.07);
+\draw[other] (1.47,.987)--(10.53,4.313);
+\foreach \x/\l in {1.47/2,6/s,10.53/{61/30}}{
+ \fill[ink] (\x,2.65) circle(2.1pt);
+ \node[below,fill=white,inner sep=1pt] at (\x,2.36) {$\l$};}
+\node at (2.48,4.77) {$\rho=1/20$};
+\node at (9.39,4.86) {$\rho=-1/19$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The lines show the signed perturbation $\delta$ on a common
+vertical scale. Its magnitude is at most $1/(19\cdot60)$ on
+the whole interval.}
+\gap
+Use $D\ge7$, $D+\delta>6$ and $\|3c-\one\|=\sqrt{6846}<83$.
+Both errors have norm below
+\[
+ \frac{(61/30)\,83}{19\cdot60\cdot7\cdot6}<\frac1{250}.
+\]
+\end{panel}
+\takeaway{Five originals suffice in hindsight. To prove necessity we must allow unequal weights on the two signs.}
+
+\plate{3}{TWO TESTS}{Force four ordinary tokens and the special one}
+{Consider any successful summary. Scale values by 32 as before. Normalize weights to sum to one at $u=0$. Let $w$ be the special weight.}
+\begin{panel}
+\sub{Divide the ordinary tokens}{visual proof}
+At zero the first target coordinate is $22/7$. Ordinary
+coordinates are at most one. Hence
+$1+19w\ge22/7-1/250$, forcing $w>1/9$.
+Now apply $f(x)=x_2$ and $g(x)=(19x_0+20x_1)/39$.
+\begin{fig}
+\foreach \x/\l in {3/{e_0},5/{e_1},7/{e_2},9.63/c}
+ \node at (\x,4.75) {$\l$};
+\foreach \x/\v/\z in {1/f/g,3/0/{19/39},5/0/{20/39},7/1/0,9.63/0/0}{
+ \node at (\x,3.09) {$\v$};
+ \node at (\x,1.35) {$\z$};}
+\draw[solidline] (6.25,2.56) rectangle (7.75,3.62);
+\draw[other] (2.16,.82) rectangle (5.84,1.88);
+\end{fig}
+\captionline{Each ordinary column stands for both key signs.
+The two tests see disjoint sets of tokens. Neither sees $c$
+since $19\cdot20+20\cdot(-19)=0$.}
+\gap
+Both linear tests have norm at most one. Each target at either
+extreme query is $t/(1+3t)=61/213>2/7$. Thus both summary
+outputs under each test are positive and their larger-to-smaller
+ratio is at most
+\[
+          \frac{2/7+1/250}{2/7-1/250}=\frac{507}{493}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Try keeping only one sign}{visual proof}
+Suppose a test sees positive contributions from only one key sign.
+Between the extreme queries its numerator grows by $(6/5)^2$
+in one direction. Its denominator stays between
+$L=w+(1-w)5/6$ and $H=w+(1-w)6/5$.
+\begin{fig}
+\node at (6,4.76) {Endpoint ratio};
+\draw[secondary,->] (.92,2.75)--(11.46,2.75);
+\draw[solidline] (1.12,2.75)--(5.73,2.75);
+\draw[highlight,->] (7.86,2.75)--(11.33,2.75);
+\fill[blue] (5.73,2.75) circle(3pt);
+\draw[red,fill=white,thick] (7.86,2.75) circle(3pt);
+\foreach \x/\v in {1.12/1,5.73/{507/493},7.86/{276/265}}
+ \node at (\x,2.03) {$\v$};
+\node at (3.42,3.46) {allowed};
+\node at (9.53,3.46) {one sign};
+\end{fig}
+\captionline{The two ranges are disjoint. The open circle uses
+the strict lower bound on $w$. The line shows the ordering
+schematically.}
+\gap
+The output ratio is at least $(6/5)^2 L/H$. Since $L/H$ increases with $w$, this exceeds
+\[
+ (6/5)^2\,\frac{1+8(5/6)}{1+8(6/5)}=\frac{276}{265}.
+\]
+Thus each test needs both signs. The solid box forces both
+tokens of label 2. The dashed box needs two more, possibly
+from different labels.
+\end{panel}
+\takeaway{Five is exact. Both signs of the label at the zero coordinate of $c$ are compulsory.}
+
+\plate{4}{A LATE REVEAL}{One eviction rules out an ending}
+{Let all six ordinary tokens arrive first, in a common order independent of the ending. The special token then reveals the rotation of $c$.}
+\begin{panel}
+\sub{Rotate the compulsory pair}{visual proof}
+Index the three endings by the zero coordinate $j$ of $c$.
+After the sixth arrival a five-slot policy has lost at least
+one ordinary token. Suppose its label is $i$.
+\begin{fig}
+\node at (7.98,5.04) {lost label $i$};
+\foreach \i in {0,1,2} \node at (6.27+1.73*\i,4.32) {$\i$};
+\foreach \j/\v in {0/{(0,20,-19)},1/{(-19,0,20)},2/{(20,-19,0)}}{
+ \node at (2.75,3.28-1.23*\j) {$\v$};
+ \foreach \i in {0,1,2}{
+  \ifnum\i=\j
+   \node[red] at (6.27+1.73*\i,3.28-1.23*\j) {$\times$};
+  \else
+   \draw[blue,thick] (6.27+1.73*\i,3.28-1.23*\j) circle(.19);
+  \fi}}
+\node at (2.75,4.32) {ending};
+\end{fig}
+\captionline{A cross means failure is forced. Each circle means
+that dropping precisely the whole indicated label leaves a witness.
+Extra losses may destroy that option.}
+\gap
+On the crossed ending $j=i$, plate 3 requires the missing
+original. Even perfect information about the past cannot restore
+it. Six slots suffice. Retain all six and, on inspecting the
+special token, drop either optional pair and use plate 2.
+\end{panel}\hfill
+\begin{panel}
+\sub{Put equal chances on the losses}{visual proof}
+Fix the policy's random choices. Its retained prefix is the same
+for all endings. At most two endings can succeed. Averaging over
+its randomness, the three success probabilities sum to at most two.
+At least one is at most $2/3$.
+\begin{fig}
+\node at (6,4.8) {Fix the ending $(20,-19,0)$};
+\foreach \i/\l in {0/{1/20},1/{-1/19},2/{\text{forced loss}}}{
+ \node at (2+4*\i,3.62) {drop label $\i$};
+ \draw[secondary,->] (2+4*\i,3.12)--(2+4*\i,2.07);
+ \node at (2+4*\i,1.52) {$\l$};}
+\draw[solidline] (.66,.83)--(7.31,.83);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The first two branches give the witness parameters $\rho$.
+The last branch loses both tokens seen by $f$.}
+\gap
+Choose a label uniformly before the stream and skip both its
+tokens. For either optional omission, use its witness. On failure
+return any legal summary. Rotating the example keeps two winning
+choices for each fixed ending.
+\end{panel}
+\takeaway{When the reveal comes last, six slots guarantee success. Five attain exactly $2/3$ in the worst case.}
+
+\plate{5}{RANDOM ARRIVAL}{The first label supplies the random choice}
+{Fix the ending first. Permute all seven tokens uniformly and independently of that choice. Use five slots.}
+\begin{panel}
+\sub{Wait until the sixth arrival}{visual proof}
+Retain every ordinary token until the special token appears
+or a sixth ordinary token arrives. The incoming token can be
+inspected before any eviction.
+\begin{fig}
+\node at (6,4.93) {Position of the special token};
+\foreach \j in {1,...,7} \tok{.06+1.49*\j}{3.72}{\j}
+\draw[solidline] (1.55,3.03)--(9,3.03);
+\draw[solidline,->] (5.27,3.03)--(5.27,1.89);
+\draw[other,->] (10.49,3.03)--(10.49,1.89);
+\node at (5.27,1.36) {choose a witness};
+\node at (10.49,1.36) {guess};
+\node at (5.27,.6) {$6/7$};
+\node at (10.49,.6) {$1/7$};
+\end{fig}
+\captionline{The numbers give arrival positions. In the first six
+positions at most five ordinary tokens precede the reveal. No
+irrevocable choice has been necessary.}
+\gap
+On an early reveal, omit the lowest optional label and retain
+only members of its witness from then on. Otherwise, on arrival
+six, drop both signs of the first token's label. They are both
+available then, counting the incoming token.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the one losing event}{visual proof}
+Conditional on a last reveal, the first ordinary label is uniform
+over the three labels. It is compulsory with probability $1/3$.
+If optional, the retained four and the special token give a
+witness. Otherwise return a legal summary.
+\begin{fig}
+\node at (6.78,4.98) {special position};
+\foreach \j in {1,...,7} \node at (1.64+1.29*\j,4.25) {$\j$};
+\foreach \i in {0,1,2}{
+ \node at (1.14,3.36-1.16*\i) {$\i$};
+ \foreach \j in {1,...,7}
+ \draw[blue,thick] (1.64+1.29*\j,3.36-1.16*\i) circle(.173);}
+\draw[highlight] (10.41,.78)--(10.93,1.3) (10.41,1.3)--(10.93,.78);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Rows give the first ordinary label, even if the special token
+comes first. All 21 cells have equal probability. For $c=(20,-19,0)$
+only the crossed cell loses.}
+\gap
+For any policy the last-position order is independent of the
+ending. Plate 4 bounds mean success over endings there by $2/3$.
+Even with perfect play elsewhere the worst fixed ending gets
+at most $6/7+(1/7)(2/3)=20/21$.
+\end{panel}
+\takeaway{A deterministic five-slot policy attains $20/21$ for every fixed ending under uniform random arrival.}
+\end{document}
