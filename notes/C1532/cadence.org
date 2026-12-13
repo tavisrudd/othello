@@ -123,7 +123,7 @@ are distinct requirements.
 :END:
 Hold a,e fixed and vary b across [1−a,1−e]. Write F(p)=B(p)/b.
 The optimal exact fraction p_* is constant at a reduced rational
-p=K/L throughout the closed interval
+p=K/L with 0<p≤1 throughout the closed interval
 \[
                  1/F(p^-)\ \le b\le\ 1/F(p).
 \]

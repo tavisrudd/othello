@@ -31,7 +31,8 @@ are proportional to
  \sum_{s,r,d} b(s)K_m(s',r,d\mid s,\operatorname{do}(u))
                           O(y\mid s',r,d,s,u,m).
 \]
-Use only histories consistent with the information actually
+If elapsed time is observed, include it in y, so incompatible
+values of d have zero likelihood. Use only histories consistent with the information actually
 available when u was chosen. Include informative computation
 outcomes in the observation, without counting deterministic
 reprocessing of known data as a new physical measurement.

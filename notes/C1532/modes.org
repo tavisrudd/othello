@@ -48,7 +48,7 @@ residual delivered a tick late can destabilize the loop.
 :ADDED: [2026-12-13 Sun 11:17]
 :END:
 Use the [[file:../C1530/lag.org][one-tick delayed Fisher controller]] in its *fixed linear*
-regime. For 0<m<n give item i positive rational weight z_i.
+regime. For 0<m<n give item i positive rational weight p_i.
 A size-m subset has mass proportional to the product of its
 item weights. Let C be the exact covariance of the inclusion
 indicators, d its diagonal and M=diag(d)−ddᵀ/Σd_i. Use the

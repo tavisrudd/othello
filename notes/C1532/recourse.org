@@ -52,8 +52,11 @@ following exhaustive continuation comparison.
 
 The correction saves 1/64 in the heavy case. The remaining loss
 of 3/64 relative to timely E in that case is irrecoverable.
-If H remains hidden at the second decision and its conditional
-probability is p, minimize expected loss by choosing early service
+In both hidden-flag variants H is revealed in time for afternoon
+dispatch with local and standby capacity still reserved. If H
+remains hidden at the second decision, let p be its probability
+given the full history including the timeout. Minimize expected
+loss by choosing early service
 when \(5<4+2p\), with indifference at equality. A worst-case
 criterion chooses early service. If the flag will be known and
 a correction is otherwise unavailable, its expected saving over
@@ -67,14 +70,14 @@ fallback is p/64 before incremental compute and checking charges.
 
 Change tick one to a report R about H. The true H is observed
 by afternoon dispatch. Requesting outside morning service now
-succeeds with conditional probability q_h given the report,
-H=h and the request. Successful requests complete B, failed
+has probability q_h of success under the intervention of
+requesting service, given the full history and H=h. Successful requests complete B, failed
 requests cost nothing and trigger the checked fallback. Require
-confirmation of completion or definitive failure before standby
-expires. These are explicit outcome assumptions. The hard rule
+confirmation of completion or definitive failure with enough time
+to use either local dispatch or standby before either expires. These are explicit outcome assumptions. The hard rule
 still holds in every branch, including an incorrect report.
 
-Put p=Pr(H=1 given R). Success saves 1/64 in the heavy case and
+Let R include all earlier evidence, so p=Pr(H=1 given R). Success saves 1/64 in the heavy case and
 loses 1/64 in the light case. For expected loss prefer a request when
 \[
           p q_1-(1-p)q_0>64c,
@@ -83,7 +86,8 @@ where c is the incremental decision cost in loss units, with
 ties indifferent. This treats c as separate from the hard
 dispatch budget. If c counts toward that budget, a possible
 heavy failure already exhausts its slack and rules out c>0.
-With a half prior and report sensitivity and specificity both
+With a half prior conditional on pre-report evidence and
+report sensitivity and specificity both
 3/4, a positive report gives p=3/4. For c=0 and both success
 rates 3/4, request. If instead q₁=1/4 and q₀=1, the same report
 now gives 3/16−1/4<0. Skip the request. Exact enumeration does
