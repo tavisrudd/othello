@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1478
 :LANE:     clebsch
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved a standalone companion following the C1446 combined verification and exact replay.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26df9-11c6-7447-831d-351efda3a2a2
 :ADDED: [2026-12-12 Sat 22:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:04]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1478 — Prepare the five-observation K3 density companion to skewness-k3
 #+date: 2026-12-12

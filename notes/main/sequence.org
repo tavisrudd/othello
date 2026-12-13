@@ -53,6 +53,14 @@ The numbers in the two repositories have separate meanings.
    Follow with the conditional sampling branch
    of [[file:../C1480/ergodis-inventory.org][the broader inventory]]. Keep scalar minimality, hardness and other
    held results separately scoped in [[file:../C1480/release.org][the release tree]].
+5. [[file:../C1478/index.org][C1478 · skewness-k3-five]] can proceed independently. This is the
+   approved five-observation companion to =skewness-k3=. Keep its
+   mathematical proof separate from the software benchmark decisions.
+
+For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
+[[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
+Find the mathematical and literary referee reports on each card.
+Launch guides and demonstrations remain private pending verification.
 
 Before any handoff for publication, check each manuscript's cold read,
 response, visual inspection, example and exact source revision. Tavis
