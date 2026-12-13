@@ -1,0 +1,103 @@
+#+title: C1503 · Which checkpoint fragments survive losing a rack?
+#+date: 2026-12-13
+
+* Exact synthetic storage decision
+:PROPERTIES:
+:ID: org:01a26ef2-7fe0-76e2-9cdc-15b10762f117
+:ADDED: [2026-12-13 Sun 03:28]
+:END:
+
+An ML team has an immutable checkpoint split into four equal byte
+strings $x_1,x_2,y_1,y_2$. Each rack holds specified fragments or
+bitwise XORs. A prefetch plan must recover the checkpoint after one
+selected rack becomes unavailable. One charge per rack includes the
+listed records. The model ignores bandwidth interactions and assumes
+every returned bit is correct. A lost rack is identified. This makes
+a one-loss example, not a Byzantine correction scheme.
+
+For $i=1,2$ offer these nine labelled racks with cost in abstract
+transfer units. The indices on the last three rows denote separate
+racks.
+
+- A contains both x fragments, cost one.
+- B contains both y fragments, cost one.
+- C contains both $x_i+y_i$ fragments, cost five.
+- $U_i$ contains only $x_i$, cost two each.
+- $V_i$ contains only $y_i$, cost two each.
+- $D_i$ contains only $x_i+y_i$, cost three each.
+
+The winning plan costs seven. Select A, B and C. After losing A,
+read the two XORs and the two y strings and XOR them to recover x.
+The other losses are immediate. The [[file:path.org][cut certificate]] in order A,B,C
+is zero, the x plane, the diagonal plane, zero. Every pair of
+these three planes spans the four-dimensional space.
+
+Here is an independent exact cost check. With C selected, deletion
+of C requires the other purchases to span rank four, costing at least
+two. Equality requires A and B. Without C and with A and B, deleting
+A requires coverage of each $x_i$ and deleting B of each $y_i$.
+For each index either pay three for $D_i$ or at least four for
+both singletons. This costs at least eight in total, attained by
+A, B and both D racks. If C and A are absent, each $x_i$ occurs
+only in $U_i$ and $D_i$. Both are compulsory, costing ten before
+any y-only purchases. Exchanging x and y covers the remaining case.
+
+Let the reader drag the price of C. At any nonnegative price p the
+optimum is $\min(p+2,8)$. At six both plans work. Show the exact
+recovery after the visitor disables one rack. Then try a bad plan
+A, B, $D_1$ and remove A. Two different values of $x_2$ leave the
+same surviving data. A test of initial rank alone misses this.
+
+* Arithmetic control
+:PROPERTIES:
+:ID: org:01a26ef2-7fe0-76e2-9cdc-15b06c3e7a40
+:ADDED: [2026-12-13 Sun 03:28]
+:END:
+
+For [[file:~/src/ergodis-private/notes/C1604/index.org][Ergodis C1604]] take its three rows $(0,1),(3,0),(5,2)$ over
+$\mathbb F_7$ with unit test costs. Their pair determinants are
+$-3,-5,6$, nonzero modulo seven. Two suffice without loss. All
+three are necessary and sufficient to tolerate any one erasure.
+Equivalently the nonzero relation with coefficients $(5,3,1)$
+has full support. These supplied vectors exercise selection only.
+Use the card's independent evidence requirements before presenting
+an actual arithmetic certificate, including image and factor checks.
+
+* A finite comparison
+:PROPERTIES:
+:ID: org:01a26ef2-7fe0-76e2-9cdc-15af0c520707
+:ADDED: [2026-12-13 Sun 03:28]
+:END:
+
+Assess block selection on identical row lists and costs. Compare
+direct subsets, projective multicover and the [[file:grouped.org][bounded path]].
+Preserve supplied row origins and group identifiers. At every size
+report parsing, rank tests, duplicate reduction, states reached,
+subspace transitions, retained labels, certificate bytes and replay
+time. Independent feasibility is cheaper than optimality replay.
+
+1. For $r=4,6,8,10$ repeat the two-fragment construction with
+   $r/2$ pairs and C costing $3r/2-1$. The proof above gives
+   optimum $3r/2+1$. This control admits a short direct solution.
+   Charge that baseline too. Growing C's dimension is unfavorable
+   to the path bound.
+2. For singleton blocks over the binary field take every nonzero
+   vector in integer order and a second copy in reverse order.
+   Use cost one for the basis vectors on the first pass, two for
+   the all-ones vector there, three for other first copies and
+   four on the second pass. For $r\ge2$ one needs at least $r+1$
+   rows. At most r cost one. The r basis vectors and their sum
+   attain $r+2$ with one relation using all entries. Then scramble
+   costs with a recorded seed for the proper search comparison.
+   Keep $r=4,6,8$ as proposed pilot sizes, stopping on resource
+   limits. Distinguish the easy price witness from the search.
+3. Large lists with identical row spaces may retain only the two
+   cheapest copies per space for this promise. If a solution used
+   more, two copies suffice to leave the space after any one loss.
+   Apply the same preprocessing to every arm. Its cost and savings
+   belong outside the solver comparison.
+
+Neither the rank exponent nor the number of input subsets measures
+browser time. Label recorded baselines, use identical instances and
+replay checks, and include unfavorable cases and any missing crossover.
+Leave Ergodis architecture and implementation to Opus.
