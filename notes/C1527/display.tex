@@ -1,0 +1,56 @@
+\section{Which sources should the reader see?}\label{sec:display}
+
+A reader has room for \(m\) distinct sources. For one fixed query,
+a finished list assigns positive attention masses \(p_i\) summing
+to one to \(n\ge m\ge1\) sources. We want the displayed sources to
+give an estimate of \(a=\sum_i p_i v_i\), where \(\|v_i\|\le1\).
+We can inspect the whole list before choosing. A document already
+evicted from memory is unavailable, even if a stored statistic
+still gives its contribution to the answer.
+
+\paragraph{Reserve seats for the largest contributions.}
+If \(n=m\), display everything with its original weight. Otherwise
+start with \(r=m\) seats and mass \(W=1\). Whenever \(p_i\ge W/r\),
+give source \(i\) a seat with weight \(p_i\), subtract its mass
+from \(W\) and decrease \(r\) by one. Repeat on the remaining list.
+More sources than seats remain throughout, so the last seat cannot
+be reserved this way.
+
+On the remaining sources fit a product law on subsets of size \(r\)
+with inclusion probabilities \(b_i=rp_i/W\). These lie strictly
+between zero and one and sum to \(r\). Give each selected source
+weight \(W/r\). For example, with two seats and masses
+\((1/2,1/5,1/5,1/10)\), always show the first source and choose
+its companion with probabilities \((2/5,2/5,1/5)\). Both receive
+half the weight.
+
+\paragraph{What averaging buys.}
+The displayed combination \(\widehat a\) has expectation \(a\).
+Applying the covariance bound of Section~\ref{sec:fit} to each
+coordinate of the random contribution gives
+\[
+ \mathbb E\|\widehat a-a\|^2
+ \le 2(W/r)^2\sum_i b_i(1-b_i)\|v_i\|^2
+ \le 2W^2/r ,
+\]
+where the sum runs over the remaining sources. For a rounded fit,
+use the achieved probabilities and center at the actual mean.
+The same final variance bound holds. If the divergence from the
+ideal law to the rounded law is at most \(\tau\), Pinsker's
+inequality bounds total variation by \(\sqrt{\tau/2}\). The random
+contribution has norm at most \(W\), so its mean moves by at most
+\(2W\sqrt{\tau/2}\). Add any initial deterministic approximation
+error to this bias bound before squaring and adding the variance.
+
+\paragraph{A cheaper draw can tie.}
+Lay consecutive half-open intervals of lengths \(b_i\) along
+\([0,r)\). A unit grid with offset uniform on \([0,1)\) hits
+exactly \(r\) distinct intervals with the desired probabilities.
+With \(2r\) equal masses and alternating values \(+1,-1\), \(r\ge2\),
+this order always displays one sign. The squared error is one.
+The ideal product law samples uniformly without replacement.
+Two distinct draws have expected product \(-1/(2r-1)\), so expanding
+the squared sample mean gives expected error squared \(1/(2r-1)\).
+Randomly permuting the list before placing the grid gives the same
+uniform law here. Unequal masses are the next comparison.
+One draw carries no simultaneous guarantee across queries.
