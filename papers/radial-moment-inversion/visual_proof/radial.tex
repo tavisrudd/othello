@@ -1,0 +1,547 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Many Radial Moments Identify a Walk?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/radial-moment-inversion}{\mono{github.com/tavisrudd/radial-moment-inversion}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/11}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\skipline}{\par\vspace{7pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fold}{
+ \draw[axis] (.5,.8)--(11.6,.8) node[right] {$r$};
+ \draw[axis] (6,.42)--(6,5.08);
+ \draw[solidline] (1.5,4.85) .. controls (4.5,-.55) and (7.5,-.55) .. (10.5,4.85);
+ \draw[other] (.88,2.6)--(11.12,2.6);
+ \foreach \x/\lab in {3/{-h},9/h}{
+ \draw[secondary,densely dotted] (\x,.8)--(\x,2.6);
+ \fill[red] (\x,2.6) circle(3.35pt);
+ \node[below] at (\x,.8) {$\lab$};}
+ \node[below left] at (6,.8) {$0$};
+ \node[anchor=west] at (6.1,4.71) {$Y_5-Y_5(\tau)$};
+}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / INVERSE PROBLEMS}\par\vfill
+\begin{minipage}{.467\linewidth}
+{\sizeat{36}{40}How many radial\\moments identify\\a walk?\par}
+\vspace{18pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{30pt}
+{\sizeat{13}{16}Sharp Radial Moment Counts for Planar Random\\Walks with Unknown Gaussian Noise\par}
+\vspace{13pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.494\linewidth}
+\begin{fig}\fold\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Hold the first four power moments fixed. In the local coordinate $r$
+of plate 3, the change in the fifth transformed moment is
+$(488/33)r^2$. The same height gives two fits. They disagree about
+whether the weakest path clears a power threshold.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in eleven plates}
+
+\plate{1}{POWER WITHOUT PHASE}{What can a receiver learn from power alone?}
+{A radio receiver sees a sum of three paths plus noise. In a chosen power unit, does the weakest path contribute more than one on its own? Assume exact population moments.}
+\begin{panel}
+\sub{Lose the direction}{illustration}
+Give path $i$ squared length $x_i$ and an independent uniform planar
+direction. Add independent centered Gaussian noise with covariance
+eigenvalues $v\ge w\ge0$. Call the squared length of the result $H$.
+\begin{fig}
+\coordinate (o) at (1.2,.88);
+\coordinate (a) at (3.1,3.84);
+\coordinate (b) at (6.36,2.23);
+\coordinate (c) at (8.38,4.33);
+\coordinate (d) at (10.5,3.02);
+\draw[solidline,->] (o)--(a) node[midway,left=4pt] {$\sqrt{x_1}$};
+\draw[solidline,->] (a)--(b) node[midway,above=4pt] {$\sqrt{x_2}$};
+\draw[solidline,->] (b)--(c) node[midway,above left] {$\sqrt{x_3}$};
+\draw[other,->] (c)--(d) node[midway,above right] {noise};
+\draw[highlight,->] (o)--(d) node[midway,below=4pt] {$\sqrt H$};
+\fill[ink] (o) circle(2pt);
+\end{fig}
+\captionline{One schematic draw. Only the squared distance between the
+first and last points is retained. The path lengths in the drawing
+carry no numerical values.}
+\skipline
+Sort $0\le x_1\le x_2\le x_3$. A zero pads a missing path.
+Write $s=v+w$ and $t=(v-w)^2/4$. The recoverable noise parameters
+are $s/2\pm\sqrt t$. Turning the noise axes leaves the power law
+unchanged.
+\end{panel}\hfill
+\begin{panel}
+\sub{Take a logarithm}{from the paper}
+Put $f(u)=\sum_{j\ge0}u^j/(j!)^2$ and $b_j=[u^j]\log f(u)$.
+Section 2 averages the exponential of a
+uniform projection at argument $2\sqrt u$. Conditional on the sum
+vector this gives $f(Hu)$. Averaging the independent terms first gives
+\[
+ L(u)=\log\E f(Hu)=su+\log f(tu^2)+\sum_i\log f(x_i u).
+\]
+Each $b_j$ is nonzero by the recursion there. Write
+$Y_j=[u^j]L/(j b_j)$. The logarithm is triangular in the moments
+with nonzero diagonal factors, so each prefix carries exactly the same
+information as the raw moments of $H$.
+\skipline
+Let $p_j=\sum_i x_i^j$. Read down the two columns. The trace
+enters once. The anisotropy enters only at even orders.
+\[
+\begin{array}{c|cc}
+ &\text{paths}&\text{noise}\\ \hline
+Y_1&p_1&s\\
+Y_2&p_2/2&-2t\\
+Y_3&p_3/3&0\\
+Y_4&p_4/4&12t^2/11\\
+Y_5&p_5/5&0\\
+Y_6&p_6/6&-480t^3/473
+\end{array}
+\]
+Add across each row. Once the lengths are known, the first two
+rows give $s$ and $t$.
+\end{panel}
+\takeaway{Three path powers and two noise parameters make five unknowns. Why can five observations still fail?}
+
+\plate{2}{A CRITICAL FIT}{Move the paths while four observations stay fixed}
+{Start at $(x_1,x_2,x_3)=(1,2,3)$, $s=6$, $t=\tau=11/12$. Both noise eigenvalues are positive. Vary $t$ near $\tau$, keeping $Y_1,\ldots,Y_4$ constant. Dots mean derivatives along this curve.}
+\begin{panel}
+\sub{Find the only possible velocities}{local argument}
+The first row fixes $s$ once the paths are chosen. For rows 2 to 4
+the Jacobian in the paths has columns $(x_i,x_i^2,x_i^3)$.
+Its determinant is nonzero by Vandermonde. The analytic implicit
+function theorem gives a unique local curve.
+\begin{fig}
+\foreach \x/\j/\v in {3.6/1/5,5.7/2/{-2},7.8/3/{1/3}}{
+ \node at (\x,4.89) {$\dot x_{\j}=\v$};}
+\node at (10.49,4.89) {sum};
+\foreach \y/\j/\a/\b/\c/\d in {3.74/1/5/{-4}/1/2,2.54/2/5/{-8}/3/0,1.34/3/5/{-16}/9/{-2}}{
+ \node at (1.23,\y) {$x_i^{\j}\dot x_i$};
+ \node at (3.6,\y) {$\a$};\node at (5.7,\y) {$\b$};
+ \node at (7.8,\y) {$\c$};\node at (10.49,\y) {$\d$};
+ \draw[axis] (8.7,\y)--(9.8,\y);}
+\draw[solidline] (2.72,4.32)--(11.37,4.32);
+\end{fig}
+\captionline{Each path column multiplies by its own $x_i$ as you go down.
+The three totals cancel the noise derivatives $-2,0,2$.}
+\skipline
+Multiply each entry once more by its $x_i$. At the starting point
+\[
+ \dot Y_5=5-32+27=0 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Eliminate the accelerations}{local argument}
+The vanishing first derivative of $Y_5$ leaves its curvature
+undecided. Freeze the polynomial
+\[
+ R(z)=(z-1)(z-2)(z-3)=z^3-6z^2+11z-6 .
+\]
+Since rows 2 through 4 stay fixed, we may replace $Y_5$ by
+$Y_5-6Y_4+11Y_3-6Y_2$ before differentiating. Thus
+\[
+ \dot Y_5=\sum_i x_i\dot x_i R(x_i)-144t/11+12 .
+\]
+Differentiate again at $\tau$. Each acceleration multiplies
+$R(x_i)=0$. Only the slopes of $R$ at the three roots remain in
+the path term.
+\[
+ \begin{aligned}
+ \ddot Y_5&=\sum_i x_i\dot x_i^2 R'(x_i)-144/11\\
+ &=50-8+2/3-144/11=976/33>0 .
+ \end{aligned}
+\]
+Row six already moves at first order. Using the same velocities gives
+\[
+ \dot Y_6=5-64+81-\frac{1440}{473}(11/12)^2
+ =\frac{836}{43}>0 .
+\]
+The fifth observation has a strict local minimum. The sixth is
+strictly increasing nearby.
+\end{panel}
+\takeaway{A zero derivative alone would prove too little. The positive curvature produces a second fit.}
+
+
+\plate{3}{A FOLD}{Two regular fits give opposite answers}
+{The first four observations stay fixed. Put $F(t)=Y_5$ on this curve. At $t=\tau$ the two branches meet. We need two distinct inputs with exactly the same five observations.}
+\begin{panel}
+\sub{Straighten the local coordinate}{local argument}
+Analyticity and plate 2 give
+\[
+ F(t)-F(\tau)=\frac{488}{33}(t-\tau)^2 a(t),\qquad a(\tau)=1 .
+\]
+Use $r=(t-\tau)\sqrt{a(t)}$. Its derivative at $\tau$ is one,
+so $t=t(r)$ exists locally and is analytic.
+\begin{fig}\fold\end{fig}
+\captionline{The curve in $r$ is exactly quadratic. The axes allow
+independent scales. For any sufficiently small $h>0$ the two marked
+points have the same height and opposite nonzero slopes.}
+\skipline
+The first four observations and $t$ are local coordinates by plate 2.
+At each marked point we can replace $t$ by $Y_5$ since its derivative
+is nonzero. The disjoint inverse neighborhoods have images overlapping
+on an open set of five-moment data.
+\end{panel}\hfill
+\begin{panel}
+\sub{Test the weakest path}{local argument}
+Near zero the weakest squared length and the sixth transformed
+moment obey
+\[
+ x_1(t(r))=1+5r+O(r^2),\qquad
+ Y_6(t(r))=Y_6(\tau)+(836/43)r+O(r^2).
+\]
+\begin{fig}
+ \foreach \y/\lab/\left/\right in {3.86/{x_1}/{<1}/{>1},1.62/{Y_6}/{<Y_6(\tau)}/{>Y_6(\tau)}}{
+  \node[anchor=east] at (1.3,\y) {$\lab$};
+  \draw[axis] (1.7,\y)--(11.38,\y);
+  \draw[secondary] (6.5,\y-.21)--(6.5,\y+.21);
+  \fill[blue] (3.03,\y) circle(3pt);
+  \draw[highlight] (9.75,\y) circle(3pt);
+  \node[below] at (3.03,\y-.14) {$\left$};
+  \node[below] at (9.75,\y-.14) {$\right$};}
+ \node at (3.03,4.7) {$r=-h$};\node at (9.75,4.7) {$r=h$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The ticks mark the critical values.
+Only the order is shown. The signs persist on a smaller open set.}
+\skipline
+Five moments leave the threshold decision ambiguous. Six separate
+these two fits. The example uses three distinct positive paths,
+which are allowed in the model with at most three paths.
+\skipline
+\argumentlabel{from the paper}\quad Section 3 starts with powers $1,2$ and $t=11/6$. Adding $n-2$
+large distinct powers and adjusting $t$ gives open ambiguity through
+$n+2$ moments for each $n\ge2$.
+\end{panel}
+\takeaway{The sixth moment distinguishes the nearby branches. Could a distant third fit agree with all six?}
+
+\plate{4}{ALL POSSIBLE FITS}{Count how often the two lists can trade places}
+{Compare any two sorted triples of nonnegative powers $x,y$, including repeats and zeros. For $z>0$ put $D(z)=\#\{i:x_i>z\}-\#\{i:y_i>z\}$.}
+\begin{panel}
+\sub{Sweep a threshold through both lists}{exact example}
+Take $x=(2,3,6)$ and $y=(1,4,5)$ just to illustrate the counts.
+Crossing a filled dot lowers $D$ by one. Crossing a ring raises it.
+\begin{fig}
+ \foreach \x in {1,...,6}{
+  \draw[secondary,densely dotted] ({.6+1.55*\x},.7)--({.6+1.55*\x},4.78);
+  \node[below] at ({.6+1.55*\x},.69) {$\x$};}
+ \foreach \x in {2,3,6}\fill[blue] ({.6+1.55*\x},4.78) circle(3pt);
+ \foreach \x in {1,4,5}\draw[highlight] ({.6+1.55*\x},4.78) circle(3pt);
+ \draw[axis] (.96,2.41)--(11.42,2.41) node[below] {$z$};
+ \draw[solidline] (1,2.41)--(2.15,2.41)--(2.15,3.57)--(3.7,3.57)--(3.7,2.41)--(5.25,2.41)--(5.25,1.25)--(6.8,1.25)--(6.8,2.41)--(8.35,2.41)--(8.35,3.57)--(9.9,3.57)--(9.9,2.41)--(11,2.41);
+ \foreach \y/\v in {3.57/1,2.41/0,1.25/{-1}}\node at (.56,\y) {$\v$};
+\end{fig}
+\captionline{The three nonzero intervals have signs $+,-,+$. Vertical
+segments mark jumps. This example makes no moment equality assumption.}
+\skipline
+For $I(P)=\int_0^\infty zD(z)P(z)\,dz$, integrate each path's
+indicator from zero to its power. This gives, for all $k\ge0$,
+\[
+ I(z^k)=\frac{\sum_i(x_i^{k+2}-y_i^{k+2})}{k+2}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Put a root at each sign change}{visual proof}
+Extend $D$ by zero to the left, counting a jump at zero when needed.
+Each of the six entries contributes at most one to total variation.
+If $D$ is nonzero, reaching the first nonzero integer level and
+returning from the last cost at least two in all.
+\begin{fig}
+ \foreach \x/\sign in {1.12/0,3.5/+,6/{-},8.5/+,10.88/0}{
+  \draw[blue] (\x,3.85) circle(.35);
+  \node at (\x,3.85) {$\sign$};}
+ \foreach \a/\b/\v in {1.12/3.5/1,3.5/6/2,6/8.5/2,8.5/10.88/1}{
+  \draw[axis] (\a+.45,3.85)--(\b-.45,3.85);
+  \node at ({(\a+\b)/2},4.53) {$\v$};}
+ \draw[other] (4.75,.74)--(4.75,3.05) (7.25,.74)--(7.25,3.05);
+ \node at (4.75,.44) {$r_1$};\node at (7.25,.44) {$r_2$};
+ \foreach \x/\sign in {3.5/+,6/{-},8.5/+}\node at (\x,1.62) {$\sign$};
+ \node at (1.12,1.62) {$Q$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The cheapest route through three
+alternating runs spends all six jumps. The lower row gives the signs
+of $Q=(z-r_1)(z-r_2)$. Horizontal distances have no scale.}
+\skipline
+Each change between opposite signs costs at least two. Ignore zero
+intervals. There can be at most two changes. Place one root between
+each opposite pair of runs, at the jump itself if needed.
+Set $Q(z)=\pm\prod_j(z-r_j)$ with the sign giving $D Q\ge0$.
+Use the empty product for no changes, including $D=0$.
+\end{panel}
+\takeaway{A polynomial of degree at most two makes the integral nonnegative. Multiplying it by any real square keeps that sign.}
+
+\plate{5}{THE NOISE TERM}{Make the noise account for every remaining difference}
+{Suppose two fits agree through order six. Order them by $t\ge t'$. First take $t>t'$ and put $\beta=\sqrt{t+t'}$ and $w_0=tt'/(t+t')^2\in[0,1/4]$.}
+\begin{panel}
+\sub{Subtract the two moment columns}{local argument}
+Use the five rows $Y_2,\ldots,Y_6$ on plate 1. Move the noise
+difference to the right. Put $\Delta=t-t'$.
+\[
+\begin{array}{c|cc}
+ P(z)& I(P) & I(P)/(2\Delta)\\ \hline
+ 1&2\Delta&1\\
+ z&0&0\\
+ z^2&-12(t^2-t'^2)/11&-(6/11)\beta^2\\
+ z^3&0&0\\
+ z^4&480(t^3-t'^3)/473&(240/473)(1-w_0)\beta^4
+\end{array}
+\]
+For the last row use
+$t^2+tt'+t'^2=(t+t')^2-tt'$. Remove the powers of $\beta$
+by defining a linear rule $T$ on polynomials in $Z$.
+\[
+ T(1)=1,\qquad T(Z^2)=-6/11,\qquad
+ T(Z^4)=(240/473)(1-w_0).
+\]
+Odd powers give zero. Thus for every polynomial of degree at most four
+\[
+ I(P)=2\Delta\,T\big(P(\beta Z)\big).
+\]
+The negative second value is the clue. A square alone can have a
+negative value under $T$. What happens with the sign-changing
+factor $Q$ attached?
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep two degrees in reserve}{local argument}
+Use $Q$ from plate 4. Using $u,v$ now as free real variables, take
+\[
+ P(z)=Q(z)(\beta u+v z)^2.
+\]
+\begin{fig}
+ \foreach \x in {1.1,3.6,6.1,8.6}{
+  \draw[blue,fill=quiet] (\x,1.88) rectangle ++(2.34,1.26);}
+ \node at (2.27,2.51) {root};
+ \node at (4.77,2.51) {root};
+ \node at (7.27,2.51) {linear};
+ \node at (9.77,2.51) {linear};
+ \draw[solidline] (1.1,3.37)--(1.1,3.64)--(5.94,3.64)--(5.94,3.37);
+ \draw[highlight] (6.1,3.37)--(6.1,3.64)--(10.94,3.64)--(10.94,3.37);
+ \node at (3.52,4.18) {$Q(z)$};
+ \node at (8.52,4.18) {same factor twice};
+ \node at (6,1.05) {degree at most four};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Each slot allows one degree.
+Unused slots in the first pair hold constants.}
+\skipline
+By construction $I(P)\ge0$. The table forces
+\[
+ 0\le I(P)=2\Delta\beta^2 T\big(Q(\beta Z)(u+vZ)^2\big).
+\]
+The multiplier is positive. Thus the quadratic form on the right
+must be nonnegative in every direction $(u,v)$.
+\end{panel}
+\takeaway{To rule out different anisotropies, it suffices to find one direction where that quadratic is negative.}
+
+
+\plate{6}{FOUR REAL DIRECTIONS}{Differentiate twice and keep two distinct roots}
+{A homogeneous polynomial in $u,v$ has one projective root for each line through the origin on which it vanishes. We will start with four such lines and finish with two.}
+\begin{panel}
+\sub{Check just three signs}{visual proof}
+Form the quartic $B(u,v)=T((u+vZ)^4)$. On $v=1$ it equals
+\[
+ B(u,1)=u^4-\frac{36}{11}u^2+\frac{240}{473}(1-w_0).
+\]
+\begin{fig}
+ \draw[axis] (.53,2.13)--(11.6,2.13) node[above] {$u$};
+ \foreach \x/\lab/\sgn in {1/{-2}/+,3.5/{-1}/{-},6/0/+,8.5/1/{-},11/2/+}{
+ \draw[secondary] (\x,1.96)--(\x,2.3);
+ \node at (\x,1.53) {$\lab$};
+ \node at (\x,3.35) {$\sgn$};}
+ \foreach \x in {1,3.5,6,8.5}{
+ \draw[solidline,<->] (\x+.18,2.74)--(\x+2.32,2.74);
+ \node at (\x+1.25,4.3) {one root};}
+\end{fig}
+\captionline{The marks are test points. The arrows give intervals,
+without assigning a location to any root.}
+\skipline
+The constant lies strictly between zero and one. At $u=\pm1$,
+$2-36/11<0$ bounds the value from above. At $\pm2$ even
+$16-144/11$ is positive. There must be a root in each indicated
+interval, exhausting the degree. All four are simple.
+\end{panel}\hfill
+\begin{panel}
+\sub{Turn factors into directions}{local argument}
+Write $Q(\beta Z)=(a+bZ)(c+dZ)$ with nonzero real factors,
+using constants as needed. For $\partial_{a,b}=a\partial_u+b\partial_v$
+differentiate the fourth power inside $T$.
+\[
+ \partial_{c,d}\partial_{a,b}B=12\,T\big(Q(\beta Z)(u+vZ)^2\big).
+\]
+\begin{fig}
+ \foreach \x in {1.36,4.21,7.53,10.49}\fill[blue] (\x,3.91) circle(3.25pt);
+ \foreach \x in {2.67,5.59,9.33}\draw[highlight] (\x,2.48) circle(3.25pt);
+ \foreach \x in {4.03,7.1}\fill[blue] (\x,1.05) circle(3.25pt);
+ \foreach \l/\m/\r in {1.36/2.67/4.21,4.21/5.59/7.53,7.53/9.33/10.49}
+ \draw[other] (\l,3.7)--(\m,2.69)--(\r,3.7);
+ \foreach \l/\m/\r in {2.67/4.03/5.59,5.59/7.1/9.33}
+ \draw[other] (\l,2.27)--(\m,1.26)--(\r,2.27);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Rolle's theorem between consecutive roots.
+This picture depicts two ordinary derivatives. For different directions
+change coordinates again before the second step.}
+\skipline
+For each derivative choose coordinates making its direction $(1,0)$.
+If all $m$ roots are finite on $v=1$, Rolle gives $m-1$ distinct
+roots. If one is at infinity ($v=0$), the affine degree is $m-1$. Rolle gives
+$m-2$ roots and the homogeneous derivative keeps a simple root at
+infinity. Repeat from four to three to two.
+\end{panel}
+\takeaway{A real quadratic with two distinct zero lines changes sign. The required nonnegativity is impossible.}
+
+\plate{7}{GLOBAL IDENTIFICATION}{Six settle the three-path question}
+{The sign contradiction rules out $t>t'$. The two fits have the same anisotropy, even if one was initially allowed to have equal noise eigenvalues.}
+\begin{panel}
+\sub{Remove the remaining ambiguity}{visual proof}
+With $t=t'$, subtraction of the original rows on plate 1 gives
+$I(P)=0$ for every polynomial of degree at most four.
+No division by the noise difference is needed.
+\begin{fig}
+ \draw[axis] (.86,1.59)--(11.44,1.59) node[below] {$z$};
+ \draw[blue,fill=blue!8] (3.1,1.59) rectangle (8.86,3.55);
+ \node at (5.98,2.57) {$|D|\ge1$};
+ \node[below] at (3.1,1.49) {$x_i$};
+ \node[below] at (8.86,1.49) {$y_i$};
+ \node at (6,4.45) {more $y$ entries exceed the threshold};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A disagreement $x_i<y_i$ in
+sorted order. The rectangle shows a lower bound on magnitude,
+with arbitrary interval length.}
+\skipline
+Between those two powers at most $3-i$ entries of $x$ exceed $z$,
+but at least $4-i$ entries of $y$ do. Reversing the roles covers
+$x_i>y_i$. On such an interval $zD(z)Q(z)$ is positive except at
+finitely many roots, and it is nonnegative everywhere. This would
+give $I(Q)>0$.
+\skipline
+Thus the sorted lists agree. Then $Y_1$ fixes $s$, hence both
+eigenvalues are fixed. Coincidences and zero paths cause no exception.
+\end{panel}\hfill
+\begin{panel}
+\sub{How far does this extend?}{from the paper}
+For $n$ paths there are at most $n-1$ changes of sign.
+With $n+3$ observations the identity extends through degree
+$n+1$. This again leaves exactly two degrees after a worst-case
+choice of $Q$.
+\skipline
+Section 4.1 extends $T$ through
+degree eight. For $u\ge0$ it checks the following signs of
+$T((\sqrt u+Z)^8)$ uniformly in $w_0$.
+\begin{fig}
+ \foreach \x/\lab/\sgn in {1/0/+,3.5/{1/5}/{-},6/1/+,8.5/4/{-},11/{+\infty}/+}{
+ \node at (\x,4.45) {$\lab$};\node at (\x,3.53) {$\sgn$};}
+ \foreach \x in {2.25,4.75,7.25,9.75}{
+  \draw[solidline] (\x-.57,1.04)--(\x,2.53)--(\x+.57,1.04);
+  \draw[highlight] (\x,2.53) circle(2.8pt);
+  \fill[blue] (\x-.57,1.04) circle(2.8pt) (\x+.57,1.04) circle(2.8pt);}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Ordered test points with spacing
+suppressed. Every positive root in $u$ gives two real square roots.
+The last plus denotes eventual positivity.}
+\skipline
+Pad $Q$ to six factors with constants. Each extra factor
+differentiates in $u$ without raising the degree tested against
+the data. Six derivatives again give a quadratic. For $2\le n\le7$ the same contradiction proves sufficiency.
+With the fold this gives the sharp prefix length $n+3$.
+The exact threshold above seven is outside this guide.
+\end{panel}
+\takeaway{Five power moments can produce opposite decisions. Six identify the weakest path globally. How sensitive is that answer?}
+
+\plate{8}{STABILITY}{Shrink the entire signal and watch which difference survives}
+{For three paths in a bounded box, let $\delta$ be the largest absolute error between two lists of six population moments. Constants below may depend on the box.}
+\begin{panel}
+\sub{Keep the middle half of a gap}{from the paper}
+Section 4.2 makes the negative direction uniform by compactness
+after normalizing the factors. It obtains
+\[
+ \int_0^\infty z^3|D(z)|\,|Q(z)|\,dz\le C\delta .
+\]
+Take a sorted disagreement of length $\ell$. By plate 7, $D$ has
+one strict sign inside this interval. Every root of $Q$ lies outside
+its interior. Trim $\ell/4$ from each end.
+\begin{fig}
+ \draw[axis] (.32,1.92)--(11.75,1.92);
+ \foreach \x/\lab in {1.2/{x_i},10.8/{y_i}}{
+  \draw[other] (\x,1.61)--(\x,4.02);
+  \node at (\x,1.21) {$\lab$};}
+ \foreach \x in {3.6,8.4}\draw[secondary] (\x,1.61)--(\x,3.16);
+ \draw[highlight] (1.2,2.35)--(3.6,2.35) (8.4,2.35)--(10.8,2.35);
+ \draw[blue,line width=3pt] (3.6,2.35)--(8.4,2.35);
+ \draw[secondary,<->] (1.2,4.2)--(10.8,4.2) node[midway,above] {$\ell$};
+ \node at (2.4,2.92) {$\ell/4$};\node at (9.6,2.92) {$\ell/4$};
+ \node at (6,2.92) {$\ell/2$};
+\end{fig}
+\captionline{The thick segment stays at least $d=\ell/4$ from zero and
+from every root, even if a root sits at an endpoint.}
+\skipline
+There $|D|\ge1$, $z\ge d$ and $|Q|\ge d^k$ for $k\le2$ roots.
+Thus $\ell d^{k+3}/2\le C\delta$, so $\ell\le C'\delta^{1/6}$
+on a bounded box. The upper proof
+gives the same exponent for the noise eigenvalues.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why one sixth is uniformly sharp}{local argument}
+Fix the two fits from plate 3 at some small $h>0$. Multiply every
+squared path length and both eigenvalues by $\rho>0$. The whole
+vector scales by $\sqrt\rho$ in law. Hence $H$ scales by $\rho$.
+\begin{fig}
+ \foreach \x/\j in {1/1,3/2,5/3,7/4,9/5,11/6}{
+  \node at (\x,4.63) {order $\j$};}
+ \foreach \x in {1,3,5,7,9}{
+  \node at (\x,3.54) {$0$};
+  \draw[axis] (\x,2.98)--(\x,1.86);
+  \node at (\x,1.34) {$0$};}
+ \node at (11,3.54) {$c$};
+ \draw[highlight,->] (11,2.98)--(11,1.86);
+ \node at (11,1.34) {$c\rho^6$};
+\end{fig}
+\captionline{Absolute differences of the raw moments before and after
+scaling. The sixth difference $c$ is positive by triangularity and plate 3.}
+\skipline
+Parameter distance decreases linearly with $\rho$. An exponent
+$\alpha>1/6$ would require $\rho\le C''\rho^{6\alpha}$ down to zero,
+which is impossible. The same reasoning gives sharpness of the
+upper proof's $1/(n+3)$ exponent for $2\le n\le7$ on any neighborhood of zero. Against zero alone the first moment already bounds each parameter.
+\skipline
+A receiver with estimated moments still needs a justified uncertainty
+range and clearance from the threshold. No sample size or useful
+numerical constant follows here.
+\end{panel}
+\takeaway{The sixth moment resolves the population decision. Near zero its distinguishing signal can decay as the sixth power.}
+\input{extension}
+\end{document}

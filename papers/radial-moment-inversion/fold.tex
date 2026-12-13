@@ -1,0 +1,127 @@
+\section{Two regular fits to the same moments}\label{sec:fold}
+
+Fix the first $n+1$ transformed moments and vary the noise parameter $t$.
+We will make the next transformed moment turn around while the one after
+it continues to move. The two sides of the turn then give distinct
+fits. To keep the argument inside the model, we also track the
+motion of every step.
+
+\subsection{Differentiating at fixed transformed moments}
+
+Work in the open chamber
+\[
+ 0<x_1<\cdots<x_n,\qquad t>0,\qquad s>2\sqrt t.
+\]
+This chamber with exactly $n$ steps lies in the model with at most
+$n$ steps. The coordinates $Y_1,\ldots,Y_{n+1},t$ are locally
+invertible there. Indeed $Y_1$ determines $s$ given the $x_i$,
+and the derivatives of $Y_j$ in $x_i$ for $2\le j\le n+1$ form
+the matrix $(x_i^{j-1})$, a Vandermonde matrix with its columns
+multiplied by the positive nodes. The analytic inverse function
+theorem applies.
+
+A dot denotes differentiation in $t$ holding $Y_1,\ldots,Y_{n+1}$
+fixed. On polynomials define $\mathcal D_t(z^{j-2})=-c'_j(t)$
+for $j\ge2$. Thus for $\ell\ge0$,
+\begin{equation}\label{eq:fold-functional}
+ \mathcal D_t(z^{2\ell})=(-1)^\ell
+       \frac{a_{\ell+1}}{a_{2\ell+2}}t^\ell,\qquad
+ \mathcal D_t(z^{2\ell+1})=0 .
+\end{equation}
+In particular $\mathcal D_t(1)=2$ and
+$\mathcal D_t(z^2)=-24t/11$. Differentiating the fixed coordinates
+gives
+\begin{equation}\label{eq:fold-motion}
+ \sum_i x_i\dot x_i P(x_i)=\mathcal D_t(P)
+ \qquad(\deg P<n).
+\end{equation}
+The cardinal polynomial $\ell_i$ of node $x_i$ therefore gives
+$x_i\dot x_i=\mathcal D_t(\ell_i)$.
+
+Write $Q(z)=\prod_i(z-x_i)$, $F=Y_{n+2}$ and $J=Y_{n+3}$.
+Apply \eqref{eq:fold-motion} to the remainders of $z^n$ and
+$z^{n+1}$ modulo $Q$. The quotients are $1$ and $z+\sum_i x_i$,
+respectively. Since the remainders agree with the powers at the
+nodes, subtraction gives
+\begin{equation}\label{eq:fold-residuals}
+ \dot F=-\mathcal D_t(Q),\qquad
+ \dot J=-\mathcal D_t\bigl((z+\textstyle\sum_i x_i)Q\bigr).
+\end{equation}
+These are pointwise identities. We choose the remainder anew at
+each point of the curve.
+
+\subsection{Making a turn with two short steps}
+
+First take $n=2$ and $(x_1,x_2)=(1,2)$. Then
+$\mathcal D_t(Q)=4-24t/11$ vanishes at $t_0=11/6$.
+We can add any number of long steps and keep this zero by a
+small adjustment of $t$. The question is whether it remains a
+simple zero when the steps themselves move.
+
+At the proposed base point keep $x_1=1$, $x_2=2$ and set
+$x_i=\lambda_i/\varepsilon$ for $i\ge3$, with fixed strictly
+increasing positive $\lambda_i$ and small $\varepsilon>0$. Write
+\[
+ q(z)=(z-x_1)(z-x_2),\quad S(z)=\prod_{i=3}^n(1-z/x_i),
+ \quad R=qS,\quad Q=A R,\quad A=\prod_{i=3}^n(-x_i).
+\]
+Empty products are one. With the nodes prescribed in this way,
+$\mathcal D_t(R)$ is polynomial in $(\varepsilon,t)$.
+At $(0,t_0)$ it vanishes and its partial derivative in $t$
+is $-24/11$. The implicit function theorem gives a nearby
+$t_\varepsilon$ with $\mathcal D_{t_\varepsilon}(R)=0$. Also
+$\mathcal D_{t_\varepsilon}(zR)\to\mathcal D_{t_0}(zq)=12$.
+Taking $s=6$ places these base points in the open chamber.
+
+Now follow the curve of fixed observations through each base point.
+Evaluate all derivatives there. As $\varepsilon$ tends to zero,
+$\ell_1,\ell_2$ tend coefficientwise to $2-z,z-1$, so
+$\dot x_1\to4$ and $\dot x_2\to-1$. For $i\ge3$ omit the
+$i$th factor of $S$ to form $S_i$. Since $\mathcal D_t(qS)=0$,
+\[
+ \dot x_i=\frac{\mathcal D_t(qS_i)}{x_i q(x_i)S_i(x_i)}
+         =\frac{\mathcal D_t(zqS_i)}{x_i^2 q(x_i)S_i(x_i)}.
+\]
+Here $S_i(x_i)=\prod_{j\ge3,\,j\ne i}(1-\lambda_i/\lambda_j)$
+is a nonzero constant. The last numerator tends to $12$.
+Thus each of these velocities is nonzero for small $\varepsilon$,
+although it is $O(\varepsilon^4)$. Differentiating the factors of
+$S$ now gives $\dot S\to0$ coefficientwise. In particular,
+\[
+ \frac{d}{dt}\mathcal D_t(R)
+ =(\partial_t\mathcal D_t)(R)+\mathcal D_t(\dot R)
+ \longrightarrow -\frac{24}{11}
+   +\mathcal D_{t_0}\bigl(-4(z-2)+(z-1)\bigr)=\frac{130}{11}.
+\]
+For $n=2$ the limiting values hold exactly. In differentiating
+$\mathcal D_t(Q)$ the term with $\dot A$ vanishes at the base point.
+Hence \eqref{eq:fold-residuals} gives $\dot F=0$, $\ddot F\ne0$
+and $\dot J\ne0$ at a finite point for every $n\ge2$.
+
+\subsection{Opening the two branches}
+
+Fix such a point and call its noise parameter $\tau$.
+Analyticity gives
+\[
+ F(t)-F(\tau)=\tfrac12\ddot F(\tau)(t-\tau)^2 b(t),
+ \qquad b(\tau)=1 .
+\]
+The coordinate $r=(t-\tau)\sqrt{b(t)}$ has derivative one at
+$\tau$. The values $r=\pm h$ for small $h>0$ give the same $F$.
+Subtracting the negative branch from the positive one gives
+\begin{equation}\label{eq:fold-branches}
+ \Delta x_i=2h\dot x_i(\tau)+O(h^3),\qquad
+ \Delta J=2h\dot J(\tau)+O(h^3),\qquad
+ \Delta t=2h+O(h^3).
+\end{equation}
+The slopes are nonzero. Each length changes, and distinct nodes
+remain separated by their original gaps up to a vanishing error.
+Thus the two lists share no length. The first differing raw moment
+has difference $((n+3)!)^2(n+3)b_{n+3}\Delta J$ by triangularity.
+
+At either point $\dot F\ne0$. The first $n+2$ observations thus
+have invertible Jacobian there, also in raw moments. Choose disjoint
+inverse neighborhoods and intersect their open images about the
+common data. Shrinking this intersection preserves the strict
+inequalities and the difference at order $n+3$. This proves
+Theorem~\ref{thm:fold}.

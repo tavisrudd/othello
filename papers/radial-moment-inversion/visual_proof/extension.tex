@@ -1,0 +1,169 @@
+\plate{9}{LONGER WALKS}{If the anisotropy were known, what else could vary?}
+{Allow $n\ge2$ steps and put $d=n+3$. Given $m_j=\E H^j$ through order $d$, compute the transformed moments $Y_j$ as on plate 1.}
+\begin{panel}
+\sub{The product stops at degree $n$}{local argument}
+Try an anisotropy $t=(v-w)^2/4$. Subtract its contribution $c_j(t)$
+from $Y_j$ for $j\ge2$ as in Section 2. For a trial sum of squared
+lengths $q$ form the series through degree $d$ of
+\[
+  \exp\left(-qz-\sum_{j=2}^d (Y_j-c_j(t))z^j\right).
+\]
+At the true pair the logarithm is that of $\prod_i(1-x_i z)$.
+\begin{fig}
+\foreach \x/\j/\v in {1/0/1,3/1/{-q},5/2/{+},7/3/{-},9/4/0,11/5/0}{
+  \node at (\x,4.8) {$z^{\j}$};
+  \node at (\x,3.5) {$\v$};}
+\node at (1,2.3) {$1$};\node at (3,2.3) {$-q-u$};
+\foreach \x/\v in {5/{+},7/{-},9/{+},11/{-}}{\node[red] at (\x,2.3) {$\v$};}
+\node at (6,1.05) {coefficient signs for three positive steps};
+\draw[solidline] (.4,4.15)--(11.6,4.15);
+\end{fig}
+\captionline{The first six coefficients at the true sum. Below, increase the trial sum by
+$u>0$. Multiplication by $e^{-uz}$ fills every vacant place.}
+\skipline
+At degree $d$ every nonzero product term has sign $(-1)^d$.
+The constant term alone contributes $(-u)^d/d!$. Hence the true
+$q$ is the largest real root of the degree-$d$ coefficient as a
+polynomial in $q$, even when some steps vanish.
+\end{panel}\hfill
+\begin{panel}
+\sub{What if $t$ is also missing?}{from the paper}
+Once $q$ is fixed, factoring the product recovers the positive
+squared lengths. Pad with zeros and use $s=Y_1-q$ for the noise
+trace. Section 6 eliminates $q$ to list the possible $t>0$
+using a nonzero polynomial of degree at most $\binom d2$.
+Check $t=0$ separately.
+\begin{fig}
+\foreach \x/\lab in {1.5/{n},5.6/{n+3},10.2/{n+3+2K}}{
+ \node at (\x,4.65) {$\lab$};}
+\foreach \y/\nn/\leftnum/\rightnum in {3.45/8/11/15,2.3/14/17/21,1.15/15/18/24}{
+ \node at (1.5,\y) {$\nn$};
+ \node[blue] at (5.6,\y) {$\leftnum$};
+ \node[red] at (10.2,\y) {$\rightnum$};}
+\draw[solidline] (.35,4.05)--(11.65,4.05);
+\end{fig}
+\captionline{Number of steps, moments for a list, and a sufficient count
+for uniqueness from Section 5. Take $K$ least with $4^K\ge n+2$.}
+\skipline
+At $n=8$, eleven exact moments leave at most $1+\binom{11}2=56$
+candidates. Fifteen suffice to identify the walk. The table gives
+upper bounds, leaving the exact count above seven open.
+\skipline
+For two through seven steps the sign argument on plate 7 already
+gives uniqueness from $d$ moments.
+\end{panel}
+\takeaway{Each trial anisotropy gives at most one fit. How much can we learn without measuring high powers?}
+
+\plate{10}{BOUNDED READINGS}{Can the next question depend on the last answer?}
+{Use a bounded parameter box. A reading at $z>0$ returns $R(z)=\E[z/(z+H)]$. Each observation contributes a number between zero and one.}
+\begin{panel}
+\sub{Replace every moment}{from the paper}
+Take $2\le n\le7$, $d=n+3$. Compare two walks and write
+$\delta=\max_{1\le j\le d}|\Delta m_j|$. Section 7 proves
+\[
+ \Delta R(z)=\sum_{j=1}^d(-1/z)^j\Delta m_j
+                +O(\delta z^{-d-1}),\qquad z\ge1.
+\]
+Evaluate at $z_i=Sa_i$ with $d$ distinct positive $a_i$.
+\begin{fig}
+\node at (6,4.8) {The first and last rows at $b_i=-1/a_i$};
+\node at (6,2.8) {$\displaystyle
+\begin{pmatrix}b_1&b_1^2&\cdots&b_1^d\\
+\vdots&\vdots&&\vdots\\ b_d&b_d^2&\cdots&b_d^d\end{pmatrix}
+\begin{pmatrix} S^{-1}\Delta m_1\\ S^{-2}\Delta m_2\\ \vdots\\ S^{-d}\Delta m_d\end{pmatrix}$};
+\node[blue] at (6,.62) {Divide row $i$ by $b_i$ to see the Vandermonde matrix.};
+\end{fig}
+\captionline{The product gives the polynomial part of the reading
+differences. The matrix stays fixed as $S$ grows.}
+\skipline
+Invert and multiply coordinate $j$ by $S^j$. Even the last
+coordinate has error $O(\delta/S)$. For large enough fixed $S$
+this is below $\delta/2$ when $\delta>0$. Equal readings would
+therefore force equal moments. The factor $\delta$ in the
+remainder protects this argument for arbitrarily close fits.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep one input fixed}{local argument}
+Assume the box contains a relative neighborhood of zero. A
+deterministic rule may interleave positive settings with requests
+for the next moment, starting at order one. Run the rule on the
+fixed input $A$ of Section 8 for at most $n+2$ queries.
+\begin{fig}
+\foreach \x/\lab in {2.9/{R(z_1)},5.6/{m_1},8.3/{R(z_2)},11/{m_2}}{
+ \node at (\x,4.72) {$\lab$};
+ \draw[secondary,densely dotted] (\x,1.12)--(\x,3.58);}
+\foreach \y/\model/\style in {3.45/A/solidline,1.26/B/other}{
+ \node at (.6,\y) {$\model$};
+ \draw[\style] (1.3,\y)--(11.4,\y);
+ \foreach \x in {2.9,5.6,8.3,11}\fill[ink] (\x,\y) circle(2pt);}
+\node[fill=white,inner sep=3pt] at (6.8,2.35) {the replies agree at every column};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad One possible list for $n=2$.
+The second setting can depend on both earlier answers.}
+\skipline
+Section 8 supplies a different input $B$ matching every reply
+on the resulting list. Only $B$ may depend on the list. With
+identical replies so far the rule asks the same question next.
+By induction it also stops with the same decision.
+\skipline
+This obstruction holds for all $n\ge2$. It concerns exact replies
+and leaves arbitrary isolated moment orders outside the model.
+\end{panel}
+\takeaway{For $2\le n\le7$ on a box containing a relative neighborhood of zero, deterministic adaptive rules need $n+3$ readings.}
+
+\plate{11}{SAMPLING}{How fast does estimation error fall with sample size?}
+{Let $2\le n\le7$ and $d=n+3$. Observe $N$ independent squared distances on a bounded parameter box containing a relative neighborhood of zero.}
+\begin{panel}
+\sub{Use the same draws each time}{local argument}
+Average each of the $d$ bounded readings on plate 10 over all
+$N$ draws. Write $e_i$ for the resulting errors. Since each
+summand lies in $[0,1]$,
+\[
+ \E\max_i |e_i|^2\le\sum_i\E |e_i|^2\le d/(4N).
+\]
+No independence between the readings is needed.
+\begin{fig}
+\draw[axis] (1,1.05)--(11.5,1.05);
+\draw[axis] (1,1.05)--(1,5);
+\draw[solidline] (1,1.05)--(9,5.05);
+\draw[other] (1,1.05)--(9,1.71667);
+\node[blue,anchor=west] at (1.24,4.0) {reading error, slope $1/2$};
+\node[anchor=west] at (5.85,2.19) {parameter error, slope $1/12$};
+\node at (6,.49) {$\log N$};
+\node[anchor=west] at (1.18,4.67) {$-\log$ error};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Three steps. The slopes show
+power laws only. Constants are omitted and the intercepts are arbitrary.}
+\skipline
+Fit the readings to within $N^{-1/2}$ of the smallest discrepancy.
+Section 9 gives a measurable choice. The triangle inequality bounds
+the reading error by $2\max_i|e_i|+N^{-1/2}$. The inverse exponent
+$1/d$ and Jensen's inequality give expected parameter error at most
+a constant times $N^{-1/(2d)}$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Could the raw data do better?}{from the paper}
+Use the two walks of Section 3 agreeing through order $d-1$.
+Scale each endpoint by $\sqrt\rho$ as on plate 8, then add
+independent Gaussian noise with covariance $\eta I_2$ for small
+fixed $\eta>0$. Parameter separation remains proportional to $\rho$.
+\begin{fig}
+\foreach \x/\j/\v in {1.3/1/0,3.7/2/0,6/{d-1}/0,8.6/d/{c\rho^{2d}},11/{d+1}/{\cdots}}{
+ \node at (\x,4.55) {$\j$};\node at (\x,3.3) {$\v$};}
+\node at (4.83,4.55) {$\cdots$};
+\draw[solidline] (.35,3.95)--(11.65,3.95);
+\node at (6,1.86) {Contribution at order $j$};
+\node at (6,.86) {$\displaystyle
+ (\rho/(2\eta))^{2j}(\Delta m_j)^2/(j!)^2$};
+\end{fig}
+\captionline{Section 9 sums these terms for the squared density difference
+relative to a unit exponential law after rescaling. Here $c>0$.}
+\skipline
+The second relative density is at least $1/2$ for small $\rho$ (Section 9), so the one-draw chi-square divergence is $O(\rho^{2d})$. Independence
+raises one plus this divergence to the power $N$. Choose
+$\rho=c_0N^{-1/(2d)}$ with $c_0$ small. Total variation stays
+below $1/2$, so even a test using all draws has sum of error
+probabilities at least $1/2$. A wrong nearest-fit decision costs
+at least half the parameter separation.
+\end{panel}
+\takeaway{The minimax expected maximum-coordinate error has order $N^{-1/(2d)}$. For three steps the exponent is $1/12$.}

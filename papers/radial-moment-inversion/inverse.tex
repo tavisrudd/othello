@@ -1,0 +1,158 @@
+\section{Reconstruction from one polynomial in the noise parameter}\label{sec:inverse}
+
+If we knew $t$ and the total squared step length $q=\sum_i x_i$,
+we could read off the step polynomial from the logarithm.
+The missing high coefficients of that polynomial let us eliminate
+both unknowns. We first show that $q$ has only one possible value
+at each $t$. We then locate the possible values of $t$ by counting
+distinct roots.
+
+\begin{theorem}\label{thm:list}
+Let $n\ge2$ and $d=n+3$. From the first $d$ moments one can form
+a nonzero univariate polynomial of degree at most $\binom d2$
+whose roots include every compatible $t>0$. Each $t\ge0$ admits
+at most one compatible $\theta$. The full list of at most
+$1+\binom d2$ answers can be recovered by univariate root isolation
+and exact arithmetic and comparisons for rational data.
+\end{theorem}
+
+\subsection{The largest real root determines the sum of squared lengths}
+
+With the observations fixed, define $H_j(q,t)$ through degree $d$ by
+\[
+ \sum_{j=0}^d H_j(q,t)z^j
+ \equiv \exp\left(-qz-\sum_{j=2}^d (Y_j-c_j(t))z^j\right)
+ \pmod {z^{d+1}} .
+\]
+Giving $q$ weight one and $t$ weight two, we see that $H_j$ has
+weighted degree at most $j$. Its leading term in $q$ is $(-q)^j/j!$
+and $\partial_q H_j=-H_{j-1}$ for $j\ge1$.
+
+Suppose the data come from $r$ positive squared lengths, denoted
+here by $x_1,\ldots,x_r$ with repetitions. At the true $(q,t)$
+the exponent is the logarithm of $\prod_{i=1}^r(1-x_i z)$
+through degree $d$. Hence $H_r\ne0$ and $H_j=0$ for $r<j\le d$,
+including the case $r=0$ with $H_0=1$. The derivative identity gives
+$q$ multiplicity exactly $d-r\ge3$ in the monic polynomial
+\[
+ F(q,t)=(-1)^d d!\,H_d(q,t).
+\]
+It is the largest real root. Increasing $q$ by $u>0$ multiplies
+the product by $\exp(-uz)$ through degree $d$. Every nonzero
+contribution at degree $d$ has sign $(-1)^d$ and the contribution
+from the constant term of the product is nonzero.
+
+\subsection{Why the multiplicity must change}
+
+For $t>0$ we claim that the functional in \eqref{eq:fold-functional}
+satisfies
+\begin{equation}\label{eq:inverse-pair}
+ \bigl(\mathcal D_t(Q),\mathcal D_t(zQ)\bigr)\ne(0,0),
+ \qquad Q(z)=\prod_{i=1}^r(z-x_i).
+\end{equation}
+To see this, put $p=r+1$ and consider the binary form
+$B(X,Y)=\mathcal D_t((X+Yz)^p)$.
+With the scale $\alpha$ of \eqref{eq:scales}, the rescaled form
+$\alpha B(X,\sqrt{\alpha/t}\,Y)$ differs from
+$\operatorname{Re}\bigl((X+iY)^p\bigr)$ by at most $3/5$ on the unit circle.
+
+Indeed the multiplier on the term containing $Y^{2j}$ in the
+real part is $\alpha^{j+1}a_{j+1}/a_{2j+2}$. Use the finite
+scale expansion leading to \eqref{eq:scales} before taking its
+limit. A signed correction with base $v$ contributes, up to sign,
+\[
+ v\operatorname{Re}\bigl((X+i\sqrt v\,Y)^p\bigr),
+\]
+of absolute value at most $v$ since $0\le v\le1$. The sum of
+these bounds has upper limit at most $3/5$ by the estimate
+at index one. The forms converge coefficientwise, which proves
+the assertion.
+
+At angles $j\pi/p$ for $0\le j\le p$ the comparison function
+takes alternating values $1,-1$. Each intervening open arc has
+a zero of the rescaled form. This accounts for $p$ distinct
+real projective roots, a property preserved on undoing the
+rescaling. Apply Lemma~\ref{lem:rolle} successively in the
+directions $(-x_i,1)$. The resulting nonzero linear form is
+\[
+ p!\bigl(X\mathcal D_t(Q)+Y\mathcal D_t(zQ)\bigr),
+\]
+proving \eqref{eq:inverse-pair} even when some directions repeat.
+For $r=0$ the original form is already linear.
+
+Now differentiate the defining exponential in $t$ at fixed $q$.
+The derivative of its exponent has coefficient
+$-\mathcal D_t(z^{j-2})$ at degree $j\ge2$.
+Since $Q(z)=\sum_{i=0}^r H_i z^{r-i}$ at the physical point,
+convolution gives
+\[
+ \partial_t H_{r+2}=-\mathcal D_t(Q),\qquad
+ \partial_t H_{r+3}=-\mathcal D_t(zQ).
+\]
+Both $q$ derivatives vanish there. If the root continued
+differentiably in $t$ with multiplicity $d-r$, the two coefficients
+$H_{r+2}$ and $H_{r+3}$ would vanish along the branch by repeated
+$q$ differentiation of $F$. Their $t$ derivatives would then
+both vanish at the point, contrary to \eqref{eq:inverse-pair}.
+
+\subsection{Detecting a drop in the number of roots}
+
+An ordinary discriminant test would need separate justification
+if the discriminant vanished identically. Instead compute the Newton
+sums $P_j(t)$ of the $d$ complex roots of $F(\cdot,t)$ counted
+with multiplicity, starting with $P_0=d$. Form
+\[
+ D_h(t)=\det\bigl(P_{i+j}(t)\bigr)_{0\le i,j<h},
+ \qquad 1\le h\le d.
+\]
+The coefficient of $q^{d-i}$ in $F$ has degree at most
+$\lfloor i/2\rfloor$ in $t$. Newton's identities give
+$\deg_t P_j\le\lfloor j/2\rfloor$ inductively. Each determinant
+term thus has degree at most $\sum_{i=0}^{h-1}i=\binom h2$.
+
+Choose the largest $h$ for which $D_h$ is a nonzero polynomial.
+Such an index exists since $D_1=d$. At any fixed $t$ with $k$
+distinct complex roots $\rho_\ell$ of multiplicities $e_\ell$,
+the matrix for $D_j$ factors as
+\[
+ V\operatorname{diag}(e_1,\ldots,e_k)V^{\mathsf T},
+ \qquad V=(\rho_\ell^i)_{0\le i<j,\,1\le\ell\le k}.
+\]
+It has zero determinant for $j>k$ and nonzero determinant for
+$j=k$ by the Vandermonde formula. Thus $k\le h$ with equality
+exactly when $D_h(t)\ne0$.
+
+Where $D_h(t)\ne0$ the distinct count stays constant locally.
+Draw disjoint small disks around the roots. By continuity each
+disk retains its total multiplicity, so each contains just one
+distinct root for all nearby parameters. For real $t$ a real
+root stays real by conjugation. If its multiplicity is $e$,
+it varies differentiably by the implicit function theorem applied
+to $\partial_q^{e-1}F$. We have just excluded this persistence
+at a compatible $t>0$. Consequently $D_h$ vanishes at every
+such $t$.
+
+\subsection{Testing the candidates}
+
+Isolate the positive real roots of $D_h$ and add $t=0$ separately.
+This last case includes isotropic noise of any variance.
+For each candidate take the largest real root $q$ of $F(\cdot,t)$.
+Discard the candidate if there is no such root, if $q<0$, or if
+$s=Y_1-q<2\sqrt t$. Require $H_j=0$ for $n<j\le d$ and take the
+roots of
+\[
+ X^n+H_1X^{n-1}+\cdots+H_n.
+\]
+Require $n$ nonnegative real roots counted with multiplicity.
+Sort them, retain the zeros, and set $w=s/2-\sqrt t$ and
+$v=s/2+\sqrt t$. Recompute all supplied moments from these
+parameters and keep exactly the matches.
+
+The product identity ensures every compatible list survives.
+The final check ensures every survivor is compatible. With
+rational input all the polynomial operations and root tests
+can be performed in successive real algebraic extensions.
+This proves Theorem~\ref{thm:list}. For $2\le n\le7$ at most one
+list survives by Theorem~\ref{thm:main}. The bound counts candidates
+only. The high multiplicity of the desired root makes direct
+floating point root finding delicate.

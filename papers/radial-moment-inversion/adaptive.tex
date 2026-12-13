@@ -1,0 +1,178 @@
+\section{Why choosing settings adaptively cannot save a reading}\label{sec:adaptive}
+
+We prove the lower bound in Theorem~\ref{thm:settings} for every
+$n\ge2$. Fix a box containing a relative neighborhood of zero.
+There is one interior parameter vector $\theta_A$ and a number
+$\epsilon>0$ with the following property. For every list of at most
+$n+2$ readings consisting of a moment prefix and positive settings,
+some $\theta_B$ in the box at distance at least $\epsilon$ from
+$\theta_A$ gives exactly the same replies. Only $\theta_B$ may
+depend on the list.
+
+A deterministic rule run at $\theta_A$ produces such a list if
+it stops within $n+2$ queries. Induction on its replies shows that
+it follows the same decisions and stops with the same answer at
+$\theta_B$. This argument allows the rule to interleave the two
+kinds of queries and to depend discontinuously on earlier answers.
+The moment queries must start at order one and proceed in order.
+The argument gives no bound for arbitrary isolated moment orders
+or for rules allowed a probability of failure on each input.
+
+The difficulty is uniformity. A rule can choose nearly coincident
+settings or approach either end of the positive axis. We add the
+same independent Gaussian to two scaled walks. It converts every
+setting into an integral on a single compact interval. Zeros of
+the interpolation error will replace the unknown settings by nodes
+in that interval.
+
+\subsection{Interpolation from integral data}
+
+Fix $\nu>0$ and write
+\[
+ Q_*=\frac1{2\nu},\qquad q(t)=\frac{t}{1+2\nu t},\qquad
+ \mathcal A_z g=\int_0^\infty \frac{e^{-zt}}{1+2\nu t}\,g(q(t))\,dt
+ \quad(z>0).
+\]
+\begin{lemma}\label{lem:adaptive-interpolation}
+Take integers $p\ge1$ and $0\le k\le p$ and any $p-k$ distinct
+positive settings. For a real $g\in C^p[0,Q_*]$ with $g(0)=0$,
+there is a unique polynomial $\Pi g$ of degree at most $p$
+with zero constant term matching $g^{(j)}(0)$ for $1\le j\le k$
+and $\mathcal A_z g$ at every chosen setting. Its coefficient norm
+satisfies
+\[
+ \|\Pi g\|_1\le C_{p,Q_*}\|g\|_{C^p[0,Q_*]}
+\]
+independently of the settings.
+\end{lemma}
+
+\begin{proof}
+Any continuous nonzero residual $u$ with all the integrals zero
+must change sign at least $p-k$ times in $(0,Q_*)$.
+Otherwise let $r<p-k$ be its number of sign changes.
+In the $t$ variable choose one separating zero of $u(q(t))$
+at each change, using a point of a zero interval when needed.
+A nontrivial linear combination of $r+1$ of the exponentials
+$e^{-zt}$ can be made zero at these $r$ points.
+
+Such a combination has at most $r$ zeros counting multiplicities.
+Indeed, divide by one exponential with nonzero coefficient and
+differentiate. The remaining terms have distinct exponents and
+nonzero coefficients if present. Induction starting with a single
+term and Rolle's theorem give the zero bound and exclude an
+identically vanishing combination. Thus the prescribed zeros are
+simple and there are no others. Orient the combination to agree
+in sign with $u(q(t))$ wherever both are nonzero. The integral
+of their product against $dt/(1+2\nu t)$ is positive, a contradiction.
+
+A polynomial in the kernel of the interpolation conditions already
+has a zero of multiplicity at least $k+1$ at zero. The additional
+$p-k$ interior zeros force it to vanish. The system is square, so
+$\Pi$ exists and is linear. Unless $g=\Pi g$, apply the same argument
+to $g-\Pi g$. The polynomial interpolates $g$ at zero with
+multiplicity $k+1$ and at $p-k$ distinct interior nodes. In Newton
+form its coefficient of order $j$ is bounded by
+$\|g^{(j)}\|_\infty/j!$ by repeated Rolle, also for repeated nodes.
+The products of $j$ linear factors have coefficient norm at most
+$(1+Q_*)^j$. This proves the bound, which also holds directly by
+Taylor expansion when $g=\Pi g$.
+\end{proof}
+
+The estimate controls interpolation of a smooth function. It gives
+no uniform control over independent errors in closely spaced readings.
+
+\subsection{One fixed input for all lists}
+
+Set $p=n+2$. Take two distinct regular fits with common moment
+vector $\mu=(m_1,\ldots,m_p)$ from Theorem~\ref{thm:fold}.
+Keep the first fit fixed. Parametrize a neighborhood of the second
+by its moment vector $\xi$ on a small closed ball about $\mu$.
+The inverse function theorem lets us take this whole chart in the
+strict positive chamber, at positive distance from the first fit.
+
+For either original planar sum $Y$, with $H=\|Y\|^2$, use the
+modified sum
+\[
+ \sqrt{\rho}\,Y+Z,\qquad Z\sim N(0,\nu I_2)
+\]
+with $Z$ independent. Squared lengths are multiplied by $\rho$,
+and each covariance eigenvalue $\sigma$ becomes $\nu+\rho\sigma$.
+Choose $\nu>0$ small and then $\rho>0$ sufficiently small to put
+all these inputs inside the box. The modified first fit will be
+$\theta_A$. We must choose $\rho$ before seeing the list.
+
+Conditionally on $Y$, completing the square gives
+\begin{equation}\label{eq:adaptive-smoothing}
+ \E\!\left[e^{-t\|\sqrt{\rho}\,Y+Z\|^2}\mid Y\right]
+ =\frac{\exp(-\rho q(t)H)}{1+2\nu t}\qquad(t\ge0).
+\end{equation}
+Write $g_\xi(x)=\E_\xi e^{-\rho xH}-\E_\mu e^{-\rho xH}$, with
+$\E_\mu$ referring to the fixed first fit. Integrate
+\eqref{eq:adaptive-smoothing} against $ze^{-zt}\,dt$ to see that
+the difference of the modified readings at $z$ is $z\mathcal A_z g_\xi$.
+Because $q(0)=0$ and $q'(0)=1$, the first $k$ modified moments
+match exactly when $g_\xi^{(j)}(0)=(-\rho)^j(\xi_j-\mu_j)$ vanishes for
+$1\le j\le k$. Indeed the multiplier in \eqref{eq:adaptive-smoothing}
+equals one at zero and composition preserves the first nonzero
+Taylor order.
+
+Discard repeated settings and pad a short list by fresh positive
+settings until there are $p-k$ of them. Matching the padded list
+is equivalent to $\Pi g_\xi=0$ by Lemma~\ref{lem:adaptive-interpolation}.
+On our fixed ball, uniformly for $0<\rho\le1$,
+\begin{align*}
+ g_\xi(x)&=\sum_{j=1}^p\frac{(-\rho)^j}{j!}(\xi_j-\mu_j)x^j+E(x,\xi),\\
+ \|E\|_{C^p_x}+\|\partial_\xi E\|_{C^p_x}&\le C\rho^{p+1}.
+\end{align*}
+For this expansion couple the walks by common directions and
+standard normals in a principal frame. On the compact interior
+chart $H$ and its first derivatives in $\xi$ are bounded by a constant
+times one plus the squared norm of the standard normal vector.
+Taylor expansion in $\rho$ with integral remainder is therefore
+valid also after at most $p$ derivatives in $x$ and one in $\xi$.
+All differentiated integrands are bounded by an integrable polynomial
+in the Gaussian norm since $0\le x\le Q_*$ and $\rho\ge0$.
+
+Apply $\Pi$ and multiply the coefficient of $x^j$ by $j!/(-\rho)^j$
+for each $1\le j\le p$. The resulting vector equals
+\[
+ \xi-\mu+e_\rho(\xi),\qquad \|e_\rho\|_{C^1}\le C'\rho .
+\]
+Indeed $\Pi$ fixes the polynomial part, and for each fixed list its
+bounded linear action commutes with differentiation in $\xi$.
+The constant $C'$ works for every list and every $k$. Choose
+$\rho$ once so that $\xi\mapsto\mu-e_\rho(\xi)$ maps the closed ball
+into itself and is a contraction. Its fixed point gives the required
+second fit for the list. After modification its distance from
+$\theta_A$ is at least $\rho$ times the original distance from the
+first fit to the compact chart. This proves the uniform separation.
+
+\subsection{Any distinct settings after sufficient attenuation}
+
+For $2\le n\le7$ the same interpolation estimate has a converse
+on the modified family. Fix $\nu>0$ and let the original models
+vary over a bounded box. For sufficiently small $\rho>0$, chosen
+independently of the settings, any $d=n+3$ distinct positive
+settings identify the model after \eqref{eq:adaptive-smoothing}.
+A prefix of $k$ moments may again replace $k$ settings.
+
+To see this, use the difference $\Delta\mathcal L$ in
+\eqref{eq:laplace-comparison}, with $\delta$ the maximum difference
+of the first $d$ original moments. Its derivatives through order
+$d+1$ are $O(\delta)$ near zero. Indeed, in the contour argument
+subtract the Taylor polynomial of $\Delta B$ through degree $d+1$.
+Its coefficients are $O(\delta)$ by \eqref{eq:frequency-comparison}.
+The $j$th derivative in $q$ of the Laplace kernel is
+$q^{-1-j}e^{-\zeta/q}$ times a polynomial in $\zeta/q$.
+The remainder on the short segment contributes
+$O(\delta q^{d+2-j})$ after integration, while the displaced
+tail is exponentially small times $\delta$. The derivatives extend
+to zero by finiteness of the moments.
+
+Thus $\Delta\mathcal L(\rho x)$ differs from its degree $d$ Taylor
+polynomial at zero by $O(\delta\rho^{d+1})$ in $C^d[0,Q_*]$,
+by Taylor expansion of each derivative. If the readings match,
+apply Lemma~\ref{lem:adaptive-interpolation} with $p=d$ and rescale
+the coefficients as above to get $\delta\le C\rho\delta$.
+For small $\rho$ this implies $\delta=0$, so
+Theorem~\ref{thm:main} gives equality of the original parameters.
