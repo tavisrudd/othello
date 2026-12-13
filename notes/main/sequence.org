@@ -3,9 +3,9 @@
 * First release priority · Ergodis, the algorithms and their mathematics
 
 13 December · [[file:../C1480/2026-12-13-approximation-export.org][Three new local exports and one disclosure refresh]]
-plus [[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]] bring the portfolio to 61 manuscripts
-in 57 repositories across nine areas. Four new v0.1.0 mirrors,
-one v0.3.1 refresh. The four new GitHub pages returned 404 and
+plus [[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]] and [[file:../C1480/2026-12-13-balanced-export.org][balanced-trace-decoding]] bring the portfolio
+to 62 manuscripts in 58 repositories across nine areas. Five new
+v0.1.0 mirrors, one v0.3.1 refresh. The five new GitHub pages returned 404 and
 Zenodo gave no matching repository records. Recheck destinations
 before public distribution. No remote writes.
 
@@ -115,8 +115,8 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
 Resume [[file:../C1540/index.org][C1540]] with the [[file:../C1534/ml.org][cache receipt model]]. Hold the report budget
 fixed and vary when the planner learns the outcome. Follow with
 [[file:../C1547/index.org][C1547]] on shared prediction errors. The [[file:../C1515/index.org][balanced-trace-decoding]]
-manuscript and [[file:../C1515/visual_proof/matchings.pdf][thirteen-plate guide]] passed [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][independent review]].
-For the four local exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
+manuscript and [[file:../../papers/balanced-trace-decoding/visual_proof/matchings.pdf][thirteen-plate guide]] passed [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][independent review]].
+For the four earlier exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
 [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]], [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and
 [[file:../C1509/2026-12-13-review.org][attention-subset-cost]]. The [[file:../../papers/radial-moment-inversion/visual_proof/radial.pdf][eleven-plate radial guide]] uses threshold one.
 The [[file:../C1511/direct.org][algebraic pair]] uses 1/2. Keep the [[file:../C1510/2026-12-13-high-accuracy.org][high-accuracy extension]] separate.
