@@ -91,8 +91,11 @@ public release is assumed. No packet scripts supplied evidence here.
   matrices make every deterministic output automaton a linear
   representation. Hence the linear minimum does give a state lower
   bound. Named S_m explicitly and linked its modulo-eight control.
-  The added nine-state check below is an author-side consequence
-  after review. It was not in the frozen referee input.
+  The added nine-state check was outside that frozen review.
+  [[file:fable-nine.org][Independent follow-up]] at c96321e8c accepted the argument with
+  padded inputs and the least significant digit first. The two by two
+  minor of determinant 2 modulo 8 independently excludes dimension
+  one. This counts ring coordinates separately from output states.
 - Both assessments support separating the two questions. Neither
   proof review substitutes for a first manuscript review.
 - [[file:astra-guide.org][Astra’s independent guide retelling]] at de03752d5 checked
