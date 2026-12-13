@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1520
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested five cycles of ranking information value, probing and reranking potential impact
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:07]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 08:15]
+  Note: Five ranked probe rounds complete. Four replay bundles pass. Keep attention first, require independent teacher evidence.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Five rounds of evidence-driven probes across the eight algorithm leads
 
 Private in notes/C1520/. Five decisions in order, rerank the eight after each probe and preserve negative results. No Ergodis or demo edits.
 
-* TODO Five rounds of evidence-driven probes across the eight algorithm leads
+* DONE Five rounds of evidence-driven probes across the eight algorithm leads
 :PROPERTIES:
 :ID: org:01a26ff1-f8d9-74c0-8209-c2e4067582bf
 :ADDED: [2026-12-13 Sun 08:07]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 08:15] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Start from [[file:../C1519/2026-12-13-verdict.org][C1519]], [[file:../C1517/algorithms.org][the external proposals]] and [[file:../C1516/opportunities.org][the transfer leads]].
