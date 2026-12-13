@@ -511,3 +511,9 @@ id = "symplectic_graph_reconstruction"
 dir = "papers/symplectic-graph-reconstruction"
 main = "main.tex"
 lane = "gem-mining"
+
+[[paper]]
+id = "punctured_conic_reconstruction"
+dir = "papers/punctured-conic-reconstruction"
+main = "main.tex"
+lane = "relconic"

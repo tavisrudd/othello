@@ -1021,3 +1021,11 @@ paper_ids = ["symplectic_graph_reconstruction"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "punctured-conic-reconstruction"
+source = "papers/punctured-conic-reconstruction"
+paper_ids = ["punctured_conic_reconstruction"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
