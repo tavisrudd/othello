@@ -272,7 +272,7 @@ Keep the tightest tolerance at repeated sites for this box and for prediction. A
 \gap
 Maximize $\hg$ in $C$ over the box, obtaining $M\ge1$ at $u$. One bounded query bounds every coordinate by the two-by-two minors. The reciprocal $1/u$ is feasible too.
 \gap
-Mix each slightly toward the interior vector $\mathbf1$. By the same lemma, interior vectors come from actual laws. The queries stay in the box. As the mixing vanishes, the targets approach $M$ and $1/M$. For worst relative error $e$ the common replies force $(1-e)M\le (1+e)/M$. Thus
+Mix each slightly toward $\mathbf1$. The section \emph{What infinity does and how to remove it} after (C1) places $\mathbf1$ in the interior and realizes every interior vector by an actual law. The queries stay in the box. As the mixing vanishes, the targets approach $M$ and $1/M$. For worst relative error $e$ the common replies force $(1-e)M\le (1+e)/M$. Thus
 \[
                  e\ge (M^2-1)/(M^2+1).
 \]
@@ -320,7 +320,7 @@ Normalize it to $-1$. Then $\hg\le\sum a_i h_i$ on $C$ and $\max_B\sum a_i h_i<M
 \end{fig}
 \captionline{All operations stay in $C$. The path may leave the box since the upper bound holds on the entire cone. Here $j$ includes the target.}
 \gap
-The coefficients stay bounded. Perturb the queries from one by $-\rho\,\mathrm{sign}(a_i)$ for fixed small $\rho>0$ using interiority. The target stays at least $1-\rho$, so
+First pass to contact. To bound the coefficients, perturb each query from one by $-\rho\,\mathrm{sign}(a_i)$ for fixed small $\rho>0$. Use interiority on distinct sites before copying a queried target. The target stays at least $1-\rho$, so
 $\rho\sum|a_i|\le M+\epsilon-1+\rho$. Take a convergent subsequence. At $u$ the limit satisfies $M\le\sum a_i u_i\le M$, giving contact.
 \gap
 Now $\sum a_i v_i-v_\ast$ starts at zero and stays nonnegative. Its right derivative gives

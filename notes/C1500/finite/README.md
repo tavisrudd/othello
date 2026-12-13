@@ -51,6 +51,10 @@ Could an adaptive policy do better than every fixed list? Follow one legal branc
 
 </details>
 
+## Check the rule on the opening pair
+
+Use the two coefficients 5/8 from the parabola bound on Plate 2. Both are positive, so the left column on Plate 6 gives each scaled reading a weight of (5/8) × (1 − 8/17) ÷ (1 − 7/25) = 125/272. Divide the scaled prediction by two to return to the raw target at 4.
+
 ## Build
 
 From this directory, run `make -C visual_proof check` for an isolated three-pass rebuild and byte comparison of the PDF and all seven page images. Run `make -C visual_proof update` to refresh them after source edits. Both use the repository's pinned TeX environment.

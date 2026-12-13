@@ -52,7 +52,7 @@ truths 3/4 and middle value 3/5+27/(10(X+4)), decreasing to 3/5.
 The graph uses X/(X+4), hence a straight segment. Both masses are
 positive and finite for each X. No mass at infinity is asserted.
 
-* Validation and pending independent read
+* Validation of the initial guide
 :PROPERTIES:
 :ID: org:01a26eed-8cd7-7298-a159-7e39dbc52f74
 :ADDED: [2026-12-13 Sun 03:23]
@@ -84,5 +84,31 @@ stay charged even when the predictor uses only the tightest one.
   page order and PDF links. Firefox loaded all thirteen images in
   the rendered README at widths 1120 and 390. Each of the six jumps
   opened at its plate from both states and returned to the strip.
-- Await an independent PDF-only retelling before editorial sign-off.
+- The initial freeze for the independent retelling was f70824ae7.
   No public index, paper, release or prior guide changed.
+
+* Reader disposition · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26ef1-9145-7478-baa3-c3317f2e11ee
+:ADDED: [2026-12-13 Sun 03:27]
+:END:
+
+[[file:astra-guide.org][Astra's unaided read of f70824ae7 and subsequent calibration]]
+accepted the private companion. The retelling recovered the limiting
+lower target, the squared contact factors and the policy's own list.
+No mathematical correction was requested.
+
+1. Plate 4 now names [[file:../cone.org::*What infinity does and how to remove it][the section after C1]] for both interiority of
+   one and realization of interior vectors.
+2. Plate 5 cues the passage to contact before the derivative. It
+   specifies that the interior perturbation uses distinct labels
+   before a queried target is copied.
+3. The [[file:README.md][README]] now links the arithmetic on Plates 2 and 6. Each scaled
+   coefficient is (5/8)(1−8/17)/(1−7/25)=125/272.
+
+Reran update and the isolated byte check. Only PNGs 5 and 6 changed.
+Inspected both in colour and grayscale. Rechecked all twelve labels,
+PDF metadata and pagination, private footers, accordion idempotence,
+relative files and page order. Firefox at 1120 and 390 pixels loaded
+all thirteen images and passed every jump and return in both initial
+states. Private acceptance only. No change to scope or release status.
