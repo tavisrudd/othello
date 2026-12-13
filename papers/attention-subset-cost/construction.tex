@@ -1,0 +1,193 @@
+\section{Building the summary and checking its cost}\label{sec:cost}
+
+The upper bound can keep its weights rational. This matters when
+a small list of originals would otherwise conceal an ever growing
+denominator.
+
+\begin{theorem}\label{thm:bits}
+Let $p$ be supplied. Suppose the keys, values and positive masses
+are dyadic with at most $b$ bits each for integer and fractional
+parts, apart from signs. For fixed $h,d$, one pass suffices to
+retain at most $(d+1)M_p$ originals after each arrival and reduce
+to at most $1+dM_p$ at the end with error at most $\delta_p$.
+The tied version uses $M_{p+1}$ throughout and error at most
+$2\delta_p$. Construction takes $N\,\mathrm{poly}(p,b,\log(2N))$
+bit operations and $\mathrm{poly}(p,b,\log(2N))$ working bits.
+These costs exclude answering a query.
+\end{theorem}
+
+\begin{proof}
+Scale moment columns by $2^{(p+1)b}$ and masses by $2^b$.
+Store the exact integer target sum and an independent list of
+columns with positive rational weights realizing it. Entries and
+target coordinates have $O((p+2)(b+1)+\log(2N))$ bits. The
+scalar degree-zero row has the same positive entry in every column.
+
+Append the incoming column with its scaled mass. If this gives
+a dependence, it is unique up to scale. Remove weights along this
+direction up to the first zero, discarding all zero entries in case
+of ties. The survivors are independent since the removed column
+with a nonzero dependence coefficient belonged to every relation.
+
+With $r$ survivors choose $r$ independent rows and solve against
+the exact target again. The solution is unique, hence unchanged.
+By the determinant formula its numerators and common denominator
+need at most
+\[
+ O\bigl(r((p+2)(b+1)+\log(2N)+\log(2r))\bigr)
+\]
+bits. A dependence on arrival follows by solving for the new column
+on the old basis and clearing denominators. The bounds also control
+pivoting. Each Schur complement entry is a bordered pivot minor
+divided by the pivot determinant, including when the bordering column
+is the target. Bounding an order-$r$ determinant by $r!$ times the
+largest entry magnitude to power $r$ gives polynomial intermediate
+lengths with reduced fractions.
+
+Finally form the ratio columns from Section~\ref{sec:finished}
+only for survivors. The needed sums over all input tokens are
+already stored, since
+\[
+ (x_i+x_j)^\alpha=\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+                        x_i^\beta x_j^{\alpha-\beta}.
+\]
+The current weights satisfy the equations by the same expansion
+and antisymmetry. Clear their common denominator once and reduce
+this short list as before, including the constant row. Its entries
+and prefix targets still have polynomial bit length. The number
+of rows is polynomial in $p$ at fixed dimension. Together these
+bounds give the claimed costs and the ratio estimate gives the
+error. In the tied case the key moments suffice without this final
+reduction.
+\end{proof}
+
+\subsection{A million records and two questions}
+
+An auditor has a completed retrieval log. Record $i$ has a score
+$x_i$ and a binary flag $v_i$ indicating disputed support for a
+claim. Raising $u$ gives more weight to the higher scores. How
+does the flagged share $A(u)$ change for $|u|\le1/2$? Does the
+auditor also have to open the passages used to support the answer?
+
+For a reproducible mathematical example take $N=2^{20}$ unit masses,
+$x_i=(2i+1-N)/N$ for $0\le i<N$. Flag a record if
+$(73i+19)\bmod257$ is below 9 in the lower half or below 27 in
+the upper half. For example each complete period in the two halves
+contributes 9 or 27 flags because 73 is invertible modulo 257.
+Each half has $2040$ full periods and eight more records.
+The first eight residues are $19,92,165,238,54,127,200,16$.
+The upper half starts eight steps later in the period, so its last
+eight residues are $89,162,235,51,124,197,13,86$. Thus at $u=0$
+the share is $(2040\cdot36+1)/2^{20}=73441/2^{20}$.
+
+\paragraph{Retain original records.}
+For arbitrary flags use degree seven in Theorem~\ref{thm:bits}.
+Sixteen originals suffice during construction and nine in the final
+summary. Interpolate the exponential at the eight Chebyshev roots
+on $[-1,1]$. The monic nodal polynomial $2^{-7}T_8$ and the
+interpolation remainder give relative error at most
+$e^2/(2^7\,8!)<1.47\cdot10^{-6}$. The ratio proof therefore
+guarantees this absolute error for the share in exact arithmetic.
+Every selected record can be inspected, with its original flag and
+its new weight. This certifies a numerical summary of supplied labels.
+It cannot establish that any label is correct.
+
+\paragraph{Why eight suffice for this particular log.}
+Only pairs with unequal flags contribute to the cleared ratio.
+Write $q$ for the fraction flagged. The two half-logs together
+contain at most $36\lceil N/514\rceil$ flags, so $q\le9/128$
+because $N$ is a multiple of 512. Use degree six instead, keeping
+fourteen records during the pass and at most eight at the end.
+The degree-zero equation makes the summary flag fraction exactly
+$q$ before rounding. An independent pair drawn from the input and
+the summary therefore disagrees with probability $2q(1-q)$.
+The absolute error of the degree-six interpolant on $[-1,1]$ is
+at most $e/(64\cdot7!)$ by the roots of $T_7$. The input
+denominator is at least one by symmetry and the summary denominator
+at least $e^{-1/2}$. Hence the share error is at most
+\[
+            \frac{2q(1-q)e^{3/2}}{64\cdot7!}<1.87\cdot10^{-6}.
+\]
+This is a sufficient size. The smallest possible support on this
+log is unknown.
+
+\paragraph{Rounding the retained weights.}
+After the exact reduction both budgets allow query evaluation on
+the grid $1/Q$ with $Q=2^{28}$. Round to nearest throughout, breaking ties to even.
+For nonnegative masses $a,b$ of
+positive total let $F(a)=\sum v_j a_j/\sum a_j$. Subtract the
+two fractions to get
+\[
+ |F(a)-F(b)|\le\frac{\sum_j|a_j-b_j|}{\sum_j a_j},
+\]
+since $|v_j-F(b)|\le1$. Rounding the normalized weights changes
+the weight vector in $\ell_1$ by at most $6/Q$ for either
+budget. Leave them unnormalized. After exact tilting the displayed
+bound costs at most $6e/Q$.
+
+Round the slider and then its product with each score. The argument
+moves by at most $1/Q$ and stays in $[-1/2,1/2]$, costing at most
+$2/Q$ in the exponential. Evaluate its degree-eight Taylor polynomial
+by Horner with nearest grid coefficients and rounded products.
+The tail costs less than $2/(2^9\,9!)<3/Q$ and geometric damping
+limits all local rounding errors together to $2/Q$. Thus each
+factor remains positive and changes by at most $7/Q$ in total.
+Accumulate the two weighted sums exactly. The same fraction bound
+costs at most $14/Q$ because each exact tilt exceeds $1/2$.
+With final rounding the added error is below $31/Q$, keeping both
+budgets within two parts per million.
+
+Horner intermediates have magnitude below three. The accumulated
+integer sums in units of $Q^{-2}$ are bounded by $4Q^2$. Generate
+the 28 fractional bits of the quotient by doubling the remainder
+and subtracting the denominator when needed. Round using the final
+remainder, breaking ties to even. This keeps integer intermediates
+below $8Q^2=2^{59}$, whereas shifting the full numerator left
+by 28 places could overflow.
+
+\clearpage
+\paragraph{Return only the share.}
+A stronger comparison than scanning the whole log at every query
+is to keep ordinary and flagged power sums through degree seven.
+The count supplies the ordinary zeroth sum. Fifteen totals remain.
+Here is a fixed-width implementation bound for any grid scores
+$x_i\in[-1,1]$ with $Qx_i$ integral, $Q=2^{28}$, and
+$1\le N\le2^{20}$.
+
+Again round to the nearest multiple of $1/Q$, with $a=1/(2Q)$.
+Form successive powers of each score with rounding after each
+multiplication. For each degree $k$ add the integer grid codes
+separately for all and for flagged records. Divide each total by
+$Nk!$ and round to an integer, giving two lists of Taylor coefficient
+codes. Evaluate both by Horner's rule at the rounded slider with
+each product rounded. Divide the two grid values and round once more.
+
+The power error is at most $ka$ by induction. The error of each
+coefficient is at most $ka/k!+a\le2a$. At $|u|\le1/2$ this
+contributes at most $4a$ per evaluation. Product rounding costs
+at most $2a$ and the slider costs at most $2a$ since the exact
+averages have derivative bounded by $e^{1/2}$. Each average therefore
+has error at most
+\[
+ E=8a+2/(256\cdot8!)<2.1\cdot10^{-7}.
+\]
+The denominator exceeds $1/2$ before approximation and the exact
+share lies in $[0,1]$. Subtracting ratios bounds the total error
+by $2E/(1/2-E)+a<10^{-6}$. This requires no lower bound on the
+flagged count.
+
+Grid powers have magnitude at most one, so totals fit within
+$2^{48}$. Compute $Nk!$ in 64 bits. The coefficients have magnitude
+at most one, and the Horner intermediates stay in $[-2,2]$ by
+induction. Raw products and the scaled dividend are bounded by
+$2Q^2=2^{57}$. Thus signed 64-bit arithmetic suffices. Rows are
+independent during construction and different slider settings can
+be evaluated together. The seven stages within one Horner evaluation
+depend on one another.
+
+If the algorithm knows the periodic input rule, each residue class
+in each half even gives a geometric series. That is another direct
+control. Any time comparison must charge construction and use the
+same access assumptions. If the auditor needs the sources, the
+fifteen totals alone cannot provide them. If the full archive is
+available, fetching from it changes the cost model again.

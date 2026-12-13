@@ -1,0 +1,230 @@
+\section{What must survive until the end?}\label{sec:stream}
+
+An input of known length $N$ now arrives in order, with positive
+unnormalized masses. An arriving token can be inspected before the
+next retention decision. Charge the peak number of eligible originals
+after any arrival, including the last. A discarded original cannot
+return, although a new identical copy can serve in its place.
+Side information is unrestricted. A policy may even know the entire
+prefix when deciding which of its tokens to retain. Only its final
+reweighted answer is tested, simultaneously on the query ball.
+
+\begin{theorem}\label{thm:stream}
+In the unrestricted value model of Theorem~\ref{thm:finished},
+the least hard cap for a deterministic policy is
+\[
+        (1+o(1))\min(N,(d+1)R).
+\]
+The same estimate holds for randomized policies required to succeed
+with probability strictly greater than $1/(d+1)$ on each fixed input.
+For tied values the leading expression is $(1+o(1))\min(N,R)$
+even for any positive success requirement. The estimates are uniform
+in $N$ as $\varepsilon\downarrow0$. A single heavy last token is
+allowed in the lower bound.
+\end{theorem}
+
+\subsection{Why a denominator can matter}
+
+Suppose the prefix is followed by a token of key zero, mass one
+and value $a$ or $b$, with $a\ne b$. With prefix sums $V,Z$ the
+two outputs differ by $(a-b)/(Z+1)$. Their Taylor coefficients
+through degree $p$ therefore determine those of $Z$, by taking a
+nonzero coordinate and inverting the series. Either output then
+determines $V$ to the same order.
+
+This observation would bind a single prefix law required to answer
+both continuations. Our policy can assign entirely different weights
+after each ending. We must force survival of the \emph{tokens} even
+under that freedom.
+
+The upper bound uses the positive reduction of He and Yu
+\cite[Theorem~21 and Corollary~22]{heyu}. Keep the scalar and
+value-weighted monomials through degree $p$, with the original total
+mass. After adding each new column, eliminate a dependence as in
+Section~\ref{sec:finished}. All sums stay exact and at most
+$(d+1)M_p$ tokens survive. These equalities imply the ratio equations
+by binomial expansion, so the same $\delta_p$ suffices at the end.
+For tied values the $M_{p+1}$ scalar rows already do both jobs.
+Use $p_+$ from Theorem~\ref{thm:finished}. The tied lower bound
+holds even with the full input in hand.
+
+\subsection{Two grids that a low-degree polynomial separates}
+
+The prefix will have $d+1$ labels. For each label there is an
+ending that forces every type outside that label to survive. Two
+different endings together require the whole prefix.
+
+We construct $(d+1)(M_p-1)$ types, each identified by its key
+and value. The key fact is that at a single degree $p$ we can
+both distinguish two grids and isolate a point \emph{within} either
+grid. Multiplying a separator by a point test would consume too
+much degree.
+
+Use indices $\mathcal I=\{\alpha\ge0:|\alpha|\le p,\ \alpha_1<p\}$
+with integer coordinates, so $n_p=|\mathcal I|=M_p-1$.
+For the first coordinate in $[0,1]$ take the $p$ roots of
+$T_p(2y-1)=1/2$ for grid A, and those of $T_p(2y-1)=-1/2$ for
+grid B, with $T_p(\cos t)=\cos(pt)$. Index increasingly from zero.
+For every other coordinate take $j/p$, $0\le j\le p$.
+Each index selects the corresponding tuple. The polynomial
+$1/2-T_p(2y_1-1)$ is zero on A and one on B. Its complement
+exchanges their roles.
+
+Each grid separately admits a polynomial of degree at most $p$
+taking value one at any prescribed node and zero on its other nodes.
+Both these cardinal polynomials and the separators have sum of
+absolute monomial coefficients at most $\exp(O_h(p))$.
+For the separators use the Chebyshev recurrence. For the cardinal
+polynomials use the Newton calculation of \eqref{eq:newton} on the
+downward closed index set $\mathcal I$. At a first-coordinate
+node the product of distances to the other nodes is at least
+$4^{-p}$, by dividing the derivative of $T_p(2y-1)$ there
+(magnitude at least $\sqrt3\,p$) by its leading coefficient $2^{2p-1}$.
+In the other lists the product is $j!(p-j)!/p^p\ge(2e)^{-p}$.
+Deleting factors only increases it. Each tensor divided difference
+for unit data is zero or a product of inverse denominators of this
+kind. Each Newton polynomial has absolute coefficient sum at most
+$2^p$, and there are at most $(p+1)^h$ terms.
+
+Put $t=B/p$, $s=e^{t/\sqrt h}-1$ and
+$Y_i(x)=(e^{t x_i}-1)/s$. Use the inverse image of each grid tuple
+as its key in $[0,1/\sqrt h]^h$. For each test polynomial $Q$ above,
+$Q(Y(x))$ is a linear combination of $e^{t\beta\cdot x}$,
+$|\beta|\le p$, at allowed queries. Its absolute coefficient sum
+is at most $\exp(p\log p+O_{B,h}(p))$, since $2/s\le2p\sqrt h/B$.
+On sums of two keys we have a better direct bound,
+\[
+    |Q(Y(x+x'))|\le\exp(O_{B,h}(p)),
+\]
+since each coordinate of $Y(x+x')$ is at most $1+e^{B/\sqrt h}$.
+Using this second bound on a small remainder will save a factor
+of order $\exp(p\log p)$.
+
+\subsection{One ending forces all but one label}
+
+Give grid A label $v_0=0$. Make $d$ copies of grid B with
+labels $v_j=e_j/4$ for $1\le j\le d$. For $N>1$ present any
+$\min(N-1,(d+1)n_p)$ distinct labelled types of equal total mass
+per type, normalized to sum to one. Split masses among identical
+copies if needed to fill $N-1$ places. The prefix is common to all
+endings.
+
+Choose an exceptional label $l$. Put $k=1$ if $l=0$ and $k=0$
+otherwise. Their grids are opposite. Append a zero-key token of
+mass $H$ and value $c$, where
+\[
+ \tau=\exp(-p\sqrt{\log(p+1)}),\qquad H=\tau^{-3},\qquad
+ c=(1+\tau)v_l-\tau v_k.
+\]
+The diameter is at most $(1+\tau)\sqrt2/4<1$. Let $\lambda_j$
+be affine barycentric coordinates in the label simplex. Both
+\[
+  g=1-\lambda_l/(1+\tau),\qquad f=\lambda_k+\tau\lambda_l/(1+\tau)
+\]
+vanish at $c$ and have Lipschitz constants bounded in terms of $d$.
+On the prefix, $g$ lies in $[\tau/(1+\tau),1]$. The test $f$
+is one at $k$, $\tau/(1+\tau)$ at $l$ and zero otherwise.
+
+Fix $\xi>0$ and assume $\varepsilon\le\exp(-(1+\xi)p\log p)$.
+Then $\varepsilon H\le1$ for large $p$. At zero query the true
+$g$ average is at most $1/H$. Success therefore bounds the summary
+probability on the whole prefix by $O_d((1/H+\varepsilon)/\tau)$.
+The suffix must be used. Rescale the summary so its suffix also
+has mass $H$. Its prefix mass is now $O_d(1/\tau)$.
+
+Let $Z,W$ be the two prefix mass measures on keys, original and
+summary, and $F,G$ the corresponding measures weighted by $f$.
+Write a hat for integration against $e^{u\cdot x}$. Since $f$ is
+affine, success implies
+\[
+ \left|\frac{\widehat F}{H+\widehat Z}-
+        \frac{\widehat G}{H+\widehat W}\right|\le C_d\varepsilon.
+\]
+Both denominators are $O_{B,d}(H)$. Cross multiplication followed
+by division by $H$ bounds the transform of
+$F-G+H^{-1}(F*W-G*Z)$ by $O_{B,d}(\varepsilon H)$.
+The convolution term with its prefactor has total variation norm
+$O(1/(\tau H))=O(\tau^2)$. Apply the exponential expansion to
+the full expression and the direct bound on sums of keys to the
+convolution alone. For every test above,
+\begin{equation}
+ \left|\int Q(Y(x))\,d(F-G)(x)\right|
+ \le \varepsilon H\exp(p\log p+O(p))+\tau^2\exp(O(p))
+ =o(\tau).
+ \label{eq:test}
+\end{equation}
+The last step uses $\log(1/\tau)=o(p\log p)$ and
+$p=o(\log(1/\tau))$.
+
+First use the separator equal to one on the grid of $l$.
+Nonnegativity limits the $f$-weighted mass from $l$ in $G$ to
+$\tau+o(\tau)$. Now test any missing type of label $k$ by its
+cardinal polynomial on the other grid. The missing contribution
+is at least $1/((d+1)n_p)$, while the interference from $l$
+in both measures is $O(\tau)\exp(O(p))$, smaller than every
+inverse power of $p$. This contradicts \eqref{eq:test}.
+For $j\notin\{k,l\}$ use $f=\lambda_j$ instead. It vanishes
+on the suffix and selects just $j$, so its cardinal tests need
+no interference estimate. Thus success forces every prefix type
+except possibly those of label $l$ to have survived.
+
+\subsection{The ending is fixed before the coins}
+
+Take all $d+1$ endings and couple the runs by using one random tape.
+Every pair of distinct endings together requires the entire prefix
+type set. If the cap is smaller, at most one ending can succeed
+on any tape. Summing the success probabilities gives at most one,
+so some fixed ending succeeds with probability at most $1/(d+1)$.
+No adaptive adversary is needed.
+
+At $p_-$ from Theorem~\ref{thm:finished} the assumed error inequality
+holds for some fixed $\xi>0$. The lower count just proved is
+$\min(N-1,(d+1)(M_{p_-}-1))$. For $N\le1+dM_{p_-}$ the finished
+example already forces all $N$ slots, and above that threshold
+the additive losses are negligible uniformly. Letting $\eta$
+decrease to zero proves Theorem~\ref{thm:stream}.
+
+\paragraph{When masses must be equal.}
+For a sufficient length condition take
+$\log N/(L/\sqrt{\log L})\to\infty$. Let $r=(d+1)n_{p_-}$
+and $H_0=\tau^{-3}$ at this degree. Give each prefix type
+$b=\lfloor N/(r(1+H_0))\rfloor$ copies, positive for large $L$.
+Fill the remaining positions with identical suffix tokens.
+After normalizing the prefix, their combined mass is
+$H=N/(rb)-1$ between $H_0$ and $2H_0+1$. Combining copies
+preserves every estimate above. The leading streaming cost therefore
+persists in this regime. This gives no necessary length threshold.
+
+\subsection{A finite control with a heavy ending}
+
+Is the seven-token choice special to unit masses? Keep the six
+ordinary keys, take their values as $e_i/3$, and let the last token
+have key zero, mass 18 and value a cyclic permutation of $(2,-1,0)/3$.
+Use $|u|\le\log 2$ and tolerance $1/240$. The largest distance is
+$\sqrt8/3$. Again five slots suffice in hindsight, six are necessary
+before the last arrival for a deterministic guarantee, and five
+give worst success $2/3$ with randomization.
+
+To check this, multiply values by three and write $c=(2,-1,0)$
+after relabelling. For $t=e^u+e^{-u}\in[2,5/2]$ the answer is
+$(36+t,-18+t,t)/(18+3t)$. Give each sign in each pair the indicated
+mass, followed by the special mass, using either $(0,6,4,77)$ or
+$(6,0,2,31)$. Subtraction gives the respective error vectors
+\[
+ \frac{t(5-2t)(5,-4,-1)}{(18+3t)(77+10t)},\qquad
+ \frac{-t(5-2t)(5,-4,-1)}{(18+3t)(31+8t)} .
+\]
+Both norms are at most $2\sqrt{42}/(24\cdot47)<1/80$.
+
+Conversely the special probability $w$ at zero must satisfy
+$1+w\ge19/12-1/80$, so $w>1/2$. After normalization at zero,
+both endpoint denominators are in $(3/4,3/2)$. The tests $x_2$
+and $x_0+2x_1$ vanish on $c$ and have disjoint ordinary supports.
+Their endpoint targets are $5/51$ and $15/51$ with errors at most
+$1/80$ and $\sqrt5/80$. Each error is less than a third of its
+target, forcing a ratio below two between the larger and smaller
+endpoint readings. A single sign would give numerator ratio four
+and hence output ratio above two. Both signs are necessary for
+each test, including both members of pair 2. The cyclic ending
+and uniform omission arguments of Theorem~\ref{thm:seven-tokens}
+now apply.

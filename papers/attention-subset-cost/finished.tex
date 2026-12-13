@@ -1,0 +1,157 @@
+\section{The last token has arrived}\label{sec:finished}
+
+Why should the cost change when the stream ends? At that moment we
+can preserve the answer directly. Until then even the denominator
+can carry information that matters to a later answer.
+
+Fix a key dimension $h\ge1$, a value dimension $d\ge1$ and $B>0$.
+The $N\ge1$ keys $x_i$ lie in the Euclidean unit ball. The values
+$v_i\in\mathbb R^d$ have diameter at most one. Normalize positive
+masses to a probability vector $\rho$. Write
+\[
+ Z_\rho(u)=\sum_i\rho_i e^{u\cdot x_i},\quad
+ V_\rho(u)=\sum_i\rho_i v_i e^{u\cdot x_i},\quad
+ A_\rho(u)=V_\rho(u)/Z_\rho(u).
+\]
+A summary assigns a probability vector $\nu$ to the same tokens,
+allowing zeros. Measure error by
+$\sup_{\|u\|\le B}\|A_\rho(u)-A_\nu(u)\|_2$. One choice of $\nu$
+must serve the entire ball. Let $S_N(\varepsilon)$ be the worst,
+over all inputs, of the minimum number of positive entries needed
+to achieve error at most $\varepsilon$. We also consider a separate
+\emph{tied} model with $v_i=x_i$ and diameter up to two.
+
+\begin{theorem}\label{thm:finished}
+Let $M_p=\binom{h+p}{h}$. To match all output derivatives at zero
+through total order $p\ge0$, including the value, the exact worst
+minimum support is $\min(N,1+dM_p)$. For tied values it is
+$\min(N,M_{p+1})$. Put $L=\log(1/\varepsilon)$ and
+$R=(L/\log L)^h/h!$. As $\varepsilon\downarrow0$,
+\[
+ S_N(\varepsilon)=(1+o(1))\min(N,dR).
+\]
+In the tied model replace $dR$ by $R$. Both estimates are uniform
+in $N$ for fixed dimensions and radius.
+\end{theorem}
+
+\subsection{One set of equations for the ratio}
+
+Clear the two denominators. The numerator of the error becomes
+\[
+ H(u)=\sum_{i,j}\rho_i\nu_j(v_i-v_j)e^{u\cdot(x_i+x_j)}.
+\]
+Both denominators are analytic and equal one at zero. Thus matching
+the derivatives is equivalent to killing the derivatives of $H$.
+Give token $j$ the following column, with one $d$-vector per
+multi-index and an additional constant coordinate,
+\[
+ \left(\sum_i\rho_i(v_i-v_j)(x_i+x_j)^\alpha\right)_{|\alpha|\le p},
+ \qquad 1 .
+\]
+The target is zero on every vector row and one on the constant row.
+The original weights work by antisymmetry. Whenever the positive
+columns are dependent, a dependence has both signs by the constant
+row. Move the weights along it until one reaches zero. Repeating
+leaves at most $1+dM_p$ columns.
+
+If the exponential has a degree-$p$ polynomial approximation of
+relative error $\delta$ on $[-2B,2B]$, its polynomial terms in $H$
+cancel and the remaining norm is at most $\delta Z_\rho Z_\nu$.
+Taylor's formula permits
+\[
+ \delta_p=e^{4B}(2B)^{p+1}/(p+1)! .
+\]
+Thus reducing the number of rows widens the interval of approximation.
+It need not give the smaller numerical certificate at a fixed degree.
+
+For tied values $A_\rho=\nabla\log Z_\rho$. Since $\log Z_\rho(0)=0$,
+the required equality is equivalent to agreement of the Taylor
+coefficients of $\log Z$ through $p+1$. Exponentiating, or taking
+logarithms in reverse, gives precisely equality of key moments through
+$p+1$. The same reduction uses $M_{p+1}$ rows and the diameter now
+gives error at most $2\delta_p$.
+
+\subsection{A token that calibrates every other weight}
+
+Take an anchor of key and value zero with mass $1/2$. Give each
+label $j=1,\ldots,d$ the value $e_j/\sqrt2$ and the same list of keys
+\[
+ x_\alpha=\alpha/p,\qquad
+ \alpha\in\mathbb Z_{\ge0}^h,\quad |\alpha|\le p .
+\]
+At $p=0$ use just the zero key. For $N>1$, keep any
+$\min(N-1,dM_p)$ of these labelled types and divide the other half
+of the mass equally among them. Fill any extra positions by splitting
+masses among identical copies. The singleton case is immediate.
+
+Write $a_j=\sqrt2(A_\rho)_j$ and $a_0=1-\sum_{j>0}a_j$.
+Any exact match at zero has positive anchor mass. The ratios
+\begin{equation}
+ \frac{a_j(u)}{a_0(u)}
+     =\sum_\alpha\frac{\rho_{j,\alpha}}{\rho_0}e^{u\cdot x_\alpha}
+ \label{eq:anchor}
+\end{equation}
+therefore agree through the same degree. These derivatives determine
+each relative weight. Indeed the polynomials
+$\prod_l\binom{p x_l}{\beta_l}$ evaluate on the full lattice to a
+triangular matrix with diagonal one in total-degree order. Column
+independence persists on subsets, and $p=0$ is direct. In the tied
+case use a single lattice of degree $p+1$ without the anchor.
+The key moments already determine its masses. This proves both exact
+counts.
+
+\subsection{How accurately do finitely many queries locate a weight?}
+
+We need a quantitative substitute for differentiation. Let $p\ge1$,
+$z_l=\exp(Bl/p^2)$ for $0\le l\le p$ and $u_\beta=B\beta/p$
+for $|\beta|\le p$. Suppose
+$\left|\sum_\alpha c_\alpha e^{u_\beta\cdot x_\alpha}\right|\le t$
+at all these queries. Then
+\begin{equation}
+ \sum_\alpha|c_\alpha|\le tK_p,\qquad
+ K_p=\sum_{k=0}^p\frac{(2h(1+e^{B/p})p^2/B)^k}{k!}.
+ \label{eq:newton}
+\end{equation}
+Indeed these are values of $\sum c_\alpha z^\alpha$ at
+$(z_{\beta_i})_i$. Expand in the Newton basis
+$\prod_i\prod_{l<\gamma_i}(X_i-z_l)$,
+where $X_i$ denotes the variable in coordinate $i$.
+The coefficient at $\gamma$ is the tensor divided difference on
+the box $0\le\beta_i\le\gamma_i$, entirely inside the simplex.
+In one coordinate the functional of order $j$ uses weights
+$1/\prod_{0\le l\le j,\ l\ne b}(z_b-z_l)$ at $z_b$.
+Interpolation extracts the leading coefficient through degree $j$,
+and higher Newton polynomials vanish on those nodes.
+As $|z_b-z_l|\ge B|b-l|/p^2$, the absolute weight sum is at most
+$(2p^2/B)^j/j!$. Each degree-$k$ basis polynomial has absolute
+coefficient sum at most $(1+e^{B/p})^k$. Now sum using
+$\sum_{|\gamma|=k}1/\gamma!=h^k/k!$. This proves \eqref{eq:newton}.
+The terms increase up to $p$ for large $p$, so Stirling's formula
+gives $\log K_p=p\log p+O_{B,h}(p)$.
+
+\subsection{From small error to compulsory support}
+
+The anchor probability is at least $c=1/(1+e^B)$ at every query.
+An output error $\varepsilon<c/(2\sqrt{2d})$ keeps its reconstructed
+probability above $c/2$, since its change is at most
+$\sqrt{2d}\varepsilon$. Each other label probability changes by at
+most $\sqrt2\varepsilon$. The error in each ratio \eqref{eq:anchor}
+is therefore at most $C_{B,d}\varepsilon$. Apply \eqref{eq:newton}
+to its coefficient differences. Omitting a type loses relative mass
+at least $1/(dM_p)$. Thus $C_{B,d}\varepsilon K_p<1/(dM_p)$
+forces the full chosen support even on this finite query list.
+
+For tied values give the distinct selected degree-$p$ nodes equal
+total mass. Integrating the output difference from zero along each
+query segment gives $|\log Z_\rho-\log Z_\nu|\le B\varepsilon$,
+hence $|Z_\rho-Z_\nu|\le Be^B\varepsilon$. Now \eqref{eq:newton}
+forces all chosen nodes if $Be^B\varepsilon K_p<1/M_p$. This
+argument uses the segments, not just their endpoints.
+
+Fix $0<\eta<1$. Both lower tests hold at
+$p_-=\lfloor(1-\eta)L/\log L\rfloor$ for sufficiently large $L$.
+At $p_+=\lceil(1+\eta)L/\log L\rceil$ even $2\delta_{p_+}$
+is below $\varepsilon$, since $p_\pm\log p_\pm=(1\pm\eta+o(1))L$.
+Use $M_p\sim p^h/h!$ and let $\eta$ tend to zero. Capping both
+bounds by $N$ cannot enlarge their relative separation. This
+proves Theorem~\ref{thm:finished}.
