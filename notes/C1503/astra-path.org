@@ -1,0 +1,122 @@
+#+title: C1503 · Astra technical referee report on path.org
+#+date: 2026-12-13
+
+Reviewed notes/C1503/path.org at 2da53dd13, independently of other reports.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f83e7a0683
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+The note gives a deterministic minimum-cost algorithm for choosing
+known row blocks over a finite field so that full rank survives any
+single block deletion. Its useful idea is to separate redundancy from
+rank. A path certifies redundancy, and weighted exterior products
+preserve the possibility of reaching full rank along that path.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f76673cd0e
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+For fixed field size and bounded block dimension the bound is linear
+in the candidate count times 2^{O(r log(r+1))} in the stated model.
+The saving comes from a width bound for one optimum, even in a
+prescribed order. The argument needs verified input spaces and
+nonnegative prices. It makes no case for a practical crossover,
+a priority claim or an algorithm for acquiring those spaces.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f6921133a3
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+1. In (P) the preceding cut lies in the earlier span and the following
+   cut in the later span. Their sum covers the deleted block. Conversely,
+   the two intersection cuts exchange elements by subtracting a block
+   vector. Redundancy supplies the third inclusion. The end conditions
+   work also for the empty choice, which the positive rank target excludes.
+2. After the first basis suppliers are retained, retaining a basis of
+   the remaining span preserves that entire span on loss of a first
+   supplier. Other losses leave the first basis intact. This gives at
+   most 2r distinct suppliers without increasing cost. Each coordinate
+   projection of the relation space is surjective, so each fixed nonzero
+   form vanishes on all j samples with probability q^{-j}. Even at q=2
+   the projective count is strictly below q^b. A union over at most 2r
+   blocks therefore works without independence between blocks. Capping
+   the cut dimension at r does not require reducing the sample count.
+3. Modulo J the projection of T to A is bijective. Enumerating graphs
+   and filtering the remaining equality is exhaustive. For d=dim W
+   the tuple count is at most (b+1)q^{db} and the map count at most
+   q^{k d}, so D covers repetitions. The r by r row bases and counters
+   need polynomially many bits in r and log q.
+4. Fixing U and h makes the same suffix available to every replacement
+   prefix. A nonzero wedge with that suffix picks out a single retained
+   prefix at no greater cost, including in characteristic two. The
+   sum of exterior dimensions is 2^r. Per layer there are at most
+   S 2^r (1+D 2^b) updates. Their logarithmic sorting factor is polynomial
+   in r and log q, and even dense elimination costs 2^{O(r)} per update.
+   For bounded q,b, counting spanning tuples gives S <= (k+1)q^{rk},
+   which yields the stated asymptotic estimate.
+5. The replay conditions work in both directions. Legal predecessors
+   establish attainability. Span coverage at each cost threshold
+   preserves an optimal completion by the same suffix functional.
+   An empty terminal state therefore certifies infeasibility. This
+   verification requires regenerating the transitions. A deletion-rank
+   check alone establishes feasibility only.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f57c6d4dcf
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+The sequence from exact paths to narrow paths to weighted compression
+keeps the two uses of linear algebra distinct. The only substantial
+ambiguity concerns which objects get sorted. A short implementation
+sentence would resolve it.
+
+* Major comment on space accounting
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f408ed94b2
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+Lines 150–159 bound surviving labels correctly. Sorting all incoming
+updates before compression can exceed the two-layer label bound.
+Specify that one sorts the retained source labels by cost. Merge two
+traversals of that order, one for skips at cost c and one for purchases
+at cost c plus the common current price. Generate the entire batch for
+one purchase lazily, testing each update against the destination basis
+immediately. This produces nondecreasing costs even with ties, needs
+only two cursors and temporary work beyond the two retained layers, and
+preserves the time bound. Witness records remain separately charged.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f32f8345dd
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+- At lines 134–135 qualify the full-rank selection statement as a
+  claim about row choices for a selection admitting the allowed cuts.
+  The width proof only needs one shortened optimum.
+- In the replay paragraph explicitly require an exact initial layer
+  and legal independent row lists with nonzero products at every step.
+  A zero product passes a span test vacuously and must never count as
+  a terminal witness. Compare the proposed feasible cost with the
+  minimum at U=0, h=r.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eeb-8f87-737f-8446-70f20c991a7e
+:ADDED: [2026-12-13 Sun 03:21]
+:END:
+
+Minor revision. The theorem and replay argument are sound under the
+given transition rules. The streaming order above fills the space
+accounting gap without changing the algorithmic result. I recommend
+acceptance as a technical note after these clarifications.
