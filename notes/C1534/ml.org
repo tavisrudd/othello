@@ -1,0 +1,287 @@
+#+title: C1534 · Which pair should the controller discard?
+#+date: 2026-12-13
+
+* One observation, one eviction, four optimal policies
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65f85bc59fe
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+The most informative private report and the best report for avoiding a
+cache miss differ at every nontrivial finite privacy budget. Counting
+information from a failure receipt can even reward discarding the pair
+most likely to be needed. The following is a finite model calculation.
+All logarithms are natural.
+
+** Experiment and timing
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65e7058d4c6
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Use one request in [[file:../C1505/pool.org][the pooled game]] with five slots and the three endings
+of [[file:../C1509/opening.org][attention-subset-cost]]. Before the reveal, omit both signs of one
+label z. The executor can finish successfully precisely when z differs
+from the compulsory label X. We restrict the command to this family.
+Take X uniform on three labels. The planner chooses a sensor, receives Y
+and commands z(Y) before the eviction deadline. A separate executor sees
+the ending and returns a failure bit \(F=1_{\{X=z\}}\). Whether the
+planner also receives X inside the scoring horizon matters.
+
+Apply [[file:../C1510/2026-12-13-profile.org][the raw-block privacy constraint]] to the early report alone.
+For each report y and any two labels the likelihoods satisfy
+\(P(y|i)\le a P(y|j)\), \(1<a<\infty\). Use a common alphabet of
+three reports. The receipt and the final ending are internal. Releasing
+them under the same privacy constraint would change the problem.
+
+For observations \(O=(Y,F)\), use the specific expected free energy
+\[
+ G=E[-\log C(O)]-I(X;O),\qquad C(y,f)\propto e^{-\lambda f},\quad\lambda\ge0.
+\]
+The score to minimize after dropping a policy-independent constant is
+\(H(X|Y,F)+\lambda P(F=1)\). The epistemic target is X alone.
+Compare contingent policies under the joint model before receiving Y.
+
+** Why two sensors suffice
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65dd1b973d3
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Write \(l=a+2,\ r=2a+1,\ c=\log 2,\ b=h(1/(a+1)),\ D=(a+1)b\),
+with h the binary entropy. At every positive-probability y, posterior
+weights w lie in the simplex cut by \(w_i\le a w_j\). Its vertices are
+permutations of
+\[
+   I=(a,1,1)/l,\qquad E=(1,a,a)/r.
+\]
+Indeed all entries are positive. A vertex requires two independent
+tight ratios, which must share a largest or a smallest entry since
+a chain would violate the ratio bound. Both triples are realizable.
+For each sensor, permute the exceptional entry into position y and
+take those posterior vectors as the columns \(P(Y=y|X=\cdot)\).
+Rows sum to one and the reports are uniform.
+
+For fixed z and remaining labels i,j the conditional contribution is
+\[
+  (w_i+w_j)h(w_i/(w_i+w_j))+\lambda w_z .
+\]
+It is concave by the perspective inequality for entropy. Thus its
+minimum occurs at a vertex. The best vertex and command type at one
+report can be used at all three reports by permutation. This attains
+the lower bound over every channel and command. Independent random
+coins cannot improve it, since revealing the coins can only decrease
+conditional entropy and then gives a mixture of deterministic rules.
+
+With just the report, I maximizes \(I(X;Y)\). Entropy again suffices
+to check the vertices. Differentiating the two information gains in
+\(\log a\) gives \(2a\log(a)/l^2\) and \(2a\log(a)/r^2\), respectively.
+Both start at zero gain when a=1. Yet the least failure probability
+given I is \(1/l\), strictly above the \(1/r\) achieved by E and optimal
+over all private reports. The difference is the value of excluding one
+label reliably when any permissible discard will do.
+
+** Exact policy switches
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65c02781110
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Read high and low as the posterior probability of the discarded label.
+The four lines, in order of decreasing slope, give the optimum by
+taking their minimum.
+
+| Sensor | Discard | Residual entropy | Failure probability |
+|--------+---------+------------------+---------------------|
+| I      | high    | 2c/l             | a/l                 |
+| E      | high    | D/r              | a/r                 |
+| I      | low     | D/l              | 1/l                 |
+| E      | low     | 2ac/r            | 1/r                 |
+
+All four win on open intervals. Their successive intersections are
+\[
+  \lambda_1=\frac{lD-2cr}{a(a-1)},\qquad
+  \lambda_2=b,\qquad
+  \lambda_3=\frac{2acl-rD}{a-1}.
+\]
+At b the two middle lines equal b and the outer two exceed b because
+\(c>b\). This puts the first crossing below b and the last above.
+For positivity of the first, \(D=2cr/l\) at a=1, while
+\(D'=\log(1+1/a)>1/(a+1)>6c/l^2=(2cr/l)'\). The last inequality
+uses \(l^2/(a+1)\ge9/2\) and \(\log 2<3/4\).
+The ordered crossings and slopes prove the envelope.
+
+For a=2 the switches are \(3\log(9/8)\), \(h(1/3)\) and
+\(26\log 2-15\log 3\). Failure probabilities step down through
+1/2, 2/5, 1/4 and 1/5. A solver can certify any proposed branch by
+bounding its score above and every line below to the desired gap.
+If the full ending X is also observed, include a uniform preference
+factor for X. The residual entropy then vanishes for every branch,
+and E with low discard wins for every positive λ. This last horizon
+applies when the planner sees the ordinary cache reveal itself.
+
+** A missed deadline and an unreliable command
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65b3865c8c1
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Suppose execution is timely and correct with probability ρ independent
+of X and Y. Otherwise a fallback discards a uniformly random label. Keep the
+report available and hide whether the command succeeded. Put
+\(u=(1-\rho)/3\). For each table row with posterior w and nominal
+failure probability \(t=w_z\), substitute
+\[
+ P(F=1)=u+\rho t,\quad
+ H(X|Y=y,F)=H(w)+(1-t)h(u)+t h(u+\rho)-h(u+\rho t).
+\]
+The identity follows by computing the joint entropy in two orders.
+The vertex proof still works since conditional entropy is concave in
+the joint law, here affine in w. At ρ=0 commands tie, failure is 1/3
+and the report-only information preference returns. All four strict
+regions persist for ρ sufficiently near one by continuity.
+
+Fix a>1. For ρ sufficiently near zero, E with high discard disappears
+because I with low discard has both a smaller intercept and a smaller
+slope. Subtract the common \(\lambda u\) and write \(s=\rho\lambda\).
+The four intercepts approach \(H(I)\) or \(H(E)\), with
+\(H(I)<H(E)\), and the slopes in s are the original t. The last
+crossing is then between the two low discards, since at their limiting
+intersection \(s_*=(H(E)-H(I))/(1/l-1/r)>0\) both high discards are
+strictly worse. Thus the penalty at which E with low discard takes over
+is asymptotic to \(s_*/\rho\). Correlation of missed deadlines with X
+requires a new conditional model.
+
+For a mode of [[file:../C1532/uncertain.org][the joint controller]] with fixed ρ, certify the incumbent
+gap at the cutoff or finish an exact comparison if timely. A new
+comparison on the same model adds no physical observation. If a
+slower mode changes ρ, price that change in the table. If a late solve
+is checked on an earlier snapshot, use [[file:../C1532/async.org][the asynchronous correction]]
+contract and retain the original receipt time. The privacy charge
+applies once to Y. These are separate resources.
+
+* Three further transfers with different quantifiers
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65ae05ffb6c
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+** Paying for foresight
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e6596ab5660d
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Let p be the baseline pass probability in [[file:../C1505/pool.org][the pooled game]], \(0<p<1\).
+For uniform endings X and arbitrary early signals Z the exact
+information price of pass rate \(\alpha\ge p\) is
+\(D_{\rm KL}(\operatorname{Bern}(\alpha)\Vert\operatorname{Bern}(p))\)
+in nats by [[file:../C1516/opportunities.org][the two-marginal tilt]]. Consequently for β≥0
+\[
+  \min_Z \{I(X;Z)-\beta P(\mathrm{pass})\}
+  =-\log(1-p+p e^\beta).
+\]
+Differentiate the binary divergence to get
+\(\alpha=p e^\beta/(1-p+p e^\beta)\). Equivalently, tilt the baseline
+plan law by \(e^{\beta 1_{\rm pass}}\) for each X. The pass probability
+is p in each row and column before tilting, so both marginals survive
+and the variational bound is attained. Here information is a cost.
+The earlier expected free energy rewards information. This design
+permits a signal encoder that knows the ending.
+
+** Retained bits needed even for binary policy choices
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e658ab1e8232
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Use the fixed h,d,B and T-token prefix of [[file:../C1522/entropy.org][the bounded attention result]].
+Here h denotes key dimension. Let a hidden bit S be fair. An action
+chooses a query q and mark \(j=0,\ldots,d\). For a binary report the
+conditional probabilities of one given S=0,1 are respectively
+\[
+  c_0=e^{-2B}/12,\qquad p_j=e^{-B}(Z(q)+N_j(q)/2)/3,\quad N_0=0 .
+\]
+This is a sensor family. In state 1 draw a uniform prefix token and
+use its individual success probability before averaging. The token
+index stays hidden and the epistemic target is S. Under uniform outcome
+preferences the score is \(\log 2-J(p_j)\), where
+\[
+ J(p)=h_2((c_0+p)/2)-[h_2(c_0)+h_2(p)]/2
+\]
+and \(h_2\) denotes binary entropy in nats. On
+\([2c_0,1/2]\), which contains every \(p_j\), the derivative
+\([h_2'((c_0+p)/2)-h_2'(p)]/2\) is bounded above and bounded away
+from zero by constants depending only on B.
+
+The same leading bits as C1522 are necessary and sufficient for
+deterministic ε-regret choices in every two-action menu consisting
+of one such sensor and one known reference with any p in this interval.
+Write \(L=\log(1/\varepsilon), P=L/\log L\). For
+\(T\ge\binom{h+\lfloor P\rfloor}{h}\), the answer in bits is
+\[
+ (1+o(1))\frac{(d+1)LP^h}{(h+1)!\log 2}.
+\]
+Indeed the C1522 upper construction approximates Z and N uniformly.
+Choose a small enough constant times ε for their precision and compare
+scores. Conversely prefixes sharing a message cannot differ by more
+than 2ε in any score, since a reference at their midpoint would force
+opposite choices. Invert J, recover Z from mark zero and N by subtraction.
+One representative per message then answers every common suffix query
+within \(O_B(\varepsilon)\), since \(Z\ge e^{-B}\). Apply the C1522
+lower bound at that coarser scale. The upper construction does not
+require a minimum T. Constant accuracy factors preserve the leading
+term. This is a bound on a summary made before the menu arrives.
+One fixed binary decision known at encoding could be stored in one bit.
+
+** Width of a shared recognition model
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e6576ceb1ac5
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+Consider the common-support ridge student of [[file:../C1518/astra.org][the representation study]].
+Take finite observation rows y of positive mass and a latent vector s.
+Define the joint law by the observation masses and true posterior
+\(p(s|y)=\mathcal N(t_y,I)\) with teacher means. A recognition model
+\(q(s|y)=\mathcal N(f_y,I)\) uses the fitted student means. Its
+variational free energy exceeds \(-\log p(y)\) by
+\(\|f_y-t_y\|^2/2\). This also equals the shortfall in the conditional
+expectation of \(\log(q(s|y)/p(s))\) under the true posterior compared
+with using the true posterior in the numerator. The two KL directions
+agree because these covariances coincide.
+
+For m groups of rows with transformed support-label rank k≥1, the
+sharp worst minimum appended width for some strict decrease in every
+group's mean gap is
+\[
+   \min\{k,\lfloor(\sqrt{8m+1}-1)/2\rfloor\}.
+\]
+The upper bound is [[file:../C1519/width-tests.org][label projection]] and [[file:../C1518/width.org][the joint margin argument]].
+Their sharpness construction uses squared errors on disjoint groups
+of vector predictions, hence is already a valid posterior table with
+uniform observation mass. One fixed scalar fit has k at most one.
+The conclusion assumes a calibrated teacher and a common fitted
+support. It gives no evidence that independent real networks converge
+to a common representation.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b1-fe72-74ac-9e99-e65612d49aff
+:ADDED: [2026-12-13 Sun 11:37]
+:END:
+
+- Settled. The high-risk discard comes from the information in the
+  failure receipt. Revealing the ending inside the same objective
+  removes that incentive entirely. The middle switch is the entropy
+  of the two unequal remaining odds, forced by the two mixed rows.
+- Settled. A rare timely execution can suppress one of the four
+  policies and moves the last switch out to inverse reliability.
+  The argument needs the sensor report to survive a missed deadline.
+- Settled. Choice alone can cost as many bits as uniform score
+  prediction when every reference threshold may arrive later.
+- Open application gate. Measure who observes the ending and when,
+  the conditional execution kernel, and which comparisons are
+  available after compression. Neither the four switches nor the
+  bit lower bound can be asserted for a deployment without those
+  assumptions. No empirical or priority claim here.
