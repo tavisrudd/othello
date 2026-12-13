@@ -1,0 +1,169 @@
+\plate{3}{THE OPTIMAL DENSITY}{Move a little mass}
+{Where does a little extra mass help most? Follow it through the Gaussian noise and see where it lands.}
+\begin{panel}
+\sub{Measure the chance of filling a deficit}{local argument}
+Start with a radial optimizer $f$. The target exceeds the smoothed
+density on $D=\{z:(G*f)(z)<\varphi(z)\}$. A little extra mass at
+$u$ helps only where it lands in $D$.
+\begin{fig}
+\foreach \y/\u in {2.93/0,.45/1}{
+ \begin{scope}[shift={(5.5,\y)},x=1.36cm,y=1.7cm]
+  \fill[red!6] (-1,0) rectangle (1,1.07);
+  \path[pattern=north east lines,pattern color=red]
+   (-1,0)--plot[domain=-1:1,samples=51]
+    (\x,{exp(-.5*(\x-\u)*(\x-\u))})--(1,0)--cycle;
+  \draw[axis] (-3.35,0)--(4.2,0) node[right] {$z$};
+  \draw[solidline] plot[domain=-3.35:4,samples=91]
+    (\x,{exp(-.5*(\x-\u)*(\x-\u))});
+  \foreach \x in {-1,1} \draw[red,densely dotted,thick] (\x,0)--(\x,1.07);
+  \fill[blue] (\u,1) circle (2.3pt);
+  \node[blue,right] at (1.55,1.1) {$u=\u$};
+  \draw[blue,thin] (1.51,1.1)--({\u+.07},1.01);
+  \node[red] at (-2.5,.78) {$w(\u)$};
+  \draw[red,->] (-2.09,.78)--(-.38,.18);
+ \end{scope}}
+\draw[red,|-|,thick] (4.14,2.55)--(6.86,2.55)
+ node[midway,fill=white,inner sep=2pt] {$D$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad For $D=[-1,1]$ and standard
+Gaussian noise, the hatched area as a fraction of the whole bell is
+$w(u)$. The interval here is a test set.}
+\gap
+The marginal gain is
+$w(u)=\int_D G(z-u)\,dz$. Put $t=\int wf$. Then $0<t<1$ since
+$D$ has positive volume and $0<\int f<1$.
+\gap
+\argumentlabel{from the paper}\quad In Section 5 the overlap derivative toward
+a feasible $q$ is $\int wq-t\le0$. Testing with scaled indicators
+gives $\int(w-t)_+\le t/\lambda$. The nonconstant radial function
+$w$ is analytic on each ray, so tie radii are isolated.
+\nextpanel
+\sub{Make every inequality tight}{local argument}
+Write $h=\|f\|_\infty$. At each location $u$ compare
+$(w-t)f$ with its largest possible value under $0\le f\le h$.
+The missing area measures the cost of a wrong choice.
+\begin{fig}
+\foreach \xoff/\lab/\wdth/\low/\high/\price in {
+ 0/{w>t}/{w-t}/1.83/3.97/{(w-t)(h-f)},
+ 6.03/{w<t}/{t-w}/.83/1.83/{(t-w)f}}{
+ \begin{scope}[shift={(\xoff,0)}]
+  \node at (3.2,5.03) {$\lab$};
+  \draw[blue!60] (1.5,.83) rectangle (4.9,3.97);
+  \fill[blue!9] (1.5,.83) rectangle (4.9,1.83);
+  \path[pattern=north east lines,pattern color=red]
+    (1.5,\low) rectangle (4.9,\high);
+  \draw[other] (1.18,3.97)--(5.22,3.97);
+  \draw[solidline] (1.5,1.83)--(4.9,1.83);
+  \node[left] at (1.32,.83) {$0$};
+  \node[blue,left] at (1.32,1.83) {$f$};
+  \node[gold,left] at (1.12,3.97) {$h$};
+  \draw[secondary,|-|] (1.5,.41)--(4.9,.41)
+     node[midway,fill=white,inner sep=2pt] {$\wdth$};
+  \node[fill=white,text=red,inner sep=2pt] at (3.2,{(\low+\high)/2}) {$\price$};
+ \end{scope}}
+\draw[red,->,thick] (5.3,1.95)--(5.3,3.84);
+\draw[red,->,thick] (11.33,1.74)--(11.33,.9);
+\end{fig}
+\captionline{Raise $f$ to $h$ on the left or lower it to zero on the
+right. Each move eliminates the shaded loss at that point.}
+\gap
+The total loss must vanish. Follow the bounds back to $t$.
+\[
+ t=\int wf\ \le\ t\int f+h\int(w-t)_+
+ \ \le\ t\left(\int f+\frac h\lambda\right)\le t.
+\]
+Thus $f$ fills $S=\{u:w(u)>t\}$ to height $h$ and vanishes
+elsewhere up to null sets. The budget fixes
+$h=1/(|S|+1/\lambda)$, so $S$ has finite volume.
+\gap
+By concavity the derivative toward any other optimizer is zero.
+It too must give $\int wq=t$, forcing the same set and height.
+\end{panel}
+\takeaway{The optimal local density takes only two values. How far from the origin can its positive part reach?}
+
+\plate{4}{BALLS AND SHELLS}{Try to stop at a last radius}
+{Keep the target fixed. As the sample ratio $C$ grows, the observation noise has smaller variance $1/C$ in every direction.}
+\begin{panel}
+\sub{At $C=1$ the deficit is a ball}{local argument}
+Here $G=\varphi$. Along a ray $rv$ with $\|v\|=1$, pair $u$
+with $-u$ in the convolution, using radial symmetry.
+\[
+ \frac{(G*f)(rv)}{\varphi(rv)}
+ =\int e^{-\|u\|^2/2}\cosh(r\,v\cdot u)\,f(u)\,du .
+\]
+The ratio starts below one. It rises strictly to infinity since
+positive mass lies off $v^\perp$. Thus $D$ is a centered ball.
+\begin{fig}
+\begin{scope}[shift={(5.95,1.05)},x=1.46cm,y=3.25cm]
+ \path[pattern=north east lines,pattern color=red]
+    (-1,0)--plot[domain=-1:-.5,samples=21] (\x,{exp(-.5*(\x)*(\x))})
+    --(-.5,0)--cycle;
+ \path[pattern=north west lines,pattern color=gold]
+    (1,0)--plot[domain=1:1.5,samples=21] (\x,{exp(-.5*(\x)*(\x))})
+    --(1.5,0)--cycle;
+ \draw[axis] (-3.42,0)--(3.55,0);
+ \draw[solidline] plot[domain=-3.42:3.42,samples=89]
+    (\x,{exp(-.5*(\x)*(\x))});
+ \draw[secondary,densely dotted] (0,0)--(0,1);
+ \node[blue,above] at (0,1) {Gaussian slice};
+ \foreach \x in {-1,-.5,1,1.5}
+   \draw[secondary,thin] (\x,0)--(\x,{exp(-.5*(\x)*(\x))});
+ \draw[blue,|-|,thick] (-1,-.095)--(1,-.095);
+ \draw[gold,|-|,thick] (-.5,-.227)--(1.5,-.227);
+ \node[left,blue] at (-1,-.095) {centered};
+ \node[right,gold] at (1.5,-.227) {shifted};
+ \node[red] at (-2.3,.83) {lost};
+ \draw[red,->] (-1.92,.81)--(-.78,.46);
+ \node[gold] at (2.58,.72) {gained};
+ \draw[gold,->] (2.02,.69)--(1.28,.31);
+\end{scope}
+\end{fig}
+\captionline{Move a symmetric interval along the bell. Equal widths
+leave and enter. The farther edge gains less than the nearer edge loses.}
+\gap
+Slice the ball parallel to $v$. For a slice of half-width $b>0$
+shifted by $r>0$, its probability changes at rate
+$\varphi_1(r+b)-\varphi_1(r-b)<0$ for the standard normal density
+$\varphi_1$. Hence $w(rv)$ decreases strictly, making
+$S=\{w>t\}$ a ball too.
+\nextpanel
+\sub{At $C>1$ a cutoff contradicts itself}{local argument}
+Suppose all the local mass lies within radius $R$. To reach a
+point $z$ at radius $r>R$, every occupied $u$ requires a Gaussian
+displacement of length at least $r-R$.
+\begin{fig}
+\coordinate (O) at (2.75,2.65);
+\coordinate (U) at (3.47,3.91);
+\coordinate (Z) at (10.69,2.65);
+\fill[blue!6] (O) circle (2.04);
+\draw[solidline] (O) circle (2.04);
+\draw[secondary,densely dashed] (O)--(Z);
+\draw[blue,thick,->] (O)--(2.75,4.69) node[midway,left] {$R$};
+\draw[highlight,->] (U)--(Z) node[midway,above,sloped] {$\|z-u\|\ge r-R$};
+\draw[gold,thick,|-|] (4.79,2.12)--(10.69,2.12)
+ node[midway,fill=white,inner sep=2pt] {$r-R$};
+\draw[secondary,|-|] (2.75,.32)--(10.69,.32)
+ node[midway,fill=white,inner sep=2pt] {$r$};
+\draw[secondary,densely dotted] (Z)--(10.69,.32);
+\fill (O) circle (2pt) node[below left] {$0$};
+\fill[blue] (U) circle (2.4pt) node[above right] {$u$};
+\fill[red] (Z) circle (2.4pt) node[above right] {$z$};
+\node[blue] at (2.75,1.47) {proposed bound};
+\end{fig}
+\captionline{The closest point of the disk gives the largest possible contribution per unit mass.}
+\gap
+Since $\int f<1$, the smoothed tail satisfies
+\[
+ \frac{(G*f)(z)}{\varphi(z)}
+ \le C^{d/2}\exp\left(\frac{r^2-C(r-R)^2}{2}\right)
+ \longrightarrow 0 .
+\]
+Thus $D$ contains every sufficiently distant point.
+As the Gaussian center $u$ recedes, its probability $w(u)$ of
+landing in $D$ tends to one. Since $t<1$, the entire tail would
+belong to $S$, contradicting finite volume.
+\gap
+So $S$ is unbounded, yet each occupied interval is bounded.
+Merge isolated ties. Boundary radii have no finite accumulation.
+\end{panel}
+\takeaway{One ball is optimal at $C=1$. Every fixed $C>1$ requires infinitely many bounded shells, possibly with a central ball.}
