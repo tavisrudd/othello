@@ -1,4 +1,4 @@
-#+title: C1496 · Provisional visual argument
+#+title: C1496 · Private visual argument and checks
 #+date: 2026-12-13
 
 For the algebraic statistics reader of the [[file:brief.org][proposed charter]]. Use
@@ -65,7 +65,7 @@ on the fixed 78-sensor template and supplied lower gain bound.
   at most Nh/13 in total variation. Recovering the geometry does
   not require classifying exact zeros.
 
-* Verification still needed
+* Verification plan
 :PROPERTIES:
 :ID: org:01a26e83-6742-7461-9e61-c1c2660bc9e2
 :ADDED: [2026-12-13 Sun 01:27]
@@ -80,3 +80,65 @@ page in color and grayscale, check typography, metadata, arithmetic
 and navigation, then generate the accordion from the final PDF and
 verify desktop and mobile links. Obtain a fresh retelling of the
 binary cancellation and the ordinary path count before release.
+
+* Private rendering scope · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26eb4-31de-7596-b0eb-f18a6830030b
+:ADDED: [2026-12-13 Sun 02:20]
+:END:
+
+Extend the six planned plates by one to give the [[file:certificate.org][reviewed supplement]]
+at c3a1c6678 room beside the near-zero perturbation. Plate 6 treats
+the third moment, fixed-confidence exponents and uniform thresholds.
+Plate 7 contrasts the exact-zero testing obstruction with an interval
+hit. Make the overlap test visible and import the radius check. State
+unconditional fixed-sample coverage and allow abstention. This is a
+private illustration of proof notes. Use the working title Recovering
+a Mixture and Its Sensor Channels with the proposed owner and date.
+No new article or release. On plate 3 reserve X for latent bits by
+calling the merged matrix M instead.
+
+* Validation · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: validation
+:ID: org:01a26eb8-f201-77f6-af89-7000e05f904b
+:ADDED: [2026-12-13 Sun 02:25]
+:END:
+
+[[file:visual_proof/sensors.pdf][Which seven neighbors belong together?]] · [[file:README.md][Accordion]] · [[file:visual_proof/sensors.tex][Source]].
+PDF SHA-256 =6f74bfc94582c42fb09464173f8bc3707c281fe6e9d46337029c89966c53aede=.
+
+- Rechecked plate 1 against the first exact control and template B.
+  The corrected pair has magnitude 1/2 and removing the common
+  1/16 gives the cover's eight. Plate 2 uses the supplied gain floor
+  for the uniform result. Its two-step inequality uses S in the proof
+  alone. The degree and common-neighbor bounds remain imported.
+- On plate 3 the occupied slot moves 9,10,12,9. After cancellation
+  the rows share only slot 9. A band of degree divisible by 14
+  excludes relation 0. Only proper nonempty subsets of F give
+  nonzero Z. On plate 4 the zero of the integer square for 9 is
+  unique off the diagonal, checked against the [[file:../../papers/q13-passant-code/passant_code_q13.tex::676][published row]].
+  F and S counts use B. The common-band exception imports E.
+- In plate 5 the row of U sums to −154/16 and h gives the cover
+  weights. The proof permits both global signs when both endpoints
+  are feasible. On plate 6 the ordered contributions Q, 2Q and −3Q
+  sum to zero. Pair and orientation powers refer to worst-case fixed
+  confidence in this model, with the precise constants from A and G.
+  In plate 7 the coupling compares data laws, whereas interval
+  acceptance requires the simultaneous event for correctness. The
+  risk bound is unconditional at fixed N. No implementation claim.
+- =make -C notes/C1496/visual_proof check= rebuilt the PDF and eight
+  180 dpi images byte for byte. Clean three-pass compilation.
+  A4 landscape, title, subject, author, English language, date and
+  numbering checked. No duplicate word at identical coordinates.
+  No public landing URL exists, so the PDF uses private footers.
+- =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1496/visual_proof/sensors.pdf=
+  passed the 14 panel labels. Inspected each page in colour and
+  grayscale, plus both PNG contact sheets. The occupied slots, path
+  counts, sign choices and interval overlaps remain visible without
+  colour. Reviewed margins, baselines, markers, contrast and captions.
+- The =papers/scripts/visual_accordion.py= conversion is idempotent.
+  Checked order, relative paths, descriptions and both opening
+  views. Firefox 159.0.1 at 1120 and 390 px loaded all 15 images.
+  Tested every jump and return from both initial disclosure states
+  on both widths. Reader disposition pending for the private guide.

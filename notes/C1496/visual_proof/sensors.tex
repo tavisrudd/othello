@@ -1,0 +1,472 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Seven Neighbors Belong Together?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Recovering a Mixture and Its Sensor Channels},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / Recovering the sensor geometry}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\skipline}{\par\vspace{7pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\mathrm{distinct}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / MIXTURES ON A FIXED TEMPLATE}\par\vfill
+\begin{minipage}{.467\linewidth}
+{\sizeat{36}{40}Which seven neighbors\\belong together?\par}
+\vspace{18pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}Recovering a Mixture and Its Sensor Channels\par}
+\vspace{13pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.494\linewidth}
+\begin{fig}
+\foreach \y/\val/\n in {4.65/0/21,3.38/1/14,2.11/8/28,.84/10/14}{
+ \node[anchor=east] at (1.36,\y) {$\val$};
+ \foreach \i in {1,...,\n}{
+  \pgfmathsetmacro{\x}{1.6+.32*\i}
+  \ifnum\val=0\draw[red,line width=1pt] (\x,\y) circle(2.65pt);
+   \else\fill[blue] (\x,\y) circle(2.65pt);\fi}
+ \node[anchor=west] at ({1.9+.32*\n},\y) {$\n$};}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+One sensor has 77 partners. Group them by corrected covariance magnitude
+on the left, then count the dots on the right. Its seven special
+neighbors hide among the 21 zeros. Can the other readings tell us
+which seven?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{A BLINDED PANEL}{A small reading can come from either end}
+{A panel has 78 binary sensors in a fixed but secretly permuted pattern. Each trial activates exactly twelve before measurement noise. Can pair tables reveal the pattern and calibrate the sensors at once?}
+\begin{panel}
+\sub{Start with a fixed template}{from the paper}
+Choose one of four families with probabilities $w=(a,b,c,d)$,
+allowing zeros. Draw one of its 91 activation sets uniformly.
+The membership bits $X_i$ have mean $p=2/13$.
+Given the set, readings $Y_i$ are independent with
+\[
+ \Pr(Y_i=1\mid X)=b_i+g_i X_i.
+\]
+Both endpoints lie in $[0,1]$. Each gain $g_i$ is nonzero and can
+have either sign. Repeat independently with fixed parameters.
+\skipline
+The private proof, B, imports the pattern from \textit{q13-passant-code}.
+There are six kinds of pairs, called relations. The symmetric matrix
+$A_r$ has a one at each pair in relation $r$ and zeros elsewhere.
+\[
+\begin{array}{c|rrrrrr}
+r&0&1&3&9&10&12\\ \hline
+\text{partners per row}&7&14&14&14&14&14\\
+k_r\text{ in the example}&0&-8&-10&8&-1&0
+\end{array}
+\]
+Here $k_r=1183\Cov(X_i,X_j)$ for pairs of type $r$.
+The example uses $w=(2,4,4,3)/13$. Only $A_0$ has seven neighbors,
+yet the cover pools them with $A_{12}$. Conditional independence gives
+\[
+ C_{ij}=1183\Cov(Y_i,Y_j)=g_i g_j k_r,\qquad i\ne j.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Undo both gain magnitudes}{exact example}
+Give 26 sensors each gain magnitude below. Set $\E Y_i=1/2$
+by taking $b_i=1/2-pg_i$. The geometric mean magnitude $G$ is $1/4$.
+For a pair with $|k_r|=8$, compare the same three choices at both ends.
+\begin{fig}
+\foreach \x/\name in {1/{|g_i|=|g_j|},4/{|C_{ij}|},7.1/{\text{corrections}},10.9/{|B_{ij}|}}{
+ \node at (\x,4.93) {$\name$};}
+\foreach \y/\g/\c/\z in {3.78/{1/8}/{1/8}/2,2.44/{1/4}/{1/2}/1,1.1/{1/2}/2/{1/2}}{
+ \node at (1,\y) {$\g$};\node at (4,\y) {$\c$};
+ \draw[axis] (1.84,\y)--(3.15,\y);
+ \draw[solidline,->] (4.83,\y)--(9.92,\y);
+ \node[above] at (7.3,\y) {$\times(\z)\times(\z)$};
+ \node[red] at (10.9,\y) {$1/2$};}
+\end{fig}
+\captionline{Each row is a possible assignment of gains to the chosen pair.
+Multiply once per sensor by $G/|g_i|$. The common result is $G^2|k_r|$.}
+\skipline
+Write $B_{ij}$ for a corrected entry. Dividing $|B_{ij}|$ by
+$\beta=G^2$ gives the cover units. Even before dividing, every
+corrected row has the same absolute sum because the partner counts
+are fixed. We can use this fact without knowing the permutation.
+\end{panel}
+\takeaway{Find the corrections by balancing rows. What keeps the fit stable when entire relations disappear?}
+
+\plate{2}{ROW BALANCE}{Two steps control a change in calibration}
+{Write the correction at sensor $i$ as $e^{z_i}$ and impose $\sum_i z_i=0$. Start with estimates $\widehat C_{ij}$ for all pairs, including zeros.}
+\begin{panel}
+\sub{Look at the edges that always survive}{local argument}
+Minimize $\sum_{i<j}|\widehat C_{ij}|e^{z_i+z_j}$. Its gradient is
+the vector of absolute row sums. With exact pairs, at the population correction
+$z_i^*=\log(G/|g_i|)$ these sums agree, so convexity gives a minimum
+on the centered space.
+\begin{fig}
+ \foreach \x/\y/\lab in {1/1/i,6/4.3/j,11/1/k}{
+  \draw[blue,line width=1pt] (\x,\y) circle(.38);
+  \node at (\x,\y) {$\lab$};}
+ \draw[solidline] (1.45,1.3)--(5.55,4) (6.45,4)--(10.55,1.3);
+ \node[rotate=33.4,above] at (3.5,2.65) {$u_i+u_j$};
+ \node[rotate=-33.4,above] at (8.5,2.65) {$u_j+u_k$};
+ \draw[other,<->] (1.6,1)--(10.4,1);
+ \node[above] at (6,1) {difference $u_i-u_k$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad One walk in $S=A_1+A_3$.
+The dashed comparison need not be an edge. The estimator does not know $S$.}
+\skipline
+On $S$, $k_r\le-2$ for every mixture. Part B gives at least eight
+common neighbors for every distinct pair. If a centered perturbation
+$u$ has small sums on these edges, subtraction bounds every difference.
+If all sums vanish, $u=0$. Part C quantifies the resulting curvature.
+\end{panel}\hfill
+\begin{panel}
+\sub{Group the magnitudes cautiously}{from the paper}
+Supply $0<\gamma\le\min_i |g_i|$. In the fit impose
+$\max z_i-\min z_i\le\log(1/\gamma)$. If each pair error is at
+most $\gamma^2\rho$, $\rho\le10^{-10}$, part C gives, with $s_i=\operatorname{sign} g_i$,
+\[
+ B_{ij}=\widehat C_{ij}e^{\widehat z_i+\widehat z_j},\qquad
+ |B_{ij}/\beta-s_i s_j k_r|\le\delta=50000\rho .
+\]
+\begin{fig}
+ \draw[axis] (.5,.98)--(11.5,.98) node[below left] {$|B_{ij}|$};
+ \foreach \x in {1.3,1.6,1.94,2.24,2.5,6.1,6.37,6.98,7.25}
+  \fill[blue] (\x,1.55) circle(2.7pt);
+ \foreach \x in {6.62,6.83,7.12,7.42,7.62}
+  \draw[red,line width=.9pt] (\x-.075,1.89) rectangle ++(.15,.15);
+ \draw[solidline] (1.18,2.42)--(2.62,2.42) (5.95,2.42)--(7.82,2.42);
+ \draw[other] (4.31,3.55)--(4.31,.67);
+ \node at (4.31,4.1) {cut};
+ \node at (1.9,3) {one relation};
+ \node at (7.1,3) {two relations};
+ \draw[<->] (2.64,1.55)--(5.96,1.55);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Sorted values, gaps exaggerated.
+Shapes distinguish true relations within the right band. Only the horizontal position is observed.}
+\skipline
+Cut gaps exceeding $\max|B_{ij}|/25000$. A true relation spans
+at most $2\beta\delta$, below the cut since $\max|B_{ij}|\ge(2-\delta)\beta$.
+Thus each band is a union of relations. Part D bounds its spread
+in true $|k_r|$ by $0.01$.
+\end{panel}
+\takeaway{A band can hide several relations. Can we pull one of them out using only its matrix of pairs?}
+
+\newcommand{\bit}[3]{\ifnum#3=1 \fill[blue] (#1,#2) circle(4pt);\else
+\draw[secondary,line width=.7pt] (#1,#2) circle(2.5pt);\fi}
+\newcommand{\bitrow}[5]{
+\node[anchor=east] at (4.4,#1) {$#2$};
+\bit{6}{#1}{#3}\bit{8.25}{#1}{#4}\bit{10.5}{#1}{#5}}
+\newcommand{\bitshead}{\foreach \x/\r in {6/9,8.25/10,10.5/12}
+\node at (\x,5) {$A_{\r}$};}
+\plate{3}{MATRIX POWERS MODULO TWO}{Square until the unwanted part repeats}
+{On the cover the absolute eights come from relations 1 and 9. Use the full 78 by 78 band matrix $M=A_1+A_9$. Its entries are known even though the two summands are hidden.}
+\begin{panel}
+\sub{Follow one occupied slot}{from the paper}
+Multiply matrices modulo two. The template matrices commute, so the
+cross terms in a square cancel. Part D gives
+\[
+ A_9^2=A_{10},\qquad A_{10}^2=A_{12},\qquad A_{12}^2=A_9,
+ \qquad A_1^4=A_1^8 .
+\]
+\begin{fig}
+\bitshead
+\bitrow{4.02}{M=A_1+A_9}{1}{0}{0}
+\bitrow{2.9}{M^2=A_1^2+A_{10}}{0}{1}{0}
+\bitrow{1.78}{M^4=A_1^4+A_{12}}{0}{0}{1}
+\bitrow{.66}{M^8=A_1^4+A_9}{1}{0}{0}
+\draw[solidline,->] (6.26,3.89)--(8,3.02);
+\draw[solidline,->] (8.5,2.77)--(10.24,1.9);
+\draw[solidline,->] (10.22,1.71)--(6.3,.74);
+\end{fig}
+\captionline{A solid disk records the contribution from the changing
+$A_9$ term. Each square moves it one place, with the last place
+wrapping back to the first.}
+\skipline
+The contribution from $A_1$ is identical in the last two rows.
+Adding them cancels it. What remains is a matrix with ones on
+exactly two of the three relations.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the common support}{exact example}
+Let $Z=M^4+M^8$. Compute its matrix square, still modulo two.
+Then change operations. At each position keep a one only if both
+$Z$ and $Z^2$ have a one there.
+\begin{fig}
+\bitshead
+\bitrow{3.88}{Z}{1}{0}{1}
+\bitrow{2.65}{Z^2}{1}{1}{0}
+\draw[highlight] (5.54,2.22) rectangle (6.46,4.31);
+\draw[secondary] (1.1,1.87)--(11.33,1.87);
+\bitrow{1.05}{Z\ \text{AND}\ Z^2}{1}{0}{0}
+\draw[highlight,->] (6,2.2)--(6,1.41);
+\end{fig}
+\captionline{The two rows overlap only in the first column. This
+entrywise intersection returns $A_9$. No matrix multiplication occurs
+in the last step.}
+\skipline
+More generally a band omitting $A_0$ may mix any part of
+$S$ with one or two members of $F=A_9+A_{10}+A_{12}$.
+If $F$ splits across bands, at least one such band omits $A_0$. Try all bands of degree divisible by 14. Part D gives the same cancellation for the $S$ part. Cycling
+one or two occupied slots changes exactly two positions, so the
+intersection isolates one member of $F$ in this case. Bands of degree divisible by 14 containing none or all of $F$ give $Z=0$.
+\end{panel}
+\takeaway{We have one relation in hand. Switch back to ordinary counts to find the seven hidden neighbors.}
+
+\plate{4}{INTEGER PATH COUNTS}{Look for pairs with no common neighbor}
+{Compute an ordinary matrix square. Each off-diagonal entry counts two-step paths between its endpoints. A count class of degree seven must be $A_0$ because the five other relations have degree fourteen each.}
+\begin{panel}
+\sub{Read the zero count}{exact example}
+For the matrix isolated on plate 3 count paths using its edges only.
+Each column below represents a relation. Each dot counts one common
+neighbor of a pair of that type.
+\begin{fig}
+\foreach \x/\r/\c/\d in {2.5/0/0/7,4.2/1/4/14,5.9/3/2/14,7.6/9/2/14,9.3/10/1/14,11/12/4/14}{
+ \node at (\x,5) {$A_{\r}$};
+ \node at (\x,1.3) {$\c$};
+ \node at (\x,.39) {$\d$};
+ \ifnum\c>0 \foreach \j in {1,...,\c}\fill[blue] (\x,{1.64+.61*\j}) circle(3.25pt);\fi}
+ \draw[highlight] (1.98,.02) rectangle (3.02,5.36);
+ \node[anchor=east] at (1.59,1.3) {$A_9^2$};
+ \node[anchor=east] at (1.59,.39) {degree};
+\end{fig}
+\captionline{The integer square row comes from \textit{q13-passant-code},
+integral intersection rows. Diagonal entries are excluded throughout.}
+\skipline
+Here count zero selects just seven partners. Those are precisely the seven
+sought on the cover. For $A_{10}$ the same test works. For $A_{12}$
+use count four. Try both counts and check degree, so the name of the
+isolated relation can stay hidden.
+\end{panel}\hfill
+\begin{panel}
+\sub{What if all three travel together?}{from the paper}
+Suppose $F$ lies in a single band. For instance take
+$w=(19,15,60,10)/104$. The values in template order are
+$(7,-9/2,-17,7,7,-7)$. The seven special neighbors hide in a
+band of size 49. Its complement off the diagonal is $S$.
+\begin{fig}
+\foreach \x/\r/\s/\f in {2.5/0/12/20,4.2/1/10/24,5.9/3/10/24,7.6/9/8/23,9.3/10/8/19,11/12/12/23}{
+ \node at (\x,4.85) {$A_{\r}$};
+ \node at (\x,3.32) {$\s$};
+ \node at (\x,1.52) {$\f$};}
+ \node at (.75,3.32) {$S^2$};\node at (.75,1.52) {$F^2$};
+ \draw[highlight] (7,2.86) rectangle (9.9,3.78);
+ \draw[solidline] (1.9,1.06) rectangle (3.1,1.98);
+\end{fig}
+\captionline{Integer square rows from B. Count eight in $S^2$ gives
+$A_9+A_{10}$. Intersect with its binary square to keep $A_{10}$.
+If $F$ itself is a band, count twenty in $F^2$ gives $A_0$ directly.}
+\skipline
+These two tests cover $F$ alone or joined only by $A_0$, since in the latter case $S$ is the complement. If the common band meets $S$, part E uses
+$k_9+k_{10}+k_{12}=7$ and the $0.01$ bound to show $A_0$ already
+stands alone. Try the possible bands and unions. Accept only a
+degree-seven result. Every step preserves unions of relations.
+\end{panel}
+\takeaway{Across the whole mixture simplex, path counts recover the same seven-neighbor graph.}
+
+\plate{5}{SIGNS AND SCALE}{Follow the signs along the recovered edges}
+{Part F matches $A_0$ to the fixed template. Its automorphism group is $\mathrm{PGL}(2,13)$ by the code theorem. Every match gives the same six relations and four family names.}
+\begin{panel}
+\sub{Choose one sign and propagate}{local argument}
+On $S$, $k_r\le-2$, so $\operatorname{sign} B_{ij}=-s_i s_j$
+even with plate 2's error. A positive entry flips the sign and a
+negative entry keeps it. Start either way.
+\begin{fig}
+\foreach \x/\first/\second in {1.1/+/{-},4.4/{-}/+,7.7/{-}/+,11/+/{-}}{
+ \draw[solidline] (\x,3.49) circle(.39);
+ \node at (\x,3.49) {$\first$};
+ \draw[other] (\x,1.41) circle(.39);
+ \node at (\x,1.41) {$\second$};}
+\foreach \x/\edge in {1.1/+,4.4/{-},7.7/+}{
+ \draw[solidline] (\x+.4,3.49)--(\x+2.9,3.49);
+ \draw[other] (\x+.4,1.41)--(\x+2.9,1.41);
+ \node at (\x+1.65,2.45) {$\edge$};}
+ \node at (6.05,4.78) {one choice};
+ \node at (6.05,.32) {common reversal};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Three edges from a sign propagation
+tree. Middle signs belong to the observed pairs. Circles show the two
+possible readings of those signs.}
+\skipline
+The common-neighbor bound makes $S$ connected. Once the root sign is
+fixed, the tree determines every other sign. Both choices give the
+same $U_{ij}=s_i s_j B_{ij}$, now with the sensor signs removed.
+\end{panel}\hfill
+\begin{panel}
+\sub{Use the fixed total twice}{local argument}
+At population values $U_{ij}=\beta k_r$. Take the covariance of
+$X_i$ with $\sum_j X_j=12$. Removing the diagonal leaves
+$\sum_{j\ne i} k_{r(i,j)}=-1183p(1-p)=-154$. Hence
+\[
+ \beta=-\frac1{154}\sum_{j\ne i}U_{ij},\quad
+ g_i=s_i\sqrt\beta\,e^{-z_i^*},\quad b_i=\E Y_i-pg_i.
+\]
+For the cover, the signed sum before multiplying by $\beta$ is
+$14(-8-10+8-1)=-154$. The row sum of $U$ is $-154/16$,
+giving $\beta=1/16$.
+\skipline
+For each relation read $k_r=U_{ij}/\beta$ and put $h_r=(k_r+28)/13$.
+Part F inverts the four template rows using $a+b+c+d=1$.
+\[
+ d=1-h_1/2,\quad c=1-h_3/2,\quad
+ a=(h_9-3+c+d)/2,\quad b=1-a-c-d .
+\]
+The cover has $(h_1,h_3,h_9)=(20,18,36)/13$.
+This returns $(a,b,c,d)=(2,4,4,3)/13$.
+\skipline
+Retain only population orientations with valid channel endpoints.
+Both work for the cover means and gains. One known gain sign
+selects the true orientation. Without it we may need third moments.
+\end{panel}
+\takeaway{Pairs determine the geometry up to its symmetries and leave at most two channel choices. What changes under reversal?}
+
+\plate{6}{SAMPLE COST}{Three distinct readings can fix the last sign}
+{Compare two admissible orientations with the same means. For distinct sensors, conditional independence scales each joint centered moment by the product of their gains.}
+\begin{panel}
+\sub{Cube the centered total}{local argument}
+Let $V_i=X_i-p$. Since $\sum_i V_i=0$, expand its cube and
+sort by the number of distinct indices. Put $Q=\sum_i V_i^3$.
+\begin{fig}
+\draw[axis] (.55,1.72)--(11.54,1.72);
+\foreach \x/\val in {1.25/0,3.55/Q,5.85/{2Q},8.15/{3Q}}{
+ \draw[secondary] (\x,1.63)--(\x,1.81);
+ \node[below] at (\x,1.59) {$\val$};}
+\draw[solidline,->] (1.25,3.29)--(3.55,3.29);
+\draw[solidline,->] (3.55,3.29)--(8.15,3.29);
+\draw[other,->] (8.15,.56)--(1.25,.56);
+\node at (2.4,4.08) {all equal};
+\node at (5.85,4.08) {all distinct};
+\node[anchor=west] at (8.42,.56) {exactly two equal};
+\end{fig}
+\captionline{The equal pairs contribute $3\sum_i V_i^2\sum_{j\ne i}V_j=-3Q$.
+The ordered distinct triples must contribute $2Q$ to close the sum.}
+\skipline
+With twelve active sensors $2Q=2\cdot78p(1-p)(1-2p)=2376/169$.
+Sum observed centered third moments over ordered distinct triples,
+dividing each by its proposed gain product. The right orientation gives
+this positive total at population level. Reversal negates it.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the costs of two decisions}{from the paper}
+Take $N$ independent panels and $0<\alpha<1$. Estimate raw moments
+up to degree three. With $H=78+\binom{78}2+\binom{78}3$ all errors
+are at most $t=\sqrt{\log(2H/\alpha)/(2N)}$ with probability at least
+$1-\alpha$ by Hoeffding and a union bound.
+\skipline
+\textbf{Pairs.} Centering costs at most $3t$ before scaling.
+Set $\rho=3549t/\gamma^2$. When $\rho\le10^{-10}$,
+parts A--G give exact geometry up to symmetry. With
+$\delta=50000\rho$ the maximum errors after one common sign choice are
+\[
+ 4\delta\ \text{in weights},\qquad
+ 2\delta\ \text{in relative gains},\qquad
+ t+2p\delta\ \text{in intercepts}.
+\]
+\textbf{Triples.} Centering costs at most $13t$. If also
+$t\le10^{-8}\gamma^3$, part G proves the positive-sum rule selects
+the correct orientation on the same event.
+\skipline
+At fixed confidence (say $3/4$) the worst-case draw counts grow as
+$\gamma^{-4}$ for geometry and $\gamma^{-6}$ for orientation as
+$\gamma$ decreases to zero. Part H supplies the matching lower powers.
+Changing geometry can first alter quadratic terms. Reversing all
+gains leaves all even terms fixed.
+\skipline
+The intercept bound uses the true orientation. The raw estimates may fall outside probability ranges. These conditions assume exact fitting. Their constants
+are conservative and template matching may require exhaustive search.
+\end{panel}
+\takeaway{An extra unknown sign can cost two more powers of inverse gain. Can we certify a fit without testing for exact zeros?}
+
+\plate{7}{A CERTIFICATE THAT CAN ABSTAIN}{Certify the neighbors without deciding which pairs have zero covariance}
+{Return to the cover. A tiny shift of mixture weight can turn every zero into a nonzero entry. We can still test a proposed correction using intervals.}
+\begin{panel}
+\sub{Move a little mass}{exact example}
+Transfer $h/13$ from family two to family three, $0<h<1$.
+Keep all gains, intercepts and labels unchanged. The cover's two
+zero relations take different paths.
+\begin{fig}
+ \draw[axis] (.9,1.52)--(10.6,1.52) node[right] {$h$};
+ \draw[axis] (.9,.4)--(.9,5.04);
+ \draw[solidline] (.9,1.52)--(8.9,4.72);
+ \draw[other] (.9,1.52)--(8.9,.72);
+ \fill[ink] (.9,1.52) circle(3pt);
+ \draw[blue,fill=white] (8.9,4.72) circle(3pt);
+ \draw[gold,fill=white] (8.9,.72) circle(3pt);
+ \node[anchor=west] at (9.15,4.72) {$k_0=4h$};
+ \node[anchor=west] at (9.15,.72) {$k_{12}=-h$};
+ \node[below left] at (.86,1.48) {$0$};
+ \node[above] at (8.9,1.52) {$1$};
+\end{fig}
+\captionline{Use the four concurrence rows of B. The changes in columns
+0 and 12 are $4$ and $-1$ per unit $h$ in scaled covariance.}
+\skipline
+Couple the two family draws so they agree except with probability
+$h/13$. On agreement use identical supports and sensor randomness.
+Even for $N$ panels the total variation distance is at most $Nh/13$.
+With equal priors the testing error is at least $(1-Nh/13)/2$. As $h$ tends to zero this rules out any uniform advantage over guessing.
+\end{panel}\hfill
+\begin{panel}
+\sub{Accept a verified hit}{from the paper}
+The private certificate, A--C, uses the same fixed-$N$ moment event.
+Given centered candidate log corrections, a gradient and curvature
+test can bound their distance from truth without a supplied gain floor.
+Nonzero gains are still required. If successful, enclose the true
+$\beta|k_r|$ for each pair.
+\begin{fig}
+\foreach \y/\lo/\hi in {4.7/1/3.35,3.92/1.35/3.72,3.14/3.45/5.92,2.36/4.24/6.71,1.58/8.16/10.2,.8/8.73/11.34}{
+ \draw[solidline,|-|] (\lo,\y)--(\hi,\y);}
+ \draw[other] (2.15,3.55)--(2.15,5.04) (4.95,2.03)--(4.95,3.49)
+ (9.31,.45)--(9.31,1.94);
+ \draw[highlight] (7.44,.43)--(7.44,5.06);
+ \node[anchor=west] at (7.62,4.68) {gap};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Six intervals, with hidden true
+values dashed. Overlap joins the first four in one component. A gap
+separates the last two. Lengths are schematic.}
+\skipline
+All intervals from a true relation share a point, so it cannot split. Try the same matrix tests on components.
+Any degree-seven hit must still be $A_0$. Verify a template match and
+abstain on failure. The probability of a false certificate is at most
+$\alpha$ overall, with no conditional guarantee among accepted fits.
+\end{panel}
+\takeaway{The seven neighbors are recoverable because whole relations stay together, even when several share a measured value.}
+\end{document}
