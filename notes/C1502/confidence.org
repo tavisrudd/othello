@@ -63,3 +63,32 @@ claimed lower bound already holds.
 The distribution of the restored entries is oblivious to the
 algorithm's coins. Conditioning serves only to compute the probability
 of identical replies. There is no adaptive choice of corruptions.
+
+* Verifying the promise costs a full pass in order
+:PROPERTIES:
+:ID: org:01a26ee1-448b-73e5-b039-36d13f7e0b09
+:ADDED: [2026-12-13 Sun 03:09]
+:END:
+
+Suppose instead that the algorithm must answer yes or no on every
+array according as some message meets $2e+s<D$. Even random
+adaptive tests with error at most $\delta<1/2$ require at least
+\[
+                  (1-2\delta)(B-s-e)
+\]
+expected probes on a particular yes instance, with
+$s=D\bmod 2$ and $e=(D-s)/2-1$. This is linear in B for fixed
+$\delta$. The erasure pattern may be known for free.
+
+Indeed start with any valid array, erase s positions and corrupt
+e other positions. It is a yes instance. Change any one of the
+remaining $B-s-e$ pristine blocks. The old word now has e+1
+observed disagreements. A word within the promised radius could
+have at most e. The two would differ in at most
+$e+1+e+s=D-1$ positions, impossible by distance. So every such
+change gives a no instance with the same erasures. Couple the
+runs on the two inputs with common coins. They agree until the
+changed position is read. Since the answers must differ with
+probability at least $1-2\delta$, each pristine position is probed
+with at least that probability on the original input. Sum these
+probabilities. The [[file:integration.org][full verification pass]] gives the matching order.
