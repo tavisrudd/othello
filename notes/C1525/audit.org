@@ -44,7 +44,7 @@ An oscillation bound on the derivative therefore gives
                   M\preceq C\preceq (1+q)M .
 \]
 Specifically, for any such law with m=64 and max x_i≤.0313
-the reduced rate bound is .0313/(1−.0313)<.033. Put
+with r=m−1=63 the reduced rate bound is .0313/(1−.0313)<.033. Put
 h=1/(64·.967). The [[file:../C1524/2026-12-13-variance.org::*Sparse selections gain another factor][sparse derivative estimate]] gives
 \[
  q=.00054 >
@@ -96,7 +96,7 @@ including cross terms. For this local question let A=C, B=M.
 The same algebra applies to grouped or damped A,B under
 congruence and addition of the same positive semidefinite
 penalty, taking compatible right sides on the common quotient.
-The KL interpretation here concerns only the original problem.
+The KL interpretation here concerns only the original problem. In general write K=GᵀA⁻¹G.
 
 Write X=B⁻¹G, Y=AX, R=G−Y and H=GᵀX. Form
 \[
@@ -107,8 +107,8 @@ From completing the square, K=J+RᵀA⁻¹R, so
  J+T/(1+q)\preceq K\preceq J+T,\qquad
  \frac q{1+q}T\preceq q^3 K .
 \]
-For the width inequality conjugate by B and diagonalize the
-resulting operator. In those coordinates R has multiplier
+For the width inequality diagonalize B^(−1/2)AB^(−1/2) on
+the quotient. In those coordinates R has multiplier
 1−λ on the transformed right sides, so T≤q²H≤q²(1+q)K.
 This proves a relative interval width ≤.00054³ < 2^(−32)
 for every quadratic query after one block application of A.
@@ -158,7 +158,7 @@ The exact target may leave little allowance for rounding.
    No machine timing or demonstrated production demand here.
 
 The strongest shortcut depends on the question being asked.
-The variance cap controls an entire line of fits, so a finite
+The inclusion-rate cap controls an entire line of fits, so a finite
 cost comparison can skip inversion. Local quadratic responses
 square the solution error and admit the extra factor q in the
 interval width. The open issue is whether a workload needs enough

@@ -6,7 +6,9 @@
 :ADDED: [2026-12-13 Sun 10:58]
 :END:
 For the exact preconditioned conjugate gradient error supremum
-R_k of [[file:../C1523/extremes.org][the Fisher proof]], as k tends to infinity,
+R_k of [[file:../C1523/extremes.org][the Fisher proof]], use the energy norm after k steps
+divided by its nonzero initial value. The Fisher inclusion uses
+the [[file:../C1523/sampling.org::*A direct match][imported lower bound]] C≥M. As k tends to infinity,
 \[
  R_k=\frac{(2k)^{-k}}{e}
           \left(1+\frac{5}{4k}+O(k^{-2})\right).
@@ -89,7 +91,7 @@ There is one root x₀=−1−1/c corresponding to λ=0 and n−1
 interlacing roots x_j in (−1,1). The extra item adds λ=1
 in the limit, since its off-diagonal couplings vanish after
 normalization. For instance scale all n probabilities by 1−ε
-and give the last item probability ε. The n limiting positive
+and give the last item probability ε, taking ε↓0 at fixed k. The n limiting positive
 eigenvalues are distinct, so the interpolation bound passes
 to the supremum by continuity.
 
@@ -148,7 +150,7 @@ The monic polynomial of all eigenvalues in the limit is
 Its derivative at a positive root equals that root times the
 derivative of the positive-root polynomial. Therefore the sum
 of absolute Lagrange weights at zero is S=Λ(2/c)^n W.
-By the trace identity the positive excesses sum to one.
+By the trace identity the nonnegative excesses sum to one.
 Their squares sum to c²Σ(1+x_j)²=3/(2k)+O(k^{-2}),
 and the sum of cubes is O(k^{-2}) by the maximum excess.
 Thus
@@ -162,6 +164,51 @@ Thus
 The [[file:../C1523/extremes.org::*A matching family from one draw][initial energy allocation]] forces relative error at least
 1/S. This gives the claimed two terms without assuming that
 every positive trace-one spectrum is a subset spectrum.
+
+* The optimized product comparison on the same Fisher family
+:PROPERTIES:
+:ID: org:01a27091-1104-734e-b079-7ff98fe743be
+:ADDED: [2026-12-13 Sun 11:01]
+:END:
+The [[file:trace.org::*Can an optimal scalar already give the local rate?][optimized singular-value product]] can lose a factor of
+order at least k even on the preceding worst-case family.
+Here the claim concerns the inequality alone. Take the n
+limiting positive nodes in the x coordinate, namely −1 and the
+interior x_j above. Their monic polynomial is
+\[
+             L(x)=\frac{(x+1)Q(x)}{2^n(x-x_0)} .
+\]
+As in the cited comparison project the scalar into their real
+interval, writing it as 1+c(1+x). In the product of the k
+largest factors we may lower bound by omitting any one node y.
+The result is at least \(c^k |L(x)/(x-y)|/e\) since the retained
+eigenvalue product is at most e. Quotients are continuous at y.
+
+Write x=cos θ and choose the closest multiple of π to nθ+φ,
+say jπ. As θ≥θ₁, 1≤j≤n. Set θ_n=π and y=cos θ_j.
+The sine bound on half a period and the phase derivative give
+\[
+ |\sin(n\theta+\phi)|\ge c_0 n |\theta-\theta_j|
+\]
+for an absolute c₀>0 and all sufficiently large n. Also
+\[
+ |x-y|\le C(\pi-\theta)|\theta-\theta_j|.
+\]
+Indeed for j=n integrate sin over the interval. Otherwise
+π−θ is at least a constant times 1/n by the phase gap at π,
+and the angular distance is O(1/n), so the same estimate follows.
+Since (1+cos θ)/sin θ=tan((π−θ)/2)≥(π−θ)/2,
+D≥n and x−x₀=O(n), substitution in L gives
+\[
+                  |L(x)/(x-y)|\ge c_1 n/2^n .
+\]
+Take limits at the endpoint. As (ck)^k tends to one, the product
+bound is Ω(k)(2k)^(−k) even at its best shift. At fixed k the
+minimum varies continuously with the nodes by compactness, so
+positive probabilities sufficiently close to the limit preserve
+this separation and the interpolation lower estimate to arbitrary
+accuracy. This does not assert the cosine spectrum of the other
+example is realizable.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:

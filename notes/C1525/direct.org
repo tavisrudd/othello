@@ -12,13 +12,14 @@ More generally let h=min(m,n−m) and g be the number of distinct
 weights. Given the tie partition, in exact real arithmetic there
 is a direct control with the following bounds.
 
-- Setup takes O(n+gh) operations. Repeated solves cost
+- Ordinary solver setup takes O(n+gh) operations. Repeated solves cost
   \(O(n+g\min(g,h))\) each with elementary polynomial arithmetic.
   The small-degree route below handles zero diagonal terms without
   pivot guesses. Its dense system has size at most h−1 and is Hankel.
 - For a large batch, one undamped auxiliary solve or two damped
   auxiliary solves give a reusable inverse representation. It
-  requires only O(g) scalars beyond the tie map. Applying it takes
+  requires only O(g) scalars beyond the tie map after diagonal
+  recovery. Charge this additional setup separately as below. Applying it takes
   two simple Cauchy products and diagonal operations, hence also
   admits fast polynomial evaluation. No triangular solve remains
   per direction. Compare against the [[file:../C1521/bayes.org::*A direct alternative for many right sides][recursive displacement solve]].
@@ -166,7 +167,7 @@ contributes the product of the two multipliers, with the additional
 term \(w z/(1+w z)^2\) on coincident items. Extract degree h and
 divide by Z. These are uncentered second moments. On a nontrivial
 tie the within-tie contrast eigenvalue is therefore δ_a. At h=1
-the entire correction disappears. For singleton groups δ_a can
+the entire correction disappears and Sx=b gives x=D⁻¹b. For singleton groups δ_a can
 vanish or be negative, even though S is positive definite.
 
 For r>0 reverse the rows of T. The result is triangular Toeplitz
@@ -313,7 +314,7 @@ by one coordinate and forgetting contrasts fails this test.
   preconditioned directions with the same action and tolerance.
   Report setup, one direction, amortization across repeated batches,
   peak storage, bit sizes and the cost of changing weights. Include
-  all residual checks. A new weight vector generally invalidates
+  all residual checks. Changing E or the weights generally invalidates
   the factors. A new right side alone does not.
 - For the iterative control distinguish consecutive dependent steps
   from parallel directions. The inverse products have no such
