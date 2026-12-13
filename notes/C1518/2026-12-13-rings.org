@@ -1,0 +1,113 @@
+#+title: Every neighbor agrees. Can the student learn the teacher’s decision?
+#+date: 2026-12-13
+
+* The control
+:PROPERTIES:
+:ID: org:01a26fdc-6cce-76b6-b4b9-0d2796ca6562
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+A teacher recognizes a binary attribute. A student preserves the
+teacher's complete ranking of which examples resemble each other.
+Can we train a linear head on the frozen student to copy the teacher?
+Even unlimited access to its soft labels may leave the best logistic
+head exactly at a coin flip on the training set.
+
+This is a finite, paired diagnostic for a proposed inference from
+alignment. It does not refute an empirical trend in trained networks.
+There is no distribution shift, layer selection, missing pair or
+estimation noise. See [[file:sources.org][the motivating measurements and training losses]].
+
+* One circle, two heights
+:PROPERTIES:
+:ID: org:01a26fdc-6cce-76b6-b4b9-0d267a31f814
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Take n divisible by four, n at least four. Place n/2 distinct points
+on an open semicircle of the unit circle and include their antipodes.
+Choose angles so that each point ranks all others strictly by dot
+product. Indeed each equality between two competitors would require
+a reflection coincidence about the query axis. With independent
+generic angles the finitely many such equations are avoided.
+Label the points alternately + and − in circular order. Antipodal
+points have equal labels, since n/2 is even. Each class has mean zero.
+
+Let x_i be the planar point and y_i its sign. Give the student x_i
+and the teacher (x_i, δ y_i)/sqrt(1+δ²). All embeddings have norm
+one. Take 2δ² smaller than the least within-row gap of the student's
+off-diagonal dot products. Every pairwise comparison survives since
+the numerator changes in a comparison by at most 2δ² and scaling
+is common. Euclidean and cosine neighbor rankings therefore agree
+for every k, including rank order. Self comparisons can be omitted.
+For a hand check take angles 0, π/3, π, 4π/3 and δ=1/4. The
+off-diagonal dot products are −1, −1/2 and 1/2 in every row.
+
+Writing K for the student Gram matrix, the teacher Gram matrix is
+(K+δ²yyᵀ)/(1+δ²). Both are centered and Ky=0. Their linear CKA is
+
+  1 / sqrt(1 + δ⁴ n² / ‖K‖²_F).
+
+This tends to one for fixed n. Pair distances and angles on triples
+of distinct points converge as well by continuity. The teacher
+reads the last coordinate with a positive scale to give logits
+a y_i for any fixed a>0. That scale grows as δ decreases.
+
+* Distillation has no usable linear signal here
+:PROPERTIES:
+:ID: org:01a26fdc-6cce-76b6-b4b9-0d2505755909
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+Let q_i = sigmoid(a y_i) be the binary target, with a absorbing any
+fixed positive temperature. Fit an affine logit b+wᵀx_i by mean
+binary cross-entropy. At the zero head the residuals 1/2−q_i
+are a common multiple of y_i. Both the intercept and slope gradients
+vanish because the labels balance and each class sums to zero.
+Convexity gives a global minimum of log 2. The design has full
+affine rank so the logits at the optimum are unique. This also
+holds with hard targets or any fixed convex mix of the two.
+
+Even optimizing classification directly gives only 1/2+1/n:
+a half-plane cuts out a circular interval whose label imbalance is
+at most one, and a supporting line can isolate any single positive.
+Thus the coin flip is exact for optimal log loss. The best possible
+classification advantage can be made arbitrarily small.
+
+* A test that exposes the failure before training
+:PROPERTIES:
+:ID: org:01a26fdc-6cce-76b6-b4b9-0d24eedd5500
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+For a frozen design X, let q be arbitrary strictly interior teacher
+probabilities, q̄ their mean, and g = Xᵀ(q−q̄1)/n. The best constant
+logit is log(q̄/(1−q̄)). Its slope gradient is −g. Hence g=0 is
+necessary and sufficient for no possible improvement in empirical
+binary log loss by an affine head. When the centered design has
+largest squared singular value nλ>0, use centered features and
+move the slope by 4g/λ from zero. The Hessian in slope is bounded
+by λI/4 since each sigmoid derivative is at most 1/4. The quadratic
+upper bound certifies loss reduction at least 2‖g‖²/λ. This is an
+ordinary convex optimization test. It does not estimate held-out gain.
+
+Positive control on exactly the same example set. Give the student
+the lifted features and select the last coordinate with the teacher
+scale. Both students have perfect neighbor agreement, but only one
+recovers the soft targets exactly. To compare equal ambient dimensions
+append a zero coordinate to the planar student. Report the fitted
+head norm and sweep a norm cap. The perfect fit needs a large head.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fdc-6cce-76b6-b4b9-0d2327eaef5c
+:ADDED: [2026-12-13 Sun 07:44]
+:END:
+
+A whole task can sit in a direction too small to change one ordering.
+The signed mean detects its loss. Check the norm price explicitly:
+the teacher needs norm a sqrt(1+δ²)/δ to produce these logits. Under
+a fixed cap the logit gap in this construction vanishes as δ shrinks.
+A fixed-margin, norm-controlled comparison is the next serious test.
+Allowing nonlinear adaptation, updating features or moving to unseen
+examples changes the question. No novelty or speed claim.

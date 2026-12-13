@@ -1,0 +1,31 @@
+#+title: C1518 · Measurements and learning objectives · 13 December
+
+Four primary works, zero at full text depth. All reads partial.
+Direct arXiv identifier lookups in the web interface, then exact
+version PDFs via the shared cache and its text extraction. Four
+known items requested, four retained, no ranked search or date
+filter. This is a positive methods comparison only. No citation
+closure or originality assessment. Text lines refer to the cached
+extraction. Each identifier without its version is the arXiv cache key.
+
+1. Huh, Cheung, Wang and Isola, [[https://arxiv.org/abs/2405.07987v5][The Platonic Representation Hypothesis]],
+   v5, lines 121–125, captions of Figures 2–3 in part and §6 opening.
+   Their normalized neighbor overlap motivates testing every k. They
+   explicitly discuss limitations including modality-specific content.
+   The frozen-head implication tested here is our question.
+   SHA-256 =fa9b7cc99c1e852960733b2ac89069bf448b2451bd198b4fc2d93aedb533e858=.
+2. Hinton, Vinyals and Dean, [[https://arxiv.org/abs/1503.02531v1][Distilling the Knowledge in a Neural Network]],
+   v1, lines 81–101 on teacher probabilities and soft targets.
+   Use a nonzero finite logit at fixed temperature. The restricted
+   binary frozen student is our control.
+   SHA-256 =74e6689115c539db499f9d6153edecb364059926fd45402454f8210442444c5a=.
+3. Park, Kim, Lu and Cho, [[https://arxiv.org/abs/1904.05068v2][Relational Knowledge Distillation]], v2,
+   abstract and §3.2.1 opening, lines 28 and 303–312. Test continuity
+   of distances and angles separately from the learned decision.
+   No claim that feature training with their loss must fail.
+   SHA-256 =f95d58df95d542a63557ea25dee6734736c9249b1bb3040124427ec44a0d15a3=.
+4. Kornblith, Norouzi, Lee and Hinton, [[https://arxiv.org/abs/1905.00414v4][Similarity of Neural Network Representations Revisited]],
+   v4, §2.1 opening and centered kernel alignment definition, lines
+   81–84 and 253–265. Use normalized centered Gram inner products
+   with the linear kernel. No debiased estimator is implied.
+   SHA-256 =ed7da67c8a73d90966d91f0d4e9c006e9113d113fe16d77fbde1022a90c38bea=.
