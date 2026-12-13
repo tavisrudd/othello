@@ -55,3 +55,62 @@ Obtain an independent mathematical review for proof results. Record
 evidence, limits and disposition. For a paper candidate propose a
 calibrated charter and visual argument. Give Opus a concrete example,
 controls and a reason to stop if the use case fails.
+
+** Private verification · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e85-6aa7-7557-8051-806adf246541
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+[[file:proof.org][Proof A–H]] frozen at f494c08f8. [[file:opus.org][Four controls and an impossibility
+test]] at a3ad57fce. [[file:fable-review.org][Independent mathematical review and recheck]]
+at 43025dbbf. [[file:brief.org][Proposed charter, calibration and checklist]] and [[file:guide.org][plate plan]]
+at d8819d572, with the pair-law qualification in cd03390bf. The
+[[file:certificate.org][data-dependent certificate]] at cd03390bf is a separate closeout
+supplement outside the frozen review.
+
+Fable found no major defect. The review checked the published
+intersection inputs as assumptions, the all-simplex deduction, the
+sampling bounds, all four controls and the zero/tie perturbation.
+Adopted the minor changes to A at 032753402. The finite fit takes
+a supplied lower gain bound, the estimator specifies its failure and
+tie decisions, and the collision example is linked. Fable verified
+these edits. The brief now says at most two joint laws, since
+endpoint feasibility can exclude a global reversal.
+
+The core proof passed the private technical gate. Any manuscript
+remains on hold. The result is specific to the fixed 78-sensor law
+from [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code]]. The source enumeration was not replayed here.
+Neither the conservative constants nor the template-matching step
+establish a useful deployment. No empirical performance, dedicated
+paper, public claim or priority result has been approved.
+
+** Mystery ledger · ej and tt · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e85-6aa7-7557-8051-806909a58fc9
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+- Settled. The zero and fused classes previously outside the generic
+  inverse all admit an invariant degree-seven hit. Binary squaring
+  separates a split among 9,10,12. If those three stay together their
+  signed sum seven and the two integral squares handle the exceptions.
+- Settled. An arbitrarily small change in mixture weights can alter
+  the exact zero pattern and destroy a tie. The coupling in Opus
+  shows why there is no uniform exact test for this pattern. The
+  decoder only needs the hidden geometric relation, which survives.
+- Settled. With nonzero channels the remaining absolute sign costs a
+  different power of the gain floor. Known sign and unknown sign have
+  sample powers four and six, respectively, at fixed confidence for
+  the corresponding tasks. Reversing all gains erases every even
+  difference and leaves the first possible signal at order three.
+- Closeout question. Can an incomplete numerical fit ever be certified
+  without the worst-case design bound? The supplement gives a
+  deterministic curvature check and interval-based inference on one
+  simultaneous moment event. It permits abstention. Independent review
+  of that extension, outward rounding, acceptance frequency and
+  feasible sample budgets remain separate gates.
+- Two dead sensors allow an invisible transposition. The exact
+  classification with one dead sensor lies outside the nonzero-gain
+  model. No extension to unknown support families or correlated
+  channels follows. The [[file:../C1474/mixture-audit.org][prior comparison]] also keeps novelty open.
