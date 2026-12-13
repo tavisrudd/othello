@@ -1,0 +1,201 @@
+#+title: C1532 · Is there time to rearrange the morning shift? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8c2d2725a54
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+One morning schedule fills three of four slots. Its exact
+one-job gap costs little if the afternoon has spare capacity.
+With one extra mandatory afternoon job the same schedule loses
+a deadline. The rescue needs all three early assignments changed
+before dispatch. An exact solution of the afternoon alone comes
+too late.
+
+Use the [[file:modes.org][two certified modes]] on a synthetic finite workload.
+The loss units and probabilities below are test inputs. There
+are no runtime estimates. Hard service guarantees and expected
+loss are separate contracts. Fix one before choosing a mode.
+
+* Jobs, state and loss
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8c1b40043c8
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+Four resources have morning capacities (1,1,1,1). Each job uses
+one of its allowed load vectors once, entirely within one shift.
+Write e_i for one unit of resource i.
+
+- Three mandatory repairs A₁,A₂,A₃ must run in the morning.
+  Repair A_i uses either e_i or e_{i+1}.
+- B uses e₁. C uses e₁+e₄. Both are due by close of day.
+- Completing all three repairs releases one mandatory inspection
+  requiring e₁ in the afternoon. It cannot run earlier. Let H
+  be zero or one according as an additional emergency requiring
+  e₁ is absent or mandatory in the afternoon. No other work arrives.
+- Afternoon capacities are (3,0,0,1). Jobs carried forward retain
+  their loads. A commitment in the morning is irrevocable.
+  Assume exact loads, capacities, completion and handoff. The
+  uncertainty set concerns H alone unless stated otherwise.
+
+For a morning assignment write \(r_B,r_C\) for the zero-one
+indicators of unfinished B,C. After the urgent repairs the next
+state has these pending jobs and one inspection. Afternoon demand
+for resource 1 is \(r_B+r_C+1+H\), and for resource 4 it is
+\(r_C\). Service all mandatory work first. Thus the least number
+of unfinished ordinary jobs at close is exactly
+\[
+             u_H=(r_B+r_C+1+H-3)_+.
+\]
+With overload one either ordinary job can be deferred past close.
+For a contract that permits such a miss charge
+\(J_H=u_H+d(r_B+r_C)\) with \(d=1/32\) per job crossing noon.
+Under the hard contract additionally require \(u_H=0\) for
+every allowed H, and allow objective loss at most 1/16 from
+the optimum in each scenario.
+
+* What the two certificates buy
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8c080d4d73f
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+A bounded first attempt dispatches A_i on i in order. Neither B
+nor C then fits. The three jobs are feasible, and their count
+is within one of optimal because every morning job consumes at
+least one of the four resource units. In fact B,C both need
+resource 1, so \(r_B+r_C\ge1\) and \(J_H\ge d\) for every plan.
+
+- *A, certified approximate.* Carry B,C. The afternoon demand is
+  \((3+H,0,0,1)\). With H known zero, all deadlines hold and the
+  loss above the lower bound is d<1/16. The proof can stop here
+  without producing a better arrangement. With H possibly one
+  the very same local count certificate allows a miss. It fails
+  the hard gate.
+- *E, certified exact.* Move each A_i to i+1 and dispatch B on 1.
+  Carry C. Afternoon demand is \((2+H,0,0,1)\), feasible even
+  for H=1. The cost d matches the universal lower bound. This
+  proves optimality simultaneously across both scenarios, as in
+  the [[file:../2026-07-17-c252-decision-focused-fault-discovery.md][common decision criterion]]. Knowing whether H will occur is
+  unnecessary for this exact plan.
+
+The hard rule accepts A when the emergency is ruled out and A
+is cheaper to certify. With H possible, require E or another
+certificate meeting the same hard guarantee. In this instance
+a valid rescue necessarily attains optimum. A schedule containing
+C and all repairs uses at least five units. To carry at most one
+job, B must therefore run now. B displaces A₁, which displaces
+A₂, which displaces A₃. Any prior commitment of even one A_i
+to its original slot makes rescue impossible. Holding the search
+open while issuing tentative assignments as final is unsafe.
+
+The shift in later work is explicit. With the same H=1, resources
+and incoming jobs, dispatching B now removes one future unit of
+resource 1 and changes the residual shortfall from one to zero.
+The inspection remains in both cases. Treating future demand
+as independent of today's assignments would erase the benefit.
+Dropping the inspection would incorrectly clear A under H=1.
+
+* Price the computation and protect the cutoff
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8bf184ec0e9
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+Let S be the remaining time to the first irreversible reservation.
+Charge sensing, snapshot binding, candidate construction, checking,
+communication and commitment. Use certified upper bounds where a
+deadline is hard. If the complete A-then-E path cannot fit, use
+the emergency uncertainty set to route directly before starting
+A. Allow reuse only for work actually shared. If E cannot fit
+either, declare loss of guarantee unless an unexpired verified
+fallback works on this snapshot. The old A plan is no fallback
+for the heavy case. A token for E must be reserved as well as
+time. For repeated days with independent daily resets and one
+extra token per rescue, each day allowing H=1 requires one such
+token under this solver menu. Unknown future flags require a
+reserve for the worst allowed count. Repeated use of a cached
+exact assignment can invalidate that token model.
+
+For a *soft* contract let p be the conditional probability of
+H=1 given the information available at dispatch. Timely E over
+A saves \(d+p\) in expected loss. A net extra verified solve cost
+c, in the same units, is worthwhile for this criterion precisely
+when \(c<d+p\), with ties indifferent. For illustration set
+\(c=1/8\). The switching probability is 3/32. A prior range
+[0,1/16] favors A throughout, [1/8,1] favors E throughout, and
+[0,1/8] admits both rankings. No probability estimate follows
+from the resource model. Exact optimization cannot narrow that
+last prior interval.
+
+If attempting E incurs c even on timeout, and time is reserved
+for a checked A fallback in either scenario under this soft
+contract, let \(q_h\) denote the conditional probability of a
+usable E result by the cutoff given H=h. The expected saving
+before c becomes
+\[
+            (1-p)q_0 d+p q_1(1+d).
+\]
+This permits correlated emergency and compute load. For example
+with \(q_0=1,q_1=0\), paying 1/8 loses for every p. A failed
+attempt that also consumes the fallback window requires an
+explicit additional loss model. For hard service a favorable
+expectation cannot substitute for guaranteed completion.
+
+* Ergodis and Opus checks
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8be4572c2bd
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+Local read-only comparison at =ergodis-private= revision =6bacd4de7=.
+The [[file:~/src/ergodis-private/src/scheduling_contract.rs::47][resource allocation input]] uses capacities and families of
+options. The [[file:~/src/ergodis-private/src/scheduling_contract.rs::246][answer]] separates scheduled count, completeness,
+target attainment and assignment. The [[file:~/src/ergodis-private/src/resource_capacity_search.rs::281][weighted-load bound]]
+supports the count comparison here with unit weights. These
+interfaces motivate the static controls. The two-shift state,
+observation, cost and deadline checks are proposed outside them.
+No claim that the provider implements this controller.
+
+1. Check source job identities, one allowed option per scheduled
+   job, loads, mandatory service and both carried identities.
+   Recompute the next-state demand from the committed assignment.
+   Verify the lower bound and the allowed loss under each surviving
+   flag. A bare count or search completion flag is insufficient.
+2. Compare A, direct E, A then E with cutoff, and a simple
+   augmenting repair. On this chain the latter walks to the free
+   last slot and shifts assignments backwards. Its witness and
+   the bound already prove E. General exact search can lose to
+   this control. Cache the verified plan for unchanged snapshots.
+   If the better witness is already available at lower cost, use
+   it even on the light day.
+3. Extend to k repairs on k+1 resources, k≥2, replacing 4 by
+   k+1 in the loads and retaining the same afternoon demands.
+   The first plan is within one job and has ratio k/(k+1),
+   arbitrarily close to one. Rescue changes all k assignments.
+   A fixed limit on the number of repairs allowed to move fails
+   for large k. A linear chain walk still succeeds.
+4. Replay each branch against the same releases and capacities.
+   Record setup, checking, elapsed age, lost opportunities,
+   committed jobs and terminal misses. Inject a stale plan after
+   slot 1 is bound. Also reduce afternoon capacity 1 from three
+   to two with H=1. Even E must then carry at least one ordinary
+   job into zero spare capacity. Report infeasibility of the
+   hard contract, irrespective of the solve budget.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a0-a4fd-7284-8c4a-b8bd82e6fc8c
+:ADDED: [2026-12-13 Sun 11:18]
+:END:
+
+A vanishing fractional scheduling gap can still lose a deadline.
+The discontinuity is the last spare resource unit. The chain
+explains why short local repairs fail and why the strongest
+baseline here is cheap. The open gate is whether a genuine
+implementation has a nonempty regime where the approximate
+certificate is cheaper after accounting for plan reuse, exact
+repairs, checking and dispatch. No budget advantage follows from
+the example alone.
