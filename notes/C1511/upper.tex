@@ -26,7 +26,20 @@ through degree $n+1$, with coefficient one-norm. Indeed the term
 for $k=2j$ uses $t^{j+1}-(t')^{j+1}=(t-t')\beta^{2j}h_j$.
 If $t=t'=0$, omit the first term in \eqref{eq:functional}.
 
-\subsection{Eight real directions}
+\subsection{Why eight real directions suffice}
+
+The function $D$ has at most $n-1$ changes of sign after zero pieces
+are omitted. Include jumps at zero from padded entries. Its total
+variation over the whole line, extending it by zero, is at most
+$2n$ because each coordinate contributes one jump. Reaching the
+first nonzero integer and returning from the last cost at least
+one each. Each sign change costs at least two.
+
+A polynomial with a root at each switch can therefore match
+the sign of $D$ with at most six linear factors. We will use
+one directional derivative per factor and pad to six derivatives.
+Starting from degree eight leaves a quadratic. Two distinct
+real projective zeros will let us choose either sign.
 
 For $0\le\lambda\le1/2$ the homogeneous binary form
 $F(X,Y)=T((X+YZ)^8)$ has eight distinct real projective zeros.
@@ -89,13 +102,6 @@ are positive and distinct. Two derivatives suffice in that case.
 
 \subsection{Turn the sign changes into a positive quadratic}
 
-The function $D$ has at most $n-1$ changes of sign after zero pieces
-are omitted. Include jumps at zero from padded entries. Its total
-variation over the whole line, extending it by zero, is at most
-$2n$ because each coordinate contributes one jump. Reaching the
-first nonzero integer and returning from the last cost at least
-one each. Each sign change costs at least two.
-
 Choose one point $r_i$ between each successive pair of opposite
 sign runs, using the jump itself if needed. Set
 $Q(z)=\pm\prod_{i=1}^k(z-r_i)$ with sign chosen so $DQ\ge0$.
@@ -117,7 +123,7 @@ normalized product has bounded coefficients, so \eqref{eq:functional} and \eqref
  \int_0^\infty z^3 |D(z)|\,|Q(z)|\,dz\ \le C_1\delta .
 \end{equation}
 When $\beta=0$ the same follows directly from \eqref{eq:functional}. No division by
-a vanishing path separation or noise gap has been used.
+a vanishing step separation or noise gap has been used.
 
 \subsection{Read out the inverse modulus}
 
@@ -147,3 +153,7 @@ This is a sufficient condition. Failure of that test alone would
 say nothing about identifiability. Equation \eqref{eq:gap} needs only factors
 with nonpositive constant-to-slope ratios and a uniform negative
 direction, a potentially weaker test.
+
+The sharp count above seven remains open here. Readers concerned
+with bounded measurements can continue directly to
+Section~\ref{sec:settings}.

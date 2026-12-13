@@ -37,9 +37,11 @@ determines $x_1$, then $Y_2=x_1^2/2-2t$ gives $t$ and $Y_1$
 gives $s$. At an interior point one can vary $x_1$ and compensate
 in $s,t$ to keep the first two readings fixed.
 
-\subsection{An ambiguity one can see in a single statistic}
+\subsection{An ambiguity one can see in a single statistic}\label{sec:pair}
 
-Take three slots. Can we tell if every squared length exceeds
+At a receiver, one step represents a signal path of fixed
+amplitude and uniform phase, and $H$ is received power.
+With three slots, can we tell if every squared length exceeds
 $1/2$? Consider
 \[
  A=(0,1,1),\qquad B=(b,b,c),\qquad c^3=2(1-b^3),
@@ -59,7 +61,19 @@ $\Gamma=b^3(1-b)^2+(1-b^3)(c-1)^2$.
 Hence $0<t_A<t_B<1$ and both spectra are positive.
 The choices cancel the differences in $Y_2$ and
 $Y_4=P_4/4+12t^2/11$. Thus the first five moments coincide.
-The sixth separates them by Theorem~\ref{thm:main}.
+We can even see the sixth difference without subtracting two
+large moments. Put $a=b^3$, $h=t_B-t_A$ and $S=t_B+t_A$.
+Since lower coefficients agree, the first difference in the log
+series equals that in the original series. Using $b_6=-473/25920$,
+$b_3=1/9$ and $P_6(B)-2=2(1-a)(1-3a)$ gives
+\[
+ m_6(A)-m_6(B)=9460\cdot2(1-a)(1-3a)-14400h(3S^2+h^2).
+\]
+The bounds above give $.3078<a<.3081$, $.03835<h<.0387$
+and $.245<S<.250$. Substituting endpoints puts the difference
+between $885$ and $904$. Adding the same independent isotropic
+Gaussian to both walks preserves this gap because it adds only
+a linear term to each log series.
 
 There is a shorter test if these are the only candidates.
 At $z=27/20$, the bounded statistic $f(-zH)$ has expectation
@@ -74,7 +88,8 @@ is positive and its quartic upper sum at $1.5$ is negative.
 Since $zb<.92$ and $1.5<zc<1.51$, the sign of the expectation
 is positive for $A$ and negative for $B$. This test answers a
 two-candidate question. It gives no threshold rule for arbitrary
-walks and the signal can become arbitrarily small.
+walks and the signal can become arbitrarily small. Without a shortlist
+we must rule out every other fit.
 
 \subsection{Comparison with forward and inverse results}
 In a two-wave model with isotropic noise, Njemcevic, Kaljic
@@ -99,7 +114,7 @@ The exceptional set in the latter statement can depend on the
 truth. Theorem~\ref{thm:settings} gives one design for a whole
 box and a quantitative comparison up to its boundary.
 
-Here are the hypotheses for that application. Equality of $R$
+\paragraph{Checking the analytic hypotheses.} Equality of $R$
 on an interval extends to all positive settings by analyticity.
 Geometric division recovers each $m_j$ successively since
 $\E[H^j z/(z+H)]\to m_j$ as $z\to\infty$. Hence the whole
@@ -107,8 +122,8 @@ response separates parameters by Theorem~\ref{thm:uniform}.
 For joint analyticity, use three disjoint open slabs of dimension
 $n+2$, one per Gaussian rank, each analytically equivalent to
 $\R^{n+2}$. In these coordinates use signed step lengths and log
-positive variances. Ignore unused coordinates, setting them to
-zero in the model. Ordering and nonnegativity of lengths and
+positive variances. The analytic extension ignores unused coordinates.
+The admissible set imposes zero on every unused coordinate. Ordering and nonnegativity of lengths and
 ordering of active variances give semianalytic pieces. Integrate
 over phases and over real Gaussian coordinates in the fixed active
 subspace. In a small complex neighborhood the real part of the

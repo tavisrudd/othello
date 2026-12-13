@@ -1,7 +1,7 @@
 \section{Reconstruction from one polynomial in the noise parameter}\label{sec:inverse}
 
-If we knew $t$ and the total squared path length $q=\sum_i x_i$,
-we could read off the path polynomial from the logarithm.
+If we knew $t$ and the total squared step length $q=\sum_i x_i$,
+we could read off the step polynomial from the logarithm.
 The missing high coefficients of that polynomial let us eliminate
 both unknowns. We first show that $q$ has only one possible value
 at each $t$. We then locate the possible values of $t$ by counting
@@ -16,7 +16,7 @@ $1+\binom d2$ answers can be recovered by univariate root isolation
 and exact arithmetic and comparisons for rational data.
 \end{theorem}
 
-\subsection{The largest real root determines the total length}
+\subsection{The largest real root determines the sum of squared lengths}
 
 With the observations fixed, define $H_j(q,t)$ through degree $d$ by
 \[

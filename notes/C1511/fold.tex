@@ -1,19 +1,19 @@
 \section{Two regular fits to the same moments}\label{sec:fold}
 
-Fix the first $n+1$ observations and vary the noise parameter $t$.
-We will make the next observation turn around while the one after
+Fix the first $n+1$ transformed moments and vary the noise parameter $t$.
+We will make the next transformed moment turn around while the one after
 it continues to move. The two sides of the turn then give distinct
 fits. To keep the argument inside the model, we also track the
-motion of every path.
+motion of every step.
 
-\subsection{Differentiating at fixed observations}
+\subsection{Differentiating at fixed transformed moments}
 
 Work in the open chamber
 \[
  0<x_1<\cdots<x_n,\qquad t>0,\qquad s>2\sqrt t.
 \]
-This chamber with exactly $n$ paths lies in the model with at most
-$n$ paths. The coordinates $Y_1,\ldots,Y_{n+1},t$ are locally
+This chamber with exactly $n$ steps lies in the model with at most
+$n$ steps. The coordinates $Y_1,\ldots,Y_{n+1},t$ are locally
 invertible there. Indeed $Y_1$ determines $s$ given the $x_i$,
 and the derivatives of $Y_j$ in $x_i$ for $2\le j\le n+1$ form
 the matrix $(x_i^{j-1})$, a Vandermonde matrix with its columns
@@ -50,13 +50,13 @@ nodes, subtraction gives
 These are pointwise identities. We choose the remainder anew at
 each point of the curve.
 
-\subsection{Making a turn with two short paths}
+\subsection{Making a turn with two short steps}
 
 First take $n=2$ and $(x_1,x_2)=(1,2)$. Then
 $\mathcal D_t(Q)=4-24t/11$ vanishes at $t_0=11/6$.
-We can add any number of long paths and keep this zero by a
+We can add any number of long steps and keep this zero by a
 small adjustment of $t$. The question is whether it remains a
-simple zero when the paths themselves move.
+simple zero when the steps themselves move.
 
 At the proposed base point keep $x_1=1$, $x_2=2$ and set
 $x_i=\lambda_i/\varepsilon$ for $i\ge3$, with fixed strictly

@@ -24,14 +24,17 @@ noise of unknown covariance. For $2\le n\le7$ the first $n+3$
 moments of squared distance determine the squared lengths and
 covariance eigenvalues, including zeros and repetitions. One fewer
 moment leaves two regular solutions on an open set. On bounded
-parameter boxes the inverse has sharp uniform H\"older exponent
-$1/(n+3)$ on boxes containing a neighborhood of zero. The same number of fixed
-bounded Stieltjes measurements suffices. Deterministic adaptive
-choices cannot reduce the count. From $N$ independent squared
-distances the minimax expected parameter error on boxes containing
-a neighborhood of zero has order $N^{-1/(2(n+3))}$.
-For general $n$ we give a sufficient count of $n+O(\log n)$
-moments and a univariate reconstruction algorithm.
+boxes the inverse is uniformly H\"older with exponent $1/(n+3)$.
+The same count suffices for suitably chosen bounded Stieltjes
+readings. On boxes containing a relative neighborhood of zero
+the exponent is sharp and deterministic adaptive queries cannot
+reduce the count when each query chooses a positive Stieltjes
+setting or requests the next moment starting at order one.
+On these boxes the minimax expected parameter error from $N$
+independent squared distances has order $N^{-1/(2(n+3))}$.
+For every $n\ge2$ a univariate algorithm lists all candidates
+from $n+3$ moments. A prefix of $n+O(\log n)$ moments suffices
+for uniqueness.
 \end{abstract}
 
 \section{Recovering a walk from its radius}
@@ -71,6 +74,10 @@ order $n+2$ has two regular inverse images in the strict positive
 chamber. The two lists have no common squared length and differ
 in moment $n+3$.
 \end{theorem}
+
+For three steps even the question whether every squared length
+exceeds $1/2$ can have opposite answers after five moments.
+Section~\ref{sec:pair} exhibits the two walks.
 
 There are two other ways to ask how much information is needed.
 A population measurement can be an average of a bounded function,
@@ -115,7 +122,10 @@ A fold gives two fits to the early coefficients. For the upper
 bound we compare the two ordered lists by counting lengths above
 a moving threshold. Its sign changes choose a polynomial. A
 quadratic factor then forces the noise difference to be small
-without dividing by the gap between two lengths. The same bounds
+without dividing by the gap between two lengths.
+Sections~\ref{sec:long} and~\ref{sec:inverse} treat longer walks
+and exact reconstruction. Section~\ref{sec:settings} returns to
+the sharp range. The same bounds
 control the error in replacing moments by bounded readings.
 Finally, a Gaussian perturbation of the two fits gives a statistical
 lower bound even when the observer sees every individual squared distance.
