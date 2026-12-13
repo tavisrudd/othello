@@ -1,0 +1,132 @@
+#+title: Astra reader report on Can the last reading help choose the next?
+#+date: 2026-12-13
+
+* Unaided read of recovery.pdf
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83fbf1b090fe
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Reviewed the cover and eight plates in colour and grayscale, before opening
+the proof records. PDF SHA-256 prefix e82704d5d7a5aaf0.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83fababcb6a7
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The answer is no for deterministic, exact, simultaneous prediction under
+worst relative loss. Answer along one possible path, turn that path into
+zeros of a product, then use the very same product to build a fixed
+predictor and defeat any attempt to improve on it. The cover's two curves
+make indistinguishability tangible. The change of roles for the zeros is
+the result I would remember.
+
+** Plate sequence and correctness
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f9fa8328b2
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+1. Discounting one exponential gives a reciprocal. I can integrate it and
+   check that mass 5 at rate 4 fits both readings. The permitted measures
+   may have infinite mass. The observations alone do not license 5/8.
+2. Solving the same two equations for two rates sends the middle answer
+   towards 2/5. The case T=64 can be checked directly. Moving the inner
+   endpoints together gives prediction 20/41 and relative cost 9/41.
+   Approaching the limit suffices for this lower bound.
+3. The stated coefficients give 20/41. The transformed residual has extrema
+   ±9/41 and positive normalization makes the mixture error a mean. Both
+   deductions are checkable. The open endpoint matters.
+4. Reflected segments give unit modulus on the imaginary axis. Symmetrizing
+   gives a rational function in x and normalizing at −g cancels the unwanted
+   pole. I can recover the measured kernels by ordinary partial fractions.
+   The repeated-visit convention is introduced here.
+5. Force the reference transcript, pad it if necessary and use one zero per
+   visit. The perturbation vanishes to the right order, so induction keeps
+   every decision fixed. At this stage feasibility still needs proof.
+6. Comparing distances gives a positive real part. Using the residue theorem
+   as an input, I can check the clockwise sign, the unique interior pole,
+   the vanishing arc and the change to x. This is where the formal
+   perturbations acquire legal positive densities.
+7. Opposite signs give reciprocal ratios. The same interval argument as on
+   plate 2 yields the sharp product bound in the limit. Copying the path
+   supplies a fixed design. The minimum uses standard compactness and lower
+   semicontinuity. The comparison itself can be read straight off the arrows.
+8. Logarithms turn the product into a sum. The odd reciprocal-square sum
+   is an imported standard evaluation. Integrating gives the necessary
+   count. Decreasing heights on either side give the grid sufficiency
+   argument. The extension cost becomes negligible as log length grows.
+
+** Significance, scope and inferred audience
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f80bc9a7ac
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+A useful bridge from a two-number puzzle to a minimax theorem and a sharp
+joint asymptotic. I infer readers of approximation theory or numerical
+analysis who can use residues. The conclusion leaves randomized or noisy
+protocols open. This review concerns exposition and internal logic only.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f7f29a6c38
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The return to the original fractions on plate 7 earns the technical detour
+through plate 6. Line patterns, labels and open endpoints survive grayscale.
+Numbering and title fit the private draft. There are no live links.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f6c5e49abf
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Plate 5 says the difference Fα − F₀ “preserves the value and the first
+k − 1 derivatives.” Literally the difference has zero value and zero
+derivatives through order k − 1. The functions agree. State this directly
+because repeated measurements are the hard case. The displayed construction
+already yields it.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f512b105cb
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+- Mark the g axes on plates 2 and 5 as logarithmic as on the cover. In
+  particular the ratio extrema sit at 4, halfway between 1 and 16 in log g.
+- Plate 8 could identify the odd sum as π²/8 and spell out that a target
+  exactly on the grid is already measured. Put a little more air around
+  the two inline sums with subscripts.
+- “Visual guide” in the running line would match the cover description
+  and the standard results used without derivation.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f4bc4ccc1a
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Minor revision as a private companion. The transcript comparison works
+unaided for the inferred audience. Correct the sentence on plate 5 before
+using it to teach the repeated-query case.
+
+* Subsequent calibration against the private records
+:PROPERTIES:
+:ID: org:01a26ea0-d42b-75c5-ac7a-83f3e620b1f3
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Reviewed PDF revision b755d1940. The measure assumption, multiplicities,
+proper rational predictor and loss agree with proof.org, “A sharp transfer
+rule for exact data”. The guide replaces the general alternating atomic
+witness with adaptive.org, “One branch determines the lower bound”.
+Its contour integrand drops the constant w in that record, correctly
+changing the residue to −H(w)/(2w). The zero-order statement there
+confirms the wording correction on plate 5. A concrete check is h=1,
+where the difference is zero and both values are one.
+
+Plate 7's compactification agrees with adaptive.org, “Exact oracle and
+statement”. Specify nonempty E and m≥1 there or on plate 5. No assertion
+about the m+1 atom refinement is needed. Plate 8 uses log-grid.org,
+“Two independent limits”, including the factor two for the two sides
+and the fixed truncation before the joint limit. The earlier order bound
+in proof.org alone would not license this constant. No further mathematical
+discrepancy found within this scope. The separate bit and operator results
+are outside this guide.

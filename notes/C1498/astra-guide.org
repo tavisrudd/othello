@@ -1,0 +1,129 @@
+#+title: Astra reader report on How much can four moments hide?
+#+date: 2026-12-13
+
+* Unaided read of recovery.pdf
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0fcdd8ce78f
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Reviewed the cover and seven plates in colour and grayscale, before opening
+the proof records. PDF SHA-256 prefix 93f242eebaa6f35f.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0fb3876816f
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+A continuous law and a two-point rule agree on cubics yet see different
+averages of the reciprocal. Normalization at the pole outside the interval
+builds both a uniform estimate and a witness. The witness keeps its sign
+through the outer integral. That explains how a quadrature error can
+certify the exponential scale of a worst-case uncertainty.
+
+** Plate sequence and correctness
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0fa5c1189ff
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+1. Each sign column cancels, each triple survives. The covariance check
+   identifies the Gaussian vector and yields the factor 6. Two standard
+   Gaussian integrations and an imported beta-gamma identity produce an
+   exponential mixture with bounded input AB. I can trace the factor 72.
+2. Given the even sine integral I can square the moments and check the two
+   orthogonality equations, nodes, masses and mean. Division by p then
+   proves cubic exactness. The general rule invokes “proof G”.
+3. Setting H to one at the exterior pole makes division exact. At t=4 I
+   can compare the two quartics and then their residuals. The square forces
+   the residual to vanish on both atoms and to be positive almost everywhere
+   under the continuous law.
+4. At order 2r the Chebyshev value at the pole bounds two laws' disagreement
+   by twice the residual bound. Given the positive Gaussian rule from G,
+   the normalized square gives the exact gap. The rule is independent of t.
+5. The cosine coefficient and derivative estimates keep half a peak over a
+   definite width. The mass floor turns this into a lower bound for the
+   square integral. Evaluating the expansion at the pole cancels the unknown
+   M after division. The losses beyond the exponential are polynomial.
+6. The scaled comparison has minimum 3. The shifted variable bounds the
+   cost below everywhere, while one unit interval near R gives the other
+   inequality. I can recover −3R up to logarithmic losses for fixed a,c
+   from the width and witness bounds.
+7. The product Jacobian and beta integral supply c=1/π. Jensen and
+   Cauchy-Schwarz give the two rational bounds at s=1/100. The minimax
+   scale follows by bracketing worst error between half the width and
+   the width for moment-only estimators. Knowing the law changes the task.
+
+** Significance, scope and inferred audience
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f9178e84ca
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The payoff is the matching leading logarithmic rate at fixed positive s.
+The finite illustration proves strict ambiguity and gives an enclosure.
+It does not compute the exact width for four moments. The likely reader
+knows undergraduate probability, orthogonal polynomials and asymptotic
+bounds. The density floor belongs to the reference law. Atomic competitors
+are allowed.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f8340c0a5f
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The second appearance of the cover drawing after the residual plot is
+particularly effective. The line patterns survive grayscale. Plate 6 asks
+most of the reader, with several fresh symbols arriving together. Private
+status and counts are clear. There are no live links.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f7f60bcbe6
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Separate the two conclusions on plate 7 explicitly. The number line uses
+only the first two powers plus normalization. Its endpoints are bounds.
+A reader answering the cover question might take their distance as the
+ambiguity certified by the two atoms. Point back to the positive integrated
+gap on plates 3–4 and identify the interval as an outer enclosure only.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f6ebffc8e0
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+- Expand “proof G” into a meaningful locator for the general Gaussian rule.
+  Keep the two-node visual proof label confined to that example.
+- In the final line qualify “Gaussian” with “quadrature” to distinguish the
+  estimator from the original Gaussian observations. Define the minimax
+  loss as absolute before the half-width argument.
+- Plate 5's exact stem example and plate 4's return to two nodes would
+  benefit from caption labels matching their status within local arguments.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f5dab65ea6
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Minor revision as a private companion. The signed witness and the cost
+comparison carry the conclusion. Sharper guidance on what the finite
+interval measures would help readers who stop there.
+
+* Subsequent calibration against the private records
+:PROPERTIES:
+:ID: org:01a26ea0-d43c-70d6-8fdc-c0f488d7ec72
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Reviewed PDF revision b08a07009. Plate 1 follows opus.org B's direct
+arcsine representation, with x=AB and a=72s. This distinction matters
+because proof.org F uses a different kernel. The enclosure on plate 7
+agrees with opus.org's n=4 control. With m=.18 and v=.1458 the two
+bounds are 1/(1+m) and 1−m²/(m+v). They use no cubic moment.
+
+The general rule imported on plates 2 and 4 is supplied by proof.org G,
+paragraph beginning “Both rules exist”, including positivity from squares
+of the cardinal polynomials. Plates 3–7 specialize sharp.org §1, (1)–(2),
+with y=72x. The factor 32 in the denominator combines the protected
+width and the squared half-height. The shift 1/a in the exponent and
+the interval [R,R+1] match the proof. The last coefficient comes from
+−3R with a=72s. The exact outer integral and fixed s are essential.
+No mismatch found within this scope. The modular calculations and
+finite numerical implementation are outside this guide.
