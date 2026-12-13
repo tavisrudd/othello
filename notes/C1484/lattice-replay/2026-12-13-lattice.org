@@ -1,0 +1,150 @@
+#+title: C1484 · Independent checks of the lattice envelope
+#+date: 2026-12-13
+
+* What changes the decision?
+:PROPERTIES:
+:ID: org:01a26e3b-a360-72a8-a1a5-5156f53057fc
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Private validation of [[file:../2026-12-13-proof.org][the argument]] at =20289cec8= using
+[[file:../replay/paired.json][the pinned input]] at =4d6a1c8b4=. No discrepancy found.
+The 256-pair example already rejects at 5% with ordinary conditional
+Cantelli. The sharp lattice bound changes neither decision below.
+The six-block example separates the original bound from endpoint
+reservation with integer rounding. Both peeled controls make that
+same decision. No speed, priority or real-data claim.
+
+Use independent fair signs and the one-sided event S ≥ t including ties.
+Reject for upper endpoint ≤ α. Do not reject for lower endpoint > α.
+Otherwise the bound is undecided. All comparisons use exact rational
+values. The methods below all settle unambiguous cells by range first.
+
+- Original uses Cantelli on raw integer scores with complement at t−1.
+  There is no peeling or integer rounding.
+- Peeled raw reserves one at each distinct endpoint, then applies
+  ordinary Cantelli to the remaining raw scores. Round the resulting
+  cell counts inward before restoring the reserved success.
+- Peeled grid uses the same procedure after translation and division
+  by the exact spacing, with cutoff rounded up to a lattice index.
+- Sharp relaxed uses the two-moment polygon on the full original
+  lattice after reservation. The outstanding masses may be real.
+- Sharp integer rounds those cell counts inward. This is a valid
+  enclosure. It need not solve integer feasibility.
+
+For the 256 weights, scale 100000 and reachable cutoff 34252743,
+all five methods reject at 1/20 and are undecided at 7/200.
+These figures are probability interval widths rounded down to 15
+decimal places, with each omitted remainder strictly below 10^−15.
+
+- Original · 0.005873594943413.
+- Peeled raw · 0.005873594943413.
+- Peeled grid · 0.005873591030019.
+- Sharp relaxed · 0.005873591030013.
+- Sharp integer · 0.005873591030013.
+
+The reductions in width from original to peeled raw, from peeled raw
+to peeled grid, and from peeled grid to sharp integer are respectively
+1.162517971 × 10^−74, 3.913393426 × 10^−9 and 6.004601148 × 10^−15
+to ten leading digits rounded down. Spacing accounts for nearly all
+the reduction on this input. All 65 ambiguous cells have spacing two.
+Of 2685 occupied cells 2683 have spacing two and two have constant score.
+
+For weights 100 through 105, scale 100 and cutoff 413, direct enumeration
+of 64 sign vectors finds three successes including one tie. At 7/200
+all five enclosures are undecided. At 1/20 the differences are as follows.
+
+- Original · [1/64, 17/248], width 105/1984, undecided.
+- Peeled raw · [2/64, 3/64], width 1/64, reject.
+- Peeled grid · [2/64, 3/64], width 1/64, reject.
+- Sharp relaxed · [2/64, 5/96], width 1/48, undecided.
+- Sharp integer · [2/64, 3/64], width 1/64, reject.
+
+* Independent arithmetic and scope
+:PROPERTIES:
+:ID: org:01a26e3b-a360-72a8-a1a5-515578d8fba2
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+[[file:check.py][check.py]] takes the packet weights from the SHA-256 pinned certificate
+and reproduces both original rational endpoints exactly. The synthetic
+sign witness and its provenance are checked in the [[file:../replay/2026-12-13-paired.org][first replay]].
+This check uses no pseudorandom sampling. Coarse labels are
+floor((2w+g)/(2g)). The primary DP shifts residuals by each signed
+remainder and merges using the difference of minima. An independent
+DP in reverse order selects subsets to negate, adds unsigned weights,
+uses the difference of maxima and converts raw sums by S = Σw−2Y.
+All six fields of every final cell agree, including the maximal spacing.
+Both examples also check refinement by the final sign in original
+score units, before and after rounding.
+
+For every unresolved packet cell, two primal checks reconstruct a
+nonnegative law with the prescribed count and two moments attaining
+each bound, reflecting for the lower endpoint. Each search considers
+the endpoints, the cutoff and the neighbouring integers at the chord
+slope. The 130 passing checks validate attainability in the relaxation.
+They do not enumerate every packet sign vector or prove optimality
+without the quadratic majorants.
+
+The independent small-domain linear program enumerates every support
+of size one, two or three. More than three positive masses permit a
+nonzero signed perturbation preserving all three equations, hence cannot
+be extreme. For three sites a,b,c the candidate mass at a is
+(v−(b+c)u+bc n)/((a−b)(a−c)), using raw sums u,v and count n.
+Check strict positivity on the listed sites and all three equations.
+Two sites use the mean and a second-moment check. One site requires
+a point mass. Compare both extrema over this finite list with the
+formula including its reflected lower bound.
+
+- For D=1 through 7 take all multisets of size n=1 through 6 on
+  0 through D. Deduplicate by (D,n,u,v). This gives 4041 records.
+  Test all 23423 queries with 1 ≤ r ≤ D. Among candidate supports
+  210 singletons, 1963 pairs and 30550 triples are feasible across
+  the records. Each of r=1 and r=D occurs 4041 times. The 168 cases
+  with μ=r and zero variance return one. The other 738 cases with
+  μ=r have positive variance and upper probability below one. The
+  shortcut μ=r therefore belongs inside the ν≤rμ branch.
+- Separately, take all 1715 nonempty multisets of size at most six
+  on 0 through 6 and every integer threshold −1 through 7. Compute
+  spacing directly from all pairwise differences and peel the actual
+  extremes once. Compare the relaxed and rounded formulas with the
+  extreme supports on the original containing lattice. The 15435
+  checks include 42 constant supports and 5544 queries with ties.
+  Test all 17724 nontrivial binary partitions into unordered child
+  histograms. Check merging against the direct record, and containment
+  of the two summed bounds for all 159516 split/threshold pairs.
+- Exhaust every stated case, stopping at the first failed equality
+  or containment. These are bounded tests on integer-induced moments.
+  The universal claim for real masses requires the analytic argument.
+
+* Reproduce
+:PROPERTIES:
+:ID: org:01a26e3b-a360-72a8-a1a5-5154fa19fad5
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Run from =notes/C1484/lattice-replay/= with CPython 3.13.18, standard
+library only.
+
+#+begin_src sh
+sha256sum -c SHA256SUMS
+wc -c check.py bounds.json ../replay/paired.json
+python3 -I -B check.py --check
+#+end_src
+
+Use =python3 -I -B check.py --write= to regenerate [[file:bounds.json][bounds.json]].
+The checker compares canonical sorted ASCII JSON with a final newline
+in memory. Each =exact= field contains lower, upper and width, each a
+reduced hexadecimal numerator and denominator. The =decimal= fields
+give floors and ceilings after scaling by 10^15. Each =gap_floors=
+entry [m,k] asserts m ≤ 10^k times the width reduction < m+1.
+[[file:SHA256SUMS][Hashes]] and [[file:BYTES][byte counts]] cover the source, certificate and input.
+
+The inspected native Ergodis CLI and then the standing Evolve CLI
+exposed no paired-tail moment envelope and both declined the
+=paired-tail --help= probe. The existing Evolve controls cover
+discovery experiments. This check requires exact rational extreme
+supports and an independent implementation of the six-field rules
+on the supplied Python fixture. It trusts Python integer and Fraction
+arithmetic, input parsing, and the stated model. No solver, demo or
+Ergodis source was changed.
