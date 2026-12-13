@@ -1,0 +1,117 @@
+#+title: Public records and local DOI badge refresh
+#+date: 2026-12-13
+
+* Published records
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e83e6b590e48
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+Each of these four GitHub landing pages returned HTTP 200.
+Zenodo's record API and versions response identify one deposit
+for each, dated 13 December 2026, linked to that repository's
+v0.1.0 GitHub release. Checked the concept and original record
+identifiers against the badge, first-publication link and both
+portfolio entries. The local metadata patch has no new deposit.
+Independent checks followed all eight DOI links to the expected
+records with HTTP 200 and retrieved all four badge SVGs.
+
+| Paper | Concept DOI | First DOI |
+|-------+-------------+-----------|
+| attention-subset-cost | 10.5281/zenodo.25166984 | 10.5281/zenodo.25166985 |
+| ordered-reconstruction | 10.5281/zenodo.25166997 | 10.5281/zenodo.25166998 |
+| private-multisampling | 10.5281/zenodo.25167005 | 10.5281/zenodo.25167006 |
+| radial-moment-inversion | 10.5281/zenodo.25167016 | 10.5281/zenodo.25167017 |
+
+* Scope and validation
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e83df743b914
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+Immutable authority =6d656a26408b4cd9f603dd18c68641d28f206049=.
+Carry forward the approved scope, review and exact public allowlists
+from [[file:2026-12-13-approximation-export.org][the three initial exports]] and [[file:2026-12-13-radial-export.org][radial-moment-inversion]].
+For every refresh the complete source path set equalled the last
+export's source allowlist. No verification SHA256SUMS. Only README.md
+changed, adding the badge line and spacing. The disclosure matched
+skewness-k3 byte for byte in TeX and sym5-griffiths-density word for
+word in both forms before each sync. Citations and licenses unchanged.
+
+For each repository below ran export-paper-repos.py plan and audit
+at this revision with zero findings, then sync on the clean mirror
+under ~/src/math-papers and verify before and after release replay.
+Only README.md, PROVENANCE.md and export-manifest.json changed.
+After the forward commit, make check and make -C visual_proof check
+passed on clean trees. Verified the rebuilt manuscripts, guides
+and all page images. Compared both committed PDFs byte for byte
+with the authority, matched every source blob to the manifest and
+confirmed clean status. The lightweight unsigned patch tag points
+directly at HEAD in each repository. The parent remains v0.1.0.
+
+** attention-subset-cost
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e83c15bc08fa
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+- Local mirror =91e5f5b94cc74ef2d0e059714368497d9020c22c= at =v0.1.1=.
+- 23 public source paths, 26 tracked files. Export content SHA-256 =de4cf5c185672c9d3509fe9ab033b2d989dc94a2f9823bd5d1bb39e5343660cb=.
+- main.pdf SHA-256 =73cb533f727d1d8c3537841f16f904216a5ed0be4c3011aa0d073e0fd07e6e63=.
+- visual_proof/support.pdf SHA-256 =22b431e7e3d50b5a975a3bb05511b19f5fe2ad73df9c05065a70bcdf3621b5e5=.
+
+** ordered-reconstruction
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e83b5726facb
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+- Local mirror =86ee55a699559597fc9a2eb7c13004821a23bb61= at =v0.1.1=.
+- 27 public source paths, 30 tracked files. Export content SHA-256 =66bc8bea21ca234338b42493f68cd506f6148c2bc8e2fa4853d17d9031a3353c=.
+- main.pdf SHA-256 =663b6fd0c0bddb5e94e2d51efd0e903cc2b67ac28305434acffc38e172297a9f=.
+- visual_proof/ordered.pdf SHA-256 =d90cb349f90d8466434f71bd34458a3e6b2a6e24f0708f86b31403e522f437ff=.
+
+** private-multisampling
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e83acb607f19
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+- Local mirror =db0a6d0f01a86a6f432543a25c0d8fa50c27b746= at =v0.1.1=.
+- 29 public source paths, 32 tracked files. Export content SHA-256 =7d0f1060ffdbc5676e3962637f0286e2aeeb046b35364fb746b1c9ecca57c333=.
+- main.pdf SHA-256 =0c0422a09baaf7ebbb8588908e484c3c6a47e474fbe130f0e19b9dfc0b57fadc=.
+- visual_proof/simulation.pdf SHA-256 =77467ea886d43a1dd5e8c0c8c6a16880c8fc7275ebe649c9accd0863728178b3=.
+
+** radial-moment-inversion
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e839417efb0d
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+- Local mirror =739c3c649e48cd3792ff5e0751e9c988739f0414= at =v0.1.1=.
+- 34 public source paths, 37 tracked files. Export content SHA-256 =9646e06028e57a8edfca6c381d610ead666b528666b31e66e09ebf7c23d240e2=.
+- main.pdf SHA-256 =073c243b8ca7603f2c6a970ce52e7ecc9b5b31d0f4c277f49e847f04ef387106=.
+- visual_proof/radial.pdf SHA-256 =da6c597c8d027c5972c2fc8b2a9481afc6fe5f1145516809e48ec9dc33f25c9e=.
+
+* Unchanged releases and portfolio
+:PROPERTIES:
+:ID: org:01a2714e-f141-73b8-b035-e8383a6f63bd
+:ADDED: [2026-12-13 Sun 14:28]
+:END:
+
+- [[file:2026-12-13-balanced-export.org][balanced-trace-decoding]] remains at 21802227f, v0.1.0.
+  The GitHub landing page, README tab and repository API returned
+  HTTP 404. No matching Zenodo record was supplied for this refresh.
+  Verify the repository and deposit before adding a badge.
+- secant-hyperplane-defects remains at 4cf01e640, v0.3.1.
+  GitHub returned HTTP 200. The existing concept 10.5281/zenodo.22556906
+  remains in place. Both unchanged mirrors passed exporter verification,
+  clean release replay and PDF comparison. No refresh or new tag.
+- check_summary.py passed for 62 manuscripts, 58 repositories and
+  nine areas. The catalogue and abstracts changed only on the four
+  DOI lines in each. The clean math-papers-summary mirror at
+  =26012732c7b6497909ba4670d120492e23dfb40d= matches papers/summary
+  byte for byte outside Git metadata. Its GitHub page returned HTTP 200.
+
+No SSH session or remote writes. Pushing local commits and tags,
+publishing releases and creating deposits remain with Tavis.
