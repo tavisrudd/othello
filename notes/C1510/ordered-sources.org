@@ -1,0 +1,192 @@
+#+title: ordered-reconstruction · positive comparisons for the ordered radius and binomial algorithm
+#+date: 2026-12-13
+
+* Scope and finding
+:PROPERTIES:
+:ID: org:01a2710e-f41a-72a3-bb35-8070e1ec4014
+:ADDED: [2026-12-13 Sun 13:18]
+:END:
+
+Zero of eight external works read at =full text= depth. Seven
+=partial= reads and one =secondary only=. The five bibliography
+entries below support a finite-channel radius, the interval matrix
+reduction, integral greedy covering, a two-binomial calculation and
+a related partition algorithm. The exact latest-ending rule also
+occurs in a programming solution for integer demand. Keep the
+fractional argument, the ordered path formula and the continuous
+binomial center proof in the paper. No priority or absence claim.
+
+I compared [[file:../C1492/comparison.org][the earlier comparison]] with the opening reductions in
+[[file:../C1492/2026-12-13-centers.org][the ordered proof]] and [[file:../C1492/2026-12-13-binomial.org][the binomial proof]]. These links identify internal
+claims, outside the count of external works. The following mappings
+to reconstruction are my inferences. Depth refers to this pass.
+
+* Passages checked
+:PROPERTIES:
+:ID: org:01a2710e-f41a-72a3-bb35-806f77386b7a
+:ADDED: [2026-12-13 Sun 13:18]
+:END:
+
+Unless otherwise specified each key identifies a PDF in
+=/tmp/persistent/tavis/lit-search=, read through its text extraction.
+The SHA-256 values below were recomputed from the PDFs.
+
+1. =raginsky=. Maxim Raginsky, ISIT 2011 proceedings, =partial=.
+   Read (1), Theorem 3 heading and (7), the geometric explanation
+   after (7), and reference [16]. Cache =10.1109/ISIT.2011.6033729=,
+   SHA-256 =06a6e6d08f83a27b4edb4d7967242a2e186744301e03f89ae59ab29110ddd901=.
+   For a finite channel the constant observation leads to a single
+   output law minimizing the maximum event-supremum TV to the rows.
+   This fixes the orientation and normalization. Avoid the uniqueness
+   language after (7). For rows uniform on two disjoint pairs, the
+   uniform law on four points and equal mass on one point from each
+   pair both achieve half the distance. Formula (7) gives the
+   objective without evaluating the ordered path maximum.
+
+2. E. N. Torgersen, Measures of Information Based on Comparison with
+   Total Information and with Total Ignorance, 1981 article,
+   =secondary only= via item 1, Theorem 3 and [16]. The identifier
+   =10.1214/aos/1176345468= comes from the earlier comparison.
+   Cache miss. Q12 supplied title metadata, no original passage
+   checked. The prior comparison reports HTML in place of a PDF.
+   Credit the theorem through Raginsky. The original conventions,
+   path formulas, and any statements about centers remain unchecked.
+
+3. =cover=. Dorit S. Hochbaum and Asaf Levin, Discrete Optimization
+   3 (2006), 327–340, published PDF, =partial=. Title, §2 opening
+   on pp. 330–331, neighboring-row subtraction and unimodular
+   transformation. Cache =10.1016/j.disopt.2006.02.002=,
+   SHA-256 =03e28af949e64299f2d040dd907a0f6104d9b8d33b7fd68f3a9a739f1e58ce92=.
+   Cite for the consecutive-ones transformation, which they credit
+   to earlier work. Our columns are strips indexed by their active
+   row intervals. Capacities are real areas. The further step in
+   C1492 identifying the dual penalty with repeats and the remaining
+   union increments with successive TV distances is a deduction.
+   Do not cite this section as the path formula or the endpoint rule.
+
+4. =greedy=. René van Bevern et al., author preprint dated 11 March
+   2015, =partial=. Title, abstract opening, introduction on
+   1-Interval Multicover, approximation paragraph and [10].
+   Cache =10.1016/j.ipl.2015.03.004=,
+   SHA-256 =eb57e1591bba19b891c06155bac2fbf88ae718136fca50526969630e2e3251d2=.
+   The introduction states greedy polynomial solvability of ordinary
+   interval multicover and points to item 3. It also invokes greedy
+   optimality for the equal-demand case. Cite for that statement
+   only. It does not specify the exact selection order there.
+
+5. Datta Krupa R, Aniket Basu Roy, Minati De and Sathish Govindarajan,
+   Demand hitting and covering of intervals, =partial=. Author PDF
+   from [[https://web.iitd.ac.in/~minati/archive/HitCover.pdf][IIT Delhi]], title, introduction on the no-containment condition
+   and transfer to covering, §2 opening rule. Cache
+   =10.1007/978-3-319-53007-9_24=,
+   SHA-256 =d567d8bdda6e0aa67ea58ca763b626d2a8b023152caeb0756518d84b8ebfdb69=.
+   Q8 led to the title. Crossref confirmed the chapter DOI via
+   =GET https://api.crossref.org/works?query.title=Demand%20hitting%20and%20covering%20of%20intervals&rows=1=.
+   The exact rule in §2 picks rightmost points to hit the first
+   ending interval. Here we select intervals to cover points.
+   Their introduction defers covering details to a full version.
+   No transfer of a running time or arbitrary containment claim.
+
+6. Doocs, [[https://leetcode.doocs.org/en/lc/3362/][LeetCode Wiki, 3362. Zero Array Transformation III]],
+   English HTML accessed 13 December 2026, =partial=. Problem
+   statement and greedy solution opening through the coverage
+   inequality. Direct URL after Q13–14. HTML saved separately
+   because the PDF ingest rejects HTML. SHA-256
+   =9ad7f778b107d588621e2d49372c4413657fcb1aeb1c4916a2042820472aa754=,
+   cache key =html/doocs-3362-<SHA-256>.html=.
+   Each selected interval permits one decrement independently at
+   each covered position. Maximizing removals therefore minimizes
+   selected intervals subject to integer demands. Scan positions
+   in increasing order. During a shortfall take a covering unused
+   interval with largest right endpoint. This is the same choice
+   in the unit-capacity integer case. A rational instance can be
+   scaled to integer copies, potentially very many. This inference
+   gives neither the real-capacity proof nor its complexity. Use
+   as corroboration only. There is no dating or priority inference.
+
+7. =adell=. José A. Adell and P. Jodrá, published 2006 PDF,
+   =partial=. Title, Theorem 1.1 and its proof, Proposition 2.3
+   (2.17)–(2.18). Cache =10.1155/JIA/2006/64307=,
+   SHA-256 =4b4e941b392b213150e29ed3556db60af4ceff9d88cde2a184507722c6f304da=.
+   Under monotone likelihood ratio a tail attains TV. For equal
+   positive trial counts and biases p and p+x strictly inside (0,1),
+   x positive, they give the crossing threshold and exact distance.
+   The continuous reconstruction question needs a simultaneous law,
+   the partition certificate, ties and degenerate endpoint rows.
+
+8. =quant=. Xuan He, Kui Cai, Wentu Song and Zhen Mei, arXiv preprint
+   v4, 24 February 2021, =partial=. Title, abstract opening, leftmost
+   minimum convention before Algorithm 2 and algorithm heading,
+   statements of Lemmas 3–4 including (13), Theorem 3 and opening
+   discussion after it. Cache =arXiv:1901.01659=,
+   SHA-256 =04972607724a18a81c11f8149bb831e2323be07bdef194e44ab38cbb39adc092=.
+   A quadrangle inequality gives totally monotone search matrices
+   and ordered optimal splits for their sequential channel quantizer.
+   Their SMAWK convention finds leftmost minima. Establish separately
+   the inequality for the clipped block maximum, choice of ties,
+   triangular domain, cost of each comparison, and optimization
+   over the number of blocks. This is a method comparison.
+
+* Suggested references for the five passages
+:PROPERTIES:
+:ID: org:01a2710e-f41a-72a3-bb35-806ed117f78f
+:ADDED: [2026-12-13 Sun 13:18]
+:END:
+
+Use Raginsky Theorem 3 (7), Hochbaum and Levin §2, van Bevern et al.
+introduction, Adell and Jodrá Theorem 1.1 and Proposition 2.3,
+and He et al. Algorithm 2 and Lemmas 3–4. The greedy reference links to the author copy.
+
+#+begin_src latex
+\bibitem{raginsky} Maxim Raginsky.
+\href{https://doi.org/10.1109/ISIT.2011.6033729}{Shannon meets Blackwell and Le Cam: channels, codes, and statistical experiments}.
+IEEE International Symposium on Information Theory, 2011.
+
+\bibitem{cover} Dorit S. Hochbaum and Asaf Levin.
+\href{https://doi.org/10.1016/j.disopt.2006.02.002}{Cyclical scheduling and multi-shift scheduling: Complexity and approximation algorithms}.
+\emph{Discrete Optimization} 3 (2006), 327--340.
+
+\bibitem{greedy} Ren\'e van Bevern, Jiehua Chen, Falk H\"uffner, Stefan Kratsch, Nimrod Talmon and Gerhard J. Woeginger.
+\href{https://elektronaj.github.io/newzutot/papers/cintcov.pdf}{Approximability and parameterized complexity of multicover by $c$-intervals}.
+Author preprint, 11 March 2015.
+
+\bibitem{adell} Jos\'e A. Adell and P. Jodr\'a.
+\href{https://doi.org/10.1155/JIA/2006/64307}{Exact Kolmogorov and total variation distances between some familiar discrete distributions}.
+2006.
+
+\bibitem{quant} Xuan He, Kui Cai, Wentu Song and Zhen Mei.
+\href{https://arxiv.org/abs/1901.01659v4}{Dynamic Programming for Sequential Deterministic Quantization of Discrete Memoryless Channels}.
+arXiv:1901.01659v4, 2021.
+#+end_src
+
+* Directed search record
+:PROPERTIES:
+:ID: org:01a2710e-f41a-72a3-bb35-806dc6662899
+:ADDED: [2026-12-13 Sun 13:18]
+:END:
+
+Web search on 13 December 2026. Counts below are the leading title
+and URL records inspected per query, limited to ten, with duplicates
+retained. Q1, Q3, Q5, Q8 and Q12 also used selected snippets for
+leads. Looked for a common TV center evaluated by sums along ordered
+rows or a left-to-right interval selection for point demands.
+Truncated titles served only to select positive leads. Zero means
+an explicit empty result. A failed repeat of the Doocs browser
+request was resolved by direct HTTPS. No citation graph, MathSciNet,
+zbMATH or Google Scholar screen. No negative finding or ledger
+decision. Article versions apart from those specified are unchecked.
+
+- Q1 10 ="interval multicover" "greedy" rightmost farthest demand minimum cardinality intervals cover points=
+- Q2 10 ="total variation radius" "binomial" minimax center distributions path sum total variation=
+- Q3 10 ="interval multicover" "right endpoint" greedy cover intervals longest demand algorithm=
+- Q4 10 ="total variation" "Chebyshev center" "probability distributions" binomial radius ordered distributions minimax common distribution=
+- Q5 10 ="intervals" "greedy" "rightmost" "minimum" "demands" covering points intervals k coverage farthest to right interval covering multicover optimal=
+- Q6 10 ="interval multicover" "greedy" farthest greedy algorithm full cover longest right endpoints sorted=
+- Q7 0 =site:web.iitd.ac.in Minati HitCover "demand cover" interval cover points rightmost algorithm=
+- Q8 10 ="Unweighted demand" "intervals" hitting set covering IIT Minati interval linear time=
+- Q9 0 ="minimum" "right endpoint" "cover" "demand" interval multicover greedy site:arxiv.org=
+- Q10 0 ="interval multicover" "greedy" "right" site:arxiv.org interval covering greedy optimal solution rightmost=
+- Q11 10 ="intervals" "right endpoint" "greedy" "demand" minimum intervals cover k times farthest "covering" algorithm sorted by=
+- Q12 10 ="Measures of Information Based on Comparison" Torgersen "ignorance" radius total variation deficiency distribution minimax=
+- Q13 0 ="Zero Array Transformation III" "largest" "right" site:leetcode.com/problems/zero-array-transformation-iii/=
+- Q14 0 ="Zero Array Transformation III" "farthest" site:leetcode.doocs.org=
