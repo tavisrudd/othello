@@ -65,3 +65,19 @@ argument, compactification, lower semicontinuity and monotonicity
 upgrade the infimum to an attained minimum for every nonempty E.
 This settles the remaining design-existence question, including
 noncompact target sets. No optimizer formula is claimed in general.
+
+* Follow-up on the precision gap
+:PROPERTIES:
+:ID: org:01a26ea4-9d9e-725e-86aa-7385328f3709
+:ADDED: [2026-12-13 Sun 02:03]
+:END:
+
+The [[file:stability.org][relative measurement supplement]] at 03b01855d proposes a
+specific upper bound for the open input-precision question in the
+ledger. Its key estimate pairs the distances on either side of the
+nearest node in a local block. This cancels a small denominator
+even arbitrarily close to a measurement. Independent review pending.
+The lower bound covers the leading common precision. The necessity
+of any extra bits, optimal cost for varying precision, and rounding
+of settings and weights remain unproved. None of these claims is
+included in the exact-data visual guide.

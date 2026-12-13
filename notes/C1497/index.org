@@ -72,3 +72,6 @@ controls and a reason to stop if the use case fails.
   [[file:README.md][Private navigation]] · [[file:visual_proof/recovery.pdf][Eight-plate guide]].
   [[file:astra-guide.org][Independent retelling]] at b755d1940.
   [[file:guide.org::*Independent retelling and revision][Responses and checks]] at ec760abe1.
+- [[file:stability.org][Noisy values at the sharp leading count]] at 03b01855d.
+  Separate relative-error result pending independent verification.
+  The guide and the reviewed exact-data theorem retain their scope.
