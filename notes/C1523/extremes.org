@@ -57,8 +57,13 @@ E is positive semidefinite with trace one, using the quotient
 inverse square root and zero on constants. For
 $B=P^\top MP+\lambda I$, the preconditioned excess over identity
 of $P^\top CP+\lambda I$ is $V^\top E V$ with
-$V=M^{1/2}P B^{-1/2}$. Use the quotient when $\lambda=0$.
-As $V^\top V\preceq I$ its trace cost is at most one. This
+$V=M^{1/2}P B^{-1/2}$. At zero damping quotient by
+$\{y:Py\in\operatorname{span}(\mathbf1)\}$ and require right
+sides orthogonal to this kernel. A zero-dimensional quotient
+has no nonzero error. Since $V^\top V\preceq I$, also
+$VV^\top\preceq I$, so
+$\operatorname{tr}(V^\top EV)=\operatorname{tr}(EVV^\top)
+\le\operatorname{tr} E$. This
 also covers damping without grouping by taking P equal to I.
 
 * Sharp conditioning and collapse
@@ -203,7 +208,7 @@ solve exactly. All eigenvalues lie in $[1,1+a]\cup\{1+b\}$
 and $a+b\le1$. Put $u=\min(a,b/2)$, $h=u(b-u)$.
 At these eigenvalues $q(\lambda)=(\lambda-1)(1+b-\lambda)$
 lies in $[0,h]$. Hence $(h-2q)/(h+2(1+b))$ gives error at most
-$h/(h+2(1+b))$. For fixed u the ratio increases with b,
+$h/(h+2(1+b))$. For fixed u the ratio is nondecreasing in b,
 so take $b=1-u$ and maximize $u(1-2u)/(2-u)$ for
 $0\le u\le1/3$. Differentiation gives $u=2-\sqrt3$.
 The sharp answer is

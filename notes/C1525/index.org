@@ -42,3 +42,7 @@ Private proof and comparison in notes/C1525/. Require independent review and ret
 :END:
 
 Use [[file:../C1523/index.org][the spectral comparison]]. Test the sharp iteration envelope, active assumptions and damping. No timing claims.
+
+[[file:2026-12-13-decision.org][Decision and stronger upper bound]] · [[file:../C1523/extremes.org][proof]] · [[file:astra.org][independent review]].
+Both referee clarifications applied. Check trace-class precedents for
+the rate and determinant refinement before promotion.

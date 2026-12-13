@@ -1,0 +1,57 @@
+#+title: C1525 · How many exact Fisher iterations suffice · 13 December 2026
+
+* Assessment
+:PROPERTIES:
+:ID: org:01a27012-7a5b-774c-b6f8-3f92bfec1a67
+:ADDED: [2026-12-13 Sun 08:43]
+:END:
+
+Read [[file:../C1523/extremes.org][the proof]] and [[file:astra.org][the independent referee report]]. Both minor revisions
+applied to the proof, including redundant group coordinates and the
+zero case of the two-step maximization. Zero new external full texts.
+Use [[file:../C1523/priority.org][C1523’s source record]] for the imported covariance comparison.
+
+Exact preconditioned conjugate gradients needs at most five steps
+to cut energy norm error to 10⁻⁵ of its initial value and eight
+to reach 2⁻³². The relative error supremum in the undamped case
+is at least (2k)^(−k)/(12e³). This is about this particular method.
+With one draw the lower examples have a direct solve by division.
+
+* An extra factor from the final coordinate
+:PROPERTIES:
+:ID: org:01a27012-7a5b-774c-b6f8-3f91a5e1f78a
+:ADDED: [2026-12-13 Sun 08:43]
+:END:
+
+In the proof’s compression J of order k+1 let h=tr(J_k−I) and
+t=2^(−1/(2k)). Retain the characteristic polynomial denominator
+and test J−I on alternating signs with last magnitude t. This gives
+
+  2(β₁+⋯+β_{k−1}+tβ_k) ≤ h+t²(1−h).
+
+Since det J_k ≥ 1+h by multiplying its eigenvalues, arithmetic
+versus geometric mean now gives relative energy error at most
+
+  (2k)^(−k) [h+t²(1−h)]^k / [t(1+h)]
+  ≤ (2k)^(−k) 2^(1/(2k)−1).
+
+Indeed 0≤h≤1 and convexity bounds the power by the chord
+h+(1−h)t^(2k)=(1+h)/2. This choice balances the two endpoints
+after division by 1+h. The improved multiplier tends to one half.
+For k=1 it gives 1/(2√2), consistent with the sharper exact 1/3.
+This refinement follows the referee read. Astra verified it in a directed
+check. Keep the exact small-k results.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27012-7a5b-774c-b6f8-3f90a3373166
+:ADDED: [2026-12-13 Sun 08:43]
+:END:
+
+The ej and tt pass asked what the normalization of the polynomial
+discarded. The weighted last sign and the determinant recover a
+constant factor. The optimal multiplier for k>2 is still open here.
+Next compare prior superlinear conjugate-gradient error estimates
+for positive trace-class perturbations of identity before assigning
+priority. For practical relevance require residual checks with
+rounding and matched baselines as in [[file:../C1523/astra.org][the damping analysis]].
