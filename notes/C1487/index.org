@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1487
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e4b-2400-746a-87b4-82544b0b078e
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1487 — Develop the approximation and hardness results for minimum-width clustering
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e4b-2400-746a-87b4-8253b3ad2471
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+[[file:../C1480/release.org][Release scope]] · [[file:~/src/ergodis-private/notes/C1678/index.org][Ergodis C1678]].
+[[file:../C1453/2026-12-12-certified-clustering.md][C1453 · certified-clustering]] · [[file:../C1453/2026-12-12-width-gap.md][C1453 · width-gap]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e4b-2400-746a-87b4-82522cda8180
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Own notes/C1487/ only. Private proof development, review, editorial
+brief, worked examples and visual planning. No manuscript until the
+author approves its particular scope. No changes to Ergodis or demos.
+Keep prior work intact and public claims gated.
+
+* TODO Develop the approximation and hardness results for minimum-width clustering
+:PROPERTIES:
+:ID: org:01a26e4b-2400-746a-87b4-8251ee493e95
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Check both finite error bounds and the partition algorithms. Stress-test
+the bit model, sorting and equal means, the true versus surrogate
+objective, the unary threshold reduction and the claimed approximation
+gap.
+
+Record evidence and limits, independent technical review, dispositions
+and a calibrated editorial brief. Give Opus one concrete example and
+a precise comparison task. Withhold performance and priority claims.

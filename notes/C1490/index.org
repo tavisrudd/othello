@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1490
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e4b-24bb-71eb-ac3b-4ca43f3d13c2
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+#+title: C1490 — Verify fixed-target counting and singularity complexity near equal weights
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e4b-24bb-71eb-ac3b-4ca30ab3846e
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+[[file:../C1480/release.org][Release scope]] · [[file:~/src/ergodis-private/notes/C1677/index.org][Ergodis C1677]].
+[[file:../C1451/2026-12-12-fixed-targets.md][C1451 · fixed-targets]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e4b-24bb-71eb-ac3b-4ca2dd908d04
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Own notes/C1490/ only. Private proof development, review, editorial
+brief, worked examples and visual planning. No manuscript until the
+author approves its particular scope. No changes to Ergodis or demos.
+Keep prior work intact and public claims gated.
+
+* TODO Verify fixed-target counting and singularity complexity near equal weights
+:PROPERTIES:
+:ID: org:01a26e4b-24bb-71eb-ac3b-4ca1cd10c145
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Check the near-uniform reductions, exact equality targets, counting model,
+promise recognition and membership as well as hardness. Separate the
+complexity of deciding structure from evaluation of a short prefix. Check
+dependencies on C1489.
+
+Record evidence and limits, independent technical review, dispositions
+and a calibrated editorial brief. Give Opus one concrete example and
+a precise comparison task. Withhold performance and priority claims.

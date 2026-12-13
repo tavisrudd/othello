@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1488
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e4b-243d-72d9-a8de-2b9e746a6274
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:26]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1488 — Check the finite-time moment guarantees, minimax threshold and noisy inputs
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e4b-243d-72d9-a8de-2b9df60d3a45
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+[[file:../C1480/release.org][Release scope]] · [[file:~/src/ergodis-private/notes/C1679/index.org][Ergodis C1679]].
+[[file:../C1453/2026-12-12-finite-time.md][C1453 · finite-time]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e4b-243d-72d9-a8de-2b9ce530544e
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Own notes/C1488/ only. Private proof development, review, editorial
+brief, worked examples and visual planning. No manuscript until the
+author approves its particular scope. No changes to Ergodis or demos.
+Keep prior work intact and public claims gated.
+
+* TODO Check the finite-time moment guarantees, minimax threshold and noisy inputs
+:PROPERTIES:
+:ID: org:01a26e4b-243d-72d9-a8de-2b9bd26fae7e
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Check the sharp support, exact minimax class, quadrature constant and
+deterministic noise bounds. Distinguish the unrestricted adversary from a
+known walk or sphere. Give a physically meaningful query interval and a
+counterexample to overclaiming.
+
+Record evidence and limits, independent technical review, dispositions
+and a calibrated editorial brief. Give Opus one concrete example and
+a precise comparison task. Withhold performance and priority claims.

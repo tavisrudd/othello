@@ -59,6 +59,11 @@ The numbers in the two repositories have separate meanings.
    approved five-observation companion to =skewness-k3=. Keep its
    mathematical proof separate from the software benchmark decisions.
 
+6. [[file:../C1487/index.org][C1487 · minimum-width clustering]] and [[file:../C1488/index.org][C1488 · finite-time error]]
+   cover what a practical approximation can guarantee. Ergodis C1678–79.
+7. [[file:../C1489/index.org][C1489 · scalar order and monodromy]] feeds [[file:../C1490/index.org][C1490 · fixed-target hardness]].
+   Keep these results distinct from the width theorem and speed claims.
+
 For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
 [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
 Find the mathematical and literary referee reports on each card.

@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1489
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated algorithms release. Tavis requested all held mathematics in EV order, prioritizing solid proofs, visual guides and applied cases.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e4b-247b-7361-a311-bc874999b264
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+#+title: C1489 — Develop scalar order and local monodromy including even resonance
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e4b-247b-7361-a311-bc860bc99ef2
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+[[file:../C1480/release.org][Release scope]] · [[file:~/src/ergodis-private/notes/C1677/index.org][Ergodis C1677]].
+[[file:../C1450/2026-12-12-scalar-cauchy.md][C1450 · scalar-cauchy]] · [[file:../C1454/2026-12-12-even-variation.md][C1454 · even-variation]] · [[file:../C1455/2026-12-12-order-closeout.md][C1455 · order-closeout]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e4b-247b-7361-a311-bc85db186b7a
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Own notes/C1489/ only. Private proof development, review, editorial
+brief, worked examples and visual planning. No manuscript until the
+author approves its particular scope. No changes to Ergodis or demos.
+Keep prior work intact and public claims gated.
+
+* TODO Develop scalar order and local monodromy including even resonance
+:PROPERTIES:
+:ID: org:01a26e4b-247b-7361-a311-bc84a2796d8b
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+Check the scalar order, kernel, resonant and nonresonant local variation
+arguments. Map overlaps with sunset-order and phasor-recurrences. Keep the
+radial tables separately identified. Trace every imported result and audit
+any proof dependency on unreleased material.
+
+Record evidence and limits, independent technical review, dispositions
+and a calibrated editorial brief. Give Opus one concrete example and
+a precise comparison task. Withhold performance and priority claims.
