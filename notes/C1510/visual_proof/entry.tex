@@ -1,0 +1,185 @@
+\plate{4}{BINOMIAL LAWS}{Cut where the winner changes}
+{Circle the largest entry in each count column. Then let the bias vary over the whole interval. Can the same four heights still work?}
+\begin{panel}
+\sub{Read the winning rows from left to right}{local argument}
+For $m$ trials let $P_p(i)=\binom mi p^i(1-p)^{m-i}$. If two rows
+tie for a column maximum, take the later row.
+\begin{fig}
+\node at (1.45,5.05) {bias $p$};
+\foreach \i in {0,1,2,3}
+ \node[blue] at ({3.6+2.2*\i},5.05) {count $\i$};
+\draw[blue!40] (.5,4.66)--(11.5,4.66);
+\foreach \y/\p/\data in {4/0/{24,0,0,0},3/{1/2}/{3,9,9,3},2/1/{0,0,0,24}}{
+ \node at (1.45,\y) {$\p$};
+ \foreach \z [count=\i from 0] in \data
+  \node at ({3.6+2.2*\i},\y) {$\z$};}
+\foreach \x/\y in {3.6/4,5.8/3,8/3,10.2/2}
+ \draw[highlight] (\x,\y) ellipse (.42 and .35);
+\foreach \x in {4.7,9.1} \draw[other] (\x,4.55)--(\x,1.24);
+\foreach \x/\w/\W in {3.6/.78/24,6.9/1.88/18,10.2/.78/24}{
+ \draw[solidline] (\x-\w,1.43)--(\x-\w,1.27)--(\x+\w,1.27)--(\x+\w,1.43);
+ \node[blue] at (\x,.73) {$\W$};}
+\node at (1.45,.73) {peak};
+\end{fig}
+\captionline{Three trials, in units of $1/24$. The middle block peaks at $p=1/2$
+since its probability is $3p(1-p)$.}
+\gap
+For any $s<t$ in $(0,1)$, the ratio $P_t(i)/P_s(i)$ increases
+with $i$. Cross-multiplication gives, even at the endpoints by continuity,
+\[
+ P_s(i)P_t(j)\ge P_t(i)P_s(j)\qquad(i<j).
+\]
+If $t$ wins at $i$ with positive mass, no earlier $s$ can beat it
+at $j$. Assign empty columns in order. Each winner gets one block.
+\gap
+At error $14/24$, subtract 14 units from each block peak to get
+its minimum required mass. The demands $10,4,10$ use all 24.
+\nextpanel
+\sub{Keep ten units at every bias}{exact example}
+Split the four middle units equally. Check the overlap of
+$q=(10,2,2,10)/24$ with every $P_p$ for $0\le p\le1/2$.
+\begin{fig}
+\pgfmathsetmacro{\cutv}{1-(5/12)^(1/3)}
+\begin{scope}[shift={(1,.65)},x=20cm,y=.18cm]
+ \fill[blue!10] (0,0) rectangle (\cutv,10);
+ \fill[blue!10] (\cutv,0)--plot[domain=\cutv:.5,samples=41]
+  (\x,{24*(1-3*\x*(1-\x))})--(.5,0)--cycle;
+ \fill[gold!13] plot[domain=\cutv:.5,samples=41]
+  (\x,{24*(1-3*\x*(1-\x))})--plot[domain=.5:\cutv,samples=41]
+  (\x,{24*(1-3*\x*(1-\x))+4})--cycle;
+ \draw[solidline] (0,10)--(\cutv,10);
+ \draw[solidline] plot[domain=\cutv:.5,samples=41]
+  (\x,{24*(1-3*\x*(1-\x))});
+ \draw[gold,line width=1.25pt] plot[domain=\cutv:.5,samples=41]
+  (\x,{24*(1-3*\x*(1-\x))+4});
+ \draw[red,densely dashed,line width=.9pt] (0,10)--(.51,10);
+ \draw[secondary,densely dotted,thick] (\cutv,0)--(\cutv,17);
+ \draw[axis] (0,0)--(.525,0) node[right] {$p$};
+ \draw[axis] (0,0)--(0,24.7);
+ \foreach \u in {0,10,24} \node[left] at (0,\u) {$\u$};
+ \foreach \v/\lab in {\cutv/{\alpha},.5/{1/2}}
+   \node[below,inner sep=4pt] at (\v,0) {$\lab$};
+ \draw[blue,densely dotted,thick] plot[domain=0:\cutv,samples=40]
+  (\x,{24*(1-\x)^3});
+ \node[blue] at (.143,20) {$24(1-p)^3$};
+ \node[blue] at (.124,5) {count 0};
+ \node[blue] at (.372,3.3) {both ends};
+ \node[gold] at (.415,19) {add 4 in the middle};
+ \draw[gold,->] (.414,17.4)--(.399,9.25);
+\end{scope}
+\end{fig}
+\captionline{A lower bound on overlap in the same units. The dashed
+line marks ten. At $\alpha=1-(5/12)^{1/3}$ switch which contributions
+you count.}
+\gap
+Up to $\alpha$, count zero alone supplies ten units. Beyond
+$\alpha$ both ends fit under their caps. Their combined mass is
+\[
+ 24\bigl(1-3p(1-p)\bigr)\ge6.
+\]
+Also $p>\alpha>1/4$ since $(3/4)^3>5/12$. Each middle
+probability is at least $3(1/4)^2(1/2)=3/32>2/24$.
+Both middle caps are filled, so we have at least $6+4=10$.
+\gap
+Reflection covers $1/2\le p\le1$. The three rows forced
+$14/24$ error, and the same law works between them.
+\end{panel}
+\takeaway{The radius is $7/12$. Every center gives the middle pair $1/6$ in total. How does the algorithm split it?}
+
+\plate{5}{ENTRY HEIGHTS}{Watch two counts enter together}
+{Follow the winning prefix until it first includes a count. Read that count's probability at the switch.}
+\begin{panel}
+\sub{Trace the upper envelope}{from the paper}
+Partition counts $0,\ldots,j$ to maximize the sum of the peaks
+minus $7/12$ per block. The resulting budgets are $(A_0,A_1,A_2,A_3)=(5,5,7,12)/12$.
+\begin{fig}
+\pgfmathsetmacro{\cutv}{1-(5/12)^(1/3)}
+\pgfmathsetmacro{\switchv}{(3+sqrt(7))/6}
+\begin{scope}[shift={(.82,.83)},x=5.12cm,y=4cm]
+ \fill[quiet] (1,0) rectangle (2,1);
+ \draw[axis] (0,0)--(2.1,0) node[right] {$v$};
+ \draw[axis] (0,0)--(0,1.1);
+ \foreach \i/\a in {0/0,{5/12}/{5/12},{7/12}/{7/12},1/1}
+  \node[left] at (\i*0,\i) {$\a$};
+ \draw[blue!35] (0,5/12)--(1,5/12);
+ \draw[blue!35] (0,7/12)--(1,7/12);
+ \draw[secondary,densely dotted,thick] (1,0)--(1,1);
+ \node[secondary] at (1.36,.932) {exit extension};
+ \foreach \v/\lab in {\cutv/{\alpha},\switchv/s,{19/12}/{19/12},2/2}
+  \node[below,inner sep=4pt] at (\v,0) {$\lab$};
+ \draw[other] plot[domain={(5/12)^(1/3)}:1,samples=45] (\x,{\x^3-5/12});
+ \draw[other] (1,0)--(2,1);
+ \draw[other] (\switchv,{5/12-(1-\switchv)^3})--(1,5/12)--(2,5/12);
+ \draw[other] (19/12,7/12)--(2,7/12);
+ \draw[solidline] (0,0)--(\cutv,0)--plot[domain=\cutv:\switchv,samples=45]
+  (\x,{5/12-(1-\x)^3})--plot[domain=\switchv:1,samples=15]
+  (\x,{\x^3-5/12})--(19/12,7/12)--(2,1);
+ \foreach \v/\y in {\cutv/0,\switchv/{5/12-(1-\switchv)^3},{19/12}/{7/12}}{
+  \draw[red,densely dotted] (\v,0)--({\v},{\y});
+  \fill[red] ({\v},{\y}) circle (2.6pt);}
+ \node[blue] at (.13,.082) {$0$};
+ \node[blue] at (.58,.485) {$G_0$};
+ \node[blue] at (1.22,.66) {$G_2$};
+ \node[blue] at (1.78,.87) {$G_3$};
+ \node[secondary,above] at (1,1) {$v=1$};
+\end{scope}
+\end{fig}
+\captionline{The solid curve is the largest eligible score, including
+zero. Dashed portions show losing scores. Only nonnegative scores
+are shown, and we omit $G_1$ since $G_1\le G_0$.}
+\gap
+At $v=j/3$ admit prefix $j$ with score $G_j(v)=A_j-F_v(j)$,
+where $F_v(j)$ is the mass through count $j$. Give index $-1$
+score zero throughout. Take the largest index in a tie.
+\gap
+For $1\le v\le2$ let $P_v=(2-v)P_1$. This lets the last heights
+leave without adding biases.
+\gap
+The entry rule in Section 2 of the paper gives $q_i=P_{v_i}(i)$
+at the first $v_i$ where the winning index reaches or passes $i$.
+\nextpanel
+\sub{Take a height from each column}{exact example}
+At $\alpha$, $G_0$ reaches zero. At $s=(3+\sqrt7)/6$,
+$G_2-G_0=1/6-3s(1-s)=0$. Finally $G_3=v-1$ reaches $7/12$ at $19/12$.
+\begin{fig}
+\pgfmathsetmacro{\cutv}{1-(5/12)^(1/3)}
+\pgfmathsetmacro{\switchv}{(3+sqrt(7))/6}
+\foreach \xoff/\yoff/\i/\a/\b/\height/\hlabel/\entry/\elabel in {
+ .65/3.15/0/0/1/1/1/\cutv/{\alpha},
+ 6.87/3.15/1/.9/1/.03125/{1/32}/\switchv/s,
+ .65/.32/2/.9/1/.25/{1/4}/\switchv/s,
+ 6.87/.32/3/1/2/1/1/{19/12}/{19/12}}{
+ \begin{scope}[shift={(\xoff,\yoff)}]
+  \draw[secondary] (0,1.8)--(0,0)--(4.65,0);
+  \node[above right] at (0,1.8) {$P_v(\i)$};
+  \node[above left] at (4.65,1.8) {scale $0$ to $\hlabel$};
+  \node[below] at (0,0) {$\a$};
+  \node[below] at (4.65,0) {$\b$};
+  \ifcase\i
+    \def\form{(1-\x)^3}\or
+    \def\form{3*\x*(1-\x)^2}\or
+    \def\form{3*\x^2*(1-\x)}\or
+    \def\form{2-\x}\fi
+  \draw[solidline] plot[domain=\a:\b,samples=45]
+     ({4.65*(\x-\a)/(\b-\a)},{1.8*(\form)/\height});
+  \pgfmathsetmacro{\x}{\entry}
+  \coordinate (pick) at ({4.65*(\x-\a)/(\b-\a)},{1.8*(\form)/\height});
+  \draw[red,densely dashed] (pick -| 0,0)--(pick)--(pick |- 0,0);
+  \fill[red] (pick) circle (2.6pt);
+  \node[below,red] at (pick |- 0,0) {$\elabel$};
+ \end{scope}}
+\end{fig}
+\captionline{Each dot marks the chosen height. The horizontal
+coordinate is $v$. The two middle plots enlarge the final tenth
+of the bias interval and use different vertical scales.}
+\gap
+At the joint entry of counts 1 and 2, $3s(1-s)=1/6$. Multiplying by $1-s$ or
+$s$ gives the two middle probabilities. Read all four heights.
+\[
+ q=\left(\frac5{12},\frac{1-s}{6},\frac{s}{6},\frac5{12}\right).
+\]
+Reversing the counts preserves the worst error on $[0,1]$.
+Averaging the two laws cannot increase it, by convexity of
+total variation. Each middle count now has probability $1/12$.
+\end{panel}
+\takeaway{The entry rule splits the middle mass unequally. Reflection and averaging recover the symmetric center.}
