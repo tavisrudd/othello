@@ -1,0 +1,75 @@
+#+title: Which couplings changed in a signed network?
+#+date: 2026-12-13
+
+* A ten-channel calibration bench
+:PROPERTIES:
+:ID: org:01a26f02-ab70-769d-ac64-85a5eb043803
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+For [[file:~/src/ergodis-private/notes/C1695/index.org][Ergodis C1695]]. A synthetic array has ten labelled channels.
+Its symmetric coupling matrix has zero diagonal and unit magnitudes.
+The instrument accepts five channels and reports the sum of fourth
+powers of the five eigenvalues of their principal matrix. This is an
+ideal query interface. No claim about an installed device, sampling
+costs or observed speed.
+
+Begin with all signs positive. Reverse just $a_1a_3$. Invite the
+visitor to find what has changed. An endpoint polarity change also
+reverses its incident edges. The instrument cannot see such changes
+or the reversal of every sign. Display the recovered network in the
+[[file:clean.org][same normalization]] as the hidden test pattern. On this fixture
+the changed edge already satisfies the convention.
+
+- A half missing either endpoint has five aligned four-sets. A half
+  containing both endpoints loses exactly the three four-sets
+  containing their edge. Its other two are unchanged.
+- The baseline trace is $5\cdot4\cdot7-8\cdot5=100$ before adding
+  32 times the aligned count. Display 260 and 164 respectively.
+  Subtract 100, divide by 32 and round, then add five modulo two.
+  Only halves containing both endpoints light up.
+- Show [[file:clean.org][35 readings]] in three groups. One base, twenty single
+  exchanges, fourteen double exchanges. The normalized cross
+  block and B are zero. The base parity is one, $u_5=0$ and the
+  known edges inside $a_1,\dots,a_4$ vanish. The missing edge 13
+  is therefore one. The decoder must also work on arbitrary signs.
+  Test a dense seeded signing and a switched copy. For the latter
+  compare the normalized answers, including the last internal bit.
+- Corrupt a parity. Every 35-bit result is plausible. Now reveal
+  all $\binom{10}5=252$ labelled halves. Freeze two disjoint pairs
+  and vary two-by-two choices on them. Each of twenty backgrounds
+  supplies one vote. Up to nine arbitrary altered readings still
+  leave at least eleven correct votes on every coefficient by the
+  [[file:checks.org::*A direct finite correction rule][finite rule]]. Mark this as a separate full-table exercise.
+  The [[file:visual_proof/matchings.pdf][guide]] gives the asymptotic construction. Its conservative
+  constant supplies no error correction at order ten.
+
+* A scaling question for Opus
+:PROPERTIES:
+:ID: org:01a26f02-ab70-769d-ac64-85a4b5ab1ccb
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+For d equal to 5, 17, 65, 257 or 513 compare the clean half design
+against lifting to all four-set indicators. The latter has
+$\binom n4$ columns. It can use balanced incidence rows of full
+column rank and then an aligned-set inverse. This is one baseline.
+A structure-aware parity solver can solve the same D equations by
+binary elimination. Compare against it too. At 1,026 vertices
+the clean design has $513\cdot1023=524799$ bits. Describe a query
+as changes from the reference half. Generating a trace may dominate
+the work. No full tensor or matrix needs to be allocated just to
+state its dimensions.
+
+Benchmark separately on recorded answers and end to end. For
+recorded streams charge parsing, normalization, lookup and output
+verification. For end to end include trace production and design
+costs for each method. If a fixture generator knows the signing
+and computes only parity, label it as a simulated parity source.
+Check every recovered representative against the fixture after
+switching and reversal normalization. Count the precomputation,
+memory and missed deadlines. Record the comparator revision, input,
+resource limit and hardware next to each replay. Use a live browser
+run only on validated sizes. Avoid presenting a column-count ratio
+as a speedup. The error-correcting algorithms have different input
+budgets and should be compared only within the same noise promise.

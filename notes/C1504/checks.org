@@ -1,0 +1,113 @@
+#+title: Logarithmic redundancy for a fixed number of bad halves
+#+date: 2026-12-13
+
+* Intermediate regime
+:PROPERTIES:
+:ID: org:01a26f02-ab64-75e5-8862-976e4e3cdd95
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+Use the labelled parity model of [[file:clean.org][the exact clean budget]], $n=2d$,
+$d=1\bmod4$, $D=\binom n2-n$. Fix a positive integer t. For all
+sufficiently large n there is a deterministic nonadaptive list
+of distinct halves of length
+\[
+                    D+O(t\log n)
+\]
+correcting any t bad bits. Design and decoding take $n^{O(t)}$
+time. The logarithmic order of the excess is necessary for fixed t.
+No uniform polynomial running time in t is asserted.
+
+The first D readings give all possible words. In particular their
+values are coordinates on the space of signings modulo switching
+and global reversal. Difference means addition of edge bits in
+$\mathbb F_2$. The parity map is linear, so only nonzero difference
+words of weight at most 2t on these D coordinates need more checks.
+Enumerate them, obtaining $M=\sum_{j=1}^{2t}\binom Dj$ candidates.
+For each, use the clean decoder to recover a representative.
+
+* A small hitting family with multiplicity
+:PROPERTIES:
+:ID: org:01a26f02-ab64-75e5-8862-976d81fc3a6f
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+Assign each candidate to one of [[file:decoder.org::*Why seven suffice][the seven matchings]] with nonzero
+restricted alternating matrix. At least one exists by the kernel
+argument. The candidate parity on that matching cube is a binary
+quadratic polynomial with a nonzero mixed coefficient. Whatever
+the other bits, at least one of the four settings of those two
+coordinates gives one. A uniform cube point therefore detects the
+candidate with probability at least a quarter.
+
+Process the seven classes in order. Start each candidate with
+weight one. Halve its weight for every detection during its own
+class, ignoring any other checks. After
+\[
+          T=\left\lceil(2t+\log_2 M+1)/\log_2(16/15)\right\rceil
+\]
+steps per nonempty class we will have detected each candidate at
+least 2t times. For this take n large enough that $2t\le D$ and
+$(D+7T)/2^d\le1/16$.
+
+At each step minimize by conditional expectations the following
+cost for a cube point. Use the new total weight if the corresponding
+half is unused, and the old total weight otherwise. A candidate is
+detected on unused points with unconditional probability at least
+$1/4-1/16$. Thus the mean cost is at most $29/32$ times the old
+weight, in particular at most $15/16$. Choose successive bits so
+this expectation never increases. The resulting point is unused
+since the old total is positive. After T choices the total is at
+most $M(15/16)^T<2^{-2t}$. Even a single candidate with fewer than
+2t detections would exceed that bound.
+
+To compute a prefix expectation count ones of each restricted
+binary quadratic and subtract detections on previously used halves
+consistent with the prefix. For the count, sum $(-1)^f$ on the free
+bits. Write $f=x_i x_j+x_i L+x_j H+Q$ with L,H affine in the other
+bits and Q quadratic there. Summing over the selected pair gives
+$2(-1)^{Q+LH}$ by summing over $x_i$ first. Reduce squares to bits
+and repeat. An affine final exponent has sum zero if nonconstant,
+otherwise its sign times the cube size. Subtract this signed sum
+from the number of points and halve. All counts and dyadic weights
+have polynomial bit lengths for fixed t. The distinct-set check
+takes only the known previous halves and the matching.
+
+* Decoding and necessity
+:PROPERTIES:
+:ID: org:01a26f02-ab64-75e5-8862-976c2d02913b
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+Every nonzero difference now has total weight at least $2t+1$.
+Enumerate changes in at most t of the first D received bits and
+reconstruct each signing in turn. Keep the unique one whose full
+word differs from the received word in at most t places. Return
+failure if none exists. Conversely, any binary nonadaptive list of
+length $D+s$ correcting t arbitrary errors has disjoint radius-t
+balls around $2^D$ words. Hence
+\[
+                 2^s\ge\binom{D+s}t\ge(D/t)^t .
+\]
+This comparison covers only one bit per half. A trace contains
+more information. For a constant fraction of errors the separate
+[[file:decoder.org][product construction]] gives polynomial time.
+
+* A direct finite correction rule
+:PROPERTIES:
+:ID: org:01a26f02-ab64-75e5-8862-976b05096351
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+For any $d=1\bmod4$ with $d\ge5$, query all balanced halves. Each
+mixed coefficient for two disjoint matched pairs can be read from
+a quartet by varying these pairs while fixing any $d-2$ of the
+other $2d-4$ labels. Its value is independent of that filling by
+polarization of the edge parity. For that coefficient the
+$\binom{2d-4}{d-2}$ quartets have disjoint supports. Consequently a
+strict majority gives every needed coefficient if the entire table
+has fewer than half this many bad positions. Different coefficients
+may reuse positions. Each individual majority still has the same
+worst-case guarantee. Recover the signing from the seven restrictions.
+This rule uses exponentially many halves. It is a finite control,
+with no optimality assertion.
