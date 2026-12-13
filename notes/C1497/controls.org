@@ -1,0 +1,100 @@
+#+title: C1497 · An Opus example and evidence boundaries
+#+date: 2026-12-13
+
+Private plan against [[file:proof.org][the proof at 95df68859]]. No software or
+experiment performed. No deployment, priority or timing inference.
+
+* A threshold scan
+:PROPERTIES:
+:ID: org:01a26e8e-1d09-7502-940b-c80b4bc3d1ac
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+A numerical analyst preparing reference values of one positive
+three-mass integral wants to answer many below-threshold requests
+without solving for the closed differential operator. Try masses
+(1,2,4), a=49. Use 4097 exact rational requests s=49−g, taking
+g=2^j(1+l/256), j=−12,…,3 and l=0,…,255, plus g=16. For each
+request return an enclosure of width ≤ 2^(−20) times its lower
+endpoint, or decline. This is a synthetic workload. The case for
+many requests at identical masses needs user evidence.
+
+1. Require (1,2) first at g=9,8,4,2^(−12),2^(−40), checked
+   independently by the elementary integral in the proof. Include
+   (1,2) at s=−16 to exercise continuation and recheck after doubling
+   all masses and quadrupling s. The value must quarter. Decline at
+   or above threshold. If interval inputs allow crossing, decline.
+2. For reuse take ε=2^(−22), d=23. Starting at 2^(−12), multiply
+   panel boundaries by 3/2, clipping at 16. At most 28 panels since
+   (3/2)^28 > 2^16, hence ≤617 distinct values including shared ends.
+   Request relative error ≤ ε/(3·6^22) per node. Use exact rational
+   interpolation of node midpoints with that guarantee. If the result
+   is v return [v/(1+ε), v/(1−ε)]. Its width divided by the lower
+   endpoint is 2ε/(1−ε) < 2^(−20). Recompute if displayed rounding
+   breaks the requested width. Fit no derivatives from noisy values.
+3. Compare direct validated quadrature at the requested width,
+   batched quadrature reusing mass products on a shared grid with
+   tails checked per range, and a single-anchor moment approximation
+   with its actual moment formation charged. Include a geometric
+   panel interpolation baseline with Chebyshev nodes and certified
+   rounding. Against actual libraries, require validated enclosures.
+   Report overlap with independent direct checks, input and working
+   precision, fallback count, memory, construction and query costs
+   separately at 1, 257 and 4097 requests. A shared bug can survive
+   overlap. Keep analytic controls and the error proof.
+4. Stop on a missed control, disjoint valid-looking intervals or
+   unresolved error budget. Drop a speed case if reuse fails to cover
+   construction at realistic request counts against the strongest
+   validated control. Without repeated same-mass requests this stays
+   an approximation example. No 16-mass run belongs to this plan.
+
+* Supplied evidence and its limits
+:PROPERTIES:
+:ID: org:01a26e8e-1d09-7502-940b-c80a61c8d696
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+The archive in ~/Downloads/sunset_research_packet.zip has SHA-256
+=5263d644c5e90776b7c238c7042ec6fdc8d22b435600fa1d6f03379ffa96db84=.
+The following are selected inspections under sunset_research_packet/
+inside that archive. No member executed.
+
+- research_report.md, §§3.1–3.3 and 4.1–4.5 plus §4.6 opening,
+  partial. SHA-256 =21fd2ee276b5385c30619f91f6d15a16798f70faeb4bf59d35012b26f6c77bbf=.
+- certified_integral.py, partial, series and quadrature lines 20–39,
+  45–104 and final driver. SHA-256
+  =7fd32f6c3b32e9ddb8be3de3c2376098c18c1b6eb9a9f4228886440f6eabf882=.
+- integral_checks.txt, partial, final distinct case. SHA-256
+  =e7c64edddd150c350b2cadc1975e5b403b29ee19a75eeea844e742f9a044b6c4=.
+
+The driver requests absolute width 10^(−5) with 55 working decimal
+digits for masses 1 through 16 at s=0. The supplied log reports
+643 nodes at step 1/16 and endpoints beginning 132654342958.35372127
+and 132654342958.35372466, width about 3.40·10^(−6). It prints
+41226 by 2^16−binom(17,8), consistent with the published closed order.
+No operator construction follows from this line. The threshold is
+136² and the test is far from it. The log alone certifies neither
+a relative guarantee over a range nor a speed advantage. Rounding
+semantics, library constants and the run remain independently
+unverified. The supplied K series subtracts terms on the I₀ scale
+to obtain a decaying value and has an explicit iteration cap. At
+large negative s its strip test requires tan(angle)<1/p in normalized
+units. The bit proof uses different evaluation formulas for both
+issues. No inference that the supplied program realizes its bounds.
+
+* Local dependencies
+:PROPERTIES:
+:ID: org:01a26e8e-1d09-7502-940b-c8099d8a839d
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+- [[file:../../papers/sunset-order/README.md][sunset-order]], opening results and example, partial,
+  SHA-256 =250566db7b577700f24cc1b098734ed365373bbf3a06f4390e9529ac734e128b=.
+  [[file:../../papers/sunset-order/sunset-order.tex][Published TeX]], partial, lines 83–119, 414–433, 451–467, 475–493,
+  522–558. SHA-256 =b6071d9f5fdf4bc16e89368bc07da0a1f53613bc762f96f5547b4957e30f6c90=.
+  The order theorem and endpoint identification are imports.
+- [[file:../C1445/2026-12-12-sunset-packet-triage.md][Single-anchor triage]], full, SHA-256
+  =8a752d469d800a24a94801e25d10f45636288396dd7d7de876bc5423a062f6ec=.
+- [[file:../C1460/2026-12-12-uncut-audit.md][Historical uncut comparison]], full, SHA-256
+  =e7067553a5c3d42378e9950f3a43d809cf354ec1ba7c09345b769b05c10a8ee6=.
+  Use the current publication for what has since appeared.
