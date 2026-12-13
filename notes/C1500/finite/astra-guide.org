@@ -1,0 +1,149 @@
+#+title: Astra referee report on the finite recovery guide
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff19f67c26ac
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+I first read the seven rendered pages of =finite/visual_proof/finite.pdf=
+at =f70824ae7= alone. The guide finds the best worst relative error
+for fixed noisy samples of positive Stieltjes transforms. It constructs
+one adversarial transcript and recovers a matching linear predictor
+from a support at an extremal vector. This also explains why a
+deterministic adaptive policy cannot improve the worst case under a
+list budget.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff184fae85bd
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+The strongest teaching point is the match between the derivative of
+reciprocation and the change in a noisy linear sum when every error
+switches sign. The example makes the use of a closure compelling.
+These pages cover finite recovery with unrestricted output. I infer
+no rate, optimal site placement, randomized guarantee or requirement
+that the predictions jointly be a Stieltjes transform.
+
+* Unaided retelling
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff1796aa1ae7
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+- Cover. Two scaled truths are so far apart that their relative error
+  bands share a single reading. Can they both really occur?
+- 01. At 1 and 16 scale by 1 and 4. Identical readings 24/25 allow
+  either coordinate in [3/4,4/3]. A common measure must supply both,
+  as well as the unobserved middle value twice F(4).
+- 02. Divide the middle kernel by the sum of the outside kernels.
+  Its graph in the compactified coordinate is a parabola. Averaging
+  gives the bounds. At the high corner a mass at 4 realizes 5/3.
+  At the low corner one can move mass out while adding some at zero.
+  The middle tends down to 3/5. Equality would put everything at zero
+  and destroy the equality of the two outside values.
+- 03. Equal percentage bands first meet at 15/17 with error 8/17.
+  Bounding the sum of the measured values relative to the middle
+  and multiplying by 125/272 attains that guarantee on all replies.
+  Undoing the scaling gives 15/34 on the original pair.
+- 04. Prescribe a scaled reply per query that leaves reciprocal
+  endpoints. Intersect the resulting box with the closed data cone.
+  Congruence preserves positivity of the matrix on inversion. The
+  largest target M thus pairs with 1/M. Mixing each vector toward
+  ones makes it genuine while retaining all replies, including
+  repetitions. The touching-bands argument forces (M²−1)/(M²+1).
+- 05. Separate above the maximum and pass to contact. Interior
+  perturbations at ones keep the coefficients bounded. Starting at
+  contact, invert, add a small multiple of arbitrary cone data, then
+  invert again. The supporting inequality holds along this curve
+  even outside the box. Its right derivative reverses the bound and
+  weights the coefficients by the squared contact coordinates.
+- 06. In each nonzero term the opposite noise multiplier divided by
+  the minimizing one equals that square. Divide the coefficient by
+  its minimizing multiplier and apply the common factor 1−e. The two
+  inequalities now bound every reply. A single reference measure
+  permits all prescribed replies along an adaptive branch. Freeze
+  that finite branch, choose coefficients separately per target and
+  take the supremum. No query gives error one by scale freedom.
+
+* Correctness and calibration
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff163523be09
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+After recording the retelling I checked =../rule.org= and =../cone.org=.
+The import on 04 includes the realization of interior vectors and
+interiority of ones, supplied just after (C1) in the section on
+infinity. The diagonal congruence is exact. If a query coordinate is
+bounded, a two-site principal minor gives
+$(h_i+h_j)^2\le (w_i+w_j)^2 h_i h_j/(w_i w_j)$, bounding the other
+coordinate. The box stays closed even at zero tolerance. Interiority
+is needed in the cone on distinct sites, before copying a queried
+target. With that reading the support limit, derivative and signed
+rescaling agree with (R1)–(R3). The legal reference law takes care
+of finite stopping even if there is no common bound on branch length.
+
+For the independent check of 02, write A and B for the displayed
+masses at zero and X. Both are nonnegative for X at least four.
+Substituting and collecting terms gives
+\[
+ h_1=\frac{12(X-4)+3(X+16)}{20X}=\frac34,\qquad
+ h_4=\frac{3(X-4)+12(X+1)}{20X}=\frac34,
+\]
+\[
+ h_2=\frac{3[(X-4)(X+4)+(X+1)(X+16)]}{10X(X+4)}
+ =\frac35+\frac{27}{10(X+4)}.
+\]
+This gives the plotted 15/16 at four and the displayed line in T.
+As X grows, A tends to 3/5 and B/X tends to 3/20, exactly the pole
+weight and constant in the limiting transform in =rule.org=. The
+parabola excludes equality for actual laws without a matrix kernel
+calculation. The high mass 20/3 at four gives the claimed values.
+The two prices 5/8 multiplied by $(1-8/17)/(1-7/25)$ each give
+125/272, recovering the worked rule directly from 06.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff15265089e2
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+The common abscissa on the cover, the open circle on 02 and the
+touching bands on 03 make the limiting obstruction legible. The
+one-query picture on 05 illustrates the contact only. The adjacent
+curve and the two sign columns on 06 do the mathematical work for
+arbitrary lists. The final answer concerns a list obtained from
+the policy itself. The example cannot force that choice of sites.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff14bec6e488
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+None for a companion to the finite argument. A standalone proof of
+the cone characterization would require additional material. The
+guide identifies its dependence on private notes on 04.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff13eb9221cc
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+1. On 04, add the section on infinity to the reference to (C1) so a
+   reader can find the realization step directly.
+2. On 05, the coefficient bound printed under the derivative panel
+   finishes the left panel's support argument. A short cue such as
+   “First pass to contact” would make that reading order clearer.
+3. A cross-check worth giving orally is that the sign table with
+   both prices 5/8 reproduces 125/272. No extra plate is needed.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26eef-b960-7771-96fe-ff12babb501f
+:ADDED: [2026-12-13 Sun 03:25]
+:END:
+Accept as a private finite recovery companion. The example and the
+general construction agree exactly, the import is identifiable, and
+the minimax and adaptive claims keep the necessary quantifiers.
+The small navigation suggestions do not affect validity. This
+assessment covers the pinned PDF and its mathematical dependencies,
+without a release or public destination check.
