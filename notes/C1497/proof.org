@@ -1,0 +1,398 @@
+#+title: C1497 · Positive chains, reuse across gaps and construction cost
+#+date: 2026-12-13
+
+Private technical record for independent review. All bounds below are
+analytic. There is no timing, implementation or priority claim.
+
+* The normalization and the input
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5d8aa4be1e
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+For an explicit list of n ≥ 2 positive rational masses write M = Σ m_i,
+a = M² and take real rational s < a. With y_n = 0 put
+
+  S = (Σ m_i exp y_i)(Σ m_i exp(−y_i)),
+  I(s) = ∫_{R^{n−1}} dy/(S−s),     g = a−s.
+
+Thus S ≥ a. Also S ≥ m_min² exp(max |y_i|), so the integral is finite.
+The pushforward under S−a gives a nonzero positive measure μ on [0,∞)
+with F(g) = I(a−g) = ∫ dμ(x)/(x+g). It can have infinite total mass.
+
+For (1,2), S = 5+4 cosh y. Putting u = tanh(y/2) gives
+I(9−g) = 4∫_0^1 du/(g+(8−g)u²). This is
+
+  4 atan √((8−g)/g) / √(g(8−g))        for 0 < g < 8,
+  1/2                                   for g = 8,
+  4 atanh √((g−8)/g) / √(g(g−8))       for g > 8.
+
+In particular I(0) = 2 log(2)/3, I(5) = π/4 and I(9−g) ~ π/√(2g).
+The kernel gives 0 < I'(s)/I(s) ≤ 1/g by dominated differentiation.
+The example has gI'/I → 1/2 by the displayed formula. Uncertainty
+|Δs| ≤ ηg, 0 ≤ η < 1, induces at most η/(1−η) relative change
+by comparing kernels. An uncertain mass list changes S too. If all
+relative mass errors are ≤ θ < 1, the change in S is ≤ (2θ+θ²)S,
+so the same conclusion holds with η = (2θ+θ²)max(1,a/g)+|Δs|/g
+when η < 1. Relative precision in s alone can be inadequate.
+
+* A sharp transfer rule for exact data
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5c86b197aa
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+Here the class consists of *all* nonzero positive measures on [0,∞)
+with ∫ dμ/(1+x) finite. The design comprises m ≥ 1 positive gaps g_j
+fixed independently of the measure. Multiplicity k supplies the k
+coefficients ∫(x+g_j)^(−l) dμ, l = 1,…,k, equivalently the signed,
+factorial-normalized derivatives of orders 0,…,k−1. The target is a
+single F(g) with error |estimate/F(g)−1|. Put
+
+  B(z) = ∏ (z−√g_j)/(z+√g_j),   σ = B(√g),
+  δ = 2|σ|/(1+σ²).
+
+The infimum over all rules of the supremum error is δ. A linear rule
+attains it. At a sampled gap read the answer directly. Otherwise let
+
+  W(x) = ( B(i√x) + 1/B(i√x) )/2,      D(x) = ∏(x+g_j).
+
+Since B(−z)=1/B(z), clearing the denominator yields W=P/D with
+deg P ≤ m, real coefficients. For x > 0 the angle of B(i√x)
+can be taken as Σ 2 atan √(g_j/x). It decreases strictly from mπ
+to 0. Hence |W| ≤ 1 and W takes alternating values ±1 at m+1
+successive sites from 0 through ∞. At −g, W=(σ+1/σ)/2. Put
+
+  R(x) = W(x)/W(−g),              Q(x) = (1−R(x))/(x+g).
+
+The numerator vanishes at −g and Q is proper with poles confined to
+the supplied gaps reflected through zero and multiplicities bounded
+by the design. Partial fractions give ∫Q dμ from the data. The error
+is at most δ by |R| ≤ δ in the target kernel's relative norm.
+
+For the converse replace the last site ∞ by T larger than all finite
+sites. At the resulting sites x_0,…,x_m place signed masses
+
+  v_i = D(x_i) / ∏_{j≠i}(x_i−x_j).
+
+Their signs alternate. They annihilate the supplied kernels by
+Lagrange interpolation of degree < m polynomials, taking the top
+coefficient after multiplication of each kernel by D. Positive and
+negative parts give identical data with target values U,V > 0.
+Every common answer has worst relative error ≥ |U−V|/(U+V).
+Subtracting the annihilated Q shows this ratio is the absolute
+average of sign(v_i) R(x_i) with weights |v_i|/(x_i+g).
+All signed residuals tend to the same ±δ as T increases. This
+proves sharpness with finite measures, without an atom at infinity.
+Taking the supremum over a target interval gives the same minimax
+statement pointwise assembled, since the rules use the same data.
+
+For a single repeated gap g_0 the answer is 2ρ^m/(1+ρ^{2m}),
+ρ = |√g−√g_0|/(√g+√g_0). The worst endpoint is minimized by
+the geometric mean gap since ρ = tanh(|log(g/g_0)|/4).
+The even m case recovers the packet's single-anchor rate.
+
+* Long intervals and finite-precision reuse
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5b131cd27f
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+For fixed designs and a log-gap interval of length R ≥ 1 the necessary
+and sufficient count is Θ(R log(1/ε)), 0 < ε ≤ 1/2, in this class.
+Indeed |σ| ≤ δ ≤ ε would require at each log target t
+
+  Σ_j −log tanh(|t−log g_j|/4) ≥ log(1/ε).
+
+Each summand integrates over the line to the same finite constant C
+(logarithmic singularity, exponential tail). Thus mC ≥ R log(1/ε).
+This counts exact scalar coefficients, including repetitions. It is
+neither a lower bound for evaluating specified masses nor one for
+adaptive data acquisition.
+
+For sufficiency cover the gaps by contiguous panels [b,c] with
+c ≤ 3b/2, using at most ceil(R/log(3/2)) panels. Interpolate in g
+at d = ceil(log₂(2/ε)) equally spaced nodes including both endpoints
+per panel. For the kernel at fixed x the relative residual is exactly
+
+  ∏_j (g−g_j)/(−x−g_j).
+
+Indeed the residual polynomial has those roots and is one at −x.
+Its absolute value is ≤ 2^(−d). Integrate against the target kernel.
+Moreover with k=d−1 the sum of absolute Lagrange weights is bounded
+by Σ_{j=0}^k k^k/(j!(k−j)!) ≤ (2e)^k. Every node value is at most
+3F(g)/2. Node estimates with relative error ≤ ε/(3·6^k) therefore
+suffice even after adding interpolation error. This is a sufficient
+precision schedule, without a conditioning assertion for the optimal
+rational rule. Rational endpoints allow rational nodes and exact
+rational interpolation of dyadic estimates. Panel endpoints obtained
+by successive factors 3/2 have polynomial bit length in the original
+endpoint lengths. A degenerate one-point interval needs one value.
+
+* A bit upper bound for one value
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5a9398b299
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+For P ≥ 1 an enclosure of relative width ≤ 2^(−P) (width divided
+by the true positive value) costs polynomially many bit operations
+in P and the total explicit rational input length. The proof gives
+a deliberately loose construction. It uses no differential operator.
+
+Divide m_i by M and s by M², reusing the symbols. Multiply the final
+answer by M^(−2) with the original M. Let B ≥ 10 dominate n, P
+and the total bit length after normalization, still polynomial
+by exact rational arithmetic. Thus m_min ≥ 2^(−B), |s| ≤ 2^B
+and 1−s ≥ 2^(−B). On [0,1]^{n−1}, S ≤ e², giving the lower
+bound I ≥ 1/(e²+|s|). Absolute error 2^(−4B) with outward
+enlargement by that radius suffices in normalized units.
+
+** Radial integral
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b59e3b676fd
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+Write K(z)=∫_0^∞ exp(−z cosh u) du for Re z>0 and
+A(z)=π^(−1)∫_0^π exp(z cos θ) dθ. These are K₀ and I₀.
+Then for |Re w|<1,
+
+  I(w²)=2^(n−1) ∫_0^∞ r A(wr) ∏ K(m_i r) dr.
+
+To see the constant, expand first for real 0≤w<1. For the term
+w^(2k)/S^(k+1) write the two inverse powers of the sums defining S
+as gamma integrals in α,β with weight (αβ)^k/(k!)². Substitution
+α=(r/2)e^v, β=(r/2)e^(−v) gives Jacobian r/2. The variables y_i+v
+including v are independent coordinates of determinant one. Their
+integrals give 2^n times the product of K's. Summing gives A by
+integrating its power series (even cosine moments binom(2k,k)/4^k).
+All exchanges here are positive. Both sides are analytic on the strip
+by compact domination using Re(w²)<1 and the bounds, for t>0,
+
+  |K(z)| ≤ K(Re z),  K(t) ≤ e^(−t)√(π/(2t)),
+  K(t) ≤ log(2/t)+1   for t≤1.
+
+These follow from cosh u ≥ 1+u²/2 and splitting at log(2/t) with
+cosh u ≥ e^u/2 on the tail.
+
+For s<0 put p=√(−s)>0. The angular average A(ipr) equals
+2 Im K(−ipr+0)/π. Indeed for z in the fourth quadrant shift the
+u-ray for K to height π/2. The connecting segment gives
+i∫_0^{π/2} exp(−z cos θ)dθ and the new ray gives
+∫_0^∞ exp(−iz sinh u)du. The remote vertical segment vanishes
+by exponential decay for fixed interior z. These two terms extend
+continuously to z=−ipr, with the new ray real there. Taking the
+imaginary part proves the identity by symmetry.
+
+Replace A by this imaginary-part formula and rotate the radial ray
+to angle π/4 before taking the imaginary part. Write ω=exp(iπ/4).
+The result is
+
+  I(s)=(2^n/π) Im ∫_0^∞ ω² r K(conj(ω) p r) ∏ K(ω m_i r) dr.
+
+For fixed p and masses the shifted u formula bounds the extra K
+uniformly on the intervening angles by O(1+|log r|) at zero
+(split the sinh integral at 1 and then use sinh u ≥ e^u/4).
+At infinity its segment is bounded by π/2 and its ray by √2/(pr).
+The other K's give exponential decay uniformly. Thus both arc
+integrals vanish. One can take the lower ray by a limit from inside.
+This rotation avoids a log-radius strip shrinking with p.
+
+** Quadrature bound
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b585ea7a922
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+For a whole-line integrand analytic through |Im x|≤η with modulus
+≤ 2^H exp(−|Re x|), the infinite trapezoid of step h ≤ 1 errs by
+at most 4·2^H/(exp(2πη/h)−1). Periodize with period h, shift the
+Fourier integrals to the two boundaries according to frequency sign
+and sum the geometric bound on the nonconstant modes. Uniform
+convergence on one period follows from the envelope and the Fourier
+series is absolutely convergent. Keeping |jh|≤T costs a further
+≤4·2^H exp(−T) by summing the tails. Thus for fixed η=1/8 and q
+absolute bits, rational h of order 1/(H+q+1) and T of order H+q+1
+suffice. For example take h=1/(4(H+q+10)), T=4(H+q+10).
+
+Use x=log r and include all prefactors and r² in the integrand.
+For 0≤s<1 put p=√s. On the strip, writing t=Re x, the angular
+growth is ≤ exp(p e^t cos(Im x)). The product K contributes decay
+with coefficient cos(Im x), so the net decay coefficient is at least
+(1−p)/2 ≥ 2^(−B−2). For the rotated formula each argument has real
+part at least half its modulus, and the mass sum alone gives decay
+coefficient ≥ 1/2. In either case H=100B² suffices. Indeed at t≤0
+each K is bounded by 4(B+1+|t|), since p in the rotated case is
+≥2^(−B). Absorb the degree n+1 power using
+u^j ≤ j! exp(u) with u=B+1+|t|, leaving exp(t) from the Jacobian.
+At t≥0 each Gaussian prefactor is ≤ 2^(B+2). Absorb e^(3t)
+in the net decay using y³ exp(−y) ≤ 6 with y=2^(−B−2)e^t.
+The remaining exponential is e^(−t). Hence O(B^4) outer nodes
+suffice for q=4B+4.
+
+** Node arithmetic, including very large arguments
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b57fc27d80d
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+At real outer nodes r can be exponentially large or small, with
+|log r| ≤ T. For nonnegative s evaluate the product as
+
+  exp(−(1−p)r) [exp(−pr)A(pr)] ∏ [exp(m_i r)K(m_i r)].
+
+Compute 1−p=(1−s)/(1+p). Two uniformly controlled inner integrals
+for real y≥0 (strictly positive for K) are
+
+  exp(−y)A(y) = π^(−1) ∫_R exp(−2y e^(2u)/(1+e^(2u))) sech u du,
+  exp(y)K(y) = (2b)^(−1) ∫_R exp(−y(cosh(u/b)−1)) du,
+  b = √(1+y).
+
+The substitutions are tan(θ/2)=e^u and dilation of the even K
+integral. On |Im u|≤1/8 the first exponent has nonpositive real
+part and |sech u| ≤ 3 exp(−|Re u|). In the second, with v=Re u,
+
+  y Re(cosh(u/b)−1) ≥ −1 + y v²/(4b²).
+
+For y≥1 this gives a uniform Gaussian bound. For y<1 use instead
+≥ y exp(|v|/√2)/4 − 1, so the modulus times exp(|v|)
+is ≤ 100/y² by z² exp(−z) ≤ 2. For the rotated case evaluate K(z)
+directly by its even integral over the real line with factor 1/2.
+On this same u strip Re(z cosh u) ≥ |z| cosh(v)/2 by the argument
+of z and |sinh v|≤cosh v. Thus the same exponential envelope holds
+with constant at most 100 max(1,|z|^(−2)). Each nonzero argument
+is ≥ 2^(−B) exp(−T) in modulus. Consequently H'=10(T+B+10)
+suffices for every inner integration. This second use of the
+trapezoid bound is slower in node count than special-function
+libraries might be. Its purpose is to control bit cost directly.
+
+For clarity, let N be the actual outer node count and
+L = 10(H'+T+B+N+10). Every individual inner integral including
+its prefactor, every outer prefactor and the remaining real
+exponential have modulus ≤ 2^L. Use q' = 10(n+5)L absolute bits
+for each, budgeting half the individual error to inner quadrature
+and half to arithmetic. The telescoping product estimate
+(n+5)·2^((L+1)(n+4))·2^(−q') per term, even multiplied by N,
+is below 2^(−4B−2). Products and sums of the resulting dyadics
+can be exact, including the rational steps.
+
+Here is why the individual error budgets require only polynomial
+work. Inner ranges and counts are polynomial by the preceding
+bounds. At their real nodes the elementary expressions preceding
+the final exponentials have fixed depth, with magnitudes, including
+cosh and exp on polynomial-size real inputs, at most 2^poly(B).
+Nonzero denominators and positive square-root arguments are bounded
+below by 2^(−poly(B)), directly from the node ranges and input
+bounds. Treat p=0 separately. Thus interval arithmetic to polynomial
+absolute bits suffices by the product, quotient and square-root
+bounds, including for cosh(u/b)−1. For a final exponential the real
+part is nonpositive and the imaginary part is at most the negative
+real part in magnitude. At requested absolute accuracy 2^(−l),
+discard if the real part is certified ≤ −l−2. Otherwise an interval
+of width ≤ 1 bounds the entire argument by O(l+1). Taylor expansion
+with O(l+1) terms times a sufficiently large constant works by the
+factorial remainder, as for all the earlier bounded exponentials
+with their argument sizes added to l. Use rational series on rounded
+dyadics and outward rounding, square roots by bisection and π by
+the arctangent addition formula π/4=4 atan(1/5)−atan(1/239).
+All finite sums have polynomial length. Increasing l by the log of
+the inner count and the bit sizes of multiplying factors absorbs
+their errors. This proves the claimed bit bound without assuming a
+unit-cost Bessel oracle. It gives polynomial-bit anchor data for
+the panel method as well.
+
+* A separate output problem, constructing the closed operator
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5697280084
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+This part checks the packet's algorithm conditionally on the
+published sunset-order results. The input is still explicit positive
+rational masses, grouped as distinct a_j with multiplicities n_j.
+Write D, b, c for the value at one and coefficients at floor(n/2),
+floor((n−1)/2) of ∏(1+z+⋯+z^{n_j}). The closed order d=D−b−c
+and the uncut least homogeneous order d+1, least order d allowing
+polynomial forcing, are imports. The following constructs a
+polynomial-coefficient minimum-order operator for the closed scalar
+G(s)=E[(s−|Σ m_i exp(iθ_i)|²)^(−1)] with independent uniform angles.
+Its initial analytic domain here is Re s > a.
+
+Index by 0≤k_j≤n_j. Write K for the diagonal of total levels and
+N[k,k+e_j]=n_j−k_j, L[k,k−e_j]=k_j a_j² with other entries zero.
+Use a graded basis for S=im N, r=D−b. Let e be the level-zero
+row restricted to S. Put A=N(I−L)^(−1)|_S, K_S=K|_S.
+The first transformed system V'=(A−K_S/t)V and the second
+localized module with column basis Z=[t^(−1)] are imported from
+sunset-order, equations labelled eq:phi, eq:pres and the application
+of lem:lap to V. In this module
+
+  (sI−A)[t^h]=(hI−K_S)[t^(h−1)],    ∂_s[t^h]=−[t^(h+1)].
+
+These are formal row symbols. Substituting h=0 gives [1]=−CZ,
+Z'=CZ for C=(sI−A)^(−1)K_S. The output row is −eC. In particular
+there is no need to integrate t^(−1)V at a divergent endpoint. The
+identification of this cyclic submodule with the transformed output
+and its rank d use the published endpoint injection and order theorem.
+
+Take Δ=det(sI−A), C_* = ΔC, R_0=−eC_* and
+
+  R_{j+1}=Δ R'_j−(j+1)Δ'R_j+R_j C_*.
+
+The derivative rows are R_j/Δ^(j+1) by the product rule, with
+deg R_j ≤ (j+1)(r−1) by induction. Multiply all d+1 rows by Δ^(d+1).
+This gives polynomial rows of degrees ≤ (d+1)r. The first d are
+independent, since an earlier dependence would persist under
+differentiation and force smaller cyclic rank. Choose d columns
+on which these rows have nonzero determinant. Signed maximal minors
+of the d+1 rows restricted to these columns give a relation, last
+coefficient nonzero, valid on all columns since the projected row
+space still has rank d. Check this polynomial identity on all columns.
+The coefficient degrees are ≤ d(d+1)r. No primitivity is required.
+
+The bit cost is polynomial in D, n and total input length. Indeed
+the basis can be chosen from columns of N with left inverse on pivot
+rows by ordinary rational elimination. The inverse of I−L is the
+sum through L^n. Clearing the mass denominators once per factor,
+products have polynomial bit heights by multiplying entry bounds
+and counting at most D choices per inner index. Determinants,
+adjugates and the basis restrictions have the same property by
+the factorial bound on determinant expansions. For the recurrence
+clear Δ and C_* by the same constant, with e cleared once in R_0.
+At each step the maximum coefficient ℓ¹ norm per entry grows by at
+most the larger norm of the cleared inputs times a polynomial in
+r,d (differentiation costs at most the degree). Thus its bit length
+remains polynomial, also after restoring the common powers of Δ.
+All determinant bounds can be realized by evaluation and interpolation
+at consecutive integers, with polynomial degree bounds as above.
+At least one of 0,…,d(d+1)r gives rank d in the first d rows,
+since a nonzero minor cannot vanish throughout. Pivot there and
+interpolate the chosen minors. Rational elimination takes polynomial
+bit cost by the minor bounds on pivots and Schur complements.
+Interpolation has polynomial heights by the explicit Lagrange
+products. This proves construction cost without enumerating column
+subsets or guessing operators from moments.
+
+With n−k equal masses and k exceptions, D≤(n−k+1)2^k, hence
+fixed-parameter tractability in k. For k distinct exceptional values
+different from the common mass and n≥2k+1 both middle coefficients
+equal 2^k by convolution, so d=(n−k−1)2^k. In contrast all-distinct
+input has D=2^n. Counting order needs only a polynomial-length
+convolution. This scalarization supplies neither uncut boundary
+data nor a numerical stability guarantee. Reuse and quadrature
+above apply directly to the uncut value regardless of d.
+
+* Provenance
+:PROPERTIES:
+:ID: org:01a26e8c-8b64-7096-a403-8b5597532f8c
+:ADDED: [2026-12-13 Sun 01:37]
+:END:
+
+The input packet sunset_research_packet.zip, research_report.md
+§§3–4, supplies the formal row method, radial route and motivation
+for the single-anchor comparison. Published imports above refer to
+[[file:../../papers/sunset-order/sunset-order.tex][sunset-order]].
+See the separate evidence record for read depths, supplied logs
+and limits. No application of the sharp lower bound to the subclass
+of actual mass lists is assumed.
