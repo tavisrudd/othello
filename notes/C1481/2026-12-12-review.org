@@ -69,3 +69,18 @@ a public destination is verified. No guessed external links.
 6. Lemma 4.1 and Theorem 1.3. Exhibit sign agreement in the
    recurrence, cancellation modulo 11, recovery by lifting and the
    three retained unit roots. Refer full complexity details to §3.
+
+** First visual build
+:PROPERTIES:
+:ID: org:01a26e2e-36b0-732d-b1e5-e03801bead3c
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+[[file:visual_proof/agreement.pdf][Cover and six plates]] · [[file:visual_proof/agreement.tex][source]]. In visual_proof run
+=make update= then =make check=. Both passed. Inspected all pages
+in colour and grayscale, cover byline, 1/6 through 6/6, title,
+author and page correspondence. The label checker counted eight
+exact examples and four local arguments. The cover uses dots and
+crosses to keep the distinction legible in grayscale. The footer
+deliberately identifies a private draft. No outgoing links. The
+public footer and final accordion still require a landing page.

@@ -53,3 +53,4 @@ analytic proofs from software or benchmark claims. Check all rendered
 pages. Link the review record, outstanding issues and demonstration.
 
 - [[file:../../papers/phasor-moments/main.pdf][First manuscript]] · [[file:2026-12-12-review.org][review status, calibration, checks and private plate plan]]
+- [[file:visual_proof/agreement.pdf][When do two batches agree? · six plates]] · [[file:visual_proof/agreement.tex][TeX]]
