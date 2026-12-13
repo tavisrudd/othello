@@ -1,0 +1,210 @@
+#+title: C1492 · Astra referee report on the binomial center
+#+date: 2026-12-13
+
+* Independent reading, summary and contribution
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-76a4023dd0d2
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+I reviewed 2026-12-13-binomial.org at c298586a0. I inferred a reader in
+mathematical statistics familiar with decision theory and comfortable
+with almost-everywhere differentiation. Given fixed firing locations
+and no retained information about their signs, how closely can one
+randomization reproduce the entire conditional family? The note gives
+the minimax TV radius as a maximum over contiguous count partitions
+and constructs an attaining law. The key step tracks the times when
+heights leave a unimodal column. A monotone selector turns the derivative
+of a scalar budget into a choice of heights in every column.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-76a32e0783c8
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+The partition certificate by itself leaves open the effect of testing a
+disconnected set. The matching overlap resolves that difficulty. An
+independent practical benefit is exact construction for algebraic inputs
+with no parameter mesh. This is conditional on the locations and a common
+independent sign model. Observations carrying additional information about
+p would change the problem. The arithmetic counts give no bit complexity
+or numerical guarantee. I have assessed neither priority nor implementation.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-76a25669a307
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+1. Count projection contracts TV and the uniform conditional lift gives
+   equality for count laws against every model, including null strata.
+   The telescoping derivative has the stated sign change. Clipping keeps
+   the block maximizers ordered. A partition with a cut after zero gives
+   a strictly positive lower bound, so a maximizing partition ends in
+   a proper suffix with maximizer b. The one-block partition has value
+   zero. The recurrence with a fixed number of blocks is sufficient.
+
+2. A reversal of positive column winners would force equality in both
+   winner comparisons by the cross-product inequality. The latest-winner
+   rule precludes it. Zero columns can be filled in order. Dropping empty
+   earlier rows leaves at most m+1 occupied rows plus the forced last one.
+   Clipping the optimizing list controls changes in the column maxima
+   uniformly in list length. Thus compactness, continuity and the endpoint
+   L(b)=1 all hold. The interval property identifies intersection with
+   the preceding union with intersection with its last row. This proves
+   the recurrence even when a repeated last row is permitted.
+
+3. For fixed earlier rows the difference in their overlaps with a later
+   row is the surviving area acquired between those rows. Once lost it
+   cannot return. Hence the last maximizing selector moves only forward,
+   including at a switch to a newly eligible row. Positive E excludes
+   s=v on the original domain since L(v) is at most one. On the extension
+   s is at most b. Thus the supporting function with s held fixed really
+   is admissible on both sides of each interior contact.
+
+4. For (2), assign winners only through the last excess column, filling
+   any zero gaps. Omitted rows still cost R. For v at most b, excess
+   forces i/m below v, and conversely each eligible prefix can use every
+   block optimum since a is at most v. Beyond b the scaled terminal law
+   preserves the cross-product inequalities and all block optima are
+   available. Taking the positive part columnwise can only increase the
+   signed prefix excess. This proves both bounds even when clipping
+   produces repetitions.
+
+5. Selection at positive height implies strict subsequent descent until
+   height zero. Monotonicity of the selector and unimodality prevent
+   deselection during that descent. Hence (3) integrates a bottom interval
+   in each column. A moving-height tie in a fixed supporting function
+   gives an upward derivative jump of the absolute speed. Simultaneous
+   ties add jumps, so none can cancel. Such a support cannot touch a
+   differentiable upper envelope from below. The single join b is harmless.
+   Absolute continuity and E(b+1)-E(a)=1 now give normalization.
+
+6. For fixed t, before the selector crosses t every selected later exit
+   passes through t. After crossing, any height still present from t
+   passes through the selector and is selected up to null ties. The
+   crossing time itself has zero exit area even for a selector jump.
+   This gives exactly E(w)-E(t)+I(t,w), including w=t or b+1. Substitution
+   of s=t in the budget at w supplies the required overlap for every t.
+   No common exceptional set over all t is needed.
+
+7. Take a chain ending at the chosen selector. Equality in the prefix
+   upper bound forces its excess prefix to win (2). An earlier excess
+   passes through the last row, with strict inequality except for the
+   already excluded varying ties or constant columns. Distinct prefixes
+   differ by a nonconstant block mass on the original interior. Identical
+   extension pieces can differ only on columns of zero terminal slope.
+   Thus endpoint differences recover the very same q coordinatewise.
+   The quadratic number of pairs and degree at most m justify the cubic
+   candidate count. At m=1 the formula gives (b-a)/2 and the unique
+   center has success probability (a+b)/2. At m=0 or a=b the separate
+   exact reconstruction applies. The stated three-pulse partition gives
+   (1+3/4+1-1)/3=7/12.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-76a1ea08243d
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+The sequence from lower bound through continuous selection to finite
+extraction is effective. The crucial distinction is between the prefix
+of union excess and the part witnessed by the last row. Lines 219–235
+resolve it. A brief forward reference from (2) would help readers who
+try to use the maximizing prefix immediately.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-76a016375dfd
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+No major correction. One minor clarification at lines 145–151 would
+make the endpoint convention explicit. For a=0, b=1, m at least two
+and a terminal time strictly between 1 and 2, the earlier list (0,1)
+has strict excess at counts 0 and m alone. Fill the intervening common
+zeros when forming the prefix. Their extension derivatives vanish.
+The existing instructions at lines 95–96 and 226–233 already suffice.
+The proof author can verify the wording against this list without
+requiring it to be optimal.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-769f5808b362
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+Accept the private theorem and construction. I would request the minor
+clarification above in any journal exposition. The proof handles the
+full TV loss and supplies a finite attaining procedure. A standalone
+publication decision would also require positioning against prior work.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e96-3430-71fc-92a7-769ebc985289
+:ADDED: [2026-12-13 Sun 01:47]
+:END:
+
+I consulted brief.org and the card scope after reaching the verdict.
+The mathematical statistics readership matches. The proposed charter
+centers on refitting nuisance parameters after a merge. This note solves
+a conditional reconstruction question and does not itself motivate that
+larger question. Keep it separate as private support. If incorporated,
+the author should explain what is fixed and why the remaining locations
+supply no information for this conditional calculation. Check that the
+transition preserves the distinction from a joint experiment in which
+the location law may depend on the parameter.
+
+* Separate directed verification of opus.org
+:PROPERTIES:
+:ID: org:01a26e96-ead6-73f5-af3f-3a0dc2446c62
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+After the cold verdict I checked lines 87–186 at abad7eb56.
+
+1. Under independent imputation with positive probabilities r_i, the
+   product of the two endpoint overlaps is the product of r_i(1-r_i),
+   at most 1/64. The smaller overlap is at most 1/8. Fair independent
+   imputation attains that guarantee since some true pattern has mass
+   at least 1/8 and every imputed pattern has mass 1/8. The proposed
+   grid denominator, column unimodality and nearest-grid coupling bound
+   follow from the binomial formula and the union bound over the pulses.
+   The proposed benchmark supplies no timings to verify.
+
+2. At R=7/12 the end singleton contributes 5/12 after charging R.
+   An interior singleton has negative net contribution. The middle
+   pair contributes 1/6. This yields all four stated prefix optima,
+   since a proper prefix or suffix as a single block contributes
+   5/12. The curve v^3-5/12 enters below zero at 2/3. It ties the
+   first purchase curve when 3v(1-v)=1/6. Only the larger root h is
+   eligible. The two new column heights there are 3h(1-h)^2 and
+   3h^2(1-h), giving the advertised split. On the extension the
+   maximum is max(7/12,v-1), so count three receives 5/12. Reflection
+   preserves worst TV and convexity validates the average. This
+   proves the symmetric rule, whose mean count is 3/2. The three
+   partition witnesses certify its optimality.
+
+3. For an independent check on ordered patterns, use symmetry to
+   restrict the balanced complementary rule to p at most 1/2.
+   Up to 1/4 the all-negative overlap alone is 5/12. Thereafter
+   the two extreme masses fit their allocations and sum to
+   1/4+3(p-1/2)^2. The one-positive pattern has true mass
+   p(1-p)^2 at least 1/8 on this interval. Write
+   g(p)=p^2(1-p)+3(p-1/2)^2. Its derivative is -3p^2+8p-3,
+   with the unique minimum of g here at p₀=(4-√7)/3. Thus
+   c=g(p₀) exceeds 1/12 since p₀>9/20 and 1-p₀>1/2,
+   and c<g(1/2)=1/8. The two-positive overlap plus the quadratic
+   surplus is at least 1/12 even when clipped. This proves the
+   balanced guarantee and complementarity gives fair marginals.
+
+4. Moving 1/24 preserves endpoint overlaps and at the midpoint
+   the overlap is 1/4+1/24+1/8=5/12. At p₀ the two-positive
+   probability is below 1/8. The overlap becomes 1/4+1/24+c,
+   exactly 1/8-c short. This verifies the fourth test without
+   assuming the full cap characterization.
+
+Pass. For clarity the author could say “negative at entry” at line
+158 and define c locally at line 184 as in the linked patterns note.
+Check these against the switch and overlap formulas above.
