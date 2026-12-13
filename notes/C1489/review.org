@@ -1,7 +1,7 @@
 #+title: C1489 · Technical review and disposition
 #+date: 2026-12-13
 
-Independent cold reader Fable, mathematical report on proof.org at
+[[file:fable-review.org][Independent cold reader Fable]], mathematical report on proof.org at
 908adb24d. Recommendation to accept the private proof with optional
 copyedits. No major comments. This was a technical read. A separate
 manuscript, author approval, calibration and literary review are pending.

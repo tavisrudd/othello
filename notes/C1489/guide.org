@@ -1,0 +1,67 @@
+#+title: C1489 · A visual argument for the scalar Cauchy equation
+#+date: 2026-12-13
+
+* Scope and proof map
+:PROPERTIES:
+:ID: org:01a26eaa-50dd-7354-9245-d6e658ba5247
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+This private companion uses [[file:proof.org][the accepted proof]] at 232d7af3a,
+with [[file:fable-review.org][the referee report]] at d5ebba9e7. The [[file:brief.org][proposed charter]]
+sets the audience and release boundary. No manuscript or approved
+title, byline, baseline PDF or public repository. The guide targets
+readers of regular singular systems. It gives a local argument using
+the named proof inputs. No independent lower bound follows from
+a drawing of a logarithmic term. No global conjugacy or radial table,
+single-branch amplitude, priority verdict or computational claim.
+
+The current authorization covers a private visualization of the
+mathematical record. It supersedes the wait for a manuscript in the
+[[file:controls.org][earlier plan]] for this visualization alone. For an assembled
+paper reconcile it with the approved text, proof and attribution
+before use. Keep all mandatory blocks intact.
+
+The two difficult transitions merit separate pages. Expand the
+proposed six plates to eight, retaining the balanced example throughout.
+Each entry gives the input, operation, inference and next question.
+
+1. T and X. Stack subsets by exact selected mass. Mark the central
+   pair as on the cover, and move the fourth length to 17/4 to see
+   the split. Why would both count on the scalar solution space?
+2. A. Tensor the one-angle system and arrange level coefficients
+   into chains. Import the one-endpoint Laplace lemma and pulled-back
+   simplicity from sunset-order under the checks in A. Deduct one
+   per chain. What accounts for those invisible columns?
+3. B. Read off each negative power by residue. Test the last
+   independent constant with e(sI−A). Why does this polynomial
+   kernel matter for variation?
+4. B–C. In the flip basis one off-diagonal move changes the
+   signed sum. Compress K and read the odd signs. Why is the
+   even case different?
+5. D. Line up the two indicial factors in the dual recurrence.
+   Project at the resonant step, then turn a hypothetical pole into
+   a forbidden solution. Does every resulting variation survive?
+6. E. At n=4 display zero constants and independent first coefficients.
+   Match polynomial coefficients to a finite Laurent sum in the
+   primal equation, including the last zero. What happens at infinity?
+7. I. Shear the chains. Track the functional on the surviving
+   bottom line, then compare ranks of powers. Avoid choosing the
+   projected kernel as a coordinate subspace. Can one invert the table?
+8. X–Y. Reconstruct the level polynomial, expose the missing even
+   middle coefficient and invert by orders of roots. Compare two
+   lists with matching marked local classes and unequal second moments.
+
+* Referee audit
+:PROPERTIES:
+:ID: org:01a26eaa-50dd-7354-9245-d6e5803969c6
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Compared 908adb24d with 232d7af3a. Section B now names symmetric
+powers, D writes −t B(−t), I identifies the first-coordinate kernel,
+and E proves the order-one start at n=4. The proof of Y matches
+Fable's separate check including the even middle and n=1. No change
+to the theorem or the independent report. Sections A through Y
+were read in full. The published dependency remains the partial
+source identified and hashed in A, taken here as an import.

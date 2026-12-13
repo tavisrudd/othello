@@ -134,7 +134,7 @@ These excerpts calibrate the proposal. They supply no proof input.
 :ID: org:01a26e59-7d08-7797-bd15-e6ca8d00f85f
 :ADDED: [2026-12-13 Sun 00:41]
 :END:
-The [[file:review.org][cold technical report and disposition]] cover 908adb24d and a
+The [[file:fable-review.org][cold technical report]] and [[file:review.org][disposition]] cover 908adb24d and a
 separate check of Y. This cannot certify the future manuscript. Approval
 of scope, venue and split remains with Tavis.
 Calibration is provisional. No novelty search or ledger verdict here.
