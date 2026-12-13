@@ -1,0 +1,290 @@
+#+title: C1494 · Two private proposals with distinct audiences
+#+date: 2026-12-13
+
+Tavis Rudd owns the decisions. [[file:compression.org][Compression]] and [[file:degree.org][degree]] at 4c8da2c29.
+[[file:controls.org][Degree supplement G, Opus checks and separate guide plans]] at 909089e16.
+Both proposals lack an approved alias, manuscript, baseline PDF and
+public destination. All statements are private pending independent review.
+Reading record below covers seven external papers and the supplied packet.
+Zero full reads, eight partial. No priority conclusion or performance claim.
+
+* Proposed treatment · positive-attention-matching
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-72358a69944e
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+Keep as a private mathematical application note for C1680 until there is
+a demonstrated use and a deeper comparison. A possible later audience
+is approximation theorists working on positive cubature for nonlinear
+functionals. Numerical analysis or approximation theory is the provisional
+venue class. Assume polynomial approximation and convexity. For the
+attention reader show once how center reweighting changes stored logits.
+
+Principal claim C2–C3. How far apart can two normalized outputs be if
+positive sums preserve all mixed polynomial features? The sharp uniform
+factor multiplying the value diameter is the best relative approximation
+error for exp over the permitted logit interval. Sharpness is over
+admissible matches. A method optimizing the choice of subset could
+beat the worst such match. The hardest step is transferring a signed
+optimality certificate into two positive laws with matching features.
+
+1. Match degree-p features by positive elimination (C1). State the sharp
+   worst-case dimension only for exact matching of that family.
+2. Tilt by a common polynomial and compare the odds of one scalar label
+   in the extremal direction (C2).
+3. Separate signed extremal errors by a convex hull, then interchange
+   labels to attain the gap, with a mixture for the subset limit (C3).
+4. Insert Chebyshev interpolation for a checkable bound, account for
+   residuals and restrict the query region (C4).
+5. Use C5 and the controls to distinguish uniform certification, sampled
+   errors and actual cost.
+
+Open with the two-label example. Keep the diameter theorem and subset
+quantifier together. Relocate feature work estimates and numerical checks
+to supporting material. Protect the exact normalization and conditional
+nature of the 72-token bound. No experiment performed here. Omit scalar
+differential equations, recovery of unknown keys and neural benchmarks.
+No claims on an optimal engineering budget. The packet's jet inversion
+and continuous encoder dimension concern exact tied responses. For equal
+or freely weighted distinct tied keys on an open query set, integrating
+the field identifies the normalized partition function. A separating
+direction identifies the measure. The local ordered parameter dimensions
+sd and sd+s−1 therefore bound continuous exact encoders below by invariance
+of domain. This does not constrain approximate or finite-bit sketches.
+The separate [[file:../C1486/proof.org][C1486 proof]] studies noisy recovery.
+
+* Proposed treatment · attention-derivative-degree
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-7234c24acb31
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+A separate potential research note for algebraic geometers interested
+in rational maps and differential algebra, provisionally a specialist
+algebra journal. Assume function fields, Vandermonde interpolation and
+graded rings. For an adjacent statistics reader distinguish the rows of
+the likelihood and derivative maps before invoking a degree formula.
+
+Principal claim C–D and G of the algebra record. For parallel rows the
+highest derivative degree is the total endpoint spread less the degree
+of a gcd. Local vanishing sequences compute that defect exactly. On the
+same two rows strictly positive masses permit arbitrarily large gaps in
+either direction between derivative and likelihood degrees. The critical
+step is to remove the fixed common factor without losing irreducibility
+or miscounting coalesced zeros.
+
+1. Start with interlaced triples and two choices of masses (G).
+2. Convert tied jets into normalized powers and field degrees (A).
+3. Eliminate the row weights in the correct lattice and prove the
+   primitive determinant irreducible over the target field (C).
+4. Read the order of its common factor from a falling-factorial minor
+   at each nonzero root (D).
+5. Return to positive interlacing and squarefree equal rows (G).
+   Order two persists through both comparisons.
+
+Put the codimension-one control and the general volume argument in
+supporting material (B). Keep the degree-one case distinct from order
+one. Explicitly exclude arbitrary key reconstruction and runtime lower
+bounds (F). Omit general compression, deployment and non-D-finiteness
+as independent headlines. General positive-dimensional centers outside
+the row family, practical symbolic cost, and scholarly priority remain
+open here. Existing mandatory blocks are reserved for Tavis. Neither
+proposal has existing manuscript language to protect.
+
+* Attribution and bounded comparison
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-7233a5c4a761
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+The supplied =ai_research_packet.zip=, SHA-256
+=77fb048e368a5881e86bbca00f7fa47760a3844280c7ac1eaee84eb8e31f634b=,
+was read in part. Internal =research_report.md= lines 78–245, 606–640,
+R2 and R4 excerpts, SHA-256
+=0bce75a844e453a5a86db844a5787ffab3e7021ca52b299928e19191cad477b7=.
+The supplied =verify.py= lines 51–80, SHA-256
+=7abec9c9f978862bf9b01a9ce78eba6ee1e744942e5efb97021632106f6cbf6a=,
+and =verification.txt= lines 3–4, SHA-256
+=3a04ce9c19b94d9924454db4ef6dd12b5b095b0e6bd33cfdcf1afe697b0bac36=,
+give the specified synthetic setup and its own output only. The loop
+maintains exact feature sums by a nullspace update. The numerical grid
+does not verify a uniform bound. No supplied program was run.
+
+The linked [[file:../C1445/2026-12-12-attention-order-degree.md][order and degree]] and [[file:../C1445/2026-12-12-attention-degree-drop.md][degree-drop]] notes supply A, B, the
+square control and F. Their [[file:../C1445/2026-12-12-attention-priority.md][prior comparison]] §§II–III already recorded
+the bounded extraction on order, including the two positive tests of
+the derivative versus likelihood locus and the codimension-one defect.
+Do not repeat that failed standalone order proposal. C1494 tests the
+next mathematical issue on parallel rows, without a priority decision
+or a new card. Positive cubature was explicitly credited in the packet.
+C2–C4 study the error of the matching constraint, independently of its
+classical existence proof.
+
+All seven papers below were read in part via cached pdftotext passages,
+with PDF hashes checked on 13 December. Ranges refer to extraction
+lines. Comparisons and editorial choices are our deductions. The algebra
+comparisons use the C1445 shortlist. The forward comparisons use the
+packet's R2, the shared cache and a targeted title screen. Web query
+="attention" "coreset" "moment matching" kv compression softmax positive cubature arXiv=
+and literature query =softmax attention KV cache polynomial approximation Taylor moments compression coresets=
+returned 19 and 12 URL-bearing lines respectively, including repeats.
+Only a direct attention coreset title was promoted for a theorem check.
+Results are calibration, with no claim to have covered the literature.
+
+** Forward calibration
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-7232e8f0e2a7
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+- Christian Bayer and Josef Teichmann, [[https://arxiv.org/abs/math/0502473v2][The Proof of Tchakaloff’s Theorem]]
+  (2005), partial header and opening 1–20, Corollary 2 and remarks
+  153–76. Cache =arXiv:math/0502473=, SHA-256
+  =58b258713c29a68c09f93d1d5f0bdff409f2804435ca1861133b9ded2c1ccb47=.
+  Positive feature preservation with at most the coordinate count is
+  already supplied by this corollary. Its normalization remark explains
+  why to show the constant coordinate explicitly.
+- Edo Liberty, Alexandr Andoni and Eldar Kleiner, [[https://arxiv.org/abs/2605.05602v1][Nearly Optimal Attention Coresets]]
+  (2026), partial 1–20 and 62–93, headline Theorems 1–2, query limits
+  and approach opening. Cache =arXiv:2605.05602=, SHA-256
+  =7d98f7bc9e2d34e0e4fae1ec219fa20ad8838bd2720b58caf776e672ad153305=.
+  Their statements couple unit-norm inputs to simultaneous query coverage
+  on a norm ball. Specify allowed weights, chart and error metric before
+  any size comparison. No comparison of optimal sizes inferred here.
+- Cameron Musco, Christopher Musco, Lucas Rosenblatt and Apoorv Vikram
+  Singh, [[https://arxiv.org/abs/2408.12385v3][Sharper Bounds for Chebyshev Moment Matching, with Applications]]
+  (2026 version), partial opening 1–22, Theorem 1 through the displayed
+  bound 116–42 and proof overview 199–208. Cache =arXiv:2408.12385=,
+  SHA-256 =acbb219d6a4c928a89a2fef75c990bc2cb29b69f299795904faae6c5139eea8b=.
+  Their proof overview connects polynomial approximation to a Wasserstein
+  dual. Here expose the relative approximation and bounded-label odds
+  steps, since the output is normalized.
+
+** Algebra calibration
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-7231a92bf5b5
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+- Michael F. Singer, [[https://arxiv.org/abs/0712.4124v2][Introduction to the Galois Theory of Linear Differential Equations]]
+  (2008 version). Partial opening 1–15 and Theorem 1.3.9 correspondence
+  698–714. Cache =arXiv:0712.4124=, SHA-256
+  =36dbff78cc7983f519f5e1186cd6738a84c68745df52e9f34692cd35c78a153f=.
+  The diagonal scaling group of the independent exponentials has the
+  reduced quotient stabilizer annihilating the support differences, by
+  coprimality and finite support. Its fixed field follows from this
+  theorem. Keep the elementary finite-jet argument as explicit access
+  to the field, without a standalone order claim.
+- J. Cano and P. Fortuny Ayuso, [[https://arxiv.org/abs/2406.06115v2][The Rational Rank of the Support of Generalized Power Series Solutions of Differential and q-Difference Equations]]
+  (2025 version). Partial opening 1–15 and Theorem 1 through Corollary 2,
+  lines 322–52. Cache =arXiv:2406.06115=, SHA-256
+  =089255c1ac8a055ef9580cec7ef7f961bb0015f92f30298a5ad5f8284f8a0e04=.
+  Their support-rank obstruction explains why rational rank is familiar
+  in order problems. Use an integral gap basis for the degree calculation
+  because the rational span loses lattice index.
+- Qazi Ibadur Rahman, [[https://doi.org/10.2748/tmj/1178244447][The Quotient of Finite Exponential Sums]], partial
+  title, definitions and Theorems 1–2, lines 1–32 and 58–102, journal
+  extraction. Cache =10.2748/tmj/1178244447=, SHA-256
+  =ad3ae204ad2424a53d68dbd0fd1725d17db03401fb70457a7623c105f035f866=.
+  The entire quotient theorem applies after clearing finitely many poles.
+  Clearing rational coefficients in the resulting representation,
+  grouping by exponent and specializing the coefficients at a common
+  regular point yields a finite exponential representation with constant
+  coefficients in the real gap group. Boundedness forces constancy.
+  Thus the independent linear-order obstruction in F is context only.
+- Carlos Améndola and coauthors, [[https://arxiv.org/abs/1703.02251v2][The Maximum Likelihood Degree of Toric Varieties]]
+  (2017 version). Partial title and opening 1–15, Proposition 7 opening
+  260–73, Theorem 13 and proof opening 365–74, §4 opening 501–12,
+  Theorem 17 and proof 542–90, Conjecture 28 opening 1155–58.
+  Cache =arXiv:1703.02251=, SHA-256
+  =98be9bbf7f2744a26e20d214b97783be24c42cabc961eb22d6427cbc1215d8c8=.
+  Theorem 17 counts distinct roots of the product for rational normal
+  scrolls. Give that comparator explicitly before contrasting the
+  derivative minors in G. Their likelihood count has full precedence
+  as a comparison. G includes a direct check on our two rows.
+
+* Gates for both proposals
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-723092058073
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+Frozen private proofs and examples at 909089e16. Independent technical
+review and disposition pending. A fresh manuscript review and a separate
+author decision on each audience, split and scope would still be required.
+No draft, external review packet or export authorized. Guide sign-off,
+prose and build checks remain future items.
+
+* Joint preparation record
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-722f0698ca39
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+The preparation items apply separately to each proposal above. Source
+revisions and owner are in the header. Placement, proof mechanism and
+scope are in the two named sections. The calibration passages are
+provisional. No venue selection has been made.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-722e995ab7b3
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-722d003ec09a
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e73-3f19-725d-8703-722c59ce29e9
+:ADDED: [2026-12-13 Sun 01:09]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.
