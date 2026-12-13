@@ -31,3 +31,24 @@ the forward approximation and algebraic identification plans in
 - [[file:README.md][Navigation]] uses the repository accordion and its idempotence check.
   Firefox loaded all eight pages at widths 1120 and 390. Checked all
   seven jumps and returns with the section initially open and closed.
+
+* Reader disposition and mystery ledger
+:PROPERTIES:
+:ID: org:01a26ec7-4dad-7333-8436-9b75e48fead8
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+[[file:astra-guide.org][Astra's unaided retelling]] of 2027ac3f1 recovered both deterministic
+counts and the randomized optimum. Incorporated all timing and query
+clarifications on plates 1, 4 and 6. Rebuilt, compared and inspected
+the changed plates in color and gray. Rechecked all labels and links.
+
+The ej and tt pass asks whether the continuum of queries really causes
+the lower bound. The three queries on plate 1 already suffice. Both
+witnesses interpolate the endpoints, so those endpoints alone could
+miss the entire residual. Plate 5 identifies the exact maximum at zero.
+The distinction between preserving a prefix average and preserving
+its denominator is visible on plate 7. No unresolved step remains in
+this finite game. The asymptotic theorems have separate proofs and
+reviews. Neither the real byte cost nor the first timing crossover
+follows from these counts. Ergodis C1693 owns the feasibility check.

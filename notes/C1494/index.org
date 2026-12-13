@@ -107,4 +107,4 @@ configurations, measured cost and prior-work clearance remain open.
   the zero-reading branch and the status of the two examples. See the
   [[file:brief.org::*Revised proposal · attention-subset-cost][revised proposal]] before any manuscript work.
 - [[file:visual_proof/eviction.pdf][Which token can you delete?]] · [[file:README.md][plate navigation]] · [[file:guide.org][scope and checks]].
-  Private finite proof, pending independent retelling.
+  [[file:astra-guide.org][Independent retelling]] accepted with clarifications now incorporated.
