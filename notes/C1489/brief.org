@@ -147,7 +147,8 @@ Calibration is provisional. No novelty search or ledger verdict here.
 Preparation locators respectively refer to this header, Identity and
 reader, Placement and proof obligations with T–X, the three external
 comparisons and the dependency map. Pending items apply after independent
-technical disposition and author approval. Guide planning alone leaves
+technical disposition and author approval. See [[file:guide.org][the private guide record]] for separate rendered checks.
+A future assembled manuscript leaves
 all rendered checks open.
 ** Before drafting or substantial revision
 :PROPERTIES:

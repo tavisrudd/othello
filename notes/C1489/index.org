@@ -73,3 +73,13 @@ local classes from the second moment even for exponentially many lists.
 The proof does not determine simultaneous conjugacy or the apparent
 coefficient poles. The [[file:review.org][post-review pass]] settles exactly which
 multiplicity information can be extracted before assigning lengths.
+
+** Private visual companion
+:PROPERTIES:
+:ID: org:01a26eae-f2e1-7257-9c49-759c4dac840b
+:ADDED: [2026-12-13 Sun 02:14]
+:END:
+[[file:README.md][Navigation]] · [[file:visual_proof/loops.pdf][Eight plates]] ·
+[[file:guide.org][Scope, mathematical checks, visual ledger and pending review]].
+Frozen at bfceabda5 for an independent retelling. The proposed alias
+and manuscript remain unapproved. No publication or Ergodis change.

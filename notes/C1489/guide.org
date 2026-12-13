@@ -65,3 +65,56 @@ Fable's separate check including the even middle and n=1. No change
 to the theorem or the independent report. Sections A through Y
 were read in full. The published dependency remains the partial
 source identified and hashed in A, taken here as an import.
+
+* Render and evidence checks at bfceabda5
+:PROPERTIES:
+:ID: org:01a26eae-f2cf-7318-95f1-2026bf56edeb
+:ADDED: [2026-12-13 Sun 02:14]
+:END:
+
+[[file:README.md][Navigation]] · [[file:visual_proof/loops.pdf][Eight plates]] · [[file:visual_proof/loops.tex][Source]].
+The private source uses the same White Atlas template and pinned
+TeX environment as the C1497 guide. Verified the title, date,
+private attribution, nine-page count, header and footer sequence and
+absence of public links. No public landing page is established, hence
+the private footer and no public index entry. All figures are analytic
+drawings. No machine result is used as mathematical evidence.
+
+- Rebuilt via =make update= and =make check= in visual_proof. The
+  first typesetting attempt exposed a missing loop-body delimiter.
+  After correction, the final isolated rebuild matched all nine page
+  PNGs and the PDF with no layout or missing-character warnings.
+- The label checker in notes/main/visual-guide-sources found three
+  exact-example panels and thirteen local arguments. Inspected every
+  page in colour and grayscale. The repeated grid marks six chain
+  bottoms on plate 2 and only the detected line on plate 7. The
+  crossing and open-center marks distinguish the broken step and
+  surviving line without relying on colour.
+- Ran the repository visual_accordion.py conversion on the private
+  README and verified idempotence. Inspected cover link, alt text,
+  sequence and paths. Firefox loaded 17 images at widths 1120 and 390.
+  For each width all eight thumbnail jumps and returns worked both
+  from closed and open states on the local Pandoc GFM rendering.
+- Independent retelling requested from the PDF alone. The private
+  narrative and its review leave the assembled manuscript, public
+  title, byline, destination, external release and corresponding
+  checks unapproved.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26eae-f2cf-7318-95f1-2025f95049df
+:ADDED: [2026-12-13 Sun 02:14]
+:END:
+
+Following the accepted proof, revisit the apparent tension between
+two variations and two zero constant terms on plate 6. At four
+lengths the first coefficients give the injective test. Section E
+explains why this argument does not extend to two lengths. The
+polynomial exclusion uses only membership of the constant term in
+the eigenspace. Hence it works at both sizes. At infinity the six
+invisible directions need not be coordinate ends. Checking the ranks
+16,9,5,1,0 before and 10,6,2,1,0 after the quotient avoids that
+assumption. This settles the two drawing ambiguities. No additional
+mathematical mystery arose in the rendering check. Simultaneous
+conjugacy and apparent pole locations retain the evidence gaps in
+[[file:review.org][the proof disposition]].
