@@ -1,0 +1,152 @@
+#+title: Astra cold referee report on fixed errors and the calibration bench
+#+date: 2026-12-13
+
+Reviewed =checks.org= and =opus.org= in =notes/C1504/= at
+=7ae15726a4cbd15edbac25e6da7abe3e83be6785=, with =clean.org= and
+=decoder.org= at that revision. This is a mathematical review of the
+Org sources. I did not review a rendered guide, software, timing data,
+priority evidence or an assembled submission. No venue was specified.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-3865e013d836
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+I read “Intermediate regime” as asking a coding theorist how much
+redundancy is needed when the clean coordinates already use the
+minimum number of bits and every extra coordinate must itself be a
+distinct balanced query. The opening fixes the number of adversarial
+errors, the residue class and the binary observation model. It gives
+the right logarithmic order of redundancy for large orders. The idea
+becomes clear in “A small hitting family with multiplicity”. Only
+sparse differences need attention. A matching exposes a quadratic
+term of each, and conditional expectations give enough distinct
+detections. The final section switches to a finite exhaustive rule.
+The opening of =opus.org= addresses a second reader, an implementer
+who needs a small verifiable fixture and a fair comparison at scale.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-386428d823e4
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+The useful contribution is the deterministic realization of extra
+checks under the balanced-set restriction. The ball bound itself is
+elementary. The result leaves the leading constant open and allows
+the running-time exponent to depend on t. Its lower bound applies to
+nonadaptive binary answers. Raw traces take more values. The nine-error
+example uses the full table, independently of both the asymptotic
+fixed-error construction and the constant-fraction guarantee.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-3863d99798cb
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+1. Normalizing the last cross row and column removes 2d−1 degrees of
+   freedom. The residual global choice fixes one internal edge. The
+   single-exchange column sums vanish and the double exchanges recover
+   both internal blocks using the degrees and base parity. This gives
+   a linear bijection on D bits. For the kernel test the path rectangles
+   clear the cross block by switching. Identity, cycle and transposition
+   then force a common constant on the two internal blocks. Consequently
+   every nonzero candidate has a mixed term on at least one cube.
+2. On every translated coordinate square for that term the four bits
+   XOR to one. The detection probability is at least 1/4. Within each
+   matching the cube maps injectively to halves. Even counting all
+   previously selected halves costs at most 1/16 in probability. Each
+   unused hit saves half its weight, giving a mean factor at most
+   1−3/32 = 29/32. The total here is over the current nonempty class.
+   A used point cannot attain this improvement. The prefix sum over
+   the first variable forces the second to equal L, yielding exactly
+   the stated factor two and exponent Q+LH. Excluding only used hits
+   in the prefix preserves the full cube denominator.
+3. The looser factor 15/16 gives final weight at most 2^(-(2t+1)).
+   Thus even the claimed 2t hits suffice with one original nonzero
+   bit. Larger original weights already meet the distance target.
+   Trying all first-block corrections includes the truth, and distance
+   precludes a second successful word. M is at most D^(2t) times 2t,
+   so seven classes and polynomial work per prefix and candidate fit
+   the stated bounds. The exponential cube eventually dominates D+7T.
+   For length m=D+s the ball bound follows by packing. Each factor
+   (m−i)/(t−i) for 0 ≤ i < t is at least m/t for m ≥ t. This gives
+   s ≥ t log₂(D/t) in the regime claimed.
+4. At d=5 the 35 coordinates split as 1+20+10+4. Edge 13 survives
+   normalization and is the only unknown among the first four after
+   the selected doubles. Its degree contribution at vertex 5 is zero.
+   Three of five four-sets lose alignment when both endpoints occur,
+   giving 100+32·2=164 versus 100+32·5=260. The recovered parities
+   are one and zero respectively. For fixed disjoint pairs each
+   quartet determines its own background by deleting those four
+   labels from any member. Distinct backgrounds therefore use disjoint
+   positions. Of 252 halves, 80 participate per coefficient in 20
+   votes, at least 11 correct after nine errors. Reuse across different
+   coefficients causes no problem. The same argument gives the general
+   strict threshold in the finite rule.
+5. All five proposed d satisfy the residue condition. At d=513 the
+   dimension is 513·1023=524799. Full incidence rank for exact counts
+   can also be checked directly over the rationals. If all d-set sums
+   of four-set weights vanish, exchanging two labels gives vanishing
+   (d−1)-set sums of weight differences indexed by triples on the remaining
+   labels. Induct on subset size down to zero, preserving the condition
+   that both the set and its complement have at least the subset size.
+   The weights thus agree across single exchanges and their common
+   value must vanish. Once indicators are known they give any required
+   clean count by summation, so the inverse exists. This argument
+   establishes feasibility only. The proposed measurements of cost,
+   dense inputs and switched copies remain experiments to perform.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-38624b0eae08
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+The sparse-difference reduction earns its place before the construction.
+The used-point penalty makes the distinctness guarantee especially easy
+to audit. Keep the clean corruption demonstration immediately before
+the full-table exercise. It explains exactly what additional observations
+buy. The separation of recorded streams from end-to-end trials protects
+the reader from mistaking a dimension ratio for a speed measurement.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-38619e2089a6
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+No mathematical blocker or substantive revision is required within the
+stated scope. I would retain the explicit limits on the instrument,
+noise model and asymptotic running time.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-3860697a23b5
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+- A1 (preference), =checks.org=, definition of T. An implementation can
+  take the first integer T with 16^T ≥ 2^(2t+1) M 15^T. This avoids
+  any rounding concern about the logarithmic ceiling. The displayed
+  definition is already correct.
+- A2 (minor), =opus.org=, “A scaling question for Opus”. Specify
+  “full column rank over the rationals” for the incidence comparator.
+  The adjacent binary comparator invites confusion about the field.
+  For example at d=5 the incidence columns indexed by four-sets
+  containing a fixed triple sum to zero modulo two, since each row
+  containing that triple includes two such four-sets.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f04-28c5-7212-9955-385f72b559d2
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+Accept the fixed-error argument as a technical note. Make the minor
+field clarification before turning the companion into benchmark
+instructions. Its numerical example is sound and its empirical claims
+are appropriately prospective. I see no need for a further proof round
+on the reviewed text.
