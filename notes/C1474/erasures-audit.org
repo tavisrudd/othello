@@ -1,0 +1,598 @@
+#+title: C1474 · Recovery from incomplete signed spectra · independent novelty audit
+#+date: 2026-12-12
+
+* Decision for the parent
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc9634b1643
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Two external papers read at full text, seven further primary PDFs in part.
+Both full reads are on the closest algorithmic line. The difference histogram,
+the binary difference-injectivity assumption and the clean peak calculation
+already occur together in [DP13]. Credit them explicitly. [R] gives the
+scalar histogram prescription too. Neither full text proves the corruption
+radius or the high-probability sample guarantee below.
+
+I would pursue a short discrete mathematics or signal recovery note if
+the lead is the exact adversarial distance and an efficient decoder attaining
+it. Include both sharp examples, the strict separation from raw counts and
+the two sampling laws. The motivating corollary belongs with =sunset-order=.
+The clean inversion or the unqualified idea of using peaks is too thin for
+a standalone submission. A random-optimality headline would be wrong.
+Priority remains provisional for the robustness and sample results, chiefly
+because of [DP11] and incomplete citation coverage. No release recommendation.
+
+Scope is =2026-12-12-outward-applications.org= §2 only (55–78, c41320438,
+partial), =erasures-referee.org= (2e154b897, full text, internal) and
+direct comparisons. =papers/sunset-order/sunset-order.tex= (86ce7e635,
+partial, 1089–1113 and 1138–1145) supplies the identification of nonzero
+finite monodromy points and complete inversion. I import the analytic
+identification without a new proof review. Internal texts are excluded
+from the external counts.
+
+* Claim and evidence ledger for this audit
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc86ddedb48
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+These are private recommendations. No priority sentence approved. Labels in
+brackets refer to the source register. Bounds and qualifications here are
+my assessment of §2 and the referee's additions.
+
+1. Complete data. Established background [CG, GK, sunset-order]. For positive
+   masses with distinct subset sums, take both roots, obtain the total from
+   the maximum and invert greedily. For arbitrary translated cubes in a
+   torsion-free abelian group, [GK] already gives uniqueness up to independent
+   signs and permutation from the whole multiset. Its second move requires
+   an embedded nontrivial finite cyclic subgroup. It drops out here.
+
+2. Clean differences. Direct specialization of [DP13, §§2–4]. Set their
+   number of outputs, tap length and window each to one, PAM alphabet size
+   to two and H to a row of steps. Assumption 4 in the discussion of (9)
+   is exactly injectivity on {-1,0,1}^n, or absence of a nonzero relation
+   with coefficients in [-2,2] intersected with the integers. By (8)–(12)
+   a specified word of support k has probability 2^(-n-k) for two independent
+   uniform inputs. Multiply by N² for N=2^n. The count N/2^k for one
+   orientation is also the count of unordered edges modulo sign. Their
+   Algorithm 1 ranks both signs after zero. The same statistic on a set
+   drops zero and identifies the signs. Translation cancels. Treating
+   general torsion-free groups adds little to this count. The finitely
+   generated subgroup involved embeds in a real vector space.
+
+   [R, (3), §3.1 steps 1–3] uses a known number of sources, equally spaced
+   symbols, distinct mixture values and a richness assumption on observed
+   input pairs. It motivates frequencies by uniformity and builds the
+   histogram of all nonzero pair differences. Its distinctness assumption
+   alone does not justify unique difference words. With steps 1,2 the
+   four values are distinct but shift 1 has three pairs and the words
+   (1,0),(-1,1) collide. [DP13] supplies the stronger assumption.
+   None of these comparisons requires independence of all observed pairs.
+
+3. Pure deletion. The guarantee e<N/4 follows immediately from the clean
+   count and disjointness. Each true shift gives a perfect matching.
+   A false one starts at or below N/4 and cannot gain by deletion.
+   The sharpness construction is elementary and has a geometric precedent
+   [MW, GJ]. Avoid claiming a new three-quarter phenomenon in linear sections.
+
+4. Mixed corruptions. Best surviving claim. For known n≥2, exact sets,
+   arbitrary translation and ternary-injective steps, use the maximum
+   matching size for each observed nonzero shift modulo sign. Return those
+   above |B|/2−N/8. In the clean graph each word fixes the two bit patterns
+   on its support, so its edges are disjoint. In the observed graph every
+   component is a path or isolated point by torsion-freeness. Match along
+   each path. True lower and false upper bounds N/2−e and N/4+i leave equal
+   margins (N/4−e−i)/2. The algorithm needs neither error count. It returns
+   directions up to signs and permutation. It imposes no numerical
+   separation assumption beyond exact word distinctness. Pair enumeration
+   and grouping, followed by path scans, suffice. Complexity depends on
+   the representation of group elements.
+
+   This attains a uniform radius for symmetric difference, with a
+   replacement costing two. The shear (a,b) to (a,a+b) intersects in
+   3 of 4 vertices per block. Keeping that intersection and i from each
+   exclusive part gives ambiguity at every integral split e+i=N/4.
+   The two lists can be realized on the line by powers of ten. No prior
+   sharp mixed guarantee located in the checked texts. The step from the
+   clean theorem to matching is short. Its value is that it changes the
+   answer for actual data (test A below).
+
+5. Squared data. Use positive real masses, known n, distinct exact
+   positive squares, and ternary injectivity for robust recovery.
+   Write S=sum m_j. The full signed set is −S+FS(2m). Zero is impossible
+   by distinct complementary sums. Both roots of each retained square
+   still lie in that translate after losing the maximum. Take absolute
+   recovered steps divided by two. For Q=N/2, E deletions and I insertions
+   lift to 2E and 2I, giving E+I<Q/4. This sufficiency is a direct reduction.
+   It concerns missing or extra entries in the extracted spectrum. It says
+   nothing about estimating monodromy from noisy periods.
+
+   The sharp positive centered realization is a useful separate result
+   from =erasures-referee.org=. For n≥3 change (100,1,10) to (100,99,90)
+   with unchanged higher decades. In old coordinates the new signs give
+   (s+t+u,−t,−u). The transformation is unimodular, digit differences
+   are at most six, and the leading digit dominates all lower digits.
+   Exactly six of eight lie in the original sign cube and the overlap is
+   antipodally closed. Thus 3Q/4 squares coincide. The split argument
+   applies at E+I=Q/4, including Q/8 replacements when integral. For n=3
+   even loss of the maximum confuses positive roots 89,91,109,111 with
+   89,91,109,289. For n=2 the first possible loss already confuses
+   (1,4) and (2,5), sharing root 3. The uncentered shear alone cannot
+   establish any of this. The six-of-eight linear pattern itself is
+   classical in character [GJ].
+
+6. Random data. A quantitative guarantee for an old statistic. In each
+   model fix the cube before sampling. Retain independently with probability
+   p per vertex or per square respectively. Set L=Np² and 0<η<1/2.
+   Return the n highest positive counts modulo sign, allowing failure if
+   too few occur. This removes the need to know p. For vertices the law
+   per shift is Bin(N/2^k,p²). At cutoff 3L/8 the wrong-side probability
+   is at most exp(−kL/160) by the referee's three Chernoff ranges. There
+   are at most (2n)^k words. Summing the geometric series gives failure
+   below η for L≥320 log(n/η). For independently sampled squares, negate
+   both endpoints. Distinct paired edges project to disjoint square edges
+   for k<n, giving twice Bin(N/2^(k+1),p²) after lifting. For k=n the
+   single antipodal edge contributes Bernoulli(p), below cutoff at the
+   stated scale. Apply the vertex estimate with L/2, hence 640 in place
+   of 320. These sufficient constants assume feasibility at p≤1 and
+   natural logs. Expected observations at threshold have order
+   sqrt(N log(n/η)). Sampling every time point with replacement as in
+   the instantaneous iid model of [DP13] gives different count laws.
+
+   Credit §2 for the support-stratified estimate and the referee for the
+   constants and paired proof. The gain over a crude 3^n union bound is
+   order sqrt(n/log n) at fixed confidence. Test B below explains why the
+   word “optimal” needs a decoder qualifier.
+
+7. Ordinary distinct subset sums. There is no uniform single-loss
+   guarantee in this larger class. For h=N/2 the binary steps through h/2
+   give [0,h−1]. Last steps h and h+1 share N−1 points. For squares use
+   last masses h and h+2, shifting the positive odd roots by two and losing
+   one square at either end. The conditional gap statement with false
+   matching number at most N/2−Δ and cutoff |B|/2−Δ/2 repeats the same
+   inequality. Determining Δ in a precisely defined collision family
+   would be a further result.
+
+* How close is the geometric pre-emption?
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc7770c3b91
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+[MW, Theorem 3.1] bounds the second largest size cut out on a Boolean
+cube by a k-dimensional real linear subspace, k≥2, at 3·2^(k−2).
+[GJ, two-value bound just before Lemma 13, PDF p. 10] gives the
+particularly useful scalar version. A linear form with
+at least two nonzero coefficients hits any two prescribed values on at
+most three quarters of the cube. Conditioning on the other bits already
+shows this from the four corners of a square. Translation changes the two
+target values. This also covers the signed triple in claim 5.
+
+My reduction for the full-rank subcase is as follows. If the true steps
+are rationally independent, use them as part of a basis over Q in the
+rationalized group. Express a competing cube's coordinates as affine
+functions of its bits. For overlap above 3/4 each transverse coordinate
+must vanish identically (otherwise at most half vanish). Each of the
+first n coordinates must be a constant bit, a bit or its complement by
+the two-value bound and the same half test on one bit. To have more
+than half the distinct vertices, all bits must be used, yielding exactly
+the same directions. Hence even the distance upper bound in that subcase
+is a short consequence. Nearest feasible cube then gives the usual
+information-theoretic correction guarantee.
+
+Ternary injectivity allows steps 1,3,10,... of rational rank one. An
+inverse linear coordinate map need not exist. For example, on
+{0,1,3,4} the first bit cannot be an affine real function of the value.
+A section argument on pairs of bit strings can have dimension exceeding n.
+So this route alone does not discharge the full claim. Nor does it give
+the path decoder. The matching argument even needs the strong condition
+on only one side of the overlap comparison, as explained next.
+
+* Bounded extraction and mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc6e25709a4
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+One pass. The histogram and its premise are pre-empted. [R, §6] points to
+noise and weaknesses of the method. [DP13, §§5–7] treats Gaussian noise by
+clustering, anticipates further noise analysis and notes the quadratic
+number of differences. The backward path [DP09, DP11] and forward path
+[BM] below prompted two tests. Neither additive noise nor repeated time
+samples model insertions into a set. No recursive search or allocation.
+
+** A. Is matching doing any work? Settled
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc5d1956961
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Take steps 1,3,10,100,..., n≥4. Digit dominance for coefficients of
+absolute value at most two proves ternary injectivity. In each four-point
+block {0,1,3,4} the false shift 2 occurs once. Insert the midpoint 2
+in r blocks. There are no cross-block pairs at distance 2 or 3. Raw
+shift 2 now scores N/4+2r and true shift 3 still scores N/2. Thus raw
+counts tie at r=N/8 and reverse strictly for N/8<r<N/4. All n true
+scores are at least N/2, so a strict reversal excludes a true direction
+from the top n. The two extra edges at shift 2 share the new midpoint.
+Matching charges one, exactly as needed. In fact raw counts tolerate
+e+2i<N/4 by the degree-two bound, so the pure-insertion tie is sharp
+for strict peak separation. Complementary blocks can be filled in pairs
+to realize the tie also after centering and squaring (n≥4). The inserted
+midpoints are away from the total center since the higher steps separate
+the blocks. This is an audit example, independent of [R, DP13].
+
+** B. Is the random scale intrinsic? Settled for order at fixed confidence for peaks only
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc4f6fdb964
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Here are two elementary checks of scope, my deductions. In a graph on
+D=N vertices, or D=Q antipodal classes for n≥3, two distinct coordinate
+matchings form D/4 disjoint four-cycles. In the quotient the two coordinate
+vectors are still independent modulo the all-ones vector. For a particular
+generator, the probability of no surviving edge is
+a=(1−p²)^(D/2). For two it is b=(1−4p²+4p³−p⁴)^(D/4), by counting
+independent vertex subsets of a cycle. For Dp²≤(2−δ)log n with fixed
+0<δ<2, na tends to infinity and b/a² tends to one since Dp³ tends to
+zero. The number of unseen generators has mean na and second moment
+na+n(n−1)b. Thus with probability tending to one at least one true
+direction is absent. Ternary injectivity rules out an alternative way
+for that shift to occur. This gives a matching order lower bound for
+returning n positive peaks, including lifted squares. It gives neither
+a sharp threshold constant nor a lower bound for arbitrary estimators.
+
+Indeed the following counting argument makes a general lower bound at
+that scale impossible. Against a fixed good cube any other n-step cube
+with N distinct vertices and different directions overlaps in at most
+3N/4. A new generator gives a perfect matching in the competitor, of
+which at least overlap−N/2 edges are in the original, there at most N/4.
+If there is no new generator, distinct subset sums force the same
+directions. For positive squared spectra compare the lifts and divide
+both sizes by two.
+
+For each possible overlap record equations c+u·b=x, u a binary word,
+x a vertex of the fixed cube, c and b the unknown translation and
+steps of the competitor. There are N² possible equations. A consistent
+set of all true equations is determined by a basis of at most n+1
+coefficient rows (1,u), since dependent rows force their right sides
+over Q. Rationalization is faithful for a torsion-free group. Thus
+at most (1+N²)^(n+1) distinct overlap patterns occur, even with
+continuously varying steps. For squares apply the same count to the
+full lifts and project. The chance that all sampled points fall in
+some wrong pattern is at most
+
+  (1+N²)^(n+1) exp(−pD/4).
+
+So expected size 4((n+1)log(1+N²)+log(1/η)) suffices when feasible
+for uniqueness among consistent candidates. This counting bound leaves computation costs aside. In particular the gap between polynomial and
+exponential sample counts is real. The exact minimum and the cost of
+achieving it remain open in this audit. [BM] already uses a related
+invertible-pattern enumeration device.
+
+** Remaining gates
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc324dc6601
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+The third adjacent question is how the false matching gap depends on
+a primitive signed collision. Hold until the allowed relation and its
+propagated copies are defined. No claim that this is open in the whole
+literature. No further mystery about the factor two for squares, the
+role of matching, or the origin of the clean count. Before promoting
+a priority statement, obtain the missing early signal-processing texts,
+check finite-data results and close the graph gaps below. Review the two
+audit deductions independently before using them outside this report.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc253689a80
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Read depth refers to the exact versions below. PDF access was via the
+shared lit-search cache, checked by key before download. Each hash is
+SHA-256 of the cached PDF, rechecked locally. No PDF is a repository
+artifact. Page references use PDF or printed numbering as specified.
+
+- [DP13] K. I. Diamantaras and T. Papadimitriou, Blind Identification
+  of PAM-MIMO Systems Based on the Distribution of Output Differences.
+  full text, EUSIPCO 2013 paper 1569746407, pp. 1–5, especially §§3–7.
+  https://www.eurasip.org/Proceedings/Eusipco/Eusipco2013/papers/1569746407.pdf
+  Key 10.5281/zenodo.43687. This is the deposit identifier.
+  12b1bf9039db9d491c7dcf465a4d83494ab2f5f15b5ed81e9d7fe9f631503e96
+- [R] M. Rostami, M. Babaie-Zadeh, S. Samadi and C. Jutten, Blind Source
+  Separation of Discrete Finite Alphabet Sources Using a Single Mixture.
+  full text, SSP 2011, HAL v1 printed pp. 713–716, especially §§2–4,6.
+  https://hal.science/hal-00605698v1/file/p713-rostami.pdf
+  Key 10.1109/SSP.2011.5967801.
+  f238fbbf92b21b1e6e21641d8a93f76a238e0b9b228e403b8e1a5805d0966363
+- [CG] A. Ciprietti and F. Glaudo, On the Determination of Sets by Their
+  Subset Sums. partial, arXiv:2301.04635v2 abstract, §1 Definitions
+  1.1–1.2, order condition and Theorem 1.1. Complete multiset equality
+  determines the list up to flipping a zero-sum submultiset precisely
+  in FS-regular groups, including torsion-free groups. Published DOI
+  used for citations only. https://arxiv.org/pdf/2301.04635
+  Key arXiv:2301.04635.
+  2f39f31fef14dfb6a08216326f3235f3e98132d4d9fc0e85ecce85ba863103a8
+- [GK] F. Glaudo and N. Kravitz, Reconstructing a Set from its Subset
+  Sums: 2-Torsion-Free Groups. partial, arXiv:2305.11062v2 bearing
+  Discrete Analysis 2024:14, §1 Definitions 1.2–1.4 and Theorems
+  1.5–1.6 (shifted and exact full multiset equality, no elements of
+  order two). https://arxiv.org/pdf/2305.11062
+  Key arXiv:2305.11062.
+  20e391d00c625224a8e0d6627f1abc8b316fefa46e68d507164f6398a9d538f8
+- [MW] N. Melo and A. Winter, Intersection patterns of linear subspaces
+  with the hypercube. partial, arXiv:1712.01763v2, opening, §2 direct
+  sum before Proposition 2.4, §3 Theorem 3.1 and start of proof.
+  https://arxiv.org/pdf/1712.01763 (PDF title differs from the cache display label).
+  Key arXiv:1712.01763.
+  cbf016f2d406ac3616967e7e93ac20028d02c3d38510d758cd45b3c45f1c8fb2
+- [GJ] C. Groenland and T. Johnston, Intersection sizes of linear
+  subspaces with the hypercube. partial, arXiv:1810.02729v1,
+  introduction including Theorem 1, pp. 10–11 remark before Lemma 13
+  and lemma statement. https://arxiv.org/pdf/1810.02729
+  Key arXiv:1810.02729.
+  0d505031dcf62e365a4b37c8b1790d5b2b57ea649f70e75460e28a2d0cb67244
+- [BM] M. Behr and A. Munk, Identifiability for Blind Source Separation
+  of Multiple Finite Alphabet Linear Mixtures. partial, arXiv:1505.05272v5,
+  introduction B and model discussion, Theorems III.1, IV.1, hypotheses
+  of V.1, opening conclusion and refs. 15–19. The positive normalized
+  single-mixture results use alphabet separation. III.1 conditions on
+  observing an invertible symbol pattern and checks uniqueness among
+  feasible placements. IV.1 uses specified isolated-source patterns.
+  V.1 uses a finite Markov chain and a positive transition power.
+  These criteria do not supply a uniform missing fraction. In particular
+  an adversary can target all the prescribed singleton patterns cheaply
+  in large dimension. https://arxiv.org/pdf/1505.05272
+  Key arXiv:1505.05272.
+  00a8239a134999d4e836bfb874b890a33ba7bb15e6ac4fce327c4b0f7afd8f52
+- [LLL] L. Luo, C. Li and Q. Li, Deterministic Algorithms to Solve the
+  (n,k)-Complete Hidden Subset Sum Problem. partial, arXiv:2412.04967v2,
+  abstract, future work and selected references [4,12–15]. All sums of a
+  fixed cardinality, with multiplicity, singular pairs and applications.
+  Arbitrary deletions from all layers are a different observation model.
+  https://arxiv.org/pdf/2412.04967
+  Key arXiv:2412.04967.
+  a76116943ebc633101643c1607aa7513102ac3ee4e62ec727daf5ca3d356a37d
+- [H] J.-S. Coron and A. Gini, Provably Solving the Hidden Subset Sum
+  Problem via Statistical Learning. partial, author repository PDF,
+  Definition 1, Theorem 3 and opening proof. Random modular weights and
+  binary vectors, sufficiently large n, polynomial m=n^ℓ samples, prime
+  modulus of bit size at least 2mn log m, constant success probability.
+  This illustrates why generic random recovery claims would overreach.
+  No arbitrary fixed ternary-injective real weights in this theorem.
+  https://orbilu.uni.lu/bitstream/10993/47775/1/hlc_MC.pdf
+  Key eprint:2021/1007. ePrint PDF returned 403. ORBilu certificate
+  chain could not be verified, so this public copy was retrieved without
+  TLS validation. Title and abstract cross-checked against the ePrint
+  listing and search extract. Exact revision equivalence unverified.
+  8ee1e37d14dd741c4de6990082a861bed018de708b24b22482236109b638797c
+
+** Earlier and adjacent records with limited access
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc167ede332
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+- [DP11] Same authors as [DP13], Blind Deconvolution of Multi-Input
+  Single-Output Systems Using the Distribution of Point Distances.
+  abstract/metadata only, Springer journal abstract at
+  https://doi.org/10.1007/s11265-010-0555-9 explicitly links the
+  most likely nonzero differences to columns up to sign. Attribution of
+  Delta-independence to this earlier work is secondary only via [DP13]
+  §4 assumption 4 and ref. 15. No exclusion of a finite-sample analysis.
+- [DP09] Same authors, Histogram Based Blind Identification and Source
+  Separation from Linear Instantaneous Mixtures, abstract/metadata only,
+  Springer chapter description and Crossref title at
+  https://doi.org/10.1007/978-3-642-00599-2_29, also [DP13] ref. 14.
+  Both Springer PDF requests ended in HTML. These are priority gaps.
+- [MLSP] Blind MISO Deconvolution Using the Distribution of Output
+  Differences, abstract/metadata only, OpenAlex title, [BM] ref. 16,
+  https://doi.org/10.1109/MLSP.2009.5306197. [D08] Blind separation of
+  two multi-level sources from a single linear mixture, abstract/metadata
+  only, Crossref title and [R] ref. 8, https://doi.org/10.1109/mlsp.2008.4685457.
+  IEEE stamp requests for both returned 418. [B00] Blind separation of
+  multiple binary sources using a single linear mixture, abstract/metadata
+  only, Crossref and OpenAlex title, https://doi.org/10.1109/icassp.2000.861134.
+  Citation probe only. Do not conflate this with the ICA item in [DP13].
+- The other title hits were used for discovery only. In particular no
+  exclusion of results inside theses or non-English texts based on titles.
+
+* Forward citations and limits · 2026-12-12
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adc0b98939d9
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Counts are independent snapshots, never added. OA is OpenAlex work count
+followed by returned title count where different. CR is Crossref
+is-referenced-by-count. S2 is Semantic Scholar citationCount. Missing
+marks an unresolved record. Screened the largest accessible
+list per row by title for incomplete unlabelled sums, histogram theory,
+error or sample bounds, or relevant cube sections. Checked both OA and S2
+titles for the tied [R], [D08] and [MLSP] counts. No negative relies on
+exhaustive enumeration. Title screens can miss buried results.
+
+| Seed DOI or ID | OA work | OA | CR | S2 | Largest list screened |
+|----------------+---------+----+----+----+-----------------------|
+| DP13 10.5281/zenodo.43687 | W1562518212 | 0 | 404 | 0 indirect | OA 0 |
+| DP11 10.1007/s11265-010-0555-9 | W2015558101 | 3 | 1 | 2 | OA 3 |
+| DP09 10.1007/978-3-642-00599-2_29 | W1866083484 | 3 | 1 | 4 | S2 4 |
+| MLSP 10.1109/MLSP.2009.5306197 | W2118581143 | 2 | 1 | 2 | both 2 |
+| R 10.1109/SSP.2011.5967801 | W2096577849 | 11 | 7 | 11 | both 11, different titles |
+| D08 10.1109/mlsp.2008.4685457 | W2064209101 | 8 | 4 | 8 | both 8 |
+| B00 10.1109/icassp.2000.861134 | W1615529464 | 21 / 20 | 6 | 27 | S2 27 |
+| BM 10.1109/TIT.2017.2717586 | W1505909737 | 15 | 8 | 14 | OA 15 |
+| CG 10.5070/C65365553 | W4414262736 | 5 | 0 | 6 | S2 6 |
+| CG 10.48550/arXiv.2301.04635 | W4414262736 | 5 | 404 | missing | OA 5 |
+| GK 10.19086/da.125856 | missing | missing | 404 | 4 | S2 4 |
+| GK 10.48550/arXiv.2305.11062 | W4377148557 | 1 | 404 | missing | OA 1 |
+| MW 10.1016/j.jcta.2018.12.006 | W2773181532 | 6 / 5 | 2 | 2 | OA 5, gap 1 |
+| GJ 10.1016/j.jcta.2019.105142 | W2895328856 | 5 / 4 | 2 | 3 | OA 4, gap 1 |
+| LLL 10.48550/arXiv.2412.04967 | W4405173872 | 2 | 404 | missing | OA 2 |
+| H W3195281581 | W3195281581 | 6 | no DOI found | unresolved | OA 6 discovery only |
+
+The [DP09] screen led to [DP11], [MLSP] and [DP13]. The [R] and
+[DP11] screens lead back to [BM]. [CG] leads to [GK] and [LLL].
+[MW] leads to [GJ]. None of the screened titles explicitly identified
+the two corruption channels and thresholds. This is weak evidence.
+For [MW,GJ] switching page size to 100 did not fill the discrepancy.
+For [DP13] the S2 DOI lookup failed. S2 returned paper ID
+b20b894d00e8c4b6a36985b81480aafef0566fb0 and CorpusId 16959683 on
+the [DP09] citations edge, with zero via nested citationCount. Direct
+ID queries returned 429, DBLP unresolved. Do not use this as closure.
+The [GK] arXiv and journal routes give very different visibility. No
+conclusion from the [H] or [LLL] graphs beyond the positive leads.
+
+Exact GET templates below substitute d and w literally from the table.
+Used title matches to check identity. OA count requires cited_by_count
+and the list an actual results array with meta.count. CR requires
+message.is-referenced-by-count. S2 requires a matched title and numeric
+citationCount or an explicit citations array. HTTP errors, JSON errors,
+HTML and rate limits were never treated as empty lists. [MW] CR first
+returned 429, then 2. Discovery by title below was separate from counts.
+
+#+begin_example
+https://api.openalex.org/works/doi:{d}
+https://api.openalex.org/works/{w}
+https://api.openalex.org/works?filter=cites:{w}&per_page=200
+https://api.openalex.org/works?filter=cites:{w}&per_page=100
+https://api.crossref.org/works/{d}
+https://api.semanticscholar.org/graph/v1/paper/DOI:{d}?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/DOI:{d}?fields=title,citationCount,citations.title
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-642-00599-2_29?fields=title,citationCount,citations.title,citations.externalIds
+https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-642-00599-2_29?fields=title,citations.title,citations.citationCount
+https://api.semanticscholar.org/graph/v1/paper/b20b894d00e8c4b6a36985b81480aafef0566fb0?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/b20b894d00e8c4b6a36985b81480aafef0566fb0/citations?fields=title&limit=100
+https://api.semanticscholar.org/graph/v1/paper/CorpusID:16959683?fields=title,citationCount,citations.title
+https://api.semanticscholar.org/graph/v1/paper/DBLP:conf/eusipco/DiamantarasP13?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/DBLP:journals/iacr/CoronG21?fields=title,citationCount,citations.title
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:2412.04967?fields=title,citationCount,citations.title
+https://api.openalex.org/works?search=Provably%20Solving%20the%20Hidden%20Subset%20Sum%20Problem%20via%20Statistical%20Learning&per_page=3
+https://api.crossref.org/works?query.bibliographic={URL-encoded title}&rows=2
+Histogram Based Blind Identification and Source Separation from Linear Instantaneous Mixtures
+Blind Separation of Two Multi-Level Sources from a Single Linear Mixture
+Blind Separation of n Binary Sources from one Observation: A Deterministic Approach
+Blind identification of PAM-MIMO systems based on the distribution of output differences
+#+end_example
+
+The last four are identifier discovery, top two titles checked for exact
+match where returned. The third query errored and the fourth lacked a title
+match. [B00] appeared beside [D08]. A stray DOI hit on binary
+classification was rejected at title verification. No citing-set
+inference from it.
+
+** Other coverage
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adbf3f2279a0
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+- zbMATH Open, https://zbmath.org/?q= with the following verbatim strings,
+  document titles only. =doi:10.19086/da.125856= and
+  =ti:"subset sums" & ti:reconstruct*= each led to Zbl 1572.11142 [GK].
+  =ti:"subset sums" & (reconstruction | missing | erasures)= and
+  ="Hilbert cubes" & "intersection sizes"= returned No Documents Found.
+  ="subset sums" & "reconstruction" & "missing"= timed out. The complex
+  queries are weak syntax probes with no negative weight.
+- MathSciNet NOT COVERED, institution selector at
+  https://mathscinet.ams.org/mathscinet/publications-search?query=10.19086%2Fda.125856
+  Google Scholar NOT COVERED, 403 at
+  https://scholar.google.com/scholar?q=%22subset+sums%22+reconstruction+missing
+  [R] via SciSpace returned 403, recovered from HAL. No access gap
+  remains there. [H] has the provenance caveat above.
+- This is a focused search. No thesis-level closure, blanket claim about
+  all blind identification methods or novelty claim about the monodromy
+  input. Any future absence claim needs at least “to our knowledge”.
+
+** Web search record
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adbe07073c3e
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+Web search, short result mode, 49 literal queries below. Counts before
+each query give parsed result headers and keyword hits, including duplicate
+URLs, versions and snippet headings. These are 804 header occurrences,
+338 matching occurrences and 145 distinct matched labels. One paper can
+produce many labels. Label field is text before the first " (http" on URL header
+lines preceding the citation marker, trimmed. Mechanical case-insensitive
+label filter below, followed by manual title triage of the matched labels
+and inspection of selected snippets, including leading hits outside that
+filter. Promoted sources on incomplete sums, scalar mixtures, complete
+data and the three-quarter geometry. Stopped after direct comparisons,
+the cited and citing checks above and targeted follow-up for [DP13].
+No negative depends on pages beyond the returned results. The Hilbert
+cube reconstruction query contains a zero-width space in “generators”.
+
+#+begin_example
+sub[ -]?set sums?|[Hh]ilbert cubes?|blind (?:source |miso |identification|separation|deconvolution)|finite alphabet|[Dd]istribution of (?:output differences|point distances)|binary sources|hypercube|signed sums|sunset integrals|Rademacher sums
+14/2  recovering linear transformation random hypercube intersection 3/4 Odlyzko Bernoulli identifiability
+19/14  reconstructing subset sums missing partial subset sums reconstruction noise multiset erasures sums
+16/9  "subset sums" recovery "samples" unknown numbers reconstruction random subsets sum binary blind source separation
+18/10  "reconstructing" "subset sums" noisy partial missing subset sum multiset Glaudo
+19/7  "subset sums" "reconstruction" random samples partial observations inverse subset sum multiset 2026 missing
+24/16  binary blind source separation single mixture identifiability difference set finite alphabet Behr Munk
+19/13  "Efficient Recovery of Latent Coordinate Structure" hypercube
+25/19  hidden subset sum problem algorithms few samples differences Nguyen Stern statistical learning signed sums
+19/16  "subset sums" "missing" Glaudo Kravitz reconstruction incomplete FS(A) error "subset sums" mathoverflow
+17/11  "Reconstructing a set from its subset sums" citations generalization 2026 approximate subset sums multisets
+18/7  "hidden subset sum problem" "samples" optimal exponential polynomial affine statistical learning many samples low density
+18/8  "binary" source separation "differences" single mixture constellation points BPSK blind estimation channel coefficients geometrical single antenna
+21/15  "hypercube" linear transformations 3/4 invertible maps vertices Littlewood Offord intersection size
+14/3  "hidden subset sum" "differences" collision combinatorial attack hidden subset sums difference frequency reconstruction known samples
+18/9  "Provably Solving the Hidden Subset Sum Problem" doi statistical source Gini
+21/12  "subset sums" reconstruct set from random sample MathOverflow StackExchange subset sums probability partial multiset
+9/3  site:arxiv.org random binary matrix span hypercube vertices Odlyzko uniqueness binary factorization Schur independent
+1/1  site:arxiv.org "Intersection sizes" "hypercube" 3/4 Groenland
+18/7  "hidden subset sum problem" "few" samples 2026 hidden subset sum solver generic sparse
+15/8  "On the determination of sets by their subset sums" doi Ciprietti Glaudo 10.
+19/13  "Intersection sizes of linear subspaces with the hypercube" Groenland doi Melo 10.1016
+18/8  "Provably Solving the Hidden Subset Sum Problem via Statistical Learning" 10.1007 doi Coron Gini Asiacrypt
+18/0  "hidden subset sum problem" "incomplete" complete HSSP differences frequent erasures
+18/6  "Provably Solving the Hidden Subset Sum Problem" Coron Gini published journal DBLP eprint doi proceedings
+19/11  "complete hidden subset sum problem" incomplete deterministic attacks partial difference reconstruction
+13/0  "subset sums" "erasures" reconstruction signed sums missing subset sums matching frequencies unknown weights
+12/0  "hidden subset sum" "differences" "frequent" recovering weights multiset statistical differences subset sums algorithms
+18/1  "reconstruction" "subset sums" "noisy" random samples scalar blind source separation hidden subset sums inverse learning Rademacher sum
+18/11  "signed sums" squares recover masses singularities banana integrals pseudo-threshold reconstruct subset sum
+18/6  "single-channel" "finite alphabet" identifiability blind source separation sample complexity minimal observations weights BPSK
+25/18  "Hilbert cubes" intersection Hilbert cubes overlap additive combinatorics proper cubes intersection translates 3/4
+16/3  "subset sums" recovering unknown collection "random subset sums" samples weights 2026 HSSP AI new algorithm "real"
+19/6  reconstruction of Boolean sumsets from partial observations noise sumset testing hypercube approximate factorization additive combinatorics
+16/10  "Blind source separation of discrete finite alphabet sources using a single mixture" identifiability differences conditions mixing coefficients
+13/0  "reconstruction" "Hilbert cube" generat​ors "subset sums" multiplicities sets additive combinatorics reconstruction
+17/7  "differences" "single mixture" finite alphabet blind separation most frequent histogram source mixing coefficients Diamantaras on differences output probability peaks
+18/5  Diamantaras Papadimitriou "output differences" binary coefficients histogram most frequent doi pdf
+18/10  Rostami "Blind source separation of discrete finite alphabet" doi pdf differences histogram
+18/5  "Blind deconvolution" "distribution of point distances" Diamantaras pdf 2011 probability samples
+15/3  "Blind identification of PAM-MIMO" "output differences" citations 2013 Diamantaras BPSK doi
+18/2  "Histogram Based Blind Identification" Diamantaras sources differences pdf doi 2009
+18/8  "Blind separation of n binary sources" one observation deterministic approach samples missing probability Diamantaras Chassioti
+9/2  "Delta-independent" "blind" differences binary sources Diamantaras point distances probability samples
+15/0  "Instantaneous MISO Separation of BPSK Sources" distribution differences Diamantaras signal separation sufficient samples
+16/0  "Analyzing data into quantized components" blind histogram differences samples identifiability
+7/2  "Blind source separation of short duration finite alphabet signals" identifiability samples mixing matrix
+0/0  "Delta-independent" "output differences" blind deconvolution "probability of" data size estimator concentration
+14/5  "Blind identification of PAM-MIMO systems based on the distribution of output differences" cited Diamantaras 2014..2026 noise
+18/6  Diamantaras Papadimitriou PAM MIMO "differences" noise full paper "identification" 2015 2016 clustering theory histogram
+#+end_example
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a26dce-f166-75ad-9de8-adbd876e73ab
+:ADDED: [2026-12-12 Sat 22:10]
+:END:
+
+First focused verdict for this proposal. The referee expressly withheld
+priority. No earlier novelty verdict changed. The scoped proposal §2 and
+referee report remain untouched. The cited =sunset-order= passages concern
+complete inversion only. No manuscript, claim ledger, results snapshot or
+public summary for this proposal was supplied for revision. No public
+surfaces or card state changed. Carry these distinctions into the owning
+ledger before any later public claim. No incidental off-topic finding
+requires a discovery entry.
