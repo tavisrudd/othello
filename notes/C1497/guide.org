@@ -160,3 +160,41 @@ has passed these gates.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Private visual checks at b755d1940
+:PROPERTIES:
+:ID: org:01a26e9d-f571-72c2-8509-dd7f66329296
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+[[file:README.md][Navigation]] · [[file:visual_proof/recovery.pdf][Eight plates]] · [[file:visual_proof/recovery.tex][Source]].
+The opening examples are analytic. With rates 0 and 64 the weights
+are 3/4 and 65/4. At settings 1 and 16 these give 1 and 1/4.
+For general T the partial fractions on plate 2 follow from solving
+the same two linear equations. Plate 3 uses x/(x+4)²=(1−t²)/16.
+The limiting contact is open. At z=2 the factors 1/3 and −1/3
+give −1/9. On plate 5 perturbations ±3/4 change the middle ratios
+to 11/13 and 13/11. Plate 6 uses clockwise orientation, then
+plate 7 lets the parameter grow to one and obtains ratios 4/5
+and 5/4. This links the two examples without assuming the limiting
+densities exist. Plate 8 gives the count argument itself, using the
+classical odd Basel sum. The finite compression lemma stays in
+adaptive.org. The guide treats unrestricted positive weights only.
+
+- Ran =make update= then =make check= in visual_proof. Isolated
+  rebuild matched the PDF and all nine page PNGs. No layout or
+  missing-glyph warnings. The repository label checker found nine
+  pages and sixteen aligned labels. Checked the cover, all plates,
+  metadata, date, numbering, figures, limits, signs, contact points,
+  footer placement and caption correspondence in colour and grayscale.
+  Changed the staircase fill to keep its upper-bound curve legible.
+- Used visual_accordion.py via its convert function on the private
+  README and checked idempotence. Inspected page paths and alt text.
+  Firefox loaded all 17 images at 1120 and 390 pixels. Followed
+  all eight thumbnails and return links from both initial fold states
+  on a local Pandoc GFM rendering. No live repository is established,
+  so private footers identify the draft. No public index entry,
+  standalone synchronization or release check applies.
+- Independent retelling requested against the PDF alone. Author
+  decision, any manuscript, approved public byline and destination,
+  public review and export all remain outside this private gate.
