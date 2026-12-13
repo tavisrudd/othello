@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1494
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated AI release and Ergodis C1680. Separate the forward compression certificate from inverse identifiability.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e5e-4410-775f-a0e2-0c97fa3134b3
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 01:00]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1494 — Check positive attention compression and the limits of degree-based identification
 #+date: 2026-12-13
