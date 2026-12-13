@@ -1,0 +1,31 @@
+#+title: Six private plates for the paired-decision proof
+
+Proposed working title · Conditional Moment Bounds for Paired Randomization Tests.
+This visual draft explains [[file:2026-12-13-proof.org][the proof record]], with evidence from
+[[file:replay/2026-12-13-paired.org][the 256-block replay]] and [[file:lattice-replay/2026-12-13-lattice.org][its independent checks]].
+There is no manuscript approval, public alias or landing page.
+
+1. Mark six possible single flips on the exact score axis. Group by
+   the number of negatives and shrink to one ambiguous cell. Why is
+   the tie counted? Six-block demonstration, opening two paragraphs.
+2. Remove one guaranteed endpoint at each end. Compare the parabola
+   with the indicator only at the six integers. Recover the floor and
+   the decision. What information made this possible? Six-block proof.
+3. Translate the residuals and merge two groups. A cross difference
+   can halve the spacing. Derive the exact six fields. Why can this
+   small record answer a tail question? Record invariant.
+4. Project probability masses to the first and second moments.
+   Show the fan at cutoff 4 for D=5. Use the triangle that contains
+   the peeled centroid. Read its attaining law. Moment envelope.
+5. Slide along the four-site integer kernel. Contrast attainable
+   counts with a rounded interval. Show pooling of child histograms
+   and the nesting of their bounds. Integer rule and refinement.
+6. Use the exact replay to draw nested probability bars. Change the
+   rule while holding the data fixed. Show why a second valid answer
+   is undecided. No comparison of elapsed time. Label this example as
+   numerical evidence and distinguish proof from the synthetic design.
+
+Cover motif · Two probability bars, one crosses the rejection threshold.
+Readers should be able to see the decision before reading an equation.
+The guide stays private with its evidence. At a public destination,
+recheck the title, evidence registry, URLs, links and announcement.

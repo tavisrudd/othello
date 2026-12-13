@@ -61,3 +61,5 @@ claims from a count of states.
   real-mass relaxation. The decision bounds also use count rounding.
 - [[file:astra-review.org][Astra review and four-site extension]] · [[file:replay/2026-12-13-paired.org][signed observation and exact replay]]
   · [[file:lattice-replay/2026-12-13-lattice.org][LP and monotonicity checks]].
+- [[file:opus.org][Opus · threshold, score, examples and comparison controls]]
+  · [[file:visual-plan.org][plate plan]].

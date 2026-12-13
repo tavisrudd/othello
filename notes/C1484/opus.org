@@ -1,0 +1,92 @@
+#+title: Does the new retrieval ranker clear the paired test?
+
+* Goal and audience
+:PROPERTIES:
+:ID: org:01a26e41-09f6-7779-856e-1cd4c49e094a
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+
+For a ranking engineer, make one distinction visible. A probability
+can be unknown to several decimal places while the decision at the
+prespecified threshold is already certain. The threshold and measured
+score are different controls. Keep the score fixed to compare decision
+rules. [[file:~/src/ergodis-private/notes/C1648/index.org][Ergodis C1648]] owns evaluation. This is a private example
+for Opus. The experiment is synthetic.
+
+Assume an individually randomized swap of labels within every
+independent query block, with a sharp no-effect null. Use the signed
+sum of fixed integer block differences. Count ties in the upper tail.
+A single swap for a cluster is one sign. Multiple queries from that
+cluster must not be silently treated as independent swaps. A paired
+score log does not alone justify randomization inference.
+
+* Four reveals
+:PROPERTIES:
+:ID: org:01a26e41-09f6-7779-856e-1cd3ed6dc269
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+
+1. Start with six blocks. Scores 100 through 105. Negate 101 only.
+   Observed sum 413. The one-sided 5% test allows at most three
+   successes among 64 assignments. Show the six single-negative sums
+   before masking them as one rounded cell. Two negatives already fall
+   too low. The all-positive case counts once.
+2. Toggle the record fields. Ranges alone leave that cell unresolved.
+   Show how two moments and the mandatory endpoints cap the remaining
+   successes at one. Use [[file:2026-12-13-proof.org][the six-block calculation]]. Reveal the tie
+   at 413 and the exact answer 3/64. Ordinary Cantelli after removing
+   endpoints also suffices here. Keep it as a named control.
+3. Switch to [[file:replay/paired.json][the 256-block data]]. Display 144 positive and 112 negative
+   signs, the observed cutoff 34,252,743 and scale 100,000. There are
+   2^256 assignments and 2,685 occupied final score cells. Sixty-five
+   need more than a range check. The count of occupied cells omits
+   transitions, integer sizes, and preprocessing. Never turn the ratio
+   into a speedup.
+4. Draw both bounds against the same 5% rule. Ranges allow 1.6128%
+   to 7.2803%, rounded outward. Conditional moments give 3.3163% to
+   3.9037%, rounded outward. The entire interval is below 5%. Move a
+   separate hypothetical rule to 3.5%. Leave the exact same answer
+   visible and mark it undecided. The synthetic input was selected to
+   reach the cutoff. Do not invite post hoc threshold selection on
+   actual experimental data or present a model-quality result.
+
+* What the proof buys
+:PROPERTIES:
+:ID: org:01a26e41-09f6-7779-856e-1cd2640960cd
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+
+An optional detail view should open the lattice behind one coarse cell.
+Let a visitor move the cutoff by a single unit. Land first on a score
+that cannot occur. Shift to the next attainable lattice *site* without
+guaranteeing actual mass there. Move the marker on the moment polygon
+and display a quadratic that majorizes the event on integer points.
+Between consecutive integers it may dip below zero. The four-site
+example in the proof is a useful warning about rounding the relaxation.
+
+At 256 blocks the main improvement comes from conditioning two moments.
+The polygon bound changes the grid-adjusted Cantelli width by about
+six parts in 10^15. A visual claiming a dramatic extra gain there
+would be false. [[file:lattice-replay/2026-12-13-lattice.org][Ablations and independent checks]] ·
+[[file:replay/2026-12-13-paired.org][exact endpoints and replay commands]]. The full integer certificates,
+not the formatted percentages, determine the stop decision.
+
+* Controls for Opus
+:PROPERTIES:
+:ID: org:01a26e41-09f6-7779-856e-1cd1c4e2fd93
+:ADDED: [2026-12-13 Sun 00:14]
+:END:
+
+Compare exact shift or polynomial DP with gcd rescaling, a specialized
+network search capable of pruning on remaining ranges, and each
+conditional bound using identical scores, ties and decision task.
+Allow every implementation early stopping and symmetry. Time input,
+preprocessing, arithmetic, refinement and transfer separately. For
+replays pin inputs, exact rational output or decision, versions,
+threads, memory limit, compilation mode, browser or native engine and
+repeat distribution. Mark live versus recorded explicitly. Keep native
+and browser times separate. Show low-precision, highly tied scores as
+a likely favorable control for ordinary exact counting. Include a near
+threshold case that actually needs refinement. A timeout gives a
+censored observation, never a fabricated elapsed time. No release
+comparison until measured and checked.
