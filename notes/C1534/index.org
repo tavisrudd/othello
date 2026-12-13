@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1534
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks for Friston et al. following C1532. Separate epistemic value from decision value and solver precision.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270ac-0c9a-7214-a372-96f499f953e8
+:ADDED: [2026-12-13 Sun 11:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 11:31]
+  Note: Compare information-seeking and value of computation for the two certified modes.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1534 — Compare active inference with certified sensing and computation under deadlines
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270ac-0c9a-7214-a372-96f35b24223c
+:ADDED: [2026-12-13 Sun 11:30]
+:END:
+
+Compare active inference with certified sensing and computation under deadlines
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270ac-0c9a-7214-a372-96f2ccadb4ba
+:ADDED: [2026-12-13 Sun 11:30]
+:END:
+
+Private comparison in notes/C1534/. Use [[file:../C1532/uncertain.org][the joint model]]
+and [[file:../C1532/async.org][asynchronous corrections]]. No implementation or public edits.
+
+* TODO Compare active inference with certified sensing and computation under deadlines
+:PROPERTIES:
+:ID: org:01a270ac-0c9a-7214-a372-96f19dd29acd
+:ADDED: [2026-12-13 Sun 11:30]
+:END:
+
+Check primary sources for active inference and computational
+budgets. Give a finite example and a rule distinguishing epistemic
+value, observation value and solver precision. Retain the two
+certified modes, latency and uncertainty in action effects.
