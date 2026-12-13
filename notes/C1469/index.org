@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1469
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a dedicated portfolio brief in a sub-agent on 2026-12-12. Separate from C1466 cross-paper strategy and C1402 implementation.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d2c-9f13-76dc-84bf-0626acb1f31d
+:ADDED: [2026-12-12 Sat 19:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 19:13]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1469 — papers/summary — editorial brief for the portfolio, visual guides and atlas
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d2c-9f13-76dc-84bf-0625c1b20b66
+:ADDED: [2026-12-12 Sat 19:12]
+:END:
+
+Tavis requested a private editorial brief for the public portfolio on
+12 December 2026. Cover papers/summary/ as a reading experience, including
+the README, visual guides, atlas, catalogue and supporting documents.
+Separate from [[file:../C1466/index.org][C1466]] on sequencing individual manuscript revisions and
+[[file:../C1402/index.org][C1402]] on the Pages implementation.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d2c-9f13-76dc-84bf-0624bcbe77fc
+:ADDED: [2026-12-12 Sat 19:12]
+:END:
+
+Own notes/C1469/ only. Link the private editorial-brief.org below.
+Distinguish author preferences from proposed decisions. Ground the brief
+in the current portfolio, support files and style guidance. Include an
+actionable maintenance checklist and evidence for reader-facing claims.
+No public or mirror edits.
+
+* TODO Give future editors a working brief for papers/summary/
+:PROPERTIES:
+:ID: org:01a26d2c-9f13-76dc-84bf-0623f31a16c0
+:ADDED: [2026-12-12 Sat 19:12]
+:END:
+
+Cover readers, mathematical identity, voice, hierarchy, reading routes,
+design, attribution, validation and the mechanical checks for adding a
+paper. Keep it useful at the next edit. Record evidence and open choices.
