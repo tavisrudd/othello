@@ -72,6 +72,9 @@
   and unknown masses. [[file:../C1445/2026-12-12-attention-order-degree.md][Order and degree]] · [[file:../C1445/2026-12-12-attention-degree-drop.md][degree drop]] · [[file:../C1445/2026-12-12-attention-priority.md][priority limits]].
   [[file:../C1486/index.org][C1486]] checks tied-key recovery. [[file:../C1494/index.org][C1494]] covers forward compression
   and the limitations of scalar equations.
+- [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] · [[file:../C1494/opus.org][irreversible eviction and a retrieval audit]]. Six slots
+  before reveal and five afterwards in the [[file:../C1494/2026-12-13-seven.org][finite game]]. The larger
+  example needs separate construction, precision and timing checks.
 - Directions 2, 11 and 12. Incidence attention realizes the K5 quartic
   in a controlled learning experiment. [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] supplies a period.
   Learning transitions and physical associative memory remain hypotheses.
@@ -110,7 +113,8 @@
   [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][independent checks]]. Use the nine-block 1% decision for the proof.
   Keep the 256-block example for scale. Benchmark network and shift solvers.
 - [[file:~/src/ergodis-private/notes/C1682/index.org][C1682]] · Fisher loss, nuisance-aware scores and likelihood
-  reconstruction. [[file:../C1492/index.org][C1492]] tests where a local identity applies. The
+  reconstruction. [[file:../C1492/index.org][C1492]] tests where a local identity applies.
+- [[file:~/src/ergodis-private/notes/C1692/index.org][C1692]] · [[file:../C1492/2026-12-13-bits.org][certified joint reconstruction]]. The
   [[file:../C1492/visual_proof/signs.pdf][lost-sign guide]] and [[file:../C1492/2026-12-13-binomial.org][finite decoder proof]] develop a separate route to
   reconstruction. Start with [[file:reading.org][the proof and review map]].
 - [[file:~/src/ergodis-private/notes/C1683/index.org][C1683]] · exact quotient filters. Check the 24-to-6 control and the

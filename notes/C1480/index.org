@@ -84,3 +84,6 @@ decisions. Track live state with =c= in the respective repository.
   companion. The inventory remains open beyond the first three papers.
 
 - [[file:reading.org][Proof and review map for the second group]] · Follow each theorem to its evidence before drafting.
+- Start the AI and statistics comparison with [[file:../C1494/opus.org][irreversible eviction]]
+  and [[file:../C1492/opus.org][joint reconstruction]]. Ergodis [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] and [[file:~/src/ergodis-private/notes/C1692/index.org][C1692]] own feasibility.
+  Follow [[file:reading.org::*Additional visual proofs by question][the guide links]] and check each owning card for review scope.

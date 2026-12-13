@@ -12,19 +12,20 @@ implementation and measurements. These private notes establish no timings.
 :ADDED: [2026-12-13 Sun 01:29]
 :END:
 
-1. [[file:../C1492/2026-12-13-radius.org][C1492 · exact reconstruction after discarding signs]] and [[file:../C1492/astra-radius.org][independent review]].
+1. [[file:../C1494/2026-12-13-seven.org][C1494 · irreversible eviction]] · [[file:../C1494/fable-seven.org][seven-token proof review]] · [[file:../C1494/opus.org][Ergodis C1693 examples]].
+   Read the [[file:../C1494/2026-12-13-support.org][offline bound]], [[file:../C1494/2026-12-13-eviction.org][online lower bound]], [[file:../C1494/2026-12-13-two-endings.org][variants]] and
+   [[file:../C1494/2026-12-13-construction.org][one-pass upper bound]] in that order. [[file:../C1494/astra-construction.org][Precision review]].
+   Keep [[file:../C1494/compression.org][the earlier certificate]] on C1680. The [[file:../C1494/2026-12-13-ratio.org][degree ratio]] is separate.
+2. [[file:../C1492/2026-12-13-radius.org][C1492 · exact reconstruction after discarding signs]] and [[file:../C1492/astra-radius.org][independent review]].
    Start with [[file:../C1492/visual_proof/signs.pdf][three missing signs]]. Compare joint imputation with independent
    draws. The unrestricted three-sign comparison and the bounded
    asymptotic parameter range are different experiments. For Ergodis
-   C1682 follow [[file:../C1492/opus.org][the fourth test]] to the [[file:../C1492/2026-12-13-binomial.org][exact decoder]], [[file:../C1492/2026-12-13-search.org][ordered cuts]]
-   and [[file:../C1492/2026-12-13-wide.org][surviving overlap at scale]]. See the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][proposed separate charter]].
-2. [[file:../C1491/2026-12-13-variable.org][C1491 · buying precision adaptively]] and [[file:../C1491/astra-variable.org][review]]. The [[file:../C1491/example.org][retention decision]]
+   C1692 follow [[file:../C1492/opus.org][the fourth test]] to the [[file:../C1492/2026-12-13-binomial.org][exact decoder]], [[file:../C1492/2026-12-13-search.org][ordered cuts]]
+   [[file:../C1492/2026-12-13-bits.org][certified bit costs]] and [[file:../C1492/2026-12-13-wide.org][surviving overlap at scale]]. See the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][proposed separate charter]].
+3. [[file:../C1491/2026-12-13-variable.org][C1491 · buying precision adaptively]] and [[file:../C1491/astra-variable.org][review]]. The [[file:../C1491/example.org][retention decision]]
    is easier than uniform recovery. Read [[file:../C1491/2026-12-13-allocation.org][the integer allocation proof]]
    and [[file:../C1491/astra-allocation.org][its review]] separately. A bit measures absolute error tolerance
    in a query. [[file:../C1491/visual_proof/retention.pdf][Plate 6]] explains why the first reading can be dropped.
-3. [[file:../C1494/compression.org][C1494 · positive attention summaries]] and [[file:../C1494/astra-compression.org][review]]. Compare a sufficient
-   error bound with the observed error separately. The [[file:../C1494/2026-12-13-ratio.org][algebraic degree ratio]]
-   concerns parallel rows and another notion of complexity.
 4. [[file:../C1495/proof.org][C1495 · peak ranking]] and [[file:../C1495/iid-multiplicities.org][repeated draws]] map to Ergodis C1687.
    [[file:../C1495/astra-review.org][Review]] and [[file:../C1495/sources.org][source comparisons]] constrain any claim about earlier methods.
 5. [[file:../C1496/proof.org][C1496 · calibration]] maps to Ergodis C1686. Match [[file:../C1496/opus.org][the sensor example]]
@@ -37,6 +38,7 @@ implementation and measurements. These private notes establish no timings.
 
 7. [[file:../C1497/visual_proof/recovery.pdf][C1497 · positive laws]]. The [[file:../C1497/adaptive.org][common transcript]] and [[file:../C1497/log-grid.org][leading constant]]
    have a [[file:../C1497/fable-adaptive.org][separate review]]. The lower bound concerns a class of measures.
+   See [[file:../C1497/stability.org][relative input precision]], [[file:../C1497/astra-stability.org][verification]] and [[file:../C1500/index.org][the additive gap]].
    Limit fixed-input claims to the corresponding [[file:../C1497/proof.org][proof sections]].
 8. [[file:../C1498/visual_proof/recovery.pdf][C1498 · positive quadrature]]. Distinguish the [[file:../C1498/sharp.org][exact logarithmic rate]]
    from the moment enclosure on the last plate. The same card also
@@ -44,6 +46,20 @@ implementation and measurements. These private notes establish no timings.
    deterministic states refer to the same specific sequence modulo eight.
 9. [[file:../C1499/2026-12-13-report.org][C1499 · allocation payload]]. Keep the [[file:../C1499/proof.org][size bound]] and [[file:../C1499/astra-review.org][review]]
    with the implementation decision. Actual workload costs remain open.
+
+* Additional visual proofs by question
+:PROPERTIES:
+:ID: org:01a26ebf-bb4f-747d-95a7-05c84a4876ef
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+
+- [[file:../C1481/visual_proof/agreement.pdf][phasor-moments]] · [[file:../C1482/visual_proof/phasor-width.pdf][phasor-recurrences]] · [[file:../C1483/visual_proof/survival.pdf][weighted-sphere-moments]]
+  · [[file:../C1478/visual_proof/five.pdf][skewness-k3-five]]. Read the four manuscript reviews through [[file:index.org][C1480]].
+- [[file:../C1484/visual_proof/decision.pdf][Deciding paired tests]] · [[file:../C1485/visual_proof/allocation.pdf][Drawing allocations]] · [[file:../C1486/visual_proof/attention.pdf][Recovering tied keys]]
+  · [[file:../C1487/visual_proof/clustering.pdf][Clustering close frequencies]].
+- [[file:../C1489/visual_proof/loops.pdf][Continuing around singularities]] · [[file:../C1490/visual_proof/quarter.pdf][Counting at a fixed target]]
+  · [[file:../C1493/visual_proof/scans.pdf][Reconstructing hidden parcel queues]] · [[file:../C1495/visual_proof/peaks.pdf][Ranking peaks]]
+  · [[file:../C1496/visual_proof/sensors.pdf][Calibrating sensors]].
 
 * Before handoff
 :PROPERTIES:
