@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1515
 :LANE:     main
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -21,6 +21,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state WAITING → NEXT [2026-12-13 Sun 12:37]
   Note: Tavis approved the C1504 editorial brief for balanced-trace-decoding on 13 December. Proceed through editorial checks and drafting.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-13 Sun 13:55]
+  Note: Begin approved general recovery manuscript. Separate the parity budget from the cost of acquiring a trace.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -100,9 +104,10 @@ Use [[file:../C1537/frontier.org][the physical tradeoff]] for partial budgets.
   tolerate one known erasure. A checksum generated after an
   unmarked acquisition error cannot restore the missing evidence.
 
-No author decision recorded for the proposed paper. Preserve
-the private brief and proof controls. The assembled manuscript,
-new guide, publication checks and release work remain separate.
+Tavis approved the general recovery brief on 13 December. Use the
+[[file:../C1504/visual_proof/matchings.pdf][seven-matchings guide]] for the quadratic decoder. Keep the optional
+transmission comparison outside this manuscript. Public release
+and its validation remain separate.
 
 A fresh Astra journal-style read confirmed the transmission
 argument conditional on C1537. Restricted the entire optimization
