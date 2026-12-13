@@ -1,0 +1,168 @@
+#+title: C1492 · Astra referee report on the wide-window law
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4e368f952d5
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+Cold read of [[file:2026-12-13-wide.org][the wide-window note]] at 146a9c1a8 with its named imports
+[[file:2026-12-13-binomial.org][conditional reduction and block certificate]] and [[file:2026-12-13-radius.org][ordered radius and detector]].
+The verdict below precedes consultation of the editorial brief.
+
+I read this as a result for mathematical statisticians comparing experiments.
+After discarding pulse signs, how much of their joint distribution can a
+single randomized reconstruction still recover uniformly over biases?
+Even when the worst TV tends to one, the residual overlap has a precise
+scale. In angular coordinates the interval has rescaled length U and a
+typical optimal step has rescaled length H = sqrt(8 log U). The best
+guarantee is asymptotic to H/U. Every maximizing path has about U/H
+gaps, with a vanishing fraction outside any fixed relative tolerance.
+A separate sandwich gives the corresponding simultaneous limit for
+unknown intensity, allowing arbitrary reconstruction kernels.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4e2bd0ef8b8
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+The most informative comparison is on the full interval. Independent
+imputation guarantees at best 2^{-m}, whereas shared randomness permits
+overlap of order sqrt(log m / m). The proof explains the logarithm by
+balancing the cost of an extra vertex against the overlap of neighboring
+laws. It handles moving windows even at deterministic biases. It neither
+identifies every individual optimal gap nor gives a second asymptotic
+term. The detector conclusion assumes fixed b > 0 and shrinking a_n
+with diverging z_n. The note addresses joint-law reconstruction. It
+makes no inference about the risk of a particular downstream decision.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4e1c9faf105
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+1. Count projection and uniform lifting preserve the radius and give
+   identical pair overlaps because the conditional placements agree.
+   Each binomial mass is unimodal in p, including the monotone extreme
+   counts. The angle map preserves the interval property needed by the
+   ordered radius lemma. Its union identity yields the stated overlap
+   numerator with one extra unit. The block certificate attains the
+   radius since the union contains each maximizing row on its assigned
+   block, and the ordered radius bounds the resulting ratio from above.
+   Repeats would strictly lower a positive ratio. The endpoints give
+   positive TV whenever the window has positive length and m is positive.
+
+2. The affinity is the m-th power of the inner product of the two
+   square-root probability vectors, including at zero masses. The
+   equally spaced path has gap at least H/sqrt(m), so its overlap
+   contribution per gap is at most 1/U, negligible against H/U.
+   The extra unit forces k+1 at least (1-o(1))U/H. Cauchy–Schwarz
+   gives B² ≤ O(2-O). At half the proposed spacing, log B² is
+   -H²/16 + o(1), giving the claimed exponent -1/2. The fourth-order
+   error is bounded by a constant times (log U)²/m uniformly.
+
+3. The interior estimate uses only positive masses. Clearance satisfies
+   rho sqrt(m) = sqrt(U), so the log ratio is uniformly small even
+   when U diverges arbitrarily slowly. Multiplying the two hyperbolic
+   functions by the tilted weights yields the difference and sum of
+   the laws divided by twice the one-sign affinity. The quadratic
+   bound for cosh controls the second moment, and the cubic remainder
+   for sinh costs at most a constant times the supremum of the log
+   ratio times that second moment. Thus the absolute drift over m
+   trials is O(H³/sqrt(U)), and the standard deviation is O(H).
+   Jensen applied to exp(-x/2) at x = |S| loses o(log U) in the
+   exponent. This verifies (1) without a normal approximation.
+
+4. The mean overlap is O(H/U). Both short-gap lower bounds dominate
+   this for fixed positive delta below one. In either boundary strip
+   there are at most 2 rho sqrt(m)/H longer contained gaps and one
+   crossing into the interior. Their combined count is o(U/H), hence
+   o(k). Length summation followed by delta tending to zero gives
+   the matching upper bound on k. Bounded negative deviation and
+   the bound on the mean then force mean absolute relative deviation
+   to vanish. No control on the largest deviation is used.
+
+5. With U = pi sqrt(m), H is asymptotic to 2 sqrt(log m). For any
+   independent sign probabilities the two extreme pattern masses
+   multiply to at most 4^{-m}. Uniform imputation attains the upper
+   bound on the smaller mass as a guarantee since each pointwise
+   minimum with a law P is at least 2^{-m} times P at that point.
+
+6. Count projection makes the conditional radius monotone. Both
+   Chebyshev errors are bounded by (n/4)/n^{7/4}. The lower curve
+   stays inside the rectangle eventually, since log cosh(a_n)
+   tends to zero and b is fixed positive. Conditional on any
+   sufficient pattern, the first required signs have the specified
+   product law. A fallback changes this law by at most its probability.
+   The same extraction acts on a parameter-independent decoded law,
+   establishing the lower bound even for altered locations. Both
+   deterministic counts are asymptotic to n w_*. Differentiation
+   gives d theta/d eta = sech eta, hence U is asymptotic to 2 z_n
+   and H/U to sqrt(2 log z_n)/z_n. The tail divided by this last
+   expression tends to zero even using z_n = O(sqrt(n)).
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4e0781d1a7e
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+The opening states both results and the independent-imputation
+benchmark early. Separating the crude boundary estimate from the
+tilted interior argument makes the uniformity easy to audit. The
+finite detector sandwich gives a particularly clear account of the
+order of limits.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4dfb30b90e6
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+None. The two named imports suffice, and the arguments above support
+the asserted uniformity and constants.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4debcea4ab8
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+- The optimizer argument can optionally dispense with the block
+  certificate. In count space the union area is at most m+1, so the
+  radius ratio is at most m/(k+1). The positive endpoint ratio leaves
+  only finitely many k to check. Each weakly ordered simplex is compact
+  and deleting duplicates improves any positive ratio. This would let
+  readers reach the asymptotic result directly from the ordered lemma.
+- For a standalone presentation, define a maximizing path at first
+  mention as maximizing the sum of successive TVs per vertex. The
+  first path display minimizes the complementary quantity.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4ddad352c29
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+Accept the mathematical result for the private research record. The
+uniform boundary argument and the transfer to unrestricted kernels
+justify its inclusion in a reconstruction treatment. The optional
+edits concern readability and dependencies. Priority and suitability
+of an assembled submission remain outside this review.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e9d-e8aa-7046-926d-c4dc0e74b1cc
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+The revised reconstruction proposal in [[file:brief.org][the brief]] matches the question
+and audience inferred above. Put this theorem beside the critical
+curve, explicitly distinguishing a simultaneous diverging-window
+limit from the subsequent large-argument expansion of a limiting
+curve. The former has its own proof. The separate questions about
+score preservation, literature comparison and release remain open
+to their respective review processes.
