@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1533
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1532 exact solve density, rational plateaus and rolling guarantees. Test against mechanical words, threshold dynamics and resource-aware control.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270a2-c702-764e-bcb4-51317f6d2506
 :ADDED: [2026-12-13 Sun 11:20]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:35]
+  Note: Check prior scope for the exact window budget and initialization conditions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1533 — Check priority and scope of the sharp two-mode controller budget
 #+date: 2026-12-13
