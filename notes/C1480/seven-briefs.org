@@ -1,0 +1,33 @@
+#+title: C1480 · Seven algorithm paper briefs
+#+date: 2026-12-13
+
+Use these questions for examples and guides. Lead each paper with
+the general result. See [[file:../C1509/opening.org][the three reader questions]] and [[file:release.org][the release plan]].
+The numbering follows the original proposal. Use [[file:../main/sequence.org][main]] for work order
+and each card for the current scope and review decisions.
+
+1. [[file:../C1509/index.org][C1509]] · [[file:../C1509/brief.org][attention-subset-cost]]. Can a cache safely discard
+   evidence before the last clue arrives? Combine [[file:../C1494/index.org][C1494]] and [[file:../C1505/index.org][C1505]].
+   Apply [[file:../C1506/2026-12-13-decision.org][C1506 comparison]] and [[file:../C1507/2026-12-13-decisions.org][C1507 proof decisions]].
+   Credit He and Yu for repeated compression. Lead with the cost
+   of losing eligibility even when the final weights can change.
+   [[file:../C1508/index.org][C1508 arithmetic]] gates the retrieval example alone.
+2. [[file:../C1510/index.org][C1510]] · [[file:../C1510/ordered-brief.org][ordered-reconstruction]]. Which one law best approximates
+   every setting? A short list of settings certifies the unavoidable
+   error. The binomial algorithm returns a law that attains it.
+   Use [[file:../C1516/astra-transfer.org::*Major comment][the lost common setting]] for a separate AI sampler demonstration.
+   In [[file:../C1510/2026-12-13-charter.org][private-multisampling]] the sampler has information but must
+   protect the entire input. Compare a known law with a sample.
+3. [[file:../C1511/index.org][C1511]] · [[file:../C1501/brief.org][radial-moment-inversion]]. Could an extra signal path
+   be hiding in the noise? Show why five readings agree and the sixth
+   distinguishes two fits. State which sharpness claims are proved.
+4. [[file:../C1512/index.org][C1512]] · [[file:../C1502/brief.org][projective-block-recovery]]. How few probes can recover
+   a damaged block? Fix the access model before comparing guarantees.
+5. [[file:../C1513/index.org][C1513]] · [[file:../C1500/brief.org::*Revised proposal after the finite theorem · 13 December][stieltjes-precision]] (working alias). When is a
+   more precise reading worth paying for? Test the two-site example.
+   Try [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][the attention lift]] after C1510. Move this paper up only if
+   a real user receives aggregates without access to individual odds.
+6. [[file:../C1514/index.org][C1514]] · [[file:../C1503/brief.org][surviving-block-loss]]. Can the data survive a whole
+   rack failing? Price the rack once and exhibit the failed cheaper plan.
+7. [[file:../C1515/index.org][C1515]] · [[file:../C1504/brief.org][balanced-trace-decoding]]. What can readings of half
+   a network reveal about the whole? Separate clean and noisy access.

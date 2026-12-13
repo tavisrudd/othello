@@ -37,7 +37,7 @@ Cesari and Colomboni Theorem 1.1 motivates giving the covariance comparison
 before inversion. Anari, Haqi and Ma Conjecture 3 identifies the precise
 external-field model. Bacchiocchi, Cesari and Colomboni Appendix D.1
 separates the projection contract from the solver. Use those distinctions.
-Carry parent examples and gates from [[file:../main/sequence.org::*Next algorithm papers · 13 December][the seven briefs]]. Public calibration
+Carry parent examples and gates from [[file:../C1480/seven-briefs.org][the seven briefs]]. Public calibration
 and fresh priority work remain with the owners.
 
 * Checklist

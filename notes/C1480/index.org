@@ -79,8 +79,8 @@ Pin and measure the matched baselines before making speed claims.
 Software readiness, final paper splits, versions and coordinated
 disclosure remain open. Do not treat the inventory as release approval.
 
-See [[file:../main/sequence.org::*Overnight development order · 12–13 December][the overnight order]] for the three parallel paper cards and next
-branches. Follow each card for the manuscript, guide and reviewer
+See [[file:../C1481/index.org][phasor-moments]], [[file:../C1482/index.org][phasor-recurrences]], [[file:../C1483/index.org][weighted-sphere-moments]] and
+[[file:release.org][the release plan]]. Follow each card for the manuscript, guide and reviewer
 decisions. Track live state with =c= in the respective repository.
 
 - [[file:2026-12-13-validation.org][Blind comparison of the three sets of manuscripts]].
@@ -111,4 +111,4 @@ decisions. Track live state with =c= in the respective repository.
 - [[file:2026-12-13-export.org][First standalone exports and mirror checks]] follow the morning handoff.
   [[file:2026-12-13-headlines.org][General results and example placement · directed review of all four papers]].
 
-- [[file:../main/sequence.org::*Next algorithm papers · 13 December][Next seven papers and editorial briefs]] · [[file:../C1509/opening.org][reader decisions]].
+- [[file:seven-briefs.org][Seven algorithm papers and editorial briefs]] · [[file:../C1509/opening.org][reader decisions]].

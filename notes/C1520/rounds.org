@@ -232,6 +232,6 @@ method. Do not infer impossibility or a population ranking.
    Find a family where acquiring the core is the bottleneck.
 
 The broad AI programmes have speculative upside beyond these grades.
-The active work order is [[file:../main/sequence.org::*Next algorithm papers · 13 December][the seven papers]]. Next research decision
+See [[file:../main/sequence.org][work order]] and [[file:../C1480/seven-briefs.org][the seven briefs]]. Next research decision
 is [[file:../C1506/index.org][the attention comparison]], followed by [[file:../C1510/index.org][ordered reconstruction]].
 Do not turn an exploratory layer comparison into a practitioner claim.
