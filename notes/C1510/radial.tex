@@ -1,0 +1,147 @@
+\section{Finite bounds for the limiting overlap}\label{sec:radial}
+
+Corollary~\ref{cor:shell-count} bounds how many intervals suffice
+if we know where the optimizer is positive. We can instead bound
+$B_C(\lambda)$ on a prescribed grid. The certificates below concern
+only the Gaussian limit in Theorem~\ref{thm:profile}. They give no
+error guarantee for a release of a specified finite length.
+
+In one dimension, after normalizing the mass and scaling by
+$\sqrt C$, the tail estimate \eqref{eq:shell-tail} gives a
+subgaussian mixing law. For such laws Ma, Wu and Yang
+\cite[Theorem~2]{ma} give an approximation of the smoothed law
+to TV error $\eta$ with $O(\log(1/\eta))$ atoms in the mixing
+law, using squared TV tolerance $\eta^2$. Atoms violate our input
+density bound. We use discrete radii to evaluate the convolution
+and spread the mass over shells to obtain a feasible input.
+
+\subsection{A pair of certificates}
+
+Take independent $Z,W$ with densities $\varphi,G$. Choose $R,T>0$
+and put $S=R+T$. Partition $[0,S]$ into input intervals $I_j$ of
+positive length at most $\delta$ and $[0,R]$ into output intervals
+$O_i$ of positive length at most $\Delta$. Write $u_j$ for the
+midpoint of $I_j$ and $V_j$ for the volume of
+$\{u\in\R^d:\|u\|\in I_j\}$. For a unit vector $e$ tabulate
+\[
+ p_i=\Pr(\|Z\|\in O_i),\qquad
+ A_{ij}=\Pr(\|u_je+W\|\in O_i).
+\]
+Rotational symmetry makes the choice of $e$ immaterial. Define
+\[
+ E=\sqrt C\,\delta/4,\qquad D=\Delta[(C-1)R+CS],\qquad
+ Q=\Pr(\|Z\|>R)+\Pr(\|W\|>T).
+\]
+
+\begin{proposition}\label{prop:radial-certificate}
+Choose masses $m_j\ge0$ and height $h\ge0$ with
+\[
+ m_j\le hV_j,\qquad \sum_j m_j+h/\lambda\le1.
+\]
+Independently choose $0\le w_i\le1$ and $t\ge0$ with
+$\sum_jV_j(\sum_i w_iA_{ij}-t)_+\le t/\lambda$. Put
+\[
+ P=\sum_i\min\{p_i,(Am)_i\},\qquad U=\sum_i(1-w_i)p_i+t .
+\]
+Then
+\begin{equation}\label{eq:radial-certificate}
+ e^{-D}P-E\le B_C(\lambda)\le U+E+Q .
+\end{equation}
+The maximum of $P$ equals the minimum of $U$. At optimality the
+gap in \eqref{eq:radial-certificate} is at most $1-e^{-D}+2E+Q$.
+\end{proposition}
+
+\begin{proof}
+Bound each minimum by the weighted average with weight $w_i$
+on $(Am)_i$. The contribution of the masses is at most
+$t\sum_jm_j+ht/\lambda\le t$, so $P\le U$. To see equality at
+optimality, replace each minimum by a free variable bounded above
+by both arguments. Its two dual multipliers sum to one. With
+budget multiplier $t$, the least allowable multiplier for the
+$j$th capacity is $(\sum_i w_iA_{ij}-t)_+$. The dual constraint
+for $h$ is precisely the displayed condition on $w,t$. Finite
+linear programming duality applies since the primal is feasible
+and bounded.
+
+Moving an input point along its ray to the midpoint radius changes
+its Gaussian output law by at most $E$ in TV. Indeed for displacement
+$b\le\delta/2$ the relative entropy is $Cb^2/2$, so Pinsker's
+inequality gives $\sqrt C\,b/2$. Integrating over mass at most
+one gives the same bound on the overlap change in any region.
+For equal masses the integral of the positive part of the density
+difference bounds the change in one direction, and reversing the
+densities bounds the other.
+
+Take the radial optimizer of Theorem~\ref{thm:shells}. Beyond
+output radius $R$ the overlap costs at most the first tail in $Q$.
+An input beyond $S$ reaches the remaining region only if $\|W\|>T$.
+Discard these inputs and move the rest to midpoint radii. The
+retained shell masses are feasible. Integrating before taking the
+minimum on each output shell can only increase overlap. This gives
+$B_C(\lambda)\le Q+E+P$ for these masses, hence the upper bound.
+
+Conversely put constant density $m_j/V_j$ on each input shell.
+This satisfies the continuum constraint. Moving to midpoint radii
+with uniform directions gives a radial output density $q$ after
+convolution. For nonzero total mass, differentiation under the
+integral gives
+\[
+ \frac{d}{dr}\log\frac{q(re)}{\varphi(re)}
+ =(1-C)r+C\,\mathbb E[X\cdot e\mid X+W=re],
+\]
+where $X$ has the normalized midpoint law, independent of $W$.
+Since $\|X\|\le S$, on each output shell the ratio varies by a
+factor at most $e^D$. It is therefore at least $e^{-D}$ times
+its $\varphi$-weighted mean $(Am)_i/p_i$ there. Taking the
+minimum with one and integrating against $\varphi$ gives overlap
+at least $e^{-D}P$. Returning to the feasible density costs at
+most $E$. The zero-mass case is immediate. The gap bound uses
+$P\le1$.
+\end{proof}
+
+First enlarge $R,T$ and then refine both meshes. This makes the
+gap arbitrarily small. Any feasible pair already gives bounds.
+For numerical certification use lower enclosures of $p_i,A_{ij}$
+in $P$ and upper ones in the dual. Check the primal constraints
+with lower volumes and upper $1/\lambda$, reversing those choices
+for the dual. Round $D,E,Q$ upward. At fixed $d,C$ and grid the
+same table serves every $\lambda$.
+
+\subsection{How much can one ball achieve?}
+
+Let $B_{\rm ball}$ be the best overlap for a constant density on
+a ball. Centering the ball can only help. Its convolution decreases
+radially from its center by the slicing argument for
+\eqref{eq:shell-ball}. Integrating intersections of superlevel
+sets with those of $\varphi$ gives the claim, since concentric
+balls attain the smaller volume at every level. For each radius
+use the largest feasible height. The resulting overlap is continuous
+by $L^1$ continuity and tends to zero at both ends. At radius zero
+the mass vanishes, and as the radius tends to infinity the height
+vanishes, so dominated convergence applies with majorant $\varphi$.
+Thus a best ball exists. It attains $B_1(\lambda)$ at $C=1$.
+For $C>1$ it falls strictly short by Theorem~\ref{thm:shells}.
+
+Order input shells from the origin outward and put
+\[
+ h_j=\left(1/\lambda+\sum_{\ell\le j}V_\ell\right)^{-1},
+ \qquad P_j=\sum_i\min\left\{p_i,h_j\sum_{\ell\le j}A_{i\ell}V_\ell\right\}.
+\]
+Then
+\begin{equation}\label{eq:radial-balls}
+ e^{-D}\max_j P_j-E\le B_{\rm ball}
+ \le\max_j P_j+E+Q+\lambda\max_j V_j .
+\end{equation}
+Each prefix realizes the lower bound for its own score by the
+proof of Proposition~\ref{prop:radial-certificate}. For the upper
+bound truncate at $S$ as before and round the radius down to a
+shell boundary, allowing the empty prefix. The removed partial
+shell costs at most its volume times $\lambda$. Raising the
+remaining height to the new maximum only helps. The midpoint and
+output grouping bounds now give \eqref{eq:radial-balls}.
+
+All prefix scores take one pass over the columns of $A$ using one
+running sum per output shell. At fixed $S$ the largest shell volume
+tends to zero with the mesh. Thus for any fixed $C>1$ sufficiently
+accurate certificates can separate the unrestricted optimum from
+every ball, without identifying a single optimal boundary radius.
