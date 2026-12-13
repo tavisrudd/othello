@@ -1,0 +1,170 @@
+#+title: C1496 · Proposed editorial charter and checklist
+#+date: 2026-12-13
+
+Owner Tavis Rudd. Working alias =passant-sensor-mixture=, private only.
+[[file:proof.org][Proof A–H]] at f494c08f8 and [[file:opus.org][controls]] at a3ad57fce. No approved alias,
+scope, venue, baseline PDF or public destination. The [[file:../C1474/mixture-audit.org][C1474 comparison]]
+held a dedicated paper. This proof addresses the open collision and
+conditioning questions there. Keep the hold pending technical review,
+prior-art comparison and a decision on the value of this fixed model.
+
+* Identity and readers
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9be1779396ed
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+A reader in algebraic statistics studying identifiability with unknown
+binary measurement channels asks whether one can learn a structured
+mixture and calibrate the instruments from the same observations.
+A specialist mathematical statistics outlet is a possible fit, with
+scope limited by the specific template. Assume familiarity with
+identifiability modulo symmetry, covariance, elementary concentration
+and matrix scaling. Bridge to the geometric reader by deriving the
+sensor covariance law once. Explain to the statistician that a relation
+is simply one orbit of ordered pairs, so its matrix counts paths after
+ordinary multiplication.
+
+Lead with [[file:proof.org::*A. Model and result][A]]. Positive lower gain magnitude suffices across the whole
+simplex. The geometry is identifiable despite merged or vanishing
+covariances. A finite number of observations cannot uniformly test
+which are exactly zero. The hardest step is D–E, where a binary
+matrix power separates relations even after the measurements have
+merged them.
+
+1. Covariances factor. A common row sum after diagonal scaling removes
+   gain magnitudes up to scale. A subgraph with uniformly large
+   absolute covariances controls perturbations.
+2. Coarse grouping keeps every true relation intact without requiring
+   all six magnitudes to separate.
+3. Binary powers and integer path counts recover the degree-seven
+   relation. The signed sum of the last three values forces a
+   fallback when their magnitudes coincide.
+4. Recover the template, propagate signs and use the fixed latent
+   total to calibrate the absolute scale.
+5. Pair and triple concentration supply different sample powers.
+   Two-point constructions show why the gain exponents differ.
+
+* Placement and evidence
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9be027fe8d46
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+Begin with [[file:opus.org][the 21 zero neighbors]] and the transfer that makes the
+zeros disappear. State the fixed-design limitation and common-sign
+ambiguity in the opening. Give the imported theorem, orbit rows and
+intersection identities from [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code]] in B before scaling.
+Protect the distinction between products modulo two and ordinary
+counts. Keep the three unsplit cases together. Put orientation beside
+the channel formula and give H immediately after sampling to interpret
+the conservative constants. Retain one known-sign control.
+
+Leave the source code enumeration in the source paper. Credit C1474's
+population argument, scaling comparison and zero-slice refinement.
+Cut optimizer timings, generic latent-class or hardware claims, claims
+about the exact status of one missing sensor, and any suggestion
+that the sufficient sample counts are practical. Evidence is analytic
+conditional on the cited fixed template. No new enumeration or benchmark.
+
+* Calibration passages
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9bdf864f5d23
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+Partial reads from the hashed preprints in [[file:../C1474/mixture-audit.org::*External sources and depth][the source ledger]].
+These calibrate the presentation. None supplies an imported proof step.
+
+- Ibrahim and Fu (2021 v2), [[https://arxiv.org/abs/2006.16912v2][Recovering Joint Probability of Discrete
+  Random Variables from Pairwise Marginals]], introduction and Theorem 2.
+  Put the observation pattern, active masses and exact output together.
+  Distinguish our two possible joint laws from joint PMF recovery.
+- Gu and Xu (2019 v3), [[https://arxiv.org/abs/1803.04353v3][Partial Identifiability of Restricted Latent
+  Class Models]], §1 and §3 Theorem 3.1. Specify exactly which
+  components are learned at each stage. Their response restriction
+  motivates a clear separation of endpoint probabilities and labels.
+- Casanellas, Garrote-López and Zwiernik (2021 v1), [[https://arxiv.org/abs/2102.05472v1][Robust Estimation
+  of Tree Structured Models]], introduction and Theorem 4.2 followed
+  by Proposition 4.3. Name the observational equivalence class before
+  describing how to select one representative.
+- Jaffe, Nadler and Kluger (2014 v2), [[https://arxiv.org/abs/1407.7644v2][Estimating the Accuracies of
+  Multiple Classifiers Without Labeled Data]], introduction and §2,
+  Lemma 4 and (13)–(14). Separate off-diagonal triple identities
+  from their interpretation. Our summation uses fixed weight twelve.
+
+* Checklist disposition
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9bde4dda8b44
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+For the first five items see the header, Identity and readers,
+Placement and evidence, and Calibration passages above at the stated
+revisions. The card owns proof review and any revisions. No charter
+approval or manuscript review has occurred. Visual work is planning
+only. Drafting, rendered QA, attribution checks and export remain gated.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9bddc2fe7d5d
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use =editorial-charter-template.md= and =editorial-identity-guide.md= in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9bdc176525d3
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+  context envelope and role prompts in =prompts/=. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e82-88d3-70d5-beab-9bdb2f8cfe2e
+:ADDED: [2026-12-13 Sun 01:26]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

@@ -1,0 +1,82 @@
+#+title: C1496 · Provisional visual argument
+#+date: 2026-12-13
+
+For the algebraic statistics reader of the [[file:brief.org][proposed charter]]. Use
+[[file:proof.org][proof A–H]] at 032753402 and [[file:opus.org][the exact controls]] at a3ad57fce. Can one
+calibrate the sensors and recover which sensor is which when entire
+pair relations disappear? The memorable inference is that repeated
+binary squaring can disentangle a merged absolute value. End with
+the different sample costs for geometry and global sign, conditional
+on the fixed 78-sensor template and supplied lower gain bound.
+
+* Candidate pages
+:PROPERTIES:
+:ID: org:01a26e83-6742-7461-9e61-c1c3b2773774
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+- Cover. Put one sensor opposite a strip of 77 unlabeled neighbors.
+  In the first example count 21 zero entries and 28 equal absolute
+  eights, plus 14 tens and 14 ones, all in corrected units. Which
+  seven of the 21 zeros are incidence neighbors? Show no solution
+  until the reader has a reason to try the powers. Use B and Opus.
+- 1. Show the three gain magnitudes 1/8,1/4,1/2 and the reciprocal
+  factors 2,1,1/2. The same true pair magnitude eight measured between
+  two gains of 1/8 or two of 1/2 yields scaled magnitudes 1/8 or 2.
+  Both become 1/2 after the two factors. All corrected rows sum to
+  the same absolute total. How can unknown factors be fitted even
+  with zeros? Use B–C. The observed entries here have already been
+  multiplied by 1183.
+- 2. Draw the two steps i,j,k with edges in S. Label a calibration
+  perturbation u. Subtract the two edge sums to obtain u_i−u_k.
+  Every distinct pair has at least eight such walks, so uniformly
+  small edge sums force a centered perturbation to be small. Pair
+  that inequality with the sorted corrected values and the rule for
+  cutting large gaps. Show a true class remaining inside one band
+  as distinct bands merge. Use B–D. Why are fused bands enough?
+- 3. Use the 28-valent color X=A_1+A_9 from the cover. Make three
+  columns for 9,10,12 and show one occupied slot moving cyclically
+  with each binary square. The A_1 part is identical in X⁴ and X⁸.
+  Adding those rows modulo two cancels it, leaving 9 and 12.
+  Square once more to get 9 and 10. Intersect supports to keep 9.
+  Label matrix powers and support intersection separately. What
+  identifies the seven lost neighbors? Use D.
+- 4. Return to ordinary path counts. In the exact source row for
+  A_9² mark the off-diagonal counts 0,4,2,2,1,4 and the valencies
+  7,14,14,14,14,14. The count zero recovers the seven neighbors.
+  Now collapse 9,10,12 into one magnitude as in the second control.
+  The other two colors give S. Count eight in S² separates 9 and 10
+  from 12. Refer to E for the signed-sum restriction on all remaining
+  coincidences. Why does a recovered relation calibrate the channels?
+- 5. Show that the 78 recovered neighborhoods give the rows of
+  incidence by the imported [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code theorem and template]].
+  The labelling is determined modulo the stated group. On an S edge
+  signs multiply with a minus sign. Propagate them on a schematic
+  tree, then reverse every sign together. The signed row sum is
+  −154 times the unknown squared scale in both orientations. Use
+  F to extract the scale and read the four weights from the corrected
+  relation values. Which measurement breaks the remaining symmetry?
+- 6. Show pairs unchanged and distinct triples reversed. Use the
+  constant centered total to give the signed sum 2376/169 after
+  division by the gains. Place factors γ² and γ³ against N^{-1/2}
+  noise. This gives the exponents four and six, with H supplying the
+  lower bounds. Finally transfer h/13 between the two orbit masses
+  as in Opus. Two exact zeros open while the N-draw laws differ by
+  at most Nh/13 in total variation. Recovering the geometry does
+  not require classifying exact zeros.
+
+* Verification still needed
+:PROPERTIES:
+:ID: org:01a26e83-6742-7461-9e61-c1c2660bc9e2
+:ADDED: [2026-12-13 Sun 01:27]
+:END:
+
+Follow [[file:../visual-proof-design.md][White Atlas]]. Keep this provisional plan private. No approved
+title, abstract, public destination or manuscript baseline exists.
+Reconcile any future plates with the approved opening. Mark schematic
+paths and bands explicitly. Distinguish the imported finite geometry
+from the new deductions and conservative sample bounds. Inspect every
+page in color and grayscale, check typography, metadata, arithmetic
+and navigation, then generate the accordion from the final PDF and
+verify desktop and mobile links. Obtain a fresh retelling of the
+binary cancellation and the ordinary path count before release.
