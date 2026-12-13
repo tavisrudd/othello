@@ -1,0 +1,101 @@
+#+title: private-multisampling · 13 December 2026 · assembled review and handoff
+
+* Outcome
+:PROPERTIES:
+:ID: org:01a27122-10e6-70bf-af5a-e972e6f866cb
+:ADDED: [2026-12-13 Sun 13:39]
+:END:
+
+[[file:private-multisampling.pdf][Private manuscript]] · [[file:private-multisampling.tex][source]] · [[file:2026-12-13-charter.org][approved scope]] · [[file:multi-guide.org][plate plan]].
+db8381658 passes both manuscript reads after minor revision.
+The approved comparison is between knowing the categorical law
+and having n iid observations. Protect the entire input, score
+the joint law after averaging. No software change or timing claim.
+
+- [[file:band.tex][§2]] uses Asoodeh's projection and binary program. [[file:2026-12-13-three.org][Three outputs]]
+  instantiate a change in the binding constraint.
+- [[file:known.tex][§3]] proves Theorem 1.3 and the positive constant saved over
+  normalized maximum likelihood. See [[file:2026-12-13-transition.org][the fixed-error derivation]].
+- [[file:profile.tex][§4]] proves Theorem 1.1. Conditioning on counts separates
+  the arbitrary release kernel from the Gaussian posterior error.
+  [[file:2026-12-13-profile.org][The boundary reserve]] includes n below N when their ratio tends to one.
+- [[file:shells.tex][§5]] proves Theorem 1.2 by saturation, analyticity and tails.
+  [[file:2026-12-13-shell-sources.org][The truncation proof]] controls how many intervals suffice.
+- [[file:premium.tex][§6]] proves Theorem 1.4. [[file:2026-12-13-gaussian-gap.org][Smoothing a corner]] gives matching
+  bounds. [[file:2026-12-13-budget.org][Inversion]] prices the optimal private sampler.
+- [[file:radial.tex][§7]] bounds the Gaussian optimum and the best ball by [[file:2026-12-13-radial-lp.org][finite grids]].
+  No computed instance or guarantee for a fixed release length.
+
+[[file:multi-sources.org][Attribution and locators]] · Zero of thirteen works read at full
+text depth. Thirteen partial. For the added author names I checked
+the six indicated cached first-page bylines. Sol checked Asoodeh
+v1 lines 1317–1332, 1473–1496 and 1527–1538. Terra checked Zhang
+after Lemma 6 and Dytso Theorem 2 and Lemma 4. No priority verdict.
+
+* Referees and dispositions
+:PROPERTIES:
+:ID: org:01a27122-10e6-70bf-af5a-e9713086aec0
+:ADDED: [2026-12-13 Sun 13:39]
+:END:
+
+Two fresh Astra referees received only the manuscript at ca4e1cdae,
+all seven inputs, rendered PDF and editorial role prompts. Both
+first inferred the sample premium, cap before smoothing and shell
+transition for private sampling and statistical readers. Both
+returned journal reports recommending minor revision. Calibration
+against the charter and comparison records confirmed the primary
+information theory readership and no change of scope.
+
+1. Mathematics · The reader verified the binary switch, Fisher
+   normalization, compact test bound without amplifying omitted
+   inputs, uniform hypergeometric envelope and C=1 limit, uniqueness
+   beyond radial inputs, Jensen count, translated deficit estimate,
+   inversion and directions of the finite grid enclosures. No
+   major issue. M1 accepted. Take a compact-neighborhood supremum
+   of the varying second difference bound. M2 accepted. Describe
+   Ouimet as a bounded-ratio experiment comparison.
+2. Literary · Structure, spine, clarity, precision and economy 8,
+   elegance and surprise 9, rhythm 7. Keep the repeated server,
+   profile interpretation and tail contradiction. Move deletion
+   beside the privacy definition. Retain the binary verification
+   beside its projection and the zero count beside analyticity as
+   both readers agreed after calibration. Distinguish the coding
+   results by domain. Reserve G for Gaussian noise in Lemma 3.2.
+   Retain locally defined T in separate sections. Supply the
+   missing given names from the cached bylines.
+3. Both referees validated the revised hunks at db8381658. No
+   regressions or further requests. The four results fit on page 2.
+   Neither referee independently certified the external literature.
+
+* Validation and next step
+:PROPERTIES:
+:ID: org:01a27122-10e6-70bf-af5a-e9707d134458
+:ADDED: [2026-12-13 Sun 13:39]
+:END:
+
+Run pdfLaTeX from notes/C1510 with TeX Live 2025, environment
+SOURCE_DATE_EPOCH=1797206400, three passes on private-multisampling.tex
+with -halt-on-error -interaction=nonstopmode and an empty output
+directory. Inspected both page montages. 17 pages before and after,
+no box or reference warnings. Poppler layout word counts including
+equations 9161 to 9254, about 1% growth. Revised PDF SHA-256
+=c1d75407210d78092cfc92c7c87bd7aaa70ffa37276d3a9d152fca8421fbc88e=.
+Private draft. Release checks on standard blocks, public README,
+mirror and destination remain separate under [[file:../C1480/index.org][C1480]].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27122-10e6-70bf-af5a-e96f10633a95
+:ADDED: [2026-12-13 Sun 13:39]
+:END:
+
+The ej and tt pass asked why smooth noise could compete with the
+shell optimum. The [[file:2026-12-13-high-accuracy.org][high-accuracy calculation]] at c88657709 received
+a separate directed mathematical check. For fixed C above one
+the input TV distance to the Gaussian control tends to 1−2^(−d/2)
+after normalization, even though the two outputs approach one
+another in TV. At C=1 the optimal radius instead shrinks to zero.
+The two asymptotic budget premiums are different. No joint limit
+as C approaches one with the error. Keep this new result in the
+private report outside the approved manuscript. The question came
+directly from the planned comparison with [[file:2026-12-13-two-routes.org][the smooth control]].

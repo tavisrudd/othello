@@ -48,7 +48,8 @@ Tavis approved two distinct papers on 13 December. Work in this order.
    illustrate the cost of imposing independence.
 2. [[file:2026-12-13-charter.org][private-multisampling · approved brief]] · How does joint accuracy
    change when a private sampler sees a sample instead of a law?
-   Read [[*Proportional sampling · proof and review map][the updated proof and review map]] before assembly.
+   [[file:private-multisampling.pdf][Assembled PDF]] · [[file:2026-12-13-multi-review.org][referee dispositions]] · [[file:multi-sources.org][attribution map]] · [[file:multi-guide.org][plate plan]].
+   Keep [[file:2026-12-13-high-accuracy.org][the separately checked high-accuracy result]] private.
 
 * TODO Develop ordered-reconstruction from the missing-sign decoder
 :PROPERTIES:
