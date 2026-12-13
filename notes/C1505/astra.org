@@ -1,0 +1,130 @@
+#+title: Astra cold referee report on the equal-mass seven-token example
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64dba6059645
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+I read notes/C1505/unit.org at 18ce9e4ba in full. The title and opening
+model suggest readers in streaming algorithms and attention compression.
+How much does irreversible retention cost when one token determines which
+evidence matters? The opening list gives the answer. Five originals suffice
+offline. With the informative token last, certainty costs a sixth slot and
+five slots buy success 2/3. Under uniform shuffling, five slots buy 20/21
+even for a deterministic rule.
+
+The witness section allows either of two whole labels to disappear. The
+three-query section forces both signs of the remaining label. The last
+section turns that asymmetry into an exact game. The opening limits the
+result to final, query-independent reweighting of retained originals with
+uniform error over a scalar interval. Auxiliary memory is unrestricted.
+The evidence is an elementary proof for this family.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64da1891cf72
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+The strongest feature is the separation with equal input masses together
+with a matching strategy that uses the permutation itself. The construction
+isolates the cost of losing access to a token even when its identity can be
+remembered. It gives no lower bound on memory bits or on methods allowed to
+synthesize values. The comparison to notes/C1494/2026-12-13-seven.org is
+accurate. Its model uses mass 18, different vectors, radius log 2 and error
+1/240. I checked that comparison only. No external result is needed for
+the proof. I assessed the source as a research note, with no venue, charter,
+rendered copy or priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64d975934789
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+1. Before scaling, the largest squared norm is 761 and the largest
+   squared distance within one input is 800, attained at c and e_1.
+   Scaling the error back gives 32/8000 = 1/250. The endpoint sum
+   6/5 + 5/6 = 61/30 gives midpoint 121/60 and radius 1/60.
+2. The coordinates of c sum to one. Thus the denominator perturbation
+   is exactly rho times (s-t), and the numerator changes by that scalar
+   times c. Both proposed special masses are positive. The only zeros
+   are the intended pair in each case. Subtraction gives the displayed
+   difference with squared vector norm 59² + 58² + 1 = 6846.
+   The perturbed denominator is at least 7 - 1/1140 > 6, and the
+   displayed bound is 5063/1436400 < 1/250. The interior midpoint
+   has two preimages by evenness and strict increase on positive queries.
+3. At zero, 22/7 - 1/250 exceeds 1 + 19/9. For a positive one-sign
+   numerator the endpoint ratio in the favored direction is at least
+   (36/25)(5+w)/6 divided by ((6-w)/5), increasing in w and equal
+   to 276/265 at 1/9. Both tests are linear contractions, the second
+   with norm sqrt(761)/39. Each gives t/(1+3t) = 61/213 at the ends.
+   Hence the tested outputs are positive and their ratio is at most
+   507/493, strictly below 276/265. Disjoint supports force four
+   distinct ordinary tokens in addition to c. Only the label detected
+   by f needs to be present as a complete pair for this argument.
+4. Couple the three endings using a common ordinary order and policy
+   tape. At least one ordinary sign is absent after six arrivals. Its
+   label is compulsory for one cyclic choice. Thus the three success
+   indicators sum to at most two, giving mean at most 2/3 after averaging
+   over tapes. Dropping a uniform label attains this for each choice.
+   Six retained originals suffice because the incoming token can trigger
+   eviction before the slot count is tested.
+5. Conditional on last position the same coupling also averages over
+   a common uniform ordinary order. Consequently the minimum over fixed
+   endings of the unconditional success probabilities is bounded by their
+   mean, at most (6 + 2/3)/7 = 20/21. No ending depends on the realized
+   order. At any earlier position all preceding tokens fit, and switching
+   immediately to a witness leaves at most five retained. In last position
+   the first label has conditional probability 2/6 each. Its two signs can
+   be dropped upon processing arrival six. The resulting deterministic
+   policy therefore matches the bound separately for every ending.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64d85c44a9d4
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+The opening list supplies a clear destination. Keep the exact perturbation
+identity and the final first-label rule. The former explains why matching
+at the midpoint controls an interval, and the latter explains why private
+randomness becomes dispensable. The two tests are the hardest transition.
+Their complementary supports are easy to read directly from the formulas.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64d7c7d9fdaa
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+None. All three claims follow under the stated retention convention.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64d68ff1258d
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+- A1 (minor, opening items 2 and 3). The phrase “ending” doubles as a
+  vector choice and a position in the order. A reader might wonder who
+  knows the vector before arrival. Define the ending once as the special
+  vector fixed before play and revealed only on arrival. This also makes
+  clear why the same policy must handle all three choices.
+- A2 (minor, three-query ratio paragraph). “Nonnegative test” alone
+  does not imply that it acts on a weighted average by averaging its
+  evaluations. Specify a linear functional nonnegative on the seven
+  vectors. Both displayed tests already satisfy this condition.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f06-29f9-7247-a892-64d56a4195f4
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+Minor revision for clarity. The example is self-contained, has matching
+bounds and exposes the information constraint economically. Both comments
+are local wording issues. Neither requires a change in the proof or an
+additional experiment.
