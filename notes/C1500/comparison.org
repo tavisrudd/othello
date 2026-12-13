@@ -49,14 +49,17 @@ for a floating point error estimate.
 Here is our deduction from those formulas. Set a=g₀, b=a exp R,
 choose 0<λ<1 by a/b=4λ/(1+λ)² and put
 \[
- c=\frac{2b}{1-\lambda},\qquad T(z)=\frac{z+\lambda c}{c-z}.
+ c=\frac{2b}{1+\lambda},\qquad T(z)=\frac{z-\lambda c}{c-z}.
 \]
-Then T maps [a,b] onto X=[λ,1] and the compactified negative
+Since \(a/c=2\lambda/(1+\lambda)\) and \(b/c=(1+\lambda)/2<1\),
+T takes −∞, 0, a, b to −1, −λ, λ, 1 in order. The derivative
+\(c(1-\lambda)/(c-z)^2\) is positive for z≤b. Thus T maps
+[a,b] onto X=[λ,1] and the compactified negative
 half-line onto Y=[−1,−λ]. Write u=T(g), v=T(−x), C(u,v)=1/(u−v).
 The identity
 \[
  \frac1{g+x}=A(g)B(x)C(u,v),\quad
- A(g)=\frac{c(1+\lambda)}{c-g},\quad B(x)=\frac1{c+x}
+ A(g)=\frac{c(1-\lambda)}{c-g},\quad B(x)=\frac1{c+x}
 \]
 shows why unrestricted total mass causes no difficulty.
 The measure B dμ is finite by 0<F(1)<∞.
@@ -77,7 +80,8 @@ these atoms bounds the error on the entire compact rectangle.
 Theorem 1 gives the reverse inequality. The resulting noiseless
 minimax error for fixed linear sampling is exactly \(Z_m(\lambda)\).
 
-In particular (3.4) gives
+In particular (3.4) gives \(Z_m\le4\widetilde\rho^{-2m}\)
+with \(\log\widetilde\rho=\pi^2/(2\log(4/\lambda))\), so
 \[
  Z_m(\lambda)\le4\exp[-\pi^2m/\log(4/\lambda)],\qquad
  \log(4/\lambda)=R+\log16-2\log(1+\lambda).
