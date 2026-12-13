@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1549
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks how C1543 and earlier results could improve structure discovery in Ergodis Evolve.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c7-4980-7039-adb6-163d03c13096
+:ADDED: [2026-12-13 Sun 12:00]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:00]
+  Note: Assess Evolve proposal ordering, counterexample-guided discovery and exact admission.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1549 — Use approximate evidence to choose where Evolve searches for exact structure
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c7-4980-7039-adb6-163c21779dbf
+:ADDED: [2026-12-13 Sun 12:00]
+:END:
+
+Use approximate evidence to choose where Evolve searches for exact structure
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c7-4980-7039-adb6-163bb3a5bead
+:ADDED: [2026-12-13 Sun 12:00]
+:END:
+
+Private analysis under notes/C1549/. See [[file:../C1543/index.org][the heuristic study]]. No changes to implementations or demos.
+
+* TODO Use approximate evidence to choose where Evolve searches for exact structure
+:PROPERTIES:
+:ID: org:01a270c7-4980-7039-adb6-163a911e734a
+:ADDED: [2026-12-13 Sun 12:00]
+:END:
+
+Separate discovering a representation from choosing among known
+plans. Give a concrete search example, cheap evidence to prioritize
+it, independent acceptance requirements and controls for Opus.
