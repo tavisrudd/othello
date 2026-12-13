@@ -94,7 +94,8 @@ arcosh(1/ε)=L+log(1+√(1−ε²))≥L+1/2. Thus NΔ≥1/(2π²),
 r+1≤NΔ+2 and n+1≥N/2. Substitution in V gives
 log(1/Δ)≤(2π+3)(K+ε)+log(2(1+4π²)), sufficient with K≥1.
 For part 1 take δ=exp(−2^b/16) in U once b is large, since
-2C_δ≤2^b eventually. For part 2 use U with δ/2 in place of δ.
+the coefficient of 2^b in 2C_δ is 6 exp(π/4)/(16π)<1 and the
+remaining term is constant. For part 2 use U with δ/2 in place of δ.
 The budget assumption implies R,L≥200. Writing s=1/R+1/L,
 (1+31/R)(1+6/L)≤1+32s and 1/N≤s. Therefore
 1/N+(1+δ/2)(1+32s)≤1+δ. Rounding the required precision upwards
@@ -435,10 +436,10 @@ min(1,4/(δ v_j)). Combining with the kernel comparison and D_t≥0,
 \]
 Each unit interval [l,l+1) contains at most two v_j counted with
 multiplicity. The first interval costs at most 3 exp(π/4).
-For the others take b=ceil(4/δ) and sum
+For the others take q=ceil(4/δ) and sum
 \[
  \sum_{l\ge1}\frac1l\min(1,4/(\delta l))
- \le 1+\log b+4/(\delta b)\le 2+\log(5/\delta).
+ \le 1+\log q+4/(\delta q)\le 2+\log(5/\delta).
 \]
 This proves Σ_j |a_j(t)|k(u_j)≤C_δ k(t). Again integrate against μ.
 The input errors thus contribute at most C_δ η relatively. On-grid
