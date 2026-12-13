@@ -1,9 +1,8 @@
 #+title: C1467 — Which fields admit certificates, and how often?
 #+date: 2026-12-12
 
-Proposed for Tavis Rudd. Private research dossier through f0154fad8.
-New companion proposed under =sym5-griffiths-certificates=. No paper
-directory, baseline PDF, new DOI or author approval for this split.
+Approved by Tavis Rudd on 12 December 2026. Private research dossier through f0154fad8.
+Prepare =sym5-griffiths-certificates= as a separate local release for a new DOI. No prior PDF.
 The starting texts are the released sym5-griffiths-exceptional and
 sym5-griffiths-level3. No revisions to either are implied.
 
@@ -85,5 +84,4 @@ The [[file:sign-kernel-check.org][genus check]] and [[file:amplification-review.
 A full manuscript still needs an independent cold read. Check original
 imports, reconcile the claim and priority ledger, complete external
 calibration and review the field and height arguments before release.
-Obtain Tavis's decision on standalone scope, title, intended audience
-and DOI before drafting. The grading is an editorial assessment.
+Tavis approved this scope, audience and separate DOI preparation. Title remains editorial. The grading is an editorial assessment.

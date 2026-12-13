@@ -90,4 +90,7 @@ local criterion and prime-ideal density extension await a fresh read. The split 
 
 [[file:2026-12-12-height.org][Size of the conic obstruction]] and [[file:editorial-brief.org][proposed companion scope]].
 The real and triadic places govern cofinite certificate access.
-Keep actual cycle exceptions separate. No new public scope approved.
+Keep actual cycle exceptions separate. Tavis approved the standalone certificate paper and local DOI preparation. The point calculations belong in a later sym5-griffiths-level3 revision.
+
+[[file:complement/2026-12-12-complement.org][Proposed row-1 exclusion]] at =eba03d321= awaits independent review.
+Keep it out of the certificate companion.
