@@ -1,8 +1,7 @@
 #+title: C1521 · Faster Bayesian and variational calculations
 #+date: 2026-12-13
 
-Private research note. A calculation below extends [[file:../C1485/2026-12-13-proof.org::*One covariance action and its lift][C1485]]. It needs
-independent proof review. The comparisons count operations. No run,
+Private research note. A calculation below extends [[file:../C1485/2026-12-13-proof.org::*One covariance action and its lift][C1485]]. See the [[file:astra-fisher.org][independent review]] and [[file:index.org][disposition]]. The comparisons count operations. No run,
 priority claim or change to a release follows.
 
 * Decision
@@ -13,7 +12,8 @@ priority claim or change to a release follows.
 
 1. Test natural gradients for a random set of exactly m items. Once we
    can multiply by its Fisher matrix, marginal variances suffice to
-   precondition a solve to condition number at most 12. This also works
+   precondition a solve to condition number at most 12. The
+   [[file:astra-fisher.org::*Major comments][referee extension]] strengthens the bound to 8. This also works
    with damping. For a few Gaussian aggregate observations, we can
    compute the whole variational objective and gradient without sampling.
    A direct algebraic solve below gives a second route for exact inputs.
@@ -207,6 +207,14 @@ Its gradient is
  C(h-\eta)-\frac1{\sigma^2}\sum_a
  \left[(u_a^\top\mu-y_a)Cu_a+\tfrac12\partial_{u_a}^2\mu\right].
 \]
+The score is \(X-\mu\). The displayed gradient g sums to zero
+by invariance to a common shift of all log weights. The undamped
+natural direction therefore solves \(Cv=g\) modulo additive constants.
+Positive damping changes the metric. Beyond field operations with
+the weights supplied, charge one scalar logarithm for the objective
+and up to n exponentials when converting log weights. Rational bit
+bounds do not include these transcendental evaluations.
+
 The third derivative of \(\log Z\) is symmetric. Evaluate the mean
 circuit at \(b_i(1+t u_{ai}+t^2u_{ai}^2/2)\) modulo \(t^3\).
 The linear coefficient gives \(Cu_a\) and twice the quadratic
@@ -376,17 +384,17 @@ bound gives no lower bound for this fixed K.
 :ADDED: [2026-12-13 Sun 08:23]
 :END:
 
-- Settled in the argument above, pending review. Extreme scores can
+- Checked by the [[file:astra-fisher.org][independent referee]]. Extreme scores can
   make the unscaled Fisher matrix arbitrarily ill-conditioned. In
   scaled coordinates the difficult case is small total variance,
   where the single-swap comparison supplies the missing bound.
   Grouping transfers it even to unequal capacities.
-- Open. Is 12 remotely sharp? Uniform scores give normalized nonzero
+- Open. Is the improved bound 8 sharp? Uniform scores give normalized nonzero
   eigenvalue \(n/(n-1)\) by exchangeability and trace n. For two
   items this gives 2, so the upper endpoint is attained. The proposed
   use does not depend on improving the lower endpoint.
 - Open. A finite precision advantage requires the matched residual
   and objective comparisons above. An inaccurate tiny variance can
   invalidate the certificate. No timing, benchmark or priority
-  conclusion is available. The first independent check should try
-  to break (1), especially the small-T comparison, before coding.
+  conclusion is available. Test finite precision against the
+  matched baselines before making a practical speed claim.

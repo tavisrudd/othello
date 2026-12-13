@@ -42,3 +42,16 @@ Private in notes/C1521/. Provide ranked applications, genuine cost comparisons a
 :END:
 
 Explore our results for Bayesian and variational computational gains. Include exact scope and strongest baseline. No product changes.
+
+[[file:bayes.org][Astra xhigh report]] at f430fe1de · [[file:astra-fisher.org][cold referee]] at a4ae79872.
+Original bound 12 accepted. Applied the quotient-gradient and
+operation-count clarifications. The referee's short proof improves
+the lower endpoint to 1/4. I checked the conditioning step, both
+endpoint polynomials and the cross-pair sum. On the event 01 there
+are m−1 high slots left. Off that event some low item is present.
+The bound w≥μ_i(1−μ_j)/(4t) supplies exactly the missing factor
+in the two-side variance comparison. Use 8 as the sharpened bound
+and keep the introductory 12 proof as an independent fallback.
+This bounds a condition number. It predicts no specific speedup.
+Next test literature on fixed-size sampling covariance and then
+finite-precision products against the same diagonal baseline.
