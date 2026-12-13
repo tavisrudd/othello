@@ -1,0 +1,151 @@
+#+title: Referee report on Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants
+#+subtitle: sym5-griffiths-certificates at 3257afe05 · main.pdf, main.tex and README.md
+
+* First reading and summary
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-2620393e1b04
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+The natural reader is an arithmetic geometer comfortable with Galois
+images, covers and Chebotarev, who may know the Griffiths group problem
+without knowing the author's cycle construction. The opening example
+asks why two imaginary quadratic fields behave differently. The precise
+question is when one can find enough good reductions to make the
+symmetric-fifth argument work for all but finitely many parameters in a
+fixed number field.
+
+The paper gives an exact field criterion for this method, a cofinite
+infinite-dimensionality theorem under that criterion, a height count
+when the method fails, and two limiting prime densities over the rationals.
+The proof separates three decisions. A transposition makes two lines
+available. Ramification and Faltings give independent sheet exchanges
+there. Varying the coefficient prime makes the remaining affine test
+succeed on nearly the whole eligible set. One success invokes [7].
+
+The parameter field F bounds j. The test takes place over k = Q(j)
+and its root fields. The cycle conclusion concerns the algebraic closure
+and the complex numbers with rational coefficients. Failure gives no
+upper bound on the dimension. The density limit varies j within a
+stratum and leaves equality for a fixed j open.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261fbd123595
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+The strongest contribution for me is the match between a necessary
+local condition and an asymptotically attainable upper bound. A positive
+density construction alone would leave unexplained why the two fractions
+differ by a factor of two. Formula (6) answers that question. The graph
+argument shows why even a change of transitive group need not change the
+answer. The final quadratic twist example also earns its place. It shows
+that replacing k by F can introduce an error of the full stated order.
+
+The cycle implication and much of the geometry come from [7] and [8].
+The paper identifies these debts clearly. The missing-sign genus bound
+and the conditional counting argument give this work an independent
+mathematical purpose for a specialist journal.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261e27d8682c
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+I found no gap in the internal argument on this reading. I treated the
+cited geometric, specialization and cycle results as inputs and did not
+independently verify their source papers. My assessment rests especially
+on the following checks.
+
+- On p. 6 the four extra fibres contribute 2ma in total. For genus-zero
+  base and a = 1 this cancels the base term exactly. The two returns
+  contribute at least four more. A translation in an affine return
+  cannot remove the factor three from its order, since its linear image
+  already has that factor. This justifies the genus bound.
+- On pp. 8–9 the degree-four argument works over each fixed k. Using
+  absolute degree four here would lose the number-field theorem.
+- On pp. 10–11 the upper bound survives the infinite union because
+  Lemma 4.1 discards primes independently of the coefficient. The lower
+  bound uses only finite sets. Selecting a root before conditioning on
+  its solvable extension and counting existence afterward handles both
+  dependence and conjugacy. The union bound across lines is sufficient.
+- On pp. 12–13 degree six gives exponent 2d/6. Merely deleting all
+  elements of proper subfields could swamp that estimate. The separate
+  index-two and index-three arguments resolve precisely this problem.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261dce7c1ba6
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+The opening pair of fields, the example j = −216 and the closing family
+through the same point form an unusually effective sequence. Keep all
+three. The README gives a useful entrance for someone bringing a specific
+j. The PDF is strongest where it anticipates a plausible wrong inference,
+especially the distinction between the two symmetric groups on p. 7
+and the explanation of conjugation on p. 11.
+
+The greatest reading cost comes on a second pass. A reader trying to
+cite the field criterion must reconstruct where each implication ends.
+The short title of §6 gives little indication of how much is proved
+there. The following changes would make the argument easier to retrieve
+without adding a general introduction to cycles.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261ca872cdce
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+1. Give Theorem 1.2 a short proof guide immediately after its statement.
+   Lemma 2.1 excludes every degree-one place (p. 4). Proposition 2.2
+   handles local solubility (pp. 4–5). Proposition 6.1 and Theorem 6.2
+   lead to the single-root rational bound (pp. 11–12). Theorem 7.1
+   finishes the converse (p. 13). Explain in the guide why the last
+   step is necessary. An F-point supplies witnesses over F, while a
+   failure requires witnesses over Q(j). Give the paragraph beginning
+   at the foot of p. 11 a destination of its own and link to it.
+   The explicit bound 3/(16ℓ[F:Q]) is particularly easy to miss.
+
+2. Sharpen the reading of the two tables on p. 3. The sentence about
+   the partition giving the conic invites the reader to stop at a
+   stable partition. That only gives t. Preserving a cyclic order up
+   to rotation distinguishes the rotations from the full order-eight
+   stabilizer and supplies the second test. Use the first row to show
+   that (34) preserves 12|34 but exchanges 1324 and 1423. Then follow
+   the same (34) into the right table. It fixes lines 1 and 2, each
+   with one fixed lift. The two coins refer to those two lifts on
+   different lines. The table depicts only line 1. This would connect
+   the resolvent to the probability calculation while keeping the two
+   meanings of reversal separate.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261b3ef85ecd
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+1. In the README add a short reading route beside the PDF link. Direct
+   a reader testing j to §1.1 and §2, a reader checking the fractions
+   to §1.3 and (6)–(7), and a reader counting failures to §7. Qualify
+   the last sentence about prime ideals with the projection back to
+   rational primes on p. 12.
+2. On p. 5 introduce the heading's “eight signs” as four triples with
+   one parity constraint each. This reconciles the title immediately
+   with the twelve positions and the two choices used in §1.3.
+3. Define “admissible” at its first use on p. 7 or cite its exact
+   definition. In Corollary 6.3 say which opening exclusions of §4
+   apply to this individual root. A reader using seven cannot simply
+   discard a finite exceptional set.
+4. Label §6.1 as an independent individual-root estimate in the opening
+   roadmap. Its prime seven falls outside (4), and the main proof
+   resumes in §7.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26d87-f0d3-748b-be9e-261aa4ce2af7
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+Minor revision. The arithmetic argument is persuasive on the stated
+inputs, and the examples make the scope memorable. The main revisions
+are local to the opening pages and cross-references. They would let a
+reader distinguish the two covers at first encounter and recover the
+full proof of the field criterion without rereading the paper. I see
+no need for a new theorem or a reorganization of the technical sections.
