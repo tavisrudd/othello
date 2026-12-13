@@ -48,7 +48,8 @@ rounding budget. Including 31/2²⁸ gives less than 1.99 · 10⁻⁶.
 :END:
 
 Rarity matters through disagreement, so replacing every flag by
-its complement costs exactly the same. The same proof works for
+its complement preserves the bound. The same proof requires
+binary labels and exact preparation. It extends to
 any centered input with the same score and grid bounds and minority
 share at most 9/128. Recheck those hypotheses if the data change.
 Keep the nine-record guarantee for arbitrary labels. Minimal support

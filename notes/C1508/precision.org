@@ -159,3 +159,20 @@ in naive final division disappears with remainder doubling. No
 unexplained precision term remains under these contracts. Cost
 and speed of exact construction relative to alternatives remain
 empirical questions. No implementation or timing evidence is claimed.
+
+* Hand control at the neutral slider
+:PROPERTIES:
+:ID: org:01a26fd7-7eb7-705e-a761-c3f23a406250
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+Set u=0. All Horner arguments vanish, so every returned factor
+is exactly one. Let F and D be the sums of the integer weights
+of flagged rows and all rows respectively. Return the nearest
+grid point to F/D with ties to even. Compare its grid index with
+Q times the original fraction q, an integer for both log sizes.
+For m surviving slots before rounding, changing weights costs at
+most m/(2Q) here because the original sum is one. Division adds
+at most 1/(2Q). The grid indices therefore differ by at most
+floor((m+1)/2), hence four steps for eight slots and six for twelve.
+A failure rejects the run. Passing tests one slider setting only.
