@@ -145,3 +145,35 @@ batching. Preserve the order of the prefix updates and the exact
 rational checks in any vectorized comparison. Charge preprocessing,
 precision escalation, table output and any conditional redraw.
 No timing claim. The [[file:../C1480/index.org][release coordinator]] owns export checks.
+
+* Guide validation · 13 December
+:PROPERTIES:
+:ID: org:01a27119-cf35-7105-ac18-7825c6098ee9
+:ADDED: [2026-12-13 Sun 13:30]
+:END:
+
+[[file:visual_proof/ordered.pdf][Seven plates]] · [[file:README.md][private navigation]] · [[file:ordered-guide.org][plate plan]]. Source f9d219ee5
+illustrates manuscript 669bead98. Fresh Astra, reading only the
+guide, recommended acceptance and independently retold the
+path hypothesis, three-row obstruction, asymmetric center,
+two switch orders and full-range asymptotic. Applied both
+clarifications. Plate 6 states the order correction and the
+combined 2η+m/M bound. Plate 7 identifies the minimax radius.
+The ej and tt check used the zero prefix to test the score
+formula. Added the convention A_{−1}=0. No new mystery.
+
+The pinned =make -C notes/C1510/visual_proof check= reproduced the
+PDF and all eight 180 dpi pages exactly. PDF SHA-256
+=8812595ff7f287deddd72727335a6b1ed13ccca225e5782b1e421463ba3c670a=.
+Checked the color and grayscale renderings, numbering, author,
+language, title and all eight internal PDF destinations. The
+prospective github.com/tavisrudd/ordered-reconstruction returned
+HTTP 404 on 13 December. Use internal cover navigation for this
+private draft. Verify the public landing page and replace footers
+before release, then rebuild and repeat the print and link checks.
+
+The repository accordion script converted and verified a private
+staging copy. Local Firefox at 1120 and 390 px loaded every image,
+followed all seven thumbnails with the fold closed and open and
+returned to the strip. C1480 retains public README integration,
+standard blocks, release checks and mirror synchronization.

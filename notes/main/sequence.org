@@ -105,9 +105,9 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Resume [[file:../C1510/index.org][C1510]] with the [[file:../C1510/ordered-guide.org][ordered-reconstruction guide]]. The [[file:../C1510/ordered-reconstruction.pdf][private paper]]
-passed [[file:../C1510/2026-12-13-ordered-review.org][both manuscript reads and revision checks]].
-Then develop [[file:../C1510/2026-12-13-charter.org][private-multisampling]] separately, followed by [[file:../C1511/index.org][C1511]] before the next research test.
+Resume [[file:../C1510/index.org][C1510]] with [[file:../C1510/2026-12-13-charter.org][private-multisampling]] assembly, then [[file:../C1511/index.org][C1511]]. The
+[[file:../C1510/ordered-reconstruction.pdf][ordered-reconstruction manuscript]] and [[file:../C1510/visual_proof/ordered.pdf][seven-plate guide]] passed
+[[file:../C1510/2026-12-13-ordered-review.org][private review]]. C1480 owns public integration and landing links.
 [[file:../C1509/2026-12-13-review.org::*Release reads and disposition · 13 December][C1509 passed editorial review]]. [[file:../C1480/index.org][C1480]] owns the coordinated export.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and

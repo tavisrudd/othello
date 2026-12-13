@@ -42,8 +42,8 @@ Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the
 Tavis approved two distinct papers on 13 December. Work in this order.
 1. [[file:ordered-brief.org][ordered-reconstruction · brief]] · Which one law works best when the
    setting is unknown? [[file:ordered-reconstruction.tex][Source]] · [[file:ordered-reconstruction.pdf][private assembly]] · [[file:ordered-sources.org][source audit]].
-   [[file:2026-12-13-ordered-review.org][Cold reports and revision checks passed]] at 669bead98. Next produce
-   the [[file:ordered-guide.org][seven-plate guide]] and obtain a separate visual read.
+   [[file:2026-12-13-ordered-review.org][Cold reports and revision checks passed]] at 669bead98. See
+   the [[file:visual_proof/ordered.pdf][seven-plate guide]] and [[file:2026-12-13-ordered-review.org::*Guide validation · 13 December][visual read and replay]].
    The general path theorem comes first. Three missing signs
    illustrate the cost of imposing independence.
 2. [[file:2026-12-13-charter.org][private-multisampling · approved brief]] · How does joint accuracy
