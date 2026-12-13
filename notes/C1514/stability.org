@@ -3,16 +3,17 @@
 
 Private post-export proof for [[file:index.org][surviving-block-loss]]. Fix $q$ and
 $b\ge2$. Write $m=2N_b-1$, $\rho=2b/m$, $N_i=(q^i-1)/(q-1)$.
-Call a family of nonzero spaces of dimension at most $b$ a shared
+Call an indexed family of nonzero spaces of dimension at most $b$ a shared
 cover of a $t$-space if it covers all points and each member meets
-another on points. Cost is total dimension. Let $C(t)$ be its
+another on points. Repetitions are allowed. Cost is total dimension. Let $C(t)$ be its
 minimum cost and $R(t)$ the least rank of a minimal robust list
 with $\tau=t$. For sufficiently large $t$ we prove
 \[
                    R(t)=C(t)-t.
 \]
-This also gives the least rank forcing width at least $t$ in
-some order or in every order. The defect $R(t)+t-\rho N_t$
+This is also the least rank of a minimal robust list whose minimum
+path width is at least $t$, whether required in some order or in
+every order. The defect $R(t)+t-\rho N_t$
 is eventually periodic with least period the smallest positive
 $L$ with $m\mid N_L$. The constants may be enormous. This is
 an existence result, not a finite classification of the offsets.
@@ -37,7 +38,8 @@ constant follows by lifting a fixed seed per residue and absorbing
 the finitely many small cases. The rest of the reduction needs
 only this constant, not the character construction itself.
 
-Take a minimizing list, put $r=R(t)$ and choose the minimal
+More generally take any minimal robust list with $\tau=t$,
+$r+t\le\rho N_t+D$ and choose the minimal
 restriction $H$ of dimension $h$ still requiring $t$ coordinates.
 Write $T_i=S_i\cap H$. They span $H$ and $h\ge t$. Any nonzero
 form on $H$ is nonzero on at least $q^{t-1}$ distinct represented points.
@@ -100,8 +102,8 @@ point of $V$, or projection from an omitted point would save one
 coordinate. With $A=0$ the preceding bound gives at most
 $N_t+(D+J)/\rho$ distinct points upstairs. Thus only boundedly
 many projective points downstairs have more than one lift among
-the represented points. Call these bad. The total number of
-distinct lifts above bad points is also bounded.
+the represented points. Call these bad. If the point excess over $N_t$ is $e$, there are
+at most $e$ bad points and at most $2e$ distinct lifts above them.
 
 Off the union $B_0$ of the bad vector lines and zero, write $s(x)$
 for the unique represented vector over $x$. This section is
@@ -199,3 +201,62 @@ for composite $m$. Counting degree instead is conservative.
 The shifts omitted from the summation cost at most their count.
 No absence claim or survey of related constructions. Check the
 primary edition and related design literature before paper use.
+
+* Stronger quantitative stability · a forest instead of moments
+:PROPERTIES:
+:ID: org:01a271d4-757b-7210-b86c-bb289600c083
+:ADDED: [2026-12-13 Sun 16:54]
+:END:
+
+The following replaces the bounded-excess argument and makes
+the stability statement independent of the partition construction
+and its external input. Fix any minimal list with $\tau=t>b$,
+put $\delta=r+t-\rho N_t$ and $c=h-t$. Then
+\[
+ \left\lfloor\frac{c}{2b-1}\right\rfloor\le\delta,\qquad
+ e\le(\delta+c)/\rho .
+\]
+Indeed let $z=\lfloor c/(2b-1)\rfloor$. The intersection graph of
+the original blocks has no isolates. A spanning forest therefore
+has at least $h/(2b-1)$ edges. Indeed a component on $n\ge2$
+vertices spans at most $nb-(n-1)\le(2b-1)(n-1)$ dimensions
+by adjoining vertices along a tree. Sum over components. Select $z$ edges. Their two-term addition
+relations are independent by stripping leaves. The restrictions
+of their endpoints span at most $(2b-1)z\le c$ dimensions,
+since the original blocks at each edge share a point.
+
+Start the shared-point proof with that span and adjoin whole
+restricted blocks until codimension $d\le t$ as usual. Let $J$
+index all restrictions contained in the final span $A$, including
+zero restrictions. The original addition kernel has dimension $r$.
+Inside it, the restricted kernel has dimension $r_H$. Its
+intersection with the span of the $z$ relations is supported on
+$J$, hence has dimension at most
+$g=\sum_{i\in J}\dim T_i-\dim A$. Thus $r-r_H+g\ge z$.
+The outside dimension budget is exactly $r_H+d-g\le r+d-z$.
+The same point count and remainder bound as in eq:paired give
+$\rho N_t\le r+t-z$. The second assertion is the outside count
+with $A=0$, using the upper charge only.
+
+In particular put $E_0=(2b\delta+2b-1)/\rho$. Whenever
+\[
+                       8q^2(E_0+1)<q^t
+\]
+we must have $h=t$. To see this, repeat the section argument.
+There are at most $E_0$ bad points. For each of the four
+fixed first vectors in the common-witness step at most
+$q+q^2 E_0$ vectors are forbidden. Their union cannot exhaust
+the space. Choosing translates for additivity excludes at most
+$3(1+(q-1)E_0)$ choices. Choosing one clean plane through any
+good vector has the same slack. Finally $2E_0<q^{t-1}$ makes
+the last support contradiction strict.
+
+Thus for fixed $q,b$ all sufficiently large lists within a fixed
+small positive fraction of the lower bound (in the parameter
+$t$ tending to infinity) already have a whole $t$-space covered
+by their dual blocks. For instance $\delta\le
+\rho q^t/(16q^2(2b))$ suffices for all sufficiently large $t$.
+The conclusion is about the existence of a covered subspace,
+not a partition by the original blocks. The repair argument
+still applies. Retain the cubic moment calculation as an
+independent proof for bounded defect.

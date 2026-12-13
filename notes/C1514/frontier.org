@@ -1,0 +1,265 @@
+#+title: C1514 · Search in the common span of the two sides
+#+date: 2026-12-13
+
+Private algorithm and demo handoff for [[file:index.org][surviving-block-loss]].
+The reference algorithm is [[file:../../papers/surviving-block-loss/selection.tex][selection.tex]] at 429cedb18.
+All counts below are algebraic. No code, timings or priority claims.
+Assume its finite-field model and reject a deficient whole input.
+
+* Two subspaces suffice
+:PROPERTIES:
+:ID: org:01a271d3-a89f-7466-931e-7e07f1c06033
+:ADDED: [2026-12-13 Sun 16:53]
+:END:
+
+After a prefix let $P,S$ be the spans of all offers on the left
+and right, $F=P\cap S$, $d=\dim F$. Thus $P+S=V$. These are
+input properties. A search path chooses a cut $U$ satisfying
+the three equal sums on buys and unchanged on skips. Choose a
+cap $k$ known to admit a minimal optimum. At this layer keep
+\[
+                  U\subseteq A\subseteq F,\quad \dim U\le k
+\]
+and a cost. For the selected prefix span $X$ the invariant is
+\[
+                       X+S=V,\qquad A=X\cap S.
+\]
+Indeed $U\subseteq X$ by induction from the left, and any path
+to zero puts $U$ in the selected suffix span by backward induction.
+Every prefix violating either test is impossible. Initially and
+finally both states are zero. The final invariant forces $X=V$.
+
+Suppose the next block is $W$ and the new remaining span is
+$S'$ so $S=W+S'$. Transitions are as follows.
+
+- Skip only when $A+S'=S$. Set $T=U$, $A'=A\cap S'$.
+- Buy for the full price. Generate each allowed next cut $T$
+  by the three equal sums for $U,W,T$ and the cap. Set
+  $A'=(A+W)\cap S'$.
+- Require $T\subseteq A'$ in either case. Use reduced bases.
+
+For a skip the rank test is equivalent to $X+S'=V$ by intersecting
+$X+S$ with $S$. For a buy $X+W+S'=V$ automatically. A vector
+$x+w$ lying in $S'$ has $x\in S$, giving the stated intersection.
+There is one deterministic update of purchased rank per decision,
+with no branch for a subset of a purchased basis.
+
+* Price compression in the quotient
+:PROPERTIES:
+:ID: org:01a271d3-a89f-7466-931e-7e066c376f1d
+:ADDED: [2026-12-13 Sun 16:53]
+:END:
+
+For an actual continuation let $Y\subseteq S$ be its bought
+span. If it completes one prefix, $Y+P=V$ and $U\subseteq Y$.
+For any prefix at this cut satisfying the invariant,
+\[
+ X+Y=V\iff A+Y=S\iff A+(Y\cap P)=F.
+\]
+The first equivalence uses $X+S=V$, the second uses $Y+P=V$
+and $A\subseteq F$. Thus only complements in $F/U$ matter.
+
+For fixed $U$ of dimension $u$ and fixed $j=\dim(A/U)$ take
+the exterior product of a basis of $A/U$ in common coordinates
+on $F/U$. Keep actual states whose products increase the span
+in nondecreasing cost order. A completing suffix provides a
+$(d-u-j)$-space in $(Y\cap P)/U$ complementary to $A/U$.
+Wedging with a basis of this complement is a linear test nonzero
+on the candidate. If discarded, some retained product of no
+greater cost also passes. The same suffix purchases and cuts work.
+Its later updated intersections need not be those of the discarded
+path. Exact transition algebra ensures the continuation survives
+each feasibility check. Induction through the layers proves
+optimality and permits an infeasibility verdict for a sufficient
+cap. For price replay verify actual predecessors, recompute the
+two spaces and charge, then check cost-filtered containment in
+each quotient wedge space as in [[file:algorithm.org][the original replay audit]].
+
+Consequently a layer has at most
+\[
+ L(d,k)=\sum_{u=0}^{\min(d,k)}{d\brack u}_q\,2^{d-u}
+\]
+labels, and dense pivot storage is at most
+$\sum_u {d\brack u}_q\binom{2(d-u)}{d-u}$ field entries.
+These are Gaussian coefficients in square brackets. The local
+dimension, not the total rank, controls elimination.
+
+* Sweep costs
+:PROPERTIES:
+:ID: org:01a271d3-a89f-7466-931e-7e05e49b7f82
+:ADDED: [2026-12-13 Sun 16:53]
+:END:
+
+Let $p=\max d$ and $\kappa=\min(p,k)$. Using [[file:coordinates.org][the three scans]],
+do each local step in at most $p+b$ coordinates. Merge sorted
+skip and buy streams. Per source label at most
+$1+(b+1)q^{b^2+\kappa b}$ updates suffice by the graph enumeration
+in the paper. For each, forming minors and reducing in a quotient
+of dimension at most $p$ costs at most $4^p$ times a polynomial
+in $p+b,\log q$. Balanced state lookup and sorting contribute
+only polynomial factors in these parameters. Thus after setup
+the sweep costs at most
+\[
+ m L(p,k)(1+(b+1)q^{b^2+\kappa b})4^p
+                      \operatorname{poly}(p+b,\log q)
+\]
+field and indexing operations for $m$ offers with separate price
+arithmetic and witness records. For bounded $q,b$ this gives a
+factor $2^{O(p(1+\min(p,\log(r+1))))}$ per offer. One can
+always use $k=p$ since the canonical intersection path fits.
+If all single losses are feasible each block lies in the sum
+of the adjacent boundaries by the canonical path, so $b\le2p$.
+No optimization over order is assumed.
+
+* A connected example with an exponential separation in retained labels
+:PROPERTIES:
+:ID: org:01a271d3-a89f-7466-931e-7e042e8fb36c
+:ADDED: [2026-12-13 Sun 16:53]
+:END:
+
+Take $n\ge1$ and a binary basis $z,x_1,\ldots,x_n$. For each
+index in order offer two copies of $x_i$ followed by two copies
+of $x_i+z$. Finish with two copies of $z$. All are unit-price
+singletons. The triangles $x_i,x_i+z,z$ and parallel pairs link
+every row, so this is a connected represented matroid.
+Between gadgets the intersection is the line of $z$ once one
+gadget is complete. Inside gadget $i$ it lies in
+$\langle x_i,z\rangle$. Hence $p\le2$ and the new algorithm
+retains at most $4+3\cdot2+1=11$ labels anywhere, at most three
+immediately before the final two offers.
+
+The reference algorithm actually retains $2^{n+1}$ labels at
+cut zero alone immediately before those two offers. Buy every
+gadget, returning to zero on each equal pair by a width-one
+path. The rows span $V$. At every exterior degree all products
+of basis subsets from these rows are legal. Retained products
+span every reachable product by induction, since appending a
+fixed subset is linear on exterior products, a dependent append
+gives zero, and the cut transition is independent of row choice.
+Thus every degree attains its full exterior dimension at this
+state. The count is independent of tie breaks. It describes the
+specific unmodified algorithm, never a lower bound on all solvers.
+
+Even a stronger comparator using full purchased spans, rank
+viability and greedy rank updates but still taking exterior
+products in $V$ can retain many labels. Choose exactly one of
+the two parallel pairs at each index. The $n+1$ choices with
+zero or one shifted pair give independent degree-$n$ products
+at zero cut. Subtracting the unshifted product isolates each
+possible substitution of $z$ for $x_i$. Every choice extends
+by buying the last pair. Each such prefix costs $2n$, the
+least possible for a closed viable prefix since each private
+coordinate needs two purchases. The argument below checks the intermediate pruning steps.
+
+For $n=63$ the input has rank 64 and 254 offers. The original
+$2^{64}$ count is a mathematical prediction. Do not simulate
+that many labels. Use small $n$ for direct replay, then report
+a stopped comparator with its actual stopping rule alongside
+the exact count. A direct baseline also exists. Each private
+coordinate needs at least two offers. Buying one of each type
+per index already works for $n\ge2$, since another intact index
+supplies $z$. Thus the optimum is $2n$ for $n\ge2$. For $n=1$
+buy the three distinct directions for three. Any two purchases
+would leave just one row after a deletion.
+
+** An exact comparator with full prefix spans
+:PROPERTIES:
+:ID: org:01a271d3-a89f-7466-931e-7e03a4c5a556
+:ADDED: [2026-12-13 Sun 16:53]
+:END:
+
+To specify the middle comparator above precisely, retain its
+full span $X$ and use the same price-ordered wedge rule on bases
+of $X$ at fixed $(U,\dim X)$, keeping $X+S=V$ and the cut
+tests. At the end of gadget $i$ every prefix has rank at least
+$i$, since it must project onto all $i$ private coordinates.
+At rank exactly $i$ it is the graph of a linear form into the
+$z$ axis. A viable rank-$i$ prefix has bought exactly one type
+at each coordinate and no other direction. For cut zero the
+chosen pair at each coordinate must be complete by redundancy.
+At the previous gadget boundary the cut must also be zero, since
+the prefix graph misses the line of $z$. Just after the first
+copy of a new chosen type the cut is its line and the rank
+has increased by one. No other type contributes that cut at
+that rank without introducing a second direction at the same
+index. Appending this fresh direction wedges the previous span
+of products injectively. Skipping unused copies and returning
+to zero preserves their span. Before the shifted pair finishes,
+a closed degree-$i$ competitor with no purchase at $i$ can use
+the earlier axes and $z$. Its product has no $x_i$, whereas
+every term from a completed unshifted pair contains $x_i$.
+These two exterior summands are disjoint. At the gadget boundary
+a competitor missing $x_i$ fails viability. Thus inductively all degree-$i$
+products of these graphs are spanned at the boundary. They
+span dimension $i+1$ by the substitutions argument. This gives
+a linear separation per completed gadget even with this stronger
+viability rule. The direct baseline above is still simpler.
+
+* Branch decompositions · the same states on a tree
+:PROPERTIES:
+:ID: org:01a271d4-ebe5-77aa-99e6-6ab1e13ff805
+:ADDED: [2026-12-13 Sun 16:55]
+:END:
+
+A supplied rooted binary tree may have much smaller separators
+than a convenient linear order. At a node let $P$ span all leaves
+below and $S$ all other leaves. Use the same boundary $F=P\cap S$
+and states $(U,A)$. Let $p$ now be the maximum such boundary
+dimension. At a purchased leaf set $U=W$, at a skipped leaf
+set $U=0$. At each fork the two child cuts and parent cut have
+three equal pairwise sums. The root cut is zero.
+
+These conditions ensure redundancy. Each cut lies in the chosen
+span below by induction up the tree and in the chosen span outside
+by induction down. At a purchased leaf this gives exactly the
+required replacement. Conversely, take simultaneous relations
+and use the image of their sum over each subtree. The three
+projections of the local addition triples are onto, giving the
+equal sums. All cuts therefore fit any proved cap on $\tau$,
+truncated to $p$. One can always use $p$. A small cap proved
+only for paths need not transfer at a leaf. For instance take two
+complementary lines $B,C$ in a plane and order $B,B+C,C$.
+The path with internal cuts $B,C$ has width one. A tree leaf
+carrying the whole plane needs dimension two. Use the relation bound,
+not just an improved path cap.
+
+At a leaf with $W\subseteq S$, both choices have $A=U$. If
+$W\not\subseteq S$, even the entire input cannot survive that
+loss. Reject. At a fork use indices 1 and 2 for children and
+write $S$ for the parent's exterior span. Then
+$S_1=P_2+S$, $S_2=P_1+S$, $P=P_1+P_2$.
+The parent rank update is
+\[
+ F_1+F_2=A_1+A_2+F,\qquad A=(A_1+A_2)\cap F .
+\]
+The first equality is required. To verify it, $F\subseteq
+F_1+F_2$ by decomposing an element of $F$ in $P_1+P_2$.
+Each $P_i=X_i+F_i$ by viability. Thus the equality implies
+$X_1+X_2+S=V$. Conversely if this rank test holds, decompose
+$f\in F_1$ as $x_1+x_2+s$. Then $x_1\in S_1$, hence
+$x_1\in A_1$. Also $x_2=f-x_1-s\in S_2$, giving $x_2\in A_2$
+and $s\in F$. The same applies to $F_2$. Taking $f=0$ in
+such a decomposition shows that every purchased sum in $S$
+comes from $A_1+A_2$, proving the second equality.
+
+Enumerate parent cuts of dimension at most $k$ in $A$ by unique
+reduced echelon forms and
+check the three equal sums. Add the child prices. The earlier
+quotient test preserves every successful exterior continuation
+because fixing the child cut fixes its interface with the
+remaining tree. Replace one child at a time and recompute
+ancestor states. This proves optimality by induction.
+
+For supplied local embeddings into $F_1+F_2$, dimension at most
+$2p$, there are at most $L(p,k)^2$ child label pairs per fork
+and at most $L(p,k)$ cut trials per pair. Sort by price and
+eliminate as before. The sweep therefore takes at most
+\[
+ m L(p,k)^3 4^p\operatorname{poly}(p,\log q)
+\]
+field and indexing operations with separate cost arithmetic.
+Local embeddings are computed by ordinary span intersections and
+basis solves at each fork after computing all $P,S$ by two tree
+passes. This polynomial setup can depend on the full rank. No
+claim of an optimal decomposition algorithm, fast setup or a
+comparison with existing branch-width algorithms is implied.
