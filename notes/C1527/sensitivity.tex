@@ -1,0 +1,87 @@
+\subsection{Which way should we move a seat?}\label{sec:sensitivity}
+
+Suppose an audit should represent two groups evenly. A draw can
+meet the budget exactly and still miss that goal. To compare small
+changes in inclusion rates, fix a loss $L(X)$ and write $J(x)$ for
+its expectation under the product-weight law fitted to rates $x$.
+We differentiate this smooth fit at the rates actually achieved.
+Neither rounding the weights nor drawing a sample is part of the
+derivative.
+
+Write $\theta$ for the log weights. Differentiating the normalized
+probabilities gives
+\[
+  \frac{\partial x}{\partial\theta}=C,\qquad
+  \nabla_\theta J=g=\operatorname{Cov}(X,L(X)).
+\]
+Since the indicators sum to $m$, the entries of $g$ sum to zero.
+The bound $C\succeq M$ makes the marginal map locally invertible
+after fixing the sum of the log weights. For a direction $h$ with
+$\sum_i h_i=0$, the induced change in log weights solves
+$C\dot\theta=h$. By symmetry,
+\[
+  \left.\frac{d}{dt}J(x+th)\right|_{t=0}
+       = g^\top\dot\theta=h^\top u,\qquad Cu=g .
+\]
+One solution $u$, determined up to an additive constant, scores
+every proposed transfer. For a linear loss $a^\top X$ take $u=a$
+directly.
+
+\paragraph{Two seats and four records.}
+Give the first group weights $2,2$ and the second $1,1$. The
+first group's count $Y=X_1+X_2$ takes values $0,1,2$ with
+probabilities $(1,8,4)/13$ by summing pair weights. The rates are
+$x=(8,8,5,5)/13$. Take $L=(Y-1)^2$, which charges one whenever
+both seats go to the same group. Its expectation is $5/13$.
+Within-group symmetry makes the first two coordinates of $u$
+equal and the last two equal. Summing the first two equations of
+$Cu=g$ gives
+\[
+ u_1-u_3=\frac{\operatorname{Cov}(Y,L)}{\operatorname{Var}(Y)}
+         =\frac{24/169}{56/169}=\frac37 .
+\]
+Moving expected allocation toward the second group along
+$h=(-1,-1,1,1)/2$ therefore reduces the loss by $3t/7+o(t)$
+for small positive $t$.
+
+\paragraph{An error bound for all transfers.}
+Put $d_i=x_i(1-x_i)$ and $A=D^{-1/2}CD^{-1/2}$ on the orthogonal
+complement of $(\sqrt{d_i})_i$. Run conjugate gradients from zero
+on $Az=D^{-1/2}g$ there. Use $u=D^{-1/2}z$ for the exact solution
+and $u_k=D^{-1/2}z_k$ for its approximation. With exact
+products and exact $g$, after $k\ge1$ steps,
+\[
+ |h^\top(u-u_k)|\le (2k)^{-k}
+       \left(\sum_i h_i^2/d_i\right)^{1/2}
+       \sqrt{\operatorname{Var}(L)} .
+\]
+The full normalized matrix has diagonal one and kills the excluded
+direction. Since the normalized $M$ is the projection onto our
+space, $A-I$ is positive semidefinite with trace $n-(n-1)=1$.
+
+To exploit this trace, write $e_0$ for the initial solution error.
+If nonzero, start Lanczos at $q_1=e_0/\|e_0\|_A$ in the inner product
+$v^\top A w$. This is a proof device. The solver needs only the
+residual. Self-adjointness gives a symmetric tridiagonal compression
+$T$ on the first $k+1$ vectors with positive off-diagonals $\beta_i$.
+Early termination gives an invariant space and an exact solve.
+Otherwise $T-I$ is positive semidefinite with trace at most one,
+as seen by mapping the basis through $A^{1/2}$. Testing on alternating
+signs gives $2\sum_{i=1}^k\beta_i\le1$.
+
+For the leading blocks $T_j$ put $P_j(t)=\det(tI-T_j)$, $P_0=1$.
+Expanding the last row gives
+$P_j=(t-T_{jj})P_{j-1}-\beta_{j-1}^2 P_{j-2}$ for $j\ge2$.
+Starting with $P_1=t-T_{11}$, the Lanczos recurrence thus gives
+$P_k(A)q_1=(\prod_{i=1}^k\beta_i)q_{k+1}$.
+Conjugate gradients minimizes energy error over corrections spanned by
+$Ae_0,\ldots,A^ke_0$ by residual orthogonality. The error polynomial
+$P_k/P_k(0)$ is admissible and $|P_k(0)|\ge1$. Hence the relative
+energy error is at most $\prod_i\beta_i\le(2k)^{-k}$.
+
+Finally $u^\top Cu=\operatorname{Cov}(u^\top X,L)$ implies
+$\|u\|_C\le\sqrt{\operatorname{Var}(L)}$. Apply Cauchy--Schwarz
+to $D^{-1/2}h$ and the transformed error, whose Euclidean norm is
+bounded by its energy norm. This proves the estimate. It assumes
+the covariance with the loss is available and gives no bound on
+roundoff or on the cost of obtaining that covariance.
