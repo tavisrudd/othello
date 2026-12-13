@@ -111,3 +111,6 @@ alias, release placement and any future manuscript remain unapproved.
 [[file:reflection-check.org][Independent factorization check]] of the post-review reflection identity at
 591159291. Accepted for the private example. The scalar and width
 consequences remain separate imports.
+
+[[file:README.md][Private guide and navigation]] · [[file:visual_proof/quarter.pdf][Seven plates]] · [[file:guide.org::*Rendered scope and checks · 2026-12-13][Scope and checks]]
+at b32be902d. A guide review does not substitute for manuscript review.

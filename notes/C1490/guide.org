@@ -82,3 +82,39 @@ Use separate shapes and labels for P and Q in grayscale. Inspect each
 A4 landscape page in color and grayscale. Generate the linked accordion
 from that PDF, check desktop and mobile jumps, and ask a fresh reader
 to explain the coincident arrows and both directions of the tag map.
+
+* Rendered scope and checks · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26eae-c9ac-755c-bff3-80de95615097
+:ADDED: [2026-12-13 Sun 02:14]
+:END:
+
+The private guide at b32be902d follows the power example and the
+n=4m reduction in proof.org at e99c4d7d3. No manuscript, alias or
+public destination approved. Use the private C1490 footer. The guide
+retains the seven-plate sequence with the following adjustments.
+
+- Cover and 1 use the offsets in increasing order. Each modified
+  numerator differs by one, below one thousandth in relative terms.
+- Plate 2 combines the arrows into forward and backward totals. The
+  tangent inset is illustrative, with the half-scale velocity marked.
+- Plate 3 uses the positive Fourier convention in B. It states the
+  stationary phase input and shows the cancellation example in E.
+- Plates 4–5 use the binary encoding and the labelled subset source
+  of A and C. D supplies the padding, shift and odd obstruction.
+  The guide covers the even reduction only.
+- Plates 6–7 keep the six balance matches. The independent private
+  [[file:reflection-check.org][reflection check]] at dc3833eb8 supplies the factorization alongside
+  the prefix recurrence in G. Conditional imports about width and
+  rank, other observables and the odd construction stay in proof.org.
+
+Validation at b32be902d. The isolated Makefile check reproduced the
+eight A4 landscape PDF pages and their 180 dpi PNG set byte for byte.
+Checked title, author, numbering, placement and figures in colour and
+grayscale. The label checker found 14 panel labels on the seven plates.
+The cover also labels its example. The README uses the repository's
+visual_accordion.convert, checked for idempotence. In Firefox on the
+local GFM rendering, all 15 images loaded and seven thumbnail jumps
+and returns worked from both fold states at 1120 and 390 pixels.
+No public footer link or release checks apply to this private draft.
+A fresh guide read is separate from the earlier proof report.
