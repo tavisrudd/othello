@@ -207,7 +207,11 @@ bound is Ω(k)(2k)^(−k) even at its best shift. At fixed k the
 minimum varies continuously with the nodes by compactness, so
 positive probabilities sufficiently close to the limit preserve
 this separation and the interpolation lower estimate to arbitrary
-accuracy. This does not assert the cosine spectrum of the other
+accuracy. Conversely shift to the interior node with j=floor(n/2).
+The product omits its zero factor and is at most c^k times
+|L'(x_j)|. Since |Q'(x_j)|=O(n²) and x_j−x₀ has order n,
+this is O(k)(2k)^(−k). Thus the optimized comparison loses
+exactly order k on the limiting family. This does not assert the cosine spectrum of the other
 example is realizable.
 
 * Mystery ledger · ej and tt
@@ -220,6 +224,6 @@ A near-maximizer has small diagonal variation about the path,
 so the lost last diagonal and the quadratic trace term explain
 1/2 and 3/4 in the correction. Changing the odds polynomial
 and adding a limiting item make both terms attainable. The
-finite-k maximizer beyond k=2 is still unknown here. Neither
+[[file:finite.org][finite-step argument]] also settles the exact supremum at every k. Neither
 rounding nor a practical speed advantage follows from this
 extremal example. Compare trace-class literature before priority.

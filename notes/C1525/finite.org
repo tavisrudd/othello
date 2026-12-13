@@ -5,7 +5,7 @@
 :ID: org:01a27091-d4f2-7453-991b-677a0c8d193a
 :ADDED: [2026-12-13 Sun 11:02]
 :END:
-Let U_k be the supremum of the relative energy norm after k
+For k≥1 let U_k be the supremum of the relative energy norm after k
 exact CG steps for A=I+F, F positive semidefinite with trace
 at most one. Allow all finite dimensions and nonzero initial
 errors. The [[file:sharp.org][Fisher family]] has R_k≤U_k.
@@ -42,7 +42,7 @@ coefficients with alternating signs starting positive. Consequently
 the minimum is the reciprocal of their absolute sum, exactly
 1/S for the logs of these nodes. Any initial error has relative
 energy error at most this by polynomial minimization, while the
-[[file:../C1523/extremes.org::*A matching family from one draw][energy allocation]] supported on these nodes gives equality.
+[[file:../C1523/extremes.org::*A matching family from one draw][energy allocation]] with squared energy fractions |ℓ_i(0)|/S on these nodes gives equality.
 Fewer nodes give zero error. Discarding other eigenvalues preserves
 the budget. Conversely any admissible list is already a diagonal
 matrix in the trace class.
@@ -76,7 +76,20 @@ decrease along dilation. Convexity makes these equations sufficient.
 At any trial point the tangent to S supplies a lower bound on
 its minimum after minimizing that affine function on the feasible
 set. Thus trial values and tangent bounds give opposite bounds
-on U_k. No assertion of a closed elementary expression is needed.
+on U_k when the lower bound is positive. No assertion of a closed elementary expression is needed.
+
+For a saturated trial y and any ν>0 let r=∇S(y)+ν exp(y)
+using only free coordinates. Then at the optimum y_*,
+\[
+ S(y)-\|r\|^2/(2\nu)\le S(y_*)\le S(y),\qquad
+ \|y-y_*\|\le2\|r\|/\nu .
+\]
+Indeed the Lagrangian has Hessian at least νI since the logs
+are nonnegative. Apply the quadratic lower support at y to y_*.
+Both are saturated, so the penalty vanishes at both ends.
+Minimizing the quadratic gives the first bound and its sign
+gives the second. These checks require enclosures of trial
+values and residuals before numerical use.
 
 * A horizontal-line test for one-draw realization
 :PROPERTIES:
@@ -163,6 +176,61 @@ Their values differ strictly. For k≥2 any level strictly between
 f(s_{k−1}) and f(s_k) works. For k=1 choose above the minimum.
 This supplies positive odds for the whole optimizing list, and
 the vanishing extra item proves R_k=U_k for every k.
+
+* What changes with sample size and regularization
+:PROPERTIES:
+:ID: org:01a27093-4508-72fb-8879-5db56453f962
+:ADDED: [2026-12-13 Sun 11:03]
+:END:
+** Other cardinalities
+:PROPERTIES:
+:ID: org:01a27093-4508-72fb-8879-5db482e38201
+:ADDED: [2026-12-13 Sun 11:03]
+:END:
+For an m-draw problem on N items with N≥k+2 and N−m≥k,
+use k+1 active weights realizing the positive excesses above,
+m−1 additional weights ε⁻¹ and N−m−k weights ε. The limiting
+law keeps the large items and chooses one active item. Each
+exceptional indicator (a missing large item or selected tiny
+item) has probability Θ(ε), since replacing one large item
+with an extra active item, or the lone active item with a tiny
+item, is possible. Every joint exception costs O(ε²) by weight
+ratios. Thus the normalized covariance decouples into the
+active block and an identity on the other coordinates. Mixed
+normalized entries are O(√ε), since the unnormalized covariances
+are O(ε) and active variances stay positive. At least one extra
+coordinate is present. Select the k positive excesses and one
+zero excess in the limit and use interpolation as before.
+Complementing gives the same conclusion if m≥k instead.
+Consequently the sharp error holds even at fixed N,m whenever
+N≥k+2 and max(m,N−m)≥k, including half samples for N≥2k
+with the dimension condition. This is a supremum over weights,
+without a uniform bound on their spread.
+
+** A variable trace budget
+:PROPERTIES:
+:ID: org:01a27093-4508-72fb-8879-5db325f0bd2c
+:ADDED: [2026-12-13 Sun 11:03]
+:END:
+For trace budget τ>0 replace one by τ in the convex constraint.
+The nodes now sum to τ in excess coordinates, and H starts with
+u^k−τu^(k−1). The same stationarity proof changes the multiple
+of H in the derivative identity to ku+k+τ. The unsigned areas
+of \(((k+2)u+k+1+\tau)H(u)\) are therefore equal.
+To realize normalized excesses s_i/τ as a one-draw spectrum,
+apply the horizontal-line test in variable u/τ. In terms of u
+the absolute derivative of that test function is a positive
+constant times the preceding unsigned integrand times
+\[
+       \frac{u+\tau}{u^{k+2}((k+2)u+k+1+\tau)}.
+\]
+This multiplier is strictly decreasing, since the logarithmic
+derivative of its numerator is smaller than 1/u. Thus the same
+nested-interval argument works. Scaling the Fisher excess by τ
+realizes the variable-budget supremum. In particular for
+0<τ≤1 the pair (C+αM,(1+α)M) on the quotient gives this
+scaling with α=1/τ−1. This concerns regularization by M.
+It does not assert sharpness for a prescribed identity damping.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
