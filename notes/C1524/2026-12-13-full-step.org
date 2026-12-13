@@ -1,0 +1,236 @@
+#+title: C1524 · A full odds step for box projection · 13 December 2026
+
+* Result and attribution
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-fef34f787ec4
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+Use the [[file:projection.org][fixed-size law and box dual]]. The input is a vector θ of
+base log weights and a feasible box of inclusion rates [l,u]
+strictly inside (0,1) coordinatewise. All laws choose exactly m
+of n items, with 0<m<n. For every n≥3 the iteration below converges
+in log weights modulo constants. For fixed 0<α<1/2 with
+α≤l_i≤u_i≤1−α, the error in log weights contracts by O_α(1/n)
+per pass from the uniform start. Consequently every fixed
+inverse-polynomial dual tolerance n^(−p) takes O_{α,p}(1)
+marginal passes as n grows, for arbitrary finite θ.
+
+This is an exact-real arithmetic result allowing logarithms and
+exponentials. The scalar search has a finite tolerance version.
+There is no uniform word-size, runtime or general boundary claim.
+For equality targets the update is the [[file:comparison.org][prior simultaneous odds rule]]
+without additional rescaling. Do not claim the equality iteration.
+The box formula, rate and their prior status require comparison.
+The [[file:split.org][unbounded one-step KL ratio]] for the full step does not
+contradict contraction in a different metric. The two-item cycle
+is real. At n=2 project the first inclusion probability onto
+[l₁,u₁] intersected with [1−u₂,1−l₂] directly.
+
+* Recompute the odds with one scalar
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-fef248d82a10
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+Let x(β) denote current rates for log weights β. Define
+\[
+ F_i(\beta)=\beta_i-\operatorname{logit}x_i(\beta)
+ =\log\frac{e_m(w_{-i})}{e_{m-1}(w_{-i})},\qquad w=e^\beta .
+\]
+Here F denotes the deleted-coordinate log ratio, separate from
+the convex conjugate in the half-step note. Start with β=0.
+At each pass choose c so
+\[
+ z_i=\operatorname{clip}(\operatorname{sigmoid}(\theta_i-F_i(\beta)-c),
+                                  l_i,u_i),\qquad \sum z_i=m.
+\]
+Use the next log weights and correction
+\[
+ \beta'_i=F_i(\beta)+c+\operatorname{logit}z_i
+ =\operatorname{clip}(\theta_i,F_i(\beta)+c+\operatorname{logit}l_i,
+                                  F_i(\beta)+c+\operatorname{logit}u_i),
+ \quad v'=\beta'-\theta.
+\]
+The auxiliary z need not be the achieved rates. It minimizes
+v'·y over the entire box by the clipping signs. For a singleton
+box z=b, this is β+logit b−logit x up to a constant.
+
+* Why it contracts
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-fef106eec123
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+Choose optimal β*=θ+v* and write x*=x(β*). At this fixed point
+c=0 works and the update returns β*, by the optimality signs.
+Write osc for maximum minus minimum. Put d=F(β)−F(β*).
+The sum condition admits a root between −max d and −min d
+by monotonicity and continuity. At that root β'_i−β_i* lies
+between zero and d_i+c, in either order, since clipping an
+unchanged number to a translated interval is monotone and
+one-Lipschitz in the translation. Consequently
+\[
+        \operatorname{osc}(\beta'-\beta^*)\le\operatorname{osc}d.
+\]
+Any roots give the same z by coordinate monotonicity. Their
+β' differ only by a constant, which does not change the objective
+because z minimizes the penalty's linear form and sums to m.
+
+The [[file:2026-12-13-slow.org::*The exact update averages errors][row formula]] gives ∂_i F_i=0 and nonnegative other derivatives
+summing to one, each at least 1/(R(n−1)) at weight ratio ≤R.
+Thus any two rows share mass at least (n−2)/(R(n−1)).
+Subtract this common part when taking differences of row averages.
+Integrating along the segment from β* to β gives contraction
+factor at most 1−(n−2)/(R(n−1)) in oscillation if R holds along
+the segment. Initially osc(β−β*)=osc β*≤B where
+B=max logit u_i−min logit l_i by the pair odds argument in the
+same note. Induction preserves this bound, so R=exp(2B) works
+throughout. This proves geometric convergence for each instance.
+
+For the aligned root, ‖v'−v*‖∞≤osc d and ‖z−x*‖∞≤osc d/4.
+The dual gap equals the joint KL from the optimum plus v'·(x*−z).
+The last term is at most (v'−v*)·(x*−z) by optimality. The
+covariance Laplacian has norm ≤1/2, so Taylor's bound on KL
+gives total gap at most n(osc d)²/2. This also holds at all
+other exact roots. A separate posterior check is
+\[
+ \Delta(v')\le \sum_i \mathrm{KL}_{\rm Bern}(z_i\Vert x_i(\beta'))
+ \le \tfrac n8\operatorname{osc}(F(\beta')-F(\beta))^2 .
+\]
+Indeed the law with rates z is feasible, and its KL to the
+current law bounds the gap by duality and v'·z=−g(v').
+Use the [[file:projection.org][binary divergence comparison]]. For the last inequality
+the logit differences are F(β')−F(β)−c, straddling zero by the
+equal sums. Binary log-partition curvature is at most 1/4.
+
+* Why rows nearly coincide in dense selection
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-fef0a4fce266
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+Suppose the weight ratio is at most R and
+αn≤m≤(1−α)n. Constants here may depend on α,R, never on n.
+For any vector b in [0,1]^n and any i≠k we claim
+\[
+                  |\partial_b(F_i-F_k)|=O(1/n).
+\]
+This is a uniform bound on differences of averages. It is
+stronger than knowing that individual entries are small.
+
+Fix i,k and let E_j denote the elementary symmetric polynomial
+on the remaining N=n−2 items, with r=m−1. Consider sufficiently
+large n so r and N−r are both of linear size. Write
+\[
+ P=\partial_k F_i=
+ \frac{w_k(E_r^2-E_{r-1}E_{r+1})}
+      {(E_r+w_k E_{r-1})(E_{r+1}+w_k E_r)} .
+\]
+We know P≤R/(n−1). We show |∂_b log P|=O(1).
+After dividing the two denominator factors by E_r, their log
+derivatives are bounded. Indeed ∂_b log E_j is the expected
+b-score of a j-set. Consecutive expectations differ by a number
+in [0,1] since each inclusion probability is nondecreasing in
+the size and their sum increases by one. The monotonicity follows
+from log concavity of the elementary coefficients omitting that
+item, by the positive discriminant expansion in the row formula.
+The two sums use convex combinations of these derivatives and
+the extra term b_k when k is included.
+
+It remains to control the log derivative of
+\[
+          (E_r^2-E_{r-1}E_{r+1})/E_r^2
+                   = E[1/(A+1)] .
+\]
+Here X,Y are independent r-sets from the remaining weighted
+population and A=|X∖Y|. In each monomial of E_r² there are
+2A single factors. The discriminant retains fraction
+1−binom(2A,A−1)/binom(2A,A)=1/(A+1) of its coefficient.
+This proves the identity even for repeated weights.
+
+Condition on X. The mass ratio at A=j+1 versus j is at least
+\[
+             (r-j)(N-r-j)/(R(j+1)^2).
+\]
+Swap an element of X∩Y for one outside X∪Y in Y. Count forward
+and reverse choices and use the weight ratio. For some fixed
+c₀>0 the ratio exceeds two up to 2c₀ n, giving an exponentially
+small probability that A<c₀ n. Also Var A=O(n). Conditional on X
+this follows by pairwise negative covariance in Y for the sum
+on X. The conditional mean is a constant minus a weighted sum
+on X with coefficients in [0,1], so has variance O(n) too.
+
+For independent copies A,A' apply the difference formula for
+variance. When both exceed c₀ n the reciprocal difference is
+at most |A−A'|/(c₀ n)², and otherwise the bounded error costs
+exponentially little (the same tail estimate includes equality).
+Hence Var(1/(A+1))=O(n^(−3)). The derivative of the expectation
+is its covariance with b·(X+Y), of variance O(n) by the same
+negative covariance. Cauchy–Schwarz gives derivative O(1/n).
+Since the expectation is at least 1/(r+1), the log derivative
+is bounded as asserted.
+
+Finally F_i−F_k is the integral of P as log w_k runs from β_i
+to β_k with all the other N weights fixed. Differentiate this
+integral along b. The two endpoint terms are O(1/n). Throughout
+the interval the ratio stays bounded by R. The integrand
+derivative with the integration variable fixed is O(1/n) by
+the preceding argument with b_k=0, and the length is ≤log R.
+This proves the claim.
+
+Subtracting constants and rescaling directions to [0,1] gives
+osc d≤(K_{α,R}/n) osc(β−β*) by integration. For interior box
+endpoints bounded as in the statement, m/n is automatically
+in [α,1−α] and R is fixed. For the finitely many smaller n
+one may increase K. The geometric bound still applies there.
+
+* Finite scalar precision and costs
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-feefaf639a8a
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+For exact roots, after j passes the gap is at most
+\(n B^2(K_{\alpha,R}/n)^{2j}/2\).
+For fixed p>0 any fixed integer j>(p+1)/2 suffices for gap
+≤n^(−p) once n is large enough. This is asymptotic. The proof
+does not give a recommended crossover size.
+
+For finite root tolerance ζ, sort the 2n breakpoints
+θ_i−F_i−logit u_i and θ_i−F_i−logit l_i. Search their values
+by binary search, evaluating the sum at each trial. If no
+breakpoint gives equality, the two adjacent bracketing values
+enclose a nonconstant segment, hence have distance at most B
+since some coordinate varies across it. The outermost values
+already bracket the target, including extreme feasible sums.
+Bisect to distance ζ from a root. This takes
+O(n log n+n log⁺(B/ζ)) arithmetic in addition to a marginal
+pass, charging at least O(n) work, with exact comparisons.
+
+Changing the chosen root by at most ζ changes each output
+coordinate by at most ζ, all changes with the same weak sign.
+This adds at most ζ to the oscillation recurrence and at most
+nζ to the exact-step gap since each subgradient component has
+magnitude ≤1. For large n use R=exp(2B+1), K/n≤1/2 at that
+R, and ζ=n^(−p−2). Induction keeps spread error ≤B+1.
+The jth exact-step oscillation bound before scalar error becomes
+at most B(K/n)^j+2ζ, by the geometric sum. Thus the same fixed j
+suffices. At moderate sizes one may retain the original
+[[file:projection.org][half-step guarantee]] as the fallback. These arithmetic counts
+do not address finite precision of computed marginals.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27076-2d4d-7345-891b-feee27dee321
+:ADDED: [2026-12-13 Sun 10:32]
+:END:
+
+The apparent conflict with the full-step KL counterexample is
+settled by the error metric, initialization, box assumptions
+and n=2 exception. The dense gain comes from cancellation
+between two deleted-coordinate influences. It survives unequal
+bounds and arbitrary base spread. The [[file:2026-12-13-slow.org][cyclic barrier]] uses the same
+box family, with a different natural start. Compare equal starts
+as well. Finite constants, numerical robustness, prior rate
+theorems and end-to-end timing remain open.
