@@ -1,0 +1,55 @@
+#+title: C1472 — Manuscript review and revision
+#+date: 2026-12-12
+
+* Frozen readings
+:PROPERTIES:
+:ID: org:01a26dcc-52af-759d-86e2-496a42a41857
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+The first assembled =projective-nine-signs= is =d62689978=, 13 pages.
+The mathematical reader received that revision before seeing the
+[[file:editorial-brief.org][brief]]. The literary reader received =79eeae08e= independently.
+The earlier [[file:combined-referee.org][review of the component arguments]] predates the manuscript.
+
+* Changes before referee disposition
+:PROPERTIES:
+:ID: org:01a26dcc-52af-759d-86e2-4969e74f250f
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+1. The first draft incorporates the specialization repair in Lemma 2.4.
+   Distinct positions and nonzero values suffice. We keep labels even
+   when two evaluated radicals coincide. An element fixing the residues
+   cannot permute positions or negate a labelled nonzero value.
+2. At =6fa6f1075= the smaller subgroup example explains the danger of
+   testing only maximal subgroups. The incidence argument credits the
+   trigonal construction and states how the branch data differ.
+3. At =79eeae08e= §5 identifies both progression points in
+   Knaf–Selder–Spindler and both tabulated ranks. See [[file:rank-comparison.org][comparison]]
+   and [[file:2026-12-12-audit.org][ledger R]]. No separate novelty assertion for the rank calculation.
+   Counting whitespace-separated source tokens in main.tex before the
+   disclosure plus geometry.tex gives 6372 to 6559 (+2.9%). Both
+   versions have 13 pages. The independent rebuild passed with
+   =make -C papers/projective-nine-signs update check=.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26dcc-52af-759d-86e2-49684d27df23
+:ADDED: [2026-12-12 Sat 22:07]
+:END:
+
+- Why can a four-choice cover detect a loss without furnishing a
+  rational position? In the assignment case the incidence divisor
+  descends as a whole. The reverse correspondence composed with the
+  forward one induces doubling on degree-zero classes. This settles
+  nonconstancy and avoids any need to select a rational lift.
+- Can the prime law still see a drop when its uniform-sign argument
+  fails? Yes. Among completely split primes of the base field the
+  all-square event is complete splitting upstairs. Chebotarev gives
+  the reciprocal relative degree for every allowed parameter. This
+  ej + tt check added the last paragraph of §7 at =6fa6f1075=.
+- Which exceptional parameters actually occur? The high-genus
+  argument uses Faltings and supplies no effective list. That question
+  remains outside this draft. The comparison of equivalent families
+  does not establish priority for the uniform rank classification.

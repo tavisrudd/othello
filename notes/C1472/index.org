@@ -85,3 +85,6 @@ The [[file:../main/sequence.org][deposit order]] prioritizes the audit. Draft ap
 [[file:combined-referee.org][Combined proof review]] at =81b903b76= recommends minor revision.
 Tavis approved drafting on 12 December after this review. Incorporate
 the indexed-specialization repair. No publication approval implied.
+
+- [[file:../../papers/projective-nine-signs/main.pdf][Local manuscript]] · [[file:2026-12-12-draft.org][Review revisions, checks and open limits]]
+- [[file:rank-comparison.org][Equivalent progression points and known ranks]] · [[file:2026-12-12-audit.org][revised ledger R]]
