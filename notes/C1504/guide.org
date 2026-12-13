@@ -1,0 +1,72 @@
+#+title: C1504 · Seven matchings and a square of readings
+#+date: 2026-12-13
+
+* Scope before drawing
+:PROPERTIES:
+:ID: org:01a26efa-52e0-7648-88c3-db3baaf9aa40
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+A private visual proof of [[file:decoder.org][Seven matchings for balanced spectral recovery]]
+at 0d71673f3. Tavis Rudd, December 2026. No public destination,
+manuscript or approved paper charter assumed. Use the question and
+guarantee in the proof as the opening brief. Keep the footer private.
+
+The intended inverse-spectral reader knows traces, binary linear
+algebra and polynomial interpolation. Can fourth traces on labelled
+halves determine the edge signs even when some answers are arbitrary?
+A single inference to remember is that switching the choice within
+two matched pairs and adding four parities leaves exactly a rectangle
+of edges. Four matchings cover the cross rectangles. Three more
+leave only one global ambiguity after switching. The code protects
+these very same rectangles by changing the directions and the base
+of each square.
+
+The scope is all symmetric signings, d≥5 congruent to one modulo
+four, deterministic nonadaptive queries and polynomial decoding.
+Print the two invariances, strict error thresholds and small-order
+caveat on the plates. Omit priority, product and timing claims.
+The formal source uses the fourth-walk count of conference-cut-spectra.
+Reproduce the argument for general signings. No conference hypothesis.
+
+* Plate plan and dependencies
+:PROPERTIES:
+:ID: org:01a26efa-52e0-7648-88c3-db3a15d99164
+:ADDED: [2026-12-13 Sun 03:37]
+:END:
+
+1. Count walks and aligned four-sets. A half with one negative
+   edge changes its reading by three steps of 32. What bit survives?
+   Decoder, What survives rounding.
+2. Switch one star and expand its triangle bits. Count copies of
+   an edge and a wedge to obtain equation (1). Which changes of
+   a half remove unwanted edges? Same section.
+3. At order ten draw the four choices on two pairs, and cancel by
+   incidence. Extend to two binary directions. Decoder, equation (2).
+4. Colour both paths by parity of their edge starts. Match the
+   unused labels. Locate each adjacent rectangle of the cross
+   matrix. Decoder, Why seven suffice.
+5. Sum adjacent rectangles and cancel side terms. Switch away
+   the cross difference. What can still vary inside the groups?
+   Decoder, Why seven suffice.
+6. Identity, cycle, swap. Two identical pentagons survive the first
+   two tests. The swap detects them. Conjugate it for general d
+   and dispose of the last bit by reversal. Same section.
+7. Solve the binary system. Count clean queries and compare with
+   the bit lower bound. Reusing one base can spread an error.
+   Decoder, Question and guarantee and equation (2).
+8. Build a binary linear code of linear length, then correct
+   symbols by polynomial equations. Decoder, Redundancy at
+   constant cost per entry.
+9. Put coded directions on the square. Decode rows and columns.
+   Greedily move the bases so distinct entries never share an
+   actual query. Decoder, last two sections.
+10. Concentrate all damage on one matching, compute the sufficient
+    fraction and separate small orders. Decoder, Distinct sets and
+    the error budget.
+
+Use White Atlas print typography as in skewness-k3, the interactive
+reading rhythm of the Clebsch example and the local noise guide,
+and the existing private version of the layout macros. Keep equal
+choices in the same positions. Use fill and outline as well as
+colour. Cost and decoding bounds are analytic.
