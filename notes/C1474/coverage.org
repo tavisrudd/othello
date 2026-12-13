@@ -1,0 +1,58 @@
+#+title: C1474 · Portfolio coverage · 12 December 2026
+
+Catalogue order in [[file:../../papers/summary/ABSTRACTS.md][ABSTRACTS.md]], including its nested computational companion. Each link points to the local abstract. D gives the first deposit number under 10.5281/zenodo. for the hosting repository. P means pending. A means abstract/metadata only, T means partial, with theorem or passage in the report. Each last column is my assessment.
+
+| # | Local paper | Deposit | Read | Use or limiting condition |
+|---+---+---+---+---|
+| 1 | [[file:../../papers/summary/ABSTRACTS.md::21][cubic-stabilization-m1]] | D21909944 | A | Spectral birational obstruction, no map from marked measurements back to a matrix. |
+| 2 | [[file:../../papers/summary/ABSTRACTS.md::35][cubic-stabilization-irrationality]] | D21937491 | A | Toric ranks distinguish a pencil arithmetically. No inverse data model for spectra. |
+| 3 | [[file:../../papers/summary/ABSTRACTS.md::45][cubic-theta-notes]] | D25111798 | A | Working jet reconstruction uses directions and markings absent in scalar moments. |
+| 4 | [[file:../../papers/summary/ABSTRACTS.md::55][cubic-stabilization-m1 / six-axis-cubic-pencil]] | D21909944 | A | Integral cycle saturation supplies no positive mixture parameters. |
+| 5 | [[file:../../papers/summary/ABSTRACTS.md::65][cubic-gluing-resolvent]] | D22051121 | A | Sheets distinguish gluing data after choosing an elliptic axis. Outside the three observation models. |
+| 6 | [[file:../../papers/summary/ABSTRACTS.md::75][cm-divisor-threshold]] | D24785810 | A | Transfer ideals may detect modular dependencies but give no sparse observation design. |
+| 7 | [[file:../../papers/summary/ABSTRACTS.md::87][elliptic-integral-hodge]] | D24770028 | A | Integral generators do not imply statistical model identifiability. |
+| 8 | [[file:../../papers/summary/ABSTRACTS.md::99][blown-up-theta-lattice]] | D22036586 | A | Glue explains loss on rationalization without giving an observable spectral trace. |
+| 9 | [[file:../../papers/summary/ABSTRACTS.md::111][discrepancy-one-flips]] | D21924799 | A | Quantum asymptotics solve normalization. No inverse family specified. |
+| 10 | [[file:../../papers/summary/ABSTRACTS.md::123][hodge-atom-marker-ledger]] | D22036391 | A | Abstract additivity of atom counts discards incidence. |
+| 11 | [[file:../../papers/summary/ABSTRACTS.md::133][cubic-stabilization-m1 / cubic-framed-monodromy]] | D21909944 | A | Formal monodromy counts alone are too coarse to recover a pencil. |
+| 12 | [[file:../../papers/summary/ABSTRACTS.md::145][sym3-griffiths-cofinite]] | D24956773 | A | Isogeny towers separate classes by valuations. No independent thinning model. |
+| 13 | [[file:../../papers/summary/ABSTRACTS.md::155][sym5-fano-selmer]] | D24802772 | A | Local graph tests identify cycle classes using arithmetic transport. |
+| 14 | [[file:../../papers/summary/ABSTRACTS.md::169][sym5-fano-heights]] | D24852206 | A | One height determinant cannot identify its underlying pairing. |
+| 15 | [[file:../../papers/summary/ABSTRACTS.md::181][sym5-fano-family]] | D24882644 | A | Rank persistence is not identifiability of a distribution. |
+| 16 | [[file:../../papers/summary/ABSTRACTS.md::191][sym5-griffiths-tower]] | D24886194 | A | Signed orbits need labelled Galois action. Missing-sum model has no such action. |
+| 17 | [[file:../../papers/summary/ABSTRACTS.md::201][sym5-griffiths-all-depth]] | D24990696 | A | Additional depth certifies independence, not separation from noisy samples. |
+| 18 | [[file:../../papers/summary/ABSTRACTS.md::211][sym5-griffiths-density]] | D24909206 | A | Height density differs from independent sampling of sums. |
+| 19 | [[file:../../papers/summary/ABSTRACTS.md::221][sym5-griffiths-exceptional]] | D24942645 | A | Gonality bounds exceptional specializations without a quantitative inverse map. |
+| 20 | [[file:../../papers/summary/ABSTRACTS.md::231][sym5-griffiths-certificates]] | P | A | Pending, excluded from ranking. |
+| 21 | [[file:../../papers/summary/ABSTRACTS.md::241][sym5-griffiths-level3]] | D24955035 | A | Modular descents use extra arithmetic observations. |
+| 22 | [[file:../../papers/summary/ABSTRACTS.md::251][optimal-selmer-fields]] | D24989955 | A | Coordinate-field optimality assumes a known permutation action. |
+| 23 | [[file:../../papers/summary/ABSTRACTS.md::261][sym5-fano-second-fibre]] | D24886284 | A | Ratio intervals cannot recover finite height coefficients. |
+| 24 | [[file:../../papers/summary/ABSTRACTS.md::271][sym3-bst-comparison]] | D24886220 | A | Precision tests constrain fractions, not latent factors. |
+| 25 | [[file:../../papers/summary/ABSTRACTS.md::283][sunset-order]] | D25128650 | T | Bessel factors for noisy moment recovery and signed thresholds for sparse sums. |
+| 26 | [[file:../../papers/summary/ABSTRACTS.md::293][sunset-monodromy]] | D25133023 | A | Translate pairing already knows cube labels. Unlabelled sums require a different test. |
+| 27 | [[file:../../papers/summary/ABSTRACTS.md::303][sunset-monodromy / sunset-congruence]] | D25133023 | A | Level 48 tests membership, not recovery from eigenvalues. |
+| 28 | [[file:../../papers/summary/ABSTRACTS.md::315][skewness-distribution]] | D25112672 | A | Forward density and moment recurrence do not identify departures from the Gaussian law. |
+| 29 | [[file:../../papers/summary/ABSTRACTS.md::325][skewness-k3]] | D25111167 | A | One central density only fixes a scale with auxiliary geometry. |
+| 30 | [[file:../../papers/summary/ABSTRACTS.md::335][skewness-peaks]] | D25141298 | A | Rare peaks warn against extrapolating moment stability to tail probabilities. |
+| 31 | [[file:../../papers/summary/ABSTRACTS.md::347][clebsch-rigidity]] | D21652793 | A | Full decoder shadow already identifies its exceptional code. |
+| 32 | [[file:../../papers/summary/ABSTRACTS.md::359][clebsch-rigidity / computational companion]] | D21652793 | A | Finite gap between uncovered loci is internal to the classification. |
+| 33 | [[file:../../papers/summary/ABSTRACTS.md::369][clebsch-factorization]] | D21682218 | A | Modular moment cancellation need not give two real probability laws. |
+| 34 | [[file:../../papers/summary/ABSTRACTS.md::383][clebsch-passages]] | D21682516 | T | Existing four-set anchor decoder supplies injectivity, not balanced sampling robustness. |
+| 35 | [[file:../../papers/summary/ABSTRACTS.md::397][chordal-conference-reconstruction]] | D21895531 | A | A residual twofold choice survives reconstruction, analogous to the sign loss in §3. |
+| 36 | [[file:../../papers/summary/ABSTRACTS.md::407][icosahedral-cubic-pencil]] | D25031480 | A | Three presentations at a fixed cubic already refute uniqueness from the cubic alone. |
+| 37 | [[file:../../papers/summary/ABSTRACTS.md::417][conference-cut-spectra]] | D21766748 | T | Purity is a four-uniform induced edge count. Sparse balanced observations in §3. |
+| 38 | [[file:../../papers/summary/ABSTRACTS.md::429][conference-noise-metastability]] | D24986562 | A | Effective six-state rates collapse microscopic phase geometry. |
+| 39 | [[file:../../papers/summary/ABSTRACTS.md::439][clebsch-cubic-phase]] | D22666173 | A | Derivative rank spectra lose the Hessian images. Fourier norm transfer already in C1473. |
+| 40 | [[file:../../papers/summary/ABSTRACTS.md::451][high_weight_grs_cosets]] | D21682070 | A | A minimal decomposition need not be unique. Recovery in the short Vandermonde range is routine. |
+| 41 | [[file:../../papers/summary/ABSTRACTS.md::465][arcs_complete_outside_conic]] | D21682568 | A | Overlap accounting suggests difference counts. It does not correct injected sums. |
+| 42 | [[file:../../papers/summary/ABSTRACTS.md::477][secant_hyperplane_defects]] | D22556907 | A | Hyperplane totals constrain losses given the cap. Inverse realization is missing. |
+| 43 | [[file:../../papers/summary/ABSTRACTS.md::487][integral_secant_arcs]] | D22087680 | A | Integer degree moments bound extremes but generally leave incidence unspecified. |
+| 44 | [[file:../../papers/summary/ABSTRACTS.md::497][q13-passant-code]] | D21783971 | T | Pair table identifies a latent orbit mixture under unknown per-bit channels in §1. |
+| 45 | [[file:../../papers/summary/ABSTRACTS.md::511][symplectic-graph-reconstruction]] | D25136069 | A | Incidence graph reconstruction uses adjacency, stronger than eigenvalues. |
+| 46 | [[file:../../papers/summary/ABSTRACTS.md::521][continuation-graph-rigidity]] | D22651106 | A | A graph determines field operations with large intact cliques, unlike an unlabelled sum sample. |
+| 47 | [[file:../../papers/summary/ABSTRACTS.md::531][m0n-forgetful-rigidity]] | D24607949 | A | Overlap of forgetful fibres is already decoded. Spectra lose the fibres. |
+| 48 | [[file:../../papers/summary/ABSTRACTS.md::545][equivariant-robust-completion]] | D22051736 | A | Frobenius symmetry constrains admissible additions rather than inferring hidden labels. |
+| 49 | [[file:../../papers/summary/ABSTRACTS.md::557][punctured-conic-reconstruction]] | D25141308 | T | Adaptive erasure theorem uses surviving labels, a control for §2. |
+| 50 | [[file:../../papers/summary/ABSTRACTS.md::569][ame_lu]] | D21681857 | A | Reduced operators retain Weyl axes, unlike scalar marginal eigenvalues. |
+| 51 | [[file:../../papers/summary/ABSTRACTS.md::583][mds_css_transversal_groups]] | D21766798 | A | Schur-square deficiency distinguishes gate groups but ignores individual hidden summands. |
+| 52 | [[file:../../papers/summary/ABSTRACTS.md::595][compositional-recovery]] | D22051904 | A | Minimal repair supports assume known linear maps. Unknown mixtures are nonlinear. |

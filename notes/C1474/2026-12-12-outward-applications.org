@@ -1,0 +1,144 @@
+#+title: Which hidden objects survive incomplete observations? · C1474
+#+date: 2026-12-12
+
+* Decisions for parent review
+
+Start with the noisy orbit model. There is a specific reason pair marginals suffice even though the hidden word has 364 possible values. A seven-neighbor relation calibrates 78 channels. The key unsolved test is whether every mixture permits calibration or some give identical observations.
+
+| Overall | Field rank | Target and audience | Result here | Risk of prior overlap / cost to test |
+|---------+------------+---------------------+-------------+--------------------------------------|
+| 1 | Algebraic statistics 1 | Identifiability under unknown binary misclassification, latent structured distributions | Generic inversion from pairs, exact remaining ambiguity | Medium / low |
+| 2 | Additive combinatorics 1 | Robust recovery of a translated Hilbert cube, inverse sumsets | Sharp adversarial threshold and sparse random recovery | Medium / low |
+| 3 | Inverse spectral 1 | Signed operators from randomly selected equal-size compressions | Uniform quadratic query bound with a constant error fraction | Medium-high / low for existence, high for fast decoding |
+| 4 | Algebraic statistics 2 | Random phasors plus anisotropic Gaussian noise, moment varieties and fading models | Sufficient moment order with a sharp two-wave counterexample | High for power sums, medium for anisotropy / low |
+| 5 | Inverse spectral 2 | Efficient interpolation at higher query cost | Polynomial-time noiseless fallback | High / low |
+| 6 | Additive combinatorics 2 | Ordinary dissociation with rare difference collisions | Failure example and a quantitative substitute | High / low |
+
+[[file:coverage.org][52-row coverage table]] uses =papers/summary/ABSTRACTS.md= at =68be0afba=, including the nested =clebsch-rigidity= computational companion. The 51 first-deposit links include working notes. =sym5-griffiths-certificates= is pending. This reuses the inventory read and the complete [[file:../recent-advances-in-math.org][advances briefing]] from C1473. The questions and deductions are separate. Zero research papers read in full for this comparison. T means partial source read at the links below, A means abstract/metadata only for this review. I used theorem statements and published tables as inputs without rerunning their checks. External depths appear below. These are proposed deductions with proofs for review. The overlap estimates are judgments about comparable techniques, without a priority claim.
+
+* 1. Algebraic statistics · learn a mixture and the measuring instruments
+
+** Target and source boundary
+
+In [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code, thm:main]], the unweighted family of 364 minimum supports on 78 points recovers the plane from pair counts. The paper already answers the clean uniform problem. Here the hidden sampling distribution, the coordinate permutation and each error channel are all unknown.
+
+Draw an orbit r with unknown probabilities w=(a,b,c,d), then draw uniformly from its 91 supports. Write X_i for the 78 membership bits. Conditional on X the observations are independent binary variables with
+  E[Y_i | X] = b_i + g_i X_i,
+where both endpoint probabilities lie in [0,1] and g_i≠0. The g_i may have either sign. We get all labelled population pair marginals. No channel replicates or known pure items.
+
+Use the [[file:../../papers/q13-passant-code/passant_code_q13.tex::774][orbit table]] and [[file:../../papers/q13-passant-code/passant_code_q13.tex::578][valencies]]. In relation order 0,1,3,9,10,12 the four rows are
+#+begin_example
+0 2 2 5 0 2
+0 2 2 3 2 2
+4 2 0 2 4 1
+4 0 2 2 1 4
+#+end_example
+Let h be their w-weighted average. Every coordinate has mean p=14/91=2/13. Off the diagonal in relation r the hidden covariance is K_r=(h_r−28/13)/91. Assume K_0≠0 and its absolute value differs from those of the other five relations. These are explicit open conditions, valid at uniform weights where h=(2,1.5,1.5,3,1.75,2.25). Other relations can coincide.
+
+** Inversion
+
+1. Off-diagonal observed covariances C_ij=g_i g_j K_{r(i,j)}. First recover relative magnitudes of all gains. On the graph of nonzero entries form the row sums of log |C_ij|. With A its adjacency matrix and D its degree matrix these sums equal
+   (D+A) log |g| + constant · 1.
+   The latent summand is constant by transitivity. The graph is regular and contains the connected nonbipartite relation A₀. Thus D+A is invertible by its quadratic form Σ_{ij edge}(x_i+x_j)². Center the row sums and solve to obtain u_i=|g_i|/geometric-mean(|g|). When all entries survive one can simply take row products and the 76th root of their ratios.
+2. In |C_ij|/(u_i u_j), the only value appearing seven times per row selects A₀. Every other color has multiplicity divisible by 14. For connectivity use the [[file:../../papers/q13-passant-code/passant_code_q13.tex::666][integral intersection table]]: A₀² reaches relations 9,10,12 and A₀A₉ reaches 1 and 3. The supports of A₀² and A₀³ both contain relation 10, giving an odd closed walk. The product of observed covariance signs around that walk gives sign K₀. Propagate relative gain signs along A₀.
+3. Write g_i=λ s_i u_i with relative signs s_i and λ>0 after a choice of global sign. Divide C_ij by s_i u_i s_j u_j. Every off-diagonal row sum is −λ² p(1−p), since ΣX_i=12 identically. This fixes the scale despite unknown diagonal channel variances.
+4. A₀ is the incidence matrix up to row order. Its binary nullspace gives the code and the full minimum family. Match to the fixed template. Any ambiguity preserves the code and hence lies in PGL(2,13) by the source theorem, so it preserves all four orbits and the six relation labels. Read h from the corrected covariances. Then d=1−h₁/2, c=1−h₃/2 and h₉=2+3a+b, with a+b=1−c−d. Hence w is unique. Finally b_i=E[Y_i]−p g_i.
+
+This gives a generic finite inverse over real probabilities. Positive slopes give uniqueness. If the slopes are unconstrained, reversing them all and adjusting intercepts preserves all pairs whenever probabilities remain admissible. Both choices work for small nonzero slopes near means 1/2. A known orientation at one coordinate resolves this. Alternatively use one nonzero centered third moment on distinct indices. Such a triple exists: summing hidden third moments over ordered distinct triples gives 2·78 p(1−p)(1−2p) by expanding the cube of the centered fixed total. The recovered latent model identifies a usable triple. Channel independence multiplies this moment by the three gains.
+
+** First attack and falsifier
+
+At w=(3,3,2,2)/10 the values are (1.6,1.6,1.6,3.2,1.6,2.2). Seven-fold isolation fails. Yet the unique maximum magnitude selects A₉ and the off-diagonal zeros of A₉² select A₀, so the proof still works. This suggests a finite test on the simplex. Partition by zeros and equal absolute values of the six affine forms. Refine each coloring by counts of length-two paths of each color pair until stable. Any seven-valent cell must be A₀. On failures test actual alternate labelings and weights, since failure of refinement alone does not exhibit two models. A missing gain, tiny covariance separation or correlated observation errors defeats the stated guarantee. There is no finite-sample guarantee here.
+
+The reusable part is the diagonal scaling argument for transitive, fixed-cardinality latent families. The specific orbit and intersection rows supply the remaining uniqueness. Compare the coupled factorization model [I] and the tree ambiguity under bit flips [K]. Neither framework is assumed here.
+
+* 2. Additive combinatorics · how many subset sums can be lost?
+
+[[file:../../papers/sunset-order/sunset-order.tex::1089][sunset-order, eq:recover]] and its [[file:../../papers/sunset-order/sunset-order.tex::1138][greedy inversion]] recover positive masses from the entire distinct signed-square spectrum. Both square roots turn this into a translate of a subset-sum cube with steps twice the masses, even if the largest observation is lost. The following argument addresses the loss itself. It applies to a general translated cube in a torsion-free abelian group with steps recovered up to sign and permutation. For the random theorem sample individual cube vertices independently. Paired erasures from squared observations are dependent and need separate treatment.
+
+Assume signed words Σ ε_i a_i for ε_i in {−1,0,1} are all distinct. This is stronger than ordinary distinct subset sums. Put N=2^n for known n≥2. At a nonzero difference t of support k, the clean difference graph, with unordered edges joining points separated by ±t, is a matching of size N/2^k. Indeed the two endpoints must have the prescribed opposite bits in all k positions and coincide freely elsewhere. A vertex cannot be both types of endpoint.
+
+** A sharp deterministic threshold
+
+Let B be the surviving set with e erasures and i inserted points, M=|B|=N−e+i. For each difference up to sign compute the maximum size of a disjoint matching μ_B(t). Return the differences satisfying
+  μ_B(t) > M/2 − N/8.
+If e+i<N/4 these are exactly the generators. True differences retain at least N/2−e edges. False ones have at most N/4+i because each extra matching edge consumes an insertion. Raw pair counts can charge one spurious point twice. Each graph consists of paths, so matching is elementary.
+
+Sharpness: in a free lattice replace the second basis step b by a+b, keeping a and all other steps. Both lists satisfy the hypothesis. In the first two coordinates the supports {0,a,b,a+b} and {0,a,a+b,2a+b} overlap in three vertices. Their intersection leaves 3N/4 observations compatible with either list. For n≥3 split the two exclusive parts evenly to get the same ambiguity at N/8 replacements. Large-base positive powers realize the same finite configuration on the line (take base 10, so bounded signed digits cannot cancel). For paired signed spectra require central symmetry as well. The shear has different centers, so its sharpness does not automatically transfer to that channel.
+
+** Sparse random data
+
+Keep each vertex independently with probability p. Put L=Np². With L≥C log(n/η), a sufficiently large absolute C and 0<η<1/2, thresholding observed pair counts at 3L/8 succeeds with probability at least 1−η. Expected sample size is O(√(N log(n/η))) at the threshold when feasible. This is a sufficient bound for this decoder.
+
+Each count is binomial with mean L/2^k since edges are disjoint. For k=1 the lower tail is at most exp(−L/64). For k=2,3,4 the upper tails are ≤exp(−L/40) by the multiplicative Chernoff bound, with at most (2n)^k candidate words. For k≥5, the upper bound (8e/(3·2^k))^(3L/8), with e here Euler's number, decays exponentially in kL. Summing against (2n)^k proves the assertion. A union bound over all 3^n differences using only the worst tail would waste a factor of order √(n/log n) in observations.
+
+** Limits and next question
+
+Ordinary dissociation alone cannot guarantee correction of even one erasure. The steps 1,2,4,…,N/2 give [0,N−1]. Increase the largest step by one and only N/2 disappears, with N added. For any distinct-subset-sum list, true shifts still give a perfect matching. If every other shift has matching number ≤N/2−Δ, the same midpoint argument tolerates e+i<Δ. Test the first intermediate family with one relation among signed words. Determine Δ from the overlap of its two edge families. See [G] for complete multisets. [[file:../../papers/punctured-conic-reconstruction/main.tex::396][punctured-conic-reconstruction, thm:erasures]] uses surviving labels to select tests, information absent here.
+
+* 3. Inverse spectral theory · balanced restrictions with adversarial errors
+
+Let S be any real symmetric zero-diagonal ±1 off-diagonal matrix of even order n=2d≥8. On a labelled uniform d-subset Y observe just tr(S[Y]^4), available from absolute local eigenvalues. The [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::431][conference-cut-spectra expansion]] uses only the signing for this trace. After subtracting a constant it is 32 times the count c(Y) of aligned four-sets in Y. In the conference case [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::398][thm:general-exchange-rigidity]] gives the equivalent exchange purity with spacing 32/(n−1)².
+
+The [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::483][complete labelled inverse]] is already in the paper. [[file:../../papers/clebsch-passages/sections/05-conference-operator.tex::798][clebsch-passages, thm:aligned-faithfulness]] already gives quadratic individual four-minor queries. Our device is restricted to half-size sets, reads no individual four-bit test and may report corrupted values.
+
+** A uniform random design
+
+Any two signings inequivalent under switching and global negation give distinct c-functions by full column rank of the inclusion matrix for 4≤d≤n−4 (as used at the expansion) and aligned faithfulness. Their difference is a polynomial of degree ≤4 on the middle Boolean slice. A nonzero degree ≤r function there has support fraction ≥4^(−r) for r≤d. For a nonconstant function choose a transposition that changes it, since transpositions connect the slice. The difference between restrictions 10 and 01 is nonzero of degree ≤r−1 on the smaller middle slice. On every witnessing assignment at least one extension is nonzero. The fraction multiplier is
+  binom(n−2,d−1)/binom(n,d)=d²/(n(n−1))≥1/4.
+Constants start the induction. Only degree and exact arithmetic are needed.
+
+Consequently m independent balanced queries separate every inequivalent pair in at least m/512 positions simultaneously with failure probability at most
+  exp(n(n−1) log 2 − m/2048)
+by the lower Chernoff bound and the number of labelled signing pairs. Thus O(n²+log(1/η)) queries suffice with probability 1−η and fewer than m/1024 arbitrary answer errors are correctable by nearest-word decoding. Round first if the other trace errors are strictly below 16, or purity errors below 16/(n−1)². This covers sampling with replacement. The constants are conservative.
+
+For general signings, counting ≥2^(binom(n,2)−n) classes against ≤1+binom(d,4) possible counts per query gives Ω(n²/log n) tests. This count does not apply to the smaller conference family. At n=10 use the 126 projective cuts and their two known purity values as a check. Forgetting labels makes the two-bin histogram universal there, defeating labelled recovery even in the absence of noise. A calibrated triangle is still needed for global sign.
+
+** A computational fallback
+
+The quadratic design is information-theoretic. For an efficient noiseless test let D=binom(n,4). Draw balanced incidence rows on four-sets until their span has dimension D. At any proper span a nonzero normal gives a nonzero slice polynomial, so the next row increases rank with probability at least 1/256. Expected cost ≤256D. Solve linearly then apply the source anchor decoder. For large n the interesting gap is a polynomial-time decoder at quadratic cost. First test conditioning on the balanced slice by fitting a single unknown vertex after fixing the other signs. The trace constraints then become quadratic in its incident signs. Ordinary interpolation forgets this structure. [H] allows general additive queries, [J] uses a different parameter regime, and [U] learns from principal probabilities with cycle data.
+
+* 4. A second statistical opportunity · radial moments under unknown anisotropy
+
+Take at most n independent uniform planar phasors with squared lengths x_i≥0 (pad by zeros) plus an independent centered Gaussian with covariance eigenvalues v,w. Only moments of squared radius H are available. Orientations are unobservable. The [[file:../../papers/sunset-order/sunset-order.tex::207][sunset-order moment formula]] and [[file:../../papers/sunset-order/sunset-order.tex::227][Bessel product]] give a useful transform, already classical for the pure walk. Write f(u)=Σu^k/(k!)², b_j=[u^j] log f. Average the scalar moment generating function in a uniform direction at argument 2√u. Independence and the double-angle formula give
+  Σ E[H^k]u^k/(k!)² = exp((v+w)u) f(tu²) ∏f(x_i u),   t=(v−w)²/4.
+All b_j are nonzero. With θ=u∂_u and g=θ log f one has θg=u−g², hence the coefficients alternate strictly by induction.
+
+Odd log coefficients of orders 3,5,…,2n+1 give the corresponding power sums of the x_i. [P] Proposition 24 gives uniqueness up to permutation even at collisions. Subtract the recovered contributions at orders one and two to get v+w and t. Thus 2n+1 moments suffice. In the isotropic case n+1 suffice via orders 2 through n+1. The isotropic two-wave moment orders are familiar [T]. This argument is about population identifiability. It does not bound sampling error near collisions.
+
+For n=2 even four moments can fail under anisotropy. Compare x_A=(2^(−1/3),2^(−1/3)) with x_B=(1,0). Their third powers sum to one. Write r=2^(1/3), set
+  t_A−t_B=(r−1)/4,   t_A+t_B=11/(12r).
+Both t values are positive. Since b₂=−1/4 and b₄=−11/192, these choices equalize log coefficients two and four. Choose each trace as 10 minus the sum of its x_i, which permits both covariance eigenvalues to be positive. The first coefficients now agree too, while the fifth differs. Hence five is sharp for two waves. The next test is three waves at order six. A genuine obstruction must match the alternating even-coefficient corrections with a single pair of anisotropies.
+
+* Cross-check against recent advances
+
+All items here are secondary only via the fully read briefing. Each is a comparison, with no imported proof or assumption of the announced status.
+
+- [[file:../recent-advances-in-math.org::383][§2.9.1, tensor cost and adelic comparisons]]. The proposed tensor comparison measures communication and relations among periods. It supplies no real-positive factorization uniqueness. Outward, the pair-identifiable model gives a small constrained tensor example with an explicit ambiguity. Keeping unknown channels puts this ahead of a generic moment reformulation.
+- [[file:../recent-advances-in-math.org::44][§1.2, finite compression and rank–trace]]. Inward inspiration for §3 only. The briefing describes bounding rank from a compressed form. The question here is injectivity of a whole ensemble of compressed traces. A universal average and variance in =conference-cut-spectra= demonstrate why a scalar rank estimate cannot replace the marked data. There is no return implication for zeta zeros.
+- [[file:../recent-advances-in-math.org::165][§1.4, sum-product]], [[file:../recent-advances-in-math.org::240][§2.3, unit distances]] and [[file:../recent-advances-in-math.org::489][§4.2, descent and additive combinatorics]]. None supplies an inverse theorem for incomplete cubes. The unit-distance comparison suggests a useful stress test: unsigned distances in higher dimensions coalesce many directed shifts. Our matching proof requires the shift itself up to sign. The descent application uses extra local conditions. The sum-product item is statement-only in the briefing.
+- [[file:../recent-advances-in-math.org::253][§2.4, packing and code bounds]]. Outward problem inspired by a coding viewpoint: how small a separating family of balanced compressions has positive relative distance? §3 gives a coarse existence result with a structural decoder gap. No unrestricted packing estimate answers the balanced-query restriction.
+
+* Closest comparisons and access
+
+Read the local inventory for the observation type, whether labels survive and the output equivalence. I checked the source passages indicated above, including the adaptive four-set discussion in [[file:../../papers/clebsch-passages/sections/05-conference-operator.tex::986][clebsch-passages]] and the existing moment interpretation in [[file:../../papers/sunset-order/sunset-order.tex::1151][sunset-order]]. No inference of absence in private work or the literature. Web reading was via abstract pages or indexed passages, with no paper files downloaded. The list records positive comparators, not a novelty audit. MathSciNet and forward citation coverage are outside this comparison.
+
+- [I] [[https://arxiv.org/abs/2006.16912v2][Ibrahim–Fu, Recovering Joint Probability of Discrete Random Variables from Pairwise Marginals]], abstract/metadata only, v2. Coupled nonnegative factorization under structural conditions. Our identifiability uses the hidden orbit table, not general rank bounds.
+- [K] [[https://arxiv.org/abs/2006.05601][Katiyar–Shah–Caramanis, Robust Estimation of Tree Structured Ising Models]], abstract/metadata only, June 2020 arXiv posting. Unknown independent flips can leave a tree equivalence class. The fixed-sum row constraint here would fail for general trees.
+- [G] [[https://arxiv.org/abs/2305.11062v2][Glaudo–Kravitz, Reconstructing a set from its subset sums]], abstract/metadata only, v2. Describes equal complete subset-sum multisets in groups without 2-torsion. Our observations are incomplete and our input condition stronger.
+- [H] [[https://arxiv.org/abs/1001.0405][Bshouty–Mazzawi, Optimal Query Complexity for Reconstructing Hypergraphs]], abstract/metadata only, January 2010 posting. Bounded-rank hidden hypergraph recovery by additive queries with complexity depending on edge count. Here a dense four-set family encodes only quadratically many signs.
+- [J] [[https://arxiv.org/abs/1706.03987][Vorob'ev–Mogilnykh–Valyuzhenich, Minimum supports of eigenfunctions of Johnson graphs]], abstract/metadata only via indexed arXiv abstract. The threshold there depends on weight and degree. I used the elementary transposition bound for mixed degrees with weight n/2.
+- [U] [[https://arxiv.org/abs/1703.00539][Urschel–Brunel–Moitra–Rigollet, Learning Determinantal Point Processes with Moments and Cycles]], abstract/metadata only, March 2017 posting. Their sample complexity depends on cycle sparsity. A labelled fourth trace query is a different observation.
+- [P] [[https://doi.org/10.1080/10586458.2022.2061650][Melánová–Sturmfels–Winter, Recovery from Power Sums]], partial via publisher PDF, Proposition 24 and opening proof, nonnegative input and n distinct positive exponents. The power-sum uniqueness step is theirs.
+- [T] [[https://www.mdpi.com/1424-8220/22/3/774][Moment-Based Parameter Estimation for the Γ-Parameterized TWDP Model]], partial via indexed publisher text on envelope moments 2,4,6. The PMC direct text lookup did not return the passage. The circular two-wave estimator is a baseline, not the target of §4.
+
+* Mystery ledger
+
+Closeout (ej + tt). I tested which apparent restrictions were artifacts of the proofs.
+
+1. Paired losses in §2 are settled for n≥3. Change b,c simultaneously to b+a,c−a, leaving a fixed. Total sum and center are unchanged. When the b,c bits agree the two corresponding a-pairs coincide. When they differ their intersection has size one. The full overlap is 3N/4 and is closed under central reversal. Consecutive powers of ten work since the new steps are positive and a signed-word collision would have coefficients of size at most six in the old basis. The lost quarter therefore consists of antipodal pairs. Squaring the signed sums gives exactly the same sharp erasure fraction, even with known largest value. Under independent sampling of squares, edges for support k<n occur in antipodal pairs. Distinct edge pairs use disjoint antipodal vertex classes since the clean graph is a matching preserved by reversal. The count is twice a binomial with N/2^(k+1) trials of probability p². For k=n at most one edge occurs. The sparse bound survives with a larger constant.
+2. The K₀≠0 assumption can be dropped if the seven-valent absolute color is isolated. A₁ always survives since h₁≤2<28/13. From the intersection table A₀A₁ contains A₁, hence A₁² contains A₀ by cyclic trace. Even paths in A₁ therefore connect the whole set, enough for the log system. If A₀ is the zero color, match its template first, then read relative gain signs on A₁ using its known negative covariance. The remaining mystery is genuine observational equivalence on the fusion walls. The specific fused case in §1 is resolved. Enumerate the other color partitions first, before doing statistical experiments.
+3. The crude support constant is sufficient for robust existence in §3. It leaves a logarithmic query gap and a larger computational gap. A fast decoder, or explicit poorly separated pairs forcing the gap, would change the ranking.
+4. The two-wave failure in §4 persists with strictly positive lengths. Replace x_B by ((1−ε³)^(1/3),ε), choose t_A−t_B from the second equation, then t_A+t_B from the fourth. The original difference is nonzero and positivity and the fifth-moment gap persist by continuity. The general sharp truncation under anisotropy remains unresolved.
+
+These are target findings. No incidental work or successor allocation.
