@@ -1,0 +1,75 @@
+\plate{11}{THE CLEAN BASIS}{Can we stop at 35 bits?}
+{Plate 7 requires at least $45-10=35$ clean bits on ten labels. Start with the half $A=\{a_1,\ldots,a_5\}$ and read $f_0=f(A)$.}
+\begin{panel}
+\sub{Fill in the missing row}{exact example}
+Write $U,V$ for the edge bits within the two groups and $C$ for
+the cross edges. Switch to clear the last row and column of $C$
+as on plate 5, using index 5. Also set $U_{12}=0$ by reversing
+all signs and switching $A$ if needed.
+\begin{fig}
+\foreach \j in {1,...,5}{
+ \node at (.76+1.02*\j,5.07) {$b_\j$};
+ \node at (.78,5.12-.87*\j) {$a_\j$};}
+\foreach \j in {1,...,5}\foreach \i in {1,...,4}{
+ \draw[blue,thin] (.25+1.02*\j,4.685-.87*\i) rectangle ++(1.02,.87);
+ \pgfmathtruncatemacro{\v}{(\j==3)*(\i!=2)}
+ \node[blue] at (.76+1.02*\j,5.12-.87*\i) {$\v$};}
+\draw[red,dashed,thick] (1.27,.335) rectangle (6.37,1.14);
+\foreach \j/\v in {1/0,2/0,3/1,4/0,5/0}
+ \node[red] at (.76+1.02*\j,.74) {$\v$};
+\node[blue] at (9.51,4.2) {20 single exchanges};
+\node at (9.51,3.22) {Column 3};
+\node at (9.51,2.45) {$1+0+1+1=1$};
+\draw[red,->] (9.51,1.97)--(9.51,1.24);
+\node[red] at (9.51,.74) {five inferred bits};
+\end{fig}
+\captionline{With only $a_2 b_3$ negative, enter $E_{ik}=f_0+f(A-\{a_i\}+\{b_k\})$. Hide the dashed row. Each column must add to zero.}
+\gap
+Indeed removing $a_i$ loses its degree parity $u_i$ in $U$.
+Adding $b_k$ gains column sum $c_k$ of $C$ except for $C_{ik}$.
+Thus $E_{ik}=u_i+c_k+C_{ik}$. Down a column the degrees cancel
+in pairs and $c_k$ occurs six times. Read the last column and row of $E$.
+\[
+ u_i=E_{i5},\qquad c_k=E_{5k}+u_5,\qquad C_{ik}=E_{ik}+u_i+c_k .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Spend fourteen more readings}{local argument}
+Exchange $a_i,a_j$ for $b_k,b_\ell$. Add the base bit, the
+two single exchanges and this new bit. Plate 3 leaves
+$U_{ij}+V_{k\ell}+C_{i\ell}+C_{jk}$. Both cross bits are known,
+so each new reading compares two internal edges.
+\begin{fig}
+\foreach \x/\lab in {0/V,6/U}{
+ \node at (\x+3,5.04) {$\lab$};
+ \foreach \i in {1,...,4}\foreach \j in {2,...,5}{
+  \ifnum\i<\j
+   \coordinate (edge) at (\x+1.19*\j-1.165,5.18-1.085*\i);
+   \ifnum\x=0
+    \draw[blue,thick] (edge) circle(.392);
+   \else
+    \ifnum\j=5
+     \draw[gold,dashed,thick] (edge) circle(.392);
+    \else\ifnum\j=2
+     \node[secondary] at (edge) {$U_{12}{=}0$};
+    \else\ifnum\numexpr10*\i+\j\relax=13
+     \draw[highlight] (edge)++(-.365,-.365) rectangle ++(.73,.73);
+    \else
+     \draw[blue,thick] (edge) circle(.392);
+    \fi\fi\fi
+   \fi
+   \ifnum\x=0 \node at (edge) {$\i\j$};\else\ifnum\j>2
+    \node at (edge) {$\i\j$};
+   \fi
+  \fi\fi}}
+\end{fig}
+\captionline{Each solid circle costs one double exchange. Remove $a_1,a_2$ to read all ten edges of $V$. Insert $b_1,b_2$ to read the four circled edges of $U$.}
+\gap
+Find the boxed edge. The six edges of $U$ avoiding vertex 5
+sum to $f_0+u_5$. Five are known, so this gives $U_{13}$.
+Each $u_i$ for $i<5$ now fixes one dashed edge $U_{i5}$.
+\[
+                     1+20+10+4=35.
+\]
+\end{panel}
+\takeaway{The 35 bits distinguish at least $2^{35}$ classes. Every word occurs, so even one flipped bit goes undetected.}
