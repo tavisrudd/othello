@@ -1,4 +1,4 @@
-#+title: C1543 · A low-temperature sampler using the five flat directions · 13 December 2026
+#+title: C1543 · A low-temperature sampler using the five lines in a four-dimensional nullspace · 13 December 2026
 
 * Recommendation
 :PROPERTIES:
@@ -15,7 +15,7 @@ total variation tolerance it takes a bounded number of proposals
 as ε→0 from *every* initial point. A closely matched proposal
 that gets the local length scales right but ignores the five flat
 directions can require order ε^{−4} steps. These are private
-mathematical deductions awaiting independent review. The sampler
+mathematical deductions under the stated hypotheses. The sampler
 uses ideal continuous draws and real arithmetic. No numerical
 constants for convergence, implementation or measured speedup.
 
@@ -130,7 +130,7 @@ the torus. The resulting proposal subdensity p is the sum of
 the displayed densities divided by 30 over all eligible lifts
 and pairs, since the covering maps are local isometries. Evaluate
 the sum at both the candidate and the incumbent. Using only the
-generating component in the ratio is not justified. Accept a
+generating component in this mixture ratio is unjustified. Accept a
 candidate z' from z with probability
 \[
  \min\{1,\pi_\varepsilon(z')p(z)/(\pi_\varepsilon(z)p(z'))\}.
@@ -201,7 +201,7 @@ temperature. Thus the acceptance tends to
  2\Pr\{B<1/(1+R)\},\qquad B\sim\mathrm{Beta}(7/2,7/2),
 \]
 by transforming the two Gamma variables to their sum and one
-fraction. For T/ε→∞ acceptance tends to zero by tightness of the
+fraction. For T→0 with T/ε→∞ acceptance tends to zero by tightness of the
 cold scaled energy and absence of a hot scaled atom at zero.
 The effective shape is 7/2 despite nine ambient dimensions.
 Geometric ladders give constant limiting overlap at fixed ratio.

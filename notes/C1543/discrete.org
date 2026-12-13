@@ -12,10 +12,11 @@ No priority or implementation claim.
 
 Use the [[file:../C1526/bridges.org::*Forty readings for ten vertices][forty readings on ten vertices]] as a fixed-cost test.
 Replace the base half by the half obtained by swapping out
-indices 1,3,4 and bringing in 3,4,5. This keeps all 35 bits
+A₁,A₃,A₄ and bringing in B₃,B₄,B₅. This keeps all 35 bits
 recoverable after *any one* marked erasure. The number of
 unrecoverable unordered pairs falls from 153 to 72 out of 780.
-No single replacement by another physical half does better.
+No single replacement by another physical half preserving
+one-erasure recovery does better.
 
 The gain holds without a uniform distribution on pairs. Under
 a common loss process on slot positions the new list is never
@@ -24,6 +25,14 @@ the ranking. A longer search should return both a feasible list
 and a bound for its declared neighborhood. For example the
 best within two replacements lies in [28,72] by the hand
 certificates below. This interval does not certify global quality.
+For any full-rank forty with one-erasure safety the five parity
+checks give at most 31 distinct nonzero column types. Every
+occurrence beyond the first in a class costs at least one pair,
+so the unrestricted physical optimum is at least 40−31=9.
+The repaired list therefore has three valid absolute loss bounds
+for three different questions. Zero for one change from the
+original, at most 44 for up to two and at most 63 globally.
+The last bound need not be sharp.
 
 The representation matters. All one-loss-safe binary lists of
 this length and dimension have minimum distance two, since 40
@@ -101,7 +110,8 @@ the terms with removed pair 12 cancel each other and the two
 single sums together contribute \(3(3-t)\) modulo two. Including
 f₀ and the remaining doubles gives \(1+3(3-t)+\binom{3-t}2\),
 odd only at t=0. A cross edge to K occurs with parity one
-exactly from outside I by the first single sum. A cross edge
+exactly from outside I by the first single sum. The K doubles
+contribute each such cross edge twice when present. A cross edge
 to P has contributions from the second single sum, the shared
 double and the I doubles with respective parities
 \(1_{i\in P},1_{i\notin P},1\), summing to zero.
@@ -320,7 +330,8 @@ No exhaustive search or forward citation closure.
    be scalar, so the binary collision certificate cannot simply
    be imported.
 
-The extra common bits and low-loss dominance come from splitting
-classes without mergers. Four losses expose the limitation. The
+The extra common bits and pair improvement come from splitting
+classes without mergers. Three-loss dominance also needs the
+short-span obstruction for a. Four losses expose the limitation. The
 best two-replacement value, attainable global optimum and benefit
 over exact enumeration at realistic dimensions remain open.
