@@ -1,0 +1,256 @@
+#+title: weighted-sphere-moments · Fable literary referee report
+#+date: 2026-12-12
+
+* Cold literary referee report for =weighted-sphere-moments= at =cf14c9b8d=
+:PROPERTIES:
+:ID: org:01a26e31-356e-70be-8eb5-dcc88fe3b48a
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+** First reading, contribution and scope
+:PROPERTIES:
+:ID: org:01a26e31-356e-70be-8eb5-dcc7cc4a2fc3
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+I inferred a reader in mathematical statistics comfortable with asymptotic
+analysis, with a second audience in differential equations and symbolic
+computation. Can a shared critical value disappear from the density of
+precision-weighted Gaussian skewness? The principal result, =thm:survival=,
+says every interior subset-mass height survives with a finite bound on the
+number of missing powers. Three rotations separate the Airy product series
+that coincide in frequency. Stationary phase in the mean and radius preserves
+the first surviving power. An exact transform subsequently recovers occupation
+multiplicities for minimal orders and widths. A separate triangular calculation
+recovers weights from \(n-1\) even moments. The five laboratories are memorable
+because the same collision produces a \(C^1\) density failing to be \(C^2\)
+and a double root in a recurrence.
+
+I understood the limits as \(n\ge3\), positive normalized weights tied to
+inverse variances, occupations counted independently of their labelled
+multiplicities, balanced occupations omitted from width, and exact arithmetic
+with known \(n\) for recovery. An arbitrary finite /odd/ delay can arise with
+exactly two occupations as the number of weights varies. The exposition gives
+no general sharp delay bound for higher collisions.
+
+I inspected =main.tex=, =oscillations.tex=, =collisions.tex=, =orders.tex=,
+=recovery.tex=, the README and a rendered overview of all 14 PDF pages.
+The overview supports pagination and density judgments only. The charter,
+venue, calibration samples, external sources, evidence map and prior reviews
+were withheld. Audience comparison remains pending.
+
+** Significance and provisional correctness
+:PROPERTIES:
+:ID: org:01a26e31-356e-70be-8eb5-dcc6727a10f6
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+The strongest result for this readership is that local leading-order
+cancellation can be arbitrarily deep but never complete. The shared-height
+example gives a concrete reason to care about distinguishing occupations even
+after reducing the distribution to one real variable. Exact minimal widths and
+the inexpensive inverse problem give the paper reach beyond singularity
+analysis. The introduction credits equal-weight work and identifies the
+additional difficulty of shared heights. I did not independently verify
+priority or mathematical correctness. I found no apparent contradiction in the
+argument. The technical referee should check the constant-kernel argument
+across rotated bases in =lem:three-rays= and the distributional endpoint in
+§6.1, where two especially consequential inferences occur. Both receive
+explicit arguments.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80fca0a91e8f
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+The opening earns sustained attention by letting a reader ask whether the
+missing term ever returns. The proof proceeds from local geometry to
+independence to transfer, then exploits the recovered structure twice. The
+paragraph opening §6 explains exactly why the second transform is needed.
+The moment algorithm stands on its own and the conclusion reconnects with
+the initial question. My main interruption came in §3, where the proof shifts
+from exact identities to formal series and back several times before
+explaining what each shift buys. A smaller interruption occurs at §8’s
+change of basis.
+
+| Dimension | Score / 10 | Evidence |
+|-----------+------------+----------|
+| Structure | 8 | Three distinct theorems early, clear division between lower and upper bounds. |
+| Spine | 8 | The laboratory collision returns at the phase calculation, local density and recurrence. |
+| Clarity | 7 | The switch from a scalar identity to the invariant kernel requires rereading. |
+| Elegance | 9 | Rotation separates single-scale frequencies, and the signed-root polynomial caps the delay. |
+| Precision of expression | 8 | Clear distinction between occupations and labels. Abstract leaves the scale of unbounded delay implicit. |
+| Surprise and delight | 9 | The ratio \(99:31\), the delay-three example and the last reciprocal coefficient each repay attention. |
+| Rhythm | 7 | The extended contraction calculation separates the two local examples. |
+| Economy | 8 | The introductions to §§6–8 each supply a fresh reason for the next step. |
+
+** Major comment, moderate editorial priority
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80fb2c0e8df1
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+In =lem:three-rays=, pp. 4–5, readers must infer why proving invariance of
+\(V_b\) helps prove independence at one frequency when frequency separation
+itself cannot distinguish those occupations. Move the organizing insight
+forward, immediately before “The waves.” Explain in one or two sentences that
+the first ray separates frequency spaces, the other rays supply moves between
+neighboring occupations, and the resulting absence of proper invariant kernels
+converts formal cancellation into a contradiction via the derivative matrix.
+Preserve the proof that rapidly decreasing errors yield exact identities.
+The risk of overcompression is suggesting that simple averaging already
+separates coincident occupations. This is the one revision I would prioritize.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80fae4a295e2
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+1. Abstract and README lede, low cost. “Even two contributions can cancel to
+   arbitrarily high finite order” left me briefly wondering how this fits the
+   explicit finite bound in the first theorem. Specify “as \(n\) varies” and
+   consider using “two occupations” once the term has a plain-language
+   equivalent. Avoid implying every positive integer delay occurs for two
+   occupations.
+2. §5.1, pp. 8–9, optional. The long direct contraction calculation answers a
+   finer question than the two regularity examples. A short run-in heading
+   marking the individual contributions would let a first-pass reader skip
+   directly to the delay-three example while preserving the independently
+   illuminating \(99:31\) decomposition. Avoid losing the link between phase
+   signs and the two corrections.
+3. §8.1, pp. 12–13, low priority. The map \(\mathcal T\) arrives before readers
+   know why those denominators are natural. Move the observation that the map
+   turns \(H\) into multiplication by \(z\) on strictly negative powers ahead
+   of its formula. Retain the restriction on the constant term. The gain is
+   that telescoping becomes a goal the reader can anticipate.
+
+** Passages to protect and opening architecture
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f98602ea8d
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Retain the five-laboratory question, the one-sentence distinction between
+precision weighting and identically distributed readings, the distance-to-kernel
+estimate, the two-by-two Hessian with determinant \(-4\), the polynomial
+argument giving \(N-3\), and the connected-pairing explanation of invertibility.
+Especially effective is the last coefficient recovered from normalization.
+It explains the precise sample of moments without a new algorithm. The
+existing opening paragraph has the right order. Preserve the relative
+precisions, identify the two groups reading high, give their common height and
+opposite leading terms, then ask whether the density could be smooth. No
+broader introductory survey is needed.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f8ff02731c
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Accept subject to minor editorial revision and independent mathematical
+review. A compact orientation before =lem:three-rays= would substantially
+improve the proof’s accessibility. The other changes are optional refinements.
+The manuscript already sustains a coherent question through a sizable range
+of mathematics, and I see no literary reason to split it or recast its opening.
+
+* Calibrated literary report
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f7a32c043f
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+** Evidence and limits
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f6116f2639
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+After returning the cold report, I read the [[file:index.org][C1483 authorization and scope]],
+the [[file:../C1479/weighted-sphere-moments.org][C1479 brief]] and entries [6], [7], [10] of the
+[[file:../C1452/2026-12-12-airy-audit.md][C1452 audit]] (context files through =cf208d0f6=).
+I applied =papers/style-guide.md= and the editorial prompts
+=00-context-envelope.md= and =02-literary-referee.md= to the same manuscript
+revision. The brief records provisional venue calibration. The card authorizes
+private development. The comparisons below use the recorded partial readings.
+I did not independently inspect the exemplar originals, check external claims,
+review a claim map, or assess any visual companion, demo or later revision.
+Those dimensions remain unscored. This report carries no publication approval.
+
+** Actual and intended reader
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f5ebcc7bd6
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+I identified the motivating community first. The brief gives precedence to
+analysts studying densities by stationary phase and differential equations.
+The title leads with the analytic phenomenon, and the abstract and opening
+immediately translate it to a sampling law. The statement in localized Fourier
+terms and §2’s explicit phase convention settle the audience by page 3.
+The statistical opening is useful even to the primary reader because it
+realizes a genuine cancellation with five observations. Keep the opening and
+the title. The laboratory example, main question, mechanism, exact orders,
+algorithmic boundary and open problem all survived the cold reading.
+
+The brief singles out triangular transfer in §4. I found this step easier to
+follow than §3 because the proof identifies a nonzero diagonal explicitly.
+The cutoff selects exactly one height, the determinant fixes the multiplier,
+and corrections only move to later powers. This explains how the first
+surviving term transfers even if several earlier coefficients vanish.
+The choice to prove the upper bounds after the lower bounds works. By §7
+the reader knows why the two centering constraints and the balanced kernel
+must enter separately. Keep this order.
+
+** Evidence from the calibration examples
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f45e5f3c41
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- Marumo, Oaku and Takemura §3.2 through (20), as recorded in [6], distinguishes
+  the characteristic function of a Gaussian cube from the resulting density
+  equation. Here \(\phi\) is defined before =thm:minima= and §6.1 separately
+  defines \(C\) and its transform. The reader can tell which function has a
+  minimum order and why a constructed equation alone would be insufficient.
+- Qin Prop. 2.24(1–2), as recorded in [7], concerns single-scale symmetric
+  powers. Related work marks this scope. The two off-diagonal frequencies
+  per scale explain why §3 can handle dilation relations. This is the point
+  to anticipate in the short orientation proposed above. A survey of
+  differential Galois theory would distract from the direct proof.
+- Kastner, Schnetz and Schreiber Prop. 1 and (26)–(28), as recorded in [10],
+  distinguish local terms by index before addition. The signature factor in
+  =eq:phase= followed by the two laboratory phases does this precisely.
+  Keep the chart area factor and the individual coefficients in §5.1.
+  A heading remains optional.
+
+** Disposition by reader need
+:PROPERTIES:
+:ID: org:01a26e31-356d-70cd-9732-80f363c81109
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+1. Correctness-essential explanations to preserve include the constant
+   kernel estimate, differentiated remainders, triangular transfer, the Euler
+   argument at the endpoint including \(\beta=0\), and the exceptional-index
+   argument with the original polynomials unchanged. I saw no literary
+   evidence of a missing mathematical claim.
+2. Audience-essential guidance is the brief orientation before the proof of
+   =lem:three-rays=. Readers familiar with stationary phase can still miss
+   why the argument switches from product expansions to invariant subspaces.
+   Check that a reader can distinguish separation by frequency from separation
+   by occupation and identify the final role of the inverse derivative matrix.
+3. Adjacent-reader help is already effective in the precision-to-sphere
+   projection and in the distinction between exact arithmetic and conditioning.
+   The change-of-basis cue in §8.1 would help analysts outside fast series
+   arithmetic. For the abstract and README, prefer clarifying that sample size
+   varies over adding unexplained occupation terminology.
+4. I found no redundant anticipatory defense requiring a cut. Avoid adding
+   background on noisy inversion, computation timings or a second proof map
+   in the introduction. The §3 orientation belongs at the lemma.
+
+The cold scores stand. The editorial recommendation remains minor revision,
+with one substantive presentation priority in §3. Once that transition is
+clear, I would request no further editorial development for this readership.
+Independent mathematical review and any release checks remain separate.
