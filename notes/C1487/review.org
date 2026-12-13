@@ -96,3 +96,24 @@ and B=0. Then i+3j=3 has the two endpoint solutions (3,0),(0,1).
 Here D_*=8, q=D_*/4, H=3 and S=2. Thus both inequalities used in
 the denominator can be tight even though the n=3 premise fails.
 Equal means must be merged in both tests. These are direct hand checks.
+
+* Private guide closeout · ej + tt · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26eaa-2e33-74b1-8706-5d54a4a77b5a
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+Rechecked [[file:fable-review.org][Fable's disposition]] against [[file:proof.org][42ee448c1]]. W1 uses exact
+search at n=3 and restricts D_*≥8 to the n≥4 nonconstant case.
+W2 compares with the smallest m-set before exchanging. W3 uses
+625/18 < 35 for leakage. All three survive in the proof record.
+See [[file:guide.org::#validation][guide coverage]] and [[file:guide.org::#checks][rendered validation]] for the separate PDF.
+
+Settled for the reader. Could a large middle rank by itself identify
+a better partition? The four paths in a layer have four middle-rank
+sites but B hits just two sites per layer. At k=0 the hit (2,2) has
+rank four. At k=1 the hit (1,1) has rank two within its layer.
+Thus the middle level supplies a bound while the actual target mass
+decides which points count. This is why plates 2 and 4 use separate
+marks. No additional mathematical gap found. Binary membership and
+strong hardness remain open as above.

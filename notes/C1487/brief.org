@@ -101,7 +101,7 @@ Hashes identify the PDF bytes in the shared literature cache.
 [[file:fable-review.org][Fable's report at 7e566162c]] inferred both algorithms and recurrence
 readers and the intended accuracy separation. This charter proposes
 the former as primary. [[file:review.org][Disposition]] records the n=3 qualification and
-other checks. The hand example and [[file:guide.org][proposed guide]] postdate that review.
+other checks. The hand example and [[file:guide.org][private guide]] postdate that review.
 Public citations for the imported width results, literature positioning
 and the author's charter decision precede public use. A fresh cold read
 of an assembled manuscript remains required. No release authorized.
@@ -117,8 +117,9 @@ containing this file. Locators in order are Identity and audience
 (first two), Claim map and placement (third and fifth) and Writing
 calibrations (fourth). Baseline PDF is inapplicable before drafting.
 The remaining boxes are pending author approval, manuscript assembly
-and separate review. The provisional guide has no rendered output.
-This card records a technical read only.
+and separate review. The [[file:guide.org::#checks][private guide checks]] cover c854aa6f0.
+The visual review box awaits an independent retell. A cold read of a
+future assembled manuscript remains separate.
 
 ** Before drafting or substantial revision
 :PROPERTIES:

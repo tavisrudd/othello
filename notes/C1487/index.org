@@ -61,7 +61,8 @@ a precise comparison task. Withhold performance and priority claims.
 :END:
 
 - [[file:proof.org][Proof at 42ee448c1]] · [[file:fable-review.org][Independent technical read]] · [[file:review.org][Dispositions and mystery ledger]].
-- [[file:example.org][Seven-link comparison for Opus]] · [[file:guide.org][Provisional guide plan]].
+- [[file:example.org][Seven-link comparison for Opus]] · [[file:guide.org][Guide plan and validation]].
+- [[file:README.md][Private visual companion]] · [[file:visual_proof/clustering.pdf][PDF at c854aa6f0]] · [[file:guide.org::#checks][Rendered checks and reader gate]].
 - [[file:brief.org][Proposed charter and checklist]]. Technical review accepted after
   delimiting the finite estimate at n≥4 and checking n=3 separately.
   Pending Tavis's charter approval. No manuscript, public release,

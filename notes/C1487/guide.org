@@ -1,4 +1,4 @@
-#+title: C1487 · Provisional private visual guide plan · 13 December 2026
+#+title: C1487 · Private visual guide plan and checks · 13 December 2026
 
 * Coverage and reader
 :PROPERTIES:
@@ -13,7 +13,8 @@ Guide to the whole proposed result A–C, using [[file:proof.org][42ee448c1]] an
 two uniform error certificates are imports into the pictures. No
 approved manuscript, title, abstract, introductory passage, author
 line, public revision, repository or landing URL yet. Recheck all
-against the approved article before drawing.
+against the approved article before publication. The private rendering
+below follows the working title and proof record.
 
 * Cover and six planned plates
 :PROPERTIES:
@@ -62,7 +63,7 @@ against the approved article before drawing.
   the integer gap of one against the allowed excess 1/2.
   Close with both schemes and the condition P≠NP.
 
-* Deferred checks
+* Original verification plan
 :PROPERTIES:
 :ID: org:01a26e54-6c84-70e4-bd68-39f29e62bcc6
 :ADDED: [2026-12-13 Sun 00:35]
@@ -75,3 +76,64 @@ preserve provisional status, check numbered headers and linked footers,
 and inspect every PDF and PNG in colour and grayscale. Check metadata,
 reading order, alt text and the README accordion on desktop and phone.
 No render, navigation check or reader test is implied by this plan.
+
+* Private rendering · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: validation
+:ID: org:01a26eaa-2d64-76db-b27b-0cf7fe1abc47
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+[[file:visual_proof/clustering.pdf][Which fit gives the shorter recurrence?]] · [[file:README.md][Accordion]] · [[file:visual_proof/clustering.tex][Source]]
+at c854aa6f0, PDF SHA-256
+=365ca53550831b656c77e70f2ddfd4c77b40c75f817ec4be8ce1b795803cfbe3=.
+Private White Atlas rendering for the proposed algorithms audience.
+No manuscript or approved public title exists. In the evidence labels
+“from the paper” means the [[file:proof.org][private record]]. For publication check the
+abstract, introduction, title, date, author line, citations and landing
+URL anew. No public URL is assigned. The PDF has private footers.
+
+- Plate 1 uses one vertical unit per sixteenth of total length in
+  both rows. Plate 2 fixes the grid spacing across all four layers.
+  The lines for A meet the boundary at thirds and miss all sites.
+  For B the hits are (0,3),(2,2) and (1,1),(3,0) in that order.
+  Both diagrams match [[file:example.org][the exact case]]. Global optimality is proved
+  there and the plate compares just the two fits. The planar
+  certificate is explicit. The other model's bound remains in C.
+- Plate 3 separates sorting fixed capacities from refitting. Costs
+  round up and the squared budget stays exact. Plate 4 distinguishes
+  middle rank from half mass. The paths have lengths 7,5,3,1 in
+  sites. The binomial comparison is imported. The ratio denominator
+  includes the sphere correction. The unary verifier works at n=3.
+- Plate 5 compares steps (3,−2),(4,−3) on a common lattice, without
+  implying that these two ratios satisfy the reduction's closeness
+  estimate. The low list, selected middle sum and total agree with B.
+  Plate 6 uses the odd part in raw units. The arrows order the bounds,
+  with distances schematic. The subset test works with partition-only
+  output. The precision obstruction assumes deterministic algorithms.
+
+* Checks and remaining gate
+:PROPERTIES:
+:CUSTOM_ID: checks
+:ID: org:01a26eaa-2d64-76db-b27b-0cf66299b7c8
+:ADDED: [2026-12-13 Sun 02:09]
+:END:
+
+- =make -C notes/C1487/visual_proof check= matched the PDF and seven
+  180 dpi PNGs byte for byte after update. Three LaTeX passes, no
+  flagged warnings or missing characters. A4 landscape, metadata
+  title and subject, Tavis Rudd, language en, December 2026 byline,
+  private status, numbered headings and footers 1/6 through 6/6
+  checked. No duplicated word at identical coordinates.
+- =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1487/visual_proof/clustering.pdf=
+  passed all 12 panel labels. Reviewed every page at reading size
+  in colour and grayscale, plus both PNG contact sheets. Moved
+  the prefix label off the boundaries. Rings, disks, dashed paths,
+  crossing assignments and the odd divisor bounds remain distinct.
+- Converted with =papers/scripts/visual_accordion.py=, idempotent.
+  Checked relative links, alt text and order. Local rendered Markdown
+  in Firefox 159.0.1 at 1120 and 390 px loaded all 13 images and
+  followed all six thumbnail jumps and returns from either initial
+  state of the disclosure on both widths. Checked both opening views.
+- Frozen for an independent PDF-only retell. Reader disposition
+  pending. Manuscript approval, review and release remain separate.
