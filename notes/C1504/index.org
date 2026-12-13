@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1504
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 held algorithms and C1474 balanced spectral reconstruction, private proof and demonstration research
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ef7-4dfd-73fc-8b77-8b3d8c0b1576
+:ADDED: [2026-12-13 Sun 03:33]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 03:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1504 — Decode balanced fourth traces in polynomial time from quadratic many corrupted replies
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ef7-4dfd-73fc-8b77-8b3cf64b6c9a
+:ADDED: [2026-12-13 Sun 03:33]
+:END:
+
+Decode balanced fourth traces in polynomial time from quadratic many corrupted replies
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ef7-4dfd-73fc-8b77-8b3bfdfa955e
+:ADDED: [2026-12-13 Sun 03:33]
+:END:
+
+Private research under notes/C1504 only. Prove the query bound, construction, noise model and decoder for a stated family. Seek an independent cold review before handoff. No manuscript, priority claim, product change or release.
+
+* TODO Decode balanced fourth traces in polynomial time from quadratic many corrupted replies
+:PROPERTIES:
+:ID: org:01a26ef7-4dfd-73fc-8b77-8b3aabfd568e
+:ADDED: [2026-12-13 Sun 03:33]
+:END:
+
+Resolve the polynomial decoding question in [[file:../C1474/2026-12-12-outward-applications.org::*3. Inverse spectral theory · balanced restrictions with adversarial errors][C1474 §3]] wherever the parity signal allows. Separate the remaining orders.
