@@ -1,0 +1,159 @@
+\section{Can a receiver see the third path?}\label{sec:signal}
+
+A power monitor gives us the first five population moments of the
+received power \(H\), exactly. We may also choose any setting \(s>0\)
+and ask for the mean of the bounded reading \(s/(s+H)\). Dividing
+the reply by \(s\) gives the same relative accuracy for the Stieltjes
+transform
+\[
+    F(s)=\mathbb E\frac{1}{s+H}.
+\]
+Suppose every reply has a fixed relative tolerance \(\varepsilon>0\).
+Would access to \emph{all} positive settings let us decide whether
+three signal paths each have power above \(1/2\)?
+
+We will construct two channels that admit the same replies everywhere.
+One has only two paths. In the other, all three clear the threshold.
+A direct sixth moment would distinguish them. The difficulty with
+extrapolating it is already visible in the exact identity
+\[
+ s^7\left(F(s)-\sum_{j=0}^5\frac{(-1)^j\mathbb E H^j}{s^{j+1}}\right)
+ =\mathbb E\frac{sH^6}{s+H}\ \longrightarrow\ \mathbb E H^6 .
+\]
+The identity follows from finite geometric division and the limit
+from monotone convergence. At large \(s\), a relative uncertainty
+\(\varepsilon\) in \(F(s)\) allows an absolute error asymptotic to
+\(\varepsilon s^6\) on the left, since \(sF(s)\to1\). We need an
+argument that also covers every intermediate setting.
+
+\subsection{One reply curve for two channels}
+
+Write \(Y\) for the sum of three independent planar vectors of fixed
+lengths with independent uniform directions, plus independent centered
+Gaussian noise. A path's power is its squared length. Zero denotes a
+missing path. Write \(H=\|Y\|^2\) and \(m_j=\mathbb E H^j\).
+We use the following pair, verified below. The parameter \(r\) is
+the unique root in \((1,2)\) of \(4(r^5+2)^3=(r^3+2)^5\), and
+\(b=(2/(r^3+2))^{1/3}>1/2\).
+\[
+\begin{array}{c|c|c|c}
+ \text{Channel}&\text{Path powers}&m_1&\text{Weakest above }1/2\\ \hline
+ A&(0,1,1)&8&\text{No}\\
+ B&(b,b,rb)&8&\text{Yes}
+\end{array}
+\]
+The noise covariances are chosen so that \(m_2,\ldots,m_5\) agree
+and \(m_6(A)>m_6(B)\).
+
+Now add an independent \(G\sim\mathcal N(0,vI_2)\) to each channel,
+with the same \(v>0\). This increases both noise eigenvalues by \(v\)
+and leaves the path powers alone. Given \(Y\), rotate it to
+\((\sqrt H,0)\). In the expansion of
+\(((\sqrt H+G_1)^2+G_2^2)^j\), odd powers of \(G_1\) average to zero.
+The conditional mean is therefore a monic polynomial of degree \(j\)
+in \(H\), common to both channels. The first five moments of the new
+powers still agree and the sixth moment gap is unchanged.
+
+Let \(F_{Y+G}\) denote the transform of the new power. Completing
+the square in each Gaussian coordinate gives
+\[
+ \mathbb E\!\left[e^{-t\|Y+G\|^2}\mid Y\right]
+ =\frac{1}{1+2vt}\exp\!\left(-\frac{tH}{1+2vt}\right).
+\]
+Multiply by \(e^{-st}\), integrate over \(t\ge0\) and take expectations.
+All integrands are nonnegative. Since \(t/(1+2vt)\le1/(2v)\)
+and \(\mathbb E H=8\), Jensen's inequality gives
+\[
+       e^{-4/v}F_G(s)\le F_{Y+G}(s)\le F_G(s)
+       \qquad(s>0).
+\]
+Choose \(v\ge4/\log(1+\varepsilon)\). Channel A's exact curve is
+then within relative tolerance for both channels at every setting.
+Even an adaptive choice of settings can receive this one curve.
+The fixed threshold obstruction uses the freedom to increase the
+noise without bound.
+
+\subsection{What remains when the noise is bounded?}
+
+Fix \(v=1\) and use \(\sqrt\delta\,Y+G\) for \(0\le\delta\le1\).
+These two families form a compact parameter set. Denote their
+transforms by \(F_{A,\delta}\) and \(F_{B,\delta}\).
+The first five moments still agree. Expand the exponential in the
+conditional formula through degree five in \(\delta\). Those terms
+cancel in the difference. For \(x\ge0\) the absolute remainder in
+\(e^{-x}\) is at most \(x^6/6!\). Integrating as above and using
+\(F_{A,\delta},F_{B,\delta}\ge e^{-4\delta}F_G\) gives
+\[
+ \sup_{s>0}
+ \frac{|F_{A,\delta}(s)-F_{B,\delta}(s)|}
+      {\min\{F_{A,\delta}(s),F_{B,\delta}(s)\}}
+ \le
+ \frac{e^{4\delta}\delta^6}{2^6\,6!}\bigl(m_6(A)+m_6(B)\bigr).
+\]
+The weakest powers are now zero and \(\delta b\). A uniform inverse
+Hölder estimate with exponent \(\alpha\) for the sorted powers in
+maximum norm would require \(\delta b\le C\delta^{6\alpha}\)
+for all small positive \(\delta\). Hence \(\alpha\le1/6\).
+Here the distinguishing threshold scales to \(\delta/2\).
+This argument supplies no matching upper estimate.
+
+\subsection{Verification of the two fits}
+
+For path powers \(x_i\) put \(P_j=\sum_i x_i^j\). Write the noise
+eigenvalues as \(a/2\pm\sqrt t\). The ratio
+\(4(r^5+2)^3/(r^3+2)^5\) increases from below one to above one
+on \([1,2]\), since its logarithmic derivative is
+\(30r^2(r^2-1)/((r^5+2)(r^3+2))\). Thus the stated root exists
+and is unique. The choices of \(b,r\) give \(P_3=P_5=2\)
+in both rows. Set \(\Delta=P_2(B)-2\) and \(\Gamma=2-P_4(B)\).
+Summing over the three powers \(x\) in row B gives
+\[
+ \sum x^2(x-1)^2=\Delta-\Gamma,\qquad
+ \sum x^3(x-1)^2=2\Gamma>0 .
+\]
+Since \(x>1/2\), we have \(\Delta/5<\Gamma<\Delta\).
+The power mean inequality gives \(P_2(B)\le12^{1/3}<7/3\)
+and \(P_1<3\) in both rows. Choose
+\[
+ a=8-P_1,\qquad t_B-t_A=\Delta/4,\qquad
+ t_B+t_A=\frac{11\Gamma}{12\Delta}.
+\]
+The sum lies between \(11/60\) and \(11/12\), and the difference
+is below \(1/12\). Thus both \(t\)'s lie in \((0,1)\) and all
+noise eigenvalues are positive.
+
+To verify the readings put \(f(z)=\sum_{j\ge0}z^j/(j!)^2\).
+Averaging \(\exp(2\sqrt z\,u^\top Y)\) over a uniform unit
+direction \(u\) gives \(f(zH)\) by the even cosine moments
+\(\binom{2j}{j}/4^j\). Averaging first over the paths instead
+gives one factor \(f(zx_i)\) per path. The Gaussian factor at
+angle \(\theta\) to a principal axis is
+\(\exp(az+2z\sqrt t\cos(2\theta))\). Its angular average gives
+\[
+ \log\sum_{j\ge0}\frac{m_j z^j}{(j!)^2}
+ =az+\log f(tz^2)+\sum_i\log f(x_i z).
+\]
+For \(c_j=[z^j]\log f(z)\), division of
+\((z\,d/dz)^2 f=zf\) by \(f\) gives \(c_1=1\) and
+\(j^2c_j=-\sum_{i=1}^{j-1}i(j-i)c_i c_{j-i}\) for \(j\ge2\).
+In particular
+\[
+ c_2=-1/4,\quad c_3=1/9,\quad c_4=-11/192,\quad c_6=-473/25920.
+\]
+The first coefficient is eight. Orders three and five agree by
+construction. Orders two and four agree since
+\(c_2\Delta+t_B-t_A=0\) and
+\(-c_4\Gamma+c_2(t_B^2-t_A^2)=0\).
+At order six the first difference passes unchanged through
+exponentiation. Now
+\[
+ P_6(B)-2=\sum x^3(x-1)^2(x+1/2)>2\Gamma,\qquad
+ t_B^3-t_A^3<t_B^2-t_A^2=11\Gamma/48 ,
+\]
+where the second inequality uses \(t_A+t_B<1\).
+The promised direct reading therefore satisfies
+\[
+ m_6(A)-m_6(B)
+ =(6!)^2\left[\frac{473}{25920}(P_6(B)-2)
+              -\frac{t_B^3-t_A^3}{9}\right]>5720\Gamma .
+\]
