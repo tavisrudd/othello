@@ -1,0 +1,135 @@
+#+title: C1525 · An exact finite extremal problem and the third step · 13 December 2026
+
+* A unique worst node list for each k
+:PROPERTIES:
+:ID: org:01a27091-d4f2-7453-991b-677a0c8d193a
+:ADDED: [2026-12-13 Sun 11:02]
+:END:
+Let U_k be the supremum of the relative energy norm after k
+exact CG steps for A=I+F, F positive semidefinite with trace
+at most one. Allow all finite dimensions and nonzero initial
+errors. The [[file:sharp.org][Fisher family]] has R_k≤U_k.
+
+For 0=y₀<y₁<⋯<y_k set
+\[
+ S(y)=\sum_{i=0}^k\prod_{j\ne i}|1-\exp(y_i-y_j)|^{-1}.
+\]
+Then U_k is the reciprocal of the minimum of S subject to
+Σ(exp(y_i)−1)≤1. This is a strictly convex minimization in
+the free log nodes. The unique minimum uses the entire budget.
+For k=3 the Fisher supremum equals this answer as well. No
+numerical root solve is needed to specify the constant.
+
+** Reduction to k+1 nodes
+:PROPERTIES:
+:ID: org:01a27091-d4f2-7453-991b-6779c5759037
+:ADDED: [2026-12-13 Sun 11:02]
+:END:
+On a finite positive spectrum with at least k+1 distinct nodes,
+minimize the maximum of |p| with deg p≤k and p(0)=1. A minimizer
+exists because evaluation at k+1 distinct points bounds the
+coefficients and the feasible constant polynomial costs one.
+The minimum is positive. On the nodes attaining the maximum
+there must be at least k changes of sign in spectral order.
+Otherwise take a polynomial with a simple root between each
+successive opposite sign run and an additional root at zero.
+Orient it to agree with all maximal values and subtract a
+sufficiently small positive multiple. Finitely many other nodes
+have strict slack, a contradiction.
+
+Choose k+1 alternating maximal nodes. Interpolation at zero has
+coefficients with alternating signs starting positive. Consequently
+the minimum is the reciprocal of their absolute sum, exactly
+1/S for the logs of these nodes. Any initial error has relative
+energy error at most this by polynomial minimization, while the
+[[file:../C1523/extremes.org::*A matching family from one draw][energy allocation]] supported on these nodes gives equality.
+Fewer nodes give zero error. Discarding other eigenvalues preserves
+the budget. Conversely any admissible list is already a diagonal
+matrix in the trace class.
+
+** The convex calculation
+:PROPERTIES:
+:ID: org:01a27091-d4f2-7453-991b-677819744e52
+:ADDED: [2026-12-13 Sun 11:02]
+:END:
+Shift all logs down by their minimum. This preserves S and
+can only decrease cost. On either side of zero the function
+−log|1−exp(t)| has second derivative exp(t)/(1−exp(t))²>0.
+Each log summand (the log of one product) is strictly convex
+because the k differences from one index form invertible
+coordinates after y₀ is pinned. Exponentiation and summation
+preserve strict convexity. The constraint is convex. A sequence
+approaching a collision has S tending to infinity since the nodes
+stay in [1,2] after exponentiation. Thus a unique optimizer exists.
+Increasing all positive logs by the same factor greater than
+one increases all nonzero absolute differences with unchanged
+sign, strictly decreasing every product. This proves saturation
+and forces the original smallest eigenvalue to equal one.
+
+Equivalently determine y and ν>0 from
+\[
+  \partial_{y_i} S + \nu e^{y_i}=0 \quad(1\le i\le k),
+  \qquad \sum_{i=1}^k(e^{y_i}-1)=1 .
+\]
+Necessity follows from the smooth active constraint and strict
+decrease along dilation. Convexity makes these equations sufficient.
+At any trial point the tangent to S supplies a lower bound on
+its minimum after minimizing that affine function on the feasible
+set. Thus trial values and tangent bounds give opposite bounds
+on U_k. No assertion of a closed elementary expression is needed.
+
+* A horizontal-line test for one-draw realization
+:PROPERTIES:
+:ID: org:01a27091-d4f2-7453-991b-6777019d3dc9
+:ADDED: [2026-12-13 Sun 11:02]
+:END:
+At the optimum put s_i=exp(y_i)−1 for i>0. We want k positive
+excesses s_i summing to one and one zero excess. Use n=k+1
+positive probabilities, then a vanishing extra item as in
+[[file:sharp.org::*Realizing the correction with one draw][the asymptotic construction]]. Define
+\[
+ Q(t)=(t+1)\prod_{i=1}^k(t-s_i).
+\]
+The coefficient of degree k vanishes. Thus a monic polynomial
+P of degree n satisfying tP'−kP=Q exists, with only its degree-k
+coefficient free. To obtain one representative P₀ set that
+coefficient to zero and divide each remaining coefficient of Q
+by its degree minus k.
+
+A horizontal line cutting f(t)=P₀(t)/t^k at n distinct positive
+points supplies odds z_i equal to these points. Indeed subtract
+the level times t^k from P₀. The resulting P has the required
+roots and Q(−1)=0 gives Σ z_i/(1+z_i)=1 by dividing the
+differential equation by P at −1. The one-draw characteristic
+polynomial is then Q in excess coordinates. The extra item
+adds the missing zero excess in the limit. The desired energy
+allocation is available by continuity. In particular it suffices
+that every local maximum of f exceeds every local minimum
+(with no upper restriction if there is no maximum), since
+\[
+                      f'(t)=Q(t)/t^{k+1}.
+\]
+At infinity f tends to positive infinity. At zero its sign
+of divergence is (−1)^(k+1) by the constant term of P₀.
+These endpoints ensure an intersection on each monotone interval.
+
+For k=3 the two minima at s₁,s₃ lie strictly below the single
+maximum at s₂. Thus every admissible ordered triple of distinct
+positive excesses with sum one works, in particular the unique
+optimizer. The same reasoning recovers the realizations for k=1,2.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27091-d4f2-7453-991b-67764a68c0dd
+:ADDED: [2026-12-13 Sun 11:02]
+:END:
+The finite constant question reduces to two independent issues.
+The trace extremum has a unique list at every k. The remaining
+Fisher issue is realization, settled through the third step.
+For k=4 the first maximum and last minimum need comparison across
+two intervening switches. Interlacing alone does not suffice.
+For example take s₁,s₂ coalescing at a and s₃,s₄ at b with
+0<a<b and 2a+2b=1. The integral of f' between the first and
+last switches tends to a strictly positive value, so this
+particular construction fails nearby. That example does not
+test the convex optimum or rule out other sampling laws.
