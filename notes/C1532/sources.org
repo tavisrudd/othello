@@ -1,0 +1,278 @@
+#+title: C1532 · What a computation can buy before the control deadline · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5abb2f8510f
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+Zero full-text reads. Nine partial primary checks. Bounded positive
+comparison without a priority claim.
+
+- Credit Halpern and Pass for choosing a procedure under uncertainty
+  about both outputs and computational costs. Their value of
+  computational information concerns learning something that
+  improves this choice.
+- Credit Hay and colleagues for the explicit choice between acting
+  now and paying for another computation. Their model already
+  suggests including time or past cost in the state.
+- Use Pearl for the distinction between observing and intervening.
+  Attribute neither the expected value of information formula nor
+  a stopping rule for control computations to him on this evidence.
+- Control precedents cover incomplete optimization, time-varying
+  iteration budgets, fallback inputs and threshold scheduling.
+  For [[file:modes.org][the two certified modes]] specify the hard radius, age,
+  proof cost, one-token premium, exogenous disturbances and
+  prefix objective. The value of the comparison depends on these
+  restrictions.
+
+* A price check for the two modes
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5aa53fa4872
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+First discard any mode that misses the deadline, lacks an action
+certificate or lacks a feasible continuation. This is a pathwise
+test. Run an expectation comparison only among admissible choices
+under a specified probability model. A robust minimax decision
+requires its own ordering.
+
+Let s include the information available, age, previous action,
+proof status and any reusable solver state. Let j≥1 be the
+remaining tokens and V(s,j) the minimum expected future loss under
+the continuation constraints. Write L_m for the immediate loss
+of mode m, including physical delay, and S_m for its resulting
+next state. Put direct resource prices in c_m, including verification
+and dispatch once. Use the law of each intervention given the
+current history. Expectations may couple the two experiments by
+common external disturbances, but do not condition on which mode
+an existing policy happened to run.
+
+With A free in extra tokens and E spending one, choose E on a
+strict expected cost improvement precisely when
+\[
+ E[L_A+V(S_A,j)-L_E-V(S_E,j-1)]>c_E-c_A .
+\]
+For deterministic current charges and finite values, the same test
+uses the gross gain at a common continuation budget
+\[
+ G=E[L_A+V(S_A,j)-L_E-V(S_E,j)]
+\]
+against the incremental charge plus
+\(E[V(S_E,j-1)-V(S_E,j)]\). This last term is nonnegative when
+a spare token may go unused. Charge it only in the common-budget
+form. If next-state uncertainty or timing depends on the mode,
+that dependence belongs inside the comparison. A shadow price
+cannot rescue a mode that fails the first test.
+
+A simple stopping bound makes the role of model uncertainty
+explicit. Suppose A's *whole continuation* is within ε(ω) of
+the best feasible physical loss for each compatible scenario ω,
+even allowing the comparator perfect information and the same
+initial resources. Count direct incremental computation charges
+separately. Then the expected gross physical improvement from E
+is at most E ε, by subtracting the pointwise lower bound. A
+current optimization residual alone does not establish this
+hypothesis. Even when ε is valid it bounds a benefit without
+predicting how much will be realized.
+
+For instance, two physical models are equally likely. The losses
+of actions left and right are (0,4) in the first and (6,0) in
+the second. Assume both actions meet all hard constraints, a
+single remaining period and no discount. The best action without
+another observation is right at expected loss 2. A perfect sensor
+before acting saves 2 gross. An exact re-solve of this already
+solved current Bayes problem saves zero. Conversely, on a known
+instance with two feasible losses 3 and 1, a procedure certifying
+the second in place of a known incumbent of loss 3 saves 2 gross
+without observing the plant. This last comparison presumes the
+better certificate actually needs computation to obtain. If it
+is already available, deploy the action without paying for that
+procedure. These are designed utility comparisons, not benchmarks.
+
+The [[file:../2026-07-17-c252-decision-focused-fault-discovery.md][C252 finite formulation]] stops when the compatible models'
+optimal action sets intersect. That gives a zero-regret test for
+the specified decision. A robust optimum can still have positive
+regret in some model. Information gain about the optimizer is
+also different from expected loss avoided. Multiplying all
+physical losses above by ten preserves the identity of each
+optimum and multiplies the value of the observation by ten.
+The [[file:~/src/ergodis-private/notes/C1178/2026-09-13-c1178-ergodis-framing.md][private Ergodis C1178 synthesis]], opening thesis and
+“Computational realizations and structure folding”, motivates
+pricing acquisition, checking and reuse across a sequence. Neither
+local framing supplies a measured cost model.
+
+* Decision sources
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5a9f566d55b
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+Each key below denotes a shared-cache PDF. Hashes are SHA-256.
+
+- Joseph Y. Halpern and Rafael Pass,
+  [[https://arxiv.org/abs/1106.2657v1][I Don’t Want to Think About it Now: Decision Theory With Costly Computation]],
+  depth =partial=, 14 June 2011, =arXiv:1106.2657=,
+  =6582999f4995e88cf102500a677e258c7f42989ba653dedd818fedcdfd922d28=.
+  Checked abstract opening, §2 computational decision tuple
+  before Example 2.1, §3 enriched state and (1) through the
+  opening of Example 3.2, and the timing discussion at (3).
+  A procedure is chosen with subjective output and complexity
+  functions depending on machine, state and type. Complexity
+  enters utility, possibly nonadditively. Equation (1) compares
+  expected optimized utility after observing a partition cell
+  with optimized expected utility beforehand. The choice follows
+  the cell and precedes the type. Committing beforehand to a
+  procedure that interprets the cell is a different specification.
+  If the current state estimate is already known, condition the
+  comparison on it before valuing a further observation.
+
+- Rafael Pass, Joseph Y. Halpern and Lior Seeman,
+  [[https://arxiv.org/abs/1308.3780v1][Decision Theory with Resource-Bounded Agents]],
+  depth =partial=, 17 August 2013, =arXiv:1308.3780=,
+  =6380aad301a243ba091e398c187b6df6e55bcfad940c4d9603c5636d190bee0c=.
+  Checked complexity and output components and p. 9 discussion
+  of computational information and conversation. Their safe
+  example separates learning something that makes computation
+  cheaper from changing beliefs about the goal variable.
+
+- Nicholas Hay, Stuart Russell, David Tolpin and Solomon Eyal
+  Shimony, [[https://arxiv.org/abs/1408.2048v1][Selecting Computations: Theory and Applications]],
+  depth =partial=, UAI 2012, =arXiv:1408.2048=,
+  =91d78c7a25ea67dc491a3e03bd90c325f7c2be55d3be58ca4a7f02e4004c6042=.
+  Checked Definitions 1–3, the deadline paragraph after the
+  stop reward, (4), Theorems 4–5 and Example 3 opening.
+  Computation results and action utilities are jointly modeled.
+  Histories are states. Stop for the best conditional expected
+  action utility or pay positive constant c per computation.
+  Theorem 5 bounds the expected optimal count by the expected
+  value of perfect information divided by c. This is no hard
+  completion-time bound. Their text explicitly suggests tracking
+  a budget or deadline in the state. The proof in the controller
+  still needs the effect of acting late and an invariant set.
+
+- David Heckerman, Eric Horvitz and Blackford Middleton,
+  [[https://arxiv.org/abs/1303.5720v2][An Approximate Nonmyopic Computation for Value of Information]],
+  depth =partial=, UAI 1991, =arXiv:1303.5720=,
+  =1942abfb393d31fea8eefa95cebd5e1f6c43352f40489ed0915f8ba31031b3c2=.
+  Checked the introduction's test-cost and sequencing discussion
+  and §2 around (6)–(8). Their comparison with an immediate
+  decision explains why pricing the next observation under a
+  forced stop can misprice a sequence of tests. Use this as a
+  concrete diagnostic precedent without assigning historical
+  priority for the value of information.
+
+- Judea Pearl,
+  [[https://arxiv.org/abs/1303.1455v1][From Conditional Oughts to Qualitative Decision Theory]],
+  depth =partial=, UAI 1993, =arXiv:1303.1455=,
+  =9c1a04c189727e78e9ce7af6d0bc0246178781c0eff8033e93ecc244f89d6934=.
+  Checked pp. 12–13 opening conditional decision question and
+  qualitative action semantics around (4)–(5). The account uses
+  belief rankings and an external action modifying a mechanism.
+  Apply only the distinction between observing a condition and
+  evaluating what happens under a choice. No numerical threshold,
+  metareasoning result or attribution of actual causes is imported.
+
+* Control sources
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5a896da744c
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+- Aren Karapetyan, Efe C. Balta, Andrea Iannelli and John Lygeros,
+  [[https://arxiv.org/abs/2305.10085v2][On the Finite-Time Behavior of Suboptimal Linear Model Predictive Control]],
+  depth =partial=, 20 November 2023, =arXiv:2305.10085=,
+  =36022f46016cd2ca711ac7f18d0a030a8e9c17f66efc2c2bb017b5abb81ab0dd=.
+  Checked abstract, explanation of incurred suboptimality after
+  (7), Theorems 2–4 and §VII. This is the strongest finite-horizon
+  comparator in this set. Varying projected-gradient iteration
+  counts above a threshold give local stability on an invariant
+  region and per-step decay of an augmented Lyapunov function.
+  Theorem 4 sums products of decay factors to bound additional
+  closed-loop cost against the separately evolving optimal
+  MPC trajectory. Their conclusion discusses diminishing
+  horizons and less conservative bounds. Credit variable effort
+  with stability and finite performance analysis. Here the
+  optimization target is a minimum count of expensive verified
+  actions subject to a scalar envelope, with a separate test for
+  admissible service time. Counts alone need a cost calibration.
+
+- Dominic Liao-McPherson, Marco M. Nicotra and Ilya Kolmanovsky,
+  [[https://arxiv.org/abs/1903.02605v3][Time Distributed Optimization for Model Predictive Control: Stability, Robustness, and Constraint Satisfaction]],
+  depth =partial=, 27 October 2019, =arXiv:1903.02605=,
+  =040aecb6cdad48ecc37867e737d94ab83586e300e8eb39a870f75e0393997d8a=.
+  Checked abstract, Theorem 3 opening, interconnection (33),
+  discussion of (40), Theorem 5 opening, Remark 5 and conclusion
+  opening. Their interpretation of a running optimizer as a
+  dynamical system coupled to the plant is directly relevant.
+  Remark 5 distinguishes sufficient iteration thresholds from
+  practically useful complexity certification. The latter needs
+  explicit evidence for solve, verification and actuation times.
+
+- Daniel E. Quevedo, Wann-Jiun Ma and Vijay Gupta,
+  [[https://arxiv.org/abs/1405.0751v1][Anytime Control using Input Sequences with Markovian Processor Availability]],
+  depth =partial=, 5 May 2014, =arXiv:1405.0751=,
+  =179002967fd99670253b345bb6881789777670accd4ae9f14fa4ce72d3ce51a0=.
+  Checked abstract, processor model at Assumption 2, Definition 1,
+  Assumption 3 and Theorem 5.3 opening. The controller can buffer
+  future inputs during available processing time. Their stochastic
+  stability criterion uses a summable expected state penalty.
+  Exogenous Markov availability and that criterion differ from
+  paying for precision under a per-tick worst-case bound.
+
+- Alex S. Leong, Subhrakanti Dey and Daniel E. Quevedo,
+  [[https://arxiv.org/abs/1511.04792v4][Sensor Scheduling in Variance Based Event Triggered Estimation with Packet Drops]],
+  depth =partial=, 3 August 2016, =arXiv:1511.04792=,
+  =22b1763b86c03e1643eb608e129204d308894f326880a2551e7993ca0216d2b1=.
+  Checked abstract, Theorem IV.8, Remark IV.9 and opening of
+  Remark IV.10. With one sensor the finite- and infinite-horizon
+  problems admit covariance thresholds for transmission. Their
+  trade is expected estimation covariance against transmission
+  energy under packet drops. This supplies a threshold comparator
+  for buying a measurement. The controller here buys solve
+  accuracy on a snapshot, with different state transitions.
+
+* Search scope
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5a76348b7a9
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+Web, 13 December 2026. First five heading/URL matches per query,
+one match for the restricted UCLA search, 66 total with repeats.
+Checked arXiv metadata for versions without visible front-page
+stamps. Selected primary texts by direct overlap with the decision,
+controller or deadline. No proof audit of imported results, broad
+forward sweep or historical attribution of the first VOI formula.
+
+- =Halpern Pass costly computation decision theory arxiv machine utility cost computation bounded rationality=
+- =Pearl value of information decision analysis causal intervention decision theory Judea Pearl action utility influence diagrams=
+- =site:arxiv.org optimal selection computation metareasoning Russell Hay Tolpin value of computation decision theory=
+- =site:arxiv.org anytime model predictive control limited computational resources iterative real time computation time varying performance guarantees optimization stability=
+- =site:arxiv.org Pearl beliefs actions decisions value of information utility expected intervention observing seeing doing=
+- =site:arxiv.org value of information Howard EVPI nonmyopic decision observation costs influence diagram VOI=
+- =site:arxiv.org time distributed optimization MPC finite iterations minimum iterations stability computational budget Liao McPherson optimizer feedback=
+- =Judea Pearl From conditional oughts to qualitative decision theory actions value arxiv 1993=
+- ="Judea Pearl" "value of information" rational decisions actions observations causality control price Pearl UCLA site:ftp.cs.ucla.edu=
+- =Howard 1966 Information Value Theory PDF Stanford value of perfect information decision analysis=
+- =site:arxiv.org computation-aware model predictive control tradeoff computation time solving fast switching exact approximate decisions computation delay optimizer budget online adjust iterations=
+- =site:arxiv.org model predictive control tradeoffs online number optimization iterations accuracy delays computational resources cost optimal choice sampling time=
+- =site:arxiv.org sensor scheduling scalar kalman threshold policies optimality maintaining upper bound covariance minimize number transmissions hard constraint=
+- =site:arxiv.org minimum communication triggering hard threshold bounded disturbances optimal scalar control fixed bound activation updates covariance=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a1-fae1-77f6-929e-d5a64ab01471
+:ADDED: [2026-12-13 Sun 11:19]
+:END:
+
+Conditioning and computation prices separate cleanly once the
+menu of procedures and timing of commitment are specified. The
+continuation-value identity settles the apparent extra charge
+for the token. Neither a smaller residual nor an observation
+with positive information gain necessarily changes the chosen
+control. The remaining evidence gap is a joint model of solver
+completion, checking time, sensor error and action outcomes, or
+valid worst-case enclosures for those quantities. No performance
+claim, follow-up allocation or change to the stability gate.
