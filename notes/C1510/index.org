@@ -210,3 +210,13 @@ evade the fixed-message lower bound without decoder side information.
 Astra checked the communication proof and its minimax qualification.
 No novelty verdict. These are extract reviews, not assembled reads.
 The [[file:2026-12-13-charter.org][revised brief]] leaves the author decision open.
+
+[[file:2026-12-13-two-routes.org][Best two-route demonstration]] · Fixed C=16 and λ=32.
+The displacement can be shifted freely in the uniform-interval
+control. A smooth Gaussian already beats its limiting error by
+over threefold. The remaining margin to the optimum is less than
+0.11 percentage points. Astra checked the central and tail tests
+and the distinction between local subprobability overlap and
+finite joint error. Use this example in preference to a generic
+claim that a shell solver creates the entire improvement.
+Directed arithmetic recheck at 88b573de4 passed the final bracket.

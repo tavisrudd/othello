@@ -64,16 +64,18 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
 1. [[file:../C1510/index.org::*Proportional sampling · proof and review map][C1510 · proof and review map]]. The proposed [[file:../C1510/2026-12-13-charter.org][private-multisampling]]
    companion now has an [[file:../C1510/2026-12-13-profile.org][exact limiting answer]]. With one observed
    route per released decision the local noise fills a ball. With
-   any fixed surplus it occupies [[file:../C1510/2026-12-13-shells.org][infinitely many thin shells]].
+   any fixed input ratio above one it occupies [[file:../C1510/2026-12-13-shells.org][infinitely many thin shells]].
    [[file:../C1510/2026-12-13-budget.org][Extra privacy budget at fixed error]] falls in inverse proportion
    up to constants as the input ratio grows. Credit [[file:../C1510/2026-12-13-envelope-sources.org][Asoodeh]] for
    the model, finite projection and leading known-law term.
-   Next test the [[file:../C1510/2026-12-13-radial-lp.org][certified gap over the best ball]] for two routes.
-   Opus also has an [[file:../C1510/2026-12-13-three.org][exact three-draw switch]]. No timing or novelty
+   The [[file:../C1510/2026-12-13-two-routes.org][two-route comparison]] at C=16 and λ=32 gives Opus
+   a hand check of limiting error. The Gaussian gets within
+   0.11 percentage points of optimum. Keep the [[file:../C1510/2026-12-13-radial-lp.org][certificate]] and
+   [[file:../C1510/2026-12-13-three.org][exact three-draw switch]] separate. No timing or novelty
    verdict. Split approval pending. In =ordered-reconstruction=
    the setting was lost. Keep the three-sign opening, [[file:../C1510/2026-12-13-length.org][Fisher law]]
    and [[file:../C1510/2026-12-13-menu.org][menu bounds]] behind their own charter.
-2. [[file:../C1524/index.org][C1524 · fixed-budget selection]]. [[file:../C1524/2026-12-13-scaling.org][Adaptive lower bound and scaling comparison]].
+2. Next independent comparison · [[file:../C1524/index.org][C1524 · fixed-budget selection]]. [[file:../C1524/2026-12-13-scaling.org][Adaptive lower bound and scaling comparison]].
    The [[file:../C1524/2026-12-13-box.org][cyclic solver]] can reuse suffixes. In the [[file:../C1524/2026-12-13-passes.org][four-item control]] it
    solves the problem in one sweep while simultaneous updates need
    logarithmically many passes. Compare at equal accuracy and

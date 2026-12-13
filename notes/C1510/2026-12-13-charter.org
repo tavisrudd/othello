@@ -141,7 +141,11 @@ decisions. Label results as limits at ratios one and two. Show
 [[file:2026-12-13-radial-lp.org][upper and lower bounds]] for the *same* ratio, alphabet and
 budget offset. Reuse the table across budget queries. Report
 an unresolved single-ball gap if finite precision cannot decide
-it. Never compare runs with different information as software
+it. The [[file:2026-12-13-two-routes.org][stronger hand example]] sets C=16, λ=32. A uniform interval
+is optimal at C=1. At C=16 its error exceeds 4% whereas the simple
+Gaussian costs less than 1.275%. The optimum still costs more
+than 1.165%. Show the narrow remaining margin before explaining
+the shells. Do not attribute the large improvement to shell search. Never compare runs with different information as software
 speedups.
 
 * Editorial checklist
