@@ -1,0 +1,224 @@
+#+title: C1484 · How much of a sign-flip distribution does a decision need?
+
+* Status and scope
+:PROPERTIES:
+:ID: org:01a26e36-d03c-7708-9f7e-0847809fb54c
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+Private proof development for [[file:index.org][C1484]]. The paired test is
+[[file:../C1479/examples.org][case 2]] for [[file:~/src/ergodis-private/notes/C1648/index.org][Ergodis C1648]]. The source of the initial five fields
+and Cantelli control is Tavis's statistical-structure-packet.zip,
+RESEARCH.md §2 and code/tail_bounds.py. The discrete moment problem
+has a classical literature. Treat its solution below as a self-contained
+tool. No assertion of priority, running time advantage, actual test of
+a model, or release approval.
+
+* A six-block demonstration
+:PROPERTIES:
+:ID: org:01a26e36-d03c-7708-9f7e-08464e306908
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+A randomized comparison of two retrieval systems has six independent
+blocks. Under a sharp no-effect null the two labels in each block can
+be exchanged by independent fair coins. The absolute differences in a
+fixed integer score are 100, 101, 102, 103, 104 and 105. Observe the
+second block negative and all the others positive. The signed sum is
+615−202=413. Use the one-sided tail *including ties*. Reject when
+p≤1/20. This is a synthetic design. Paired measurements alone do not
+imply the exchangeability used here.
+
+Round every magnitude to one hundred. Two or more negative blocks give
+at most 615−2(100+101)=213. All positive gives 615. The only unresolved
+cell contains six choices for the single negative block. Write its score
+as 405+2X. The record alone says
+
+\[
+ 0\le X\le5,\quad X\in\mathbb Z,\quad
+ C=6,\quad \sum X=15,\quad\sum X^2=55,
+\]
+and both endpoints occur. The question is how many have $X\ge4$.
+Hide the individual values while the reader decides.
+
+- Range alone allows the whole cell as an upper bound, giving 7/64.
+  Using the mandatory minimum improves that bound to 6/64.
+- With mean $5/2$ and variance $35/12$, Cantelli gives conditional
+  upper probability $35/62$. Even rounding down the count allows
+  three from the cell, giving 4/64. This still crosses 5%.
+- Remove one copy each of 0 and 5. The four remaining observations
+  have sum 10 and sum of squares 30. They may still include 0 or 5.
+  On every integer from 0 to 5 the quadratic
+  $q(x)=(x-1)(x-2)/6$ dominates $1_{\{x\ge4\}}$.
+  Its numerator sums to $30-3\cdot10+8=8$.
+  At most $\lfloor8/6\rfloor=1$ more observation can contribute.
+  Add the known 5 and the all-positive assignment. Thus
+  $p\le3/64<1/20$. The conclusion is certified.
+- Reveal the actual six values. When the negative magnitude is $100+i$,
+  $X=5-i$. Exactly two satisfy the inclusive cutoff, so $p=3/64$.
+  The observed sign vector supplies the tie. A strict cutoff would
+  have lost one assignment.
+
+A stronger check is possible even with the record alone. After peeling,
+the four odd integers $2X-5$ sum to zero and their squares sum to
+$4\cdot30-20\cdot10+4\cdot25=20$. Each has magnitude 1 or 3,
+exactly two have magnitude 3, and the two threes must have opposite
+sign or the ones cannot offset them. Thus both signs of 1 occur too.
+Here the integer record determines the actual cell histogram.
+
+Retain a strong control. Peeling and rounding with ordinary Cantelli
+already gives the same decision, since the residual variance is $5/4$
+and $\lfloor4\cdot5/14\rfloor=1$. Even the all-integer quadratic
+bound before rounding yields $(1+1+8/6)/64>1/20$. The example teaches
+which extra facts were used. It cannot distinguish every algorithm.
+
+* The record is closed under the two operations
+:PROPERTIES:
+:ID: org:01a26e36-d03c-7708-9f7e-084522bd754b
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+For arbitrary integer magnitudes $w_i$ fix a scale $g>0$ integral
+and choose integer labels $a_i$ and residuals $r_i=w_i-g a_i$.
+Write $A=\sum\epsilon_i a_i$, $E=\sum\epsilon_i r_i$ and
+$S=gA+E$. For each occupied label store
+
+\[
+ C=\#\{A=a\},\quad U=\sum E,\quad V=\sum E^2,\quad
+ L=\min E,\quad H=\max E,\quad d=\gcd\{E-L\}.
+\]
+
+Use $d=0$ for a singleton support. The empty prefix has the one
+record $(1,0,0,0,0,0)$ at label zero. Appending a fixed sign
+shifts the label by $\epsilon_i a_i$ and every residual by $e=\epsilon_i r_i$.
+The transformed record is
+$(C,U+eC,V+2eU+e^2C,L+e,H+e,d)$.
+
+When two disjoint contributions meet at the same label, add the first
+three fields, take the outer extrema, and replace the spacing by
+$\gcd(d_1,d_2,|L_1-L_2|)$. Indeed every pairwise difference is generated
+over the integers by internal differences and one cross difference.
+Conversely every generator is an actual difference or an integer
+combination of them. For independent blocks, combine a pair of labels
+by adding them and take the Cartesian product of the assignments.
+The count and two sums become
+\[
+ C_1 C_2,\qquad U_1 C_2+C_1 U_2,\qquad
+ V_1 C_2+2U_1 U_2+C_1 V_2.
+\]
+The extrema add and the spacing becomes $\gcd(d_1,d_2)$, because
+fixing either block realizes all internal differences of the other.
+These formulas prove the invariant by induction. They also show that
+the spacing is the largest spacing of any containing arithmetic
+progression when $L<H$. The cost of these operations includes large
+integer arithmetic. The bound below is constant in the *number* of
+arithmetic operations per queried cell, with integer division included.
+
+* Sharp two-moment envelope in a bounded number of operations
+:PROPERTIES:
+:ID: org:01a26e36-d03c-7708-9f7e-08440662bc5e
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+Return zero or the whole cell if the range settles $E\ge t-ga$.
+Otherwise $d>0$. Write $X=(E-L)/d$, $D=(H-L)/d$, and
+$r=\lceil(t-ga-L)/d\rceil$. Now $1\le r\le D$.
+Compute $\sum X=(U-LC)/d$ and
+$\sum X^2=(V-2LU+L^2C)/d^2$ exactly.
+Reserve one observation at each endpoint, subtracting $D,D^2$
+from these sums and 2 from the count. The reserved endpoints
+contribute exactly one success. If no observations remain, stop.
+Keep the *entire* lattice from 0 to D available to the rest.
+
+Let $\mu,\nu$ be their mean and second raw moment. We first allow
+arbitrary nonnegative real masses on the lattice, with these moments
+and total mass one. The following construction attains the greatest
+possible tail probability under that relaxation. For $D=1$ the
+answer is $\mu$. For $D\ge2$ use the points $v_x=(x,x^2)$.
+
+1. If $\nu\le r\mu$, the mean satisfies $\mu\le r$ by Jensen.
+   Equality $\mu=r$ forces the point mass at r. When $r=1$ the
+   inequality forces support on 0 and 1, giving upper bound $\mu$.
+   Otherwise put
+   \[
+   y=\frac{r\mu-\nu}{r-\mu},\qquad
+   i=\min(r-2,\lfloor y\rfloor).
+   \]
+   The sharp upper bound is
+   \[
+   \mathbb E\,\frac{(X-i)(X-i-1)}{(r-i)(r-i-1)}.
+   \]
+2. In the remaining region, if $\nu\le(r+D)\mu-rD$, the answer is
+   one. This condition implies $\mu\ge r$ and is possible here only
+   for $r<D$.
+3. Everywhere else $r<D$ and the sharp upper bound is
+   \[
+    \mathbb E\left[1-\frac{(X-r)(X-D)}{rD}\right].
+   \]
+
+Proof. The moment polygon is the convex hull of the $v_x$.
+Its lower chain consists of consecutive vertices by strict convexity,
+and its upper edge joins $v_0$ to $v_D$. Draw the fan from $v_r$.
+The chord to 0 cuts off the left polygon on 0 through r. The chord
+to D cuts off the right polygon on r through D. The triangle left
+between them has vertices $v_0,v_r,v_D$. If $r=D$ the left polygon
+already covers everything.
+
+In the left polygon the slope of the ray from $v_r$ through the
+moment point is $r+y$. At vertex $v_j$, $j<r$, it is $r+j$.
+Equivalently $y$ is a convex combination of these j's with weights
+proportional to $(r-j)$ times any left-polygon representing masses.
+Hence $0\le y\le r-1$. The chosen consecutive pair brackets that
+ray, including the last vertex. A law on $i,i+1,r$ realizes the
+moment point. The displayed quadratic is nonnegative at every
+integer, and at least one for $x\ge r$. It agrees with the indicator
+on the three chosen vertices, proving equality. On the right polygon
+a representing law supported entirely on and above r exists. In the
+middle triangle the second quadratic agrees at $0,r,D$. For
+$0\le x<r$ the product $(x-r)(x-D)$ is at most $rD$, and on $[r,D]$
+it is nonpositive. This proves both feasibility and exact attainment
+in all cases. No enumeration of lattice points is required.
+
+For the lower bound subtract the upper bound for $D-X\ge D-r+1$
+from one. This complement handles ties even when the original
+threshold is off the lattice. Multiply each bound by the remaining
+count, round the lower bound up and the upper bound down, and restore
+the reserved success. The result encloses the true integer count.
+The relaxation is sharp for arbitrary masses after reservation.
+Rounding need not solve the integer moment problem.
+
+* Refinement can only improve this enclosure
+:PROPERTIES:
+:ID: org:01a26e36-d03b-7727-9798-46b737e4788a
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+Split a coarse cell into disjoint children with their own records.
+Express every score in the common original units of S. Each child's
+containing lattice lies inside the parent's, since every internal
+difference is a parent difference and every child endpoint occurs
+in the parent. A child singleton is immediate. The parent minimum
+and maximum are attained child endpoints. A child with constant score
+contributes its entire mass at that score. Therefore every collection
+of feasible real child measures, with one mandatory unit at each
+distinct extreme, pools to a feasible parent measure. This proves
+monotonicity before integer rounding by containment. It survives
+rounding since the sum of floors is at most the floor of a sum and
+the sum of ceilings is at least its ceiling.
+
+Summing the integer endpoints over all cells and dividing by $2^n$
+gives a valid reference-tail enclosure. For the rule $p\le\alpha$,
+reject if the upper endpoint is at most $\alpha$. If the lower
+endpoint exceeds $\alpha$, do not reject. Otherwise refine or return
+undecided. Selection of the next unresolved cell may depend on all
+these deterministic bounds. Retaining the old label when appending
+a new label guarantees a partition refinement. Replacing rounded
+labels by a new rounding scale need not do so. Intersect the global
+bounds in that case. Splitting all the way to signed assignments is
+finite and exact, but can be exponential.
+
+A cheap corollary. With at most three points on a cell lattice, mass
+and the two moments determine all weights by a Vandermonde system.
+The relaxation is then exact. More generally it is exact whenever
+the moment point lies on an edge of the polygon, because all
+representing laws are confined to that edge by its supporting line.

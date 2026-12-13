@@ -55,3 +55,7 @@ claims from a count of states.
 3. Replay the synthetic example with exact endpoints and a distinct
    observed-score example. Give Opus honest comparison controls.
 4. Prepare a brief and visual argument with explicit review gates.
+
+- [[file:2026-12-13-proof.org][Record invariant, six-block example and exact extremal proof]].
+  Initial proof for review. The sharpness statement concerns the
+  real-mass relaxation. The decision bounds also use count rounding.
