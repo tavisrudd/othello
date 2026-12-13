@@ -1,0 +1,78 @@
+#+title: attention-subset-cost · release attribution check
+#+date: 2026-12-13
+
+Zero full-text reads. Three partial primary reads covering all three
+bibliography entries of [[file:../../papers/attention-subset-cost/main.tex][ce1711ce8]] and the credit on plate 3.
+Checked the manuscript's use of these sources against their v2
+preprints. The independent mathematical referee also inspected
+the cited passages. This is a positive attribution check under
+[[file:../literature-audit-conventions.md][the audit conventions]]. It does not clear priority.
+
+* What the citations support
+:PROPERTIES:
+:ID: org:01a27100-e34e-77b3-b39a-e8e935731e72
+:ADDED: [2026-12-13 Sun 13:03]
+:END:
+All three PDFs were already in the shared lit-search cache. Used
+litcache.py get by the keys below, recomputed SHA-256 on the PDFs,
+checked the version strings and read the local text extracts.
+Section locators govern if the extraction line numbers change.
+
+- Christian Bayer and Josef Teichmann, [[https://arxiv.org/abs/math/0502473v2][The proof of Tchakaloff’s theorem]].
+  Depth =partial=, preprint v2, Corollary 2 statement (extract
+  lines 153–168). Cache =arXiv:math/0502473=, SHA-256
+  =58b258713c29a68c09f93d1d5f0bdff409f2804435ca1861133b9ded2c1ccb47=.
+  With a positive measure concentrated on the allowed set and
+  integrable feature coordinates, positive selection uses at most
+  the feature dimension in points. Our use in the opening takes
+  finite support and a constant coordinate for normalization.
+  The paper itself derives the ratio-specific columns and the
+  matching lower tests. [[file:../C1494/comparison.org][Earlier scope comparison]].
+- Jun He and Deying Yu, [[https://arxiv.org/abs/2611.38381v2][Append-Observational Geometry and Nonlinear Widths of Softmax Attention States]].
+  Depth =partial=, preprint v2, §V Theorem 21 including the opening
+  elimination step, Corollary 22 statement (extract lines 2804–2847
+  and 2889–2902). Cache =arXiv:2611.38381=, SHA-256
+  =e899e59e904b2f510efd4dca104595533bc0f85b57b7d694fca0fedf30347a35=.
+  For a positive continuous kernel on compact domains, the
+  separable approximation has relative error below one and key
+  features spanning the constant. The positive original-atom
+  representation preserves mass and value features. With m key
+  features and d value coordinates, at most m(d+1) originals
+  suffice. Repeating the exact reduction after appends or merges
+  of disjoint histories is already covered. See the [[file:../C1506/ratios.org::*Direct overlap][earlier extraction]].
+  In our application the bounded query and key balls allow a
+  sufficiently accurate Taylor approximation. Center values at
+  one input value to replace the diameter bound by a norm bound.
+  This translates both answers equally. The elimination step alone
+  needs no relative error hypothesis. Section 3 uses that step and
+  the paper's own approximation estimate. Keep credit on plate 3.
+- Tobias Schröder and Lester Mackey, [[https://arxiv.org/abs/2602.10056v2][WildCat]].
+  Depth =partial=, preprint v2, Algorithm 2 return and Algorithm 3
+  inputs and evaluation (extract lines 552–554 and 564–590).
+  Cache =arXiv:2602.10056=, SHA-256
+  =1e25bf09e2ddd465107eb068f44c4153b2bf1f51c087e0a8af6dc800f8b09403=.
+  The selected keys travel with transformed values WV and weights
+  W1. The next algorithm uses those arrays and clips the result.
+  Our inference concerns the output contract. Selecting a key does
+  not require returning its original value. No lower bound on this
+  alternative follows here. [[file:../C1506/offline.org][Earlier comparison]].
+
+* Limits and disposition
+:PROPERTIES:
+:ID: org:01a27100-e34e-77b3-b39a-e8e8c8bb4168
+:ADDED: [2026-12-13 Sun 13:03]
+:END:
+The two-continuation subtraction binds a common prefix weighting.
+The streaming theorem allows separate reweightings after either
+ending. It therefore needs the type-by-type argument. The cited
+upper construction is compatible with that lower bound.
+Keep the [[file:../C1506/2026-12-13-decision.org][existing comparison decision and bounded extraction]] unchanged.
+
+This check used exactly the bibliography, with no new search set,
+citation-graph enumeration or negative inference. No intended v2
+source inaccessible. Journal versions and citation closure were
+outside scope. MathSciNet, zbMATH and Scholar NOT COVERED here.
+The manuscript, README, deposit description and local guide make no
+priority assertion. No published catalogue entry yet. No existing
+verdict was changed. Any future absence claim requires its own
+audit and owning ledger entry before public wording.
