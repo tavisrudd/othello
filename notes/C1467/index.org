@@ -73,4 +73,16 @@ and no finite rational points. [[file:genus-three/2026-12-12-referee.org][Indepe
 stated imports. Both minor comments addressed. The corrected signed
 logarithm agrees with a direct evaluation at 30P. Certificate replay passed.
 
-[[file:genus-three/rational-line.org][Rational 3-isogeny lines and the one-quarter dichotomy]]. Private follow-up to the reviewed point count. Check independently before use.
+[[file:genus-three/rational-line.org][Rational 3-isogeny lines and the one-quarter dichotomy]]. [[file:genus-three/rational-line-review.org][Independent review]] accepted after minor revision. The two-line criterion is exact. With one rational line, sufficiency is open.
+
+[[file:2026-12-12-full-signs.org][Cofinite full signs without the subgroup census]] and
+[[file:sign-kernel-check.org][independent genus proof]]. Every missing-sign quotient has genus at
+least three. The exact eligible densities over Q are 3/16 and 3/8.
+
+[[file:2026-12-12-amplification.org][Prime densities and simultaneous coefficient amplification]] and
+[[file:amplification-review.org][independent referee report]]. All comments addressed. For each
+accuracy and multiplicity one finite coefficient set suffices outside
+a finite set depending on those choices. No fixed-j limit asserted.
+
+[[file:2026-12-12-number-fields.org][Number fields and the conic obstruction]]. Private extension under
+independent review. The split obstruction concerns certificates only.

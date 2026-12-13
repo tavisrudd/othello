@@ -1,7 +1,7 @@
-#+title: C1467 — Almost every eligible prime supplies a certificate, cofinally in j
+#+title: C1467 — Certificate densities approach the level-three bound as rational height grows
 #+date: 2026-12-12
 
-Private proof. The eligibility calculation is in
+Private proof revised after [[file:amplification-review.org][independent review]]. The eligibility calculation is in
 [[file:2026-12-12-full-signs.org][Four branch values force all eight signs]]. We use the
 definitions and inputs of sym5-griffiths-exceptional, specifically
 setting.tex (Definition 4.1 of the density paper as recalled there),
@@ -72,7 +72,7 @@ translation module by \(V_\ell\). For fixed determinant d, give the
 full affine fibre the uniform distribution. The probability of the
 published sufficient set \(C_\ell\) is exactly
 \[
- c_\ell(d)=\frac1{\ell-1}
+ \pi_\ell(d)=\frac1{\ell-1}
  \sum_{\{\alpha,\beta\}:\ \alpha\beta=d,\ \alpha\ne\beta}
  (1-\ell^{-m(\alpha,\beta)}),
 \quad m=\#\{0\le i\le5:\alpha^{3-i}\beta^{i-2}=1\}.
@@ -82,7 +82,7 @@ regular split class has centralizer of order \((\ell-1)^2\), hence
 occupies \(1/(\ell-1)\) of the fixed determinant fibre. Exactly
 \(\ell^{-m}\) of translations admit a fixed point. For \(d\ne1\)
 use the pair \(\{1,d\}\), and for \(d=1\) the two primitive cube
-roots. Thus \(c_\ell(d)\ge1/\ell\).
+roots. Thus \(\pi_\ell(d)\ge1/\ell\).
 
 For seven this improves to \(8/49\) for every d. At identity determinant
 the cube-root pair contributes at indices 1 and 4. At order three
@@ -98,7 +98,7 @@ translation codimension, not a worst-case single forbidden hyperplane.
 :END:
 
 For one w, adjoin to K the full specialized sheet field over Q and
-the local finite field of the level-nine and square-root data of
+the finite Galois extension of K cut out by the level-nine and sibling actions of
 criterion.tex, and all the S determinants. Call this compositum B.
 It is solvable over K. Adjoin also the S affine fields for w.
 The image over B is precisely
@@ -154,11 +154,24 @@ assumption of independence between lines is needed.
 Choose S from primes at least 31 in the indicated progression outside
 the finite geometric bad set \(P_\eta\). The union of the finitely
 many exceptional sets in cofinite.tex and the full-sign exceptions
-is finite. Outside it all four roots satisfy the required conditions
-at every chosen prime. Divergence makes the error arbitrarily small.
+is finite. Although the published conclusion selects one root,
+the finite part of Proposition 7.8 enforces the geometric assumptions
+for every root. The exclusion of \(J_3(W_\ell)\cap\mathbb Q\)
+rules out vanishing at any of them, and the mod-\(\ell\) hypothesis
+descends to each root field by the same index and twist argument. Divergence makes the error arbitrarily small.
 For r simultaneous successes take r disjoint finite batches with
 failure bound below \(\epsilon/r\) each, and use the union bound
 at the same selected root. This proves the statement.
+
+In fact we can demand r distinct coefficients at *each* eligible line,
+allowing the choices to differ across lines. Conditional on eligibility,
+the two independent sign bits yield one successful line with probability
+\(2/3\) and two with probability \(1/3\). Given the sheet element, the
+failure probability at any specified eligible line is at most
+\(q=\prod_{\ell\in S}(1-1/\ell)\). A union bound averaged over the
+eligible elements gives at most \(4q/3\) for failure somewhere.
+Choose each of r disjoint batches with \(q<3\epsilon/(4r)\).
+This argument counts lines separately even when they are conjugate.
 
 * A fixed-prime improvement without the full-sign theorem
 :PROPERTIES:
