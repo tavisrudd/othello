@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1503
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 and C1476 linked to Ergodis C1604, grouped measurement selection in the held private algorithms
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 03:18]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 03:37]
+  Note: Private algorithm, sharp singleton and grouped bounds within one, five reviews, checkpoint cases and ten-page guide. Charter pending.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@
 Private proof, charter, Opus examples and guide in notes/C1503/.
 No software changes, prime searches, public claims or manuscript.
 
-* TODO Optimize prime groups with a certified rank guarantee after any one loss
+* DONE Optimize prime groups with a certified rank guarantee after any one loss
 :PROPERTIES:
 :ID: org:01a26ee8-67d0-7539-b496-ccadeccb153c
 :ADDED: [2026-12-13 Sun 03:17]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 03:37] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Minimize nonnegative additive cost on known row blocks over a finite
