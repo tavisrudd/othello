@@ -1,0 +1,138 @@
+#+title: C1498 · Two independent controls for Opus
+#+date: 2026-12-13
+
+Private hand checks using [[file:proof.org][proof A–H]] at 7e636d2d6. Treat the modular
+query and real evaluation separately. No incoming program or numerical
+experiment is used as evidence.
+
+* A. Read the five-sample coefficient modulo eight
+:PROPERTIES:
+:ID: org:01a26e8d-9117-7191-951d-f80d6b382e65
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+Return S_m, or equivalently β_m(5) since 9≡1 mod 8. Read least
+significant bit first. The direct binomial sum in proof A gives
+
+#+begin_example
+m       0   1   2    3     4      5       6        7
+S_m     1   4  30  280  2890  31584  358176  4168560
+mod 8   1   4   6    0     2      0       0        0
+#+end_example
+
+For example use symmetry in j and m−j. The last two values are
+2(924+19404+88200)+141120 and 2(3432+96096+598752+1386000).
+By subtracting the proper first blocks as in C, the only nonzero
+block weights modulo eight are
+
+\[
+ c(0)=1,\quad c(1)=4,\quad c(01)=2,\quad c(001)=4.
+\]
+
+Indeed c(01)=6−4, c(001)=2−6 and all remaining length-two or
+length-three words either end in zero or have at least two ones.
+In the latter case the prefix values above vanish and every proper
+split contributes zero modulo eight. For example c(011)=0−0−2·4.
+Longer weights vanish by B.
+
+The nonzero part of the crossing matrix K, in rows 0,00 and columns
+1,01, is
+\[
+ \begin{pmatrix}2&4\\4&0\end{pmatrix}.
+\]
+Row two is twice row one over the ring. Clearing the second column
+leaves the single nonzero factor 2, so (3) requires exactly two
+coordinates. The bound (2) gives four, the Cartier bound sixteen.
+A two-coordinate realization, starting and finishing at coordinate
+one, is
+\[
+ M_0=\begin{pmatrix}1&2\\0&2\end{pmatrix},\qquad
+ M_1=\begin{pmatrix}4&0\\1&0\end{pmatrix}.
+\]
+After h zeros and a one, a row (x,0) becomes (x(2+2^{h+1}),0).
+Equivalently the final one can stand alone, consume one preceding
+zero or consume two, each option contributing its own block weight.
+The factor is 4 for h=0, 6 for h=1, and 2 for h≥2. Final zeros
+after the last one do not change the answer. The entire output is
+the product of these factors over ones. In particular three ones
+force zero. For two ones only separated bits with lowest position
+at least one give a nonzero value, necessarily four.
+
+Use S_0=1, S_2≡6, S_6≡0, S_{10}≡4, S_{2^{1000}}≡2,
+S_{2^{1000}+2}≡4 and S_{2^{1000}+3}≡0. Test zero padding and bit
+order separately. S_{10} has binary digits 0101 in read order.
+Compare to the exact binomial sum and the recurrence
+\[
+ 2m^2 S_m=(29m^2-29m+8)S_{m-1}
+            -3(3m-4)(3m-2)S_{m-2}
+\]
+from packet §6.2 for modest m≥2. Treat that recurrence as a
+comparison target only. Divide exactly over the integers before
+reduction. The leading pivot is never a unit modulo eight.
+A valuation check should refuse β_4(4) modulo eight, and should
+refuse µ_1(5)=3/8. The test answers for S say nothing about them.
+
+* B. Verify a real integral independently
+:PROPERTIES:
+:ID: org:01a26e8d-9117-7191-951d-f80ca4a873f9
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+Use n=4 and the same normalization as proof A. A real Hadamard basis
+on the centered four-space represents the four X_i as all sign sums
+of independent standard normals Z_1,Z_2,Z_3 with sign product +1.
+Indeed each row has variance three and distinct rows have covariance
+−1. On averaging the cubes only the terms using all three columns
+survive, so C=6Z_1 Z_2 Z_3. Integrate the third and then the second
+normal by elementary Gaussian integrals to obtain
+\[
+ \Psi_4(s)=E(1+36s Z_1^2)^{-1/2}.
+\]
+This gives an alternative to the signed Euler integrand in G.
+For independent arcsine variables A,B on [0,1] and a rate-one
+exponential U,
+\[
+ \Psi_4(s)=E(1+72s UAB)^{-1}.
+\]
+Indeed UA is gamma of shape 1/2 by beta-gamma multiplication, hence
+has the law of Z_1²/2. The arcsine average of (1+tB)^{-1} equals
+(1+t)^{-1/2} by the substitution B=sin² θ, then tan θ. Thus the
+positive compact law of 72AB works directly with P=1 in this case.
+It differs from the shifted law of proof F.
+
+Here are independent interval checks. For n=3 use the positive law
+in H, and for n=4 use 72AB. Let X=s UY under either positive law,
+with independent exponential U. Write m=E X and v=E X². For s>0
+\[
+ \frac1{1+m}\le\Psi_n(s)\le 1-\frac{m^2}{m+v}.
+\]
+The lower inequality is Jensen's. For the upper apply Cauchy–Schwarz
+to √(X/(1+X)) and √(X(1+X)). At s=1/100 this gives
+
+- n=3. The moments m=6/100, v=180/10000 give [50/53,62/65].
+- n=4. The moments m=18/100, v=1458/10000 give [50/59,163/181].
+
+For n=4 test the independent normal integral, the arcsine rule
+and the general shifted rule with signed F_P in G. For n=3 compare
+the general rule to the univariate radial integral from F, using
+the actual directional average. Include s=0 as an exact value of one.
+The positive control intervals are necessary checks. Intersection
+alone would not validate claimed digits.
+
+* C. Decision for the comparison
+:PROPERTIES:
+:ID: org:01a26e8d-9117-7191-951d-f80b884b70ee
+:ADDED: [2026-12-13 Sun 01:38]
+:END:
+
+Count modular prefix construction, representation size and query
+cost separately. Prefer direct extraction if the prefix dominates
+the entire proposed workload. For real evaluation, account for the
+two approximation errors, the omitted tail, moment, node and weight
+enclosures and arithmetic in the final kernel values. Require separate
+enclosures of the independent reference. Stop on a missed residue,
+invalid division, disjoint enclosures, or a claim of certified digits
+based only on floating agreement. Defer a production method if direct
+Taylor bounds or a special integral already meet the target more
+cheaply, or if no application needs this unbounded cubic observable.
+No implementation request or performance claim.
