@@ -1,0 +1,151 @@
+#+title: phasor-moments · Exact computation for a random-phase sum
+
+* Proposed editorial brief · 12 December 2026
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f5c0b1289f9
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Tavis Rudd · private C1479 · Othello e15229074 · Ergodis plan bbbd6471.
+No baseline PDF. Paper choice, title and audience await Tavis. The approved
+software demonstration supplies the three operations below. No timing
+claim has passed. See [[file:examples.org][cases and guide plan]].
+
+** Central question
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f5bbe0d8cf3
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+How do we compute every expected retrieval count under an exact total?
+Use the two-slot identity in the casebook as the proposed opening.
+Can a receiver designer predict the response of a nonlinear device to
+many paths and recover the path amplitudes from exact power moments?
+For symbolic computation readers, the difficulty is to compute an entire
+prefix as both the number n of paths and the order M grow. Target a
+computational mathematics journal. Assume polynomial arithmetic and
+complex numbers. Give signal engineers one explicit bridge from the
+phase average to a coefficient product.
+
+** Proposed theorem and route
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f5a8c44984f
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Lead with =thm:prefix-adjoint=. For independent uniform phases and
+positive integer amplitudes b with total B, compute moments through M
+of $H=|\sum b_i e^{i\theta_i}/B|^2$ and the gradient of one rational
+linear loss in quasi-linear ring work in n+M. State precision and
+bit costs alongside it. In =thm:inverse= recover the monic polynomial
+of the squared integer amplitudes from B and the first n nonconstant
+exact moments. Multiplicities survive. Ordering and phase do not.
+
+1. Follow with two channel profiles that agree on mean and peak power.
+   Averaging leaves matched exponents and squared multinomial coefficients.
+2. Divide the scaled moments by squared factorials. The formal logarithm
+   turns all the dilations into power sums from one product tree.
+3. Reverse one convolution and evaluate at the squared lengths. Explain
+   why the fixed-total gradient needs a signed lift before projection.
+4. Prove the logarithmic multipliers integral and nonzero. At order four
+   the multiplier is −33. Modulo 11 it disappears. Recover signed
+   integers before exact division and reverse the Newton step.
+5. The example (1,B−1) for prime B>2M forces reduced denominators
+   $B^{2j}$. Even writing the prefix can cost $\Omega(M^2\log B)$ bits.
+
+** Placement and evidence
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f591d471a72
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+State the cost model before the algorithms. Put the modulus-27 derivative
+failure beside the reverse pass. Put the proof of the output bound in
+the text. End with an independently checked five-path round trip and a
+linked comparison only if measured. Keep software versions and full sweeps
+in reproducibility material. Use [[file:../C1453/2026-12-12-exact-transform.md][C1453 §§1–2]] and
+[[file:../C1453/2026-12-12-ergodis-handoff.md][handoff §§1–3]]. The [[file:../C1445/2026-12-11-rf-moment-applications.md][receiver note §1]]
+licenses the synthetic use. Leave diffuse noise, sample estimation,
+root conditioning and recurrence minimality outside the theorem.
+The theoretical bit bound assumes fast multiplication and reconstruction.
+The proposed software uses Garner reconstruction with quadratic work
+in prime count per output. Time it separately.
+
+** Calibration and review
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f5810fe3e66
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Provisional passages via [[file:../C1453/2026-12-12-algorithm-audit.md][C1453 algorithm comparison]], partial reads.
+Borwein–Nuyens–Straub–Wan §2 (14) and Theorem 2 motivate giving the
+equal-step series and fixed-n recurrence as controls. Brent §13 (13.1–4)
+lets the text isolate the dilation step from standard formal operations.
+Bostan–Lecerf–Schost §§3–5 suggest presenting reversal through coefficient
+selection. Recheck originals and survey direct competitors before priority
+language. Preserve mandatory text. Assembled manuscript review pending.
+Ask a cold referee which output the inverse actually certifies.
+
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f57111c432d
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [ ] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [ ] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f56017c41ad
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a26e19-bd5c-7121-8ca6-6f553a035777
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

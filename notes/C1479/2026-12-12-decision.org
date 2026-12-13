@@ -1,0 +1,39 @@
+#+title: C1479 · Proposed split after comparison
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26e19-bd06-7398-acb0-ce39828450ef
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Keep three distinct papers within [[file:../C1480/index.org][one coordinated release]]. Lead
+=phasor-moments= with exact allocation over a fixed budget and follow
+with the receiver example, conditional on independent review of the
+identity in [[file:examples.org][the casebook]]. The algorithmic question remains how to compute
+a prefix and a reverse pass. Use =phasor-recurrences= to explain why
+a collision does not buy a shorter recurrence. Give
+=weighted-sphere-moments= the five labs, survival under centering and
+reciprocal recovery. This third paper has the largest proof burden.
+It needs its own demo scope.
+
+* Why these boundaries
+:PROPERTIES:
+:ID: org:01a26e19-bd05-7695-81c3-a96b37cfc597
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- Combining the walk papers would force a reader who wants an exact
+  computation through analytic continuation. Conversely the lower bound
+  on shifts cannot certify runtime. Share one five-path example instead.
+- Combining both fast transforms makes sense if the objective narrows to
+  software alone. It leaves the Airy theorem and the practical meaning of
+  unequal precisions without a natural home. Keep the full structural brief.
+- A fourth long section on monodromy, counting or generic sampling would
+  change each audience. Keep these in the wider release register for an
+  explicit home, with proof, demonstration and disclosure decisions.
+  Do not silently discard them or imply the three papers exhaust the work.
+
+Sol tested the merger and Terra compared the structural and algorithmic
+leads. These were editorial comparisons. Each assembled paper still needs
+a fresh referee. Calibration entries use earlier audits provisionally.
+No scope approval follows from the planning exercise.

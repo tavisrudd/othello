@@ -1,0 +1,142 @@
+#+title: phasor-recurrences · Proposed editorial brief
+#+date: 2026-12-12
+
+Private · Tavis Rudd · C1479 · Othello =5e8832e37=. No manuscript or baseline
+PDF. Tavis’s approval of the split, scope and audience is pending.
+
+* Reader and question
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-9716a833566a
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Aim at enumerative combinatorialists working with polynomial recurrences,
+in a specialist combinatorics journal. Fit looks strong if the lower bound
+leads. Assume generating functions and linear differential equations.
+Explain the oscillatory basis before using monodromy. For random-walk
+readers, expand the two conjugate powers once to identify the squared
+multinomial sum. Call width the distance between extreme shifts.
+
+Can two signed sums that coincide share a shift? Open with independent
+uniform planar directions and lengths (3,1,1,1,10). Reversing the three
+unit steps or the step of length three gives frequency 10. Changing 3 to
+4 separates these frequencies into 11 and 9. At coincidence seven positive
+squares still require width eight. The factor at 100 occurs twice even
+though the first oscillatory terms cancel. Protect this comparison and
+the next coefficient 2/3 after common factors are removed. See
+[[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §6]], [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][elimination table and factors]] and [[file:examples.org][shared guide and demonstration plans]].
+
+* Principal claim and proof map
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-9715efd3929e
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Title and abstract should foreground exact width under collisions. In
+[[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §1, result C]], group equal positive lengths a_j with multiplicities
+n_j. Count vectors 0 ≤ k_j ≤ n_j giving λ = Σ(n_j − 2k_j)a_j by q_λ.
+For moments of squared displacement every nonzero eventual polynomial
+recurrence over the complex numbers has leading polynomial divisible by
+∏_{λ>0}(x − λ²)^{q_λ}. Define this polynomial by collecting terms of
+maximum degree in the moment index. Minimum width is
+r = (∏(n_j + 1) − q_0)/2. Even sparse recurrences need at least r+1
+terms of maximum degree.
+
+1. Introduce the Bessel product and its mixed solution basis (§2).
+2. Separate exponential frequencies in the space of relations (§3).
+3. Expand the hardest step (§4). Conjugating the loop logarithm exposes
+   distinct individual frequencies ±2a_j even where sums collide.
+   An annihilator of the physical product must kill every mixed product.
+4. Transfer the recurrence to a differential operator. Independent series
+   at one frequency force leading root multiplicity (§5).
+5. Close with parity elimination attaining the bound and the sparse
+   consequence. Put the seven exact examples in verification material.
+
+* Provisional calibration and limits
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-9714cc7188aa
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Passages via [[file:../C1449/2026-12-12-width-audit.md][width audit, lines 15–19 and source register]]. Recheck before
+drafting. Three of ten works received full reads in that audit.
+
+- Verrill, /Sums of squares of binomial coefficients/, §3 (17)–(23)
+  and Example 15. Credit weighted construction and zero-sum reduction
+  beside the first upper bound.
+- Borwein et al., /Densities of Short Uniform Random Walks/, §2.1,
+  Theorems 2.6–2.7. Display the equal-step characteristic polynomial
+  as a consistency check.
+- Dumitraşcu–Suciu, /On the Irreducibility of the Differential Operators
+  Associated to Random Walks in the Standard Euclidean Lattice/, §6,
+  pp. 15–16. Acknowledge equal-step minimality before asking about collisions.
+
+Keep fast prefixes in =phasor-moments=. Width gives no runtime lower bound.
+Cut the general delay estimate, regularity at zero, C1450 scalar
+Cauchy order and C1451 counting complexity. No priority verdict. The
+private proof and examples await independent review. After approval,
+reconcile the assembled claims and evidence and obtain a cold read.
+
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-97138bd08cd0
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [ ] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [ ] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-9712c70dc17c
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a26e19-bd66-7754-b845-97110b33c462
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

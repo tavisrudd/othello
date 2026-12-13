@@ -1,0 +1,192 @@
+#+title: C1479 · Cases for Opus and the visual guides
+#+date: 2026-12-12
+
+* Start with the decision
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a81443f5247f
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+[[file:opus-cases.pdf][Eight proposed screens]] in reading order. These are private static studies.
+Inputs are synthetic. No new runtime, measured speedup or deployment
+result. Use Ergodis's existing [[file:~/src/ergodis-private/analysis/ui-site/demos/kit/README.md][Pages kit]] and [[file:~/src/ergodis-private/analysis/ui-site/demos/circuit-distance/index.html][recorded comparison pattern]].
+Opus chooses implementation. Keep the first three as the AI and statistics
+entry. Use the same engine behind the transmitter and optical examples.
+
+** 1 · How should a retrieval assistant spend 64 passage slots?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a81395746954
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Show three collections, scores b=(1,2,3) and two slots. Ask whether
+collection C should get both. Let the reader pick AA, AB, AC, BB, BC,
+or CC before showing weights 1,16,36,16,144,81 over 294. BC is likeliest.
+C's expected share is 57/98. Allow multiple different passages per source.
+A source needs capacity for all M slots. No cross-source interactions.
+
+The bridge combines [[file:~/Downloads/flajolet_research_packet.zip][Packet IV §§3.1–3.3]] with [[file:../C1453/2026-12-12-exact-transform.md][C1453 §2]].
+For occupancies k summing to M, give each allocation probability
+proportional to $\prod_i b_i^{2k_i}/(k_i!)^2$. Expanding the phasor
+moment gives $A_M=(M!)^2 Z_M$. Differentiating each term multiplies
+it by $2k_i/b_i$. With the fixed-total integer adjoint for the loss
+selecting only degree M, the expected count is $b_i g_i^*/(2A_M)$.
+The three numerators for the shares are 9,32,57 over 98. Check the sum
+of counts is M and compare with exact enumeration. Using the normalized
+projection loses the radial derivative. This derivation needs independent
+review before publication. It gives marginals, not an integer allocation.
+
+Scale to n=4,096, M=64. For i=1 through n take b_i=1+((37i) mod 4096),
+then flatten to equal scores and spike one source. The number of occupancy
+vectors is binomial(4159,64), greater than 64^64 by the product formula.
+This is a size illustration. Benchmark against coefficient dynamic
+programming with a reverse pass and direct power sums with polynomial
+evaluation. Never time enumeration as the main rival. Use ordinary
+multinomial draws to explain a different policy only. Keep retrieval
+quality, learned logits, hard per-source caps and exact sampling separate.
+
+** 2 · Would a paired test distinguish two search rankers?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a8128c19849e
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Flip the sign of each of 256 paired query-block differences. Require
+a design permitting independent sign flips. Compare conditional bounds
+at a fixed 5% threshold. In the broad-jitter example in [[file:~/Downloads/statistical-structure-packet.zip][the statistics
+packet]], RESEARCH.md §2, the first interval crosses 5% and the second
+does not, at identical cell count. The extra label carries residual
+moments. Show the case still undecided at a threshold inside the new
+interval. Replay exact endpoints before claims. The supplied statistic
+is artificial. See Ergodis C1648. No timing inference from cell count.
+
+** 3 · Did feature repetition change the error distribution?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a8115f67105b
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Follow [[file:non-rf-uses.org][Sol's matched batches]]. Reveal equal token count, mean and variance
+before unlocking the third moment. Require the 14,400 difference from
+the unscaled calculation. The task is offline sizing of a randomized
+sketch. Direct counts win if the frequency table itself is all one needs.
+
+** 4 · Which passive tag passes the receiver test?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a810d966552a
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+In a synthetic multipath chamber choose amplitudes (1,4,4) or (2,2,5).
+Assume independent uniform phases. Both have total 9 and squared sum 33.
+Normalized power H has peak one. For a fourth-order detector term,
+$E H^2=(2(\sum b_i^2)^2-\sum b_i^4)/9^4$. The fourth-power sums are
+513 and 657. Only 1665/6561 clears 0.24. The other value is 1521/6561.
+This illustrates a specified response term. A real turn-on threshold
+requires calibration. For a receiver sweep use [[file:../C1445/2026-12-11-rf-moment-applications.md][the polynomial gain model §1]].
+
+** 5 · Did a channel emulator load the right five paths?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a80f6bda1945
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Give B=16 and the first five nonconstant exact moments of (3,1,1,1,10).
+The first two numerators are 112 and 15004. Recover the polynomial
+$(t-1)^3(t-9)(t-100)$ and multiply back the known factors. Retain the
+triple root. No noisy identification, unknown diffuse component or
+root-finding claim. For the next experiment change 3 to 4, recompute
+B=17 and keep raw signed sums in the display. Two tens become 9 and 11.
+The recurrence width stays eight. See [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][exact example]].
+
+** 6 and 8 · Where should an optical test bench move light?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a80e264f46e0
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Model identical input and detected modes with amplitudes $\sqrt{b_i/B}$
+on each path. Between them apply independent random phases. For a fixed
+frame a photon returns with probability H. Send conditionally independent
+photons, freeze phases within the frame, redraw between frames. Assume
+ideal detection. For K photons the empty-frame probability is
+$\sum_{j=0}^K(-1)^j\binom Kj m_j$. Redrawing every photon instead gives
+$(1-m_1)^K$. Let the reader toggle this assumption.
+
+- Gradient case. Number 256 × 256 cells in row order with b_i=i starting
+  at one. At K=32, find the smallest and largest gradient entries. Shift
+  a small amount from largest to smallest and recompute. A first-order
+  improvement can fail at a large step. Offer a smaller step or a tie.
+  Run sizes 256, 4096, 65536 as device limits permit.
+- Exposure case. For i=1,…,4095 set scattered amplitudes to 9i and a
+  reference to the sum of the integers i, giving 10% reference amplitude.
+  Sweep K=1,…,2048 from the same prefix. For each target show adjacent
+  exact probabilities at the first crossing or report no crossing.
+  Compare the complete sweep including the binomial transform. Accelerate
+  both arms fairly. No dark counts, losses or measured instrument data.
+
+** 7 · Did pooling five calibration labs erase a singularity?
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a80d29b61bbd
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Use [[file:weighted-sphere-moments.org][the lab example]]. Change relative precision 3 to 4 and
+renormalize all weights. At coincidence put the two leading arrows
+head to tail, then show the corrections on a common ray in ratio 99:31.
+These are relative asymptotic terms from C1452 §§4,7. Distinguish from
+raw lab measurements and from a live weighted-sphere implementation.
+
+* Evidence for any public comparison
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a80c741eda07
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+- Record the exact case, complete outputs, versioned commands, build,
+  hardware, threads, memory, seeds, repetitions, stopping rules and output
+  comparison. Include setup, data conversion, reconstruction and printing
+  consistently. Report cold and reused work separately. Compare on identical
+  native hardware with interleaved runs. Distinguish sampled estimates
+  at a stated accuracy from exact results. Show losses and crossovers.
+- C1672 compares internal methods. Add a tuned external baseline for each
+  timed task. For the polynomial workload investigate [[https://flintlib.org/doc/nmod_poly.html][FLINT modular series
+  and multipoint evaluation]]. Name the actual implementation and version.
+  A custom FLINT implementation tests that implementation. Do not infer
+  an off-the-shelf tool result. Give the direct method symmetry shortcuts.
+- Show the visitor's local WASM run first. Match the case and exact result
+  to the recorded runs. Ratios come only from the matched recordings.
+  Changing an input disables unmatched comparisons. Give timeouts a time
+  limit, allow cancellation and show a smaller preset on constrained devices.
+  Choose the strongest representative win only after exposing the full grid.
+
+* Private visual guide outlines
+:PROPERTIES:
+:ID: org:01a26e19-bd3e-75ea-9fd5-a80b51ebcb3d
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Follow [[file:../visual-proof-design.md][White Atlas]]. No approved manuscript or verified public destination
+yet. The screens illustrate interactions. They are separate from the print
+guides. Before production pin manuscript labels, read the opening, check
+the headline coverage and follow the print and accordion sign-off.
+
+- =phasor-moments= · C1453 §2, handoff §2. Start with the six two-slot
+  outcomes. Circle matched powers to explain the factorials. Align power
+  sums by degree. Reverse one coefficient row to expose all expected shares.
+  Cross out division by −33 modulo 11, lift first, then recover five lengths.
+  End on the output bits forced by the denominator example.
+- =phasor-recurrences= · C1449 §§2–6. Reuse the private [[file:../C1449/visual-proof/phasor-width.pdf][width guide]].
+  Stack two occupations at 10. Separate their expansions, show how the loop
+  acts on each factor and locate the doubled root. Match the lower and
+  upper bounds, then split the location without changing width.
+- =weighted-sphere-moments= · C1452 §§3–7. Reuse [[file:../C1452/visual-proof/hidden-collision.pdf][the collision guide]].
+  Compare lab groups, align the phases, expose the surviving correction,
+  show the triangular transfer and remove the endpoints. If the inverse
+  remains in scope add the reciprocal polynomial and its final coefficient.
+
+For each move show what is exact for that case and which general result
+comes from the paper. Match colours with shapes, provide keyboard and
+touch controls, a reset and a shareable case. Test grayscale, both site
+themes and small screens. A fresh reader must be able to explain the
+critical inference from the guide alone.

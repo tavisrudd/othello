@@ -1,0 +1,117 @@
+#+title: Other uses for exact moments · private candidates
+#+date: 2026-12-12
+
+C1479. These are proposed workloads with synthetic inputs. No deployment,
+speed or accuracy claims. See [[file:../C1453/2026-12-12-ergodis-handoff.md][the exact checks]] and
+[[file:../C1453/2026-12-12-exact-transform.md][the cost model, §§1–4]]. Use the unscaled squared length H. If a routine
+returns normalized moments, multiply moment j by the total length to
+power 2j before comparing different totals.
+
+* First test · two training batches fool the variance check
+:PROPERTIES:
+:ID: org:01a26e19-bd51-76d2-ab61-c742ff5b23d0
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+An ML infrastructure engineer wants to size a streaming sketch of repeated
+feature IDs in an embedding batch. Write f_i for the frequency of ID i and
+F_k for the sum of their kth powers. F₂ counts ordered equal-ID pairs,
+including self-pairs. This measures repetition.
+
+- Batch A has 18 IDs once each and 14 three times each.
+- Batch B has 24 IDs twice each and three four times each.
+
+Both contain 60 tokens. Both give F₂ = 144 and F₄ = 1152. Map each ID
+to one independent uniform direction in the plane and reuse its vector at
+every occurrence. Square the length of the vector sum. Its mean F₂ and
+variance F₂² − F₄ agree across batches. Yet F₆ is 10224 versus 13824.
+The third raw moment 6F₂³ − 9F₂F₄ + 4F₆ already separates the batches
+by the multinomial expansion. This makes a useful test for implementations
+that accidentally replace each occurrence by an independent draw.
+
+For independent sketch replicas, combine moments by binomial convolution.
+Compare the smallest replica counts that certify a given relative tolerance
+and failure budget using even centered moment bounds on the mean. Report
+inconclusive bounds too. A gap in third moments alone guarantees no change
+in the chosen count. The spectrum is known only during offline sizing.
+Compare direct counting, randomized signs and simulation. A small discrete
+hash alphabet or limited independence needs its own moment argument.
+
+* Second test · a normalization kernel with unequal groups
+:PROPERTIES:
+:ID: org:01a26e19-bd50-724d-980b-df4f3f29ca84
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+A framework engineer validating a fused reduction can generate 64 iid
+standard Gaussian channels. Average disjoint blocks of sizes (4,8,12,16,24).
+Center the five means with weights equal to block size divided by 64,
+then divide by the weighted RMS deviation. The independent means have
+variance reciprocal to block size, precisely the whitened sphere model.
+Check the second and fourth moments of the weighted mean of the cubed
+outputs. Repeat with 64 singleton blocks for ordinary LayerNorm before
+the affine map and with epsilon zero.
+
+Compare a scalar reference and the fused kernel on identical inputs.
+Use exact moments to set sampling tolerances and deliberately inject
+unweighted centering and wrong-axis errors. Check each output too, since
+many bugs preserve moments. Real activations can be correlated. Nonzero
+epsilon changes the radial law. This test supports an idealized kernel
+check, never an inference about trained-model quality. Start with the
+triangular oracle. Time the fast transform only for large banks of shapes
+or long prefixes. Include the cost of clearing denominators.
+
+* Third test · remove rotational augmentation noise in a pooling loss
+:PROPERTIES:
+:ID: org:01a26e19-bd50-724d-980b-df4e28e725c7
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+A researcher testing a set encoder can rotate each planar feature
+independently before summing. Try lengths (1,2,3,5) and (2,2,2,5).
+A rotation-equivariant feature map preserves the prescribed rotation
+action. Conditional on the incoming vectors, uniform independent rotations
+give the planar walk exactly. Evaluate the mean squared error of a polynomial
+in squared pooled length against a scalar target. Compare two pooling
+weight choices and check the loss gradient against sampled augmentation
+and independent directional differences. Hold total scale fixed in the
+integer adjoint and apply the normalization derivative separately.
+
+A shared rotation leaves length unchanged. Attention recomputed after
+rotation breaks the fixed lengths assumption. Arbitrary learned real
+lengths need a separate approximation analysis. For a quadratic loss in
+H use low-order formulas. A longer polynomial or repeated offline
+gradient checks would justify a time comparison.
+
+* Outside ML · reach of a freely turning planar arm
+:PROPERTIES:
+:ID: org:01a26e19-bd50-724d-980b-df4d3a43db2f
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+A robotics instructor can compare link lengths (3,1,1,1,10) and
+(4,1,1,1,10) under independent full-turn uniform relative joint angles.
+Successive addition modulo a turn keeps absolute bearings independent
+and uniform. In the first arm two alignments coincide at radius 10.
+In the second they split to 9 and 11. Put extra quadrature nodes near
+these radii when testing a radial occupancy simulator, then check its
+moments against the exact prefix. See [[file:examples.org][the shared example]]. This concerns
+sampling density. Joint stops, collisions or a
+fixed base heading require checking the model again. A short arm is a
+good illustration and a poor speed test.
+
+* Performance decision
+:PROPERTIES:
+:ID: org:01a26e19-bd50-724d-980b-df4c85669df7
+:ADDED: [2026-12-12 Sat 23:31]
+:END:
+
+Prioritize the matched sketch batches. Scale by repeating each profile
+on disjoint fresh IDs, then include uneven spectra with many distinct
+frequencies so repeated lengths do not privilege one method. Sweep both
+number of IDs and order. Compare exact binomial-square convolution,
+including a repeated-length shortcut, to the fast prefix at identical
+output conventions. Record time, peak memory, output bits and the
+replica decision. Keep the simpler method if no useful decision changes
+before bounds become vacuous. Treat the remaining examples as correctness
+or teaching cases until a larger workload is identified.

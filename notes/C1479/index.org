@@ -48,3 +48,10 @@ No manuscript drafts or release decisions.
 Compare =phasor-moments=, =phasor-recurrences= and
 =weighted-sphere-moments=. Identify claim ownership, the main example,
 the proof and evidence dependencies, and alternatives to three papers.
+
+- [[file:2026-12-12-decision.org][Recommendation and alternatives]] · [[file:examples.org][Opus casebook and plate plans]] · [[file:opus-cases.pdf][Eight mockups]]
+- [[file:phasor-moments.org][phasor-moments]] · [[file:phasor-recurrences.org][phasor-recurrences]] · [[file:weighted-sphere-moments.org][weighted-sphere-moments]]
+- [[file:non-rf-uses.org][Additional non-RF examples]] · [[file:../C1480/index.org][Wider release inventory]]
+
+Each brief holds its pending checklist. Approval of the split and
+fresh assembled manuscript reviews remain open.
