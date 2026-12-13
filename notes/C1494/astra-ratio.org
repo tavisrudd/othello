@@ -1,0 +1,153 @@
+#+title: C1494 · Astra mathematical referee report · 2026-12-13
+
+* Cold report at 8e20e90c4
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661eaf2c9655
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+I read 2026-12-13-ratio.org, degree.org C–D and controls.org G as
+private source. I take the underlying derivative field interpretation
+and independence in degree.org A as inputs. No venue, rendered paper,
+external priority evidence, earlier reviews or brief informed this pass.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661dafd80cc8
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The title and Statement ask how large the generic degree of a derivative
+projection can be per likelihood solution on r parallel rows. I infer an
+audience in algebraic statistics and differential algebra familiar with
+torus parametrizations. For each positive weighting on the stated
+supports, D/M is at most r(r+1)/2, sharp already on equal full rows.
+The loss at a root turns each distinct likelihood pole into a budget
+for derivative degree. A full positive construction controls the other
+possible losses by varying the shifts.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661c2a2a23ae
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The sharp constant supplies genuinely directional information. In G the
+alternating interpolation weights give equal moments through 2d, with
+first difference at 2d+1. Their Wronskian has order 2d at 1, exhausting
+its degree. Positivity there excludes roots at 1 and any shared or
+multiple root elsewhere would consume another zero. Thus M/D = 2d.
+The new upper bound in the opposite direction is uniform in lengths and
+holes under C's endpoint, independence and gcd conditions. Attainment
+is existential in the shifts. I see no assertion of attainment for each
+fixed shift vector. I assess internal significance only.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661b57e79e60
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+1. Generic nonzero shares determine the row scalars up to common
+   normalization over the z-line. Bézout on the offsets recovers z from
+   within-row ratios after dividing out masses. Singleton rows cause
+   no problem. For a fixed nonzero root the residue divided by the
+   root is affine in shares, nonzero at a vertex with positive
+   multiplicity. Even equal positive multiplicities give a nonzero
+   constant. Infinity has finite image and avoiding its value and
+   that at zero leaves the generic fiber count unchanged. Hence M
+   counts distinct complex roots, and is positive by gcd one.
+2. In C the minor on rows 0 through r−1 has both endpoint coefficients
+   nonzero. The primitive linear incidence polynomial and projective
+   recovery therefore give the stated D assuming the independence
+   input above. In D the minimum assignment pairs increasing derivative
+   orders with increasing vanishing orders. Choosing min(v_i,i) gives
+   strictly increasing indices. After any triangular prefix the suffix
+   starts at a with v_j at least j, so factoring falling factorials of
+   length a leaves a nonzero Vandermonde. This confirms the gcd order
+   including an empty prefix or suffix.
+3. At each listed root the excess of the gcd order over the proposed
+   lower bound equals
+   \[
+      \sum_i (v_i-m_i)+\sum_i(i-v_i)_+ .
+   \]
+   The filtration gives nonnegativity term by term. Equality forces
+   distinct positive orders, which conversely form an adapted basis.
+   Any gcd zero elsewhere subtracts separately. Cyclic rotations give
+   orders 1 through r at each root and full positive support.
+4. Over C(z), a repeated shift-dependent factor would square-divide
+   the leading homogeneous Vandermonde, whose linear factors remain
+   pairwise nonassociate at b_0=0. A repeated shift-independent factor
+   can only come from the row roots. Clearing denominators via
+   primitivity in z and using separability is valid. Removing the full
+   fixed powers is defined over the rationals here. A nonzero leading
+   coefficient and discriminant then survive algebraically independent
+   specialization. Possible contact with a fixed root under special
+   shifts is harmless because its gcd order was checked directly.
+5. Differentiating W gives the minor on rows 0 through r−2 and r
+   minus the trace of the shift diagonal times W. Thus an extra
+   nonzero common root would be multiple in W. In the displayed
+   two-row case the logarithmic derivative difference contributes
+   −z/((1+z)(1+2z)), giving the stated quadratic after extraction.
+   Its discriminant and evaluations check. This proves D=6 and M=2
+   directly, independent of the provenance of that example.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661a14144a28
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+The move from local equality to the distinct task of excluding other
+losses is particularly effective. The named two-row example lets the
+reader check what the generic discriminant argument accomplishes.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-661912c31dfb
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+None for the degree comparison or its sharpness.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-6618bcde72bc
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+AR1 (minor, Statement, last sentence). The token sentence reads as an
+additional impossibility claim. The extract specifies neither an error
+criterion nor an approximation class. As a scope limit, simply say
+that the comparison gives no token bound here. If a theorem is intended,
+point to its precise hypotheses and example. This affects no inequality.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e85-d45d-7553-812b-6617efe43d10
+:ADDED: [2026-12-13 Sun 01:29]
+:END:
+
+Minor revision for AR1 only. The mathematical comparison is sound with
+the stated imports and merits retention as a private result. This read
+does not cover a future assembled manuscript.
+
+* Calibration after freezing the report
+:PROPERTIES:
+:ID: org:01a26e86-49e7-7760-8feb-58ffc923f24e
+:ADDED: [2026-12-13 Sun 01:30]
+:END:
+
+Cold text frozen as Git blob ab570b5cde0bddd7e310e1f066f8b60c554c8d34.
+The provisional attention-derivative-degree treatment in brief.org
+places rational maps and differential algebra first and statistics
+second. My reading placed more weight on statistics because the extract
+starts with likelihood degree. The pole calculation gives the necessary
+transition. The sharp comparison extends the proposed C–D and G sequence
+naturally. It requires no change in mathematical conventions.
+
+The card separates tied and arbitrary values and reserves manuscript
+decisions. The brief's exclusions and degree.org F concern reconstruction
+and lower bounds. AR1 remains a small scope clarification for the owning
+editor. A direct check after revision is that Statement leaves the token
+question outside the comparison. No change in the proof is indicated.
