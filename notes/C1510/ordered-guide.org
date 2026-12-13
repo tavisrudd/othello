@@ -1,0 +1,152 @@
+#+title: One law for every setting · Visual guide to ordered-reconstruction
+#+date: 2026-12-13
+
+* Scope and cover
+:PROPERTIES:
+:ID: org:01a27113-2df4-75bc-8ee1-6a570bdcddcd
+:ADDED: [2026-12-13 Sun 13:23]
+:END:
+
+[[file:index.org][C1510]] · [[file:ordered-reconstruction.tex][Minimax Reconstruction of Ordered Families in Total Variation]]
+· [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][Approved brief]]. Base the private plan on be21e2d557abea8fda7964bcc08b5b8373a9e4f6.
+The [[file:../C1492/visual_proof/signs.pdf][three-sign guide]] remains a separate worked companion.
+No public landing page verified. Pin the public revision and check its
+actual repository before adding a footer link.
+
+Write for a mathematical statistician. An observation has the same
+law at every setting. How closely can one output law q reproduce all
+the targets? The picture to remember is a strip that can expire only
+once. It lets us weigh the strongest objection to q and construct a
+law meeting that objection. The bit bound uses binomial structure.
+
+Unnumbered cover, “What can one law cover?” Right panel /exact example/.
+Overlay three count profiles on four unit-width columns with common
+height scale 0 to 24. Mark the two shared strips of height 3. Invite
+the reader to spend 24 units. Use the full paper title, private guide
+status in the description and “Tavis Rudd / December 2026”.
+
+* Seven plates
+:PROPERTIES:
+:ID: org:01a27113-2df4-75bc-8ee1-6a567d73a732
+:ADDED: [2026-12-13 Sun 13:23]
+:END:
+
+1. *How much is new?* /local argument/ · [[file:ordered-reconstruction.tex][eq:order, eq:union]].
+   For finitely many outcomes, cut one column at height y. Shade the
+   settings reaching y on a horizontal track. They form an interval
+   by hypothesis. Slide forward along any increasing list. A strip
+   seen earlier and present now also covered the previous setting.
+   Thus the newly covered area is precisely the successive TV
+   distance, half the absolute difference summed over outcomes.
+   The union has area one plus the sum of those distances. A law
+   of area one missing at most λ per row leaves at most kλ
+   uncovered over k vertices. Can three rows force more than two?
+
+2. *Insert the fair row.* /exact example/ · [[file:ordered-reconstruction.tex][sec:path, three signs]].
+   All three independent signs with common bias p were erased.
+   Group by plus count, using uniform placement within each count.
+   In units of 1/24 show p=0, 1/2, 1 as (24,0,0,0), (3,9,9,3),
+   (0,0,0,24). First hide the middle row. The endpoints alone cost
+   12/24 by their midpoint. Reveal it, keeping the scale. The union
+   now costs 24+21+21. Divide the excess 42 by three vertices to
+   force 14/24=7/12. Can 24 units cover 10 in each row?
+
+3. *Buy the strips that last.* /exact example/ · [[file:ordered-reconstruction.tex][eq:scan]].
+   Keep the same rows. First buy 3 units reaching the fair row and
+   7 expiring immediately. There buy 3 reaching the last row and
+   split 4 equally between the middle columns. Buy the final 7.
+   Slide purchases to the base of each column. The resulting law is
+   (10,2,2,10)/24. This verifies the three rows only.
+   /local argument/ · Highlight the last purchase at i that expired
+   before a buying row j. At i every strip reaching j was exhausted.
+   Later purchases still cover j, so total spend at j equals spend
+   through i plus the target overlap minus the intersection of i,j.
+   /from the paper/ · thm:path completes the scan, including the
+   no-expiry case. Finite ordered settings or continuous laws on a
+   compact interval with interval superlevels admit a center at the
+   maximum path ratio. Keep one maximizing row per outcome to
+   preserve the union and shorten the witness. How do we handle
+   every bias between the three displayed rows?
+
+4. *Cut where the winner changes.* /local argument/ · [[file:binomial.tex][eq:partition]].
+   Circle the latest maximizing row in each count column of plate 2.
+   The row indices read 1,2,2,3. For binomial laws the later-to-earlier
+   likelihood ratio increases with count in the interior. Show the
+   inequality P_s(i)P_t(j)≥P_t(i)P_s(j) for s<t, i<j by continuity
+   at the endpoints. Winners therefore form
+   consecutive blocks. /exact example/ · Peak masses of {0}, {1,2},
+   {3} over [0,1] are 1, 3/4, 1, since the middle mass is 3p(1−p).
+   Subtract 7/12 from each. These demands already total one, forcing
+   5/12, 1/6, 5/12 at that error.
+   Independent check for the symmetric law, [[file:ordered-reconstruction.tex][sec:path]].
+   For p≤1/2 the first column alone suffices if (1−p)³≥5/12.
+   Otherwise p>1/4. Each middle column supplies 1/12 and the
+   two ends supply at least 1/4 together. Reflect for p≥1/2.
+   This proves R=7/12 on [0,1]. Which split does the algorithm find?
+
+5. *Watch two counts enter together.* /from the paper/ · [[file:binomial.tex][eq:envelope, eq:entry]].
+   Use R=7/12 from plate 4. Prefix budgets A through
+   counts 0,1,2,3 are (5,5,7,12)/12 by [[file:search.tex][sec:search]].
+   Draw the highest eligible A_j−F_v(j) and zero, with F cumulative
+   through j. Start j at j/3 and extend the last row by (2−v)P₁
+   to v=2. Take the largest tied index. Mark the first entry height
+   of each count on its own declining column.
+   /exact example/ · The winner moves from −1 to 0 when
+   (1−v)³=5/12. G₁≤G₀ wherever both are eligible. Prefix 2 takes over at
+   s=(3+√7)/6 where 3s(1−s)=1/6. Prefix 3 takes over at 19/12.
+   Read off (5/12,(1−s)/6,s/6,5/12). Reflect and average to recover
+   plate 3. The general entry theorem supplies the asymmetric law.
+   Must a computer locate a switch exactly?
+
+6. *A late switch loses little mass.* /local argument/ · [[file:precision.tex][sec:precision]].
+   Use a schematic grid with exact and rounded first entries r<h
+   in either order. Mark the winners j≥i at r and l<i at h−1
+   in the respective systems. Their common eligibility and ordered
+   winners matter. Shade the drops of counts l+1 through j.
+   Their sum is the increase in the exact score difference G_j−G_l.
+   One comparison is exact, the other loses at most twice the score
+   error. Thus even a long delay costs that little mass in count i,
+   plus one grid step. /from the paper/ · thm:precision pays also for
+   order-preserving corrections, block evaluation and normalization.
+   For m≥1 and rational 0≤a<b≤1 of at most H bits per numerator
+   and denominator, the partition lower bound and returned law's
+   worst error fit one interval of width 2^{-P}, P≥1, in
+   (m+1) poly(P+H+log(m+1)) bit operations. What does the freedom
+   to reconstruct jointly buy?
+
+7. *Fair signs can agree more often.* /exact example/ · [[file:ordered-reconstruction.tex][sec:path]].
+   Use the plate 3 law and independent fair draws. Align two bars
+   for each constant string, 10 versus 3 units in 24. Both give
+   marginal probability 1/2 per sign. Compare worst overlap over
+   [0,1], equal to 1−R for the optimum.
+   /local argument/ · For independent output biases q_i the product
+   of endpoint overlaps is at most 4^{-m}. Uniform strings achieve
+   2^{-m} throughout as a lower bound since min(x,2^{-m})≥x2^{-m}.
+   /from the paper/ · [[file:windows.tex][thm:wide, cor:full-overlap]].
+   Divide the angular interval from 0 to π into gaps of typical
+   length √(8 log(π√m))/√m. Label this asymptotic illustration,
+   allowing exceptional gaps. End on the full-range comparison.
+   The optimal worst overlap is asymptotic to 2√(log m)/(π√m).
+   Independence limits it to 2^{-m} exactly.
+
+* Production and Opus
+:PROPERTIES:
+:ID: org:01a27113-2df4-75bc-8ee1-6a55264b5d2c
+:ADDED: [2026-12-13 Sun 13:23]
+:END:
+
+Use [[file:../visual-proof-design.md][White Atlas]] A4 landscape, STIX Two and IBM Plex Mono. Cobalt
+outlines mark available area, ochre hatching marks purchases and
+vermilion brackets mark deficits. Label panels at right by the
+indicated evidence class. Keep the exit extension distinct from
+admissible biases. Render exact profiles from formulas. Test each
+plate in color and grayscale and get an unaided explanation of
+the switch bound. Recheck title, metadata, numbering, PDF links
+and the README thumbnail accordion against the final PDF.
+
+For [[file:../C1492/opus.org][Opus]] keep the same starting view. Insert the fair row, spend
+the 24 units, then sweep p with the lawful center fixed. Toggle
+independent signs while keeping their marginals fair. For larger
+counts show the witness partition, law and certified bracket
+separately from any sampled sweep or elapsed time. Distinguish
+computing a table from drawing a random sample. No timing claim.
