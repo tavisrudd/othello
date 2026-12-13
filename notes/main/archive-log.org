@@ -25,6 +25,8 @@
 - [2026-12-13 Sun 03:57] [[file:../C1505/index.org][C1505]] — Unit weights, shuffled arrival and pooled failure law reviewed with five plates and a 64-request case. C1494 charter decision pending.
 - [2026-12-13 Sun 07:39] [[file:../C1507/index.org][C1507]] — Proof checks accepted within original scope. Isolate shorter equal-mass lead in dated disposition.
 - [2026-12-13 Sun 07:39] [[file:../C1508/index.org][C1508]] — Independent review accepted. Added neutral query control. Exact preparation, eight for prescribed logs, nine for arbitrary flags.
+- [2026-12-13 Sun 07:47] [[file:../C1516/index.org][C1516]] — Seven-paper review filed. Conditional AI tests and independent referee corrections routed.
+- [2026-12-13 Sun 07:47] [[file:../C1517/index.org][C1517]] — Independent algorithm proposals ranked with comparison and failure tests. Novelty remains open.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

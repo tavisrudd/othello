@@ -33,7 +33,7 @@ Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
 :ADDED: [2026-12-13 Sun 07:41]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private mathematical tests in notes/C1518/ with claims, counterexamples, independent checks and experimental controls. No training or deployment.
 
 * TODO Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
 :PROPERTIES:

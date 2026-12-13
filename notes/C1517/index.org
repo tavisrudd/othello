@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1517
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks for a second round based on third-party work in recent-advances-in-math.org, independent of our papers
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 07:36]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 07:47]
+  Note: Independent algorithm proposals ranked with comparison and failure tests. Novelty remains open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -33,12 +37,17 @@ Astra xhigh second pass for new algorithms from independent external advances
 :ADDED: [2026-12-13 Sun 07:36]
 :END:
 
-Define allowed paths and acceptance evidence before implementation.
+Private review in notes/C1517/ with external sources, algorithms, baselines and stopping conditions.
 
-* TODO Astra xhigh second pass for new algorithms from independent external advances
+* DONE Astra xhigh second pass for new algorithms from independent external advances
 :PROPERTIES:
 :ID: org:01a26fd5-ac84-7230-a118-1ae07f3f5625
 :ADDED: [2026-12-13 Sun 07:36]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 07:47] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Use [[file:../recent-advances-in-math.org][the external results]] as the sole starting pool. Develop independent
