@@ -1,0 +1,28 @@
+#+title: Main · incidental discoveries
+
+* 2026-12-13 · Does keeping only the total make replay cheaper?
+:PROPERTIES:
+:ID: org:01a27052-989f-7553-9bbf-6d855d7b0852
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Provenance · [[file:../C1510/2026-12-13-menu.org::*Short menus · ruling out better arbitrary products][C1510 short-menu proof]], 4fa9a4911, quadratic test.
+The intended question was the price of a hard menu limit for joint
+replay. I was not looking for a separation between observation models.
+
+The total is sufficient for the true tilt family. The proof against
+arbitrary product replays also uses the sum of squared scores.
+Keeping these two totals already preserves the joint exponent since
+the acceptance event factors through them and projection can only
+increase overlap. The first total alone may conceal excess variance
+in a replay whose factors are outside the family.
+
+Cheapest discriminator · For a Binomial(2,p) batch on 0,1,2, compare
+a menu of genuine policies against batches drawing 0 or 2 with the
+same mean. Their variance doubles. Allow one batch to randomize
+parity so the comparison cannot be decided by the lattice alone.
+Does this improve the short-menu exponent for the total alone?
+A matching upper bound using only that total would refute the lead.
+
+Evidence · Reasoned for two totals. Open question for one.
+Status · Open lead.

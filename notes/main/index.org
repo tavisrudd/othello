@@ -23,6 +23,7 @@ completion line from each =c set ID done --note RESULT=.
 :END:
 
 [[file:sequence.org][Cross-lane paper sequence]] · =c --lane main next=
+[[file:discovery-track.org][Incidental discoveries]] · Observations outside the work queue.
 
 Use =c --lane main next= to inspect started and ready work, read a card with
 =c ID=, then start it with =c set ID started=.
