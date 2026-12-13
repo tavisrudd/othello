@@ -1,0 +1,148 @@
+#+title: C1525 · Astra · Independent mathematical referee report
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae89fbe682a
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+I read =notes/C1523/extremes.org= at
+=ee9d4dbe29daaa8a2ff0e27fce060e3951c830b8= as a private research note.
+The opening (lines 16–32) asks a numerical linear algebra question for
+readers working with fixed-size sampling laws. How bad can the energy
+error of preconditioned conjugate gradients be after k exact steps?
+It places the worst relative error between \((2k)^{-k}/(12e^3)\)
+and \((2k)^{-k}\), uniformly over dimensions. Lines 40–52 supply the
+decisive fact. The eigenvalues above the unit baseline share just one
+unit of excess. Lines 99–117 turn this into a product bound, and lines
+125–188 realize the matching order with a single draw. The last section
+determines the exact first and second step suprema.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae72e5ecc90
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+The striking point is the lower construction inside the sampling family.
+A trace estimate on an arbitrary positive perturbation of identity would
+leave open whether this Fisher problem can approach the resulting rate.
+The construction uses only \(k+2\) items, the smallest possible number
+without damping. It even permits direct solution by dividing a zero-sum
+right side by the probabilities. This cleanly separates a worst case for
+the iteration from a lower bound for solving the system. The result gives
+no timing prediction, finite precision guarantee, or matching lower bound
+at prescribed positive damping. The note makes no solver priority claim.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae627dab916
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+I checked the entire specified extract by hand. I also read the model
+and preconditioner passages in =notes/C1521/bayes.org= (33–45, 140–177)
+and the source identification in =notes/C1523/sampling.org= (34–49).
+I checked the cached text of Cesari and Colomboni, arXiv:2607.13990v2,
+model (1) through Theorem 1.1 (2), against those hypotheses. The PDF
+SHA-256 is =57523161dbc548330baef2d4c8523bea4a1526c56d4c5e785be2d664bfc91009=.
+Their \((\Sigma,v,V)\) are precisely \((C,d,\sum_i d_i)\) for every
+positive product law with \(0<m<n\). I take \(C\succeq M\) from that
+theorem. I did not referee its proof or assess priority.
+
+1. On whitening by D, constants become the direction \(\sqrt d\).
+   On its orthogonal complement the whitened M is identity, and the
+   whitened C has trace n. This proves the unit excess and, by the
+   same generalized eigenvalues, the trace claimed for E. Compression
+   and equal identity damping contract the trace as stated. For the
+   collapse example the first-order degrees are \((n-m)\delta\)
+   and \(m\delta\), and the normalized cross block has limiting
+   singular value one. This verifies the condition supremum for each
+   admissible m, including both endpoint sizes, and the n=2 exception.
+
+2. With a nonzero starting error the conjugate-gradient minimization
+   allows any polynomial of degree at most k normalized at zero. The
+   Lanczos basis uses the energy inner product. Multiplication by
+   \(A^{1/2}\) turns it into a Euclidean orthonormal basis and commutes
+   with A, so the positive compression genuinely has the same trace
+   budget. The alternating vector gives minus twice the off-diagonal
+   sum. The determinant recurrence cancels the backward terms, leaving
+   the forward product. Division by \(\det J_k\ge1\) and AM–GM give
+   precisely \((2k)^{-k}\). Breakdown within k steps gives zero error.
+
+3. The interpolation lower bound weights squared energy correctly.
+   At the nodes the values \(\operatorname{sgn}(\ell_j(0))/S\) even
+   interpolate to a legal polynomial, confirming equality for that
+   starting distribution. The odds satisfy \(1=\sum p_i\le nc\).
+   The secular factor has strictly negative derivative between poles,
+   and its root at \(t=-1\) accounts for the discarded zero eigenvalue.
+   Substituting the root condition into the two Chebyshev identities
+   reproduces both formulas in lines 166–169. In particular
+   \((2n-3)(n-1)/4\ge n^2/6\) for \(n\ge3\), with equality at three.
+   Differentiating the full determinant supplies the factor
+   \(\lambda_j\) in line 178. The bound for S divided by \((2k)^k\)
+   simplifies to \(12e(1-1/n)(1+2/k)^k\le12e^3\). All positive nodes
+   are distinct. For smaller n, the quotient dimension is at most k.
+   Finally \(-\log R_k=k\log(2k)+O(1)\) gives the stated iteration
+   asymptotic by the proposed two tests, with integer rounding harmless.
+
+4. The limiting pair \(1,2\) gives \(S=3\). For two steps the quadratic
+   in lines 204–206 is one at zero. The constraints imply
+   \(2u\le b\le1-u\), and the derivative of
+   \(u(1-2u)/(2-u)\) has the sign of \(1-4u+u^2\).
+   The interior maximum \(2-\sqrt3\) therefore gives the displayed
+   \(R_2\). The four probabilities are positive for small enough
+   \(\delta\). The equal pair gives the specified contrast, the rare
+   coordinate contributes a limiting eigenvalue one, and trace four
+   forces the other positive limit \(2-u\). These three distinct limits
+   have interpolation signs \(+,-,+\), giving the matching lower bound.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae5fdc78c4f
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+The opening states the algorithmic limits early. Placing the collapse
+example before the product argument makes clear why a sharp condition
+number alone misses the fast convergence. The interpolation paragraph
+is particularly effective because its choice of initial error serves
+both the general estimate and the two sharp examples.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae4fce4789a
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+No blocking or substantive defect found in the stated exact-arithmetic
+result. The factor \(12e^3\) is a valid comparison constant. Optimal
+constants for \(k>2\) remain outside the claim.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae3dfd13879
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+- A1 (lines 54–62). For general P at zero damping, specify the quotient
+  by \(\{y:Py\in\operatorname{span}(\mathbf1)\}\), with right sides
+  orthogonal to that kernel. A redundant coordinate can be another
+  null direction. A zero-dimensional quotient has no nonzero initial
+  error. Identify the contracted trace explicitly by
+  \(\operatorname{tr}(V^\top EV)=\operatorname{tr}(EVV^\top)
+  \le\operatorname{tr}E\) since \(VV^\top\preceq I\). The trace of
+  \(V^\top V\) itself can exceed one.
+- A2 (line 206). Say “nondecreasing” in b. The ratio is constant
+  when \(u=0\), which leaves the optimization unchanged.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a2700e-6f1f-72b0-a9c5-eae2d265d846
+:ADDED: [2026-12-13 Sun 08:38]
+:END:
+
+Minor revision. A1 makes the grouped domain explicit and A2 removes
+a boundary ambiguity. The proof and sharpness examples stand as given.
+This recommendation covers the private extract only.
