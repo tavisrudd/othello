@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1502
+:LANE:     gem-mining
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 coordinated private algorithm series, C1444 and Ergodis C1688
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26ed5-1844-759d-bcf9-f6271f8d3d7d
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 02:56]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1502 — Verify the local projective decoder and precision lift for the algorithm release
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26ed5-1844-759d-bcf9-f626b4dc2f71
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+[[file:../C1444/2026-12-11-c1444-deformation-ceiling.md::145][C1444 G1–G2]] · [[file:../C1480/release.org][release inventory]] · [[file:~/src/ergodis-private/notes/C1688/index.org][Ergodis C1688]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26ed5-1844-759d-bcf9-f625f5e290dc
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+Private analytical proof, proposal, guide and Opus examples only in
+notes/C1502/. No changes to C1444, software or public papers.
+Leave the broader programme, priority and source audit with C1444.
+
+* TODO Verify the local projective decoder and precision lift for the algorithm release
+:PROPERTIES:
+:ID: org:01a26ed5-1844-759d-bcf9-f6249c3a5f76
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+Isolate the exact observation and corruption model, decoding radius,
+local cost, precision lifting, and what can be certified outside
+the promise. Review against a worked small case and give Opus
+a reasoned feasibility test. Require independent technical review
+before treating either theorem as ready for a manuscript proposal.
