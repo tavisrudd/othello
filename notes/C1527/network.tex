@@ -1,0 +1,89 @@
+\section{Forty readings for ten channels}\label{sec:network}
+
+An instrument activates five of ten labelled channels at a time.
+Thirty-five carefully chosen bits determine the network up to its
+invisible symmetries. Lose any one and the reconstruction is ambiguous.
+Five extra readings suffice to recover from one known erasure. Which
+five should we buy?
+
+\subsection{Extracting a bit}
+
+Let $n=2d$, with $d\ge5$ and $d\equiv1\pmod4$. The symmetric matrix
+$S$ has zero diagonal and signs $S_{ij}=(-1)^{x_{ij}}$ elsewhere.
+On a half $Y$ of size $d$ we read $\operatorname{tr}(S[Y]^4)$ with
+absolute error less than 16. Call a four-set aligned if its four
+triangle products agree. If $c(Y)$ counts aligned four-sets, then
+\[
+ \operatorname{tr}(S[Y]^4)=d(d-1)(2d-3)-8\binom d4+32c(Y).
+\]
+Indeed, closed walks repeating an opposite vertex contribute
+$2d(d-1)^2-d(d-1)$. On four distinct vertices the three cycle
+products multiply to one. All three equal one exactly on aligned sets.
+Their sum is therefore 3 or $-1$, with eight walks per cycle.
+
+Subtract the known terms, divide by 32 and round. Over $\mathbb F_2$
+the alignment indicator is $1+\sum_e x_e+\sum_{e\sim f}x_ex_f$,
+summing unordered incident edge pairs. To check, switch signs at
+vertices to make the edges to vertex four positive. The remaining
+three bits $a,b,c$ must agree. Expand $1+a+b+c+ab+bc+ca$ with
+$a=x_{12}+x_{14}+x_{24}$ and similarly for the other two.
+On summing over four-sets the linear and quadratic multiplicities
+$\binom{d-2}2$ and $d-3$ are odd and even respectively. We retain
+\[
+ f(Y)=c(Y)+\binom d4=\sum_{\{i,j\}\subset Y}x_{ij}\pmod2 .
+\]
+
+\subsection{A basis of readings}
+
+Label the halves $A=(a_i)$ and $B=(b_k)$. Write $U,V$ for their
+internal bit matrices and $C$ for the cross block. Switching at a
+vertex flips its incident signs. Switching and global sign reversal
+preserve every trace. Switch to zero the last row and column of $C$
+along their spanning tree. This fixes all switches up to a common
+flip. Reversal followed by switching all of $A$ flips only internal
+edges, so set $U_{12}=0$. There remain $D=\binom{2d}2-2d$ free bits.
+
+Read $f_0=f(A)$ and the replacements $f_{ik}$ of $a_i$ by $b_k$
+for $i<d$. With $u_i=\sum_j U_{ij}$ and $c_k=\sum_i C_{ik}$,
+\[
+ H_{ik}=f_0+f_{ik}=u_i+c_k+C_{ik}.
+\]
+Each column sums to zero, giving the omitted $H_{dk}$. Hence
+$u_i=H_{id}$ and $c_k=H_{dk}+u_d$, determining $C$.
+
+Write $f_{ij,kl}$ for replacing $a_i,a_j$ by $b_k,b_l$ in increasing
+index order. Cancelling unchanged edges gives
+\[
+ f_0+f_{ik}+f_{jl}+f_{ij,kl}=U_{ij}+V_{kl}+C_{il}+C_{jk}.
+\]
+Read all $f_{12,kl}$ to obtain $V$, then $f_{ij,12}$ for $i<j<d$
+except $12,13$. The internal sum over $i<j<d$ is $f_0+u_d$, fixing
+$U_{13}$. The degrees give $U_{id}$. These
+$1+d(d-1)+\binom d2+\binom{d-1}2-2=D$ bits thus form a basis.
+
+\subsection{Covering each reading}
+
+Add $f_{dk}$ for $k\ge3$, $f(B)$ and $f_{13,12}$. Use the checks
+\begin{align*}
+ \sum_i f_{ik}&=f_0 &&(k\ge3),\\
+ \sum_{k<l} f_{12,kl}&=f(B),\\
+ \sum_{i<j<d} f_{ij,12}&=f_0+\sum_{i<d}(f_{i1}+f_{i2}).
+\end{align*}
+The first follows from the column sums. In the second, internal
+$A$ edges and cross edges occur zero, $\binom d2$ or $d-1$ times,
+all even. In the third, internal $A$ edges occur $\binom{d-3}2$
+or $\binom{d-2}2$ times, both odd. The $B$ edge occurs
+$\binom{d-1}2$ times, even. On both sides the surviving cross edges
+join $a_i$ for $i<d$ to $b_1,b_2$.
+
+Every reading occurs, with $f_{12,12}$ bought once. Recover the
+missing bit by XOR and run the basis decoder. For $d=5$ the total
+is 40, against 70 for duplication and a rank lower bound of 36.
+The checks are independent since each contains its own added bit.
+They exhaust all checks by dimension. One flip is detectable, but
+flipping $f(B)$ or $f_{12,34}$ gives the same syndrome.
+
+If readings share an outage, price each bundle once and minimize
+total price subject to rank $D$ after deleting any one bundle of
+normalized rows. Losing both indistinguishable positions already
+defeats the singleton guarantee.
