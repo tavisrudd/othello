@@ -1,0 +1,142 @@
+#+title: C1500 · Paying for the ends when query precision varies
+#+date: 2026-12-13
+
+Supplement to [[file:variable.org][the varying precision bound W1–W3]] and [[file:proof.org][U and V1]].
+Private proof for review. The endpoint argument itself needs only
+V1's contour and its integration bound.
+
+* The charge
+:PROPERTIES:
+:ID: org:01a26ecd-dbfa-75c3-8bbe-b04947781c8b
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Keep the model and notation of W1–W3. In particular the total scale
+and mass are unrestricted. Let P≥128, R≥1, L=P log 2, ε=2^(−P),
+N=RL/π². On the reference transcript y(s)=1/√s, write m_* for
+the number of queries with p_j≥γP where γ=1/64. Then
+\[
+                      \pi^2 m_*\ge (R+1/8)L.                 \tag{6}
+\]
+A strategy may ask as many cheaper queries as it likes, subject
+only to stopping on this branch. The inequality holds even if
+all the counted queries are answered exactly.
+
+Consequently the infimum S of worst-case total charges with no
+count cap satisfies, for absolute C and c=(log 2)/(512π²),
+\[
+ \begin{split}
+ N[P+\log_2(1+\log P)-C]+cP^2
+      &\le S\\
+      &\le N[P+\log_2(1+\log P)+C]+CP^2 .                   \tag{7}
+ \end{split}
+\]
+Here each p_j is finite as in W1. This separates the logarithmic
+precision term from an endpoint payment, to within constants on
+P² and an additive O(N). For R large relative to P the additive
+remainder hides the latter payment. No sharp endpoint constant
+is asserted.
+
+* E1 · A taper for the cheaper queries
+:PROPERTIES:
+:ID: org:01a26ecd-dbfa-75c3-8bbe-b048124e58c2
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Use w₀=√g₀, w_R=w₀ exp(R/2), t=log(g/g₀). Form
+\[
+ G(w)=\prod_{j:\,p_j\ge\gamma P}
+             \frac{w-\sqrt{s_j}}{w+\sqrt{s_j}}\,
+       \exp\{-a(w_0/w+w/w_R)\},\qquad a=\gamma L+\log 2 .
+\]
+Here the exponential occurs once, multiplying the whole product.
+On Re w>0 both w and 1/w have positive real part, so |G|≤1.
+The function is analytic through the imaginary axis except at zero,
+real on the positive ray and conjugate symmetric. For real w>0
+outside [w₀,w_R], one summand in the exponent's parentheses
+exceeds one, so |G(w)|≤exp(−a).
+
+We claim that b=max_{w₀≤w≤w_R}|G(w)|≤ε. Otherwise choose
+\[
+           \varepsilon<q<\min\{b,\exp(-a)\}.
+\]
+This interval is nonempty since P>γP+1. Set H_±=1±(q/b)G.
+These functions are bounded with strictly positive real part.
+V1's semicircle argument, with its small indentation at zero, gives
+two admissible laws via F_±(g)=H_±(√g)/√g. The possible singularity
+of the taper at zero causes no boundary term as |G|≤1 on both arcs.
+
+Every counted query is a zero of G. At any cheaper query inside
+the target window the perturbation has magnitude at most q.
+Outside it has magnitude at most exp(−a), since q/b<1.
+In either case
+\[
+ \left|(q/b)G(\sqrt{s_j})\right|
+ \le 2^{-\gamma P-1}\le \frac1{1+2^{p_j}}.
+\]
+Thus the reference reply has relative error at most 2^(−p_j)
+for both laws, by dividing the perturbation bound by one minus
+itself. Induction on replies reproduces the choices of settings,
+precisions and stopping time. At a point attaining b, the difference
+of the two target values divided by their sum is q>ε. This
+contradicts simultaneous success and proves the claim.
+
+The normalization by b controls the uncounted interior queries.
+The taper is needed to preserve control outside the target window
+after this normalization.
+
+* E2 · The charge for the ends
+:PROPERTIES:
+:ID: org:01a26ecd-dbfa-75c3-8bbe-b047d3dd73f7
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Take negative logarithms on the target ray, using the function
+f(v)=−log tanh(|v|/4) of V1 and t_j=log(s_j/g₀). Then
+\[
+  \sum_{j:\,p_j\ge\gamma P} f(t-t_j)
+    +a(e^{-t/2}+e^{(t-R)/2})\ \ge\ L \qquad(0\le t\le R).
+\]
+Integrate against the same density as in V1,
+\[
+       1_{[0,R]}+\tfrac18(1_{[0,1]}+1_{[R-1,R]}).
+\]
+Its mass is R+1/4, every translate of f costs at most π², and
+the density is bounded by 5/4. The exponentials together integrate
+to at most 4 against Lebesgue measure on [0,R]. Therefore
+\[
+   \pi^2 m_*\ge(R+1/4)L-5a\ge(R+1/8)L ,
+\]
+since a/L=1/64+1/P≤3/128. This proves (6).
+
+* E3 · Counting each bit once
+:PROPERTIES:
+:ID: org:01a26ecd-dbfa-75c3-8bbe-b0463b4fa81c
+:ADDED: [2026-12-13 Sun 02:48]
+:END:
+
+Let M=d+r be the number with p_j≥P, d=2 floor(N/2)+1, and B
+their charge above P as in W1. Since m_*≥M, the branch costs
+at least
+\[
+ \begin{aligned}
+    MP+B+\gamma P(m_*-M)
+    &=dP+(1-\gamma)rP+B+\gamma P(m_*-d)\\
+    &\ge NP+cP^2-O(P)+(1-\gamma)rP+B .
+ \end{aligned}
+\]
+The last inequality uses (6) and |d−N|≤1. This reserves a fixed
+fraction of the cost of every surplus full-precision query for
+the endpoint charge.
+
+If r+1>d/√P, then (1−γ)rP/d≥(1−γ)(√P−P/d).
+Otherwise W3 yields B/d≥log₂(1+log P)−O(1).
+Since P/d=O(1) uniformly here, either case pays at least
+d[log₂(1+log P)−O(1)]. Replacing d by N and absorbing O(P)
+into O(N) proves the lower bound of (7).
+
+For the upper bound take δ=1/P in U. Its common integer precision
+may be chosen at most P+log₂(1+log P)+O(1), with at most
+N[1+O(1/R+1/P)] queries uniformly for R≥1, P≥128. Multiplication
+gives the upper bound of (7). These are relative oracle charges.
+No arithmetic, acquisition or encoding costs have been estimated.
