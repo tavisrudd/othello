@@ -8,7 +8,7 @@
 
 Recommend a separate paper under the working alias =private-multisampling=.
 Owner Tavis Rudd. No baseline manuscript or PDF. Source proofs
-197b05ec9, b50e95b7f and bcd333c9c. Proposal only. No author approval of
+197b05ec9, b50e95b7f, bcd333c9c and 3ec02453b. Proposal only. No author approval of
 the split, title, scope or release. Keep =ordered-reconstruction=
 on the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][existing brief]] with three signs first. The missing setting
 there is unavailable. Here the sampler sees the distribution and
@@ -33,8 +33,9 @@ decisions for load testing. Suppose successive requests are iid
 with one fixed but sensitive routing distribution. The sampler
 receives that distribution. How large a joint release is possible
 at a specified privacy budget and TV error? Correlated bursts,
-changing mixtures, estimation from logs and repeated releases are
-outside this contract. This is a proposed use, with no deployment
+changing mixtures and repeated releases are outside this contract.
+For the observed-block theorem, replace knowledge of the law with
+one iid log, protecting it as an entire unit. This is a proposed use, with no deployment
 or timing evidence.
 
 Lead with the binary case. A realistic-looking frequency in one
@@ -66,9 +67,15 @@ logs, never a fraction of requests to edit in place.
 5. [[file:2026-12-13-rigidity.org][What equality forces]]. Every near-optimal common floor converges
    to the same scaled Jeffreys law on ordered sequences in L¹.
    Explain why the row guarantee here is only in Fisher average.
-6. Second regime · [[file:2026-12-13-simplex.org][vanishing overlap]] needs a separate uniform tail
-   argument. Give the exact asymptotic gain over the named benchmark
-   in overlap and distinguish it from the fixed-error budget saving.
+6. Payoff · [[file:2026-12-13-block.org][when data can replace the law]]. No fixed number of
+   input examples per output suffices to attain that constant.
+   A block sampler varies smoothly with its input law. At a cap
+   crossing, the required shape changes too sharply. Explain why
+   a third difference sees the change even after averaging.
+
+Supporting section · [[file:2026-12-13-simplex.org][vanishing overlap]] needs a separate uniform
+tail argument. Give the exact asymptotic gain over the named
+benchmark in overlap and distinguish it from fixed-error savings.
 
 Keep [[file:2026-12-13-private-menu.org][one-dimensional policy limits]] in reserve. Exclude the ordered
 path algorithm, arithmetic costs for that algorithm and the

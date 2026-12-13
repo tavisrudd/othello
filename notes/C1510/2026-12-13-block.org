@@ -33,7 +33,17 @@ Averaging any block kernel over p^⊗n gives a mechanism M_p in the
 known-law model, since the privacy inequalities hold between all
 pairs of blocks. Thus limsup B_blk≤B. Conversely the empirical
 input construction and [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][finite exchangeability bound]] give a vanishing
-loss when n/N→∞. This direction uses existing tools.
+loss when n/N→∞. Explicitly, feed the empirical law p̂ to a
+known-law mechanism Q. Every pair of empirical inputs satisfies
+the required inequality, even for blocks improbable under p. By
+the triangle inequality and convexity,
+\[
+ \mathrm{TV}(E Q_{\hat p},P_p)\le
+ \sup_q\mathrm{TV}(Q_q,P_q)+
+ \mathrm{TV}(E\hat p^{\otimes N},p^{\otimes N}).
+\]
+For fixed k the last term is O(N/n) when n/N→∞. This direction
+uses existing tools.
 
 Suppose to the contrary that for some fixed C and a subsequence
 n≤CN there are mechanisms with worst overlap tending to B.
@@ -144,6 +154,11 @@ expansion would have a/N^(d/2)→L. If the block budget infimum
 had that expansion, choose feasible budgets within o(1) of it.
 A bounded-ratio subsequence would violate the strict bound. In the
 other direction squeeze at L±η as in the transition proof.
+In fact along n≤CN the excess of the infimum block budget over
+the known-law infimum has strictly positive liminf. It is
+nonnegative by inclusion, and a subsequence tending to zero
+would give the forbidden expansion. Allow infinite infimum
+when the target is infeasible.
 
 The empirical discrepancy alone could not rule out a different
 block algorithm. The obstruction comes from the corner in the

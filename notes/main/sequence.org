@@ -64,7 +64,10 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
 1. [[file:../C1510/index.org][C1510 · two different questions]]. Lead the next comparison with
    [[file:../C1510/2026-12-13-charter.org][private-multisampling · proposed companion]]. A team knows its routing
    probabilities. How much can it protect them while releasing a
-   useful synthetic log? Check the [[file:../C1510/2026-12-13-transition.org][fixed-error constant]] and [[file:../C1510/2026-12-13-rigidity.org][forced common distribution]] against prior work. Credit Asoodeh for the
+   useful synthetic log? The [[file:../C1510/2026-12-13-transition.org][fixed-error constant]] forces a [[file:../C1510/2026-12-13-rigidity.org][common law]].
+   [[file:../C1510/2026-12-13-block.org][How much data can replace knowing the probabilities?]] Compare
+   this necessity result next. Opus has an [[file:../C1510/2026-12-13-three.org][exact three-draw switch]].
+   Credit [[file:../C1510/2026-12-13-envelope-sources.org][Asoodeh]] for the
    model, finite projection and leading budget term. The [[file:../C1510/2026-12-13-simplex.org][full alphabet]]
    matters. No split approved. In =ordered-reconstruction= the
    setting was lost. Keep three signs first, then the [[file:../C1510/2026-12-13-length.org][Fisher-length law]] and [[file:../C1510/2026-12-13-menu.org][price of a shorter replay menu]] subject to charter approval.

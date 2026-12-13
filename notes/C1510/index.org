@@ -139,3 +139,12 @@ resampling lower example and transfer. The fixed-error result
 carries to n/N→∞ when privacy protects the entire input block.
 [[file:2026-12-13-three.org][Three draws · exact switch and Opus controls]] · The active event
 changes at exp(ε)=53/5. Compare joint errors at matched privacy.
+
+[[file:2026-12-13-block.org][Sharp observed-block threshold]] · For a fixed alphabet and
+fixed joint error the block model matches the known-law budget to
+o(1) exactly when n/N→∞. Fresh Astra accepted 3ec02453b with
+minor revisions. Applied the explicit empirical triangle bound and
+strict positive liminf qualification. The exterior shell in the
+proof is essential. No numerical gap at a specified ratio is
+known here. Prioritize comparison with user-level private sampling
+and simulation of experiments before any claim of originality.
