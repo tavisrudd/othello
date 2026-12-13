@@ -1,0 +1,164 @@
+\section{Recovering successive digits from the same records}\label{sec:lift}
+
+A probe now returns a line record at full precision. Once we know
+the first $k$ digits of every point, we can predict the records
+to that precision. Subtracting the records of any extension by
+one digit gives a first-order problem for the correction.
+The important feature for choosing probes is that each line
+retains its original upper bound on the cost of a fault.
+
+\subsection{The frame and the measurements}
+
+Write $q=p^f$ and fix $n\ge 2$. We use the unramified rings
+$R_j=W_j(\mathbb F_q)$ of length $j$, for $1\le j\le n$.
+Concretely, take
+\[
+ R_j=(\mathbb Z/p^j\mathbb Z)[T]/(P),
+\]
+with a common monic polynomial $P$ of degree $f$ whose reduction
+modulo $p$ defines the given field. In particular $R_1=\mathbb F_q$.
+An element with nonzero residue is a unit, since an inverse modulo
+$p$ lifts by a finite geometric series.
+
+For each point $X$ with fixed representative $x$, choose a column
+$v_x\in R_n^r$ reducing to $x$ and having entry one at the pivot
+of $x$. Entries before the pivot may be nonzero multiples of $p$.
+Fix the coordinate columns and the all-ones column exactly.
+These $r+1$ points form the frame. There are no incidence conditions
+on the lifted columns. Each of the $U-r-1$ remaining points has
+$r-1$ free entries with prescribed residues. Hence there are
+$q^{(n-1)(r-1)(U-r-1)}$ messages.
+
+To see why this fixes the projective ambiguity, choose representatives
+of the coordinate points reducing to the coordinate vectors. Their
+column matrix reduces to the identity, so its inverse sends them
+to the standard basis. The all-ones point now has a representative
+reducing to the all-ones vector. A diagonal matrix reducing to the
+identity sends it to that vector and preserves the coordinate points.
+Only scalar matrices preserve every point of this ordered frame,
+since they must be diagonal and preserve the all-ones point.
+Scaling each column at its pivot therefore gives unique representatives.
+We take all measurements in this frame.
+
+For each line $L$, complete the anchors $x,y$ to a basis with a
+fixed ordered matrix $C_L$ of $r-2$ standard columns. The matrix
+$[v_x\ v_y\ C_L]$ is invertible since its determinant is nonzero
+modulo $p$. Write
+\[
+ v_{z_c}=a_c v_x+b_c v_y+C_L u_c,\qquad
+ R_L(v)=(u_c)_{c\in\mathbb F_q^\times}.
+\]
+Since $x+cy=\lambda_c z_c$, the residues of $a_c,b_c$ are
+$1/\lambda_c,c/\lambda_c$, respectively, and
+$u_c\in(pR_n)^{r-2}$. The record contains all these complement
+coefficients in their prescribed order. Its alphabet has
+$q^{(n-1)(r-2)(q-1)}$ elements. The $u_c$ all vanish
+exactly when the lifted points of $L$ lie in the summand spanned by
+the anchors. Knowing only whether they vanish would lose the
+differences used below.
+
+A reply is an erasure or an observed record. An observed tuple
+of the wrong shape or with entries outside $pR_n$ counts as a
+malformed record. It costs one error, as does any disagreement with
+$R_L(v)$. We charge a line only once, regardless of how many entries
+or digits disagree.
+
+\subsection{The correction at a known prefix}
+
+\begin{proposition}\label{prop:lift}
+The records encode the normalized lifts injectively with minimum
+block distance $D$. For every lift and every incident pair $(X,L_0)$,
+another lift differing only in the last digit changes precisely the
+records on the lines through $X$ other than $L_0$.
+
+Given the correct prefix modulo $p^k$, $1\le k<n$, each raw reply
+determines a first-order reply for the next correction. Its cost
+on that line is at most the original cost, with weights zero for
+agreement, one for erasure and two for error. Thus $2e+s<D$
+suffices for successive recovery at every precision.
+\end{proposition}
+
+\begin{proof}
+In $R_{k+1}$ write $\nu_k(p^k a)=a\bmod p$ on the ideal
+$p^kR_{k+1}$ and apply this map entrywise. It is well defined
+because the basis $1,T,\ldots,T^{f-1}$ over
+$\mathbb Z/p^{k+1}\mathbb Z$ shows that $p^k a=0$ exactly when
+$a\in pR_{k+1}$. This convention takes the difference in the ring
+before extracting a digit, so it includes carries. In Witt coordinates
+one must still apply $\nu_k$ to that difference. Reading the last
+Witt component directly need not give this quotient.
+
+Let $v,v'$ agree modulo $p^k$ and work modulo $p^{k+1}$.
+Then $h(x)=\nu_k(v'_x-v_x)$ has zero pivot and vanishes on the
+frame. It represents a normalized height field. The expansion
+coefficients agree modulo $p^k$ since inversion commutes with
+reduction. Subtract the expansions and apply $\nu_k$. Products
+of two changes vanish because $2k\ge k+1$. We obtain
+\[
+ h(z_c)=\lambda_c^{-1}(h(x)+c h(y))
+       +\nu_k(a'_c-a_c)x+\nu_k(b'_c-b_c)y
+       + C_L\nu_k(u'_c-u_c).
+\]
+Projecting away the anchors gives the conversion rule
+\begin{equation}\label{eq:lift-digit}
+ (\delta h)_{L;c}
+    =\lambda_c C_L\nu_k(u'_c-u_c)\pmod L .
+\end{equation}
+The images of the columns of $C_L$ form a basis of $V/L$,
+and every $\lambda_c$ is nonzero. Thus the conversion preserves
+the set of differing lines.
+
+At the first differing digit of two normalized lifts, the field
+$h$ is nonzero. Proposition~\ref{prop:integration} gives injectivity
+on normalized fields. The first-order distance therefore forces
+at least $D$ records to differ already at this precision.
+For the reverse bound, assign a height at $X$ in the nonzero
+direction $L_0/X$ and zero elsewhere. On a line through $X$ the
+height enters with a nonzero coefficient in at least one component,
+whether $X$ is an anchor or one of the other points. It disappears
+in the quotient precisely on $L_0$. Subtract a field induced by
+a linear endomorphism to make the frame heights zero, and choose
+zero-pivot representatives. This normalization preserves the defects
+and works even when $X$ is a frame point. Add $p^{n-1}$ times
+these heights to any lift, using arbitrary representatives of
+the entries and keeping the prescribed zeros. Equation~\eqref{eq:lift-digit}
+gives exactly the indicated $J-1=D$ differences.
+
+For recovery start with the given residues. Extend the current
+prefix to precision $k+1$ by a fixed rule preserving the frame
+and pivots. Use this extension as $v$ and the true lift at this
+precision as $v'$ in \eqref{eq:lift-digit}. Keep all original
+erasures. Temporarily erase a malformed record or one disagreeing
+with $R_L(v)$ modulo $p^k$. For every other observed record use
+its entries in place of $u'_c$ on the right of \eqref{eq:lift-digit}.
+The test ensures the differences lie in the domain of $\nu_k$.
+
+When the prefix is correct, every correct raw record passes the test
+and gives the true correction block. Only an original error can cause
+a temporary erasure. Each original error costs at most two in the
+new word, even if it first affects a later digit. With $b$ temporary
+erasures the new counts satisfy
+\[
+  2e_k+s_k\le 2(e-b)+s+b=2e+s-b<D.
+\]
+Proposition~\ref{prop:star} therefore recovers each required block.
+Proposition~\ref{prop:integration} returns the normalized field.
+Adding $p^k$ times that field to the extension recovers the next
+prefix, independently of the representatives used for its entries.
+Induction gives the full lift.
+\end{proof}
+
+The conversion uses just the requested raw record and the known
+prefix. We can cache that record for every later digit. Any change
+of basis used to select lines acts on the resulting first-order
+problem. We restore the original frame before updating the columns.
+This avoids assuming a linear transformation law for raw records.
+
+With access to the whole table one can also test the promise.
+Reject a failed decode or inconsistent solve. Otherwise recompute
+the records and count disagreements on every originally observed
+line, including temporary erasures. Accept precisely when the
+strict bound holds. The induction proves that a qualifying lift
+survives this procedure. Two such lifts with $e$ and $e'$ errors
+could differ on at most $s+e+e'<D$ lines, so acceptance identifies
+the unique lift within the tested radius.
