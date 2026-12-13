@@ -1,0 +1,1071 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["reportlab==5.1.0","pikepdf==10.18.1"]
+# ///
+"""A navigable, vector map of the public papers. See Makefile for reproduction."""
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from math import atan2, cos, degrees, hypot, pi, sin
+from pathlib import Path
+from random import Random
+
+import pikepdf
+from reportlab.lib.colors import HexColor
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.utils import simpleSplit
+from reportlab.pdfbase import pdfmetrics as fonts
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+
+here = Path(__file__).resolve().parent
+repo = here.parents[4]
+sys.path.insert(0, str(repo / "papers/scripts"))
+import functools
+import itertools
+import operator
+
+from check_summary import PDF, node_id
+
+pub = repo / "papers/summary"
+gh = "https://github.com/tavisrudd/"
+home = gh + "math-papers-summary"
+url = {"ERG": gh + "ergodis"}
+name = {"ERG": "Ergodis"}
+abstracts = (pub / "ABSTRACTS.md").read_text()
+counts = Counter(r for r, f in PDF.findall(abstracts))
+for section in re.split(r"(?m)^####? ", abstracts)[1:]:
+    r, f = PDF.findall(section)[0]
+    k = node_id(r, f, counts)
+    url[k] = gh + r + "/blob/main/" + f
+    name[k] = section.splitlines()[0].replace("*", "")
+sites = {}
+for line in (here / "sites.txt").read_text().splitlines():
+    if line.startswith("#"):
+        continue
+    info, k = line.split(" | ")
+    field, num, x, y, short = info.split(" ", 4)
+    sites[k] = (field, num, int(x), int(y), short)
+assert set(sites) == set(url), set(sites) ^ set(url)
+nums = {v[1]: k for k, v in sites.items()}
+assert sorted(map(int, nums)) == list(range(len(sites)))
+questions = json.loads((here / "questions.json").read_text())
+routes = json.loads((here / "routes.json").read_text())
+for face, family in [
+    ("T", "STIX Two Text"),
+    ("I", "STIX Two Text"),
+    ("B", "STIX Two Text"),
+    ("F", "STIX Two Text"),
+    ("M", "IBM Plex Mono"),
+    ("D", "IBM Plex Mono"),
+]:
+    base = Path(subprocess.check_output(["fc-match", family, "-f", "%{file}"], text=True)).parents[1]
+    style = {"F": "Bold", "B": "SemiBold", "D": "SemiBold", "I": "Italic"}.get(face, "Regular")
+    fonts.registerFont(
+        TTFont(face, str(base / "truetype" / (family.replace(" ", "") + "-" + style + ".ttf")))
+    )
+blue = "#254C87"
+red = "#AD3D28"
+ink = "#282820"
+grey = "#514F45"
+pale = "#DFE5E3"
+water = "#EAF3F5"
+land = "#FCF7E9"
+white = "#FFFFFF"
+teal = "#296769"
+areas = {
+    "AG": ("Algebraic geometry", blue, 364, 233),
+    "AR": ("Arithmetic geometry", "#865032", 774, 183),
+    "FG": ("Finite geometry", teal, 185, 493),
+    "CL": ("Algebraic combinatorics", red, 491, 435),
+    "QI": ("Quantum information", "#654F77", 429, 709),
+    "ST": ("Statistics", "#805C18", 861, 419),
+    "FI": ("Mathematical physics", "#395D83", 862, 749),
+    "E": ("Computation", teal, 167, 766),
+}
+
+
+def keys(a):
+    return [k for k, v in sites.items() if v[0] == a]
+
+
+def xy(k):
+    return sites[k][2:4]
+
+
+def pt(n):
+    return xy(nums[str(n).zfill(2)])
+
+
+def width(t, f, z):
+    return fonts.stringWidth(t, f, z)
+
+
+def col(c):
+    return HexColor(c)
+
+
+def tx(x, y, t, z=20, f="T", c=ink, anchor="l", rot=0):
+    g.saveState()
+    g.translate(x, -y)
+    g.rotate(rot)
+    g.setFont(f, z)
+    g.setFillColor(col(c))
+    {"c": g.drawCentredString, "l": g.drawString, "r": g.drawRightString}[anchor](0, 0, t)
+    g.restoreState()
+
+
+def line(points, c=ink, w=1, fill=None, dash=None):
+    p = g.beginPath()
+    p.moveTo(points[0][0], -points[0][1])
+    for x, y in points[1:]:
+        p.lineTo(x, -y)
+    if fill:
+        p.close()
+    paint(p, c, w, fill, dash)
+
+
+def paint(p, c, w, fill, dash=None):
+    g.saveState()
+    if c:
+        g.setStrokeColor(col(c))
+        g.setLineWidth(w)
+    if dash:
+        g.setDash(dash)
+    if fill:
+        g.setFillColor(col(fill))
+    g.drawPath(p, stroke=int(bool(c)), fill=int(bool(fill)))
+    g.restoreState()
+
+
+def rect(x, y, w, h, c=None, b=None, lw=1):
+    line([(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)], b, lw, c)
+
+
+def dot(x, y, r, c=ink, edge=None, w=1):
+    p = g.beginPath()
+    p.circle(x, -y, r)
+    paint(p, edge, w, c)
+
+
+def curve(a, b, c, d, color=ink, w=1, dash=None):
+    p = g.beginPath()
+    p.moveTo(a[0], -a[1])
+    p.curveTo(b[0], -b[1], c[0], -c[1], d[0], -d[1])
+    paint(p, color, w, None, dash)
+
+
+def paragraph(x, y, s, length, z=22, lead=26, f="T", c=ink):
+    for t in simpleSplit(s, f, z, length):
+        assert width(t, f, z) <= length + 1, t
+        tx(x, y, t, z, f, c)
+        y += lead
+    return y
+
+
+hotspots = {}
+
+
+def link(to, x, y, w, h):
+    if 42 <= x < 1142 and 175 <= y < 1029:
+        assert x + w <= 1142 and y + h <= 1029
+        page = sequence[g.getPageNumber() - 1]
+        hotspots.setdefault(page, []).append(
+            [to, round(x - 42, 1), round(y - 175, 1), round(w, 1), round(h, 1)]
+        )
+    box = (x * scale, (H - y - h) * scale, (x + w) * scale, (H - y) * scale)
+    if to.startswith("https:"):
+        g.linkURL(to, box, relative=0, thickness=0)
+    else:
+        g.linkRect("", to, box, relative=0, thickness=0)
+
+
+def polar(x, y, r, a):
+    return x + r * cos(a), y + r * sin(a)
+
+
+def compass(x, y):
+    tint = "#88A5A9"
+    dot(x, y, 22, None, tint, 0.85)
+    for j in range(8):
+        angle = j * pi / 4
+        radius = 30 if j % 2 == 0 else 17
+        tip = polar(x, y, radius, angle)
+        for side in (-1, 1):
+            base = polar(x, y, 3.2, angle + side * pi / 2)
+            line([(x, y), tip, base], tint, 0.65, water if side == 1 else tint)
+    tx(x, y - 35, "N", 13, "T", tint, "c")
+
+
+def coast(vertices, rough=0.285):
+    def split(a, b):
+        x, y = a
+        u, v = b
+        dx = u - x
+        dy = v - y
+        if hypot(dx, dy) < 6:
+            return [a]
+        j = R.uniform(-rough, rough)
+        m = ((x + u) / 2 - j * dy, (y + v) / 2 + j * dx)
+        return split(a, m) + split(m, b)
+
+    return functools.reduce(
+        operator.iadd, (split(a, b) for a, b in zip(vertices, vertices[1:] + vertices[:1])), []
+    )
+
+
+def isle(points, small=False):
+    shape = coast(points)
+    for c, w in [("#C4DCE0", 8), (water, 6), ("#719093", 1.45)]:
+        if not small or w < 8:
+            line(shape, c, w, land)
+    return shape
+
+
+def mountain(x, y, h):
+    t = (x, y - h)
+    line([(x - h * 0.79, y), t, (x + h * 0.87, y + 1)], None, 0, land)
+    line(
+        [
+            (x - h * 0.79, y),
+            (x - h * 0.38, y - h * 0.46),
+            t,
+            (x + h * 0.38, y - h * 0.43),
+            (x + h * 0.49, y - h * 0.4),
+            (x + h * 0.87, y + 1),
+        ],
+        "#827B69",
+        1.38,
+    )
+    for i in range(2, 11):
+        j = i * 0.097
+        line([(x + h * j * 0.05, y - h + h * j * 0.77), (x + 0.66 * h * j, y - h + j * h)], "#9A8F76", 0.95)
+    line(
+        [
+            (x - h * 0.22, y - h * 0.67),
+            (x - h * 0.05, y - h * 0.75),
+            (x + h * 0.04, y - h * 0.65),
+            (x + h * 0.13, y - h * 0.79),
+        ],
+        "#827B69",
+        0.9,
+    )
+
+
+def ridge(x, y, n, dx, dy, h):
+    for i in range(n):
+        mountain(x + dx * i, y + dy * i + R.uniform(-6, 5), h * R.uniform(0.72, 1.2))
+    for i in range(n - 1):
+        mountain(x + dx * (i + 0.5), y + dy * i + 7, h * R.uniform(0.35, 0.65))
+
+
+def woods(x, y, n):
+    for px, py in sorted(
+        [(x + R.uniform(-26, 26), y + R.uniform(-9, 9)) for _ in range(n)], key=lambda p: p[1]
+    ):
+        line([(px, py), (px, py - 10)], "#799482", 1.1)
+        for dy in [3, 6]:
+            line([(px - 3, py - dy), (px, py - dy - 4), (px + 3, py - dy)], "#799482", 1)
+
+
+def geography():
+    rect(0, 0, 1100, 854, water)
+    isle(
+        [
+            (61, 308),
+            (131, 313),
+            (185, 270),
+            (173, 222),
+            (196, 145),
+            (248, 95),
+            (373, 39),
+            (489, 58),
+            (538, 91),
+            (523, 134),
+            (587, 162),
+            (636, 80),
+            (797, 44),
+            (929, 89),
+            (944, 151),
+            (1017, 200),
+            (970, 255),
+            (985, 330),
+            (906, 365),
+            (841, 342),
+            (820, 367),
+            (936, 379),
+            (992, 456),
+            (967, 510),
+            (863, 539),
+            (784, 499),
+            (723, 511),
+            (690, 480),
+            (650, 515),
+            (562, 536),
+            (538, 578),
+            (490, 592),
+            (535, 613),
+            (604, 663),
+            (573, 729),
+            (433, 758),
+            (321, 744),
+            (256, 692),
+            (288, 601),
+            (176, 597),
+            (101, 551),
+            (43, 540),
+            (55, 460),
+            (23, 403),
+            (75, 387),
+            (34, 351),
+        ]
+    )
+    isle(
+        [
+            (645, 636),
+            (707, 565),
+            (766, 589),
+            (841, 567),
+            (940, 586),
+            (983, 638),
+            (1032, 656),
+            (1043, 722),
+            (1009, 783),
+            (909, 800),
+            (779, 778),
+            (730, 734),
+            (686, 724),
+        ]
+    )
+    isle(
+        [
+            (55, 730),
+            (76, 670),
+            (166, 638),
+            (231, 662),
+            (238, 699),
+            (273, 760),
+            (231, 802),
+            (157, 812),
+            (101, 792),
+        ]
+    )
+    for x, y, r in [(299, 784, 12), (590, 95, 9), (677, 746, 7), (1016, 347, 8)]:
+        isle([polar(x, y, r * R.uniform(0.7, 1.25), j * pi / 5) for j in range(10)], True)
+    for a, b, c, d in [
+        ((335, 67), (300, 217), (632, 128), (483, 337)),
+        ((143, 303), (336, 306), (230, 535), (294, 539)),
+        ((725, 66), (692, 244), (1095, 115), (906, 365)),
+        ((840, 577), (838, 722), (956, 632), (1004, 783)),
+        ((435, 746), (327, 707), (453, 623), (538, 578)),
+    ]:
+        curve(a, b, c, d, "#B7D2D3", 1.6)
+    ridge(255, 304, 4, 18, 6, 23)
+    ridge(611, 366, 4, 20, -6, 28)
+    ridge(346, 97, 3, 17, -2, 19)
+    ridge(816, 722, 3, 17, -4, 22)
+    woods(141, 522, 7)
+    woods(866, 271, 6)
+    woods(107, 688, 8)
+    woods(438, 613, 5)
+    compass(85, 95)
+
+
+def roads(active=None):
+    for seq in [
+        [4, 5, 7, 1, 2],
+        [7, 6, 10, 8, 11, 9, 3],
+        [19, 20, 21, 17, 18, 23, 22, 15, 12, 14, 13, 19],
+        [17, 16, 15],
+        [39, 40, 42, 43, 41, 44, 45, 46, 38, 39],
+        [29, 30, 31, 35, 32, 34, 36],
+        [29, 33, 37],
+        [24, 25, 26],
+        [28, 27],
+        [49, 48, 47],
+    ]:
+        for m, n in itertools.pairwise(seq):
+            x, y = pt(m)
+            u, v = pt(n)
+            color = "#B59A77" if active is None or m in active and n in active else "#EBE4D5"
+            curve(
+                (x, y),
+                (x * 0.74 + u * 0.26, y * 0.6 + v * 0.4 + 8),
+                (x * 0.29 + u * 0.71, y * 0.4 + v * 0.6 - 7),
+                (u, v),
+                color,
+                1.1,
+                [2, 3.2],
+            )
+
+
+def base(title, subtitle, section):
+    g.saveState()
+    g.scale(scale, scale)
+    g.translate(0, H)
+    g.setLineJoin(1)
+    g.setLineCap(1)
+    tx(42, 44, "TAVIS RUDD    /    A FIELD GUIDE TO THE PAPERS", 17, "M", blue)
+    tx(40, 111, title, 55, "T")
+    tx(43, 149, subtitle, 22, "I", grey)
+    for i, (label, dest) in enumerate([("Papers", "papers"), ("Objects", "r0"), ("Questions", "q0")]):
+        x = 913 + i * 216
+        active = section == i
+        rect(x, 50, 200, 56, blue if active else white, blue, 0.9)
+        tx(x + 100, 87, label, 25, "B", white if active else blue, "c")
+        link(dest, x, 50, 200, 56)
+    g.saveState()
+    g.translate(42, -175)
+    g.doForm("world")
+
+
+def bottom(page):
+    g.restoreState()
+    line([(42, 1060), (1558, 1060)], pale, 1.4)
+    tx(42, 1097, "github.com/tavisrudd/math-papers-summary", 18, "M", blue)
+    link(home, 42, 1071, 435, 34)
+    tx(803, 1097, "‹  Previous     /     Index     /     Next  ›", 19, "B", blue, "c")
+    link(sequence[(page - 2) % len(sequence)], 596, 1065, 146, 55)
+    link("papers", 754, 1065, 95, 55)
+    link(sequence[page % len(sequence)], 872, 1065, 137, 55)
+    tx(1558, 1097, "A map of mathematics    /    " + str(page).zfill(2), 18, "M", blue, "r")
+    g.restoreState()
+    g.showPage()
+
+
+# Each field has its own skyline, cut in a common pen line.
+def town(x, y, a, scale=1, quiet=False):
+    c = areas[a][1] if not quiet else "#EDE6D7"
+    stroke = "#343127" if not quiet else "#E2DCCB"
+    g.saveState()
+    g.translate(x, -y)
+    g.scale(scale, scale)
+
+    def draw(p, fill=None, w=1.15):
+        line(p, stroke, w, fill)
+
+    def wall(x, y, w, h):
+        rect(x, y, w, h, land, stroke, 1.2)
+        for v in range(2, int(h), 3):
+            line([(x + w - 3, y + v + 1), (x + w, y + v - 1)], stroke, 0.68)
+        rect(x + w * 0.36, y + h * 0.55, w * 0.23, h * 0.45, stroke)
+        line([(x + 2.5, y + 2), (x + 2.5, y + 4)], stroke, 1)
+
+    def spire(u, top, w):
+        wall(u - w / 2, top, w, 9 - top)
+        draw([(u - w * 0.69, top + 0.5), (u, top - 10), (u + w * 0.69, top + 0.5)], c)
+        line([(u - w * 0.34, top - 1), (u, top - 7)], land, 0.74)
+
+    for u, b in [(-15, 10), (-12, 12), (-6, 13)]:
+        line([(u, b), (-u + 1, b - 0.8)], stroke, 0.65)
+    if a == "AG":
+        wall(-10, -2, 20, 11)
+        draw([(-11, -2), (-8, -8), (7, -8), (11, -2)], c)
+        spire(-7, -6, 7)
+        spire(7, -6, 7)
+    elif a == "AR":
+        wall(-7, -7, 14, 16)
+        draw(
+            [
+                (-9, -5),
+                (-9, -11),
+                (-5, -11),
+                (-5, -8),
+                (-2, -8),
+                (-2, -11),
+                (2, -11),
+                (2, -8),
+                (5, -8),
+                (5, -11),
+                (9, -11),
+                (9, -5),
+            ],
+            c,
+        )
+        draw([(0, -11), (0, -20), (10, -18), (0, -15)], c)
+    elif a == "CL":
+        wall(-10, -1, 20, 10)
+        draw([(-13, 0), (-9, -7), (6, -7), (12, 0)], c)
+        spire(0, -6, 8)
+    elif a == "FG":
+        wall(-10, 0, 20, 9)
+        draw([(-12, 0), (-1, -11), (12, 0)], c)
+        draw([(-8, 0), (-1, -7), (7, 0)], land, 0.7)
+        for u in [-8, -4, 4, 8]:
+            line([(u, 1), (u, 9)], stroke, 1.2)
+    elif a == "ST":
+        wall(-10, -1, 20, 10)
+        draw([(-10, -2), (-9, -7), (-5, -11), (0, -12), (6, -10), (9, -7), (10, -2)], c)
+        draw([(-3, -8), (0, -14), (11, -20), (13, -16), (4, -10)], land)
+        line([(-12, -2), (12, -2)], stroke, 1.8)
+    elif a == "FI":
+        draw([(-8, 9), (-5, -8), (5, -8), (8, 9)], land)
+        draw([(-6, -5), (6, -5), (7, 0), (-7, 0)], c)
+        draw([(-7, -8), (-7, -13), (7, -13), (7, -8)], land)
+        draw([(-9, -13), (0, -19), (9, -13)], c)
+        rect(-1.5, 4, 3, 5, stroke)
+        for u in [-3, 3]:
+            line([(u, -12), (u, -9)], stroke)
+    elif a == "QI":
+        wall(-11, -1, 22, 10)
+        draw([(-12, 0), (-8, -8), (-3, -9), (1, 0)], c)
+        draw([(-2, 0), (5, -13), (13, 0)], c)
+        rect(3, 4, 3, 5, stroke)
+    else:
+        draw([(-9, 9), (-6, -7), (6, -7), (9, 9)], land)
+        draw([(-9, -7), (0, -15), (9, -7)], c)
+        for j in range(4):
+            t = 0.62 + pi * j / 2
+            draw(
+                [(0, -6), polar(0, -6, 16, t), polar(0, -6, 16, t + 0.20), polar(0, -6, 6, t + 0.41)],
+                land,
+                0.95,
+            )
+        dot(0, -6, 2, stroke)
+    g.restoreState()
+
+
+def caption(x, y, t, z=16, c=ink, side="l", f="I"):
+    x -= width(t, f, z) if side == "r" else 0
+    g.saveState()
+    obj = g.beginText(x, -y)
+    obj.setFont(f, z)
+    obj.setTextRenderMode(1)
+    g.setStrokeColor(col(land))
+    g.setLineWidth(3.4)
+    obj.textOut(t)
+    g.drawText(obj)
+    g.restoreState()
+    g.saveState()
+    tx(x, y, t, z, f, c)
+    g.restoreState()
+
+
+placement = {
+    1: (16, 6, "Stabilization"),
+    2: (-15, 5, ""),
+    3: (-14, 5, "Six Axes"),
+    4: (-16, 5, "Atoms"),
+    5: (-15, -3, "Flips"),
+    6: (14, -2, ""),
+    7: (-14, 5, ""),
+    8: (14, 5, ""),
+    9: (14, 7, ""),
+    10: (15, 6, ""),
+    11: (14, 4, "Theta"),
+    12: (-15, 7, "176c2"),
+    13: (-14, 3, ""),
+    14: (-14, 7, ""),
+    15: (14, 6, "Isogenies"),
+    16: (-14, 1, "Density"),
+    17: (14, 6, ""),
+    18: (-15, 1, ""),
+    19: (-14, -1, ""),
+    20: (15, 5, ""),
+    21: (14, 5, ""),
+    22: (-15, 6, ""),
+    23: (14, 5, ""),
+    24: (14, 7, "Sunset"),
+    25: (14, 4, ""),
+    26: (14, 6, "Level 48"),
+    27: (14, 7, "Skewness"),
+    28: (-14, 4, "K3"),
+    29: (-15, 7, ""),
+    30: (-15, 7, ""),
+    31: (-14, 6, "Trades"),
+    32: (-16, 1, ""),
+    33: (15, -1, "Cubics"),
+    34: (15, 4, "Cuts"),
+    35: (15, 8, "Phase"),
+    36: (-16, -3, "Noise"),
+    37: (-16, -1, "Pencil"),
+    38: (-14, 4, "Deep holes"),
+    39: (14, 6, ""),
+    40: (-14, 5, ""),
+    41: (-15, 6, ""),
+    42: (15, 6, "Arcs"),
+    43: (14, 5, ""),
+    44: (-15, 6, ""),
+    45: (15, 6, ""),
+    46: (15, 6, ""),
+    47: (15, 4, "Gates"),
+    48: (-16, 5, ""),
+    49: (14, 6, "Repair"),
+    0: (14, 5, "Ergodis"),
+}
+
+
+def marker(k, shade=None, txt=None, *, named=False):
+    a, n, x, y, _abbr = sites[k]
+    c = shade or areas[a][1]
+    town(x, y, a, 1 if txt else 0.87)
+    dx, dy, t = placement[int(n)]
+    if not named and n != "00":
+        t = ""
+    if not txt:
+        l = "l" if dx > 0 else "r"
+        nx = x + dx
+        caption(nx, y + dy, n if n != "00" else "E", 16, c, l, "B")
+        if t:
+            caption(nx + (21 if dx > 0 else -21), y + dy, t, 16, ink, l)
+    else:
+        dot(x + 13, y - 14, 11, c, land, 1)
+        tx(x + 13, y - 9, txt, 15, "B", white, "c")
+    if txt:
+        link(url[k], 42 + x - 15, 175 + y - 26, 41, 41)
+    else:
+        span = 34 + (width(t, "I", 16) + 3 if t else 0)
+        link(url[k], 42 + x - (15 if dx > 0 else span), 175 + y - 16, span + 15, 30)
+
+
+def overview():
+    g.bookmarkPage("papers")
+    g.addOutlineEntry("Papers", "papers")
+    base(
+        "Our map of mathematics",
+        "Choose a numbered site to read the paper, or follow a subject into its neighbourhood.",
+        0,
+    )
+    roads()
+    fieldnames()
+    for k in sites:
+        marker(k)
+    fieldlinks()
+    g.restoreState()
+    g.saveState()
+    tx(1180, 207, "MAP KEY", 19, "D", blue)
+    tx(1180, 252, "Where we’ve been", 35, "T")
+    y = 305
+    for a in order:
+        label, c, _x0, _y0 = areas[a]
+        n = [sites[k][1] for k in keys(a)]
+        line([(1180, y - 30), (1558, y - 30)], pale)
+        town(1193, y - 2, a, 0.92)
+        tx(1218, y, "E" if a == "E" else n[0] + "–" + n[-1], 16, "D", c)
+        tx(1283, y, label, 21, "B", c)
+        tx(
+            1218,
+            y + 26,
+            {
+                "AG": "Cubics and Hodge theory",
+                "AR": "Cycles on elliptic curves",
+                "ST": "Skewness of small samples",
+                "CL": "Clebsch and conference matrices",
+                "QI": "Gates and data repair",
+                "FG": "Arcs, graphs and codes",
+                "FI": "Sunset integrals",
+                "E": "Ergodis, our exact solver",
+            }[a],
+            20,
+            "T",
+            grey,
+        )
+        link("field" + a, 1176, y - 28, 384, 70)
+        y += 78
+    line([(1180, y - 30), (1558, y - 30)], pale)
+    paragraph(
+        1180,
+        y + 5,
+        "Dotted paths join neighbouring papers. Choose Objects to follow a trail across fields.",
+        376,
+        21,
+        26,
+        "I",
+        grey,
+    )
+    bottom(1)
+
+
+W = 1600
+scale = landscape(A4)[0] / W
+H = landscape(A4)[1] / scale
+
+
+def lettering(x, y, t, z, arc=0, rot=0, f="B", c=red, tracking=1, halo=land):
+    # Letter positions and tangents along a shallow parabolic baseline.
+    size = width(t, f, z) + (len(t) - 1) * tracking
+    g.saveState()
+    g.translate(x, -y)
+    g.rotate(rot)
+    for under in [True, False]:
+        u = -size / 2
+        for letter in t:
+            w = width(letter, f, z)
+            v = (u + w / 2) / size
+            g.saveState()
+            g.translate(u + w / 2, -4 * arc * v * v)
+            g.rotate(-degrees(atan2(8 * arc * v, size)))
+            if under:
+                obj = g.beginText(-w / 2, 0)
+                obj.setFont(f, z)
+                obj.setTextRenderMode(1)
+                g.setStrokeColor(col(halo))
+                g.setLineWidth(4)
+                obj.textOut(letter)
+                g.drawText(obj)
+            else:
+                tx(0, 0, letter, z, f, c, "c")
+            g.restoreState()
+            u += w + tracking
+    g.restoreState()
+
+
+def fieldnames(focus=None):
+    labels = [
+        ("AG", "Algebraic Geometry", 21, 8, 1),
+        ("AR", "Arithmetic Geometry", 20, -7, 2),
+        ("CL", "Algebraic Combinatorics", 18, -6, 5),
+        ("ST", "Statistics", 21, 6, -5),
+        ("FI", "Mathematical Physics", 19, -7, -3),
+        ("QI", "Quantum Information", 19, 7, 0),
+        ("FG", "Finite Geometry", 19, 6, -3),
+        ("E", "Computation", 19, -5, 6),
+    ]
+    for a, t, z, arc, theta in labels:
+        _label, _c, x, y = areas[a]
+        colour = "#933126" if focus is None or a == focus else "#AC8474"
+        lettering(x, y, t.upper(), z, arc, theta, "F" if a == focus else "T", colour, 1.2)
+
+
+order = ["AG", "AR", "FI", "ST", "CL", "FG", "QI", "E"]
+sequence = (
+    ["papers"]
+    + ["field" + a for a in order]
+    + ["r" + str(i) for i in range(len(routes))]
+    + ["q" + str(i) for i in range(len(questions))]
+)
+
+
+def fieldlinks():
+    for a, (title, color, x, y) in areas.items():
+        w = width(title.upper(), "T", 20) + len(title)
+        link("field" + a, 42 + x - w / 2, 175 + y - 20, w, 26)
+
+
+def muted(active=(), regional=False):
+    roads({int(sites[k][1]) for k in active} if regional else set())
+    for k, s in sites.items():
+        if k not in active:
+            x, y = xy(k)
+            town(x, y, s[0], 0.57, True)
+
+
+def side():
+    g.restoreState()
+    g.saveState()
+
+
+def rule(y):
+    line([(1180, y), (1558, y)], "#DADAD1", 1)
+
+
+def rail(items, idx, prefix, label):
+    tx(1180, 201, label, 17, "D", blue)
+    step = 380 / len(items)
+    for j, item in enumerate(items):
+        x = 1180 + j * step
+        if j == idx:
+            rect(x, 217, step - 5, 35, blue)
+        tx(x + step / 2 - 2, 242, str(j + 1).zfill(2), 19, "D", white if j == idx else blue, "c")
+        link(prefix + str(j), x, 215, step - 4, 39)
+    rule(263)
+
+
+def jump(y, dest, text):
+    rule(y - 28)
+    tx(1180, y, text, 21, "B", blue)
+    tx(1553, y, "›", 29, "B", blue, "r")
+    link(dest, 1180, y - 25, 380, 38)
+
+
+# This series follows the same six points into several subjects.
+subjects = {
+    "29": "Coding theory",
+    "30": "Finite geometry",
+    "31": "Algebraic combinatorics",
+    "32": "Algebraic geometry",
+    "33": "Algebraic geometry",
+    "34": "Spectral theory",
+    "35": "Quantum coding",
+    "36": "Stochastic dynamics",
+    "37": "Algebraic geometry",
+}
+
+
+def region(a):
+    i = order.index(a)
+    dest = "field" + a
+    title, c, *_ = areas[a]
+    g.bookmarkPage(dest)
+    g.addOutlineEntry(title, dest, 1)
+    base(title, "Select a paper on the map or in the margin. Choose another region by its name.", 0)
+    muted(keys(a), regional=True)
+    fieldnames(a)
+    fieldlinks()
+    for k in keys(a):
+        marker(k, named=True)
+    side()
+    q = next(i for i, question in enumerate(questions) if question["area"] == a)
+    tx(1180, 205, "FIELD NOTES    /    " + str(i + 1).zfill(2), 18, "D", c)
+    prompt = (
+        questions[q]["question"] if a != "CL" else "Where do the six points of the Clebsch code take us?"
+    )
+    y = paragraph(1180, 253, prompt, 376, 28, 32, "I") + 19
+    h = min(78, (905 - y) / len(keys(a)))
+    for k in keys(a):
+        _field, n, _x0, _y0, brief = sites[k]
+        rule(y - 23)
+        tx(1180, y, n if n != "00" else "E", 18, "D", c)
+        tx(1229, y, brief, 22, "B", blue)
+        if a == "CL":
+            tx(1229, y + 23, subjects[n], 19, "I", grey)
+        link(url[k], 1178, y - 22, 380, h - 1)
+        y += h
+    if len(keys(a)) < 5:
+        y = paragraph(1180, y + 3, questions[q]["text"], 374, 22, 27) + 22
+        jump(
+            y,
+            "r" + str({"E": 1, "ST": 0, "FI": 5, "QI": 1}[a]),
+            "Follow a related trail" if a != "E" else "From codes to quantum gates",
+        )
+    jump(964, "q" + str(q), "Explore the question")
+    jump(1012, home + "/blob/main/ABSTRACTS.md", "Read the full catalogue")
+    bottom(1 + sequence.index(dest))
+
+
+def trail(i, r):
+    dest = "r" + str(i)
+    g.bookmarkPage(dest)
+    g.addOutlineEntry(r["title"], dest)
+    base(r["title"], "Follow the red trail from A. Each letter opens a paper.", 1)
+    stops = r["stops"]
+    active = [a["id"] for a in stops]
+    muted(active)
+    fieldlinks()
+    assert len(r["bends"]) == len(active) - 1
+    for k, j, t in zip(active, active[1:], r["bends"]):
+        x, y = xy(k)
+        u, v = xy(j)
+        d = hypot(u - x, v - y)
+        a = x + (u - x) * 0.33 - (v - y) / d * t, y + (v - y) * 0.33 + (u - x) / d * t
+        b = u - (u - x) * 0.33 - (v - y) / d * t, v - (v - y) * 0.33 + (u - x) / d * t
+        curve((x, y), a, b, (u, v), land, 6)
+        curve((x, y), a, b, (u, v), red, 3, [6, 6])
+    fieldnames()
+    for j, k in enumerate(active):
+        marker(k, red, chr(65 + j))
+    side()
+    rail(routes, i, "r", "CHOOSE A TRAIL")
+    for size in [22, 21, 20, 19, 18]:
+        lead = size * 1.16
+        total = sum(len(simpleSplit(s["text"], "T", size, 378)) * lead + 47 for s in stops)
+        total += len(simpleSplit(r["intro"], "I", size + 2, 378)) * (lead + 3)
+        if total < 710:
+            break
+    assert total < 710, (i, total)
+    y = paragraph(1180, 301, r["intro"], 378, size + 2, lead + 3, "I") + 14
+    space = min(74, 47 + (710 - total) / len(stops))
+    for j, s in enumerate(stops):
+        k = s["id"]
+        n = sites[k][1]
+        rule(y - 19)
+        dot(1194, y + 5, 13, red)
+        tx(1194, y + 11, chr(65 + j), 17, "D", white, "c")
+        tx(1220, y + 11, sites[k][4], 21, "B", blue)
+        tx(1556, y + 10, n, 17, "M", grey, "r")
+        link(url[k], 1178, y - 17, 380, 40)
+        y = paragraph(1180, y + 39, s["text"], 378, size, lead) + space - 39
+    assert y - (space - 39) - lead < 1024, (i, y)
+    bottom(1 + sequence.index(dest))
+
+
+question_labels = [
+    (312, 191, "Stabilization"),
+    (724, 255, "Double zero"),
+    (858, 627, "Equal masses"),
+    (805, 520, "Skewness"),
+    (616, 490, "Six states"),
+    (112, 574, "Hidden plane"),
+    (367, 641, "Local gates"),
+    (92, 745, "Repair costs"),
+]
+
+
+def puzzle(i, q):
+    dest = "q" + str(i)
+    g.bookmarkPage(dest)
+    g.addOutlineEntry(q["title"], dest)
+    base(
+        q["title"], "Choose a question on the map. The margin gives our answer for the cases we studied.", 2
+    )
+    muted([other["refs"][0] for other in questions])
+    fieldnames(q["area"])
+    for j, other in enumerate(questions):
+        a = other["area"]
+        x, y = xy(other["refs"][0])
+        c = red if i == j else blue
+        if j == i:
+            dot(x, y, 24, land, c, 1.2)
+        town(x, y, a, 1.15)
+        dot(x + 17, y - 17, 13, c, land, 1)
+        tx(x + 17, y - 12, str(j + 1).zfill(2), 14, "D", white, "c")
+        link("q" + str(j), 42 + x - 23, 175 + y - 32, 56, 55)
+        u, v, label = question_labels[j]
+        caption(u, v, label, 19, c, "l", "B" if i == j else "I")
+        link("q" + str(j), 42 + u, 175 + v - 17, width(label, "B", 19), 23)
+    side()
+    rail(questions, i, "q", "CHOOSE A QUESTION")
+    tx(1180, 308, subjects.get(sites[q["refs"][0]][1], areas[q["area"]][0]), 23, "B", red)
+    y = paragraph(1180, 365, q["question"], 375, 32, 36) + 23
+    y = paragraph(1180, y, q["text"], 375, 23, 29) + 30
+    assert y < 835, (i, y)
+    for k in q["refs"]:
+        jump(y, url[k], (sites[k][1] if k != "ERG" else "E") + "   " + sites[k][4])
+        y += 52
+    jump(960, "field" + q["area"], "More in this region")
+    j = (i + 1) % len(questions)
+    jump(1010, "q" + str(j), "Next   /   " + questions[j]["title"])
+    bottom(1 + sequence.index(dest))
+
+
+def build(target):
+    global g, R
+    hotspots.clear()
+    R = Random(176)
+    g = Canvas(str(target), pagesize=landscape(A4), invariant=1, pageCompression=1)
+    g.setTitle("Our map of mathematics")
+    g.setAuthor("Tavis Rudd")
+    g.beginForm("world", 0, -854, 1100, 0)
+    g.setLineJoin(1)
+    g.setLineCap(1)
+    geography()
+    g.endForm()
+    overview()
+    for a in order:
+        region(a)
+    for i, r in enumerate(routes):
+        trail(i, r)
+    for i, q in enumerate(questions):
+        puzzle(i, q)
+    g.save()
+    verify(target)
+
+
+def verify(pdf_path):
+    titles = {url[k]: name[k] for k in sites}
+    with pikepdf.open(pdf_path) as doc:
+        assert len(doc.pages) == len(sequence)
+        pages = {p.objgen: i for i, p in enumerate(doc.pages)}
+        for page, key in zip(doc.pages, sequence):
+            destinations = set()
+            external = set()
+            for a in page.Annots:
+                left, bottom, right, top = a.Rect
+                assert 0 <= left < right <= page.MediaBox[2] and 0 <= bottom < top <= page.MediaBox[3]
+                if "/Dest" in a:
+                    destinations.add(sequence[pages[a.Dest[0].objgen]])
+                else:
+                    dest = str(a.A.URI)
+                    assert dest in titles or dest in (home, home + "/blob/main/ABSTRACTS.md")
+                    external.add(dest)
+            assert {"papers", "r0", "q0"} <= destinations
+            if key == "papers":
+                assert external == set(titles) | {home}
+                assert {"field" + a for a in areas} <= destinations
+            boxes = hotspots[key]
+            for i, (target, x, y, w, h) in enumerate(boxes):
+                for other, u, v, r, s in boxes[i + 1 :]:
+                    if target != other and min(x + w, u + r) > max(x, u) and min(y + h, v + s) > max(y, v):
+                        raise ValueError(f"{key}: overlapping links {target} and {other}")
+
+
+def export(root):
+    """Render the map only once. Each page adds a transparent overlay and link rectangles."""
+    (root / "atlas").mkdir(parents=True, exist_ok=True)
+    art = root / "docs" / "art"
+    art.mkdir(parents=True, exist_ok=True)
+    target = root / "atlas" / "atlas.pdf"
+    build(target)
+
+    def png(source, page, dest, crop=None):
+        command = ["pdftocairo", "-png", "-singlefile", "-f", str(page), "-l", str(page)]
+        if crop:
+            x, y, w, h = crop
+            command += [
+                "-transp",
+                "-r",
+                str(144 / scale),
+                "-x",
+                str(2 * x),
+                "-y",
+                str(2 * y),
+                "-W",
+                str(2 * w),
+                "-H",
+                str(2 * h),
+            ]
+        else:
+            command += ["-scale-to", "2200"]
+        subprocess.run([*command, str(source), str(dest)], check=True)
+
+    png(target, 1, target.with_name("map"))
+    png(target, 1, art / "key", (1176, 264, 34, 624))
+    # Keep the PDF and the website in register, including curved trail geometry.
+    with tempfile.TemporaryDirectory() as tmp, pikepdf.open(target) as doc:
+        layers = Path(tmp) / "layers.pdf"
+        world = b"/FormXob.world Do"
+        content = doc.pages[0].Contents.read_bytes()
+        for page in doc.pages:
+            data = page.Contents.read_bytes()
+            assert data.count(world) == 1
+            page.Contents = doc.make_stream(data.replace(world, b""))
+        doc.pages.append(doc.pages[0])
+        doc.pages[-1].Contents = doc.make_stream(content.split(world)[0] + world + b" Q Q")
+        doc.save(layers)
+        for i, key in enumerate(sequence + ["world"]):
+            png(layers, i + 1, art / key, (42, 175, 1100, 854))
+    papers = {
+        k: {
+            "title": name[k],
+            "url": url[k],
+            "area": a,
+            "n": n if n != "00" else "E",
+            "short": s,
+            "subject": subjects.get(n),
+        }
+        for k, (a, n, _, _, s) in sites.items()
+    }
+    fields = {a: {"label": areas[a][0], "color": areas[a][1], "members": keys(a)} for a in order}
+    by_url = {u: k for k, u in url.items()}
+    links = {key: [[by_url.get(to, to), *box] for to, *box in values] for key, values in hotspots.items()}
+    assert set(links) == set(sequence)
+    assert all(to in papers or to in links for values in links.values() for to, *box in values)
+    meta = {
+        "home": home,
+        "fields": fields,
+        "papers": papers,
+        "routes": routes,
+        "questions": questions,
+        "links": links,
+    }
+    (root / "docs" / "data.js").write_text(
+        "// Generated from the atlas and the public catalogue.\nconst atlas = "
+        + json.dumps(meta, ensure_ascii=False, indent=1)
+        + ";\n"
+    )
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("destination", type=Path, help="output PDF, or output directory with --site")
+    cli.add_argument("--site", action="store_true")
+    args = cli.parse_args()
+    if args.site:
+        export(args.destination)
+    else:
+        build(args.destination)

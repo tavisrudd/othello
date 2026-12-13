@@ -1,0 +1,77 @@
+[
+  {
+    "area": "AG",
+    "title": "Two extra variables",
+    "question": "How many extra variables does it take to make a cubic threefold rational?",
+    "text": "For a smooth complex cubic threefold, one extra variable always falls short. We found a three-parameter family for which two suffice. We can then pass back and forth by rational formulas away from exceptional sets.",
+    "refs": [
+      "cubic_stabilization_m1__irrationality_after_one_stabilization",
+      "cubic_stabilization_irrationality"
+    ]
+  },
+  {
+    "area": "AR",
+    "title": "A double zero",
+    "question": "What does a double zero of an L-function look like in geometry?",
+    "text": "The symmetric fifth power L-function of the elliptic curve 176c2 has a double zero at its centre. On the geometric side, two cycles built from families of lines supply a basis for a rank-two 7-adic Selmer lattice.",
+    "refs": [
+      "sym5_fano_selmer"
+    ]
+  },
+  {
+    "area": "FI",
+    "title": "Matching masses",
+    "question": "Does a sunset integral get simpler when two pairs of masses have the same total?",
+    "text": "Take masses 1, 2, 3 and 4. The pairs balance, yet the uncut integral in two dimensions still needs a homogeneous linear equation of order seven over rational functions. Change 3 to 2 and the order falls to six.",
+    "refs": [
+      "sunset_order"
+    ]
+  },
+  {
+    "area": "ST",
+    "title": "Near zero skewness",
+    "question": "How often do six independent readings from the same normal distribution have skewness close to zero?",
+    "text": "For a small tolerance h, the chance that unadjusted sample skewness falls within h of zero is about 1.37820 times h. The density has a sharp corner whose exact height comes from a K3 surface.",
+    "refs": [
+      "skewness_distribution",
+      "skewness_k3"
+    ]
+  },
+  {
+    "area": "CL",
+    "title": "Six resting places",
+    "question": "Why do ten noisy oscillators linger at six spots along thirty paths of equal energy?",
+    "text": "In this network of attracting and repelling oscillators, the paths meet at six junctions. Near each junction the oscillators can wander farther at little energy cost. As noise weakens, equilibrium concentrates there.",
+    "refs": [
+      "conference_noise_metastability"
+    ]
+  },
+  {
+    "area": "FG",
+    "title": "A hidden plane",
+    "question": "Can we recover a whole projective plane by counting which bits light up together?",
+    "text": "Across the 364 lightest nonzero words of one binary code, each bit lights up equally often. Counting how often each pair lights up together recovers all 183 points, all 183 lines and the original conic.",
+    "refs": [
+      "q13_passant_code"
+    ]
+  },
+  {
+    "area": "QI",
+    "title": "Local quantum gates",
+    "question": "How freely can four people change a shared quantum state by acting on their own particles?",
+    "text": "Give each person a three-level particle. If a product of local unitaries takes one absolutely maximally entangled stabilizer state to another, each person’s operation must be a Clifford gate.",
+    "refs": [
+      "ame_lu"
+    ]
+  },
+  {
+    "area": "E",
+    "title": "The cheapest repair",
+    "question": "Why would Ergodis keep a costlier way to repair one block of data?",
+    "text": "Two repairs can supply different combinations of symbols. A costlier choice in one block can save work elsewhere. Ergodis records the cheapest way to supply each combination, then joins the tables to reconstruct the cheapest overall repair.",
+    "refs": [
+      "ERG",
+      "compositional_recovery"
+    ]
+  }
+]

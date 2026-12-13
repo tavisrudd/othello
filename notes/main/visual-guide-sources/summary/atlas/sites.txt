@@ -1,0 +1,51 @@
+# Catalogue number, location, map abbreviation, Mermaid identifier
+AG 01 276 186 One stabilization | cubic_stabilization_m1__irrationality_after_one_stabilization
+AG 02 207 230 Two stabilizations | cubic_stabilization_irrationality
+AG 03 426 284 Six-axis pencil | cubic_stabilization_m1__six_axis_cubic_pencil
+AG 04 262 154 Hodge atoms | hodge_atom_marker_ledger
+AG 05 311 121 Flips | discrepancy_one_flips
+AG 06 430 153 Theta lattice | blown_up_theta_lattice
+AG 07 357 151 Framed monodromy | cubic_stabilization_m1__cubic_framed_monodromy
+AG 08 496 195 Integral Hodge classes | elliptic_integral_hodge
+AG 09 493 304 Resolvent | cubic_gluing_resolvent
+AG 10 471 101 Divisor products | cm_divisor_threshold
+AG 11 533 260 Theta reconstruction | cubic_theta_notes
+AR 12 691 249 Selmer rank | sym5_fano_selmer
+AR 13 629 140 Heights | sym5_fano_heights
+AR 14 628 298 Fano family | sym5_fano_family
+AR 15 761 269 Isogeny tower | sym5_griffiths_tower
+AR 16 827 222 Density one | sym5_griffiths_density
+AR 17 896 212 Rational j | sym5_griffiths_exceptional
+AR 18 942 250 Level three | sym5_griffiths_level3
+AR 19 683 120 Second fibre | sym5_fano_second_fibre
+AR 20 763 102 Symmetric cube | sym3_bst_comparison
+AR 21 868 130 Griffiths groups | sym3_griffiths_cofinite
+AR 22 812 322 All depths | sym5_griffiths_all_depth
+AR 23 906 312 Selmer fields | optimal_selmer_fields
+FI 24 824 620 Sunset order | sunset_order
+FI 25 874 663 Monodromy | sunset_monodromy__sunset_monodromy
+FI 26 932 698 Level 48 | sunset_monodromy__sunset_congruence
+ST 27 839 487 Skewness | skewness_distribution
+ST 28 767 443 K3 period | skewness_k3
+CL 29 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
+CL 30 323 479 Six-arcs | clebsch_rigidity__clebsch_rigidity_computational_companion
+CL 31 396 511 Quadratic trades | clebsch_factorization
+CL 32 485 480 Double cover | clebsch_passages
+CL 33 436 382 Two cubics | chordal_conference_reconstruction
+CL 34 564 491 Cut spectra | conference_cut_spectra
+CL 35 462 552 Cubic phase | clebsch_cubic_phase
+CL 36 670 459 Ten oscillators | conference_noise_metastability
+CL 37 550 350 Icosahedral pencil | icosahedral_cubic_pencil
+FG 38 230 454 Deep holes | high_weight_grs_cosets
+FG 39 268 392 Missed points | arcs_complete_outside_conic
+FG 40 196 356 Integral secants | integral_secant_arcs
+FG 41 100 429 Continuations | continuation_graph_rigidity
+FG 42 153 394 Eight-arcs | equivariant_robust_completion
+FG 43 94 350 Caps | secant_hyperplane_defects
+FG 44 78 522 Forgetful maps | m0n_forgetful_rigidity
+FG 45 181 546 Conic code | q13_passant_code
+FG 46 256 535 Symplectic graphs | symplectic_graph_reconstruction
+QI 47 502 648 Local unitaries | ame_lu
+QI 48 406 666 Transversal gates | mds_css_transversal_groups
+QI 49 329 623 Repair costs | compositional_recovery
+E 00 150 712 Ergodis | ERG
