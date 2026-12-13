@@ -589,3 +589,9 @@ id = "balanced_trace_decoding"
 dir = "papers/balanced-trace-decoding"
 main = "main.tex"
 lane = "main"
+
+[[paper]]
+id = "projective_block_recovery"
+dir = "papers/projective-block-recovery"
+main = "main.tex"
+lane = "main"
