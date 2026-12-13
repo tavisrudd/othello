@@ -1,0 +1,154 @@
+#+title: C1488 · Astra referee report on the half-cycle criterion
+
+* Cold referee report
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae2b23bf5649
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+I read 2026-12-13-half-cycle.org at 2617be142 with the model in
+2026-12-13-noise.org. I fixed this assessment before consulting the
+selection note or the task card.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae2a0078e8ff
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+For readers in optimal recovery and moment problems the question is
+when extra noisy measurements can strictly lower worst-case prediction
+error over a time interval. With known mass one, equal absolute error
+bounds δ on raw powers and \(0<T\le\pi\), the note computes the first
+moment radius and identifies exactly which prefixes preserve it. The
+critical error for degree N is \((u-u^N)/4\), with u determined by the
+tangent parallel to the endpoint chord. The key is uniqueness of the
+extremizing pair. Feasibility of that pair settles equality, and loss
+of that pair forces a strict improvement.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae29d211bfbf
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+The threshold is useful even below saturation. It separates cases in
+which arbitrarily many equally accurate powers are useless from cases
+in which some finite degree helps. It leaves the size of that gain and
+the ordering of later gains open. The argument uses convexity on one
+half-cycle and the coordinatewise error model. I draw no priority or
+longer-time conclusion.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae28b04d70ae
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+Endpoint reduction works for the full minimax problem. Scaling the
+support by \((t/T)^2\) multiplies discrepancy i by \((t/T)^{2i}\),
+preserving every bound. Pointwise midranges on each observation fibre
+attain the half-diameter upper bound. Compactness at T follows from the
+closed constraints on a pair of compact moment-response hulls.
+
+Strict decrease includes the case \(T=\pi\) where the final derivative
+vanishes. Strict increase of the derivative follows from the stated
+sinc calculation. Jensen and the chord give unique lower and upper
+laws at each mean. For lower mean parameter x the best opposing mean
+is the smallest feasible one since \(a>0\). The resulting gap increases
+up to the break and has derivative of sign \(u-x\) beyond it. This
+gives the stated b and c even at the break and at clipping. The line
+check also works. For slope \(s=f'(b)\ge-a\), the residual at 1 is at
+most its value at 0. The noise-adjusted half-range has correction
+\(s(b-2\delta)/2=-ac/2\) when \(2\delta<1\), including the zero
+correction at \(b=2\delta\). A constant suffices after clipping.
+
+For sufficiency the maximizing pair survives automatically when
+\(2\delta\ge u\). Otherwise its signed discrepancies \(c-u^i\)
+increase from \(-2\delta\) to \(u-u^N-2\delta\). The last is at most
+\(2\delta\) precisely at or above the proposed threshold. Midpoint
+readings then witness the old radius, which ignoring the extra data
+already achieves. For necessity below threshold the last discrepancy
+excludes this pair. Any equality would supply an attaining pair at T
+by compactness, violating uniqueness up to exchange. This covers N=1
+and δ=0 as well. The limiting threshold follows from \(0<u<1\).
+
+At \(T=\pi\), \(a=2\) and \(2\delta=9/16\), substitution gives
+\(-\pi\sin(3\pi/4)/(3/2)=-\pi\sqrt2/3>-2\). Thus \(b>u\).
+Every proposed common reading lies within \(9/32\) of both moments.
+Half the gap is \((1+\sqrt2/2)/2\), and the centered line gives
+exactly this upper bound. With \(2\delta=1-\epsilon\) the phase
+deficit is \(\pi\epsilon/2+O(\epsilon^2)\), hence
+\(1-R_N=\pi^2\epsilon^2/16+O(\epsilon^3)\). Both checks pass.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae271ff03c69
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+The statement, extremal proof and exact control read in a natural
+order. The distinction between an indistinguishable pair and an
+optimality proof is especially useful. The model link arrives late
+for someone reading the note alone.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae263c161258
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+No mathematical revision required for the stated claims. A broader
+account should explain which decision the criterion settles before
+discussing the local coefficient.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae25db74e243
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+Move the model link to the opening paragraph, specify the target
+curve and sup norm there, and identify \(N=K-1\). To answer the title
+directly, below \(u/4\) the first useful degree is the least integer
+\(N\ge2\) with \(u^N<u-4\delta\). Equality still gives no gain.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae24e5d73a56
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+Accept as a technical result with minor exposition edits. The sharp
+converse and matching estimator warrant inclusion in a larger account.
+A standalone publication decision would need context on prior results
+and the intended application.
+
+* Calibration after the cold read
+:PROPERTIES:
+:ID: org:01a26e67-00f4-74d5-a0cc-ae23aabcf657
+:ADDED: [2026-12-13 Sun 00:56]
+:END:
+
+I then checked index.org and 2026-12-13-selection.org. The card asks
+for a private technical review. This note meets the deterministic
+equal-error part on the specified interval. A spectral band with
+angular frequency upper bound Ω corresponds to physical times
+\(|t_{\rm phys}|\le\pi/\Omega\) at \(T=\pi\). The control compares a
+zero mode with a mode at \(3\Omega/4\) under normalized raw moments.
+The indistinguishable pair belongs to the unrestricted class. Extra
+structure of a particular walk or sphere could exclude it. This
+assessment does not settle the card's other support, quadrature or
+application questions and makes no performance or priority claim.
+
+For the selection note's final example, \(N=2\), \(T=\pi\) and
+\(\delta=(1-\epsilon)/2\). The half-cycle proof certifies its local
+formula on the explicit closed range \(0\le\epsilon\le1-u\).
+For \(0<\epsilon<1\), the proposed degree-two site
+\(\sqrt{1-\epsilon}\) exceeds the allowed first discrepancy
+\(1-\epsilon\). At zero the two sites coincide. The first moment
+continues to attain the unrestricted radius through
+\(\epsilon=1-(u-u^2)/2\), even though the moving single-site formula
+changes at \(1-u\). These are distinct transitions. This independently
+checks the tied example and sharpens its interpretation. It does not
+review the general selection theorem.
