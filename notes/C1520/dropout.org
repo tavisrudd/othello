@@ -1,0 +1,176 @@
+#+title: C1520 · Dropout after pairing · Independent first probe · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26ff4-0261-7247-81a7-1b9b9d61eb9a
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+Keep [[file:../C1517/algorithms.org][the convex certificate]] for irrevocable groups. Demote the broad
+training lead. With individual access after losses, a fresh choice
+can reproduce every fixed matching outcome on the same arrivals.
+For one certified step it can often do strictly better without solving
+a matching problem. Require an actual barrier to this choice, or charge
+its incremental cost. No training experiment or timing claim here.
+
+** Two different deadlines
+:PROPERTIES:
+:ID: org:01a26ff4-0261-7247-81a7-1b9a6ae40e69
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+Freeze one model, updates, protected gradients, smoothness bounds
+and positive margins. A certified edge joins two updates whose equal
+average passes every supplied inequality. Consider the following rules.
+
+1. Before delivery assign disjoint edges. Release an average only if
+   both members arrive by the deadline. Convex combinations of released
+   averages remain certified. Buffering until both arrive implements
+   this rule exactly, with a missed deadline counting as a loss.
+   Forwarding the surviving half breaks the argument.
+2. After delivery allow decisions on individual survivors. All
+   completed assigned edges still exist, so their original answer is
+   feasible. For a binary reward for any certified pair step, any one
+   edge in the induced survivor graph is enough. Test the assigned
+   edges first and scan other surviving edges only on failure. A
+   maximum matching is needed for a different objective such as
+   maximum disjoint pair coverage, and even there a fresh optimum
+   weakly dominates a fixed choice on every mask.
+3. If only the aggregate is visible after delivery, individual choice
+   can be impossible. A renewed check on that aggregate with radial
+   rescaling is a separate control. If all individual vectors were
+   already available and valid for deployment before delivery, explain
+   why the controller cannot simply store the desired average.
+
+For independent individual deliveries of probabilities p_i in (0,1),
+fixed matching M gives step probability
+
+\[
+ 1-\prod_{ik\in M}(1-p_i p_k).
+\]
+
+Disjointness makes these edge events independent. Thus maximize
+the sum of weights −log(1−p_i p_k) for this reward. Equal rates reduce
+to cardinality. Expected additive pair value uses different weights
+p_i p_k times edge value. Neither objective measures long-run training.
+Resending until success with no deadline changes the reward to one
+involving delay. Reusing updates at a changed model requires a new
+certificate or a separate bound on drift.
+
+* Eight arrivals, two genuinely conflicting losses
+:PROPERTIES:
+:ID: org:01a26ff4-0261-7247-81a7-1b992d6146bb
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+At (0,0) take f_±(x,y)=((1+x)²+(y±1)²)/2. Their gradients are
+(1,±1) and their Hessians are I, so the smoothness checks with L=1
+are exact. Require decrease at least 1/4 in both. Give four distinct
+clients update (−1,2) and four (−1,−2). One protected loss likes
+moving vertically in the opposite direction from the other.
+
+For a step t(−1,z), t≥0, the smaller of the two decreases equals
+
+\[
+ d(t,z)=t(1-|z|)-t^2(1+z^2)/2.
+\]
+
+At |z|=2 even arbitrary nonnegative scaling fails. At z=0, t=1
+gives 1/2, optimal for the smaller decrease over all steps. Indeed,
+the mean of the two new losses is at least 1/2, and both start at 1.
+Thus individual filtering and same-sign pairing never pass. Every
+opposite pair works. A no-step round earns zero.
+
+If a,b of the two signs arrive and a+b>0, their full average has
+z=2(a−b)/(a+b). Unless balanced, |z|≥2/7 since unequal counts total
+at most seven. Optimizing over t gives at most
+
+\[
+ \frac{(1-2/7)^2}{2(1+(2/7)^2)}=25/106<1/4.
+\]
+
+Here one takes the positive part of 1−|z| before squaring. This
+bound covers radial clipping of the full average and uniform norm
+clipping of the equally long inputs. With a fresh check the average
+works exactly for a=b>0. Selective weighting changes that conclusion.
+
+** Exhaustion by hand
+:PROPERTIES:
+:ID: org:01a26ff4-0261-7247-81a7-1b98d91a21e0
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+All disjoint certified matchings with r edges have count
+binom(4,r)² r! by choosing and bijecting endpoints. Every one extends
+to four edges. Among all perfect pairings of eight clients, the
+number of opposite pairs j can be 0, 2 or 4. There are 3²=9 ways
+with zero, binom(4,2)²·2=72 with two, and 4!=24 with four. These
+sum to 105. An arbitrary pairing with unsafe edges discarded uses
+the corresponding j. Every partial arbitrary pairing can also be
+extended before discarding. Its certified portion alone matters.
+
+For any fixed j the number of failing individual masks is
+3ʲ·2^(8−2j), since each good edge permits three incomplete patterns
+and remaining clients are unrestricted. For whole-edge erasure after
+four good pairs have formed, all 15 nonempty subsets of four work.
+These are different experiments.
+
+With independent 1/2 delivery, all 256 individual masks are equally
+likely. The exact counts of successful masks are
+
+- 0 for no step, individual filtering or individually rescaled steps.
+- 69 for the checked full aggregate, since the four positive balanced
+  counts contribute 16+36+16+1.
+- 175 for optimal fixed buffering, since 256−3⁴=175. Arbitrary
+  pairing with j=2 gets 112, and j=0 gets zero.
+- 225 for post-loss repair, since each sign needs a nonempty subset
+  and 15²=225. Selecting one of each suffices. To keep more clients,
+  use min(a,b) disjoint pairs or weight the two sign groups equally.
+
+The last count is optimal even among arbitrary convex combinations
+of arrivals followed by a nonnegative global scale. With just one
+sign all such steps fail. All successful rules above can use (−1,0)
+on their successes. Thus the gains survive scoring by actual smaller
+decrease. If synthetic updates are allowed, the protected gradients
+alone suggest (−1,0) without any clients. This example tests the
+aggregation restriction only.
+
+* Break-even and stop rule
+:PROPERTIES:
+:ID: org:01a26ff4-0261-7247-81a7-1b9751552e20
+:ADDED: [2026-12-13 Sun 08:09]
+:END:
+
+For common independent delivery p and four assigned opposite pairs,
+the repaired and fixed probabilities are [1−(1−p)⁴]² and
+1−(1−p²)⁴. Repair wins strictly for 0<p<1, since two opposite
+survivors belonging to different pairs can arrive alone. The gap
+vanishes at both endpoints. With only whole assigned pairs lost,
+both rules coincide on every possible mask in this example.
+
+Let V be the value of one successful round, with zero on failure.
+Compare the same buffer plus a fallback on failure. Let F be extra
+unconditional cost per round and c cost each time the fallback is
+invoked, in the same units. At p=1/2 it is profitable exactly when
+
+\[
+ 256 F+81 c < 50 V.
+\]
+
+If the check for opposite signs is already free and c is paid only
+on recoverable failures, replace 81 by 50. For a mandatory extra
+delay h every round on a base cycle of duration D, equal reward
+per unit time occurs at h/D=225/175−1=2/7. Charge actual delays
+and include any preflight costs on both sides. These thresholds
+compare stated schedules, with no hardware estimates assumed.
+
+Gate for another round. Identify a setting where cheap information
+before loss certifies edges, yet later survivors cannot be reassigned
+cheaply. For example, a sender might know a certified update type
+before transferring a payload to a fixed pair accumulator. Show why
+late routing, storing the answer and arbitrary synthetic updates are
+excluded. Check positive margins under defensible gradient and
+curvature uncertainty. Benchmark the cheapest survivor fallback at
+equal deadlines. Stop if it dominates or if certification itself
+requires prior possession of all deployable updates. Missing evidence
+is a credible deployment with measured costs and useful margins.
