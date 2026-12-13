@@ -1,0 +1,97 @@
+#+title: C1527 · Reads and disposition · 13 December 2026
+
+* Coverage
+:PROPERTIES:
+:ID: org:01a27026-ec1f-7094-b77e-75a25f1204ea
+:ADDED: [2026-12-13 Sun 09:05]
+:END:
+
+Cold revision 6050de702. Two fresh Astra readers independently read
+all nine TeX files and inspected the 15-page PDF, without the
+charter, task history, exemplars or each other's reports. Summary
+of the journal-style reports below. Both identified a private
+collection for mathematically trained readers, with the principal
+sequence in §§1–4 and independent applications in §§5–7. Both
+returned for the calibrated pass after [[file:brief.org][the brief]]. No charter
+mismatch requiring author adjudication. No new literature audit.
+The imported comparison remains a dependency, with the depth of
+the original check in [[file:../C1523/priority.org][C1523]]. These reads are for the collection
+alone. Separate first releases require their own reviews.
+
+* Mathematical report
+:PROPERTIES:
+:ID: org:01a27026-ec1f-7094-b77e-75a10eb6a27e
+:ADDED: [2026-12-13 Sun 09:05]
+:END:
+
+The referee singled out the exact single-batch separation and the
+logarithmic factor in the shared-tilt result. Checked the overlap
+bounds, binomial reduction, central and extreme regimes, fit,
+rounding, Krylov proof, parity design, digit test and signal
+moments. Conditional on the imported covariance comparison.
+Initial recommendation substantive revision. No priority assessment.
+The reviewer validated the three corrected scope statements in
+96fd99486 and reported no remaining issues there.
+
+- M1 substantive, §4. Without restricting the norm, six equal masses
+  and three draws of coordinate vectors in the 1-norm give squared
+  error one, contradicting 2/3. Accepted. Specified Euclidean vectors.
+- M2 minor, §3. Clarified that the step-size supremum is over
+  arbitrary interior pairs with positive loss, and the current
+  probability approaches zero first. Accepted.
+
+* Literary report
+:PROPERTIES:
+:ID: org:01a27026-ec1f-7094-b77e-75a0246e123b
+:ADDED: [2026-12-13 Sun 09:05]
+:END:
+
+Minor revision. Structure 8, spine 7, clarity 8, elegance 9,
+precision 8, surprise 9, rhythm 7, economy 8. Protected the count
+table, geometric mean, alternating signs and common Gaussian reply.
+The quantitative reversal now appears on the cover. No change to
+the signal verification order. Provisionally assumed correctness.
+
+- L1 substantive, §5. Full integer traces may retain more than
+  parity. Restricted lower bounds and ambiguity statements to bits.
+- L2 substantive, §3. Gave the trace argument its own heading and
+  put the one-unit reason ahead of the iteration proof.
+- L3 minor, §§2,4,7. Explained the inverse-square-root weights by
+  the width of a peak, merged the vector-norm request with M1 and
+  returned from the sixth coefficient to the decision on the last
+  page. Accepted throughout. All edits by the booklet editor.
+
+* Rendering and checklist disposition
+:PROPERTIES:
+:ID: org:01a27026-ec1f-7094-b77e-759f9204a303
+:ADDED: [2026-12-13 Sun 09:05]
+:END:
+
+Prose proxy grew 4,479 to 4,621 words (3.2 percent) across the same
+nine files. Count alphabetic words of length at least two after removing
+math delimiters with contents, tables, align displays and TeX command names.
+
+Final 96fd99486. Two pdflatex passes on six-combinations.tex from
+this directory using TeX Live 2025, with output directory outside
+the source tree. Checked all 15 page thumbnails, extracted text,
+cover links by section labels, page numbers, title and log. No
+overfull boxes or unresolved references. Page 13 deliberately
+isolates the binary worked example. [[file:six-combinations.pdf][PDF]] SHA-256
+b1374cbced4d136f572c5237cc78907af600f2728ceecf0e74343f57bc02b039.
+The private collection has no separate README, research abstract,
+visual proof plates, disclosure, manuscript destination or baseline
+before the first assembly. Calibration is provisional. No claim to
+publication readiness. Export, mirror, public attestation, product
+code, deployment and timing checks are outside this writing pass.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27026-ec1f-7094-b77e-759ef0aef4b7
+:ADDED: [2026-12-13 Sun 09:05]
+:END:
+
+The ej and tt pass resolved why the log factor survives. One
+standard deviation per peak undercounts the recoverable overlap.
+The exact leading constant, optimal number of protected readings
+and a matching stability exponent remain open. No incidental
+finding outside the requested questions.

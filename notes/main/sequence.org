@@ -51,6 +51,12 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
 :ADDED: [2026-12-13 Sun 07:38]
 :END:
 
+[[file:../C1527/six-combinations.pdf][C1527 · six private studies and the shared-setting scaling law]]
+· [[file:../C1527/review.org][review disposition]] · [[file:../C1527/flajolet.org][generating functions]].
+For Opus, [[file:../C1528/hardware.org][C1528 · hardware opportunities]]. First test the
+[[file:../C1528/panels.org][eight-panel integer schedule]] under Ergodis C1684, then repeated
+Fisher products under Ergodis C1675. No performance claim yet.
+
 For combinations see [[file:../C1526/2026-12-13-chains.org][C1526 · ranked chains across all seven]].
 Lead experiment for [[file:../C1510/index.org][C1510]] and [[file:../C1524/index.org][C1524]] together · [[file:../C1526/selection.org][recover a three-slot draw]]. [[file:../C1526/fit.org][Integer fit and sensitivity]]
 · [[file:../C1526/bridges.org][two erasure designs and a signal stability limit]]. Private tests,

@@ -43,3 +43,7 @@ Only notes/C1527/ and the main sequence link. Require a typeset collection, proo
 
 Tavis, 13 December, “write these up” on [[file:../C1526/2026-12-13-chains.org][the six combinations]].
 [[file:brief.org][Private brief and gates]]. Preserve the parent charters.
+
+[[file:six-combinations.pdf][15-page private collection]] · [[file:six-combinations.tex][source]] · [[file:review.org][cold reads, revisions and checklist]]
+· [[file:flajolet.org][marked generating functions and follow-ups]]. Reviewed 6050de702,
+revised 96fd99486. No export. Keep priority and release questions open.

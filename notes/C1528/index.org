@@ -42,3 +42,8 @@ Private hardware assessment and Opus handoff only under notes/C1528/. No impleme
 :END:
 
 Rank workloads by likely benefit, inspect existing kernels, specify controls and falsifiers.
+
+[[file:hardware.org][Opus handoff, priorities, controls and machine]] · [[file:panels.org][Chebyshev and integer proof]].
+Astra checked the panel schedule and the Fisher factorization.
+Included the display-width, retry and modulus qualifications.
+No implementation or timing claim.

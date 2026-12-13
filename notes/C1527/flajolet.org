@@ -1,0 +1,43 @@
+#+title: C1527 · What to mark next · 13 December 2026
+
+These are proposed applications of the generating-function viewpoint
+in [[https://ac.cs.princeton.edu/home/][Flajolet and Sedgewick]], not statements by either author.
+The source depth and discovery query are in [[file:brief.org][the private brief]].
+
+1. [[file:scale.tex][Shared setting]]. Mark total seats and preferred seats separately.
+   Extract the fixed budget first, then raise the resulting polynomial
+   to the number of batches. The log derivative places the mean at
+   the desired coefficient. The second derivative in log coordinates
+   gives the variance. The factorization in the booklet makes a
+   general saddle-point theorem unnecessary. A useful next target
+   is the exact overlap constant including the edge transition.
+2. [[file:fit.tex][Sampler]]. For arbitrary weights the coefficient of z^m in
+   ∏(1+w_i z) normalizes the law. Draw independent Bernoulli bits
+   with odds r w_i, conditioning on exactly m successes. The success
+   probability is r^m e_m/∏(1+r w_i). Its log derivative in log r
+   is m minus the mean and its second derivative is minus the variance.
+   Matching the mean uniquely maximizes acceptance in this family.
+   For equal weights and half the items, Stirling gives acceptance
+   asymptotic to sqrt(2/(πn)). Price the retries against C1485.
+   This is a comparator, not a prescription for exact rational draws
+   at an irrational tuning parameter.
+3. [[file:display.tex][Citation displays]]. Mark a binary attribute as well as size
+   to obtain the entire count distribution for the marked citations.
+   This answers a tail question that a mean alone cannot, such as
+   the probability of showing no dissenting source. Conditional
+   on a random tail of r seats this is e_r(unmarked)/e_r(all)
+   when no guaranteed item is marked.
+4. [[file:network.tex][Network]] and [[file:lift.tex][lift]]. Mark erased purchases. If the surviving
+   row rank is R and the required rank is D, sum z^|E| u^(D−R)
+   over erasure sets E. Terms of positive u-degree count failures.
+   For independent outage probability p evaluate the failed part
+   at z=p/(1−p), u=1 and multiply by (1−p)^number-of-purchases.
+   This exact diagnostic can cost exponentially many subsets.
+   In the binary seven-line example two erasures always fail, so
+   survival is (1−p)^7+7p(1−p)^6. In the 40-bit design two equal
+   syndrome columns already witness a failed pair.
+5. [[file:signal.tex][Signals]] and [[file:../C1528/panels.org][repeated integrals]]. The signal's first differing
+   coefficient establishes a separation order. For the integral,
+   the nearest permitted kernel pole determines the geometric decay
+   in the interpolation bound. Neither observation licenses extracting
+   high coefficients stably from noisy samples.
