@@ -1,0 +1,55 @@
+#+title: radial-moment-inversion · public companion extension
+#+date: 2026-12-13
+
+* Pinned purpose
+:PROPERTIES:
+:ID: org:01a27132-0d78-72a1-8819-665fdea0704a
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+Source 735689386 and [[file:../../C1511/2026-12-13-review.org][accepted private disposition]].
+Follow [[file:../../C1501/brief.org][the inverse problems brief]] and [[file:../../C1501/guide.org][original plate plan]].
+A reader with radial data should see how close parameters can
+be when only late coefficients differ. Keep all eight existing
+plates and their population threshold one, distinct from the
+manuscript's half-unit pair. Update title and proof pointers.
+Prospective repository github.com/tavisrudd/radial-moment-inversion
+returned 404. Recheck before public distribution.
+
+* Additional plates
+:PROPERTIES:
+:ID: org:01a27132-0d78-72a1-8819-665e34354e43
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+- 9 · §§5–6, thm:list, thm:uniform. Put the missing degrees on
+  the same row as the step polynomial. The signs after multiplying
+  by the exponential show why only the largest real root can work.
+  Count candidates separately from a sufficient identifying prefix.
+- 10 · §§7–8, thm:settings. Compare the same two models at large
+  settings. Factor the powers of the scale out of the Vandermonde
+  matrix. Trace two runs with identical replies, emphasizing that
+  only the alternative parameter depends on the resulting list.
+- 11 · §9, thm:risk. Convert the noise scale in bounded readings to
+  an inverse rate. Show where the squared separation first survives
+  after smoothing the scaled pair. Conclude with minimax risk and
+  its domain, including the three-path exponent.
+
+* Independent reading and disposition
+:PROPERTIES:
+:ID: org:01a27133-ca25-75a1-aa9b-d8ec9b27f25d
+:ADDED: [2026-12-13 Sun 13:59]
+:END:
+
+The independent mathematical comparison confirmed the elimination,
+adaptive transcript and error-rate arguments. Moved the labels clear
+of the lines and drew the actual slopes in common log units.
+The polynomial panel now says degree n and the last heading names
+the sampling question. Fresh Astra cold retelling recovered all
+three deductions. Applied its three minor comments. The cover
+breaks before moments. Plate 10 repeats the relative-neighborhood
+hypothesis in the conclusion. Plate 11 supplies the lower bound
+on the reference density for the chi-square estimate. Checked
+these changes on the rendered sheets. The eight original plates
+keep their arguments, with private references replaced by the
+corresponding sections and the navigation updated.
