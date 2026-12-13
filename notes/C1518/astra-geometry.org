@@ -1,0 +1,147 @@
+#+title: C1518 · Referee report on the alternating circle and affine transfer
+#+date: 2026-12-13
+
+Independent cold read of =2026-12-13-rings.org= and =transfer.org= at
+=441b4710c5b1=. Line references refer to those versions.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c279a374ef82
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+The first note gives two unit-row representations of the same finite
+sample. Every strict neighbor ranking survives a lift in one label
+direction. Dropping that direction costs the student all improvement
+over a constant binary logistic head. The second note asks which
+teacher logits can be recovered with a controlled student norm. It
+gives a single linear transfer for every teacher head and identifies
+the exact positive semidefinite condition for a joint cost on the
+student head and residual.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c27833cdbb21
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+The strongest contribution is the pairing. The same example that
+defeats a rank criterion also gives the sharp error rate for the
+metric criterion. The conclusions concern frozen affine heads,
+paired rows, free intercepts and empirical loss. They leave open the
+effect of representation learning and generalization. I assessed
+internal validity only. These notes make no claim of priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c2775f8a5749
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+- Rings 27–54. For each query the antipode is unique, and all other
+  ties impose nontrivial angular equations. Antipodal pairing makes
+  both class sums zero. The comparison perturbation has magnitude
+  at most 2δ² before common normalization. Orthogonality of K to yyᵀ
+  in the Frobenius inner product gives the displayed CKA formula.
+- Rings 62–99. The zero gradient is sufficient by convexity. Full
+  affine rank gives a unique finite head in the planar coordinates.
+  A half-plane selects a cyclic interval under a fixed tie rule, so
+  the distinct optimum 1/2+1/n for accuracy is correct. The Hessian
+  bound gives the stated improvement at the constant intercept in
+  centered coordinates. Small nonzero g alone says little about the
+  best attainable loss when a feature has very small variance.
+- Transfer 10–46. The contraction proof handles singular matrices
+  and a=0. Minimum-norm lifting yields the stated ridge formula.
+  The spectral threshold is exact for the coupled budget. With
+  separate caps even the scalar case K=4, L=1 in a single centered
+  unit contrast has squared error 1 at R=U=1, versus δ=3 for the
+  coupled test. The caveat at lines 44–46 matters.
+- Transfer 48–80, 94–100. The Frobenius projection, trace bound,
+  sigmoid curvature and margin argument have the correct factors
+  of n. The test operator formula is valid with the fitted map
+  frozen and training means retained.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c2766980f679
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+1. Qualify the limit in transfer 81–83 where it appears. The
+   conclusion uses bounded teacher scale and the student norm
+   allowance corresponding to the CKA fit. It can fail under a
+   prescribed student cap even with unit raw rows. Take balanced
+   signs y, raw teacher rows y_i e₁ and raw student rows
+   β y_i e₁ + √(1−β²)e₂, with 0<β<1. Centering gives L=β²K and
+   c=1. For target R y the least mean squared error under cap U is
+   max(0,R−βU)². The CKA fit allows R/β, exactly the norm needed.
+   The warning at lines 60–61 is sound. Repeat its condition after
+   the switch to fixed caps at lines 69–70.
+
+2. The most useful inexpensive addition is an explicit sharpness
+   statement using the existing circle. Set t=δ₀/√(1+δ₀²) and
+   a=1/(1+δ₀²). The residual K−aL=t²yyᵀ has rank one, so
+
+     δ = nt² = ‖K−aL‖_F = ‖K‖_F √(1−c²).
+
+   The unit vertical teacher head gives logits ty. The best student
+   mean squared error equals t² even with unlimited student norm,
+   since y is orthogonal to the affine design. For fixed n as
+   t tends to zero, ‖K‖_F/n tends to a positive constant. Thus
+   no uniform improvement of the exponent 1/2 on 1−c² is possible,
+   even with R=U=1. The last trace relaxation need not be sharp.
+   For the same head, write p=sigmoid(t). The excess mean binary
+   cross-entropy of the optimal constant fit is
+
+     p log(2p) + (1−p) log(2(1−p)) = t²/8 + O(t⁴).
+
+   Indeed its derivative in t is t p(1−p). This shows sharpness of
+   the factor 1/8 in the δ bound in the limit.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c2754c751cfa
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Keep the different objectives for log loss and classification next
+to each other. Link from the last paragraph of the circle to the
+transfer note so that the reader sees the resolution of the scale
+question. Use one convention for K and L throughout. Currently K
+changes from student to teacher, a changes from logit amplitude to
+Gram scale, and δ changes from lift height to spectral tolerance.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c274011c1725
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+- Require δ>0 in rings 38, specify natural logarithms and state a
+  fixed rule for threshold ties. In rings 44 identify the listed
+  dot products as the student's.
+- The fixed-margin question in rings 111 has a simple partial
+  answer for rankings alone. Take m generic angles within 1/32
+  radian of 0 and m within 1/32 of π/3, add their antipodes, and
+  label the four arcs +,−,+,−. Each dot product changes by at most
+  1/16 from the corresponding arc-center value. Same-label and
+  opposite-label comparisons retain a gap of at least 3/8, safely
+  above 2δ²=1/8 at δ=1/4. Within each label category the lift adds
+  a common term. All strict rankings survive and the class sums
+  vanish. A teacher of norm √17 achieves unit margin for every m,
+  while logistic distillation still yields log 2. Here a half-plane
+  can isolate a whole arc and the optimal accuracy is 3/4. This
+  variant makes no claim of CKA tending to one.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fdf-a8fe-702d-8a7c-c273962ca6c8
+:ADDED: [2026-12-13 Sun 07:47]
+:END:
+
+Minor revision for a paired technical note. The proofs support
+the principal claims. The norm qualification prevents a misleading
+fixed-budget inference, and the sharpness calculation gives a
+specific reason to present the two notes together. I would leave
+claims about population performance or empirical training gains
+outside this result.
