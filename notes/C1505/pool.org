@@ -10,7 +10,8 @@
 Consider H independent requests with the [[file:unit.org][unit-mass game]] on each.
 Independence here means separate tokens and outputs. The three
 possible endings per request can be chosen jointly in any way.
-All six ordinary tokens per request arrive before any special
+The ordinary order is fixed across all endings. It need not be
+known to the policy. All six ordinary tokens per request arrive before any special
 tokens. The H special tokens then arrive in a fixed known order.
 Token identities and request labels are visible. Endings are
 revealed only on arrival. Use one global cap M on retained original

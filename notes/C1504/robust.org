@@ -78,7 +78,9 @@ groups of evaluations in each cube, chosen in advance.
    The base z may be different for every pair. The omitted entries
    of the alternating product are known zeros.
 2. For every nonzero row s, ask for N pairs $H(w),H(w\oplus s)$,
-   with separately chosen bases. Zero rows have known linear value.\n   Both groups keep row multiplicities, including separate queries\n   for distinct indices with the same value.
+   with separately chosen bases. Zero rows have known linear value.
+   Both groups keep row multiplicities, including separate queries
+   for distinct indices with the same value.
 
 One evaluation of H costs four raw counts. Work with integer answers
 after rounding, replacing invalid replies by a fixed integer. Assume

@@ -15,7 +15,11 @@ of $c=(20,-19,0)$. Divide all vectors by 32 to obtain the values.
 Within an input the diameter is at most $\sqrt{800}/32<1$ and
 all values have norm below one. All input masses are one.
 
-The ending is the choice of special vector. It is fixed before play\nand revealed only when that token arrives. One online policy must\nserve all three choices.\n\nA summary selects original tokens with nonnegative weights, at
+The ending is the choice of special vector. It is fixed before play
+and revealed only when that token arrives. One online policy must
+serve all three choices.
+
+A summary selects original tokens with nonnegative weights, at
 least one positive, before seeing the query. It returns
 \[
  \frac{\sum_i w_i e^{u k_i}v_i}{\sum_i w_i e^{u k_i}}.

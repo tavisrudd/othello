@@ -41,4 +41,4 @@ Private analytical extension of [[file:../C1494/2026-12-13-seven.org][the weight
 :ADDED: [2026-12-13 Sun 03:47]
 :END:
 
-Test the whole query interval and arbitrary positive reweighting. Separate final support from total memory. Route the worked examples to Ergodis C1693.\n
+Test the whole query interval and arbitrary positive reweighting. Separate final support from total memory. Route the worked examples to Ergodis C1693.

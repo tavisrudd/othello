@@ -8,7 +8,8 @@
 :END:
 
 Use the seven unit masses and the arrival, eviction and output rules
-of [[file:unit.org][the unit game]]. Fix the ending independently of policy randomness\nand reveal it only when the special token arrives. Replace its special vector by a cyclic permutation
+of [[file:unit.org][the unit game]]. Fix the ending independently of policy randomness
+and reveal it only when the special token arrives. Replace its special vector by a cyclic permutation
 of \(c=(5,-4,0)\), use \(|u|\le\log(5/4)\), and divide all vectors,
 including the three standard basis labels, by eight. All values have
 norm below one. Within each input the largest distance is
