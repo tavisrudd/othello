@@ -22,6 +22,7 @@
 - [2026-12-13 Sun 02:59] [[file:../C1501/index.org][C1501]] — Sharp radial inverse through seven paths, logarithmic overhead and candidate algorithm reviewed. C1480 holds approval, Ergodis C1694 owns feasibility.
 - [2026-12-13 Sun 03:37] [[file:../C1503/index.org][C1503]] — Private algorithm, sharp singleton and grouped bounds within one, five reviews, checkpoint cases and ten-page guide. Charter pending.
 - [2026-12-13 Sun 03:50] [[file:../C1504/index.org][C1504]] — Private proofs, 10-page guide, six independent reads and Ergodis C1695 example. Full integer costs and general all-residue decoder open.
+- [2026-12-13 Sun 03:57] [[file:../C1505/index.org][C1505]] — Unit weights, shuffled arrival and pooled failure law reviewed with five plates and a 64-request case. C1494 charter decision pending.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
