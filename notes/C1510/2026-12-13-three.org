@@ -1,0 +1,95 @@
+#+title: C1510 · Three routing decisions and a change of worst case · 13 December 2026
+
+* A slider with an exact answer
+:PROPERTIES:
+:ID: org:01a2705e-04f4-774b-a345-4418b8146cdb
+:ADDED: [2026-12-13 Sun 10:05]
+:END:
+
+Use the fixed binary model from [[file:2026-12-13-transition.org][the transition proof]]. The sampler
+knows p. It emits three decisions under a single privacy budget
+ε=log a with a≥1. Let R be the smallest worst total variation
+from three iid Bernoulli(p) decisions. Then
+\[
+ R=\max\left\{\frac7{4(a+2)},\frac{17}{9(a+3)}\right\}.
+\]
+The active formula switches at a=53/5. At a=1 the risk is 7/12.
+At a=2 it is 7/16. At the switch it is 5/36.
+
+This is an evaluation of [[file:2026-12-13-envelope-sources.org][Asoodeh's prior binary linear program]],
+Appendix C.1. Averaging over permutations preserves privacy
+and cannot hurt worst risk by convexity. Thus we may draw a
+count, then choose uniformly among strings with that count.
+Reflecting p and count together also preserves feasibility.
+Average a count floor with its reversal to obtain g=(u,v,v,u).
+
+* Why the worst event changes
+:PROPERTIES:
+:ID: org:01a2705e-04f4-774b-a345-4417dab66621
+:ADDED: [2026-12-13 Sun 10:05]
+:END:
+
+Write P for the four binomial count masses. By the finite band
+formula, each event A requires both g(A)−P(A)≤R and
+P(A)−ag(A)≤R, and these suffice if 1/a≤2u+2v≤1.
+
+At p=0, all mass is on count zero. Outside it the floor costs
+u+2v. Inside it the cap requires 1−au≤R. The two middle counts
+together reach 3/4 at p=1/2. The singleton count one reaches
+4/9 at p=1/3 by differentiating 3p(1−p)². Therefore
+\[
+ R\ge u+2v,\quad au\ge1-R,\quad
+ av\ge\max\{(3/4-R)/2,4/9-R\}.
+\]
+Substitution gives the two lower bounds. Solve their equality
+to locate the switch. At larger a the single-count event binds,
+even though its peak is smaller. It has only one cap allocation.
+
+Set R to the displayed maximum and choose u,v by equality in
+the last two inequalities. Then u+2v=R, and the total floor
+mass R+u=1/a+(1−1/a)R is feasible. For the cap, any event
+containing an extreme has excess at most 1−au. All others are
+covered by the middle constraints and reflection.
+
+For the floor, events missing an extreme cost at most u+2v.
+The extremes alone cost at most 2u−1/4 since their minimum
+total probability is 1/4. Both plus one middle count cost at
+most 2u+v−5/9. These are at most R since u−2v≤1/(4a)
+and u−v≤5/(9a). The full event costs nothing. This proves
+attainment by filling from the floor within the cap.
+
+* Opus · what the user controls
+:PROPERTIES:
+:ID: org:01a2705e-04f4-774b-a345-441697588d15
+:ADDED: [2026-12-13 Sun 10:05]
+:END:
+
+Give a routing engineer the input probability p and privacy
+multiplier a as separate controls. Show four count bars, each
+with floor, cap, ideal probability and actual release probability.
+Fill favorable capacity in increasing count order, then fill any
+remaining legal capacity in the same order. Charge the final
+uniform choice of positions. The budget applies to the joint
+output. Compare the worst risk over all p separately from the
+error at the selected p. Pin p=0,1/3,1/2 and their reflections.
+Mark where the binding event switches at a=53/5.
+
+As a control, Asoodeh's budget-dependent NML risk from (48) is
+(17/9)/(a+17/9) since the four maxima sum to 2+8/9.
+The first branch beats this for a≥1 by cross multiplication
+and the second has a larger denominator. This compares risks.
+Neither a finite speedup nor an implementation claim follows.
+Use the [[file:2026-12-13-envelope-sources.org::*Two binary draws at any budget][two-draw formula]] for a smaller check. Keep large-N
+privacy estimates on a separate scale with their limiting labels.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2705e-04f4-774b-a345-4415ee58fd0e
+:ADDED: [2026-12-13 Sun 10:05]
+:END:
+
+The single middle count takes over from the pair because their
+available cap masses differ by two. At zero budget the input
+cannot influence the output, recovering the missing-sign case.
+Astra independently checked all subset constraints and the switch.
+The three-count proof gives no general breakpoint enumeration.
