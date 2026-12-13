@@ -1037,3 +1037,11 @@ paper_ids = ["skewness_peaks"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "sym5-griffiths-certificates"
+source = "papers/sym5-griffiths-certificates"
+paper_ids = ["sym5_griffiths_certificates"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

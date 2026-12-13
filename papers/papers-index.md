@@ -334,6 +334,11 @@ Its Shadow Sisters*
 - *Status:* standalone LaTeX manuscript + PDF + Python standard-library verification bundle (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); literature audit and cold referee review completed in C1398.
 - *Owns:* exact coordinate-field minimality for full signed-permutation representations (`thm:general`), the Galois-field non-compression obstruction (`cor:galois`), the three-point stabilizer and exact capacity formula $m_n(r)$ for the congruence-Borel $3$-adic path group $H_n$ (`lem:stabilizer`, `lem:capacity`, `thm:formula`), the two-sided block minimum $4\cdot 3^{2n}$ (`thm:pair`), and conditional symmetric-fifth Selmer rank lower bounds (`cor:rank`, `cor:asym`, with the explicit R3 scope qualifier that minimality is for a specified representation, not the entire Selmer group).
 
+**`sym5-griffiths-certificates`** — *Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants*
+- *Lane:* `cubic-threefolds`.
+- *Status:* working notes. [Manuscript and build](sym5-griffiths-certificates/README.md).
+- *Owns:* the number-field criterion for cofinite access to certificates, height counts of failures and two limiting prime densities. Failure of the criterion leaves the cycle question open.
+
 **`skewness-peaks`** — *Recovering Rare Peaks of Sample Skewness from Graph Moments*
 - First public deposit 2026-12-13. [Repository](https://github.com/tavisrudd/skewness-peaks) · [DOI](https://doi.org/10.5281/zenodo.25141297).
 - Exact graph probabilities recover both peak masses of moment-biased sample skewness near the transition, even when one peak is exponentially rare.

@@ -523,3 +523,9 @@ id = "skewness_peaks"
 dir = "papers/skewness-peaks"
 main = "main.tex"
 lane = "cubic-threefolds"
+
+[[paper]]
+id = "sym5_griffiths_certificates"
+dir = "papers/sym5-griffiths-certificates"
+main = "main.tex"
+lane = "cubic-threefolds"
