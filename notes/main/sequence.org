@@ -1,438 +1,54 @@
-#+title: Paper preparation and priority deposits
+#+title: Research and release priorities
+# Keep only prospective order, paper and card links, and essential planning gates. Put evidence and history on the owning cards.
 
-* First release priority · Ergodis, the algorithms and their mathematics
-
-13 December · 62 manuscripts in 58 repositories across nine areas.
-The [[file:../C1480/2026-12-13-approximation-export.org][three approximation and simulation papers]], [[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]]
-and [[file:../C1480/2026-12-13-balanced-export.org][balanced-trace-decoding]] now have [[file:../C1480/2026-12-13-doi-refresh.org][verified Zenodo deposits]].
-All five public v0.1.0 tags match the local commits. All ten
-concept and first-release DOI links resolve to the expected
-records. The public balanced-trace-decoding paper and guide
-also match the reviewed PDFs byte for byte. The [[https://doi.org/10.5281/zenodo.25167389][concept DOI]]
-and [[https://doi.org/10.5281/zenodo.25167390][first release]] are recorded in the catalogue. The existing
-secant_hyperplane_defects concept and first release are unchanged.
-
-13 December · [[file:../C1480/2026-12-13-export.org::*Zenodo deposits and metadata refresh][Four Zenodo deposits verified]]. Local v0.1.1 tags
-add the DOI badges. The updated portfolio and paper mirrors are
-ready locally. [[file:../C1480/2026-12-13-headlines.org][Follow-up revisions]] bring the three updated mirrors to
-v0.1.2. Keep =skewness-k3-five= at v0.1.1.
-
-For the deposited manuscripts see [[file:../C1480/2026-12-13-morning.org][the morning handoff]]. For new work
-start with [[*Next algorithm papers · 13 December][the seven targets and their briefs]].
-
-Tavis, 12 December · Coordinate *all* algorithms held for Ergodis and
-their supporting mathematics with the next Ergodis release. Lead with
-AI and statistics. Keep RF and scientific computing in the same launch.
-Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../C1480/index.org][C1480]] owns coordination.
-[[file:../C1480/papers.org][Published overlaps]] · [[file:../C1480/source-tree.org][private sources since 11 December at 15:00 Vancouver]]
-· [[file:../C1479/opus-cases.pdf][eight proposed screens]].
-
-1. Open with [[file:../C1505/unit.org][seven equally weighted tokens]] for AI. Compare the
-   [[file:../C1494/opus.org][earlier weighted game]] separately. Let the reader
-   choose a deletion and see which final token makes it irreversible.
-   Then test repeated queries on a million-record retrieval audit.
-   Keep [[file:../C1492/visual_proof/signs.pdf][the missing-label experiment]] first for statistical reconstruction.
-   For RF, [[file:../C1501/opus.org][hide a third path for five readings]] and reveal it with
-   the sixth. These leads need accuracy, cost and workload checks.
-   [[file:../C1479/index.org][The original briefs]] still supply the 64 slots across 4,096
-   collections, the paired decision and the five-path RF emulator.
-   Tavis authorized private development after the briefs. Follow the
-   reading order below. Keep final publication boundaries open.
-2. Pair each result with a visual guide, a concrete worked example and
-   an honest live or recorded demonstration. Include the private work on
-   exact sampling, approximation, attention and repeated integral queries.
-   Record gaps and bring any deferral to Tavis before narrowing coverage.
-3. Opus owns Ergodis architecture, code and demos in the existing GitHub
-   Pages site. Ergodis C1669 coordinates software, C1670–C1672 cover the
-   arithmetic, operations and comparison, and C1673 covers demo planning.
-   C1674–C1690 cover the initial assessments. Add Ergodis [[file:~/src/ergodis-private/notes/C1692/index.org][C1692]]
-   for binary reconstruction and [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] for irreversible attention.
-   See [[file:../C1480/ergodis-inventory.org][statistics and ML]]
-   for earlier packets including Ergodis C1648. Othello supplies papers,
-   examples, visual plans and evidence. Read cards in their owning repo.
-4. Show live WebAssembly beside recorded competitors on identical inputs.
-   Use matched measurements for speedups. Link exact checks, realistic
-   scales, crossovers and limits. Coordinate versions, DOI links, release
-   notes and announcements before the next core export. Keep the work
-   private until Tavis releases it.
-
-** What to do next across the whole programme
+* What to do next across the whole programme
 :PROPERTIES:
 :CUSTOM_ID: programme-order
-:END:
-
-Tavis, 13 December · Use [[file:../C1480/algorithm-work.org][the same questions]] from algorithm design to
-proof, paper, guide and demo. Compare the value of the next decision
-across the whole programme. The seven-paper list below records the
-reading order and the briefs. It is not a separate execution queue.
-Use =c ID= for state. Re-rank when a control wins or a blocker clears.
-
-*** Global EV order · 13 December, after the Evolve assessment
-:PROPERTIES:
 :ID: org:01a270d0-0634-7007-829b-1b69032c395b
-:ADDED: [2026-12-13 Sun 12:10]
 :END:
 
-Tavis, 13 December · Every title and abstract must state the general contribution
-in the primary reader’s terms. Follow the [[file:../C1480/algorithm-work.org::*Write the brief before the headline][audience and example guidance]].
-Introduce each example as an instance of the class. Lead with the general question,
-hypotheses, theorem and algorithm. Say which parameter governs cost
-and where the guarantee ends. Give the running example a specific
-proof step to explain. Apply this test to titles, abstracts, openings,
-guides and summaries. Demos can start with the practical decision.
+Use =c ID= for state. Re-rank when a comparison changes the decision
+or a gate clears. If a test stalls, take the next independent one.
 
-This is the execution order for the next research decisions.
-It supersedes numerical work order in the supporting notes below.
-Keep [[file:../C1480/index.org][C1480]] as release coordinator. Reassess when a comparison
-changes a claim or a decision clears. The list below this heading
-retains the evidence and briefs. It does not set a second queue.
+1. A · [[file:../C1539/index.org][C1539 · compositional-recovery]]. Test whether one basis calculation
+   excludes failed helpers from every minimal restoration. Compare with
+   a search per helper, including preprocessing and witnesses.
+2. A · [[file:../C1512/index.org][C1512 · projective-block-recovery]], then [[file:../C1514/index.org][C1514 · surviving-block-loss]],
+   if probe access or shared costs change a repair decision.
+3. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]], then [[file:../C1548/index.org][C1548 sampling]].
+   Check physical realizability first.
+4. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified search coverage, [[file:../C1541/index.org][C1541]]
+   a stochastic gate, [[file:../C1513/index.org][C1513 · stieltjes-precision]] aggregate-only access
+   and [[file:../C1519/index.org][C1519 · ridge-distillation-width]] an independent teacher signal.
 
-Four decisions now inform the ranking. [[file:../C1536/terminal.org][C1536]] certifies over
-99.85% of positive adaptive information by a parallel batch in
-the uniform 64-of-4096 model. [[file:../C1522/compact.org][C1522]] matches two scalar entropy
-terms under finite equal-weight inputs and restricted queries.
-[[file:../C1544/two.org][C1544]] closes the two-change optimum at 34 losing pairs and
-reduces the public checksum to two bits. [[file:../C1545/weighted.org][C1545]] converts a
-binary validation test to one weighted optimization. For Opus
-use [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] and the [[file:../C1545/controls.org][cheaper paired control]]. All four have private
-proof reviews. They establish no measured speedup or priority.
+* Coordinate the next Ergodis release
 
-[[file:../C1537/frontier.org][C1537 · agreement frontier]] changes the preferred repair after
-one public bit. At two replacements the 14-bit designs reach
-at most 25 after the message. The 13-bit pair-optimal witness
-reaches 26. The [[file:../C1515/transport.org][same frontier handles a transmission flip]]
-after clean acquisition. [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
-has a [[file:../C1480/2026-12-13-balanced-export.org][verified local export]]. Keep [[file:../C1538/index.org][adaptive readings]] separate.
+[[file:../C1480/index.org][C1480]] · Include all held algorithms and their mathematics.
+Use the [[file:../C1480/release.org][release tree]], [[file:../C1480/seven-briefs.org][paper briefs]], [[file:../C1480/source-tree.org][source index]], [[file:../C1480/papers.org][published overlaps]],
+[[file:../C1480/ergodis-inventory.org][statistics and ML inventory]] and [[file:../C1480/reading.org][proof map]]. Bring deferrals to Tavis.
 
-1. A · [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
-2. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
-   decision distinguishes the propositions.
-3. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
-   [[file:../C1548/index.org][C1548 sampling]]. Check the physical realization first.
-4. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
-   [[file:../C1541/index.org][C1541]] a stochastic gate, [[file:../C1513/index.org][C1513]] aggregate-only access
-   and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
-   portfolio and editorial queue below in place.
+- Lead with [[file:../C1509/index.org][C1509 · attention-subset-cost]], then [[file:../C1510/index.org][C1510 · ordered-reconstruction and private-multisampling]].
+  Keep RF and scientific computing in the
+  same launch, including [[file:../C1511/index.org][C1511 · radial-moment-inversion]].
+- Test [[file:../C1524/index.org][C1524 fixed-budget fitting]] before [[file:../C1525/index.org][C1525 Fisher solves]]. Check prior
+  bounds before separate papers, including [[file:../C1522/index.org][C1522 bit cost]]. Compare
+  [[file:../C1538/index.org][C1538 feedback]] with fixed readings for [[file:../C1515/index.org][C1515 · balanced-trace-decoding]].
+- Opus owns [[file:~/src/ergodis-private/notes/ergodis/sequence.org][Ergodis engineering and demos]]. Test [[file:../C1528/index.org][C1528 repeated integrals]]
+  alongside [[file:~/src/ergodis-private/notes/C1672/index.org][Ergodis C1672 phasor comparisons]], then Fisher products.
+  Test [[file:~/src/ergodis-private/notes/C1699/index.org][C1699 probe selection]] and [[file:~/src/ergodis-private/notes/C1700/index.org][C1700 guarded repair]] before learned
+  scheduling of discovery. Keep [[file:../C1547/index.org][C1547]] and [[file:../C1540/index.org][C1540]] synthetic until the
+  storage, timing and observation assumptions match a workload.
+- Use the [[file:../C1480/algorithm-work.org][algorithm and demo criteria]] and [[file:../editorial/checklist.md][editorial gates]]. Check
+  [[file:../novelty-extraction-conventions.md][adjacent claims]] when prior work narrows a result.
 
-Resume [[file:../C1547/index.org][C1547]] on shared prediction errors. In [[file:../C1540/receipt.org][C1540]] recording only
-whether the command was timely can raise the reoptimized miss rate
-from 7/24 to 11/30 while every fixed policy retains its physical
-rate. See [[file:../C1540/opus.org][the constructed demo]] and [[file:../C1540/comparison.org][comparison limits]] before
-using that claim. The [[file:../C1515/index.org][balanced-trace-decoding]]
-manuscript and [[file:../../papers/balanced-trace-decoding/visual_proof/matchings.pdf][thirteen-plate guide]] passed [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][independent review]].
-For the four earlier exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
-[[file:../C1510/2026-12-13-multi-review.org][private-multisampling]], [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and
-[[file:../C1509/2026-12-13-review.org][attention-subset-cost]]. The [[file:../../papers/radial-moment-inversion/visual_proof/radial.pdf][eleven-plate radial guide]] uses threshold one.
-The [[file:../C1511/direct.org][algebraic pair]] uses 1/2. Keep the [[file:../C1510/2026-12-13-high-accuracy.org][high-accuracy extension]] separate.
-For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
-gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
-[[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.
+* Independent research in order
 
-*** Supporting evidence and handoffs
-:PROPERTIES:
-:ID: org:01a270d0-0634-7007-829b-1b68571a00de
-:ADDED: [2026-12-13 Sun 12:10]
-:END:
-
-The launch opener is [[file:../../papers/attention-subset-cost/main.pdf][attention-subset-cost · assembled manuscript]].
-[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. [[file:../../papers/attention-subset-cost/visual_proof/support.pdf][Six-plate guide]]. Distinguish retaining evidence from
-answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals]].
-
-1. [[file:../C1510/index.org::*Proportional sampling · proof and review map][C1510 · proof and review map]]. The approved [[file:../C1510/2026-12-13-charter.org][private-multisampling]]
-   companion now has an [[file:../C1510/2026-12-13-profile.org][exact limiting answer]]. With one observed
-   route per released decision the local noise fills a ball. With
-   any fixed input ratio above one it occupies [[file:../C1510/2026-12-13-shells.org][infinitely many thin shells]].
-   [[file:../C1510/2026-12-13-budget.org][Extra privacy budget at fixed error]] falls in inverse proportion
-   up to constants as the input ratio grows. Credit [[file:../C1510/2026-12-13-envelope-sources.org][Asoodeh]] for
-   the model, finite projection and leading known-law term.
-   The [[file:../C1510/2026-12-13-two-routes.org][two-route comparison]] at C=16 and λ=32 gives Opus
-   a hand check of limiting error. The Gaussian gets within
-   0.11 percentage points of optimum. Keep the [[file:../C1510/2026-12-13-radial-lp.org][certificate]] and
-   [[file:../C1510/2026-12-13-three.org][exact three-draw switch]] separate. No timing or novelty
-   verdict. Tavis approved the split. In =ordered-reconstruction=
-   the setting was lost. Keep the three-sign opening, [[file:../C1510/2026-12-13-length.org][Fisher law]]
-   and [[file:../C1510/2026-12-13-menu.org][menu bounds]] under the separate approved reconstruction brief.
-2. [[file:../C1524/index.org::*Fixed-budget audit · proof and review map][C1524 · fixed-budget selection]] · [[file:../C1524/2026-12-13-variance.org::*Two updates with one marginal computation for a proposed retrieval audit][Ergodis C1675 audit]].
-   Pick 64 distinct collections from 4,096. Show why apparently
-   correct quotas can still leave rare collections underselected.
-   Two updates suffice to fit at the stated precision with one
-   marginal computation. Charge another to show achieved rates.
-   Separately the [[file:../C1524/2026-12-13-slow.org][dense comparison]] costs Θ(n log n) cyclic sweeps
-   versus bounded full steps at matched dual accuracy. Preserve
-   the [[file:../C1524/2026-12-13-passes.org][cyclic win against half steps]]. Opus owns measurements.
-   Check historical originals before any priority claim.
-3. [[file:../C1528/panels.org][C1497 and Ergodis C1684]]. First implementation bet. Test whether
-   fewer expensive integral evaluations pay for setup at matched
-   enclosure width. Opus can run it independently alongside
-   [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]].
-4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Use the
-   [[file:../C1509/2026-12-13-attribution.org][source audit]] for limits on attribution. Carry the
-   heavy ending and the equal-mass qualification into every summary.
-5. [[file:../C1511/index.org::*Receiver results and review map][C1511 · radial-moment-inversion]]. For the [[file:../C1511/receiver.org][two candidate channels]]
-   one bounded average changes sign. For an arbitrary three-path
-   channel [[file:../C1511/adaptive.org][six readings are necessary and sufficient]] in the declared
-   population model. [[file:../C1511/sampling.org][Sampling cost]] explains why exact identification
-   can still be impractical. Keep the [[file:../C1527/signal.tex][unbounded-noise obstruction]].
-   Expanded scope approved for drafting. Opus has the precision controls.
-6. [[file:../C1525/index.org::*Exact extremum and direct solver · proof and review map][C1525 · Fisher sensitivity]]. The [[file:../C1525/finite.org][equal-area proof]] realizes
-   the exact worst case at every step. Prioritize a separate
-   numerical analysis scope after priority review. Give Opus
-   the [[file:../C1525/direct.org][direct solver]] and [[file:../C1525/audit.org][coverage cost without fitting]].
-7. [[file:../C1530/index.org::*Controller results and review map][C1530 · long-run control]]. [[file:../C1530/switching.org][Change the switching clock]]
-   of [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]] at fixed equilibrium.
-   The same histogram can drive [[file:../C1530/drift.org][different allocation bias]].
-   Distinguish [[file:../C1530/lag.org][stable delayed correction]] from [[file:../C1530/sampled.org][realized quota control]].
-   Next dynamics comparison · [[file:../C1531/index.org][C1531]]. Check switching priority
-   separately from the maximum-gap result before a paper split. No additional paper
-   counted in the forecast yet.
-8. [[file:../C1532/index.org::*Two certified modes · entry point for Opus][C1532 · two certified modes]]. Use [[file:../C1532/uncertain.org][sensor and actuator uncertainty]]
-   together. The fast action must already be admissible if E
-   runs late. [[file:../C1532/async.org][Correct the next decision]] against the committed
-   state. The [[file:../C1532/cadence.org][rolling budget]] prices exact calls on a common
-   deadline. [[file:../C1533/2026-12-13-budget.org][C1533]] sizes every rolling cap by one worst-case replay. Keep the
-   proposed experiment separate from the paper count.
-   - [[file:../C1543/index.org][C1543 · certified heuristics]]. [[file:../C1543/opus.org][Opus handoff and third-party theory]].
-     First [[file:../C1544/index.org][C1544 · repair bounds]] and [[file:../C1545/index.org][C1545 · uncertainty in expected regret]].
-     Then [[file:../C1546/index.org][C1546 · search coverage]], [[file:../C1547/index.org][C1547 · prediction robustness]]
-     and [[file:../C1548/index.org][C1548 · sampling]]. These are research gates, with no
-     change to approved paper scopes or the Ergodis queue order.
-     [[file:../C1549/index.org][C1549 · Evolve discovery]] uses exact rule propagation before
-     [[file:../C1549/probes.org][ranking probes]] for hidden structure. [[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the comparison.
-   - [[file:../C1534/index.org::*Portfolio decision · 13 December][C1534 · active inference across the portfolio]]. Start with one
-     batch versus adaptive testing. For AI compare what the
-     cache learns from a miss with the cost of causing it.
-   - [[file:../C1535/index.org::*Portfolio decision · 13 December][C1535 · Halpern and Pearl]]. Separate agreement after private
-     losses, responsibility for an outage and individual effects
-     of an attention intervention. Private results, no added papers.
-   - [[file:../C1534/programme.org][Ranked leads and comparison criteria]]. Related cards
-     include [[file:../C1536/index.org][C1536 · parallel diagnostics]], [[file:../C1537/index.org][C1537 · common knowledge]],
-     [[file:../C1540/index.org][C1540 · eviction feedback]], [[file:../C1539/index.org][C1539 · outage responsibility]],
-     [[file:../C1538/index.org][C1538 · delayed readings]], [[file:../C1541/index.org][C1541 · paired attention gates]]
-     and [[file:../C1542/index.org][C1542 · observation time]]. Keep the existing paper gates.
-9. Independent comparison · [[file:../C1522/index.org][C1522]]. Use the [[file:../C1522/compact.org][two-term comparison]]
-   and preserve the finite-message access model.
-10. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
-   Follow with [[file:../C1515/index.org][C1515]] if a 40-reading erasure demonstration can inform
-   purchase decisions. Investigate [[file:../C1513/index.org][C1513]] as a separate paper when
-   an aggregate-only multi-site user needs the stronger theorem.
-11. [[file:../C1519/index.org][C1519]] and [[file:../C1517/algorithms.org][other ML and algebra leads]]. Keep the width result.
-   Reopen the teacher application on evidence of independent signal.
-   Pairing needs pre-loss commitments, placement a measured cost model,
-   and modular rank an instance missed by the simpler control.
-
-Continue [[file:../C1480/release.org][full release coverage]] in parallel with Opus when ready.
-These priorities do not drop held work or change publication authority.
-
-** Next algorithm papers · 13 December
-:PROPERTIES:
-:ID: org:01a26fd6-de07-71ab-aa39-bd51eb650604
-:ADDED: [2026-12-13 Sun 07:38]
-:END:
-
-[[file:../C1527/six-combinations.pdf][C1527 · six private studies and the shared-setting scaling law]]
-· [[file:../C1527/review.org][review disposition]] · [[file:../C1527/flajolet.org][generating functions]].
-For Opus, [[file:../C1528/hardware.org][C1528 · hardware opportunities]]. First test the
-[[file:../C1528/panels.org][eight-panel integer schedule]] under Ergodis C1684, then repeated
-Fisher products under Ergodis C1675. No performance claim yet.
-
-For combinations see [[file:../C1526/2026-12-13-chains.org][C1526 · ranked chains across all seven]].
-Lead experiment for [[file:../C1510/index.org][C1510]] and [[file:../C1524/index.org][C1524]] together · [[file:../C1526/selection.org][recover a three-slot draw]]. [[file:../C1526/fit.org][Integer fit and sensitivity]]
-· [[file:../C1526/bridges.org][two erasure designs and a signal stability limit]]. Private tests,
-with the existing paper order and charters unchanged.
-
-Start with [[file:../C1509/opening.org][the three reader questions]]. This is the order for new
-papers within [[file:../C1480/release.org][the whole release]]. The four deposits above are separate.
-Run =c ID= for state. Each target card owns the next editorial pass.
-The earlier cards retain the proofs, examples, briefs and reviews.
-
-1. [[file:../C1509/index.org][C1509]] · [[file:../C1509/brief.org][attention-subset-cost]]. Can a cache safely discard
-   evidence before the last clue arrives? Combine [[file:../C1494/index.org][C1494]] and [[file:../C1505/index.org][C1505]].
-   Apply [[file:../C1506/2026-12-13-decision.org][C1506 comparison]] and [[file:../C1507/2026-12-13-decisions.org][C1507 proof decisions]].
-   Credit He and Yu for repeated compression. Lead with the cost
-   of losing eligibility even when the final weights can change.
-   [[file:../C1508/index.org][C1508 arithmetic]] gates the retrieval example alone.
-2. [[file:../C1510/index.org][C1510]] · [[file:../C1510/ordered-brief.org][ordered-reconstruction]]. Which one law best approximates
-   every setting? A short list of settings certifies the unavoidable
-   error. The binomial algorithm returns a law that attains it.
-   Use [[file:../C1516/astra-transfer.org::*Major comment][the lost common setting]] for a separate AI sampler demonstration.
-   In [[file:../C1510/2026-12-13-charter.org][private-multisampling]] the sampler has information but must
-   protect the entire input. Compare a known law with a sample.
-3. [[file:../C1511/index.org][C1511]] · [[file:../C1501/brief.org][radial-moment-inversion]]. Could an extra signal path
-   be hiding in the noise? Show why five readings agree and the sixth
-   distinguishes two fits. State which sharpness claims are proved.
-4. [[file:../C1512/index.org][C1512]] · [[file:../C1502/brief.org][projective-block-recovery]]. How few probes can recover
-   a damaged block? Fix the access model before comparing guarantees.
-5. [[file:../C1513/index.org][C1513]] · [[file:../C1500/brief.org::*Revised proposal after the finite theorem · 13 December][stieltjes-precision]] (working alias). When is a
-   more precise reading worth paying for? Test the two-site example.
-   Try [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][the attention lift]] after C1510. Move this paper up only if
-   a real user receives aggregates without access to individual odds.
-6. [[file:../C1514/index.org][C1514]] · [[file:../C1503/brief.org][surviving-block-loss]]. Can the data survive a whole
-   rack failing? Price the rack once and exhibit the failed cheaper plan.
-7. [[file:../C1515/index.org][C1515]] · [[file:../C1504/brief.org][balanced-trace-decoding]]. What can readings of half
-   a network reveal about the whole? Separate clean and noisy access.
-
-Planning estimate · Nine distinct prospective papers from active
-and queued algorithm work, including the private attention draft.
-Count six of the seven above, reserving =stieltjes-precision= for
-a demonstrated aggregate-only need. Add [[file:../C1524/index.org][fixed-budget fitting]], the
-[[file:../C1510/2026-12-13-charter.org][approved private sampling split]] and one independent follow-up
-from [[file:../C1525/index.org][Fisher solves]] or [[file:../C1522/index.org][attention bit cost]] if comparison warrants.
-Eight if both fold into related papers, eleven if both stand alone
-and the precision case clears. A forecast, not release approval.
-Exclude the four deposits, revisions, older held briefs without a
-live paper target, demos, the combinations booklet and parked leads.
-
-The first three have decisions the reader can make before the proof.
-For the remaining four, establish the access, cost and failure assumptions
-before selling a comparison. [[file:../C1516/opportunities.org][C1516 · Astra xhigh]] retained the first two after checking
-[[file:../recent-advances-in-math.org][recent advances]]. Reconsider on a concrete new result or application.
-Advance the next independent brief if a comparison stalls. Keep every
-paper behind its own charter, proof, editorial and release gates.
-[[file:../C1517/algorithms.org][C1517]] ranks three independent designs from third-party results.
-[[file:../C1520/rounds.org::*Five decisions at a glance][C1520 · five rounds]] keep C1509 first. Use the
-[[file:../C1520/alternatives.org][polynomial baseline and shared-intercept control]] for C1509 and C1510.
-[[file:../C1518/width.org][The width result]] survives. Keep [[file:../C1519/brief.org][ridge-distillation-width]] outside
-the seven. The [[file:../C1520/2026-12-13-reserve.org][frozen teacher probe]] lost to student-only selection
-in both support orders. Reopen [[file:../C1519/index.org][the application test]] with a stronger
-independent teacher.
-
-Priority judo · Tavis, 13 December. Whenever prior work limits
-a proposed claim, credit the result and use it as a starting point.
-Check the precise hypotheses and the authors’ open questions.
-Run [[file:../novelty-extraction-conventions.md][one bounded adjacent search]] and test the best alternatives.
-Record failures, remaining gaps and surviving results on the card.
-
-- [[file:../C1522/index.org][C1522]] arose from that check. Read [[file:../C1522/comparison.org][the two He–Yu comparisons]]
-  before [[file:../C1522/entropy.org][the sharp bit proof]] and [[file:../C1522/tracking.org][the tracking result]]. First check
-  compact-domain entropy precedents. A separate candidate, outside
-  the seven. Keep bit counts distinct from eligible record counts.
-- [[file:../C1521/bayes.org][C1521 · Bayesian and variational methods]]. [[file:../C1523/priority.org][C1523 credits the sharper prior bound]].
-  Two private candidates outside the seven, in order of expected value.
-  1. [[file:../C1524/index.org][C1524]] · Fit inclusion rates while always selecting exactly m items.
-     Test the half-step against existing fitting methods and the bandit projection.
-  2. [[file:../C1525/index.org][C1525]] · When a Fisher solve is needed, bound its remaining error
-     after each step. Check prior conjugate-gradient bounds before promotion.
-
-Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
-
-** Overnight development order · 12–13 December
-:PROPERTIES:
-:ID: org:01a26e24-a280-71fd-94b0-7ac993f21a2f
-:ADDED: [2026-12-12 Sat 23:43]
-:END:
-
-Read the owning card for current evidence and review disposition.
-Run =c ID= here for state. Use =c route ID= in Ergodis for software.
-The numbers in the two repositories have separate meanings.
-
-1. [[file:../C1481/index.org][C1481 · phasor-moments]] supplies the retrieval identity, the prefix,
-   one gradient and the exact inverse. Demonstrate the small case by
-   hand before scaling up. Ergodis C1670–C1674.
-2. [[file:../C1482/index.org][C1482 · phasor-recurrences]] explains what happens to the recurrence
-   when signed path sums coincide. Ergodis C1677.
-3. [[file:../C1483/index.org][C1483 · weighted-sphere-moments]] separates the sphere and independent
-   phase laws. Ergodis C1676. These three can develop in parallel.
-4. [[file:../C1484/index.org][C1484 · paired randomization decisions]] leads the statistics work.
-   [[file:../C1485/index.org][C1485 · conditional sampling]] extends expected counts to actual
-   exact draws. [[file:../C1486/index.org][C1486 · finite tied-attention experiments]] checks the
-   collision and estimation claims in [[file:../C1480/ergodis-inventory.org][the broader inventory]].
-   Keep scalar minimality, hardness and other
-   held results separately scoped in [[file:../C1480/release.org][the release tree]].
-5. [[file:../C1478/index.org][C1478 · skewness-k3-five]] has its own [[file:../C1478/2026-12-13-validation.org][validation record]]. This is the
-   approved five-observation companion to =skewness-k3=. Keep its
-   mathematical proof separate from the software benchmark decisions.
-6. [[file:../C1487/index.org][C1487 · minimum-width clustering]] and [[file:../C1488/index.org][C1488 · finite-time error]]
-   cover what a practical approximation can guarantee. Ergodis C1678–79.
-7. [[file:../C1489/index.org][C1489 · scalar order and monodromy]] feeds [[file:../C1490/index.org][C1490 · fixed-target hardness]].
-   Keep these results distinct from the width theorem and speed claims.
-
-8. [[file:../C1491/index.org][C1491 · prefix precision]] covers prediction from noisy correlations,
-   [[file:../C1492/index.org][C1492]] covers scores and exact reconstruction and [[file:../C1493/index.org][C1493]] covers
-   quotient filters. [[file:../C1494/index.org][C1494]] examines irreversible eviction
-   and degree restrictions separately from C1486.
-
-9. Read [[file:../C1495/index.org][C1495 · dictionary peak recovery]] with Ergodis C1687 and
-   [[file:../C1496/index.org][C1496 · sensor calibration]] with Ergodis C1686. Check the
-   estimator assumptions before designing a comparison.
-
-10. [[file:../C1497/index.org][C1497 · repeated positive chains]] maps to Ergodis C1684,
-    [[file:../C1498/index.org][C1498 · digit extraction and resummation]] to C1685 and
-    [[file:../C1499/index.org][C1499 · allocation certificate size]] to C1689. Inspect
-    [[file:../C1480/reading.org][the proof and review map]] before picking up an item.
-    [[file:../C1500/index.org][C1500]] prices relative precision in the positive-law model,
-    including adaptive choices. [[file:../C1500/visual_proof/precision.pdf][Nine plates]] · [[file:../C1500/endpoint.org][endpoint costs]].
-
-11. [[file:../C1501/index.org][C1501 · radial inverse with unknown noise]] maps to Ergodis
-    [[file:~/src/ergodis-private/notes/C1694/index.org][C1694]]. Read [[file:../C1501/visual_proof/radial.pdf][the interior ambiguity]] before the [[file:../C1501/inverse.org][algorithm]].
-    [[file:../C1502/index.org][C1502]] checks the local projective decoder and successive
-    lifts for Ergodis C1688 separately from the wider C1444 programme.
-
-12. For the finite sampling theorem read [[file:../C1500/finite/visual_proof/finite.pdf][six plates]] and [[file:../C1500/rule.org][the optimal rule]].
-    For C1502 open [[file:../C1502/visual_proof/access.pdf][nine plates]] and distinguish [[file:../C1502/access.org][recovery]] from
-    [[file:../C1502/confidence.org][checking the promise]]. Both distinctions affect the benchmark.
-13. [[file:../C1503/index.org][C1503 · losing a rack]] gives Ergodis [[file:~/src/ergodis-private/notes/C1604/index.org][C1604]] a checkpoint example
-    and a proof for known prime groups. [[file:../C1504/index.org][C1504 · balanced spectra]]
-    answers the efficient decoding question in one residue class.
-    Ergodis [[file:~/src/ergodis-private/notes/C1695/index.org][C1695]] gets a [[file:../C1504/opus.org][ten-channel example]]. Other orders have
-    a [[file:../C1504/robust.org][separate result with a supplied anchor set]].
-14. [[file:../C1505/index.org][C1505 · unit masses and shuffled arrival]] extends C1494. Use
-    Ergodis C1693 for both games. Keep their parameters separate.
-
-For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
-[[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
-Find the mathematical and literary referee reports on each card.
-Read [[file:../C1480/2026-12-13-validation.org][the blind comparisons]] and [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]] separately.
-The [[file:../C1480/classification.org][classification source record]] verifies the statement on the
-original page. Access to the full chapter remains incomplete.
-
-For the earlier paired-test decisions, inspect the [[file:../C1484/visual_proof/decision.pdf][paired-test guide, plates 6–7]],
-[[file:../C1485/visual_proof/allocation.pdf][exact allocation guide]] and [[file:../C1486/visual_proof/attention.pdf][tied-attention guide]]. At nine blocks a
-whole-assignment argument decides at 1%. At 256 blocks it adds
-nothing to the previous conditional bound. See [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][the independent tests]].
-For an analytic result, start with [[file:../C1488/2026-12-13-selection.org][which noisy moments win at a tie]].
-The competing laws determine the exact local predictor.
-For the second set of decisions read the [[file:../C1480/reading.org][proof map]]. Prioritize
-[[file:../C1492/visual_proof/signs.pdf][C1492 · reconstruction of missing signs]] for the statistics demonstration.
-Plates 2–4 prove optimality and plate 5 shows a decoder that passes
-the obvious tests but fails between them. Follow [[file:../C1492/2026-12-13-binomial.org][the exact algorithm]],
-[[file:../C1492/2026-12-13-search.org][the search cost]] and [[file:../C1492/2026-12-13-wide.org][the scale law]] separately. The activation of
-a larger experiment still depends on numerical and timing checks.
-For the next mathematics decisions compare [[file:../C1491/visual_proof/retention.pdf][C1491 · unique precision schedule]],
-[[file:../C1497/visual_proof/recovery.pdf][C1497 · sharp sampling of positive laws]] and [[file:../C1498/visual_proof/recovery.pdf][C1498 · positive quadrature]].
-The private preparation order does not change the coordinated launch
-scope. Keep demonstrations and charters private pending verification.
-
-Before any handoff for publication, check each manuscript's cold read,
-response, visual inspection, example and exact source revision. Tavis
-will push. Leave public remotes and releases alone.
-
-* December deposit order
-
-Deposited · [[file:../C1467/2026-12-12-companion-release.org][C1467]] · =sym5-griffiths-certificates= [[https://doi.org/10.5281/zenodo.25144271][v0.1.0]] · [[https://doi.org/10.5281/zenodo.25144270][all versions]].
-Deposited · [[file:../C1472/2026-12-12-draft.org][C1472]] · =projective-nine-signs= [[https://doi.org/10.5281/zenodo.25144047][v0.1.0]] · [[https://doi.org/10.5281/zenodo.25144046][all versions]].
-The updated portfolio at =404a973= includes both deposit links.
-
-Independent research order remains D → C880. The Ergodis package above
-is one coordinated release.
-
-** Earlier deposit rounds
-
-1. B · gem-mining · [[file:../C1444/index.org][C1444]] projective rigidity, then [[file:../C1447/index.org][C1447]] embedded symplectic rigidity. [[file:../C1444/2026-12-12-marked-quotient-comparison.md][Marked comparison]] complete with access gaps. [[file:../C1447/2026-12-12-graph-priority.md][Graph priority and two proof reviews]] complete with journal access limits. [[file:../C1447/2026-12-12-symplectic-graph-reconstruction-brief.org][symplectic-graph-reconstruction]] published at [[https://doi.org/10.5281/zenodo.25136068][Zenodo]]. [[file:../C1447/2026-12-12-intrinsic-recognition.org][Broader graph recognition]] is private.
-2. Parallel deposits complete
-   - relconic · [[file:../C1015/index.org][C1015]] · [[file:../C1015/2026-12-12-editorial-brief.org][Punctured conic proposal]]. Both proofs reviewed and clarified. Tavis approved the standalone working paper. [[file:../C1468/index.org][C1468]] completed the comparison and review. =punctured-conic-reconstruction= [[https://doi.org/10.5281/zenodo.25141308][v0.1.0]] deposited on [[https://doi.org/10.5281/zenodo.25141307][Zenodo]]. Distinguish [[file:../C1015/2026-12-12-two-charts-geometry-audit.md][same-order precedents]] from arbitrary-field reconstruction.
-   - C · cubic-threefolds · [[file:../C1445/index.org][C1445]] · [[file:../C1445/2026-12-12-exponential-separation.org][Rare peak transfer]]. Graph bounds and transfer reviewed and clarified. [[file:../C1445/2026-12-12-rare-peak-comparison.org][Focused comparison]] complete. Tavis approved a separate probability paper with its own DOI. =skewness-peaks= [[https://doi.org/10.5281/zenodo.25141298][v0.1.0]] deposited on [[https://doi.org/10.5281/zenodo.25141297][Zenodo]].
-** Independent research in order
-
-1. D · cubic-threefolds · Review simultaneous descent for actual physical shifts before proposing a =sunset-monodromy= revision. See the [[file:2026-12-12-sunset-d-comparison.md][comparison]].
-2. clebsch · [[file:../C880/index.org][C880]] · Check the fixed-test upper bound 9/8 before a =clebsch-passages= revision.
-
-* Independent work
-
-clebsch · [[file:../C1446/index.org][C1446]] verified the five-observation formula. Tavis approved a
-standalone companion to =skewness-k3= under [[file:../C1478/index.org][C1478]].
-See the [[file:2026-12-12-priority-coordination.md][review evidence and decisions]] and [[file:../editorial/checklist.md][required editorial checklist]].
+1. cubic-threefolds · [[file:2026-12-12-sunset-d-comparison.md][D · simultaneous descent]]. Check actual physical
+   shifts before proposing a =sunset-monodromy= revision.
+2. clebsch · [[file:../C880/index.org][C880]]. Check the fixed-test bound 9/8 before revising
+   =clebsch-passages=.
 
 * Editorial triage
 
-- C1465 Review individual assessments against current manuscripts and briefs.
-- C1466 Reconcile the portfolio plan with that assessment.
+Review individual assessments against manuscripts and briefs in [[file:../C1465/index.org][C1465]],
+then reconcile the portfolio plan in [[file:../C1466/index.org][C1466]].
