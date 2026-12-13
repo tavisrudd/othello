@@ -1,0 +1,66 @@
+#+title: balanced-trace-decoding · from the uniform decoder to exact budgets
+
+* Scope and route
+:PROPERTIES:
+:ID: org:01a27135-33f5-7256-b4be-49f51b7ec82f
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+For the discrete mathematics and coding theory reader of the
+[[file:../C1504/brief.org][approved brief]], use the ten existing [[file:../C1504/visual_proof/matchings.pdf][plates]] with the
+[[file:../C1504/guide.org][original plan and checks]]. Keep the cover square. Its four traces
+let the reader work through cancellation before the general
+construction appears. Retain the original ten plates. Extend the
+guide because the [[file:balanced-trace-decoding.pdf][assembled paper]] adds two headline budgets
+to the uniform decoder. The conclusion on plate 10 pays for
+a fixed fraction of errors. What can one save for few errors?
+A public source pin, destination and checks still belong to C1480.
+
+* Additional plates
+:PROPERTIES:
+:ID: org:01a27135-33f5-7256-b4be-49f4a0d183bb
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+11. Start from the lower bound on plate 7. In a five by five grid
+    draw the 20 measured cells of E and the omitted fifth row.
+    Summing any column to zero determines its missing bit. Read
+    the last column and last row of E to remove the unknown sums
+    from the cross matrix. In the second panel use two ten-edge
+    triangles. One family of swaps recovers all ten edges of V.
+    In U distinguish the fixed edge, four queried edges, the
+    omitted edge 13 from the base sum, and the four edges to
+    vertex five determined by degrees. Sum 1 + 20 + 10 + 4.
+    The 35 bits meet the bound, so every word decodes. Source
+    [[file:clean.tex][§3]]. What changes if one reading may be wrong?
+12. Draw two words at distance two with a common neighbor and
+    two at distance three with disjoint radius-one balls. Show
+    where the extra checks must act. For general t only basis
+    differences of weight at most 2t matter. In a matching with
+    a nonzero mixed term every two-bit face in those directions
+    has an odd number of ones. At least one corner detects each
+    difference. Show how the remaining weight falls by a fixed
+    factor after accounting for used halves. Import the exact
+    elimination and greedy choice from [[file:checks.tex][§6]]. Contrast logarithmic
+    redundancy at fixed t with the quadratic robust design.
+13. Return to the ten-channel fixture. Draw one quartet for
+    fixed pairs and a filling of three out of six spare labels.
+    Each query in this vote reveals its own filling. Show the
+    twenty quartets as disjoint rows, mark nine damaged rows,
+    then count eleven clean votes. Allow reuse between different
+    coefficients. All 252 halves are acquired. Nine errors are
+    guaranteed correctable with this full table. Do not claim a
+    minimum query count. Close with the decision about the
+    negative edge in the chosen normalization on the cover.
+
+* Boundaries
+:PROPERTIES:
+:ID: org:01a27135-33f4-7582-b94b-6eff94b58cff
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+Use the manuscript terms for the two invisible operations.
+Distinguish the number of distinct half queries from the decoding
+work on packed bits. Keep the known-erasure and transmission cases
+in [[file:transport.org][the separate application]]. Recheck plate references and numbering,
+new thresholds and the reader’s unaided retelling before export.
