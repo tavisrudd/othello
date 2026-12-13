@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1471
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants no #+startup folding controls in our Org files, including overview. Preserve unrelated settings.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d6a-eb20-745b-b0e4-af4ba9435209
+:ADDED: [2026-12-12 Sat 20:20]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 20:20]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1471 — Remove Org startup folding controls across the workspace
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d6a-eb20-745b-b0e4-af4afda757f3
+:ADDED: [2026-12-12 Sat 20:20]
+:END:
+
+Remove Org startup folding controls across the workspace
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d6a-eb20-745b-b0e4-af49cfdb5e17
+:ADDED: [2026-12-12 Sat 20:20]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Remove Org startup folding controls across the workspace
+:PROPERTIES:
+:ID: org:01a26d6a-eb20-745b-b0e4-af488a3edfcd
+:ADDED: [2026-12-12 Sat 20:20]
+:END:
+
+Refine this headline into a short, concrete outcome or unit of work before
+dispatch. Put dependencies in Context and detailed steps and the stopping
+condition in this task body.
+
+Keep task notes under the relevant TODO heading. Add reports and pinned
+=file-rev:= links here as work proceeds.
