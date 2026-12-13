@@ -74,7 +74,7 @@ Equivalently determine y and ν>0 from
 Necessity follows from the smooth active constraint and strict
 decrease along dilation. Convexity makes these equations sufficient.
 At any trial point the tangent to S supplies a lower bound on
-its minimum after minimizing that affine function on the feasible
+its minimum after minimizing that affine function on the closed feasible
 set. Thus trial values and tangent bounds give opposite bounds
 on U_k when the lower bound is positive. No assertion of a closed elementary expression is needed.
 
@@ -113,7 +113,7 @@ A horizontal line cutting f(t)=P₀(t)/t^k at n distinct positive
 points supplies odds z_i equal to these points. Indeed subtract
 the level times t^k from P₀. The resulting P has the required
 roots and Q(−1)=0 gives Σ z_i/(1+z_i)=1 by dividing the
-differential equation by P at −1. The one-draw characteristic
+differential equation by P at −1. The [[file:../C1523/extremes.org::*A matching family from one draw][one-draw characteristic]]
 polynomial is then Q in excess coordinates. The extra item
 adds the missing zero excess in the limit. The desired energy
 allocation is available by continuity. In particular it suffices
@@ -164,10 +164,10 @@ the leftmost endpoint zero. Integration by parts leaves
  2=|p(s_i)-p(s_{i-1})|
    =|c|(k+2)\int_{s_{i-1}}^{s_i}|(1+u)H(u)|\,du .
 \]
-Thus the k unsigned areas of Q are equal. Yet f'=Q/u^{k+2}
+Thus the k unsigned areas of Q are equal. Yet f'=Q/u^{k+1}
 on the positive half-line. For the consecutive intervals from
 s₁ onward the absolute changes of f strictly decrease, since
-the multiplier u^(−k−2) strictly decreases. Successive extrema
+the multiplier u^(−k−1) strictly decreases. Successive extrema
 therefore zigzag in nested intervals. More explicitly each
 later maximum is below the preceding maximum, and each later
 minimum above the preceding minimum. The last two extrema
@@ -222,7 +222,7 @@ apply the horizontal-line test in variable u/τ. In terms of u
 the absolute derivative of that test function is a positive
 constant times the preceding unsigned integrand times
 \[
-       \frac{u+\tau}{u^{k+2}((k+2)u+k+1+\tau)}.
+       \frac{u+\tau}{u^{k+1}((k+2)u+k+1+\tau)}.
 \]
 This multiplier is strictly decreasing, since the logarithmic
 derivative of its numerator is smaller than 1/u. Thus the same
