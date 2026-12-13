@@ -1,0 +1,194 @@
+#+TITLE: C1495 | Fable cold referee report on Which difference peaks survive?
+#+DATE: 2026-12-13
+
+* First reading of the rendered guide
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7fc91a1f7f
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+I read the cover and six plates of visual_proof/peaks.pdf at 3366a4967
+before the proof records or any other review. The account below records
+what I could reconstruct from those pages.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7e4d6eeae6
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+A repeated difference might come from a switch, or an inserted reading
+might be doing double duty. Counting disjoint pairs solves the latter
+problem. In clean random samples the pairs for each difference are already
+disjoint, yet even this score discards much of what the sampled set says
+about its source. The guide explains why the worst genuine count must
+beat a much larger family of impostors and how fitting the entire set
+can require dramatically fewer observations.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7de24d1264
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+The contrast between an exponential sample requirement for strict ranking
+and a quadratic sufficient bound for uniqueness is worth the six plates.
+I infer an audience of probabilists or mathematically mature graduate
+students. The opening needs only arithmetic. By plate 4 I need conditional
+distributions and total variation, and by plate 5 I need large deviations
+and lattice effects. I would cite this as a companion to a proof. I would
+not infer an efficient reconstruction algorithm at the smaller sample
+size, optimality of the quadratic bound, or a universal lower bound on
+all decoders under random retention.
+
+** What the pictures and arguments let me check
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7c31848d72
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+- Cover. Covering 2 destroys both upper arcs and leaves the lower one.
+  The three pairs alone do not certify a load.
+- 1. The first three rows each lose one of three edges when sharing is
+  forbidden, leaving 2+2+2+1=7 against eight toggles. For a fixed signed
+  difference, the unchanged bits supply exactly 2^(n-k) pairs with no
+  repeated endpoint. Deletions cost at most one true pair each and a
+  matching can use each insertion once. The midpoint gives e+i<N/4.
+  The example distinguishes raw and disjoint counts even at a raw tie.
+- 2. Taking the largest sign positive gives 89,91,109,111 versus
+  87,89,109,111. Erasing the unshared value leaves even the maximum
+  intact. Each observed square lifts to two opposite vertices, so the
+  strict bound rescales to D/4. I accept the extension to all dimensions
+  and all splits of the boundary budget from the private proof.
+- 3. The stars make the free choices visible. Independent retention gives
+  a binomial count with trial probability p² for each fixed direction.
+  Negation pairs two lifted edges into one trial on two squares. A
+  full-support edge uses just one square and scores half. I infer that
+  the square score is half the lifted count. No joint independence follows.
+- 4. Sharing a vertex costs p³ for joint survival versus p⁴ on four
+  endpoints. For n≥5 complementary supports cannot both be small. I can
+  bound the incident pairs by D times the squared degree. The zero-sum
+  calculation bounds the mean error in one conditional law. Standard
+  telescoping and Bernoulli–Poisson comparison then justify simultaneous
+  independent Poisson approximations for the first two supports only.
+- 5. Balancing n lower tails against n(n−1) upper tails explains the
+  halved rate. Equating the curves yields the displayed equation. The
+  increasing rate gaps beat each further factor of n. On the failure
+  side, moving the cutoffs apart and using independent extremes forces a
+  reversal. The square enclosing the dot shows why equality fails. I
+  take the log-log correction, fractional phase and success exactly at
+  the leading center from the private proof. I cannot reconstruct the
+  limiting probability from this picture.
+- 6. Two copies of x and one of y count once as a set and twice as draws.
+  I take transfer of the window across sample models from elsewhere. The
+  triple estimate addresses repeats on low supports only. In the other
+  panel two missing vertices destroy two of four edges, leaving the
+  maximum two a false direction could have. The resulting 3/4 overlap
+  and a basis of incidence equations give the displayed union bound.
+  This is a sufficient guarantee for identifying directions in the
+  stated model, assuming every sampled point must be explained.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7b8be37c3a
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+The numerical examples, signs of the rate derivatives, normalization of
+the two means and strict tie convention agree with my reconstruction.
+One implicit assumption matters for the last argument. I read the loads
+as exact real numbers. Counting incidence patterns by linear rank needs
+an ambient domain where clearing denominators is legitimate. Also the
+picture of two outside points shows the extremal placement. If two such
+points share an edge the bound still holds, with slack in the first
+inequality.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa7a1afbb988
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+The opening invitation and the return to the same arcs are particularly
+effective. Plate 2 changes instruments explicitly. Plate 3 could make
+the reason to return to raw counts equally explicit by recalling that
+each clean score graph is already a matching. The strongest later image
+is the dot inside the square. The hinge between the last two plates is
+easy to miss in a first read, since the change of sampling law interrupts
+the transition from an extreme-value calculation to identification.
+
+** Major comments for clarity
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa797f93d71a
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+1. Give the object recovered at the start and repeat it in the closing
+   line. I read “uniqueness” as uniqueness of the n directions modulo
+   sign and permutation among competing cubes of the same dimension
+   with distinct vertices. Nothing on the page rules out two translations
+   supported by the same sample. Specify the ambient domain and that the
+   sample bound applies when feasible. The distinction matters most in
+   the last sentence, which a reader might quote in isolation.
+2. Identify the imported claims precisely. The plate 6 picture proves
+   that the two scores differ. It supplies no reason for a common window
+   under uniform sampling without replacement or iid draws after
+   deduplication. Explicitly name those two cases and the third case of
+   iid draws retaining multiplicity. Locate the transfer arguments,
+   the all-splits construction on plate 2 and the integer window law on
+   plate 5 by section. Keep the local arguments, including the estimate
+   for repeats, distinct from these imported conclusions.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa78a3c5e017
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+- Plate 4 could give the operational rule in one line. Take the top n
+  positive scores and refuse when too few survive or the boundary ties.
+  This clarifies who knows which scores are genuine.
+- Plate 5 uses c in the right column after defining it inside the success
+  case in the left column. Introduce the limit λ/log n → c in the
+  orientation. At c=0 say that with high probability at least one true
+  score is zero. At the leading center the success probability tends to
+  one, and this assertion does not cover every sequence with ratio c_*.
+- Plate 6 could show (3/4)^m next to the overlap bound. This connects the
+  geometry to the exponential without another diagram.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa777622e744
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+Minor revision as a private visual guide. It succeeds at explaining the
+matching, the obstruction, the dependence calculation and the two scales.
+The scope and provenance fixes can be made locally. I see no need to
+rebuild the sequence or squeeze the full lattice law into the figure.
+
+* Subsequent calibration against the private records
+:PROPERTIES:
+:ID: org:01a26eba-9bfb-7210-bef1-fa763ce114fe
+:ADDED: [2026-12-13 Sun 02:27]
+:END:
+Checked the claims in the guide against proof.org and
+iid-multiplicities.org as at 3366a4967. This is a check of correspondence,
+without a separate referee verdict on the underlying research.
+
+1. In proof.org, Observations and conventions confirms torsion-free
+   abelian groups for ordinary data and positive real masses for squares,
+   with known scale and dimension. The sign and permutation quotient
+   matters for the first model. The second returns positive masses.
+   Sharp adversarial thresholds confirms the midpoint, the tie example,
+   positivity of inserted squares and the three-quarter common set.
+   The guide shows the square obstruction. It does not establish the
+   ordinary obstruction or sharpness for every raw-count budget.
+2. A transition for strict peak separation confirms that the clean
+   score is raw, with half weight after lifting squares. The joint
+   comparison applies to the first two supports at λ=O(log n).
+   The larger supports use separate tail bounds. Critical window and
+   integer ties confirms both coefficients, the phase and success at
+   λ=c_* log n. The displayed plate 5 conclusion agrees with the record
+   when read at leading scale.
+3. Other sampling access couples prefixes of a random ordering. This
+   supplies the missing step for sets in plate 6. The supplement's Sparse
+   comparison and Dense comparison cover the separate multiplicity
+   convention, including the C_x²/2 term. Why peak failure is not an
+   information bound confirms the same-dimension comparison and the
+   feasibility qualification. The result gives no search cost.
+4. The reader profile in brief.org matches the audience inferred above.
+   The proof records resolve the intended meaning of the compressed
+   passages. My recommendation stands. I found no discrepancy requiring
+   a mathematical change to the private proof.
