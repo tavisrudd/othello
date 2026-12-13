@@ -105,10 +105,9 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-The highest release leverage remains [[file:../C1509/index.org][C1509]], [[file:../C1510/index.org][C1510]] and [[file:../C1511/index.org][C1511]]
-with drafting approved on 13 December. Resume in that order before the next research test.
-The [[file:../C1509/2026-12-13-review.org][assembled paper]] leads with sharp support bounds.
-Keep the seven tokens for the guide and demo.
+Resume [[file:../C1510/index.org][C1510]] with =ordered-reconstruction= and the separate
+=private-multisampling= paper, then [[file:../C1511/index.org][C1511]] before the next research test.
+[[file:../C1509/2026-12-13-review.org::*Release reads and disposition · 13 December][C1509 passed editorial review]]. [[file:../C1480/index.org][C1480]] owns the coordinated export.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
 [[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.
@@ -120,10 +119,10 @@ gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/i
 :END:
 
 The launch opener is [[file:../../papers/attention-subset-cost/main.pdf][attention-subset-cost · assembled manuscript]].
-[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. Complete guide alignment and release review. Distinguish retaining evidence from
+[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. [[file:../../papers/attention-subset-cost/visual_proof/support.pdf][Six-plate guide]]. Distinguish retaining evidence from
 answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals]].
 
-1. [[file:../C1510/index.org::*Proportional sampling · proof and review map][C1510 · proof and review map]]. The proposed [[file:../C1510/2026-12-13-charter.org][private-multisampling]]
+1. [[file:../C1510/index.org::*Proportional sampling · proof and review map][C1510 · proof and review map]]. The approved [[file:../C1510/2026-12-13-charter.org][private-multisampling]]
    companion now has an [[file:../C1510/2026-12-13-profile.org][exact limiting answer]]. With one observed
    route per released decision the local noise fills a ball. With
    any fixed input ratio above one it occupies [[file:../C1510/2026-12-13-shells.org][infinitely many thin shells]].
@@ -150,8 +149,8 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    fewer expensive integral evaluations pay for setup at matched
    enclosure width. Opus can run it independently alongside
    [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]].
-4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Align the
-   existing guide with the assembled manuscript. Carry the
+4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Use the
+   [[file:../C1509/2026-12-13-attribution.org][source audit]] for limits on attribution. Carry the
    heavy ending and the equal-mass qualification into every summary.
 5. [[file:../C1511/index.org::*Receiver results and review map][C1511 · radial-moment-inversion]]. For the [[file:../C1511/receiver.org][two candidate channels]]
    one bounded average changes sign. For an arbitrary three-path

@@ -123,7 +123,7 @@ provisional passage decisions. The venue class follows C1505.
 - [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [X] Resolve correctness blockers. Verify affected claims and the reader's route
@@ -174,4 +174,4 @@ new lower bound on arbitrary memory, priority claim or performance result.
 
 [[file:2026-12-13-review.org][Review, source locators, changes and remaining gates]] for 0dbb30d6a
 through 2e8d1ffe7. Checked boxes apply only to the private assembly.
-Public guide and export checks remain open.
+See the [[file:2026-12-13-review.org::*Release reads and disposition · 13 December][assembled review and guide checks]]. Export remains open.

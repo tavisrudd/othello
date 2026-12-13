@@ -50,6 +50,7 @@
 - [2026-12-13 Sun 12:25] [[file:../C1545/index.org][C1545]] — Reviewed weighted decision cutoff and joint scale control. Equal-data comparisons include simpler winner and delayed-ticket falsifier. Ergodis C1697 owns assessment.
 - [2026-12-13 Sun 12:33] [[file:../C1537/index.org][C1537]] — Reviewed linear agreement frontier, exact public alphabets and incompatible choices at zero and one bit. See frontier.org.
 - [2026-12-13 Sun 12:44] [[file:../C1533/index.org][C1533]] — Three comparisons complete. One worst-case prefix gives the sharp rolling reservation. Retain prior itinerary and rotation results with attribution. No priority clearance.
+- [2026-12-13 Sun 13:05] [[file:../C1509/index.org][C1509]] — Local editorial assembly and guide accepted. See source audit and release disposition. C1480 owns export and landing page check.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

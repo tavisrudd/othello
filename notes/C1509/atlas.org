@@ -31,3 +31,6 @@ Keep the guide private until the link can be verified.
 7. Six · Compare the neighboring degree counts and cap by N.
    Read the scalar logarithmic derivative in the tied case.
    Cite thm:finished, thm:stream and [[file:../../papers/attention-subset-cost/construction.tex][thm:bits]] for the numerical scope.
+
+Local assembly update · Review complete. [[file:../../papers/attention-subset-cost/visual_proof/support.pdf][Guide PDF]] and
+[[file:../../papers/attention-subset-cost/README.md][accordion]] are in the approved local manuscript tree. [[file:2026-12-13-review.org::*Release reads and disposition · 13 December][Checks and disposition]]. Publication awaits a working repository destination.

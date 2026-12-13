@@ -196,3 +196,105 @@ the full scope, finish the attribution and release review on the
 assembled version, then register, verify and synchronize. No new
 publication, identifier or public performance claim. The portfolio
 checker passes with the existing released set.
+
+* Release reads and disposition · 13 December
+:PROPERTIES:
+:ID: org:01a27102-4737-709d-916d-d21d22aa7be2
+:ADDED: [2026-12-13 Sun 13:05]
+:END:
+Two fresh Astra referees independently read ce1711ce8 before
+seeing the brief or prior assessments. Both supplied journal-style
+reports, followed by calibration against the [[file:brief.org][brief]] and the linked
+comparisons. The summaries below supersede the review hold above.
+[[file:2026-12-13-attribution.org][Attribution audit]] · zero full-text reads and three partial v2
+reads. No priority determination.
+
+** Mathematics · accept
+:PROPERTIES:
+:ID: org:01a27102-4737-709d-916d-d21c6dd06309
+:ADDED: [2026-12-13 Sun 13:05]
+:END:
+Read master and includes, README and twelve pages of extracted PDF.
+The referee recovered the intended approximation and streaming
+audience, the cost of eligible originals with free history, fixed
+radius and dimensions and the tied exception. The substantive gain
+is forcing retention even after allowing different weights for each
+continuation. The anchor, interpolation, two-grid tests and common
+random tape support the constants. In particular the convolution
+remainder needs the cheaper direct bound on sums of keys. The finite
+games, dyadic construction and rounding estimates passed. No major
+or minor defect identified. Source passages and limits are in the
+audit. No independent implementation or speed inference.
+
+** Exposition · accept
+:PROPERTIES:
+:ID: org:01a27102-4737-709d-916d-d21bb6c530a2
+:ADDED: [2026-12-13 Sun 13:05]
+:END:
+Read all sources, README and rendered pages. The inferred audience
+and hierarchy matched the approved brief. The distinction between
+selecting keys and selecting original pairs survives the transition
+to the finite obstruction. Preserve the explicit failure of the
+two-ending shortcut and the final comparison with answer-only access.
+No major objection. Two preferences adjudicated by the editor.
+
+- L1 · Opening, optional. Defer moving the specialist skip cue
+  forward. The abstract already gives both bounds, the README
+  links directly to the general proofs and §1 has a skip cue.
+- L2 · Construction, optional. Keep the second periodic estimate.
+  The exact count implies the numerical ceiling, but a direct
+  bound is a useful independent check on the count. No extra
+  manuscript text. Both dispositions stand after calibration.
+
+** Visual reading · revised and checked
+:PROPERTIES:
+:ID: org:01a27102-4737-709d-916d-d21abdc93329
+:ADDED: [2026-12-13 Sun 13:05]
+:END:
+[[file:atlas.org][Private plan]] · [[file:../../papers/attention-subset-cost/visual_proof/support.pdf][What Must Survive the Last Arrival?]] · 1bb8c2855.
+A third fresh Astra referee read the initial guide alone. They
+reconstructed the crossed equations, the failure of a common-law
+argument, the success threshold from the union of two requirements
+and the tied derivative. They recommended minor revision.
+
+- V1 · Plates 4–5, substantive. The change of variables originally
+  hid which queries implement each polynomial test. Added the
+  exponential basis and degree budget, the amplification estimate,
+  and the bound on residual mass before the point test. Calibrated
+  reread accepted this repair.
+- V2 · Plates 5–6, minor. Named the imported forcing result and
+  stated the worst-case derivative count with its input cap.
+  The second read flagged a possible ambiguity about identical
+  copies. The final line on plate 5 now requires space for every
+  distinct type. Rechecked against §3 and both renderings.
+- The equal-mass seven-token illustration remains subordinate.
+  The general lower construction permits a heavy suffix. No
+  practical speed comparison follows from the slot counts.
+
+Checked the cover and six plates in colour and grayscale, all
+12 panel labels, headings, legends, PDF identity, seven link targets
+and numbering. The guide rebuild compares the PDF and all seven
+PNG files byte for byte. Accordion conversion and check passed.
+Firefox via local Pandoc GFM at 1120 and 390 px loaded every image
+and passed all six open and closed jumps, image comparisons and
+returns. The pinned manuscript remains unchanged. Standard README
+disclosure intact. Guide SHA-256
+22b431e7e3d50b5a975a3bb05511b19f5fe2ad73df9c05065a70bcdf3621b5e5.
+
+** Export handoff
+:PROPERTIES:
+:ID: org:01a27102-4737-709d-916d-d219393320cd
+:ADDED: [2026-12-13 Sun 13:05]
+:END:
+Local editorial assembly complete. [[file:../C1480/index.org][C1480]] retains the coordinated
+release. The intended repository URL returned 404 twice. The guide
+is in the local manuscript tree only. Recheck the landing page,
+registry, final metadata and public allowlist, then follow the
+guarded export and summary procedure. No standalone repository,
+tag, public catalogue entry or DOI claimed for this paper.
+
+ej and tt closeout · The common-weight subtraction would overstate
+the proof if used to force survival. The new paired grid figure
+shows why composing the two tests would also exceed the query
+budget in that construction. The earlier [[*Mystery ledger][mystery ledger]] stands.
+No incidental lead outside the directed review.

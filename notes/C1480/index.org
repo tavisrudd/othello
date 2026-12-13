@@ -96,6 +96,7 @@ decisions. Track live state with =c= in the respective repository.
   · [[file:../C1502/access.org][adaptive access]] · [[file:../C1503/index.org][one lost group]] · [[file:../C1504/index.org][balanced spectral decoder]]
   · [[file:../C1505/index.org][seven equal masses]]. Follow the [[file:reading.org][reading map]] for claims and reviews.
 
+- [[file:../C1509/2026-12-13-review.org::*Export handoff][attention-subset-cost · export handoff]] · Check the pending repository URL before publication.
 - [[file:2026-12-13-export.org][First standalone exports and mirror checks]] follow the morning handoff.
   [[file:2026-12-13-headlines.org][General results and example placement · directed review of all four papers]].
 
