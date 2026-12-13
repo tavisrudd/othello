@@ -133,3 +133,23 @@ from nine to eight. Fifteen integer totals plus the count suffice
 for the number alone. Optimal support for this log, the sharp
 equal-mass length threshold and a practical crossover remain open.
 Opus owns measurements. No incidental result outside this work.
+
+* General result first · 13 December
+:PROPERTIES:
+:ID: org:01a270ed-1604-77fc-a99b-b3f97f3c29f2
+:ADDED: [2026-12-13 Sun 12:41]
+:END:
+Tavis approved one paper and requested general titles and abstracts
+for the intended audience. The new title and PDF metadata identify
+the two support problems. Pages 1–2 distinguish final support from
+peak eligibility before showing retrieval and the equal-mass stream.
+The abstract follows the finished and streaming theorems, including
+the cap, heavy arrival and tied case. The finite example stays out
+of the abstract. The existing guide can carry the worked case.
+
+This supersedes the charter hold above. Same private build as above.
+Inspected both changed pages, no overflow or unresolved references.
+Layout text from page 3 onward matches the earlier PDF byte for byte
+with pdftotext -layout -f 3. Updated PDF SHA-256
+3479a3ae413e2d25e0ad306f05210cb2e675bf87fbcbefac090780cc94839a46.
+No changed proof or release. Full release review remains open.
