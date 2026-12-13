@@ -1,0 +1,37 @@
+#+title: ordered-reconstruction · assembly brief · 13 December 2026
+
+Tavis Rudd approved [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][this scope]] and the [[file:2026-12-13-charter.org][two-paper split]] on 13 December.
+No prior assembled PDF. Keep the first assembly under [[file:index.org][C1510]].
+The [[file:../C1492/comparison.org][five passage comparisons]] calibrate the mathematical statistics
+audience. The main question is which single law best represents
+an ordered family when the parameter is unavailable. An algorithms
+reader needs the distinction between a witness and the output.
+Use =Minimax Reconstruction of Ordered Families in Total Variation=.
+The abstract gives the general condition and the cost for binomial
+laws. Use the missing signs only to expose dependence. The score
+study, unknown firing rate, policy menu and private simulation each
+have additional hypotheses. Do not import them here.
+
+* Assembly order
+:PROPERTIES:
+:ID: org:01a2710c-6e7a-73ee-a13d-3bf338d742a6
+:ADDED: [2026-12-13 Sun 13:16]
+:END:
+- [[file:../C1492/2026-12-13-centers.org][Finite strips]] and [[file:../C1492/2026-12-13-radius.org][ordered path]] · thm:path. A maximizing path
+  certifies the lower bound. Buying the longest surviving strips
+  gives the matching center. No uniqueness claim.
+- [[file:../C1492/2026-12-13-binomial.org][Partition and exit proof]] at 4b432ad87 · thm:binomial. The main
+  difficulty is controlling disconnected events, even when only
+  count intervals appear in the witness. Preserve the common-zero
+  qualification from the [[file:../C1492/astra-binomial.org][earlier referee]].
+- [[file:../C1492/2026-12-13-search.org][Exact cuts]], [[file:../C1492/2026-12-13-rounding.org][order under rounding]] and [[file:../C1492/2026-12-13-bits.org][block evaluation]] through
+  fa393f6d5 · thm:precision. Count the output table in entries.
+  Protect both orders under perturbed comparisons. Include the cost
+  of probability evaluation and distinguish drawing a random sample.
+- [[file:../C1492/2026-12-13-wide.org][Wide windows]] and critical limits · state the endpoint regimes
+  separately. The older [[file:../C1492/visual_proof/signs.pdf][signs illustration]] cannot by itself serve
+  as the general guide.
+
+The earlier proof reads are inputs. Audit source use, commission
+fresh assembled reads and compare the resulting PDF before export.
+No priority assertion or change to mandatory text.
