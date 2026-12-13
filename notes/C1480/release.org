@@ -51,7 +51,7 @@
   specialization, reverse gradients and covariance actions. Read
   [[file:../C1445/2026-12-12-flajolet-packet-triage.md][Packet IV triage §3]] and [[file:~/Downloads/flajolet_research_packet.zip][Packet IV §§3,8]]. Validate rational sampling
   costs separately. [[https://doi.org/10.5281/zenodo.25141298][skewness-peaks]] uses the graph counts. The
-  general sampling algorithm remains private.
+  [[file:../C1485/index.org][C1485 sampling proof, controls and guide]] remain private.
 
 ** Attention, prediction and the rest of Packet III
 :PROPERTIES:
@@ -69,6 +69,8 @@
   memory and latency. The support bound can exceed the input count.
   [[file:../C1445/2026-12-12-tied-attention-recovery.md][Collision recovery]] and [[file:../C1445/2026-12-12-finite-attention-queries.md][finite experiments]] distinguish equal
   and unknown masses. [[file:../C1445/2026-12-12-attention-order-degree.md][Order and degree]] · [[file:../C1445/2026-12-12-attention-degree-drop.md][degree drop]] · [[file:../C1445/2026-12-12-attention-priority.md][priority limits]].
+  [[file:../C1486/index.org][C1486]] checks tied-key recovery. [[file:../C1494/index.org][C1494]] covers forward compression
+  and the limitations of scalar equations.
 - Directions 2, 11 and 12. Incidence attention realizes the K5 quartic
   in a controlled learning experiment. [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] supplies a period.
   Learning transitions and physical associative memory remain hypotheses.
@@ -76,6 +78,7 @@
 - [[file:~/src/ergodis-private/notes/C1681/index.org][C1681]] · directions 3 and 10. [[file:../C1445/2026-12-12-noisy-correlation-prefix.md][Prefix length versus precision]] for
   positive spectral measures. Separate nonlinear state dimension,
   linear memory, exact Hankel rank and finite-horizon approximation.
+  See [[file:../C1491/index.org][C1491]] for the deterministic precision argument.
 - Direction 4 maps additive binary keys to factored logistic marginals.
   Use [[file:~/src/ergodis-private/notes/C1675/index.org][C1675]] for fixed totals. Coupled keys need a separate model.
 - Directions 6–9. [[file:~/src/ergodis-private/notes/C1690/index.org][C1690]] covers random-phase features and inverse examples.
@@ -102,12 +105,13 @@
 
 - [[file:~/src/ergodis-private/notes/C1648/index.org][C1648]] · [[file:ergodis-inventory.org::*Statistics together · earlier packet linked by the new review][statistics packet details]]. In 256 synthetic sign flips,
   2,685 coarse cells suffice to separate the revised bound from 5%.
-  Use a valid sign-flip design, verify exact fractions, and benchmark
-  network and shift solvers. Earlier background explicitly included.
+  [[file:../C1484/index.org][C1484]] supplies an attainable observation, [[file:../C1484/2026-12-13-packing.org][integral tail proof]] and
+  [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][independent checks]]. Use the nine-block 1% decision for the proof.
+  Keep the 256-block example for scale. Benchmark network and shift solvers.
 - [[file:~/src/ergodis-private/notes/C1682/index.org][C1682]] · Fisher loss, nuisance-aware scores and likelihood
-  reconstruction. Test a region before extrapolating a local identity.
+  reconstruction. [[file:../C1492/index.org][C1492]] tests where a local identity applies.
 - [[file:~/src/ergodis-private/notes/C1683/index.org][C1683]] · exact quotient filters. Check the 24-to-6 control and the
-  perturbed transition. Reject unsupported within-block outputs.
+  perturbed transition. [[file:../C1493/index.org][C1493]] checks which outputs survive.
 - [[file:~/src/ergodis-private/notes/C1686/index.org][C1686]] · 78 binary sensors and four latent weights. [[file:other-notes.org][C1474 comparison]]
   distinguishes [[file:../../papers/q13-passant-code/README.md][q13-passant-code]] from noisy observation channels.
 - [[file:~/src/ergodis-private/notes/C1687/index.org][C1687]] · recover a corrupted subset-sum dictionary by matching.
@@ -120,8 +124,8 @@
 :END:
 
 - [[https://doi.org/10.5281/zenodo.25111167][skewness-k3]] treats six observations. [[file:../C1446/2026-12-12-verification.org][C1446]] verifies the
-  five-observation scale. [[file:../C1478/index.org][C1478]] is approved separately. A paper,
-  not an Ergodis evaluator. Do not present the fifth as published.
+  five-observation scale. [[file:../C1478/index.org][C1478]] has the private
+  [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five manuscript]] and [[file:../C1478/README.md][guide]]. No public release assumed.
 - [[https://doi.org/10.5281/zenodo.25115445][skewness-distribution v0.6.0]] covers the ordinary law, orders and
   monodromy. [[file:../C1445/2026-12-12-distribution-v0.8.0.md][Local v0.8.0]] covers adelic refinements. No independent
   release inference from the local tag. See [[file:../C1445/index.org][version record]].
@@ -129,6 +133,7 @@
   · [[file:../C1452/2026-12-12-airy-transfer.md][Airy transfer]] · [[file:../C1452/2026-12-12-two-way-delay.md][sharp two-way delay]]. Recover weights from n−1
   exact nonconstant even moments at known n. Test with the scaled,
   triangular and Wick controls. Unequal weighting of iid data differs.
+  [[file:../C1483/index.org][C1483 · weighted-sphere-moments]] carries the manuscript and reviews.
 - [[https://doi.org/10.5281/zenodo.25141298][skewness-peaks]] covers rare-peak transfer. Its [[file:../C1445/2026-12-12-skewness-peaks-evidence.org][evidence map]]
   separates graph and sample measures. C1675 covers conditional draws.
   [[file:~/src/ergodis-private/notes/C1685/index.org][C1685]] covers digit algorithms and Borel evaluation from [[file:../C1445/2026-12-12-flajolet-packet-triage.md][Packet IV]].
@@ -145,15 +150,18 @@
   polynomial inverse. [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] compares internal routes. [[file:~/src/ergodis-private/notes/C1673/index.org][C1673]] plans
   live demos with recorded competitors. [[file:~/src/ergodis-private/notes/C1690/index.org][C1690]] covers workload selection.
   Keep [[file:../C1445/2026-12-11-rf-moment-applications.md][diffuse-path calibration and receiver sweeps]] distinct from
-  the known-total noiseless inverse. No public algorithm paper yet.
+  the known-total noiseless inverse. [[file:../C1481/index.org][C1481 · phasor-moments]] carries
+  the revised private paper and guide.
 - [[file:../C1479/phasor-recurrences.org][phasor-recurrences brief]] · [[file:~/src/ergodis-private/notes/C1677/index.org][C1677]]. [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449]] proves multiplicities.
   [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450]] gives scalar order and odd variation. [[file:../C1454/2026-12-12-even-variation.md][C1454]] resolves
   even resonance. [[file:../C1451/2026-12-12-fixed-targets.md][C1451]] separates counting from evaluation.
   [[file:../C1455/2026-12-12-order-closeout.md][C1455]] connects degree to the published sunset order. Assign the
-  extra scalar and complexity results an explicit release home before
-  finalizing the narrower brief. Width gives no timing lower bound.
+  extra results an explicit release home beyond [[file:../C1482/index.org][C1482 · phasor-recurrences]].
+  [[file:../C1489/index.org][C1489]] covers scalar monodromy. [[file:../C1490/index.org][C1490]] covers fixed targets.
+  Width gives no timing lower bound.
 - [[file:~/src/ergodis-private/notes/C1678/index.org][C1678]] · [[file:../C1453/2026-12-12-certified-clustering.md][grouping with distortion control]] · [[file:../C1453/2026-12-12-width-gap.md][selection barrier]].
-  Separate surrogate cost from true width. [[file:~/src/ergodis-private/notes/C1679/index.org][C1679]] · [[file:../C1453/2026-12-12-finite-time.md][Gaussian quadrature and finite-time error]]. Check the support and precision assumptions.
+  Separate surrogate cost from true width. [[file:~/src/ergodis-private/notes/C1679/index.org][C1679]] · [[file:../C1453/2026-12-12-finite-time.md][Gaussian quadrature and finite-time error]]. See
+  [[file:../C1487/index.org][C1487]] for clustering and [[file:../C1488/index.org][C1488]] for sharp time and noise thresholds.
 
 * 4 · Periods, codes and other transfers
 :PROPERTIES:

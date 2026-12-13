@@ -55,18 +55,30 @@ The numbers in the two repositories have separate meanings.
    collision and estimation claims in [[file:../C1480/ergodis-inventory.org][the broader inventory]].
    Keep scalar minimality, hardness and other
    held results separately scoped in [[file:../C1480/release.org][the release tree]].
-5. [[file:../C1478/index.org][C1478 · skewness-k3-five]] can proceed independently. This is the
+5. [[file:../C1478/index.org][C1478 · skewness-k3-five]] has its own [[file:../C1478/2026-12-13-validation.org][validation record]]. This is the
    approved five-observation companion to =skewness-k3=. Keep its
    mathematical proof separate from the software benchmark decisions.
-
 6. [[file:../C1487/index.org][C1487 · minimum-width clustering]] and [[file:../C1488/index.org][C1488 · finite-time error]]
    cover what a practical approximation can guarantee. Ergodis C1678–79.
 7. [[file:../C1489/index.org][C1489 · scalar order and monodromy]] feeds [[file:../C1490/index.org][C1490 · fixed-target hardness]].
    Keep these results distinct from the width theorem and speed claims.
 
+8. [[file:../C1491/index.org][C1491 · prefix precision]] covers prediction from noisy correlations,
+   [[file:../C1492/index.org][C1492]] covers nuisance-aware score compression and [[file:../C1493/index.org][C1493]] covers
+   quotient filters. [[file:../C1494/index.org][C1494]] examines forward attention compression
+   and degree restrictions separately from C1486.
+
 For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
 [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
 Find the mathematical and literary referee reports on each card.
+Read [[file:../C1480/2026-12-13-validation.org][the blind comparisons]] and [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]] separately.
+
+For the next author decisions, inspect the [[file:../C1484/visual_proof/decision.pdf][paired-test guide, plates 6–7]],
+[[file:../C1485/visual_proof/allocation.pdf][exact allocation guide]] and [[file:../C1486/visual_proof/attention.pdf][tied-attention guide]]. At nine blocks a
+whole-assignment argument decides at 1%. At 256 blocks it adds
+nothing to the previous conditional bound. See [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][the independent tests]].
+For an analytic result, start with [[file:../C1488/2026-12-13-selection.org][which noisy moments win at a tie]].
+The competing laws determine the exact local predictor.
 Launch guides and demonstrations remain private pending verification.
 
 Before any handoff for publication, check each manuscript's cold read,
