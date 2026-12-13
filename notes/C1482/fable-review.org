@@ -1,0 +1,212 @@
+#+title: phasor-recurrences · Fable literary referee report
+#+date: 2026-12-12
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-20608866cd3f
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+** Coverage and first impression
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205fd56d2487
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+I read all of main.tex and inspected the eight rendered pages of main.pdf
+at c67a40c4c, including the location of Figure 1, the tables and the proof
+breaks. No README, charter, audience exemplars, evidence map, prior
+reports or venue information were supplied. I inferred a primary readership
+of specialists in polynomial recurrences and random walk moments, with an
+adjacent audience in differential equations. The opening question is
+whether coincidences among signed endpoints save shifts. Theorem 1.1
+(=thm:width=) answers it for every choice of fixed positive lengths and
+independent uniform directions. Count reversal vectors within groups of
+equal lengths, retaining every positive sum with multiplicity. This gives
+the least width of an eventual polynomial recurrence, and adding one gives
+the fewest terms even with gaps. Zero sums have a separate role. The
+decisive idea is that, when frequencies coincide, the /changes/ in frequency
+under single sign reversals still distinguish the groups. The cancellation
+at 10 costs two factors even though its leading oscillation disappears.
+
+** Summary, significance and scope
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205e708ad2a1
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+The practical gain is a count from the lengths alone, coupled with a
+divisibility constraint on /every/ recurrence. The paper makes a persuasive
+case for why counting singular locations alone would leave a real question.
+The parity construction supplies existence. The harder converse turns
+formal separation into exact identities, uses continuation to recover the
+full family of products from a single regular solution, then translates
+independent series into root multiplicities. The indication that zero sums
+may constrain coefficient degree is appropriately bounded. I have no
+independent priority assessment. Audience and charter comparison awaits
+calibration.
+
+** Correctness, provisional
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205d5542c226
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+I found no apparent mathematical blocker in the exposition. In particular
+the argument does address the risk that a remainder could vanish to all
+algebraic orders without vanishing identically. The polynomial bound for
+the right inverse in Lemma 3.2 and the explicit restriction to formal
+substitution at the start of §4 matter here. I did not independently verify
+references or perform a technical proof audit.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205c9b447507
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+Structure 9/10, with the theorem high on p. 2 and the opening case
+returning twice. Spine 9, since the proof answers the same question as
+the example. Clarity 8, with a local slowdown entering §3.2. Elegance 9,
+especially the recovery of individual sign changes in (8). Precision of
+expression 8, with “physical solution” slightly opaque. Surprise and
+delight 9, for the vanished coefficient alongside the compulsory doubled
+root. Rhythm 8, with the densest transition from the derivative rows to
+the closed kernel. Economy 9, including a short treatment of earlier
+results and no duplicate roadmap. These scores concern the manuscript
+alone.
+
+** Passages to preserve
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205b46f3b505
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+Keep the first paragraph, the two bold tens on p. 2, and Figure 1 beside
+Proposition 3.3. The reader first sees a coincidence, then sees what
+distinguishes the two occurrences. Keep the paragraph beginning “It remains
+to rule out a nonzero remainder” and the distance estimate. Together they
+identify and resolve the exact difficulty. Keep the final 0, 2/3 row and
+the return to x−100. The numerical ending does more than a summary could.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-205a822698c8
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+No major revision requested. In order of value:
+
+1. Minor, §§3.2–3.3, pp. 4–5. The purpose of the arbitrary rational row
+   b becomes fully apparent near the end of Proposition 3.3. A recurrence
+   reader must carry V_b through the densest page before seeing the payoff.
+   Move forward the observation that applying a candidate annihilator to
+   the undifferentiated row of Φ gives a row bΦ, so even one solution puts
+   a vector in V_b. Keep the final inference about b=0 where it is. Avoid
+   duplicating the proof or implying that frequency separation alone
+   isolates columns.
+2. Minor, “Why multiplicities survive,” p. 2. “Physical solution” briefly
+   suggests an additional selection principle. Identify it directly as
+   the particular Bessel product representing the walk. Retain the
+   distinction between that single product and the entire family of modes.
+3. Optional, §2, p. 3. In the last paragraph, “starting at m” refers to
+   the state index while the first scalar coefficient corresponds to M_{m+1}.
+   Spell out the first and last scalar indices instead. This avoids an
+   unnecessary check of the factorial ratio. Preserve the eventual shift
+   translation.
+
+** Opening architecture and recommendation
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-2059b77efb8f
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+Keep the existing one-paragraph opening. Give the two reversal choices,
+separate their endpoints with the one-unit perturbation and ask whether
+the coincidence saves width for the random walk. Definitions and the
+precise theorem can follow as they do now. *Accept with minor editorial
+changes*, subject to technical review. The example, proof and ending
+reinforce one another unusually well. The short orientation at V_b would
+improve the reader’s route. I see no case for further restructuring or
+expansion.
+
+* Calibrated report on the same revision
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-2058b0ed1036
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+** Evidence and intended reader
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-2057ae945997
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+The [[file:../C1479/phasor-recurrences.org][C1479 brief]] specifies enumerative combinatorialists who know generating
+functions and linear differential equations. I gave random walk readers
+more prominence on first reading than the brief does. The manuscript
+nevertheless supplies the combinatorial object in (1) and the exact
+recurrence class in (2) on the first page. The title leads with the
+quantity to minimize. It leaves collisions implicit, while the abstract
+and first heading make the question immediate. I would keep that division
+of work. The Bessel product needs no prior acquaintance with monodromy
+because Lemma 3.1 computes what the loop does.
+
+I compared the [[file:../C1449/2026-12-12-width-audit.md][width audit]], lines 15–19 and source register, with selected
+passages in the three cached text extractions below. These are local
+checks of terminology and framing, without a priority verdict or an
+independent check of the cited proofs.
+
+- Verrill, arXiv:math/0407327, Corollary 6 and the note following Remark 7,
+  lines 1078–86, counts terms and relates possible drops to parameter
+  relations. The paper's separation of extreme shifts from support size
+  therefore earns its space. In “Earlier results” the existing reference
+  to §4.2 could identify Example 15 and its zero-sum drop specifically.
+  This optional refinement makes the comparison sharper without implying
+  an earlier general minimality result.
+- Borwein, Straub, Wan and Zudilin, 10.4153/CJM-2011-079-2, §2.1, lines
+  311–15 and 344–51, pass from even walk moments to recurrence order
+  and the highest-degree polynomial in the shift. The definition
+  of p in running text on p. 1 and the unit-step product on p. 2 let
+  this reader match conventions without introducing a second shift variable.
+- Dumitraşcu and Suciu, arXiv:2607.25160, §6, lines 1223–29, tie minimal
+  width to the count of true finite nonzero singularities. This makes
+  the two tens a particularly good reason to read on. The p. 2 discussion
+  acknowledges equal-step minimality before the proof begins. Moving it
+  before the initial question would delay the strongest example.
+
+The statements agree in scope with [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §1 A and C]] and the delayed
+coefficient in §6. The [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][elimination table and factors]], lines 13–15 and
+39–42, match both examples. I inspected the [[file:../C1479/examples.org][example plan]], lines 177–80.
+I did not replay computations, review a separate visual companion or
+inspect later manuscript changes. The mathematical argument stands on
+its own. The remaining five elimination examples can stay private.
+
+** Editorial judgment after calibration
+:PROPERTIES:
+:ID: org:01a26e2c-c626-7083-867c-2056d96db2db
+:ADDED: [2026-12-12 Sat 23:52]
+:END:
+
+- Correctness-essential explanation includes the all-orders remainder
+  argument, the distinct increments in (8), the formal rotation, and
+  the distinction between q_0 and the positive multiplicities. Keep each.
+- Audience-essential explanation includes the parity rank and why one
+  regular product gives a nonzero vector in V_b. The latter is the best
+  place to spend one sentence, as in cold comment 1. Check that the reader
+  can identify the annihilator's role before the kernel estimate.
+- Adjacent-reader help consists of the angle average and the two highlighted
+  tens. The caption tells a reader exactly which moves distinguish them.
+  Retain the example through the last coefficient. Cold comment 2 removes
+  unexplained vocabulary without adding a gloss.
+- Redundant anticipatory defense would include a runtime disclaimer, a
+  second proof map or a survey of regularity at zero. None is needed.
+  The brief envisioned parity at the end. Keeping it first gives the
+  reader a concrete D-dimensional system before the change of basis and
+  allows the cancellation to close the paper. The lower bound still leads
+  the explanation in §1. I would keep this order.
+
+The scores and recommendation stand. The managing editor can check the
+optional index clarification by matching m+1 through m+r+1 with the
+factorial normalization in §2. There is no further literary revision
+needed beyond the local comments above.
