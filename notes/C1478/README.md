@@ -43,11 +43,11 @@ How can a coarse interval determine an exact value? This private [visual guide](
 
 <a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 5. One circuit exchanges the two hypergeometric arguments. The two specializations give multiples twelve and six of their respective torus periods.](visual_proof/pages/page-6.png)](visual_proof/five.pdf)
+[![Plate 5. One circuit exchanges the two hypergeometric arguments. The minus and plus models give multiples twelve and six of their respective torus periods.](visual_proof/pages/page-6.png)](visual_proof/five.pdf)
 
 <a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-[![Plate 6. The two algebraic squared quotients agree. At a double root the maximum of two bounds stays above or at minus half the valuation of two.](visual_proof/pages/page-7.png)](visual_proof/five.pdf)
+[![Plate 6. Negating the square root of six over the rationals exchanges the two models and preserves their squared quotient. At a double root the maximum of two bounds stays above or at minus half the valuation of two.](visual_proof/pages/page-7.png)](visual_proof/five.pdf)
 
 <a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 

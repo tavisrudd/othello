@@ -364,6 +364,9 @@ is $P=(2\pi i)^2 F(\xi)^2$ by a double residue.
  \foreach \x/\v in {3.22/{\xi},8.78/{1-\xi}}{
   \fill[red] (\x,4.19) circle (2.6pt);
   \node[red] at (\x,3.46) {$\v$};}
+ \node at (.94,2.29) {model};
+ \node[blue] at (.94,1.39) {$-$};
+ \node[blue] at (.94,.54) {$+$};
  \node[anchor=east] at (3.31,2.29) {$\tau$};
  \node at (5.32,2.29) {$\displaystyle \int_{\delta'}\Omega/P$};
  \node at (8.95,2.29) {square-12 vector};
@@ -378,14 +381,15 @@ Set $\tau=iF(1-\xi)/(\sqrt3 F(\xi))$.
 The period ratio $F(1-\xi)^2/F(\xi)^2$ equals $-3\tau^2$.}
 \vspace{7pt}
 
-For the specializations of §5 multiply the middle column by the
-coefficient of $\delta'$ and add the coefficient of $\delta$.
-These are the two periods in units of $P$ on the respective surfaces.
+Section 5 proves that each listed vector belongs to its model's
+transcendental lattice. To find its period in units of $P$, multiply
+the ratio in the third column by the coefficient of $\delta'$ and
+add the coefficient of $\delta$.
 \end{panel}
 \takeaway{The square-12 vectors have periods $12P$ and $6P$ in their own models. The factor of two matters.}
 
 \plate{6}{THE SCALE}{What can we conjugate?}
-{The two specializations are conjugate over $\mathbb Q(\sqrt6)$. Both are isomorphic to $Y$ by the classification of singular K3 surfaces.}
+{Over $\mathbb Q$, the automorphism $\sqrt6\mapsto-\sqrt6$ exchanges the two models. The singular K3 classification in §5 identifies both with $Y$ over $\overline{\mathbb Q}$.}
 \begin{panel}
 \sub{Compare the same real axis}{from the paper}
 Write $f_\pm^*\omega_Y=\rho_\pm\Omega_\pm$ for the pullback
@@ -409,9 +413,11 @@ $T_*=4kK(k)^2/15$. Here $K$ is the complete elliptic integral of
 the first kind with modulus $k=\sqrt2-1$.}
 \vspace{8pt}
 
-Conjugate the algebraic isomorphism and its differential factor.
-The two outer quotients agree for every choice of isomorphism.
-Hence every conjugation fixes their common value $R$.
+Section 3 gives $Y$ over $\mathbb Q$ by $y^2=x(x^2+Ax+B)$ with
+$A,B\in\mathbb Q[u]$ and $\omega_Y=du\wedge dx/(4y)$.
+Every Galois automorphism fixes this form. It carries $f_-$ to an
+isomorphism on one of the two models. Both give the same squared
+quotient $R$, independent of the choice of isomorphism.
 \end{panel}\hfill
 \begin{panel}
 \sub{Estimate the differential}{local argument}
