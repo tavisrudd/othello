@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1535
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks for a broad Halpern et al. pass alongside C1534, including Pearl beyond control.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270b0-2b8c-70b9-8d41-fd821e41613b
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 11:35]
+  Note: Test portfolio results against knowledge, computational information, causal identification and counterfactuals.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1535 — Compare knowledge, computation and causal intervention across the research portfolio
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270b0-2b8c-70b9-8d41-fd8150e74566
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Compare knowledge, computation and causal intervention across the research portfolio
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270b0-2b8c-70b9-8d41-fd80a2dba167
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Private reports in notes/C1535/. Start with [[file:../C1532/sources.org][decision under uncertainty]] and [[file:../C1534/index.org][active inference]]. No public changes.
+
+* TODO Compare knowledge, computation and causal intervention across the research portfolio
+:PROPERTIES:
+:ID: org:01a270b0-2b8c-70b9-8d41-fd7f050dcec7
+:ADDED: [2026-12-13 Sun 11:35]
+:END:
+
+Compare knowledge under resource constraints, intervention and
+counterfactual attribution across existing results. Give a decision
+example, a falsifiable boundary and a ranked research recommendation.
+Distinguish imported principles from private deductions.
