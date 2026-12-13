@@ -148,17 +148,13 @@ prefix, independently of the representatives used for its entries.
 Induction gives the full lift.
 \end{proof}
 
-The conversion uses just the requested raw record and the known
-prefix. We can cache that record for every later digit. Any change
-of basis used to select lines acts on the resulting first-order
-problem. We restore the original frame before updating the columns.
-This avoids assuming a linear transformation law for raw records.
+Cache each raw reply for all later digits. Apply a change of basis
+only to the first-order problem derived from the reply and the
+known prefix. Restore the original frame before updating the columns.
 
-With access to the whole table one can also test the promise.
-Reject a failed decode or inconsistent solve. Otherwise recompute
-the records and count disagreements on every originally observed
-line, including temporary erasures. Accept precisely when the
-strict bound holds. The induction proves that a qualifying lift
-survives this procedure. Two such lifts with $e$ and $e'$ errors
-could differ on at most $s+e+e'<D$ lines, so acceptance identifies
-the unique lift within the tested radius.
+To test the promise with the full table, reject a failed decode
+or inconsistent solve. Otherwise recompute the records on every
+originally observed line, including temporary erasures, and check
+\eqref{eq:promise}. By induction any qualifying lift passes. Two
+such lifts with $e$ and $e'$ errors would differ on at most
+$s+e+e'<D$ lines, proving uniqueness.
