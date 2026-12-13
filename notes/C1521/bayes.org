@@ -1,0 +1,392 @@
+#+title: C1521 · Faster Bayesian and variational calculations
+#+date: 2026-12-13
+
+Private research note. A calculation below extends [[file:../C1485/2026-12-13-proof.org::*One covariance action and its lift][C1485]]. It needs
+independent proof review. The comparisons count operations. No run,
+priority claim or change to a release follows.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd85933ce22
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+1. Test natural gradients for a random set of exactly m items. Once we
+   can multiply by its Fisher matrix, marginal variances suffice to
+   precondition a solve to condition number at most 12. This also works
+   with damping. For a few Gaussian aggregate observations, we can
+   compute the whole variational objective and gradient without sampling.
+   A direct algebraic solve below gives a second route for exact inputs.
+2. Use [[file:../C1493/proof.org::*Exact output tests][C1493]] on a tied hidden-state model to speed up repeated
+   likelihoods and collapsed variational inference. Require a small
+   quotient that survives parameter changes.
+3. Use [[file:../C1497/proof.org::*Long intervals and finite-precision reuse][C1497]] on repeated noise-variance queries for a fixed Gaussian
+   model. Pursue this only when accurate scalar solves already exist
+   and the caller cannot cheaply reuse the matrix.
+
+* 1 · A uniformly conditioned Fisher solve
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd75c83e426
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+Choose a subset of size \(0<m<n\) with probability proportional to the
+product of its positive weights \(b_i=\exp\eta_i\). Write X for its
+indicator vector, \(Z=e_m(b)\) for the normalizer, \(\mu=EX\),
+\(C=\operatorname{Cov}(X)=\nabla^2_\eta\log Z\),
+\(d_i=\mu_i(1-\mu_i)>0,\ D=\operatorname{diag}(d),\ T=\sum_i d_i\).
+Only log-weight contrasts matter. Put \(M=D-dd^\top/T\). I get
+\[
+                 \tfrac16 M\ \preceq\ C\ \preceq\ 2 M .             \tag{1}
+\]
+Equivalently the nonzero spectrum of \(D^{-1/2}CD^{-1/2}\) lies
+in \([1/6,2]\). Ties are allowed. The constants are convenient bounds.
+The proof uses the binary support and product weights, both essential
+to the argument. C1485 also covers other base laws.
+
+** Proof · when many coordinates fluctuate
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd69f4e9390
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+For \(i\ne j\) write \(P_{ab}=\Pr(X_i=a,X_j=b)\). Delete i and j,
+let \(E_r\) denote the remaining elementary symmetric polynomial
+(zero outside its range), and put \(r=m-1\). Draw two independent
+size-r sets from those remaining weights. Let K be half the size
+of their symmetric difference. Then
+\[
+ \frac{E_{r-1}E_{r+1}}{E_r^2}=E\frac{K}{K+1},\qquad
+ w_{ij}:=-C_{ij}=P_{10}P_{01}-P_{00}P_{11}
+                 =P_{10}P_{01}\,E\frac1{K+1}.
+\]
+Indeed, fixing intersection and union fixes the monomial in the
+product. For K=k, there are \(\binom{2k}{k}\) ordered equal-size
+splits and \(\binom{2k}{k-1}\) unequal ones. The second identity
+follows from \(P_{10}=b_i E_r/Z,\ P_{01}=b_j E_r/Z,\)
+\(P_{00}=E_{r+1}/Z,\ P_{11}=b_i b_j E_{r-1}/Z\).
+
+Thus \(w_{ij}\ge0\), so \(P_{10}\ge\mu_i(1-\mu_j)\) and likewise
+for \(P_{01}\). To bound \(EK\), write \(\nu_\ell(s)\) for a
+remaining item's inclusion probability at size s. This is increasing
+in s. Its odds are \(b_\ell E^{-\ell}_{s-1}/E^{-\ell}_s\), where
+the superscript deletes that item too. The counting identity just
+proved gives log-concavity of this shorter sequence, with the endpoint
+probabilities zero and one. Hence the L1 distance between inclusion
+vectors at adjacent sizes is one, by their sums.
+
+The original means on the remaining items mix sizes \(r+1,r,r-1\)
+with probabilities \(P_{00},P_{10}+P_{01},P_{11}\), omitting impossible
+sizes. Their L1 distance to \(\nu(r)\) is at most \(P_{00}+P_{11}\le1\).
+Since \(u(1-u)\) is 1-Lipschitz on [0,1],
+\[
+ EK=\sum_\ell \nu_\ell(r)(1-\nu_\ell(r))\le T+1,\qquad
+ w_{ij}\ge d_i d_j/(T+2)
+\]
+by Jensen's inequality. Now \(C\mathbf1=0\), so C is the graph
+Laplacian with edge weights w and vertex degrees d. Summing over
+unordered pairs yields
+\[
+ x^\top Cx=\sum_{i<j}w_{ij}(x_i-x_j)^2
+       \ge \frac{T}{T+2}\,x^\top Mx,\qquad
+ x^\top Mx=\min_c\sum_i d_i(x_i-c)^2 .
+\]
+This gives the lower bound for \(T\ge 2/5\). At every T, centering x
+at the minimizing c and using \((u-v)^2\le2u^2+2v^2\) gives the upper
+bound in (1).
+
+** Proof · near a single subset
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd56e9e30e9
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+Let H contain the m largest means, L its complement,
+\(t=\sum_{i\in L}\mu_i=\sum_{j\in H}(1-\mu_j)\) and
+\(q=\Pr(X=\mathbf1_H)\). Then \(q\ge1-t\) by the union bound and
+\(t\le T\) because \(\sum_i\mu_i^2\le\sum_{j\in H}\mu_j\).
+Indeed the top m maximize the scalar product with \(\mu\) over
+vectors in the unit cube summing to m.
+
+For \(i\in L,\ j\in H\), the single swap replacing j by i has
+probability \(q b_i/b_j\). Put \(A=\sum_L b_i,\ B=\sum_H b_j^{-1}\).
+Then \(t\ge qAB\) by counting these swaps. Also
+\(\mu_i\le b_i B\) and \(1-\mu_j\le A/b_j\). For the first inequality,
+when i is present some j is missing, and the probability of each such
+pair is \(b_i/b_j\) times the reverse probability. The second uses
+the same argument with j fixed.
+
+In \(\tfrac12 E[(x^\top(X-X'))^2]\) for two independent copies,
+keep only pairs consisting of H and a single swap, in both orders.
+This bounds the total energy below by
+\[
+ q^2\sum_{L,H}(b_i/b_j)(x_i-x_j)^2
+ \ \ge\ \frac{q^3}{t}\sum_{L,H}\mu_i(1-\mu_j)(x_i-x_j)^2 .
+\]
+The weights on each side sum to t. The last sum divided by t
+equals the two within-side weighted sums of squares about their
+own means plus t times the squared difference of the means.
+Centering both sides together would charge only \(t/2\) times that
+squared difference. Each vertex weight dominates \(d_i\), so this
+expression is at least \(x^\top Mx\). For \(T<2/5\),
+\(q^3\ge(1-T)^3>1/6\), proving (1).
+
+** Cost and residual certificate
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd4110f7a22
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+For \(A_\lambda=C+\lambda I,\ \lambda\ge0\), precondition with
+\(B_\lambda=M+\lambda I\). Adding the same positive term preserves
+(1). At zero damping work modulo constants with a zero-sum right
+side g. One solution to \(Mx=g\) is \(x_i=g_i/d_i\). At positive
+damping use diagonal inversion and a rank-one correction, with
+denominator \(\lambda\sum_i d_i/(d_i+\lambda)\) when the correction
+is written as \( (D+\lambda I)^{-1}dd^\top(D+\lambda I)^{-1}\)
+divided by that denominator. Either application costs linear work.
+
+For residual \(r=g-A_\lambda x\), squared solution error in the
+\(A_\lambda\) norm lies between \(\tfrac12 r^\top B_\lambda^{-1}r\)
+and \(6r^\top B_\lambda^{-1}r\), using the quotient convention above.
+In exact arithmetic even the step \(x\gets x+(12/13)B_\lambda^{-1}r\)
+leaves at most \(11/13\) of the old error in that norm, by (1).
+Use preconditioned conjugate gradients in the test. This gives
+\(O(\log(1/\epsilon))\) products for relative energy error \(\epsilon\),
+independently of n, m and the weight spread. [[file:../C1485/2026-12-13-proof.org::*Model and outputs][C1485]] with \(F(z)=1+z\)
+supplies the products in \(\widetilde O(n+m)\) arithmetic each.
+The combined bound counts field operations. Very small d, roundoff
+in the products and a growing denominator can dominate actual costs.
+
+** Different capacities without expanding the population
+:PROPERTIES:
+:ID: org:01a27000-c7d0-7605-baf9-e2e76531291f
+:ADDED: [2026-12-13 Sun 08:23]
+:END:
+
+For positive integer capacities \(r_i\), use counts with probability
+proportional to \(\prod_i\binom{r_i}{k_i} b_i^{k_i}\) on
+\(\sum_i k_i=m,\ 0<m<\sum_i r_i\). Each count is a sum of \(r_i\)
+binary indicators with common weight. Substitute a vector constant
+in each group into both quadratic forms in (1). The same comparison
+holds for the count covariance, with
+\[
+             d_i=\mu_i(1-\mu_i/r_i),\qquad \mu_i=E K_i .
+\]
+This quantity sums the individual variances. Using the variance of
+the group total would give a different preconditioner.
+
+Let \(G(z)=\prod_i(1+b_i z)^{r_i}\). Form
+\(G'/G=\sum_i r_i b_i/(1+b_i z)\) by a balanced rational sum.
+Truncate through degree \(m-1\), integrate and exponentiate as a
+formal series. The mean is \(r_i\sum_{j=1}^m(-1)^{j-1}b_i^j
+[z^{m-j}]G/[z^m]G\), one polynomial at every score. Multipoint
+evaluation and the same directional derivatives therefore use
+\(\widetilde O(n+m)\) field operations for n groups. This assumes
+characteristic zero, fast series arithmetic and priced input of
+capacities separately. It avoids an explicit list of all the units.
+
+** A workload with an exact variational objective
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd3c5bc4bd3
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+Suppose m of n sources are active, the prior is the same set family
+with log weights h, and the observed aggregates are
+\(y_a=u_a^\top X+\mathcal N(0,\sigma^2)\) independently given X.
+Use the set law above for \(q_\eta\). Up to constants fixed in \(\eta\)
+the evidence lower bound is
+\[
+ \log Z+(h-\eta)^\top\mu
+ -\frac1{2\sigma^2}\sum_a
+      \left[(u_a^\top\mu-y_a)^2+u_a^\top C u_a\right].
+\]
+Its gradient is
+\[
+ C(h-\eta)-\frac1{\sigma^2}\sum_a
+ \left[(u_a^\top\mu-y_a)Cu_a+\tfrac12\partial_{u_a}^2\mu\right].
+\]
+The third derivative of \(\log Z\) is symmetric. Evaluate the mean
+circuit at \(b_i(1+t u_{ai}+t^2u_{ai}^2/2)\) modulo \(t^3\).
+The linear coefficient gives \(Cu_a\) and twice the quadratic
+coefficient gives \(\partial_{u_a}^2\mu\). This is C1485's moving
+evaluation point calculation with one more coefficient. Division
+uses the invertible constant normalizer. For s dense readings this
+costs \(\widetilde O((s+1)n)\) arithmetic, then one solve for the
+natural gradient. With an affine log likelihood the posterior is an
+exact tilt and the solve is unnecessary. A diagonal quadratic is
+affine on binary inputs too. Correlated observations require whitening
+or a priced factorization. The variational family generally misses
+posterior interactions.
+
+** Comparisons that could end the project
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd2bac149e2
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+- In the binary case a balanced product tree for \(\prod(1+b_i z)\)
+  and reverse differentiation with the same jets already match the
+  asymptotic product cost. Compare it and a positive coefficient
+  recurrence costing \(O(n\min(m,n-m))\) per sweep. Complementing a
+  subset inverts the weights. For small m the recurrence can win.
+- Give every solver the same fastest accurate products and cached means.
+  Compare projected unscaled CG, ordinary diagonal preconditioning,
+  the rank-one correction at positive damping and dense factorization
+  where viable. At zero damping projected diagonal scaling already
+  implements our method. A guarantee for that baseline is valuable,
+  but there is no implementation advantage over an identical solver.
+  The unscaled quotient condition number can exceed any fixed bound
+  since testing centered coordinate vectors gives ratio
+  \(d_{\max}/d_{\min}\). This alone gives no iteration lower bound.
+- Try \(m=1\) as a closed-form control, then rare, half-full and
+  nearly full sets. Include exact ties, almost ties, one rare item
+  and a nearly deterministic top m. Use small full enumeration of
+  C and the objective as a reference, then track time and memory to
+  a common true residual and final bound value, including preparation.
+  Compare stochastic gradients at matched objective accuracy and a
+  generic optimizer on the exact same objective. Stop if the required
+  safe precision, observation count or fit quality erases the gain.
+
+** A direct alternative for many right sides
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd1d3724c8c
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+There is also a quasi-linear field-operation solve. Put
+\(p_i=b_i(1-\mu_i),\ D_b=\operatorname{diag}(b)\).
+Since \(b_iP_{01}=b_jP_{10}\),
+\[
+                D_b C-C D_b=p\mu^\top-\mu p^\top .
+\]
+For distinct scores this determines all off-diagonal entries.
+At zero damping pin one coordinate and delete that row and column.
+At positive damping retain all coordinates. Both give positive
+definite matrices with the same displacement formula on retained
+indices, now denoting the two generators by p and v.
+
+Split into halves \(\left(\begin{smallmatrix}A&B\\ B^\top&E\end{smallmatrix}\right)\).
+Factor A recursively. Compute \(x=A^{-1}p_1,\ y=A^{-1}v_1\) and
+\(p'=p_2-B^\top x,\ v'=v_2-B^\top y\). Then \(Z_*=A^{-1}B\)
+satisfies
+\[
+ D_1 Z_*-Z_* D_2=x(v')^\top-y(p')^\top,\qquad
+ S=E-B^\top Z_*,\quad D_2S-SD_2=p'(v')^\top-v'(p')^\top ,
+\]
+where \(D_1,D_2\) split the score diagonal. These follow by multiplying
+the first displacement equation through the block elimination.
+To obtain the diagonal of S subtract the columnwise dot products
+of B and \(Z_*\) from the diagonal of E. Each of the four expanded
+terms uses a sum with kernel \(1/(b_i-b_j)^2\). Recurse on S.
+
+The two triangular steps in a solve subtract \(Z_*^\top g_1\)
+from \(g_2\) before solving the two diagonal blocks, and subtract
+\(Z_*\) times the second solution from the first afterwards.
+Both kernels, simple and squared, cost quasi-linear arithmetic per
+block. Combine \(\sum_i a_i/(z-b_i)\) by balanced numerator and
+denominator products, differentiate for the squared kernel, and
+evaluate on the disjoint opposite set by polynomial remainder trees.
+Summing solve costs over levels and doing two extra solves per factor
+node still costs \(\widetilde O(n)\) arithmetic for factorization
+and for each solve. Near collisions may require prohibitive precision.
+
+For exact ties split into within-group contrasts and group constants.
+On each nontrivial group G the contrast eigenvalue is \(d_i-C_{ij}\)
+for distinct i,j in G by exchangeability. Aggregate C by summing
+each rectangular group block. The displacement formula survives
+with grouped sums of p and \(\mu\). Get the aggregate diagonal from
+zero row sums, using the same simple kernel, hence recover
+\(C_{ij}=(C_{GG}/|G|-d_i)/(|G|-1)\) within G, where \(C_{GG}\)
+denotes the aggregate entry. Sum the right side over each group,
+add \(\lambda|G|\) to each aggregate diagonal for damping and add
+\(\lambda\) to each contrast eigenvalue. Pin a whole group value if
+undamped. Contrast solves retain even unequal right sides within a tie.
+
+Hand check at \(m=2,\ b=(1,1,2,3)\). Here \(Z=17,\ 17\mu=(6,6,10,12)\).
+The first contrast eigenvalue is \(5/17\). The pinned two-group
+principal block after aggregating the tie and pinning the last score
+is \(\left(\begin{smallmatrix}94&-52\\-52&70\end{smallmatrix}\right)/289\).
+The solution \((2,0,-1,0)\) gives \(289g=(158,-12,-122,-24)\).
+The first two entries of g differ even though the scores coincide.
+
+* 2 · Hidden paths in a parameter posterior
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fd09b8f9ccb
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+For each parameter \(\theta\), let \(A_e\) be the state transition
+weighted by observed event e, and P a fixed block indicator. When
+\(A_eP=PB_e\) throughout the parameter domain, initial row \(\alpha\)
+gives likelihood \(\alpha P B_{e_1}\cdots B_{e_t}\mathbf1\).
+[[file:../C1493/proof.org::*Exact output tests][C1493]] also gives a weaker likelihood-only test using the span
+of all word columns. Either likelihood equality survives integration
+and differentiation wherever defined. A posterior over \(\theta\)
+therefore uses the reduced likelihood. For variational
+\(q(\theta)p(\text{path}\mid\theta,\text{events})\) the hidden factors
+cancel in the objective. Only the stronger test here guarantees the
+block path law. A normalized state filter alone can discard evidence.
+
+For n states and k blocks, compare dense forward costs \(O(tn^2)\)
+and \(O(tk^2)\) per parameter, plus initial aggregation and quotient
+construction. The supplied-partition row check costs \(O(|E|n^2)\)
+per fully instantiated model. Prefer a symbolic identity and directly
+assembled B. Compare the fastest sparse, factored, minimized or
+already aggregated likelihood on the same family. Replay the
+[[file:../C1493/replay/2026-12-13-control.org][24-state control]], vary every free parameter and break one tie.
+Reject an unchecked pointwise quotient, a required within-block query
+or a model whose setup consumes the savings.
+
+* 3 · A scalar service for a Gaussian noise parameter
+:PROPERTIES:
+:ID: org:01a26fff-e98d-771b-a3a7-4fcfcac8d344
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+Fix \(K\succeq0\), \(y\in\mathbb R^n\), \(R_g=(K+gI)^{-1}\),
+and observe \(y\sim\mathcal N(0,K+gI)\). For \(a\le g\le b,\ a>0\),
+the log likelihood up to a g-independent constant is
+\[
+ -\tfrac12\left[y^\top R_g y+\int_a^g\operatorname{tr}R_t\,dt\right].
+\]
+Diagonalizing K shows both scalar functions are positive Stieltjes
+transforms, omitting the first at \(y=0\). [[file:../C1497/proof.org::*Long intervals and finite-precision reuse][C1497's polynomial panels]]
+use \(O((1+\log(b/a))\log(1/\epsilon))\) scalar settings for
+relative error \(\epsilon\le1/2\). Use its stated extra precision
+for the readings. Integrate each interpolant exactly and store prefix
+integrals. A query takes \(O(\log(1/\epsilon))\) arithmetic after
+locating its panel. The uniform log error is at most
+\(\delta=\epsilon(\|y\|^2/a+n\log(b/a))/2\). For a fixed prior on
+this interval, normalized posterior density ratios stay between
+\(\exp(-2\delta)\) and \(\exp(2\delta)\) on common support.
+Absolute evidence still needs the determinant anchor.
+
+Compare with one eigendecomposition and cached coordinates, shifted
+Krylov solves and any existing low-rank or sparse factorization.
+A stochastic trace estimate needs its own simultaneous error control.
+Reject if the precision demanded by n, setup time, varying K or cheap
+matrix reuse kills the saving. The general positive-measure lower
+bound gives no lower bound for this fixed K.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27000-c7d0-7605-baf9-e2e64bc47d17
+:ADDED: [2026-12-13 Sun 08:23]
+:END:
+
+- Settled in the argument above, pending review. Extreme scores can
+  make the unscaled Fisher matrix arbitrarily ill-conditioned. In
+  scaled coordinates the difficult case is small total variance,
+  where the single-swap comparison supplies the missing bound.
+  Grouping transfers it even to unequal capacities.
+- Open. Is 12 remotely sharp? Uniform scores give normalized nonzero
+  eigenvalue \(n/(n-1)\) by exchangeability and trace n. For two
+  items this gives 2, so the upper endpoint is attained. The proposed
+  use does not depend on improving the lower endpoint.
+- Open. A finite precision advantage requires the matched residual
+  and objective comparisons above. An inaccurate tiny variance can
+  invalidate the certificate. No timing, benchmark or priority
+  conclusion is available. The first independent check should try
+  to break (1), especially the small-T comparison, before coding.
