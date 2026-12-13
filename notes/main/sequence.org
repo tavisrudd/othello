@@ -105,8 +105,11 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Resume [[file:../C1511/index.org][C1511]] with [[file:../C1501/brief.org][radial-moment-inversion]]. Lead with the general
-identifiability question under unknown noise. The receiver is an instance.
+Next approved manuscript · [[file:../C1515/index.org][C1515 balanced-trace-decoding]] with the
+[[file:../C1504/brief.org][general recovery brief]]. Preserve the separate discovery order above.
+The [[file:../C1511/radial-moment-inversion.pdf][radial-moment-inversion manuscript]] passed [[file:../C1511/2026-12-13-review.org][C1511 private review]].
+Use the [[file:../C1501/visual_proof/radial.pdf][interior guide]] at threshold one and the [[file:../C1511/direct.org][algebraic example]]
+at 1/2. C1480 owns local export.
 The [[file:../C1510/private-multisampling.pdf][private-multisampling manuscript]] and [[file:../C1510/private-multisampling/visual_proof/simulation.pdf][seven-plate guide]] passed
 [[file:../C1510/2026-12-13-multi-review.org][private review]]. Keep the [[file:../C1510/2026-12-13-high-accuracy.org][high-accuracy extension]] separate.
 The [[file:../C1510/ordered-reconstruction.pdf][ordered-reconstruction manuscript]] and [[file:../C1510/visual_proof/ordered.pdf][seven-plate guide]] passed

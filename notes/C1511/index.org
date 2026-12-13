@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1511
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -25,6 +25,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-13 Sun 13:45]
   Note: Begin approved assembly. Lead with general theory of identifiability under unknown broadening.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 13:54]
+  Note: Private assembly at 735689386 passed cold and calibrated mathematical and literary reviews plus clean replay. C1480 owns local export.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -52,10 +56,15 @@ Can a receiver detect a third signal path when the noise itself is unknown?
 
 Private work in notes/C1511/. Target =radial-moment-inversion=. Carry forward the linked decisions. Tavis approved the general theory and algorithm scope on 13 December 2026 for drafting under papers/radial-moment-inversion/. Opus owns implementation and timing.
 
-* TODO Develop radial-moment-inversion for unknown noise
+* DONE Develop radial-moment-inversion for unknown noise
 :PROPERTIES:
 :ID: org:01a26fd0-99b4-72eb-af44-c23d082fab12
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 13:54] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Open with two fits agreeing through five readings. Distinguish the two example thresholds and verify the sixth-reading gap. Separate sharpness for two through seven paths from all-size sufficiency and population moments from measured data.
@@ -143,3 +152,14 @@ and optimal pair-testing cost.
 :END:
 
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+
+* Assembled manuscript · 13 December 2026
+:PROPERTIES:
+:ID: org:01a2712f-a2cc-7093-8ab1-b0c334c04259
+:ADDED: [2026-12-13 Sun 13:54]
+:END:
+
+[[file:radial-moment-inversion.pdf][radial-moment-inversion]] at 735689386 · [[file:2026-12-13-review.org][evidence, two cold reads, calibration, revisions and replay]].
+The approved general question leads. [[file:../C1480/index.org][C1480]] owns public packaging.
+The guide follows the interior pair at one. The manuscript and
+Opus example use the algebraic pair at 1/2.

@@ -1,0 +1,128 @@
+#+title: radial-moment-inversion · assembled proof and review · 13 December 2026
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a2712f-a2be-76cb-92bc-4b4ce9eba85a
+:ADDED: [2026-12-13 Sun 13:54]
+:END:
+
+[[file:radial-moment-inversion.pdf][Private manuscript]] · [[file:radial-moment-inversion.tex][master]] · [[file:../C1501/brief.org][approved brief]] · [[file:index.org::*Proposed change to the brief][approved extension]].
+The object of inference is an ordered list of squared lengths and
+the two ordered variances. The title and abstract address the
+general problem. The radio example gives one operational decision.
+
+1. [[file:coordinates.tex][Projection and worked ambiguity]] · [[file:../C1501/opus.org][Algebraic pair]], [[file:direct.org][sixth difference]] and
+   [[file:receiver.org][bounded statistic]]. The first five moments cannot distinguish the
+   two sides of 1/2. One sign suffices given the shortlist, at
+   population precision. The [[file:../C1501/visual_proof/radial.pdf][eight-plate guide]] follows a different
+   interior pair at threshold one. Keep its [[file:../C1501/guide.org][render checks]] and
+   [[file:../C1501/astra-guide.org][independent reading]]. Plates 2–3 establish a local obstruction.
+   Plates 4–8 explain why six moments rule out every competing
+   triple and how the uniform exponent arises. They make no claim
+   about adaptive readings or sample size.
+2. [[file:fold.tex][Theorem 1.2]] · [[file:../C1501/lower.org][Interior fold]] for every n ≥ 2. The two regular
+   branches justify both the adaptive and statistical lower bounds.
+   [[file:upper.tex][Theorem 1.1]] · [[file:../C1501/upper.org][Counting functions and octic contraction]] through
+   seven. Scaling two branches gives the sharp pairwise exponent.
+3. [[file:uniform.tex][General sufficient count]] · [[file:../C1501/uniform.org][Finite scale comparison]] also supplies
+   the root separation argument in [[file:inverse.tex][univariate inversion]]. [[file:../C1501/inverse.org][Candidate proof]].
+   At n ≥ 8 distinguish listing from identifying. A bound on list
+   size leaves the bit cost of isolating candidates open.
+4. [[file:settings.tex][Theorem 1.3 upper bound]] · [[file:settings.org][Fixed settings]] need uniform control
+   of differences, including near collisions. [[file:adaptive.tex][Lower bound]] · [[file:adaptive.org][Integral interpolation]] allows the initial parameter to precede all
+   deterministic choices. [[file:sampling.tex][Theorem 1.4]] · [[file:sampling.org][Sampling bounds]] compare the
+   two smoothed laws even with access to every observed radius.
+5. [[file:../C1501/comparison.org][Two partial channel sources]] and [[file:anchors.org][five partial primary checks]]
+   support comparisons only. The generic random-setting deduction
+   uses the rank charts and full-response separation proved here.
+   No claim of literature exhaustion or priority.
+
+* Demonstration and computation
+:PROPERTIES:
+:ID: org:01a2712f-a2be-76cb-92bc-4b4b4ffb8181
+:ADDED: [2026-12-13 Sun 13:54]
+:END:
+
+[[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]] belongs to Opus. Ask whether all three squared
+lengths exceed 1/2. Show the identical first five readings, then
+the sixth gap. Let a second view reveal the shortlist and show
+why one bounded sign works there. Increasing common isotropic
+noise preserves the exact sixth gap while suppressing the sign
+and making the empirical decision costly. Show precision and
+sample cost alongside any throughput number. Follow the paired
+Laguerre control in [[file:sampling.org][the sampling note]] for vectorization over draws.
+No timing, practical sampling guarantee or code change follows
+from the draft. All numerical endpoints are rational inequalities
+in the proof. No external computational run supports a theorem.
+
+* Review and disposition
+:PROPERTIES:
+:ID: org:01a2712f-a2be-76cb-92bc-4b4ae940109d
+:ADDED: [2026-12-13 Sun 13:54]
+:END:
+
+Two independent fresh Astra journal reads at 878984c19. Both
+recorded identity before reading the proofs, read the master and
+all nine inputs, then calibrated against the approved materials
+and comparison records. Mathematics used PDF text and pagination.
+Literary review inspected the PDF structure at contact-sheet scale.
+
+1. Mathematical recommendation · Accept. The independent referee
+   checked the moving derivative 130/11, nonzero next slope, octic
+   signs, real contractions including infinity, finite-scale margin,
+   multiplicity loss and the exceptional isotropic candidate. The
+   displaced contour, uniform interpolation and density comparison
+   support the measurement and risk claims. The fixed adversarial
+   input and the common exponent across experiments stood out.
+   The only preference was to fix unused rank-chart coordinates to
+   zero in the admissible set. Made explicit. On calibration the
+   referee also checked the new sixth-gap arithmetic and endpoints
+   independently. Neither referee assessed priority.
+2. Literary recommendation · Minor revision. Cold identification
+   matched the intended inverse-problems audience and general
+   headline. The reader remembered the one fixed adversary and
+   the density identity more readily than the receiver. Retain
+   those arguments and the short sign test. The abstract now
+   limits adaptive queries, separates the box hypotheses, and
+   distinguishes listing from unique recovery. The sign budget
+   now precedes the octic so six derivatives have a purpose.
+   Isolated the analytic chart check. Gave the receiver translation
+   once and standardized step terminology. Signposted §§5–6 as
+   support, with a route from §4 directly to §7. Kept the scale
+   lemma before the algorithm that needs it. End with sample risk.
+3. Revision 735689386 · Rechecked the abstract, theorem conditions,
+   worked calculation and reading order. All ten TeX files together
+   grew from 7928 to 8176 whitespace tokens. TeX Live 2025,
+   SOURCE_DATE_EPOCH=1797206400, three pdflatex passes from
+   notes/C1511 on radial-moment-inversion.tex with separate empty
+   output directory. A fresh repeat matched all PDF bytes. No
+   warnings or box diagnostics. Inspected the 19-page layout.
+   This completes the private manuscript review. C1480 owns the
+   public package, guide destination, mandatory text and export.
+   Carry this disposition forward only if the mathematics and
+   approved prose survive that integration unchanged.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2712f-a2be-76cb-92bc-4b497c44f356
+:ADDED: [2026-12-13 Sun 13:54]
+:END:
+
+- Settled · Why one sign when six moments are necessary? The
+  sign separates two prescribed alternatives, while a fixed
+  input can defeat every allowed five-query deterministic design
+  with a competitor depending on its queries. The different
+  quantifiers now appear in the abstract and the example.
+- Settled · Why does the gap survive common isotropic noise while
+  the receiver decision gets harder? The log gain is linear,
+  preserving the first disagreement, while the bounded response
+  carries an exponential attenuation. Added both mechanisms.
+- Open · Above seven the octic no longer supplies enough derivatives.
+  Try only the directions from nonnegative switch locations before
+  demanding all real directions. A uniform negative eigenvalue
+  after contraction would close the gap. Failure of a stronger
+  real-root test would not disprove uniqueness.
+- Open · The minimax exponent does not give the best constants
+  for the two specific candidates. Keep the single-pair bounds in
+  [[file:sampling.org][the sampling note]] separate. No additional incidental discovery
+  on the [[file:../main/discovery-track.org][lane log]] pass.
