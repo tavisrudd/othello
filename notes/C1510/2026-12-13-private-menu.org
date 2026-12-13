@@ -1,0 +1,79 @@
+#+title: C1510 · A menu limit on just one private output law · 13 December 2026
+
+* Apply the two converses together
+:PROPERTIES:
+:ID: org:01a27055-9936-7210-b0c5-049a1c31ffe1
+:ADDED: [2026-12-13 Sun 09:56]
+:END:
+
+Use the [[file:2026-12-13-radius.org][private sampling model]], with W=U/a tending to infinity,
+H=√(8 log W), K=U/H. The mechanism knows the input law. A row
+is the joint output law for one input. In a representation of
+one row, draw a discrete index and then draw independent batches
+conditionally on it. Use the bounded scores of the [[file:2026-12-13-menu.org][menu proof]].
+
+1. To reach at least (c−o(1))H/W worst overlap for fixed 0<c≤1,
+   every such representation of every row requires at least
+   (1−o(1))K components and (c−o(1))log₂ K bits of index entropy.
+   Both constants are attainable simultaneously.
+2. If even one row admits at most βK components for fixed 0<β<1,
+   optimal worst overlap is
+   \(W^{-((\beta+1/\beta)/2)^2+o(1)}\).
+   A common menu of that size for all rows suffices.
+
+No assumption of privacy for hidden indices is needed. Only event
+probabilities of the final joint output are compared.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27055-9936-7210-b0c5-04995ffb97ce
+:ADDED: [2026-12-13 Sun 09:56]
+:END:
+
+Take any reference row v. Repeat the separated-window construction
+with d=(log W)^(−1/4). The true miss is o(H/W) by the same
+exponential bound. Privacy gives each window probability at least
+(c−o(1))H/(aW)=(c−o(1))/K under v. Component displacement still
+costs O((dH)^(−2))=o(1). Apply the grouping and entropy argument.
+For attainment mix the boosted grid mechanism with a fixed product
+in proportions c and 1−c. Privacy is preserved, and each row has
+index entropy at most 1+c log₂ J for J∼K.
+
+For the hard budget use v with the short representation. Mark
+centers as in the menu proof with β<γ<1 and keep its A,B,D,η.
+The geometric estimates hold at any fixed multiple of H/√N
+because H/√U tends to zero. True miss is at most W^(−A²+o(1))
+as the second-moment tail still costs exp(−Ω(√U)). Product
+acceptance at an unmarked center is at most
+\(W^{-2BD+2BA+B^2+o(1)}\), with no error multiplying D.
+
+K can now be much larger than any power of W. Sum the tail in
+shells L+n≤D<L+n+1 for fixed L>1/γ and n≥0. The tent bound
+gives at most O(1+L+n) terms in each. The sum is bounded by
+\[
+ W^{-2BL+2BA+B^2+o(1)}
+ \sum_{n\ge0}O(1+L+n)W^{-2Bn}=o(W^{-B^2}).
+\]
+The bounded part contributes at most W^(−B²+o(1)). Average
+over Ω(K) unmarked centers and multiply by a using privacy.
+Since a/K=H/W this gives the claimed upper exponent as γ↓β.
+
+For attainment take J=⌊βK⌋ representatives with the same o(K)
+fine boundary allocation as in the privacy proof. Boost the
+chosen cell as there. Its weight p=a/(J−1+a)∼H/(βW) satisfies
+log(1/p)∼log W. The intermediate tilt argument applies with
+pQ in place of Q/J and log W in place of log U. The boundary
+overlap is at least (1−o(1))p. This proves the lower exponent.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27055-9936-7210-b0c5-0498632cff4f
+:ADDED: [2026-12-13 Sun 09:56]
+:END:
+
+A cheap representation at just one input restricts the whole
+mechanism. Privacy transports the test probabilities without
+transporting the hidden index. The slow-growth issue requires
+the shell sum above. Astra checked this combination in a directed
+pass. Attainment is in real arithmetic. No finite threshold,
+bounded-W transition or priority assertion.

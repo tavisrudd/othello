@@ -120,7 +120,7 @@ inputs to the one-dimensional family for our transfer.
 
 This is a proposed extension of the [[file:2026-12-13-length.org][local length proof]] in the
 model of Asoodeh's Definition 2.1, using his disjoint-test principle
-for the converse. It needs an independent mathematical read. The
+for the converse. See [[file:index.org][the independent review]]. The
 mechanism now receives the true law. A positive privacy budget cannot
 reveal a setting that was never available to the mechanism.
 
@@ -192,7 +192,7 @@ For the disjoint decision cells \(E_i\), privacy implies
 At some center the overlap is at most \(a/L\) plus its classification
 error. This gives \(\limsup B_N W/H\le1\).
 
-** Attainment
+** Asymptotic attainment
 :PROPERTIES:
 :ID: org:01a27053-6059-740d-9163-bd3404e072c6
 :ADDED: [2026-12-13 Sun 09:54]
@@ -201,7 +201,8 @@ error. This gives \(\limsup B_N W/H\le1\).
 Use equally spaced cell midpoints on the trimmed interval with
 cell length at most \((1-d)H/\sqrt N\), rounding their count up.
 On each trimmed-off piece instead take uniform cells of length
-at most \(1/(\sqrt N\log U)\). The two pieces require at most
+at most \(1/(\sqrt N\log U)\), rounding each nonempty piece's count
+up likewise. The two pieces require at most
 \(2+2\sqrt U\log U=o(U/H)\) cells. Thus there are \(J\sim U/H\)
 representative laws \(Q_i\). For input s choose its cell i with a
 fixed tie rule and output the mixture with weights a at i and one
@@ -226,8 +227,8 @@ representative. This finishes the proof. The construction is in
 real arithmetic. It does not transfer exact rational-grid costs.
 
 For the full binary range \(U=\pi\sqrt N\). Equations (48) and
-(53) above then give normalized maximum likelihood overlap
-asymptotic to \(\sqrt{2\pi}/W\) when \(W\to\infty\). The factor
+(53) above give Asoodeh’s budget-dependent NML sampler overlap
+\(a/(a+C_{N,2}-1)\), asymptotic to \(\sqrt{2\pi}/W\) when \(W\to\infty\). The factor
 \(H/\sqrt{2\pi}\) between these guarantees diverges.
 
 * Search record and limitations
