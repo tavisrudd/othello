@@ -55,3 +55,4 @@ decisions explicit. Follow the linked C1480 release boundaries.
 - [[file:2026-12-13-proof.org][Integer prefixes, global interval decoding and covariance action]].
   Private proof for mathematical review. The random-bit allowance is
   one additive constant per vector. It assumes a consumable stream.
+- [[file:opus.org][Opus · scripted fair-bit decisions, score response, controls and scale]]

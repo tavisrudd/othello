@@ -1,0 +1,115 @@
+#+title: C1485 · Turn expected passage counts into one exact allocation
+
+* The demonstration in one sentence
+:PROPERTIES:
+:ID: org:01a26e3f-f0ae-76f1-a4a9-1afa38a81e03
+:ADDED: [2026-12-13 Sun 00:13]
+:END:
+
+The engine has 64 slots for a retrieval batch. Show a valid integer
+allocation, its probability under the stated model, and the uncertain
+choices that remain after the first eight fair bits. Then raise one
+score and show how every expected count responds while their total
+stays 64. [[file:~/src/ergodis-private/notes/C1675/index.org][Ergodis C1675]] owns feasibility and Opus owns design.
+
+The retrieval case continues [[file:../C1481/opus.org][the means demonstration]]. Each source
+needs enough distinct candidate passages to fill the whole budget.
+The count law does not choose individual passages. If the product
+demands unique sources, switch explicitly to the subset model.
+No general interactions, learned-model quality or runtime claim.
+
+* Let the visitor draw the first two bits
+:PROPERTIES:
+:ID: org:01a26e3f-f0ae-76f1-a4a9-1af9a1aeb0a9
+:ADDED: [2026-12-13 Sun 00:13]
+:END:
+
+Scores of 1, 2 and 3 for manuals, support cases and engineering notes
+give integer inputs b=(1,4,9) here. We have squared the original scores
+once. Use M=2, s=2 and all α equal to one. The sum of the weights is
+294. Split A from (B,C), then B from C. Order each split by increasing
+count on its left. The first cut gives 241, 52 and 1 according as A has
+zero, one or two slots. Keep the same horizontal coordinate for every
+subsequent cut.
+
+| A | B | C | integer interval | probability |
+|---+---+---+------------------+-------------|
+| 0 | 0 | 2 | [0,81)           | 81/294      |
+| 0 | 1 | 1 | [81,225)         | 144/294     |
+| 0 | 2 | 0 | [225,241)        | 16/294      |
+| 1 | 0 | 1 | [241,277)        | 36/294      |
+| 1 | 1 | 0 | [277,293)        | 16/294      |
+| 2 | 0 | 0 | [293,294)        | 1/294       |
+
+The exact scale is 294. Bit 1 leaves [147,294). Bit 0 after that
+leaves [147,220.5), wholly inside BC. Stop now. Additional bits cannot
+change either choice. Conversely the two bits 01 straddle the first
+boundary at 81. No assignment should be displayed yet. Show the exact
+remaining interval until it touches only one row.
+
+The count of random bits varies even when every input stays fixed.
+The entropy bound in [[file:2026-12-13-proof.org][the proof]] is for independent, unbiased bits.
+The visitor's scripted bits, a seeded replay and a fresh draw require
+different labels. Use the scripted bits to test positions of cuts,
+never as evidence for a distributional claim.
+
+* Same data, different questions
+:PROPERTIES:
+:ID: org:01a26e3f-f0ae-76f1-a4a9-1af8964b270f
+:ADDED: [2026-12-13 Sun 00:13]
+:END:
+
+Click the third score in the *squared* inputs. A unit change in its
+logarithm differentiates the expected counts by the third column of
+the covariance matrix. Cross-products AC and BC have weights 36 and
+144. The second raw C count moment has numerator 36+144+4·81=504.
+Subtract the products of means (9,32,57)/49 to get
+\[
+  \operatorname{Cov}(K)e_C=(-219,-648,867)/2401 .
+\]
+The numerators add to zero. In original unsquared log-score units the
+answer doubles. The latter factor is an easy implementation trap.
+A common log-score change produces the zero vector. The three means
+themselves are unchanged by any common score multiplier.
+
+Switch kernels without conflating them.
+
+- Choose different collections for the two slots. Use s=0 and
+  α=(1,1,0). Only AB, AC and BC remain with weights 4, 9 and 36.
+  Attempting four slots with only three sources must report infeasible.
+- Allow unconstrained repeated draws at the given total. Use s=1
+  and α all one. Independent categorical draws suffice. A direct
+  multinomial baseline should win on many such inputs.
+- Use s=0 and α=(1,0,1). Only AA, BB and CC survive. This tests
+  zeros between positive coefficients. Skip empty intervals even if
+  a boundary equals the left edge of the current dyadic interval.
+
+* Scale and comparison
+:PROPERTIES:
+:ID: org:01a26e3f-f0ae-76f1-a4a9-1af71ceb8f28
+:ADDED: [2026-12-13 Sun 00:13]
+:END:
+
+For 4,096 sources take the squares of the C1481 scores and M=64.
+Display the number of requested coefficients at each depth and the
+mass still to assign. The sum of parent masses at a depth is at most
+64. Each active split requests two prefixes. Blank subtrees of mass
+zero require no prefix. A separate pass for feasibility costs extra.
+Track exact integer sizes, decoder bits actually consumed, peak memory,
+and cold versus cached costs. The arithmetic bound alone predicts none
+of these measurements at a particular browser size.
+
+For general nonnegative factors compare an exact bottom-up product tree
+truncated at M with recursive sampling and a reverse prefix dynamic
+program. Include grouped powers under repeated scores, exact weighted
+subset samplers under α=(1,1,0,...) and the specialized multinomial.
+Measure one sample and repeated sampling separately. Let both sides
+reuse tables and control bit streams. An implementation using the same
+distribution in another traversal may map identical bits to different
+vectors. Compare its law on small instances and check feasibility of
+each output, rather than insisting on identical seeded vectors.
+
+For covariance compare one direction with a forward derivative of a
+reverse computation. Constructing the full matrix would ask for more
+output. Use [[file:../C1481/opus.org][the same matched browser and replay controls]]. Withhold a
+speed claim if a direct specialized method wins or if the values differ.
