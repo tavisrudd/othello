@@ -1,0 +1,88 @@
+#+title: C1493 · Is a delivery ready on the third scan? · 13 December 2026
+
+* An applied interpretation of the memory bound
+:PROPERTIES:
+:ID: org:01a26e72-9db3-7610-955a-d69854a1b620
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+A fulfillment team manages one-slot collection windows. A parcel starts
+in C (queued). Block G means ready for this slot only. F means routed
+elsewhere or expired. A scan emits a for a local update, b for a
+diversion. Each slot independently gives a with probability ρ=1/10,
+irrespective of the state. A diversion always sends the parcel to F.
+Under a, a queued parcel either stays queued or becomes ready. A
+parcel already ready expires and F remains F. Readiness is hidden.
+The scan itself does not report it. These are synthetic assumptions.
+
+The team sees three local updates and must decide whether the
+conditional chance of a ready parcel could exceed 1/2. An affirmative
+answer triggers a separate readiness check. This is a worst-case
+screen. No cost optimality is claimed.
+
+- Every permitted model gives the observed word aaa probability
+  ρ³=1/1000. Even exact agreement on this likelihood is uninformative
+  about the conditional readiness probability.
+- With just one queue state and a fixed conditional wait probability
+  v, readiness on the third scan requires wait, wait, release. The
+  probability is v²(1−v). Its maximum on [0,1] is 4/27 at v=2/3.
+  This family never triggers the check.
+- If the warehouse can have hidden queue stages, C_0,C_1,C_2
+  advance in order on a and then release into G. This fixed transition
+  mechanism gives readiness one given aaa. A queue that never releases
+  gives zero. More generally release with probability u from C_2 and
+  otherwise stay queued. Every u in [0,1] is possible. The screen
+  now triggers. The [[file:proof.org::#clock][shortcut argument]] proves three queue states are
+  necessary for certainty under this homogeneous model.
+
+The assumptions matter. A time-varying dispatch rule can count slots
+outside the hidden chain. A known detailed transition table can impose
+stronger restrictions. Rare events here are a check on the conditioning
+convention. Even ρ close to one leaves this memory distinction intact.
+
+* Exact backward calculation
+:PROPERTIES:
+:ID: org:01a26e72-9db3-7610-955a-d6974c9c89c2
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+Assign terminal centered payoff (−1/2,1/2,−1/2) to (C,G,F).
+For one step backward, the C value is ρ times the larger of C and G,
+and both other values are ρ times the preceding F value. After
+one, two and three steps the maximizing vector has the same sign
+pattern (+,−,−) and common magnitude ρ^s/2 for step s. Read the
+successor choices from the start. Wait for two steps then release.
+The maximizing initial value is 1/2000. For minimization the first
+backward step makes every entry negative and they remain so, giving
+−1/2000 at the start. The likelihood denominator is shared.
+These signs certify the crossing without normalizing during recursion.
+
+* Comparison request for Opus · Ergodis C1683
+:PROPERTIES:
+:ID: org:01a26e72-9db3-7610-955a-d6964e44c875
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+1. On the [[file:replay/2026-12-13-control.org][24-state packet control]] verify labelled rows and the
+   exact prefix outputs before transfer. Then locate the two changed
+   coordinates and recover the one-step variation and word 00 bounds
+   using exact arithmetic. Keep detailed-model and row-hull intervals
+   in separate columns. Use the pinned 4/27 threshold only as the
+   illustrative comparison specified there.
+2. On the parcel model above, compare one queue state, three explicit
+   queue stages and row-wise backward optimization. Expose word mass,
+   conditional terminal payoff and both centered extrema. The number
+   of hidden queue states is part of each comparator's definition.
+3. Replace ρ by 1/100. Check the same conditional endpoints with word
+   mass 10^{-6}. At ρ=0 report aaa impossible, with no conditional
+   probability. For a zero-mass tie also test the optional-event row
+   with zero payoff in [[file:proof.org::#bounds][the backward threshold argument]].
+4. Show the labelled-row comparison, the posterior-only reset case
+   and the likelihood-only counterexample side by side. Do not report
+   equality of unlabelled transition rows as a filter certificate.
+   Account separately for reading the dense model, keeping candidate
+   rows, one exact forward step and a full backward word query.
+
+The packet is a reproducible control. The parcel model is a hand
+calculation for the display and a possible separate test fixture.
+No claim of measured throughput, field calibration or production use.
