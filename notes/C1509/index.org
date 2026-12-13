@@ -37,7 +37,7 @@ Before a final clue arrives, which original tokens must an attention summary kee
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Private work in notes/C1509/. Target =attention-subset-cost=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/attention-subset-cost/. Opus owns implementation and timing.
+Private work in notes/C1509/. Target =attention-subset-cost=. Carry forward the linked decisions. Tavis approved the general theory and algorithm scope on 13 December 2026 for drafting under papers/attention-subset-cost/. Opus owns implementation and timing.
 
 * TODO Assemble attention-subset-cost around irreversible eviction
 :PROPERTIES:

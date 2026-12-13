@@ -18,7 +18,8 @@ individual network ports. The instrument can activate exactly half
 the labels and return one trace. Can a polynomial decoder tolerate
 a fixed fraction of false readings at a quadratic query budget?
 
-Open with [[file:opus.org][ten channels]]. Thirty-five clean bits suffice. They cannot
+State the general recovery guarantee and its residue restriction.
+Illustrate the price of correcting corrupted traces with [[file:opus.org][ten channels]]. Thirty-five clean bits suffice. They cannot
 even detect one error. Twenty disjoint votes on a single coefficient
 explain how redundancy changes the answer. The finite correction
 rule uses all 252 readings. Keep that budget visible.

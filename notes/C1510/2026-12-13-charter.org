@@ -1,4 +1,4 @@
-#+title: C1510 · Proposed companion private-multisampling · 13 December 2026
+#+title: C1510 · Approved companion private-multisampling · 13 December 2026
 
 * Decision for Tavis
 :PROPERTIES:
@@ -10,8 +10,10 @@ Recommend a separate paper under the working alias =private-multisampling=.
 Owner Tavis Rudd. No baseline manuscript or PDF. Source proofs
 197b05ec9, b50e95b7f, bcd333c9c and f4f7a8c75. Revised focus
 after 47732c3d8, 13b2ff4e2, 9ae73ac40 and 381ad6428.
-Proposal only. No author approval of
-the split, title, scope or release. Keep =ordered-reconstruction=
+Tavis approved the two-paper split and scope on 13 December.
+Lead with approximation of a product law under whole-input privacy.
+Compare the information available from a law and an observed block
+before introducing a routing log. Release remains separate. Keep =ordered-reconstruction=
 on the [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][existing brief]] with three signs first. The missing setting
 there is unavailable. Here compare knowing a distribution with
 having one log drawn from it. Both releases must protect their input.
@@ -154,8 +156,7 @@ speedups.
 :ADDED: [2026-12-13 Sun 10:01]
 :END:
 
-All boxes remain open until the cited evidence and approval are
-recorded for this proposed companion.
+Check the remaining evidence independently for this companion.
 ** Before drafting or substantial revision
 :PROPERTIES:
 :ID: org:01a27059-de28-776b-ad03-f4e6a017da78
@@ -175,7 +176,7 @@ recorded for this proposed companion.
   Keep priority evidence in the owning ledger.
 - [ ] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 ** Review and revision

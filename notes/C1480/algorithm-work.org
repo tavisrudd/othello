@@ -31,6 +31,38 @@ nearest surviving improvement when the original claim is taken.
 :ADDED: [2026-12-13 Sun 09:27]
 :END:
 
+Tavis, 13 December · The title and abstract must carry the general
+mathematical or algorithmic result. Name the problem in the primary
+reader’s vocabulary. In the abstract explain what was unknown, what
+is proved, the assumptions that matter and the gain or obstruction.
+Keep the true range in view. A finite witness can prove a general
+lower bound without giving a scaling law.
+
+At first use, say which broader problem the example instantiates.
+Map its objects to the inputs and show which step depends on a special
+choice. Then return to the conclusion in the reader’s terms. Test the
+title and abstract by removing the application and its numbers. Can
+the intended reader still identify the result and when it applies?
+
+- [[file:../C1509/brief.org][Streaming algorithms]] · How much original support must survive
+  irrevocable deletion to approximate normalized exponential sums
+  uniformly? The seven tokens are stream items. Reweighting retained
+  items changes the answer but cannot restore a missing choice.
+- [[file:../C1492/brief.org][Mathematical statistics]] · Which single law minimizes worst-case
+  total variation after a parameter is lost? Three signs give a small
+  binomial experiment where the reader can check the decoder.
+- [[file:../C1510/2026-12-13-charter.org][Information theory]] · What error is unavoidable when simulating
+  a product distribution under whole-input privacy? Routing labels
+  instantiate a finite alphabet. Independence is a model assumption.
+- [[file:../C1511/index.org][Inverse problems]] · How many radial moments identify a sum of random planar vectors
+  with unknown Gaussian noise? A three-path receiver illustrates ambiguity
+  and the cost of estimating the distinguishing moment.
+- [[file:../C1504/brief.org][Discrete mathematics]] · What redundancy lets a decoder recover
+  a sign matrix up to switching and global reversal from corrupted balanced traces? Ten ports give
+  a small instance of the half-set query model.
+
+For the application and demonstration part of the brief use these checks.
+
 1. Give a named user, a decision, a workload and the cost of a
    wrong answer. Specify available observations, allowed queries,
    output, accuracy, confidence or exactness, and a useful scale.

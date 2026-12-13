@@ -37,7 +37,7 @@ When a detector saves the fact of each pulse but loses its sign, what distributi
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/ordered-reconstruction/. Opus owns implementation and timing.
+Private work in notes/C1510/. Target =ordered-reconstruction=. Carry forward the linked decisions. Tavis approved the general theory and algorithm scope on 13 December 2026 for drafting under papers/ordered-reconstruction/. Opus owns implementation and timing.
 
 Current decision · [[file:2026-12-13-charter.org][private-multisampling · proposed companion]].
 Read [[*Proportional sampling · proof and review map][the updated proof and review map]] first for that question.
@@ -112,10 +112,10 @@ tight. The proposed count law is also attained by mixing settings
 conditionals. The product and single-setting controls hold by
 the geometric mean and the likelihood bound in the linked proof.
 
-[[file:2026-12-13-charter.org][Proposed private-multisampling companion and checklist]] · Keep the
+[[file:2026-12-13-charter.org][Approved private-multisampling companion and checklist]] · Keep the
 lost-setting question in =ordered-reconstruction=. The new sampler
-sees the distribution and protects its entire release. No author
-approval for a split. Treat all finite projection arguments as prior.
+sees the distribution and protects its entire release. Tavis approved
+the split on 13 December. Treat all finite projection arguments as prior.
 
 - [[file:2026-12-13-radius.org][Source comparison and growing privacy budget]] · Fresh Astra
   accepted 1e7c8c3b1 with minor revisions. Clarified the benchmark,

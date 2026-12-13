@@ -1,8 +1,7 @@
-#+title: C1501 · Proposed charter for radial-moment-inversion
+#+title: C1501 · Approved charter for radial-moment-inversion
 #+date: 2026-12-13
 
-Author and decision owner Tavis Rudd. Private proposal awaiting
-approval. No manuscript or baseline PDF. The [[file:index.org][owning card]] links each
+Author and decision owner Tavis Rudd. Approved on 13 December 2026 with the [[file:../C1511/index.org::*Proposed change to the brief][receiver extension]]. No manuscript or baseline PDF. The [[file:index.org][owning card]] links each
 result and review. Sources at 0c1760374, example at c4181202d and
 revised private guide at f5a63ccf4. No release destination yet.
 
@@ -26,7 +25,7 @@ paths and zeros are allowed. At three paths even the yes or no
 answer for a reporting threshold can change between fits. No
 orientations, phases or finite-sample guarantees are recovered.
 
-1. Start with [[file:opus.org][the exact pair]] and its sixth-reading separation.
+1. Illustrate this count with [[file:opus.org][the exact pair]] and its sixth-reading separation.
 2. Derive the projection formula. Ordinary powers of the squared
    path lengths occur in the log. The noise gap enters even orders.
 3. Hold the early readings fixed. The [[file:lower.org][fold]] gives two regular
@@ -74,7 +73,7 @@ writing comparisons. No priority verdict or full literature audit.
 Private analytical checks are linked on the card. The standalone
 guide has its own cold retelling. No manuscript has been reviewed.
 The first five checks below apply to the header and two sections
-above. Keep all approval and later gates open.
+above. Independent manuscript reviews and release remain open.
 ** Before drafting or substantial revision
 :PROPERTIES:
 :ID: org:01a26ed7-a6ed-7264-8554-f50c4dbe794e
@@ -94,7 +93,7 @@ above. Keep all approval and later gates open.
   Keep priority evidence in the owning ledger.
 - [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 ** Review and revision

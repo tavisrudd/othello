@@ -62,6 +62,14 @@ Use =c ID= for state. Re-rank when a control wins or a blocker clears.
 :ADDED: [2026-12-13 Sun 12:10]
 :END:
 
+Tavis, 13 December · Every title and abstract must state the general contribution
+in the primary reader’s terms. Follow the [[file:../C1480/algorithm-work.org::*Write the brief before the headline][audience and example guidance]].
+Introduce each example as an instance of the class. Lead with the general question,
+hypotheses, theorem and algorithm. Say which parameter governs cost
+and where the guarantee ends. Give the running example a specific
+proof step to explain. Apply this test to titles, abstracts, openings,
+guides and summaries. Demos can start with the practical decision.
+
 This is the execution order for the next research decisions.
 It supersedes numerical work order in the supporting notes below.
 Keep [[file:../C1480/index.org][C1480]] as release coordinator. Reassess when a comparison
@@ -97,7 +105,7 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    portfolio and editorial queue below in place.
 
 The highest release leverage remains [[file:../C1509/index.org][C1509]], [[file:../C1510/index.org][C1510]] and [[file:../C1511/index.org][C1511]]
-when charter decisions permit public work. The AI opener is unchanged.
+with drafting approved on 13 December. Resume in that order after C1533. The AI opener is unchanged.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
 [[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.
@@ -109,8 +117,7 @@ gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/i
 :END:
 
 The launch opener is [[file:../C1509/attention-subset-cost.pdf][attention-subset-cost · 12-page private draft]].
-[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. Keep public preparation
-behind Tavis’s charter decision. Distinguish retaining evidence from
+[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. Align the manuscript and guide with the approved brief. Distinguish retaining evidence from
 answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals]].
 
 1. [[file:../C1510/index.org::*Proportional sampling · proof and review map][C1510 · proof and review map]]. The proposed [[file:../C1510/2026-12-13-charter.org][private-multisampling]]
@@ -124,9 +131,9 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    a hand check of limiting error. The Gaussian gets within
    0.11 percentage points of optimum. Keep the [[file:../C1510/2026-12-13-radial-lp.org][certificate]] and
    [[file:../C1510/2026-12-13-three.org][exact three-draw switch]] separate. No timing or novelty
-   verdict. Split approval pending. In =ordered-reconstruction=
+   verdict. Tavis approved the split. In =ordered-reconstruction=
    the setting was lost. Keep the three-sign opening, [[file:../C1510/2026-12-13-length.org][Fisher law]]
-   and [[file:../C1510/2026-12-13-menu.org][menu bounds]] behind their own charter.
+   and [[file:../C1510/2026-12-13-menu.org][menu bounds]] under the separate approved reconstruction brief.
 2. [[file:../C1524/index.org::*Fixed-budget audit · proof and review map][C1524 · fixed-budget selection]] · [[file:../C1524/2026-12-13-variance.org::*Two updates with one marginal computation for a proposed retrieval audit][Ergodis C1675 audit]].
    Pick 64 distinct collections from 4,096. Show why apparently
    correct quotas can still leave rare collections underselected.
@@ -140,7 +147,7 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    fewer expensive integral evaluations pay for setup at matched
    enclosure width. Opus can run it independently alongside
    [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]].
-4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. On charter approval align the
+4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Align the
    existing guide and manuscript with the revised scope. Carry the
    heavy ending and the equal-mass qualification into every summary.
 5. [[file:../C1511/index.org::*Receiver results and review map][C1511 · radial-moment-inversion]]. For the [[file:../C1511/receiver.org][two candidate channels]]
@@ -148,7 +155,7 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    channel [[file:../C1511/adaptive.org][six readings are necessary and sufficient]] in the declared
    population model. [[file:../C1511/sampling.org][Sampling cost]] explains why exact identification
    can still be impractical. Keep the [[file:../C1527/signal.tex][unbounded-noise obstruction]].
-   Expanded charter pending. Opus has the precision controls.
+   Expanded scope approved for drafting. Opus has the precision controls.
 6. [[file:../C1525/index.org::*Exact extremum and direct solver · proof and review map][C1525 · Fisher sensitivity]]. The [[file:../C1525/finite.org][equal-area proof]] realizes
    the exact worst case at every step. Prioritize a separate
    numerical analysis scope after priority review. Give Opus

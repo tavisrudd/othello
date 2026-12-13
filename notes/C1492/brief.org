@@ -188,8 +188,10 @@ minimax risk for a fixed task. No scope approval has been given.
 :ADDED: [2026-12-13 Sun 01:48]
 :END:
 
-Proposed alias =ordered-reconstruction=. No manuscript authority,
-approved title or public destination. Retain =score-compression= as
+Tavis approved =ordered-reconstruction= on 13 December 2026 as a
+separate manuscript from [[file:../C1510/2026-12-13-charter.org][private-multisampling]]. Start with the minimax
+cost of reconstructing an ordered family after loss of its setting.
+Three signs illustrate the general obstruction. No release decision. Retain =score-compression= as
 a private report on the earlier, local question. The new work asks
 what single distribution one can return after a recording loses all
 evidence of a parameter along a curve. That loss can be measured even
@@ -232,7 +234,7 @@ reader to learn efficient scores to understand a lost pulse.
   earlier work on statistical experiments, variation centers and
   interval covering. The initial score comparisons do not calibrate
   this different claim. Keep the earlier checklist as a blank gate
-  for this proposed split. Obtain author approval, then fresh cold
+  for the original score study. The approved split needs fresh cold
   assembled reviews and guide checks before any release decision.
 
 ** Updated lead after the cost proof

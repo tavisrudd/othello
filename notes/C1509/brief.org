@@ -10,8 +10,10 @@
 Tavis Rudd, 13 December, “ok, plan that work out and begin”.
 Proceed privately with the [[file:../C1494/brief.org::*Revised proposal · attention-subset-cost][revised scope]] and [[file:../C1505/brief.org][the equal-mass opening]].
 One target, no manuscript baseline PDF. Evidence at aad28b757 plus
-[[file:../C1508/precision.org][dd39c57f8]] and [[file:../C1508/rare.org][56741dccc]]. Confirm the final charter, split and public
-claims with Tavis. This record supersedes the two proposed openings.
+[[file:../C1508/precision.org][dd39c57f8]] and [[file:../C1508/rare.org][56741dccc]]. Tavis approved one paper on 13 December.
+Lead with the cost of irreversible eligibility under uniform query
+error. Distinguish final support size from the number of originals
+that must remain available online. Use seven tokens to show the gap. This record supersedes the two proposed openings.
 
 Target a theoretical computer science journal. Write for
 approximation and streaming algorithms researchers who know
