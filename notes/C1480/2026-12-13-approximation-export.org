@@ -99,3 +99,98 @@ intended repository. The URL checks remain open as above.
 All three accordions passed visual_accordion.py. Local Firefox
 at widths 1120 and 390 loaded every image and opened every plate
 from both disclosure states with return navigation.
+
+* Local verification
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e66515520f8
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+Used =python3 papers/scripts/export-paper-repos.py= with the immutable
+source and selected alias for plan, audit and materialize or sync.
+Ran verify on each resulting root before and after release checks.
+Tags are local only. No public availability is implied.
+
+** attention-subset-cost
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e653f128b92
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+- Source =f6322637c7880c77e6be6392d4989fedac94662b=.
+- Local mirror =~/src/math-papers/attention-subset-cost=.
+- Commit =6432e162967d375f2379e798a41392c10dde073d=, lightweight unsigned tag =v0.1.0= points directly at it.
+- Standard disclosure and README match. Public path set as above, 26 tracked files including the manifest.
+- Guarded plan and audit zero findings, materialize and verify passed. Manifest content SHA-256 =70114e468f20afeeced73e3433a58e7ebd48afb5ce17cc2949bb4043c7f82ea7=.
+- Clean before and after replay of =make check and make -C visual_proof check=. SSH-form origin checked locally. The committed PDFs and all untransformed payloads match source bytes.
+- =main.pdf= SHA-256 =73cb533f727d1d8c3537841f16f904216a5ed0be4c3011aa0d073e0fd07e6e63=.
+- =visual_proof/support.pdf= SHA-256 =22b431e7e3d50b5a975a3bb05511b19f5fe2ad73df9c05065a70bcdf3621b5e5=.
+- First local export. No deposit or DOI claimed. GitHub landing page and public repository API both returned 404.
+
+** ordered-reconstruction
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e6439e4b235
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+- Source =f6322637c7880c77e6be6392d4989fedac94662b=.
+- Local mirror =~/src/math-papers/ordered-reconstruction=.
+- Commit =4462bd5488cee1d1a45988839949c517c8e84657=, lightweight unsigned tag =v0.1.0= points directly at it.
+- Standard disclosure and README match. Public path set as above, 30 tracked files including the manifest.
+- Guarded plan and audit zero findings, materialize and verify passed. Manifest content SHA-256 =a8f1b4fc74328bd9028f2dc3d09f65215678f51cc0617036d2254a8c82643515=.
+- Clean before and after replay of =make check and make -C visual_proof check=. SSH-form origin checked locally. The committed PDFs and all untransformed payloads match source bytes.
+- =main.pdf= SHA-256 =663b6fd0c0bddb5e94e2d51efd0e903cc2b67ac28305434acffc38e172297a9f=.
+- =visual_proof/ordered.pdf= SHA-256 =d90cb349f90d8466434f71bd34458a3e6b2a6e24f0708f86b31403e522f437ff=.
+- First local export. No deposit or DOI claimed. GitHub landing page and public repository API both returned 404.
+
+** private-multisampling
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e63afa1b8b3
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+- Source =f6322637c7880c77e6be6392d4989fedac94662b=.
+- Local mirror =~/src/math-papers/private-multisampling=.
+- Commit =8345b74cf2587145a3d81517119463bfdd6d3823=, lightweight unsigned tag =v0.1.0= points directly at it.
+- Standard disclosure and README match. Public path set as above, 32 tracked files including the manifest.
+- Guarded plan and audit zero findings, materialize and verify passed. Manifest content SHA-256 =7c833401d2bd51af8b76c9731293389bafabd96cd7c88731ada8c4a925692750=.
+- Clean before and after replay of =make check and make -C visual_proof check=. SSH-form origin checked locally. The committed PDFs and all untransformed payloads match source bytes.
+- =main.pdf= SHA-256 =0c0422a09baaf7ebbb8588908e484c3c6a47e474fbe130f0e19b9dfc0b57fadc=.
+- =visual_proof/simulation.pdf= SHA-256 =77467ea886d43a1dd5e8c0c8c6a16880c8fc7275ebe649c9accd0863728178b3=.
+- First local export. No deposit or DOI claimed. GitHub landing page and public repository API both returned 404.
+
+** secant-hyperplane-defects
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e6298e13be0
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+- Source =f6322637c7880c77e6be6392d4989fedac94662b=.
+- Local mirror =~/src/math-papers/secant-hyperplane-defects=.
+- Commit =4cf01e64034a43ca2dc4e050b79145f7b2484774=, lightweight unsigned tag =v0.3.1= points directly at it.
+- Standard disclosure and README match. Public path set as above, 25 tracked files including the manifest.
+- Guarded plan and audit zero findings, sync and verify passed. Manifest content SHA-256 =092dbc500ea60500a648944c4f1d9ddd2a750e4ceb13a8fb015a7cd749425cd3=.
+- Clean before and after replay of =make check with exact scan and certificate digest=. SSH-form origin checked locally. The committed PDFs and all untransformed payloads match source bytes.
+- =secant_hyperplane_defects.pdf= SHA-256 =c98309406873f2a9b896b41686473bb15e82b79acd17c0fcefc3cb1e5fdae075=.
+- Zenodo record 22556907 and its versions endpoint with size=25 returned two versions. Concept 10.5281/zenodo.22556906 and v1 10.5281/zenodo.22556907 on 2026-09-07 match the badge. No new deposit.
+
+* Portfolio and outstanding decisions
+:PROPERTIES:
+:ID: org:01a27132-0d69-774c-b81f-7e61760c25c5
+:ADDED: [2026-12-13 Sun 13:57]
+:END:
+
+The portfolio authority at f6322637c and the local
+=math-papers-summary= at =344cdb37fda2f523dd844e3393c5abede787b00e=
+match byte for byte outside Git. The summary mirror is clean.
+=python3 papers/scripts/check_summary.py --refresh= and the read-only
+check passed with 60 manuscripts, 56 repositories and nine areas.
+Inspected the new Approximation and Simulation group and its three
+nodes in the rendered Mermaid map, 61 nodes including software.
+Every new guide has its own manuscript link in GUIDES.md. A final
+comparison found no remaining drift of registered source blobs or
+new TeX and PDF paths in the active set.
+
+Tavis controls repository creation, release, pushes and DOI assignment.
+Verify the three new destinations before public distribution.
+No change to other manuscripts, Lean artifacts or Ergodis.
