@@ -79,3 +79,28 @@ Discriminator · Shared high-rate items can also make runs long.
 Does conditioning on reported inclusion rates allow a useful
 dependence test when the second system exposes only membership?
 Evidence · Reasoned identity. The diagnostic is an open lead.
+
+* 2026-12-13 · Which path powers can survive one-bit observation?
+:PROPERTIES:
+:ID: org:01a2708a-b1df-71ba-bc15-f0391540a93e
+:ADDED: [2026-12-13 Sun 10:54]
+:END:
+Provenance · [[file:../C1511/receiver.org::*One bounded statistic for the two channels][C1511 sign control]], 10a3d1cac.
+I was checking two particular channel rows. I was not asking
+what a whole sweep of signs remembers about arbitrary path lists.
+
+For a receiver reporting only the sign of the averaged radial
+characteristic function, Gaussian noise drops out. Even positive
+multiplicities give squares, invisible away from zeros. This
+suggests that the sign curve up to null sets remembers exactly
+the powers occurring an odd number of times. The first sign
+change should locate the largest such power via the first simple
+positive zero of f(−x). Divide out that known sign and repeat.
+Coincident later zeros could hide a jump in the original curve,
+so removal of each recovered factor matters.
+
+Discriminator · Compare lists with a shared largest odd power
+and different second powers, including a coincident zero. Check
+whether any finite sign grid distinguishes them without a margin
+promise. Reporting exact zeros changes the observation model.
+Evidence · Reasoned lead for finite lists. No stability claim.
