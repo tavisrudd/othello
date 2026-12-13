@@ -92,5 +92,12 @@ local criterion and prime-ideal density extension await a fresh read. The split 
 The real and triadic places govern cofinite certificate access.
 Keep actual cycle exceptions separate. Tavis approved the standalone certificate paper and local DOI preparation. The point calculations belong in a later sym5-griffiths-level3 revision.
 
-[[file:complement/2026-12-12-complement.org][Proposed row-1 exclusion]] at =eba03d321= awaits independent review.
-Keep it out of the certificate companion.
+[[file:complement/2026-12-12-complement.org][Row-1 exclusion]] passed [[file:row1-referee.org][independent descent and pairing review]].
+Only rank at most one is used on the untwisted curve. Both replays passed. Reserve for sym5-griffiths-level3.
+
+[[file:literature/2026-12-12-comparison.org][Certificate manuscript comparison and claim ledger]].
+
+Separate private lead on [[file:2026-12-12-kummer-codes.org][binary codes and Galois specialization]].
+[[file:kummer-review.org][Independent review]] includes a sharp genus formula, a proposed distance-two classification
+and a progression criterion. [[file:2026-12-12-factor-signs.org][Residues at irreducible factors]] treats all Frobenius types.
+No publication or priority decision on this lead.
