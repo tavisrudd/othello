@@ -1,0 +1,273 @@
+#+title: C1547 · Three prediction controls under the same eviction deadline
+#+date: 2026-12-13
+
+Pooling fifteen slots changes even the worst-case comparison. At
+four-fifths consistency the pooled guarantee is exactly two-fifths.
+With separate caps, changing just the law of *which wrong label*
+occurs moves the optimal average success from 729/1000 to 756/1000,
+even with the entire distribution of correct positions fixed.
+
+* What is observed and what is scored
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a54349d5fa6
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Use the [[file:../C1505/unit.org][seven-token unit-mass requests]] with the
+[[file:../C1505/pool.org][common ordinary order and resident summaries]] and
+[[file:../C1543/learning.org][advice protocol]]. Score one if all three final summaries meet the
+uniform error bound, zero otherwise. Order requests by their special
+arrivals, 1 then 2 then 3. All ordinary tokens arrive before the
+first reveal. The policy sees the three predictions y before any
+eviction. Each true compulsory label \(x_i\) is disclosed on its
+special arrival. The ordinary stream and its order carry no extra
+signal. Original tokens cannot be recovered after eviction. A slot
+counts a resident original token after an arrival. Arbitrary
+auxiliary memory and reweighting are allowed.
+
+A realistic teacher may use earlier context available before the
+cutoff. In these controls its only message is y. It cannot see the
+future specials in a live predictor test or the eviction coins.
+The analytical model specifies pairs (x,y) or a conditional law
+given y. It supplies no evidence that a teacher can produce that
+law. The identical ordinary prefix alone cannot predict a uniform
+independent ending above chance. A hindsight teacher is a separate
+oracle. A selector that can encode alternatives in scores, token
+order or timing changes the message.
+
+For each coordinate relabel the prediction 0 and order its two
+alternatives 1 and 2 by a fixed public convention. These are
+relative indices, even when the three predictions differ.
+
+- In the guarantee, fix x and y independently of the private coins.
+  Require success at least C for every correct vector \(x=y\).
+  R is the minimum success over all \(x\ne y\), including a single
+  wrong prediction. No law of x is required.
+- In the average comparison, condition on y, specify the joint
+  distribution of x and average over x and independent policy coins.
+  We optimize this average separately. All attaining informed
+  policies in the average table happen to pass whenever \(x=y\).
+  This does not imply that they attain the best R.
+
+* Three separate caps of five
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a53bcb6209b
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+At the ordinary cut every request has lost a token. Mark one label
+of a missing token per request. If that label is compulsory the
+[[file:../C1505/unit.org::*Three queries force five tokens][three-query obstruction]] rules out success. Omitting both signs of
+each marked label from the start realizes every ending that avoids
+the marks by the [[file:../C1505/unit.org::*Two witnesses over the whole interval][five-token witnesses]]. Thus the analysis can use a
+random vector z of three omitted labels without giving up any
+success event. Each fixed z passes exactly eight of 27 endings.
+Uniform independent omissions give the sharp blind guarantee
+\(p=8/27\) by averaging. This remains a useful reference point
+when \(C>p\), though it then fails the consistency requirement.
+
+** Best product rule and a shared trust coin
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a529464e88c
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+For \(p\le C\le1\), among omission distributions factoring across
+requests conditional on y, the sharp guarantee is
+\[
+ R_{\rm product}(C)=\left(1-\tfrac12 C^{1/3}\right)^3.
+\]
+Indeed let \(s_i=P(z_i\ne y_i\mid y)\). Then \(\prod_i s_i\ge C\).
+Choose the more frequently omitted alternative in each position as
+the truth. The chance to avoid all of them is at most
+\(\prod_i(1-s_i/2)\le(1-\sum_i s_i/6)^3\) by arithmetic and
+geometric means. Also \(\sum_i s_i\ge3 C^{1/3}\). Equality takes
+\(s_i=C^{1/3}\) and splits each alternative pair evenly. An erroneous
+position then passes with probability \(1-s_i/2\le s_i\), so all
+three wrong is indeed worst.
+
+For the narrower mixture of independent uniform blind omissions
+and full trust (independent uniform omissions among alternatives),
+the best mixing weight on full trust is
+\(\theta=(C-p)/(1-p)\). The correct score is \(p+(1-p)\theta\).
+With d errors the score is \((1-\theta)p+\theta 2^{-d}\).
+The worst score at d=3 decreases with the weight. Thus the least
+feasible weight is optimal within this family. This shared coin
+restricts the policy, whereas the shared error below concerns the
+law of the true labels.
+
+* Fifteen pooled slots give the two-request curve
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a51c9661c8a
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Let \(R_{\rm pool}(C)\) denote the best guarantee with a common
+cap of fifteen, the same revelations and the same all-pass test.
+Then for \(0\le C\le1\),
+\[
+ R_{\rm pool}(C)=
+ \begin{cases}
+ 4/9 & C\le4/9,\\
+ (4-C)/8 & 4/9\le C\le4/5,\\
+ 1-3C/4 & 4/5\le C\le1 .
+ \end{cases}
+\]
+
+** Two upper tests, allowing late decisions
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a504866d761
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Freeze a seed and y. At least three ordinary tokens are missing
+at the cut. A request missing at least three can never succeed
+since it needs four ordinary tokens. Otherwise at least two
+requests have omissions. Mark one fatal relative label on each
+such request as before.
+
+For the first test use the nine endings \((j,j,k)\) where j and k
+each range independently over all three relative labels. Each seed
+can pass at most four.
+
+- If request 3 has an omission at the cut, its mark excludes one k,
+  and a mark in 1 or 2 excludes one j.
+- If request 3 is intact there, the first two requests both have
+  omissions, allowing at most two j. A policy might learn j and
+  thin request 3 only afterwards. Fix a surviving j. Immediately
+  before the final reveal either success is already impossible
+  or requests 1 and 2 each retain at least five tokens. No more
+  of their tokens will arrive. There is room for at most five of
+  the six ordinary tokens of request 3. The missing token excludes
+  a k chosen before k is visible, though it may depend on j.
+  There are at most two surviving k for each j.
+
+The nine include the correct vector once, so \(C+8R\le4\).
+For the second test choose each coordinate independently and
+uniformly from its two wrong alternatives. Every seed passing
+the correct vector must have two marks at the ordinary cut,
+both alternatives. Both must be avoided in the test, an event
+of probability \(1/4\). Bound other seeds by one. Thus
+\(R\le1-3C/4\). The two bounds cross at \(C=4/5\).
+
+For \(C\le4/9\) the first bound alone is insufficient. Instead
+use \((j,j,k)\) with the second coordinate shifted cyclically to
+\(j+1\bmod 3\). This excludes the correct vector altogether.
+The same four-ending count holds because the shift is a bijection
+and the first two observations are fixed by j. Hence \(R\le4/9\)
+without charging consistency.
+
+** Matching schedules
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a4f0f993783
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Keep request 1 full and drop both signs of one label on each of
+2 and 3. There are \(6+4+4=14\) ordinary tokens. On successive
+reveals the counts become 13, 14, 15 by using five-token summaries,
+with legal fallback outputs on a miss. Use the [[file:../C1543/learning.org::*Sharp bounds at both ends and the whole two-request curve][two-request optimum]]
+on 2 and 3 for \(\max(C,4/9)\). A wrong label on 1 alone leaves
+the correct score on 2 and 3, which dominates the stated R.
+Any other wrong vector includes a mistake in the reduced pair.
+Below \(4/9\) blind omissions there attain the constant bound.
+This proves the curve. For a hand check at \(C=4/5\), use the
+four alternative pairs and the double prediction with mass \(1/5\)
+each. Four pass the correct pair and exactly two pass any wrong pair.
+
+* Same marginal teacher accuracy, different optimal averages
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a4effd69a25
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+Fix y. Let each coordinate be correct independently with probability
+\(q=4/5\). Under law I draw an independent fair alternative on each
+error. Under law S draw one hidden fair alternative for the whole
+batch and use it on every error. The fair choices are independent
+of correctness. Each true label has the same conditional marginal
+\((4/5,1/10,1/10)\) in both laws. They agree on every correctness
+pattern and on \(P(x=y)=64/125\).
+
+| Batch policy or optimum | Three separate caps | Fifteen pooled slots |
+|-------------------------+---------------------+----------------------|
+| Blind uniform omissions on reduced requests | 8/27 | 4/9 |
+| Full trust with independent alternatives, I or S | 729/1000 | 81/100 |
+| Best conditional mean under I | 729/1000 | 81/100 |
+| Best conditional mean under S | 756/1000 | 82/100 |
+
+Blind and full trust use all three reductions for separate caps,
+the fixed pair 2 and 3 for pooling. The blind row gives a uniform
+worst-case baseline, without a claim of optimality for a known
+nonuniform prior. To verify the table let m be three or two,
+respectively. Every viable seed has at least m marks at the cut.
+Ignore all but m of them for an upper bound.
+
+- Under I the chance of avoiding the m marks is at most
+  \((9/10)^m\) by conditional independence of the true labels.
+  Choosing any alternatives attains equality.
+- Under S, choosing a predicted mark limits the mean to \(1-q=1/5\).
+  Otherwise suppose r of the m marks use alternative 1 and the rest
+  use 2. Conditional on the fair choice, all positions marked with
+  that choice must be correct. The mean is at most
+  \((q^r+q^{m-r})/2\le(1+q^m)/2\), since
+  \((1-q^r)(1-q^{m-r})\ge0\). Mark the same alternative everywhere
+  to attain it. This is also achievable by one common fair policy
+  coin independent of the hidden alternative.
+- Under either law, independent full trust passes with probability
+  \(2^{-d}\) given d errors among the m fixed reduced requests.
+  Their correctness indicators give mean \((q+(1-q)/2)^m\).
+  This explains why the two full-trust averages coincide despite
+  the improvement available under S.
+
+These endpoints are sharp even if we allow any dependence among
+the wrong alternatives, provided each is still fair conditional
+on the entire correctness mask. Independent full trust gives the
+lower bound for every such law. For fixed alternative marks and
+a nonempty error set among the marked positions, avoiding the
+first erroneous mark has probability one half. Avoiding all of
+them is no more likely. On the empty error set the bound is one.
+Averaging gives the same upper bound \((1+q^m)/2\) as S. A
+predicted mark still gives at most one fifth. Mixtures of I and S
+fill the interval, since the all-equal alternative plan attains
+both endpoint optima.
+
+A stronger test for a learned policy is to shuffle the alternative
+identities independently on erroneous positions, holding the
+entire correctness mask fixed. In this model doing so with fresh
+fair choices converts S to I. Coordinating all omissions on one
+fixed alternative attains both optima here yet can have zero
+worst-case success. Giving that alternative a shared fair policy
+coin still fails surely if both wrong alternatives occur among the reduced requests.
+
+* Hand checks and transfer limits
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a4d752bf6ad
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+The upper tests fix endings before the eviction coins. No step
+lets an adversary react to the sampled mark. The two laws above
+share the conditional distribution of every correctness statistic.
+Recording just the error count therefore misses the 27/1000
+separate-cap gain. Log the relative wrong labels as well as the
+correctness masks. For a fair comparison with [[file:../C1543/opus.org::*Measurement advice for Opus][the teacher controls]],
+charge the same pre-eviction cutoff and measure whole
+batches under the same capacity and release schedule. These are
+model calculations, with no empirical workload or speed claim.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a27164-eb2a-7246-8d22-7a4cbe39c69a
+:ADDED: [2026-12-13 Sun 14:52]
+:END:
+
+The late-eviction question is settled here for three pooled
+requests. The first two labels can share a relative index in the
+upper test, leaving only one unseen independent index for the
+last decision. The shifted test deals with a weak consistency
+constraint. The alternative identity example settles why complete
+correctness masks alone need not determine the Bayes optimum.
+A real application would still need separate irreversible storage,
+a pre-eviction signal and a genuine all-pass objective. No general
+pooled advice curve for other capacities is asserted.
