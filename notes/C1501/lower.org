@@ -1,0 +1,235 @@
+#+title: C1501 · A fold in the radial moment map · private lower-bound check
+#+date: 2026-12-13
+
+* Claim and domain
+:PROPERTIES:
+:ID: org:01a26ec7-6523-74a5-8a16-7400cb337e67
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+In the model of [[file:../C1474/2026-12-12-outward-applications.org::101][C1474 §4]], the moments of squared radius H of orders
+1 through n+2 fail to identify the parameters for every n≥2.
+This failure occurs over a nonempty open set of moment vectors. Each
+has at least two regular inverse images, with exactly n positive
+pairwise distinct squared lengths in each, no length shared between
+them, and strictly positive unequal Gaussian eigenvalues. The two
+images have different moments of order n+3. This is a population
+lower bound. Sufficiency of any longer prefix requires a separate
+global argument.
+
+Work in the chamber 0<x₁<⋯<xₙ of squared lengths of independent
+uniform planar phasors. The independent centered Gaussian has
+eigenvalues v>w>0. Use coordinates s=v+w, t=(v−w)²/4, so that
+v,w=s/2±√t. Require s>2√t and t>0. Orientation of the covariance
+is unobservable and never used as a source of ambiguity.
+
+* Coordinates for the first n+1 observations
+:PROPERTIES:
+:ID: org:01a26ec7-6523-74a5-8a16-73fff7e86f1b
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+Let f(u)=Σ_{k≥0}u^k/(k!)² and b_j=[u^j]log f(u).
+For L(u)=log Σ_{k≥0} E[H^k]u^k/(k!)² we have
+\[
+ L(u)=su+\log f(tu^2)+\sum_i\log f(x_i u).
+\]
+Indeed a uniform projection at argument 2√u conditional on the sum
+vector has exponential average f(Hu) by the even cosine moments.
+In the other order, for each fixed projection direction the phasors
+contribute the individual factors. In a principal frame the Gaussian
+contributes exp(su+(v−w)u cos(2θ)), averaging to exp(su)f(tu²).
+This calculation also works coefficientwise. If g=u f'/f, the series
+satisfies u g'=u−g². Thus g₁=1 and j g_j=−Σ_{a=1}^{j−1}g_a g_{j−a}
+for j>1, with g_j=j b_j strictly alternating in sign.
+
+Write Y_j=[u^j]L/(j b_j). The transformation from raw moments to
+any equally long prefix of Y is triangular with nonzero diagonal.
+In particular, openness and regularity transfer in both directions.
+The first coordinate Y₁=s+Σx_i determines s once x is known.
+For j≥2 set
+\[
+ Y_j=\frac{1}{j}\sum_i x_i^j+c_j(t),\qquad
+ c_{2r}(t)=\frac{b_r}{2r b_{2r}}t^r,\qquad c_{2r+1}=0.
+\]
+
+Fix Y₁,…,Y_{n+1}. Locally these and t are analytic coordinates.
+After eliminating s the Jacobian in x has rows
+\((x_i^{j-1})_i\), j=2,…,n+1, a Vandermonde matrix times an
+invertible diagonal matrix. A dot below means differentiation in t
+keeping this prefix fixed. Introduce the linear functional on
+polynomials in z
+\[
+ D_t(z^{j-2})=-c'_j(t),\quad j\ge2 .
+\]
+It kills odd powers. With b₁=1, b₂=−1/4 and b₄=−11/192,
+\[
+ D_t(1)=2,\qquad D_t(z^2)=-24t/11.
+\]
+Differentiating the prefix gives
+\[
+ \sum_i x_i\dot x_i P(x_i)=D_t(P)\quad(\deg P<n).
+ \tag{1}
+\]
+In particular, for the cardinal polynomial ℓ_i of node x_i we have
+\(x_i\dot x_i=D_t(\ell_i)\).
+
+* Two residual derivatives
+:PROPERTIES:
+:ID: org:01a26ec7-6523-74a5-8a16-73fe566bf08b
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+Let Q(z)=∏(z−x_i), and let R be Q divided by any nonzero analytic
+scalar A depending on the nodes. Apply (1) to the remainder of
+zⁿ modulo Q. Write F=Y_{n+2}, J=Y_{n+3} in the local coordinates.
+Then
+\[
+ \dot F=-D_t(Q)=-A D_t(R),\qquad
+ \dot J=-D_t((z+\textstyle\sum_i x_i)Q).
+ \tag{2}
+\]
+The second quotient follows by cancelling the two highest powers
+of z^{n+1}. These are pointwise remainder identities. The
+polynomial used in (1) may be chosen separately at each point.
+
+It suffices to locate a base point where
+\[
+ D_t(R)=0,\qquad
+ \frac{d}{dt}D_t(R)\ne0,\qquad D_t(zR)\ne0.
+ \tag{3}
+\]
+The middle condition includes motion of every node. By (2) it gives
+\(\ddot F\ne0\) there, since the derivative of A multiplies zero.
+The last gives \(\dot J\ne0\).
+
+* Construction for all n
+:PROPERTIES:
+:ID: org:01a26ec7-6523-74a5-8a16-73fde89c1f95
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+At a candidate base point put x₁=1, x₂=2. For i=3,…,n put
+x_i=λ_i/ε for fixed distinct positive λ_i in increasing order and
+ε>0 small. Use
+\[
+ q=(z-x_1)(z-x_2),\qquad
+ S=\prod_{i=3}^n (1-z/x_i),\qquad R=q S,\qquad
+ A=\prod_{i=3}^n (-x_i).
+\]
+Empty products are one. First adjust t with the nodes held fixed.
+At ε=0 the normalized polynomial has a coefficientwise limit, and
+\[
+ D_t(q)=4-24t/11,\qquad t_0=11/6 .
+\]
+The expression D_t(R) is a polynomial in ε,t on this family and its
+partial t derivative at (0,t₀) is −24/11. The analytic implicit
+function theorem gives t=t_ε near t₀ with D_t(R)=0. At these points
+\(D_t(zR)\to D_{t_0}(zq)=12\). For n=2 simply take t=t₀.
+Choose s=6 at each base point. These parameters lie strictly in the
+required chamber for sufficiently small positive ε.
+
+Now move on the fixed-prefix curve through such a point. In the
+following limits evaluate all dotted quantities at its base point.
+For i=1,2 the cardinal polynomials converge to 2−z and z−1
+respectively, so \(\dot x_1\to4\) and \(\dot x_2\to-1\).
+For i≥3 omit factor i in S to form S_i. The identity D_t(R)=0
+gives
+\[
+ \dot x_i=\frac{D_t(q S_i)}{x_i q(x_i) S_i(x_i)}
+          =\frac{D_t(zq S_i)}{x_i^2 q(x_i) S_i(x_i)} .
+\]
+The numerator on the right tends to 12 and
+\(S_i(x_i)=\prod_{j\ge3,\ j\ne i}(1-\lambda_i/\lambda_j)\ne0\)
+is fixed. Hence \(\dot x_i=O(\varepsilon^4)\) and is nonzero for
+small ε. In particular \(\dot S\to0\) coefficientwise since
+each differentiated factor is \(z\dot x_i/x_i^2\). Thus
+\[
+ \frac{d}{dt}D_t(R)
+ =(\partial_t D_t)(R)+D_t(\dot R)
+ \longrightarrow -24/11+D_{t_0}\big(-4(z-2)+(z-1)\big)
+ =130/11 .
+\]
+For n=2 the same expressions hold exactly without taking limits.
+This proves (3) at finite positive nodes for every n≥2.
+
+* Two regular branches and controlled separation
+:PROPERTIES:
+:ID: org:01a26ec7-6522-762d-819c-069ace7bc570
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+Fix one such base point. Denote its t by τ and continue holding
+Y₁,…,Y_{n+1} fixed. Factor
+\[
+ F(t)-F(\tau)=\tfrac12\ddot F(\tau)(t-\tau)^2 a(t),
+ \qquad a(\tau)=1 .
+\]
+The factor is real analytic by Taylor expansion. The change of variable
+\(r=(t-\tau)\sqrt{a(t)}\) has an analytic local inverse t(r) with
+t'(0)=1. Compare r=h and r=−h for sufficiently small h>0. They give
+exactly equal F. Both have nonzero \(\dot F\), hence the first n+2
+coordinates have invertible full Jacobian at both points. The inverse
+function theorem gives two open images containing their common output.
+Intersect them, shrinking as needed to preserve the strict inequalities
+below. This proves ambiguity on an open set of attainable moment data.
+
+For any of x_i, t, s, J write Δ for the value on the positive branch
+minus that on the negative one. Then
+\[
+ \Delta x_i=2h\dot x_i(\tau)+O(h^3),\qquad
+ \Delta t=2h+O(h^3),\qquad
+ \Delta J=-2h A D_\tau(zR)+O(h^3).
+\]
+The cubic remainder follows by subtracting evaluations of the same
+analytic function at ±h. In particular the two sets of lengths are
+disjoint, by nonzero slopes and the pre-existing gaps between nodes.
+Also \(\dot s=-\sum\dot x_i\) is close to −3. One can require within
+each model squared-length gaps above 1/2, x₁>1/2, w>1 and v−w>1,
+and between models \(|\Delta x_1|>6h\), \(|\Delta t|>h\). First fix ε
+sufficiently small and then h sufficiently small. This supplies
+interior collisions without a boundary limit in either output.
+There is no uniform lower bound asserted for the movement of every
+large node as ε varies.
+
+The first differing raw moment has difference
+\((n+3)!^2(n+3)b_{n+3}\Delta J\), by triangularity. Thus the separation
+at the very next order is linear in the branch distance parameter.
+The common prefix through n+2 departs from the fold value by
+exactly order h² in its last coordinate. No inference about
+conditioning of a longer global inverse follows from this comparison.
+
+* An explicit three-path fold
+:PROPERTIES:
+:ID: org:01a26ec7-6522-762d-819c-069947d773a0
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+For n=3 take x=(1,2,3), s=6 and t=11/12. Here
+\(Q=z^3-6z^2+11z-6\), \(D_t(z^2)=-2\) and \(D_t(Q)=0\).
+Equation (1) gives \((x_i\dot x_i)_{i=1}^3=(5,-4,1)\),
+so the velocities are \((5,-2,1/3)\). For the motion of the monic
+polynomial the z² coefficient has derivative −10/3 and the constant
+coefficient has derivative −74/3. Thus
+\[
+ \frac{d}{dt}D_t(Q)=144/11+20/3-148/3=-976/33.
+\]
+The recursion gives b₃=1/9 and b₆=−473/25920, whence
+\(D_t(z^4)=110/43\) and \(D_t(zQ)=110/43-22=-836/43\).
+Therefore \(\ddot Y_5=976/33\) and \(\dot Y_6=836/43\) at fixed
+Y₁,…,Y₄. In the r coordinate the fifth transformed observation
+increases by \((488/33)h^2\) on both branches, and the sixth differs
+by \((1672/43)h+O(h^3)\). These are local analytic comparisons with
+exact coefficients. Distinct fits require h>0. At h=0 the branches coincide.
+
+* Status
+:PROPERTIES:
+:ID: org:01a26ec7-6522-762d-819c-069818f9e35e
+:ADDED: [2026-12-13 Sun 02:41]
+:END:
+
+Private lower-bound calculation using the transform of C1474 §4.
+The only general tools above are power series, polynomial division,
+interpolation and the analytic inverse and implicit function theorems.
+No computational search, priority claim or inference from a finite
+precision near-match. Independent technical check pending.
