@@ -1,0 +1,319 @@
+#+title: C1472 — Second comparison of the rational quartic
+#+date: 2026-12-12
+
+* Disposition for the owner of R
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82fd61106e5
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Private evidence for [[file:2026-12-12-audit.org::*R — the rational quartic][ledger R]]. Zero external works read at full text.
+Ten external sources read in part, one theorem via a secondary source.
+The ledger remains the sole home of the priority judgment.
+
+The strongest overlap is Knaf–Selder–Spindler (KSS). For every a+b ≠ 0
+they already give both the cubic and the specific rational point, up to
+the substitutions below. Their Theorems 3 and 6 give positive rank in
+two torsion cases. Both individual zero ranks are tabulated. Do not
+present the construction of the point or either rank computation as new.
+The passages checked did not supply the uniform exclusion of orders
+3, 6 and 8 for this point or the exact three-ratio classification.
+Retain R's restraint and the two descents. No change to the verdict
+in R or Q proposed. No public surfaces touched.
+
+* The marked point in the progression literature
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82edc589fac
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+My substitutions. Let a,b be distinct nonzero rationals, s=a+b,
+D=a−b, p=ab and F=D²+3p=s²−p. Write R's curve and point as
+
+  V² = U(U+D²)(U−3p),    P = (4p,2ps).
+
+For s ≠ 0 choose s positive by simultaneous negation and V ↦ −V.
+KSS (13) and Theorem 1 (14) use
+
+  Y² = X(X+km)(X+(k+ℓ)(ℓ+m)),
+  P₄ = (m(ℓ+m), m(ℓ+m)(k+ℓ+m)),
+  P₆ = (−m(k+ℓ), −mℓ(k+ℓ)).
+
+Use k=3s/2 and Y=V in both rows. Scale k,ℓ,m together to positive
+integers, scaling X,Y by the square and cube of that factor.
+
+| case | ℓ       | m     | X    | km  | (k+ℓ)(ℓ+m) | P maps to |
+|------+---------+-------+------+-----+-------------+-----------|
+| p>0  | D²/(2s) | 2p/s  | U−3p | 3p  | F           | P₄        |
+| p<0  | s/2     | −2p/s | U    | −3p | D²          | P₆        |
+
+Indeed ℓ+m=s/2 in the first row and k+ℓ=2s in the second.
+The abscissas become p and 4p respectively and both ordinates are
+2ps. These are the lines k=3(ℓ+m) and k=3ℓ with the additional
+square conditions ℓ/(ℓ+m) and (ℓ+m)/ℓ respectively equal to (D/s)².
+The exact signed images also appear in K23 §5 p. 51.
+
+Write T for rational torsion. KSS Theorem 3 and its proof cover
+T = C₂ × C₂. Theorem 6 covers T = C₂ × C₄ when k ≠ m. Equality
+is impossible for p>0. For p<0 it means 3s²+4p=(3a+b)(a+3b)=0.
+This gives exactly the inverse pair, with primitive triplet (3,1,3).
+Theorem 4 relates rank to progressions when k=m. Theorem 7 allows
+rank zero for T = C₂ × C₈. Theorem 8 treats a particular triplet
+for T = C₂ × C₆ and Remark 10 gives a conditional rank test there.
+Those statements alone do not finish either remaining torsion type.
+At s=0 the point has order two. Indeed 48.a4 below has only rational
+2-torsion and cannot have a positive triplet realization by (14).
+
+** Check of what still has to be proved
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82de700f2c4
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Here is my direct comparison using the torsion list quoted after
+KSS (14). It tests the order of P even when T is larger. The local
+integrality argument in R avoids needing this list.
+
+Take t=s/D ≠ 0, u=t² ≠ 1 and measure abscissas in units of D².
+The roots are −1,0,c with c=3(u−1)/4. Duplication gives
+
+  z = U(2P)/D² = (4u−1)²/(16u),    z−c = (2u+1)²/(16u).
+
+Thus P has order four just when u=1/4. If P has order three
+or six then 2P=−P+T₀ for some T₀ in E[2]. The possible abscissas
+of this translate, using the chord through a root, are
+
+  u−1,   −3/4,   (1−u)/(4u),   3u.
+
+Equality with z would respectively require 8u+1=0, negative z,
+16u²−4u−3=0 (discriminant 208), or a rational square root of 3.
+All fail.
+
+If P has order eight then 4P is the largest root. In fact for a
+root e of the normalized monic cubic f, translation by (e,0)
+sends x to e+f′(e)/(x−e). A half of (e,0) therefore satisfies
+(x−e)²=f′(e). A real double lies at or beyond the largest root
+by duplication in coordinates shifted to that root. Applying this
+to 2P as a half of 4P gives
+
+  u>1     (2u+1)⁴ = 48u²(u−1)(3u+1),
+  0<u<1   (4u−1)⁴ = 192u²(1−u).
+
+Both polynomials have constant term one. The rational root test
+excludes u>1. In the second case the leading coefficient is 256,
+so u=2^(−2j), j≥1, since u is a square. At j=1 the left side
+vanishes. For j>1 the two valuations at 2 are 8−8j and 6−6j,
+which differ. This exhausts the possible orders above two.
+No exclusion of extra torsion elsewhere on the curve is needed.
+
+* Isogeny test for Love's model
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82c9610f28e
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+My obstruction at (a,b)=(1,2) strengthens the isomorphism check
+in R. It rules out even a rational isogeny to a quadratic twist
+of any smooth L model. One counterexample suffices for a proposed
+reduction of the whole family.
+
+For L's y²=x(x²+Ax+h²), A=1+r²+h², quotient by (0,0) gives
+
+  y²=x(x−(A+2h))(x−(A−2h)).
+
+Indeed for y²=x(x²+Ax+B) use X=y²/x² and Y=y(1−B/x²),
+giving Y²=X((X−A)²−4B). The map has degree two with kernel
+{O,(0,0)}. The quotient is split and its derivative at zero is
+(r²+(h+1)²)(r²+(h−1)²), a sum of two rational squares.
+Twisting multiplies root differences by the twist factor and
+derivatives by its square. The same quotient calculation works
+after twisting.
+
+At (1,2) the derivatives at −1,0,6 are 7,−6,42. None is a
+sum of two rational squares (negative or odd valuation at 7,
+where −1 is nonsquare). In particular none is square. Here is why
+the obstruction reaches every split curve rationally isogenous to it.
+
+- Take an isogeny from this curve to a split target, of least
+  degree. Its kernel cannot contain all of E[2], since then it
+  factors through [2]. If the degree is even the kernel meets
+  E[2] in {O,T}. Choose 2Q=T. The image of Q is rational
+  2-torsion, so every conjugate differs from Q by O or T,
+  i.e. is ±Q. Then x(Q) is rational, contradicting the half
+  formula above.
+- An odd-degree isogeny bijects the halves of each nonzero
+  2-torsion point with the halves of its image, equivariantly
+  and compatibly with sign. Modulo sign these are the two
+  abscissas e ± √f′(e). Their Galois action determines the
+  square class of f′(e). Consequently the three derivative
+  square classes agree up to permutation.
+
+Composing with the displayed quotient now gives a contradiction.
+This does not exclude reductions on smaller parameter sets or
+arguments comparing ranks without an isogeny.
+
+* Exact references and read depths
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82b979e4aa2
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+All external access below was through indexed browser text on
+2026-12-12, including the PDFs. Cache README consulted first.
+Read-only cache list/title checks and key lookups where applicable
+missed (including all three arXiv keys and the KSS DOI). No local
+downloads or cache writes under the one-file instruction, hence
+no cached versions or SHA-256 hashes for these readings. Archive
+the chosen editions before publication. Source statements below
+are separated from my substitutions and deductions above.
+
+- KSS, partial. H. Knaf, E. Selder and K. Spindler, /Four rational
+  squares in arithmetic progressions and a family of elliptic curves
+  with positive Mordell-Weil rank/, published Springer HTML, Math.
+  Semesterber. 67 (2020), 213–236.
+  https://doi.org/10.1007/s00591-020-00279-z
+  Title and introductory triplet question, (13), Theorem 1 (14)
+  and discussion through the torsion list, Theorem 2 statement,
+  Theorem 3 statement and opening argument, §3.1 Theorem 4 and
+  examples, statements of Theorems 5–8, proof of 6, Remarks 3–4
+  and 7 in part, Theorem 9 statement, Remarks 9–10, §5.1 opening,
+  bibliography entries 23,24,31,37. Use (14) for the coordinates.
+- Mazur's torsion list, secondary only, via KSS (partial),
+  paragraph citing [31] after Theorem 1. No check of [31] itself.
+- K23, partial. Same three authors, /Explicit transformation of an
+  intersection of two quadrics to an elliptic curve in Weierstraß
+  form/, preprint https://arxiv.org/abs/1906.10230v2
+  opening examples and §5 final image list on p. 51, in particular
+  (1,1,1,−1) and (1,−1,1,1). Checked directly at KSS [23].
+- K24, partial. Same three authors, /An Algorithm to Find Rational
+  Points on Elliptic Curves Related to the Concordant Form Problem/,
+  preprint https://arxiv.org/abs/1907.02148v1
+  abstract and introductory scope on p. 2. The search generally
+  assumes positive rank. Checked at KSS [24].
+- L, partial. Jonathan Love, /Rational configuration problems and
+  a family of curves/, preprint https://arxiv.org/abs/2310.02534v2
+  title and opening definition, p. 2 end of Proposition 1.3,
+  Theorem 1.4 and transition to Corollary 1.5. In my notation
+  the theorem tests (−1,r) by r ≠ 0, h ≠ ±1 and
+  4r²h ≠ ±(1−h²)², under h ≠ 0, (r,h) ≠ (0,±1).
+  The isogeny obstruction is my inference. No comparison of
+  later versions.
+
+** Independent identification of the two zero ranks
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b82a615a846e
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Live LMFDB class pages as indexed on the access date, each partial,
+Rank section and curve table. The coordinate matches are mine.
+These are references for known ranks, independent of the descents
+in R. No database computation or proof of rank replayed.
+
+- https://www.lmfdb.org/EllipticCurve/Q/48/a/ — partial.
+  For (1,−1) set U=X−2, V=Y. This gives [0,1,0,−4,−4],
+  row 48.a4 (48a1), rank 0, torsion [2,2].
+- https://www.lmfdb.org/EllipticCurve/Q/24/a/ — partial.
+  False match 24.a4 (24a1) has the same j=35152/9 but
+  [0,−1,0,−4,4] and torsion [2,4]. The signs matter.
+- https://www.lmfdb.org/EllipticCurve/Q/21/a/ — partial.
+  For (3,−1) set U=4X−8, V=8Y+4X. This gives
+  Y²+XY=X³−4X−1, row 21.a5 (21a1), rank 0, torsion [2,4].
+  Exchanging the marks leaves the cubic unchanged.
+
+** Integrality input for P6
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b829c3eaa5ab
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+- Todd Cochrane, /Math 706, Theory of Numbers/, Kansas State
+  University, Spring 2019 course PDF, partial, title and §10.5
+  Theorem 10.5.2, PDF page 97.
+  https://math.ksu.edu/~cochrane/m706/m706s19/m706s19notes.pdf#page=97
+  Explicitly includes y²=x³+ax²+bx+c with integral coefficients
+  and gives both coordinates integral for finite rational torsion
+  points. Exact statement verified, no proof checked.
+- /Nagell-Lutz, quickly./, undated Harvard-hosted PDF version,
+  partial, abstract and §1 Theorem 1.1 on p. 1.
+  https://people.math.harvard.edu/~alpoge/papers/nagell-lutz%2C%20quickly.pdf
+  Its displayed hypothesis uses the short form.
+- Álvaro Lozano-Robledo, /Number Theory and Geometry: An Introduction
+  to Arithmetic Geometry/, preliminary author PDF, partial, title
+  and Theorem 16.4.5, PDF page 462.
+  https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2022/12/amstext35.pdf#page=462
+  This too states the short form. Neither statement alone licenses
+  deleting an integral quadratic term by a translation with denominator 3.
+
+* Scope and replay of the screen
+:PROPERTIES:
+:ID: org:01a26dca-57be-712f-9136-b828b53e2a68
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Local inputs at 05f102de4. Partial reading of the R and Q rows,
+P6–P7 passage and mystery ledger of 2026-12-12-audit.org,
+and the rank setup through the start of the descents in
+../C1467/2026-12-12-three-ratios.org. Read search-record.org in
+full for previous coverage. Its other sources are not counted
+as readings here.
+
+One complementary web pass, 2026-12-12. Short results, one query
+per call. Each line gives ID, number of returned blocks and exact
+query. Split on a newline, five or more hyphens and a newline,
+keeping blocks containing “wordlim:”. Screened the first six per
+query in returned order on the first 108 characters of the first
+trimmed line, duplicates retained. Inspected selected snippets
+and promoted the sources above. Manual discriminator for R01–06
+and R10–11 was a split family with a specified point, a compatible
+progression, an angle or distance specialization, or the two
+exceptional cubics. R07–09 and R12 sought the integral quadratic
+term. R13–15 checked database coefficients and ranks. Stopped
+after the KSS comparison with its two directly relevant references,
+L's isogeny test, the two model matches and the integrality pinpoint.
+
+#+begin_example
+R01  15  elliptic curves "concordant forms" rank "torsion" pairs squares Euler Pythagorean pairs rank zero 3 4
+R02  18  elliptic curve rank "x+4" "3(t" rational point family full 2 torsion Legendre 3/4 rational distances
+R03  16  elliptic curves "theta-congruent" rational triangles fixed ratio sides rank 60 degrees torsion number families
+R04  10  "Four rational squares" "triplets" Spindler elliptic curves torsion progressions k l m rank generalizations
+R05  11  "four rational squares" "rank" elliptic curves "Spindler" torsion progressions rank zero 8 rational squares k=3
+R06  16  "rational configuration problems" Love generalization rational distances quadratic twists elliptic curves different lines torsion angles
+R07  19  "Nagell-Lutz" x^3 "torsion" integers x^2 a b c rational points elliptic curves theorem integral proof pdf
+R08  11  "Nagell-Lutz" "ax2" "bx" "cx" torsion "integers" Silverman Tate theorem cubic x3 + ax2 + bx + c pdf
+R09  17  "Nagell-Lutz theorem" "x3 + ax2 + bx + c" integer torsion rational points pdf elliptic curves
+R10  15  "x(x + 9)(x + 16)" elliptic curve 3 4 rational squares rank zero "3,1,3" progression
+R11  11  "x(x+3)(x+4)" "x(x+9)(x+16)" elliptic curves ranks conductor isogeny 24 336 Cremona
+R12  18  site:edu "Nagell-Lutz" "ax2 + bx + c" theorem elliptic curve Silverman Tate Nagell integer x2 torsion rational points pdf
+R13   8  site:lmfdb.org elliptic curve "3969" "21.a" x y torsion rank 21a
+R14  11  site:lmfdb.org elliptic curve "2304" "24.a" rank 24a torsion elliptic
+R15  10  site:lmfdb.org/EllipticCurve/Q/ "2304" "35152/9" "[0, 1, 0, -4, -4]" rank 48
+#+end_example
+
+No citation graph enumeration. No fresh zbMATH screen. MathSciNet
+NOT COVERED (institutional access), Google Scholar NOT COVERED
+(automated access restrictions). Formula indexing, differently
+parameterized families, uninspected results and later versions
+remain gaps. No inference from inaccessible sources. This pass
+supports only the bounded comparison in R.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26dca-c342-72c9-8d6d-c891dcd80052
+:ADDED: [2026-12-12 Sat 22:05]
+:END:
+
+Closeout (ej + tt). The symmetric triplet explains why the two
+inverse ratios escape the unequal-endpoint test together. The third
+ratio kills the point's ordinate and the triplet parametrization.
+There is no remaining order case under the quoted torsion list.
+
+The isogeny obstruction in R persists on an infinite set. For positive
+integers (a,b) congruent to (1,2) modulo 49, the derivatives are
+D²F, −3pD² and 3pF. The middle one is negative, while F ≡ 7
+modulo 49 and 7 divides neither D nor 3p. Both positive derivatives
+therefore still have odd valuation at 7. This settles the proposed
+uniform route through L even after discarding finitely many ratios
+(take a=1). The evidence gap for R is a separate classification
+of the two progression subfamilies or another equivalent rank
+criterion outside this screen. No further search undertaken.
