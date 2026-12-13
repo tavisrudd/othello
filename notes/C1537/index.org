@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1537
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 common knowledge and the public checksum cost.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270b8-c678-7309-bea0-6eabeaaf315e
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:26]
+  Note: Compare agreement, public communication and pooled decoding under private losses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1537 — Determine what two receivers can agree on after private erasures
 #+date: 2026-12-13
