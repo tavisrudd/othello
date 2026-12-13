@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1508
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Separate exact-arithmetic support, numerical certification and measured performance for Ergodis C1693.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 07:39]
+  Note: Independent review accepted. Added neutral query control. Exact preparation, eight for prescribed logs, nine for arbitrary flags.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Price numerical error in the synthetic [[file:../C1494/opus.org][flagged-passage
 
 Private analytical work in notes/C1508/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
 
-* TODO Certify finite-precision attention summaries for the retrieval example
+* DONE Certify finite-precision attention summaries for the retrieval example
 :PROPERTIES:
 :ID: org:01a26fcf-fa06-77b3-8271-5dfcda4cbd8d
 :ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 07:39] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Derive a check on weights, keys, exponential evaluation, reduction and final rounding. Give a reproducible hand control and explicit refusal criterion. Independently review before using. Route to Ergodis C1693. Throughput and deployed behavior are separate questions.

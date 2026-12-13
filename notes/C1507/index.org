@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1507
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Independent adversarial validation of C1494 and C1505 before assembling attention-subset-cost.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 07:39]
+  Note: Proof checks accepted within original scope. Isolate shorter equal-mass lead in dated disposition.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Attack the quantified statements in [[file:../C1494/index.org][C1494]] and [[fil
 
 Private analytical work in notes/C1507/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
 
-* TODO Stress-test the sharp attention bounds and the eviction games
+* DONE Stress-test the sharp attention bounds and the eviction games
 :PROPERTIES:
 :ID: org:01a26fcf-f9bd-72f9-9af6-60af06901065
 :ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 07:39] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check uniformity in length, lower bound constants, order of moves, permitted side information, and the two memory peaks. Keep distinct any stronger conjecture. Resolve objections or isolate exactly what must stay out of C1509.
