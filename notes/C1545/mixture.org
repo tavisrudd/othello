@@ -1,0 +1,117 @@
+#+title: C1545 · Can the evidence choose its own scale? · 13 December 2026
+
+* One weighted solve for a combination chosen after inspection
+:PROPERTIES:
+:ID: org:01a270dc-adce-7148-be4d-93d739d6f34d
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+Use the [[file:weighted.org][same policies, rewards, fresh blocks and information timing]].
+The end user wants one bound without guessing the useful accuracy
+scale in advance. The following construction protects the choice
+of statistical scale. Changing the deployed policy after inspection
+still requires a separate argument.
+
+For changing nominees the deployment covered here is the uniform
+mixture over recorded policies. Before validation fix δ in (0,1)
+and a finite grid of bets \(0<\lambda_j<1\) with positive prior
+weights \(\pi_j\) summing to one. Let
+\(A_{ij}=1+\lambda_j c_i\) and
+\(w_{ij}=\log(A_{ij}/(A_{ij}-\lambda_j))\).
+After inspecting the results choose any probability vector q
+on the grid. Get a verified upper bound on one weighted objective
+\[
+ U_t(q)\ \ge\ \max_y \sum_{i\le t}
+             \left(\sum_j q_j w_{ij}\right)v_i(y).
+\]
+Define for a proposed regret tolerance r in [0,1]
+\[
+ H_t(q,r)=\sum_j q_j
+ \left[\sum_{i\le t}\log A_{ij}-t\log(1-\lambda_j r)\right]
+ -U_t(q)-D(q\Vert\pi).
+\]
+The rule accepts mean regret at most r if
+\(H_t(q,r)\ge\log(1/\delta)\). It controls the chance of any
+false acceptance by δ, jointly for all prefixes, q and r.
+In particular q can be suggested by a cheap pilot on the same
+data. A badly chosen q only loses power. For fixed q the checked
+objective does not change with r. Use outward bounds for every
+term before accepting, including an upper bound on the divergence.
+
+Proof. Mix the mean-one martingales of weighted.org over the
+fixed prior. With probability at least 1−δ the mixture stays
+below 1/δ. By the arithmetic-geometric mean inequality, replacing
+each denominator by \((1-\lambda_j\bar g_t)^t\) for the realized
+average regret \(\bar g_t\) only decreases the mixture. If
+\(\bar g_t>r\), replacing it again at r only decreases it further.
+For positive numbers z_j,
+\[
+ \log\sum_j\pi_j z_j\ \ge\ \sum_j q_j\log z_j-D(q\Vert\pi)
+\]
+by Jensen on the support of q. Apply this to the resulting terms
+at the same fixed true competitor. The chord from weighted.org
+and U_t(q) give the lower bound H_t. All the inequalities hold
+pointwise for every q. Only the original prior mixture supplies
+the crossing event. This proves the rule.
+
+* When to use it
+:PROPERTIES:
+:ID: org:01a270dc-adce-7148-be4d-93d683b114c9
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+- Taking q concentrated at j gives the usual split error δπ_j.
+  Taking q=π costs no divergence. Between them a solver can
+  price one combined objective. An exact solution of that
+  weighted objective need not give the exact mixture test.
+- A separate upper bound per bet can be averaged for a safe
+  U_t(q). It may allow different rivals for different bets.
+  One combined solve uses one rival throughout. With c_i
+  constant the weights are constant over scenarios for each
+  bet. Reuse the same unweighted optimum for every q. For
+  varying binary c_i the combined objective needs two weights.
+- In the balanced two-specialist example with constant nominee,
+  the specialist products agree for all bets and are smallest.
+  With exact bounds Jensen is tight when q is proportional to
+  prior mass times that product divided by the denominator at
+  r. The whole mixture can thus be checked from the two counts.
+  As in [[file:controls.org][the delayed ticket control]], do not drop missing rows.
+- Compare with a fixed bet and the unweighted bound before
+  proposing another solve. One extra optimization solely to
+  tune q is a cost. Prefer reusing checked upper bounds if
+  they already meet the decision threshold.
+
+** A strict gain from one common rival
+:PROPERTIES:
+:ID: org:01a270dd-8e7e-776c-9edd-42a477612f45
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+Use just two policies with rewards x=(1,1,0) and y=(0,0,1)
+on three states observed once each. Nominate x throughout.
+The weighted score of y minus that of x is
+\[
+ -\log(1-\lambda)-2\log(1+\lambda).
+\]
+At 1/2 this is log(8/9), at 3/4 it is log(64/49).
+The unique winner changes. For any positive weight on both
+bets, every single policy loses strictly on at least one
+objective. Thus the combined optimum is strictly below the
+weighted average of the two separate optima. This improves H
+for that q. It does not establish a faster solve.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270dc-adce-7148-be4d-93d5261f58e8
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+The scale-selection penalty is paid inside the certificate.
+A selected q need not be announced before data collection.
+This freedom does not extend to inventing new bets outside
+the protected bank, selecting a new validation population or
+discarding a difficult block. Open question for Opus: how much
+does a shared rival improve on separately bounded bets when
+incumbent outcomes vary and proof time dominates?
+
+Background only. [[https://arxiv.org/abs/2110.14099][Orabona and Jun]] and
+[[https://arxiv.org/abs/2207.12382][Ryu and Wornell]] develop gambling-based confidence
+sequences (arXiv abstracts checked). Here the additional question
+is what objective to present to an interrupted optimization oracle.
+No priority or empirical claim.

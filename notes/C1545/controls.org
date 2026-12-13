@@ -77,9 +77,14 @@ generated positions avoids a statistical choice of easy tickets.
 
 For a stronger fixed-nominee baseline predeclare two-job blocks
 and use the independent maxima with λ=1. Every completed BA
-block then has maximum zero. The ratio \((6/5)^k\) passes
-at k=17 since \((6/5)^{16}<20<(6/5)^{17}\). This baseline wins
-on this path. Predeclare the grouping and bet or allocate error
+block then has maximum zero. If all tickets are verified, the
+ratio \((6/5)^k\) passes at k=17 since \((6/5)^{16}<20<(6/5)^{17}\).
+With the same first ticket held and the others cleared, the
+first block might be AA, with maximum 1/2. The conservative
+ratio is \((6/5)^k/2\). It first passes at k=21 since
+\((6/5)^{20}<40<(6/5)^{21}\). That is 42 generated jobs,
+before the hold clears. This simpler baseline wins on this
+path. Predeclare the grouping and bet or allocate error
 for a joint comparison. Do not regroup by observed types.
 
 * A false 95 percent certificate
