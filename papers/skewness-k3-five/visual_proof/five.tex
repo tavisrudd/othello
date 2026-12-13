@@ -1,0 +1,569 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={What fixes the scale?},
+ pdfauthor={Tavis Rudd},pdfsubject={Visual guide to A K3 Period for Sample Skewness with Five Observations}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/skewness-k3-five}{\mono{github.com/tavisrudd/skewness-k3-five}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / FIVE OBSERVATIONS}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What fixes\\the scale?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{28pt}
+{\sizeat{13}{16}A K3 Period for Sample Skewness\\with Five Observations\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \cx/\lab/\pt in {3.8/t/{-r},10.1/X/{-1/9}}{
+ \draw[secondary!50] (\cx-3.5,0)--(\cx+2.65,0);
+ \draw[secondary!50] (\cx,-2.55)--(\cx,2.55);
+ \draw[solidline] (\cx,0) circle (2.12);
+ \draw[highlight,line width=2pt] (\cx-3.21,0)--(\cx-1.03,0);
+ \foreach \a in {-3.21,-1.03} \fill[red] (\cx+\a,0) circle (2pt);
+ \filldraw[draw=red,fill=white,line width=1.4pt] (\cx-2.12,0) circle (4pt);
+ \node[red,below left] at (\cx-2.28,-.13) {$\pt$};
+ \node[blue] at (\cx,2.95) {$\lab$-plane};}
+\end{tikzpicture}\par\vspace{18pt}\raggedright
+\captionline{\argumentlabel{illustration} Each red interval meets its
+circle just once. Pair the two crossings. They locate the intersection
+of a torus and a sphere on the surface. The picture shows the two
+coordinates separately and omits the choice of sheet.}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE SAMPLE}{Where can five roots fit?}
+{Take five independent readings from the same normal law of positive variance. Center them and divide by their Euclidean length.}
+\begin{panel}
+\sub{Five readings at zero skewness}{exact example}
+Write $p_j=\sum_i x_i^j$ for the power sums of the resulting
+coordinates. Then $p_1=0$ and $p_2=1$. For skewness $g_1$ computed
+with divisor five, $g_1=\sqrt5\,p_3$.
+\begin{fig}
+ \foreach \y/\lab in {4.65/{reading},2.80/{centered},.95/{cubed}}{
+  \node[anchor=east] at (2,\y) {\lab};
+  \draw[secondary!50] (2.5,\y)--(11.8,\y);}
+ \foreach \x/\a/\b/\c in {3/1/{-2}/{-8},5/2/{-1}/{-1},7/3/0/0,9/4/1/1,11/5/2/8}{
+  \node[fill=white] at (\x,4.65) {$\a$};
+  \node[fill=white,text=blue] at (\x,2.80) {$\b$};
+  \node[fill=white,text=red] at (\x,.95) {$\c$};}
+ \draw[blue] (3,2.43) to[bend right=11] (11,2.43);
+ \draw[blue] (5,2.43) to[bend right=8] (9,2.43);
+ \draw[red] (3,.6) to[bend right=11] (11,.6);
+ \draw[red] (5,.6) to[bend right=8] (9,.6);
+\end{fig}
+\captionline{Pair the outer numbers and then the inner two. Cubing
+before division by the common length $\sqrt{10}$ gives sum zero.
+After division the cubic sum is still zero.}
+\vspace{10pt}
+
+Rotational symmetry makes the residual direction uniform on a
+three-sphere. The zero level is a smooth surface there. How much
+does one ordering of the coordinates contribute?
+\end{panel}\hfill
+\begin{panel}
+\sub{Move a horizontal line}{local argument}
+For $p_3=0$ the five coordinates are roots of
+$L^5-L^3/2+bL=c$. The coefficients $b,c$ determine the unordered
+sample direction. In our example $b=1/25$ and $c=0$.
+\begin{fig}
+ \draw[secondary,->] (.35,2.7)--(11.7,2.7) node[below] {$v$};
+ \draw[other] (1.07,3.75)--(10.93,3.75);
+ \draw[solidline,domain=-2.13:2.13,samples=151,variable=\w]
+   plot ({6+2.26*\w},{2.7+.55*\w*(\w*\w-1)*(\w*\w-4)});
+ \foreach \a in {-2,-1,0,1,2}{
+  \fill[red] ({6+2.26*\a},2.7) circle (2.2pt);
+  \ifodd\a
+   \node[above right,inner sep=2pt] at ({6+2.26*\a},2.78) {$\a$};
+  \else
+   \node[below right,inner sep=2pt] at ({6+2.26*\a},2.62) {$\a$};
+  \fi}
+ \node[gold,above left] at (9.2,3.83) {only three roots};
+ \node[blue] at (7.99,.53) {$v(v^2-1)(v^2-4)$};
+\end{fig}
+\captionline{Exact polynomial with $v=\sqrt{10}L$ and height
+$100\sqrt{10}\,c$. The five dots lie on height zero. The dashed
+line above the smaller maximum misses two branches.}
+\vspace{10pt}
+
+Call the region of five real roots $\mathcal P$. Its weighted area
+is $T=\int_{\mathcal P}db\,dc/|V|$, with $V=\prod_{i<j}(x_i-x_j)$.
+Coarea in §2 gives one copy of $T/6$ for each of the 120 orderings.
+\end{panel}
+\takeaway{The central density is $20T/\pi^2$. The absolute size of one chamber is the unknown.}
+
+\plate{2}{THE REAL SURFACE}{What happens when roots meet?}
+{Trace one chamber around its four sides. At each corner, count how many orderings give the same point.}
+\begin{panel}
+\sub{Share the edges and corners}{local argument}
+The boundary comes from a repeated root. At one vertex three
+coordinates coincide. At each of the other three vertices there
+are two disjoint pairs of equal coordinates.
+\begin{fig}
+ \path[fill=blue!6,draw=blue,line width=1.2pt]
+ (1.65,2.67)--(7.5,4.65)--(10.38,2.67)--(7.5,.7)--cycle;
+ \node at (6.45,2.67) {one of 120 faces};
+ \fill[red] (1.65,2.67) circle (3pt);
+ \node[red,above] at (1.65,3.18) {$3!=6$};
+ \node[red,below] at (1.65,2.26) {triple};
+ \foreach \x/\y in {7.5/4.65,10.38/2.67,7.5/.7}
+ \filldraw[blue,fill=white,line width=1.15pt] (\x,\y) circle (3pt);
+ \node[blue,above] at (7.5,4.8) {$2!\,2!=4$};
+ \node[blue,below] at (7.5,.58) {$4$};
+ \node[blue,right] at (10.58,2.67) {$4$};
+ \node[secondary] at (4.2,1.05) {edge shared by 2};
+\end{fig}
+\captionline{\argumentlabel{illustration} The outline keeps the
+incidences of $\mathcal P$ from §2, with the triple root at the
+left. Curvature and distances are suppressed.}
+\vspace{8pt}
+
+There are $120\cdot4/2=240$ edges and $120/6+3\cdot120/4=110$
+vertices. Thus the real surface $M$ has Euler characteristic
+$120-240+110=-10$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Locate the real class}{from the paper}
+Over $\mathbb C$, $p_1=p_3=0$, $p_2=w^2$ give a K3 surface. A permutation followed, for odd
+permutations, by negating every coordinate fixes
+$\eta=db\wedge dc/V$. Orient $M$ by this form.
+\begin{fig}
+ \filldraw[fill=blue!5,draw=blue] (.8,.83)--(8.22,.83)--(11.1,2.83)--(3.68,2.83)--cycle;
+ \draw[secondary,->] (5.65,1.86)--(5.65,5.04) node[right] {hyperplane class};
+ \draw[highlight,->] (5.65,1.86)--(8.58,2.33) node[right] {$[M]$};
+ \draw[secondary] (5.65,2.34)--(6.14,2.42)--(6.14,1.94);
+ \node[blue] at (4.11,1.38) {period plane};
+ \node[secondary,align=left] at (2.38,4.34) {fixed subspace\\of rank three};
+\end{fig}
+\captionline{\argumentlabel{illustration} In this projection the
+plane contains the real and imaginary parts of $\eta$. The hyperplane
+at infinity misses $M$, so the class has no component along its axis.}
+\vspace{8pt}
+
+By §2 the normal orientation gives $[M]^2=-\chi(M)=10$.
+The period $120T$ and this square fix the norm
+$\|\eta\|^2=(120T)^2/5$.
+\end{panel}
+\takeaway{On the degree-120 quotient the form pulls back to $2\eta$. Its squared norm is $4\|\eta\|^2/120=96T^2$.}
+
+\plate{3}{THE REAL PERIOD}{Which side of the rectangle is real?}
+{Plot the periods of the quotient form in the complex plane. The lengths allow two placements, but the real surface gives one more test.}
+\begin{panel}
+\sub{Two axes with unequal steps}{from the paper}
+The transcendental lattice of the quotient $Y$ is the part
+orthogonal to algebraic classes. Section 3 gives an orthogonal
+integral basis with squares 6 and 12 and periods $P_6,P_{12}$.
+\begin{fig}
+ \foreach \xx/\dx/\dy/\txt in {2.82/1.98/1.4/{A},9.1/1.4/1.98/{B}}{
+ \draw[axis] (\xx-2.48,2.74)--(\xx+2.48,2.74);
+ \draw[axis] (\xx,.32)--(\xx,5.14);
+ \foreach \i in {-1,0,1} \foreach \j in {-1,0,1}
+   \fill[blue] ({\xx+\dx*\i},{2.74+\dy*\j}) circle (2.1pt);
+ \draw[highlight] (\xx,2.74)--({\xx+\dx},2.74);
+ \node[blue] at (\xx-2.31,5) {\txt};
+ }
+ \node[red] at (3.81,2.23) {$2\sqrt2\,T$};
+ \node[red] at (9.8,2.23) {$2T$};
+ \node[secondary,right] at (2.87,3.47) {$2T$};
+ \node[secondary,right] at (9.14,3.76) {$2\sqrt2\,T$};
+\end{fig}
+\captionline{Equal scales. Real periods run horizontally.
+Conjugation preserves the two axes. It leaves exactly these choices
+for the rectangular grid, drawn with nine points apiece.}
+\vspace{8pt}
+
+All integral cycles give the dual steps $P_6/6$ and $P_{12}/12$.
+Isotropy gives $P_{12}=\pm i\sqrt2\,P_6$. From the norm on plate 2,
+$|P_{12}|^2/6=96T^2$. Thus $|P_{12}|=24T$ and $|P_6|=12\sqrt2\,T$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count horizontal steps}{local argument}
+Push the real surface to the quotient by the graph of the map.
+This gives an integral cycle. Its period is the integral of
+$2\eta$ on $M$, hence the real number $240T$.
+\begin{fig}
+ \foreach \y/\lab/\step/\count in {4.07/A/{2\sqrt2\,T}/{60\sqrt2},1.54/B/{2T}/{120}}{
+ \node[blue] at (.7,\y) {\lab};
+ \node at (2.76,\y) {$\displaystyle\frac{240T}{\step}$};
+ \node at (4.23,\y) {$=$};
+ \node[red] at (5.49,\y) {$\count$};}
+ \foreach \n in {84,85,86}{
+  \draw[secondary] ({7.75+1.65*(\n-84)},3.85)--++(0,.44)
+  node[above] {$\n$};}
+ \foreach \n in {119,120,121}{
+  \draw[secondary] ({7.75+1.65*(\n-119)},1.32)--++(0,.44)
+  node[above] {$\n$};}
+ \foreach \y in {4.07,1.54} \draw[blue] (7.16,\y)--(11.64,\y);
+ \fill[red] ({7.75+1.65*(60*sqrt(2)-84)},4.07) circle (2.7pt);
+ \fill[red] (9.4,1.54) circle (2.7pt);
+ \node[secondary] at (9.4,3.4) {irrational};
+ \node[secondary] at (9.4,.87) {integral};
+\end{fig}
+\captionline{Each short ruler is in numbers of steps for its own
+choice. A real period must land on a tick. The first misses, however
+close it looks.}
+\vspace{8pt}
+
+Choice B puts the period of the square-12 vector on the real axis.
+On another model of $Y$ that vector is recognizable up to sign.
+We need to measure its period there. Write $\omega_Y$ for the
+form on the quotient.
+\end{panel}
+\takeaway{The square-12 axis has period of magnitude $24T$, twelve times the shortest real step.}
+
+\plate{4}{THE INTERSECTION}{Pair the two crossings}
+{On the elliptic surface in §4 use $0<z<1$, $\beta=-z/108$ and $\lambda=\beta(t-1)^2/t$. The double cover lies over the $t,X$ plane.}
+\begin{panel}
+\sub{One base point}{local argument}
+The torus uses $|t|=r$ with $r>1$ and $z(r+2+1/r)<4$.
+The sphere lies over the real segment joining the negative
+solutions of $\lambda=1/27$. They bracket $-1$.
+\begin{fig}
+ \draw[axis] (.28,2.67)--(11.66,2.67) node[below] {$t$};
+ \draw[axis] (7.3,.12)--(7.3,5.25);
+ \draw[solidline] (7.3,2.67) circle (2.22);
+ \draw[highlight,line width=2pt] (1.33,2.67)--(6.47,2.67);
+ \foreach \x in {1.33,6.47} \fill[red] (\x,2.67) circle (2.4pt);
+ \node[red,above right] at (1.12,2.8) {$\lambda=1/27$};
+ \node[red,below right] at (5.8,2.38) {$-1$};
+ \draw[ink] (5.74,2.53)--(5.74,2.81);
+ \filldraw[red,fill=white,line width=1.4pt] (5.08,2.67) circle (4pt);
+ \node[red,below left] at (4.98,2.54) {$-r$};
+ \node[blue] at (9.76,4.4) {$|t|=r$};
+ \node[secondary] at (2.72,1.33) {sphere segment};
+\end{fig}
+\captionline{\argumentlabel{illustration} Only the order of points
+and crossings is shown. The solid interval represents the base of the
+sphere. The circle represents one coordinate of the torus.}
+\vspace{8pt}
+
+At $t=-r$ we have $\lambda=z(r+2+1/r)/108<1/27$.
+So the left crossing of the circle is inside the segment. The
+other crossing is positive and cannot contribute.
+On the product of circles $|\lambda|<1/27$, so
+$4|X|^3<|X+\lambda|^2$. The square root expanded about $X+\lambda$
+picks a single sheet all the way around.
+\end{panel}\hfill
+\begin{panel}
+\sub{One lift over that point}{local argument}
+In the fibre the equation is $W^2=(X+\lambda)^2+4X^3$.
+The sphere uses the two lifts of the interval between the first
+two roots. The torus uses one lift of $|X|=1/9$.
+\begin{fig}
+ \draw[axis] (.28,2.67)--(11.66,2.67) node[below] {$X$};
+ \draw[axis] (7.3,.12)--(7.3,5.25);
+ \draw[solidline] (7.3,2.67) circle (2.22);
+ \draw[highlight,line width=2pt] (1.33,2.67)--(5.88,2.67);
+ \foreach \x in {1.33,5.88,6.91} \fill[red] (\x,2.67) circle (2.4pt);
+ \filldraw[red,fill=white,line width=1.4pt] (5.08,2.67) circle (4pt);
+ \node[red,below left] at (4.98,2.54) {$-1/9$};
+ \node[blue] at (9.96,4.4) {$|X|=1/9$};
+ \node[secondary] at (2.76,3.28) {two sheets};
+ \node[secondary] at (2.68,1.22) {sign of $W^2$};
+ \foreach \x/\lab in {.76/{-},3.3/{+},6.38/{-},8.3/{+}} \node at (\x,2.26) {$\lab$};
+ \draw[ink] (6.38,2.53)--(6.38,2.81) node[above] {$-\lambda$};
+\end{fig}
+\captionline{\argumentlabel{illustration} In this ordering diagram
+the three small dots are the roots. The cubic has signs $+,-,+$
+at $-1/9,-\lambda,0$. The open circle marks a positive value.}
+\vspace{8pt}
+
+Over $X=-1/9$ the sphere contains both choices of $W$ and the torus
+just one. Each circle crosses its interval transversely.
+The sphere collapses at the two ends of its base segment.
+\end{panel}
+\takeaway{The torus $\delta$ and the vanishing sphere $S$ meet once. Thus $|\delta\cdot S|=1$.}
+
+\plate{5}{THE INTEGRAL BASIS}{One turn around the node}
+{When $z$ reaches 1 the segment collapses. Go once around 1 instead. Follow both the torus and its period.}
+\begin{panel}
+\sub{A second integral cycle}{local argument}
+The torus can be moved off itself, so $\delta^2=0$.
+Choose the sign of the vanishing sphere so $\delta\cdot S=1$.
+The sphere has $S^2=-2$.
+\begin{fig}
+ \draw[axis] (.48,2.7)--(11.55,2.7) node[below] {$z$};
+ \fill[ink] (1,2.7) circle (1.9pt) node[below] {$0$};
+ \fill[red] (8.5,2.7) circle (2.2pt) node[below] {$1$};
+ \fill[blue] (3.09,2.7) circle (2.1pt);
+ \draw[solidline,->] (3.09,2.83)--(6.64,2.83);
+ \draw[solidline,->] (6.64,2.57)--(3.09,2.57);
+ \draw[solidline] (6.65,2.7) arc (180:540:1.85);
+ \draw[solidline,->] (8.5,.85) arc (270:303:1.85);
+ \node[blue] at (4.58,3.4) {$\delta$};
+ \node[blue] at (4.58,1.99) {$\delta'=\delta+S$};
+ \node[red] at (8.5,3.35) {node};
+\end{fig}
+\captionline{\argumentlabel{illustration} The real legs coincide,
+drawn slightly apart. The small circle encloses only 1. Section 4
+excises the persistent singular fibres and applies the local
+Picard--Lefschetz reflection.}
+\vspace{7pt}
+
+Now $(\delta')^2=0$ and $\delta\cdot\delta'=1$.
+The determinant of their pairing is $-1$. They split off an
+integral plane. The remaining direction in §4 has square 6.
+\end{panel}\hfill
+\begin{panel}
+\sub{A second period}{from the paper}
+Put $\xi=(1-\sqrt{1-z})/2$ and $F(v)={}_2F_1(1/3,2/3;1;v)$.
+The period of the displayed form $\Omega$ of §4 over $\delta$
+is $P=(2\pi i)^2 F(\xi)^2$ by a double residue.
+\begin{fig}
+ \draw[axis] (1,4.19)--(11,4.19);
+ \foreach \x/\v in {1.5/0,6/{1/2},10.5/1}{
+ \draw[secondary] (\x,4.08)--(\x,4.3);
+ \node[above] at (\x,4.34) {$\v$};}
+ \draw[highlight,->] (3.22,4.11) to[bend right=20] (8.78,4.11);
+ \foreach \x/\v in {3.22/{\xi},8.78/{1-\xi}}{
+  \fill[red] (\x,4.19) circle (2.6pt);
+  \node[red] at (\x,3.46) {$\v$};}
+ \node at (.94,2.29) {model};
+ \node[blue] at (.94,1.39) {$-$};
+ \node[blue] at (.94,.54) {$+$};
+ \node[anchor=east] at (3.31,2.29) {$\tau$};
+ \node at (5.32,2.29) {$\displaystyle \int_{\delta'}\Omega/P$};
+ \node at (8.95,2.29) {square-12 vector};
+ \foreach \y/\t/\a/\w in {1.39/{i\sqrt2}/6/{6\delta+\delta'},.54/{i/\sqrt2}/{3/2}/{3\delta+2\delta'}}{
+  \node[anchor=east] at (3.31,\y) {$\t$};
+  \node[blue] at (5.32,\y) {$\a$};
+  \node at (8.95,\y) {$\w$};}
+\end{fig}
+\captionline{The circuit changes the sign of the square root.
+It exchanges the two arguments, shown symmetrically about $1/2$.
+Set $\tau=iF(1-\xi)/(\sqrt3 F(\xi))$.
+The period ratio $F(1-\xi)^2/F(\xi)^2$ equals $-3\tau^2$.}
+\vspace{7pt}
+
+Section 5 proves that each listed vector belongs to its model's
+transcendental lattice. To find its period in units of $P$, multiply
+the ratio in the third column by the coefficient of $\delta'$ and
+add the coefficient of $\delta$.
+\end{panel}
+\takeaway{The square-12 vectors have periods $12P$ and $6P$ in their own models. The factor of two matters.}
+
+\plate{6}{THE SCALE}{What can we conjugate?}
+{Over $\mathbb Q$, the automorphism $\sqrt6\mapsto-\sqrt6$ exchanges the two models. The singular K3 classification in §5 identifies both with $Y$ over $\overline{\mathbb Q}$.}
+\begin{panel}
+\sub{Compare the same real axis}{from the paper}
+Write $f_\pm^*\omega_Y=\rho_\pm\Omega_\pm$ for the pullback
+under an algebraic isomorphism to $Y$. The periods on plates 3 and
+5 are real. Each scalar is real and determined up to sign.
+\begin{fig}
+ \node at (6,4.96) {$|\text{period on }Y|=24T$};
+ \draw[solidline,->] (5.2,4.58)--(2.94,3.74);
+ \draw[solidline,->] (6.8,4.58)--(9.06,3.74);
+ \node[blue] at (2.94,3.29) {$12|\rho_- P_-|$};
+ \node[blue] at (9.06,3.29) {$6|\rho_+ P_+|$};
+ \node at (2.94,2.35) {$b_-=(29-6\sqrt6)/62500$};
+ \node at (9.06,2.35) {$b_+=(29+6\sqrt6)/62500$};
+ \node[red] at (2.94,1.08) {$\displaystyle\frac{\rho_-^2}{b_-}$};
+ \node[red] at (9.06,1.08) {$\displaystyle\frac{\rho_+^2}{b_+}$};
+ \node at (6,1.08) {$\displaystyle=\left(\frac{T}{T_*}\right)^2=$};
+\end{fig}
+\captionline{The upper arrows express equal magnitudes.
+The two lower equalities use the modular identities of §5 with
+$T_*=4kK(k)^2/15$. Here $K$ is the complete elliptic integral of
+the first kind with modulus $k=\sqrt2-1$.}
+\vspace{8pt}
+
+Section 3 gives $Y$ over $\mathbb Q$ by $y^2=x(x^2+Ax+B)$ with
+$A,B\in\mathbb Q[u]$ and $\omega_Y=du\wedge dx/(4y)$.
+Every Galois automorphism fixes this form. It carries $f_-$ to an
+isomorphism on one of the two models. Both give the same squared
+quotient $R$, independent of the choice of isomorphism.
+\end{panel}\hfill
+\begin{panel}
+\sub{Estimate the differential}{local argument}
+Now work at one prime. In §6 a normalized target cubic $y^2=G(x)$
+may have a double root on reduction. Put $m=v(y)>0$ and $e=v(2)$.
+One must control division by $y$.
+\begin{fig}
+ \draw[axis] (1.06,3.87)--(11.21,3.87) node[below] {$m$};
+ \draw[axis] (1.36,.4)--(1.36,4.98);
+ \draw[secondary,dashed] (1.36,1.65)--(10.81,1.65);
+ \draw[solidline] (1.36,3.87)--(7.56,.77);
+ \draw[other] (4.16,.83)--(11.02,4.26);
+ \draw[highlight,line width=1.7pt] (1.36,3.87)--(5.8,1.65)--(11.02,4.26);
+ \fill[red] (5.8,1.65) circle (2.6pt);
+ \draw[secondary,dotted] (5.8,1.65)--(5.8,3.87);
+ \node[above] at (5.8,3.95) {$e/2$};
+ \node[left] at (1.28,1.65) {$-e/2$};
+ \node[blue] at (3.85,3.22) {$-m$};
+ \node[gold] at (9.92,2.96) {$m-e$};
+ \node[red] at (5.83,.38) {minimum of the larger bound};
+\end{fig}
+\captionline{In the branch $e+a\ge2m$ two estimates give at
+least $-m$ and $m-e$ above the base bound. The red envelope never
+drops below $-e/2$. Drawn for $e>0$, with axes scaled separately.}
+\vspace{8pt}
+
+Here $a=v(x+C/2)$ for the quadratic factor $X^2+CX+D$.
+If $e+a<2m$, differentiation gives $m-a$ when $a\le m$.
+For $a>m$ use $d(x+C/2)$ directly to get $a-m$.
+\end{panel}
+\takeaway{The squared ratio $R$ is rational. At a double root the extra loss is at most half the valuation of 2.}
+
+\plate{7}{THE DENOMINATOR}{How close can two possible answers be?}
+{Use the minus model. For each prime $\ell$ normalize $v(\ell)=1$. Section 6 bounds the pulled-back form on one smooth source chart.}
+\begin{panel}
+\sub{At 5, use rationality}{local argument}
+Subtract the source valuation to bound $v(\rho_-)$.
+At the place with $\sqrt6\equiv-1$ modulo 5 the source form
+has valuation zero. The target form pulls back with valuation
+at least $-5/4$.
+\begin{fig}
+ \node[anchor=west] at (.8,4.84) {$v(R)=2v(\rho_-)-v(b_-)$};
+ \node[anchor=west] at (.8,3.91) {$\phantom{v(R)}\ge 2(-5/4)-(-2)=-1/2$};
+ \draw[axis] (.54,2.37)--(11.5,2.37);
+ \foreach \x/\v in {1/{-2},3.4/{-1},5.8/0,8.2/1,10.6/2}{
+  \draw[secondary] (\x,2.24)--(\x,2.5);
+  \node[below] at (\x,2.13) {$\v$};}
+ \draw[highlight,->] (4.6,2.97)--(11.39,2.97);
+ \draw[highlight] (4.6,2.67)--(4.6,3.22);
+ \foreach \x in {5.8,8.2,10.6} \fill[blue] (\x,2.37) circle (2.6pt);
+ \node[red,below] at (4.6,1.45) {$-1/2$};
+ \draw[red,dotted] (4.6,2.61)--(4.6,1.52);
+\end{fig}
+\captionline{The red ray starts at the bound before rounding.
+The blue points are allowed integer valuations. The first one
+is zero.}
+\vspace{10pt}
+
+Every nonzero rational number has integral valuation at this normalization.
+At all other odd primes §6 gives $v(R)\ge0$ directly.
+No odd prime can occur in the denominator.
+\end{panel}\hfill
+\begin{panel}
+\sub{At 2, keep the source factor}{from the paper}
+The target bound includes three possible losses. The change of
+target variables costs $1/2$, its chart at infinity costs at most
+$1/2$, and the double root costs at most $1/2$.
+\begin{fig}
+ \foreach \i/\txt in {0/{scale},1/{chart},2/{root}}{
+  \filldraw[blue,fill=blue!7] ({1+2*\i},3.29) rectangle ++(2,.98);
+  \node[blue] at ({2+2*\i},3.78) {\txt};}
+ \filldraw[red,fill=red!7] (7,3.29) rectangle (11,4.27);
+ \node[red] at (9,3.78) {source form};
+ \foreach \x/\v in {1/0,3/{-1/2},5/{-1},7/{-3/2},11/{-5/2}}
+ \node[below] at (\x,3.12) {$\v$};
+ \draw[blue,<->] (1,2.17)--(7,2.17) node[midway,below] {target};
+ \draw[red,<->] (7,2.17)--(11,2.17) node[midway,below] {subtract 1};
+ \node at (6,.64) {$v(R)\ge 2(-5/2)-(-2)=-3$};
+\end{fig}
+\captionline{Lengths are valuation losses. The blue blocks give a
+lower bound for the target valuation. Subtracting the source valuation
+moves the bound for the scalar one whole unit further.}
+\vspace{10pt}
+
+The last line uses $v(b_-)=-2$. Thus only a power of two can
+remain in the denominator, and it must divide $2^3$.
+\end{panel}
+\takeaway{The possible values of $R$ lie on the grid of eighths. We can stop as soon as one grid point remains.}
+
+\plate{8}{THE CENTRAL DENSITY}{How many digits do we need?}
+{The arithmetic-geometric mean gives the chamber integral and the comparison value. It suffices to put $8R$ strictly between 7 and 9.}
+\begin{panel}
+\sub{Bracket one integral}{from the paper}
+Integrating across the chamber and moving the singularity to the
+endpoint gives $T=\int_0^1 J(x)\,dx$. Appendix A proves that $J$
+is decreasing and convex.
+\begin{fig}
+ \draw[axis] (.51,.68)--(11.6,.68) node[below] {$x$};
+ \fill[blue!7] (1.53,.68)--(1.53,4.73)--(10.53,1.67)--(10.53,.68)--cycle;
+ \draw[secondary,dotted] (1.53,.68)--(1.53,4.73) (10.53,.68)--(10.53,1.67);
+ \draw[other] (1.53,4.73)--(10.53,1.67);
+ \draw[solidline] (1.53,4.73) .. controls (4.53,2.51) and (7.53,1.97) .. (10.53,1.67);
+ \draw[highlight] (1.53,2.48)--(10.53,2.48);
+ \draw[secondary,dotted] (6.03,.68)--(6.03,2.48);
+ \node[below] at (6.03,.64) {midpoint};
+ \node[gold] at (7.29,3.85) {chord};
+ \node[red] at (3.44,1.68) {midpoint height};
+ \foreach \x/\y in {1.53/4.73,10.53/1.67} \fill[blue] (\x,\y) circle (2pt);
+\end{fig}
+\captionline{\argumentlabel{illustration} On each dyadic interval
+the chord gives an upper area. Convexity makes the average of
+symmetric heights at least the middle height. Shape only.}
+\vspace{7pt}
+
+Eight endpoints and seven midpoints cover $[1/128,1]$.
+The remaining integral has upper bound $0.0135$. The replay
+checks the rational arithmetic using the analytic bounds.
+\end{panel}\hfill
+\begin{panel}
+\sub{Find the one integer}{local argument}
+The two enclosures in Appendix A give
+\[
+ 0.290<T<0.314,\qquad 0.299<T_*<0.300 .
+\]
+\begin{fig}
+ \node at (6,4.91) {$\displaystyle 8(290/300)^2<8R<8(314/299)^2$};
+ \draw[axis] (.41,2.67)--(11.69,2.67);
+ \foreach \x/\v in {1/7,6/8,11/9}{
+  \draw[secondary] (\x,2.49)--(\x,2.85);
+  \node[below] at (\x,2.36) {$\v$};}
+ \draw[highlight,line width=2pt] ({1+5*(8*(290/300)^2-7)},3.51)--({1+5*(8*(314/299)^2-7)},3.51);
+ \foreach \a in {290/300,314/299}
+  \filldraw[red,fill=white,line width=1.3pt] ({1+5*(8*(\a)^2-7)},3.51) circle (3pt);
+ \draw[secondary,dotted] (6,2.83)--(6,3.41);
+ \fill[blue] (6,2.67) circle (3pt);
+ \node[blue] at (6,1.14) {$8R=8$};
+\end{fig}
+\captionline{The interval uses the coarse bounds, drawn on the
+integer scale for $8R$. Open ends indicate strict inequalities.
+Only one tick lies between them.}
+\vspace{7pt}
+
+Both integrals are positive. Thus $T=T_*=4kK(k)^2/15$.
+Use $d_5=20T/\pi^2$ from plate 1, the singular modulus value
+in §6 and the Gamma reflection formula.
+\end{panel}
+\takeaway{For five iid nondegenerate normal readings, the skewness density at zero is
+$\Gamma(1/8)\Gamma(3/8)\big/\!\big(6\pi\,\Gamma(5/8)\Gamma(7/8)\big)$.}
+\end{document}

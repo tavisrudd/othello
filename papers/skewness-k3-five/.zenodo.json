@@ -1,0 +1,26 @@
+{
+  "title": "A K3 Period for Sample Skewness with Five Observations",
+  "description": "We prove that the density at zero of unadjusted sample skewness for five independent observations from the same nondegenerate normal law is Γ(1/8)Γ(3/8) / (6π Γ(5/8)Γ(7/8)). The density is a normalized K3 period. To determine its absolute scale without equations for an isomorphism, we mark two conjugate elliptic surfaces and bound the denominator of a rational ratio of squared periods. A short rational enclosure then singles out the value.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "sample skewness",
+    "normal samples",
+    "K3 surfaces",
+    "elliptic integrals",
+    "transcendental lattices",
+    "periods",
+    "complex multiplication",
+    "Gamma function"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
