@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1472
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a separate number-theory follow-up to C1467 and a ranking in notes/main/sequence.org.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,9 @@
 :END:
 :LOGBOOK:
 - Card state TODO → NEXT [2026-12-12 Sat 20:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state NEXT → STARTED [2026-12-12 Sat 21:08]
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
