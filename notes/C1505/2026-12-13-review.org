@@ -1,0 +1,50 @@
+#+title: C1505 · Independent proof and demonstration decisions
+#+date: 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a26f0d-6245-7743-9a41-8a097bdc3f66
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+1. [[file:astra.org][Equal-mass game]]. All three bounds accepted. Made the time
+   of disclosure explicit and required the scalar tests to be linear.
+2. [[file:astra-variant.org][Wider tolerance]]. Accepted. Specified positivity of the
+   summary reading and independence from policy randomness.
+3. [[file:astra-pool.org][Pooled slots]]. Accepted. Required a common ordinary order
+   across the hidden endings. Repaired the paragraph separators.
+   These three changes are in the technical baseline f98c9e0ee.
+4. [[file:astra-guide.org][Cold guide retelling]]. No mathematical discrepancy. The
+   apparent slope reversal came from a dashed endpoint. At 7c48392bc
+   the displacements have exact ratio 19 to 20, both endpoints
+   are visible, the caption identifies the illustration and the
+   cover and metadata use the full title. See [[file:guide.org][repeat checks]].
+5. [[file:astra-opus.org][Applied reader]]. Confirmed both integer witnesses and the
+   batch example. Added stream resets, independent draws, the
+   objective-dependent groups and a signed coefficient label to
+   [[file:opus.org][the script]]. No benchmark or trained-model run was performed.
+
+The [[file:brief.org][editorial proposal]] remains private and awaits approval with
+[[file:../C1494/brief.org][the larger paper]]. Each report addresses its named material.
+No manuscript review or priority conclusion follows.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26f0d-6245-7743-9a41-8a0857784652
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+The ej and tt pass asked whether the late prior produced the
+phenomenon. Equal input weights preserve the obstruction, and
+a second parameter choice permits five times the original unit
+example's tolerance. The permutation case loses only when the
+special token comes last and its compulsory label was discarded.
+
+A pooled cap introduces another possibility. A doomed request
+can release all six ordinary tokens. Counting only damaged rows
+would miss this. The maximization over z and the schedule controlling
+both peaks resolve it. With 320 slots the all-pass compromise uses
+32 reduced requests. A guaranteed bound of eleven failures instead
+uses eleven empty prefixes. No exact optimum for unknown reveal
+orders in this pooled model is claimed. That would require a
+different scheduling argument. No unrelated discovery to route.

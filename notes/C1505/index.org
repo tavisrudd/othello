@@ -42,3 +42,7 @@ Private analytical extension of [[file:../C1494/2026-12-13-seven.org][the weight
 :END:
 
 Test the whole query interval and arbitrary positive reweighting. Separate final support from total memory. Route the worked examples to Ergodis C1693.
+
+- [[file:unit.org][Unit inputs and shuffled order]] · [[file:variant.org][wider tolerance]] · [[file:pool.org][pooled slots]].
+- [[file:visual_proof/tokens.pdf][Five plates]] · [[file:README.md][navigation]] · [[file:opus.org][visitor cases]] for [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
+- [[file:brief.org][Proposed opening for attention-subset-cost]] · [[file:2026-12-13-review.org][five reviews and decisions]].

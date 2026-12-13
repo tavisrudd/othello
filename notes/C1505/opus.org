@@ -14,6 +14,10 @@ are tested. A deleted token can never return. Give the visitor
 the choice of keeping any five of six ordinary tokens. Show the
 three possible arrivals in advance without revealing which is due.
 
+Reset the stream and all retained tokens between modes. Keep
+$|u|\le\log(6/5)$ and Euclidean tolerance $1/8000$ beside the
+controls. Explain which choices occur before the hidden reveal.
+
 1. Each row has a label and two key signs. In challenge mode choose
    the ending with zero at the discarded label. The last token
    forces both signs of that label. Show the bound at zero and
@@ -26,8 +30,11 @@ three possible arrivals in advance without revealing which is due.
    could force failure every time. Keep the two modes distinct.
 3. Let the visitor reveal the ending early and select either winning
    witness. Rotate coordinates so the special value is (20,−19,0)/32.
-   Show t running from 2 to 61/30. The sign of the residual switches
-   at 121/60. For integer summary weights in label order and then
+   Show t running from 2 to 61/30. Plot the signed coefficient of
+   $3c-\mathbf1$ in the error before division by 32, where
+   $\mathbf1$ is the all-ones vector. It changes sign at 121/60
+   and has opposite signs for the two witnesses off that point.
+   The norm touches zero. The full u slider crosses that t twice. For integer summary weights in label order and then
    the special token use (0,2340,1200,1321) or (2340,0,1140,1019).
    Each ordinary entry applies separately to both signs. These are
    the two rows of the proof multiplied by 1200 and 1140 respectively.
@@ -51,7 +58,10 @@ own example.
 :END:
 
 For a synthetic batched retrieval service show [[file:pool.org][64 independent
-requests sharing 320 original-token slots]]. Six ordinary tokens
+requests sharing 320 original-token slots]]. Fix the ending vector
+before play. Draw the omitted label independently and uniformly for
+each reduced request. A shared random label would change the game.
+Six ordinary tokens
 per request arrive before the 64 reveals in a known fixed order.
 Request identities never share support. All summaries remain resident.
 The oracle fits every request in hindsight. With no failed requests
@@ -60,10 +70,12 @@ This is below one chance in 400,000 because $(3/2)^8>51/2$ and
 $(51/2)^4>400000$. A random animation is unlikely to show an all-pass
 run. Display the exact probabilities.
 
-Show the full first 32 requests and reduced last 32 at the common
+With zero failures allowed, show the full first 32 requests and reduced last 32 at the common
 cut. The first 32 reveals free one slot each. The last 32 take
 those slots back. Let the visitor change the number of allowed
-failures and show the maximizing z in (P). At eleven the deterministic
+failures and show the maximizing z in (P). Recompute the full,
+reduced and empty groups at each change. At eleven show 53 full,
+zero reduced and eleven empty at the cut. The deterministic
 guarantee reaches one. Display that eleven requests were deliberately
 left with only their special tokens. This is an extreme control to
 expose the objective, never a service recommendation.
@@ -76,7 +88,7 @@ expose the objective, never a service recommendation.
 
 Use the [[file:../C1494/opus.org::*Why a short list can answer the entire slider][repeated-query comparison]] for synthetic retrieval flags,
 including the cost of forming and checking a summary. Distinguish
-nine final tokens and up to sixteen during construction. Both refer
+at most nine final tokens and up to sixteen during construction. Both refer
 to the scalar flag example with exact weights. Neither is a claim
 about trained model quality. Compare live and recorded costs on the
 same data, query count and accuracy contract. Display any crossover
