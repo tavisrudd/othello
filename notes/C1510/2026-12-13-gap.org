@@ -1,0 +1,141 @@
+#+title: C1510 · How fast does the extra sampling error fall? · 13 December 2026
+
+* The power of the input ratio
+:PROPERTIES:
+:ID: org:01a27061-dd63-73da-9c0d-e4d551bc4aef
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+Use the [[file:2026-12-13-block.org][observed-block setting]], fixed k and fixed 0<L<∞. Put
+n=⌊CN⌋ with C≥2 fixed during the N limit. Let e(C) be B(L)
+minus the limsup of optimal block overlap as N grows. For every
+fixed integer m≥3 there is a constant c_m>0 depending only on
+m,k,L such that
+\[
+ c_m C^{-m/(m-2)}\le e(C)\le O_k(C^{-1}).
+\]
+The upper bound also holds for the loss relative to liminf overlap
+by the [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][existing empirical bound]]. In particular both limiting losses
+are C^(−1+o(1)) as C tends to infinity. No uniform simultaneous
+limit, exact coefficient or existence of a fixed-C limit is needed.
+This is a loss of overlap at the same budget, not a budget gap.
+
+* Charge errors in the two tests
+:PROPERTIES:
+:ID: org:01a27061-dd63-73da-9c0d-e4d4da9ea86e
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+Along a subsequence realizing the limsup write e=e(C) and choose
+mechanisms attaining B−e−o(1) or better. Write M for their induced
+rows, g for a common floor of mass x and ag for the cap. Use the
+[[file:2026-12-13-rigidity.org][same radius r, interior I_N and empirical ball E_p]] as at the
+known-law optimum. Put s=L v_d r^d/V>0, and let t=Pr(χ_d>r).
+Then B=1−x_*=t+s x_*.
+
+Averaging the floor and fixed-radius cap tests from the
+[[file:2026-12-13-transition.org][transition proof]] gives B−e≤1−x+o(1) and B−e≤t+sx+o(1).
+Consequently x_*−e/s−o(1)≤x≤x_*+e+o(1).
+The nonnegative integrated slack
+\[
+ \int_{I_N}[ag(E_p)+P_p(E_p^c)-\operatorname{ov}(P_p,M_p)]d\pi(p)
+ \le (1+s)e+o(1)
+\]
+bounds both integrated sums of ag−M_p on E_p and (P_p−ag)₊
+on its complement. Also the integrated sum of (M_p−g−P_p)₊
+is at most (1+1/s)e+o(1). Indeed its sum is
+1−x−ov(M_p−g,P_p), and removing g loses at most ov(g,P_p)
+in overlap, negligible on average. The same O(e)+o(1) bounds
+hold on the compact affine patch D of the block proof and its
+small translates in Lebesgue measure by bounded density ratios.
+
+* Detect clipping with any fixed order
+:PROPERTIES:
+:ID: org:01a27061-dd63-73da-9c0d-e4d301ed58f4
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+Use p_j=p+jhb/√N for j=0,1/2,1,…,m. Choose a fixed small h>0.
+For brevity write M_j,P_j for the corresponding laws. Take the
+mth forward difference over integer j, multiplying its sign so
+that the coefficient of M₀ is −1. The other coefficients sum
+to one and have absolute values binom(m,j). As in the block proof,
+the mth derivative of the n-fold input product along b divided
+by the product density is m! times a sum over distinct m-subsets
+of centered products. Orthogonality, kernel contraction and m
+integrations give L¹ norm of the signed difference at most
+\[
+               A_m C^{m/2} h^m
+\]
+uniformly on D. Constants in this note may depend on the fixed
+patch and direction, chosen once for k, but never on C.
+
+For each p restrict to strings outside E_{p₀} and E_{p_{1/2}}
+and inside every E_{p_j} for integer 1≤j≤m, with
+P_{1/2}≥(1+c h)P₀ for a fixed c>0 chosen below.
+On these strings the signed difference is at least
+\[
+ P_{1/2}-P_0-g-(P_{1/2}-ag)_+-(M_0-g-P_0)_+
+       -\sum_{j=1}^m\binom mj(ag-M_j).
+\]
+Indeed replace each shifted row by the cap minus its deficit,
+then use the floor excess at zero and the cap shortage at the
+half shift. Each error is charged by a preceding test after
+translation. The g term itself integrates to o(1) since membership
+requires being inside E_{p₁}, covering O(N^(−d/2)) volume per string.
+
+* The crossing has enough mass
+:PROPERTIES:
+:ID: org:01a27061-dd63-73da-9c0d-e4d26084702a
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+Uniformly in the sense of a common lower bound for each pointwise
+liminf on D, the selected strings have P₀ probability at least
+c' h for small fixed h. To see this use the Gaussian Z and v
+from the block proof. The squared Fisher distances from the
+empirical law to p_j, multiplied by N, converge jointly to
+‖Z−jh v‖² by differentiating the square root map. The log
+likelihood ratio for the half shift converges jointly to
+h v·Z/2−h²‖v‖²/8.
+
+Restrict the direction to v·Z>‖v‖‖Z‖/2 and take
+\[
+ 0.65 h\,v\cdot Z < (\|Z\|^2-r^2)/2 < 0.8 h\,v\cdot Z .
+\]
+For each such direction the projection of v onto the unit direction
+is bounded above and away from zero on D. The radial interval
+has length at least a constant times h around r>0, since
+(t²−r²)/(2t) has derivative one at t=r. The Gaussian radial
+density is positive there, and the cone has fixed positive
+probability also for d=1. This region satisfies the strict test
+inequalities for sufficiently small h depending on m. Indeed the
+half shift subtracts h v·Z/2 from the middle expression up to
+O(h²), and every positive integer shift subtracts at least
+h v·Z up to O_m(h²). Choose c below r min_D‖v‖/8.
+The half-shift likelihood inequality is then strict in the limit.
+The open-set lower bound gives the asserted pointwise liminf.
+
+Integrate over D and use Fatou as before. The positive term
+P_{1/2}−P₀ contributes at least a constant times h², yielding
+\[
+              c''h^2\le A'_m C^{m/2}h^m+B_m e.
+\]
+Choose h=δ_m C^(−m/(2(m−2))) with δ_m sufficiently small
+independently of C. The derivative term is absorbed. This gives
+the lower bound. First fix m and C, then take N to infinity.
+To conclude the exponent take C to infinity for each fixed m
+and only then let m grow.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27061-dd63-73da-9c0d-e4d1c2f45ef3
+:ADDED: [2026-12-13 Sun 10:09]
+:END:
+
+Using only convergence lost all rate information. The half-shift
+test charges precisely the excess needed on the crossing shell.
+Astra checked the cubic case. Higher differences bring the exponent
+arbitrarily close to the empirical upper bound. The constants are
+order dependent. A matching C^−1 lower bound, the leading constant
+and a fixed-ratio profile remain open here. No priority assertion.
