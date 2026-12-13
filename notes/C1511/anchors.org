@@ -1,0 +1,211 @@
+#+title: C1511 · Exact Stieltjes readings, radial moments and comparison points · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27086-d6cd-7082-b33a-d944d99d2d13
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+
+Zero full-text reads. Five partial primary checks, with two earlier
+partial channel checks linked below. Bounded positive comparison.
+No novelty verdict or citation closure.
+
+An existing analytic sampling theorem gives n+3 independent random
+settings to distinguish a *fixed* channel from every competitor,
+almost surely. The same theorem gives 2n+5 settings for one random
+design to distinguish *all* pairs, almost surely. Both deductions
+cover singular noise. Distinguish those quantifiers from a specific
+common set of n+3 settings on a bounded box, and separate exact
+injectivity from an explicit sharp stability exponent.
+
+The [[file:../C1527/signal.tex][receiver example]] has a different obstruction. Even all
+positive settings at fixed relative tolerance, together with the
+first five exact power moments, can fail to resolve a threshold
+when noise is unbounded. Under compact scaling the threshold
+shrinks and the example limits the exponent to 1/6 for three paths.
+Neither statement contradicts exact separation. All measurements
+here are evaluations of population functionals. Randomizing the
+settings does not model the sampling error of a power monitor.
+
+* Transfer of the analytic sampling result
+:PROPERTIES:
+:ID: org:01a27086-d6cd-7082-b33a-d9435a23e9d1
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+
+Use sorted nonnegative path lengths and sorted noise eigenvalues,
+with zero paths allowed. Denote the received power by H
+in expectations and take \(F(s)=E[(s+H)^{-1}]\). Use any nonempty
+open interval of positive settings. Equality there gives equality
+on the positive axis by analyticity. All moments exist. After
+recovering the first k−1 moments, geometric division gives
+\[
+ (-1)^k s^{k+1}\left(F(s)-\sum_{j=0}^{k-1}(-1)^jm_j/s^{j+1}\right)
+   = E[sH^k/(s+H)]\longrightarrow m_k .
+\]
+Thus the full response separates the parameters by the local
+[[file:../C1501/uniform.org::*Bound][finite prefix result]] for n≥2. This step uses the model-specific
+inverse. Generic sampling alone cannot separate two descriptions
+of the same law.
+
+Joint real analyticity on an open parameter neighborhood merits
+care at zero noise. Fix the noise rank k in {0,1,2}. Write the
+positive eigenvalues as exponentials of real coordinates. Integrate
+the Gaussian density in these k active coordinates against Lebesgue
+measure, holding its support fixed. The remaining integration is
+over a compact torus of phases. Allow the path lengths to vary
+through zero as signed real inputs. In a small complex neighborhood
+of any such parameter and s, the real part of the denominator
+\(s+\sum_j Y_j^2\) is at least
+\(\Re s-\|\Im Y\|^2>0\), bounded away from zero uniformly in
+phases and active coordinates. Indeed the latter coordinates are
+real integration variables. The complex Gaussian density is
+bounded in absolute value by a constant times a fixed decaying
+Gaussian since the real parts of the reciprocals of the active
+variances stay positive. This proves local holomorphic extension
+by dominated integration. Rank zero needs only the phase average.
+
+To meet the open ambient domain requirement of §2.2 below, take
+three disjoint open slabs of dimension d=n+2. Use one coordinate
+of each as a real coordinate by an analytic diffeomorphism from
+its open interval onto the line. On each slab use the corresponding
+rank formula and ignore the unused coordinates. In the model fix
+those unused coordinates to zero and impose ordering and
+nonnegativity on lengths and ordering on active log variances.
+Each such model piece is semianalytic in its slab with dimension
+at most d. Rank two attains d. This also separates cross-rank
+pairs within one application. No analyticity across a variance
+passing through zero has been assumed.
+
+Take independent settings with a common law absolutely continuous
+with respect to length on the interval. Apply Theorem 2.6 with
+2d+1 settings, or Corollary 2.7 with d+1 for a preselected truth.
+Multiplying each reply by its known s preserves both results.
+The exceptional set in the second assertion may depend on the
+truth. One cannot intersect uncountably many probability-one
+events to obtain the first assertion at the smaller count.
+
+* Sources and exact reach
+:PROPERTIES:
+:ID: org:01a27086-d6cd-7082-b33a-d94243ecc76c
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+
+- Giovanni S. Alberti, Damiano Poletti, Simone Sanna and Matteo
+  Santacesaria, [[https://arxiv.org/abs/2608.14324v2][Analytic inverse problems with finitely many random measurements]],
+  depth =partial=, preprint v2, 7 October 2026. Cache
+  =arXiv:2608.14324=, SHA-256
+  =14e2781853eeebdd0871303cf89516b2a1e8d24503c3380089799fb2e784af86=.
+  Checked abstract opening, §1.5 comments on stability, §2.1
+  subanalytic sets, §2.2 (1)–(3), Definition 2.2 analytic charts,
+  Theorem 2.6 and Corollary 2.7. The finite-dimensional architecture
+  uses a connected second-countable analytic sampling manifold,
+  a smooth positive volume, an absolutely continuous sampling law,
+  an analytic scalar map and full-response separation. Their §1.5
+  explicitly discusses quantitative Hölder control as further work.
+  The model verification above is our application.
+
+- E. D. Sontag, [[https://arxiv.org/abs/math/0111135v2][For differential equations with r parameters, 2r + 1 experiments are enough for identification]],
+  depth =partial=, preprint v2, 15 November 2001. Cache
+  =arXiv:math/0111135=, SHA-256
+  =6a7fb7b3f4a44afda8f7bb27356bfe74af9f55bde0dc20de4995be7a1cb71145=.
+  Checked §2 response definitions, (8)–(10), Theorem 2 and
+  Lemma 2.1 through its fiber estimate. Credit the generic and
+  full-measure 2r+1 universal distinguishing result already here.
+  It concerns analytic responses on connected second-countable
+  analytic manifolds. Its notion of distinguishability explicitly
+  factors out equivalence under the full response. The slab union
+  above uses the broader model-class statement.
+
+- Cătălin I. Cârstea, [[https://arxiv.org/abs/2605.06354v1][Hölder Stability from Exact Uniqueness for Finite-Dimensional Analytic Inverse Problems]],
+  depth =partial=, preprint v1, 7 May 2026. Cache
+  =arXiv:2605.06354=, SHA-256
+  =a0dea4167940c6604e993bbb31ba4184de1a2bc8ae7b8638acc6036a226b8a59=.
+  Checked abstract opening, Theorem 3.1 through (3) and §4.2
+  Theorem 4.3 opening through (4). For a universal separating
+  design restrict to an open chamber of strictly ordered positive
+  lengths and strictly ordered positive variances. Regard the vector
+  of readings as an operator from the real line to Euclidean space.
+  The recovered sorted powers and variances are smooth there and
+  equality of operators implies equality of those parameters on
+  the open set. Theorem 3.1 gives some positive Hölder exponent
+  on each compact subset. Its finite scalar pairing result should
+  not be read as selecting physical evaluation settings. This
+  application gives neither a specified sharp exponent nor a
+  uniform passage through all rank and collision boundaries.
+
+- Yury Grabovsky, [[https://arxiv.org/abs/2101.02775v5][Reconstructing Stieltjes functions from their approximate values: a search for a needle in a haystack]],
+  depth =partial=, preprint v5, 24 March 2022. Cache
+  =arXiv:2101.02775=, SHA-256
+  =78bb494efe5a6cb91f7118410d081923f1af5087abc468d48d9aa6ef5534b7ab=.
+  Rechecked Theorems 2.3–2.4 and (2.5). See the
+  [[file:../C1500/comparison.org::*Feasible Stieltjes data][earlier feasible-data comparison]]. Set γ=0 in (2.2) and use
+  f(−s)=F(s). The stated interpolation theorem takes distinct
+  upper-half-plane nodes and includes uniqueness of a rational
+  interpolant at boundary data. Our nodes are negative reals in
+  that convention. The restriction to radial laws is essential.
+  For any L positive settings, choose L+2 distinct nonnegative
+  atoms. The L transform rows and the mass row have a common
+  nonzero null vector. Its two signs after normalization give
+  different probability laws with identical finite readings.
+  Extra exact moment rows can be included by adding as many atoms.
+
+- Juan M. Romero-Jerez and F. Javier Lopez-Martinez,
+  [[https://arxiv.org/abs/1403.0537v3][A New Framework for the Performance Analysis of Wireless Communications under Hoyt (Nakagami-q) Fading]],
+  depth =partial=, preprint v3, 5 May 2015. Cache
+  =arXiv:1403.0537=, SHA-256
+  =adff12cf1ab7798ebf929674816eb7b4ddeca325b7a9a8593c9662f75068f97b=.
+  Checked introduction on unequal quadrature variances, definition
+  at (1) and Lemma 1 (10)–(12). With no paths and eigenvalues
+  λ₁≥λ₂>0, the squared Hoyt representation uses an exponential
+  mean λ₁+λ₂−(λ₁−λ₂)cos θ with θ uniform on [0,π]. Thus
+  \(E[\sum H^j z^j/(j!)^2]\) is the angular average of the
+  exponential of that mean times z, exactly the noise factor
+  in the receiver example. This is a direct forward overlap.
+  It does not by itself untangle unknown specular paths.
+
+- [[file:../C1501/comparison.org::*Two specular waves][Njemcevic, Kaljic and Maric]], depth =partial= in the linked
+  record, published Sensors 22 (2022), 774, (1), (9)–(10), (21).
+  [[file:../C1501/comparison.org::*Many specular waves][Chun]], depth =partial= there, arXiv:1810.05258v1 (2), (16)–(17).
+  Exact keys and hashes in those records. No new reads. Credit
+  estimation with a single diffuse scale and the forward even
+  moment convolution respectively. Neither comparison transfers
+  a finite-sample error guarantee to population identification.
+
+* Search scope
+:PROPERTIES:
+:ID: org:01a27086-d6cd-7082-b33a-d94185f0f1d6
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+
+Web on 13 December 2026. First five headings and URLs per query
+including repeats, 35 entries for the first seven. The eighth
+screened two distinct headings and three snippets for the same
+preprint. Pursued the directly applicable finite measurement,
+analytic stability, interpolation and noise references via the
+shared cache. No forward sweep, original theorem proof audit or
+industrial implementation assessment.
+
+- =Sontag 2r+1 experiments real analytic identification generic samples analytic response maps finite dimensional=
+- =finite samples Stieltjes transform distribution reconstruction inverse Stieltjes positive measurements moments interpolation=
+- =wireless fading multiple specular waves noncircular Gaussian noise asymmetric quadrature estimation moments anisotropic Beckmann Hoyt TWDP=
+- =estimation parameters Hoyt Nakagami q moments fading Gaussian non circular correlation moment estimators=
+- =finite samples analytic measurement embedding Hölder stability injective moments multi sets finite witness theorem Amir=
+- =stability finite measurements inverse problems Hölder Lipschitz Alberti Santacesaria arxiv finite measurements=
+- =Stieltjes transform extrapolation optimal accuracy analytic continuation Yury Grabovsky values positive axis real measurements=
+- =site:arxiv.org Hoyt transform squared Hoyt Gaussian random variable fading MGF Romero Jerez=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27086-d6cd-7082-b33a-d9405c9d8275
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+
+The apparent count match disappears on checking which parameters
+are fixed before sampling. The rank boundary in the generic
+comparison is settled by separating the analytic charts. Even
+an arbitrarily short open interval of settings suffices for the
+generic exact conclusion. Conditioning as the interval shrinks,
+the minimum universal count and quantitative bounds with estimated
+population readings remain outside this comparison. No follow-up
+allocation or priority conclusion.
