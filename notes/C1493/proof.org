@@ -296,7 +296,8 @@ positive-likelihood ratios over the finite vertex policies. At an
 endpoint apply the lexicographic test to see a positive-mass
 maximizer among them. Equivalently on the flow system impose
 λ(x_t)=1 after scaling *all* variables by the reciprocal original
-word mass, including a free scale multiplying β at time zero. The
+word mass, including a common scale c multiplying β at time zero. Impose
+c≥1 explicitly, as total prefix mass cannot increase. The
 new linear feasible set maps back by division by that scale, which
 is at least one. Optimize the terminal payoff there. Bisection of
 the strict threshold tests yields any requested absolute enclosure
@@ -329,7 +330,8 @@ earlier. Continuing then forces F, a contradiction. This argument
 includes arbitrary randomized initial states and transitions.
 One G and one F suffice alongside t clock states. With a smaller
 fixed cap on C one cannot even approach one: the possible C-to-C
-substochastic matrices and starts form a compact set and the payoff
+substochastic matrices Q conditional on a and queue starts α form
+a compact set. The payoff α Q^{t−1}(1−Q1)
 is continuous with constant positive denominator. Destination detail
 in G and F is immaterial.
 

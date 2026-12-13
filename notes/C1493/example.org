@@ -50,7 +50,7 @@ Assign terminal centered payoff (−1/2,1/2,−1/2) to (C,G,F).
 For one step backward, the C value is ρ times the larger of C and G,
 and both other values are ρ times the preceding F value. After
 one, two and three steps the maximizing vector has the same sign
-pattern (+,−,−) and common magnitude ρ^s/2 for step s. Read the
+pattern (+,−,−) and common magnitude ρ^s/2 after s backward steps. Read the
 successor choices from the start. Wait for two steps then release.
 The maximizing initial value is 1/2000. For minimization the first
 backward step makes every entry negative and they remain so, giving
