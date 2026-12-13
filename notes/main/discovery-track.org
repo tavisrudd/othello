@@ -104,3 +104,28 @@ and different second powers, including a coincident zero. Check
 whether any finite sign grid distinguishes them without a margin
 promise. Reporting exact zeros changes the observation model.
 Evidence · Reasoned lead for finite lists. No stability claim.
+
+* 2026-12-13 · Can a monitor tell which command ran first?
+:PROPERTIES:
+:ID: org:01a2709a-42c7-706c-8133-9e6aa4ee4463
+:ADDED: [2026-12-13 Sun 11:11]
+:END:
+Provenance · [[file:../C1530/switching.org::*A directional signature with no change in occupancy][C1530 two-command calculation]], ada0f92ba.
+The intended experiment was equilibrium-preserving control.
+A separate observation concerns what a diagnostic discards.
+
+Sample once per AB cycle at equilibrium. Reversing command
+order transposes the limiting transition matrix. Every scalar
+autocorrelation at every integer lag survives unchanged, since
+the same vector occurs on the left and right of the matrix
+power and the stationary weights are uniform. Two distinct
+indicator channels in a directed lag product distinguish the
+orders. The physical version has the same reversal relation
+at fixed noise using adjoints in the common invariant law.
+
+Question · For a scalar sensor with repeated output values,
+which partitions preserve an observable arrow of time in
+higher-order correlations when every two-point autocorrelation
+misses it? Compare one binary sensor and a three-level sensor
+on the affected triple. Evidence · Reasoned autocorrelation
+identity. Higher-order distinguishability remains an open lead.
