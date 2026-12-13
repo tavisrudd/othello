@@ -1,0 +1,51 @@
+#+title: C1497 · Technical disposition and open decisions
+#+date: 2026-12-13
+
+* Review and response
+:PROPERTIES:
+:ID: org:01a26e94-f90b-72ea-9397-8ca487e7481e
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+Astra's [[file:astra-review.org][independent technical report]] at 7da88dfab accepts the
+private [[file:proof.org][proof]] at 95df68859 and [[file:controls.org][controls]] at b9058c9d8, with minor
+clarifications. At 4277627ea the proof pairs opposite cosine terms
+before expansion and explicitly minimizes over fixed designs. The
+controls now give the node precision P=81, request indices and
+fallback accounting. The estimates and test populations are unchanged.
+The [[file:brief.org][proposed charter]] at c8d6e5aec takes the referee's suggested bit
+theorem emphasis. A public paper, independent assembled cold read,
+rendering, software and any performance claims remain outside this
+decision. The controls record source depths, hashes and the absence
+of a 16-mass replay. All mathematical evidence here is analytic.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26e94-f90b-72ea-9397-8ca37c63c4f3
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+The ej + tt pass after technical acceptance asked what forces the
+measurement count, whether the proof can survive data-dependent
+queries, and what large order actually obstructs.
+
+- The two halves of the fixed-design adversary appeared to depend
+  on knowing the queries in advance. The [[file:adaptive.org][common transcript proof]]
+  at 98b457858 now gives a candidate exact deterministic adaptive
+  equality. Half-plane positivity permits all completions after the
+  queries. A convex-hull argument preserves one target with at most
+  m+1 atoms. Independent review pending for the entire supplement.
+- The log-length bound left a constant unexplained. The [[file:log-grid.org][grid proof]]
+  at d087201e3 integrates the exact residual potential and matches
+  it by bounded padding. It predicts 1/π² in the joint limit under
+  exact data. Independent review pending. The stable finite-precision
+  panels are a different upper bound. Sharp finite-precision costs
+  require a specified response-error and precision-cost model.
+- The expensive closed dimension is accounted for by the operator
+  output problem. The bit proof establishes a separate constructive
+  upper bound for evaluation. There is no matching known-mass lower
+  bound here. Profiling or order counts cannot supply it.
+- Transfer to a real workload remains open until the repeated-query
+  demand and control comparison in controls.org are established.
+  Priority and the relationship to rational extremal theory require
+  a separate literature assessment before any public positioning.

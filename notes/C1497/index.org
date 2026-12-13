@@ -55,3 +55,16 @@ Obtain an independent mathematical review for proof results. Record
 evidence, limits and disposition. For a paper candidate propose a
 calibrated charter and visual argument. Give Opus a concrete example,
 controls and a reason to stop if the use case fails.
+
+* Private record and pending gates
+:PROPERTIES:
+:ID: org:01a26e94-f900-77ce-bb50-d2f0574e7807
+:ADDED: [2026-12-13 Sun 01:46]
+:END:
+
+- [[file:proof.org][Evaluation, recovery and operator proof]] · [[file:controls.org][Opus controls and evidence]].
+- [[file:astra-review.org][Astra independent technical read]] · [[file:2026-12-13-disposition.org][Responses and mystery ledger]].
+- [[file:brief.org][Proposed charter, calibration, visual plan and checklist]]. Approval
+  pending. No manuscript or release.
+- [[file:adaptive.org][Adaptive transcript]] · [[file:log-grid.org][Sharp long-interval constant]]. Separate
+  supplements pending independent review.
