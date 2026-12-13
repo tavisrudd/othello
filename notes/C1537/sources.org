@@ -1,0 +1,159 @@
+#+TITLE: What the receivers share and what the sender must separate
+#+DATE: 2026-12-13
+
+Zero sources read in full. Four primary works read in part and one
+historical attribution checked through metadata and a later paper.
+This bounded comparison gives positive matches for the [[file:../C1535/knowledge.org][local argument]].
+It makes no priority assessment for the linear specialization or
+the example. The square of the cube has a separate audit.
+
+* Scope of the matches
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-595660ef7b03
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+| Question | Credit | Work left for this instance |
+|----------+--------+-----------------------------|
+| What can two local answers share on every possible pair? | Nair's taxicab partition | Compute the components under the total erasure budget |
+| What is the shared label's entropy? | Gács and Körner's communicating classes | Specify support and component masses |
+| What could a pooled observer know? What is common knowledge? | Halpern and Moses's joint view and reachability | Identify worlds and include masks and receipts in each view |
+| What fixed message alphabet permits exact decoding? | Witsenhausen graph formulation via Charpenay, Le Treust and Roumy | Form the union of receiver conflicts and prove bounds on its chromatic number |
+
+* A direct probability-free precedent
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-59553ffe2050
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Girish N. Nair, [[https://arxiv.org/abs/1112.3471v5][A Nonstochastic Information Theory for Communication and State Estimation]].
+Read depth =partial=. Preprint v5, 11 Jan 2014. §III.C, Definition
+3.3 and remarks, Theorem 3.1, Corollary 3.1, component interpretation
+and two-agent example. Shared cache =arXiv:1112.3471=, PDF text.
+SHA-256 =39ad4556cc53a8e0b07476782e9e9523d9fa96d6f7ac709708bfc2695b8825fc=.
+
+Take the joint range of receiver views (X,Y). Move by keeping either
+coordinate fixed. Nair's theorem gives the unique finest partition
+isolated under such moves, and the corollary identifies maximin
+information with the log of its size. The example explicitly has two
+agents separately recovering the index. Any agreeing pair of rules
+a(X)=b(Y) stays constant on each path, and each view determines the
+component. This already gives the full nonlinear agreement principle.
+
+Distinct underlying worlds realizing the same pair do no harm. They
+are joined in one step, and each path of pairs lifts by taking any
+representatives. The erasure argument then shows that the component
+of a word w projects to w+D_s. This step uses the ability to clear one
+mask at a time and to realize every difference of weight ≤s at one
+receiver. A different admissible mask family can break either step.
+
+* Support and entropy
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-595456767b1d
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+P. Gács and J. Körner, [[https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf][Common Information Is Far Less Than Mutual Information]].
+Read depth =partial=. Published scan, Problems of Control and
+Information Theory 2 (1973), pp. 149–152 through (5b), especially
+Definitions 3–5 and Theorem 1. Author-hosted page images inspected
+directly. Cache list and URL checked, no DOI or arXiv key identified
+for this scan. PDF SHA-256
+=072e141dec08eabaee184b2289628480e99688e57c1e02216271d4849e3db861=.
+
+Their finite-alphabet communicating classes match the components
+when the joint law has exactly the allowed view pairs as its support.
+Definition 5 and (3)–(4) supply the paired class label. Theorem 1
+concerns the asymptotic shared code length for iid pairs with
+near-entropy total descriptions and allowed error in their Y-scheme.
+The one-word deterministic statement follows directly from paths.
+
+With all allowed worlds given positive probability and a uniform
+word, the cosets are equiprobable even when the masks depend on the
+word. At s=2 the example gives log₂ 4 = 2 both for the count in bits
+and for the entropy. Reweighting words can preserve all four classes
+while reducing entropy. Removing worlds can even change the classes.
+
+* Knowledge semantics
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-5953eba22a41
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Joseph Y. Halpern and Yoram Moses, [[https://arxiv.org/abs/cs/0006009v1][Knowledge and Common Knowledge in a Distributed Environment]].
+Read depth =partial=. arXiv version v1, 2 June 2000, clause (g) and
+joint-view discussion pp. 13–14, graph characterization following it.
+Shared cache =arXiv:cs/0006009=, PDF text.
+SHA-256 =c5c3bec6d5e66a49f1211ba190fdf623beec149723a9fdbd6cc3eaad1aa46530=.
+
+Distributed knowledge holds throughout the intersection of the two
+view classes. Common knowledge requires truth along all finite chains
+preserving one view per step. Hence at s=2 the unique pooled word and
+the four possible common labels are compatible. Neither the theorem
+nor a successful local decode makes receipt by the other team public.
+
+* One message to two decoders
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-5952675103ee
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+H. S. Witsenhausen, [[https://doi.org/10.1109/TIT.1976.1055607][The zero-error side information problem and chromatic numbers]].
+Read depth =abstract/metadata only= for the original, bibliographic
+metadata alone from [[https://dblp.org/rec/journals/tit/Witsenhausen76][DBLP]], IEEE Transactions on Information Theory
+22(5), 592–593 (1976). Cache DOI miss and publisher verification
+screen. Historical graph attribution =secondary only= through [18]
+and the discussion of Definition III.1 in the next source.
+
+Nicolas Charpenay, Maël Le Treust and Aline Roumy,
+[[https://arxiv.org/abs/2211.03649v2][Optimal Zero-Error Coding for Computing under Pairwise Shared Side Information]].
+Read depth =partial=. Preprint v2, 16 Dec 2022, Definition III.1
+and accompanying discussion, Definition III.2, Theorem III.4 opening
+proof equivalence and reference [18]. Shared cache =arXiv:2211.03649=,
+PDF text. SHA-256 =1e27d4c3f19b270792da7bdcc2339d19ef9da34b51d226fc327db4aabc26dd47=.
+
+Use the coloring equivalence only. Take one source symbol to be a
+whole word, the decoder side information to be its masked view, the
+encoder's side-information summary constant and the desired function
+the identity on words. Give every allowed pair positive mass.
+Their asymptotic rate and entropy optimization are separate objectives.
+
+For a sender seeing just the word, join distinct words sharing some
+possible view at either receiver. Equal colors on an edge defeat
+that decoder. A proper coloring leaves at most one compatible word
+per view and color, and the actual word supplies existence. Thus the
+one-shot alphabet cost is the chromatic number of this union. Under
+the stated budget the edges have distance at most s, since one
+receiver alone can lose the entire difference support. There is no
+requirement that both receivers simultaneously lose that support.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-595147815c8d
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+The same confusion edges do two different jobs. Without assistance,
+agreement identifies their endpoints and hence their transitive
+closure. With a public message, exact recovery only separates adjacent
+vertices. A proper color need never name an entire word uniquely on
+its own. If both may miss delivery, the possible receipts and who
+observes them must be specified before making a knowledge claim.
+These reductions settle the semantics. The minimum palette for the
+particular graph needs separate evidence.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a270e1-9f41-74ea-b5b3-5950037a9c74
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Web, 2026-12-13. Screened up to five linked headings per query.
+Cache checked before PDF retrieval. No archival or citation closure.
+
+- =Gács Körner common information less than mutual information pdf gacs bu=
+- =Witsenhausen zero error side information graph coloring 1976 pdf one shot proof=
+- =arxiv zero error side information characteristic graph coloring Witsenhausen one shot source coding=
+- =arxiv Halpern Moses knowledge common knowledge distributed knowledge reachability=
+- =Witsenhausen side information chromatic numbers 1976 doi 105=
+- =site:arxiv.org Nair maximin information overlap partition common variable taxicab connectivity=
