@@ -105,9 +105,10 @@ for(i=2,29,
   r=k^2-a-W[1]-Z[1];Z=[r,k*(W[1]-r)-W[2]]);
 must(mod49(U)==Z,"mod 49 replay");
 }
-logdir=Mod(lift((U[1]-P[1])/(14*P[2])),7);
+logdir=Mod(lift(-(U[1]-P[1])/(14*P[2])),7);
+V=ellmul(E,P,30);must(logdir==Mod(lift(-V[1]/(7*V[2])),7),"formal logarithm");
 tan2=Mod(lift(1/subst(B,x,-3)),7);
-must(logdir==6+2*u^2 && tan2==5+5*u+2*u^2,"transverse");
+must(logdir==1+5*u^2 && tan2==5+5*u+2*u^2,"transverse");
 print("P ",lift(P)," 29P mod 49 ",liftall(mod49(U)));
 print("log and rescaled tangent ",liftall([logdir,tan2]));
 Y=x^3+9*x^2+27*x; jmap=(Y+27)*(Y+3)^3/Y;

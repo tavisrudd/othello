@@ -13,7 +13,7 @@ This is a verified proper cut by a different method, independent of
 the claimed effective Vojta inequality. I also get
 \(\#X_{H_7}(\mathbb Q)=4\), all cusps. In particular row 7
 contributes no finite j, even at the branch values. Rows 1 and 4
-are untouched. This is a private proof and certificate, pending review.
+are untouched. This is a private proof and certificate, revised after [[file:2026-12-12-referee.org][independent review]].
 
 | h | absolute z (at infinity use Z/T^4) | j |
 |---+------------------------------------+---|
@@ -120,7 +120,9 @@ Indeed the square of the numerator in parentheses is the discriminant
 of \(B-rC\), namely \(fr^2+(a/25)r+d\). The expression extends
 at infinity, since \(1-r\) vanishes there. The two choices of q
 give opposite points. At either centre the point up to sign is
-\(P=(25f,125f(s-v))\).
+\(P=(25f,125f(s-v))\). For \(q=1\), infinity maps to \(-P\)
+and \(-3\) maps to \(P\), since \(h(1-r)\) tends to \(v-s\)
+at infinity and vanishes at \(-3\).
 
 ** A small upper-bound certificate
 
@@ -173,9 +175,11 @@ The prime 7 is inert and good. In the power basis the certificate gives
 This reduces to -P. In the formal parameter \(-X/Y\) at O, or by
 expanding X about -P with invariant differential \(dX/(2Y)\),
 \[
- \log(30P)/7\equiv (X(29P)-X(P))/(14Y(P))
-                 \equiv 6+2u^2\pmod7 .
+ \log(30P)/7\equiv -(X(29P)-X(P))/(14Y(P))
+                 \equiv 1+5u^2\pmod7 .
 \]
+The minus sign comes from \(Y(-P)=-Y(P)\). The checker also evaluates
+\(-X(30P)/(7Y(30P))\) directly and obtains the same residue.
 In particular P is nontorsion. The local logarithm on all of E is
 defined by multiplying into the formal group and dividing back in
 the local field. Every K-point has logarithm in the rational
@@ -191,7 +195,7 @@ its differential \(dX/(2Y)\) has coefficient, up to sign,
 \]
 respectively. This follows by differentiating B/C and using
 \(B-C=(s-v)(h+3)\). Here \(1/B(-3)\equiv5+5u+2u^2\pmod7\).
-Neither direction is proportional over \(\mathbb F_7\) to \(6+2u^2\).
+Neither direction is proportional over \(\mathbb F_7\) to \(1+5u^2\).
 
 Indeed for nonzero \(\tau\) the logarithm of the difference from the
 centre divided by \(\tau\) reduces to this differential coefficient.
@@ -460,7 +464,7 @@ Here GP was /nix/store/3zjg4rmw71l431zv6s4z5jpvlikqjg5h-pari-2.17.3/bin/gp.
 The producer is the same invocation with stdout redirected to
 certificate.txt instead of the comparison. Capture stderr in the
 check because GP can continue after errors. SHA256SUMS covers verify.gp
-(5585 bytes) and certificate.txt (1642 bytes). All inputs are literals,
+(5665 bytes) and certificate.txt (1642 bytes). All inputs are literals,
 with deterministic witnesses and no statistical assumptions.
 The certificate is line-oriented GP data. Its signed norms, sieve
 rows, local square witnesses, symbol matrices, pivot columns, local
@@ -494,6 +498,8 @@ review. No mechanized proof is claimed.
   of the Y data and a feasible certified realization of the prescribed
   search remain missing from this test. The direct proof removes that
   dependency for Y. No unresolved rational-point case remains here
-  given the stated inputs. The next useful check is an independent
-  review of this proof, especially the single-twist reduction, the
-  local descent witnesses and the normalized branch fibres.
+  given the stated inputs.
+- Settled after review. The signed logarithm reduces to \(1+5u^2\).
+  Reversing its sign preserves the line, so both tangent exclusions
+  and the resulting counts stand. The direct parameter check now
+  guards the sign as well as the direction.
