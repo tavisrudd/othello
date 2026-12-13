@@ -216,7 +216,7 @@ equals
 \]
 For each y the signed sum in z is zero. Bound the absolute term
 at z=0 by the sum of the others. This makes the display at most
-twice \(\Pr(X=1,Z\ne0)+q\Pr(Z\ne0)\).
+\(2(\Pr(X=1,Z\ne0)+q\Pr(Z\ne0))\).
 Each incident pair costs at most p³+p⁴ by a union bound.
 Replacing one conditional law at a time by the independent one,
 starting at the last edge, sums these errors by the triangle
@@ -392,7 +392,9 @@ on the smaller set exceeds 3λ/8 and every false matching mean on
 the larger set is at most (1+τ)²λ/4<3λ/8. At cutoff 3λ/8 the
 true and support-two Chernoff exponents are positive multiples of λ,
 and each further support increases the false rate by at least
-(3/8)log 2−(1+τ)²/8>0. The same union bound proves success.
+(3/8)log 2−(1+τ)²/8>0. The same union bound proves success. In the square
+case full-support directions are outside this matching calculation.
+Their scores are at most 1/2, below 3λ/8 eventually.
 For iid draws possibly with m>D, E R=D(1−(1−1/D)^m) is at least
 (1−exp(−1))min(m,D). Occupancy indicators have nonpositive pairwise
 covariance since (1−2/D)^m≤(1−1/D)^{2m}. Therefore Var R≤E R,

@@ -63,8 +63,12 @@ alignment with its edit count. Keep the observed levels unlabelled.
 4. For a promise failure compare 1,2,4,8 with 1,2,4,9. Both yield
    distinct subset sums. Deleting 8 from the first cube and 16 from
    the second gives identical data. Neither dictionary passes ternary
-   injectivity. Require a failed promise check. Withhold any
-   unqualified reconstruction.
+   injectivity. In fact the promise check must fail. An in-radius
+   cube of size 16 would share at least 14 observations with the
+   15 reported levels. Those 14 give 91 pairs with at most 15
+   possible positive differences. At most four differences can
+   score eight, with every other score at most four, allowing at
+   most 4·8+11·4=76 pairs. Thus no promised cube fits.
 
 These are designed hand examples. A real deployment needs exact
 additivity, known dimension, a justified promise and an upper bound
