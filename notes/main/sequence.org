@@ -56,6 +56,55 @@ across the whole programme. The seven-paper list below records the
 reading order and the briefs. It is not a separate execution queue.
 Use =c ID= for state. Re-rank when a control wins or a blocker clears.
 
+*** Global EV order · 13 December, after the Evolve assessment
+:PROPERTIES:
+:ID: org:01a270d0-0634-7007-829b-1b69032c395b
+:ADDED: [2026-12-13 Sun 12:10]
+:END:
+
+This is the execution order for the next research decisions.
+It supersedes numerical work order in the supporting notes below.
+Keep [[file:../C1480/index.org][C1480]] as release coordinator. Reassess when a comparison
+changes a claim or a decision clears. The list below this heading
+retains the evidence and briefs. It does not set a second queue.
+
+1. A+ · [[file:../C1536/index.org][C1536 parallel diagnostics]]. Tighten the guarantee against
+   an adaptive rival, then try to break it with clustered faults.
+   This could make the [[file:../C1524/index.org][fixed-size fit]] and [[file:../C1525/index.org][Fisher bounds]] useful
+   in a single retrieval workflow. Compare with one scan first.
+2. A+ · [[file:../C1522/index.org][C1522 attention memory]]. Check the nearest entropy
+   result before deciding what contributes to the AI launch.
+   A close match changes several claims at once.
+3. A+ · [[file:../C1544/index.org][C1544 physical repair]]. Close or narrow the two-change
+   gap. One witness serves [[file:../C1515/index.org][balanced-trace-decoding]], [[file:../C1537/index.org][agreement]]
+   and [[file:../C1549/index.org][Evolve discovery]]. Keep [[file:../C1538/index.org][adaptive readings]] separate.
+4. A · [[file:../C1545/index.org][C1545 anytime regret]] then [[file:../C1533/index.org][C1533 solver budgets]].
+   Test whether a tighter bound pays for checking. Opus can
+   assess [[file:~/src/ergodis-private/notes/C1696/index.org][Ergodis C1696]] without a new theorem.
+5. A · [[file:../C1540/index.org][C1540 eviction feedback]], then [[file:../C1547/index.org][C1547 predictions]].
+   Require credible timing and separate storage. Follow with
+   [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if an actual repair
+   decision distinguishes the propositions.
+6. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
+   [[file:../C1548/index.org][C1548 sampling]]. Establish which fixed-geometry result
+   survives prior work before investing in a demo.
+7. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
+   [[file:../C1541/index.org][C1541]] a stochastic gate, [[file:../C1513/index.org][C1513]] aggregate-only access
+   and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
+   portfolio and editorial queue below in place.
+
+The highest release leverage remains [[file:../C1509/index.org][C1509]], [[file:../C1510/index.org][C1510]] and [[file:../C1511/index.org][C1511]]
+when charter decisions permit public work. The AI opener is unchanged.
+For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
+gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
+[[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.
+
+*** Supporting evidence and handoffs
+:PROPERTIES:
+:ID: org:01a270d0-0634-7007-829b-1b68571a00de
+:ADDED: [2026-12-13 Sun 12:10]
+:END:
+
 The launch opener is [[file:../C1509/attention-subset-cost.pdf][attention-subset-cost · 12-page private draft]].
 [[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. Keep public preparation
 behind Tavis’s charter decision. Distinguish retaining evidence from
@@ -127,12 +176,12 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    - [[file:../C1535/index.org::*Portfolio decision · 13 December][C1535 · Halpern and Pearl]]. Separate agreement after private
      losses, responsibility for an outage and individual effects
      of an attention intervention. Private results, no added papers.
-   - [[file:../C1534/programme.org][Ranked leads and comparison criteria]]. After the controller comparison,
-     take [[file:../C1536/index.org][C1536 · parallel diagnostics]], [[file:../C1537/index.org][C1537 · common knowledge]],
+   - [[file:../C1534/programme.org][Ranked leads and comparison criteria]]. Related cards
+     include [[file:../C1536/index.org][C1536 · parallel diagnostics]], [[file:../C1537/index.org][C1537 · common knowledge]],
      [[file:../C1540/index.org][C1540 · eviction feedback]], [[file:../C1539/index.org][C1539 · outage responsibility]],
      [[file:../C1538/index.org][C1538 · delayed readings]], [[file:../C1541/index.org][C1541 · paired attention gates]]
      and [[file:../C1542/index.org][C1542 · observation time]]. Keep the existing paper gates.
-9. Next independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
+9. Independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
    bundling the bits result with attention. Preserve the access model.
 10. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
    Follow with [[file:../C1515/index.org][C1515]] if a 40-reading erasure demonstration can inform

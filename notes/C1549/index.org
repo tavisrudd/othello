@@ -89,3 +89,14 @@ outside the requested search.
 - [[file:../C1543/index.org][C1543 · Certified heuristics]]
 - [[file:../C1544/index.org][C1544 · Failure witnesses]]
 - [[file:../C1546/index.org][C1546 · Coverage assumptions]]
+
+* Ergodis assessment cards for Opus
+:PROPERTIES:
+:ID: org:01a270cf-ecc8-765e-a147-20063dbc461a
+:ADDED: [2026-12-13 Sun 12:10]
+:END:
+- [[file:~/src/ergodis-private/notes/C1699/index.org][C1699 · select informative probes]] after exact propagation.
+- [[file:~/src/ergodis-private/notes/C1700/index.org][C1700 · learn guarded reductions from counterexamples]].
+- [[file:~/src/ergodis-private/notes/C1701/index.org][C1701 · recover exact hidden symmetries]].
+- [[file:~/src/ergodis-private/notes/C1702/index.org][C1702 · allocate compute by net verified savings]].
+- [[file:~/src/ergodis-private/notes/C1703/index.org][C1703 · retain distinct representation families]].
