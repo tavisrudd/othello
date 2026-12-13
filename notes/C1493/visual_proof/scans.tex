@@ -178,9 +178,13 @@ Let $G,F$ stay put and emit $a$ with probability $1/4$.
 Every event record has the same likelihood from either start.
 Yet after $a$, one start gives certainty of $G$, the other of $F$.
 \medskip\par
-For a posterior alone the opposite exception is possible. If every
-nonzero row for an event points in one direction, the event resets
-the posterior even when its probability varies.
+\argumentlabel{from the paper}\quad By \emph{Posterior alone} in the private proof, initial
+block masses determine the block posterior for every start and
+every possible word if and only if each event $e$ passes one of
+two tests. Either rows of $A_eP$ agree within each block or all
+its nonzero rows across blocks are proportional, resetting the posterior. To detect
+impossible words too, require agreement within each block on which
+events have zero probability.
 \end{panel}
 \takeaway{Matching event probabilities and matching destinations separately can still give disjoint posteriors.}
 
@@ -221,7 +225,7 @@ $\eta$ in total variation.
  \node[above] at (\x,\y+.76) {$\l$};}
 \draw[secondary,dotted] (7.26,1.01)--(7.26,4.37);
 \end{fig}
-\captionline{\argumentlabel{illustration}\quad Align the common mass $m$ within one record. The two unmatched pieces are each at most $d_t$.}
+\captionline{\argumentlabel{illustration}\quad Align the common mass $m$ within one record. Each unmatched piece is at most $d_t$, so $m\ge\max(p,q)-d_t$.}
 \medskip
 While histories agree, pair their common next-row mass. They stay
 matched with probability at least $1-\eta$ each step. Joint error
@@ -273,7 +277,7 @@ layer $s=0,\ldots,t-1$. Start in layer zero.
 \draw[solidline,->] (8.01,3.54)--(10.09,2.41) node[midway,above] {$a$};
 \draw[secondary,dashed] (9.44,.23) rectangle (11.74,4.19);
 \end{fig}
-\captionline{\argumentlabel{illustration}\quad Only the selected path is drawn. The last column repeats the first states. The final block is read on arrival.}
+\captionline{\argumentlabel{illustration}\quad A separate three-step example. Only the selected path is drawn. The last column repeats the first states. Read the final block on arrival.}
 \medskip
 Install the row $f_{s,i}/x_{s,i}$, or any allowed row at zero mass.
 Send \emph{every} pair $(e,j)$ to $(j,(s+1)\bmod t)$.
@@ -460,9 +464,13 @@ $X_s$ just after $s$ steps.
 \captionline{\argumentlabel{exact example}\quad The three-stage path. Entries are the products in the sum, blanks are zero. Each column totals $p_3=1$.}
 \medskip
 Sum over the $t$ cuts and bound each occupancy by one.
-The remaining times visit $1,\ldots,t$ once each. Every row
-sums to at most one since the first-exit times are disjoint.
+By time homogeneity each state has the same exit law at every cut.
+The remaining times visit $1,\ldots,t$ once each. These first-exit
+events are disjoint, so each row sums to at most one.
 With $m$ queue states this proves $t p_t\le m$.
+\medskip\par
+At scan three, two states give $p_3\le2/3$. This bound alone
+cannot decide whether the chance can exceed $1/2$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Try once per lap}{local argument}

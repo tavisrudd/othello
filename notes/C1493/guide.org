@@ -150,3 +150,78 @@ records could occur.
   for intermediate caps and joint attainability over words remain
   open in this work. The classical first-exit comparison in
   [[file:memory.org][memory.org]] rules out treating the objective itself as new.
+
+* Independent retell and revision · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: retell
+:ID: org:01a26ec2-5187-74eb-ad67-d196c20ccc96
+:ADDED: [2026-12-13 Sun 02:35]
+:END:
+
+[[file:astra-guide.org][Astra at 2b14a0660]] read the guide frozen at 2e6ca56ec unaided
+and calibrated it against the private proof. Minor revision.
+The worked screen, construction and first-exit argument survived.
+Terra checked the following changes against the cited records.
+
+- Plate 2 imports [[file:proof.org::*Posterior alone][Posterior alone]] in a separately labelled passage.
+  For each event allow either within-block equality or proportional
+  nonzero rows across blocks. Detecting impossible words also requires
+  each source block to agree on which events are impossible. The
+  likelihood-only span algorithm remains in the proof record.
+- Plate 3 gives the overlap inequality beside the bars. Bounding
+  both p−m and q−m gives m≥max(p,q)−d_t before normalization.
+- Plate 4 distinguishes the separate three-step schematic from the
+  numbered split. Plate 6 keeps the instruction to compute from the
+  right and read actions from the left. Its drawing is unchanged.
+- Plate 8 identifies the same exit law at every cut by homogeneity.
+  It returns to the two-state bound 2/3 and the strict 1/2 screen.
+  The general cut inequality alone cannot decide that comparison.
+  See the separate hand check below for this particular case.
+
+The [[file:visual_proof/scans.pdf][revised PDF]] has SHA-256
+=c51b0dcef4400622077f124a42b9b02fe15c6ae3840df03fc7d413027ee5e6e5=.
+Reran =make update= and =make check= in visual_proof. The independent
+build matched the PDF and all nine PNGs. Inspected each changed page
+in colour and grayscale. Only PNGs 3, 4, 5 and 9 changed. Label
+checker passed all 16 panel headings. Checked the added import
+label separately. Verified A4 dimensions, metadata, footer numbering
+and lack of duplicate words at identical coordinates. PDF word counts
+by the same extraction rose from 2331 to 2409, under 4%. The
+accordion converter remained idempotent. Local rendered Markdown in
+Firefox 159.0.1 loaded 17 images. At 1120 and 390 px every jump and
+return passed for both initial fold states. No manuscript sign-off.
+
+* Final mystery ledger · ej + tt · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: final-ledger
+:ID: org:01a26ec2-5187-74eb-ad67-d195c5bfb917
+:ADDED: [2026-12-13 Sun 02:35]
+:END:
+
+Settled in this private hand check after the reader review. Does a
+second queue state suffice to trigger the strict screen on scan three?
+In the [[file:example.org][parcel model]] the answer is no. The three maxima with one, two
+and three queue states are 4/27, 8/27 and 1. This small calculation
+supplements the guide and was outside Astra's read.
+
+Condition on aaa. The constant observation rate gives the same
+transition law at every step as in [[file:memory.org][the cut proof]]. By linearity in
+the initial law we may start at state one, relabelling if needed.
+Write the two queue rows as (a,b) and (c,d), with entries nonnegative
+and row sums at most one. The deficits are release probabilities.
+After two waits the queue masses are a²+bc and b(a+d), giving
+\[
+ p_3=(a^2+bc)(1-a-b)+b(a+d)(1-c-d).
+\]
+At fixed a,b,d this is affine in c. At c=1−d the second term
+vanishes and the first is at most (a+b)(1−a−b)≤1/4.
+At c=0 the expression is affine in b. At b=0 it is a²(1−a)≤4/27.
+At b=1−a it is (a+d)(1−a)(1−d)≤(2/3)³ by AM–GM since the three
+factors sum to two. Take a=d=1/3, b=2/3 and c=0 for equality.
+Thus three queue states are needed even to cross 1/2 under these
+specific assumptions.
+
+Open here. The general smaller-cap optimum and simultaneous
+attainment for multiple words remain outside this argument. The
+[[file:brief.org][earlier ledger]] and the existing one-tick literature comparison still
+apply. No novelty or performance conclusion follows.

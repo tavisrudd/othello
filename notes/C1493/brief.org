@@ -153,7 +153,7 @@ the first two items. Claim map and proposed route covers the third
 and fifth. Positive comparisons covers the fourth. No baseline PDF
 before drafting. Remaining manuscript, literary and export checks
 are pending author approval and assembly. The technical report and
-[[file:guide.org][private visual checks]] do not count as a manuscript review.
+[[file:guide.org][private visual checks]] and [[file:guide.org::#retell][retell disposition]] do not count as a manuscript review.
 
 ** Before drafting or substantial revision
 :PROPERTIES:
@@ -199,7 +199,7 @@ are pending author approval and assembly. The technical report and
 - [ ] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route

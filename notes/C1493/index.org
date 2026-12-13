@@ -63,7 +63,7 @@ applied comparison for Opus. Use a private report if no paper is justified.
 - [[file:proof.org][Proof and boundaries]] · [[file:memory.org][quantitative first-exit bound]] · [[file:fable-review.org][independent review]].
 - [[file:replay/2026-12-13-control.org][Exact 24-state replay and two-event gap]] · [[file:example.org][three-scan example and Opus comparison]].
 - [[file:brief.org][Proposed charter, technical dispositions and checklist]] · [[file:guide.org][visual plan and checks]].
-- [[file:README.md][Private navigation]] · [[file:visual_proof/scans.pdf][Eight-plate guide]] frozen at
-  2e6ca56ec for an independent retelling.
+- [[file:README.md][Private navigation]] · [[file:visual_proof/scans.pdf][Revised eight-plate guide]] ·
+  [[file:astra-guide.org][Astra’s retell]] · [[file:guide.org::#retell][disposition]] · [[file:guide.org::#final-ledger][final ledger and two-state hand check]].
   Keep as a private report pending assessment of distinct contribution
   and author approval. No manuscript, software change or public claim.
