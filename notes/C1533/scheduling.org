@@ -1,0 +1,116 @@
+#+title: C1533 · What balance controls and what reversal destroys
+#+date: 2026-12-13
+
+Private comparison for [[file:index.org][C1533]] and [[file:../C1532/cadence.org][the rolling budget]]. Zero full-text
+reads, one partial primary monograph read and two abstracts. The balanced
+calendar itself is classical. Two natural attempts to deduce the controller
+guarantee directly from the monograph fail below. These tests leave other
+derivations open. No priority verdict or manuscript claim.
+
+* Where the quantifiers differ
+:PROPERTIES:
+:ID: org:01a270eb-48aa-756d-8486-ed8199151ebd
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+In [M] §1.3, (1.12) and Theorem 7 optimize a limsup Cesàro
+cost with an upper bound on limsup frequency for decreasing costs
+under three hypotheses including multimodularity. The bracket sequence
+(1.13) uses floors. Our ceiling prefix is the complement of the floor
+prefix at rate 1−p, so the two possible counts in every length L
+follow immediately by subtraction. Credit this construction separately
+from the controller argument.
+
+A hard ceiling involves every time, including the very first update
+from radius one. At a=1/2, e=1/8, b=3/5 and p=1/2, alternating
+E,A gives B=(3/5)(1+1/2)/(1−1/16)=24/25. Starting with A
+instead gives 11/10 on tick one despite exactly the same steady peak.
+Also a feasible schedule of low liminf frequency need not satisfy the
+same limsup restriction. C1532 uses low prefix records to cover that
+distinction, then controls the initial tail separately.
+
+* Two direct reduction tests
+:PROPERTIES:
+:ID: org:01a270eb-48aa-756d-8486-ed80a1cdbc7f
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+These are our deductions, with 1 denoting E and 0 denoting A.
+
+- [M] Definition 1, (1.1) requires nonpositive mixed differences.
+  Write f for the radius after four steps from zero, with a=1/2,
+  e=1/8. For x=0101, v=(1,−1,0,0), u=(0,0,1,−1), the four
+  values of 128f/b at x, x+v, x+u, x+v+u are 153,156,201,204.
+  Indeed f/b=1+c₄+c₄c₃+c₄c₃c₂. The individual moves change
+  only the last and second terms respectively. Thus squaring gives
+  a strictly positive mixed difference. Even the penalty max(f−1,0)
+  fails at b=128/202, since only the last corner incurs any penalty.
+  Applying Theorem 7 directly to these costs is unjustified.
+
+- [M] Definitions 23–24 compare cyclic gaps at every order by
+  majorization. Theorem 102 and Corollary 12 apply to a periodic
+  D/D/1 queue from empty. For the controller compare repeating
+  E E A E A A and E A E E A A. Their cyclic gaps (1,2,3)
+  and (2,1,3) agree as multisets, and so do all sums of two
+  successive gaps and the full sums. Either is as regular as the
+  other. But at a=1/2 and e=1/8 their stationary peaks divided
+  by b are respectively
+  \[
+    \frac{921}{512(1-1/4096)},\qquad
+    \frac{915}{512(1-1/4096)} .
+  \]
+  In the periodic orbit the normalized state is at most 2, hence
+  at most 5/4 just after E and at most 13/8 after E,A.
+  The only A,A ending exceeds 7/4 and gives the peak.
+  Its six suffix products of lengths 0 through 5, scaled by 512,
+  are 512,256,128,16,8,1 versus 512,256,128,16,2,1.
+  Each full period contributes a further factor 1/4096.
+  At b=512/918 the first word eventually fails even from zero,
+  while the second works from zero by monotonicity. Thus even
+  feasibility from zero fails to respect this regularity order.
+
+The obstruction is temporal alignment. Each order can have identical
+gap statistics while a long current gap sees different previous gaps.
+The C1532 proof prices suffixes ending together. These examples do
+not challenge either source theorem.
+
+* Source records and coverage
+:PROPERTIES:
+:ID: org:01a270eb-48aa-756d-8486-ed7ffd07efe0
+:ADDED: [2026-12-13 Sun 12:39]
+:END:
+
+- [M] E. Altman, B. Gaujal and A. Hordijk, [[https://www-sop.inria.fr/maestro/personnel/Eitan.Altman/PAPERS/bookmm.pdf][Discrete-event control of stochastic networks]].
+  Read depth =partial=. Author-hosted monograph dated August 4,
+  2003, identified via [[https://www-sop.inria.fr/members/Eitan.Altman/gg.html][the author's list]] and [[https://doi.org/10.1007/b93837][Springer]].
+  Cached key =10.1007/b93837=, SHA-256
+  =117def68568623746c22adc4ae15bea9fedfd14f35b2cb5935039866341ac60a=.
+  Inspected rendered PDF pages 1,5,7–11 and printed pp. 12–13,
+  21–22,25–27,40–41,285,287–290. Used §1.2 Definition 1,
+  §1.3 Definition 2 and Theorem 7, §2.2 Definition 5,
+  §§14.2–14.3 definitions and D/D/1 result. Text extraction garbled.
+  No assertion of identity with the published edition.
+- [H] B. Hajek, [[https://doi.org/10.1287/moor.10.4.543][Extremal Splittings of Point Processes]].
+  Read depth =abstract/metadata only= via [[https://experts.illinois.edu/en/publications/extremal-splittings-of-point-processes/][Illinois publication record]].
+  The example optimizes long-term average queue size. Publisher PDF
+  returned HTTP 403, author's listing lacked a direct paper link.
+- [R] E. Altman, B. Gaujal and A. Hordijk, [[https://doi.org/10.1023/A:1014527021197][Regular Ordering and Applications in Control Policies]].
+  Read depth =abstract/metadata only= via [[https://lacuna.tiptreesystems.com/work/regular-ordering-and-applications-in-control-policies][Lacuna]] search excerpt.
+  Periodic gaps and maximal travel times motivated the [M] check.
+  Springer PDF URL returned HTML. No transfer of [M] theorem numbering.
+  For [H] and [R], OpenAlex works lookups by DOI returned no PDF
+  location. Neither abstract limits what the full paper might contain.
+
+Search log, Web search on 13 December 2026. Counts are title/URL rows
+inspected per query, including duplicates, capped at ten. Selected direct
+author, publisher and named title matches to locate the two criteria
+above. No exhaustive screening, no citation graph claim. MathSciNet
+NOT COVERED (institutional access), Scholar and zbMATH outside scope.
+
+#+begin_example
+10 Hajek Extremal splittings point processes Altman Gaujal Hordijk regular sequences admission control pdf
+5 "Extremal Splittings" Hajek site:illinois.edu pdf
+10 "Regular Ordering and Applications in Control Policies" pdf Altman Gaujal regular sequences Hordijk
+10 "Multimodularity" "Balanced" "optimal" Hajek Gaujal sequences multimodular functions Altman pdf balanced rate
+10 "Balanced sequences and optimal routing" doi pdf Gaujal INRIA Altman RR
+#+end_example
