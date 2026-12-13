@@ -1,0 +1,379 @@
+#+title: C1493 · Which predictions survive a hidden-state quotient? · 13 December 2026
+
+Private mathematical record. Finite state and observation spaces, row
+convention. No priority, implementation or runtime assertion. The exact
+block identity is established lumpability. The robust optimization
+below uses ordinary backward induction with independent row choices.
+
+* Contracts
+:PROPERTIES:
+:CUSTOM_ID: contract
+:ID: org:01a26e6e-a560-7197-b8fe-53f98d9f8eb4
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+Let A_e be nonnegative n by n matrices indexed by observed events e
+with Σ_e A_e row stochastic. Entry (i,j) is the joint probability
+of observing e and moving to j conditional on state i. A nonempty
+partition into k nonempty blocks has indicator matrix P. For an
+initial probability α and a word w write A_w for the ordered product,
+including the identity for the empty word. The unnormalized state
+output is α A_w P. Its sum is the likelihood of w. Normalize by this
+sum for the posterior over blocks only when it is positive.
+
+The observer retains the initial block distribution β=αP and the
+observations. The contracts below have different universal quantifiers.
+
+1. With a known model, retaining both likelihood and block posterior
+   for every α and w is equivalent to the labelled block identity.
+   Preserving normalized posteriors alone admits a rank-one exception.
+2. With a proposed quotient and row error bounds one can control
+   joint error uniformly, with an unavoidable likelihood denominator
+   for a particular posterior.
+3. If the retained model information is instead a polytope of
+   allowed joint event/destination rows per block, one can obtain
+   the exact interval for a posterior payoff for one specified word,
+   over *all* finite time-homogeneous hidden refinements satisfying
+   these restrictions. At horizon t≥1 at most t hidden states per
+   block suffice to attain every feasible value. The worst-case
+   requirement of t in one block is exact.
+
+Part 3 is also a safe outer bound for a fixed hidden model that
+supplied the rows. Its sharpness applies to the information retained.
+It does not assert arbitrary freedom to change transitions of that
+fixed model, or one common extremizer for every observed word.
+
+* Exact output tests
+:PROPERTIES:
+:CUSTOM_ID: exact
+:ID: org:01a26e6e-a560-7197-b8fe-53f8ae85a1ab
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+For every event e require
+\[
+                         A_e P = P B_e.                         \tag{1}
+\]
+Equivalently, for any two states in the same block their rows of A_e P
+are equal. If the two outputs in contract 1 are determined by β for
+each event, two point masses in the same block must give equal rows.
+Zero likelihood gives the zero row too. Conversely (1) defines unique
+nonnegative B_e with Σ_e B_e stochastic. Multiplication gives
+A_w P=P B_w for all w. This also proves equality of the block path
+law jointly with the events by inserting block indicators between
+steps. For a required block b, the hidden diagonal selector times P
+is P times its block selector. Rewards constant within blocks therefore
+survive. For a final hidden payoff h required also at the empty word,
+being constant on blocks is necessary by point masses. No general
+within-block posterior is recoverable. For restricted initial laws
+or particular nonempty words this necessity can weaken.
+
+For likelihood alone, the exact test that β determines all word
+probabilities is
+\[
+ \operatorname{span}\{A_w\mathbf1:w\text{ any word}\}\subseteq
+ \operatorname{im}P.
+\]
+This follows by point masses and linearity. Start with the column
+of ones and adjoin all left images under the A_e until the span
+stabilizes. Each strict enlargement increases dimension, at most n.
+If the test passes an actual labelled quotient on k states realizes
+these likelihoods. Let R have one probability row per block, supported
+on that block, so RP=I. Take B_e=R A_e P. By induction on word
+length P B_w 1=A_w 1, since PR fixes each A_w 1 and prepending an
+event preserves this span. The criterion can therefore be weaker
+than (1).
+
+** Posterior alone
+:PROPERTIES:
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad769afa212
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+Assume only that on every true positive-likelihood input the normalized
+posterior can be computed from β and the word. Impossible words need
+no output under this convention. The following eventwise criterion
+is necessary and sufficient. For each e, either (1) holds for this
+event or all nonzero rows of A_e P are proportional to one another.
+
+Indeed, fix e and two nonzero rows in one block. Their point masses
+require the same normalized output. If two rows in a block differ
+in size but have the same direction, or one is zero and the other
+nonzero, choose a nonzero row of another direction if one exists.
+It must come from another block by the point-mass test. Mix that
+point mass with either of the two original point masses in equal
+proportions. Both inputs yield the same β, but the normalized
+coefficient of the new direction differs strictly with the size
+of the original row. This is impossible. Thus any failure of (1)
+forces a common direction for all nonzero rows.
+
+Conversely take R above with strictly positive entries on its own
+block and B_e=R A_e P. Under (1) the usual update works. In the
+exceptional case the posterior is the common direction normalized to
+sum one. Every true positive event is positive in this quotient at
+the same block prior, since every hidden row contributing to it is
+represented in R. Induction applies at all prefixes of a possible
+word. If the contract additionally requires detecting impossible
+words, require within-block agreement of the zero versus nonzero
+status of each event row. Necessity is immediate, and sufficiency
+follows since positivity of an event then depends only on the occupied
+blocks. For example, two states in one block may emit a with
+probabilities 1/3 and 2/3, emit b otherwise and always move to one
+fixed third state in the other block. Give that state both events
+with probability 1/2 and a self-loop. Both events reset the block
+posterior while likelihoods differ.
+
+** Parameters
+:PROPERTIES:
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad649294fa8
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+For a fixed partition and rational entries in parameters, subtraction
+of the block sums and multiplication by a common denominator that is
+nonzero throughout the domain reduces the test to polynomial identities.
+Identically vanishing coefficients suffice. They are necessary for
+agreement on a nonempty open set in the ambient parameter coordinates,
+by univariate uniqueness applied successively on an open box. On a
+constrained lower-dimensional family use its own parametrization or
+check vanishing on the family. A few sample points without a degree
+argument do not certify an identity. For instance a small multiple of
+a product of squared distances to any finite scalar grid can transfer
+mass between two positive entries on a compact interval while vanishing
+on that grid. Start with equal rows and use different destination
+blocks. All derivatives of the likelihood agree where the underlying
+identity holds on an open set and the data are smooth to that order,
+with the same initial block masses as functions of the parameters.
+Posterior derivatives also require positive likelihood.
+
+* A sharp limit to pathwise accuracy
+:PROPERTIES:
+:CUSTOM_ID: rare
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad531510154
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+For a stochastic labelled candidate B, let η be the maximum over
+hidden states i of the total variation distance between probability
+rows indexed jointly by e and destination block b,
+\[
+ ((A_eP)_{ib})_{e,b},\qquad ((PB_e)_{ib})_{e,b}.
+\]
+Total variation for probabilities is half their ℓ¹ difference.
+Start both processes with matching blocks. When their event and
+block paths still agree, couple the next event/block rows by their
+coordinatewise common mass, then sample the detailed successor
+conditionally in the hidden process. They stay matched with conditional
+probability at least 1−η. Iterating, their joint laws of event words
+and final blocks at length t differ by at most
+\[
+                       d_t=1-(1-\eta)^t
+\]
+in total variation. The likelihood discrepancy for any word is at
+most d_t. This joint estimate is attained by a chain that at each
+step emits a with probability 1−η instead of one, independently,
+with the remaining probability on b. One state suffices.
+
+Let p,q be the true and candidate likelihoods of a fixed word and
+both positive. If m is the common mass of the two unnormalized
+final block vectors, their positive and negative discrepancies
+p−m and q−m are each bounded by d_t, since they are restrictions of
+the joint discrepancies. After normalization their common mass is at
+least m/max(p,q). The posterior total variation is therefore at most
+\[
+                 \min(1,d_t/\max(p,q)).
+\]
+This bounds the expectation difference for payoffs in [0,1].
+If q=0 on a true possible word the candidate posterior is undefined.
+
+The denominator is sharp already in one step. With one source and two
+destination blocks let an event a have likelihood p>0 in both models.
+Put its joint mass p on the first destination in one, and p−η,η on
+the two in the second, 0≤η≤p. Make the complement identical and all
+other source rows identical. The joint error is η and the posterior
+distance η/p. No bound tending to zero with η alone is possible.
+
+A separate finite example defeats ordinary transition lumping even
+with exact word probabilities. Put i,i' in one block C and use
+two singleton blocks G,F. From i send mass ε on (a,G), ε on (b,F)
+and 1−2ε on (b,C), for 0<ε≤1/2. From i' interchange G and F.
+For transitions into C choose either hidden state consistently.
+At G and F stay put with event probabilities ε,1−ε. All hidden
+states have the same event probabilities at every step, so the
+observations are iid and likelihoods agree from every initial law.
+Forgetting the labels gives equal transition block sums within C.
+Yet given a from C the two point-mass starts have disjoint posteriors.
+Any block-only estimate faces worst error at least 1/2 on the payoff
+of G. The average C row has joint error ε relative to either true row.
+
+* Exact enclosure given only row constraints
+:PROPERTIES:
+:CUSTOM_ID: bounds
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad4f72aa1e0
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+For each source block i fix a nonempty polytope K_i of probabilities
+on (event, destination block). For example use the convex hull of the
+rows from detailed states of block i. Admit every finite homogeneous
+hidden chain with the given blocks and every initial law inducing β,
+provided each detailed state's aggregated row belongs to its K_i.
+No bound is imposed on the number of hidden states. No other joint
+constraint links the choices in two states. In particular detailed
+destinations within a block may be chosen freely. A vertex description
+can retain the entire original list as candidate rows.
+
+Fix a single word e_1…e_t of length t≥1. Let x_{s,i} be the probability
+of the length-s prefix and block i. Set x_0=β and use joint flows
+\[
+ f_{s,i}\in x_{s,i}K_i,\qquad
+ x_{s+1,j}=\sum_i f_{s,i}(e_{s+1},j),\qquad 0\le s<t .
+\]
+At zero mass the only flow is zero. These are linear constraints by
+writing each f as a nonnegative combination of the row vertices whose
+coefficients sum to x_{s,i}. The feasible flows form a compact
+polytope, since every mass lies between zero and one.
+
+The projected final vectors x_t are exactly those possible in this
+class. For necessity sum the joint rows over hidden states weighted by
+their prefix masses. Convexity gives the inclusion. For sufficiency
+choose the row f_{s,i}/x_{s,i} wherever defined, and any admissible
+row otherwise. Make hidden states (i,s) with 0≤s<t. Start on layer
+zero. At each state use that row, sending every event/destination
+pair (e,j) to (j,(s+1) mod t). This is a single homogeneous chain.
+The last transition may reuse layer zero since only the terminal
+block is read. Induction gives all the prefix flows simultaneously.
+This proves the t-state upper bound. If the *whole* hull must be
+realized in each block, one may also add unreachable vertex rows,
+possibly exceeding that bound. If only a fixed detailed model is
+allowed, the flow set can be larger than its feasible set.
+
+For a block payoff g let λ(x)=Σ_i x_i. First maximize λ(x_t).
+If zero, the word is impossible throughout this class. Otherwise
+the possible posteriors x_t/λ(x_t) form exactly the convex hull
+of the normalized positive-mass vertices of the terminal polytope.
+Indeed normalization reweights the convex coefficients by the
+vertex masses. Conversely divide desired coefficients by those
+positive masses and renormalize to obtain a realizing mixture.
+Zero-mass vertices can be discarded. Consequently the payoff values
+form a closed interval [l,h] even without a uniform likelihood floor.
+The midpoint minimizes worst absolute error over this class at
+this word, with error (h−l)/2. This is a conditional statement with
+the observed word fixed, not an average over likely observations.
+
+** Backward threshold test
+:PROPERTIES:
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad329443903
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+Write V_t=g−z1 for a proposed threshold z. Recursively put
+\[
+ V_s(i)=\max_{a\in K_i}\sum_j a(e_{s+1},j)V_{s+1}(j).
+\]
+Then βV_0 is the maximum of x_t·(g−z1). Indeed multiplying each
+inequality by x_{s,i} and summing bounds the next value. Choosing
+maximizing rows in every layer attains equality by the homogeneous
+construction. The same recursion with minima gives the minimum.
+With terminal vector 1 instead, the maximum tests possibility.
+
+On a possible word, h>z iff the maximum is strictly positive, l<z
+iff the minimum is strictly negative. Thus to certify h≤z test for
+a nonpositive maximum. A zero maximum does not imply h=z if the
+word can have zero mass. For example, one row can avoid event a
+entirely while another emits a with certainty. With g identically
+zero and z=1/2 the maximum centered value is zero but h=0. One can
+also break ties by maximizing the word mass second, propagating
+pairs lexicographically through the sums and row optimizations.
+All flow weights are nonnegative, so the same induction works.
+A zero optimal centered value with positive secondary mass then
+witnesses equality. For the lower endpoint maximize the negative
+centered payoff with the same tie rule.
+
+Every linear test can choose a vertex per block per layer. Thus for
+rational data the exact endpoints can be found by comparing the
+positive-likelihood ratios over the finite vertex policies. At an
+endpoint apply the lexicographic test to see a positive-mass
+maximizer among them. Equivalently on the flow system impose
+λ(x_t)=1 after scaling *all* variables by the reciprocal original
+word mass, including a free scale multiplying β at time zero. The
+new linear feasible set maps back by division by that scale, which
+is at least one. Optimize the terminal payoff there. Bisection of
+the strict threshold tests yields any requested absolute enclosure
+for bounded g without enumerating policies. Testing a strict
+inequality must keep the zero-mass convention above.
+
+* A tight hidden-memory obstruction
+:PROPERTIES:
+:CUSTOM_ID: clock
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad27c870e1c
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+Take three blocks C,G,F, initial C and events a,b. Fix 0<ρ<1.
+All rows send probability 1−ρ on (b,F). The remaining ρ goes on
+event a. From C it may be split arbitrarily between C and G.
+From G and F it all goes to F. Thus every state gives the word a^t
+likelihood ρ^t. All permitted rows in C are within joint total
+variation ρ of one another. Read the terminal indicator of G.
+
+The upper endpoint is one. On the a branch wait in C for t−1 steps
+then enter G. A homogeneous realization requires at least t states
+in C. Indeed given a^t, paths have the transition probabilities
+of the hidden a-matrix divided rowwise by ρ, since the event rate
+is constant. To end surely at G, every positive path must stay in
+C until the last step. Along a positive path the t visited C states
+must be distinct. Otherwise shortcut the segment between two visits
+to the same state and reach G with positive probability strictly
+earlier. Continuing then forces F, a contradiction. This argument
+includes arbitrary randomized initial states and transitions.
+One G and one F suffice alongside t clock states. With a smaller
+fixed cap on C one cannot even approach one: the possible C-to-C
+substochastic matrices and starts form a compact set and the payoff
+is continuous with constant positive denominator. Destination detail
+in G and F is immaterial.
+
+If C has just one state and the conditional wait probability is v,
+the posterior is v^{t−1}(1−v). For t≥2 its maximum is
+\((t-1)^{t-1}/t^t\) by differentiation. For t=1 it is one.
+Waiting forever gives zero. Hence the time-homogeneous one-state
+quotient and a time-homogeneous hidden refinement realizing different
+rows at different visits can have very different sharp intervals.
+This also gives a counterexample to treating the flow enclosure as
+automatically sharp under a fixed hidden-state cap.
+
+* Cost and evidence boundary
+:PROPERTIES:
+:ID: org:01a26e6e-a55f-74a4-a1ed-5ad152aef892
+:ADDED: [2026-12-13 Sun 01:04]
+:END:
+
+For dense matrices and a supplied partition, checking all labelled
+row sums takes O(|E|n²) arithmetic with |E| the alphabet size.
+An exact quotient stores |E|k² transition entries and k live masses
+instead of |E|n² and n, with O(k²) arithmetic per observed event
+after preprocessing instead of O(n²). Initial aggregation costs O(n).
+Streaming comparisons need row sums and the quotient. Keeping the
+original transitions, supporting new within-block requests or reading
+a sparse input changes the cost comparison.
+
+With m_i listed candidate rows in K_i, one dense centered test for a
+known word costs O(t k Σ_i m_i) arithmetic plus O(k) live value storage
+and the word and row tables. Full tables use |E|k Σ_i m_i entries.
+Recovering an extremizing policy can require storing choices at each
+step. Multiple bisection tests multiply this cost. This backward
+calculation consumes a word from its end. It does not establish a
+constant-cost online filter for successive prefixes. Exact arithmetic
+counts exclude bit growth, and finite-state equality tests assume
+reliable equality comparisons.
+
+Source read at =partial= depth. The supplied
+[[file:~/Downloads/statistical-structure-packet.zip][statistical-structure-packet.zip]] (SHA-256
+=306a93215efa5c25624117e458835c480131251214d9a85a85aeb349394bd431=),
+RESEARCH.md §5 lines 103–116 (manifest SHA-256
+=18918f07954ed806fad577b9112b99d1af7c8bfc3ac24fe47323e4d3a9063b73=),
+supplies (1), its elementary argument and the suggestion to test
+approximate filters. It explicitly credits known lumpability. The
+proofs here are analytic and do not rely on the packet's sample
+counts. Positioning against robust hidden Markov inference and
+probabilistic bisimulation remains separate from proof validation.
