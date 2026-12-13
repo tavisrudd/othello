@@ -19,7 +19,10 @@ Use three types of query. Return dyadic approximations to the maximum
 mass of a given block over the interval, to a prefix mass at a specified
 grid point, or to a single count mass at a specified grid point. The
 grid is indexed below. Answers at a given precision are fixed functions
-of the inputs, with absolute error at most the requested dyadic unit.
+of the inputs, supplied as integer multiples of the requested
+dyadic unit using their integer numerators. Their absolute error
+must not exceed that unit. For arbitrary endpoints also allow an
+exact comparison of a grid point with a specified mode, as below.
 No direction of rounding is assumed. Clip probabilities to $[0,1]$.
 The oracle takes responsibility for evaluating those functions to
 the stated error. It can use more precision internally.
@@ -137,12 +140,13 @@ $C(k)=G_j(v_k)-G_l(v_k)$ we have
 \[
  C(r)\ge-2B,\qquad C(h-1)\le2B .
 \]
-All the columns from $l+1$ through j are nonincreasing there,
+One of these comparisons uses an exact winner, allowing its bound
+to be replaced by zero. All the columns from $l+1$ through j are nonincreasing there,
 since they have passed their mode or are in the linear extension.
 Consequently
 \[
  0\le P_{v_r}(i)-P_{v_{h-1}}(i)
- \le C(h-1)-C(r)\le4B.
+ \le C(h-1)-C(r)\le2B.
 \]
 One more grid interval costs at most $m/M$. This covers the
 fallback convention for a level never reached, as the later system
@@ -152,8 +156,8 @@ a crossing enters the estimate.
 For each i obtain $y_i$ by a clipped single-column query at
 $v_{\tilde s_i}$ within δ. We obtain
 \[
- \sum_i|y_i-q_i|\le N(4B+2m/M+\delta)
- \le (21/512+2/128)\varepsilon<\varepsilon/8 .
+ \sum_i|y_i-q_i|\le N(2B+2m/M+\delta)
+ \le (11/512+2/128)\varepsilon<\varepsilon/8 .
 \]
 In particular $S=\sum y_i>0$. Normalizing to $y_i/S$ changes the
 vector in absolute sum by $|S-1|$, at most the same error again.

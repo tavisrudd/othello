@@ -131,3 +131,8 @@ implementation, novelty verdict or publication approved here.
   Restored all costs in the opening inventory, including returning
   maximizing arguments, and clarified clipping, ties and exclusions.
 - [[file:astra-guide.org][Unaided read]] and [[file:guide.org][revisions to the final two plates]].
+- [[file:2026-12-13-rounding.org][Rounded queries]] · [[file:astra-precision.org][independent review]]. Specified fixed-point
+  numerators, the mode comparisons and the improved switch estimate.
+  [[file:comparison.org][Positive prior comparisons]] credit constant channels, interval
+  integrality and ordered optimization. Present the constructive law
+  and the continuous binomial problem first. Priorities remain open.
