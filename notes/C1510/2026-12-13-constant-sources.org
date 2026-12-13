@@ -1,0 +1,250 @@
+#+title: C1510 · A boundary control for the fixed-error constant · 13 December 2026
+
+Zero of seven primary works read at full text. Seven partial reads.
+Positive comparisons only for =ordered-reconstruction=. No priority
+verdict. Read the [[file:2026-12-13-radius.org][radius comparison]] alongside this one. Its sources
+overlap. The finite privacy reduction is an imported tool.
+
+* What to put beside the claim
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a7433b89ca8f
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Use the [[file:2026-12-13-transition.org][transition]] and [[file:2026-12-13-rigidity.org][rigidity]] together. Even the best possible use
+of a floor proportional to the unmodified Jeffreys predictive law
+costs an additional \((d/2)\log 2+o(1)\) privacy budget over a
+normalized maximum likelihood floor. Yet the two normalized floors
+converge to one another on the whole string space in total variation.
+Thus convergence in the rigidity statement is necessary and can
+still leave a first-order defect in the additive budget constant.
+The regret penalty and the need for boundary repair already have
+explicit coding precedents. The derivation for arbitrary row filling
+under a prescribed floor follows below.
+
+** The sampling and coding precedents
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a74264b165dc
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+- Shahab Asoodeh, [[https://arxiv.org/abs/2612.00407v1][The Role of Dependence in Locally Private
+  Multi-Sampling]], partial. Preprint v1, 30 November 2026. Reused
+  Definitions 2.1 and 4.1, Proposition 4.2 (48), (53) and Theorem
+  4.3 (54) from the [[file:2026-12-13-radius.org][earlier direct check]]. Also read §5 opening
+  discussion, Theorem 5.1, Theorem 5.4 through (59), Theorem 5.7
+  (64)–(66) and the start of the following discussion.
+  Cache arXiv:2612.00407.
+  SHA-256 bd1c9b081e8f4c96b175478ff1113b9775cb5349c0cf2c23180eb488bf11565a.
+
+  On the full fixed alphabet the privacy budget at fixed joint TV
+  error α in (0,1) is \((d/2)\log N+O_{k,\alpha}(1)\) by (54).
+  The normalized maximum likelihood sampler attains the leading term.
+  The proposed comparison concerns the constant inside this bounded
+  remainder. Credit that paper for the sampler and its exact risk.
+
+  In the continuous model all input densities between fixed multiples
+  \(c_1,c_2\) of the same reference are admissible. Theorem 5.1
+  optimizes joint clipping by balancing forced addition and removal
+  of mass. For \(c_1=0\) the TV overlap from (59) is
+  \(a/(a+c_2^N-1)\), where \(a=e^\varepsilon\). For
+  \(0<c_1<1<c_2\) the fixed-risk expansion (65) starts with a
+  positive linear term in N and a square-root normal quantile term.
+  That Gaussian transition is for a much larger class of inputs.
+  Here the Gaussian density is integrated under a horizontal cap
+  in d dimensions, with budget logarithmic in N.
+
+- Qun Xie and Andrew R. Barron, [[https://doi.org/10.1109/18.825803][Asymptotic Minimax Regret for
+  Data Compression, Gambling, and Prediction]], partial. Published
+  IEEE Transactions on Information Theory 46(2), March 2000.
+  Read the [[https://www.stat.yale.edu/~arb4/publications_files/asymptotc%20minimax%20regret%20for%20datacompression%20gambling%20and%20prediction.pdf][author-hosted published PDF]] via the web index, abstract
+  opening, introduction on boundary repair, simplex discussion
+  following the formula for \(C_m\), note following (22)–(23)
+  and Lemma 3 with its opening gamma calculation. DOI lookup
+  10.1109/18.825803 missed. Direct retrieval failed on certificate
+  hostname mismatch, then the alternate hostname did not resolve.
+  No cached bytes or hash. The indexed text explicitly gives the
+  extra \((d/2)\log 2\) worst-case regret of the Jeffreys mixture
+  and identifies constant strings as the problem. It discusses
+  priors placing extra mass near the boundary depending on N.
+  Attribute both facts before giving the private-sampling argument.
+
+- Semih Yagli, Yücel Altuğ and Sergio Verdú,
+  [[https://arxiv.org/abs/1701.01103v4][Minimax Rényi Redundancy]], partial. Preprint v4, 24 January 2018.
+  Theorem 2 (54) and following discussion as in the radius audit,
+  plus Appendix J, Lemma 14 (322). Cache arXiv:1701.01103.
+  SHA-256 77e2ba27a0d457b40e773f2485b233eff05b7eeaf5d7a2d83ac6b0b8a4e597cd.
+  Lemma 14 gives a lower bound on the worst divergence for Jeffreys
+  prediction, indexed by face dimension, at fixed order \(1+\lambda\)
+  with \(\lambda>0\). It supplies further reason to test faces.
+  Its objective is a divergence radius. It does not by itself
+  compare private mechanisms that can adapt their output to p.
+
+* Exact optimization with a fixed floor shape
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a741412558aa
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+This is our transfer using the [[file:2026-12-13-transition.org][finite band formulation]]. Fix
+\(k=d+1\ge2\), \(N\ge1\), and let \(P_p\) denote the independent
+N-string law of p on the whole closed simplex. Take a probability
+R on strings. Restrict the mechanism only by requiring some common
+\(x\in[1/a,1]\) with \(xR\le M_p\le axR\) for all p. This is
+stronger than asking the normalized floor to approach R in TV.
+
+Suppose \(R\ge\kappa P_p\) for every p and equality holds on the
+constant string of some vertex input, with \(0<\kappa<1\).
+At that vertex the overlap cannot exceed
+\[
+             \min(ax\kappa,\ 1-x+x\kappa).
+\]
+The first term is the cap there. The second accounts for required
+floor mass on other strings. The best upper bound over x occurs at
+\(x=1/[1+(a-1)\kappa]\). It is attained by \(xR+(1-x)P_p\),
+since \(1-x=(a-1)x\kappa\) and this row dominates
+\((1-x+x\kappa)P_p\). Thus even arbitrary row filling gives exactly
+\[
+           B_R=\frac{a\kappa}{1+(a-1)\kappa}.
+\]
+
+For normalized maximum likelihood Q use \(\kappa_Q=1/C_{N,k}\)
+by definition, where \(C_{N,k}\) sums the pointwise maximum
+likelihood over strings. This reproduces (48) above and proves
+optimality under the proportional-floor restriction.
+
+For the Dirichlet half predictive J the vertex probability is
+\[
+ \kappa_J=\frac{\Gamma(k/2)\Gamma(N+1/2)}
+                    {\sqrt\pi\,\Gamma(N+k/2)} .
+\]
+To check exact domination, let \(n_i\) be the symbol counts of a
+string y. Put \(f(t)=e^t\Gamma(t+1/2)/(\sqrt\pi\,t^t)\), \(f(0)=1\).
+The Dirichlet integral divided by the likelihood at empirical
+frequencies gives
+\[
+ \frac{J(y)}{\max_p P_p(y)}
+       =\kappa_J\frac{\prod_i f(n_i)}{f(N)} .
+\]
+The increment of log f from integer n to n+1 equals
+\(\log(n+1/2)-\int_0^1\log(n+u)\,du\).
+It decreases with n. Indeed pair u and \(1-u\) on the half interval
+to integrate \(-\log(1-(u-1/2)^2/(n+1/2)^2)\), with integrable
+singularity at zero. Summing decreasing increments gives
+\(f(i+j)\le f(i)f(j)\). This proves \(J\ge\kappa_J P_p\) for
+all inputs, with the constant strings attaining equality.
+
+By (53) and Stirling, with \(V=\pi^{k/2}/\Gamma(k/2)\),
+\[
+ \kappa_Q\sim (2\pi/N)^{d/2}/V,\qquad
+ \kappa_J/\kappa_Q\longrightarrow 2^{-d/2}.
+\]
+For fixed error α the required a is
+\(\max(1,(1-\alpha)(1-\kappa_R)/(\alpha\kappa_R))\).
+Taking logs gives the stated gap even allowing the best admissible
+rows separately at every input. The [[file:2026-12-13-transition.org][unrestricted limit]] further
+improves over Q. These two gaps are distinct.
+
+** Why the conclusion on full strings is compatible
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a740f26c10b4
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Under J, first draw p from Fisher volume. Almost surely each
+\(p_i>0\), so all counts diverge in probability. Since
+\(f(n)\to\sqrt2\), the preceding ratio implies
+\(J(y)/Q(y)\to1\) in J-probability. Therefore the J-expectation
+of \(\min(1,Q(y)/J(y))\) tends to one by boundedness. This is
+full-string overlap. In particular replacing a nearly optimal
+floor by its TV limit shape can lose a constant at vertex inputs.
+The same issue arises even for a coding law selected by a
+pointwise regret criterion.
+
+* Gaussian shifts and high privacy
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a73f8053e990
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+The distinctions below are our comparisons. Every arXiv item used
+the shared-cache PDF and its text extraction. The models differ in
+what is privatized, which distributions are admissible, or whether
+TV should increase or decrease.
+
+- Hrad Ghoukasian, Bonwoo Lee and Shahab Asoodeh,
+  [[https://arxiv.org/abs/2510.09485v1][Locally Optimal Private Sampling: Beyond the Global Minimax]],
+  partial. Preprint v1, 10 October 2025. Read §3 (2), Example 3.1,
+  Assumption 3.2 and Corollary 3.7 through (6). Cache arXiv:2510.09485.
+  SHA-256 8dc1f382a7cedb5a0a5433995ee275fff335984b071ba860147fa603a2236797.
+  Example 3.1 contains mixtures of spherical Gaussian shifts with
+  centers of norm at most one in a larger reference-density band.
+  Corollary 3.7 gives an affine sampler for the entire band under
+  normalization and the integer ratio \((c_2-c_1)/(1-c_1)\).
+  This gives a feasible upper risk bound for a subclass. A lower
+  bound over all densities in the band need not hold on the shifts.
+
+- Nikita Kalinin and Lukas Steinberger,
+  [[https://arxiv.org/abs/2402.04840v3][Efficient Estimation of a Gaussian Mean with Local Differential Privacy]],
+  partial. Preprint v3, 5 March 2025. Read abstract opening,
+  one-observation model, (3), sign mechanism discussion, Theorems
+  1 and 2 statements. Cache arXiv:2402.04840.
+  SHA-256 f62b320aa8897738843bf2558a8f10f6c7291a6c2fa67d5b511380fba840e6d4.
+  Each agent has an observation from a unit-variance normal location
+  model. For ε at most 1.04 a randomized sign at the mean optimizes
+  privatized Fisher information. The two-stage estimator estimates
+  where to take that sign. Fixed-error multi-sampling instead
+  provides the distribution itself and allows ε to grow.
+
+- Peter Kairouz, Sewoong Oh and Pramod Viswanath,
+  [[https://arxiv.org/abs/1407.1338v3][Extremal Mechanisms for Local Differential Privacy]], partial.
+  Preprint v3, 19 November 2015. Read the definition of the
+  binary mechanism around (13) and Theorems 5–6 statements.
+  Cache arXiv:1407.1338.
+  SHA-256 55c13b46e85512c9fa3b3bd802653971d45ed24f4bdc3037b0fc2c991162af31.
+  Theorem 6 maximizes TV between the induced output distributions
+  of two given input laws for every ε. Here each output law is
+  compared with its own target and we minimize worst distortion.
+
+- Behnoosh Zamanlooy and Mario Diaz,
+  [[https://arxiv.org/abs/2411.08791v2][Locally Private Sampling with Public Data]], partial.
+  Preprint v2, 2 May 2025. Read the opening abstract through its
+  objective and introduction paragraph on central Gaussian sampling.
+  Cache arXiv:2411.08791.
+  SHA-256 49b1781fe89cff9b490eae2f530d53264a04949aef0e2cd25b5f7551194815fc.
+  The sampler simultaneously preserves a supplied public distribution.
+  The common floor in the current question is free to vary and imposes
+  no public-law preservation requirement.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27060-0f09-7098-9e61-a73e004dcada
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Web text search, 13 December 2026. First up to five title and URL
+entries per short response, including repeats, duplicate page hits
+and empty screens. Counts below. Selected by model, objective and
+the possibility of a sharp boundary comparison. Other rows stayed
+at abstract/metadata only. Queried the shared cache before fetching
+or revisiting PDFs. No graph census, proof audit of all results,
+or exclusion of broader literature. Remaining gates include a
+specific search on stability of optimal priors and a fresh review
+of the restricted-floor calculation before manuscript use.
+
+#+begin_example
+5  "locally private sampling" "Gaussian" location family total variation optimal minimax distribution privacy sampling Laplace
+5  "locally private" sampling Gaussian location shift channel high privacy asymptotically optimal "total variation" distributions clipping
+5  "locally private" "multi-sampling" Asoodeh fixed alphabet optimal constant 2026 TV accuracy dependence Jeffreys
+5  "gaussian" "Local Differential Privacy for Sampling" arxiv Husain private Bayes sample total variation pure LDP
+0  site:arxiv.org optimal TV sampler "Gaussian" "locally private sampling" bounded mean distributions private sampling multiple outputs 2026
+5  site:arxiv.org "high privacy" "total variation" local differential privacy binary mechanism optimal contraction Gaussian local asymptotic minimax mean Fisher Information
+5  Gaussian location family local differential privacy "high privacy" sign mechanism optimum gaussian location Fisher information Steinberger arxiv
+5  "high privacy" "total variation" locally differentially private Kairouz extremal mechanisms arxiv binary TV optimal output
+5  "private multi-sampling" Gaussian distribution "joint" total variation error 2026 sampling minimax locally private fixed alphabet Asoodeh Gaussian
+5  site:arxiv.org "Extremal Mechanisms for Local Differential Privacy" TV Kairouz Oh Viswanath
+5  "Jeffreys mixture" "total variation" asymptotic normalized maximum likelihood convergence in variation Bernoulli strings minimax Bayesian predictive distribution uniqueness
+1  "minimax" "private sampling" "location family" likelihood ratios bounded mean distributions approximation gaussian mechanism differential privacy KL TV minimax distributions arxiv
+5  Jeffreys mixture multinomial exact maximum regret all symbols identical Krichevsky regret boundary factor half log 2 Xie Barron no Bayes asymptotically minimax
+5  Xie Barron asymptotic minimax regret data compression 2000 doi 10.1109.18
+#+end_example
