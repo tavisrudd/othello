@@ -1,0 +1,122 @@
+#+title: C1491 · Astra mathematical referee report
+#+date: 2026-12-13
+
+* Cold read
+:PROPERTIES:
+:ID: org:01a26e66-a97e-731f-81c9-e7b30c9a841c
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+I reviewed [[file:proof.org][proof.org]] at =18b46f184= before consulting the card or prior
+prefix result. The report below records that first assessment.
+
+** Audience and question
+:PROPERTIES:
+:ID: org:01a26e66-a97e-731f-81c9-e7b2fc31aa1e
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+Approximation theorists and optimal recovery readers asking how many
+independently noisy Hausdorff moments, at what total log precision,
+permit uniform absolute prediction.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e66-a97e-731f-81c9-e7b16422ae98
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+A fixed design simultaneously realizes m ≍ A+L log(p/L),
+B ≍ A²+L² log(p/L) for the whole horizon. The single-target lower
+bound for p≤T/2 matches a joint extrapolation construction. A rational
+Laplace witness damps cheap coordinates and kills costly ones.
+Harmonic summation detects the separate early-scale cost.
+Fractional-power expansions share moments across residues.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e66-a97e-731f-81c9-e7b0b26ad512
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+Separating early reconstruction from extrapolation is informative even
+at fixed accuracy, with logarithmic versus bounded counts for p
+proportional to T. This is a box-uncertainty theorem. No novelty or
+implementation verdict.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d97bd7b9545
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+I find no major defect. Jordan normalization, separation sign and
+attainment check. The three axis integrals give 3/16, 5/32, 3/16.
+Damping and S ≤ L/50 retain the strict contradiction even at log 10.
+Per-column charge ≤.02+1.5+3+4(1+log 3)<16, with p/L>16 securing the
+harmonic comparison. Taking max avoids double counting. Floors give
+16A≤p/h≤32A and v≤2T/h. Both approximation terms pass ε/32 at log 10
+and decrease relatively. Dyadic endpoint j+d≤3d−1 works. Exact-prefix
+cap holds at T=3, L=T. Compatible-law plus quantile error ≤7ε/8.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d96c35275a0
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+Clean progression and helpful last-lag counterexample.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d95a03af89a
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+None.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d94757418b7
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+1. At lines 334–336 clarify that the convex-hull vector consists of
+   true compatible moments, since noisy y may lie outside.
+2. At 311–320 explicitly count only additional distinct early entries
+   at O(L) precision, charging intersections to the high set.
+3. At 153–155 optionally write (1+S+λ)⁻¹≥exp(−S−λ).
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d93d4117de5
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+Accept as private proof with minor explanatory polish. Estimates,
+domains and matching rates stand as written.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e66-a97d-7384-9bf1-3d9285b34b8b
+:ADDED: [2026-12-13 Sun 00:55]
+:END:
+
+I then read the [[file:index.org][C1491 card]] and [[file:../C1445/2026-12-12-noisy-correlation-prefix.md][C1445 noisy correlation prefix]] in full.
+
+C1445 already establishes the exact-prefix and common-radius orders.
+Its upper bound uses powers r+hi for each residue r, so the set of
+required lags changes with the target. C1491 shares a grid across all
+residues by approximating the fractional power after factoring out a
+sufficient integer power. This matters when charging for the union of
+measurements. The prescribed zeros and harmonic sum supply the
+matching nonuniform lower bounds. The extra approximation slack also
+reduces the displayed sufficient atom count from ceil(2/ε) to ceil(1/ε).
+Neither calculation establishes an optimal number of modes.
+
+The proof meets the mathematical part of the card within
+4√(TL)≤p<T for noisy sufficiency and log 10≤L≤T for exact-prefix
+order. A count of supplied precision bits alone gives no working
+precision or sample-size estimate. The worked example, brief, visual
+argument and applied comparison are separate from this review.
+Calibration leaves my recommendation unchanged.
