@@ -1,0 +1,105 @@
+#+title: C1522 · Astra referee report on horizon.org · 13 December 2026
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-6891a3bc38a4
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+I reviewed horizon.org at 1cda965dd, taking the model and theorem
+statement in entropy.org as given. The note shows how short appends
+recover the leading information cost, gives a one-pass upper bound
+and identifies the effective accuracy for histories with zero values.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-6890382b59f4
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+One token can expose the cost of the denominator even when its
+influence vanishes with T. The useful distinction is between a loss
+of o(L) in log accuracy and one comparable to L. The scalar result
+quantifies the latter for zero-valued histories. The note appropriately
+leaves the general interpolation and the bounded-R transition open.
+I have not assessed publication priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-688f48478ac3
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+The two suffix responses differ by λe₁/(Z+λ). The first component
+lies above λ/(exp(B)+1). Clipping the observed difference to its
+physical interval before inversion keeps the inverse Lipschitz
+constant at most (exp(B)+1)²/λ. The zero-token-value response times
+the recovered Z+λ then estimates N to O_B(ε/λ). Every further
+suffix query is stable at that accuracy since Z≥exp(−B) and the
+true output has norm at most one. Thus the full theorem applies
+directly at enlarged error C_B ε/λ with C_B≥1. The resulting log
+accuracy is asymptotic to L and the required length threshold can
+only decrease for large L.
+
+For a retained step δ_k<1 an index sum after n arrivals has magnitude
+at most n(1/δ_k+1/2). Its signed range costs at most log n+O(1)
+extra nats per coordinate. Rounding independent contributions before
+summing bounds the mean error by δ_k/2 without any cancellation
+assumption. Stirling gives m log m+O_B(m)∼L at the stated first
+cutoff. The count and the extra bits per entry fit the claimed
+budget under log T=o(L). This verifies the arithmetic overhead
+relative to the referenced static quantizer with free arithmetic.
+
+When N=0 one positive probe directly gives the same scalar inverse.
+For H<T use t≤exp(B)λ and both denominator lower bounds. For H≥T
+use t/(Z+t)≤1 and Z+ΔZ≥exp(−B)/2. These give the claimed uniform
+perturbation estimate even with arbitrarily long suffixes. In the
+zero-bit regime λ<1 for small ε, so H/T=λ and the displayed bound
+suffices. A constant change in scalar accuracy shifts R by O_B(1),
+which preserves the leading rate as R tends to infinity.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-688e63e72a42
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+The order works well. The repeated probe links the general and scalar
+results, while the separate arithmetic discussion makes the storage
+model clear. The opening heading needs its length qualification nearby.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-688da6689b44
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+No blocking error found. The scalar lower bound relies specifically
+on the cited key-only determinant construction. A lower bound for the
+joint class alone does not imply it. This review checks that reduction
+at scale R and takes the cited component estimates as inputs. It does
+not independently certify the determinant or static quantizer proofs.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-688cfca0ba24
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+1. State integer H≥1 and T≥M_floor(P) before the first general
+   rate conclusion. The one-token corollary already gives the latter.
+2. Write δ_k times the index sum divided by n for the decoded mean.
+   This makes the units explicit.
+3. Label the final “zero suffix” as the empty suffix to distinguish
+   it from a positive number of zero tokens.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27001-0353-71d0-bb19-688b300424bf
+:ADDED: [2026-12-13 Sun 08:24]
+:END:
+
+Accept as a companion result with minor clarifications. The inverse
+loss, bit overhead and zero-value boundaries support the stated
+asymptotics within the specified regimes. The presentation changes
+above would make those regimes harder to misread.
