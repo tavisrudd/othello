@@ -152,7 +152,8 @@ The triangle inequality now yields ‖f‖_1≤1+S+λ since
 √(11π/64)<1 and √(3π/32)<1.
 Push f(u)du divided by 1+S+λ through x=exp(−u/t). H(0)=0 gives
 mass zero. At z=1 the zero factors contribute exp(−S), g(1)=1/8,
-and (1+λ/k)^{-k}≥exp(−λ). This proves (1).
+and (1+λ/k)^{-k}≥exp(−λ). Since (1+S+λ)^{-1}≥exp(−S−λ),
+this proves (1).
 
 A useful extra property holds when all observed lags satisfy j/t≤ρ.
 If λ>0 and k≥λ/ρ, then for 0<z≤ρ the final power is at most
@@ -317,7 +318,8 @@ with u=x^H and s=t/H−j. All needed powers j,…,j+d are supplied.
 This costs ≤ε/32 in approximation plus ≤ε/8 in measurement error.
 Return the observed values directly at smaller lags.
 
-This adds O(L log(p/L)) observations at precision O(L) each.
+Charge intersections to the high-lag design. This adds only
+O(L log(p/L)) distinct observations at precision O(L) each.
 The combined estimator has error ≤3ε/16. A full prefix at the
 smaller common radius also suffices, proving the uniform assertion.
 
@@ -331,8 +333,9 @@ smaller common radius also suffices, proving the uniform assertion.
 Every probability compatible with the measurements has error ≤3ε/16
 against these same numerical predictions. Thus any one compatible
 probability approximates the true moments to within 3ε/8 through T.
-Existence follows from the input promise. The vector of finitely many
-known moments lies in the compact convex hull of the moment curve,
+Existence follows from the input promise. The true moment vector
+of any compatible law, which may differ from the noisy readings,
+lies in the compact convex hull of the finite moment curve,
 so a finite compatible choice exists. There is no claim of efficient
 or well-conditioned recovery of the law.
 
