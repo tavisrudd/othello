@@ -1,5 +1,23 @@
-#+title: attention-subset-cost · Which evidence can we afford to forget?
+#+title: attention-subset-cost · Sharp support bounds for offline and streaming softmax attention
 #+date: 2026-12-13
+
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d984-702a-886b-e590344b68a2
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for streaming and approximation algorithms. The working headline is
+“Sharp support bounds for offline and streaming softmax attention”.
+
+Compare final support with peak eligibility under irreversible
+deletion. Explain the extra scalar for normalization and when it
+disappears.
+
+Seven equal masses isolate a finite obstruction. The asymptotic lower
+bound permits a heavy arrival.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
 
 * Editorial decision and reader
 :PROPERTIES:
@@ -29,7 +47,7 @@ bounded query. Give the reader [[file:opening.org][a decision before a formula]]
 :ADDED: [2026-12-13 Sun 07:38]
 :END:
 
-1. Lead with [[file:../C1505/unit.org][the seven-token theorem]]. Identical pair masses hide
+1. Illustrate the obstruction with [[file:../C1505/unit.org][the seven-token theorem]]. Identical pair masses hide
    opposite consequences. Show a feasible reweighting first. The
    hard step is excluding every other weighting by the two endpoint
    tests after controlling the special token at zero.

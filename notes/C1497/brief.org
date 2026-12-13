@@ -1,6 +1,23 @@
 #+title: C1497 · Proposed charter for positive-chain evaluation
 #+date: 2026-12-13
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9ef-76f2-8513-11db73fafc5d
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for certified numerical analysis. The working headline is
+“Polynomial bit complexity of subthreshold positive-chain integrals”.
+
+State the input encoding and relative enclosure guarantee. Explain how
+the algorithm controls the cost as the threshold gap shrinks.
+
+Two masses illustrate the gap dependence. The general bound must
+account for a variable number of masses.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Identity and approval
 :PROPERTIES:
 :ID: org:01a26e93-dbf0-7213-9cfd-29826a5425b3
@@ -40,7 +57,7 @@ even at very negative s while controlling the cost of each node.
 The exponential order possible for a closed equation puts no such
 requirement on this evaluation algorithm.
 
-1. Open with (1,2), where I(5)=π/4 yet I(9−g) grows as π/√(2g).
+1. Illustrate the threshold with (1,2), where I(5)=π/4 yet I(9−g) grows as π/√(2g).
    Use the elementary substitution and the input perturbation bound in
    [[file:proof.org::*The normalization and the input][The normalization and the input]]. Explain why a relative guarantee
    requires knowing which side of the threshold the inputs specify.

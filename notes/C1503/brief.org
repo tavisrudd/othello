@@ -6,6 +6,23 @@ No manuscript, baseline PDF or public destination. Use [[file:index.org][the car
 for sources and reviews. Mathematical baseline 98b03895c and
 [[file:visual_proof/width.pdf][private guide]] e4a537423.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9d8-7495-9b25-cc4e6c53c1a0
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for parameterized algorithms. The working headline is
+“Minimum-cost spanning families resilient to one subspace loss”.
+
+Give the rank dependence, block dimension and fixed-field assumption.
+Make explicit that payment and failure both apply to whole subspaces.
+
+Each rack represents one purchased row space. Use it to expose the
+error in pricing individual rows.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Reader and claim
 :PROPERTIES:
 :ID: org:01a26efa-5aa9-739b-977d-d07a8ec35ea5
@@ -19,7 +36,7 @@ that uses every purchased coordinate protects against an erasure.
 A higher-dimensional purchase requires surjective projections
 onto its whole coefficient space.
 
-Lead with the nine [[file:opus.org][checkpoint racks]]. The three-rack plan recovers
+Illustrate shared failure with the nine [[file:opus.org][checkpoint racks]]. The three-rack plan recovers
 every fragment after one loss at cost seven. The optimizer must
 account for shared prices and shared outages. State [[file:path.org::*Known inputs and result][the algorithm]]
 for supplied row spaces of dimension at most b in rank r over a

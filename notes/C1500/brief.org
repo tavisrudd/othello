@@ -6,6 +6,24 @@ baseline PDF, alias, venue or public landing page. Use the provisional
 identifier =stieltjes-precision= only within this card. No author
 approval for a manuscript is implied by a research or guide review.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9e3-71ba-bda8-05e2caa62cfd
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for optimal recovery. The working headline is
+“The cost of precision in recovering Stieltjes transforms”.
+
+State the uniform recovery problem and how charged relative precision
+changes the comparison with exact observations. Distinguish the finite
+unrestricted-scale result.
+
+Two sites illustrate the feasibility boundary. Distinguish limiting
+values from attainable data.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Reader and result
 :PROPERTIES:
 :ID: org:01a26ecf-dea4-7224-a3da-b94890abbab9
@@ -102,7 +120,7 @@ routes remain navigable. Keep the complete [[file:comparison.org][positive compa
 with this proposal. In particular acknowledge the fixed noiseless
 linear benchmark via the corrected change of variables at 8c4436f31.
 
-1. Lead with [[file:finite/visual_proof/finite.pdf][two readings and the limiting lower value]].
+1. Illustrate the general bound with [[file:finite/visual_proof/finite.pdf][two readings and the limiting lower value]].
    The problem is estimation on a whole interval. Explain that
    each lower witness may depend on its target and slack.
 2. Use [[file:cone.org][the matrix test]] for feasibility and the distinction between

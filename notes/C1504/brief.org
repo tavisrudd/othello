@@ -5,6 +5,24 @@ Tavis Rudd approved this brief on 13 December 2026 for drafting under [[file:../
 No manuscript, baseline PDF or public destination. [[file:index.org][Owning card]].
 Technical baseline cd7004fce and [[file:visual_proof/matchings.pdf][private guide]] 0df203cff.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9be-741a-9777-adae3e3028cc
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for discrete mathematics and coding theory. The working headline is
+“Robust recovery of sign matrices from balanced fourth traces”.
+
+State the half-size congruence, switching and reversal ambiguities,
+quadratic query budget and tolerance to a fixed fraction of
+corruptions.
+
+Ten ports instantiate half-set queries. Separate the small complete
+vote from the general polynomial decoder.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * A question about an instrument
 :PROPERTIES:
 :ID: org:01a26f06-7a72-7658-99b0-f75ed2ffea2e

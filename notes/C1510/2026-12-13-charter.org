@@ -1,5 +1,23 @@
 #+title: C1510 · Approved companion private-multisampling · 13 December 2026
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9a4-76b9-9a16-4a6310357ac6
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for information theory. The working headline is
+“Private simulation of product laws from a known law or an observed sample”.
+
+Specify the protected input, the joint error criterion and the
+sampling regime. Attribute the known-law benchmark before stating the
+proportional-sampling result.
+
+Routing logs instantiate iid categorical draws. The binary comparison
+cannot establish the higher-dimensional optimizer.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Decision for Tavis
 :PROPERTIES:
 :ID: org:01a27059-de28-776b-ad03-f4ec347459f1
@@ -42,7 +60,7 @@ For the observed-block theorem, replace knowledge of the law with
 one iid log, protecting it as an entire unit. This is a proposed use, with no deployment
 or timing evidence.
 
-Lead with the binary case. A realistic-looking frequency in one
+Illustrate the privacy constraint in the binary case. A realistic-looking frequency in one
 request says little about a whole log. Ask how much of the release
 law must be identical across possible routing distributions. When the law is known, at
 10% allowed error the optimizing common lower envelope has mass

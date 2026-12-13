@@ -5,6 +5,23 @@ Author and decision owner Tavis Rudd. Approved on 13 December 2026 with the [[fi
 result and review. Sources at 0c1760374, example at c4181202d and
 revised private guide at f5a63ccf4. No release destination yet.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9b1-74d2-8edc-63246da9aa51
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for inverse problems. The working headline is
+“Sharp radial moment counts for planar random walks with unknown Gaussian noise”.
+
+State n+3 for two through seven independent uniform steps with unknown
+lengths. Separate population identification from statistical accuracy.
+
+A three-path receiver instantiates the planar sum. Its two candidate
+fits illustrate why a shortlist changes the information required.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Reader and central theorem
 :PROPERTIES:
 :ID: org:01a26ed7-a6ed-7264-8554-f50f0d12822a

@@ -8,6 +8,23 @@ or approved manuscript, venue, alias or publication. See the
 Recommend a private technical report while the literature comparison
 and value beyond familiar score projections remain open.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d997-7224-ae25-d4cc65ec126d
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+For =ordered-reconstruction=, write for mathematical statistics. The working headline is
+“Minimax reconstruction of ordered families in total variation”.
+
+Explain the common decoder after loss of a setting. Separate the
+general center theorem from the bit cost proved for binomial laws.
+
+Three signs instantiate the binomial family. Keep the older local
+score study separate.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Reader and mathematical center
 :PROPERTIES:
 :ID: org:01a26e6d-ef93-71ba-bceb-27b3b662f73e

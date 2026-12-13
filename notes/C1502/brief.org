@@ -8,6 +8,24 @@ and 63462549f, with checks and follow-ups on [[file:index.org][the card]].
 The wider deformation programme and its citation audit remain on
 [[file:../C1444/index.org][C1444]]. Do not imply that those gates have passed.
 
+* Title, abstract and examples · 13 December 2026
+:PROPERTIES:
+:ID: org:01a270ed-d9cc-7037-b758-74f2bb510143
+:ADDED: [2026-12-13 Sun 12:42]
+:END:
+Apply [[file:../C1480/algorithm-work.org::*Write the brief before the headline][Tavis’s general direction]] ahead of earlier opening suggestions.
+Write for query complexity. The working headline is
+“The power of two randomized rounds in projective block recovery”.
+
+Compare two batches with a fixed randomized list and deterministic
+adaptive probes under the same first-order promise and field
+assumptions.
+
+The calibration table instantiates a line oracle. Explain what can be
+queried before counting records.
+Name the class at first use. Let the visual guide carry the detailed
+walkthrough. Keep the title and abstract focused on the general result.
+
 * Reader and contribution
 :PROPERTIES:
 :ID: org:01a26eee-0180-7699-b649-16621013f6ed
@@ -17,7 +35,7 @@ The wider deformation programme and its citation audit remain on
 Aim first at theoretical computer scientists studying query complexity
 and coding. An adjacent finite geometer needs a concrete account of
 which line records the reader may inspect and what an additional
-round permits. Open with the [[file:opus.org][35-record calibration table]]. Distinguish
+round permits. Illustrate this model with the [[file:opus.org][35-record calibration table]]. Distinguish
 recovering the complete message on promised inputs from testing
 the promise. No physical measurements or speed claims.
 
