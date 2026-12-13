@@ -68,3 +68,73 @@ Mark incidences by labelled points only. In the binary example
 juxtaposition means vector addition with repeated letters cancelled.
 The arithmetic controls, including the false local prediction,
 follow by hand. No experimental results.
+
+* Frozen guide QA
+:PROPERTIES:
+:ID: org:01a26ee5-cffc-7477-a0bf-c99e829d530a
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+[[file:visual_proof/access.pdf][Private PDF]] and [[file:README.md][reader route]] at f2bd41b69, before unaided reader.
+PDF SHA-256 =7789572aaa48c50390818090a096e51c22d61dcac64c7e7cc7756f760620b6b9=.
+No public landing page, links in the PDF, release, manuscript edits
+or independent-reader verdict at this revision.
+
+** Incidence audit
+:PROPERTIES:
+:ID: org:01a26ee5-cffc-7477-a0bf-c99d089a8d74
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+The cover and plate 2 use a Fano incidence drawing. Each of the
+following lines has three marked points whose labels sum to zero
+over the binary field.
+
+- Base L = a, b, ab. Sides a, c, ac and b, c, bc.
+- Medians a, bc, abc and b, ac, abc. Dashed L₀ = c, ab, abc.
+- Circle M = ab, ac, bc. It passes through the three side midpoints
+  of the equilateral triangle. The central abc lies on all three
+  medians and off the circle.
+
+The change at ab by 0010 in basis a,b,c,d gives the nonzero
+class c at both L and M. It vanishes at L₀. In each other plane
+through L, the two remaining lines of the pencil at ab change,
+since c is outside. This is the 1+1+2+2 count on plate 3.
+The observation on plate 7 keeps the change at M alone. Its
+weighted cost against zero is two, below six. Against the derived
+word it costs ten, explaining why local agreement at P_c cannot
+survive a full star check.
+
+The four coordinate planes of the binary space have six distinct
+pair intersections and no triple intersection containing a line.
+The two new joins on plate 6 contain abcd and lie in no coordinate
+plane. Thus 24 of 35 targets is exact for that basis. The 18 other
+lines meeting a given M come in three groups of six. A single bad
+M has total contamination fraction 18/3=6 across all lines. The
+mean over a moved 24-line set is therefore 144/35 in this example.
+The upper bound on probes is asymptotic. The star in the example
+may itself cost 19 blocks.
+
+** Production checks
+:PROPERTIES:
+:ID: org:01a26ee5-cffc-7477-a0bf-c99c16791672
+:ADDED: [2026-12-13 Sun 03:14]
+:END:
+
+Ran =make -C notes/C1502/visual_proof update= and =check=. Three
+typesetting passes in each isolated build, byte-equal PDF and
+complete ten-image PNG set at 180 dpi. No overflow, missing glyph
+or reference warnings. Checked
+=uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1502/visual_proof/access.pdf=.
+All 18 panels passed. Checked A4 landscape, title, author, subject,
+language, December 2026, cover count and nine numbered private
+footers. Inspected each rendered page in colour and grayscale.
+Moved abc clear of the median and lifted the join label on plate 6.
+
+Used the converter function in =papers/scripts/visual_accordion.py=
+on the private README. Verified idempotence, all relative paths,
+alt text, order and full image PDF links. Inspected the rendered
+cover and strip. Pandoc GFM in local headless Firefox loaded all 19
+images and ten full-size PDF links at widths 1120 and 390 px.
+Tested every thumbnail from both open and folded states and every
+return jump. Both viewports fit without horizontal scrolling.
