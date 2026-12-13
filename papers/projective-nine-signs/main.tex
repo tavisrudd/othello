@@ -1,0 +1,429 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Do Square Roots over Projective 9-Division Fields Retain Full Degree?},
+ pdfauthor={Tavis Rudd},pdfsubject={Specialization of covers and ranks of elliptic curves}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\title{When Do Square Roots over Projective\\9-Division Fields Retain Full Degree?}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the modular curve \(X_0(9)\) we take products of quadratics
+\(x^2+ax+a^2\) with nonzero rational marks \(a\) having distinct
+finite modular images away from \(0,1728\). We adjoin square roots
+of their values at all twelve points above \(j\) to the projective
+\(9\)-division field. The relative degree is maximal for all but
+finitely many rational \(j\) if and only if no combination of products
+leaves a single quadratic after cancelling squares and every surviving
+pair has marks in ratio \(-1,-3\) or \(-1/3\).
+If the least nonzero weight of a combination is \(\delta\ge2\),
+the minimum genus of a quotient detecting a degree drop is \(\delta-1\). Over a fixed number field we reduce the borderline
+case to rational points on explicit quartics and their twists.
+\end{abstract}
+
+\section{Twelve roots and eight signs}
+Consider the twelve roots of
+\[
+             x^3(x^3-24)^3=j(x^3-27).
+\]
+Take their splitting field over \(\Q\). How much larger does it become
+if at each root we adjoin
+\[
+              \sqrt{(x^2+x+1)(x^2+bx+b^2)}\,?
+\]
+The twelve roots come in four triples. In a triple all three roots
+have the same cube \(u\), and for any mark \(a\)
+\begin{equation}\label{eq:triple}
+ \prod_{x^3=u}(x^2+ax+a^2)=(u-a^3)^2.
+\end{equation}
+Indeed, multiply \((x-a)(x^2+ax+a^2)=u-a^3\) over the triple.
+Thus two square roots per triple suffice. The relative degree is at
+most \(2^8=256\).
+
+How often does the degree fall short as the rational number \(j\)
+varies? Here are two answers.
+\[
+\begin{array}{cl}
+ b=2  & \text{The degree is at most 128 infinitely often.}\\
+ b=-1 & \text{The degree is 256 with only finitely many exceptions.}
+\end{array}
+\]
+One way to lose a sign is easy to see. Find a rational \(x\) for
+which the product under the radical is a square, then solve for \(j\).
+For \(b=2\) this gives infinitely many values. For \(b=-1\) the
+equation becomes \(y^2=x^4+x^2+1\), with only finitely many rational
+points. Why should this settle the question? An extra square could
+appear over the splitting field, or several radicals could satisfy a
+relation with no individual radicand a square.
+
+\subsection{Which products retain full degree?}
+Fix a number field \(K\). Write
+\[
+ w=x^3-27,\qquad J(x)=\frac{(w+27)(w+3)^3}{w},
+ \qquad q_a(x)=x^2+ax+a^2.
+\]
+Choose \(n\ge1\) nonzero marks \(a_i\in K\) with pairwise distinct
+finite \(J(a_i)\) outside \(\{0,1728\}\). Throughout, \(j\) ranges over
+\(K\) with \(0,1728\) and all \(J(a_i)\) removed. Then the twelve
+roots are distinct and no \(q_{a_i}\) vanishes at a root.
+
+These coordinates come from the modular maps of levels nine and three
+\cite[Appendix]{maier}. The twelve roots label the cyclic subgroups
+of order nine on an elliptic curve of invariant \(j\), as we recall
+in Section~\ref{sec:loss}. Hence their splitting field is the projective
+\(9\)-division field.
+
+A vector \(c\in\F_2^n\) selects the product
+\[
+                F_c(x)=\prod_{i:\ c_i=1}q_{a_i}(x).
+\]
+Multiplying products modulo squares adds their vectors. Fix a nonzero
+subspace \(C\subseteq\F_2^n\) of dimension \(r\). Its minimum distance
+\(\delta\) is the least number of nonzero coordinates in a nonzero
+vector of \(C\). We call these vectors words and the number of their
+nonzero coordinates their weight.
+
+Let \(L_j\) be the splitting field of \(J(x)=j\) over \(K\). For a basis of \(C\), adjoin
+to \(L_j\) the square roots of \(F_c(x)\) for each basis word and each
+root \(x\). The resulting field \(E_j\) is independent of the basis.
+By \eqref{eq:triple} we have \([E_j:L_j]\le 2^{8r}\).
+Call \(j\) \emph{deficient} if this inequality is strict.
+
+\begin{theorem}\label{thm:rational}
+For \(K=\Q\), only finitely many \(j\) are deficient if and only if
+both of the following hold for the standard coordinate vectors \(e_i\).
+\begin{enumerate}
+\item No \(e_i\) lies in \(C\).
+\item Whenever \(i\ne k\) and \(e_i+e_k\in C\), one has
+      \(a_i/a_k\in\{-1,-3,-1/3\}\).
+\end{enumerate}
+In particular, for positive rational marks the criterion is
+\(\delta\ge3\).
+\end{theorem}
+
+The second test runs through the whole space. For instance the
+products indexed by \(1110\) and \(1101\) together give \(0011\).
+It is the ratio of the last two marks that decides this example.
+
+\begin{theorem}\label{thm:pairs}
+Over any fixed number field \(K\), infinitely many \(j\) are deficient
+if \(\delta=1\), and only finitely many if \(\delta\ge3\).
+For \(\delta=2\), infinitely many are deficient if and only if some
+word \(c\) of weight two gives infinitely many \(K\)-points on at
+least one of the curves
+\[
+             Y_c:\ y^2=F_c(x),\qquad
+             Y'_c:\ y^2=-3F_c(x).
+\]
+We take smooth projective models.
+\end{theorem}
+
+The first curve has two rational points at infinity. For the second
+one must check solubility as well as the rank of the Jacobian. The
+twist enters because each triple of roots gives cube roots of unity
+by taking ratios. Thus \(\sqrt{-3}\in L_j\).
+
+\subsection{Where an extra relation can hide}
+Hilbert irreducibility leaves a thin exceptional set, which may be
+infinite. To decide finiteness we use the method of intermediate
+covers, as in Hajir and Wong \cite[Proposition~1]{hw} and Krumm
+\cite[Lemma~2.1]{krumm}. Here even a large drop in the degree of
+\(L_j/K\) need not cost a single sign. We select subgroups
+by the signs they lack.
+
+For example, suppose the signs form the full kernel \(W\) of a
+projection to a permutation group \(G\). The inverse image of a
+proper subgroup of \(G\) still contains \(W\). Any smaller subgroup
+that loses signs inside that inverse image could go undetected if we
+checked only maximal subgroups of the whole group.
+
+Theorem~\ref{thm:genus} gives the least genus among the covers
+that detect a loss. For \(\delta\ge2\) it is exactly \(\delta-1\).
+The bound forces us to examine genus one when a pair occurs.
+The delicate case has four points over a typical triple, each
+recording a choice of signs. We show that infinitely many rational
+choices would already give infinitely many points on a visible
+quartic. This explains why the elementary test at one root can
+settle a question about the whole splitting field.
+Our use of Faltings' theorem leaves the finite sets ineffective.
+
+\input{geometry}
+
+\section{The three ratios}
+
+For a pair of rational marks the twisted curve has no real point.
+Each quadratic is positive on the real line, and at infinity the
+twist would require a square root of \(-3\). It remains to decide
+when the untwisted curve has positive rank.
+
+\begin{proposition}\label{prop:rank}
+Let \(a,b\) be distinct nonzero rational numbers. The smooth completion
+of \(y^2=q_a(x)q_b(x)\) has rank zero precisely when
+\(a/b\in\{-1,-3,-1/3\}\).
+\end{proposition}
+
+\begin{proof}
+Scaling \(a,b,x,y\) with weights \(1,1,1,2\) lets us take \(a,b\)
+to be coprime integers. Put \(s=a+b,\ p=ab,\ D=a-b\).
+The point \(x=0,\ y=p\) will usually supply all the rank we need.
+
+\emph{The cubic model.} We have
+\[
+ y^2=(x^2+sx/2+p)^2+3D^2x^2/4.
+\]
+Set \(U=2y+2x^2+sx+2p\). Then
+\[
+ (4U+3D^2)x^2+2sUx=U(U-4p).
+\]
+Taking \(2V=(4U+3D^2)x+sU\) gives
+\begin{equation}\label{eq:cubic}
+ V^2=U(U+D^2)(U-3p),\qquad P=(4p,2ps).
+\end{equation}
+Here \(P\) is the image of \((0,p)\). We recover \(x\) linearly
+from \(U,V\) on a dense open set. Since \(D^2+3p=a^2+ab+b^2>0\)
+and \(pD\ne0\), the cubic is smooth. The change of coordinates
+therefore identifies the smooth projective models.
+
+\emph{When can \(P\) be torsion?} Assume \(s\ne0\). For \(V(R)\ne0\)
+the tangent formula gives
+\[
+ U(2R)=\frac{(U(R)^2+3pD^2)^2}{4V(R)^2},\qquad
+ U(2P)=\left(\frac{3s^2+4p}{4s}\right)^2 .
+\]
+If \(P\) is torsion, Nagell--Lutz for an integral monic cubic
+\cite[Theorem~4.10]{lutz} makes the latter an integer, hence so is
+its rational square root. Since \(\gcd(s,p)=1\), we have \(s\mid4\).
+Odd \(s\) gives odd numerator. For \(s=\pm4\), the numerator is
+divisible by four but not eight. Thus \(s=\pm2\).
+
+Change both signs and exchange the marks if needed. We now have
+\(a=1+k,\ b=1-k\) for some positive even integer \(k\), since the
+marks are distinct and coprime. At \(k=2\) the ratio is \(-3\).
+For \(k>2\), write \(t=k^2\). Substitution gives
+\[
+ U(2P)=\frac{(t-4)^2}{4},\qquad
+ V(2P)=\pm\frac{(t-4)(t+4)(t+2)}8\ne0.
+\]
+An odd prime divides \(t+4\). Indeed \((k/2)^2+1\) exceeds two
+and is odd or twice an odd number. At any such prime the ordinate
+vanishes modulo the prime, while
+\[
+ U(2P)^2+3pD^2\equiv 256-240=16.
+\]
+So \(4P\) is finite with nonintegral abscissa, a contradiction.
+
+\emph{The two remaining curves.} A torsion point alone cannot
+settle the rank. At \(s=0\) and \(k=2\), respectively,
+\eqref{eq:cubic} becomes
+\[
+ V^2=U(U^2+AU+B),\qquad (A,B)=(7,12),\ (25,144).
+\]
+We give both descents together. The first case also follows from the
+classical impossibility of \(X^4+X^2Y^2+Y^4=Z^2\) in positive
+integers, recorded in \cite[Theorem~2.3]{zelator}.
+
+In descent by the point \((0,0)\), take the square class of \(U\),
+with values \(B\) at \((0,0)\) and \(1\) at infinity. Use the same
+map on the dual curve with coefficients \((-2A,A^2-4B)\).
+The two image sizes multiply to \(4\cdot2^{\mathrm{rank}}\)
+\cite[\S3.6]{cremona}. A squarefree representative \(d\) in the
+first image divides \(B\) and satisfies
+\[
+       N^2=du^4+Au^2v^2+(B/d)v^4
+\]
+for coprime integers \(u,v\). Indeed at any prime away from \(B\),
+a negative valuation of \(U\) makes \(U^3\) the unique term of
+least valuation, and a positive one does the same for \(BU\).
+Either valuation must be even. Substitute \(U=d(u/v)^2\) to obtain
+the equation. The two special points allow \(u=0\) or \(v=0\).
+
+Both images on the original curves contain the classes \(-1,-3\).
+Use the roots \(-4,-3\) in the first case and the root \(-16\)
+and the abscissa \(-12\) of \(P\) in the second. It suffices to
+exclude \(d=2\). For \((7,12)\) the possible residues of the right
+side modulo eight are \(7,2,6\). For \((25,144)\) and odd \(u\)
+the residue is \(3\) for odd \(v\), \(6\) for \(v\equiv2\bmod4\),
+and \(2\) for \(4\mid v\). For \(u=2w\) and odd \(v\), division by
+four gives \((N/2)^2\equiv w^2+2\bmod8\), again impossible.
+
+On the dual curves negative abscissas make the cubic negative.
+The linear coefficients are \(1\) and \(49\). Only \(d=7\) on
+the second curve remains to test. Modulo seven its equation gives
+\(N^2\equiv-u^2v^2\), forcing exactly one of \(u,v\) divisible
+by seven. The right side then has valuation one. Thus both dual
+images are trivial and both ranks are zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rational}]
+At distance two apply Proposition~\ref{prop:rank} to every pair in
+Theorem~\ref{thm:pairs}. The twists have no real points. The other
+two distance ranges follow directly from that theorem.
+\end{proof}
+
+Return to \(a=1\) in the opening example. The values
+\[
+ J(1)=12167/26,\qquad J(2)=32768/19,\qquad J(-1)=-15625/28
+\]
+satisfy the hypotheses. For \(b=2\) the first duplication already
+gives \(U(2P)=1225/144\). For \(b=-1\) the first descent gives rank
+zero, and the genus-one analysis rules out an infinite source of
+hidden relations.
+
+\section{How many products can one keep?}
+
+\begin{corollary}\label{cor:matching}
+Join two rational marks by an edge if their ratio is \(-1,-3\)
+or \(-1/3\). If the largest matching has size \(\nu\), the greatest
+dimension of a space \(C\) with only finitely many deficient \(j\),
+allowing the zero space, is
+\[
+                n-\lceil\log_2(n-\nu+1)\rceil.
+\]
+\end{corollary}
+\begin{proof}
+Write \(C\) as the kernel of a binary matrix of full row rank.
+By Theorem~\ref{thm:rational} no column may vanish, and equal columns
+must correspond to adjacent marks. No three can coincide since each
+edge joins opposite signs. The repeated pairs form a matching, so
+we need at least \(n-\nu\) distinct nonzero columns. Conversely give
+each pair in a maximum matching and each remaining singleton a distinct
+nonzero column, using the fewest rows possible and including a basis
+among the columns. The resulting kernel meets both tests.
+\end{proof}
+
+Six positive marks allow three independent products. Six marks in
+three opposite pairs allow four. One can choose such pairs successively
+since \(J(x)\) and \(J(-x)\) are distinct nonconstant functions, so
+each step excludes only finitely many rational choices.
+
+\section{Quadratic residues at the irreducible factors}
+
+Fix a rational \(j\) of full relative degree and a basis of \(C\).
+Reduce the degree-twelve equation modulo a prime \(p\), omitting
+ramified primes, two and the finitely many primes of bad reduction,
+poles or zero evaluations. For each irreducible factor of degree \(d\),
+evaluate the \(r\) basis products at one root in \(\F_{p^d}\).
+Let \(N_d\) count nonsquares across the factors of degree \(d\),
+once per product and factor. Frobenius preserves squareness, so the
+choice of root within the factor does not matter.
+
+\begin{corollary}\label{cor:factors}
+Condition on a Frobenius conjugacy class in \(\Gal(L_j/\Q)\).
+For each orbit of \(t\) triples, let \(\pi\) be the permutation of
+the three roots on return to the first triple. The generating
+polynomial for the limiting relative frequencies of the counts \((N_d)\) is the product over these orbits of the last column raised
+to the power \(r\).
+\[
+\begin{array}{ccc}
+\toprule
+ \pi & \text{factor degrees} & \text{one product}\\
+\midrule
+ 1 & t,t,t & (1+3z_t^2)/4\\
+ \text{transposition} & t,2t & (1+z_t z_{2t})/2\\
+ \text{three-cycle} & 3t & 1\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+Label the square roots in each triple so that their product is
+\(\prod_{i:c_i=1}(u-a_i^3)\). Above a fixed representative of
+the class, every lift therefore acts by a permutation and an even
+sign vector on each triple in each row. Full degree makes all these
+assignments equally frequent for a uniform lift.
+
+Transport the sign vectors in one orbit to the first triple and
+add them modulo two. The sum is uniform on the four even vectors,
+independently for different orbits and rows. A cycle of length \(e\)
+in \(\pi\) gives an irreducible factor of degree \(te\). The sign
+of Frobenius to the power \(te\) on its radical is the product of
+the resulting signs along this cycle. It is negative precisely for
+a nonsquare in \(\F_{p^{te}}\).
+A transposition thus gives two equal signs, and a three-cycle always
+gives a square. For the identity, three of the four vectors give
+two nonsquares. This proves the table by Chebotarev, since the
+counts are invariant under conjugation.
+\end{proof}
+
+If we condition only on factor degrees, we average the polynomials
+over the compatible classes with weights proportional to class size.
+At primes splitting completely in \(L_j\), the limiting law of
+\(N_1/2\) is binomial with parameters \(4r,3/4\). In particular all
+products are squares with relative density \(2^{-8r}\).
+Changing basis preserves the law, since it acts invertibly on the
+uniform sign data. It can change the count at a particular prime.
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cremona}
+J.~E. Cremona, \emph{Algorithms for Modular Elliptic Curves},
+\href{https://johncremona.github.io/book/fulltext/chapter3.pdf}{Chapter 3},
+\S3.6.
+\bibitem{lutz}
+\href{https://www.cise.ufl.edu/research/SpaceTimeUncertainty/Spatial3D/crem03.pdf}{\emph{G1CRPC: Rational Points on Curves}},
+course notes (2003), Theorem 4.10.
+\bibitem{faltings}
+G.~Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten
+\"uber Zahlk\"orpern}, Invent. Math. \textbf{73} (1983), 349--366.
+\bibitem{hw}
+F.~Hajir and S.~Wong,
+\emph{Specializations of one-parameter families of polynomials},
+Ann. Inst. Fourier \textbf{56} (2006).
+\doi{10.5802/aif.2208}.
+\bibitem{krumm}
+D.~Krumm, \emph{A finiteness theorem for specializations of dynatomic
+polynomials}, \href{https://arxiv.org/abs/1805.11152v2}{arXiv:1805.11152v2}.
+\bibitem{maier}
+R.~S. Maier, \emph{Algebraic hypergeometric transformations of modular
+origin}, Trans. Amer. Math. Soc. \textbf{359} (2007).
+\doi{10.1090/S0002-9947-07-04128-1}.
+\bibitem{density}
+T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups
+for Almost All Elliptic Curves over \(\Q\)}, Zenodo (2026).
+\doi{10.5281/zenodo.24909205}.
+\bibitem{exceptional}
+T.~Rudd, \emph{Infinite-Dimensional Symmetric-Fifth Griffiths Groups
+for All but Finitely Many Rational \(j\)-Invariants}, Zenodo (2026).
+\doi{10.5281/zenodo.24942644}.
+\bibitem{zelator}
+K.~Zelator, \emph{A note on the Diophantine equation
+\(x^2+y^6=z^e,\ e\ge4\)}, Canad. Math. Bull. (2012).
+\doi{10.4153/CMB-2011-114-6}.
+\end{thebibliography}
+\end{document}
