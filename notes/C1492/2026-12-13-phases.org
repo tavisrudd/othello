@@ -9,7 +9,7 @@
 
 Write $f(x)=2\Phi(x)-1$, where Φ is the standard normal distribution
 function. Put $c=\sqrt{2/\pi}$, so $f'(x)=c\exp(-x^2/2)$. The
-[[file:2026-12-13-radius.org][critical reconstruction curve]] at $z>0$ is the greatest of
+[[file:2026-12-13-radius.org][critical reconstruction curve]] at $z>0$ is $R(z)=\max_{k\ge1}R_k(z)$ with
 \[
  R_k(z)=\frac{k}{k+1}f(z/k),\qquad k=1,2,\ldots .
 \]
@@ -26,7 +26,8 @@ $zf(x)/(z+x)$. Its derivative in x has the sign of $z-G(x)$, where
 \]
 The function G increases strictly from zero to infinity. Write
 $u=G^{-1}(z)$. The integer maximizer is among the floor and ceiling
-of $z/u$, dropping zero. The function $z/u=G(u)/u$ increases
+of $z/u$, dropping zero and repetitions. There is one candidate
+when the ratio is integral or below one, and two otherwise. The function $z/u=G(u)/u$ increases
 strictly from zero to infinity because
 \[
  G(u)/u=\int_0^1\bigl(\exp((1-v^2)u^2/2)-1\bigr)\,dv .

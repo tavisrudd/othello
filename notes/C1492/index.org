@@ -119,3 +119,8 @@ implementation, novelty verdict or publication approved here.
   zero-column convention on the extension, the sign at entry and the
   cap in the adversarial example. The partition alone supplies only
   the lower certificate. The exit proof gives the matching decoder.
+- [[file:2026-12-13-phases.org][Gaussian transitions]] · [[file:fable-phases.org][review]]. Accepted. Defined R and the
+  single-candidate case explicitly. The [[file:2026-12-13-wide.org][simultaneous wide-window result]]
+  instead concerns finite samples along a sequence of intervals.
+  [[file:2026-12-13-search.org][Ordered cut search and entry times]] count mathematical queries,
+  including monotone roots, separately from their evaluation cost.
