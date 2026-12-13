@@ -1,0 +1,153 @@
+#+title: C1536 · How much can a second look buy? · 13 December 2026
+
+* A batch guarantee against all adaptive policies
+:PROPERTIES:
+:ID: org:01a270d0-f8b1-72f8-af03-55b8a7c927ba
+:ADDED: [2026-12-13 Sun 12:11]
+:END:
+Suppose precisely m of n shards have a fault, uniformly among
+m-sets, 0<m<n. Each shard i has one finite diagnostic W_i
+depending only on its own status. Reports are conditionally
+independent given the fault set. An adaptive policy may test K
+distinct shards, 1≤K≤n, choosing the next index from its past
+reports and independent coins. Score information about the whole
+fault set in nats. Let p=m/n. Let f_i(t) be the mutual information
+of W_i at Bernoulli input rate t. Order by f_i(p) and take the
+first K in parallel. Denote the sum of those K local scores by L,
+their actual batch information by J and the best adaptive value by A.
+
+For K=64 distinct tests of 4096 shards with 64 faults, this batch
+retains over 99.85% of positive optimal adaptive information. No
+channel accuracy or symmetry assumption is needed. The channels
+must be known. See [[file:../C1534/agency.org][C1534]] for the earlier 98.45% bound and
+the proof of the lower estimate used here. The number is a
+worst-case guarantee under the model, not a runtime estimate.
+
+* Keep the same final population for every choice
+:PROPERTIES:
+:ID: org:01a270d0-f8b1-72f8-af03-55b70648e877
+:ADDED: [2026-12-13 Sun 12:11]
+:END:
+Put h=K−1. Let R be the number of positives among h uniform
+draws without replacement and let T=(m−R)/(n−h). Write
+TopK for the sum of the K largest entries. Then
+
+  A ≤ E TopK_i [ f_i(p) + (T−p) f_i′(p) ].
+
+Proof. Fix the random tape and pad early stops with unused
+tests. This can only increase information when the transcript
+is retained. After j tests let H_j denote the observed history.
+All unused coordinates are exchangeable given H_j. Call their
+common rate t_j. Conditional on the actual previously queried
+statuses, the unqueried locations remain a uniform subset of
+the appropriate size, since the choices use only past data.
+Consequently even adaptive sampling gives the hypergeometric
+law for the count R among the first h tests. Moreover
+E[T|H_j]=t_j for j≤h. Indeed, revealing the actual statuses
+through j makes the expected remaining fraction after each
+subsequent draw equal to the current remaining fraction. Average
+back over the unrevealed statuses.
+
+The information chain rule gives expected gain f_i(t_j) at
+the next chosen i, conditionally on H_j. Its concave tangent at
+p bounds it by f_i(p)+(t_j−p)f_i′(p). Replace t_j by T inside
+expectation, since i is already chosen given H_j. For each
+outcome the K chosen indices are distinct. Sum their tangent
+values and bound by TopK at that SAME T. Average and restore
+the independent tape. Revealing the tape cannot reduce information.
+No differentiation at a channel endpoint is needed.
+
+This gives a menu-specific audit with at most h+1 scalar rates
+and a selection pass per rate. If the same K indices maximize
+the affine sum at both endpoints of the support, they maximize
+it throughout by linearity. Then A≤L. The observed batch still
+need not equal L because its reports can be redundant.
+
+* A channel-independent bound
+:PROPERTIES:
+:ID: org:01a270d0-f8b1-72f8-af03-55b61712db1c
+:ADDED: [2026-12-13 Sun 12:11]
+:END:
+For a nonconstant channel put a_i=p(1−p)f_i′(p)/f_i(p).
+All these slopes lie in an interval of width
+
+  w = p/[−log(1−p)] + (1−p)/[−log p] − 1.
+
+To see this, let z be the posterior input probability given
+one output and put
+  a(z)=z log(z/p)−z+p,
+  b(z)=(1−z) log((1−z)/(1−p))+z−p.
+By Bayes, E a=p D(W_1||P) and E b=(1−p)D(W_0||P)
+where P is the mixed output law. Their sum is f_i(p).
+Differentiating the output entropy minus the linear conditional
+entropy gives f_i′(p)=D(W_1||P)−D(W_0||P). Thus
+a_i=E a/E(a+b)−p.
+
+The ratio a/(a+b) decreases with z. Both functions in the
+ratio vanish to first order at p, and their second derivatives
+have ratio 1−z. On each side integrate twice from p. Each
+derivative ratio and then the function ratio is a weighted
+average of the preceding decreasing ratio between z and p,
+with positive weights after orienting the integral. Its value
+decreases as either endpoint moves right. At p use continuity.
+The endpoints 0 and 1 therefore give p/[−log(1−p)] and
+1−(1−p)/[−log p]. This proves the claimed width. Outputs
+with zero probability are discarded, with 0 log 0 interpreted
+by continuity. An uninformative channel has zero tangent.
+
+Above p use the largest normalized slope for every term.
+Below p use the smallest. The multipliers of f_i(p) remain
+nonnegative since the slopes belong to [−p,1−p]. Since E T=p,
+both half deviations have equal means. Hence
+
+  A ≤ L [1+w E(T−p)₊ / (p(1−p))].
+
+The batch lower bound from C1534 is J≥(1−δ)L with
+δ=h/[4(n−1)(n−h)p(1−p)]. Use also the earlier upper factor
+n/(n−h) whenever smaller. If hp≤1, only R=0 contributes
+positively and E(T−p)₊=hp P(R=0)/(n−h).
+
+* Arithmetic and the first diagnostic
+:PROPERTIES:
+:ID: org:01a270d0-f8b1-72f8-af03-55b5e4a4e5f1
+:ADDED: [2026-12-13 Sun 12:11]
+:END:
+For p=1/64, h=63, n−h=4033 we have δ<.000063 and
+P(R=0)≤(1−p)^h≤exp(−63/64)<3/8 by the exponential
+series through degree five. Also w<.23 by −log(1−p)≥p+p²/2
+and log 2>.693 (first three terms of twice the inverse
+hyperbolic tangent series at 1/3). Thus
+
+  J/A ≥ (1−δ)/(1+w P(R=0)·64/4033)
+       > .999937/(1+.23·(3/8)·64/4033) > .9985
+
+when A>0. For one test the correction is zero. If the objective
+is to repair the most faulty shards, redo the analysis with
+that utility. Maximizing information does not solve it.
+
+* Comparison and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270d0-f8b1-72f8-af03-55b497e3ef4b
+:ADDED: [2026-12-13 Sun 12:11]
+:END:
+Partial positive comparison, no priority verdict.
+[[https://arxiv.org/pdf/1207.1394][Krause and Guestrin, Corollary 4]] give monotone submodularity
+for fixed sets under conditional independence. This covers J as
+a set function. [[https://arxiv.org/pdf/1003.3967][Golovin and Krause]] discuss adaptive diminishing
+returns on pp. 8–9. Those returns need not diminish here. With
+one hit among three and perfect tests, after a negative the
+next test's entropy rises from H(1/3) to H(1/2). Small positive
+channel noise preserves the strict inequality by continuity.
+
+- Settled. Revealing actual statuses only in the proof gives
+  one terminal count, preventing a different favorable history
+  from being charged independently to each choice.
+- Open. The top-K envelope grants knowledge of T before the
+  first test. Compare it with the actual optimum for crossing
+  channels. A small bound on information loss alone cannot
+  justify an operational deadline or a gain from SIMD.
+- For Opus, score tables in one parallel pass, charge logarithms
+  and selection. The uniform guarantee requires no hypergeometric
+  sweep. Use the support endpoints first for the optional tighter
+  menu check. Compare against reranking after each report, with
+  identical channel inputs and explicit serial observation cost.
