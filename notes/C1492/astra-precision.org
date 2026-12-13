@@ -1,0 +1,151 @@
+#+title: C1492 · Astra referee report on certified rounding
+#+date: 2026-12-13
+
+* Independent reading and recommendation
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de2a38fd276b
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+I read 2026-12-13-rounding.org at 5c5c3d8cf with the search and
+binomial notes at that revision. I formed the verdict before reading
+the proposed charter. All line numbers below refer to the rounding note.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de29060db018
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+For a statistician reconstructing m independent signs with one unknown
+common bias, can one compute a near-minimax count law with a matching
+lower certificate using only approximate probability information?
+An algorithms reader will also ask how much precision is necessary
+when two choices are nearly tied. The answer uses a controlled bias
+in two arrays of scores. It preserves the order needed for fast search.
+A separate estimate controls the mass assigned to a count even if
+its first winning position changes substantially. The result covers
+the entire bias interval and arbitrary events, including disconnected
+ones. The count law lifts by uniform placement conditional on the count.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de28c6c450b9
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+The useful advance over exact search is a bound on requested precision
+independent of the separation of competing scores. The grid can be
+exponentially large in P because the algorithm searches its indices.
+This is an oracle theorem. The lower witness relies on certified block
+values and the upper guarantee on the stated construction. Testing a
+few witness rows against an independently supplied decoder would give
+no such guarantee. Sampling, oracle implementation and runtime remain
+open. I have not assessed literature priority.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de27266efcc1
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+1. The block inequality in the search note transfers each extra block
+   toward its modes. Clipping beyond the inner modes forces coincident
+   parameters in the dangerous direction. For distinct endpoints the
+   mixed difference of the perturbation is at least 4η, exactly enough
+   in the worst case. Equality is safe with the larger cut preferred.
+   Repeated endpoints cancel by deterministic reuse. The absolute
+   change is at most η(1+4N²) ≤ δ. The tilt may take a weight above
+   one, so clipping must precede the tilt as specified.
+2. Every fixed partition ratio changes by at most δ, including the
+   one-block competitor. Subtracting λ per block makes feasibility
+   exactly a comparison with one. Even tiny R allows the stated initial
+   bracket. The last feasible path witnesses l−δ, and |l−R| ≤ 2δ.
+   Maximizing over prefixes cannot amplify a uniform per-path error.
+   Thus 3Nδ suffices even if every predecessor changes.
+3. In the binomial construction the union excess gives a prefix, with
+   harmless zero columns when b=1. At a differentiability point with
+   positive envelope a varying height tie at the last maximizing row
+   would give an upward corner in a touching lower function. Hence
+   the winning prefix gives precisely the integral contributions up
+   to zero derivatives. The extension allows all prefixes already at
+   b by the union lower bound. On a zero plateau any winning nonempty
+   eligible prefix has only zero derivatives almost everywhere, since
+   every eligible column declines weakly. A largest winner reaching a
+   level persists by ordered eligibility and pairwise monotonicity.
+   Closed eligibility and continuity give attainment at first entry
+   (take a sequence from the right and a constant winner subsequence).
+   Rounding that time up costs ≤ m/M, also across the join at b.
+4. The second tilt is at most 8ξNM ≤ δ. Prefix errors cancel in
+   increments. Four query errors cost at most 4ξ, and comparison
+   against the zero candidate costs only 2ξ. The same tie convention
+   handles zero remaining margin. Ordered starts make the earlier
+   system's winner j and the later system's winner l eligible at
+   both comparison points. Their exact advantage increases by the
+   total loss of columns l+1 through j, each loss nonnegative.
+   This includes l=−1. Either system can be earlier. In fact one of
+   the two endpoint comparisons is exact, so 2B suffices in place of
+   4B. The stated conservative bound holds even if h=r+1 or h=2M
+   denotes a missing entry. No slope or isolated-root assumption enters.
+5. The accumulated error is bounded by 21N²δ+2Nm/M < ε/8.
+   Clipping cannot increase it. The sum S stays positive and rescaling
+   costs |1−S| in absolute sum. Half variation and the triangle
+   inequality give the claimed uniform bound. The joint enclosure
+   has width at most 3δ+ε/8. The returned rational law need not
+   literally retain the exact order of its entry heights.
+6. The deque deletes each full interval once and performs at most one
+   partial search per insertion. Bisection takes at most P+2D+11 scans
+   plus final recovery. The grid stack likewise uses one partial search
+   per insertion, plus ordered eligibility searches and a linear sweep
+   assigning skipped levels. Grid endpoints require at most P+2D+9
+   bits. The exponents for η and ξ are P+4D+12 and 2P+5D+19.
+   With fixed-point answers, common scaling and up to N additions
+   require only O(P+log(2N)) bits including sign and carries.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de2612523e56
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+No mathematical obstruction to the TV guarantee emerged. The bit
+claim needs one explicit interface condition. Lines 18–25 specify
+dyadic answers and an error tolerance. Taken literally a tiny positive
+answer 2^{-K} to a zero mass can satisfy that tolerance for arbitrarily
+large K. Even a short exponent encoding need not make exact summation
+cheap. Lines 175–179 implicitly use a common scale. Require the oracle
+at precision t to return a clipped integer z representing z/2^t within
+2^{-t} of the target. Equivalently perform guard-bit evaluation and
+fixed-point rounding inside the oracle. This also justifies summing
+the final numerators as written.
+
+** Exposition, organization and minor comments
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de25e08d7bc2
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+State the exact eligibility predicate of lines 90–93 in the opening
+cost model alongside the three probability queries. Count one such
+comparison as a primitive for arbitrary real endpoints. Retain all
+integer grid positions, including singleton winner intervals, when
+adapting the continuous stack. The switch argument is the clearest
+part of the note. The optional 2B sharpening above explains why the
+two signs of displacement pose the same problem.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de24aad35f26
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+Accept as a technical result after minor revision to specify the
+oracle output format. The principal estimate survives the boundary
+and tie cases. The clarification affects the resource guarantee and
+requires no new statistical idea or change to the search.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26ea8-9369-72a4-8896-de23b1326807
+:ADDED: [2026-12-13 Sun 02:07]
+:END:
+The revised proposal in brief.org identifies the same two technical
+readerships. I would place the result after the continuous binomial
+construction as supporting algorithmic material. Its order corrections
+depend on binomial modes and block inequalities beyond the general
+interval hypothesis. Its conditional fixed-m guarantee does not by
+itself resolve unknown-intensity risk or certify a deployed sampler.
+This review concerns the technical note alone.
