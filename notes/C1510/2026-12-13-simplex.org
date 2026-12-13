@@ -10,8 +10,11 @@ Use the [[file:2026-12-13-radius.org::*The direct comparator][private multi-samp
 receives an arbitrary distribution p on k categories and releases
 a sequence of N categories with joint law M_p. The requirement is
 M_p(E)≤a M_q(E) for all p,q and events E, where a=exp(ε_N)≥1.
-Maximize the minimum overlap with the ideal iid output P_p=p^⊗N.
-The overlap is one minus total variation. Call its optimal value B_N.
+For the ideal iid output P_p=p^⊗N, maximize guaranteed overlap
+(one minus total variation). Write
+\[
+ B_N=\sup_M\inf_p\sum_x\min(P_p(x),M_p(x)).
+\]
 
 Fix k≥2. Write d=k−1, W=N^(d/2)/a and suppose W→∞.
 Let v_d be the volume of the Euclidean unit d-ball. Then
@@ -57,6 +60,7 @@ lie inside the orthant for large N.
 :ADDED: [2026-12-13 Sun 09:57]
 :END:
 
+Averaging allows balls to overlap, avoiding a loss from packing.
 For interior p accept outputs whose empirical law lies within
 (1+δ)R of p. The true miss probability is uniformly o(1/W).
 To verify this, let Y_i=(p̂_i−p_i)/√p_i for empirical frequencies
@@ -107,8 +111,8 @@ at each net point. The added mass is
 Normalize by the new total Z to obtain a common prior μ on laws.
 
 For each p take a submeasure ν_p≤μ of mass b=b₀/Z. In the
-interior take just the normalized continuous part on its ball of
-radius (1−δ)R, retaining the factor 1/Z. Outside take one covering
+interior take \(d\nu_p=\mathbf{1}_{B(p,(1-\delta)R)}d\mathrm{vol}/(VZ)\).
+Outside take one covering
 atom, breaking ties in a fixed order. Mix the ideal product laws
 using the probability measure
 \[
@@ -149,7 +153,8 @@ This proves the lower bound uniformly, even for slowly growing W.
 Partial source recheck, no new full text. [[https://arxiv.org/abs/2612.00407v1][Asoodeh v1]], cache and
 SHA-256 as in the [[file:2026-12-13-radius.org][source record]], extracted lines 1317–1332,
 1473–1496 and 1527–1536. Proposition 4.2 (48) and (53) give his
-budget-dependent NML sampler overlap a/(a+C_{N,k}−1), asymptotic
+budget-dependent NML sampler overlap a/(a+C_{N,k}−1) and
+\(C_{N,k}\sim V(N/(2\pi))^{d/2}\). The overlap is asymptotic
 to (2π)^(d/2)/(VW). Thus the factor in guaranteed overlap is
 \[
               (\log W)^{d/2}/\Gamma(1+d/2)
