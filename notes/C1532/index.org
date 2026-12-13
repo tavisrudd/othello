@@ -125,7 +125,7 @@ current heading and this map govern. Private proposal only.
 
 The mystery ledgers separate analytic results from the still
 unknown prices of proof, contention and physical inference.
-[[file:../C1533/index.org][C1533]] checks the strongest mathematical claim against prior
+[[file:../C1533/2026-12-13-budget.org][C1533]] gives the one-window replay test and compares prior
 work. Opus retains implementation choices. No Ergodis changes.
 
 * Related work on sensing, knowledge and decisions

@@ -93,7 +93,7 @@ reaches 26. The [[file:../C1515/transport.org][same frontier handles a transmiss
 after clean acquisition. [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
 has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Keep [[file:../C1538/index.org][adaptive readings]] separate.
 
-1. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
+1. A · [[file:../C1540/index.org][C1540 eviction feedback]]
    and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
 2. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
    decision distinguishes the propositions.
@@ -105,7 +105,9 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    portfolio and editorial queue below in place.
 
 The highest release leverage remains [[file:../C1509/index.org][C1509]], [[file:../C1510/index.org][C1510]] and [[file:../C1511/index.org][C1511]]
-with drafting approved on 13 December. Resume in that order after C1533. The AI opener is unchanged.
+with drafting approved on 13 December. Resume in that order before the next research test.
+The [[file:../C1509/2026-12-13-review.org][revised private draft]] leads with sharp support bounds.
+Keep the seven tokens for the guide and demo.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
 [[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.
@@ -171,7 +173,7 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    together. The fast action must already be admissible if E
    runs late. [[file:../C1532/async.org][Correct the next decision]] against the committed
    state. The [[file:../C1532/cadence.org][rolling budget]] prices exact calls on a common
-   deadline. Next controller comparison · [[file:../C1533/index.org][C1533]]. Keep the
+   deadline. [[file:../C1533/2026-12-13-budget.org][C1533]] sizes every rolling cap by one worst-case replay. Keep the
    proposed experiment separate from the paper count.
    - [[file:../C1543/index.org][C1543 · certified heuristics]]. [[file:../C1543/opus.org][Opus handoff and third-party theory]].
      First [[file:../C1544/index.org][C1544 · repair bounds]] and [[file:../C1545/index.org][C1545 · uncertainty in expected regret]].
@@ -254,7 +256,7 @@ Planning estimate · Nine distinct prospective papers from active
 and queued algorithm work, including the private attention draft.
 Count six of the seven above, reserving =stieltjes-precision= for
 a demonstrated aggregate-only need. Add [[file:../C1524/index.org][fixed-budget fitting]], the
-[[file:../C1510/2026-12-13-charter.org][proposed private sampling paper]] and one independent follow-up
+[[file:../C1510/2026-12-13-charter.org][approved private sampling split]] and one independent follow-up
 from [[file:../C1525/index.org][Fisher solves]] or [[file:../C1522/index.org][attention bit cost]] if comparison warrants.
 Eight if both fold into related papers, eleven if both stand alone
 and the precision case clears. A forecast, not release approval.

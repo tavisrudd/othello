@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1533
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1532 exact solve density, rational plateaus and rolling guarantees. Test against mechanical words, threshold dynamics and resource-aware control.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:35]
   Note: Check prior scope for the exact window budget and initialization conditions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:44]
+  Note: Three comparisons complete. One worst-case prefix gives the sharp rolling reservation. Retain prior itinerary and rotation results with attribution. No priority clearance.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Check priority and scope of the sharp two-mode controller budget
 Private comparison only under notes/C1533/. Use [[file:../C1532/cadence.org][the rolling budget theorem]]
 and [[file:../C1532/sources.org][the control comparisons]].
 
-* TODO Check priority and scope of the sharp two-mode controller budget
+* DONE Check priority and scope of the sharp two-mode controller budget
 :PROPERTIES:
 :ID: org:01a270a2-c702-764e-bcb4-512e5e7e78e0
 :ADDED: [2026-12-13 Sun 11:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:44] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check balanced sequences, scalar switched contractions, control
@@ -48,6 +57,10 @@ under processor budgets and threshold policies. Compare exact
 quantifiers including boundary initialization and all window lengths.
 Record primary checks and strongest surviving claim or pre-emption.
 No code, public changes or performance inference.
+
+[[file:2026-12-13-budget.org][Finite replay, algebraic inputs and scope]] · [[file:threshold.org][Threshold control]] · [[file:scheduling.org][Balanced schedules]].
+Use one replay to size all requested rolling windows. Keep the
+calendar as prior theory. No independent priority claim.
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:

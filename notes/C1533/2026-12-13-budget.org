@@ -1,0 +1,145 @@
+#+title: C1533 · Sharp rolling capacity by finite replay
+#+date: 2026-12-13
+
+Private [[file:index.org][comparison]]. Zero full-text reads. Two partial primary reads
+here, three in [[file:threshold.org][threshold control]], one plus two abstract records in
+[[file:scheduling.org][balanced scheduling]]. No novelty clearance. Keep the calendar
+and its rational plateaus as background. The operational question
+is how many costly calls the scheduler must guarantee in every
+window, even against a controller allowed arbitrary memory.
+
+* One replay answers all shorter capacity questions
+:PROPERTIES:
+:ID: org:01a270ee-cfb3-77b5-b775-1a831fd60cbf
+:ADDED: [2026-12-13 Sun 12:43]
+:END:
+Use the [[file:../C1532/cadence.org][scalar contract and notation]]. At state w choose A if
+aw+b≤1, otherwise E. Start at 1 with maximal allowance b at
+every step. Write G(t) for cumulative E calls through t.
+
+For every positive L, G(L) is the smallest perpetual rolling cap
+for length L, even allowing a more favorable initial state for
+the competing policy. The same trigger realizes all these caps
+at once. This also gives a test for any simultaneous collection
+of rolling caps. Replay once through the largest requested L
+and compare at each requested prefix.
+
+Proof. Any word feasible from 1 at maximal disturbance remains
+feasible from a smaller state with smaller nonnegative disturbances
+by induction. Starting at any window boundary, replay the first
+L letters of the maximal run as a feasible comparison. The
+[[file:../C1532/modes.org][prefix lemma]] shows that the greedy continuation uses at most
+G(L) calls. Here a smaller current disturbance may be observed
+before choosing the action. No future disturbance is needed.
+Consequently the maximal run itself obeys a rolling cap G(L).
+Block partition and the density lower bound give G(L)≥ceil(Lp_*).
+The ceiling calendar from 1 and the prefix lemma give the reverse.
+Any smaller perpetual cap violates the same density lower bound
+on the persistent maximal path, even from zero. This proves the
+claim without identifying the itinerary by an external theorem.
+
+If the increment is learned only after acting, test A against b
+and update with the realized increment. Against a replay from 1
+this still uses at most G(L) calls. At a first excess the counts
+just before the decision agree. Each earlier suffix has at least
+as many E calls under feedback. The product expansion thus gives
+a state no larger than the replay state. Both test against b,
+contradicting an excess. Restart this argument in every window.
+An offline comparison with smaller current increments would be
+invalid here. For instance from 1 with a=.9, e=.6 and b=.2,
+a realized zero permits A offline while the robust action is E.
+
+For Opus, the capacity query needs L sequential affine updates
+and comparisons, a running count and a state. Exact rational
+counts require reliable tie decisions. State bit lengths may grow
+linearly with L for fixed rational data. For a single K/L also
+compare the finite sum in cadence.org. Its numerator terms can
+be evaluated in parallel. Neither method measures wall time.
+Multiple windows count successful solves with identical deadlines
+and unit surcharges. Delays and verifier failures change the model.
+
+* Prior result and exact identification
+:PROPERTIES:
+:ID: org:01a270ee-cfb3-77b5-b775-1a8241bdbb72
+:ADDED: [2026-12-13 Sun 12:43]
+:END:
+The [[file:threshold.org][threshold comparison]] already identifies the balanced word
+from the boundary. There is a second direct identification.
+Put d=(1−b)/a, l=ed+b, D=1−l. First assume
+1−a<b<(1−e)/(1−e+a).
+Then l<d<1 since (1−e)d>b. Reflect the state by x=(1−w)/D.
+On 0≤x<1 put η=(1−d)/D, λ=e, μ=a/e and δ=1−eη.
+At x<η the E update gives λx+δ. At x≥η the A update
+gives μ(λx+δ−1). These formulas preserve [0,1), including
+the A tie at η. In particular 1−λ<δ<1 and λμ=a<1.
+
+This is exactly [L] Definition 1. Section 4 adds one integer
+on the second branch alone, so its rotation number is the A
+frequency, 1−p_*. Theorem 1 already characterizes the rational
+plateaus and the irrational fibers. Our reflection reverses
+their orientation. Theorem 2 implies that *every algebraic*
+triple a,e,b in this regime admits a periodic optimal reservation
+calendar. Indeed the transformed parameters are algebraic, so
+p_* is rational and the differences of ceil(tp_*) repeat.
+For b≤1−a all A works. For (1−e)/(1−e+a)≤b≤1−e the E fixed point b/(1−e)
+is at least d. Starting from 1>d the finite iterates stay
+strictly above d, even at equality. Thus the trigger always uses
+E and G(L)=L. Periodicity concerns the calls, not equality of
+the continuous states after a period.
+
+* Bounded extraction and mystery ledger
+:PROPERTIES:
+:ID: org:01a270ee-cfb3-77b5-b775-1a8119c56cc6
+:ADDED: [2026-12-13 Sun 12:43]
+:END:
+The staircase and word alone cannot carry the paper. The proof
+above combines the schedule comparison with the rolling objective.
+Keep it as a controller result with explicit prior attribution.
+No claim that this synthesis is first. The primary comparison
+in [[file:scheduling.org][scheduling]] tests the limits of two other routes.
+
+Checked [L] introduction, results and final proof paragraph for
+extensions and the forward example [G] §1, Corollary 5.3 and
+reference 19. [G] extends the interval-map family. The two
+adjacent questions here are our own. No citing-set enumeration.
+
+1. Can the infinite requirement be checked by replaying just
+   one window? Settled above, including simultaneous caps.
+2. Can aperiodicity matter at rational inputs? Settled by [L].
+   For exact rational arithmetic one may even enumerate reduced
+   fractions by denominator and test both closed plateau endpoints
+   from cadence.org. Termination follows, with no useful bound on
+   the first successful denominator supplied here.
+
+ej and tt · Reflecting the state fixes the equality convention.
+The observed-after-action argument preserves rolling capacity
+but loses clairvoyant prefix optimality. The denominator bound
+is unnecessary for finite capacity queries. Leave it open until
+a workload requires a shortest repeating calendar. No successor
+needed. All observations arose in the directed comparison.
+
+* Access record
+:PROPERTIES:
+:ID: org:01a270ee-cfb3-77b5-b775-1a8007b77276
+:ADDED: [2026-12-13 Sun 12:43]
+:END:
+- [L] Michel Laurent and Arnaldo Nogueira, [[https://arxiv.org/abs/1907.08655v1][Dynamics of 2-interval piecewise affine maps and Hecke-Mahler series]].
+  Depth =partial=, preprint v1, §1 Definition 1 and Theorems 1–2,
+  §4 opening lift and symbolic digits, closing lines of the proof of Theorem 3. Cache =arXiv:1907.08655=,
+  SHA-256 =7723e3865aeb28548d3fe772f18ce33eff12d0d8249130863baaa2c3c3880701=.
+- [G] José Pedro Gaivão, Michel Laurent and Arnaldo Nogueira,
+  [[https://doi.org/10.1007/s00010-024-01064-2][Rotation number of 2-interval piecewise affine maps]].
+  Depth =partial=, publisher abstract and introduction excerpt,
+  HAL hal-05113247v1 published PDF §1 reduction paragraph,
+  Corollary 5.3 statement and reference 19.
+  Cache =10.1007/s00010-024-01064-2=, SHA-256
+  =acbe22364a53a21bac4ce96d0b86fe383de743ef432fb0fc4c2352e4456a017b=.
+
+Web search 13 December 2026, first nine title and URL rows each
+including repeats. Selected the two matching two-interval titles.
+- Laurent Nogueira rotation number two interval piecewise affine maps lambda mu delta
+- "Laurent" "Nogueira" Hecke Mahler series correction gap rotation number algebraic erratum
+
+Positive matches only. No correction search closure. MathSciNet,
+zbMATH and Scholar NOT COVERED. The preprint governs [L] here.
+No manuscript or public novelty sentence.
