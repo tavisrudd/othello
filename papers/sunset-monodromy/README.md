@@ -26,23 +26,59 @@ The [first guide](visual_proof/integral-guide.pdf) starts with two cycles meetin
 
 [![Cover. A vanishing sphere and its translates.](visual_proof/integral-pages/page-1.png)](visual_proof/integral-guide.pdf)
 
+<p>
+<a id="integral-thumbnails" name="integral-thumbnails"></a><a name="user-content-integral-thumbnails"></a>
+<a href="#user-content-integral-plate-1"><img src="visual_proof/integral-pages/page-2.png" width="80" alt="Go to integral plate 1"></a>
+<a href="#user-content-integral-plate-2"><img src="visual_proof/integral-pages/page-3.png" width="80" alt="Go to integral plate 2"></a>
+<a href="#user-content-integral-plate-3"><img src="visual_proof/integral-pages/page-4.png" width="80" alt="Go to integral plate 3"></a>
+<a href="#user-content-integral-plate-4"><img src="visual_proof/integral-pages/page-5.png" width="80" alt="Go to integral plate 4"></a>
+<a href="#user-content-integral-plate-5"><img src="visual_proof/integral-pages/page-6.png" width="80" alt="Go to integral plate 5"></a>
+<a href="#user-content-integral-plate-6"><img src="visual_proof/integral-pages/page-7.png" width="80" alt="Go to integral plate 6"></a>
+<a href="#user-content-integral-plate-7"><img src="visual_proof/integral-pages/page-8.png" width="80" alt="Go to integral plate 7"></a>
+<a href="#user-content-integral-plate-8"><img src="visual_proof/integral-pages/page-9.png" width="80" alt="Go to integral plate 8"></a>
+<a href="#user-content-integral-plate-9"><img src="visual_proof/integral-pages/page-10.png" width="80" alt="Go to integral plate 9"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 9 plates</strong></summary>
+
+<a id="integral-plate-1" name="integral-plate-1"></a><a name="user-content-integral-plate-1"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
+
 [![Plate 1. The crossing torus meets the vanishing sphere once.](visual_proof/integral-pages/page-2.png)](visual_proof/integral-guide.pdf)
+
+<a id="integral-plate-2" name="integral-plate-2"></a><a name="user-content-integral-plate-2"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
 
 [![Plate 2. A volume and a finite difference give the factorial.](visual_proof/integral-pages/page-3.png)](visual_proof/integral-guide.pdf)
 
+<a id="integral-plate-3" name="integral-plate-3"></a><a name="user-content-integral-plate-3"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
+
 [![Plate 3. Three exponential terms encode the intersection numbers.](visual_proof/integral-pages/page-4.png)](visual_proof/integral-guide.pdf)
+
+<a id="integral-plate-4" name="integral-plate-4"></a><a name="user-content-integral-plate-4"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
 
 [![Plate 4. Two factors determine the integer span of the translates.](visual_proof/integral-pages/page-5.png)](visual_proof/integral-guide.pdf)
 
+<a id="integral-plate-5" name="integral-plate-5"></a><a name="user-content-integral-plate-5"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
+
 [![Plate 5. The five-edge translate lattice has index 192.](visual_proof/integral-pages/page-6.png)](visual_proof/integral-guide.pdf)
+
+<a id="integral-plate-6" name="integral-plate-6"></a><a name="user-content-integral-plate-6"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
 
 [![Plate 6. A mass loop transports a momentum loop.](visual_proof/integral-pages/page-7.png)](visual_proof/integral-guide.pdf)
 
+<a id="integral-plate-7" name="integral-plate-7"></a><a name="user-content-integral-plate-7"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
+
 [![Plate 7. Three transvections produce a shear for odd edge count.](visual_proof/integral-pages/page-8.png)](visual_proof/integral-guide.pdf)
+
+<a id="integral-plate-8" name="integral-plate-8"></a><a name="user-content-integral-plate-8"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
 
 [![Plate 8. Five reflections give opposite radicals for even edge count.](visual_proof/integral-pages/page-9.png)](visual_proof/integral-guide.pdf)
 
+<a id="integral-plate-9" name="integral-plate-9"></a><a name="user-content-integral-plate-9"></a>[↑ Thumbnails](#user-content-integral-thumbnails)
+
 [![Plate 9. A second turn separates two directions with just two singleton masses.](visual_proof/integral-pages/page-10.png)](visual_proof/integral-guide.pdf)
+
+</details>
 
 ## Why the level is forty-eight
 
@@ -50,19 +86,49 @@ The [second guide](visual_proof/level-guide.pdf) follows the five-edge calculati
 
 [![Cover. Why the level is forty-eight.](visual_proof/level-pages/page-1.png)](visual_proof/level-guide.pdf)
 
+<p>
+<a id="level-thumbnails" name="level-thumbnails"></a><a name="user-content-level-thumbnails"></a>
+<a href="#user-content-level-plate-1"><img src="visual_proof/level-pages/page-2.png" width="110" alt="Go to level plate 1"></a>
+<a href="#user-content-level-plate-2"><img src="visual_proof/level-pages/page-3.png" width="110" alt="Go to level plate 2"></a>
+<a href="#user-content-level-plate-3"><img src="visual_proof/level-pages/page-4.png" width="110" alt="Go to level plate 3"></a>
+<a href="#user-content-level-plate-4"><img src="visual_proof/level-pages/page-5.png" width="110" alt="Go to level plate 4"></a>
+<a href="#user-content-level-plate-5"><img src="visual_proof/level-pages/page-6.png" width="110" alt="Go to level plate 5"></a>
+<a href="#user-content-level-plate-6"><img src="visual_proof/level-pages/page-7.png" width="110" alt="Go to level plate 6"></a>
+<a href="#user-content-level-plate-7"><img src="visual_proof/level-pages/page-8.png" width="110" alt="Go to level plate 7"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 7 plates</strong></summary>
+
+<a id="level-plate-1" name="level-plate-1"></a><a name="user-content-level-plate-1"></a>[↑ Thumbnails](#user-content-level-thumbnails)
+
 [![Plate 1. The question of membership at fixed masses.](visual_proof/level-pages/page-2.png)](visual_proof/level-guide.pdf)
+
+<a id="level-plate-2" name="level-plate-2"></a><a name="user-content-level-plate-2"></a>[↑ Thumbnails](#user-content-level-thumbnails)
 
 [![Plate 2. Thirty-two spheres suffice to generate the sphere subgroup.](visual_proof/level-pages/page-3.png)](visual_proof/level-guide.pdf)
 
+<a id="level-plate-3" name="level-plate-3"></a><a name="user-content-level-plate-3"></a>[↑ Thumbnails](#user-content-level-thumbnails)
+
 [![Plate 3. The group fixes a vector with its sign at three.](visual_proof/level-pages/page-4.png)](visual_proof/level-guide.pdf)
+
+<a id="level-plate-4" name="level-plate-4"></a><a name="user-content-level-plate-4"></a>[↑ Thumbnails](#user-content-level-thumbnails)
 
 [![Plate 4. The pairing graph splits twelve dimensions in half at two.](visual_proof/level-pages/page-5.png)](visual_proof/level-guide.pdf)
 
+<a id="level-plate-5" name="level-plate-5"></a><a name="user-content-level-plate-5"></a>[↑ Thumbnails](#user-content-level-thumbnails)
+
 [![Plate 5. Six commutators supply the missing direction.](visual_proof/level-pages/page-6.png)](visual_proof/level-guide.pdf)
+
+<a id="level-plate-6" name="level-plate-6"></a><a name="user-content-level-plate-6"></a>[↑ Thumbnails](#user-content-level-thumbnails)
 
 [![Plate 6. The diagonal turn contributes eight cosets at two.](visual_proof/level-pages/page-7.png)](visual_proof/level-guide.pdf)
 
+<a id="level-plate-7" name="level-plate-7"></a><a name="user-content-level-plate-7"></a>[↑ Thumbnails](#user-content-level-thumbnails)
+
 [![Plate 7. Level eight fails for every possible marking of the ambient lattice.](visual_proof/level-pages/page-8.png)](visual_proof/level-guide.pdf)
+
+</details>
 
 ## Build
 

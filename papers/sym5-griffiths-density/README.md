@@ -16,23 +16,59 @@ From a local Abel–Jacobi class at 23 to density-one results for elliptic curve
 
 [![Cover. A local nonzero class at 23 and paths in a three-isogeny tower.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="80" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="80" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="80" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="80" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="80" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="80" alt="Go to proof plate 6"></a>
+<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="80" alt="Go to proof plate 7"></a>
+<a href="#user-content-proof-plate-8"><img src="visual_proof/pages/page-9.png" width="80" alt="Go to proof plate 8"></a>
+<a href="#user-content-proof-plate-9"><img src="visual_proof/pages/page-10.png" width="80" alt="Go to proof plate 9"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 9 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 1. Cycles on a fifth power of an elliptic curve and symmetric-fifth cohomology.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 2. Finite arithmetic at 23 detects two coordinates of a local class.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 3. A three-isogeny path returns to the certificate residue.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 4. Quadratic twisting distinguishes sibling paths by opposite signs.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 5. A cyclic Galois motion and sibling signs distinguish paths.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 6. An orbit of dimension nine cannot fit in the six-dimensional torsion bound.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 7. A finite Frobenius test propagates the certificate to other primes.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 8. One certificate prime covers a residue class of j-invariants.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-9" name="proof-plate-9"></a><a name="user-content-proof-plate-9"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 9. A sieve over a positive-density set of primes yields density one.](visual_proof/pages/page-10.png)](visual_proof/guide.pdf)
+
+</details>
 
 ## Method
 

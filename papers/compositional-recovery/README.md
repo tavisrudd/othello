@@ -74,21 +74,54 @@ Labelled recovery costs and their exact composition. Read the [print guide](visu
 
 [![Cover. A missing symbol and the helper equations that can recover it.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="#user-content-proof-plate-8"><img src="visual_proof/pages/page-9.png" width="110" alt="Go to proof plate 8"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 8 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 1. Different helper supports recover a failed symbol.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 2. Recovery supports answer distinct availability, price and capacity questions.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 3. A quotient identifies coefficient choices yielding the same information.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 4. Joint recovery pays for the union of helper coordinates.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 5. An F₄ example shows why unlabelled recovery costs can fail to compose.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 6. Functional labels separate the exact cost across disjoint blocks.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 7. Zero and nonzero outside labels give distinct ways confinement can fail.](visual_proof/pages/page-8.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 8. A dual-distance condition transfers minimal recovery supports.](visual_proof/pages/page-9.png)](visual_proof/guide.pdf)
+
+</details>
 
 ## Ergodis companion
 

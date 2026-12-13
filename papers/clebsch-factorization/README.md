@@ -27,17 +27,44 @@ Conic restriction, matching trades and the cubic that orients their sheets. Read
 
 [![Cover. Pairing marked conic points in two ways with the same restriction.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
 
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 1. Switching pairs changes secant products but preserves their conic restriction.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 2. Equal low-degree moments give a signed relation among evaluation columns.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 3. Matching orbits over F₇ and F₁₁ yield two sheets with identical quadratic data.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 4. The first nonzero signed moment is a translation-invariant cubic.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 5. The determinant character constrains the classification of two-valued trades.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
 
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 6. Quadratic balance persists along a conic-fibre direction after factorization is lost.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+
+</details>
 
 ## Files
 

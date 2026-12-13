@@ -21,21 +21,54 @@ when one or two elliptic tails appear.
 
 [![Cover. Lines contained in the cubic through a node trace a curve in the space of directions.](visual_proof/pages/page-1.png)](visual_proof/cubic-guide.pdf)
 
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="#user-content-proof-plate-8"><img src="visual_proof/pages/page-9.png" width="110" alt="Go to proof plate 8"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 8 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 1. A shrinking cycle labels a boundary ray and its double-pole period locates the node.](visual_proof/pages/page-2.png)](visual_proof/cubic-guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 2. Frequencies minus one and one survive on a divisor and acquire the same factor after two derivatives.](visual_proof/pages/page-3.png)](visual_proof/cubic-guide.pdf)
 
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 3. The residual point returns to the node or the entire line lies in the cubic. The latter directions form a genus-four curve.](visual_proof/pages/page-4.png)](visual_proof/cubic-guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 4. Each boundary divisor pulls back with multiplicity one while five independent gradient equations cut out the marked germ.](visual_proof/pages/page-5.png)](visual_proof/cubic-guide.pdf)
 
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 5. The four corner products of two ruling pencils give a rank-four determinant that detects the ordinary node.](visual_proof/pages/page-6.png)](visual_proof/cubic-guide.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
 [![Plate 6. The projection curve has no separating edge. This excludes a competing branch before the stabilizer quotient.](visual_proof/pages/page-7.png)](visual_proof/cubic-guide.pdf)
 
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 7. The Hessian gives the cone and a quartic derivative recovers the three points on a general ruling.](visual_proof/pages/page-8.png)](visual_proof/cubic-guide.pdf)
 
+<a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
 [![Plate 8. The two assignments of contacts to labelled tails merge at a double root of the contact quadratic.](visual_proof/pages/page-9.png)](visual_proof/cubic-guide.pdf)
+
+</details>
 
 ## Abstract
 

@@ -25,21 +25,51 @@ Sections 7–9 explain the extra logarithm, the boundary term and the nonlinear 
 
 Why do the four lengths 1, 2, 3, 4 give the same order as 1, 2, 3, 5, while 1, 1, 3, 5 gives a smaller one? The [visual guide](visual_proof/sunset-guide.pdf) follows a four-step walk through the count and shows why the equation found from one integral applies to the whole pencil.
 
-![Cover. Two successive image operations on the Jordan chains for four distinct masses reduce sixteen dimensions to six.](visual_proof/pages/page-1.png)
+[![Cover. Two successive image operations on the Jordan chains for four distinct masses reduce sixteen dimensions to six.](visual_proof/pages/page-1.png)](visual_proof/sunset-guide.pdf)
 
-![Plate 1. A four-edge sunset graph and four steps of a planar walk give the same torus integral as an expectation.](visual_proof/pages/page-2.png)
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+</p>
 
-![Plate 2. Grouping equal masses changes the count of product coordinates from sixteen to twelve.](visual_proof/pages/page-3.png)
+<details>
+<summary><strong>Show or hide all 7 plates</strong></summary>
 
-![Plate 3. Frequency shifts separate coordinates even when different signed sums vanish together.](visual_proof/pages/page-4.png)
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-![Plate 4. The jump of a logarithm across a ray detects which terms disappear at the endpoint of a Laplace transform.](visual_proof/pages/page-5.png)
+[![Plate 1. A four-edge sunset graph and four steps of a planar walk give the same torus integral as an expectation.](visual_proof/pages/page-2.png)](visual_proof/sunset-guide.pdf)
 
-![Plate 5. Two Laplace transforms shorten Jordan chains and reduce sixteen dimensions first to ten and then to six.](visual_proof/pages/page-6.png)
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-![Plate 6. Two charts of a blowup show how to remove a singular factor while preserving the differential form.](visual_proof/pages/page-7.png)
+[![Plate 2. Grouping equal masses changes the count of product coordinates from sixteen to twelve.](visual_proof/pages/page-3.png)](visual_proof/sunset-guide.pdf)
 
-![Plate 7. A residue line and the comparison of cohomology groups explain how one torus cycle detects a relation for every closed period.](visual_proof/pages/page-8.png)
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. Frequency shifts separate coordinates even when different signed sums vanish together.](visual_proof/pages/page-4.png)](visual_proof/sunset-guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. The jump of a logarithm across a ray detects which terms disappear at the endpoint of a Laplace transform.](visual_proof/pages/page-5.png)](visual_proof/sunset-guide.pdf)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. Two Laplace transforms shorten Jordan chains and reduce sixteen dimensions first to ten and then to six.](visual_proof/pages/page-6.png)](visual_proof/sunset-guide.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. Two charts of a blowup show how to remove a singular factor while preserving the differential form.](visual_proof/pages/page-7.png)](visual_proof/sunset-guide.pdf)
+
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 7. A residue line and the comparison of cohomology groups explain how one torus cycle detects a relation for every closed period.](visual_proof/pages/page-8.png)](visual_proof/sunset-guide.pdf)
+
+</details>
 
 ## Scope
 

@@ -12,23 +12,56 @@ How can we recover the exact density of signed sample skewness from its behaviou
 
 Why does a formula for the density need a correction when it crosses a critical value? The first four plates follow the probability on a sphere and show exactly which part of an integral must be removed. Plates 5 and 6 follow a solution around a loop. The last two plates explain why the matrices at three and five must agree on a permutation and how one modulus tests all the others. The [visual guide](visual_proof/distribution_visual_proof.pdf) collects all nine pages. The [manuscript](main.pdf) gives the proofs.
 
-![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)
+[![Cover. Five critical values for six observations, with repeated entries shown at the two roots of a quadratic.](visual_proof/pages/page-1.png)](visual_proof/distribution_visual_proof.pdf)
 
-![Plate 1. Centering and rescaling put the sample on a sphere. For three observations, six arcs give a probability of one third.](visual_proof/pages/page-2.png)
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="110" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="110" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="110" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="110" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="110" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="110" alt="Go to proof plate 6"></a>
+<a href="#user-content-proof-plate-7"><img src="visual_proof/pages/page-8.png" width="110" alt="Go to proof plate 7"></a>
+<a href="#user-content-proof-plate-8"><img src="visual_proof/pages/page-9.png" width="110" alt="Go to proof plate 8"></a>
+</p>
 
-![Plate 2. A line meets a parabola twice. Choosing the two higher entries of a six-observation sample gives fifteen stationary points.](visual_proof/pages/page-3.png)
+<details>
+<summary><strong>Show or hide all 8 plates</strong></summary>
 
-![Plate 3. Continuing around a critical value adds a segment where a squared radius would be negative. Removing it gives the crossing rule.](visual_proof/pages/page-4.png)
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-![Plate 4. The six-observation density has a corner and two vertical tangents. A triangular integration region explains how to obtain tail probabilities.](visual_proof/pages/page-5.png)
+[![Plate 1. Centering and rescaling put the sample on a sphere. For three observations, six arcs give a probability of one third.](visual_proof/pages/page-2.png)](visual_proof/distribution_visual_proof.pdf)
 
-![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)
+[![Plate 2. A line meets a parabola twice. Choosing the two higher entries of a six-observation sample gives fifteen stationary points.](visual_proof/pages/page-3.png)](visual_proof/distribution_visual_proof.pdf)
 
-![Plate 7. A loop permutes three letters in the same way at three and five. Only three of nine pairs with matching signs agree.](visual_proof/pages/page-8.png)
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
 
-![Plate 8. The square classes at three and five determine the sign at seven. The three factors of the index multiply to 480.](visual_proof/pages/page-9.png)
+[![Plate 3. Continuing around a critical value adds a segment where a squared radius would be negative. Removing it gives the crossing rule.](visual_proof/pages/page-4.png)](visual_proof/distribution_visual_proof.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. The six-observation density has a corner and two vertical tangents. A triangular integration region explains how to obtain tail probabilities.](visual_proof/pages/page-5.png)](visual_proof/distribution_visual_proof.pdf)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. A loop can change the solution. Projecting a quadratic surface explains the one-derivative saving for odd sample sizes.](visual_proof/pages/page-6.png)](visual_proof/distribution_visual_proof.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. Every attainable matrix residue can occur with every value of an odd-order quotient. A path around a cut explains how a sequence of covers separates elements.](visual_proof/pages/page-7.png)](visual_proof/distribution_visual_proof.pdf)
+
+<a id="proof-plate-7" name="proof-plate-7"></a><a name="user-content-proof-plate-7"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 7. A loop permutes three letters in the same way at three and five. Only three of nine pairs with matching signs agree.](visual_proof/pages/page-8.png)](visual_proof/distribution_visual_proof.pdf)
+
+<a id="proof-plate-8" name="proof-plate-8"></a><a name="user-content-proof-plate-8"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 8. The square classes at three and five determine the sign at seven. The three factors of the index multiply to 480.](visual_proof/pages/page-9.png)](visual_proof/distribution_visual_proof.pdf)
+
+</details>
 
 ## Reading guide
 
