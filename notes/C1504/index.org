@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1504
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 held algorithms and C1474 balanced spectral reconstruction, private proof and demonstration research
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 03:33]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 03:50]
+  Note: Private proofs, 10-page guide, six independent reads and Ergodis C1695 example. Full integer costs and general all-residue decoder open.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Decode balanced fourth traces in polynomial time from quadratic many corrupted r
 
 Private research under notes/C1504 only. Prove the query bound, construction, noise model and decoder for a stated family. Seek an independent cold review before handoff. No manuscript, priority claim, product change or release.
 
-* TODO Decode balanced fourth traces in polynomial time from quadratic many corrupted replies
+* DONE Decode balanced fourth traces in polynomial time from quadratic many corrupted replies
 :PROPERTIES:
 :ID: org:01a26ef7-4dfd-73fc-8b77-8b3aabfd568e
 :ADDED: [2026-12-13 Sun 03:33]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 03:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Resolve the polynomial decoding question in [[file:../C1474/2026-12-12-outward-applications.org::*3. Inverse spectral theory · balanced restrictions with adversarial errors][C1474 §3]] wherever the parity signal allows. Separate the remaining orders.
