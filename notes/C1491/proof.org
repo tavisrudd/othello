@@ -1,0 +1,388 @@
+#+title: C1491 · Precision budgets for positive correlation extrapolation · 13 December 2026
+
+Private proof record for review. The new calculation here concerns
+nonuniform measurement tolerances. No priority or implementation claim.
+
+* Problem and statements
+:PROPERTIES:
+:CUSTOM_ID: problem
+:ID: org:01a26e64-ca46-76e1-b17b-80b3eee0b276
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Let ν range over all probabilities on [0,1] and set
+\(c_t=\int x^t\,d\nu(x)\) for integer lags t≥0, with c_0=1.
+Choose 1≤p<T. A fixed design gives radii 0≤δ_j≤1 at lags 1≤j≤p.
+Each observation y_j satisfies |y_j−c_j|≤δ_j. No noise law or
+cross-lag relation is assumed. Radius one may stand for omission,
+since y_j=0 then works for every input. Zero radius means exact.
+A guarantee holds for every law and every allowed observation vector.
+Prediction error is absolute, maximized over the requested lags.
+Predictions initially need not be moments of one probability.
+
+Use natural logs. Put L=log(1/ε), log 10≤L≤T, A=TL/p.
+Charge a design by
+\[
+ m=\#\{j:\delta_j<1\},\qquad
+ B=\sum_{j=1}^p\log(1/\delta_j).
+\]
+Thus B/log 2 is a sum of accuracy bits, infinite for exact readings.
+All coordinates and tolerances are chosen before seeing the data.
+This model prices supplied error guarantees. It does not measure general
+message length, adaptive querying, working precision or sampling cost.
+
+1. *Full horizon, fixed design.* Suppose 4√(TL)≤p<T. For error at most
+   ε through lag T the optimal orders are
+   \[
+   m\asymp A+L\log(p/L),\qquad
+   B\asymp A^2+L^2\log(p/L).
+   \]
+   One design attains both. Both lower bounds hold even allowing
+   arbitrary nonlinear prediction. The upper bounds also permit one
+   positive output law in the existence sense explained below.
+2. *Extrapolation alone.* If also p≤T/2, predicting lag T alone
+   already requires Ω(A) entries with log(1/δ_j)>A/100.
+   Conversely O(A) entries at O(A) precision each suffice simultaneously
+   for every p<t≤T. Thus the corresponding minimum costs are of orders
+   A and A². The restriction p≤T/2 on this lower bound matters.
+3. *Conventional prefix.* With a common radius at all p lags the
+   necessary and sufficient precision for the full horizon has order
+   A in the range of 1. Charging for all p entries gives order TL.
+   With exact moments the shortest sufficient contiguous prefix has
+   order √(TL) on the entire stated L range. In fact p>√(TL)/20
+   is necessary. No noisy sufficiency statement in 1 is asserted if
+   its p range is empty.
+
+The lower bounds in 1 and 2 concern different sets of target lags.
+When p is a fixed fraction of T and ε fixed, the full-horizon design
+uses order log T measurements at constant precision. Its extrapolation
+part alone uses only a bounded number.
+
+* Indistinguishability and exact risk
+:PROPERTIES:
+:CUSTOM_ID: dual
+:ID: org:01a26e64-ca46-76e1-b17b-80b2f3878210
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+A signed measure σ of total variation ≤1, mass zero and
+\(|\int x^j d\sigma|\le\delta_j\) gives two probabilities with
+common admissible data. Double its two Jordan parts and add the same
+missing mass at an arbitrary point to each. Their midpoint observations
+work. Every estimator then has worst error at least
+\(|\int x^t d\sigma|\) at lag t.
+
+For clarity the unrestricted minimax risk at t is exactly
+\[
+ \min_{a_0,\ldots,a_p}
+ \left\{\left\|x^t-\sum_{j=0}^p a_j x^j\right\|_{[0,1],\infty}
+       +\sum_{j=1}^p\delta_j|a_j|\right\}.
+\]
+This is the same convex duality as in the C1488 raw-moment query.
+Use the symmetric convex hull of ±(1,x,…,x^p,x^t) plus the error
+box on the p observed coordinates. The largest final coordinate above
+zero in the other coordinates is attained by compactness and represents
+the signed-measure lower bound. Strictly separate any point just above
+it from that set. The last coefficient is positive by comparison with
+the attained point. Normalize it to one and take the other coefficients
+as −a_j. The support function gives the displayed expression. Conversely
+evaluation on the supplied data gives that upper bound. The minimum
+exists since bounded polynomial sup norm bounds the coefficients in
+fixed degree. Taking separate estimators gives the maximum of these
+risks for any finite set of target lags.
+
+One cannot assume that the largest risk occurs at the last lag.
+If only c_2 is exact and c_1 omitted, take p=2 and T=3. The laws
+at x=1/2 and the mixture at 0 and 1 with weight 1/4 at 1 match c_2
+but differ by 1/4 at lag one, forcing error ≥1/8. At lag three
+0≤x²−x³≤4/27, so c_2−2/27 guarantees error ≤2/27.
+The dilation used for a cosine query in C1488 does not apply here.
+
+* A signed measure with prescribed zeros
+:PROPERTIES:
+:CUSTOM_ID: filter
+:ID: org:01a26e64-ca46-76e1-b17b-80b1dcb04c17
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Fix a target t≥1 and a set I of supplied lags excluding t.
+For j in I let a_j=j/t. Put
+\[
+ S=\sum_{j\in I}\log\frac{1+a_j}{|1-a_j|},\quad
+ g(z)=\frac{z^2}{(1+z)^3},\quad
+ H(z)=g(z)\prod_{j\in I}\frac{z-a_j}{z+a_j}
+             \left(\frac z{z+\lambda/k}\right)^k.
+\]
+Here λ≥0, k≥1 integral, and the last factor is identically one at
+λ=0. There is a real signed measure on [0,1] of mass zero and total
+variation ≤1 whose lag-j integral for every j≥0 is
+\[
+ H(j/t)/(1+S+\lambda).
+\]
+In particular the measurements in I agree exactly for the associated
+pair. The magnitude of the target integral is at least
+\[
+ \tfrac18 e^{-2(S+\lambda)}.                                    \tag{1}
+\]
+
+To verify this, H is strictly proper rational with negative real poles.
+By partial fractions it is the Laplace transform of a real finite sum
+f(u) of polynomial multiples of decaying exponentials on u≥0.
+The transform of −uf is H'. Use the frequency norm with measure
+dy/(2π) on the imaginary axis. Plancherel for f extended by zero and
+Cauchy–Schwarz with weight 1+u² give
+\[
+ \|f\|_1\le\sqrt{\pi/2}
+       \big(\|H\|_2^2+\|H'\|_2^2\big)^{1/2}.
+\]
+On that axis the product factors have modulus at most one. A zero
+factor (z−a)/(z+a) contributes at most 2a/(a²+y²) to the derivative
+bound before multiplication by |g|. This is bounded by 2a/y² for
+a≤1 and by 2/a for a≥1. The last power contributes at most λ/y².
+Bounds at zero are understood by limits after multiplication.
+Since 2 min(a,1/a)≤log((1+a)/|1−a|), we obtain
+\[
+ \|H\|_2\le\sqrt{3/16},\qquad
+ \|H'\|_2\le\sqrt{5/32}+(S+\lambda)\sqrt{3/16}.
+\]
+Indeed |g|²=y⁴/(1+y²)³, |g'|²=y²(4+y²)/(1+y²)⁴ and
+|g/y²|²=1/(1+y²)³ have integrals 3/16,5/32,3/16 respectively
+in this norm, by y=tan θ and integration of even powers.
+The triangle inequality now yields ‖f‖_1≤1+S+λ since
+√(11π/64)<1 and √(3π/32)<1.
+Push f(u)du divided by 1+S+λ through x=exp(−u/t). H(0)=0 gives
+mass zero. At z=1 the zero factors contribute exp(−S), g(1)=1/8,
+and (1+λ/k)^{-k}≥exp(−λ). This proves (1).
+
+A useful extra property holds when all observed lags satisfy j/t≤ρ.
+If λ>0 and k≥λ/ρ, then for 0<z≤ρ the final power is at most
+\[
+ \exp\{-\lambda/(z+\lambda/k)\}\le e^{-\lambda/(2\rho)}
+\]
+by log(1+v)≥v/(1+v). The same upper bound applies to the normalized
+transform in absolute value there. This damps all other measurements
+while retaining exact zeros at the most precise ones.
+
+* Lower bounds
+:PROPERTIES:
+:CUSTOM_ID: lower
+:ID: org:01a26e64-ca46-76e1-b17b-80b0fcfbe3cc
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Throughout, exp(−0.08L)/8>ε because 10^{0.92}>8.
+
+** The final lag
+:PROPERTIES:
+:ID: org:01a26e64-ca46-76e1-b17b-80af214a1cb9
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Take t=T and p≤T/2. Put ρ=p/T, λ=L/50, k=max(1,ceil(λ/ρ)).
+Let I contain exactly the lags with δ_j<exp(−A/100).
+For j outside I the preceding damping bound is exp(−A/100).
+For j in I the transform vanishes. If S≤L/50 then (1) contradicts
+the requested accuracy. On 0≤a≤1/2, log((1+a)/(1−a))≤3a,
+by integrating 2/(1−a²). Necessarily
+\[
+ \sum_{j\in I} j>TL/150,\qquad |I|>A/150 .
+\]
+This proves the stated count and precision lower bounds even if the
+highest-precision entries are supplied exactly. In particular
+p≤√(TL)/20 is impossible even with exact data since p≤T/2 and
+Σ_{j≤p}j≤p²≤TL/400.
+
+For a common radius one also needs δ≤ε, by varying the weight at 1
+in mixtures supported on 0 and 1. If δ>ε, choose two weights differing
+by more than 2ε but at most min(2δ,1). This handles p>T/2 where A<2L.
+The single-lag count assertion cannot hold uniformly there. At p=T−1,
+one exact value c_p approximates c_T to within 1/T since
+max x^{T−1}(1−x)=(1−1/T)^{T−1}/T. For example take L=(log T)/2
+as T grows. Then A diverges although this single measurement suffices.
+
+** A charge over the early lags
+:PROPERTIES:
+:ID: org:01a26e64-ca46-76e1-b17b-80ae58f57da6
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Now set I={j:δ_j<exp(−L/50)} and use λ=0. At any target
+ceil L≤t≤p outside I multiply the constructed signed measure by
+exp(−L/50). This fits every tolerance, using total variation outside I.
+By (1), S≤L/50 would give error at least exp(−3L/50)/8>ε.
+Thus for each such integer t, including t in I via a diagonal charge,
+\[
+ \sum_{j\in I} w(j,t)\ge L/50,\qquad
+ w(j,t)=
+ \begin{cases}
+ L/50&j=t,\\
+ \log((j+t)/|j-t|)&j\ne t.
+ \end{cases}
+\]
+For fixed j the sum of w(j,t)/t on this range is less than 16.
+The diagonal costs at most 1/50. Terms with t≤j/2 cost at most
+3/j apiece, totaling at most 3/2. Those with t≥2j cost at most
+3j/t² apiece, totaling at most 3 by integral comparison with
+1/(2j−1). Between these ranges group by h=|t−j|. Their sum is at most
+\[
+ (4/j)\sum_{h=1}^{j}\log(3j/h)\le4(1+\log3)
+\]
+using the integral of log x to bound log(j!) below. Summing the
+charges in either order gives
+\[
+ 16|I|\ge (L/50)\log((p+1)/\lceil L\rceil).
+\]
+Since p≥4√(TL) and p<T imply p/L>16, the log on the right is
+at least half log(p/L). Each charged observation costs more than
+L/50. This gives the second terms of both full-horizon lower bounds.
+For p≤T/2 combine by taking the maximum of the two estimates, hence
+at least half their sum with appropriate constants. For p>T/2 these
+early-lag estimates absorb A and A². There is no double charging.
+
+* Common sample sets for the upper bounds
+:PROPERTIES:
+:CUSTOM_ID: upper
+:ID: org:01a26e64-ca46-76e1-b17b-80ad1287ba8d
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Two elementary approximations suffice. For positive integer v,
+substitute u=cos²(θ/2) and expand u^v to obtain a convex combination
+of shifted Chebyshev polynomials T_i(2u−1). The weights are the law
+of the absolute distance of Bin(2v,1/2) from v. Truncation at b leaves
+uniform error ≤2 exp(−(b+1)²/v). Indeed the centered generating
+function is cosh(s/2)^{2v}≤exp(vs²/4). Apply the exponential bound
+at s=2(b+1)/v and reflect. The monomial coefficient sum in absolute
+value is ≤7^b since the shifted Chebyshev recurrence bounds each new
+norm by six times the last plus the preceding, starting at 1 and 3.
+
+This alone proves exact-prefix sufficiency. Take
+ceil(√(T log(2/ε))) lags, or T−1 if smaller. In the latter case the
+only missing lag T is recovered by dropping the last Chebyshev term,
+of mass 2^{1−2T}<exp(−T) for T≥3. The stated L range implies T≥3.
+
+For a fractional exponent 0≤s<1 let R_{s,d} be the binomial expansion
+of u^s about 1 through degree d in 1−u. For 0<s<1 all nonconstant
+terms have negative coefficients in this basis and the sum of their
+absolute coefficients over all degrees is one by letting u decrease
+to zero. For s=0 the polynomial is one. Thus its monomial norm is
+at most 1+2^d≤2^{d+1}, and whenever j≥d≥1
+\[
+ |u^{j+s}-u^jR_{s,d}(u)|\le u^j(1-u)^{d+1}\le4^{-d}
+ \quad (0\le u\le1).
+\]
+The value at u=0 follows directly. This permits all residues to
+share a single set of powers.
+
+** High lags including extrapolation
+:PROPERTIES:
+:ID: org:01a26e64-ca46-76e1-b17b-80ac258eec91
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Assume 4√(TL)≤p<T. Set
+\[
+ d=\lceil2L\rceil,\qquad h=\lfloor p^2/(16TL)\rfloor,\qquad
+ b=\lfloor p/h\rfloor .
+\]
+Then h≥1 and 16A≤p/h≤32A. Supply c_h,c_{2h},…,c_{bh} with radius
+\(\epsilon/(8\cdot 2^{d+1}7^b)\).
+For every integer p/4≤t≤T set u=x^h and t/h=j+s with j integral
+and 0≤s<1. We have j≥floor(4A)≥d. First form u^j R_{s,d}(u).
+Replace each monomial u^v in it by the degree-b Chebyshev approximation
+above (or itself when v≤b). The exponents satisfy
+v≤T/h+d≤2T/h, so (b+1)²/v≥p²/(2Th)≥8L.
+The resulting polynomial in u uses only the supplied moments and c_0.
+Its uniform error is bounded by
+\[
+ 4^{-d}+2^{d+2}e^{-8L}\le\epsilon/16.
+\]
+Indeed each term is at most ε/32 since d≥2L, d≤2L+1 and L≥log 10.
+The coefficient norm is at most 2^{d+1}7^b, so the measurement error
+adds at most ε/8. This proves the extrapolation upper bound with
+b=O(A) observations and precision O(A) each.
+
+** Early lags
+:PROPERTIES:
+:ID: org:01a26e64-ca46-76e1-b17b-80ab0d999579
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Supply lags 1,…,d−1 and, for each power of two H≥1 with Hd<p/4,
+the multiples Hk for d≤k≤3d−1. They all lie below p. Request
+radius ε/(8·2^{d+1}) here, taking the smaller radius where the sets
+overlap. For d≤t<p/4 take H the largest power of two ≤t/d. Then
+j=floor(t/H) is between d and 2d−1. Use just the fractional expansion
+with u=x^H and s=t/H−j. All needed powers j,…,j+d are supplied.
+This costs ≤ε/32 in approximation plus ≤ε/8 in measurement error.
+Return the observed values directly at smaller lags.
+
+This adds O(L log(p/L)) observations at precision O(L) each.
+The combined estimator has error ≤3ε/16. A full prefix at the
+smaller common radius also suffices, proving the uniform assertion.
+
+* Representation and limitations
+:PROPERTIES:
+:CUSTOM_ID: representation
+:ID: org:01a26e64-ca45-7453-bc76-886fafd2da14
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+Every probability compatible with the measurements has error ≤3ε/16
+against these same numerical predictions. Thus any one compatible
+probability approximates the true moments to within 3ε/8 through T.
+Existence follows from the input promise. The vector of finitely many
+known moments lies in the compact convex hull of the moment curve,
+so a finite compatible choice exists. There is no claim of efficient
+or well-conditioned recovery of the law.
+
+Replace this choice by M=ceil(1/ε) atoms of weight 1/M at its
+probability quantiles (i−1/2)/M. In probability coordinates the
+integrand x^t is nondecreasing, valued in [0,1]. The signed error
+on each quantile interval is at most half its length times its
+oscillation in absolute value, by bounding the two sides of the
+midpoint separately. The oscillations sum to at most one, including
+in the presence of jumps. Thus the added error is ≤1/(2M)
+simultaneously at all lags, and the total through T is <ε.
+These are nonnegative decay modes with positive weights, allowing
+zero nodes and a static component at one. The output need not satisfy
+the original error bars. Counting modes says nothing about the
+precision required for their locations.
+
+For deterministic rounding one may ceil each binary precision and
+supply fixed-grid values in [0,1] rounded with the indicated accuracy.
+Endpoint encoding and ceilings add O(m) bits to this separate-field
+construction. This is an upper bound for that representation. The
+lower bounds price worst-case independent uncertainty boxes, even
+when the estimator knows the whole design. They do not bound arbitrary
+joint encodings or the information content of one quantizer's bins.
+With rational readings the constructed prediction polynomials can
+be evaluated by rational operations once the design integers are
+chosen. Chebyshev weights alone may carry denominators 2^{2v}.
+Working storage, cancellation control, computation of compatible
+measures and empirical trajectory lengths remain separate questions.
+
+* Provenance and checks
+:PROPERTIES:
+:ID: org:01a26e64-ca45-7453-bc76-886eadb0ee08
+:ADDED: [2026-12-13 Sun 00:53]
+:END:
+
+One of three private inputs at full text depth, two partial. SHA-256
+identifies the versions read. Analytic proof only. No simulated data,
+numerical optimum, literature priority or applied noise model is used.
+
+- [[file:../C1445/2026-12-12-noisy-correlation-prefix.md][C1445 noisy correlation prefix]], =full text=, 12 December 2026.
+  Prefix order, common precision, shifted Chebyshev and quantile ideas.
+  =30a55dea553e6deaa4f6e8ad68975a685d0dae1d09a269217733a992cf57bdf1=
+- [[file:../C1445/2026-12-12-ai-packet-triage.md][C1445 AI packet triage]], =partial=, lines 1–11 and 33–38 on predictive
+  memory. =01d76e6ea20f999abd900ef96f49507cf7a6788e2ac4ecdf414632db7e54dea8=
+- [[file:../C1453/2026-12-12-finite-time.md][C1453 finite time]], =partial=, lines 78–91 and 101–106 for the
+  C1488 contrast, raw-coordinate minimax duality and endpoint dilation.
+  =e8d48b55f9f68afd0c874421a5cb4a91d1900b0f0e45ee4dc885fd88c6615474=
+
+The nonuniform result uses the explicit rational Laplace transform,
+the sum over integer lags and the common fractional-power expansion
+developed here. Standard analytic inputs are Plancherel, elementary
+power series and finite-dimensional separation. No comparison of
+priority is implied.
