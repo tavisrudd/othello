@@ -1,0 +1,334 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Must Survive the Last Arrival?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Sharp Support Bounds for Offline and Streaming Softmax Attention},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/attention-subset-cost}{\mono{github.com/tavisrudd/attention-subset-cost}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\newcommand{\dotmark}[2]{\fill[blue] ({#1},{#2}) circle(3.5pt);}
+\newcommand{\boxmark}[2]{\draw[red,thick,fill=white] ({#1},{#2}) ++(-.11,-.11) rectangle ++(.22,.22);}
+\mono{VISUAL GUIDE / SOFTMAX ATTENTION}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What must survive\\the last arrival?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{32pt}
+{\sizeat{13}{16}Sharp Support Bounds for Offline and\\Streaming Softmax Attention\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\node[blue] at (3,6.7) {same answer};
+\node[red] at (9.5,6.7) {add one unit of value one};
+\foreach \y/\n/\m in {4.9/2/3,1.8/4/5}{
+ \foreach \i in {1,...,\n}{
+ \dotmark{3+(\i-(\n+1)/2)*.8}{\y}
+ \dotmark{9.1+(\i-(\n+1)/2)*.8}{\y}}
+ \boxmark{11.1}{\y}
+ \draw[axis] (5.2,\y)--(6.9,\y);
+ \node at (3,\y-.9) {\Large $0/\n=0$};
+ \node at (9.5,\y-.9) {\Large $1/\m$};}
+\end{tikzpicture}
+\captionline{\argumentlabel{exact example}\quad At query zero every dot contributes one unit of mass and zero value. The square adds one to both numerator and denominator. The old average hid the total mass.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{IRREVERSIBLE CHOICES}{Which row can you afford to lose?}
+{Inspect each arrival, then count the tokens still eligible. Keep any notes you like. An evicted token stays out of the final summary.}
+\begin{panel}
+\sub{Six tokens of equal mass}{exact example}
+Each token has a key $x$ and a value. Softmax attention averages the values with weights proportional to mass times $e^{ux}$. Follow one row.
+\begin{fig}
+\foreach \x/\t in {3/{x=-1},7/{x=+1},10.6/{\text{sum}}}
+ \node at (\x,5) {$\t$};
+\foreach \y/\i in {3.9/0,2.45/1,1/2}{
+ \node at (1,\y) {$e_{\i}/32$};
+ \draw[blue!35] (3,\y)--(7,\y);
+ \dotmark{3}{\y}\dotmark{7}{\y}
+ \node[fill=white] at (5,\y) {$+$};
+ \node[below] at (3,\y-.15) {$e^{-u}$};
+ \node[below] at (7,\y-.15) {$e^u$};
+ \node at (10.6,\y) {$e^{-u}+e^u$};}
+\end{fig}
+\captionline{Each row has a different coordinate vector $e_i$ in its value. Removing any whole row loses the same attention mass.}
+\gap
+The seventh token has key zero and value $c/32$. Its arrival reveals which cyclic shift of $(20,-19,0)$ was chosen. All input masses are one. Can you now keep just five tokens?
+\nextpanel
+\sub{Cover one column at a time}{from the paper}
+After the ending choose one set of nonnegative masses for all $|u|\le\log(6/5)$. The target is Euclidean error at most $1/8000$.
+\begin{fig}
+\foreach \x/\a in {4/{(0,20,-19)},7/{(-19,0,20)},10/{(20,-19,0)}}\node at (\x,5) {$\a$};
+\node at (1.2,5) {omit};
+\foreach \i in {0,1,2}{
+ \node at (1.2,3.9-1.42*\i) {row $\i$};
+ \foreach \j in {0,1,2}{
+ \ifnum\i=\j
+ \draw[highlight] (3.8+3*\j,3.7-1.42*\i)--++(.4,.4) (3.8+3*\j,4.1-1.42*\i)--++(.4,-.4);
+ \else \dotmark{4+3*\j}{3.9-1.42*\i}\fi}}
+\end{fig}
+\captionline{A dot permits deletion. At a cross, even losing one token of that row prevents success. Section 1 proves this using zero and the two endpoint queries.}
+\gap
+Read down a column. Two choices work. Now read along a row. Somewhere it is essential. Section 1 also proves that four tokens never suffice. The special token arrives last, after the same six in the same order.
+\end{panel}
+\takeaway{Five originals suffice for each final answer. A deterministic policy must keep six until the ending is known.}
+
+\plate{2}{THE FINISHED INPUT}{One equation can do the work of two}
+{Use weights $\rho_i>0$ of sum one, unit-ball keys $x_i$ and values $v_i$ of diameter at most one. Choose new weights $\nu_i\ge0$ of sum one on the same pairs.}
+\begin{panel}
+\sub{Cross the two fractions}{local argument}
+Write $Z_\rho=\sum_i\rho_i e^{u\cdot x_i}$ and $V_\rho=\sum_i\rho_i v_i e^{u\cdot x_i}$. We want $V_\nu/Z_\nu$ close to $V_\rho/Z_\rho$ throughout $\|u\|\le B$.
+\begin{fig}
+\foreach \x/\a/\b in {3/{V_\rho}/{Z_\rho},9/{V_\nu}/{Z_\nu}}{
+ \node at (\x,4.65) {\Large$\a$}; \node at (\x,2.65) {\Large$\b$};
+ \draw[thick] (\x-1,3.65)--(\x+1,3.65);}
+\draw[solidline,->] (3.7,4.6)--(8.3,2.7);
+\draw[highlight,dashed,->] (8.3,4.6)--(3.7,2.7);
+\node at (6,1.3) {\large$\color{blue}V_\rho Z_\nu\color{ink}\ -\ \color{red}V_\nu Z_\rho$};
+\node at (6,.45) {$=\sum_{i,j}\rho_i\nu_j(v_i-v_j)e^{u\cdot(x_i+x_j)}$};
+\end{fig}
+\captionline{Follow the solid product and subtract the dashed product. Every coefficient of this difference depends linearly on the new weights.}
+\gap
+Set all derivatives through degree $p$ of this difference to zero at $u=0$. The original weights work. The denominators equal one there, so the ratios then agree to the same order.
+\nextpanel
+\sub{Count rows, then remove a column}{local argument}
+For $h$ key coordinates there are $M_p=\binom{h+p}{h}$ monomials of degree at most $p$. Count them for $h=2$ and $p=3$.
+\begin{fig}
+\foreach \i in {0,...,3}{
+ \foreach \j in {0,...,3}{
+ \ifnum\numexpr\i+\j\relax<4
+ \draw[blue,fill=blue!5] (.45+1.13*\i,.55+1.13*\j) rectangle ++(1,1);
+ \node at (.95+1.13*\i,1.05+1.13*\j) {$(\i,\j)$};\fi}}
+\node at (2.65,5.05) {exponents};
+\draw[axis] (5.15,2.65)--(6.25,2.65);
+\foreach \i in {0,...,9}{\foreach \j in {0,1}{\dotmark{6.95+.43*\i}{2.2+.8*\j}}}
+\boxmark{6.95}{1.25}\node[right] at (7.3,1.25) {sum of weights};
+\node at (8.9,4.1) {$d=2$ value coordinates};
+\node at (8.9,.42) {$2\cdot10+1=21$ rows};
+\end{fig}
+\captionline{One vector equation per exponent, plus normalization. Each original gives one column of this system.}
+\gap
+With more than $1+dM_p$ positive weights the columns are dependent. A dependence sums to zero, so has both signs. Slide the weights along it until one vanishes. Repeat. Section 2 converts this derivative match to uniform error by bounding the exponential remainder on $[-2B,2B]$.
+\end{panel}
+\takeaway{Once the input is complete, matching the ratio through degree $p$ costs at most $1+dM_p$ originals.}
+
+
+\plate{3}{THE UNFINISHED INPUT}{What would another arrival reveal?}
+{Keep the same prefix. First build a summary that survives additions. Then ask whether every successful algorithm must work this way.}
+\begin{panel}
+\sub{Keep two sums ready to add}{from the paper}
+For each monomial $x^\alpha$ through degree $p$, store its weighted sum and its $d$ value-weighted sums. Here are the rows for the same ten monomials as before.
+\begin{fig}
+\foreach \y/\t in {4.5/{V_1},3.65/{V_2},2.8/{Z}}{
+ \node at (.9,\y) {$\t$};
+ \foreach \i in {0,...,9}{
+ \ifdim\y pt<3pt \boxmark{2+.5*\i}{\y}\else\dotmark{2+.5*\i}{\y}\fi}
+ \node at (7.5,\y) {$+$};
+ \draw[secondary] (8.1,\y-.26) rectangle (11.45,\y+.26);}
+\node at (9.8,4.5) {$m v_1 x^\alpha$};
+\node at (9.8,3.65) {$m v_2 x^\alpha$};
+\node at (9.8,2.8) {$m x^\alpha$};
+\draw[axis] (5.9,2.3)--(5.9,1.5);
+\node at (5.9,.98) {reduce to at most $3\cdot10=30$ originals};
+\end{fig}
+\captionline{Circles are numerator constraints. Squares preserve the denominator. Each arrival adds a column with its original mass $m$.}
+\gap
+The constant scalar row preserves total mass. Eliminate a dependence after each addition. The resulting $(d+1)M_p$ bound uses the positive reduction of He and Yu, as in Section 3. Once the stream stops, plate 2 can reduce the final list further.
+\nextpanel
+\sub{Try two endings at the same key}{local argument}
+Take one query. Append a unit mass at key zero with either value $a$ or value $b$. Only one ending will actually arrive.
+\begin{fig}
+\node at (1.6,2.8) {\large$(V,Z)$};
+\draw[solidline,->] (2.55,2.95)--(4.45,4.2) node[midway,above left] {$a$};
+\draw[highlight,->] (2.55,2.65)--(4.45,1.4) node[midway,below left] {$b$};
+\node[blue] at (5.65,4.25) {\large$\dfrac{V+a}{Z+1}$};
+\node[red] at (5.65,1.35) {\large$\dfrac{V+b}{Z+1}$};
+\draw[secondary] (7,4.25)--(7.5,4.25)--(7.5,1.35)--(7,1.35);
+\node at (9.75,3.75) {difference};
+\node at (9.75,2.65) {\Large$\dfrac{a-b}{Z+1}$};
+\end{fig}
+\captionline{If $a\ne b$, a nonzero coordinate of the difference determines $Z$ exactly. Either answer then gives $V$.}
+\gap
+This subtraction assumes the same prefix sums on both branches. A streaming algorithm can give the retained originals different weights after each ending. Why should it have to keep all those columns?
+\end{panel}
+\takeaway{The two answers recover a common denominator. The algorithm owes us only one answer.}
+
+\plate{4}{POLYNOMIAL TESTS}{Separate the grids before isolating a point}
+{In one dimension put $t=B/3$ and $y=(e^{tx}-1)/(e^t-1)$ for $0\le x\le1$. Which cubic tests can the permitted queries see?}
+\begin{panel}
+\sub{Read across two levels}{exact example}
+Draw $T_3(2y-1)$, where $T_3(z)=4z^3-3z$. The three circles form grid A. The three squares form grid B.
+\begin{fig}
+\foreach \v/\t in {1/{1},.5/{1/2},-.5/{-1/2},-1/{-1}}
+ \node[left] at (1.3,{2.8+2*\v}) {$\t$};
+\draw[axis] (1.45,.5)--(1.45,5.15);
+\draw[axis] (1.45,2.8)--(11.65,2.8) node[right] {$y$};
+\draw[blue,dashed] (1.45,3.8)--(11.1,3.8) node[right] {A};
+\draw[red,densely dotted,thick] (1.45,1.8)--(11.1,1.8) node[right] {B};
+\draw[ink,line width=1.15pt] plot[domain=-1:1,samples=121] ({6.2+4.75*\x},{2.8+2*(4*\x^3-3*\x)});
+\foreach \a in {20,100,140}{\dotmark{6.2+4.75*cos(\a)}{3.8}}
+\foreach \a in {40,80,160}{\boxmark{6.2+4.75*cos(\a)}{1.8}}
+\node[below] at (1.45,.75) {$0$};\node[below] at (10.95,.75) {$1$};
+\end{fig}
+\captionline{For $y=(1+\cos\theta)/2$, the height is $\cos(3\theta)$. The circle angles are $20^\circ,100^\circ,140^\circ$ and the squares use $40^\circ,80^\circ,160^\circ$.}
+\gap
+Subtract the height from $1/2$. This cubic vanishes on A and equals one on B. It measures the entire B contribution at once. Its complement measures A.
+\gap
+Expand a cubic in $y$. Its terms are multiples of $1,e^{tx},e^{2tx},e^{3tx}$. The last query is $3t=B$, exactly at the boundary.
+\nextpanel
+\sub{Leave two roots on one level}{exact example}
+On A, call the three positions $a_1<a_2<a_3$. Make a polynomial that vanishes at both ends and equals one in the middle.
+\begin{fig}
+\pgfmathsetmacro{\aaone}{6.2+4.75*cos(140)}
+\pgfmathsetmacro{\aatwo}{6.2+4.75*cos(100)}
+\pgfmathsetmacro{\aathree}{6.2+4.75*cos(20)}
+\draw[axis] (1.45,1.65)--(11.65,1.65) node[right] {$y$};
+\draw[secondary,dashed] (1.45,4.45)--(\aatwo,4.45)--(\aatwo,1.65);
+\node[left] at (1.45,4.45) {$1$};
+\draw[solidline] plot[domain=1.73:11,samples=80] (\x,{1.65+2.8*((\x-\aaone)/(\aatwo-\aaone))*((\x-\aathree)/(\aatwo-\aathree))});
+\foreach \x/\y/\i in {\aaone/1.65/1,\aatwo/4.45/2,\aathree/1.65/3}{
+ \dotmark{\x}{\y}\node[below] at (\x,1.45) {$a_\i$};}
+\foreach \a in {40,80,160}{\pgfmathsetmacro{\xx}{6.2+4.75*cos(\a)}
+ \pgfmathsetmacro{\yy}{1.65+2.8*((\xx-\aaone)/(\aatwo-\aaone))*((\xx-\aathree)/(\aatwo-\aathree))}
+ \boxmark{\xx}{\yy}}
+\end{fig}
+\captionline{The squares need not vanish. In particular the leftmost one lies below zero. Control the mass on B before using this test.}
+\[
+ Q(y)=\frac{(y-a_1)(y-a_3)}{(a_2-a_1)(a_2-a_3)} .
+\]
+Multiplying by the complementary separator would isolate this point on both grids at once. Its expansion would use a query beyond $B$. Instead test the cubic first, then the quadratic.
+\gap
+For the general degree-$p$ grids, Section 3 bounds the sum of absolute expansion coefficients by $\exp(p\log p+O(p))$.
+\end{panel}
+\takeaway{One test bounds interference. A second test can then detect a missing original.}
+
+
+\plate{5}{THE LOWER BOUND}{An ending can protect every label but one}
+{Return to $h$ key coordinates. Section 3 puts up to $M_p-1$ types at each of $d+1$ value labels. Split unit mass equally over the chosen types.}
+\begin{panel}
+\sub{Put the last value just outside}{from the paper}
+Label $0$ uses grid A, the other labels use copies of B. Take exceptional label $\ell=0$ and partner $k=1$. The last key is zero, the last mass $H=\tau^{-3}$, with $\tau=e^{-p\sqrt{\log(p+1)}}$.
+\begin{fig}
+\draw[solidline] (3,1.1)--(7,1.1)--(3,5.1)--cycle;
+\draw[highlight,dashed] (2,1.1)--(3,1.1);
+\dotmark{3}{1.1}\boxmark{7}{1.1}\boxmark{3}{5.1}
+\node[below=4pt] at (3,1.1) {$v_0=0$};
+\node[below=4pt] at (7,1.1) {$v_1=e_1/4$};
+\node[right] at (3.25,5.1) {$v_2=e_2/4$};
+\fill[red] (2,1.1)--(1.84,.85)--(2.16,.85)--cycle;
+\node[above,red] at (2,1.1) {$c$};
+\node[right] at (7.35,4.7) {affine test $f$};
+\foreach \y/\a/\b in {3.9/c/0,3.1/{v_0}/{\tau/(1+\tau)},2.3/{v_1}/1,1.5/{v_2}/0}{
+ \node at (8.2,\y) {$\a$};\node at (9.2,\y) {$\mapsto$};\node at (10.55,\y) {$\b$};}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad $d=2$, with the extension enlarged. Since $c=(1+\tau)v_0-\tau v_1$, the displayed test vanishes at the last value.}
+\gap
+For $\varepsilon\le e^{-(1+\xi)p\log p}$, fixed $\xi>0$ and large $p$, Section 3 bounds the error of each $f$-weighted polynomial test by $o(\tau)$ after rescaling the fitted suffix to $H$.
+\gap
+Use the separator equal to one on A. The original $f$-mass there is at most $\tau$, so the fitted mass after weighting by $f$ is at most $\tau+o(\tau)$. A point test on B receives at most $O(\tau)e^{O(p)}$ interference from A. This is smaller than the inverse-polynomial mass of any missing label 1 type. A coordinate selects label 2 alone.
+\nextpanel
+\sub{Use one random tape for every ending}{local argument}
+Section 3 proves the same requirement for any exceptional label $\ell$, using a partner on the opposite grid. A solid group must survive even if the weights are refitted for this ending alone.
+\begin{fig}
+\foreach \j in {0,1,2}{\node at (4.35+2.8*\j,5) {label $\j$};}
+\foreach \i in {0,1,2}{
+ \node at (1.5,3.95-1.42*\i) {ending $\i$};
+ \foreach \j in {0,1,2}{
+ \ifnum\i=\j
+ \draw[secondary,dashed] (3.38+2.8*\j,3.55-1.42*\i) rectangle ++(1.94,.8);
+ \node at (4.35+2.8*\j,3.95-1.42*\i) {exempt};
+ \else
+ \foreach \r in {0,...,3}{\fill[blue] (3.56+2.8*\j+.44*\r,3.7-1.42*\i) rectangle ++(.27,.5);}
+ \fi}}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Bars stand for types, with group sizes schematic. An exemption means the argument makes no demand on that group.}
+\gap
+Fix the random bits before comparing the endings. The retained prefix is identical in all rows. Cover any row. The other two together still require every type. In any dimension, if even one type was lost before the ending, at most one ending succeeds on that tape. Average over tapes. The sum of the $d+1$ success probabilities is at most one.
+\end{panel}
+\takeaway{To beat success probability $1/(d+1)$ on every fixed input, the cap must accommodate every distinct prefix type.}
+
+\plate{6}{SHARP SUPPORT BOUNDS}{How much does the unknown ending cost?}
+{Fix $h,d\ge1$ and $B>0$. With positive masses and $N$ original pairs, let the uniform error $\varepsilon$ tend to zero.}
+\begin{panel}
+\sub{Count one family at a time}{from the paper}
+Write $L=\log(1/\varepsilon)$ and $R=(L/\log L)^h/h!$. For degree $p\sim L/\log L$, one family of monomials costs $M_p\sim R$.
+\begin{fig}
+\foreach \y/\t in {4.55/{offline},2.85/{streaming},1.15/{tied, either}}{\node[anchor=east] at (2.8,\y) {\t};}
+\foreach \y in {4.55,2.85}{
+ \foreach \i in {0,1}{
+ \draw[blue,thick,fill=blue!8] (3.1+2.55*\i,\y-.47) rectangle ++(2.55,.94);
+ \node at (4.375+2.55*\i,\y) {$R$};}}
+\draw[red,thick,dashed,fill=red!6] (8.2,2.38) rectangle ++(2.55,.94);
+\node[red] at (9.475,2.85) {$R$};
+\draw[gold,thick,fill=gold!9] (3.1,.68) rectangle ++(2.55,.94);
+\node at (4.375,1.15) {$R$};
+\node at (9.45,4.55) {$2R$ total};
+\node at (9.45,1.15) {$R$ total};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Leading costs for $h=d=2$ before the input cap. The dashed block preserves the scalar denominator.}
+\gap
+Section 2 uses a token of value zero to calibrate the other weights. The worst-case cost of exact derivative matching is $\min(N,1+dM_p)$. For small error, Sections 2 and 3 squeeze the counts between degrees near $(1\pm\eta)L/\log L$, then let $\eta$ decrease to zero.
+\nextpanel
+\sub{When the keys are also the values}{local argument}
+Take $v_i=x_i$ and allow diameter two. Differentiate the scalar sum. Each derivative supplies exactly the missing factor $x_i$.
+\begin{fig}
+\node at (6,4.8) {\large$Z(u)=\sum_i\rho_i e^{u\cdot x_i}$};
+\draw[solidline,->] (5,4.2)--(3,3.15);
+\draw[other,->] (7,4.2)--(9,3.15);
+\node[blue] at (2,3.95) {differentiate};
+\node[gold] at (9.65,3.95) {keep};
+\node at (3,2.65) {\large$\nabla Z=V$};
+\node at (9,2.65) {\large$Z$};
+\draw[solidline,->] (3,2.15)--(5,1.3);
+\draw[other,->] (9,2.15)--(7,1.3);
+\node at (6,.76) {\Large$V/Z=\nabla\log Z$};
+\end{fig}
+\captionline{Keeping scalar moments through degree $p+1$ supplies both sums through degree $p$. The ratio $M_{p+1}/M_p$ tends to one.}
+\gap
+Theorems 3 and 4 give worst-case asymptotics uniform in $N$. Count final support offline and peak eligible originals in a deterministic stream. The streaming lower bound allows a heavy final token. Section 4 gives a rational construction for dyadic inputs. Slot counts alone say nothing about query time.
+\end{panel}
+\takeaway{For value diameter at most one the leading costs are $\min(N,dR)$ and $\min(N,(d+1)R)$. Tied values give $\min(N,R)$ for both.}
+\end{document}
