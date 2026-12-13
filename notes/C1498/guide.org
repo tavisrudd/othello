@@ -100,3 +100,38 @@ PDF SHA-256 =93f242eebaa6f35f7e24a66d4fef3aeacd9d5a14decf757cdfb8cde21bb01370=.
 - Independent guide-only retelling requested, especially plates
   3–6. This visual proof covers the applied positive comparison
   only. The separate arithmetic note remains outside the guide.
+
+* Retelling and revised rendering · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26ea2-ebd6-7609-8d29-2db14b4356a7
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+[[file:astra-guide.org][Astra’s unaided retelling and calibration]] at de03752d5 checked the
+original b08a07009 in both render modes. The reader traced both
+pole cancellations, the positive square through the outer integral,
+the density hypothesis and the cost balance. No change to the
+mathematical statement was needed. Adopted the minor revisions in
+[[file:visual_proof/recovery.pdf][the guide]] and [[file:README.md][its accordion]] at d44987cc6.
+
+- Plate 2 now ends with the two-node proof. Plate 4 identifies the
+  general orthogonal polynomial construction in proof.org §G, and
+  its return to two nodes has a separate exact-example caption.
+  Plate 5 likewise labels its exact stem plot.
+- Plate 7 now says that the signal interval uses normalization and
+  two powers. It separates those outer bounds from the positive
+  integrated gap of plates 3–4. The minimax comparison uses worst
+  absolute error. The conclusion names Gaussian quadrature explicitly.
+  The README and plate 7 alternative text carry the same distinction.
+- Rebuilt with =make -C visual_proof update= and checked byte-for-byte
+  with =make -C visual_proof check=, including all eight page images.
+  Only the four listed plates changed. Inspected each in color and
+  grayscale. The checker verified 14 panel labels, comprising two
+  visual proofs, nine local arguments and three exact examples.
+  Confirmed A4 landscape, title, language, author, numbering and no
+  duplicate positioned text. Rechecked idempotent accordion conversion,
+  all relative file targets, 15 rendered images, seven forward and
+  return jumps from both open and closed states at 390 and 1120 pixels
+  in Firefox 159.0.1. No public destination or export.
+- Revised PDF SHA-256
+  =2bbb2d9d07abe50b166e821e5167cbda366e41fead97cee240fd35e49a459195=.

@@ -93,10 +93,15 @@ public release is assumed. No packet scripts supplied evidence here.
   bound. Named S_m explicitly and linked its modulo-eight control.
   The added nine-state check below is an author-side consequence
   after review. It was not in the frozen referee input.
-- Both assessments support separating the two questions. The guide
-  at b08a07009 covers the continuous comparison and awaits a separate
-  reader retelling. Neither proof review substitutes for a first
-  manuscript review.
+- Both assessments support separating the two questions. Neither
+  proof review substitutes for a first manuscript review.
+- [[file:astra-guide.org][Astra’s independent guide retelling]] at de03752d5 checked
+  b08a07009 and found no mathematical mismatch. Adopted its
+  presentation changes at d44987cc6. Plate 7 separates the outer
+  signal enclosure from the proof of positive four-moment ambiguity
+  and names the worst absolute error. See the [[file:guide.org::*Retelling and revised rendering · 2026-12-13][disposition and QA]]
+  for plates 2, 4, 5 and 7. The private guide remains scoped to
+  the continuous comparison.
 
 ** Mystery ledger · ej and tt · 2026-12-13
 :PROPERTIES:
