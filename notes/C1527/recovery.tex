@@ -1,0 +1,101 @@
+\section{Three documents and a missing setting}\label{sec:recovery}
+
+Six documents compete for three audit slots. The first three belong
+to collection A and the others to B. A sampling rule assigns a triple
+probability proportional to the product of its three weights.
+The audit log records the baseline weights
+\[
+             (1/2,1,2\mid 1,1,1).
+\]
+A policy multiplied all A weights by the same positive number $t$.
+The log lost that number. No sample or other evidence about $t$ survives.
+
+We must supply a single lottery on triples. How close can it stay
+to every possible original lottery? Measure error by total variation,
+the largest discrepancy in probability assigned to any event.
+For discrete laws $P,Q$ the complementary quantity is their overlap,
+\[
+        1-\operatorname{TV}(P,Q)=\sum_s\min\{P(s),Q(s)\}.
+\]
+Even if we may replace \emph{all six} weights, the best guaranteed
+overlap is just $1/20$. A lottery that first chooses how many A
+documents to take guarantees $25/69$, and no lottery does better.
+
+\subsection{What survived the loss?}
+
+Let $J$ count the A documents in a sample of size $m$. In each
+collection let $e_j$ denote the sum of the baseline weight products
+over all $j$-subsets, with $e_0=1$ and impossible terms zero.
+Grouping the samples by count gives
+\[
+       P_t(J=j)\ \propto\ e_j(A)e_{m-j}(B)t^j .
+\]
+Conditional on $J=j$, the multiplier cancels. We can draw the two
+parts independently by their original product rules.
+
+This reduction is exact for minimax recovery. Summing within each
+count can only increase overlap. Conversely, lift any proposed count
+law by using the same conditionals as the original. Within each
+count, the two probabilities of a sample are multiples of the
+same conditional mass. Summing their minima preserves count overlap.
+So an arbitrary competitor on all subsets cannot beat the best
+reconstruction of a single integer.
+
+Here the four unnormalized masses are $1,21t/2,21t^2/2,t^3$.
+Write $D(t)$ for their sum. We can already see the conflict between
+the two extreme settings and the unmodified policy.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Setting & $J=0$ & $J=1$ & $J=2$ & $J=3$\\
+\midrule
+$t\downarrow0$ & 1 & 0 & 0 & 0\\
+$t=1$ & $1/23$ & $21/46$ & $21/46$ & $1/23$\\
+$t\to\infty$ & 0 & 0 & 0 & 1\\
+\midrule
+Proposed lottery & $50/138$ & $19/138$ & $19/138$ & $50/138$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any count law $q$, the two limiting overlaps sum to $q_0+q_3$.
+The middle overlap is at most $2/23+q_1+q_2$. The least of the three
+is therefore at most $(1+2/23)/3=25/69$. Limits are allowed in this
+bound by continuity.
+
+\subsection{Could an intermediate setting do worse?}
+
+Take the proposed law in the table. Reversal takes $t$ to $1/t$,
+so it suffices to check $0<t\le1$. Write $P_j=P_t(J=j)$.
+If $P_0\ge25/69$ the first cell alone suffices. Otherwise $t>1/8$
+because $P_0(1/8)=512/1269$ and $D$ increases.
+\begin{itemize}
+\item For $t\le1/4$, $P_0\ge64/275$ and
+$P_1/P_0=21t/2>21/16$. The first two cells contribute at least
+$64/275+19/138>25/69$.
+\item For $1/4\le t\le1$, $P_1\ge P_2\ge42/275>19/138$.
+Indeed the log derivative of $P_j$ with respect to $\log t$ is
+$j-\mathbb E_t J$, and the mean increases to $3/2$ since its
+derivative is the variance. Both outer masses fit under their
+proposed entries because $P_3\le P_0<25/69$. Their sum is at least
+$2/23$ by $1+t^3\ge t+t^2$. The overlap is at least
+$38/138+2/23=25/69$.
+\end{itemize}
+This proves the exact minimax error $44/69$.
+
+\paragraph{Why any one set of weights loses.}
+Each document occurs in ten of the twenty triples. In any product
+lottery, the geometric mean of the twenty probabilities therefore
+equals the geometric mean of the probabilities of the all-A and
+all-B triples. The arithmetic mean is $1/20$, so one of those
+two extreme probabilities is at most $1/20$. An extreme policy
+forces that overlap. Uniform weights attain the bound since every
+lottery has some triple of probability at least $1/20$.
+
+\paragraph{How to replay the answer.}
+Draw a uniform integer from 1 through 138. Divide the range into
+four successive intervals of lengths $50,19,19,50$ and use its
+interval to choose $J$. Within A use integer weights $(1,2,4)$,
+since a common factor cancels at fixed count. Within B choose
+uniformly. A zero count needs no random draw. Every outcome fills
+three seats. The optimal lottery still loses nearly two thirds
+of the mass in the worst case. Keeping the setting would be better.
