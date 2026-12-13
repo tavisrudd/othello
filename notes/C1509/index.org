@@ -54,3 +54,5 @@ Check the literature and hypotheses before settling the headline. Link the claim
 [[file:../C1506/streaming.org][Streaming comparisons]] · [[file:../C1507/2026-12-13-decisions.org][Proof decisions]] · [[file:../C1508/astra-precision.org][Numerical referee]] and [[file:../C1508/precision.org::*Hand control at the neutral slider][control]].
 
 [[file:../C1520/alternatives.org::*A · a log auditor can retain moments][C1520 · compare a polynomial query against the retained rows]]. Explain why retaining original evidence matters.
+
+Apply [[file:../C1506/2026-12-13-decision.org][the comparison decision]] and the [[file:brief.org::*Comparison decision · 13 December][updated brief]] before assembly.

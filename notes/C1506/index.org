@@ -48,3 +48,7 @@ Extend [[file:../C1494/comparison.org][the earlier passage checks]]. Record vers
 [[file:streaming.org][Streaming comparison and three equal deletions]] · [[file:../C1494/comparison.org][earlier offline checks]]. Reconcile the weighted offline claim separately before priority wording.
 
 [[file:offline.org][Offline comparison and claim decisions]]. Keep the weighted quadrature and priority checks open.
+
+[[file:2026-12-13-decision.org][Decision and priority judo]] · [[file:ratios.org][direct He–Yu overlap]] · [[file:transfers.org][transfer check]].
+The generic moment upper bound is credited. Keep the two-append
+derivative lemma in the paper plan. [[file:../C1522/index.org][C1522]] owns the adjacent bit proof.

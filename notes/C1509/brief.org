@@ -128,3 +128,19 @@ The workflow, template and five role files come from Tavis's
 `62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
 Their editorial stages complement `papers/style-guide.md`. Existing mandatory
 blocks and mathematical, evidence and release requirements remain in force.
+
+* Comparison decision · 13 December
+:PROPERTIES:
+:ID: org:01a27004-a38c-734a-a4dd-c0bc18edec20
+:ADDED: [2026-12-13 Sun 08:28]
+:END:
+
+[[file:../C1506/2026-12-13-decision.org][C1506 at 48a264843]] supersedes any implication of priority for
+the weighted moment method, indefinite exact recompression or the
+tied upper coefficient. Credit [[file:../C1506/ratios.org::*Direct overlap][He and Yu v2]] explicitly. Keep the
+output-only upper count and matching necessity in the foreground.
+Use the two-append jet lemma to motivate the extra scalar constraint.
+State that an online algorithm may refit the entire weighting after
+seeing the suffix. This is why the eligibility lower bound matters.
+The [[file:../C1522/index.org][separate bit result]] uses arbitrary encoders and its own comparison.
+No public claim of priority or new manuscript scope is authorized.
