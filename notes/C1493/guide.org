@@ -80,3 +80,29 @@ Before sign-off inspect in colour and grayscale, have a reader
 reconstruct the hidden layers from the plate, verify metadata,
 numbering and footer links and check the README accordion and
 mathematical alt text on desktop and phone.
+
+* Private rendering scope · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26eb9-6b1e-70c0-ae29-c4240ddd8b92
+:ADDED: [2026-12-13 Sun 02:26]
+:END:
+
+The proposed charter and the proof, parcel and memory records pinned
+above remain the authority. Reread all three before drawing. The
+authorization is for a private visualization of the technical report.
+No manuscript, release or verified landing page. Use a provisional
+title and private footer. The earlier checks remain in [[file:brief.org][the brief]].
+
+Expand the six proposed plates to eight. Plate 1 sets up the actual
+decision and the constant-rate assumption. Plates 2–3 carry the
+labelled test and the likelihood denominator, using a separate row
+counterexample and a magnified one-step discrepancy. Plate 4 pairs
+the prefix inequality with its reverse realization, drawing the
+return to layer zero. Split the proposed fourth plate into 5 and 6
+for the positive-vertex projection and the centered recurrence with
+the zero-mass caveat. Plates 7–8 compare one state, a staged release,
+the cut bound and the periodic retry. The compressed example uses
+the independently checked cut proof to establish necessity. A
+single-word realization and a universal fixed model are different
+questions throughout. Neither run costs nor the separate packet
+experiment supply evidence for these analytic drawings.
