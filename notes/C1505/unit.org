@@ -1,0 +1,146 @@
+#+title: Seven equally weighted tokens and the cost of seeing the last one late
+#+date: 2026-12-13
+
+* Ordinary input masses
+:PROPERTIES:
+:ID: org:01a26f04-c6bf-7492-ad35-a0559377e58e
+:ADDED: [2026-12-13 Sun 03:48]
+:END:
+
+Use a scalar query $|u|\le\log(6/5)$. There are three evidence
+labels, with vectors $e_0,e_1,e_2$ the standard coordinate vectors.
+Each contributes one token at each key $-1,+1$. A seventh token at
+key zero has one of three possible vectors, the cyclic permutations
+of $c=(20,-19,0)$. Divide all vectors by 32 to obtain the values.
+Within an input the diameter is at most $\sqrt{800}/32<1$ and
+all values have norm below one. All input masses are one.
+
+A summary selects original tokens with nonnegative weights, at
+least one positive, before seeing the query. It returns
+\[
+ \frac{\sum_i w_i e^{u k_i}v_i}{\sum_i w_i e^{u k_i}}.
+\]
+The target uses all seven weights equal to one. Success means
+Euclidean error at most $1/8000$ for every allowed u simultaneously.
+Only the final output is tested. An evicted token is unavailable
+forever. A slot counts a retained original token after an arrival,
+including any in the final output. The incoming token can be
+examined before replacing a retained one. Arbitrary auxiliary
+information and changes in retained weights are allowed.
+
+1. Five slots are necessary and sufficient in hindsight.
+2. If the special token comes last, six slots are necessary and
+   sufficient for a deterministic guarantee. With five slots the
+   exact worst-case success probability over fixed endings is $2/3$.
+3. With a uniformly random permutation independent of the fixed
+   ending the exact worst-case success probability with five slots
+   is $20/21$. A deterministic policy attains it using arrival
+   order alone as its source of randomness.
+
+The [[file:../C1494/2026-12-13-seven.org][weighted example]] uses a heavy seventh mass. Here the interval,
+geometry and accuracy differ. The output weights remain free.
+
+* Two witnesses over the whole interval
+:PROPERTIES:
+:ID: org:01a26f04-c6bf-7492-ad35-a054a09037d5
+:ADDED: [2026-12-13 Sun 03:48]
+:END:
+
+Multiply outputs by 32 throughout the proof. The tolerance becomes
+$1/250$. Relabel cyclically so the special vector is c. Write
+$\mathbf1=(1,1,1)$, $t=e^u+e^{-u}$ and $s=121/60$. Then
+$2\le t\le61/30$, $|t-s|\le1/60$ and the target is
+\[
+                    A=\frac{c+t\mathbf1}{1+3t}.
+\]
+Choose $\rho=1/20$ or $-1/19$. Give the special token mass $1+\rho s$.
+Give each sign of label i mass $1-\rho c_i$. These are positive
+except for the two tokens of label 0 in the first choice or label 1
+in the second. Thus either whole label may be omitted.
+
+The new numerator is the old one plus $\rho(s-t)c$, and the new
+denominator is $1+3t+\rho(s-t)$. The difference from A is exactly
+\[
+ \frac{\rho(s-t)t(3c-\mathbf1)}
+      {(1+3t)(1+3t+\rho(s-t))}.
+\]
+Since $\|3c-\mathbf1\|=\sqrt{6846}<83$, the error is below
+\[
+       \frac{(1/19)(1/60)(61/30)83}{7\cdot6}<\frac1{250}.
+\]
+Both witnesses agree exactly at the two queries with $t=s$.
+Only rational weights are needed. Multiplying by a common positive
+number leaves the answer unchanged.
+
+* Three queries force five tokens
+:PROPERTIES:
+:ID: org:01a26f04-c6bf-7492-ad35-a0534d7a4eb0
+:ADDED: [2026-12-13 Sun 03:48]
+:END:
+
+Normalize any successful summary's weights to sum to one at zero.
+Only the special token has first coordinate above one. If its
+weight is w then
+\[
+                   1+19w\ge22/7-1/250,\qquad w>1/9.
+\]
+So the special token is compulsory. At the two extreme queries
+both summary denominators lie in
+$[w+(1-w)5/6,w+(1-w)6/5]$.
+If a nonnegative test on the seven vectors vanishes at c and has
+positive numerator contributions from only one key sign, its
+larger-to-smaller endpoint output ratio exceeds
+\[
+        (6/5)^2\,\frac{1+8(5/6)}{1+8(6/5)}=276/265.
+\]
+Indeed the ratio of the two numerators is $(6/5)^2$, and the
+lower bound on the smaller denominator divided by the larger
+increases with w.
+
+Use the tests
+\[
+       f(x)=x_2,\qquad g(x)=(19x_0+20x_1)/39.
+\]
+They vanish at c, have disjoint prefix supports and have operator
+norm at most one. Each target at either endpoint is $61/213>2/7$.
+Neither test can vanish throughout, and each endpoint ratio is
+at most
+\[
+                   \frac{2/7+1/250}{2/7-1/250}
+                   =507/493<276/265.
+\]
+Each test needs both signs. This forces four ordinary tokens,
+including both of label 2, as well as the special token. The tests
+use only zero and the two endpoints. They allow arbitrary weights.
+
+* When the ending becomes known
+:PROPERTIES:
+:ID: org:01a26f04-c6bf-7492-ad35-a0528ccee702
+:ADDED: [2026-12-13 Sun 03:48]
+:END:
+
+If the first six tokens are ordinary, any eviction among them
+loses a sign of some label. One ending makes that label compulsory.
+Keeping all six suffices because the incoming special token allows
+the summary to choose either witness. With only five slots, for
+each realization of the policy's randomness at most two of the
+three fixed endings can succeed. Averaging gives the upper bound
+$2/3$. Conversely choose one label uniformly before processing,
+drop both its signs and use the corresponding witness if that
+label is optional. On the remaining ending return any legal summary.
+This attains $2/3$ for every fixed ending.
+
+Now expose the special token in a uniformly random position.
+When it comes before position seven, at most five ordinary tokens
+precede it. Retain them all until its arrival, choose one optional
+label to omit and keep only tokens of that five-token witness
+from then on. This succeeds on every such permutation. Conditional
+on the special token coming last, the order of the ordinary tokens
+is independent of the ending. Averaging the preceding obstruction
+over that order still bounds the mean success across the three
+endings by $2/3$. Thus the worst fixed ending has success at most
+$6/7+(1/7)(2/3)=20/21$. To attain it deterministically, if the
+first six tokens are ordinary, evict both signs of the first
+arrival's label on processing the sixth. That label is uniform
+when the special token is last. This gives equality separately
+for each fixed ending.

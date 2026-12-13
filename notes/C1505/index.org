@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1505
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 AI launch and C1494 seven-token control. Test ordinary equal masses and arrival order analytically.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26f03-e91e-7276-9a76-b40ac3636d67
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 03:47]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1505 — Remove the late prior from the seven-token attention game and price random arrival
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26f03-e91e-7276-9a76-b4094a927b7c
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+Remove the late prior from the seven-token attention game and price random arrival
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26f03-e91e-7276-9a76-b408681bca71
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+Private analytical extension of [[file:../C1494/2026-12-13-seven.org][the weighted game]] under notes/C1505. Prove the exact finite tradeoff with ordinary equal input masses, give an arrival-order control and obtain independent proof and example review. No manuscript or product edits.
+
+* TODO Remove the late prior from the seven-token attention game and price random arrival
+:PROPERTIES:
+:ID: org:01a26f03-e91e-7276-9a76-b4077aa828d4
+:ADDED: [2026-12-13 Sun 03:47]
+:END:
+
+Test the whole query interval and arbitrary positive reweighting. Separate final support from total memory. Route the worked examples to Ergodis C1693.\n
