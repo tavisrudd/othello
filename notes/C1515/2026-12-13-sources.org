@@ -1,0 +1,63 @@
+#+title: balanced-trace-decoding · source and attribution record · 13 December 2026
+
+* Scope and technical dependence
+:PROPERTIES:
+:ID: org:01a27134-99fb-7289-b91f-ad319dce8912
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+The [[file:balanced-trace-decoding.pdf][private draft]] at 22cfbb056 proves the coding bounds,
+multiplicities and costs directly. These sources give credit and
+identify comparison points. They support no priority conclusion.
+The binary inclusion rank is known. The argument to inspect is
+how to choose and invert the basis with two exchanges, then how
+to protect measurements taken on distinct halves.
+
+- [[file:../C1504/comparison.org][Earlier comparisons and exact passages]] · Carry forward the partial
+  Jolliffe v1 §1 Theorem 1 check and partial =conference-cut-spectra=
+  proof check. The former gives the dimension, the latter the
+  walk expansion. No conference identity enters the calculation.
+- [[https://arxiv.org/abs/0709.3144v1][Ghorbani, Khosrovshahi, Maysoori and Mohammad-Noori, Inclusion Matrices and Chains]]
+  · abstract/metadata only, v1, cached =arXiv:0709.3144=,
+  SHA-256 =d758fb30fa8d7c3b9d799b51239436ac8d2930eb743efa93ee4a34a6576d4801=.
+  The abstract describes row equivalence, chains and the Smith
+  form. No comparison of its detailed basis algorithm is claimed.
+
+* Coding and derandomization
+:PROPERTIES:
+:ID: org:01a27134-99fb-7289-b91f-ad3003ab9cdd
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+Historical pointers only. Depth =abstract/metadata only= for all
+five below, web catalogue or publisher records on 13 December.
+The linked bibliographic records were consulted for attribution.
+No theorem, constants or running time are imported from them.
+
+1. [[https://dblp.org/rec/journals/tit/Elias54][Elias, Error-free Coding]] · DBLP journal entry, 1954,
+   DOI 10.1109/TIT.1954.1057464. Product code background.
+2. [[https://ntrs.nasa.gov/citations/19660011586][Forney, Concatenated Codes]] · NASA record and MIT report 440
+   title and abstract excerpt, December 1965. Concatenation.
+3. [[https://doi.org/10.1137/0108018][Reed and Solomon, Polynomial Codes Over Certain Finite Fields]]
+   · SIAM title and opening excerpt, 1960. Outer code.
+4. [[https://patents.google.com/patent/US4633470A/en][Welch and Berlekamp, Error correction for algebraic block codes]]
+   · US4633470A title, inventors and publication date 30 December
+   1986. Decoder attribution. The polynomial equations and
+   divisibility proof here are self-contained.
+5. [[https://www.sciencedirect.com/science/article/pii/0022000088900037][Raghavan, Probabilistic construction of deterministic algorithms]]
+   · ScienceDirect title and abstract excerpt, October 1988.
+   Background on derandomization. The conditional charge and
+   quadratic sum evaluation are proved here.
+
+* Comparison left open
+:PROPERTIES:
+:ID: org:01a27134-99fb-7289-b91f-ad2fcafd8942
+:ADDED: [2026-12-13 Sun 14:00]
+:END:
+
+The records above do not settle priority against other explicit
+bases, noisy fixed-cardinality graph queries, or codes restricted
+to a slice. A closest-work comparison must match the acquisition
+model, exact label budget, error domain, and the quotient under
+switching and reversal. Keep any priority statement out of the
+manuscript, README and portfolio until a separate audit.
