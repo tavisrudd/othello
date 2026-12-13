@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1527
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis, 13 December, “write these up” following C1526
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:53]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 09:05]
+  Note: Six studies and scaling law rendered, reviewed and revised. Private PDF at 96fd99486.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Six combinations · private mathematical write-up and worked examples
 
 Only notes/C1527/ and the main sequence link. Require a typeset collection, proof checks and private review.
 
-* TODO Six combinations · private mathematical write-up and worked examples
+* DONE Six combinations · private mathematical write-up and worked examples
 :PROPERTIES:
 :ID: org:01a2701b-7be8-701f-82b1-e25b20453f3e
 :ADDED: [2026-12-13 Sun 08:52]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 09:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Tavis, 13 December, “write these up” on [[file:../C1526/2026-12-13-chains.org][the six combinations]].

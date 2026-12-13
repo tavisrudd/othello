@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1528
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks about SIMD and hardware-aware algorithm refactoring
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 09:05]
+  Note: Independent checks on panel and Fisher identities complete. Handoff to Ergodis C1684 and C1675. No speed claim.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Hardware opportunities across the algorithm chains
 
 Private hardware assessment and Opus handoff only under notes/C1528/. No implementation or product changes.
 
-* TODO Hardware opportunities across the algorithm chains
+* DONE Hardware opportunities across the algorithm chains
 :PROPERTIES:
 :ID: org:01a2701f-dd19-735a-b575-bb206a3c56d3
 :ADDED: [2026-12-13 Sun 08:57]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 09:05] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Rank workloads by likely benefit, inspect existing kernels, specify controls and falsifiers.
