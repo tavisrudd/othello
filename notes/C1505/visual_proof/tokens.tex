@@ -6,7 +6,7 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Which Pair Can You Discard?},
- pdfauthor={Tavis Rudd},pdfsubject={Private guide to Seven Equally Weighted Tokens},pdflang={en-US}}
+ pdfauthor={Tavis Rudd},pdfsubject={Seven equally weighted tokens and the cost of seeing the last one late},pdflang={en-US}}
 \definecolor{ink}{HTML}{282820}
 \definecolor{blue}{HTML}{254C87}
 \definecolor{red}{HTML}{AD3D28}
@@ -58,7 +58,7 @@
 \vspace{14pt}
 {\sizeat{15}{19}A visual guide to a private proof draft\par}
 \vspace{28pt}
-{\sizeat{13}{16}Seven Equally Weighted Tokens\par}
+{\sizeat{13}{16}Seven equally weighted tokens\\and the cost of seeing the last one late\par}
 \vspace{10pt}\mono{Tavis Rudd / December 2026}
 \gap
 You have five slots. Six ordinary tokens arrive.
@@ -180,18 +180,24 @@ the reweighted output. The difference is
 \]
 \begin{fig}
 \draw[secondary,->] (.74,2.65)--(11.44,2.65) node[right] {$t$};
-\draw[solidline] (1.47,4.23)--(10.53,1.07);
-\draw[other] (1.47,.987)--(10.53,4.313);
+% Common scale for delta. At either endpoint |delta| is 1/1200
+% or 1/1140. The vertical displacements are 1.52 and 1.60 cm.
+\draw[solidline] (1.47,4.17)--(10.53,1.13);
+\draw[other] (1.47,1.05)--(10.53,4.25);
+\fill[blue] (1.47,4.17) circle(2.1pt) (10.53,1.13) circle(2.1pt);
+\fill[gold] (1.47,1.05) circle(2.1pt) (10.53,4.25) circle(2.1pt);
 \foreach \x/\l in {1.47/2,6/s,10.53/{61/30}}{
  \fill[ink] (\x,2.65) circle(2.1pt);
  \node[below,fill=white,inner sep=1pt] at (\x,2.36) {$\l$};}
-\node at (2.48,4.77) {$\rho=1/20$};
-\node at (9.39,4.86) {$\rho=-1/19$};
+\node at (2.56,4.84) {$\rho=1/20$};
+\node at (9.36,4.84) {$\rho=-1/19$};
+\node at (2.11,.49) {$-1/1140$};
+\node at (9.87,.49) {$-1/1200$};
 \end{fig}
 \captionline{\argumentlabel{exact example}\quad
-The lines show the signed perturbation $\delta$ on a common
-vertical scale. Its magnitude is at most $1/(19\cdot60)$ on
-the whole interval.}
+Both lines show $\delta$ on a common scale. The dashed line
+is $20/19$ times as steep as the solid one. Hence $|\delta|\le
+1/1140$ throughout.}
 \gap
 Use $D\ge7$, $D+\delta>6$ and $\|3c-\one\|=\sqrt{6846}<83$.
 Both errors have norm below
@@ -248,7 +254,8 @@ $L=w+(1-w)5/6$ and $H=w+(1-w)6/5$.
 \node at (3.42,3.46) {allowed};
 \node at (9.53,3.46) {one sign};
 \end{fig}
-\captionline{The two ranges are disjoint. The open circle uses
+\captionline{\argumentlabel{illustration}\quad
+The two ranges are disjoint. The open circle uses
 the strict lower bound on $w$. The line shows the ordering
 schematically.}
 \gap

@@ -87,3 +87,35 @@ following author-side tests.
   overflow. Every thumbnail opened the correct plate from both
   initial disclosure states and all return links reached the strip.
   These are local browser checks only.
+
+* Independent reading and response, 13 December 2026
+:PROPERTIES:
+:ID: org:01a26f0b-1da4-73fb-af63-9c56a3d744a7
+:ADDED: [2026-12-13 Sun 03:55]
+:END:
+
+[[file:astra-guide.org][Astra's report]] at 3d14e8f0a accepts the private supplement with
+minor presentation corrections. Applied both requests. The plate 3
+endpoint axis caption now opens with /illustration/. The cover and
+PDF subject use the full source title, with the cover break after
+“tokens”. The five-plate argument and policies are unchanged.
+
+An initial visual question about plate 2 prompted a scale check.
+The original lines had the right ordering. Made that ordering
+easier to verify by marking all four endpoints and labelling the
+negative values. At $t=2$ the solid and dashed perturbations are
+$1/1200$ and $-1/1140$. At $61/30$ both reverse sign. Vertical
+displacements from zero are now 1.52 and 1.60 cm, in the exact
+ratio 19 to 20. The dashed line rises as t increases. Checked the
+finished PDF paths with PyMuPDF. At equal horizontal spans the
+vertical changes in page coordinates are approximately +86.174
+and −90.710 points, with positive y downwards.
+
+The cover and plates 2 and 3 passed colour and grayscale inspection.
+Other page images were unchanged. Repeated the label, text bounds,
+landscape size, language, exact subject, numbering and private link
+checks and the full byte comparison. README order and all eleven
+images passed again. Firefox reached each of the five plates and
+returned to the strip from both initial states at widths 1120 and
+390. Revised PDF SHA-256
+=d346fb2e17e7ece4c5e94dcf1a9787244ba308f75bea056bdf0c030d7b838040=.
