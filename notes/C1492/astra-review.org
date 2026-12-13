@@ -1,0 +1,189 @@
+#+title: C1492 · Astra mathematical referee report
+#+date: 2026-12-13
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-8726794bc9dd
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+I read proof.org at 27b3c2536 and regional.org at d4184d930 before
+seeing the card or brief. This review covers their mathematics only.
+
+** Inferred reader, question and result
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-87251808c11d
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+A mathematical statistician choosing a fixed grouping of outcomes wants
+to know what survives once unknown parameters are fitted again. The
+central result is the Gram formula (2) for lost efficient information
+and its one-merge specialization (3). Projecting discarded contrasts
+off nuisance directions exposes the cost of refitting. Separately,
+within-cell likelihood variation controls a common reconstruction
+kernel. The two comparisons answer different questions even for
+positive finite families. The supplement locates both extreme regimes
+for joint reconstruction in one three-outcome model.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-87247abeae3e
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+The most useful warning is quantitative. At a regular point almost all
+the damage can come from the second nuisance fit. At the neighboring
+rank change the same merge becomes free. Conversely, a retained
+efficient score at every point can coexist with a worse test of the
+interest parameter. A curve giving identical retained laws explains how
+an arbitrarily small one-draw error can accumulate to nearly maximal
+error even when the decoder sees all labels together.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-8723d98030f7
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+The sharp examples give a concrete reason to distinguish tangent
+information, reconstruction and testing. The local comparison uses
+ambient directions even at regional boundaries. The test uses actual
+constraints on nuisance values. The distinction matters in F. The
+proofs support a useful technical note. Independent methodological
+novelty, partition selection and practical impact remain unassessed.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-87223c39dd73
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+1. In B–C the retained residual space inside W is exactly the orthogonal
+   complement there of the projected discarded contrasts. In particular
+   H is the Gram operator of P_W D and every null vector annihilates
+   z by orthogonality. This validates the pseudoinverse even with
+   redundant nuisance scores. For one contrast its positive squared
+   projected length is 1−ℓ. At zero length the contrast is itself
+   nuisance, so the dimension drops and nothing efficient is lost.
+   Empty discarded spaces and zero information are harmless. Testing
+   the block form for every nuisance coefficient is equivalent to
+   testing its infimum, including on null directions.
+2. In D the chord bounds are attained at the indicated endpoint laws.
+   The TV and affinity optimizers have mean √a and the entropy
+   optimizer has mean a log(a)/(a−1), strictly interior for a>1.
+   At zero oscillation the laws coincide. Integrating the tilted
+   variance against t gives the factor 1/8. Common label masses allow
+   averaging before taking products. The decision bound uses bounded
+   loss and the stated half-sum TV. Sharpness pertains separately to
+   the one-draw comparisons. See the path qualification below.
+3. In E, projecting the centered firing indicator off the centered
+   signed observation gives the displayed positive J. Off center the
+   two retained scores are proportional and nonzero. At zero bias
+   only the interest score survives. The equal-label endpoint pair
+   has TV w tanh(a), twice the worst fair-fill error. This lower
+   bound allows arbitrary kernels.
+4. In F the paired nuisance endpoints are feasible. The sign of B
+   dominates the other terms since 2>1+2/3. In the augmented retained
+   pair 1>2/3 makes A decisive. The equal-prior lower bounds therefore
+   match uniform errors 1/10 and 1/4, with positive retained nuisance
+   variance in the extension. The difference 3/20 has the right
+   direction for the reconstruction lower bound.
+5. In regional.org, fixed b>0 eventually admits the full constant-rate
+   curve. Its endpoint affinity is (1+2 sech a)/3. Its log and the log
+   of sech²(a/2) have respective quadratic coefficients −1/3 and −1/4.
+   The remainder is small relative to n a² even when that scale
+   diverges. The endpoint bounds give the stated intermediate bounds
+   and both necessary subsequence tests. Disjoint open intervals of
+   half the mean spacing force some event to receive mass at most 1/m
+   from any joint decoder. Both error terms vanish for m of order
+   (nv²)^(1/3), proving the missing sufficiency at infinity. No exact
+   critical value follows.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-8721e09874f2
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+Keep (1) next to (2). The former identifies what the direct variance
+misses and the latter computes it. The passage from two endpoints to
+many disjoint events deserves its own section as given. The explicit
+limits on what the testing example proves are especially effective.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-8720cce825d3
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+No major defect in the principal results. One ancillary implication in
+D needs a local correction. The model domain may be disconnected, so
+a condition on every connecting path can hold vacuously. Take one cell
+with two outcomes on (-2,-1) and (1,2), first-outcome probabilities
+1/3 and 2/3 respectively, constant on each component. Every score
+vanishes but an anchor in the first component gives oscillation log 4
+on the second. Require for each target the existence of a piecewise
+smooth path from the anchor on which the scores are cell-constant.
+Integration then works. The path-connected open-region conclusion
+already has the needed connectivity.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-871ff47a1852
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+- Introduce that path condition as sufficient. The word “Conversely”
+  suggests a logically different implication.
+- The archive identifier in the proof header contains 61 hexadecimal
+  characters. Check the original ZIP and replace the digest.
+- Write K((p^T)^{⊗n}) in regional A to make joint action unambiguous.
+  The prose already specifies the correct interpretation.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-871e9a9014c2
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+Minor revision for a private technical report. The correction in D
+is necessary for the general domain as written and leaves all central
+calculations intact. The sharp separations and the many-alternative
+argument justify keeping both documents. A journal decision would
+require positioning and an assembled manuscript.
+
+* Calibration after the cold findings
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-871d08ff3519
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+I then read C1492/index.org and brief.org. The proposed primary reader,
+question and priority of (2)–(4) agree with my reading. The adjacent
+detector audience would benefit from the proposed early firing example.
+Name the endpoint parameters when giving the numerical loss. I did
+not review the separate detector controls, visual plan, references
+or packet. The proposed brief remains unapproved.
+
+The extracts meet the mathematical aims on loss, singular directions,
+regional failure, reconstruction and finite examples subject to the
+localized correction above. Keep the supplement as a model-specific
+second result with fixed positive intensity width. The brief correctly
+limits its intermediate claim. The private placement fits the evidence.
+This technical review does not satisfy a future manuscript review.
+
+** Disposition proposed to the C1492 owner
+:PROPERTIES:
+:ID: org:01a26e72-00f5-7473-b70a-871cfd9bc1b6
+:ADDED: [2026-12-13 Sun 01:08]
+:END:
+
+1. Correct D and test its wording against both the disconnected example
+   and the polygonal-path case. Verify the header against all 64 digits
+   from the original archive. Both items are open at the reviewed revision.
+2. Optionally clarify the parentheses and check the displayed kernel
+   acts on the product label space. Retain the existing joint-kernel prose.
+3. Preserve the bounded nuisance interval, ambient tangent convention
+   and full-rank extension. No changes requested to the constants,
+   endpoint equivalences or examples.
