@@ -33,7 +33,7 @@
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\mono{Private draft / stieltjes-recovery}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
- \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
@@ -78,7 +78,7 @@
  \draw[highlight] (4.5,2.3)--(4.5,2.7);
  \node[red,below] at (4.5,2.34) {$2$};}
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
-\mono{VISUAL PROOF / OPTIMAL RECOVERY}\par\vfill
+\mono{VISUAL GUIDE / OPTIMAL RECOVERY}\par\vfill
 \begin{minipage}{.469\linewidth}
 {\sizeat{34}{39}Can the last reading\\help choose the next?\par}
 \vspace{15pt}
@@ -155,7 +155,7 @@ The equations give $u=4(T-4)/(5T)$ and $v=(T+16)(T+1)/(5T)$.
 \begin{fig}
 \curves{\spread}
 \end{fig}
-\captionline{Solid, the original rate 4. Dashed, rates 0 and 64 with weights $3/4$ and $65/4$.}
+\captionline{Solid, rate 4. Dashed, rates 0 and 64 with weights $3/4$ and $65/4$. The $g$ scale is logarithmic.}
 \medskip
 At the hidden setting,
 \[
@@ -288,7 +288,7 @@ at most $1/|W(-g)|$. At a measured target read the answer directly.
 \takeaway{The fixed settings guarantee relative error at most $2|B(\sqrt g)|/(1+B(\sqrt g)^2)$ at every target.}
 
 \plate{5}{THE ADAPTIVE TEST}{Let the instrument choose its next setting}
-{The full target set $E$ is known. A deterministic strategy may use up to $m$ exact readings before predicting at every $g\in E$.}
+{Fix $m\ge1$ and a known nonempty target set $E$. A deterministic strategy takes at most $m$ exact readings, then predicts at every $g\in E$.}
 \begin{panel}
 \sub{Follow one sequence of replies}{local argument}
 Always reply with the readings of $F_0(g)=1/\sqrt g$. This is legal.
@@ -323,11 +323,11 @@ For $-1<\alpha<1$ define
  \draw[\style,domain=0:4,samples=90,variable=\t] plot({1.6+2.25*\t},{2.6+9*(2*\s*(2^(.5*\t)-1)*(2^(.5*\t)-4))/((2^(.5*\t)+1)*(2^(.5*\t)+4)-\s*(2^(.5*\t)-1)*(2^(.5*\t)-4))});
 \node at (6.1,4.99) {$F_\alpha/F_0$};
 \end{fig}
-\captionline{\argumentlabel{exact example}\quad Ratios for $\alpha=3/4$ (solid) and $-3/4$ (dashed). Both return to one at each reading.}
+\captionline{\argumentlabel{exact example}\quad With $\alpha=3/4$ (solid) and $-3/4$ (dashed), both ratios equal one at the readings. Their extrema lie at $g=4$, halfway along the logarithmic scale.}
 \medskip
 At a setting visited $k$ times, $B(\sqrt g)$ has a zero of order
-at least $k$. Thus $F_\alpha-F_0$ preserves the value and the first
-$k-1$ derivatives. Every reply stays the same.
+at least $k$. Thus $F_\alpha$ and $F_0$ agree in value and in their
+first $k-1$ derivatives. Every reply stays the same.
 \end{panel}
 \takeaway{The strategy follows the same path, provided each $F_\alpha$ really comes from positive weights.}
 
@@ -454,8 +454,12 @@ is $\tanh(|t-t_j|/4)$. Put $f(u)=-\log\tanh(|u|/4)$.
 \end{fig}
 \captionline{The peak diverges at zero. Its logarithmic singularity is integrable. The drawing clips the tip and both tails.}
 \medskip
-Expand $f(u)=2\sum_{k\ {\rm odd}\ge1} e^{-k|u|/2}/k$ off zero.
-Its integral is $8\sum_{k\ {\rm odd}\ge1}k^{-2}=\pi^2$.
+Expand both logarithms off zero. The standard odd Basel sum gives
+\[
+ f(u)=2\sum_{k=1,3,\ldots}\frac{e^{-k|u|/2}}{k},\qquad
+ \int_{\mathbb R} f=8\sum_{k=1,3,\ldots}\frac{1}{k^2}
+ =8\cdot\frac{\pi^2}{8}=\pi^2 .
+\]
 The error on plate 7 is $\operatorname{sech}(\sum_j f(t-t_j))$,
 so the sum must reach $L=\operatorname{arcosh}(1/\varepsilon)$
 everywhere. Integrating gives $m\pi^2\ge RL$.
@@ -477,7 +481,12 @@ is at distance at most $jh$ for $j\le\lfloor A/h\rfloor$.
 \end{fig}
 \captionline{\argumentlabel{exact example}\quad Here $h=1$, $A=6$. Each rectangle covers the integral on the interval to its right.}
 \medskip
-Thus $h\sum_j f(t-t_j)\ge2\int_h^A f$. For any small $\eta>0$
+On the grid the target is measured exactly. Elsewhere
+\[
+ h\sum_j f(t-t_j)\ge 2h\sum_{j=1}^{\lfloor A/h\rfloor} f(jh)
+ \ge 2\int_h^A f .
+\]
+For any small $\eta>0$
 choose $A$ large then $h=(\pi^2-\eta)/L$. For large $L$ the integral
 with factor two exceeds $\pi^2-\eta$. At most $(R+2A)/h+1$
 readings suffice. Let $R,L$ grow, then let $\eta$ shrink to zero.
