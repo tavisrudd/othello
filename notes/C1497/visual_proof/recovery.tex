@@ -1,0 +1,486 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can the last reading help choose the next?},
+ pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={A private guide to Optimal Recovery of Positive Stieltjes Transforms}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / stieltjes-recovery}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\curves}[1]{
+ \draw[axis] (1,.48)--(11.75,.48) node[below] {$g$};
+ \draw[axis] (1,.48)--(1,5.18) node[right] {$F(g)$};
+ \foreach \x/\l in {1.6/1,6.1/4,10.6/16}{
+  \draw[secondary,dotted] (\x,.48)--(\x,4.32);
+  \node[below] at (\x,.48) {$\l$};}
+ \draw[solidline,domain=0:4,samples=90,variable=\t]
+   plot({1.6+2.25*\t},{.48+19/(4+2^\t)});
+ \draw[other,domain=0:4,samples=90,variable=\t]
+   plot({1.6+2.25*\t},{.48+3.8*(.75/(2^\t)+16.25/(64+2^\t))});
+ \foreach \x/\y in {1.6/4.28,10.6/1.43}
+   \fill[ink] (\x,\y) circle (2.6pt);
+ \node[right] at (1.68,4.52) {$1$};
+ \node[above] at (10.6,1.54) {$1/4$};
+ #1}
+\newcommand{\spread}{
+ \draw[highlight,<->] (6.1,2.103)--(6.1,2.855);
+ \draw[red,thin] (6.1,2.9)--(7.1,3.9) node[right] {two answers};}
+\newcommand{\gapaxis}{
+ \draw[axis] (.54,2.6)--(11.6,2.6) node[below] {$g$};
+ \foreach \x/\l in {1.6/1,6.1/4,10.6/16}
+   \node[below] at (\x,2.47) {$\l$};
+ \foreach \x/\l in {1.6/1,10.6/{1/4}}{
+  \fill[blue] (\x,2.6) circle (3.5pt);
+  \node[blue,above] at (\x,2.96) {$\l$};}}
+\newcommand{\zeroaxis}{
+ \draw[axis] (.6,2.5)--(11.7,2.5) node[below] {$z$};
+ \foreach \x/\l in {2/1,9.5/4}{
+ \fill[blue] (\x,2.5) circle (3pt);
+ \node[below] at (\x,2.34) {$\l$};}
+ \draw[highlight] (4.5,2.3)--(4.5,2.7);
+ \node[red,below] at (4.5,2.34) {$2$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / OPTIMAL RECOVERY}\par\vfill
+\begin{minipage}{.469\linewidth}
+{\sizeat{34}{39}Can the last reading\\help choose the next?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Optimal Recovery of Positive Stieltjes Transforms\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.495\linewidth}
+\centering\begin{tikzpicture}[x=1.07cm,y=1.6cm,>=Stealth]
+\curves{\spread}
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Two mixtures of decaying signals agree at settings 1 and 16.
+At 4 the instrument can tell them apart. The horizontal scale is logarithmic.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE READINGS}{Two signals agree at two settings. What happens between them?}
+{An instrument adds up a decaying signal. The setting $g>0$ controls how quickly the instrument discounts late arrivals.}
+\begin{panel}
+\sub{Follow one contribution}{local argument}
+A component of weight $w>0$ and rate $x\ge0$ contributes $w e^{-xt}$
+at time $t$. Multiply by $e^{-gt}$ before adding.
+\begin{fig}
+\fill[quiet,domain=0:4,samples=80,variable=\t] (1,.55)
+ -- plot({1+2.45*\t},{.55+4*exp(-2*\t)}) --(10.8,.55)--cycle;
+\draw[axis] (1,.55)--(11.6,.55) node[below] {$t$};
+\draw[axis] (1,.55)--(1,5.12);
+\draw[other,domain=0:4,samples=80,variable=\t] plot({1+2.45*\t},{.55+4*exp(-\t)});
+\draw[solidline,domain=0:4,samples=80,variable=\t] plot({1+2.45*\t},{.55+4*exp(-2*\t)});
+\draw[gold] (2.7,2.55)--(4.4,4.1) node[right] {$e^{-t}$ incoming};
+\draw[blue] (3,1.33)--(5.3,2.55) node[right] {$e^{-2t}$ counted};
+\node[below] at (1,.55) {$0$};
+\node[below] at (3.45,.55) {$1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad With $w=x=g=1$, the area under the solid curve is $1/2$.}
+\medskip
+In general the area is $w/(x+g)$. Add such areas with an unknown
+positive distribution of weights $\mu$ on $[0,\infty)$ to obtain
+\[
+ F(g)=\int_0^\infty\frac{d\mu(x)}{x+g}.
+\]
+Assume $0<F(1)<\infty$. Total weight is unrestricted.
+\end{panel}\hfill
+\begin{panel}
+\sub{Hide the middle reading}{exact example}
+Suppose the only readings are $F(1)=1$ and $F(16)=1/4$.
+One component with rate 4 and weight 5 fits both.
+\begin{fig}
+\gapaxis
+\draw[red,line width=1pt] (6.1,2.6) circle (3.5pt);
+\node[red,above] at (6.1,2.97) {$5/8$\,?};
+\draw[<->,secondary] (1.6,1.17)--(6.1,1.17) node[midway,below] {$\times 4$};
+\draw[<->,secondary] (6.1,1.17)--(10.6,1.17) node[midway,below] {$\times 4$};
+\node[secondary] at (6.1,4.75) {reading};
+\end{fig}
+\captionline{The filled points mark exact observations. Equal steps multiply the setting by four.}
+\medskip
+The proposed value $5/(4+4)=5/8$ assumes a single component.
+What if most of the weight decays very fast?
+\medskip\par
+We want a prediction $v$ with small relative error
+$|v/F(4)-1|$ for \emph{every} compatible mixture.
+\end{panel}
+\takeaway{A prediction must survive every way of splitting the signal.}
+
+\plate{2}{THE OBSTRUCTION}{Keep the readings fixed while moving the weight}
+{Replace the single component at rate 4 by two components. Hold one rate at zero and push the other rate $T$ out to the right.}
+\begin{panel}
+\sub{Solve for the two weights}{exact example}
+For $T>4$, impose the same two readings on $F_T(g)=u/g+v/(T+g)$.
+The equations give $u=4(T-4)/(5T)$ and $v=(T+16)(T+1)/(5T)$.
+\begin{fig}
+\curves{\spread}
+\end{fig}
+\captionline{Solid, the original rate 4. Dashed, rates 0 and 64 with weights $3/4$ and $65/4$.}
+\medskip
+At the hidden setting,
+\[
+ F_T(4)=\frac{2T+17}{5(T+4)}\longrightarrow\frac25.
+\]
+Every finite $T>4$ gives positive weights. We need only approach the limit.
+\end{panel}\hfill
+\begin{panel}
+\sub{Balance the two errors}{visual proof}
+Call the two limiting possibilities $L=2/5$ and $U=5/8$.
+A relative tolerance $d$ permits these intervals of predictions.
+\begin{fig}
+\foreach \y/\x/\l/\r/\txt in {3.85/3.2/.468/5.932/L,1.5/10.2/5.932/14.468/U}{
+ \draw[solidline] (\x,\y)--(5.932,\y);
+ \fill[blue] (\x,\y) circle (2.8pt);
+ \node[above] at (\x,\y+.06) {$\txt$};}
+\draw[solidline,<-] (.45,3.85)--(3.2,3.85);
+\draw[solidline,->] (10.2,1.5)--(11.62,1.5);
+\draw[highlight,dashed] (5.932,.6)--(5.932,4.68);
+\node[right] at (5.99,3.85) {$(1+d)L$};
+\node[left] at (5.87,1.5) {$(1-d)U$};
+\node[red] at (5.932,5) {$20/41$};
+\end{fig}
+\captionline{Only the inner endpoints are drawn. Increase $d$ until the two intervals first meet.}
+\medskip
+At contact $(1+d)L=(1-d)U$. Hence
+\[
+ d=\frac{U-L}{U+L}=\frac9{41},\qquad
+ (1+d)L=\frac{20}{41}.
+\]
+A smaller tolerance already fails for some finite $T$.
+\end{panel}
+\takeaway{The two readings force at least $9/41$ relative error. Can we attain it?}
+
+\plate{3}{THE ESTIMATOR}{Check the prediction one rate at a time}
+{Use the same coefficients at every rate. Then a relative error bound for a single component survives every positive mixture.}
+\begin{panel}
+\sub{Put the readings together}{exact example}
+Take the prediction $(10F(1)+40F(16))/41$. On the two readings
+it gives precisely $20/41$. For one unit of weight the predicted area is
+\[
+ Q(x)=\frac{10}{41(x+1)}+\frac{40}{41(x+16)}.
+\]
+\begin{fig}
+\draw[axis] (.75,2.69)--(11.65,2.69) node[right] {$t$};
+\foreach \y/\l in {.87/{-9/41},4.51/{9/41}}{
+ \draw[secondary,dashed] (1,\y)--(11,\y);
+ \node[fill=white] at (3.13,\y) {$\l$};}
+\draw[solidline,domain=-1:1,samples=100,variable=\t] plot({6+5*\t},{2.69+8.29*(1-800/(41*(25-9*\t*\t)))});
+\foreach \x/\y in {1/.87,6/4.51} \fill[red] (\x,\y) circle (2.7pt);
+\draw[red,fill=white] (11,.87) circle (2.7pt);
+\foreach \x/\l in {1/{x=0},6/{x=4},11/{x\to\infty}} \node[below] at (\x,2.64) {$\l$};
+\end{fig}
+\captionline{The signed relative residual $1-(x+4)Q(x)$ on the scale $t=(x-4)/(x+4)$.}
+\medskip
+Substitute to obtain $1-800/[41(25-9t^2)]$. Since $0\le t^2\le1$,
+the three marked contacts give both extreme errors.
+\end{panel}\hfill
+\begin{panel}
+\sub{Average within the bounds}{visual proof}
+Let $R(x)=1-(x+4)Q(x)$. To get the relative residual for a
+mixture, give each rate its share of the true area.
+\begin{fig}
+\draw[secondary,thin] (1,2.5)--(11,2.5);
+\foreach \x/\l in {1/{-9/41},6/0,11/{9/41}}{
+ \draw[ink] (\x,2.37)--(\x,2.63);
+ \node[below] at (\x,2.26) {$\l$};}
+\foreach \x/\y in {1.1/3.7,3.3/4.43,8.5/4.3,11/3.8}{
+ \draw[blue,->] (\x,\y)--(6.8,2.64);
+ \fill[blue] (\x,\y) circle (2.3pt);}
+\fill[red] (6.8,2.5) circle (3pt);
+\node[red] at (6.8,1.04) {weighted mean};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The weights are unspecified. Only the two limits on the mean matter.}
+\medskip
+Indeed $d\nu=d\mu/[(x+4)F(4)]$ has total mass one, so
+\[
+ 1-\frac{\int Q\,d\mu}{F(4)}=\int R\,d\nu\ \in\
+ [-9/41,9/41].
+\]
+This works for all readings at these settings. The pair on plate 2
+makes the guarantee sharp.
+\end{panel}
+\takeaway{To design a predictor, build a small residual that equals one at $x=-4$.}
+
+\plate{4}{ANY FIXED DESIGN}{Put a zero at the square root of each setting}
+{Measure at $h_1,\ldots,h_m>0$. The $k$th visit to $h$ supplies $\int(x+h)^{-k}\,d\mu$, which equals $(-1)^{k-1}F^{(k-1)}(h)/(k-1)!$.}
+\begin{panel}
+\sub{A circle supplies the bound}{local argument}
+Form $B(z)=\prod_j (z-\sqrt{h_j})/(z+\sqrt{h_j})$.
+At $z=i\sqrt x$ every numerator and denominator have equal lengths.
+\begin{fig}
+\draw[axis] (.7,1.06)--(11.42,1.06) node[below] {real};
+\draw[axis] (5.97,.46)--(5.97,5.18);
+\draw[solidline] (2,1.06)--(5.97,3.88);
+\draw[other] (9.94,1.06)--(5.97,3.88);
+\foreach \x/\l in {2/{-\sqrt h},9.94/{\sqrt h}}{
+ \fill[ink] (\x,1.06) circle (2.7pt);
+ \node[below] at (\x,.98) {$\l$};}
+\fill[red] (5.97,3.88) circle (2.7pt);
+\node[above right] at (6.05,3.89) {$i\sqrt x$};
+\node at (3.25,3.1) {$|z+\sqrt h|$};
+\node at (8.86,3.1) {$|z-\sqrt h|$};
+\end{fig}
+\captionline{Reflection gives $|B(i\sqrt x)|=1$. The real part stays between $-1$ and $1$.}
+\medskip
+Write $W(x)=(B(z)+1/B(z))/2$ with $z^2=-x$.
+Since $B(-z)=1/B(z)$, clearing denominators gives a rational
+function of $x$ with denominator $\prod_j(x+h_j)$.
+For $x\ge0$ it equals that real part.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cancel the target pole}{local argument}
+For an unsampled target $g$ put $b=B(\sqrt g)$. Then
+$W(-g)=(b+1/b)/2$. Set $R(x)=W(x)/W(-g)$.
+\begin{fig}
+\zeroaxis
+\draw[solidline,domain=.55:4.55,samples=90,variable=\t] plot({2.5*\t-.5},{2.5+11*(\t-1)*(\t-4)/((\t+1)*(\t+4))});
+\fill[red] (4.5,1.278) circle (2.5pt);
+\node[red,right] at (4.76,1.13) {$b=-1/9$};
+\node[blue] at (7.47,4.4) {$B(z)$ for settings 1 and 16};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad The target $g=4$ gives $z=2$. Its error bound is $2|b|/(1+b^2)=9/41$.}
+\medskip
+As $R(-g)=1$, the predictor $Q=(1-R)/(x+g)$ has no pole at
+$-g$. It vanishes at infinity. Its partial fractions therefore use
+only measured kernels, including repeats. Plate 3 now gives error
+at most $1/|W(-g)|$. At a measured target read the answer directly.
+\end{panel}
+\takeaway{The fixed settings guarantee relative error at most $2|B(\sqrt g)|/(1+B(\sqrt g)^2)$ at every target.}
+
+\plate{5}{THE ADAPTIVE TEST}{Let the instrument choose its next setting}
+{The full target set $E$ is known. A deterministic strategy may use up to $m$ exact readings before predicting at every $g\in E$.}
+\begin{panel}
+\sub{Follow one sequence of replies}{local argument}
+Always reply with the readings of $F_0(g)=1/\sqrt g$. This is legal.
+Substitute $x=t^2$ in the integral for $d\mu_0=dx/(\pi\sqrt x)$.
+\begin{fig}
+\node at (1.63,2.62) {ask $1$};
+\draw[solidline,->] (2.37,2.62)--(5.05,2.62) node[midway,above] {reply $1$};
+\node at (5.94,2.62) {ask $16$};
+\draw[solidline,->] (6.78,2.62)--(9.58,2.62) node[midway,above] {reply $1/4$};
+\node at (10.54,2.62) {stop};
+\draw[secondary,dashed] (2.37,2.62)--(4.62,4.59) node[right] {other replies};
+\draw[secondary,dashed] (6.78,2.62)--(9.14,.74) node[right] {other replies};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad One possible strategy visits the two familiar settings. Only its solid path matters.}
+\medskip
+Make $B$ from the settings on this path, including repetitions.
+If the strategy stops early, pad the list to $m$ arbitrarily.
+Now the strategy has finished asking questions.
+\end{panel}\hfill
+\begin{panel}
+\sub{Change the hidden signal}{local argument}
+For $-1<\alpha<1$ define
+\[
+ H_\alpha(z)=\frac{1+\alpha B(z)}{1-\alpha B(z)},\qquad
+ F_\alpha(g)=\frac{H_\alpha(\sqrt g)}{\sqrt g}.
+\]
+\begin{fig}
+\draw[axis] (.54,2.6)--(11.6,2.6) node[below] {$g$};
+\foreach \x/\l in {1.6/1,10.6/16}{\fill[ink] (\x,2.6) circle (3pt);\node[below] at (\x,2.48) {$\l$};}
+\node[above] at (.7,2.63) {$1$};
+\foreach \s/\style in {.75/solidline,-.75/other}
+ \draw[\style,domain=0:4,samples=90,variable=\t] plot({1.6+2.25*\t},{2.6+9*(2*\s*(2^(.5*\t)-1)*(2^(.5*\t)-4))/((2^(.5*\t)+1)*(2^(.5*\t)+4)-\s*(2^(.5*\t)-1)*(2^(.5*\t)-4))});
+\node at (6.1,4.99) {$F_\alpha/F_0$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Ratios for $\alpha=3/4$ (solid) and $-3/4$ (dashed). Both return to one at each reading.}
+\medskip
+At a setting visited $k$ times, $B(\sqrt g)$ has a zero of order
+at least $k$. Thus $F_\alpha-F_0$ preserves the value and the first
+$k-1$ derivatives. Every reply stays the same.
+\end{panel}
+\takeaway{The strategy follows the same path, provided each $F_\alpha$ really comes from positive weights.}
+
+\plate{6}{POSITIVE WEIGHTS}{Read the mixture off the imaginary axis}
+{The two steps below certify the whole family. First show that the boundary gives positive weights. Then check their integral.}
+\begin{panel}
+\sub{Which point is closer?}{visual proof}
+In the right half-plane $z$ is at least as close to $+\sqrt h$ as to $-\sqrt h$.
+Multiply the distance ratios. This gives $|B(z)|\le1$.
+\begin{fig}
+\fill[quiet] (5.9,.24) rectangle (11.56,5.1);
+\draw[axis] (.44,1.41)--(11.67,1.41) node[below] {real};
+\draw[axis] (5.9,.17)--(5.9,5.22);
+\draw[other] (2.3,1.41)--(8.25,4.36);
+\draw[solidline] (9.5,1.41)--(8.25,4.36);
+\foreach \x/\l in {2.3/{-\sqrt h},9.5/{\sqrt h}}{
+ \fill[ink] (\x,1.41) circle (2.7pt);
+ \node[below] at (\x,1.35) {$\l$};}
+\fill[red] (8.25,4.36) circle (3pt);
+\node[above] at (8.25,4.44) {$z$};
+\end{fig}
+\captionline{Move the point on plate 4 into the shaded half-plane. Only on the axis are the two distances equal.}
+\medskip
+Put $u=\alpha B(z)$. Since $|u|\le|\alpha|<1$,
+$H_\alpha=(1+u)/(1-u)$ is bounded and analytic there, with
+\[
+ \Re H_\alpha=\frac{1-|u|^2}{|1-u|^2}>0.
+\]
+So the real part along the axis can serve as a positive density factor.
+\end{panel}\hfill
+\begin{panel}
+\sub{Close a semicircle}{local argument}
+Write $H=H_\alpha$ and $w=\sqrt g>0$. Integrate
+$H(z)/(w^2-z^2)$ clockwise around the path below.
+\begin{fig}
+\draw[axis] (.7,2.62)--(11.5,2.62) node[below] {real};
+\draw[solidline,->] (5, .48)--(5,4.76) node[above] {$it$};
+\draw[solidline,->] (5,4.76) arc (90:10:2.14);
+\draw[solidline] (5,2.62) ++(10:2.14) arc (10:-90:2.14);
+\foreach \x/\l in {3.79/{-w},6.21/{w}}{
+ \fill[red] (\x,2.62) circle (2.7pt);
+ \node[below] at (\x,2.49) {$\l$};}
+\draw[secondary] (6.6,4.04)--(8.1,4.69) node[right] {radius $r$};
+\draw[secondary] (6.21,2.62)--(8.18,1.15) node[right] {one pole};
+\end{fig}
+\captionline{For $r>w$ the residue inside is $-H(w)/(2w)$. The arc contributes $O(1/r)$ as $r$ grows.}
+\medskip
+The upward diameter therefore gives
+$\int_{\mathbb R}\Re H(it)\,dt/(w^2+t^2)=\pi H(w)/w$.
+Conjugation makes the integrand even. Set $x=t^2$ to obtain
+\[
+ F_\alpha(g)=\int_0^\infty \frac{1}{x+g}
+ \frac{\Re H_\alpha(i\sqrt x)}{\pi\sqrt x}\,dx .
+\]
+\end{panel}
+\takeaway{Every completion is legal. The density is a positive bounded multiple of the reference density.}
+
+\plate{7}{THE SHARP ERROR}{How far apart can two indistinguishable signals get?}
+{Stay on the path chosen by the reference replies. For any target $g$ set $b=B(\sqrt g)$. Compare opposite signs of $\alpha$.}
+\begin{panel}
+\sub{Pull the predictions apart}{local argument}
+Divide both possible values by $F_0(g)$. Their ratios are
+$r=(1+\alpha b)/(1-\alpha b)$ and $1/r$.
+\begin{fig}
+\draw[axis] (1,2.51)--(11.49,2.51) node[below] {$\alpha$};
+\draw[axis] (1,.37)--(1,5.18);
+\draw[solidline,domain=0:1,samples=60,variable=\t] plot({1+9.5*\t},{2.51+8*((9-\t)/(9+\t)-1)});
+\draw[other,domain=0:1,samples=60,variable=\t] plot({1+9.5*\t},{2.51+8*((9+\t)/(9-\t)-1)});
+\foreach \y/\l in {.91/{4/5},4.51/{5/4}}{
+ \draw[ink,fill=white] (10.5,\y) circle (2.8pt);
+ \node[right] at (10.62,\y) {$\l$};}
+\node[left] at (1,2.51) {$1$};
+\node[below] at (10.5,2.44) {$1$};
+\node at (5,4.57) {$b=-1/9$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Multiply the two open endpoints by $F_0(4)=1/2$. Plate 2's $2/5$ and $5/8$ reappear.}
+\medskip
+Any common prediction has relative error on one signal at least
+\[
+ \frac{|r-1/r|}{r+1/r}=\frac{2|\alpha b|}{1+\alpha^2b^2}
+ \ \longrightarrow\ \frac{2|b|}{1+b^2}\quad(\alpha\uparrow1).
+\]
+The limiting signals themselves need never be used.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare the two strategies}{visual proof}
+For a list $D$ of $m$ settings define
+$d(D)=\sup_{g\in E}2|B(\sqrt g)|/(1+B(\sqrt g)^2)$.
+\begin{fig}
+\node[anchor=west] at (.45,4.56) {Adaptive strategy};
+\node[anchor=west] at (.45,1.13) {Fixed design};
+\draw[secondary,->] (2.06,4.11)--(2.06,2.91) node[midway,right] {reference replies};
+\node at (2.06,2.56) {list $D$};
+\draw[highlight,->] (2.94,2.56)--(6.44,2.56)--(6.44,4.56)--(7.4,4.56);
+\node[anchor=west] at (7.44,4.56) {worst error $\ge d(D)$};
+\draw[solidline,->] (2.06,2.18)--(2.06,1.55);
+\draw[solidline,->] (3.19,1.13)--(7.4,1.13) node[midway,above] {plate 4};
+\node[anchor=west] at (7.44,1.13) {worst error $\le d(D)$};
+\end{fig}
+\captionline{Copy the realized list into a fixed design. It guarantees everything the strategy could guarantee.}
+\medskip
+The best error is $\min_D d(D)$. Indeed allow settings 0 and
+$\infty$ with absolute factor one. On the resulting compact product
+the supremum of continuous losses attains its minimum by lower
+semicontinuity. Replacing boundary settings by positive finite ones
+can only decrease the losses.
+\end{panel}
+\takeaway{For deterministic simultaneous prediction with exact readings, adaptation cannot improve the worst relative error.}
+
+\plate{8}{A LONG INTERVAL}{One reading pays for a fixed amount of accuracy}
+{Use natural logs. Let $E$ be a closed interval of positive settings of log length $R$. How many exact readings buy relative error $\varepsilon$?}
+\begin{panel}
+\sub{Count the area of one peak}{local argument}
+Write $t=\log g$, $t_j=\log h_j$. Each absolute factor in $B$
+is $\tanh(|t-t_j|/4)$. Put $f(u)=-\log\tanh(|u|/4)$.
+\begin{fig}
+\draw[axis] (.4,.55)--(11.56,.55) node[below] {$u$};
+\foreach \s in {-1,1}{
+ \draw[solidline,domain=.04:7,samples=120,variable=\t] plot({6+\s*.746*\t},{.55+.98*ln((exp(.5*\t)+1)/(exp(.5*\t)-1))});}
+\draw[secondary,dashed] (6,.55)--(6,5.18);
+\node[below] at (6,.55) {$0$};
+\node at (8.73,3.85) {area $\pi^2$};
+\node at (3.33,3.85) {$f(u)$};
+\end{fig}
+\captionline{The peak diverges at zero. Its logarithmic singularity is integrable. The drawing clips the tip and both tails.}
+\medskip
+Expand $f(u)=2\sum_{k\ {\rm odd}\ge1} e^{-k|u|/2}/k$ off zero.
+Its integral is $8\sum_{k\ {\rm odd}\ge1}k^{-2}=\pi^2$.
+The error on plate 7 is $\operatorname{sech}(\sum_j f(t-t_j))$,
+so the sum must reach $L=\operatorname{arcosh}(1/\varepsilon)$
+everywhere. Integrating gives $m\pi^2\ge RL$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cover the interval by a grid}{local argument}
+Space readings by $h$ in log coordinates. Extend the grid by
+$A$ past both ends. On each side of a target the $j$th reading
+is at distance at most $jh$ for $j\le\lfloor A/h\rfloor$.
+\begin{fig}
+\draw[axis] (.62,.56)--(11.61,.56) node[below] {$u$};
+\foreach \j in {1,...,6}{
+ \pgfmathsetmacro{\yy}{.56+2.36*ln((exp(.5*\j)+1)/(exp(.5*\j)-1))}
+ \draw[draw=blue,fill=quiet] ({1.5*\j},.56) rectangle ({1.5*(\j+1)},\yy);}
+\draw[highlight,domain=.58:7.15,samples=100,variable=\t] plot({1.5*\t},{.56+2.36*ln((exp(.5*\t)+1)/(exp(.5*\t)-1))});
+\node[below] at (1.5,.56) {$h$};
+\node[below] at (9,.56) {$A$};
+\node at (7.47,3.84) {left heights overestimate};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Here $h=1$, $A=6$. Each rectangle covers the integral on the interval to its right.}
+\medskip
+Thus $h\sum_j f(t-t_j)\ge2\int_h^A f$. For any small $\eta>0$
+choose $A$ large then $h=(\pi^2-\eta)/L$. For large $L$ the integral
+with factor two exceeds $\pi^2-\eta$. At most $(R+2A)/h+1$
+readings suffice. Let $R,L$ grow, then let $\eta$ shrink to zero.
+\end{panel}
+\takeaway{The least count is asymptotic to $R\log(1/\varepsilon)/\pi^2$ as $R\to\infty$ and $\varepsilon\to0$ independently.}
+\end{document}
