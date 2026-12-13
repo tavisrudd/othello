@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1516
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests missed high-upside applications and cross-paper advances using notes/recent-advances-in-math.org
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd4-0704-759b-a35c-ffe85e1e6a05
+:ADDED: [2026-12-13 Sun 07:34]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:34]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1516 — Astra xhigh holistic ej + tt across the seven algorithm papers
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd4-0704-759b-a35c-ffe7dd9b5fb1
+:ADDED: [2026-12-13 Sun 07:34]
+:END:
+
+Astra xhigh holistic ej + tt across the seven algorithm papers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd4-0704-759b-a35c-ffe6e479714a
+:ADDED: [2026-12-13 Sun 07:34]
+:END:
+
+Define allowed paths and acceptance evidence before implementation.
+
+* TODO Astra xhigh holistic ej + tt across the seven algorithm papers
+:PROPERTIES:
+:ID: org:01a26fd4-0704-759b-a35c-ffe59a9b23fd
+:ADDED: [2026-12-13 Sun 07:34]
+:END:
+
+Astra xhigh reviews [[file:../C1509/index.org][C1509]] through [[file:../C1515/index.org][C1515]] against [[file:../recent-advances-in-math.org][recent advances]].
+Rank missed applications and cross-paper questions. State the smallest
+test that would change the order in [[file:../main/sequence.org][main]]. Keep proposals separate
+from established results. Leave implementation to Opus.

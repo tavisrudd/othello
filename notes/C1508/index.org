@@ -44,3 +44,5 @@ Private analytical work in notes/C1508/ for [[file:../C1509/index.org][attention
 :END:
 
 Derive a check on weights, keys, exponential evaluation, reduction and final rounding. Give a reproducible hand control and explicit refusal criterion. Independently review before using. Route to Ergodis C1693. Throughput and deployed behavior are separate questions.
+
+Read [[file:precision.org][the fixed-point certificate]] and [[file:rare.org][the minority-flag refinement]] together. Independent review pending.

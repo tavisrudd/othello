@@ -1,0 +1,55 @@
+#+title: C1508 · Why the flagged share matters · 13 December
+
+* Eight records for the two prescribed logs
+:PROPERTIES:
+:ID: org:01a26fd4-9372-7389-b2f9-59b74a1ead99
+:ADDED: [2026-12-13 Sun 07:35]
+:END:
+
+Keep the [[file:precision.org][query arithmetic and inputs]] unchanged. Replace the second
+contract by its degree-six version. Preserve fourteen ordinary and
+flagged moments through degree six, then the seven cross constraints
+and the unit sum. The same rational elimination therefore returns
+at most eight original records. This is a sufficient budget.
+
+Here is what the extra saving buys and what it uses. If flags are
+rare, only a small fraction of record pairs can disagree. Equal flags
+cancel exactly when we clear the two denominators.
+
+Write q for the input flag fraction. In each half of either log,
+each block of 257 scores visits all residues once since 73 is coprime
+to 257. Including the last partial block gives at most
+36 ceil(N/514) flags. Both sizes are multiples of 512, so
+q ≤ 36/512 = 9/128. The zeroth constraint forces the summary to
+have exactly the same flag fraction before rounding.
+
+Draw i from the input and j independently from the exact summary.
+For t = u(x_i+x_j), the difference of the two answers multiplied
+by the two mean exponential weights is E[(v_i−v_j) exp(t)].
+Every polynomial of degree at most six in t contributes zero in
+place of the exponential by the seven constraints. On [−1,1] the
+degree-six interpolant at the roots of T₇ has absolute error at
+most e/(64 · 7!), since the monic nodal polynomial is T₇/64 and
+the seventh derivative is at most e. The chance of unequal flags
+is exactly 2q(1−q). The input mean exponential weight is at least
+one by symmetry and Jensen, and the summary mean is at least
+exp(−1/2). Hence the absolute error in the fraction is at most
+
+  2q(1−q) exp(3/2)/(64 · 7!)
+  ≤ 2 · 9 · 119 · (23/5)/(128² · 64 · 7!) < 1.87 · 10⁻⁶.
+
+Here (11/4)³ < (23/5)². Eight weights meet the same twelve-weight
+rounding budget. Including 31/2²⁸ gives less than 1.99 · 10⁻⁶.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fd4-9372-7389-b2f9-59b6b237b4c6
+:ADDED: [2026-12-13 Sun 07:35]
+:END:
+
+Rarity matters through disagreement, so replacing every flag by
+its complement costs exactly the same. The same proof works for
+any centered input with the same score and grid bounds and minority
+share at most 9/128. Recheck those hypotheses if the data change.
+Keep the nine-record guarantee for arbitrary labels. Minimal support
+is open. Neither bound estimates preprocessing cost or model quality.
