@@ -38,7 +38,7 @@
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
  {\centering\sizeat{13}{16}\bfseries #1\par}
- \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
 \newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
 \newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
  \path[use as bounding box] (0,0) rectangle (12,5.4);}
@@ -79,10 +79,10 @@
 \captionline{\argumentlabel{numerical evidence}\quad
 A synthetic comparison of 256 pairs gives two bounds on the same
 upper-tail probability. The lower bar already settles the decision.
-Its endpoints come from the exact rational replay on plate 6.}
+Its endpoints come from the exact rational replay on plate 8.}
 \end{minipage}
 \vfill\hr\vspace{10pt}
-\repo\hfill\mono{A visual guide in six plates}
+\repo\hfill\mono{A visual guide in eight plates}
 
 \plate{1}{THE TIE}{Three successes are allowed. A fourth would change the decision.}
 {Six independently randomized blocks compare two rankers. Under the sharp null, all $2^6=64$ choices of signs are equally likely.}
@@ -314,8 +314,95 @@ narrow the parent interval.
 \end{panel}
 \takeaway{For four lattice sites, optimize over integer moves first. Rounding the real interval alone gives $[3,5]$.}
 
-\plate{6}{THE DECISION}{Same data. Which question can we answer?}
-{The private replay uses 256 synthetic blocks. The 144 positive and 112 negative signs give the observed sum $34{,}252{,}743$.}
+\plate{6}{A NINE-BLOCK TEST}{Can a fraction of an assignment carry the second moment?}
+{Six blocks have magnitude 23. The others have magnitudes 22, 17 and 12. Flip 22 to get the observed score $189-44=145$.}
+\begin{panel}
+\sub{A rule fixed at one percent}{exact example}
+There are $2^9=512$ assignments. Five successes are allowed.
+All positive signs give one. Two negative signs cost at least 48.
+With one negative sign at magnitude $23-x$, the score is $143+2x$.
+\begin{fig}
+\draw[axis] (.55,.85)--(11.75,.85) node[right] {$x$};
+\foreach \i in {0,...,11}{
+ \draw[secondary] (1+.92*\i,.76)--++(0,.18);
+ \node[below] at (1+.92*\i,.72) {$\i$};}
+\draw[red,thick,dashed] (1.46,.9)--(1.46,4.87);
+\draw[red,->] (1.65,4.58)--(10.9,4.58);
+\node[red,above] at (6.25,4.58) {success when $x\ge1$, including the tie};
+\foreach \i in {1,...,5}\fill[blue] (1,1.35+.43*\i) circle (3pt);
+\foreach \i in {1,6}\fill[blue] (1+.92*\i,1.35) circle (3pt);
+\foreach \i in {0,11}\draw[secondary,thick] (1+.92*\i,1.35) circle (3pt);
+\draw[secondary,->] (4.1,2.8)--(2.08,1.55);
+\node[anchor=west] at (4.08,2.84) {the observed flip};
+\end{fig}
+Set aside the two hollow dots. The right one succeeds. The seven
+solid dots have sum $J=7$ and sum of squares $Q=37$.
+How many could lie to the right of the cut given only these totals?
+\end{panel}\hfill
+\begin{panel}
+\sub{A fractional solution}{exact example}
+Allow the mass of each assignment to be divided. Use just sites
+0, 1 and 11. Only the last can carry any of $Q-J=30$ on this support.
+\begin{fig}
+\foreach \y/\x/\v in {4.22/0/{30/11},2.81/1/{44/11},1.4/11/{3/11}}{
+ \node[anchor=east] at (1.7,\y) {$x=\x$};
+ \foreach \i in {0,...,3}\draw[secondary!60] (2+1.65*\i,\y-.3) rectangle ++(1.65,.6);
+ \fill[blue] (2,\y-.25) rectangle ++({1.65*(\v)},.5);
+ \foreach \i in {1,2,3}\draw[white,line width=1.7pt] (2+1.65*\i,\y-.26)--++(0,.52);
+ \node[anchor=west,blue] at (9.35,\y) {$\v$};}
+\node at (5.4,.4) {one box per assignment};
+\end{fig}
+A mass of $3/11$ at 11 contributes $110\cdot3/11=30$.
+The sum fixes the mass at 1 to be four. The real upper count is
+$47/11$ by the moment triangle. Its floor allows four successes here.
+With the two known successes, that leaves six.
+\end{panel}
+\takeaway{The rounded bound leaves the test open. The fractional solution spends just three units of the sum at site 11.}
+
+\plate{7}{PACKING THE SURPLUS}{How many units must the successes carry together?}
+{For each success spend one unit to reach the cutoff. Let $y=x-1$ be its surplus. Failures are at zero.}
+\begin{panel}
+\sub{Concentrate the surplus}{local argument}
+If $k$ of the seven assignments succeed, they have $P=7-k$
+units left. Their contributions to $Q-J$ sum to $\sum y(y+1)=30$.
+\begin{fig}
+\foreach \o/\a/\b/\v in {0/2/2/12,4.05/1/3/14,8.1/0/4/20}{
+ \foreach \x/\h in {1.2/\a,2.1/\b}{
+  \draw[secondary] (\o+\x-.33,1.35) rectangle ++(.66,.6);
+  \ifnum\h>0
+   \foreach \i in {1,...,\h}\fill[blue] (\o+\x-.32,1.38+.64*\i) rectangle ++(.64,.58);
+  \fi}
+ \node at (\o+1.65,.76) {total $\v$};}
+\foreach \x in {3.09,7.14}\draw[red,thick,->] (\x,2.7)--++(1.1,0);
+\node at (5.7,5.03) {Four surplus units, two sites above or at the cut};
+\end{fig}
+The hollow squares pay for reaching 1. Move one blue square from
+a stack to one at least as tall. The total increases.
+Four surplus units give at most $4\cdot5=20$. Five can give 30.
+So $P\ge5$ and $k\le2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{A bound on whole assignments}{exact example}
+Add back the two known successes. The upper count falls from six
+to four. The observed tie, the flips at 17 and 12 and all positive
+signs attain four.
+\begin{fig}
+\foreach \y/\n/\t/\c in {3.7/6/{Round after relaxation}/secondary,1.65/4/{Pack whole units}/blue}{
+ \node[anchor=west,\c] at (.55,\y+.65) {\t};
+ \foreach \i in {1,...,\n}\fill[\c] (1.25+1.45*\i,\y) circle(4pt);
+ \node[anchor=west,\c] at (1.6+1.45*\n,\y) {$\n/512$};}
+\draw[red,dashed,thick] (9.225,.95)--(9.225,4.65);
+\node[red,above] at (9.225,4.65) {five allowed};
+\foreach \i in {1,...,6}\node at (1.25+1.45*\i,.55) {$\i$};
+\end{fig}
+For a larger sum, fill one stack to its cap before starting the next.
+Here the cap is $11-1=10$. The method bounds the count at any
+width. Intermediate counts can still be impossible, as on plate 5.
+\end{panel}
+\takeaway{The whole-assignment bound proves $p=4/512<1\%$ once the four witnesses are known.}
+
+\plate{8}{THE DECISION}{Same data. Which question can we answer?}
+{The original moment replay uses 256 synthetic blocks. The 144 positive and 112 negative signs give the observed sum $34{,}252{,}743$.}
 \begin{panel}
 \sub{A rule fixed at five percent}{numerical evidence}
 At scale $g=100{,}000$ there are 2,685 occupied final groups.

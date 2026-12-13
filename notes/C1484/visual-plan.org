@@ -1,4 +1,4 @@
-#+title: Six private plates for the paired-decision proof
+#+title: Eight private plates for the paired-decision proof
 
 Proposed working title · Conditional Moment Bounds for Paired Randomization Tests.
 This visual draft explains [[file:2026-12-13-proof.org][the proof record]], with evidence from
@@ -20,7 +20,9 @@ There is no manuscript approval, public alias or landing page.
 5. Slide along the four-site integer kernel. Contrast attainable
    counts with a rounded interval. Show pooling of child histograms
    and the nesting of their bounds. Integer rule and refinement.
-6. Use the exact replay to draw nested probability bars. Change the
+6. Compare seven assignments to a distribution splitting one of them.
+7. Pack four surplus units and compare six and four against five.
+8. Use the exact replay to draw nested probability bars. Change the
    rule while holding the data fixed. Show why a second valid answer
    is undecided. No comparison of elapsed time. Label this example as
    numerical evidence and distinguish proof from the synthetic design.
@@ -33,7 +35,7 @@ recheck the title, evidence registry, URLs, links and announcement.
 Checked the private draft against the proof, including the 413 tie,
 the floor 8/6, the triangle (1,2,4) with barycentric weights
 (1/6,1/2,1/3), and optimal integer count four on the second example.
-The cover and plate 6 display the outward interval from the private
+The original cover and former plate 6 display the outward interval from the private
 replay. Repositioned the cover label to keep it clear of the threshold.
 All seven pages inspected in colour and grayscale. Label audit passed
 on 12 panels. Verified title, byline, numbering and private footer.
@@ -42,3 +44,25 @@ PDF and PNGs. Used =visual_accordion.py= with =convert=, checked
 idempotence and loaded every image in Firefox 157 at 1120 and 390 px.
 All six thumbnail and return paths passed from both initial fold states.
 The eventual public page needs a verified landing link.
+
+* Extend the argument to any cell width
+:PROPERTIES:
+:ID: org:01a26e59-ab40-73cd-93f0-7fd7b41ccb7c
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+
+The [[file:2026-12-13-packing.org][surplus theorem]] calls for two additional plates after the four-site
+calculation. Keep the six previous arguments intact. Let readers see
+why a fractional atom at the largest score can hide a large second
+moment. Then move one surplus unit between two columns to see how
+convexity forces a lower bound on the occupied units. Show both
+upper counts against the one-percent line. Keep the 256-block
+evidence separate and label its original method.
+
+After extending the guide, checked all nine pages in colour and
+grayscale. Corrected the cover reference to plate 8. All sixteen
+labels, metadata, numbering and the private footer checked. The
+two builds reproduce all pages at 180 dpi. Confirmed the regenerated
+accordion is stable under conversion. Firefox 157, 1120 and 390 px,
+both initial fold states, all eight jumps and returns passed. The
+last plate retains the original replay's endpoints.

@@ -15,7 +15,7 @@ typeset:
 	done; \
 	if grep -m 10 -E 'Overfull|Underfull|LaTeX Warning:|Package .* Warning:|Missing character:' "$$tmp/decision.log"; then exit 1; fi; \
 	pdfinfo "$$tmp/decision.pdf" | grep -E '^(Title|Author|Pages):'; \
-	test "$$(pdfinfo "$$tmp/decision.pdf" | awk '/^Pages:/ {print $$2}')" = 7; \
+	test "$$(pdfinfo "$$tmp/decision.pdf" | awk '/^Pages:/ {print $$2}')" = 9; \
 	mkdir "$$tmp/pages"; pdftoppm -r 180 -png "$$tmp/decision.pdf" "$$tmp/pages/page"; \
 	if test "$(ACTION)" = update; then \
 	 mkdir -p pages; cp "$$tmp/decision.pdf" decision.pdf; \
