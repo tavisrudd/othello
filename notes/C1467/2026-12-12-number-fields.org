@@ -1,0 +1,205 @@
+#+title: C1467 — A conic over the ground field decides cofinite access to certificates
+#+date: 2026-12-12
+
+Private theorem draft for review. This addresses the number-field
+question at the end of sym5-griffiths-exceptional for its certificate
+method. It gives a sufficient theorem for the actual Griffiths group.
+No converse for that group is intended.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26d75-1c3e-7597-9262-dbd1826c16eb
+:ADDED: [2026-12-12 Sat 20:32]
+:END:
+
+Fix any number field F. Let j range over F, always using the smallest
+field \(k=\mathbb Q(j)\) to test the following two exceptions.
+
+1. \(k\) contains \(\sqrt{-3}\).
+2. There exist \(t,s\in k\) with
+   \[
+     j=t^3,\qquad (t+6)^2+3s^2=-108.
+   \]
+
+Outside these two loci and finitely many j depending on F, for every
+elliptic curve of that j over a number field, the symmetric-fifth
+summand of the rational codimension-three Griffiths group of its fifth
+power is infinite-dimensional over both \(\overline{\mathbb Q}\)
+and \(\mathbb C\), in the sense of the main theorem of
+sym5-griffiths-exceptional. A single coefficient prime depending only
+on F suffices. For each such j one root w of \(P_j\) supplies certificates
+at degree-one places of \(\mathbb Q(w)\) over a positive-density subset
+of the rational primes. More precisely the set of successful primes
+has positive lower density.
+
+Conversely, outside the finitely many branch and bad parameters, on
+either locus the degree-one certificate route through the roots of
+\(P_j\) has at most finitely many rational primes for each j, even
+allowing the coefficient prime to vary.
+
+Consequently this positive-density route works cofinitely on F
+if and only if the smooth projective conic
+\[
+ \mathcal B:\quad X^2+3Y^2+3Z^2=0
+\]
+has no F-point. Equivalently the quaternion algebra \((-1,-3)\)
+is nonsplit over F. This includes every field with a real place
+and also totally imaginary fields with an odd local degree at 3.
+The excluded j in a field where the conic splits need not be
+exceptions to the conclusion about cycles.
+
+* Why this conic occurs
+:PROPERTIES:
+:ID: org:01a26d75-1c3e-7597-9262-dbd09a8f41f6
+:ADDED: [2026-12-12 Sat 20:32]
+:END:
+
+For \(j\ne0,1728\) the four lines correspond equivariantly to the
+roots of \(P_j\) as in criterion.tex, Lemma 6.1. Let D be the action
+of the absolute Galois group of k on these four lines. Its sign is
+the determinant modulo three, by the projective identification
+\(\mathrm{PGL}_2(\mathbb F_3)=S_4\) and the Weil pairing. Thus D
+contains no odd element exactly in case 1.
+
+Suppose now that D has odd elements. It contains no transposition
+exactly when it is cyclic of order four. Indeed it then contains a
+four-cycle. The order must be 4, 8, 12 or 24. A Sylow two-subgroup
+of S4 contains transpositions and the index-two subgroup is even.
+
+Write \(u=w+9\). The depressed quartic is
+\[
+ u^4-216u^2+(1728-j)u+9j-3888.
+\]
+Each of the three partitions into pairs gives a value z, the square
+of the sum in either pair. Factoring as
+\((u^2-au+b)(u^2+au+c)\), \(z=a^2\), gives the resolvent
+\[
+ z^3-432z^2+(62208-36j)z-(1728-j)^2=0.
+\]
+The three roots are \(t^2+12t+144\) as t runs over the cube roots
+of j. This follows either by substitution or by taking elementary
+symmetric functions. They are nonzero and distinct. Indeed equality
+for two different t would force the third to equal 12. This gives
+an equivariant bijection including the field of definition of each
+individual partition.
+
+A rational partition therefore amounts to \(t\in k\). On its
+dihedral stabilizer the character exchanging its two blocks acts on
+\(\sqrt z\). It coincides with the sign character precisely on the
+cyclic rotation subgroup, in the sense that the equalizer is this
+subgroup. In fact the two four-cycles exchanging the blocks, their
+common square and the identity exhaust the equalizer. On D the two
+characters coincide exactly when \(z=-3s^2\) for some \(s\in k\),
+since the sign cuts out \(k(\sqrt{-3})\). Completing the square
+gives case 2. The homogenization is \(\mathcal B\) after scaling
+the last coordinate by six.
+
+This proves that away from cases 1 and 2 there is a transposition.
+At an unramified prime admitting a degree-one reduction of w, a
+certificate requires an element fixing the line of w with determinant
+−1 modulo three, hence a transposition. Here \(k\subset\mathbb Q(w)\)
+since \(j=J_3(w)\). We may discard the finitely many primes ramified
+in the fixed normal closures. This proves the obstruction, without
+any assumption about the auxiliary prime. Passing to a larger ground
+field to test this obstruction would incorrectly discard some j.
+
+* Positive direction
+:PROPERTIES:
+:ID: org:01a26d75-1c3e-7597-9262-dbcf52127298
+:ADDED: [2026-12-12 Sat 20:32]
+:END:
+
+There are only finitely many subfields k of F. Work over each one
+not containing \(\sqrt{-3}\). The constant field of the original
+sheet closure is \(\mathbb Q(\sqrt{-3})\), so the arithmetic and
+geometric groups over k are unchanged. The [[file:2026-12-12-full-signs.org][full sign theorem]]
+applies verbatim by Faltings over k. Every transposition on the lines
+therefore has a lift giving a local four-cycle, outside finitely many
+j. Fix such a line and write \(K=k(w)=\mathbb Q(w)\).
+
+Choose a prime \(\ell\ge31\), congruent to 7 modulo 12, unramified
+in F and outside the finite set \(P_\eta\) of cofinite.tex. The
+geometric nonvanishing and gonality inputs over the parameter line
+are unchanged. Use the following three base changes explicitly.
+
+- The affine torsor curve has geometric gonality at least ten.
+  Frey's bounded-degree consequence of Faltings, as used in
+  gonality.tex, applies over the fixed number field k. It leaves
+  finitely many torsor points of degree at most four over k.
+  A vanishing specialized class over K gives such a point, since
+  \([K:k]\le4\). We do not bound \([K:\mathbb Q]\) by four.
+- The full cyclotomic determinant over k follows because every
+  nontrivial subfield of the prime cyclotomic field ramifies at
+  \(\ell\). For an elliptic curve over k of invariant j, the subgroup
+  classification and modular genus bounds of largeprimes.tex therefore
+  place all nonsurjective images over the same finite collection of
+  geometrically connected modular curves of genus at least two.
+  Indeed a Galois-stable orbit of level structures modulo a candidate
+  subgroup gives a k-point of its coarse curve. Faltings over k
+  suffices. The finitely many CM j in F can also be omitted. Restrict
+  to K of relative degree at most four and twist to \(R_w\).
+  The index and commutator argument of criterion.tex retains SL2.
+- In the Galois-image criterion the absolute degree bound was used
+  for the determinant index. Here that index is at most four by
+  restriction from k. In fact every determinant is good for this
+  progression of primes, by the split pairs in the
+  [[file:2026-12-12-amplification.org][determinant fibre calculation]]. The full translation argument
+  and the solvable level-nine comparison are unchanged.
+
+Chebotarev over K, discarding higher-degree places and the trace-zero
+set as in criterion.tex, gives positive lower density after projection
+to rational primes. At most \([K:\mathbb Q]\) places lie over a prime.
+The Frobenius sufficient conditions apply over K at these degree-one
+places. The imported certificate theorem of setting.tex permits any
+number field and \(K_v=\mathbb Q_p\). It gives the asserted conclusion
+over both algebraically closed fields. These steps use the original
+paper's geometric and certificate inputs, without effective Vojta or
+the eight-avoider enumeration.
+
+* Sharpness for the method
+:PROPERTIES:
+:ID: org:01a26d75-1c3e-7597-9262-dbced4986f6c
+:ADDED: [2026-12-12 Sat 20:32]
+:END:
+
+A point of the conic at infinity would already give \(\sqrt{-3}\).
+If that square root lies in F there are infinitely many primitive
+elements \(j\) of F, all in case 1. Otherwise an F-point gives a
+rational parametrization over F. The resulting nonconstant rational
+function \(j(u)=t(u)^3\) takes infinitely many values generating F.
+For detail, choose a primitive element a of F and a basis over Q.
+Write u with variable rational coordinates in this basis. For each
+nonidentity embedding relative to a fixed inclusion of F, equality
+of the two conjugate j-values is a proper polynomial condition after
+clearing denominators. The two linear forms giving u and its conjugate
+are independent over the algebraic closure, since the embeddings agree
+on 1 and differ on a. A nonconstant rational function in one variable
+cannot equal one in an independent variable identically. Rational
+tuples avoid finitely many proper closed sets, including poles and
+any finite list of previous values. This proves the claimed infinitude.
+
+Equivalently, with \(\sqrt{-3}\) absent, an affine point says that
+−3 is a norm from \(F(\sqrt{-3})\), or that −1 is a norm since
+3 already is. This is the quaternion splitting criterion. Over
+\(\mathbb Q_3\), −1 is not a norm: in \(x^2+3y^2=-1\) the two
+valuations have opposite parity, forcing integral x and y, then a
+nonsquare reduction modulo three. The same proof works in a local
+extension of odd degree, using odd ramification index and odd residue
+degree (the second term has odd valuation and hence positive
+valuation if the minimum is zero). For example \(\mathbb Q(\sqrt{-2})\)
+has a place of degree one at three by Hensel. It has no real place.
+In contrast \(\mathbb Q(i)\) admits the point \((0:i:1)\).
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d75-1c3d-714c-8690-62f43f491bd2
+:ADDED: [2026-12-12 Sat 20:32]
+:END:
+
+The genus-zero ninth row has an arithmetic boundary. The issue is
+whether its conic has points over the minimal field of the parameter.
+The split case supplies infinitely many genuine obstructions to the
+prime route, while the cofinite cycle theorem there remains open by
+this method. Finiteness and the choice of coefficient prime are
+ineffective. The number-field extension and the comparison with prior
+work still require independent review.
