@@ -1,0 +1,158 @@
+#+title: C1445 · What can a moment calculation tell us about the smaller peak?
+#+date: 2026-12-12
+
+* Decision
+Recommend a short probability paper with the graph-to-sample comparison
+as its main theorem. This is a bounded comparison of eight sources.
+Full text read end to end for this pass: zero. Seven partial readings
+from cached primary texts, one earlier primary check used through its
+internal report. No general priority verdict or change to a public claim.
+
+[[file:2026-12-12-exponential-separation.org][The proof at ac9d0b183]] compares two different experiments. Bias n normal
+observations by the 2m-th power of ordinary sample skewness G. Separately,
+draw a flow-weighted pairing on 2m cubic vertices. Is √n G² above a fixed
+threshold between its two peaks? Does the pairing contain a component
+with more than floor(δm) vertex pairs? Near coexistence the probabilities
+agree up to exponentially small relative error. So do their complements.
+
+Imagine contributions 1 and exp(−ηm). A relative error of 1/m on the sum
+could hide the entire second term. This is why the precision of the
+comparison matters. Distinguish three statements throughout.
+
+1. Matching each event probability to its exact graph counterpart has
+   exponentially small relative error in a sufficiently small fixed
+   neighbourhood of m/√n = c_*.
+2. Replacing the graph counts by the explicit saddle formula costs
+   O(m^(−1/2)) relative error on each side.
+3. Conditional widths are weak Gaussian limits. The correspondence
+   gives no coupling or identification of an extreme sample observation.
+
+* What to attribute
+
+** The separator is known
+Frostig, C. Musco, C. Musco and Sidford [F], Lemma 5.2, give exactly the
+polynomial in the proof after a change of coordinates. Write p_k(x) for
+their integral of (1−u²)^k from 0 to x divided by its integral from 0 to 1.
+In the notation of our separation section, substituting u=2v−1 gives
+
+  P(z) = (1 + p_{r₀−1}(2z−1))/2.
+
+This identity holds on the entire real line. Their Lemma 5.3 estimates
+the sign approximation on the unit interval. The sample variable can
+leave the interval between the centres. Our argument controls the error
+there with a nonnegative polynomial [z(1−z)]^{r₀} for even r₀, and pays
+for the growth of the coefficients after translating to either centre.
+
+Wu and Yang [W] illustrate the classical CDF sandwich by Hermite
+interpolation. Their Proposition 2 bounds Wasserstein distance using
+approximate moments and a k-atomic reference law. Borrow the explanatory
+order from their Example 4. First show what a step majorant does to the
+mass on one side. Only then ask how large a degree the estimates permit.
+
+** What makes the estimates usable here
+This is our reading of the proof. Freeze the component-size rows while
+shifting moment order by k up to a small positive multiple of m. Each
+retained group gives a linear functional. Positivity on arbitrary
+nonnegative polynomials is unnecessary for either functional. Positivity
+belongs to the actual sample law when applying the sandwich. Analytic
+control of the shifted factorial ratios gives exponentially small high
+centred differences for each retained group. Those estimates absorb the
+coefficient growth, while discarded rows have an independent exponential
+gap. Finally shrink the fixed neighbourhood until the smaller graph mass
+dominates both errors exponentially. A leading asymptotic for the total
+moment would lose the information needed at the first step.
+
+** Condensation and tails
+Armendáriz, Grosskinsky and Loulakis [A] study the maximum under a
+constraint on the sum. Theorem 2.3(c) gives a Bernoulli limit at the
+stretched-exponential transition for λ>1/2. Their proof uses two terms
+from Appendix (A.11). They discuss the extra dependence on lower-order
+terms for λ≤1/2. Do not silently use the displayed Bernoulli formula
+for an exponent 2/3 in a tail written exp(−γx^{1−λ}).
+
+Smith [S], equation (54), retains homogeneous and condensed contributions
+in the transition region. The text explicitly discusses the condensed
+term below the critical value. Credit the two competing saddles and
+avoid implying that considering the subdominant term is itself new.
+
+The previous primary check [B] concerns a relative equivalent to a sum of
+tail contributions for independent variables. Its use for the cubic
+Hermite variable is important for an alternative sample argument. Even
+a separate sharp asymptotic on each sample neighbourhood would still
+require comparison with the exact graph events at the claimed precision.
+
+** Counting
+Fernández and Maciá [M] set up positive-radius power series and in
+Theorem 5.1 take coefficient index over power in a compact interior range.
+Borinsky [D], Theorem 32, gives closure and a chain rule for analytic
+composition with factorially divergent series. Janson, Jónsson and
+Stefánsson [J], Theorem 2.4, obtain Poisson fluctuations for the deficit
+from a large vertex degree in a factorially weighted tree. These are
+useful comparisons for the coefficient analysis. The additional
+estimates to exhibit here concern varying n, two retained row groups
+and uniformity over a linearly growing range of shifted moments.
+
+* Evidence
+The following seven entries have depth /partial/. Each link gives the
+arXiv edition read using the shared lit-search PDF text extraction.
+The unversioned arXiv ID is the cache key. SHA-256 follows each entry.
+
+- [F] /partial/ [[https://arxiv.org/abs/1602.06872v1][arXiv:1602.06872 v1]], §5, Lemmas 5.2–5.3 and the preceding construction.
+  9d4428e35c1ff4397df532ead4c60b75e249b690e024e46f4e62b2292f684fa4
+- [W] /partial/ [[https://arxiv.org/abs/1807.07237v2][arXiv:1807.07237 v2]], Proposition 2, opening of Example 4 and opening of the proof of Proposition 2.
+  5cdbd570a75f502971099f1d0a6f888448491f0f95cde8ad4d9909859a20acd7
+- [A] /partial/ [[https://arxiv.org/abs/0912.1793v2][arXiv:0912.1793 v2]], Theorem 2.3, especially (c), start of its proof of (c) and Appendix around (A.11).
+  8a68b0233fbe1624490e1a7c96772204bf82b6343c8c4873b317361c69239c9d
+- [S] /partial/ [[https://arxiv.org/abs/2503.19581v2][arXiv:2503.19581 v2]], discussion around (54).
+  025d81093a629fd212342cf3c386dd909adbbc38cab998118f13c7aac0059347
+- [M] /partial/ [[https://arxiv.org/abs/2201.11746v4][arXiv:2201.11746 v4]], opening definition of the Khinchin family and Theorem 5.1.
+  d2aefe92d21d4a83d8e90ada4c40d4ee7828558ceb5f5b14aed8a23fcd1e1742
+- [D] /partial/ [[https://arxiv.org/abs/1603.01236v4][arXiv:1603.01236 v4]], abstract and Theorem 32.
+  d7745f943eedc0dbc66ffbf7bc38248e611d578f83870ab010e74bc8b9e6a396
+- [J] /partial/ [[https://arxiv.org/abs/1104.2810v1][arXiv:1104.2810 v1]], Theorem 2.4.
+  a89ae34ecec102a0b88377c0f1202f451982c622aaca73fc6e768a234f7bd4dc
+- [B] /secondary only/ in this pass. Borovkov and Mogul’skii,
+  [[https://doi.org/10.1007/s11202-006-0110-x][translation DOI]], via [[file:2026-12-12-bm-input.md][the earlier C1445 primary check]] (partial, items 1–2
+  and conclusion). That check used the Russian original at pp. 1218–19,
+  1221–26 including Theorem 2.2 (2.11), not the translation. Its report
+  records the MathNet URL, image checks and SHA-256
+  10f59f61ac161d471738d855a0ceed99ac8e8753ffe4c283b5a50e0661ec84fa.
+
+* Search boundary
+Web search, 12 December 2026. Counts are returned title lines per query,
+including duplicate listings, mirrors and noisy PDF headings. Screened
+208 title lines with selective snippets. Promoted results suggesting a
+moment-to-event inequality, a polynomial step construction or two-phase
+asymptotics. Also followed the leads on divergent series and allocations
+from the prior [[file:2026-12-12-skewness-window-comparison.md][comparison]]. Did not enumerate citing sets. No MathSciNet,
+Google Scholar or zbMATH coverage. Exact finite-sample recurrence and
+non-English high-moment literature need a deeper check before a priority
+claim. The selected arXiv texts were accessible. No inference from
+unseen editions or search misses. No priority language proposed.
+
+#+begin_example
+- 19  "sample skewness" high moments asymptotics normal sample condensation large deviations moments Mulholland
+- 20  "sample skewness" "moments" connected cubic graphs moments Gaussian distribution graph pairing asymptotics
+- 16  "high moments" condensation transition "sums" Gaussian big jump high powers exact asymptotics
+- 16  recovering mixture weights "moments" separated clusters polynomial approximation exponential error moment problem
+- 18  "sample skewness" "large deviations" normal skewness statistic outliers Geary Mulholland
+- 19  zero range condensation criticality stretched exponential sums two terms conditional mass Armendariz Grosskinsky Loulakis local Nagaev
+- 20  polynomial approximation sign function incomplete beta polynomial two intervals Hermite approximation step function binomial majority
+- 18  "moment" separated "Hermite interpolation" discrete distributions moments CDF Chebyshev Markov Stieltjes Wu Yang
+- 10  site:arxiv.org Wu Yang optimal estimation Gaussian mixtures denoised method moments Hermite interpolation
+- 19  "sample skewness" "moments" high order normal distribution Fisher Geary Mulholland exact recursion graph enumeration
+- 15  "condensation" high moments moments large deviations stretched exponential high order moments sums Gaussian exceptional terms two saddle points
+- 18  "condensation" "relative error" large deviations sums big jump stretched exponential critical local estimates two contributions
+#+end_example
+
+* Mystery ledger · ej + tt
+- Settled for attribution. The beta polynomial is an affine rescaling
+  of [F]. Credit that construction and the older sandwich method.
+- Settled for exposition. The transfer is much sharper than the explicit
+  saddle evaluation. Keep two error columns, even in the abstract.
+- Open. Could the same estimates apply to several peaks? A useful test
+  would ask for row-wise centred differences and an exponential remainder
+  before imposing a specific graph law. Keep this outside the paper.
+- Open. A large component in a pairing need not explain how the sample
+  realizes skewness. Identifying a single exceptional observation would
+  require a joint estimate for the sample maximum.
