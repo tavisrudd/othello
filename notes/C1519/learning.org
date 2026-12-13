@@ -1,0 +1,166 @@
+#+title: C1519 · Fixed-support ridge learning and prediction maps · 13 December 2026
+
+Zero of four primary sources read at full text. Four partial reads from
+cached PDFs via their extracted text. Positive comparisons only. No
+priority verdict, citation census or general conclusion about distillation.
+
+* What to credit
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06ff6ca24f27
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Separate three questions in [[file:brief.org][the candidate brief]]. Which predictions count
+as agreement? How do validation targets enter feature selection? What
+guarantees that a single feature suffices? The precedents below give
+concrete answers to parts of the first two. The proposed theorem to
+compare is the joint strict-improvement equivalence under an append-only
+PSD budget with one shared support and ridge parameter. A direction
+need only improve both losses. It need not attain both optima.
+
+** A prediction metric already measures agreement across tasks
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06fe15f942aa
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Boix-Adserà, Lawrence, Stepaniants and Rigollet,
+[[https://arxiv.org/abs/2210.06545v1][GULP]], partial. Read §2 normalization and Definition 1, the appendix
+passage taking the supremum in the proof of Lemma 1 and the plug-in
+identity (5). Cache arXiv:2210.06545, v1, 12 October 2022.
+SHA-256 d7ed22e492baedf943d07e70541f6e4128420b92eaf68b01d6c1667aea63726f.
+
+Equation (5) sums squared differences of ridge-adjusted similarities
+over sample pairs, divided by n². My translation for their supplied
+centered, normalized coordinates X uses Σ̂=XᵀX/n. The adjusted matrix
+divided by n equals X(XᵀX+nλI)⁻¹Xᵀ. Thus the squared plug-in expression
+is precisely squared Frobenius distance between ridge smoothers with
+support also serving as queries, W=I and penalty nλ. Re-normalizing
+the student after each feature addition can change the effective
+penalty. Cite this formula for the common-design comparison. In C1519
+the matrices may be rectangular, and multiplication by W selects and
+weights the label tasks. Minimizing that distance alongside observed
+validation loss imposes a second requirement.
+
+Caution from my reading of v1. Definition 1 takes one scalar response
+function of unit-or-smaller L² norm. Its supremum gives the operator
+norm. At the step taking the supremum in the Lemma 1 proof, maximizing
+separately for each input can give a larger answer. Check on independent
+fair signs x₁,x₂ with features x₁ and x₂. These are centered orthonormal
+unit features. The predictor difference is the difference of their
+orthogonal projections divided by 1+λ. The squared operator norm is
+1/(1+λ)². The squared pairwise average in (5) on the uniform four
+points is 2/(1+λ)². Use (5) directly. No claim about corrections or
+other versions.
+
+** A practical validation baseline already refits weighted feature groups
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06fdf3e3a5b8
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Dupré la Tour, Eickenberg, Nunez-Elizalde and Gallant,
+[[https://doi.org/10.1016/j.neuroimage.2022.119728][Feature-space selection with banded ridge regression]], partial.
+NeuroImage 264, 119728 (2022), author manuscript available in PMC
+2 January 2023. Read §§4.5–4.6 around (16)–(17) and (19), and Fig. 8
+caption on manuscript p. 45. Cache 10.1016/j.neuroimage.2022.119728.
+SHA-256 621d8e7cd7e48f8a4c901cb1bbeb4175262ebca74fb0946619d5117b66d7efbb.
+
+They use a training Gram matrix per feature space and the corresponding
+validation cross-kernel. They compare random search on mixtures with
+gradient descent on log weight ratios using implicit differentiation.
+Validation losses can be averaged over splits.
+
+My comparison for one split fixes the base weight and the ridge penalty
+and treats every dictionary column as a separate feature group. The
+resulting weighted Gram update is U diag(θ) Uᵀ. Zero weights are boundary
+limits of the log parametrization. C1519 also allows correlated weights.
+One new feature Uv contributes UvvᵀUᵀ, possibly mixing every column.
+For a clean control give both methods the same base, split, cap,
+validation targets and teacher labels. Compare the best single column,
+diagonal mixtures and unrestricted one-feature directions. Report
+both losses and whether both strictly fell. A failure of local
+hyperparameter optimization cannot certify infeasibility. Multiple
+splits generally change the support Gram and the change of variables.
+
+** Convex kernel learning by eliminating the ridge fit
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06fc75bde48e
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Cortes, Mohri and Rostamizadeh,
+[[https://arxiv.org/abs/1203.0550v3][Algorithms for Learning Kernels Based on Centered Alignment]],
+partial. Read the one-stage KRR elimination and Schur complement
+passage around (9). Cache arXiv:1203.0550, v3, 29 April 2024.
+SHA-256 cf0aebfa45c3da38f83e79f98434ae2395ada60bfdbafdc56641d0b65d1dddd7.
+
+In (9) the inverse contributes yᵀ(Kμ+I)⁻¹y to a convex program over
+nonnegative mixture weights with an alignment term and a quadratic
+penalty. They exhibit the matrix-fractional epigraph by Schur complement.
+Credit this precedent for convexity after eliminating a ridge solution.
+My distinction is that a validation cross-kernel also varies with the
+mixture. Convexity of the displayed scalar training expression alone
+does not imply convexity of arbitrary held-out losses. The candidate
+[[file:../C1518/astra.org][change of coordinates]] makes the entire fixed-support prediction map
+affine in M while preserving rank and translating the cap exactly.
+Even the diagonal constraint on the original Θ need not be diagonal
+in M when dictionary columns interact on the support.
+
+** Adding one column at a time
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06fb89829b6f
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Stražar and Curk, [[https://arxiv.org/abs/1601.04366v2][Learning the kernel matrix by predictive low-rank approximations]],
+partial. Read §2.4 initialization and pivot updates, §3.4 opening
+ridge augmentation lemma and §4.1 comparison protocol through the
+validation split. Cache arXiv:1601.04366, v2, 9 May 2016.
+SHA-256 dbd85d15ceb2d2e70b072cac8513cd0054e35cb7551078a08d1996a8484fbe1e.
+
+Their mklaren procedure selects a kernel and pivot at each iteration,
+adding a column from an incomplete Cholesky decomposition. The combined
+rank budget controls the number of steps. Their §4.1 protocol fits
+on 60% and selects regularization on 20%. Credit supervised greedy
+column construction under a rank budget. My comparison concerns the
+quantifiers. A greedy pivot is a choice from a decomposition, whereas
+the C1519 test asks about existence across all dictionary combinations
+after refitting, simultaneously for validation and teacher agreement.
+
+* Search and limits
+:PROPERTIES:
+:ID: org:01a26feb-ea20-74cf-9d79-06fa49b4d95c
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Web search on 13 December 2026. First up to seven title and URL rows
+per short response, duplicates and separate PDF page hits included.
+Counts below are inspected rows, not result totals. Other hits screened
+at abstract/metadata only. Chose four with explicit comparison formulas
+or protocols. No forward or backward graph census. The initial
+eScholarship PDF URL returned empty bytes. The cached author manuscript
+came from the ResearchHub-hosted copy of the UC Berkeley deposit.
+No comparison of implementations or tests of unseen tasks. The searches
+on transferring adaptation behavior yielded a comparison formula worth
+checking directly. They leave task-distribution and meta-learning
+coverage incomplete.
+
+#+begin_example
+7  "kernel ridge regression" "validation loss" convex optimization learning kernel matrix optimization features
+7  "kernel ridge" "distillation" kernel regression operator transfer student dataset distillation few shot predictive distributions
+7  site:arxiv.org "kernel" "ridge regression" "validation" learn kernel matrix convex bilevel learning hyperparameters multiple kernel learning
+6  site:arxiv.org prediction distance ridge maps all labels representation metric GULP "ridge regression"
+7  site:arxiv.org "distill" "adaptation" meta-learning function matching multiple tasks MAML ridge regression few shot knowledge distillation
+7  site:arxiv.org GULP prediction distance representations kernel regression metric
+7  "kernel ridge regression" "kernel learning" convex prediction matrix regularization resolvent hat matrix semi-definite programming Lanckriet Argyriou
+7  "ridge regression" "banded" hypergradient validation set kernel weights Gallant arxiv
+7  kernel learning "rank-one kernels" infinite feature learning least squares gradient optimization Argyriou convex single kernel
+7  ridge regression "kernel matrix" convex hull kernels validation loss gradient kernel matrix learning Lanckriet learning the kernel matrix SDP least squares
+7  "feature-space selection" ridge 10.1016 Neuroimage DuPre hypergradient banded DOI
+7  "Learning the Kernel Matrix with Semidefinite Programming" doi:10.1162 Lanckriet 2004
+7  site:arxiv.org "multiple kernel learning" "ridge regression" convex kernel alignment Cortes Mohri optimization
+0  site:dl.acm.org "Learning the Kernel Matrix with Semidefinite Programming" 10.5555 27-72
+7  site:arxiv.org kernel learning "convex" "kernel ridge regression" convex combinations kernels kernel learning Cortes Mohri regularization alignment 2012
+4  site:arxiv.org "Algorithms for Learning Kernels Based on Centered Alignment" Cortes 2012
+#+end_example
