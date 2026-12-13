@@ -1,0 +1,102 @@
+#+title: radial-moment-inversion · local release and guide extension
+#+date: 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27135-dc41-75b6-8fd5-a4074aa16a76
+:ADDED: [2026-12-13 Sun 14:01]
+:END:
+
+The [[file:../C1511/2026-12-13-review.org][assembled review and corrected manuscript at 735689386]]
+passed after the [[file:2026-12-13-approximation-export.org][first export batch]]. Tavis requested all ready
+papers. Carry the [[file:../C1501/brief.org][approved inverse-problem scope]] and C1511
+mathematical and literary dispositions forward. Only the mandatory
+disclosure was inserted in the manuscript. Removing that input
+recovers the exact reviewed master. The nine included proof and
+bibliography files are unchanged. PDF text through the mathematical
+conclusion matches the reviewed copy after whitespace normalization.
+
+The original eight plates explain the three-step case. See
+[[file:visual-radial/plan.org][the extended plate plan and review]] and [[file:visual-radial/extension.tex][the additional arguments]].
+An independent mathematical check and a fresh Astra retelling
+covered the added plates. The reader distinguished finite candidate
+counts from unique recovery, a fixed adversarial input from the
+list-dependent alternative, and bounded readings from individual
+observations. Applied all three retelling comments. Fixed the cover
+break before moments, retained the relative-neighborhood hypothesis
+on plate 10 and gave the density lower bound connecting squared
+error and chi-square on plate 11. The final graph separates the two
+slopes from their labels. The README distinguishes threshold one
+for the guide from one half for the manuscript.
+
+* Authority, public files and replay
+:PROPERTIES:
+:ID: org:01a27135-dc41-75b6-8fd5-a40688ca23b2
+:ADDED: [2026-12-13 Sun 14:01]
+:END:
+
+Source =6ec56f8e37a2b732c838d57a333426b34adea23c= includes the package
+e74176dcb, registry, portfolio entry, abstract and guide.
+The allowlist has 34 paths. Include .zenodo.json, LICENSE, README.md,
+flake.nix and flake.lock, Makefile, main.tex, main.pdf, disclosure.tex,
+and the TeX sources coordinates, fold, upper, uniform, inverse,
+settings, adaptive, sampling and radial-refs. Under visual_proof
+include Makefile, radial.tex, extension.tex, radial.pdf and the
+twelve 180 dpi pages from page-01.png to page-12.png. The exporter
+supplies .gitignore, PROVENANCE.md and export-manifest.json.
+No verification manifest or Lean dependency. No private record.
+
+Compared the disclosure with skewness-k3 byte for byte and both
+forms with the sym5-griffiths-density README word for word. Checked
+metadata, README mathematics, process language and all relative guide
+targets. The phrase fixed before sampling concerns a quantifier.
+Ran make check and make -C visual_proof check in the authority and
+clean standalone repository. Both rebuilt the 19-page paper,
+12-page guide and all PNGs without changes. Rendered the guide in
+color and grayscale. Inspected the new sheets, titles, numbering,
+link annotations, labels, graph and footers. The standard accordion
+generator and checker passed. Firefox at 1120 and 390 pixels loaded
+all images, opened every plate from both fold states and returned
+to the thumbnails. Each guide page links to the intended repository.
+
+The guarded export-paper-repos.py plan and audit found zero issues.
+Materialized a new local repository at
+=~/src/math-papers/radial-moment-inversion= and verified all
+37 tracked files before and after replay. All 34 authority paths
+match the local export. Commit =1425aa91fb898857562a93c51e37899d0c27e366=
+is the direct target of lightweight unsigned tag =v0.1.0=.
+SSH-form origin checked locally. Clean before and after checks.
+No remote writes or SSH sessions.
+
+- Export content SHA-256 =55d53d5cd6b1044222599a87ed81a724122b4b20e96a9028791ee5512537b073=.
+- main.pdf SHA-256 =073c243b8ca7603f2c6a970ce52e7ecc9b5b31d0f4c277f49e847f04ef387106=.
+- visual_proof/radial.pdf SHA-256 =da6c597c8d027c5972c2fc8b2a9481afc6fe5f1145516809e48ec9dc33f25c9e=.
+
+* Portfolio and destination status
+:PROPERTIES:
+:ID: org:01a27135-dc41-75b6-8fd5-a40502da152d
+:ADDED: [2026-12-13 Sun 14:01]
+:END:
+
+The local math-papers-summary commit
+=ae0a7a2b19c8cdab62d3460913b621d6470f63f3= matches the authority
+byte for byte outside Git. Checked the random walks placement
+and link in the rendered Mermaid map. check_summary.py --refresh
+and its read-only check passed with 61 manuscripts in 57 active
+repositories and nine areas. All 57 registered source blob comparisons
+pass. The existing two gated repositories stay out of scope.
+
+On 13 December the coordinating session independently queried
+=https://zenodo.org/api/records= with
+=q=metadata.related_identifiers.identifier:*<repository>*= and
+=size=5=. HTTP 200, zero hits for attention-subset-cost,
+ordered-reconstruction, private-multisampling and radial-moment-inversion.
+The control secant-hyperplane-defects gave one result, concept
+10.5281/zenodo.22556906. Use the repository substring since exact
+URL phrases can miss a /tree/v* suffix. This search supports no new
+badges. No new deposit is claimed.
+
+Two checks of github.com/tavisrudd/radial-moment-inversion gave
+HTTP 404. As for the three new papers in the preceding batch,
+recheck landing pages before public distribution. Tavis retains
+repository creation, pushes, releases and DOI decisions.
