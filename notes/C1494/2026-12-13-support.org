@@ -21,7 +21,7 @@ support and weights jointly, with exact real arithmetic allowed.
 The cost is the number of positive entries. The error is the
 supremum of $\|A_\rho-A_\nu\|_2$ on the query ball.
 
-Write $M_p=\binom{h+p}h$. For exact equality of all output derivatives
+For a nonnegative integer p write $M_p=\binom{h+p}h$. For exact equality of all output derivatives
 of total order at most $p\ge0$ at zero, including the value, the
 worst minimum cost is
 \[
@@ -191,8 +191,9 @@ forces every selected group node and the anchor to be represented.
 Here only the queries $u_\beta$ were used. The lower bound therefore
 survives even if the compressor knows that finite query set in advance.
 
-For tied values use the simplex lattice at degree p with equal masses,
-truncating or copying as before. The uniform output estimate integrates
+For tied values use the simplex lattice at degree p with equal total
+masses on the distinct selected nodes. Truncate to N or add
+identical copies by splitting those masses as before. The uniform output estimate integrates
 on the segment from zero to each query to give
 $|\log Z_\rho-\log Z_\nu|\le B\varepsilon$. Both logarithms lie
 in $[-B,B]$, so $|Z_\rho-Z_\nu|\le Be^B\varepsilon$. Formula (4)
@@ -224,8 +225,8 @@ to zero. This proves both cases of (1).
 :END:
 
 The extra scalar moment rows in a direct match of numerators and
-denominator disappear when the target is their ratio. The first
-derivative test and the finite-query lower obstruction explain the
+denominator disappear when the target is their ratio. The exact
+derivative constraints through p and the finite-query lower obstruction explain the
 same leading factor d. The tied model has a single potential even
 when the output has h coordinates. The constants in the lower tests
 depend on dimension and logit budget. This theorem gives no

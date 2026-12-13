@@ -74,3 +74,16 @@ G makes M/D arbitrarily large with two rows. [[file:2026-12-13-ratio.org][The re
 has exact maximum r(r+1)/2 at fixed row count. Shared roots permit
 multiplicities 1 through r without forced cancellation. General
 configurations, measured cost and prior-work clearance remain open.
+
+** Optimizing the actual support · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26eb0-52cb-720e-938b-a61459df7bdb
+:ADDED: [2026-12-13 Sun 02:16]
+:END:
+
+- [[file:2026-12-13-support.org][Exact output derivatives and uniform subset costs]] · [[file:astra-support.org][independent review]].
+  Accepted. Stated the integer degree, the aggregation of identical
+  copies and the full derivative order. The earlier feature result
+  answers a different question. The new lower bound quantifies over
+  every reweighting of the best chosen original subset. The tied
+  argument uses whole line segments in query space.
