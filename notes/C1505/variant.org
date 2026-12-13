@@ -1,0 +1,123 @@
+#+title: C1505 · Smaller integral values and a wider tolerance
+#+date: 2026-12-13
+
+* Replacement parameters
+:PROPERTIES:
+:ID: org:01a26f06-407b-775a-b70d-707f43356b48
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+Use the seven unit masses and the arrival, eviction and output rules
+of [[file:unit.org][the unit game]]. Replace its special vector by a cyclic permutation
+of \(c=(5,-4,0)\), use \(|u|\le\log(5/4)\), and divide all vectors,
+including the three standard basis labels, by eight. All values have
+norm below one. Within each input the largest distance is
+\(\sqrt{50}/8<1\). Use Euclidean tolerance \(1/1600\). In fact the
+conclusions hold throughout \([1/1600,1/1500]\).
+
+Fix the displayed orientation and work in units before division by
+eight. It suffices to prove the upper bound at tolerance \(1/200\)
+and the obstruction at \(2/375\). Set \(r=5/4\),
+\(t=e^u+e^{-u}\in[2,41/20]\) and \(h=81/40\), the midpoint.
+Write \(\mathbf1=(1,1,1)\). The target is
+\[
+             A(t)=\frac{c+t\mathbf1}{1+3t}.
+\]
+
+* Keep either optional label
+:PROPERTIES:
+:ID: org:01a26f06-407b-775a-b70d-707e0c17946a
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+Give each prefix sign the indicated weight and the special token
+the final weight. The table uses unnormalized weights.
+\[
+\begin{array}{c|rrrr}
+             & e_0&e_1&e_2&c\\ \hline
+ \text{omit 0}&0&9&5&5+h\\
+ \text{omit 1}&9&0&4&4-h
+\end{array}
+\]
+The two normalizers are \(D_0=5+h+14t\) and \(D_1=4-h+13t\).
+Their numerators are \((5+h-t)c+5t\mathbf1\) and
+\((4-h+t)c+4t\mathbf1\). Subtracting A gives opposite signs
+with the respective error norms
+\[
+ \frac{t|t-h|\,\|3c-\mathbf1\|}{(1+3t)D_j}
+ \le\frac{2\sqrt{366}}{40\cdot7(30-h)}
+ <\frac1{200}.
+\]
+Indeed \(D_0>D_1\), and \(t/((1+3t)D_1)\) decreases here since
+its derivative has numerator \(4-h-39t^2\). The last comparison
+uses \(2\sqrt{366}<39\) and \(40\cdot7(30-h)=7833\).
+
+* Compare the two endpoints directly
+:PROPERTIES:
+:ID: org:01a26f06-407b-775a-b70d-707dfc53c57d
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+Normalize the summary weights at zero. Let w be the special weight.
+At zero the second coordinate of the target is \(-2/7\), and every
+prefix value has nonnegative second coordinate. Thus
+\[
+         w\ge(2/7-2/375)/4>7/100 .
+\]
+The following contrast bound avoids estimating the two normalizers
+separately. Use a nonnegative test on the tokens that vanishes at c.
+If only one key sign contributes to the test, reflect u if necessary
+to make it positive. Write m for the total summary mass at key −1.
+If the test is nonzero, its readings at the two endpoints are
+\[
+ B_+=\frac{K}{1-w-m+w/r+m/r^2},\qquad
+ B_-=\frac{K}{1-w-m+wr+mr^2}
+\]
+for some \(K>0\). Hence
+\[
+ \frac{B_+-B_-}{B_++B_-}
+ =\frac{w(r-r^{-1})+m(r^2-r^{-2})}
+        {2(1-w)+w(r+r^{-1})+m(r^2+r^{-2}-2)}
+ \ge \frac{w(r-r^{-1})}{2(1-w)+w(r+r^{-1})}
+ \ge w\frac9{41}>\frac{63}{4100}.
+\]
+Adding m increases the numerator faster than the denominator,
+and the fraction at m=0 is below one.
+
+Now take \(f(x)=x_2\) and \(g(x)=4x_0+5x_1\). Both vanish at c
+and have disjoint prefix supports. The output difference has
+coordinate sum zero. Projecting the test vectors off \(\mathbf1\)
+therefore gives Lipschitz constants \(\sqrt{2/3}\) and \(\sqrt{14}\).
+At either endpoint the target readings for f and g/9 coincide at
+\(41/143\). Each test after this normalization has Lipschitz constant
+at most \(\sqrt{2/3}\). Thus both readings must be positive. Two
+numbers in \([a-b,a+b]\), with \(a>b>0\), have absolute contrast
+at most \(b/a\), by monotonicity in the larger and smaller numbers.
+Here this bound is
+\[
+       \frac{2}{375}\sqrt{\frac23}\,\frac{143}{41}
+       <\frac{63}{4100},
+\]
+since \(\sqrt{2/3}<9/11\) and \(2\cdot9\cdot13\cdot100<63\cdot375\).
+Both key signs are therefore required for both tests.
+
+* Consequence
+:PROPERTIES:
+:ID: org:01a26f06-407b-775a-b70d-707cec859e13
+:ADDED: [2026-12-13 Sun 03:50]
+:END:
+
+Every successful summary needs the special token, both tokens of
+label 2, and one prefix token of each sign among labels 0 and 1.
+The table gives both ways to omit a whole optional label. Thus the
+same order argument as in the unit game applies verbatim. Five
+slots suffice in hindsight and four never suffice. With the special
+token last, deterministic success needs six slots. Five slots give
+exact worst-case success 2/3 by discarding a uniform label. Under
+uniform random order independent of the ending, only the last arrival
+of the special token forces a prefix eviction before the ending is
+known. That event has probability 1/7. Conditional on it the first
+prefix label is uniform and can supply the discarded label. For any
+policy, averaging over endings on this event gives success at most
+2/3, so the exact worst-case success is 20/21. These statements
+use original tokens and arbitrary nonnegative summary weights.
