@@ -58,6 +58,7 @@
 - [2026-12-13 Sun 14:55] [[file:../C1547/index.org][C1547]] — Exact through five requests. Astra accepted with minor clarifications addressed. Linked pooling, correlated-error controls and synthetic inspection handoff.
 - [2026-12-13 Sun 15:06] [[file:../C1539/index.org][C1539]] — Schedule and return windows reviewed. Direct algorithms share the underlying graph methods.
 - [2026-12-13 Sun 16:22] [[file:../C1512/index.org][C1512]] — Two batches at all precisions. Paper and guide checked and exported locally at v0.1.0.
+- [2026-12-13 Sun 16:38] [[file:../C1514/index.org][C1514]] — Reviewed paper and visual guide verified in the local mirror. Release remains with Tavis.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

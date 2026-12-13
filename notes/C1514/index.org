@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1514
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 16:23]
   Note: Check the grouped width gap, price accounting and shared-failure witnesses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 16:38]
+  Note: Reviewed paper and visual guide verified in the local mirror. Release remains with Tavis.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -40,10 +44,15 @@ Which minimum-cost family still spans after losing a whole purchased subspace?
 
 [[file:../../papers/surviving-block-loss/main.pdf][surviving-block-loss]] · [[file:../../papers/surviving-block-loss/visual_proof/width.pdf][Visual guide]] · [[file:review.org][Claim ledger, reviews and export]].
 
-* TODO Develop surviving-block-loss for shared failures
+* DONE Develop surviving-block-loss for shared failures
 :PROPERTIES:
 :ID: org:01a26fd0-9a87-7019-a267-1e8999b57d9a
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 16:38] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 [[file:algorithm.org][Optimizer audit]] · [[file:equality.org][Equality cases]] · [[file:visual.org][Plate checks]] · [[file:controls.org][Rack swap and direct controls for Opus]].

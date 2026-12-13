@@ -184,3 +184,16 @@ breaks. No theorem changes or unresolved review issues.
   No speed claim. No implementation in this work.
 - Reviewed the main discovery track. These were directed questions.
   No unrelated observation to append.
+
+* Local handoff
+:PROPERTIES:
+:ID: org:01a271c5-9dfb-704d-94d3-8f3bb94ca660
+:ADDED: [2026-12-13 Sun 16:38]
+:END:
+
+Standalone ~/src/math-papers/surviving-block-loss at a6740dd6,
+main and local v0.1.0 identical. Compared all 32 source files
+byte for byte. Verified the 35-file manifest before and after
+rebuilding the paper, guide and images in the clean mirror.
+Content SHA-256 2c4be5579a6773e8015c138f9ce6d6e9c758a8026b22cea68b376e1f11cb0bff.
+GitHub origin configured locally. No network publication.

@@ -16,9 +16,8 @@ that can change a decision across several papers or demos. Weigh
 the likely benefit and chance of a solid proof against the cost
 of checking it. Re-rank when evidence changes or a blocker clears.
 
-1. [[file:../C1514/index.org][C1514 · surviving-block-loss]] — test when shared costs change the repair choice.
-2. [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
-3. Conditional · [[file:../C1546/index.org][C1546 certified coverage]] · [[file:../C1541/index.org][C1541 stochastic gate]] · [[file:../C1513/index.org][C1513 aggregate access]] · [[file:../C1519/index.org][C1519 independent teacher]].
+1. [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
+2. Conditional · [[file:../C1546/index.org][C1546 certified coverage]] · [[file:../C1541/index.org][C1541 stochastic gate]] · [[file:../C1513/index.org][C1513 aggregate access]] · [[file:../C1519/index.org][C1519 independent teacher]].
 
 * Coordinate the next Ergodis release
 
