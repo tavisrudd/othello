@@ -1,0 +1,142 @@
+#+title: C1491 · Fable referee report on adaptive precision and the retention example · 13 December 2026
+
+* Cold referee report
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857fc909b10d
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+I reviewed [[file:2026-12-13-adaptive.org][adaptive precision]] at =be7284347= and [[file:example.org][the example]] at
+=475e969f5=, consulting [[file:proof.org][the fixed-design proof]] for the imported model,
+indistinguishability argument and high-lag construction. This section
+records the assessment sent before reading the brief or prior review.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857e48a1995b
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+For approximation theorists and deterministic information complexity
+readers, the question is whether picking noisy Hausdorff moments
+sequentially decreases the worst-case sum of log precisions. The note
+proves a uniform terminal obstruction Ω((TL/p)²) for p≤T/2 even on one
+exact path and a sharp fixed-ε full-horizon order (T/p)²+log(2+log T).
+A preselected probability dominates every path-dependent signed
+perturbation used in the proof. Monotone level search on geometric
+lags replaces the fixed early-lag log T term by log log T. The
+retention example illustrates how nonuniform radii can outperform an
+equal allocation at larger total cost.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857d31493d04
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+The common center is the key substantive contribution. It closes the
+quantifier gap left by fixed-design indistinguishability. The separation
+concerns deterministic worst-case precision with arbitrary adversarial
+real answers and uncharged indices. It gives no matching variable-ε
+early-lag result, sampling theorem or general coding result. Priority
+is outside this assessment.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857c6a388cfe
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+The Plancherel terms 35/256 and 55/512 and bound √(125π/1024)<0.62
+check. The factor b-sum is ≤4q+4q. The inversion constants before
+rounding are (1.25+85)/π and 1.25/π. Integrating the envelope costs
+≤0.62+100β+2β², covered by the quadratic Taylor lower bound on M.
+Damping uses 4q/k≤4ρ and every repeated query remains admissible.
+At L=log 10 the target lower bound is >0.122, and the ratio to ε
+increases.
+
+The finite packing tree handles nearly free queries since δ≥1/2 has
+one reply. Each noisy binary search needs only the final two witnesses,
+independently of earlier inconsistent replies. Grid rounding and gaps
+give 3η even with a sentinel. The imported high-lag proof’s
+16A≤p/h≤32A, exponent bound and approximation and noise margins suffice.
+The maximum of the lower bounds gives the stated rate.
+
+In the retention example, the six-node cosine witness, signs, mass,
+exact risk, AM–GM bound and numerical totals all check. The endpoint
+weights are essential for orthogonality. Saturation against C₅ gives
+unit total variation, so doubling each Jordan part produces a law.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857b814fd3dd
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+The initial statement and short explanation of the quantifier issue
+orient the reader well. The envelope computation is dense but
+independently checkable. The retention example properly separates a
+local reading from the uniform adversarial midpoint.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-857a251bb3f7
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+None.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-85792076b4f7
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+1. Explicitly state p,T,j are integers, B uses natural logs and
+   outputs need not form a moment sequence.
+2. Parenthesize the product over I so damping is visibly applied once
+   even for I empty.
+3. In the example say common positive integer.
+4. Distinguish the local threshold flag from the accuracy flag.
+   Integrating u(u−1/2)²(u−1/4)²≥0 gives
+   c₅≥(3/2)c₄−(13/16)c₃+(3/16)c₂−c₁/64≥1951/131072>1/80 at the
+   stated readings under equal 11-bit measurement. This certifies
+   keeping even though P’s interval straddles the threshold and
+   uniform accuracy fails.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-85787408436b
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Accept after minor clarification as a mathematical note accompanying
+proof.org. The main claims survive scrutiny and the remaining
+suggestions affect presentation and usefulness only.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e6a-7024-71c0-be84-8577e6128d87
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+I compared the cold report with the [[file:index.org][card]], [[file:brief.org][editorial brief]] and
+[[file:astra-review.org][Astra’s fixed-design review]]. The intended optimal recovery audience
+and the separation of input precision, working precision, output modes
+and sampling agree with my reading. The adaptive result needs its own
+model statement. In particular the fixed-design harmonic lower bound
+cannot be imported into an adaptive transcript. Astra’s shared-grid
+upper estimate transfers because the algorithm can always buy that
+same set of high-lag observations first. The adaptive model charges
+repeated requests again, which is harmless for the stated sum bound.
+
+The retention comparison serves the card’s applied question for one
+prescribed measurement set. Its local certificate does not optimize
+the allocation over all predictors. At =e9cb8574a= I verified that
+the adaptive statement and product resolve comments 1–2 and that the
+example includes the positive scaling restriction and the 11-bit
+one-sided certificate from comments 3–4.
+
+I accept the private mathematical notes. The review covers neither
+the visual argument nor a prospective manuscript. Novelty, approval
+and a cold review of any assembled paper remain separate.
