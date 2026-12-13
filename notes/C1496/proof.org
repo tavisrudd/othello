@@ -29,6 +29,12 @@ on any mixture-dependent covariance. One known gain sign, or the full
 law through third moments, resolves orientation. Part G states the
 precise pair ambiguity.
 
+For finite-sample fitting supply any valid positive lower bound γ.
+Population identifiability needs only nonzero gains, since any two
+candidate models have a common positive lower bound. See the
+[[file:opus.org][worked controls]] for a mixture where two relations vanish and two
+others share a magnitude despite opposite signs.
+
 Here is one conservative finite-sample version. For N observations and
 0<α<1 set
 \[
@@ -50,6 +56,15 @@ event if also t≤10^{-8}γ³, using the third moments in G. These bounds
 use exact optimization and arithmetic. They are existence bounds, with
 no claim that the constants, matching cost or numerical tolerances are
 practical. Part H gives matching small-gain powers for fixed confidence.
+
+Use a fixed ordering to resolve choices, including template matches
+and tree edges. For nonunique convex minima take the minimizer of
+smallest Euclidean norm. Return a failure symbol if a required step
+is undefined, no verified match exists, signs are inconsistent, the
+scale is nonpositive or a requested triple orientation ties. Count
+failure as error. On the event proved below all required steps
+succeed. If no absolute orientation is requested, report the two
+sign-related raw channel estimates.
 
 * B. Template inputs and two useful squares
 :PROPERTIES:
