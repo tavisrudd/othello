@@ -17,7 +17,11 @@ This prices the loss of guaranteed joint overlap relative to
 knowing the distribution. The upper bound is the [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][empirical control]].
 The lower bound improves the [[file:2026-12-13-gap.org][finite-difference argument]] by using
 positivity of the deficit below the privacy cap. It also implies
-the [[file:2026-12-13-block.org][threshold]] directly by ignoring extra input observations.
+the [[file:2026-12-13-block.org][threshold]] directly. Pad a bounded-ratio subsequence to
+⌊C'N⌋ observations for a fixed larger C'≥2 by ignoring the extra
+data. The empirical bound supplies the other implication and gives
+\(c_1=\sqrt{(k-1)/2}\) since C/(C−1)≤2. Neither row rigidity
+nor the high-order derivative bound is needed here.
 
 * Choose a band before averaging over data
 :PROPERTIES:
@@ -40,7 +44,20 @@ and integrated in affine p have bounds O(e)+o(1).
 
 Indeed on E_p the cap test slack is ag−min(P_p,M_p), and
 outside it is P_p−min(P_p,M_p). The last bound uses the floor.
-The constants depend only on k,L after fixing D and direction b
+Explicitly, write x for the floor mass and x_* for the optimal
+crossing. For \(s=L v_d r^d/V\), the averaged floor and cap
+tests give \(x_*-e/s-o(1)\le x\le x_*+e+o(1)\).
+Thus in normalized Fisher volume on the trimmed interior, with
+sums understood over strings, the two bounds are
+\[
+ \int [ag(E_p)+P_p(E_p^c)-\operatorname{ov}(P_p,M_p)]d\pi
+ \le (1+s)e+o(1),\qquad
+ \int\sum_y (M_p-g-P_p)_+(y)d\pi\le (1+1/s)e+o(1).
+\]
+The first follows by averaging the ball test at its crossing
+radius, the second by subtracting the floor and using its o(1)
+average overlap. Restricting to D and its translates costs only
+a bounded density factor. The constants depend only on k,L after fixing D and direction b
 once for k. All o(1) terms take N to infinity at fixed C,h.
 
 * A positive deficit cannot turn on abruptly

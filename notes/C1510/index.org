@@ -158,3 +158,8 @@ the boundary and credit Xie and Barron for the coding penalty.
 Applied the index-set and order-of-limits clarifications. The
 [[file:2026-12-13-sharp-gap.org][positive deficit argument]] supersedes the power bound and gives
 the preferred proof. The exact fixed-ratio profile remains open.
+Fresh Astra accepted the sharp rate at f4f7a8c75 with minor
+clarifications. Stated both slack bounds locally, distinguished
+the exponential from the error, made padding explicit and gave
+the empirical upper constant. This proof bypasses rigidity.
+Keep rigidity as an independent structural result.
