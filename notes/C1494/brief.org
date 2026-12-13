@@ -23,7 +23,7 @@ attention reader show once how center reweighting changes stored logits.
 Principal claim C2–C3. How far apart can two normalized outputs be if
 positive sums preserve all mixed polynomial features? The sharp uniform
 factor multiplying the value diameter is the best relative approximation
-error for exp over the permitted logit interval. Sharpness is over
+error for exp over the permitted interval of incremental logits. Sharpness is over
 admissible matches. A method optimizing the choice of subset could
 beat the worst such match. The hardest step is transferring a signed
 optimality certificate into two positive laws with matching features.

@@ -60,7 +60,7 @@ overstate this calculation.
 For [[file:~/src/ergodis-private/notes/C1680/index.org][Ergodis C1680]] keep the supplied 72-token scalar-key control.
 Its script uses keys i/71−1/2, i=0,...,71, center zero, uniform masses,
 two coordinates in [−1,1] sampled in sevenths with seed 887, and p=5.
-C1 gives 18 features. On |u|≤1, B=1/2, D≤2√2. If those moments match
+C1 gives 18 features. On |u|≤1, B=1/2, D≤2√2 in Euclidean norm. If those moments match
 exactly, C4 gives
 \[
  \|A-\widetilde A\|\le\frac{2\sqrt2\,e}{32\cdot64\cdot720}
@@ -80,7 +80,7 @@ independent of any reported grid maximum.
   evaluation. Test an intentionally rounded subset via C4, stating
   denominator and vector numerator residuals separately. Include inputs
   just inside and outside the certified ball and out-of-plane deviations
-  with a provable logit range. Record refusals separately from errors.
+  with a provable range of the missed increments. Record refusals separately from errors.
 - Compare full attention as reference, unweighted selection, positive
   reweighting and C1647 on matched head inputs. Equalize stored bytes
   including weights, projection, center and fallback. Use independently

@@ -1,0 +1,126 @@
+#+title: C1494 · The largest derivative degree per likelihood root
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26e7f-1a78-76ac-89b9-a574b4f681a2
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Use [[file:degree.org::*C · Parallel arithmetic rows][the parallel rows of C]] with $r\ge2$, independent gaps
+$1,b_1,\ldots,b_{r-1}$ over the rationals, $b_0=0$, and positive
+coefficients on the specified supports. Write D for the derivative
+degree, M for the degree of the likelihood projection retaining the
+row proportions and the first offset mean. Then
+\[
+                  D\le \binom{r+1}{2}M .
+\]
+The factor is attained even for full rows of the same length with
+strictly positive coefficients. For two rows this is the factor
+three proved in [[file:fable-degree.org][Fable's calibration]], which motivated the question.
+[[file:controls.org::*G · Unbounded separation on the same two rows][Example G]] already makes M/D unbounded for r=2. Neither degree
+determines the number of tokens required for approximate attention.
+
+* The loss at a root
+:PROPERTIES:
+:ID: org:01a26e7f-1a78-76ac-89b9-a573b8531aa6
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+For generic row shares $u_j$ summing to one, the remaining likelihood
+coordinate is $\sum u_j z P_j'(z)/P_j(z)$. At each distinct root of
+$\prod P_j$ it has one simple pole. The leading coefficient there is
+the nonzero root times the share-weighted multiplicity, nonzero for
+generic shares. There is no pole at infinity. Thus M counts these
+distinct roots. Given z away from the poles, row multipliers are
+recovered projectively from $u_j/P_j(z)$. The gcd-one assumption on
+offsets ensures that z itself is a parameter of the torus, since
+within-row ratios recover its indicated powers. This is the rational
+map argument of G with r shares.
+
+At a root ζ denote the r multiplicities, sorted with zeros included,
+by $m_1\le\cdots\le m_r$. The local functions $z^{b_j}P_j(z)$ have
+these orders in some order. Their adapted vanishing sequence
+$v_1<\cdots<v_r$ satisfies $v_i\ge m_i$. Indeed the final $r-i+1$
+given functions of order at least $m_i$ are independent and lie in
+the corresponding filtration subspace. By [[file:degree.org::*D · How much a common root costs][the local formula D]],
+\[
+ \operatorname{ord}_\zeta G
+ =\sum_i(v_i-i)_+\ \ge\ \sum_i m_i-\binom{r+1}{2}.
+\]
+Summing over the M roots and using $D=\sum\deg P_j-\deg G$ proves
+the bound.
+
+Equality requires every listed root to occur in every row and the
+r multiplicities there to be pairwise distinct. In fact equality
+in the estimate forces $v_i=m_i$ and $v_i\ge i$ for all i. Conversely
+distinct positive orders give this vanishing sequence without any
+cancellation, so the local bound is exact. It remains to prevent
+losses away from these roots.
+
+* A full positive construction
+:PROPERTIES:
+:ID: org:01a26e7f-1a78-76ac-89b9-a5726ef6d747
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Take r distinct positive rational numbers $c_1,\ldots,c_r$. Form
+each $P_j$ by multiplying $(1+c_l z)^{m_{jl}}$ over l, where the
+rows of the matrix m are cyclic rotations of $1,2,\ldots,r$.
+Each column also contains each exponent once. All coefficients are
+positive on full rows of degree $\binom{r+1}{2}$. The joint root
+count M is r and the local losses there are zero.
+
+Here is a way to prevent any further losses. Regard $b_1,\ldots,b_{r-1}$
+as indeterminates. Let W be the determinant with derivative rows
+$0,\ldots,r-1$ in C. Its highest homogeneous part in the b variables
+is
+\[
+ \left(\prod_j P_j(z)\right)\prod_{i<j}(b_j-b_i).
+\]
+This follows by taking the highest possible shift power in each
+row of the determinant. The expression remains nonzero with $b_0=0$.
+Over the field $\mathbb C(z)$ the product in b has no repeated
+linear factor. A repeated nonconstant factor of W in b would thus
+give a repeated factor of its highest part, which is impossible.
+A repeated factor depending on z alone must divide $\prod P_j$
+by the displayed coefficient. By unique factorization and Gauss's
+lemma, W as a polynomial in z over the rational function field of
+the shifts has no repeated root outside those fixed roots. Indeed any
+repeated positive-degree irreducible factor in z lifts to a repeated
+primitive factor of the joint polynomial, and the fields have
+characteristic zero.
+
+Specialize to real shifts algebraically independent over the rationals
+in $(0,1)$. The conclusion persists. All coefficients are rational
+polynomials in the shifts, and after removing the fixed root powers
+the residual discriminant and leading coefficient are nonzero over
+the rational function field. One may equally use any specialization
+outside these zero sets satisfying rational independence with 1.
+If the residual is constant its discriminant condition is unnecessary.
+
+At any point away from the fixed roots and zero, a common zero of
+the maximal minors would force both W and $\theta W$ to vanish,
+where $\theta=z\,d/dz$. To see this, apply θ to the determinant.
+The row derivatives replace a row by the next, except for the
+column shift contributions whose sum is $-(\sum b_j)W$ by
+multilinearity in columns. All row replacements but the final
+one have a repeated row. The surviving replacement is another
+maximal minor. Thus any extra loss needs a repeated root of W,
+already excluded. The endpoint determinants in C exclude zero and
+infinity. This proves sharpness.
+
+* Two rows with named coefficients
+:PROPERTIES:
+:ID: org:01a26e7f-1a78-76ac-89b9-a571f9350f12
+:ADDED: [2026-12-13 Sun 01:22]
+:END:
+
+Fable's example takes $P=(1+z)(1+2z)^2$,
+$Q=(1+z)^2(1+2z)$, $b=1/\sqrt2$. The determinant W equals
+\[
+ (1+z)^2(1+2z)^2[b+(3b-1)z+2bz^2].
+\]
+The bracket has values 1 and 1/2 at the two fixed roots and
+discriminant $b^2-6b+1\ne0$. The orders at either fixed root are
+1 and 2. Hence $D=6,M=2$. This verifies the factor three without
+a generic specialization.

@@ -39,6 +39,8 @@ and diagonal scaling is invertible. Thus any nonzero solution multiplies
 P(zX),Q(zX) by the same Laurent polynomial. Its Newton polytope must
 be {0}, since product polytopes add by taking extreme terms in generic
 directions and the supports cannot enlarge. The kernel is a line.
+Extending a field preserves matrix rank, since each minor is zero
+over the extension exactly when it was zero over the original field.
 Ratios of its coordinates are defined over the jet field and recover
 the stated monomials up to known constants.
 
@@ -175,7 +177,8 @@ max(0,v−a)−max(0,v−b) in v for a<b. This gives the lower bound.
 Choose kⱼ=min(vⱼ,j), strictly increasing. Factor the leading power
 (z−ζ)^{vⱼ} and leading coefficient out of each column and (z−ζ)^{−kᵢ}
 out of each row. At ζ the remaining matrix entries are falling factorials
-(vⱼ)_{kᵢ}, interpreted as zero when kᵢ>vⱼ. The prefix where kⱼ=vⱼ
+(vⱼ)_{kᵢ}, interpreted as zero when kᵢ>vⱼ. Since vⱼ−j is nondecreasing this begins with a prefix where kⱼ=vⱼ.
+That prefix
 has triangular leading block with nonzero diagonal and zeros below.
 On the remaining indices j≥a one has kⱼ=j. Factor (vⱼ)_a out of
 each remaining column there. The rest is the Vandermonde in vⱼ−a
@@ -230,7 +233,8 @@ For example the d family in E always has order two and degree two
 but even the number of logits varies. In several dimensions a single
 direction only sees projected logits. An open set of full tied vector
 responses determines the analytic partition function up to scale and
-hence the measure by a separating direction through the origin.
+hence the measure by a direction through the origin separating the union
+of the two candidate supports.
 
 Untied scalar values (0,1,0,1) and equal masses at (0,1,b,b+1)
 cancel the common factor 1+exp(bt). Even every derivative misses b.

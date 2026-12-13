@@ -10,7 +10,7 @@ All calculations below are analytic. No runtime or priority inference.
 :ADDED: [2026-12-13 Sun 01:03]
 :END:
 For arbitrary real vector values vᵢ of diameter D choose a center q₀ and
-a fixed query subspace E of dimension h. Absorb q₀ into normalized
+a fixed query subspace E of dimension h in Euclidean key geometry. Absorb q₀ into normalized
 weights ρᵢ proportional to pᵢ exp(q₀·kᵢ), pᵢ>0. At q₀+u, u∈E, use
 xᵢ=proj_E kᵢ minus any common shift. The output is
 \[
@@ -22,7 +22,7 @@ allows zero weights. A deployment evaluating full logits would multiply
 the original weights by νᵢ/ρᵢ on the retained set. Just deleting tokens
 changes the model.
 
-Match the expectations under ρ and ν of all x^α(1,v), |α|≤p, p≥0.
+Match the expectations under ρ and ν of all x^α(1,v), |α|≤p, p an integer ≥0.
 The feature matrix has rank c≤C=(1+dim v) binomial(h+p,p). A support
 of size at most c suffices. While retained columns are dependent, choose
 a real dependence. Its entries sum to zero by the constant row. Subtract
@@ -37,7 +37,8 @@ open sets. Evaluation vectors of all monomials span the full polynomial
 dual on any open set, since a polynomial vanishing there is zero. Choose
 a basis of nodes and at each choose affinely independent values. The
 tensor product columns are independent. Arbitrary smaller subsets work
-and small perturbations allow distinct keys. When N>C add distinct
+and for h≥1 small perturbations allow distinct projected keys.
+At h=0 the values alone supply the affine basis. When N>C add
 columns and choose positive weights avoiding the finite union of affine
 spans of fewer than C columns, each of dimension ≤C−2 in the affine
 hull of dimension C−1. Its relative interior is attained by positive
@@ -52,7 +53,8 @@ This saving need not hold for values containing key components outside E.
 :ID: org:01a26e6d-b0eb-7451-abb6-f543d7e7bb32
 :ADDED: [2026-12-13 Sun 01:03]
 :END:
-Let B≥0 bound half the logit range at an allowed query. Subtract the
+Let B≥0 bound half the range of the *increments* u·xᵢ at an allowed
+query, after absorbing q₀ into ρ. Subtract the
 midpoint so the scalar arguments tᵢ lie in [−B,B]. Each tᵢ is affine
 in xᵢ for fixed u, so C1 still matches powers and their value products.
 For a region ||u||≤R and ||xᵢ||≤K one can take B=RK. An alternative
@@ -128,7 +130,7 @@ projected keys with different values are allowed here.
 :ID: org:01a26e6d-b0eb-7451-abb6-f54135128310
 :ADDED: [2026-12-13 Sun 01:03]
 :END:
-Interpolate exp at the p+1 roots of the scaled Chebyshev polynomial of
+For B=0 use C2 directly. For B>0 interpolate exp at the p+1 roots of the scaled Chebyshev polynomial of
 the first kind. On [−B,B] their monic node product has sup norm
 B^{p+1}/2^p from cos((p+1)θ) and its leading coefficient. By applying
 Rolle repeatedly to the interpolation error minus a multiple of that
@@ -181,3 +183,10 @@ second. Both match their mean and the gap at u=1 is tanh B. The best
 constant P=1/cosh B reaches that relative error at both endpoints.
 The mixture in C3 gives the subset version. This example also shows why
 a common mean cannot guarantee accuracy far from the query center.
+
+The [[file:astra-compression.org][independent reader]] gave an explicit warning about full logits.
+Take B=log 2 and the C3 mixture with τ=1/4 in C5, k=x, q₀=−1,
+u=1 and original masses proportional to ρᵢ exp(xᵢ). Centering recovers
+ρ. At q=q₀+u=0 all full logits coincide, but the incremental logits
+differ and the gap is (3/4)tanh(log 2)=9/20. Substituting the range
+at the full query into C2 would wrongly give zero.
