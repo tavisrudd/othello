@@ -57,3 +57,9 @@ a precise comparison task. Withhold performance and priority claims.
 - [[file:2026-12-13-noise.org][Exact finite test, extremal laws and exponential precision in the last band]].
   Private proof for independent assessment. This concerns all laws
   on a compact power interval with deterministic raw moment errors.
+- [[file:2026-12-13-onset.org][Exact analytic predictor]] · [[file:2026-12-13-ties.org][all-band coefficient]]
+  · [[file:2026-12-13-selection.org][least active powers, exact even at ties]].
+- [[file:2026-12-13-half-cycle.org][First useful degree]] · [[file:opus.org][vibration recorder and matched controls]].
+- [[file:brief.org][Charter, five referee dispositions, proof route and guide plan]].
+  Scope awaits author approval. Use the selection result in place
+  of the intermediate convex minimization argument.

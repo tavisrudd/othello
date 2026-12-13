@@ -6,7 +6,8 @@
 :ADDED: [2026-12-13 Sun 00:53]
 :END:
 
-Take $0<T\le\pi$, a law on $[0,1]$, known total mass, and raw
+In [[file:2026-12-13-noise.org][the finite-time model]] predict $\int\cos(t\sqrt x)\,d\mu(x)$ in
+supremum norm on $|t|\le T$. Write $N=K-1$. Take $0<T\le\pi$, a law on $[0,1]$, known total mass, and raw
 moments through degree $N\ge1$ each observed within δ. Write
 $f(x)=\cos(T\sqrt x)$ and $a=1-f(1)$. Let u in $(0,1)$ be the unique
 solution of $f'(u)=-a$. Put $b=\min(1,\max(u,2\delta))$ and
@@ -28,7 +29,9 @@ positive powers the radius $R_N$ satisfies
 Thus even an arbitrarily long finite list of additional powers with
 the same absolute accuracy is useless for reducing this worst radius
 once $\delta\ge u/4$. Conversely at smaller δ a sufficiently high
-degree strictly improves it. This statement compares a prefix to its
+degree strictly improves it. The first useful degree is the smallest
+integer $N\ge2$ with $u^N<u-4\delta$. Equality gives no gain.
+This statement compares a prefix to its
 first moment alone. It does not order successive strict improvements.
 
 * Proof

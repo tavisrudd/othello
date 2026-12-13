@@ -1,0 +1,196 @@
+#+title: C1488 · Predicting a Cosine Response from Inexact Power Moments
+
+* Charter for author decision
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64cfc573a938
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Tavis Rudd. Proposed alias =cosine-moment-recovery=. No baseline
+manuscript or PDF. Private preparation only. Title, split, venue
+and public scope await approval. The primary audience is optimal
+recovery and approximation theorists in a mathematical analysis
+journal. Assume probability on compact sets, interpolation, elementary
+convexity and the implicit function theorem. For a numerical analyst
+explain the distinction between worst error over all compatible laws
+and the error of one quadrature rule for a given law. For Opus use
+[[file:opus.org][the normalized vibration example and controls]] with physical units.
+
+Lead with the threshold and the exact local predictor. Proposed label
+=thm:active-powers=. At a critical vector of deterministic raw moment
+errors, which powers permit a first improvement over predicting zero?
+The least active subset suffices on a one-sided neighborhood. The
+radius drops quadratically and the extremal pair is unique there.
+The difficult step is that unused measurements may be just as tight.
+The ordered slopes and alternating-label test keep them compatible.
+
+1. Open on two measured numbers compatible with opposite responses.
+   At time T only the alternating peaks can support such spectra.
+   [[file:2026-12-13-noise.org][Threshold, finite criterion and last-band scale]].
+2. Put a box around each parity hull. Separate or exhibit a common
+   measurement. Reduce the strict certificate to J sparse powers.
+   Give a finite feasibility formulation before the enumeration.
+3. Follow the peaks of the corrected cosine. Invert the selected
+   interpolation matrix and normalize its signed weights. State
+   the resulting predictor and its exact error together. Use
+   [[file:2026-12-13-onset.org][the analytic argument]] first for consecutive powers.
+4. When choices tie, use [[file:2026-12-13-selection.org][the signed slope ordering]] and the strict
+   signs from [[file:2026-12-13-ties.org][the all-band derivation]]. The moving weights and
+   the predictor attain the same bound. Keep the alternative
+   convex-hull derivation private unless a broader loss needs it.
+5. Quantify the last band at fixed relative position. Separate
+   the large-N precision asymptotic from the local expansion at fixed
+   N. Close with [[file:2026-12-13-half-cycle.org][the exact half-cycle test for an extra degree]].
+6. Keep the applied case in the guide. Move the [[file:../C1453/2026-12-12-finite-time.md][C1453 quadrature band]]
+   and first-missed moment to a supporting section or separate note
+   if they obscure selection. Preserve the sharp common endpoint
+   and its counterexample. Scope this choice with the author.
+
+Protect the error box, known mass, sign parity, rank versus exponent,
+one-sided hypotheses and explicit failure under an altered error set.
+The proof applies to all probability laws. A known family, an
+empirical sampling distribution or floating point implementation
+requires separate analysis. No priority, timing or global continuation
+claim. Preserve mandatory author blocks verbatim at drafting.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64cecf8e8aef
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+The [[file:../C1453/2026-12-12-approximation-audit.md][C1453 access and passage ledger]] gives versions, hashes, statements
+and depth. The following five precedents are partial reads. These
+writing decisions are provisional. A direct audit of active power
+selection, sharp thresholds and the onset result remains open.
+
+- A, Han, Jiao and Mukherjee, Lemma 5.5 and §6.4. Put the adversarial
+  probability pair next to the uniform approximation certificate.
+- B, Ettehad and Foucart, (42)–(48). Separate the error model and
+  estimator class before forming the coefficient penalty. Credit
+  the optimal recovery framework.
+- C, Dette and Schorning, Lemma 2.1 and definitions. Specify which
+  moments are fixed and whether an endpoint counts before speaking
+  of principal representations.
+- H, Wąsowicz, Proposition 12. Give the derivative sign on the
+  whole support for the common quadrature inequalities. A sign
+  change needs a counterexample for sharpness.
+- D, de Vega, Schollwöck and Wolf, (19)–(20) and (34)–(36).
+  Introduce physical time and bandwidth together. Keep the finite
+  spectral response distinct from a claim about the full dynamics.
+
+* Findings and disposition
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64cd38f84ac8
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [[file:astra-review.org][Astra on 78a92493e and the C1453 inputs]]. Accept. At 399800387
+  clarified contraction, the mass convention, midpoint realizability
+  and finite termination. Kept the counterexample with a different
+  basis. At early rank loss use the recovered support polynomial.
+- [[file:astra-onset.org][Astra on 156bf4fc8]]. Accept. At d66a67d6f distinguished the
+  subcritical continuation from the actual supercritical constant,
+  renamed the normalization step and proved endpoint pair uniqueness.
+- [[file:fable-ties.org][Fable on 001a7b933]]. Accept. Made the derivative one-sided and
+  specified the restricted signed functional. The finite binomial
+  and exponent-raising argument removes the need for a mixture.
+- [[file:astra-selection.org][Astra on 0cf80687f]]. Accept. At 7d41d804e made the selected
+  cost, predictor and exact radius explicit. This reader checked
+  the stronger selection argument independently.
+- [[file:astra-half.org][Astra on 2617be142]]. Accept. Stated the target and the first
+  useful degree with strict inequality. The end of the simple
+  analytic formula and the first gain from another power differ.
+- These are independent technical reviews. Any assembled manuscript
+  needs a fresh mathematical and literary review, calibration and
+  validation. The Jacobi calculations remain in C1453.
+
+* Guide plan
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64cc781e3fda
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+Whole proposed selection result with exact examples. Seven plates.
+1. Put the frequency atoms above the time traces. Mark a common
+   pair of noisy readings and the +1 and −1 split at one millisecond.
+2. In moment space slide the endpoint mixture along the diagonal.
+   A square first touches the diagonal. Adding a third coordinate
+   moves the first contact. Read the sharp tolerances in raw units.
+3. Alternate at squares of integers. Draw the even and odd hulls and
+   the sign interpolant. Distinguish a general imported separation
+   step from the explicit three-site certificate.
+4. Move the peaks of the residual. Verify normalization and the
+   upper and lower certificates in the tied singleton case. Depict
+   the wrong degree with an explicit violated first moment.
+5. Use the exact binomial pairing and a sparse exponent move to
+   show the two strict sign inferences behind the all-band theorem.
+6. Distinguish the exact local formula, the quadratic limit and the
+   separate final-band precision scale. Avoid plotting an unproved
+   validity range for the general local expansion.
+7. Show the chord, tangent and the half-cycle example. Explain why
+   even more powers at the stated tolerance cannot help. Conclude
+   with the change in task if one knows the generating family.
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64cb744b9b5e
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26e69-909f-74b9-9ace-64ca2e8d1a4b
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a26e69-909e-7224-9784-4264985ac061
+:ADDED: [2026-12-13 Sun 00:59]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
