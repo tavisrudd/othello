@@ -88,3 +88,41 @@ No priority assessment.
   integral bound on shifted lines precedes the mesh estimate. Give
   the strip and contour mass first here and isolate the pole term
   before pricing truncation. SHA-256 =378ed15ee9b822bc222dac0e90cacf689d56cc21be7710bbce715dd1e6d2324b=.
+
+* Revised proposal after the finite theorem · 13 December
+:PROPERTIES:
+:ID: org:01a26ef3-dac1-773b-bc10-42206eac6830
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+Keep the same owner and audience. Offer a two-part paper on the
+cost of prescribing measurement accuracy. Tavis has yet to approve
+this extension or split. Prefer a single treatment if the two proof
+routes remain navigable. Keep the complete [[file:comparison.org][positive comparisons]]
+with this proposal. In particular acknowledge the fixed noiseless
+linear benchmark via the corrected change of variables at 8c4436f31.
+
+1. Lead with [[file:finite/visual_proof/finite.pdf][two readings and the limiting lower value]].
+   The problem is estimation on a whole interval. Explain that
+   each lower witness may depend on its target and slack.
+2. Use [[file:cone.org][the matrix test]] for feasibility and the distinction between
+   closure and attainable data. Put [[file:rule.org][the supporting-plane derivative]]
+   at the center of the finite argument. One plane gives both
+   bounds on the prediction error. One prescribed transcript then
+   fixes the list no matter how the policy chooses its sites or
+   tolerances. Highlight the need for unrestricted scale.
+3. Keep the [[file:balance.org][contour construction]] as an independent check or appendix.
+   The new proof gives an explicit rule without a second analytic
+   continuation. Credit pertinent interpolation and optimal recovery
+   results before any originality claim. The prior sample passage
+   in comparison.org describes positive data at a different class
+   of evaluation sites.
+4. Continue with the original asymptotic placement map. The finite
+   theorem transfers an adaptive policy to a fixed list. It does
+   not itself give the Fourier lower bound, endpoint cost or
+   constructive grid. Keep the transcript used for each argument
+   explicit. The precision proof uses the exact reference values.
+5. Distinguish an optimal linear predictor for one known list from
+   optimal choice of the list. Omit any automatic claim of adapted
+   savings, computational complexity for matrix optimization or
+   runtime on an actual integral.

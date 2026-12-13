@@ -234,3 +234,34 @@ formulae and figure bodies excluded rose from 1742 to 1752. Final PDF
 SHA-256 =def995052a25f7ba6a23226672de809d7cea689ba53dcfe91786f4fceba91b52=.
 No outstanding guide issue or changed mathematical claim. The review
 does not constitute approval for a paper or release.
+
+* Finite supplement · review disposition and mystery ledger
+:PROPERTIES:
+:ID: org:01a26ef3-daab-71ac-8763-08ed8a1e7a4c
+:ADDED: [2026-12-13 Sun 03:30]
+:END:
+
+- [[file:balance.org][B1–B3]] at 2c87cf06f · [[file:astra-balance.org][Astra]]. The common replies are legal
+  for both competitors. Uniqueness of permissible replies is not
+  needed. The competitors depend on the target.
+- [[file:cone.org][C1–C4]] at 22b155e1d · [[file:astra-cone.org][Astra]]. Included the explicit connection
+  between the balanced ratio and the box optimum, and the formula
+  for checking a supporting inequality.
+- [[file:rule.org][R1–R3]] at 1293250a5 · [[file:astra-rule.org][Astra]]. Clarified the policy class and
+  the one input valid for all queries. Added the kernel calculation
+  for the endpoint that no genuine measure attains, at cf66bb505.
+- [[file:finite/visual_proof/finite.pdf][Six plates]] · [[file:finite/astra-guide.org][Astra]] · [[file:finite/guide.org][validation and dispositions]]. The explicit
+  two-atom sequence gives an independent proof of approach to the
+  endpoint. The adjusted labels and arithmetic appear at de6339486.
+
+The ej and tt pass explains why asymptotic arguments against adaptive
+policies were successful. The finite experiment already has a common
+worst branch, even with individual accuracies. The exact reference
+transcript in the precision proof and the scaled transcript in the
+finite proof serve distinct purposes. The reciprocal-cone argument
+settles the linearity question. The endpoint example explains why
+one needs a supremum. Efficient design of the best list and any
+benefit from randomization or a prescribed total mass remain outside
+this proof. The [[file:comparison.org][source record]] corrects the endpoint transformation
+and distinguishes the fixed noiseless benchmark. No priority verdict.
+No unrelated discovery to transfer.

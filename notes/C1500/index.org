@@ -60,3 +60,8 @@ checkable example for Ergodis C1684. Require independent review.
 - [[file:brief.org][Proposed editorial brief]] · [[file:guide.org][Supplemental visual plan]] · [[file:README.md][Private reader route]] · [[file:visual_proof/precision.pdf][Nine-plate guide]].
 - [[file:astra-guide.org][Independent guide retelling]] · [[file:2026-12-13-disposition.org::*Independent guide retelling and disposition][Changes and final validation]].
 - [[file:2026-12-13-disposition.org][Technical dispositions, scope, guide QA, checklist and mystery ledger]].
+- [[file:comparison.org][Earlier results and exact noiseless comparison]] · corrected map at 8c4436f31.
+- [[file:finite/visual_proof/finite.pdf][Start with the finite six-plate proof]] · [[file:finite/README.md][navigation]] · [[file:rule.org][optimal linear predictor]]
+  · [[file:cone.org][data cone]] · [[file:balance.org][independent construction]] · [[file:2026-12-13-disposition.org::*Finite supplement · review disposition and mystery ledger][finite reviews and evidence]].
+  [[file:brief.org::*Revised proposal after the finite theorem · 13 December][Revised proposal]] awaits approval. Opus can compare the
+  [[file:rule.org::*Two measurements for Opus][two-reading example]] with the separate 64-reading illustration.
