@@ -1,0 +1,242 @@
+#+title: Independent referee report on balanced spectral measurements
+#+date: 2026-12-12
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dcab5c3e4b2
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+I reviewed only §3, lines 79–100 of
+=notes/C1474/2026-12-12-outward-applications.org= at =c41320438=.
+All local theorem references below use that revision.
+
+One random list of labelled half-sets works simultaneously for every
+signing of the given order. With high probability the resulting fourth
+traces form a code of constant relative distance on switching classes
+modulo negation. This turns a complete-data inverse into a robust
+measurement bound with quadratically many observations at fixed confidence.
+The shorter design has an exhaustive decoder. The separate polynomial-time
+construction uses quartically many draws in expectation and assumes clean
+data. I found no counterexample to either guarantee.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc92aa7bf39
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+The useful observation is that the unknown aligned family can be dense
+on four-sets while the logarithm of the number of candidates is only
+quadratic. Slice distance makes this saving available under a strict
+cardinality constraint on every query. The result should interest readers
+of discrete inverse problems. It concerns labelled, unnormalised spectral
+moments of sign matrices. It supplies neither a general inverse for real
+matrices nor an efficient robust decoder at the shorter length.
+
+The closest overlap I found is more direct than [J]. Amireddy, Behera,
+Paraashar, Srinivasan and Sudan, [[https://arxiv.org/pdf/2411.07374][Low Degree Local Correction Over the Boolean Cube]],
+Lemma 5.1.6, pp. 52–53, give the finite support count below by the same
+adjacent exchange induction. Amireddy, Behera, Srinivasan and Sudan,
+[[https://drops.dagstuhl.de/storage/00lipics/lipics-vol334-icalp2025/html/LIPIcs.ICALP.2025.11/LIPIcs.ICALP.2025.11.html][A Near-Optimal Polynomial Distance Lemma over Boolean Slices]], ICALP 2025,
+Lemma 2, explicitly record the balanced bound. Their Theorem 1 improves it
+for low degree. I checked these passages. Cite them at line 87 and frame
+the contribution around the measurement model and simultaneous recovery.
+
+For comparison I checked the abstracts of [[https://arxiv.org/abs/1001.0405][H]], [[https://arxiv.org/abs/1706.03987][J]] and [[https://arxiv.org/abs/1703.00539][U]] only. H measures
+complexity by hyperedge count, J treats one Johnson eigenspace with a
+threshold depending on weight and degree, and U learns a determinantal
+process from samples. None of those abstract statements directly yields
+the guarantee here. This is a scope comparison without a priority verdict.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc8335bcf45
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+** Imported results and their applicability
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc7873bd16e
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+In =papers/conference-cut-spectra/conference_cut_spectra.tex=, lines
+398–442 and 482–490, the exchange theorem and collective inverse concern
+conference matrices. The extension to all signings needs two separate
+checks.
+
+1. Put \(A=S[Y]\). Closed walks of length four using two, three and four
+   vertices contribute \(d(d-1)\), \(12\binom d3\) and eight times the
+   sum of the three cycle products per four-set, respectively. Those
+   three products multiply to one. Their sum is 3 or −1, hence
+   \[
+   T_Y=\operatorname{tr} A^4=B_d+32c(Y),\qquad
+   B_d=d(d-1)+12\binom d3-8\binom d4.
+   \]
+   Absolute eigenvalues suffice. For a conference matrix only, put
+   \(q=n-1\). The imported exchange eigenvalues \(1-\alpha_i^2/q\)
+   give \(\operatorname{tr}H_Y^2=d-2d(d-1)/q+T_Y/q^2\).
+   This also establishes the offset needed for rounding.
+
+2. A cycle product is the product of the two triangle signs across a
+   diagonal. Thus alignment means all four triangle signs agree.
+   Triangle signs multiply to one on each four-set, precisely the
+   two-graph hypothesis of =thm:aligned-faithfulness= in
+   =papers/clebsch-passages/sections/05-conference-operator.tex=,
+   lines 787–925. Its first assertion applies to all two-graphs on at
+   least seven points. The anchor argument uses a monochromatic triple
+   among six neighbours. Its pair tests leave at worst a swap of distinct
+   balanced cuts, which a third outside vertex resolves. These steps
+   require no conference identity. Switching the edges at a root to +1
+   then reads every other edge from its rooted triangle. Complementing
+   all triangle bits corresponds to negation followed by switching.
+   Both operations preserve the measurements. One trusted triangle
+   product suffices to fix the residual bit. Any sign-sensitive calibration
+   distinguishing the two choices would do.
+
+** Independently checked deductions
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc63cbc472b
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Full column rank can be seen without further imports. Let weights on
+\(r\)-sets sum to zero inside every half, \(0\le r\le d\). Subtract the
+two sums obtained by adjoining \(i\) or \(j\) to a common \((d-1)\)-set
+avoiding both. Induction on the smaller middle slice makes every
+difference \(a_{U+i}-a_{U+j}\) zero for \(|U|=r-1\). Connectivity makes
+the weights constant, and \(\binom dr\ne0\) over the reals forces zero.
+The case \(r=0\) is immediate. Taking \(r=4\) proves injectivity on
+aligned indicators, including \(d=4\).
+
+For inequivalent signings the difference of their count functions is
+therefore nonzero /on the slice/. It is multilinear of degree at most
+four. In the nonconstant case an adjacent exchange changes its value.
+Subtracting the 10 and 01 restrictions cancels monomials using neither
+coordinate and kills those using both. Each nonzero value of the
+degree-reduced difference supplies a distinct nonzero extension.
+Iterating, with nonzero constants immediate, gives support fraction
+\[
+ p\ \ge\ \frac{\binom{n-2r}{d-r}}{\binom nd}
+ =\prod_{j=0}^{r-1}\frac{d-j}{2(2(d-j)-1)}\ \ge\ 4^{-r}.
+\]
+For \(n=8,r=4\) the first bound is \(1/70\). No asymptotic hypothesis
+enters the stated \(1/256\).
+
+Fix a pair before drawing the list. Its Hamming distance \(X\) has law
+\(\mathrm{Bin}(m,p)\) for independent uniform draws with replacement.
+Dependence among four-set indicators within a draw, or among different
+pairs on the same list, is harmless. With \(\mu=mp\),
+\[
+ \Pr(X<m/512)\le\Pr(X\le\mu/2)\le e^{-\mu/8}\le e^{-m/2048}.
+\]
+There are at most \(2^{2N}\) ordered pairs for \(N=\binom n2\). A union
+bound gives exactly the displayed failure bound. For \(0<\eta<1\) take
+\(m=\lceil2048(2N\log 2+\log(1/\eta))\rceil\) with natural logs.
+The good event precedes the choice of true signing and corrupted positions.
+
+The switching group acts freely after identifying the two constant
+diagonals. Negation changes every triangle product, so every orbit under
+both operations has exactly \(2^n\) members. With
+\(L=1+\binom d4\), even an adaptive exact decision tree of depth \(m\)
+has at most \(L^m\) leaves. Thus \(m\ge(N-n)/\log_2 L\) for guaranteed
+identification of general classes. This leaves a logarithmic gap and
+does not give the same lower bound for conference matrices.
+
+For line 99 condition on the entire past and choose any nonzero normal
+to the proper row span. Full column rank gives a nonzero slice function.
+A fresh draw increases rank with conditional probability at least
+\(1/256\). Each waiting time has tail at most \((255/256)^t\) after
+\(t\) further draws. Summing expectations proves almost sure completion
+and the claimed \(256\binom n4\) bound without independence of the waiting
+times. Exact rational elimination on the retained rows recovers the
+indicators, then the anchor decoder applies. This is expected query cost.
+Dependent rows can even be discarded before requesting an answer.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc53015be67
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+1. At lines 91–95 specify nearest /Hamming/ word after rounding to the
+   appropriate affine lattice. For \(b\) arbitrary bad positions the
+   received word has distance at most \(b\) to truth and at least
+   \(\lceil m/512\rceil-b\) to every rival. Hence
+   \(b\le\lfloor(\lceil m/512\rceil-1)/2\rfloor\) suffices, exactly the
+   stated strict inequality. This counts occurrences, including repeats,
+   with trusted labels. The adversary can see the design and the answers.
+   No distributional premise on the other errors is needed. Unbounded
+   outliers could defeat Euclidean decoding by pulling a single differing
+   coordinate arbitrarily far towards a rival. Keep both strict rounding
+   inequalities. At \(d=4\) an aligned and an unaligned block have traces
+   32 apart, so a midpoint error of 16 loses that symbol.
+
+2. Separate halves from projective cuts explicitly. For the all-positive
+   signing with one edge flipped, a half containing that edge loses
+   \(\binom{d-2}{2}\) alignments and its complement loses none. Thus
+   identifying complements can change an answer. Always choosing the
+   representative avoiding a fixed vertex hides every edge at that vertex.
+   The same example defeats merely uniform marginals if a single random
+   half is repeated \(m\) times. The pair with the all-positive signing
+   is then missed with probability \(1-d(d-1)/(n(n-1))\), independent of
+   \(m\). The stated independent design is sound. For conference matrices
+   \(H_{Y^c}=H_Y\), so independent uniform projective cuts also work.
+
+3. Give the slice lemma its direct references above. The section can
+   retain its short proof. The stronger imported Theorem 1 gives
+   \(p\ge(1-d^{-\epsilon})/16\) once \(4\le d^\epsilon\). For any fixed
+   error fraction below \(1/32\), choose a distance fraction strictly
+   between twice that fraction and \(1/16\). For sufficiently large \(d\)
+   the gap to the lower bound on \(p\) is then bounded below by a positive
+   constant. Chernoff and the same union bound give the same query order
+   with constants depending on the target fraction. This optional
+   improvement has no explicit small-order threshold here.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc436b797b3
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+1. Line 83 should say “one-bit test on a four-set” and qualify the
+   distinction by \(n\ge10\). At \(n=8\) every query is exactly that test.
+2. Line 95 concerns order-ten conference matrices only. The imported
+   Steiner property gives 30 blocks, at most one per five-set, hence
+   \(30\cdot6/2=90\) projective cuts at \(177/81=59/27\) and the other
+   36 at \(145/81\). A permutation taking a high cut to a low one changes
+   the labelled word and preserves the histogram. This proves the stated
+   ambiguity even without comparing different unlabelled isomorphism types.
+3. For line 99 write the known block as \(A\) and the unknown incident
+   vector as \(b\). Squaring the block matrix twice gives
+   \(\operatorname{tr}A^4+4b^\top A^2b+2(d-1)^2\) on a half containing
+   the unknown vertex. This verifies the quadratic dependence. Conditioning,
+   efficient recovery at quadratic query cost and optimal distance remain
+   unverified. In the conference subclass the full known deletion block
+   \(M\) already gives the missing column's outer product \(qI-M^2\).
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc3acf9bea4
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Lead with the simultaneous design statement, specifying the quotient,
+randomness, metric and corruption budget together. Follow it with the
+two deterministic inputs and the probability calculation. Keep the
+order-ten check beside the conference specialization and give the
+noiseless algorithm its own paragraph. The current change of scope at
+line 95 makes the complement convention easy to misread.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26dac-ee63-72b6-8dea-9dc222f19e74
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Minor revision. The finite guarantee survives the source checks and
+counterexamples to stronger readings. Correct the order-eight description,
+state the decoding and sampling conventions, and credit the slice lemma.
+The robust application is worth retaining as a focused corollary. A
+standalone algorithmic claim would require evidence beyond this section.
