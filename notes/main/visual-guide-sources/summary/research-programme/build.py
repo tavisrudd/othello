@@ -18,6 +18,7 @@ footers = [
     ("sym5-griffiths-density",),
     ("compositional-recovery",),
     ("ergodis",),
+    ("ergodis",),
 ]
 count = len(footers)
 with tempfile.TemporaryDirectory() as work:

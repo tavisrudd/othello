@@ -32,7 +32,7 @@
 \newcommand{\startplate}[4]{\newpage\def\numplate{#1}\def\destination{#3}\def\companion{}\mono{0#1 / #2 / }\link{#3}{#4}\par\vspace{8pt}}
 \newcommand{\topic}[2]{{\fontsize{22}{25}\selectfont #1\par}\vspace{4pt}
   {\fontsize{12}{14}\selectfont #2\par}\vspace{11pt}\ruleline\vspace{13pt}}
-\newcommand{\last}[1]{\finishcols\closingnote{#1}\footer{\numplate/7}}
+\newcommand{\last}[1]{\finishcols\closingnote{#1}\footer{\numplate/8}}
 \newcommand{\verm}[1]{\textcolor{red}{#1}}
 \newcommand{\tagline}[1]{\par\captiontext{#1}}
 \newenvironment{drawing}[1][5.5]{\par\noindent\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,thick,every node/.style={inner sep=2pt}]\path[use as bounding box] (0,0) rectangle (12,#1);}{\end{tikzpicture}\par}
@@ -79,7 +79,7 @@
 {\fontsize{11}{14}\selectfont There are ten ways to split six readings into two groups of three. These patterns turn up at the peak of the skewness density, sketched here, and again as the ten singular points of the Segre cubic.\par}
 \finishcols\vfill
 \ruleline
-\footer{A visual guide in seven plates}
+\footer{A visual guide in eight plates}
 
 \startplate{1}{Finite geometry}{clebsch-rigidity}{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus}
 \topic{Erase the six points. Keep what their lines miss.}{One error-correcting code can be recognized from its hardest errors alone. To see why, follow the three checks on a word of six letters.}
@@ -328,32 +328,66 @@ That observation travels well. Keep each price beside the function a block can s
 \last{The price tells us which repair is cheapest. The label tells us whether the repair will fit.}
 
 \startplate{7}{Research software}{ergodis}{Ergodis}
-\topic{A theorem finds its way into a tool. What comes back?}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine} written in Rust. It began with a question. How cheaply can we recover a missing bit?}
+\topic{How fast is Ergodis?}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine} for optimization, scheduling, graph queries, logic and algebra. Its speciality is finding mathematical shortcuts. Even the search that remains can be remarkably fast.}
 \leftcol
-\sub{From mathematics to Ergodis}
-A price alone tells us too little. We need to know which bit or sum of bits it buys. \link{ergodis}{Ergodis} keeps these labels as it combines repairs across a code. Ask how to replace a lost bit and it gives back an equation you can check by hand.
-\begin{drawing}[6.03]
-\node[blue,font=\large]at(6,5.12){Mathematics};
-\node[red,font=\large]at(6,.85){Ergodis};
-\draw[blue,line width=1.3pt,->](4.44,5.05) .. controls (.3,4.7) and (.3,1.37) .. (4.95,.87);
-\draw[red,line width=1.3pt,->](7.05,.87) .. controls (11.7,1.37) and (11.7,4.7) .. (7.56,5.05);
-\node[blue,align=center]at(3.87,3.04){rules for\\combining\\repairs};
-\node[red,align=center]at(8.12,3.04){examples\\and independent\\checks};
+\sub{The same task, two clocks}
+How long does it take to build a model, solve it and extract the answer? Start each solver with the same data already loaded. Each step to the right below multiplies the speedup by ten.
+\begin{drawing}[6.96]
+\foreach \x/\val in {5.05/1,6.8/10,8.55/100,10.3/{1{,}000}}{
+ \draw[muted!32,thin](\x,.82)--(\x,6.41);
+ \node[muted,font=\small]at(\x,.46){$\val\times$};}
+\foreach \y/\val/\shown/\case/\ctrl in {
+ 5.95/2439/{2{,}439}/{63 interdependent tasks}/{CP-SAT},
+ 4.4/507/507/{100,000 cloud repairs}/{HiGHS},
+ 2.85/280/280/{Sparse code, lift 50,000}/{CryptoMiniSat},
+ 1.3/127/127/{10,000 checkpoint shards}/{OR-Tools max-flow}}{
+ \pgfmathsetmacro{\endx}{5.05+1.75*ln(\val)/ln(10)}
+ \node[right]at(0,\y+.18){\case};
+ \node[right,muted,font=\small]at(0,\y-.32){\ctrl};
+ \draw[blue,line width=1.2pt](5.05,\y)--(\endx,\y);
+ \fill[blue](\endx,\y)circle(2.75pt);
+ \node[above,blue,fill=white,inner sep=1pt]at(\endx,\y+.18){\bfseries\shown$\times$};}
 \end{drawing}
-\tagline{In the solver's \link{ergodis/blob/main/examples/data/f4-scalar-separation.json}{four-element field example}, two encoders produce exactly the same set of binary words. Fit them into the same outer code and one repair costs twice as much as the other.}
+\tagline{\href{https://tavisrudd.github.io/ergodis/demos/benchmarks}{\textcolor{blue}{\textbf{Explore the live benchmark charts}}}. For each of the four application examples, divide the named solver's median time by that of Ergodis. Seven runs per solver on the same machine.}
 \rightcol
-\sub{From Ergodis back to mathematics}
-An unexpected use turned up on products of elliptic curves. Which integral Hodge classes come from algebraic cycles? A construction that gives twice the desired class can leave the original question open.
+\sub{On established problems}
+\link{ergodis/blob/main/BENCHMARKS.md\#smt-lib-qf_uflia-against-z3}{SMT-LIB 2025}\quad On the 580 problems in the QF\_UFLIA suite that both solvers decided, Ergodis was \textbf{5.41$\times$ faster} than Z3 with proofs enabled, by geometric mean. An independent checker accepted all 580 Ergodis certificates.
 
-In \textbf{codimension at most four}, every such class comes from a cycle, however many curves we take. Ergodis helped explore the problem and gave us a second way to check a calculation in the appendix.
-\begin{drawing}[4.57]
-\node at(6,4.05){same binary matrices};
-\foreach \x/\t in {2.53/{PARI/GP},9.47/{Ergodis}}{
-\draw[muted,->](6,3.67)--(\x,2.89);
-\node[blue]at(\x,2.47){\t};
-\draw[muted,->](\x,2.05)--(6,1.23);}
-\node[red,font=\large]at(6,.74){262 ranks agreed};
-\end{drawing}
-\tagline{\link{elliptic-integral-hodge}{The Integral Hodge Conjecture in Codimension at Most Four for Products of Elliptic Curves}. The \link{elliptic-integral-hodge/tree/main/verification}{independent replay} checks ranks on shared inputs. No proof in the paper depends on Ergodis.}
-\last{Can a solver learn to spot what it can safely forget?}
+\link{ergodis/blob/main/BENCHMARKS.md\#official-mata-corpus-minimization}{MATA, TACAS 2024}\quad Given the same finite automaton, how quickly can we shrink it without changing the language it accepts? Ergodis was faster on \textbf{158 of 169} inputs, including the time it took to build and check its evidence.
+
+\link{ergodis/blob/main/BENCHMARKS.md\#the-gross-code-and-a-commercial-milp-on-the-same-problem}{IBM's quantum gross code}\quad Both solvers proved the same minimum distance, 12. On one thread Ergodis took \textbf{1.07 seconds} and Gurobi took 3.78 seconds with symmetry breaking.
+
+\link{ergodis/blob/main/BENCHMARKS.md\#structured-sat-inputs-against-frobeniuss-published-times}{Structured SAT}\quad On \textbf{61 of 63} shared formulas Ergodis recorded a lower time than the published Frobenius time. These measurements came from different machines.
+\tagline{The \link{ergodis/blob/main/BENCHMARKS.md}{benchmark notebook} gives the inputs, timing methods and replay instructions. The interactive charts also compare graph queries with Souffl\'e and structured SAT with Kissat, CaDiCaL and CryptoMiniSat.}
+\last{The 63-task schedule took CP-SAT 48 milliseconds. Ergodis solved it in 20 microseconds.}
+
+\startplate{8}{Research software}{ergodis}{Ergodis}
+\topic{How Ergodis and mathematics amplify each other}{\link{ergodis}{Ergodis} is an \textbf{exact solver and reasoning engine}. We use it to find structure. The theorems we prove in turn make Ergodis faster.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.85cm,>=Stealth,line cap=round,
+  station/.style={align=center,font=\fontsize{14}{16}\selectfont},
+  flow/.style={line width=1.25pt,-{Stealth[length=3.3mm,width=2.3mm]}}]
+\node[station,blue] (tool) at (3,3.65) {\textbf{A faster, more capable}\\\textbf{Ergodis}};
+\node[station] (scale) at (12.8,6.05) {We can explore larger families\\and spot patterns we had missed.};
+\node[station,red] (math) at (22.6,3.65) {\textbf{New conjectures}\\\textbf{and theorems}};
+\node[station] (proof) at (12.8,1.15) {We turn proven patterns into shortcuts\\the solver can use again.};
+\draw[flow,blue](tool.north) .. controls +(0,1.15) and +(-2.65,0) .. ([xshift=-4pt]scale.west);
+\draw[flow,blue](scale.east) .. controls +(2.65,0) and +(0,1.15) .. ([yshift=4pt]math.north);
+\draw[flow,red](math.south) .. controls +(0,-1.15) and +(2.65,0) .. ([xshift=4pt]proof.east);
+\draw[flow,red](proof.west) .. controls +(-2.65,0) and +(0,-1.15) .. ([yshift=-4pt]tool.south);
+\node[muted,align=center,font=\itshape\fontsize{13}{16}\selectfont] at (12.8,3.65){Which of these cases are\\really the same problem?};
+\end{tikzpicture}
+\end{center}
+\vfill\ruleline\vspace{10pt}
+\leftcol
+\sub{Four thousand requests}
+An early scheduling run examined \textbf{172 million} transitions in \textbf{1.29 seconds}. But look at the 4,000 requests. They come in just six kinds. Exchange two of the same kind and nothing changes.
+
+We taught Ergodis to work with six counts. On a later run it found the same optimum of 300 requests in \link{ergodis/blob/main/BENCHMARKS.md\#negative-control-tier}{2.16 milliseconds}.
+\rightcol
+\sub{The next turn of the loop}
+Sometimes the clue is a symmetry. Sometimes a few linear equations settle thousands of choices at once. On a bigger problem we get to see where a pattern breaks, and ask what the exceptions have in common.
+
+\link{ergodis/blob/main/DESIGN.md}{Evolve} also looks for shortcuts while Ergodis runs. A separate checker must verify that each shortcut preserves the answer before the solver can use it to skip cases.
+\last{One theorem can shorten every later search of the same kind. Each wider search can suggest the next theorem.}
 \end{document}
