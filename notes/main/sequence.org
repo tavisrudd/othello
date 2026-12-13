@@ -50,8 +50,10 @@ The numbers in the two repositories have separate meanings.
 3. [[file:../C1483/index.org][C1483 · weighted-sphere-moments]] separates the sphere and independent
    phase laws. Ergodis C1676. These three can develop in parallel.
 4. [[file:../C1484/index.org][C1484 · paired randomization decisions]] leads the statistics work.
-   Follow with the conditional sampling branch
-   of [[file:../C1480/ergodis-inventory.org][the broader inventory]]. Keep scalar minimality, hardness and other
+   [[file:../C1485/index.org][C1485 · conditional sampling]] extends expected counts to actual
+   exact draws. [[file:../C1486/index.org][C1486 · finite tied-attention experiments]] checks the
+   collision and estimation claims in [[file:../C1480/ergodis-inventory.org][the broader inventory]].
+   Keep scalar minimality, hardness and other
    held results separately scoped in [[file:../C1480/release.org][the release tree]].
 5. [[file:../C1478/index.org][C1478 · skewness-k3-five]] can proceed independently. This is the
    approved five-observation companion to =skewness-k3=. Keep its

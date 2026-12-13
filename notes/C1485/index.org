@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1485
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 release inventory and C1445 Packet IV. Develop the AI and algorithms paper candidates in EV order, rigorous proofs and applied visual examples.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e3b-11ee-7439-881d-684bec4f5fb6
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1485 — Develop the fixed-total sampler, exact draw costs and covariance proof for Ergodis C1675
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e3b-11ee-7439-881d-684a77209ad4
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+[[file:../C1480/release.org][Coordinated release]]. [[file:../C1445/2026-12-12-flajolet-packet-triage.md][C1445 §3]] · [[file:~/Downloads/flajolet_research_packet.zip][research_report.md §§3.1–3.5]] · [[file:~/src/ergodis-private/notes/C1675/index.org][Ergodis C1675]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e3b-11ee-7439-881d-6849eaac173f
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Own notes/C1485/ for private proof work, example, review and calibrated
+editorial brief. Keep the paper alias and scope provisional until Tavis
+approves the charter. No Ergodis code, demos, export or priority claims.
+
+* TODO Develop the fixed-total sampler, exact draw costs and covariance proof for Ergodis C1675
+:PROPERTIES:
+:ID: org:01a26e3b-11ee-7439-881d-6848bebe4f63
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Prove the adaptive tree algorithm including zeros, prefix cost, bit
+sizes, exact randomness and storage, and examine a covariance action
+with a fixed total. Compare concrete controls. Supply a checked small
+allocation and a scaled demonstration plan for Opus.
+
+Obtain independent mathematical review and record disposition.
+Record assumptions and evidence gaps. Leave author and release
+decisions explicit. Follow the linked C1480 release boundaries.

@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1486
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480 release inventory and C1445 Packet III. Tavis prioritizes AI and statistics and asks for rigorous proofs, visual explanations and concrete demo cases.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e3b-1226-7561-8644-e742eebb2bd4
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1486 — Stress-test the finite tied-attention experiment and its sharp statistical bounds for Ergodis C1680
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e3b-1226-7561-8644-e7417293d000
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+[[file:../C1480/release.org][Coordinated release]]. [[file:../C1445/2026-12-12-finite-attention-queries.md][Finite designs]] · [[file:../C1445/2026-12-12-tied-attention-recovery.md][local rates]] · [[file:../C1445/2026-12-12-attention-priority.md][scope and precedents]] · [[file:~/src/ergodis-private/notes/C1680/index.org][Ergodis C1680]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e3b-1226-7561-8644-e74043aad022
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Own notes/C1486/ for private proof work, example, review and calibrated
+editorial brief. Keep the paper alias and scope provisional until Tavis
+approves the charter. No Ergodis code, demos, export or priority claims.
+
+* TODO Stress-test the finite tied-attention experiment and its sharp statistical bounds for Ergodis C1680
+:PROPERTIES:
+:ID: org:01a26e3b-1226-7561-8644-e73f5cf02ef4
+:ADDED: [2026-12-13 Sun 00:08]
+:END:
+
+Check all finite-query, closure, identifiability and local risk
+arguments. Attack the worst collision regimes with counterexamples.
+Separate tied attention from general attention. Provide a concrete
+AI example, a visual explanation and an honest comparison for Opus.
+
+Obtain independent mathematical review and record disposition.
+Record assumptions and evidence gaps. Leave author and release
+decisions explicit. Follow the linked C1480 release boundaries.
