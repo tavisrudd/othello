@@ -29,10 +29,9 @@ degree-256 extensions are linearly disjoint over L. No assumption
 of full specialized mod-nine image is required. The distance
 threshold is sharp as a uniform sufficient condition.
 
-The same conclusion holds over any fixed number field omitting
-\(\sqrt{-3}\), allowing marked parameters in that field, by the
-same argument over that field. In fact the constant-field issue in
-the proof below can also be handled geometrically.
+The conclusion holds over every fixed number field with marked
+parameters in that field. The finite exceptional set may depend
+on the field and the chosen data.
 
 * The branch code
 :PROPERTIES:
@@ -161,12 +160,61 @@ is only s at length \(2^s-1\). This is optimal among distance-three
 codes at that length by disjointness of radius-one balls. It does
 not assert optimality among all arithmetic constructions.
 
-At each good specialization, among primes splitting completely in L
-the \(8r\) free quadratic characters are jointly uniform by Chebotarev.
-More precisely one may count prime ideals of L, or rational primes
-with a choice of prime above them and the corresponding ordering
-of the roots. Over rational primes without this choice only
-conjugacy-invariant patterns are intrinsic.
+* An exact distribution of quadratic residues
+:PROPERTIES:
+:ID: org:01a26d80-20df-74c0-89d0-e12a8da0e652
+:ADDED: [2026-12-12 Sat 20:44]
+:END:
+
+Fix the rational specialization outside the finite exceptional set.
+Among rational primes where \(J(x)=j\) splits completely with twelve
+distinct roots, count the nonsquares among the \(12r\) values
+\(f_b(x)\), with multiplicities. Discard the finitely many primes of
+bad reduction or zero values. The limiting probability generating
+polynomial is
+\[
+             \left(\frac{1+3z^2}{4}\right)^{4r}.
+\]
+Indeed the split primes have Frobenius in W. On each of the four
+triples in each row, zero or two signs are negative. The four even
+patterns occur equally often, independently across rows and triples,
+for a uniform element of W. Although a rational prime gives only a
+conjugacy class, the number of nonsquares is conjugacy invariant.
+Chebotarev over Q, conditioning on the identity in the modular group,
+therefore gives exactly the uniform group count. Individual labelled
+patterns instead use prime ideals of L. Equivalently half the total
+number of nonsquares is binomial with parameters \(4r,3/4\).
+
+For example, choose \(a_i=4,\ldots,10\) and use the four rows of
+a generator matrix of the binary [7,4,3] Hamming code. The seven
+values are admissible since \(w=x^3-27\ge37\) and \(J_3(w)\)
+is increasing there (its logarithmic derivative has numerator
+\(3(w^2+18w-27)\) over \(w(w+27)(w+3)\)). At \(w=37\) the value
+already exceeds 1728. A proportion \(2^{-32}\) of the split primes
+make all 48 values squares. This event is basis independent.
+
+* Conditioning further on arithmetic progressions
+:PROPERTIES:
+:ID: org:01a26d80-20df-74c0-89d0-e129ae52e530
+:ADDED: [2026-12-12 Sat 20:44]
+:END:
+
+Suppose the specialized projective image contains the full kernel of
+reduction modulo three in G. Then \([W,\operatorname{Gal}(L/\mathbb Q)]=W\).
+Indeed for every line there is an element of that kernel cycling
+its three lifts, by conjugating \(T^3\) in G. Subtracting identity
+is invertible on that line's even-sign plane. The commutator of the
+total group therefore contains W, and every abelian subextension of
+the total field lies in L.
+
+Consequently the same distribution holds inside every progression
+\(p\equiv a\bmod m\) coprime to m compatible with splitting in L.
+Compatibility means the automorphism indexed by a acts trivially on
+\(L\cap\mathbb Q(\zeta_m)\). The intersection of the total extension
+with the cyclotomic field is exactly this same intersection. Thus
+conditioning on the progression in the compositum leaves every element
+of W available equally often. This last strengthening uses the extra
+image hypothesis. No uniformity in m or finite prime range is claimed.
 
 * Mystery ledger
 :PROPERTIES:
