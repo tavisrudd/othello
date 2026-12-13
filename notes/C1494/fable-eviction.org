@@ -1,0 +1,145 @@
+#+title: Fable · Cold referee report on irreversible eviction
+#+date: 2026-12-13
+
+I read 2026-12-13-eviction.org at 2fe24b544 and checked the imports in
+2026-12-13-support.org and compression.org. The verdict below precedes
+consultation of the task charter. I did not use earlier referee reports.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb3-4973-7288-a6a2-737d1d247e31
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+For readers in approximation theory and streaming algorithms the question
+is how much extra support one must keep when future data can change which
+old tokens matter. One deterministic rule must work for every stream.
+At fixed key dimension h, value dimension d and radius B > 0, the leading
+multiplier of (L/log L)^h / h! rises from d to d+1, capped by N, where
+L = log(1/ε). For values equal to keys the multiplier stays one.
+The useful advance is the lower bound for a prefix processed in full
+before one last token. It separates irrevocable selection from offline
+optimization even with free auxiliary information and exact reweighting.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79ffccdaae3d
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+The lower bound concerns the output itself, so a compressor need not
+respect any specified moments. Its force depends on positive output
+weights, fixed across queries, and a decoder confined to surviving
+original pairs. The large final mass is essential to this argument.
+The result gives no corresponding obstruction for bounded mass ratios,
+general sketch decoders, randomized success probabilities or growing h.
+I make no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79feabb5806a
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+1. The upper bound follows inductively from C1. A reduced prefix with
+   its original total mass matches all unnormalized feature sums after
+   addition of the next token. Linear dependence elimination restores
+   the cap before charging space. C2 and C4 give logarithmic error
+   at most −p log p + O(p), also for diameter two. With tied values the
+   mixed rows are key monomials through p+1.
+2. The two Chebyshev levels each have p simple interior roots. The
+   derivative magnitude is √3 p divided by the sine of the corresponding
+   angle. Dividing by the shifted leading coefficient gives the asserted
+   product lower bound even at p=1. Removing nodes only removes factors
+   at most one. The missing corner leaves a lower set, so every Newton
+   coefficient uses a complete box and unit data select at most one term
+   there. The coefficient cost is exponential in p. The substitution
+   contributes at most max(1,2/s)^p, with every frequency inside the
+   query ball. On doubled keys the coordinate bound follows from
+   (exp(2t/√h)−1)/s = 1+exp(t/√h).
+3. For every possible lost pair the same prefix admits a legal extension.
+   Its last value lies outside the label simplex and cannot restore
+   the pair. The triangle inequality gives the claimed diameter.
+   Repeated prefix copies preserve the total mass per pair. Choosing the
+   extension after computing the rule's deterministic decision produces
+   a fixed bad stream even when N and total mass are known. The argument
+   needs no promise that the opposite label occurred.
+4. The affine tests vanish at c and are nonnegative on the prefix.
+   For d=1 they can coincide, which is harmless. At zero the summary
+   prefix probability is O(τ²) when εH ≤ 1. Hence the suffix has positive
+   weight and rescaling by H divided by its probability leaves prefix
+   mass O(τ⁻¹). After cross multiplication the sign is F*W − G*Z.
+   Its variation divided by H is O(τ²), since the original prefix has
+   mass one and f lies in [0,1] there. Apply the expensive exponential
+   expansion to the complete transform discrepancy, then subtract the
+   correction using its actual support. After division by τ the two
+   error terms are bounded by exponentials with exponents at most
+   −ξ p log p + 4p√log(p+1) + O(p) and −p√log(p+1) + O(p).
+   Both tend to minus infinity.
+5. The separator thus bounds the opposite label's total f-weight by
+   τ+o(τ) in the summary. This controls even a signed cardinal test on
+   that grid. Other labels at the same keys have zero f-weight. The
+   missing mass is at least 1/((d+1)n_p), which dominates the leakage.
+6. At the lower degree any fixed ξ between zero and η/(1−η) eventually
+   works. The offline anchor calculation forces all N pairs up to
+   1+dM_p because log K_p = p log p + O(p) and log M_p = O(log p).
+   Above that threshold the relative loss in N−1 is uniformly O(1/M_p).
+   Also n_p/M_p tends to one. Taking minima preserves the resulting
+   relative bounds before η decreases. For tied values integration of
+   the gradient along segments recovers the partition function within
+   Be^B ε, so the imported lower bound applies to the same query ball.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79fda35e1f16
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+The separation of the two interpolation costs is especially effective.
+The proof moves cleanly from constructing the grids to recovering an
+evicted pair. The opening should make the optimization order explicit
+because it carries the entire difference from the preceding problem.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79fce53dce15
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+I found no substantive proof gap under the online interpretation.
+One important wording issue is “worst minimum budget”. State “the least
+budget for which one deterministic rule succeeds on every admissible
+stream of length N”. Minimizing separately for each stream would allow
+a rule tailored to keep exactly that stream's offline subset. The lower
+bound uses a universal success guarantee.
+
+As a minor edit, repeat the unit key ball, diameter one for free values
+and diameter two for tied values in the opening. These hypotheses can
+currently be recovered through the link to the subset problem.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79fb2b52711e
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+Accept the mathematical result with minor clarification of the model.
+The proof handles the scalar endpoint, arbitrary repetition, and a
+single unseen final value. Its conclusions are proportionate to those
+assumptions. No additional theorem is needed to support the stated
+asymptotic comparison.
+
+* Separate calibration after verdict
+:PROPERTIES:
+:ID: org:01a26eb3-4972-7442-a11a-79fae623e251
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+The C1494 card and provisional treatment in brief.org reserve the
+forward result for a private application note aimed at approximation
+theorists. The online theorem adds a distinct question for that audience.
+A sharp bound over admissible feature matches alone cannot exclude a
+better subset selection algorithm. The prefix construction does exclude
+one in its specific irreversible model at leading order. Keep this
+distinction visible alongside the offline theorem. This review supplies
+neither the applied comparison nor a publication recommendation.
