@@ -33,28 +33,26 @@ reconstruction of the individual trials achieves only $2^{-m}$.
 \end{abstract}
 
 \section{One law for every setting}\label{sec:path}
-Suppose an experiment has the same observation law at every setting
-$t$, but the distribution $P_t$ that we wish to reproduce depends on
-$t$. Any randomized reconstruction has one output law $q$ throughout
-this family. Conversely, we can generate any such $q$ by ignoring the
-observation. On a finite outcome space $\mathcal X$ the error is therefore
+If the observation law is the same at every setting $t$, any randomized
+reconstruction has a single output law $q$. Conversely, ignoring the
+observation lets us generate any $q$. For targets $P_t$ on a finite
+space $\mathcal X$ the minimax error is
 \[
  R=\min_q\sup_t\TV(P_t,q),\qquad
  \TV(P,q)=\tfrac12\sum_{x\in\mathcal X}|P(x)-q(x)|
          =1-\sum_x\min(P(x),q(x)).
 \]
-We call a minimizing law a center. The sum of the minima is the overlap.
-For finite parameter sets this is the comparison of a constant channel
-with the target channel \cite[Theorem~3 and (7)]{raginsky}.
-If the observation law is constant only on a subfamily, its radius
-gives a lower bound for the larger problem.
+We call a minimizer a center and the sum of minima the overlap.
+For finitely many settings this compares a constant channel with
+the target channel \cite[Theorem~3 and (7)]{raginsky}.
+A constant observation law on any subfamily gives a lower bound
+through its radius.
 
 Order the settings. We require that whenever $s<t<u$,
 \begin{equation}\label{eq:order}
  P_t(x)\ge\min\{P_s(x),P_u(x)\}\qquad(x\in\mathcal X).
 \end{equation}
-In other words, the settings at which a given outcome reaches a
-given height form an interval. No order on the outcomes is required.
+Each column has interval superlevel sets. The outcomes need no order.
 
 \begin{theorem}\label{thm:path}
 Let the settings be a nonempty finite ordered set or a compact real
@@ -70,11 +68,12 @@ a maximizing list in at most $n$ passes.
 \end{theorem}
 
 The denominator counts vertices. A pair of settings gives half their
-distance, but a third setting can force a larger error. We first
-show how to see this obstruction. Section~\ref{sec:binomial} turns it
-into an exact decoder for a continuum of binomial laws.
-Sections~\ref{sec:search} and~\ref{sec:precision} distinguish exact
-comparisons from computation with a prescribed bit budget.
+distance, but a third setting can force a larger error. How many
+settings matter as the number of trials grows? Section~\ref{sec:windows}
+answers this for binomial laws directly from Theorem~\ref{thm:path}.
+To construct a center, follow the binomial partition in
+Section~\ref{sec:binomial} through the exact search in
+Section~\ref{sec:search} and the bit guarantee in Section~\ref{sec:precision}.
 
 \subsection{Area that a single law cannot cover}
 Draw one column of width one per outcome. Let $H_t$ be the region
@@ -109,8 +108,8 @@ The count law $(5,1,1,5)/12$ attains $7/12$ on the entire interval.
 By symmetry take $p\le1/2$. If $(1-p)^3\ge5/12$, the first count
 alone gives the required overlap. Otherwise $p>1/4$ since
 $27/64>5/12$. Each middle probability is at least $3/32>1/12$,
-and the extreme probabilities sum to $1-3p(1-p)\ge1/4$, both below
-$5/12$. Together they give overlap at least $5/12$.
+and each extreme probability is below $5/12$. The extremes sum to
+$1-3p(1-p)\ge1/4$, giving total overlap at least $5/12$.
 
 Every sign in the reconstruction is marginally fair. Making the
 signs independent would be costly. For $m$ trials with independent
@@ -119,6 +118,12 @@ two constant strings multiply to $\prod_i p_i(1-p_i)\le4^{-m}$.
 At one endpoint the overlap is at most $2^{-m}$. Uniform strings
 attain this bound since every target law has some atom of mass
 at least $2^{-m}$.
+
+The three rows certify the optimum, yet can miss a defect in a
+law with nonuniform placement within counts. Give each constant string $5/12$, give
+$(+,+,-)$ and $(-,-,+)$ masses $1/8$ and $1/24$, and put zero
+elsewhere. The overlap is $5/12$ on all three rows. At $p=4/9$
+it falls to $(5^3+4^3+4^2\cdot5)/9^3+1/24<5/12$.
 
 \subsection{Constructing the center on finitely many rows}
 Number the rows $1,\ldots,n$. Cut each outcome column horizontally

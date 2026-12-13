@@ -77,7 +77,7 @@ $|\widetilde A_j-A_j|\le3N\delta$ even if the maximizing cuts change.
 
 \paragraph{The law.}
 Take $M=2^{P+2D+7}$ and divide each of $[a,b]$ and $[b,b+1]$
-into $M$ equal subintervals. Write $v_0,\ldots,v_{2M}$ for the
+into $M$ equal subintervals. Write $x_0,\ldots,x_{2M}$ for the
 successive grid points. For each count $i$ let $s_i$ be the first
 grid index where the largest eligible maximizer of
 $G_j(v)=A_j-F_v(j)$ reaches or exceeds $i$, including the constant
@@ -87,11 +87,11 @@ and the linear extension. The first grid point at or beyond the
 continuous entry is within $1/M$ of it, and all columns vanish
 at the final point. Thus the exact center $q$ satisfies
 \[
- |q_i-P_{v_{s_i}}(i)|\le m/M.
+ |q_i-P_{x_{s_i}}(i)|\le m/M.
 \]
 
 For $\xi=\delta/(8\cdot 2^D M)$ obtain $f_{jk}$ within $\xi$
-of $F_{v_k}(j)$ and set
+of $F_{x_k}(j)$ and set
 \[
  \widetilde G_j(k)=\widetilde A_j-f_{jk}+4\xi(j+1)k,
  \qquad \widetilde G_{-1}(k)=0 .
@@ -122,7 +122,7 @@ later one $h$. Let $j$ win at $r$ in the system that switches
 first, and let $l$ win at $h-1$ in the other system.
 Then $l<i\le j$. This still holds when $h=2M$ was assigned by
 default. Both winners are eligible at both points because eligibility
-starts are ordered. For $C(k)=G_j(v_k)-G_l(v_k)$ we have
+starts are ordered. For $C(k)=G_j(x_k)-G_l(x_k)$ we have
 \[
  C(r)\ge-2E,\qquad C(h-1)\le2E .
 \]
@@ -130,12 +130,12 @@ One winner is exact, so one of these bounds improves to zero.
 On this range all columns from $l+1$ to $j$ are nonincreasing.
 Their combined decline is precisely the increase in $C$. Hence
 \[
- 0\le P_{v_r}(i)-P_{v_{h-1}}(i)
+ 0\le P_{x_r}(i)-P_{x_{h-1}}(i)
  \le C(h-1)-C(r)\le2E .
 \]
 The final grid step costs at most $m/M$.
 
-Query each $P_{v_{\widetilde s_i}}(i)$ within $\delta$, obtaining
+Query each $P_{x_{\widetilde s_i}}(i)$ within $\delta$, obtaining
 $y_i$. The switch estimate and the initial discretization give
 \[
  \sum_i|y_i-q_i|\le N(2E+2m/M+\delta)

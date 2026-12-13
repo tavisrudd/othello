@@ -31,13 +31,8 @@ By Theorem~\ref{thm:path} this is equivalent to attaining
  \frac{1+\sum_{j=1}^k\omega(p_{j-1},p_j)}{k+1},
  \qquad p_j\in[a,b].
 \end{equation}
-Indeed, the sum of successive variations is at most $m$.
-In each count column the total of the positive increments is
-at most its maximum minus its initial height, by unimodality.
-Summing gives at most $(m+1)-1$. The two endpoints already give
-a positive path value, leaving finitely many $k$ to test.
-For each, allow ties to obtain compactness. Deleting a tie improves
-any positive path value.
+The two endpoints give a positive path value, so every optimal
+path has at least one gap.
 
 \subsection{A bounded window}
 
@@ -213,9 +208,6 @@ outcomes must be independent, the best worst overlap is $2^{-m}$.
 
 \begin{proof}
 Take $U_m=\pi\sqrt m$ in Theorem~\ref{thm:wide}.
-For independent outputs of respective biases $q_i$, the two
-endpoint overlaps have product $\prod_i q_i(1-q_i)\le4^{-m}$.
-Fair independent draws attain the bound on the smaller overlap
-throughout the interval. Indeed each pattern of probability $x$
-under any target contributes $\min(x,2^{-m})\ge2^{-m}x$.
+The independent bound follows from the two constant strings
+and the fair reconstruction in Section~\ref{sec:path}.
 \end{proof}

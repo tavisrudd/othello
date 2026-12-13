@@ -23,10 +23,9 @@ comparisons and univariate root isolations.
 
 For three signs on the full interval take $\{0\},\{1,2\},\{3\}$.
 Their maximum masses are $1,3/4,1$. The partition certifies $7/12$.
-It does not specify which law to return. Indeed, even checking
-every block discrepancy would leave the possibility of a larger
-discrepancy on a disconnected set. The construction below controls
-the entire overlap.
+The partition argument tests consecutive blocks. Total variation
+ranges over all events, including disconnected sets of counts.
+We construct a law by controlling the entire overlap.
 
 \subsection{From settings to blocks}
 Every law of error at most $\lambda$ must give each block $C$
@@ -57,7 +56,7 @@ masses is at most $\eta$. Unless all deficits vanish, at most $r-1$
 can be positive. Thus after grouping counts into these blocks the
 law lies within $(r-1)\eta$ in total variation of every center.
 For three signs the two endpoint masses are forced to be $5/12$
-each, leaving $1/6$ to distribute over the middle counts.
+each, so the middle counts together have mass $1/6$.
 
 Block maxima have an explicit form. With $P^{m-1}$ denoting the
 law for one fewer trial and out-of-range entries zero,
@@ -154,16 +153,21 @@ Consequently the nonnegative numbers
 \[
  q_i=\int_a^{b+1}\mathbf1_{\{i\in J(v)\}}(-P'_v(i))\,dv
 \]
-sum to one. Column $i$ receives all heights below its first selected
-height, because selection persists. To check the overlap with row
-$t$, let $w$ be the first crossing of $t$ by the selector, that is,
-the infimum of $v\ge t$ with $\sigma(v)\ge t$, or $b+1$ if none.
-No exit before $t$ contributes. Between $t$ and $w$ every selected
-height belongs to row $t$, since $t$ lies between the selector and
-the exit. After $w$ every height in row $t$ still to exit is selected,
-since the selector then lies between $t$ and the exit. Ties of
-positive exit speed are negligible by the contact argument.
-The total overlap is therefore
+sum to one. Since selection persists, $q_i$ is the supremum of
+the selected heights in column $i$, or zero if none are selected.
+
+Fix a row $t$. Let $w$ be the infimum of $v\ge t$ with
+$\sigma(v)\ge t$, or $b+1$ if none. No exit before $t$ contributes
+to the overlap with this row. Split the remaining exits at $w$.
+\begin{itemize}
+\item For $t<v<w$, every selected height belongs to row $t$,
+since $\sigma(v)<t<v$. These exits contribute $E(w)-E(t)$.
+\item For $v>w$, every height in row $t$ still to exit is selected,
+since $t\le\sigma(v)<v$. These are precisely the heights shared
+by rows $t$ and $w$, of area $I(t,w)$.
+\end{itemize}
+Ties of positive exit speed are negligible by the contact argument.
+Thus
 \[
  \sum_i\min(q_i,P_t(i))=E(w)-E(t)+I(t,w)
  \ge L(t)-E(t)=1-R.
