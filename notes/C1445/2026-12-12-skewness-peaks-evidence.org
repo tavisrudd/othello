@@ -1,0 +1,85 @@
+#+title: skewness-peaks · Evidence for the first assembly
+#+date: 2026-12-12
+
+* Scope
+Frozen source =1db16798c4ff623e3cb6174c77b334f12af6eaaa=.
+[[file:../../papers/skewness-peaks/main.tex][Manuscript]] and [[file:2026-12-12-skewness-peaks-brief.org][approved brief]].
+This is a proof in the text. There is no formal or computational input.
+Standard tools used directly are Gaussian polar coordinates, Wick's
+formula, Stirling estimates and gamma identities, Cauchy's derivative
+estimate, convergence of moment generating functions and the delta
+method. No application of a cited rare-event theorem is required.
+
+* Mathematical dependencies
+- =eq:coeff=, =eq:rows=, =eq:radial=. [[file:2026-12-12-flajolet-packet-triage.md][Moment note §§1–2]].
+  The covariance expansion is inclusion-exclusion on the omitted
+  edges, valid over a cyclic group even at composite n. The forest
+  count includes isolated vertices. Terra independently checked
+  the two labelled four-vertex types (54 and 81 after division by
+  4!), the small-block coefficient and the factorial ratios. For
+  the stated precision the union bound on cycles suffices at four
+  vertices. The sixth radial power per order gives the gamma shift
+  3ℓ. All factorial generating series are used formally.
+- =lem:graph=. Same note §2 and [[file:2026-12-12-exponential-separation.org][quantitative proof, Graph estimates]].
+  The singleton cut has already been counted in the loop term.
+  Parallel edges are retained. The small-component cutoff is fixed
+  by the original order when summing the residue. Strict concavity
+  near the interior maximum and the splitting penalty compare
+  against the single-large sum even when the rate is negative.
+- =thm:transfer=. Quantitative proof, fixed rows through polynomial
+  separation. Keep n fixed and s/m fixed across orders. First bound
+  the step on the entire line, then choose L, row width, range of
+  shifts and degree fraction. Ordinary coefficients multiply the
+  omitted-row bound. Translated coefficients multiply the centred
+  differences in =lem:difference=. Positivity enters through flow
+  counts and the sample expectation. Only after the absolute bound
+  shrink the interval to dominate the smaller probability.
+- =thm:peaks=. The graph ratio gives a relative error for each term.
+  Apply =thm:transfer= to the restricted shifted moments before
+  taking log transforms. See the quantitative proof, Conditional
+  laws, and [[file:2026-12-12-skewness-window-review.md][signed shifts]]. Smooth factors alone are differentiated.
+  The relative comparison justifies the rare-side conditioning
+  left open in the [[file:2026-12-12-skewness-peaks-disposition.md][earlier disposition, item 3]].
+- =cor:shift=. Moment note §2. At the transition the first phase
+  derivative is 2t_* and the next is O(1/√n). Integer rounding is
+  retained. The extra factor in the odds is b/a by stationarity.
+  No assertion of an individual exceptional observation or coupling.
+
+* Source use
+No new search, citation enumeration or priority verdict. Six named
+works used for context or attribution. In this assembly pass, zero
+full reads, four partial primary reads, two through prior card records.
+Underlying evidence across C1445 for these editions is one full
+primary read and five partial primary reads. No inference about other
+editions. The [[file:2026-12-12-rare-peak-comparison.org][bounded comparison]] separately reports 208 title lines,
+eight promoted works and its own read counts. No additional literature
+audit or novelty statement. Sol located the earlier historical records.
+
+For the four arXiv editions I checked the local PDF SHA-256 values
+against the Evidence entries in that comparison. Locators below
+refer to those hashed texts. Their actual use is limited to the
+specified passages and to the calibration in the brief.
+
+- =FMMS=, [[https://arxiv.org/abs/1602.06872v1][1602.06872v1]], §5 Lemma 5.2 and opening of 5.3, partial.
+  Substitution in the integral gives exactly P=(1+p_{d−1}(2z−1))/2.
+  The real-line envelope and coefficient control are proved in §4.1.
+- =WY=, [[https://arxiv.org/abs/1807.07237v2][1807.07237v2]], Example 4 and the Hermite majorant/minorant
+  passage in the proof of Proposition 2, partial. Method only.
+- =AGL=, [[https://arxiv.org/abs/0912.1793v2][0912.1793v2]], Fig. 1, Theorem 2.3(c), (2.37), partial.
+  Scaled maximum, λ>1/2. No specialization to the cubic.
+- =Smith=, [[https://arxiv.org/abs/2503.19581v2][2503.19581v2]], paragraph following (54), partial.
+  Two terms retained, including the stated subcritical range.
+- =BM=, [[https://www.mathnet.ru/eng/smj930][Russian original]], via [[file:2026-12-12-bm-input.md][primary check, items 1–2]] and
+  [[file:2026-12-12-skewness-window-comparison.md][bibliographic comparison]]. Earlier partial read pp. 1218–19,
+  1221–26 including page image of Theorem 2.2, (2.11), p. 1225.
+  Total two-term tail equivalent only. English translation not used.
+- =Fisher=, [[https://doi.org/10.1098/rspa.1930.0185][1930]], via [[file:audit-orders-statistics.md][primary audit entry F, lines 11–14]].
+  Earlier full read of Adelaide reprint 83. §§4–5, pp. 20–22,
+  26–28 for the low moments and general conversion after rescaling.
+  The article derives the radial identity directly.
+
+* Process exception
+An initial combined display of four input notes exceeded the
+10,000-token command budget (11,169 original tokens). Stopped that
+query and used bounded source slices for follow-up. No generated
+evidence or manuscript text depends on the truncated display alone.
