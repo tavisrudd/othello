@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1506
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis approved beginning the attention-first plan after the four deposits. C1494 and C1505 supply the proofs.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fcf-f97a-70ba-a4b7-5ea182ca13f2
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1506 — Audit prior work on retained subsets for softmax attention
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fcf-f97a-70ba-a4b7-5ea0f43e7359
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Compare the offline and streaming theorems with the nearest published results. Separate exact derivative matching, uniform approximation, tied keys, irreversible eviction and bit complexity.
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fcf-f97a-70ba-a4b7-5e9f0efda7da
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Private analytical work in notes/C1506/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
+
+* TODO Audit prior work on retained subsets for softmax attention
+:PROPERTIES:
+:ID: org:01a26fcf-f97a-70ba-a4b7-5e9e41958f5b
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Extend [[file:../C1494/comparison.org][the earlier passage checks]]. Record versions, cache evidence, search coverage and precise gaps. Give C1509 a claim-by-claim disposition. Follow the literature audit rules and use the bounded extraction pass if a claim is pre-empted.

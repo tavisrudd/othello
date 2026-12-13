@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1509
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd0-9926-7628-83f0-22a40a775c94
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:32]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1509 — Assemble attention-subset-cost around irreversible eviction
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd0-9926-7628-83f0-22a348df9405
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Before a final clue arrives, which original tokens must an attention summary keep?
+
+[[file:../C1494/brief.org::*Revised proposal · attention-subset-cost][Editorial brief]] · [[file:../C1494/index.org][C1494 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd0-9926-7628-83f0-22a29219ae94
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Private work in notes/C1509/. Target =attention-subset-cost=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/attention-subset-cost/. Opus owns implementation and timing.
+
+* TODO Assemble attention-subset-cost around irreversible eviction
+:PROPERTIES:
+:ID: org:01a26fd0-9926-7628-83f0-22a1278d5a18
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Use the [[file:../C1505/brief.org][equal-mass opening]] with the revised C1494 proposal. Check [[file:../C1506/index.org][priority]] and [[file:../C1507/index.org][proof objections]] before freezing claims. [[file:../C1508/index.org][Finite precision]] gates the numerical example alone. Distinguish final support from peak retention and arbitrary memory.
+
+Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.

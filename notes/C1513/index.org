@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1513
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd0-9a40-71b5-b3ce-22731da0e56c
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+#+title: C1513 — Develop stieltjes-precision around the finite minimax rule
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd0-9a40-71b5-b3ce-22723c122081
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Where should the next bit of measurement accuracy be spent?
+
+[[file:../C1500/brief.org::*Revised proposal after the finite theorem · 13 December][Editorial brief]] · [[file:../C1500/index.org][C1500 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1684/index.org][Ergodis C1684]].
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd0-9a40-71b5-b3ce-227154b42f25
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Private work in notes/C1513/. Target =stieltjes-precision=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/stieltjes-precision/. Opus owns implementation and timing.
+
+* TODO Develop stieltjes-precision around the finite minimax rule
+:PROPERTIES:
+:ID: org:01a26fd0-9a40-71b5-b3ce-22703730aea5
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Use the finite supplement and the revised two-part proposal. Start with the two-site 8/17 witness. Check the common-transcript assumptions and the price of endpoint precision against the noiseless baseline.
+
+Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.

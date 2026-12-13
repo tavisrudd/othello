@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1515
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd0-9ac9-74c5-9327-0496439fb426
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+#+title: C1515 — Develop balanced-trace-decoding from half-network measurements
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd0-9ac9-74c5-9327-049530b3b36d
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Can an instrument measuring only half the channels at once locate a changed coupling?
+
+[[file:../C1504/brief.org][Editorial brief]] · [[file:../C1504/index.org][C1504 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1695/index.org][Ergodis C1695]].
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd0-9ac9-74c5-9327-04941302a3aa
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/balanced-trace-decoding/. Opus owns implementation and timing.
+
+* TODO Develop balanced-trace-decoding from half-network measurements
+:PROPERTIES:
+:ID: org:01a26fd0-9ac9-74c5-9327-04934adef4e7
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Contrast the 35 clean bits with the full 252-reading vote. Verify the parity restriction, query counts and known inclusion rank. Keep the all-residue result conditional on supplied anchors.
+
+Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.

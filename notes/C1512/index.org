@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1512
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd0-99fa-7004-8e8a-1557ff85b88a
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+#+title: C1512 — Develop projective-block-recovery around the probe separation
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd0-99fa-7004-8e8a-15569b9f1c34
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Can a second round of reads rescue a corrupted calibration table?
+
+[[file:../C1502/brief.org][Editorial brief]] · [[file:../C1502/index.org][C1502 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1688/index.org][Ergodis C1688]].
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd0-99fa-7004-8e8a-1555060d45ac
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Private work in notes/C1512/. Target =projective-block-recovery=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/projective-block-recovery/. Opus owns implementation and timing.
+
+* TODO Develop projective-block-recovery around the probe separation
+:PROPERTIES:
+:ID: org:01a26fd0-99fa-7004-8e8a-1554b4d17474
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+State the access model, the order of randomization and the fault promise. Separate first-order recovery, lifting, high confidence and full verification. Check the fixed-field constants.
+
+Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.

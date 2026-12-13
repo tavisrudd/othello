@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1508
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Separate exact-arithmetic support, numerical certification and measured performance for Ergodis C1693.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fcf-fa06-77b3-8271-5dffe05e32d8
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1508 — Certify finite-precision attention summaries for the retrieval example
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fcf-fa06-77b3-8271-5dfebec74fd9
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Price numerical error in the synthetic [[file:../C1494/opus.org][flagged-passage audit]]. Target absolute error at most two parts per million on the entire slider.
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fcf-fa06-77b3-8271-5dfd01563c5e
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Private analytical work in notes/C1508/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
+
+* TODO Certify finite-precision attention summaries for the retrieval example
+:PROPERTIES:
+:ID: org:01a26fcf-fa06-77b3-8271-5dfcda4cbd8d
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Derive a check on weights, keys, exponential evaluation, reduction and final rounding. Give a reproducible hand control and explicit refusal criterion. Independently review before using. Route to Ergodis C1693. Throughput and deployed behavior are separate questions.

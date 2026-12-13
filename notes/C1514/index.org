@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1514
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fd0-9a87-7019-a267-1e8c00ee6414
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+#+title: C1514 — Develop surviving-block-loss for shared failures
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fd0-9a87-7019-a267-1e8bf86f3b5a
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Which checkpoint fragments should a training service fetch to survive any single rack failure?
+
+[[file:../C1503/brief.org][Editorial brief]] · [[file:../C1503/index.org][C1503 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1604/index.org][Ergodis C1604]].
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fd0-9a87-7019-a267-1e8a0d2608e1
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Private work in notes/C1514/. Target =surviving-block-loss=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/surviving-block-loss/. Opus owns implementation and timing.
+
+* TODO Develop surviving-block-loss for shared failures
+:PROPERTIES:
+:ID: org:01a26fd0-9a87-7019-a267-1e8999b57d9a
+:ADDED: [2026-12-13 Sun 07:31]
+:END:
+
+Charge each rack once. Show a rank witness and a cheaper plan that fails. Check exact cost replay, the sharp singleton cap and the one-dimension gap for grouped widths. Assume verified rows.
+
+Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.

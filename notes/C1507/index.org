@@ -1,0 +1,46 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1507
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1480. Independent adversarial validation of C1494 and C1505 before assembling attention-subset-cost.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26fcf-f9bd-72f9-9af6-60b22363121b
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1507 — Stress-test the sharp attention bounds and the eviction games
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26fcf-f9bd-72f9-9af6-60b11453e632
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Attack the quantified statements in [[file:../C1494/index.org][C1494]] and [[file:../C1505/index.org][C1505]] with independent readers.
+
+[[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26fcf-f9bd-72f9-9af6-60b0f5f1ce75
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Private analytical work in notes/C1507/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
+
+* TODO Stress-test the sharp attention bounds and the eviction games
+:PROPERTIES:
+:ID: org:01a26fcf-f9bd-72f9-9af6-60af06901065
+:ADDED: [2026-12-13 Sun 07:30]
+:END:
+
+Check uniformity in length, lower bound constants, order of moves, permitted side information, and the two memory peaks. Keep distinct any stronger conjecture. Resolve objections or isolate exactly what must stay out of C1509.
