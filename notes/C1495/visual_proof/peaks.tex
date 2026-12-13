@@ -1,0 +1,419 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={Which Difference Peaks Survive?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to strict peak separation in subset sums}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / C1495 / subset sums}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\point}[2]{\fill[blue] (#1,#2) circle (2.7pt);}
+\newcommand{\added}[2]{\draw[red,thick,fill=white] (#1,#2) ++(-.105,-.105) rectangle ++(.21,.21);}
+\newcommand{\gap}[3]{\draw[#1] (#2,#3) .. controls ++(.33,.69) and ++(-.33,.69) .. ++(3,0);}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / SUBSET SUMS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Which difference\\peaks survive?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{24pt}
+{\sizeat{13}{16}Strict separation in sampled subset sums\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{22pt}\par
+Four switches, one meter. Each switch adds a fixed amount.
+The logger kept the distinct totals and lost the switch labels.
+Three pairs of readings are two units apart. Is there a two-unit load?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\hfill\argumentlabel{exact example}
+\begin{fig}
+\draw[secondary] (.6,2.7)--(11.4,2.7);
+\foreach \x in {0,1,2,3,4}{\node[below] at ({1+2.5*\x},2.49) {$\x$};}
+\foreach \x in {1,6}\draw[highlight] (\x,2.7) .. controls ++(.95,2.54) and ++(-.95,2.54) .. ++(5,0);
+\draw[solidline] (3.5,2.7) .. controls ++(.95,-2.5) and ++(-.95,-2.5) .. (8.5,2.7);
+\foreach \x in {1,3.5,8.5,11}{\point{\x}{2.7}}
+\added{6}{2.7}
+\end{fig}
+\captionline{Five levels in one part of the sweep. Cover the square at two.
+How many of the three pairs disappear?}
+\end{minipage}
+\vfill\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{INSERTIONS}{One extra level can count twice}
+{Restore the four groups in the sweep. Count pairs two units apart, then forbid using a reading twice in the same count.}
+\begin{panel}
+\sub{Three inserted midpoints}{exact example}
+The clean loads are $1,3,10,100$. Each row below is a translate
+of $0,1,3,4$. The logger adds the squares at $2,12,102$.
+\begin{fig}
+\foreach \x in {0,...,4}\node at ({2.4+1.5*\x},5.12) {$\x$};
+\node at (10.7,5.12) {raw / disjoint};
+\foreach \i/\base in {0/0,1/10,2/100,3/110}{
+ \pgfmathsetmacro{\level}{4.05-1.13*\i}
+ \node[anchor=east] at (1.65,\level) {$+\base$};
+ \draw[solidline] (3.9,\level) .. controls ++(.55,-.51) and ++(-.55,-.51) .. (6.9,\level);
+ \ifnum\i<3
+ \gap{highlight}{2.4}{\level}\gap{other}{5.4}{\level}
+ \added{5.4}{\level}
+ \node at (10.7,\level) {$3\quad/\quad2$};
+ \else \node at (10.7,\level) {$1\quad/\quad1$};\fi
+ \foreach \x in {2.4,3.9,6.9,8.4}{\point{\x}{\level}}}
+\end{fig}
+\captionline{In each of the first three rows the two upper edges share
+the square. Drop the dashed edge. Lower edges use neither endpoint
+of the remaining upper edge. There are no length-two links across rows.}
+\medskip
+The false score falls from ten to seven. Each real load gives eight
+disjoint pairs by toggling its switch. In particular the raw count at
+three stays at eight. The false peak at two beats it on raw counts.
+\end{panel}\hfill
+\begin{panel}
+\sub{Separate every false load}{visual proof}
+Know $n\ge2$. The clean set consists of $N=2^n$ values
+$c+\sum b_j a_j$ for bits $b_j$ and unknown baseline $c$. Assume
+distinct words in $\{-1,0,1\}^n$ give distinct sums of the $a_j$.
+For the example each load exceeds twice the sum of all smaller ones.
+\medskip
+
+Take differences up to sign. A fixed difference prescribes opposite
+bits at its $k$ changed positions. This leaves $N/2^k$ disjoint
+pairs, since no point can have both endpoint patterns. True steps
+have $k=1$. Others have at most $N/4$ pairs.
+\medskip
+
+Erase $e$ levels and insert $i$ new ones. A true matching loses at
+most one edge per erasure. Any disjoint false matching gains at most
+one edge per insertion. For $M=N-e+i$ the midpoint is
+\[
+ \underbrace{N/4+i}_{\text{false upper}}
+ \quad<\quad M/2-N/8 \quad<\quad
+ \underbrace{N/2-e}_{\text{true lower}}
+\]
+exactly when $e+i<N/4$. Return the differences with maximum
+matching size strictly above that midpoint. Here $M=19$ and
+$N=16$, so the cutoff is $7\tfrac12$.
+\medskip
+
+Raw counts allow two new edges at an inserted point, needing the
+stronger sufficient condition $e+2i<N/4$. With only two of the
+three squares inserted, the two raw scores already tie.
+\end{panel}
+\takeaway{The disjoint pairs recover all four loads. The two-unit peak was an artifact of the logger.}
+
+\plate{2}{AMBIGUITY}{At one quarter even the maximum cannot help}
+{Change the instrument. It now records the distinct squares of signed sums of positive masses. Lift each square to both roots.}
+\begin{panel}
+\sub{Erase one of four squares}{visual proof}
+Compare the two triples below. Each obeys the signed-word promise.
+For example a relation with coefficients of size at most two cannot
+cancel the largest active term in either triple.
+\begin{fig}
+\node at (6,5.04) {Root magnitudes, equally spaced columns by rank};
+\foreach \x/\r in {3.25/87,5.05/89,6.85/91,8.65/109,10.45/111}{
+ \node at (\x,4.23) {$\r$};}
+\foreach \x in {5.05,8.65,10.45}{
+ \draw[solidline] (\x,3.36)--(\x,1.98);
+ \point{\x}{3.36}\point{\x}{1.98}}
+\node[anchor=east] at (2.68,3.36) {$(1,10,100)$};
+\node[anchor=east] at (2.68,1.98) {$(1,11,99)$};
+\foreach \x/\y in {6.85/3.36,3.25/1.98}{
+ \added{\x}{\y}\draw[red] (\x,\y) ++(-.22,-.22)--++(.44,.44);}
+\node at (6,.69) {Common readings $\quad89^2,\quad109^2,\quad111^2$};
+\end{fig}
+\captionline{Choose the largest sign positive, then add or subtract each
+smaller mass. Negating all signs gives the other four roots.
+The crossed entries are the two alternative erasures.}
+\medskip
+Each triple explains the same three readings after a single loss.
+Even the largest possible reading agrees and is present. No decoder
+can always recover the original triple with this budget.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count edits before lifting}{local argument}
+With $n\ge3$, the signed sums of masses $a_j>0$ have the form
+$-\sum a_j+\sum b_j(2a_j)$. The signed-word promise ensures
+$N$ distinct nonzero roots. They pair under negation, leaving
+$D=N/2$ observations. All roots and comparisons here are exact.
+\begin{fig}
+\foreach \x/\r in {2/89,6/109,10/111}{
+ \node at (\x,4.7) {$\r^2$};
+ \draw[solidline,->] (\x,4.1)--++(-1, -1.4);
+ \draw[solidline,->] (\x,4.1)--++(1, -1.4);
+ \node at ({\x-1},2.25) {$-\r$};\node at ({\x+1},2.25) {$+\r$};}
+\node at (6,.62) {One square edit changes two lifted vertices.};
+\end{fig}
+If $E$ observations vanish and $I$ new positive squares appear,
+$e+i=2(E+I)$. Plate 1 recovers the steps whenever $E+I<D/4$.
+Halve their absolute values to recover the masses.
+\medskip
+
+The general boundary construction in the private proof keeps the
+three-quarter overlap when larger powers of ten are appended. Adding
+$I$ observations exclusive to each list gives ambiguity for every
+integral split $E+I=D/4$.
+\end{panel}
+\takeaway{Strictly fewer than a quarter of the observations may be edited. At equality, the two possible sources can agree on all the data.}
+
+\plate{3}{RANDOM RETENTION}{Fix a difference and let the other bits vary}
+{Start again with clean data. Retain each of the $D$ distinct observations independently with probability $p$. No insertions occur.}
+\begin{panel}
+\sub{Count independent trials}{visual proof}
+Use $D=N$ on ordinary levels and $D=N/2$ on squares. First take
+ordinary levels. Two bit strings separated by a fixed difference
+must agree on each free bit, shown by a star.
+\begin{fig}
+\foreach \y/\a/\b/\k/\num in {4.32/{0***}/{1***}/1/8,2.58/{01**}/{10**}/2/4, .84/{001*}/{110*}/3/2}{
+ \node at (1.01,\y) {$k=\k$};
+ \node[blue] at (3.38,\y) {\texttt{\a}};
+ \draw[solidline] (4.32,\y)--(5.92,\y);
+ \node[blue] at (6.92,\y) {\texttt{\b}};
+ \node at (10.12,\y) {$\num$ pairs};}
+\end{fig}
+\captionline{Exact counts for four bits. Every assignment of the stars
+gives a different edge. Both endpoints must survive, with probability $p^2$.}
+\medskip
+For support $k$ there are $2^{k-1}\binom nk$ directions after
+identifying opposite signs. Each direction scores
+$\mathrm{Bin}(D/2^k,p^2)$ by disjointness. Put $\lambda=Dp^2$.
+The $n$ true directions have mean $\lambda/2$, and the $n(n-1)$
+two-bit competitors have mean $\lambda/4$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Pair the opposite edges first}{local argument}
+For squares use half the number of lifted edges. In the example,
+the bitwise complement of each root gives its negative.
+\begin{fig}
+\foreach \x/\a/\b in {2/0000/1111,6/1000/0111,10/0101/1010}{
+ \node[blue] at (\x,4.55) {\texttt{\a}};
+ \node[blue] at (\x,1.65) {\texttt{\b}};
+ \draw[secondary,dotted] (\x,4.15)--(\x,2.07);}
+\foreach \y in {4.55,1.65}\draw[solidline] (2.91,\y)--(5.1,\y);
+\draw[highlight] (10,4.13)--(10,2.08);
+\node at (4,.59) {one projected edge};
+\node at (10,.59) {half an edge};
+\end{fig}
+\captionline{Left, two opposite edges involve just two square observations.
+Right, a difference changing every bit connects a root to its negative.}
+\medskip
+For $k<n$ each pair of opposite edges projects to a single trial
+on distinct observations. These trials are disjoint within a direction,
+so the same binomial law holds. For $k=n$ the only possible lifted
+edge contributes at most $1/2$.
+\end{panel}
+\takeaway{Each low-support peak has a binomial law. Different peaks can still share readings.}
+
+\plate{4}{DEPENDENCE}{Pay for each shared endpoint}
+{Rank the positive scores. Success requires the smallest true score to be positive and strictly above every false score.}
+\begin{panel}
+\sub{Two edges can use three readings}{local argument}
+Work under independent retention. Look only at directions that change
+one or two bits. Compare the probabilities that both pictured edges
+survive when they share a vertex and when they do not.
+\begin{fig}
+\draw[solidline] (1,4.13)--(4,4.13);
+\draw[other] (4,4.13)--(7,4.13);
+\draw[solidline] (1,1.47)--(3.4,1.47);
+\draw[other] (4.6,1.47)--(7,1.47);
+\foreach \x/\y in {1/4.13,4/4.13,7/4.13,1/1.47,3.4/1.47,4.6/1.47,7/1.47}
+ {\point{\x}{\y}}
+\draw[red] (4,4.13) circle (.27);
+\node[above] at (4,4.5) {one shared observation};
+\node at (9.75,4.13) {$p^3$};
+\node at (9.75,1.47) {$p^4$};
+\node at (4,.64) {disjoint endpoint sets};
+\end{fig}
+\captionline{Incidence diagram. Line styles distinguish directions.
+Only incident edges can depend on the next edge indicator.}
+\medskip
+For $n\ge5$ the graph on observations is simple. In the square
+channel two root classes allow two possible supports, $k$ and
+$n-k$, by flipping one representative. At most one is at most two.
+Each observation has degree at most $n+n(n-1)=n^2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Compare all the scores together}{local argument}
+Reveal the edge indicators in order. For the next indicator $X$,
+let $Y$ record earlier disjoint edges and $Z$ earlier incident edges.
+Then $X$ is independent of $Y$. Put $q=p^2$.
+\medskip
+
+For fixed $y$, the signed differences
+\[
+ \Pr(X=1,Y=y,Z=z)-q\Pr(Y=y,Z=z)
+\]
+sum to zero over $z$. The absolute term at the all-zero pattern
+therefore costs at most the sum of the others. Summing gives a bound
+on the mean error in the conditional success probability,
+\[
+ 2\big[\Pr(X=1,Z\ne0)+q\Pr(Z\ne0)\big].
+\]
+By the left picture this costs at most $2(p^3+p^4)$ per incident
+pair. Replace the conditional laws by independent coins from last
+to first. The errors add over $O(Dn^4)$ incidences.
+\medskip
+
+Replacing each coin by an independent Poisson variable of mean $q$
+costs at most $q^2$ in total variation. Sum within directions.
+For $\lambda=O(\log n)$, the joint error is at most
+\[
+ O(Dn^4p^3+Dn^2p^4)=o(1),
+\]
+since $D$ grows exponentially. We can now compare the extreme
+scores in two independent Poisson families with means $\lambda/2$
+and $\lambda/4$.
+\end{panel}
+\takeaway{One error bound controls every event in the two families, including a tie at the cutoff.}
+
+\plate{5}{EXTREMES}{Where does the weakest real peak meet the strongest rival?}
+{Use natural logarithms. Compare $n$ lower tails with $n(n-1)$ upper tails as the number of switches grows.}
+\begin{panel}
+\sub{Balance the two exponents}{local argument}
+At a cutoff $s\lambda$ the Poisson tail rate for mean $a\lambda$ is
+$I_a(s)=a-s+s\log(s/a)$. Divide the two-bit rate by two because
+the number of two-bit rivals grows quadratically.
+\begin{fig}
+\draw[axis] (1.12,.65)--(11.54,.65) node[right] {$s$};
+\draw[axis] (1.12,.65)--(1.12,5.19);
+\foreach \s/\lab in {.25/{1/4},.375/{3/8},.5/{1/2}}{
+ \draw[secondary] ({1.12+39*(\s-.25)},.65)--++(0,-.08) node[below] {$\lab$};}
+\foreach \y in {.02,.04,.06,.08}{
+ \draw[secondary] (1.12,{.65+51*\y})--++(-.1,0) node[left] {$0\y$};}
+\draw[solidline,domain=.25:.5,samples=100,variable=\t] plot ({1.12+39*(\t-.25)},{.65+51*(.5-\t+\t*ln(2*\t))});
+\draw[other,domain=.25:.5,samples=100,variable=\t] plot ({1.12+39*(\t-.25)},{.65+25.5*(.25-\t+\t*ln(4*\t))});
+\node[blue] at (3.67,4.24) {$I_{1/2}(s)$};
+\node[gold] at (8.81,3.79) {$I_{1/4}(s)/2$};
+\end{fig}
+\captionline{Plots of the displayed functions. The first decreases and
+the second increases. Their crossing $s_0$ satisfies $s_0(1-\log s_0)=3/4$.}
+\medskip
+Put $I=I_{1/2}(s_0)$ and $c_*=1/I$. If $\lambda/\log n\to c>c_*$,
+the costs $n e^{-\lambda I}$ and $n(n-1)e^{-2\lambda I}$ vanish
+by Chernoff bounds. Higher supports lose too. Each next rate
+increases by $s_0\log2-2^{-k-1}>I$ for $k\ge2$, beating the
+extra factor of order $n$. Full-support square scores are bounded.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the integer boundary}{local argument}
+If $0<c<c_*$, move the true cutoff slightly below $s_0$ and the
+false cutoff slightly above. The rates times $c$ remain below one
+and two respectively. By Stirling's formula a nearby integer has
+mass $\exp(-\lambda I_a(s)+O(\log\lambda))$. Both expected numbers
+of such hits diverge. Independence on plate 4 gives both hits with
+probability tending to one. At $c=0$ true zeros already prevent success.
+\begin{fig}
+\foreach \j in {0,...,4}{
+ \draw[secondary,dotted] ({3.44+1.72*\j},.92)--++(0,3.54);
+ \node at ({3.44+1.72*\j},.51) {$h\pgfmathparse{int(\j-2)}\ifnum\j>2+\fi\ifnum\j=2\else\pgfmathresult\fi$};}
+\point{6.88}{1.82}\added{5.16}{1.82}
+\draw[red,thick,fill=white] (6.69,3.66) rectangle (7.07,4.04);
+\point{6.88}{3.85}
+\node at (1.39,3.85) {tie};
+\node at (1.39,1.82) {success};
+\node at (3.34,5.02) {dot = true minimum};
+\node at (8.81,5.02) {square = false maximum};
+\end{fig}
+\captionline{A tie fails. At a positive minimum $h$, the largest rival must
+score strictly below $h$.}
+\medskip
+The private proof locates the bounded window. Put $a=\log(2s_0)$,
+$b=\log(4s_0)$, $u=1/[2(b-2a)]$ and $v=(-1/2-au)/I<0$.
+The center is $c_*\log n+v\log\log n$. For a fixed displacement the
+limit tracks the fractional part of $s_0\lambda+u\log\log n$ along
+convergent subsequences. At $\lambda=c_*\log n$ success tends to one.
+\end{panel}
+\takeaway{Strict peaks switch from failure to success at the leading scale $\lambda=c_*\log n$.}
+
+\plate{6}{INFORMATION}{What did ranking throw away?}
+{A peak counts pairs. A candidate dictionary has to explain the whole set at once.}
+\begin{panel}
+\sub{Specify what gets sampled}{local argument}
+For independent retention the expected sample size at transition is
+$\sqrt{c_*D\log n}$. A uniform sample of $m$ distinct observations
+or $m$ independent uniform draws has the same transition and window
+with $\lambda=m^2/D$.
+\begin{fig}
+\foreach \x in {2,4,6}{\point{\x}{4.53}}
+\foreach \x/\lab in {2/x,4/x,6/y}\node at (\x,5.03) {$\lab$};
+\draw[solidline] (2,4.32)--(3,3.02)--(4,4.32);
+\draw[solidline] (6,4.32)--(6,3.02);
+\draw[solidline] (3,3.02)--(6,3.02);
+\point{3}{3.02}\point{6}{3.02}
+\node[anchor=west] at (7.1,3.02) {set score $1$};
+\draw[other] (2,.77)--(6,1.49)--(4,.77);
+\point{2}{.77}\point{4}{.77}\point{6}{1.49}
+\node[anchor=west] at (7.1,1.1) {draw score $2$};
+\end{fig}
+\captionline{An ordinary edge $xy$ scores once after deduplication or
+$C_xC_y$ for hit counts $C_x,C_y$. Discard zero differences.}
+\medskip
+Near transition, repeated endpoints on one- or two-bit edges have
+expected offending triple count $O(m^3 n^2/D^2)=o(1)$. The separate
+iid proof also controls higher supports and dense sampling. For squares
+lift each draw and halve the count, giving $C_x^2/2$ within one class.
+\end{panel}\hfill
+\begin{panel}
+\sub{Test a competing dictionary}{local argument}
+A competing cube with $N$ distinct vertices and different directions
+has a new generator. Its perfect matching has $N/2$ edges. If the
+cubes share $L$ vertices, at most $N-L$ edges can lose an endpoint.
+\begin{fig}
+\foreach \x in {1.3,3.65,6,8.35}{
+ \draw[solidline] (\x,4.23)--(\x,1.97);\point{\x}{4.23}}
+\foreach \x in {1.3,3.65}{\point{\x}{1.97}}
+\foreach \x in {6,8.35}{\added{\x}{1.97}}
+\node at (4.82,5.02) {one new direction in a competing cube};
+\node[anchor=west] at (8.86,4.23) {shared};
+\node[anchor=west] at (8.86,1.97) {outside};
+\node at (4.82,.81) {$L-N/2\ \le\ N/4\quad\Longrightarrow\quad L\le3N/4$};
+\end{fig}
+\captionline{Incidence example at $N=8$. The original cube allows at
+most $N/4$ edges of the new difference. Opposite roots project the
+same overlap bound to squares.}
+\medskip
+There are at most $(1+N^2)^{n+1}$ overlap patterns. Among the $N^2$
+possible equalities between vertices, a basis of at most $n+1$ true
+linear equations fixes all true incidences in the unknown translation
+and steps. Each wrong pattern survives with probability at most
+$e^{-r/4}$ for $r=Dp$ or $m$. A union bound gives uniqueness at
+$r\ge4[(n+1)\log(1+N^2)+\log(1/\eta)]$ with probability at least $1-\eta$.
+\end{panel}
+\takeaway{At fixed confidence, order $n^2$ observations suffice for uniqueness. Strict peak ranking needs exponentially many.}
+\end{document}
