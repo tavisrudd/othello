@@ -1,0 +1,203 @@
+#+title: C1499 | How many changes can the exact suffix tables emit?
+#+date: 2026-12-13
+
+Private proof record. These are deductions from fixed formulas. No run,
+change to admission, or assertion about actual traces is involved.
+
+* Object and source
+
+Use Ergodis 35b928b37fbfeb8ff5ddfdefaa709a5fc3fcabbf in ~/src/ergodis.
+See src/allocation_surface/score_axis.rs (kept, admit, advance,
+certificate_top), src/allocation_surface.rs (choice_cells),
+src/selection_dense.rs (payload_bytes, Payload::new, layer, encode_body),
+crates/contract/src/capacity_selection.rs (input limits),
+crates/certificate-codec/src/lib.rs (PREFIX_BYTES) and
+docs/capacity-selection-certificates.md (checking and emission).
+The question comes from ../C1476/2026-12-12-ergodis.org lines 316–434.
+
+Fix a valid instance, successful score-range checks, preparation maximum M
+and query 0 ≤ b ≤ M, with the same instance and a complete build. To reason
+about a refusal, consider the mathematical tables before imposing size
+limits. Families 0 through n−1 independently allow omission or one option.
+Sum the k scores and append minus the total original load. Compare these
+vectors lexicographically. Loads are nonnegative integers. Preparation takes
+g = max(1, gcd of *all* loads ≤ M), with empty gcd zero. Divide eligible
+loads by g. Use the retained options of the preparation, even for b < M.
+Within each family the builder drops over-budget and lexicographically
+nonpositive scores and options dominated by an at-most-as-heavy option
+with better extended value or an earlier index and equal score. Omission
+beats a nonpositive option or ties it and comes first. Replacement by
+a dominator improves extended value or preserves it and lowers index.
+The finite chain terminates, so the exact optimum survives retention.
+
+Let w_i be the greatest retained scaled load in family i, default zero.
+Write S_j = sum of w_i over i ≥ j, T = min(S_0, floor(M/g)),
+C = T+1 and q = min(T, floor(b/g)). Each retained load is ≤ T.
+The terminal row V_n(t) is zero. The recurrence takes the maximum of
+V_{j+1}(t) and each retained option's extended value plus V_{j+1}(t−d)
+for scaled load d ≤ t. Induction on the suffix gives the exact feasible
+maximum since lexicographic order is translation invariant. Zero loads
+use the next layer too. T covers every relevant budget after clipping,
+because no retained selection weighs more than S_0.
+
+* Change count and inexpensive bounds
+
+The emitter compares the entire vector at each t through q with the
+preceding vector, writing t=0 unconditionally, even in the terminal
+layer. Ties in witness identity add no records. Let B_j(q) count records.
+For t>0 a change requires a maximizing selection of load exactly t.
+Otherwise a maximizer was feasible at t−1, contradicting strict increase.
+In fact its score must strictly improve, as an equal score with greater
+load loses. At zero the empty selection witnesses attainability of load
+zero even if a free option wins. None of this bounds arbitrary slack
+layers accepted by a checker that only requires inequalities.
+
+In counting loads one may discard free options by replacing them with
+omissions, without claiming the replacement has the same score. Write
+D_i for distinct positive retained scaled loads, m_i = |D_i|. Put
+
+  H_j(z) = product over i ≥ j of (1 + sum over d in D_i of z^d).
+
+Let A count the nonzero coefficients through degree q and L their sum.
+Define F_j as in C1476, including free options and multiplicities.
+Coefficientwise H_j ≤ F_j by positivity. Thus
+
+  B_j(q) ≤ A ≤ min(q+1, S_j+1, L),
+  L ≤ H_j(1) = product over i ≥ j of (1+m_i),
+  L ≤ sum through q of coefficients of F_j ≤ F_j(1).
+
+The first inequality follows by assigning distinct changed capacities to
+distinct reachable loads. The span bound holds because deg H_j = S_j.
+For 0 < z ≤ 1, each term of degree ≤ q has z^t ≥ z^q, so L ≤
+z^(−q) H_j(z), and likewise for the full polynomial's partial sum.
+Exact rational evaluation or a proved upper enclosure permits rounding
+up (even flooring a certified upper bound on an integer is safe).
+Rounding a floating estimate up need not enclose the true value.
+Large powers can require large integers. No constant-cost claim for
+this refinement follows from the product formula.
+
+All counts and bounds extend to q=T for preparation. In particular the
+actual lists for smaller queries are prefixes. In a reverse scan start
+P=1, S=0, total=1 for the terminal layer. Incorporate each family by
+
+  P ← min(C, P(1+m_i)),   S ← min(T, S+w_i),
+  total ← total + min(P, S+1).
+
+Saturation commutes with each update by nonnegativity and multipliers
+≥ 1. Use widened arithmetic first, or cap the product when P exceeds
+floor(C/(1+m_i)), and cap the span when w_i ≥ T−S. Count and width
+increments must themselves fit. A retained count including free options
+also works, more loosely. This takes one scan of family summaries after
+retention and scaling. Positive retained loads are distinct per family
+by dominance. No bound on the cost of constructing those summaries is
+implicit. Do not cap the total at C. Given payload limit R, fixed bytes f
+and record bytes r below, reject the estimate if f>R. Otherwise let
+N=floor((R−f)/r). A sum capped at N+1 flags an inconclusive estimate
+exactly when it exceeds N. Compare each addend with remaining allowance
+before addition. Only form f+r total for totals ≤ N. A cap on the
+estimate says nothing about whether the actual payload is too large.
+
+* Sharpness
+
+For fixed retained loads, assign every positive option score equal to
+its scaled load in the first component and zero elsewhere. To preserve
+retained free options, instead give every retained option first score
+(n+1)d+1. At a higher integer load the gain n+1 outweighs any change
+in number of options. Retained loads within a family are distinct,
+so no retained option dominates another. Work directly on the retained
+families in scaled units (or on the original grid keeping g fixed).
+Every reachable capacity then changes the optimum, simultaneously for
+all suffixes. Thus A is exact in the worst case on that grid. This
+construction concerns the mathematical tables. Omitted input options
+need not be recreated to establish this claim.
+
+At q=T the capped product is simultaneously optimal across suffixes given
+only n, T and m_i with 0 ≤ m_i ≤ T, on a specified integer grid.
+Assume T>0 implies at least one positive count, as in a prepared table.
+Take M=T, no free options, and scores equal to loads. Build from the
+right. If the current suffix realizes the interval 0 through h−1 within
+[0,T], with h=min(C, product so far), choose m=m_i loads
+
+  d_a = min(a h, T−m+a),     1 ≤ a ≤ m.
+
+They are positive, strictly increasing, ≤ T and successive gaps starting
+at zero are ≤ h. Indeed each branch increases by between 1 and h.
+Translating the suffix interval by these loads and by zero therefore
+covers through min(T, d_m+h−1) = min(T, (m+1)h−1) for m>0.
+If the new interval falls short of T, no other reachable loads in the
+grid exist because the previous interval was exact and all loads are
+nonnegative. For m=0 nothing changes. Starting at h=1 proves by induction
+
+  B_j(q) = min(q+1, product over i ≥ j of (1+m_i))
+
+for every suffix and q≤T on the grid. The rightmost positive family
+includes 1, hence g=1. To realize the specified *prepared* T one also
+needs product ≥ C or a span of at least T. If product < C and the
+construction has smaller span, raise the largest load of the leftmost
+nonempty family by the span deficit. Its translated block remains
+disjoint, now ending at T. This preserves equality at q=T for every
+suffix but can lose prefix equality. In this last adjustment a sole
+positive option with T>1 needs a discarded eligible load 1 (zero score)
+to fix the divisor. A prepared specification of that kind already
+requires an additional input option. The all-zero case has T=0, g=1
+and n+1 records. Thus the preparation total is sharp in all feasible
+cases. Prefix equality above concerns the unchanged grid construction.
+
+* Representation and numerical limits
+
+Write K for the number of retained options, W=k+1. The source charges
+
+  updates = sum over retained d of (C−d),   word count = W updates,
+  workspace = 8K(1+W) + 8n + nC + 8W C slots,
+
+where slots = n+1 for certificate retention and 2 for witness alone.
+The latter cannot emit. Workspace is the formula charged for the
+surface, separate from output, decoder, allocator overhead and process
+peak. For B=sum B_j(q) the payload is
+
+  f + r B,   f=44+8k+8n,   r=12+8k.
+
+Six u32 fields, a u64 load, two u32 fields, k i64 scores, n u32 choices
+and n+1 u32 layer counts give f. Each record is a u32 and W i64 words.
+Add 64 bytes of prefix and the 24-byte format identifier (already
+aligned) for the artifact. The source compares the payload alone to
+R=268435456, using (n+1)C records. The same numerical limit separately
+applies to workspace. Other ceilings are C ≤ 2000000, nC ≤ 32000000,
+word count ≤ 2^32, 1 ≤ k ≤ 4, n ≤ 4096 and ≤ 255 options per family.
+Hence after cell checks (n+1)C ≤ 34000000 fits u32, and even the
+uncapped byte formula fits u64. Before those checks C ≤ 2^32 in u64,
+K < 2^20, so K C W < 2^55 and the load sums fit u64. Use the source's
+checked conversions and products for platform-sized lengths.
+
+* Two opposite outcomes
+
+** C1476, eight families
+
+Take M=b=699999, k=4 and loads 699999, 1 and six copies of 100000,
+one per family in that order, each scoring (1,0,0,0). All survive.
+Then g=1, C=700000, nC=5600000, word count ≤ 28000000.
+Workspace = 384+64+5600000+252000000 = 257600448.
+Dense estimate = 140+44·6300000 = 277200140 > R.
+Even replacing just the terminal layer by one record gives
+140+44·5600001 = 246400184 < R. The product sum is 511, giving
+22624 payload bytes. A suffix of a identical 100000 loads has a+1
+records, summing to 28 for a=0 through 6. Prepending 1 gives eight
+records, at zero and 1+100000s for s=0 through 6 (cheapest s+1 items).
+The 699999 option alone ties a score available at load 1 and combines
+with nothing else. The root repeats those eight records. Hence B=44,
+payload 2076, artifact 2164. These are counterfactual sizes under
+the exact recurrence, since the pinned source refuses preparation.
+
+** Dense rows can exhaust the payload even after perfect counting
+
+Take k=1, M=b=65535, n=238. Give the rightmost 16 families, from
+right to left, loads 1,2,4,...,32768. Give each earlier family load 1.
+One option per family, score equal to load. All survive, g=1, C=65536,
+nC=15597568 and word count ≤ 2nC. Workspace is
+(239·16+238)65536 + 238·32 = 266214848 < R.
+For suffix lengths 0 through 15 binary expansion gives 1,2,...,32768
+records, totaling 65535. Every longer suffix covers every cell, hence
+B=65535+223·65536=14680063 and payload
+1956+20·14680063 = 293603216 > R.
+This failure is intrinsic to emitting these exact rows in this format.
+It proves no lower bound on other proofs or encodings.
