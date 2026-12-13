@@ -1,0 +1,456 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three Missing Signs},
+ pdfauthor={Tavis Rudd},pdfsubject={Optimal Reconstruction from Unsigned Pulses}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / ordered-reconstruction}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\striprow}[5]{
+ \node[left] at (1.82,#1) {#2};
+ \foreach \a/\b/\c in {0/#3/blue!28,#3/#4/gold!47,#4/#5/red!27,#5/24/blue!62}{
+ \ifnum\a<\b\relax
+ \draw[ink,thin,fill=\c] ({2+.39*\a},#1-.31) rectangle ({2+.39*\b},#1+.31);
+ \fi}
+ \foreach \j in {1,...,23}\draw[white,thin] ({2+.39*\j},#1-.27)--++(0,.54);}
+\newcommand{\pulses}[4]{
+ \draw[secondary,->] (.56,#1)--(11.57,#1);
+ \foreach \x/\s in {2/#2,5.33/#3,9.72/#4}{
+  \ifnum\s=1\relax
+   \draw[solidline] (\x-.46,#1)--(\x,#1+.84)--(\x+.46,#1);
+   \fill[blue] (\x,#1+.84) circle (2pt);
+  \else
+   \draw[highlight,dashed] (\x-.46,#1)--(\x,#1-.84)--(\x+.46,#1);
+   \draw[red,thick] (\x,#1-.84) circle (2.2pt);
+  \fi}}
+\newcommand{\pulsediagram}{
+ \pulses{5.15}{1}{-1}{1}
+ \pulses{2.75}{-1}{1}{-1}
+ \pulses{.38}{1}{1}{1}
+ \foreach \x in {2,5.33,9.72}\draw[secondary,dotted] (\x,1.28)--(\x,6.1);
+ \node[right] at (11.66,5.15) {A};
+ \node[right] at (11.66,2.75) {B};
+ \node at (6.5,.07) {record};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / STATISTICAL RECONSTRUCTION}\par\vfill
+\begin{minipage}{.469\linewidth}
+{\sizeat{34}{39}Three missing signs\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{32pt}
+{\sizeat{13}{16}Optimal Reconstruction from Unsigned Pulses\par}
+\vspace{12pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.495\linewidth}
+\centering\begin{tikzpicture}[x=1cm,y=1.14cm,>=Stealth]
+\pulsediagram
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{illustration}\quad
+A vibration logger stores pulse times and absolute heights. Opposite
+directions leave identical records. The drawings omit noise and
+the shape of a real pulse.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE RECORD}{One unsigned record admits eight sign patterns}
+{Fix the three pulse locations. Each true sign is independently positive with the same unknown probability $p$, anywhere from zero to one.}
+\begin{panel}
+\sub{Group by positive count}{exact example}
+The logger gives no information about $p$ once we fix these locations.
+We must choose one probability law for the three signs.
+\begin{fig}
+\foreach \x/\n/\lab in {1.32/0/{(1-p)^3},4.41/1/{3p(1-p)^2},7.52/2/{3p^2(1-p)},10.55/3/{p^3}}{
+ \node at (\x,4.8) {count $\n$};
+ \node[blue] at (\x,.72) {$\lab$};}
+\foreach \x/\y/\lab in {1.32/2.92/---,4.41/3.76/+--,4.41/2.92/-+-,4.41/2.08/--+,7.52/3.76/-++,7.52/2.92/+-+,7.52/2.08/++-,10.55/2.92/+++}
+ \node[fill=quiet,minimum width=1.95cm,minimum height=.62cm] at (\x,\y) {$\lab$};
+\end{fig}
+\captionline{Each box represents one ordered pattern. The formula
+under a column gives the total probability of all its boxes.}
+\vspace{9pt}
+Every pattern within one column has the same true probability.
+Draw a count and choose a box in its column uniformly. The count
+error then equals the error on the eight patterns because splitting
+both masses equally preserves their absolute difference in total.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the probability in common}{local argument}
+For two distributions, add the smaller mass in each column.
+This overlap is one minus total variation, abbreviated TV.
+\begin{fig}
+\striprow{4.42}{$p=0$}{24}{24}{24}
+\striprow{2.91}{$p=\frac12$}{3}{12}{21}
+\draw[solidline,|-|] (2,1.93)--(3.17,1.93);
+\node[right] at (3.39,1.93) {shared mass $3/24$};
+\foreach \x/\lab in {2.585/0,4.925/1,8.435/2,10.775/3}
+ \node at (\x,3.56) {$\lab$};
+\node at (6.5,.8) {each unit carries probability $1/24$};
+\end{fig}
+\captionline{The pure negative law puts all 24 units in count zero.
+Only three units of the fair law can match it there.}
+\vspace{9pt}
+Indeed $\min(a,b)=(a+b-|a-b|)/2$. Thus the TV error here is
+$1-3/24=7/8$. We want the largest overlap we can guarantee
+simultaneously for all $p$. The goal is to reproduce a distribution.
+The actual signs are lost.
+\end{panel}
+\takeaway{The logger cannot choose a different reconstruction for each bias. One law must serve the entire interval.}
+
+\plate{2}{INDEPENDENT COINS}{Three separate coins cannot improve the worst case}
+{Let the reconstructed signs be independent, with probabilities $p_1,p_2,p_3$ of pointing up. We may choose all three probabilities freely.}
+\begin{panel}
+\sub{Multiply the two endpoint chances}{visual proof}
+At $p=0$ the only pattern that contributes to overlap is $---$.
+At $p=1$ it is $+++$. Call the two chances $A$ and $B$.
+\begin{fig}
+\foreach \x/\j in {2.7/1,5.83/2,8.96/3}{
+ \node[blue] at (\x,4.58) {$1-p_\j$};
+ \node[red] at (\x,3.47) {$p_\j$};
+ \draw[secondary,thin] (\x-1,4.08) rectangle (\x+1,5);
+ \draw[secondary,thin] (\x-1,3) rectangle (\x+1,3.92);
+ \draw[secondary,->] (\x,2.92)--(\x,2.2);
+ \node at (\x,1.8) {$\le1/4$};}
+\node at (.77,4.58) {$A$};
+\node at (.77,3.47) {$B$};
+\foreach \x in {4.27,7.4}{
+ \node at (\x,4.58) {$\times$};
+ \node at (\x,3.47) {$\times$};
+ \node at (\x,1.8) {$\times$};}
+\node at (5.84,.59) {$AB\le 1/64$};
+\end{fig}
+\captionline{Multiply each vertical pair. The product is
+$p_i(1-p_i)=1/4-(p_i-1/2)^2$, at most a quarter.}
+\vspace{9pt}
+One of $A,B$ must be at most $1/8$. Fair independent coins attain
+that bound. Every pattern then has mass $1/8$. One of eight true patterns must have at least that much mass.
+It supplies $1/8$ overlap on its own.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the marginals fair}{exact example}
+A single joint draw can put much more mass at both ends.
+The two rows below give probabilities of counts zero through three.
+\begin{fig}
+\striprow{4.05}{coins}{3}{12}{21}
+\striprow{1.82}{joint}{10}{12}{14}
+\foreach \x/\lab in {2.585/3,4.925/9,8.435/9,10.775/3}
+ \node at (\x,4.75) {$\lab$};
+\foreach \x/\lab in {3.95/10,6.29/2,7.07/2,9.41/10}
+ \node at (\x,2.52) {$\lab$};
+\node at (6.5,.68) {units of $1/24$};
+\end{fig}
+\captionline{Both rows are unchanged by reversing all signs. With
+uniform placement each reconstructed sign is fair.}
+\vspace{9pt}
+Draw the count with probabilities $(5,1,1,5)/12$ and place the
+positive signs uniformly. Each endpoint now gets $5/12$. The true
+law at $p=1/2$ has much more mass in the middle. Can it force a
+smaller overlap?
+\end{panel}
+\takeaway{Independence costs at least $7/8$ in worst TV error. A joint draw can protect both ends at once.}
+
+\plate{3}{THE LIMIT}{Three possible biases put a ceiling on every reconstruction}
+{Ask for guaranteed overlap $b$. We can test a proposed decoder with different true laws, even though the decoder sees only one record.}
+\begin{panel}
+\sub{Make three disjoint demands}{exact example}
+Use one block for each pure outcome and one for all mixed patterns.
+The three true laws put very different amounts in these blocks.
+\begin{fig}
+\foreach \x/\s in {3.28/{---},6.65/{\text{mixed}},10.03/{+++}}
+ \node at (\x,4.91) {$\s$};
+\foreach \y/\p/\a/\b/\c in {3.94/0/24/0/0,2.53/{1/2}/3/18/3,1.12/1/0/0/24}{
+ \node at (.9,\y) {$p=\p$};
+ \foreach \x/\v in {3.28/\a,6.65/\b,10.03/\c}{
+  \ifnum\v>10\relax
+  \draw[blue,thick,fill=blue!13] (\x-1.44,\y-.55) rectangle (\x+1.44,\y+.55);
+  \else
+  \draw[quiet,fill=quiet] (\x-1.44,\y-.55) rectangle (\x+1.44,\y+.55);
+  \fi
+  \node at (\x,\y) {$\v/24$};}}
+\end{fig}
+\captionline{Read down each column. Its highlighted entry is a demand
+from one possible bias. The three entries belong to different rows.}
+\vspace{8pt}
+At the two pure biases all overlap must occur in the corresponding
+end block. At the fair bias the two ends together can supply at most
+$6/24=1/4$. The mixed block must supply the rest.
+\end{panel}\hfill
+\begin{panel}
+\sub{Add the minimum masses}{visual proof}
+Whatever dependence we use, the decoder has only one unit of mass.
+It must put at least $b$, $b-1/4$ and $b$ into these disjoint blocks.
+\begin{fig}
+\draw[secondary,|-|] (1.02,4.35)--(11.1,4.35);
+\node[above] at (6.06,4.46) {available mass $1$};
+\foreach \l/\r/\txt/\col in {1.02/5.22/b/blue!25,5.22/6.9/{b-1/4}/gold!35,6.9/11.1/b/blue!55}{
+ \draw[fill=\col] (\l,2.48) rectangle (\r,3.54);
+ \node at ({(\l+\r)/2},3.01) {$\txt$};}
+\foreach \x/\lab in {3.12/{5/12},6.06/{2/12},9/{5/12}}
+ \node at (\x,1.87) {$\lab$};
+\node at (6.06,.7) {$3b-1/4\le1$};
+\end{fig}
+\captionline{The bar shows the limiting case. A larger common
+overlap would require more than one unit of probability.}
+\vspace{8pt}
+Rearranging gives $b\le5/12$, or worst error at least $7/12$.
+This proof covers every joint distribution on the eight patterns,
+including rules that place signs unevenly within a count.
+\end{panel}
+\takeaway{The three tests rule out every better decoder. We still have to cover every bias between the tests.}
+
+\plate{4}{ALL BIASES}{The joint law reaches the ceiling on the whole interval}
+{Use $(5,1,1,5)/12$ on counts zero through three with uniform placement. Sign reversal reduces the proof to $0\le p\le1/2$.}
+\begin{panel}
+\sub{When one end suffices}{local argument}
+The all-negative probability is $(1-p)^3$. Whenever it reaches
+$5/12$, the first column alone supplies every unit of overlap we need.
+\begin{fig}
+\draw[axis] (1,.76)--(11.48,.76) node[right] {$p$};
+\draw[axis] (1,.76)--(1,5.08);
+\fill[blue!9] (1,.78) rectangle (6,4.76);
+\draw[solidline,domain=0:.5,samples=90] plot({1+20*\x},{.76+4*(1-\x)^3});
+\draw[highlight,dashed] (1,2.42667)--(11,2.42667);
+\node[left] at (1,2.42667) {$\frac5{12}$};
+\node[left] at (1,4.76) {$1$};
+\foreach \x/\s in {1/0,6/{1/4},11/{1/2}}\node[below] at (\x,.73) {$\s$};
+\node at (3.3,1.61) {one end};
+\node[blue] at (8.52,3.52) {$(1-p)^3$};
+\end{fig}
+\captionline{The shaded range ends just before the exact crossing.
+At a quarter the height is $27/64>5/12$.}
+\vspace{8pt}
+In the remaining case $(1-p)^3<5/12$ we therefore have $p>1/4$.
+Both end probabilities are below the amounts reserved for them.
+So all their true mass contributes to overlap.
+\end{panel}\hfill
+\begin{panel}
+\sub{When the middle must help}{visual proof}
+For $1/4<p\le1/2$ the smaller of the two middle probabilities is
+$3p^2(1-p)\ge3/32>1/12$. Each fills its entire allocation.
+\begin{fig}
+\draw[axis] (1,.76)--(11.48,.76) node[right] {$p$};
+\draw[axis] (1,.76)--(1,5.08);
+\fill[blue!17,domain=.25:.5,samples=80] (1,.76)--
+ plot({40*\x-9},{.76+6*(1-3*\x*(1-\x))})--(11,.76)--cycle;
+\fill[gold!36,domain=.25:.5,samples=80]
+ plot({40*\x-9},{.76+6*(1-3*\x*(1-\x))})--
+ plot[domain=.5:.25]({40*\x-9},{1.76+6*(1-3*\x*(1-\x))})--cycle;
+\draw[solidline,domain=.25:.5,samples=80] plot({40*\x-9},{1.76+6*(1-3*\x*(1-\x))});
+\draw[highlight,dashed] (1,3.26)--(11,3.26);
+\node[left] at (.96,3.26) {$\frac5{12}$};
+\node at (5.76,1.5) {both ends};
+\node at (6.7,2.83) {middle $1/6$};
+\foreach \x/\s in {1/{1/4},11/{1/2}}\node[below] at (\x,.73) {$\s$};
+\end{fig}
+\captionline{Where neither end saturates, the top curve gives the
+exact overlap. The plot extends the expression left to $1/4$.}
+\vspace{8pt}
+The two ends contribute $p^3+(1-p)^3=1/4+3(p-1/2)^2$.
+Add $1/6$ from the middle and the overlap is at least $5/12$.
+Equality holds at the fair bias.
+\end{panel}
+\takeaway{The worst error falls from $7/8$ to $7/12$. A matching lower bound proves that no joint decoder can do better.}
+
+\plate{5}{A TRAP}{A poor decoder can pass all three tests}
+{Keep $5/12$ at each end. Put the remaining sixth on just two complementary patterns. We now have to check placements as well as counts.}
+\begin{panel}
+\sub{Transfer one unit in 24}{exact example}
+Compare two rules on the four patterns shown. All unlisted
+patterns get zero. Each row sums to 24 units.
+\begin{fig}
+\foreach \x/\s in {3.21/---,5.55/+--,7.9/-++,10.26/+++}
+ \node at (\x,4.86) {$\s$};
+\foreach \y/\lab/\a/\b in {3.89/A/2/2,2.74/B/1/3}{
+ \node at (1,\y) {rule \lab};
+ \foreach \x/\v in {3.21/10,5.55/\a,7.9/\b,10.26/10}{
+  \node[fill=quiet,minimum width=2cm,minimum height=.88cm] at (\x,\y) {$\v$};}}
+\draw[highlight,->] (5.55,2.13) to[bend right=28] (7.9,2.13);
+\node at (6.72,.93) {one unit};
+\end{fig}
+\captionline{At $p=1/2$ each true pattern has 3 units. Both rules
+overlap in $3+4+3=10$ units, just as at either pure bias.}
+\vspace{8pt}
+If neither end saturates, $1/4<p<3/4$. On the lower half of this
+range $+--$ supplies its whole allocation. Any shortfall on $-++$
+must be paid from the excess at the two ends. For rule A we can
+reflect the argument to cover the other half.
+\end{panel}\hfill
+\begin{panel}
+\sub{Find a fourth test}{local argument}
+For $1/4<p\le1/2$, the pattern $-++$ has probability
+$p^2(1-p)$. The ends can give $3(p-1/2)^2$ above a quarter.
+\begin{fig}
+\draw[axis] (.94,.72)--(11.56,.72) node[right] {$p$};
+\draw[axis] (1,.72)--(1,5.14);
+\draw[highlight,dashed] (1,3.72)--(11,3.72);
+\node[left] at (1,3.72) {$1/8$};
+\draw[solidline,domain=.4:.5,samples=100] plot({100*\x-39},{.72+200*(\x^2*(1-\x)+3*(\x-.5)^2-.11)});
+\draw[secondary,dotted] (6.283,.72)--(6.283,2.48);
+\fill[red] (6.283,2.494) circle (2.3pt);
+\node[below] at (6.283,.72) {$p_0$};
+\node[below] at (1,.72) {$2/5$};
+\node[below] at (11,.72) {$1/2$};
+\node[left] at (.83,.72) {$0.11$};
+\node[blue] at (8.01,4.68) {$g(p)$};
+\end{fig}
+\captionline{Vertical scale starts at $0.11$. The curve dips below
+the $1/8$ assigned by rule B before it meets that level at $1/2$.}
+\vspace{8pt}
+Set $g(p)=p^2(1-p)+3(p-1/2)^2$. Its derivative is
+$-3p^2+8p-3$. The minimum occurs at $p_0=(4-\sqrt7)/3$.
+Since $p_0>9/20$, $g(p_0)>(9/20)^2/2>1/12$. Also
+$p(1-p)^2\ge1/8$ on this half. Rule A works.
+But $g(p_0)<g(1/2)=1/8$.
+Rule B falls short at $p_0$ by $1/8-g(p_0)$.
+\end{panel}
+\takeaway{Three biases certify the best possible error. They cannot certify every proposed decoder.}
+
+\plate{6}{MORE PULSES}{An ordered partition gives a short certificate}
+{For $m$ pulses let $P_p(i)=\binom mi p^i(1-p)^{m-i}$. Each count block $B$ has a largest possible mass $W(B)$ as $p$ varies.}
+\begin{panel}
+\sub{Why the winners stay in order}{local argument}
+Choose several possible biases in increasing order. In each count
+column highlight the largest probability among these rows.
+\begin{fig}
+\foreach \x in {0,...,4}\node at (2.54+2*\x,4.92) {count \x};
+\foreach \y/\p/\a/\b/\c/\d/\e in {
+ 3.97/{1/4}/81/108/54/12/1,
+ 2.69/{1/2}/16/64/96/64/16,
+ 1.41/{3/4}/1/12/54/108/81}{
+ \node at (.75,\y) {$\p$};
+ \foreach \x/\v in {0/\a,1/\b,2/\c,3/\d,4/\e}{
+  \ifnum\v>80\relax
+   \draw[blue,fill=blue!12,thick] ({1.61+2*\x},\y-.53) rectangle ++(1.86,1.06);
+  \fi
+  \node at (2.54+2*\x,\y) {$\v$};}}
+\node at (6.55,.39) {four pulses, units of $1/256$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad These three rows illustrate
+the order. They do not claim to be the worst choice of biases.}
+\vspace{7pt}
+For $0<s<t<1$ the ratio $P_t(i)/P_s(i)$ increases by the factor
+$t(1-s)/(s(1-t))>1$ at every step in i. A later row that takes
+the lead keeps it against the earlier row. At ties choose the
+later row. The endpoint laws occupy only the outer columns.
+\end{panel}\hfill
+\begin{panel}
+\sub{Turn a partition into a bound}{visual proof}
+Suppose a decoder q has TV error at most $R$. For every block B,
+test it at the bias maximizing that block's mass. Then
+$q(B)\ge W(B)-R$.
+\begin{fig}
+\foreach \x in {0,...,8}\node at (1.37+1.15*\x,4.75) {$\x$};
+\foreach \a/\b/\n/\col in {0/1/1/blue!24,2/5/2/gold!34,6/8/3/blue!45}{
+ \draw[fill=\col] ({.84+1.15*\a},3.17) rectangle ({1.9+1.15*\b},4.17);
+ \node at ({1.37+.575*(\a+\b)},3.67) {$B_\n$};
+ \draw[secondary,->] ({1.37+.575*(\a+\b)},3.03)--++(0,-.77);
+ \node at ({1.37+.575*(\a+\b)},1.83) {$W(B_\n)-R$};}
+\draw[secondary,|-|] (.84,1.1)--(11.1,1.1);
+\node at (6,.52) {at most one unit in total};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad An arbitrary three-block
+partition of nine count columns. Width denotes number of counts.}
+\vspace{7pt}
+For h blocks the demands add to at most one. Thus
+\[
+ R\ge\frac{\sum_B W(B)-1}{h}.
+\]
+The argument proves a lower bound for any partition. To show
+that the largest such bound is attainable we need one decoder
+covering even disconnected tests.
+\end{panel}
+\takeaway{A short list of count cuts can refute a promised error. An optimal reconstruction needs a second argument.}
+
+\plate{7}{THE CONSTRUCTION}{Read the decoder from two changes of curve}
+{Back at three pulses, imagine sweeping the possible bias $v$ from zero to one. At each switch a new group of columns starts contributing.}
+\begin{panel}
+\sub{Keep the highest curve}{from the paper}
+The binomial proof, sections 4 and 5, gives the expired mass as
+the largest of $0$, $5/12-(1-v)^3$ and $v^3-5/12$ here.
+It measures selected probability already lost as the sweep advances.
+\begin{fig}
+\draw[axis] (.89,.82)--(11.45,.82) node[above] {$v$};
+\draw[axis] (1,.55)--(1,5.05);
+\draw[blue,dashed,domain=.227:1,samples=100] plot({1+10*\x},{.82+6.6*(5/12-(1-\x)^3)});
+\draw[red,dashed,domain=.726:1,samples=90] plot({1+10*\x},{.82+6.6*(\x^3-5/12)});
+\draw[solidline,line width=1.7pt] (1,.82)--(3.531,.82);
+\draw[solidline,line width=1.7pt,domain=.2531:.94096,samples=100] plot({1+10*\x},{.82+6.6*(5/12-(1-\x)^3)});
+\draw[highlight,line width=1.7pt,domain=.94096:1,samples=50] plot({1+10*\x},{.82+6.6*(\x^3-5/12)});
+\draw[secondary,dotted] (10.4096,.82)--(10.4096,3.57);
+\foreach \x/\lab in {1/0,3.531/{v_0},10.4096/h,11/1}
+ \node[below] at (\x,.75) {$\lab$};
+\fill[ink] (3.531,.82) circle (2.5pt);
+\fill[ink] (10.4096,3.57) circle (2.5pt);
+\node[blue] at (5.75,4.42) {$5/12-(1-v)^3$};
+\node[red] at (7.46,1.77) {$v^3-5/12$};
+\end{fig}
+\captionline{Solid curves trace the maximum. Dashed curves show
+only nearby continuations. The last alternative can win only after
+its eligibility point $2/3$.}
+\vspace{7pt}
+The first switch solves $(1-v_0)^3=5/12$. The second solves
+$3h(1-h)=1/6$ with $h>2/3$, so $h=(3+\sqrt7)/6$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Reflect the answer}{exact example}
+Take the mass of count zero at $v_0$ and the two middle masses
+at $h$. Give the remaining probability to count three.
+\begin{fig}
+\foreach \y/\tag/\cut in {4.42/forward/10.23616,2.82/reverse/13.76384,1.22/average/12}{
+ \node[left] at (2.1,\y) {\tag};
+ \foreach \l/\r/\col in {0/10/blue!24,10/\cut/gold!42,\cut/14/red!30,14/24/blue!58}
+  \draw[fill=\col] ({2.25+.38*\l},\y-.33) rectangle ({2.25+.38*\r},\y+.33);}
+\draw[secondary,dotted] (6.05,.73)--(6.05,4.95);
+\draw[secondary,dotted] (7.57,.73)--(7.57,4.95);
+\node at (4.15,.46) {$5/12$};
+\node at (6.81,.46) {$1/6$};
+\node at (9.47,.46) {$5/12$};
+\end{fig}
+\captionline{Both sweeps allocate the same amount to the mixed
+patterns. Reversing the order exchanges counts one and two.}
+\vspace{7pt}
+The forward row is $(5/12,(1-h)/6,h/6,5/12)$ since
+$3h(1-h)=1/6$. The two sweeps average to $(5,1,1,5)/12$.
+Plate 4 verifies that average directly. The general proof tracks
+the selected heights to certify each sweep separately.
+\end{panel}
+\takeaway{One optimal error can have many optimal reconstructions. The symmetric law is especially easy to check.}
+\end{document}

@@ -133,3 +133,21 @@ between them, and why testing a candidate needs more than those rows.
 7. Work through the three-pulse expired-area envelope, both switch
    locations and the resulting asymmetric law. Reflection recovers
    the opening center. Refer to the proof for general sufficiency.
+
+** Private build · 13 December
+:PROPERTIES:
+:ID: org:01a26e9f-11e4-74ff-9cfe-2a5df5be1237
+:ADDED: [2026-12-13 Sun 01:57]
+:END:
+
+[[file:README.md][Navigation]] · [[file:visual_proof/signs.pdf][Seven plates]] · [[file:visual_proof/signs.tex][Source]]. The final plate imports the general
+construction. Its numerical instance is the [[file:opus.org][three-pulse control]].
+The eight-pattern optimality proof fits on plates 2–4.
+
+Ran =make update= and =make check= in visual_proof, matching the PDF
+and all eight 180 dpi PNGs. Inspected the cover and seven plates in
+color and grayscale, metadata, numbering and fourteen panel labels.
+The visual_accordion.py conversion was idempotent. Firefox navigation
+at 1120 and 390 pixels loaded every image and followed each thumbnail
+and return link with the details initially open and closed.
+Await an unaided reader and a confirmed public destination.

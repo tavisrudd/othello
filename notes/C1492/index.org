@@ -124,3 +124,5 @@ implementation, novelty verdict or publication approved here.
   instead concerns finite samples along a sequence of intervals.
   [[file:2026-12-13-search.org][Ordered cut search and entry times]] count mathematical queries,
   including monotone roots, separately from their evaluation cost.
+
+- [[file:visual_proof/signs.pdf][Three missing signs]] · [[file:README.md][Navigation]] · [[file:guide.org][Visual checks]].
