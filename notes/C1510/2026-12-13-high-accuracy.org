@@ -27,7 +27,7 @@ volume. The following two laws concern the same joint TV loss.
 Fix C>1. Write γ for the centered density of covariance (1−1/C)I
 and H=γ(0). Then
 \[
- \lambda E_C(\lambda)\to H,\qquad
+ \lambda E_C(\lambda)\to H\quad(\lambda\to\infty),\qquad
  \log(\lambda_C/\lambda_\infty)\to
  \frac d2\log\frac C{C-1}\qquad(\alpha\downarrow0).
 \]
@@ -125,4 +125,7 @@ accuracy limit even though the unsmoothed TV gap stays positive.
 The crossover when C−1 and α vanish together is still open here.
 These estimates suggest comparing the extra variance 1−1/C
 with the squared optimal radius at equality. No joint scaling
-claim or new work allocation. Keep this check private pending review.
+claim or new work allocation. Directed Astra review of c88657709
+verified both limits, the unsmoothed distance and the two inversions.
+Separated the limit variables in the display. Keep this extension
+private pending an editorial scope decision.

@@ -12,7 +12,9 @@ depth. All thirteen have =partial= passage records. This map reuses
 only the comparisons linked by the [[file:2026-12-13-charter.org][approved charter]]. No new external
 read, search, priority assessment or inference about other versions.
 Titles, identifiers and author names match the available records.
-Where those give surnames alone, the bibliography does likewise.
+For the last six entries I also checked author bylines on the first
+page of the same cached text extractions on 13 December. Those
+metadata checks supplied given names without changing read depth.
 
 For each preprint, the cache key is arXiv followed by a colon and
 the versionless number below. Access was through shared PDF text

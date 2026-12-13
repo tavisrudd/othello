@@ -81,11 +81,11 @@ Both limits in \eqref{eq:radial-limit} therefore hold along the
 subsequence, proving uniformity since the limit is independent of $u$.
 
 \begin{lemma}\label{lem:cap-average}
-For any nonnegative measure $G$ on output counts with mass
-$|G|=O(N^{d/2})$ and any fixed $r>0$,
+For any nonnegative measure $M$ on output counts with mass
+$|M|=O(N^{d/2})$ and any fixed $r>0$,
 \[
- \int\ov(P_p^N,G)\,d\pi(p)
- \le \Pr(\chi_d>r)+\frac{|G|v_dr^d}{VN^{d/2}}+o(1).
+ \int\ov(P_p^N,M)\,d\pi(p)
+ \le \Pr(\chi_d>r)+\frac{|M|v_dr^d}{VN^{d/2}}+o(1).
 \]
 \end{lemma}
 
@@ -93,7 +93,7 @@ $|G|=O(N^{d/2})$ and any fixed $r>0$,
 Outside $\rho(y,p)\le r/\sqrt N$ charge the overlap to $P_p^N$.
 Equation~\eqref{eq:radial-limit} gives the tail probability up to
 $o(1)$, since the excluded strip has probability $O(b)$.
-Inside, charge to $G$. For each fixed $y$ the possible $p$ lie
+Inside, charge to $M$. For each fixed $y$ the possible $p$ lie
 in the ball of Lemma~\ref{lem:fisher}. Sum over $y$.
 \end{proof}
 
@@ -102,8 +102,8 @@ Suppose $a/(VN^{d/2})\to\lambda\in(0,\infty)$. Along a subsequence
 realizing the upper limit of $\Bknown(N,a)$ choose optimal bands
 and pass to a further subsequence with $|g|\to x$. Apply
 Lemma~\ref{lem:cap-average} separately to the two overlaps in
-Lemma~\ref{lem:band}. For $G=g$ the integral tends to zero by
-letting $r$ grow after $N$. For $G=ag$ take the infimum over $r$.
+Lemma~\ref{lem:band}. For $M=g$ the integral tends to zero by
+letting $r$ grow after $N$. For $M=ag$ take the infimum over $r$.
 The worst overlap cannot exceed either average bound, giving
 \[
  \limsup_N\Bknown(N,a)\le\min\{1-x,F(\lambda x)\}.

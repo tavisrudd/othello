@@ -47,6 +47,10 @@ and any event $E$ of output strings, its kernel must satisfy
 For a sample this compares even two strings differing everywhere.
 We measure error after averaging the kernel over the random input
 at each $p$. Privacy holds before this averaging.
+When $n\ge N$, simply returning the first $N$ observations solves
+the unrestricted problem exactly \cite[Section~3]{axelrod}.
+On two constant input blocks of different letters this rule gives
+disjoint outputs, violating privacy at every finite budget.
 
 For instance, a load test might use synthetic sequences of requests
 routed independently to servers with fixed probabilities. The simulator
@@ -138,10 +142,7 @@ limit taken first.
 \end{theorem}
 
 \subsection{The cost of observing a sample}
-When $n\ge N$, deleting all but $N$ observations solves the
-unrestricted problem exactly \cite[Section~3]{axelrod}. The
-resulting kernel can have disjoint supports on two input blocks.
-By contrast, any private sample kernel yields a private known-law
+Any private sample kernel yields a private known-law
 kernel by simulating its input. This preservation under input
 randomization also appears in \cite[Appendix A.2]{vuursteen}.
 The privacy unit here is one whole block, as in user-level
@@ -160,9 +161,13 @@ by averaging over the counts. Finite exchangeability estimates
 of order $N/n$ for fixed alphabet and large $n/N$.
 The question is what loss persists even for the best private rule.
 
-Section~\ref{sec:known} derives the known-law constant. The need
-to control rare types also occurs in universal coding
-\cite{xie,yagli,takeuchi}. Here the criterion is joint overlap.
+Section~\ref{sec:known} derives the known-law constant. In universal coding,
+Takeuchi and Barron \cite{takeuchi} relate regret to Fisher volume
+for fits in an interior domain. At the boundary Xie and Barron
+\cite{xie} identify a penalty for the Jeffreys mixture on constant
+strings and repair it with sample-size dependent mass. Yagli,
+Altu\u{g} and Verd\'u \cite{yagli} treat faces for R\'enyi redundancy.
+Here we need uniform control of joint overlap even at a face.
 Section~\ref{sec:profile} obtains the sample limit by conditioning
 on the observed counts. Section~\ref{sec:shells} uses analytic
 support arguments familiar from Gaussian channel capacity
