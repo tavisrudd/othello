@@ -1,0 +1,239 @@
+#+title: C1523 · Sharp worst-case energy decay for the Fisher solve
+#+date: 2026-12-13
+
+* Result and dependence
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30ced773e3a9
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+No new external sources and zero external full texts read here.
+Use the [[file:sampling.org::*A direct match][audited lower bound]] with the depth and attribution recorded
+there. The following deductions assume $C\succeq M$ and use the
+[[file:../C1521/bayes.org::*1 · A uniformly conditioned Fisher solve][binary product law and preconditioner]] and its [[file:../C1521/astra-fisher.org][local review]].
+They are private hand proofs for independent checking.
+
+For exact preconditioned conjugate gradients let $R_k$ denote
+the supremum of the relative energy norm of the error after k
+steps, over positive weights, dimensions, fixed sample sizes,
+right sides and nonzero initial errors, on the undamped quotient.
+For every $k\ge1$,
+\[
+ \frac{(2k)^{-k}}{12e^3}\ \le\ R_k\ \le\ (2k)^{-k}.
+\]
+The upper bound also holds after nonnegative identity damping
+and grouping. The lower bound uses just one draw and $n=k+2$,
+the smallest undamped dimension with any error left at step k.
+The worst iteration count for tolerance $\varepsilon$ is thus
+$(1+o(1))L/\log L$, $L=\log(1/\varepsilon)$, by taking logs
+and testing $k=(1\pm\eta)L/\log L$ for fixed $0<\eta<1$.
+This is a bound for this iteration with exact arithmetic.
+It gives no lower bound on the cost of solving the equations
+by other means. The one-draw examples even admit direct division.
+
+* The excess eigenvalues sum to one
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30cdb4c63ab4
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Use inclusion indicators X of a size m subset of n, with positive
+product weights and $0<m<n$. Write $C=\operatorname{Cov}(X)$,
+$d_i=C_{ii}$, $D=\operatorname{diag}(d)$ and
+$M=D-dd^\top/\sum_i d_i$. On removing constants the eigenvalues
+of the pair $(C,M)$ are the nonzero eigenvalues of
+$D^{-1/2}CD^{-1/2}$, since the corresponding transform of M
+is orthogonal projection off $\sqrt d$. The normalized trace
+is n. Thus there are $n-1$ eigenvalues $1+s_i$ with
+\[
+                  s_i\ge0,\qquad \sum_i s_i=1 .
+\]
+In particular a single eigenvalue near two forces every other
+one near one.
+
+To include grouping by a linear map P from group coordinates
+to individual coordinates, write $C-M=M^{1/2}E M^{1/2}$ where
+E is positive semidefinite with trace one, using the quotient
+inverse square root and zero on constants. For
+$B=P^\top MP+\lambda I$, the preconditioned excess over identity
+of $P^\top CP+\lambda I$ is $V^\top E V$ with
+$V=M^{1/2}P B^{-1/2}$. Use the quotient when $\lambda=0$.
+As $V^\top V\preceq I$ its trace cost is at most one. This
+also covers damping without grouping by taking P equal to I.
+
+* Sharp conditioning and collapse
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30cc696c358e
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+For any fixed n at least three and any m, take m weights one
+and all others $\delta\downarrow0$. The top subset has mass
+$1-O(\delta)$, each single swap has probability
+$\delta+O(\delta^2)$, and further swaps have probability
+$O(\delta^2)$. Subtract the top indicator before computing
+the covariance. Its second moment to first order is δ times
+the complete bipartite Laplacian and its mean outer product is
+$O(\delta^2)$. After normalization the two diagonal blocks
+tend to identities and the cross block tends to the all-ones
+matrix times $-1/\sqrt{m(n-m)}$. The limiting eigenvalues
+are zero, two and $n-2$ copies of one. Thus the supremum of
+the undamped condition number is two. At $n=2$ the quotient
+is one dimensional and the condition number is one.
+
+* Why the k-step bound improves on a fixed interval
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30cbc08a8935
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+Work with the symmetrically preconditioned matrix A, on the
+quotient if needed. Thus $A=I+F$ with F positive semidefinite
+and trace at most one. In these coordinates exact conjugate
+gradients minimizes $\|p(A)e_0\|_A$ over degree at most k with
+$p(0)=1$. Indeed the corrections span the first k powers
+$Ae_0,\ldots,A^ke_0$ and residual orthogonality is precisely
+the energy minimum. This characterization also follows by
+successively minimizing over a conjugate basis of that space.
+
+Start orthogonalization with $q_1=e_0/\|e_0\|_A$ using the A
+inner product. Multiplication by A is self-adjoint there, so
+$Aq_i$ is a combination of $q_{i-1},q_i,q_{i+1}$ with forward
+coefficient $\beta_i>0$ chosen by normalization. Early termination
+means an invariant space and exact solution. Otherwise let $J=J_{k+1}$ and let $J_i$
+be the leading i by i compression. In this inner product the
+trace is unchanged and $J_{k+1}-I$ is positive semidefinite
+with trace at most one. Testing its quadratic form on alternating
+signs gives $2\sum_{i=1}^k\beta_i\le1$.
+
+The monic characteristic polynomial $P_k(t)=\det(tI-J_k)$
+satisfies
+$P_k(A)q_1=(\prod_{i=1}^k\beta_i)q_{k+1}$.
+Expand along the final row to get the recurrence
+$P_i=(t-J_{ii})P_{i-1}-\beta_{i-1}^2P_{i-2}$, with
+$P_0=1,P_1=t-J_{11}$, then use the three-term relation above.
+Since $|P_k(0)|=\det J_k\ge1$, the legal polynomial
+$P_k/P_k(0)$ costs at most the product of the forward coefficients.
+The arithmetic-geometric mean inequality gives $(2k)^{-k}$.
+
+* A matching family from one draw
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30ca981f0b6a
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+We first record a way to force a polynomial lower bound. At
+$k+1$ distinct positive eigenvalues $\lambda_j$, let $\ell_j$
+be their Lagrange polynomials and $S=\sum_j|\ell_j(0)|$.
+Choose an initial error with fractions $|\ell_j(0)|/S$ of its
+squared energy in these eigendirections. Every legal polynomial
+has $1=\sum_j\ell_j(0)p(\lambda_j)$, so Cauchy-Schwarz gives
+relative energy norm at least $1/S$. The initial error is
+realizable with a zero starting guess by choosing the right side.
+
+Take $n=k+2$ and $m=1$. Let $x_i$ be the n zeros of
+$T_n(\cos\theta)=\cos(n\theta)$. Choose odds
+$z_i=c(1+x_i)$ and probabilities $p_i=z_i/(1+z_i)$ with
+$\sum p_i=1$. The sum increases continuously from zero to n
+and $\sum x_i=0$, so the unique c satisfies $c\ge1/n$.
+Use $p_i$ as the product weights. The normalized covariance is
+\[
+        I+\operatorname{diag}(z)-\sqrt z\sqrt z^\top.
+\]
+Write $t=\lambda-1$, $x=t/c-1$. The characteristic polynomial
+in t is $tP'(t)-(n-1)P(t)$ for $P(t)=\prod_i(t-z_i)$.
+Indeed the determinant of the diagonal matrix plus the rank-one
+term multiplies P by $1+\sum_i z_i/(t-z_i)$. As
+$P(t)=c^n T_n(x)/2^{n-1}$, the characteristic polynomial is
+$c^n Q(x)/2^{n-1}$ with
+\[
+               Q(x)=(1+x)T'_n(x)-(n-1)T_n(x).
+\]
+The rational factor decreases strictly between consecutive poles
+from positive to negative infinity. This gives $n-1$ distinct
+roots in those gaps. The remaining root $t=-1$ comes from
+normalization. Thus every positive eigenvalue corresponds to
+a root of Q with $-1<x<1$ and has $\lambda>1$.
+
+At any such root insert $(1+x)T'_n=(n-1)T_n$ into the two
+identities obtained by differentiating the cosine formula,
+\[
+ (1-x^2)T_n''=xT_n'-n^2T_n,\qquad
+ (1-x^2)(T_n')^2=n^2(1-T_n^2).
+\]
+They give
+\[
+ Q'(x)=-\frac{2n^2-3n+2+(2n-1)x}{1-x^2}\,T_n(x),
+ \qquad
+ T_n(x)^2=\frac{n^2(1+x)}
+ {n^2(1+x)+(n-1)^2(1-x)}\ge\frac{1+x}{2}.
+\]
+Since the numerator factor in $|Q'|$ is at least
+$(2n-3)(n-1)$ and $|T_n|/(1-x^2)\ge1/4$, we have
+$|Q'|\ge n^2/6$ for $n\ge3$.
+
+Let $R(\lambda)=\prod_{j=1}^{n-1}(\lambda-\lambda_j)$ over
+positive eigenvalues. Differentiating the full characteristic
+polynomial $\lambda R(\lambda)$ at $\lambda_j$ yields
+$\lambda_j|R'(\lambda_j)|=(c/2)^{n-1}|Q'(x)|$.
+Also $|R(0)|=\prod_j(1+s_j)\le e$ by the trace budget.
+Consequently
+\[
+ S=\sum_j\frac{|R(0)|}{\lambda_j|R'(\lambda_j)|}
+ \le\frac{6e(n-1)}{n^2}(2n)^{n-1}
+ \le 12e^3(2k)^k,
+\]
+using $(1+2/k)^k\le e^2$. This proves the lower bound.
+A smaller undamped n permits at most k positive eigenvalues,
+which one legal polynomial annihilates.
+
+* Exact one- and two-step suprema
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30c938711e2c
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+At one step the polynomial $1-2\lambda/3$ gives $1/3$.
+The collapse example and two-point interpolation attain this
+in the limit.
+
+For two steps write $b\ge a$ for the largest two excesses.
+Ignore cases with fewer than three positive eigenvalues, which
+solve exactly. All eigenvalues lie in $[1,1+a]\cup\{1+b\}$
+and $a+b\le1$. Put $u=\min(a,b/2)$, $h=u(b-u)$.
+At these eigenvalues $q(\lambda)=(\lambda-1)(1+b-\lambda)$
+lies in $[0,h]$. Hence $(h-2q)/(h+2(1+b))$ gives error at most
+$h/(h+2(1+b))$. For fixed u the ratio increases with b,
+so take $b=1-u$ and maximize $u(1-2u)/(2-u)$ for
+$0\le u\le1/3$. Differentiation gives $u=2-\sqrt3$.
+The sharp answer is
+\[
+ R_2=\frac{u(1-2u)}{2(2-u)+u(1-2u)},\qquad u=2-\sqrt3.
+\]
+
+Indeed at the three limiting eigenvalues $1,1+u,2-u$ the
+polynomial takes alternating signs of equal magnitude, precisely
+the signs of the interpolation coefficients at zero. Thus its
+error equals $1/S$ there. Use one draw on four items with
+probabilities $x,x,1-2x-\delta,\delta$ for
+$x=u/(1+u)$ and positive δ tending to zero. The pair contrast
+has eigenvalue $1/(1-x)=1+u$. The last normalized coordinate
+decouples with eigenvalue tending to one. Trace supplies the
+third limit. Continuity of the interpolation lower bound proves
+sharpness.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a2700b-5f96-76f8-93e9-30c842e53a5b
+:ADDED: [2026-12-13 Sun 08:35]
+:END:
+
+The sharp lower comparison imports more than the condition
+number. It leaves a single unit of spectral excess, forcing
+rapid collapse of conjugate-gradient error. The one-draw
+construction realizes the same decay up to absolute factors in
+minimal dimension. Exact multipliers beyond two steps remain
+undetermined. The worst iteration lower bound does not imply a
+hard application instance. Floating arithmetic, field-operation
+cost comparisons and priority for the solver consequences are
+separate questions.
