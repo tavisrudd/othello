@@ -1,0 +1,203 @@
+#+title: C1512 · Whole-message recovery at the correction boundary
+#+date: 2026-12-13
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-15724fb9a72d
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Zero full-text reads. Seven partial primary PDF reads. Bounded
+comparison for [[file:index.org][C1512]] and the [[file:../C1502/brief.org][projective-block-recovery brief]].
+No priority verdict. The mathematical transfers below are my reading
+of the cited statements, separate from the authors' claims.
+
+Lead with what the second batch can change. Every probe returns
+one indexed line record, including all its digits, or an erasure.
+An adversary fixes an array with 2e+s<D before the private coins.
+The decoder must recover the entire normalized message with probability
+at least 2/3 on each such array. A cap applies even to unsuccessful
+trials. Testing whether an arbitrary array satisfies the promise is
+a different task.
+
+In the [[file:../C1502/access.org][first-order argument]], a few local predictions per target
+tell the decoder *which* stars deserve a full read. At fixed q the
+two batches together cost order U, while either deterministic
+adaptation or randomized lists fixed before seeing any replies
+cost order B, quadratic in U. In particular, a strategy which
+preselects an ordered list and merely stops early cannot produce
+the gap. One can read the entire allowed prefix in parallel and
+simulate the stopping rule against it with the same worst-case cap.
+This also applies to a random ordering sampled before reading.
+An expectation under a fault distribution would change the comparison.
+
+Keep the [[file:../C1502/confidence.org][confidence bound]] with its cap at B. The first-order trials
+can be batched in parallel. For the lift, the shared raw reads keep
+the probe bound independent of precision. The algorithm allows more
+rounds across digits. A fixed field does not fix the number of bits
+per record. Avoid translating the probe comparison into a bit count,
+a timing ratio or a statement for all codes.
+
+* Comparisons to carry into the introduction
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-1571d5cf4abc
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+** Whole data, block failures and changing the reads
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-1570294cd1bb
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+- [1] Algorithm 1 gives an especially close operational comparison.
+  Retrieve a random initial set of Reed–Solomon storage symbols,
+  attempt reconstruction, check a CRC and retrieve two more symbols
+  on failure. That is already progressive whole-data retrieval.
+  The checksum is an additional stopping test. Its undetected-error
+  fraction is not a per-array success guarantee against a fixed
+  adversary. Compare the explicit stopping rule and the number of
+  stages. Do not impute a particular ordering of later nodes to
+  the algorithm. When those nodes are simply next in a prechosen
+  order, the prefix simulation above applies.
+- [2] Theorems 2 and 4 give actual whole-message recovery despite
+  block errors and erasures, from *any* k+s+2t storage nodes in
+  the stated constructions, with s erasures and t errors. Thus a
+  fixed set can suffice for the same weighted fault accounting on
+  a different code. At s+2t=n−k their displayed download uses n
+  nodes. This substitution concerns that scheme, not a universal
+  lower bound. C1512 compares strategies on one code, with faults
+  distributed anywhere in the full array and discovered by probes.
+- [3] The main result gives deterministic unique reconstruction of
+  a polynomial from multiplicity records on a product grid for
+  a disagreement fraction strictly below (1−d/(sn))/2 in their
+  notation. This is a whole-message algebraic decoding comparison
+  near the designed radius. The stated resource is running time on
+  the function input. A sublinear probe guarantee does not follow.
+- [4] Definition 3 permits prescribed functions of individual array
+  symbols and charges the total number of downloaded subfield symbols.
+  Extracting a small part of every block could still touch every
+  C1512 record. Section IV uses independently uniform nonzero error
+  columns in its probability analysis. Here the randomness belongs
+  to the decoder and the received array stays fixed.
+
+** Local, relaxed and list outputs
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-156fb5d71c74
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+- [5] §2.5 uses shared random samples to decode the entire message.
+  The promise for that global decoder is an *exact* codeword.
+  The relaxed oracle it is built from has its own noise tolerance.
+  Compare with C1512's fixed sparse determining set on clean inputs.
+  The cost of locating ambiguous supports near the correction
+  boundary is the missing step in that analogy.
+- [6] Theorems 1 and 2 remove adaptivity for linear systematic
+  relaxed local decoding and linear relaxed local correction,
+  respectively, with one extra query and the stated error change.
+  A noisy input permits rejection on the requested bit. In C1512
+  a rejection consumes failure budget for the entire trial. Even
+  successful recovery of one requested coordinate with probability
+  2/3 does not supply the same simultaneous guarantee for all.
+- [7] Definition 4.7 supplies a list of randomized oracle algorithms.
+  A good member has a separate success guarantee at each requested
+  coordinate. Theorem 7.1 and footnote 4 instead give a global list
+  of messages in a running-time result. Neither output contract
+  converts a decoder's internally generated sets of possible line
+  values into input lists. Avoid calling the local fit step a
+  list-recovery theorem. With singleton inputs and a unique promise,
+  a global list still needs a method to select the correct candidate
+  within the probe cap unless it is already guaranteed unique.
+
+* Source records
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-156e0f415bd8
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Direct arXiv PDF downloads and one existing proceedings PDF in the
+shared cache. Each key is followed by its PDF SHA-256. The locators
+bound the comparisons. The proofs of the cited theorems were not
+independently audited.
+
+1. Yunghsiang S. Han, Soji Omiwade and Rong Zheng,
+   [[https://arxiv.org/abs/1011.4135v1][Progressive Decoding for Data Availability and Reliability in Distributed Networked Storage]].
+   Depth =partial=. Preprint v1. Read the CRC assumption on p. 3
+   and the staged download description and Algorithm 1 on p. 4.
+   =arXiv:1011.4135=
+   =9c16cfab21324a3d425f6aeeb66a953ec7580292f1914afb9b29605d80c8ee80=
+2. K. V. Rashmi, Nihar B. Shah, Kannan Ramchandran and P. Vijay Kumar,
+   [[https://arxiv.org/abs/1202.1050v2][Regenerating Codes for Errors and Erasures in Distributed Storage]].
+   Depth =partial=. Preprint v2. Read Definition 1 and the connectivity
+   and capacity discussion through Theorem 1 on p. 3, and reconstruction
+   Theorems 2 and 4 with opening proof lines on pp. 4–5.
+   =arXiv:1202.1050=
+   =bc09a5dd7bedcf08f95c3513ae766dc5dc6df2900ff4e8948f65949623f0bbb2=
+3. Siddharth Bhandari, Prahladh Harsha, Mrinal Kumar and Ashutosh Shankar,
+   [[https://doi.org/10.46298/theoretics.25.29][Algorithmizing the Multiplicity Schwartz-Zippel Lemma]].
+   Depth =partial=. Published TheoretiCS 4 (2025), article 29,
+   via [[https://arxiv.org/pdf/2111.11072][the authors' arXiv copy]]. Read §1 main result and
+   complexity qualifications on pp. 4–5.
+   =10.46298/theoretics.25.29=
+   =f56b3ab165f19944c11d341d3a72e75b83e359397194c9337cba8ec62e0d30ef=
+4. Welington Santos, [[https://arxiv.org/abs/1904.05400v1][On Fractional Decoding of Reed-Solomon Codes]].
+   Depth =partial=. Preprint v1. Definition 3 and equations (10)–(12),
+   p. 2. Section IV random-column assumption and Theorem 14 on p. 5.
+   =arXiv:1904.05400=
+   =5bf07b38702e8789f0a53fb704bf4819e790ba6da1769de78c0c1d3e1aad92fb=
+5. Tom Gur and Oded Lachish, [[https://arxiv.org/abs/1904.08112v2][A Lower Bound for Relaxed Locally Decodable Codes]].
+   Depth =partial=. Preprint v2. Global promise and sampling argument
+   on pp. 6–7, then §2.5 on p. 10 through the kernel assignment idea.
+   =arXiv:1904.08112=
+   =de3ee84e0c6fd123b861702480d471fb6f8d0d4381ccc1375dce6f2bf3336ddb=
+6. Guy Goldberg, [[https://doi.org/10.4230/LIPIcs.ICALP.2024.74][Linear Relaxed Locally Decodable and Correctable Codes Do Not Need Adaptivity and Two-Sided Error]].
+   Depth =partial=. Published ICALP 2024 PDF. Rechecked introductory passages
+   through the relaxed rejection and adaptivity definitions and
+   Theorems 1 and 2 including the systematic-code footnote.
+   =10.4230/LIPIcs.ICALP.2024.74=
+   =faa3224e68f884001ed16a5dff5ce7999e9acfb4fd224c7ae8639313874942e0=
+7. Brett Hemenway, Noga Ron-Zewi and Mary Wootters,
+   [[https://arxiv.org/abs/1706.03383v1][Local List Recovery of High-rate Tensor Codes & Applications]].
+   Depth =partial=. Preprint v1. Definitions 4.5 and 4.7, Remark 4.6
+   on pp. 11–12, and Theorem 7.1 with footnote 4, p. 29.
+   =arXiv:1706.03383=
+   =5ecf262fc147550e3a687a2c20f409b5be26292091c8ba2369bf37bbcb9d525a=
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a271ab-2d9c-77d8-9fe0-156d6f9e09af
+:ADDED: [2026-12-13 Sun 16:09]
+:END:
+
+Web search, 13 December 2026. Screened 88 entries across 20 queries.
+First five heading and URL entries
+per query when available, including duplicate and per-page results.
+Numbers below give the entries screened per query. Selected direct
+PDFs for whole-message output, noise or erasure quantifiers, the
+resource charged or an explicit adaptivity comparison. All seven
+selected PDFs were accessible. An empty result is recorded only as
+a service response. No citation graph, MathSciNet, zbMATH Open or
+Google Scholar coverage, no survey of the underlying geometry and
+no inference from omitted titles.
+
+- 5 · =whole message recovery global decoding randomized sublinear queries whole codeword decoding adversarial errors sublinear time code adaptive=
+- 5 · =adaptive vs nonadaptive decoding error correcting codes whole message full message recovery queries adaptive erasures coding theory=
+- 5 · ="decoding" "sublinear" unique decoding radius global recovery full message random queries code errors arxiv=
+- 5 · =adaptive decoding worst case adversarial erasures recover message partial download rate flexible codes progressive decoding MDS=
+- 5 · =site:arxiv.org "global decoder" relaxed locally decodable codes sublinear queries entire message Gur Lachish=
+- 5 · =site:arxiv.org local list recovery high rate codes global list recovery tensor codes Hemenway=
+- 5 · =site:arxiv.org progressive decoding data retrieval storage byzantine Reed Solomon sequential nodes CRC=
+- 5 · =site:arxiv.org erasure code recover whole message from any subset of symbols rateless fountain online codes adaptive receiver erasure budget=
+- 5 · =site:arxiv.org unique decoding half minimum distance local correction Reed Muller local correction up to half distance=
+- 5 · ="global decoder" "relaxed" LDC Gur entire message global decoder queries=
+- 5 · ="sublinear" "global decoding" relaxed LDC relaxed local decoders lower bounds 2024=
+- 5 · ="local correction" "half the" minimum distance local correctors queries Kopparty multiplicity Reed Muller codes=
+- 3 · =site:arxiv.org "data reconstruction" "erasures" errors any k + 2t storage regenerating codes universal resilience=
+- 5 · ="fractional decoding" adversarial errors codes download fraction Reed Solomon arxiv recovery file=
+- 4 · ="relaxed locally decodable codes" Gur Lachish 2019 site:arxiv.org 2019=
+- 5 · ="locally correctable" "half the distance" sublinear query decoding nearly half the minimum distance Reed-Muller arxiv=
+- 5 · ="fractional decoding" Tamo Ye Barg fractional decoding arXiv pdf array codes "optimal" Ye Barg=
+- 5 · ="adaptive" "locally decodable codes" adaptivity separation codes decoding locally correctable codes randomized non-adaptive decoding 2026=
+- 1 · =site:arxiv.org "half" "minimum distance" "multiplicity codes" polynomial decoding unique decoding Bhandari Kim Kopparty=
+- 0 · =site:arxiv.org "Fractional Decoding" "Partial Information" Tamo Ye Barg=
