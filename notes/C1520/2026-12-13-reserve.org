@@ -1,0 +1,70 @@
+#+title: C1520 · Fresh words under two fitting orders · 13 December
+
+* Reproduce
+:PROPERTIES:
+:ID: org:01a26ff9-1ea8-74ab-8265-5ad8d05be79e
+:ADDED: [2026-12-13 Sun 08:15]
+:END:
+
+From notes/C1520, CPython 3.14.3 and [[file:2026-12-13-screen.org][the pinned snapshot]].
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with numpy==2.5.4 --with scipy==1.18.1 python reserve.py | cmp - reserve.json
+sha256sum -c reserve.sha256
+#+end_src
+
+The final procedure was committed in 9f3305a3a. Input positions
+0–1 and 2–3 alternate as support and calibration. Predict the same
+two previously unused words per group at positions 6–7. A group is
+one of the eight rows of words.txt. Each of the 16 evaluations in
+a split is a query, not an independent measurement of training gains.
+
+* Selection and checks
+:PROPERTIES:
+:ID: org:01a26ff9-1ea8-74ab-8265-5ad7dc31b8b0
+:ADDED: [2026-12-13 Sun 08:15]
+:END:
+
+The outer JSON keys give the fitting order. The inner original arm
+repeats [[file:2026-12-13-adapt.org][the earlier scale and procedure]]. The normalized arm uses
+support centering for each layer and RMS scaling. The class mean
+is uniform. Center both label targets and add back this fixed mean
+for prediction. Keep identity targets for the teacher map. Choose
+the base penalty at each depth using full precision on the grid.
+Use the same penalty for feature arms. The teacher uses 0.1.
+Each arm lists calibration and then test. Compare calibration
+squared losses at eight decimals to choose the depth and control.
+The tuple order in reserve.py resolves ties. All selected depths
+are 10. No test loss enters selection. No random seed.
+
+The normalized arm factors the metric cap by Cholesky and uses
+bounded scalar minimization with endpoint checks. The direction
+must be within 10⁻⁷ of its eigenvalue upper bound. Directly refit
+every selected scalar direction before scoring. Check the cap and
+the strict decreases. SVD checks ridge maps. Replaying the original
+arm on the original split reproduces the round 4 calibration entries.
+These tests trust the same explicit encoder and linear algebra
+libraries. No independent language model, training or speed test.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26ff9-1ea8-74ab-8265-5ad65fce0c27
+:ADDED: [2026-12-13 Sun 08:15]
+:END:
+
+The loss is mean summed squared class error. Smaller is better.
+Only the normalized selection is primary.
+
+| Support | Base | Joint | Swapped | Task only | Joint correct | Task correct |
+|---------+------+-------+---------+-----------+---------------+--------------|
+| 0–1 | 0.455513 | 0.418420 | 0.419079 | 0.408908 | 12/16 | 12/16 |
+| 2–3 | 0.382192 | 0.368366 | 0.368423 | 0.366627 | 14/16 | 14/16 |
+
+The selected normalized joint feature beats the shuffled pairing
+in each case but loses to the student-only feature. The original
+scale also loses to the selected control in both orders. The later
+layer itself scores 0.431121 and 0.429484 under normalization.
+It is weaker than the selected student-only learner on these rows.
+The results fail the advance criterion. No statistical equivalence
+claim follows. The fixed-support theorem concerns calibration loss
+against the base. Its prediction holds here.

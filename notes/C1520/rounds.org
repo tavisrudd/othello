@@ -178,3 +178,60 @@ claim of improvement. Check the raw untuned procedure on these
 same words as a secondary comparison. Require both support orders
 to favor the teacher before advancing to a larger study. One
 encoder and overlapping groups cannot establish generality.
+
+[[file:2026-12-13-reserve.org][Final test]]. The selected student-only feature wins both normalized
+comparisons. Joint and task-only accuracy tie in both. Reversing
+support changes the size of the effect. The later teacher itself
+loses to the tuned feature on both squared losses. The chosen
+teacher, dictionary and intervention fail the advance rule.
+
+Ceiling after 5 · A P O D G T S M for the concrete proposals.
+A transfer method with a demonstrably stronger independent teacher
+could have a much higher ceiling. These data do not measure that
+method. Do not infer impossibility or a population ranking.
+
+* Five decisions at a glance
+:PROPERTIES:
+:ID: org:01a26ff9-1e3d-753c-84ee-9e8adca9ae2d
+:ADDED: [2026-12-13 Sun 08:15]
+:END:
+
+| Round | Probe EV before | Credible ceiling after | Decisive observation |
+|-------+-----------------+------------------------+----------------------|
+| 1 | G D M T P O S A | D P A O G T M S | Repair dominates fixed pairing when available |
+| 2 | D P O A M S G T | D P A O G T S M | Teacher has room to help, core weakens modular case |
+| 3 | D P A O S T M G | P A D O G T S M | Teacher feature loses to retuning |
+| 4 | P D O A S M G T | A P D O G T S M | Four depths fail, one-sided temperature control ties |
+| 5 | D P A G T O S M | A P O D G T S M | Same loss ordering on both normalized reserve fits |
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26ff9-1e3d-753c-84ee-9e89af8426aa
+:ADDED: [2026-12-13 Sun 08:15]
+:END:
+
+1. A, A+. The sharp eligibility distinction and the pooled failure
+   example survive. Lead with equal attention mass and unequal
+   consequences. Keep the moment alternative in the audit comparison.
+2. P, A+. The promising question is which label directions survive
+   changes of support. Proximity and aggregate accuracy alone do not
+   answer this. Demand an out-of-support prediction before promotion.
+3. O, A. Use unequal offset odds and a lost intercept. Retire the
+   equal positive-gap temperature pitch. This is the next established
+   statistical result to develop after attention.
+4. D, A. Keep the sharp width theorem and the stronger student-only
+   baseline. Test again only if the teacher has a verified residual
+   advantage after tuning, preferably from a different input view.
+5. G, A−. Require an actual irreversible deadline. [[file:dropout.org][The hand check]]
+   makes the price of post-loss reassignment measurable.
+6. T, A−. Determine whether a real cost follows hull perimeter.
+   An independent-delivery network violates that assumption.
+7. S, B+. Require an aggregate-only consumer and a multi-site
+   advantage over the elementary two-reading solution.
+8. M, B. [[file:modular.org][Pivot extensions]] dominate when a core is known.
+   Find a family where acquiring the core is the bottleneck.
+
+The broad AI programmes have speculative upside beyond these grades.
+The active work order is [[file:../main/sequence.org::*Next algorithm papers · 13 December][the seven papers]]. Next research decision
+is [[file:../C1506/index.org][the attention comparison]], followed by [[file:../C1510/index.org][ordered reconstruction]].
+Do not turn an exploratory layer comparison into a practitioner claim.
