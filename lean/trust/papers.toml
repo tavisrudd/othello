@@ -559,3 +559,21 @@ id = "skewness_k3_five"
 dir = "papers/skewness-k3-five"
 main = "main.tex"
 lane = "clebsch"
+
+[[paper]]
+id = "attention_subset_cost"
+dir = "papers/attention-subset-cost"
+main = "main.tex"
+lane = "main"
+
+[[paper]]
+id = "ordered_reconstruction"
+dir = "papers/ordered-reconstruction"
+main = "main.tex"
+lane = "main"
+
+[[paper]]
+id = "private_multisampling"
+dir = "papers/private-multisampling"
+main = "main.tex"
+lane = "main"
