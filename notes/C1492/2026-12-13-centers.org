@@ -173,6 +173,7 @@ length must be charged separately. No runtime comparison is implied.
 :ADDED: [2026-12-13 Sun 01:20]
 :END:
 
+Run every scan to completion, even after exceeding unit mass.
 Keep the equality path, starting at $\lambda=0$. On any failed scan
 let that path have length m in vertices and weight W. Raise λ to W/m.
 The value increases strictly, never beyond the true radius. If the

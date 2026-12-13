@@ -16,6 +16,7 @@ patterns the interior. Put
  p_0=(4-\sqrt7)/3,\qquad c=p_0^2(1-p_0)+3(p_0-1/2)^2.
 \]
 
+Use TV equal to half the sum of absolute probability differences.
 A distribution attains the smallest worst TV error $7/12$ exactly when
 
 - each end has probability $5/12$, and
@@ -69,7 +70,9 @@ Finally $c<1/8$ by strict minimization against $p=1/2$, and
 $2c\ge7/32$ by the displayed two-pattern bound. This proves the
 support assertion. For count laws, any split of the interior sixth
 between counts one and two works. Uniform placement assigns each
-pattern at most $1/18$. Only the equal split is invariant under
+pattern at most $1/18$. Both laws then place signs uniformly
+within a count. Summing the absolute differences over the placements
+recovers exactly the absolute count difference. Only the equal split is invariant under
 count reversal.
 
 * Mystery ledger · ej + tt

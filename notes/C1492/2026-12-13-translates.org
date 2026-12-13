@@ -16,6 +16,7 @@ the absolute variation of the difference. Put
  d(h)=2\int_0^{h/2}g(r)\,dr,\qquad
  R=\max_{k\ge1}\frac{k}{k+1}d(T/k).
 \]
+Both k and the index j below range over positive integers.
 Then R is the exact minimum. The construction below gives a density
 attaining it. For standard normal g and $T=2z$ this realizes the
 [[file:2026-12-13-radius.org][critical-window formula]] in the limiting location family. The density
@@ -142,8 +143,17 @@ the construction and the matching lower bound.
 
 The ordered-family path bound need not stop at an existence proof.
 The derivative of the mass already expired determines which heights
-to keep at each exit. The minimax density may be asymmetric. Averaging
-with its reflection about $T/2$ preserves optimality by convexity.
+to keep at each exit. In fact the [[file:astra-translates.org][independent review]] gives two distinct centers
+for every T. Set $a=d^{-1}(R)>0$. The formula for E gives
+$E(v)>0$ exactly when $v>a$, using the one-gap term and
+$d(v/k)\le d(v)$ for the unconstrained upper bound. Thus
+$q(x)=g(a-x)$ when $x<0$. For $v\ge2T$ every positive j selects
+$T$ in the finite comparison. The resulting best such term tends
+to one because $L(T)=1$, while the zero-gap option tends to $1-R$.
+Hence $\sigma(v)=T$ eventually and $q(x)=g(x-T)$ for sufficiently
+large positive x. This proves asymmetry and also proves w is finite.
+Reflection about $T/2$ yields another center and their average
+is a symmetric center by convexity.
 A symmetric density alone does not settle uniqueness. The construction
 requires a strictly decreasing profile on the positive half-line.
 Flat pieces and asymmetric profiles have no claim here.
