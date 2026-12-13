@@ -1,0 +1,171 @@
+#+title: C1500 · A common worst transcript for every relative precision
+#+date: 2026-12-13
+
+* Exact finite statement
+:PROPERTIES:
+:ID: org:01a26ee3-5847-7733-8442-df3e58e0feef
+:ADDED: [2026-12-13 Sun 03:12]
+:END:
+
+Use the unrestricted Stieltjes class of [[file:proof.org][the sampling proof]]:
+$F(g)=\int_{[0,\infty)}(x+g)^{-1}d\mu(x)$, $\mu\ge0$,
+$0<F(1)<\infty$. Predict all values on any prescribed nonempty
+$E\subset(0,\infty)$ with worst pointwise relative error. Predictors
+need not themselves be transforms. One query chooses $s>0$ and
+$0\le\eta<1$, and the reply y obeys $|y-F(s)|\le\eta F(s)$.
+All errors can be adversarial, including on repeats. A deterministic
+policy stops after finitely many observations on every legal transcript.
+Charge the chosen list, e.g. its length or total requested bits.
+Computation and storage are free. The budget must hold on every branch.
+
+Every such policy is matched or improved in worst-case error by a fixed
+list with a linear predictor at each target, using no greater worst-case
+budget. This holds at finite parameters with individually chosen
+tolerances, including noiseless observations. No limiting density
+of samples is required. It does not compare average costs, random
+policies, noisy derivatives or laws with prescribed total mass.
+
+To find the list, run the policy on the replies
+\[
+                  y(s,\eta)=\sqrt{1-\eta^2}/\sqrt s .       \tag{B1}
+\]
+These are legal for the reference law $dx/(\pi\sqrt x)$, whose
+transform is $1/\sqrt s$. Keep precisely that list, with repeats.
+For its m settings $s_i$ and tolerances $\eta_i$ the exact minimax
+error at g, even among arbitrary predictors using that list, is
+\[
+ \min_{c\in\mathbb R^m}\ \max_{0\le x\le\infty}
+ \left(\left|1-\sum_i c_i R_i(x)\right|
+                 +\sum_i\eta_i|c_i|R_i(x)\right),
+ \qquad R_i(x)=\frac{x+g}{x+s_i},\quad R_i(\infty)=1.        \tag{B2}
+\]
+Take the supremum over g for simultaneous prediction. Different
+targets can use different linear coefficients on the same data.
+The proof gives the stronger assertion that (B1) alone forces the
+full risk for each target, with an arbitrarily small slack.
+
+* Bounded convex geometry
+:PROPERTIES:
+:ID: org:01a26ee3-5847-7733-8442-df3dd4bd6035
+:ADDED: [2026-12-13 Sun 03:12]
+:END:
+
+Fix g and let K be the convex hull of the closed boxes
+\[
+              ((1\pm\eta_i)R_i(x))_{i=1}^m
+\]
+where each coordinate runs over the indicated interval, independently,
+and $x\in[0,\infty]$. The union is compact. The hull is compact as
+every finite combination reduces to at most $m+1$ points by removing
+affine dependencies. The entries are bounded above and away from zero.
+
+The normalized observation vector $y/F(g)$ belongs to K. Average the
+ratios against $d\mu(x)/((x+g)F(g))$ and apply the relative errors.
+Conversely every point of K is such an observation for a finite
+positive atomic transform normalized to one at g, allowing also a
+nonnegative additive constant. Use mass $p(x+g)$ for a finite atom
+of convex weight p and constant p for infinity. Box errors average
+into the permitted intervals. The extra constant is only a device
+for compactness. It will be removed below. Finite atoms approximate
+infinity, so the maximum linear error over K is the exact supremum
+for the original class. Maximizing over the box gives (B2).
+
+For $m>0$ set $\Lambda=\max\{\lambda\ge1:K\cap\lambda K\ne
+\varnothing\}$. It is finite and attained. The best linear error is
+\[
+                          (\Lambda-1)/(\Lambda+1).         \tag{B3}
+\]
+Indeed project K onto c with minimum a and maximum b. A positive
+minimum is possible by taking one coordinate. For $a>0$ the best
+rescaling has error $(b-a)/(b+a)$, with $b/a\ge\Lambda$. If
+$a\le0$ the error is at least one. For $\lambda>\Lambda$ a strict
+separating functional for K and $\lambda K$ has, after a possible
+sign change, $b<\lambda a$, hence $a>0$. Such separation follows
+by projecting on the segment joining nearest points. Taking the
+limit gives the infimum. It is attained: restrict c to the span of
+K, where $\max_{u\in K}|c\cdot u|$ is a norm and the objective is
+coercive. If $m=0$, the zero estimator has error one and arbitrary
+positive rescalings show it is optimal. This is also the adaptive
+case of a branch stopping before any reply.
+
+* Balance two competing laws simultaneously at every setting
+:PROPERTIES:
+:ID: org:01a26ee3-5847-7733-8442-df3c4362ea82
+:ADDED: [2026-12-13 Sun 03:12]
+:END:
+
+Pick $u=\Lambda v$ in K with $v\in K$. By the atomic representation
+there are two rational transforms $F_1,F_2$ allowing constants,
+with target values $1,\Lambda$ and a common observation vector u.
+For the second transform multiply the representation of v by
+$\Lambda$. Thus at every sampled site
+\[
+      \frac{1-\eta_i}{1+\eta_i}\le
+        \frac{F_2(s_i)}{F_1(s_i)}\le
+      \frac{1+\eta_i}{1-\eta_i}.
+\]
+The vector u need not itself be (B1). To make one branch work for
+every g consider $H_j(z)=zF_j(z^2)$ on $\Re z>0$. Each has strictly
+positive real part. A constant contributes a multiple of z and
+$z/(z^2+x)$ is the average of $1/(z\pm i\sqrt x)$.
+The principal square roots therefore give
+\[
+                  G(z)=\sqrt{H_2(z)}/\sqrt{H_1(z)}
+\]
+analytic with strictly positive real part, by subtracting the two
+arguments in $(-\pi/4,\pi/4)$. For $0<d<1$ put
+$G_d=(G+d)/(1+dG)$. Both $G_d$ and its reciprocal have positive
+real part and are bounded in modulus by $1/d$. For a positive
+real input the transformation moves the value toward one.
+
+Each of $G_d(\sqrt s)/\sqrt s$ and $1/(\sqrt s\,G_d(\sqrt s))$
+is an actual transform in the original class. To verify this for
+either bounded function H on the right half-plane, its boundary
+values on the imaginary axis exist away from finitely many zeros
+or poles of the two rational functions used above. Elsewhere
+on the axis each square root continues locally from the right.
+Integrate $wH(z)/(w^2-z^2)$ for $w>0$ along the upward imaginary
+axis and a closing right semicircle, indenting around the finitely
+many exceptions. The short arcs and the large arc tend to zero by
+boundedness. The clockwise residue at w gives, using conjugation,
+\[
+          H(w)/w=\int_0^\infty
+             \frac{\Re H(i\sqrt x)}{\pi\sqrt x}\,
+             \frac{dx}{w^2+x}.
+\]
+The density is nonnegative and the left side at one is finite and
+positive. This proves the representation without any endpoint mass
+at infinity.
+
+Let $a_i=\sqrt{(1-\eta_i)/(1+\eta_i)}$. At $\sqrt{s_i}$ both
+$G_d$ and its reciprocal lie in $[a_i,1/a_i]$. Since
+$(1+\eta_i)a_i=(1-\eta_i)/a_i=\sqrt{1-\eta_i^2}$, both new
+transforms allow exactly the replies (B1), even when $\eta_i=0$.
+Determinism gives the identical list and stopping decision by
+induction. At g their ratio tends to $\Lambda$ as $d\downarrow0$.
+Two positive numbers force relative error at least their absolute
+difference divided by their sum. Thus (B3) is forced on the one
+branch. This proves the assertion for each g and hence for the
+supremum, without interchanging a minimization over lists and
+a maximization over g.
+
+* A finite check on any proposed coefficients
+:PROPERTIES:
+:ID: org:01a26ee3-5846-7280-8dba-0d435507d87f
+:ADDED: [2026-12-13 Sun 03:12]
+:END:
+
+For fixed g and error goal e, (B2) asks for two nonnegative
+polynomials on the positive half-line. Multiply
+\[
+ e-\sum_i\eta_i |c_i| R_i(x)
+           \ \pm\ \big(1-\sum_i c_i R_i(x)\big)
+\]
+by $\prod_i(x+s_i)$. The degree is at most m. The condition at
+infinity follows by continuity of the ratios. One may lift the
+absolute values to variables $v_i\ge\pm c_i$ since decreasing them
+to $|c_i|$ only helps. This check is per target. A finite set of
+target checks does not certify an interval without further control.
+For one reading, set $a=(1-\eta)\min(1,g/s)$ and
+$b=(1+\eta)\max(1,g/s)$. The optimal estimate is $2y/(a+b)$.
+At $g=s$ the exact worst error is $\eta$, as required.
