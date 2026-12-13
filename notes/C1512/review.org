@@ -97,3 +97,63 @@ Compared the two 13-page renderings page by page at overview
 scale. Page 2 retains the theorem and the split vote rule is
 readable. No floats or unregistered numbered displays. The
 authority build passed the warning gate. See final checks below.
+
+* Style and verification
+:PROPERTIES:
+:ID: org:01a271b5-6a73-70db-b838-2ab86419283e
+:ADDED: [2026-12-13 Sun 16:20]
+:END:
+
+- Identity and architecture · Query complexity at the correction
+  radius, with coding and geometric interfaces explained once.
+  Both cold readers recovered the intended audience and mechanism.
+  Keep the opening discrepancy, plain-language second-batch proof
+  and separate final question about testing.
+- Style, hierarchy and layering · Section openings give the route
+  through local interpolation, integration, precision and access.
+  The main theorem on page two states the oracle guarantees and
+  lower bounds. The first-order shortcut bypasses the algebraic
+  extension. Stable labels checked for each theorem and numbered
+  display. No programme banners or internal references.
+- Introduction and abstract · General result first, with the same
+  abstract in the README and normalized metadata. The example is
+  confined to the binary reading in the paper and the companion.
+  Title case, month, notation, orientation, proof transitions and
+  ending checked. Defined block explicitly. Replaced ambiguous
+  cross-reference and retained the cost distinction.
+- Computation and formal scope · No finite verification step,
+  code dependency, formal terminal or external theorem required.
+  Field and record costs are distinct. Source checks give explicit
+  locators for the four comparisons and Misra–Gries. No general
+  priority statement. No manuscript claim relies on the private
+  finite example.
+- Revision and rendered evidence · TeX whitespace words after
+  stripping math, simple commands, disclosure and bibliography
+  increased from 5630 to 5681, under 1%. The geometry, thresholds,
+  frame and cost formula are unchanged. Compared the PDF text
+  bounds and all page layouts at overview scale. No manuscript
+  tables or figures. The guide has a separate review.
+- Protected material · Copied the standard disclosure and license
+  from balanced-trace-decoding. Check both disclosures against
+  sym5-griffiths-density and preserve Tavis Rudd’s byline.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a271b5-6a73-70db-b838-2ab79131e303
+:ADDED: [2026-12-13 Sun 16:20]
+:END:
+
+- Settled · A first failure can locate later uncertain digits.
+  The target degrees need only be controlled at fixed heavy points,
+  which are determined by the input before any private coin.
+- Settled · Unweighted estimates for each target would charge a
+  growing union bound. The marked first draw in [[file:finite.org][the finite comparison]]
+  recovers a factor of the population mean. Thus the two-batch
+  cap beats even B/6 at binary dimension 17. The independently
+  checked arithmetic is a worst-case cap on distinct addresses.
+- Open · The proof constants are not optimal. A growing-field
+  result would need a sharper target and local probe analysis.
+  [[file:~/src/ergodis-private/notes/C1688/index.org][Ergodis C1688]] owns the test of time and traffic after indexing,
+  sampling and checking. Measure full sequential scans, the
+  earlier unanimity trial and the two-batch method separately.
+  No incidental discovery beyond the planned questions.
