@@ -1,0 +1,113 @@
+#+title: C1480 · Do the four December releases lead with their general results?
+#+date: 2026-12-13
+
+Keep all four titles. The clearest drift is in two short orientations
+above the verbatim abstracts in [[file:../../papers/summary/ABSTRACTS.md][Abstracts and Reading Guides]].
+Change those first in the next editorial pass. The [[file:../../papers/summary/README.md][catalogue rows]]
+429–430, 441 and 444 already lead with results.
+
+Directed editorial review of the [[file:2026-12-13-export.org][four export baselines]]. Checked PDF
+openings, theorem scopes, selected examples and returns to theory,
+README ledes and portfolio entries against the intended readers.
+All four local main PDFs match their standalone copies byte for byte.
+Sol checked the two walk papers and Terra the two skewness papers
+independently against the same question. No fresh referee verdict,
+proof certification, public edits or change to an approved claim.
+
+* phasor-moments · tighten first
+:PROPERTIES:
+:ID: org:01a270f1-cd69-75af-ac92-d144fece2a58
+:ADDED: [2026-12-13 Sun 12:47]
+:END:
+[[file:../C1479/phasor-moments.org][Symbolic computation]] · [[file:../../papers/phasor-moments/main.tex::22][Abstract and opening]] · [[file:../../papers/phasor-moments/README.md][README]]
+
+Agreement of count vectors is an exact identity for the entire model.
+Keep it. The introductory table explains why agreeing on counts
+differs from agreeing in order. But §1 asks readers to switch from
+retrieval to receiver power before the lemma unifies the two.
+Move the receiver example after the lemma. Open §1 with the general
+question below, then identify retrieval as the case n=3, j=2.
+Leave the full allocation table to the guide if space is tight.
+
+Suggested replacement for [[file:../../papers/summary/ABSTRACTS.md::332][the portfolio orientation]]. The current
+9/49 gives no reason to care about the algorithm.
+
+#+begin_quote
+How can we compute a whole sequence of moments of a random planar
+sum without enumerating all possible count vectors? Averaging over
+directions keeps exactly the pairs of sequences with matching counts.
+The same calculation gives the expected count of each category
+conditional on agreement.
+#+end_quote
+
+For the abstract, consider putting the moment algorithm before its
+probability interpretation. Preserve positive integer lengths and
+the coefficient height in the general loss bound (main.tex 109–140).
+The gradient is for one scalar loss. Independent draws with common
+probabilities give the retrieval model. A general ranking system
+need not satisfy those assumptions.
+
+* phasor-recurrences · keep the mathematical example
+:PROPERTIES:
+:ID: org:01a270f1-cd69-75af-ac92-d143c681b87a
+:ADDED: [2026-12-13 Sun 12:47]
+:END:
+[[file:../C1479/phasor-recurrences.org][Enumerative combinatorics]] · [[file:../../papers/phasor-recurrences/main.tex::31][Abstract and width theorem]] · [[file:../../papers/phasor-recurrences/README.md][README]]
+
+The title and abstract answer the full question. The short collision
+makes the tempting wrong answer visible. The general model follows
+in the next paragraph. The theorem covers every positive length list.
+Lines 92–105 return to the collision and explain the double factor.
+Keep this structure. The guide's five distinct positive frequencies
+belong to the second list (1,1,2,2,4). Label it when switching lists.
+
+Suggested replacement for [[file:../../papers/summary/ABSTRACTS.md::342][the portfolio orientation]].
+
+#+begin_quote
+Two different choices of how many steps to reverse in each length
+group can give the same positive displacement. Each choice still
+contributes to the minimum recurrence width. The guide shows why
+counting distinct displacements can give too small an answer.
+#+end_quote
+
+* weighted-sphere-moments · sharpen the output description
+:PROPERTIES:
+:ID: org:01a270f1-cd69-75af-ac92-d14248203940
+:ADDED: [2026-12-13 Sun 12:47]
+:END:
+[[file:../C1479/weighted-sphere-moments.org][Analysis]] · [[file:../../papers/weighted-sphere-moments/main.tex::29][Abstract and three theorems]] · [[file:../../papers/weighted-sphere-moments/README.md][README]]
+
+The title and first sentence identify survival at every critical
+value. The five laboratories give the shortest nonzero delay.
+The text returns immediately to the general sphere, identifies K=1
+after the theorem and explains the three rotations. The [[file:../../papers/weighted-sphere-moments/collisions.tex::8][two-way delay theorem]] already covers every positive odd delay as n varies. Avoid
+adding a second example to the opening.
+
+A separate precision point concerns the abstract's final sentence.
+The [[file:../../papers/summary/ABSTRACTS.md::394][portfolio orientation]] already supplies the missing distinction.
+Suggested wording for the next abstract and README revision follows.
+
+#+begin_quote
+For known n ≥ 3, the first n − 1 nonconstant even moments determine
+the monic polynomial whose roots are the normalized positive weights,
+including repetitions. Computing these moments from the weights and
+reconstructing the polynomial from exact moments both take
+quasi-linear arithmetic time.
+#+end_quote
+
+This leaves root extraction outside the stated cost.
+
+* skewness-k3-five · keep the precise scope
+:PROPERTIES:
+:ID: org:01a270f1-cd69-75af-ac92-d141ff9af234
+:ADDED: [2026-12-13 Sun 12:47]
+:END:
+[[file:../C1478/2026-12-12-brief.org][Arithmetic geometry]] · [[file:../../papers/skewness-k3-five/main.tex::34][Abstract and central density]] · [[file:../../papers/skewness-k3-five/README.md][README]]
+
+Five observations specify the theorem itself. The central density
+for an iid nondegenerate Gaussian sample is the quantity evaluated.
+The introduction gives its small-interval probability interpretation
+and explains why an isomorphism leaves the absolute period unknown.
+The [[file:../../papers/skewness-k3-five/scale.tex::85][rationality]] and [[file:../../papers/skewness-k3-five/scale.tex::214][denominator]] results concern these marked models.
+Keep five in the title. The contrast with six observations explains
+why a claim for arbitrary sample size would mislead.

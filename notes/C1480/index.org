@@ -97,5 +97,6 @@ decisions. Track live state with =c= in the respective repository.
   · [[file:../C1505/index.org][seven equal masses]]. Follow the [[file:reading.org][reading map]] for claims and reviews.
 
 - [[file:2026-12-13-export.org][First standalone exports and mirror checks]] follow the morning handoff.
+  [[file:2026-12-13-headlines.org][General results and example placement · directed review of all four papers]].
 
 - [[file:../main/sequence.org::*Next algorithm papers · 13 December][Next seven papers and editorial briefs]] · [[file:../C1509/opening.org][reader decisions]].
