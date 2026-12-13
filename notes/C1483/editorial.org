@@ -1,0 +1,223 @@
+#+title: C1483 · weighted-sphere-moments · private editorial and visual record
+#+date: 2026-12-12
+
+* Authority and frozen materials
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-23955ff3dc01
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Tavis Rudd approved private development on 12 December 2026 under
+the [[file:../C1479/weighted-sphere-moments.org][provisional charter]] as recorded in [[file:index.org::*Context][C1483]] at =cf208d0f6=.
+Keep the analyst audience and the five-laboratory example. This
+authorization covers the manuscript, visual guide and demo notes.
+The alias, venue, final split, software, publication and release
+order remain subject to author decisions.
+
+- No previously issued PDF for this paper. First assembled review
+  revision =cf14c9b8d=, [[file:../../papers/weighted-sphere-moments/main.pdf][14-page paper]], SHA-256
+  =29cf99502a091ab0767eef511b0d2f4adebd6bc92c27fac38765ab7167547894=.
+- [[file:visual_proof/survival.pdf][Private companion]], [[file:guide-plan.org][plate plan]], [[file:README.md][accordion]] and [[file:demo.org][demonstration]]
+  at =6e183f8f3=. PDF SHA-256
+  =8ed08326f36344aba2fd41292a4aa4a74c529e10b07be7d9f70e3935fa8e0915=.
+- [[file:astra-review.org][Astra mathematical report]] covers =cf14c9b8d=, cold and calibrated.
+  Acceptance with no required mathematical changes. Optional P1
+  would specify relative precision units for the reciprocal sums
+  in the six-observation example. Hold edits while the literary
+  review proceeds. The coordinating editor owns review disposition.
+
+* Placement and evidence
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-23941d68fb7b
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Primary readers work in applied analysis, using Fourier transforms,
+Morse coordinates and linear differential equations. The statistical
+bridge in =sec:question= projects the whitened Gaussian. Independent
+errors of unequal precision are essential to that interpretation.
+The card's question is whether an entire density singularity can
+disappear when leading terms cancel. The five-lab case illustrates
+the obstruction on the first page. Avoid leading with the algorithm.
+
+- =thm:survival= and =prop:transfer= follow [[file:../C1452/2026-12-12-airy-transfer.md][C1452 §§1–4]].
+  Identify stationary values, separate product solutions on three
+  rays, compare first coefficients by the two-variable Hessian, then
+  bound the delay with the inverse derivative matrix. Preserve the
+  distinction between a rapidly decreasing series and an identity
+  in =lem:three-rays=. The rational right inverse handles this issue.
+- =thm:delay=, =sec:examples= and =eq:labs= use the [[file:../C1452/2026-12-12-two-way-delay.md][two-way argument]]
+  and C1452 §§4,7. The sharp examples and the direct forward calculation
+  of the two signed corrections are included. The general ceiling
+  for more than two occupations need not be sharp.
+- =thm:minima= uses =lem:symbol= and the subset recursion. C1452
+  §§2,5,6 and [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §§2–5]] supply the context. The paper proves the
+  needed right-inverse and all-index steps directly, including how
+  the Euler operator treats zero. Repeated roots require independence
+  within one frequency. Distinct singularities alone would fall short.
+- =thm:recovery= closes with [[file:../C1445/2026-12-11-fast-weighted-moments.md][C1445 §§2–3]] and [[file:../C1453/2026-12-12-ergodis-handoff.md][C1453 §2]].
+  Retain the distinction between a formal Gaussian integral and a
+  convergent moment generating function. Limit cost to field operations.
+  Implementation, bit estimates, Wick oracles, optimizer work, timings
+  and other applications remain separate. The example and all theorems
+  here are analytic. There is no new finite-computation dependency.
+
+* Calibration and attribution checks
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-2393ad78ce4e
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Use the [[file:../C1452/2026-12-12-airy-audit.md][C1452 comparison]] for provenance and limitations. Rechecked
+the following primary passages from the shared cache. Each check is
+partial. These choices concern exposition, without a priority verdict.
+
+- Marumo, Oaku and Takemura, [[https://arxiv.org/abs/1405.4451v1][Properties of powers of functions satisfying second-order linear differential equations with applications to statistics]]
+  (2014), Proposition 3.5 and (20). Name the function acted on before
+  stating an order. Their constructed density equation concerns a sum
+  of raw cubes. Name the centered angular transform explicitly.
+- Qin, [[https://arxiv.org/abs/2302.05365v2][Hodge numbers of motives attached to Kloosterman and Airy moments]]
+  (2023), Proposition 2.24 parts 1–2. Separate one-scale irreducibility
+  from the proof for multiple dilations. The paper proves its own lemma.
+- Kastner, Schnetz and Schreiber, [[https://arxiv.org/abs/0803.1550v2][Nonanalyticities of the entropy induced by saddle points of the potential energy landscape]]
+  (2008), Proposition 1 and Theorem 1. State the local index dependence
+  before summing contributions. The angular argument uses stationary
+  phase with its own area factor.
+- Bostan and Schost, [[https://doi.org/10.1016/j.jco.2004.09.009][Polynomial evaluation and interpolation on special sets of points]]
+  (2005), §3.1 Newton conversion. Name the existing conversion before
+  showing the reversed-coordinate split. See [[file:../C1453/2026-12-12-algorithm-audit.md][C1453 comparison]].
+- Mulholland's [[https://academic.oup.com/biomet/article-abstract/64/2/401/384939][1977 Summary]] only supports the attributed leading
+  terms for the ordinary sample. The full article and the earlier
+  theory of coincident values have not been audited here. Compared
+  the local [[file:../../papers/skewness-distribution/main.tex::219][skewness-distribution moment theorem]] with the equal-weight
+  formulas. Published version locator per [[file:../C1480/release.org::125][release map]]. Recheck the
+  deposited version directly before final bibliographic sign-off.
+
+* Style and visual checks
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-2392c0d10509
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- Governing principles and layering. The critical value appears before
+  the setup. The first two pages separate survival, minimum orders
+  and reconstruction. Adjacent readers can pass from the example
+  directly to =sec:examples= or =sec:recovery=. No programme banner.
+- Opening, abstract and README. Matched substantive ledes, normalized
+  weights, exact-data boundary and title/date. No deposit exists.
+  No DOI badge or historical publication date applies yet.
+- Proof architecture and evidence. Checked labels for theorem-like
+  statements, display references and the order of dependencies.
+  The argument uses classical analytic facts, local derivations
+  and exact hand examples. There is no claim of formal verification.
+- Mandatory blocks. Compared =disclosure.tex= byte for byte with
+  =skewness-peaks=, and diffed the Markdown AI section against that
+  source. Same license text, byline and citation convention. Process
+  search in paper prose and README found only mandatory wording.
+  Repeat the disclosure check before any export.
+- Literature and terminology. See the scoped source checks above.
+  Keep the signed cubic, positive-sign transform, occupation count,
+  labelled multiplicity and mean-removal conventions explicit.
+- Figures and tables. No manuscript floats. The private PDF provides
+  diagrams alongside exact examples and identifies imported steps.
+  Review each plate against [[file:guide-plan.org][the proof map]] when revising.
+- Sentence discipline and ending. Read section openings and proof
+  transitions. The ending distinguishes exact coefficients from nearby
+  noisy roots and asks for the higher-multiplicity delay bound.
+- Rendered checks. Ran =make update= then =make check= inside
+  =papers/weighted-sphere-moments= and separately inside =notes/C1483=.
+  Isolated builds agreed byte for byte. The pinned Nix environment
+  issued a future TeX package deprecation notice. No TeX warning
+  or overfull line survived. Inspected all 14 manuscript pages.
+  No missing figures, clipping or unresolved references observed.
+- Inspected all eight final companion pages in colour and grayscale.
+  Verified metadata, order, footer counts, signs, mapped positions,
+  the 99 to 31 lengths, the complement pairs and the last coefficient
+  sign. The cover and the transfer matrix were re-rendered with
+  corrected fill contrast. The label checker counted 14 panels.
+  All eight 180 dpi PNGs matched a fresh PDF rendering. Used
+  =papers/scripts/visual_accordion.py= via its =convert= function
+  because the CLI takes public paper paths only. Checked its output
+  for idempotence, image paths and order. Firefox 157 opened every
+  thumbnail and return link at 1120 px and in a 390 px iframe.
+  The mobile test covered both initial fold states. All 15 image
+  instances loaded. The public footer URL and public summary entry
+  await an actual repository. The private PDF has no invented link.
+- Revision protocol. No earlier submitted version to compare. Keep
+  this baseline for later blind comparisons. Await the literary
+  report, any final changes, an independent guide reading and
+  author decisions before release.
+
+* Checklist disposition
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-2391f541fa75
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+The [[file:../C1479/weighted-sphere-moments.org][original brief]] holds the initial boxes. The copy below tracks this
+round. Checked entries refer to the revisions and locators above.
+Unchecked entries are outstanding or only partly complete.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-2390a120005e
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-238fc00497af
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e31-10e1-740b-9f00-238e83ec5c77
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

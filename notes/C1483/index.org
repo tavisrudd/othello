@@ -51,3 +51,12 @@ Check the statements against the cited evidence and literature. Work
 the difficult inference into the figures. Distinguish examples and
 analytic proofs from software or benchmark claims. Check all rendered
 pages. Link the review record, outstanding issues and demonstration.
+
+Private drafting authorized on 12 December under the
+[[file:../C1479/weighted-sphere-moments.org][editorial charter]]. Review baseline =cf14c9b8d= ·
+[[file:../../papers/weighted-sphere-moments/main.pdf][manuscript]] · [[file:README.md][seven-plate guide and build]] ·
+[[file:visual_proof/survival.pdf][guide PDF]] · [[file:demo.org][demo cases and feasibility gates]] ·
+[[file:editorial.org][editorial checklist and validation]] ·
+[[file:astra-review.org][Astra mathematical referee report]].
+No required mathematical changes. Optional clarification P1 and
+literary disposition await coordinated review. Keep private.
