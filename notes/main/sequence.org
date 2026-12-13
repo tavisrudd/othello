@@ -87,7 +87,8 @@ paper behind its own charter, proof, editorial and release gates.
 [[file:../C1518/index.org][C1518]] found a [[file:../C1518/width.org][sharp feature count]] for ridge distillation. Run
 [[file:../C1519/index.org][C1519]] alongside C1506 as the highest-upside research check.
 [[file:../C1519/brief.org][ridge-distillation-width]] is a candidate outside the seven. Check
-prior work and the value of the teacher before changing the order.
+[[file:../C1519/2026-12-13-verdict.org][the initial decision]]. A single scalar fit compresses trivially. Test
+multiple labelings and demand a held-out advantage before promotion.
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December

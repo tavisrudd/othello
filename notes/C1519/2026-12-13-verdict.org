@@ -1,0 +1,63 @@
+#+title: C1519 · Keep the paper conditional · 13 December
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26fec-74b5-70e9-bfbf-8d52f1de3b15
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Keep [[file:brief.org][ridge-distillation-width]] behind the scheduled seven. The
+long-term prospect depends on whether a teacher helps on examples
+the student has never seen. The paper in hand concerns a fixed ridge
+model. It has a narrower, testable question.
+
+Can the student add one feature that improves its own predictions
+and comes closer to the way a teacher would respond to many different
+labelings of the same training examples? When the answer is no, can
+we rule out the entire permitted dictionary at every width?
+
+* Evidence and cuts
+:PROPERTIES:
+:ID: org:01a26fec-74b5-70e9-bfbf-8d516c807753
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+1. Use [[file:prior.org][the rank literature]] and [[file:learning.org][learning comparisons]]. Seven partial
+   source checks across those two reports. Credit the two-form
+   alternative, the triangular rank bound, validation-based kernel
+   choice and decoder comparisons. No first-result wording.
+2. Keep the exact fixed-support map and its inverse. Test the
+   [[file:width-tests.org][label-sensitive bound]] at 7ce17614b with ddf603672 clarifications.
+   [[file:astra-width.org][Astra]] read the working width note while 11182a4aa was HEAD.
+   That commit contains the controls. The width note first entered
+   Git at 7ce17614b. Accepted the sign, shape and perturbation edits.
+3. [[file:checks.org][Independent refits]] give a strong null. The public hard example
+   has a teacher-free optimizer. A single fitted scalar output
+   compresses exactly by restriction. Do not lead with either as
+   evidence for a benefit of distillation.
+4. [[file:signal.org][The noisy cue]] at ddf603672 is a separate extension awaiting review.
+   Compare copying, calibrated strength and blind shrinkage.
+   A real teacher must beat a matched student-only search, a shuffled
+   teacher and ridge retuning on untouched objects. For the shuffle
+   and sampling rules use [[file:../C1518/controls.org::*First experiment · same graph, wrong owner][the paired control]]. Freeze the feature
+   before testing new support sets. No training or timing was run.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fec-74b5-70e9-bfbf-8d50abeaf78c
+:ADDED: [2026-12-13 Sun 08:01]
+:END:
+
+Settled. A low-rank solution might seem to reflect unused columns.
+The strict-width gap persists with every column active and survives
+bounded score perturbations. The apparent benefit in the public
+template disappears when a student knows the template. In the
+synthetic cue game the value comes from resolving an ambiguity.
+
+Open. Check the rank-preserving image of the entire metric interval
+against matrix fractional transformations and kernel-learning work
+before deciding novelty. An empirical test would
+need paired data, a fixed student dictionary and the held-out protocol.
+The highest-value research question is how to learn a useful direction
+on one support that carries over to others. The [[file:../C1518/two-supports.org][two-support example]]
+prevents assuming the fixed-support result carries over unchanged.
