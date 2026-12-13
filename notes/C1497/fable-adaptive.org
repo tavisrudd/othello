@@ -1,0 +1,172 @@
+#+title: C1497 · Fable referee report on adaptive recovery and the long-interval count
+#+date: 2026-12-13
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32d8484d5d0
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+I read adaptive.org at 98b457858 and log-grid.org at d087201e3,
+including the fixed-design argument in proof.org at 95df68859 and
+its relevant change through d087201e3. I formed this verdict before
+consulting the charter or any previous review.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32c8a835081
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+For approximation theorists asking how many exact observations of a
+Stieltjes transform buy uniform relative accuracy, the key question
+is whether observed values can improve the choice of later gaps.
+The answer here is no for deterministic policies with consecutive
+derivatives charged individually. One reference history forces the
+fixed-design worst error even among positive measures with at most
+m+1 finite sites and freely chosen weights. On a log interval of
+length R the optimal cost is asymptotic to R log(1/ε)/π² in the joint
+limit R→∞, ε→0. A geometric grid of values achieves that constant.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32b31d9a751
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+The valuable step is exhibiting a single feasible history before
+choosing the target used to witness error. Ordinary sharpness for each
+fixed list would allow the adverse data to vary with the list and
+would leave a circular argument for adaptation. The second result
+identifies the price per unit of log length and accuracy with a short
+explicit construction. Neither argument prices noisy observations or
+the evaluation of a transform from its specified masses. The reference
+measure has infinite mass and the compressed pairs have unconstrained
+totals. No priority assessment is included.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32a6af585cc
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+1. Fixed-design import. At a nonsample, symmetrization gives a real
+   rational function of x because the numerator after clearing the
+   product is even in i√x. Its denominator is D up to a constant and
+   evaluation at −g is legitimate. The normalized residual therefore
+   leaves a proper partial fraction sum with precisely the allowed
+   pole bounds. All terms are integrable since each kernel is bounded
+   by a constant times 1/(1+x). The dual signed weights kill every
+   supplied kernel since multiplying by D lowers the degree to at
+   most m−1. The signs agree up to a common factor with the alternating
+   extrema, including at zero. Replacing infinity by T incurs an error
+   bounded by the last residual discrepancy regardless of the moving
+   weights. Taking the same observations and forming the rule at each
+   target proves the simultaneous upper bound for arbitrary E.
+2. Common history. For fixed |α|<1 the denominator stays at least
+   1−|α| in modulus throughout the closed right half-plane. The arc
+   contribution is O(1/radius) for fixed w. The upward diameter gives
+   i times the real-line integral before taking real parts and the
+   clockwise pole contributes πi H_α(w). Division by w, evenness and
+   x=t² give exactly the density stated. Its multiplier lies between
+   (1−|α|)/(1+|α|) and its reciprocal. Thus the law is admissible,
+   has full support, and differentiation under the integral is valid
+   locally at every positive query. The zero multiplicities match the
+   entire prefix, including interleaved visits. Arbitrary padding
+   after a stop preserves the observed coefficients.
+3. For two positive target values U,V, the triangle inequality gives
+   |U−V| ≤ (U+V) times the larger relative error. The two Möbius
+   factors are reciprocals, yielding the claimed ratio. Taking the
+   limit for each fixed g before taking a supremum needs no uniform
+   boundary convergence, including for unbounded E. A sampled target
+   gives the correct zero obstruction.
+4. Finite sites. The probability tilt only needs a finite positive
+   first integral. Even an unbounded ratio has finite mean because
+   the corresponding kernel is integrable. A supporting affine
+   functional at a relative boundary mean would have zero expected
+   slack, hence vanish on the whole continuous range by full support.
+   In positive affine dimension, a small simplex enclosing the mean
+   strictly remains enclosing under sufficiently small vertex
+   perturbations from the convex hull. Dimension zero needs one site.
+   Undoing the tilt gives finite positive weights after discarding
+   zeros. Each reference prefix is feasible by itself, sufficient
+   inductively for a deterministic policy, and compression of the
+   completed history plus one target uses at most m+1 sites per law.
+   Even a policy stopping without queries can use the padded list.
+   Compression may vary with the target because the loss takes a
+   supremum over both variables.
+5. Log grid. The two rays and the integral of exp(−ku/2) yield the
+   factor 8 in the odd sum, hence π². The singularities at samples
+   are integrable. The lower bound applies to the one padded branch
+   for every target. For the upper bound let q=floor(A/h). On each
+   side the jth selected point has distance at most jh for j≤q.
+   The right-hand sum h Σ f(jh) dominates the integral from h to
+   (q+1)h and therefore to A. Projecting exterior sites inward can
+   only reduce distances. Dividing the count by RL gives the upper
+   bound (1+2A/R)/(π²−η)+1/(RL). At fixed η the small-h condition
+   involves ε alone and A is fixed. This proves the unrestricted
+   joint limit. Even if N permits zero queries, unrestricted scaling
+   rules those out for ε<1.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32901ef838a
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+The split between the analytic completion and finite compression
+makes the order of choices particularly clear. I would retain the
+separate grid corollary and make the interface with the oracle
+explicit in its first sentence.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a3284ccc6f70
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+No major defect in either theorem or its imported argument.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a3270c43c693
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+1. The sentence about the infimum in adaptive.org could suggest
+   nonattainment. In fact a minimizing design exists for every E.
+   Compactify each gap to [0,∞]. At each fixed positive target the
+   absolute factor extends continuously with value one at both ends.
+   The supremum of the resulting continuous losses is lower
+   semicontinuous on the compact product and attains its minimum.
+   Replacing any boundary coordinate by a positive finite gap can
+   only decrease each loss, since 2b/(1+b²) increases on [0,1].
+   Say simply that the proof does not require choosing a minimizer.
+2. State that E is known before acquisition and the guarantee covers
+   every member. If E itself is a known singleton one query suffices.
+   Repeat the inherited range 0<ε≤1/2 in the Θ statement.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e96-bf6d-74fe-b6ef-a32639c1cf51
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+Accept the mathematical arguments with minor wording revisions.
+The exact adaptive lower bound and the independent-limit constant
+both survive the checks above. The ambiguity about attainment is
+local and does not affect either proof.
+
+* Subsequent calibration against brief.org
+:PROPERTIES:
+:ID: org:01a26e96-e79e-76fa-834c-65c394c1312a
+:ADDED: [2026-12-13 Sun 01:48]
+:END:
+
+The charter assigns the main bit theorem to a certified numerical
+analysis readership. I agree with reserving the exact recovery results
+for a separate positioning decision. My independent reading identified
+a different question and audience. Neither the adaptive adversary nor
+the grid constant transfers to bit complexity for an explicit mass
+list. This report covers the two supplements and their fixed-design
+imports only. It gives no verdict on the bit or operator sections.
