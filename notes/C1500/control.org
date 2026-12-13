@@ -1,0 +1,69 @@
+#+title: C1500 · An exact symmetry check for Ergodis C1684
+#+date: 2026-12-13
+
+Private fixture for Opus using [[file:proof.org][U1–U3 at e798e2d33]]. No code, run or
+measured comparison. This tests the unrestricted-law oracle, with
+real settings defined implicitly. A finite-mass-list calculation has
+different input information.
+
+* A deliberately small interval
+:PROPERTIES:
+:ID: org:01a26ec6-9767-7512-851c-bb2676c8427f
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Take g₀=1, R=3/2, ε=2^(−6), L=6 log 2 and
+δ=2π²/(6+6 log 2)−1. This gives τ=2π. The elementary bounds
+3.14<π<22/7 and .69<log 2<.70 give .9<δ<1. Here C_δ<16
+by the explicit formula, so p=11 relative bits suffice. This small
+case checks the formulas without promising a saving in node count.
+
+Use the reference transform F(g)=1/√g, corresponding to
+dμ=dx/(π√x). The normalized output H(t)=exp(t/2)F(exp t)
+is identically one. Solve
+
+  u_j + exp((u_j−3/2)/4) − exp(−u_j/4) = j/2
+
+on [−8,19/2]. This equation has one real root for each retained
+index by monotonicity. The endpoint values of the left side sum to
+3/2 by reflection. At −8 the value is −8+exp(−19/8)−exp(2),
+strictly between −15.5 and −15 using 7.3<exp(2)<7.4 and
+0<exp(−19/8)<.2. Thus j=−30,…,33, exactly 64 values. The crude
+theorem budget is an upper bound. Its floor need not equal this count.
+
+* Signs, equality and the error budget
+:PROPERTIES:
+:ID: org:01a26ec6-9767-7512-851c-bb2547b08464
+:ADDED: [2026-12-13 Sun 02:40]
+:END:
+
+Use the unsampled midpoint t=3/4. The normalized coefficients of
+U1 must obey a_j(t)=a_{3−j}(t), since φ(R−u)=R−φ(u),
+φ′(R−u)=φ′(u), E′(t)=0 and sin(τφ(t))=−1. Both closest weights,
+j=1,2, are positive. Their distances to t are at most 1/4 because
+φ′≥1. Hence |ω(u_j−t)|<π and the sinc has positive sign.
+Do not extrapolate this sign pattern across a zero of the sinc.
+
+1. For exact samples y_j=exp(−u_j/2) the scaled reply is one.
+   U2 requires |Σ a_j−1|≤1/512.
+2. Give a_j the sign σ_j, taking zero at a zero coefficient.
+   Feed the two datasets y_j=(1±2^(−11)σ_j)exp(−u_j/2).
+   Both are legal for the same law. The difference of normalized
+   estimates is exactly 2^(−10)Σ|a_j|. U3 requires Σ|a_j|≤C_δ<16.
+   Each estimate must differ from one by at most
+   1/512+16/2048=5/512, below the requested 1/64.
+3. At t=u_1 pass the reading back unchanged. At near hits, e.g.
+   t=u_1+2^(−40), the central coefficient has a removable singularity.
+   Do not force a grid hit by rounding. Apply U2–U3 at the new target
+   with its own coefficient signs.
+4. For a negative control, use p=5. Reference replies are admissible
+   for F/(1+1/32) and F/(1−1/32) simultaneously at every possible
+   setting. No deterministic algorithm can give the requested 1/64
+   relative accuracy for both.
+
+These are analytic checks. Rounding settings, computing the roots and
+summing signed terms require their own error budget in any proposed
+comparison. Keep the count of queries, their relative precision,
+and the cost of making the coefficients separately visible. The
+point of the local fixture is to catch an incorrect sign, endpoint
+count or implicit rescaling. It does not select a production rule.
