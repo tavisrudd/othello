@@ -1,0 +1,152 @@
+#+title: C1501 · Astra referee report on the uniform radial bound
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49d4c50e5a65
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+I reviewed uniform.org at ea214436a with upper.org and the projection
+and fold arguments in lower.org. The main result bounds the required
+prefix of population moments of squared radius by
+\(n+3+2\lceil\log_2(n+2)\rceil\) and gives a uniform inverse Hölder
+exponent reciprocal to that count on bounded boxes. A shift of even
+order suppresses the smaller scales of the log coefficients. An
+alternating sign test then makes the quadratic argument of upper.org
+available for arbitrarily many paths.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49d3a27c5b9a
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+The improvement over a prefix through order \(2n+1\) matters for
+large n. In particular the leading coefficient of the necessary
+prefix length is attained asymptotically. Constants may depend on n.
+The identified parameters are the sorted padded squared lengths and
+unordered covariance eigenvalues. The argument leaves the exact
+minimum and optimal uniform exponent open beyond seven paths.
+I assessed mathematical validity only, without a priority search.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49d25ce9d2b3
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+1. The conditional projection gives the Gaussian factor
+   \(e^{su}f(tu^2)\), including at a repeated eigenvalue. Coefficient
+   subtraction at order \(2l\) gives
+   \((-1)^{l-1}a_l(t^l-(t')^l)/(l a_{2l})\) for the signed integral,
+   up to data error. This checks both the sign and factor two in (7).
+   Odd orders above one have no Gaussian term. The largest required
+   order is \(2K+n+3\). The fold supporting necessity also checks out.
+   In particular the moving nodes contribute 14 to the derivative
+   whose fixed-node term tends to \(-24/11\), leaving \(130/11\).
+   The next output has nonzero derivative since \(D_t(zR)\to12\).
+
+2. Orthogonality forces m simple positive roots before the rescaling
+   of the Laguerre polynomial. The largest scale is bounded by the
+   first power sum, and the fourth-to-third ratio gives \(11/16\)
+   in the limit. The second remainder is at most \(7/121\), so
+   successive remainders contract by at most \(1/4\) in the limit.
+   After removing \(4^{-(l-1)}\), the bound in (5) is at most
+   \((5/11+7/121)/(1-7/121)=31/57<3/5\).
+   At finite m the geometric expansion has common bases for every
+   coefficient. Taking the absolute bound after evaluating each
+   whole form avoids an exponential binomial loss.
+
+3. Integration by parts retains the nonnegative endpoint term at r.
+   The lower estimate for the signed integral is strict after the
+   correction, including the continuous normalized limit at \(r=1\).
+   The sampling angles lie in a single projective chart and give N
+   distinct roots. Rolle's argument in upper.org retains a simple
+   root at infinity when the derivative direction itself is a root.
+   The compact family of normalized factors therefore gives both
+   eigenvalue signs uniformly, including constant padding. The
+   separate degree-eight test of upper.org also has the stated signs
+   with its coarse coefficient bounds.
+
+4. The two tests with Q each cost \(b^2 M_b\) after substituting
+   \(z=bZ\). The first absorbs the Gaussian term of the second
+   without division by W. Removing short intervals gives a lower
+   bound proportional to \(\ell^{2K+k+4}\) and \(k\le n-1\).
+   The noise half-gap has the same bound by \(1-r\ge(1-r)^{2K+k+4}\).
+   Equal noise gaps allow direct subtraction. This covers ties and
+   padded zeros. The odd alternative uses degree at most \(2n-1\)
+   in I and requires the first two coefficients for the noise.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49d1ac6d9e12
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+The separation of the scale estimate, real roots and data argument
+makes the dependence on K easy to audit. The signed series is safest
+read as a finite-scale estimate followed by a limit, as the text
+specifies. Put the normalization by W in the statement of the
+real-root claim so that the limiting case cannot be mistaken for a
+claim about a zero form.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49d06d04553f
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+No correctness objection. I recommend a stronger bound available
+within the same proof. Put \(m=N+1\ge4\) here and take \(4^K\ge m\)
+instead of \(m^2\). Then \(p=2K+1\ge3\). For \(u=(1-y^2)Y^2\),
+Bernoulli's inequality applied to \((1-u)^{-m/2}\) gives
+\[
+ 1-A(y)\ge1-(1-u)^{m/2}\ge\frac{mu}{2+mu}
+ \ge (1-y^2)\frac{mY^2}{2+mY^2}.
+\]
+At \(u=1\) use continuity. The very same integration by parts now
+bounds the signed value of (6) divided by W from below by
+\[
+ \frac{2(p+1)}{p+2}\frac{Y}{2+mY^2}
+ \ge \frac{8}{5(2m+1)}>\frac{3}{5m}.
+\]
+Indeed \(2/Y+mY\) is convex on \([1/m,1]\) and its endpoint
+values are \(2m+1\) and \(m+2\). This strictly beats (5) uniformly,
+even at the limiting endpoint. Thus the proof gives
+\(n+3+2\lceil\log_4(n+2)\rceil\) and its reciprocal exponent.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49cf1bae974f
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+Call the alternative the odd path test, since noise recovery uses
+the second coefficient too. In (7) specify the prefix by its order
+instead of saying “longer” since the two candidate counts cross.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ecc-bbee-77c0-b522-49cee847439f
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+Accept the mathematical argument with minor expository revisions.
+The coefficient estimate and the uniform contraction supply the
+two essential steps, including boundary cases. The stronger estimate
+above is optional and leaves the structure of the proof intact.
+
+* Follow-up disposition at 4b2474b9c
+:PROPERTIES:
+:ID: org:01a26ecc-ea36-7161-a47e-31fbdb670355
+:ADDED: [2026-12-13 Sun 02:47]
+:END:
+
+I checked the revised statement and constants in uniform.org.
+The change implements the stronger estimate above correctly.
+Even at \(m=4\) the gap \(8/[5(2m+1)]-3/(5m)\) is positive,
+and in general its numerator over \(5m(2m+1)\) is \(2m-3\).
+The error bound is at most \(3/(5m)\) for the revised K.
+I accept the improved count and exponent. This follow-up checks
+the revision and is part of the same review.
