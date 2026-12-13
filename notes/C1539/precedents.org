@@ -7,7 +7,8 @@
 :ADDED: [2026-12-13 Sun 15:04]
 :END:
 
-Zero full-text reads. Seven partial PDF reads and one secondary-only thesis reference. This is a bounded
+Zero full-text reads. Seven partial PDF reads. One thesis and two
+published-version references were checked only through secondary sources. This is a bounded
 comparison for [[file:index.org][C1539]] and the [[file:../C1535/causes.org][outage model]], with no priority verdict.
 
 Use the component test as a baseline. The basis graph, component
