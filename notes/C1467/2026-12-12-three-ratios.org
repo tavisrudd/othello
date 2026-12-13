@@ -1,0 +1,111 @@
+#+title: C1467 — Three ratios decide the rational borderline
+#+date: 2026-12-12
+
+Private theorem. Assumptions and notation as in [[file:2026-12-12-kummer-codes.org][the code construction]].
+Terra independently checked the [[file:kummer-review.org][distance-two criterion]] and the
+[[file:2026-12-12-factor-signs.org][factor law]], and derived the rational classification below.
+We give a shorter torsion test. No priority claim.
+
+* Classification
+:PROPERTIES:
+:ID: org:01a26d85-ef3c-7657-b7d5-650dda180853
+:ADDED: [2026-12-12 Sat 20:50]
+:END:
+
+For a nonzero binary code over the marked rational parameters the
+degree is maximal for all but finitely many rational j if and only if
+
+1. no word has weight one, and
+2. every weight-two word joins parameters with ratio in
+   \(\{-1,-3,-1/3\}\).
+
+In particular for positive marks this holds precisely at minimum
+distance at least three. A word of weight one gives a conic
+\(y^2=q_i(x)\) with a rational point at zero, hence infinitely
+many deficient j by the nonconstant map J. At distance two the
+review reduces the problem to \(y^2=q_a(x)q_b(x)\) and its
+\(-3\) twist. The latter has no real point, even at infinity.
+The former has rational points at infinity so we need its rank.
+Distance at least three was settled in the first note.
+
+* A point that almost never has finite order
+:PROPERTIES:
+:ID: org:01a26d85-ef3c-7657-b7d5-650c7620edd0
+:ADDED: [2026-12-12 Sat 20:50]
+:END:
+
+Scale x and y along with a,b to make a,b coprime integers. Put
+\(s=a+b,\ p=ab,\ D=a-b\). Completing a square gives
+\[
+ y^2=(x^2+sx/2+p)^2+3D^2x^2/4.
+\]
+Set \(U=2y+2x^2+sx+2p\). Then
+\((4U+3D^2)x^2+2sUx=U(U-4p)\), so with
+\(2V=(4U+3D^2)x+sU\) the elliptic model is
+\[
+ V^2=U(U+D^2)(U-3p),\qquad P=(4p,2ps).
+\]
+The coordinate change is generically invertible, and \(P\) comes
+from \((0,p)\). The three roots are distinct.
+
+Suppose \(s\ne0\) and P is torsion. The duplication formula
+\(U(2R)=(U(R)^2+3pD^2)^2/(4V(R)^2)\) and Nagell–Lutz give
+\[
+ U(2P)=((3s^2+4p)/(4s))^2\in\mathbb Z.
+\]
+Thus s divides 4 since \((s,p)=1\). Odd s fails at 2, as does
+\(s=\pm4\) since then p is odd. Change signs and exchange a,b
+to write \(a,b=1\pm k\) with positive even k. If \(k=2\) the
+ratio is \(-3\) up to inversion. Otherwise put \(t=k^2\). Then
+\[
+ U(2P)=(t-4)^2/4,\qquad
+ V(2P)=\pm(t-4)(t+4)(t+2)/8\ne0.
+\]
+Any odd prime dividing \(t+4\) divides \(V(2P)\), whereas
+\(U(2P)^2+3pD^2\) reduces to \(256-240=16\) there.
+This contradicts integrality of \(U(4P)\). But
+\(t+4=4((k/2)^2+1)\) has an odd prime factor for k greater
+than two, since the parenthesis is odd or twice an odd number
+greater than one. This proves positive rank outside the list.
+
+* Two descents
+:PROPERTIES:
+:ID: org:01a26d85-ef3c-7657-b7d5-650b345ccbbb
+:ADDED: [2026-12-12 Sat 20:50]
+:END:
+
+For \(s=0\) and \(k=2\) respectively, the model has the form
+\(V^2=U(U^2+AU+B)\) with \((A,B)=(7,12),(25,144)\).
+Use the standard 2-isogeny descent (Silverman–Tate, /Rational
+Points on Elliptic Curves/, Chapter III). The two image sizes
+multiply to \(4\cdot2^{\rm rank}\). The dual coefficients are
+\((-2A,A^2-4B)\). A squarefree representative d divides B and
+requires coprime integers u,v with
+\[
+ N^2=du^4+Au^2v^2+(B/d)v^4.
+\]
+Both original images contain \(-1\) and \(-3\) from the roots
+\(-4,-3\) in the first case and the root \(-16\) and point
+with \(U=-12\) in the second. It suffices to exclude 2.
+In the first case the possible residues modulo eight are 7, 2
+and 6. In the second, odd u gives 3 or 2 modulo eight.
+For \(u=2w\) and v odd, division by four gives
+\((N/2)^2\equiv w^2+2\bmod8\), impossible.
+
+The dual curves have positive nonzero real abscissas whenever
+a real point has nonzero abscissa, since their quadratic factors
+have positive roots. The dual constants are 1 and 49. In the
+second case d=7 gives \(N^2\equiv-u^2v^2\bmod7\), forcing one
+of u,v divisible by seven. Then the right side of the descent
+equation has valuation one. Both dual images are trivial and
+both ranks vanish.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d85-ef3c-7657-b7d5-650a58f30971
+:ADDED: [2026-12-12 Sat 20:50]
+:END:
+
+The ranks give the complete rational finiteness criterion. In the
+three exceptional ratios the finitely many deficient j still need
+to be determined. Over other number fields both twists can matter.

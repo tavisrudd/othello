@@ -101,3 +101,4 @@ Separate private lead on [[file:2026-12-12-kummer-codes.org][binary codes and Ga
 [[file:kummer-review.org][Independent review]] includes a sharp genus formula, a proposed distance-two classification
 and a progression criterion. [[file:2026-12-12-factor-signs.org][Residues at irreducible factors]] treats all Frobenius types.
 No publication or priority decision on this lead.
+[[file:2026-12-12-three-ratios.org][Rational classification]] reduces the borderline to three explicit ratios.
