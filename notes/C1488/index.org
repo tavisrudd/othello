@@ -66,3 +66,13 @@ a precise comparison task. Withhold performance and priority claims.
 - [[file:README.md][Seven-plate private companion]] · [[file:visual_proof/spectrum.pdf][Which frequencies can the recorder see?]]
   The corrected cosine, endpoint pair and half-cycle proof share
   the same normalized time and power conventions.
+
+- [[file:fable-guide.org][Unaided retelling and calibration]]. Revised plates 3–6. Defined T
+  and the extreme responses, interpolant support and unit-cost
+  boundary. Carried the oriented half-difference from the two-point
+  example into the eligibility equation. Specified the subtraction
+  order and imported displacement estimate. Included the exact
+  small-ε conclusion. Kept the plate count and example order.
+  Verified a fresh isolated rebuild and exact PNG match. Rechecked
+  changed plates in color and grayscale, all labels and both Firefox
+  viewport sizes, including return links and both fold states.

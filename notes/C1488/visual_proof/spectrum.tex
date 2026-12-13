@@ -163,7 +163,7 @@ $\delta\ge(1/4-4^{-N})/4$.
 \takeaway{The third power raises the threshold from $3/64$ to $15/256$. A smaller worst error need not settle the sign.}
 
 \plate{3}{THE CERTIFICATE}{A polynomial puts the two kinds of peaks on opposite sides}
-{Use $z=T\sqrt h$, $0\le h\le1$. The target is the average of $\cos z$. We know total mass and the first $N$ positive powers within errors $d_i$.}
+{For $|t|\le T$ predict the average of $\cos(t\sqrt h)$, $0\le h\le1$. Here $T$ is the maximum phase. The endpoint gives the worst error.}
 \begin{panel}
 \sub{Which sites can carry the extremes?}{local argument}
 Averages of $+1$ and $-1$ require all the mass on the corresponding
@@ -183,7 +183,10 @@ $s_j=(-1)^j$, from $j=0$ through $J$.
 \end{fig}
 For any $P(h)=1+\sum c_i h^i$ interpolating the labels,
 the two averages of $P$ differ by two. Compatible measurements
-force this difference to be at most $2\sum d_i|c_i|$.
+force this difference to be at most $2\sum d_i|c_i|$. We know
+mass one and the first $N$ moments within tolerances $d_i$.
+A $J$-power choice uses a constant and $J$ distinct degrees from
+$1$ to $N$ to interpolate all $J+1$ labels.
 \end{panel}\hfill
 \begin{panel}
 \sub{Pay for each coefficient}{exact example}
@@ -203,9 +206,10 @@ Only its values at the marked sites enter this test.
 The cost at equal error $\delta$ is $64\delta/3$. Below $3/64$
 the two peak laws cannot agree within tolerance. At equality
 plate 1 supplies the pair. Between peaks $P$ may leave $[-1,1]$.
-The general converse below uses the separation theorem in the private proof.
+The noise proof, section 2, proves the converse by separation.
+Call the errors critical when the minimum cost is exactly one.
 \end{panel}
-\takeaway{For $1\le J\le N$, opposite predictions are possible exactly when every $J$-power choice costs at least one.}
+\takeaway{For $1\le J\le N$, responses $+1$ and $-1$ can share a report exactly when every $J$-power choice costs at least one.}
 
 \plate{4}{THE TIE}{Two powers tie at the boundary. Only one can follow the moving peak.}
 {Use $T=\pi$ and errors $d_1=d_2=1/2$. A law at zero and a law at one are compatible. Now reduce both errors to $(1-\epsilon)/2$.}
@@ -213,7 +217,9 @@ The general converse below uses the separation theorem in the private proof.
 \sub{Try each degree alone}{exact example}
 At the original sites $0,1$ both $1-2h$ and $1-2h^2$ give
 the right signs and cost one. Keep the first law at zero.
-How far out can the second point move?
+Write $\mu_+$ for the law at zero and $\mu_-$ for the law at one.
+Their signed half-difference $W=(\mu_+-\mu_-)/2$ has
+$W(h)=W(h^2)=-1/2$. Both degrees qualify at rank one.
 \begin{fig}
 \foreach \y/\x/\h/\a in {3.8/6.525/{h=9/16}/1,1.64/8.4/{h=3/4}/2}{
  \draw[axis] (.9,\y)--(11.43,\y);
@@ -286,7 +292,7 @@ so none is negative and the nearest pair is strict.
 \begin{panel}
 \sub{Increase just one exponent}{local argument}
 Keep $T=2\pi$. Change degrees $(1,2)$ to $(1,3)$. The difference
-between the two interpolants is $\Delta=(128/15)h(h-1/4)(h-1)$.
+$P_{1,3}-P_{1,2}$ is $\Delta=(128/15)h(h-1/4)(h-1)$.
 \begin{fig}
 \draw[axis] (.9,3.15)--(11.51,3.15) node[right] {$h$};
 \draw[solidline,domain=0:1,samples=100] plot({.9+10*\x},{3.15+3.8*(128/15)*\x*(\x-.25)*(\x-1)});
@@ -300,8 +306,13 @@ In general the difference has at most $J+1$ positive powers
 and vanishes at the $J$ positive sites. Descartes' rule forces
 simple roots and alternating coefficients. The selection proof
 fixes the leading sign as $(-1)^J$. Every signed slope increases.
-The first eligible degree at rank $a$ is the next whose signed
-half-difference equals $(-1)^a$ times its tolerance.
+At critical cost the unique pair $\mu_+,\mu_-$ has responses
+$+1,-1$. Write $w_j=(\mu_+\{x_j\}-\mu_-\{x_j\})/2$.
+At rank $a$ take the first degree $i$ after the previous one with
+\[
+ W(h^i)=\sum_j w_j x_j^i=(-1)^a d_i .
+\]
+This is the eligibility test in section 2 of the selection proof.
 \end{panel}
 \takeaway{Among tied choices, the lowest eligible exponents give the smallest slopes in absolute value at every positive site.}
 
@@ -327,14 +338,14 @@ horizontal distance marked on the unit circle, in radius units.
 \end{fig}
 Let $R$ denote the smallest possible worst error. The two peak
 laws lose a weighted average of these heights.
-Each angle moves by order $\epsilon$, so the leading loss is
+The moving-peak proof gives displacements $O(\epsilon)$. The leading loss is
 quadratic, since $1-\cos s=s^2/2+O(s^4)$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Matching the two bounds}{from the paper}
 The private selection proof uses the least critical powers from
 plate 5. Let $v_j$ be the interpolant's derivative in the angle
-at $j\pi$, and $w_j$ the signed half-difference of the original laws.
+at $j\pi$. Keep the original critical weights $w_j$ of plate 5.
 \begin{fig}
 \foreach \x/\t/\u in {2.4/{predictor}/{residual and noise},9.6/{pair of laws}/{half the response gap}}{
  \node[blue] at (\x,4.76) {\t};
@@ -347,7 +358,9 @@ at $j\pi$, and $w_j$ the signed half-difference of the original laws.
 Here $A=\sum |w_j|v_j^2>0$. The predictor has constant
 $\lambda=\epsilon/A+O(\epsilon^2)$ and $D_I$ charges its coefficients
 at the original tolerances. The proof uses the new peaks to show
-that all unused measurements stay compatible.
+that all unused measurements stay compatible. Thus the least
+critical set alone attains the exact error even at a tie for all
+sufficiently small positive $\epsilon$ (selection proof, section 4).
 \par\vspace{7pt}A different limit in the threshold proof fixes $T=\pi N$
 as $N$ grows. Then the common critical error itself shrinks as
 $\sqrt{2\pi N}\exp[-N(\log 2+\pi/2)]$.
