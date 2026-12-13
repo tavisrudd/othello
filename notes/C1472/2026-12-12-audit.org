@@ -143,6 +143,16 @@ normalization or a prior result on the isogeny class could settle
 the same ranks. Keep both elementary descents and withhold standalone
 priority for the rank lemma.
 
+Second screen at =58449cfeb=, [[file:rank-comparison.org][comparison and reading depths]].
+Knaf–Selder–Spindler (13)–(14) supply the cubic and the marked point
+for s ≠ 0. Their Theorems 3 and 6 already handle two torsion regimes.
+The two zero ranks occur in the LMFDB as 48.a4 and 21.a5. The proof
+here tests this point uniformly and descends both exceptional models.
+The comparison found no full classification in the passages read.
+The conductor argument there rules out a uniform reduction to Love
+by quadratic twist and rational isogeny. Retain the priority boundary
+above. The loss-quotient argument in E remains a separate question.
+
 ** Q — the main criterion
 :PROPERTIES:
 :ID: org:01a26da2-4f2d-7593-8522-af922d229613
