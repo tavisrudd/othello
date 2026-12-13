@@ -28,9 +28,8 @@ power is infinite-dimensional over both \(\overline{\mathbb Q}\)
 and \(\mathbb C\), in the sense of the main theorem of
 sym5-griffiths-exceptional. A single coefficient prime depending only
 on F suffices. For each such j one root w of \(P_j\) supplies certificates
-at degree-one places of \(\mathbb Q(w)\) over a positive-density subset
-of the rational primes. More precisely the set of successful primes
-has positive lower density.
+at degree-one places of \(\mathbb Q(w)\) over a set of rational primes
+of positive lower density.
 
 Conversely, outside the finitely many branch and bad parameters, on
 either locus the degree-one certificate route through the roots of
@@ -43,8 +42,8 @@ if and only if the smooth projective conic
  \mathcal B:\quad X^2+3Y^2+3Z^2=0
 \]
 has no F-point. Equivalently the quaternion algebra \((-1,-3)\)
-is nonsplit over F. This includes every field with a real place
-and also totally imaginary fields with an odd local degree at 3.
+is nonsplit over F. The criterion is exact. F has a real place or has a place above 3
+of odd local degree.
 The excluded j in a field where the conic splits need not be
 exceptions to the conclusion about cycles.
 
@@ -189,6 +188,23 @@ degree (the second term has odd valuation and hence positive
 valuation if the minimum is zero). For example \(\mathbb Q(\sqrt{-2})\)
 has a place of degree one at three by Hensel. It has no real place.
 In contrast \(\mathbb Q(i)\) admits the point \((0:i:1)\).
+
+For the converse, use Hasse–Minkowski on the conic. At any finite
+place away from 3 adjoining \(\sqrt{-3}\) is split or unramified,
+since it amounts to adjoining a cube root of unity. In the unramified
+case every unit is a norm, including at residue characteristic two.
+Indeed lift a solution of the residue norm equation and correct one
+power of the uniformizer at a time by surjectivity of the residue
+trace. At a place over 3 of even local degree either the residue
+degree is even, when −1 is already a square by Hensel, or the
+ramification index is even, when −3 is a unit times a square and
+the quadratic algebra again splits or is unramified. Thus precisely
+the real places and odd-degree places over 3 obstruct a global point.
+In particular, for an imaginary quadratic field cofinite access is
+equivalent to splitting of 3 into two primes.
+
+For fields without \(\sqrt{-3}\) where the conic does split, the
+[[file:2026-12-12-height.org][height count]] shows why the infinite obstruction is still sparse.
 
 * Mystery ledger
 :PROPERTIES:
