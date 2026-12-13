@@ -1,0 +1,68 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1472
+:LANE:     cubic-threefolds
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a separate number-theory follow-up to C1467 and a ranking in notes/main/sequence.org.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d8d-c851-7101-ae04-2d052738016b
+:ADDED: [2026-12-12 Sat 20:58]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-12 Sat 20:59]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1472 — Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d8d-c851-7101-ae04-2d04528bbfc3
+:ADDED: [2026-12-12 Sat 20:58]
+:END:
+
+Which families of square roots retain every independent sign for all
+but finitely many specializations? In the projective 9-division field,
+a binary code controls the genus of the curves where signs can be lost.
+Over the rationals the borderline appears to depend on just three ratios.
+
+Private follow-up to [[file:../C1467/index.org][C1467]]. Read in order
+
+1. [[file:../C1467/2026-12-12-kummer-codes.org][Construction and split primes]] at =751a93ff4=.
+2. [[file:../C1467/kummer-review.org][Sharp genus and distance-two criterion]] at =e0896ceb5=.
+3. [[file:../C1467/2026-12-12-three-ratios.org][Rational classification and optimal dimension]] at =11becc302=.
+4. [[file:../C1467/2026-12-12-factor-signs.org][All Frobenius types]] at =cbff50555=.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d8d-c851-7101-ae04-2d03e58696a6
+:ADDED: [2026-12-12 Sat 20:58]
+:END:
+
+Write only under =notes/C1472/=. Keep the results separate from
+=sym5-griffiths-certificates= and from the point calculations.
+The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manuscript or DOI decision yet.
+
+* TODO Coded Galois specialization — sharp genus, three rational ratios and quadratic residue laws
+:PROPERTIES:
+:ID: org:01a26d8d-c851-7101-ae04-2d020dc169bd
+:ADDED: [2026-12-12 Sat 20:58]
+:END:
+
+1. Audit prior work on specialization of covers, Kummer extensions of
+   division fields and the rank classification of the quartic family.
+   Distinguish finite exceptional sets from thin sets. Identify exactly
+   what is new beyond the standard descent and Chebotarev inputs.
+2. Consolidate the proof. Check the minimum genus δ−1 for δ≥2, both
+   directions at distance two over a fixed number field, and the three
+   ratios −1, −3, −1/3 over Q. Keep the matching bound and prime laws
+   as consequences. Obtain independent review of the combined argument.
+3. Return a claim-by-claim comparison, proof disposition and private
+   editorial brief for arithmetic geometers and number theorists.
+   Recommend a standalone paper only if the audit supports it. If the
+   main result is pre-empted, apply the bounded novelty extraction rule.
+   An effective list of exceptional j is beyond the present gate.
