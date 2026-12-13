@@ -1,0 +1,127 @@
+#+title: C1526 · Recover a missing preference while keeping exactly three slots · 13 December 2026
+
+* The experiment
+:PROPERTIES:
+:ID: org:01a27016-d6bf-7054-a362-86e14bc814b8
+:ADDED: [2026-12-13 Sun 08:47]
+:END:
+
+An audit samples three documents from six, labelled A,A,A,B,B,B.
+The calibrated inclusion targets before any preference are
+(7/23,1/2,16/23,1/2,1/2,1/2). A policy multiplies all A weights
+by a common t>0. The setting is lost. No actual draw or other
+evidence about t survives. Choose one recovery distribution to
+minimize worst total variation distance over t. Every output
+must still contain exactly three different documents.
+
+[[file:../C1524/projection.org][C1524]] identifies the unique product law for the original targets.
+For this test the inverse is supplied exactly by weights
+(1/2,1,2,1,1,1). The sum of triple products is 23. Triples
+including the first item have total weight 7 and those including
+the third have weight 16. Complement followed by swapping first
+and third preserves the law, proving the other four rates.
+The explicit solution is a control for fitting, not a speed test.
+
+* Collapse the lossless part first
+:PROPERTIES:
+:ID: org:01a27016-d6bf-7054-a362-86e0636b7b96
+:ADDED: [2026-12-13 Sun 08:47]
+:END:
+
+For any two groups and fixed sample size m, let e_j be the elementary
+symmetric sum of degree j within a group using baseline weights.
+For J the number of A items the unnormalized masses are
+
+  a_j t^j,    a_j=e_j(A)e_{m−j}(B).
+
+Given J, draw independently in the two groups with totals j and
+m−j, using [[file:../C1485/2026-12-13-proof.org][C1485]] with F(z)=1+z. These conditional distributions
+do not involve t. Counting cannot increase TV, and lifting any
+count distribution by those same conditional laws preserves TV
+exactly by summing on disjoint fibers. Therefore the minimax values
+are identical even against arbitrary competing laws on subsets.
+Each count probability has log derivative in log t equal to
+j−E[J], nonincreasing because the mean derivative is Var(J).
+Thus [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]] applies, including its finite-grid
+version. There are at most m+1 rows of count data per setting
+instead of binom(n,m) subset probabilities. One can also use the
+split for a common integer score tilt, provided the conditional
+sampler and score coefficients are separately supplied.
+
+* Exact test with unequal weights
+:PROPERTIES:
+:ID: org:01a27016-d6bf-7054-a362-86df7f8f5e94
+:ADDED: [2026-12-13 Sun 08:47]
+:END:
+
+Here the count masses are (1,21t/2,21t²/2,t³). In the full range,
+including limits by continuity, the best possible worst TV is
+
+  44/69 ≈ 0.638, achieved by q=(50,19,19,50)/138.
+
+For the lower bound sum the overlaps with any center at t=0,1,∞.
+The endpoints contribute q₀+q₃ and the middle at most 2/23+q₁+q₂.
+The smallest overlap is at most 25/69.
+
+For the upper bound use reversal to restrict t≤1. Write P for the
+normalized count law. If P₀≥25/69 we are done. Otherwise t>1/8
+since P₀(1/8)=512/1269>25/69. For t≤1/4,
+P₀≥64/275>25/69−19/138. If P₁≥19/138 this suffices.
+If P₁ is smaller, P₀+P₁ is at least its value 232/275 at 1/4
+by stochastic ordering. For 1/4≤t≤1, P₁≥P₂≥42/275>19/138
+since the mean count is at most 3/2. Both outer probabilities
+fit under the corresponding center masses, and their sum is
+at least 2/23 by 1+t³≥t+t². This proves the guarantee.
+
+Any single fixed-size product law pays at least 19/20. Across
+the twenty triples their geometric mean probability equals the
+geometric mean of the two complementary extreme probabilities
+because every item occurs ten times. By AM–GM this is at most
+1/20. One extreme therefore has probability at most 1/20.
+Uniform attains the bound against every distribution on twenty
+outcomes. Fitting more accurately cannot eliminate this gap.
+
+To replay, draw J by an exact uniform integer in [1,138] cut into
+the four indicated lengths, then use the two conditional samplers.
+No independence across selected items is assumed. This is the
+fixed-budget analogue of [[file:../C1516/astra-transfer.org][the earlier shared-intercept example]].
+A common multiplier on all six items cancels. A restricted range
+or evidence about t changes the decision problem.
+
+* Carry a calibration certificate through arbitrary subsequent tilts
+:PROPERTIES:
+:ID: org:01a27016-d6bf-7054-a362-86deeef232fb
+:ADDED: [2026-12-13 Sun 08:47]
+:END:
+
+Let p be the ideal positive baseline product law and r a fitted
+one. If KL(p∥r)≤τ put δ=sqrt(τ/2). Let ρ be the minimum of
+b_i(1−b_j) over distinct items for the ideal inclusion rates b.
+For δ<ρ the following uniform guarantee avoids a minimum probability
+over all subsets or all count cells.
+
+The event i in, j out has p mass at least ρ by negative correlation
+of the indicators (see [[file:../C1523/sampling.org][the imported comparison]] and normalized
+Laplacian discussion). Equivalently the sign follows by conditioning
+on the other weights and using e_{m−1}²≥e_m e_{m−2}, with missing
+degrees zero. Its r mass differs by at most δ by Pinsker. Dividing
+by the reverse event gives exactly the ratio of the two weights
+in each law, since the same other m−1 items are available.
+Consequently the range of the per-item log weight errors is at most
+
+  R=log((ρ+δ)/(ρ−δ)).
+
+Under any identical positive item multipliers on p and r those
+errors are unchanged. Subset log likelihood ratios have range
+at most hR with h=min(m,n−m), by cancelling shared items.
+For likelihood ratio in [a,b] of mean one with b/a≤exp(hR),
+TV≤(b−1)(1−a)/(b−a)≤tanh(hR/4). The first bound is the chord
+of the positive part at 1, and the second follows by maximizing
+at a=exp(−hR/2), b=1/a. Identical laws are immediate.
+
+Thus the two optimal radii differ by at most this TV bound, and
+the fitted center has ideal regret at most twice the bound by
+two triangle inequalities. For small ρ the certificate can be
+vacuous. If log weight errors are directly bounded, use their
+range instead. This is an error guarantee on the family, not a
+claim that a single fitted product is a good center.
