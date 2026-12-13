@@ -15,7 +15,7 @@ The alias, venue, final split, software, publication and release
 order remain subject to author decisions.
 
 - No previously issued PDF for this paper. First assembled review
-  revision =cf14c9b8d=, [[file:../../papers/weighted-sphere-moments/main.pdf][14-page paper]], SHA-256
+  revision =cf14c9b8d=, [[file:../../papers/weighted-sphere-moments/main.pdf][current manuscript]], SHA-256
   =29cf99502a091ab0767eef511b0d2f4adebd6bc92c27fac38765ab7167547894=.
 - [[file:visual_proof/survival.pdf][Private companion]], [[file:guide-plan.org][plate plan]], [[file:README.md][accordion]] and [[file:demo.org][demonstration]]
   at =6e183f8f3=. PDF SHA-256
@@ -23,8 +23,8 @@ order remain subject to author decisions.
 - [[file:astra-review.org][Astra mathematical report]] covers =cf14c9b8d=, cold and calibrated.
   Acceptance with no required mathematical changes. Optional P1
   would specify relative precision units for the reciprocal sums
-  in the six-observation example. Hold edits while the literary
-  review proceeds. The coordinating editor owns review disposition.
+  in the six-observation example. Edits waited for the literary
+  review. The coordinating editor owns review disposition.
 
 * Placement and evidence
 :PROPERTIES:
@@ -144,8 +144,8 @@ partial. These choices concern exposition, without a priority verdict.
   instances loaded. The public footer URL and public summary entry
   await an actual repository. The private PDF has no invented link.
 - Revision protocol. No earlier submitted version to compare. Keep
-  this baseline for later blind comparisons. Await the literary
-  report, any final changes, an independent guide reading and
+  this baseline for blind comparison with the revision below. Await
+  independent validation, an independent guide reading and
   author decisions before release.
 
 * Checklist disposition
@@ -190,16 +190,16 @@ Unchecked entries are outstanding or only partly complete.
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
 - [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
@@ -221,3 +221,48 @@ Unchecked entries are outstanding or only partly complete.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* 13 December 2026 revision
+:PROPERTIES:
+:ID: org:01a26e34-c154-734e-bc76-13266f0b5f90
+:ADDED: [2026-12-13 Sun 00:01]
+:END:
+
+Terra applied the [[file:edit-brief.org][coordinated brief]] after the separate calibration
+passes. [[file:fable-review.org][Fable]] recovered the intended reader and argument, with a
+request for orientation at the three-ray lemma. [[file:astra-review.org][Astra]] found no
+correctness blocker. Compare =cf14c9b8d= with =09c2bdcd7=, PDF SHA-256
+=b99085be5f4f2da1912fc5f60b42bf8e5f784b1d5aee5e5d8d5ef885853ee6a4=.
+
+- §3 now explains why averaging along one ray leaves occupations
+  together, how the other two rays connect neighbors and where the
+  derivative matrix enters. The estimates and formal argument stand.
+- Abstract and README specify varying n and positive odd delays.
+  The title, laboratory opening, guide and theorem statements still
+  agree. §5.1 takes Astra P1, specifying relative precision units.
+  Keep the contractions together without a new heading. The 99:31
+  calculation finishes on page 8 and the next case opens page 9.
+- §8.1 derives the denominator from multiplication by z on negative
+  powers. The constant exception and recovered coefficient stand.
+- Estimated authored prose grew from 4602 to 4672 words (1.52%),
+  stripping math, bibliography and TeX commands in the same five
+  files. =make update= and =make check= passed with identical PDF
+  bytes on rebuild. Inspected all 15 rendered pages. Disclosure and
+  references fit together on page 15. TeX and README disclosures
+  match the standard. Independent validation and release stay open.
+
+** Mystery ledger
+:PROPERTIES:
+:ID: org:01a26e34-c154-734e-bc76-1325b4e54326
+:ADDED: [2026-12-13 Sun 00:01]
+:END:
+
+The ej + tt pass checked the two apparent ambiguities. Dividing all
+six relative precisions by 32 scales each reciprocal discrepancy of
+degree j by 32^j. Its first nonzero odd degree stays 3. Arbitrary
+positive odd delays require varying n. The two-occupation bound N−3
+and the general fixed-size ceiling are consistent. Neither answers
+the closing question about a sharper bound for three or more
+occupations. That needs a joint cancellation argument beyond the
+two-occupation proof. Numerical stability remains outside the exact
+inverse claim. No new mystery arose in revision.
