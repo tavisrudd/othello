@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1502
 :LANE:     gem-mining
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated private algorithm series, C1444 and Ergodis C1688
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 02:56]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 03:27]
+  Note: Verified uniform repair, precision lifting, adaptive probe separation and guide. Approval on C1480. Feasibility on Ergodis C1688.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Private analytical proof, proposal, guide and Opus examples only in
 notes/C1502/. No changes to C1444, software or public papers.
 Leave the broader programme, priority and source audit with C1444.
 
-* TODO Verify the local projective decoder and precision lift for the algorithm release
+* DONE Verify the local projective decoder and precision lift for the algorithm release
 :PROPERTIES:
 :ID: org:01a26ed5-1844-759d-bcf9-f6249c3a5f76
 :ADDED: [2026-12-13 Sun 02:56]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 03:27] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Isolate the exact observation and corruption model, decoding radius,
