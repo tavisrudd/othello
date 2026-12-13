@@ -1,0 +1,114 @@
+#+title: C1488 · Astra independent referee report on onset
+#+date: 2026-12-13
+
+* Cold report as delivered before calibration
+:PROPERTIES:
+:ID: org:01a26e5c-8cc2-76ac-8bc1-edef913c73b9
+:ADDED: [2026-12-13 Sun 00:44]
+:END:
+
+#+begin_example
+**Cold referee report on 156bf4fc8**
+
+1. **Summary and contribution.** I infer an audience in optimal recovery and approximation theory. For a probability law on \([0,1]\), how quickly does the minimax radius for predicting its cosine response fall below one as the error box on its first \(N\) moments contracts? In the last band \(N\pi\le T<(N+1)\pi\), the note obtains a one-sided analytic branch with \(1-R=\epsilon^2/(2A)+O(\epsilon^3)\). Its key step is to move the alternating residual peaks and then normalize the signed interpolation weights at precisely those sites. This gives matching primal and adversarial bounds for all estimators.
+
+2. **Significance and scope.** The exact local extremizers and explicit curvature are more informative than a threshold test alone. The result applies to each fixed critical ray, including zero tolerances in some coordinates. It gives no uniform neighborhood near a band transition or certified gain at a chosen positive \(\epsilon\). I did no priority assessment.
+
+3. **Correctness.** I found no mathematical defect. The implicit-function Jacobian is invertible, the final peak moves strictly inward at \(T=N\pi\), and compactness controls competing peaks for each fixed \(T<(N+1)\pi\). The strict signs survive sparse tolerances because every positive-degree coefficient of every basis element is nonzero with the requisite sign. The chain rule gives \(G'(0)=A>0\). Normalization of the signed half-difference and time scaling both check out. I independently obtain \(A=112/(9\pi^2)\) for the stated example. For \(N=1\), the moved nonzero site is \((1-\epsilon)\pi^2/T^2\), giving \(R=(1-\cos(\pi\sqrt{1-\epsilon}))/2\) locally and confirming the coefficient \(\pi^2/16\).
+
+4. **Exposition and organization.** The distinction between \(p_\lambda\) and \(P_\lambda^*\) is helpful. Lines 28–29 could say that the subcritical formula extends analytically to a neighborhood of \(\epsilon=0\), while the actual radius is constant for \(\epsilon\le0\). State \(K=N+1\) and \(|t|\le T\) in the opening for independent readability.
+
+5. **Major comments.** None. Uniqueness as stated concerns the local equation branches and is justified. A stronger optional conclusion is that the endpoint worst pair is unique up to order for sufficiently small positive \(\epsilon\). Equality forces the two laws onto opposite residual peaks, and every moment half-difference is fixed by the strict coefficient signs or exact measurement. The invertible Vandermonde system then fixes all weights. This argument gives no uniqueness of arbitrary estimators.
+
+6. **Minor comments and recommendation.** Rename “Move the two laws by the same amount” to reflect normalization of the moved weights. The sites have different displacements. **Accept with minor editorial revisions** as a local theorem accompanying the saturation result. No new mathematical gate is needed.
+#+end_example
+
+* Calibration after the cold read
+:PROPERTIES:
+:ID: org:01a26e5c-8cc2-76ac-8bc1-edee3e4f0bab
+:ADDED: [2026-12-13 Sun 00:44]
+:END:
+
+I compared [[file:2026-12-13-onset.org][the onset note]] with the [[file:index.org][card]],
+[[file:../C1453/2026-12-12-finite-time.md][C1453 §§3, 4, 6]] and [[file:astra-review.org][the earlier review]].
+The onset note answers the earlier review's question about the size
+of the gain near saturation. C1453 uses K including mass. The new
+predictor realizes its penalized objective at T, and the two laws
+certify the same lower bound with a realizable midpoint observation.
+The physical time convention for a scaled sphere is \(T=B|\tau|\).
+Only the upper bound transfers automatically to a restricted family.
+The calculation addresses deterministic raw moment errors. Numerical
+stability, a finite improvement at a specified precision, performance
+and priority remain outside this assessment. The recommendation stands.
+
+** Extension to a unique minimizing subset
+:PROPERTIES:
+:ID: org:01a26e5c-8cc2-76ac-8bc1-ededc6362c83
+:ADDED: [2026-12-13 Sun 00:44]
+:END:
+
+Here is a separate observation prompted by calibration. Use the
+[[file:2026-12-13-noise.org][finite test]] with \(1\le J=\lfloor T/\pi\rfloor<K\).
+Suppose the minimum cost for d equals one and is attained by a unique
+set \(I=\{i_1<\cdots<i_J\}\). Then the same analytic branch and
+quadratic coefficient apply with J moving peaks, interpolation in
+\(V=\mathrm{span}(1,h^{i_1},\ldots,h^{i_J})\), and
+\[
+ D(q)=\sum_{r=1}^J(-1)^r d_{i_r}[h^{i_r}]q.
+\]
+The signs use the rank within I. Inactive moment inequalities have
+strict slack automatically.
+
+Indeed the interpolant P of the alternating signs has J positive
+roots between successive sites. Descartes' rule forces them simple
+and the coefficients alternating by rank. Its derivative has at most
+J−1 positive roots and Rolle accounts for all of them between those
+roots of P. Thus the final slope has sign \((-1)^J\), even when the
+last site is at one. The cardinal polynomial \(L_0\) has J positive
+roots. For \(j>0\), \(L_j\) has no constant term and J−1 positive
+roots, the other positive sites. Again all available coefficients
+alternate and all positive roots are simple. Since \(L_j(x_j)=1\),
+the j−1 preceding positive roots give its first nonzero coefficient
+sign \((-1)^{j-1}\). Consequently
+\([h^{i_r}]L_j\) has sign \((-1)^{j+r}\) for every j.
+Thus \(w_j=D(L_j)\) has strict sign \((-1)^j\) since \(D(P)=1\).
+
+For any omitted k interpolate \(h^k\) in V by H. The polynomial
+\(P+t(h^k-H)\) keeps every site value. Until an active coefficient
+first vanishes its cost is
+\[
+ 1+|t|d_k-tD(H).
+\]
+Saturation excludes a cost below one, so
+\(|D(H)|=|\sum_j w_j x_j^k|\le d_k\).
+Equality gives a ray of constant cost. If \(d_k>0\), the contribution
+of the old coefficients decreases at rate \(d_k\) on that ray,
+forcing a first zero in finite distance. If \(d_k=0\), both rays have
+constant cost initially and one direction drives a coefficient to
+zero since H is nonzero with zero constant. At that boundary J
+positive roots still require at least J nonconstant terms. Exactly
+one old term has disappeared and the new support ties I, a
+contradiction.
+
+The sparse evaluation matrix on the positive sites is invertible by
+the same root count. The peak equations, normalization derivative
+and expansion therefore go through in V. Continuity keeps every
+inactive half-difference strictly within \((1-\epsilon)d_k\) for
+sufficiently small positive \(\epsilon\). Active differences suffice
+for uniqueness of the endpoint pair by interpolation in V. Its common
+observation can vary in inactive coordinates.
+
+** Boundary of the extension
+:PROPERTIES:
+:ID: org:01a26e5c-8cc2-76ac-8bc1-edec70e6be9b
+:ADDED: [2026-12-13 Sun 00:44]
+:END:
+
+Ties require care. At \(K=3,T=\pi,d_1=d_2=1/2\), either positive
+degree alone has cost one. The degree-two construction places the
+nonzero atom at \(h=\sqrt{1-\epsilon}\), violating the degree-one
+bound \(h\le1-\epsilon\). The degree-one construction at
+\(h=1-\epsilon\) satisfies both. Arbitrary choice of a tied support
+can therefore give a wrong curvature. This example leaves the
+general tied case open. The regimes J=0 and \(J\ge K\) have no such
+critical ray. No uniform neighborhood in the inactive slack is claimed.
