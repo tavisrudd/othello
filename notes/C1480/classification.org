@@ -1,0 +1,87 @@
+#+title: C1480 · The oriented classification used by skewness-k3-five
+#+date: 2026-12-13
+
+Zero of two external works read in full. The publisher's first page
+of the original chapter directly verifies the classification statement
+and the invariant. The rest of the chapter, including the text of §4,
+remains unexamined. This resolves the statement-level access question
+in the [[file:../C1478/2026-12-12-brief.org::*Claim dependencies and trust][private brief]] for =prop:rational=. No priority assessment.
+
+* Primary statement
+:PROPERTIES:
+:ID: org:01a26ef6-268d-73af-b965-5a965b54163b
+:ADDED: [2026-12-13 Sun 03:32]
+:END:
+
+T. Shioda and H. Inose, [[https://doi.org/10.1017/CBO9780511569197.010][On Singular K3 Surfaces]], in /Complex Analysis
+and Algebraic Geometry/, pp. 119–136, 1977. Read depth =partial=.
+Cambridge University Press online presentation dated 3 May 2010.
+Read the complete [[https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Abook%3A9780511569197/resource/name/firstPage-9780511569197c8_p119-136_CBO.jpg][published page 119]] directly from the official
+[[https://www.cambridge.org/core/books/abs/complex-analysis-and-algebraic-geometry/on-singular-k3-surfaces/9C66835D2EB769B9BAE69B59EFC53493][chapter preview]]. Key =10.1017/CBO9780511569197.010#p119= in the
+shared image cache =shioda-inose-1977/manifest.json=. Original JPEG
+=p119.jpg=, SHA-256
+=80c885ed386841bcdbd02b2b5fbca1b27dc3bd9833702b7baf839af8f3aa1590=.
+Verified visually and checked against the adjacent =SHA256SUMS=.
+This cache entry covers one page only.
+
+- The opening definition requires an algebraic K3 surface over the
+  complex numbers with Picard number 20.
+- The first theorem on p. 119, identified there as Theorem 4 in §4,
+  gives a bijection with positive definite even integral binary
+  quadratic forms modulo SL₂(ℤ).
+- The paragraph following the three theorem statements identifies
+  the form as the intersection pairing on the oriented lattice of
+  transcendental cycles. The authors credit the injective direction
+  to the earlier Torelli argument and describe their construction
+  for surjectivity. This attribution is from p. 119 alone.
+
+The original chapter DOI and preview URL were cache misses before
+retrieval. The Cambridge page supplies a first-page preview and
+requests access for the chapter. The DOI lookup at OpenAlex
+=W2139787113= returned closed status and no PDF URL. The Crossref
+DOI record identified a similarity-checking link. No credentials
+or restricted endpoints used. The bounded title and author search
+provided no further primary pages for this check. The original
+proof and the authors' detailed orientation convention remain outside
+this reading.
+
+* Explicit convention and attribution chain
+:PROPERTIES:
+:ID: org:01a26ef6-268d-73af-b965-5a956e978a86
+:ADDED: [2026-12-13 Sun 03:32]
+:END:
+
+Ichiro Shimada, [[https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf][Transcendental lattices and supersingular reduction
+lattices of a singular K3 surface]]. Read depth =partial=. Author-hosted
+40-page PDF, creation metadata 27 June 2007. Read the title and
+opening abstract lines, p. 4 immediately before and through Theorem
+1.0.5, and bibliography [30] on p. 39. Cache key
+=url:home.hiroshima-u.ac.jp/ichiro-shimada/preprints/tssK3/singK3.pdf=,
+rechecked SHA-256
+=ae2ba800e7e749dc22086683e5a95f4c60ad7ae09716d6ab9794326e47b76c93=.
+
+Shimada takes a basis to be positive when
+\(\operatorname{Im}((e_1,\omega)/(e_2,\omega))>0\) for a generator
+of the holomorphic two-form line. Theorem 1.0.5 explicitly uses
+isomorphism classes of complex singular K3 surfaces and oriented
+even positive definite rank-two lattices. It credits the original
+chapter in [30]. This convention was checked here in Shimada.
+The primary statement above stands independently of the restatement.
+
+* Application to the local argument
+:PROPERTIES:
+:ID: org:01a26ef6-268d-73af-b965-5a94774d1695
+:ADDED: [2026-12-13 Sun 03:32]
+:END:
+
+Our deduction uses only injectivity. The [[file:../main/2026-12-12-five-sample-e-return.md::63][two-embedding comparison]]
+supplies the integral Gram matrix diag(6,12) for the surfaces being
+compared. If the chosen identification reverses their Hodge
+orientations, composing with diag(−1,1) on one side preserves that
+Gram matrix and reverses the sign again. The resulting oriented
+isometry gives the same SL₂(ℤ) class in positive bases. This yields
+existence of a complex isomorphism in each comparison. It gives no
+specified action on a marking or differential, no number-field
+descent and no absolute period scale. Those remain separate steps
+of =skewness-k3-five=. The local lattice calculations were inputs
+to this source check.
