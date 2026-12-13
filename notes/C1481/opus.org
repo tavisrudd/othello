@@ -1,0 +1,93 @@
+#+title: phasor-moments · how many passages should each collection expect?
+
+* Ask for the answer before revealing the formula
+:PROPERTIES:
+:ID: org:01a26e31-c268-7225-bf6e-66e1d6cb8c39
+:ADDED: [2026-12-12 Sat 23:58]
+:END:
+
+[[file:~/src/ergodis-private/notes/C1674/index.org][Ergodis C1674]] · [[file:../C1479/opus-cases.pdf][screen studies]] · [[file:visual_proof/agreement.pdf][guide]] ·
+[[file:../../papers/phasor-moments/main.pdf][model and proof, Lemma 1.1 and Theorem 1.2]].
+
+A retrieval service has two ways to choose a batch. For this synthetic
+experiment both draw independently from the same scores. A pair passes
+the consistency check if its collection counts agree. Within a collection
+there must be enough distinct passages to fill the entire budget.
+The service wants expected demand by collection on accepted batches.
+This is a deliberately specified probability law. Production rankers
+often share features and dependencies that would violate it.
+
+1. Put manuals, support cases and engineering notes in three columns
+   with scores 1, 2 and 3. Two slots. Let the visitor pick the most
+   probable allocation. Highlight BC and CB in the grid. With CC the
+   orders are identical. BC offers four ordered pairs. At agreement
+   the ratio of BC to CC is 144 to 81.
+2. Freeze both batches to one slot order. The six off-diagonal cells
+   disappear. A expects 1/7 of a slot. Release the order constraint.
+   Its expectation rises to 9/49. That visible change explains why
+   simply squaring scores solves a different problem.
+3. Mark C twice on CC. The expected counts are (9,32,57)/49.
+   The expected shares are (9,32,57)/98. Keep fractions on hover.
+   Verify A₂=294, g=(108,192,228), and the three mark totals
+   bᵢgᵢ/2=(54,192,342). Never round these means to a proposed draw.
+4. Zoom to 4,096 collections and 64 slots. Use one bar per group at
+   overview scale, inspect individual exact fractions on selection.
+   Show the running sum closing at exactly 64. Sort only after the
+   result is computed. Give the visitor a score to perturb, then let
+   them see every other share change because the total stays fixed.
+
+* Independent checks at demonstration scale
+:PROPERTIES:
+:ID: org:01a26e31-c268-7225-bf6e-66e0c965bc7f
+:ADDED: [2026-12-12 Sat 23:58]
+:END:
+
+For i from 1 through 4096 use bᵢ=1+((37i) mod 4096). Since 37 is odd,
+this permutes 1 through 4096. Thus B=2048·4097. There are
+$\binom{4159}{64}=\prod_{j=1}^{64}(4095+j)/j>64^{64}=2^{384}$
+possible histograms. This counts alternatives, never operations saved.
+
+- Reorder sources, then multiply every score by 17. Undo the permutation
+  and cross-multiply every rational. Answers must agree.
+- Set all scores to one. Each expectation becomes 1/64. Spike one
+  score to 4096. All the other means remain identical. For either
+  preset a grouped-power competitor can use a single exponentiation.
+- With one score variable x=bᵢ², write A as a polynomial in x.
+  Its logarithmic derivative xA'/A is the conditional mean. Applying
+  x d/dx a second time to log A gives the conditional variance by
+  differentiating the weighted sum. Hence its own mean increases
+  strictly when at least two collections and one slot are available
+  with positive scores. The other means together must decrease.
+  No individual competitor's response is needed for this check.
+- For a fixed-total derivative check use b=(2), M=2. The value 16
+  fits mod 27 and derivative 32 wraps to 5. Normalizing makes either
+  derivative project to zero. Reject a run that only checks this zero.
+
+* What to time and how to tell the truth
+:PROPERTIES:
+:ID: org:01a26e31-c268-7225-bf6e-66df48b0210d
+:ADDED: [2026-12-12 Sat 23:58]
+:END:
+
+Compare the same exact prefix and one full gradient, or the same
+last-order means alone in a separate panel. Permit both sides to
+specialize to the requested outputs. Include direct power sums plus
+Horner evaluation, a coefficient DP with one reverse sweep, and
+a grouped implementation for duplicates. At M=64 straightforward
+loops can beat product trees. Use a size sweep with fixed inputs
+and report the crossover, including losses. No speed ratio until the
+strongest appropriate implementation has been run and verified.
+
+Separate initial compilation, reusable preparation, fresh computation,
+integer reconstruction, fraction reduction and display. A replay needs
+an input digest, output agreement, code revision, hardware, thread count,
+arithmetic regime, replicate distribution and date. Label it recorded
+and display live WASM timing separately. Only a matched environment can
+support a speed ratio. For the spike, time both one-shot and warm updates
+on both sides. Reusing the table on one side alone is misleading.
+
+Optional RF link. Equal peak and mean for (1,4,4) and (2,2,5) hide
+different quadratic outputs, 1665/6561 and 1521/6561. Switch from
+the letter grid to phasor arrows. Explain which pairs the independent
+angles erase. Leave sampling, noise inversion, general cap constraints,
+model quality and Ergodis design decisions outside this demonstration.
