@@ -56,3 +56,47 @@ polynomials, all pages in color and grayscale, final PDF metadata,
 images, links and accordion jumps on desktop and mobile. Obtain
 an independent retelling of the cancellation and the lower bound.
 Reconcile with any later approved proof before publication.
+
+* Private build · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e9e-7d98-716e-97c6-db4295b39768
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+Frozen guide at b08a07009. [[file:README.md][Accordion]] · [[file:visual_proof/recovery.pdf][PDF]] ·
+[[file:visual_proof/recovery.tex][vector source]] · [[file:visual_proof/Makefile][pinned build]].
+PDF SHA-256 =93f242eebaa6f35f7e24a66d4fef3aeacd9d5a14decf757cdfb8cde21bb01370=.
+
+- Checked against the four-sample law in Opus B, the Gaussian
+  construction in proof G and the estimates in sharp §1. The guide
+  rescales y to x=y/72. Its argument a is 72s. Both competitor
+  measures include total mass among the 2r inputs. The upper and
+  lower estimates integrate exactly against the exponential law.
+  The minimax comparison allows atomic rivals with those same moments.
+- The drawn two-node rule uses the polynomial with coefficients
+  (19/320,−4/5,1) in ascending order. Orthogonality to 1 and x
+  follows from 1,1/4,9/64,25/256. At the cover pole −1/4 the
+  polynomial equals 103/320 and the Chebyshev denominator is 47/2.
+  These normalize the two quartics on plate 3. The marked interval
+  on plate 7 is the independent two-power control at s=1/100.
+- From this card directory, =make -C visual_proof update= followed
+  by =make -C visual_proof check= gave byte-identical rebuilt PDF
+  and 180 dpi page images without TeX warnings. All eight pages
+  checked in color and grayscale, including the dashed tangencies,
+  common scale on the pole diagram, enlarged peak width, scaled
+  minimum and interval endpoints. Corrected an arrow and spacing,
+  added the explicit mixed integral and rechecked the final renders.
+- Checked A4 landscape, author, English language, title and subject,
+  private status, date, 1/7 through 7/7 and duplicate text at identical
+  coordinates. The label checker at notes/main/visual-guide-sources/
+  check_labels.py accepted 14 panels, two visual proofs, three exact
+  examples and nine local arguments.
+- Used the conversion function in papers/scripts/visual_accordion.py
+  and verified idempotence. Local CommonMark rendering in Firefox
+  159.0.1 at 1120 and 390 pixels loaded all 15 images. Checked the
+  cover and full strip, seven plates in PDF order, individual alt
+  text, relative targets and each jump and return with the accordion
+  starting both closed and open. No public destination exists.
+- Independent guide-only retelling requested, especially plates
+  3–6. This visual proof covers the applied positive comparison
+  only. The separate arithmetic note remains outside the guide.

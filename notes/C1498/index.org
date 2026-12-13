@@ -54,3 +54,77 @@ Obtain an independent mathematical review for proof results. Record
 evidence, limits and disposition. For a paper candidate propose a
 calibrated charter and visual argument. Give Opus a concrete example,
 controls and a reason to stop if the use case fails.
+
+** Private outcome · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e9e-7da4-77f0-83b2-b66ac255f27d
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+[[file:proof.org][Proof A–H]] · [[file:opus.org][Opus inputs, analytic controls and stop criteria]] ·
+[[file:sharp.org][two sharp limits]] · [[file:brief.org][proposed split, calibration and checklist]] ·
+[[file:guide.org][private guide plan and QA]] · [[file:README.md][accordion]] · [[file:visual_proof/recovery.pdf][seven-plate PDF]].
+
+The positive quadrature theorem merits separate consideration as a
+moment-recovery result, conditional on a dedicated literature comparison
+and a reason to evaluate this unbounded cubic. Keep modular extraction
+as a supporting algorithm. Its minimum linear dimension alone gives no
+speed guarantee. No combined paper, author approval of manuscript
+scope, implementation, priority verdict, numerical certificate or
+public release is assumed. No packet scripts supplied evidence here.
+
+** Independent reviews and disposition
+:PROPERTIES:
+:ID: org:01a26e9e-7da4-77f0-83b2-b669a0957d67
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+- [[file:fable-review.org][Fable at 1793c0bda]] accepted the private proof at 7e636d2d6 and
+  controls at 661cac11d. Adopted the interval correction in H at
+  c6cc80e98. Gaussian nodes and chosen representatives can lie in the
+  enclosing intervals [0,K] and [0,U]. The derivative estimate on
+  the nonnegative ray is unchanged. The recurrence in Opus A remains
+  explicitly auxiliary. None of the residue proofs relies on it.
+- [[file:astra-sharp.org][Astra at 0cb7e11a6]] accepted both sharp arguments at 3198a149e
+  subject to a scope correction. At cb19a2369 corrected the
+  deterministic-state disclaimer in §2. Unit rows and successor
+  matrices make every deterministic output automaton a linear
+  representation. Hence the linear minimum does give a state lower
+  bound. Named S_m explicitly and linked its modulo-eight control.
+  The added nine-state check below is an author-side consequence
+  after review. It was not in the frozen referee input.
+- Both assessments support separating the two questions. The guide
+  at b08a07009 covers the continuous comparison and awaits a separate
+  reader retelling. Neither proof review substitutes for a first
+  manuscript review.
+
+** Mystery ledger · ej and tt · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e9e-7da4-77f0-83b2-b668f03d62fe
+:ADDED: [2026-12-13 Sun 01:56]
+:END:
+
+- Settled. A nonzero multiple of p disappears under field reduction
+  yet can force an extra coordinate over the prime-power ring.
+  The crossing matrix and its Smith factors give the exact minimum
+  under least-significant-first padded input. The extremal mirrored
+  words in sharp §2 attain the trimmed tree bound under the block
+  hypothesis alone. Attainment for Laurent families remains open.
+- Settled in the five-sample example. The two-coordinate realization
+  of S_m modulo eight reaches exactly nine rows. Distinct outputs
+  distinguish rows with unequal first coordinates. A single appended
+  one separates the remaining rows. These are nine necessary and
+  sufficient deterministic states. No timing inference follows.
+- Settled. Factorization of the radial gamma law by its imaginary
+  moments identifies the characteristic value despite divergence
+  of the ordinary power series. The general Euler kernel can change
+  sign. The four-sample product of three normals independently gives
+  a positive arcsine representation.
+- Settled for fixed positive s and the direct positive laws at three
+  and four observations. The Gaussian quadrature error and ambiguity
+  over matching compact laws have the same leading logarithmic rate.
+  Atomic competitors and exact outer integration are part of the
+  statement. Neither the exact prefactor, analogous lower bounds for
+  a signed kernel nor a deployment-quality interval implementation
+  follows. Practical prefix, conditioning and comparison gates stay
+  with C1685. No extension to six- or seven-sample Laurent data.
