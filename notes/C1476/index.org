@@ -56,3 +56,10 @@ read-only. Keep unverified inputs explicit.
    prerequisites, falsifiable benchmarks and limits. Keep private details local.
 3. Link both reports here. Recommend the highest-value next actions
    without changing scope, making new cards or altering release order.
+
+Tavis added [[https://arxiv.org/abs/2611.34924v4][Venkatesa Chandrasekaran, An algebraic quantization of gravity from the null cone, v4]]
+to both passes. Check the order of limits, state counts at finite resolution
+and the assumptions behind gluing separately from the Maxwell claim.
+
+[[file:2026-12-12-portfolio.org][Portfolio triage and deductions for independent review]] · C1430 cusp calculation,
+C1472 bounded-prime test and the joint density prediction.

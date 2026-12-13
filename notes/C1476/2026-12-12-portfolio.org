@@ -1,0 +1,505 @@
+#+title: C1476 · Which December results change the mathematics?
+#+date: 2026-12-12
+
+Private triage for Tavis. Results below headed “deduction” are arguments for
+independent checking. I treat the December manuscripts as claims, including
+where a scope note describes a formalization. I have not validated any of
+their proofs. No priority verdict or change to publication scope.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a301cecfa093
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Keep the local =sym5-griffiths-certificates= release and the first place of
+[[file:../C1472/index.org][C1472]]. I would move a short independent test of [[file:../C1430/index.org][C1430]] ahead of the two
+revision projects if the argument below survives scrutiny. It could replace
+a finiteness assertion for each fixed rational parameter by a single finite
+exceptional set of pairs, using classical inputs alone. No change made to
+[[file:../main/sequence.org][the sequence]].
+
+| Priority for a test | Change since the earlier comparison | Decisive check |
+|---------------------+-------------------------------------+----------------|
+| 1 · C1430 | Remove both the split-Cartan detour and the dependence on effective Zilber–Pink for the rational target | Try to break the parity argument at repeated factors and the two cusp expansions below |
+| 2 · C1472 | Finite uniform exception count at fixed length, conditional. A separate bounded-prime rank certificate avoids a huge extension | Check one deficient and one full specialization by exact square classes versus the prime span |
+| 3 · C1446 with =skewness-k3= | Conditional joint algebraic independence of the two density heights and π | Check the two period normalizations and the exact comparison theorem scope |
+| 4 · C1426 | A moving height bound linear in the parameter height, alongside a fixed-fibre algorithm | Write one smooth family in five projective coordinates and bound equation heights |
+| 5 · C1467 | Extend the existing bounded-degree reduction to each fixed field. No automatic enumeration of coefficient primes | List all ineffective inputs outside point enumeration for a chosen field |
+
+* C1430 · A route around the large external claim
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a3005abae7f5
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** Deduction for rational parameters
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2ff535ea488
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+In [[file:../../papers/cubic-stabilization-irrationality/cubic_stabilization_irrationality.tex::975][cubic-stabilization-irrationality, elliptic quotients]], set s=4t/(3√3),
+a=s², and use b for the corresponding expression in u. Work on the smooth
+open for nonzero rational parameters. The fixed elliptic factor cancels
+by uniqueness of the simple isogeny factors with multiplicity. The remaining
+four j-invariants are
+\[
+ A(a)=432/[a(1-a)],\quad B(a)=-6912a/(1-a)^2,\quad
+ C_\pm(s)=\pm6912s/(s\pm1)^2 .
+\]
+Here and below equivalence means geometric isogeny of elliptic curves.
+Compare the multisets of *classes*, allowing repetitions.
+
+1. For each Galois-fixed class, its multiplicity from the conjugate pair
+   C₊,C₋ is even. Indeed if it contains one it contains both. Reduce
+   multiplicities on these classes modulo two. The surviving classes
+   are precisely the two classes of A,B if distinct, or none if equal.
+   This works even if all the factors are CM or if a conjugate joins a
+   rational factor. Consequently either the two rational classes match
+   across the pencils in some order, or A and B are isogenous within
+   *each* pencil. No bound on a rational-to-quadratic isogeny is needed.
+
+2. Non-CM elliptic curves with rational j have rational models. A generator
+   of their rank-one geometric Hom, if isogenous, has cyclic kernel
+   (otherwise it kills full m-torsion for some m>1 and is divisible).
+   Galois acts by sign, so the kernel is rational. Use the finite rational
+   cyclic-degree list N=1,…,19,21,25,27,37,43,67,163. This only needs
+   rationality of the kernel. For a CM match, each rational j is in
+   the finite table of thirteen. A cross-parameter CM match therefore
+   restricts *both* parameters to finite sets. An internal CM match
+   restricts its own parameter.
+
+3. For every fixed level the modular polynomial is monic in either
+   variable up to sign. Two functions related by it have the same pole
+   support on a complete normal curve, by integrality in each local DVR.
+   On the a-line the supports of A and B are {0,1} and {1}. Thus the
+   internal match occurs at only finitely many rational a, with an
+   effective polynomial test. In particular the exceptional case in
+   step 1 contributes only finitely many pairs. For cross matches use
+   the same argument on a common curve component. Both projections
+   must be nonconstant by finiteness of the modular fibres. Strict
+   inclusion of pole supports rules out the swapped matching. For
+   the direct matching the fibres a=1 and b=1 coincide as sets.
+
+4. At a point of this common fibre take x=1−a, y=1−b. Write q(j)
+   for the small inverse of j(q)=1/q+744+O(q). On a local branch of
+   a cyclic correspondence q' = ζ q^r, with r positive rational,
+   by the upper triangular lattice representatives. Work on a local
+   cover to choose powers. The exponents for the two correspondences
+   must agree, since for A the q-orders are ord x, ord y, and for B
+   they are twice these. Define
+   \[
+      R(x)= q(B(1-x))/q(A(1-x))^2.
+   \]
+   The expansions are
+   \[
+     q_A={x\over432}(1+13x/18+O(x^2)),\qquad
+     q_B=-{x^2\over6912}(1+x+O(x^2)).
+   \]
+   Hence R(x)=−27(1−4x/9+O(x²)). Dividing out the constant and
+   taking the logarithm vanishing at 0 gives L(y)=rL(x). Equivalently
+   raise to a common denominator before taking logarithms. Since L
+   has a simple zero, ord x=ord y. Thus r=1 and local injectivity
+   gives y=x. An identity of germs is an identity on the component.
+
+This proves, subject to those inputs and checks, *finitely many*
+geometrically isogenous rational pairs off u=±t. Clear denominators,
+restrict to the open, saturate away from a=b, and take the rational
+candidates of the resulting zero-dimensional schemes for the finitely
+many level pairs. Include the internal and CM cases. This describes a
+computable superset. We have neither evaluated it nor shown it empty.
+Test the square condition 27a/16=t² before any expensive residual
+isogeny checks. By the Hodge conservation input of =cubic-stabilization-m1=
+this would separate the first stabilizations off that finite set.
+It does not give a converse to Hodge conservation.
+
+The level (1,1) test already closes by hand. A(a)=A(b) off the
+diagonal forces b=1−a. B(a)=B(b) there forces ab=1. The resulting
+a²−a+1=0 has no rational solution. For the swapped level (1,1)
+both A-values would be negative, so a,b>1. But
+|B(a)/A(a)|=16a²/(a−1)>1, and likewise for b. Their product would
+have to be one.
+
+References checked at statement or formula level are
+[[https://par.nsf.gov/servlets/purl/10563321#page=2][Mazur–Kenku as restated in Theorem 1.1 and Table 1.1]],
+[[https://arxiv.org/pdf/1212.0665#page=2][the rational CM list, Table 1]] and
+[[https://smf.emath.fr/system/files/filepdf/AST_2007__312__1-7.pdf#page=3][the modular polynomial product at the cusp]].
+The original classification series was not re-audited. This is a proposed
+simplification of [[file:../C1429/report.md::31][C1429 §1.1]], not closure of C1430's source and resultant gates.
+
+** Where the new Zilber–Pink statement would reach
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2fef7cc4e32
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+For the surface in Y(1)⁸ with both parameters free, the four moving
+coordinates on each side have different pole supports in s. Thus there is
+no generic pairwise modular relation or constant coordinate. Using the
+description of special loci in products of modular curves, the surface
+has defect 8−2=6. A point matching the four moving classes has defect at
+most four. Ascending by inclusion without increasing defect puts it
+in an optimal point or curve. A curve projecting nontrivially on both
+sides has special dimension at most five and hence at least three
+cross matches, as the four functions on each side still have distinct
+supports. This identifies a useful calculation over algebraic parameters.
+Theorem 1.2 needs a connected congruence model, algebraic projective
+immersion and algebraic constructible input. It lists optima, not the
+points on the curves or their rational lifts. In particular s↦1/s
+preserves B and both C's identically. The fourth relation still matters.
+Do not extrapolate the rational conclusion to all algebraic parameters.
+
+* C1472 · Two different notions of uniformity
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2fd8164a9a9
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** A bound as the marks vary
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2fc5a0e9982
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Assume the [[file:../C1472/argument-spine.org][quotient and equality results]] with the
+[[file:../C1472/combined-referee.org][specialization clarifications]]. Fix the number field K and length n.
+In the finite case the number of admissible deficient j should be bounded
+solely in terms of K and n, independently of the marks and code, conditional
+on uniformity for curves. Indeed the arithmetic group has order at most
+M=648·2^(8n), so there are at most 2^M candidate subgroups. Each connected
+quotient has degree ≤M and at most n+3 geometric branch points. Hence
+2g−2 ≤ (n+1)M. Count points on the finitely many possible genera ≥2
+using the uniform bounds of Caporaso–Harris–Mazur invoked on p. 5 of
+the Vojta manuscript (look for CHM97, Theorem 1.1). A quotient with a
+K-point has no constant-field obstruction. Each genus-one quotient in
+the finite case either has no K-point or, after choosing one, is an
+elliptic curve of rank zero. Otherwise its finite map gives infinitely
+many deficient j on the open. Uniform torsion over fixed K bounds that
+case as well. There are no genus-zero contributors in the finite case.
+This argument needs only the equivalence on the unramified open, with
+radicals labelled even when evaluations coincide.
+
+The bound is qualitative. The family 383 scope note explicitly stops
+short of this uniform conclusion. For fixed input, Theorem A's computable
+exceptional set applies to genus ≥2 as in the briefing. A finite genus-one
+locus still needs separate treatment. Over ℚ the distinguished quartics
+of rank zero and the second type's map to the quartic Jacobian in the
+spine give a concrete route by torsion and finite fibres. Neither statement
+finds a competing proof of the sharp genus or the three-ratio classification.
+
+** Deduction · spanning primes instead of a rare splitting prime
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2fbc704c995
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Fix one admissible rational j, possibly deficient. Let L=L_j split the
+twelve roots, m=[L:ℚ]≤648. Take the 12r nonzero radicands α_i in L
+from a basis of the code. Exclude a finite set T of rational primes
+containing 2, ramification of L, bad reduction, zeros and poles of the
+radicands and any root collisions. At *each degree-one prime of L*
+over p outside T form the vector of quadratic residue bits of all α_i.
+Include all primes over p, or all conjugate labelings. Such p split
+completely in L since L/ℚ is Galois.
+
+The span of these rows has dimension log₂[E_j:L]. Indeed every square
+relation annihilates it. Conversely a missing binary functional on the
+true sign group cuts out a nontrivial quadratic extension L(√α)/L for
+α a product of the α_i. An inert degree-one prime supplies the missing
+sign. This uses Kummer duality and Chebotarev. A rank-8r minor on good
+rows is an unconditional, short positive certificate. A failed search
+at an arbitrary cutoff proves nothing. A deficient instance has a
+separate possible certificate, an extra independent product-square
+relation in L.
+
+Here is a *simultaneous stopping bound* conditional only on the indicated
+Dedekind GRH inputs to [[https://arxiv.org/pdf/1709.07609#page=2][Grenié–Molteni, Theorem 1.1]].
+Use natural logs and absolute discriminants. Write
+\[
+ B=2\log |D_L|+m\log(4\prod_{p\in T}p).
+\]
+For every such quadratic extension the log discriminant is ≤B.
+Locally change the valuation of α to 0 or 1 modulo squares. The relative
+discriminant divides the discriminant of the resulting order, bounded
+prime by prime by 4 times a uniformizer to at most the first power,
+and there is no ramification away from T. Apply (1.5) to the inert
+class over L. Choose X≥2 with
+\[
+ X-\sqrt X\left[(\log X/(2π)+2)B+
+ (\log^2 X/(8π)+2)2m\right]
+ >2m(\sqrt X+|T|)\log X .
+\]
+The right side covers twice the cost of deleting primes above T and all
+prime powers with rational residue degree times exponent ≥2. Each
+underlying rational prime costs at most m log X summed over prime
+ideals and powers, and the latter rational primes are ≤√X.
+A degree-one inert witness remains for every nonzero character.
+The same cutoff works for all of them without enumerating characters.
+For bounded m it suffices to double X to size O((2+B)² log⁴(2+B)).
+This estimates a prime range, without a bit-cost analysis of the field
+or discriminant construction.
+
+For the seven-mark Hamming example, many ordinary split primes together
+can certify rank 32. Waiting for the event of relative density 2⁻³²
+would deliver the *zero* vector, which certifies no independence at all.
+This is a different question from the asymptotic law in =cor:factors=.
+No GRH assumption belongs in that law. For an implementation choose a
+prime ideal, agree on the ordering of the triples, and compare the
+resulting rows with direct square classes before timing anything.
+
+* Periods · A test visible to a statistician
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2fa04feec27
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+A joint prediction from §6.1 of the abelian Mumford–Tate manuscript is
+that π, the five-sample central density and the six-sample central density
+are algebraically independent. This uses the *full period matrix* conclusion
+and the pending five-sample evaluation. The usual group comparison alone
+does not give it.
+
+- By [[file:../main/2026-12-12-five-sample-e-return.md][the repaired C1446 argument]], d₅ is an algebraic multiple
+  of Ω₅²/π² for a CM elliptic period of field ℚ(√−2).
+- In [[file:../../papers/skewness-k3/cycle.tex::287][skewness-k3, Chowla–Selberg calculation]], the four periods
+  have product proportional to π²P^(1/2). The elliptic curves are
+  isogenous over the algebraic numbers, with algebraic differentials and
+  period ratios in ℚ(√−30), so their real periods agree up to algebraic
+  factors. As d₆=P^(1/4)/√640, it is proportional to Ω₆²/π.
+- In CM eigenbases each full H¹ comparison matrix is determined up to
+  algebraic changes by Ω and 2πi/Ω, using the determinant pairing.
+  For the product the Mumford–Tate torus has dimension three. The two
+  determinants agree, and the four Galois conjugates of the Hodge
+  cocharacter independently interchange the two embeddings of each
+  field. Their span has dimension three. Thus the claimed transcendence
+  degree is attained already by π, Ω₅, Ω₆. The density substitution is
+  invertible up to algebraic extension.
+
+The same calculation handles a finite list of distinct imaginary quadratic
+fields by linear independence of their distinct quadratic characters.
+Check whether this consequence is already classical before using it as
+a contribution. The result would say nothing about the factor 16 in C1446.
+The period-orbit and Mumford–Tate results are outside the stated family 382
+Comparator scope. Avoid introducing either as a premise of a density formula.
+
+* What changes elsewhere
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f9fbd0e600
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** C1426 and C1428
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f813aa9809
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+For [[file:../../papers/sym5-fano-family/sym5_fano_family.tex::284][sym5-fano-family, D_h]] take the smooth sextic
+y²=f_h(x²), after clearing parameter denominators by a square.
+Embed the weighted projective model in ℙ⁴ by the four cubic monomials
+in the two base coordinates and y. The twisted cubic quadrics define
+the cone. One further quadric cuts out the double cover since sextic
+monomials are products of cubics. It misses the vertex, has degree six,
+and is smooth for a separable sextic. Equation heights are O(1+h(h))
+in logarithmic height, for fixed rational-function coefficients of the
+family. The abc manuscript, Theorem C, empty marking and η=1/6, gives
+(2/6−1/6)h(P) ≪ 1+h(h) over ℚ. Thus the *moving* rational line search
+has a polynomial multiplicative height bound, subject to that statement.
+The authors explicitly withhold effective error constants for B,C (p. 4,
+discussion after the theorems). A finite search box still needs a constant.
+
+For a *fixed* smooth fibre Vojta A with canonical A, ε=1/2, r=1, D empty
+and C=−1 over ℚ does compute a finite closed superset by the argument
+in the briefing. Factor and check it, and map to lines. Neither method
+replaces C1426's small-fibre certificate work. Prioritize the elementary
+P₂=−P−2P' check of [[file:../C1473/2026-12-12-number-theory.org][C1473]] on C1428 first.
+If correct, the two advertised sections miss P' by index two in their
+enlargement. The full Mordell–Weil lattice still requires saturation.
+Goldfeld for twists of a fixed curve would not imply the proposed simultaneous
+rank growth for varying curves, and a low-corank input misses the rank-two case.
+
+** C1467 and earlier Griffiths work
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f7841c030e
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+The earlier [[file:../openai-math-2026-12-12-portfolio-comparison.org][portfolio comparison]] stops at rational j-images for a fixed
+prime. The [[file:../C1467/2026-12-12-effective-griffiths.org::563][existing C1467 argument]] already goes further via
+symmetric powers. Do not count that step twice. In
+[[file:../../papers/sym5-griffiths-certificates/main.tex::668][sym5-griffiths-certificates, affine specialization]] work over each
+k=ℚ(j) inside fixed F. The gonality promise 10>2·4 is geometric.
+For e≤4 apply the same argument to Symᵉ over k, not to the torsor with
+an absolute degree bound four. On each positive-dimensional stratum the
+resolved canonical bundle is big by that argument. The maximal minors
+of the Abel differential give sections of K itself, nonzero generically.
+For its height use a globally generated difference with numerator
+generators including the section times every denominator generator.
+The height is nonnegative off the section's zero set by the product formula.
+Use A=K, ε=1/2, C<−d(k), remove the zero set and the proper exceptional
+set, and recurse in smaller dimension on their images, including the
+complement of the resolution chart. A rational effective divisor captures
+each closed point. This avoids the varying discriminant. For modular
+curves of genus ≥2 use the one-dimensional case directly.
+
+The first test is a fixed allowed coefficient and explicit models, including
+omitted fibres and the selection of the actual torsor. A procedure for
+one coefficient does not choose a finite set of good coefficients for
+a requested density error in Theorem =thm:limits=. Nor does a failed
+certificate show a cycle vanishes. Review the already proposed direct
+row 1 and 7 exclusions in C1467 before attempting proof enumeration.
+For =sym3-griffiths-cofinite=, the specialization theorem using
+Mordell–Lang still needs an effective reduction to suitable models.
+For =sym5-fano-selmer= and C1348, C1368, C1370, C1424, C1425 the
+Dedekind assertion controls neither the central derivative of a
+symmetric power nor a local period normalization or an exact rank.
+
+** Other open and published work
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f6dc6b01d0
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+- [[file:../C1475/index.org][C1475]] keeps the section and local Waring checks ahead of the
+  integral Tate, norm-torus, Frobenius and anisotropic leads. Rational
+  Tate comparison for powers in the abelian paper §6.1 does not compute
+  the index of integral products in =elliptic-integral-hodge= or
+  =cm-divisor-threshold=, and does not settle C1321 over finite fields.
+  The local Waring obstruction is already visible modulo the square of
+  the uniformizer. Neither adelic comparison nor integer abc tests it.
+  A Frobenius distribution needs the arithmetic representation first.
+  Dirichlet GRH for small nonresidues in =ame_lu= was already noted by
+  C1429 §1.3. The stronger zero statement adds no deterministic construction
+  of the other witness there.
+- [[file:../C1474/index.org][C1474]] keeps =q13-passant-code= first. The fusion walls are
+  finite partitions of six affine covariances. Compare all feasible
+  colorings, including zero and sign reversal. Population identifiability
+  has no immediate link to algebraic independence of logarithms.
+  The signed-sum erasure result from =sunset-order= uses ternary
+  injectivity. The spectral problem in =conference-cut-spectra= uses
+  a restricted measurement family and Hamming distance. Neither model
+  is the simultaneous norm-and-congruence error in tensor Theorem 1.1.
+  The referees' stronger slice bound and squared erasure construction
+  are the direct improvements. C880's fixed-query upper bound still
+  needs its own verification.
+- [[file:../main/2026-12-12-sunset-d-comparison.md][sunset-monodromy, physical shifts]] requires a simultaneous
+  lift to actual words. A period relation at a marked number-field
+  fibre with compatible dyadic realizations (period paper 7.3) cannot
+  supply that integral lifting argument. =skewness-distribution= and
+  =sunset-order= concern functions, continuation and differential
+  equations. The odd-zeta and Schanuel claims give no identification
+  of the required periods with the permitted constants.
+- =symplectic-graph-reconstruction=, =punctured-conic-reconstruction=,
+  C1440 and C1448 concern finite or square-zero structure. Arithmetic
+  tensor Theorem 1.1 is about a product of shared indices and a dyadic
+  approximation split. No reduction from arbitrary field reconstruction,
+  deformation classes, or gate counts in =clebsch-cubic-phase= emerged.
+  The November 9/4 claim uses formal field circuits. A numerical exponent
+  for this model gives no query or bit lower bound here. Consequences
+  for physical layouts and search are assessed separately.
+
+* Two distinct physics checks
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f529d60ccd
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** Null cones
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f4c6e2359c
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+[[https://arxiv.org/abs/2611.34924v4][Chandrasekaran v4, 9 December]], [[file:../recent-advances-in-math.org::#null-cone-gravity][briefing appendix]].
+
+1. Equations (4.36)–(4.39) and Appendix C.4 treat overlaps at fixed
+   couplings as the mode cutoff increases. A first expansion at fixed
+   cutoff can have a divergent coefficient. A bound at one fixed
+   coupling alone implies neither convergence nor a uniform derivative
+   bound. For =skewness-peaks= the analogous *test* is to retain the
+   dependence on both n and m and compare relative errors separately
+   in the two tails (=thm:peaks=). For =conference-noise-metastability=
+   C1408 the perturbation scale and small temperature would need a
+   common estimate before exchanging limits. No new asymptotics follow.
+2. The reusable calculation is Appendix D.3 (D.45), not a gravity
+   postulate. For positive mode prices with N(v)≤C(sv)³ uniformly
+   in the truncation and independent nonnegative integer occupancies,
+   log of the count below budget Q is ≤βQ+6Cζ(4)(s/β)³. Expand the
+   logarithm of the generating product, integrate the counting bound,
+   and optimize β. This gives the 3/4 power in (5.29), up to constants.
+   At fixed resolution this requires a *cumulative* count with multiplicity
+   and excludes free unlimited modes. A general finite graph does not
+   automatically satisfy it uniformly. No reason to expect that power
+   for the continuum of oscillator ground states.
+3. The stronger finite-dimensionality argument (5.47) uses gluing
+   along the selected projections, the weights and the positive uncut
+   amplitude. Finite partitions alone give no such theorem. For finite
+   populations, cycles of length r containing at most one outsider need
+   at least (r−1) insiders per outsider and divisibility for a partition.
+   This supplies a separate finite packing test in the software review.
+   It says nothing about quantization without the gluing premises.
+
+** Maxwell fields
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f37b7de7e6
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+The [[https://zenodo.org/records/24616012][independent Zenodo manuscript]], opening normalization and p. 26,
+sets the energy scale by input. Scaling a source-free field scales
+energy quadratically. A binary icosahedral quotient could motivate a
+representation calculation, but the A₅ action in =icosahedral-cubic-pencil=
+does not identify that field, its metric or any observed particle scale.
+No mechanism for C1431, C1434, C1438 or the oscillator papers identified.
+
+* Evidence and limits of coverage
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f21f900de8
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+At =627bf7bc6= I screened the title field of all 231 live links in
+21 lanes (53 active, 178 next, titles truncated to 86 characters).
+I screened the opening 252 characters of each of the 52 abstracts in
+=papers/summary/ABSTRACTS.md=, including the nested companion and
+the pending =sym5-griffiths-certificates=. No public status audit.
+I read the briefing and prior comparison, then the new null-cone entry,
+selected C1422/C1429 and C1467 material, C1472 spine and combined review,
+C1473–C1475 survey, follow-up and referee passages and the specific cards
+and manuscript passages cited above. The screening is deliberately
+shallower outside the mathematical matches. No implication that every
+card body or paper was read. No builds or certificate replays.
+
+Primary statement checks, all partial, at
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md#december-12-2026][the pinned release]] via the supplied extracts and the earlier
+comparison's saved PDFs. Arithmetic tensor 1.1, adelic comparison opening,
+period orbit 7.3, abelian 1.1 and §6.1, Schanuel opening, odd zeta,
+Leopoldt and p-adic abstracts, abc C and effectiveness caveat, Vojta A–C,
+Lemma 2.1 and uniformity paragraph, Zilber–Pink 1.1–1.2, Dedekind 1.1
+and 1.2, family 383 scope, November matrix multiplication opening.
+Other formal scopes from the briefing. External comparison references
+above are positive checks only. No priority or source-completeness inference.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26dcb-6821-719d-8f2c-a2f1453dc62d
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+- Settled in this pass as deductions to review. Parity eliminates the
+  conjugate-pair obstruction in C1430. The first nonconstant term of
+  the cusp ratio eliminates a moving direct match. What survives in
+  the finite scheme is unknown. Level (1,1) is clear in both orders.
+  Check small unequal levels after removing the diagonal.
+- A rare splitting pattern is a poor test of sign rank. Degree-one
+  primes and quadratic subextensions answer the rank question. What
+  remains is a checked field and label implementation with a useful
+  cutoff, plus an external check of the reduction of the prime bound.
+- The conditional joint-density argument uses one common determinant
+  and two independent CM characters. It is distinct from proving
+  the five-sample formula. Confirm the repaired five-sample comparison
+  and the period input separately.
+- No new proof that finite-dimensionality in gravity follows from
+  counting. The only proposed transfers require explicit price growth
+  or a finite packing condition. No additional allocations.
