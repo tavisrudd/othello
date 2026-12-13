@@ -115,3 +115,7 @@ implementation, novelty verdict or publication approved here.
 - [[file:2026-12-13-binomial.org][Exact binomial construction]] · [[file:opus.org][controls at three pulses]] · [[file:brief.org::*Revised recommendation · reconstruction as a separate question][proposed new charter]]
   · [[file:guide.org::*Separate private reconstruction guide · seven plates][seven-plate plan]]. Read the path argument before the continuous
   one. No statement of priority, benchmark or approval to publish.
+- [[file:astra-binomial.org][Binomial algorithm and two exact controls]] passed. Specified the
+  zero-column convention on the extension, the sign at entry and the
+  cap in the adversarial example. The partition alone supplies only
+  the lower certificate. The exit proof gives the matching decoder.
