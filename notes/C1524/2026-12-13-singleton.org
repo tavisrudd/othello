@@ -13,7 +13,7 @@ prescribed marginals b and the second has log weights θ and
 marginals x. A sweep updates each coordinate once. Permutations
 may depend on the run so far, including within a sweep.
 
-- Every such sequence converges. There is an additive then geometric
+- The laws and log weights modulo constants converge. There is an additive then geometric
   guarantee, and at a fixed target the limiting upper bound on the
   one-sweep KL ratio is 1/2, uniformly in order.
 - No input-independent factor below one holds globally for even one
@@ -165,7 +165,9 @@ against uniform contraction over multiple sweeps.
 :ADDED: [2026-12-13 Sun 10:29]
 :END:
 
-All counts use exact arithmetic. A scalar query returns one current
+All counts use exact arithmetic. Ranking binary KL errors also
+requires exact logarithms and comparisons, separate from arithmetic
+for the marginal evaluations. A scalar query returns one current
 marginal. A vector query returns all current marginals at a single
 law. No final diagnostic query is included.
 

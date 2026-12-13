@@ -12,7 +12,7 @@ coordinate. There are bounded-spread inputs on which, starting
 with zero correction, the [[file:2026-12-13-box.org][exact cyclic solver]] needs
 Θ(n log n) sweeps to reach dual gap n^(−p) for every fixed p>0.
 Each sweep visits every coordinate exactly once. Permutations
-may adapt to the entire history. In particular this applies
+may adapt to the entire history, even during a sweep. In particular this applies
 to the stated dual tolerance τ=η²/(32 n² T⁴), of order n^(−8).
 The simultaneous method with the same start takes O(log n)
 marginal passes, including the [[file:projection.org::*Finite bisection and an externally checkable stopping rule][finite scalar tolerance]].
@@ -20,7 +20,12 @@ marginal passes, including the [[file:projection.org::*Finite bisection and an e
 These are pass counts for the same objective accuracy. A sweep
 and a simultaneous pass both admit O(nm) recurrence work, with an
 additional O(n log n) bisection cost per simultaneous pass here.
-No runtime conclusion follows. This is not a lower bound against
+The prefix and suffix sweep assumes a preplanned order. If
+chosen online, keep the truncated full polynomial P. Divide out
+the selected weight using E₀=1 and E_j=P_j−w_i E_{j−1} through
+degree m, then multiply back the replacement. This retains the
+arithmetic order but includes subtraction with no stability claim.
+Charge selection and checks separately. No runtime conclusion follows. This is not a lower bound against
 general coordinate algorithms or against a cheaper output contract.
 In fact the base law already passes the relaxed test (66) and
 relaxed feasibility. Keep the distinction in every comparison.
@@ -143,7 +148,9 @@ ordering, for all sufficiently large n. After j further sweeps
 the lower bound is b(1−K/n)^j. For a free item its logit is
 A_i, at least (n−2)/(R(n−1)) times the active minimum.
 During the first sweep the s witnesses give a positive constant
-lower bound by the same averaging argument. Since logits stay
+lower bound by the same averaging argument. The correction
+signs match the optimal faces, so the gap equals KL from the
+optimal law. Since logits stay
 bounded, the free marginal error is bounded below by a fixed
 positive multiple of the corresponding lower bound. Projection
 to this Bernoulli marginal and Pinsker therefore give a dual
@@ -153,13 +160,20 @@ sweep. This implies Ω(n log n) sweeps even with intermediate checks.
 Conversely if the maximum active error is M after the first
 sweep, each subsequent update is at most
 M(1−2/(R(n−1))) due to the free pair. After a sweep this holds
-for the new maximum. The correction signs always match the
-optimal faces, so the dual gap equals KL from the optimal law.
-Integrating the log partition Hessian along the segment gives
+for the new maximum. Integrating the log partition Hessian along the segment gives
 gap ≤n M²/4, since a covariance Laplacian with maximum diagonal
 1/4 has norm at most 1/2. This proves O(n log n) sweeps.
 The same argument gives the corresponding order for maximum
-marginal error n^(−p), using the bounded logit differences.
+marginal error from the optimal marginal vector n^(−p), using
+the bounded logit differences.
+
+The [[file:2026-12-13-cyclic-sources.org][threshold initialization]] does not win the proposed objective
+comparison on this family. Any correction giving the uniform law
+has gap at least (n−2)/16 by the lower binary KL comparison and
+Pinsker on the active coordinates. The gap at zero correction is
+at most nδ²/4 by the Hessian bound. Thus choosing the smaller
+initial objective still selects zero. This does not rule out
+always starting from the uniform law or another strategy.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -172,6 +186,5 @@ almost preserve a common error and each sweep leaks only order
 1/n of it. Permuting visits cannot prevent the first sweep from
 creating this error. Repeatedly visiting a subset before touching
 the other group, a joint shift of a group, a different start or
-a specialized solver is outside the lower bound. The [[file:2026-12-13-passes.org][one-correction
-family]] reverses the ranking. No general claim about cyclic rates,
+a specialized solver is outside the lower bound. The [[file:2026-12-13-passes.org][one-correction family]] reverses the ranking. No general claim about cyclic rates,
 bandit running time or priority.
