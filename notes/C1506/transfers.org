@@ -1,0 +1,256 @@
+#+title: C1506 · What finite positive selection buys for attention
+#+date: 2026-12-13
+
+* Scope and read depth
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bfa2ce6ef20
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+Zero external full texts read here. Zero new external sources.
+This is an independent mathematical transfer check. The
+[[file:../C1494/comparison.org::*What finite positive cubature already gives][existing cubature entry]] records depth =partial= for the selection
+result. Use the original versions, locators, hashes and individual
+depths in [[file:../C1494/comparison.org][the earlier audit]], [[file:offline.org][the offline audit]] and [[file:streaming.org][the streaming audit]]
+for literature comparisons. No independent priority finding.
+Internal proofs read throughout at b8cc9e664 for the three records
+linked below. The finite query and dyadic extensions here are
+hand deductions for review.
+
+* Which upper bounds transfer directly?
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bf9d128ca51
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+Use the [[file:../C1494/2026-12-13-support.org][subset model]]. Fix positive key dimension h, value dimension
+d and query radius B. Put $M_p=\binom{h+p}h$. All selections are
+made on original indices with one nonnegative weight vector for
+the entire query set. Count positive weights.
+
+Finite positive selection is elementary here. Take a feature
+matrix with a constant row. If the retained columns are dependent,
+subtract a multiple of a dependence until a positive weight first
+vanishes. The constant forces both signs. Repetition preserves
+all row sums with at most the matrix rank many surviving columns.
+
+- For rows $x^\alpha,v x^\alpha$ through p this gives
+  $(1+d)M_p$ immediately. Keep unnormalized totals and apply
+  after every addition. This proves the working cap under
+  [[file:../C1494/2026-12-13-eviction.org][irreversible eviction]] because the rows are fixed.
+- For the output alone, write $A_\rho=N_\rho/Z_\rho$. The
+  condition through degree p is linear in the summary masses.
+  Simply take derivatives at zero of
+  $(v_j-A_\rho(u))e^{u\cdot x_j}$ as the features of j.
+  Summing against the summary gives $N_\nu-A_\rho Z_\nu$.
+  Dividing by the unit series $Z_\nu$ preserves vanishing through
+  p. Multiplying instead by $-Z_\rho$ gives the cross product
+  $H=N_\rho Z_\nu-N_\nu Z_\rho$ of the support proof.
+  These systems differ by invertible triangular row operations.
+  Selection plus mass gives $1+dM_p$ immediately after this
+  reduction. The cross product has the additional benefit of an
+  entire exponential sum with frequencies of norm at most two.
+  Direct polynomial approximation of $A_\rho$ cannot silently
+  assume that property. Opposite scalar keys with values zero
+  and one and equal masses give $1/(1+e^{-2u})$, with a pole
+  at $i\pi/2$.
+- For $v=x$, the separate features already span exactly the
+  evaluated key monomials through $p+1$. Selection gives
+  $M_{p+1}$ even online. To see necessity for exact derivatives
+  use $A=\nabla\log Z$. The mass fixes $\log Z(0)=0$.
+  Every nonconstant monomial through $p+1$ is detected by a
+  component derivative through p. Exponentiating and taking
+  logarithms preserve equality to that order. The resulting
+  moment equations are therefore equivalent to the derivative
+  equations. The coefficient one in this upper bound needs no
+  independent h-fold vector selection.
+
+For a prescribed list of q queries the same linearization at the
+query points gives exact matching with at most $1+dq$ records.
+This is a useful competing upper bound for a short list. It
+requires the input answers or equivalent data. In particular a
+fixed finite list cannot force growing offline support at fixed d.
+
+* Where lower bounds and precision need work
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bf87c58bc65
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+The rank of a feature matrix is a sufficient cap. Attainment
+requires forcing the target away from all smaller supports.
+For exact derivatives the labelled simplex construction recovers
+individual exponential sums by dividing each label probability
+by the positive zero-label probability. The binomial polynomial
+evaluation matrix on a simplex lattice is triangular with unit
+diagonal. Any subset of its columns stays independent. Tied keys
+use that same independence one degree higher, without an anchor.
+Truncation or positive splitting of duplicates yields the exact
+minima with N. Coincident records can count only once in a lower
+witness. At p zero the arbitrary case is ordinary affine mean
+matching and the tied case has the same interpretation in h
+dimensions.
+
+For uniform error the inverse interpolation cost matters. The
+simplex difference weights cost $p^{2k}$ times a constant to
+power k divided by $k!$ after summing multi-indices of degree k.
+The factorial is essential to obtain $p\log p+O(p)$ in the
+logarithm at order p. Mere invertibility proves no leading
+coefficient. For eviction the final heavy token and the two
+separated grids do additional work. One must bound the
+convolution correction by its mass on the enlarged key box.
+Applying the full interpolation cost a second time would lose
+the leading estimate. Keeping only the direct derivative rows
+at each prefix has no merge argument. For example two equal-mass
+prefix tokens at keys −1 and 1 both have value zero. Keeping
+either alone preserves the output exactly everywhere. Add a
+unit token at key zero of value one. At zero the new output
+fixes total prefix-to-suffix mass ratio two. Its derivative is
+zero for the original law and has magnitude $2/9$ for either
+one-token prefix.
+
+The [[file:../C1494/2026-12-13-construction.org][rational construction]] needs a separate size argument.
+Independence allows resolving the remaining weights against the
+original integer moment totals. Determinants of order r with
+entries of at most b bits have $O(r(b+\log(2r)))$ bits by the
+permutation expansion. The final cross rows can be formed from
+these same moments by binomial expansion. Preserve the larger
+fixed features until then. None of this prices query exponentials,
+floating arithmetic or a lower bound in bits. Fixed input precision
+bounds the number of distinct admissible records independently
+of N and accuracy.
+
+* Finite known tests suffice even for tied values
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bf772df3862
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+Here is an alternative to working directly with the segment
+integrals from a finite list. Set $L=\log(1/\varepsilon)$ and
+$m=\lceil L/\log L\rceil$ for large L. Offer exactly the $M_m$
+queries $B\beta/m$ with $|\beta|\le m$ and nonnegative integer
+coordinates. Allow the summary to know them in advance. An error
+of at most ε there implies an error at most $\exp(-L+o(L))$
+on the entire ball, uniformly over N and over all admissible
+pairs of laws on the same records.
+
+Indeed on the list $\|H\|\le e^{2B}\varepsilon$. Throughout
+the ball its degree m Taylor polynomial P has remainder at most
+\[
+ R_m=2 e^{2B}(2B)^{m+1}/(m+1)! .
+\]
+This follows by expanding each cross exponential separately
+and using diameter at most two. The bound is independent of
+absolute offsets in the values.
+
+Put $t_i=u_i/B$ and $t_0=1-\sum_{i=1}^h t_i$. For indices
+$\alpha$ of length $h+1$ summing to m the cardinal polynomials
+are
+\[
+ C_\alpha(u)=\prod_{i=0}^h\binom{m t_i}{\alpha_i}.
+\]
+At a grid point include the slack index $m-|\beta|$. A nonzero
+entry requires every corresponding index to dominate $\alpha_i$,
+so only equality works. There are $M_m$ such polynomials of
+degree at most m, giving an interpolation basis. Even off the
+simplex, $|t_i|\le1+\sqrt h$ on the ball. Hence
+\[
+ \sum_\alpha |C_\alpha(u)|
+ \le [m(2+\sqrt h)]^m (h+1)^m/m!
+ \le [e(2+\sqrt h)(h+1)]^m=:K.
+\]
+Interpolate P, add back the tail and divide by the normalizers.
+The output error is at most
+$e^{2B}[K(e^{2B}\varepsilon+R_m)+R_m]$.
+Since $m\log m=L+o(L)$ and $m=o(L)$ the assertion follows.
+
+Consequently all three leading lower bounds hold on this one
+known list by using the ball theorems at the inflated error.
+In particular tied gradients may now be integrated on segments.
+This argument does not infer gradients between tests at the
+original tolerance. For eviction it applies to the final chosen
+law for each input, regardless of its auxiliary state.
+
+* Dyadic witnesses and equal masses
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bf6421c3e03
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+For the offline lower examples use degree $p\ge1$, replace
+$\alpha/p$ by $\alpha/P$ with P the least power of two at least p,
+and use labels $e_j/2$ and zero. Unit bounds hold. The binomial
+basis uses $P x_i$ in place of $p x_i$. In the quantitative test
+retain queries $B\beta/p$. Consecutive exponential nodes now
+have spacing at least $B/(pP)$ and the largest node is no larger
+than before. The bound (4) thus grows by at most $2^p$.
+
+Take s distinct records as in the truncated lower example.
+Give each one either $\lfloor N/s\rfloor$ or $\lceil N/s\rceil$
+copies, all of unit unnormalized mass. Every distinct input
+mass is at least $1/(2s)$. In the arbitrary case the zero-key
+anchor probability is at least $e^{-B}/(2s)$ throughout.
+The sum of label probability errors is at most $2\sqrt d$
+times output error. Once this is below half the anchor bound,
+subtracting ratios costs at most $O_{B,d}(s^2)$ times output
+error. An omitted label node has relative mass at least $1/(2s)$.
+All these losses are polynomial in p. In the tied case the
+integrated normalizer estimate is unchanged and the same
+minimum mass applies. Thus equal input masses and
+$O(\log(2p))$ fractional bits already suffice for the offline
+leading constants and the tied online lower bound. For exact
+derivatives take the tied lattice one degree higher.
+
+For the arbitrary online lower example a weaker dyadic transfer
+also works. Round every key coordinate toward zero on a mesh
+$q=2^{-b}$, round each value coordinate within q, and round
+positive unnormalized masses upward within q. Round the prefix
+before selecting the suffix. The original value diameter has
+fixed slack and the key norm cannot increase. For large N split
+the original prefix mass among copies as prescribed. Total
+unnormalized mass is at least one, so normalization changes the
+mass vector in absolute sum by at most $2Nq$. For a fixed query,
+unnormalized tilted probabilities formed from normalized masses
+then change in absolute sum by at most
+$e^B(2Nq+B\sqrt h\,q)$ by the mean value theorem. Dividing by
+their sums increases this bound by at most $2e^B$. Center the
+original values at one record, bounding their norms by one,
+and add $\sqrt d\,q$ for rounding. The same estimate applies
+to any fixed summary weights lifted to the corresponding original
+indices, omitting the mass term.
+
+Choose $b=O_{h,d,B}(L+\log(2N))$ large enough that the two
+output changes total at most ε. A rule succeeding on the rounded
+streams would therefore succeed to $2\varepsilon$ on the hard
+streams by simulation. The suffix has key zero. Prefix first
+coordinates stay positive for this mesh, since the first
+Chebyshev node is at least a constant times $p^{-2}$ by the
+cosine formula and the inverse coordinate map has derivative
+bounded below uniformly for fixed h,B. Distinct prefix keys
+also stay distinct. On each first-coordinate list the product
+bound $4^{-p}$ in the eviction proof bounds every individual
+separation from below, and other coordinates have spacing $1/p$.
+Different labels remain different. Thus eligibility of copies
+is respected. The suffix mass has logarithm $o(L)$ in the hard
+family and its integer part fits the same bit order. This
+transfer retains arbitrary positive masses and does not give
+an equal-mass arbitrary-value eviction bound.
+
+* Limits and open checks
+:PROPERTIES:
+:ID: org:01a26ffd-d869-7348-9099-1bf5c4f5ff6b
+:ADDED: [2026-12-13 Sun 08:20]
+:END:
+
+For fixed h,d,B the leading factors multiplying
+$(L/\log L)^h/h!$ are d offline and $d+1$ during irreversible
+retention, or one in either tied case. Intersect each with the
+cap N. The online prefix alone yields a cap of $N-1$ on the
+lower side. For small N the offline bound forces N exactly.
+Outside that range N diverges and the lost unit is negligible.
+These are relative asymptotics uniform in N, without an exact
+finite-error transition point. No growing-dimension limit,
+arbitrary decoder bound, optimal second term or priority verdict
+follows. The extra finite-test and precision arguments above
+still need an independent check before use in a manuscript.
