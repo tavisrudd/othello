@@ -45,21 +45,14 @@ rounding might reverse either one.
 Let $D=\lceil\log_2 N\rceil$, $M=2^{P+2D+7}$, and
 $\delta=2^{-P-2D-9}$. In half-open block indices $0\le i<j\le N$
 let $w_{ij}$ approximate $W(i,j)$ within
-$\eta=\delta\,2^{-2D-2}$. Use
+$\eta=\delta\,2^{-2D-3}$. Use
 \[
- \widetilde W(i,j)=w_{ij}+2\eta\,ij .
+ \widetilde W(i,j)=w_{ij}+4\eta\,ij .
 \]
 Then $|\widetilde W-W|\le\delta$. In any nontrivial quadrangle
 $i<j<k<l$ the added amount on the preferred side minus the other
-side is $2\eta(j-i)(l-k)$, which could be smaller than the four
-rounding errors. Therefore use the following larger correction
-throughout:
-\[
- \eta=\delta\,2^{-2D-3},\qquad
- \widetilde W(i,j)=w_{ij}+4\eta\,ij .
-\]
-The error remains at most δ and the quadrangle gain is at least
-$4\eta$. With equal endpoints the two sides agree identically.
+side is $4\eta(j-i)(l-k)$. This covers the four rounding errors
+whose sum of absolute values is at most $4\eta$. With equal endpoints the two sides agree identically.
 This gives the cut order under arbitrary allowed oracle errors.
 
 The perturbed best ratio $\widetilde R$ differs from R by at most
