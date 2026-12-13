@@ -1,5 +1,7 @@
 # Robust Recovery of Sign Matrices from Balanced Fourth Traces
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25167389-blue.svg)](https://doi.org/10.5281/zenodo.25167389) · Originally published 2026-12-13 ([10.5281/zenodo.25167390](https://doi.org/10.5281/zenodo.25167390))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/matchings.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
