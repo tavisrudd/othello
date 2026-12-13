@@ -1,0 +1,162 @@
+#+title: C1488 · How fast does useful information return below the noise threshold?
+
+* Exact recovery radius near saturation
+:PROPERTIES:
+:ID: org:01a26e58-967a-72d2-bb58-b1a1793f23d2
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+
+Use [[file:2026-12-13-noise.org][the finite-time model]] with N positive powers of h, exact total mass
+and fixed $\pi N\le T<\pi(N+1)$, $N\ge1$. Write $z=T\sqrt h$.
+Let P of degree at most N interpolate $s_j=(-1)^j$ at
+$x_j=(j\pi/T)^2$, $0\le j\le N$. Put $g(z)=P((z/T)^2)$.
+Choose any nonnegative critical error vector d satisfying
+\[
+ D(P)=1,\qquad D(p)=\sum_{i=1}^N(-1)^i d_i [h^i]p .
+\]
+As proved in the first note, $D(L_j)=w_j$ has strict sign $s_j$
+for the Lagrange basis of the sites. Define
+\[
+ A=\sum_{j=0}^N |w_j|\,g'(j\pi)^2.
+\]
+
+For errors $(1-\epsilon)d$ and sufficiently small $\epsilon>0$,
+the exact minimax error on the entire time interval has the expansion
+\[
+ R=1-\frac{\epsilon^2}{2A}+O(\epsilon^3).
+\]
+In fact R on this side is a real analytic branch down to zero
+relative improvement in precision. We construct a polynomial predictor
+and an indistinguishable pair of laws attaining the same worst error.
+All constants here are for fixed N,T and d. Some coordinates of d
+may be zero. No claim of uniformity as a new extremum enters.
+
+* Follow the peaks
+:PROPERTIES:
+:ID: org:01a26e58-967a-72d2-bb58-b1a042185887
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+
+The polynomial P has a root strictly between each pair of successive
+sites. Thus it has degree N, only simple roots, and
+$s_N g'(N\pi)>0$ by logarithmic differentiation to the right of
+its last root. In particular A is positive.
+
+Seek a degree-at-most-N polynomial $p_\lambda$ and sites $z_j(\lambda)$
+near $j\pi$ for $j=1,\ldots,N$, with $p_\lambda(0)=\lambda$ and
+$z_0(\lambda)=0$. Put
+\[
+ e_\lambda(z)=\cos z-p_\lambda((z/T)^2).
+\]
+Impose
+\[
+ e_\lambda(z_j(\lambda))=s_j(1-\lambda),\qquad
+ e_\lambda'(z_j(\lambda))=0,\quad 1\le j\le N.
+\]
+At zero take the zero polynomial and the unperturbed peaks. The
+Jacobian in the nonconstant coefficients and the N positions is
+block triangular. The value equations have coefficient block
+$(-x_j^i)_{j,i=1}^N$, invertible by the distinct positive sites,
+and zero position block. The derivative equations have position
+block $\operatorname{diag}(-s_j)$. By the analytic implicit function
+theorem these equations have a unique analytic solution nearby.
+First derivatives of the equations give
+\[
+ p_\lambda=\lambda P+O(\lambda^2),\qquad
+ z_j(\lambda)=j\pi-\lambda s_j g'(j\pi)+O(\lambda^2).
+\]
+The first relation holds coefficientwise. The second also holds
+at zero by evenness. If $T=N\pi$ the last peak moves inside for
+small positive λ by the sign just proved.
+
+Consequently $\|e_\lambda\|_{\infty,[0,T]}=1-\lambda$ for sufficiently
+small positive λ. Indeed take disjoint small neighborhoods of the
+original peaks. On each, $s_j e_\lambda$ stays positive with negative
+second derivative by continuity. Its stationary point is the maximum
+there, including the stationary endpoint zero. On the compact
+remainder $|\cos z|$ is bounded away from one. Uniform convergence
+keeps this remainder strictly below the peak height.
+
+* Move the two laws by the same amount
+:PROPERTIES:
+:ID: org:01a26e58-967a-72d2-bb58-b19f46f907e9
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+
+Let $L_{j,\lambda}$ interpolate the moved power sites
+$h_j(\lambda)=(z_j(\lambda)/T)^2$ in the Lagrange basis. Define
+\[
+ w_j(\lambda)=D(L_{j,\lambda}),\qquad
+ P_\lambda^*=\sum s_j L_{j,\lambda},\qquad
+ G(\lambda)=D(P_\lambda^*)=\sum |w_j(\lambda)|.
+\]
+The last equality holds near zero by sign continuity. The starred
+polynomial interpolates the signs on the new sites. The predictor
+$p_\lambda$ instead fits the cosine residual. At λ=0, $P_0^*=P$
+and $G(0)=1$. Differentiating $P_\lambda^*(h_j(\lambda))=s_j$ gives
+\[
+ \left.\partial_\lambda P_\lambda^*\right|_0(x_j)
+ =-g'(j\pi)z_j'(0)=s_j g'(j\pi)^2.
+\]
+Apply D by interpolation at the original sites to obtain $G'(0)=A$.
+There is therefore a unique small positive solution of
+\[
+ G(\lambda)=1/(1-\epsilon),\qquad
+ \lambda=\epsilon/A+O(\epsilon^2).
+\]
+
+The weights $w_j(\lambda)$ sum to zero, since D kills constants.
+Place $2|w_j(\lambda)|/G(\lambda)$ at the moved sites of even index
+for one probability law and odd index for the other. The signed
+half-difference applied to any polynomial of degree at most N equals
+$D/G(\lambda)$ by interpolation. In particular all moment differences
+are compatible with errors $(1-\epsilon)d$ at their midpoint.
+
+* Equality of the two bounds
+:PROPERTIES:
+:ID: org:01a26e58-967a-72d2-bb58-b19e557fd115
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+
+At time T predict by applying the coefficients of $p_\lambda$ to
+the measured moments. At time t use $p_\lambda((t/T)^2 h)$ instead.
+The uniform residual is at most $1-\lambda$ and the noise contribution
+is at most $(1-\epsilon)D(p_\lambda)$ because each nonconstant
+coefficient has strict sign $(-1)^i$ for small λ positive.
+Indeed P has N strictly positive roots and P(0)=1. The time scaling
+can only decrease these absolute coefficients.
+
+For the two laws the signed half-difference of the responses at T is
+\[
+ \sum_j\frac{w_j(\lambda)}{G(\lambda)}
+       \bigl(e_\lambda(z_j(\lambda))+p_\lambda(h_j(\lambda))\bigr)
+ =1-\lambda+(1-\epsilon)D(p_\lambda).
+\]
+The residual signs match the weights. Hence the upper bound is
+exact even among nonlinear estimators. Equivalently,
+\[
+ R=\sum_j\frac{|w_j(\lambda)|}{G(\lambda)}
+      \cos(z_j(\lambda)-j\pi).
+\]
+Expanding each cosine and using that the normalized weights sum to
+one gives $1-R=\lambda^2 A/2+O(\lambda^3)$, proving the assertion.
+On the other side of the threshold the radius stays one. Its first
+derivative matches at the boundary, its second derivative does not.
+
+* Scale for the three-site example
+:PROPERTIES:
+:ID: org:01a26e58-967a-72d2-bb58-b19d28314f76
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+
+For $N=2,T=2\pi,d_1=d_2=3/64$ the polynomial is
+$P(h)=1-32h(1-h)/3$. Its signed weights are $(27,-32,5)/64$.
+The derivatives of g at $0,\pi,2\pi$ are $0,-8/(3\pi),32/(3\pi)$.
+Thus $A=112/(9\pi^2)$ and
+\[
+ 1-R=\frac{9\pi^2}{224}\epsilon^2+O(\epsilon^3).
+\]
+Halving a small relative distance below the critical tolerance
+quarters the leading gain. A display of the asymptotic alone cannot
+certify a numerical gain at a specified positive ε. Such a claim
+would require an explicit remainder or validated extremal bounds.
