@@ -197,3 +197,43 @@ byte for byte. Verified the 35-file manifest before and after
 rebuilding the paper, guide and images in the clean mirror.
 Content SHA-256 2c4be5579a6773e8015c138f9ce6d6e9c758a8026b22cea68b376e1f11cb0bff.
 GitHub origin configured locally. No network publication.
+
+* Mystery ledger · follow-up ej and tt on 13 December
+:PROPERTIES:
+:ID: org:01a271cd-7763-7249-b331-e02b8e50af53
+:ADDED: [2026-12-13 Sun 16:47]
+:END:
+
+[[file:binary.org][Exact binary thresholds and the Opus controls]] are a private
+extension after local export. Keep the existing tag and public
+source unchanged. The [[file:charter.org][approved brief]] still puts the algorithm
+first. For a future revision of surviving-block-loss, replace
+the multiple-of-four construction with the four-step lift and
+the three starting covers. Keep the exceptional small-rank
+argument separate. Give the general result priority over the
+binary specialization. No separate manuscript recommended.
+
+- Settled · The first uncovered rank at width five was twenty
+  or twenty-one. Terra and Sol identified the lost unit in the
+  integer bound. Minimality makes twenty impossible. Terra's
+  affine construction attains twenty-one. Sol's lift of the
+  three pairs extends every starting construction, even from
+  a vertical plane. Exact thresholds follow in all residues.
+- Settled · Does freely choosing the order save a dimension?
+  Only at rank four in this class in the worst case. The
+  intersection graph argument from Terra and the matching
+  observation from Sol separate every-order forcing from
+  one bad order. Astra independently checked the proof, all
+  four residues, rank table and boundary at eed6fd963.
+- Extra check · The algorithm cannot see the optimal list before
+  ordering. The fifteen linear forms give an input-independent
+  menu at rank four. Separate search bounds from empirical work.
+  The rank-twenty comparison concerns only the explicit factors.
+  Astra checked all fifteen orders by the component cases, the
+  rank-twenty ratios and the explicit rank-four cut.
+- Open · Higher block dimensions and nonbinary fields still
+  require different constructions. The lift needs a partition
+  and maps avoiding each covered set. The binary rounding proof
+  uses the precise point deficit. No extrapolation or claim
+  of priority. No incidental lead outside the requested question
+  emerged on review of the main discovery track.
