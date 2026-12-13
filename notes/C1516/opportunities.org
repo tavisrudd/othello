@@ -1,0 +1,271 @@
+#+title: C1516 · Which extra information changes the algorithm?
+#+date: 2026-12-13
+
+Private decision memo for C1480. Read C1509 through C1515 in order
+against their linked briefs. The deductions below use those private
+results as inputs. They have no independent review or priority verdict.
+No experiment, implementation, manuscript or release is implied.
+References to recent work are to notes/recent-advances-in-math.org
+(12 December), used for methods and cautions only.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e62cebd066
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+Keep =attention-subset-cost= and =ordered-reconstruction= first.
+The strongest third AI example comes from =stieltjes-precision=.
+Move its *test* from fifth to third. Move its paper only if a real
+consumer sees aggregate ratios at a few settings and cannot inspect
+the individual logits. Preserve =radial-moment-inversion= as the RF
+lead. Keep the two-batch result in =projective-block-recovery= ahead
+of the storage application unless a priced acquisition case emerges.
+
+Give =balanced-trace-decoding= one early comparison. With a known
+baseline its opening puzzle is substantially easier than its theorem.
+That distinction is an opportunity for sparse change detection.
+=surviving-block-loss= supplies a way to price the opposite use case
+where the whole signing has to survive an outage.
+
+* 1. How many bits of the future buy back a lost cache slot?
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e53aacbf2d
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+The pooled game in notes/C1505/pool.org already gives the best
+worst-case probability p of at most s failures without advance
+knowledge. Here is a consequence for a correlated early signal Z.
+Let X be the vector of H independent uniform endings. Keep the
+ordinary order fixed, the capacity M and both peaks unchanged.
+Give Z before the ordinary stream and use only independent private
+coins thereafter. For p strictly between zero and one and success
+probability α ≥ p, the least possible mutual information is
+
+\[
+ I(X;Z)=D_2(\operatorname{Bern}(\alpha)\Vert\operatorname{Bern}(p)),
+\]
+
+where D₂ here denotes ordinary KL divergence in bits. The optimum
+can attain α separately on every ending vector.
+
+- Lower bound. Replace the joint law by its product of marginals.
+  Each frozen plan succeeds on at most a p fraction of endings by
+  the counting proof of (P). Apply the log-sum inequality to success
+  and failure. Binary divergence increases as the reference success
+  drops below p.
+- Attainment. Take Z to be the random plan in (P), initially
+  independent of X. Its success event has conditional probability p
+  given any X and also given any Z. Multiply the product probabilities
+  on success by α/p and on failure by (1−α)/(1−p). Both marginals
+  survive. The two likelihood ratios give precisely the stated cost.
+
+For perfect all-pass prediction this is
+$\lceil(6H-M)/2\rceil\log_2(3/2)$ bits. For a fixed-length message
+the lower bound rounds up. A codebook of
+$\lceil(H\ln 3+1)/p\rceil$ independent plans covers every ending
+vector with positive probability by a union bound, giving at most
+logarithmic overhead in H. The encoder in this comparison can see
+the future. A learned predictor need not attain either price.
+
+Test a cue with known conditional law on the three endings. Compare
+its best success with the information bound and a policy ignoring
+the cue. A cue revealing the soon-to-be-compulsory label and a cue
+excluding one label have different uses. If real inputs permit
+refetch or arbitrary synthesized tokens, drop the cache claim for
+that workload. This prices foresight, separately from stored bytes.
+
+* 2. Reconstruct a sampler after its shared setting was lost
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e4ecfed8ed
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+Combine the attention normalization with notes/C1492/2026-12-13-centers.org.
+Take a finite tree of allowed completions. At each prefix h suppose
+the next-token logits are $a_{hj}+\beta b_{hj}$ with fixed support.
+The same unknown scalar β applies throughout. For a complete path x,
+
+\[
+ \frac{d^2}{d\beta^2}\log P_\beta(x)
+   =-\sum_{h\text{ on }x}\operatorname{Var}_{P_\beta(\cdot|h)} b_{hj}
+   \le 0 .
+\]
+
+Thus every path probability has interval superlevel sets. The finite
+ordered algorithm supplies a minimax TV surrogate and a witness path
+of parameter values for any finite ordered grid. Prefix dependence
+is allowed. The target is one joint distribution when the setting
+was lost, with no further observations of it. Sampling repeatedly
+at a guessed setting imposes an extra constraint.
+
+For a continuous compact interval, put
+$L=\max_x\sum_{h\text{ on }x}(\max_j b_{hj}-\min_j b_{hj})$.
+Differentiating each path probability bounds the TV change by
+$L|\Delta\beta|/2$. A grid of covering radius ρ brackets the
+continuous optimum within $L\rho/2$, plus arithmetic error.
+This gives a finite gate even when the efficient binomial algorithm
+does not extend. Large trees may be prohibitive.
+
+The best first instance is a batch of binary decisions with a
+common missing intercept and known, unequal offsets. Conditional on
+the total count, the subset probabilities are proportional to the
+products of the offset odds, independent of the intercept. The TV
+problem reduces *exactly* to counts. Projection contracts TV and
+the common conditional sampler lifts any count center with equal TV.
+The count coefficients come from $\prod_i(1+w_i z)$ for odds $w_i$.
+Use the conditional Bernoulli option in notes/C1480/release.org §1
+to sample a count and then a subset. The binomial speed bound still
+needs a fresh argument for unequal odds.
+
+Start with three equal offsets to recover the missing-sign case,
+then three unequal odds 1, 2, 4. Compare the best single intercept,
+unrestricted product and count-center risks, including interior
+parameters. Reject a claimed improvement if the certified intervals
+overlap. A parameter-dependent truncation, feedback in the logits
+or several missing settings requires a new superlevel-set check.
+
+* 3. Predict an attention intervention from aggregate replies
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e361ba3ddf
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+For frozen query rows let x be the positive unperturbed odds of
+one group against the remainder. Multiply the remainder by s>0.
+The mean share and its lift relative to the original are
+
+\[
+ A(s)=\mathbb E[x/(s+x)],\qquad F(s)=A(s)/A(1).
+\]
+
+This is a Stieltjes transform with the exact extra site F(1)=1.
+Conversely, any finite positive-atom transform
+$F(s)=\sum_j\mu_j/(s+x_j)$ with that normalization and $x_j>0$
+comes from row weights proportional to $\mu_j/x_j$. This also
+describes a population logistic response under one common offset.
+
+Apply notes/C1500/rule.org with site 1 exact and free. Its box fixes
+that coordinate at one. Reciprocation and mixing toward one preserve
+it. The interior-simplex argument in notes/C1500/cone.org works with
+strictly positive finite atoms by approximating both endpoint rays.
+Hence the limiting witness pairs are realizable on any finite list
+including the target. For a deterministic policy with a uniform cap
+on number of replies, every finite prefix of the prescribed common
+branch is likewise realizable. If the policy exceeded its cap, one
+finite input would witness the violation. This avoids presuming that
+one finite population realizes the reference transform everywhere.
+This deduction concerns the finite theorem alone.
+
+An exact test uses site 1 for free and tolerance 7/25 at 16.
+Write $y=(1+x)/(16+x)$ under masses $\mu_j/(1+x_j)$. Then
+$F(16)=E[y]$ and $F(4)=E[5y/(1+4y)]$. In the common box
+$E[y]\le1/3$. Concavity gives $F(4)\le5/7$, attained at constant
+y=1/3. Thus M=10/7 after normalization. The tangent at 1/3 has
+intercept 20/49 and slope 45/49. By (R3) the raw predictor for
+reply z at 16 is $(40+125z)/149$ and the minimax relative error
+is *51/149*. At z=6/25 the lower target approaches 7/20 by mixing
+y near 1/16 and 1 with mean 3/16. The original 8/17 example used
+*two noisy* sites. Compare to the best monotonicity bounds and
+direct evaluation when the odds are available. A known absolute
+baseline share, bounded odds, unweighted fixed batch, or a query
+oracle charging for reference precision changes the lower bound.
+With per-row odds available the direct sum is the first baseline.
+
+* 4. Find the change before rebuilding the entire network
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e247d88dab
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+In notes/C1504/opus.org assume the known all-positive baseline and
+exactly one flipped edge. The raw reading tests whether both endpoints
+are in the half, for any d ≥ 4, since precisely $\binom{d-2}2$
+aligned four-sets disappear. At ten labels two edges sharing a vertex
+disagree when the shared vertex and one other endpoint are in the
+half and the third endpoint is out, giving $2\binom73/\binom{10}5=5/18$.
+Disjoint edges disagree even more often. Greedily choose the half
+separating the most surviving pairs of hypotheses. The design
+is nonadaptive and after 22 choices at most $990(13/18)^{22}<1$
+pairs remain. This is an upper bound for a restricted puzzle.
+The 35-bit clean and 252-reading robust demonstrations concern
+arbitrary unknown signs.
+
+More generally take a known arbitrary baseline, d ≡ 1 modulo 4,
+at most k flipped edges, n=2d ≥ 4k+2. Subtract baseline parity using
+notes/C1504/clean.org. Two hypotheses differ on at most 2k edges.
+Choose one such edge and two isolated vertices of the difference.
+Swap each endpoint independently with its own isolated mate. XOR of
+the four answers on any common background is one. Therefore a
+uniform half distinguishes the hypotheses with probability at least
+$\binom{n-4}{d-2}/\binom nd\ge1/16$.
+
+Sampling distinct halves without replacement and applying a lower
+tail bound and a union bound over pairs gives, for sufficiently large
+n, $O(k\log(n^2/k))$ readings with constant relative distance.
+Counting hypotheses matches this order in bits. Nearest-word search
+is practical only for small k unless another decoder is found.
+Test the single-flip case against a direct pair-containment design
+and record the minimum distance before reporting a corruption budget.
+The next theoretical gate is polynomial decoding for growing k.
+
+For the full-sign problem, take the parity rows on the D free bits
+and group by a shared acquisition failure. The rank condition of
+notes/C1503/path.org now prices a design surviving one known missing
+batch exactly. Test a small design against duplicated bases.
+At D=35 the general rank bound alone offers no practical assurance.
+Wrong surviving bits invalidate the erasure model.
+
+* 5. Two bets with different evidence requirements
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e10e0545fe
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+1. For =radial-moment-inversion= avoid estimating a sixth power of
+   already squared amplitudes in the first finite-sample test.
+   Average the bounded statistic $J_0(u\sqrt H)$ instead. Averaging
+   the characteristic function over directions gives one factor
+   $J_0(u\sqrt{x_i})$ per uniform path and the strictly positive
+   angular average of $\exp(-u^2 v^T\Sigma v/2)$ for Gaussian noise.
+   On the pair in notes/C1501/opus.org the first differing Taylor
+   coefficient is order twelve in u. Tiny u is a poor design.
+   Choose a frequency on the *specified pair* with a certified
+   gap g, then require an independent sample with a bounded-mean
+   confidence radius below g/2. Compare the required sample size
+   with a robust raw-moment test at the same error. Stop if noise
+   kills the gap. A pair test gives no uniform third-path guarantee.
+2. For =projective-block-recovery= ask how far from the adversarial
+   radius the benefit of a second batch persists. Compare a randomized
+   fixed list to two batches at the same fixed q and success 2/3,
+   with the array frozen before the coins. Start with erasures only.
+   At D−1 erasures a minimum support can hide all but one entry.
+   At a fixed fractional slack the same obstruction leaves order D
+   entries visible. A cheaper nonadaptive upper bound there would
+   locate a transition. Failure of that particular lower bound alone
+   proves no speedup. Preserve the distinction between recovery and
+   verification in notes/C1502/access.org.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26fd9-60f6-7086-aec1-f2e050884879
+:ADDED: [2026-12-13 Sun 07:40]
+:END:
+
+- Settled at the level of elementary reductions. The extra input
+  in the eviction game admits an exact information price. A lost
+  shared intercept can leave the count as the entire uncertainty.
+  A known network makes sparse search materially cheaper.
+- Open. Can a realistic aggregate-only consumer justify the
+  Stieltjes model, can bounded RF probes attain useful sample sizes,
+  and where does the two-batch separation start? Use the tests above
+  before changing the paper sequence. No new cards are assumed.
+- Method checks from the briefing. Section 2.9.4 lines 486–509 asks
+  when several failures have a *common* witness. Here a capped policy
+  needs finite-prefix feasibility, whereas the pooled game needs a
+  joint law with both marginals fixed. The amplitude warning at
+  lines 705–712 prompted the explicit calibration site. The capacity
+  warning at lines 679–691 prompted the two isolated mates in the
+  sparse test. Section 1.2 lines 61–65 suggests testing a smaller
+  observable first. None of the external headline claims is an input.
