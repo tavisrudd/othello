@@ -1,0 +1,58 @@
+#+title: C1483 · Why a missing term need not erase a singularity
+
+* Reader and boundary
+:PROPERTIES:
+:ID: org:01a26e2f-f790-7335-b376-c43e89fa9eeb
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+For the analyst who wants to know whether collisions can erase singularities,
+pin the opening and proofs to =weighted-sphere-moments= at =cf14c9b8d=.
+Tavis approved private development on 12 December 2026. There is no
+verified public destination. Keep the pending destination visible on
+every footer until the release owner supplies one. No browser timings.
+
+The indispensable inference is local. Integrating the two extra variables
+gives a triangular transformation on successive coefficients with nonzero
+diagonal. If the whole angular series vanished, so would the corresponding
+Airy sum. Use the lemma from the paper to exclude that possibility.
+
+* Reading order and checks
+:PROPERTIES:
+:ID: org:01a26e2f-f790-7335-b376-c43d00bbc923
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+- Cover. Tile the five precisions in two orders to compare three units
+  with one three. Why should equal mass matter? =sec:question=.
+- 01. Project Gaussian noise, then compare the two possible levels at
+  a critical point. Only the total selected precision determines height.
+  What still remembers the number of entries? =sec:geometry=.
+- 02. Count tangent signs in each pattern. Rotate the unit arrows by
+  quarter turns and add. How can one check more terms? Use stationary
+  phase, =eq:phase=.
+- 03. Draw the two turning points of the cubic and expand the clustered
+  coefficient map. Follow the first occupied column. What if the output
+  vanishes? =prop:transfer=, with the nonzero diagonal from the Hessian.
+- 04. Rotate one solution line through three rays and trace the changes
+  of occupation this permits. The exact rational-row argument and
+  coefficient independence come from =lem:three-rays=. Apply
+  =thm:survival=. How late is the first term?
+- 05. Compare reciprocal sums for the labs, then draw the next arrows
+  head to tail. =thm:delay= and =sec:examples= give delay one, density
+  regularity and the signed corrections. What does repetition cost?
+- 06. Count integer cells inside the occupation box and pair complements.
+  Read two separate rows at a common positive squared height.
+  Import =thm:minima= and point to =lem:symbol= for repeated roots.
+  Can we avoid constructing the recurrence?
+- 07. Compare triangular moment columns, then use one polynomial with
+  its final coefficient forced by the sum of weights. Import
+  =eq:factorial= and =thm:recovery=. Exact data are essential.
+  End with the three repeated unit weights recovered as repeated roots.
+
+The separate [[file:../C1452/visual-proof/hidden-collision.pdf][six-plate supplement]] already explains the two-occupation
+extension. Checked its heights, signs, Airy comparison, odd polynomial
+and six-observation example against =sec:geometry=, =prop:transfer=,
+=thm:delay= and =sec:examples=. Its planar walk comparison does not
+supply an input to this manuscript. Its earlier private title and
+footer are separate from this guide. No changes to C1452.

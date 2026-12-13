@@ -1,0 +1,81 @@
+#+title: C1483 · Which laboratories read high?
+
+* A reader decision
+:PROPERTIES:
+:ID: org:01a26e2f-f79e-76c1-9e84-d800fee993ce
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+Offer five independent Gaussian measurements with a common mean and
+relative precisions 3, 1, 1, 1 and 10. Variances are proportional to
+the reciprocals. Center with normalized precisions and divide by the
+weighted root mean square of the residuals. The exercise concerns the
+resulting signed cubic distribution. These are analytic examples.
+There are no observations to fit and no measured runtimes here.
+
+Ask the reader to match the high group's mass in two ways. A single 3
+and the three units have the same total. Slide the first precision to
+4 and renormalize all weights. With selected relative mass b out of B
+the critical height is \((B-2b)/\sqrt{b(B-b)}\).
+The old height \(10/\sqrt{39}\) splits into \(9/\sqrt{52}\) and
+\(11/\sqrt{42}\). Both move, because the denominator also changed.
+Hold the height scale fixed and keep the two selections labelled.
+This control compares two models. The separate stationary phase
+expansions need no uniformity as the parameter changes.
+
+Restore the 3. Is the density now smooth there? Place the leading
+phase arrows head to tail. Each has unit length after removal of
+the common factor in =eq:phase=. They add to zero. Turn the two
+corrections separately by multiplying the first arrow by \(-99i\)
+and the second by \(31i\). Both point at \(3\pi/4\). Their shared
+scale, relative to the original leading size, is \(s/(72t)\),
+where \(s=\sqrt{39}/8\). Compare [[file:visual_proof/survival.pdf][plates 2 and 5]].
+The term \((h-x)_+^{3/2}\) in =eq:labs= gives one continuous
+derivative. Mark any graph as the isolated singular term modulo a
+twice continuously differentiable function, never a full density.
+
+* Exact inverse, pending feasibility
+:PROPERTIES:
+:ID: org:01a26e2f-f79e-76c1-9e84-d7ff49ef98cb
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+The private [[file:~/src/ergodis-private/notes/C1676/index.org::*Scope and gate][C1676 scope]] requests a feasibility decision. Give the
+reader the sample size and the first four nonconstant exact even
+moments. Keep the unknown weights hidden while recovering the
+polynomial. Reveal
+\((u-3/16)(u-1/16)^3(u-10/16)\). A triple root records equal
+precisions. This inverse needs exact moments. It gives no inference
+guarantee from noisy observations.
+
+- Build moments independently by the [[file:../C1453/sphere/sphere.py][triangular and Wick]] controls.
+  The five-lab case is a proposed addition. Do not present it as a
+  checked fixture. Existing equal-weight checks include
+  \(m_1=6(n-2)/((n+1)(n+3))\). At \(n=3\), compare the full prefix
+  with \(\binom{2j}j/8^j\).
+- Compare the scaled route to the [[file:../C1453/scaled/scaled.py][integer controls]]. Preserve
+  \(U_j=L^jD_jm_j\) with L the least common multiple of the reduced
+  weight numerators and \(D_j=\prod_{v=0}^{3j-1}(n-1+2v)\).
+  A prime can divide L and a radial denominator. Avoid modular
+  division by either. Reverse only after checking the lift bounds
+  in the [[file:../C1453/2026-12-12-ergodis-handoff.md::16][private inverse specification]].
+- Compare the final polynomial coefficientwise against the direct
+  product, including repeated roots. Test the [[file:../C1453/inverse/verify.py][bad-prime case]]
+  (1,2,3,5), order three, prime 13. The logarithmic multiplier can
+  vanish modulo a prime, losing information. Reconstruct the integer
+  first. Refuse unsupported input or precision ranges explicitly.
+- For any speed comparison require matched laws, exact outputs, input
+  sizes, initialization and resource limits. Keep native comparisons
+  separate from browser times. Report crossovers and losses. If the
+  model, lifting or measured cost gate fails, take the result to the
+  release owner before changing coverage.
+
+* Ownership
+:PROPERTIES:
+:ID: org:01a26e2f-f79e-76c1-9e84-d7fe5935fdab
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+The [[file:../C1479/examples.org::*7 · Did pooling five calibration labs erase a singularity?][worked case]] and [[file:../C1480/release.org::*Gaussian skewness, rare events and arithmetic][release map]] give the context.
+Opus owns software and demonstration decisions. Tavis controls publication.
+No delivery date or implementation is implied.
