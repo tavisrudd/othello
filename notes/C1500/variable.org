@@ -1,0 +1,223 @@
+#+title: C1500 · Concentrating the extra bits on selected queries
+#+date: 2026-12-13
+
+Private supplement to [[file:proof.org][U and V]]. No implementation or priority claim.
+The three new steps are a polynomial with small weighted values,
+its use in the trace obstruction, and the sum over requested bits.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26ecb-3805-71e4-862e-c73f59562fa7
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Keep the unrestricted positive laws, adversarial replies and
+deterministic strategies of the main proof. Now take ε=2^(−P) for
+integer P≥2. At each query the strategy chooses both its positive
+setting and an integer p_j≥1, possibly using all previous replies.
+The relative error allowance is 2^(−p_j). Charge p_j bits, with no
+charge for setting precision or computation. The strategy must stop
+on every transcript. We study its worst-case total charge.
+
+On the reference branch y(s)=1/√s, retain only queries with p_j≥P.
+Let M be their count including repetitions. Write
+\[
+ N=RP\log(2)/\pi^2,\quad n=\lfloor N/2\rfloor,\quad d=2n+1,
+ \quad r=M-d,\quad B=\sum_{\rm retained}(p_j-P).
+\]
+Then M≥d and, with an absolute constant C,
+\[
+ \frac B d \ \ge\
+ \log_2\left(1+\log^+\frac d{r+1}\right)-C.                  \tag{2}
+\]
+As usual log⁺ x=max(0,log x). This lower bound concerns the whole
+bill above P on the retained queries. The strategy need impose no
+common cap on their individual precisions.
+
+Two consequences follow as R,P grow independently.
+
+1. Under a count cap floor((1+δ)N) with
+   200(1/R+1/(P log 2))≤δ≤1, the least worst-case sum of
+   (p_j−P)⁺, divided by N, equals
+   \[
+                    \log_2(1+\log(1/\delta))+O(1).
+   \]
+   Hence concentrating the extra bits on a few readings cannot
+   improve this price by more than a bounded amount per leading
+   query.
+2. With no count cap, let S be the infimum of worst-case total
+   charges. For absolute constants C₁,C₂,
+   \[
+    P+\log_2(1+\log P)-C_1
+    \ \le\ S/N\ \le\
+    P+\log_2(1+\log P)+C_2(1+P/R).
+   \]
+   In particular the estimate is sharp to a bounded additive charge
+   per leading query for R≥P. The upper bounds use a common precision
+   on fixed settings.
+
+* W1 · Weighted evaluation on one branch
+:PROPERTIES:
+:ID: org:01a26ecb-3805-71e4-862e-c73ec5f865d5
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+For every real trigonometric polynomial f of degree at most n,
+\[
+   \|f\|_\infty \le \max_{1\le j\le M} A_j |f(\theta_j)|,\qquad
+   A_j=2^{p_j-P}+\varepsilon,\qquad
+   \theta_j=\frac{2\pi}R\log(s_j/g_0).                       \tag{3}
+\]
+Indeed, apply V2 first with all queries. For a unit polynomial
+violating (3) strictly, choose a>ε sufficiently close to ε to have
+a cosh(2π²n/R)<1 and a|f(θ_j)|≤1/(1+2^{p_j}) simultaneously on
+the finite branch. This is possible also on discarded queries
+since 2^(p_j−P)+ε≤1/2+ε<1 there. The two laws in V2 keep every
+reply admissible. The adaptive choices of p_j are therefore the
+same on both laws, giving the same contradiction at a maximum.
+This argument also rules out an empty retained list. Injectivity
+in (3) gives M≥d.
+
+At any finite list of test angles u_l, (3) supplies a real matrix T
+with rows of absolute sum at most one and
+\[
+ T\,{\rm diag}(A_j)\, v_a=e_a \qquad(-n\le a\le n),
+ \quad (v_a)_j=e^{ia\theta_j},\quad (e_a)_l=e^{iau_l}.
+\]
+Extend evaluation on the weighted real sample vectors by Hahn–Banach
+and then complexify as in V3. The matrix depends on the test list.
+
+* W2 · Making the weighted values small
+:PROPERTIES:
+:ID: org:01a26ecb-3805-71e4-862e-c73d3a9644ae
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Assume r+1≤d/16, since otherwise (2) follows by enlarging C.
+Set h=ceil(√(d(r+1))) and k=d−h. Thus d≥16, h≤n and k≥d/2.
+We claim there is a polynomial Q of degree at most k−1 with
+Q(0)=1 such that
+\[
+ D=\max_j A_j |Q(e^{-i\theta_j})|
+   \ \le\ \sqrt{d/k}
+       \left[(M/d)^{d/2}(d/h)^{h/2}\prod_j A_j\right]^{1/k}.
+                                                               \tag{4}
+\]
+
+Form the M by d matrix X with ordered columns
+diag(A_j)v_{n−l}/√d for 0≤l<d. At d equally spaced test angles
+T X is unitary. Factor X=U G with orthonormal columns in U and
+upper triangular G with positive diagonal ρ_l. In particular
+T U=(T X)G^{-1}. By Cauchy–Binet,
+\[
+ \prod_{l<d}\rho_l\le(M/d)^{d/2}\prod_j A_j .
+\]
+In fact each squared d-row minor is multiplied by at most
+(∏ A_j)² when introducing the weights, since all A_j≥1.
+Before weighting, each column norm is √(M/d), giving the volume
+bound by Hadamard.
+
+We also need a lower bound on the product of the last h pivots.
+The Frobenius norm of G^{-1} is at most √d, as T has d rows of
+Euclidean norm at most one. Its last h by h principal block has
+absolute determinant at most (d/h)^(h/2) by the arithmetic-geometric
+mean bound on its squared singular values. Triangularity therefore
+gives ∏_{k≤l<d} ρ_l ≥ (h/d)^(h/2).
+
+Column l of U is the vector with entries
+\[
+ \frac{A_j e^{in\theta_j}}{\sqrt d\,\rho_l}
+                  Q_l(e^{-i\theta_j})
+\]
+where Q_l is monic of degree l, by triangular elimination.
+Reverse and conjugate the coefficients of Q_l, using degree l,
+to get a polynomial R_l with constant term one and identical
+modulus on the unit circle. Every row of U has squared norm at
+most one. Thus for each j
+\[
+        \sum_{l<k}\rho_l^{-2} A_j^2 |R_l(e^{-i\theta_j})|^2
+                 \le d .
+\]
+Take Q to be the weighted mean of these R_l with weights ρ_l^{-2}.
+By Cauchy–Schwarz and the arithmetic-geometric mean inequality
+\[
+     D\le\sqrt{\frac d{\sum_{l<k}\rho_l^{-2}}}
+        \le \sqrt{d/k}\left(\prod_{l<k}\rho_l\right)^{1/k}.
+\]
+The two volume bounds prove (4). Since M≤2d, k≥d/2,
+(h/d)log(d/h)≤1 and log A_j≤(p_j−P)log 2+ε, we obtain
+\[
+                         \log_2 D \le B/k+O(1).               \tag{5}
+\]
+
+* W3 · Shifting the trace test
+:PROPERTIES:
+:ID: org:01a26ecb-3805-71e4-862e-c73c1ac8705b
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+Now choose J=4n+1 equally spaced test angles, taking their normalized
+Euclidean inner product as in V3. Use the matrix
+\[
+         Z=T\,{\rm diag}\big(A_j Q(e^{-i\theta_j})\big)
+\]
+whose absolute row sums are at most D. Write λ_a for the coefficient
+of e_a in Z v_a. For r<j≤h,
+\[
+                       \lambda_{n-j}=1 .
+\]
+Indeed multiplication by Q shifts frequencies down by at most k−1.
+The smallest frequency is n−h−(k−1)=−n. Thus T reproduces the
+whole product from weighted samples and its coefficient at n−j
+is Q(0). This is why the multiplier has only downward shifts.
+
+Project Z v_{n+j}, r<j≤h, onto the Fourier coordinates n+j in this
+same range. The resulting square matrix has rank at most r. Its
+columns lie in the projection of im T, which contains the full low
+space before projection by W1. This point uses T, since Z need
+not reproduce the full low space. The high coordinates are distinct
+and orthogonal to the low space, and every column norm is at most D.
+Exactly the trace argument of V3, valid also for complex row entries,
+yields
+\[
+ \left|\sum_{j=r+1}^h \lambda_{n+j}/j\right|\le D,\qquad
+ \left|\sum_{j=r+1}^h (\lambda_{n-j}-\lambda_{n+j})/j\right|
+                       \le 2(1+\pi)D.
+\]
+The first inequality uses the rank bound after column weighting
+by 1/j, the second the uniform bound on the corresponding sine sum.
+Put x=d/(r+1)≥16. Then
+\[
+ \tfrac12\log x\le\log((h+1)/(r+1))\le(2\pi+3)D.
+\]
+Combining with (5) gives B/k≥log₂(1+log x)−O(1). Since
+h/d≤2/√x and log₂(1+log x)/√x is bounded for x≥16,
+multiplication by k/d proves (2).
+
+* Consequences for charges
+:PROPERTIES:
+:ID: org:01a26ecb-3805-71e4-862e-c73b8bb4082f
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+In part 1, r+1≤δN+2 and d=N+O(1) with δN bounded below.
+Thus (2) gives the claimed lower bound. In replacing d by N
+the rounding loss is bounded since log(1/δ)≤log N+O(1).
+For the upper bound use U with δ/2 as in the main proof.
+Its common extra precision is log₂(1+log(1/δ))+O(1).
+Multiplying by a count ratio at most 1+δ costs only O(1) more.
+
+For part 2 the reference branch costs at least dP+rP+B.
+If r+1>d/√P then (r+1)P/d>√P. The rounding term P/d is
+bounded for large R,P. Otherwise log(d/(r+1))≥(log P)/2,
+and (2) suffices. Replacing d by N again costs only O(1)
+per leading query since P/N=π²/(R log 2). For the upper bound
+take δ=1/P in U. This gives a count ratio 1+O(1/R+1/P)
+or less, and P+log₂(1+log P)+O(1) bits suffice at each query.
+
+Part 1 prices positive extras under a count cap. Part 2 also
+charges the baseline P on retained queries, under a free choice
+of count. The distinction matters for R small compared with P.
+The fixed-precision endpoint lower bound of V1 uses every query.
+It does not directly supply an endpoint charge on retained queries
+when the precisions differ. All claims above use only W1–W3 and U.
