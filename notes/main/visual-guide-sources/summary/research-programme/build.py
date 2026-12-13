@@ -10,7 +10,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("action", choices=("check", "update"))
 args = parser.parse_args()
 url = "https://github.com/tavisrudd/math-papers-summary"
-count = 4
+count = 8
 with tempfile.TemporaryDirectory() as work:
     tmp = Path(work)
     for _ in range(2):
