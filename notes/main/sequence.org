@@ -13,7 +13,8 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
    choose a deletion and see which final token makes it irreversible.
    Then test repeated queries on a million-record retrieval audit.
    Keep [[file:../C1492/visual_proof/signs.pdf][the missing-label experiment]] first for statistical reconstruction.
-   These are proposed leads pending accuracy, cost and workload checks.
+   For RF, [[file:../C1501/opus.org][hide a third path for five readings]] and reveal it with
+   the sixth. These leads need accuracy, cost and workload checks.
    [[file:../C1479/index.org][The original briefs]] still supply the 64 slots across 4,096
    collections, the paired decision and the five-path RF emulator.
    Tavis authorized private development after the briefs. Follow the
@@ -80,8 +81,13 @@ The numbers in the two repositories have separate meanings.
     [[file:../C1498/index.org][C1498 · digit extraction and resummation]] to C1685 and
     [[file:../C1499/index.org][C1499 · allocation certificate size]] to C1689. Inspect
     [[file:../C1480/reading.org][the proof and review map]] before picking up an item.
-    [[file:../C1500/index.org][C1500]] asks how much extra input precision is necessary
-    at the sharp leading sample count in C1497.
+    [[file:../C1500/index.org][C1500]] prices relative precision in the positive-law model,
+    including adaptive choices. [[file:../C1500/visual_proof/precision.pdf][Nine plates]] · [[file:../C1500/endpoint.org][endpoint costs]].
+
+11. [[file:../C1501/index.org][C1501 · radial inverse with unknown noise]] maps to Ergodis
+    [[file:~/src/ergodis-private/notes/C1694/index.org][C1694]]. Read [[file:../C1501/visual_proof/radial.pdf][the interior ambiguity]] before the [[file:../C1501/inverse.org][algorithm]].
+    [[file:../C1502/index.org][C1502]] checks the local projective decoder and successive
+    lifts for Ergodis C1688 separately from the wider C1444 programme.
 
 For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
 [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].

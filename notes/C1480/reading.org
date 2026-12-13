@@ -13,6 +13,7 @@ implementation and measurements. These private notes establish no timings.
 :END:
 
 1. [[file:../C1494/2026-12-13-seven.org][C1494 · irreversible eviction]] · [[file:../C1494/fable-seven.org][seven-token proof review]] · [[file:../C1494/opus.org][Ergodis C1693 examples]].
+   [[file:../C1494/visual_proof/eviction.pdf][Seven-plate proof]] · [[file:../C1494/astra-guide.org][reader report]].
    Read the [[file:../C1494/2026-12-13-support.org][offline bound]], [[file:../C1494/2026-12-13-eviction.org][online lower bound]], [[file:../C1494/2026-12-13-two-endings.org][variants]] and
    [[file:../C1494/2026-12-13-construction.org][one-pass upper bound]] in that order. [[file:../C1494/astra-construction.org][Precision review]].
    Keep [[file:../C1494/compression.org][the earlier certificate]] on C1680. The [[file:../C1494/2026-12-13-ratio.org][degree ratio]] is separate.
@@ -38,7 +39,7 @@ implementation and measurements. These private notes establish no timings.
 
 7. [[file:../C1497/visual_proof/recovery.pdf][C1497 · positive laws]]. The [[file:../C1497/adaptive.org][common transcript]] and [[file:../C1497/log-grid.org][leading constant]]
    have a [[file:../C1497/fable-adaptive.org][separate review]]. The lower bound concerns a class of measures.
-   See [[file:../C1497/stability.org][relative input precision]], [[file:../C1497/astra-stability.org][verification]] and [[file:../C1500/index.org][the additive gap]].
+   See [[file:../C1497/stability.org][relative input precision]], [[file:../C1497/astra-stability.org][verification]] and [[file:../C1500/visual_proof/precision.pdf][C1500 on the precision cost]].
    Limit fixed-input claims to the corresponding [[file:../C1497/proof.org][proof sections]].
 8. [[file:../C1498/visual_proof/recovery.pdf][C1498 · positive quadrature]]. Distinguish the [[file:../C1498/sharp.org][exact logarithmic rate]]
    from the moment enclosure on the last plate. The same card also
@@ -46,6 +47,13 @@ implementation and measurements. These private notes establish no timings.
    deterministic states refer to the same specific sequence modulo eight.
 9. [[file:../C1499/2026-12-13-report.org][C1499 · allocation payload]]. Keep the [[file:../C1499/proof.org][size bound]] and [[file:../C1499/astra-review.org][review]]
    with the implementation decision. Actual workload costs remain open.
+
+10. [[file:../C1500/proof.org][C1500 · common precision]] · [[file:../C1500/variable.org][adaptive precision]] · [[file:../C1500/endpoint.org][endpoint price]].
+    [[file:../C1500/control.org][Ergodis C1684 control]]. Count requested relative bits separately
+    from real arithmetic, representation and elapsed time.
+11. [[file:../C1501/visual_proof/radial.pdf][C1501 · three paths]] · [[file:../C1501/lower.org][ambiguity]] · [[file:../C1501/upper.org][sharp count through seven paths]]
+    · [[file:../C1501/uniform.org][arbitrary path count]] · [[file:../C1501/inverse.org][exact candidate list]]. Ergodis C1694 uses
+    a [[file:../C1501/opus.org][different exact pair]] from the local fold in the guide.
 
 * Additional visual proofs by question
 :PROPERTIES:
