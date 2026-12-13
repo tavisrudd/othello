@@ -1,0 +1,201 @@
+#+title: C1514 · From critical restrictions to eventual periodicity of the rank threshold
+#+date: 2026-12-13
+
+Private post-export proof for [[file:index.org][surviving-block-loss]]. Fix $q$ and
+$b\ge2$. Write $m=2N_b-1$, $\rho=2b/m$, $N_i=(q^i-1)/(q-1)$.
+Call a family of nonzero spaces of dimension at most $b$ a shared
+cover of a $t$-space if it covers all points and each member meets
+another on points. Cost is total dimension. Let $C(t)$ be its
+minimum cost and $R(t)$ the least rank of a minimal robust list
+with $\tau=t$. For sufficiently large $t$ we prove
+\[
+                   R(t)=C(t)-t.
+\]
+This also gives the least rank forcing width at least $t$ in
+some order or in every order. The defect $R(t)+t-\rho N_t$
+is eventually periodic with least period the smallest positive
+$L$ with $m\mid N_L$. The constants may be enormous. This is
+an existence result, not a finite classification of the offsets.
+
+* Inputs and reductions
+:PROPERTIES:
+:ID: org:01a271d2-61ab-74d8-a29a-6f8944cfe9a6
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+Use [[file:../../papers/surviving-block-loss/paths.tex][the support lemma]] and [[file:../../papers/surviving-block-loss/bound.tex][the shared-point charge]]
+at manuscript revision 429cedb18. With the paired partitions
+and lift in [[file:tiles.org][the companion partition proof]], for a constant $D$
+depending only on $q,b$ we have
+\[
+ \rho N_t\le R(t)+t\le C(t)\le \rho N_t+D\qquad(t>b).
+\]
+Indeed any shared cover gives a minimal robust list by the quotient
+construction. Omitting one member still leaves every point outside
+a proper subspace covered, hence leaves a spanning family. The
+constant follows by lifting a fixed seed per residue and absorbing
+the finitely many small cases. The rest of the reduction needs
+only this constant, not the character construction itself.
+
+Take a minimizing list, put $r=R(t)$ and choose the minimal
+restriction $H$ of dimension $h$ still requiring $t$ coordinates.
+Write $T_i=S_i\cap H$. They span $H$ and $h\ge t$. Any nonzero
+form on $H$ is nonzero on at least $q^{t-1}$ distinct represented points.
+We first show $h=t+O(1)$ and then $h=t$.
+
+* A bounded excess of dimensions
+:PROPERTIES:
+:ID: org:01a271d2-61ab-74d8-a29a-6f88d0d5ffbc
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+For any span $A$ of whole restricted blocks, let $d$ be its
+codimension. The distinct represented points outside $A$, projected
+to $H/A$ with multiplicities, number $n$ with
+\[
+                   n\le (r+d)/\rho .
+\]
+Indeed blocks contained in $A$ have total dimension at least
+$\dim A$, the addition kernel on restrictions has dimension at
+most $r$, and each remaining dimension contributes at most
+$1/\rho$ outside points after splitting shared weights. Full
+blocks retain a mate on their shared point or lose that point
+inside $A$. Smaller blocks obey the same rate. Every nonzero
+form on the quotient is nonzero on at least $q^{t-1}$ entries.
+
+Fix a large positive integer $J$. If $h\ge t+J$, adjoin whole
+blocks to $A$ until $t+J\le d\le t+J+b-1$, stopping just before
+crossing the lower endpoint. Then $n\le N_t+(D+J+b)/\rho$.
+Replace each entry by its $q-1$ nonzero vectors with multiplicity
+and write $B=(q-1)n$. For a uniform linear form $f$ on the
+quotient and any nontrivial additive character $\psi$ of the field,
+put $Z=\sum_v\psi(f(v))$ over these vectors. Each point contributes
+$q-1$ or $-1$, so $Z$ is real. By orthogonality
+\[
+ \mathbb E Z=0,\quad \mathbb E Z^2\ge B,\quad \mathbb E Z^3\ge0.
+\]
+The moments count zero-sum tuples, including opposite pairs.
+For $f\ne0$, $Z\le B-q^t\le M$ with
+$M=1+(q-1)(D+J+b)/\rho$. At zero $Z=B$. Put $a=B/(M+1)$.
+For large $t$, $2a>M$ since $B\ge(q-1)q^{t-1}$. Thus
+\[
+ (2a-M)B-Ma^2
+ \le \mathbb E[(Z-M)(Z+a)^2]\le 4B^3/q^d.
+\]
+The left side is at least $B^2/(M+1)-MB$, hence at least
+$B^2/(2(M+1))$ for large $t$. The right side is at most
+$8B^2q^{-J}$ since $B\le2q^t$. Choose $J$ first with
+$q^J>16(M+1)$, possible by linear growth of $M$. Contradiction.
+Hence $t\le h<t+J$.
+
+* Almost every fiber is single and forces linearity
+:PROPERTIES:
+:ID: org:01a271d2-61ab-74d8-a29a-6f8776126a53
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+Choose a map $\pi:H\to V=\mathbb F_q^t$ witnessing $\tau=t$.
+It is onto and injective on each $T_i$. Their images cover every
+point of $V$, or projection from an omitted point would save one
+coordinate. With $A=0$ the preceding bound gives at most
+$N_t+(D+J)/\rho$ distinct points upstairs. Thus only boundedly
+many projective points downstairs have more than one lift among
+the represented points. Call these bad. The total number of
+distinct lifts above bad points is also bounded.
+
+Off the union $B_0$ of the bad vector lines and zero, write $s(x)$
+for the unique represented vector over $x$. This section is
+homogeneous. On every two-space $P$ avoiding bad points it is
+linear after setting $s(0)=0$. To prove this choose any linear
+splitting $H=V\oplus K$ with $K=\ker\pi$. For each scalar form
+$\lambda$ on $K$ consider the $q+1$ constraints on $\ell\in P^*$
+\[
+                   \ell(x)=\lambda(s(x)-x)
+\]
+indexed by the projective points of $P$. They cover $P^*$.
+Otherwise the subspace of pairs $(x,k)$ with $x\in P$ and
+$\lambda(k)=\ell(x)$ has dimension at least $\dim K+1$ and
+avoids all represented nonzero vectors, impossible by minimal
+coordinate count. These affine lines have distinct directions.
+To cover the plane they must concur. After the first line each
+must add exactly $q-1$ points, so all pass through the intersection
+of the first two. Thus each scalar coordinate is linear on $P$.
+
+Here is a direct extension argument. For any $x\in V$ choose
+$y,y+x$ outside $B_0$. The difference $s(y+x)-s(y)$ is
+independent of this choice. Given two choices $y,z$, choose
+$w$ so that for each $v=y,z$ both pairs
+$(v,w-v)$ and $(v+x,w-v)$ span two-spaces avoiding bad points.
+Indeed the forbidden $w-v$ lie in the union of the lines spanned
+by the fixed first vector and the planes spanned by it and a bad
+point, a bounded number of vectors. Thus such $w$ exists for large
+$t$. Linearity on these planes makes both differences equal to
+$s(w+x)-s(w)$. Define $L(x)$ by that common difference.
+Telescoping along $y,y+x,y+x+x'$ outside $B_0$ proves additivity.
+Scaling witnesses proves homogeneity. For good $x$ choose $y$
+spanning a clean plane with it, proving $L(x)=s(x)$.
+
+Consequently the image of the linear section $L$ contains all
+but boundedly many represented points. If $h>t$ a nonzero form
+annihilates that image, contradicting the support lower bound
+$q^{t-1}$. This proves $h=t$.
+
+* Repairing lost intersections without increasing the budget
+:PROPERTIES:
+:ID: org:01a271d2-61ab-74d8-a29a-6f86f80a9d29
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+The nonzero $T_i$ now cover $H$. Call one orphaned if it meets
+no other restricted block on points. Such a block has dimension
+below $b$, since every full block retains a shared point.
+Take a maximal matching among orphans using intersections of
+the original $S_i$ as edges. For each matched pair enlarge one
+restricted block by a point of the other. For each unmatched
+orphan add a singleton copy of any one of its points. This
+repairs all orphans with one extra dimension per operation.
+
+To pay for an operation use a two-term addition relation on the
+original blocks. For a matched pair use a shared nonzero vector.
+For an unmatched orphan choose any original mate. It cannot be
+another unmatched orphan. Each chosen shared vector lies outside
+$H$. The relations are independent modulo the restricted addition
+kernel. Inspect the coordinates of the unmatched orphans first,
+then one coordinate of each disjoint pair. Thus the number of
+operations is at most $r-(\sum_i\dim T_i-t)$. The resulting
+shared cover costs at most $r+t$. This proves the asserted equality.
+
+* Consequences for width
+:PROPERTIES:
+:ID: org:01a271d2-61aa-7477-8d8d-46c3f30c5216
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+For large $t$, the lower bound at $t+1$ exceeds the upper bound
+at $t$ since $\rho q^t-1>D$. Thus minimizing over $\tau\ge t$
+does not reduce the rank. At $\tau\ge b+2$ the transport theorem
+gives width $\tau$ in every order. Rank padding preserves the
+lower examples. The eventual defect and its least period now
+transfer from shared covers.
+
+* Imported result check · 13 December
+:PROPERTIES:
+:ID: org:01a271d2-c50f-753d-b308-d5c25a5fb673
+:ADDED: [2026-12-13 Sun 16:52]
+:END:
+
+One partial read. Arthur Fernandes Papa Pereira, [[https://www.mat.ufmg.br/posgrad/wp-content/uploads/TesesDissertacoes/Tese237.pdf#page=16][Algebraic and
+Combinatorial Problems in Finite Groups and Fields]], UFMG thesis,
+2025, title and Proposition 2.3.2, page 16, attributing Theorem
+5.41 to reference 28. Verified the statement via web text at lines
+357–361. For a multiplicative character of order $m>1$ on the
+field of size $Q$ and a positive-degree monic polynomial that is
+not an $m$-th power, the complete sum has magnitude at most
+$(e-1)\sqrt Q$, with $e$ the number of distinct roots in the
+splitting field. Use the character extended by zero at zero.
+Each nonconstant product in the partition proof has a linear
+factor with positive exponent below $m$, hence qualifies even
+for composite $m$. Counting degree instead is conservative.
+The shifts omitted from the summation cost at most their count.
+No absence claim or survey of related constructions. Check the
+primary edition and related design literature before paper use.
