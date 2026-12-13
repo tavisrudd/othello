@@ -1,0 +1,198 @@
+#+title: C1499 | Exact suffix tables and the cost of emitting them
+#+date: 2026-12-13
+
+* Disposition and evidence
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-fab4e4ff3470
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+Keep the result as a private engineering lemma and regression controls.
+There is a genuine simultaneous extremal statement for coarse summaries.
+Its elementary proof and the absence of representative payload refusals
+in this evidence give little reason for a standalone paper. No survey,
+priority verdict, benchmark, solver change or admission proposal.
+
+[[file:proof.org][Proof and source locators]] at f19015d65, reviewed independently in
+[[file:astra-review.org][Astra's report]] at 368b8529f. The referee checked the frozen Ergodis
+35b928b37fbfeb8ff5ddfdefaa709a5fc3fcabbf source and both examples.
+The recommendation accepts the private result with minor clarifications.
+The subsequent proof revision clarifies the grid versus preparation
+quantifiers, defines F locally, and gives the bonus score range.
+All three minor points are accepted. A discarded unit load suffices,
+other coprime loads work, the empty construction alone fixes g=1 in
+the zero-span argument, and saturation implies enough span by interval
+coverage in that construction. The examples T=3 with a discarded 2,
+M=2 with only a zero-score 2, and the two unit loads on a grid through
+3 check these distinctions. The proof and disposition use no external
+theorem. New control calculations below are private hand deductions
+after review. They have no empirical or independent replay status.
+
+* To Opus · Ergodis C1689 and C1668
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-fab3e72c0fde
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+The relevant comparison is against cheap corrections. The 8-family
+control in proof.org passes even after replacing only the terminal
+layer by a single record. Conversely the 238-family control cannot
+fit the exact payload regardless of estimate. Both fit dense workspace.
+Use the same pinned formulas below. All payload sizes exclude 88 bytes
+of framing. The cap is 268435456 bytes.
+
+** Referee's intermediate control
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-fab2490e17a1
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+One unit then fourteen loads of 30000, each scoring (1,0,0,0), with
+M=b=408999, gives C=409000 and workspace 655·409000+840=267895840.
+All options survive. The word count is ≤ 15·409000·5.
+The terminal correction still costs 196+44·6135001=269940240.
+The product sum is 65535, hence 2883736 bytes. But the span bound
+already works. The final a equal items for a=0 through 13 give
+sum(30000a+1)=2730014, and two more rows add 818000, giving
+196+44·3548014=156112812 bytes. Even replacing just the last two
+rows by 1 and 2 gives 196+44·(14·409000+3)=251944328.
+For exact changes those a give 105 records together. At most 13
+heavy items fit, so the next row has 14 records, then the root 15
+including the unit item. All increments occur at the cheapest load
+for each cardinality. Total 134 records and 6092 payload bytes.
+
+** A four-priority control that separates more baselines
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-fab1bc3cfcd9
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+For 64 tensors prepay the cheapest modes, leaving M=b=98999 bytes.
+In order, let upgrades cost 1,2,...,62,49999,50000 extra bytes.
+Each upgrades an independent symmetric ±1 residual in a fixed direction
+to zero. These are synthetic laws and prices. The first four even
+cumulants of a baseline are (1,−2,16,−272). Indeed its log moment
+generating function is log cosh x, whose derivative y has y'=1−y²,
+y(0)=0. Comparing coefficients gives x−x³/3+2x⁵/15−17x⁷/315
+through degree seven. Multiply each coefficient by its degree factorial.
+Replacing that law by zero therefore gains (1,−2,16,−272) in negated
+cumulant priorities. The joint moment generating function factors, so
+these gains add. For this control the first coordinate alone ranks
+cardinalities. It tests payload pressure, never higher-moment benefit.
+
+All upgrades survive, g=1, C=99000, nC=6336000. The load sum is
+1953+99999=101952. Word updates are 5·(6336000−101952)=31170240.
+Workspace is (65·40+64)·99000+64·56=263739584. Here f=588 and r=44.
+Suffix lengths include length zero.
+
+| Estimate | Records | Payload bytes |
+|----------+---------+---------------|
+| All cells | 65·99000 | 283140588 |
+| Terminal only | 64·99000+1 | 278784632 |
+| Three final rows counted exactly | 62·99000+5 | 270072808 |
+| Four final rows by product | 61·99000+15 | 265717248 |
+| Full capped product | 48·99000+131071 | 214855712 |
+| Exact recurrence | 2082 | 92196 |
+
+The pair of largest loads already exceeds M, so all suffixes of length
+at least two saturate span. The span bound therefore costs
+588+44·(63·99000+50001+1)=276628676. For the exact recurrence the
+terminal and singleton contribute 1 and 2. Every length L from 2 to 64
+can take all but the heaviest (even 1953+49999 fits) and cannot take
+both heavy items. Its L records correspond to cardinalities 0 to L−1,
+each first reached by taking the lightest items. Hence 3+sum L=2082.
+The full product sums powers of two through 2^16 before saturation.
+
+** Test and stop
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-fab043f5de5c
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+Use admitted small cases with the unchanged emitter and independent
+enumeration of all choices per suffix and budget. Check the exact
+extended vectors, earliest witness, records including zero, header and
+payload lengths. Include zero-load wins, empty and dominated families,
+equal-score ties, nonunit divisors affected by discarded options, queries
+below M, a binary tail, witness-only refusal and limit equality.
+A single underestimated byte or altered witness invalidates the method.
+A refused request has no observed emission. Keep its predicted size
+distinct from measured sizes.
+
+On representative C1668 traces first exclude other failing limits.
+Compare current, terminal-only, four final rows, span, product and
+combined bounds for the same family order and preparation. Record
+incremental payload-only refusals resolved by each estimate, requested
+and actual bytes when available, scan cost and unchanged dense workspace.
+If no representative requests improve after cheaper controls, keep the
+fixtures and stop. The synthetic examples cannot justify integration.
+Architecture, implementation and validation remain with Opus.
+
+* Proposed brief and visual argument
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-faafe4af76b9
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+Owner C1499, 2026-12-13. Private engineering appendix only if justified
+later. No paper alias, PDF, public destination or approved charter exists.
+The intended reader maintains a certifying multiple-choice knapsack
+solver and knows suffix dynamic programming. Explain to an adjacent
+adapter author once why rows compare the extended score while the
+witness is separate. Open with the 8-family refusal. In proof.org,
+“Change count and inexpensive bounds” gives the reason a change consumes
+a reachable load. “Sharpness” establishes the stronger statement that
+one input can attain every suffix limit at preparation. Present the
+integer grid before the adjustment to realize T. Finish with the
+238-family obstruction. Place byte arithmetic and synthetic controls
+in verification material. Omit training, asymptotic speed, generic
+certificate lower bounds and priority claims.
+
+Calibrate privately against the pinned contract's “Decoding and checking”
+(slack is permitted), “Emission” (the same prepared instance and query
+prefix), and the C1476 separation (label counterfactual sizes). The
+referee inferred this audience and boundary independently. Specialist
+paper calibration remains unperformed. No manuscript or public guide
+is proposed. If reconsidered, obtain that calibration, author approval
+and a fresh assembled-manuscript review. The technical read covers
+only the proof revision above.
+
+Conditional White Atlas plan under notes/visual-proof-design.md.
+No plates rendered. Use an unnumbered cover with an exact example on
+capacities 0 through 5 and two optional families of loads 3 and 1.
+No imported results. Each plate uses the matching proof.org section.
+
+1. Exact example, “Change count”. Give both items unit score. Mark
+   reachable loads 0,1,3,4 with rings and emitted 0,1,4 with solid
+   ticks. Slide the budget from 2 to 3. The earlier lighter choice
+   still wins. A new optimum needs a newly feasible load. Can each
+   reachable load win?
+2. Local argument, “Sharpness”. Give items score equal to load, then
+   translate the final interval {0,1} by 2 and 4 as alternatives
+   within the first family. The three disjoint intervals fill 0 to 5.
+   Show the general gap ≤ h beside the aligned blocks. Distinguish
+   saturation from adjusting a short span. Does a full row fit?
+3. Exact examples, “Two opposite outcomes”. Compare the two exact
+   payloads and dense workspaces against the same cap in bytes, with
+   a separate numeric label for the tiny payload. Mark counterfactual
+   sizes explicitly. One refusal disappears on paper, the other persists.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e92-ea63-72d9-9d7c-faaee1d94bc7
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+- Settled. The sparse refusal understates how cheap a correction can be.
+  The referee's example survives the terminal test but fails to isolate
+  the full scan. The 64-family example survives span and even three exact
+  final rows. Four final product bounds already resolve it.
+- Settled. The large gap between reachable loads and emitted records
+  depends on scores. The bonus construction realizes every reachable
+  load and the clipped digits make the product simultaneously sharp
+  across suffixes at preparation. No unexplained mathematical remainder
+  in the stated bounds.
+- Open engineering question for Ergodis C1689. Are there representative
+  payload-only refusals left after cheap corrections that a full scan
+  resolves? This needs actual trace comparisons and costs. The proof
+  cannot answer it. No incidental discovery or new task arose.

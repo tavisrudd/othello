@@ -55,3 +55,13 @@ Obtain an independent mathematical review for proof results. Record
 evidence, limits and disposition. For a paper candidate propose a
 calibrated charter and visual argument. Give Opus a concrete example,
 controls and a reason to stop if the use case fails.
+
+* Private evidence
+:PROPERTIES:
+:ID: org:01a26e92-ea44-7387-988e-568cebdf18be
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+- [[file:proof.org][Proof and source accounting]] · [[file:astra-review.org][Independent referee report]]
+- [[file:2026-12-13-report.org][Disposition, Opus controls, proposed brief, visual plan and mystery ledger]]
+- Keep as private engineering evidence. No public draft or change to admission.

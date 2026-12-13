@@ -5,6 +5,10 @@ Private proof record. These are deductions from fixed formulas. No run,
 change to admission, or assertion about actual traces is involved.
 
 * Object and source
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51d3cf56c52a
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 Use Ergodis 35b928b37fbfeb8ff5ddfdefaa709a5fc3fcabbf in ~/src/ergodis.
 See src/allocation_surface/score_axis.rs (kept, admit, advance,
@@ -41,6 +45,10 @@ use the next layer too. T covers every relevant budget after clipping,
 because no retained selection weighs more than S_0.
 
 * Change count and inexpensive bounds
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51d22cfc0a1a
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 The emitter compares the entire vector at each t through q with the
 preceding vector, writing t=0 unconditionally, even in the terminal
@@ -59,7 +67,8 @@ D_i for distinct positive retained scaled loads, m_i = |D_i|. Put
   H_j(z) = product over i ≥ j of (1 + sum over d in D_i of z^d).
 
 Let A count the nonzero coefficients through degree q and L their sum.
-Define F_j as in C1476, including free options and multiplicities.
+Define F_j by the same product with the inner sum over every retained
+option, including free options and multiplicities, as in C1476.
 Coefficientwise H_j ≤ F_j by positivity. Thus
 
   B_j(q) ≤ A ≤ min(q+1, S_j+1, L),
@@ -98,12 +107,23 @@ before addition. Only form f+r total for totals ≤ N. A cap on the
 estimate says nothing about whether the actual payload is too large.
 
 * Sharpness
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51d1b8e4a29d
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
+
+First fix an integer grid, independently of preparation. A construction
+can attain the capped product at every prefix on that grid. To realize
+the same top T under the builder's span and divisor rules, we may have
+to give up some shorter prefixes. The preparation claim is simultaneous
+attainment at q=T across all suffixes.
 
 For fixed retained loads, assign every positive option score equal to
 its scaled load in the first component and zero elsewhere. To preserve
 retained free options, instead give every retained option first score
 (n+1)d+1. At a higher integer load the gain n+1 outweighs any change
-in number of options. Retained loads within a family are distinct,
+in number of options. Under the contract even n((n+1)(2^32−1)+1)
+is below 2^57, so this bonus fits. Retained loads within a family are distinct,
 so no retained option dominates another. Work directly on the retained
 families in scaled units (or on the original grid keeping g fixed).
 Every reachable capacity then changes the optimum, simultaneously for
@@ -131,19 +151,29 @@ nonnegative. For m=0 nothing changes. Starting at h=1 proves by induction
   B_j(q) = min(q+1, product over i ≥ j of (1+m_i))
 
 for every suffix and q≤T on the grid. The rightmost positive family
-includes 1, hence g=1. To realize the specified *prepared* T one also
-needs product ≥ C or a span of at least T. If product < C and the
+includes 1, hence g=1. To realize the specified *prepared* T one needs
+span ≥ T. When the product reaches C this construction covers T, so
+its span suffices. An arbitrary instance with that product could miss
+T (two unit loads with T=3 on the chosen grid). If product < C and the
 construction has smaller span, raise the largest load of the leftmost
-nonempty family by the span deficit. Its translated block remains
+nonempty family by the span deficit. This raises the load to at most T
+because the old span includes that load. Its translated block remains
 disjoint, now ending at T. This preserves equality at q=T for every
 suffix but can lose prefix equality. In this last adjustment a sole
-positive option with T>1 needs a discarded eligible load 1 (zero score)
-to fix the divisor. A prepared specification of that kind already
-requires an additional input option. The all-zero case has T=0, g=1
-and n+1 records. Thus the preparation total is sharp in all feasible
+positive option with T>1 needs another eligible load to fix the divisor.
+A discarded zero-score load 1 suffices (2 also works for T=3).
+A prepared specification of that kind already requires an additional
+input option. If all m_i vanish, T=0 and there are n+1 records.
+The constructed empty families have g=1. Other inputs can give g>1,
+as when M=2 and the sole input is a zero-score load 2.
+Thus the preparation total is sharp in all feasible
 cases. Prefix equality above concerns the unchanged grid construction.
 
 * Representation and numerical limits
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51d0dcd3fa6b
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 Write K for the number of retained options, W=k+1. The source charges
 
@@ -170,8 +200,16 @@ K < 2^20, so K C W < 2^55 and the load sums fit u64. Use the source's
 checked conversions and products for platform-sized lengths.
 
 * Two opposite outcomes
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51cf89ecb459
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 ** C1476, eight families
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51ce49f372e0
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 Take M=b=699999, k=4 and loads 699999, 1 and six copies of 100000,
 one per family in that order, each scoring (1,0,0,0). All survive.
@@ -189,6 +227,10 @@ payload 2076, artifact 2164. These are counterfactual sizes under
 the exact recurrence, since the pinned source refuses preparation.
 
 ** Dense rows can exhaust the payload even after perfect counting
+:PROPERTIES:
+:ID: org:01a26e92-ea57-71ef-9c8e-51cd603f038a
+:ADDED: [2026-12-13 Sun 01:44]
+:END:
 
 Take k=1, M=b=65535, n=238. Give the rightmost 16 families, from
 right to left, loads 1,2,4,...,32768. Give each earlier family load 1.
