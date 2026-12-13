@@ -100,6 +100,37 @@ of u,v divisible by seven. Then the right side of the descent
 equation has valuation one. Both dual images are trivial and
 both ranks vanish.
 
+* How many independent rows can one prescribe?
+:PROPERTIES:
+:ID: org:01a26d87-9b0b-7086-b294-4bb366228aba
+:ADDED: [2026-12-12 Sat 20:52]
+:END:
+
+On the n fixed rational marks join two if their ratio is one of the
+three above. Let \(\nu\) be the maximum number of disjoint edges.
+Then the largest dimension of a code with cofinite maximal degree
+(allowing the zero code) is exactly
+\[
+ r_{\max}=n-\lceil\log_2(n-\nu+1)\rceil.
+\]
+Indeed a parity-check matrix has no zero column by the first condition.
+Equal columns must correspond to adjacent marks by the second. Since
+edges join opposite signs, three columns cannot coincide. The repeated
+pairs form a matching, so we need at least \(n-\nu\) distinct nonzero
+columns. Conversely choose a maximum matching and give each pair and
+each remaining singleton its own nonzero column, including a basis
+among these columns. Its kernel attains the bound.
+
+For positive marks \(r_{\max}=n-\lceil\log_2(n+1)\rceil\). The
+seven-mark Hamming example is optimal. For seven marks of arbitrary
+sign the same bound holds since even three pairs leave four distinct
+columns. For six marks three opposite pairs suffice to raise the
+maximum from three to four. One may take three generic rational
+pairs \(a,-a\) since J is nonconstant and \(J(x)\ne J(-x)\)
+as rational functions. Only finitely many choices at each step are
+forbidden by admissibility. The maximum concerns the prescribed
+binary products, with no claim about unrestricted extensions.
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a26d85-ef3c-7657-b7d5-650a58f30971
