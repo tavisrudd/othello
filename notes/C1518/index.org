@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1518
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests a third round after C1517, push hard on representation convergence and distillation
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 07:41]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 07:51]
+  Note: Three analytical reads and empirical controls filed. C1519 owns priority and practical tests.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
 
 Private mathematical tests in notes/C1518/ with claims, counterexamples, independent checks and experimental controls. No training or deployment.
 
-* TODO Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
+* DONE Astra xhigh deep pass on the Platonic Representation Hypothesis and distillation
 :PROPERTIES:
 :ID: org:01a26fd9-efba-744b-9c3c-baa64deebb93
 :ADDED: [2026-12-13 Sun 07:41]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 07:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 After [[file:../C1517/index.org][the independent algorithm pass]], Astra xhigh tests the strongest
@@ -60,3 +69,10 @@ entire permitted dictionary at every width. Changing which examples
 fit the head can break it. [[file:astra-caps.org][Separate caps and obstruction referee]] accepted
 with the two-sided numerical interval now in the transfer note.
 Next [[file:../C1519/index.org][C1519]] tests the [[file:../C1519/brief.org][candidate paper]] before any promotion.
+
+[[file:astra-adapt.org][Adaptation referee]] at a94c1216e. Accepted the margin correction,
+separate step rule, equivalence margin and uniform curvature requirement
+in aced326cf. The referee checked the dual-basis extension with zero
+base features. [[file:width.org][The identity-kernel realization]] uses the same proof with
+scores scaled by 1/3. Verify that version independently in C1519.
+No novelty, performance or population verdict.
