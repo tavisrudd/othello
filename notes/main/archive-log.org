@@ -39,6 +39,7 @@
 - [2026-12-13 Sun 10:43] [[file:../C1524/index.org][C1524]] — Private proof and comparison accepted. Two-update certificate and cyclic controls at 5812b479e. Implementation, timing and priority separate.
 - [2026-12-13 Sun 11:07] [[file:../C1525/index.org][C1525]] — Exact worst CG error for every k, direct controls and sparse sensitivity reviewed. See proof and review map.
 - [2026-12-13 Sun 11:12] [[file:../C1530/index.org][C1530]] — Reviewed switching controller, gain-dependent drift, delayed Fisher stability and maximum count gap. No priority or hardware claim.
+- [2026-12-13 Sun 11:26] [[file:../C1532/index.org][C1532]] — Two certified modes, sharp rolling budget, uncertain observations and actuator outcomes, asynchronous recourse. Reviewed proof and proposal only.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
