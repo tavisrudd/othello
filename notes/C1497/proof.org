@@ -98,7 +98,8 @@ The even m case recovers the packet's single-anchor rate.
 :ADDED: [2026-12-13 Sun 01:37]
 :END:
 
-For fixed designs and a log-gap interval of length R ≥ 1 the necessary
+For a log-gap interval of length R ≥ 1 minimize the count over designs
+fixed before observing the measure. The necessary
 and sufficient count is Θ(R log(1/ε)), 0 < ε ≤ 1/2, in this class.
 Indeed |σ| ≤ δ ≤ ε would require at each log target t
 
@@ -166,7 +167,8 @@ as gamma integrals in α,β with weight (αβ)^k/(k!)². Substitution
 α=(r/2)e^v, β=(r/2)e^(−v) gives Jacobian r/2. The variables y_i+v
 including v are independent coordinates of determinant one. Their
 integrals give 2^n times the product of K's. Summing gives A by
-integrating its power series (even cosine moments binom(2k,k)/4^k).
+pairing θ with π−θ to integrate the nonnegative cosh series
+(even cosine moments binom(2k,k)/4^k).
 All exchanges here are positive. Both sides are analytic on the strip
 by compact domination using Re(w²)<1 and the bounds, for t>0,
 

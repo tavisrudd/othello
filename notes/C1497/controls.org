@@ -27,7 +27,8 @@ many requests at identical masses needs user evidence.
 2. For reuse take ε=2^(−22), d=23. Starting at 2^(−12), multiply
    panel boundaries by 3/2, clipping at 16. At most 28 panels since
    (3/2)^28 > 2^16, hence ≤617 distinct values including shared ends.
-   Request relative error ≤ ε/(3·6^22) per node. Use exact rational
+   Request relative error ≤ ε/(3·6^22) per node. P=81 suffices by
+   3·6^22 < 2^59 and the relative width theorem. Use exact rational
    interpolation of node midpoints with that guarantee. If the result
    is v return [v/(1+ε), v/(1−ε)]. Its width divided by the lower
    endpoint is 2ε/(1−ε) < 2^(−20). Recompute if displayed rounding
@@ -40,7 +41,11 @@ many requests at identical masses needs user evidence.
    rounding. Against actual libraries, require validated enclosures.
    Report overlap with independent direct checks, input and working
    precision, fallback count, memory, construction and query costs
-   separately at 1, 257 and 4097 requests. A shared bug can survive
+   separately at 1, 257 and 4097 requests. With zero-based indices
+   in increasing gap order use index 2048, then every sixteenth
+   index including both endpoints, then all indices. Count every
+   decline and charge its fallback. An unresolved decline fails
+   that workload. A shared bug can survive
    overlap. Keep analytic controls and the error proof.
 4. Stop on a missed control, disjoint valid-looking intervals or
    unresolved error budget. Drop a speed case if reuse fails to cover
