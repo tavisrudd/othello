@@ -22,11 +22,11 @@ Set
  p_i=\Pr(\|Z\|\in O_i),\qquad
  A_{ij}=\Pr(\|u_j e_1+W\|\in O_i)
 \]
-for standard Gaussian Z and independent W with covariance I/C.
+for standard Gaussian Z and independent centered Gaussian W with covariance I/C.
 Only the radius of the input displacement matters. Put
 \[
  E=\sqrt C\,\delta/4,\quad
- D=\Delta[R+C(R+S)],\quad
+ D=\Delta[(C-1)R+CS],\quad
  Q=\Pr(\|Z\|>R)+\Pr(\|W\|>T).
 \]
 
@@ -88,10 +88,11 @@ is within E in TV of the midpoint construction with uniform
 directions. Denote the latter density by q. For nonzero m,
 along a fixed ray in the radius-R ball,
 \[
-     |\partial_r\log(q/\varphi)|\le C(R+S)+R .
+     |\partial_r\log(q/\varphi)|\le (C-1)R+CS .
 \]
-Indeed differentiating q averages the Gaussian log derivatives
-against the posterior weights. Both q and φ are radial. On each
+Indeed along a unit direction e the derivative is
+\((1-C)r+C E[u\cdot e\mid re]\) by averaging the kernel log
+derivatives over the posterior input displacement u. Both q and φ are radial. On each
 output shell the ratio q/φ therefore varies by at most a factor
 exp(D). It is everywhere at least exp(−D) times its φ-weighted
 mean there. Integrating the minimum gives at least exp(−D) times
@@ -120,7 +121,8 @@ inequalities with outward enclosures before displaying certified
 bounds. Use lower p,A for primal scoring and upper p,A for the
 dual. Certify capacities with lower V_j and upper 1/λ on the
 primal side, upper V_j and lower 1/λ on the dual side. Bound
-E,D,Q upward. Feasible primal masses may be scaled down, and t
+E,D,Q upward. First enforce each capacity, then scale the masses and H down
+together for budget feasibility. The dual t
 may be increased until dual feasibility is proved. Account for
 all rounding including the midpoint locations and Gaussian tails.
 

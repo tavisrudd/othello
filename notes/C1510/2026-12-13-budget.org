@@ -1,0 +1,115 @@
+#+title: C1510 · What another observation or another unit of privacy buys · 13 December 2026
+
+* Price the two inputs separately
+:PROPERTIES:
+:ID: org:01a2706a-335c-7552-9c07-57d6ae523732
+:ADDED: [2026-12-13 Sun 10:18]
+:END:
+
+In the [[file:2026-12-13-profile.org][Gaussian profile]] write B_C(λ) for the optimum, λ=L/V,
+and f for the [[file:2026-12-13-shells.org][unique optimal local component]]. Put h=‖f‖∞,
+x=h/λ and t=∫wf with the weight w of that proof. For every
+finite C≥1 and λ>0,
+\[
+                 \frac{d B_C(\lambda)}{d\log\lambda}=xt>0 .
+\]
+The value also strictly increases with C. Both parameters are
+dimensionless. The derivative measures marginal improvement in
+joint overlap per unit increase in natural-log privacy budget.
+
+For fixed target TV error 0<α<1 let λ_C be the unique solution
+B_C(λ_C)=1−α. For n/N→C≥1 finite, the minimum budget in the
+observed-block problem satisfies
+\[
+     \varepsilon^*_{n,N}(\alpha)=\tfrac d2\log N+\log(V\lambda_C)+o(1).
+\]
+At fixed k,α the additive premium over knowing the input law
+decreases strictly with C and has order 1/C as C→∞. The N limit
+is first. No uniform claim for C growing with N.
+
+* Why the slope exists
+:PROPERTIES:
+:ID: org:01a2706a-335c-7552-9c07-57d56da04e30
+:ADDED: [2026-12-13 Sun 10:18]
+:END:
+
+Compare λ with λ'→λ. A feasible function for either budget is
+feasible after multiplication by min(1,λ'/λ) when going from λ
+to λ'. Since H is concave with H(0)=0, this proves continuity
+of the value and the bound
+\[
+  0\le B_C(\lambda')-B_C(\lambda)\le 1-\lambda/\lambda'
+                                      \quad(\lambda'\ge\lambda).
+\]
+Let h' be the optimum height at λ'. Then h'→h. Indeed as in the
+existence proof, pass to a vague limit and a limiting height along
+any convergent subsequence of heights. The limit attains the value
+at λ by convolution convergence. Uniqueness gives f, whose height
+is at most the limiting height. Its saturated budget and lower
+semicontinuity of mass give the reverse inequality.
+
+Set δ=1/λ−1/λ'. The old optimizer scaled by 1/(1−hδ)
+is feasible at λ'. Differentiating H along this scaling gives
+\[
+    B_C(\lambda')-B_C(\lambda)\ge t h\delta+o(|\delta|).
+\]
+The tie set is null and G*f is integrable. For the upper bound
+concavity and the old linear certificate give, for the new optimizer q,
+\[
+ B_C(\lambda')-B_C(\lambda)\le\int wq-t
+ \le t\left(\int q+h'/\lambda-1\right)=t h'\delta .
+\]
+This two-sided expansion proves the derivative.
+
+* Why more observations strictly help
+:PROPERTIES:
+:ID: org:01a2706a-335c-7552-9c07-57d44ca8e9f5
+:ADDED: [2026-12-13 Sun 10:18]
+:END:
+
+For C₂>C₁≥1, smooth the optimum at C₁ by independent Gaussian
+noise of covariance (1/C₁−1/C₂)I. Its mass stays fixed, its height
+cannot increase, and using it at C₂ gives the identical convolved
+density. Equality of the two optima would make the smoothed function
+optimal at C₂. It is positive everywhere, contrary to the finite
+volume support theorem. The inequality is strict.
+
+As λ decreases to zero every feasible convolved density is bounded
+by λ, so overlap vanishes by dominated convergence. As λ grows,
+for C>1 take the density of covariance (1−1/C)I, centered Gaussian,
+scaled down to satisfy the budget. This approaches overlap one.
+For C=1 use the same construction with a fixed small positive
+variance, first let λ grow and then let the variance tend to zero.
+Continuity and strict increase prove existence and uniqueness of
+λ_C. Squeeze at two fixed neighboring λ values in the profile
+theorem, using monotonicity in the allowed budget.
+
+* How big is the premium?
+:PROPERTIES:
+:ID: org:01a2706a-335c-7552-9c07-57d3d82f294b
+:ADDED: [2026-12-13 Sun 10:18]
+:END:
+
+Write B_∞ for the [[file:2026-12-13-transition.org][known-law profile]] with argument L=Vλ
+and λ_∞=F^{-1}(1−α)/α for its inverse. At λ_∞ the
+[[file:2026-12-13-sharp-gap.org][positive deficit bound]] gives a shortfall at least c/C for
+C≥2. The continuity inequality above implies
+log(λ_C/λ_∞)≥c/C. For the reverse bound the
+[[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][empirical control]] gives B_C(λ)≥B_∞(λ)−K_k/C with K_k
+independent of λ. B_∞ has strictly positive finite derivative
+in log λ at λ_∞. Indeed F'(u) is the volume of the Gaussian
+superlevel ball at every u strictly between zero and the peak,
+and λ=u/(1−F(u)). Hence λ=λ_∞ exp(A/C) for sufficiently large
+fixed A suffices for all large C. This proves the order.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2706a-335c-7552-9c07-57d2d037d5c1
+:ADDED: [2026-12-13 Sun 10:18]
+:END:
+
+Both inputs strictly help. The slope uses precisely the optimal
+common mass and the linear certificate value. The premium order
+requires the uniform-in-budget upper comparison, while the lower
+bound uses just the known-law crossing. The constant of the
+premium remains open. No implementation or priority claim.
