@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1492
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 coordinated statistics release and Ergodis C1682. Verify local and regional information guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e5e-436f-766c-b3a3-45a298d2a6c6
 :ADDED: [2026-12-13 Sun 00:46]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 00:58]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1492 — Develop nuisance-aware score compression and uniform likelihood checks
 #+date: 2026-12-13
