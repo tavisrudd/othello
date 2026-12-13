@@ -1,0 +1,268 @@
+#+title: C1474 · Independent referee report on §1 · Latent mixtures and unknown binary channels
+#+date: 2026-12-12
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26dac-e42f-74ce-8e82-0eaf90a1cc42
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+I reviewed only lines 19–54 of =notes/C1474/2026-12-12-outward-applications.org=
+at =c4132043865b0bedd79d34999c62e68d838d0566=. My recommendation is
+*minor revision*. The population inversion works. Its strongest feature is
+that one can calibrate the instruments before knowing which observed pairs
+belong to which geometric relations. Regularity removes the unknown latent
+contribution to log magnitudes, the distinguished relation fixes the
+geometry, and the deterministic support size fixes the absolute scale.
+
+The conclusion needs a precise equivalence relation. Even strictly positive
+gains leave many template permutations indistinguishable. With either gain
+orientation allowed, the number of admissible channel solutions can change
+on open subsets. I give a replacement statement below and a separate
+extension covering the entire slice where the distinguished covariance vanishes.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26dac-e42f-74ce-8e82-0eae6fbc3d52
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+The interesting statistical result is joint recovery of a structured latent
+law and heterogeneous asymmetric channels from exact labelled pairs. The
+geometry supplies much more information than exchangeability of the means.
+There is a known template, a common unknown permutation, uniform sampling
+within each orbit, and conditional independence given the whole support.
+Independence given the four-valued orbit label alone would be a different
+model. The procedure says nothing yet about sample size or conditioning.
+
+Of the two comparisons cited, [[https://arxiv.org/abs/2006.16912v2][Ibrahim and Fu]] share the pairwise input and
+seek a joint law by coupled nonnegative factorization. Here two admissible
+orientations can even give different observed joint laws, as the triple
+test shows. [[https://arxiv.org/abs/2006.05601][Katiyar, Shah and Caramanis]] share the unknown independent
+measurement errors, with symmetric flips and a tree ambiguity involving
+leaves and neighbors. The residual ambiguities here have different causes.
+I checked the abstracts only. Applicability of their full theorems and
+priority remain unassessed.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26dac-e42f-74ce-8e82-0ead20462ddb
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+** Imported inputs
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f8aaca3a312
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+All source lines below refer to =papers/q13-passant-code/passant_code_q13.tex=
+at the same revision. I checked the statements and table entries. I take the
+geometry and enumeration as inputs and did not replay the certificates.
+
+- Lines 88–95, 106–130 and 663–664 give the binary kernel, weight 12,
+  four orbits of 91 supports, the full coordinate automorphism group
+  G = PGL(2,13), and the identification of A₀ with incidence up to row order.
+- Lines 554–584 and 774–788 give invariant pair relations, valencies
+  (7,14,14,14,14,14), fourteen occurrences per coordinate in each orbit,
+  and precisely the four concurrence rows transcribed in §1.
+- Lines 666–683 give integral matrix products. Ordinary integer counts
+  matter here, even though the subsequent code kernel is binary.
+
+** Reconstruction from these inputs
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f8998d06af8
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+1. A specified pair in relation r has joint inclusion probability h_r/91.
+   Thus p = 14/91 and 91 K_r = h_r − 28/13. Conditional independence
+   gives C_ij = g_i g_j K_r off the diagonal. The pair tables also give
+   m_i = E Y_i. For binary outputs these means and covariances specify
+   the entire pair data.
+
+2. In the original domain, A₀² = 7I + A₉ + A₁₀ + A₁₂ and A₀A₉ reaches
+   A₁ and A₃. Hence A₀ is connected. A pair in A₁₀ has walks of lengths
+   two and three between its endpoints, giving a closed walk of length
+   five. The observed nonzero graph contains A₀. It has constant degree
+   k, and its log row sums equal (kI + A) log |g| plus a constant vector.
+   Centering commutes with this operator. Its edge sum of squares has
+   trivial kernel by connectivity and the odd walk. Exponentiating the
+   centered solution gives u_i = |g_i|/λ with λ the geometric mean.
+   On a complete graph the row product contains |g_i| to net power 76
+   after extracting the common product of all gains.
+
+3. The normalized magnitudes are λ² |K_r|. Count all off-diagonal pairs,
+   including zeros. A class of degree seven must be exactly A₀. This
+   also rules out an exceptional competing explanation of these data.
+   Every competitor has the same observed graph and centered solution,
+   and each of its normalized classes is a union of template relations.
+   The seven neighbors must therefore be its A₀ too. Multiplying covariance
+   signs around the odd walk cancels every vertex sign and gives sign K₀.
+   Propagation on A₀ determines the relative signs s_i.
+
+4. For B_ij = C_ij/(s_i u_i s_j u_j), summing over j distinct from i
+   gives −λ² p(1−p), since Cov(X_i, Σ X_j) = 0. This determines a unique
+   positive λ. The observed diagonal never enters. Matching A₀ to the
+   template is a finite search. Any two matches differ by an automorphism
+   preserving its binary kernel, hence by an element of G. Conversely G
+   preserves A₀, each pair relation and each support orbit. Thus h is
+   well defined. Recover d = 1−h₁/2, c = 1−h₃/2, t = 1−c−d,
+   a = (h₉−2−t)/2 and b = t−a. This affine inversion works on faces too.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f88a29bb7f9
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+** 1. State the global fiber and the meaning of genericity
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f87dea9ba71
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Suggested conclusion for lines 36–47 under the stated hypotheses:
+
+#+begin_quote
+The labelled population pairs determine w and the template identification
+modulo G. They determine all gains and intercepts up to a simultaneous
+gain reversal with the means held fixed. Retain exactly the orientations
+whose two endpoint probabilities at every coordinate belong to [0,1].
+A prescribed sign at one coordinate gives uniqueness modulo G for data
+from that restricted model.
+#+end_quote
+
+For a counterexample to literal permutation uniqueness, compose any template
+labelling with any nonidentity element of G and keep the channels attached
+to the observed indices. Even the full observed law is unchanged. Each
+admissible orientation has |G| = 2184 such labellings. The reconstruction
+above exhausts competitors globally. Finite isolated solutions give local
+identification even when global channel identification fails.
+
+The excluded weight equations K₀ = 0 and K₀ = ±K_r for r ≠ 0 are proper
+affine conditions on the sum-one plane. At uniform weights the signed
+values 52·91 K_r are (−8,−34,−34,44,−21,5). Thus the sufficient domain
+is relatively open, dense and of full relative measure in the simplex.
+Zero gains are separate exclusions. This proves generic finite recovery
+over real probabilities. It gives no single generic count of admissible
+orientations in the unrestricted real model.
+
+** 2. Make positivity and the last sign test explicit
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f863864c1f6
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+For a candidate gain v_i the endpoints are m_i−p v_i and m_i+(1−p)v_i.
+Reversal sends (b_i,g_i) to (b_i+2p g_i,−g_i). Both orientations work
+exactly when (1−p)|g_i| ≤ min(m_i,1−m_i) at every i. This follows by
+testing both signs and using p < 1/2. At uniform weights, m_i = 1/2 and
+g_i = 1/4 everywhere give two strictly feasible solutions. Endpoints
+(1/10,9/10) everywhere give one, since the reversed upper-input endpoint
+is negative. Both examples persist under small perturbations. Strictly
+positive weights and strictly interior channels do not resolve orientation.
+
+For Z_i = X_i−p, let S = Σ E Z_i³ = 78p(1−p)(1−2p). The ordered sum
+of E[Z_i² Z_j] for unequal indices is −S. Expanding the zero cube gives
+0 = S−3S+T, so the ordered distinct sum T = 2S is positive. One can
+select a nonzero triple from the recovered latent law. Its observed
+centered moment is the latent value times the three gains, hence changes
+sign. This requires one additional measurement beyond the pair data.
+
+** 3. Separate loss of a sufficient test from loss of identification
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f85a7d6f984
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Line 51 conflates exact recovery with stability. From the stated collision
+move ε of mass from d to b. Then h₀ decreases by 4ε, h₁ increases by 2ε,
+h₃ stays fixed and h₁₀ increases by ε. The remaining two absolute gaps
+start positive. Arbitrarily small positive ε restores isolation and the
+exact proof works. Replace the warning by a statement that small gaps can
+make empirical classification unstable. A zero gain or dependent errors
+fall outside the hypotheses. The collision itself checks out. A₉ is the
+unique maximum in normalized magnitude and A₉² vanishes off-diagonally
+exactly on A₀.
+
+** Optional strengthening proved here · the whole K₀ = 0 slice
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f844fe88d2f
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+A₁ alone suffices for the scaling graph at every weight. Indeed h₁ ≤ 2
+so K₁ < 0. The A₁ coefficient of A₀A₁ is 2. Counting the same triangles
+from the other edge gives coefficient 14·2/7 = 4 on A₀ in A₁². Thus any
+two vertices are joined by an even A₁ walk, by replacing each A₀ edge
+with two steps. This proves connectivity and excludes bipartiteness.
+After recovering A₀, match the template first and use the known negative
+sign on A₁ for sign propagation. This avoids any need to divide by K₀.
+
+Here is a short check that A₀ can always be recovered when K₀ = 0.
+Then c+d = 7/13. Put x = 13a in [0,6] and y = 13c in [0,7]. In the
+stated order the six signed values 13·91 K_r are
+
+#+begin_example
+0,  −16+2y,  −2−2y,  4+2x,  3y−9−2x,  12−3y.
+#+end_example
+
+If the zero class has degree seven we are done. Otherwise one of the
+last two entries vanishes. In either case A₉ has isolated absolute value
+except for the following ties, obtained by equating magnitudes.
+
+- If y = 3+2x/3, the other possible magnitudes are 10−4x/3,
+  8+4x/3 and |3−2x|. Ties with 4+2x occur at x = 9/5 or 6.
+  In both cases A₁₂ is isolated.
+- If y = 4, the other possible magnitudes are 8, 10 and |3−2x|.
+  Ties occur at x = 2 or 3. In both cases A₁₀ is isolated.
+
+No advance knowledge of x, y or the isolated label is needed. Square
+each degree-fourteen color matrix over the integers. For A₉ and A₁₀
+the off-diagonal count zero isolates A₀. For A₁₂ the count four does.
+Accept a resulting count class of degree seven. The source intersection
+rows ensure one exists, and invariance forces any such class to be A₀
+in every competing template. This extends the inverse without a search
+over permutations of fused colors. The remaining nonzero collisions
+outside the tests above are unclassified here. Failure of refinement
+alone would prove no ambiguity.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f83d6eaf4f6
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Lead with the equivalence relation and the exact population theorem.
+Separate the reusable scaling lemma from the geometric identification
+step. For reuse, require constant latent log row sums on the nonzero
+graph, regularity, connectivity and an odd cycle, plus known common
+marginal and deterministic total for scale. Transitivity alone does not
+supply the graph conditions. Put the collision example and any extension
+after the proof.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f82ecd189cb
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+1. Reserve r for relations, use a separate orbit index, and distinguish
+   the second mixture weight from channel intercepts.
+2. Write g_i = σλs_i u_i with σ in {−1,+1} until admissibility is checked.
+3. Call the four rows concurrence counts per fixed pair. The factors
+   91 and 364 then have unambiguous roles.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26dac-e42e-759c-adcd-3f816430784c
+:ADDED: [2026-12-12 Sat 21:32]
+:END:
+
+Minor revision for the claimed population result. The essential proof
+survives the tests above. The permutation quotient, exact endpoint test
+and stability qualification are necessary for an accurate statement.
+The zero-slice extension is optional. A complete exceptional-locus
+classification, statistical error bounds and broader literature comparison
+would each require a separate claim and evidence.
