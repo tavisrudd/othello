@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1527
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 13 December, “write these up” following C1526
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2701b-7be8-701f-82b1-e25e40d75c7e
+:ADDED: [2026-12-13 Sun 08:52]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:53]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1527 — Six combinations · private mathematical write-up and worked examples
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2701b-7be8-701f-82b1-e25d58170468
+:ADDED: [2026-12-13 Sun 08:52]
+:END:
+
+Six combinations · private mathematical write-up and worked examples
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2701b-7be8-701f-82b1-e25c8d717814
+:ADDED: [2026-12-13 Sun 08:52]
+:END:
+
+Only notes/C1527/ and the main sequence link. Require a typeset collection, proof checks and private review.
+
+* TODO Six combinations · private mathematical write-up and worked examples
+:PROPERTIES:
+:ID: org:01a2701b-7be8-701f-82b1-e25b20453f3e
+:ADDED: [2026-12-13 Sun 08:52]
+:END:
+
+Tavis, 13 December, “write these up” on [[file:../C1526/2026-12-13-chains.org][the six combinations]].
+[[file:brief.org][Private brief and gates]]. Preserve the parent charters.
