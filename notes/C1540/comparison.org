@@ -1,0 +1,233 @@
+#+title: C1540 · What the private report and the miss receipt each buy
+#+date: 2026-12-13
+
+Four external sources, zero read at full text and four read at
+=partial= depth. This is a positive comparison of specified results.
+Priority remains open. The optimal three-report reduction follows
+from a general extremal-channel theorem even with the receipt in
+the score. Two familiar subset channels suffice in this instance.
+The useful comparison is which command each favors as we change
+what the planner learns before scoring.
+
+[[file:index.org][C1540]] · [[file:../C1534/ml.org::*One observation, one eviction, four optimal policies][model and four-line calculation]] (through the timing analysis,
+40341268d) · [[file:../C1534/programme.org::*Where the ideas meet][resource distinctions]].
+
+* How much of the optimization is already covered?
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-953b6bd78358
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Take a uniform hidden label X on three points. Each early report
+column \(q_x=P(Y=y\mid X=x)\) obeys \(q_i\le a q_j\) for all i,j,
+where \(a=e^\epsilon>1\). Choose a discarded label z after each
+report. The executor returns the bit \(F=1_{\{X=z\}}\). The
+planner sees Y before choosing z and sees F only afterwards.
+Only Y is released under the likelihood-ratio bound. Compare
+policies before the report, using natural logs.
+
+** The staircase theorem applies to the joint objective
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-953a203072f1
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Source A, Definition 1, (8), Theorems 2 and 4, optimizes a sum of
+sublinear column utilities under local privacy. There exists a
+staircase optimizer with at most as many outputs as inputs. The
+canonical patterns give a linear program. Here is the reduction
+for this application.
+
+Allow a fixed observation kernel \(K_z(o\mid x)\) for the evidence
+after the command and write \(m_z(x)\) for the conditional
+probability of a miss. In the basic model o is F. A fixed mask can
+instead hide the receipt, or include X in the terminal evidence.
+For each q optimize the command and a probability vector \(r_o\)
+predicting X after observing o. Use the column utility
+\[
+ \mu(q)=\sup_{z,r}\frac13\sum_x q_x
+ \left[\sum_o K_z(o\mid x)\log r_o(x)-\lambda m_z(x)\right].
+\]
+The predictor is a device for evaluating conditional entropy.
+Given q and z the posterior maximizes expected log score by the
+nonnegativity of relative entropy. Thus the sum of these utilities
+over y is the negative optimal score
+\(H(X\mid Y,O)+\lambda P(\mathrm{miss})\) for that sensor.
+When a receipt is hidden the loss is still charged. The O in
+this display denotes just the terminal evidence.
+
+For a finite kernel we can take a bounded family of linear forms,
+even if a receipt rules out some labels. Ignore impossible outcomes,
+and for each possible o restrict \(r_o\) to its feasible support
+\(\{x:K_z(o\mid x)>0\}\). In the sum omit zero coefficients.
+For a nonzero private column its posterior on that support is at
+least \(\min_{K_z(o\mid x)>0} K_z(o\mid x)/(3a)\) coordinatewise,
+using \(\sum_i q_i K_z(o\mid i)\le3a\min_i q_i\).
+Restrict predictions to this floor without changing the optimum.
+The zero column contributes zero. The supremum of these linear
+forms is positively homogeneous and subadditive. If a nonnegative
+utility is desired, add \((\log 3+\lambda)\sum_x q_x/3\) on the
+nonnegative cone. Its sum is independent of the channel.
+
+Consequently A gives the three-output reduction and the LP for
+this objective. A common menu of commands and a kernel independent
+of the chosen channel are important here. A deadline distribution
+coupled to the entire sensor design need not separate by column.
+If the planner loses Y completely, pooling different y at scoring
+can also invalidate this argument.
+
+With three labels, the two nonconstant staircase types have
+one high entry or two. The constant pattern gives the uniform
+posterior, a mixture of the permutations of either type. It cannot
+beat the best vertex by convexity of the optimized utility on
+normalized columns. In the symmetric problem the three permutations
+of the best type form a channel with row sums one, attaining the
+best normalized score at every report. This last step uses symmetry,
+whereas A only ensures an optimizer of the stated structure.
+
+** The report-only benchmark is the subset mechanism
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-953978c5596c
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Source B, Theorem 2.1 and Definition 2.1 (5), gives the exact
+uniform-input mutual information optimum and subset mechanisms.
+For three inputs, the singleton report y and the two-element
+report omitting y give precisely the two channels in the model.
+Writing \(l=a+2,\ r=2a+1\), their posteriors in the order
+exceptional label first are
+\[
+ I=(a,1,1)/l,\qquad E=(1,a,a)/r .
+\]
+Both alphabets have size three after relabelling. The derivatives
+of their report information in \(\log a\) are respectively
+\(2a\log(a)/l^2\) and \(2a\log(a)/r^2\). The common zero at
+\(a=1\) gives the strict report-information advantage to I for
+\(a>1\). Credit B for the general optimum. The derivative comparison
+is the local specialization. Adding a receipt changes the target
+from information in Y to information in the resulting experiment.
+
+* Two ordinary decisions already separate the sensors
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-9538f1c22d8c
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Source C, §III.A, defines Blackwell sufficiency by simulation using
+a postprocessing kernel. The following witnesses use only the easy
+implication. If a simulation exists, one can run any decision rule
+on its output, so optimal expected reward cannot improve after
+simulation.
+
+| Reward for the chosen label z | Best given I | Best given E | Better at a=2 |
+|--------------------------------+--------------+--------------+---------------|
+| z equals X                     | a/l          | a/r          | I, 1/2 vs 2/5 |
+| z differs from X              | 1−1/l        | 1−1/r        | E, 4/5 vs 3/4 |
+
+The first decision chooses a posterior maximum. The second
+discards a label of minimum posterior probability.
+Since \(r>l\), neither experiment simulates the other at any
+finite \(a>1\). This is a direct Bayes-risk witness, independent
+of any information reward. In particular a high mutual information
+score alone cannot certify better eviction decisions. The second
+reward is also globally optimized by E since the least coordinate
+of any feasible posterior is at least \(1/(1+2a)\).
+
+* What active inference contributes to this example
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-953712cd8024
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Source D, Appendix (A.12), lines L2–L4, makes a preference
+substitution and a posterior approximation. We choose the L4
+epistemic and pragmatic form as the objective, use exact predictive
+Bayes updates, and keep X as the only information target. For
+\(O'=(Y,F)\), set \(C(y,f)\propto\exp(-\lambda f)\) over the
+same three by two alphabet for every policy. Then
+\[
+ E[-\log C(O')]-I(X;O')
+ =\log(3(1+e^{-\lambda}))-\log3
+   +H(X\mid Y,F)+\lambda P(F=1).
+\]
+This identity describes the selected convention. It does not
+derive a preference or a planner's observation boundary from
+the variational model. At a fixed report the receipt is an
+action-dependent test. For deterministic execution,
+\(I(X;F\mid Y=y)=h(w_z)\) with \(w=P(X=\cdot\mid Y=y)\) and
+h binary entropy. A miss teaches the exact label, and a hit
+eliminates one possibility. Neither result can repair this eviction.
+
+Hold fixed the prior, three reports, privacy factor two and
+unit-reliability actuator. Charge the same miss penalty and vary
+only the terminal evidence. The [[file:../C1534/ml.org::*Exact policy switches][local calculation]] gives the following
+countercheck for a proposed deployment.
+
+- If F arrives before scoring and X stays hidden, the winning
+  miss probabilities are \(1/2,2/5,1/4,1/5\), in
+  order of increasing penalty. The switches are
+  \(3\log(9/8),h(1/3),26\log2-15\log3\).
+- If X itself arrives before scoring, including a uniform preference
+  factor for X changes the normalization by a policy-independent
+  constant. Every conditional entropy is zero. At any positive
+  penalty E with its least likely label discarded wins. In
+  particular at \(\lambda=\log(9/8)\) the first experiment
+  favors miss probability \(1/2\) and this one favors \(1/5\).
+  An ordinary planner that sees the requested label before scoring
+  cannot use the first prediction.
+- If the planner sees neither F nor X before scoring and receives
+  only Y, the entropy is \(H(X\mid Y)\). For positive penalty
+  a least likely discard wins within either channel. Treat the
+  miss as a separately charged loss here. A preference over Y
+  alone would not encode that loss.
+
+Keep a late command and a wrongly executed command separate from
+a withheld receipt. With Y retained, independent lateness, the same
+uniform fallback, and a hidden status flag, two mechanisms yielding
+the same law of actual action conditional on the command give the
+same observation kernel and miss cost. Observing the status, losing
+Y, or missing deadlines selectively by X changes the comparison.
+Finally, publishing a deterministic receipt with Y can destroy
+finite local privacy. At a used report y the event \((y,1)\) has
+positive probability on \(X=z(y)\) and zero probability on the
+other labels. This receipt is additional evidence about X.
+
+* Source record and limits
+:PROPERTIES:
+:ID: org:01a2714b-0e38-740c-a30b-95365652d611
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+Read on 13 December 2026. SHA-256 values below were checked
+against the cached PDFs. The application, scoring reduction,
+witnesses and policy comparisons above are our deductions. No
+experiment, deployment, citation-graph enumeration or claim of
+priority is supported by this comparison.
+
+- A · Peter Kairouz, Sewoong Oh and Pramod Viswanath,
+  [[https://arxiv.org/abs/1407.1338v3][Extremal Mechanisms for Local Differential Privacy]], arXiv v3,
+  19 November 2015. Depth =partial=. Cached PDF text, Definition 1
+  through (8), Theorem 2 and its explanation, canonical column
+  description before (10), (10) through Theorem 4 and LP (11).
+  Seed [[file:../C1510/2026-12-13-constant-sources.org][C1510 source record]]. Cache =arXiv:1407.1338=.
+  SHA-256 =55c13b46e85512c9fa3b3bd802653971d45ed24f4bdc3037b0fc2c991162af31=.
+- B · Shaowei Wang et al.,
+  [[https://arxiv.org/abs/1607.08025v1][Mutual Information Optimally Local Private Discrete Distribution Estimation]],
+  arXiv v1, 27 July 2016. Depth =partial=. Cached PDF text, §2
+  model and (1), §2.1 Theorem 2.1 statement, the closing
+  attainability argument and Definition 2.1 through (5), opening
+  description of sampling subsets before Algorithm 1. Located by
+  =site:arxiv.org "Mutual Information Optimally Local Private" uniform discrete k subset Wang=.
+  Cache =arXiv:1607.08025=.
+  SHA-256 =2c7e4bddb4b6165a54465665bd29e100091d82cd86ef991c5f9fc0d578f4388e=.
+- C · Maxim Raginsky, [[https://doi.org/10.1109/ISIT.2011.6033729][Shannon meets Blackwell and Le Cam: channels, codes, and statistical experiments]],
+  ISIT 2011 proceedings. Depth =partial=. Cached PDF text,
+  §III.A opening definition through equivalence and start of
+  example, §III.B opening comparison and Theorem 1 statement
+  through start of proof. Use only the postprocessing definition
+  from §III.A. Seed [[file:../C1510/2026-12-13-radius.org][C1510 radius record]].
+  Cache =10.1109/ISIT.2011.6033729=.
+  SHA-256 =06a6e6d08f83a27b4edb4d7967242a2e186744301e03f89ae59ab29110ddd901=.
+- D · Ryan Smith, Karl J. Friston and Christopher J. Whyte,
+  [[https://pmc.ncbi.nlm.nih.gov/articles/PMC8956124/][A step-by-step tutorial on active inference and its application to empirical data]],
+  author manuscript available in PMC in 2022. Depth =partial=.
+  PMC HTML and cached author manuscript PDF text, pp. 95–96,
+  Expected Free Energy opening through (A.12) L2–L6 and the
+  following commentary on lines 2 and 3. Seed [[file:../C1534/agency.org::*Three objectives][C1534 agency note]].
+  Cache =10.1016/j.jmp.2021.102632=.
+  SHA-256 =0e771d37c3340f3d2bda91d826ff0e67a3a24eb5ebee25be302de88e47062aa8=.
