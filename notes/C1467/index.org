@@ -54,3 +54,5 @@ effectivity of all models. Test the fixed prime 7 under its hypotheses,
 then the unrestricted result using C1391. Record exact source statements,
 dependencies, proof boundaries and the smallest useful next test in a
 dated Org report linked here. Leave the card open for review.
+
+[[file:2026-12-12-effective-griffiths.org][2026-12-12 private report — conditional effective exclusions at 7, 31 and 43]]
