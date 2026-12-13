@@ -441,6 +441,8 @@ Keep the main session focused on its current work while the agent runs.
 Default to Org (`.org`) for new documents inside `notes/C<ID>/`, including
 reports, briefs and reviews. Preserve existing links when converting a document.
 
+Leave initial folding to the reader's editor. Never set folding or visibility
+with `#+STARTUP:` in Org files or templates.
 All live task state is managed by the `c` CLI (shared contract: `~/src/agentic-workflow/ORG-CARDS.org`;
 local lifecycle details: `notes/task-lifecycle-conventions.md`):
 
