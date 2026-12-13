@@ -65,3 +65,11 @@ loci, uniformity across coefficient primes for one fixed invariant and
 effective determination of all exceptional parameters remain open.
 The final discussion distinguishes these gaps. No prior-work exclusion
 claim follows from the focused audit. The imported papers remain inputs.
+
+Local mirror =~/src/math-papers/sym5-griffiths-certificates=.
+Tag =v0.1.0= resolves to =5975f969589043d3a0ba98ce4765a15270ff18ca=.
+Manifest verification before and after the pinned build returned
+=855b6a86d1ebdf76f12910a6be47e3e56b5dce853685b49fdab86f89f280c0ac=.
+The PDF matched byte for byte. Summary mirror =0f0db22= agrees with
+the authoritative catalogue and atlas. Publish the paper before
+the summary so the new links resolve. No remote operations performed.

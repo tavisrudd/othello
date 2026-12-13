@@ -86,9 +86,9 @@ a finite set depending on those choices. No fixed-j limit asserted.
 
 [[file:2026-12-12-number-fields.org][Number fields and the conic obstruction]]. [[file:number-fields-review.org][Independent field and height review]] addressed. On the
 obstruction loci the required completions do not exist. The later
-local criterion and prime-ideal density extension await a fresh read. The split obstruction concerns certificates only.
+local criterion and prime-ideal density extension passed manuscript review. The split obstruction concerns certificates only.
 
-[[file:2026-12-12-height.org][Size of the conic obstruction]] and [[file:editorial-brief.org][proposed companion scope]].
+[[file:2026-12-12-height.org][Size of the conic obstruction]] and [[file:editorial-brief.org][approved companion scope]].
 The real and triadic places govern cofinite certificate access.
 Keep actual cycle exceptions separate. Tavis approved the standalone certificate paper and local DOI preparation. The point calculations belong in a later sym5-griffiths-level3 revision.
 
@@ -98,7 +98,7 @@ Only rank at most one is used on the untwisted curve. Both replays passed. Reser
 [[file:literature/2026-12-12-comparison.org][Certificate manuscript comparison and claim ledger]].
 
 Separate private lead on [[file:2026-12-12-kummer-codes.org][binary codes and Galois specialization]].
-[[file:kummer-review.org][Independent review]] includes a sharp genus formula, a proposed distance-two classification
+[[file:kummer-review.org][Independent review]] includes a sharp genus formula, the independently checked distance-two classification
 and a progression criterion. [[file:2026-12-12-factor-signs.org][Residues at irreducible factors]] treats all Frobenius types.
 No publication or priority decision on this lead.
 [[file:2026-12-12-three-ratios.org][Rational classification]] reduces the borderline to three explicit ratios.
