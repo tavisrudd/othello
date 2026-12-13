@@ -1,0 +1,227 @@
+#+title: C1514 · Checking the optimizer and its cost certificate
+#+date: 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c0829b4f380
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+Hand audit of [[file:../C1503/path.org][the path algorithm]] at 825391ce5 for
+[[file:index.org][surviving-block-loss]]. The transition, weighted elimination,
+cost replay and stated operation bound hold. State explicitly that
+the space count is in *labels*. Dense elimination keeps additional
+field entries for many states simultaneously. A cheap plan with a
+rank witness certifies an upper bound on the optimum. A minimum
+claim needs the cost comparison as well.
+
+The audit assumes fixed input order, verified matrices over the
+specified finite field, nonnegative integer prices and one identified
+block loss. Remove zero spaces, retaining distinct IDs for equal
+nonzero spaces. At positive target rank an empty remainder is
+infeasible. Reading and reducing the matrices is a separate charge.
+I checked the optimizer's use of the [[file:../C1503/grouped.org][grouped]] and [[file:../C1503/width.org][singleton]]
+caps, taking their width theorems as inputs.
+
+* Local moves and the existence of an optimum in the search
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c07f795e023
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+Write U and T for successive cuts around a purchase W. Equality
+of the three sums U+W, U+T and W+T is equivalent to each of
+U, W and T lying in the sum of the other two. Forward and backward
+induction from zero endpoints put U in the earlier span and T in
+the later span. Thus W can be lost. The converse uses the spans A
+and B strictly before and after W. Given W contained in A+B, take
+\(U=A\cap(W+B)\) and \(T=(A+W)\cap B\). In a decomposition w=a+b
+the terms a and b belong to U and T. For u=w+b the difference
+u−w lies in T, and for t=a+w the difference t−w lies in U. These
+choices agree at successive cuts. Skipping simply repeats a cut.
+Full rank is still required, as witnessed by the all-skip path.
+
+For transition generation choose a complement A of U∩W in U.
+Now U+W is the direct sum of A and W. For each legal T the
+projection to A is onto and has kernel J=T∩W. Choose a preimage
+in T of each a in A. Its W-coordinate is unique modulo J, giving
+a linear map \(f:A\to W/J\). Conversely take all a+w with
+\(w+J=f(a)\). This is the unique T for that pair and satisfies
+T+W=U+W. It has dimension dim A + dim J. Filter the dimension
+and check T+U=U+W. In particular an onto projection to A alone
+is insufficient. For U=0 and nonzero W it permits T=0, which
+would falsely make a lone purchase redundant.
+
+For the original cap in path.org, retain suppliers of a first basis
+and suppliers spanning all other blocks. At most 2r survive.
+With \(j=b+\lceil\log_q(2r)\rceil\) random relations, surjectivity
+at each block gives failure probability at most
+\((q^b-1)q^{-j}/(q-1)<1/(2r)\). The strict inequality covers
+q=2 as well. Some choice works simultaneously, and the spans
+of partial sums obey the three inclusions. This only has to work
+on the shortened solution. The stronger grouped cap applies to
+any feasible selection. For the sharper singleton cap delete
+redundant purchases until inclusion-minimal, including any free
+purchases whose removal preserves feasibility. Each reduction
+preserves optimality when started at an optimum. Use the chosen
+cap consistently in both S and D and in replay.
+
+* Weighted elimination
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c06b1557d8c
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+A label after input position i consists of a cut U, a row count h,
+a price and an actual independent ordered prefix of h rows from
+paid blocks. A path witness can be attached. Fix a basis of each
+block from its original rows and a canonical order within it.
+A full-rank family contains a basis in the union of these fixed
+bases, so enumerate all subsets of each paid basis, including the
+empty one. For a given purchase W the cost increment is independent
+of the subset and the next cut. At rank one, two equal nonzero blocks
+already require one payment with an empty row contribution.
+
+Fix (i,U,h). The ordered wedge lies in dimension \(d_h=\binom rh\).
+For a specified feasible continuation supplying r−h rows, wedge
+with their product and identify the top exterior space with the
+field. The resulting functional is nonzero exactly on prefixes
+that complete with those rows. If a prefix is discarded by
+increasing-cost elimination, its wedge lies in the span of
+retained wedges with cost at most its own. A nonzero evaluation
+therefore survives on an actual retained prefix. Equal cuts give
+the same legal future cut sequence. Equal i keeps future purchases
+disjoint from all prefix IDs. Equal h keeps the completion size.
+Consequently any complete path through the discarded label can
+be replaced without increasing cost. Apply the argument forward
+after every layer. No linear combination becomes a purchased plan.
+Keep original labels apart from the row-reduced vectors used for
+elimination. This argument also covers h=0 and h=r, where the
+exterior space has dimension one.
+
+* Replay as a two-sided check
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c0548e8e1c5
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+1. Require exactly the zero cut, empty product one and cost zero
+   at layer zero. Recompute the fixed input bases, field and cap.
+   Reject illegal keys, out-of-range dimensions or row references,
+   dependent lists and zero wedges, including at the last layer.
+2. Require every stored label to be an actual update of a stored
+   predecessor. Recompute the skip or the paid transition, subset,
+   concatenated row list, wedge and total cost. This gives genuine
+   witnesses by induction. Check the full price of W exactly once.
+3. Independently enumerate every legal update from those predecessors.
+   For each candidate wedge v of cost c require
+   \[
+       v\in\operatorname{span}\{v_a:
+       a\text{ stored at the same destination with cost }\le c\}.
+   \]
+   The destination includes layer, cut and row count. For replay
+   in increasing cost, insert the entire stored tie class before
+   checking that cost. This checks completeness for optimal
+   completions by the suffix argument above. No identical choice
+   of pivots or tie breaks is needed.
+4. Verify that the proposed output is feasible with recomputed
+   price equal to the last minimum at cut zero and h=r. Absence
+   of that state proves infeasibility only after both directions
+   of replay. For a feasibility-only check recompute rank initially
+   and after deleting each purchased block, using original rows.
+
+A concrete bad replay uses three equal rank-one blocks priced
+1, 1 and 4. After two purchases a path through cuts 0,V,0 has
+full rank and price 2. In the tie at layer two for cut V and
+h=1, retain the first purchase followed by a skip. At the last
+layer replace the terminal witness by one using blocks one and
+three at price 5. It has
+a legal predecessor through cuts 0,V,V,0 and spans the same
+top exterior space. Unweighted containment would allow this
+substitution. The skipped cost-2 candidate forces rejection
+when the comparison is made at its own price.
+
+* Time, space and operator costs
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c04bc6d673c
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+Let k be the selected cap. Across cuts there are at most
+\(S=\sum_{i=0}^k{r\brack i}_q\) keys before including h. A
+j-dimensional J in W can be enumerated by spanning tuples of
+length j. Summing the tuple counts for j through b gives at
+most \((b+1)q^{b^2}\) tries. Each map f takes at most \(q^{kb}\)
+choices. With \(D=(b+1)q^{b^2+kb}\), each source label generates
+at most \(1+D2^b\) attempts, including skip. Rejecting dependent
+tuples and repeating some J values respects this count.
+
+- At most \(S\sum_h d_h=S2^r\) labels survive per layer.
+  Form exterior coordinates as minors in \(d_h\,\mathrm{poly}(r)\)
+  field operations and test independence in \(O(d_h^2)\) more.
+  Row-space operations and canonicalization by reduced bases
+  take polynomial time in r per attempt given field operations.
+- Sort the source label references once by price. Traverse two
+  cursors over this list, one for skips and one for payments
+  shifted by the same W price. A paid label's expansions all
+  tie. Enumerate them one at a time and update the destination
+  immediately. A balanced search tree on reduced cut keys suffices.
+  Since \(S\le(r+1)q^{r^2}\), logarithmic dictionary and sorting
+  factors are polynomial in r and log q. Source references
+  and dictionary indices use words large enough to address
+  the current layer and input.
+- Thus the optimizer uses \(m S D\,2^{O(r)}\mathrm{poly}(r,\log q)\)
+  field and elementary indexing operations after preprocessing,
+  plus integer operations. Prices need enough bits for the sum
+  of all input costs. Input IDs also take logarithmically many
+  bits in the input size. This is not a unit-cost bit bound.
+  For bounded b and q, k grows at most logarithmically in r.
+  The sharper estimate \(S\le(k+1)q^{rk}\) by spanning tuples
+  gives the claimed \(m\,2^{O(r\log(r+1))}\) bound.
+- Two consecutive layers suffice. Dense pivot tables at all
+  destinations together can take \(S\sum_h d_h^2=S\binom{2r}r\)
+  field entries, in addition to the label metadata. There is
+  no need for an array of all candidate transitions. Storing
+  every layer's predecessors for a replayable history can take
+  \(O(m S 2^r)\) label records. Avoid copying an entire history
+  into each candidate. Replay can regenerate updates in the same
+  asymptotic operation bound for size-bounded layers with indexed
+  predecessors. Count reading the supplied certificate separately.
+
+** Optional way to return just the purchased IDs
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c0314ead8c2
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+The two-basis shortening argument can run incrementally on the
+actual prefix attached to each retained label. Put a paid block
+into a first list if it increases the first span. Otherwise put
+it into a second list if it increases that span. Ignore the rest
+for this summary only. Both lists have at most r IDs each.
+Their spans only grow. The first spans all paid rows. The second
+spans every block excluded from the first. At a feasible terminal
+label, losing a first supplier leaves the entire original surviving
+span available. Losing a second supplier leaves the first list.
+So the two lists give a feasible answer with no higher price,
+necessarily the same price at an optimum. Keep the original
+accumulated cost and wedge in the optimizer. This summary suffices
+for returning a plan and checking rank. It does not reconstruct
+the path or certify the intervening cost comparisons.
+
+* Comparison boundary
+:PROPERTIES:
+:ID: org:01a271b9-e339-747b-b624-2c0210aa33e0
+:ADDED: [2026-12-13 Sun 16:25]
+:END:
+
+Use [[file:../C1503/comparison.org][the existing source records]] for attribution and their stated
+partial read depths. No external sources were reopened for this
+proof check. Credit weighted representative families at elimination.
+Compare element-failure bounds only in the singleton specialization
+with matching assumptions on the field, rank and failure budget.
+Do not infer a general improvement for arbitrary budgets, a lower
+bound on all optimizers from a width obstruction or a measured
+crossover from a parameter bound. The [[file:../C1503/brief.org][editorial brief]] requires
+known, correct surviving rows. An unlocated corruption changes the
+problem.
