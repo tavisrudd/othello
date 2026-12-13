@@ -1,0 +1,203 @@
+#+title: C1492 · A sharp wide-window law for the overlap left after compression
+#+date: 2026-12-13
+
+* What survives as the error approaches one?
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-581444020f68
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Use the [[file:2026-12-13-binomial.org][conditional reconstruction problem]]. For m signs parameterize the
+positive probability by $p=\sin^2(\theta/2)$, $0\le\theta\le\pi$.
+Let θ range over any closed interval of length $\ell_m>0$ in
+$[0,\pi]$, possibly moving, shrinking or touching either endpoint.
+Write $R_m$ for the minimax TV error on this interval. Put
+\[
+ U_m=\ell_m\sqrt m,\qquad H_m=\sqrt{8\log U_m},\qquad K_m=U_m/H_m .
+\]
+If $U_m\to\infty$, then
+\[
+ 1-R_m\sim H_m/U_m,\qquad
+ k_m\sim K_m
+\]
+for the number $k_m$ of gaps in any maximizing ordered path.
+In particular for the full range of biases the best worst overlap
+is asymptotic to $2\sqrt{\log m}/(\pi\sqrt m)$. By comparison the
+best product imputation has worst overlap $2^{-m}$. Indeed the
+product of its two endpoint masses is at most $4^{-m}$ and uniform
+patterns guarantee overlap at least $2^{-m}$ with any law.
+
+The [[file:2026-12-13-radius.org][detector with unknown intensity]] has a corresponding sharp asymptotic.
+Keep $|\psi|\le b$ with $b>0$ fixed, $|\eta|\le a_n\to0$, and put
+$z_n=a_n\sqrt{nw_*}$ where $w_*=2e^b/(1+2e^b)$. When $z_n\to\infty$,
+\[
+ 1-\Delta_n\sim\frac{\sqrt{2\log z_n}}{z_n}.
+\]
+This conclusion takes one simultaneous limit, without substituting
+a diverging argument into the fixed-window normal approximation.
+
+* A path and two estimates of overlap
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-581341838ef0
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Let O denote overlap, one minus TV. By the [[file:2026-12-13-radius.org][ordered radius formula]],
+\[
+ 1-R_m=\min_{\theta_0<\cdots<\theta_k}
+       \frac{1+\sum_{j=1}^k O(P_{\theta_{j-1}},P_{\theta_j})}{k+1}.
+\]
+Here $P_\theta$ is the full product law. Count reduction gives
+identical overlaps. A maximizing path for the radius exists, for
+example by the maximizing block partition and its ordered maximizing
+parameters. Its union has area at least the sum of the block maxima,
+so the sum of successive TVs divided by the vertex count reaches
+the radius. Repeated rows can be removed.
+
+Suppress m on U,H,K. For one gap h the sum of square roots of the
+products of the two probabilities, over all sign patterns, is exactly
+$B=\cos(h/2)^m$ by the product formula and the angle convention.
+Pointwise minimum is bounded by geometric mean. Consequently
+\[
+ O\le B\le e^{-mh^2/8},
+\]
+using $\tan x\ge x$ to bound $\log\cos x$. An equally spaced path
+of $\lfloor K\rfloor$ gaps has each overlap at most $1/U$. Thus
+$1-R_m\le(1+o(1))/K$, and any optimizing k has $k\ge(1-o(1))K$.
+
+We require a matching bound on the number of gaps. The crude uniform
+inequality $O\ge B^2/2$ follows by Cauchy–Schwarz applied to the
+square roots of the minimum and maximum probabilities, whose sums
+before taking roots are O and $2-O$. For $h\le H/(2\sqrt m)$ this
+gives
+\[
+ O\ge \tfrac12 U^{-1/2+o(1)}
+\]
+as a uniform lower estimate by $\log\cos x=-x^2/2+O(x^4)$.
+The error term $m h^4$ tends to zero since $U\le\pi\sqrt m$.
+
+For fixed $0<\delta<1$ consider $h\le(1-\delta)H/\sqrt m$.
+Assume the interval between these two parameters stays at least
+$\rho=\ell_m/\sqrt U$ from both endpoints of $[0,\pi]$. We claim
+the stronger uniform lower estimate
+\[
+ O\ge U^{-(1-\delta)^2-o(1)}.                                \tag{1}
+\]
+The clearance is relative to the window, so the estimate also
+applies when the entire window approaches an endpoint.
+
+* Why the square-root loss disappears in the interior
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-581261fde11f
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Let P,Q denote the two one-sign laws. For one sign write
+$Y=\log(P/Q)$, and use the probability weights
+$D=\sqrt{PQ}/\cos(h/2)$ on the two outcomes. With independent draws
+from D and $S=\sum_{i=1}^m Y_i$, one has the exact identity
+\[
+ O=B\,\mathbb E_D \exp(-|S|/2).
+\]
+Indeed the geometric mean times the exponential factor is the
+smaller of the two product probabilities. The subscript denotes the
+corresponding product experiment where needed.
+
+Both one-sign log probabilities have derivatives bounded by $C/\rho$
+on the gap, by differentiating the sine and cosine squares. Thus
+$\|Y\|_\infty=O(h/\rho)=O(H/\sqrt U)=o(1)$. In addition
+\[
+ \mathbb E_D\sinh(Y/2)=0,\qquad
+ \mathbb E_D\cosh(Y/2)=1/\cos(h/2).
+\]
+The second identity and $\cosh x\ge1+x^2/2$ give
+$\mathbb E_D Y^2=O(h^2)$. The first identity and the uniform cubic
+remainder for sinh give $|\mathbb E_D Y|=O(h^3/\rho)$. Hence
+\[
+ \mathbb E_D|S|\le m|\mathbb E_D Y|+\sqrt{m\mathbb E_D Y^2}
+ =O(H^3/\sqrt U+H)=o(\log U).
+\]
+Jensen's inequality and the same expansion of $\log B$ prove (1).
+
+* Counting the short gaps
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-581186dd90b6
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Fix an optimizing path. Its mean overlap per gap is $O(1/K)$ by
+the path display and $k\to\infty$. For fixed δ, (1) implies that
+only $o(k)$ interior gaps can have length at most
+$(1-\delta)H/\sqrt m$, since $K U^{-(1-\delta)^2-o(1)}\to\infty$.
+The crude bound gives only $o(k)$ gaps of length at most
+$H/(2\sqrt m)$ anywhere. Of the others, those meeting the two
+boundary strips of width ρ number at most
+$4\rho\sqrt m/H+2=o(K)$ by disjoint interiors, counting separately
+the possible crossings of the two inner edges.
+
+All but $o(k)$ gaps therefore have length greater than
+$(1-\delta)H/\sqrt m$. Their sum is bounded by $\ell_m$.
+Taking the upper limit and then $\delta\downarrow0$ gives $k\sim K$.
+The contribution $1/(k+1)$ now forces the matching lower estimate
+on $1-R_m$. This argument also yields the following rigidity.
+For every fixed positive ε all but $o(k)$ gaps have length within
+relative ε of $H/\sqrt m$. Indeed the mean scaled length is at
+most $1+o(1)$, and the mean negative deviation from one tends to
+zero by the short-gap estimate and boundedness of that deviation.
+The mean positive deviation therefore tends to zero as well.
+
+* Transferring the rate to the full detector
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-58101dbb46db
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Write $r_l(a_n)$ for the sign radius at l pulses on this bias
+window. Set $w^+=w(b,a_n)$ as in the [[file:2026-12-13-radius.org][detector model]], and take
+\[
+ l_-=\lfloor nw_*-n^{7/8}\rfloor,\qquad
+ l_+=\lceil nw^++n^{7/8}\rceil .
+\]
+For large n both lie between 1 and n and both are asymptotic to
+$nw_*$. The following finite sandwich uses only the binomial
+count variance bound and TV contraction:
+\[
+ r_{l_-}(a_n)-\tfrac14 n^{-3/4}\ \le\ \Delta_n\ \le\
+ r_{l_+}(a_n)+\tfrac14 n^{-3/4}.
+\]
+For the right inequality preserve the recorded locations and draw
+from the count-specific centers. Sign radius is nondecreasing in
+count by projection. The firing probability is at most $w^+$, so
+the chance of more than $l_+$ pulses is at most the stated tail
+by Chebyshev's inequality.
+
+For the left inequality restrict to $\psi=b-\log\cosh\eta$ as in
+the critical proof. The compressed input law is constant, so any
+reconstruction has one common output law. From a full output keep
+the first $l_-$ signs, using a fixed fallback vector if too few
+occur. Under each true full law this gives the desired sign law
+up to TV at most the probability of fallback, bounded by the same
+tail. Applying the extraction to the common output gives a single
+candidate center. TV contraction and the triangle inequality prove
+the lower bound even when a decoder changes the firing locations.
+
+The success probability is $(1+\tanh\eta)/2$, hence
+$d\theta/d\eta=1/\cosh\eta$ and the angular width is asymptotic to
+$2a_n$. For both sign counts U is asymptotic to $2z_n$ and
+$H/U\sim\sqrt{2\log z_n}/z_n$. The additive tail is negligible
+since $z_n=O(\sqrt n)$ and diverges. This proves the detector claim.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e99-9b74-7289-8288-580f2806a24b
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+The interval length in the square-root probability coordinate
+determines both the number and typical placement of competing laws.
+The two boundary strips can have poor overlap approximations.
+Counting all but the shortest gaps by length there avoids any
+uniform normal approximation at zero probabilities. The discrepancy
+between one simultaneous limit and a formal substitution into the
+normal curve is settled at leading order only. No second term or
+uniform finite-error constant is claimed.
