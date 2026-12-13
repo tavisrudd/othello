@@ -101,3 +101,8 @@ configurations, measured cost and prior-work clearance remain open.
   description of the tripled coordinates and stated the query rule.
   [[file:comparison.org][The source comparison]] covers weighted, unweighted and
   general memory models. No priority conclusion.
+- [[file:2026-12-13-construction.org][One pass with rational weights]] · [[file:opus.org][Opus controls]] · [[file:astra-construction.org][review]].
+  Accepted with clarifications incorporated. Input precision may grow
+  in the comparison with real-input lower bounds. Specified the degree,
+  the zero-reading branch and the status of the two examples. See the
+  [[file:brief.org::*Revised proposal · attention-subset-cost][revised proposal]] before any manuscript work.

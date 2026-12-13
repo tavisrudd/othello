@@ -1,4 +1,4 @@
-#+title: C1494 · Two private proposals with distinct audiences
+#+title: C1494 · Attention summaries and identification
 #+date: 2026-12-13
 
 Tavis Rudd owns the decisions. [[file:compression.org][Compression]] and [[file:degree.org][degree]] at 4c8da2c29.
@@ -7,6 +7,40 @@ Both proposals lack an approved alias, manuscript, baseline PDF and
 public destination. Private technical reviews are linked below.
 Reading record below covers seven external papers and the supplied packet.
 Zero full reads, eight partial. No priority conclusion or performance claim.
+
+* Revised proposal · attention-subset-cost
+:PROPERTIES:
+:ID: org:01a26ebd-f7f5-7161-b8f3-78f27b3a2200
+:ADDED: [2026-12-13 Sun 02:31]
+:END:
+
+Await Tavis's approval before drafting. This narrower question about
+irreversible selection now takes precedence over the initial matching
+proposal below. Keep algebraic identification separate.
+
+- Write for approximation and streaming researchers who want to know
+  what a retained token buys in a normalized attention head. Begin
+  with the [[file:2026-12-13-seven.org][seven-token game]]. Five tokens suffice in hindsight.
+  Each of the six earlier tokens can become indispensable.
+- State the model before quoting any bound. The output must use a
+  single positive reweighting of original retained tokens for all
+  queries. An input register is free. The online lower bound allows
+  arbitrary side state. A cache storing other encodings is outside it.
+- Use [[file:2026-12-13-support.org][cross multiplication]] to cancel output derivatives directly.
+  Derive the exact worst-case count and the asymptotic uniform count
+  separately. Give the simplex interpolation argument in full. Then
+  let the last token test the lost denominator in the [[file:2026-12-13-eviction.org][streaming proof]].
+  At fixed positive radius and fixed dimensions the untied leading
+  coefficient changes from $d/h!$ to $(d+1)/h!$ before truncation
+  at input length. The tied case keeps $1/h!$.
+- Give the [[file:2026-12-13-construction.org][one-pass construction]] before the [[file:2026-12-13-two-endings.org][variants]]. Separate the
+  equal-mass length requirement, growing input precision and exact
+  rational cost from any claim about latency. Use [[file:comparison.org][comparison sources]]
+  to check the scope of earlier work. A broader priority audit and
+  independent manuscript reviews remain open.
+- Reserve the [[file:opus.org][million-record experiment]] for the accompanying guide
+  and benchmark plan. Both ppm controls are analytic in exact
+  arithmetic. Roundoff and a credible matched workload remain open.
 
 * Proposed treatment · positive-attention-matching
 :PROPERTIES:

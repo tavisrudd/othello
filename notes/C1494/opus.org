@@ -18,12 +18,13 @@ can see all three possibilities before the choice.
    coordinate. With a uniform hidden ending instead, keep the
    reveal independent of the choice.
 2. Move between queries $-\log2,0,\log2$. At the middle query the
-   late token needs more than half the weight. At the ends, one
-   surviving sign in the compulsory row forces a ratio above two,
+   late token needs more than half the weight. At the ends, zero
+   surviving signs give a zero reading where a positive one is required.
+   One surviving sign in the compulsory row forces a ratio above two,
    while the permitted interval forces it below two. Show the
    failed inequality even after allowing arbitrary reweighting.
-3. Undo the eviction and reveal the ending first. Show the two
-   admissible five-token choices by switching the table row in the
+3. Undo the eviction and reveal the ending first. Show two
+   five-token witnesses by switching the table row in the
    proof. Sweep the whole query interval. Display the residual
    factor $t(5-2t)$ with $t=e^u+e^{-u}$. Its maximum occurs at
    the middle. The endpoints match exactly. This is why sampled

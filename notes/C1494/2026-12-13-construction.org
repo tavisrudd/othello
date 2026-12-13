@@ -27,11 +27,15 @@ There is a one-pass construction with the following guarantees.
   is for producing rational weights and indices. It excludes
   exponentials when responding to a query.
 
-In particular at any fixed B, taking the degree just above
-$L/\log L$ as in the support theorem gives a cost polynomial in
-input precision and log accuracy per token. Working support
-and final support are different resources. This construction
-attains the two leading coefficients simultaneously.
+For fixed $B>0$ use the first degree with (2) in the support proof
+at most $\varepsilon$ (use twice (2) for tied values). With
+$L=\log(1/\varepsilon)$, Stirling's formula gives
+$p\log p+O_B(p)=L$ as $\varepsilon\to0$, hence $p\sim L/\log L$.
+The cost per token is polynomial in H, log length and log accuracy.
+The working and final support caps attain the leading upper coefficients
+in the unrestricted real-input theorems simultaneously. This comparison
+allows H to grow. With H fixed there are only finitely many distinct
+key and value pairs and identical pairs can share a representative.
 
 * Keep the denominators short
 :PROPERTIES:
