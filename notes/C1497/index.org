@@ -67,4 +67,4 @@ controls and a reason to stop if the use case fails.
 - [[file:brief.org][Proposed charter, calibration, visual plan and checklist]]. Approval
   pending. No manuscript or release.
 - [[file:adaptive.org][Adaptive transcript]] · [[file:log-grid.org][Sharp long-interval constant]]. Separate
-  supplements pending independent review.
+  supplements accepted in [[file:fable-adaptive.org][Fable’s technical review]].

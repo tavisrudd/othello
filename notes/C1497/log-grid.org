@@ -11,7 +11,9 @@ Separate from the known-mass problem. No claim of priority.
 :ADDED: [2026-12-13 Sun 01:45]
 :END:
 
-Let N be the least number of exact coefficients sufficient for
+Use the deterministic oracle of adaptive.org, with the full interval
+known in advance and consecutive jets on repeat visits. Let N be
+the least number of exact scalar coefficients sufficient for
 relative error ≤ ε simultaneously on a closed interval of positive
 gaps of log length R>0. Use unrestricted positive laws as in the
 proof and natural logarithms throughout. Then
@@ -19,7 +21,7 @@ proof and natural logarithms throughout. Then
   N ~ R log(1/ε)/π²   as R→∞ and ε→0,
 
 with no condition on the relative rates. This applies to fixed
-designs and, conditional on the transcript argument, to deterministic
+designs and, by the transcript argument, to deterministic
 adaptive acquisition. A geometric grid suffices at leading order.
 
 Indeed write f(u)=−log tanh(|u|/4), f(0)=∞. For u>0 expansion of

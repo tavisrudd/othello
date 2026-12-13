@@ -1,8 +1,8 @@
 #+title: C1497 · A common transcript for adaptive Stieltjes recovery
 #+date: 2026-12-13
 
-Supplement to [[file:proof.org][the fixed-design proof, 95df68859]]. Private, pending
-independent verification. No change to the known-mass bit theorem.
+Supplement to [[file:proof.org][the fixed-design proof, 95df68859]]. Private, accepted in
+[[file:fable-adaptive.org][independent review]]. No change to the known-mass bit theorem.
 
 * Exact oracle and statement
 :PROPERTIES:
@@ -10,7 +10,8 @@ independent verification. No change to the known-mass bit theorem.
 :ADDED: [2026-12-13 Sun 01:43]
 :END:
 
-Fix a nonempty target set E of positive gaps. A deterministic algorithm
+Fix a nonempty target set E of positive gaps, known before acquisition.
+A deterministic algorithm
 first acquires at most m ≥ 1 scalar coefficients, then estimates the
 whole function on E. A first visit to h returns F(h). The jth visit
 returns (−1)^(j−1) F^(j−1)(h)/(j−1)!. Each h>0 and the stopping
@@ -20,15 +21,25 @@ All data are exact. The loss is sup over g∈E of |estimate(g)/F(g)−1|.
 For nonzero positive laws μ on [0,∞) with ∫ dμ/(1+x)<∞, F(g) =
 ∫ dμ(x)/(x+g), the minimax loss is exactly
 
-  inf_{h_1,…,h_m>0} sup_{g∈E} 2|B(√g)|/(1+B(√g)²),
+  min_{h_1,…,h_m>0} sup_{g∈E} 2|B(√g)|/(1+B(√g)²),
   B(z) = ∏_{j=1}^m (z−√h_j)/(z+√h_j).
 
 The same equality holds restricting the class to laws with at most
 m+1 finite atoms and arbitrary positive weights. Here that restriction
-means purely atomic measures on finite sites. The infimum need not
-be taken by any particular design. The fixed-design theorem supplies
+means purely atomic measures on finite sites. A minimizing design exists for
+every such E, as proved below. The fixed-design theorem supplies
 the upper bound. Thus the Θ(R log(1/ε)) count for reporting the
-whole log-gap interval of length R≥1 persists under adaptation.
+whole log-gap interval of length R≥1 persists under adaptation
+for 0<ε≤1/2.
+
+To see attainment, compactify each sample gap by adjoining 0 and ∞
+(equivalently use the coordinate h/(1+h) in [0,1]). For each fixed
+positive g the absolute factor in B extends continuously with value
+one at both ends. Thus the supremum of the losses over E is lower
+semicontinuous on a compact product and has a minimum. Replacing
+any boundary coordinate by a finite positive gap can only reduce
+each absolute product. Since b↦2b/(1+b²) increases on [0,1], the
+replacement remains minimizing. This also covers unbounded E.
 
 * One branch determines the lower bound
 :PROPERTIES:
@@ -107,8 +118,8 @@ compression on an infinite target set.
 :ADDED: [2026-12-13 Sun 01:43]
 :END:
 
-The oracle chooses gaps before any individual target is revealed.
-An oracle allowed to query a disclosed singleton can read it exactly.
+The goal is simultaneous accuracy on E throughout acquisition.
+If E is a known singleton, one query suffices.
 The statement gives no lower bound for known masses, known total
 measure, arbitrary derivative orders at unit cost, arbitrary linear
 functionals, randomized expected loss or adaptive noisy data.
