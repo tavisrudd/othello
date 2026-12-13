@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build](#build)
 
-We prove that every critical value of the weighted cubic on a centered unit sphere is a singularity of its density. This is the law of standardized skewness for independent Gaussian measurements of a common mean with known relative precisions. At a shared height even two contributions can cancel to arbitrarily high finite order. We separate the oscillations of a product of Airy functions on three rays and transfer their multiplicities to the sphere. These multiplicities determine the least differential order of the characteristic function and the least recurrence width of the even moments. Despite generically exponential width, the first n − 1 nonconstant even moments determine the n weights, with quasi-linear arithmetic in both directions.
+We prove that every critical value of the weighted cubic on a centered unit sphere is a singularity of its density. This is the law of standardized skewness for independent Gaussian measurements of a common mean with known relative precisions. As n varies, two contributions at a shared height can cancel for any prescribed positive odd number of successive orders before a term survives. We separate the oscillations of a product of Airy functions on three rays and transfer their multiplicities to the sphere. These multiplicities determine the least differential order of the characteristic function and the least recurrence width of the even moments. Despite generically exponential width, the first n − 1 nonconstant even moments determine the n weights, with quasi-linear arithmetic in both directions.
 
 ## Five laboratories
 
