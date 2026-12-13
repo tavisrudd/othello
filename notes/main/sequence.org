@@ -56,20 +56,26 @@ across the whole programme. The seven-paper list below records the
 reading order and the briefs. It is not a separate execution queue.
 Use =c ID= for state. Re-rank when a control wins or a blocker clears.
 
-1. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Assemble the seven-token opening
-   and the irreversible eligibility result. [[file:../C1509/2026-12-13-control.org][A fixed-width control]]
-   answers the slider without retaining any original. Make the
-   provenance contract visible before any speed comparison.
-2. [[file:../C1510/index.org][C1510 · ordered-reconstruction]]. Put the [[file:../C1527/recovery.tex][fixed-budget example]]
-   and [[file:../C1527/scale.tex][shared-setting scaling law]] through the parent paper’s
-   comparison and charter review. Neither relies on fitting novelty.
-3. [[file:../C1524/index.org][C1524 · fixed-budget selection]]. [[file:../C1524/comparison.org][Two published controls]]
-   change the question. Check the [[file:../C1524/split.org][sharp asymmetric guarantee]]
-   against damped scaling and the original 1994 and 2006 sources.
-   Assess box projection independently. No general priority verdict.
-4. [[file:../C1528/panels.org][C1497 and Ergodis C1684]]. First implementation bet. Test whether
+The launch opener is [[file:../C1509/attention-subset-cost.pdf][attention-subset-cost · 12-page private draft]].
+[[file:../C1509/2026-12-13-review.org][C1509 review and validation]] · [[file:../C1509/opening.org][Opus handoff]]. Keep public preparation
+behind Tavis’s charter decision. Distinguish retaining evidence from
+answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals]].
+
+1. [[file:../C1510/index.org][C1510 · ordered-reconstruction]]. Compare the [[file:../C1510/2026-12-13-length.org][sharp Fisher-length law]]
+   and the [[file:../C1510/2026-12-13-bridge.org][shared-policy count and entropy bounds]] with earlier minimax
+   and mixture results. The exact rational sampler achieves the leading
+   overlap on the full range. Confirm its place in the paper before
+   drafting that extension. The three-sign opening remains first.
+2. [[file:../C1524/index.org][C1524 · fixed-budget selection]]. [[file:../C1524/2026-12-13-scaling.org][Adaptive lower bound and scaling comparison]]. Credit generalized scaling for smaller steps. Challenge
+   the box projection independently and pursue the 1994 and 2006
+   originals. No general priority verdict.
+3. [[file:../C1528/panels.org][C1497 and Ergodis C1684]]. First implementation bet. Test whether
    fewer expensive integral evaluations pay for setup at matched
-   enclosure width. Opus can run it independently. Check [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]] alongside it where existing code makes a comparison cheap.
+   enclosure width. Opus can run it independently alongside
+   [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]].
+4. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. On charter approval align the
+   existing guide and manuscript with the revised scope. Carry the
+   heavy ending and the equal-mass qualification into every summary.
 5. [[file:../C1511/index.org][C1511 · radial-moment-inversion]]. Pair the sixth reading with
    [[file:../C1527/signal.tex][the stability limit]]. Test realistic precision and a bounded noise range.
 6. [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence

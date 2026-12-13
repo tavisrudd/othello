@@ -378,8 +378,8 @@ batch. The discrete entropy lower bound also lower-bounds the
 expected shared fair bits, since the terminating bit strings form
 a prefix code and the shared index is their function. Uniform
 rejection matches the order for the stated overlap rate. The sharp
-constant, exact minimax replay cost and leading overlap constant
-remain open. The grid
-constant is deliberately loose. The six-document exact center is
+shared-bit constant and exact minimax replay cost remain open.
+The [[file:2026-12-13-length.org][subsequent Fisher-length proof]] settles the leading overlap constant
+and achieves it with a different grid. This grid constant is deliberately loose. The six-document exact center is
 a mixture of witnesses, but no general finite-N equality is used.
 Compare exact count centers and policy mixtures before claiming one.
