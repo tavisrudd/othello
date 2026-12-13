@@ -1,0 +1,128 @@
+#+title: C1502 · Astra referee report on the coordinate-pencil decoder
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e42ee30628bc
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+I read integration.org at 6a8a168b3 with patch.org and lift.org as
+prerequisites. The main contribution is an efficient inverse from the
+coordinate pencils to normalized heights. It converts a local decoder
+into a certifying global decoder while avoiding a star search for every
+line and a dense solve across all points.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e42dafbb38a7
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+The dependence on the number B of line blocks is the useful feature.
+At fixed q, r grows logarithmically in B, so the bound is quasilinear
+even with a complete replay. The result concerns complete labelled
+blocks and, at higher precision, the fixed frame, ordered complements
+and ring model of lift.org. It gives neither a practical estimate of the
+polynomial in q nor a guarantee of identifying a transmission outside
+the stated radius. I have assessed the mathematics, without a priority
+or implementation review.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e42ccecf6af9
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+1. On a decoded line the surrogate heights and true heights differ in
+   the quotient by the map sending the two anchors to their projected
+   differences. Homogeneity extends this identity to arbitrary nonzero
+   representatives. Thus evaluation at the sum minus evaluation at both
+   summands exactly removes the anchor choice.
+2. In each three-coordinate plane the three-pencil kernel argument in
+   patch.org applies with ambient values. Once heights vanish at its
+   basis points, the linear ambiguity sends each basis vector into its
+   own span. Its contribution to f is the constant diagonal difference
+   d_i-d_j. A separate solve per ordered pair is therefore valid.
+3. Appending a new coordinate preserves the two entries used by the
+   ratio functional. The new summand has zero height, so the increment
+   really is the functional evaluated on E. At the all-ones point the
+   sum of increments equals minus the unknown initial ratio. This
+   checks the subtraction sign in lines 93–94. With pivot i the
+   recovered component is minus x_j times that ratio difference. A
+   missing coordinate annihilates every joining line and hence also
+   gives a well-defined component. This includes support one, and at
+   q=2 the centered two-coordinate function vanishes as required.
+4. The quotient counts give J=1+qt and U=1+q+q²t. Counting with
+   repetitions costs at most rJt plane visits. Dividing by B gives
+   the stated bound since U exceeds q²t. Each plane has polynomial
+   size in q, and its interpolation, vote processing and quotient
+   conversions have polynomial cost in q,r. The same holds for each
+   of at most r(r-1) local solves. At most r components per point
+   each use at most r joins. Even recomputing the all-ones sums
+   preserves the bound. U/B=(q+1)/J, and full replay has B terms.
+   For r=3 there is just one plane per star and the exterior quotient
+   is zero, covered by the erasure convention in patch.org.
+5. The global weighted cost bounds each queried star's cost. Thus a
+   qualifying word forces all queried blocks and the normalized
+   inverse. On arbitrary inputs only a re-encoded word passing the
+   strict test is accepted. The distance qt rules out two such words
+   since their mutual distance is at most s+e+e'. The digit procedure
+   retains this guarantee by the temporary-erasure inequality of
+   lift.org. Its scaled differential uses the very same anchor
+   convention. The recovered pivot-zero, frame-zero heights are the
+   unique normalized solution, so there is no extra global elimination.
+   The n-1 baseline evaluations and final original-observation replay
+   fit the stated ring cost.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e42b26fdaa5d
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+The separation of the plane solve from the support recursion makes
+the independence of the diagonal choices easy to check. A reader
+starting at lift.org could miss where the full-word oracle is proved.
+The dependency order is local decoding, normalized kernel, integration,
+then the digit induction.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e42a7b16a897
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+None. I found no obstruction to the inverse, certification or complexity
+bounds under the stated arithmetic assumptions.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e429693a60de
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+1. In integration.org lines 14–17 spell out how to avoid scanning B
+   lines per query. Enumerate normalized quotient points in V/X for
+   a pencil and V/L for a star, using a complement from elimination.
+   Inside a plane enumerate kernels of nonzero normalized dual vectors.
+   These loops take polynomial work per output. For sorting canonical
+   keys, fix a numbering of field elements. Even a scan of q labels
+   by equality suffices per entry. Each lookup by binary search adds
+   only O(log B) key comparisons.
+2. In lift.org lines 19–24 point to integration.org for the full-word
+   decoder. The local statement of patch.org by itself returns a
+   single block. In integration.org line 98 one could display the
+   final multiplication by minus x_j to make the sign explicit.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26edd-6aec-769c-bf9f-e428bdb38849
+:ADDED: [2026-12-13 Sun 03:05]
+:END:
+
+Accept after minor clarification for use as a technical component of
+the proposal. The inverse and error test are complete. The suggested
+indexing detail would make the time bound reproducible directly from
+the algorithm, and the dependency pointer would prevent confusion
+between the local and global guarantees.
