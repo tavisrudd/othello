@@ -136,3 +136,45 @@ from these exploratory rows. Inspect the zero-feature limit.
 Challenge the ordered sampler with the physically relevant one-sided
 temperature range. Give attention and Stieltjes their cheapest
 alternatives before claiming application value.
+
+[[file:2026-12-13-depth.org][Depth check]]. Joint loses to both task-only and retuned ridge
+on squared loss at all four depths. At depth 10 the joint direction
+beats shuffled labels, yet the task-only loss is still lower.
+CKA ranks 10,4,6,8 by proximity. The map distance ranks 10,8,6,4.
+Depth four has only 0.00000129 mean squared centered spread.
+The uniform eight-class predictor pays 7/8, explaining why a small
+gain in squared loss can accompany a large change of winning label.
+Neither agreement ranking gives a positive teacher win in these rows.
+
+[[file:alternatives.org][Three hand probes]]. One guessed temperature is already minimax on
+the equal positive-gap case. The shared-intercept use survives.
+A polynomial summary handles the retrieval statistic without
+preserving rows. The Stieltjes two-reading example has a matching
+chord solution. [[file:modular.org][The modular core check]] further limits the flow case.
+
+Ceiling after 4 · A P D O G T S M. The attention theorem loses a
+speed narrative but keeps the exact irreversibility result. P loses
+its strongest immediate predictive interpretation. Before downgrading
+D further remove the most obvious numerical and split confounds.
+
+* Round 5 · remove the scale confound and open the reserve
+:PROPERTIES:
+:ID: org:01a26ff7-3167-7213-9294-3c9513bba841
+:ADDED: [2026-12-13 Sun 08:13]
+:END:
+
+Probe order D P A G T O S M. At every depth from round 4, center
+each feature block on its support mean and divide by support RMS
+centered norm. Add a common class intercept (center the support
+and calibration task labels). Tune the student ridge penalty on
+calibration over the previous grid, retaining 0.1 for the teacher.
+Compare joint to the same-scale task-only, shuffled, tuned base
+and full append on words 6–7. Reverse support and calibration and
+repeat selection as a sensitivity check, using the same 16 reserved
+words. Freeze all choices before opening them. Compare the
+calibration-selected best student-only arm over all depths and
+the calibration-selected joint depth. Count any ties against a
+claim of improvement. Check the raw untuned procedure on these
+same words as a secondary comparison. Require both support orders
+to favor the teacher before advancing to a larger study. One
+encoder and overlapping groups cannot establish generality.

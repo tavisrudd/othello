@@ -1,0 +1,18 @@
+#+title: C1520 · Layer sensitivity · 13 December
+
+From notes/C1520 run
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with numpy==2.5.4 --with scipy==1.18.1 python depth.py | cmp - depth.json
+sha256sum -c depth.sha256
+#+end_src
+
+Use [[file:2026-12-13-screen.org][the screen environment]] and [[file:2026-12-13-adapt.org][the direct-refit checks]].
+Round 4 fixed in 7a846b9b4. The JSON keys are one-based encoder
+depths. CKA is the normalized inner product of centered Gram
+matrices across support plus calibration. Distance is the Frobenius
+norm between calibration ridge maps. Spread is mean squared
+distance from the feature mean. Reuse of round 3 test rows makes
+this exploratory. Same teacher, no new seeds. Depth four must
+match adapt.json on all previously observed fields. Results and
+decision in [[file:rounds.org][round 4]].
