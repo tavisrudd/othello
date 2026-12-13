@@ -1,0 +1,469 @@
+#+title: C1495 · Which difference peaks survive missing or spurious subset sums? · 13 December 2026
+
+Private proof record. Coordinates are exact. No priority, runtime,
+deployment or numerical stability assertion. The clean histogram
+method and its hypothesis have signal-processing precedents. Below
+the random threshold is for strict separation of positive peaks,
+not general identifiability.
+
+* Observations and conventions
+:PROPERTIES:
+:CUSTOM_ID: models
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9fef961699
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Know n and write N=2^n. A translated cube has vertices
+\[
+ C=c+\{\textstyle\sum_j b_j a_j:b_j\in\{0,1\}\}
+\]
+in a torsion-free abelian group. All sums with coefficients in
+{−1,0,1} must be distinct as the coefficient vector varies. Call
+this ternary injectivity. Equivalently there is no nonzero relation
+with coefficients of magnitude ≤2, since every such coefficient
+is a difference of two ternary digits. The output is the directions
+a_j up to sign and permutation. In this model D=N distinct vertices
+are possible observations. Take n≥2.
+
+In the second model take positive real masses a_j satisfying the
+same condition. Observe the distinct squares of signed sums
+\((\sum_j s_j a_j)^2\), signs s_j=±1. All signed sums are distinct
+and nonzero, so there are D=N/2 observations. Lift each observed
+positive square to both roots. The clean lift is a translated cube
+with steps 2a_j, paired by negation. Divide recovered directions
+in absolute value by two. Take n≥3 unless specified. Results here
+require exact roots and comparisons and concern sets without
+multiplicities. The scale and dimension are known.
+
+For a difference modulo sign, join distinct lifted vertices separated
+by that difference. In the first model use the observations directly.
+Ternary injectivity implies that each clean nonzero difference has
+one ternary word modulo overall sign. A word of support k prescribes
+opposite bits in k coordinates and permits a common arbitrary choice
+in the remaining coordinates. Its graph is a matching of N/2^k
+edges, since a point cannot have both prescribed endpoint patterns.
+There are \(2^{k-1}\binom nk\) such directions of support k. Support
+one is precisely the sought dictionary.
+
+* Sharp adversarial thresholds
+:PROPERTIES:
+:CUSTOM_ID: corruption
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9e451f7759
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Let E clean observations be erased and I new ones inserted, measured
+as actual set differences. In the square model assume positive
+insertions. Use e=E, i=I on vertices or e=2E, i=2I after the square
+lift. Let M=N−e+i be the resulting vertex count.
+
+- If E+I<D/4, return the differences with maximum disjoint matching
+  size strictly greater than M/2−N/8. This returns exactly the
+  dictionary. The cutoff knows N,M only.
+- If E+I=D/4, every integral split of this budget admits ambiguous
+  data, including with the largest square known and present.
+- For raw edge counts strict separation holds if E+2I<D/4.
+  Every integral split at equality admits a tie for the lowest
+  generator versus a false peak. Insertions alone can reverse the
+  order strictly inside the matching radius when an integer I lies
+  strictly between D/8 and D/4.
+
+Indeed at least N/2−e edges remain for each generator. Each other
+matching contains at most N/4 clean edges, and each additional edge
+uses at least one distinct inserted point. The stated cutoff is
+the midpoint between those two bounds. For raw counts an insertion
+can support two edges, giving N/4+2i instead. For one difference
+all edges lie on finite paths in cosets of its infinite cyclic
+subgroup. Each path of h vertices contributes floor(h/2) to a
+maximum matching. Grouping even all M(M−1)/2 pair differences and
+using this rule needs no additional samples.
+
+** Sharpness and detection
+:PROPERTIES:
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9d4734d110
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+On vertices take the first two steps a,b and replace b by a+b.
+The two four-point cubes intersect on {0,a,a+b}. Keep all other
+steps. One may take a=1,b=10 and successive powers of ten. In
+both lists injectivity and overlap follow by comparing digits,
+since differences here have original coefficients bounded by four
+and the leading nonzero digit dominates the rest.
+
+For squares use the first three steps a=1,b=10,c=100 and replace
+b,c by b+a,c−a. Keep subsequent powers of ten. The transformation
+is invertible over the integers and the new steps are positive.
+Differences of ternary words have old coefficients bounded by six,
+again too small for cancellation. The total, hence the largest
+square, stays fixed. In subset-sum coordinates each fixed choice
+of the b,c bits and higher bits gives a pair separated by a.
+When the b,c bits agree both points survive, otherwise the pair
+moves by ±a, leaving one point in common. Distinct higher-bit
+patterns cannot overlap by digit comparison. The overlap is 3N/4
+and is complement invariant because totals agree. Center, double
+and square to get exactly 3D/4 common observations.
+
+In either model start with the intersection and add I observations
+from each exclusive set of size D/4. Both candidate dictionaries
+lose E=D/4−I and gain I observations. This proves the full boundary
+claim. In particular replacements alone reach ambiguity at D/8
+when integral. For squares with n=2 the displayed fractional
+threshold is not integral. A single loss is already ambiguous for
+(1,4) and (2,5), both with smaller positive root 3.
+
+For raw counts take steps 1,3,10,100,…, stopping after n entries.
+Dominance still works since 2(1+3)<10. There are N/4 groups
+{0,1,3,4} plus their own higher-digit translate. After expanding
+a group to include 2, intergroup gaps remain at least six. Erase
+one outer endpoint 0 or 4 in each of e groups. Insert 2 in each
+of i other groups. This works whenever e+i≤N/4. The score at 3
+is N/2−e, the least possible true score, and the score at 2 is
+N/4+2i. Each inserted midpoint creates two edges sharing a vertex.
+At equality the two scores therefore tie, without strict recovery.
+For squares use complementary pairs of groups, deleting reflected
+endpoints and inserting reflected midpoints. They are distinct
+groups for n≥3, so no inserted midpoint is the overall center.
+Center and double as before. All lifting scores are preserved
+with doubled shifts. This proves the same claims for E,I in square
+units, including ties. A tie does not by itself rule out another
+decoder.
+
+One can certify that a promise is inconsistent. If the matching
+output is malformed, or no candidate with that dictionary is
+within strict radius, no promised source exists. Check ternary
+injectivity and regenerate the candidate. In the translated model
+try each alignment of one candidate vertex to one observed vertex.
+Any in-radius source has a common point and each sign change
+merely translates a cube. In the square model the dictionary fixes
+the spectrum directly. This finite test may be expensive. A
+successful consistency check cannot certify honesty of the channel.
+One can replace a whole source by a different valid clean one.
+Ordinary distinct subset sums also do not suffice. Steps 1,2,…,N/2
+in successive powers of two fill [0,N−1]. Raising the last by one
+exchanges N/2 for N. One erasure leaves the same set.
+
+* A transition for strict peak separation
+:PROPERTIES:
+:CUSTOM_ID: peaks
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9cddf3a309
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Start again with clean data. Let n tend to infinity. In the first
+sampling model every one of the D observations is retained
+independently with probability p. Write λ=Dp² and H=log n.
+All logarithms are natural. Score a direction by its raw edge count
+on the observed vertices. For squares use half the lifted edge
+count. The rule takes the n largest positive scores, refusing if
+there are fewer or if the boundary is tied. It needs n and the
+unlabelled set only. Success means exactly the true directions
+returned. No assumption about p is required by the rule.
+
+Define
+\[
+ I_a(s)=a-s+s\log(s/a),\quad
+ s_0(1-\log s_0)=3/4,\quad 1/4<s_0<1/2,\quad c_*=1/I_{1/2}(s_0).
+\]
+The equation has one solution in this interval by monotonicity
+and endpoint values. If λ/H tends to c<c_* the success probability
+tends to zero. If c>c_* it tends to one, including c=∞.
+Below threshold at any fixed c>0, with high probability some false
+score strictly exceeds some true score. The same results hold for
+
+- a uniform m-subset of the D observations without replacement,
+  with λ=m²/D,
+- m independent uniform draws with replacement followed by
+  deduplication, with the same λ.
+
+The iid model does not weight repeated observations by their
+multiplicities. No statement about dependent time traces follows.
+For Bernoulli sampling, the expected number of observations at
+the transition is asymptotic to √(c_* D log n). For squares use
+D=N/2 here even though there are N lifted vertices.
+
+** A joint Poisson comparison
+:PROPERTIES:
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9b84fb6187
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+For vertices each score has distribution Bin(D/2^k,p²). For
+squares and k<n, opposite edges occur in pairs. No such edge
+joins antipodes, and distinct opposite-edge pairs use disjoint
+antipodal classes by the matching property. The projected edges
+thus give the same binomial formula. A full-support square
+direction has one potential edge and score at most 1/2.
+
+Retain only the n true and n(n−1) support-two directions.
+Their underlying index graph on D observations is simple for n≥5.
+In the square case, two vertex classes determine two possible
+difference directions. Choosing one root versus its opposite
+complements the set of differing bits, giving support sizes k
+and n−k. At most one has size ≤2 for n≥5. Thus each retained
+edge is used once. The maximum degree is ≤n².
+
+When λ=O(H) the joint score law differs by o(1) in total variation
+from independent Poisson scores, of means λ/2 and λ/4 respectively.
+Here is a direct bound. Reveal the indicators of retained edges
+in any fixed order. For the next edge let X be its indicator,
+Y the vector of previous indicators on disjoint edges, and Z those
+on incident edges. X is independent of Y. Put q=p². The average
+absolute difference of the conditional success probability from q
+equals
+\[
+ \sum_{y,z}|\Pr(X=1,Y=y,Z=z)-q\Pr(Y=y,Z=z)|.
+\]
+For each y the signed sum in z is zero. Bound the absolute term
+at z=0 by the sum of the others. This makes the display at most
+twice \(\Pr(X=1,Z\ne0)+q\Pr(Z\ne0)\).
+Each incident pair costs at most p³+p⁴ by a union bound.
+Replacing one conditional law at a time by the independent one,
+starting at the last edge, sums these errors by the triangle
+inequality. There are O(D n⁴) ordered incidences. Replacing each
+independent Bernoulli(q) by Poisson(q) costs at most q², since
+their total variation is q(1−exp(−q)). Summing by direction
+cannot increase total variation. The total error is therefore
+\[
+ O(D n^4 p^3+D n^2 p^4)=o(1),
+\]
+as D grows exponentially. This is a joint estimate, so no
+multiplication by the number of possible score thresholds is needed.
+
+** Competing extremes
+:PROPERTIES:
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9a0a307f02
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Let s=s_0, I=I_{1/2}(s). Then I_{1/4}(s)=2I by the defining
+equation. We have s>3/8 since log(8/3)<1. Also I<1/32 from
+monotonicity and log(3/4)<−1/4. For k≥2 the increment
+\[
+ I_{2^{-k-1}}(s)-I_{2^{-k}}(s)=s\log 2-2^{-k-1}
+\]
+is at least s log 2−1/8>I. In particular there is a fixed
+γ>0 with
+\[
+ I_{2^{-k}}(s)\ge k I+(k-2)\gamma\quad(k\ge2).
+\]
+
+For λ/H→c>c_* use the cutoff sλ. A binomial of mean aλ has
+tail at most exp(−λ I_a(s)) in the direction away from its
+mean, by applying exponential Markov with exponent log(s/a)
+and 1+x≤exp x. A union bound over true directions costs
+n exp(−λ I). The false directions cost at most
+\[
+ \sum_{k=2}^{n}(2n)^k\exp[-\lambda(k I+(k-2)\gamma)].
+\]
+Both vanish. In the square case omit k=n from this sum and use
+1/2<sλ eventually. The bounds also show that for λ/H→c_* all
+supports ≥3 have maximum below (s−ξ)λ with probability tending
+to one for a sufficiently small fixed ξ>0. Indeed the k=3
+inequality is strict at s and all subsequent increments remain
+strictly larger than I by continuity for fixed ξ small. The
+resulting geometric sum vanishes.
+
+For 0<c<c_* take a small ξ>0 so
+c I_{1/2}(s−ξ)<1 and c I_{1/4}(s+ξ)<2, staying between 1/4 and
+1/2. A Poisson variable of mean aλ has probability
+exp(−λ I_a(v)+O(log λ)) at an integer nearest vλ for fixed
+v>0, by Stirling's formula. Under the independent comparison,
+the expected number of true scores at the lower point and of
+support-two scores at the higher point both diverge. Independence
+gives both occurrences with probability tending to one. Transfer
+by the joint estimate. If c=0 the expected number of zero true
+scores under that comparison is n exp(−λ/2)→∞, again sufficient
+by independence since a zero true score prevents success.
+
+* Critical window and integer ties
+:PROPERTIES:
+:CUSTOM_ID: window
+:ID: org:01a26e7d-e98b-70b2-96b8-ce9967814345
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Still write s=s_0 and I=I_{1/2}(s). Put
+\[
+ a=\log(2s)<0,\quad b=\log(4s)>0,\quad
+ u=1/(2(b-2a)),\qquad v=(-1/2-au)/I.
+\]
+Here b−2a=−log s>0, and v<0 since b−a>0. Define
+\[
+ \lambda_0=c_*H+v\log H,\qquad z_n=\lambda-\lambda_0,
+ \qquad R_n=s\lambda+u\log H.
+\]
+If λ/H→c_* and z_n tends to plus or minus infinity, the success
+probability tends to one or zero respectively. In particular
+λ=c_* log n itself is on the success side.
+
+For a subsequence on which z_n→z is finite and the fractional
+part of R_n tends to θ∈[0,1], define for integer j
+\[
+ A_j=\frac{\exp(-Iz-a(j-\theta))}
+              {(1-2s)\sqrt{2\pi s c_*}},\qquad
+ B_j=\frac{\exp(-2Iz-b(j-\theta))}
+              {(1-1/(4s))\sqrt{2\pi s c_*}} .
+\]
+Then the success probability tends to
+\[
+ \sum_{j\in\mathbb Z}
+       (\exp(-A_{j-1})-\exp(-A_j))\exp(-B_j).
+\]
+The limit is strictly between zero and one. This subsequence
+qualification keeps integer-score ties in the formula.
+
+To see this, take h=floor(R_n)+j for fixed j and put w=h−R_n.
+Under the independent comparison, the expected number of true
+scores ≤h is
+\[
+ (1+o(1))\frac{\exp(-Iz_n-aw)}
+                  {(1-2s)\sqrt{2\pi s c_*}} .
+\]
+The expected number of support-two scores ≥h is the analogous
+expression with 2I,b and 1−1/(4s). Indeed for a Poisson mean
+dλ, Stirling at h gives mass
+\[
+ (1+o(1))(2\pi s\lambda)^{-1/2}
+ \exp[-\lambda I_d(s)-(u\log H+w)\log(s/d)].
+\]
+The Taylor remainder in the exponent is O((log H)²/λ)=o(1).
+The outward tail divided by the mass at h tends to the geometric
+sum with ratio 2s on the true side and 1/(4s) on the false side,
+by the successive Poisson ratios, uniformly dominated by a geometric
+series with ratio below one. Multiply by n and n(n−1) respectively.
+The two log H coefficients cancel since
+vI+ua=2vI+ub=−1/2. These relative estimates apply to the independent
+comparison even for unbounded z_n=o(H).
+
+At z_n→+∞ both expectations vanish. At z_n→−∞ both diverge
+and the two bad events occur with probability tending to one.
+For finite limits, writing M for the true minimum and F for the
+support-two maximum, independence gives
+\(\Pr(M>h)\to e^{-A_j}\) and \(\Pr(F<h)\to e^{-B_j}\).
+Here individual tail probabilities go to zero. The centered extremes
+are tight by taking j large in either direction in these limits.
+Thus summing over M=h, F<h gives the formula, first in a bounded
+window and then by tightness. Each j has positive limiting mass for
+M=h, and conditional success at that j is strictly between zero and
+one. Higher supports are negligible by the preceding bound.
+Transfer event probabilities, rather than vanishing relative tails,
+by the total variation estimate.
+
+* Other sampling access
+:PROPERTIES:
+:CUSTOM_ID: access
+:ID: org:01a26e7d-e98b-70b2-96b8-ce98ed1ff594
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+For λ=m²/D=O(H), couple the uniform m-subset and Bernoulli sampling
+at p=m/D by one random ordering. The Bernoulli prefix length K is
+independent of the ordering and has law Bin(D,p). With probability
+tending to one, |K−m|≤D^{1/3} by variance ≤m. For m iid draws,
+the number R of distinct draws satisfies E(m−R)≤m(m−1)/(2D)
+by counting equal pairs. Thus |R−m|≤D^{1/3} with probability tending
+to one. Conditional on R the distinct set is uniform by symmetry,
+so the same coupling works.
+
+Between the two deterministic prefix lengths max(0,m−ceil(D^{1/3}))
+and m+ceil(D^{1/3}), the expected number of new support-one or
+support-two edges is
+\[
+ O\big(n^2 D^{1/3}(m+D^{1/3})/D\big)=o(1).
+\]
+Indeed at least one endpoint must occupy the intervening positions
+and the other a position before the larger endpoint of the range.
+Thus all those scores agree jointly with the Bernoulli ones with
+probability tending to one. For the upper bounds on higher supports
+couple a Bernoulli set of expected size m+3ceil(D^{1/3}) by the same
+ordering. It contains both sets with high probability and changes
+λ by o(1). Each score is monotone in the retained set. The preceding
+high-support argument therefore applies with an arbitrarily small
+fixed reduction of ξ if needed. Above c_* one may instead lower the
+cutoff slightly for the false scores, preserving the strict exponents.
+This avoids assuming monotonicity of the success event.
+
+For m²/(D H)→∞ with m≤D, sandwich a uniform m-subset between
+Bernoulli samples with means (1−τ)m and min(D,(1+τ)m), where
+τ=1/20. Containment holds with high probability by concentration,
+or deterministically for the saturated upper set. The true mean
+on the smaller set exceeds 3λ/8 and every false matching mean on
+the larger set is at most (1+τ)²λ/4<3λ/8. At cutoff 3λ/8 the
+true and support-two Chernoff exponents are positive multiples of λ,
+and each further support increases the false rate by at least
+(3/8)log 2−(1+τ)²/8>0. The same union bound proves success.
+For iid draws possibly with m>D, E R=D(1−(1−1/D)^m) is at least
+(1−exp(−1))min(m,D). Occupancy indicators have nonpositive pairwise
+covariance since (1−2/D)^m≤(1−1/D)^{2m}. Therefore Var R≤E R,
+and R²/(D H)→∞ in probability. Conditional on R the uniform-set
+result applies. Explicitly one may restrict to R≥E R/2, on which
+the preceding bounds tend uniformly to zero for failure.
+
+* Why peak failure is not an information bound
+:PROPERTIES:
+:CUSTOM_ID: information
+:ID: org:01a26e7d-e98b-70b2-96b8-ce97e409ab50
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+Here is the overlap argument from the C1474 audit, to specify the
+comparison. Fix a good cube. A competing n-step cube with distinct
+vertices and different directions has a new generator. Its perfect
+matching leaves at least overlap−N/2 edges in the original cube.
+There it can have at most N/4. Thus overlap is at most 3N/4, or
+3D/4 after projecting centered signed lifts onto squares.
+
+There are at most (1+N²)^{n+1} distinct overlap patterns with the
+fixed cube. For unknown translation c and steps b_j, the true
+incidences are equations c+Σ u_j b_j=x with u binary and x one
+fixed vertex. There are N² possible equations. A consistent list
+of all true ones is determined by any basis of its coefficient
+rows with their right sides. A dependent equation is true precisely
+when its right side agrees with the forced linear combination,
+and any independent equation was absent by completeness of the
+basis. Clearing rational denominators is faithful by torsion
+freeness. At most n+1 equations suffice. The same bound holds
+after projecting full lifts.
+
+The chance of any wrong dictionary containing the observed set
+is thus bounded by
+\[
+ (1+N^2)^{n+1}\exp(-r/4),
+\]
+where r=Dp for independent retention and r=m for either uniform
+draw model. Indeed at least D/4 observations are outside each wrong
+overlap, and both replacement conventions miss that region with
+probability at most (3/4)^m. Thus r of order n²+log(1/η) suffices
+for uniqueness with probability ≥1−η when feasible, taking
+r≥4((n+1)log(1+N²)+log(1/η)). This does not price the search.
+The exponential sample transition concerns raw peak separation only.
+Random subsampling and adversarial contamination have been studied
+separately here.
+
+* Evidence and provenance
+:PROPERTIES:
+:ID: org:01a26e7d-e98b-70b2-96b8-ce968b1d0fac
+:ADDED: [2026-12-13 Sun 01:21]
+:END:
+
+No numerical evidence needed. Standard inputs are elementary
+Chernoff, Stirling and the triangle inequality for total variation.
+The three local sources below were read at =partial= depth, zero
+full reads. Hashes pin versions accessed on 13 December 2026.
+
+- [[file:../C1474/2026-12-12-outward-applications.org][C1474 outward applications]] §2 lines 55–78 and closing ledger
+  item 1. Clean matchings, adversarial threshold, shear and
+  sufficient sampling order.
+  =41980b66b1e61085bb684a68b8aeb290d18d400c5cdb01e912163a4222fc465b=
+- [[file:../C1474/erasures-referee.org][C1474 technical review]] lines 160–215 on separate squared
+  conventions, small dimensions and unknown retention probability.
+  =234d0c00b8a72efde7bfb4b04c95000b480c00504d85cb6d2508a0f87959cf6b=
+- [[file:../C1474/erasures-audit.org][C1474 literature report]] lines 1–35, 205–280, 301–318 and
+  367–396. Midpoint insertions, earlier missing-edge second
+  moment argument, polynomial uniqueness and attribution boundaries.
+  =12bc400f3c7429898691627cf741d5ebe1fde307a501198bbce78002e81e5dc4=
+
+This record extends the finite constructions to mixed budgets and
+tests strict peak separation by joint rare-edge approximation.
+External comparisons and calibration are a separate private record.
