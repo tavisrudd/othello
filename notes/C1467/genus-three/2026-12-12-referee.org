@@ -1,0 +1,341 @@
+#+title: C1467 — Referee report on the exact hyperplane section for the sheet curve
+#+date: 2026-12-12
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26d5d-1bff-7727-bda5-47d3c0496fd6
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+Private cold mathematical review of 2026-12-12-genus-three.org at
+=e3e5178ac0264f3f9b5ce1105b758c7ce3633110=. Line numbers refer to
+that source. I read the entire note and its checker and certificate.
+I used no earlier review, author brief or drafting discussion.
+
+My reading from the opening (4–30) and section headings was that the
+reader is an arithmetic geometer asking whether the sheet curve can
+be solved exactly, and what this decides on the much larger cover.
+The proposed mechanism is a single squareclass, a rank-one elliptic
+target over a cubic field, and a local test in two discs. The answer
+for the cover requires a further argument about branches. The opening
+identifies the imported inputs and limits the application to row 7.
+
+I obtain the same eight rational points on Y. In order of h equal to
+\(\infty,0,-3,-9\), the two signs have absolute ordinates
+\(5,3645,40176,361584\), using the infinity chart at the first point.
+They constitute a whole geometric hyperplane section. On the normalized
+\(X_{H_7}\) I obtain four rational points, all cusps over \(h=0\),
+two on each sheet. I found one incorrect signed congruence. Its
+projective direction is correct.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26d5d-1bff-7727-bda5-47d2a8136d3c
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+The interesting step is the choice of two factors whose ratio has
+norm one and specializes to one in both surviving residue classes.
+It turns incomplete information about a rational multiplier into an
+exhaustive calculation without finding a Mordell–Weil basis. The
+second contribution is to decide lifting at the branch values. A list
+of rational points on Y alone would still leave two finite candidates.
+The application to a genus-1449 quotient gives this explicit calculation
+a clear purpose for readers of sym5-griffiths-level3.
+
+This solves one row subject to the identified group and descent inputs.
+It gives neither a resolution of rows 1 and 4 nor an implementation
+of effective Vojta. For degree one over \(\mathbb Q\) the proposed
+exceptional set leaves no eligible point to test. No general height
+estimate is needed. I make no priority or literature-completeness judgment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f797f7b7888e
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+** Reduction to the two discs (36–62)
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f7965f3da3ea
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+I checked the model, reciprocal identity, elliptic quotient and descent
+against sym5-griffiths-level3, sym5_griffiths_level3.tex, especially
+62–81, 267–276 and 321–498, at the note's input revision
+=00434e942096aa12ef87df8ad39f35bd53f0407b=. The resultant and positivity
+give the stated positive squarefree support. Primitive projective pairs
+modulo 256 are covered by the two charts with an odd coordinate scaled
+to one. This removes every even twist. Reciprocity exchanges the two
+pairs of remaining twists, including the charts at zero and infinity.
+
+The rank argument for \(E_0\) uses the irreducible cubic descent with
+square norm. At 31 the simple component has even valuation, leaving
+equal parities at the two other primes. The simple components at 5
+and 31 give independent rows 111 and 011 on the three candidates.
+Together with the counts 7 and 10 and the point \((0,77)\) this gives
+the required infinite cyclic group. Writing that point as t times a
+generator, generation modulo every sieve prime makes t invertible
+modulo the lcm. This justifies one common multiplier without assuming
+global saturation. The replay below includes the zero-square cases,
+the point at infinity, order checks and noncoprime CRT.
+
+All seven primes used here occur in the 23-prime list. Their orders
+divide \(M/2\), including order 7 at 7. The homogeneous quotient
+\([1116ab:a^2+27b^2]\) has no base point there. The inverse images
+of 0 and \(-93\) are respectively \(\{0,\infty\}\) and
+\(\{-3,-9\}\). The values 27 and 108 have nonsquare class 3.
+This excludes the unwanted member uniformly, also for the two shifted
+odd classes. A pole cannot represent any surviving multiple.
+
+** Squareclasses and elliptic descent (64–165)
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f795db95c47e
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+The norm identities, divisibility by BC and nonzero discriminant check
+out. A rational zero of B or C would force a rational zero of Q,
+excluded by positivity. At infinity use the monic leading coefficients.
+Away from the listed support, disjoint reduction and a primitive pair
+make the valuation of each factor even. Division by the common
+homogenizing power does not affect the ratio.
+
+The Eisenstein tests give maximality at the only possible index primes.
+The Minkowski bound is about 2.94 and the prime above 2 is principal.
+The positive norm-one unit detected at 5 and the sign give both unit
+bits. The signed norms in certificate order are
+\(2,3,5,-25,11,121,31,-31,31,251,251^2\).
+They account for all primes in the support. Taking norm modulo squares
+leaves the unit, three degree-two primes and two even pairs at 31,
+with the displayed signs. I get determinant \(-1\) for the six
+character rows. Both centres give unit ratio one at each selected
+place. Thus all six bits vanish, with no assumption that either
+quadratic value separately is a square.
+
+Squaring the derivative of \(B-rC\) at its root gives the stated
+discriminant and the proposed X,Y satisfy the elliptic equation.
+At infinity \((1-r)h\) tends to \(-(s-v)\), so the branch through
+\(q=1\) lands at \(-P\) there and at P at \(-3\).
+
+For the isogeny with kernel generated by \((0,0)\), the product of
+the two cokernel sizes is the doubling index multiplied by
+\(2/\#\phi(E[2](K))\). This gives \(2^{r_E+2}\) for rank \(r_E\).
+Integrality bounds the X-class support by the primes of the respective
+constant coefficient in the quadratic factor. The two lists each
+have six such primes and two unit columns. The dual witness argument
+is sufficient. For nonsquare H and nonzero X the norm on the right
+of line 147 is nonzero, since \(H\ne(Y/X)^2\), so division is legitimate.
+The norm of the auxiliary element handles the zero-coordinate class.
+The real row follows since \(X^2-2aX+c>0\) for negative X.
+
+I checked the local witness construction, including the second dual
+model and the dyadic test. At u the precision 7 strictly exceeds
+\(2v_u(2)=6\). Changing a unit modulo \(u^4\) preserves its square
+modulo \(u^7\). The odd symbol formula and reciprocity at the sole
+dyadic place provide cross-checks. Reading the two printed bit matrices
+back separately, both specified maximal minors have determinant \(-1\).
+The bounds are 1 and 2, giving rank at most one. No equality with a
+full local Selmer condition is required.
+
+** Local logarithm and the cut (167–207)
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f7946fd8f272
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+The cubic is irreducible modulo 7. Good reduction, the units at the
+centres and \(29P\equiv-P\pmod7\) hold. With the sign corrected as
+below, \(30P\) has nonzero logarithm. This proves rank one. Every
+difference of global points has logarithm on its rational 7-adic line
+by finite generation, regardless of the index of P.
+
+For a global square root one can choose its sign to agree locally
+with the Hensel branch through one. The derivative of r in the two
+parameters is \(s-v\) and \((s-v)/B(-3)\) at the centres. Dividing
+the X derivatives by twice the respective signed ordinates gives
+\(-1/10\) and \(1/(10B(-3))\). Neither reduction belongs to the
+line spanned by \(1+5u^2\). The integral expansion after division by
+the parameter has all higher terms of positive valuation by the
+inequality in line 199. A unit on that line must have scalar in
+\(\mathbb Z_7^\times\) relative to the unit generator. This excludes
+every noncentral point in both discs, including arbitrarily deep ones.
+
+Reciprocity supplies exactly the other two h-values. The leading and
+constant coefficients are \(25\) and \(3645^2\), and substitution gives
+the two remaining squares and the j-values in the table. The coordinate
+linear form pulls back to \(ST(T+3S)(T+9S)\). Each simple zero has
+two unramified points, so even the reduced geometric assertion holds.
+
+** Ramification and rationality on row 7 (209–313)
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f79375e12207
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+I checked sym5-griffiths-exceptional, levelthree.tex, 16–39, 81–108
+and 164–181 at the same input revision and the sheet containment above.
+I take the identification of the arithmetic closure and the row
+classification as imports. As a separate check, closing the four row-7
+permutations in sym5-griffiths-level3/verification/inputs.g under
+composition gives order 108, image order 54 on pairs, and common fixed
+labels 7 and 8. The sole nonidentity element in the kernel swaps
+1 with 2 and 13 with 14. The image is the full point stabilizer by
+order. Thus the map to Y extends on the smooth projective models.
+The value 1728 and every other unlisted base value are already excluded.
+
+The inertia-orbit criterion is essential. For a chosen coset with
+stabilizer \(H'\), equality of its D- and I-orbits gives
+\(D=I(D\cap H')\). For \(N=D\cap M\), normality makes
+\([N:N\cap H']=[N(D\cap H'):D\cap H']\) divide \(|I|\).
+Since \(\#(M\cap H')=2\), the divisibility in line 226 follows.
+
+1. At zero the factor \(w+27=(h+3)^3\) and the three simple roots
+   of \(w+3\) give four triples. Frobenius at 61 centralizes inertia
+   and fixes their centres. Cubing removes all rotations while retaining
+   the two negative signs among the three cubic centres. Transitivity
+   gives another nonzero vector with different support. Thus 4 divides
+   the kernel order, incompatible with divisibility by 6.
+2. At \(-12288000\) the two A-roots both have \(w=-243\).
+   The h-fibre is separable and inertia exchanges the sheets at exactly
+   these two positions. I checked that the full degree-12 polynomial splits simply
+   modulo 547, including the A-roots 243 and 304. The degree-nine
+   Eisenstein factor is disjoint from the octic. Its mixed signs
+   yield two independent restrictions by transitivity. Inertia lies
+   in the kernel of restriction and is nontrivial. The lower bound
+   8 contradicts divisibility by 4. In neither finite argument is a
+   choice of sign at a ramified sheet being inferred from a zero.
+3. At infinity inertia acts by translation on nine positions. In
+   coordinates making inertia pure, a normalizer's sign part on the
+   nine is invariant and hence zero by parity. The cyclotomic action
+   supplies every multiplier. The fixed quadratic positions require
+   \(\sqrt5\) over \(\mathbb Q(\zeta_9)\), since their scaled square
+   is \(-5\cdot3^{11}\). Fixing the cyclotomic field and removing a
+   translation therefore gives the pure sibling flip. Odd inertia
+   forces it into the conjugate stabilizer and marks \(h=0\).
+
+The affine action on the other nine factors through the Borel because
+the order-two kernel acts trivially there. Averaging over its normal
+translation subgroup gives a unique fixed vector, hence a Borel-fixed
+one. The resulting data have \(12\cdot2\cdot64=1536\) choices, as
+required. On an odd translation orbit inversion has exactly one fixed
+point, also fixed by every commuting multiplier if the orbit is stable.
+The parity count follows. I also partitioned the 64 even vectors by
+cyclic shift and tested multiplication by 2, a generator modulo 9.
+Of eight orbits, the stable ones are the zero orbit and the translates
+of the pair \(\{3,6\}\). Their lengths 1 and 9 give two points on
+each of the two rational sheets at zero.
+
+* Evidence and limits of review
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f7929c26c647
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+I checked SHA256SUMS and compared the combined stdout and stderr of
+=gp -fq < verify.gp= byte for byte with certificate.txt using the
+specified Nix PARI/GP 2.17.3. I inspected all 131 lines of the checker.
+For the signed logarithm I also evaluated the following after the
+checker in the same session.
+
+#+begin_example
+V=ellmul(E,P,30);
+print(liftall(Mod(-V[1]/(7*V[2]),7)))
+#+end_example
+
+This returns \(5y^2+1\), with y representing u. It checks a different
+expression in the same runtime. The imported verification/descent
+scripts verify_twists.py, rank_obstructions.py and verify_mw.py were
+copied from the input revision into a private temporary directory with
+an empty results/ subdirectory. I ran each with
+=uv run --offline --no-project --with sympy python3 -B= (SymPy 1.14.0).
+The three JSON outputs matched twists.json, rank_obstructions.json and
+mw_certificate.json at that revision byte for byte. The sieve leaves
+zero residues for 31 and precisely the six claimed residues for 1.
+These are replays of the supplied evidence. I did not regenerate the
+classification of subgroups or independently rebuild either paper.
+
+For 315–420 I spot-checked the pinned OpenAI math revision
+=2c4c41bc28c6b9ea621a8ca587988cfff55c269c= under
+=lean/OAI/NumberTheory/EffectiveVojta/=.
+Problem.lean and ProofSearchAlgorithms.lean confirm the cut interface
+and prescribed mode. ManySortedModel/SolutionSearch.lean distinguishes
+the outer step from its decoded cutoff. HerbrandSearch/Validity.lean
+concatenates supports and doubles the list per occurrence. Five nested
+meets and fourteen occurrences give 448 at cutoff two, as claimed.
+This concerns eager list size at the decoded cutoff. I did not run Lean,
+validate the external theorem, repeat the driver search or assess an
+actual encoded instance. None is needed for the arithmetic conclusions.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f79161ea5131
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+The table and the paragraph on the paired factors orient the reader
+well. The norm identity at 147 explains why a short witness list can
+prove an upper bound. Separating the branch analysis from the cut
+prevents a misleading inference about lifts. The implementation section
+has a different audience and works well as a separate appendix if this
+material is developed for publication.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f790e556d732
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+I found no blocking defect or substantive gap in either point count
+relative to the stated inputs. In particular the witness rows impose
+necessary conditions in the correct direction, and the fibre calculation
+counts rational points on the normalization.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f78f3a09b8e6
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+1. M1, required, lines 173–177 and verify.gp 108–112. The signed
+   logarithm is wrong. Translation by P takes \(-P\) to O, and the
+   invariant differential at \(-P\) has denominator \(-2Y(P)\).
+   With the stated parameter and differential the correct congruence is
+   \[
+   \log(30P)/7\equiv-\frac{X(29P)-X(P)}{14Y(P)}
+                     \equiv1+5u^2\pmod7.
+   \]
+   The smallest fix preserving the certificate is to put a minus sign
+   before \(\log(30P)\) on the left of line 176 and explain that the
+   printed vector represents the negative logarithm. Alternatively
+   reverse the computed sign and update the expected value, transcript
+   and hashes together. The direct formal-parameter check above
+   distinguishes the two conventions. Both generate the same line.
+2. M2, optional, lines 115–123 and 185–193. Specify the two centre
+   images for \(q=1\) in order, \(-P,P\). This makes the signed
+   differentials transparent and helps avoid the same sign slip.
+
+* Mystery ledger (ej + tt)
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f78ef140f338
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+The apparent sign discrepancy is settled by evaluating at \(30P\)
+itself. The possibility of shorter translation orbits contributing
+extra rational cusps is settled by inversion and the separate orbit
+count. No mathematical mystery remains for these conclusions given
+the imports. A checked executable encoding of Y is outside this review.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26d5d-1bfe-7681-b731-f78df31146ea
+:ADDED: [2026-12-12 Sat 20:05]
+:END:
+
+Minor revision. Correct M1 before accepting the proof as written.
+The error is local, directly testable and immaterial to both exclusions.
+The exact section and the normalized fibre analysis together justify
+the row-7 conclusion. I see no reason to require a larger sieve, a
+saturation computation or an effective Vojta run.
