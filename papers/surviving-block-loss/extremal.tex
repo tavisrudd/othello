@@ -3,7 +3,8 @@
 A path may seem to have much more freedom than a fixed list of
 relations. At each step it can choose a new basis of the cut.
 The next proposition shows why this freedom saves little once
-the cuts are at least as large as the blocks.
+the cuts are at least as large as the blocks. We will match local
+parametrizations on each shared cut to recover global relations.
 
 \begin{proposition}\label{prop:transport}
 Let $b_0$ be the largest dimension actually present in a robust
@@ -168,7 +169,7 @@ For two-dimensional blocks, concentrating all intersections on
 one common line can waste rank. Instead we can pair the blocks
 so that each shares exactly one point with just one other block.
 
-\begin{proposition}
+\begin{proposition}\label{prop:paired-threshold}
 Over the binary field with $b=2$, for every positive multiple
 $t$ of four the least rank of a minimal robust list forcing
 width at least $t$ in every order is
