@@ -1,0 +1,39 @@
+#+title: Seven equally weighted tokens · Private visual supplement
+#+date: 2026-12-13
+
+* Reading plan and scope
+:PROPERTIES:
+:ID: org:01a26f05-68c4-76ac-a6fa-0e18fd0ecb97
+:ADDED: [2026-12-13 Sun 03:49]
+:END:
+
+Use [[file:unit.org][the equal-mass proof]] at 18ce9e4ba as the brief and mathematical
+source. This is an authorized private guide only. Keep Tavis Rudd
+and December 2026 on the cover, flag the missing public destination
+in private footers and leave manuscript and release decisions open.
+A reader familiar with attention and elementary probability should
+be able to choose a pair to discard and say exactly when it is safe.
+The earlier weighted construction at C1494 motivates the question.
+Use the ordinary unit masses and the new constants throughout.
+
+1. Arrange the six ordinary tokens by key and label. Display the
+   special value and use the two endpoint keys to fold the query
+   interval. Show the tolerance after scaling. Source sections 1–2.
+2. Trade one label against the special value at the midpoint in t.
+   Display both weight vectors and bound the residual on the whole
+   interval. Section 2.
+3. A first-coordinate test at zero forces a denominator bound.
+   Draw the disjoint supports of the two endpoint tests. Compare
+   their required ratio with the one-sign obstruction. Section 3.
+4. Rotate the compulsory pair. A fixed eviction loses at least one
+   ending and a uniform omission loses precisely one. Section 4.
+5. Reveal the special token at each position. Show the fork at six
+   ordinary arrivals and count the last-position failures by first
+   label. Section 4.
+
+Use the White Atlas page grid, cover question and repeated marks of
+the private C1504 layout, the Clebsch guide's invitation to act and
+the local noise guide's short steps. Distinguish the two analytical
+witnesses from an enumeration of successful supports. The claimed
+resource counts retained originals only. No measured performance,
+general attention guarantee or paper release is implied.
