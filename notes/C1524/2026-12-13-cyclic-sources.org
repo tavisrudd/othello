@@ -1,0 +1,298 @@
+#+title: C1524 · Cyclic projection rates and a calibrated start · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-615634266da0
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Zero full texts. Five partial primary preprint checks and the
+linked prior checks. General cyclic sublinear rates and
+instance-dependent geometric rates for affine IPFP already
+have direct precedents. Credit them. For this particular comparison
+the useful quantities are the number of sweeps, the dependence
+on the box endpoints and the cost of initialization.
+
+The hand deductions below give a cheap start for either method,
+a sublinear sweep bound for all interior boxes, and a geometric
+bound for the bandit boxes. For a sampling fraction bounded away
+from zero and one and fixed bandit mixing parameter, the last bound
+is $O(n\log(n/\tau))$ sweeps for dual accuracy $\tau$ small.
+It holds in arbitrary orders visiting each item once per sweep.
+The [[file:projection.org][simultaneous method]] still at least halves the gap in one exact step.
+The [[file:2026-12-13-passes.org][zero-start example]] still separates those particular trajectories.
+The new proofs need independent checking.
+
+* A threshold start even with unequal boxes
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-6155a3b65bca
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Use the [[file:projection.org][box objective]] $G(v)=A(\theta+v)+g(v)$ with
+$g(v)=-\min_{\ell\le y\le u}v\cdot y$. Here A is the log
+partition function on m-subsets of n. Assume $0<m<n$ and
+$0<\ell_i\le u_i<1$ with $\sum\ell_i\le m\le\sum u_i$.
+Write $\Delta=G-\min G$, $H=\log\binom nm$ and
+$\delta=\min_i\{\ell_i,1-u_i\}$.
+
+For scores w define a threshold c(w) by filling
+$m-\sum\ell_i$ from capacities $u_i-\ell_i$ in decreasing score
+order. Use the score at which the requested amount is reached,
+ignoring zero capacities. At zero requested amount use the
+maximum score, and at full positive amount use the minimum score.
+These conventions cover a singleton box. This weighted order
+statistic is monotone in each score and translation equivariant,
+hence nonexpansive in maximum norm. The fill y starts from the
+lower endpoints and ends with sum m. It minimizes
+$(c(w)\mathbf1-w)\cdot y$ over the entire box, since each strict
+side uses its required endpoint. Ties can share a partial fill.
+
+Take $c=c(\theta)$ and $v^0=c\mathbf1-\theta$. The induced law is
+uniform. Since $A(\theta+v)\ge(\theta+v)\cdot y$ for every
+hypersimplex point y, the fill gives
+\[
+      G(v^0)=H+\theta\cdot y,\qquad \min G\ge\theta\cdot y.
+\]
+Thus $\Delta(v^0)\le H$ in any box. Sorting costs $O(n\log n)$
+comparisons. For the [[file:bandit.org][bandit contract]] use the smaller of this
+objective and G(0) to retain the earlier bound on the correction.
+The starting gap is then at most $\min(T,H)$, so the simultaneous
+exact iteration needs at most
+$\max(0,\lceil\log_2(\min(T,H)/\tau)\rceil)$ steps.
+The required final tolerance itself still depends on T, and a
+tolerance-dependent scalar search costs extra.
+
+** Distance to an actual optimum
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-61545972b0f6
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Write $\beta=\theta+v$. There is an optimal score vector with
+$\|\beta^*-c\mathbf1\|_\infty\le R_0=2\log(1/\delta)$.
+Indeed, for any optimum, the rates belong to the box. For
+distinct i,j, negative correlation gives
+$\Pr(01)\ge(1-x_i)x_j\ge\delta^2$ for the two indicators.
+Their pattern ratio $\Pr(10)/\Pr(01)=\exp(\beta_i-\beta_j)$
+bounds the optimal score spread by $R_0$. Negative correlation
+follows from log concavity of elementary symmetric coefficients,
+as in [[file:../C1521/bayes.org::*Proof · when many coordinates fluctuate][the two-set count]].
+
+A shift of an optimum is not automatically optimal. Keep the
+optimal score differences and denote their representative with
+minimum zero by b. On the line of scores $b+t\mathbf1$ the
+objective is
+\[
+ A(b)+mt+\max_{\ell\le y\le u}(\theta-b-t\mathbf1)\cdot y .
+\]
+At $t=c(\theta-b)$ there is a maximizing y of sum m, so zero
+is a subgradient. The line contains an optimum and this shift
+also attains it. By monotonicity $c-R_0\le t\le c$, proving
+the distance claim.
+
+From zero correction the same optimum is within radius
+$R=R_0+\operatorname{spread}(\theta)$, where spread means maximum
+minus minimum. If G(0) wins the comparison above then
+$\delta\,\operatorname{spread}(\theta)\le H$. Move mass δ in the
+threshold fill from a minimum to a maximum score. The new point
+remains in the hypersimplex, so G(0) is at least its score.
+Compare with $H+\theta\cdot y$. Thus use $R_0$ for the threshold
+start or $R_0+\min(\operatorname{spread}(\theta),H/\delta)$
+when zero wins.
+
+* One sweep in any order
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-6153613c0b8a
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Use the [[file:2026-12-13-box.org::*Existing general operations and a cheap sequential comparator][exact cyclic update]] retaining each correction across sweeps.
+In scores the update at i clips the base $\theta_i$ to the interval
+\[
+ [\,h_i+\operatorname{logit}\ell_i,\ h_i+\operatorname{logit}u_i\,],
+ \qquad
+ h_i=\log e_m(e^{\beta_{-i}})-\log e_{m-1}(e^{\beta_{-i}}).
+\]
+The current inclusion logit is $\beta_i-h_i$. Hence $h_i$ is
+nondecreasing in every other score by negative correlation,
+and a common shift of those scores adds the same shift to it.
+This makes $h_i$ and the clipped update nonexpansive in maximum
+norm. Every optimum is fixed by every update. The bound R on
+distance to the chosen optimum survives each partial sweep.
+
+Let $D$ be the total objective drop in one sweep and $a_i$
+the absolute change of marginal i in its own update. That update
+drops the objective by at least the KL divergence from its new
+law to its old one. Expand A at the new score and use the penalty
+subgradient cancelling its i derivative. Group the two laws by
+inclusion of i to get $D\ge2\sum_i a_i^2$ by Pinsker.
+
+Record $z_i$ as the marginal immediately after its own update.
+With end-of-sweep correction v and final rates x, each $z_i$
+minimizes $v_i z_i$ on its interval, since that correction has
+not changed since. Thus $r=x-z$ is a subgradient of G at v.
+Every later update changes all other rates in one direction
+by negative correlation. Their total absolute change is the
+change in the updated rate since the sum is fixed. Therefore
+\[
+        \|r\|_1\le\sum_i a_i\le\sqrt{nD/2},\qquad
+        \Delta(v)\le R\|r\|_1.
+\]
+For K complete sweeps this implies
+$\Delta_K\le 2nR^2/(K+1)$. To check the recurrence put
+$B=nR^2/2$. Initially $\Delta_0\le nR\le4B$ by the coordinate
+subgradient bound and $R\ge2\log2$. If $\Delta_j\le4B/(j+1)$
+then $\Delta_{j+1}+\Delta_{j+1}^2/B\le4B/(j+1)$.
+Substitution of $4B/(j+2)$ in the increasing left side gives
+at least the right side, proving induction.
+
+* Geometric bound for the bandit boxes
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-6152c78a4df8
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Now $\ell_i=\lambda m/n$ and $u_i=\ell_i+1-\lambda$ with
+$0<\lambda\le1/2$. If $\|r\|_1\ge1-\lambda$ the linear estimate
+above already gives $\Delta(v)\le R\|r\|_1^2/(1-\lambda)$.
+Otherwise v minimizes G along its common-shift line. Indeed the
+possible sums of box minimizers of $v\cdot z$ form an interval
+with endpoints $\lambda m+(1-\lambda)j$ for integer j, since
+each zero coordinate is free. Some such sum is within
+$1-\lambda$ strictly of m by the residual. The interval must
+contain m, proving the line condition.
+
+Let $w=\beta-\beta^*$ relative to the chosen optimum, and let
+$w^\perp$ subtract its ordinary mean. When both scores minimize
+on their own shift lines we may choose another optimum at distance
+at most $\operatorname{spread}(w)$ in maximum norm. To see this,
+the minimizing shifts from $\beta^*$ form the closed interval
+between the two central descending order statistics, ranks m
+and $m+1$, of $\theta-\beta^*$. This follows by counting how many
+coordinates have to take each endpoint. The same formula for
+$\beta$ gives an interval containing zero. Since
+$\theta-\beta^*=\theta-\beta+w$, the first interval intersects
+$[\min w,\max w]$ by monotonicity of order statistics. Shift the
+optimum by a point in this intersection. Consequently
+\[
+      \Delta(v)\le\|r\|_1\operatorname{spread}(w)
+         \le\sqrt2\|r\|_1\|w^\perp\|_2.
+\]
+
+For the reverse estimate keep the original optimum at distance
+at most R. Along $\beta^*+tw$ each logit changes by at most
+$2tR$ by the bound on $h_i$. For $0\le t\le1/[2(1+R)]$ the
+change is at most one. The log of Bernoulli variance is
+1-Lipschitz in the logit, so every variance is at least
+$\delta/(2e)$ on this segment. By the [[file:../C1523/sampling.org::*A direct match][imported covariance lower bound]]
+(Cesari and Colomboni, depth =partial= in that record,
+=arXiv:2607.13990v2= Theorem 1.1 (2), no additional read),
+the Hessian quadratic form on w is at least
+$\delta\|w^\perp\|_2^2/(2e)$. Integrate with weight $1-t\ge1/2$
+on that initial segment, using convexity of g and optimality at
+the start to cancel the linear term. This gives
+\[
+ \Delta(v)\ge\frac{\delta}{8e(1+R)}\|w^\perp\|_2^2 .
+\]
+Combining both cases,
+\[
+ \Delta(v)\le Q\|r\|_1^2,\quad
+ Q=\max\{R/(1-\lambda),16e(1+R)/\delta\},\qquad
+ \Delta_{j+1}\le\frac{nQ}{2+nQ}\Delta_j .
+\]
+For the threshold start $R=R_0$. With fixed $\lambda$ and
+$m/n$ bounded away from zero and one, Q is bounded, giving the
+announced sweep bound. The same holds from zero when the initial
+score spread is bounded. Fixing $\lambda$ alone permits
+$\delta=\lambda/n$ at one draw. No uniform constant in Q is
+claimed there. These are exact-real upper bounds. Charge each
+sweep and each simultaneous step by the [[file:2026-12-13-passes.org][earlier cost controls]].
+
+* Positive source comparisons
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-61516805f90e
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+- Stephan Eckstein and Aziz Lakhal, [[https://arxiv.org/abs/2502.20264v2][Exponential convergence of general iterative proportional fitting procedures]],
+  depth =partial=, preprint v2, p. 3 linear function spaces and
+  Theorem 1.1, pp. 16–17 Theorem 3.17 (3.12)–(3.14) and
+  Example 3.18. Cache =arXiv:2502.20264=, SHA-256
+  =bb7c564f573639b0346b5eb4423c067b2afa7cfe464415fcecf4b681e9d61939=.
+  For fixed interior equalities take the target law as reference
+  and the spans of one and each indicator for the marginal
+  constraints. The finite sum of spaces is closed. The single
+  projection keeps conditional laws given the indicator and
+  resets its probability, exactly the equality update. Log
+  ratios stay bounded for each fixed positive instance by the
+  score bound above. Their rate depends on bounded-region curvature
+  and the sum operator. Their linear constraint formulation already
+  makes geometric convergence for fixed equalities a poor headline
+  in isolation. Inequality constraints require additional work.
+- Mingyi Hong, Xiangfeng Wang, Meisam Razaviyayn and Zhi-Quan Luo,
+  [[https://arxiv.org/abs/1310.6957v2][Iteration Complexity Analysis of Block Coordinate Descent Methods]],
+  depth =partial=, preprint v2, Assumption A (2.6)–(2.7) p. 6,
+  radius definition (3.8), §6.1 closing and Theorem 6.1
+  (6.8)–(6.11) pp. 29–30. Cache =arXiv:1310.6957=, SHA-256
+  =6b3a2520b23c70419e00a7021ffd730fbdc7bbe420b129cdf8cab5dca5ca0258=.
+  Exact cyclic block minimization already has a general
+  inverse-iteration rate with Lipschitz smooth part and separable
+  penalty, using a level-set radius. The bandit sublevels are
+  bounded by the uniform-law test. For equality boxes a common
+  shift can make the naive level-set radius infinite. The
+  explicit iterate radius above bypasses that obstruction.
+- Gabriel Peyré, [[https://arxiv.org/abs/2602.01372v2][Robust Sublinear Convergence Rates for Iterative Bregman Projections]],
+  depth =partial=, preprint v2, abstract and p. 5 Theorem 3.1
+  (3), opening proof sketch. Cache =arXiv:2602.01372=, SHA-256
+  =1b69c18b286a9f1c80eee0159d8b7abae8e12dee5936ac34bcf0bc227d5112f7=.
+  The proof strategy of bounding dual error by residual times
+  a radius and paying squared residual by improvement already
+  appears for two-block entropic projections. The sign and
+  fixed-sum calculation above supplies a particular residual
+  estimate for n scalar updates.
+- Ruoyu Sun and Mingyi Hong, [[https://arxiv.org/abs/1512.04680v1][Improved Iteration Complexity Bounds of Cyclic Block Coordinate Descent for Convex Problems]],
+  depth =partial=, v1 abstract and introductory scope, §2 opening
+  and Theorem 3.1 p. 13. Cache =arXiv:1512.04680=, SHA-256
+  =84e62bc63722a9a333eed906f47ada415cf8d107d1f3f28d07c618977367fd62=.
+  The quadratic formulation in the inspected exact cyclic bound
+  differs from the log partition here.
+- Ion Necoara and Olivier Fercoq, [[https://arxiv.org/abs/1911.06014v1][Linear convergence of dual coordinate descent on non-polyhedral convex problems]],
+  depth =partial=, v1 abstract passages and Theorem 2 p. 12.
+  Cache =arXiv:1911.06014=, SHA-256
+  =d65a3426a7e582b31f805da90553aeb25e3281d06d8ae6cf3dd9a7758aaba678=.
+  Their local growth result assumes a strongly convex objective
+  with Lipschitz gradient. The abstract highlights randomized
+  updates. Do not quote this as an order-independent cyclic
+  bound for the KL box.
+
+* Search and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27075-0dc3-730a-9528-6150c62da0b0
+:ADDED: [2026-12-13 Sun 10:30]
+:END:
+
+Web, 13 December 2026, first six headings and URLs per query,
+42 entries including repeats. Sought general rates, exact cyclic
+updates and fixed-cardinality specializations.
+
+- =site:arxiv.org "iterative proportional fitting" linear convergence exponential family marginal constraints IPFP general bounds=
+- =site:arxiv.org linear convergence cyclic KL Bregman Dykstra inequalities I-projection iterative minimization moment bounds=
+- =site:arxiv.org cyclic coordinate descent convergence rate composite convex nonsmooth separable penalty block minimization deterministic=
+- ="maximum entropy" "coordinate descent" "inequality" "convergence rate" iterative scaling cyclic Tseng Yun Huang coordinate exact=
+- =site:arxiv.org Hong Razaviyayn iteration complexity block coordinate minimization convex multi-block sublinear=
+- ="iterative proportional fitting" "conditional Bernoulli" sampling inclusion probability margins cyclic convergence algorithm=
+- =site:arxiv.org Hong Razaviyayn iteration complexity block coordinate minimization convex nonsmooth exact minimization per block Lipschitz gradient=
+
+All five PDFs were cache misses and added before reading local
+text. No published-version check, citation census or priority
+verdict. Use the earlier [[file:2026-12-13-box.org][box comparison]] for the cyclic construction.
+
+Take generic sublinear convergence and fixed-instance equality
+rates as prior. The two adjacent checks above give an explicit
+start and isolate the shift obstruction for geometric rates.
+The spacing of possible endpoint sums supplies the extra step
+on bandit boxes. Arbitrary boxes can have nearly coincident sums,
+so extending that uniform estimate needs more evidence. Practical
+cost with certified operations and a fair stopping test remains
+open. No new cards, public text or performance claims.
