@@ -1,6 +1,10 @@
 #+title: C1479 · Cases for Opus and the visual guides
 #+date: 2026-12-12
 
+Apply [[file:../C1480/algorithm-work.org][the programme brief]] to each case. Let the visitor see which
+operation disappeared, what can run together, and whether setup
+pays off. Separate supported mathematical counts from measured time.
+
 * Start with the decision
 :PROPERTIES:
 :ID: org:01a26e19-bd3e-75ea-9fd5-a81443f5247f

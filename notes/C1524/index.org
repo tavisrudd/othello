@@ -47,3 +47,5 @@ Read [[file:2026-12-13-fit.org][sharp constant-step result and open priority che
 [[file:bandit.org][bandit contract]] and [[file:astra.org][independent review]]. Minor clarifications applied.
 Next compare published odds updates and convergence guarantees. Keep
 the sharpness result separate if the rule is already known.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare marginal passes, integer sizes, attainable accuracy and actual sampling cost. Reuse depends on the weights staying fixed.

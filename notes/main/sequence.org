@@ -45,6 +45,49 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
    notes and announcements before the next core export. Keep the work
    private until Tavis releases it.
 
+** What to do next across the whole programme
+:PROPERTIES:
+:CUSTOM_ID: programme-order
+:END:
+
+Tavis, 13 December · Use [[file:../C1480/algorithm-work.org][the same questions]] from algorithm design to
+proof, paper, guide and demo. Compare the value of the next decision
+across the whole programme. The seven-paper list below records the
+reading order and the briefs. It is not a separate execution queue.
+Use =c ID= for state. Re-rank when a control wins or a blocker clears.
+
+1. [[file:../C1524/index.org][C1524 · fixed-budget selection]]. Check whether earlier sampling
+   algorithms already give the half-step or its guarantee. This cheap
+   test affects fitting, reconstruction, sensitivity and the bandit
+   projection. Keep the [[file:../C1527/scale.tex][shared-setting scaling result]] independent.
+2. [[file:../C1509/index.org][C1509 · attention-subset-cost]]. Strongest launch opener. Assemble
+   the seven-token decision and state the cost of retaining actual
+   sources. Compare moment storage before pitching retrieval speed.
+3. [[file:../C1510/index.org][C1510 · ordered-reconstruction]]. Verify the count reduction at
+   fixed budget and choose the strongest application after the prior
+   comparison. The four-count game stands even if fitting is known.
+4. [[file:../C1528/panels.org][C1497 and Ergodis C1684]]. First implementation bet. Test whether
+   fewer expensive integral evaluations pay for setup at matched
+   enclosure width. Opus can run it independently. Check [[file:~/src/ergodis-private/notes/C1672/index.org][the phasor crossover]] alongside it where existing code makes a comparison cheap.
+5. [[file:../C1511/index.org][C1511 · radial-moment-inversion]]. Pair the sixth reading with
+   [[file:../C1527/signal.tex][the stability limit]]. Test realistic precision and a bounded noise range.
+6. [[file:../C1525/index.org][C1525 · Fisher sensitivity]]. Compare trace-based convergence
+   precedents, direct inversion and [[file:../C1528/hardware.org][batched actions]]. Move up on
+   evidence of many independent losses at a fixed fit.
+7. [[file:../C1522/index.org][C1522]] · Check metric entropy for bounded histories before
+   bundling the bits result with attention. Preserve the access model.
+8. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
+   Follow with [[file:../C1515/index.org][C1515]] if a 40-reading erasure demonstration can inform
+   purchase decisions. Investigate [[file:../C1513/index.org][C1513]] as a separate paper when
+   an aggregate-only multi-site user needs the stronger theorem.
+9. [[file:../C1519/index.org][C1519]] and [[file:../C1517/algorithms.org][other ML and algebra leads]]. Keep the width result.
+   Reopen the teacher application on evidence of independent signal.
+   Pairing needs pre-loss commitments, placement a measured cost model,
+   and modular rank an instance missed by the simpler control.
+
+Continue [[file:../C1480/release.org][full release coverage]] in parallel with Opus when ready.
+These priorities do not drop held work or change publication authority.
+
 ** Next algorithm papers · 13 December
 :PROPERTIES:
 :ID: org:01a26fd6-de07-71ab-aa39-bd51eb650604

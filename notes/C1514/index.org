@@ -43,3 +43,5 @@ Private work in notes/C1514/. Target =surviving-block-loss=. Carry forward the l
 Charge each rack once. Show a rank witness and a cheaper plan that fails. Check exact cost replay, the sharp singleton cap and the one-dimension gap for grouped widths. Assume verified rows.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge shared purchases once and include the optimizer cost. Compare the rank witness with exhaustive search on small inputs.

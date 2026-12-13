@@ -6,6 +6,9 @@ for work order. Run =c ID= in the repository that owns the number.
 The Ergodis numbers below belong to ~/src/ergodis-private. Opus owns
 implementation and measurements. These private notes establish no timings.
 
+Use [[file:algorithm-work.org][the programme brief]] to test what the proof saves, what can
+run together and what the end-to-end comparison must include.
+
 * Read the proof before choosing the headline
 :PROPERTIES:
 :ID: org:01a26e85-6319-701d-b2f8-c413d171e1e3

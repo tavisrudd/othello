@@ -43,3 +43,5 @@ Private work in notes/C1511/. Target =radial-moment-inversion=. Carry forward th
 Open with two fits agreeing through five readings. Distinguish the two example thresholds and verify the sixth-reading gap. Separate sharpness for two through seven paths from all-size sufficiency and population moments from measured data.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare direct moments and noisy transform access at the same threshold. Count acquisition and numerical precision.

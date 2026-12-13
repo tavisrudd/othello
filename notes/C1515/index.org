@@ -43,3 +43,5 @@ Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward th
 Contrast the 35 clean bits with the full 252-reading vote. Verify the parity restriction, query counts and known inclusion rank. Keep the all-residue result conditional on supplied anchors.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Separate acquiring traces from packed parity decoding. Compare clean, erased and corrupted inputs under their own guarantees.

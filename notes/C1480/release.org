@@ -7,6 +7,7 @@
 :ADDED: [2026-12-12 Sat 23:37]
 :END:
 
+- [[file:algorithm-work.org][Standing algorithm, paper and demo brief]] · [[file:../main/sequence.org::#programme-order][overall EV order]].
 - [[file:2026-12-13-morning.org][13 December handoff]] · Four assembled papers and the next charter decisions.
 - Start at [[file:../main/sequence.org][main sequence]] and [[file:index.org][Othello C1480]]. Tavis wants one coordinated
   release of the held algorithms and their mathematics. Give AI and

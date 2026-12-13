@@ -55,3 +55,5 @@ Source hygiene · A PDF excerpt command exceeded the output budget on renderer d
 [[file:2026-12-13-verdict.org][Decision and open checks]] · [[file:learning.org][Learning precedents]] · [[file:astra-width.org][Width review]] · [[file:signal.org][Noisy teacher]].
 
 [[file:../C1520/2026-12-13-reserve.org][C1520 · frozen intervention]]. Fails the teacher-specific gate for the single-encoder setup. Retain the mathematics. Require a teacher with residual headroom before further applied work.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge teacher acquisition and feature selection. Compare identical student-only retuning and held-out tasks.

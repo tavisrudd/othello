@@ -52,3 +52,5 @@ the key-only witness, grid decoding and empty suffix. The tracking
 result needs a public clock and a common historical value. Keep the
 joint variable-value message theorem distinct. The next comparison
 is compact-support metric entropy, before any priority language.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Keep state bits, working memory and computation per arrival distinct. Include the public clock assumption.

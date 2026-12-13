@@ -46,3 +46,5 @@ Use [[file:../C1523/index.org][the spectral comparison]]. Test the sharp iterati
 [[file:2026-12-13-decision.org][Decision and stronger upper bound]] · [[file:../C1523/extremes.org][proof]] · [[file:astra.org][independent review]].
 Both referee clarifications applied. Check trace-class precedents for
 the rate and determinant refinement before promotion.
+
+[[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Check [[file:../C1528/hardware.org][fixed-weight batching]] against direct solves and tied groups. Report true residuals and serial dependencies.
