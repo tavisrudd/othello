@@ -6,7 +6,8 @@
 :ADDED: [2026-12-13 Sun 00:40]
 :END:
 
-Use [[file:2026-12-13-noise.org][the finite-time model]] with N positive powers of h, exact total mass
+Use [[file:2026-12-13-noise.org][the finite-time model]] with K=N+1 moments including exact total mass,
+the other N being positive powers of h. Take $|t|\le T$
 and fixed $\pi N\le T<\pi(N+1)$, $N\ge1$. Write $z=T\sqrt h$.
 Let P of degree at most N interpolate $s_j=(-1)^j$ at
 $x_j=(j\pi/T)^2$, $0\le j\le N$. Put $g(z)=P((z/T)^2)$.
@@ -25,8 +26,8 @@ the exact minimax error on the entire time interval has the expansion
 \[
  R=1-\frac{\epsilon^2}{2A}+O(\epsilon^3).
 \]
-In fact R on this side is a real analytic branch down to zero
-relative improvement in precision. We construct a polynomial predictor
+The subcritical formula extends analytically across $\epsilon=0$.
+The actual radius stays equal to one for $\epsilon\le0$. We construct a polynomial predictor
 and an indistinguishable pair of laws attaining the same worst error.
 All constants here are for fixed N,T and d. Some coordinates of d
 may be zero. No claim of uniformity as a new extremum enters.
@@ -77,7 +78,7 @@ there, including the stationary endpoint zero. On the compact
 remainder $|\cos z|$ is bounded away from one. Uniform convergence
 keeps this remainder strictly below the peak height.
 
-* Move the two laws by the same amount
+* Normalize the weights at the moved sites
 :PROPERTIES:
 :ID: org:01a26e58-967a-72d2-bb58-b19f46f907e9
 :ADDED: [2026-12-13 Sun 00:40]
@@ -142,6 +143,15 @@ Expanding each cosine and using that the normalized weights sum to
 one gives $1-R=\lambda^2 A/2+O(\lambda^3)$, proving the assertion.
 On the other side of the threshold the radius stays one. Its first
 derivative matches at the boundary, its second derivative does not.
+
+The worst pair at the endpoint is unique up to order. Equality in
+the two bounds forces the positive and negative parts of the pair
+onto the corresponding peaks, since each individual residual has
+modulus at most $1-\lambda$. Each observed half-difference must
+match its limiting signed error, since every positive-degree
+coefficient is nonzero. This also fixes exact coordinates. The
+Vandermonde equations with the zero mass difference then fix every
+weight. No uniqueness of arbitrary predictors is asserted.
 
 * Scale for the three-site example
 :PROPERTIES:
