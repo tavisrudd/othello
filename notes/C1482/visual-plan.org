@@ -1,0 +1,44 @@
+#+title: phasor-recurrences · Plate plan and scope
+
+* Reading contract
+:PROPERTIES:
+:ID: org:01a26e28-9fef-7098-bc2c-75ab4c2a60e8
+:ADDED: [2026-12-12 Sat 23:48]
+:END:
+
+The [[file:../C1479/phasor-recurrences.org][brief]] asks a recurrence theorist to count the shifts needed when
+frequencies coincide. The [[file:../../papers/phasor-recurrences/main.tex][paper]] at =c67a40c4c= proves a bound with
+multiplicity. Retain the six interior plates of the earlier
+[[file:../C1449/visual-proof/phasor-width.tex][C1449 guide]] at =5bde960b1=, with local labels, and add a concluding
+comparison that brings back the opening puzzle of the manuscript.
+The guide uses s for width and Q for the leading polynomial, called b
+and p in the paper. This is a guide to an analytic proof. All marked
+examples are exact. There is no verified public repository or URL yet.
+Leave the single private destination notice on each page.
+
+* Plan
+:PROPERTIES:
+:ID: org:01a26e28-9fef-7098-bc2c-75aac81dfc82
+:ADDED: [2026-12-12 Sat 23:48]
+:END:
+
+- Cover. Follow the five vectors, then compare the dashed sum with the
+  step lengths. The question about width is =thm:width=.
+- 1. Stack equal signed sums by occupation. Seven or five distinct
+  locations each carry eight choices. Ask why all eight matter.
+- 2. Follow two parity steps to obtain an output row and one new
+  state. Section 2 forces a dependence in r+1 outputs. Can one do better?
+- 3. Average out frequencies, then compare the distance with the length
+  of a shrinking correction. =lem:pair= gives differentiable
+  expansions, =lem:separation= makes each component an exact relation.
+- 4. Read directed frequency differences on the slice. One loop
+  and its conjugates separate the single-length changes, leaving all
+  coordinates accessible. Use =prop:modes= for the scalar conclusion.
+- 5. Follow one shifted term into the differential operator, then
+  collect the top power. Section 4.1 gives a polynomial of degree at
+  most the width. A common monic multiplier leaves its symbol Q unchanged.
+- 6. Match independent series to distinct indicial roots. =lem:indicial=
+  forces repeated factors and =thm:width= counts all leading terms.
+- 7. Vary one length. Read off a pair of roots that split while width
+  holds steady. Section 5 supplies the phases. Add the first two
+  columns and check why a vanished coefficient leaves two factors.
