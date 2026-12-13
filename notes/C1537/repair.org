@@ -1,0 +1,232 @@
+#+title: C1537 · The price of the fourteenth common bit · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-6870330555fc
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Use the [[file:../C1535/knowledge.org][private-mask model]], at most two erasures in total,
+and the [[file:../C1544/two.org][physical replacement model]]. Retain 40 distinct
+half-set readings on ten labelled vertices, rank 35 and
+recovery after any single erasure. The sender of a reliable
+public checksum sees the word alone.
+
+For radii zero, one and two around the [[file:../C1526/bridges.org][original list]],
+respectively, the maximum common bits before communication
+are *2, 7, 14*. The minimum fixed-length public bits restoring
+full agreement are *4, 3, 2*. At radius two these optima conflict.
+
+- The [[file:../C1544/two.org::*Witness and replay][pair-optimal repair]] has 34 losing pairs, 13 common
+  bits and needs four public messages. All three values are
+  optimal with a public budget of two bits.
+- Reaching 14 common bits costs at least 38 losing pairs and
+  at least eight public messages. Both lower bounds are attained
+  together. This is a restriction on that neighborhood, not
+  an unrestricted design bound.
+
+* From class sizes to knowledge and communication
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-686f9eb8d207
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Write s for the number of distinct check columns and M for
+the largest multiplicity. The [[file:../C1535/knowledge.org::*Exact staircase for the forty readings][common quotient]] has dimension
+\(35-(40-s)=s-5\). Indeed a change invisible to a receiver
+can flip an equal-column pair, and such flips generate precisely
+the even vectors inside each class. The quotient counts the
+components of indistinguishability, so allowing nonlinear common
+facts cannot increase the number of distinct common labels.
+
+A class of size M forces at least M public messages by the zero
+word and the M−1 pairs through one fixed position. Conversely
+give positions distinct \(\lceil\log_2 M\rceil\)-bit labels
+within each class and announce their XOR over ones. This proves
+the exact fixed-length cost. Already M≥5 forces at least eight
+messages. Restrict to the 16 even patterns on five positions
+of that class with all other bits zero. A message fiber must
+have distance at least four there. Translate one member to zero.
+At most one further member can remain since distinct weight-four
+words on five positions have distance two.
+
+Use the [[file:../C1544/two.org::*Which columns can be split?][projection rule]]. With k replacements each old class
+can split into at most \(2^k\) bins. This includes the replacement
+slots, identified with the removed positions. Indeed old checks
+vanishing on the removed positions remain valid. Thus the old
+class of size 13 forces \(M\ge\lceil13/2^k\rceil\), giving
+the three fixed-length lower bounds. The [[file:../C1544/two.org::*What the same two replacements buy two receivers][known lists]] attain
+all of them. With one replacement the five repeated types
+and two singletons give \(s\le 5\cdot2+2=12\), attained by
+the [[file:../C1543/discrete.org::*Attaining 72][72-pair witness]]. It remains to optimize s after two changes.
+
+* A physical witness with 19 occupied bins
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-686ed268f393
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Use the [[file:../C1544/two.org][C1544 notation]]. The three groups of five singles at
+k=3,4,5 have types \(e_1,e_2,e_3\). The V class of size ten
+and T of size thirteen have types \(e_4,e_5\). The two singleton
+types are \(a=e_1+e_2+e_3+e_5\) at f₀ and \(b=e_4+e_5\)
+at the shared double. Replace
+\[
+             f_0\longmapsto f_{134;345},\qquad
+             f_{53}\longmapsto f_{1235;1345}.
+\]
+The second deleted reading is a single at i=5, k=3. The
+deleted columns a and \(e_1\) are independent. Removing both
+still leaves rank 35. Modulo their span the two deleted types
+project to zero, while the other five types project to distinct
+nonzero vectors.
+
+Use the two coefficient bits of the new readings in old coordinates
+to cut each type. The [[file:../C1543/discrete.org::*Attaining 72][first expansion]] marks f₀, singles in
+\(134\times345\) and \(12\times12\), the shared double,
+three doubles with removed pair in 134 and inserted pair 12,
+and three with removed pair 12 and inserted pair in 345.
+
+The second expansion by the [[file:../C1543/discrete.org::*Why no single replacement saves more][four-exchange identity]] marks all
+six doubles with removed pair 12 and inserted pair in 1345,
+and singles in \(35\times1345\). Eliminate the missing single
+\(f_{51}\) by \(\sum_i f_{i1}=f_0\). This leaves f₀ and
+singles in \(124\times1\) and \(35\times345\). Add the
+check \(f_0+\sum_i f_{i4}=0\) to clear f₀, complementing
+the second cut only within the k=4 singles. The two expansions
+now have the identity matrix on the removed slots.
+
+As in C1544 the inserted slots keep columns a and \(e_1\).
+Each remaining column h becomes \(h+\alpha a+\beta e_1\)
+for its two coefficient bits.
+
+- At k=3 the retained i=1,4 give \(a+e_1\), i=2 gives \(e_1\)
+  and i=3 gives a. Together with the inserted slots the counts
+  are (2,2,2). No column vanishes.
+- At k=4,5 the two cuts 134 and 35, up to complementation,
+  yield (2,1,1,1) apiece.
+- In V the three marked pairs of 345 lie among the six of
+  1345. Counts are (3,3,4).
+- In T the first cut has seven marks and the second three.
+  Two overlap, giving (2,5,1,5).
+- Type b is alone.
+
+The multiplicities of sizes 1 through 5 are 8,6,2,1,2.
+Thus s=19, M=5 and the number of equal pairs is
+\(6+2\cdot3+6+2\cdot10=38\).
+
+* Why 19 is the ceiling and 38 is necessary there
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-686da5efb01e
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+When the removed columns have span U of dimension below two
+the previous bound of twelve bins applies. Otherwise each
+projected class allows four bins, except that the zero class
+allows only three. Two removed repeated types therefore give
+at most \(3+3\cdot4+2=17\) bins. Removing a and b gives
+at most \(2+3\cdot4+4=18\) since V and T project together.
+Removing b and one repeated type also merges V and T, giving
+at most 16, whether or not they project to zero.
+
+Only a and one repeated type need further study. Recall two
+facts about the cuts.
+
+1. For a replacement inserting B indices K, every k among
+   3,4,5 absent from K has a constant cut on its singles.
+   This is the [[file:../C1544/two.org::*Restrictions from physical readings][cross-edge test]]. Among indices present in K the
+   cut is identical up to complementation. Indeed swapping two
+   such B indices preserves the new reading and permutes the
+   original list. The difference of the two expansions is
+   an old check and hence constant within each syndrome type.
+2. If K contains 345 it must be 345, 1345 or 2345, since
+   f(B) remains in the list in the cases below. If f(B) was
+   itself deleted and then reinserted the design is already
+   within one change. On V the marked pairs are precisely
+   the pairs in K, with f(B) unmarked, up to complementation.
+   In the four-index cases the T marks lie on at most three
+   singles in column 1 or 2 respectively, using the four-exchange
+   formula. These two possible supports are disjoint.
+
+** Removing a and a member of V or T
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-686c90a16a94
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+The three groups of five singles allow twelve bins. The zero
+class and the other large class merged with b allow seven more.
+To attain 19 both replacements must include 345 by fact 1,
+since otherwise one group gives at most two bins. If both K
+are 345 the two inserted readings give identical cuts on V
+up to complementation. For an untouched V this would leave at
+most two V bins, hence three with b. For a touched V it is
+impossible. The removed V member has another member with the
+same two coefficient bits since the parts have sizes three
+and seven. Under identity normalization that member acquires
+the zero column. So at least one K has size four.
+
+If T is touched, its zero class with a has size fourteen and
+at most three bins. V with b has eleven and at most four.
+Balancing these bins and charging each five-group at least
+one pair gives at least \(26+10+3=39\) pairs, and M≥5.
+If V is touched, eleven in the zero class cost at least 15
+pairs. The cut from the four-index K splits T with a side
+of size at most three. This cut is a bit of the refined labels
+within T. Adding b, at least ten members still agree in this
+bit after aligning the two old types in the projected class.
+Equivalently, at least ten T members alone fall in at most
+two bins. For fourteen total in four bins this costs at least
+\(2\binom52+2\binom22=22\) pairs, and M≥5. Including the
+three five-groups costs at least 40.
+
+** Removing a and a single at k=3,4,5
+:PROPERTIES:
+:ID: org:01a270e1-8d65-70cb-a883-686b74f856ae
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+Relabel so the second removal is at k=3. The capacities in
+the zero class, k=4, k=5, V, T and b are 3,4,4,4,4,1,
+totalling twenty. To reach nineteen, both inserted readings
+must include 4 and 5. Otherwise a four-bin class loses two.
+They must include 3 too. If one cut is constant at k=3, the
+other must isolate the removed position there to avoid a
+retained zero column. By fact 1 that isolating cut has sides
+one and four also at k=4 and k=5. Each of these groups would
+then have at most three bins, losing two in total.
+
+By fact 2 both K cannot be 345 since that leaves only two
+V bins. If just one is 345, V has three bins of sizes 3,3,4
+by nesting. If neither is 345, they must differ to avoid
+identical V cuts. In this case the two T cuts have disjoint
+supports after possible complements and T has at most three
+bins. This proves the ceiling of nineteen.
+
+In the nested case V costs twelve pairs. One T cut has at most
+three marks, so balancing in the two parts gives at least
+\(\binom12+\binom22+2\binom52=21\) pairs and M≥5.
+In the disjoint case at least seven T members are unmarked by
+both. The other two groups there have at most three members
+each, costing at least \(21+3+3=27\) pairs overall in T by
+balancing. V costs at least eight. In either case the zero
+class costs at least three and the other two single groups
+one apiece. Hence every design with nineteen bins costs at
+least 38 pairs and needs at least eight messages, as claimed.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270e1-8d64-71cd-83aa-5f0ea8383a92
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+
+The largest number of common bits and the shortest public
+checksum part ways at the second replacement. The missing
+twentieth bin is forced by the geometry of the available
+readings. The fourteenth common bit costs at least four more
+losing pairs and doubles the minimum public alphabet relative
+to the 34-pair witness. These statements optimize locally
+around the specified list. Larger neighborhoods, changed
+libraries and protocols with interactive announcements have
+separate gates. No external priority claim.
