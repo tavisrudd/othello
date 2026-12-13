@@ -1,0 +1,216 @@
+#+title: C1530 · Change the switching clock without changing equilibrium
+
+* What is imported and what is controlled
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9ea42cb7ae90
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+Use the ten-oscillator diffusion of [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]].
+The [[file:../../papers/conference-noise-metastability/body.tex::359][chain formula]] and
+[[file:../../papers/conference-noise-metastability/body.tex::405][Theorem 8.1]] give, for each fixed smooth potential V,
+a six-state approximation. At diffusivity ε the potential
+is U+εV, the reversible law μ_V has density proportional to
+exp(−U/ε−V), and a control interval T>0 lasts T ε^(−3/2)
+in physical time. Let P_V be this one-interval transition
+operator on functions. With a fixed sufficiently small valley
+radius and the same valley partition for all modes, the paper gives
+\[
+ \|P_V I a-I e^{TQ_V}a\|_{L^2(\mu_V)}\longrightarrow0.
+\]
+I puts a_i in valley i and zero outside. The exterior mass
+vanishes. Vertex masses are proportional to m_* exp(−V(i)).
+An arc e has conductance
+\(g_{e,V}=1/\int_e e^V\,ds/w_e(s)\).
+Rates sum the conductances of parallel arcs and divide by the
+unnormalized mass of the departing vertex. At V=0 all off-diagonal
+rates equal r=2g/m_* on six vertices. Use only a finite set of
+fixed smooth potentials. Choose a common small radius in their
+theorems. The valley sets come from the unperturbed geometry.
+
+The following is a sampled controller on that same diffusion.
+It can change each unordered pair's limiting rate to any prescribed
+fraction in (0,1] of r, preserving the original equilibrium exactly
+at every ε at the control instants. A finite menu of such settings
+supports arbitrary predetermined switching schedules. A uniform
+error bound below holds over *all* schedule lengths for the law
+at the observation instants from bounded-density starts, even
+without a microscopic spectral gap estimate. It does not concern
+continuous monitoring or an arbitrary state-dependent choice
+between menu entries.
+
+* An exact balance rule for the physical controller
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9ea35eeb5c4d
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+Write μ=μ₀. Pick a smooth function h strictly between zero and one.
+At the beginning of a block, given the actual configuration x,
+toss a coin with probability h(x). Apply the potential
+V₊=−log h on heads and V₋=−log(1−h) otherwise, holding it fixed
+until the next block. Use independent randomization each time.
+Write h₊=h, h₋=1−h. The resulting one-block kernel is
+\[
+            K f=\sum_{a=+,-} h_a P_{V_a} f .
+\]
+Because μ(dx)h_a(x) is a constant times μ_{V_a}(dx), each
+summand gives a symmetric two-point measure under μ. Thus K is
+reversible for μ, in particular an L²(μ) contraction preserving
+constants. In equilibrium even the marginal at any fixed fraction
+of the block is μ by the same mixture calculation. The feedback
+uses the microscopic state for the coin. Replacing it by a fair
+coin at every point need not preserve equilibrium.
+
+* How to choose the coin
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9ea2f02022b1
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+On each open arc introduce the unperturbed resistance fraction
+\(u(s)=g\int_0^s ds'/w_e(s')\) in [0,1]. Fix a smooth function
+ψ supported away from 0 and 1, with |ψ|≤1, ψ(1−u)=−ψ(u)
+and ψ=1 on an interval of positive length. For a parameter
+0≤b_e<1 on this arc use
+\[
+                  h(e(s))=(1+b_e\psi(u(s)))/2.
+\]
+Use h=1/2 near all vertices. The prescriptions extend smoothly
+to the torus by disjoint thin tubes about the compact interior
+supports, multiplying the deviations by cutoffs in [0,1] and
+using the projection onto each arc. Each potential is bounded
+for the chosen parameters, with no dependence on ε.
+
+Both modes have vertex masses m_*/2. Both have arc conductance
+\(g/(2J(b_e))\), where by reflection
+\[
+ J(b)=\int_0^1\frac{du}{1+b\psi(u)}
+     =\int_0^1\frac{du}{1-b^2\psi(u)^2}.
+\]
+This continuous function increases strictly from one to infinity
+by the plateau assumption. Set both arcs of a pair to the same
+b_e. Both modes now have the identical generator Q with that
+pair's rate r/J(b_e). Thus every prescribed fraction is realized
+in the limit. The construction changes mobility by changing
+resistance along the arcs, with no change of the vertex weights.
+Exact μ invariance at finite ε uses the balanced coin as well.
+
+* No accumulation of the approximation in one-time predictions
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9ea12c836402
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+Let L extend a six-vector by its uniform mean outside the valleys
+instead of zero. Then L1=1 and ||La||₂≤√6 ||a||_π for uniform
+π, where the left norm uses μ. The two lifts differ by o(1) in
+operator norm since the exterior mass vanishes. For each fixed
+menu entry j put S_j=exp(TQ_j). All the finitely many μ_{V_a}
+have density ratios to μ bounded above and away from zero
+uniformly in ε. The paper's semigroup statement, contraction,
+the change of lift and the identical two mode generators give
+\[
+ \eta_\varepsilon=\max_j\|K_j L-L S_j\|_{\pi\to L^2(\mu)}
+ \longrightarrow0 .
+\]
+Finite dimensionality on the input side makes convergence on
+basis vectors sufficient. All defects kill constants exactly.
+
+Let α>0 be the smallest rate fraction across the finite menu.
+Comparing Dirichlet forms with the complete graph shows
+\(\|S_j a\|_\pi\le q\|a\|_\pi\) on mean-zero vectors,
+\(q=\exp(-6r\alpha T)<1\). Each S_j preserves π. Telescope
+products by putting the physical factors on the left and the
+limiting factors on the right. For every length N and every
+deterministic sequence,
+\[
+ \|K_1\cdots K_N L a - L S_1\cdots S_N a\|_{L^2(\mu)}
+ \le \eta_\varepsilon\frac{1-q^N}{1-q}
+                     \|a-\pi(a)\mathbf1\|_\pi .
+\]
+Indeed the suffix contracts the centered observable once per
+block and the prefix has norm at most one. Pair against any
+initial density of uniformly bounded L²(μ) norm. Conditioning μ
+on a fixed valley qualifies. The exterior probability at any
+control instant is at most that norm times the square root of
+the exterior mass by the same contraction. Hence one-time label
+probabilities converge uniformly in the number of blocks, with
+the limiting input law given by the initial lifted labels.
+This does not bound total variation on paths of growing length,
+mixing of all microscopic states or starts at a point.
+
+** What the same bound says about time averages
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9ea0423197ab
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+Start at μ, allow a predetermined schedule, and center a valley
+observable La by its μ mean. For a with π(a)=0 and ||a||_π≤1
+the absolute covariance at separation l is bounded by
+\(6 q^l+\sqrt6\,\eta_\varepsilon/(1-q)\) by the preceding
+inequality and Cauchy–Schwarz, since the first factor is centered.
+Consequently an N-block empirical mean has variance at most
+\[
+ \frac{6}{N}\frac{1+q}{1-q}+
+ \frac{\sqrt6\,\eta_\varepsilon}{1-q}.
+\]
+Thus in every joint limit N→∞ and ε↓0 the mean converges in
+mean square to π(a), using the vertex mass theorem for the mean.
+The estimate has no explicit ε rate. The same conclusion holds
+for bounded L² initial densities by Cauchy–Schwarz on the path
+law and boundedness of the averages.
+
+* What an approximate controller may get wrong
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9e9f23624aa5
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+An approximate smooth arc profile used consistently for the
+coin and the two potentials still preserves μ exactly. If the
+profile is antisymmetric about 1/2 in resistance coordinates
+after subtracting its midpoint 1/2, it still gives identical
+mode rates. A relative error bound on the two probabilities
+transfers through the resistance integral. In particular if
+the implemented probabilities are between exp(±a) times the
+designed ones and the vertex values stay 1/2, then every
+limiting edge rate is within the same multiplicative factors.
+The controller library here is fixed as ε varies.
+
+Even without the reflection, if h is 1/2 near vertices the
+limiting step becomes the average of the two limiting semigroups.
+Indeed multiplying the lift by either h_a replaces it by half
+the lift up to a vanishing exterior term, taking smaller valleys
+as necessary. Both semigroups preserve uniform π and contract
+centered vectors strictly. The same telescope works. Do not
+replace this average by the exponential of the average generator.
+
+A mismatch between sensing probabilities and applied potentials
+can remove the invariant-law identity. For comparison, a static
+energy error εV favoring one vertex by εa relative to the five
+others gives limiting mass exp(a)/(5+exp(a)) there, by the
+paper's theorem. The physical error tends to zero while the
+occupancy bias need not. This example is a fixed potential,
+not a theorem about arbitrary nonconservative feedback errors.
+
+* A discriminating experiment and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27095-f42b-7636-bf1a-9e9ede272fcc
+:ADDED: [2026-12-13 Sun 11:06]
+:END:
+Split the six states into two triples. Keep within-triple rates r
+and set cross-triple rates to r/10. The contrast +1 on one triple
+and −1 on the other is an eigenfunction of Q with eigenvalue
+−6r/10. Its stationary correlation at lag l blocks tends to
+exp(−6rTl/10), compared with exp(−6rTl) at baseline. The integral
+correlation time of the continuous limiting chain for this mode
+increases tenfold. The equilibrium histogram cannot tell them
+apart. A static vertex tilt changes the histogram. These are
+testable predictions, not observations of a controlled device.
+
+The control uses a programmable smooth potential on configuration
+space and full state sensing. Pairwise coupling hardware alone
+need not realize it. The fixed-potential result is imported from
+=conference-noise-metastability=. The additional claims are the
+balanced sampled implementation and uniform observable bound.
+The missing microscopic gap is bypassed only for lifted observables.
+A quantitative ε rate, unbalanced implementation drift, fixed-size
+physical perturbations and path-space limits remain outside this
+argument. The [[file:../C1408/index.org][conference-networks robustness card]] owns the
+fixed-perturbation crossover. No change to that lane or public text.
