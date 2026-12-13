@@ -1,0 +1,124 @@
+#+title: C1508 · Astra referee report on the retrieval certificate
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2576831609d6
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+I reviewed precision.org (Git blob d56ddea86) and rare.org (7822c4b35)
+together, checking the fixture in C1494/opus.org and the elimination
+in C1494/2026-12-13-construction.org. The notes certify a single
+fixed summary over the whole slider, including the cost of returning
+a grid value. The most useful result is the eight-record cap on the
+two specified logs. It follows from counting disagreeing pairs in
+the cleared fraction and keeping an absolute interpolation error.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2575530e671b
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+The result ties a support budget to a reproducible arithmetic
+contract. A reader can distinguish three separate choices. Twelve
+records retain ordinary and flagged moments, nine suffice for the
+fraction with arbitrary binary labels, and eight suffice with the
+extra share and centering hypotheses. These are sufficient upper
+bounds. The comparison gives no lower bound, speedup, empirical
+validation, or extension to multivariate queries.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2574efeb3e91
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+- The integer scores use at most 20 fractional bits. The constant
+  row is already in the ordinary moments. The cross constraints at
+  degree p depend on both moment lists through p by the binomial
+  formula. Thus the first reduction preserves feasibility by
+  antisymmetry. The last one has p+2 rows including unit mass.
+  The 16 to 9 and 14 to 8 reductions are legitimate at the end.
+- For degree five the monic nodal polynomial on the half interval
+  has sup norm 2^{-11}. The largest fraction change for an odds
+  multiplier R ≥ 1 is (√R−1)/(√R+1), attained at odds 1/√R.
+  This recovers δ exactly for the squared ratio in the text.
+  On the interval [−1,1] the
+  degree-seven relative estimate uses 2^{-7} and two factors of e.
+  Substituting 11/4 gives the stated strict bounds in both cases.
+- Within each half a partial block contributes at most the same
+  threshold count as a full block. Since N/512 is integral and
+  exceeds N/514, the ceiling step holds. The exact summary has
+  share q by the zeroth row. Independence gives 2q(1−q), increasing
+  up to 1/2. Jensen applies to the input alone. With the second
+  denominator bounded below by exp(−1/2), the displayed rational
+  majorant is 98532/52848230400, below 1.87 parts per million.
+- The old denominator controls lost weights, including zeros. Its
+  tilt penalty is at most e. The two argument roundings cost at
+  most 1/Q together before exponentiation. The Taylor remainder
+  in grid units is at most 2^{20}/9! < 3. Horner contributes less
+  than two units including the initial coefficient. The final
+  costs in grid units sum to less than 6(11/4)+14+1/2 = 31.
+  Thus the worst stated total is below 1.99 parts per million.
+- Signed 64-bit query arithmetic suffices after exact conversion.
+  Even including half a unit of rescaling error the Horner
+  induction closes at 1+3/2+1/(2Q) < 3. A doubled remainder is
+  below twice the denominator. The initial integer quotient
+  handles the all-flagged endpoint. The empty-flag case gives
+  zero. The range proof correctly excludes direct scaling of the
+  numerator by Q and makes no word-size promise for elimination.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2573bd7efbd7
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+The separation between the proof interpolants and the evaluated
+Taylor polynomial is effective. The rare case reads most clearly
+alongside the two original contracts. Keep the share condition
+next to any headline eight-record claim, since the nine-record
+version needs no rarity assumption.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2572f9242c06
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+No mathematical obstacle to using the certificate as stated for
+the two logs. The refusal rule matters especially for the eight
+record version. A generic checker admitting other inputs must
+verify centering and minority share separately from moment matching.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2571694eb4b9
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+1. To make the hand control directly usable, specialize to u=0.
+   Every evaluated factor is exactly one. The returned value must
+   be the rounded ratio of flagged to total integer weight. Since
+   q is on the grid for both sizes, the 6/Q mass bound plus half
+   a unit of division error permits at most six grid steps from q,
+   or four with eight weights. This checks an implementation at one
+   query and cannot certify the rest of the slider.
+2. In the generalization in rare.org repeat the binary-label and
+   exact-preparation assumptions. The complement observation holds
+   for the error bound. Equal observed errors across two independently
+   run eliminations would require control of which support is chosen.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fd6-01bc-7173-a11e-2570f27f68d8
+:ADDED: [2026-12-13 Sun 07:37]
+:END:
+
+Accept for the private analytical handoff with minor clarifications.
+The quantitative claims have adequate margin and a checkable chain
+from original records to the rounded answer. The suggested zero-query
+control would make the arithmetic easier to audit. No implementation
+or throughput assessment is part of this recommendation.
