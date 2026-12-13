@@ -1,0 +1,159 @@
+\plate{5}{SMOOTHING}{Three strips across a corner}
+{At fixed $\lambda$, how much overlap $e=B_\infty(\lambda)-B_C(\lambda)$ must we lose by observing a sample?}
+\begin{panel}
+\sub{Subtract the clipped target from its cap}{local argument}
+Keep $T=\min(\varphi,h_0)$ from plate 2, where
+$h_0=\lambda(1-B_\infty(\lambda))$. Follow a unit ray $v$.
+The target reaches the cap at radius $r$, where $\varphi(rv)=h_0$.
+\begin{fig}
+\draw[axis] (.82,.57)--(11.72,.57) node[below left] {radius};
+\draw[axis] (.82,.57)--(.82,5.2);
+\fill[pattern=north east lines,pattern color=red] (5.02,3.07)--(11.32,3.07)
+  --plot[domain=2.5:1,samples=61] ({.82+4.2*\x},{.57+2.5*exp((1-\x*\x)/2)})--cycle;
+\draw[solidline] plot[domain=0:2.5,samples=101] ({.82+4.2*\x},{.57+2.5*exp((1-\x*\x)/2)});
+\draw[other] (.82,3.07)--(11.32,3.07);
+\draw[secondary,densely dotted] (5.02,3.07)--(5.02,.57);
+\node at (5.02,.21) {$r$};
+\node at (.82,.21) {$0$};
+\node[gold] at (.37,3.07) {$h_0$};
+\node[blue] at (3.12,4.79) {$\varphi$};
+\node at (2.71,2.61) {flat part of $T$};
+\node[red] at (8.67,3.54) {deficit $h_0-T$};
+\fill[blue] (5.02,3.07) circle (2.7pt);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The slice has $r=1$. Heights are in units of $h_0$. The hatching
+starts where the lower of the two curves changes.}
+\gap
+Inside $r$ the deficit vanishes. Just outside, the Gaussian falls
+with initial slope $-rh_0$. Thus on a strip of width $s/4$ starting
+$s/4$ beyond $r$, the deficit has height of order $s$ and integral
+of order $s^2$.
+\gap
+\sub{How close must the sample come?}{from the paper}
+For the optimal local component $f$ of height $h$, Section 6.2
+shows that the actual deficit $u=h-G*f$ differs from $h_0-T$
+by $O(e)$ in absolute integral along the ray near $r$.
+\nextpanel
+\sub{Move the middle strip by one step}{local argument}
+Take $s=\delta/\sqrt C$ with $\delta>0$ fixed and small. Shift
+$r+(s/4,s/2)$ left and right by $s$. Read the three integrals of
+the desired deficit in order.
+\begin{fig}
+\draw[axis] (.45,1.35)--(11.75,1.35);
+\draw[secondary] (4.5,1.21)--(4.5,1.5);
+\foreach \t in {-.75,.25,1.25}{
+ \fill[pattern=north east lines,pattern color=red]
+  ({4.5+3.6*\t},1.35)
+  --plot[domain=\t:\t+.25,samples=15] ({4.5+3.6*\x},{1.35+8*max(0,1-exp((1-(1+.25*\x)^2)/2))})
+  --({4.5+3.6*(\t+.25)},1.35)--cycle;
+ \draw[red,thick] ({4.5+3.6*\t},1.25)--++(0,-.13)--++(.9,0)--++(0,.13);
+}
+\draw[solidline] (.55,1.35)--(4.5,1.35)
+  --plot[domain=0:1.8,samples=55] ({4.5+3.6*\x},{1.35+8*(1-exp((1-(1+.25*\x)^2)/2))});
+\node at (4.5,.92) {$r$};
+\node at (2.25,.56) {$0$};
+\node at (5.85,.56) {$\Theta(s^2)$};
+\node at (9.45,.56) {$O(s^2)$};
+\node[anchor=west,blue] at (.54,4.64) {$h_0-T$};
+\foreach \x/\y in {2.25/1.41,5.85/2.15,9.45/4.04}{\draw[secondary,densely dotted] (\x,4.52)--(\x,\y);}
+\draw[<-,secondary] (2.25,4.61)--(5.72,4.61);
+\draw[->,secondary] (5.98,4.61)--(9.45,4.61);
+\node at (4.05,5.02) {$-s$};
+\node at (7.67,5.02) {$+s$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The Gaussian deficit looks nearly straight here at $r=1$, $s=1/4$.
+Each strip has width $s/4$. The orders use the slope at $r$ as $s$ decreases.}
+\gap
+Since $u=G*(h-f)$ and $h-f\ge0$, Cauchy--Schwarz gives
+\[
+ u(z)^2\le\exp(Cs^2)\,u(z-sv)\,u(z+sv).
+\]
+The kernel is the geometric mean of its shifts times $\exp(Cs^2/2)$.
+The outer strips give $O(e)$ and $O(s^2+e)$ for $u$. Integrating
+the square root and using Cauchy--Schwarz gives, for $c_1>0$,
+\[
+ c_1s^2-O(e)\ \le\ \int_{\rm middle}u\ \le\
+ O\bigl(\sqrt{e(s^2+e)}\bigr).
+\]
+\end{panel}
+\takeaway{Divide by $s^2$. The left side stays positive if $e/s^2$ tends to zero, while the right vanishes. Thus $e\ge c/C$ for some $c>0$.}
+
+\plate{6}{PRIVACY BUDGET}{Turn the loss into a budget}
+{Plate 5 forces $e\ge c/C$. To match this order, use the clipped target itself as the local component.}
+\begin{panel}
+\sub{Pair opposite displacements}{local argument}
+The cap is affordable since $\int T+h_0/\lambda=1$. As $T\le\varphi$,
+we keep at least $\int\min(T,G*T)$ overlap. Equal masses of
+$T$ and $G*T$ give $e\le\|G*T-T\|_1/2$.
+\begin{fig}
+\draw[axis] (.54,.55)--(11.63,.55);
+\draw[other] (.57,4)--(11.47,4);
+\draw[solidline] (.57,4)--(5.9,4)
+  --plot[domain=0:1.45,samples=65] ({5.9+3.7*\x},{.55+3.45*exp((1-(1+\x)^2)/2)});
+\foreach \x/\txt in {3.3/{-t},5.9/{0},8.5/{+t}}{
+ \draw[secondary,densely dotted] (\x,.57)--(\x,3.98);
+ \node at (\x,.21) {$\txt$};
+}
+\fill[pattern=north east lines,pattern color=red] (3.3,.55)--(5.9,2.56)--(8.5,.55)--cycle;
+\draw[highlight] (3.3,.55)--(5.9,2.56)--(8.5,.55);
+\node[blue] at (1.73,4.45) {flat};
+\node at (5.9,4.52) {jump in slope};
+\node[red,anchor=east] at (4.82,2.55) {area $t^2$};
+\node[blue,anchor=west] at (9.18,1.94) {$T$};
+\fill[blue] (5.9,4) circle(2.6pt);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Center the displacement axis at a crossing. The triangle shows the
+weight $(t-|x|)_+$ on the second derivative, on its own height scale.}
+\gap
+On a line the sum of the changes under shifts $\pm t$ cancels
+the linear term. Integrating twice weights the second derivative
+by this triangle. The jump in slope contributes at the corner.
+\gap
+\sub{Average over the Gaussian}{from the paper}
+Section 6.2 bounds the integrated absolute second difference by
+$K_0t^2$, including both crossings. Since $G$ has mean squared
+displacement $d/C$, this gives $e\le K_0d/(4C)$ locally uniformly
+in $\lambda$.
+\nextpanel
+\sub{Read the extra budget horizontally}{from the paper}
+Fix joint TV error $0<\alpha<1$. The crossing for the known law
+is $\lambda_\infty=F^{-1}(1-\alpha)/\alpha$. For the sample solve
+$B_C(\lambda_C)=1-\alpha$.
+\begin{fig}
+\draw[axis] (1.42,.95)--(11.72,.95) node[above left] {$\log\lambda$};
+\draw[axis] (1.42,.95)--(1.42,5.24);
+\node[anchor=west] at (1.56,5.03) {overlap};
+\draw[secondary,thin] (1.42,3.08)--(10.96,3.08);
+\node at (.78,3.08) {$1-\alpha$};
+\draw[solidline] (1.87,1.62) ..controls(3.8,2)and(4.2,2.86)..(5,3.08)
+ ..controls(6.31,3.62)and(7.87,4.82)..(10.81,4.88);
+\draw[other] (1.87,1.29) ..controls(4.64,1.36)and(5.5,2.19)..(7.47,3.08)
+ ..controls(8.73,3.63)and(9.56,4.09)..(10.81,4.12);
+\draw[red,thick,<->] (5,1.47)--(7.47,1.47);
+\foreach \x/\s in {5/\infty,7.47/C}{
+ \draw[densely dotted,secondary] (\x,3.02)--(\x,.95);
+ \node at (\x,.52) {$\log\lambda_{\s}$};
+}
+\fill[blue] (5,3.08) circle(2.75pt);
+\draw[gold,thick,fill=white] (7.36,2.97) rectangle (7.58,3.19);
+\node[red] at (6.23,1.81) {premium};
+\node[blue] at (5.83,4.31) {known law};
+\node[gold] at (9.88,3.52) {sample};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The curves show the order of the crossings. Their spacing is schematic.}
+\gap
+Section 6 bounds the sample slope by one. Recovering the loss
+at $\lambda_\infty$ therefore costs at least $c/C$. The known
+curve has positive local slope, so moving right by $O(1/C)$
+can offset the uniform loss bound.
+\gap
+For $C_2>C_1$, add independent Gaussian noise of variance
+$1/C_1-1/C_2$ per coordinate to the old optimizer. It stays feasible and reproduces the old
+output. It is positive everywhere, so plate 3 rules out optimality.
+The premium decreases strictly (Theorem 1.4).
+\end{panel}
+\takeaway{Both budgets equal $(d/2)\log N+\log(V\lambda_*)+o(1)$. After $n/N\to C$, the premium $\log(\lambda_C/\lambda_\infty)$ is $\Theta(1/C)$ as $C$ grows.}

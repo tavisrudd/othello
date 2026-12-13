@@ -1,0 +1,186 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\ov}{ov}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Bknown}{B_{\rm law}}
+\title{Private Simulation of Product Laws from a Known Law or an Observed Sample}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much privacy budget does it cost to simulate a product law
+when the simulator learns its parameter from a sample?
+We require the release probabilities under any two inputs to agree
+within a factor $e^\epsilon$ and measure total variation on the
+entire release. For $N$ categorical outputs on a fixed alphabet of
+$d+1$ letters, we determine the constant following
+$(d/2)\log N$ in the minimum budget for fixed error, both for a
+known law and for $n$ observations with $n/N\to C\ge1$ finite.
+In the sample model a density bound applies before Gaussian
+smoothing by the observation error. The unique optimal local
+component is constant on a ball at $C=1$. For every $C>1$ its
+support has infinitely many radial shells. The extra budget over
+knowing the law decreases strictly with $C$ and is of order
+$1/C$ as $C$ grows after the proportional limit.
+\end{abstract}
+
+\section{What does the simulator know?}
+A simulator must release $N$ letters whose joint law approximates
+$N$ independent draws from a distribution $p$ on $k=d+1\ge2$
+letters. In one experiment it receives $p$ itself. In the other
+it receives $n$ independent draws from $p$. In either experiment
+it must protect its whole input. For any two possible inputs $u,u'$
+and any event $E$ of output strings, its kernel must satisfy
+\[
+ K_u(E)\le a K_{u'}(E),\qquad a=e^\epsilon,\quad \epsilon\ge0.
+\]
+For a sample this compares even two strings differing everywhere.
+We measure error after averaging the kernel over the random input
+at each $p$. Privacy holds before this averaging.
+When $n\ge N$, simply returning the first $N$ observations solves
+the unrestricted problem exactly \cite[Section~3]{axelrod}.
+On two constant input blocks of different letters this rule gives
+disjoint outputs, violating privacy at every finite budget.
+
+For instance, a load test might use synthetic sequences of requests
+routed independently to servers with fixed probabilities. The simulator
+may know these probabilities or see a single routing log. A simulator
+that repeats one draw $N$ times has the right one-letter marginals
+when the draw has law $p$. Its output never visits two servers.
+Joint accuracy detects this error.
+
+Write $\ov(P,Q)=\sum_y\min(P(y),Q(y))$ for overlap, extending it
+to finite measures. For probability laws it equals $1-\TV(P,Q)$,
+where total variation is half the sum of absolute differences.
+Use the analogous integral for densities. Write $\Bknown(N,a)$
+and $B_{\rm sample}(n,N,a)$ for the supremum over private kernels
+of the infimum overlap with $p^{\otimes N}$ over the closed
+probability simplex. Write $\epsilon^*_{\rm law}(N,\alpha)$ and
+$\epsilon^*_{\rm sample}(n,N,\alpha)$ for the infimum budgets giving
+worst error at most $\alpha\in(0,1)$. All logarithms are natural.
+
+\subsection{The two limits}
+Asoodeh \cite[Definition~2.1, Theorems~4.3 and~6.1]{asoodeh}
+formulates both experiments, compares their risks and gives the
+leading known-law budget $(d/2)\log N+O(1)$.
+We determine the bounded term and ask how much it changes when
+the input itself has sampling error. Throughout the limits $k$ is
+fixed, $N\to\infty$ and, for the overlap formulas,
+\[
+ V=\frac{\pi^{k/2}}{\Gamma(k/2)},\qquad
+ \frac{a}{V N^{d/2}}\longrightarrow\lambda\in(0,\infty).
+\]
+Here $V$ is the Fisher volume of the simplex. Let $\varphi$ be
+the standard normal density on $\R^d$, and let $G$ denote the
+centered Gaussian density of covariance $I/C$.
+
+\begin{theorem}\label{thm:profile}
+If $n/N\to C$ with $1\le C<\infty$, then
+\[
+ B_{\rm sample}(n,N,a)\longrightarrow B_C(\lambda)
+ =\max_{f\ge0,\ \int f+\|f\|_\infty/\lambda\le1} H(f),
+ \qquad H(f)=\int_{\R^d}\min\{\varphi,G*f\}.
+\]
+The integrals use Lebesgue measure and the bound uses essential supremum.
+\end{theorem}
+
+The simulator spends part of its probability on a common distribution
+available under every input. This leaves a local component of mass
+$\int f$, centered in coordinates relative to the empirical law.
+A height $h$ for this component costs at least $h/\lambda$ in common
+mass. The observation error then smooths the local component by $G$.
+The order matters. Only the smoothed component is compared with the
+target, while the unsmoothed height has to be paid for.
+
+\begin{theorem}\label{thm:shells}
+The maximizer in Theorem~\ref{thm:profile} is unique up to null sets.
+It is constant and positive on a radial set of finite volume and
+zero elsewhere. At $C=1$ this set is a ball. For every $C>1$ it
+has infinitely many bounded spherical shells, possibly also a central
+ball. Their boundary radii have no finite accumulation point.
+\end{theorem}
+
+These shells describe local noise before convolution. A finite sampler
+can approximate the limiting value without locating infinitely many
+boundaries. We give finite bounds on the Gaussian optimization in
+Section~\ref{sec:radial}.
+
+\begin{theorem}\label{thm:known}
+Put $F(c)=\int\min(\varphi,c)$. Then
+\[
+ \Bknown(N,a)\longrightarrow B_\infty(\lambda)
+ =\max_{0\le x\le1}\min\{1-x,F(\lambda x)\}.
+\]
+For fixed $0<\alpha<1$,
+\[
+ \epsilon^*_{\rm law}(N,\alpha)
+ =\frac d2\log N+\log(V\lambda_\infty)+o(1),\qquad
+ \lambda_\infty=F^{-1}(1-\alpha)/\alpha .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:premium}
+For fixed $0<\alpha<1$ and $n/N\to C\in[1,\infty)$ there is a unique
+$\lambda_C>0$ with $B_C(\lambda_C)=1-\alpha$, and
+\[
+ \epsilon^*_{\rm sample}(n,N,\alpha)
+ =\frac d2\log N+\log(V\lambda_C)+o(1).
+\]
+The premium $\log(\lambda_C/\lambda_\infty)$ is strictly decreasing
+and positive. It is $\Theta(1/C)$ as $C\to\infty$ with the proportional
+limit taken first.
+\end{theorem}
+
+\subsection{The cost of observing a sample}
+Any private sample kernel yields a private known-law
+kernel by simulating its input. This preservation under input
+randomization also appears in \cite[Appendix A.2]{vuursteen}.
+The privacy unit here is one whole block, as in user-level
+estimation with multiple observations per user \cite{acharya}.
+Cheu and Nayak \cite{cheu} study neighboring samples and, for
+strong sampling, require a product output law.
+
+In the other direction Asoodeh \cite[Appendix B.8]{asoodeh}
+applies a known-law rule to the empirical distribution. Its extra
+error is at most the distance from the empirical product mixture
+to the target. His collision bound approaches one for proportional
+samples. For $n\ge N$, conditional on the observed counts, the two
+laws to compare are sampling with and without replacement, followed
+by averaging over the counts. Finite exchangeability estimates
+\cite[Proposition~2 and Corollary~1]{johnson} give an upper bound
+of order $N/n$ for fixed alphabet and large $n/N$.
+The question is what loss persists even for the best private rule.
+
+Section~\ref{sec:known} derives the known-law constant. In universal coding,
+Takeuchi and Barron \cite{takeuchi} relate regret to Fisher volume
+for fits in an interior domain. At the boundary Xie and Barron
+\cite{xie} identify a penalty for the Jeffreys mixture on constant
+strings and repair it with sample-size dependent mass. Yagli,
+Altu\u{g} and Verd\'u \cite{yagli} treat faces for R\'enyi redundancy.
+Here we need uniform control of joint overlap even at a face.
+Section~\ref{sec:profile} obtains the sample limit by conditioning
+on the observed counts. Section~\ref{sec:shells} uses analytic
+support arguments familiar from Gaussian channel capacity
+\cite{zhang,dytso}. In this problem the zeros separate regions of
+positive density from gaps. Section~\ref{sec:premium} uses the
+corner of a clipped Gaussian to price the loss.
+
+\input{band}
+\input{known}
+\input{profile}
+\input{shells}
+\input{premium}
+\input{radial}
+\input{disclosure}
+\input{multi-refs}
+\end{document}

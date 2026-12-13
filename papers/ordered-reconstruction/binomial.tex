@@ -1,0 +1,232 @@
+\section{A center for a continuum of binomial laws}\label{sec:binomial}
+Let $P_t(i)=\binom mi t^i(1-t)^{m-i}$, $0\le i\le m$, with continuous
+endpoint values. The bias $t$ ranges over $[a,b]\subseteq[0,1]$.
+When $a=b$ or $m=0$ the known law suffices. Take $a<b$, $m\ge1$
+and $N=m+1$. For a nonempty block of counts $[i,j)$ write
+\[
+ W(i,j)=\max_{a\le t\le b}P_t([i,j)).
+\]
+We also write $W(C)$ for a block $C$. The following formula uses
+partitions into consecutive nonempty blocks.
+
+\begin{theorem}\label{thm:binomial}
+The radius of the binomial family is
+\begin{equation}\label{eq:partition}
+ R=\max_{\mathcal B}\frac{\sum_{C\in\mathcal B}W(C)-1}{|\mathcal B|}.
+\end{equation}
+A maximizing partition certifies the error from below. A center
+can be obtained by taking one height from each probability column,
+using the entry rule \eqref{eq:entry} below. For algebraic endpoints
+both constructions require only finitely many real algebraic operations,
+comparisons and univariate root isolations.
+\end{theorem}
+
+For three signs on the full interval take $\{0\},\{1,2\},\{3\}$.
+Their maximum masses are $1,3/4,1$. The partition certifies $7/12$.
+The partition argument tests consecutive blocks. Total variation
+ranges over all events, including disconnected sets of counts.
+We construct a law by controlling the entire overlap.
+
+\subsection{From settings to blocks}
+Every law of error at most $\lambda$ must give each block $C$
+mass at least $W(C)-\lambda$. Summing gives the lower bound.
+For the reverse direction consider a list of increasing biases
+in Theorem~\ref{thm:path}. The union area is the sum of the
+column maxima. Each column is unimodal in the bias. In the other
+direction, for $s<t$ in the interior, the ratio $P_t(i)/P_s(i)$
+increases with $i$. For the resulting two-law distance see
+\cite[Proposition~2.3]{adell}. Here we need to assign maxima
+among several laws. The inequalities
+\[
+ P_s(i)P_t(j)\ge P_t(i)P_s(j)\qquad(i<j)
+\]
+extend to boundary biases. In each positive column choose the
+latest maximizing row. The chosen row index cannot decrease, since
+the displayed inequality would force the later row to tie or win
+also at $j$. Assign zero columns consistently. The union area is
+therefore at most the sum of the block maxima over the nonempty
+assigned blocks. There are at most as many blocks as rows.
+Equation~\eqref{eq:union} now gives \eqref{eq:partition}.
+
+The certificate also fixes part of every solution. For an optimal
+partition with $r$ blocks the numbers $W(C)-R$ sum to one. Hence
+every center has exactly these block masses. More generally, for a
+law of error at most $R+\eta$, each block deficit relative to these
+masses is at most $\eta$. Unless all deficits vanish, at most $r-1$
+can be positive. Thus after grouping counts into these blocks the
+law lies within $(r-1)\eta$ in total variation of every center.
+For three signs the two endpoint masses are forced to be $5/12$
+each, so the middle counts together have mass $1/6$.
+
+Block maxima have an explicit form. With $P^{m-1}$ denoting the
+law for one fewer trial and out-of-range entries zero,
+\begin{equation}\label{eq:block-derivative}
+ \frac{d}{dt}P_t([i,j))=
+ m\big(P_t^{m-1}(i-1)-P_t^{m-1}(j-1)\big).
+\end{equation}
+This follows by telescoping the derivatives of the single columns.
+For $0<i<j<N$ the maximizing odds on the full interval are
+\[
+ \frac{t}{1-t}=
+ \left(\frac{\binom{m-1}{i-1}}{\binom{m-1}{j-1}}\right)^{1/(j-i)} .
+\]
+The derivative changes from positive to negative there. Proper
+initial and final blocks peak at zero and one, respectively.
+The full block has constant mass. The peak of any proper block
+lies between $i/m$ and $(j-1)/m$, since outside this range all
+its terms move in the same direction. Clip the maximizing bias
+to $[a,b]$. In particular, disjoint successive blocks have ordered
+maximizers. We have $0<R<1$ by using the two endpoints in
+\eqref{eq:path} and bounding each block weight by one.
+
+\subsection{When a height leaves a column}
+The finite scan buys parts of strips with late exits. For a continuum
+we can instead specify how much purchased area has already left at
+each bias. Extend the rows beyond $b$ by
+\[
+ P_v=(b+1-v)P_b,\qquad b\le v\le b+1 .
+\]
+These extra rows only let the remaining heights exit. They impose
+no demands. The interval property persists. Keep $I(s,v)=|H_s\cap H_v|$.
+
+For $a\le t\le b$ let $L(t)$ be the largest union area of a nonempty
+increasing list ending at $t$, less $R$ per row. It lies between
+$1-R$ and one. At most $N$ rows are needed to realize the column
+maxima, plus the required last row. Thus compactness gives a maximum
+by allowing weak order and deleting repetitions. Moving the final
+row to the right cannot decrease the area, since its intersection
+with the preceding union equals its intersection with the preceding
+row and this can only shrink. Also $L$ is Lipschitz. To compare
+$t<t'$, clip every position above $t$ in an optimal list for $t'$
+to $t$. Each column maximum changes by at most $m(t'-t)$ by
+\eqref{eq:block-derivative}. Deleting repeats only saves charges.
+Finally $L(b)=1$. The maximizing biases of an optimal partition
+are ordered and its last block peaks at $b$, since $R>0$ requires
+at least two blocks. Their union covers the sum of those block masses.
+
+Define the expired area by
+\begin{equation}\label{eq:expired}
+ E(v)=\max\bigl(0,\max_{a\le s\le\min(v,b)}(L(s)-I(s,v))\bigr).
+\end{equation}
+Appending one row to a list, or starting afresh, gives
+\begin{equation}\label{eq:budget}
+ L(t)=1-R+E(t)\quad(a\le t\le b).
+\end{equation}
+Allowing $s=t$ does not help, since a repeated row costs $R$.
+Thus $E$ starts at zero, ends at one and is nondecreasing and
+Lipschitz. On the extension these properties follow directly
+from \eqref{eq:expired} with a fixed domain.
+
+Where $E(v)>0$, let $\sigma(v)$ be the last maximizing $s$.
+Otherwise put $\sigma(v)=-\infty$. This selector is nondecreasing.
+Indeed, for $s_1<s_2\le v$, the difference
+$I(s_2,v)-I(s_1,v)$ counts the area present at $s_2$ and $v$
+but absent at $s_1$. It can only diminish as $v$ advances.
+Thus the later choice never loses an advantage once acquired.
+
+For positive $E(v)$ select the columns
+\[
+ J(v)=\{i:P_{\sigma(v)}(i)>P_v(i)\},
+\]
+and take $J(v)$ empty otherwise. We charge the height leaving a
+selected column to the reconstructed law. Such a column is on
+its descending side. Once selected, it stays selected while positive.
+Indeed, write $s=\sigma(v)$ and take $v'>v$ with $P_{v'}(i)>0$.
+If $\sigma(v')\in[s,v]$, its height is at least $P_v(i)$ by
+unimodality, hence strictly above $P_{v'}(i)$. For $\sigma(v')>v$
+use strict descent and $\sigma(v')<v'$.
+
+We claim that almost everywhere
+\begin{equation}\label{eq:derivative}
+ E'(v)=\sum_{i\in J(v)}-P'_v(i).
+\end{equation}
+At a differentiability point with positive $E$, away from $b$, fix
+the maximizing $s<v$. The function $L(s)-I(s,\cdot)$ touches $E$
+from below. A tie $P_s(i)=P_v(i)$ with $P'_v(i)\ne0$ would give
+the negative minimum an upward derivative jump of size $|P'_v(i)|$.
+All such jumps have the same sign, impossible at a contact from
+below with a differentiable function. Differentiating the remaining
+terms proves the claim. On the zero set both sides vanish almost
+everywhere.
+
+Consequently the nonnegative numbers
+\[
+ q_i=\int_a^{b+1}\mathbf1_{\{i\in J(v)\}}(-P'_v(i))\,dv
+\]
+sum to one. Since selection persists, $q_i$ is the supremum of
+the selected heights in column $i$, or zero if none are selected.
+
+Fix a row $t$. Let $w$ be the infimum of $v\ge t$ with
+$\sigma(v)\ge t$, or $b+1$ if none. No exit before $t$ contributes
+to the overlap with this row. Split the remaining exits at $w$.
+\begin{itemize}
+\item For $t<v<w$, every selected height belongs to row $t$,
+since $\sigma(v)<t<v$. These exits contribute $E(w)-E(t)$.
+\item For $v>w$, every height in row $t$ still to exit is selected,
+since $t\le\sigma(v)<v$. These are precisely the heights shared
+by rows $t$ and $w$, of area $I(t,w)$.
+\end{itemize}
+Ties of positive exit speed are negligible by the contact argument.
+Thus
+\[
+ \sum_i\min(q_i,P_t(i))=E(w)-E(t)+I(t,w)
+ \ge L(t)-E(t)=1-R.
+\]
+The inequality uses $s=t$ in \eqref{eq:expired} at $w$. This works
+for each $t$ and all events simultaneously.
+
+\subsection{Computing the entry heights}
+For $0\le j\le m$ let $A_j$ be the largest sum of $W(C)-R$ over
+partitions of the counts from zero through $j$. Write
+\[
+ F_v(j)=\sum_{i=0}^j P_v(i),\qquad G_j(v)=A_j-F_v(j),\qquad
+ e_j=\min(b,\max(a,j/m)).
+\]
+Candidate $j$ is eligible for $v\ge e_j$. Include the constant zero
+candidate with index $-1$ throughout. Then
+\begin{equation}\label{eq:envelope}
+ E(v)=\max_{j\ \mathrm{eligible}} G_j(v).
+\end{equation}
+
+To see this, \eqref{eq:expired} measures the largest area of an
+earlier union outside $H_v$, net of its charges, allowing the empty
+list. The excess columns form a prefix by likelihood-ratio order,
+also when the terminal row has been scaled down. If $b=1$ on the
+extension, fill intervening columns where both heights are zero.
+They cost nothing. Before $b$, a strict excess in column $i$ requires
+$i/m<v$, since its height has already declined. On the excess prefix
+assign the earlier winners in consecutive blocks as before. The
+net area is at most $A_j-F_v(j)$ for that prefix. Conversely every
+eligible prefix has ordered block maximizers at or before $\min(v,b)$
+by the mode bounds. Their union outside $H_v$ gives at least the
+claimed amount after subtracting charges. This proves
+\eqref{eq:envelope}, including eligibility of every index at $b$.
+
+Let $j(v)$ be the largest eligible maximizer. For $i<j$ the difference
+$G_j-G_i$ is a constant minus the mass of counts $i+1,\ldots,j$.
+It is nondecreasing on the common domain, since all these heights
+are descending there. Eligibility begins in index order, so $j(v)$
+is nondecreasing. Put
+\begin{equation}\label{eq:entry}
+ v_i=\inf\{v:j(v)\ge i\},\qquad q_i=P_{v_i}(i),
+\end{equation}
+using $b+1$ for an empty set. To verify the second formula,
+differentiate \eqref{eq:envelope} on any open piece of constant
+winner. At positive $E$ an attaining list in \eqref{eq:expired}
+ending at $\sigma(v)$ gives a winning excess prefix. Whenever
+one of its earlier rows exceeds the terminal height, its last
+row does too, up to ties of zero exit speed, by unimodality and
+the contact argument. Distinct winning prefixes on an open piece
+would require constant mass on their difference. On the original
+interval only the full block can have constant positive mass,
+and its candidate enters at $b$. On the extension a constant
+block has zero mass. Thus the prefix through $j(v)$ and $J(v)$
+give identical exit rates column by column almost everywhere,
+including ties with zero. Integrating from $v_i$ gives
+\eqref{eq:entry}.
+
+All pieces can be found by splitting at eligibility points, $b$
+and roots of differences of nonidentical candidate polynomials.
+The block formula gives algebraic maxima for algebraic endpoints.
+This completes the exact construction. We next reduce the search
+cost and then remove the need to decide exact algebraic ties.

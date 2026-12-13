@@ -1,0 +1,98 @@
+\section{Finding a shortest certificate}\label{sec:search}
+
+Let $r$ be the fewest blocks in a partition attaining
+\eqref{eq:partition}. We can find one with $O(Nr\log(2N))$ queries
+to $W$ and as many elementary real operations. The search need
+not know $r$ in advance. Once the price $R$ is known, building the
+law takes $O(N\log(2N))$ further queries to $W$, $O(N)$ block
+probabilities at specified parameters and $O(N)$ monotone scalar
+root queries. We count comparisons as single operations here.
+Section~\ref{sec:precision} gives a separate bit bound.
+
+\begin{lemma}\label{lem:monge}
+For $0\le i\le j<k\le l\le N$,
+\[
+ W(i,k)+W(j,l)\ge W(i,l)+W(j,k).
+\]
+\end{lemma}
+\begin{proof}
+Let $u$ maximize the outer block and $v$ the inner one. For
+$u\le v$ evaluate the two blocks on the left at $u,v$ respectively.
+This moves $[k,l)$ from $u$ to $v$. Its columns are increasing up
+to $k/m$ when the block is nonempty, and the inner peak is at most
+$(k-1)/m$ before clipping. If clipping from below drives $v$ above
+that bound then $u=v=a$. Thus no mass is lost. For $u>v$ evaluate
+at $v,u$ instead. The columns in $[i,j)$ are decreasing from $j/m$
+onwards, and $v\ge j/m$ unless clipping forces $v=b$, impossible
+for $u>v$.
+\end{proof}
+
+\subsection{How many layers to compute}
+
+Let $V_h(j)$ be the largest sum of block weights on $[0,j)$ using
+$h$ blocks. Write $V_h=V_h(N)$. Starting with $V_1(j)=W(0,j)$, use
+\[
+ V_h(j)=\max_{h-1\le i<j}\{V_{h-1}(i)+W(i,j)\},\qquad j\ge h.
+\]
+The advantage of a later cut over an earlier one is nondecreasing
+in $j$ by Lemma~\ref{lem:monge}. Thus the largest winning cut moves
+only to the right. This is the quadrangle inequality method used,
+with the opposite optimization sign, in ordered quantization
+\cite[Algorithm~2 and Lemmas~3--4]{quant}. Scan the possible cuts
+for the middle output. Its winner bounds the cuts above for outputs
+to the left and below for those to the right. Recurse on both sides,
+retaining only feasible cuts. At each depth the cut ranges share
+at most their endpoints, giving $O(N)$ work per depth and
+$O(N\log(2N))$ per layer. Store the winning cuts for backtracking.
+
+The same inequality tells us when to stop. For $2\le h<N$, take
+optimal cut lists $x_0,\ldots,x_{h-1}$ and $y_0,\ldots,y_{h+1}$
+from zero to $N$. Take the first $i\ge1$ with $x_i\ge y_{i+1}$,
+which exists since $x_{h-1}=N>y_h$. Then
+\[
+ x_{i-1}\le y_i<y_{i+1}\le x_i.
+\]
+Join $x_{i-1}$ to $y_{i+1}$ and $y_i$ to $x_i$, exchanging tails.
+The two new lists have $h$ edges each and their combined weight
+cannot decrease. Thus $2V_h\ge V_{h-1}+V_{h+1}$.
+
+As soon as $(V_{h+1}-1)/(h+1)\le(V_h-1)/h$, the increment
+$V_{h+1}-V_h$ is at most the current ratio. All later increments
+are at most that large, so no later ratio can improve it.
+Stop here with $r=h$, or at $N$ if the ratios keep increasing.
+The maximizing biases of these $r$ blocks give a maximizing path.
+An adjacent repetition would allow a merge at no loss of weight,
+increasing the positive ratio. Thus the path has $r-1$ gaps.
+
+\subsection{Two ordered envelopes}
+
+First compute all prefix values $D_j=A_{j-1}$ from $D_0=0$ by
+\[
+ D_j=\max_{0\le i<j}\{D_i+W(i,j)-R\}.
+\]
+In particular $D_N=1$ by \eqref{eq:partition}. Maintain the winning
+cut intervals on the unprocessed positions in a double-ended queue.
+Initially cut zero owns all positions. Read $D_j$ at the front,
+delete position $j$ and drop an empty interval. The new cut $j$
+can win only a suffix against any earlier cut, hence also against
+their maximum, with ties going to the larger cut. Remove last
+intervals while it wins at their left ends. On the last remaining
+interval test the right end. A win there needs one binary search
+to locate the first win and truncate that interval. Append the
+new suffix if nonempty. Each complete removal happens once per
+inserted cut, giving $O(N\log(2N))$ work.
+
+Now apply the same suffix rule to \eqref{eq:envelope}, starting
+with candidate $-1$ on $[a,b+1]$. Store winner intervals on a
+stack in increasing order. Candidate $j$ can remove a whole last
+interval only if eligible and winning at its start. After all such
+removals compare on the eligible part of the last remaining interval.
+If it wins throughout that part, switch at $e_j$. If it first wins
+inside, solve for the first tie. Otherwise it takes only the removed
+part. Use one-sided limits at open ends. Isolated ties cannot affect
+the integral. Each insertion needs at most one partial interval test
+after complete removals. Each crossing sets a single decreasing block
+mass or its linear continuation equal to a constant. Finally sweep
+the winners in order, evaluating \eqref{eq:entry} once per column as
+its index is reached or passed. This proves the linear query counts
+for this second envelope.

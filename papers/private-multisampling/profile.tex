@@ -1,0 +1,228 @@
+\section{Learning the law from one block}\label{sec:profile}
+We prove Theorem~\ref{thm:profile}. The main difficulty in the upper
+bound is that the kernel can vary arbitrarily from one input count
+to the next. Under the Fisher prior we can condition on these
+counts. The residual uncertainty about $p$ then smooths every
+possible choice of output by the same limiting Gaussian.
+
+First, the maximum defining $B_C$ exists. Along a maximizing sequence
+pass to a vague limit of the measures $f(u)\,du$ and a limit of
+their heights. Here vague convergence means convergence against
+continuous compactly supported tests. The masses are bounded by one,
+so subsequences exist by weak star compactness on functions vanishing
+at infinity. The limit is dominated by the limiting height times
+volume and its mass is at most the lower limit of the masses.
+Thus its density is feasible. Gaussian convolutions converge pointwise
+by truncation, and the clipped integrands are dominated by $\varphi$.
+Averaging over rotations and reflections preserves feasibility and
+cannot decrease the concave objective. We may take a radial maximizer.
+A small positive bump gives positive value.
+
+\subsection{Coordinates for moving laws}
+For a zero-sum vector $w$, let $A_pw$ be the coordinates of
+$w/\sqrt p$ in an orthonormal frame perpendicular to $\sqrt p$,
+using componentwise operations at positive $p$. Reflect the first
+$d$ coordinate vectors across the hyperplane normal to $e_k+\sqrt p$.
+This reflection sends $e_k$ to $-\sqrt p$, so the frame is continuous
+even up to the boundary. In the first $d$ affine coordinates
+$|\det A_p|=D(p)$ by Lemma~\ref{lem:fisher}.
+
+We record the local estimates needed when some probabilities tend to
+zero. Ouimet \cite[Theorem~3.2]{ouimet} compares the multinomial
+and Gaussian experiments under bounded probability ratios.
+Here the ratios can diverge. We assume only
+$\min_i\sqrt{p_i}\ge b_N$ with $\sqrt N b_N\to\infty$.
+If $z=\sqrt N A_p(y-p)$ stays bounded then
+\[
+ \max_i|y_i/p_i-1|=O(1/(\sqrt N b_N)),\quad
+ A_y A_p^{-1}=I+o(1),\quad D(y)/D(p)=1+o(1).
+\]
+The first estimate follows by bounding each component by the norm.
+For the second, change the componentwise divisors and then the frame.
+
+On this scale the output lattice has cell volume $D(p)N^{-d/2}$
+and cell diameter $O_k(1/(\sqrt N b_N))$ using affine lattice
+parallelepipeds. No simplex face cuts a bounded local region for
+large $N$. Thus continuous compact tests give uniform Riemann sums,
+also for translated lattices. For input proportions $q$ on the
+same scale the cell volume is $D(p)N^{d/2}/n^d$.
+
+Under $p$, the output displacement $z$ converges in law to density
+$\varphi$ and $\sqrt N A_p(q-p)$ to $G$, along every such sequence.
+The transformed one-letter covariance is the identity, since
+division by $\sqrt p$ gives the orthogonal projection off $\sqrt p$.
+The scaled summands have norm $O_k(1/(\sqrt N b_N))$, so the
+triangular array central limit theorem applies in every direction.
+Moreover, uniformly on bounded regions,
+\[
+ P_p^N(y)=D(p)N^{-d/2}(\varphi(z)+o(1)).
+\]
+Indeed Stirling's formula gives prefactor $D(y)(2\pi N)^{-d/2}$
+up to relative error $o(1)$. The exponent
+$-N\sum_i y_i\log(y_i/p_i)$ equals $-\|z\|^2/2+o(1)$ by Taylor
+expansion using the relative change estimate.
+
+\subsection{The cap before smoothing}
+Take kernels approaching the upper limit of the optimal overlap.
+For the count kernel write $g(y)=\min_q K_q(y)$ and pass to a
+subsequence with $\sum g\to x$. Give $p$ distribution $\pi$.
+The guaranteed overlap is at most the overlap of the joint laws
+of $(p,y)$ for the target and the simulator, since the latter
+overlap averages the conditional overlaps. Keeping only $z$ can
+only increase overlap. The target tends weakly to $\varphi$.
+The common floor disappears on compact sets. For fixed $y$,
+bounded $z$ implies $\|\sqrt y-\sqrt p\|\le\|z\|/\sqrt N$.
+The ball estimate of Lemma~\ref{lem:fisher} gives prior mass
+$O(N^{-d/2})$ for these $p$, uniformly in $y$, since short chord
+and arc distances are comparable.
+
+Before accounting for the difference between $q$ and $p$, collect
+the residual displacements relative to $q$ in the measure
+\[
+ \nu_N=\sum_{q,y} J_n(q)(K_q(y)-g(y))
+          \delta_{\sqrt N A_q(y-q)} .
+\]
+Omit types $q$ with a zero coordinate. Their prior probability
+vanishes by conditioning on the almost surely positive $p$.
+Take a vague limit $\nu$ along a subsequence. It has mass at most
+$1-x$.
+
+For nonnegative continuous compactly supported $\psi$, restrict
+$q$ first to a fixed compact interior region $D_0$. Uniformly in $y$,
+\[
+ \sum_{q\in D_0} J_n(q)\psi(\sqrt N A_q(y-q))
+ \le \frac{N^{-d/2}}{V}\left(\int\psi+o(1)\right).
+\]
+Indeed a contributing $y$ lies in a slightly larger compact interior.
+Freeze $A_q$ and $D(q)$ at $y$ using the relative estimates above.
+The error in the argument is uniformly $o(1)$ and there are
+$O(n^d/N^{d/2})$ points in the enlarged support. Apply the predictive
+estimate of Lemma~\ref{lem:fisher} and enlarge the sum to the full
+local input lattice. Dividing $D(y)/(Vn^d)$ by the input cell volume
+gives the displayed factor.
+
+Multiply by $(a-1)g(y)$ and sum over $y$ to bound the restricted
+integral of $\psi$ against $\nu_N$. For omitted inputs use the row
+mass bound instead. Their contribution is at most
+$\|\psi\|_\infty\sum_{q\notin D_0}J_n(q)$, with no factor $a$.
+This tends to zero on exhausting the interior since $q\to p$
+in probability under the prior. Hence $\nu=f\,du$ with
+$0\le f\le\lambda x$. Together with $\int f\le1-x$ this gives
+the required budget.
+
+\subsection{The unavoidable convolution}
+Conditional on $q$, the output is independent of $p$. The posterior
+of $p$ is Dirichlet with parameters $nq_i+1/2$. On compact interior
+sets of $q$ the posterior displacement $v=\sqrt N A_q(q-p)$
+converges uniformly in distribution to $G$. To see this, normalize
+independent gamma variables of shapes $nq_i+1/2$ by their sum.
+Each is a sum of $nq_i$ independent unit exponentials and an
+independent gamma variable of shape $1/2$, all with rate one.
+Centering at $nq_i$ and dividing by $\sqrt{nq_i}$ gives independent
+standard normals in the limit. Normalizing the sum projects off
+$\sqrt q$ to first order, and $\sqrt{N/n}\to1/\sqrt C$.
+This calculation holds along every sequence in the compact set.
+
+For $u=\sqrt N A_q(y-q)$ the processed displacement is
+$z=A_p A_q^{-1}(u+v)$. For bounded $v$ the linear map tends uniformly
+to the identity. Thus $z=u+v+o(1)$ for bounded $u$, while sufficiently
+large $u$ sends $z$ outside any given compact support. Uniform
+posterior tightness and uniform continuity give
+\[
+ \mathbb E[\psi(z)\mid q,y]=(G*\psi)(u)+o(1)
+\]
+uniformly over the compact input region and all outputs. Exhaust
+the interior as before. Since $G*\psi$ vanishes at infinity and
+the masses are bounded, the processed residual converges vaguely to
+$G*f$. The common part of the two processed measures, defined by
+the minimum of their densities relative to their sum, is tight by
+target tightness. Any subsequential limit is dominated by both
+$\varphi$ and $G*f$ by testing against nonnegative compact tests.
+Its mass is therefore at most $H(f)$. This proves the upper bound.
+
+\subsection{Realizing the local law}
+It suffices to realize continuous compactly supported $f\ge0$ of
+mass $m=1-x\in(0,1)$ and height strictly below $\lambda x$.
+Truncate, smooth with a compact approximate identity and scale down
+slightly. These operations can approximate a maximizer in $L^1$,
+and convolution and clipping contract that error.
+
+Put $b=N^{-1/4}$. We will use a common floor $g$ of mass $x$
+containing $(x-o(1))J_N$. For $\min_i\sqrt{q_i}\ge b$, assign the
+remaining mass $m$ in proportion to
+\[
+ D(q)N^{-d/2} f(\sqrt N A_q(y-q)).
+\]
+These weights sum to $m+o(1)$ uniformly. On their support
+$\min_i\sqrt{y_i}\ge b/2$ eventually and $D(y)/D(q)\to1$.
+Hence $(a-1)g(y)\ge(\lambda x-o(1))D(q)N^{-d/2}$ by
+Lemma~\ref{lem:fisher}. The strict height slack pays for normalization.
+Outside this input region complete the rule by $g/x$, which lies
+in the band for large $N$.
+
+For $\min_i\sqrt{p_i}\ge3b/2$, this rule averaged over the observations
+gives overlap at least $H(f)-o(1)$ uniformly. Indeed for bounded
+$z$ and bounded $v=\sqrt N A_p(q-p)$ the residual probability
+divided by $D(p)N^{-d/2}$ equals $f(z-v)+o(1)$ uniformly.
+Multiply by a continuous cutoff in $v$ equal to one on a large
+ball and zero outside twice that ball, taking values in $[0,1]$.
+Dropping all remaining mass gives a lower bound. By the central
+limit estimate the average converges to convolution with the
+cutoff Gaussian, uniformly on compact $z$ sets by uniform continuity.
+Take the minimum with the local target density and sum by the
+lattice estimate. Exhaust both regions to get the assertion.
+
+\subsection{Inputs close to a face}
+A small reserve in the common floor lets us use a different rule
+where the local normal approximation fails. Fix $0<\eta<1/2$ and
+take $M=\lfloor(1-\eta)N\rfloor$. Eventually $M/n$ stays away
+from zero and one, including when $C=1$ and $n<N$.
+Choose $M$ input positions uniformly without replacement. Append
+$N-M$ independent draws from their empirical distribution $\widehat p_M$.
+Write $H_q$ for the resulting output count law. Before conditioning
+on $q$, the selected observations are iid with law $p$. The ordered
+construction has relative entropy from the target at most
+\[
+ (N-M)\mathbb E\,{\rm KL}(\widehat p_M\Vert p)
+ \le (N-M)\mathbb E\,\chi^2(\widehat p_M\Vert p)
+ \le (N-M)(k-1)/M
+\]
+by the chain rule and multinomial variances on the true support.
+Pinsker's inequality gives count error $O_k(\sqrt\eta)+o(1)$ uniformly.
+
+For $\min_i\sqrt{q_i}\le3b$ all $H_q$ are dominated by a single
+measure $U$ of mass $o(N^{d/2})$. In fact the selected count vector
+$l$ has the law of independent binomials with sizes $nq_i$ and
+success probability $M/n$, conditional on sum $M$. Conditioning
+costs $O(\sqrt N)$ by Stirling's formula at the mean. The individual
+point probabilities are $O((l_i+1)^{-1/2})$ by the binomial mode
+bound from Stirling and $l_i\le nq_i$ on the support. Some
+$l_i\le9nb^2$, so a common bound is
+\[
+ K\sqrt N\prod_i(l_i+1)^{-1/2}\mathbf1_{\{\min_i l_i\le9nb^2\}},
+ \qquad \sum_i l_i=M,
+\]
+with $K$ depending on $k,C,\eta$. Its sum is $O(N^{d/2}b)$.
+Indeed summing the product for $j$ counts totaling $S$ gives
+$O_j((S+1)^{j/2-1})$ by induction splitting the last convolution
+at $S/2$. Sum the small coordinate first at cost $O(\sqrt n\,b)$,
+leaving $k-1$ counts totaling order $N$. Applying the append kernel,
+which depends only on $l$, preserves the bound's mass and gives $U$.
+
+Now set
+\[
+ g=\left(x-\frac{m|U|}{a-1}\right)J_N+\frac{mU}{a-1}.
+\]
+The first coefficient tends to $x$ and $g+mH_q$ lies in the band
+on the boundary region. Elsewhere extend this second rule by $g/x$.
+Mix the two rules with boundary weight one up to
+$\min_i\sqrt{q_i}=3b/2$, zero from $5b/2$ on and linear in between.
+All rows remain in the same band. Replacing this weight by its
+value at $p$ in the averaged law costs $O(1/(b\sqrt n))=o(1)$
+in total variation by Lemma~\ref{lem:fisher}. Positive interior
+weight at $p$ invokes the interior guarantee. Positive boundary
+weight leaves a margin of $b/2$ before $3b$, so the chance of
+leaving the boundary region vanishes uniformly. Its overlap is
+at least $m(1-O_k(\sqrt\eta)-o(1))$, and $H(f)\le m$.
+Concavity of overlap gives the claim by taking $N\to\infty$ and
+then $\eta\downarrow0$. This proves Theorem~\ref{thm:profile}.

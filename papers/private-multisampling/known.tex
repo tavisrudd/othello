@@ -1,0 +1,192 @@
+\section{When the sampler knows the law}\label{sec:known}
+
+Let the common lower bound $g$ in Lemma~\ref{lem:band} have mass
+$x$. Almost none of this mass contributes to overlap at a typical
+input as $N$ grows. This leaves $1-x$ to spend. Yet making $x$
+smaller also lowers the cap $ag$ on the mass that can be put near
+the desired counts. We measure the two effects in coordinates where
+a typical count fluctuation has the same size at every interior law.
+
+\subsection{A common measure on the simplex}
+
+Write $\rho$ for geodesic distance after mapping $p$ to
+$2\sqrt p$ coordinatewise on the sphere of radius two. Let $\pi$
+be normalized surface measure on its closed nonnegative orthant, pulled back
+to the simplex, and $v_d$ the Euclidean unit ball volume in $\R^d$.
+For a sample of size $m$ write $J_m=\int P_p^m\,d\pi(p)$.
+
+\begin{lemma}\label{lem:fisher}
+In the first $d$ probability coordinates $\pi$ has density
+$D(p)/V$, where $D(p)=\prod_{i=1}^k p_i^{-1/2}$. Uniformly in the
+center, a ball of radius $t$ has probability at most
+$v_dt^d(1+O(t^2))/V$ as $t\downarrow0$. The strip where
+$\min_i\sqrt{p_i}\le t$ has probability $O(t)$. Moreover,
+\begin{equation}\label{eq:predictive-count}
+ J_m(y)=(1+o(1))\frac{D(y)}{Vm^d}
+ \qquad\text{uniformly as }\min_i my_i\longrightarrow\infty.
+\end{equation}
+For every $p$, including on the boundary,
+$\mathbb E_p\|\sqrt y-\sqrt p\|^2\le k/m$.
+\end{lemma}
+
+\begin{proof}
+The surface metric is $\sum_i dp_i^2/p_i$. Eliminating $dp_k$
+gives a diagonal matrix with entries $1/p_i$ plus the matrix
+with every entry $1/p_k$. Its determinant is $\prod_i p_i^{-1}$.
+The orthant has $2^{-k}$ of the sphere's area, hence volume $V$.
+For a full spherical ball, polar integration has radial factor
+$(2\sin(t/2))^{d-1}$ at distance $t$, giving the asserted upper
+bound even for a ball cut by a face. Each equatorial strip of
+width $O(t)$ has area $O(t)$ by slicing perpendicular to the
+coordinate axis. This also holds for arcs on a circle.
+
+Integrating the multinomial probability by the Dirichlet integral gives
+\[
+ J_m(y)=\frac{\Gamma(m+1)}{V\Gamma(m+k/2)}
+          \prod_i\frac{\Gamma(my_i+1/2)}{\Gamma(my_i+1)} .
+\]
+Stirling's formula gives the powers $m^{1-k/2}$ and
+$(my_i)^{-1/2}$, proving \eqref{eq:predictive-count}.
+Finally each positive coordinate contributes at most
+$\mathbb E_p(y_i-p_i)^2/p_i=(1-p_i)/m$ to the squared distance.
+A zero coordinate contributes nothing.
+\end{proof}
+
+\subsection{Two limits on overlap}
+
+Let $\chi_d$ be the norm of a standard Gaussian in $\R^d$. Put
+$b=N^{-1/4}$ and call a law interior for this calculation if
+$\min_i\sqrt{p_i}\ge b$. Under $P_p^N$ both
+\begin{equation}\label{eq:radial-limit}
+ \sqrt N\,\rho(y,p)\quad\text{and}\quad
+ \sqrt{2N\,\mathrm{KL}(y\Vert p)}
+\end{equation}
+converge in distribution to $\chi_d$ uniformly on this moving set.
+
+Indeed, along any sequence of such laws take a subsequence with
+$\sqrt p\to u$. The vector $Z$ with entries
+$\sqrt N(y_i-p_i)/\sqrt{p_i}$ has covariance
+$I-(\sqrt p)(\sqrt p)^\top$, where the outer product uses the
+coordinatewise square root. Its independent centered summands have
+norm at most $2/(\sqrt N b)$. The triangular array central limit
+theorem in each direction gives a Gaussian limit on $u^\perp$,
+with the vanishing variance direction covered by Chebyshev's
+inequality. Thus $\|Z\|$ has limit law $\chi_d$. The maximum
+relative error is at most $\|Z\|/(\sqrt N b)=o_{\mathbb P}(1)$.
+Taylor expansion of the squared chord length and twice the
+divergence gives $\sum_i(y_i-p_i)^2/p_i$ in each case, with
+remainder bounded by a constant times this sum times the maximum
+relative error. Arc and chord lengths agree to first order.
+Both limits in \eqref{eq:radial-limit} therefore hold along the
+subsequence, proving uniformity since the limit is independent of $u$.
+
+\begin{lemma}\label{lem:cap-average}
+For any nonnegative measure $M$ on output counts with mass
+$|M|=O(N^{d/2})$ and any fixed $r>0$,
+\[
+ \int\ov(P_p^N,M)\,d\pi(p)
+ \le \Pr(\chi_d>r)+\frac{|M|v_dr^d}{VN^{d/2}}+o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Outside $\rho(y,p)\le r/\sqrt N$ charge the overlap to $P_p^N$.
+Equation~\eqref{eq:radial-limit} gives the tail probability up to
+$o(1)$, since the excluded strip has probability $O(b)$.
+Inside, charge to $M$. For each fixed $y$ the possible $p$ lie
+in the ball of Lemma~\ref{lem:fisher}. Sum over $y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:known}]
+Suppose $a/(VN^{d/2})\to\lambda\in(0,\infty)$. Along a subsequence
+realizing the upper limit of $\Bknown(N,a)$ choose optimal bands
+and pass to a further subsequence with $|g|\to x$. Apply
+Lemma~\ref{lem:cap-average} separately to the two overlaps in
+Lemma~\ref{lem:band}. For $M=g$ the integral tends to zero by
+letting $r$ grow after $N$. For $M=ag$ take the infimum over $r$.
+The worst overlap cannot exceed either average bound, giving
+\[
+ \limsup_N\Bknown(N,a)\le\min\{1-x,F(\lambda x)\}.
+\]
+Here $F(c)=\inf_{r>0}\{\Pr(\chi_d>r)+cv_dr^d\}$. Indeed the ball
+where $\varphi>c$ selects exactly where to integrate the constant
+instead of the density, with limiting radii allowed.
+
+\paragraph{Protecting the faces.}
+Fix $0<x<1$. We would like to take $g=xJ_N$. The interior
+approximation for $J_N$ gives no control of rare counts, so we
+first reserve a small part of $x$. In the closed strip
+$\min_i\sqrt{p_i}\le b$ take a maximal $h$-separated set $\mathcal Q$
+for $\rho$, with $h=1/(\sqrt N\log N)$. The full spherical balls
+of radius $h/2$ around its points are disjoint up to their boundaries
+and lie in equatorial strips of width $O(b+h)$, even across faces.
+The volume calculation in Lemma~\ref{lem:fisher} gives
+\[
+ |\mathcal Q|=O((b+h)h^{-d}),\qquad
+ \beta=|\mathcal Q|/a=O(b(\log N)^d)=o(1).
+\]
+For large $N$ use the floor
+\[
+ g=(x-\beta)J_N+a^{-1}\sum_{q\in\mathcal Q}P_q^N .
+\]
+It has mass $x\in[1/a,1]$. Each excluded $p$ has a representative
+$q$ within $h$, and $ag$ dominates $P_q^N$. The affinity of their
+count laws is $(\sum_i\sqrt{p_iq_i})^N=\cos(\rho(p,q)/2)^N$
+by the multinomial theorem. This tends uniformly to one since
+$Nh^2\to0$. Cauchy--Schwarz applied to the difference of square
+roots times their sum bounds TV by the square root of one minus
+squared affinity. Thus the cap permits overlap $1-o(1)$ there.
+
+\paragraph{Filling the interior.}
+For interior $p$ every count exceeds $\sqrt N/2$ with probability
+$1-o(1)$ uniformly, by Chebyshev's inequality and fixed $k$.
+On this event, divide the Dirichlet formula by $P_p^N(y)$.
+The multinomial coefficient cancels. Stirling's formula gives
+\[
+ \frac{J_N(y)}{P_p^N(y)}
+ =(1+o(1))\frac{(2\pi/N)^{d/2}}{V}
+             \exp\{N\,\mathrm{KL}(y\Vert p)\}.
+\]
+Indeed each numerator factor $\Gamma(Ny_i+1/2)$ contributes
+$\sqrt{2\pi}(Ny_i)^{Ny_i}e^{-Ny_i}$ to leading order, and
+$\Gamma(N+k/2)$ contributes $\sqrt{2\pi}N^{N+d/2}e^{-N}$.
+Clipping the likelihood ratio before taking expectation makes
+the integrand bounded. By \eqref{eq:radial-limit}, uniformly here,
+\[
+ \ov(P_p^N,a(x-\beta)J_N)
+ \longrightarrow
+ \mathbb E\min\{1,\lambda x(2\pi)^{d/2}e^{\chi_d^2/2}\}
+ =F(\lambda x).
+\]
+The last equality integrates against $\varphi$. The first term in the minimum of
+Lemma~\ref{lem:band} is at least $1-x$, so the two regions
+together give the matching lower bound after maximizing over $x$.
+
+\paragraph{The budget at a fixed error.}
+The function $F$ is continuous by domination and strictly increasing
+from zero to one on $[0,\varphi(0)]$ by positivity of the strict
+superlevel balls below the peak. The maximum occurs at the unique
+crossing $1-x=F(\lambda x)$ in $(0,1)$. Hence every sequence of
+optimal floors has mass tending to this $x$, since any subsequential
+limit must maximize the same minimum. Writing $c=\lambda x$ gives
+$\lambda=c/(1-F(c))$, increasing continuously from zero to infinity.
+Hence the limiting overlap increases strictly and continuously.
+For overlap $1-\alpha$ the crossing has $x=\alpha$ and
+$\lambda_\infty=F^{-1}(1-\alpha)/\alpha$. For each fixed
+$0<\eta<\lambda_\infty$, monotonicity in the privacy budget places
+$\epsilon^*_{\rm law}(N,\alpha)$ between
+$\log(VN^{d/2}(\lambda_\infty-\eta))$ and
+$\log(VN^{d/2}(\lambda_\infty+\eta))$ for all sufficiently large $N$.
+Letting $\eta$ tend to zero proves the expansion.
+\end{proof}
+
+For comparison, Asoodeh's normalized maximum likelihood sampler
+\cite[Proposition~4.2, (48) and (53)]{asoodeh} has worst overlap
+$a/(a+C_{N,k}-1)$ with $C_{N,k}\sim VN^{d/2}\varphi(0)$.
+At fixed error $\alpha$ its budget exceeds the optimum by
+\[
+ \log\!\left(\frac{\varphi(0)(1-\alpha)}{F^{-1}(1-\alpha)}\right)+o(1).
+\]
+The constant is positive. For $0<c<\varphi(0)$,
+$\min(\varphi(z),c)\ge c\varphi(z)/\varphi(0)$, strictly for
+$z\ne0$. Integration yields $F(c)>c/\varphi(0)$.

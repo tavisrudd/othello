@@ -1,0 +1,259 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Can One Law Cover?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Minimax Reconstruction of Ordered Families in Total Variation},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/ordered-reconstruction}{\mono{github.com/tavisrudd/ordered-reconstruction}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \hypertarget{plate#1}{}\mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\tikzset{paid/.style={pattern=north east lines,pattern color=gold},
+ bracket/.style={red,line width=1pt,|-|}}
+\hypertarget{cover}{}\mono{VISUAL GUIDE / ORDERED RECONSTRUCTION}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What can one\\law cover?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{30pt}
+{\sizeat{13}{16}Minimax Reconstruction of Ordered Families\\in Total Variation\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{28pt}
+
+You have 24 units to spend on four columns.\\
+Each of three players wants a different arrangement.\\
+How much can you promise all three?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=.31cm]
+\foreach \x/\i/\h in {0/0/24,3/1/9,6/2/9,9/3/24}{
+ \fill[blue!7] (\x,0) rectangle ++(2.65,\h);
+ \draw[solidline] (\x,0) rectangle ++(2.65,\h);
+ \foreach \y in {1,...,\h}{\draw[blue!42,thin] (\x,\y)--++(2.65,0);}
+ \node[below] at (\x+1.325,0) {\large $\i$};}
+\foreach \x/\h in {0/3,3/9,6/9,9/3}{
+ \draw[red,thick,dashed] (\x,\h)--++(2.65,0);}
+\foreach \x in {0,9}\fill[paid] (\x,0) rectangle ++(2.65,3);
+\foreach \x/\lab in {1.325/24,10.325/24}\node[above,blue] at (\x,24){\Large $\lab$};
+\node[red] at (5.825,15){\Large $3+9+9+3$};
+\draw[red,->] (5.825,13.5)--(4.325,9.4);
+\draw[red,->] (5.825,13.5)--(7.325,9.4);
+\end{tikzpicture}
+\par\vspace{9pt}
+\captionline{\argumentlabel{exact example}\quad One player puts all 24 units on the left. Another puts all 24 on the right. The third follows the dashed marks. A unit on either hatched strip counts twice.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE PATH}{How much is new?}
+{A hidden setting changes the target distribution. Your observation has the same law at every setting, so you must offer one law to all.}
+\begin{panel}
+\sub{Follow a single height}{local argument}
+Draw each outcome probability as a column of width one. A row of these
+columns has total area one. Order the settings so that in each column
+the settings reaching any fixed height form an interval.
+\begin{fig}
+\foreach \x/\h in {1/.6,2.6/2,4.2/3.6,5.8/4.3,7.4/3.1,9/2.2,10.6/1.2}{
+ \filldraw[draw=blue,fill=blue!8] (\x-.53,.6) rectangle ++(1.06,\h);
+}
+\draw[secondary,dashed] (.2,2.35)--(11.6,2.35) node[right] {$y$};
+\foreach \x in {2.6,4.2,5.8,7.4,9}\draw[red,line width=2.4pt] (\x-.53,2.35)--++(1.06,0);
+\foreach \x/\lab in {2.6/s,5.8/t,9/u}{
+ \node[below] at (\x,.57) {$\lab$};
+ \fill[red] (\x,2.35) circle (2.2pt);}
+\draw[blue,->] (2.6,5.13)--(9,5.13);
+\end{fig}
+\captionline{One outcome at seven ordered settings. Slide along the dashed line. A strip present at $s$ and $u$ must also be present at $t$.}
+\gap
+Choose any increasing list of settings. A strip in the next row that
+you have ever seen must be in the immediately preceding row.
+Only the preceding row matters when measuring the new area.
+\nextpanel
+\sub{Charge each new piece once}{local argument}
+The overlap of two rows is the sum of their column minima.
+The remaining area of the second row is their total variation
+distance, half the sum of the absolute probability differences.
+\begin{fig}
+\foreach \x/\a/\b in {1/4/1,3.7/2/3,6.4/1/3,9.1/1/1}{
+ \fill[blue!11] (\x,.6) rectangle ++(1.85,\a);
+ \ifnum\b>\a \fill[paid] (\x,.6+\a) rectangle (\x+1.85,.6+\b);\fi
+ \draw[solidline] (\x,.6) rectangle ++(1.85,\a);
+ \draw[red,very thick,dashed] (\x,.6+\b)--++(1.85,0);}
+\node[above,blue] at (1.925,4.6){previous};
+\node[above,red] at (4.625,3.6){next};
+\node at (7.325,4.65){new};
+\draw[->] (7.325,4.38)--(7.325,3.04);
+\foreach \x/\n in {1/1,3.7/2,6.4/3,9.1/4}\node[below] at (\x+.925,.6){$\n$};
+\end{fig}
+\captionline{Four outcomes. Heights in eighths go from $(4,2,1,1)$ to $(1,3,3,1)$. The hatched gain is $(1+2)/8$.}
+\gap
+For $k$ rows the union has area one plus the sum of successive
+distances. A proposed law covers at most one unit of that union.
+If its total variation error is at most $\lambda$ on each row, the uncovered area
+is at most $k\lambda$.
+\end{panel}
+\takeaway{Divide the sum of successive distances by the number of rows. Can three rows force more error than two?}
+
+\newcommand{\rowbar}[6]{%
+ \node[left] at (1.45,#1+.32){$#2$};
+ \foreach \i/\h in {0/#3,1/#4,2/#5,3/#6}{
+  \draw[secondary!50] (1.55+2.6*\i,#1) rectangle ++(2.4,.64);
+  \ifnum\h>0
+    \fill[blue!24] (1.55+2.6*\i,#1) rectangle ++(.1*\h,.64);
+    \draw[blue,thick] (1.55+2.6*\i,#1)--++(.1*\h,0);
+  \fi
+  \node at (2.75+2.6*\i,#1+.32){$\h$};}}
+\newcommand{\counthead}{\foreach \i in {0,1,2,3}\node at (2.75+2.6*\i,5){$\i$};\node at (1,5){$p$};}
+\plate{2}{THE LOWER BOUND}{Insert the fair row}
+{Three independent signs have the same chance $p$ of being positive. All three signs were erased. What distribution should replace them?}
+\begin{panel}
+\sub{First try the two extremes}{exact example}
+Count the plus signs. We can always place them uniformly given
+the count, just as the target does. This preserves the count error
+on the full strings. Forgetting positions can only reduce error.
+\begin{fig}
+\counthead
+\rowbar{3.78}{0}{24}{0}{0}{0}
+\rowbar{1.16}{1}{0}{0}{0}{24}
+\rowbar{.1}{q}{12}{0}{0}{12}
+\draw[secondary,->] (1,3.55)--(1,1.98);
+\node[right] at (1.55,2.77){$24$ new units};
+\end{fig}
+\captionline{Each row spends 24 units. A filled cell is 24. The two target rows share nothing, so moving from one to the other adds 24.}
+\gap
+The path bound forces error at least $24/(2\cdot24)=1/2$.
+Splitting the budget evenly between the ends attains it on these
+two rows. Now try the fair setting against this proposal.
+\nextpanel
+\sub{One more row changes the price}{exact example}
+For a fair coin the eight strings are equally likely. Grouping by
+count gives multiplicities $1,3,3,1$. Each string contributes three
+units. The proposed split catches only six units in total.
+\begin{fig}
+\counthead
+\rowbar{3.78}{0}{24}{0}{0}{0}
+\rowbar{2.47}{1/2}{3}{9}{9}{3}
+\rowbar{1.16}{1}{0}{0}{0}{24}
+\rowbar{.1}{q}{12}{0}{0}{12}
+\foreach \x/\y in {1.55/3.78,1.55/2.47,9.35/2.47,9.35/1.16}
+ \fill[paid] (\x,\y) rectangle ++(.3,.64);
+\draw[bracket] (1.55,3.44)--(1.85,3.44);
+\draw[bracket] (9.35,2.14)--(9.65,2.14);
+\node[right,red] at (2,3.44){3 shared};
+\node[left,red] at (9.2,2.14){3 shared};
+\end{fig}
+\captionline{The hatched strips show the overlap of successive rows. Each step adds $24-3=21$ units to the union.}
+\gap
+The union now contains $24+21+21=66$ units. Spend all 24 and
+at least 42 remain uncovered. Some row must miss at least
+$42/3=14$ units, an error of $14/24=7/12$.
+\end{panel}
+\takeaway{To attain this bound we must cover at least ten units in each row. Where should the first ten go?}
+
+\plate{3}{THE MATCHING LAW}{Buy the strips that last}
+{Move down the list. Whenever coverage falls short of ten, buy the available strips that survive the longest.}
+\begin{panel}
+\sub{Let one unit cover two rows}{exact example}
+Start with three units that reach the fair row and seven that
+expire here. At the fair row buy three reaching the last row and
+split four between the middle counts. Seven more finish the job.
+\begin{fig}
+\foreach \y/\p in {4/0,2.45/1{/}2,.9/1}{
+ \node[left] at (1,\y+.34){$\p$};
+ \draw[secondary!55] (1.3,\y) rectangle ++(8,.68);}
+\foreach \x/\y/\n in {1.3/4/7,3.7/2.45/4,3.7/.9/7}{
+ \filldraw[fill=blue!12,draw=blue] (\x,\y) rectangle ++(.8*\n,.68);
+ \node at (\x+.4*\n,\y+.34){$\n$};}
+\foreach \x/\y in {6.9/4,6.9/2.45,1.3/2.45,1.3/.9}{
+ \fill[paid] (\x,\y) rectangle ++(2.4,.68);
+ \draw[gold,thick] (\x,\y) rectangle ++(2.4,.68);
+ \node[fill=white,inner sep=1pt] at (\x+1.2,\y+.34){$3$};}
+\foreach \x/\y in {8.1/4,2.5/2.45}\draw[gold,thick,->] (\x,\y-.05)--++(0,-.75);
+\foreach \y/\n in {4/10,2.45/7,.9/7}\node at (10.65,\y+.34){$+\n$};
+\node at (10.65,5.12){purchases};
+\node at (10.65,.33){$24$};
+\node at (5.3,.3){ten covered in each row};
+\end{fig}
+\captionline{Each hatched strip appears twice but costs three units once. Bar positions group purchases by lifetime.}
+\gap
+Slide each purchase to the base of its count column. This can
+only improve coverage. Counts zero and three each get ten units.
+The two middle counts get two apiece. Thus
+$q=(10,2,2,10)/24$ meets all three demands.
+\nextpanel
+\sub{Why a shortfall certifies a cost}{local argument}
+Suppose the scan must buy at row $j$. Look back to the last row
+$i$ where it bought a strip expiring before $j$. At $i$ it must
+already have exhausted every strip reaching $j$.
+\begin{fig}
+\foreach \x/\lab in {2/i,9.9/j}{
+ \draw[secondary,dashed] (\x,.45)--(\x,5);
+ \node[above] at (\x,5){$\lab$};}
+\draw[solidline] (.48,4.42)--(11.3,4.42);
+\draw[solidline] (1.6,3.91)--(10.4,3.91);
+\draw[gold,line width=2pt] (1.1,2.47)--(6.4,2.47);
+\draw[red,thick] (6.4,2.3)--(6.4,2.64);
+\draw[solidline] (5.4,1.04)--(11.55,1.04);
+\foreach \x/\y in {2/4.42,2/3.91,2/2.47,7.5/1.04}\fill[blue] (\x,\y) circle(2.5pt);
+\node[blue] at (6,4.87){all common strips already bought};
+\node at (4,2.98){expires};
+\node at (7.64,1.58){later purchases survive};
+\node at (5.96,.38){setting increases to the right};
+\end{fig}
+\captionline{Each line represents a strip's lifetime. Dots mark purchases. Of the money spent through $i$, exactly the common area reaches $j$.}
+\gap
+Cumulative cost at $j$ equals cost through $i$ plus the demand
+less that common area. Following these predecessors gives the
+witness path. With no expired purchase, the demand alone sets
+the cost at a buying row.
+\end{panel}
+\par\vspace{9pt}
+\sub{The path formula}{from the paper}
+Theorem 1.1 gives the minimum worst error for a finite outcome space with the interval property on plate 1.
+It equals the largest path bound, both for finitely many settings and for probabilities varying continuously on a compact interval.
+Keeping one maximizing row per outcome preserves the union and can only improve the bound.
+\takeaway{The scan spends exactly 24. Can this same law cover every bias between zero and one?}
+\input{entry}
+\input{precision}
+\end{document}

@@ -1,0 +1,129 @@
+\section{The price of observing a sample}\label{sec:premium}
+
+\subsection{Marginal value of privacy budget}
+Use $h,t,w$ from Section~\ref{sec:shells}. At fixed finite $C$,
+\[
+ \frac{d B_C(\lambda)}{d\log\lambda}=\frac{ht}{\lambda}>0.
+\]
+To see this, scaling by $\min(1,\lambda'/\lambda)$ transfers a
+feasible function at $\lambda$ to one at $\lambda'$. Concavity
+and $H(0)=0$ thus give
+\begin{equation}\label{eq:budget-cont}
+ 0\le B_C(\lambda')-B_C(\lambda)\le1-\lambda/\lambda'
+ \qquad(\lambda'\ge\lambda).
+\end{equation}
+The optimal height $h'$ at $\lambda'$ tends to $h$ as
+$\lambda'\to\lambda$. Indeed take a convergent subsequence of
+heights and a vague limit of the optimizers as in
+Section~\ref{sec:profile}. By continuity the limit is optimal,
+so uniqueness identifies it with $f$. Its height cannot exceed
+the limiting height. Lower semicontinuity of mass and saturation
+in \eqref{eq:shell-height} give the reverse inequality.
+
+Put $\delta=1/\lambda-1/\lambda'$. Scale $f$ by $1/(1-h\delta)$
+to meet the new budget. Differentiating $H$ along this scaling
+gives a lower bound on the gain of $th\delta+o(|\delta|)$,
+since the tie set is null and $G*f$ integrable. For the new
+optimizer $q$, \eqref{eq:shell-linear} gives the upper bound
+$t(\int q+h'/\lambda-1)=th'\delta$. This proves the derivative.
+
+For $C_2>C_1\ge1$, convolve the first optimizer with a Gaussian
+of covariance $(1/C_1-1/C_2)I$. Its mass stays fixed, its height
+cannot increase and processing it at $C_2$ reproduces the original
+convolution. Equality of values would make this everywhere positive
+function optimal at $C_2$, contradicting Theorem~\ref{thm:shells}.
+Thus more observations strictly improve overlap.
+
+As $\lambda\downarrow0$ the convolved densities are bounded by
+$\lambda$, giving zero limiting overlap by dominated convergence.
+For $C>1$ use a centered Gaussian with covariance $(1-1/C)I$
+scaled to meet the budget. Its overlap tends to one as
+$\lambda\to\infty$. At $C=1$ use any small positive variance,
+first let $\lambda$ grow and then send the variance to zero.
+Thus $\lambda_C$ exists uniquely and decreases strictly in $C$.
+Apply Theorem~\ref{thm:profile} at two fixed values straddling
+$\lambda_C$ and use monotonicity in the budget. Letting the two
+values approach $\lambda_C$ gives the budget formula in
+Theorem~\ref{thm:premium}.
+
+\subsection{Smoothing a corner}
+To quantify the loss, fix $\lambda$ and write
+\[
+ h_0=\lambda(1-B_\infty(\lambda)),\quad
+ T=\min(\varphi,h_0),\quad e=B_\infty(\lambda)-B_C(\lambda).
+\]
+Theorem~\ref{thm:known} gives $\int T=B_\infty(\lambda)=F(h_0)$.
+Let $r>0$ be the radius at which $\varphi=h_0$. We show
+\begin{equation}\label{eq:loss}
+ c/C\le e\le K/C
+\end{equation}
+with positive constants depending only on $d,\lambda$.
+
+Let $q=G*f$ for the optimizer at $C$. Its height is at most $h$
+and its mass is $1-h/\lambda$. Hence
+$B_C\le\min(1-h/\lambda,F(h))$, so $e\ge0$ and
+$h-h_0\le\lambda e$. For $h<h_0$ the radius-$r$ ball gives
+$F(h_0)-F(h)\ge v_dr^d(h_0-h)$. Thus $|h-h_0|=O(e)$.
+For $h\ge h_0$ we have $F(h)-F(h_0)\le v_dr^d(h-h_0)$.
+Consequently
+\[
+ \|q-\min(q,\varphi)\|_1=1-h/\lambda-B_C=O(e),\qquad
+ \|\min(q,\varphi)-\min(h,\varphi)\|_1=F(h)-B_C=O(e).
+\]
+Since $\|\min(h,\varphi)-T\|_1=|F(h)-F(h_0)|=O(e)$, we have
+$\|q-T\|_1=O(e)$. On bounded sets the deficit $u=h-q$ must
+approximate $(h_0-\varphi)_+$ in $L^1$ to within $O(e)$.
+
+The deficit is a Gaussian convolution of the nonnegative
+function $h-f$. For a unit vector $v$ and $s>0$ it satisfies
+\[
+ u(z)^2\le e^{Cs^2}u(z-sv)u(z+sv).
+\]
+Indeed the central Gaussian kernel equals the geometric mean of
+its two translates times $\exp(Cs^2/2)$. Apply Cauchy--Schwarz
+inside the convolution.
+
+Take $s=\delta/\sqrt C$ for a sufficiently small fixed $\delta>0$.
+On $z=(r+t)v$, $s/4<t<s/2$, the desired deficit grows like $t$
+because its outward derivative at $r$ is $rh_0$. Its inward
+translate vanishes and its outward translate has integral $O(s^2)$
+over this interval. All three intervals lie between radii $r/2$
+and $2r$, where the radial volume factor is bounded above and below.
+By radiality the same $O(e)$ error estimate holds for integration
+in $t$, also for $d=1$. Integrating the square root of the last
+inequality and applying Cauchy--Schwarz gives
+\[
+ c_1s^2-O(e)\le O\big(\sqrt{e(s^2+e)}\big).
+\]
+Dividing by $s^2$ bounds $e/s^2$ away from zero.
+
+For the reverse inequality use $T$ itself as a feasible input.
+Since $T\le\varphi$ and smoothing preserves its mass,
+$e\le\|G*T-T\|_1/2$. On lines parallel to a unit vector $v$
+the second derivative of $T$ consists of the ordinary Gaussian
+second derivative outside the ball and jumps of the first derivative
+at crossings. Its total variation integrated over transverse positions
+is at most
+\[
+ K_0=\mathbb E|Z^2-1|+2rh_0 v_{d-1}r^{d-1},
+\]
+where $Z$ is standard normal in one dimension and $v_0=1$.
+Indeed each crossing costs at most $rh_0$ and the projection
+of the ball has volume $v_{d-1}r^{d-1}$. Integrating twice on each
+line expresses the centered second difference at shifts $\pm tv$
+as convolution of that measure with $(t-|\cdot|)_+$ for $t\ge0$.
+Its $L^1$ norm is at most $K_0t^2$. Averaging over shifts of law
+$G$ and using symmetry gives $\|G*T-T\|_1\le K_0d/(2C)$.
+This proves \eqref{eq:loss}.
+
+\subsection{From loss to budget}
+At $\lambda_\infty$, \eqref{eq:loss} and \eqref{eq:budget-cont}
+give $\log(\lambda_C/\lambda_\infty)\ge c/C$.
+For the reverse bound take $K$ to be the supremum of $dK_0/4$
+over a compact neighborhood of $\lambda_\infty$ in $(0,\infty)$.
+It is finite by continuity of $r,h_0$. The known-law value
+has a positive finite derivative in $\log\lambda$ there.
+Indeed $F'(h_0)=v_dr^d$ and $\lambda=h_0/(1-F(h_0))$.
+Thus $\lambda=\lambda_\infty\exp(A/C)$ for a sufficiently large
+fixed $A$ gives $B_C(\lambda)\ge1-\alpha$ for all large $C$.
+This proves Theorem~\ref{thm:premium}.

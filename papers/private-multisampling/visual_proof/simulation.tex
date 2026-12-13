@@ -1,0 +1,258 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Why Does One Ball Break into Shells?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to the proof of Private Simulation of Product Laws from a Known Law or an Observed Sample},pdflang={en}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/private-multisampling}{\mono{github.com/tavisrudd/private-multisampling}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \hypertarget{plate#1}{}\mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+
+\newcommand{\nextpanel}{\end{panel}\hfill\begin{panel}}
+\newcommand{\gap}{\par\vspace{7pt}}
+\tikzset{paid/.style={pattern=north east lines,pattern color=gold},
+ bracket/.style={red,line width=1pt,|-|}}
+\hypertarget{cover}{}\mono{VISUAL GUIDE / PRIVATE SIMULATION}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Why does one ball\\break into shells?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{30pt}
+{\sizeat{13}{16}Private Simulation of Product Laws from a\\Known Law or an Observed Sample\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{28pt}
+
+A simulator has one observation per letter it must release.\\
+The best local noise fills a ball. Give it even a fixed fraction\\
+more observations and no last shell can exist.
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\filldraw[draw=blue,fill=blue!18,thick] (3,4) circle (2.04);
+\foreach \r/\s in {.38/1.02,1.42/1.74,2.08/2.21,2.55/2.61}{
+ \path[even odd rule,draw=blue,fill=blue!18,thick] (9.35,4) circle (\r) (9.35,4) circle (\s);}
+\draw[->,thick] (9.35,4)--(12.65,4);
+\node[above] at (12.43,4){$r$};
+\node at (3,.62){\large $C=1$};
+\node at (9.35,.62){\large $C>1$};
+\end{tikzpicture}
+\par\vspace{12pt}
+\captionline{\argumentlabel{illustration}\quad $C$ is the limiting ratio of input to output lengths. The rings suggest gaps in the local noise before smoothing. Their locations and the occupancy of the center are schematic.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE PRIVACY BAND}{Where can probability go?}
+{Release $N$ letters that look like independent draws from $p$. The simulator sees either the law $p$ or one block of $n$ independent draws.}
+\begin{panel}
+\sub{Protect the whole input}{local argument}
+Compare any two inputs, even completely different blocks.
+Every output event must have probabilities within a factor
+$a=e^\epsilon$. Take the infimum probability of each outcome
+across inputs as its floor $g$. Every row must lie between $g$ and $ag$.
+\begin{fig}
+\foreach \x/\l/\h/\a/\b/\i in {1/20/60/53/23/0,4.8/15/45/32/32/1,8.6/15/45/15/45/2}{
+ \fill[blue!8] (\x,.62+.06*\l) rectangle (\x+2.45,.62+.06*\h);
+ \draw[solidline] (\x,.62+.06*\l)--++(2.45,0);
+ \draw[solidline] (\x,.62+.06*\h)--++(2.45,0);
+ \node[above] at (\x+1.23,.62+.06*\h){$\h$};
+ \node[below] at (\x+1.23,.62+.06*\l){$\l$};
+ \fill[red] (\x+.66,.62+.06*\a) circle(3pt);
+ \draw[gold,very thick,fill=white] (\x+1.76,.62+.06*\b) ++(-.09,-.09) rectangle ++(.18,.18);
+ \node at (\x+1.22,.29){count $\i$};}
+\fill[red] (5.15,4.98) circle(3pt);
+\node[right] at (5.34,4.98){$(53,32,15)$};
+\draw[gold,very thick,fill=white] (8.8,4.89) rectangle ++(.18,.18);
+\node[right] at (9.11,4.98){$(23,32,45)$};
+\end{fig}
+\captionline{Two possible release rows in percent for two binary letters. Both fit the same band at $a=3$. Choosing positions uniformly given the count recovers a law on ordered strings.}
+\gap
+After averaging over the observed block at each $p$, compare
+the joint output to the target. Their overlap is the sum of the
+smaller masses in each cell. Total variation error is one minus
+overlap. Maximize the worst overlap over $p$.
+Privacy applies before averaging.
+\nextpanel
+\sub{Spend the free half}{exact example}
+For known $p=1/5$, the target count probabilities in percent are
+$(64,32,4)$. Start with $(20,15,15)$. Half the probability is
+already committed. Which additions improve overlap?
+\begin{fig}
+\foreach \x/\l/\h/\p/\q in {1/20/60/64/53,4.8/15/45/32/32,8.6/15/45/4/15}{
+ \fill[blue!14] (\x,.55) rectangle (\x+2.45,.55+.06*\l);
+ \fill[paid] (\x,.55+.06*\l) rectangle (\x+2.45,.55+.06*\q);
+ \draw[solidline] (\x,.55+.06*\l)--++(2.45,0);
+ \draw[solidline] (\x,.55+.06*\h)--++(2.45,0);
+ \draw[secondary,dashed,thick] (\x-.27,.55+.06*\p)--++(2.99,0);
+ \fill[red] (\x+1.22,.55+.06*\q) circle(3pt);}
+\node at (2.22,2.68)[fill=white,inner sep=2pt] {$+33$};
+\node at (6.02,1.95)[fill=white,inner sep=2pt] {$+17$};
+\node at (9.82,2.02){$+0$};
+\node at (2.22,4.91){target 64};
+\node at (6.02,3.78){cap 45};
+\node at (9.82,.34){target 4};
+\end{fig}
+\captionline{Hatching adds 50 points to the starting overlap of 39. The third floor exceeds its dashed target by 11, so no row in this band can beat 89.}
+\gap
+In general a floor of mass $x$ leaves $1-x$ free. Fill toward the
+target up to each cap, then place any excess within the band.
+This is Asoodeh's projection in Lemma 2.1. With observations,
+each input row has to serve many possible laws.
+\end{panel}
+\takeaway{A higher floor leaves less to spend, yet raises every cap. Where should the balance lie for long releases?}
+
+\plate{2}{THE GAUSSIAN LIMIT}{Pay for the height before smoothing}
+{Fix $k=d+1$ categories. Let $N$ grow with $a/(VN^{d/2})\to\lambda\in(0,\infty)$, where $V=\pi^{k/2}/\Gamma(k/2)$ is the simplex's Fisher volume.}
+\begin{panel}
+\sub{When the law is known}{from the paper}
+In local coordinates the target has standard Gaussian density
+$\varphi$ in $d$ dimensions. Averaging over Fisher volume, the common
+floor contributes vanishing overlap locally. It buys a cap $\lambda x$.
+\begin{fig}
+\begin{scope}[shift={(6,.73)},x=1.68cm,y=9.6cm]
+\fill[blue!15] (-3.2,0)--plot[domain=-3.2:-1,samples=44](\x,{.39894*exp(-\x*\x/2)})--(1,.24197)--plot[domain=1:3.2,samples=44](\x,{.39894*exp(-\x*\x/2)})--(3.2,0)--cycle;
+\draw[axis] (-3.35,0)--(3.35,0);
+\draw[solidline] plot[domain=-3.2:3.2,samples=95](\x,{.39894*exp(-\x*\x/2)});
+\draw[red,thick,dashed] (-3.24,.24197)--(3.24,.24197);
+\node[above,red] at (-2.45,.24197){$\lambda x$};
+\node[above,blue] at (0,.39894){$\varphi$};
+\node at (0,.12){$F(\lambda x)$};
+\end{scope}
+\end{fig}
+\captionline{One-dimensional section. Lower the dashed cap. The shaded integral falls while the free mass $1-x$ increases.}
+\gap
+No more than the smaller of these two quantities can contribute.
+At the optimum they agree. Theorem 1.3 gives the limiting overlap
+\[
+ B_\infty=1-x=F(\lambda x),\qquad F(c)=\int\min(\varphi,c).
+\]
+Keep the clipped density $T=\min(\varphi,\lambda x)$ for plate 5.
+\nextpanel
+\sub{When the law must be learned}{from the paper}
+Let $n/N\to C\ge1$ finite. The simulator places local mass $f$
+relative to the sample frequencies. Given these frequencies,
+the posterior displacement under the Fisher prior adds Gaussian
+noise $G$ of covariance $I/C$ in the limit.
+\begin{fig}
+\begin{scope}[shift={(6,.73)},x=1.68cm,y=9.6cm]
+\fill[blue!15] (-3.2,0)--plot[domain=-3.2:3.2,samples=95](\x,{.29921*exp(-\x*\x/2)})--(3.2,0)--cycle;
+\draw[axis] (-3.35,0)--(3.35,0);
+\draw[other] plot[domain=-3.2:3.2,samples=95](\x,{.39894*exp(-\x*\x/2)});
+\draw[solidline] plot[domain=-3.2:3.2,samples=95](\x,{.29921*exp(-\x*\x/2)});
+\draw[red,thick,dotted] plot[domain=-3.2:3.2,samples=95](\x,{.42314*exp(-\x*\x)});
+\node[red] at (-1.12,.427){$f$};
+\draw[red,->] (-.98,.427)--(-.19,.415);
+\node[gold] at (1.2,.37){$\varphi$};
+\draw[gold,->] (1.08,.364)--(.7,.319);
+\node[blue] at (0,.13){$G*f$};
+\end{scope}
+\end{fig}
+\captionline{Illustration at $d=1,C=2$. A Gaussian of variance $1/2$ and mass $3/4$ blurs to $3\varphi/4$. The shading measures overlap.}
+\gap
+Theorem 1.1 accounts also for rare categories. The optimal limiting
+overlap $B_C$ maximizes
+\[
+ H(f)=\int\min(\varphi,G*f),\quad f\ge0,\quad
+ \int f+\frac{\|f\|_\infty}{\lambda}\le1.
+\]
+A taller input costs more, even if it blurs to a low peak.
+\end{panel}
+\takeaway{We pay for the height of $f$ and score the overlap of $G*f$. Where does a little more mass help?}
+
+\input{shells}
+\input{corner}
+\plate{7}{FINITE CERTIFICATES}{Test every ball in one pass}
+{For fixed $C>1$ the shells extend arbitrarily far. Can we certify a gain over every constant density on a ball without locating their boundaries?}
+\begin{panel}
+\sub{Tabulate the blur once}{local argument}
+Divide input radii into intervals. Give shell $j$ of volume $V_j$
+a mass $m_j$ spread uniformly over it. For height bound $h$, check
+$m_j\le hV_j$ and $\sum_j m_j+h/\lambda\le1$.
+\begin{fig}
+\foreach \r in {.48,.96,1.44,1.92}\draw[blue] (2.42,2.65) circle(\r);
+\path[even odd rule,paid] (2.42,2.65) circle(.96) (2.42,2.65) circle(1.44);
+\draw[blue,->] (2.42,2.65)--(4.7,2.65);
+\fill[red] (3.62,2.65) circle(3pt);
+\node at (2.42,.31){input shells};
+\draw[red,->] (3.62,2.65)..controls (4.55,5.16) and (6.25,4.94)..(7.54,3.96);
+\node at (5.52,5.04){add $W$};
+\foreach \r in {.65,1.3,1.95}\draw[blue] (9.24,2.65) circle(\r);
+\foreach \r in {.34,.68,1.02,1.36}\draw[red,dashed] (8.04,2.65) circle(\r);
+\fill[red] (8.04,2.65) circle(3pt);
+\node at (9.24,.31){output shells};
+\end{fig}
+\captionline{Schematic radial grid. The dot represents one midpoint radius for evaluation. The feasible mass occupies the hatched shell.}
+\gap
+For $W$ of density $G$, column $j$ of $A$ records the probabilities
+of landing in each output shell after adding $W$ to a point at
+that midpoint radius. By rotation symmetry any direction works.
+The product $Am$ estimates the blurred masses.
+\nextpanel
+\sub{Add one column at a time}{local argument}
+Fill shells successively from the origin. Each prefix is a ball.
+For the first $j$ shells the largest feasible constant density is
+$h_j=(1/\lambda+\sum_{\ell\le j}V_\ell)^{-1}$.
+\begin{fig}
+\foreach \x/\r in {1.9/.46,6/.92,10.1/1.38}{
+ \fill[blue!16] (\x,3.5) circle(\r);
+ \foreach \w in {.46,.92,1.38}\draw[blue] (\x,3.5) circle(\w);
+ \draw[red,thick] (\x,3.5) circle(\r);}
+\foreach \x/\n in {1.9/1,6/2,10.1/3}{
+ \foreach \i in {1,2,3}{
+  \ifnum\i>\n\relax\else
+    \fill[paid] (\x-2.05+.82*\i,.6) rectangle ++(.82,1.12);
+  \fi
+  \draw[secondary] (\x-2.05+.82*\i,.6) rectangle ++(.82,1.12);}
+ \node at (\x,.23){$j=\n$};}
+\draw[->] (3.48,3.5)--(4.42,3.5);
+\draw[->] (7.58,3.5)--(8.52,3.5);
+\end{fig}
+\captionline{Add $A_{ij}V_j$ to the running total in each row $i$. Multiply the totals by $h_j$ before comparing with the target shell masses.}
+\gap
+\sub{Allow for the omitted mass}{from the paper}
+Section 7 bounds the best ball from above and the unrestricted
+optimum from below. It pays for tails, midpoint shifts, grouping
+outputs and a partially filled final shell. Centering a ball helps
+because concentric superlevel balls maximize intersection.
+\end{panel}
+\takeaway{For fixed $C>1$ sufficiently fine bounds separate every ball from the optimum in the Gaussian limit.}
+\end{document}

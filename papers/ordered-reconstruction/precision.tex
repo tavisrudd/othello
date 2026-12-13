@@ -1,0 +1,318 @@
+\section{Certifying a binomial reconstruction}\label{sec:precision}
+
+The location of a switch between two winning prefixes can be very
+sensitive to rounding. The probability assigned to a count is more
+stable. While the two prefixes compete, the drop in that probability
+is bounded by the change in their score difference. This distinction
+lets us compute an entire law without separating nearly equal roots.
+
+\begin{theorem}\label{thm:precision}
+Let $m\ge1$ and let the rational endpoints $0\le a<b\le1$ have
+numerators and denominators of at most $H$ bits. For an integer $P\ge1$
+put $N=m+1$, $D=\lceil\log_2 N\rceil$ and $B=P+H+D$.
+A deterministic algorithm using $N\,\mathrm{poly}(B)$ bit operations
+returns a rational count law $\widehat q$, a partition of the counts
+and a rational interval $[L,U]$ of length at most $2^{-P}$ such that
+\[
+ L\le R\le\sup_{a\le v\le b}\TV(P_v,\widehat q)\le U.
+\]
+The partition witnesses the lower bound through
+Theorem~\ref{thm:binomial}.
+\end{theorem}
+
+The law has $N$ entries with one common denominator. For a sign
+sequence it specifies uniform placement conditional on the count.
+The cost includes finding block maxima to the required accuracy.
+It ends with the description of the law.
+
+\subsection{Rounding without losing the order}
+
+Write $\varepsilon=2^{-P}$. We first count queries for the maximum
+$W(i,j)$ of a block $[i,j)$, the inclusive prefix $F_v(j)$ and
+the single mass $P_v(i)$. For either of the last two queries $v$
+can also lie on the linear extension to $b+1$. At precision $t$
+a query returns an integer $z$ with $0\le z\le2^t$ such that
+$z2^{-t}$ has absolute error at most $2^{-t}$. Repeated calls with
+the same data give the same answer. Eligibility of a prefix is tested
+by exact rational comparison with its starting point $e_j$.
+We give the cost of these primitives below.
+
+\paragraph{The partition.}
+Set
+\[
+ \delta=2^{-P-2D-9},\qquad \eta=\delta\,2^{-2D-3}.
+\]
+Given a query result $w_{ij}$ in probability units with error at
+most $\eta$, put
+\[
+ \widetilde W(i,j)=w_{ij}+4\eta\,ij .
+\]
+The correction is at most $\delta/2$, so the error in each weight
+is at most $\delta$. In the inequality of Lemma~\ref{lem:monge}
+for $i<j<k<l$, the correction increases
+\[
+ W(i,k)+W(j,l)-W(i,l)-W(j,k)
+\]
+by $4\eta(j-i)(l-k)$, enough to cover four rounding errors.
+With coincident left or right endpoints the difference is zero
+identically. Thus the ordered search of Section~\ref{sec:search}
+still applies.
+
+Let $\widetilde R$ be the largest partition ratio for these new
+weights. Since the denominator counts the blocks,
+$|\widetilde R-R|\le\delta$. Bisect $[-1,2]$ to width $\delta$.
+At a trial penalty $\lambda$, maximize the sum of
+$\widetilde W(i,j)-\lambda$ over partitions by the prefix search.
+The maximum is at least one exactly when $\lambda\le\widetilde R$.
+Keep the last feasible endpoint $\lambda_-$ and the infeasible
+endpoint $\lambda_+$. A maximizing partition at $\lambda_-$
+has original ratio at least $\lambda_--\delta$, and
+$R\le\lambda_++\delta$.
+
+Retain the best penalized sums $\widetilde A_j$ through count $j$
+at $\lambda_-$. Each block charge differs from $W(i,j)-R$ by
+at most $3\delta$ because $|\lambda_--R|\le2\delta$.
+Comparing each partition before taking the maximum gives
+$|\widetilde A_j-A_j|\le3N\delta$ even if the maximizing cuts change.
+
+\paragraph{The law.}
+Take $M=2^{P+2D+7}$ and divide each of $[a,b]$ and $[b,b+1]$
+into $M$ equal subintervals. Write $x_0,\ldots,x_{2M}$ for the
+successive grid points. For each count $i$ let $s_i$ be the first
+grid index where the largest eligible maximizer of
+$G_j(v)=A_j-F_v(j)$ reaches or exceeds $i$, including the constant
+zero candidate $G_{-1}$. Use $2M$ if this never occurs.
+Each column is $m$-Lipschitz by the binomial derivative formula
+and the linear extension. The first grid point at or beyond the
+continuous entry is within $1/M$ of it, and all columns vanish
+at the final point. Thus the exact center $q$ satisfies
+\[
+ |q_i-P_{x_{s_i}}(i)|\le m/M.
+\]
+
+For $\xi=\delta/(8\cdot 2^D M)$ obtain $f_{jk}$ within $\xi$
+of $F_{x_k}(j)$ and set
+\[
+ \widetilde G_j(k)=\widetilde A_j-f_{jk}+4\xi(j+1)k,
+ \qquad \widetilde G_{-1}(k)=0 .
+\]
+Keep the original eligibility starts. On consecutive grid points
+where two candidates are eligible, the later candidate's advantage
+has nonnegative exact increment. Its correction adds at least
+$4\xi$ to that increment, covering the four errors. This holds
+also against the zero candidate. The largest winning index remains
+nondecreasing. The correction is at most $\delta$, so each score
+has error at most $E=5N\delta$.
+
+Find the corresponding first indices $\widetilde s_i$ by inserting
+candidates in order on a stack of winning intervals of grid indices.
+Use binary search for each first eligible point. A new candidate
+wins a suffix of its eligible range against each predecessor and
+therefore against their maximum. Pop final intervals whose first
+point it wins. On the last remaining interval it can win only a
+terminal part, found by binary search if it wins the right endpoint.
+Append the new winning suffix if nonempty, retaining even singleton
+intervals. Each interval can be popped only once. A scan of the
+resulting list records all first indices with the same fallback as
+before. This takes $O(N\log(2M))$ operations and queries.
+
+\paragraph{What a misplaced switch costs.}
+If $s_i\ne\widetilde s_i$, call the earlier index $r$ and the
+later one $h$. Let $j$ win at $r$ in the system that switches
+first, and let $l$ win at $h-1$ in the other system.
+Then $l<i\le j$. This still holds when $h=2M$ was assigned by
+default. Both winners are eligible at both points because eligibility
+starts are ordered. For $C(k)=G_j(x_k)-G_l(x_k)$ we have
+\[
+ C(r)\ge-2E,\qquad C(h-1)\le2E .
+\]
+One winner is exact, so one of these bounds improves to zero.
+On this range all columns from $l+1$ to $j$ are nonincreasing.
+Their combined decline is precisely the increase in $C$. Hence
+\[
+ 0\le P_{x_r}(i)-P_{x_{h-1}}(i)
+ \le C(h-1)-C(r)\le2E .
+\]
+The final grid step costs at most $m/M$.
+
+Query each $P_{x_{\widetilde s_i}}(i)$ within $\delta$, obtaining
+$y_i$. The switch estimate and the initial discretization give
+\[
+ \sum_i|y_i-q_i|\le N(2E+2m/M+\delta)
+ \le (11/512+2/128)\varepsilon<\varepsilon/8 .
+\]
+The sum $S=\sum_i y_i$ is positive. Normalizing to
+$\widehat q_i=y_i/S$ changes the vector in absolute sum by
+$|S-1|$, at most the same error again. Thus
+$\TV(q,\widehat q)<\varepsilon/8$. We may return
+\[
+ [L,U]=[\lambda_--\delta,\ \lambda_++\delta+\varepsilon/8].
+\]
+
+\subsection{Evaluating a long block}
+
+A block can contain nearly all $N$ counts. To avoid summing them
+one at a time, we integrate two polynomials whose peaks have been
+scaled to one. Short expansions suffice on intervals adapted to
+the peak and the endpoints.
+
+\begin{lemma}\label{lem:peak-integral}
+For integers $l,r\ge0$, put $n=l+r\ge1$, $u=l/n$ and
+\[
+ f(x)=\frac{x^l(1-x)^r}{u^l(1-u)^r},\qquad 0\le x\le1,
+\]
+omitting factors with exponent zero. For $K\ge3$ the integral
+of $f$ on any subinterval with rational endpoints can be computed
+within $5\cdot2^{-K}$ in time polynomial in $K$, the bit length of
+$n$ and the endpoint lengths.
+\end{lemma}
+
+\begin{proof}
+For $0<x<1$ put $T(x)=-\log f(x)$ and
+$d(x)=\min(x,1-x,|x-u|)$. Integrating
+$T''(x)=l/x^2+r/(1-x)^2$ from the minimum $u$ gives
+\[
+ T(x)\ge\frac{(x-u)^2}{2}
+ \left(\frac{l}{\max(x,u)^2}+\frac{r}{\max(1-x,1-u)^2}\right).
+\]
+At an endpoint minimum the linear term is nonnegative.
+Since $d(x)\max(x,u)\le2x|x-u|$, this estimate and its reflection
+give $d(x)^2 T''(x)\le8T(x)$. Taking absolute values in the
+polynomial, for $|y|\le d(x)/2$ we obtain
+\[
+ \log|f(x+\mathrm i y)|\le-T(x)+y^2T''(x)/2\le0 .
+\]
+At a real center $s$ with $d(s)>0$, the disk of radius $d(s)/4$
+lies in this region since $d$ is one-Lipschitz. Each Taylor
+coefficient times the corresponding power of the radius is a
+Fourier coefficient on the circle, hence has modulus at most one.
+On $|x-s|\le d(s)/8$ the tail from degree $K$ is at most $2^{1-K}$.
+
+Split each segment between consecutive distinct points of
+$\{0,u,1\}$ in half. On a half of length $c$ use the distance to
+the nearer segment endpoint, which equals $d$. Discard distances
+below $c2^{-K}$ and divide each remaining dyadic band $[w,2w]$
+into eight equal pieces. At every midpoint $s$ we have $d(s)\ge w$
+and the half-width is $w/16$. Intersect the pieces with the desired
+interval, keeping the centers. There are at most $32K$ pieces.
+The discarded lengths total at most $2^{-K}$ and $f\le1$.
+
+On each piece use
+\[
+ f(s+h)=f(s)(1+h/s)^l(1-h/(1-s))^r .
+\]
+Compute the coefficients $c_j$ of the product after $f(s)$ for
+$j<K$ exactly by the binomial formula. Only binomial coefficients
+of order below $K$ occur, with numerators before factorial division
+of at most $1+K\log_2(n+1)$ bits. Centers and endpoints have
+polynomial length. Integrating the truncated product term by term
+requires only polynomially many rationals of polynomial length,
+even using product denominators.
+
+The scalar $f(s)$ itself may have a very long denominator.
+Compute $(s/u)^l((1-s)/(1-u))^r$ by repeated squaring with a
+signed binary exponent and $p=K+\lceil\log_2(n+1)\rceil+5$
+significant binary digits. Round each base and product down.
+Each relative loss is at most $2^{1-p}$. Unfolding the powers
+counts at most $2n$ such losses with multiplicity, so the total
+relative loss is at most $2n\,2^{1-p}\le2^{-K}/8$.
+There are only $O(\log(n+1))$ actual multiplications. Exponent
+magnitudes are bounded by $n$ times a polynomial in the base
+lengths and $p$, and only mantissas need multiplying.
+The true scaled truncation has modulus at most two by the circle
+bound, so the replacement costs at most $2^{-K}$ pointwise.
+
+To avoid a long shift on conversion back to rationals, put
+\[
+ A=\left\lceil1+\sum_{j<K}|c_j|\right\rceil,\qquad
+ J=K+2+\lceil\log_2 A\rceil.
+\]
+If the rounded scalar is below $2^{-J}$, the true scalar is
+below $2^{1-J}$. Use zero instead, at cost at most $A2^{1-J}$
+since $|h|\le1$. Otherwise conversion takes $J+p+O(1)$ bits
+as the scalar is at most one. Summing over lengths at most one
+gives total error at most $2^{-K}+2^{1-K}+2^{-K}$.
+\end{proof}
+
+\paragraph{Prefix and single-count probabilities.}
+For $0\le j<m$, differentiation of the cumulative binomial sum
+and its endpoint values yield
+\[
+ F_v(j)=\frac{\int_v^1 f(x)\,dx}{\int_0^1 f(x)\,dx},
+ \qquad l=j,\quad r=m-1-j,\quad 0\le v\le1 .
+\]
+For $m=1$ take $f=1$. Otherwise move from $u$ toward the farther
+endpoint by at most $1/(4n)$. The decreasing factor has relative
+base at least $1-1/(2n)$, hence relative power at least $1/2$.
+The other factor cannot decrease. The denominator is therefore
+at least $1/(8m)$.
+
+At precision $t$ take $K=t+D+14$ in Lemma~\ref{lem:peak-integral}.
+If both integrals have error at most $e=5\cdot2^{-K}$, the ratio
+error is at most $32me$. Indeed the numerator lies between zero
+and the denominator, and $2e<1/(8m)$. Empty and full prefixes are
+exact. Subtract two prefixes for a block or a single count.
+On the extension multiply the result at $b$ by $b+1-v$.
+
+\paragraph{The maximizing parameter.}
+A proper prefix is maximized at $a$, a proper suffix at $b$, and
+the whole block has mass one. For $0<i<j<N$ the block $[i,j)$
+ends at count $j-1$. By the binomial derivative formula its
+unconstrained maximizing log odds are
+\[
+ y=\frac{\log\binom{m-1}{i-1}-\log\binom{m-1}{j-1}}{j-i}.
+\]
+We need the maximizing probability within $\gamma=2^{-t-6}/m$,
+since every block probability is $m$-Lipschitz. Projection onto
+$[a,b]$ preserves this accuracy.
+
+To approximate $\log(k!)$ for $k\le m$, sum $\log s$ over bands
+$2^d\le s<2^{d+1}$ up to $k$, taking the empty sum for $k=0$.
+Write $s=3\cdot2^{d-1}(1+x)$, so $|x|\le1/3$. The series for
+$\log(1+x)$ has tail at most $2\cdot3^{-J}$ after degree $J$.
+For the constant $d\log2+\log(3/2)$ use
+\[
+ \log z=2\sum_{i\ge0}\frac{v^{2i+1}}{2i+1},
+ \qquad v=\frac{z-1}{z+1}.
+\]
+Integrating the geometric series gives this identity and a tail
+at most $3\cdot3^{-2J}$ after $J$ terms for either argument.
+Sum each polynomial on its band exactly by telescoping
+$(s+1)^{i+1}-s^{i+1}$ to obtain successive integer power sums.
+They have $O((J+1)\log_2(m+2))$ bits. All polynomial coefficients
+and intermediate fractions have polynomial length.
+Taking $J=t+4D+20$ bounds each log factorial error by
+\[
+ m\big(2\cdot3^{-J}+3(D+1)3^{-2J}\big)<\gamma/32 .
+\]
+Thus six such estimates give a rational approximation to $y$
+within $\gamma/4$.
+
+The mode lies between $1/m$ and $1-1/m$, so $|y|\le\log m$.
+Evaluate the exponential of the approximation by Taylor summation
+within $\gamma/4$. Each term has absolute value at most
+$\mathrm e m$, and past twice the absolute argument the terms
+at least halve in magnitude. Thus polynomially many terms suffice,
+with polynomial bit lengths. Clip the result below at zero and
+apply $z\mapsto z/(1+z)$. Both this map on nonnegative numbers
+and the logistic function on the real line are one-Lipschitz,
+giving location error at most $\gamma$.
+
+Combining two prefix errors and the location error costs at most
+\[
+ (320/16384+1/64)\,2^{-t}<2^{-t-2}.
+\]
+Round once to the nearest multiple of $2^{-t}$, breaking ties
+downward, and clip to $[0,1]$. This implements all three queries.
+
+\paragraph{Total cost.}
+The largest requested precision is $2P+5D+19$ from $\xi$.
+Grid arguments and eligibility tests use $O(B)$ bits. Each query
+costs $\mathrm{poly}(B)$ bit operations by the preceding estimates.
+The bisection uses $O(P+D)$ prefix scans of $O(N\log(2N))$
+operations and queries each, including recovery of the final
+partition by predecessor indices. The stack costs $O(N(P+D))$.
+All outer dyadic sums have at most $N$ terms on a common scale
+with $O(B)$ fractional bits. The final integer numerators sum
+to a common denominator of $O(B)$ bits. This proves
+Theorem~\ref{thm:precision}.
