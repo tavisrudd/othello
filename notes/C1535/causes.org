@@ -1,0 +1,376 @@
+#+title: C1535 · Which failed helpers caused a lost recovery? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c751c871002d
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+Zero full-text reads. Three partial primary checks below. Private
+deductions with no priority claim or implementation result.
+
+The best fit here is a specific outage of a represented linear
+recovery system. The same incident supports three questions.
+
+1. Did the failed label belong to any minimal joint cause?
+   After contracting healthy helpers, linear algebra answers this
+   for all labels together and certifies negative answers.
+2. How many restorations are needed to make that label matter?
+   For prescribed targets the exact answer is a shortest circuit
+   through two labels, less one. An explicit optimization over
+   linear functionals recovers the role of the queried label.
+3. What is the value of restoring it now? The causal score gives
+   the leading exponent of a rare-retry experiment. Other actions
+   and actual retry probabilities still matter.
+
+The [[file:../2026-09-04-c1062-probe3-actual-cause-and-responsibility.md][C1062 probe]] already implements general modified causation.
+Use the [[file:../2026-09-05-c1062-probe3-review.md][adversarial review]] for corrections and limits on the
+earlier exhaustion certificates. The linear negative certificate
+here is specific to a structural class and a particular query.
+It cannot substitute for a generic completion witness.
+
+* Fix the structural equations before naming a cause
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c750a59085bb
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+The only endogenous variables are binary helper availabilities,
+each copying its own exogenous input. Interventions on any subset
+of these bits are allowed. No distributional independence is needed.
+The effect is a formula on the bits, with no intervenable decode
+gates. Write S(B) for success given available set B, assumed
+increasing. In the actual context H is healthy, F failed and
+S(H)=0. The effect under study is this failure. A *minimal restore*
+is an inclusion-minimal R⊆F with S(H∪R)=1. There may be none.
+
+** Three contingency conventions
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74fd88f6f48
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+- Modified HP. The joint causes are precisely the conjunctions
+  of the actual down literals in minimal restores. Indeed freezing
+  any other root at its actual value changes nothing. A successful
+  change that also disables a healthy helper stays successful
+  without that disablement by monotonicity. Minimality removes
+  every such change and every unchanged cause coordinate. What
+  remains is exactly a minimal restore. The converse uses the
+  empty contingency and the same minimality test.
+- Updated HP. Here the causes are the *individual* down literals
+  in the union of these restores. For i in R set the contingency
+  R∖{i} up. Success needs i and every subset of the contingency
+  still fails without it. Conversely take a witness changing X
+  with contingency W. Call the failed bits turned on in these
+  sets X⁺ and W⁺. Success implies S(H∪X⁺∪W⁺)=1. The updated
+  subset condition applied to W⁺ alone implies S(H∪W⁺)=0.
+  Hence a minimal restore in X⁺∪W⁺ meets X⁺, giving a singleton
+  cause inside X by the first direction. AC3 forces X to be
+  that singleton.
+- Original HP. A failed label is a singleton cause exactly when
+  it belongs to some globally minimal successful helper set,
+  even one that ignores healthy helpers. Set all other bits to
+  realize just the rest of that set. Conversely the successful
+  counterfactual assignment and the failure with the full
+  contingency retained give a successful set that needs the
+  changed literal. Shrink it to a minimal set. More generally
+  any successful witness for a joint candidate contains a minimal
+  successful set using a newly enabled candidate bit, since the
+  full contingency with actual candidate bits fails. Thus AC3
+  again leaves singletons.
+
+For example let helpers x,y,z supply independent symbols u,v
+and a second copy of v respectively. Demand both u and v, with
+only z healthy. The sole minimal restore is {x}. Original HP
+also counts y by enabling x and disabling z. Updated HP rejects
+that witness because enabling x alone already defeats failure
+when z is healthy. If all three are initially down, modified
+HP gives {x,y} and {x,z} as joint causes. None of those three
+literals alone is then a modified cause.
+
+** Which degree?
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74ecc3ba766
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+Following the local query convention, maximize over modified
+causes containing i the reciprocal of cause size plus minimum
+actual-value witness size. In this model the latter size is zero.
+Write k_i for the minimum size of a minimal restore containing i,
+with empty minimum ∞. Then ρ_i=1/k_i, with 1/∞=0.
+One obtains the same number by adding the fewest other failed
+helpers so i becomes pivotal and taking one over one plus that
+count. In fact deleting i from a minimal restore supplies such
+a contingency. Shrinking any pivotal set with i to a minimal
+restore must retain i. This is an equality of scores in this
+model despite different cause shapes. No degree formula is
+attributed to the modified HP definition itself.
+
+* A certificate for all zero scores
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74d93a4f154
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+In [[file:../../papers/compositional-recovery/compositional_recovery.tex][compositional-recovery]] use the space of linear functionals on
+the actual message space, restricting to allowed messages first.
+A helper supplies one vector. The prescribed target is a subspace
+T. Success means its containment in the span of available helpers.
+Quotient by the healthy span. Denote the remaining failed vectors
+by v_i and the image of the target again by T. Now T≠0.
+If T is outside the span of all failed vectors, a linear functional
+vanishing on that span but nonzero on T certifies all scores zero.
+
+Otherwise choose a basis t₁,…,t_d of T and adjoin the single
+marked vector t=Σ_j s_j t_j with independent indeterminates s_j.
+Use the rational function field over the base field. A subset
+spans t exactly when its original span contains T. Indeed reduce
+modulo its base-field span and compare coefficients of s_j.
+A minimal restore is independent since a dependence would permit
+a deletion. Its union with t is a circuit, a minimally dependent
+set. Conversely every circuit through t gives a minimal restore.
+Therefore k_i+1 is the shortest circuit size through t and i when
+one exists. Parallel copies retain distinct labels.
+
+Choose any basis B of failed vectors. Join each nonbasis label,
+including t, to each basis label with nonzero expansion coefficient.
+For t this only requires checking which basis coordinates occur
+in some t_j. No actual field extension operations are required.
+
+*Claim.* A label has positive score exactly when connected to t.
+
+The spans of distinct components are in direct sum by the
+partition of B. A circuit cannot cross such a partition. For the
+reverse direction take a shortest path from t to i. It alternates
+between nonbasis labels and basis labels, with no chords. Form a
+linear combination of the path's nonbasis columns, starting t
+with coefficient one and choosing each successive coefficient
+to cancel their common intervening basis coordinate. Each of
+those coordinates occurs in exactly its two adjacent columns,
+so the coefficients are forced and nonzero. If i is a basis
+endpoint it occurs only in the last column and survives.
+Complete the dependence by subtracting the uncancelled basis
+coordinates. Every dependence on this support must again cancel
+the intervening coordinates, so all nonbasis coefficients are
+proportional to the ones chosen. The basis coefficients are then
+forced. This proves minimal dependence and includes both labels.
+A loop is isolated and has zero score.
+
+For a compact negative witness give a partition of failed labels
+with i on one side and T in the span of the other, and show that
+the two ranks add to the full rank. This checks by elimination.
+It certifies absence from *all* minimal restores, without enumerating
+them. Path length does not measure k_i because completing the
+dependence can use further basis coordinates.
+
+** Recovering the score, including minimality
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74c9e3d73ef
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+For a finite base field enumerate linear forms h on the residual
+span with h(v_i)=1 and h(T)≠0, the latter meaning a nonzero
+restriction. With each form keep only i and the labels in ker h.
+Minimize the number of these labels needed to span T. The least
+answer over h is k_i.
+
+Indeed i is indispensable in every allowed success since the
+others lie in ker h. A minimum-cardinality success is minimal.
+For the converse, in a minimal restore R containing i choose a
+linear form vanishing on the span of R∖{i} and nonzero on T.
+It is nonzero on v_i because R spans T, so rescale it. This
+supplies an admissible h preserving the whole witness. The
+minimum can still be expensive. Merely insisting that an equation
+use i can count a redundant term. For target u and helper list
+(u,v,v) over the binary field, all down, the three-term sum is
+u but both v labels have score zero.
+
+* What geometry contributes when the target can adapt
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74bdf643af9
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+Use the [[file:../../papers/compositional-recovery/sections/06-geometric-flagships.tex][projective-simplex family]] with one representative of each
+point of PG(m−1,q) as a column of A. The inner dual consists of
+(a,aA). The first m slots are unavailable targets, with only
+projective helpers eligible. To recover combination a one must
+read every helper with a nonzero pairing against a, since its
+dual representation is unique. The question now is whether
+*some* d independent combinations are recoverable. A remaining
+failed set B permits exactly m−rank B independent combinations.
+Put k=m−d and assume rank F>k.
+
+Minimal restores are precisely complements in F of rank-k flats
+of the restriction to F. Indeed success after a restore means
+remaining rank at most k. A maximal remaining set of rank at
+most k has rank k since F spans more, and contains every point
+of F in its span. Conversely adding any other point to such
+a flat raises the rank. Thus
+\[
+ \rho_i^{-1}=|F|-\max\{|F\cap L|:\dim L=k,\ i\notin L\}
+\]
+where L is a vector subspace and membership uses the chosen
+point representatives. To justify maximizing also over subspaces
+not spanned by their intersections, start with an independent
+basis of F∩L, append i, and extend to a basis from F. Taking k
+vectors other than i including the original basis gives a flat
+avoiding i at least as large. Here every failed helper participates.
+
+** Five failed points
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74a3ade2cea
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+Take m=3, q=2, d=1 and fail the union of two distinct lines
+in the Fano plane, with intersection c and remaining pairs
+a,b and u,v. The only three-point lines inside F are those
+two, since every other line contains at most one point of
+each. Minimal restores are the pairs ab and uv and the four
+triples consisting of c and one point from each pair. In fact
+a cross pair spans a line whose third point is outside F.
+Thus c has score 1/3 and every other failed point has score 1/2.
+Prescribing instead a particular target combination annihilating
+the first line leaves just uv as the minimal restore. Both the
+center and the first pair now score zero. A fixed-vs-adaptive
+target decision changes attribution on the same outage.
+
+** Retry interpretation
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c749c0c3a4f7
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+Fix any finite monotone example above. Retry each other failed
+helper independently with probability p. Let I_i(p) be the
+difference in success probability between forcing i up and
+holding i down with these same retries. If ρ_i>0 then
+\[
+ I_i(p)=c_i p^{k_i-1}+O(p^{k_i})\quad(p\downarrow0),
+\]
+where c_i counts minimal restores of size k_i containing i.
+Monotonicity makes this the probability of a pivotal retry set.
+The smallest pivotal sets are exactly those restores with i
+deleted, and each occurs with probability
+\(p^{k_i-1}(1-p)^{|F|-k_i}\). All larger sets contribute
+the stated remainder. A zero score gives identically zero.
+
+For the five points, c matters precisely when each pair has
+exactly one retry success. Hence I_c=4p²(1−p)². For a, either b
+is up, uv is incomplete and c with one of uv has not already
+succeeded, or b is down, c is up and exactly one of uv is up.
+Their sum gives I_a=p(1−p)²(1+4p). Neither score equals a
+physical probability of blame. The expansion requires this
+retry law and fixed finite support.
+
+* Transfer through a concatenation
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c74882bfaa45
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+The [[file:../../papers/compositional-recovery/sections/03-positive-density.tex][minimal-support confinement theorem]] uses total helper radius.
+A cause radius instead counts failures that must be reversed.
+The distinction matters. Use the paper's concatenation with
+target block j and a prescribed target subspace there. For each
+external block h and base-field functional b on its outer symbol
+let c_h(b) be the fewest failed helpers needed, together with
+any healthy helpers there, to realize b. Unavailable nonhelpers
+remain excluded. Define
+\[
+ L_j=\min_{b\in\operatorname{FD}(O),\ b_j\ne0}
+                \sum_{h\ne j} c_h(b_h).
+\]
+Here FD(O) is the functional dual, so the represented block
+functionals sum to zero on every outer word. Empty minima are
+infinite.
+
+If L_j>r, all minimal restores through r are exactly the
+target-block ones for the inner code with its local healthy
+helpers. For any successful restore of size ≤r, express each
+requested target combination using the restored and healthy
+helpers. Moving its expression to one side gives an outer
+functional-dual tuple. If its target-block component were
+nonzero, the other components would cost at most r, impossible.
+Each expression therefore already works on the target block
+alone. Shrinking proves locality and local minimality. Conversely
+a local restore works globally and any successful strict subset
+would work locally. This gives an exact transfer for scores at
+least 1/r when r≥1. The test is sufficient. It can reject an
+external equation that does not yield an indispensable helper.
+
+For a sharp caution take the length-N single parity-check code
+over the binary field, N≥3. Encode each symbol twice. In block j
+reserve one copy as the unavailable target and fail its local
+helper copy. Of the other blocks let all be healthy except one
+block with both copies failed. The outer dual distance N exceeds
+two, yet either failed external copy alone, together with the
+healthy blocks, suffices. Both external failures have score one.
+Here L_j=1. With no healthy external helpers L_j is at least the
+target-touching dual distance minus one, recovering the original
+sufficient test.
+
+* Sources and scope
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c7475df347f9
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+- Joseph Y. Halpern, [[https://www.cs.cornell.edu/home/halpern/papers/modified-HPdef.pdf][A Modification of the Halpern–Pearl Definition of Causality]],
+  depth =partial=, author PDF indexed as IJCAI 2015 in the
+  shared cache, =ijcai:2015:modified-hp-def=, SHA-256
+  =caf8d029f6b991546fcad6cbd6fab25855087a811ce773446b62140959b6af1d=.
+  Checked Definition 2.1 and the comparison of AC2(a), AC2(b),
+  AC2(bu), AC2(am) and the definition of part of a cause, PDF
+  pp. 2–3. The three conventions here use that comparison, with
+  no normality ranking or restrictions on simultaneous root changes.
+- Amjad Ibrahim and Alexander Pretschner,
+  [[https://arxiv.org/abs/2006.03363v1][From Checking to Inference: Actual Causality Computations as Optimization Problems]],
+  depth =partial=, v1, 5 June 2020, cache =arXiv:2006.03363=,
+  SHA-256 =2be8216820f6e1ad189874a06e5d23cff24d4c779c8b1967b5a7da19cdbbcabb=.
+  Checked definition locators and Definition 3 immediately before
+  §3. This gives degree relative to a specified cause. Maximizing
+  over causes containing a queried literal is the additional
+  query convention of C1062. No solver correctness claim.
+- Alexandra Meliou, Wolfgang Gatterbauer, Katherine F. Moore
+  and Dan Suciu, [[https://arxiv.org/abs/1009.2021v2][The Complexity of Causality and Responsibility for Query Answers and non-Answers]],
+  depth =partial=, v2, 30 September 2011, cache =arXiv:1009.2021=,
+  SHA-256 =336d8fa4a93d1e806e1373f6f3c654e4aeae255d2637215c3d8c529b3eb25ba3=.
+  Checked §2 Definition 2.1, Why-No insertion semantics and
+  Definition 2.3 through the zero convention. Credit this direct
+  precedent for measuring the fewest other insertions that make
+  a missing tuple pivotal. The reduction to this score above is
+  a monotone-set argument. No database complexity theorem is
+  being applied to linear recovery.
+
+Web, 13 December 2026. First five heading and URL matches per
+query, 15 entries including repeats. Focused on the HP variants,
+literal degree and monotone missing-answer comparison. No search
+for first use of the matroid or coding deductions, no priority
+claim and no independent replay of C1062.
+
+- =actual cause monotone Boolean circuit monotone Halpern modified degree responsibility monotone intervention conjunctive minimal supports=
+- =site:arxiv.org causality monotone database query responsibility contingency sets causality Meliou tuples=
+- =site:arxiv.org Halpern modified definitions actual causality responsibility binary models computation inference 2006.03363=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270b4-d2ba-7279-9cd1-c7461dea9bea
+:ADDED: [2026-12-13 Sun 11:40]
+:END:
+
+The discrepancy between single-literal and joint claims is
+resolved by the permitted contingency. The retry exponent gives
+the degree a limited operational interpretation. The external
+parity example shows why a failed-label radius needs different
+accounting. Highest-value next check is an independent read of
+the simultaneous-target graph certificate, followed by comparing
+its proof size against exhaustive witnesses on the *same*
+represented systems. No such measurement has been made. Correlated
+or shared-domain outages require a separate map from interventions
+to helper bits. The rank certificate does not automatically
+apply when one intervention changes several helpers.
