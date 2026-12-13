@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1468
+:LANE:     relconic
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author approved 2026-12-12. Publication successor to C1015, both sparse reconstruction and adaptive erasure theorems, one new DOI.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d2a-90a4-77bb-9256-90aff766abb5
+:ADDED: [2026-12-12 Sat 19:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 19:10]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1468 — punctured-conic-reconstruction — prepare the standalone working paper and local DOI release
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d2a-90a4-77bb-9256-90aef3ce90dd
+:ADDED: [2026-12-12 Sat 19:10]
+:END:
+
+Tavis approved the [[file:../C1015/2026-12-12-editorial-brief.org][C1015 editorial brief]] on 12 December 2026. Prepare
+/Reconstructing a Conic from Two Punctured Cubes/ as a short standalone
+working paper for finite geometers with one new DOI. Lead with the q−1
+labelled points over an arbitrary ambient field and close with recovery
+after erasure leaving at least 7q/8 labels, with tests chosen afterwards.
+Keep the order-ten classification separate. [[file:../C1015/index.org][C1015]] holds the proofs
+and review history. This card owns the paper and local release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d2a-90a4-77bb-9256-90ad76a1f983
+:ADDED: [2026-12-12 Sat 19:10]
+:END:
+
+Own notes/C1468/, papers/punctured-conic-reconstruction/, its entries
+in the export registries and its matching local mirror. Coordinate
+portfolio changes with the parent. Follow the editorial checklist,
+source-depth and attribution rules, mandatory blocks and export checks.
+Require a fresh journal-style cold report and disposition before release.
+Tavis retains GitHub, push, release and DOI control.
+
+* TODO Prepare the reviewed working paper and validate the local deposit
+:PROPERTIES:
+:ID: org:01a26d2a-90a4-77bb-9256-90aceac7c495
+:ADDED: [2026-12-12 Sat 19:10]
+:END:
+
+Compare the exact hypotheses with prior work, assemble the manuscript
+and README, obtain fresh independent review, address findings and
+validate a local export. Record the evidence and exact paths here.
+Leave open for Tavis to publish. No SSH or external publication.
