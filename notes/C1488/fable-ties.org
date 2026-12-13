@@ -1,0 +1,156 @@
+#+title: C1488 · Fable independent referee report on tied moment choices
+#+date: 2026-12-13
+
+* Cold report as delivered before calibration
+:PROPERTIES:
+:ID: org:01a26e60-49a9-72da-b0b0-f271d3b09855
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+#+begin_example
+## Cold referee report on 2026-12-13-ties.org at 001a7b933
+
+**Audience and inferred result.** The intended readers work in optimal recovery, approximation theory or truncated moment problems. The question is how quickly the minimax error falls from one when all raw moment tolerances shrink proportionally from a critical vector. For fixed \(1\le J\le N\), the answer is \(1-R=\epsilon^2/(2A)+O(\epsilon^3)\), where \(A\) is the squared distance from zero to the convex hull of active interpolation derivatives in a uniquely determined weighted metric. The proof matches a corrected polynomial predictor with a pair of laws on displaced sites. It covers ties and zero tolerances. Exact local recovery of the radius by a single subset is asserted only under strict uniqueness.
+
+**Summary and contribution.** The central contribution is the use of the same metric projection in both bounds. Its variational inequality controls the cost of every tied interpolant under a common displacement. A single participating basis suffices to correct the predictor’s peak heights. This explains why multiple optimal moment choices at criticality cause no ambiguity in the quadratic coefficient.
+
+**Significance and scope.** This is a useful extension of the supplied last-band theorem. The proof avoids regularity assumptions on the active set and on optimizers at ties. The result is local along a fixed ray, with no uniformity in the band, dimension or critical vector. I have assessed mathematical merit within the supplied material only.
+
+**Correctness.** I found no substantive gap.
+
+1. The finite separation proof applies to the moved alternating labels, including zero-width error coordinates. Equality in the cost bound fixes all selected moments, including exact coordinates. The generalized Vandermonde minor argument gives strict signs for every weight because at least one selected tolerance is positive. The zero site causes no vanishing minor among those used.
+2. Rolle’s count exhausts all possible positive derivative roots between successive polynomial roots. The last derivative therefore has the required strict sign, including \(J=1\). This guarantees both \(A>0\) and inward displacement at \(T=J\pi\).
+3. Positive-cost coordinates cannot cancel in the chosen convex combination. A correction from a participating basis preserves every required sign. The peak shift contributes \(+v_j^2/2\) to the signed second-order residual and the correction cancels it. The penalty contributes \(+\lambda^2A/2\), giving the stated upper coefficient.
+4. On the lower side the minimum of the active cost slopes is \(A\) by projection and equality on participating points. The inverse estimate requires only positive displacement. At the displaced threshold, finitely many smooth inverse matrices give the uniform \(O(\epsilon)\) weight estimate even if the minimizing subset changes. Total variation one then gives the cubic remainder with the stated factor \(1/2\).
+5. The strict-slack argument also works when an omitted degree has zero tolerance. A nonconstant interpolant permits a direction losing an active coefficient at finite distance. The root count prevents simultaneous losses from undermining the exchange. The analytic construction transfers with signs indexed by rank in the selected basis.
+
+**Exposition and organization.** The order of the argument is effective. The distinction between temporary labels and actual cosine values is especially helpful. The closing example illustrates the danger of arbitrarily selecting a tied basis.
+
+**Major comments.** None.
+
+**Minor comments.**
+
+1. Lines 150–153 should explicitly write \(G(\lambda)=1+A\lambda+O(\lambda^2)\) **as \(\lambda\downarrow0\)**. A two-sided reading is false. In the closing example the two costs are \((1-4\lambda/\pi^2)^{-2}\) and \((1-4\lambda/\pi^2)^{-4}\). Their minimum has right slope \(8/\pi^2=A\) and left slope \(16/\pi^2\) under analytic continuation. The surrounding argument already uses positive \(\lambda\) throughout.
+2. At lines 75–76, “every \(v_I\) used with positive weight” would also cover a redundant generating point that is not an extreme vertex. Explicitly taking the weighted average of the inequalities shows why at least one attains equality.
+3. At lines 188–192, specify that the moved signed functional agrees with \(D/G\) on the selected span only. Its omitted moments are controlled separately by continuity, as the text already indicates.
+
+**Recommendation.** Accept with minor clarifications as a mathematical extension of the two supplied notes. The one-sided qualification is worth making explicit before circulation. No recalculation of the coefficient or new proof is needed.
+#+end_example
+
+* Calibration after the cold read
+:PROPERTIES:
+:ID: org:01a26e60-49a9-72da-b0b0-f270501eb239
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+The [[file:index.org][card]] asks for guarantees with deterministic errors and a sharp
+distinction between unrestricted laws and restricted physical families.
+The predictor bound applies to any subclass obeying the measurement
+model. Attainment and sharpness here use arbitrary probability laws
+on [0,1]. This review covers neither a particular walk or sphere nor
+the card's separate quadrature, implementation and editorial questions.
+I make no performance or priority claim.
+
+[[file:astra-onset.org][Astra's calibration]] establishes the extension under uniqueness and
+exhibits a tie where one choice fails. The [[file:2026-12-13-ties.org][reviewed note]] handles the
+general quadratic term. My recommendation on that version stands.
+As a second pass I asked whether a tie could require genuine mixing.
+The following argument gives an analytic answer.
+
+** Every tie has a least support
+:PROPERTIES:
+:ID: org:01a26e60-49a9-72da-b0b0-f26f0960b20f
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+Use the notation of the reviewed note. With the original W fixed, a
+set \(I=(i_1<\cdots<i_J)\) minimizes precisely when
+\[
+ W(h^{i_a})=(-1)^a d_{i_a}\quad(1\le a\le J).
+\]
+Necessity follows by the signs and cost equality. Conversely these
+conditions give \(c(P_I)=W(P_I)=1\). Taking coordinatewise minima
+preserves strict increase and every rank condition, including at zero
+tolerances. Hence the finite family has a least member L. Equivalently
+choose the earliest eligible exponent at each successive rank, since
+by induction it cannot exceed that rank in any minimizing tuple.
+
+** Signed derivatives are positive and strictly ordered
+:PROPERTIES:
+:ID: org:01a26e60-49a9-72da-b0b0-f26eec7fdfd0
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+For the consecutive set \(C=(1,\ldots,J)\), write
+\(Q(y)=P_C((\pi y/T)^2)\). This even polynomial of degree at most
+\(2J\) interpolates \((-1)^k\) at all integers from \(-J\) to J.
+Put \(b_k=\binom{2J}{J+k}\) on this range and extend by zero.
+The reciprocal products of node differences are proportional to
+\((-1)^k b_k\), by separating factors on the two sides of k.
+For \(k\ne j\) the derivative of the kth cardinal polynomial at j
+is therefore \((-1)^{k-j} b_k/(b_j(j-k))\). Subtract the constant
+\(Q(j)\) before differentiating the interpolant. Only opposite
+parities remain. For \(1\le j\le J\) this gives
+\[
+ \pi s_j v_{C,j}=s_jQ'(j)
+ =\frac{2}{b_j}\sum_{\substack{1\le r\le 2J\\r\ \mathrm{odd}}}
+       \frac{b_{j-r}-b_{j+r}}r>0.
+\]
+Indeed \(|j-r|<j+r\), and the binomial weights strictly decrease
+with absolute index within their support. The term at \(r=1\)
+is strictly positive.
+
+Now increase one exponent \(i_a\) by one into a vacant slot.
+The new interpolant minus the old is a nonzero polynomial F
+with constant zero, at most \(J+1\) terms and positive roots
+\(x_1,\ldots,x_J\). Descartes' rule forces all these roots simple,
+no other positive roots, all \(J+1\) terms present and alternating
+signs. The inserted term has sign \((-1)^a\) from the new
+interpolant. It is in position \(a+1\) among the ordered powers
+of F, so the leading sign is \((-1)^J\). Consequently
+\(s_j F'(x_j)>0\) for every positive site. Passing to z derivatives
+multiplies by \(2j\pi/T^2>0\).
+
+One can reach any coordinatewise larger tuple by such moves, raising
+the last exponent first and proceeding backwards. All tuples dominate
+C. Thus for each other minimizing I,
+\[
+ 0<s_j v_{L,j}<s_j v_{I,j}\qquad(1\le j\le J).
+\]
+All vectors vanish at zero. Since every absolute weight is positive,
+any mixture giving positive mass to another support strictly increases
+the squared norm from \(A=\|v_L\|_w^2\). In particular
+\(\langle v_L,v_I\rangle_w>A\) for each such I.
+
+** The exact analytic branch persists
+:PROPERTIES:
+:ID: org:01a26e60-49a9-72da-b0b0-f26d16c84b06
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+Use the [[file:2026-12-13-onset.org][peak equations]] in the L basis, as in Astra's extension,
+without yet imposing omitted moment constraints. The invertible
+value block uses only the positive sites and L powers. This gives
+actual analytic residual peaks with initial velocities
+\(-s_jv_{L,j}\). At those peaks let \(G_I(\lambda)\) be the cost of
+interpolating the alternating labels in any J-subset I. For each
+original minimizer the derivative calculation of the reviewed note
+uses only the initial velocities, giving
+\(G_I'(0)=\langle v_L,v_I\rangle_w\). The slope is A for L and
+strictly greater for every other tied choice. Untied choices
+start strictly higher. Finiteness gives a unique winning L for all
+sufficiently small positive \(\lambda\).
+
+Solve \(G_L(\lambda)=1/(1-\epsilon)\) analytically near zero,
+taking the positive branch for positive \(\epsilon\). The
+[[file:2026-12-13-noise.org][finite separation test]] on the moved labels now guarantees a pair
+obeying *all* moment constraints. Equality fixes its signed
+half-difference on the L span by the rank signs and zero mass.
+Those equations uniquely specify the weights on the moved sites,
+so they coincide with the normalized weights in the peak construction.
+This supplies omitted feasibility even when no slack was available
+at the original sites. The residual and penalty equalities then give
+the exact radius and the same quadratic coefficient. As in the last
+band, equality forces any endpoint worst pair onto these same peaks
+and fixes its selected moments, hence the pair is unique up to order.
+This argument is local for each fixed critical ray.
