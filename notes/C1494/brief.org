@@ -4,7 +4,7 @@
 Tavis Rudd owns the decisions. [[file:compression.org][Compression]] and [[file:degree.org][degree]] at 4c8da2c29.
 [[file:controls.org][Degree supplement G, Opus checks and separate guide plans]] at 909089e16.
 Both proposals lack an approved alias, manuscript, baseline PDF and
-public destination. All statements are private pending independent review.
+public destination. Private technical reviews are linked below.
 Reading record below covers seven external papers and the supplied packet.
 Zero full reads, eight partial. No priority conclusion or performance claim.
 
@@ -204,8 +204,11 @@ Results are calibration, with no claim to have covered the literature.
 :ID: org:01a26e73-3f19-725d-8703-723092058073
 :ADDED: [2026-12-13 Sun 01:09]
 :END:
-Frozen private proofs and examples at 909089e16. Independent technical
-review and disposition pending. A fresh manuscript review and a separate
+[[file:astra-compression.org][Forward review]] and [[file:fable-degree.org][degree review]] of 909089e16 led to
+clarifications at 8e20e90c4, including the incremental logit convention.
+Extend the second proposal by [[file:2026-12-13-ratio.org][the sharp factor for r rows]] after G.
+[[file:astra-ratio.org][The separate review]] verified the general construction. Adopted AR1
+by excluding approximate token counts from the statement. A fresh manuscript review and a separate
 author decision on each audience, split and scope would still be required.
 No draft, external review packet or export authorized. Guide sign-off,
 prose and build checks remain future items.

@@ -58,9 +58,11 @@ applied comparison for Opus. Use a private report if no paper is justified.
 Frozen at 909089e16. Separate [[file:compression.org][sharp forward matching bound]] and
 [[file:degree.org][degree for parallel rows]]. [[file:controls.org][Supplement G, exact Opus controls and two guide plans]].
 [[file:brief.org][Provisional treatments, source records, checklist and review status]].
-Independent technical review pending. No manuscript approval assumed.
+See [[file:astra-compression.org][forward review]], [[file:fable-degree.org][degree review]] and [[file:astra-ratio.org][ratio review]].
+All three private arguments passed with clarifications. No manuscript
+approval assumed.
 
-** Preliminary mystery ledger
+** Mystery ledger · ej + tt
 :PROPERTIES:
 :ID: org:01a26e73-3f09-7466-8e76-95b8a14add3c
 :ADDED: [2026-12-13 Sun 01:09]
@@ -68,6 +70,7 @@ Independent technical review pending. No manuscript approval assumed.
 C2–C3 explain the sharp relative approximation constant. C4 improves
 the nominal degree-five certificate by a factor of 64. Degree C–D
 resolve the positive-dimensional projection defect for arithmetic rows.
-G gives unbounded differences both ways with likelihood degree.
-General configurations, measured cost and prior-work clearance remain
-open. Repeat the closeout pass after independent review.
+G makes M/D arbitrarily large with two rows. [[file:2026-12-13-ratio.org][The reverse ratio]]
+has exact maximum r(r+1)/2 at fixed row count. Shared roots permit
+multiplicities 1 through r without forced cancellation. General
+configurations, measured cost and prior-work clearance remain open.
