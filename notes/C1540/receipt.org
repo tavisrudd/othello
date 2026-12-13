@@ -113,7 +113,11 @@ of qJ, which is at least x_AC. Likewise x_BC < x_CD by
 concavity and the positive δ on B and D. This rules out D
 preempting either middle crossing.
 
-It remains to check that A starts first. For ρ>0 each information
+It remains to check that A starts first. For this calculation
+let ρ denote the parameter of one information curve and reset
+u=(1−ρ)/3. Use ρ=pr when hidden. For the visible flag substitute
+r throughout this calculation and then multiply by p.
+For ρ>0 each information
 curve has its maximum to the right of 1/4. More precisely
 J(1/2)>J(1/4). To see this, decompose binary entropy as the sum
 of the negatives of f(v)=v log v on its two coordinates. Each
@@ -147,7 +151,7 @@ h(u+ρ)=h(2u)≥h(u) for 0≤u≤1/3. Hence
 \]
 If u≥1/4 the right side is at most (log 2−h(1/4))/10<.014.
 Otherwise bound h(2u)−h(u) by the integral of −log v from u to
-2u, namely u(1−log(4u))≤1/4. Restore the subtracted output
+2u, namely u(1−log(4u))≤1/4, extended continuously at zero. Restore the subtracted output
 entropy difference. Since −h''≥4 it is at least
 \[
  h(u+\rho/2)-h(u+2\rho/5)
@@ -181,12 +185,26 @@ Here 11/30 is u+ρ(2/5). As .015<δ<.016 the flagged controller
 uses B on an open interval while the other never needs it.
 At their common price λ=x_AC(flagged)/ρ the flagged controller
 strictly prefers B to both I commands. The hidden controller
-chooses A or C there, since its final switch x_CD≥20δ and
+cannot choose D there, since its final switch x_CD≥20δ and
 x_AC(flagged)=2(h(1/2)−h(1/4))<.27. All decimal bounds here
 follow by writing integer logs in terms of log 2, log(3/2)
 and log(5/4). For each log y use twice the sum of
 z^(2j+1)/(2j+1) for j=0,...,6 with z=(y−1)/(y+1).
 The positive remainder is below 2z^15/(15(1−z²)).
+
+In fact the hidden controller chooses C. At the common price
+λ=4(h(1/2)−h(1/4))=log(27/16) we have .26<x=λ/2<.27.
+For the hidden curve,
+\[
+ J(1/2)-J(1/4)
+ =h(5/12)-h(7/24)-[h(1/3)-h(1/6)]/4
+ <.9/8-2/64-.18/4<.037 .
+\]
+Indeed h'(7/24)=log(17/7)<.9 by the first five terms of
+exp(.9), −h''≥4, and h(1/3)−h(1/6)>.18 by the same log
+bounds above. Thus x_AC<.148. The chosen physical miss rate
+rises from 7/24 to 11/30 when the flag is exposed, exactly
+3/40 more. Each fixed policy has the same rate in both views.
 
 This also separates deadline and actuator effects when the flag
 is available. Replace (p,r)=(1/2,1) by (1,1/2). The physical
@@ -209,7 +227,8 @@ posterior on the mixture index is its prior, whereas the timely
 posterior is tilted by unequal positive likelihoods. Both branches
 have positive probability. The conditional information in the flag
 is therefore strictly positive. This explains the direction of
-the phase shift even away from the worked example.
+the phase shift even away from the worked example. Independent
+erasure multiplies the gain by q, eliminating it when q=0.
 
 Revealing X itself by the scoring horizon makes residual entropy
 zero and selects D for λρ>0. The conclusions require separate

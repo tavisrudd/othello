@@ -163,3 +163,29 @@ in the public scene. Before describing any deployment, verify who can
 know X early, who sees the ending, whether logged access actually
 precedes scoring, the action kernel, the real loss and the report
 privacy boundary. The small comparison gives no evidence of a speedup.
+
+* A matched pair of observation windows
+:PROPERTIES:
+:ID: org:01a2714b-5475-775f-8ad5-e28f081b1478
+:ADDED: [2026-12-13 Sun 14:24]
+:END:
+
+Use the [[file:receipt.org::*Same execution, different decision][deadline flag test]] for a second scene. Set λ=log(27/16).
+In half the requests the command arrives on time and executes
+exactly. Otherwise an unreported uniform fallback chooses the
+discard. Keep the report and miss bit available. Hold the physical model fixed.
+
+1. Hide the deadline flag. The best policy is C, sensor I with
+   low discard, missing 7/24 of requests in expectation.
+2. Reveal only that flag after execution. If the planner chooses
+   its policy knowing it will see this flag, B wins, sensor E with
+   high discard. Its miss probability is 11/30, up 7.5 percentage
+   points. The flag has no information about X on its own.
+3. Lock a policy before toggling the flag. Its miss probability
+   stays fixed. The extra misses in step 2 come from retuning the
+   information-seeking policy before play. The displayed hint
+   must be redrawn under the new sensor when replaying that policy.
+
+Keep the requested action and actual eviction separate. The
+planner never observes the identity of the fallback eviction.
+A debug log shown to a viewer is outside the planner's input.
