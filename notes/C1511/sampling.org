@@ -100,7 +100,8 @@ a different question from deciding between the two rows above.
 :ID: org:01a27088-b846-7369-ba51-a70aa4c502ce
 :ADDED: [2026-12-13 Sun 10:52]
 :END:
-Estimate the d fixed readings by averages on the same N observations.
+Choose the d settings from the box before varying N. Estimate
+the d fixed readings by averages on the same N observations.
 Their expected maximum error is at most √(d/(4N)) by summing
 variances. Choose a fit within N^(−1/2) of the infimum max error
 on a countable dense model list, taking the first qualifying one
@@ -116,7 +117,9 @@ for computing this fit is asserted.
 :END:
 Take the two regular fits of [[file:../C1501/lower.org][the fold]] with matching moments
 through d−1. Form the smoothed powers of √ρ Y+G as in
-[[file:adaptive.org][the adaptive proof]] for fixed small v>0. Their parameter
+[[file:adaptive.org][the adaptive proof]] with G independent of Y and distributed as
+N(0,vI₂) for fixed small v>0 inside the box. The parameters
+become ρx_i and v+ρλ_k for original eigenvalues λ_k. Their parameter
 distance is a positive constant times ρ. Relative to a unit
 exponential reference for X=||√ρ Y+G||²/(2v), each density is
 \[
@@ -148,7 +151,8 @@ plus this divergence raises to the Nth power by independence.
 With ρ=c N^(−1/(2d)) for c small, total variation stays below
 1/2 by Cauchy–Schwarz. Nearest-parameter classification from any
 estimator then has sum of errors at least 1/2, and on a mistake
-the parameter error is at least half the separation. This proves
+the parameter error is at least half the separation. The larger expected loss is therefore
+at least one eighth of the separation. This proves
 the lower bound. A lower bound for samples cannot be inferred
 from an adversarial relative oracle alone.
 

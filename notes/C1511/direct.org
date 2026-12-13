@@ -7,8 +7,10 @@
 :END:
 
 Take the two [[file:../C1501/opus.org][three-slot channels]], whose weakest squared path
-lengths lie on opposite sides of 1/2. Add independent centered
-Gaussian noise of variance v per real component, the same
+lengths x_i lie on opposite sides of 1/2 at their minimum.
+Phases are independent uniform angles. Add centered Gaussian
+noise of covariance vI₂ independent of the original observation,
+with the same
 \(0\le v\le1\) for both. This adds 2v to each noise trace and
 preserves each eigenvalue difference. Let H be the squared norm
 of one observation and \(M_j=\mathbb E H^j\). The sixth reading
@@ -134,7 +136,8 @@ so \(dM_6/d\mu=36M_5\), common to both laws. Coefficientwise
 \]
 where the factorial in parentheses is falling. For a uniform
 upper bound substitute μ=10 in the finite sum after distributing
-\(\mu^j\). This gives \(M_5<12.5\) million. Clip the reported
+\(\mu^j\). At j=5 this gives
+\(M_5\le120(10^5+20t\,10^3+60t^2\,10)<12.5\) million. Clip the reported
 mean into [8,10] and compare the sixth reading to the midpoint
 at that clipped mean. Absolute error radii \(e_1,e_6\) suffice if
 \[
@@ -231,7 +234,7 @@ Common Gaussian broadening changes the scale by a factor near
 four while leaving the gap exactly fixed. The common exponential
 factor explains this. Differentiating it also prices the otherwise
 hidden mean-precision requirement. The large RMS cost survives
-even a five-term lower bound. The open comparison is a calibrated
-decision with bounded or otherwise stabilized statistics, including
-the cost of unknown v. This hand calculation gives neither a
+even a five-term lower bound. See the [[file:sampling.org][stabilized statistic]] and
+[[file:receiver.org][bounded sign and transform controls]] for comparisons including
+unknown v. This hand calculation gives neither a
 finite-sample minimax bound nor a performance claim.
