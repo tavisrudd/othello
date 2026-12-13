@@ -1,0 +1,122 @@
+\section{Protecting distinct queries}\label{sec:protection}
+
+We prove Theorem~\ref{thm:robust}. Let $G$ be the $N$ by $d$
+matrix of a binary linear code with $N\le64d$, admitting a decoder
+that corrects fewer than $N/64$ bit errors. We give an elementary
+construction below. For each matching, take every ordered pair of
+rows of $G$ as the two directions in \eqref{eq:cube}, viewing
+the rows as vectors. The resulting $N$ by $N$ array is the
+product codeword~\cite{elias}
+\[
+                         G A G^\top .
+\]
+Coding the entries helps only if we control how many of them
+one corrupted trace can change.
+
+\subsection{Move the base before each measurement}
+
+If either direction is zero or the directions coincide, the entry
+is zero by alternation. Record it without a query. Otherwise the
+offsets $0,s,t,s+t$ are distinct. For each such entry choose a new
+base $z$ so that the four sets have never been queried, even for
+an earlier matching. Indeed, a previously used set either falls
+outside the current cube or has exactly one address in it.
+In the latter case it excludes at most four bases, one for each
+offset. This argument still applies when the same directions recur
+at different positions of the codeword.
+
+There are at most $28N^2$ queries across all seven matchings.
+When $2^d>112N^2$, testing the first $112N^2+1$ candidate bases
+therefore suffices at each step. All choices can be made before
+any measurement.
+
+By \eqref{eq:trace} and the rounding rule, an additive trace error strictly below $16$
+in absolute value leaves the bit unchanged. Count every other
+reading as possibly corrupted. If the fraction corrupted is strictly
+less than $1/(28\cdot4096)$, fewer than $N^2/4096$ entries can
+be damaged, even if all corruption falls on one matching. Here we
+used distinctness of the actual sets, so a false reading affects
+at most one array entry.
+
+Decode each row to $d$ bits. A failed row requires at least $N/64$
+damaged entries. Fewer than $N/64$ rows can fail, so the resulting
+$N$ by $d$ array agrees with $GA$ outside those rows. Decoding
+each of its $d$ columns therefore recovers $A$ exactly. Repeat
+for all seven matchings and solve for $X$ by Lemma~\ref{lem:seven}.
+
+\subsection{The remaining sizes}
+
+At $d=64$ we have
+$2^d>112(64d)^2$, and $2^d/d^2$ increases thereafter. Thus the
+case $2^d\le112N^2$ occurs only for $d<64$. For these sizes take
+the coordinate pairs above the diagonal in \eqref{eq:cube} at base
+zero for each matching, querying each distinct set once. The list
+has at most $28\binom d2<28\cdot4096$ sets, so the same strict
+fraction permits no corrupted answers. Lemma~\ref{lem:seven} applies
+directly.
+
+In both cases the list has length $O(n^2)$. Its construction,
+binary decoding and final linear solve take polynomial time in $n$,
+apart from reading and rounding the supplied data. The list depends
+only on $d$, so the guarantee holds for every signing and every
+allowed pattern of errors.
+
+Fix the order of matchings and process array
+positions in row order. Throughout the construction enumerate
+bit strings and coefficient lists lexicographically, take the first
+available choice, break ties in that order and set free variables
+in linear solves to zero.
+
+\subsection{A binary code of linear length}
+
+We use concatenation~\cite{forney} with a Reed--Solomon outer
+code~\cite{rs}. Put
+\[
+ k=\lceil\log_2(2d)\rceil,\qquad h=\lceil d/k\rceil,\qquad
+ L=16k,\qquad N=2hL .
+\]
+Since $k\le d$, we have $N=32hk\le64d$. Pad the $d$ input bits by trailing zeros to $hk$ bits and read
+them as $h$ symbols in $\mathbb F_{2^k}$ in a fixed binary basis.
+Use these symbols as coefficients in increasing degree of a
+polynomial $p$ of degree below $h$. Evaluate at $2h$ distinct
+points, possible since $2h\le2d\le2^k$. By the finite field
+existence theorem there is an irreducible binary polynomial of
+degree $k$. Find one by enumerating monic candidates and testing
+divisibility by monic polynomials of degrees one through
+$\lfloor k/2\rfloor$. Use the power basis in the resulting quotient.
+These searches take polynomial time in $d$ since $2^k<4d$.
+
+Encode each symbol by a binary linear map from $k$ bits to $L$
+bits with minimum distance at least $L/8$. To construct it,
+start with the zero subspace and add one basis vector at a time
+outside the Hamming balls of radius $L/8-1$ about the current span.
+Each ball contains at most
+\[
+ \sum_{j<L/8}\binom Lj
+ \le 7^{L/8}(1+1/7)^L<2^{3L/4}
+\]
+words, by weighting the binomial sum by $7^{-j}$.
+Even $2^k$ such balls leave a choice. Every vector in the new
+coset then has weight at least $L/8$. After $k$ steps the chosen
+vectors give the required images of the coordinate vectors.
+Enumeration of $2^L$ candidates and nearest-word decoding among
+$2^k$ words are polynomial in $d$. The combined map is binary
+linear and injective, giving the promised matrix $G$.
+
+Each wrong nearest-word decision costs at least $L/16$ bit errors.
+With fewer than $N/64$ bit errors, fewer than $h/2$ of the $2h$
+symbols can therefore be wrong. Use Berlekamp--Welch decoding~\cite{wb}.
+For received symbols $y_i$ at points $t_i$ put $e=\lfloor h/2\rfloor$
+and solve the linear system
+\[
+ Q(t_i)=E(t_i)y_i\quad(1\le i\le2h),\qquad
+ \deg Q<h+e,\qquad E\text{ monic of degree }e .
+\]
+A monic polynomial vanishing at the errors, multiplied by a monic
+factor to reach degree $e$, gives a solution with $Q=Ep$.
+For any solution $Q-Ep$ has degree below $h+e$ and has
+at least $2h-e\ge h+e$ distinct zeros at correct points. Thus division recovers
+$p$. Remove the padding to obtain the $d$ bits. On failure of a
+solve, division, degree check or padding check return the zero
+word. This gives a deterministic row or column decoder even on
+inputs beyond its guarantee.

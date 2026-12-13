@@ -1,0 +1,70 @@
+\plate{12}{A FIXED ERROR COUNT}{Which differences still need a check?}
+{Section 3 gives the exact clean cost $D=\binom n2-n$ for every $d\ge5$ with $d\equiv1\pmod4$. Correcting $t$ flips needs distance $2t+1$.}
+\begin{panel}
+\sub{Try one wrong bit}{exact example}
+Append a check that distinguishes $00$ from $11$. List every
+reply within one flip of each word, including the original.
+\begin{fig}
+\foreach \x/\title in {2.81/{Distance two},9.13/{Distance three}}{
+ \node at (\x,5.05) {\title};}
+\foreach \x/\lo/\hi in {1.54/00/00,4.08/11/11,7.86/000/000,10.4/111/111}{
+ \draw[blue,thick] (\x-.95,1.02) rectangle ++(1.9,3.45);
+ \node[blue] at (\x,4.02) {\texttt{\lo}};
+ \draw[blue,thin] (\x-.95,3.58)--++(1.9,0);}
+\foreach \x/\a/\b/\c in {7.86/100/010/001,10.4/110/101/011}{
+ \node at (\x,3.10) {\texttt{\a}};
+ \node at (\x,2.36) {\texttt{\b}};
+ \node at (\x,1.62) {\texttt{\c}};}
+\foreach \y/\word in {2.91/10,1.91/01}{
+ \foreach \x in {1.54,4.08}
+   \node[red] at (\x,\y) {\texttt{\word}};
+ \draw[red,thick] (2.07,\y)--(3.55,\y);}
+\node[red] at (2.81,.46) {two common replies};
+\node[blue] at (9.13,.46) {no common reply};
+\end{fig}
+\captionline{Each box is a radius-one ball in Hamming distance.
+The links join identical replies. An extra bit separates this pair
+only if the two check bits disagree.}
+\gap
+\sub{List just the close differences}{local argument}
+Subtract words modulo two. By linearity, each difference word
+comes from a signing. Only the $M=\sum_{j=1}^{2t}\binom Dj$ nonzero
+basis differences with at most $2t$ ones need attention.
+\gap
+A new half detects a difference if its bit is one. Each detection
+adds one to the distance. The same half can help many pairs.
+\end{panel}\hfill
+\begin{panel}
+\sub{Find a witness on every square}{local argument}
+Group differences by a matching with $A_{ij}=1$ (plate 7).
+Fix all choices except $i,j$. Plate 3 makes the four bits sum to one
+modulo two.
+\begin{fig}
+\foreach \x/\n/\a/\b in {3/1/0/0,9/3/1/1}{
+ \draw[solidline] (\x-1.28,1.73) rectangle (\x+1.28,4.26);
+ \foreach \u/\v/\val in {-1.28/4.26/0,1.28/4.26/\a,-1.28/1.73/\b,1.28/1.73/1}{
+  \ifnum\val=1
+   \node[draw=red,fill=red,circle,inner sep=2.8pt,text=white] at (\x+\u,\v) {$1$};
+  \else
+   \node[draw=blue,fill=white,circle,inner sep=2.8pt] at (\x+\u,\v) {$0$};
+  \fi}
+ \node[above] at (\x,4.53) {toggle $i$};
+ \node[rotate=90] at (\x-1.83,3) {toggle $j$};}
+\node at (3,.74) {one detection};
+\node at (9,.74) {three detections};
+\end{fig}
+\captionline{Up to a change of starting corner these are the only
+possibilities. A uniform point on the cube detects each assigned
+difference with probability at least $1/4$.}
+\gap
+\sub{Halve the weight of each hit}{from the paper}
+Start each group at weight one per difference. For large $d$,
+used halves occupy at most $1/16$ of the cube. Counting only
+fresh hits brings expected group weight from $W$ to at most
+$(1-\tfrac12(\tfrac14-\tfrac1{16}))W=29W/32$.
+\gap
+Section 6 fixes each bit to keep the smaller mean, giving a fresh
+half. From $W\le M\le(D+1)^{2t}$, it takes $O(t\log n)$ steps
+to reach $W<2^{-2t}$, forcing at least $2t$ hits per difference.
+\end{panel}
+\takeaway{For fixed $t\ge1$ and sufficiently large $d\equiv1\pmod4$, Section 6 proves the extra cost is $\Theta(t\log n)$ beyond $D$.}

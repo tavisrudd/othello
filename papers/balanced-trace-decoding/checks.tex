@@ -1,0 +1,162 @@
+\section{The cost of a fixed number of errors}\label{sec:checks}
+
+When the error budget stays fixed as $n$ grows, we can retain the
+basis of Section~\ref{sec:clean} and append relatively few checks.
+We need to separate only those pairs of signings that differ on
+at most twice the error budget in the basis. This restriction makes
+an exhaustive search over their differences affordable for fixed
+budgets.
+
+\begin{theorem}\label{thm:checks}
+Fix an integer $t\ge1$. For all sufficiently large $n=2d$ with
+$d\equiv1\pmod4$, there is a deterministic nonadaptive list of
+$D+O(t\log n)$ distinct halves correcting any $t$ erroneous bits.
+Design and decoding take $n^{O(t)}$ time. Every nonadaptive binary
+list correcting $t$ errors needs at least $D+t\log_2(D/t)$ readings.
+\end{theorem}
+
+\subsection{Choosing distinct checks}
+
+Subtraction of signings in edge coordinates means addition in
+$\mathbb F_2$. By linearity of \eqref{eq:bit}, a difference of two
+words is itself the word of a signing. The only nonzero differences
+that might violate minimum distance $2t+1$ are the
+\[
+ M=\sum_{j=1}^{2t}\binom Dj
+\]
+words of weight at most $2t$ on the first $D$ positions. We assume
+$2t\le D$. Enumerate these words and recover a representative of
+each by Theorem~\ref{thm:clean}. We say that a half detects a
+difference if the corresponding bit of the difference is one.
+
+Assign each difference to the first of the seven matchings in
+Section~\ref{sec:matchings} whose matrix $A$ in \eqref{eq:cube} is
+nonzero. The kernel calculation there guarantees a choice.
+On that matching cube fix every coordinate except two with nonzero
+mixed coefficient $A_{ij}$. The four resulting bits sum to one by
+\eqref{eq:cube}, so a uniform cube point detects the difference
+with probability at least $1/4$.
+
+Process the seven classes in order. For each nonempty class take
+$T$ steps, where $T$ is the least positive integer satisfying
+\[
+ 16^T\ge 2^{2t+1}M\,15^T.
+\]
+Since $\log_2 M=O(t\log n)$, we have $T=O(t\log n)$. Take $n$
+large enough that $(D+7T)/2^d\le1/16$. At the start of its class
+give each difference weight one. Each new check halves the weights
+of the differences it detects in that class. We ignore detections
+in other classes.
+
+The constraint on repeated halves matters even when moving from
+one matching to another. Let $W$ be the current total weight of
+the class. Charge a cube point the new total weight if its half
+is unused, and charge it $W$ if that half has already been used,
+including in the clean basis. Each half occurs at most once in a
+given cube. Hence for each difference the probability of detection
+on an unused point is at least $1/4-1/16$. The expected charge is
+at most
+\[
+ \left(1-\tfrac12(\tfrac14-\tfrac1{16})\right)W
+ =\tfrac{29}{32}W\le\tfrac{15}{16}W .
+\]
+Choose the coordinates successively, each time taking a bit with
+the smaller conditional expectation and taking zero on ties.
+This is the method of conditional expectations \cite{raghavan}.
+The current expectation is the average of the two choices, so the
+final charge is strictly below $W$. We have selected an unused
+half. After $T$ steps the class weight is at most
+$M(15/16)^T\le 2^{-2t-1}$. Any difference detected fewer than
+$2t$ times would alone exceed this bound.
+
+\subsection{Computing the conditional expectations}
+
+For each prefix of cube coordinates we need the number of unused
+completions detecting each difference. We first count all its
+detecting completions. Then we subtract the detections on used
+halves that belong to this cube and agree with the prefix. We
+can test membership by checking that the half takes one label
+from each matched pair.
+
+On the free coordinates the bit is a binary polynomial $G$ of
+degree at most two. For $b$ free bits its number of ones is
+\[
+ \frac{2^b-\sum_{y\in\mathbb F_2^b}(-1)^{G(y)}}2 .
+\]
+To evaluate the sum, choose a mixed term and write
+$G=y_i y_j+y_i L+y_j H+Q$ with $L,H$ affine and $Q$ of degree
+at most two in the remaining bits. Summing first over $y_i$
+forces $y_j=L$ and gives
+\[
+ \sum_{y_i,y_j\in\mathbb F_2}(-1)^G=2(-1)^{Q+LH}.
+\]
+Reduce squares to first powers and repeat. An affine exponent
+gives zero sum if nonconstant and otherwise gives its sign times
+the number of points. Each elimination keeps degree at most two
+and removes two variables.
+
+The detection counts, divided by the total number of completions
+including used points, give the probabilities needed for the
+charge. Counts use $O(d+1)$ bits each, and the dyadic weights
+have common denominator dividing $2^T$. The elimination and scan
+of the used halves cost polynomial time per difference and prefix.
+There are at most $7T$ checks to design and $M=n^{O(t)}$
+differences. This gives the asserted design bound.
+
+\subsection{Decoding and the lower bound}
+
+Each difference processed above has at least one nonzero basis
+bit and at least $2t$ additional detections. Every other nonzero
+difference already has weight at least $2t+1$ on the basis.
+Enumerate all changes to at most $t$ of the first $D$ received
+bits and apply the clean decoder to each trial. Keep the class
+whose full word differs from the received word in at most $t$
+positions, reporting failure if none exists. The distance bound
+ensures uniqueness, and under the error promise the true class
+occurs among the trials. There are $n^{O(t)}$ trials, each taking
+polynomial time.
+
+Conversely, in a binary list of length $D+s$ the radius-$t$
+Hamming balls around the $2^D$ words must be disjoint. Counting
+even just the words at distance $t$ from each center gives
+\[
+ 2^s\ge\binom{D+s}{t}\ge(D/t)^t,
+\]
+where each factor $(D+s-i)/(t-i)$ for $0\le i<t$ is at least
+$D/t$. This proves Theorem~\ref{thm:checks}. The lower bound
+uses one bit per half. It leaves open what can be saved by using
+more of the trace.
+
+\subsection{A complete vote on ten vertices}
+
+At ten vertices the $35$ clean readings cannot detect a single
+flipped bit. A direct way to see how additional readings protect
+the answer is to use all $\binom{10}{5}=252$ halves.
+
+\begin{proposition}\label{prop:vote}
+For $d\ge5$ with $d\equiv1\pmod4$, the full table of halves
+recovers the signing up to switching and reversal with fewer than
+$\tfrac12\binom{2d-4}{d-2}$ erroneous bits. In particular the
+ten-vertex table corrects nine errors.
+\end{proposition}
+
+\begin{proof}
+Fix two disjoint matched pairs. Choose any $d-2$ of the remaining
+$2d-4$ vertices and adjoin one endpoint from each pair in all
+four ways. Adding the four bits cancels every edge meeting the
+fixed vertices. The four edges between the pairs give exactly
+the mixed coefficient in \eqref{eq:cube}, independently of the
+filling. For this coefficient the quartets are disjoint since
+removing the four pair labels from any queried half recovers
+its filling. Each erroneous bit can therefore spoil at most one
+vote. A strict majority recovers the coefficient. The same bound
+applies to each coefficient even though different coefficients
+may reuse readings. The seven restrictions now determine the
+class by Section~\ref{sec:matchings}.
+\end{proof}
+
+For $d=5$ the choice of three vertices from six gives twenty
+votes. Nine bad readings leave at least eleven correct votes
+on every coefficient. The full table grows exponentially with
+$d$, so this finite example has a different query budget from
+the quadratic construction.

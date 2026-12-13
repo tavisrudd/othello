@@ -1,0 +1,88 @@
+\section{A basis within two exchanges of one half}\label{sec:clean}
+
+Suppose first that every bit in \eqref{eq:bit} is correct.
+We construct a basis attaining the rank bound and an inverse
+that takes linear time in the number of readings.
+
+\begin{theorem}\label{thm:clean}
+Let $n=2d$ with $d\ge5$ and $d\equiv1\pmod4$. Exactly $D$ clean
+bits suffice to recover an arbitrary labelled signing up to
+switching and global reversal. Fewer bits cannot guarantee recovery
+even with adaptive queries. A fixed list attains the bound using
+at most two exchanges from one half per query. After rounding,
+decoding takes $O(D)$ binary operations.
+\end{theorem}
+
+The first exchange measures a cross edge together with two unknown
+sums. Switching fixes a row and a column on which we can read those
+sums. A second exchange then compares an internal edge of one half
+with an internal edge of the other.
+
+\begin{proof}
+Partition the labels into $A=\{a_1,\ldots,a_d\}$ and
+$B=\{b_1,\ldots,b_d\}$. Denote the internal bit matrices by $U,V$
+and the cross matrix by $C$, with rows indexed by $A$.
+All sums of bits are in $\mathbb F_2$.
+
+\emph{Choosing the representative.}
+Make the last row and last column of $C$ zero by switching at
+$a_i$ with bit $C_{id}$ and at $b_k$ with bit $C_{dk}+C_{dd}$,
+using the original entries. Any further switching that preserves
+these zeros uses the same bit at all vertices and acts trivially.
+Global reversal followed by switching at every vertex of $A$
+preserves $C$ and flips every internal edge. Use this freedom to
+require $U_{12}=0$. The representative is unique and has
+$\binom n2-(2d-1)-1=D$ free bits. A binary decision tree must
+therefore have at least $2^D$ leaves and worst-case depth at least $D$.
+
+\emph{One exchange.}
+Read $f_0=f(A)$. Write $f_{ik}$ for the bit after replacing $a_i$
+by $b_k$, and query only $i<d$ with all $k$. The edges lost and
+gained in this replacement give
+\[
+ E_{ik}=f_0+f_{ik}=u_i+c_k+C_{ik},\qquad
+ u_i=\sum_{j\ne i}U_{ij},\qquad c_k=\sum_j C_{jk}.
+\]
+Indeed the new vertex meets every row of $C$ except row $i$.
+Each column of $E$ sums to zero since $\sum_i u_i=0$ and $d$ is
+odd. This recovers the omitted entry $E_{dk}$ in each column and
+hence $f_{dk}$. The zero column and row of $C$ now give
+\[
+ u_i=E_{id},\qquad c_k=E_{dk}+u_d,\qquad
+ C_{ik}=E_{ik}+u_i+c_k .
+\]
+
+\emph{Two exchanges.}
+For $i<j$ and $k<\ell$ let $g_{ij,k\ell}$ be the bit after replacing
+$a_i,a_j$ by $b_k,b_\ell$. In the sum of four readings, only edges
+joining $\{a_i,b_k\}$ to $\{a_j,b_\ell\}$ survive the two differences in
+\eqref{eq:bit}. Thus
+\[
+ f_0+f_{ik}+f_{j\ell}+g_{ij,k\ell}
+   = U_{ij}+V_{k\ell}+C_{i\ell}+C_{jk}.
+\]
+First remove $a_1,a_2$ and insert every pair from $B$. Since
+$U_{12}=0$, we recover all of $V$. Next insert $b_1,b_2$ and
+remove every pair among $a_1,\ldots,a_{d-1}$ except the pairs
+of indices $12$ and $13$. Knowing $V_{12}$ gives the corresponding
+entries of $U$.
+
+The base reading lets us omit the pair of indices $13$. Indeed
+$\sum_{i<j<d}U_{ij}=f_0+u_d$, so the only unknown in this sum,
+$U_{13}$, is determined. Each $u_i$ for $i<d$ then gives $U_{id}$.
+The sets are distinct since the two lists of double exchanges
+exclude their only possible overlap. Their inclusion brings the
+total to
+\[
+ 1+d(d-1)+\binom d2+\binom{d-1}2-2=2d^2-3d=D.
+\]
+All row and column sums together take $O(d^2)$ binary operations,
+and each remaining entry costs a constant number.
+\end{proof}
+
+The base half and the changed labels take $O(D)$ label words.
+The decoding cost excludes forming the traces and expanding every
+query into a list of $d$ labels. Since the $2^D$ classes have
+distinct words of length $D$, every word occurs. A single flipped
+bit thus produces another valid word. Even detection requires
+additional information.

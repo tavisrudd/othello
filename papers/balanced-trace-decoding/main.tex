@@ -1,0 +1,94 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Robust Recovery of Sign Matrices from Balanced Fourth Traces}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a symmetric sign matrix with zero diagonal
+can we recover by reading
+the fourth spectral moment on half its indices at a time?
+For order $n=2d$ with $d\ge5$ and $d\equiv1\pmod4$, a deterministic
+nonadaptive list of $O(n^2)$ distinct principal submatrices suffices
+even when an adversary corrupts a fixed positive fraction of the
+readings. Recovery takes polynomial
+time up to switching and global reversal. One bit per rounded
+trace suffices. In this binary model the exact clean cost is
+$D=\binom n2-n$, attained using at most two exchanges from a
+fixed half. For any fixed positive number of errors, logarithmic
+redundancy over $D$ is necessary and sufficient as $n$ grows.
+The robust construction uses seven perfect matchings to turn
+balanced queries into bilinear measurements. Translating each
+four-query test separately prevents one corrupted trace from
+damaging several entries of a product code.
+\end{abstract}
+
+\section{Recovering the signs from half the labels}
+Let $S$ be a real symmetric matrix on $n=2d$ labels with zero
+diagonal and every other entry in $\{-1,1\}$. We may choose any
+set $Y$ of exactly $d$ labels and read
+\[
+ T(Y)=\operatorname{tr}(S[Y]^4),
+\]
+the sum of fourth powers of the eigenvalues of its principal
+submatrix. Call such a set a half. We know the labels in each
+query. We do not see individual entries or eigenvectors.
+
+Reversing the polarity at one label changes every incident sign.
+This operation, called switching, conjugates each affected
+submatrix by a diagonal sign matrix. It preserves the trace.
+So does reversing every sign at once. The question is whether
+these ambiguities exhaust the possibilities even with faulty data.
+
+\begin{theorem}\label{thm:robust}
+Let $d\ge5$ and $d\equiv1\pmod4$. A deterministic nonadaptive
+list of $O(n^2)$ distinct halves recovers every $S$ up to switching
+and global reversal by a polynomial-time decoder. An arbitrary
+fraction strictly below $1/(28\cdot4096)$ of the list may be
+corrupted, meaning that the answers at those positions may be
+arbitrary. Every other answer may differ from its true trace by
+strictly less than 16. Design and decoding take polynomial time
+in $n$ in addition to input parsing and rounding.
+\end{theorem}
+
+The fraction is small. At ten labels it gives no correction
+guarantee beyond rounding. To see what redundancy can buy at
+this size, imagine ten coupled channels with unit coupling
+magnitudes. With all signs positive every five-channel trace
+is 260. Reversing one edge changes precisely the readings
+containing both endpoints to 164. We will derive these numbers
+below. Now allow all the signs to vary. The clean decoder uses
+35 bits and accepts every possible word, so it cannot detect even
+one flipped bit. Reading all 252 halves instead gives twenty
+disjoint votes on each required parity of the four edges between
+two pairs of labels. This corrects nine arbitrary bad
+readings (Proposition~\ref{prop:vote}).
+
+The common operation is to change two choices independently.
+Each trace gives an edge parity. Summing the four parities cancels
+every edge except those joining the two changes. In the clean
+basis of Section~\ref{sec:clean} we reuse the same starting half.
+With faulty data that reuse is dangerous. Sections~\ref{sec:matchings}
+and~\ref{sec:protection} let us move each test to fresh halves
+without changing its value. Section~\ref{sec:checks} shows how few
+additional checks suffice for a fixed error budget.
+All query counts charge for distinct halves. The binary operation
+counts start after acquisition and rounding.
+
+\input{observable}
+\input{clean}
+\input{matchings}
+\input{protection}
+\input{checks}
+\input{disclosure}
+\input{trace-refs}
+\end{document}

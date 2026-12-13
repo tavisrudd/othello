@@ -1,0 +1,74 @@
+\section{Seven matchings}\label{sec:matchings}
+
+To correct errors we need freedom to change the queried sets
+without changing the bit they determine. Pair the $2d$ vertices
+and take one endpoint from each pair. This gives a binary cube
+of balanced sets. On the cube, the sum of four readings at the
+corners of a parallelogram depends only on its directions. We
+can therefore move the parallelogram. For sufficiently large $d$
+the cube has room to avoid all earlier queries in our quadratic
+list.
+
+Order the pairs of a perfect matching as $(u_i,v_i)$,
+$1\le i\le d$. Put $a=\sum_i e_{u_i}$ and let column $i$ of $P$
+be $e_{u_i}+e_{v_i}$, using coordinate vectors in $\mathbb F_2^n$.
+For $z\in\mathbb F_2^d$ write $F(z)=f(Y)$ for the set with
+incidence vector $a+Pz$. Then for any $s,t\in\mathbb F_2^d$,
+\begin{equation}\label{eq:cube}
+ F(z)+F(z+s)+F(z+t)+F(z+s+t)=s^\top A t,
+ \qquad A=P^\top X P .
+\end{equation}
+Indeed, in the term of \eqref{eq:bit} for edge $\{i,j\}$ the
+only surviving products of incidence bits are
+$(Ps)_i(Pt)_j+(Pt)_i(Ps)_j$. Summing gives \eqref{eq:cube}.
+Since $X$ is symmetric with zero diagonal, its form is alternating
+and so is $A$. Coordinate directions recover all entries above the
+diagonal. Which matchings determine the whole signing?
+
+\begin{lemma}\label{lem:seven}
+For odd $d\ge5$, seven perfect matchings on $2d$ vertices suffice
+to determine $X$ from their matrices $P^\top X P$ up to switching
+and simultaneous reversal. A representative can be found by binary
+linear algebra.
+\end{lemma}
+
+\begin{proof}
+Name the vertices $a_1,\ldots,a_d$ and $b_1,\ldots,b_d$.
+On the path $a_1,\ldots,a_d$, take the edges $a_i a_{i+1}$
+with $i$ odd, or take those with $i$ even. Either choice leaves
+one vertex free. Choose independently on the $b$ path and join
+the two free vertices. This gives four matchings. The remaining
+three pair $a_i$ with $b_{\pi(i)}$, where $\pi$ runs over the
+identity, the cycle $(1\,2\,\cdots\,d)$ and the transposition
+$(1\,2)$.
+
+Let $X$ now denote a difference giving zero in all seven matrices.
+Write $C_{ij}=X_{a_i b_j}$. Every pair consisting of one edge from
+each path occurs together in one of the first four matchings.
+Its entry in $P^\top X P$ gives
+\[
+ C_{ij}+C_{i+1,j}+C_{i,j+1}+C_{i+1,j+1}=0
+ \qquad(1\le i,j<d).
+\]
+Sum over a rectangle from the first row and column to obtain
+$C_{ij}=C_{i1}+C_{1j}+C_{11}$. Switch at the $a_i$ by bits
+$C_{i1}$ and at the $b_j$ by bits $C_{1j}+C_{11}$. This clears
+the cross block. Any switch adds
+$h\mathbf 1^\top+\mathbf 1h^\top$ for some $h\in\mathbb F_2^n$,
+so all seven restrictions stay zero since $\mathbf 1^\top P=0$.
+
+Write $U,V$ for the two diagonal blocks after switching.
+The last three matchings now give $U_{ij}=V_{\pi(i)\pi(j)}$.
+The identity gives $U=V$. Conjugating the transposition by powers
+of the cycle gives all consecutive transpositions. These generate
+all permutations, so every off-diagonal entry of $V$ is the same.
+If this common bit is one, reverse all edges and switch the
+first group to clear the remaining entries.
+
+Conversely, reversal adds $\mathbf 1\mathbf 1^\top+I$ over
+$\mathbb F_2$. Its restriction is zero since $\mathbf 1^\top P=0$
+and $P^\top P=0$ by disjointness and even size of the pairs.
+Together with the switching calculation this identifies the kernel.
+Solving the seven linear systems jointly for the edge bits therefore
+gives a representative.
+\end{proof}

@@ -1,0 +1,647 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What Can Half the Vertices Tell Us?},
+ pdfauthor={Tavis Rudd},pdfsubject={Visual guide to Robust Recovery of Sign Matrices from Balanced Fourth Traces},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/balanced-trace-decoding}{\mono{github.com/tavisrudd/balanced-trace-decoding}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/13}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\pick}[4]{
+ \begin{scope}[shift={(#1,#2)}]
+ \draw[blue,thick] (0,1.6)--(1,1.6) (2,1.6)--(3,1.6) (1,0)--(2,0) (3,0)--(4,0);
+ \draw[other] (4,1.6)--(0,0);
+ \foreach \i in {0,1,2,3,4}{
+  \draw[blue,fill=white,thick] (\i,1.6) circle(.105) (\i,0) circle(.105);}
+ \foreach \x/\y in {2/1.6,4/1.6,3/0}
+ \fill[blue] (\x,\y) circle(.117);
+ \fill[blue] (#3,1.6) circle(.117) (#4,0) circle(.117);
+ \ifnum#3=1 \ifnum#4=2
+  \draw[highlight] (1,1.6)--(2,0);
+  \fill[red] (1,1.6) circle(.117) (2,0) circle(.117);
+ \fi\fi
+ \end{scope}}
+\newcommand{\rectanglebits}{
+ \foreach \i in {1,...,5}{
+ \node[left] at (1.63,5.42-.89*\i) {$a_\i$};
+ \node[above] at (1.04+1.22*\i,4.85) {$b_\i$};}
+ \foreach \i in {1,...,5}\foreach \j in {1,...,5}
+ \fill[secondary] (1.04+1.22*\j,5.42-.89*\i) circle(1.6pt);}
+\newcommand{\paths}[4]{
+ \begin{scope}[shift={(#1,#2)}]
+ \foreach \i in {0,1}{
+  \draw[solidline] ({#3+2*\i},1.22)--++(1,0);
+  \draw[solidline] ({#4+2*\i},0)--++(1,0);}
+ \draw[other] ({4-4*#3},1.22)--({4-4*#4},0);
+ \foreach \j in {0,...,4} {
+  \fill[ink] (\j,1.22) circle(2.5pt) (\j,0) circle(2.5pt);}
+ \end{scope}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / BALANCED TRACES}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What can half the\\vertices tell us?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{28pt}
+{\sizeat{13}{16}Robust Recovery of Sign Matrices from Balanced Fourth Traces\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\gap
+You can read a fourth trace on any labelled half.
+Can you recover all edge signs up to the two invisible changes?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering\begin{tikzpicture}[x=1.21cm,y=1.21cm,>=Stealth]
+\pick{0}{4.53}{0}{1}
+\pick{6.45}{4.53}{1}{1}
+\pick{0}{.65}{0}{2}
+\pick{6.45}{.65}{1}{2}
+\draw[secondary,->] (4.56,5.33)--(5.89,5.33) (4.56,1.45)--(5.89,1.45);
+\foreach \x in {2,8.45}\draw[secondary,->] (\x,4.05)--(\x,2.73);
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Pick the five filled dots. Move right to change one choice in the
+top row, down to change one in the bottom row. Only the last half
+contains both ends of the single negative edge.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in thirteen plates}
+
+\plate{1}{FOUR STEPS}{A fourth trace comes in steps of 32}
+{Let $S$ be symmetric on $n=2d$ labels, zero on the diagonal and $\pm1$ elsewhere. Each reading is $\tr(S[Y]^4)$ for $|Y|=d$.}
+\begin{panel}
+\sub{Count the walks with four vertices}{visual proof}
+Each closed walk contributes its edge product. With a repeated
+opposite vertex, edges pair off. Inclusion and exclusion give
+$2d(d-1)^2-d(d-1)$ such walks, all positive.
+\begin{fig}
+\foreach \x/\p in {1.93/{1,2,3,4},6/{1,2,4,3},10.07/{1,3,2,4}}{
+ \begin{scope}[shift={(\x,3.07)}]
+ \coordinate (v1) at (-1,1);\coordinate (v2) at (1,1);
+ \coordinate (v3) at (1,-1);\coordinate (v4) at (-1,-1);
+ \def\prev{1}
+ \foreach \i [remember=\i as \last (initially 1)] in \p
+  \draw[solidline] (v\last)--(v\i);
+ \foreach \i in {1,...,4} \fill[ink] (v\i) circle(2.6pt);
+ \end{scope}}
+\draw[solidline] (.93,2.07)--(.93,4.07) (7,2.07)--(5,4.07) (9.07,2.07)--(9.07,4.07);
+\foreach \x/\l in {1.93/{1234},6/{1243},10.07/{1324}} \node at (\x,1.23) {$\l$};
+\node at (6,.38) {four starts and two directions each};
+\end{fig}
+\captionline{Label the corners clockwise from the upper left.
+Each of the six edges occurs twice across the three cycles.
+Unmarked crossings do not count as vertices.}
+\gap
+Their three products multiply to one. Each cycle is two triangles
+sharing a diagonal, whose edge cancels. Thus all cycles are positive
+exactly when all four triangle products agree. Call this
+\emph{aligned}. The three products sum to 3 if aligned and $-1$
+otherwise.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the aligned count}{exact example}
+Write $c(Y)$ for the number of aligned four-sets. Each alignment
+adds $8(3-(-1))=32$ to the walk count, so
+\[
+ T(Y)=d(d-1)(2d-3)-8\binom d4+32c(Y).
+\]
+\begin{fig}
+\foreach \i in {0,...,5}{
+ \draw[blue,line width=1pt] (1.11+1.94*\i,2.49)--++(0,.43);
+ \node[below] at (1.11+1.94*\i,2.35) {$\i$};
+ \pgfmathtruncatemacro{\v}{100+32*\i}
+ \node[above] at (1.11+1.94*\i,3.01) {$\v$};}
+\draw[solidline] (1.11,2.7)--(10.81,2.7);
+\node at (6,4.69) {trace at $d=5$};
+\node at (6,1.03) {aligned count};
+\draw[highlight] (4.99,2.7) circle(.32) (10.81,2.7) circle(.32);
+\end{fig}
+\captionline{Rounding grid, with no assertion that every mark
+occurs. The two rings give the cover readings.}
+\gap
+An all-positive half has count five and trace 260. A half with
+just one negative edge loses the three four-sets containing that
+edge. Its count is two and its trace 164. Subtract the known offset,
+divide by 32 and round. Any additive trace error of magnitude
+strictly below 16 preserves the count.
+\end{panel}
+\takeaway{We can read an integer from the trace. Only its parity will be needed.}
+
+\plate{2}{THE PARITY SIGNAL}{Why choose a half of size one modulo four?}
+{Write $S_{ij}=(-1)^{x_{ij}}$ off the diagonal. Work with bits from now on, so equal terms cancel in pairs.}
+\begin{panel}
+\sub{Make one star positive}{local argument}
+Switching at a vertex negates all its incident signs. Each closed
+walk enters and leaves it equally often, so its edge product
+does not change. Reversing every sign also preserves a fourth trace.
+\begin{fig}
+\coordinate (u1) at (1.66,1.04);\coordinate (u2) at (6,4.66);
+\coordinate (u3) at (10.34,1.04);\coordinate (u4) at (6,2.09);
+\draw[solidline] (u1)--(u2)--(u3)--cycle;
+\foreach \i in {1,2,3} {\draw[other] (u\i)--(u4);\fill[ink] (u\i) circle(2.6pt);}
+\fill[ink] (u4) circle(2.6pt);
+\node[below left] at (u1) {$1$};\node[above] at (u2) {$2$};
+\node[below right] at (u3) {$3$};\node[above right=2pt] at (u4) {$4$};
+\node[blue] at (3.18,2.98) {$a$};\node[blue] at (8.82,2.98) {$b$};
+\node[blue] at (6,.56) {$c$};
+\node[gold] at (5.6,3.44) {$0$};
+\node[gold] at (3.93,1.99) {$0$};
+\node[gold] at (8.07,1.99) {$0$};
+\end{fig}
+\captionline{Switch the neighbours of 4 as needed. Each outer bit
+is the original triangle parity, for example $a=x_{12}+x_{14}+x_{24}$.}
+\gap
+Alignment means $a=b=c$. Its indicator is
+$1+a+b+c+ab+bc+ca$. Expanding gives
+\[
+                1+\sum_e x_e+\sum_{e\sim f}x_e x_f ,
+\]
+with unordered pairs of distinct incident edges.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the copies before cancelling}{visual proof}
+Each outer bit occurs once linearly. Each star bit occurs twice
+and once squared, hence once after cancellation. Check the mixed
+terms by counting appearances in $ab,bc,ca$.
+\begin{fig}
+\foreach \y/\l/\n in {4.68/{two outer edges}/1,3.55/{two star edges}/3,2.42/{outer and star, incident}/1,1.29/{outer and star, disjoint}/2}{
+ \node[left] at (6,\y) {\l};
+ \foreach \j in {1,...,\n} \fill[blue] (6.17+.91*\j,\y) circle(3.1pt);
+ \pgfmathtruncatemacro{\b}{mod(\n,2)}
+ \node at (10.6,\y) {$\b$};}
+\node at (8.02,.44) {copies};\node at (10.6,.44) {bit};
+\end{fig}
+\captionline{An incident outer and star pair such as $12,14$
+appears only in $ac$. The disjoint pair $12,34$ appears in
+both $ab$ and $ac$.}
+\gap
+Now sum over four-sets inside $Y$. Each edge occurs
+$\binom{d-2}2$ times, each incident pair $d-3$ times.
+For $d\equiv1\pmod4$, $d\ge5$, these are odd and even.
+The bit below therefore counts negative edges modulo two.
+\end{panel}
+\takeaway{For $d\equiv1\pmod4$, read $f(Y)=c(Y)+\binom d4=\sum_{\{i,j\}\subset Y}x_{ij}$ in $\F_2$.}
+
+\plate{3}{FOUR HALVES}{Change two choices and add the four answers}
+{A perfect matching splits the labels into $d$ pairs. Choose one endpoint per pair. The resulting set always has the required size.}
+\begin{panel}
+\sub{Keep the other three choices fixed}{exact example}
+Label the two rows $a_1,\ldots,a_5$ and $b_1,\ldots,b_5$.
+Toggle $a_1$ against $a_2$ and $b_2$ against $b_3$.
+The only negative edge is $a_2 b_3$.
+\begin{fig}
+\pick{.87}{3.29}{0}{1}
+\pick{7.13}{3.29}{1}{1}
+\pick{.87}{.49}{0}{2}
+\pick{7.13}{.49}{1}{2}
+\foreach \x/\y/\l in {2.87/4.11/0,9.13/4.11/0,2.87/1.31/0,9.13/1.31/1}
+ \node[fill=white,inner sep=1.8pt] at (\x+.85,\y) {$\l$};
+\draw[secondary,->] (5.28,4.09)--(6.72,4.09) (5.28,1.29)--(6.72,1.29);
+\end{fig}
+\captionline{Each filled set includes $a_3,a_5,b_4$. The first
+three traces are 260. The last is 164. Plate 2 gives the printed
+bits, whose sum is one.}
+\gap
+An edge between fixed choices appears four times. An edge between
+a fixed and a toggled choice appears twice. The four edges joining
+the two toggled pairs each appear once. Their parity survives.
+\end{panel}\hfill
+\begin{panel}
+\sub{Toggle several pairs at once}{visual proof}
+Let $z_i$ select the second endpoint of pair $i$ when it is one.
+The incidence vector is $a+Pz$, where $a$ selects all first
+endpoints and $P_i=e_{u_i}+e_{v_i}$ is column $i$.
+Let $F(z)=f(Y)$ for this half $Y$ and $X$ the symmetric matrix
+of edge bits, with zero diagonal.
+\begin{fig}
+\foreach \x/\y/\l in {2.87/4.36/z,9.13/4.36/{z+s},2.87/1.04/{z+t},9.13/1.04/{z+s+t}}
+ \node at (\x,\y) {$F(\l)$};
+\draw[solidline,->] (3.92,4.36)--(7.86,4.36);
+\draw[solidline,->] (4.22,1.04)--(7.31,1.04);
+\draw[other,->] (2.87,3.87)--(2.87,1.52) (9.13,3.87)--(9.13,1.52);
+\node at (6,2.7) {$s^\top A t$};
+\node[blue] at (6,4.85) {$+s$}; \node[gold] at (2.29,2.7) {$+t$};
+\end{fig}
+\captionline{Add the four corners. In the monomial for edge
+$\{i,j\}$ the surviving factor is
+$(Ps)_i(Pt)_j+(Pt)_i(Ps)_j$. No base term remains.}
+\gap
+Sum these factors against $x_{ij}$ over unordered edges. The two
+terms give $(Ps)^\top X(Pt)$, even for overlapping directions.
+Thus $A=P^\top XP$ is symmetric with zero diagonal.
+\end{panel}
+\takeaway{A square of balanced readings gives a bilinear measurement independent of its starting corner.}
+
+\plate{4}{MATCHINGS ONE TO FOUR}{Tile the cross edges by adjacent rectangles}
+{Split the $2d$ labels into ordered rows $a_1,\ldots,a_d$ and $b_1,\ldots,b_d$. Take $d\equiv1\pmod4$, $d\ge5$.}
+\begin{panel}
+\sub{Two choices of path edges per row}{visual proof}
+For each row, pair consecutive vertices starting at odd indices
+or at even indices. Since $d$ is odd, each choice leaves exactly
+one endpoint of the path unused. Pair the two unused vertices.
+\begin{fig}
+\paths{.81}{3.74}{0}{0}
+\paths{7.19}{3.74}{0}{1}
+\paths{.81}{1.03}{1}{0}
+\paths{7.19}{1.03}{1}{1}
+\foreach \x/\y/\l in {2.81/3.08/{odd, odd},9.19/3.08/{odd, even},2.81/.37/{even, odd},9.19/.37/{even, even}}
+ \node at (\x,\y) {\l};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $d=5$ each matching contains four solid pairs and one dashed
+join. The upper right is the matching on the cover.}
+\gap
+Given any consecutive pair $a_i,a_{i+1}$ and any consecutive pair
+$b_j,b_{j+1}$, choose the two start parities of $i,j$. Exactly
+one of these four matchings contains both pairs.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read an adjacent square}{exact example}
+Put $C_{ij}=x_{a_i b_j}$. Plate 3 applied to the two indicated
+pairs gives the sum of the four corners of the square below.
+\begin{fig}
+\rectanglebits
+\draw[solidline] (3.48,4.53) rectangle (4.70,3.64);
+\foreach \x/\y in {3.48/4.53,4.70/4.53,3.48/3.64}
+ \fill[blue] (\x,\y) circle(2.9pt);
+\fill[red] (4.70,3.64) circle(3.4pt);
+\node[red] at (9.5,3.66) {one negative edge};
+\draw[red,->] (8.02,3.64)--(4.98,3.64);
+\node at (9.56,2.15) {$D_{12}=1$};
+\end{fig}
+\captionline{Here the four selected entries are $C_{12},C_{13},
+C_{22},C_{23}$. Only $C_{23}$ is one. Dots indicate edge positions.}
+\gap
+Write $D_{ij}$ for the sum at start $(i,j)$. This single negative
+edge occurs in four adjacent squares with starts in
+$\{1,2\}\times\{2,3\}$. Each comes from a different matching.
+In general these four matchings give all $(d-1)^2$ adjacent sums.
+\end{panel}
+\takeaway{Four matchings give every adjacent rectangle sum, even when the paths have thousands of edges.}
+
+\plate{5}{THE INVISIBLE DIFFERENCE}{What remains after all adjacent sums agree?}
+{Compare two signings with identical matching matrices $A$. From here through plate 6, $X$ and its cross block $C$ denote their bitwise difference.}
+\begin{panel}
+\sub{Cancel every interior entry}{visual proof}
+All adjacent rectangle sums of $C$ vanish. Add the sums with
+row starts $1,\ldots,i-1$ and column starts $1,\ldots,j-1$.
+\begin{fig}
+\foreach \x in {0,...,3}\foreach \y in {0,...,2}
+ \draw[blue!66,line width=.8pt] (1.22+1.59*\x,1.08+1.08*\y) rectangle ++(1.59,1.08);
+\foreach \x in {0,...,4}\foreach \y in {0,...,3}{
+ \pgfmathtruncatemacro{\v}{(1+(\x>0)*(\x<4))*(1+(\y>0)*(\y<3))}
+ \node[fill=white,inner sep=1pt] at (1.22+1.59*\x,1.08+1.08*\y) {$\v$};}
+\foreach \x in {1.22,7.58}\foreach \y in {1.08,4.32}
+ \draw[highlight] (\x,\y) circle(.255);
+\node at (9.91,3.51) {copies};
+\node at (9.91,2.64) {per entry};
+\node[red] at (9.91,1.43) {odd};
+\end{fig}
+\captionline{The counts shown for $i=4$, $j=5$ are local.
+Four cells meet at every interior entry and two meet on each open
+side. Only the corners occur once, whatever the rectangle size.}
+\gap
+Thus $C_{11}+C_{1j}+C_{i1}+C_{ij}=0$. In particular
+\[
+                    C_{ij}=C_{i1}+C_{1j}+C_{11}.
+\]
+The formula also holds on the first row and first column.
+\end{panel}\hfill
+\begin{panel}
+\sub{Switch those corners away}{visual proof}
+Switch at $a_i$ by bit $C_{i1}$ and at $b_j$ by bit
+$C_{1j}+C_{11}$. A bit of one means switch the vertex.
+The added row and column bits cancel every $C_{ij}$.
+\begin{fig}
+\foreach \x in {1.07,7.21}{
+ \draw[secondary] (\x,.79) rectangle ++(3.76,3.76);
+ \draw[secondary] (\x+1.88,.79)--++(0,3.76) (\x,2.67)--++(3.76,0);}
+\foreach \x/\y/\l in {2.01/3.61/{*},3.89/1.73/{*},3.89/3.61/C,2.01/1.73/{C^\top},8.15/3.61/U,10.03/1.73/V,10.03/3.61/0,8.15/1.73/0}
+ \node at (\x,\y) {$\l$};
+\draw[solidline,->] (5.12,2.67)--(6.92,2.67);
+\node at (6.02,3.18) {switch};
+\draw[highlight] (9.09,2.67) rectangle ++(1.88,1.88) (7.21,.79) rectangle ++(1.88,1.88);
+\end{fig}
+\captionline{The internal blocks may change. Call their new values
+$U,V$. Only the cross blocks are forced to zero so far.}
+\gap
+A switch vector $h$ adds $h\one^\top+\one h^\top$ to $X$.
+Each matching column has two ones, so $\one^\top P=0$.
+Multiplication by $P^\top$ and $P$ kills this addition on
+every matching.
+\end{panel}
+\takeaway{The first four matchings let us assume the difference is entirely inside the two groups.}
+
+\plate{6}{MATCHINGS FIVE TO SEVEN}{One swap breaks the symmetry of a cycle}
+{Use all pairs $a_i b_{\pi(i)}$. With the cross block cleared, zero restriction says $U_{ij}=V_{\pi(i)\pi(j)}$.}
+\begin{panel}
+\sub{Three ways to join the two rows}{visual proof}
+Use the identity, the cycle $\rho=(1\,2\,\dots\,d)$ and the
+swap $\sigma=(1\,2)$. The identity gives $U=V$.
+\begin{fig}
+\foreach \x/\t in {.49/identity,4.47/cycle,8.45/swap}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \j in {0,...,4} {
+  \fill[ink] (.77*\j,3.94) circle(2.45pt) (.77*\j,1.73) circle(2.45pt);
+  \pgfmathtruncatemacro{\v}{\j+1}
+  \node[above] at (.77*\j,4.05) {$\v$};}
+ \node at (1.54,.79) {\t};
+ \end{scope}}
+\foreach \j in {0,...,4} \draw[blue,thick] (.49+.77*\j,3.82)--++(0,-1.97);
+\foreach \j in {0,...,3} \draw[blue,thick] (4.47+.77*\j,3.82)--++(.77,-1.97);
+\draw[red,dashed,thick] (7.55,3.82)--(4.47,1.85);
+\draw[highlight] (8.45,3.82)--(9.22,1.85) (9.22,3.82)--(8.45,1.85);
+\foreach \j in {2,3,4} \draw[blue,thick] (8.45+.77*\j,3.82)--++(0,-1.97);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $d=5$ both rows are ordered from 1 to 5. The dashed join
+wraps 5 to 1. The swap exchanges only the first two partners.}
+\gap
+The common matrix is invariant under $\rho$ and $\sigma$.
+The conjugates $\rho^k\sigma\rho^{-k}$ include every consecutive
+swap. These generate all permutations, which move any unordered
+pair to any other. Every off-diagonal entry is the same bit.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try two identical pentagons}{exact example}
+Set both internal matrices to the edge bits of the same five-cycle.
+The identity and cycle tests vanish. Compare the entries indexed
+by 1 and 3 under the swap.
+\begin{fig}
+\foreach \x in {3.03,8.97}{
+ \begin{scope}[shift={(\x,2.69)}]
+ \foreach \j in {1,...,5}{
+  \coordinate (p\j) at ({90-72*(\j-1)}:1.69);
+  \node at ({90-72*(\j-1)}:2.14) {$\j$};}
+ \draw[blue,line width=1pt] (p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+ \foreach \j in {1,...,5} \fill[ink] (p\j) circle(2.45pt);
+ \end{scope}}
+\draw[red,dashed,line width=1.15pt] (3.03,4.38)--(4.023,1.323);
+\draw[highlight,line width=2.15pt] (p2)--(p3);
+\node at (3.03,2.51) {$0$};
+\node at (8.97,2.51) {$1$};
+\end{fig}
+\captionline{The dashed chord $13$ is absent. The edge $23$
+is present. The swap therefore gives $U_{13}+V_{23}=1$.}
+\gap
+In general, if the surviving constant bit is one, reverse all
+signs and switch the first group to clear the difference.
+Reversal adds $\one\one^\top+I$. Its restriction is zero since
+$P^\top P=0$ for disjoint even pairs and $\one^\top P=0$.
+\end{panel}
+\takeaway{Exactly the switches and a global reversal are invisible to these seven matching matrices.}
+
+\plate{7}{CLEAN RECOVERY}{Seven matchings give a quadratic list}
+{We return to the unknown edge bits $X$. The half-size is $d\equiv1\pmod4$, $d\ge5$. Every query is chosen before seeing any reply.}
+\begin{panel}
+\sub{Solve for any representative}{visual proof}
+For each matching use base zero and two distinct coordinate
+directions. They give one off-diagonal entry of $A=P^\top X P$.
+\begin{fig}
+\foreach \i in {1,...,5}\foreach \j in {1,...,5}{
+ \ifnum\i<\j \fill[blue] (.64+.82*\j,5.05-.82*\i) circle(3pt);
+ \else\ifnum\i=\j \node at (.64+.82*\j,5.05-.82*\i) {$0$};
+ \else \draw[secondary] (.64+.82*\j,5.05-.82*\i) circle(2.15pt);\fi\fi}
+\node at (8.35,3.67) {10 entries per matching};
+\node at (8.35,2.64) {70 binary equations};
+\node at (8.35,1.61) {45 unknown edges};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At order ten use the filled upper triangle. Entries below it
+are copies. The diagonal is known. The equations may be dependent.}
+\gap
+Use at most $28\binom d2$ halves and ask a repeated half only once.
+Solve the binary linear equations for the edge bits by elimination.
+Plate 6 ensures any solution differs from the original only by
+the allowed changes. Both preserve the original traces.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why protect the measurements?}{local argument}
+There are $2^{\binom n2}$ signings and at most $2^n$ in an orbit.
+Indeed complementary switch sets act identically and reversal
+adds at most one bit. A design keeping one bit per answer thus
+needs at least $\binom n2-n$ answers.
+\begin{fig}
+\foreach \j in {0,...,4}{
+ \draw[blue] (1.44,2.67)--(6.34,4.61-.97*\j);
+ \fill[blue] (6.34,4.61-.97*\j) circle(2.5pt);}
+\fill[red] (1.44,2.67) circle(3.4pt);
+\node at (2.09,1.31) {one base};
+\node[right] at (6.74,2.67) {many affected entries};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Every coordinate square at base zero uses $F(0)$. One false
+bit flips all its computed entries. Five dependencies are drawn.}
+\gap
+A full integer count has up to $1+\binom d4$ values. This counting
+argument then gives only $\Omega(n^2/\log n)$. For the bit method,
+we now protect the same quadratic order against arbitrary bad replies.
+\end{panel}
+\takeaway{To contain damage we need two things, redundant equations and fresh halves for each square.}
+
+\plate{8}{A BINARY CODE}{A spoiled symbol costs many bit errors}
+{We need a binary linear encoder $G$ taking $d$ bits to $N=O(d)$ bits. Its decoder must recover from fewer than $N/64$ bit errors.}
+\begin{panel}
+\sub{Build a block for each field value}{local argument}
+Set $k=\lceil\log_2(2d)\rceil$, $h=\lceil d/k\rceil$ and $L=16k$.
+Pad to $hk$ bits. Use the $h$ symbols in $\mathbb F_{2^k}$ as
+coefficients of $p$ of degree below $h$. Evaluate at $2h$
+distinct points and encode each value by $L$ bits.
+\begin{fig}
+\foreach \j in {0,...,7}{
+ \draw[blue] (.58+1.37*\j,2.23) rectangle (1.73+1.37*\j,3.38);
+ \node at (1.155+1.37*\j,2.806) {$\number\numexpr\j+1\relax$};}
+\draw[red,line width=1.4pt] (3.32,2.23)--(4.47,3.38);
+\node at (6,4.4) {8 evaluations of a cubic or lower};
+\node at (6,1.22) {96 bits per block \quad 768 bits in all};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $d=21$, $k=6$, $h=4$. A block code of distance 12 or more
+needs at least six flips for a nearest-word mistake. Eleven flips
+can spoil at most one block.}
+\gap
+Grow a binary linear code by choosing each new basis vector
+outside radius $L/8-1$ about every vector in the current span.
+Each ball contains at most $7^{L/8}(1+1/7)^L<2^{3L/4}$ words
+by the binomial formula. Even $2^k$ balls leave room, so each new
+coset has minimum weight at least $L/8$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover the polynomial}{visual proof}
+Write $N=2hL$. Break nearest-word ties in a fixed order. A nearest-word error costs at least $L/16$ flips.
+Fewer than $N/64$ flips spoil fewer than $h/2$ evaluations.
+For decoded symbols $y_i$ at $t_i$, take $e=\lfloor h/2\rfloor$.
+Use Berlekamp--Welch. Solve for monic $E$ of degree $e$ and $\deg Q<h+e$ with
+$Q(t_i)=E(t_i)y_i$.
+\begin{fig}
+\node at (6,4.56) {Values of $Q-Ep$};
+\draw[quiet,thick] (.58,2.92)--(11.32,2.92);
+\foreach \j in {0,1,3,4,5,6,7}{
+ \fill[blue] (1.155+1.37*\j,2.92) circle(3.2pt);}
+\node[red,fill=white] at (3.895,2.92) {?};
+\node at (6,1.42) {7 forced roots \qquad degree at most 5};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For the block pattern at left, each correct evaluation forces
+a root. The unknown value at the third point must also vanish.}
+\gap
+A solution exists. Take $E$ vanishing on every error, pad its
+degree and put $Q=Ep$. For any solution there are at least
+$2h-e\ge h+e$ forced roots. Hence $Q=Ep$ and division gives $p$.
+Use a fixed default if decoding fails.
+\gap
+Field existence is standard. Trial division for an irreducible
+polynomial of degree $k$ and exhaustive block searches over at
+most $2^L$ words cost polynomial time in $d$.
+\end{panel}
+\takeaway{The same encoder can now protect the two directions of a square separately.}
+
+\plate{9}{TWO DIRECTIONS}{Give every coded entry its own four halves}
+{For each matching use all ordered pairs of rows $s^\top,t^\top$ of $G$ as directions. Plate 3 returns $s^\top A t$ at any base.}
+\begin{panel}
+\sub{Decode across, then down}{visual proof}
+The $N$ by $N$ array should be $GAG^\top$. First decode each row
+to $d$ bits. Where fewer than $N/64$ entries were damaged, the row
+now agrees with $GA$.
+\begin{fig}
+\foreach \x/\w/\h/\lab in {0/8/8/{GAG^\top},4.75/4/8/{GA},8.26/4/4/{A}}{
+ \foreach \j in {1,...,\w}\foreach \i in {1,...,\h}
+ \draw[secondary] (.36+.41*\j+\x,4.69-.41*\i) rectangle ++(.41,.41);
+ \node at (.77+.205*\w+\x,.76) {$\lab$};}
+\foreach \j/\i in {1/2,4/3,7/8,1/5,2/5,3/5,4/5,6/5,8/5,6/7}{
+ \fill[red] (.565+.41*\j,4.895-.41*\i) circle(2.25pt);}
+\draw[red,line width=1.4pt] (5.52,2.64) rectangle ++(1.64,.41);
+\foreach \j in {0,...,3} \fill[red] (5.725+.41*\j,2.845) circle(2.25pt);
+\draw[blue,thick,->] (4.28,3.07)--(5.26,3.07);
+\draw[blue,thick,->] (7.4,3.07)--(8.76,3.07);
+\node at (9.85,2) {exact};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Dots mark damage. Assume rows with one dot decode correctly.
+Only row five may then be wrong, so each column has at most one
+error. Grid sizes omit the code rates.}
+\gap
+Each unreliable row costs at least $N/64$ errors. With fewer
+than $N^2/4096$ damaged entries there are fewer than $N/64$
+unreliable rows. Each column now decodes exactly to the
+corresponding column of $A$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move the base before asking}{visual proof}
+Zero or equal directions give a known zero since $A$ is alternating.
+Otherwise all four offsets are distinct. A previously used half,
+even from another matching, can occur at most once in this cube.
+\begin{fig}
+\node at (6,4.57) {Used half at $00000$};
+\foreach \x/\y/\lab in {3/3.24/00000,9/3.24/10000,3/1.19/00100,9/1.19/10100}{
+ \node[draw=red,inner sep=4pt] at (\x,\y) {\texttt{\lab}};}
+\draw[blue] (4,3.24)--(8,3.24) node[midway,above] {$+s$};
+\draw[blue] (4,1.19)--(8,1.19) node[midway,below] {$+s$};
+\foreach \x in {3,9} \draw[blue] (\x,2.81)--(\x,1.62) node[midway,right] {$+t$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $s=10000$ and $t=00100$, each boxed base uses the old half
+at one corner. This local exclusion works at any dimension.}
+\gap
+Each old half forbids at most four bases, by adding each offset
+to its cube location. At most $7\cdot4N^2=28N^2$ halves are used.
+When $2^d>112N^2$, trying $112N^2+1$ distinct bases per square
+therefore suffices. All choices precede the answers.
+\end{panel}
+\takeaway{With fresh halves throughout the list, each arbitrary reply can damage at most one coded entry.}
+
+\plate{10}{THE ERROR BUDGET}{Let every bad answer hit one matching}
+{Use distinct labelled halves. Outside the arbitrary errors, require absolute trace error strictly below 16 on each reading.}
+\begin{panel}
+\sub{A bound on the whole list}{visual proof}
+Suppose $2^d>112N^2$. Among $m\le28N^2$ readings let the
+number $B$ of arbitrary replies satisfy
+\[
+ B<\frac{m}{28\cdot4096}\ \le\ \frac{N^2}{4096}.
+\]
+\begin{fig}
+\foreach \j in {1,...,7}{
+ \draw[blue] (.1+1.46*\j,1.46) rectangle ++(.78,2.72);
+ \node at (.49+1.46*\j,.88) {$\j$};}
+\fill[red] (4.48,1.46) rectangle ++(.78,2);
+\draw[secondary,dashed,thick] (.9,4.18)--(11.53,4.18);
+\node at (6,4.87) {$N^2/4096$ damaged entries};
+\node[white] at (4.87,2.42) {$B$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Even if matching 3 absorbs every error, its damage stays strictly
+below the decoding threshold. Heights illustrate the bound.}
+\gap
+Plate 1 rounds every remaining reply correctly. Plate 9 then gives
+all seven restrictions. Solve as on plate 7. The design and decoding
+are deterministic and polynomial in $n$, with input reading and
+rounding charged separately.
+\end{panel}\hfill
+\begin{panel}
+\sub{When the cube is too small}{local argument}
+If $2^d\le112N^2$, use the distinct clean list of plate 7.
+Since $k\le d$ we have $N=32hk\le64d$. At $d=64$ already
+$2^{64}>112\cdot64^2\cdot64^2$, and $2^d/d^2$ increases for
+$d\ge5$. Thus this branch has $d<64$.
+\begin{fig}
+\node at (6,4.34) {At order ten};
+\node at (6,3.09) {$m\le28\binom52=280$};
+\draw[blue,thick,->] (6,2.56)--(6,1.81);
+\node at (6,1.13) {$B<280/(28\cdot4096)<1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The ten-vertex guarantee allows no arbitrary errors. The strict
+16-unit rounding margin still applies to every trace.}
+\gap
+Throughout this branch $m<28\cdot64^2$. The same fraction
+therefore forces $B=0$, as required for the clean decoder.
+\gap
+For other half-sizes plate 2 loses the parity identity used here.
+Recovery from the full integer readings there remains a separate
+question.
+\end{panel}
+\takeaway{For $n=2d$, $d\ge5$, $d\equiv1\pmod4$, $O(n^2)$ chosen halves recover the signing up to switching and reversal.}
+\input{basis}
+\input{checks}
+\input{extension}
+\end{document}
