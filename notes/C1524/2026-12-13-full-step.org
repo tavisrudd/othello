@@ -21,8 +21,11 @@ This is an exact-real arithmetic result allowing logarithms and
 exponentials. The scalar search has a finite tolerance version.
 There is no uniform word-size, runtime or general boundary claim.
 For equality targets the update is the [[file:comparison.org][prior simultaneous odds rule]]
-without additional rescaling. Do not claim the equality iteration.
-The box formula, rate and their prior status require comparison.
+of Aubry Algorithm 15 line 41, excluding its separate probability
+rescaling. Do not claim the equality iteration.
+Credit the dense asymptotic estimate to the [[file:2026-12-13-odds-sources.org][published expansion]]
+via its order-two term. See the [[file:2026-12-13-variance.org][explicit finite bounds]] for unequal
+odds and the three-pass example. Priority remains open.
 The [[file:split.org][unbounded one-step KL ratio]] for the full step does not
 contradict contraction in a different metric. The two-item cycle
 is real. At n=2 project the first inclusion probability onto
@@ -253,5 +256,5 @@ bounds and arbitrary base spread. For the [[file:2026-12-13-slow.org][cyclic bar
 correction start β₀=θ has initial oscillation error at most
 δ+ε, independent of n. The identical proof uses R=exp(B+δ+ε+1).
 Thus the bounded pass count holds on that family at equal start
-and equal dual tolerance. Finite constants, numerical robustness, prior rate
-theorems and end-to-end timing remain open.
+and equal dual tolerance. See the [[file:2026-12-13-variance.org][finite error bounds]] for
+a sharper sparse regime. Priority and end-to-end timing remain open.

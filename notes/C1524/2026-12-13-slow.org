@@ -14,8 +14,9 @@ with zero correction, the [[file:2026-12-13-box.org][exact cyclic solver]] needs
 Each sweep visits every coordinate exactly once. Permutations
 may adapt to the entire history, even during a sweep. In particular this applies
 to the stated dual tolerance τ=η²/(32 n² T⁴), of order n^(−8).
-The simultaneous method with the same start takes O(log n)
+The simultaneous half step with the same start takes O(log n)
 marginal passes, including the [[file:projection.org::*Finite bisection and an externally checkable stopping rule][finite scalar tolerance]].
+The [[file:2026-12-13-full-step.org][full odds step]] needs O(1) passes from that same bounded start.
 
 These are pass counts for the same objective accuracy. A sweep
 and a simultaneous pass both admit O(nm) recurrence work, with an

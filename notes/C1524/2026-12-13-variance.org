@@ -6,21 +6,25 @@
 :ADDED: [2026-12-13 Sun 10:36]
 :END:
 
-Use the [[file:2026-12-13-full-step.org][full odds step]] and write D=Σ x_i(1−x_i) for the sum
+Use the [[file:2026-12-13-full-step.org][full odds step]] on a feasible box
+0<l_i≤u_i<1 with Σl_i≤m≤Σu_i and 0<m<n. Let Δ=G−min G for the
+[[file:projection.org][box dual]]. Write D=Σ x_i(1−x_i) for the sum
 of marginal variances under the fixed-size law at β. This is
 not the variance of the number selected, which is zero. For D>2
 we have
 \[
  \operatorname{osc} F(\beta)\le 1/(D-2),\qquad
  \operatorname{osc}\partial_b F(\beta)
-           \le (\sqrt{8}+1/4)/(D-2),\quad b\in[0,1]^n.
+           \le (\sqrt{5}+1/4)/(D-2),\quad b\in[0,1]^n.
 \]
 No bound on the ratio of the weights occurs in these inequalities.
 At the solution write D*. A priori use any lower bound obtained
 from the box, for example D*≥m(1−max u_i). More strongly minimize
 the sum of the affine chords of x(1−x) on the given intervals
 subject to the box and sum by sorted fill. These estimates use
-the actual fixed-size marginals throughout.
+the actual fixed-size marginals throughout. The [[file:2026-12-13-odds-sources.org][rejective-sampling comparison]]
+traces the asymptotic route via Boistard, Lopuhaä and Ruiz-Gazen.
+Here we need explicit constants for a finite workload.
 
 * Two deletions cost at most one unit
 :PROPERTIES:
@@ -73,15 +77,15 @@ upper bound. For any integer a≥0,
 \]
 Integrate Et^A against (1−t) and 3(1−t)²/2 respectively,
 extending the exponential bound to the whole positive half-line
-in the variable 1−t. The second moment is at most 1/V²+6/V³.
-Subtracting 1/(V+1)² leaves variance at most 8/V³.
+in the variable 1−t. The second moment is at most 1/V²+3/V³.
+Subtracting 1/(V+1)² leaves variance at most 5/V³.
 
 For direction b in the unit cube the derivative of H is the
 covariance of 1/(A+1) with b·(X+Y) on the remaining items.
 The covariance of X is a Laplacian. Its quadratic form on b
 is bounded by the sum of its edge weights V/2, since squared
 differences are at most one. Thus the score variance for both
-sets is at most V, and |∂_b H|≤√8/V.
+sets is at most V, and |∂_b H|≤√5/V.
 
 * The two field estimates
 :PROPERTIES:
@@ -106,6 +110,57 @@ derivatives divided by 1−Hq_j belong to the same interval
 Their difference costs at most 1/[4(1−H)] before multiplying
 by H. Together the two contributions give the claimed bound.
 
+** Sparse selections gain another factor
+:PROPERTIES:
+:ID: org:01a2707d-ee4a-77be-a24c-f4ce8f17718d
+:ADDED: [2026-12-13 Sun 10:40]
+:END:
+Let P=max x_j. For j=i,k the quantity 1−q_j is the conditional
+inclusion probability of j given that the other item was selected.
+Negative covariance bounds it by P. Thus |q_i−q_k|≤P and in
+the derivative estimate we can replace 1/4 by P. The derivative
+of q/(1−Hq) in q is at most 1/(1−H)². Consequently
+\[
+ \operatorname{osc} F\le\frac{PH}{1-H},\qquad
+ \operatorname{osc}\partial_b F\le
+   P\left(\frac{\sqrt5}{V(1-H)^2}+\frac H{1-H}\right)
+\]
+where each right side is evaluated for a pair attaining the
+respective oscillation. For D>2 these bounds are at most
+\[
+ \frac{P}{D-2},\qquad
+ \frac{P}{D-2}\left(\sqrt5\,\frac{D-1}{D-2}+1\right).
+\]
+The first pair of bounds only requires V>0 and 2≤m≤n−2.
+Indeed the reciprocal argument never needed V>1 before the
+substitution H≤1/V. Keep H≤(1−exp(−V))/V when V is small.
+
+** A one-sided sufficient condition
+:PROPERTIES:
+:ID: org:01a2707d-ee4a-77be-a24c-f4cdeb7f9a80
+:ADDED: [2026-12-13 Sun 10:40]
+:END:
+Suppose m≤n/2, P*≤C m/n and D*≥c m with C,c fixed positive.
+There is no lower bound on individual inclusion rates beyond
+positivity. At the optimum and throughout E=osc(β−β*)≤1,
+P≤eP* and D≥D*/e by the logit estimate below. When D≥4 the
+preceding bounds give O(1/n) for both oscillations. Otherwise
+m is bounded and P=O(1/n). For m≥2 and sufficiently large n,
+V≥D−1≥m(1−P)−1≥1/2. The integral bound on H then stays
+uniformly below one, giving the same conclusion. For m=1,
+F_i is the log total weight plus log(1−x_i). The derivative
+of the latter is −x_i(b_i−Σx_j b_j)/(1−x_i), again sufficient.
+Complement the law for the analogous omission condition.
+
+Hence at uniform initialization the first field error is O(1/n)
+and subsequent local contraction is O(1/n) by integration. The
+gap argument below gives bounded passes for fixed polynomial
+accuracy with sufficiently small errors. This includes boxes
+with u_i≤min(C m/n,1−c) and arbitrarily small positive floors.
+It also recovers the bounded logit spread result since in that
+case rates differ by factors at most exp(B) and at least one
+rate is ≤1/2, giving a uniform upper bound away from one.
+
 * Inexact fields and scalar solve
 :PROPERTIES:
 :ID: org:01a27079-f9b8-70b3-8efd-7fca7a6cef58
@@ -115,11 +170,16 @@ by H. Together the two contributions give the claimed bound.
 Take an estimated field with error oscillation ≤ξ from the true
 F(β). The chosen scalar may be within ζ of any exact root for
 this estimated field. Apply the clipping formula with these
-values. Assume exact final clipping. Denote E=osc(β−β*) and
-J=osc(F(β)−F(β*)). Then
+values. Allow an additional score error at most ρ per item after
+clipping, preserving each correction's sign and keeping zeros
+exactly zero. Equivalently for this proof it suffices that the
+same z minimizes the rounded correction over the box. Denote E=osc(β−β*) and
+J=osc(F(β)−F(β*)). Put
+U=J+ξ+ζ+2ρ, s=min(m,n−m), and
+\(L=\sum_i\max_{l_i\le t\le u_i}t(1-t)\). Then
 \[
- E_{\rm new}\le J+\xi+\zeta,\qquad
- \Delta_{\rm new}\le n(J+\xi+\zeta)^2/2.
+ E_{\rm new}\le U,\qquad
+ \Delta_{\rm new}\le (s+L)U^2/4.
 \]
 To verify alignment even on plateaus, start with the estimated
 exact root. Holding its adjusted logits fixed, vary the scalar
@@ -130,16 +190,28 @@ and gives another optimum by a common shift. The resulting field
 difference straddles zero and has oscillation ≤J+ξ. Each score
 difference after clipping lies between zero and its field
 difference. Perturbing the scalar changes all scores weakly in
-one direction by at most ζ, giving the first bound. Relative
-to the aligned optimum the sup norm is at most J+ξ+ζ and the
-auxiliary rates differ from x* by at most one fourth that much.
+one direction by at most ζ. Rounding adds at most 2ρ to the
+oscillation, giving the first bound.
 
-Even when the approximate auxiliary vector z fails to sum to m,
-it minimizes the new correction v' dotted into the entire box.
-Also v*·(x*−z)≤0 at the aligned optimum. Thus the gap's slack
-v'·(x*−z) is at most (v'−v*)·(x*−z). The same covariance norm
-bound as for the exact step proves the second inequality. This
-does not certify rounding that breaks the clipping signs.
+With the actual scalar let δ_i denote the shifted field change
+relative to the aligned optimum. Thus |δ_i|≤J+ξ+ζ. Before final
+rounding the score change and the negative change of logit z_i
+from logit x*_i have the same weak sign and sum to δ_i, by
+the two equivalent clipping formulas. For the rounded score
+difference d_i this yields
+\[
+ |d_i|+|\operatorname{logit}z_i-\operatorname{logit}x_i^*|\le U.
+\]
+Even when z fails to sum to m, it minimizes the rounded v' dotted
+into the entire box. Also v*·(x*−z)≤0 at the aligned optimum.
+Hence the slack v'·(x*−z) is at most d·(x*−z). The logistic
+derivative on each interval is at most its contribution to L.
+The product of two nonnegative numbers of sum at most U is at
+most U²/4. Thus the slack costs at most LU²/4. Along the segment
+between scores the covariance Laplacian has total edge weight at
+most s/2 since Σx_i(1−x_i)≤s. Its quadratic form on d is at
+most sU²/2 by the first bound. Integration with weight 1−t
+charges at most sU²/4 for joint KL, proving the gap estimate.
 
 From β=0 the first J is at most 1/(D*−2) since F(0) is constant.
 Subsequently along the segment to the optimum every logit changes
@@ -147,13 +219,13 @@ by at most E from its optimal value, by the averaging derivative
 of F. Binary log variance is one-Lipschitz in the logit, hence
 D≥exp(−E)D* throughout. Integration therefore gives
 \[
-        J\le\frac{(\sqrt8+1/4)E}{e^{-E}D^*-2}
+        J\le\frac{(\sqrt5+1/4)E}{e^{-E}D^*-2}
 \]
 when the denominator is positive. This also yields bounded passes
 for every fixed polynomial accuracy when D* grows at least as a
 positive power of n and field and scalar errors are small enough.
 
-* Six passes for a proposed retrieval audit
+* Three passes for a proposed retrieval audit
 :PROPERTIES:
 :ID: org:01a27079-f9b8-70b3-8efd-7fc95f35e834
 :ADDED: [2026-12-13 Sun 10:36]
@@ -168,19 +240,56 @@ Bernoulli model in Ergodis C1675. The earlier [[file:../C1480/release.org::*Exac
 allows repeated collections and has a different law.
 
 Here D*≥64(1−1/32)=62. Begin at uniform scores. Allow
-ξ+ζ≤10^(−8) per pass in the preceding model. The first
-oscillation bound is 1/60+10^(−8)<1/50. On E≤1/50 the
-multiplier is at most 1/18, using exp(−1/50)≥49/50 and
-√8+1/4<3.08. This preserves the region. At pass six the
-quantity J+ξ+ζ in the gap estimate is at most
+ξ+ζ+2ρ≤10^(−8) per pass in the preceding model. The first
+envelope is at most 1/1920+10^(−8)<1/1000 by P*≤1/32.
+On E≤1/1000 the segment has D≥62·999/1000 and
+P≤1000/(999·32). Thus D−2>59, P<1/31 and the derivative
+multiplier is below (2.24·60/59+1)/(31·59)<1/500.
+This preserves the region. At pass three
 \[
-       \frac{1}{60\cdot18^5}+\frac{18}{17}10^{-8}<2\cdot10^{-8}.
+ U\le\frac{1}{1920\cdot500^2}+\frac{500}{499}10^{-8}<1.3\cdot10^{-8}.
 \]
-Thus the dual gap is below 4096(2·10^(−8))²/2 < 10^(−12).
-This is a sufficient pass count, not a lower bound or a timing.
-It certifies joint KL from the optimum, not exact satisfaction
-of each rate constraint by the final law. For example Pinsker
-bounds any marginal error by √(10^(−12)/2).
+Since L≤Σu_i=128 and s=64, the dual gap is below
+48(1.3·10^(−8))² < 10^(−12). The actual logit error is at most U
+by the averaging derivative of F. Thus each achieved rate differs
+from the optimum by at most (exp(U)−1)/32 < 5·10^(−10), since
+log sigmoid is one-Lipschitz. This is joint KL and marginal
+accuracy, without a guarantee of exact feasibility or a timing.
+
+** Precision contract for Opus
+:PROPERTIES:
+:ID: org:01a2707d-1f75-702f-a8fd-2b30bcad8cdb
+:ADDED: [2026-12-13 Sun 10:39]
+:END:
+Use a common scale for weights and track exponents to avoid
+overflow and underflow. Suppose each supplied weight differs
+from its intended value by a factor in exp(±γ), and each positive
+addition or multiplication incurs a factor in exp(±ε). Preserve
+structural zeros. In a positive prefix or suffix recurrence of
+length t the degree-j coefficient has log error ≤jγ+2tε.
+Induct on t, since the sum inherits the worse relative error
+before rounding. A dot product of the two tables excluding i
+adds at most (m+1)ε for products and sequential summation.
+If extracting each log ratio incurs additional absolute error
+at most a, including subtraction and scale recovery, then
+\[
+ \xi\le 2[(2m-1)\gamma+2(2(n-1)+m+1)\epsilon+a].
+\]
+The factor two converts a sup bound to oscillation. A common
+weight scaling has no effect there. For γ,ε≤2^(−52) and a≤10^(−10)
+this gives ξ<3·10^(−10). This conditional calculation assumes
+accurate input conversion and logs. It does not certify a library.
+
+For example reserve ζ=5·10^(−9) and ρ=2·10^(−9). Certify the
+clipped sum at c−ζ is ≥m and at c+ζ is ≤m for the estimated
+field. A small residual alone need not certify distance near a
+plateau. Use directed enclosures, exact endpoint sums for a
+fully clipped plateau and higher precision when undecided.
+Check the correction signs and score error as well. If any
+check fails, withhold the three-pass certificate. Charge these
+checks, scalar reductions, prefix and suffix traffic and all
+fallbacks to the live run. Batch independent audits for SIMD.
+Report single-instance latency separately from throughput.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -188,9 +297,11 @@ bounds any marginal error by √(10^(−12)/2).
 :ADDED: [2026-12-13 Sun 10:36]
 :END:
 
-Uncertainty after two deletions and the Laplace transform of
-a two-set difference suffice. The explicit estimate is strongest
-when many slots remain uncertain. The complementary bounded-ratio
-proof handles small m. No lower bound on the precision achieved
-by a particular floating implementation is assumed. Compare the
-published rejective-sampling estimates before a priority claim.
+The first review tightened the reciprocal integral. The sharper
+gain comes from conditioning on one selection. It controls both
+the first error and every later derivative by the maximum rate,
+even when some targets are arbitrarily rare. This settles a
+one-sided sparse regime beyond the bounded-ratio proof. The
+[[file:2026-12-13-odds-sources.org][asymptotic comparison]] deserves credit. Neither necessity of
+three passes nor machine accuracy has been established. Opus
+owns the measured comparison. Priority remains open.
