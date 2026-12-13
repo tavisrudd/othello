@@ -1,0 +1,130 @@
+#+title: Fable referee report on Six memories and one late token
+#+date: 2026-12-13
+
+* Independent reading at d777d4543
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50da7712ff6f
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d9496e65c1
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+The question for readers studying online attention compression is how much
+retained support one pays for learning the last value late. A single
+seven-token example gives the exact offline minimum five, deterministic
+online minimum six and five-slot worst-case success probability 2/3.
+The useful idea is to force both signs of a specific label by a scalar
+test while giving two different feasible choices for the discarded label.
+The freedom in that construction is essential to the randomized upper bound.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d862b12efb
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+This is a particularly transparent small example of the distinction
+between support size and irreversible storage. Its force depends on
+original-token support, a weighted last arrival, and one common set of
+weights for all queries. Arbitrary side information is harmless only
+because an evicted token cannot be restored. General encodings, adaptive
+adversaries seeing the random decisions, asymptotic separations and
+empirical cache behavior lie outside the result.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d7b89672a0
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+I checked the following in coordinates multiplied by three.
+
+1. The coordinate sum becomes one. The squared distances from c to
+   labels 0, 1, 2 are 2, 8, 6 and between distinct labels are 2.
+   Dividing distances by three gives the claimed diameter. The target
+   numerator is 18c + t(1,1,1), with total mass 18 + 3t. The minimum
+   t is 2 at zero and both ends give 5/2.
+2. The two rows have denominators 77 + 10t and 31 + 8t. On cross
+   multiplication the first and third residual numerators for the first
+   row are 25t - 10t² and -5t + 2t². Both reverse sign for the second
+   row. Coordinate sum fixes the remaining residual. The factor
+   t(5 - 2t) decreases from 2 to zero. The denominator is at least
+   24 times 47 and the squared direction norm is 42. The strict error
+   inequality follows from 160² times 42 = 1075200 < 1128² = 1272384.
+   Dividing by three restores the requested 1/240.
+3. At zero the first coordinate is 38/24. Thus w is at least
+   19/12 - 1/80 - 1 = 137/240 > 1/2. The normalizers lie strictly
+   between 3/4 and 3/2, including when w = 1. A one-sign nonzero
+   numerator changes by a factor four, so normalization leaves a
+   factor strictly above two. At the endpoints f and g give 5/51
+   and 15/51. Their coefficient norms are 1 and sqrt(5). The errors
+   1/80 and sqrt(5)/80 are below 5/153 and 5/51 respectively.
+   The interval from target minus error to target plus error therefore
+   excludes zero and has ratio below two. Each test needs both signs.
+   Disjoint supports force four prefix tokens plus c, including the
+   unique pair for label 2.
+4. Every five-slot policy has lost a prefix sign by time six. Each
+   fixed random tape therefore fails on at least one of the three
+   endings, even if final reweighting uses extra information. Taking
+   expectations before selecting the worst ending gives a single
+   fixed input with success at most 2/3. Uniform preselection of a
+   discarded pair attains 2/3 on each input, using four prefix slots
+   and five final ones. Six suffice deterministically because the
+   input register is free. Four never suffice by the support bound.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d6a06edd4c
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+The sequence from feasible rows to forced support to the game works
+well. The two tests make the proof accessible without a minimax theorem.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d5037d6117
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+None. The quantitative and logical claims hold under the stated rules.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d4c0f1be98
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+1. The lower bound opens with “unscaled coordinates”. Say explicitly
+   that values remain multiplied by three. In original coordinates
+   the first target coordinate is 19/36.
+2. For standalone use give the attention formula once as
+   $\sum_i m_i e^{u k_i}v_i / \sum_i m_i e^{u k_i}$, with nonnegative
+   masses of positive total. This makes the meaning of each table
+   entry and the normalizers immediate.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d3dcc31e8b
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+Accept with minor clarification as a private mathematical example. The
+exact matching bounds merit preservation together. A standalone journal
+case would require a broader contribution and literature positioning.
+
+* Calibration after verdict
+:PROPERTIES:
+:ID: org:01a26eb8-26f0-75c1-9c15-50d2702a9f93
+:ADDED: [2026-12-13 Sun 02:24]
+:END:
+
+The C1494 scope and brief keep this material private. I found no separate
+seven-token charter there. This example fits the card's distinction
+between scalar queries with free values and more restricted models.
+It counts retained tokens under a common online policy. It supplies no
+evidence on degree identification or practical performance.
