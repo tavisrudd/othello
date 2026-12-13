@@ -1,0 +1,175 @@
+#+TITLE: Which statistical guarantees carry over to unfinished solves?
+#+DATE: 2026-12-13
+
+Zero sources read in full. Four primary PDFs read in part through the
+shared literature cache. Positive comparison only. Credit the paired
+block statistic, its expectation inequality and the use of optimization
+bounds on incomplete solves. Prove the simultaneous inference and the
+deployment target separately. See [[file:../C1543/bounds.org][the starting argument]] and
+[[file:controls.org][the three-policy controls]].
+
+* Direct transfers
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15d0a6ef8183
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+** The paired block is a replication
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15cff39ba97e
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Mak, Morton and Wood, [[https://doi.org/10.1016/S0167-6377(98)00054-6][Monte Carlo bounding techniques for determining solution quality in stochastic programs]].
+Read depth =partial=. Published Operations Research Letters 24 (1999),
+47–56, Calhoun copy. Abstract, setup on pp. 47–48 and §3.2 through
+the approximate interval after (9). Key =10.1016/S0167-6377(98)00054-6=.
+SHA-256 =9279fdbebe48ac87da35e3d320fbf7fcecaa13fdec4205018441f09848813a77=.
+
+Take cost 1−reward, a fixed feasible incumbent x and independent
+replications each with m iid scenarios. Their common-random-number
+gap G_m is exactly H_i = max_y D_i(y), where D_i(y) is the block mean
+reward of y minus that of x on the same scenarios. Hence H_i ≥ 0
+and E H_i ≥ E D_i(y*) = g for a fixed true optimizer y*. The paper
+assumes first and second moments for each decision. Here a finite
+class and rewards in [0,1] give finite variance of the replication
+itself. Positive covariance explains potential variance reduction.
+Their sample variance across batches and Student critical value give
+an approximate upper endpoint. A fixed number of replications already
+needs care. On two singleton blocks A,B, two specialists and a constant
+half-reward incumbent give H_1 = H_2 = 1/2 even though the population
+gap for equiprobable types is zero. Replication variance can vanish
+while the upward bias stays large.
+
+** An incomplete solve can certify the correct side
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15ce66236916
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Pasupathy and Song, [[https://arxiv.org/abs/2012.03761v1][Adaptive Sequential SAA for Solving Two-Stage Stochastic Linear Programs]].
+Read depth =partial=. Preprint v1, 7 Dec 2020. Abstract opening,
+Assumptions 1–3, Algorithm 3.1 and its bound discussion, §6 testing
+construction (6.1), Algorithm 6.1 and Theorem 6.1 statement.
+Key =arXiv:2012.03761=.
+SHA-256 =41b2f89f941fd71ae10b4463075fd7333bbe816f8b8c1c3faa9ee55b7fe986c9=.
+
+Import the deterministic argument after Algorithm 3.1. A lower bound
+on the minimum cost and a feasible cost upper bound give a gap upper
+bound by subtraction. Thus a certified upper bound on maximum reward
+less the evaluated incumbent reward works here. A feasible challenger
+only gives a lower bound on H_i. The training tolerance can depend on
+estimated sampling error. In (6.1) the testing comparator is still an
+optimizer of the test problem. The test sample is independently drawn
+from training, with nested reuse across tests allowed there.
+
+Their Theorem 6.1 assumes compact first-stage feasibility, relatively
+complete recourse, finite conditional variances as in (2.3), conditional
+mean square sup error ≤ κ₀/m as in (2.4), first-order growth away from
+the optimizer set, finite scenario support and nondecreasing training
+and testing sizes diverging to infinity. For Algorithm 6.1 it states
+almost sure finite stopping at each positive tolerance ε and probability
+of true gap ≤ ε tending to one as ε decreases to zero. Do not transfer
+that limit to a fixed ε or reuse test draws as fresh factors.
+
+** A stopped candidate has its own theorem
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15cd049a2224
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Park, Stockbridge and Bayraksan, [[https://arxiv.org/abs/2005.02458v2][Variance Reduction for Sequential Sampling in Stochastic Programming]].
+Read depth =partial=. Preprint v2, 16 Oct 2020. Abstract opening,
+external sampling distinction, rule (3), (ASP), (A1), (A2) and
+Theorem 1 statement. Key =arXiv:2005.02458=.
+SHA-256 =9bd41e3d4ab6cf5b583c19205131732019bd47a520961dc7d9fa726ca417c7a9=.
+
+Their external assessment separates generation and testing. Rule (3)
+compares a gap estimate to h′ times the estimated standard deviation
+plus ε′. Theorem 1 requires the Table 1 schedule, ε > ε′ > 0, h′ > 0,
+p > 0, 0 < α < 1, a candidate sequence with an optimal limit point
+almost surely, compact nonempty X, almost sure continuity, uniformly
+bounded costs and independent input components with invertible CDFs
+(analytical or numerical). Latin hypercube sampling additionally
+requires (A2), their MGF domination by iid sampling. For the specified
+antithetic and Latin hypercube procedures, termination is almost sure.
+Coverage for the stopped incumbent with the larger endpoint h times
+the estimated standard deviation plus ε is a liminf ≥ 1−α as h ↓ h′.
+Import the distinction between stopping and reporting thresholds.
+That theorem targets the selected incumbent. Averaging predictable
+gaps below targets the realized uniform mixture.
+
+** A fixed-sample convex comparator
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15cc2c168425
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Guigues, Juditsky and Nemirovski, [[https://arxiv.org/abs/1601.07592v2][Non-asymptotic confidence bounds for the optimal value of a stochastic program]].
+Read depth =partial=. Preprint v2, 11 Dec 2016. Opening discussion,
+§2.1.1 setup and Proposition 1 through (6). Key =arXiv:1601.07592=.
+SHA-256 =394ab227ca72e8e3146aebdb3e8815648e3a8b10348c2f63008c4e7c7596dd5b=.
+
+For iid data, compact convex X, integrable Borel sample costs convex
+in the decision, differentiable expectation and the norm geometry of
+(2), (4) bounds the exponential moments of squared centered cost and
+squared maximum dual distance between sample and population
+subgradients, each scaled by its own squared constant, by e uniformly
+in x. Equation (6) is the lower-tail control for the sampled minimum.
+At its stated parameters and failure probability, a certified lower
+bound on the sampled minimum minus their b also lower-bounds the
+true minimum. A candidate cost upper interval would need its own
+coverage budget. This is a useful fixed-N reference for a convex
+relaxation satisfying those hypotheses. Discrete reward tables alone
+supply neither the convex setup nor a simultaneous guarantee.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15cbdf748053
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Can a single linear solve use all scenarios without a fixed horizon?
+Yes. Here is a direct control, independent of the four coverage results.
+Fix θ > 0 before observing test data. Given the past, choose x_i and
+a positive integer m_i, then draw m_i fresh iid scenarios. For a fixed
+population optimizer y*, write g_i = V(y*)−V(x_i). Each paired
+difference d is in [−1,1] with conditional mean g_i. The conditional
+log MGF of g_i−d vanishes with its derivative at zero. Its second
+derivative is a tilted variance ≤ 1 by the range. Integration twice
+and conditional independence show that
+
+  exp(θ Σ_{i≤t} (g_i−D_i(y*)) − θ² Σ_{i≤t} 1/m_i / 2)
+
+is a nonnegative supermartingale starting at one. Stopping at first
+crossing of 1/δ up to any deterministic horizon bounds the crossing
+probability by δ. Increase that horizon to infinity. On the resulting
+simultaneous event, any certified U_t ≥ max_y Σ_{i≤t} D_i(y) gives
+
+  average gap ≤ (U_t + (θ/2) Σ_{i≤t} 1/m_i + log(1/δ)/θ)/t.
+
+An unfinished linear solve can use U_t = t until improved. Every
+revision covers the entire generated prefix. Summing block bounds is
+also valid. Omitting a slow block or retrospectively optimizing θ
+requires a separate argument. Unequal m_i still give equal policy
+weights because each block entered as a mean. This settles the
+linear benchmark. Relative tightness at equal solver cost remains
+instance dependent and these sources give no basis for choosing it
+on runtime grounds.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a270dc-c7ab-759d-8860-15cafee0af3f
+:ADDED: [2026-12-13 Sun 12:24]
+:END:
+
+Web search 2026-12-13, first five linked headings per query screened
+including repeats. Cache queried before retrieval. Only the four
+positive anchors above enter the comparison. No forward-citation
+closure, publication-version transfer from preprints, proof audit
+of the imported limit theorems or priority inference.
+
+- =stochastic programming multiple replication procedure optimality gap Mak Morton Wood 1999 inexact lower bound feasible solution estimators pdf=
+- =stochastic programming optimality gap confidence intervals inexact solution solver lower bound multiple replications sample average approximation suboptimal solver stopping=
+- =site:arxiv.org sequential sampling procedure stochastic programming Bayraksan optimality gap confidence intervals stopping inexact=
+- =site:arxiv.org anytime valid confidence sequence stochastic programming sample average approximation optimality gap stopping time solving stochastic programs=
