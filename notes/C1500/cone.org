@@ -1,0 +1,156 @@
+#+title: C1500 · One matrix gives the worst noisy error
+#+date: 2026-12-13
+
+Private algebraic route to [[file:balance.org][the common transcript]] and an exact
+finite optimization. It replaces the square-root continuation and
+contour step. The relative error, free mass and value-only hypotheses
+are unchanged. See [[file:comparison.org::*Feasible Stieltjes data][the earlier interpolation comparison]]. We make
+no priority claim for the underlying interpolation test.
+
+* A matrix on positive real sites
+:PROPERTIES:
+:ID: org:01a26ee4-d45f-70fa-8864-36a435263618
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+For d distinct positive $w_i$ write $h_i=w_i F(w_i^2)$. Allow a
+nonnegative additive constant in F for the moment, and include
+the zero transform. The closed data cone is precisely
+\[
+       \mathcal C=\{h:P(h)\succeq0\},\qquad
+       P(h)_{ij}=(h_i+h_j)/(w_i+w_j).                       \tag{C1}
+\]
+This is a finite claim. To prove it, take vectors
+$k_i(x)=w_i/(w_i^2+x)$ for $0\le x<\infty$ and $k_i(\infty)=w_i$.
+The conic hull is closed. Indeed the generators divided by their
+first coordinates form a compact set in the hyperplane with first
+coordinate one, and so does its convex hull. Positive integration
+gives no further data by the same normalization.
+
+For real v and finite x a direct expansion gives
+\[
+ v^T P(k(x))v=\left|\sum_i v_i/(w_i+i_{\rm im}\sqrt{x})\right|^2 ,
+                                                               \tag{C2}
+\]
+where $i_{\rm im}^2=-1$. At infinity the value is $(\sum v_i)^2$.
+This proves necessity.
+
+Conversely let $a\cdot k(x)\ge0$ on all generators. For finite x
+write this rational function as $A(x)/\prod_i(w_i^2+x)$ with A
+real of degree at most $d-1$. There is a real polynomial p of degree
+at most $d-1$ with $A(x)=|p(i_{\rm im}\sqrt x)|^2$ there. To check
+this, factor $A(-z^2)$ into $p(z)p(-z)$. Take the roots in the open
+left half-plane and half the multiplicity of every imaginary-axis
+root, which has even multiplicity by nonnegativity on that axis.
+The choices are conjugation invariant and the leading constant of
+p may be the square root of the leading coefficient of A. For
+$A=0$ take $p=0$.
+
+Partial fractions give real $v_i$ with
+$p(z)/\prod_i(z+w_i)=\sum_i v_i/(z+w_i)$. By (C2) the functional
+$a\cdot h$ equals $v^T P(h)v$ on the finite generators, hence on
+all of $\mathbb R^d$ since the generators span by distinct poles.
+Thus every nonnegative functional on the cone has this rank-one
+description. If a vector lay outside the closed convex cone, the
+nearest-point separation would supply a nonnegative functional
+taking a negative value there. This proves (C1).
+
+* What infinity does and how to remove it
+:PROPERTIES:
+:ID: org:01a26ee4-d45f-70fa-8864-36a32390f319
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+A nonzero feasible vector has strictly positive entries.
+$P(\mathbf1)$ is positive definite, since it is twice the Gram
+matrix of the independent functions $e^{-w_i u}$ in $L^2(0,\infty)$.
+Any strictly feasible h is represented by positive atoms entirely
+at finite x. Indeed a sufficiently small simplex with h in its
+interior lies inside the cone. Approximate each vertex by finite
+conic combinations, replacing infinity by $x k(x)$ for large x.
+Containment of h in the interior survives this small perturbation.
+Reduce to at most d finite generators by linear dependence. Thus
+mixing any h slightly toward $\mathbf1$ removes the endpoint while
+preserving all interval constraints that contain one.
+
+The closure distinction is real. The vector $h_i=w_i$ gives a
+constant nonzero F, impossible at two distinct sites for a true
+law because true transforms decrease strictly. Use the closed cone
+for suprema. For an exact membership check at a singular nonzero
+h, choose a nonzero kernel vector v of P. By (C2) every representing
+measure lives on zeros of the numerator p on the imaginary axis
+and possibly infinity when $\sum v_i=0$. The numerator is nonzero
+by distinct poles. Retain the finite nonnegative x at these zeros
+and check nonnegative solvability for their weights without infinity.
+This finite test is necessary and sufficient.
+
+* Reciprocal symmetry and balancing
+:PROPERTIES:
+:ID: org:01a26ee4-d45f-70fa-8864-36a2ccd878f0
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+The cone is closed under entrywise reciprocals on positive vectors:
+$P(1/h)=\operatorname{diag}(1/h)P(h)\operatorname{diag}(1/h)$.
+It is therefore closed under entrywise geometric means. For positive
+vectors a,b in the cone, integrate the feasible vectors
+\[
+          \sqrt{ab}=\frac2\pi\int_0^\infty
+                     (1/a+u^2/b)^{-1}\,du .
+\]
+All operations are entrywise. The formula follows by substitution
+and the integral can be taken by limits of positive sums.
+
+Consequently any pair $h^{(1)},h^{(2)}$ of nonzero feasible data
+with common admissible observations gives two feasible vectors
+$\sqrt{h^{(2)}/h^{(1)}}$ and its reciprocal. At each query with
+tolerance $\eta$ both lie in
+\[
+ [a_\eta,1/a_\eta],\qquad a_\eta=\sqrt{(1-\eta)/(1+\eta)} .
+\]
+Mix each vector slightly toward one to obtain actual laws with
+the same prescribed common replies (B1). At an exact measurement
+the value one stays fixed. At the target the ratio of the original
+pair is approached. The two laws may depend on the target and
+on the desired slack. This proves the balancing step entirely
+in the finite data space.
+
+* Exact semidefinite problem for the error
+:PROPERTIES:
+:ID: org:01a26ee4-d45f-70fa-8864-36a1b62f3344
+:ADDED: [2026-12-13 Sun 03:13]
+:END:
+
+Take the distinct square roots of all query sites and the one
+target g. Repeats impose all their intervals on the corresponding
+coordinate. For at least one query let
+\[
+ M=\max\{ h_{\sqrt g}: P(h)\succeq0,\quad
+             a_{\eta_i}\le h_{\sqrt{s_i}}\le1/a_{\eta_i}
+             \text{ for every query }i\}.                 \tag{C3}
+\]
+Use the square root as a label here. The maximum exists, since
+one bounded coordinate bounds all the others by the compact
+normalized generators. The feasible vector one gives $M\ge1$.
+Reciprocity yields a matching minimum $1/M$. Therefore
+\[
+            \text{optimal relative error at g}
+                    =\frac{M^2-1}{M^2+1}.                  \tag{C4}
+\]
+Indeed any pair of compatible laws has target ratio at most $M^2$
+by balancing. Conversely an optimizer and its reciprocal give
+ratios tending to $M^2$ after mixing, with replies (B1). Two
+positive targets in $[a,b]$ have minimax relative estimate
+$2ab/(a+b)$. Apply this to the extrema of the closure of the
+possible target values for each transcript. This proves (C4)
+even without assuming a linear prediction rule. The separation
+argument in balance.org supplies an equally good linear rule.
+
+Each lower witness in (C3) is a matrix positivity check. For an
+upper witness it suffices to majorize the target coordinate by
+$\sum c_i h_{\sqrt{s_i}}$ on the cone, checked by (C2) or the
+numerator sign on the half-line. Price positive coefficients at
+the upper box endpoints and negative ones at the lower endpoints.
+A strict numerical comparison requires rigorous enclosures or
+exact arithmetic. No complexity guarantee about solving this
+semidefinite problem is needed for the equivalence.
