@@ -1,0 +1,176 @@
+#+title: Astra · Cold visual referee report on Three missing signs
+#+date: 2026-12-13
+
+* Unaided report
+:PROPERTIES:
+:ID: org:01a26ea1-2863-75ae-a3c2-d3e38075decc
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+I read the rendered cover and seven plates of visual_proof/signs.pdf at
+c9beac859 before seeing the proof records, brief or other reviews.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb71b19d211a
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The logger picture gives away the obstruction immediately. Opposite
+signals leave identical data. For three fixed pulses, a single joint
+randomization simulates the distribution of the missing signs with
+minimax total variation error 7/12, beating the independent optimum
+7/8 even while retaining fair marginals. The surprise is that three
+adversarial biases suffice to pin down that value yet can miss a bad
+decoder. The guide also previews a construction for binomial counts.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb70985ade6e
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+This works as a short lesson in minimax reasoning for a probability
+student who knows independence and derivatives. The final plate asks
+more of a reader interested in optimization. I could explain the
+three-pulse result to another student directly from these pages. I
+could not yet construct a decoder for four pulses. Nothing here
+requires recovering the individual hidden signs, estimating p from a
+sample, or modeling an actual sensor's noise.
+
+** Correctness and plate-by-plate retelling
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6fa4099a27
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+1. Sort the eight patterns by count. Binomial masses split equally
+   within each column, so a decoder using the same split preserves
+   the count error. The bars give only three shared units of 24
+   between the negative and fair laws. The minimum identity explains
+   why shared mass is one minus TV. The bars require matching like
+   counts, even where strips of different colors physically line up.
+2. Pair complementary factors in the two pure probabilities. The
+   product cannot exceed 1/64, so one probability is at most 1/8.
+   Uniform independent signs guarantee that much overlap from a
+   single pattern. The joint row instead reserves 10/24 at each end,
+   with fair marginals by reversal. Both checks fit on the page.
+3. Read the highlighted diagonal across three different true laws.
+   A common overlap b costs b at each end plus at least b−1/4 in
+   the middle. One unit buys at most b=5/12, regardless of placement.
+   This is the clearest visual proof in the guide.
+4. Reverse signs to work below the fair bias. Either count zero
+   supplies the target alone or p>1/4 and both ends contribute fully.
+   The middle bins each fill 1/12 while the ends sum to at least
+   1/4. The bound 3/32 follows even by multiplying the separate
+   lower bounds on p² and 1−p. The curve extension just left of the
+   crossover is explicitly qualified. This completes the optimum.
+5. Move 1/24 between complementary mixed patterns. Both rules still
+   pass all three biases. In the lower half where neither end fills
+   its quota, the more probable mixed pattern fills its quota and the
+   other has its probability plus the ends' surplus available. The
+   minimum of that sum lies between 1/12 and 1/8. Thus A works by
+   symmetry and B fails at the marked minimum. I can check the dip
+   by differentiation and the other mixed pattern's bound by
+   checking the endpoints and its single interior maximum.
+6. The likelihood ratio grows across counts, so a later row keeps
+   the lead. Separately, every block must receive its maximal true
+   mass less the allowed error or more. Summing gives a lower bound
+   per partition. This uses the standard TV event inequality, easy
+   to recover by counting unmatched mass. The examples change from
+   four to eight pulses. No general attainment proof appears here.
+7. I accept the three candidates for lost mass from the cited
+   sections. I can equate curves at the indicated switches, read
+   off the two binomial middle masses, and reverse and average the
+   rows. That recovers the rule checked on plate 4. The reason these
+   heights yield *separately* valid forward and reverse rules is
+   imported. The figure alone establishes the arithmetic of the
+   average, and plate 5 already exhibits nonuniqueness.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6ef30e5b74
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The 24-unit strips and repeated endpoint colors carry well across
+the first three plates. The concrete transfer in plate 5 earns its
+place after the matching bounds. The transition to a general lower
+bound is intelligible. The last jump from disjoint demands to
+expired mass is the point at which I lost the motivation.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6df5dd9ac3
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Plate 7 asks me to select heights before I know what a selection
+means. I would add a sentence explaining how the sweep assigns mass
+to a count and why that mass might later be lost. Name the groups
+that start contributing at the two marked switches. Keep the general
+validity proof explicitly imported. The visible calculation then
+answers how someone could *find* the rule of plate 2.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6c80124cf2
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+- Plate 1 could define TV in half a line and specify that recorded
+  magnitudes, too, carry no information. Otherwise a literal sensor
+  reader may wonder about height-dependent signs.
+- Plate 6 could say that at most R of a true block's probability
+  goes unmatched. That bridges the two uses of TV for a newcomer.
+- The running label promises a visual proof while the cover subtitle
+  promises a guide. Both describe the first five plates, but a guide
+  better describes the entire sequence.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6b7e8c50bb
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+Minor revision as a private guide to the three-pulse proof. The
+central bounds and the counterexample are independently checkable.
+For a self-contained proof of general attainment the gaps would be
+substantial. I infer no such promise from the body of the guide.
+
+* Calibration against the private records
+:PROPERTIES:
+:ID: org:01a26ea1-2862-75d3-a3cd-eb6adc359c54
+:ADDED: [2026-12-13 Sun 01:59]
+:END:
+The reader tests in guide.org under “Separate private reconstruction
+guide” all passed on the cold reading. The PDF sustains the lower
+certificate, the intervening biases, and the need to test more than
+the three extremal laws. I found no mathematical conflict with the
+linked sources.
+
+- Plates 1–4 match opus.org, “New control”, and the experiment in
+  2026-12-13-binomial.org. The direct overlap proof avoids any need
+  to invoke a general sufficiency theorem. The conditional experiment
+  presumes the recorded data offer no remaining information about p.
+- Plate 5 matches 2026-12-13-patterns.org, “Proof”, and opus.org,
+  “An adversary between the three test rows”. The transfer *to*
+  the two-positive pattern is essential for the test below 1/2.
+  The guide claims only the two examples. It leaves the full
+  characterization in the proof, appropriately.
+- Plate 6 matches equation (1) of 2026-12-13-binomial.org in the
+  necessary direction. The probability comparison between rows
+  explains the order of winning counts. The disjoint-block lower
+  bound itself does not need that order.
+- Plate 7 agrees with opus.org, “Continuous control”. In equation
+  (2) of 2026-12-13-binomial.org the eligible prefixes ending at
+  0 and 2 give the two nonconstant curves, since their budgets are
+  5/12 and 7/12 respectively. The latter requires v≥2/3, when it
+  is still negative. Each selected column keeps its height at
+  entry because the subsequent drops telescope to that height.
+  The proof finishes count 3 on an artificial extension. The PDF
+  legitimately computes its mass by subtraction. The source's
+  sixth section, “Extracting q from (2)”, also belongs in the
+  reference if explaining how to read assignments from the winning
+  prefix. The worked control gives the exact specialization.
+- README.md promises an explanation of how a partition leads to a
+  decoder for any number of pulses. I would narrow this to “The
+  last two plates give a lower bound for any number of pulses and
+  show how the construction works for three.” The full algorithm
+  requires the prefix budgets and the extraction argument.
+
+The recommendation remains minor revision. This review concerns
+visual communication and agreement with the named proof passages.
+It does not certify the complete general algorithm independently.
