@@ -1,0 +1,162 @@
+#+title: Astra referee report on Fourth differences with a fixed set of anchors
+#+date: 2026-12-13
+
+* Source and cold reading
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f9074eba8497
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+I read all of notes/C1504/other.org at 7e5d45c75, lines 1–188.
+This is a mathematical review of the private proof in isolation. I had
+no venue, brief, other drafts or earlier reports. Line references below
+use that revision.
+
+- Reader and question (10–22). A combinatorial reconstruction theorist
+  wants to identify a labelled signed complete graph from counts of
+  special quadruples on sets of exactly half the vertices. How few
+  queries suffice if a small distinguished set is known to resist
+  partition into four switchable constant parts?
+- Theorem (24–30). A deterministic nonadaptive quadratic design gives
+  a constant list for fixed anchor size. Exact identification modulo
+  switching and reversal of all signs takes one further constant batch
+  or, with per-input error δ, logarithmically many random extra queries
+  fixed in advance.
+- Mechanism (42–49, 81–89, 103–117). Alternation removes the common
+  filling vertices. Guessing the anchor signing then exposes enough
+  third differences to force each outside row. A second possible row
+  would itself provide the forbidden partition. Rectangles finish
+  the remaining edges.
+- Boundaries (19–22, 31–34, 150–154, 170–174). The anchor labels
+  are supplied and their signs hidden. Counts are exact. Only selection
+  invokes outside inverse and support results. I did not consult the
+  linked private source or assess literature priority.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f906b02a5599
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+The strongest part is the conversion of an ambiguity in local data
+into a structural certificate on the anchors. Fixing an anchor guess
+leaves many potential rows, yet testing them independently loses no
+consistency for the true guess. Only that guess needs to survive.
+The list bound counts guesses, avoiding an exponential dependence
+on the number of outside vertices.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f90577e84249
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+This separates the query cost of learning the exterior from the cost
+of resolving the remaining constant ambiguity. The local proof works
+uniformly in the balanced set size and avoids any divisibility test.
+It provides a useful conditional algorithmic lemma. The scale of the
+enumeration precludes a practical efficiency inference. The random
+anchor example establishes scope for a fixed set on random input.
+It gives no uniform choice for arbitrary input, and its failure event
+is separate from random selection error on promised input. I see no
+claim of optimality or priority to adjudicate.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f9042b4f8c4b
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+1. Lines 42–73. Each surviving four-set must meet all four pairs,
+   hence contains no filler. The signs on four triangles have even
+   negative parity, giving the stated cycle identity. For the additive
+   table, subtracting the reference row leaves a quantity depending
+   only on the other index. Symmetry supplies the common offset.
+   Unequal potentials force opposite unit entries against each third
+   label, fixing all remaining potentials. The two selected vertices
+   always constitute a homogeneous part.
+2. Lines 81–117. Six labels plus a spare anchor suffice to compare
+   third differences. In the switched coordinates the two changing
+   cycle terms each contribute minus twice their former value to
+   4D, giving the displayed sign and factor. For a class of size five
+   the fifth label is available even when the opposite class is a
+   singleton. A further spare for the third difference still exists.
+   Vanishing cross entries equate potentials within each class, and
+   singleton classes create no internal constraint. Applying the
+   argument to both classes gives exactly the required bound of four
+   parts. The fixed anchor sign rules out the remaining row reversal.
+3. Lines 125–140. Two spares disjoint from the four rectangle labels
+   suffice. The coefficient after switching really is the switched
+   edge times the sum of the two relative signs. In the constant case
+   the divisor is ±2. In the mixed case additivity again forces at
+   most two parts. Switching each outsider independently preserves
+   the anchor guess and determines the simultaneous true edge choices.
+4. Lines 148–174. Normalization at one vertex converts global negation
+   to negation on the remaining edges after renormalization. Given
+   pair separation, the conditional second moment counts joint
+   inclusion of the union correctly, including infeasible unions.
+   At least one feasible branch stays positive. The common denominator
+   and the sum of at most n^8 signed numerators have polynomial bit
+   length. Random draws are independent of the list for each fixed
+   input. The stated union bound follows from the cited support bound.
+5. Lines 182–188. The union bound has exponent 64+32+4−112 = −12.
+   Overcounting equivalent switches is harmless. The example requires
+   n≥32, implicit in the choice of anchors.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f9030792f38a
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Keep the order from cancellation to rows to edges. The small-class
+case at lines 103–104 explains why two parts per class suffice before
+the larger-class argument uses a fifth label. The closing example
+answers the natural concern that the promise might never occur.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f9026238125e
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+No internal blocking defect found. The precise outstanding evidence
+boundary is selection. Lines 150–154 require that equality of every
+labelled quadruple indicator implies switching equivalence up to global
+negation, followed by injectivity of the four-set inclusion map in the
+stated range. The random option additionally requires relative support
+at least 1/256 for a nonzero difference on the balanced slice. I checked
+their use assuming those statements. The list proof is independent
+of all three. For standalone circulation supply accessible theorem
+locators or proofs for those inputs, especially the labelled implication.
+This is a source verification item for that use, not evidence of a
+false implication.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f901866319bc
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+- AA1 (minor, lines 10–18). Define switching locally as multiplying
+  each edge by the product of endpoint signs. This makes the subsequent
+  normalization unambiguous for readers arriving from query complexity.
+- AA2 (preference, lines 20–22). Distinguish the convenient r≥8 label
+  budget from realizability. Every triple switches to constant sign
+  equal to its triangle product, so even r≤12 always permits four
+  homogeneous parts. The theorem remains valid as stated.
+- AA3 (minor, lines 28–30). Give 0<δ<1 and allow running time polynomial
+  in n and log(1/δ) for the random option. Reading the extra batch can
+  itself exceed a polynomial in n if precision is unrestricted.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f00-2044-7669-af9e-f90069c06e9b
+:ADDED: [2026-12-13 Sun 03:43]
+:END:
+
+Minor revision for use as a private technical lemma. The principal
+ambiguity argument is complete and the promise is explicit. The
+small clarifications above suffice for that use. A journal assessment
+of an assembled paper would also require checking the imported inputs
+and the paper's positioning against previous results.
