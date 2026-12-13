@@ -84,3 +84,17 @@ exact examples and four local arguments. The cover uses dots and
 crosses to keep the distinction legible in grayscale. The footer
 deliberately identifies a private draft. No outgoing links. The
 public footer and final accordion still require a landing page.
+
+** Guide revision after mathematical review
+:PROPERTIES:
+:ID: org:01a26e30-5cf9-70c8-8771-a500925e7e68
+:ADDED: [2026-12-12 Sat 23:56]
+:END:
+
+Accepted Astra's coordinate correction. Plate 4 now uses y=.92 for
+R=32 and y=4.52 for R=56. Each unit in x subtracts .30 in y,
+exactly two units of R. Plate 2 defines the normalization and iid
+hypothesis, plate 5 states the bit cost, plate 6 names the five inputs
+and distinguishes the n=6 prime example. The build and comparison
+passed again. Checked changed plates in both colour modes and all
+12 panel labels. Scope, plate count and mandatory text are unchanged.

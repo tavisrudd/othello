@@ -133,7 +133,7 @@ They need not have equal probability.
 \takeaway{A class of $r$ words contributes $r^2$ pairs, since either batch can use any of the $r$ orders.}
 
 \plate{2}{WEIGHTS}{Should the largest collection get both slots?}
-{Give A, B and C scores 1, 2 and 3. Each draw uses probabilities $1/6$, $2/6$ and $3/6$. Keep pairs with matching counts.}
+{Give A, B and C scores 1, 2 and 3. All draws are independent with probabilities $1/6$, $2/6$ and $3/6$. Keep pairs with matching counts.}
 \begin{panel}
 \sub{Square the mass of each class}{exact example}
 A single BC order has weight $2\cdot3=6$ in units of $1/36$.
@@ -155,6 +155,14 @@ The six areas sum to $A_2=294$ in units of $1/36^2$.
 In general $A_M$ is the total weight of all pairs whose two
 count vectors $K,K'$ agree.
 Given agreement, BC is the most likely class, with probability $144/294$.
+
+\vspace{6pt}
+For positive integer scores let $B=\sum b_i$. Each pair draws $2M$
+letters, so the agreement probability is
+\[
+ m_M=\frac{A_M}{B^{2M}}
+     =\mathbb E\left|\sum_i (b_i/B)e^{\mathrm i\theta_i}\right|^{2M}.
+\]
 \end{panel}\hfill
 \begin{panel}
 \sub{Mark every occurrence of C}{exact example}
@@ -260,14 +268,14 @@ Then $d_1=4f_1=56$ and $d_2=4$. From plate 3, changing $x_i$
 by one infinitesimal unit changes the first two log coefficients
 at rates $1$ and $-x_i/2$.
 \begin{fig}
-\draw[axis] (1.22,.84)--(11.45,.84) node[right] {$x$};
-\draw[axis] (1.22,.84)--(1.22,5.05);
+\draw[axis] (1.22,.92)--(11.45,.92) node[right] {$x$};
+\draw[axis] (1.22,.92)--(1.22,5.05);
 \draw[solidline] (1.22,4.52)--(10.72,1.52);
 \foreach \i/\a/\y in {1/A/54,4/B/48,9/C/38}{
- \draw[secondary,dashed] (1.22+.95*\i,.84) node[below] {$\i$} -- (1.22+.95*\i,4.52-.3*\i);
+ \draw[secondary,dashed] (1.22+.95*\i,.92) node[below] {$\i$} -- (1.22+.95*\i,4.52-.3*\i);
  \fill[blue] (1.22+.95*\i,4.52-.3*\i) circle(2.5pt) node[above right] {\a\quad$\y$};}
 \node at (8.3,4.48) {$R(x)=56-2x$};
-\node[left] at (1.22,.84) {$32$};
+\node[left] at (1.22,.92) {$32$};
 \node[left] at (1.22,4.52) {$56$};
 \end{fig}
 Multiply each height by $x_i$ to count the marks.
@@ -322,10 +330,10 @@ Each row is one reduced denominator. Each block adds $2\log_2 B$
 to its logarithm. Together the denominators require at least
 $M(M+1)\log_2 B$ bits when written separately.
 \end{panel}
-\takeaway{Theorem 1.2 uses $\widetilde O(n+M)$ ring operations. The explicit fractions can still require quadratically many bits.}
+\takeaway{The prefix and means cost $\widetilde O(n+M)$ ring operations and $\widetilde O((n+M)M\log(2B))$ bit operations.}
 
 \plate{6}{INVERSION}{One prime hides the fourth column}
-{Suppose the first $n$ exact moments and the scale $B$ are known. Can we read the columns of plate 3 backwards?}
+{Given the first $n$ exact moments and $B$, can we read plate 3 backwards? Try lengths $(1,1,1,3,10)$ with $B=16$.}
 \begin{panel}
 \sub{Why division works over the integers}{local argument}
 Write $q=zU'/U=\sum q_j z^j$. The identity $(z\,d/dz)^2U=zU$
@@ -345,7 +353,7 @@ gives $q_1=1$ and $j q_j=-\sum_{k=1}^{j-1}q_k q_{j-k}$ for $j>1$.
 \end{fig}
 At any order all products have the same sign by induction.
 So $C_j=(j!)^2 q_j/j$ never vanishes. Lemma 4.1 also shows
-it is an integer. Yet $C_4=-33$ vanishes modulo $11$.
+it is an integer. Yet $C_4=-33$ vanishes modulo $11$, a permitted prime for $n=6$.
 \end{panel}\hfill
 \begin{panel}
 \sub{Recover every copy of a length}{exact example}
