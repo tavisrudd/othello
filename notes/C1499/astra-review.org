@@ -1,0 +1,198 @@
+#+title: C1499 | Astra independent mathematical referee report
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e90-3edf-734a-a9cf-02c2f3c4a795
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+I read proof.org at f19015d65 cold, checked the cited source at Ergodis
+35b928b37fbfeb8ff5ddfdefaa709a5fc3fcabbf and fixed my verdict before
+reading the card's scope. I infer an audience of engineers responsible
+for certifying a multiple-choice knapsack solver. How much can one
+promise about output size before computing the values?
+
+The exact emitter can change only at reachable scaled loads. Worst-case
+scores activate every such load simultaneously. Even with only the
+positive load counts, a mixed-radix construction with clipped digits
+achieves the capped product on every suffix at preparation. This last
+simultaneous assertion is the most interesting mathematical step.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26e90-3edf-734a-a9cf-02c1d26f4747
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The result separates a pessimistic estimate from an intrinsically large
+exact serialization. It applies to the specified emitter after a complete
+build against the same input. It gives no universal certificate lower
+bound, bound on arbitrary checker slack from reachable loads, empirical
+frequency or runtime result. A sharp bound for a deliberately impoverished
+summary has limited force once more information is available.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76ae117d6abe
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+** Recurrence and changes
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76adf5d86150
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+I checked score_axis.rs lines 52–149, 162–174, 210–234 and 283–364.
+The divisor sees all eligible options before elimination. Every step
+along a dominance chain weakly decreases load and either strictly
+improves the extended vector or reduces the index on a tie. Omission
+handles nonpositive scores. The retained recurrence therefore suffices
+also below M. It adds the original negative load while shifting by the
+scaled load, including shifts of zero from a different row. Width and
+span clipping preserve all maxima. The checked extrema enclose each
+component sum and the load component fits by the input limits.
+
+In selection_dense.rs lines 49–82 each row begins against None and the
+remaining comparisons are vector comparisons. Each strict increase
+forces every optimizer to use load t, since a lighter one was available
+earlier. Equal scores would rank that heavier selection lower. A free
+optimizer at zero and witness ties cause no extra records. The warning
+on checker slack agrees with docs/capacity-selection-certificates.md
+lines 61–67.
+
+** Bounds and arithmetic
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76ac54a45649
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+Deleting free choices preserves attainable loads. H has constant term one,
+degree S_j and support contained in [0,S_j]. Each support point contributes
+at least one to the coefficient sum. Each factor is coefficientwise
+bounded by its C1476 counterpart. These facts prove the chain, including
+the empty product. Multiplying the truncated sum by z^q gives a lower
+bound for H(z) when 0 < z ≤ 1. The rounding caveat is necessary.
+
+For the reverse scan, once either partial quantity saturates it stays
+saturated under its respective operation. Taking the minimum then gives
+exactly min(C, product, span+1). All smaller queries restrict the same
+rows. The remaining-allowance comparison and N+1 sentinel preserve the
+threshold decision even at equality. A rejected upper estimate alone
+cannot establish overflow of the actual output.
+
+** Sharpness
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76abba4c2d10
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+At fixed loads the count bonus varies by at most n, so an increment
+of one scaled unit wins strictly. Within each family higher load always
+has higher score. Even the bonus construction fits signed 64-bit scores
+under the stated limits since n((n+1)(2^32−1)+1) < 2^57.
+
+Both branches for d_a have increments in [1,h] including from a=0
+after taking their minimum there. The translated intervals therefore
+abut or overlap. Before saturation d_m=mh and all blocks are disjoint.
+After saturation truncation covers the grid. The proof thus gives
+simultaneous prefix equality on the original construction. If the
+product is below C, the span deficit moves just the final block of the
+leftmost active family, keeping its cardinality and all inner suffixes.
+The digit 1 survives unless that block corresponds to the sole positive
+load. In that case the proposed discarded option restores the divisor.
+This proves sharpness for feasible summaries at preparation, including
+empty families. The prefix qualification is essential.
+
+** Accounting and controls
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76aa82fe5866
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+I checked choice_cells, the contract limits, the codec prefix and
+alignment, and selection_dense.rs lines 16–25 and 96–117. The fixed
+part sums to 24+8+8+8k+4n+4(n+1), each record to 4+8(k+1), and the
+header to 64+24. The work and workspace formulas match admission.
+4096·255 < 2^20 gives the stated precheck product bound using W≤5.
+After cell checks nC+C ≤ 34000000. Both count and byte widths suffice
+as stated. Witness retention cannot emit.
+
+For eight families the exact updates are 5600000−1300000=4300000.
+The workspace is 257600448. With f=140 and r=44 the dense, terminal-only
+correction and product estimates are 277200140, 246400184 and 22624.
+The seven final suffix counts sum to 28. The next two each contribute
+eight by cheapest cardinality, giving 2076 payload and 2164 total bytes.
+
+For 238 families the load sum is 65535+222, so work is below twice
+15597568. Workspace is 4062·65536+7616=266214848. The binary tail
+contributes 65535 records before saturation, followed by 223 full rows.
+This gives 14680063 records and 1956+20·14680063=293603216 bytes.
+Both controls isolate the payload test. These are hand deductions.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76a9b98eaba1
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The ordering from recurrence through counting to physical storage works.
+The distinction between a chosen grid and a realized preparation deserves
+to appear at the start of sharpness. Stating F_j locally would save
+readers a lookup.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76a82dfdebc6
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+No blocking mathematical defect. The sparse control already passes
+when only the terminal row is corrected. It cannot demonstrate the
+incremental practical value of the full product test.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76a70bf7c122
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+1. At lines 139–141, load 1 suffices. It is not uniquely necessary.
+   For T=3 an eligible discarded load 2 also restores gcd one.
+2. At lines 142–143 specify the constructed empty instance. All m_i=0
+   implies T=0 and n+1 records, but M=2 and a sole zero-score load 2
+   yield g=2. Only the construction requires a choice of input here.
+3. At lines 134–136 say that saturation already ensures span ≥ T in
+   this construction. Product ≥ C alone does not ensure this for
+   arbitrary loads, as two unit loads on a grid ending at 3 show.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76a6e808890b
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+Accept the private proof with minor clarifications. The extremal result
+is sound and useful for testing. I would decline a standalone journal
+submission on this evidence. The argument uses elementary support and
+interval counting, and the examples leave practical benefit unresolved.
+I made no literature or priority assessment.
+
+* Subsequent calibration against C1499
+:PROPERTIES:
+:ID: org:01a26e90-3ede-7068-8c5f-76a5d804107e
+:ADDED: [2026-12-13 Sun 01:41]
+:END:
+
+The card asks for an offline assessment with separate workspace and
+payload costs. The proof meets that standard. For a practical comparison
+retain both controls and compare against the terminal correction. A
+useful intermediate hand control takes n=15, k=4, M=b=408999 and one
+option per family with score (1,0,0,0) and load 1 in the first family
+and 30000 in each other family. Thus g=1, C=409000 and work ≤ 30675000.
+Workspace is 655·409000+840=267895840. Even the terminal correction
+costs 196+44·6135001=269940240, while the product gives at most
+196+44·65535=2883736. This tests a genuine difference on synthetic
+data. If comparable real requests never bind on payload after cheaper
+corrections, retain the regression examples and stop there.
