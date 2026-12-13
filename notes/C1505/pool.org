@@ -1,0 +1,108 @@
+#+title: How many attention summaries can share an eviction budget?
+#+date: 2026-12-13
+
+* A batch with one common memory limit
+:PROPERTIES:
+:ID: org:01a26f08-bdd3-72b8-b03f-8decac3f766d
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+Consider H independent requests with the [[file:unit.org][unit-mass game]] on each.
+Independence here means separate tokens and outputs. The three
+possible endings per request can be chosen jointly in any way.
+All six ordinary tokens per request arrive before any special
+tokens. The H special tokens then arrive in a fixed known order.
+Token identities and request labels are visible. Endings are
+revealed only on arrival. Use one global cap M on retained original
+tokens after each arrival. A token can contribute only to its own
+request. Auxiliary information is unrestricted. Every final summary
+stays resident until the last arrival and must be legal. A request
+fails if some allowed query exceeds its Euclidean error tolerance.
+
+For integers $H>0$, $5H\le M\le6H$ and $0\le s\le H$ put
+\[
+    b=6H-M,\qquad k_z=\max(0,\lceil(b-6z)/2\rceil).
+\]
+The largest probability a randomized policy can guarantee against
+every fixed vector of endings of having at most s failed requests is
+\[
+ \max_{0\le z\le s}
+       \sum_{j=0}^{\min(k_z,s-z)}
+                \binom{k_z}j (1/3)^j(2/3)^{k_z-j},              \tag{P}
+\]
+where z is integral. In particular at $M=5H$ every request can
+succeed in hindsight. Online the best probability of passing all
+is $(2/3)^{\lceil H/2\rceil}$. The minimum worst-case number of
+failures for a deterministic policy is $\lceil b/6\rceil$.
+
+These statements concern separate retained subsets, even if the
+numbers in two requests coincide. They do not count general memory
+in bits. The same proof works for [[file:variant.org][the alternative unit inputs]].
+
+* A cut before the first reveal
+:PROPERTIES:
+:ID: org:01a26f08-bdd3-72b8-b03f-8debd1761a0d
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+Freeze the policy's random choices and the fixed order of ordinary
+tokens. At least b ordinary tokens are gone. For every request
+with any omission the proof of [[file:unit.org::*Three queries force five tokens][the two tests]] supplies one particular
+ending that makes the request fail. With at least three omissions
+it fails for every ending, since at most three ordinary tokens remain.
+
+Suppose z requests have at least three omissions. They save at most
+6z slots. If $z>s$ success is impossible. Otherwise at least $k_z$
+other requests have an omission, since each of these saves at most
+two. Pick that many and mark one fatal ending for each. All choices
+so far precede the first reveal.
+
+Under independent uniform endings the number of marked endings
+that occur has exactly the binomial law in (P). Every such hit
+causes failure in addition to the z forced failures. Future
+decisions may cause more. This bounds success for every frozen
+policy by the maximum in (P). Average over policy randomness.
+The mean over the finite ending vectors bounds the minimum from
+above, so some fixed vector gives the stated upper bound.
+For a deterministic policy at least $\lceil b/6\rceil$ requests
+have lost a token. Their fatal endings can all occur together.
+
+* Schedule the releases of memory
+:PROPERTIES:
+:ID: org:01a26f08-bdd3-72b8-b03f-8dea41d53c78
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+Choose a maximizing z. In reveal order put $H-z-k_z$ fully retained
+requests first, then $k_z$ reduced requests, then z sacrifices.
+This is possible since $b\le H$ implies $k_z\le H-z$. On each
+reduced request omit both signs of an independently uniform label
+chosen at the beginning. Omit every ordinary token of each sacrifice.
+The stored prefix count grows monotonically to
+$6H-6z-2k_z\le M$.
+
+On a full reveal select a five-token witness, freeing one slot.
+On each reduced reveal add the special token, using the witness
+omitting the discarded label if it is optional. If the label is
+compulsory, keep any legal weights on the remaining tokens. The
+obstruction ensures failure. On a sacrifice keep the special token
+alone. After the full reveals the slot count only increases, ending
+at $5H-4z\le M$. Thus both peaks fit, including final outputs.
+For every fixed ending vector the number of failures is z plus
+exactly the binomial variable in (P). Taking $z=\lceil b/6\rceil$
+and no reduced requests proves deterministic attainability separately.
+
+* Two readings of the same budget
+:PROPERTIES:
+:ID: org:01a26f08-bdd3-72b8-b03f-8de9aee6b9fb
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+For 64 requests and 320 slots an oracle knowing the endings fits all
+64 five-token witnesses. Without advance knowledge the sharp
+all-pass probability is $(2/3)^{32}$. If eleven failed requests
+are allowed, a deterministic policy can guarantee the target by
+retaining none of their ordinary tokens. The other 53 requests
+need 318 slots at the cut. The final count is 276. The optimizer
+changes because the objective changed. Capping every request at
+five separately would forbid that policy.

@@ -8,7 +8,7 @@
 :END:
 
 Use the seven unit masses and the arrival, eviction and output rules
-of [[file:unit.org][the unit game]]. Replace its special vector by a cyclic permutation
+of [[file:unit.org][the unit game]]. Fix the ending independently of policy randomness\nand reveal it only when the special token arrives. Replace its special vector by a cyclic permutation
 of \(c=(5,-4,0)\), use \(|u|\le\log(5/4)\), and divide all vectors,
 including the three standard basis labels, by eight. All values have
 norm below one. Within each input the largest distance is
@@ -65,10 +65,10 @@ prefix value has nonnegative second coordinate. Thus
          w\ge(2/7-2/375)/4>7/100 .
 \]
 The following contrast bound avoids estimating the two normalizers
-separately. Use a nonnegative test on the tokens that vanishes at c.
+separately. Use a linear test nonnegative on the tokens that vanishes at c.
 If only one key sign contributes to the test, reflect u if necessary
 to make it positive. Write m for the total summary mass at key −1.
-If the test is nonzero, its readings at the two endpoints are
+If the summary gives a positive reading, its readings at the two endpoints are
 \[
  B_+=\frac{K}{1-w-m+w/r+m/r^2},\qquad
  B_-=\frac{K}{1-w-m+wr+mr^2}
