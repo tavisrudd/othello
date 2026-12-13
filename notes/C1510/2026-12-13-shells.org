@@ -1,0 +1,162 @@
+#+title: C1510 · From one ball to infinitely many shells · 13 December 2026
+
+* Which local noise is optimal?
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-365e0953a921
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Use the [[file:2026-12-13-profile.org][Gaussian profile]] with d≥1, λ=L/V>0 and 1≤C<∞.
+Maximize
+\[
+             H(f)=\int\min(\varphi,G*f),\qquad
+       f\ge0,\qquad \int f+\|f\|_\infty/\lambda\le1.
+\]
+Here φ is standard Gaussian and G has covariance I/C. There
+is a unique maximizer up to null sets. It is a constant times
+the indicator of a radial set of finite volume. For C=1 the
+set is a ball. For every C>1 it consists of infinitely many
+bounded shells, possibly including a central ball. Their radii
+have no finite accumulation. These are supports of the *local*
+component before adding observational noise. The actual limit
+also charges a common floor. No finite sampler is required to
+implement infinitely many pieces.
+
+* A linear test determines the maximizer
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-365d2d1ea0f7
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Take a radial maximizer f by existence and rotation averaging
+in the profile proof. Its mass is positive and strictly less
+than one. The Gaussian convolution is real analytic. For instance
+extend its argument to complex coordinates. On compact sets the
+absolute kernel is bounded by a constant times a real Gaussian
+with a wider variance. This also works for convolution against
+a bounded function. Hence G*f−φ is radial analytic and not
+identically zero by integration. Its zero radii are isolated
+by restricting to a line. Thus the tie set is null.
+
+Put D={G*f<φ} and w=G*1_D. For any feasible q, differentiate
+along (1−s)f+s q from s=0. The derivative inside the integral
+is dominated by G*|q−f|. Fubini and optimality give
+\[
+                 \int w q\le \int w f=:t .
+\]
+The set D has positive volume since the mass of G*f is below
+one. Thus w>0 and 0<t<1. The function w cannot be constant.
+Otherwise the maximizer would have to maximize mass alone.
+The supremum mass one is approached on expanding balls but
+never attained. In particular the analytic radial function w
+has a null level set at t.
+
+Testing the linear inequality with
+\(q=\mathbf1_A/(|A|+1/\lambda)\) on bounded sets and exhausting
+{w>t} gives ∫(w−t)₊≤t/λ. Write h=‖f‖∞. Then
+\[
+ t=\int wf\le t\int f+h\int(w-t)_+
+ \le t(\int f+h/\lambda)\le t.
+\]
+Equality forces full use of the budget,
+\[
+       \int(w-t)_+=t/\lambda,\qquad
+       f=h\mathbf1_{\{w>t\}},\qquad
+       h=1/(|\{w>t\}|+1/\lambda).
+\]
+Any other optimizer has the same linear objective since H is
+constant on the segment joining the two optimizers by concavity.
+The same equality argument fixes that optimizer as well, without
+assuming it radial.
+
+* Equal input and output lengths
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-365c921db298
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+For C=1, the ratio (G*f)(z)/φ(z) is the integral of
+exp(z·u−‖u‖²/2) against f(u) du. Along a ray pair u with −u
+to obtain a hyperbolic cosine. The ratio starts below one,
+strictly increases with radius and diverges, since f is nonzero
+off every hyperplane. Thus D is a finite ball. Convolving its
+indicator with a Gaussian gives a strictly radially decreasing
+function. Slice perpendicular to the ray. Each nonempty symmetric
+interval of positive length has strictly decreasing Gaussian
+probability as the mean moves away from zero. Hence {w>t} is a
+ball as well. This reduces the value to a single radius.
+\[
+    \max_{R>0} H\left(\frac{\mathbf1_{\|u\|<R}}
+                                  {v_d R^d+1/\lambda}\right).
+\]
+Here v_d is unit ball volume and the radius is unique.
+
+* Even a small fixed input surplus
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-365bda8b2e72
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+For C>1, if f vanished outside radius R, the ratio (G*f)(z)/φ(z)
+would be at most a constant times
+\(\exp((\|z\|^2-C(\|z\|-R)^2)/2)\) for ‖z‖>R.
+It would tend to zero. D would contain the exterior of a ball
+and hence w would tend to one. As t<1, the support would then
+have infinite volume, a contradiction. Consequently the open
+radial set {w>t} is unbounded. It has finite volume by the height
+formula. It cannot include an unbounded interval of radii.
+Analyticity gives finitely many crossings on every compact
+interval, including at zero. Discarding null boundaries leaves
+infinitely many separated shells. Their widths must tend to zero.
+
+* A finite truncation bound
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-365a7717ad49
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Although infinitely many shells occur, their mass decays rapidly.
+Choose b>0 with Pr_{Z∼G}(‖Z‖>b)<t. For every u in {w>t}, some
+z in D satisfies ‖u−z‖≤b. On the unit ball around u the kernel
+G(z−·) is bounded below by the positive value G((b+1)e₁). Thus
+\[
+ \int_{B(u,1)} f\le
+    \frac{\varphi(0)}{G((b+1)e_1)}
+    \exp[-(\|u\|-b)_+^2/2].
+\]
+Indeed G*f at z is less than φ(z). Cover each annulus j≤‖u‖<j+1
+of the support by unit balls centered in it using a maximal
+one-separated set. There are O_d((1+j)^(d−1)) centers by volume
+of disjoint half-balls in a widened annulus. Summing from integer
+J≥1 bounds the discarded mass. Truncation preserves feasibility
+and loses at most that mass in H by L¹ contraction. For a bound
+independent of the unknown t, any strictly positive lower bound
+on t can be used in the choice of b. The next paragraph supplies
+one.
+
+For any feasible f we have ∫f≤1 and G*f≤‖f‖∞.
+At the optimum h=λ(1−∫f)≤λ(1−H(f)).
+Also 1−∫f=h/λ. To lower bound h, test against one explicit
+feasible unit-ball function to give a positive objective H₀.
+Choose R₀ with Gaussian tail below H₀/2. Then
+H₀≤H(f)≤h v_d R₀^d+H₀/2, giving h≥H₀/(2v_d R₀^d).
+Consequently ∫_D φ≥1−∫f=h/λ. Choose R₁ with φ tail at most
+half this last known lower bound. Inside that ball D has volume
+at least h_lower/(2λφ(0)), where h_lower=H₀/(2v_d R₀^d).
+On the unit ball w≥G((R₁+1)e₁) h_lower/(2λφ(0)).
+Integrate against the feasible unit-ball test in the linear
+inequality to obtain a positive lower bound on t using only
+d,C,λ and Gaussian integrals.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27067-d066-747b-8c06-3659d89a5fcb
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+The cap forces a constant density on its occupied region.
+The support switch comes from comparing the Gaussian tail
+variances. Finite truncation is possible without knowing the
+last occupied radius, which does not exist for C>1. The locations
+and spacings of the outer shells and practical numerical accuracy
+remain open. No claim of a finite optimal menu, timing or priority.
