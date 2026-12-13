@@ -1,0 +1,334 @@
+#+title: C1489 · Local classes of the projected Cauchy equation
+#+date: 2026-12-13
+
+Private mathematical record. The finite-point arguments check and combine
+the scalar Cauchy and even-variation notes of 12 December. Section I works
+directly in the projected system at infinity. No assertion of priority.
+
+* T · Object and conclusions
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbe225e8e137
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+Take n≥1 independent uniform angles and positive lengths. The distinct
+lengths aⱼ have multiplicities nⱼ. Set
+\[
+ X=\sum_i w_i\cos\theta_i,\quad L=\sum_i w_i,\qquad
+ G(s)=\mathbb E(s-X)^{-1}\quad (\Re s>L).
+\]
+Consider the monic homogeneous equation of least order for this branch
+over ℂ(s). All local statements refer to its entire solution space.
+
+For occupations 0≤kⱼ≤nⱼ put λₖ=∑ⱼ(nⱼ−2kⱼ)aⱼ. Let q_λ count the k with
+that value, taking zero at other finite points. Put
+\[
+ B(z)=\prod_j(1+z+\cdots+z^{n_j}),\quad
+ D=B(1),\quad b_j=[z^j]B(z),\quad b_{-1}=0,\quad b=b_{\lfloor n/2\rfloor}.
+\]
+Write J_h(α) for a single Jordan block of size h, omitting size zero.
+
+- The order is R=D−b. In the full system below the first-coordinate
+  kernel has dimension b and consists of polynomial columns.
+- At a finite point λ the positive local monodromy M has rank(M−I)=q_λ.
+  For odd n it acts by −1 on q_λ dimensions and by +1 on the rest,
+  semisimply. For even n its blocks are q_λ copies of J₂(1) and
+  R−2q_λ copies of J₁(1). This includes n=2 and balanced occupations.
+  Extra coefficient poles can be apparent.
+- At infinity the blocks are J_{n−2j}(1) with multiplicity bⱼ−b_{j−1}
+  for 0≤j≤⌊n/2⌋. This is the projected equation in s, with no squaring
+  of the coordinate and no second transform.
+
+* A · What the published argument supplies
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbe189da0e87
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+The only article used as a proof input is Tavis Rudd, /The Picard–Fuchs
+Order of the Two-Dimensional Sunset Pencil/, =sunset-order= v0.2.0,
+local TeX at 86ce7e635, SHA-256
+=b6071d9f5fdf4bc16e89368bc07da0a1f53613bc762f96f5547b4957e30f6c90=.
+Read depth partial, lines 227–540 including both lemma proofs and the
+first application. Zero articles read in full for this record. We use
+the pulled-back argument inside =lem:cyclic= and the statement
+=lem:lap=. The latter concerns a general system. Its first application
+in that paper uses a different independent variable. No private
+recurrence theorem, local Fourier correspondence or radial table is
+needed. Here are the exact inputs and the checks for this use.
+
+Write the regular solution as yₐ(t)=E exp(at cos θ), with expectation
+over one angle. Integrating the angular derivative of sin θ exp(at cos θ)
+gives y″+y′/t=a²y. For each a use (y,y′/a) and tensor the symmetric
+powers on the multiplicity groups, in product coordinates indexed by k.
+Then
+\[
+ Y'=(A-K/t)Y,\qquad K_{kk}=|k|,\quad
+ A_{k,k+e_j}=(n_j-k_j)a_j,\quad A_{k,k-e_j}=k_j a_j .
+\]
+All remaining entries vanish. The first row e gives F=eY=E exp(tX).
+
+The rational row system is simple. The point needed from =lem:cyclic=
+is stronger than descent of simplicity. Its proof at lines 258–352
+works for *every rational row of the quadratic pullback* in coordinates
+(y,y′/a) of the ordinary oscillatory equation. Its decaying remainder
+argument uses the polynomially bounded inverse fundamental matrix on
+the positive ray, then separates the individual frequencies ±2aⱼ
+by conjugating the loop logarithm. Their distinctness uses only distinct
+positive aⱼ, even when aggregate sums agree. Replacing its variable by
+it and changing the derivative coordinate by a nonzero constant carries
+that rational simplicity to our modified equation. For a single slot
+the same proof uses one conjugate pair and the two frequencies ±2a,
+so no n≥2 condition is needed in this step.
+
+For clarity, a consequence used twice below is that no nonzero rational
+row annihilates a nonzero local solution. The annihilating rows form a
+proper differential submodule, hence zero. The same holds for the dual
+system by taking annihilators of submodules. Neither system has a nonzero
+solution exp(ct) times a rational column, since in dimension D>1 there
+would be a nonzero rational row annihilating it.
+
+The endpoint lemma =lem:lap= for a simple system with coefficient A+R₀/t
+gives Laplace order D−dim ker J, when positive. It requires invertibility
+of hI+R₀ for negative integers h, a fundamental matrix P(t)exp(J log t)
+with nilpotent J and meromorphic P and inverse, eP holomorphic, and an
+output ePv for v in ker J ∩ im J with exponential bounds on the output
+and all its derivatives. Here R₀=−K passes the integer test. Reduction
+of order gives yₐ(t)∫ dt/(t yₐ(t)²)=yₐ(t) log t plus a holomorphic
+function since yₐ(0)=1. In the derivative coordinate the log-subtracted
+column has only a simple pole. Tensoring gives the required meromorphic
+gauge with eP holomorphic. J changes one logarithmic factor to regular.
+The all-regular vector v is killed by J and is its image from the
+one-log level. Each derivative of F on the positive ray is bounded by
+L^h exp(Lt) for derivative order h. Absolute convergence gives the
+Laplace transform G in the stated half-plane. The lemma includes the
+endpoint justification via the jump of F log(−t) plus a holomorphic
+function. Ignoring the endpoint in an integration by parts would not
+establish minimality.
+
+Here is the chain count, also used in I. In symmetric tensor coordinates
+J acts as the sum of the elementary raising operators, lowering the
+level |k| by one. Its adjoint for the inherited tensor inner product
+satisfies [J,J*]=nI−2K. If Jv=0 at level j then
+\[
+ J(J^*)^h v=h(n-2j-h+1)(J^*)^{h-1}v .
+\]
+This follows by induction using the commutator. Taking norms first
+forces j≤n/2 and then gives a chain from j through n−j. Its orthogonal
+complement is stable under J, J* and K, so iteration gives a decomposition.
+Subtracting successive level dimensions up to the middle shows that
+bⱼ−b_{j−1} chains start at j. Thus dim ker J=b<D, proving R.
+
+* B · The full system and the polynomial kernel
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbe0bdacc3a9
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+Laplace transforming the regular column after multiplying by t gives
+\[
+ (sI-A)W'=(K-I)W. \tag{1}
+\]
+The factor t kills the endpoint term and eW=G. In each two-dimensional
+factor A is induced by the off-diagonal flip times aⱼ. In the ± basis
+of that flip, A on the full tensor is diagonal with entries λₖ.
+The single-factor level operator becomes half the identity plus a purely
+off-diagonal matrix. Hence for spectral projection Pλ,
+\[
+ P_\lambda K P_\lambda=(n/2)P_\lambda,\qquad
+ \operatorname{rank} P_\lambda=q_\lambda .
+\]
+Indeed every nondiagonal contribution changes the sum by ±2aⱼ.
+The system is regular singular at these points and at infinity.
+
+For u∈ker J take the meromorphic vector Yᵤ=P(t)u and form
+\[
+ W_u(s)=\operatorname{Res}_{t=0} e^{-st}Y_u(t)\,dt.
+\]
+These are polynomials solving (1) by the residue of a total derivative,
+and eWᵤ=0. Vanishing of this polynomial kills every pole coefficient
+separately. The space of holomorphic columns has dimension one since
+(hI+K)yₕ=Ay_{h−1} for h≥1 and y₀∈ker K, and the regular column exists.
+Thus the residue construction gives b−1 independent polynomial columns.
+All have e(sI−A)Wᵤ=0 by the residue of the derivative of exp(−st)eYᵤ
+and eK=0. A constant coordinate column at any level-one index solves
+(1), has first coordinate zero and has e(sI−A)W nonzero. This gives b.
+
+Stack the first row and its derivatives under (1) up to the first
+rational dependence, excluding that dependence. At a generic ordinary
+point these rows have full row rank and arbitrary initial columns exist.
+Thus this rank equals the dimension of the image in scalar solutions,
+by uniqueness for the corresponding monic scalar equation. The kernel
+above bounds that rank by D−b. The image includes G, so A bounds it
+below by D−b. The monic equation is therefore minimal for G, since
+subtracting two such equations would yield a smaller one. This proves
+surjectivity and identifies the full kernel. The map commutes with
+continuation. Away from the λₖ, all scalar solutions extend across
+finite poles of this scalar description by lifting to (1).
+
+* C · Nonresonant finite points
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbdfa3f101ef
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+At λ occurring among the sums put P=Pλ, z=s−λ and r=n/2. The residue
+S=P(K−I) satisfies S²=(r−1)S and acts by r−1 on im P. For odd n the
+two possible eigenvalues are 0 and a nonintegral half-integer. A gauge
+with constant term I to the pure residue equation is obtained recursively
+by inverting hI−ad S for positive integers h. These inverses are O(1/h).
+Convergence follows by the majorant in D. Thus the full monodromy is
+semisimple with q_λ negative signs. The polynomial kernel is fixed and
+the negative space survives intact.
+
+* D · Resonance before projection
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbde83a2dd91
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+Let n be even, r=n/2≥1. A dual column of (1) written as (sI−A)ᵀU obeys
+\[
+ (sI-A)^T U'=-K^T U . \tag{2}
+\]
+The gauge is single valued on the punctured disk. The residue
+T=−PᵀKᵀ has T²=−rT, acting by −r on im Pᵀ. Its kernel has dimension
+D−q_λ.
+
+There is no meromorphic solution with a pole. Otherwise the residue
+B(t)=Res_{s=λ} exp(st)U(s) ds is exp(λt) times a nonzero polynomial
+column. Each negative coefficient gives a separate power of t.
+Under this residue s acts as ∂ₜ and ∂ₛ acts as −t. Applying (2) in
+the displayed order gives
+\[
+ t B'=tA^T B+(K^T-I)B .
+\]
+Therefore (tB)(−t) solves the dual equation of A, contradicting the
+rational-row consequence in A.
+
+Write zU′=(T+∑_{j≥1}Tⱼz^j)U. Holomorphic solutions with prescribed
+V₀∈ker T exist uniquely since hI−T is invertible for h≥1. For leading
+u₀∈im Pᵀ solve
+\[
+ U=z^{-r}\sum_{h\ge0}u_hz^h+(\log z)V(z),\quad
+ ((h-r)I-T)u_h=\sum_{j=1}^h T_j u_{h-j}-V_{h-r},
+\]
+where V is a holomorphic solution and negative indices mean zero.
+Until h=r all positive steps are invertible. At resonance choose
+V₀=(I+T/r)∑_{j=1}^r Tⱼu_{r−j}, the projection onto ker T along im Pᵀ.
+Set the free ker T component of uᵣ to zero. Subsequent steps are
+invertible. For convergence take a smaller radius a with ∑‖Tⱼ‖a^j
+finite. After weighting coefficients by a^h, the recurrence bounds
+each norm by C/h times that sum times the preceding maximum, plus
+C/h times a bounded forcing sequence. First do this for V, then for u.
+Past a fixed index the maximum remains bounded. The same argument works
+for C and I.
+
+If V₀=0, uniqueness kills V and any nonzero u₀ gives the excluded pole.
+Thus the obstruction has rank q_λ. The D columns constructed above are
+independent by their leading pole vectors and holomorphic initial data.
+Variation on (2) sends the pole columns to 2πiV and kills holomorphic
+ones, so its square vanishes. Inverse transpose and the single-valued
+gauge give the same variation rank and block sizes on (1).
+
+* E · Resonance after projection
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbddede0978c
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+The fundamental matrix of (2) just built is H(z)(I+N log z) with H
+meromorphic and N²=0, since each V is a constant combination of the
+holomorphic columns. Its determinant equals det H and is nonzero on a
+punctured disk. Thus inverse transpose and the gauge give columns of
+(1) of the form C(z)+(log z)Q(z) with meromorphic coefficients. In fact
+both coefficients are holomorphic. At any negative lowest power, first
+the log term then the constant term must vanish since S has no negative
+integral eigenvalue. At degree zero Q(0)=S C(0)∈im P. This also applies
+to the nilpotent residue when n=2.
+
+Suppose a variation column were a nonzero polynomial W=∑ cⱼ z^j.
+Then (A−λI)c₀=0. Equation (1) gives
+\[
+ (j+1)(\lambda I-A)c_{j+1}=(K-(j+1)I)c_j .
+\]
+With dⱼ=(−1)^j j!cⱼ this says (A−λI)d_{j+1}=(K−(j+1)I)dⱼ,
+including the terminal zero. Hence exp(λt)∑ dⱼ t^{−j−1} solves the
+primal system of A, again impossible. Thus variation misses the
+polynomial kernel except at zero. Its rank on the scalar quotient is
+q_λ and its square still vanishes. This proves the even table without
+deducing logarithms from the residue alone.
+
+* I · The projected blocks at infinity
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbdc14f25c08
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+Set x=1/s and write (sI−A)W=x^{−K}U. This gauge is single valued.
+Split A=H+L₁ into the terms lowering and raising the level respectively,
+so H has entries (nⱼ−kⱼ)aⱼ at (k,k+eⱼ). Since
+((sI−A)W)′=KW, direct substitution gives
+\[
+ xU_x=-K\big[(I-H-x^2L_1)^{-1}-I\big]U,\qquad
+ W=x x^{-K}(I-H-x^2L_1)^{-1}U .
+\]
+The inverse exists at zero since H strictly lowers level. The residue
+Z=−K H(I−H)^{-1} is nilpotent. The gauge argument of C now gives
+U=P∞(x)exp(Z log x)v with P∞ holomorphic and P∞(0)=I.
+
+H is diagonally conjugate to J by level-preserving scaling of individual
+factors. For example, conjugating J by the diagonal with entries
+∏ aⱼ^{−kⱼ} gives H. Use the chains of A, scaled accordingly, where
+“A” refers to section A. Each chain is invariant under K, H and Z.
+On a chain from level j>0 to n−j the first downward step of Z from level
+h>j is −(h−1)H, nonzero, and the other terms drop at least two levels.
+Thus it gives one block of length n−2j+1. On the unique chain starting
+at zero the last step into level zero is killed by K. Levels 1 through
+n give a block of length n and level zero a separate singleton.
+Consequently ker Z has dimension b+1. With the gauge fixed, these are
+precisely the locally invariant columns.
+
+For v∈ker Z the coefficient of x in the scalar reply eW is
+\[
+ \ell(v)=e(I-H)^{-1}v .
+\]
+Every polynomial in the kernel of B has this coefficient zero. Here and
+below the kernel means the first-coordinate kernel identified in section
+B. The level-one vector u on the chain from zero satisfies Zu=0 and
+ℓ(u)=eHu≠0. Dimension b therefore makes the polynomial kernel exactly
+ker Z ∩ ker ℓ in these coordinates. The line of u is the bottom of a
+longest block, so it belongs to im Z^h for 0≤h<n.
+
+For these h the dimensions of ker Z ∩ im Z^h count blocks longer than h.
+Quotienting by the polynomial kernel subtracts this count minus one
+from rank Z^h. This is exactly the rank sequence obtained by leaving the
+length n block intact and shortening every other block by one. For h≥n
+both sequences are zero. Exponentiating preserves nilpotent block sizes,
+which proves the table in T. In particular n=1 gives a single invariant
+scalar solution. Meromorphic gauges on the punctured disk and possible
+apparent scalar poles do not affect this calculation.
+
+* X · Exact checks
+:PROPERTIES:
+:ID: org:01a26e56-d56c-7340-a3b8-dbdbe455e942
+:ADDED: [2026-12-13 Sun 00:38]
+:END:
+- For one slot, G=(s²−a²)^{−1/2} with the branch asymptotic to 1/s,
+  by the elementary tangent half-angle integral. There is one negative
+  sign at each endpoint and identity at infinity.
+- At two equal slots B=1+z+z², D=3, b=1, while two distinct slots give
+  B=(1+z)², D=4, b=2. Both have order two. Every occurring frequency
+  gives one size-two block, even the zero frequency at equal lengths.
+  There the two labelled balanced signs give just one occupation.
+- At lengths 1,2,3,4, B=(1+z)⁴ gives R=10. The two subsets of mass
+  five are {1,4} and {2,3}. At zero the scalar blocks have lengths
+  2,2,1,1,1,1,1,1. At infinity they have lengths 4,2,2,2. The balanced
+  subsets can disappear under perturbation without changing R.
+- At lengths 1,1,2 the two balanced occupations select either both ones
+  or the two. Here D=6 and b=2. At zero there are two positive and
+  two negative signs. Infinity has lengths 3 and 1.
+- The lists (1,2,2) and (1,1,3) have equal B and the same total. Their
+  occupation polynomials by chosen mass are respectively
+  (1+z)(1+z²+z⁴) and (1+z+z²)(1+z³), both ∑_{j=0}^5 z^j. Thus even the
+  collection of separate local classes including infinity agrees.
+  Nonetheless E X²=∑ wᵢ²/2 is 9/2 versus 11/2 by independence. The
+  actual germs differ at s^{−3}. Taking either choice independently at
+  scales 6^j for 0≤j<m yields 2^m distinct lists with the same local
+  classes, since the scale ranges are disjoint and base-six digits give
+  each selected mass once. Their second moments remain pairwise distinct
+  by uniqueness of digits 0,1 in base 36 after subtracting the common
+  baseline. No assertion about simultaneous conjugacy is needed.
