@@ -96,8 +96,13 @@ decisions. Track live state with =c= in the respective repository.
   · [[file:../C1502/access.org][adaptive access]] · [[file:../C1503/index.org][one lost group]] · [[file:../C1504/index.org][balanced spectral decoder]]
   · [[file:../C1505/index.org][seven equal masses]]. Follow the [[file:reading.org][reading map]] for claims and reviews.
 
+- [[file:2026-12-13-approximation-export.org][Three first exports and one disclosure patch]] · [[file:2026-12-13-radial-export.org][radial-moment-inversion and Zenodo lookup]].
+  Independent follow-up verified the five manifests, lightweight tags at HEAD,
+  clean mirrors, all manuscript and guide PDF bytes and summary parity.
+  Four landing pages still need verification. See [[file:../C1515/guide-plan.org][C1515 guide scope]]
+  before the next export.
 - [[file:../C1509/2026-12-13-review.org::*Export handoff][attention-subset-cost · export handoff]] · Check the pending repository URL before publication.
-- [[file:../C1510/2026-12-13-multi-review.org::*Guide validation and release handoff][C1510 · two private assemblies ready for public-source preparation]].
+- [[file:../C1510/2026-12-13-multi-review.org::*Guide validation and release handoff][C1510 · two reviewed assemblies exported locally]].
   [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]] have distinct masters,
   guides and review records. Both prospective landing URLs returned 404.
 - [[file:2026-12-13-export.org][First standalone exports and mirror checks]] follow the morning handoff.
