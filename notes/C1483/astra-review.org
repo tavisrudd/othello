@@ -1,0 +1,117 @@
+#+title: C1483 · weighted-sphere-moments · Astra mathematical referee
+#+date: 2026-12-12
+
+* Cold mathematical referee report · cf14c9b8d
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-811214c67069
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+** Source and coverage
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-81110aacd8cd
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+I read main.tex, oscillations.tex, collisions.tex, orders.tex, recovery.tex and README.md, and checked text extraction and page boundaries on all 14 pages of main.pdf. These files matched the requested revision. I assessed the mathematical arguments directly. I did not independently audit priority, the cited papers, the reproducibility of the PDF build or the author’s attestation. No computational certificate or formal proof is needed for the arguments presented.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-8110d5b9dcbd
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+The title and abstract suggest mathematical statisticians and asymptotic analysts interested in exact finite-sample distributions. The opening five-laboratory example asks whether cancellation at a common critical height can smooth the skewness density. Theorem =thm:survival= answers that every nonconstant occupation height remains singular, with a finite explicit delay bound. The paragraph immediately following it identifies the mechanism. Three rotated Airy expansions distinguish occupations even when their frequencies coincide, and stationary phase in mean and radius preserves the delay. Theorems =thm:minima= and =thm:recovery= give exact differential order, recurrence width and algebraic recovery from the first \(n-1\) nonconstant even moments. The opening specifies positive normalized precisions, \(n\ge3\), and a common Gaussian mean. The final section distinguishes exact arithmetic from noisy inversion.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810f2f435035
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+The main result addresses a real obstruction to using the local Morse formula. Leading cancellation occurs even in the elementary opening example and can persist to any prescribed positive odd order. The strongest additional result is that every recurrence remembers occupation multiplicities invisible in the list of distinct singularities. The recovery theorem gives a complementary practical result for initial segments. The related-work discussion separates the ordinary sample, one-scale Airy products and local Morse contributions from the present claims. I found no internal overstatement of precedence. An independent novelty verdict remains outside this review.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810ecfa5edb3
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+I found no counterexample or unsupported essential inference.
+
+- The constrained Hessian, phase signature and normalization agree in the weighted metric. The absolute continuity argument covers \(n=3\). The two-variable transfer has determinant \(-4\), signature zero and nonvanishing coefficient also at balance.
+- In =lem:three-rays= the rational right inverse and polynomial bound on the inverse fundamental matrix justify passage from formal cancellation to exact identities. The rotation argument excludes a common eigenline. Conjugation separates the individual raising and lowering operators because the /single-scale/ frequencies \(\pm 2a_j\) are distinct, independently of subset-sum coincidences. The derivative matrix then proves formal independence, and its determinant estimate gives the stated delay bound.
+- In =thm:delay= the logarithmic derivative recurrence has strictly negative coefficients. The vanishing degree-\(N-1\) coefficient and the impossibility of an even polynomial give \(N-3\). The sharpness construction correctly excludes additional half-mass selections using the derivatives of the small pairs. Appending the old total cannot add another quarter-mass selection. I checked both examples, including the \(99:31\) ratio, the left-sided power and the logarithmic singularity.
+- The exact Fourier substitutions preserve the commutator. The Euler operator creates no origin term even at \(\beta=0\). The shifted symbol argument counts independent exponents, and the shrinking cutoff legitimately extends eventual recurrences to every index. The transformed recurrence gives the claimed positive roots and the balanced inequality \(d+2\operatorname{ord}_0p\ge q_0\). The two sphere constraints and the parity-block image dimension attain the respective lower bounds.
+- The recovery proof has consistent Gaussian scaling, lowering identity and triangular transformations. The inverse uses positive connected-pairing counts, then normalization recovers the missing polynomial coefficient even with repeated roots. Balanced product trees and series arithmetic give the stated field-operation costs. The final dimensional lower bound appropriately concerns continuous measurements.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810dbc9ded48
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+The opening example earns its position by showing why leading stationary phase cannot settle the question. The distinction between a local transfer of delay and an exact transport of equations is particularly effective. The proof of =lem:three-rays= explicitly handles errors smaller than every inverse power, a point where an abbreviated argument could fail. The program of the paper is legible from the opening two pages.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810c95ae2240
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+No blocking, substantive or required minor corrections. One optional clarification, *P1*, concerns collisions.tex lines 166–169. The inverse sums \(16/15\) and inverse-cube difference \(1024/1125\) use the displayed relative precisions. Normalized weights multiply these quantities by \(32\) and \(32^3\), respectively. The example already calls the inputs relative precisions, and the delay is invariant under scaling. Adding “before normalization” would remove the small chance of a reader comparing the numbers directly with =eq:delay=.
+
+** Editorial recommendation — no further required changes
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810b4262c317
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+The arguments support the stated conclusions at the stated level of generality. I recommend acceptance on mathematical and expository grounds, subject to the editor’s independent assessment of priority and venue fit.
+
+* Calibrated mathematical pass · cf14c9b8d
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-810a67d93b07
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+** Reader and scope
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-8109d5fb3935
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+After recording the preceding report I read [[file:../C1479/weighted-sphere-moments.org][the brief]], [[file:index.org][the development scope]] and [[file:../C1479/examples.org][worked example 7]]. The brief gives applied analysts priority among the readers inferred independently. The statistician’s transition from inverse variances to weighted sphere area is explicit in the opening. The proof of survival comes before the upper bounds, a useful ordering because it resolves the opening puzzle first. The separate multiplicity statement retains the balanced case. No disagreement with the proposed scope. Private development approval is distinct from venue or release approval. This report covers the paper and README. It does not validate the guide, demo notes or a future release assembly.
+
+** Additional stress tests
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-8108ce12df10
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+- Against [[file:../C1452/2026-12-12-airy-transfer.md][C1452 §§4 and 7]], the diagonal multiplier in =prop:transfer= includes the area normalization, power of the radius and factor \(\pi\) from the indefinite Hessian. If a lower coefficient cancels, all its radial derivatives cancel as well because every angular contribution at the same height has the same radial scaling at that order. The tangent computation independently gives relative coefficients \(-33/4,31/12\) with opposite leading phases. The ratio applies to the first correction on the sphere.
+- For =lem:three-rays= the polynomial growth needed for the inverse matrix is along the individual rotated rays. No comparison across a sector or assumption of distinct subset masses enters. At frequency zero the symbol argument still sees \(q_0\) independent exponents. In the width argument the square in the transformed variable contributes \(2\operatorname{ord}_0p\), explaining the different bound there.
+- The argument on exceptional indices in orders.tex lines 106–123 supplies [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §5]] locally. The Euler derivatives of the shrinking cutoff are bounded in rescaled coordinates. Thus extending to small indices costs no polynomial multiplier, preserving the degree bound. No publication dependency on =phasor-recurrences= remains for this step.
+- The lowering operator of [[file:../C1445/2026-12-11-fast-weighted-moments.md][C1445 §2]] is applied only to columns beginning in strictly negative degree. The conversion at infinity is triangular even for repeated weights. The manuscript limits cost claims to exact arithmetic and leaves the general sharp delay problem open. No noisy recovery or implementation claim needs supporting evidence.
+
+** Imports and attribution
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-81076be70c10
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+The following are partial passage checks of original text extractions in the shared literature cache. They support comparisons. The proof develops the needed formulas locally.
+
+- arXiv:1405.4451, §3.2 Proposition 3.5 and (20). The order concerns the constructed density equation, and the Airy representation concerns the Gaussian cube transform. The text keeps both objects distinct.
+- arXiv:2302.05365, Proposition 2.24(1–3). Irreducibility of the symmetric power is stated separately from the coprimality hypothesis for cohomology. The manuscript uses a direct multiscale proof.
+- arXiv:0803.1550, Proposition 1 and the opening of its formula. The single-point dependence on the index modulo four supports the stated comparison. No inference about cancellation of the sum is imported.
+- DOI 10.1016/j.jco.2004.09.009, §3.1 Theorem 1. The cited Newton conversion uses a precomputed tree for power-of-two length. The manuscript gives its own balanced split and includes tree construction in the arithmetic bound.
+- The local =papers/skewness-distribution/main.tex=, =thm:moments= and the continuation discussion support the equal-weight attribution. I did not compare the exact Zenodo 0.6.0 bytes. For Mulholland I relied on [[file:../C1452/2026-12-12-airy-audit.md][C1452 source record 4]], which records abstract-level support for leading terms. I did not independently inspect the Summary. Neither reference supplies a necessary proof step here. This is no priority verdict.
+
+** Recommendation
+:PROPERTIES:
+:ID: org:01a26e2e-225c-7266-b6c6-8106d0633b5a
+:ADDED: [2026-12-12 Sat 23:54]
+:END:
+
+No further required mathematical changes. P1 remains optional. The author or editor can verify it by comparing the sum 32 of the displayed precisions with the normalization in =thm:delay=. No additional finding from calibration.
