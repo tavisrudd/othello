@@ -1,0 +1,257 @@
+#+title: C1532 · Two certified modes under a control deadline · 13 December 2026
+
+* What the controller buys
+:PROPERTIES:
+:ID: org:01a270a0-2a02-75a1-8688-c0d689868aae
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+Both modes certify the action they return. A heuristic may
+propose an action in either mode. Its origin never determines
+its proof status. This is a proposal for Opus, not a claim
+about a shipped Ergodis feature. Use the same model snapshot,
+uncertainty set, horizon, intervention and cost in both modes.
+
+- Certified approximate A · Exhibit feasibility and a checked
+  quantitative bound sufficient for this decision. For a
+  minimization, a feasible action of cost U and an independently
+  verified lower bound L certify gap U−L. Compare against the
+  current allowed loss. Alternatively certify the same action
+  across all remaining possibilities, or certify a correction
+  error in the control norm as below. State which guarantee.
+- Certified exact E · Prove optimality or solve the specified
+  equations exactly. A feasible solution and equal verified
+  lower bound suffice for a minimization. For a unique linear
+  correction an exact zero residual and domain checks suffice.
+  Exact arithmetic on an approximate or stale model does not
+  remove uncertainty about the plant.
+
+Require each mode to include the snapshot identity and age,
+action, proof object, assumptions, guaranteed next-state set,
+expiry and full resource charge. An independent checker must
+bind the proof to the applied action, including its quantization.
+Uncertainty in the state, plant and execution survives both
+modes. Reject stale, incomplete or incompatible certificates.
+A rejection is no authorization to actuate. A previously
+verified fallback is usable only within its own invariant set
+and lifetime. If none is available, report loss of the guarantee.
+This failure outcome is not a third solve mode.
+
+Budget sensing, generating the candidate, verification, dispatch
+and any reserve for escalation before the deadline. If an A
+attempt followed by E cannot fit, choose before starting A or
+use a previously checked bound to route directly. A smaller
+residual delivered a tick late can destabilize the loop.
+
+* A concrete Ergodis calculation
+:PROPERTIES:
+:ID: org:01a270a0-2a02-75a1-8688-c0d538fc3195
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+Use the [[file:../C1530/lag.org][one-tick delayed Fisher controller]] in its *fixed linear*
+regime. For a positive rational weight vector over m-subsets
+let C be the exact covariance and M the [[file:../C1523/extremes.org][spectral comparison]] on the quotient by constants, with M≤C≤2M.
+The zero-sum rational right side g encodes the measured error.
+Let z=C⁻¹g, equivalently the unique minimizer modulo constants
+of wᵀCw/2−gᵀw. Check the gauge and compatibility explicitly.
+Use the [[file:~/src/ergodis-private/notes/C1675/index.org][Ergodis C1675 assessment]] as a possible source of actions
+and products. No implementation is assumed.
+
+1. Cheap A. Return w=(2/3)M⁻¹g. Division of g_i by the exact
+   marginal variance gives a representative of M⁻¹g. Check the
+   weights, positive variances, rates and formula. Since the
+   preconditioned spectrum lies in [1,2], the error polynomial
+   1−2λ/3 gives relative C-norm error at most 1/3. This is a
+   certificate even without computing the true solution.
+2. Other heuristic candidates can use a residual certificate.
+   For r=g−Cw put D=rᵀM⁻¹r and J=2gᵀw−wᵀCw. The squared
+   error d=rᵀC⁻¹r is in [D/2,D] and the squared solution norm
+   is J+d. Thus for J>0 the relative squared error is at most
+   D/(J+D). Also the objective gap is at most D/2 regardless
+   of J. Enclose the terms outwards. If g=0 return zero directly.
+   The sharper interval of [[file:../C1525/audit.org][the capped audit]] can replace this one.
+3. E. Use a [[file:../C1525/direct.org][direct solve]] or any other candidate generator.
+   Verify Cw=g exactly using rational data or certified integer
+   reconstruction, including all contrasts. The checker need
+   not repeat the factorization. The exact correction need not
+   be an exact solution of the nonlinear fitting problem.
+
+Repeated use of fixed weights may amortize exact setup. Reprice
+both modes when the fit or precision changes. Do not claim
+that a heuristic is faster until the proof costs are included.
+
+* A controller that spends the minimum number of exact solves
+:PROPERTIES:
+:ID: org:01a270a0-2a02-75a1-8688-c0d4ccc527b6
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+Let W be a certified upper bound on the two-state error norm
+of C1530, normalized to have allowable radius one. For current
+and previous errors u,v this norm before rescaling is
+\[
+ W(u,v)^2=\|u-v/2\|_C^2+\tfrac18\|v\|_C^2 .
+\]
+A model that cannot observe W exactly can propagate its upper
+bound. It must start with a valid bound. At gain 3/8 the
+C1530 energy estimate gives two conservative update maps
+\[
+ A_t(w)=a w+b_t,\quad E_t(w)=e w+b_t,
+ \qquad a=.97,\quad e=.62 .
+\]
+Indeed the actual certified multipliers are at most
+(√6+√2)/4 and √(3/8) respectively for solve errors 1/3
+and zero. Here b_t≥0 pays for all other disturbances in W
+units, including post-solve quantization and target motion.
+A correction-input perturbation with inverse C norm at most
+ζ can be charged by adding γ(1+error factor)ζ in the
+corresponding units, by the triangle inequality. Use the larger
+valid allowance for both if applying the common b_t theorem.
+For the nonlinear extension of C1530 recompute both multipliers
+from the Hessian variation. Neither .97 nor .62 is automatic.
+
+** Exact trigger for the common-deadline case
+:PROPERTIES:
+:ID: org:01a270a0-2a01-75a7-9bee-4b1540cd9f54
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+Assume both certificates are available within the same deadline
+each tick. A costs the baseline budget, E costs one extra token.
+After the choice use exactly the displayed scalar upper bound
+as the next state. The b_t sequence is exogenous and known for
+the present tick. It need not be known in advance.
+
+Use A whenever A_t(w)≤1. Otherwise buy E if E_t(w)≤1 and a
+token remains. If neither works, this current bound has no certified successor. When b_t>1 even a
+perfect solve starting at zero cannot certify the tick this way.
+
+Whenever it stays feasible, this online policy minimizes the number of E calls on every
+finite prefix, even against an offline schedule knowing every
+b_t. The intuition is that postponing an
+exact solve past one cheap tick reduces the later disturbance
+contribution from a b_t to e b_t. A direct comparison covers
+consecutive exact calls too.
+
+Number the ticks from one. For any prefix of length t with
+multipliers c_i in {a,e}, the final bound is
+\[
+ w_t=w_0\prod_{i=1}^t c_i+
+                \sum_{j=1}^t b_j\prod_{i=j+1}^t c_i .
+\]
+Induct on prefixes. Suppose the policy first uses more exact
+calls than some feasible comparison on tick t. It must use E
+there while the comparison uses A, with identical totals through
+t−1. Replace that last policy call by A. Through t the totals
+are then equal and in every earlier prefix the policy spent at
+most as many. Thus every suffix of the modified policy has at
+least as many exact calls as the comparison. Every term above
+is no larger, contradicting failure of A. This proves the count
+claim. If the policy cannot meet the radius even with E at t,
+compare its actual prefix ending with E against any feasible
+schedule. More early calls in that schedule might have helped.
+The count result alone does not rule this out.
+
+** Reserve for a disturbance that even E cannot absorb
+:PROPERTIES:
+:ID: org:01a270a0-2a01-75a7-9bee-4b14848b7de4
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+For a guarantee of feasibility with the online trigger impose
+b_t≤1−e at all ticks, so E always works from w≤1. Under that
+assumption running out of tokens when A fails proves no schedule
+can certify that prefix with the same tokens. Without it the
+minimal-count argument applies to completed feasible prefixes
+only. For example start at .9 and take b₁=.1, b₂=.55.
+A₁=.973 is allowed, yet even E₂ gives 1.15326. Buying E twice
+gives .658 then .95796. Preemptive precision matters for shocks.
+
+At w₀=.8 and constant b=.1, with both modes available, the
+first two cheap updates produce .876 and .94972. A third would
+give 1.0212284. E instead gives .6888264. Four more A updates
+end between .99 and 1, and the eighth tick requires E again.
+Thus exactly one token suffices through seven ticks, two through
+eight. These are designed bounds in normalized units, not
+measured latencies. The theorem minimizes certificates on this
+envelope. A stronger residual check or direct state observation
+can permit another schedule.
+
+* When a deadline, shock or competing task changes the answer
+:PROPERTIES:
+:ID: org:01a270a0-2a01-75a7-9bee-4b139837361d
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+For known future upper budgets b_{t,m}, multipliers q_{t,m}>0,
+integer extra costs c_{t,m} and availability sets D_t, take
+a horizon H with terminal allowable radius one. Index from
+t=1 to H. Precompute the largest admissible incoming radius
+for j remaining tokens by
+\[
+ R_{H+1}(j)=1,\qquad
+ R_t(j)=\min\left(1,\ \max_{m\in D_t,\ c_{t,m}\le j}
+     \frac{R_{t+1}(j-c_{t,m})-b_{t,m}}{q_{t,m}}\right).
+\]
+Discard modes with an infeasible successor or negative numerator.
+An empty maximum means infeasible, including at w=0. A mode
+is available only if the solve, proof check and actuation
+complete in the allotted time and the assumed feedback age
+holds. Backward induction proves necessity and sufficiency
+for the scalar envelope by monotonicity. With two modes this
+is O(H(J+1)) arithmetic for budget J, with two rows of storage
+for the initial decision. Recompute or store later rows to act.
+Use exact rationals or downward-certified thresholds for permission.
+A conservative enclosure failure by itself is no proof of
+mathematical infeasibility.
+
+Even with constant b=.1, start at .9 with one token and no E
+slot on tick two. Greedy A gives .973 and then 1.04381. Reserve
+the next tick by taking E now and A later, ending at .73826.
+A longer solve which changes the number of delayed samples
+requires an augmented state or a separate proof. It cannot
+silently inherit the one-tick bound. If future events branch,
+require all compatible branches to be viable after the current
+choice, allowing later decisions to use newly observed events.
+For mutually exclusive modes of the world with distinct current
+dynamics, intersect their feasible sets for each current action
+before choosing one. A worst-case affine envelope is sufficient
+when it bounds them all, possibly conservative.
+
+* Decision value under uncertainty
+:PROPERTIES:
+:ID: org:01a270a0-2a01-75a7-9bee-4b122ee9ebf7
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+For discrete controls, build the compatible set of models and
+use the [[file:../2026-07-17-c252-decision-focused-fault-discovery.md][common action test]].
+A shared feasible action with regret at most the remaining
+allowance under every compatible model is an approximate
+decision certificate. With zero regret it certifies a common
+optimum without uniquely identifying the model. Require the
+continuation and deadline tests in addition. Solving a nominal
+model exactly cannot generally certify which physical model is
+true. Distinguish an exact robust optimization over the set
+from being optimal in every member.
+
+If the contract also prices expected performance, compare
+interventions including their continuation. For example, if
+both modes are admissible and the expected reduction in loss
+from E relative to A has a checked upper bound G, then skip E
+when G is below its incremental cost plus the future option value
+of its token. This uses the same loss units and includes timing
+and any change in future information. A posterior belief or a
+declared ambiguity criterion is required for expected utility.
+A certificate gap is an upper bound on possible improvement,
+not the expected benefit. An inconclusive test may be resolved
+by obtaining a better physical observation instead of solving
+the same nominal instance more precisely.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270a0-2a01-75a7-9bee-4b11dea308d1
+:ADDED: [2026-12-13 Sun 11:17]
+:END:
+The cheapest viable action can be globally optimal in solve
+count because later contractions remove more accumulated error.
+The sharp caveat is the reserve assumption. A future outage or
+a large shock can make spending early obligatory. The scalar
+backward rule prices that option exactly within its declared
+contract. It does not model unverified state estimates, unlimited
+plant disturbances or changes of delay caused by computation.
+No timings, implementation or priority claim.
