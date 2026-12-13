@@ -1,0 +1,79 @@
+#+title: C1518 · Astra referee report on two supports and separate caps
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dc2740057ea
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+At 598034678, two-supports.org exhibits two ridge tasks requiring
+two features for simultaneous strict gain. The last two sections of
+transfer.org compute the worst independently fitted residual and
+establish sharp rates for bounded heads.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dc1c0c2e002
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+The example isolates the role of changing supports within a fixed
+dictionary. The spectral formula tests feasibility on paired rows
+with a separate choice for each teacher head. It leaves open whether
+a common linear choice achieves that value. Neither result predicts
+out-of-sample performance.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dc0d1d0988b
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+For rank one, the two cross terms have opposite numerators and
+positive denominators. Even equality of both numerators to zero
+precludes strict gain. At Θ=tI the common gain reduces to
+2t³/[(1+t)²(1+3t)²], giving 1/32 at one. The disjoint teacher
+blocks give exactly D_j after multiplication by I/2.
+
+The support-function argument includes x=0. After squaring the
+positive part, the unit-ball maximum at fixed t clips a negative
+top eigenvalue to zero. Taking the supremum removes that clipping
+because t=1 already gives zero. A null student direction can
+require t tending to infinity. The left-endpoint bound covers
+this limit by monotonicity of the negative term in PSD order.
+
+On the stated circle, K−aL=h²yyᵀ has both norms nh², while
+‖K‖_F/n tends to ‖L‖_F/n>0. Orthogonality forces error h²
+per row, proving the exponent claim. Integrating the stated
+entropy derivative gives h²/8+O(h⁴), sharp for the binary loss.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dbf0e509980
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+The contrast between the joint guarantee and the independent
+budgets is clear. Keep the separate quantifiers near the formula.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dbe4cd31a84
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+None.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dbd7f48b963
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+For numerical certification distinguish the exact sampled maximum
+from a computed maximum M with two-sided error at most ε. The latter
+may overshoot. A valid interval for D² runs from max(0,M−ε) to
+M+ε+mesh R² H, where H is a certified upper bound on ‖K‖_op.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fe1-0898-7112-88c6-1dbc249ac10f
+:ADDED: [2026-12-13 Sun 07:49]
+:END:
+Accept with a minor clarification on rounding. The algebra, singular
+endpoint and sharpness examples support the stated sample claims.
