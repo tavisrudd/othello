@@ -274,8 +274,9 @@ repetitions. Thus
 \[
    N_\tau-\tau\le r+\sum_i(N_{b_i}-b_i)-\lceil l/2\rceil .
 \]
-This bound alone need not give (1), which also uses $l\ge2s$
-in the singleton case.
+This bound also implies (1) for singletons. In that case
+$l=r+s\ge r+\tau$, so $2r\ge2N_\tau-2\tau+l\ge2N_\tau-\tau+r$.
+For the improved grouped cap see [[file:grouped.org][the restriction argument]].
 
 For an explicit grouped lower family take $b\ge2$, $d\ge3$.
 In a dual space $E^*=H\oplus F$ of dimension $b-1+d$ take
