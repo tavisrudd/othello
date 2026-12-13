@@ -15,14 +15,18 @@ suffice. The [[file:entropy.org][C1522 volume and quantization bounds]] give the
 second term for all fixed key and value dimensions. These are deductions
 here. This is a positive comparison with no priority verdict.
 
+For attention, write L=ln(1/ε), ℓ=ln L, P=L/ℓ. The first-order
+bit bound in [[file:entropy.org][C1522]] acquires the relative correction h ln(ℓ)/ℓ
+with remainder O(1/ℓ) for fixed h,d,B and public T≥M_floor(P).
+The [[*Sharpening the C1522 estimate][proof below]] uses no prior entropy lower bound.
+
 * Primary result and access
 :PROPERTIES:
 :ID: org:01a270d2-0147-742d-bfbc-e34580d2852f
 :ADDED: [2026-12-13 Sun 12:12]
 :END:
 
-Thomas Allard and Helmut Bölcskei, [[https://arxiv.org/pdf/2405.11066v2][Metric Entropy of Analytic Function
-Classes via Ellipsoidal Methods]], arXiv:2405.11066v2, 25 June 2026.
+Thomas Allard and Helmut Bölcskei, [[https://arxiv.org/pdf/2405.11066v2][Metric Entropy of Analytic Function Classes via Ellipsoidal Methods]], arXiv:2405.11066v2, 25 June 2026.
 Read depth *partial*. Checked the PDF's notation and Definition 1,
 metric (15) on p. 9, Definition 17, the discussion of (26), and the
 statements of Theorem 18 and Corollary 19 on p. 11. Used the extracted
@@ -68,7 +72,7 @@ at a factor two in distance. The uniform ratio bound uses \(Z\ge e^{-B}\).
 In reverse, recovering both suffix responses for T copies of (0,0)
 or of (0,1) recovers \(1/(Z+1)\) by subtraction and then N to
 \(O_B(\varepsilon)\). The volume lower bound below applies even
-at the prescribed finite real query set. Hence the compact-support
+at the prescribed finite real query set, which depends on ε. Hence the compact-support
 subclass attains both terms in the comparison, even in the weaker
 real-query metric. One real channel alone has half the displayed
 leading coefficient, as is also seen by keeping only Z in the
@@ -137,6 +141,16 @@ and the finite binomial sums. Now
 since \(r^2=o(\ell)\). The total rounding and grid overhead
 \(O_{h,d,B}(p^{h+1})\) is \(O_{h,d,B}(LP^h/\ell)\).
 Multiply by d+1 and divide by \(\ln 2\).
+
+For the scalar compact subclass the same upper estimate holds
+on the complex disk. Bound each term there by its absolute
+Taylor coefficient since |z|≤1. Approximate the two real moment
+lists separately to half tolerance and add their errors by the
+triangle inequality. The tail estimate uses |Bzx|≤B. Taking
+centers inside the subclass costs at most a factor two in
+accuracy. Restriction to the finite real query set supplies
+the matching lower estimate. This argument concerns the entire
+transform, with no division by a complex normalizer.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:

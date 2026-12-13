@@ -46,6 +46,7 @@
 - [2026-12-13 Sun 12:04] [[file:../C1549/index.org][C1549]] — Reviewed component reduction and probe-order certificates. Ergodis C1699 holds the Opus assessment.
 - [2026-12-13 Sun 12:13] [[file:../C1536/index.org][C1536]] — A single batch retains over 99.85 percent in the stated uniform model. Reviewed adaptive proof and weighted limits.
 - [2026-12-13 Sun 12:14] [[file:../C1544/index.org][C1544]] — Two changes attain and certify 34 losing pairs. Hand proof and tradeoffs in two.org.
+- [2026-12-13 Sun 12:14] [[file:../C1522/index.org][C1522]] — Reviewed message bounds and compact-support comparison including the second entropy term. See compact.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

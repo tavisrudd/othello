@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1522
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1506 comparison to He and Yu §VI-C(ii). Test the finite-message question on bounded fixed dimensions, prefix length known, arbitrary decoders.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:19]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:14]
+  Note: Reviewed message bounds and compact-support comparison including the second entropy term. See compact.org.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Sharp bit cost for a bounded attention history under common appends
 
 Private proof in notes/C1522/. Distinguish the finite-message model from retained originals, real-coordinate widths and practical compression.
 
-* TODO Sharp bit cost for a bounded attention history under common appends
+* DONE Sharp bit cost for a bounded attention history under common appends
 :PROPERTIES:
 :ID: org:01a26ffc-ef02-7030-a40d-e290b28a7f80
 :ADDED: [2026-12-13 Sun 08:19]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:14] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Derive matching entropy bounds under two fixed physical suffixes and full bounded continuations. Stress-test quantization, length and the leading constant. Require an independent mathematical read. No priority claim.
@@ -50,8 +59,14 @@ Independent referees for [[file:astra.org][entropy]], [[file:astra-horizon.org][
 Accepted minor clarifications on access, relaxation, public counts,
 the key-only witness, grid decoding and empty suffix. The tracking
 result needs a public clock and a common historical value. Keep the
-joint variable-value message theorem distinct. The next comparison
-is compact-support metric entropy, before any priority language.
+joint variable-value message theorem distinct. See [[file:compact.org][the two-term refinement and compact-support comparison]].
+A fresh Astra journal-style referee checked both terms and
+the comparison with Allard and Bölcskei, Corollary 19. Clarified
+the ε-dependent real probes and the absolute-value disk estimate.
+For scalar keys and values both terms persist even with the
+restricted prefixes and two suffixes. The next coefficient is
+open. No claim about priority or practical compression. See the
+report’s mystery ledger. No incidental lead outside the task.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Keep state bits, working memory and computation per arrival distinct. Include the public clock assumption.
 

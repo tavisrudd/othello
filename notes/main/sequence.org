@@ -68,27 +68,29 @@ Keep [[file:../C1480/index.org][C1480]] as release coordinator. Reassess when a 
 changes a claim or a decision clears. The list below this heading
 retains the evidence and briefs. It does not set a second queue.
 
-1. A+ · [[file:../C1536/index.org][C1536 parallel diagnostics]]. Tighten the guarantee against
-   an adaptive rival, then try to break it with clustered faults.
-   This could make the [[file:../C1524/index.org][fixed-size fit]] and [[file:../C1525/index.org][Fisher bounds]] useful
-   in a single retrieval workflow. Compare with one scan first.
-2. A+ · [[file:../C1522/index.org][C1522 attention memory]]. Check the nearest entropy
-   result before deciding what contributes to the AI launch.
-   A close match changes several claims at once.
-3. A+ · [[file:../C1544/index.org][C1544 physical repair]]. Close or narrow the two-change
-   gap. One witness serves [[file:../C1515/index.org][balanced-trace-decoding]], [[file:../C1537/index.org][agreement]]
-   and [[file:../C1549/index.org][Evolve discovery]]. Keep [[file:../C1538/index.org][adaptive readings]] separate.
-4. A · [[file:../C1545/index.org][C1545 anytime regret]] then [[file:../C1533/index.org][C1533 solver budgets]].
-   Test whether a tighter bound pays for checking. Opus can
-   assess [[file:~/src/ergodis-private/notes/C1696/index.org][Ergodis C1696]] without a new theorem.
-5. A · [[file:../C1540/index.org][C1540 eviction feedback]], then [[file:../C1547/index.org][C1547 predictions]].
-   Require credible timing and separate storage. Follow with
-   [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if an actual repair
+Three decisions now inform the ranking. [[file:../C1536/terminal.org][C1536]] certifies over
+99.85% of positive adaptive information by a parallel batch in
+the uniform 64-of-4096 model. [[file:../C1522/compact.org][C1522]] matches two scalar entropy
+terms under finite equal-weight inputs and restricted queries.
+[[file:../C1544/two.org][C1544]] closes the two-change optimum at 34 losing pairs and
+reduces the public checksum to two bits. All three have private
+proof reviews. They establish no measured speedup or priority.
+
+1. A+ · [[file:../C1545/index.org][C1545 anytime regret]]. Decide whether one common
+   competitor tightens the bound enough to pay for checking.
+   This informs both scheduling and heuristic search. Opus can
+   assess [[file:~/src/ergodis-private/notes/C1696/index.org][Ergodis C1696]] independently.
+2. A+ · [[file:../C1537/index.org][C1537 agreement]] and [[file:../C1515/index.org][C1515 balanced-trace-decoding]].
+   Use the same forty positions to show the 4, 3 and 2 public
+   bit costs. Compare [[file:../C1549/index.org][Evolve discovery]] with exact controls.
+   Keep [[file:../C1538/index.org][adaptive readings]] separate.
+3. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
+   and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
+4. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
    decision distinguishes the propositions.
-6. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
-   [[file:../C1548/index.org][C1548 sampling]]. Establish which fixed-geometry result
-   survives prior work before investing in a demo.
-7. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
+5. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
+   [[file:../C1548/index.org][C1548 sampling]]. Check the physical realization first.
+6. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
    [[file:../C1541/index.org][C1541]] a stochastic gate, [[file:../C1513/index.org][C1513]] aggregate-only access
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
@@ -181,8 +183,8 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
      [[file:../C1540/index.org][C1540 · eviction feedback]], [[file:../C1539/index.org][C1539 · outage responsibility]],
      [[file:../C1538/index.org][C1538 · delayed readings]], [[file:../C1541/index.org][C1541 · paired attention gates]]
      and [[file:../C1542/index.org][C1542 · observation time]]. Keep the existing paper gates.
-9. Independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
-   bundling the bits result with attention. Preserve the access model.
+9. Independent comparison · [[file:../C1522/index.org][C1522]]. Use the [[file:../C1522/compact.org][two-term comparison]]
+   and preserve the finite-message access model.
 10. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
    Follow with [[file:../C1515/index.org][C1515]] if a 40-reading erasure demonstration can inform
    purchase decisions. Investigate [[file:../C1513/index.org][C1513]] as a separate paper when
