@@ -30,11 +30,13 @@ We compare the smallest final support with the peak number of
 originals that must remain eligible when eviction is irreversible.
 In a seven-token example five slots suffice in hindsight, but a
 policy that must succeed for every ending needs six. More generally,
-for fixed key dimension $h$, value dimension $d$ and positive query
+take unit-ball keys, positive input masses and values of diameter
+at most one. For fixed key dimension $h$, value dimension $d$ and positive query
 radius, put $R=(\log(1/\varepsilon)/\log\log(1/\varepsilon))^h/h!$.
 As the uniform error tolerance tends to zero the two worst costs are
 asymptotic to $dR$ and $(d+1)R$, each capped by the input length.
-When values equal keys, both leading costs are $R$ with the same cap.
+When values equal keys and diameter two is allowed, both leading costs are $R$ with the same cap.
+The general streaming lower bound allows a heavy final token.
 The policy may remember the entire history and refit after seeing
 the ending. The restriction concerns which originals can appear in
 the answer.
@@ -59,9 +61,10 @@ Finite positive selection is classical \cite{bt}. He and Yu
 \cite[Theorem~21 and Corollary~22]{heyu} already retain original
 weighted atoms by matching mass and value features, including repeated
 compression. We use that construction for the streaming upper bound.
-The questions here are how many rows can be saved when the data
-are complete and whether waiting really requires the extra rows,
-even if the policy can fit a different answer for every ending.
+A finished answer is a ratio. Matching that ratio directly can
+cost less than preserving both sums separately. Does the possibility
+of one more arrival force us to pay for both, even if we can choose
+different weights for every ending?
 
 \clearpage\input{game}
 \clearpage\input{finished}

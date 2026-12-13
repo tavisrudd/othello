@@ -169,22 +169,16 @@ this event the pair is uniform, giving equality for each ending.
 \end{proof}
 
 \subsection{Sharing slots across requests}
+\setlength{\parskip}{2pt}
 
-Can a server lend slots between requests and still get every answer
-right? With 320 slots it can hold 64 finished summaries. If all
-64 requests must face the eviction decision before any ending
-arrives, the best probability it can guarantee of getting the
-whole batch right is less than one in \(400{,}000\).
+\emph{For the general bound, skip to Section~\ref{sec:finished}.}
 
-Consider \(H\) requests with separate tokens and outputs. All
-\(6H\) ordinary tokens arrive first, in an order common to every
-vector of endings. The policy sees the request labels and knows
-the order in which the \(H\) special tokens will follow. Their
-values may be chosen jointly in advance and are revealed only on
-arrival. Each token is eligible only for its own request. The
-shared cap \(M\) applies after every arrival. All final summaries
-must be legal and remain resident until the batch ends. A request
-fails if its final summary misses the tolerance at any allowed query.
+Can a server lend slots among $H$ requests? All $6H$ ordinary tokens
+arrive first, in an order common to every ending vector. Requests
+are labelled and cannot share tokens. The policy knows the reveal
+order. The endings are fixed jointly in advance and hidden until
+arrival. Charge a shared cap $M$ after each arrival. Every final
+summary stays resident, including those that fail the uniform tolerance.
 
 \begin{theorem}\label{thm:shared-slots}
 Let \(H\ge 1\), \(5H\le M\le 6H\) and \(0\le s\le H\) be integers.
@@ -255,3 +249,5 @@ with probability \((2/3)^{32}<1/400{,}000\). Allowing eleven
 failures instead gives a deterministic guarantee. Keep all six
 ordinary tokens on the first 53 requests and none on the last
 eleven. This uses 318 slots before the reveals and 276 at the end.
+
+\setlength{\parskip}{4pt plus 1pt}

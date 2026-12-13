@@ -50,6 +50,10 @@ holds even with the full input in hand.
 
 \subsection{Two grids that a low-degree polynomial separates}
 
+The prefix will have $d+1$ labels. For each label there is an
+ending that forces every type outside that label to survive. Two
+different endings together require the whole prefix.
+
 We construct $(d+1)(M_p-1)$ types, each identified by its key
 and value. The key fact is that at a single degree $p$ we can
 both distinguish two grids and isolate a point \emph{within} either
@@ -190,3 +194,37 @@ After normalizing the prefix, their combined mass is
 $H=N/(rb)-1$ between $H_0$ and $2H_0+1$. Combining copies
 preserves every estimate above. The leading streaming cost therefore
 persists in this regime. This gives no necessary length threshold.
+
+\subsection{A finite control with a heavy ending}
+
+Is the seven-token choice special to unit masses? Keep the six
+ordinary keys, take their values as $e_i/3$, and let the last token
+have key zero, mass 18 and value a cyclic permutation of $(2,-1,0)/3$.
+Use $|u|\le\log 2$ and tolerance $1/240$. The largest distance is
+$\sqrt8/3$. Again five slots suffice in hindsight, six are necessary
+before the last arrival for a deterministic guarantee, and five
+give worst success $2/3$ with randomization.
+
+To check this, multiply values by three and write $c=(2,-1,0)$
+after relabelling. For $t=e^u+e^{-u}\in[2,5/2]$ the answer is
+$(36+t,-18+t,t)/(18+3t)$. Give each sign in each pair the indicated
+mass, followed by the special mass, using either $(0,6,4,77)$ or
+$(6,0,2,31)$. Subtraction gives the respective error vectors
+\[
+ \frac{t(5-2t)(5,-4,-1)}{(18+3t)(77+10t)},\qquad
+ \frac{-t(5-2t)(5,-4,-1)}{(18+3t)(31+8t)} .
+\]
+Both norms are at most $2\sqrt{42}/(24\cdot47)<1/80$.
+
+Conversely the special probability $w$ at zero must satisfy
+$1+w\ge19/12-1/80$, so $w>1/2$. After normalization at zero,
+both endpoint denominators are in $(3/4,3/2)$. The tests $x_2$
+and $x_0+2x_1$ vanish on $c$ and have disjoint ordinary supports.
+Their endpoint targets are $5/51$ and $15/51$ with errors at most
+$1/80$ and $\sqrt5/80$. Each error is less than a third of its
+target, forcing a ratio below two between the larger and smaller
+endpoint readings. A single sign would give numerator ratio four
+and hence output ratio above two. Both signs are necessary for
+each test, including both members of pair 2. The cyclic ending
+and uniform omission arguments of Theorem~\ref{thm:seven-tokens}
+now apply.

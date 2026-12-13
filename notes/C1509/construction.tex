@@ -74,7 +74,11 @@ $x_i=(2i+1-N)/N$ for $0\le i<N$. Flag a record if
 $(73i+19)\bmod257$ is below 9 in the lower half or below 27 in
 the upper half. For example each complete period in the two halves
 contributes 9 or 27 flags because 73 is invertible modulo 257.
-At $u=0$ one can check the answer by simply counting the flags.
+Each half has $2040$ full periods and eight more records.
+The first eight residues are $19,92,165,238,54,127,200,16$.
+The upper half starts eight steps later in the period, so its last
+eight residues are $89,162,235,51,124,197,13,86$. Thus at $u=0$
+the share is $(2040\cdot36+1)/2^{20}=73441/2^{20}$.
 
 \paragraph{Retain original records.}
 For arbitrary flags use degree seven in Theorem~\ref{thm:bits}.
@@ -88,6 +92,59 @@ Every selected record can be inspected, with its original flag and
 its new weight. This certifies a numerical summary of supplied labels.
 It cannot establish that any label is correct.
 
+\paragraph{Why eight suffice for this particular log.}
+Only pairs with unequal flags contribute to the cleared ratio.
+Write $q$ for the fraction flagged. The two half-logs together
+contain at most $36\lceil N/514\rceil$ flags, so $q\le9/128$
+because $N$ is a multiple of 512. Use degree six instead, keeping
+fourteen records during the pass and at most eight at the end.
+The degree-zero equation makes the summary flag fraction exactly
+$q$ before rounding. An independent pair drawn from the input and
+the summary therefore disagrees with probability $2q(1-q)$.
+The absolute error of the degree-six interpolant on $[-1,1]$ is
+at most $e/(64\cdot7!)$ by the roots of $T_7$. The input
+denominator is at least one by symmetry and the summary denominator
+at least $e^{-1/2}$. Hence the share error is at most
+\[
+            \frac{2q(1-q)e^{3/2}}{64\cdot7!}<1.87\cdot10^{-6}.
+\]
+This is a sufficient size. The smallest possible support on this
+log is unknown.
+
+\paragraph{Rounding the retained weights.}
+After the exact reduction both budgets allow query evaluation on
+the grid $1/Q$ with $Q=2^{28}$. For nonnegative masses $a,b$ of
+positive total let $F(a)=\sum v_j a_j/\sum a_j$. Subtract the
+two fractions to get
+\[
+ |F(a)-F(b)|\le\frac{\sum_j|a_j-b_j|}{\sum_j a_j},
+\]
+since $|v_j-F(b)|\le1$. Rounding the normalized weights changes
+the weight vector in $\ell_1$ by at most $6/Q$ for either
+budget. Leave them unnormalized. After exact tilting the displayed
+bound costs at most $6e/Q$.
+
+Round the slider and then its product with each score. The argument
+moves by at most $1/Q$ and stays in $[-1/2,1/2]$, costing at most
+$2/Q$ in the exponential. Evaluate its degree-eight Taylor polynomial
+by Horner with nearest grid coefficients and rounded products.
+The tail costs less than $2/(2^9\,9!)<3/Q$ and geometric damping
+limits all local rounding errors together to $2/Q$. Thus each
+factor remains positive and changes by at most $7/Q$ in total.
+Accumulate the two weighted sums exactly. The same fraction bound
+costs at most $14/Q$ because each exact tilt exceeds $1/2$.
+With final rounding the added error is below $31/Q$, keeping both
+budgets within two parts per million.
+
+Horner intermediates have magnitude below three. The accumulated
+integer sums in units of $Q^{-2}$ are bounded by $4Q^2$. Generate
+the 28 fractional bits of the quotient by doubling the remainder
+and subtracting the denominator when needed. Round using the final
+remainder, breaking ties to even. This keeps integer intermediates
+below $8Q^2=2^{59}$, whereas shifting the full numerator left
+by 28 places could overflow.
+
+\clearpage
 \paragraph{Return only the share.}
 A stronger comparison than scanning the whole log at every query
 is to keep ordinary and flagged power sums through degree seven.
@@ -96,7 +153,7 @@ Here is a fixed-width implementation bound for any grid scores
 $x_i\in[-1,1]$ with $Qx_i$ integral, $Q=2^{28}$, and
 $1\le N\le2^{20}$.
 
-Round to the nearest multiple of $1/Q$, with $a=1/(2Q)$.
+Again round to the nearest multiple of $1/Q$, with $a=1/(2Q)$.
 Form successive powers of each score with rounding after each
 multiplication. For each degree $k$ add the integer grid codes
 separately for all and for flagged records. Divide each total by
