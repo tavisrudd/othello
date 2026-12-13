@@ -1,0 +1,191 @@
+#+title: C1502 · One line from its planes without enumerating its alphabet
+#+date: 2026-12-13
+
+* Scope and claim
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77fc86fcdc59
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+The [[file:../C1444/2026-12-11-c1444-deformation-ceiling.md::121][C1444 §4 argument]] gives the star distance and a minimum-score
+decoder polynomial for fixed q. We give a uniform algorithm. It uses
+a short local interpolation followed by a majority of sets. Its cost
+per target line is $t\,\mathrm{poly}(q,r)$ field operations over
+$\mathbb F_q$, where q is any prime power, $V=\mathbb F_q^r$,
+$r\ge3$, and $t=(q^{r-2}-1)/(q-1)$ is the number of planes
+through a projective line. Equality tests and field operations have
+unit cost. Standard field arithmetic is assumed available.
+
+Fix a representative of each point. A height at point X is a class
+in $V/X$, extended homogeneously to all nonzero vectors on X.
+For a projective line L (vector dimension two) use a fixed ordered
+basis x,y. Its block consists of
+\[
+            h(x+cy)-h(x)-c h(y)\pmod L,\qquad c\ne0 .
+\]
+This is the same as using $\lambda_c h(z_c)$ in C1444. The code is
+the image of this linear map. Subtract any known affine offset first.
+A changed block counts once regardless of its component count.
+
+The star of L consists of L and the other lines in each plane P
+through L. These punctured planes have disjoint sets of lines.
+If on this star the received word has e erroneous and s erased
+blocks with $2e+s<qt$, the algorithm returns the exact block at L.
+No promises elsewhere are needed. At equality two explanations can
+coexist. A full-word decoder must re-encode and check the radius.
+
+* Two interpolation facts
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77fb88ffc748
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+A local plane word is any image of heights at its points, with
+values still in the ambient quotients. Its exterior word projects
+each block further to $V/P$. These projections describe defects
+of a homogeneous vector-valued function on P modulo linear functions.
+A pencil at a point consists of all lines in P through that point.
+
+1. One pencil and a line avoiding its center determine the exterior
+   word. For a difference vanishing there, subtract a linear map
+   matching the height on the line and at the center. Every point
+   lies on a join of the center to that line, so the remaining
+   exterior height vanishes.
+2. Three pencils at noncollinear centers determine the full word.
+   Use the first fact to kill the exterior height by a linear map.
+   For the internal heights take those centers as a basis and
+   subtract an endomorphism to make the three heights zero modulo
+   their points. A coordinate line now has all heights inside it.
+   On the line from $e_k$ to a vector x with $x_k=0$, the height at
+   $x+ce_k$ equals that at x modulo the line. In particular whenever
+   $x_i,x_j$ are nonzero the difference of ratios
+   $h_i(x)/x_i-h_j(x)/x_j$ depends only on $x_j/x_i$. Call it
+   $f_{ij}(x_j/x_i)$. A diagonal endomorphism makes all these
+   differences zero at the all-ones point. For a triple of nonzero
+   coordinates, addition gives
+   \[
+                 f_{12}(u)+f_{23}(v)=f_{13}(uv).
+   \]
+   Taking u or v equal to one identifies the functions. Their
+   common value is an additive-valued homomorphism of the
+   multiplicative group. It vanishes since $p$ does not divide
+   $q-1$. Hence every height is zero modulo its point. This also
+   handles q=2.
+
+These facts are interpolation statements, so arbitrary consistent
+observations on the indicated lines can be extended by solving a
+linear system. The resulting full or exterior word is unique even
+though there may be many height representatives.
+
+At most $q-1$ exceptional lines leave at least
+$q^2+q+1-(q-1)(q+1)=q+2$ points on no exceptional line. Three are
+noncollinear. At most q exceptions leave a clean point and at least
+one clean line avoiding it, since $q^2>q$. Thus the full plane
+distance is at least q and the exterior distance at least $q+1$
+when the respective words differ. Puncturing L subtracts at most one.
+
+* Why the target distance is qt
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77fa7e7f796e
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+Let a and b be distinct blocks at L in two explanations. Their
+projections to $V/P$ can coincide for at most one plane P through L.
+Indeed any nonzero component of $a-b$ would have to belong to the
+one-dimensional space $P/L$ in $V/L$. Thus the star distance is at
+least $1+(q-1)+q(t-1)=qt$. To attain it change a single height at
+a point X of L by a vector outside L. Every line through X except
+the join of X to that vector changes, because every point appears
+with nonzero coefficient in some component. There are exactly qt
+changed lines and they all meet L. Erasing all of them proves the
+boundary assertion, as does an equal split when qt is even.
+
+* What a plane can tell us
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77f97f072aa2
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+Ignore L in this step. Weight an erasure by one and a disagreement
+by two. For each P do the following.
+
+1. Look for a full plane word of punctured weight $c\le q-2$
+   against the observations. If present it is unique since the
+   punctured distance is at least $q-1$. Record $D=q-c$.
+   Cast $D-1$ singleton votes for its value a at L and one vote
+   for the entire set of blocks whose projection equals that of a.
+2. Otherwise look for an exterior word of punctured weight
+   $c'\le q-1$ against projected observations, keeping all erasures.
+   If present it is unique by the exterior distance. Cast one vote
+   for the set specified by its projected value at L.
+3. Otherwise cast no votes.
+
+In step 1, at most $q-2$ punctured blocks are erased or disagree.
+Mark L exceptional too. Enumerate all triples of noncollinear points
+and solve on their three pencils when none of those lines is L or
+erased. Check each extension on the whole punctured plane. The
+clean triple argument guarantees finding the word if it exists.
+In step 2 use the same procedure with one pencil and an avoiding line.
+There are at most q exceptions including L. These are polynomial
+lists of interpolation problems even when the alphabet of L has
+$q^{(r-2)(q-1)}$ elements. No guesses of its value are needed.
+
+* A strict majority with a spare vote
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77f8179f5347
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+For a candidate b score each containing vote by $+1$ and each
+excluding vote by $-1$. Write $w_P$ for the true weighted cost on
+the punctured plane. The score of the true b from P is at least
+$q-w_P$. To check this, two explanations at punctured Hamming
+distance d have weighted costs summing to at least $2d$, including
+on erased blocks.
+
+- In step 1 equality of b with a gives score D. Indeed a word
+  cheaper than c would also pass step 1 and violate uniqueness.
+  For a different block with the same projection the score is
+  $2-D$ and $w_P\ge2(q-1)-c$. For a different projection the
+  score is $-D$ and $w_P\ge2q-c$.
+- In step 2 we know $w_P\ge q-1$. If b misses the projection,
+  $w_P\ge2q-c'\ge q+1$ since projecting cannot increase cost.
+- In step 3 the absence of an exterior fit gives $w_P\ge q$.
+  This includes no exceptional interpretation when $P=V$.
+  An erased block still costs one in the zero quotient.
+
+If L was read, add one singleton vote for that reading. Its score
+for b is exactly one minus the cost on L, also when L was erased
+and this vote is absent. Therefore
+\[
+          \mathrm{score}(b)\ge qt+1-(2e+s)\ge2 .
+\]
+Every two votes at different positions in the list intersect in
+at most one block. This holds for repeated singletons and for the
+two projection sets of distinct planes, whose direction spaces
+intersect trivially. Hence two different blocks have combined
+score at most two. At most one block can reach score two.
+
+* Find the majority in linear work
+:PROPERTIES:
+:ID: org:01a26edb-1ba1-769b-ba40-77f7887f77ab
+:ADDED: [2026-12-13 Sun 03:03]
+:END:
+
+With fewer than two votes report failure. With two, use their
+intersection. Otherwise put the m votes in any cyclic order. From
+each consecutive triple emit the unique element of each nonempty
+pairwise intersection, with multiplicity. Intersect projected affine
+spaces by linear algebra. The stream has length at most $3m$.
+
+If b occurs in $h>m/2$ votes, a triple with j hits emits b at
+least $j-1$ times since $\binom j2\ge j-1$. Over all cyclic
+triples this gives at least $3h-m>m/2$ copies. Its frequency is
+therefore above one sixth. Maintain five keyed counters. Increment
+a match, or insert a new key if space remains. Otherwise decrement
+all five and discard the incoming item, removing zero counters.
+Each such cancellation removes six distinct keys, so b survives.
+Rescore the remaining keys against the original votes and require
+score at least two. This proves the decoder and the claimed cost.
+A local score outside the promise alone cannot certify the channel.
