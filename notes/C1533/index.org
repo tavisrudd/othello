@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1533
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1532 exact solve density, rational plateaus and rolling guarantees. Test against mechanical words, threshold dynamics and resource-aware control.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270a2-c702-764e-bcb4-51317f6d2506
+:ADDED: [2026-12-13 Sun 11:20]
+:END:
+#+title: C1533 — Check priority and scope of the sharp two-mode controller budget
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270a2-c702-764e-bcb4-5130a6be0e7e
+:ADDED: [2026-12-13 Sun 11:20]
+:END:
+
+Check priority and scope of the sharp two-mode controller budget
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270a2-c702-764e-bcb4-512fa1f02613
+:ADDED: [2026-12-13 Sun 11:20]
+:END:
+
+Private comparison only under notes/C1533/. Use [[file:../C1532/cadence.org][the rolling budget theorem]]
+and [[file:../C1532/sources.org][the control comparisons]].
+
+* TODO Check priority and scope of the sharp two-mode controller budget
+:PROPERTIES:
+:ID: org:01a270a2-c702-764e-bcb4-512e5e7e78e0
+:ADDED: [2026-12-13 Sun 11:20]
+:END:
+
+Check balanced sequences, scalar switched contractions, control
+under processor budgets and threshold policies. Compare exact
+quantifiers including boundary initialization and all window lengths.
+Record primary checks and strongest surviving claim or pre-emption.
+No code, public changes or performance inference.
