@@ -1,0 +1,214 @@
+#+title: C1510 · What a shorter replay menu costs · 13 December 2026
+
+* Decision and model
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-67a1bec88bd9
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+Keep the [[file:2026-12-13-length.org][fixed finite score family, moving interval and notation]].
+A replay law draws one discrete index, then generates N batches
+independently given the index. Within a component the batch laws
+may differ and need not belong to the family. Use the joint law
+of the replay. Restricting to total score gives valid upper bounds
+on overlap, but one proof below uses the entire score histogram.
+Write M for menu size, counting positive masses, and W for worst
+overlap. Logs are natural except for entropy in bits.
+
+- If KW has liminf at least c, for fixed 0<c≤1, then
+  M≥(1−o(1))K and shared entropy is at least (c−o(1))log₂ K.
+  Both leading constants are attainable together.
+- For a hard limit M≤βK, fixed 0<β<1, the optimum satisfies
+  \[
+    \sup W=U^{-a^2+o(1)},\qquad a=(\beta+1/\beta)/2.
+  \]
+  In particular half the menu gives exponent 25/16 instead of 1.
+  This is a logarithmic asymptotic, with no finite-size ratio implied.
+
+The first result prices how many entries must exist separately
+from how often the sampler uses them. The second quantifies the
+price of omitting a fixed fraction, even with arbitrary product
+laws. Independence here concerns batches. Arbitrary dependence
+within each batch is allowed.
+
+* A coordinate for arbitrary replays
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-67a0d6907462
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+Let μ(s) be the one-batch mean score. It increases from 0 to r,
+with derivative σ(s). Put g=μ inverse, extended to the endpoints.
+For a product component let X denote the empirical mean and m its
+expectation. Uniformly in the component,
+\[
+ E(g(X)-g(m))^2=O(1/N).
+\]
+Indeed f(x)=√x−√(r−x) has (f∘μ)' bounded below by a positive
+constant. Near zero, the endpoint expansions give σ²∼j₁μ,
+and similarly at r. Use compactness elsewhere. Thus differences
+of g are bounded by a constant times differences of f.
+For 0<m<r use
+\((\sqrt X-\sqrt m)^2\le (X-m)^2/m\)
+and its reflected version with
+\(\operatorname{Var}X\le r\min(m,r-m)/N\).
+At either endpoint X=m almost surely.
+
+Trim the same strips as in the length proof. For a truth s there
+and h of fixed positive multiple of H/√N, either one-sided tail
+of g(X) beyond s±h has probability at most
+\[
+ \exp\{-(1+O(H/\sqrt U))Nh^2/2\}.
+\]
+Exponential Markov with parameter difference from s to s±h gives
+exponent N times KL of the boundary law relative to the truth.
+Taylor's integral formula gives the display since σ varies by
+relative O(H/√U) there, even if the displacement enters the strip.
+This also holds for multiples bounded above and away from zero.
+
+* Separate menu size from entropy
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-679fad15e21d
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+Write d=(log U)^(−1/4). Pack J∼K trimmed truth centers spaced
+(1+2d)H/√N apart. At each take the event that g(X) lies in
+the centered interval of width (1+d)H/√N. The truth misses its
+own event with probability o(1/K). Each event therefore has replay
+probability at least (c−o(1))/K by the definition of overlap.
+
+Assign each component to the nearest center to g(m), breaking
+ties consistently. Hitting any event other than the assigned one
+requires displacement at least dH/(2√N). The preceding second
+moment shows that the total probability of this is o(1).
+Thus the assigned masses p_i satisfy
+\[
+             \sum_i(c/K-p_i)_+=o(1).
+\]
+Only o(K) centers can be unassigned. Also, removing masses above
+(log K)/K removes at most K/log K indices. The remaining indices
+carry at least c−o(1) mass, each unit contributing at least
+log₂ K−log₂ log K bits. Grouping cannot raise entropy.
+
+Conversely choose the sharp uniform grid with probability c and
+a fixed policy otherwise. Concavity of overlap in the replay gives
+the guarantee. The entropy is at most 1+c log₂ J for grid size
+J∼K. For computable mixing one may use a dyadic approximation
+to c tending to c, or take c=1. For an exact uniform index use
+b=⌈log₂ J⌉+⌈log₂ log₂ J⌉ fair bits per attempt for large J,
+accept the largest initial multiple of J among the 2^b possibilities
+and reduce modulo J. Rejection probability is O(1/log J).
+This costs (1+o(1))log₂ J expected shared bits. A dyadic gate
+using O(log log J) bits suffices given an approximation of c
+at that precision. Any fair-bit decision tree generating the
+shared index costs at least its entropy in expectation, by grouping
+its leaves. All local random draws are excluded from this count.
+
+* Short menus · achieving the exponent
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-679ed078ef04
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+Use the boundary cells of the length proof, costing o(K) entries.
+Split the trimmed interval equally among the remaining entries up
+to ⌊βK⌋, taking their midpoints. Choose uniformly over all entries.
+Boundary truths retain overlap at least (1−o(1))/⌊βK⌋.
+For a trimmed truth P the nearest grid law Q has distance
+h≤(1/β+o(1))H/(2√N). All laws in this argument are N-fold.
+
+Place T a fraction aβ of the way from P to Q in Fisher length.
+Under T, the log ratios log(T/P) and log(T/Q) have respective
+means at most
+\[
+ (a^2+o(1))\log U,\qquad ((1/\beta-a)^2+o(1))\log U
+\]
+and variances O(log U), by the same integral Taylor and variance
+bounds as in the length proof. Both stay below these bounds plus
+(log U)^(3/4) with probability 1−o(1). Since
+\(1+(1/\beta-a)^2=a^2\) and log ⌊βK⌋∼log U, both P and the
+weighted component Q/⌊βK⌋ dominate T times
+\(U^{-a^2-o(1)}\) on that event. Integrate to obtain the lower bound.
+
+* Short menus · ruling out better arbitrary products
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-679d10e3964f
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+Fix β<γ<1. Set A=(1/γ+γ)/2 and B=1/γ−A, so A²=1+B².
+Pack ∼γK trimmed centers spaced H/(γ√N) apart. Mark any center
+strictly within half that spacing of some component's g(m).
+At least (γ−β−o(1))K centers are unmarked. At such a center s
+write μ=μ(s), σ=σ(s), and test the two conditions
+\[
+ |g(X)-s|\le AH/(2\sqrt N),\qquad
+ N^{-1}\sum_i (j_i-\mu)^2\le (1+\eta)\sigma^2,
+ \qquad \eta=U^{-1/4}.
+\]
+Here j_i is the score in batch i. Truth misses with probability
+at most \(U^{-A^2+o(1)}\). The first condition uses the tail
+estimate above. For the second, each summand divided by r² is
+in [0,1] with mean σ²/r². Bounding its exponential by the chord
+on [0,1] and applying Markov with tilt log(1+η) gives exponent
+at least \(N\sigma^2\eta^2/(3r^2)\) for large N. This is
+Ω(√U) since σ≳ρ and Nρ²=U.
+
+For one product component define
+\[
+ D=\frac{2\sqrt N|m-\mu|}{H\sigma},\qquad
+ \lambda=\frac{BH}{2\sqrt N\sigma}.
+\]
+We have λr=o(1) uniformly. Orient Y_i=±(j_i−μ) with the common
+sign giving average expectation −|m−μ|. Taylor expansion of
+log(1+z) for |z|≤λr gives, with a uniform nonnegative o(1),
+\[
+ E\exp\left(\lambda\sum_iY_i-
+   (1+o(1))\lambda^2\sum_iY_i^2/2\right)
+ \le \prod_i(1+\lambda E Y_i)\le e^{-N\lambda|m-\mu|}.
+\]
+Independence suffices. On acceptance, the average of Y_i is at
+least −(A+o(1))Hσ/(2√N) by integrating μ'=σ. The second condition
+controls the quadratic term. Markov bounds acceptance by
+\[
+             U^{-2BD+2BA+B^2+o(1)}.
+\]
+Because the center is unmarked, integrating σ over just the first
+half-spacing toward g(m) gives D≥1/γ−o(1). The bound is thus at
+most \(U^{-B^2+o(1)}\).
+
+Summing this last bound naively would lose the decisive power of U.
+Instead σ is comparable to the tent min(s,S−s), by the endpoint
+expansions. Its integral between s and g(m) is at least a fixed
+positive constant times σ(s)|s−g(m)| by concavity of the tent.
+Consequently D≤L holds for only O(1+L) centers per component.
+Fix L large enough that −2BL+2BA+B²<−B²−2. The remaining O(K)
+terms beyond L together cost o(U^(−B²)). Thus each component,
+and hence their weighted mixture, has summed acceptance over
+unmarked centers at most \(U^{-B^2+o(1)}\).
+
+Some unmarked center has replay acceptance at most
+\(U^{-1-B^2+o(1)}\). Adding its truth miss bounds overlap from
+above by \(U^{-A^2+o(1)}\). Take the limsup of log W/log U
+first, then let γ decrease to β.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27051-e890-7143-b638-679cceb01c63
+:ADDED: [2026-12-13 Sun 09:52]
+:END:
+
+- The gap between a count of path vertices and a required number of
+  actual replay settings is settled to leading order. The entropy
+  constant can fall while the support constant stays fixed.
+- Trying to defeat the bound with unusually noisy product components
+  led to the second empirical moment test. Astra independently checked
+  the separated-window argument and proposed the linear product
+  inequality after checking the exponent via a histogram test.
+  The sharp exponent here is for joint replay. A decoder judged only
+  on total score lacks this second test.
+- Open here are the transition as β approaches one with N and the
+  multiplicative prefactor for fixed β. Neither enters the claim.
+  Obtain a separate read of the written proof before drafting.
+  No priority verdict or timing result.
