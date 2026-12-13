@@ -1,0 +1,108 @@
+#+title: C1446 · Five observations, exact central density
+#+date: 2026-12-12
+
+* Decision
+
+The corrected period argument passes under its stated imports. The normalization
+below completes the density proof. This is private verification, with no paper
+or release decision. Recommend a separate short companion to =skewness-k3=.
+The key contribution for arithmetic geometers is determining a differential
+scale without equations for the isomorphism.
+
+Read this record with the [[file:2026-12-12-reviewed-input.md][frozen referee input]] and
+[[file:2026-12-12-five-sample-e-replay/README.md][exact separation bundle]]. The input is the private E-period-check.zip
+02-candidate.md (SHA-256 02262dfa8f7b8986af8461b1b4800a34a874d3b540671221763186d85f790e91)
+with the [[file:../main/2026-12-12-five-sample-e-return.md][coordinator's corrections]] at 116 and 191, the replay replacing
+224–237 and the corresponding change to the topology import. Its reviewed
+SHA-256 is f2add6f3906a5191ed31473a77da98d470ae62438d8a7c7282764bb1c8ebcde9.
+Section numbers retain the packet's numbering. The linked return records
+the prior checks of special values and K3 imports. This read assumes those
+results. See [[file:2026-12-11-c1446-d5-closed-form.md][original report]], item 6, for the full-text Lawford comparison.
+No broader priority finding is implied.
+
+* From the statistic to the chamber and back
+
+For five iid nondegenerate normal observations subtract the mean and divide
+by the Euclidean residual norm. Rotational invariance on the four-dimensional
+centred subspace gives a uniform direction on its unit sphere. Write
+$p_j=\sum x_i^j$. The unadjusted statistic using divisor five is
+$g_1=\sqrt5 p_3$. Zero is regular on $p_1=0,p_2=1$. A critical point would
+have every coordinate solving the same quadratic. For two distinct values
+$a,b$ with multiplicities $m,5-m$, the first and third sums being zero
+force $a^2=b^2$ and then equal multiplicities, impossible.
+
+In ambient Lebesgue measure the mass of $\delta(p_1)\delta(p_2-1)$
+is $2\pi^2/(2\sqrt5)$. Adding $\delta(p_3)$ gives $120T/6$ by §1,
+since the power-sum Jacobian contributes 6 and each strict ordering
+contributes one chamber. The collision loci have surface measure zero.
+Dividing by the first mass and by $\sqrt5$ gives $d_5=20T/\pi^2$.
+Use the §1 convention $\eta=db\wedge dc/V$ throughout. The card's earlier
+real-period formula uses the scaled form $\omega_0=\sqrt5\eta/6$.
+
+With modulus $k=\sqrt2-1$ and $H=\Gamma(1/8)\Gamma(3/8)$, Appendices A–D
+give $T=4kK(k)^2/15$. Thus
+$$
+d_5=\frac{16kK(k)^2}{3\pi^2}
+=\frac{\sqrt2 H^2}{24\pi^3}
+=\frac{H}{6\pi\Gamma(5/8)\Gamma(7/8)}.
+$$
+Here $k(2+\sqrt2)=\sqrt2$ and the reflection sine product is $\sqrt2/4$.
+The eta-product L-value is unnecessary.
+
+* Review disposition
+
+Fable's fresh whole-proof referee read accepted the period result with
+minor revisions for the density statement. The referee checked the chamber
+count, quotient norm, discriminant group, real axis, two markings, conjugation
+and bad-prime estimates, assuming the strict enclosure. The missing statistical
+step is above. For the normal orientation, switching from an oriented tangent
+pair followed by its J-image to interleaved complex pairs costs one transposition.
+The following supplies the model reference in Appendix A from packet 01.
+
+Write $a_3=\beta t^2(t-1)^2$. The equation is $y^2+txy+a_3y=x^3$.
+The flex at $(0,0)$ has order three by the tangent $y=0$.
+The discriminant $a_3^3(t^3-27a_3)$ gives IV* at zero and infinity,
+$I_6$ at one and two simple nodal fibres for $0<z<1$.
+Terra independently checked the transport. Choose entry $z_0=1-\epsilon$
+and a single $r>1$ with $z_0(r+2+1/r)<4$ for both real legs.
+The removed disc at one has radius below $r-1$. Keep the infinity
+section in the projective fibres. The moving roots stay near $-1$ on
+the small circuit. The torus and sphere avoid the trivial lattice and
+hence its finite-index extension. The local lift of $x_*$ stays near
+$1/2$, so the square-root exchange introduces no further branch of $F$.
+
+I checked that the two norm-12 periods compare real scalars before
+Galois conjugation. At the double root the direct $dQ$ estimate applies
+when $a>y'$ even if $e+a<2y'$. The other branch costs at most $e/2$.
+Rationality rounds the bound at 5 up to zero. At 2 the target bound
+$-3/2$, source value 1 and $v(b_-)=-2$ give $v(R)\ge-3$.
+
+* Analytic part of the replay
+
+For Appendix D on the left, putting $p=H'$ gives
+$3p^2-2HH''\ge p(3p-8000h)-2000>0$.
+On the right the lower bound is
+$3(15+650h)^2-1750(1/4+25h)>0$. The derivative bounds follow by
+checking the two endpoints in $C$. Thus the midpoint and trapezoid
+bounds have the stated directions.
+
+For $0<x\le1/128$ the two substitutions give $q\ge.248$, $q+s<.27$
+and $s\ge.34x$. Hence the complementary parameter is at least $x$.
+In the tangent coordinate the integrand of $K$ is bounded by
+$(1+t^2)^{-1/2}$ up to $1/\sqrt x$ and $1/(\sqrt x t^2)$ beyond.
+Consequently $J(x)\le.356(1.9-\log(x)/2)$. Monotonicity gives the
+lower tail bound $J(1/128)/128$. These justify the replay's tail inputs.
+I replayed both SHA-256 checks and the README's version-normalized
+CPython command. All 15 entries and the full transcript matched
+on 3.13.18 after removing the 3.12.16 version label. The existing
+bundle records the interpreter requirement and independent Arb check.
+
+* Mystery ledger
+
+The ej + tt pass asked how much arithmetic precision is really needed.
+The two markings remove the scale ambiguity after squaring. Even the
+rounded bounds in the replay suffice since $8R$ lies strictly between
+7 and 9. The factor 1/6 follows from the coarea and reflection calculation.
+No mystery remains for the stated density. An explicit isomorphism and
+an optimal denominator estimate are unnecessary. No incidental lead
+arose outside the task.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1446
 :LANE:     clebsch
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1439 junction-k3 report: d5 = Gamma(1/8)Gamma(3/8)/(6 pi Gamma(5/8)Gamma(7/8)) numerically to 92 digits; companion to skewness-k3
 :CREATED_BY: opus-5.5-medium
@@ -14,6 +14,10 @@
 - Card state TODO → STARTED [2026-12-11 Fri 21:20]
   Agent: opus-5.5-medium
   Session-ID: 8b640c70-36b6-4c97-9681-c19cec8cba7b
+- Card state STARTED → DONE [2026-12-12 Sat 22:50]
+  Note: Verified the exact five-observation density under recorded imports. Corrected marking and valuation proof plus strict separation force R=1. See 2026-12-12-verification.org.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1446 — Prove the five-sample central skewness density closed form on Mukai's S5 K3
 #+date: 2026-12-11
@@ -47,18 +51,20 @@ Acceptance gate:
 - Reproducibility bundle under =notes/C1446/= (scripts, outputs, SHA-256, replay command), Ergodis-first or the reason it was not used; an independent numerical replay.
 - Report with Mystery ledger; recommendation on paper form (standalone companion vs forward version of =skewness-k3=).
 
-* TODO Prove the five-sample central skewness density closed form on Mukai's S5 K3
+* DONE Prove the five-sample central skewness density closed form on Mukai's S5 K3
 :PROPERTIES:
 :ID: org:01a2687a-a1bc-723f-906b-ebeefed4b1f0
 :ADDED: [2026-12-11 Fri 21:19]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 22:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
-Refine this headline into a short, concrete outcome or unit of work before
-dispatch. Put dependencies in Context and detailed steps and the stopping
-condition in this task body.
-
-Keep task notes under the relevant TODO heading. Add reports and pinned
-=file-rev:= links here as work proceeds.
+Verify the two conjugate markings, control the denominator at every prime,
+and separate the allowed scales using the exact replay. Recover the
+divisor-five statistic and Gamma factor from the resulting period.
 
 2026-12-11 report: [[file:2026-12-11-c1446-d5-closed-form.md][C1446 d5 closed-form report]]
 (bundle =bundle/=). Status: d5 = (20/pi^2) T proved (discriminant reduction); D = 8 L(f,1)/pi
@@ -83,3 +89,9 @@ Explicit two-step chain to a IV*,IV*,I6 fibration found, but without 3-torsion; 
 - [[file:2026-12-11-c1446-explicit-fibrations.md][C1446 explicit fibrations note]]
 
 2026-12-12 independent handoff. The [[file:../main/2026-12-12-five-sample-e-return.md][two-embedding proof review and corrected paragraphs]] gives a route around the earlier fibration search. Use the corrected split at 02:191 and the explicit loop before assembling the argument. The [[file:2026-12-12-five-sample-e-replay/README.md][exact separation replay]] confirms the numerical step. Next have a fresh reader check the combined proof under the stated imports. A short companion for arithmetic geometers would keep the five-sample scale argument distinct from the six-sample result in =skewness-k3=. Approval of scope and publication remains with Tavis.
+
+2026-12-12 · [[file:2026-12-12-verification.org][Combined proof, referee disposition and normalization]] ·
+[[file:2026-12-12-reviewed-input.md][Frozen corrected input]]. The two conjugate models give rational R,
+the repaired local argument gives integral 8R, and strict separation gives
+R = 1. This proves the stated density under the recorded imports.
+Recommend a standalone companion subject to Tavis's scope decision.
