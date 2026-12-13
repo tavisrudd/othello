@@ -1,0 +1,207 @@
+#+title: C1537 · What can two teams agree on with one public bit? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-4523ee1fb8b3
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+Use the four lists of forty half-network readings in the table.
+There is no single best repair without a communication model.
+The two-change design preserving the most common information
+without a message falls behind the 34-pair design after just one
+public bit. With two public bits only the latter of those two
+restores all 35 bits. These are exact optima for communication
+on each displayed list. [[file:repair.org][The separate repair argument]] compares
+the lists against other legal replacements.
+
+| Design | Bad pairs | b=0 | b=1 | b=2 | b=3 | b=4 | Messages for full recovery |
+|--------+-----------+-----+-----+-----+-----+-----+----------------------------|
+| Original | 153 | 2 | 7 | 17 | 28 | 35 | 16 |
+| One replacement | 72 | 7 | 17 | 27 | 35 | 35 | 8 |
+| Two, fewer bad pairs | 34 | 13 | 26 | 35 | 35 | 35 | 4 |
+| Two, more initial agreement | 38 | 14 | 25 | 33 | 35 | 35 | 8 |
+
+Columns b count independent linear facts about the word that both
+teams can always determine with a public message of b bits.
+The message itself may be nonlinear. The last column allows
+arbitrary alphabets. Uniform words are only needed for the
+information and expected-length interpretations below.
+
+* Local views and a concrete chain
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-4522bed1ef30
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+After valid rounding the possible words form a binary [40,35]
+linear code C. Its five independent parity checks form H.
+Every column is nonzero. All words and all pairs of private
+erasure masks with at most two erased positions TOTAL are possible.
+Each team knows its own mask and observed symbols. A sender
+knows only the word. Everyone knows the model and the cutoff.
+Use [[file:../C1535/knowledge.org][C1535]] for the connection between equal local views and
+common knowledge. Two distinct words are confusable to one team
+exactly when their difference flips a pair of equal H columns.
+Such flips satisfy every check. No single flip does.
+
+For example f₁₁, f₂₁ and f₃₁ are three singles in the original
+last check class. Start at the all-zero word with no erasures.
+Erase f₁₁ and f₂₁ at team A alone. B sees no change in its view.
+Flip those two word bits. A sees no change. Clear A's mask.
+B sees no change during this clearing. Repeat with f₂₁ and f₃₁.
+The final clean word differs from the initial clean word at
+f₁₁ and f₃₁. Both teams see every symbol at both endpoints.
+Any answer they must always agree on without talking is constant
+along the chain.
+
+In fact both teams know at least 34 independent bits individually.
+A private pair erasure creates at most one binary ambiguity.
+Pooling leaves at most one missing position, so the combined
+data recover all 35. Common knowledge without communication
+identifies exactly the class parities. Pair flips generate all
+even patterns within each class. If c distinct check columns
+occur, that span has dimension 40−c and the quotient has dimension
+c−5. This last assertion covers arbitrary commonly known facts.
+
+* Exact tradeoff for linear decisions
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-4521856276ee
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+Let the multiplicities of the nonzero column classes be m_j
+and q=2^b. The largest rank of a linear map F on C whose value
+can always be agreed on with b public bits is
+
+  Σ_j min(m_j,q) − 5.
+
+For the upper bound fix one reference coordinate r in each
+class. Label coordinate i in that class by F(e_i+e_r), including
+label zero for r. These arguments are codewords. Any two such
+words with distinct labels require distinct messages since
+their difference is a confusable pair. Thus the number of
+labels in the class is at most q even for nonlinear messages.
+Equal-label pair flips lie in ker F. Within each label group
+they span its even subspace, and these subspaces are disjoint
+across all groups. Subtract their total dimension from 35.
+
+For attainment split each class into min(m_j,q) nonempty groups,
+assign distinct b-bit labels within a class, reuse labels across
+classes and broadcast the XOR of labels at all one positions.
+Target all group parities. A receiver first uses the known
+syndrome of the unerased positions. For distinct erased columns
+the two unknowns solve uniquely. For equal columns there are
+two candidates, differing by a pair flip. If the labels differ,
+the public XOR distinguishes them. Otherwise the group parities
+already agree. The kernel on C is exactly the direct sum above.
+All resulting facts are common knowledge because the protocol
+and universal correctness are common knowledge.
+
+For an explicit checksum label each position by its zero-based
+index within its class, reduced modulo q and written in b bits.
+The table uses the following multiplicities from the
+[[file:../C1544/two.org][nested repairs]] and the second two-change witness.
+- Original · 5,5,5,10,13,1,1.
+- One · three copies of (2,3), then (3,7), (6,7), 1,1.
+- Two with 34 · (2,2,2), (2,1,1,1), (3,2), (1,2,4,3),
+  (4,3,2,4), 1.
+- Two with 38 · eight ones, six twos, two threes, one four
+  and two fives.
+
+** Why the word linear matters
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-4520497b3445
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+Arbitrary agreement functions can have many more outputs. Take
+the original four-bit full checksum and broadcast just whether
+it is zero. All words in that zero fiber can now be identified
+individually when the answer is yes. Decode with checksum zero.
+When the answer is no, return a single default symbol. This
+agreed function has at least 2^31+1 outputs, since the checksum
+has rank at most four and is nonconstant. This is neither 31
+uniform bits nor a guarantee of 31 useful facts on every run.
+
+* Full recovery · close the 15 versus 16 question
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-451fda31b464
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+Use the largest class of 13 and fix all other entries. Each
+nonempty fiber contains all 4096 patterns of the prescribed
+parity on these 13 slots. Words in a fiber giving one message
+must have distance at least four, else a common erased pair
+defeats decoding. Puncturing one coordinate gives a length-12
+binary code of distance at least three and the same size.
+
+[[https://ir.cwi.nl/pub/6915/6915D.pdf][Best and Brouwer, The triply shortened binary Hamming code is optimal]]
+implies A(12,3)=256 by shortening the [15,11,3] Hamming code
+three times. The bound includes nonlinear codes. Therefore
+each message covers at most 1/16 of every such fiber. Sixteen
+are necessary and the XOR construction suffices. This resolves
+the arithmetic left open in [[file:../C1535/knowledge.org][the earlier note]] by direct application
+of prior work. No new cube-coloring theorem is needed.
+
+For the largest classes of seven and five, restrict to five
+positions instead. Of the 16 patterns of one parity, at most
+two can share a message. Translate one to zero. The remaining
+patterns would need weight four and any two such patterns
+differ in two positions. Thus eight messages are necessary.
+For a largest class of four the same argument on four positions
+gives eight patterns, at most two per message, requiring four.
+In all cases the fixed-bit upper bounds match.
+
+For uniform words these fiber bounds also bound the probability
+of every single message by the reciprocal of the alphabet size
+in the last column. Entropy is therefore at least 4, 3, 2 and 3
+bits respectively. A prefix-free variable-length code cannot
+improve the expected public bit cost, by the entropy bound.
+The displayed fixed-length protocols attain it. This assumes
+a single announcement with no interaction or mask information.
+
+* Change one assumption at a time
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-451e95167bd6
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+- If both masks are publicly observed, all 35 bits are common
+  whenever each team decodes uniquely. In the one ambiguous
+  case, precisely 34 independent linear bits are common. The
+  ambiguous team cannot distinguish a pair, and both teams
+  know which pair. A sender also seeing the public masks need
+  send only one of its two erased symbols. A sender blind to
+  the masks still has to separate every confusable pair.
+- If only A gets the checksum, B can be the team with an
+  ambiguous pair. With no return channel, B's unchanged local
+  view forces every always-agreed function of the word to be
+  invariant under all pair flips. The no-message quotient
+  remains exact. Even when both happen to receive copies,
+  if either may privately miss the message and this is possible
+  for every mask, the same universal agreement obstruction
+  applies. For common knowledge at a particular successful run,
+  assume also independent possible receipt flags, with all
+  combinations possible for every word and mask. Change one
+  flag at a time through equal local views to reach no delivery.
+- Guaranteed individual delivery at a commonly known cutoff,
+  with these guarantees common knowledge, suffices even on
+  private channels. Each receiver then knows the same checksum
+  and knows the protocol always succeeds. Privacy of transport
+  by itself does not create an epistemic gap.
+
+* Positive comparison and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270e1-9d7a-76ca-a8ee-451d118af1be
+:ADDED: [2026-12-13 Sun 12:29]
+:END:
+Consulted the Best–Brouwer preprint abstract and introduction,
+the [[https://arxiv.org/abs/1104.4013][subsequent classification abstract]] on the same lengths and
+[[https://aeb.win.tue.nl/codes/binary-1.html][Brouwer's table]] at length 13, distance four. The table
+corroborates the size 256 after parity extension. These are
+partial checks. [[file:sources.org][The source comparison]] covers the common part,
+knowledge and side information. No priority verdict.
+
+- Settled by import. The largest class requires all 16 messages.
+- Settled here for the four witnesses. Partial public messages
+  give an exact linear-rank curve. One checksum bit reverses
+  the ordering of the two displayed two-change designs.
+- Open. A nonlinear decision can exploit an exceptional fiber.
+  Optimizing entropy of general agreed outputs at partial budgets
+  is a different question. No such optimality is inferred here.
