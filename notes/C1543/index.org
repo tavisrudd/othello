@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1543
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requests global analysis of How to Solve It: Modern Heuristics and modern advances, with ranked linked leads.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270bb-8c40-74e8-abd1-89372299e07a
+:ADDED: [2026-12-13 Sun 11:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 11:47]
+  Note: Compare representations, search operators and adaptive allocation across the portfolio.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1543 — Assess modern heuristics across the research portfolio
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270bb-8c40-74e8-abd1-8936a8559698
+:ADDED: [2026-12-13 Sun 11:47]
+:END:
+
+Assess modern heuristics across the research portfolio
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270bb-8c40-74e8-abd1-89351ff69b6e
+:ADDED: [2026-12-13 Sun 11:47]
+:END:
+
+Private research in notes/C1543/. Use [[file:../main/sequence.org][the release sequence]]. No public or implementation changes.
+
+* TODO Assess modern heuristics across the research portfolio
+:PROPERTIES:
+:ID: org:01a270bb-8c40-74e8-abd1-8934377d625e
+:ADDED: [2026-12-13 Sun 11:47]
+:END:
+
+Map the book and modern advances onto existing work. Test a
+concrete mechanism against serious baselines, state its failure
+case and rank the strongest cross-portfolio leads. Link successors.
