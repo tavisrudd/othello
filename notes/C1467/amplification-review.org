@@ -1,0 +1,198 @@
+#+title: C1467 — Referee report on amplification and the level-three density
+#+date: 2026-12-12
+
+Private review of 2026-12-12-amplification.org and
+2026-12-12-full-signs.org at 3b699ad3b758. I take the cofinite
+full-sign lemma as an input under separate review. My assessment covers
+its application to density, including the independent assertion at seven.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41db814a8288
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+For an arithmetic geometer the question is how much of the set of
+rational primes allowed by the sibling sign can actually certify a root
+of \(P_j\). The answer approaches the whole set as rational \(j\) leaves
+finite sets. For each relative error one finite list of coefficient
+primes works simultaneously outside a finite exceptional set of \(j\)'s.
+The limiting proportions among all primes are \(3/16\) for irreducible
+\(P_j\) and \(3/8\) for reducible \(P_j\). The same place can supply any
+prescribed finite number of distinct coefficients.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41da504dfec5
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+The advance over sym5-griffiths-exceptional, cofinite.tex,
+thm:cofinite-ell, is the quantitative comparison with a necessary local
+condition. That theorem supplies positive lower density at some root.
+Here one may choose a root after seeing the sheet action and still vary
+the coefficient independently enough to approach the upper bound.
+This is a worthwhile strengthening for readers interested in the
+frequency of certificates. It measures a particular certificate test.
+Failure gives no converse about the Griffiths group.
+
+The displayed inequalities in “The two limits” have the correct order
+of quantifiers. They control both prime liminf and limsup for \(A(j)\).
+They imply neither existence of a natural density for every fixed \(j\)
+nor an effective height threshold. Even the finite list gives a
+Chebotarev subset of the certificate set, since the affine test is
+sufficient. The draft respects these distinctions.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d9d467dbbe
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+** Eligibility and necessity
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d817697663
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+In sym5-griffiths-exceptional, levelthree.tex, lem:oriented and
+prop:complex-conjugation, and criterion.tex, lem:s4, give exactly the
+actions required. An odd element fixing a line is a transposition.
+Each fixed line has one fixed lift. On the full sign coset the two
+relevant coordinates are independent fair bits, giving \(3/4\) success.
+The transposition proportions are \(6/24\) or \(2/8\) in the transitive
+case and \(3/6,1/2,2/4\) otherwise. For component sizes \(2+1+1\),
+an exchange of the singletons would itself give a second edge after
+possibly multiplying by the known transposition. The stated single-orbit
+counts also follow.
+
+I checked sym5-griffiths-density, certificates.tex, def:certificate,
+and machinery.tex, prop:tower-at-p and prop:sibling-sign. The upper
+bound reverses only the geometric part of criterion.tex,
+thm:frobenius-conditions. At the unique rational lift \(h_0\), the
+other rational root of \(Q_{J_1(\bar w)}\) is \(729/x(h_0)\).
+Injectivity of \(f\) identifies \(x(h_0)\) as the actual predecessor.
+The other two roots are its siblings. The prescribed point count
+forces the negative trace sign since \(a^2-2p\ne0\). All exclusions
+for this implication can be made independently of \(\ell\). This
+uniformity is essential for the infinite union.
+
+** Simultaneous specializations and independence
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d7d7a449e3
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+The conclusion of thm:cofinite-ell alone would leave a gap here.
+Its actual exceptional set suffices. In sym5-griffiths-exceptional,
+levelthree.tex, prop:level-three gives admissibility and (a)–(d)
+for every root. In gonality.tex, cor:bounded-degree covers every
+vanishing specialization of degree at most four. Thus excluding
+\(J_3(W_\ell)\cap\mathbb Q\) handles even nonconjugate roots.
+In integral.tex, thm:almost-all-primes gives \(b_\ell\ne0\) outside
+the finite \(P_\eta\). The range in largeprimes.tex,
+cor:surjective includes 31 and all larger primes used here. The
+index and twist argument of criterion.tex, cor:route then applies
+to each root. No individual root needs to pass the sheet test for
+every group element.
+
+Step 1 of thm:galois-image gives all translations. The sheet and
+level-nine groups have orders divisible only by 2 and 3, and adjoining
+determinants adds an abelian extension. Restriction to \(B\) therefore
+retains each perfect \(U_\ell\) and fixes its determinant. A simple
+quotient of \(U_\ell\) kills the abelian translation group by
+perfectness and then kills the center of \(\mathrm{SL}_2\). The
+distinct orders of the resulting simple groups justify the induction
+by Goursat even when a prime divides another factor's order.
+
+For any realized restriction to \(B\) above a successful sheet element,
+the uniform lifts project onto one full product coset. The event to
+count is the union over fixed roots. Conjugation transports the classes
+by torsor.tex, thm:family-class, and a change of cocycle conjugates
+the affine action by a translation. This makes the union invariant.
+The corresponding Frobenius at the chosen place works for every
+coefficient in a successful batch. The local implication agrees with
+sym5-griffiths-density, applications.tex, lem:frobenius-criterion and
+lem:frobenius-return, and machinery.tex, lem:T-at-ell. Trace-zero
+degree-one places project to a null set of rational primes by the
+prime ideal theorem. Divergence and the disjoint batches now give
+the claimed bounds without taking Chebotarev in an infinite extension.
+
+** The fixed-prime estimate
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d6b8366b10
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+Dividing the regular split class size \(\ell(\ell+1)\) by
+\(|\mathrm{SL}_2|=\ell(\ell^2-1)\) gives \(1/(\ell-1)\).
+The multiplicity \(m\) is the codimension of the image of \(\rho-1\),
+so the translation factor is correct. At seven, orders \(1,3,2\)
+give \(m\ge2,2,3\) respectively in the indicated pairs. Order six
+gives two different pairs with \(m\ge1\), hence at least \(2/7\).
+The uniform \(8/49\) is sharp for this test at determinant one.
+Only the primitive cube-root pair contributes there, with \(m=2\).
+
+The possible local groups containing a four-cycle have proportions
+\(2/4,2/8,6/24\) of such elements. Conditioning gives at least
+\((1/4)(8/49)=2/49\) of prime ideals. A degree-one place corresponds
+to a fixed point in the root orbit away from ramification. At most
+two occur above a successful prime, and at most one for a singleton
+or cubic orbit since the complementary singleton in the cubic case
+is always fixed. The rational lower bounds \(1/49\) and \(2/49\)
+therefore stand under precisely the stated route hypotheses.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d525683430
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+The separation of necessity, determinant counting and rational-prime
+descent is effective. Keep the fixed-prime result separate since it
+survives independently of the genus argument.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d46dd7c770
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+No mathematical blocker found within scope. I recommend making the
+all-root justification explicit where the exceptional sets are united.
+The distinction between “some root” in the imported theorem and “every
+root” in its exclusions is the easiest inference for a reader to miss.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d39ebeb225
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+1. In the title replace “almost every” with wording that signals the
+   limit in \(j\), for instance “Certificate densities approach the
+   level-three bound as rational height grows”.
+2. Replace “local finite field” by “finite Galois extension of \(K\)
+   cut out by the level-nine and sibling actions”. Use a different
+   letter for the probability \(c_\ell(d)\) to avoid confusion with
+   the family class \(c_\ell\).
+3. An optional strengthening costs one union bound. Conditional on
+   eligibility, one and two successful lines have probabilities \(2/3\)
+   and \(1/3\). For \(q=\prod_{\ell\in S}(1-1/\ell)\), the probability
+   that any eligible line misses the affine test throughout \(S\) is
+   at most \(4q/3\), averaged over eligible sheet elements. Enlarging
+   each batch accordingly gives the same limiting lower bound for
+   successes at every eligible line, allowing coefficients to vary by
+   line. No joint distribution across roots is required.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26d74-9d89-713b-a205-41d2d5860172
+:ADDED: [2026-12-12 Sat 20:31]
+:END:
+
+Accept the amplification argument with minor expository revisions,
+subject to the separate verification of the full-sign input. The
+determinant estimate and the descent to rational primes establish
+the quantitative gain. The fixed-seven result can be retained
+regardless of the outcome of that review.
