@@ -108,7 +108,7 @@ Here even five distinct positive sums require nine terms.
 The generating function with coefficients $M_m/(4^m(m!)^2)$ is a
 product of Bessel functions. On an oscillatory ray each factor admits
 two modes. Choosing their signs gives the sums $\lambda_k$ as frequencies.
-At a collision even the first terms of the physical solution can cancel,
+At a collision even the first terms of the Bessel product can cancel,
 as they do at 10. We shall force an equation for that one solution to
 hold separately on \emph{every} product of modes. The decisive observation
 is that the logarithm of continuation about zero changes at most one sign
@@ -120,8 +120,9 @@ multiplicity in \eqref{eq:forced}. Parity gives the matching construction.
 Verrill \cite[\S3, Lemma~4 and Corollaries~5--6]{V} constructs recurrences
 for \eqref{eq:multinomial} by separating two parities, with parameters
 $\alpha_i=w_i^2$. The bound $2^{n-1}$ on width already suffices for
-distinct lengths without a zero sum. The examples in \cite[\S4.2]{V}
-also exhibit drops in width. For unit steps, \eqref{eq:forced} reduces to
+distinct lengths without a zero sum. In \cite[Example~15]{V} a zero
+signed sum removes the last shift for a walk of three steps.
+For unit steps, \eqref{eq:forced} reduces to
 $\prod_{1\le j\le n,\ j\equiv n\ (2)}(x-j^2)$. Borwein, Straub, Wan
 and Zudilin \cite[\S2.1]{BSWZ} give this characteristic polynomial,
 and Dumitra\c{s}cu and Suciu \cite[Theorem~1 and \S6]{DS} establish
@@ -174,7 +175,7 @@ Consequently $v_m=A_0u_{2m}$ lies in a fixed $r$-dimensional space.
 Two applications of the formula express both $v_{m+1}$ and
 $[t^{2m+2}]F=(u_{2m+2})_0$ as rational linear functions of $v_m$.
 
-Take $r+1$ consecutive such outputs starting at $m$. Their rows on
+Take the $r+1$ outputs with moment indices $m+1,\ldots,m+r+1$. Their rows on
 this space are dependent over $\C(m)$. After multiplying through by
 $4^{m+1}((m+1)!)^2$, the remaining factorial ratios are rational in
 $m$. Clear denominators and translate the first surviving shift to zero.
@@ -251,7 +252,11 @@ The matrix $U$ is invertible because it is induced by the bases
 $(1,\pm\ii)^T$. In particular both $\Phi$ and $\Phi^{-1}$ grow at most
 polynomially along this ray.
 
-For a rational row $b(t)$ of length $D$ define a space of constant vectors
+Write $\phi=e\Phi c_*$, where $e$ selects the coordinate with no
+derivatives and $c_*\ne0$ is constant. Applying a rational differential
+operator to $e\Phi$ gives $b(t)\Phi$ for a rational row $b$, since
+$\Phi'=A\Phi$. If the operator annihilates $\phi$, then $c_*$ belongs
+to $V_b$, defined for every rational row $b$ by
 \[
  V_b=\{c\in\C^D:b(t)\Phi(t)c=0\text{ identically on a tail of the ray}\}.
 \]
@@ -267,8 +272,9 @@ vanishes to all orders at each frequency vanishes identically.
 \begin{proof}
 Rationality gives the continuation assertion. For $c\in V_b$, write
 $c=\sum_\lambda c_\lambda$ according to equal frequencies in
-\eqref{eq:phi}. At the highest power of $t$ in the expansions the
-corresponding finite exponential sum tends to zero. Multiply by
+\eqref{eq:phi}. Divide the identity $b\Phi c=0$ by the highest power
+of $t$ in the expansions. The resulting finite exponential sum tends
+to zero. Multiply by
 $\e^{-\ii\lambda t}$ and average over $[T,2T]$. All other frequencies
 have averages tending to zero, so the coefficient at $\lambda$ vanishes.
 Descending through the powers of $t$ proves that each $b\Phi c_\lambda$
@@ -298,7 +304,8 @@ For any constant vector $v$ with rapidly decreasing output and derivatives,
 \]
 The first factor grows at most polynomially, and the second decays faster
 than every power. Since $V_b$ is fixed and closed, $v\in V_b$.
-Apply this first to each $c_\lambda$ and then to their phase multiples.
+Apply this to each $c_\lambda$. By linearity
+$T(u)c=\sum_\lambda \e^{\ii\lambda u}c_\lambda\in V_b$ for all real $u$.
 The zero row needs no argument.
 \end{proof}
 
