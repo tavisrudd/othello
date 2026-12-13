@@ -26,3 +26,32 @@ A matching upper bound using only that total would refute the lead.
 
 Evidence · Reasoned for two totals. Open question for one.
 Status · Open lead.
+
+* 2026-12-13 · Detecting an unattainable kernel from a moving corner
+:PROPERTIES:
+:ID: org:01a2705f-c65b-77c8-9f2f-0427f51e8406
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Provenance · [[file:../C1510/2026-12-13-block.org::*Clipping violates this bound][C1510 observed-block proof]], 3ec02453b.
+The question was whether access to a finite sample changes private
+release risk. The same derivative test itself uses no privacy.
+
+For an ordinary Markov kernel applied to n iid categorical records,
+the jth derivative in a fixed affine direction divided by the product
+density before applying the kernel is j! times a sum of orthogonal
+terms over j-subsets. Thus at local scale 1/√N with n=O(N), every
+fixed jth difference costs O(h^j) in output L¹ on compact interior
+sets. The proof uses j=3 because a moving linear corner leaves
+an order h² discrepancy after integration.
+
+Prediction · In simulations of a thresholded or winsorized output
+law, a moving jump could already be detected by second differences.
+A moving corner with one continuous derivative may require fourth
+differences. Cheapest discriminator is to take signed differences
+on a shell crossing one threshold and check that its mass stays
+of order h after local rescaling. Cancellation or a vanishing shell
+density could invalidate this forecast.
+
+Evidence · Reasoned derivative bound. Untested outside C1510.
+Status · Open lead.
