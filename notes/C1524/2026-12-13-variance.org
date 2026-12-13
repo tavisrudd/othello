@@ -1,0 +1,196 @@
+#+title: C1524 · How many decisions are still uncertain? · 13 December 2026
+
+* A computable rate even for unequal odds
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fceef2d88e4
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Use the [[file:2026-12-13-full-step.org][full odds step]] and write D=Σ x_i(1−x_i) for the sum
+of marginal variances under the fixed-size law at β. This is
+not the variance of the number selected, which is zero. For D>2
+we have
+\[
+ \operatorname{osc} F(\beta)\le 1/(D-2),\qquad
+ \operatorname{osc}\partial_b F(\beta)
+           \le (\sqrt{8}+1/4)/(D-2),\quad b\in[0,1]^n.
+\]
+No bound on the ratio of the weights occurs in these inequalities.
+At the solution write D*. A priori use any lower bound obtained
+from the box, for example D*≥m(1−max u_i). More strongly minimize
+the sum of the affine chords of x(1−x) on the given intervals
+subject to the box and sum by sorted fill. These estimates use
+the actual fixed-size marginals throughout.
+
+* Two deletions cost at most one unit
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fcdbe67b7e6
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Fix distinct i,k and let V be the variance sum for the remaining
+population at size r=m−1, with elementary coefficients E_j.
+Every conditional law on the remaining items given the two
+inclusion bits is the same weighted model at the remaining size.
+The rate vector at size r differs in ℓ¹ from the unconditional
+remaining rates by at most P₀₀+P₁₁. Indeed rates are monotone
+in size by elementary coefficient log concavity, and moving by
+one slot changes their sum by one. Ignore impossible patterns.
+Since x(1−x) is one-Lipschitz, for the original two rates p,q,
+\[
+ D-V\le p(1-p)+q(1-q)+P_{00}+P_{11}
+     =1-(p-q)^2+2\operatorname{Cov}(X_i,X_k)\le1.
+\]
+Thus V>1 and the reduced law has a nontrivial size.
+
+* Reciprocal moments without a tail cutoff
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fccdb97d052
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Let X,Y be iid r-sets on the reduced population with rates y.
+For A=|X∖Y| put H=E[1/(A+1)]. Then EA=V and, for 0≤t≤1,
+\[
+                 Et^A\le\prod_j(1-(1-t)y_j(1-y_j))
+                          \le e^{-V(1-t)}.
+\]
+For the first inequality condition on X. In the product over
+its members write each factor as t+(1−t)Y_j. Probabilities of
+joint inclusions are at most products of rates. This follows
+by conditioning successively on inclusions, since every remaining
+conditional law has nonpositive pair covariances. Forced zero
+events give zero. The same holds for exclusions by complementing.
+We have bounded the conditional expectation by the product over
+members of X of c_j=1−(1−t)(1−y_j). Expand the full product
+of c_j+(1−c_j)(1−X_j) and use the exclusion bound to conclude.
+
+Integrating gives 1/(V+1)≤H≤1/V by Jensen and the displayed
+upper bound. For any integer a≥0,
+\[
+ \frac1{(a+1)^2}\le \frac1{(a+1)(a+2)}
+                +\frac3{(a+1)(a+2)(a+3)}.
+\]
+Integrate Et^A against (1−t) and 3(1−t)²/2 respectively,
+extending the exponential bound to the whole positive half-line
+in the variable 1−t. The second moment is at most 1/V²+6/V³.
+Subtracting 1/(V+1)² leaves variance at most 8/V³.
+
+For direction b in the unit cube the derivative of H is the
+covariance of 1/(A+1) with b·(X+Y) on the remaining items.
+The covariance of X is a Laplacian. Its quadratic form on b
+is bounded by the sum of its edge weights V/2, since squared
+differences are at most one. Thus the score variance for both
+sets is at most V, and |∂_b H|≤√8/V.
+
+* The two field estimates
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fcb5851a90a
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Write u=E_{r−1}/E_r. The [[file:2026-12-13-full-step.org][monomial identity]] gives
+H=1−E_{r−1}E_{r+1}/E_r². For j=i,k put q_j=1/(1+w_j u).
+Direct substitution yields
+\[
+ F_i=-\log u+\log(1-H q_k),\qquad
+ F_k=-\log u+\log(1-H q_i).
+\]
+The difference is at most −log(1−H)≤1/(V−1) in absolute value.
+In its derivative the coefficient of ∂_b H has magnitude at
+most 1/(1−H), by the range of q/(1−Hq). Also
+\(\partial_b q_j=q_j(1-q_j)(h-b_j)\) with h=−∂_b log u
+in [0,1] by monotonicity at consecutive sizes. Thus both
+derivatives divided by 1−Hq_j belong to the same interval
+\([-(1-h),h]/[4(1-H)]\).
+Their difference costs at most 1/[4(1−H)] before multiplying
+by H. Together the two contributions give the claimed bound.
+
+* Inexact fields and scalar solve
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fca7a6cef58
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Take an estimated field with error oscillation ≤ξ from the true
+F(β). The chosen scalar may be within ζ of any exact root for
+this estimated field. Apply the clipping formula with these
+values. Assume exact final clipping. Denote E=osc(β−β*) and
+J=osc(F(β)−F(β*)). Then
+\[
+ E_{\rm new}\le J+\xi+\zeta,\qquad
+ \Delta_{\rm new}\le n(J+\xi+\zeta)^2/2.
+\]
+To verify alignment even on plateaus, start with the estimated
+exact root. Holding its adjusted logits fixed, vary the scalar
+of the optimal field between the smallest and largest differences
+of the estimated shifted field from F(β*). The optimal clipped
+sum brackets m there by monotonicity. A root exists, returns x*
+and gives another optimum by a common shift. The resulting field
+difference straddles zero and has oscillation ≤J+ξ. Each score
+difference after clipping lies between zero and its field
+difference. Perturbing the scalar changes all scores weakly in
+one direction by at most ζ, giving the first bound. Relative
+to the aligned optimum the sup norm is at most J+ξ+ζ and the
+auxiliary rates differ from x* by at most one fourth that much.
+
+Even when the approximate auxiliary vector z fails to sum to m,
+it minimizes the new correction v' dotted into the entire box.
+Also v*·(x*−z)≤0 at the aligned optimum. Thus the gap's slack
+v'·(x*−z) is at most (v'−v*)·(x*−z). The same covariance norm
+bound as for the exact step proves the second inequality. This
+does not certify rounding that breaks the clipping signs.
+
+From β=0 the first J is at most 1/(D*−2) since F(0) is constant.
+Subsequently along the segment to the optimum every logit changes
+by at most E from its optimal value, by the averaging derivative
+of F. Binary log variance is one-Lipschitz in the logit, hence
+D≥exp(−E)D* throughout. Integration therefore gives
+\[
+        J\le\frac{(\sqrt8+1/4)E}{e^{-E}D^*-2}
+\]
+when the denominator is positive. This also yields bounded passes
+for every fixed polynomial accuracy when D* grows at least as a
+positive power of n and field and scalar errors are small enough.
+
+* Six passes for a proposed retrieval audit
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fc95f35e834
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Take 4,096 eligible collections. Pick exactly 64 *distinct*
+collections for an audit. Suppose each inclusion rate must be
+between 1/128 and 1/32, and the goal is the closest joint law
+in KL to a given positive product-weight selection. The uniform
+rate is feasible. This is a proposed box for the conditional
+Bernoulli model in Ergodis C1675. The earlier [[file:../C1480/release.org::*Exactly 64 passages from 4,096 collections][C1674 example]]
+allows repeated collections and has a different law.
+
+Here D*≥64(1−1/32)=62. Begin at uniform scores. Allow
+ξ+ζ≤10^(−8) per pass in the preceding model. The first
+oscillation bound is 1/60+10^(−8)<1/50. On E≤1/50 the
+multiplier is at most 1/18, using exp(−1/50)≥49/50 and
+√8+1/4<3.08. This preserves the region. At pass six the
+quantity J+ξ+ζ in the gap estimate is at most
+\[
+       \frac{1}{60\cdot18^5}+\frac{18}{17}10^{-8}<2\cdot10^{-8}.
+\]
+Thus the dual gap is below 4096(2·10^(−8))²/2 < 10^(−12).
+This is a sufficient pass count, not a lower bound or a timing.
+It certifies joint KL from the optimum, not exact satisfaction
+of each rate constraint by the final law. For example Pinsker
+bounds any marginal error by √(10^(−12)/2).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27079-f9b8-70b3-8efd-7fc8c96bbaca
+:ADDED: [2026-12-13 Sun 10:36]
+:END:
+
+Uncertainty after two deletions and the Laplace transform of
+a two-set difference suffice. The explicit estimate is strongest
+when many slots remain uncertain. The complementary bounded-ratio
+proof handles small m. No lower bound on the precision achieved
+by a particular floating implementation is assumed. Compare the
+published rejective-sampling estimates before a priority claim.
