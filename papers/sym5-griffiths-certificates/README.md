@@ -1,5 +1,7 @@
 # Symmetric-Fifth Griffiths Groups for Algebraic j-Invariants
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25144270-blue.svg)](https://doi.org/10.5281/zenodo.25144270) · First public deposit 2026-12-13 ([10.5281/zenodo.25144271](https://doi.org/10.5281/zenodo.25144271))
+
 Tavis Rudd · Working notes · December 2026
 
 [Read the paper (PDF)](main.pdf) · [Source](main.tex) · [Build](#build)
