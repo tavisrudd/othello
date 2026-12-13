@@ -1,0 +1,59 @@
+\plate{13}{TWENTY VOTES}{Can nine false readings hide the negative edge?}
+{Return to the ten labels on the cover. Read all $\binom{10}5=252$ halves. Take a separate vote for each pair of matching edges.}
+\begin{panel}
+\sub{Peel off the two chosen labels}{exact example}
+As on plate 3, choose one of $a_1,a_2$ and one of $b_2,b_3$.
+Number the six spare labels $a_3,a_4,a_5,b_1,b_4,b_5$ in that
+order. Pick any three of them, say $135$.
+\begin{fig}
+\foreach \x/\lab in {4.7/a_1,9.2/a_2}
+ \node at (\x,4.95) {$\lab$};
+\foreach \y/\lab in {3.66/b_2,1.57/b_3}
+ \node at (.93,\y) {$\lab$};
+\foreach \x/\i in {4.7/1,9.2/2}
+ \foreach \y/\j in {3.66/2,1.57/3}{
+ \draw[secondary] (\x-1.85,\y-.66) rectangle (\x+1.85,\y+.66);
+ \node at (\x-.85,\y) {$a_\i\, b_\j$};
+ \node[blue] at (\x+.8,\y) {$1\;3\;5$};
+ \draw[solidline] (\x+.12,\y-.37)--(\x+1.48,\y-.37);}
+\draw[highlight] (7.35,.91) rectangle (11.05,2.23);
+\node at (6,.3) {Only the lower right half contains $a_2b_3$.};
+\end{fig}
+\captionline{Remove the two variable labels from any cell. The
+underlined triple is the address of its quartet. No half belongs
+to two quartets for these same two pairs.}
+\gap
+Add the four bits. Every edge touching the triple cancels.
+The four edges between the pairs each appear once. Their parity
+is one here, since only $a_2 b_3$ is negative. Every choice of
+the triple gives that same vote.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cross out nine votes}{local argument}
+There are $\binom63=20$ triples. Each bad reading can spoil
+at most one of their votes. Give the adversary nine different
+triples and discard each affected vote on the page.
+\begin{fig}
+\foreach \x/\triples in {1/{123,124,125,126,134,135,136,145,146,156},7/{234,235,236,245,246,256,345,346,356,456}}{
+ \foreach \triple [count=\j] in \triples{
+  \pgfmathsetmacro{\yy}{5.45-.49*\j}
+  \node at (\x,\yy) {$\triple$};
+  \foreach \k in {1,...,4}
+    \draw[blue,thick] (\x+.6+.48*\k,\yy) circle(2pt);
+  \ifnum\x=1
+    \ifnum\j<10
+      \draw[highlight] (\x+.75,\yy-.13)--(\x+2.85,\yy+.13);
+      \node[red] at (\x+3.6,\yy) {$\times$};
+    \else \node[blue] at (\x+3.6,\yy) {$1$};\fi
+  \else \node[blue] at (\x+3.6,\yy) {$1$};\fi}}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Each row uses four
+halves. Even if every crossed row votes zero, eleven ones win.
+The decoder takes a majority without knowing which rows are bad.}
+\gap
+Repeat for every two pairs in each of the seven matchings.
+Different votes for different coefficients may share readings.
+Each coefficient still has at least eleven reliable votes.
+Plate 7 now recovers the signing up to switching and reversal.
+\end{panel}
+\takeaway{At ten labels, 35 clean bits suffice. With all 252 halves, nine arbitrary errors cannot change the recovered class.}
