@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1539
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1535 causal responsibility and retry effects.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270b8-c723-74dd-a376-8f7372faf3ff
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 15:01]
+  Note: Check existing connectivity results and cost of certifying all excluded helpers.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1539 — Certify which failed helpers matter before pricing a recovery
 #+date: 2026-12-13
