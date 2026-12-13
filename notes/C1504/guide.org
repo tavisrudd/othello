@@ -70,3 +70,62 @@ reading rhythm of the Clebsch example and the local noise guide,
 and the existing private version of the layout macros. Keep equal
 choices in the same positions. Use fill and outline as well as
 colour. Cost and decoding bounds are analytic.
+
+* Freeze and validation, 13 December 2026
+:PROPERTIES:
+:ID: org:01a26f01-761e-7547-83b7-a881e7e9a3d4
+:ADDED: [2026-12-13 Sun 03:44]
+:END:
+
+Plan 03661151f preceded the drawings. The [[file:visual_proof/matchings.pdf][private companion]]
+and [[file:README.md][navigation]] are frozen at dcedcee8e for independent retelling.
+The source remains decoder.org at 0d71673f3. No public URL has
+been supplied. The private footer is plain text. There are no
+embedded links to a draft or placeholder destination.
+
+- Rechecked the four corners on the cover and plate 3. The three
+  fixed vertices are a3, a5 and b4. Only the last selection includes
+  both a2 and b3. At d=5 the offset is 100. The three four-sets
+  containing the negative edge each lose 32, so 260 becomes 164.
+  Adding the four corrected parities gives one. Plate 4 locates
+  precisely this bit in the adjacent rectangle with start (1,2).
+- The pentagons on plate 6 isolate the identity, cycle and swap
+  argument after clearing the cross block. They do not witness a
+  lower bound of seven matchings. Plate 7 counts stored bits and
+  distinguishes the separate bound for full counts.
+- Plate 8 uses d=21 only to illustrate a code. Six bit errors are
+  necessary for one spoiled symbol and eleven cannot spoil two.
+  Neither this example nor the four forbidden bases at d=5 on
+  plate 9 assume the large-order branch applies at those sizes.
+  The plate 9 grid omits rates. The guarantee is the strict
+  inequality in the text. Plate 10 keeps the zero arbitrary-error
+  allowance at ten vertices beside the general bound.
+- Ran =make -C notes/C1504/visual_proof update= then =check= with
+  the pinned phasor-moments toolchain. Three TeX passes per build.
+  No box, missing-character or warning diagnostics. PDF and eleven
+  PNGs at 180 dpi agree byte for byte with the independent rebuild.
+  PDF SHA-256
+  =17948f0d45119d7b997470b00eaf7589403010647128226eb34efb10307e96c9=.
+- Inspected all pages in colour and grayscale. Darkened plate 9's
+  grid and added four dots to the suspect row, then inspected the
+  revision in both modes. Checked landscape A4 media, text bounds,
+  STIX Two and Plex Mono, title, author, subject, English language,
+  ten plate numbers, private footers and absence of link annotations
+  with PyMuPDF. The repository checker
+  =notes/main/visual-guide-sources/check_labels.py= found all twenty
+  labels, twelve visual proofs, four exact examples and four local
+  arguments.
+- Converted the flat sequence with =papers/scripts/visual_accordion.py=
+  using its convert function on the private README and confirmed
+  idempotence. Verified cover 01, thumbnails 02 through 11 and full
+  plates 02 through 11 in order, with twelve relative PDF links
+  including the opening navigation. Inspected the rendered strip.
+  In a local Pandoc GFM render in Firefox, all 21 images loaded
+  at widths 1120 and 390. Every thumbnail reached its target
+  from both initial disclosure states and every return reached the
+  strip. No horizontal overflow. This checks the local render only.
+
+An unaided reader should first explain the numerical change, then
+how the four and three matchings play different roles, why errors
+cannot spread across squares and what is promised at ten vertices.
+Independent reading and any responses remain separate from this QA.
