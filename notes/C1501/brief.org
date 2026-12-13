@@ -1,0 +1,146 @@
+#+title: C1501 · Proposed charter for radial-moment-inversion
+#+date: 2026-12-13
+
+Author and decision owner Tavis Rudd. Private proposal awaiting
+approval. No manuscript or baseline PDF. The [[file:index.org][owning card]] links each
+result and review. Sources at 0c1760374, example at c4181202d and
+revised private guide at f5a63ccf4. No release destination yet.
+
+* Reader and central theorem
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50f0d12822a
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+Primary readers work on inverse problems and moment methods. Aim
+for a mathematical journal with an applied readership. A channel
+researcher can follow the opening after translating an envelope
+moment of order 2k into a power moment of order k. Define a path
+by its squared length, and distinguish population from empirical
+moments before the first comparison.
+
+Use [[file:upper.org::*Statement][the sharp identification and stability theorem]] as the center.
+For two to seven independent uniform planar paths with unknown
+centered Gaussian noise spectrum, the exact count is n+3. Repeated
+paths and zeros are allowed. At three paths even the yes or no
+answer for a reporting threshold can change between fits. No
+orientations, phases or finite-sample guarantees are recovered.
+
+1. Start with [[file:opus.org][the exact pair]] and its sixth-reading separation.
+2. Derive the projection formula. Ordinary powers of the squared
+   path lengths occur in the log. The noise gap enters even orders.
+3. Hold the early readings fixed. The [[file:lower.org][fold]] gives two regular
+   interior fits at n+2 for every n from two up.
+4. Turn ordered differences into a signed step function. Its
+   changes give a product which makes the integral positive.
+5. Explain the hardest step in both a quartic and an octic.
+   Real directions survive contraction. A negative direction
+   contradicts positivity and gives quantitative control. Scaling
+   the fold pair proves the uniform exponent cannot improve.
+6. For the [[file:inverse.org][algorithm]], follow one repeated root through the unknown
+   noise spectrum. Its forced splitting leaves a univariate list.
+   Put the [[file:uniform.org][logarithmic overhead]] last, with the scale estimate in
+   a supporting section. Exact count above seven remains open.
+
+Keep the normalized setting of [[file:../../papers/phasor-moments/main.tex][phasor-moments]] distinct. Omit RF
+benchmark promises and all untested runtime comparisons. The
+[[file:visual_proof/radial.pdf][guide]] follows the interior example. Its threshold differs from
+the two-panel algebraic control. Preserve all mandatory text from
+the approved standard when drafting becomes authorized.
+
+* Calibration and evidence
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50e3e24c828
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+The two external anchors have depth =partial= with versions, passages
+and cache hashes in [[file:comparison.org][comparison.org]]. In Njemcevic, Kaljic and Maric
+§3 before (9), eliminating scale explains the choice of moments.
+Use the order conversion explicitly here. In Chun (17) the addition
+of a wave is one recursion. Show how factorial normalization turns
+that recursion into multiplication. Internal calibration, depth
+=partial=, [[file:../../papers/phasor-moments/main.tex::23][phasor-moments abstract lines 23–36]] at 4b1fb2499.
+The transition to the inverse names exactly what must be known.
+State the extra unknowns just as explicitly. These are provisional
+writing comparisons. No priority verdict or full literature audit.
+
+* Review boundary
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50d7072f730
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+Private analytical checks are linked on the card. The standalone
+guide has its own cold retelling. No manuscript has been reviewed.
+The first five checks below apply to the header and two sections
+above. Keep all approval and later gates open.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50c4dbe794e
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50be0b4716d
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26ed7-a6ed-7264-8554-f50ade32b581
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

@@ -1,0 +1,43 @@
+#+title: C1501 · What the sixth reading settles
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26ed7-a914-7048-b2e8-cd2e37a8e921
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+Propose [[file:brief.org][radial-moment-inversion]] as the RF inverse paper for approval.
+The [[file:index.org][proofs and checks]] support a sharp theorem through seven paths,
+a list algorithm for every n and a separate all-n sufficient count.
+The [[file:astra-pair.org][independent example check]] yielded a direct sixth-moment gap.
+Its sign, the isolation safeguard and the comparison rules are
+in [[file:opus.org][the updated handoff]]. This is private proof development. Manuscript
+approval, wider comparisons, assembled reviews and release remain open.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26ed7-a914-7048-b2e8-cd2dbb7d8906
+:ADDED: [2026-12-13 Sun 02:59]
+:END:
+
+- Why can two fits survive five readings? The interior fold and
+  algebraic pair give distinct explanations. The example gap now
+  follows directly from two positive sums. Global uniqueness uses
+  the real directions and covers every fit.
+- Can the stability exponent come from a single ill-conditioned
+  origin? At zero the first moment already controls every parameter.
+  Two nearby inputs force the weaker exponent. The middle half
+  of a sorted gap also gives a simpler uniform lower bound.
+- Must more paths require twice as many observations? The weighted
+  real-direction proof reduces the extra count to logarithmic.
+  The remaining gap above seven needs a stronger sign test or an
+  actual collision. Failure of one form to have real roots would
+  not supply such a collision.
+- Do we need the longer prefix to enumerate candidates? No. At
+  n+3 the diagonal functional suffices to force a split. The
+  determinant gives a quadratic-size list. Exact uniqueness with
+  just that prefix for arbitrary n and robust numerical inversion
+  remain separate questions.
+- No incidental discovery outside the planned inverse and stability
+  questions. Ergodis C1694 owns feasibility. No measured cost.

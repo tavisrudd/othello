@@ -7,9 +7,9 @@
 :ADDED: [2026-12-13 Sun 02:52]
 :END:
 
-A three-path channel emulator hides the individual phases. A power
+A three-path channel emulator hides the individual independent uniform phases. A power
 monitor reports only population moments of squared envelope. In-phase
-and quadrature Gaussian noise can have unequal variances. Can a tester
+and quadrature Gaussian noise, independent of the paths, can have unequal variances. Can a tester
 certify that the weakest of three squared path lengths exceeds 1/2?
 Zero is allowed for a missing path. This synthetic test concerns the
 specified random-phase ensemble. A finite noisy trace would require
@@ -74,8 +74,10 @@ Multiplying by $(6!)^2 6b_6=-56760$ shows that the raw sixth
 moment of A exceeds B's by more than $5720\\Gamma$. This independent
 check was suggested in [[file:astra-pair.org][the example review]].
 
+For general inputs the [[file:upper.org][global proof]] rules out a third fit.
 Isolate r by exact bisection and b by cubing
-positive interval endpoints. Refine until the sixth intervals are
+positive interval endpoints. Refine before dividing by Δ if its enclosure includes zero.
+Continue until the sixth intervals are
 disjoint. To show raw readings, exponentiate the truncated log series
 with coefficients $j b_j Y_j$ and multiply by $(j!)^2$ at order j.
 Count the cost of confirming separation. If a precision budget runs
@@ -95,13 +97,15 @@ This point differs from the fold at $t=11/12$. Include a missing
 path, repeated roots and isotropic noise as further controls.
 
 Assess the [[file:inverse.org][noise polynomial]] against an exact generic polynomial
-solver using the same symmetric equations and the same real-root
+solver using the same first $n+3$ symmetric equations and the same real-root
 and positivity checks. For $n=3,5,7$ use $n+3$ inputs. At
 $n=16,32,64$ use the [[file:uniform.org][proved sufficient count]] for both methods,
 constructing the candidates from the first $n+3$. A scalable family
 has $x_i=i/n$, $1\le i\le n$, $s=6$, $t=1$. Report the actual
 integer bit sizes. Compare the odd path test at $2n+1$ separately,
-including the cost of its extra readings. Include every root check,
+reporting acquisition separately from reconstruction.
+Separate rational and algebraic controls. The regular family alone
+cannot establish performance for arbitrary inputs. Include every root check,
 weight of exact input and output, construction, filtering and replay.
 Use live WebAssembly and labelled recorded comparisons only after
 inputs and guarantees agree. Show timeouts and refusals. Neither a
