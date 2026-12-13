@@ -1,0 +1,289 @@
+#+title: C1534 · Equal thermodynamic free energy, different optimal observation times · 13 December 2026
+
+* A timed experiment on our ten oscillators
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c9ce063a0a
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Two weak tilts of the same noisy oscillator network have exactly
+the same partition function at every positive temperature. They
+also have the same limiting six-state stationary distribution and
+relaxation spectrum. Independent equilibrium snapshots of the
+complete phases require order ε^{−1/2} samples for constant
+distinguishing advantage. Two labelled valley readings of one
+stationary trajectory, at an appropriate lag of order ε^{−3/2},
+instead give limiting advantage 1/16 over blind guessing.
+Even here, choosing the lag for information gain and choosing it
+for classification accuracy give different answers.
+
+This is a hand derivation from
+[[file:../../papers/conference-noise-metastability/body.tex][conference-noise-metastability]], using the simplex identity and
+its symmetry paragraph, ground-state graph, generator, noise-induced
+selection theorem, arc mass and conductances, chain formula and
+the finite-dimensional Markov-chain convergence theorem. The
+additional experiment and bounds below need independent checking.
+No external priority inference, simulation or implementation.
+
+** Which free energy?
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c8e9b23f86
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Use the paper's quotient torus with its fixed volume element.
+The shifted energy is U≥0. For a fixed smooth dimensionless tilt V
+write H=U+εV. In units with Boltzmann constant one the reversible
+diffusion has density μ=exp(−H/ε)/Z. The equilibrium configurational
+free energy is −ε log Z. For a probability density ρ with finite
+entropy, direct substitution gives
+\[
+ \int H\rho+\varepsilon\int\rho\log\rho
+ =-\varepsilon\log Z+\varepsilon\,\mathrm{KL}(\rho\Vert\mu).
+\]
+This is a thermodynamic identity for that Hamiltonian at that ε.
+Changing ε here also scales the applied tilt. The comparison
+below holds pointwise in ε and needs no temperature derivative.
+
+For any partition into positive-mass cells, prescribe cell
+probabilities r. The least excess on the right is exactly
+ε KL(r∥π), where π lists the Gibbs masses. Indeed splitting the
+log density ratio within each cell leaves a weighted sum of
+conditional divergences minimized by the Gibbs conditionals.
+Include an outside cell when using finite-noise valleys. In the
+limit each vertex has weight proportional to
+\(m_\star e^{-V(s_i)}\), so the reduced equilibrium landscape
+only retains the six values V(s_i) and the common volume factor.
+Motion also depends on the values between vertices.
+
+** Setting the rates independently
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c7bd874db2
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+The network has two arcs per unordered pair among six labelled
+vertices. Put \(m_i=m_\star e^{-V(s_i)}\). Each arc contributes
+\[
+  g_{e,V}=\left(\int_0^L e^{V(e(s))}\,ds/w_e(s)\right)^{-1}
+\]
+to the symmetric conductance between its endpoints. Divide the
+sum for a pair ij by m_i to get the limiting jump rate i→j.
+The reciprocal weight is integrable and positive on the interior.
+
+After fixing vertex values by a smooth extension, any strictly
+positive conductance can be assigned to each arc. To reduce
+resistance, first choose a compact interior subarc so the two
+remaining end pieces contribute less than the desired resistance.
+Use a smooth nonnegative bump equal to one on the subarc, supported
+in an interior tube disjoint from the other arcs. Subtract a
+large multiple from V. The resulting resistance is below target
+for a sufficiently large multiple. Adding a large multiple makes
+it arbitrarily large. Continuity and strict monotonicity finish
+the construction. The finitely many compact supports can be
+chosen disjoint. Thus any reversible generator with strictly
+positive off-diagonals and prescribed positive equilibrium π is
+possible. Choose m_i proportional to π_i and divide each required
+pair conductance m_i Q_ij equally between its arcs. A fixed smooth
+finite tilt cannot make an edge rate zero. These controls allow
+a general smooth potential on the quotient, with no claim that
+changing only pair couplings realizes it.
+
+** Two exactly equal partition functions
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c6ab0ca7fb
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Use matching M₀={12,34,56} or M₁={23,45,61}, writing ij for an
+unordered pair. Start at V=0 with per-arc conductance g and
+per-pair rate \(a=2g/m_\star\). For M₀ put the negative bumps just
+constructed on both arcs of each matched pair so that each
+such conductance becomes 4g. Leave the other arcs alone.
+
+The paper's signed-permutation symmetry implements every permutation
+of the six labels by a volume-preserving isometry preserving U.
+Transport the first tilt by the cycle (123456) to make the second.
+Take tube radii small enough that the two families of supports
+are disjoint. Indeed all their compact center segments avoid
+the vertices and lie on different arcs. Both tilts vanish near
+every vertex. Change of variables gives Z₀=Z₁ exactly. Even the
+laws of the energy under the corresponding Gibbs measures agree.
+
+For either matching let P be its permutation matrix swapping
+the partners, and Π the matrix with every entry 1/6. The generator
+is
+\[
+ Q=6a(\Pi-I)+3a(P-I).
+\]
+In particular every exit rate is 8a. The constant direction has
+eigenvalue zero. Centered vectors constant on pairs have eigenvalue
+−6a with multiplicity two. Pair differences have eigenvalue
+−12a with multiplicity three. Every matching has equilibrium
+π_i=1/6. Neither the spectrum nor an unlabelled stay/change
+observation identifies the accelerated pairs in this limit.
+
+** How much can static sampling see?
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c52c37ba5a
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+The union of bump supports has probability O(√ε) under either
+stationary law by the paper's compact arc tube mass formula.
+Outside this union the two densities coincide exactly. Thus
+total variation and either KL divergence are O(√ε), the latter
+because the log ratio is bounded. The matching lower scale
+follows on an interior tube within one plateau where V₀=−c<0
+and V₁=0. There μ₀=e^c μ₁ and μ₁ has mass asymptotic to C√ε
+for some C>0. This gives a total variation lower bound. For
+KL use the nonnegative integrand r log r−r+1 against μ₁ with
+r=dμ₀/dμ₁, and interchange the laws for the converse.
+
+With N independent equilibrium resets, total variation is at
+most N times the one-snapshot distance by telescoping products.
+Conversely take N asymptotic to h/√ε for fixed h>0. The chance
+of no hit in the plateau tends to exp(−hC) or exp(−he^c C),
+giving a strictly positive limiting difference. This proves the
+claimed order of independent snapshot count. No reset costs or
+independence of successive readings of a single path are assumed
+in the timed experiment.
+
+* When to ask for a second reading
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c4f7d14962
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Draw the hidden matching once with equal prior weights. Given
+the matching, start in its own stationary Gibbs law. Read a
+label at zero and again at model time ε^{−3/2}t, t>0
+fixed. Use the paper's valley cylinders with a common admissible
+size. The outside symbol has vanishing probability. All decisions
+below concern this finite observation alphabet. On a finite
+alphabet convergence of the joint probabilities gives convergence
+of optimal success probabilities and entropy, even at zero masses.
+
+In the limiting chain let x=exp(−6at). The three eigenspaces give
+\[
+  e^{tQ}=\Pi+x((I+P)/2-\Pi)+x^2(I-P)/2 .
+\]
+For any starting label i, the two candidate partners are distinct.
+The partner under the true model has probability
+\(p=(1-x)/6+x(1-x)/2\). Each other off-diagonal destination
+has probability \(l=(1-x)/6\). Only the two candidate partner
+positions are exchanged by changing the model. Their sum p+l
+is the probability of seeing a decisive label. Choose the
+corresponding matching on either such label and toss a fair coin
+otherwise. This is optimal with equal priors. The joint total
+variation is p−l. Success is
+\[
+  1/2+(p-l)/2 = 1/2+x(1-x)/4 .
+\]
+At the unique optimum x=1/2, or t=log(2)/(6a), p=5/24 and
+l=1/12. The posterior probability for the indicated matching
+is 5/7. The limiting gain over 1/2 is 1/16. Any fixed lag with
+x in [1/4,3/4] retains gain at least 3/64. These are comparison
+statements for the limiting design. No uniform optimization
+over ε-dependent lags or finite-noise crossover is asserted.
+
+** Information gain chooses differently
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c35a521b0a
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Let Y be the pair of labels. In nats the information about the
+matching in Y is
+\[
+ I(x)=p\log\frac{2p}{p+l}+l\log\frac{2l}{p+l}.
+\]
+The first label alone carries zero information in the limit.
+At x=1/2 the two derivatives p' and l' equal −1/6, giving
+\[
+ I'(1/2)=-\tfrac16\log\frac{4pl}{(p+l)^2}>0.
+\]
+A slightly earlier read therefore gives more information and
+strictly worse decisions. In fact the information optimum must
+be earlier. For 0<x≤1/2 write
+\[
+ I=(p-l)\frac{r\log(2r/(1+r))+\log(2/(1+r))}{r-1},
+ \quad r=p/l=1+3x .
+\]
+The quotient increases strictly by convexity of the
+numerator as a function of r, its second derivative being
+1/(r(1+r)), and its value at r=1 being zero before division.
+The prefactor increases up to 1/2. Finally I extends continuously
+to zero at both ends, proving the assertion.
+
+For the hidden-model likelihood P_t(h,y) and a trial posterior q
+at an observed pair y of positive probability, the dimensionless
+variational free energy is
+\[
+  \sum_h q_h\log(q_h/P_t(h,y))
+  =-\log P_t(y)+\mathrm{KL}(q\Vert P_t(\cdot\mid y)).
+\]
+This identity is Bayesian. Its evidence is a probability of
+readings, not the oscillator partition function. The expected
+posterior-to-prior KL gives I above. Any policy score that
+minimizes expected negative log preference minus I with uniform
+preferences on the same observation alphabet ranks these equally
+priced lags by I. A controller paid one unit for a correct
+identification ranks them by success probability. Under a fixed
+extra cost c for the pair over a single observation, the best
+timed read earns 1/16−c net in the limit. If price increases with
+waiting time, subtract the corresponding price at each lag before
+optimizing. A fixed positive cost per unit of *unscaled* time
+makes these lags prohibitively expensive as ε falls.
+
+This is active sensing through the choice of time. It does not
+claim that the oscillators implement inference or that every
+active inference objective selects the information optimum.
+More accurate equilibrium computation cannot distinguish the
+two partition functions. A program using the full labelled
+dynamics has additional inputs and a different task.
+
+* A quantum control for the information claim
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c263476858
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+The [[file:../../papers/ame_lu/README.md][ame_lu]] balanced-cut property supplies a separate sharp
+example. Use a known pure AME(2m,q) state. On a known site A
+apply one uniformly hidden shift-and-phase unitary among q²
+orthogonal Weyl labels. A joint measurement on any set of at
+most m parties has zero information about it, since the reduced
+density is maximally mixed for every label. Any set omitting
+A also sees no change.
+
+Conversely, any m+1 parties containing A can identify the label
+perfectly by a joint measurement. Write the other m retained
+parties as B and the m−1 discarded ones as C. The balanced cut
+AC versus B is maximally entangled. A known unitary on B turns
+the state into m standard maximally entangled pairs by choosing
+the Schmidt partners of the computational basis of AC. This
+commutes with the hidden action on A. On A and its decoded
+partner the resulting states are orthogonal since their overlaps
+are the normalized trace inner products of the Weyl unitaries.
+Thus accessible information jumps from zero to 2 log q nats.
+This uses only the perfect tensor property, without invoking
+robust Clifford rigidity or identifying a physical temperature.
+The geometry in the oscillator result instead puts the hidden
+label in which of the equal-energy arcs conduct more strongly.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270af-98c9-70a8-9a20-64c125c35554
+:ADDED: [2026-12-13 Sun 11:34]
+:END:
+
+Equal thermodynamic free energy could have left a trivial speed
+difference. Matching symmetry removes even spectral and exit-rate
+differences. The two-label test then detects the kinetic assignment
+and explicitly separates information from payoff. Remaining
+gates are quantitative finite-noise error, physically restricted
+tilts and the actual price of holding the experiment open.
+An ε-dependent observation budget or a deterministic point start
+would require estimates beyond the imported finite-dimensional
+limit. No public change, timing claim or new allocation.
