@@ -1,0 +1,200 @@
+#+title: C1488 · Quadratic onset across every finite band, including tied moment choices
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26e5d-6aa5-7582-baee-3bae2237319b
+:ADDED: [2026-12-13 Sun 00:45]
+:END:
+
+Continue [[file:2026-12-13-noise.org][the threshold theorem]] and [[file:2026-12-13-onset.org][the moving-peak argument]].
+Use $N=K-1$ noisy positive powers, known total mass, and
+$1\le J=\lfloor T/\pi\rfloor\le N$. Write $s_j=(-1)^j$,
+$x_j=(j\pi/T)^2$ and $z=T\sqrt h$. Fix a critical vector $d\ge0$.
+Thus among all sets I of J positive exponents at most N, the minimum of
+\[
+ c(P_I)=\sum_{i=1}^N d_i|[h^i]P_I|
+\]
+is one. Here $P_I$ belongs to the span of 1 and those powers, with
+$P_I(x_j)=s_j$. Let $\mathcal I$ be all minimizing sets. The
+threshold theorem gives a pair of compatible laws with responses
++1 and −1 at T. Their signed half-difference has masses $w_j$ at
+$x_j$. We will show these weights are unique and all nonzero.
+
+In the inner product $\langle u,v\rangle_w=\sum_j |w_j|u_j v_j$,
+take the closest point v to zero of the convex hull of
+\[
+ v_{I,j}=\left.\frac{d}{dz}P_I((z/T)^2)\right|_{z=j\pi},
+ \qquad I\in\mathcal I.
+\]
+Set $A=\langle v,v\rangle_w$. Then A is strictly positive and
+the unrestricted minimax radius for raw errors $(1-\epsilon)d$ is
+\[
+ R=1-\frac{\epsilon^2}{2A}+O(\epsilon^3)
+ \qquad(\epsilon\downarrow0).
+\]
+All constants may depend on N, T and d. When the minimum is unique,
+the stronger exact local construction of the preceding note works
+using only that subset of powers. We do not need analytic dependence
+of any optimal solution at a tie.
+
+* Which weights matter?
+:PROPERTIES:
+:ID: org:01a26e5d-6aa5-7582-baee-3bad3e35ba03
+:ADDED: [2026-12-13 Sun 00:45]
+:END:
+
+Write $W(p)=\sum w_jp(x_j)$. For any minimizing I,
+\[
+ 1=W(P_I)\le\sum_{i\in I}|[h^i]P_I|\,|W(h^i)|\le c(P_I)=1.
+\]
+The mass difference is zero. Every coefficient indexed by I is
+nonzero because the J sign changes require all J powers. Hence
+$W(h^i)=d_i\operatorname{sign}([h^i]P_I)$ on I. These J values
+and $W(1)=0$ uniquely determine the weights by interpolation.
+
+To see strict signs, order the exponents $0=i_0<i_1<\cdots<i_J$.
+The evaluation matrix with sites as rows and powers as columns has
+positive determinant. Indeed at strictly increasing positive sites
+it cannot vanish by Rolle's root count. Divide each row by the
+smallest power there and let the smallest site tend to zero.
+Expansion along that row leaves a smaller positive determinant
+by induction. At a zero site the expansion works directly when
+the constant column is present. The same proof applies to the
+minors deleting row j and column a for $1\le a\le J$. Thus the
+coefficient of $h^{i_a}$ in the jth cardinal polynomial has strict
+sign $(-1)^{j+a}$. The corresponding coefficient of $P_I$ has sign
+$(-1)^a$. Applying W to each cardinal polynomial gives strict sign
+$s_j$ for $w_j$, since some $d_i$ in I is positive.
+
+Each $P_I$ has a root between every two successive sites. Its
+derivative has at most J−1 distinct positive roots, already accounted
+for between those J roots by Rolle. Thus $s_J v_{I,J}>0$. Also
+$v_{I,0}=0$. These facts persist in the convex hull, so $A>0$.
+The minimizing v is unique by strict convexity. Along each segment
+from v towards $v_I$ the squared norm cannot initially decrease.
+Consequently $\langle v,v_I\rangle_w\ge A$, with equality on every
+vertex used with positive weight in a convex representation of v.
+
+* A predictor attaining the coefficient
+:PROPERTIES:
+:ID: org:01a26e5d-6aa5-7582-baee-3baceec5d282
+:ADDED: [2026-12-13 Sun 00:45]
+:END:
+
+Choose a convex combination P of minimizing interpolants realizing v.
+Pick one participating subset I of positive mixture weight. For every
+degree with $d_i>0$ used by a participating subset, all its nonzero
+coefficients have the same sign by equality against W. Thus
+$c(P)=W(P)=1$. Use the I basis with its constant to interpolate
+\[
+ H(x_j)=s_j v_j^2/2 .
+\]
+For small positive λ the polynomial $p=\lambda P+\lambda^2H$ has
+$c(p)=W(p)=\lambda+\lambda^2 A/2$. Indeed the correction introduces
+no new noisy degree and changes no nonzero sign on such a degree.
+Zero-error coordinates cost nothing.
+
+The residual $\cos z-p((z/T)^2)$ has uniform norm
+$1-\lambda+O(\lambda^3)$ on $[0,T]$. Around each $j\pi$ the signed
+residual has its stationary maximum at
+$j\pi-\lambda s_jv_j+O(\lambda^2)$ by the implicit function theorem.
+The signed value there is
+\[
+ 1-\lambda+\lambda^2(v_j^2/2-s_j H(x_j))+O(\lambda^3)
+ =1-\lambda+O(\lambda^3).
+\]
+This follows by expanding the cosine to second order and P to first
+order at the peak. The zero peak stays fixed. At $T=J\pi$ the last
+moves inward. Uniform strict concavity on small peak neighborhoods
+and a compact gap elsewhere justify the norm as in the preceding
+note. Scale the power input by $(t/T)^2$ for other times. The
+residual bound persists and the penalty cannot grow. Taking
+$\lambda=\epsilon/A$ gives
+\[
+ R\le 1-\lambda+(1-\epsilon)(\lambda+\lambda^2 A/2)
+       +O(\lambda^3)
+ =1-\epsilon^2/(2A)+O(\epsilon^3).
+\]
+
+* Opposite labels on slightly moved sites
+:PROPERTIES:
+:ID: org:01a26e5d-6aa5-7582-baee-3bab0cdac2cc
+:ADDED: [2026-12-13 Sun 00:45]
+:END:
+
+Now prescribe the moves exactly, $z_j(\lambda)=j\pi-\lambda s_jv_j$.
+For small positive λ the sites $h_j=(z_j(\lambda)/T)^2$ start at
+zero and increase strictly within $[0,1]$. Temporarily label them
+$s_j$. These labels need not equal the cosine at the new sites.
+Let $P_{I,\lambda}$ interpolate the labels there using I, for every
+J-element subset, and set $G(\lambda)=\min_I c(P_{I,\lambda})$.
+
+The finite separation test in the first note applies verbatim to
+the two sets of labels. It used only their alternation, the first
+site zero, and the order of the sites. Therefore two laws supported
+respectively on even and odd moved sites are indistinguishable under
+errors $(1-\epsilon)d$ exactly when $(1-\epsilon)G(\lambda)\ge1$.
+
+For small λ only members of $\mathcal I$ can attain the minimum,
+by finiteness and continuity. For each of them all coefficients on I
+retain their signs, so $c(P_{I,\lambda})=W(P_{I,\lambda})$ with W
+still evaluated at the original sites. Differentiating the moved
+interpolation equations gives
+\[
+ \left.\frac{d}{d\lambda}P_{I,\lambda}(x_j)\right|_0
+   =s_j v_j v_{I,j},
+ \qquad
+ \left.\frac{d}{d\lambda}c(P_{I,\lambda})\right|_0
+   =\langle v,v_I\rangle_w .
+\]
+Each cost is analytic nearby. Thus $G=1+A\lambda+O(\lambda^2)$,
+and G is strictly increasing near zero since each contender has
+positive derivative there. Choose its unique positive local solution
+of $G(\lambda)=1/(1-\epsilon)$. Then $\lambda=\epsilon/A+O(\epsilon^2)$.
+
+Take the compatible pair at these moved sites. Its signed
+half-difference weights equal $w_j+O(\epsilon)$. To see this, use
+any minimizing subset at the moved sites. Equality fixes all the
+moments on that subset by the first argument, with the tolerance
+factor $1-\epsilon$. The interpolation matrix has a smooth inverse
+near zero and there are only finitely many possible choices.
+All choices give the same original w. The absolute moved weights
+sum to one. The actual cosine half-difference is therefore
+\[
+ \sum_j |w_j(\lambda)|\cos(\lambda v_j)
+ =1-\lambda^2 A/2+O(\epsilon^3).
+\]
+This proves the matching lower bound without assuming that either
+list of moved sites is an exact optimizer for the cosine.
+
+* When one subset wins strictly
+:PROPERTIES:
+:ID: org:01a26e5d-6aa5-7582-baee-3baaac122c22
+:ADDED: [2026-12-13 Sun 00:45]
+:END:
+
+For unique I the weights have strict slack on every omitted degree k.
+In fact let B interpolate $h^k$ at the original sites using I with
+the constant. The cost of $P_I+t(h^k-B)$ is
+$1+|t|d_k-tW(B)$ until an active coefficient vanishes. If
+$|W(B)|=d_k$, choose a direction of constant cost. For $d_k>0$
+some active cost decreases, so a coefficient reaches zero in finite
+distance. For $d_k=0$ either direction is allowed and B is nonconstant.
+At the first loss of a coefficient, the polynomial still interpolates
+and must use at least J positive powers by the root count. It therefore
+uses exactly J, a different minimizing subset. This contradiction
+proves strict slack since $W(B)=W(h^k)$.
+
+The analytic construction in [[file:2026-12-13-onset.org][the last-band proof]] now uses the I
+basis in place of the consecutive powers. The value block stays
+invertible, the last peak moves inward and the cost functional on I
+uses signs by rank in I. All omitted constraints hold by continuity
+and the strict slack. The two bounds again agree exactly.
+
+At a tie this shortcut can fail. Take $J=1,T=\pi,N=2,d_1=d_2=1/2$.
+Both singleton choices cost one. Using only degree 2 moves the
+nonzero site to $\sqrt{1-\epsilon}$, too large for degree 1. The
+two derivative vectors have last components $-4/\pi$ and $-8/\pi$.
+The nearest point picks degree 1. Its law uses $h=1-\epsilon$,
+which also respects degree 2. The example and the strict-slack
+argument arose in [[file:astra-onset.org][Astra's calibration]].
