@@ -53,7 +53,7 @@ bound it below. The constants are one outside finitely many places.
 The map has fibres of size at most six. Hence the number of values
 is of order \(B^{d/3}\).
 
-Fix a proper subfield L of index e. If \(e\ge4\), count cube roots rather than j. Instead \(t^3=j\in L\), so
+Fix a proper subfield L of index e. If \(e\ge4\), count the possible cube roots. Since \(t^3=j\in L\),
 \(H(t)\le B^{1/3}\). The possible nonzero t in F lie on finitely
 many one-dimensional L-subspaces. Indeed for each L-embedding of
 F into its normal closure the ratio of the image of t to t is a
