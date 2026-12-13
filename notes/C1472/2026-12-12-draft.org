@@ -53,3 +53,66 @@ The earlier [[file:combined-referee.org][review of the component arguments]] pre
   argument uses Faltings and supplies no effective list. That question
   remains outside this draft. The comparison of equivalent families
   does not establish priority for the uniform rank classification.
+
+* Independent reports and disposition
+:PROPERTIES:
+:ID: org:01a26dd2-6b1e-75c9-b740-03c31aa455b0
+:ADDED: [2026-12-12 Sat 22:13]
+:END:
+
+The [[file:manuscript-cold.org][mathematical referee]] at =d62689978= and the literary referee at
+=79eeae08e= both recommended minor revision. The second report came
+by message. Before calibration each identified the arithmetic geometry
+reader, the relative degree, the three ratios, the four-choice curve
+and the ineffective conclusion. Both compared their readings with the
+brief and calibration examples in a separate pass. Neither identified
+a remaining substantive mismatch. Their recommendations concern the
+specified drafts. The editor checked the revisions below.
+
+The literary reader valued the opening pair and the return to it after
+descent. The proposed changes were to explain the genus upper bound
+early, show why the triples matter, orient the reader before the two
+cases on pp. 8–9, name the maximum degree, preview both applications
+and complete the integrality citation. After calibration the reader
+recommended keeping the rational theorem first. The correctness
+assessment covered internal coherence and selected calculations.
+
+* Editor's checks at fd8f606d4
+:PROPERTIES:
+:ID: org:01a26dd2-6b1e-75c9-b740-03c26dad97b6
+:ADDED: [2026-12-12 Sat 22:13]
+:END:
+
+1. The original frozen PDF had stale passages. My initial report of
+   a clean check for that snapshot was mistaken. The replacement passes
+   =make -C papers/projective-nine-signs update check=, including the
+   independent temporary-directory rebuild. Final SHA-256
+   =2e96791e5630305770758312ca28bf6c242ea14e2067ce9dbfcce2fbf0b30466=.
+   I checked all four reported differences in the rendered text.
+   Page 3 sends a subgroup to its order-three subgroup. Page 4 uses
+   the triple identity and gives the quotient of arithmetic by geometric
+   monodromy and the degree. Page 7 adds the translated subspace.
+2. The revised §1.2 credits the single-cover argument in
+   =sym5-griffiths-exceptional= Proposition 7.4. Its §7.2 and Theorem 7.6
+   test avoidance of a set of permutations with a conjugation condition.
+   The new test concerns missing signs for arbitrary products. The
+   elementary double cover realizes the bound. Lower genus for a
+   relation across positions is the possibility the proof must exclude.
+3. The abstract defines r and specifies exactly two surviving factors.
+   Section 4 now separates the two active-coset patterns before the
+   proof. The incidence count compares assignments in the same fibre.
+   Its conclusion transfers infinitude and need not preserve individual
+   j-values. The joint descent spells out the coset of square classes
+   containing 2. Cochrane Theorem 10.5.2 covers a monic integral cubic
+   with a quadratic term, as checked in [[file:rank-comparison.org][the second comparison]].
+4. I checked the opening, the two outcomes, README, all 13 page layouts
+   and the four corrected displays or passages. Both disclosure copies
+   match the standard after whitespace normalization. Source count by
+   the same method is 6700 (+5.1% over 6372). Keep the extra space for
+   attribution and the two coordinate substitutions, the subgroup
+   distinction, the missing descent step and the prime-density converse.
+   No change to the theorem scope or the length in pages.
+
+Recommend a standalone specialist paper. No unresolved review blocker
+for the local draft. No general priority claim, effective exceptional
+list or release authorization. Export checks remain separate.

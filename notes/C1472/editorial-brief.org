@@ -93,3 +93,6 @@ from the private notes. The combined proof passed independent review with minor 
 before drafting. After approval and assembly a fresh blind journal-style
 read must test whether the reader recovers the relative question, the
 three ratios, the role of the hidden quotient and the ineffective boundary.
+
+Both independent readers recovered these points. See the
+[[file:2026-12-12-draft.org][editor's disposition and revision checks]] at =fd8f606d4=.

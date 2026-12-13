@@ -36,22 +36,22 @@ later gates. Draft approved. No release decision.
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
 - [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
 * Before export
@@ -60,7 +60,7 @@ later gates. Draft approved. No release decision.
 :ADDED: [2026-12-12 Sat 21:21]
 :END:
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
@@ -82,7 +82,7 @@ support reader choices, with incomplete coverage of later editions.
 
 7 frozen at =d62689978= for the mathematical read and =79eeae08e=
 for the independent literary read. See [[file:2026-12-12-draft.org][revision ledger]] for the
-rendered version, growth and review record. Items 8–10 and 12
-await review disposition. Item 11 is inapplicable without a visual
-companion. Items 13–14 remain open because this is private preparation.
+rendered version, growth and review record. Items 8–10, 12 and 13
+completed at =fd8f606d4=. Item 11 is inapplicable without a visual
+companion. Item 14 remains open because this is private preparation.
 The owning card records this disposition.

@@ -88,3 +88,8 @@ the indexed-specialization repair. No publication approval implied.
 
 - [[file:../../papers/projective-nine-signs/main.pdf][Local manuscript]] · [[file:2026-12-12-draft.org][Review revisions, checks and open limits]]
 - [[file:rank-comparison.org][Equivalent progression points and known ranks]] · [[file:2026-12-12-audit.org][revised ledger R]]
+
+Both fresh readers recommended minor revision. See [[file:manuscript-cold.org][mathematical report]]
+and [[file:2026-12-12-draft.org][literary read, calibration and final checks]]. The revised draft
+at =fd8f606d4= passes the private gates in [[file:checklist.org][the checklist]]. No visual
+companion yet. Export and DOI decisions remain with Tavis.
