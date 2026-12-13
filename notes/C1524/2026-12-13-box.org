@@ -1,0 +1,222 @@
+#+title: C1524 · A fixed-size box projection and its strongest direct controls
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-53043b6c1c2a
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Zero external full texts read in this pass. Four partial primary
+checks below. The projection, signed dual and general cyclic
+correction method are established
+comparators. The question worth testing is the cost and contraction
+of a simultaneous step in the fixed-size family. Compare it with
+a whole cyclic sweep computed from one prefix and suffix pass.
+A four-item example makes the factor one half sharp even on the
+bandit boxes and lets the cyclic alternative win in one coordinate.
+These deductions are for independent checking. No priority verdict.
+
+* Direct contract and exact change
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-5303e58d6707
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Francesco Bacchiocchi, Tommaso Cesari and Roberto Colomboni,
+[[https://arxiv.org/abs/2608.12231v3][An Efficient Minimax-Optimal Algorithm for Adversarial m-Set Bandits]],
+depth =partial=, preprint v3 dated 3 November 2026, Appendix D.1,
+pp. 33–35 through (66), p. 37 (72) and adjoining feasibility
+argument, pp. 37–38 concluding cost argument. Shared PDF text,
+=arXiv:2608.12231=, SHA-256
+=9c1caa493d99fc214e56e4dbef752f723cff4655c8a1cd8f90e2d64c3b058222=.
+Use [[file:bandit.org][the local contract]] for the earlier algorithm check.
+
+Their dimension d is n here. Write $A(\theta)$ for the log
+partition function of product weights on sets of size m. Their
+(60)–(62) use the same correction v, objective
+\[
+ G(v)=A(\theta+v)-\ell\cdot v_++u\cdot v_-,
+ \qquad v_\pm=\max(\pm v,0),
+\]
+and ball $\|v\|_1\le4nT$. The ball is a device for their solve.
+The two linear terms use the whole marginal box. Lemma 7 gives
+the exact projection and subgradient. Lemma 8 gives the additive
+objective guarantee (65), relaxed feasibility and the comparison
+against every feasible distribution in (66). Their identity (72)
+already prices the joint divergence plus complementary slackness.
+With $r=m/n$, $\lambda=128\eta n$, the box is
+$[\lambda r,1-\lambda(1-r)]$ in each coordinate. Preserve their
+assumptions $T\ge1$, $0<\eta\le1/(256n)$ and
+$\mathrm{KL}(U\Vert p_\theta)\le T$ for the uniform law U.
+
+Compare the stated ellipsoid budget $O(n^2\log(B_p/r_{\rm ball}))$
+oracle calls, allowing both separation and subgradient cuts, with
+the [[file:projection.org][local solver]]. Here $B_p=4nT$ and their radius estimate gives
+$\log(B_p/r_{\rm ball})=O(\log(nT/\eta))$. We cannot charge a
+full marginal computation on every separation cut or infer a
+speed ratio from these bounds. At the same requested dual gap
+$\tau=(\eta/T)^2/(2B_p^2)$ the local bound is
+$O(P(n)L+nL^2)$ with $L=\log(nT/\eta)$ and P the arithmetic
+cost of one marginal pass. It uses their gap conversion. Its
+mechanism is the binary entropy comparison, then simultaneous
+clipping after one common logit shift. It also treats unequal
+interior boxes and equality constraints. The bracketed scalar
+solve has its own tolerance. Exact real arithmetic includes log
+and exp. Neither a lower bound on competing solvers nor a change
+in regret follows.
+
+* Existing general operations and a cheap sequential comparator
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-5302910a4015
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Jun'ichi Kazama and Jun'ichi Tsujii,
+[[https://aclanthology.org/W03-1018/][Evaluation and Extension of Maximum Entropy Models with Inequality Constraints]],
+depth =partial=, EMNLP 2003, [[https://aclanthology.org/W03-1018.pdf#page=3][publisher PDF]] via web viewer,
+end of §2 on algorithm choice and §3 through (10)–(13), PDF
+pp. 2–3. The ACL record gives no DOI. No arXiv key established.
+They use lower and upper bounds on feature expectations and
+nonnegative multipliers of opposite signs. The negative dual
+reduces to the same piecewise linear penalty when written in
+terms of the difference of the multipliers. For the uniform-base
+specialization take one context, one outcome per m-subset,
+indicator features and a feasible reference marginal vector
+as the center of the intervals. The signed reduction is my
+comparison. The paper describes a variable metric approach.
+
+Jean-David Benamou, Guillaume Carlier, Marco Cuturi, Luca Nenna
+and Gabriel Peyré,
+[[https://arxiv.org/abs/1412.5154v1][Iterative Bregman Projections for Regularized Transportation Problems]],
+depth =partial=, preprint v1, §2, pp. 6–7 (2)–(4) and convergence
+statement after (4). Shared PDF text, =arXiv:1412.5154=,
+SHA-256 =74b54ae39b3074ab627358b316ffcb532898ae9a27f850188423a0e958b4b79d=.
+Their (4) gives the cyclic KL correction scheme for convex
+constraints. Here is my specialization and cost comparison.
+
+For each i make one constraint set of normalized laws whose
+probability of including i lies in $[\ell_i,u_i]$. Projecting a
+positive vector onto this set first normalizes it. Keep its
+conditional laws inside the inclusion and exclusion classes and
+clip its included probability to the interval. This follows
+from the two-class chain rule for KL. Thus the correction factor
+in (4) is constant within each class. Up to an irrelevant common
+factor one scalar suffices. Initially all corrections equal one.
+When revisiting i, multiply by its saved correction to remove
+the old tilt $v_i$. If the resulting inclusion probability is x,
+set
+\[
+       v_i\leftarrow
+       \operatorname{logit}(\operatorname{clip}(x,\ell_i,u_i))
+                       -\operatorname{logit}(x).
+\]
+The saved correction has included-to-excluded ratio $e^{-v_i}$
+for this new value, exactly the preprojection ratio divided by
+the postprojection ratio. The same formula minimizes G along
+one coordinate. Indeed the smooth derivative is that inclusion
+probability, with logit increasing at unit speed. The penalty
+subtracts $\ell_i$ on the positive side and $u_i$ on the negative
+side. Clipping without removing the old correction would be a
+different iteration.
+
+A sweep need not call a general marginal oracle n times. At its
+start form the truncated suffix products of $1+w_j z$ with old
+weights $w_j=e^{\theta_j+v_j}$, through degree m. At item i
+multiply the updated prefix before i and untouched suffix after i
+only for coefficients $E_{m-1},E_m$, using two dot products.
+Then $x/(1-x)=e^{\theta_i}E_{m-1}/E_m$. Update the scalar above
+and multiply the prefix by the new linear factor. This costs
+$O(nm)$ arithmetic per sweep and $O(nm)$ storage for suffixes.
+Complementing gives the analogous smaller degree when $n-m<m$.
+All polynomial sums are nonnegative. The control has sequential
+dependencies and the cited convergence statement supplies no
+pass count for this specialization. Check the relaxed box and
+the same comparator tolerance with a fresh marginal pass.
+Compare actual precision, setup, memory and convergence at equal
+required accuracy.
+
+Fang-Lan Huang, Cho-Jui Hsieh, Kai-Wei Chang and Chih-Jen Lin,
+[[https://www.jmlr.org/papers/volume11/huang10a/huang10a.pdf][Iterative Scaling and Coordinate Descent Methods for Maximum Entropy Models]],
+depth =partial=, publisher PDF, JMLR 11 (2010), header and
+p. 816 introductory discussion of regularization alternatives
+around (3) via web viewer. No DOI or arXiv cache key established
+here. Background for the search only. No update or convergence
+claim used from this passage.
+
+* A ceiling in the actual bandit family
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-5301b2334d10
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Take $m=2,n=4$, fixed $0<\lambda\le1/2$, common bounds
+$\ell=\lambda/2$, $u=1-\ell$. Start the local iteration at zero
+correction with base weights $(s/(1-s),1,1,1)$, $0<s<\ell$.
+There are three pairs containing item one and three others.
+Its inclusion probability is s. The remaining three rates are
+$y=(2-s)/3$. The exact projection clips the first probability to
+$\ell$, leaving the two conditional laws uniform. This already
+gives all three remaining rates $q=(2-\ell)/3$ strictly within
+the box. Thus visiting item one first in the cyclic rule solves
+this instance immediately.
+
+In the simultaneous update at zero take
+$c=\operatorname{logit}q-\operatorname{logit}y<0$.
+The first entry clips to $\ell$, the others become q and
+their sum with the first equals two. The resulting correction
+is $(h,0,0,0)$ with
+\[
+ h=\tfrac12(\operatorname{logit}\ell-\operatorname{logit}s-c)
+    =\tfrac12\log(1/s)+O_\lambda(1).
+\]
+This is a statement about the update, not the achieved margins.
+For a nonnegative first correction t the signed penalty reduces
+to $-\ell t$. Relative to zero the objective changes by
+$\log(1-s+s e^t)-\ell t$. The initial dual gap is the binary
+divergence from $\ell$ to s, hence $\ell\log(1/s)+O_\lambda(1)$.
+At $t=h$ the log term tends to zero, so the gap ratio tends to
+one half. The contract permits a growing T covering
+$\mathrm{KL}(U\Vert p_\theta)$ and fixed $\eta=\lambda/(128n)$.
+This proves sharpness for the exact simultaneous update on
+genuine nonsingleton boxes. It gives no lower bound on other
+methods or on iteration count for a particular fixed T.
+
+* Search and boundaries · 13 December 2026
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-530098388a18
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Web title and URL screening, first seven entries per query if
+available, including duplicates. Selected explicit feature bounds,
+KL correction schemes or the nominated m-set solver. No claim
+rests on exhaustiveness.
+
+- 7 ="m-set" bandit projection "conditional Bernoulli" KL projection hypersimplex efficient approximation=
+- 7 ="KL projection" inequality constrained moment marginal bounds "iterative scaling" probability distributions generalized iterative scaling=
+- 0 =site:arxiv.org "box constraints" "KL" "marginals" projection algorithm binary entropy logit optimization=
+- 7 =site:arxiv.org "inequality constraints" "Bregman" KL Dykstra algorithm partial optimal transport capped simplex marginal constraints=
+- 7 ="inequality" "iterative scaling" confidence intervals maximum entropy models feature constraints Kazama Tsujii=
+- 7 =site:arxiv.org maximum entropy uncertain moments L1 regularization convergence bound iterative scaling inequality box constraints=
+- 7 =site:aclanthology.org Kazama Tsujii maximum entropy inequality constrained iterative scaling equations lower upper=
+
+Shared cache checked before fetching keyed PDFs. The bandit source
+was present and the transport preprint added. The two unkeyed
+publisher articles were inspected through the web viewer.
+No public materials, priority ledger or citation census modified.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27052-dd2a-724c-9902-52ff96d78679
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+The box dual and cyclic clipping comparator have direct antecedents.
+The scalar step can halve its gap almost exactly on a family where
+one exact coordinate suffices. Thus clipping alone cannot motivate
+a performance claim. The next comparison is a whole sweep with
+suffix reuse versus the simultaneous step at the same output
+contract. Numerical error, adaptive ordering, comparable sweep
+rates and priority of the particular simultaneous guarantee remain
+unsettled. The hand examples need independent review.
