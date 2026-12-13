@@ -377,6 +377,9 @@ Lean archives instead of papers. His arXiv author page (arxiv.org/a/alpoge_l_1) 
 - Chronology :: OpenAI cites the 7 December Alpöge announcement in connection with
   families 383 and 384. Item 1.4 records what Alpöge released then. The shared problem
   names alone do not establish that the hypotheses, constants or conclusions agree.
+- [[file:openai-math-2026-12-12-portfolio-comparison.org][Portfolio comparison]] :: The most promising application is effective enumeration
+  of rational points in sym5-griffiths-level3. The fixed-field resolvent in
+  sym5-griffiths-exceptional may extend the same approach to the prime 7 case.
 
 *** 2.9.1 Family 382, eight manuscripts on tensors and transcendence
 How much information must move between points in the plane to reproduce a tensor?

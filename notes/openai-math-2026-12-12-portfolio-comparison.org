@@ -1,0 +1,59 @@
+#+title: Private comparison of OpenAI’s December 12 entry with the public portfolio
+
+* Scope
+The twelve announced manuscripts address different principal questions from the
+48 catalogue rows reviewed here. Those rows cover 49 manuscripts because
+clebsch-rigidity shares its row with its computational companion. The closest direct application is to the rational-point step below. This compares statements and selected proof inputs only. OpenAI’s claims are taken as stated. No proof, Lean or priority verdict.
+
+* Useful intersections
+** Effective rational points
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][Vojta, Thm A, p. 2]] gives a computable proper exceptional set on a smooth proper integral variety over a number field, with specified model and height data. On a smooth projective curve of genus ≥2 over Q take D empty, r=1, A=K_X, ε=1/2, the same nonnegative canonical height from generating sections on both sides, and the permitted C=−1. Outside Z this forces h/2 ≤ −1 since d(Q)=0. Thus the computable finite Z contains every rational point.
+- sym5-griffiths-level3/sym5_griffiths_level3.tex:106–129, cor:sigma. This applies in principle to X_H1, X_H4, X_H7 (genera 257, 99, 1449) once explicit smooth models and presentations are supplied. Start with the two explicit genus-three targets X_{S3} and Y for rows 4 and 7. Their rational images give supersets. Neither a runtime bound nor a point list is supplied.
+- sym5-griffiths-exceptional/levelthree.tex:221–227 and cofinite.tex:1–16 isolate this contribution to Σ^(3).
+
+** Why the fixed-prime case is worth checking
+In sym5-griffiths-exceptional/seven.tex:8–26 the prime is already 7.
+The conclusion assumes a non-CM elliptic curve over ℚ with surjective mod-7
+representation. The exceptional set combines the level-three exclusions with
+the rational j-images of the vanishing specializations W₇.
+
+A direct application to degree-at-most-four points in gonality.tex:159–173
+leaves a varying field discriminant. But the paper already supplies a way
+around this for the images we need. A vanishing class supplies a torsor
+point over ℚ(w). Its residue field equals that of w since it lies over w.
+For rational j, the fixed-field resolvent proposition in gonality.tex:176–214
+then puts the chosen lifts of the conjugates on a configuration cover C_d
+as a single rational point. Every component of its smooth completion has
+genus at least two. This brings the problem back to the curve case above.
+
+The next check is to supply effective models of the covers, maps and height
+data, and account for the finitely many omitted fibres. One could then test
+the claimed algorithm on a genus-three target before attempting the much
+larger configuration covers. The immediate objective is a computable finite
+superset of the exceptional rational j-values. Membership in that superset
+would still leave the Griffiths question open for an individual curve.
+For the unrestricted cofinite argument the paper also asks for an explicit
+eligible prime outside P_η (sym5_griffiths_exceptional.tex:306–315).
+This route does not determine that prime or enumerate W₇ over arbitrary fields.
+
+** Other limits
+sym3-griffiths-cofinite/sym3_griffiths_cofinite.tex:1241–1248 identifies a separate Cadoret/Mordell–Lang issue. [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-abc-conjecture-December-11-2026/paper.pdf][abc, Thm C]] also retains a field discriminant term.
+
+* Shared analytic objects
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf][ERH, Thm 1.1 and Cor. 1.2, p. 1]] covers the Dedekind factors and order-six Hecke character in sym5-fano-selmer/sections/04-selmer-upper-bound.tex:539–574, 1364–1383. Its zero statement concerns 0<Re(s)<1. The descent certifies a value at s=1 without RH. The separate double zero at s=3 concerns Sym⁵ of 176c2 (sym5_fano_selmer.tex:74–88). Neither conclusion follows from that zero statement.
+
+* Periods
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf][Period orbit, Thm 7.3, p. 41]] uses compatible Betti, de Rham and 2-adic systems at a number-field point. Polynomial relations over algebraic numbers persist on the connected arithmetic orbit. sunset-order/sunset-order.tex:1062–1075 proves joint independence of uncut functions and derivatives below their respective orders over closed period fields for pairwise nonisomorphic closed systems. sunset-monodromy/sunset-monodromy.tex:52–60 varies momentum at fixed positive masses, with extra hypotheses for integral finite index. Those loop groups differ from the arithmetic group. skewness-k3/main.tex:67,105–120 evaluates a particular period. skewness-distribution/main.tex:46–55 concerns loop images.
+
+* Abelian varieties
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf][Mumford–Tate, Thm 1.1 and §6.1]] compares connected ℓ-adic and Mumford–Tate groups for every prime over number fields. Its potential Tate comparison is rational. elliptic-integral-hodge/sections/01-introduction.tex:12–23 concerns integral algebraicity for complex products. cm-divisor-threshold/cm_divisor_threshold.tex:28–37 concerns ramification and integral indices under maximal-order and full Hodge-group hypotheses. Serre’s non-CM open-image theorem is a shared input with sym3-griffiths-cofinite:840–843 and the elliptic example in the period paper.
+
+* More distant or no direct relation
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf][Zilber–Pink, Thms 1.1–1.2]] bounds optimal subvarieties and lists them under algebraic input and congruence hypotheses. Modular curves also occur in cubic-gluing-resolvent/cubic_gluing_resolvent.tex:47,123 and the level-three problem, with different questions. Arithmetic tensor costs and adelic filtration tests share tensor language with ame-lu and Hodge theory. No direct counterpart identified for those estimates, complex or p-adic Schanuel, odd zeta independence, Leopoldt/Gross–Kuz’min or the integer abc bound. No close result in the remaining finite geometry, coding or network entries.
+
+* Evidence and dates
+Independently retrieved [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md#december-12-2026][history lines 5–31]] and [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/CONTENTS.md#family-382][catalogue families 382–384]] by curl. Two independent downloads agreed byte for byte. All twelve pinned PDF and README links returned 200. Editions say Dec 11. Several title pages say Dec 8–9. The [[https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c][commit]] is Dec 12 at 16:59:06 UTC. November links and the Dec 7 Alpöge note are context only.
+
+Local root papers/ at d6a156dc8142aa970e3674f29ec3a7a86ecec362. Compared summary/README.md rows 346–356, 373–384, 394–396, 406–407, 426–433, 451–459, 477–479 with summary/ABSTRACTS.md:21–571 by PDF URL, including the companion on row 426. Checked selected TeX against public GitHub sources and release dates against Zenodo (2026).
+- Dec 3 [[https://zenodo.org/records/24801002][elliptic-integral-hodge v0.4.0]] (v0.1.0 covered two and three), Dec 4 [[https://zenodo.org/records/24802772][sym5-fano-selmer]], Dec 6 [[https://zenodo.org/records/24884925][cm-divisor-threshold v0.4.0]], Dec 7 [[https://zenodo.org/records/24956773][sym3-griffiths-cofinite]], [[https://zenodo.org/records/24942645][sym5-griffiths-exceptional]] and [[https://zenodo.org/records/24955035][sym5-griffiths-level3]].
+- Dec 12 [[https://zenodo.org/records/25130889][sunset-order v0.2.0]] contains th:joint, absent in v0.1.0. Its record was created at 16:41 UTC. [[https://zenodo.org/records/25133023][sunset-monodromy]] at 18:00 UTC. Record creation and commit times do not establish discovery order.
