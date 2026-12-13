@@ -1,0 +1,89 @@
+#+title: C1467 — Which fields admit certificates, and how often?
+#+date: 2026-12-12
+
+Proposed for Tavis Rudd. Private research dossier through f0154fad8.
+New companion proposed under =sym5-griffiths-certificates=. No paper
+directory, baseline PDF, new DOI or author approval for this split.
+The starting texts are the released sym5-griffiths-exceptional and
+sym5-griffiths-level3. No revisions to either are implied.
+
+* Centre
+:PROPERTIES:
+:ID: org:01a26d78-65b7-7567-8605-406675a93f57
+:ADDED: [2026-12-12 Sat 20:35]
+:END:
+
+The motivating question comes from the last paragraph of
+sym5-griffiths-exceptional. How much of the theorem survives when the
+ground field loses its real place? Compare two neighbours.
+Over \(\mathbb Q(\sqrt{-2})\) the method reaches all but finitely many
+j. Over \(\mathbb Q(i)\) infinitely many j escape, yet the loss is
+sparse. What distinguishes them is the splitting of 3.
+
+Lead with the extension of the infinite-dimensionality conclusion to
+every fixed number field with a real place or an odd local degree at
+three. Give the exact boundary for positive-density certificates in
+[[file:2026-12-12-number-fields.org][Statement]]. In a split field test each j over its smallest field.
+Explicitly separate failures of this route from unknown cycle groups.
+Use the [[file:2026-12-12-height.org][degree-six height estimate]] to measure the gap.
+
+1. A partition of four lines gives a block character. Comparing this
+   character with the determinant gives a conic.
+2. A missing sign forces extra ramification. Four additional branch
+   values bring the Euler characteristic to the threshold, and the
+   modular fibres supply the last two contributions.
+3. Faltings leaves independent sign choices on the two fixed lines.
+4. A transposition now suffices. The affine torsor and large-prime
+   inputs of sym5-griffiths-exceptional turn it into cycles.
+5. Over Q the same two bits give two exact densities. Amplifying over
+   distinct coefficient primes makes the sufficient test approach both.
+
+The hard steps are the borderline genus estimate and independence
+over solvable fields. Present the [[file:2026-12-12-full-signs.org][full sign proof]] before the application.
+Give the [[file:2026-12-12-amplification.org][two limiting densities]] a separate theorem. Distinguish rational
+primes from prime ideals, and an accuracy-dependent finite exceptional
+set from a claim for every fixed j. The fixed-seven bound fits here.
+
+* Readers and scope
+:PROPERTIES:
+:ID: org:01a26d78-65b7-7567-8605-406575a678a3
+:ADDED: [2026-12-12 Sat 20:35]
+:END:
+
+Primary audience is arithmetic geometers working on Galois images,
+covers of curves and algebraic cycles. Aim at a research journal in
+arithmetic geometry. Assume familiarity with Chebotarev and Faltings.
+For readers arriving from algebraic cycles, draw the four letters,
+their three partitions and six sheets before invoking a local group.
+For readers arriving from Galois images, state the imported theorem
+turning one certificate into infinitely many cycle classes early.
+
+Three local calibrations, provisional pending external comparisons.
+
+- [[file:../../papers/sym5-griffiths-density/sym5_griffiths_density.tex][sym5-griffiths-density]], abstract and thm:density-one. The
+  concrete trace at 23 gives a reader an immediate test. Use the two
+  imaginary quadratic examples the same way.
+- [[file:../../papers/sym5-griffiths-exceptional/sym5_griffiths_exceptional.tex][sym5-griffiths-exceptional]], opening theorem and final number-field
+  question. Keep the quantification over all curves of the specified
+  invariant. State the field governing the obstruction separately.
+- [[file:../../papers/sym5-griffiths-level3/sym5_griffiths_level3.tex][sym5-griffiths-level3]], §1 and cor:sigma. Distinguish an upper set
+  of exceptional parameters from exact rational-point closure.
+
+Keep the eight-point descent, genus-1449 fibre calculation and row
+classification in a proposed revision of sym5-griffiths-level3.
+Neither the computed subgroup list nor effective Vojta is a dependency
+of this new argument. Preserve all source qualifications and the
+author's mandatory blocks verbatim.
+
+* Gates
+:PROPERTIES:
+:ID: org:01a26d78-65b7-7567-8605-406421d8ea02
+:ADDED: [2026-12-12 Sat 20:35]
+:END:
+
+The [[file:sign-kernel-check.org][genus check]] and [[file:amplification-review.org][amplification review]] support the two inputs.
+A full manuscript still needs an independent cold read. Check original
+imports, reconcile the claim and priority ledger, complete external
+calibration and review the field and height arguments before release.
+Obtain Tavis's decision on standalone scope, title, intended audience
+and DOI before drafting. The grading is an editorial assessment.
