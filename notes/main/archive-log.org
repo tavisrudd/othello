@@ -35,6 +35,7 @@
 - [2026-12-13 Sun 08:51] [[file:../C1526/index.org][C1526]] — Ranked cross-target chains. Checked the three-slot experiment, integer fit and sensitivity, erasure designs and signal obstruction. Priority remains on C1524.
 - [2026-12-13 Sun 09:05] [[file:../C1527/index.org][C1527]] — Six studies and scaling law rendered, reviewed and revised. Private PDF at 96fd99486.
 - [2026-12-13 Sun 09:05] [[file:../C1528/index.org][C1528]] — Independent checks on panel and Fisher identities complete. Handoff to Ergodis C1684 and C1675. No speed claim.
+- [2026-12-13 Sun 09:32] [[file:../C1529/index.org][C1529]] — Programme-wide questions linked from briefs and demo handoff. Re-ranked after C1524 and C1509 controls.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
