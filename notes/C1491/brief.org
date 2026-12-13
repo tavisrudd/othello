@@ -134,8 +134,9 @@ have their own measured grid. The fractional-power expansion shares
 the grid. The apparent conflict between bounded and logarithmic cost
 at fixed ratio is resolved by identifying the requested lags. The
 finite example tests the role of uneven error tolerances with a
-six-node adversary. Its optimality for the specified predictor leaves
-global allocation across nonlinear estimators open. Adaptive
+six-node adversary. The [[file:2026-12-13-allocation.org][five-node argument]] now settles the fixed integer design
+even for nonlinear estimators. [[file:astra-allocation.org][Astra verified uniqueness and the strict
+exchange margins]] at 244d19142. End the example with the winning 37 bits. Adaptive
 measurement rules, stochastic errors and efficient positive recovery
 require separate arguments.
 

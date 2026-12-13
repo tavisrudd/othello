@@ -145,3 +145,18 @@ Substitute the observed values and subtract the 11-bit penalty.
 The lower endpoint is (33−161/64)/2048=1951/131072>1/80.
 So these particular readings still justify keeping the service open.
 The global adversary precludes a uniform accuracy guarantee elsewhere.
+
+* Use the 37-bit design on the same readings
+:PROPERTIES:
+:ID: org:01a26e87-057e-7399-8df7-a1a7d56a44b7
+:ADDED: [2026-12-13 Sun 01:31]
+:END:
+
+Let s=√5 and use A,D from [[file:2026-12-13-allocation.org][the fixed-design proof]]. The predicted
+value is (102−41s)/512−A by direct substitution. Its lower endpoint is
+\[
+ (102-41s)/512-A-D > 10.283/512-.00324-1/256 > 1/80.
+\]
+Thus the same service decision follows with day 100 omitted. The
+uniform guarantee comes from the proof over all possible readings.
+This calculation checks only the decision for the displayed readings.

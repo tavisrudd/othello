@@ -80,4 +80,6 @@ applied comparison for Opus. Use a private report if no paper is justified.
 - [[file:brief.org::*Revised recommendation after the adaptive proof][Revised proposed scope]]. Do not treat provisional scope as approval.
 - [[file:2026-12-13-allocation.org][Separate finite design for the four prescribed days]].
   Distinguish a lower bound for the original polynomial from the
-  minimax claim over all estimators.
+  minimax claim over all estimators. [[file:astra-allocation.org][Independent review]] accepted
+  the proof. Displayed the normalized second moment as suggested.
+  The [[file:example.org][service example]] now evaluates the winning design.

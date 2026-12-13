@@ -61,7 +61,7 @@ starting positive, since C_5(u_j)=(−1)^j.
    At j=5 it is 432/352, reversing this one sign. Total variation
    therefore increases from the integral against C_5 by
    2(432/352−1)/10=1/22. Divide the measure by 23/22.
-   Its second moment is ≤1/352<1/256 and its scaled fifth moment
+   Its second moment is 1/368<1/256 and its scaled fifth moment
    is (1+400/352)·22/23=47/23>2. Hence b_2≥9.
 
 At total ≤37, a feasible design must consequently have b_1≤5.
