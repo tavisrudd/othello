@@ -1,0 +1,480 @@
+#+title: C1498 · Two algorithms for Gaussian skewness coefficients
+#+date: 2026-12-13
+
+Private mathematical checks. Inputs are [[file:~/Downloads/flajolet_research_packet.zip][Packet IV]], research_report.md
+§§3.4, 5.3–5.4, 6.1–6.2, 7.1–7.2 (SHA-256 of archive
+=b6a56e94e70ea61b27ee1badee2be81ddc3074dcf874b27b2542634005123800=),
+[[file:../C1445/2026-12-12-flajolet-packet-triage.md::139][C1445 at de79ae88a]] and [[file:../../papers/skewness-peaks/main.tex::180][skewness-peaks]] at 4b3c6c2e4.
+No numerical packet output is used. No priority claim.
+
+* A. Which coefficient?
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d82cf1e541e
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+For n≥3 standard independent normals Z_i put X_i=√n(Z_i−mean Z),
+C=ΣX_i³/n, R²=ΣX_i²/n and G=C/R³. Thus G is the usual sample
+skewness with divisor n. The residual radius R and direction are
+independent, with R²/2 gamma of shape α=(n−1)/2 and rate one.
+Write
+
+\[
+ A_m=E C^{2m},\qquad b_m=A_m/(2m)!,\qquad
+ \beta_m=b_m/m!,\qquad \mu_m=E G^{2m}.
+\]
+
+Then A_m=8^m(α)_{3m} μ_m by radial integration. The two tasks are
+different. B–E read a remote integer coefficient modulo a prime
+power for particular n. F–H approximate E cos(√s C) for real s≥0
+from a prefix of exact moments for any n. No arithmetic fingerprint
+certifies a real interval.
+
+For later controls the following formulas include all constants.
+
+\[
+ \beta_m(3)=\frac{(3m)!}{m!^3},\quad
+ \beta_m(4)=(9/2)^m\binom{2m}{m}^2,\quad
+ \beta_m(5)=9^m S_m,
+\]
+\[
+ S_m=\sum_{j=0}^m\binom mj\binom{m+j}j\binom{2m-j}{m-j}.
+\]
+
+Here is a derivation following the packet. Identify the n indices
+with a finite abelian group and use additive labels on its character
+group. Expand each covariance n·1_{i=j}−1 as the sum over nontrivial
+characters χ(i)χ(−j). In Wick's formula pair the slots of the 2m
+labelled cubic vertices. A pair carries opposite nonzero labels.
+Averaging each vertex index forces its three labels to sum to zero.
+Thus A_m counts ordered slot assignments with compatible pairings.
+This is the flow identity of skewness-peaks in Fourier coordinates.
+
+At three samples the two possible triples have all labels equal.
+Choose m vertices of each kind and match the opposite slots in
+(3m)! ways. At four use the Klein group. Each vertex sees its
+three nonzero labels once, in six orders, and each label's 2m slots
+pair in (2m)!/(2^m m!) ways. At five the four types are (1,1,3),
+(2,2,1) and their negatives modulo five. The two imbalances u,v
+of type counts against their negatives satisfy 2u+v=−u+2v=0
+over the integers by slot balance. Thus the four counts are
+j,m−j,j,m−j. There are (2m)!·3^{2m}/(j!²(m−j)!²) ordered assignments
+and (m+j)!(2m−j)! compatible pairings. Dividing by (2m)!m! gives
+the displayed formulas.
+
+* B. Exact digit blocks
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d8166c00814
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+Write CT for Laurent constant term. The sequences β_m(3), 2^mβ_m(4)
+and S_m equal CT Λ^m for the respective Laurent polynomials
+\[
+ \frac{(1+x+y)^3}{xy},\qquad
+ 9(2+x+x^{-1})(2+y+y^{-1}),\qquad
+ (1+x)(1+y)(2+x^{-1}+y^{-1}).
+\]
+The first two follow by coefficient extraction. For the third split
+the last factor as (1+x^{-1})+(1+y^{-1}) and apply Vandermonde's
+identity in each variable. In all cases the origin is the only interior
+lattice point of the Newton polytope P. The first triangle has interior
+x>−1,y>−1,x+y<1 in exponent coordinates. The others lie in the
+unit box [−1,1]² and contain the four signed unit vectors. The same
+argument applies to integer positive phasor weights via
+(Σ b_i x_i)(Σ b_i/x_i) after setting one variable to one. Its
+constant terms are the unnormalized squared-modulus moments by
+averaging independent phases.
+
+Fix any prime p and integer r≥1. Work over R_p=ℤ/(p^r).
+Read words of base-p digits least significant first. The empty word
+has value zero. Permit arbitrary final zero padding. Let a(w) denote
+the constant term CT(Λ^{value(w)}).
+In particular a(empty)=1. The block lemma of [[https://arxiv.org/abs/1306.5811][Mellit and Vlasenko]],
+Lemma 1, has the following padded form.
+
+\[
+ a(w)=\sum_{w=w_1\cdots w_k}\prod_{i=1}^k c(w_i),\qquad
+ c(w_i)\in p^{|w_i|-1}R_p .                                  \tag{1}
+\]
+Use nonempty consecutive blocks and the empty product for the empty
+word. A one-digit zero has weight one. Longer blocks ending in zero
+have weight zero. Thus only lengths through r are needed.
+
+For completeness use their ghost construction. For a Laurent
+polynomial H over the integers set L_0(H)=H and for j>0 put
+\(L_j(H)=H(x)^{p^j}-H(x^p)^{p^{j-1}}\), with substitutions in every
+variable. Its coefficients are divisible by p^j by Frobenius modulo p
+followed by successive p-th powers. For digit d_i at position i,
+starting from zero, telescope
+\[
+ \Lambda^{d_i p^i}=\sum_{j=0}^i L_j(\Lambda^{d_i})(x^{p^{i-j}}).
+\]
+A chosen summand covers the interval of positions from i−j through i.
+Cut between adjacent positions wherever no interval crosses. Each
+resulting block of length l costs at least l−1 powers of p since the
+intervals cover every internal cut. A final digit zero cannot reach
+back because L_j(1)=0 for j>0.
+
+Constant terms factor at each cut after l low digits. Every upper
+exponent is divisible coordinatewise by p^l. Lower exponents lie in
+M P, where M<p^l is the lower digit value, by the Newton supports
+of the summands. Only zero in M P is divisible by p^l, since
+(M/p^l)P lies inside the interior of P. Thus each part must have
+constant exponent separately. Remove the common p^l substitution
+in the upper part and repeat. Summing the choices with no internal
+cut defines the same c on every translated block, proving (1).
+
+* C. A small linear representation and its exact minimum
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d806a9883df
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+A representation of dimension d is a row, one d-by-d matrix per
+digit and a column over R_p. Their product for a word, in reading
+order, must equal a(w) including on padded words. This is linear
+dimension. It gives at most (p^r)^d vector states.
+
+Use the prefix a_0 through a_{p^r−1}. For each nonempty word w of
+length ≤r compute c(w) by subtracting Σ c(u)a(v) over proper
+splits w=uv with both parts nonempty. Process increasing lengths.
+This takes O(r p^r) ring operations after the prefix. For r=1 the
+answer is the digit product with table a_0,...,a_{p−1}.
+
+For length l≤r use i=floor((l−1)/2) digits before a middle transition
+and j=l−1−i after it. Store prefixes up to length floor((r−1)/2)
+in one tree. A separate tree stores pending suffixes up to length
+floor(r/2) with last digit nonzero. Empty prefix and suffix are
+one common boundary coordinate. From a prefix read a digit with
+unit weight to extend it, or take a middle transition of weight
+c(prefix · digit · suffix) to a pending suffix of the prescribed
+length. Allow this only for the split of an allowed l. Pending
+suffixes verify one digit at a time with unit weight, dropping
+the first letter on a match. Use the boundary for start and finish.
+Each accepting path gives one decomposition and each decomposition
+of nonzero weight gives exactly one path, because the input forces
+the entire guessed suffix. Hence a dimension bound is
+\[
+ d\le p^{\lfloor r/2\rfloor}+
+        \sum_{i=1}^{\lfloor(r-1)/2\rfloor}p^i .              \tag{2}
+\]
+The first term counts the boundary and nonempty suffixes. A dense
+list of middle transitions over all digits can still cost O(p^r)
+entries. Reading one digit by sparse updates costs O(p^{r−1}+d)
+ring operations, since length l permits at most p^{l−1} transitions
+on a fixed middle digit. No bound here assumes unit bit cost for
+unbounded r or p.
+
+There is also an exact finite minimality test. Index a square matrix
+K by nonempty words u,v of lengths at most r−1 and put K_{u,v}=c(uv)
+when |uv|≤r and zero otherwise. With empty K allowed,
+\[
+ d_{\min}=1+\#\{\text{nonzero Smith diagonal entries of }K
+                      \text{ over }R_p\}.                  \tag{3}
+\]
+In particular nonzero multiples of p count even when the field
+reduction loses them. This test may cost much more than (2).
+
+To prove it, let H_{u,v}=a(uv) for all finite words including empty.
+A decomposition either cuts at the join or crosses it in one block.
+Consequently
+\[
+ H_{u,v}=a(u)a(v)+
+ \sum_{\substack{u=u' s,\ v=t v'\\s,t\ne\emptyset}}
+ a(u')\,c(st)\,a(v').
+\]
+Only |s|,|t|≤r−1 contribute. Thus H factors through diag(1,K),
+with left coefficients a(u) for empty and a(u') for a suffix s of
+u, otherwise zero. The right coefficients are the analogous prefix
+ones. Restricting both indices to lengths below r makes the two
+outside factors unit triangular by length. Therefore the finite
+restriction has the same Smith entries as diag(1,K), and the row
+module of the infinite matrix is generated by those finite-index
+rows considered on all columns. Restriction to the finite columns
+is injective on this module by the invertible right factor there.
+
+Over R_p a finite matrix can be diagonalized by choosing a nonzero
+entry of least p-valuation, moving it to a corner, normalizing its
+unit factor, clearing the row and column by divisibility and repeating.
+The row module needs one generator per nonzero diagonal entry. For
+the lower bound reduce the module modulo p times itself, where each
+nonzero cyclic ideal contributes one field dimension. This need
+not agree with reducing the entries of the matrix modulo p.
+
+Any dimension-d representation factors the finite restriction through
+R_p^d. Its row module is an image of a submodule of R_p^d, hence
+needs at most d generators by the same diagonalization. Conversely
+choose a minimal set of generators for the full row module. The map
+on functions f(v)↦f(av) for digit a sends row u to row ua. Express
+the shifted generators in the generators, giving one transition
+matrix per digit. Use the coordinates of the empty row to start
+and evaluation at the empty word to finish. Coordinates need not
+be unique. Every chosen expression gives the same represented
+function. This proves (3) over the ring, including the torsion case.
+
+* D. What needs only a ratio
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d7f21b191c9
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+For a series f=Σ a_m z^m with a_0=1 write f_j for the prefix of
+length p^j. If one has only the identity
+\(f/f(z^p)=A/B(z^p)\) in R_p[[z]], where A=f_r and B=f_{r−1},
+the packet's alternative still works. For the above constant terms
+the identity is Theorem 1 of Mellit and Vlasenko. Set k=p^{r−1}+1
+and represent Q f/B^k initially with Q=B^k. Lift the elementary
+Frobenius congruence to obtain B(z)^{p^r}=B(z^p)^{p^{r−1}}.
+Consequently
+\[
+ Q f/B^k=Q A B^{p^r-k}\, f(z^p)/B(z^p)^k .
+\]
+Section on exponents pj+d therefore updates Q to the section of
+Q A B^{p^r−k} on that digit. The exponent is nonnegative even for
+p=2,r=1. Degree ≤p^{2r−2}−1 holds initially and is preserved, since
+the pre-section product has degree at most p^{2r−1}−1. After the
+last digit Q(0) gives the answer. This uses at most p^{2r−2} ring
+coordinates. The smaller construction above instead exploits the
+vanishing of long blocks, proved separately in B.
+
+* E. Prime restrictions and a two-coordinate control
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d7e7e685c15
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+For the three integer sequences in B all primes work. For β_m(5)
+multiply by 9^m even at p=3. At that prime this gives zero as soon
+as 2m≥r and division back to S_m is unsafe. To get β_m(4) from
+its integral scaling use p odd. At p=2 its valuation is
+\(2s_2(m)-m\), where s_2 counts binary ones, by summing floors
+in the factorial valuation. For example β_4(4) has valuation −2.
+The sequence has no blanket interpretation in ℤ/(2^r). For normalized
+phasor moments with total B divide by B^{2m} only for p∤B.
+
+For the spherical moment at five observations,
+\[
+ \mu_m=(9/8)^m\,(2m)!\,m!\,S_m/(3m+1)! .
+\]
+Already μ_1=3/8 is not 2-integral. A denominator divisible by p
+requires checking integrality and retaining enough precision before
+cancellation. For a ratio N/D with v_p(D)=h this means N modulo
+p^{r+h} and division by the unit after stripping p^h, provided
+p^h divides N. A fixed precision digit oracle for S_m alone makes
+no such general promise. Nor is a Laurent realization assumed here
+for six or seven observations.
+
+Pascal rows through 2(p^r−1) and the sum in A give the S prefix in
+O(p^{2r}) ring operations, with no division. The three-sample
+multinomial is a product of two binomial coefficients. The four-sample
+integer sequence is equally direct. For phasors add a weight b by
+updating a_m to Σ_{j=0}^m binom(m,j)² b^{2j} a_{m−j} by the
+multinomial expansion. This costs O(p^{2r}) per weight for the
+prefix. Division-free construction matters when a recurrence pivot
+vanishes. The work to prepare the prefix can dominate a short query.
+
+For S modulo four, A gives S_0,...,S_3=1,4,30,280. Thus c(0)=1,
+c(1)=0 and the sole nonzero two-digit block is c(01)=2 in reading
+order. The only pending digit is 1. With boundary first the matrices
+and start/end coordinates are
+\[
+ M_0=\begin{pmatrix}1&2\\0&0\end{pmatrix},\qquad
+ M_1=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+ e_1^\top,\ e_1 .
+\]
+The block matrix has one nonzero Smith entry 2. Thus two coordinates
+are necessary even though its field reduction is zero. In particular
+S_{2^h}≡2 mod 4 for h≥1, whereas S_1≡0. Replacing the prime-power
+rule by the digit product misses the former values.
+
+* F. Real characteristic value by a direct gamma product
+:PROPERTIES:
+:ID: org:01a26e8b-8f90-76da-87e3-1d7d64140680
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+Use Ψ(s)=E cos(√s C) for s≥0. The Borel series at zero is
+\(\widehat\Psi(\xi)=\sum_{m\ge0}(-1)^m\beta_m\xi^m\).
+The ordinary series with b_m in place of β_m is only asymptotic.
+Indeed Taylor's cosine remainder after m<M is bounded by b_M s^M
+on the real ray. The event |G|>c has positive probability for some
+c>0, so b_m is bounded below by a positive constant times
+8^m(α)_{3m}c^{2m}/(2m)!, whose consecutive ratios tend to infinity.
+
+Let α_0=1 for integral α and 1/2 otherwise, and L=α−α_0. Put
+\[
+ a_j=(\alpha_0+j)/3,\quad (d_0,d_1,d_2)=(1/2,1,1),\qquad
+ P(x)=\prod_{i=0}^{L-1}\left(1+\frac{3x}{\alpha_0+i}\right).
+\]
+Here 0<a_j≤d_j. Take independent V_j of beta law (a_j,d_j−a_j),
+or constant one at equality, independent of G. Define
+\[
+ Y=54G^2\prod_j V_j,\qquad K=54(n-2)^2/(n-1).
+\]
+Then 0≤Y≤K. To see the bound, the normalized residual levels
+have mean zero and mean square one. At an extremum of their mean
+cube the Lagrange equation gives at most two levels. With positive
+fraction h=k/n the levels are √((1−h)/h) and −√(h/(1−h)).
+The mean cube is (1−2h)/√(h(1−h)), decreasing on (0,1).
+Use k=1 or n−1. Any verified larger support bound works too.
+
+With θ=ξ∂_ξ we have
+\[
+ E Y^m=\beta_m/P(m),\qquad
+ \widehat\Psi(\xi)=P(\theta) E(1+\xi Y)^{-1},\qquad
+ \Psi(s)=\int_0^\infty e^{-u}\widehat\Psi(su)\,du .           \tag{4}
+\]
+The middle equality gives the germ and its continuation along ξ≥0.
+For the first, the beta moments give factors (a_j)_m/(d_j)_m.
+Use (α_0)_{3m}=27^m∏(a_j)_m, (2m)!=4^m(1/2)_m m!, and
+(α)_{3m}/(α_0)_{3m}=P(m). This also proves the middle identity
+by expanding for |ξ|<1/K.
+
+A separate argument is needed for the last equality since the
+ordinary series diverges. Keep the directional law fixed and write
+F_q(s)=E cos(√(8s) T_q^{3/2}G) with T_q an independent gamma
+variable of shape q and rate one. Gamma triplication gives
+\[
+ T_{\alpha_0}^3\ \stackrel{d}{=}\ 27\prod_{j=0}^2 T_{a_j}
+\]
+with independent variables on the right. Indeed the characteristic
+functions of their logarithms agree by evaluating gamma ratios at
+imaginary arguments. This does not rely on determinacy of integer
+moments. By the beta-gamma change of variables each T_{a_j} has law
+V_j T_{d_j} independently. The identity follows by writing independent
+gammas of shapes a_j and d_j−a_j in sum and fraction coordinates,
+whose joint density factors, using V_j=1 directly in the limiting
+case a_j=d_j.
+
+Now 2T_{1/2} is a squared standard normal. In the even cosine one
+may restore its independent sign and integrate the normal first.
+This gives exp(−sY U W) averaged over Y and two independent
+rate-one exponentials U,W. Integrating W yields
+F_{α_0}(s)=E(1+sY U)^{-1}. For each q, integration by parts against
+the gamma density gives
+\[
+ F_{q+1}(s)=\left(1+\frac3q s\partial_s\right)F_q(s).
+\]
+Indeed T∂_T on the cosine equals 3s∂_s and the gamma boundary terms
+vanish. On compact positive s intervals differentiation is dominated
+by polynomial moments of T since G is bounded. The rational kernel
+and its fixed Euler derivatives are bounded on the positive axis,
+so the same derivatives may pass under the remaining integral.
+Iterate to q=α and use continuity at zero. This proves (4) directly.
+The argument also works for any bounded directional random variable
+independent of the radius with the same shape, given a support bound.
+
+* G. Two positive quadratures and a complete analytic truncation bound
+:PROPERTIES:
+:ID: org:01a26e8b-8f8f-73fe-a44b-a2f8f12212dc
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+Write P(x)=Σ p_k x^k. Choose 0<δ<π/2 and U>0, and put
+\[
+ C_P=\sum |p_k|k!\delta^{-k},\quad \gamma=\cos(\delta/2),\quad
+ D=\sqrt{1+e^\delta sUK},\qquad
+ F_P(t)=P(t\partial_t)(1+t)^{-1}.
+\]
+Use positive quadrature for the law of Y with r nodes and exactness
+through degree 2r−1, and separately for e^{-u}du on [0,U] with l
+nodes through degree 2l−1. Write the nodes and weights as y_i,w_i
+and u_j,v_j. Their total masses are one and 1−exp(−U).
+The approximation is
+\[
+ Q=\sum_{i,j}w_i v_j F_P(su_j y_i).
+\]
+Then
+\[
+ |\Psi(s)-Q|\le C_P\left[
+ e^{-U}+\frac8\gamma\left(
+ e^{-\gamma r/D}+e^{-\gamma l/D}\right)\right].            \tag{5}
+\]
+If the outer integral on [0,U] is performed exactly omit its l term.
+If instead integrating both laws through u=∞ after discretizing only Y,
+use 2e^{-U} in the bound and no l term. For r=l and U=r^{2/3}
+this gives O(exp(−c r^{2/3})) for fixed n,s,δ and some c>0.
+
+Both rules exist by ordinary Gaussian quadrature. In detail, on
+a compact interval with more than r support points form the monic
+orthogonal polynomial of degree r using moments of orders 0 through
+2r−1. Its r roots are simple and interior to the convex hull,
+since otherwise the product of its interior sign-changing factors
+has lower degree and its product with the polynomial has constant
+sign and nonzero integral. Integrate the cardinal interpolation
+polynomials at the roots for weights. Division by the orthogonal
+polynomial proves exactness through 2r−1. Applying the rule to
+squares of the cardinal polynomials proves positivity. With ≤r
+support points use the law itself. The Y law here has infinite support
+by the nonconstant beta factor and positive probability of G≠0.
+The outer moments are
+\(k!(1-e^{-U}\sum_{j=0}^k U^j/j!)\) by integration by parts.
+
+For the bound, first vary the argument by exp(h), |h|≤δ. The real
+part of exp(h) is positive, hence each resolvent has modulus at most
+one. Cauchy estimates at h=0 bound the Euler combination by C_P
+and give the stated tail terms. On the rectangle 0≤u≤U, 0≤y≤K,
+scale either integration variable to x∈[−1,1]. For the resolvent
+as a function of that variable put z equal to s exp(h) times the
+other variable times the length of the interval being scaled.
+Set v=√(1+z) on the principal branch and q=(v−1)/(v+1). Then
+\[
+ \frac1{1+z(1+x)/2}
+   =\frac1v\left(1+2\sum_{j\ge1}(-q)^j T_j(x)\right).
+\]
+This is the geometric series pair at x=cos t with T_j(x)=cos(jt).
+We have 1≤|v|≤D, Re v≥γ|v|, and
+\(1-|q|^2=4\Re v/|v+1|^2\ge\gamma/|v|\).
+Thus |q|<1. Truncate at 2r−1 for the first measure. The polynomial
+part integrates equally. The difference of tails is bounded by
+\[
+ \frac{4|q|^{2r}}{|v|(1-|q|)}
+ \le\frac8\gamma\exp(-\gamma r/D).
+\]
+Both compared measures have mass at most one. Apply the same estimate
+in the other variable after replacing the first measure by its
+positive rule, then apply Cauchy's derivative estimates to the two
+analytic differences in h. This proves (5).
+
+Positivity concerns the measures and weights. For n=4 the above
+choice has P(x)=1+6x and F_P(t)=(1−5t)/(1+t)², already negative for
+t>1/5. No termwise bracketing of Ψ by these transformed rules follows.
+The bound is absolute, including at a zero of the characteristic value.
+
+* H. What a numerical certificate would still require
+:PROPERTIES:
+:ID: org:01a26e8b-8f8f-73fe-a44b-a2f78ae2d2b9
+:ADDED: [2026-12-13 Sun 01:36]
+:END:
+
+Assume fixed s≥0. For example enclose each true node within its
+support, with maximum deviations ε_y, ε_u from chosen representatives
+also in the supports. Assume nonnegative representative weights with
+masses ≤1 and total absolute weight errors η_w,η_v. Besides (5) allow
+\[
+ C_P\big(\eta_w+\eta_v+
+   e^\delta s(U\epsilon_y+K\epsilon_u)\big) .                \tag{6}
+\]
+Indeed |F_P|≤C_P and |F_P'|≤exp(δ)C_P by the same Cauchy estimate
+applied to −exp(h)/(1+t exp(h))². Telescope the two weight changes
+and the node changes separately. Include any evaluation, summation
+or input-s error as well. Node enclosures must account for the true
+input moments and the construction of the two rules. Floating-point
+agreement alone supplies none of these bounds.
+
+At n=3 an independent direct check avoids even the Euler transform.
+Here β_m=27^m(1/3)_m(2/3)_m/(m!)². Thus the law of Y in F equals
+27 times a product of independent Beta(1/3,2/3) and Beta(2/3,1/3)
+variables by compact moment uniqueness. In particular E Y=6 and
+E Y²=90. For a rate-one exponential U independent of Y, (4) gives
+\[
+ (1+6s)^{-1}\le\Psi(s)\le1-6s+180s^2
+\]
+by convexity and 1/(1+x)≤1−x+x² for x≥0. The same lower bound here
+is also the value obtained by replacing both Y and the untruncated
+exponential with their means. It does not represent the truncated
+outer rule in G. At s=1/100 this puts Ψ in [50/53,479/500].
+The ordinary Taylor remainder in F is an additional independent
+upper bound when retaining the first two terms. No evaluation of a
+Hankel eigensystem is being claimed.
