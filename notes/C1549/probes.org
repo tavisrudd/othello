@@ -1,0 +1,79 @@
+#+title: C1549 · How many expensive comparisons could a few probes rule out? · 13 December 2026
+
+* Certificate for the search heuristic
+:PROPERTIES:
+:ID: org:01a270ca-4cf6-760a-97b1-880b3db4c7e0
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Fix a finite bank of M cheap, deterministic tests of candidate
+equivalence, each costing one probe. Fix nonnegative pair weights
+summing to one. A disagreement on a necessary invariant rules out
+that pair. Equal outputs prove nothing. Let F(S) be the mass of
+pairs separated by at least one test in S. The same model applies
+to assigning weight to known refutations and asking which probes
+detect them. Never extend a conclusion from this population to
+unseen failures without a separate argument.
+
+Each marginal counts newly covered mass. It can only decrease
+with S. Thus for any current S the best k-test value OPT satisfies
+
+   OPT ≤ min(1, F(S) + sum of k largest remaining marginal gains).
+
+Indeed charge pairs covered by an optimal set outside the current
+coverage to individual tests of that set. Pad by zeros as needed.
+Keep the smallest upper bound seen across prefixes. It certifies
+the score of an arbitrary learned order as well. With exact greedy
+steps the residual to OPT contracts by at least a 1/k fraction
+at each step through k, giving 1−(1−1/k)^k for 1≤k≤M.
+This is the classical [[https://link.springer.com/article/10.1007/BF01588971][Nemhauser, Wolsey and Fisher]] guarantee
+(publisher abstract checked), applied to a discovery objective.
+
+** Sampling the next test
+:PROPERTIES:
+:ID: org:01a270ca-4cf6-760a-97b1-880ab81555cd
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Use k predeclared rounds. At round j draw b fresh independent
+pairs from the fixed weights, conditionally on the history.
+Score each remaining test on the SAME b pairs for newly covered
+mass. Pairwise dependence between test scores is harmless.
+With h=sqrt(log(2Mk/δ)/(2b)), every inspected marginal is within
+h simultaneously except with probability δ by conditional
+Hoeffding and a union bound. The empirical leader is within
+2h of the best true gain. The same contraction proof gives
+
+   F(S_k) ≥ [1−(1−1/k)^k] OPT − 2kh.
+
+When using the earlier upper certificate, add h to each estimated
+gain and evaluate F(S) exactly or protect its own error separately.
+For equal pair weights on all pairs of n rows, count unresolved
+pairs exactly as Σ_B |B|(|B|−1)/2 over current signature buckets.
+A split into sizes u and v removes uv pairs. For a binary test,
+count ones per bucket and use the complement for zeros. Compare
+these direct counts and packed disagreement masks against sampling.
+If 2kh swamps the target, the bound is uninformative. Charge all
+test generation, probing and sorting.
+
+** Why this cannot certify the speed of discovery
+:PROPERTIES:
+:ID: org:01a270ca-4cf6-760a-97b1-8809241cf870
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+Four rows 00,01,10,11 start in one bucket. Each bit alone adds
+one bucket, but adding the second after the first adds two.
+Bucket count lacks diminishing returns. The coverage theorem
+does not apply to class count, saved facts, probability of
+admission or execution time. In [[file:discovery.org][the entity example]] use
+the weighted representative bound for facts and an independent
+admission check for truth. With unequal test costs the cardinality
+guarantee also requires replacement.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270ca-4cf6-760a-97b1-8808cc5a0bf3
+:ADDED: [2026-12-13 Sun 12:03]
+:END:
+A useful ordering can itself be audited against the best fixed
+probe set, even when suggested by a model. The unresolved issue
+is alignment with actual avoided work. Compare collision-heavy
+and already distinct inputs before retaining this objective.
