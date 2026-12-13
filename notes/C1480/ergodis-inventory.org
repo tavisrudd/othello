@@ -20,13 +20,16 @@
 - *Will its certificate fit?* [[file:../C1476/2026-12-12-ergodis.org::345][C1476, suffix choices]] bounds changes of
   the exact budget envelope by feasible suffix choices. In the eight-family
   example a conservative 277,200,140-byte estimate falls to an upper bound
-  of 22,624 bytes for 511 breakpoints. Dense workspace still needs
-  257,600,448 bytes by formula. Check against emitted certificates offline
-  before proposing any admission change. [[file:../C1476/2026-12-12-ergodis.org::430][Rare-error control]] tests fixed
+  of 22,624 payload bytes for at most 511 records. The [[file:../C1499/proof.org::220][C1499 recurrence]]
+  gives exactly 44 records, 2,076 payload bytes and 2,164 artifact bytes
+  if emitted. The pinned preparation refuses this input. Dense workspace
+  still needs 257,600,448 bytes by formula. No emitted comparison or
+  admission change follows. [[file:../C1476/2026-12-12-ergodis.org::430][Rare-error control]] tests fixed
   noise and fixed expected error count separately.
 - *Can five RF paths be recovered?* [[file:~/src/ergodis-private/notes/C1673/index.org::*Scope and gate][C1673]] proposes recovering lengths
   from five radial moments and total 16. Verify the repeated root by
   forward replay. Changing 3 to 4 in (3,1,1,1,10) breaks a collision.
+  [[file:../C1479/examples.org::93][Recompute the total as 17]]. Two tens split to 9 and 11. Width stays eight.
   A separate wide signed-gradient challenge needs measured browser limits.
   These are proposed demonstrations. The capacity pilot above and
   retrieval-slot allocation have different assumptions and objectives.
@@ -39,11 +42,12 @@
 
 - [[file:~/src/ergodis-private/notes/C1669/report--release-plan.org::*Validation gates][C1669 validation]] and [[file:~/src/ergodis-private/notes/C1670/index.org::*Progress][C1670 arithmetic]] record branch work on Montgomery
   fields, prime selection, number-theoretic transforms and truncated
-  products. The snapshot reports two chunks awaiting integration review.
-  Check series operations, transposed products, multipoint evaluation and
-  signed Chinese remaindering before treating the package as available.
+  products. The 13 December read of [[file:~/src/ergodis-private/notes/C1670/index.org::85][the integration record]]
+  shows core d9ca6cd5 and private 11ad9aad2 landed. Check the
+  component-specific gates before drawing release conclusions.
 - [[file:~/src/ergodis-private/notes/C1671/index.org::*Scope and gate][C1671]] owns exact phasor prefixes, fixed-total loss gradients and the
-  squared-length polynomial inverse. [[file:../C1453/2026-12-12-ergodis-handoff.md::16][C1453 inverse gates]] distinguish
+  squared-length polynomial inverse. [[file:~/src/ergodis-private/notes/C1671/index.org::75][Its integration record]] gives
+  core b61c6b08 and private lock 44b7b3420. [[file:../C1453/2026-12-12-ergodis-handoff.md::16][C1453 inverse gates]] distinguish
   polynomial recovery from numerical root recovery. The whitened sphere
   has a separate reciprocal-weight inverse and different scaling. Its
   private fixtures do not establish a shipped sphere implementation.
@@ -60,8 +64,10 @@
 :END:
 
 [[file:~/src/ergodis-private/notes/C1648/index.org::*Context][C1648]] links [[file:~/Downloads/statistical-structure-packet.zip][statistical-structure-packet.zip]]. The following locators
-refer to =RESEARCH.md= inside it. Evidence is packet-reported. No
-independent rerun here. [[file:../C1476/2026-12-12-ergodis.org::442][C1476]] requires finite conditional controls.
+refer to =RESEARCH.md= inside it. These paragraphs record the packet’s
+claims. For subsequent independent evidence start with [[file:../C1484/index.org][C1484]],
+[[file:../C1484/packing-replay/2026-12-13-packing-replay.org][the packing replay]], [[file:../C1492/index.org][C1492 on scores and missing signs]] and
+[[file:../C1493/index.org][C1493 on hidden states]]. [[file:../C1476/2026-12-12-ergodis.org::442][C1476]] requires finite conditional controls.
 
 - *Randomization tests, §2 lines 17–59.* Carry conditional counts, two
   residual moments and exact ranges with rounded scores. Combine range

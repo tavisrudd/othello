@@ -45,8 +45,10 @@
 
 - [[file:../C1479/examples.org][Case 1]] · [[file:~/src/ergodis-private/notes/C1674/index.org][Ergodis C1674]] tests the expected counts using the
   [[file:~/src/ergodis-private/notes/C1671/index.org][C1671]] fixed-total gradient. Exact integer scores, repeated draws
-  allowed, no source capacities. The casebook gives the two-slot
-  derivation. The release does not yet have a retrieval-quality result.
+  allowed in the collection model, no binding source capacities.
+  For [[file:../C1481/opus.org::14][distinct passages]] each collection needs at least 64. Use the
+  scores (1,2,3) for the two-slot example. The [[file:../C1485/opus.org::27][exact sampler]]
+  takes (1,4,9) as its already squared inputs. The release does not yet have a retrieval-quality result.
 - [[file:~/src/ergodis-private/notes/C1675/index.org][C1675]] owns the more general fixed-size sampler, positive coefficients,
   conditional Bernoulli subsets, multinomial occupancy, the Bessel
   specialization, reverse gradients and covariance actions. Read
@@ -121,8 +123,11 @@
   perturbed transition. [[file:../C1493/index.org][C1493]] checks which outputs survive.
 - [[file:~/src/ergodis-private/notes/C1686/index.org][C1686]] · 78 binary sensors and four latent weights. [[file:other-notes.org][C1474 comparison]]
   distinguishes [[file:../../papers/q13-passant-code/README.md][q13-passant-code]] from noisy observation channels.
+  [[file:../C1496/certificate.org][C1496]] explains when the observations warrant an answer.
 - [[file:~/src/ergodis-private/notes/C1687/index.org][C1687]] · recover a corrupted subset-sum dictionary by matching.
-  [[https://doi.org/10.5281/zenodo.25130889][sunset-order]] treats intact spectra. Test the quarter threshold.
+  [[https://doi.org/10.5281/zenodo.25130889][sunset-order]] treats intact spectra. For [[file:../C1495/proof.org::60][C1495]] use E+I<D/4
+  for matching and E+2I<D/4 for raw counts. At the respective
+  boundaries expect ambiguity or ties.
 
 ** Gaussian skewness, rare events and arithmetic
 :PROPERTIES:
