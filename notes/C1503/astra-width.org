@@ -1,0 +1,114 @@
+#+title: C1503 · Astra referee report on width.org
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc9f7c2d9a0
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+I reviewed [[file:width.org][width.org]] at b6e443974, using [[file:path.org][path.org]] for the optimization
+model and path certificate. The note identifies the exact worst-case width
+for an inclusion-minimal robust list of singleton blocks. Its key step
+relates the path width to the dimension of a simultaneous family of
+relations, with precise control of an exceptional binary transition.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc8ac0e0277
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+The sharpness result survives arbitrary reordering and even the freedom
+to select a cheapest feasible subset. This gives a meaningful limit on
+reducing the width parameter in this algorithm. The grouped construction
+also forces a block term and a logarithmic term together. The note
+appropriately leaves the general grouped optimum and algorithmic lower
+bounds open. I have not assessed priority.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc70f1fab37
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+1. In lines 71–143, the graph has injective projections because the
+   kernels intersect pairwise trivially. The invertible map and its sum
+   with the identity make the prescribed restriction injective there,
+   so completing the basis is legitimate. For binary lines a dependent
+   triple forbids a common complement by parity. A larger kernel always
+   permits a third independent choice. Matching the two surjections at
+   a cut preserves the entire next equation and leaves earlier equations
+   unchanged. The resulting telescoping family proves the claimed bound.
+2. The three equal binary rows have no relation of full support, though
+   two pair relations suffice. For A,V,C the outer cuts are forced and
+   the relation space has dimension dim V, attained in the middle block.
+   In the binary diagonal example the ambient dimension is 2b−1, so the
+   relation space has dimension b+1. Each kernel is a line and the
+   three generators from H sum to zero. Both claimed gaps are genuine.
+3. Quotienting by a missing point preserves spanning, merges at least two
+   points and lifts avoiding spaces with codimension unchanged. Closure
+   on joining lines gives the full terminal projective space. Minimality
+   gives each coordinate a partner with deficient joint projection,
+   so each singleton point occurs at least twice. Thus the factor two
+   and the distinction from arbitrary robust lists are justified.
+4. Doubling projective representatives excludes unit vectors from the
+   evaluation space. All coordinates survive the quotient, and losing
+   both members of any pair destroys spanning. Full projective coverage
+   forces τ=d. The binary d=1 case follows from positive width. For
+   binary d=2, each nonzero functional misses exactly one point of the
+   three, giving weight four after doubling. At width one, always adding
+   the next row would give weight six. The first unchanged nonzero cut
+   gives a dependent prefix of length at least four and the last gives
+   a dependent suffix of length at least four. Their possible overlap
+   has size at most one, impossible in six positions. Projecting away
+   padding forces equal neighboring cuts at every deleted position,
+   even for interleaved orders. Thus equality holds at all ranks.
+5. In lines 267–298, every block contributes a repeated incidence, and
+   each repeated point costs at least half its multiplicity. The grouped
+   quotient has the stated rank because restrictions separate E even
+   after omission of one summand. The common H certifies minimality,
+   and every functional belongs to some H plus a line of F. Hence
+   τ=b−1+d≥b+2 forces w=τ for every order.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc693bf625b
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+The progression from a local complement problem to a global obstruction
+makes the special binary proof easy to locate. The grouped section has
+one misleading cross-reference that obscures the strength of its bound.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc53fb77caa
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+None. The sharp cap and the lower examples withstand the checks above.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc4c70a1614
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Replace lines 277–278. The grouped inequality already recovers (1) for
+singletons. Substituting l=r+s and s≥τ gives
+\[
+  2r\ge 2N_\tau-2\tau+l\ge 2N_\tau-\tau+r .
+\]
+The separate estimate l≥2s is unnecessary. If the intended caveat
+concerns larger blocks, the final sentence already states that limit.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26eee-3e09-7015-ad9e-6bc317376304
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Accept the private analytic result with the minor clarification above.
+The correction strengthens the connection between the two bounds and
+does not affect the algorithm or the sharpness proof.
