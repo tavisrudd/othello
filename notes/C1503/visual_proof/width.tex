@@ -1,0 +1,580 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Much Must Cross the Cut?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Selecting Row Blocks That Survive One Loss},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / one-loss-width}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/9}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\newcommand{\missing}{
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (8,0);
+ \coordinate (C) at (4,6.928203);
+ \coordinate (X) at (4,0);
+ \coordinate (Y) at (2,3.464102);
+ \coordinate (Z) at (6,3.464102);
+ \coordinate (O) at (4,2.309401);
+ \draw[secondary,thick] (A)--(B)--(C)--cycle;
+ \draw[secondary,thick] (O) circle[radius=2.309401];
+ \draw[solidline] (A)--(Z);
+ \draw[other] (B)--(Y);
+ \draw[highlight,dash dot] (X)--(C);
+ \foreach \pt in {A,Z} \fill[blue] (\pt) circle(3.2pt);
+ \foreach \pt in {B,Y} \fill[gold] ($(\pt)+(-.112,-.112)$) rectangle ++(.224,.224);
+ \foreach \pt in {X,C} \fill[red] ($(\pt)+(0,.152)$)--++(.152,-.152)--++(-.152,-.152)--++(-.152,.152)--cycle;
+ \draw[ink,fill=white,thick] (O) circle(.153);
+ \node[below left=2pt] at (A) {$1$}; \node[below right=2pt] at (B) {$2$};
+ \node[above=4pt] at (C) {$3$}; \node[below=4pt] at (X) {$12$};
+ \node[left=4pt] at (Y) {$13$}; \node[right=4pt] at (Z) {$23$};
+ \node at (5.24,2.309401) {$123$};}
+\newcommand{\listrows}{
+ \foreach \i/\l in {1/a,2/{a+z},3/b,4/{b+z},5/c,6/{c+z}}
+  \node at (.29+1.7*\i,4.85) {$\l$};
+ \foreach \i in {1,...,6}{
+  \ifnum\i=3 \draw[secondary] (.29+1.7*\i,3.72) circle(.092);
+  \else\ifnum\i=4 \draw[secondary] (.29+1.7*\i,3.72) circle(.092);
+  \else\fill[blue] (.29+1.7*\i,3.72) circle(.109);\fi\fi
+  \ifnum\i<3 \draw[secondary] (.29+1.7*\i,2.64) circle(.092);
+  \else\fill[red] (.29+1.7*\i-.098,2.542) rectangle ++(.196,.196);\fi}
+ \node[blue] at (.69,3.72) {$f$};
+ \node[red] at (.69,2.64) {$g$};}
+\newcommand{\three}{
+ \foreach \x/\y/\l in {2.16/1.17/A,6/4.35/W,9.84/1.17/C}{
+ \fill[ink] (\x,\y) circle(2.7pt);}
+ \node[left] at (2.02,1.17) {$A$};\node[right] at (9.98,1.17) {$C$};
+ \node[above] at (6,4.47) {$W$};}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL PROOF / ONE LOSS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How much must\\cross the cut?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{28pt}
+{\sizeat{13}{16}Selecting Row Blocks That Survive One Loss\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\gap
+Read the rows from left to right. Any one paid block might
+disappear. How many independent directions must we carry
+between steps?
+\gap
+We find the sharp worst-case width for an optimal purchase
+when each block supplies one row.
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering\begin{tikzpicture}[scale=1.20,>=Stealth,line cap=round]
+\missing
+\end{tikzpicture}\par\vspace{9pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+In this binary projective plane only the centre is missing.
+Follow each line through it to pair the other six points.
+The pairs reveal how much a projection must forget.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in nine plates}
+
+\plate{1}{THE REQUIREMENT}{Pay for a group and lose it all at once}
+{Each candidate supplies known rows over $\F_q$ for a nonnegative cost. We want the cheapest choice that still spans after any one loss.}
+\begin{panel}
+\sub{Three measurements modulo seven}{exact example}
+Take one row per group and work in $\F_7^2$. Strike out any
+one row. The two that remain must have nonzero determinant.
+\begin{fig}
+\foreach \y/\l/\u/\v in {4.36/1/0/1,2.85/2/3/0,1.34/3/5/2}{
+ \node[left] at (1.64,\y) {$v_\l$};
+ \node at (2.67,\y) {$\u$};
+ \node at (3.68,\y) {$\v$};}
+\draw[secondary] (2.39,4.89)--(2.12,4.89)--(2.12,.81)--(2.39,.81)
+ (3.97,4.89)--(4.24,4.89)--(4.24,.81)--(3.97,.81);
+\foreach \y/\i/\j/\d in {4.36/2/3/6,2.85/1/3/2,1.34/1/2/4}
+ \node at (8.18,\y) {$\det(v_\i,v_\j)=\d$};
+\end{fig}
+\captionline{Read across from each deleted row to the determinant
+of the surviving pair in its original order. All three pass.}
+\gap
+Any two purchased rows could leave just one, so all three are
+necessary. If the first two came from a single paid group,
+losing that group would leave only the third. Group boundaries
+change the answer.
+\end{panel}\hfill
+\begin{panel}
+\sub{A relation does all three checks}{exact example}
+Multiply the rows by $5,3,1$, respectively. Each coefficient is
+nonzero. Add them in order, reducing both coordinates modulo seven.
+\begin{fig}
+\foreach \x/\l in {1/{(0,0)},4.37/{(0,5)},7.68/{(2,5)},11/{(0,0)}}{
+ \fill[blue] (\x,2.77) circle(2.65pt);
+ \node[below=6pt] at (\x,2.77) {$\l$};}
+\foreach \x/\l in {1/{5v_1},4.37/{3v_2},7.68/{v_3}}{
+ \draw[solidline,->] (\x+.17,2.77)--++(2.97,0);
+ \node[above] at (\x+1.66,3.02) {$+\l$};}
+\node at (6,1.03) {$5v_1+3v_2+v_3=0$};
+\end{fig}
+\captionline{The dots record successive sums. Solving the relation
+for any one row expresses it in terms of the other two.}
+\gap
+At each cut carry just the span of the current sum.
+At both ends this space is zero. In the middle it has dimension
+one. The largest dimension is the \emph{width}. The relation
+proves redundancy. We also need a rank witness, such as the
+first two rows.
+\end{panel}
+\takeaway{A relation can protect every row at once. Will one running sum always be enough?}
+
+\plate{2}{THE LOCAL RULE}{Any two spaces must absorb the third}
+{For the chosen list $W_1,\ldots,W_l$ of row spaces in $V=\F_q^r$, put a cut space $U_i$ after step $i$. Start and finish at zero.}
+\begin{panel}
+\sub{Check a path from both ends}{visual proof}
+At one step write $A=U_{i-1}$, $W=W_i$ and $C=U_i$.
+Require the three pairwise sums to be equal.
+\begin{fig}
+\three
+\draw[solidline] (2.34,1.32)--(5.83,4.21) (6.17,4.21)--(9.66,1.32);
+\draw[highlight] (2.39,1.17)--(9.61,1.17);
+\node[blue] at (3.06,3.31) {$A+W$};
+\node[blue] at (8.94,3.31) {$W+C$};
+\node[red] at (6,.64) {$A+C$};
+\node at (6,2.23) {$W\subseteq A+C$};
+\end{fig}
+\captionline{Each side names a sum. Equality means the opposite
+space lies in it. The triangle records inclusions, with no metric.}
+\gap
+Moving forward, $C\subseteq A+W$ puts each cut in the span
+already read. Moving backward, $A\subseteq W+C$ puts each cut
+in the span still to come. Thus $W\subseteq A+C$ puts this
+block in the span of all the others. Deleting it preserves rank.
+\end{panel}\hfill
+\begin{panel}
+\sub{Build a path from redundancy}{visual proof}
+Suppose every block is redundant. Take the intersection of the
+prefix and suffix spans at every cut. Let $P$ and $S$ be the
+spans strictly before and after the current block.
+\begin{fig}
+\foreach \x/\y/\l in {2.01/4.14/P,6/4.14/W,9.99/4.14/S}
+ \node at (\x,\y) {$\l$};
+\draw[blue,dashed] (3.96,4.95)--(3.96,2.65);
+\draw[red,dashed] (8.04,4.95)--(8.04,2.65);
+\node[blue] at (3.96,2.19) {$A$};
+\node[red] at (8.04,2.19) {$C$};
+\node at (6,3.22) {$w=p+s$};
+\node at (6,.94) {$A=P\cap(W+S)\qquad C=(P+W)\cap S$};
+\end{fig}
+\captionline{Write $w\in W$ as $p+s$ with $p\in P$, $s\in S$.
+Then $p=w-s\in A$ and $s=w-p\in C$. This proves $W\subseteq A+C$.}
+\gap
+If $a\in A$, write $a=w+s$. Then $s=a-w\in C$, so
+$A\subseteq W+C$. In reverse, $c=p+w\in C$ gives $p=c-w\in A$.
+All three inclusions hold, including at the ends.
+\end{panel}
+\takeaway{A path certifies redundancy exactly. The chosen rows must still span $V$.}
+
+\plate{3}{TWO RECORDS}{Keep the cut and the chance to finish a basis}
+{Skip a candidate without changing the cut, or pay once and take a legal step. Only paths with last cut zero and full rank can win.}
+\begin{panel}
+\sub{Why the cheapest prefix can fail}{local argument}
+At a given cut space and rank $h$, keep a list of $h$ independent
+rows from paid blocks. Different choices can leave different
+possibilities for a later basis extension.
+\begin{fig}
+\node at (2.42,4.76) {prefix row};
+\node at (6.24,4.76) {suffix row};
+\node at (10,4.76) {determinant};
+\foreach \y/\v/\a in {3.45/{(1,0)}/0,2.13/{(0,1)}/{-1}}{
+ \node at (2.42,\y) {$\v$};
+ \node at (6.24,\y) {$(1,0)$};
+ \node at (10,\y) {$\a$};}
+\draw[secondary] (1.08,4.21)--(11.23,4.21);
+\node at (6,.91) {only the second row can finish};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+These are basis choices in dimension two. The determinant tests
+independence with the same suffix in both cases.}
+\gap
+A paid block can add any independent extension from its rows,
+including none. For each cut and $h$, work in cost order. Keep an
+exterior product only if it adds a new direction to the span
+of those kept. Wedging with a fixed suffix is linear. If it
+completes a discarded product, it completes some retained one
+of no greater cost with the same cut, so the suffix stays legal. At most $\binom rh$ survive.
+\end{panel}\hfill
+\begin{panel}
+\sub{Use several relations at once}{visual proof}
+A relation picks $w_i\in W_i$ at every step with $\sum_iw_i=0$.
+Use a family whose entries at each position span that block.
+For each relation record its partial sums.
+\begin{fig}
+\foreach \y/\l in {4.07/1,2.79/2,1.51/3}{
+ \node at (2.08,\y) {$a_\l$};
+ \node at (6,\y) {$w_\l$};
+ \node at (9.92,\y) {$c_\l$};
+ \node at (4.04,\y) {$+$};
+ \node at (7.96,\y) {$=$};}
+\foreach \x/\l in {2.08/A,6/W,9.92/C}{
+ \draw[blue,thick] (\x-.84,.99)--(\x+.84,.99);
+ \node[blue] at (\x,.47) {$\l$};}
+\end{fig}
+\captionline{Read a row across one step. Each entry is in the
+span of the other two. Take column spans to see all three
+inclusions from plate 2.}
+\gap
+The end cuts are zero. A family exists since each entry of a
+redundant block can be cancelled by the others. Write $\tau$ for
+the fewest such relations. Their partial sums give width at most
+$\tau$, whatever the order.
+\end{panel}
+\takeaway{The cut tests the loss. The exterior product tests the rank. How small can the cut be for single rows?}
+
+\plate{4}{SIX BINARY ROWS}{A row can have a partner without being a copy}
+{From here on each block is one nonzero row. Use a binary basis $a,b,c,z$ and pair each of $a,b,c$ with its translate by $z$.}
+\begin{panel}
+\sub{Read the two relations downwards}{exact example}
+Take the six rows printed at the top. A filled mark selects a row
+with coefficient one. Each pair sums to $z$, so selecting any
+two pairs gives zero.
+\begin{fig}
+\listrows
+\foreach \x/\l in {2.84/{(1,0)},6.24/{(0,1)},9.64/{(1,1)}}{
+ \draw[secondary] (\x-1.34,2.06)--(\x+1.34,2.06);
+ \node at (\x,1.33) {$\l$};}
+\node at (6.24,.44) {columns of coefficients};
+\end{fig}
+\captionline{The two relations $f,g$ are independent. The six
+rows span dimension four, so the relation space has dimension
+two. Its three nonzero elements are $f,g,f+g$.}
+\gap
+Every row appears somewhere, yet every nonzero relation misses
+one pair. Thus $\tau=2$. Deleting both members of a pair loses
+one of the directions $a,b,c$. No row can be left out of a
+purchase that must survive one more loss.
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow the partial sums}{exact example}
+Here are the sums after each row in the displayed order.
+The height of each bar below them is the dimension of the span
+of those two sums.
+\begin{fig}
+\node at (.62,4.78) {cut};
+\node[blue] at (.62,3.96) {$f$};
+\node[red] at (.62,3.11) {$g$};
+\foreach \i/\f/\g/\h in {0/0/0/0,1/a/0/1,2/z/0/1,3/z/b/2,4/z/z/1,5/{z+c}/{z+c}/1,6/0/0/0}{
+ \node at (2+1.5*\i,4.78) {$\i$};
+ \node[blue] at (2+1.5*\i,3.96) {$\f$};
+ \node[red] at (2+1.5*\i,3.11) {$\g$};
+ \ifnum\h>0\draw[blue,fill=blue!10] (1.7+1.5*\i,.56) rectangle ++(.6,.77*\h);\fi}
+\draw[secondary] (1.55,.56)--(11.45,.56);
+\foreach \j in {1,2}\node at (.62,.56+.77*\j) {$\j$};
+\draw[red,dashed,thick] (5.83,2.74) rectangle (7.17,4.32);
+\end{fig}
+\captionline{At cut 3 the sums are $z$ and $b$, independent.
+After the fourth row they agree. After the sixth both are zero.}
+\gap
+This path uses width two. To prove two is necessary, we must
+exclude \emph{every} path of width one. Another ordering might
+help. And the local rule allows more moves than updating one
+running sum.
+\end{panel}
+\takeaway{No single binary relation covers all six rows. Does that rule out width one?}
+
+\plate{5}{STITCHING THE STEPS}{When does a narrow path give a small family?}
+{Let $w$ be the least width for this order. Start with a path attaining $w$. Each step has spaces $A,W,C$ with $W=\spn{v}$.}
+\begin{panel}
+\sub{Hide one degree of freedom}{visual proof}
+The triple space $E=\{(a,u,c)\in A\oplus W\oplus C:a+u=c\}$
+projects onto all three spaces by plate 2. Its dimension is at
+most $w+1$ since $a,u$ determine $c$, and $c,u$ determine $a$.
+\begin{fig}
+\node at (6,4.91) {if $\dim E=w+1$};
+\node at (2.02,3.52) {$a$};
+\node at (6,3.52) {$\phi(a)v$};
+\node at (9.98,3.52) {$a+\phi(a)v$};
+\draw[solidline,->] (2.61,3.52)--(4.74,3.52);
+\draw[solidline,->] (7.18,3.52)--(8.45,3.52);
+\node at (2.02,2.45) {$A$}; \node at (6,2.45) {$W$};
+\node at (9.98,2.45) {$C=A$};
+\node at (6,1.1) {$\phi\ne0,\qquad 1+\phi(v)\ne0$};
+\end{fig}
+\captionline{In the equality case all pairs $(a,u)$ and $(c,u)$
+occur. Taking $u=0$ gives $A=C$, and $a=0$ gives $W\subseteq A$.}
+\gap
+Use a linear functional $\phi$ as displayed. The last map is
+injective since only multiples of $v$ could vanish and $v$ maps
+to $(1+\phi(v))v$. For $w\ge2$ choose $\phi$ killing $v$.
+For $w=1$ choose $\phi(v)$ outside $\{0,-1\}$ if possible.
+Whenever this choice exists, the displayed triples span a
+$w$-dimensional space projecting onto all three spaces.
+\end{panel}\hfill
+\begin{panel}
+\sub{Match the shared values}{visual proof}
+If $\dim E\le w$, use E directly. Thus, apart from $q=2,w=1$,
+at each step we can map a common domain $\F_q^w$ linearly to
+triples, onto each coordinate.
+\begin{fig}
+\foreach \x/\l in {2.25/{\text{step }i},9.75/{\text{step }i+1}}{
+ \node at (\x,4.64) {$\l$};
+ \node[blue] at (\x,3.57) {$\F_q^w$};}
+\node at (6,1.03) {$U_i$};
+\draw[solidline,->] (2.69,3.19)--(5.52,1.31);
+\draw[solidline,->] (9.31,3.19)--(6.48,1.31);
+\draw[highlight,->] (3.03,3.57)--(8.97,3.57);
+\node[red] at (6,4.06) {change basis};
+\end{fig}
+\captionline{Match the two maps onto $U_i$. Send a basis of the
+first kernel to one of the second and match lifts of the same
+basis of $U_i$. The resulting change of basis is invertible.}
+\gap
+Precompose the next triple by that change. Proceed left to right.
+Now each basis vector traces a path of sums starting and ending
+at zero. Its block entries form a relation. All $w$ relations
+together span each block in projection. In the binary width-one
+case the same argument always works with two relations.
+\end{panel}
+\takeaway{Usually $w=\tau$. The only possible loss is $w=1$, $\tau=2$ over the binary field, since $\dim E\le2$ there.}
+
+\plate{6}{THE DUAL POINTS}{Why must every direction occur twice?}
+{Take a robust spanning list of $l$ single rows $v_i$. Its relation space $R=\{f:\sum_i f_i v_i=0\}$ has dimension $s=l-r$.}
+\begin{panel}
+\sub{A coordinate becomes a point}{visual proof}
+Each coordinate functional $p_i:f\mapsto f_i$ on $R$ is nonzero
+by redundancy. Regard proportional functionals as one projective
+point of $R^*$. The resulting points span $R^*$ because the
+coordinates separate relations.
+\begin{fig}
+\listrows
+\foreach \x/\l in {2.84/{[1,0]},6.24/{[0,1]},9.64/{[1,1]}}{
+ \draw[secondary,->] (\x,2.03)--(\x,1.42);
+ \node at (\x,.91) {$\l$};}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+In the basis $f,g$ of plate 4 the six columns give three projective
+points. The paired rows in the original space are distinct.}
+\gap
+A subspace $H\subseteq R$ covers all positions exactly when
+none of the $p_i$ vanish on H. Its annihilator $H^\perp$ in $R^*$
+then avoids every marked point. Conversely every avoiding subspace
+arises this way. Thus $\tau$ is the least avoiding codimension.
+\end{panel}\hfill
+\begin{panel}
+\sub{Use minimality only here}{visual proof}
+Suppose no selected row can be removed while preserving robustness
+and full span. Removing $i$ alone keeps rank. So some further
+deletion $j$ must destroy it.
+\begin{fig}
+\node at (2.42,4.61) {if rank survives};
+\node at (9.17,4.61) {if rank falls};
+\draw[axis] (1.23,1.18)--(4.61,1.18) node[right] {$f_i$};
+\draw[axis] (1.23,1.18)--(1.23,3.97) node[left] {$f_j$};
+\draw[axis] (7.32,1.18)--(10.7,1.18) node[right] {$f_i$};
+\draw[axis] (7.32,1.18)--(7.32,3.97) node[left] {$f_j$};
+\foreach \x in {0,1,2}\foreach \y in {0,1,2}
+ \fill[blue] (1.23+1.22*\x,1.18+1.06*\y) circle(2.6pt);
+\foreach \x in {0,1,2}
+ \fill[red] (7.32+1.22*\x,1.18+1.06*\x) circle(2.6pt);
+\node at (2.85,.54) {all pairs};
+\node at (8.94,.54) {dependent};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Possible coefficient pairs at $q=3$. The right panel shows one
+of the two possible nonzero slopes.}
+\gap
+All pairs occur exactly if the remaining rows span, since they
+must cancel any prescribed combination of $v_i,v_j$. So the
+rank drop forces $p_i,p_j$ to be dependent. Each is nonzero.
+They give the same projective point.
+\end{panel}
+\takeaway{If there are $L$ distinct dual points, minimality gives $l\ge2L$. How small can $L$ be?}
+
+\plate{7}{PROJECTION}{Forget a missing point}
+{If a line joining two marked points has an unmarked point $X$, project the entire configuration to the quotient by $X$.}
+\begin{panel}
+\sub{Six points collapse to three}{exact example}
+In $\F_2^3$ label each vector by its nonzero coordinates.
+The six marks span the space. Take the missing point $X=123$.
+\gap
+{\centering\begin{tikzpicture}[scale=.81,>=Stealth,line cap=round]
+\missing
+\end{tikzpicture}\par}
+\gap
+\captionline{Only marked positions and the open centre represent
+points. The three midpoints form the circular line. Along the
+three lines through the centre, paired vectors add to $123$.}
+\gap
+In the quotient $1=23$, $2=13$, $3=12$. These are all three
+directions of a binary plane of vector dimension two.
+The centre itself was unmarked, so no mark was lost to zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{Subtract dimension from point count}{visual proof}
+Each projection lowers the dimension by one and merges at least
+two points. The remaining points still span. An avoiding subspace
+downstairs lifts to one upstairs of the same codimension.
+\begin{fig}
+\node at (2.29,4.75) {points};
+\node at (6,4.75) {dimension};
+\node at (9.77,4.75) {least codimension};
+\foreach \x/\a/\b in {2.29/L/{\le L-1},6/s/{s-1},9.77/\tau/{\ge\tau}}{
+ \node at (\x,3.62) {$\a$};
+ \draw[solidline,->] (\x,3.08)--(\x,2.14);
+ \node at (\x,1.59) {$\b$};}
+\node at (6,.53) {one projection};
+\end{fig}
+\captionline{Thus point count minus dimension cannot increase.
+The least avoiding codimension cannot decrease.}
+\gap
+Continue until every joining line is full. The union of the
+remaining directions with zero is closed under addition, so
+it fills the span. In final dimension $j$ only zero avoids all
+points. Hence $j\ge\tau$. Write $N_j=(q^j-1)/(q-1)$.
+We have $L-s\ge N_j-j\ge N_\tau-\tau$.
+\end{panel}
+\takeaway{Since $s\ge\tau$, the original rank satisfies $r=l-s\ge2L-s\ge2N_\tau-\tau$.}
+
+\plate{8}{THE REVERSE CONSTRUCTION}{Can every point have exactly one partner?}
+{For any $d\ge1$, write down every projective direction in $\F_q^d$ twice. Use one representative $p_i$ twice for each pair.}
+\begin{panel}
+\sub{Make the relations first}{visual proof}
+In $\F_q^{2N_d}$ prescribe the relation space
+\[
+       R_0=\{(f(p_i))_i:f\in(\F_q^d)^*\}.
+\]
+This has dimension $d$ because the points span. Take the images
+of the coordinate vectors in the quotient by $R_0$ as our rows.
+\begin{fig}
+\node at (6,4.98) {two copies of every binary direction};
+\foreach \x/\v in {1.15/{10},2.85/{10},4.83/{01},6.53/{01},8.51/{11},10.21/{11}}{
+ \node at (\x,4.08) {$\v$};}
+\foreach \x in {2,5.68,9.36}
+ \draw[secondary] (\x-1.47,3.55)--++(2.94,0);
+\node at (5.68,2.71) {$\dim R_0=2$};
+\node at (5.68,1.89) {$6-2=4$};
+\node at (5.68,.91) {rank of the six rows};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $q=d=2$ this prescribes exactly the two-dimensional relation
+space of plate 4. The quotient gives the same rows up to a change
+of basis.}
+\gap
+No coordinate vector belongs to $R_0$ because the two entries of
+a pair always agree. The rows are nonzero. Every position occurs
+in a relation, so the list is robust.
+\end{panel}\hfill
+\begin{panel}
+\sub{Force the entire purchase}{visual proof}
+Removing a pair loses rank by plate 6. Buying any proper subset
+leaves at least one pair incomplete. A further loss can remove
+the other member if necessary. All $2N_d$ rows are compulsory.
+\begin{fig}
+\node at (6.06,4.92) {binary thresholds};
+\foreach \x/\l in {1.05/d,4.01/{N_d},7.03/{2N_d},10.24/{2N_d-d}}
+ \node at (\x,4.02) {$\l$};
+\draw[secondary] (.57,3.58)--(11.47,3.58);
+\foreach \y/\d/\n/\m/\r in {2.97/1/1/2/1,2.08/2/3/6/4,1.19/3/7/14/11}{
+ \node at (1.05,\y) {$\d$};\node at (4.01,\y) {$\n$};
+ \node at (7.03,\y) {$\m$};\node[blue] at (10.24,\y) {$\r$};}
+\draw[highlight] (.57,1.7) rectangle (11.47,2.46);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The last column is the rank. The middle row is the six-row
+example, where one extra check remains.}
+\gap
+The dual points fill the space, so $\tau=d$. Plate 5 forces
+$w=d$ except possibly at $q=d=2$. To reach a higher rank, add
+two copies of each new independent basis vector. These pairs
+are compulsory too. Projecting any path back preserves equal
+sums and drops the new steps, since a zero block forces equal cuts.
+\end{panel}
+\takeaway{Projection cannot raise width. It remains to rule out a width-one path on the six binary rows.}
+
+\plate{9}{THE BINARY EXCEPTION}{Where could the first pause be?}
+{Assume width one. Write $u_i$ for the unique nonzero vector of the cut, or zero for an empty cut. Let $v_i$ be row $i$, from cut $i-1$ to $i$.}
+\begin{panel}
+\sub{There are only two moves}{visual proof}
+If the incoming vector and the row are distinct and nonzero,
+the outgoing direction must be the third one in their binary plane.
+If they agree, the path can return to zero or pause.
+\begin{fig}
+\node at (2.86,4.93) {add};
+\node at (9.08,4.93) {pause};
+\draw[solidline] (.85,2.84)--(4.87,2.84);
+\foreach \x/\l in {.85/{u_{i-1}},2.86/{v_i},4.87/{u_i}}
+ {\fill[blue] (\x,2.84) circle(2.55pt);
+ \node[above=4pt] at (\x,2.84) {$\l$};}
+\fill[red] (9.08,2.84) circle(3pt);
+\node[above=4pt] at (9.08,2.84) {$u_{i-1}=v_i=u_i$};
+\node at (2.86,1.49) {$u_i=u_{i-1}+v_i$};
+\node at (9.08,1.49) {sum would be zero};
+\end{fig}
+\captionline{The left drawing is the three-point binary line.
+Addition also applies when the incoming cut is zero, because the
+new cut must then equal the row direction.}
+\gap
+Three copies of a single binary row really can pause on the
+second copy, then close at zero. There is no relation using
+all three. So we must use something special about the six rows.
+\end{panel}\hfill
+\begin{panel}
+\sub{The first pause would follow the last}{visual proof}
+Every nonzero relation on the six rows has weight four.
+With no pause all six would sum to zero, which is impossible.
+At the first pause $i$, the preceding sum is $u_{i-1}=v_i$.
+After the last pause $j$, the remaining rows must cancel $u_j=v_j$.
+The prefix through $i$ and the suffix from $j$ both sum to zero.
+\begin{fig}
+\foreach \i in {1,...,6}
+ \node at (.36+1.61*\i,2.75) {$\i$};
+\foreach \i in {1,...,4}
+ \fill[blue] (.36+1.61*\i,3.56) circle(2.6pt);
+\foreach \i in {3,...,6}
+ \fill[red] (.26+1.61*\i,1.84) rectangle ++(.2,.2);
+\node[blue] at (4.36,4.39) {four positions from the left};
+\node[red] at (7.61,1.08) {four positions from the right};
+\end{fig}
+\captionline{The prefix needs four positions, so $i\ge4$.
+The suffix needs four, so $j\le3$. Yet $i\le j$ in any ordering.}
+\gap
+Thus the binary example also forces width two. For a given rank
+$r>0$, take the largest $d$ with $2N_d-d\le r$ on plate 8.
+For the upper bound, drop dispensable rows from an optimum at
+no added cost. Plates 3 and 7 give width at most $d$.
+\end{panel}
+\takeaway{For single rows the sharp width cap is $\max\{d\ge1:2(q^d-1)/(q-1)-d\le r\}$, in every order.}
+\end{document}
