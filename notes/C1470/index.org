@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1470
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis, 2026-12-12. Papers are towns. Objects and questions travel across the map. Continue the exported atlas in a sub-agent.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d34-36a5-74d5-b8e2-534daad09a06
+:ADDED: [2026-12-12 Sat 19:21]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 19:21]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1470 — Portfolio atlas — trace mathematical objects and questions as journeys between papers
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d34-36a5-74d5-b8e2-534ce4bcc5ad
+:ADDED: [2026-12-12 Sat 19:21]
+:END:
+
+Tavis, 12 December 2026. Papers are the towns on the map. Objects and
+questions are journeys across it. Continue from 247ea613f (mirror 826c180).
+See the [[file:../C1469/editorial-brief.org][portfolio brief]] and [[file:../visual-proof-design.md][visual design guidance]].
+Keep the existing geography and the Papers view as the reader's bearings.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d34-36a5-74d5-b8e2-534b2626a450
+:ADDED: [2026-12-12 Sat 19:21]
+:END:
+
+Own notes/C1470/, notes/main/visual-guide-sources/summary/atlas/,
+papers/summary/atlas/ and papers/summary/docs/ only. Deliver a working
+local preview in the interactive and printable editions. Keep the public
+mirror at its current export pending review. Coordinate shared files with
+the parent. No publication, new dependencies or site architecture needed.
+
+* TODO Make the route itself the focus of every object and question view
+:PROPERTIES:
+:ID: org:01a26d34-36a5-74d5-b8e2-534a7a82764b
+:ADDED: [2026-12-12 Sat 19:21]
+:END:
+
+Let the reader see where each journey starts, how to follow it and
+what changes at each stop. Use existing paper locations and links. Make
+the mathematical reason for each crossing explicit. Distinguish an object
+reappearing from a shared method, an application or an open question.
+Avoid inventing chronological or logical dependence. Keep unrelated marks
+quiet and current paper titles and individual headlines accessible.
+
+Check route geometry and interaction in Firefox at desktop and phone
+widths, links, keyboard navigation, correspondence with print, and the
+atlas and summary checks. Record preview paths, evidence and any issues.
+Leave the card open for review.
