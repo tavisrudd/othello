@@ -99,10 +99,9 @@ one public bit. At two replacements the 14-bit designs reach
 at most 25 after the message. The 13-bit pair-optimal witness
 reaches 26. The [[file:../C1515/transport.org][same frontier handles a transmission flip]]
 after clean acquisition. [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
-has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Keep [[file:../C1538/index.org][adaptive readings]] separate.
+has a [[file:../C1480/2026-12-13-balanced-export.org][verified local export]]. Keep [[file:../C1538/index.org][adaptive readings]] separate.
 
-1. A · [[file:../C1540/index.org][C1540 eviction feedback]]
-   and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
+1. A · [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
 2. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
    decision distinguishes the propositions.
 3. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
@@ -112,9 +111,11 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Resume [[file:../C1540/index.org][C1540]] with the [[file:../C1534/ml.org][cache receipt model]]. Hold the report budget
-fixed and vary when the planner learns the outcome. Follow with
-[[file:../C1547/index.org][C1547]] on shared prediction errors. The [[file:../C1515/index.org][balanced-trace-decoding]]
+Resume [[file:../C1547/index.org][C1547]] on shared prediction errors. In [[file:../C1540/receipt.org][C1540]] recording only
+whether the command was timely can raise the reoptimized miss rate
+from 7/24 to 11/30 while every fixed policy retains its physical
+rate. See [[file:../C1540/opus.org][the constructed demo]] and [[file:../C1540/comparison.org][comparison limits]] before
+using that claim. The [[file:../C1515/index.org][balanced-trace-decoding]]
 manuscript and [[file:../../papers/balanced-trace-decoding/visual_proof/matchings.pdf][thirteen-plate guide]] passed [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][independent review]].
 For the four earlier exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
 [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]], [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and

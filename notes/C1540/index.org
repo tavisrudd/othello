@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1540
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested follow-up cards and reciprocal references for C1534 private reports and receipt timing.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 14:21]
   Note: Compare receipt visibility, deadline timing and actuation with the same report alphabet and privacy cost.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 14:27]
+  Note: Verified exact flag threshold, matched 3/40 miss increase, literature comparison and private Opus handoff. No deployment claim.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private research in notes/C1540/. Start with [[file:../C1534/ml.org][the reviewe
 and [[file:../C1534/programme.org][the portfolio comparison]]. No manuscript, implementation
 or release changes. Establish priority before any novelty claim.
 
-* TODO Determine when learning from a cache miss rewards a worse eviction
+* DONE Determine when learning from a cache miss rewards a worse eviction
 :PROPERTIES:
 :ID: org:01a270b8-c774-7406-b4ca-589ef3300881
 :ADDED: [2026-12-13 Sun 11:44]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 14:27] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 For three possible compulsory labels, choose a private report
@@ -87,3 +96,36 @@ ridge-width transfers with their own source cards.
 :END:
 
 - [[file:../C1547/index.org][C1547 · Robustness to wrong hints]]
+
+* Result · 13 December 2026
+:PROPERTIES:
+:ID: org:01a2714d-be16-7689-8a8f-b0c543afaa97
+:ADDED: [2026-12-13 Sun 14:27]
+:END:
+
+1. [[file:receipt.org][Threshold and matched physical experiment]] · At privacy factor two
+   a high-risk sensor choice is strictly optimal somewhere exactly
+   when the observed information gap exceeds the two sensors'
+   prior entropy difference. Revealing an independent deadline
+   flag after the command can raise the miss probability of the
+   reoptimized policy by 3/40. It changes no fixed policy's miss
+   probability. Revealing the true request eliminates the incentive.
+2. [[file:comparison.org][Positive comparison]] · Four partial primary reads. The staircase
+   theorem already applies to the optimized report objective.
+   The report-only mutual information optimum is known. Keep the
+   observation boundary, price switches and matched intervention
+   as the specific calculations. No priority conclusion.
+3. [[file:opus.org][Opus handoff]] · Constructed five-slot example. Price 1/4 for the
+   ending reveal and log(27/16) for the deadline flag. Measure
+   observation access before using either as a deployment claim.
+   No software changes.
+
+Fresh Astra mathematical report on 822891492 · Accept with minor
+clarification. Confirmed the posterior reduction, switch order,
+kernel signs, numerical margins, strict information increase and
+limiting cases. Distinguished the reliability arguments, continuous
+endpoint and erasure factor. Directed follow-up verified the strict
+C to B change at the same price and both rates at e88f28f4b.
+Clarified that report availability stays fixed and the report is
+redrawn for a different sensor. See the [[file:receipt.org::*Mystery ledger · ej and tt][information identity and remaining deployment gate]]. The observations were sought directly.
+No incidental lead for the [[file:../main/discovery-track.org][lane log]].
