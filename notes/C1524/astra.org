@@ -1,0 +1,144 @@
+#+title: C1524 · Astra referee report · 13 December 2026
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb8d347b29d
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+I recommend acceptance of the private mathematical result with minor
+clarifications. I read both submissions in full at
+=7aff94e0d7f0046963f32455cbcdc5853db104ee=, =projection.org= lines 1–136
+and =bandit.org= lines 1–78. I consulted two external papers in part,
+zero at full text. This review addresses the proofs and the specified
+comparison. It makes no priority judgment.
+
+The first note uses an inverse covariance comparison to fit inclusion
+rates by half a log-odds correction. For box constraints, a scalar shift
+and clipping solve the surrogate problem. The second note shows how
+accurately to solve that problem to meet the bandit projection contract.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb7437cb968
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+The useful feature is uniform halving of the dual gap even near a face
+of the hypersimplex. The initial gap and the cost of accurate log odds
+can still depend on the input. For a singleton box the gap is full-law
+KL in the target-to-current direction. With a genuine interval it also
+contains a nonnegative linear residual. The substitution concerns one
+projection under the stated input promise. Regret, total cost of the
+bandit algorithm and floating-point performance lie outside this review.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb6f0c88fea
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+1. On the zero-sum space, subtracting the variance-weighted constant
+   minimizes the D norm without changing the covariance form. Hence the
+   cited spectral bounds yield M ≤ C ≤ 2M. Inverting on this space gives
+   the stated Bregman inequalities, since the constant component of
+   D⁻¹h disappears against h. Polyhedral normals split into a box normal
+   and a constant even when the feasible slice has no relative interior
+   in the sum hyperplane. This handles fixed coordinates and endpoint sums.
+2. The factor two survives conjugation in the required direction. At
+   w=(v+v*)/2 the majorant uses R_φ(v*−v)/2, at most R_F(v*−v)/2.
+   Convexity of g gives the other half of the bound. At the computed w
+   the surrogate gradient is z, while −z belongs to ∂g(w) by the clipping
+   signs. This proves the gap estimate without assuming z is the new
+   marginal vector. A root interval creates no ambiguity in this argument.
+3. For fixed c the scalar-dual expression is strictly convex in w after
+   adding g. Its minimized value has slope (Σz_i−m)/2, so the proposed
+   final bracket costs at most ξ in objective value. A uniform nδ/2
+   error in the joint surrogate costs at most nδ when comparing the
+   chosen and optimal points. This argument still works if the perturbed
+   marginals fail to sum to m. The proposed ξ and δ give total additive
+   error τ/4 per step. The geometric sum is at most τ/2.
+4. Jensen gives Δ₀≤T. At any iterate with Δ≤T the Jensen bound and
+   G(v)−G(0)≤T give ‖v‖₁≤2nT/(1−λ)≤4nT. Thus the unrestricted procedure
+   returns a point in the source's prescribed ball. Identity (72) and
+   the variation bound give coordinate error at most ε_p/(2B), within
+   both margins of the relaxed box. The worst discrepancy is bounded
+   above by ε_p/2+τ≤ε_p for every feasible comparator, including laws
+   outside the exponential family. This meets Lemma 8, (65) and (66).
+5. For the width estimate, m e_m/e_{m−1} on the n−1 remaining indices
+   is a weighted average of sums of n−m weights. Its extrema give the
+   stated logit bound also for m=1 and m=n−1. Together with the spread
+   bound, the bracket requires O(log(nT/η)) halvings. The product tree
+   computes e_m and reverse differentiation gives all w_i ∂_i e_m/e_m
+   for positive weights w at constant-factor arithmetic overhead.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb59283a66a
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+The separation of the general solver from the bandit tolerances works
+well. Keep the explicit distinction between z and the returned marginals.
+It would help to define Δ immediately after G and introduce the general
+gap identity there. It explains why singleton targets simplify and why
+the box argument later needs control of ‖v‖₁.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb4731ffbf7
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+I found no blocking error in the stated model. The distinction between
+an ideal root and finite bisection is essential. Only the latter gives
+the stated implementable guarantee for general boxes. Preserve the
+qualification that certified logit errors alone do not cover arithmetic
+errors in the updates.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb3dce3ab09
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+1. Put the zero-step case before the logarithmic iteration formula in
+   =projection.org= lines 124–126 to avoid evaluating log(0). A computable
+   upper bound for Δ₀ suffices in the formula.
+2. Give the combined cost in =bandit.org= lines 50–56. With L=log(nT/η)
+   and P(n) the marginal circuit cost, it is O(P(n)L+nL²) under the
+   source's unit charges for exp, log and comparisons. Reusing the
+   circuit and vectors between passes gives polynomial space independent
+   of T. Specify fast multiplication over the allowed real operations
+   if claiming a uniform implementation. An FFT using arbitrary exact
+   roots of unity would require explaining access to those constants.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb26ffaaf72
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+Accept with minor revisions for the stated private scope. The proof
+isolates the imported spectral and projection results, and the proposed
+iteration meets both output conditions. The comments above clarify
+implementation and presentation without changing a bound or hypothesis.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a2700f-749b-70e9-aa11-1bb1dc78184c
+:ADDED: [2026-12-13 Sun 08:39]
+:END:
+
+Both entries are cached preprints. I used the local pdftotext extractions.
+Line numbers below refer to those files. PDF hashes matched the manifest.
+
+- Cesari and Colomboni, =arXiv:2607.13990= v2, depth =partial=.
+  Lines 1–10, 98–137 and 179–189, including definitions, Theorem 1.1
+  and (3). I used the spectral result as an input.
+  SHA-256 =57523161dbc548330baef2d4c8523bea4a1526c56d4c5e785be2d664bfc91009=.
+- Bacchiocchi, Cesari and Colomboni, =arXiv:2608.12231= v3, depth =partial=.
+  Lines 1–6, 808–882, 1166–1179, 3017–3114 and 3180–3412, including
+  Algorithm 1, footnote 8 and Appendix D.1 through the discrepancy
+  estimate in Lemma 8. I checked the projection contract and constants.
+  SHA-256 =9c1caa493d99fc214e56e4dbef752f723cff4655c8a1cd8f90e2d64c3b058222=.
