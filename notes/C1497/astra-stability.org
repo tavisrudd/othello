@@ -1,0 +1,146 @@
+#+title: C1497 · Astra referee report on recovery from noisy values
+#+date: 2026-12-13
+
+Private cold read of stability.org at 03b01855d. I checked the relevant
+fixed recovery argument in proof.org and the lower bound in adaptive.org
+and log-grid.org at the same revision. I formed the verdict before
+consulting brief.org. No earlier referee report informed this read.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-3002ba1d1f45
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+I infer an audience in approximation theory and numerical analysis.
+Can one recover a positive Stieltjes transform throughout a known gap
+interval at the sharp leading sample count if each value has adversarial
+relative error? Yes. A moving block on a padded geometric grid achieves
+the exact-data leading count R log(1/ε)/π² while requesting only
+log₂ log(P+2)+O(1) extra relative bits beyond integer P target bits.
+The new step within these notes is to compare all residue denominators
+to the central one and exploit cancellation in the numerator. This
+controls sensitivity even as a target approaches a sample.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-3001a93a19f4
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+This connects a minimax sample count to an explicit tolerance for each
+measurement. The earlier panel estimate would charge extra precision
+linear in P. The improvement matters even with exact reconstruction
+arithmetic. The limits on R and ε are joint with arbitrary relative
+rates. The guarantee is simultaneous for one fixed collection of
+readings, since the error estimate holds for every target on every
+admissible transcript. Neither the count obstruction nor the scale
+obstruction transfers automatically to known masses. No conclusion
+about priority, randomized methods or implementation follows here.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-3000393ec7e9
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+1. The kernels are integrable for every positive gap by comparison with
+   the kernel at one. The displayed grid has M points. For a non-grid
+   target the lower cell index runs from zero through ceil(R/h)−1,
+   so all 2q indices exist even in the end cells. At a grid point the
+   direct return avoids the singular expression for the weight.
+2. At z=a_j the principal part of 1/B is 2a_j/((z−a_j)c_j).
+   The half sum and x=−z² give residue −2s_j/c_j in x. Evaluation
+   at −g cancels the extra pole, and decay at infinity leaves exactly
+   the stated partial fractions with the stated signs. On the
+   integration ray W is a cosine, also at zero. Positivity permits
+   integration of the pointwise relative bound even for infinite mass.
+3. The full area is 8 times the odd reciprocal-square sum, hence π².
+   For the two tails the same series acquires factors exp(−kA/2).
+   Dropping 1/k² yields exactly the geometric bound used for K.
+   Its worst subtraction is below 8·0.61/0.63, so K>2. Also D>12
+   gives h<1≤A. The q left-endpoint terms dominate the integral
+   from h through (q+1)h, which covers A. The central integral costs
+   at most 2(log(1+4/h)+1) after division by h. Indeed 1+4/h
+   is below 1+2D≤21+6L≤15(L+1) for L≥2. The remaining slack
+   10−2 log 15−2 is positive. Thus |b|≤ε/4 and |d|≤ε/2.
+4. For either nearest index the unmatched outer point is on the side
+   of the displacement. Its factor decreases, and each symmetric
+   pair decreases by concavity of log tanh(u/4). The successive
+   product ratios cross one at l=q−1. This proves the comparison
+   even at a tie. The kernel ratio contributes max(1,g/s_j), so
+   the weight bound involves max(g,s_j)/|g−s_j|. At the nearest
+   point the resulting expression is exactly 4/(1+exp(−v/2))²
+   as an upper bound, finite down to v approaching zero. Each other
+   pair contributes at most h+1/(r−1/2). Integrating from 1 to q
+   after the first term gives 2+log(2q−1). Thus C and the noise
+   budget ε/2 are valid without assumptions on correlations.
+5. Uniformly in R, 2<K<π² and D comparable to L give q at least
+   L/π² and at most a constant times L log(e+L). Also qh≤A+h.
+   Hence C has both claimed logarithmic bounds, using C≥6 for
+   bounded L. In the joint limit Mh/R=1+O((A+h)/R) tends to one.
+   The ceiling in p costs less than one bit. See the minor comment.
+6. Exact replies remain admissible. A value-only policy with repeats
+   can cache a first exact answer and simulate repeated replies.
+   For consecutive jets the reference branch 1/√g in adaptive.org
+   gives the stronger obstruction. The clockwise contour contributes
+   π times H_α(w), and evenness followed by x=t² gives the claimed
+   positive density. Multiplicity preserves every observed derivative.
+   Padding an early stop preserves the transcript. Sending α to one
+   forces the completed branch potential to exceed or equal
+   arcosh(1/ε) throughout the interval. Integration then requires
+   mπ²≥R arcosh(1/ε). The unrestricted class suffices for this step.
+7. The scaled pair has a common admissible answer at every setting.
+   A common relative ε estimate requires the two acceptance intervals
+   to intersect, equivalent to η≤ε. Thus a uniform request needs
+   p≥log₂(1/ε). This and the count separately constrain uniform Mp.
+   They do not settle minimum extra bits or variable-precision sums.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-2fffe5b62f8d
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+The order from rational reconstruction to approximation, stability
+and cost makes the two error budgets easy to audit. The local block
+argument is self-contained. The exact transcript argument is clearly
+identified as an import. Retain the explicit exclusions for setting
+representation and arithmetic. Near-node cancellation in a formula
+does not by itself certify its floating-point evaluation.
+
+* Major and minor comments
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-2ffe38b839be
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+No major mathematical objection. One minor correction is to specify
+integer P≥1 in the exact overhead sentence. For arbitrary real P the
+overhead is ceil(P+log₂(2C))−P, generally nonintegral. The asymptotic
+statement survives. For clarity one could also say that a consecutive
+derivative costs one scalar reading even at an existing setting.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-2ffdd2c27a19
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+Accept as a private analytic supplement with the minor qualification
+above. The argument establishes the desired stability at sharp leading
+sample count. A journal submission would need an independent comparison
+with prior approximation results and a decision about audience.
+
+* Calibration after the verdict
+:PROPERTIES:
+:ID: org:01a26ea6-a770-7359-b290-2ffc1da5e2b4
+:ADDED: [2026-12-13 Sun 02:05]
+:END:
+
+The separation proposed in brief.org fits this result. It answers the
+reuse question for unrestricted laws. It does not supply a bit cost
+for producing certified individual values from rational masses or for
+reconstructing with rounded settings. Keep it with the approximation
+results pending a positioning decision. The primary known-mass charter
+and the exact-data statement need no expansion.
