@@ -1,0 +1,356 @@
+#+title: C1510 · How many policies should a replacement audit keep? · 13 December 2026
+
+* Decision for ordered-reconstruction
+:PROPERTIES:
+:ID: org:01a27044-62b1-7337-8257-389d27b5bf81
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Keep the three missing signs as the opening. Include one short
+fixed-budget application after the continuous theorem. Its four
+columns make a test the reader can do by hand. The same partition
+proves two different answers. A second question then earns a place
+in a supporting section. How much coordination is needed when one
+setting served many batches? Use the policy mixture below subject to
+independent review. Keep the [[file:../C1527/scale.tex][local probability proof]] in the
+private collection as an independent control. The application needs
+neither fitted weights nor a claim about marginal fitting.
+
+An auditor must choose three of six documents. If possible, retain the
+actual multiplier and sample from the exact original policy. Otherwise
+the fallback must be judged on the distribution of audit lists, not
+only the expected number selected from each collection. Assume known
+positive baseline weights, no surviving evidence about the multiplier
+and no additional samples. The task is randomized reconstruction of
+the law. It cannot identify the list drawn in a past audit. All
+numbers below concern synthetic policies and worst total variation,
+defined as half the sum of absolute differences.
+
+* A common continuous calculation
+:PROPERTIES:
+:ID: org:01a27044-62b1-7337-8257-389cdd65773f
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Write a finite family of lotteries as
+\[
+ P_t(y)=w_y t^{j(y)}/D(t),\qquad
+ D(t)=\sum_{i=0}^r c_i t^i,\quad c_i=\sum_{j(y)=i}w_y .
+\]
+Here the outcome weights are positive, the score is integer and
+shifted to have minimum zero, and \(c_0c_r>0\). Remove unsupported
+columns and handle a single score by using the given law. Allow any
+closed interval of settings in the compactification \(z=t/(1+t)\).
+Use limits at either extreme. Within score i the law is always
+\(w_y/c_i\) when that score is possible. Recording only the score
+cannot increase TV. Using these conditionals to lift a proposed
+score law preserves TV exactly by summing on disjoint fibers. The
+two minimax problems thus agree even against arbitrary output laws.
+
+For m independent signs \(c_i=\binom mi\) with t the positive odds.
+For m documents chosen by products of weights, multiplying each
+weight in collection A by t gives \(c_i=e_i(A)e_{m-i}(B)\) with
+elementary symmetric sums at baseline. The conditional redraw now
+uses two independent fixed-size product laws inside the collections.
+Multiplying every weight in both collections by t would cancel out.
+Restricting the settings to a finite logit range removes the extreme
+point masses used below.
+
+** Exact radius and what transfers
+:PROPERTIES:
+:ID: org:01a27044-62b1-7337-8257-389b0594257f
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+For each nonempty consecutive block B of supported scores let
+\(W(B)=\max_t P_t(j\in B)\). With partitions into consecutive blocks,
+\[
+ R=\max_{\mathcal P}
+       \frac{\sum_{B\in\mathcal P}W(B)-1}{|\mathcal P|}.
+\]
+Necessity follows by adding \(q(B)\ge W(B)-R\). Here is a short
+sufficiency check using the [[file:../C1492/2026-12-13-centers.org][finite ordered theorem]]. On any finite
+ordered grid each column is unimodal. Its log derivative in log t
+is \(i-E_t j\), and the derivative of that mean is the variance.
+Along an increasing path the union of the column heights has area
+one plus the sum of successive TV distances, since no height can
+return after leaving. The likelihood ratio of later to earlier
+settings increases in i. Thus the latest maximizing row in each
+column with positive maximum moves only forward, also at the limiting
+rows by cross multiplication. Assign zero columns consistently.
+Each used row wins a consecutive block. Union area is at most one
+plus R times the number of used rows, hence also the path length in
+vertices. The finite theorem supplies a grid decoder of risk at most
+R. A convergent subsequence on successively finer nested grids gives
+a decoder on the whole interval by continuity and compactness.
+
+For an attaining table the [[file:../C1492/2026-12-13-binomial.org::*A finite envelope][parent envelope]] also applies.
+After substituting z, the common denominator is
+\(\sum c_i z^i(1-z)^{r-i}>0\) on the closed unit interval.
+The rows are Lipschitz. Replace the binomial mode i/m by the
+solution of \(E_t j=i\) with endpoint modes for 0 and r. Positive
+column excess requires a declining column. Every block maximum lies
+between the extreme column modes after clipping, by the signs of
+the individual derivatives. This supplies the ordered eligibility
+test in the envelope. Distinct prefixes differ by a nonconstant
+proper block mass, since a polynomial identity with a constant
+fraction of D would force that fraction to equal both zero and one.
+Stationary points of a proper block with polynomial numerator G
+satisfy \(G'D-GD'=0\) in t. Check endpoints too. Thus for algebraic
+data the same finite root comparisons and sums of heights at switches
+work. On the artificial terminal segment the rows are simply scaled
+as before. There is no transfer here of the [[file:../C1492/2026-12-13-bits.org][binomial bit bound]].
+With s supported scores, scanning all starts and block counts takes
+\(O(s^3)\) arithmetic and comparison operations given the maxima.
+Coefficient preparation, exact algebraic comparisons and replay are
+separate costs.
+
+* The same three-block certificate
+:PROPERTIES:
+:ID: org:01a27044-62b1-7337-8257-389a5bc49f5e
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Use all positive tilts and their limiting laws. In both examples
+the partition is \(\{0\},\{1,2\},\{3\}\). The outer maxima are one.
+With \(D=1+a t+a t^2+t^3\) the middle block peaks at t=1 because
+\(1+t^3\ge t+t^2\). Thus the witness settings are zero, one and
+infinity. The lower bound on risk is \((1+a/(1+a))/3\).
+
+- [[file:../C1492/2026-12-13-centers.org::*Three lost polarities require a dependent reconstruction][Three signs]]. Here a=3. Risk 7/12, attaining table (5,1,1,5)/12.
+- [[file:../C1527/recovery.tex][Three documents]] from weights (1/2,1,2 | 1,1,1).
+  The four coefficients are (1,21/2,21/2,1). Risk 44/69,
+  attaining table (50,19,19,50)/138. There are twenty possible
+  lists. The conditional redraw is essential for the unequal weights.
+
+To verify the second upper bound throughout the continuum use reversal
+to take \(t\le1\). If \(P_0=1/D\ge25/69\) we are done. Otherwise
+\(t>1/8\) since \(P_0(1/8)=512/1269\). Up to \(1/4\) the first
+two columns contribute at least \(64/275+19/138>25/69\), since
+\(P_1/P_0>21/16\). From \(1/4\) to 1 the mean is at most 3/2,
+so \(P_1\ge P_2\ge42/275>19/138\). Both outer columns fit and sum
+to at least 2/23. This gives overlap at least 25/69 throughout.
+The partition alone would not certify a proposed decoder.
+
+** A control that ties the optimum
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f96de0513cb5
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+The four entries also equal the mixture of the three witness laws
+with masses (22,19,22)/63. For example each middle entry receives
+\((19/63)(21/46)=19/138\). The conditionals lift the equality to
+all twenty triples. Thus even a system offering only whole policies
+can attain the optimum if it can randomize once and use the two
+deterministic extreme lists. This identity is specific to this
+example. Arbitrary witnesses need not be mixing policies.
+
+Compare the best single original setting. Its worst overlap is at
+most \(1/23\) by the two endpoints and monotonicity. At t=1 every
+count has mass at least \(1/23\), so some cell supplies that overlap
+against every row after lifting. For any replacement product weights the geometric
+mean over the twenty list probabilities equals that over the two
+extreme lists since each item occurs ten times. It cannot exceed
+\(1/20\), attained in worst overlap by uniform lists. Hence even
+changing all six weights cannot compete with the mixture.
+
+* One common multiplier across N independent batches
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f96c4add5591
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+The setting is identical in every batch. The decision concerns the
+joint law of all N lists. Conditional on total score the multiplier
+again cancels. The polynomial is \(D^N\), leaving at most \(rN+1\)
+columns instead of \(20^N\) outcomes in the example. The
+[[file:../C1527/scale.tex][six-document scaling calculation]] establishes worst optimal overlap
+of order \(\sqrt{\log N/N}\). The following separate argument gives
+that order for any fixed D as above with \(r>0\) and identifies how
+many choices of a shared policy suffice. It does not give the
+[[file:../C1492/2026-12-13-wide.org][binomial leading constant]].
+
+** How many independent components are necessary?
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f96b037917ab
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Put \(a_N=\sqrt{\log N/N}\). The best worst overlap among all
+reconstructions is \(\Theta(a_N)\). To achieve at least a fixed
+positive multiple of \(a_N\) by mixing laws independent across
+batches requires \(\Omega(1/a_N)\) components. Allow the factors
+in any component to differ across batches and to be arbitrary
+lotteries within each batch. Conversely \(O(1/a_N)\) ordinary
+shared settings suffice. Constants may depend on the fixed family.
+
+Indeed, the true total mean runs continuously from zero to rN.
+Take centers in its middle half spaced by \(5w\) for
+\(w=2r\sqrt{N\log N}\). There are order \(1/a_N\) centers.
+Around each corresponding true mean the total lies within w
+except with probability at most \(2N^{-8}\) by Hoeffding's
+inequality for N independent scores in [0,r]. The windows are
+disjoint, so any proposed law gives some window mass \(O(a_N)\).
+This and the outside tail bound the overlap there. Moreover each
+independent component has its own mean within \(2w\) of at most
+one center. With fewer components than centers some window lies
+at least w from every component mean. The same tail estimate
+gives overlap at most \(4N^{-8}\) there, regardless of the mixing
+weights. This lower bound counts components, not bits of entropy.
+
+** A discrete policy choice achieves the rate
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f96ae864e32d
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Take \(H\) of order \(\sqrt{N/\log N}\) with sufficiently large
+constant. Choose uniformly among the \(K=2(H+1)\) entries
+\[
+ s=(i/H)^2,\quad s=(H/i)^2,\qquad 0\le i\le H .
+\]
+Include zero and infinity at i=0. Count 1 twice. Run the selected
+policy independently in every batch. For \(0<t\le1\), round
+\(\sqrt t\) down to the nearest grid value \(\sqrt s\). The
+one-batch likelihood ratio satisfies
+\[
+ E_t[(P_s/P_t)^2]=D(t)D(s^2/t)/D(s)^2\le1+C/H^2 .
+\]
+Indeed subtract \(D(s)^2\) in the numerator. For i<j the combined
+term is
+\[
+ c_i c_j s^{2i}t^{j-i}\big(1-(s/t)^{j-i}\big)^2
+ \le4(j-i)^2 c_i c_j(\sqrt t-\sqrt s)^2 .
+\]
+Use \(1-u^k\le k(1-u)\) on [0,1] and \(D(s)\ge c_0\).
+For larger t reverse the coefficients and use the reciprocal grid.
+Take C large enough for both orders. At a true endpoint choose
+the identical policy.
+
+Write \(L=dP_s^{\otimes N}/dP_t^{\otimes N}\). Independence gives
+\(E_t L^2\le\exp(CN/H^2)=o(H)\) when the grid constant is
+sufficiently large. Under the chosen component
+\(\Pr_s(L>K)\le E_sL/K=E_tL^2/K=o(1)\).
+On \(L\le K\) both the truth and the proposed mixture dominate
+the component divided by K. Thus the overlap is at least
+\((1-o(1))/K\) uniformly in t. The orientation matters. A second
+moment under the component of the reverse ratio would bound the
+wrong tail for this argument.
+
+** Exact replay cost and controls
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f96941172ffc
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+For the six documents use a sharper exponential bound. By the [[file:../C1527/scale.tex][factorization]]
+\(D(z)=\prod_{i=1}^3(1+a_i z)\) with \(a_i>0,\sum a_i=21/2\),
+each factor of the second moment equals
+\(1+a_i(t-s)^2/[t(1+a_i s)^2]\le1+4a_i/H^2\).
+Their product is bounded by \(\exp(42/H^2)\). The constant 42 enters
+in the exponential bound directly. The polynomial is reciprocal.
+For \(N\ge2\) choose \(H=\lceil\sqrt{256N/\lfloor\log_2 N\rfloor}\rceil\)
+by integer comparisons. Then \(\exp(42N/H^2)=o(H)\).
+This conservative constant proves an order result only.
+
+Draw one index by exact uniform integer rejection. For a finite
+positive setting \(a/b\) use six integer weights
+\((a,2a,4a,2b,2b,2b)\). Precompute the twenty triple products
+and cumulative sums. Each integer uses \(O(\log N)\) bits.
+Generate each list by a fresh uniform integer up to that total.
+Rejection from the next power of two takes fewer than two trials
+in expectation. At a limiting setting the list is deterministic.
+Including the index, setup costs polynomial in \(\log N\), and
+streaming N lists takes \(O(N\log N)\) expected bit operations and
+fair bits, with \(O(\log N)\) working bits excluding output.
+This generates the specified mixture exactly. It does not compute
+the optimal finite-N decoder. No need to store all H policies.
+
+Compare at matched joint TV and full-list output.
+
+1. A single product lottery per batch, even with different weights
+   by batch, guarantees at most \(20^{-N}\) overlap by multiplying
+   the two-endpoint geometric-mean bounds. Uniform lists attain it.
+   Repeating the optimal single-batch decoder independently gives
+   overlap at most \((25/69)^N\) by the all-A event.
+2. Exact count optimization starts from \(D^N\). With doubled
+   coefficients a direct expansion by successive multiplications
+   by the fixed cubic takes \(O(N^2)\) small-constant multiply-adds
+   on \(O(N)\)-bit integers. For conditional replay at total j split
+   off one batch with probabilities proportional to
+   \(c_i[z^{j-i}]D^{N-1}\), then recurse on the remaining total.
+   Storing every power costs \(O(N^3)\) bits by this loose bound.
+   Given a count, integer rejection for these splits takes
+   \(O(N^2)\) expected bit work and random bits, followed by the
+   fixed-size within-batch samplers. A draw from the center itself
+   needs its own cost model if its entries are algebraic. A fair
+   comparison must also allow fast product trees and compressed
+   powers. This simple table is just one control.
+3. As a certified finite alternative, use the same grid with H
+   increased to order \(\sqrt N/\varepsilon\) for \(0<\varepsilon<1\).
+   Cauchy--Schwarz bounds distance to a grid law by
+   \(\tfrac12\sqrt{\exp(CN/H^2)-1}\le\varepsilon\)
+   for a sufficiently large constant. The exact rational finite
+   grid center then has continuous risk between the grid optimum
+   and that optimum plus ε. This costs a separate ordered solve on
+   the grid. The much coarser policy mixture above buys an overlap
+   order, not additive ε accuracy.
+
+* Proposed charter and claim gates
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f9681aa7177a
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+Private comparison for =ordered-reconstruction=. No manuscript,
+title approval, guide publication, implementation or timing
+authorization follows. Keep [[file:../C1492/brief.org::*Updated lead after the cost proof][the revised lead]] for a statistics
+and algorithms audience. State the binomial bit theorem before
+using other count laws. For the applied reader, explain why
+sampling independently inside a policy and choosing policies
+independently by batch answer different questions. Preserve the
+score-compression split and keep the detector with unknown intensity
+distinct from conditional reconstruction.
+
+- Evidence map. Use the [[file:../C1492/2026-12-13-centers.org][finite path theorem]], the [[file:../C1492/2026-12-13-binomial.org][continuous envelope]],
+  the [[file:../C1492/2026-12-13-search.org][search]], [[file:../C1492/2026-12-13-rounding.org][rounding]] and [[file:../C1492/2026-12-13-bits.org][bit]] arguments for the parent. The
+  [[file:../C1527/review.org][booklet review]] covers its own version only. The general
+  finite tilt transfer, tied control, policy count bound, discrete
+  replay and cost comparison here need independent review.
+- Calibration. No new external papers read in this pass. Carry
+  [[file:../C1492/comparison.org][the provisional comparisons]] with their own depths and hashes.
+  Apply entries 1, 2 and 3 respectively to the constant observation,
+  interval incidence and the distinction between a two-row crossing
+  and the whole envelope. Entry 5 separates search from block
+  evaluation. Before publication compare mixture size with minimax
+  distribution reconstruction, finite mixtures of independent laws
+  and metric covering. No priority judgment here.
+- Demonstration decision for Opus. Show the single-batch controls
+  on all twenty triples, including the mixture tie. For repeated
+  batches make the shared choice visible once at the top of the
+  audit log. Contrast with independent replay using the same
+  one-batch marginals. Charge setup, random draws, exact conditional
+  allocation and returned lists. A known setting, surviving side
+  information or independent settings across batches changes the
+  problem. Keep [[file:../C1516/astra-transfer.org::*Major comment][the independent approval example]] as a separate
+  control pending its recheck.
+- Obtain author approval for the proposed scope before drafting.
+  The parent [[file:../C1492/brief.org][checklist]], claim ledger, private guide, assembled
+  mathematical and literary reviews, dispositions, rendered checks
+  and publication decision remain open under [[file:index.org][this card]].
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27044-62b0-772d-b49c-f9675a693567
+:ADDED: [2026-12-13 Sun 09:37]
+:END:
+
+The repeated-batch order can be attained by choosing an ordinary
+policy once. The matching lower bound explains the number of
+independent components needed even if the component laws differ by
+batch. Neither the number of random bits needed for optimal shared
+coordination nor the leading overlap constant follows. The grid
+constant is deliberately loose. The six-document exact center is
+a mixture of witnesses, but no general finite-N equality is used.
+Compare exact count centers and policy mixtures before claiming one.

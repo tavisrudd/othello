@@ -62,3 +62,13 @@ worked calculation before manuscript use.
 [[file:../C1520/alternatives.org::*O · A positive temperature changes the answer][C1520 · a single guessed temperature can be minimax]]. Use the missing-intercept example for dependence.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare full outcomes with count states. Charge the exact conditional redraw. See [[file:../C1527/recovery.tex][the fixed three-slot case]].
+
+[[file:2026-12-13-bridge.org][13 December · proposed application and charter integration]].
+Keep the three-sign opening and the binomial bit bound. In the
+six-document example three policies mixed once tie the optimal
+count decoder. For N batches with a single lost setting, the
+[[file:2026-12-13-bridge.org::*How many independent components are necessary?][policy count proof]]
+and [[file:2026-12-13-bridge.org::*Exact replay cost and controls][exact replay controls]]
+are new private checks. Obtain an independent mathematical read,
+compare mixture results, then settle inclusion with Tavis. No draft
+approval or product change.
