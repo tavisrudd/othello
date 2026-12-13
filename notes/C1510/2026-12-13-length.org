@@ -1,0 +1,273 @@
+#+title: C1510 · The sharp overlap constant for finite score laws · 13 December 2026
+
+* Why a fixed score family has one natural length
+:PROPERTIES:
+:ID: org:01a27049-8ad2-724c-af9d-9804092fd949
+:ADDED: [2026-12-13 Sun 09:43]
+:END:
+
+The [[file:2026-12-13-bridge.org][shared-policy construction]] gives the order. The
+[[file:../C1492/2026-12-13-wide.org][binomial path proof]] supplies a sharper tool. It extends even to
+moving intervals for any one fixed nonconstant finite score family.
+Here the constant concerns the best possible reconstruction. The
+coarse randomized menu is still only proved optimal in order.
+
+Logs are natural unless a base is indicated. Let scores j have probabilities proportional to c_j exp(θ j), with
+fixed finite support, smallest score zero, largest r>0 and positive
+weights on the support. Let A(θ)=log Σ c_j exp(θ j), V=A'' and
+σ=√V. Measure length from the left by
+\[
+       s(\theta)=\int_{-\infty}^{\theta}\sigma(v)\,dv,\qquad
+       S=s(+\infty).
+\]
+Independent batches share θ. Use worst TV over any closed interval
+in s of length ℓ=ℓ_N, possibly varying or touching a limiting law.
+Let U=ℓ√N tend to infinity. Put H=√(8 log U), K=U/H.
+Then the optimal guaranteed overlap is asymptotic to H/U.
+Every maximizing path in the ordered radius formula has k∼K gaps.
+For the entire range this reads
+\[
+              1-R_N\sim\frac{2}{S}\sqrt{\frac{\log N}{N}} .
+\]
+The scale S is determined by one batch. For a single binary decision
+it is π, by integrating √(p(1−p)) against dp/[p(1−p)].
+For the six-document example use
+\(V(\theta)=\sum_i a_i e^\theta/(1+a_i e^\theta)^2\)
+from [[file:../C1527/scale.tex][the factorization]]. This supplies the leading constant without
+enumerating any audit lists. No expansion in growing score ranges
+or changing baseline weights is asserted.
+
+* Two overlap estimates
+:PROPERTIES:
+:ID: org:01a27049-8ad2-724c-af9d-9803887b7aa5
+:ADDED: [2026-12-13 Sun 09:43]
+:END:
+
+Write O for overlap of the two N-batch laws across a gap of length h.
+The unit vector of square roots of one-batch probabilities has speed
+1/2 in s, by differentiating each component in θ. Hence its chord
+has length at most h/2, even at an endpoint by continuity. Its dot
+product across the gap is at least 1−h²/8. The N-fold affinity B
+is the N-th power of the dot product. By Cauchy–Schwarz applied to
+the pointwise minimum and maximum, O≥B²/2. For h≤H/(2√N) this gives
+\(O\ge\tfrac12 U^{-1/2+o(1)}\) uniformly since U≤S√N.
+
+For the sharper estimate trim a strip of width ρ=ℓ/√U at each
+global endpoint. Uniformly for the remaining gaps with h≤2H/√N,
+the ratio of the largest σ to the smallest on the gap tends to one.
+Indeed
+\[
+ \left|d\sigma/ds\right|=|A'''|/(2V)\le r/2
+\]
+by bounding the third centered moment. If j₁ is the smallest positive
+score then \(V\sim j_1^2(c_{j_1}/c_0)e^{j_1\theta}\) at the left
+end, so \(s\sim2\sigma/j_1\). Reversing scores handles the other
+end. This proves S finite and σ≥c min(s,S−s) throughout by compactness.
+The relative change is therefore O(h/ρ)=o(1). All constants may
+depend on the fixed family.
+
+Use the midpoint θ₀ in natural parameter and half-gap a there.
+The normalized geometric mean of the two laws is precisely the
+midpoint law. Taylor's integral formula and the uniform ratio give
+\[
+ -\log B=N[(A(\theta_0-a)+A(\theta_0+a))/2-A(\theta_0)]
+          =(1+o(1))Nh^2/8,
+ \qquad 2a\sigma(\theta_0)=(1+o(1))h .
+\]
+Always O≤B. Under the midpoint law, let Z be the log likelihood
+ratio between the endpoints of the gap. Then
+\(O=B\,E_0\exp(-|Z|/2)\). Its variance is
+\(4Na^2 V(\theta_0)=O(Nh^2)\). The absolute value of its mean is at
+most N a² times the oscillation of V on the gap, by subtracting
+the two Taylor expansions after their constant and linear terms.
+Thus \(|E_0Z|=o(Nh^2)\) uniformly. Jensen and the variance bound give
+\[
+ -\log O=Nh^2/8+o(Nh^2)+O(\sqrt N h).
+\]
+In particular gaps h≤(1−δ)H/√N there have overlap at least
+\(U^{-(1-\delta)^2-o(1)}\) for each fixed 0<δ<1.
+
+* Use the ordered radius
+:PROPERTIES:
+:ID: org:01a27049-8ad2-724c-af9d-9802a0f743ee
+:ADDED: [2026-12-13 Sun 09:43]
+:END:
+
+The count of total score is sufficient and its columns are unimodal
+in parameter order. The finite path result and compactness, as in
+[[file:2026-12-13-bridge.org::*Exact radius and what transfers][the partition calculation]], give
+\[
+ 1-R_N=\min_{\text{increasing paths}}\frac{1+\sum O}{k+1}.
+\]
+Indeed finite grids exhaust the continuous risk by continuity and
+compactness of the decoder simplex. A maximizing path exists since
+the union of column heights is bounded by the number of score cells,
+so a positive optimum allows only finitely many k for each N.
+A repeated vertex can be removed when maximizing a positive ratio.
+
+For fixed 0<δ<1/2 place gaps of length (1+δ)H/√N inside the trimmed
+part of the interval. Its length is at least ℓ−2ρ. We can use
+\(k\sim K/(1+\delta)\) gaps, each of overlap at most
+\(U^{-(1+\delta)^2+o(1)}=o(1/K)\). Thus the limsup of K times
+optimal overlap is at most one on letting δ decrease to zero.
+Any optimizing k is at least (1−o(1))K by the numerator's one.
+
+Mean overlap on the optimizing gaps is O(1/K), so each preceding
+lower estimate excludes all but o(k) gaps in its stated short range.
+Among gaps longer than H/(2√N), at most \(4\rho\sqrt N/H+2=o(K)\)
+touch the boundary strips by disjointness, allowing two crossings.
+Hence all but o(k) gaps exceed (1−δ)H/√N. Sum their lengths and
+let δ decrease to zero to conclude k∼K. The numerator's one now
+gives the matching lower bound on optimal overlap.
+
+* A shared choice also attains the leading constant
+:PROPERTIES:
+:ID: org:01a2704a-0a0e-72a2-9d77-11b1951c54f4
+:ADDED: [2026-12-13 Sun 09:43]
+:END:
+
+There is a direct construction with (1+o(1))K shared settings.
+It does not require solving the finite minimax problem. Use a
+uniform lottery over the following list, selecting once for all
+batches. All distances below are in the one-batch s coordinate.
+
+Put \(d=(\log U)^{-1/4}\). Divide the trimmed request interval
+into equal cells of length at most \((1-d)H/\sqrt N\) by rounding
+the required count up. Take the center of each. In the two boundary
+pieces use cells of length at most \(1/(\sqrt N\log U)\), with
+their centers, omitting empty pieces. There are at most
+\(2+2\sqrt U\log U=o(K)\) extra cells. The full list length J
+is therefore asymptotic to K.
+
+Let P be the truth, Q the nearest cell-center law from its own cell,
+both on N batches, and M the mixture. On a boundary piece the chord
+estimate gives affinity at least \(1-O(1/\log^2 U)\), hence
+\(\mathrm{TV}(P,Q)=o(1)\) by Cauchy–Schwarz on the sum and difference
+of square roots. Since M≥Q/J, the overlap of P and M is at least
+\((1-o(1))/J\) there, including limiting settings.
+
+Inside the trimmed interval set \(Z=\log(Q/P)\) and let h be the
+distance to the chosen center. By the same integral Taylor estimate
+for A, this time expanded at the center, under Q
+\[
+ E_Q Z\le(1+O(H/\sqrt U))Nh^2/2
+     \le (1+o(d))(1-d)^2\log U,\qquad
+ \operatorname{Var}_Q Z=O(Nh^2)=O(\log U).
+\]
+Indeed the natural parameter gap times the center σ agrees with h
+to relative error \(O(h/\rho)\). Since
+\(\log J=\log U-O(\log\log U)\), the threshold exceeds the mean
+by at least \(d\log U\) eventually. Chebyshev gives
+\(\Pr_Q(Z>\log J)=O(1/(d^2\log U))=o(1)\).
+On the complementary event P and M both dominate Q/J.
+Thus the worst overlap is at least \((1-o(1))/K\), as required.
+
+This is an existence and real-arithmetic result. Exact inversion
+of s and exact random sampling from those centers are separate
+costs. The [[file:2026-12-13-bridge.org::*Exact replay cost and controls][rational square grid]] supplies the distinct exact replay
+guarantee at the order level. On the full interval the independent
+component lower bound now proves optimal order of the list length
+even for asymptotically sharp overlap. It does not fix the least
+possible leading constant in that length.
+
+* Rational centers and exact replay on the full range
+:PROPERTIES:
+:ID: org:01a2704a-d1ed-763a-aee4-cd73e494218c
+:ADDED: [2026-12-13 Sun 09:44]
+:END:
+
+For fixed finite outcomes, positive rational baseline weights and
+fixed nonnegative integer scores we can achieve the same sharp
+overlap on the full range with rational settings of O(log N) bits.
+Allow zero and infinity as explicit policies. The following is an
+asymptotic arithmetic construction, not a measured speed advantage.
+
+On the left chart write \(u=\sqrt t\) in [0,1]. The square root
+probability vector has entries \(\sqrt{c_j}u^j/\sqrt{D(u^2)}\).
+Reverse coefficients and use \(u=\sqrt{1/t}\) for the right chart.
+Each vector is smooth on the entire closed chart because both
+constant terms are positive. The speed in s is twice the Euclidean
+norm of its u derivative. Bounded second derivatives imply Lipschitz
+speed even at zero speed. Its square is a fixed rational function
+with denominator separated from zero, evaluable at rational points
+with O(log N)-bit operands for the mesh below.
+
+Use \(M=\lceil\sqrt N\rceil\lceil\log_2 N\rceil\) equal intervals
+per chart for large N. Sum left rectangles in traversal order
+using nonnegative dyadic speeds accurate to 1/N by integer square
+root comparisons. A common dyadic scale and denominator M suffice.
+The approximate cumulative lengths at every vertex differ by
+\(O(1/M+1/N)=o(1/\sqrt N)\) from the true lengths, including at
+the join and at the full length estimate. Consecutive estimated
+lengths differ by O(1/M). No endpoint inverse is needed.
+
+In the estimated length coordinate trim strips of width
+\(2N^{-1/4}\) rounded to relative o(1) at either end. On the
+full interval this width is comparable to ρ with constants depending
+only on S. Split the strips with mesh at most 1/M. Split the rest
+into equal cells of maximum length
+\[
+ (1-2(\log N)^{-1/4})\,2\sqrt{\log N/N}.
+\]
+It suffices to round this positive length to relative
+\(O(1/\log N)\). For example approximate log N by
+\(\lfloor\log_2 N\rfloor\log 2\), approximating log 2 to
+\(1/\lceil\log_2 N\rceil\) by its series
+\(\sum_{k\ge1}2^{-k}/k\) and taking rational square and fourth
+root approximations by bisection. Choose the first mesh vertex
+reaching each estimated cell midpoint. Duplicate entries are legal.
+
+For any true parameter, interpolate the estimated lengths linearly
+along its chart and use the cell containing that estimate. Both
+the true length and the center length differ from their estimates
+by O(1/M), including the vertex rounding. Boundary distances are
+therefore O(1/M), while interior distances are at most half the
+displayed mesh plus O(1/M). Both interior points are separated
+from the global endpoints by at least a constant times ρ.
+As \(U=S\sqrt N\), replacing H by \(2\sqrt{\log N}\) changes it
+by relative \(O(1/\log N)\). The slack still dominates
+\(1/\sqrt{\log N}\), so the likelihood bound applies unchanged.
+There are \(O(N^{1/4}\log N)=o(K)\) boundary cells and
+\((1+o(1))K\) entries in all.
+
+Two sweeps suffice. Estimate S first, sample a uniform cell index
+and locate only its midpoint on the second sweep. Construction takes
+\(O(\sqrt N\,\mathrm{polylog}(N))\) bit operations. For logarithmic
+workspace in the log 2 calculation, truncate at
+\(O(\log\log N)\) terms, using the product of the small denominators
+and a common power of two, of total bit length
+\(O(\log\log N\log\log\log N)=o(\log N)\). The rest uses O(log N)
+working bits because dimensions, scores and baseline weights are
+fixed. Use rational comparisons with deterministic tie breaking
+to define the cells at finite N. At the selected rational setting
+clear the constant list of outcome denominators once. Each batch
+then takes expected O(log N) bit work and fair bits by integer
+rejection. Endpoint policies use the baseline conditionals.
+One can also use O(1) expected local fair bits per batch at the
+same expected bit work. Reveal a uniform binary fraction until
+its dyadic interval lies inside one cumulative probability cell.
+After k bits the undecided probability is at most the fixed number
+of internal thresholds times 2^(−k). A comparison by shifting
+and multiplying a k-bit prefix costs O((k+1) log N+k) bit work,
+summable against this tail. For strict logarithmic space, after
+ceil(log₂ N) bits fall back to integer rejection conditional on the
+current dyadic interval. Intersect that interval with the cells
+using the common integer denominator times its dyadic denominator.
+The fallback has probability O(1/N) and O(log N) expected bit cost
+given invocation. The shared cell index uses O(log N) expected bits.
+
+This samples the specified mixture exactly. It neither computes
+the exact finite-N minimax risk nor guarantees a sharp constant
+for the smallest possible number of shared settings.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27049-8ad2-724c-af9d-9801a5ba3e7e
+:ADDED: [2026-12-13 Sun 09:43]
+:END:
+
+The sharp constant for a fixed finite score family follows from
+Fisher length. The square-root chord saves a separate endpoint
+limit theorem. A short mixture attains the sharp constant. For fixed rational inputs on the full range we can also sample a sharp mixture exactly. K counts gaps in a path
+witness. It is not automatically the minimum policy count.
+No new external sources or priority inference.

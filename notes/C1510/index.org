@@ -84,3 +84,11 @@ entropy proof. The corresponding expected shared fair-bit order
 is now explicit. The bound concerns shared choices with conditionally
 independent batches, excluding local draws. No priority conclusion.
 These reads cover an application extract only.
+
+[[file:2026-12-13-length.org][Sharp Fisher-length constant and constructive mixture]].
+The fixed finite tilt law generalizes the earlier binomial path result.
+Astra checked the moving-window estimates, likelihood and affinity
+construction and rational mesh design. Applied the common-denominator,
+absolute cumulative target and precision qualifications. The last local
+fair-bit refinement has an internal tail proof. Compare prior work on
+minimax overlap before a priority claim. Independent of fitting novelty.
