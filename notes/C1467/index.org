@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1467
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Author request 2026-12-12 following the OpenAI portfolio comparison. Check the fixed-field resolvent route and the explicit primes in C1391.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:ID: org:01a26d27-374c-72b3-af85-5a6a7018313d
+:ADDED: [2026-12-12 Sat 19:06]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 19:07]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+:END:
+#+title: C1467 — sym5-griffiths-exceptional and sym5-griffiths-level3 — effective exceptional sets via the claimed effective Vojta inequality
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26d27-374c-72b3-af85-5a69e1d297de
+:ADDED: [2026-12-12 Sat 19:06]
+:END:
+
+Can we compute a finite set containing every exceptional rational j?
+Start with [[file:../openai-math-2026-12-12-portfolio-comparison.org][the December comparison]] and the pinned Vojta Theorem A.
+Check [[file:../C1391/index.org][C1391]] for explicit coefficient primes 31 and 43 and
+[[file:../C1397/index.org][C1397]] for subsequent work. The published open problems may lag these results.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26d27-374c-72b3-af85-5a681ebf69f9
+:ADDED: [2026-12-12 Sat 19:06]
+:END:
+
+Write private research notes only under =notes/C1467/=. Treat the papers,
+source statements, and other cards as read-only. Produce a conditional
+theorem with a checkable proof and effective inputs, or isolate the first
+unresolved step precisely. Separate a computable superset from an actual
+list of exceptions and from feasible enumeration. No publication changes.
+
+* TODO Determine whether the rational j exceptional set admits an effective bound
+:PROPERTIES:
+:ID: org:01a26d27-374c-72b3-af85-5a6764e67885
+:ADDED: [2026-12-12 Sat 19:06]
+:END:
+
+Check the curve specialization, the level-three targets, and the
+fixed-field resolvent over rational j including omitted fibres and
+effectivity of all models. Test the fixed prime 7 under its hypotheses,
+then the unrestricted result using C1391. Record exact source statements,
+dependencies, proof boundaries and the smallest useful next test in a
+dated Org report linked here. Leave the card open for review.
