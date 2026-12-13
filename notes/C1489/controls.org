@@ -1,0 +1,114 @@
+#+title: C1489 · Which data do local classes retain?
+#+date: 2026-12-13
+
+Private controls for [[file:~/src/ergodis-private/notes/C1677/index.org][Ergodis C1677]]. Mathematical source [[file:proof.org][proof T–X]] at
+908adb24d. No runs, software design, public demo or speed claim.
+
+* One comparison with two traps
+:PROPERTIES:
+:ID: org:01a26e58-7495-731f-9462-a9aa0baae9d6
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+Use integer steps. Let p be selected mass, so λ=L−2p. Compare grouped
+occupation enumeration with an independent expansion by multiplying the
+short integer factors ∑_{k=0}^{nⱼ} z^{kaⱼ}. Report every coefficient
+including p=L/2 when integral. Check palindromy, total D and the
+variation rank q_λ. The coefficient count supplies arithmetic input to
+the proof. It cannot certify a differential-order lower bound by itself.
+
+| input | occupation coefficients in increasing p | q₀ | R | projected infinity lengths | E X² |
+| 1,1,2 | 1 1 2 1 1 | 2 | 4 | 3,1 | 3 |
+| 1,1,3 | 1 1 1 1 1 1 | 0 | 4 | 3,1 | 11/2 |
+| 1,2,2 | 1 1 1 1 1 1 | 0 | 4 | 3,1 | 9/2 |
+| 1,2,3,4 | 1 1 1 2 2 2 2 2 1 1 1 | 2 | 10 | 4,2,2,2 | 15/2 |
+
+Multiply (1+z+z²) by 1+z² or 1+z³ in the first two rows.
+The third uses (1+z)(1+z²+z⁴). In the last row subset sums three,
+four and five each occur twice, and complementation supplies the rest.
+For odd n each coefficient counts negative signs. In the last row each
+counts size-two unipotent blocks. Fill to R with unit eigenvalues.
+
+1. The first two lists have the same B. Changing the largest step breaks
+   balance while preserving scalar order. A labelled-subset baseline
+   doubles the contribution of choosing exactly one copy of a repeated
+   length. Require that deliberate negative control to disagree.
+2. The second and third lists agree at every local class including
+   infinity. Their second moments differ. Use the exact test
+   2 E X²=∑ wᵢ². The differing coefficient of s^{−3} distinguishes
+   their actual branches. A display that infers equal laws from equal
+   local data fails this control.
+3. The fourth row puts two resonant blocks at zero. In the family
+   (1,2,3,4+ε) with 0<ε<1, the two previously balanced occupations
+   move to ±ε. Other old nonzero sums have magnitude at least two.
+   The two blocks therefore separate into one at each new point.
+   Retain exact rationals if displaying ε.
+
+Treat the grouping cost, arithmetic bit lengths, output size, memory and
+end-to-end time on identical inputs separately if a comparison is later
+authorized. Dense expansion depends on total integer mass L. Scaling
+all lengths by a large integer preserves D and inflates L. The base-six
+family in X has output size 6^m even with all coefficients one. Stop
+short of a generic complexity or timing conclusion. Opus owns decisions
+about implementation. The width formula in the proposed
+=phasor-recurrences= brief would give (D−q₀)/2 equal to 2,3,3,7.
+That cross-check uses a held theorem independent of the scalar proof.
+
+* Visual guide plan
+:PROPERTIES:
+:ID: org:01a26e58-7495-731f-9462-a9a9f860db70
+:ADDED: [2026-12-13 Sun 00:40]
+:END:
+For readers of differential equations. The question is why coalesced
+frequencies still produce independent variations after scalar projection.
+Use lengths 1,2,3,4 as the running example. The private cover has two
+balanced partitions of ten on a common axis, one using 1+4, the other
+2+3. Label it an exact example. Proposed six plates follow. Each
+identifies the intended inference and the next issue.
+
+1. /Count twice at zero./ Exact example, X. Arrange the sixteen subsets
+   in columns of equal selected mass on a linear scale. Reflect around
+   five. Move the fourth length by a small rational amount and split
+   the two central marks. The number of signed sums can change. What
+   fixes the scalar order?
+2. /One loss in each chain./ Local argument, A. Stack levels of heights
+   1,4,6,4,1 into chains of lengths 5,3,3,3,1,1. Mark their six ends
+   and count ten remaining positions. Label the endpoint lemma as
+   imported and explain that this diagram only counts the loss. Which
+   vector solutions are invisible?
+3. /The last missing column./ Local argument, B. Draw the Laurent poles
+   in parallel rows, mapping t^{−j−1} to (−s)^j/j! under the residue.
+   Cross out the regular column. Five residue vectors remain and each
+   has e(sI−A)W=0. Draw the extra level-one constant with the nonzero
+   value beside it. Can either kind absorb a logarithm?
+4. /The obstructed step./ Local argument, C–D. Align the indicial
+   factors h−r and h. For n=4 the new resonance occurs at h=2.
+   Highlight the equation projected to ker T. A zero obstruction would
+   leave a pole, hence an exponential times a polynomial in the dual
+   equation. Mark the simplicity exclusion as imported. Put the
+   half-integer odd comparison alongside it. Which variations survive?
+5. /Project the log coefficient./ Local argument, E. For the two
+   independent log terms at zero mark Q(0) in the zero eigenspace.
+   Match the finite polynomial recursion with its reversed Laurent
+   coefficients by the signed factorials. Simplicity excludes a nonzero
+   polynomial in the variation image. Two length-two blocks and six
+   singletons survive. What happens at infinity?
+6. /Keep the long chain./ Local argument, I and X. Return to plate 2.
+   The shear leaves a chain of four and an isolated level zero in
+   place of the original chain of five. Mark ℓ on the new bottom of
+   the four-chain. The quotient loses all but one bottom direction.
+   Show the resulting 4,2,2,2 by matching ranks of powers, without
+   implying the kernel is spanned by the displayed short-chain ends.
+   A second exact panel places the two three-step lists side by side,
+   with matching local classes and unequal second moments. End with
+   the distinction between a local class and a branch.
+
+This is a private plan. There is no approved manuscript, public URL or
+baseline PDF for this proposed companion. Before drawing, reconcile the
+cover, proof scope and references with an approved manuscript and pin
+its source. Follow [[file:../visual-proof-design.md][White Atlas]] A4 landscape, STIX Two and IBM Plex
+Mono, with right-edge panel labels. Keep the same grid and distinguish
+chains by line pattern as well as color. Distinguish schematic chains
+from exact subset coordinates. Verify every plate, links, metadata,
+numbering, visual labels and grayscale at final size. Confirm the
+destination, then verify the PDF and README accordion with thumbnails,
+returns and mathematical alt text generated from the final pages.
