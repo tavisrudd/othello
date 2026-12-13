@@ -1,0 +1,775 @@
+#+title: C1476 · What Ergodis could actually use
+#+date: 2026-12-12
+
+Private, read-only assessment for parent review. The [[file:2026-12-12-portfolio.org][portfolio report]]
+came first. In this note C1472, C1476 and C1453 refer to Othello. E1604
+means C1604 in =~/src/ergodis-private=, and similarly for other E numbers.
+They are distinct card spaces.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a26dd8-e4e0-7161-af1f-19bfd8981397
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+1. Have a mathematician check the full-image argument below against
+   [[file:../C1472/argument-spine.org][C1472]]. For this application the question about the splitting field
+   reduces to a rank test with r columns and a square test in degree 12.
+   This could materially change the proposed input to E1604. It uses
+   elementary representation theory. It survives the withdrawal of
+   every December preprint under discussion.
+2. For an existing solver, the clearest immediate test is the number of
+   breakpoints a certificate can contain. A source-level example below
+   distinguishes certificate admission from the memory cost of the solve.
+   An O(n) integer bound suffices in the example. Try that before any
+   analytic state-counting heuristic. No change to an admission gate
+   without approval.
+3. E1664 already has the right target for proof search. Keep its existing
+   plan and independent checker. The papers offer a useful test of when
+   local proofs can be combined. They supply no new fast SAT or SMT rule.
+4. Park a planar tensor objective unless a caller needs a lower bound
+   on distance-weighted communication with an explicit representation.
+   Keep E1580 waiting. Preserve the E1668 experiment and E1669/C1453
+   coordinated private release boundary. No timing claim or release
+   decision follows here.
+
+This ranks follow-ups to this reading. Leave the Ergodis roadmap, WIP
+limits, active work, scope reviews and paper order unchanged.
+
+* A cheaper arithmetic test for C1472, then a real instance for E1604
+:PROPERTIES:
+:ID: org:01a26dd8-e4e0-7161-af1f-19be596a8ce8
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+** Claim to check independently
+:PROPERTIES:
+:ID: org:01a26dd8-e4e0-7161-af1f-19bd4cbae2b6
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+Take the rational case and admissibility assumptions of C1472, with
+code dimension r and the chosen generator rows. Put
+
+\[
+ D(X)=X^3(X^3-24)^3-j(X^3-27),\qquad A=\mathbb Q[X]/D.
+\]
+
+Require the *specialized* image on the twelve roots to be the full
+\(G=\mathrm{PGL}_2(\mathbb Z/9)\) in its prescribed block action.
+The generic image by itself does not suffice. In particular this is
+not a restriction on the statement of C1472's rational dichotomy.
+Use the modular identification, specialization and oriented sign
+embedding in =lem:modular=, =lem:signs= and =lem:loss= of the spine.
+Under this hypothesis A is a field.
+
+For a good prime p and each monic irreducible factor f of D modulo p,
+make one row of r bits. In column k put 0 for a square and 1 for a
+nonsquare of the k-th generator product in the field of f. Compute it
+equivalently by taking the Legendre symbol of the resultant of f and
+that product. The norm raises an element of degree d to
+\((p^d-1)/(p-1)\), so its quadratic character is the required one.
+Exclude 2, bad denominators, degree loss, inseparable reductions,
+collisions and zero evaluations. Use good unramified reductions of
+the whole labelled cover, or check directly that D is monic integral
+at p with unit discriminant and every basis value is a unit there.
+The latter conditions make the root and square-root extensions
+unramified at an odd p.
+
+Let B be the span of *all* these rows over all good p. I obtain
+
+\[
+ \log_2[E_j:L_j]=8\dim B,\qquad
+ B^\perp=\{c\in\mathbb F_2^r:F_{c}\text{ is a square in } A\}.
+\]
+
+Here c means a combination of the chosen generators and \(F_c\) uses
+the resulting word. Cancellations of repeated factors cost squares.
+This yields two small forms of evidence.
+
+- Full degree. Exhibit the image check below and r independent factor
+  rows. They can come from different primes and different residue degrees.
+  There is no cross-prime root-labelling problem.
+- Deficiency. Give a nonzero c and rational h of degree below 12 with
+  \(h^2\equiv F_c\bmod D\). Check by polynomial reduction. Such an
+  identity implies deficiency even without full image. With full
+  image it exists for every deficient input. For the converse without
+  full image, use the fallback below.
+
+** Two short checks of the modular image
+:PROPERTIES:
+:ID: org:01a26dd8-e4e0-7161-af1f-19bc7e0c35af
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+A prime where \(u(u-24)^3-j(u-27)\) is irreducible certifies a 4-cycle
+on the four triples \(u=X^3\). Another good prime with a degree-nine
+factor of D certifies an element of order divisible by nine. These
+suffice, given the proved containment in G and its action. These are
+sufficient checks, with no deadline on finding the primes.
+
+Indeed the kernel R of reduction to \(S_4\) is the additive group
+of traceless two-by-two matrices over \(\mathbb F_3\), via \(1+3A_0\)
+modulo scalars. It has exponent three. The second element therefore
+maps to an element of order three. A subgroup of \(S_4\) with elements
+of orders three and four is all of \(S_4\), since the only index-two
+subgroup is \(A_4\). The intersection with R is nonzero by cubing
+the second element. It is invariant under the full reduction group.
+Conjugation on R is irreducible. For either elementary off-diagonal
+matrix e, subtract the conjugations by \(1+e\) and \(1-e\) and divide
+by two to obtain the bracket with e. Stability gives an ideal of
+\(\mathfrak{sl}_2(\mathbb F_3)\). The diagonal bracket separates
+the three basis lines with eigenvalues 0, 2 and −2, and bracketing
+any one of them generates all three. Thus the intersection is R.
+Conversely these two cycle types occur in the full action, from a
+lift of a 4-cycle and translation by one modulo nine. Chebotarev
+gives existence for full image. A missed cutoff proves nothing.
+
+** Why the test works
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-32664c8edb77
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+Write \(V=\mathbb F_2^r\), \(M=\bigoplus_{i=1}^4 M_i\), where each
+\(M_i\) is the plane of even sign patterns in one triple. The oriented
+embedding puts the specialized Galois group H in
+\((M\otimes V)\rtimes G\). Its sign kernel N is G-stable.
+
+1. *Extract a plane.* R rotates any two triples independently, as in
+   the congruence-kernel argument in the spine. Average over the kernel
+   of its action on triple i. Its order is odd. This fixes \(M_i\)
+   pointwise and kills every other plane, since a 3-cycle has no fixed
+   vector on an even plane. Hence N splits into its four projections.
+2. *Extract coordinates.* The stabilizer of a triple contains its
+   rotation and a reflection. At the triple over zero these act by
+   translation by three and negation on the three lifts. They induce
+   all of \(\mathrm{GL}_2(2)\) on its plane. The two elementary
+   transvections minus the identity give both off-diagonal matrix
+   units, and multiplication gives the diagonals. Thus each projected
+   submodule is \(M_i\otimes U_i\). Transitivity forces the same U
+   in all four. Consequently \(N=M\otimes U\) and its rank is
+   \(8\dim U\). This step uses the reflection. Do not silently replace
+   the specialized group by its geometric subgroup.
+3. *Remove the possible twist.* Modulo N, H is the graph of a cocycle
+   \(b:G\to M\otimes(V/U)\). Its target has no R-invariants.
+   The sum \(a=\sum_{s\in R} b(s)\) satisfies \(b(t)=a-ta\) on R
+   by reindexing the sum and using odd order. Subtract that coboundary.
+   For the resulting cocycle, writing \(tg=g(g^{-1}tg)\) shows that
+   its value at g is fixed by R, hence zero. Lift a to the sign module.
+   Changing permitted root signs therefore puts H in the form
+   \((M\otimes U)\rtimes G\). This is essential for nonsplit primes.
+4. *Read a cycle.* A change by a coboundary has zero sum around
+   each cycle. Frobenius raised to the cycle length acts on a square
+   root by the quadratic character in precisely that factor's field.
+   All factor rows therefore belong to U. Conversely for any vector
+   in U the sign kernel contains a flip on two positions carrying
+   that vector. Chebotarev applied to its conjugacy class gives it
+   among the rows for completely split primes. Conjugation only
+   permutes the positions of this pure sign element. This proves B=U
+   without making a density claim about a labelled prime.
+5. *Descend a square.* If c kills U, after the sign change the product
+   of the selected square roots at a root x is fixed by the stabilizer
+   of x. Removing the rational function giving repeated factors leaves
+   a square root of the word value in \(\mathbb Q(x)\). Conversely a
+   square identity in A specializes to a square at every root in L,
+   so its character kills the entire sign kernel. This proves the
+   second assertion, including when U is zero.
+
+The proof also suggests a cheap independent way to try to break the
+claim. On small subspaces U generate lifts with arbitrary sign changes,
+then compare cycle sums with U. Deliberately retain a nontrivial twist
+on a subgroup lacking the R argument. Never use arbitrary factor rows
+as a full-image certificate there. For example, for an abstract group
+generated by a transposition on one triple, choose a lift with a
+nonzero even flip on a different fixed triple. Its square is trivial,
+so the kernel is zero although a fixed position reports a 1. This
+is a counterexample to the bare group inference, without claiming
+that this particular subgroup occurs arithmetically.
+
+** From the lemma to a bounded experiment
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-3265c79c828b
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+For full image this even gives a terminating decision procedure with
+no effective prime bound. Dovetail good-prime rank accumulation with
+enumeration of rational polynomials h of increasing height for the
+nonzero c still in the annihilator. The two kinds of certificate are
+mutually exclusive and exhaustive by the argument above. In practice
+try a square test in A for the few surviving c, or factor
+\(Y^2-F_c\) over A. Unbounded enumeration is only an existence proof.
+The modular-image gate itself can be left unresolved at a budget cap.
+If it fails, revert to the portfolio report's split-prime rows over
+the actual L, preserving coherent labelling, or to direct square classes
+in L. The conditional prime cutoff there also suffices under full
+image because those split rows are included. No GRH input enters a
+successful witness.
+
+*Cheapest certificate to try first.* Restrict to linear factors. They
+already span B, since step 4 gets all of U from completely split
+primes. Thus after the image gate, each row can be checked from just
+a good prime, a residue x satisfying D(x)=0 and the basis values
+there. Search for roots using gcd(D, X^p−X) modulo p. To seek a
+specific missing direction c, intersect this gcd with
+\(F_c^{(p-1)/2}+1\). A root supplies a row pairing to 1 with c.
+When c annihilates the accumulated rows this strictly raises rank.
+Cycle through primes and retry remaining directions fairly. A budget
+cap still leaves an incomplete scan inconclusive. The higher-degree
+rows remain useful if a factorization is already available.
+
+Even the 9-cycle gate needs only a degree difference. For squarefree
+D modulo p, subtract the degree of gcd(D, \(X^{p^3}-X\)) from that
+of gcd(D, \(X^{p^9}-X\)). The difference counts the total degrees
+of the factors of degree exactly nine. Use repeated modular powering.
+Try this and the linear-root scan before pricing complete factorizations.
+Charge the prime and good-reduction checks to both arms.
+
+Pilot the seven-mark Hamming case, r=4, with the same admissible
+marks and generator matrix on every arm. Compare 32 independent
+binary coordinates in the full sign module with four independent
+vectors in the reduced test. One completely split prime can be enough.
+Conditional on split and full relative degree, its signs are eight
+independent uniform r-vectors for a uniformly drawn group element.
+Rank is conjugacy invariant, so the conditional Chebotarev proportion
+for success is \(\prod_{i=0}^{r-1}(1-2^{i-8})\) for r≤8. For r=4
+this exceeds 0.94. This is conditional on splitting. It gives no
+bound for the cost of finding that prime. A nonsplit prime can also
+contribute useful rows, while the all-square event contributes zero.
+
+A small validation set would suffice for the first decision.
+
+- Seek a full-image full-degree j, a smaller-image case and a genuine
+  deficient example with an independently checked square identity.
+  Until the latter is found, use a synthetic hyperplane U and choose
+  a synthetic polynomial value h² mod D for the arithmetic checker.
+  Neither fixture establishes the existence of a marked deficient
+  specialization. Record a missing control if the search budget expires.
+- Require an independent check of each polynomial factor, degree
+  and good-prime condition, the Legendre or resultant and word
+  convention, and the final minor or polynomial identity. Try swapped
+  generator rows, a tampered residue, an inseparable prime, a factor
+  with a bad denominator and an omitted image witness. Compare direct
+  square-class computation on a tractable case. Check the two directions
+  separately rather than assuming a failed prime scan is a negative.
+- Use native =ergodis/src/matrix.rs=, =Matrix::canonical_row_basis::<2>=,
+  as a small exact reference. Keep the actual rows and origins for
+  the minor. A canonical basis loses measurement provenance. Charge
+  prime search, factoring D, local evaluations, image test, elimination,
+  bytes and independent checking separately. Compare the full end-to-end
+  solve against split-only and direct-field controls on identical input.
+  A rank speedup that disappears in factoring is no product gain.
+  I found no basis here for assuming that this matrix operation
+  implements number-field arithmetic or a certified Galois image.
+
+** A corrected optimization problem for E1604
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-3264f0aa9c6b
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+E1604 starts from three mod-seven measurements of rank two. When d=1
+(only full rank required) and each prime offers one known
+nonzero row at a nonnegative additive cost, greedy in increasing cost with a rank-increase test is optimal by
+basis exchange. At distance two all three of the card's pairwise
+nonparallel rows are needed. That example alone barely tests selection.
+
+Here the caller pays once per rational prime. Rows from one factorization
+form a group. Even at distance one, charging each row independently is
+wrong. In rank two take two singleton basis rows of cost 2 each and one
+prime returning both for cost 3. Taking the two cheapest primes loses.
+Group loss must erase every row at that prime. Post-selection of a cheap
+certificate from known rows and online discovery of useful primes have
+different costs. Never let a predicted row establish rank.
+
+For target rank r over a finite field, write \(A_p\) for the row block
+and d for the required minimum number of lost groups that can destroy
+rank. Choose primes of minimum total cost subject to
+
+\[
+ \sum_{p:A_p v\ne0} x_p\ge d\quad
+ \text{for each projective point }[v],\qquad x_p\in\{0,1\}.
+\]
+
+Indeed deletion destroys rank exactly when it removes all blocks
+detecting some nonzero v. This is a finite multicover with
+\((\ell^r-1)/(\ell-1)\) rows, fifteen for the Hamming pilot. Repeated
+coverage masks need at most their d cheapest representatives, retaining
+identities. A feasible witness plus nonnegative rational prices on the
+constraints, whose sum on each block is at most its cost and whose
+d-fold total meets the witness cost, proves optimality by summing the
+inequalities. A price gap leaves optimality open. Small controls can
+enumerate subsets or check every deletion of at most d−1 groups
+independently. For larger r, test rank after deletions for small d
+before materializing an exponential projective universe.
+
+Count a fixed independent modular-image proof separately. For an
+end-to-end deletion guarantee the image tests must also survive
+deletion. If reusing paid primes, append coverage requirements for
+the two prescribed factor patterns, each with multiplicity d.
+This proves robustness for that proof format only. Other proofs
+might need fewer primes. Test d=1,2, grouped repeats, empty masks,
+impossible instances and costs where greedy fails. No solver API or
+general multicover backend is assumed in E1604's current open scope.
+
+* What can be counted before the solve?
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-32630c93da8f
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+** A concrete admission test suggested by the null-cone paper
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-3262ac0f8162
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+[[https://arxiv.org/abs/2611.34924v4][Venkatesa Chandrasekaran, v4, 9 December]], (5.29) and Appendix D.3
+(D.45), gives a useful way to ask the question. For finite independent
+occupations with positive prices \(\nu_i\), the count with total price
+at most Q is bounded by
+\(e^{\beta Q}\prod_i(1-e^{-\beta\nu_i})^{-1}\).
+If the number of modes costing at most v, including multiplicity,
+is at most \(C(sv)^3\) uniformly as resolution increases, expansion
+of the logarithm and integration against this counting function give
+\(\log \#\le\beta Q+6C\zeta(4)(s/\beta)^3\).
+Minimizing gives the three-quarters exponent. E1668 has finite families
+of mutually exclusive choices. The published physics assumption on
+the mode count has no evidential support there. Use finite polynomials.
+
+In the score surface let g and T be the actual divisor and top budget
+in scaled units. The builder keeps some options in each family i
+after its load and dominance checks. Give a retained option o price
+\(l_o/g\) with actual load \(l_o\). For suffix j form
+
+\[
+ F_j(z)=\prod_{i\ge j}\left(1+\sum_{o\text{ kept in }i} z^{l_o/g}\right).
+\]
+Every change of the exact upper envelope at t must be attained by a
+choice with load exactly t, since every smaller load was feasible before.
+The initial breakpoint at zero is covered by the empty choice. Thus
+the number of emitted breakpoints of layer j is at most
+
+\[
+ \min\{T+1,\ \sum_{t=0}^T[z^t]F_j,\ F_j(1)\}.
+\]
+
+Apply this to the exact builder, never to arbitrary slack bounds
+acceptable to the verifier. Zero-price options are fine with finite
+multiplicity. A shared helper whose load is charged once for a union
+would violate the price premise if charged additively. A count of
+unlabelled orbits would miss choices unless the readout factors through
+the orbit. The same caution rules out deductions about CSS weight
+search and E1648's conditional probability bounds without a separate
+map and multiplicity argument.
+
+The first test costs a single reverse scan. Multiply the numbers
+\(1+\#\{\text{kept options}\}\) into a suffix product capped at T+1,
+sum the capped values including the terminal 1, and use checked or
+saturating arithmetic *before* machine overflow. An even simpler
+bound uses suffix sums of widest retained loads, capped at T, plus
+one. Take the minimum. A possible later refinement evaluates
+\(z^{-T}F_j(z)\) at a rational \(0<z<1\), rounded up safely. Avoid
+floating-point underestimation. A full coefficient DP would usually
+pay too much for a preflight.
+
+** A paper-and-pencil separation at core 35b928b3
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-3261f385282d
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+See =src/allocation_surface/score_axis.rs=, lines 49–141,
+=src/allocation_surface.rs=, =choice_cells=, =src/selection_dense.rs=,
+=payload_bytes= and breakpoint emission, and
+=docs/capacity-selection-certificates.md=. The dense envelope encodes
+breakpoints. Admission allows for every cell of every layer to change.
+That is stricter than necessary even with the current dense solver.
+
+Take k=4 score components, n=8 optional families, one option each,
+all scores (1,0,0,0), positive loads 699999, 1, and six copies of
+100000. Set the prepared maximum to 699999. No option is dominated
+within its family. Then g=1, T=699999, and the surface has 700000
+cells per layer. The current limits on cells and on \(n(T+1)\)
+are respected. The word count is at most \(8\cdot700000\cdot5\).
+The workspace formula gives
+
+\[
+ 8\cdot8\cdot6 + 8\cdot8 + 8\cdot700000
+       +9\cdot700000\cdot8\cdot5 = 257600448
+       < 268435456\text{ bytes}.
+\]
+But the payload estimate is
+\(44+32+64+44\cdot9\cdot700000=277200140\) bytes, over the
+256 MiB payload cap. The above bound gives at most
+\(1+2+\cdots+2^8=511\) breakpoints and at most 22624 payload bytes.
+These are deductions from source formulas, with no execution.
+The workspace is still large. This example only isolates an avoidable
+certificate refusal and an overlarge output reservation.
+
+If approved, try the bound offline against the unmodified emitter
+on admitted small cases and exact enumeration. Look for refusals
+caused solely by payload size on E1668-like inputs. Include zero
+loads, dominated choices, non-unit gcd, a query below preparation
+maximum, witness-only retention and powers of two with increasing
+value for every possible load. Count false underestimates (one kills
+the bound), rescued requests, bytes requested versus emitted and scan
+overhead. A changed estimate must still upper-bound all budgets and
+preserve the dense format, canonical witness and independent check.
+If no practical case binds there, keep this as a regression fixture.
+No case for changing core solely to speed this toy example.
+
+** Limits and gluing are distinct issues
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-32600b50b157
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+Equations (4.36)–(4.39) concern a cutoff and a coupling. A fixed-coupling
+bound on overlaps need not control the derivatives of the truncated
+quantities, nor does boundedness establish convergence. A finite
+analogue for E1668 is particularly sharp. Give each of N independent
+choices residual 0 with probability \(1-\epsilon\) and ±1 with
+probability \(\epsilon/2\) each. The chance of at least one nonzero
+error is \(1-(1-\epsilon)^N\). The two iterated limits at zero and
+infinity are 0 and 1, and the joint limit at \(N\epsilon\to c\) with
+\(\epsilon\to0\) is \(1-e^{-c}\). The first derivative at zero is N.
+This event is distinct from a tail of the sum, since errors can cancel.
+Use both fixed noise and fixed expected count when testing a rare-error
+approximation. The exact additive cumulant objective under independence
+and symmetry still holds at every finite N. No extrapolation to training
+loss, tail optimality or shared randomness follows. For E1648 preserve
+conditional counts and check any proposed limiting tail estimate against
+finite exact intervals on both scales.
+
+The inference in (5.47) uses gluing along specified projections, appropriate
+weights and a positive uncut amplitude. No such identity is present in
+the scheduling or SAT contracts. A separate finite packing observation
+does survive. Partition a insiders and b outsiders into blocks of size
+s≥2 with at most one outsider. Without other restrictions this is
+possible iff \(s\mid a+b\) and \(a\ge(s-1)b\). Assign s−1 insiders
+to each outsider, then fill the remaining blocks. If insider weights
+are at least l>0 and outsiders at most h, the outsider fraction in
+any nonempty union of complete blocks is at most \(h/(h+(s-1)l)\),
+by a weighted average. Regrouping cannot improve the overall fraction.
+With eligibility constraints just on outsider-insider pairs, feasible
+assignments reduce to bipartite matching with s−1 copies per outsider.
+Heterogeneous weights already spoil a mere aggregate test. At s=3
+with outsiders 4,4 and insiders 1,1,1,5, total weights tie, yet one
+outsider must get two 1s and exceed a half. This is useful only for
+an explicit per-block fairness query. Existing precedence benchmarks
+do not ask it. No kernel priority.
+
+* When does the planar price say something operational?
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325f380bcc58
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+** Exact demand and its cheaper check
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325e1671eb7f
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf][Arithmetic tensor geometry, Theorem 1.1]] uses finite planar sites and
+ordinary complex tensors. For a product Y of independent shared indices
+its value is \(\sum_I\Delta(I)\log_2 d_I\), half the convex hull
+perimeter times log cardinality, summed across the indices. Segments
+contribute their length. Consider an exact network of local linear
+maps producing that entire tensor from independent pairwise identity
+wires of dimensions \(d_e\). Monotonicity gives
+
+\[
+  \sum_e |e|\log_2 d_e\ \ge\ \sum_I\Delta(I)\log_2 d_I.
+\]
+
+There is a cheaper route in this particular case. Flatten across any
+cut. Each independent crossing copy index contributes its dimension
+to the product rank. Local maps cannot raise rank, so the log demand
+across the cut is at most the log capacity. Integrate parallel line
+cuts in their offset. Every item contributes its projected width.
+Integrating directions over a half turn gives the hull perimeter
+(sum the two projected boundary chains and integrate each edge's
+absolute projection). Divide by two. This proves the displayed bound
+even over other fields for these exact copy maps. It does not extend
+the preprint's two-error theorem to those fields.
+
+For fixed cost per log-dimension on a finite list of possible links,
+an independently checkable lower bound can use *any* rationally
+weighted list of cuts with nonnegative weights and total separation
+weight for each available link at most its cost. Sum the cut demands
+with these weights. Powers of two give integer bit demands. Exact
+integer powers can also check a rational linear combination of logs
+by clearing denominators, subject to size limits. No numerical hull
+integral is needed.
+
+A useful falsifier is a line of m sites at successive integers with
+one d-valued copy required at all of them. Unit cuts give
+\((m-1)\log_2 d\), attained by a chain with local copying. Place more
+sites inside a fixed triangle and the hull price stays fixed. It cannot
+count destinations, moves in a search tree, stored states, arithmetic
+operations or time. A scalar query that immediately sums away the
+index has no such output rank. Moving all points near one another also
+makes an arbitrary placement score meaningless.
+
+** Why the actual compiler falls outside
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325df9ba2504
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+- =ergodis-private/src/open_problem.rs=, =TensorProblem::tensor_into=,
+  promises independent composition across disjoint boundaries. The
+  min-plus example is not a complex-linear restriction. A transfer
+  table of cheapest helpers answers an optimization query. It need
+  never reproduce a simultaneous identity tensor.
+- A hypothetical distributed implementation of a linear continuation
+  map could have a genuine cut-rank obligation. E1580 is waiting for
+  a caller. First ask for the exact output, possible links, fixed
+  physical costs, dimension and rank of the map on *admitted* inputs.
+  Compare ordinary cut rank, the weighted-cut bound and a constructive
+  layout on path and triangle controls. Reject if equivalent inputs
+  collapse the copy demand or if no deployment prices these links.
+  No change to =CompositionShape=, =ValidatedQuotient= or SAT dispatch.
+- For a product Y, Theorem 1.1's approximation statement requires
+  \(Y=Z+G_0+L\), entries of Z in \(2^{-b}\mathbb Z\), entries of
+  \(G_0\) in \(2^q\mathbb Z\), integers b≥0 and q≥1, and
+  \(\eta=\log_2(1+3\|L\|_F/\|Y\|_F)+b/(b+q)<1\).
+  Then \((1-\eta)P(Y)-P(Z)\le
+  \eta\,\mathrm{diam}(S)\log_2 D_Y+\Delta(S)\log_2 3\),
+  where \(D_Y\) counts all entries including zeros. To lower-bound
+  work one still needs a bound on P(Z) from a concrete implementation
+  model and a positive remainder after the error terms. No such
+  reduction is supplied by E1668's score axis or E1647's lossless
+  compression question. A small error in one statistic gives no
+  Frobenius norm guarantee on the whole array.
+- A matrix-multiplication exponent, even if established, supplies no
+  lower bound of that magnitude on row reduction for these tiny,
+  structured instances or on moment computation. E1669 needs the
+  actual fast transforms, exact coefficients and measured cost profiles.
+  A recurrence-width claim and a general multiplication exponent
+  supply none of these.
+
+* Arithmetic comparison and local checks
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325c5a07eeb4
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf][Adelic comparison, opening and Theorem A.1 as summarized there]],
+fixes a totally imaginary number field and a nonzero tensor, with
+normalized local-degree weights. One H and distributions of local
+functionals satisfy \(P_v(T)\le H(T)+\lambda\log F_v(T)\) and
+\(\sum_v n_v\mathbb E P_v(T)\ge H(T)\). The norms use Euclidean
+size at infinity and maximum coefficient size at finite places.
+Different primes can help in different directions. An existence or
+expectation statement alone does not compute a useful vector, a list
+of good primes or a finite proof of inconsistency. The E1604 reduction
+above instead derives the exact local observables available to its
+checker. It has no dependence on this adelic theorem.
+
+For E1603 and E1646 distinguish three much simpler evidence types.
+
+- A nonzero reduced minor certifies a rational rank lower bound after
+  clearing denominators safely. Vanishing modulo a few primes does
+  not certify an upper bound. Supply an exact spanning relation.
+- For an integer residual of proven absolute bound B vanishing modulo
+  coprime moduli of product M>B, exact zero follows. Unique recovery
+  of an unknown signed residual on the whole interval needs M>2B.
+  Never discard a rational branch on a prime where the domain or a
+  denominator can degenerate.
+- For a reduced rational candidate of denominator at most Q inside
+  a rigorously enclosed interval of width below \(1/Q^2\), uniqueness
+  follows from cross multiplication. Existence or a separate premise
+  that the target lies in this class is still necessary. This can
+  audit recognition, not turn numerical period agreement into an
+  identity or certify a physical model.
+
+E1646's proposed chart still needs exact saturation and branch coverage.
+A modular screen could discard a proposed *identity* by one valid
+counterexample, not establish maximality. Compare its cost against
+direct rational verification and binomial elimination on systems where
+the latter already works. Do not add a new arithmetic backend on this
+evidence. Similarly the independent [[https://zenodo.org/records/24616012][Maxwell proposal]] fixes normalization
+externally. A source-free solution can be rescaled, with quadratic
+energy scaling. It gives neither a normalization theorem for the
+software nor a numerical constant for a solver. This assessment is
+independent of both null-cone gluing and tensor comparison.
+
+* What proof enumeration would have to prove
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325b3d4bf771
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+** Effectivity
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325a192852d3
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+[[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][Vojta and strong Bombieri–Lang, Theorem A and Lemma 2.1, pp. 9–10]]
+dovetails an enumerable set of proposed bounds and exceptional loci
+with formal proofs in an enumerable theory. Here the theory includes
+restricted Replacement and a separate arithmetic obstruction. For
+each finite family there must be a candidate whose failure supplies
+one common counterexample to them all. In this application take a
+finite union of proper exceptional sets on the irreducible variety and
+enlarge the constant. If none can be proved, compactness and saturation
+would give one witness defeating every standard candidate. Excluding
+such a witness is the substantive mathematics. Soundness for the
+claimed conclusion is needed separately. No useful bound on search
+time, memory or certificate size comes from this alone.
+
+A two-input example shows why this matters for discovery. Suppose
+one proposed representation covers only the first
+and another only the second. Each fails somewhere, no common failure
+exists, and neither is universally correct. If the output contract
+requires *one* representation with one size budget, a dispatcher
+holding both need not be admissible. Ignoring this point would make
+the failed-search argument invalid. The same applies to mixing the
+best cold and learned runtimes from different experiments.
+
+** The useful finite replacement
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-3259965a425f
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+Ergodis already separates proposals, applicability and trusted
+claims. See =src/theorem_search.rs=, the =ClaimStatus= and
+=CompositionGate= contract documented in core =src/lib.rs= and the
+family-specific E1130 pilots in =notes/ergodis/context--architecture.md=.
+For a fixed source and finite case partition, retain a proved result
+for a case only with its checked guard implication, source identity
+and named conclusion. Merge coverage by disjunction with a critical
+extra proof that the guards exhaust the original domain. Preserve the
+canonical witness or objective if that is what the query demands.
+A finite uncovered set decreases only on checked progress. With a
+complete fallback on each remaining case this terminates in at most
+the number of cases *successful additions*, with no bound on failed
+proposals unless each attempt has a budget. Under budget exhaustion
+return unknown or use the already permitted fallback. The fallback
+must independently justify any completeness claim. Learned-only
+replays must recheck the evidence with discovery off.
+
+** E1664 is the test that matters
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325814f30d08
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+The local event is a counted adjacent pair that cannot overlap its
+neighbour. For a guarded prefix sum of such indicators, a verified
+inequality \(b_i+b_{i+1}\le1\) can be summed over disjoint pairs
+of starts with a checked boundary term. An alternative where helpful
+is to cover the admissible starts by nonnegative integer combinations
+of verified windows, each meeting its own capacity. A sum that
+covers every required start at least once bounds the total. For
+adjacent conflicts on a path, a maximal run of m admissible starts
+takes \(\lceil m/2\rceil\) windows including an end singleton when
+needed, attained by the alternating pattern for that relaxation.
+Omit a start only with a proof it is zero. Counting overlapping
+windows incorrectly or dropping a guard loses soundness.
+
+The hard part in E1664 is deriving those local inequalities, guards,
+endpoints and selected ground application from the original formula.
+Reuse the proposed integer splits, congruence, Farkas and RUP steps.
+The arithmetic lemma is no substitute for a checked explanation.
+The E1659 report at “Certify prefix-packing bounds” records zero
+decisions and nine pivots on each of three *strengthened* inputs.
+It explicitly leaves original-input recovery unmeasured.
+
+Keep E1664's design review and stop rule. Start with original
+=xs_22_42=, =xs_23_43=, =xs_25_45=. Require independently accepted
+compact certificates, then check the 26 declared UNSAT cases and
+the whole 108-file wisas set including satisfiable cases. Add mutated
+overlaps, truncated prefixes, an odd endpoint, a skipped position
+and a non-ground choice of endpoint. Measure admission and dispatch
+overhead on outsiders under E1638. Do not trust filenames, select on
+verdicts or generalize finite successful cases to every new input.
+Only a successful original-source derivation warrants remeasurement
+with E1614's controls. E1545's separate CNF recognition project needs
+the same source and refusal discipline. There is no reason here to
+add an unrestricted proof enumerator.
+
+* Evidence and decision rules
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-32573d0dfcde
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+Read-only at =ergodis-private= 5e5b0968c and =ergodis= 35b928b3.
+Read the local agents' guides, lane and sequence instructions,
+=ergodis-dev/PERFORMANCE.md=, selected architecture, product,
+optimizer, benchmark and contract passages and source sites named
+above. Checked relevant text in E1545, E1580, E1603, E1604, E1614,
+E1638, E1646, E1648, E1659, E1664, E1668 and E1669. Other card
+references are title or architecture cross-checks. The benchmark
+page check is against its local source, not a fresh deployment
+audit. No program builds, external submissions, benchmark replays,
+paper-facing computations or Ergodis writes. No independent proof
+audit of the external papers. See the [[file:../recent-advances-in-math.org][briefing]], [[file:../openai-math-2026-12-12-portfolio-comparison.org][earlier comparison]]
+and [[file:2026-12-12-portfolio.org][portfolio report]] for additional sources and scope.
+
+- The public-facing page source in
+  =ergodis-private/analysis/ui-site/demos/benchmarks/bench.js=
+  lines 43–45 still describes 577 certificates, a 0.019 ms
+  median check time and an in-memory clock.
+  Core =BENCHMARKS.md= “SMT-LIB QF_UFLIA against Z3” reports 580
+  of 659 (0.018 ms median check per the core README), with 606 for Z3 proofs-on, for a later interim comparison.
+  E1614 distinguishes the dense emitter's arrival and the need for
+  matched clocks. Treat these as separate snapshots. Compare decided
+  counts, total penalized time including refusals and common-solved
+  distributions on a single pinned corpus, configuration and clock.
+  Published same-host and external historical SAT times have distinct
+  boundaries. The page's Frobenius table concerns a SAT tool and
+  has no connection to E1604.
+- The precedence grid compares all sixteen budgets after one
+  preparation. A single certificate admission example establishes
+  nothing about those times. =BENCHMARKS.md= also withdraws earlier
+  subset-sum process-time rankings and marks old negative controls
+  as historical. Use original model, same answer, budget set and
+  witness contract, plus a hostile dense-control case. Treat the
+  shape classifier as a prediction, never a proof of feasibility.
+- Before any performance claim, use a retained control, small exact
+  differential checks and independently verified answers. Interleave
+  matched release runs on a quiet host. Include modelling from loaded
+  data, preparation, solving and extraction and, for dense evidence,
+  through flushed canonical bytes. Separate checking, text, hashing,
+  discovery, warm reuse and end-to-end cold clocks. Report event counts
+  and instructions, wall distributions, working memory and peak RSS,
+  bytes, errors and refusals. Keep comparable worker settings and
+  evaluate single and multi-worker paths separately where applicable.
+  No comparisons inferred across these boundaries.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a26dd8-e4df-74c5-8552-325690386be5
+:ADDED: [2026-12-12 Sat 22:21]
+:END:
+
+- *Settled in the proposed proof, pending independent review.* Why
+  should incomparable factor fields yield compatible measurements?
+  The sign kernel has only one multiplicity space under full image.
+  Averaging kills the residual twist. That also supplies the missing
+  descent for a negative certificate. The closeout check further
+  reduces positive witnesses to linear factors and the 9-cycle gate
+  to two gcds. Check the modular embedding and
+  congruence action first. Without them the shortcut is unavailable.
+- *Open.* Do typical useful examples clear the modular gate cheaply?
+  Record primes tested, useful factor rows per prime and the cost of
+  an independent image check. For smaller images a different module
+  analysis may exist. Nothing here characterizes them.
+- *Settled at the level of formulas.* A finite suffix count can be
+  much smaller than the number of budget cells. *Open.* Does it
+  rescue real requests? If the dense workspace binds first, this
+  does not help. Try the E1668 fixtures before changing anything.
+- *Settled for the stipulated model.* Ordinary cut ranks already
+  give the planar price for exact independent copy demands.
+  No identified user needs the approximate tensor theorem. The
+  numerical preflights, SAT routing and order of release remain as
+  before. The outstanding implementation question with existing
+  benchmark evidence is original-input proof production on E1664.
