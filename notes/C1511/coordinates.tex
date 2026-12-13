@@ -1,0 +1,122 @@
+\section{Separating the steps from the noise}
+Write $s=v+w$, $t=(v-w)^2/4$ and $P_j=\sum_i x_i^j$. The
+eigenvalues are $s/2\pm\sqrt t$. Set
+\[
+ f(u)=\sum_{j\ge0}\frac{u^j}{(j!)^2},\qquad
+ b_j=[u^j]\log f(u),\qquad a_j=(-1)^{j-1}j b_j.
+\]
+Averaging the exponential of the projection of a fixed vector
+onto a uniform direction, at argument $2\sqrt u$, gives $f(Hu)$
+when the vector has squared norm $H$. This follows by integrating
+the even powers of the cosine. In the other order of averaging,
+each step contributes $f(x_i u)$. In a principal frame the
+Gaussian contributes $\exp(su+(v-w)u\cos(2\phi))$ in direction
+$\phi$. Averaging in $\phi$ now gives
+\begin{equation}\label{eq:projection}
+ L(u)=\log\sum_{j\ge0}m_j u^j/(j!)^2
+ =su+\log f(tu^2)+\sum_i\log f(x_i u),\quad m_0=1.
+\end{equation}
+The identity holds near zero. Before taking logs it also holds
+on the negative real axis by the same projection with imaginary
+argument. The power series converge there since $H$ has a positive
+exponential moment.
+
+Dividing $(u\partial_u)^2 f=uf$ by $f$ gives $a_1=1$ and
+$j a_j=\sum_{i=1}^{j-1}a_i a_{j-i}$ for $j\ge2$.
+In particular all $a_j$ are positive. Thus we may use coordinates
+\[
+ Y_j=\frac{[u^j]L}{j b_j},\qquad
+ Y_1=s+P_1,\qquad Y_j=P_j/j+c_j(t)\quad(j\ge2),
+ \qquad c_{2r}(t)=\frac{b_r t^r}{2r b_{2r}},\quad c_{2r+1}=0 .
+\]
+For each prefix the two changes of coordinates are triangular
+polynomials with nonzero constant diagonals. They preserve
+regularity and openness, and distort distances on bounded sets
+by at most constant factors. For one step $Y_3=x_1^3/3$
+determines $x_1$, then $Y_2=x_1^2/2-2t$ gives $t$ and $Y_1$
+gives $s$. At an interior point one can vary $x_1$ and compensate
+in $s,t$ to keep the first two readings fixed.
+
+\subsection{An ambiguity one can see in a single statistic}
+
+Take three slots. Can we tell if every squared length exceeds
+$1/2$? Consider
+\[
+ A=(0,1,1),\qquad B=(b,b,c),\qquad c^3=2(1-b^3),
+ \qquad (1-b^5)^3=4(1-b^3)^5.
+\]
+Choose a root in $.6752<b<.6754$. Direct substitution gives
+opposite signs for left minus right, negative then positive.
+Cubing endpoints gives $1.1143<c<1.1146$. Both lists have
+$P_3=P_5=2$. Put $\Delta=P_2(B)-2$, $\Gamma=2-P_4(B)$ and choose
+\[
+ s=8-P_1,\qquad t_B-t_A=\Delta/4,\qquad
+ t_B+t_A=11\Gamma/(12\Delta).
+\]
+Indeed $.1534<\Delta<.1547$ and $.0414<\Gamma<.0417$ by endpoint
+substitution using
+$\Gamma=b^3(1-b)^2+(1-b^3)(c-1)^2$.
+Hence $0<t_A<t_B<1$ and both spectra are positive.
+The choices cancel the differences in $Y_2$ and
+$Y_4=P_4/4+12t^2/11$. Thus the first five moments coincide.
+The sixth separates them by Theorem~\ref{thm:main}.
+
+There is a shorter test if these are the only candidates.
+At $z=27/20$, the bounded statistic $f(-zH)$ has expectation
+\[
+ e^{-sz} f(tz^2)\prod_i f(-zx_i).
+\]
+Its absolute value is at most one by angular averaging. The noise
+factors are positive for \emph{every} Gaussian covariance in the
+model. On $[0,1.51]$ the derivative of $f(-x)$ in $x$ is at most
+$-1+x/2$ by the alternating series. Its cubic lower sum at $1.35$
+is positive and its quartic upper sum at $1.5$ is negative.
+Since $zb<.92$ and $1.5<zc<1.51$, the sign of the expectation
+is positive for $A$ and negative for $B$. This test answers a
+two-candidate question. It gives no threshold rule for arbitrary
+walks and the signal can become arbitrarily small.
+
+\subsection{Comparison with forward and inverse results}
+In a two-wave model with isotropic noise, Njemcevic, Kaljic
+and Maric~\cite{twdp} use the second, fourth and sixth moments
+of the envelope, our $m_1,m_2,m_3$. The unknown eigenvalue
+difference here changes that problem. Chun~\cite[Eq.~(17)]{chun}
+gives a forward recursion with squared binomial coefficients.
+Division by $(j!)^2$ turns that convolution into multiplication
+for independent isotropic components. The Gaussian alone with
+unequal positive variances gives the squared Hoyt model
+of Romero-Jerez and Lopez-Martinez~\cite{hoyt}.
+
+There is also a useful generic comparison for bounded readings.
+In the tradition of Sontag's experiment count~\cite{sontag},
+Alberti et al.~\cite[Theorem 2.6 and Corollary 2.7]{analytic}
+give almost sure identification for analytic responses.
+For our model with $n\ge2$, draw settings independently from
+a common absolutely continuous law on an open positive interval.
+Their results give $2n+5$ readings simultaneously for every
+parameter, or $n+3$ for a truth fixed before sampling.
+The exceptional set in the latter statement can depend on the
+truth. Theorem~\ref{thm:settings} gives one design for a whole
+box and a quantitative comparison up to its boundary.
+
+Here are the hypotheses for that application. Equality of $R$
+on an interval extends to all positive settings by analyticity.
+Geometric division recovers each $m_j$ successively since
+$\E[H^j z/(z+H)]\to m_j$ as $z\to\infty$. Hence the whole
+response separates parameters by Theorem~\ref{thm:uniform}.
+For joint analyticity, use three disjoint open slabs of dimension
+$n+2$, one per Gaussian rank, each analytically equivalent to
+$\R^{n+2}$. In these coordinates use signed step lengths and log
+positive variances. Ignore unused coordinates, setting them to
+zero in the model. Ordering and nonnegativity of lengths and
+ordering of active variances give semianalytic pieces. Integrate
+over phases and over real Gaussian coordinates in the fixed active
+subspace. In a small complex neighborhood the real part of the
+denominator is bounded below by $\Re z$ minus the squared norm
+of the imaginary part of the step sum, uniformly positive. The
+complex Gaussian density is dominated by a fixed multiple of a
+decaying Gaussian. Dominated integration gives the analytic
+extension on each slab. This avoids assuming analyticity across
+ranks. General analytic stability results such as
+\cite{carstea} motivate the separate question of the exponent.
+Our proof of the sharp exponent uses the counting function below.

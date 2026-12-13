@@ -1,0 +1,132 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the distance from the origin determine both the steps of a
+random walk and the noise added to its endpoint?
+We consider at most $n$ planar steps with fixed unknown lengths,
+independent uniform directions and independent centered Gaussian
+noise of unknown covariance. For $2\le n\le7$ the first $n+3$
+moments of squared distance determine the squared lengths and
+covariance eigenvalues, including zeros and repetitions. One fewer
+moment leaves two regular solutions on an open set. On bounded
+parameter boxes the inverse has sharp uniform H\"older exponent
+$1/(n+3)$ on boxes containing a neighborhood of zero. The same number of fixed
+bounded Stieltjes measurements suffices. Deterministic adaptive
+choices cannot reduce the count. From $N$ independent squared
+distances the minimax expected parameter error on boxes containing
+a neighborhood of zero has order $N^{-1/(2(n+3))}$.
+For general $n$ we give a sufficient count of $n+O(\log n)$
+moments and a univariate reconstruction algorithm.
+\end{abstract}
+
+\section{Recovering a walk from its radius}
+Let $U_1,\ldots,U_n$ be independent and uniform on the unit circle
+and $G$ an independent centered Gaussian vector in the plane.
+We observe only
+\[
+ H=\left\|\sum_{i=1}^n\sqrt{x_i}\,U_i+G\right\|^2 .
+\]
+We want the sorted squared lengths $0\le x_1\le\cdots\le x_n$
+and the two eigenvalues $0\le w\le v$ of the covariance of $G$.
+Zeros allow shorter walks. Rotation invariance removes the
+eigenvectors from the problem. Write $\theta=(x_1,\ldots,x_n,w,v)$
+and use the maximum norm on parameters and on vectors of readings.
+A box bounds the coordinates within this ordered cone.
+Throughout, a moment $m_j=\E H^j$ is a population quantity.
+It corresponds to order $2j$ for the distance.
+
+\begin{theorem}\label{thm:main}
+Let $2\le n\le7$ and $d=n+3$. The first $d$ moments determine
+$\theta$. On every bounded box there is a constant $K$ such that
+\[
+ \|\theta-\theta'\|_\infty\le
+ K\max_{1\le j\le d}|m_j-m'_j|^{1/d}.
+\]
+On a box containing a relative neighborhood of zero, neither
+the prefix length nor the exponent can be improved.
+\end{theorem}
+
+The parameter count suggests $n+2$ readings. The failure at that
+count persists even when all the lengths and both variances are
+positive and distinct within their respective lists.
+
+\begin{theorem}\label{thm:fold}
+For every $n\ge2$ a nonempty open set of moment vectors through
+order $n+2$ has two regular inverse images in the strict positive
+chamber. The two lists have no common squared length and differ
+in moment $n+3$.
+\end{theorem}
+
+There are two other ways to ask how much information is needed.
+A population measurement can be an average of a bounded function,
+and an experiment can return individual observations. Write
+\[
+ R(z)=\E\frac{z}{z+H},\qquad z>0.
+\]
+These are Stieltjes transform values multiplied by the known setting.
+They cost one reading each in the next theorem.
+
+\begin{theorem}\label{thm:settings}
+For $2\le n\le7$, $d=n+3$, fix a bounded box and $0\le k\le d$.
+For any distinct positive $a_1,\ldots,a_{d-k}$, the vector
+\[
+ (m_1,\ldots,m_k,R(Sa_1),\ldots,R(Sa_{d-k}))
+\]
+is bi-Lipschitz equivalent on the model to the first $d$ moments
+for all sufficiently large $S$. Constants may depend on the
+settings and box. On boxes containing a relative neighborhood of
+zero no finite list of fixed positive settings, even supplemented
+by the first $d-1$ moments, admits a better inverse exponent than
+$1/d$. For every $n\ge2$, no deterministic adaptive rule identifies
+all parameters on such a box with at most $n+2$ queries, each
+asking for a positive setting or the next moment in a prefix
+starting at order one.
+\end{theorem}
+
+\begin{theorem}\label{thm:risk}
+For $2\le n\le7$ let $d=n+3$ and fix a bounded box containing
+a relative neighborhood of zero. For $N$ independent observations
+of $H$,
+\[
+ \inf_{\widehat\theta}\sup_{\theta}
+ \E_\theta\|\widehat\theta-\theta\|_\infty
+ \asymp N^{-1/(2d)}.
+\]
+The supremum is over the box and the infimum over measurable estimators.
+\end{theorem}
+
+The proof starts by separating length and noise in a logarithm.
+A fold gives two fits to the early coefficients. For the upper
+bound we compare the two ordered lists by counting lengths above
+a moving threshold. Its sign changes choose a polynomial. A
+quadratic factor then forces the noise difference to be small
+without dividing by the gap between two lengths. The same bounds
+control the error in replacing moments by bounded readings.
+Finally, a Gaussian perturbation of the two fits gives a statistical
+lower bound even when the observer sees every individual squared distance.
+
+\input{coordinates}
+\input{fold}
+\input{upper}
+\input{uniform}
+\input{inverse}
+\input{settings}
+\input{adaptive}
+\input{sampling}
+\input{radial-refs}
+\end{document}

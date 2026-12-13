@@ -1,0 +1,57 @@
+\section{How much can a sample tell us?}
+\begin{proof}[Proof of Theorem~\ref{thm:risk}]
+Fix the $d$ bounded readings of Theorem~\ref{thm:settings}
+before varying $N$. Estimate them by averaging on the same
+$N$ observations. Summing the variances bounds the expected
+maximum error by $\sqrt{d/(4N)}$. Take a countable dense list
+of parameters in the box. Choose the first fit whose maximum
+reading error against the empirical means is within $N^{-1/2}$
+of the infimum on this list. This is measurable. By continuity
+its reading error against truth is at most twice the empirical
+error plus $N^{-1/2}$. Apply the inverse bound and Jensen's
+inequality. This argument proves the rate without a complexity
+bound for computing the fit.
+
+For the converse, take the two fits of Theorem~\ref{thm:fold}.
+For each original endpoint $Y$ with $H=\|Y\|^2$, use the new
+endpoint $\sqrt\rho\,Y+G_0$, with $G_0$ independent centered
+Gaussian of covariance $\eta I_2$. Fix $\eta>0$ small. The new
+parameters are $\rho x_i$ and $\eta+\rho w,\eta+\rho v$,
+inside the box for small $\rho$. Their separation is a positive
+constant times $\rho$.
+
+Scale the new squared distance by $1/(2\eta)$. Integrating the
+translated Gaussian in polar coordinates conditional on $Y$
+gives the density relative to the unit exponential law
+\[
+ r(x)=\E[e^{-u} f(ux)],\qquad u=\rho H/(2\eta).
+\]
+It is at least $\E e^{-u}\ge1/2$ for sufficiently small $\rho$.
+For $u,h\ge0$ we have
+\[
+ \int_0^\infty e^{-x-u-h} f(ux) f(hx)\,dx=f(uh).
+\]
+Indeed after multiplication by $e^{u+h}$ the coefficient of
+$u^i h^j$ on the left is $(i+j)!/(i!j!)^2$. On the right it is
+$\sum_k\binom ik\binom jk/(i!j!)$, the same by Vandermonde's
+identity. Using independent latent powers for the two factors
+in each product yields
+\[
+ \int_0^\infty e^{-x}(r_A-r_B)^2\,dx
+  =\sum_{j\ge d}(\rho/(2\eta))^{2j}
+     (m_j(A)-m_j(B))^2/(j!)^2
+  =O(\rho^{2d}).
+\]
+The original powers have positive exponential moments, so
+$m_j\le C j! K^j$. Each product integral converges separately
+for small $\rho$, justifying subtraction after nonnegative
+termwise integration. Dividing by $r_B$ costs at most two.
+Thus the one-observation chi-square divergence is $O(\rho^{2d})$.
+For $N$ observations independence raises one plus the divergence
+to the $N$th power. With $\rho=cN^{-1/(2d)}$ for small enough
+$c>0$, total variation stays below $1/2$ by Cauchy--Schwarz.
+Classifying by the parameter nearest an estimate incurs a sum
+of error probabilities at least $1/2$. On a mistake the loss
+is at least half the separation. Thus the larger expected loss
+is at least one eighth of the separation.
+\end{proof}
