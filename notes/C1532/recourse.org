@@ -59,6 +59,44 @@ criterion chooses early service. If the flag will be known and
 a correction is otherwise unavailable, its expected saving over
 fallback is p/64 before incremental compute and checking charges.
 
+* A noisy report and an uncertain action
+:PROPERTIES:
+:ID: org:01a270a4-afce-75a8-a7da-5d65cf7ac104
+:ADDED: [2026-12-13 Sun 11:22]
+:END:
+
+Change tick one to a report R about H. The true H is observed
+by afternoon dispatch. Requesting outside morning service now
+succeeds with conditional probability q_h given the report,
+H=h and the request. Successful requests complete B, failed
+requests cost nothing and trigger the checked fallback. Require
+confirmation of completion or definitive failure before standby
+expires. These are explicit outcome assumptions. The hard rule
+still holds in every branch, including an incorrect report.
+
+Put p=Pr(H=1 given R). Success saves 1/64 in the heavy case and
+loses 1/64 in the light case. Thus request exactly when
+\[
+          p q_1-(1-p)q_0>64c,
+\]
+where c is the incremental decision cost in loss units, with
+ties indifferent. For the original hard loss tolerance check
+dispatch costs separately if c enters the hard objective.
+With a half prior and report sensitivity and specificity both
+3/4, a positive report gives p=3/4. For c=0 and both success
+rates 3/4, request. If instead q₁=1/4 and q₀=1, the same report
+now gives 3/16−1/4<0. Skip the request. Exact enumeration does
+not establish the assumed probabilities. With only ranges,
+evaluate both signs over the admitted joint models.
+
+An unacknowledged request is different. Suppose duplicate
+execution of B is forbidden and both completion and silent
+failure remain possible at the last fallback decision. Sending
+B again duplicates it in one state. Withholding it misses the
+deadline in the other. There is no common safe continuation
+without reconciliation or an enforced single-execution mechanism.
+Refuse that request before commitment under the hard contract.
+
 * Reject stale replay
 :PROPERTIES:
 :ID: org:01a270a4-546a-76cc-86b7-47c047177adb
