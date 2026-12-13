@@ -8,7 +8,8 @@
 Use the ten-oscillator diffusion of [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]].
 The [[file:../../papers/conference-noise-metastability/body.tex::359][chain formula]] and
 [[file:../../papers/conference-noise-metastability/body.tex::405][Theorem 8.1]] give, for each fixed smooth potential V,
-a six-state approximation. At diffusivity ε the potential
+a six-state approximation on the quotient torus
+\(\mathbb T^{10}/S^1\) via =eq:general-semigroup=. At diffusivity ε the potential
 is U+εV, the reversible law μ_V has density proportional to
 exp(−U/ε−V), and a control interval T>0 lasts T ε^(−3/2)
 in physical time. Let P_V be this one-interval transition
@@ -131,8 +132,11 @@ initial density of uniformly bounded L²(μ) norm. Conditioning μ
 on a fixed valley qualifies. The exterior probability at any
 control instant is at most that norm times the square root of
 the exterior mass by the same contraction. Hence one-time label
-probabilities converge uniformly in the number of blocks, with
-the limiting input law given by the initial lifted labels.
+probabilities are approximated uniformly in the number of blocks
+by the chain initialized at the lifted input law ν_ε L. This
+assigns initial exterior mass uniformly. A fixed limiting input
+requires those six probabilities to converge. The L² bound
+alone allows the starting valley to alternate with ε.
 This does not bound total variation on paths of growing length,
 mixing of all microscopic states or starts at a point.
 
@@ -181,6 +185,16 @@ as necessary. Both semigroups preserve uniform π and contract
 centered vectors strictly. The same telescope works. Do not
 replace this average by the exponential of the average generator.
 
+For a direct mismatch example in the general balance rule,
+take h=3/4 at vertex one and 1/2 at all others, independent
+of ε. Start at μ and use a fair coin everywhere instead.
+First take ε↓0 for fixed T, then T→∞. The two irreducible
+chains equilibrate at weights proportional to h and 1−h at
+the vertices. The resulting probability at one tends to
+(3/13+1/11)/2=23/143, different from 1/6. Thus a sufficiently
+large fixed T already violates invariance for small ε.
+This example uses a general h, outside the symmetric design.
+
 A mismatch between sensing probabilities and applied potentials
 can remove the invariant-law identity. For comparison, a static
 energy error εV favoring one vertex by εa relative to the five
@@ -188,6 +202,35 @@ others gives limiting mass exp(a)/(5+exp(a)) there, by the
 paper's theorem. The physical error tends to zero while the
 occupancy bias need not. This example is a fixed potential,
 not a theorem about arbitrary nonconservative feedback errors.
+
+* A directional signature with no change in occupancy
+:PROPERTIES:
+:ID: org:01a27097-7813-7794-b467-5803a1209928
+:ADDED: [2026-12-13 Sun 11:08]
+:END:
+A second test distinguishes the order of commands. In block A
+slow pair 1,2 by decreasing its rate in each direction by b,
+0<b<r. In B do the same to pair 2,3. For the limiting chains
+let Π average over six states and let P_ij denote orthogonal
+projection onto the unit direction (e_i−e_j)/√2. Each block has
+\[
+ S_{ij}=\Pi+e^{-6rT}(I-\Pi+c P_{ij}),\qquad c=e^{2bT}-1.
+\]
+Indeed the generator on the centered space is −6rI+2bP_ij.
+From uniform equilibrium the probability of observing 1 then 2
+at the ends of a full AB cycle, minus the probability of 2 then
+1, is
+\[
+ \frac16(S_{12}S_{23}-S_{23}S_{12})_{12}
+       =-e^{-12rT}c^2/24 .
+\]
+Here (P₁₂P₂₃)₁₂=−1/4 while (P₂₃P₁₂)₁₂=0. The same difference
+holds cyclically around 1,2,3. Reversing the commands flips the
+sign. The physical two-time probabilities converge to these
+predictions by the lifted estimate with initial μ restricted
+to a valley. Each individual block at equilibrium is reversible.
+This asymmetry is a statistic of cycle endpoints, not a net
+integrated physical current along the arcs.
 
 * A discriminating experiment and mystery ledger · ej and tt
 :PROPERTIES:
