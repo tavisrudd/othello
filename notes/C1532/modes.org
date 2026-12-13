@@ -48,8 +48,17 @@ residual delivered a tick late can destabilize the loop.
 :ADDED: [2026-12-13 Sun 11:17]
 :END:
 Use the [[file:../C1530/lag.org][one-tick delayed Fisher controller]] in its *fixed linear*
-regime. For a positive rational weight vector over m-subsets
-let C be the exact covariance and M the [[file:../C1523/extremes.org][spectral comparison]] on the quotient by constants, with M≤C≤2M.
+regime. For 0<m<n give item i positive rational weight z_i.
+A size-m subset has mass proportional to the product of its
+item weights. Let C be the exact covariance of the inclusion
+indicators, d its diagonal and M=diag(d)−ddᵀ/Σd_i. Use the
+[[file:../C1523/extremes.org][spectral comparison]] M≤C≤2M on the quotient by constants.
+Reject arbitrary mass tables unless the comparison is verified
+separately. For example take n=4,m=2 and give pairs 12 and 34
+mass 4 each and every other pair mass 1, before normalization.
+Then d_i=1/4. On (1,1,−1,−1) the C and M energies are 8/3 and
+1 respectively, and on (1,−1,0,0) they are 1/3 and 1/2.
+Both inequalities can fail.
 The zero-sum rational right side g encodes the measured error.
 Let z=C⁻¹g, equivalently the unique minimizer modulo constants
 of wᵀCw/2−gᵀw. Check the gauge and compatibility explicitly.
@@ -207,7 +216,8 @@ A longer solve which changes the number of delayed samples
 requires an augmented state or a separate proof. It cannot
 silently inherit the one-tick bound. If future events branch,
 require all compatible branches to be viable after the current
-choice, allowing later decisions to use newly observed events.
+choice. Later decisions may use newly observed events and
+must agree wherever observed histories remain identical.
 For mutually exclusive modes of the world with distinct current
 dynamics, intersect their feasible sets for each current action
 before choosing one. A worst-case affine envelope is sufficient
@@ -233,11 +243,14 @@ If the contract also prices expected performance, compare
 interventions including their continuation. For example, if
 both modes are admissible and the expected reduction in loss
 from E relative to A has a checked upper bound G, then skip E
-when G is below its incremental cost plus the future option value
-of its token. This uses the same loss units and includes timing
-and any change in future information. A posterior belief or a
+when G is below its incremental current cost. Here G already
+includes continuation under each mode’s actual remaining tokens,
+timing and information. If instead bounding gross gain at a
+common future token budget j, charge the option value once, as
+the increase of optimal future loss at the E successor from
+reducing j to j−1. Use common loss units throughout. A posterior belief or a
 declared ambiguity criterion is required for expected utility.
-A certificate gap is an upper bound on possible improvement,
+A certificate gap bounds possible improvement for that objective,
 not the expected benefit. An inconclusive test may be resolved
 by obtaining a better physical observation instead of solving
 the same nominal instance more precisely.
