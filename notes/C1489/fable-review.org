@@ -1,0 +1,73 @@
+#+title: C1489 · Fable independent mathematical review
+#+date: 2026-12-13
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e5a-b7ae-75d8-ae74-b25d403b95e9
+:ADDED: [2026-12-13 Sun 00:42]
+:END:
+The text below preserves the initial report to the coordinator. The only
+mathematical inputs at that point were [[file:proof.org][proof.org]] at 908adb24d
+and =sunset-order= lines 227–540 at 86ce7e635.
+
+#+begin_quote
+Fable cold referee report, pre-calibration. Audience and question. For differential-equation and period researchers, which individual local conjugacy classes survive passage from a tensor system to the least scalar equation of the angular Cauchy germ, including colliding frequencies and infinity? Summary and contribution. At 908adb24d the note proves order D−b, a b-dimensional polynomial projection kernel, finite variation rank qλ (odd reflection eigenspaces, even square-zero variation), and infinity lengths n−2j with multiplicities bⱼ−bⱼ₋₁. The key is the pair of residue obstructions and a linear functional detecting a longest chain. Significance and scope. This separates order, individual local classes and the distinguished germ. The 2^m family gives a real limitation on reconstruction, with no claim about simultaneous conjugacy or priority. Correctness. I checked sunset-order at 86ce7e635 lines 227–540 and hash. The cyclicity proof covers arbitrary rational rows after pullback, even n=1. Rotation, log gauge, v∈ker J∩im J, negative-integer test and growth justify the single endpoint lemma application. The residue kernel loses precisely the regular column, and e(sI−A) detects the extra constant. The generic row rank then gives actual surjectivity. P K P=(n/2)P survives collisions. In D, tB(−t) up to sign solves the dual, and the sole resonance yields an injective log obstruction by pole exclusion. In E the Q(0) condition and terminal recurrence exclude all polynomial variation, including n=2. In I the x² scaling is correct. The level-one bottom survives ℓ on every ker Z∩im Z^h for h<n, including the n=1 tie, so the quotient ranks prove the full table. All X examples check, including the two mass-five subsets, multiplicity at zero for (1,1,2), disjoint digit ranges and base-36 moments. Exposition and organization. Clear progression from full system through projection and explicit tests. Major comments. None. Minor comments. L131 use ‘tensor of symmetric powers’ to avoid suggesting 2^n labelled columns. L201 write −t B(−t) explicitly. L289 replace ‘kernel of B’ by ‘first-coordinate kernel from §B’ since B is also a polynomial. Recommendation. Accept the private proof with optional copyedits. No mathematical changes required.
+#+end_quote
+
+* Calibration after the cold report
+:PROPERTIES:
+:ID: org:01a26e5a-b7ae-75d8-ae74-b25ce924d5d3
+:ADDED: [2026-12-13 Sun 00:42]
+:END:
+I then compared the [[file:index.org][card]], [[file:brief.org][proposed brief]] at 8358de6d4 and [[file:controls.org][controls]] at
+0b1e016fc. The reader, central question, proof mechanism and limits agree.
+The two possible losses of variation in D and E deserve the prominence
+the brief gives them. The opening example 1,2,3,4 isolates both. A
+reader coming from lattice Green functions will benefit from the
+proposed branch dictionary. The cold proof alone does not teach that
+dictionary. Its natural audience already knows regular singular systems.
+
+The dependency map fits the argument. The pulled-back proof of
+simplicity matters here, since descending simplicity alone would not
+justify the change of independent variable. The single transform uses
+the all-regular vector in im J even for n=1. No radial result or held
+recurrence claim enters the proof. The four controls agree with the
+theorem and direct coefficient multiplication. The separate width
+numbers agree arithmetically if the proposed formula is assumed. This
+review covers neither that formula's proof nor the brief's external
+literature comparisons. No manuscript, novelty or release assessment.
+
+One presentation risk in the proposed fifth plate deserves attention.
+For n=4 and λ=0, Q(0)=SC(0) lies in im P, while the log equation gives
+SQ(0)=0. Since S acts by one on im P, Q(0)=0. Each nonzero holomorphic
+variation starts at degree one by the indicial equation, with Q₁ in
+im P. Thus independent variations have independent Q₁. The guide owner
+should mark both constant terms zero and show the two linear coefficients
+in the zero eigenspace of A. Check the caption against these indicial
+equations before rendering. At n=2 the same vanishing argument fails.
+This clarification leaves the proof intact.
+
+* Separate post-review check of Astra’s inverse corollary
+:PROPERTIES:
+:ID: org:01a26e5a-b7ae-75d8-ae74-b25bbc08bfbd
+:ADDED: [2026-12-13 Sun 00:42]
+:END:
+Assume the separate local classes are supplied with infinity distinguished
+and every finite variation counted once at its point. The longest infinity
+block gives n, since b₀=1. Its full table gives R as total dimension.
+Summing the finite ranks of M−I gives D because every occupation
+contributes exactly once, including in collisions. Hence b=D−R.
+For 0≤j<n/2, summing multiplicities of infinity blocks of size at least
+n−2j telescopes to bⱼ. For even n the absent length-zero blocks leave
+the middle coefficient to b. For odd n the lower middle already occurs.
+Symmetry completes B, also when n=1.
+
+For h from n+1 down to 2, the order of vanishing of B at a primitive
+h-th root counts the factors with h dividing nⱼ+1. Each contributes
+exactly one by simplicity of the roots of z^{nⱼ+1}−1 and nonvanishing
+of z−1 there. Subtract the previously determined exact counts for
+2h,3h,… up to n+1 to recover the count with nⱼ+1=h. This exhausts the
+positive multiplicities. Thus the multiset of multiplicities is forced.
+The lists (1,2,2) and (1,1,3) show that the lengths and their assignment
+need not be forced even with the finite points marked. This corollary
+passes independently of the original cold recommendation.
