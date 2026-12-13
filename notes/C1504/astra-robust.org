@@ -1,0 +1,172 @@
+#+title: Astra referee report on correcting balanced traces with anchors
+#+date: 2026-12-13
+
+* First reading
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b1369b7b5046
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+I read robust.org at 945c98dad, then other.org and decoder.org at the
+same revision. I infer an audience of combinatorialists and coding
+theorists studying inverse problems on labelled signed graphs. The
+question is whether one can tolerate a positive fraction of arbitrary
+errors while retaining quadratic query count and polynomial decoding
+at every even order. The mechanism is to freeze two anchor swaps,
+decode quadratic functions on matching cubes one bit at a time and
+recover enough signed fourth differences to invoke a short list
+argument. The promise supplies the labels of a fixed-size obstruction
+to a partition into four homogeneous parts. Finding that obstruction
+and treating all signings remain outside the result.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b1358b63db7c
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+The note gives two ways to select the true switching and reversal
+class from the recovered list. The deterministic design chooses
+distinct separating sets after the first batch. The random design
+chooses all positions in advance and certifies distance simultaneously
+for every pair of inequivalent signings. Both tolerate adversarial
+errors even if the adversary concentrates its budget on one cube.
+The key contribution is keeping the linear coefficients in the
+successive binary decodings. A second binary derivative loses these
+coefficients, yet their integer carries affect subsequent derivatives.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b1340f665ba9
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+The argument explains how to go beyond the residue restriction of
+the one-bit method for a substantial promised family. For instance,
+the random-sign example in other.org has failure bound
+2^(64+32+4-112) = 2^(-12) on 32 prescribed labels. The dependence on
+r is severe even before choosing pairwise witnesses. The result is
+valuable as a structural and algorithmic extension to the clean and
+parity theorems. It supplies no comparable performance claim at
+ordinary network sizes. I have made no literature or priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b1338c4600a0
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+1. A surviving four-set uses both frozen choices and exactly two
+   other vertices. Hence K lies in [-2,2] entrywise and the mixed
+   coefficient lies in [-8,8]. At most two outsiders can touch at
+   most two swap pairs, so the available frozen choices suffice.
+   Every nonconstant coefficient after low-bit subtraction is a
+   multiple of 2^j, including for negative initial coefficients.
+   Cancelling the constant before division is essential and done
+   correctly. Modulo two the quartet gives the polarization and
+   removing the now known quadratic part from each pair leaves the
+   linear evaluation. Induction uses the same original error support.
+   Modulus 16 would identify the endpoints of the stated interval.
+   Modulus 32 separates all its integers.
+
+2. With m replacing d in decoder.org, N = 32hk lies between m and
+   64m since k ≤ m for m ≥ 5. A spoiled inner symbol costs at least
+   L/16 bit errors in that file's notation, so fewer than N/64 errors
+   spoil fewer than h/2 symbols. The locator degree floor(h/2) works
+   since 2h-floor(h/2) ≥ h+floor(h/2). Fewer than N²/4096 corrupt
+   product entries can spoil fewer than N/64 rows. The subsequent
+   column decoding therefore succeeds. A wrong linear majority costs
+   at least N/2 positions, giving fewer than N/2048 wrong rows. Zero
+   directions and identical directions in the polarization need no
+   readings.
+
+3. The path matchings cover all consecutive cross differences even
+   when m is even. Normalizing the cross table removes only a sum of
+   vertex terms. The cycle and swap connect all unordered pairs,
+   so the signed edge differences determine V up to a translation.
+   The opposite translation in U contributes zero to all rectangles
+   by the displayed indicator formula, including for odd translations.
+   This avoids any inversion of two in the residue ring.
+
+4. I checked the use of other.org. In the row comparison a fifth
+   vertex within a sign class supplies the zero triple needed for
+   each rectangle, and smaller classes split into pairs or singletons.
+   Vanishing cross entries of the additive table force constant
+   potentials on both nonempty classes. The outside-edge test uses
+   the same implication after switching by p. Hence each retained
+   anchor guess yields at most one candidate after normalization.
+   For final separation the imported aligned-design faithfulness in
+   clebsch-passages applies from seven vertices, and the inclusion
+   rank range contains d = n/2 ≥ 4, with identity at n = 8.
+   The transposition induction in C1474 §3 gives 4^(-4) as claimed.
+
+5. The two sorts of groups cost at most 16N² and 8N² raw positions
+   per cube. For each old half and each of at most 16 slots there
+   is at most one conflicting base. This gives the factor 384J.
+   The support test leaves fresh witnesses even for the final pair.
+   Subtracting used squared values with the conditional denominator
+   retains a nonnegative objective and a positive branch at each
+   decision. Thus the deterministic fraction works even for a list
+   whose size depends on corrupted replies. A singleton needs no
+   additional queries.
+
+6. For M = 8192n² the lower-tail exponent is at least 4n² before
+   union over fewer than exp(n² log 2) pairs. The resulting event
+   covers even an adversary who knows the sample before replying.
+   Fewer than M/1024 errors preserve unique nearest selection.
+   In fact N²/4096 ≤ m² < M/1024 and n/m < 3 on the large branch.
+   Hence 1/[4096(24J+73728)] suffices there for the random version.
+   The minimum of the two large-branch fractions and the reciprocals
+   of the finitely many exhaustive query counts works for both,
+   using the strict inequality in the guarantee.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b132da883e2f
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+The progression from swaps to bits to rectangles to separation is
+easy to follow. The reader benefits particularly from the explicit
+last translation ambiguity over the ring. The proof depends on two
+companion notes, so I would keep the three arguments together with
+the encoder and anchor lemma preceding this extension.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f02-1e28-713d-96e5-b131900c261d
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+I found no substantive gap or required change in the theorem.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f02-1e27-7087-950b-50fc36acc9f7
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+1. Specify that the ordered pairs in the encoding step range over
+   row indices. Equal nonzero row values in different indices still
+   require independent groups against a third direction. Collapsing
+   repeated indices would invalidate the damage count.
+2. State that R is supplied before designing the cubes. For this
+   fixed R the random guarantee is simultaneous over signings and
+   errors. The random distance event itself is independent of R.
+3. Restate the strict trace tolerance of 16 and the bounded-input
+   time convention locally. With fair-bit randomness, exact uniform
+   sampling by rejection takes expected polynomial construction time.
+   The decoding time is polynomial for every realized sample.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f02-1e27-7087-950b-50fb7588c91b
+:ADDED: [2026-12-13 Sun 03:45]
+:END:
+
+Accept as a companion result with minor expository edits. The proof
+delivers the promised uniform corruption tolerance, and the dependence
+on a supplied anchor set and the finite zero-error branch are candidly
+stated. The main gain is a rigorous extension of the matching method
+to signed integer information at all residues. This recommendation
+concerns the mathematical note within its stated scope.
