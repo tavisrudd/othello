@@ -1,0 +1,137 @@
+#+title: C1502 · Astra referee report on the precision lift
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0f03c6249a2e
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+I reviewed lift.org at 49158f7c2, taking the one-line theorem in
+patch.org at 5899cc096 as given. The note proves that full framed
+residuals determine a normalized lift, with minimum line distance
+$qt$ independent of precision. It gives a decoder with an exact
+test for existence within the specified strict radius. The essential
+step is to recompute residuals on an arbitrary extension of the
+current prefix and decode the resulting differences.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0f02abab5c04
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+The result transfers the field guarantee to nonlinear measurements
+without multiplying the error charge by the number of digits.
+Separately, the coordinate pencils suffice for uniqueness of the
+linear solve. That reduction alone says nothing about the decoding
+radius after deleting other lines.
+
+The hypotheses matter. Labels and residue representatives are fixed,
+as are the ordered frame, pivots, anchor orders, tuple orders and
+standard complements. Each measured entry is a complement coefficient
+in that frame. Zero tests, unframed data and partial tuples are outside
+the theorem. Collinearity is unrestricted. The channel charges each
+whole line once over the full precision. The ring is unramified with
+finite residue field, $r\ge3$ and $n\ge2$. The algorithm uses the
+whole configuration. This review concerns the stated model and takes
+no position on priority or equivalence to other observation models.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0f013adbd339
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+1. The chosen frame matrix reduces to identity and the diagonal
+   correction can also reduce to identity. The residual scalar
+   stabilizer disappears under pivot scaling. The anchor basis
+   remains invertible at every precision. Thus the tuple is defined
+   even on a lift violating every optional incidence constraint.
+
+2. The projection of a field on a tested line is linear on the two
+   anchor directions and their combinations by the block equations
+   and homogeneity. After removing the coordinate columns, splitting
+   off a coordinate proves the support assertion because both
+   spanning vectors vanish outside the original support. Removing a
+   coordinate other than i,j changes the retained two entries only
+   by a common multiple of their underlying pair. Thus the ratio
+   difference survives. On a triple, the centered equation has form
+   $F(ab)=G(a)+H(b)$. Taking each argument in turn equal to one gives
+   $F=G=H$, necessarily zero by the group orders. This also works
+   for the trivial multiplicative group. A third index exists for
+   every ordered pair, and evaluating at all ones fixes all constants
+   simultaneously. The diagonal correction and pivot choice then
+   give the claimed unique normalized solution.
+
+3. In the subtraction of expansions, coefficient changes on the
+   anchors vanish in the projection. The surviving column changes
+   there have coefficients $1/\lambda_c$ and $c/\lambda_c$.
+   Multiplication by $\lambda_c$ consequently has the right direction.
+   Since $p^{2k}=0$ at precision $k+1$, even the first step at
+   $p=2$ is valid. The quotient convention avoids any inference
+   from a raw Witt coordinate. The first unequal digit gives the
+   distance lower bound. A final-digit perturbation of $e_1+e_2$
+   with zero pivot and nonzero change is independent of that point.
+   Its sole invisible incident line is their span. This yields the
+   upper bound even for $r=3,q=2$, where two lines detect it.
+
+4. A global strict budget implies the star budget at every target.
+   Collecting the local answers therefore suffices under the promise.
+   With a correct prefix, every newly erased line consumes one of
+   the original observed errors, giving the stated saving of b.
+   A nondivisible received tuple is caught before division even at
+   the first step. The normalized solve recovers the unique relative
+   correction. Off promise, failure or inconsistent answers are safe
+   by completeness, and full replay reinstates every observed line.
+   The triangle bound excludes two qualifying lifts. Certification
+   concerns the tested radius only.
+
+5. The scalar dimensions count exactly the free pivot-normalized
+   entries and the complement coordinates. A supplied compatible
+   ring representation, unit pivots and the polynomial local decoder
+   suffice for the stated polynomial cost. No local inversion or
+   uniform cost independent of precision is needed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0f009b4a1345
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+The progression from measurement to kernel to digit identity makes
+the role of the chosen normalization clear. The final replay and
+the warning about the identity of the transmitted word are especially
+useful for implementation.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0eff9b258cd9
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+None. I found no gap conditional on the first-order theorem.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0efeb25760da
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Replace “punctured L” in the kernel proof by “nonzero vectors of L”
+to distinguish it from deletion of a line in a plane. For clarity,
+the opening black-box assumption could mention that each star costs
+at most the global corruption weight, so running the local algorithm
+at every line gives its promised full output. These are optional
+expository changes.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26edc-5a6e-7541-b51a-0efdb125afa8
+:ADDED: [2026-12-13 Sun 03:04]
+:END:
+
+Accept for use in the private manuscript proposal. The normalization,
+distance witness and replay establish the claimed guarantee throughout
+the stated parameter range. The dependency on the separate first-order
+theorem should remain explicit.
