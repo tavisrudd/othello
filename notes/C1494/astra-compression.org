@@ -1,0 +1,142 @@
+#+title: C1494 · Astra referee report on positive attention matching
+#+date: 2026-12-13
+
+* Pass 1 · Independent mathematical report
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf639d221f1
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+Reviewed compression.org C1–C5 and the Opus forward examples in
+controls.org at 909089e16. The adjacent forward illustration outline
+also came into view after the proofs and examples. I sent this assessment
+before opening the card, its brief or any other review.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf5deeb902a
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+An approximation theorist or an attention researcher can ask how far
+two normalized exponential averages can separate when their polynomial
+moments agree, including every product with a value coordinate.
+The sharp uniform error is the value diameter times the best relative
+degree-p approximation error for the exponential on the centered
+increment interval. A polynomial tilt gives a common label mean.
+The remaining change in odds controls normalization. Swapping labels
+on a signed extremal measure realizes the same constant.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf413e8c44b
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+The satisfying point is the exact correspondence between approximation
+error and normalized output discrepancy. The theorem controls every
+admissible match. A particular selection rule could avoid the extremal
+pair. Exact feature counts alone provide no obstruction to a smaller
+approximate encoder. I assess neither priority nor runtime here.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf316b060e9
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+1. C1. Normalization supplies the constant row. Each dependence permits
+   a step to a face while preserving mass. Tensoring unisolvent projected
+   nodes with affine value bases gives full rank. For N>C generic positive
+   weights avoid the finitely many lower-dimensional spans. The tied
+   count follows by factoring one variable from each monomial of degree
+   p+1 when v=x. An independent normal component already breaks this
+   argument at p=0.
+2. C2. In a norming direction the two scalar odds are bounded by κy
+   and y/κ. Their output difference is (κ²−1)/(κ²+1+κ(y+1/y)),
+   maximized at y=1. For positive ε, equality requires extreme residual
+   tilts of opposite signs on the two labels, reversed under the other
+   law. Even one shared positive token precludes equality, since whichever
+   label has positive share there would require both extremes.
+3. C3. A separating perturbation improves all active errors uniformly.
+   Affine elimination gives at most p+2 active nodes, and Vandermonde
+   independence forces exactly that many. The factor exp(−t) in σ
+   converts the signed relative errors into the claimed identity.
+   Complementary labels match all mixed moments because their difference
+   weights are proportional to σ. Equal node marginals preserve both
+   denominators. Each label occurs on at most p+1 retained nodes,
+   giving independence separately on each label. Thus p+2 ≤ 2(p+1)
+   and the mixture approaches the bound as τ decreases to zero.
+   This is a supremum for positive input and a reweighted subset.
+4. C4. For positive B the monic node product and factorial remainder
+   give the displayed relative estimate. A missed logit range 2η adds
+   at most 2η per full evaluation to the log-odds separation, giving
+   exactly the stated η and η/2 corrections. For rounded moments the
+   numerator and denominator residuals incur one inverse denominator
+   at most exp(B), since the second true output has norm at most V.
+5. C5 and controls. The best constant balances the endpoint errors.
+   At B=log 2 the gap is (3/4)(3/5)=9/20. For p=5 the feature counts
+   are 3 times 6, 21 and 56 in dimensions one through three. With the
+   Euclidean norm the proposed estimate follows from
+   180000·(55/7) < 32·64·720. The factor 64 compares sufficient
+   formulas. I did not run the supplied script or verify actual moments.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf2cdbde404
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+Lead with the two-label example and give the diameter theorem alongside
+its quantifiers before proving the worst-case feature count. The current
+sequence makes it easy to mistake the support bound for the principal
+claim. Keep the off-plane and rounded guarantees separately labeled.
+
+** Major comment
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf17df09a8b
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+C2 must identify B as a bound on half the range of u·xᵢ after absorbing
+the center. The full query logits can have zero range while the error
+is positive. Take C5 with τ=1/4, B=log 2, k=x, q₀=−1, u=1 and original
+weights proportional to ρᵢ exp(xᵢ). These give exactly the C5 center
+law. At q=0 all q·kᵢ vanish, yet the discrepancy is 9/20. The intended
+incremental reading follows from C1 and the RK formula. Make it explicit
+in both the theorem and any summary.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daf03c9015d1
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+Specify integral p≥0, Euclidean key geometry and the control's Euclidean
+value norm. Distinct projected keys by perturbation require h≥1.
+The rank statement remains true at h=0 by varying values only. Refer
+back to the B=0 case before introducing distinct interpolation nodes.
+In an illustration, multiply odds by κ or 1/κ. Stretching one piece
+by κ and shrinking the other by κ in a single bar would square the ratio.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daef0563320a
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+Minor revision for the mathematical component. The incremental range
+qualification is essential but local. The proof already works with that
+reading, and the sharpness construction withstands the subset restriction.
+Publication merit needs separate comparison and an application assessment.
+
+* Pass 2 · Calibration against the card and brief
+:PROPERTIES:
+:ID: org:01a26e79-788c-7608-9ef6-daee7bae3ec4
+:ADDED: [2026-12-13 Sun 01:16]
+:END:
+The intended approximation audience, principal C2–C3 result, scope
+of the subset quantifier and role of the examples agree with my reading.
+The brief already proposes moving C5 forward. Its phrase “permitted
+logit interval” needs the same incremental qualification as C2. The
+center reweighting example above would let an attention reader test
+the distinction directly.
+
+I support retaining the forward result as a private application note
+for C1680, separate from inverse identification. The exact rank and
+conditional 72-token bound meet the mathematical comparison requested.
+They establish no measured implementation benefit. I have not audited
+the brief's literature or the inverse results. A future manuscript,
+its audience and any release decision remain outside this review.
