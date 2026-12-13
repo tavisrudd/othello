@@ -7,14 +7,14 @@
 :ADDED: [2026-12-13 Sun 14:28]
 :END:
 
-Each of these four GitHub landing pages returned HTTP 200.
+Each of these five GitHub landing pages returned HTTP 200.
 Zenodo's record API and versions response identify one deposit
 for each, dated 13 December 2026, linked to that repository's
 v0.1.0 GitHub release. Checked the concept and original record
 identifiers against the badge, first-publication link and both
 portfolio entries. The local metadata patch has no new deposit.
-Independent checks followed all eight DOI links to the expected
-records with HTTP 200 and retrieved all four badge SVGs.
+Independent checks followed all ten DOI links to the expected
+records with HTTP 200 and retrieved all five badge SVGs.
 
 | Paper | Concept DOI | First DOI |
 |-------+-------------+-----------|
@@ -22,6 +22,7 @@ records with HTTP 200 and retrieved all four badge SVGs.
 | ordered-reconstruction | 10.5281/zenodo.25166997 | 10.5281/zenodo.25166998 |
 | private-multisampling | 10.5281/zenodo.25167005 | 10.5281/zenodo.25167006 |
 | radial-moment-inversion | 10.5281/zenodo.25167016 | 10.5281/zenodo.25167017 |
+| balanced-trace-decoding | 10.5281/zenodo.25167389 | 10.5281/zenodo.25167390 |
 
 * Scope and validation
 :PROPERTIES:
@@ -29,7 +30,7 @@ records with HTTP 200 and retrieved all four badge SVGs.
 :ADDED: [2026-12-13 Sun 14:28]
 :END:
 
-Immutable authority =6d656a26408b4cd9f603dd18c68641d28f206049=.
+First four repositories at immutable authority =6d656a26408b4cd9f603dd18c68641d28f206049=.
 Carry forward the approved scope, review and exact public allowlists
 from [[file:2026-12-13-approximation-export.org][the three initial exports]] and [[file:2026-12-13-radial-export.org][radial-moment-inversion]].
 For every refresh the complete source path set equalled the last
@@ -93,24 +94,37 @@ directly at HEAD in each repository. The parent remains v0.1.0.
 - main.pdf SHA-256 =073c243b8ca7603f2c6a970ce52e7ecc9b5b31d0f4c277f49e847f04ef387106=.
 - visual_proof/radial.pdf SHA-256 =da6c597c8d027c5972c2fc8b2a9481afc6fe5f1145516809e48ec9dc33f25c9e=.
 
-* Unchanged releases and portfolio
+** balanced-trace-decoding
+:PROPERTIES:
+:ID: org:01a2715f-df10-74ce-8158-df4507a23ce6
+:ADDED: [2026-12-13 Sun 14:47]
+:END:
+
+The initial 404 cleared. GitHub returned HTTP 200 and the public
+v0.1.0 tag matches 21802227f. Repeated the same disclosure, allowlist,
+plan, audit, sync, verification and replay gates described above for
+the [[file:2026-12-13-balanced-export.org][reviewed package]] at immutable badge authority
+=f25b58738f585d7a8d0cf360e30ede067bfbf890=. All passed.
+
+- Local mirror =268d521ac56f65d6130cc715b5c1ce08617986b3= at =v0.1.1=.
+- 35 public source paths, 38 tracked files. Export content SHA-256 =a71e47f244b85ed584a0e320a0c7bc24d388a120c9bd31fd4a4fd798617ca473=.
+- main.pdf SHA-256 =9c3c4153bb287c8047b503f1de6d13e398b82e08127027864eb2b51c6e101414=.
+- visual_proof/matchings.pdf SHA-256 =e5e71171bd1dcdf8bab6c286375f85c8ed857de0d3b813405ed19cd0accaeb32=.
+
+* Unchanged release and portfolio
 :PROPERTIES:
 :ID: org:01a2714e-f141-73b8-b035-e8383a6f63bd
 :ADDED: [2026-12-13 Sun 14:28]
 :END:
 
-- [[file:2026-12-13-balanced-export.org][balanced-trace-decoding]] remains at 21802227f, v0.1.0.
-  The GitHub landing page, README tab and repository API returned
-  HTTP 404. No matching Zenodo record was supplied for this refresh.
-  Verify the repository and deposit before adding a badge.
 - secant-hyperplane-defects remains at 4cf01e640, v0.3.1.
   GitHub returned HTTP 200. The existing concept 10.5281/zenodo.22556906
-  remains in place. Both unchanged mirrors passed exporter verification,
+  remains in place. The unchanged mirror passed exporter verification,
   clean release replay and PDF comparison. No refresh or new tag.
 - check_summary.py passed for 62 manuscripts, 58 repositories and
-  nine areas. The catalogue and abstracts changed only on the four
+  nine areas. The catalogue and abstracts changed only on the five
   DOI lines in each. The clean math-papers-summary mirror at
-  =26012732c7b6497909ba4670d120492e23dfb40d= matches papers/summary
+  =f3dfa61ca2dec2078f0d10340fb9e3d28a1d646c= matches papers/summary
   byte for byte outside Git metadata. Its GitHub page returned HTTP 200.
 
 No SSH session or remote writes. Pushing local commits and tags,
