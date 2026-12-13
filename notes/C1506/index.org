@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1506
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis approved beginning the attention-first plan after the four deposits. C1494 and C1505 supply the proofs.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 07:30]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 08:28]
+  Note: Comparison complete with explicit attribution, scoped decisions and adjacent C1522 result. No priority verdict.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Compare the offline and streaming theorems with the nearest published results. S
 
 Private analytical work in notes/C1506/ for [[file:../C1509/index.org][attention-subset-cost]]. No product edits or publication.
 
-* TODO Audit prior work on retained subsets for softmax attention
+* DONE Audit prior work on retained subsets for softmax attention
 :PROPERTIES:
 :ID: org:01a26fcf-f97a-70ba-a4b7-5e9e41958f5b
 :ADDED: [2026-12-13 Sun 07:30]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 08:28] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Extend [[file:../C1494/comparison.org][the earlier passage checks]]. Record versions, cache evidence, search coverage and precise gaps. Give C1509 a claim-by-claim disposition. Follow the literature audit rules and use the bounded extraction pass if a claim is pre-empted.

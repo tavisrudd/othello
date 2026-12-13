@@ -29,6 +29,8 @@
 - [2026-12-13 Sun 07:47] [[file:../C1517/index.org][C1517]] — Independent algorithm proposals ranked with comparison and failure tests. Novelty remains open.
 - [2026-12-13 Sun 07:51] [[file:../C1518/index.org][C1518]] — Three analytical reads and empirical controls filed. C1519 owns priority and practical tests.
 - [2026-12-13 Sun 08:15] [[file:../C1520/index.org][C1520]] — Five ranked probe rounds complete. Four replay bundles pass. Keep attention first, require independent teacher evidence.
+- [2026-12-13 Sun 08:28] [[file:../C1506/index.org][C1506]] — Comparison complete with explicit attribution, scoped decisions and adjacent C1522 result. No priority verdict.
+- [2026-12-13 Sun 08:28] [[file:../C1521/index.org][C1521]] — Bayesian report and referee filed. Bound 8 checked. Benchmark and novelty remain separate.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1521
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests an independent search for reusable results while C1520 continues
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 08:14]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 08:28]
+  Note: Bayesian report and referee filed. Bound 8 checked. Benchmark and novelty remain separate.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Astra · computational speedups for Bayesian inference and variational methods
 
 Private in notes/C1521/. Provide ranked applications, genuine cost comparisons and falsification tests.
 
-* TODO Astra · computational speedups for Bayesian inference and variational methods
+* DONE Astra · computational speedups for Bayesian inference and variational methods
 :PROPERTIES:
 :ID: org:01a26ff8-3779-7077-b42d-88ee8408967a
 :ADDED: [2026-12-13 Sun 08:14]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 08:28] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Explore our results for Bayesian and variational computational gains. Include exact scope and strongest baseline. No product changes.
