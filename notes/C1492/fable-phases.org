@@ -1,0 +1,129 @@
+#+title: Fable · Referee report on the normal radius transitions
+#+date: 2026-12-13
+
+* Independent assessment
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-352de9f9a119
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+I read [[file:2026-12-13-phases.org][How many alternatives determine the normal radius?]] at =e51a45cd1=
+and returned my verdict before consulting the proposed charter. The
+mathematical input is the displayed envelope. I assessed all subsequent
+claims, taking the statistical derivation of that envelope as given.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-352cef9b8963
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+A mathematical statistician studying minimax reconstruction wants to
+know how many competing alternatives are needed to attain the limiting
+normal radius. The answer grows one alternative at a time. The note
+identifies at most two possible gap counts by continuous optimization,
+then proves a unique crossing by comparing two truncated Gaussian
+integrals. It also gives the first correction to the radius deficit
+and the constant in the asymptotic squared spacing at a switch.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-352bf78d234e
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+The strongest conclusion for this audience is that any fixed cap on the
+number of alternatives eventually understates the radius. The exact
+ordering explains how that failure occurs even before the asymptotic
+regime. This is a useful supporting result for a reconstruction theorem.
+The large-parameter calculation concerns an already limiting curve.
+It supplies neither finite-sample uniformity nor a cost bound for
+resolving a near tie. I make no priority assessment.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-352a7c9e668b
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+1. Lines 22–35. Differentiating gives the positive factor
+   $zf'(x)/(z+x)^2$ times $z-G(x)$. The stated derivative of G follows
+   from $f''=-xf'$. Substitution of $t=uv$ in the integral for f gives
+   the displayed identity for $G(u)/u$. Its integrand increases strictly
+   for $v<1$ and diverges uniformly on $[0,1/2]$. Hence both G and the
+   optimal real gap count run strictly from zero to infinity. Reversal
+   of order under $x=z/k$ preserves a single maximum. Below real count
+   one, the first admissible integer wins. At integer real counts the
+   winner is unique, and strict inequalities against its neighbors
+   persist by continuity.
+2. Lines 37–48. The omitted positive ratio factor is
+   $(k+1)^2/[k(k+2)]$. Restoring the omitted interval adds strictly
+   larger values of $v^2$ than its mean on the shorter interval. The
+   logarithmic ratio derivative in z is therefore strictly positive
+   (multiply the x derivative by $1/k$). The strict winners at the two
+   ends force a crossing. There the difference of slopes equals the
+   common positive height times that logarithmic derivative. The
+   adjacent-candidate restriction rules out every other tie.
+3. Lines 56–79. Stationarity gives
+   $u^2=2\log(z+u)+2\log c-2\log f(u)$, so the sign of the logarithmic
+   correction is correct. A unit change in count near $z/u$ moves x by
+   $O(u^2/z)$, changing the exponent by $O(u^3/z)=o(1)$. The second
+   derivative terms involving the denominator contribute $O(z^{-2})$.
+   The reported Taylor loss divided by $1/(zu)$ is $O(u^6/z^2)=o(1)$.
+   Integration by parts bounds the tail between $f'(u)/[u(1+u^{-2})]$
+   and $f'(u)/u$. Replacing $z+u$ by z in the deficit costs
+   $O(u^2/z^2)=o(1/(zu))$. The tail thus supplies the extra one in
+   $1+\log c$. Both possible integer winners have the stated equivalent.
+4. Lines 81–84. Along the switches $z_k/u=k+O(1)$, so taking logarithms
+   contributes only $O(1/k)$ beyond $\log k+\log u$. Then
+   $2\log u=\log\log k+\log 2+o(1)$. Adding $2\log c$ gives
+   $\log(4/\pi)$, and the squared-spacing substitution costs
+   $O((\log k)/k)$. No finer rounding law is needed.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-3529b21a455d
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+The question in the title gives the integer a meaning before calculus
+begins. Keep the exact transitions before the estimates. In particular
+the short weighted-mean argument explains the strict change of slope
+more clearly than an asymptotic comparison would.
+
+** Major and minor comments
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-352891fc695d
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+No major issues. Two optional edits for the author if this circulates
+separately are to write $R(z)=\max_{k\ge1}R_k(z)$ at first use and to
+replace “the exact pair to compare” in the ledger by “at most two
+counts to compare”. Check the latter against $z/u<1$ and $z/u=1$,
+where there is only one candidate. The theorem itself already handles
+both cases.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-3527f3969105
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+Accept as a supporting mathematical note. The proofs establish the
+strict ordering and both asymptotic constants with adequate control
+of discretization. The optional wording changes require no new proof.
+
+* Subsequent calibration
+:PROPERTIES:
+:ID: org:01a26e98-5946-76c2-8a8a-3526bb4cc466
+:ADDED: [2026-12-13 Sun 01:50]
+:END:
+
+The [[file:brief.org::*Revised recommendation · reconstruction as a separate question][proposed charter]] places this calculation after the critical limit.
+That placement fits the inferred statistical reader and keeps the
+ordered-family theorem central. Equation (1) of [[file:2026-12-13-radius.org][the radius note]]
+agrees in normalization, indexing and notation. A cross-reference to
+that equation suffices in an integrated account. Keep the distinction
+between the critical limit and subsequent growth of z. This review
+covers only the extension and leaves manuscript approval open.
