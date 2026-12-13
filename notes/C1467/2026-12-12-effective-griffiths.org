@@ -29,8 +29,10 @@ claimed Theorem A. No verification of that proof is asserted.
    and the heights max(|a|,b) of the resulting reduced j=a/b, b>0.
    No numerical bound, list of exceptions or practical runtime is claimed.
 
-Only effective rational points on curves over Q are needed here. There
-are two independent ways below to supply the difficult cover input.
+For the three conclusions only effective rational points on curves
+over Q are needed. The closeout gives an additional result under
+Theorem A through dimension four, computing all \(W_\ell\), including
+nonrational j. Two independent constructions supply the cover input.
 The finite family suffices for (1) and (2). The integral construction
 selects the actual cover for (3).
 
@@ -123,6 +125,28 @@ This is the explicit part in Proposition 7.8. The inadmissible finite
 parameters 0,5,-27,-3,1 and the pole at infinity have no other finite
 images. The degree-four map branches only over 0,1728,infinity
 (the remaining critical factor is \(t^2+18t-27\)).
+
+In fact \(B=\{0,1728,1792,16384/5,-12288000\}\). To see completeness,
+\(\delta\) has support of zeros and poles only over \(J_1\)-values
+0,1728,\(J_1(5)\),infinity. Both arguments of \(\delta\) above
+have the same \(J_1\)-value J by Lemma 6.1 and
+\(J_1(729/x)=J_3(x)\). Infinite J forces y=0 or infinity, hence
+infinite j. The octic contributes no more since \(D/P_8\) is a square.
+At \(J_1=0\) the two parameters are -27,-243, giving 0,-12288000.
+At \(J_1=1728\) the equation is \((t^2-486t-19683)^2=0\).
+The discriminant of the quadratic is \(324^2\cdot3\), and one root
+is below -27 while the other is positive. The conjugate \(J_3\)-values
+have opposite signs, so neither is rational.
+
+For \(a=J_1(5)\) remove \(t-5\) from
+\((t+27)(t+243)^3-at^3\). The monic cubic reduces modulo 7 to
+\(t^3+t^2+2t+4\), with values \(4,1,6,4,1,3,2\) at 0 through 6,
+so is irreducible over Q. If a root mapped to rational j, the
+cubic would divide \(P_j\).
+The remaining monic linear factor has constant term 36 minus the
+cubic's quadratic coefficient, hence is 7-integral with constant
+term zero modulo 7. But \(P_j(0)=729\) is a unit. This excludes
+the entire orbit without assuming j is 7-integral.
 
 For the original \(\Sigma^{(3)}\) add finite j-images of all eight
 \(X_H(\mathbb Q)\) in Theorem 7.6. For the reduced choice use just
@@ -311,14 +335,15 @@ a unit. No period approximation is involved.
 - These operations really are finite. Use compatible semialgebraic
   triangulations of compact sets with boundaries, inverse images
   of G, its vertices and edges marked. Existence is the compact
-  semialgebraic triangulation theorem (Bochnak–Coste–Roy, 9.2.1).
+  semialgebraic triangulation theorem (Bochnak–Coste–Roy, 9.2.1,
+  also [[https://josefer-ucm.github.io/articulos/tams3.pdf#page=4][Theorem 2.6 here]]).
   One can enumerate complexes and formulas for homeomorphisms,
   verifying them by real closed field quantifier elimination,
   including compatibility. Real algebraic coefficients suffice
   by transfer applied to the finite formulas with parameters.
   Projective charts can equally be encoded by normalized Hermitian
   projectors. Compute induced maps by subdivision and simplicial
-  approximation of pairs, testing the open star conditions by the
+  [[https://pi.math.cornell.edu/~hatcher/AT/AT-doublepage.pdf#page=93][approximation]] of pairs, testing the open star conditions by the
   same decision procedure. At a boundary vertex choose an image
   vertex in the target boundary subcomplex. Compactness guarantees
   success after subdivision. Fundamental classes up to sign,
@@ -356,7 +381,7 @@ a unit. No period approximation is involved.
   over the *same* graph by connected components over each closed
   interval and endpoint matching, and test simultaneous permutation
   conjugacy. Existence over Q is supplied by Theorem 4.6. A match
-  is an isomorphism over C by Riemann existence (SGA 1 XII, 5.1).
+  is an isomorphism over C by [[https://www.math.columbia.edu/~haodong/et.pdf#page=43][Riemann existence]] (SGA 1 XII, 5.1).
   It exists over the algebraic closure by the finite generic
   isomorphism test or by descent of finite polynomial data.
   There is no twisting ambiguity even after forgetting A.
@@ -453,15 +478,148 @@ Embed by \([S^4:S^3T:S^2T^2:ST^3:T^4:Z]\) with \(h=T/S\),
 the first five coordinates and write the homogeneous octic as a
 quadratic in those coordinates. They cannot all vanish. The S and
 T charts are the two smooth double-cover charts by squarefreeness.
-Clear no height constants. A generating basis is
+A generating basis of differentials is
 \(dh/z,h\,dh/z,h^2dh/z\), \(z=Z/S^4\). At a simple branch point
 use \(dh/z=2dz/P_8'(h)\), and at infinity use \(1/h,z/h^4\).
 The canonical map is the quadratic Veronese of the base. The
-Theorem A input is now explicit, with the closure of
-the generic equations in projective space understood as schematic
-closure over Z. A first check on any returned cut is inclusion of
+Theorem A input is now explicit, using schematic closure of the
+projective curve over Z. A first check on any returned cut is inclusion of
 both points at h=0 (z=±3645) and both at infinity (z/h^4=±5).
 All four map to the cusp. Factor the cut and project via \(J_3(y)\),
 then test actual row-7 lifts. This tests the rational-point step
 without a giant torsor. Checking these four points alone cannot
 certify that a proposed cut works.
+
+* Closeout (ej + tt)
+** A smaller computable exclusion for the same criterion
+
+The union over *some* vanishing root in cofinite.tex overcounts.
+Start with the intersection at 31 and 43. For each non-CM candidate
+j test all three primes including 7 for surjectivity by the splitting
+field of torsion of the displayed j-model. For each root orbit of
+\(P_j\) test admissibility, (b)–(d), and the four-cycle in its own
+stabilizer by splitting the three y-preimages and adjoining their
+sheet square roots over Q(w) as in criterion.tex Lemma 6.3. Use D
+itself where defined. Test nonvanishing by absence of a rational
+lift over Q(w) on the actual cover. Delete j as soon as the conditions
+of cor:route hold together for one pair (ell,w). For fixed prime
+bounds use that prime alone. This also rechecks omitted fibres
+without assuming the generic decomposition-group description there.
+By the theorem every j outside the starting set already passes at
+one prime. Thus for the three-prime test one can compute *exactly*
+the residual non-CM failures of this sufficient route. It need not
+be an exact obstruction even to other certificate arguments.
+
+** Beyond rational j — effective bounded-degree points
+
+Here use Theorem A through dimension four, beyond its curve case.
+The following general lemma explains why a varying discriminant
+need not obstruct even the full \(W_\ell\).
+
+Let X/Q be a smooth projective geometrically integral curve with
+geometric gonality strictly greater than 2d. Under Theorem A through
+dimension d one can list all closed points of X of degree <= d.
+The gonality bound is a promise. No effective proof of that bound
+or Mordell–Weil generators are inputs.
+
+*Geometry.* For \(1\le e\le d\) work in \(\mathrm{Sym}^e X\).
+Every positive-dimensional geometric integral subvariety has
+big canonical bundle on a smooth projective resolution. To see
+this over C, write a general divisor in the subvariety as
+\(\sum m_i P_i\), locally labelling distinct support points on
+the stratum of constant multiplicities. After a finite étale
+labelling on a dense open, take an irreducible component and
+separate constant and moving coordinates. At a general point
+each moving coordinate has nonzero differential in characteristic
+zero. The labelled stratum has local coordinates the distinct
+points, so together the moving differentials have full rank.
+
+Identify the Picard torsor with the Jacobian over C. Under the
+Abel map the tangent r-plane of the subvariety, r its dimension,
+maps into \(H^0(K_X)^*\) by the sum of the differentials of
+the moving coordinates times their evaluation vectors and
+multiplicities (differentiate the sum of [[https://www.mi.uni-koeln.de/geometrische_analysis/COMPLEX_GEOM_16_17/lecture5.pdf#page=5][Abel integrals]]).
+Any <= 2d distinct evaluation lines are linearly independent.
+Indeed an effective divisor D of that degree has \(h^0(D)=1\),
+else a pencil contradicts gonality, and Riemann–Roch gives
+\(h^0(K_X-D)=g-\deg D\). Hence the image has rank r and its
+minimal support in the moving span includes *every* moving point.
+
+If two general tangent images agree, independence on the union
+of their two moving supports forces those supports to coincide.
+The constant coordinates are fixed on the chosen component and
+multiplicities have finitely many assignments. The Gauss map is
+therefore generically finite. On the resolution the wedges of r
+pullbacks of invariant one-forms give global canonical sections.
+Their projective map is the Plücker image of that Gauss map, so
+the canonical bundle is big. This argument includes subvarieties
+contained in diagonals and uses no assertion about general type
+descending under a finite quotient.
+
+*Effective descent.* Construct each symmetric power by the finite
+permutation quotient of the projective product (Segre embedding,
+invariant graded ring). Recursively process reduced Q-irreducible
+subvarieties. For a non-geometrically-integral one, rational points
+lie in the union of pairwise intersections of distinct geometric
+components by Galois transitivity. Descend that closed union to Q
+and recurse in smaller dimension. In dimension zero just solve.
+Otherwise compute a smooth projective resolution R over Q with
+an explicit isomorphism over a dense open. Existence is ordinary
+[[https://www.math.purdue.edu/~wlodarcz/Hiron-Complexity/hiron-complex.pdf#page=2][characteristic-zero resolution]] (Hironaka). To make this effective
+one may enumerate projective equations, morphism charts, opens and
+inverse charts and verify smoothness, geometric integrality,
+dimensions, coverage and identities by polynomial algorithms.
+The isomorphism on dense opens suffices. Include the complement
+of the chosen open downstairs in the recursion.
+
+On R take the same empty boundary, Q, r=1, epsilon=1/2 and C=-1
+as before, now with \(A=K_R\) big by the geometry just proved.
+There is a nonzero canonical section s over Q by base change of
+global sections. Find it by enumeration. Choose a very ample
+bundle M of sufficiently high power that \(K_R\otimes M\) is
+generated, searching and checking. Present \(K_R\) by generators
+of \(K_R\otimes M\) including all \(s t_i\), minus generators
+\(t_i\) of M. Use this twice. Off the zero divisor of s, the
+height of the larger tuple dominates that of the subtuple
+\((s t_i)\), which equals the projective height of \((t_i)\) by
+the product formula. Thus h >= 0 there with no unknown additive
+constant. All rational lifts lie in the computed proper cut or
+the zero divisor of s. Project those closed subsets properly to
+the input subvariety and recurse on their images too. Dimension
+strictly decreases. This gives all rational points of every
+symmetric power in question, with no appeal to effective constants
+in Theorem B. Decompose the resulting invariant divisors into
+closed points by finite algebra. Conversely each closed point of
+degree e supplies such a divisor of degree e. This proves the lemma.
+
+Apply it with \(X=\bar T_\ell\) for the actual cover and d=4,
+since gonality >= 10. Keep points over admissible w with equal
+residue degree upstairs and downstairs. Equality is equivalent
+to equality of the nested fields. Project and include conjugates.
+This computes *all* \(W_\ell\) of gonality.tex:159–173, even for
+nonrational j. It makes no claim for unrestricted degrees. The
+curve-only argument above is shorter and needs less of the claim.
+
+** Mystery ledger
+
+- Settled. A finite arithmetic family is recoverable with a stopping
+  count because the geometric invariant space vanishes. Selecting
+  the particular cover is possible because the comparison scalar
+  conjugates the permutations and the geometric deck group is trivial.
+  The integral content is computable in principle, with no value
+  calculated here.
+- Settled. Field equality costs nothing for a vanishing specialization.
+  The explicit finite part B collapses to five values by conjugacy
+  and a cubic reduction modulo 7.
+  The resolvent genus estimate follows from moving divisors. The
+  separate symmetric-power argument removes even the rational-j
+  restriction if higher-dimensional Theorem A is granted.
+- Settled. Neither p=37 nor a bounded H1 sieve supplies the sought
+  density conclusion by itself. The former supplies two eligible
+  coefficients, the latter remains a useful finite check.
+- Open evidence boundary. The claimed effective inequality itself
+  remains an external hypothesis. A working proof-search implementation
+  and a verified proper cut on Y would be the first concrete test.
+  Even a complete list of residual j would need new pointwise
+  Griffiths input to decide genuine failures. No unexplained step
+  remains in the conditional superset reduction.
