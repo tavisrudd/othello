@@ -53,3 +53,16 @@ gap.
 Record evidence and limits, independent technical review, dispositions
 and a calibrated editorial brief. Give Opus one concrete example and
 a precise comparison task. Withhold performance and priority claims.
+
+* Private record · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e54-6c8f-7380-899a-724d9aa808c6
+:ADDED: [2026-12-13 Sun 00:35]
+:END:
+
+- [[file:proof.org][Proof at 42ee448c1]] · [[file:fable-review.org][Independent technical read]] · [[file:review.org][Dispositions and mystery ledger]].
+- [[file:example.org][Seven-link comparison for Opus]] · [[file:guide.org][Provisional guide plan]].
+- [[file:brief.org][Proposed charter and checklist]]. Technical review accepted after
+  delimiting the finite estimate at n≥4 and checking n=3 separately.
+  Pending Tavis's charter approval. No manuscript, public release,
+  priority finding, software experiment or performance conclusion.

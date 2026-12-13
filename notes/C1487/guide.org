@@ -1,0 +1,77 @@
+#+title: C1487 · Provisional private visual guide plan · 13 December 2026
+
+* Coverage and reader
+:PROPERTIES:
+:ID: org:01a26e54-6c84-70e4-bd68-39f4ef534218
+:ADDED: [2026-12-13 Sun 00:35]
+:END:
+
+For the algorithmist in [[file:brief.org][the proposed charter]], explain how a correction
+small enough to bound can still determine the winning partition.
+Guide to the whole proposed result A–C, using [[file:proof.org][42ee448c1]] and the
+[[file:example.org][seven-link proof at 7a093b41a]]. The width interpretation and the
+two uniform error certificates are imports into the pictures. No
+approved manuscript, title, abstract, introductory passage, author
+line, public revision, repository or landing URL yet. Recheck all
+against the approved article before drawing.
+
+* Cover and six planned plates
+:PROPERTIES:
+:ID: org:01a26e54-6c84-70e4-bd68-39f344f63988
+:ADDED: [2026-12-13 Sun 00:35]
+:END:
+
+- Cover, exact example. Two identical four-by-four count grids with
+  the four occupied half-mass sites of the second fit marked by solid
+  disks in their respective layers. Ask which fit uses the shorter
+  recurrence. The [[file:example.org][seven-link example]] licenses the count.
+- 01, exact example plus from the paper. Place the seven lengths on
+  a common scale above two fitted rows. Let the reader group the
+  deviations by block and sum their squares. Raw costs 1 and 4/3
+  both fit. Put normalization by 256 and the planar certificate for
+  T=2 alongside. The sphere has its own multiplier, see [[file:proof.org::#error][C]].
+  Which feasible row wins?
+- 02, exact example. Hold unit spacing fixed. Mark the two target
+  levels for the first fit on two 5 by 3 grids and for the second
+  on two 4 by 4 grids. Count zero versus four lattice points.
+  Label the equations and count limits from [[file:example.org][the example]]. Show the
+  imported occupation-to-width rule alongside. Width drops by one.
+  Can one optimize cheaply without counting every hit?
+- 03, local argument. With x≤y and u≤v show the crossed and ordered
+  assignments on aligned axes. A rectangle of sides y−x and v−u,
+  counted twice, measures the squared-error saving. Then delimit a
+  last interval and show its predecessor cell and rounded increment.
+  The [[file:proof.org::#product][product DP]] can order the data. What is lost in ignoring q?
+- 04, local argument and from the paper. In a 4 by 4 count square
+  trace the bottom row and right edge, then peel again. Mark middle
+  rank and show that a positive mass fiber meets each chain at most
+  once. Import the extension to products and the central binomial
+  estimate from [[file:proof.org::#concentration][A]]. Display both sides of the cutoff, including
+  exact search for small n. Can the accuracy cost be polynomial?
+- 05, illustration plus local argument. Separate the two clouds and
+  middle list schematically, with cardinalities printed and no implied
+  scale. In a separate exact lattice inset show primitive steps
+  (p+1,−p) and the wider spacing for a competing numerator at least
+  p+2. The [[file:proof.org::#exclusion][gap inequality]] imports the quantitative comparison
+  with d². The ratio is forced. What forces equal sizes?
+- 06, local argument plus from the paper. Align the two bounds on
+  the odd divisor for d≠0 on one ordered line, explicitly schematic
+  in distance. Their reversed endpoints exclude every nonzero d.
+  Use k=1, t=(1,2), U=2 to show the required crossing of middle
+  assignments. Import the general [[file:proof.org::#exclusion][witness extraction]] and indicate
+  the integer gap of one against the allowed excess 1/2.
+  Close with both schemes and the condition P≠NP.
+
+* Deferred checks
+:PROPERTIES:
+:ID: org:01a26e54-6c84-70e4-bd68-39f29e62bcc6
+:ADDED: [2026-12-13 Sun 00:35]
+:END:
+
+Use the [[file:../visual-proof-design.md][White Atlas standard]] for A4 landscape, STIX Two, IBM Plex
+Mono, the specified palette and independent shape encodings. One
+right-aligned evidence label per panel. Verify all lattice incidences,
+preserve provisional status, check numbered headers and linked footers,
+and inspect every PDF and PNG in colour and grayscale. Check metadata,
+reading order, alt text and the README accordion on desktop and phone.
+No render, navigation check or reader test is implied by this plan.
