@@ -68,29 +68,27 @@ Keep [[file:../C1480/index.org][C1480]] as release coordinator. Reassess when a 
 changes a claim or a decision clears. The list below this heading
 retains the evidence and briefs. It does not set a second queue.
 
-Three decisions now inform the ranking. [[file:../C1536/terminal.org][C1536]] certifies over
+Four decisions now inform the ranking. [[file:../C1536/terminal.org][C1536]] certifies over
 99.85% of positive adaptive information by a parallel batch in
 the uniform 64-of-4096 model. [[file:../C1522/compact.org][C1522]] matches two scalar entropy
 terms under finite equal-weight inputs and restricted queries.
 [[file:../C1544/two.org][C1544]] closes the two-change optimum at 34 losing pairs and
-reduces the public checksum to two bits. All three have private
+reduces the public checksum to two bits. [[file:../C1545/weighted.org][C1545]] converts a
+binary validation test to one weighted optimization. For Opus
+use [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] and the [[file:../C1545/controls.org][cheaper paired control]]. All four have private
 proof reviews. They establish no measured speedup or priority.
 
-1. A+ · [[file:../C1545/index.org][C1545 anytime regret]]. Decide whether one common
-   competitor tightens the bound enough to pay for checking.
-   This informs both scheduling and heuristic search. Opus can
-   assess [[file:~/src/ergodis-private/notes/C1696/index.org][Ergodis C1696]] independently.
-2. A+ · [[file:../C1537/index.org][C1537 agreement]] and [[file:../C1515/index.org][C1515 balanced-trace-decoding]].
+1. A+ · [[file:../C1537/index.org][C1537 agreement]] and [[file:../C1515/index.org][C1515 balanced-trace-decoding]].
    Use the same forty positions to show the 4, 3 and 2 public
    bit costs. Compare [[file:../C1549/index.org][Evolve discovery]] with exact controls.
    Keep [[file:../C1538/index.org][adaptive readings]] separate.
-3. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
+2. A · [[file:../C1533/index.org][C1533 solver budgets]], then [[file:../C1540/index.org][C1540 eviction feedback]]
    and [[file:../C1547/index.org][C1547 predictions]]. Require credible timing and storage.
-4. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
+3. A · [[file:../C1539/index.org][C1539 recovery]], [[file:../C1512/index.org][C1512]] and [[file:../C1514/index.org][C1514]] if a repair
    decision distinguishes the propositions.
-5. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
+4. A− · [[file:../C1531/index.org][C1531 switching]], [[file:../C1542/index.org][C1542 observation time]] and
    [[file:../C1548/index.org][C1548 sampling]]. Check the physical realization first.
-6. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
+5. Conditional · [[file:../C1546/index.org][C1546]] needs useful certified coverage,
    [[file:../C1541/index.org][C1541]] a stochastic gate, [[file:../C1513/index.org][C1513]] aggregate-only access
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.

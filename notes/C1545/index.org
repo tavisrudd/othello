@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1545
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:20]
   Note: Compare a common competitor against replication bounds under unfinished solves.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:25]
+  Note: Reviewed weighted decision cutoff and joint scale control. Equal-data comparisons include simpler winner and delayed-ticket falsifier. Ergodis C1697 owns assessment.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,10 +42,15 @@ Private assessment under notes/C1545/. Use [[file:../C1543/bounds.org][the revie
 and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
 Coordinate evidence with [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]].
 
-* TODO Test anytime bounds on expected regret with unfinished scenario solves
+* DONE Test anytime bounds on expected regret with unfinished scenario solves
 :PROPERTIES:
 :ID: org:01a270c1-f3dd-75ff-a78b-fa6b6a958fe4
 :ADDED: [2026-12-13 Sun 11:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:25] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Audit multiple-replication gap estimates, sequential inference
@@ -64,3 +73,28 @@ Retain the established validation route if it dominates.
 - [[file:../C1536/index.org][C1536 · Sensing comparison]]
 - [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
 - [[file:../C1546/index.org][C1546 · Randomness in search]]
+
+* Decision and review · 13 December
+:PROPERTIES:
+:ID: org:01a270de-4067-746d-b236-6ee681d56c9f
+:ADDED: [2026-12-13 Sun 12:25]
+:END:
+Use [[file:weighted.org::*Stop at a decision threshold instead of proving optimality][the integer cutoff]] as the first Opus control. For binary
+scenarios the exact common-rival numerator for a fixed bet is
+one weighted optimum. The worked threshold can pass before
+proof of optimality. [[file:controls.org][Delayed replies]] give both a simpler
+winning comparator and a severe selection failure. [[file:mixture.org][Combining scales]]
+supports inspection before choosing a statistical scale from
+a protected bank. [[file:sources.org][Four positive source comparisons]] separate
+established paired validation, inexact optimization and asymptotic
+stopping from the finite-time claim. Use the unweighted benchmark
+there for unequal block sizes. No priority determination.
+
+Two cold Astra journal-style reads checked the weighted proof,
+controls and joint test. Added the equal-information held-ticket
+comparison, binary block qualification and explicit transfer
+scope. A directed recheck passed the integer cutoff and held
+threshold. Added a strict common-rival gain for two bets.
+See the individual mystery ledgers. No incidental discovery
+outside scope. [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] has the controls. Weighted solver
+support, calibration and wall time remain product questions.
