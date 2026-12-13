@@ -118,3 +118,23 @@ local GFM rendering, all 15 images loaded and seven thumbnail jumps
 and returns worked from both fold states at 1120 and 390 pixels.
 No public footer link or release checks apply to this private draft.
 A fresh guide read is separate from the earlier proof report.
+
+* Reader disposition · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26eb3-5908-7090-b132-117c53301ddc
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+[[file:fable-guide.org][Fable's unaided report]] at 4c4218948 covers b32be902d. The reader
+recovered the four aligned contributions and both directions of the tag
+map. Accepted all clarifications. Plate 3 gives the reduced matrix
+explicitly. Plate 4 explains why 15 leaves room for the pads. Plate 5
+now specifies positive numerator and denominator integers encoded in
+binary and the pairwise distinctness check. This is the general rational
+encoding of A. There is no claim for dyadics. The growing even family
+and odd obstruction remain separate. The reader recommended private use.
+
+Rebuilt and compared every output byte. Only plates 3–5 changed among
+the page images. Reinspected those in colour and grayscale. The other
+five images are identical to the previously checked versions. All 14
+panel labels and Firefox checks at 1120 and 390 pixels passed again.

@@ -201,8 +201,9 @@ $n-m-1$ negative directions. Their difference is $\sigma=2m-n+1$.
 \begin{panel}
 \sub{Measure the local contribution}{local argument}
 Fix the last angle at zero. The other $d=n-1$ relative angles remain
-independent and uniform. The rank-one determinant formula on the
-remaining Hessian multiplies its diagonal determinant by
+independent and uniform. For $u=(v_1,\ldots,v_d)$ the reduced Hessian
+is $-2s\,\mathrm{diag}\,u+2uu^\top$. The rank-one update multiplies
+the determinant of its diagonal part by
 $1-\sum_{i<n}v_i/s=v_n/s$. Its absolute determinant is therefore
 $J=(2s)^d\prod_i w_i/s$, the same for every witness.
 \medskip
@@ -235,7 +236,8 @@ terms cancel, so their sum alone cannot decide smoothness.
 \begin{panel}
 \sub{Put the label in a ternary place}{exact example}
 For each entry offer an out tag and an in tag. Give both
-the same multiple of 15. Add the source entry only to the in tag.
+the same multiple of 15. This leaves room for the extra entries on
+plate 5. Add the source entry only to the in tag.
 \begin{fig}
 \foreach \x/\t in {1/label,3/out,5/in,7.6/quotient,10.45/remainders}
  \node[secondary] at (\x,4.88) {\t};
@@ -322,10 +324,11 @@ therefore runs in polynomial bit time.
 
 Counting labelled subset sums is parsimoniously $\#\mathrm P$-complete
 (proof C). Plates 4 and 5 preserve that count, and plate 3 identifies
-it with the normalized coefficient. Membership needs one guessed bit
-per label. Clear the rational denominators by their product and check
-the quarter sum exactly. For positive binary fractions this also checks distinctness,
-normalization and the strict promise. Invalid inputs give zero or rejection.
+it with the normalized coefficient. Encode each rational by its numerator
+and denominator, both positive integers written in binary. Clear the
+denominators by their product. Check pairwise distinctness, sum one,
+$n=4m$ with $m\ge1$ and $\delta<2^{-n}$ before guessing one bit per
+label and checking the quarter sum. Invalid inputs give zero or rejection.
 \medskip
 
 For $n=4m+1$ a quarter subset of size $k$ forces
