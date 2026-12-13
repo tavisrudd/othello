@@ -1,0 +1,277 @@
+#+title: C1510 · Exact limiting overlap when the input and release grow together · 13 December 2026
+
+* A Gaussian optimization problem
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-7872046b94b4
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+Use the [[file:2026-12-13-block.org][observed-block model]]. The sampler receives n iid draws from
+an arbitrary law p on k=d+1≥2 categories. For any two raw input
+blocks and every event, output probabilities must be within factor
+a. Score the output law after averaging over the input, against
+N iid draws from p. Write B_blk for the best guaranteed overlap
+(one minus TV). Fix k, let n/N→C with 1≤C<∞ and a/N^(d/2)→L
+with 0<L<∞. Write V=π^(k/2)/Γ(k/2), λ=L/V and let φ and G
+be centered Gaussian densities on R^d with covariances I and I/C.
+Then
+\[
+ \lim B_{\rm blk}=\max_{f\ge0,\ \int f+\|f\|_\infty/\lambda\le1}
+                \int\min(\varphi,G*f).
+\]
+All integrals in this display are Lebesgue integrals on R^d.
+The cap costs probability mass before smoothing. The function f describes the local part of the release law
+relative to the observed frequencies.
+
+A maximizing density of subprobability exists. For any maximizing
+sequence pass to a vague limit of the measures and a limit of
+their heights. The limit is dominated by the limiting height
+times volume, and its mass is at most the liminf by exhaustion.
+Gaussian convolutions converge pointwise by truncation since
+the masses are bounded by one. Domination by φ gives convergence
+of the objective. Rotation averaging can only improve this concave
+objective. The value is positive by using a small positive bump.
+
+* Counts and local coordinates
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-78717e874021
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+Use counts on both sides. Within each input count class average
+the kernel uniformly. Permute the outputs uniformly as well.
+Privacy survives, and the TV risk cannot rise since the target
+is symmetric. Conversely any private count rule lifts by uniform
+permutation. Overlap on counts then equals overlap on strings.
+
+For zero-sum vectors w let A_p w be the coordinates of w/√p in
+an orthonormal tangent frame perpendicular to √p. Square roots
+and division are coordinatewise. Take a continuous frame by
+reflecting the last coordinate vector to −√p and using the
+images of the first d vectors. The reflection is across the
+hyperplane normal to e_k+√p. Thus the frame extends continuously
+to the closed orthant. Use A_p only at positive p. On the first
+d affine coordinates its absolute determinant is
+\(D(p)=\prod_i p_i^{-1/2}\) by the metric determinant in the
+[[file:2026-12-13-transition.org][transition proof]]. The Fisher probability π has density D/V.
+
+Some facts used below follow directly from these coordinates.
+
+- On a compact interior set all maps and their inverses are
+  uniformly bounded. Even on moving sets with min √p_i≥b_N,
+  √N b_N→∞, bounded local shifts √N A_p(q−p) imply max_i
+  |q_i/p_i−1|=O(1/(√N b_N)). Hence A_q A_p^{-1}=I+o(1)
+  and D(q)/D(p)→1 uniformly for bounded shifts.
+- For empirical output proportions y the lattice of √N A_p(y−p)
+  has cell volume D(p)N^(−d/2) and diameter O_k(1/(√N b_N))
+  for the standard affine parallelepipeds. On bounded regions
+  it fills the lattice without truncation for large N, since
+  each count Np_i dominates its local change. Continuous compact
+  test functions therefore give uniform Riemann sums, also for
+  translated lattices. The input lattice with n in the denominator
+  has the corresponding volume D(p)N^(d/2)/n^d.
+- Under p the standardized output mean √N A_p(y−p) tends to φ
+  and the input mean √N A_p(q−p) tends to G, uniformly in the
+  sequential sense on these moving sets. Indeed the one-letter
+  normalized covariance is I and the scaled summands are bounded
+  by O_k(1/(√N b_N)). Use the triangular array CLT in each direction.
+  On every bounded local region the exact count probability at y
+  divided by its lattice volume tends uniformly to φ evaluated at
+  its local position. Stirling gives prefactor
+  D(y)(2πN)^(−d/2) and exponent −N KL(y∥p), equal to
+  −N‖A_p(y−p)‖²/2+o(1) by the relative change bound.
+- Under the prior π the predictive count probability J_m(q)
+  at empirical proportions q from m draws is asymptotic to
+  D(q)/(V m^d) uniformly when min_i m q_i→∞. Multiply the
+  [[file:2026-12-13-transition.org::*A matching floor and cap][Dirichlet integral]] by the multinomial coefficient and use
+  Γ(t+1/2)/Γ(t+1)∼1/√t and Γ(m+1)/Γ(m+k/2)∼m^(1−k/2).
+
+* Converse · condition on the input type
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-7870bd5515a4
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+Choose a sequence approaching the limsup. Use g(y)=min_q K_q(y)
+for the private count kernel K. Then g≤K_q≤ag. Pass to a
+subsequence where x_N=∑g→x. For the converse draw p from π.
+Process both the target and actual joint laws of (p,y) by the
+same map
+\[
+                         z=\sqrt N A_p(y-p).
+\]
+The guaranteed overlap cannot exceed their average overlap,
+which cannot exceed the overlap after processing. The target
+converges weakly to φ by the CLT. The common floor contributes
+nothing on compact z sets in the limit. A fixed y can occur in
+such a set only for p within O(1/√N) in the square root metric,
+since |√y_i−√p_i|≤|y_i−p_i|/√p_i. The uniform volume bound in
+the [[file:2026-12-13-simplex.org][simplex proof]] gives O(N^(−d/2)) after integrating p.
+
+For the remainder form the subprobability on local displacements
+\[
+ \nu_N=\sum_{q,y} J_n(q)(K_q(y)-g(y))
+                      \delta_{\sqrt N A_q(y-q)} .
+\]
+Omit input types with zero letters. They have vanishing prior
+probability by conditioning on the almost surely positive p.
+Pass to a vague limit ν, of mass at most 1−x.
+
+For any nonnegative continuous compactly supported ψ, restrict
+q first to a fixed compact interior set. For each y,
+\[
+ \sum_{q\ \mathrm{restricted}} J_n(q)\psi(\sqrt N A_q(y-q))
+ \le \frac{N^{-d/2}}{V}\left(\int\psi+o(1)\right)
+\]
+uniformly in y. Indeed a contributing y lies in a slightly enlarged
+compact interior. Freeze A and D at y, with uniform o(1) errors
+in the test argument and relative weights, and enlarge to the
+whole local lattice. A bounded enlargement of the support has
+O(n^d/N^(d/2)) points. Apply the input Riemann sum above.
+Multiplying by (a−1)g(y) and summing bounds the restricted integral.
+The omitted contribution before this multiplication is bounded
+directly by ‖ψ‖∞ times the predictive mass of omitted inputs,
+arbitrarily small on exhausting the interior since q→p under π.
+Thus ν=f du for some 0≤f≤Lx/V.
+
+The transformed remainder converges vaguely to G*f. To see why,
+condition on q. The posterior of p is Dirichlet(nq_i+1/2).
+On compact interior q the vector √N A_q(q−p) converges uniformly
+in distribution to G. Indeed use independent gamma variables of
+shapes nq_i+1/2 and divide by their sum. After subtracting nq_i
+and dividing by √(nq_i), they converge to independent standard
+normals by writing each as a sum of nq_i exponentials and one
+gamma of shape 1/2. Normalization projects off √q to first order.
+This proves the assertion along every sequence in the compact
+set, using a convergent subsequence if necessary. Conditional on
+q, y is independent of p.
+
+For bounded u=√N A_q(y−q) and bounded posterior displacement v,
+the processed variable is A_p A_q^{-1}(u+v)=u+v+o(1).
+For bounded v and sufficiently large u in norm it misses any
+fixed compact test support. Posterior tails are uniformly tight.
+Consequently conditional expectations of a continuous compact
+test ψ differ from (G*ψ)(u) by o(1) uniformly on the compact
+input set and all y, by truncation and uniform continuity.
+Exhaust the interior as above. Use G*ψ vanishing at infinity to
+pass through vague convergence. This proves the claimed limit.
+
+Finally take a vague subsequential limit of the common part of
+the two processed measures (their pointwise minimum relative to
+their sum). It retains its mass by target tightness and is dominated
+by both limiting measures by testing against positive compact
+functions. Thus limsup overlap is at most ∫min(φ,G*f). Together
+with the mass and height bounds this proves the converse.
+
+* Attainment · interior kernel
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-786f89af651c
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+It suffices to consider nonnegative continuous compactly supported
+f with mass m=1−x in (0,1) and height strictly below λx. Indeed
+truncate, convolve with a continuous compact approximate identity
+and scale down slightly. L¹ approximation suffices by contraction
+of convolution and clipping. Choose b=N^(−1/4). All rows will
+have a common floor g of mass x, including (x−o(1))J_N and a
+boundary reserve specified below. The remaining row mass m must
+fit below (a−1)g.
+
+Whenever min √q_i≥b, place residual mass on output types y
+proportional to
+\[
+       D(q)N^{-d/2} f(\sqrt N A_q(y-q)).
+\]
+Normalize to m. The sum before normalization is m+o(1) uniformly
+by the lattice estimate. For every term on the support, min √y_i
+is at least b/2 for large N and D(y)/D(q)→1 uniformly. Thus
+(a−1)g(y) is at least (λx−o(1))D(q)N^(−d/2) by the predictive
+formula. Strict height slack proves feasibility. Elsewhere define
+this interior rule arbitrarily within the band, for example using
+the full row g/x.
+
+For truth p with min √p_i≥3b/2 the interior rule averaged over
+q has overlap at least ∫min(φ,G*f)−o(1), uniformly. For output
+positions z=√N A_p(y−p) in a fixed bounded region, divide residual
+probabilities by D(p)N^(−d/2). On bounded input displacements
+v=√N A_p(q−p) the resulting conditional values are f(z−v)+o(1)
+uniformly. One may discard all other inputs for a lower bound.
+More explicitly multiply by a continuous cutoff of v supported
+on a large ball and equal to one on the concentric ball of half
+the radius. The CLT and uniform continuity give a uniform lower
+bound by the convolution with the cutoff Gaussian, minus o(1).
+This follows along every sequence of z in the compact region by
+passing to a convergent subsequence. Take the minimum with the
+target local density and sum by the lattice rule. Then exhaust
+the input and output regions. The nonnegative floor need not be
+counted toward this guarantee.
+
+* Attainment · input types near faces
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-786e9e3508b4
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+For fixed 0<η<1/2 let M=⌊(1−η)N⌋. For large N, M/n stays
+bounded away from zero and one. Draw M positions uniformly without
+replacement from the n inputs. Then append N−M independent draws
+from the empirical law of the selected M. Call the resulting
+output count law H_q. Unconditionally the first M draws are iid p.
+The divergence of this ordered construction from the iid target
+is at most (N−M)(k−1)/M by the conditional chain rule and
+E KL(p̂_M∥p)≤E χ²(p̂_M∥p)≤(k−1)/M on the true support.
+Consequently the count law after averaging is within O_k(√η)+o(1)
+in TV uniformly in p. If C>1 one can take M=N directly.
+
+There is a common dominating measure U for H_q on the set
+min √q_i≤3b, with mass o(N^(d/2)). First bound the selected
+counts l with sum M, before appending. Their hypergeometric
+law equals that of independent Binomial(nq_i,M/n) variables
+given sum M. Conditioning costs O(√N) by Stirling at the mean.
+Each point probability is at most a constant times (l_i+1)^(−1/2)
+by Stirling at the mode, since nq_i≥l_i for positive probability.
+Constants may depend on C and η. Also some l_i≤9nb². The envelope
+\[
+      K\sqrt N\prod_i(l_i+1)^{-1/2}
+               \mathbf 1_{\min_i l_i\le9nb^2}
+\]
+has total O(N^(d/2)b). Indeed summing the product over j counts
+of total S costs O_j((S+1)^(j/2−1)), by induction splitting the
+last convolution at S/2. Sum the small coordinate first using
+O(√n b) and the other k−1 at total comparable to N. The append
+kernel depends only on l. Applying it to the envelope preserves
+mass and gives U. Take
+\[
+ g=(x-m|U|/(a-1))J_N+mU/(a-1).
+\]
+For large N this is positive and g+mH_q lies in the band for
+the indicated boundary inputs. Elsewhere extend that rule within
+the band arbitrarily.
+
+Blend the two full rules using a boundary weight equal to one
+for min √q_i≤3b/2, zero from 5b/2 onwards and linear in between.
+Every raw row remains in the same band. Replacing this weight
+by its value at p in the averaged law costs o(1) TV uniformly
+since E‖√q−√p‖²≤k/n. Any nonzero interior weight at the truth
+uses the proved interior guarantee. A nonzero boundary weight
+leaves b/2 slack before 3b. The probability of leaving
+the prescribed region then tends uniformly to zero. The boundary
+overlap is at least m times (1−O_k(√η)−o(1)), and m bounds the
+proposed value for f from above. Concavity of overlap proves
+attainment by first letting N grow and then η decrease to zero.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27067-0b25-70cb-8621-786dbc25c36a
+:ADDED: [2026-12-13 Sun 10:15]
+:END:
+
+Averaging the input under Fisher volume leaves a Gaussian posterior
+error independent of the output conditional on the input counts.
+Its convolution is unavoidable. The raw privacy restriction
+survives as a bound on density before convolution. This avoids
+an assumption of translation invariance on the original simplex.
+Astra checked the boundary envelope and the extra approximation
+for C=1. The interior and global argument require independent review.
+No statement about C<1, growing dimension, finite rates or priority.
