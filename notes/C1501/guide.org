@@ -1,0 +1,124 @@
+#+title: C1501 · Private radial moment guide · 13 December 2026
+
+* Purpose and scope
+:PROPERTIES:
+:ID: org:01a26eca-f1c8-7416-9f2b-1eb0ef46feca
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+The reader studies inverse problems or the received power of a fading
+radio signal. Can a receiver's population power moments certify that
+the weakest of three paths has squared length above one? Five can
+fail on an open set. Six identify the full parameter vector, including
+on the boundary. The main inference is the difference between seeing
+the two branches separate locally and ruling out every other fit.
+
+Working title Radial Moments under Anisotropic Gaussian Noise. Proposed
+owner Tavis Rudd. Use the two private proof records [[file:lower.org][lower at 4c5313544]]
+and [[file:upper.org][upper at 61daca8ac]]. The [[file:astra-lower.org][lower proof review]] accepts the interior
+obstruction. Incorporate its suggested clarifications. The upper proof
+has a [[file:astra-upper.org][separate technical review]]. No approved article, public destination, baseline
+PDF or author-approved opening is assumed. Keep the private draft
+designation. Check scope against any later approved charter, title,
+abstract, introduction and evidence before considering public use.
+
+* Plate plan
+:PROPERTIES:
+:ID: org:01a26eca-f1c8-7416-9f2b-1eaff3c5f4d8
+:ADDED: [2026-12-13 Sun 02:45]
+:END:
+
+- Cover. An exact parabola in the analytic local coordinate of
+  [[file:lower.org][Two regular branches]]. A level meets the two arms at opposite
+  values. Which side of the power threshold does each fit select?
+- 01. Define H, show a phasor sum plus noise and compare the powers
+  of u in the radial log transform in [[file:lower.org][Coordinates]]. The direction
+  picture is schematic. Recover the trace separately. What can
+  change along a curve with four observations fixed?
+- 02. Use squared lengths 1,2,3 at t=11/12 with trace 6. Align the
+  first three derivative constraints with their three contributions.
+  A constant linear combination of transformed moments differentiates
+  to the polynomial vanishing at all three nodes. This verifies the
+  curvature in [[file:lower.org][An explicit three-path fold]] without solving for
+  accelerations. Does zero derivative actually give distinct fits?
+- 03. Return to the parabola. Factor the exact Taylor remainder into
+  an analytic change of variable and compare equal heights. Give
+  the opposite decisions and the nonzero slope with
+  respect to the parameter for observation six.
+  Import the higher-path fold from [[file:lower.org][Construction for all n]].
+  What excludes a third fit?
+- 04. For sorted triples 2,3,6 and 1,4,5 draw the signed excess
+  counts and count the jump budget. Put one root between opposite
+  runs to make their products positive. This example illustrates
+  the sign operation only. Use [[file:upper.org][Turn the sign changes into a positive quadratic]].
+  How can equal data disagree with this sign?
+- 05. Derive the degree-four comparison in [[file:upper.org][Convert the data to a signed integral]].
+  List the alternating noise entries. Squaring a linear factor
+  keeps the integral nonnegative. Can the noise side be negative?
+- 06. Check four distinct real roots by signs. A product of two
+  factors acts by two directional derivatives. Show interlacing
+  in suitable coordinates, including the infinity case in the text.
+  This specializes [[file:upper.org][Eight real directions]]. Which test wins?
+- 07. Use both signs of the quadratic for a contradiction and read
+  off uniqueness including zero noise. Show where the octic sign
+  table in [[file:upper.org][Eight real directions]] lets this work up to seven paths.
+  What happens when the data are only close?
+- 08. Trim the outer quarters from an
+  interval of disagreement. Import the uniform integral estimate
+  in [[file:upper.org][Read out the inverse modulus]] and explain the sixth power.
+  Rescale an actual ambiguous pair back to the origin to test the
+  exponent. Return to the decision and population limitations.
+
+* Validation · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: validation
+:ID: org:01a26ed0-589d-762e-840d-d77dec95924f
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+[[file:visual_proof/radial.pdf][Can six power moments identify three paths?]] · [[file:README.md][Worked decision and accordion]]
+· [[file:visual_proof/radial.tex][Source]]. PDF SHA-256
+=c2b4b0f4345b37bb864bc691e73ddf034c7c48d3bdf8722b49d936d630bc12a5=.
+
+- The synthetic threshold uses Y, the triangular log observations.
+  At the critical fit the power sums of orders 1 to 6 are 6,14,36,98,
+  276,794. Adding the noise column as specified after dividing each
+  power sum by its order gives the README values. The critical point
+  has a single local fit. Compare ±h after moving off that point.
+  The signed differences in x₁ and Y₆ are linear to first order.
+  The fifth observation differs from its critical value quadratically.
+  The displayed parabola is exact in the analytic coordinate with
+  independent axis scales. No branch radius or numerical claim.
+- Plate 2's fixed polynomial combination gives curvature 976/33
+  without differentiating the velocities. Plate 4 counts signs on
+  (1,2), (3,4), (5,6). Plate 5 checks the alternating signs and
+  factors 2Δ and β². On plate 6 the quartic signs at 0,1,2 are
+  independent of the allowed anisotropy. A directional derivative
+  contributes each of the two linear factors, including constant
+  padding. Plate 7 imports the extra signs for the octic.
+- Plate 8 sharpens the interval bookkeeping. No sign-change root
+  lies inside a sorted disagreement, so its middle half stays at
+  distance at least ℓ/4 from every root and zero. The constants
+  in the uniform result concern bounded sets. Sharpness uses two
+  moving inputs. Against zero alone each power and each noise
+  eigenvalue is bounded by the first moment.
+- The [[file:uniform.org][arbitrary-count extension]] is linked separately. The PDF
+  concentrates on the sharp count for three paths and the range
+  through seven. A future article covering the extension would need
+  a fresh scope and headline check.
+- =make -C notes/C1501/visual_proof check= matched the regenerated
+  PDF and all nine 180 dpi PNGs byte for byte. Three clean LaTeX passes.
+  Checked every page in colour and grayscale plus both PNG contact
+  sheets. Checked A4 landscape, margins, contrast, marker shapes,
+  captions, metadata, language en, title, author, date, reading order,
+  duplicate text coordinates and numbered private footers. No public
+  URL has been assigned.
+- =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1501/visual_proof/radial.pdf=
+  passed all 16 panel labels. Checked the separate import on plate 3.
+  Converted the README with =papers/scripts/visual_accordion.py=,
+  verified idempotence, image order, alt text and local links.
+  Firefox 159.0.1 loaded all 17 images at 1120 and 390 px. Inspected
+  both opening views and tested every jump and return with the
+  accordion initially closed and initially open.
+- Independent reader disposition pending. No manuscript, test
+  implementation, public release or priority assessment.
