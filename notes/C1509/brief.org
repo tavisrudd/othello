@@ -1,0 +1,125 @@
+#+title: attention-subset-cost · Which evidence can we afford to forget?
+#+date: 2026-12-13
+
+* Editorial decision and reader
+:PROPERTIES:
+:ID: org:01a26fd6-dde8-702f-a059-7ee57c704cac
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+Tavis Rudd, 13 December, “ok, plan that work out and begin”.
+Proceed privately with the [[file:../C1494/brief.org::*Revised proposal · attention-subset-cost][revised scope]] and [[file:../C1505/brief.org][the equal-mass opening]].
+One target, no manuscript baseline PDF. Evidence at aad28b757 plus
+[[file:../C1508/precision.org][dd39c57f8]] and [[file:../C1508/rare.org][56741dccc]]. Confirm the final charter, split and public
+claims with Tavis. This record supersedes the two proposed openings.
+
+Write for approximation and streaming algorithms researchers who know
+convex combinations and worst-case error. A systems reader will ask
+why five slots for the answer do not suffice to compute it. Count
+eligible originals after each arrival. Side information is free and
+cannot restore an evicted item. One set of weights must serve every
+bounded query. Give the reader [[file:opening.org][a decision before a formula]].
+
+* Argument and placement
+:PROPERTIES:
+:ID: org:01a26fd6-dde8-702f-a059-7ee4463e1979
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+1. Lead with [[file:../C1505/unit.org][the seven-token theorem]]. Identical pair masses hide
+   opposite consequences. Show a feasible reweighting first. The
+   hard step is excluding every other weighting by the two endpoint
+   tests after controlling the special token at zero.
+2. Use [[file:../C1505/pool.org][(P)]] to show why even a shared pool runs out of choices.
+   Label the fixed ending and known reveal schedule. Keep random
+   order and the weighted example as controls.
+3. For finished data, clear both denominators. Preserving the ratio
+   needs fewer constraints than matching both sums independently.
+   In [[file:../C1494/2026-12-13-support.org][(1)]] the leading coefficient is d/h! for h key coordinates
+   and d free value coordinates, fixed dimensions and query radius,
+   diameter at most one, with cost capped by input length.
+4. An [[file:../C1494/2026-12-13-eviction.org][unknown continuation]] can expose the denominator. Show how
+   the alternative endings force the extra scalar constraint and
+   the corresponding (d+1)/h! peak coefficient. Give the matching
+   construction. Keep tied keys and values separate.
+5. End with [[file:../C1494/2026-12-13-construction.org][exact rational reduction]] for supplied degree and a worked
+   audit. State construction storage, final support and query bits
+   separately. The example illustrates feasibility. Minimal support
+   on this log and the practical crossover are open.
+
+Use [[file:../C1494/comparison.org][the provisional passage checks]] with the [[file:../C1505/brief.org::*Provisional calibration][three writing decisions]]
+on simultaneous success, the ratio and positive reduction. Complete
+[[file:../C1506/index.org][comparison]] before any priority wording. Apply the [[file:../C1507/astra-bounds.org][extract review]]
+before the assembled read. Preserve mandatory text verbatim. Keep
+trained-model claims, arbitrary sketch lower bounds and competitor
+timings outside this paper. A new cold referee and literary read of
+the assembled revision remain essential.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26fd6-dde8-702f-a059-7ee321494e6c
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [ ] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [ ] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26fd6-dde8-702f-a059-7ee2f9c30ab7
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26fd6-dde8-702f-a059-7ee1019e8e89
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

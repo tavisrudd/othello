@@ -1,0 +1,77 @@
+#+title: Which evidence can an attention cache afford to forget?
+#+date: 2026-12-13
+
+* One request · what would you throw away?
+:PROPERTIES:
+:ID: org:01a26fd6-ddfa-73b1-9e0b-b4f7c8f7b5da
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+Your cache is full. Six clues have arrived in three pairs. You have
+space for five. Every pair carries exactly the same attention weight,
+even as you move the query slider. Pick a clue to discard.
+
+Now reveal the last clue. It tells you which pair you needed intact.
+If you broke that pair, even the best new weights on the surviving
+clues cannot keep the answer accurate across the slider. Had you
+known the ending, five slots would have held everything you needed,
+including that last clue. The sixth slot buys time to decide.
+
+Show all three possible endings side by side after the choice.
+The ending was fixed in advance. For each pair, dropping both members
+works in two columns and fails in the third. Keep the error tolerance
+visible. A red cell needs the [[file:../C1505/unit.org][impossibility proof]] for every weighting.
+A single bad fit would leave the obvious objection unanswered.
+
+* A batch · can the easy requests lend space to the hard ones?
+:PROPERTIES:
+:ID: org:01a26fd6-ddfa-73b1-9e0b-b4f66f44fc49
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+A server has enough slots for every finished answer. Can it get
+through the batch without losing one? Give it a shared pool and
+let it lend slots freely. All 64 requests reach the decision above
+before any ending is revealed. Keep every answer until the batch ends.
+
+The best strategy can protect half the requests. Give each of those
+six slots and each remaining request four. When the first half finish,
+each frees the slot a later answer will need. That solves the space
+problem, but the second half have already bet on which pair to lose.
+Even playing optimally, the chance you can guarantee of getting the
+whole batch right is less than one in 400,000.
+
+Show the bets before showing the odds. With 320 slots a missing
+pair saves at most two slots on a request that can still pass.
+The [[file:../C1505/pool.org][matching lower bound and strategy]] give (2/3)³² for the worst
+fixed endings in known reveal order. Independent random choices
+attain it. This is a whole-batch guarantee in a constructed game.
+It says nothing about typical traffic or the average fraction served.
+
+* A finished search log · do we have to read it all again?
+:PROPERTIES:
+:ID: org:01a26fd6-ddfa-73b1-9e0b-b4f5d983a7a1
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+Reviewers have flagged passages that fail to support an answer.
+When we give higher-ranked passages more weight, does the flagged
+share rise or fall? Move one slider and watch the flagged share.
+Now hide the million-row log and leave just eight highlighted rows
+with new weights. Trace the same curve again.
+
+On [[file:../C1494/opus.org::*Scale screen · replay a retrieval audit][this synthetic log]] the two curves differ by less than two parts
+per million of total weight anywhere on the slider. Show the difference
+on a magnified scale with the error band. This time the data are
+complete and the auditor has fixed the question. The summary only
+has to preserve that one share as the slider moves.
+
+Use 1,048,576 equally weighted records, the prescribed binary labels
+and exp(u x) for scores in [−1,1] and u in [−½,½]. The eight are
+a maximum after [[file:../C1508/rare.org][exact preparation]]. Allow fourteen during reduction
+plus working arithmetic. [[file:../C1508/precision.org][The query budget]] includes rounding. With arbitrary
+flags use the nine-record contract. The guarantee concerns absolute
+share error, 0.0002 percentage points. Never infer label accuracy,
+an LLM memory ratio or a speedup. For Opus, compare with a full pass
+and a precomputed polynomial baseline. Price preparation separately
+and show the first query count at which total cost wins, if any.

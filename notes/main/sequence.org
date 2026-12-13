@@ -6,8 +6,8 @@
 add the DOI badges. The updated portfolio and paper mirrors are
 ready for Tavis to push.
 
-Start with [[file:../C1480/2026-12-13-morning.org][the 13 December morning handoff]]. It separates the four
-deposited manuscripts from the remaining proof and charter decisions.
+For the deposited manuscripts see [[file:../C1480/2026-12-13-morning.org][the morning handoff]]. For new work
+start with [[*Next algorithm papers · 13 December][the seven targets and their briefs]].
 
 Tavis, 12 December · Coordinate *all* algorithms held for Ergodis and
 their supporting mathematics with the next Ergodis release. Lead with
@@ -44,6 +44,44 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
    scales, crossovers and limits. Coordinate versions, DOI links, release
    notes and announcements before the next core export. Keep the work
    private until Tavis releases it.
+
+** Next algorithm papers · 13 December
+:PROPERTIES:
+:ID: org:01a26fd6-de07-71ab-aa39-bd51eb650604
+:ADDED: [2026-12-13 Sun 07:38]
+:END:
+
+Start with [[file:../C1509/opening.org][the three reader questions]]. This is the order for new
+papers within [[file:../C1480/release.org][the whole release]]. The four deposits above are separate.
+Run =c ID= for state. Each target card owns the next editorial pass.
+The earlier cards retain the proofs, examples, briefs and reviews.
+
+1. [[file:../C1509/index.org][C1509]] · [[file:../C1509/brief.org][attention-subset-cost]]. Can a cache safely discard
+   evidence before the last clue arrives? Combine [[file:../C1494/index.org][C1494]] and [[file:../C1505/index.org][C1505]].
+   Run [[file:../C1506/index.org][C1506 comparison]] and [[file:../C1507/index.org][C1507 proof review]] before fixing the claims.
+   [[file:../C1508/index.org][C1508 arithmetic]] gates the retrieval example alone.
+2. [[file:../C1510/index.org][C1510]] · [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]]. Which missing signs can change
+   the answer? Follow [[file:../C1492/brief.org::*Updated lead after the cost proof][the cost proof]] through the continuous worst case.
+3. [[file:../C1511/index.org][C1511]] · [[file:../C1501/brief.org][radial-moment-inversion]]. Could an extra signal path
+   be hiding in the noise? Show why five readings agree and the sixth
+   distinguishes two fits. State which sharpness claims are proved.
+4. [[file:../C1512/index.org][C1512]] · [[file:../C1502/brief.org][projective-block-recovery]]. How few probes can recover
+   a damaged block? Fix the access model before comparing guarantees.
+5. [[file:../C1513/index.org][C1513]] · [[file:../C1500/brief.org::*Revised proposal after the finite theorem · 13 December][stieltjes-precision]] (working alias). When is a
+   more precise reading worth paying for? Test the two-site example.
+6. [[file:../C1514/index.org][C1514]] · [[file:../C1503/brief.org][surviving-block-loss]]. Can the data survive a whole
+   rack failing? Price the rack once and exhibit the failed cheaper plan.
+7. [[file:../C1515/index.org][C1515]] · [[file:../C1504/brief.org][balanced-trace-decoding]]. What can readings of half
+   a network reveal about the whole? Separate clean and noisy access.
+
+The first three have decisions the reader can make before the proof.
+For the remaining four, establish the access, cost and failure assumptions
+before selling a comparison. [[file:../C1516/index.org][C1516 · Astra xhigh]] tests this order against
+[[file:../recent-advances-in-math.org][recent advances]]. Reconsider on a concrete new result or application.
+Advance the next independent brief if a comparison stalls. Keep every
+paper behind its own charter, proof, editorial and release gates.
+[[file:../C1517/index.org][C1517]] separately scouts algorithms from third-party results alone.
+Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 
 ** Overnight development order · 12–13 December
 :PROPERTIES:
@@ -115,7 +153,7 @@ Read [[file:../C1480/2026-12-13-validation.org][the blind comparisons]] and [[fi
 The [[file:../C1480/classification.org][classification source record]] verifies the statement on the
 original page. Access to the full chapter remains incomplete.
 
-For the next author decisions, inspect the [[file:../C1484/visual_proof/decision.pdf][paired-test guide, plates 6–7]],
+For the earlier paired-test decisions, inspect the [[file:../C1484/visual_proof/decision.pdf][paired-test guide, plates 6–7]],
 [[file:../C1485/visual_proof/allocation.pdf][exact allocation guide]] and [[file:../C1486/visual_proof/attention.pdf][tied-attention guide]]. At nine blocks a
 whole-assignment argument decides at 1%. At 256 blocks it adds
 nothing to the previous conditional bound. See [[file:../C1484/packing-replay/2026-12-13-packing-replay.org][the independent tests]].

@@ -48,3 +48,5 @@ Private work in notes/C1509/. Target =attention-subset-cost=. Carry forward the 
 Use the [[file:../C1505/brief.org][equal-mass opening]] with the revised C1494 proposal. Check [[file:../C1506/index.org][priority]] and [[file:../C1507/index.org][proof objections]] before freezing claims. [[file:../C1508/index.org][Finite precision]] gates the numerical example alone. Distinguish final support from peak retention and arbitrary memory.
 
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+
+[[file:brief.org][Combined editorial record]] · [[file:opening.org][three reader decisions and Opus controls]] · [[file:../main/sequence.org::*Next algorithm papers · 13 December][order]].
