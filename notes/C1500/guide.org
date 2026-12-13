@@ -1,0 +1,60 @@
+#+title: C1500 · Private supplemental guide plan
+#+date: 2026-12-13
+
+The [[file:brief.org][proposed charter]] fixes the question. This is a secondary guide to
+the varying-precision obstruction, based on the statements and proofs
+at 6d261872a. There is no manuscript abstract, approved public title,
+repository or release. Show the private status throughout and use an
+unlinked footer. Provisional research title /The Precision Price of
+Almost Critical Stieltjes Sampling/. Tavis Rudd, December 2026.
+
+* One operation to remember
+:PROPERTIES:
+:ID: org:01a26ecf-deb4-7755-a98d-14f2be151a53
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+A downward frequency shift leaves one coefficient unchanged. Use the
+same top frequency, reflected pairs and bottom stop across plates.
+The primary reader knows matrix factorizations and Fourier modes.
+Show the local proof at fixed d=33 and explain how the variable d
+argument gives a diverging charge. Import analytic results by name
+on the page. No numeric measurements or algorithmic speed claims.
+
+* Sequence
+:PROPERTIES:
+:ID: org:01a26ecf-deb4-7755-a98d-14f152e76405
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+- Cover. Two allocations of the same extras ask if concentrating
+  precision helps. The comparison is arithmetic, with no risk claim.
+- 1. Model and transcript. Put the two scaled alternatives around
+  the same reading. Which settings can separate them? V1, W1.
+- 2. Turn log position into angle and show where a perturbation
+  attains its maximum. Imported V1–V2 positivity and W1 force weighted
+  norming even on one adaptive branch. What does it fix linearly?
+- 3. Mark d low coordinates and cross them out on projection.
+  W1 and V3 leave at most r dimensions. What bounds the row sums?
+- 4. Reverse a monic polynomial. Its constant becomes one while
+  its modulus stays fixed. Read a row of the orthogonal factor
+  across polynomials. W2 asks how small their average can be.
+- 5. Split the triangular factor. Use the inverse block to price
+  the first pivots. W2 gives a row bound controlled by total bits.
+  Can multiplication keep the Fourier comparison?
+- 6. Move a lower frequency down by exactly k−1. Its reflected
+  partner lies above the band. W3, d=33, r=1, h=9, k=24.
+  How far apart can the diagonals be?
+- 7. Pair the harmonics. Use the rank and sine estimates of V3
+  to expose the logarithm in W3. How many bits does that cost?
+- 8. Convert weighted row cost into bits and price extra full
+  readings separately. W3 and its consequences. What happens at
+  either end of the interval?
+- 9. Use the exponential taper outside and normalization inside.
+  Combine E1–E3 with the imported U estimate to answer the
+  total-charge question. Retain O(N) uncertainty explicitly.
+
+The contours, construction of the attaining grid and all endpoint
+constants stay in the private proofs. Check the cover and plates
+against the layout of the local Clebsch and skewness-k3 examples.
+Use the change in counts in the local noise guide for pacing only.

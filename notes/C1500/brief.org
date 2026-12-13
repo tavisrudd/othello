@@ -1,0 +1,90 @@
+#+title: C1500 · Proposed charter for the noisy Stieltjes problem
+#+date: 2026-12-13
+
+Private, proposed, Tavis Rudd. Source 6d261872a. No approved paper,
+baseline PDF, alias, venue or public landing page. Use the provisional
+identifier =stieltjes-precision= only within this card. No author
+approval for a manuscript is implied by a research or guide review.
+
+* Reader and result
+:PROPERTIES:
+:ID: org:01a26ecf-dea4-7224-a3da-b94890abbab9
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Optimal recovery and approximation theorists want to know how close
+one can come to the exact-value count when each query costs precision.
+A specialist approximation journal seems plausible, subject to
+positioning. Assume Fourier analysis, strip contours and matrix norms.
+For the adjacent numerical analyst, give an explicit pair of laws
+that defeat an adaptive reader. Spell out the distinction between
+relative oracle precision and arithmetic cost before any complexity
+statement. Measure R in natural logs, precision P in bits.
+
+Proposed centre is the price of near-critical sampling. At a fractional
+surplus δ in [[file:variable.org::*Statement][the stated range]], even varying the precision with the
+replies costs log₂(1+log(1/δ))+O(1) extra bits per leading query on
+average. With a free count, use [[file:endpoint.org::*The charge][the two-sided charge (7)]], preserving
+the O(N) uncertainty and the constants on P². The surprise is the
+role of a polynomial multiplier. Its one-sided spectrum leaves
+a diagonal intact. Reversing orthogonal polynomials and averaging
+prices this operation by a product of weights, hence a sum of bits.
+
+* Causal and placement map
+:PROPERTIES:
+:ID: org:01a26ecf-dea4-7224-a3da-b947661186c8
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+1. Open with the common budget and the temptation to buy one very
+   precise value. Give the count N, risk, charge and regime before
+   the asymptotic answer. State U, (2) and (7) for arbitrary positive
+   laws with 0<F(1)<∞ and unrestricted mass and scale.
+2. One exact reply rule turns every successful deterministic strategy
+   into a weighted norming set. Expand [[file:proof.org::*V2 · Bounded relative errors force a norming inequality][V2]] and [[file:variable.org::*W1 · Weighted evaluation on one branch][W1]], including why the
+   two perturbations correspond to positive measures.
+3. Give the [[file:proof.org::*V3 · The price of a small dimension surplus][unweighted trace test]] before [[file:variable.org::*W2 · Making the weighted values small][the QR construction]].
+   Preserve the last-block determinant estimate. Walk through d=33,
+   r=1 in [[file:variable.org::*W3 · Shifting the trace test][W3]]. The projected rank uses the original image.
+4. Bound each endpoint with [[file:endpoint.org::*E1 · A taper for the cheaper queries][the tapered product]], separating inside and
+   outside. Charge each surplus query once in E3.
+5. Match the price by [[file:proof.org::*U1 · A change of grid with a matching analytic weight][the warped grid]]. Keep the strip pole residues
+   and the endpoints visible. Move numerical constants to a verification
+   section, alongside the [[file:control.org][reflected 64-reading fixture]].
+
+Keep free placement, simultaneous prediction and adversarial errors
+in the lead. Exclude derivative access, randomized risk, known mass,
+input rounding and any speed claim. Leave the finite feasibility
+boundary, precise constants and comparison with prior widths open.
+Omit C1497's mass-list algorithms and project terminology. A separate
+placement decision would be needed to merge the two audiences.
+There is no approved prose. Preserve all mandatory blocks unchanged
+in any future authorized work.
+
+* Writing calibration
+:PROPERTIES:
+:ID: org:01a26ecf-dea4-7224-a3da-b946f0240d46
+:ADDED: [2026-12-13 Sun 02:50]
+:END:
+
+Three cached primary texts checked at selected passages, none in full.
+All =partial=. These guide exposition only. A publication decision
+would need deeper positioning, including weighted norming inequalities.
+No priority assessment.
+
+- H. J. Brown and Y. Grabovsky, [[https://arxiv.org/pdf/2401.15178][On feasibility of extrapolation of completely monotone functions]],
+  v2 (2024), (2.4), text lines 199–209. Their target discrepancy
+  is maximized subject to an L² constraint on a pair. Here put
+  admissibility at each chosen query beside the target separation
+  on the same pair. SHA-256 =ca21f30d9960412cef8d0c450af43e27e252a3bf85c6a7c16c12ee9552f0756c=.
+- J. E. Moussa, [[https://arxiv.org/pdf/1909.06911][Minimax separation of the Cauchy kernel]], v2 (2020),
+  Theorem 1, (1.2), lines 38–49. His rank-r minimax ranges over
+  factor functions on ordered compact domains. Specify the information
+  available before reconstruction here, since rank alone does not
+  specify which scalar measurements the algorithm can take.
+  SHA-256 =690459cdd2290b54ffd9ddc34a9c08a18d453582315cb577d6ea02d65f96329c=.
+- L. N. Trefethen and J. A. C. Weideman, [[https://people.maths.ox.ac.uk/trefethen/publication/PDF/2014_149.pdf][The Exponentially Convergent Trapezoidal Rule]]
+  (2014), Theorem 5.1, (5.5)–(5.6), lines 1379–1396. Their uniform
+  integral bound on shifted lines precedes the mesh estimate. Give
+  the strip and contour mass first here and isolate the pole term
+  before pricing truncation. SHA-256 =378ed15ee9b822bc222dac0e90cacf689d56cc21be7710bbce715dd1e6d2324b=.
