@@ -1,0 +1,28 @@
+#+title: C1520 · First teacher intervention · 13 December
+
+From notes/C1520 run
+
+#+begin_src sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --offline --no-project --with numpy==2.5.4 --with scipy==1.18.1 python adapt.py | cmp - adapt.json
+sha256sum -c adapt.sha256
+#+end_src
+
+Environment and snapshot are in [[file:2026-12-13-screen.org][the screening record]]. Frozen procedure
+at 84a5c8c18, method [[file:../C1518/astra.org][C1518]]. For task loss use one-hot class
+labels. For the teacher use the whole 16 by 16 calibration map.
+Shuffle swaps the two representatives within every group on both
+axes. Both gradient matrices use half squared error per row.
+Use 60 scalar bisections and check the final direction against the
+top eigenvalue. The QR basis spans dictionary directions on support
+and calibration. Projecting there preserves the fitting information.
+Refit the recovered feature in the original space and compare every
+prediction map entry. Verify cap, improvement and SVD agreement.
+No randomness. JSON lists calibration then test, same scoring as
+the screen. Tuning minimizes calibration loss rounded to eight places.
+
+[[file:rounds.org][Round 3]] records a failure of teacher-specific benefit on this
+choice. This is a diagnostic, with large overlap between layers,
+few words and a single grouped split. A single fitted feature
+can change effective regularization. No claim about a deployed
+network, training or an independent teacher. Trust the same
+encoder implementation and numeric libraries as the screen.

@@ -107,3 +107,32 @@ appended, and block 4 penalty tuned on calibration over
 {0.001,0.01,0.1,1,10}. Lower test task loss decides. Reserve
 positions 6–7. A loss against the student-only direction or
 retuning blocks promotion on this evidence.
+
+The teacher beats the base on the test words (15 correct versus 9).
+The selected joint feature lowers the student's test squared loss
+from 0.87498780 to 0.87494950, yet only 4 predictions are correct.
+The student-only feature gets 7 with lower loss 0.87494736. Tuning
+the penalty alone gets 9 with 0.87330723. Even the shuffled arm is
+within 0.00000027 of joint loss. No teacher-specific win. This
+meets the [[file:2026-12-13-adapt.org][stop rule]] despite strict calibration improvement.
+
+Ceiling after 3 · P A D O G T S M. The fixed-feature theorem survives.
+The broad distillation story now depends on a stronger demonstration.
+Check the nearly constant early-layer predictions before generalizing.
+
+* Round 4 · were the probes testing the right problem?
+:PROPERTIES:
+:ID: org:01a26ff5-fdc4-77c1-ab04-217816971723
+:ADDED: [2026-12-13 Sun 08:12]
+:END:
+
+Probe order P D O A S M G T. Compare 3 other student depths
+(6, 8, 10) with the same final teacher, preceding-layer dictionary,
+split and selection procedure on positions 4–5. For depths 4,6,8,10
+rank proxies using centered linear CKA on support and calibration,
+distance of calibration adaptation maps to teacher, and held-out
+task benefit of joint versus task-only. Do not choose a winner
+from these exploratory rows. Inspect the zero-feature limit.
+Challenge the ordered sampler with the physically relevant one-sided
+temperature range. Give attention and Stieltjes their cheapest
+alternatives before claiming application value.
