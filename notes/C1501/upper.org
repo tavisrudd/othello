@@ -1,0 +1,204 @@
+#+title: C1501 · Recovering radial paths by a quadratic sign test
+#+date: 2026-12-13
+
+Private proof record. [[file:lower.org][The fold construction]] is independent of the
+upper bound below. The starting question is [[file:../C1474/2026-12-12-outward-applications.org::101][C1474 §4]].
+
+* Statement
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-486db0b70d32
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+Let $H$ be the squared norm of the sum of at most n independent
+uniform planar phasors and independent centered Gaussian noise.
+The squared path lengths are $x_i$, padded with zeros and sorted.
+Write $s$ for the trace of the noise covariance and $t$ for one
+quarter of the squared difference of its eigenvalues. The observable
+noise parameters are the unordered eigenvalues $s/2\pm\sqrt t$.
+All inputs are nonnegative where required, including both eigenvalues.
+Equality and zero are allowed. No orientation is identifiable.
+
+For $2\le n\le7$ the first $n+3$ population moments of H determine
+the sorted squared lengths and noise eigenvalues. On every bounded
+parameter box their inverse has a uniform Hölder bound of exponent
+$1/(n+3)$ in maximum norm. Neither fewer consecutive moments
+starting at order one nor a larger uniform exponent works on
+boxes containing a neighborhood of the all-zero input in this cone.
+
+The proof covers n=1 with four observations but the exact count there
+is three. The third log coefficient gives the single squared length
+by a cube root. The second then gives t and the first gives s.
+Two allow a small change of a positive length compensated by s and
+t in the interior. We make no general sharp count claim above seven.
+
+* Convert the data to a signed integral
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-486c3877b7de
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+Set $f(u)=\sum u^j/(j!)^2$, $b_j=[u^j]\log f(u)$ and
+$a_j=(-1)^{j-1}j b_j$. Then $a_1=1$ and
+\[
+ a_j=\frac1j\sum_{i=1}^{j-1}a_i a_{j-i}\quad(j\ge2).
+\]
+Indeed $(u\partial_u)^2 f=uf$ gives this recursion upon division by f.
+Thus every $a_j$ is positive. By the uniform projection calculation in
+[[file:lower.org][the lower bound]], the log of $\sum E[H^j]u^j/(j!)^2$ is
+\[
+ L(u)=su+\log f(tu^2)+\sum_i\log f(x_i u).
+\]
+On bounded boxes passage between either fixed prefix of moments and
+the corresponding log coefficients is polynomial in both directions,
+with fixed nonzero diagonal factors. It therefore preserves max-norm
+errors up to constants depending only on n and the box.
+
+Compare inputs $(x,s,t)$ and $(y,s',t')$, ordering them so $t\ge t'$.
+Let $\delta$ be the maximum difference of their first $n+3$ moments
+in absolute value. For $z>0$ let
+\[
+ D(z)=\#\{i:x_i>z\}-\#\{i:y_i>z\},\qquad
+ I(P)=\int_0^\infty zD(z)P(z)\,dz .
+\]
+In particular $I(z^k)=\sum_i(x_i^{k+2}-y_i^{k+2})/(k+2)$.
+For $t>0$ put $\beta=\sqrt{t+t'}$, $\lambda=t'/\beta^2$ and
+$h_j=\sum_{i=0}^j(1-\lambda)^{j-i}\lambda^i$. Define the real functional
+\[
+ T(Z^{2j})=(-1)^j\,\frac{a_{j+1}}{2(j+1)a_{2j+2}}h_j,\qquad
+ T(Z^{2j+1})=0.
+\]
+Here Z is a formal variable. Thus $T(1)=1$. Subtract the coefficients
+of L of order $k+2$ and divide by $(k+2)b_{k+2}$. This gives
+\[
+ I(P)=2(t-t')T(P(\beta Z))+O(\delta)\|P\|_1,               \tag{1}
+\]
+through degree $n+1$, with coefficient one-norm. Indeed the term
+for $k=2j$ uses $t^{j+1}-(t')^{j+1}=(t-t')\beta^{2j}h_j$.
+If $t=t'=0$, omit the first term in (1).
+
+* Eight real directions
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-486b824907f3
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+For $0\le\lambda\le1/2$ the homogeneous binary form
+$F(X,Y)=T((X+YZ)^8)$ has eight distinct real projective zeros.
+Here is a direct sign check. Put $w=\lambda(1-\lambda)\in[0,1/4]$.
+Then $F(X,1)=G(X^2)$ where
+\[
+ G(u)=u^4-28Au^3+70B(1-w)u^2-28C(1-2w)u+E(1-3w+w^2)
+\]
+and
+\[
+ A=6/11,\quad B=240/473,\quad C=a_4/(8a_8),\quad E=a_5/(10a_{10}).
+\]
+To check the coarse bounds $1/2<C<3/5$ and $1/2<E<3/4$ by hand,
+the recursion gives $a_2=1/2$, $a_3=1/3$, $a_4=11/48$,
+$a_5=19/120$ and $a_6=473/4320$. Successively bound
+\[
+ 75<1000a_7<77,\quad51<1000a_8<54,\quad
+ 35<1000a_9<38,\quad24<1000a_{10}<27 .
+\]
+These strict rational intervals follow by substituting the preceding
+endpoints into the positive sums.
+
+The signs at $0,1/5,1,4,+\infty$ are $+,-,+,-,+$. At $1/5$ use
+$C>1/2$, $E<3/4$ for an upper polynomial convex in w, negative at
+both endpoints. At 1 use $C<3/5$ and omit the positive last term
+for a linear lower bound positive at both endpoints. At 4 omit the
+negative C term and use $B<51/100$, $E<3/4$. Thus the four
+distinct positive roots give eight distinct real roots in X.
+
+Consequently for every nonzero product Q of at most six real
+linear factors, allowing constants,
+\[
+            T(Q(Z)(X+YZ)^2)                               \tag{2}
+\]
+is indefinite. To see this apply six directional derivatives to F,
+using $(a,b)$ for a factor $a+bZ$ and $(1,0)$ for padding.
+Apart from a positive factorial factor this gives (2). A nonzero
+directional derivative of a form with m distinct real projective
+zeros has $m-1$ distinct real projective zeros. In coordinates with
+the direction $(1,0)$ apply Rolle to the polynomial at $Y=1$.
+If infinity was a root, the affine degree was $m-1$ and the
+derivative keeps a simple root at infinity. Otherwise all roots
+remain finite. This proves the assertion down to degree two.
+
+There is a uniform quantitative version. Normalize each factor
+by $|a|+|b|=1$. The product of the six parameter sets and the
+closed interval of $\lambda$ is compact. The smaller eigenvalue of
+the symmetric matrix in (2) is continuous and strictly negative.
+It is therefore at most $-c$ for some absolute $c>0$.
+
+* Turn the sign changes into a positive quadratic
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-486a209d35ba
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+The function D has at most $n-1$ changes of sign after zero pieces
+are omitted. Include jumps at zero from padded entries. Its total
+variation over the whole line, extending it by zero, is at most
+$2n$ because each coordinate contributes one jump. Reaching the
+first nonzero integer and returning from the last cost at least
+one each. Each sign change costs at least two.
+
+Choose one point $r_i$ between each successive pair of opposite
+sign runs, using the jump itself if needed. Set
+$Q(z)=\pm\prod_{i=1}^k(z-r_i)$ with sign chosen so $DQ\ge0$.
+Use a constant for no changes, including $D=0$. The coefficients
+are bounded on our box. For $\beta>0$ put
+$M=\prod_i(\beta+r_i)$. The factors of $Q(\beta Z)/M$ are
+normalized as in (2), with an overall sign absorbed in a factor
+or in the constant padding.
+
+For real $X^2+Y^2=1$ the test $P(z)=Q(z)(\beta X+Yz)^2$ has
+degree at most $n+1$ and bounded coefficients. Thus $I(P)\ge0$.
+Choose the negative direction from (2) in equation (1). It gives
+\[
+                 (t-t')\beta^2 M\ \le C_0\delta .          \tag{3}
+\]
+The other direction we need is simply $P(z)=z^2Q(z)$. The
+normalized product has bounded coefficients, so (1) and (3) give
+\[
+ \int_0^\infty z^3 |D(z)|\,|Q(z)|\,dz\ \le C_1\delta .   \tag{4}
+\]
+When $\beta=0$ the same follows directly from (1). No division by
+a vanishing path separation or noise gap has been used.
+
+* Read out the inverse modulus
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-4869b2fe62bd
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+If sorted coordinates differ by $\ell>0$ at index i, the interval
+between them has $|D|\ge1$ in its interior. Remove points within
+$\ell/[4(k+1)]$ of zero or of any $r_j$. At least half the interval
+remains. The left side of (4) is at least
+$\ell^{k+4}/(2[4(k+1)]^{k+3})$. Since $k+4\le n+3$, boundedness
+gives $\ell^{n+3}\le C_2\delta$. Also $M\ge\beta^k$,
+$\beta\ge\sqrt t-\sqrt{t'}$ and $t-t'\ge(\sqrt t-\sqrt{t'})^2$.
+Thus (3) gives the same exponent for the noise half-gap. The
+first moment $s+\sum x_i$ gives it for s and both eigenvalues.
+
+Finally take the two fixed inputs from [[file:lower.org][the fold]] and scale every
+squared length and both noise eigenvalues by the same $\rho>0$.
+Then H scales by $\rho$. The moment prefixes agree through $n+2$
+and differ at $n+3$ by a nonzero constant times $\rho^{n+3}$.
+Parameter distance scales by $\rho$, proving sharpness at the origin.
+
+* Scope of the method
+:PROPERTIES:
+:ID: org:01a26ec9-6263-73fe-a426-4868f50903f4
+:ADDED: [2026-12-13 Sun 02:43]
+:END:
+
+The proof works verbatim for larger n if the corresponding degree
+$n+1$ form has distinct real projective roots for every $\lambda$.
+This is a sufficient condition. Failure of that test alone would
+say nothing about identifiability. Equation (3) needs only factors
+with nonpositive constant-to-slope ratios and a uniform negative
+direction, a potentially weaker test.
