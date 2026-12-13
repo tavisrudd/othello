@@ -1,0 +1,70 @@
+#+title: C1502 · One false plane and the price of deciding where to look
+#+date: 2026-12-13
+
+* Private scope
+:PROPERTIES:
+:ID: org:01a26ee0-6398-7577-b7d2-9ec4b265dbb2
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+Supplement to [[file:access.org][the access separation]] at d1a09f548. Use its statement
+and opening as the source, together with [[file:patch.org][the line decoder]],
+[[file:integration.org][anchor changes]] and [[file:lift.org][frame normalization]]. No manuscript or approved
+editorial charter is presumed. Provisional research title /Random
+Adaptive Access at the Full Correction Radius/. Tavis Rudd, December
+2026. No public landing page. Use an unlinked private footer.
+
+A coding or query-complexity reader asks why choosing the second
+batch after seeing the first can save a full factor of U. Follow
+one genuinely false local prediction to its repair. The key inference
+is to count contaminated planes averaged over the target lines of
+a random basis. The total is bounded even when the number of targets
+grows. Prove the first-order separation for every fixed prime power q.
+Import the interpolation facts, not the separation. Omit higher
+precision, implementation, work bounds and certification.
+
+* Plate plan
+:PROPERTIES:
+:ID: org:01a26ee0-6398-7577-b7d2-9ec35445e5f7
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+1. A projective point has one height modulo itself. Form a line
+   defect in its quotient and count lines, planes and incidences.
+   How many records can a single change affect? Patch, Scope and
+   claim. Integration, Statement and counting.
+2. In the binary plane on a,b,c, trace the three lines through
+   X=ab. Changing h(X) by c affects the base L and the circle M,
+   sparing the vertical. Read just c modulo M at M, zero elsewhere.
+   How can one error look perfect? Access, A quick test on one plane.
+3. Split the star into punctured planes. A nonzero target difference
+   projects to zero on at most one. Count the distance and recover by
+   the unique target within budget. Patch, Two interpolation facts
+   and Why the target distance is qt.
+4. Use a minimum pair around X. Restore one transcript and couple
+   two promised inputs differing on at most two lines. Which
+   strategies must read a positive fraction? Access, Lower bounds.
+5. Replace all lines by coordinate triples and two joins per larger
+   support. Assemble the diagonal offsets by matching pairs.
+   How can one solve the remaining points? Access, A set of at most
+   C_q U target lines.
+6. Re-anchor a block and intersect two conditions modulo the joins.
+   Count messages and leaves for the linear lower bound. Which
+   target readings can be trusted? Integration, Change anchors.
+   Access, Lower bounds and target lines.
+7. Sample punctured planes. Trace the false binary prediction from
+   plate 2. Bound the probability of agreement on a wrong value
+   using the exceptional plane only once. Access, A quick test
+   and Reuse across digits, first-order part.
+8. Charge one bad block by intersections and transport a fixed
+   target set through a uniform basis. Why can a constant number
+   of checks per target work? Access, Budget and success probability.
+9. Cap full stars by Markov, split the failure allowance and
+   charge the two batches. Recover the three matching orders in
+   the opening question. Access, The separation and Budget.
+
+Use White Atlas in the layout of the Clebsch and skewness-k3 guides.
+Mark incidences by labelled points only. In the binary example
+juxtaposition means vector addition with repeated letters cancelled.
+The arithmetic controls, including the false local prediction,
+follow by hand. No experimental results.
