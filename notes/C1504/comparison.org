@@ -1,0 +1,64 @@
+#+title: C1504 · Sources and scope of the comparison
+#+date: 2026-12-13
+
+* Inclusion and switching
+:PROPERTIES:
+:ID: org:01a26f05-a463-7144-b850-54edf355d21c
+:ADDED: [2026-12-13 Sun 03:49]
+:END:
+
+One external paper, zero full reads. Three internal partial reads.
+No priority conclusion or forward-citation closure.
+
+- Liam Jolliffe, [[https://arxiv.org/abs/2009.05202][A Short Proof of the Rank Formula for Inclusion Matrices
+  using the Representation Theory of the Symmetric Group]], v1 (2020),
+  depth =partial=. Cache key =arXiv:2009.05202=, SHA-256
+  =704ce59ca9808d05bd1405f71f651d05ae3b8b6692f3920d1336519190c05578=.
+  Read §1 through Theorem 1 and the following discussion. The
+  introduction credits Gottlieb in characteristic zero, Linial and
+  Rothschild for the binary case and Wilson for general fields.
+  Theorem 1 for inclusion of pairs in d-sets on 2d points at
+  $d=1\bmod4$ omits the j=0,1 terms since $\binom d2$ and $d-1$
+  are even. The j=2 term gives exactly $\binom{2d}2-2d$.
+  Thus rank and abstract existence of a basis are known consequences.
+  Our [[file:clean.org][explicit basis]] gives the particular exchanges and fast inverse
+  after the trace has been reduced to parity. Compare also constructive
+  bases and codes on slices before a manuscript priority claim.
+- [[file:../../papers/conference-cut-spectra/conference_cut_spectra.tex::397][conference-cut-spectra]], ae65d7be1, depth =partial=. Lines 383–405
+  and 431–444. The proof of =thm:general-exchange-rigidity= gives
+  the fourth trace expansion and uses full rational inclusion rank.
+  Its exchange model assumes a conference matrix. The walk count
+  here uses just symmetry, zero diagonal and signs off it.
+- [[file:../../papers/clebsch-passages/sections/05-conference-operator.tex::798][clebsch-passages]], 3f3727701, depth =partial=. Read lines 798–914
+  including the complete faithfulness argument. A root in a
+  seven-set yields an aligned four-set by the clique or independent
+  triple argument. The pair criterion resolves cuts by their six
+  tests up to interchanging two distinct balanced cuts. A third
+  outside label prevents the interchange. Overlap fixes the common
+  complement convention. This imports faithfulness on at least seven
+  labels. It also explains why querying individual four-sets is
+  a different oracle.
+- [[file:../C1474/2026-12-12-outward-applications.org::79][C1474 §3]], internal source as of 0d71673f3, depth =partial=.
+  Read the uniform design and fallback. A nonconstant function of
+  degree k on the middle slice changes under some transposition.
+  Restricting to the two orders of those labels and subtracting
+  reduces degree by one. Each witness on the smaller middle slice
+  supplies at least one on the original, with multiplier at least
+  one quarter. Constants start the induction. This gives the 1/256
+  bound used in selection at degree four. See also the earlier
+  [[file:../C1474/spectral-audit.org][scope audit]].
+
+* What needs broader comparison
+:PROPERTIES:
+:ID: org:01a26f05-a463-7144-b850-54ec70120552
+:ADDED: [2026-12-13 Sun 03:49]
+:END:
+
+The [[file:decoder.org][construction]] proves the coding estimates it needs. Concatenation,
+Reed–Solomon interpolation, Berlekamp–Welch decoding, product codes
+and conditional expectation are standard inputs. Supply historical
+references before drafting. Investigate binary inclusion bases,
+noisy fixed-size additive graph queries, learning quadratic forms and
+decoding codes on slices. Separate all of those from the conversion
+of a fourth trace into an edge parity. A polynomial query theorem
+alone does not certify competitive constants.

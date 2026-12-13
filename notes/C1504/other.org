@@ -14,12 +14,15 @@ with off-diagonal entries ±1. Write A(U) for the indicator that
 the four triangles of a four-set U have the same signing product.
 A query at a d-set Y returns the sum of A over its four-sets.
 
-Call a subset homogeneous if some switching of its induced signing
+A switching multiplies each edge by the product of its two endpoint
+signs. Call a subset homogeneous if some switching of its induced signing
 makes every edge the same sign. Either sign is permitted. Different
 parts of a partition may use different switchings and signs. Assume
 we are given a set R of r≥8 labelled vertices of fixed size whose
 induced signing admits no partition into at most four homogeneous
-parts. Its edge signs are unknown.
+parts. Its edge signs are unknown. Eight labels suffice to write
+a four-swap test. The promise forces r greater than twelve, since
+any triple switches to the constant sign of its triangle product.
 
 - A deterministic nonadaptive design of \(O_r(n^2)\) queries produces
   a list of at most \(2^{\binom r2}\) signings containing the answer
@@ -27,7 +30,9 @@ parts. Its edge signs are unknown.
 - A second deterministic batch of \(O_r(1)\) queries selects the
   answer. All work is polynomial in n for fixed r. Alternatively
   a randomized nonadaptive design adds \(O_r(1+\log(1/\delta))\)
-  queries for error probability at most δ on each promised input.
+  queries for error probability at most δ on each promised input,
+  0<δ<1. Allow polynomial time in n and log(1/δ) there, with
+  expected polynomial time for exact uniform sampling by rejection.
 - This is a clean result. It gives neither worst-case anchor discovery
   nor resilience to adversarial errors. In particular every switched
   constant signing violates this anchor hypothesis. The constants
@@ -149,9 +154,15 @@ Merge equivalent candidates by switching one fixed vertex's incident
 edges positive and comparing the remaining edges up to global sign.
 For each inequivalent pair put \(b_U=A_1(U)-A_2(U)\). Their balanced
 difference \(f(Y)=\sum_{U\subset Y} b_U\) is nonzero somewhere by
-the complete labelled inverse in C1474 §3 (aligned faithfulness for
-n≥7 and full column rank of the inclusion matrix for 4≤d≤n−4).
-These facts are imported here.
+[[file:../../papers/clebsch-passages/sections/05-conference-operator.tex::798][clebsch-passages, thm:aligned-faithfulness]] for n≥7 and the
+following rational inclusion argument. If the sums of weights on
+k-sets vanish on all d-sets with k≤min(d,n−d), compare two d-sets
+differing by a swap. The differences of weights indexed by the two
+swapped labels sum to zero on every (d−1)-set of the remaining
+n−2 labels. Induction on k, starting with the empty set, makes all
+such differences zero. Hence adjacent k-sets have equal weight,
+and the common weight must vanish. Apply this with k=4. See
+[[file:comparison.org][the source record]] for the known inclusion and signing results.
 
 Choose a witness deterministically by maintaining positive conditional
 expectation of \(f^2\) on uniform balanced completions. With I included

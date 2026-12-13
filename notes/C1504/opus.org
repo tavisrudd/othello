@@ -53,7 +53,7 @@ the changed edge already satisfies the convention.
 For d equal to 5, 17, 65, 257 or 513 compare the clean half design
 against lifting to all four-set indicators. The latter has
 $\binom n4$ columns. It can use balanced incidence rows of full
-column rank and then an aligned-set inverse. This is one baseline.
+column rank over the rationals and then an aligned-set inverse. This is one baseline.
 A structure-aware parity solver can solve the same D equations by
 binary elimination. Compare against it too. At 1,026 vertices
 the clean design has $513\cdot1023=524799$ bits. Describe a query

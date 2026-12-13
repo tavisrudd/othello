@@ -10,8 +10,10 @@
 Assume the [[file:other.org][anchor hypothesis]]. Among n=2d vertices, d at least four,
 a specified set R of fixed size r cannot be partitioned into four
 or fewer parts each switchable to a constant signing. Its signs are
-unknown. Read the aligned count on each chosen labelled half. This
-is equivalent to a fourth trace rounded as in [[file:decoder.org][the parity decoder]].
+unknown. Supply R before designing the queries. Read the aligned count on each chosen labelled half. By [[file:decoder.org][the trace expansion]] each good trace may have absolute error
+strictly below 16. Count bounded answers plus parsing and rounding.
+With fair random bits exact uniform sampling by rejection takes
+expected polynomial time. Decoding is polynomial for every sample.
 
 There is a deterministic two-batch algorithm with $O_r(n^2)$ distinct
 queries and polynomial work for fixed r recovering the signing up to
@@ -71,12 +73,12 @@ on m bits with N rows. It decodes strictly fewer than $N/64$ bit
 errors. We may restrict to large m here. Use the following separate
 groups of evaluations in each cube, chosen in advance.
 
-1. For every ordered pair s,t of rows of G with distinct nonzero
-   values, ask H at $z,z\oplus s,z\oplus t,z\oplus s\oplus t$.
+1. For every ordered pair of row indices with distinct nonzero
+   values s,t, ask H at $z,z\oplus s,z\oplus t,z\oplus s\oplus t$.
    The base z may be different for every pair. The omitted entries
    of the alternating product are known zeros.
 2. For every nonzero row s, ask for N pairs $H(w),H(w\oplus s)$,
-   with separately chosen bases. Zero rows have known linear value.
+   with separately chosen bases. Zero rows have known linear value.\n   Both groups keep row multiplicities, including separate queries\n   for distinct indices with the same value.
 
 One evaluation of H costs four raw counts. Work with integer answers
 after rounding, replacing invalid replies by a fixed integer. Assume
@@ -166,8 +168,7 @@ members. For each remaining pair deterministically choose $N^2$
 new distinct balanced witnesses on which their counts disagree.
 Indeed a nonzero difference on the middle slice has degree at
 most four and support fraction at least $1/256$ by the transposition
-argument in [[file:../C1474/2026-12-12-outward-applications.org::87][C1474]]. Nonvanishing uses the same two imported
-inverses as [[file:other.org][the clean list proof]]. Take n large enough that
+argument in [[file:../C1474/2026-12-12-outward-applications.org::87][C1474]]. Nonvanishing follows from the same two arguments as [[file:other.org][the clean list proof]]. Take n large enough that
 $\binom{n}d/256>(24J+B)N^2$. To construct a witness, apply that
 proof's conditional expectation method to the square of the count
 difference, setting it to zero on all used sets. Subtract their
@@ -193,7 +194,8 @@ for simultaneous distance at least $M/512$. Select by fewest
 mismatches as before. It suffices that the total number of errors
 be below $\min(N^2/4096,M/1024)$. Since $m\le N\le64m$ for
 $m\ge5$, the ratio to $24JN^2+M$ is bounded below by a positive
-constant depending only on r. Repeated halves here cost separate
+constant depending only on r. Indeed $n/m<3$ and $N^2/4096\le m^2$,
+so $1/(4096(24J+73728))$ suffices. Repeated halves here cost separate
 positions and are charged separately when wrong.
 
 For the finitely many smaller n failing either size test or $m<5$,

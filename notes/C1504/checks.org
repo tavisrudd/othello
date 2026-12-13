@@ -47,7 +47,8 @@ class, ignoring any other checks. After
           T=\left\lceil(2t+\log_2 M+1)/\log_2(16/15)\right\rceil
 \]
 steps per nonempty class we will have detected each candidate at
-least 2t times. For this take n large enough that $2t\le D$ and
+least 2t times. Equivalently take the first integer T satisfying
+$16^T\ge 2^{2t+1}M15^T$. For this take n large enough that $2t\le D$ and
 $(D+7T)/2^d\le1/16$.
 
 At each step minimize by conditional expectations the following
