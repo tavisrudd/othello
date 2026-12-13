@@ -1,0 +1,485 @@
+#+title: C1474 · What pair marginals identify in q13-passant-code
+#+date: 2026-12-12
+
+* Decision for the parent
+:PROPERTIES:
+:ID: org:01a26dcb-6994-7070-a77b-ab7d3691f47e
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+*Hold as a standalone statistics paper. Retain the population theorem.*
+One external source read in full (the three-page HSL specification), eleven
+external PDFs read in selected passages, plus the abstract, indirect and
+metadata checks below. The referee's minor revision is reasonable for
+correctness. My threshold for a separate submission is higher.
+
+- The proposed magnitude calculation has exactly the normal equations of
+  an existing symmetric matrix scaling method [H]. Even the idea of using
+  log covariances to calibrate sensors has precedent [W]. Give these credit.
+- The narrow result worth retaining is the *entire fiber* for an unknown
+  orbit law, unknown labelling and arbitrary informative binary channels,
+  using only labelled population pairs. I found no theorem delivering that
+  conjunction in this screen. This is a bounded finding for C1474, with
+  gaps below. It gives no priority clearance.
+- The hard input is the pre-existing geometric rigidity [Q]. For this one
+  design the new argument is short. The most useful next test would be
+  a quantitative recovery theorem that handles vanishing nuisance
+  covariances and separates statistical error from genuine nonidentifiability.
+  An all-weights classification would improve a geometry note. I would
+  prioritize the quantitative result for a statistical audience.
+
+* Statement I would defend
+:PROPERTIES:
+:ID: org:01a26dcb-6994-7070-a77b-ab7c11b24de4
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Take the four specified orbits, each uniform internally, with arbitrary
+probability weights summing to one. The common unknown coordinate
+permutation acts on all draws. Conditional on the *whole support*, the
+outputs are independent, with probabilities b_i and b_i+g_i in [0,1],
+g_i nonzero. Let p=2/13 and K_r=(h_r−28/13)/91 in the order of [A].
+Assume K₀≠0 and |K₀| differs from each of the other five absolute values.
+No other mutual separation is required.
+
+1. All labelled binary pair tables determine the weights and a template
+   labelling modulo G=PGL(2,13). Each admissible orientation has 2184
+   labellings. Only the gains' simultaneous sign remains to be tested.
+2. For each sign keep exactly those solutions with m_i−p g_i and
+   m_i+(1−p)g_i in [0,1] for all i, where m_i is observed. Both signs
+   work iff (1−p)|g_i| ≤ min(m_i,1−m_i) everywhere. Knowing one true sign
+   suffices. A nonzero centered triple chosen using the reconstructed law
+   also suffices, at the cost of an additional statistic.
+3. This is generic finite recovery on a relatively open dense weight set.
+   The uniform vector has 52·91 K=(−8,−34,−34,44,−21,5). Thus none of
+   the excluded affine equations holds identically. Both one and two
+   feasible orientations persist on open channel sets [B]. Pairs alone
+   need not determine the observed joint law or a unique real channel.
+4. The extension to K₀=0 in [B] is a separate sufficient case, outside
+   the generic proof. Its decisive observation is that A₁ survives at every
+   weight. A₁² contains 4A₀ by counting triangles from [Q], so even A₁
+   walks connect all vertices. The degree-seven test can therefore be
+   applied after scaling even on that slice. It needs [B]'s extra
+   isolation and squaring argument for tied zero classes. Give [B] credit
+   for the extension. No claim here of exhaustive collision resolution.
+
+* What is inherited and what the application adds
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d721cb0fe9
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** Direct consequences and pre-emption
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d6dcc41100
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+- [H] §§1,4 minimizes the sum over nonzero entries of
+  (log|C_ij|+z_i+z_j)². Use zero diagonal. With l the vector of row sums
+  of log magnitudes, the normal equations are (D+A)z=−l. Counting both
+  directions merely doubles the objective. If x=log|g|, transitivity gives
+  l=(D+A)x+c·1 on the observed k-regular graph. Since (D+A)1=2k·1,
+  subtracting the mean of −z gives exactly centered x. The quadratic
+  form Σ_edges(v_i+v_j)² excludes a kernel on a connected nonbipartite
+  graph. The symmetric objective, the treatment of zeros and the linear
+  solve are old. The statistical interpretation uses the constant latent
+  row product. Neither arbitrary latent laws nor transitivity alone
+  guarantee the graph condition.
+- [Z] and [U] give the product-normalization perspective. Setting both
+  target products to one is feasible on this pattern. A unique normalized
+  matrix need not imply unique left and right scalers. Here symmetric
+  factors are unique by the preceding graph argument. [R] already links
+  odd cycles to recovery of vertex magnitudes and a sign partition from
+  pair products. Here the edge multiplier K_r is initially unknown.
+- Once the labelling is known, K₁<0 for every mixture since h₁≤2.
+  Signs propagate along connected A₁. The row sum after division by the
+  relative signed gains is −λ²p(1−p), λ the geometric mean magnitude,
+  directly from Cov(X_i,ΣX_j)=0. No observed variance is needed. The
+  intercept formula, endpoint test, odd-moment sign change and recovery
+  of four weights by linear inversion are elementary consequences.
+  [J] already uses off-diagonal second and third moments for calibration
+  in a different model.
+- [Q] already proves recovery from clean unweighted counts, the incidence
+  interpretation of A₀, the kernel, the four support orbits and Aut(K).
+  Do not reclaim the reconstruction of the plane.
+
+** The residual inference
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d571a13d8d
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Before knowing any relation names, normalize absolute covariances. Their
+level sets, including zeros, are unions of template relations. The isolated
+degree-seven level must be A₀ in *every* competing explanation, even a
+competitor outside the chosen weight domain. Two matches preserve the
+binary kernel, hence differ by G. Conversely G preserves all the relations
+and orbits. Propagate signs as above and restore scale. With signed h now
+labelled, d=1−h₁/2, c=1−h₃/2, t=1−c−d, a=(h₉−2−t)/2, b=t−a.
+Thus there is neither an extra orbit permutation nor a continuum of
+calibrations. This ordering of steps and the global competitor argument
+are the useful synthesis. Generic statements about matrix factorization
+alone do not identify that quotient.
+
+* Closest statistical comparisons
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d4cdaee6ce
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+These applicability tests are my deductions from the cited hypotheses.
+
+1. [I] Definition 2 and Theorem 2 require positive active masses, two
+   disjoint sufficiently scattered stacks with all cross pairs, a rank
+   condition on T-stacks of sufficient size and links to T core variables
+   for remaining items. Their latent index gives product observations.
+   Four orbit labels fail that premise. Within each orbit, even a relation-1
+   pair has nonzero covariance after informative channels. The natural
+   product index is the support itself, F=91 times the number of active
+   orbits. Each binary block's two rows sum to the same all-ones row.
+   Any stack of m blocks has rank ≤m+1≤79<F even on a vertex of the
+   simplex. The first cone inclusion in Definition 2 requires full span.
+   This rules out that theorem already at (i). It does not assert a
+   minimum tensor rank. [F]'s random-factor guarantee also assumes a
+   different generative law. In the two-orientation example the full PMFs
+   actually differ, whereas [I] aims to determine a joint PMF.
+2. [G] is particularly close to the *parameterization*. For positive gains
+   use the support incidence as the known item-by-class Γ, with a high and
+   low response probability per item. Their Definition 3.2 and Theorem 3.1
+   concern response-law identification with given Γ. The latter uses
+   repeated measurement (C1) and sequential differentiation (C2) for
+   p-partial identification. Here (C2) cannot start. Each capability set
+   C_j has size 14 per active orbit and any pair intersects in at most
+   five per orbit [Q]. No inclusion is possible. Thus S_non in (3.4)
+   is empty, and two subsets of the empty set cannot give the strict
+   difference in (3.5). This test concerns that sufficient theorem only.
+3. [M] Theorem 1 concerns one noisy label pair without the design.
+   Theorem 4 takes the conditional matrix of noisy i given clean j as
+   known and its proof inverts it. In this problem that matrix is
+   unknown and can even have identical rows when K_r=0. All 3003 pairs
+   share a stringent latent constraint. A single-pair impossibility
+   cannot be transferred to them. Conversely, no general solution to
+   multi-label noise estimation follows.
+4. [K] Assumptions 1–3 bound the absolute spin means below one, edge
+   correlation magnitudes away from zero and one, and independent
+   symmetric flip probabilities below 1/2. Theorem 1 compares equal noisy
+   laws and yields the leaf–neighbor equivalence. Theorem 2 gives the
+   converse with nonzero noise at neighbors of leaves. [T] goes further
+   to general Markov channels. Theorem 4.2 uses a positive root law and
+   invertible non-permutation transitions on the extended tree. Its
+   Theorem 4.8 needs a mother–leaf distance ordering for exact structure
+   and (A3) for internal-edge parameters. Asymmetry by itself is therefore
+   a poor distinction. The hidden constant-weight law cannot be this
+   nondegenerate tree. Conditional on a parent of positive mass, a
+   nondeterministic leaf can vary with the rest fixed, contradicting the
+   fixed sum. A deterministic binary leaf on both parent states is
+   constant or perfectly correlated in magnitude.
+5. [J] assumes independent instances, conditional pair independence given
+   one binary truth and a majority better than chance for orientation,
+   adding conditional triplet independence for Lemma 4. Its off-diagonal
+   covariance has rank-one completion. Here even the uniform model has
+   both positive and negative hidden edges and a connected negative
+   A₁ containing an odd cycle, incompatible with real products v_i v_j.
+   [W] cancels log-gain nuisances using known equal sensor lags in a
+   Toeplitz model. Here we can estimate relative gains before discovering
+   which edge pairs have the same latent covariance.
+
+* One bounded extraction after the scaling pre-emption
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d3cd040aed
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+[H] ends with an example and flags sensitivity to small inaccurate entries
+in §1. Its cited antecedent [C] is indirect here. [Z]'s PDF was inaccessible,
+so its outlook remains unchecked. I checked the forward records below,
+[U] §VI on other inverse applications, [S] on symmetric scaling, and the
+conclusions of [I] and [M]. The following two tests are mine, with no
+attribution of open problems to those authors. No recursion or allocation.
+
+1. *Calibration stable through zeros.* Form P_ii=0, P_ij=C_ij² and
+   symmetrically scale to unit row sums. At population level
+   L=Σ_{j≠i} K_ij² is common and positive. The multiplier
+   D_ii=1/(g_i²√L) works exactly. This is classical scaling [S],
+   with symmetric factors unique because equality on all edge products
+   and an odd cycle force equality of factors. In log multipliers the
+   row-sum Jacobian at the solution is I+DPD. Its quadratic form is a
+   sum over edges of (DPD)_ij(v_i+v_j)². A₁ gives a positive lower
+   bound independent of the mixture since |K₁|≥2/(13·91) and L is
+   bounded above. This passes a local conditioning test without a
+   threshold for zero edges. Recovery of labels still needs a margin.
+   Demand a perturbation radius, gain lower bound, empirical pair error
+   model and end-to-end bound including discrete decisions. The scaling
+   substitution alone is too slight.
+2. *Recovery through merged colors.* When a degree-fourteen absolute
+   class is A₉ or A₁₀, the off-diagonal zero count in its square isolates
+   A₀. For A₁₂ use count four [Q]. Testing all degree-fourteen classes
+   and accepting degree seven needs no guessed label. This passes the
+   (3,3,2,2)/10 example and corroborates the mechanism in [B]. It
+   does not settle all nonzero ties. Require either separation on every
+   feasible stratum or an admissible second labelling outside G.
+   Refinement failure supplies neither. Lower priority in isolation.
+
+* Mystery ledger · ej + tt closeout
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d282ef4cf3
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+- Settled why logarithms appear, and whether tiny nuisance covariances
+  are structurally necessary. [H] gives the objective and the squared
+  alternative above removes this singularity locally. Uniform statistical
+  performance is unproved. Small positive gaps preserve exact recovery.
+- Settled how to narrow the search for the sign witness. For Z_i=X_i−p
+  and any distinct i,j, summing E[Z_i Z_j Z_k] over k outside the pair
+  gives −2(1−2p)K_ij by ΣZ=0 and Z_i²=(1−2p)Z_i+p(1−p).
+  Thus *any* recovered A₁ pair admits some third coordinate with absolute
+  hidden moment at least 2(1−2p)·2/(76·13·91). The latent law selects
+  the coordinate before requesting a single extra triple. This does
+  not identify orientation from pairs.
+- Open in this review are genuine exceptional fibers beyond the tests,
+  explicit finite-sample guarantees and portability beyond [Q]. These
+  are research gates, not conclusions about the literature at large.
+
+* Evidence register
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d1e4d02a77
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** Local inputs
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16d06666bc55
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Git blob IDs pin the exact files. [A] partial, only §1 (lines 19–54) of
+2026-12-12-outward-applications.org, 33270ab9b7a129ffbb7023842f3ced498a33bffb.
+[B] full text, mixture-referee.org, 381ec5d80a19aa22a090c98199fad21590e9e810.
+[Q] partial, papers/q13-passant-code/passant_code_q13.tex,
+0b6633d71fc563445119d6a7fa490838af64468e, lines 88–95, 106–130,
+554–558, 575–584, 662–680 and 773–788. Imported statements and table
+entries only. No certificate replay or outside-scope manuscript audit.
+
+** External sources and depth
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16cf42694a92
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+All PDF entries below give shared litcache key and SHA-256 rechecked
+against the manifest. For arXiv entries the URL is https://arxiv.org/pdf/
+followed by the numeric ID. Versions are from the PDF headers. Unless
+specified, no separate publisher version was checked. Tags in the text
+use these same depths throughout.
+
+- [H] full text, J. K. Reid, HSL MC30 specification 1.0.0, documentation
+  30 May 2023, pp. 1–3, especially §§1,4. Browser text and cached PDF,
+  https://www.hsl.rl.ac.uk/specs/mc30.pdf. Non-DOI manual key HSL-MC30
+  cd8f0331e38cddf4f313e0f907cc015a8d5c253f8fd930144c01d68eab7f6e8f
+- [C] secondary only via [H] §§1,4, Curtis and Reid, On the Automatic
+  Scaling of Matrices for Gaussian Elimination. I rely on [H] for the
+  symmetric adaptation. I did not check the original.
+- [Z] abstract/metadata only, Rothblum and Zenios, Scalings of matrices
+  satisfying line-product constraints and generalizations, ScienceDirect
+  abstract in web result, DOI 10.1016/0024-3795(92)90307-V.
+  https://www.sciencedirect.com/science/article/pii/002437959290307V
+  PDF endpoint returned 403. The detailed restatement of their theorem
+  is secondary only via [U] IV.1. No original proof checked.
+- [U] partial, Uhlmann, A Generalized Matrix Inverse that is Consistent
+  with Respect to Diagonal Transformations, definition of full support,
+  §IV Theorems IV.1–2 (scaling statements) and §VI opening.
+  arXiv:2604.00049 v1
+  b0383ab5e964f66bf80a02c1f4bb6552bc0247c8ac3407592801cd2876c0776d
+- [S] partial, Idel, A review of matrix scaling and Sinkhorn's normal
+  form for matrices and positive maps, Theorem 5.4 statement. Underlying
+  Brualdi result secondary only via this theorem. arXiv:1609.06349 v1
+  93ab59982cf5ab90d87c688d4ca5927da7955b3b8b17a4041fb292af5a81c673
+- [I] partial, Ibrahim and Fu, Recovering Joint Probability of Discrete
+  Random Variables from Pairwise Marginals, Definition 2, Theorem 2,
+  accompanying rank discussion and conclusion. arXiv:2006.16912 v2
+  6ac4c5a83a720969bdda8d18e3445306dcae6a51db156aa7d353da4786eb52da
+- [F] partial, Ibrahim and Fu, Recovering Joint PMF from Pairwise
+  Marginals, author PDF, Assumption 1 and opening of Theorem 1.
+  https://web.engr.oregonstate.edu/~fuxia/ibrahim2020recover.pdf
+  10.1109/IEEECONF51394.2020.9443425
+  4318bb1e60ce591e6eaa9c793804421426364d31a7c4d263adfc922507aeae7b
+- [G] partial, Gu and Xu, Partial Identifiability of Restricted Latent
+  Class Models, §2 response restriction and §3 Definitions 3.2–3.3,
+  (3.4)–(3.5), (C1)–(C2), Theorem 3.1 statement. arXiv:1803.04353 v3
+  a469e10cd6b00d1f70ca70f4708c6b3dcf63ed26c1613c1081c79e36a114741d
+- [M] partial, Li et al., Multi-Label Noise Transition Matrix Estimation
+  with Label Correlations, §3.1.2 Theorems 1 and 4, openings of their
+  appendix proofs including the matrix inversion, §7 opening.
+  arXiv:2309.12706 v1
+  1d41185d3c555361d290a0684ad6f32c9c91afca96e93ef4cbc1e5333978deaa
+- [K] partial, Katiyar, Shah and Caramanis, Robust Estimation of Tree
+  Structured Ising Models, Assumptions 1–3 and Theorems 1–2 statements.
+  arXiv:2006.05601 v1
+  69d3b46d82aa137248ea057b066cb05ab261d28ccb382580aa4704dd62342b36
+- [T] partial, Casanellas, Garrote-López and Zwiernik, Robust Estimation
+  of Tree Structured Models, (A1)–(A3), extended-tree description,
+  Theorems 4.2, 4.8 and Corollary 4.4 statements. Forward record
+  W4388513436 links DOI 10.3150/22-BEJ1477 under a changed title.
+  Claims here concern arXiv:2102.05472 v1
+  f743c9753214b896449160ad6e4fff2af7a612ad0027364498277cee7ab7f249
+- [R] partial, Ma et al., Gradient Descent for Sparse Rank-One Matrix
+  Completion for Crowd-Sourced Aggregation of Sparsely Interacting
+  Workers, sign partition definition and Lemma 9 statement.
+  arXiv:1904.11608 v2
+  82b7311c3d3a391e1857c5442f7f0e7b3aab919370401ba6bc404844eb48547a
+- [J] partial, Jaffe, Nadler and Kluger, Estimating the Accuracies of
+  Multiple Classifiers Without Labeled Data, §2 assumptions, Lemmas 1
+  and 4 and equations (11)–(14). arXiv:1407.7644 v2
+  8d523cc20724d1125c3d9a12dbe87d9624ae38e4b71a44fed022cbe0fbb12807
+- [W] partial, Weiss and Yeredor, Asymptotically Optimal Blind Calibration
+  of Uniform Linear Sensor Arrays for Narrowband Gaussian Signals,
+  equations (6)–(8) and following equal-lag difference. arXiv:2008.13091 v1
+  c0123e2a209eee93e822a8a90d6cb69d35983055474722de911a066c3ccc74e7
+
+* Search and gaps · 2026-12-12
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16ce6eb4f72b
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+** Forward citations
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16cda4bd7c1e
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Counts are independent snapshots. The TSV mixture-sources/forward.tsv
+preserves the screened records, including overlaps. Each title row is
+abstract/metadata only unless promoted above. No title-based seed lookup.
+
+| Seed | DOI used verbatim | OpenAlex ID | OpenAlex | Crossref | Semantic Scholar |
+|------+-------------------+-------------+----------+----------+------------------|
+| I | 10.1109/TSP.2021.3090960 | W3038413610 | 23 | 13 | 17 |
+| K | 10.48550/arXiv.2006.05601 | W3035742823 | 11 | HTTP 404 on retry | 11 |
+| Z | 10.1016/0024-3795(92)90307-V | W2091467814 | 19 | 6 | 15 |
+| M | 10.48550/arXiv.2309.12706 | W4387031423 | 3 | HTTP 404 | 1 |
+
+Exact GET templates below substitute table strings literally. ARXIV uses
+the numeric suffix of K or M. Initial OpenAlex resolution of I also used
+10.48550/arXiv.2006.16912. Crossref K first gave 429 then used the
+lowercase spelling below. Semantic Scholar ARXIV count routes returned
+429 for K,M. DOI resolution succeeded with matching titles.
+
+#+begin_example
+https://api.openalex.org/works/doi:{DOI}
+https://api.crossref.org/works/{DOI}
+https://api.crossref.org/works/10.48550/arxiv.2006.05601
+https://api.semanticscholar.org/graph/v1/paper/DOI:{DOI}?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:{ARXIV}?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:{ARXIV}?fields=citationCount
+https://api.semanticscholar.org/graph/v1/paper/ARXIV:{ARXIV}/citations?fields=title&limit=100
+https://api.openalex.org/works?filter=cites:{ID}&per_page=200&select=id,doi,title
+https://api.openalex.org/works?filter=cites:{ID}&include_xpac=true&per_page=200&select=id,doi,title
+https://api.openalex.org/works/{ID}
+#+end_example
+
+I used numeric cited_by_count, message.is-referenced-by-count and
+citationCount respectively on successful matching records. No errors,
+missing fields or unavailable lists count as zero. The default OpenAlex
+lists gave 21,10,18,3 in table order. Including XPAC yielded 23,11,19,3,
+matching meta.count and the work counts. I screened these 56 title rows
+(first 155 characters), plus all 11 and 1 Semantic Scholar K and M titles
+(first 135 characters). Counts differ across services and equal totals
+can hide different records. No union or temporal priority is inferred.
+
+Manual discriminator for both citation and keyword screens was whether
+a result could recover a latent law, calibration or hidden structure from
+low-order data, give an equivalent scaling theorem, or identify a nearer
+version of such a work. I promoted direct pair-recovery, general corrupted
+trees and diagonal invariance/scaling to [F,T,U,S]. Six additional
+OpenAlex records checked via the last template, abstract/metadata only,
+title and first 830 characters of reconstructed abstract, were W4414563326,
+W4414197083, W7162401175, W7101845787, W6999049380 and W7196954605.
+Their leads involved triples, crowdsourcing, multinomial tensor estimation,
+robust network estimation, privacy and feature-conditioned diffusion.
+These are triage decisions. Titles and snippets cannot exclude buried
+results. The Semantic Scholar title Robust Estimation of Tree Structured
+Markov Random Fields (abstract/metadata only, ID below) remained title
+only after HTTP 429 on the following detail query.
+
+#+begin_example
+https://api.semanticscholar.org/graph/v1/paper/0d179fc1a89ac343973ecacea7f1d31112f4c822?fields=title,abstract,externalIds
+#+end_example
+
+** Keyword screen
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16cc0c4a7a9e
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Web search, one short response per literal query below. Counts before
+each query are the number of result header prefixes inspected, including
+duplicates and non-paper hits. First three queries used up to 10 lines
+containing "(http" truncated to 155 characters, then up to seven at 118
+characters. 246 total. Selected snippets supplied leads, particularly [Z].
+No inference about the rest of an index. I stopped after these queries,
+the four one-hop screens and the source checks above.
+
+#+begin_example
+10  latent binary asymmetric channels pairwise marginals identifiability noisy labels unknown transition matrices pairwise marginals anchor points
+10  identifiability covariance heterogeneous noise binary tree unknown channels pairwise Katiyar
+10  scaling product of nonzero entries each row matrix uniqueness logarithmic scaling geometric mean unit consistency
+7  "Scalings of matrices satisfying line-product constraints" pdf scaling logarithmic least squares
+7  "pairwise" "identifiability" restricted latent class models binary response Q-matrix low order moments two parameter
+7  blind sensor calibration covariance matrix diagonal gains log amplitudes redundancy array stationary unknown permutation
+7  "Identifiability in robust estimation of tree structured models" arxiv
+7  "A Generalized Matrix Inverse" diagonal transformations Uhlmann arxiv nonzero products
+7  "multi-label noise transition" "label correlations" Li DOI pairwise 2025 estimation
+7  "two-parameter" "restricted latent class" Gamma identifiability design matrix arxiv Gu Xu
+7  "pairwise marginals" "latent class" identifiability binary second order moments mixtures pairwise interactions sufficiently scattered
+7  "pairwise" "multi-label" "noise transition matrix" identifiability label correlations unknown pairwise marginals 2026
+7  "Partial Identifiability of Restricted Latent Class Models" arxiv
+7  "logarithmic" "matrix scaling" nonzeros least squares scaling sparse matrices Curtis Reid geometric mean
+7  "pairwise" "crowdsourcing" worker skills non-bipartite signless Laplacian single coin Ma
+7  "Crowdsourcing" "signless Laplacian" skill arxiv
+7  "pairwise" "blind" calibration stationary covariance log transformation gains arxiv Weiss
+7  "pairwise" "fixed cardinality" binary noise channels learning population recovery unknown noise codes
+7  "Blind Calibration" "Toeplitz" Weiss gains arxiv linear equations
+7  "passant code" "13" pair marginals mixture finite geometry latent class channels
+7  "constant weight" "unknown" "noise" pairwise binary channels mixture model identifiability covariance design
+7  "symmetric" "logarithms" scaling matrix MC30 least squares sparse matrix scaling HSL
+7  "identifiability" "pairwise" "misclassification" multivariate binary outcomes fixed sum unknown sensitivities specificities
+7  "mixture" "association scheme" "identifiability" permutation noise covariance recovery binary transitive
+7  "Recovering Joint PMF from Pairwise Marginals" sufficiently scattered Ibrahim conference
+7  "scaling" "MC30" symmetric "sum" logarithms normal equations Curtis Reid DOI symmetric scaling
+7  estimating accuracies unlabeled classifiers covariance third moment sign ambiguity Jaffe Nadler arxiv rank one
+7  "pairwise" "unknown" "noise rates" learning mixtures bit flips covariance recovery symmetry fixed weight codeword
+7  "sign" "triplets" "covariance" unsupervised classifier accuracy dependent classifiers binary covariance sign ambiguity
+7  "Robust Estimation of Tree Structured Ising Models" proceedings citation doi Katiyar "PMLR"
+7  "Multi-Label Noise Transition Matrix Estimation With Label Correlations" IEEE DOI Li TPAMI
+7  "pairwise marginals" "identifiability" "asymmetric" channels mixture learning noisy binary labels recovery fixed cardinality 2025 2026
+6  matrix scaling review Idel nonnegative matrix fully indecomposable symmetric scaling theorem arxiv
+7  "Robust Estimation of Tree Structured Markov Random Fields" symmetric noise arxiv
+#+end_example
+
+zbMATH Open returned one metadata record (7591614, [I]) on the following
+exact title-phrase request. Only the returned ID and title prefix were
+screened. Google Scholar and MathSciNet both returned HTTP 403, NOT COVERED.
+
+#+begin_example
+https://api.zbmath.org/v1/document/_search?search_string=ti%3A%22pairwise%20marginals%22
+https://scholar.google.com/scholar?q=%22pairwise+marginals%22+%22unknown+noise%22
+https://mathscinet.ams.org/mathscinet
+#+end_example
+
+** Disposition
+:PROPERTIES:
+:ID: org:01a26dcb-6993-73ae-be1f-16cb16a5a10a
+:ADDED: [2026-12-12 Sat 22:06]
+:END:
+
+Crossref coverage for K and M, [Z]'s original text, the blocked services
+and the unexamined portions of screened papers remain open. No forward
+closure for the MC30 manual, separate conference/version records or
+secondary leads is claimed. No "first", exhaustive absence or public
+novelty sentence is supported. A public priority claim would need its own
+ledger row and further checking. This review changes no existing verdict
+for q13-passant-code. No manuscript, ledger, snapshot, public summary,
+shared card or discovery track was edited.
