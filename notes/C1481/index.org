@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1481
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved development in expected-value order following the C1479 briefs. Private drafts, emphasize visual reasoning and record cases for Opus.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 23:40]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 00:07]
+  Note: Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -41,10 +45,15 @@ manuscript, a mathematical visual guide with checked examples, demo
 notes, reproducible builds and an independent cold review with private
 disposition. Keep provisional assets on this card. Tavis owns release.
 
-* TODO Develop phasor-moments with visual guide and Ergodis demo notes
+* DONE Develop phasor-moments with visual guide and Ergodis demo notes
 :PROPERTIES:
 :ID: org:01a26e21-2bb7-7139-a637-371dd88a6397
 :ADDED: [2026-12-12 Sat 23:39]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 00:07] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check the statements against the cited evidence and literature. Work

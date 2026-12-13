@@ -104,6 +104,9 @@
 - [2026-12-12 Sat 09:16] [[file:../C1461/index.org][C1461]] — Exact shifts at three and five edges, quartic cover and uniform odd-edge test. Private proofs and referee response in 2026-12-12-translation-closeout.md.
 - [2026-12-12 Sat 09:36] [[file:../C1462/index.org][C1462]] — Prepared sunset-order v0.2.0 at 1145db7 and summary at c6237c6. Local only, inspected and verified. See 2026-12-12-sunset-order-v0.2.0.md.
 - [2026-12-12 Sat 23:38] [[file:../C1479/index.org][C1479]] — Three provisional briefs, eight screen studies and the split comparison are linked on C1479. C1480 owns release decisions.
+- [2026-12-13 Sun 00:07] [[file:../C1481/index.org][C1481]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
+- [2026-12-13 Sun 00:07] [[file:../C1482/index.org][C1482]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
+- [2026-12-13 Sun 00:07] [[file:../C1483/index.org][C1483]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
