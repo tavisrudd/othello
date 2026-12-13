@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1544
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a270c1-f390-73b4-8d53-9daae061f568
 :ADDED: [2026-12-13 Sun 11:54]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 12:08]
+  Note: Independent hand analysis of the two-change floor and physical witness.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1544 — Certify repair quality across nested neighborhoods of physical probes
 #+date: 2026-12-13
