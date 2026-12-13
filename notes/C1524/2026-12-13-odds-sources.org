@@ -19,7 +19,7 @@ Credit the expansion and the existing simultaneous odds correction.
 Separate the clipped scalar adjustment, convergence argument,
 tolerances and any elementary proof from those precedents. The
 bounds below are hand deductions conditional on the cited expansions.
-They need independent checking.
+See the [[file:index.org][review disposition]] for the conditional check.
 
 * Direct dense implication
 :PROPERTIES:

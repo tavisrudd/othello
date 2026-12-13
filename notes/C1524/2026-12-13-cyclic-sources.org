@@ -167,7 +167,7 @@ the residual. The interval must contain m, proving stationarity
 along the line.
 
 Let $w=\beta-\beta^*$ relative to the chosen optimum, and let
-$w^\perp$ subtract its ordinary mean. We can align an optimum
+$w^\perp$ subtract its ordinary mean. In the small-residual case we can align an optimum
 within $\operatorname{spread}(w)$ in maximum norm. Indeed
 $v^*+\min(w)\mathbf1\le v\le v^*+\max(w)\mathbf1$. At the
 left endpoint the largest minimizing sum is at least m and

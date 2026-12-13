@@ -7,7 +7,7 @@
 :END:
 
 Use the [[file:2026-12-13-full-step.org][full odds step]] on a feasible box
-0<l_i≤u_i<1 with Σl_i≤m≤Σu_i and 0<m<n. Write β=θ+v, F_i=β_i−logit x_i and Δ=G−min G for the
+0<l_i≤u_i<1 with Σl_i≤m≤Σu_i and 0<m<n. Write β=θ+v, w_i=exp(β_i), F_i=β_i−logit x_i and Δ=G−min G for the
 [[file:projection.org][box dual]]. Write D=Σ x_i(1−x_i) for the sum
 of marginal variances under the fixed-size law at β. This is
 not the variance of the number selected, which is zero. For D>2
@@ -172,8 +172,8 @@ The upper bound is negative correlation. The conditional odds
 of i given k included divided by those given k excluded are
 \(E_{r-1}E_{r+1}/E_r^2=1-H\). The corresponding ratio of
 probabilities is at least as large, and the unconditional rate
-lies between them. Thus in the field bound one may replace
-P by the spread of rates.
+lies between them. Thus in the bound on osc F alone one may
+replace P by the spread of rates. The derivative still uses P.
 
 ** A one-sided sufficient condition
 :PROPERTIES:
@@ -206,6 +206,15 @@ rate is ≤1/2, giving a uniform upper bound away from one.
 :ID: org:01a27079-f9b8-70b3-8efd-7fca7a6cef58
 :ADDED: [2026-12-13 Sun 10:36]
 :END:
+
+For estimated field f and scalar t the unrounded update is
+\[
+ z_i=\operatorname{clip}(\operatorname{sigmoid}(\theta_i-f_i-t),l_i,u_i),
+ \qquad \beta'_i=f_i+t+\operatorname{logit}z_i .
+\]
+An exact root has Σz_i=m. For the returned scores with correction
+v' the [[file:projection.org][dual identity]] gives Δ=KL(optimum law ∥ returned law)
+plus v'·(x*−z) whenever z minimizes v'·y over the box.
 
 Take an estimated field with error oscillation ≤ξ from the true
 F(β). The chosen scalar may be within ζ of any exact root for
@@ -319,7 +328,8 @@ needed for the first update. By the spread estimate,
  U_1\le(1/32-1/128)/60+10^{-8}<0.0004 .
 \]
 Throughout the next segment P≤exp(0.0004)/32<0.0313, hence
-p<0.033. With h=1/(64·0.967), the sharper derivative gives
+p<0.033. With h=1/(64·0.967), substitution of the rare-item
+bound for |∂_b H| into the sparse derivative estimate gives
 \[
  \operatorname{osc}\partial_b F
  \le 0.0313\left(\frac{0.033}{64\cdot0.967^2(1-h)^2}
@@ -397,6 +407,28 @@ check fails, withhold the two-update certificate. Charge these
 checks, scalar reductions, prefix and suffix traffic and all
 fallbacks to the live run. Batch independent audits for SIMD.
 Report single-instance latency separately from throughput.
+
+** Reusing the table for a draw
+:PROPERTIES:
+:ID: org:01a27080-2361-762b-b9fe-3f33487ac202
+:ADDED: [2026-12-13 Sun 10:42]
+:END:
+The prefix table built to fit the second update belongs to the
+law after the first update. In exact arithmetic it can also
+propose draws for the final law. At prefix length i with j slots
+left, include item i with probability w_i times the previous
+degree j−1 coefficient divided by the current degree j coefficient.
+Then continue backwards with the remaining slots. This samples
+the proposal by partitioning sets according to their last item.
+
+Put h=β₂−β₁. Accept proposal S with probability
+exp(Σ_{i∈S}h_i−64 max h). Multiplication by the proposal mass
+gives a constant times the desired final weight. Every acceptance
+probability is at least exp(−64 osc h) ≥ exp(−64(U₁+U₂)) > 0.974.
+This samples the returned fit, not the exact optimum. Only the
+exact proposal and acceptance laws have this guarantee. A rounded
+table alone does not certify them. Charge retention, random bits,
+rejections and the comparison with rebuilding for repeated draws.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
