@@ -2,6 +2,13 @@
 
 * First release priority · Ergodis, the algorithms and their mathematics
 
+13 December · [[file:../C1480/2026-12-13-approximation-export.org][Three new local exports and one disclosure refresh]]
+plus [[file:../C1480/2026-12-13-radial-export.org][radial-moment-inversion]] bring the portfolio to 61 manuscripts
+in 57 repositories across nine areas. Four new v0.1.0 mirrors,
+one v0.3.1 refresh. The four new GitHub pages returned 404 and
+Zenodo gave no matching repository records. Recheck destinations
+before public distribution. No remote writes.
+
 13 December · [[file:../C1480/2026-12-13-export.org::*Zenodo deposits and metadata refresh][Four Zenodo deposits verified]]. Local v0.1.1 tags
 add the DOI badges. The updated portfolio and paper mirrors are
 ready locally. [[file:../C1480/2026-12-13-headlines.org][Follow-up revisions]] bring the three updated mirrors to
@@ -105,16 +112,12 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Next approved manuscript · [[file:../C1515/index.org][C1515 balanced-trace-decoding]] with the
-[[file:../C1504/brief.org][general recovery brief]]. Preserve the separate discovery order above.
-The [[file:../C1511/radial-moment-inversion.pdf][radial-moment-inversion manuscript]] passed [[file:../C1511/2026-12-13-review.org][C1511 private review]].
-Use the [[file:../C1501/visual_proof/radial.pdf][interior guide]] at threshold one and the [[file:../C1511/direct.org][algebraic example]]
-at 1/2. C1480 owns local export.
-The [[file:../C1510/private-multisampling.pdf][private-multisampling manuscript]] and [[file:../C1510/private-multisampling/visual_proof/simulation.pdf][seven-plate guide]] passed
-[[file:../C1510/2026-12-13-multi-review.org][private review]]. Keep the [[file:../C1510/2026-12-13-high-accuracy.org][high-accuracy extension]] separate.
-The [[file:../C1510/ordered-reconstruction.pdf][ordered-reconstruction manuscript]] and [[file:../C1510/visual_proof/ordered.pdf][seven-plate guide]] passed
-[[file:../C1510/2026-12-13-ordered-review.org][private review]]. C1480 owns public integration and landing links.
-[[file:../C1509/2026-12-13-review.org::*Release reads and disposition · 13 December][C1509 passed editorial review]]. [[file:../C1480/index.org][C1480]] owns the coordinated export.
+Resume [[file:../C1515/index.org][C1515 balanced-trace-decoding]] at the [[file:../C1515/guide-plan.org][three extra plates]].
+The [[file:../C1515/2026-12-13-review.org][private paper]] passed review. Keep the discovery order above.
+For the four local exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
+[[file:../C1510/2026-12-13-multi-review.org][private-multisampling]], [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and
+[[file:../C1509/2026-12-13-review.org][attention-subset-cost]]. The [[file:../../papers/radial-moment-inversion/visual_proof/radial.pdf][eleven-plate radial guide]] uses threshold one.
+The [[file:../C1511/direct.org][algebraic pair]] uses 1/2. Keep the [[file:../C1510/2026-12-13-high-accuracy.org][high-accuracy extension]] separate.
 For Ergodis retain the [[file:~/src/ergodis-private/notes/ergodis/sequence.org][engineering roadmap]], including the wisas
 gap. Among new discovery tests prefer [[file:~/src/ergodis-private/notes/C1699/index.org][probe selection]] and
 [[file:~/src/ergodis-private/notes/C1700/index.org][guarded repair]] before learned scheduling of discovery itself.

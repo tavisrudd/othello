@@ -114,3 +114,15 @@ argument conditional on C1537. Restricted the entire optimization
 to full-rank one-erasure-safe lists and distinguished acquisition
 from transmission. The comparison and its open physical question
 are recorded in the report's mystery ledger.
+
+* Assembled draft and remaining visual work
+:PROPERTIES:
+:ID: org:01a27136-92ac-70a0-af89-7c70db0ec3ce
+:ADDED: [2026-12-13 Sun 14:02]
+:END:
+
+[[file:balanced-trace-decoding.pdf][Private manuscript]] · [[file:2026-12-13-review.org][claim map, two cold reads, calibration and validation]]
+· [[file:2026-12-13-sources.org][comparison limits]] · [[file:guide-plan.org][additional guide plates]].
+Resume at the visual extension. Preserve the ten reviewed plates,
+then explain the exact clean cost, fixed-error checks and finite
+vote. Run visual QA and independent retelling before C1480 export.

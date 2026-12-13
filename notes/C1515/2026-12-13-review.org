@@ -1,0 +1,95 @@
+#+title: balanced-trace-decoding · private assembly review · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27136-92e4-720a-9a85-2e30f3a5ff93
+:ADDED: [2026-12-13 Sun 14:02]
+:END:
+
+[[file:balanced-trace-decoding.pdf][Revised manuscript]] · [[file:balanced-trace-decoding.tex][master]] · [[file:../C1504/brief.org][approved charter]] · [[file:2026-12-13-sources.org][attribution]].
+Cold source 22cfbb056, revision 988f8b611. Accept the manuscript
+for guide integration. The [[file:guide-plan.org][three new plate designs]] still need
+rendering and a fresh reader. C1515 remains started. Keep this
+paper out of the current export manifest until that work passes.
+
+* Evidence and checks
+:PROPERTIES:
+:ID: org:01a27136-92e4-720a-9a85-2e2fd2bf6149
+:ADDED: [2026-12-13 Sun 14:02]
+:END:
+
+1. [[file:observable.tex][Trace and parity]] · [[file:../C1504/decoder.org][Walk count and residue test]]. Every good
+   trace has absolute error below 16. At d congruent to one mod
+   four the incident-pair term vanishes. The [[file:../C1504/opus.org][fixture]] has traces
+   260 and 164. Use exactly five of ten labels per acquisition.
+2. [[file:clean.tex][Theorem 3.1]] · [[file:../C1504/clean.org][Two exchanges]]. Rank is classical. Count
+   binary operations after acquisition and rounding. All 35-bit
+   strings decode. This gives no single-error detection.
+3. [[file:matchings.tex][Lemma 4.1]] and [[file:protection.tex][Theorem 1.1]] · [[file:../C1504/decoder.org][Seven matchings and redundancy]].
+   Distinct actual halves prevent one damaged answer spoiling
+   several encoded entries. The small-size branch permits no
+   arbitrary corruption under the stated uniform fraction.
+4. [[file:checks.tex][Theorem 6.1 and Proposition 6.2]] · [[file:../C1504/checks.org][Checks and vote]].
+   Fixed t gives logarithmic redundancy for large n. For ten
+   labels use 252 acquisitions and twenty votes per coefficient
+   to tolerate nine arbitrary faults. Keep the [[file:transport.org][transmission]]
+   and known-erasure budgets separate. For Opus compare packed
+   parity decoding only after charging the trace acquisition
+   separately. No measured speedup. The optional anchor results
+   are outside the scope approved here.
+
+* Independent reports and disposition
+:PROPERTIES:
+:ID: org:01a27136-92e4-720a-9a85-2e2e75c44e78
+:ADDED: [2026-12-13 Sun 14:02]
+:END:
+
+Two fresh Astra journal reads inferred identity from the opening
+before proof review. Both read all seven TeX files and the nine-page
+PDF, mathematics via extracted text and literary also via page
+overview. Both recommended minor revision and then calibrated
+against the brief, earlier evidence, source ledger and scope note.
+Neither checked external priority. Both identified the constrained
+placement of coded tests as the principal contribution.
+
+- Mathematics · No proof blocker. Verified orbit normalization,
+  omitted exchange row, exact count, matching kernel, global
+  collision bound, concatenation, small orders, quadratic
+  elimination, fixed-error distance and per-coefficient votes.
+  Removed duplicate rank computation. Restricted the introductory
+  claim of fresh bases to sufficiently large cubes.
+- Literary · Preserve the polarity explanation, two exchanges,
+  moving parallelogram and ten-label payoff. Moved cancellation
+  into the opening. Identified the four-edge vote and placed zero
+  diagonal in the question. Cited the trace equation for rounding.
+  Put the small cases beside the large ones after stating the
+  length and decoder guarantees. Retained deterministic conventions
+  and derived the length bound where the code parameters are defined.
+- Recheck · Inspected the reordered source and rendered nine-page
+  layout. Three pdflatex passes with TeX Live 2025 from notes/C1515
+  on balanced-trace-decoding.tex, SOURCE_DATE_EPOCH=1797206400.
+  Two separate clean output directories gave identical PDF bytes.
+  No warning, unresolved reference or box diagnostics. Public
+  metadata, disclosure and release checks await integration.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27136-92e4-720a-9a85-2e2db5b0b350
+:ADDED: [2026-12-13 Sun 14:02]
+:END:
+
+- Settled · The critical quantity in the protection argument is
+  how often a physical reply can be used. Moving the base makes
+  this multiplicity one. The new opening names the cancellation
+  before introducing the coding construction.
+- Settled · The final weight bound in §6 actually forces at least
+  2t+1 additional detections for processed differences. Only 2t
+  are needed since the basis already contributes one. This spare
+  detection does not improve the global guarantee for unprocessed
+  differences of weight 2t+1. Keep the weaker sufficient statement.
+- Open · The exact count is for parity. The full trace has more
+  possible values. A sharper lower bound needs information about
+  the joint integer counts, beyond the number of classes. The
+  nonmatching residue classes and possible improvements to the
+  corruption fraction remain open here. No independent incidental
+  lead for the [[file:../main/discovery-track.org][lane log]].
