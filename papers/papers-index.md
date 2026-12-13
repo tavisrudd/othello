@@ -250,6 +250,10 @@ of Eight-Arcs*
 - Published 2026-12-12. [Repository](https://github.com/tavisrudd/symplectic-graph-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25136068).
 - Classifies the tested gluings on classical affine fibres over the symplectic design for rank at least three. Ring separation starts in rank two.
 
+**Working notes · `punctured-conic-reconstruction`** — *Reconstructing a Conic from Two Punctured Cubes*
+- First public deposit 2026-12-13. [Repository](https://github.com/tavisrudd/punctured-conic-reconstruction) · [DOI](https://doi.org/10.5281/zenodo.25141307).
+- A family of $2d+1$ chord concurrences determines the labelled conic configuration over any ambient field. A linear number of tests suffices after erasures that leave at least $7q/8$ labels.
+
 **Active unnumbered candidate · `high_weight_grs_cosets`** — *High-Weight Cosets of Generalized and
 Extended Reed--Solomon Codes*
 - *Status:* 42-page archival manuscript and 31-page IEEE TIT version with a public verification
@@ -329,6 +333,10 @@ Its Shadow Sisters*
 - *Lane:* `cubic-threefolds`.
 - *Status:* standalone LaTeX manuscript + PDF + Python standard-library verification bundle (`verify_optimal.py`, `replay.sh`, `SHA256SUMS`); literature audit and cold referee review completed in C1398.
 - *Owns:* exact coordinate-field minimality for full signed-permutation representations (`thm:general`), the Galois-field non-compression obstruction (`cor:galois`), the three-point stabilizer and exact capacity formula $m_n(r)$ for the congruence-Borel $3$-adic path group $H_n$ (`lem:stabilizer`, `lem:capacity`, `thm:formula`), the two-sided block minimum $4\cdot 3^{2n}$ (`thm:pair`), and conditional symmetric-fifth Selmer rank lower bounds (`cor:rank`, `cor:asym`, with the explicit R3 scope qualifier that minimality is for a specified representation, not the entire Selmer group).
+
+**`skewness-peaks`** — *Recovering Rare Peaks of Sample Skewness from Graph Moments*
+- First public deposit 2026-12-13. [Repository](https://github.com/tavisrudd/skewness-peaks) · [DOI](https://doi.org/10.5281/zenodo.25141297).
+- Exact graph probabilities recover both peak masses of moment-biased sample skewness near the transition, even when one peak is exponentially rare.
 
 **`skewness-k3`** — *A K3 Period for the Density of Sample Skewness at Zero*
 - *Lane:* `cubic-threefolds` (C1445; research in C1439).
