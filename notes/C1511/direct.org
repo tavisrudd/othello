@@ -1,0 +1,237 @@
+#+title: C1511 · How accurately must the sixth power reading be known? · 13 December 2026
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8bacd647afa
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+Take the two [[file:../C1501/opus.org][three-slot channels]], whose weakest squared path
+lengths lie on opposite sides of 1/2. Add independent centered
+Gaussian noise of variance v per real component, the same
+\(0\le v\le1\) for both. This adds 2v to each noise trace and
+preserves each eigenvalue difference. Let H be the squared norm
+of one observation and \(M_j=\mathbb E H^j\). The sixth reading
+is a twelfth power of envelope magnitude.
+
+- The first five population readings still coincide. The raw
+  sixth gap \(g=M_6(A)-M_6(B)\) is constant with \(885<g<904\).
+- With v known, a raw error radius of 442 suffices throughout.
+  At the high-noise endpoint even one part per million relative
+  error can be too large.
+- For independent draws the ordinary empirical sixth moment needs
+  between \(1.4\cdot10^{15}\) and \(3\cdot10^{15}\) observations
+  in the worst case to put its root mean square error below half
+  the gap. This criterion concerns one estimator. It gives no
+  necessary sample count for a decision at fixed confidence.
+
+These statements compare the specified two possibilities. A noisy
+sixth reading with the indicated radius does not certify a threshold
+against every three-slot alternative. The [[file:../C1501/visual_proof/radial.pdf][interior visual example]]
+uses a different pair and threshold one.
+
+* Hand bounds for the difference
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8b983f94816
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+Write \(A=(0,1,1)\), \(B=(b,b,c)\), \(a=b^3\), \(c^3=2(1-a)\).
+The fifth-power condition is
+\[
+ (1-b^5)^3=4(1-b^3)^5.
+\]
+Here and below decimal endpoints are rational. For a short
+sign check, at b=.6752 the left side is below
+\(.8597^3<.6354\), the right above \(4(.69217)^5>.6354\).
+At b=.6754 the left side exceeds \(.8594^3>.6346\), the right
+is below \(4(.69192)^5<.6346\). Between these endpoints c/b
+lies in (1,2), so [[file:../C1501/opus.org][uniqueness of the ratio]] identifies the root.
+Cubing endpoints gives
+\[
+ .6752<b<.6754,\qquad .3078<a<.3081,\qquad 1.1143<c<1.1146.
+\]
+
+Use \(\Delta=2b^2+c^2-2\) and
+\(\Gamma=2-2b^4-c^4=a(1-b)^2+(1-a)(c-1)^2\).
+The positive expression for Γ uses the third and fifth powers.
+Direct endpoint substitution gives
+\[
+ .1534<\Delta<.1547,\qquad .0414<\Gamma<.0417.
+\]
+For the squared noise half-differences \(t_A,t_B\) put
+\(d=t_B-t_A=\Delta/4,\ S=t_B+t_A=11\Gamma/(12\Delta)\).
+Thus
+\[
+ .03835<d<.0387,\quad .245<S<.250,\quad
+ .103<t_A<.106,\qquad 0<t_B<.145.
+\]
+
+By the [[file:../C1501/upper.org][projection identity]], with \(f(z)=\sum_{j\ge0} z^j/(j!)^2\),
+\[
+ \sum_{j\ge0} M_j z^j/(j!)^2
+    =e^{(s+2v)z} f(tz^2)\prod_i f(x_i z).
+\]
+Here \(s=8-\sum x_i\) before adding noise. The common factor
+\(e^{2vz}\) preserves the first differing coefficient. In the
+log series the path contributions at degrees three and five
+agree, and the degree two and four differences cancel by d and S.
+At degree six the two relevant coefficients of log f are
+\([z^6]\log f=-473/25920\) and \([z^3]\log f=1/9\),
+by the recurrence in the projection identity. Also
+\(2b^6+c^6-2=2(1-a)(1-3a)\). Consequently
+\[
+ g=9460\cdot2(1-a)(1-3a)-57600\,d(3S^2+d^2)/4.
+\]
+For explicit checks the positive term lies between 990.9 and
+1003.3, the subtracted term between 100 and 105.4. This proves
+the displayed gap bound without subtracting large raw readings.
+
+* Scale, tolerance and unknown added noise
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8b826ab1c8b
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+Put \(w=6+2v\). For A use
+\([z^j]f^2=\binom{2j}j/(j!)^2\) in the projection identity. Then
+\[
+\begin{aligned}
+ M_6(A)/720={}&w^6+12w^5+45w^4+(200/3)w^3
+       +(175/4)w^2+(63/5)w+77/60\\
+ &+30t_A(w^4+8w^3+18w^2+(40/3)w+35/12)\\
+ &+90t_A^2(w^2+4w+3)+20t_A^3 .
+\end{aligned}
+\]
+At w=6 the constant and linear coefficients in \(t_A\) lie
+respectively in (214339,214340) and (112647,112648). At w=8
+they lie in (876715,876716) and (283607,283608). With the t
+bounds this places both raw readings strictly between 162 and
+163 million at v=0, and between 652 and 653 million at v=1,
+even after subtracting g for B. Both increase with v.
+
+For absolute radius e the two possible report intervals are
+disjoint precisely for \(2e<g\). For relative radius η about
+each true value the condition is
+\[
+        \eta < g/(M_6(A)+M_6(B)).
+\]
+At v=0 this threshold lies between 2.71 and 2.80 parts per
+million. At v=1, the worst endpoint, it lies between .677 and
+.694 parts per million. Thus under a certified radius \(2^{-p}\)
+relative to the true value the least integer p is 19 at v=0
+and 21 uniformly. A hardware significand length alone gives
+no guarantee on accumulated error.
+
+If v is unknown the common first moment \(\mu=8+2v\) fixes it.
+In the projection identity only the exponential changes with μ,
+so \(dM_6/d\mu=36M_5\), common to both laws. Coefficientwise
+\(f(z)\le e^z\) for nonnegative arguments, hence for j≥2
+\[
+ M_j\le j!\mu^j\sum_{k=0}^{\lfloor j/2\rfloor}
+ \frac{(j)_{2k}}{k!}(t/\mu^2)^k
+ \le j!\mu^j\exp(j(j-1)t/\mu^2),
+\]
+where the factorial in parentheses is falling. For a uniform
+upper bound substitute μ=10 in the finite sum after distributing
+\(\mu^j\). This gives \(M_5<12.5\) million. Clip the reported
+mean into [8,10] and compare the sixth reading to the midpoint
+at that clipped mean. Absolute error radii \(e_1,e_6\) suffice if
+\[
+               e_6+450\,000\,000\,e_1\le442.
+\]
+For example \(e_1=4\cdot10^{-7}\) leaves 262 raw units for the
+sixth reading. Charge midpoint evaluation error to the same budget.
+
+* What a raw sample mean costs
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8b7ab04a53b
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+Assume v known, fresh independent phases and noise in each of N
+observations, and exact arithmetic. The empirical average of
+\(H^6\) has mean square error \((M_{12}-M_6^2)/N\).
+The preceding upper bound with j=12 gives
+\[
+ M_{12}<4.45\cdot10^{19}\quad(v=0),\qquad
+ M_{12}<5.81\cdot10^{20}\quad(0\le v\le1).
+\]
+For hand checks use \(12!=479001600\) and the factors
+\(e^{132(.145)/64}<1.35,\ e^{132(.145)/100}<1.212\).
+These exponential bounds follow by summing through the cubic
+term and bounding the rest by \(x^4/(24(1-x/5))\) at exponent x.
+
+For a necessary RMS count on A, retain the first five terms of
+\(f^2\) and the constant of \(f(t_A z^2)\). This gives
+\[
+ \frac{M_{12}(A)}{12!w^{12}}\ge
+ 1+\frac{24}w+\frac{198}{w^2}
+ +\frac{1320\cdot5}{9w^3}+\frac{11880\cdot35}{288w^4}.
+\]
+The right side exceeds 14.9 at w=6 and 8.8 at w=8. Subtracting
+the corresponding squared sixth-moment upper bounds leaves variance
+above \(1.5\cdot10^{19}\) and \(2.88\cdot10^{20}\), respectively.
+
+Divide the variance lower bounds by \(452^2\) and the upper
+bounds by \(442^2\). For RMS strictly below g/2 the worst of
+the two channels at v=0 requires more than \(7.3\cdot10^{13}\)
+samples and \(2.3\cdot10^{14}\) suffice. At v=1, more than
+\(1.4\cdot10^{15}\) are necessary. Uniformly \(3\cdot10^{15}\)
+suffice. With a known exact midpoint, Chebyshev instead gives
+misclassification probability below 5 percent for
+\(N=6\cdot10^{16}\) uniformly. Neither the RMS requirement
+nor that sufficient confidence bound prices an optimal test.
+For unknown v take both empirical readings from the same data.
+The j=2 finite sum gives \(M_2-\mu^2\le\mu^2+4t<101\).
+For the example budget above, Chebyshev and a union bound give
+error probability at most
+\[
+ \frac1N\left(\frac{101}{(4\cdot10^{-7})^2}
+          +\frac{5.81\cdot10^{20}}{262^2}\right)<0.05
+ \qquad(N=2\cdot10^{17}).
+\]
+This uses the clipped empirical mean and exact midpoint evaluation.
+No independence between the two estimated moments is needed.
+
+* Opus handoff
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8b652cc2458
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+- Display the two-hypothesis gate and weakest-path threshold 1/2.
+  Provide v=0 and v=1 controls. Keep the guide's threshold-one
+  example separate. Show the common first five readings before
+  revealing the sixth. Record v as variance per real component.
+- Use outward intervals from [[file:../C1501/opus.org][the exact construction]]. Evaluate A
+  by the positive polynomial, B by subtracting the small gap.
+  Cross-check by independent coefficient convolution. Require
+  agreement with the rational endpoint enclosures above. Tighten
+  algebraic intervals for deciding individual cases.
+- Show certified error bars, including mean and midpoint uncertainty.
+  For fixed v compare the report with both allowable intervals.
+  An overlap permits ambiguity and a miss of both rejects the
+  pair model at the stated tolerance. Keep an unresolved outcome.
+  Record computation and acquisition separately.
+- Include relative radii \(2^{-20}\) and \(2^{-21}\) at v=1.
+  At the former show a possible common report, at the latter
+  disjoint intervals. Compare a bounded transform on the same
+  two candidates, noise range and confidence criterion. Simulated
+  phases can illustrate the observation model. They cannot supply
+  the population precision certificate.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27086-7732-768e-b5ab-a8b582bda158
+:ADDED: [2026-12-13 Sun 10:49]
+:END:
+
+Common Gaussian broadening changes the scale by a factor near
+four while leaving the gap exactly fixed. The common exponential
+factor explains this. Differentiating it also prices the otherwise
+hidden mean-precision requirement. The large RMS cost survives
+even a five-term lower bound. The open comparison is a calibrated
+decision with bounded or otherwise stabilized statistics, including
+the cost of unknown v. This hand calculation gives neither a
+finite-sample minimax bound nor a performance claim.
