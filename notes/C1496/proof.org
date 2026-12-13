@@ -1,0 +1,391 @@
+#+title: C1496 · Recovering the mixture, geometry and sensor channels
+#+date: 2026-12-13
+
+Private verification and extension of [[file:../C1474/2026-12-12-outward-applications.org::19][C1474 §1]], its [[file:../C1474/mixture-referee.org::189][zero-slice argument]]
+and the [[file:../C1474/mixture-audit.org::188][scaling proposal]]. Fixed 78-coordinate model only. The proof uses
+the published template identities listed below. No enumeration or
+computational claim is needed here.
+
+* A. Model and result
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076e238856b6
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Use the 364 weight-twelve supports in [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][q13-passant-code]]. Draw one of
+the four orbits with probabilities w=(a,b,c,d) in the closed simplex,
+then one of its 91 supports uniformly. Permute coordinates by a common
+unknown permutation. Write X_i for the resulting membership bits.
+Conditional on the entire support, Y_i are independent binary readings
+with probabilities b_i+g_i X_i. Both endpoints lie in [0,1]. Assume
+0<γ≤|g_i|≤1. Gains need not have the same sign. Use independent
+replicates with fixed parameters and all 78 labelled readings available.
+
+The population pair tables determine the coordinate labelling modulo
+PGL(2,13), all four weights and all channels up to a common sign of
+the gains with corresponding intercept adjustment. This holds on the
+whole simplex, with no separation, nonvanishing or genericity condition
+on any mixture-dependent covariance. One known gain sign, or the full
+law through third moments, resolves orientation. Part G states the
+precise pair ambiguity.
+
+Here is one conservative finite-sample version. For N observations and
+0<α<1 set
+\[
+ H=78+\binom{78}2+\binom{78}3,\quad
+ t=\sqrt{\log(2H/\alpha)/(2N)},\quad
+ \rho=3549t/\gamma^2,\qquad \delta=50000\rho .
+\]
+For ρ≤10^{-10}, the estimator in C–G, with probability at least 1−α,
+recovers the geometry exactly up to the stated group. After a single
+common choice of orientation, its raw estimates satisfy
+\[
+ \|\widehat w-w\|_\infty\le4\delta,\quad
+ \max_i|\widehat g_i/g_i-1|\le2\delta,\quad
+ \max_i|\widehat b_i-b_i|\le t+2p\delta,\qquad p=2/13 .
+\]
+Raw estimates may leave their probability ranges. The guarantee is on
+their errors. With no sign supplied, orientation is correct on the same
+event if also t≤10^{-8}γ³, using the third moments in G. These bounds
+use exact optimization and arithmetic. They are existence bounds, with
+no claim that the constants, matching cost or numerical tolerances are
+practical. Part H gives matching small-gain powers for fixed confidence.
+
+* B. Template inputs and two useful squares
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076d7f4c77ed
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Use [[file:../../papers/q13-passant-code/passant_code_q13.tex::106][the source theorem]], [[file:../../papers/q13-passant-code/passant_code_q13.tex::574][pair relations]], [[file:../../papers/q13-passant-code/passant_code_q13.tex::663][integral intersection identities]] and
+[[file:../../papers/q13-passant-code/passant_code_q13.tex::774][orbit rows]] at d285f7672. The six symmetric orbital matrices in order
+0,1,3,9,10,12 partition off-diagonal entries. Their row counts are
+7,14,14,14,14,14. An invariant matrix on ordered pairs is a combination
+of these and I. In particular products are symmetric and commute.
+By polarity A_0 is the incidence matrix up to row order, with binary
+kernel the code whose permutation automorphism group is PGL(2,13).
+That group preserves all six relations and all four support orbits.
+
+Every coordinate occurs 14 times in each orbit. Off the diagonal let
+h be the weighted average of the four concurrence rows
+
+#+begin_example
+0 2 2 5 0 2
+0 2 2 3 2 2
+4 2 0 2 4 1
+4 0 2 2 1 4
+#+end_example
+
+Then E X_i=p, and for i≠j in relation r put
+\[
+ k_r=1183\operatorname{Cov}(X_i,X_j)=13h_r-28,\qquad
+ C_{ij}=1183\operatorname{Cov}(Y_i,Y_j)=g_i g_j k_r .
+\]
+The second equality uses conditional independence. Always |k_r|≤37,
+k_1,k_3≤−2. Also Σ_{j≠i}k_{r(i,j)}=−1183p(1−p)=−154 since
+Σ X_i=12. In particular, the sign of a regular negative subgraph
+and the signed row sum remain known even when other entries vanish.
+
+Write F=A_9+A_{10}+A_{12} and S=A_1+A_3. In column order
+I,0,1,3,9,10,12 the following are integer products.
+
+#+begin_example
+A_0 F       0   6   4   4   2   4   4
+A_0² F     42  20  24  24  30  26  30
+F²         42  20  24  24  23  19  23
+S²         28  12  10  10   8   8  12
+#+end_example
+
+For the first row sum the three corresponding A_0 products in the
+source. Multiply again by A_0 for the second. Subtract 7F since
+A_0²=7I+F. Finally S=J−(I+A_0+F), with J all ones and the bracket
+having row sum 50. Thus S²=(I+A_0+F)²−22J. The displayed squares
+have row sums 42² and 28². In particular S has degree 28 and any two
+distinct vertices have at least eight two-step paths in S.
+
+* C. Scaling through zeros without a support decision
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076ccfc6b7d6
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Given symmetric estimates of the scaled off-diagonal entries with
+maximal error at most γ²ρ, minimize
+\[
+ f(z)=\sum_{i<j}|\widehat C_{ij}|\exp(z_i+z_j),
+ \qquad \sum_i z_i=0,\quad \max z_i-\min z_i\le\log(1/\gamma).
+\]
+The feasible set is compact and convex. Put G equal to the geometric
+mean of |g_i|, β=G² and z_i^*=log(G/|g_i|). This feasible point
+minimizes the population objective, since its gradient is constant
+by the common absolute row sum in B. The same argument uses no logs
+of noisy covariances. The analysis uses S but the minimizer does not
+need to know it.
+
+For zero-sum u the signless quadratic form on S satisfies
+\[
+ \sum_{\{i,j\}\in S}(u_i+u_j)^2\ \ge\ \frac{8\cdot2\cdot78}{8\cdot28}
+     \|u\|_2^2 .
+\]
+Indeed sum (u_i−u_k)² over ordered two-step walks i,j,k in S. The
+lower bound on common neighbors gives at least 8Σ_{i,k}(u_i−u_k)².
+Use (u_i−u_k)²≤2(u_i+u_j)²+2(u_j+u_k)² for the upper bound, counting
+each undirected edge in both orientations in each position.
+
+At z^* each perturbed objective coefficient including its exponential
+differs from β|k_r| by at most βρ. Thus the gradient along the zero-sum
+space has norm at most 77√78 βρ<681βρ for ρ>0. Within Euclidean
+distance 1/4 of z^*, each S coefficient is at least
+β(2−ρ)exp(−1/2)≥β/2. The Hessian is the sum of the edge forms above
+with those coefficients, hence at least (5/2)β times the identity
+on the zero-sum space there. Along every feasible unit ray the
+derivative at distance 300ρ is positive if that far point exists
+and ρ>0. Convexity then gives ‖ẑ−z^*‖₂≤300ρ for every minimizer.
+For zero error strict local convexity gives the unique minimizer z^*.
+
+Form B_{ij}=exp(ẑ_i+ẑ_j) Ĉ_{ij} for i≠j. With s_i=sign g_i,
+\[
+ |B_{ij}/\beta-s_i s_j k_{r(i,j)}|
+ \le37(\exp(600\rho)-1)+\rho\exp(600\rho)\le\delta .
+\]
+Use exp(x)−1≤2x for 0≤x≤1. No preliminary zero threshold or lower
+bound on a disappearing relation is involved.
+
+* D. Coarse colors and the binary calculation
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076b018f4006
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Let M=max_{i<j}|B_{ij}|. Sort all absolute entries and cut whenever
+a consecutive gap exceeds M/25000. This uses no unknown scale.
+Since 2−δ≤M/β≤37+δ and δ≤0.000005, a true relation cannot split
+across colors. Its entries span at most 2βδ. Within any color the
+true absolute values |k_r| have diameter less than 0.01. Indeed
+neighboring observed entries connect their true magnitudes by steps
+of at most (37+δ)/25000+2δ after removing scale. A simple chain on
+at most six true relations needs at most five such steps. Distinct
+relations may coalesce, including relations of opposite sign.
+
+Every color and each subsequent invariant off-diagonal class of row
+count seven must equal A_0, by the valencies in B. Test for this
+count at each step. The following procedure finds it if the edges
+of F occupy more than one color.
+
+Among colors meeting F in a proper nonempty subset, at least one
+omits A_0. Try every color X with degree divisible by 14. Over the
+binary field write X=L+Y, with L a subset sum of A_1,A_3 and Y a
+subset sum of A_9,A_{10},A_{12}. Compute Z=X⁴+X⁸ using ordinary matrix
+multiplication modulo two. The identities needed to interpret Z are
+\[
+ L^4=L^8,\qquad A_9^2=A_{10},\quad A_{10}^2=A_{12},\quad
+ A_{12}^2=A_9 .
+\]
+The last three follow from the integral squares in the source.
+For the first, reduce the A_0 products modulo two. Multiplication by
+A_0 interchanges A_1 and A_3, and kills A_9,A_{10},A_{12}.
+Thus F=I+A_0² annihilates A_1,A_3 and acts identically on the last
+three matrices. Further A_3²=A_0² A_1²=A_1². Call this common
+binary square W. Its diagonal is zero by degree 14. Its A_0 coefficient
+is zero since over the integers that coefficient of A_1² is
+14·2/7=4, counting the same triangles as the A_1 coefficient 2 of
+A_0 A_1. Now FW=0 implies W lies in the span of A_1,A_3.
+Consequently W² is either zero or W. By commutativity this gives
+L⁴=L⁸ for all four choices of L.
+
+Hence Z=Y⁴+Y⁸. It vanishes for empty or full Y. Otherwise it is the
+sum of exactly two of the last three matrices, since squaring cycles
+them. Intersect its support entrywise with that of its binary square
+Z² to get one of the three. Square this singleton matrix again over
+the integers. For A_9 and A_{10} the off-diagonal count zero occurs
+only on A_0. For A_{12} the count four does so, by the source table.
+Try both counts and accept degree seven. The singleton's label need
+never be guessed.
+
+* E. Why the exceptional coarse colors also work
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076a95b56a84
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+If F is a color, the off-diagonal count 20 of its integer square
+isolates A_0 by B. If S is a union of colors, its square gives
+A_9+A_{10} at count eight, so D applies to that sum. Try all unions
+of colors of degree 28 for this step, and all colors of degree 42 for
+the previous one. For any attempted invariant matrix an accepted
+degree-seven class is always A_0. If F is monochromatic and its color
+touches neither A_1 nor A_3, it is F or F+A_0, and these two tests
+suffice. It remains to handle a common F color meeting A_1 or A_3.
+
+Put u=13a, v=13b, x=13c, y=13d. These nonnegative numbers sum to
+13. The six signed values in order are
+\[
+ 4(x+y)-28,\quad -2-2y,\quad -2-2x,\quad
+ D=11+2u-x-y,\quad E=-2-2u+2x-y,\quad R=-2-x+2y .
+\]
+In particular D+E+R=7 and D=3u+v−2≥−2.
+If the last three magnitudes differ by at most 0.01, each is at
+least 7/3−0.01 by the triangle inequality. At least two signs must
+be positive. If all are positive then each is within 0.01 of 7/3.
+The expressions for E and R imply x,y>2, so neither 2+2x nor
+2+2y can share this color.
+
+With one negative sign the three magnitudes are within 0.02 of 7
+by their signed sum. D must be positive. If 2+2y shares this color,
+then |y−2.5|≤0.015. Positive R near 7 is impossible. Negative R
+near −7 forces |x−10|≤0.05, and then D near 7 forces u>4, contradicting
+u+x+y≤13. Thus only 2+2x can share the color. Now |x−2.5|≤0.015,
+so negative R near −7 is impossible and |y−5.75|≤0.0175. This puts
+k_0 within 0.13 of 5, separated by more than 0.01 in absolute value
+from every other relation. The original degree-seven test works.
+
+Thus no hidden separation promise is required. The fixed row sums,
+binary calculations and last short inequality argument replace an
+enumeration of all possible color coincidences.
+
+* F. Matching, sign and scale
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-0769fdbecf70
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Match the recovered A_0 to the fixed template, by exhaustive permutation
+search if necessary. Any two matches differ by an automorphism of A_0.
+Such an automorphism preserves the binary kernel and hence belongs to
+PGL(2,13). Conversely the group preserves A_0. All matches therefore
+agree on the six relations and orbit labels. This is a finite
+identification argument, with no search-time guarantee.
+
+On S the signs of B_{ij} are exactly −s_i s_j by B–C. Propagate them
+along a spanning tree of S, which is connected by B. This recovers
+all signs up to common reversal. Put U_{ij}=s_i s_j B_{ij} using either
+choice. For any fixed row i set
+\[
+ \widehat\beta=-\frac1{154}\sum_{j\ne i}U_{ij},\qquad
+ \widehat g_j=s_j\sqrt{\widehat\beta}\exp(-\widehat z_j).
+\]
+The signed row identity gives |β̂/β−1|≤δ/2. With the correct common
+sign, |log(ĝ_j/g_j)|≤δ/2+300ρ≤δ by the elementary logarithm bound
+at one. Hence |ĝ_j/g_j−1|≤2δ. Estimate b_j by the observed mean
+minus pĝ_j.
+
+Estimate k_r by any one U_{ij}/β̂ in the relation. Its error is at
+most (δ+37δ/2)/(1−δ/2)≤20δ. Set ĥ_r=(k̂_r+28)/13 and use the
+following affine inverse on the estimates.
+\[
+ d=1-h_1/2,\qquad c=1-h_3/2,\qquad
+ a=(h_9-3+c+d)/2,\qquad b=1-a-c-d .
+\]
+These identities follow directly from the four rows in B. Their
+largest absolute error is at most twice the maximum h error, proving
+the bound on w.
+
+* G. Orientation and finite samples
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-076882667048
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+At the population level keep an orientation exactly when all endpoints
+m_i−p g_i and m_i+(1−p)g_i lie in [0,1], where m_i=E Y_i. Both work
+iff (1−p)|g_i|≤min(m_i,1−m_i) everywhere. For example m_i=1/2 and
+all |g_i|≤1/2 allow either orientation. Equal means and covariances
+give identical binary pair tables. Testing endpoint feasibility on
+empirical estimates would require additional slack at the boundary.
+We use a known sign or third moments instead.
+
+For distinct ordered triples write
+\(T_{ijk}=E[(X_i-p)(X_j-p)(X_k-p)]\).
+Since Σ(X_i−p)=0 identically, expansion of its cube gives
+\[
+ \sum_{\rm distinct} T_{ijk}=2\cdot78p(1-p)(1-2p)>14 .
+\]
+Indeed the sum of the terms with exactly two equal indices is minus
+three times the sum of the cubes. Also
+\[
+ \sum_{\rm distinct}|T_{ijk}|
+ \le E\Big(\sum_i |X_i-p|\Big)^3
+ =(156p(1-p))^3<10^4 .
+\]
+The observed centered triples have expectations g_i g_j g_k T_{ijk}
+by conditional independence. Sum their empirical estimates divided
+by ĝ_i ĝ_j ĝ_k over distinct ordered triples. Choose the orientation
+making this sum positive. This uses no triple selection.
+
+To verify the sampling claims, estimate each raw moment on one, two
+or three distinct indices by its sample average. Each is a Bernoulli
+mean. Hoeffding's inequality and a union bound give simultaneous
+error at most t with probability at least 1−α. Form centered products
+from these same empirical moments. For pairs the error is at most 3t
+before scaling, since products of two means incur at most 2t. This
+gives γ²ρ after scaling. For triples it is at most 13t from the raw
+third moment, three products of a mean and pair moment, and twice
+the product of three means. The same event controls all data-dependent
+choices of indices above.
+
+With the true orientation the ratio g_i g_j g_k/(ĝ_i ĝ_j ĝ_k) differs
+from one by at most exp(3δ)−1≤6δ by F. Thus the orientation sum
+changes by at most 6δ·10^4 from gain errors and by at most
+\[
+ 78\cdot77\cdot76\cdot13t\,(2/\gamma)^3<1
+\]
+from sampling the triples when t≤10^{-8}γ³. The first bound is also
+below one. The sign is therefore correct. This completes A. For
+known orientation it suffices to use only means and pairs, with H
+reduced accordingly. No independent split of the observations is
+needed.
+
+* H. Small-gain obstructions
+:PROPERTIES:
+:ID: org:01a26e80-2ece-7437-bbe6-0767b469ff38
+:ADDED: [2026-12-13 Sun 01:23]
+:END:
+
+Here the number of coordinates is fixed. Constants may depend on 78.
+The bounds are about worst-case statistical information, even if all
+raw vectors are retained. Set the means to 1/2 by taking
+b_i=1/2−p g_i. For 0<γ≤1/8 and |g_i|≤2γ these channels are admissible.
+Relative to uniform independent output signs z_i=2Y_i−1, a single
+observation has density
+\[
+ f(z)=E\prod_i(1+2z_i g_i(X_i-p)).
+\]
+It is at least 2^{-78}. The constant term is one and all singleton
+terms vanish. All higher terms of degree j have absolute coefficients
+bounded by (4γ)^j.
+
+For a pair of models with sup density difference at most d, their
+one-draw chi-square divergence is at most 2^{78}d². For N independent
+draws the divergence is at most (1+2^{78}d²)^N−1 by multiplying
+second moments of the likelihood ratio. Total variation is at most
+half the square root of this by Cauchy–Schwarz. Thus if Nd² is below
+a sufficiently small positive constant, even the equal-prior testing
+error exceeds 1/4. This follows by summing the smaller likelihood in
+each outcome. Disjoint estimation success sets with probabilities at
+least 3/4 under the respective models would contradict this test.
+
+- For geometry, relabel by a permutation outside PGL(2,13), with
+  fixed weights and all gains γ. The difference is O(γ²) uniformly
+  by the finite expansion. Hence Ω(γ^{-4}) draws are necessary.
+- For weight accuracy 0<ε≤1/16 compare uniform weights to the vector
+  moving 3ε from the second to the first component, gains γ. Each
+  coefficient varies linearly in w, so the difference is O(εγ²).
+  This gives Ω(ε^{-2}γ^{-4}) for sup error ε. For relative gain
+  accuracy ε, compare all gains γ to all gains (1+4ε)γ. The relative
+  error intervals are disjoint and each coefficient of degree j≥2
+  changes by a factor (1+4ε)^j−1=O(ε), uniformly for j≤78.
+  The same lower bound follows. These comparisons have known positive
+  orientation and agree in powers with A for sufficiently small ε.
+- Reverse all gains γ to −γ. The even terms agree and the first
+  possible difference is cubic. Thus even one absolute orientation
+  decision without side information can require Ω(γ^{-6}) draws.
+  Matching upper powers in A refer to fixed confidence as γ→0.
+
+The model assumes every gain is nonzero. With two dead coordinates
+a swap of them is invisible even to the full output distribution.
+This swap is outside the template group. For example the S rows of
+two distinct coordinates have at most twelve common neighbors by B,
+so a transposition alone cannot preserve S of degree 28. No claim
+about the optimal treatment of a single dead channel is needed.
+The model also assumes independent noise conditional on the whole
+support. Arbitrary correlated channels need not obey B.
