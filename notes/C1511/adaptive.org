@@ -1,0 +1,148 @@
+#+title: C1511 · Even a receiver that chooses its next setting needs n+3 readings
+
+* A single adversary for all small lists
+:PROPERTIES:
+:ID: org:01a27086-eef4-77ac-96cd-5dfaede6b082
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+Use the model and d=n+3 of [[file:settings.org][the fixed-setting proof]]. On any
+box containing a relative neighborhood of zero, d is the
+minimum worst-case number of exact population readings R(s)
+even for a deterministic adaptive receiver. In fact allow the
+receiver to ask for successive power moments starting at order
+one, interspersed with arbitrary positive settings. Count each
+moment and each setting once. The lower bound still holds.
+This excludes arbitrary high isolated moments and arbitrary
+queries about the distribution.
+
+Here is the stronger quantifier. There is a fixed interior
+channel A such that for *every* transcript at A of length at
+most d−1 there is another channel B matching all its answers.
+The possible B's stay at a common positive distance from A.
+B may depend on the settings. An adaptive rule follows the same
+branch because its past replies agree, with no continuity
+assumption on the rule. This does not address randomized success
+probabilities with a separate error allowance for each channel.
+
+* A bounded interpolation operator on arbitrary settings
+:PROPERTIES:
+:ID: org:01a27086-eef4-77ac-96cd-5df95d3b5fff
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+Fix v>0 and put q(t)=t/(1+2vt), Q=1/(2v). For s>0 write
+\[
+ {\cal L}_s f=\int_0^\infty \frac{e^{-st}}{1+2vt} f(q(t))\,dt .
+\]
+Let p≥1, 0≤k≤p and take p−k distinct positive settings.
+For f in C^p[0,Q] with f(0)=0 there is a unique polynomial
+P of degree ≤p with zero constant matching the derivatives
+at zero up to order k and matching every integral. Moreover
+\[
+                \|P\|_{\rm coeff}\le C_{p,Q}\|f\|_{C^p}
+\]
+independently of the settings, including arbitrarily close ones.
+
+Indeed any continuous residual with all those integrals zero
+either vanishes or changes sign at least p−k times in (0,Q).
+If it has r<p−k switches, choose the r switch points in the
+t variable, inside zero intervals if appropriate. A combination
+of r+1 distinct exponentials can vanish at all these points by
+linear algebra. It has at most r real zeros counting multiplicity,
+since division by one exponential and differentiation reduce
+the number of terms and Rolle counts the remaining zeros. This
+induction also gives linear independence. The prescribed zeros
+are therefore simple and there are no others. Orient the sign
+so the integral against the residual and positive weight is
+strictly positive, contradicting the conditions.
+
+A homogeneous polynomial solution would have a zero of order
+at least k+1 at zero and p−k further distinct zeros. Thus the
+square system is invertible. For a general residual f−P the same
+count makes P an ordinary interpolation polynomial at zero with
+multiplicity k+1 and at p−k interior points, unless f=P already.
+The Newton coefficients are bounded by the corresponding sup
+derivative divided by its factorial, by repeated Rolle with
+multiplicities. All nodes lie in the fixed interval. This proves
+the uniform coefficient bound. It controls the action on smooth
+functions, not the conditioning of independent reading errors.
+
+* Preserve a regular double fit through all choices
+:PROPERTIES:
+:ID: org:01a27086-eef4-77ac-96cd-5df8064a6466
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+Take p=d−1 and [[file:../C1501/lower.org::*Two regular branches and controlled separation][two interior channels]] with common moment
+vector a through p. Keep the first fixed. Parametrize a compact
+neighborhood of the second by its moment vector b in a closed
+ball centered at a. Take disjoint parameter neighborhoods.
+For each original vector Y use the actual receiver input
+\[
+                \sqrt\rho\,Y+G,\qquad G\sim N(0,vI_2)
+\]
+independently. Choose v small and fixed, then ρ sufficiently
+small to lie in the stated box. Squared lengths scale by ρ
+and the noise eigenvalues become v plus ρ times their old values.
+The first k actual moments agree exactly when the first k
+original ones agree, by the triangular conditional polynomial
+with nonzero leading coefficient ρ^j at order j.
+
+Put f(q)=E_b exp(−ρ q H)−E_a exp(−ρ q H) for the original
+powers. The [[file:../C1527/signal.tex][conditional Gaussian integral]] makes differences of
+actual R(s) equal to s times the displayed integral operator
+on f. Also the first k derivatives of f at zero encode the
+first k original moment differences. Hence matching the entire
+list is equivalent to P=0. Pad any short or repeated list with
+fresh settings so the square system applies.
+
+On this fixed ball,
+\[
+ f(q)=\sum_{j=1}^p(-\rho)^j(b_j-a_j)q^j/j!+E(q,b),
+ \qquad \|E\|_{C^p_q}+\|\partial_b E\|_{C^p_q}\le C\rho^{p+1}.
+\]
+Taylor-expand in ρ with integral remainder. All the required
+mixed derivatives are bounded since H and its first parameter
+derivatives have a common polynomial Gaussian envelope on the
+positive interior charts. Apply the interpolation operator and
+multiply the jth coefficient by j!/(−ρ)^j. This gives b−a
+plus an error of C¹ norm O(ρ) uniformly over the lists. Linearity
+allows parameter differentiation for each fixed list. Choose ρ
+once so that subtracting this error from a maps the ball into
+itself and contracts it. The fixed point supplies B, with the
+uniform separation from the disjoint compact parameter sets
+after scaling. This proves the claim.
+
+* An upper bound in the same experiment
+:PROPERTIES:
+:ID: org:01a27086-eef4-77ac-96cd-5df7e930b489
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+For the smoothed class with v fixed and the underlying inputs
+in any bounded box, any d distinct positive settings suffice
+when ρ is sufficiently small independently of the list.
+Use the interpolation argument with p=d and the original
+moment error δ. The remainder in C^d now costs O(δρ^{d+1}).
+To see this use the [[file:settings.org::*Return to the receiver][shifted integral for ΔL]] at ρq. Its
+derivatives through d+1 in the Laplace variable are bounded
+by Cδ near zero. Indeed subtract the Taylor polynomial through
+degree d+1 of ΔB. Differentiating the kernel u^{-1}exp(−z/u)
+j times gives u^{-1-j}exp(−z/u) times a polynomial in z/u.
+The small segment after integration costs O(δ u^{d+2−j})
+and the shifted part is exponentially small. At zero the
+derivatives exist by the finite moments. Taylor expansion in q
+now gives the asserted remainder with its derivatives.
+Matching the list forces δ≤Cρδ, so δ=0. The same holds with
+a prefix of moments substituted. No uniform noise tolerance
+over clustered settings follows.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27086-eef4-77ac-96cd-5df6cca58ca2
+:ADDED: [2026-12-13 Sun 10:50]
+:END:
+The inverse Vandermonde can diverge when settings coalesce.
+The missing fact is uniformity only on smooth remainders,
+obtained by moving the interpolation nodes to the zeros of
+the residual. This settles the deterministic adaptive count.
+The construction also works for n>7 as a lower bound, since
+the regular fold holds there. Sharp sufficiency beyond seven
+and randomized testing are open here. No priority verdict.
