@@ -1,0 +1,399 @@
+#+title: C1467 | Global exclusion for the complement in sym5-griffiths-level3
+#+date: 2026-12-12
+
+* Result and boundary
+
+Private computer-assisted proof, for independent review. For every finite
+rational j outside the branch locus of sym5-griffiths-level3 the specialized
+image is *never* contained in a conjugate of H_1. Equivalently there is no
+rational point of the row-one quotient above this open set. There is no
+height cutoff, large-image assumption or use of effective Vojta. This does
+not treat points of the compactification over the excluded fibres, or any
+other row.
+
+Input conventions are those of sym5-griffiths-level3, sections 1 and 6
+(source at d1060d619), including the Galois action in the statement and
+the denominator theorem at 3 and 5. Use
+
+\[
+ w=(h+3)^3-27,\quad N=(w+27)(w+3)^3,\quad F_j=N-jw,\quad J=N/w,
+ \quad P=P_8=AQ,\quad A=h^2+27,\quad c=12288000.
+\]
+
+Here Q and B are literally the sextic and branch cubic in check.py,
+with leading coefficients 25 and 5^11. The open set excludes 0, 1728,
+-c and the roots of B. All uses of square classes below concern nonzero
+values. The computational imports are listed under Replay.
+
+* The complement fixes a choice of sheets
+
+The four compatible letters on each of the four lines give a torsor
+of size 256 for M, the direct sum of the four even-weight binary triples.
+Conjugation acts linearly on M by permuting the twelve slots. In H_1 take
+the inverse image U of the mod-three kernel in PGL_2(Z/9) under the
+isomorphism of row 1. This normal group has order 27. It is transitive
+on each triple. For the first coordinate line, matrices I+3t E_21
+translate the slopes 3s by 3t. Conjugate for the other lines.
+A fixed triple would be constant and even, hence zero.
+
+U has a fixed point on the torsor by affine averaging (sum its translates
+of a point in any affine coordinates, with total coefficient 1 in F_2).
+It is unique since M^U=0. Normality makes it fixed by all of H_1.
+This also handles every conjugate and every subgroup, even when the
+specialized mod-nine image has no translations at all.
+
+Consequently each slot stabilizer fixes the chosen sheet. At every root
+h of F_j, P(h) is a square in Q(h), and therefore in every corresponding
+local field. One can use the normalized model z^2=P directly off the
+branch values. For the rest of the proof assume just these simultaneous
+squares. They imply the published denominator conditions, in particular
+j is integral at 3 and 5.
+
+* Parity by taking a norm across a whole residue disk
+
+Write j=m/n in lowest terms, n positive. At a prime p where j is integral
+let gamma be a simple residue root of P, lifted to a root of P in a
+finite unramified extension L of Q_p. Require w(gamma) a unit. Then
+
+\[
+                 v_p(j-J(\gamma))\equiv 0\pmod2 .
+\]
+
+Indeed F_j is monic integral. Factor it over L and take one root t per
+irreducible factor. Outside the disk of gamma the differences are units.
+Inside it v(P(t))=v(t-gamma). The valuation in L of the norm of this
+difference is even because the norm of P(t) is square and the ratio is
+a unit. Multiply and use F_j(gamma)=w(gamma)(J(gamma)-j). This proof
+allows ramification, including at 0 and 1728 in reduction.
+
+The exact identities used to apply this are
+
+\[
+ \operatorname{disc}P=2^{72}3^{114}5^4 11^2 31^8 251^2,\qquad
+ \operatorname{Res}(w,P)=3^{46}5^4,
+\]
+\[
+ \operatorname{Res}(A,F_j)=3^{10}(j+c)^2,\qquad
+ \operatorname{Res}(Q,F_j)=3^{36}B(j)^2 .
+\]
+
+In particular each distinct root beta of B has a preimage among roots
+of Q. Outside 2,3,5,11,31,251 all individual differences j-beta and
+j+c have even valuation when j is integral. At denominator primes
+outside 5 the homogeneous values m+cn and n^3 B(j) are units.
+
+** The exceptional odd primes other than 3
+
+- At 5, B is a nonzero constant modulo 5. The roots of A are simple
+  in P and disjoint from w in reduction. Apply the disk argument to A.
+- At 11 and 251 the roots of A still work. The respective reductions of
+  Q/25 are
+  \[
+    (h-4)^2(h^2+2h+2)(h^2+5h-4),\qquad
+    (h-23)^2(h^2-14h+98)(h^2+32h+10).
+  \]
+  In each case B has one simple residue root and a double root j_0,
+  respectively 0 and 232. The double cluster splits over the unramified
+  quadratic field into conjugates. Indeed B(j_0+p^e X)/p^{2e} reduces
+  to an irreducible quadratic for e=3,1 respectively. The simple
+  quadratic factors h^2+2h+2 and h^2+32h+10 map to j_0 in reduction,
+  so their lifts supply both conjugates by equivariance. The double
+  factors h-4 and h-23 also map to j_0 in reduction. Thus the remaining
+  branch value has a simple preimage as well. All three differences
+  have even valuation individually.
+- At 31, modulo 31 one has
+  \[
+   Q/25=(h-2)(h+2)(h+9)^2(h+3)^2,\quad
+   B/5^{11}=j(j-28)^2,\quad -c=28.
+  \]
+  Lift the two simple roots of Q to 219 and 711 modulo 961. Their J
+  values are 741 and 555, distinct even from -c=307 modulo 961.
+  Denote these two 31-adic branch values by beta_+, beta_-.
+  For j reducing to 28 the third root beta_0 of B contributes a unit.
+  In each of the disks at 2 and -2 there is one A root and one Q root.
+  Taking norms as above now gives even valuation of each product
+  (j+c)(j-beta_+) and (j+c)(j-beta_-). Indeed sum the two difference
+  valuations for each t in the disk before taking norms. Therefore the
+  three valuations have identical parity and v_31(B(j)) is even here.
+  Away from 28 only the root reducing to 0 can contribute to B.
+
+It follows that the signed squarefree part d of (j+c)B(j) is supported
+on 2,3,31. This conclusion by itself allows arbitrary signs.
+
+* The dyadic bound
+
+Put r=v_2(j). We show r<=12. For r>=13 set h=2y-3 and
+
+\[
+ T(y)=P(2y-3)/256,\qquad
+ y^3(y^3-3)^3=(j/4096)(8y^3-27).
+\]
+
+Work in the unramified quadratic extension L with primitive cube root
+zeta. Let u be the 2-adic cube root of 3 (59 modulo 64) and y_0=u zeta.
+The disk at y_0 contains a degree-three factor by Hensel factorization,
+since the reduced equation has multiplicity three there. For each root
+in that disk put z=y-y_0. Then v(z)=(r-12)/3, normalizing v(2)=1.
+The coefficient pairs of T(y_0+z) in the basis 1,zeta, in ascending
+order and modulo 64, are
+
+#+begin_example
+(0,56) (28,32) (16,32) (8,40) (5,32) (28,16) (38,24) (4,24) (25,0).
+#+end_example
+
+Write t_i for these coefficients before reduction.
+
+1. For r=13 the root field over L is totally ramified cubic. After
+   dividing T by z^4 the only contribution to T/z^4-1 of lowest
+   valuation is t_1/z^3, of valuation 1. A square with residue 1
+   has the form (1+b)^2 with v(b)>0. Below valuation 2 its difference
+   from 1 has valuation 2v(b), which cannot be 1 in this field.
+2. For r=14 the field is again totally ramified cubic. Now
+   v(z^3/4-1)>=2/3 by the displayed equation, expanding
+   y^3-3=z(3y_0^2+3y_0 z+z^2) and using y_0^3=3.
+   Thus t_1 z+t_4 z^4 has valuation at least 10/3. The unique
+   lowest remaining term is t_0 of valuation 3, impossible for a square
+   in this field.
+3. For r=15 substitute z=2b, divide the equation by 8 and reduce.
+   It gives b^3=1. Lift a simple residue root b different from 1
+   in L. Then T/8 reduces to zeta+b (t_1/4 reduces to 1).
+   Choose b=zeta^2 so this is nonzero. Again v(T)=3.
+4. For r>=16 take a root of odd degree over L in the cubic factor.
+   Now v(z)>1 and t_0 dominates. The same valuation 3 contradicts
+   squareness because the ramification index is odd.
+
+The valuations of the coefficients of B in ascending order are
+42,28,14,0, and v_2(c)=15. Thus (j+c)B(j)/j^4 is a unit, congruent
+to 5 modulo 8 for r<=11 and to 1 for r=12. In the latter case the
+quadratic coefficient contributes 4. The full signed list is therefore
+
+| v_2(j) | d       |
+|--------+---------|
+| <=11   | -3, 93  |
+| 12     | 1, -31  |
+
+* Four elliptic curves
+
+Write y^2=d(j+c)B(j). For
+
+\[
+  d t^3 B(1/t-c)=a t^3+b t^2+u t+v
+\]
+use the monic model
+\[
+ E_d:\quad Y^2=X^3+bX^2+auX+a^2v,\qquad
+ X=a/(j+c),\quad Y=ay/(j+c)^2 .
+\]
+In particular a=dB(-c) is nonzero, and the candidate is affine.
+The checked PARI/GP outputs on minimal models are
+
+| d   | torsion order | 2-Selmer dimension | rank bounds | pairing rank |
+|-----+---------------+--------------------+-------------+--------------|
+| 1   |             1 |                  3 | [1,1]       |            2 |
+| -3  |             1 |                  1 | [1,1]       |            0 |
+| -31 |             1 |                  2 | [0,0]       |            2 |
+| 93  |             1 |                  0 | [0,0]       |            0 |
+
+Thus -31 and 93 are impossible. Only the upper bounds are used. The
+calculation on d=1 below needs the actual pairing, beyond its rank.
+
+* d=-3 via four reductions
+
+Let G be the point at j=1728 with y the positive square root. Its
+existence is an integer identity. We only use it as an auxiliary point
+on E_{-3}. At 557 the reduced group has order 564 and G has order 12.
+The index of G in E_{-3}(Q) is prime to 6. Indeed if G were divisible
+by 2 or 3 the reduction of a corresponding divisor would have order
+24 or 36 respectively, both impossible. G is nontorsion and the rank
+bound is one. Hence at the four primes below every rational point
+simultaneously reduces as kG for a single k modulo 36. To see this,
+write G=mH in a generator H. For each p one must also exclude factors
+of m prime to 6 that might enlarge the order of the reduction of H.
+
+At 7 and 263 the pairs (group order, order of G) are (5,5) and
+(282,47). By the same argument neither 5 nor 47 divides m. All four
+group orders below are supported on 2,3,5,47, so multiplication by m
+is invertible on each reduced group. In particular H reduces to an
+inverse multiple of G and the orders of the reductions of H equal the
+orders shown. Inverting m modulo 36 works simultaneously.
+
+| p   | group order | ord G | k mod 36 still possible after this row |
+|-----+-------------+-------+----------------------------------------|
+|  83 |          90 |     6 | 1,5,7,11,13,17,19,23,25,29,31,35       |
+| 557 |         564 |    12 | 1,11,13,23,25,35                        |
+|  59 |          54 |     9 | 1,11,25,35                              |
+|  71 |          72 |    36 | none                                    |
+
+Compute j=a/X-c on reductions, using -c at the identity. These are good
+primes with a a unit and no X=0 in the lists, so no denominator case
+is lost. For each exclusion the certificate gives a monic irreducible
+factor g of the reduced F_j with P nonsquare modulo g. For simple g
+Hensel gives an immediate contradiction over the unramified extension.
+
+The only repeated factor used is at p=71, j=24 modulo 71, i.e. 1728.
+Here g=h^2+4h+7, w is a square unit and P a nonsquare unit at its root
+in the quadratic residue field. Write
+\[
+ N-1728w=L^2,\qquad
+ L=h^6+18h^5+135h^4+504h^3+891h^2+486h-27.
+\]
+L has simple reduction at this root. In the unramified quadratic field
+adjoin a square root of j-1728. Its unit part already has square residue,
+so the extension is trivial or totally ramified. Hensel applied to
+L(h)=sqrt(j-1728) sqrt(w(h)) with the local unit square root gives a
+root of F_j over that extension. P still has nonsquare residue. This
+step excludes k=1 and -1 as well as nearby specializations.
+
+* d=1 via a single local character of the Cassels kernel
+
+** Global class forced by the sheets
+
+Let K=Q(alpha), alpha^3=2, and let beta be the root of B given by
+
+\[
+ 5^9\beta=24403878646895480515182592\alpha^2
+ +30746960406303630125285376\alpha+38738742636186165524348928.
+\]
+We claim the following class is trivial in K*/K*^2,
+\[
+                  D=5(j-\beta)/(j+c).
+\]
+Its norm is B(j)/(5^8(j+c)^3), a positive square.
+
+1. At primes outside 2,3,5,31 this follows at the level of valuation
+   parity from the individual disk statements. If j is nonintegral both
+   differences have the same valuation there.
+2. At 31 the beta roots are all rational locally. When j reduces to 28
+   the three matched parities above must all be even, since d=1 and the
+   fourth difference is a unit. When j reduces to 0 only j-beta_0 can
+   be nonunit and the norm forces even parity. Other residues and
+   denominators give units in D.
+3. At 5, j is integral and j+c has even valuation. The coefficient
+   valuations of B are (0,1,2,11), hence every beta has valuation
+   -1 or -9. Multiplying by 5 gives even parity.
+4. At 3 and 2 there is a single totally ramified place of residue degree
+   one (Eisenstein for alpha at 2 and alpha+1 at 3). Use the square norm.
+
+K has class number one and fundamental unit 1-alpha up to sign and
+inversion, checked with bnfcertify. Thus D is a square times 1 or
+alpha-1, using positivity of its norm. At 2 we know r=12. The formula
+for beta gives v_2(beta)>=14, so D is 1 modulo alpha^2. A unit square
+is 1 modulo alpha^2, whereas alpha-1 is not. This proves the claim.
+
+** A sign obstruction at 47
+
+Take the degree-one place over 47 where beta reduces to 41. This is
+a simple root of B modulo 47. With a=B(-c) the corresponding root
+rho=a/(beta+c) of the monic elliptic cubic reduces to 45. At a
+candidate the Kummer coordinate is
+\[
+                 X-\rho=-\rho(j-\beta)/(j+c)=-\rho D/5.
+\]
+So it has the class of -5 rho, a nonsquare unit (residue 10). This is
+an identity before reduction, valid even if X and rho coincide in
+reduction.
+
+In fact every rational point of E_1 has trivial character here. Use
+the standard 2-descent map with coordinate X-rho at the degree-one
+place, followed by the unit quadratic character. Equivalently take the
+Legendre symbol after dividing by the valuation power of 47. This is
+a homomorphism on local Kummer classes. The identity maps to the trivial
+class. The cubic has no rational root. The images of rational points
+in the 2-Selmer group lie in the radical of the Cassels pairing, since
+the pairing factors through the Tate-Shafarevich group.
+
+On the ordered basis of three 2-covers from ell2cover the matrix and
+the local computations are
+
+#+begin_example
+       0 1 0
+       1 0 1
+       0 1 0
+
+cover   quartic argument   quartic value   X on E_1   Y^2   chi(X-45)
+  1            1                17            33       27       -
+  2            1                 3            41       18       -
+  3            0                 9            44       12       -
+#+end_example
+
+All table entries are modulo 47. The quartic values are nonzero squares,
+so the points lift. The cover maps are evaluated on the minimal model
+and then carried back to the displayed monic coordinates. Their
+denominators are units at the sampled points. A local point on a
+2-cover maps to the coset modulo doubles representing its Selmer
+class. Thus the character row is (1,1,1) in binary notation.
+The radical is spanned by (1,0,1), on which it vanishes. This
+contradicts the forced character and ends the exclusion.
+
+* Replay and trust boundary
+
+The work is private and self-contained here apart from the cited model,
+Galois action, denominator theorem and standard descent facts. Native
+Ergodis and Evolve do not supply number-field elliptic 2-descent,
+Cassels pairing or p-adic factorization for this problem. The custom
+checker uses SymPy for polynomial arithmetic and PARI/GP for descent.
+Use Python 3.14, SymPy 1.14.0, PARI/GP 2.17.3 with gp on PATH. From
+notes/C1467/complement run
+
+#+begin_src sh
+sha256sum -c SHA256SUMS
+uv run --no-project --with sympy==1.14.0 python -B check.py --check
+#+end_src
+
+The local gp was /nix/store/3zjg4rmw71l431zv6s4z5jpvlikqjg5h-pari-2.17.3/bin/gp.
+Use --write instead of --check to regenerate certificate.json. Inputs
+are literals in check.py and twists.gp. The run uses seed 1 for both
+Selmer calls and effort zero. SHA256SUMS and sizes.txt fix the bundle.
+No separate search range for j is used. The only sieve domain is all
+36 classes modulo 36, exhausted after the fourth prime.
+
+- The checker redoes the displayed polynomial and local arithmetic,
+  GP checks the elliptic outputs and coordinate changes. The Python
+  group law and point counts independently reproduce the reductions.
+  For the sieve each retained obstruction is verified by modular
+  exponentiation in addition to the resultant test.
+- Trust PARI's ellrank upper bounds, ell2cover basis and maps, and
+  Cassels calculations. The field is the certified pure cubic for all
+  twists. The matrix is taken from PARI 2.17.3 debug output, not an
+  inferred ordering of rank data. The checker requires that the first
+  three basis quartics in the rank trace agree exactly, in order, with
+  the three ell2cover outputs. The source control flow in PARI 2.17.3
+  src/basemath/ellrank.c lines 1917-1988 and 2092-2128 uses the same
+  Selmer columns with no help points and trivial torsion, taking
+  pairwise sums after the basis covers. Lines 875-892 emit the pairing.
+  Source tarball SHA-256 is
+  8d9c4fcd584c468d27e0f23c36836587284452094c4b1c404c20c4b810462dcb.
+  This is an implementation-dependent computer-assisted step.
+  The two local character and group-law checks do not independently
+  implement the pairing. A second implementation or explicit local
+  Hilbert symbol proof would improve independent auditability.
+
+* Mystery ledger
+
+Closeout (ej + tt), after the first full replay.
+
+1. Why does the published sign ambiguity disappear? Settled. It is the
+   normal odd group of the *ambient complement* that singles out one
+   compatible tuple. A specialized subgroup need not have such a kernel.
+2. Could a single bad prime replace the global calculation? At 3 a
+   whole open set passes the simultaneous square test. Put h=3x-3.
+   Then j=27x^3(9x^3-8)^3/(x^3-1). If v_3(j)>3 no x above j is a
+   unit. The integral polynomial P(3x-3)/3^8 has constant and leading
+   coefficients 1 modulo 3. For v(x)>0 use the constant term, for
+   v(x)<0 divide by x^8. In either case Hensel gives a square.
+   At 2, for v_2(j)<=0 all h+3 have valuation <=0 by the formula for
+   J, and P(h)/(h+3)^8 is 1 modulo 8 by the coefficients of T. Thus
+   neither place gives uniform local exclusion.
+3. Is 47 special? No. A second evaluation at 41, beta=5, rho=19
+   modulo 41 gives -5 rho=28, nonsquare. On the same basis use
+   quartic arguments (0,0,2), values (39,20,40) and X=(11,26,37).
+   The binary character row (0,1,0) again kills the radical. This
+   cross-check uses the same pairing input.
+4. Does the sieve secretly require a generator? Settled by the index
+   witnesses at 7, 263 and 557. No saturation at unrelated primes
+   or height computation is needed.
+
+No mathematical case remains in the stated open set under the checked
+inputs. The outstanding review gate is an independent audit of the
+Cassels computation and the local-to-global argument, especially the
+dyadic disk and the 31-adic products. No claim on the omitted fibres.
