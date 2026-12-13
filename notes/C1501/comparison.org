@@ -1,0 +1,68 @@
+#+title: C1501 · What a channel reader will recognize
+#+date: 2026-12-13
+
+Two primary sources, zero full text, two partial. This is a positive
+comparison for the proposed scope. It makes no novelty claim.
+The internal starting point is [[file:../C1474/2026-12-12-outward-applications.org::101][C1474 §4]], read in full for that section.
+The direct derivation in [[file:lower.org][the fold proof]] stands independently.
+
+* Two specular waves
+:PROPERTIES:
+:ID: org:01a26ed4-b4e9-7735-bec9-f6d0b0c6f16b
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+Pamela Njemcevic, Enio Kaljic and Almir Maric,
+[[https://doi.org/10.3390/s22030774][Moment-Based Parameter Estimation for the Γ-Parameterized TWDP Model]].
+Depth =partial=. Published PDF, Sensors 22 (2022), 774.
+Publisher deployment accessed via the shared cache,
+key =10.3390/s22030774=, SHA-256
+=07921a086fce00728e2ec7f9dd6ad36fb6a0b82f3b9afe70c38262527413ba18=.
+Read abstract, model paragraph and (1), §3 opening, the rationale
+and ratios (9)–(10), (21) and the paragraph on sample inputs.
+
+The model uses two constant magnitudes with uniform phases and a
+complex Gaussian diffuse component with a single power parameter.
+The estimators use second, fourth and sixth envelope moments for
+the ratios governing the specular amplitudes and diffuse power.
+Our translation gives the first three moments of H. Estimation
+from such moments already has a concrete precedent. The additional
+unknown eigenvalue difference changes the inverse question. Do not
+advertise the number five as necessary for their single-scale model.
+Their sample estimators serve a different purpose from identifying
+exact population parameters or declaring the data inconsistent.
+
+* Many specular waves
+:PROPERTIES:
+:ID: org:01a26ed4-b4e9-7735-bec9-f6cf7427f558
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+Young Jin Chun, [[https://arxiv.org/abs/1810.05258][A Generalized Fading Model with Multiple Specular Components]].
+Depth =partial=. Preprint arXiv:1810.05258v1, 11 October 2018.
+PDF in the shared cache, key =arXiv:1810.05258=, SHA-256
+=f0735a2934fdc7ff99cad9f5a988f7bd68a4ea6ab0df42120b9d709dd33c6420=.
+Read title and opening, §II model (2) and the introduction of (3),
+§III uniform phase assumption and (16)–(17) with initial value.
+
+Model (2) allows many fixed amplitudes and a diffuse term with
+Nakagami magnitude. Equation (17) updates even moments by a
+convolution with squared binomial coefficients. Our inference
+is that dividing the kth power moment by $(k!)^2$ converts that
+update to ordinary multiplication. Credit this forward operation
+separately. The inverse here uses an unordered noise spectrum and
+an unknown path list with repetitions and zeros. Compare a forward
+replay against (17) only when the component laws agree.
+
+* Remaining attribution work
+:PROPERTIES:
+:ID: org:01a26ed4-b4e9-7735-bec9-f6cee7c1ca98
+:ADDED: [2026-12-13 Sun 02:56]
+:END:
+
+Positive sources located on 13 December by searches for TWDP moment
+estimation and multiple-specular fading. No exhaustive screening or
+forward-citation conclusion. Before submission compare anisotropic
+Gaussian radial models, finite power-sum inverses with nuisance
+parameters, real-rooted binary forms and reconstruction under
+measurement error. Keep the exact sample distinction in the opening.

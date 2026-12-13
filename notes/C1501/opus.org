@@ -16,7 +16,7 @@ specified random-phase ensemble. A finite noisy trace would require
 its own uncertainty calculation.
 
 Show two panels with the same first five readings. Let the visitor
-choose whether a third path is present. Reveal the sixth reading,
+decide whether the weakest squared path exceeds 1/2. Reveal the sixth reading,
 the ordered path strengths and the two principal noise variances.
 Randomizing phase illustrations must not change the exact readings.
 
@@ -64,8 +64,17 @@ now take the form
  P_5/5,\quad P_6/6-480t^3/473 .
 \]
 Our choices cancel the second and fourth differences exactly.
-The first five raw moments therefore coincide. The sixth must differ
-by [[file:upper.org][global uniqueness]]. Isolate r by exact bisection and b by cubing
+The first five raw moments therefore coincide. For a direct check of the sixth, sum over entries of B to get
+\\[
+ P_6(B)-2=\\sum x^3(x-1)^2(x+1/2)>2\\Gamma .
+\\]
+Moreover $t_B^3-t_A^3<(t_B^2-t_A^2)=11\\Gamma/48$ since their
+sum is less than one. Hence $Y_6(B)-Y_6(A)>13\\Gamma/129$.
+Multiplying by $(6!)^2 6b_6=-56760$ shows that the raw sixth
+moment of A exceeds B's by more than $5720\\Gamma$. This independent
+check was suggested in [[file:astra-pair.org][the example review]].
+
+Isolate r by exact bisection and b by cubing
 positive interval endpoints. Refine until the sixth intervals are
 disjoint. To show raw readings, exponentiate the truncated log series
 with coefficients $j b_j Y_j$ and multiply by $(j!)^2$ at order j.
