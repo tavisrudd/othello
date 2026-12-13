@@ -1,0 +1,326 @@
+#+title: C1467 — Independent check of the coded Kummer extensions
+#+date: 2026-12-12
+
+Private directed review of 2026-12-12-kummer-codes.org at d560d0fc1
+and 751a93ff4, using 2026-12-12-full-signs.org. I use the modular
+identification and modular monodromy in sym5-griffiths-exceptional
+(criterion.tex, levelthree.tex). All sign, specialization and counting
+arguments below concern the new cover. I use the draft's shifted
+coordinate, so its marked a_i is the original h-parameter plus three.
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a26d82-d247-764e-b5cc-01833685460f
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+Pass at 751a93ff4. Distance three suffices over each fixed number
+field K, with the data fixed over K. The example at distance two
+works already over Q. The revised prime statement removes an ambiguity
+in the earlier draft. Choosing one prime of L above each split prime
+arbitrarily can bias labelled patterns within a conjugacy orbit.
+
+Two strengthenings follow from the proof. The exact minimum genus of
+a deficient quotient is delta minus one for distance delta at least
+two. At distance two there is an explicit criterion in terms of
+rational points on the weight-two quartics and their constant twists.
+The final section also gives a necessary and sufficient condition
+for the progression statement. All finiteness statements are ineffective.
+
+* Generic group and specialization
+:PROPERTIES:
+:ID: org:01a26d82-d247-764e-b5cc-01824a9201ff
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+Write \(G_K=G\) if \(\zeta_3\notin K\), and \(G_K=G^+=
+\mathrm{PSL}_2(\mathbb Z/9)\) otherwise. Here \(G_K\) denotes a finite
+modular group. The geometric modular group is \(G^+\), the determinant
+square class is the action on \(\zeta_3\), and the modular splitting
+field contains \(\zeta_3\) by ratios in one triple. Thus its constants
+are exactly \(K(\zeta_3)\). This also follows by extending constants
+in the rational cover. The congruence kernel modulo three is the same
+for both groups.
+
+For \(u=x^3\), the identity \(q_i(x)=(u-a_i^3)/(x-a_i)\) gives
+\(\prod_{x^3=u}q_i(x)=(u-a_i^3)^2\). Orient the three square roots
+of each *row* to have product \(\prod_i(u-a_i^3)^{c_{bi}}\).
+This prescription is equivariant across triples and only involves
+the selected radicals. It bounds the group by \(W\rtimes G_K\).
+
+At a marked value the modular splitting is geometrically unramified.
+The two simple zeros at \(\zeta_3^{\pm1}a_i\) have valuation one,
+all other entries have valuation zero before row products, and the
+resulting simultaneous inertia vector is \(e\otimes v_i\).
+Distinct J-values are essential here. Zero columns give zero vectors.
+All poles upstairs have even order, by degree two of each factor.
+At the remaining modular places units or even orders suffice over
+the geometric local field. Thus modular orders stay 2, 3, 9, with
+no additional branch values. Geometric conjugation supplies all
+twelve flips for each column. As both factors span, the geometric
+kernel is W. The geometric and arithmetic groups are the respective
+full inverse images of \(G^+\) and \(G_K\), with constants unchanged.
+
+For a good K-value of j, the decomposition group H maps onto the
+constant group, and \(N=H\cap W\) is exactly the specialized Galois
+group over L. Indeed the fibre is étale and its coordinates and row
+radicals generate the residue field, with the twelve positions
+distinct and radicals nonzero. The quotient by H has a K-point
+there. Conversely an unbranched K-point on a deficient quotient
+puts the decomposition group in a conjugate of its subgroup.
+Surjectivity on constants gives geometric connectedness, also for
+the intermediate base. When K contains \(\zeta_3\) the constant
+condition is empty. There are finitely many subgroups for fixed data.
+
+* Sharp genus bound
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c2a45a90759e
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+Let \(\delta\ge2\) be the minimum distance of a nonzero code. Use
+\(P,N,m,d,B,r_i,k_i\) as in the draft with \(G_K\) in place of G.
+For each base coset \(gP\) the m points form a torsor under \(W/gN\).
+This follows from the stabilizer in W and requires no section of H.
+Membership of each labelled flip in the translated missing set is
+well-defined by P-stability. Double counting gives \(12k_i=dr_i\).
+A nonzero translation contributes \(m/2\) on that fibre. Put
+\(s=\sum k_i\). Then
+\[
+  2g(X_H)-2=2m(g(B)-1)+ms/2+R_{\rm mod}.
+\]
+A nonzero functional killing N is nonzero on some \(e\otimes V\).
+Evaluated there on the columns it gives a nonzero word supported
+among the positive \(k_i\). In particular there are at least
+\(\delta\) positive indices.
+
+If none is one, \(s\ge2\delta\) and \(2g-2\ge m(\delta-2)\).
+Otherwise use just one index with \(k_i=1\), even if other indices
+have different counts. The translates partition the flips, and
+each part touching a triple contains at least two of its three flips.
+Thus triples are intact. Both \(S_4\) and \(A_4\) act primitively,
+so \(d=1\) or 4. In the latter case the cosets identify equivariantly
+with the active lines. In either case the three missing vectors on
+an active line give an injected plane in \(W/gN\), so \(m\ge4\).
+
+At zero, ST fixes one line modulo three and has no fixed lift since
+the discriminant \(-3\) is nonsquare modulo nine. At infinity
+\(T^3\) cycles \((3a,1)\) on the line through \((0,1)\). Choose
+the base coset with the indicated line active. Its orbit length
+is one at zero and \(e=1\) or 3 at infinity. The order-three
+permutations ST and \(T^3\) on these fibres have linear part minus
+identity invertible on the indicated plane. Thus at most \(m/4\)
+points are fixed, and the cycle deficit is at least
+\((2/3)(3m/4)=m/2\) each. This uses affine fixed loci, which could
+also be empty for a general affine map. Relative inertia over a
+base cycle uses the return permutation on one fibre. At infinity
+\(T^e\) has at least the deficit of its power \(T^3\). No factor e
+is needed. Hence \(2g-2\ge m(s-2)/2\).
+
+Together these cases give \(g\ge\delta-1\), and in particular
+\(g\ge1+m/4\) when \(\delta\ge3\). This includes the mixed
+\(2+1+1\) case at distance three. Faltings gives the stated
+cofiniteness over K. The bound is attained. Take a minimum word c,
+fix a position x and one square root of \(F_c(x)=\prod_{c_i=1}q_i(x)\).
+Multiplying the indicated row radicals and dividing out even powers
+gives this root. Its stabilizer gives the quotient
+\(y^2=F_c(x)\) over the x-line, of genus \(\delta-1\) by the
+\(2\delta\) distinct simple zeros and unramified infinity.
+The sign at one position is a nonzero functional on W.
+
+* Explicit sharpness example
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c2a382883cc6
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+For 1 and 2 the J-values are \(12167/26,32768/19\) as claimed.
+The quartic expands to \(x^4+3x^3+7x^2+6x+4\).
+The quadratic in the draft squared minus this is
+\(9x/8+105/64\). The point is
+\((-35/24,1333/576)\), reducing to \((0,3)=(0,-2)\) at 5.
+The discriminants are \(-3,-12\), and a common root modulo 5
+would be \(-3\) by subtraction, where the first quadratic is 7.
+The two points at infinity are smooth and distinct too.
+
+With \((0,-2)\) as origin, the point is nonzero in the formal
+kernel. The formal logarithm is injective on \(5\mathbb Z_5\)
+since integrating the integral invariant differential gives linear
+term t and all higher terms have strictly higher valuation there
+(\(n-v_5(n)>1\) for \(n\ge2\)). Hence it has infinite order.
+The finite maps to x and j give infinitely many distinct j after
+the finite exclusions. The new singleton relation has support
+independent of the four disjoint triple indicators. The degree is
+at most \(2^7\) there. The same counterexample persists under every
+number-field extension.
+
+* Further check at distance two
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c2a2e99b891f
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+For a code of distance two, infinitely many deficient K-values occur
+if and only if for some weight-two word c at least one of
+\[
+ Y_c:\ y^2=F_c(x),\qquad Y'_c:\ y^2=-3F_c(x)
+\]
+has infinitely many K-points. Use smooth completions. The twist
+coincides up to isomorphism if K contains \(\zeta_3\). Otherwise
+one must check solubility as well as rank for the twist. Sufficiency
+follows from \(\sqrt{-3}\in L\) and the singleton relation for c.
+Here is the necessity argument.
+
+Infinitely many deficient values force infinitely many K-points on
+one genus-one quotient by the genus bound and Faltings. In both
+cases of the bound equality requires exactly two positive indices
+i,j. If some \(k_i=1\) then \(s=2\), and otherwise \(s=4\) with
+both counts two and \(R_{\rm mod}=0\). In either case N contains
+\(M\otimes U\) where U spans all columns except i,j. The annihilator
+of U gives precisely the subcode supported on i,j, of dimension
+one by distance two and the functional argument. Project W onto M
+by that unique nonzero row combination. This kills exactly
+\(M\otimes U\) and sends both active columns to the one word
+direction. Hence the quotient factors through the single-word
+cover for \(F_c=q_iq_j\). Below N denotes its image in M.
+
+Use the congruence kernel C of reduction modulo three. It is a
+normal 3-group and its action on any two different triples contains
+independent rotations. For the two coordinate lines use the upper
+and lower elementary matrices with off-diagonal entry 3. Each
+cycles the lifts on one and fixes the other pointwise. Conjugate
+to any ordered pair by the doubly transitive action modulo three.
+
+** Both counts two
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c2a1b22b5665
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+Modular inertia has zero relative ramification and the missing
+set has size \(24/d\). A line contributes zero, two or three
+missing flips. If every contribution is zero or three, then for
+the fixed line of ST there are exactly two base cosets on which
+its plane injects, since each flip is missing twice. ST permutes
+these two cosets and hence fixes both. Its order-three action on
+the injected plane gives forbidden ramification.
+
+Thus some lines contribute two. Mark each such line by the position
+indexing its unique flip in N. If there are t marks, translating
+over the d cosets covers all twelve positions by transitivity.
+Hence \(12\le dt\le d(24/d)/2=12\). All missing flips are on
+marked lines. If \(t\ge2\), the two independent rotations in C
+give at least nine distinct marked sets, impossible since
+\(d=12/t\le6\). Thus \(t=1,d=12\), and \(m=2\) since all
+other planes die and the remaining plane has rank one modulo N.
+
+Now P is exactly a position stabilizer by index twelve. Its invariant
+functional on M reads the sign at that position (the flip omitting
+it spans the kernel on its plane). Thus H modulo N is the graph of
+a character \(P\to\mathbb F_2\). The stabilizer in \(G^+\) has
+order 27, so the only possibilities are the trivial character and,
+when available, the constant quadratic character. In the oriented
+single-word action the pure position stabilizer preserves the chosen
+root label. Hence the fixed fields are obtained over \(K(x)\) by
+adjoining \(\sqrt{F_c(x)}\) or \(\sqrt{-3F_c(x)}\), respectively.
+
+** Both counts one
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c2a09bec602a
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+If \(d=1\), equality forces no ramification at 1728, so S acts
+trivially on \(M/N\). But S exchanges two different lines (it
+has no fixed line modulo three). Their planes inject and would
+have equal images. This contradicts independent rotations by C,
+since N is G_K-stable. Thus \(d=4\). P stabilizes a line and
+N is exactly the sum of the other three planes. Over the w-line
+the quotient has degree four.
+
+The four choices are the oriented sign assignments on that triple.
+Indeed H acts through an affine action of P on these four choices,
+with translation kernel N in H. The normal odd group C has a
+fixed choice by averaging, unique since a rotation fixes no
+nonzero vector of the translation plane. P preserves that choice.
+By index H is its full stabilizer.
+
+There is a nonconstant K-map from this degree-four curve X to
+\(\mathrm{Pic}^0(Y_c)\). Send an assignment to the sum of its
+three signed points on \(Y_c\) minus three times a fixed K-point
+at infinity. The incidence is defined over K on the generic fibre
+and the map extends by properness. To check nonconstancy, compose
+the incidence correspondence with its transpose on Jacobians.
+Over a generic w an assignment shares three signed points with
+itself and one with each other assignment. The composite on X
+is twice the diagonal plus pullback of the whole w-fibre. The
+latter acts by zero on degree-zero classes since the w-line is
+rational. Thus the composite acts by 2 on \(\mathrm{Jac}(X)\).
+The map is nonconstant, hence finite, and infinitely many K-points
+give infinitely many on \(Y_c\), which has a K-origin. This
+exhausts the genus-one possibilities.
+
+* Prime distribution and progressions at 751a93ff4
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c29f91160ef9
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+Fix a rational specialization with full W, let E be the total field,
+and put \(D=\mathrm{Gal}(L/\mathbb Q)\). Its full inverse image is
+\(W\rtimes D\), even if D is small. Away from bad primes, splitting
+of the twelve roots is equivalent to trivial image in D. At such
+primes Frobenius signs are the quadratic residue signs by reduction.
+The total count is conjugacy invariant. Conditional Chebotarev
+therefore uses the uniform count in W. Each of the \(4r\) planes
+contributes zero once and two three times among its four choices,
+independently. Thus the generating polynomial and the binomial
+law for *half* the count are correct. Prime ideals of L give the
+labelled law (degree greater than one has density zero).
+
+The Hamming parity checks have rank s, distinct nonzero columns
+and a dependent triple, so the distance is three. The radius-one
+bound is tight. The logarithmic derivative in the draft is correct,
+and \(J_3(37)=64\cdot40^3/37>1728\). For 4 through 10 this gives
+distinct admissible values. With four rows, all 48 evaluations
+are squares with conditional density \(4^{-16}=2^{-32}\).
+This event is invariant under changing the row basis since the
+square classes transform linearly.
+
+For \(A=\mathbb Q(\zeta_m)\), if \([W,D]=W\) then \(E\cap A=L\cap A\)
+by abelianity. The compositum group is the fibre product over this
+intersection. For any compatible a the conditional elements are
+exactly \((w,\sigma_a)\) for \(w\in W\), and the same class count
+applies. The stated congruence-kernel hypothesis suffices, since
+a lift rotation minus identity maps each corresponding plane onto
+itself. This is a fixed-modulus assertion.
+
+In fact for \(r>0\) the law survives *every* compatible progression
+if and only if the stabilizer in D of each line is transitive on
+its three lifts. Indeed the dual of each even plane identifies
+equivariantly with that plane by the binary dot product. A nonzero
+invariant dual vector on an orbit of lines exists exactly when
+one line stabilizer fixes a nonzero vector, equivalently fixes
+one of the three positions. This is exactly intransitivity on
+three letters. Thus absence of such a vector is equivalent to
+\([W,D]=W\). Conversely an invariant nonzero functional on W
+extends by zero on D to a quadratic character of the semidirect
+product. Its quadratic field lies outside L. Take a cyclotomic
+field containing it and choose an automorphism trivial on the
+intersection with L but nontrivial on that quadratic field.
+Such an automorphism exists by Galois theory. The associated
+compatible progression excludes the all-square event, contradicting
+its positive conditional density.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d82-d246-772c-bbb8-c29e9cb9ec69
+:ADDED: [2026-12-12 Sat 20:46]
+:END:
+
+The ej + tt check settles the borderline genus, its attainment, the
+possible extra genus-one obstructions at distance two and the exact
+progression criterion. No unresolved proof gap remains in the
+reviewed claims. Deciding solubility and rank for individual
+weight-two curves, or determining all exceptional j effectively,
+requires further arithmetic input. None is assumed here.
