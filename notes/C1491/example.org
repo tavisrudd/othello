@@ -1,0 +1,121 @@
+#+title: C1491 · Four retention snapshots · private comparison for Opus · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a26e67-f155-75c0-a3ba-d607e29a11d3
+:ADDED: [2026-12-13 Sun 00:57]
+:END:
+
+A planning team wants the share of a cohort still subscribed after
+500 days. They will keep a service open if this exceeds 1/80. The
+stylized model samples one fixed daily survival probability x per
+customer. Conditional on x, survival through day t has probability x^t.
+There are no returns or changes of rate. Thus population retention is
+a positive moment sequence. A contractual dashboard supplies four
+population values with worst-case absolute tolerances. These are
+synthetic readings. Empirical sampling variation, censoring and model
+misspecification would need separate bounds.
+
+Use days 100,200,300,400 and target day 500. With u=x^100 the data
+are the first four powers and the target the fifth. Every probability
+law for u is possible by lifting u to x=u^{1/100}. Demand worst-case
+absolute error ε=1/256. Charge b bits for a guaranteed radius 2^{-b}
+as in [[file:proof.org::#problem][the fixed-design proof]]. The bill describes error bars, with
+neither word length nor a binary encoding of the displayed data implied.
+
+Take readings (3/8,5/32,9/128,17/512). These are attained by an
+equal mixture at u=1/2 and 1/4, whose day-500 value is 33/2048.
+This hidden law checks the example. The predictor never uses it.
+
+* Why 43 can beat 44
+:PROPERTIES:
+:ID: org:01a26e67-f155-75c0-a3ba-d606aecc28c0
+:ADDED: [2026-12-13 Sun 00:57]
+:END:
+
+Write C_k(u)=T_k(2u−1). Since
+\[
+ C_5(u)=512u^5-1280u^4+1120u^3-400u^2+50u-1,
+\]
+use the predictor
+\[
+ P(y)=(1-50y_1+400y_2-1120y_3+1280y_4)/512.
+\]
+If d_i are the four radii, define W=50d_1+400d_2+1120d_3+1280d_4.
+The worst error is at most (1+W)/512 by |C_5|≤1. It is also attained
+for this predictor, by taking u=1 and errors opposite its coefficients.
+
+- Allocate (8,11,12,12) accuracy bits. Then W=125/128.
+  The guarantee is 253/65536<1/256. On the given readings P=17/1024.
+  Its lower endpoint is 835/65536>1/80, so keep the service open.
+- Equal allocation (11,11,11,11) costs one bit more but W=2850/2048>1.
+  No predictor using these four radii guarantees the requested accuracy
+  uniformly, as the following witness proves. This is a worst-case
+  statement. It does not preclude a decision at particular readings.
+  Equal allocation at 12 bits each passes.
+- For P itself any allocation meeting the target needs W≤1.
+  The arithmetic-geometric mean inequality therefore requires
+  \(2^{\sum b_i}\ge4^4\,50\cdot400\cdot1120\cdot1280>2^{42}\).
+  Thus 43 is the smallest integer total for P. No global optimum over
+  all other allocations and nonlinear estimators is inferred.
+
+* Exact minimax certificate for both boxes
+:PROPERTIES:
+:ID: org:01a26e67-f155-75c0-a3ba-d605c10d0005
+:ADDED: [2026-12-13 Sun 00:57]
+:END:
+
+The upper bound equals the unrestricted minimax risk whenever
+\[
+ 120d_1+432d_2+576d_3+256d_4\le1.
+\]
+This includes the two compared designs, with left sides 113/128 and
+1384/2048 respectively. Define a functional ℓ on polynomials of degree
+at most four by its values on 1,u,u²,u³,u⁴, respectively
+(0,−d_1,d_2,−d_3,d_4). Let a_k=ℓ(C_k) for 1≤k≤4. Their values are
+\[
+ -2d_1,\quad 8d_1+8d_2,\quad -18d_1-48d_2-32d_3,\quad
+ 32d_1+160d_2+256d_3+128d_4.
+\]
+Thus 2Σ|a_k| is the displayed left side.
+
+Take the six nodes u_j=(1+cos(jπ/5))/2 for 0≤j≤5, with weights
+w_j=1/10 at the ends and 1/5 inside. For 0≤k≤5 the C_k are orthogonal
+on this grid in these weights. Indeed the weighted cosine average of
+frequency h is the real part of the average over all tenth roots of
+unity raised to h, hence vanishes for h=1,…,9. Apply the product
+identity. The squared norms are one for k=0,5 and 1/2 otherwise.
+
+At u_j put signed mass
+\[
+ w_j\left(C_5(u_j)+2\sum_{k=1}^4 a_k C_k(u_j)\right).
+\]
+The parenthesis has sign (−1)^j or is zero. The integral against C_5
+is one by orthogonality, so the total variation is one. Orthogonality
+also gives mass zero and the functional ℓ through degree four. The
+fifth moment of this signed measure is (1+W)/512. Double its positive
+and negative parts to obtain two probability laws. They admit the
+same midpoint measurements, and their day-500 values differ by twice
+the claimed risk. This is the [[file:proof.org::#dual][indistinguishability argument]] with
+explicit finite support. The midpoint need not equal the opening data.
+
+* Ergodis C1681 comparison task
+:PROPERTIES:
+:ID: org:01a26e67-f155-75c0-a3ba-d604a5bb8689
+:ADDED: [2026-12-13 Sun 00:57]
+:END:
+
+For each design return the lag set, accuracy total, signed linear
+coefficients, separate approximation and noise contributions, and
+the guaranteed interval at the specified readings. Independently
+assemble the two witness laws using the shifted cosine grid. Verify
+mass, signs, the four midpoint tolerances and target separation in
+exact arithmetic in ℚ(√5) or by the cosine identities above. Test
+uniform 12 bits as a passing control. Distinguish the uniform
+guarantee flag from the local threshold decision. Scaling all five
+days by any common integer leaves this calculation unchanged.
+
+This is a direct hand example for one target with a prescribed
+measurement set. It illustrates the allocation question. It is
+neither an empirical result nor a finite test of the asymptotic
+rates. No solver, runtime or working-precision claim.
