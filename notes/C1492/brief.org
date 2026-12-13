@@ -234,3 +234,29 @@ reader to learn efficient scores to understand a lost pulse.
   this different claim. Keep the earlier checklist as a blank gate
   for this proposed split. Obtain author approval, then fresh cold
   assembled reviews and guide checks before any release decision.
+
+** Updated lead after the cost proof
+:PROPERTIES:
+:ID: org:01a26eb3-5c32-7359-b3b7-598ae7c89443
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+The [[file:comparison.org][five calibration passages and overlap analysis]] supersede the
+comparison request above for this private proposal. Attribute the
+constant-channel interpretation and present finite interval
+integrality as a second route to the path identity. No absence
+claim is warranted. The stronger proposed lead is an attaining
+decoder for every closed binomial bias interval with a two-sided TV
+certificate in bit time linear in the output length times a polynomial
+in precision, endpoint bit lengths and log count. Here length counts
+the entries of a probability table. Include the [[file:2026-12-13-search.org][exact order proof]],
+[[file:2026-12-13-rounding.org][robustness to rounding]] and [[file:2026-12-13-bits.org][probability evaluation]] as one argument.
+The [[file:2026-12-13-wide.org][wide-window result]] proves the cost of using independent draws
+in terms of overlap. It is separate from the time bound.
+
+For the author decision, propose the binomial algorithm and the
+critical and wide windows together. Give the continuous translation
+construction as a mathematical companion if it distracts from the
+finite algorithm. Keep the local score report independent. All actual
+paper boundaries, title, author review of references, disclosure,
+manuscript reviews, comparison and public destination remain open.

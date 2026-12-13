@@ -185,3 +185,38 @@ $p=(4-\sqrt7)/3$. With $p_0=(4-√7)/3$ and
 $c=p_0^2(1-p_0)+3(p_0-1/2)^2$, the excess over $7/12$ is exactly $1/8-c$,
 since the smaller assigned mass $1/24$ fits inside its true probability.
 This is a deliberate failing control for testing the whole family.
+
+* Scale and matched comparison for Ergodis
+:PROPERTIES:
+:ID: org:01a26eb3-5c40-7129-a952-98813a7bd6ec
+:ADDED: [2026-12-13 Sun 02:19]
+:END:
+
+Follow [[file:~/src/ergodis-private/notes/C1692/index.org][Ergodis C1692]] for the decoder. [[file:~/src/ergodis-private/notes/C1682/index.org][C1682]] retains the score
+comparison. A second setting is a missing batch of binary evaluation
+labels from an explicitly homogeneous stratum. Replay the count
+distribution to test an alert. The model requires conditionally
+independent draws with one common probability. A fitted classifier's
+heterogeneous per-example probabilities need a different argument.
+
+- Start at three pulses. Toggle the fourth test. Then show 32, 128
+  and 1,024 labels with intervals [0,1] and [2/5,3/5]. For each
+  instance first request 12 target bits of TV accuracy, then 20.
+  Those are proposed cases. Feasibility and all timing remain open.
+- Compare to the full partition recurrence without ordered pruning.
+  Require both sides to produce a count law and a certified bracket.
+  The lower endpoint comes from a partition, the upper from the
+  construction. Matching a few sampled biases cannot validate it.
+  A discretized linear program must include a grid allowance.
+- Show retained overlap $1-R$ as well as TV, particularly near
+  one. At full bias independent signs give exactly $2^{-m}$ worst
+  overlap. The [[file:2026-12-13-wide.org][leading asymptotic for the optimal law]] is an
+  explanation of scale, never the reported finite bracket.
+- Record block queries, maximum precision, verification work,
+  preprocessing, total latency, peak memory and output bytes.
+  The [[file:2026-12-13-rounding.org][rounded proof]] uses at most $2P+5D+19$ fractional bits in
+  each returned oracle value, $D=\lceil\log_2(m+1)\rceil$.
+  At 1,024 labels and P equal to 20 that is 114 fractional bits.
+  The internal cost may be larger. A double-precision shortcut
+  needs a separate error argument. The [[file:2026-12-13-bits.org][bit proof]] uses conservative
+  constants. Do not infer a measured crossover from its order.

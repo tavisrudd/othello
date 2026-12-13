@@ -136,3 +136,8 @@ implementation, novelty verdict or publication approved here.
   [[file:comparison.org][Positive prior comparisons]] credit constant channels, interval
   integrality and ordered optimization. Present the constructive law
   and the continuous binomial problem first. Priorities remain open.
+- [[file:2026-12-13-bits.org][All queries included in the bit bound]] · [[file:astra-bits.org][independent review]].
+  Adopted the combined error check, inclusive block convention and
+  explicit logarithm truncation. See the [[file:brief.org::*Updated lead after the cost proof][revised proposal]] and
+  [[file:opus.org::*Scale and matched comparison for Ergodis][matched cases]] on [[file:~/src/ergodis-private/notes/C1692/index.org][Ergodis C1692]]. The earlier score question stays
+  on [[file:~/src/ergodis-private/notes/C1682/index.org][Ergodis C1682]]. Publication and implementation remain open.
