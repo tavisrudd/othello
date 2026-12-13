@@ -1,0 +1,62 @@
+#+title: C1540 · Supporting details and decisions
+
+[[file:index.org][C1540 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Eviction experiment and original test criteria
+:PROPERTIES:
+:ID: org:01a2716d-5747-768e-99a3-9a0ece601158
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+For three possible compulsory labels, choose a private report
+and which pair to discard. Counting the miss receipt in the
+information reward creates four optimal regimes. Revealing the
+true ending within the same objective removes the incentive
+to take an avoidable risk.
+
+Compare privacy extremal channels, Bayesian decision experiments
+and active inference. Hold the prior, alphabet and report budget
+fixed. Vary receipt visibility, deadline reliability and actuator
+error separately. Give the three exact switches for privacy
+factor two and a counterexample to a deployment extrapolation.
+A public receipt needs a fresh privacy analysis.
+
+Deliver a priority comparison and a cache timeline for Opus.
+Require an actual deployment with the stated observation boundary
+before marketing the example. Leave the sharp memory and feasible
+ridge-width transfers with their own source cards.
+
+* Report optimization and review decisions
+:PROPERTIES:
+:ID: org:01a2716d-5747-768e-99a3-9a0d9fb17f37
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+1. [[file:receipt.org][Threshold and matched physical experiment]] · At privacy factor two
+   a high-risk sensor choice is strictly optimal somewhere exactly
+   when the observed information gap exceeds the two sensors'
+   prior entropy difference. Revealing an independent deadline
+   flag after the command can raise the miss probability of the
+   reoptimized policy by 3/40. It changes no fixed policy's miss
+   probability. Revealing the true request eliminates the incentive.
+2. [[file:comparison.org][Positive comparison]] · Four partial primary reads. The staircase
+   theorem already applies to the optimized report objective.
+   The report-only mutual information optimum is known. Keep the
+   observation boundary, price switches and matched intervention
+   as the specific calculations. No priority conclusion.
+3. [[file:opus.org][Opus handoff]] · Constructed five-slot example. Price 1/4 for the
+   ending reveal and log(27/16) for the deadline flag. Measure
+   observation access before using either as a deployment claim.
+   No software changes.
+
+Fresh Astra mathematical report on 822891492 · Accept with minor
+clarification. Confirmed the posterior reduction, switch order,
+kernel signs, numerical margins, strict information increase and
+limiting cases. Distinguished the reliability arguments, continuous
+endpoint and erasure factor. Directed follow-up verified the strict
+C to B change at the same price and both rates at e88f28f4b.
+Clarified that report availability stays fixed and the report is
+redrawn for a different sensor. See the [[file:receipt.org::*Mystery ledger · ej and tt][information identity and remaining deployment gate]]. The observations were sought directly.
+No incidental lead for the [[file:../main/discovery-track.org][lane log]].

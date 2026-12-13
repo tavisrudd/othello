@@ -1,0 +1,52 @@
+#+title: C1536 · Supporting details and decisions
+
+[[file:index.org][C1536 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Diagnostic comparison and original test criteria
+:PROPERTIES:
+:ID: org:01a2716d-572e-7618-861b-6db1abc61740
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+For exactly 64 stale shards among 4096, choose 64 distinct tests
+before the first answer. Under a uniform prior and conditionally
+independent local channels the batch keeps over 98.45% of positive
+optimal adaptive information. The weighted fixed-batch theorem
+uses a different comparator. Check its cap for every possible report.
+
+Compare primary results on adaptive sensing, information submodularity
+and sampling without replacement. Try crossing asymmetric channels
+for a tight example. Track the dependence on budget and prevalence.
+Break exchangeability and report which bound survives. Compare
+top-K local scores, greedy reranking and the best adaptive tree on
+one finite menu. Price the prior fit, scan, selection and waiting
+separately. No inference about the number of faults repaired.
+
+Deliver the strongest surviving statement, a small exact witness
+and a batched workload brief for Opus. Downgrade to an application
+if a known theorem gives the same bound under these hypotheses.
+
+* Information guarantees and review
+:PROPERTIES:
+:ID: org:01a2716d-572e-7618-861b-6db0db99c416
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+Use [[file:terminal.org][one common terminal count]] for the headline guarantee.
+A single parallel batch earns over 99.85% of positive optimal
+adaptive information in the uniform 64-of-4096 model with 64
+local tests. [[file:limits.org][The four-shard example]] separates fixed, greedy
+and optimal adaptive decisions and shows how unequal weights
+break the uniform comparison. The prior-cap bound survives.
+For Opus use the test menu in limits.org before the large
+case. Charge any fitted priors and serial latency separately.
+The [[file:../C1534/agency.org][earlier comparison]] remains valid and weaker.
+
+A fresh Astra journal-style review accepted both results after
+minor clarification. Added the conditional entropy calculation
+for a changed prior and evaluated the envelope on the small
+menu. See the reports for positive source comparisons and
+mystery ledgers. Independent priority and deployment validation
+remain open. No incidental finding outside this question.

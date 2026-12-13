@@ -53,15 +53,10 @@ Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Erg
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Check the syndrome projection bound against coding and local
-repair literature. First attempt to close the two-replacement
-interval [28,72] with physical halves and one-loss safety.
-Preserve a checked incumbent and lower bound after each split.
-Test the four-loss reversal. Compare with direct enumeration.
-Deliver the sharpest justified interval, a small proof trace
-and the cost of checking it. Keep the unrestricted floor of nine
-separate. Stop if structure costs more than brute force and
-retain the one-change result as a diagnostic.
+Compare two replacements under one-loss safety with direct enumeration.
+Keep the unrestricted floor separate and test the four-loss reversal.
+
+[[file:report--details.org::*Repair comparison and original test criteria][Repair comparison and original test criteria]].
 
 * Certified heuristic comparisons · 13 December
 :PROPERTIES:
@@ -82,19 +77,7 @@ See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for struc
 :ID: org:01a270d3-ac74-7303-ad94-b531aeb2521a
 :ADDED: [2026-12-13 Sun 12:14]
 :END:
-[[file:two.org][Exact two-replacement optimum and proof]] · From 153 losing
-pairs to 72 to 34 at fixed forty readings. The proof excludes
-33 by parity. One previously good pair is sacrificed. Show the
-same slot law, and distinguish the unrestricted floor of nine.
-For the displayed lists the common information increases from
-two to seven to thirteen bits, while the required public message
-shrinks from four to three to two. Link [[file:../C1537/index.org][the agreement comparison]]
-and [[file:../C1549/index.org][Evolve discovery]] when choosing demonstrations.
+The [[file:two.org][two-replacement optimum]] is 34 losing pairs at forty readings.
+One previously good pair is sacrificed. Compare [[file:../C1537/index.org][agreement]] separately.
 
-A fresh Astra journal-style review confirmed the witness,
-lower bound cases, total variation threshold and four-loss
-reversal. Clarified the constant cut and unordered enumeration.
-The communications table applies the reviewed C1535 argument
-to the verified multiplicities. See the proof for mystery
-ledger, source comparison and checking cost. No run or priority
-claim. These consequences answer the linked programme directly.
+[[file:report--details.org::*Repair proof and review decisions][Repair proof and review decisions]].

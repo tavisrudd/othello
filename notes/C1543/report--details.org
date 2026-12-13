@@ -1,0 +1,26 @@
+#+title: C1543 · Supporting details and decisions
+
+[[file:index.org][C1543 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Independent proof reviews and qualifications
+:PROPERTIES:
+:ID: org:01a2716d-5753-7132-a40a-d2b030485e50
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+Three fresh Astra journal-style reads found no remaining proof
+blocker after revisions. The first required independence of
+conditional labels in the full-trust example, now paired with a
+correlated counterexample. It also checked both regret products.
+The second verified syndrome splitting, projected lower bounds,
+loss reversal and the mixture envelope conditional on the
+imported geometry. Clarified one-loss safety and both temperature
+limits. The third checked the least-covered center and sequential
+proof. Specified the full draw history and evaluation condition.
+The simple global nine-pair floor was added after review by
+counting distinct nonzero columns. No priority or measured
+performance conclusion. See each report's mystery ledger.
+These comparisons directly answer the task, with no separate
+incidental discovery.

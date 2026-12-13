@@ -60,24 +60,11 @@ it, independent acceptance requirements and controls for Opus.
 :ID: org:01a270cb-0da3-737a-bde5-a24c5633af6b
 :ADDED: [2026-12-13 Sun 12:04]
 :END:
-Read [[file:discovery.org][where to search]] and [[file:probes.org][how to audit a probe order]].
-[[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the assessment for Opus.
-1. Remove impossible groups by rule propagation before scoring.
-2. For expensive survivors, predict which small probes expose
-   a useful distinction. Compare direct counts and full hashing.
-3. Use localized failures to suggest guarded reductions. Retain
-   alternative representations. Check every proposed rule on
-   its declared region and transitions before applying it.
-4. Charge discovery, checking and expansion through first net
-   saving. No measured performance or novelty claim.
+Use [[file:discovery.org][exact propagation]] before [[file:probes.org][ranking probes]]. Verify each proposed
+rule over its region and transitions. Charge discovery, validation
+and expansion through the first net saving.
 
-Two cold Astra reads accepted with minor clarifications. The
-first traced both fixtures against the source. Clarified the
-redundant conflict and common signature requirement. The second
-checked the coverage argument and sampled greedy guarantee.
-Included its tighter recurrence sum and joint error conditions.
-Both mystery ledgers are in the reports. No incidental lead
-outside the requested search.
+[[file:report--details.org::*Probe order and independent reviews][Probe order and independent reviews]].
 
 * Related cards
 :PROPERTIES:

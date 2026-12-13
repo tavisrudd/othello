@@ -1,0 +1,44 @@
+#+title: C1544 · Supporting details and decisions
+
+[[file:index.org][C1544 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Repair comparison and original test criteria
+:PROPERTIES:
+:ID: org:01a2716d-5760-737a-b0d5-1769cdb820dc
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+Check the syndrome projection bound against coding and local
+repair literature. First attempt to close the two-replacement
+interval [28,72] with physical halves and one-loss safety.
+Preserve a checked incumbent and lower bound after each split.
+Test the four-loss reversal. Compare with direct enumeration.
+Deliver the sharpest justified interval, a small proof trace
+and the cost of checking it. Keep the unrestricted floor of nine
+separate. Stop if structure costs more than brute force and
+retain the one-change result as a diagnostic.
+
+* Repair proof and review decisions
+:PROPERTIES:
+:ID: org:01a2716d-5760-737a-b0d5-176803a93ed2
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+[[file:two.org][Exact two-replacement optimum and proof]] · From 153 losing
+pairs to 72 to 34 at fixed forty readings. The proof excludes
+33 by parity. One previously good pair is sacrificed. Show the
+same slot law, and distinguish the unrestricted floor of nine.
+For the displayed lists the common information increases from
+two to seven to thirteen bits, while the required public message
+shrinks from four to three to two. Link [[file:../C1537/index.org][the agreement comparison]]
+and [[file:../C1549/index.org][Evolve discovery]] when choosing demonstrations.
+
+A fresh Astra journal-style review confirmed the witness,
+lower bound cases, total variation threshold and four-loss
+reversal. Clarified the constant cut and unordered enumeration.
+The communications table applies the reviewed C1535 argument
+to the verified multiplicities. See the proof for mystery
+ledger, source comparison and checking cost. No run or priority
+claim. These consequences answer the linked programme directly.

@@ -1,0 +1,39 @@
+#+title: C1476 · Supporting details and decisions
+
+[[file:index.org][C1476 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Portfolio and Ergodis checks for review
+:PROPERTIES:
+:ID: org:01a2716d-5722-7432-99a6-dac0da51484a
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+1. Review open cards across lanes, new and pending papers, then the
+   existing catalogue. Include C1472–C1475. Rank concrete transfers
+   against current priorities. Show hypotheses, missing steps, affected
+   claims and smallest decisive tests. Separate genuine applications
+   from analogies, overlap risks and unsupported claims.
+2. After the portfolio report, give Ergodis a separate assessment.
+   Read its own current docs, benchmarks, architecture and relevant cards.
+   Test the tensor cost functional, arithmetic comparison, proof enumeration
+   and compactness against actual use cases. Identify actionable kernels,
+   prerequisites, falsifiable benchmarks and limits. Keep private details local.
+3. Link both reports here. Recommend the highest-value next actions
+   without changing scope, making new cards or altering release order.
+
+Tavis added [[https://arxiv.org/abs/2611.34924v4][Venkatesa Chandrasekaran, An algebraic quantization of gravity from the null cone, v4]]
+to both passes. Check the order of limits, state counts at finite resolution
+and the assumptions behind gluing separately from the Maxwell claim.
+
+[[file:2026-12-12-portfolio.org][Portfolio triage and deductions for independent review]] · C1430 cusp calculation,
+C1472 bounded-prime test and the joint density prediction.
+
+[[file:2026-12-12-ergodis.org][Ergodis review and tests]] · C1472 full-image argument, grouped prime
+selection, certificate size, tensor costs and proof search. Private
+recommendations only. Both reports await parent review.
+
+[[file:full-image-check.org][Independent full-image test]] at =73e8b3283= confirms the reduction
+under full projective image and gives a counterexample to removing
+that condition. Keep this extension separate from C1472 v0.1.0.

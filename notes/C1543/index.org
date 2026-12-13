@@ -83,19 +83,8 @@ architecture. No code or public changes requested.
 - [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]] · [[file:coverage.org][Search misses]] and [[file:learning.org][unreliable predictions]].
 - [[file:landscape.org][Equilibrium sampling]] stays exploratory until constants are priced.
 
-Three fresh Astra journal-style reads found no remaining proof
-blocker after revisions. The first required independence of
-conditional labels in the full-trust example, now paired with a
-correlated counterexample. It also checked both regret products.
-The second verified syndrome splitting, projected lower bounds,
-loss reversal and the mixture envelope conditional on the
-imported geometry. Clarified one-loss safety and both temperature
-limits. The third checked the least-covered center and sequential
-proof. Specified the full draw history and evaluation condition.
-The simple global nine-pair floor was added after review by
-counting distinct nonzero columns. No priority or measured
-performance conclusion. See each report's mystery ledger.
-These comparisons directly answer the task, with no separate
-incidental discovery.
+The nine-pair floor was added after review. No priority or timing claim.
+
+[[file:report--details.org::*Independent proof reviews and qualifications][Independent proof reviews and qualifications]].
 
 See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

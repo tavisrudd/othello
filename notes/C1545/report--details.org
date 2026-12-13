@@ -1,0 +1,31 @@
+#+title: C1545 · Supporting details and decisions
+
+[[file:index.org][C1545 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Validation controls and review decisions
+:PROPERTIES:
+:ID: org:01a2716d-576d-7066-815f-28342fe921e6
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+Use [[file:weighted.org::*Stop at a decision threshold instead of proving optimality][the integer cutoff]] as the first Opus control. For binary
+scenarios the exact common-rival numerator for a fixed bet is
+one weighted optimum. The worked threshold can pass before
+proof of optimality. [[file:controls.org][Delayed replies]] give both a simpler
+winning comparator and a severe selection failure. [[file:mixture.org][Combining scales]]
+supports inspection before choosing a statistical scale from
+a protected bank. [[file:sources.org][Four positive source comparisons]] separate
+established paired validation, inexact optimization and asymptotic
+stopping from the finite-time claim. Use the unweighted benchmark
+there for unequal block sizes. No priority determination.
+
+Two cold Astra journal-style reads checked the weighted proof,
+controls and joint test. Added the equal-information held-ticket
+comparison, binary block qualification and explicit transfer
+scope. A directed recheck passed the integer cutoff and held
+threshold. Added a strict common-rival gain for two bets.
+See the individual mystery ledgers. No incidental discovery
+outside scope. [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] has the controls. Weighted solver
+support, calibration and wall time remain product questions.

@@ -79,22 +79,8 @@ Retain the established validation route if it dominates.
 :ID: org:01a270de-4067-746d-b236-6ee681d56c9f
 :ADDED: [2026-12-13 Sun 12:25]
 :END:
-Use [[file:weighted.org::*Stop at a decision threshold instead of proving optimality][the integer cutoff]] as the first Opus control. For binary
-scenarios the exact common-rival numerator for a fixed bet is
-one weighted optimum. The worked threshold can pass before
-proof of optimality. [[file:controls.org][Delayed replies]] give both a simpler
-winning comparator and a severe selection failure. [[file:mixture.org][Combining scales]]
-supports inspection before choosing a statistical scale from
-a protected bank. [[file:sources.org][Four positive source comparisons]] separate
-established paired validation, inexact optimization and asymptotic
-stopping from the finite-time claim. Use the unweighted benchmark
-there for unequal block sizes. No priority determination.
+Use the [[file:weighted.org::*Stop at a decision threshold instead of proving optimality][binary integer cutoff]] first. Compare [[file:controls.org][delayed replies]],
+[[file:mixture.org][protected scale choices]] and [[file:sources.org][established benchmarks]].
+Solver support, calibration and wall time remain open.
 
-Two cold Astra journal-style reads checked the weighted proof,
-controls and joint test. Added the equal-information held-ticket
-comparison, binary block qualification and explicit transfer
-scope. A directed recheck passed the integer cutoff and held
-threshold. Added a strict common-rival gain for two bets.
-See the individual mystery ledgers. No incidental discovery
-outside scope. [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]] has the controls. Weighted solver
-support, calibration and wall time remain product questions.
+[[file:report--details.org::*Validation controls and review decisions][Validation controls and review decisions]].

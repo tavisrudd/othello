@@ -53,23 +53,10 @@ or release changes. Establish priority before any novelty claim.
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Two teams receive a forty-symbol word with at most two private
-erasures in total. Each knows at least 34 bits and pooling gives
-35. Only two bits are common even on a clean run. A reliable
-public checksum of four bits restores agreement on the entire word.
+Compare agreement, individual recovery and pooling for two receivers
+with private erasures. Check public masks and private receipts separately.
 
-Compare the low-weight span quotient with common information,
-distributed knowledge and zero-error side information. Check the
-square of the 12-cube literature before attempting the 15 versus
-16 alphabet question. That distinction cannot change the bit cost.
-Give an explicit chain of confusions and the XOR decoder. Repeat
-with public masks and with a private receipt instead of a public
-announcement. State which agreement guarantees fail.
-
-Deliver a priority table and a two-receiver example with the
-communication assumptions visible. Keep the application if the
-general quotient is already known. No dependency on solving a
-coloring problem.
+[[file:report--details.org::*Communication model and original test criteria][Communication model and original test criteria]].
 
 * Related work on sensing, knowledge and decisions
 :PROPERTIES:
@@ -101,28 +88,9 @@ witness to separate agreement, average recovery and dominance.
 :ID: org:01a270e5-122c-724d-8683-978747bdf679
 :ADDED: [2026-12-13 Sun 12:33]
 :END:
-Start with [[file:frontier.org][the complete 3 by 5 tradeoff]]. Allowing one
-public bit changes which two replacements to buy. Among designs
-attaining 14 common bits unaided, one public bit gets at most 25.
-Another design gives 13 and then 26. Two bits restore all 35
-on that second design. The encoding may be nonlinear. Partial
-scores count independent linear facts.
+One public bit changes which two replacements maximize agreement.
+Use the [[file:frontier.org][frontier]], [[file:agreement.org][XOR decoder]], [[file:repair.org][physical proof]] and [[file:sources.org][attribution table]].
+Keep [[file:../C1515/transport.org][C1515 transmission errors]] separate from sensor corruption.
+Public paper scope remains open.
 
-- [[file:agreement.org][Receiver example, ambiguity chain and XOR decoder]] · Includes
-  public masks, private receipts, exact message alphabets and
-  expected-length lower bounds for uniform words.
-- [[file:repair.org][Physical proof]] · Nineteen column types are possible. Every
-  design attaining nineteen has at least 38 bad pairs.
-- [[file:sources.org][Attribution table]] · Credit the general common-part and
-  graph principles. Best and Brouwer settle the older 15 or
-  16 question at 16. No novelty claim for those principles.
-- [[file:../C1515/transport.org][C1515 · a hidden transmission error]] · The same conflict
-  relation applies after clean acquisition. Keep the sensor
-  and transmission promises separate.
-
-Two fresh Astra journal-style reads accepted with minor edits.
-Applied the receipt quantifiers, exclusion of a duplicate or
-reinserted half, and the fixed alphabet convention. The second
-reader checked all interior maxima and the incompatibility.
-Mystery ledgers are in the reports. No separate incidental lead
-or performance verdict. Public paper scope remains undecided.
+[[file:report--details.org::*Physical tradeoff and review][Physical tradeoff and review]].

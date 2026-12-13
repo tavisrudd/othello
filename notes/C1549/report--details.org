@@ -1,0 +1,30 @@
+#+title: C1549 · Supporting details and decisions
+
+[[file:index.org][C1549 · scope and next decision]]
+
+These entries preserve the working record. Use the card for current scope.
+
+* Probe order and independent reviews
+:PROPERTIES:
+:ID: org:01a2716d-5779-7540-8914-061b26b9b3ab
+:ADDED: [2026-12-13 Sun 15:02]
+:END:
+
+Read [[file:discovery.org][where to search]] and [[file:probes.org][how to audit a probe order]].
+[[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the assessment for Opus.
+1. Remove impossible groups by rule propagation before scoring.
+2. For expensive survivors, predict which small probes expose
+   a useful distinction. Compare direct counts and full hashing.
+3. Use localized failures to suggest guarded reductions. Retain
+   alternative representations. Check every proposed rule on
+   its declared region and transitions before applying it.
+4. Charge discovery, checking and expansion through first net
+   saving. No measured performance or novelty claim.
+
+Two cold Astra reads accepted with minor clarifications. The
+first traced both fixtures against the source. Clarified the
+redundant conflict and common signature requirement. The second
+checked the coverage argument and sampled greedy guarantee.
+Included its tighter recurrence sum and joint error conditions.
+Both mystery ledgers are in the reports. No incidental lead
+outside the requested search.
