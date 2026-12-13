@@ -1,0 +1,186 @@
+#+title: C1514 · surviving-block-loss · Proof ledger and editorial decisions
+#+date: 2026-12-13
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a271c4-3472-70b5-b34b-06e8d7b44ead
+:ADDED: [2026-12-13 Sun 16:36]
+:END:
+
+[[file:charter.org][Author approval]] completes the sixth preparation item in the
+[[file:../C1503/brief.org][inherited brief]]. All six satisfied. The paper addresses
+parameterized algorithms. Verified rows, one identified loss,
+nonnegative prices. Baseline assembled article 5dfdf13a2,
+revision 1d6e2b8a8, [[file:../../papers/surviving-block-loss/main.pdf][expanded article]] 7e4821607, final 429cedb18.
+Revisions are frozen in Git. No executable, finite search or
+formal terminal is needed for any theorem. No priority assertion.
+The [[file:../C1503/comparison.org][literature record]] has three partial reads with exact versions,
+hashes and locators. Use Bentert et al. Theorem 1 for the
+cardinality question, Kundu et al. Theorem 2 and Corollary 1 for
+the weighted singleton comparison and Fomin et al. Theorem 3 for
+the compression method. The article proves the needed reduction.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a271c4-3472-70b5-b34b-06e789af41a1
+:ADDED: [2026-12-13 Sun 16:36]
+:END:
+
+- thm:algorithm · [[file:algorithm.org][Terra's audit]] and [[file:../../papers/surviving-block-loss/selection.tex][selection proof]].
+  Enumerate the intersection and a quotient map, checking the
+  remaining sum. At fixed cut and row count, wedge against any
+  successful suffix. A nonzero value must survive on a retained
+  product of no greater cost. Charge the full price even for an
+  empty row update. Merge two cost streams per layer. Dense pivots
+  require additional field entries. The result counts operations
+  after reduction, with separate integer costs. Use the rank-one
+  counterexample to test cost-filtered replay.
+- lem:path and lem:partial · [[file:../../papers/surviving-block-loss/paths.tex][Path equivalence]] certifies
+  redundancy. Full rank is independent. Surjectivity requires
+  every direction within each block. Partial sums imply an upper
+  bound in every order.
+- thm:width and lem:support · The normalized affine slice forbids
+  every extension. Removing less than its weight preserves span.
+  [[file:../../papers/surviving-block-loss/bound.tex][Shared-point count]] uses minimality only for full surviving
+  blocks. Shrinking costs a strict discount. cor:integer packs
+  dimensions by increasing increments and excludes ternary rank 19.
+- prop:transport and thm:sharp · [[file:../../papers/surviving-block-loss/extremal.tex][Local maps and examples]].
+  The binary exception needs three coplanar kernel lines, all
+  three coordinates of equal dimension. The prefix and suffix
+  argument excludes width one on the doubled binary projective
+  line. Four hyperplanes handle the analogous grouped exception
+  through the central cut. Padding projects to zero steps. These
+  are lower bounds on this certificate alone.
+- cor:equality and prop:paired-threshold · [[file:equality.org][Equality proof and cross-check]].
+  Matched pairs in a binary four-space attain rank eight. Partition
+  by extension-field lines to repeat the construction. At width
+  four in the ternary field the same pencil gives rank twenty.
+
+* Fresh reads and changes
+:PROPERTIES:
+:ID: org:01a271c4-3472-70b5-b34b-06e6f15b33b7
+:ADDED: [2026-12-13 Sun 16:36]
+:END:
+
+Separate Astra cold reports on the assembled article at 5dfdf13a2
+preceded calibration with the charter, brief, comparisons, algorithm
+and controls. Both read all inputs and the README. The mathematical
+reader read all PDF text, the literary reader inspected all pages
+at reduced scale. Neither independently reviewed the cited originals.
+Both recovered the intended audience, priced whole-block question,
+algorithm first, finite-field scope and distinct extremal result.
+
+- Mathematical · No proof changes requested. The referee checked
+  both binary exceptions, the threshold count, output and replay.
+  M1 minor, missing semantic label on the binary threshold. Added
+  prop:paired-threshold. M2 calibration, explicit shared domain for
+  the comparison. Added singleton blocks to the one-failure sentence.
+- Literary · Minor revision. Scores for structure, spine, clarity,
+  elegance, precision, surprise, rhythm and economy were 9, 8, 8,
+  9, 8, 9, 8, 9 out of ten. L1 substantive, partial sums could
+  suggest equality of path width and relation count. Distinguished
+  local search from existence after lem:partial and pointed to the
+  binary counterexample. L2 minor, previewed matching of local maps
+  before prop:transport. L3 and calibration agreed with M1 and M2.
+  Kept the opening regrouping, suffix-dependent replacement, prices
+  1, 1, 4 and the ternary threshold check.
+- Visual · Fresh Astra read 45fc048ce independently before comparison
+  with the manuscript. Minor revision. The rack swap and prefix
+  obstruction worked. V1 substantive, plate 10 composed maps through
+  a lost kernel. Changed arrows to addition and equality and named
+  the injective map on the original domain. V2–3 minor, named cut
+  dimensions on plate 7 and deterministic search on plate 8.
+  [[file:visual.org][Source, checks and disposition]] at 723933d23. Verified the new sum,
+  the injectivity test and the unchanged labels.
+
+* Style and release checks
+:PROPERTIES:
+:ID: org:01a271c4-3472-70b5-b34b-06e5b9712873
+:ADDED: [2026-12-13 Sun 16:36]
+:END:
+
+- General title, author, month and abstract. Audience and principal
+  claim on page one. Two jobs for the state on page two. The
+  harder backward implication follows optimization, so a reader
+  can stop after the algorithm. The examples test concrete failure
+  modes. All numbered environments have stable labels. No process
+  language or manuscript figures. No changes to the mandatory blocks.
+- Same prose estimate across all body TeX files, removing math and
+  simple commands and omitting references and disclosure. 4344 to
+  4388 to 4577 to 4590 words. Total growth 5.66%. The extra 189 words
+  in the second revision replace a short lead with a new necessary
+  and sufficient equality proof. Checked for duplication. The
+  construction alone gives no necessity argument. Keep the longer
+  independent projection check private. No deleted evidence or
+  relocated claims. Reviewed before and after page overviews and
+  checked text bounds. Page eleven holds the three references.
+- Standard disclosure byte match with balanced-trace-decoding and
+  normalized text match on both surfaces with sym5-griffiths-density.
+  License, author, metadata, abstract, README and citation matched.
+  Guide build reproduced all images. Color and grayscale checked.
+  Firefox at 1120 and 390 px passed all 14 jumps and returns open
+  and closed. All images loaded and aligned. Accordion check passed.
+  Summary check passed with 64 manuscripts, 60 repositories and
+  nine areas. Inspected the new map node and shared-cost edge.
+- The GitHub destination returned 404. Zenodo repository query
+  metadata.related_identifiers.identifier:*surviving-block-loss*
+  returned zero records on 13 December. Leave badges pending.
+  The summary mirror at 1326248 matches the three catalogue files
+  at 885480d3f. Check public links when Tavis creates the repository.
+
+* Final review and first export · 429cedb18
+:PROPERTIES:
+:ID: org:01a271c5-1201-7200-9383-d702f03ddbb6
+:ADDED: [2026-12-13 Sun 16:37]
+:END:
+
+Fresh Astra mathematical report on the full assembly at 7e4821607
+found no required changes. The referee verified the equality
+argument, including zero restricted blocks and strict gap at
+least 1/(2b), the paired examples and all three cited theorem
+statements against the cached versions in the comparison record.
+The separate paired Astra literary report preferred 7e4821607
+over 5dfdf13a2. Continuity rose from seven to nine. Economy
+fell from nine to eight. Keep the converse, which explains why
+the example must take this form. Accepted three minor suggestions
+at 429cedb18. State that the three remaining rows span, name
+the minimum relation count after lem:partial and point back to
+the averaging argument. Checked the revised statements and page
+breaks. No theorem changes or unresolved review issues.
+
+- [X] Approved charter and checklist, cold reads, calibrated
+  responses, new mathematical read and independent comparison.
+- [X] Final article rebuild and guide checks. Standard disclosure
+  and protected text checked again before export.
+- [X] Plan and audit at 429cedb18 returned zero findings. Allow
+  32 files. Seven TeX files at root, PDF, README, license, metadata,
+  Makefile and two flake files. Guide source, PDF, Makefile and
+  fifteen images. Registry identity only. No Lean or certificate
+  claim. Release and DOI assignment remain with Tavis.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a271c5-1201-7200-9383-d701c4afe975
+:ADDED: [2026-12-13 Sun 16:37]
+:END:
+
+- Settled · Does a common intersection minimize rank? At binary
+  width four the common-line construction uses rank ten. Matching
+  the lines in three planes needs only eight. Saturation of both
+  addition kernels forces pairing. The partition explains why
+  exact equality for binary two-spaces requires width divisible
+  by four. See [[file:equality.org][the converse and independent check]].
+- Open · For general block size the worst cap still has at most
+  one dimension of uncertainty. Equality requires a partition.
+  Divisibility alone has no sufficiency proof here. At a rounded
+  threshold the inequalities admit slack and the kernel argument
+  may fail. Test the first such ranks before proposing a general
+  classification. No universal algorithmic lower bound follows.
+- Settled · The original layout confounds price and failure effects.
+  The [[file:controls.org][regrouping control]] separates them. For Opus compare with the
+  direct decomposition and hand minima, then time optimization,
+  rank witness and full price replay separately. Flat packed binary
+  rows and batched elimination are candidates for measurement.
+  No speed claim. No implementation in this work.
+- Reviewed the main discovery track. These were directed questions.
+  No unrelated observation to append.

@@ -26,7 +26,7 @@
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Which checkpoint fragments should a training service fetch to survive any single rack failure?
+Which minimum-cost family still spans after losing a whole purchased subspace?
 
 [[file:../C1503/brief.org][Editorial brief]] · [[file:../C1503/index.org][C1503 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1604/index.org][Ergodis C1604]].
 
@@ -38,7 +38,7 @@ Which checkpoint fragments should a training service fetch to survive any single
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Private work in notes/C1514/. Target =surviving-block-loss=. Carry forward the linked decisions. Confirm the approved scope in the editorial record before drafting under papers/surviving-block-loss/. Opus owns implementation and timing.
+[[file:../../papers/surviving-block-loss/main.pdf][surviving-block-loss]] · [[file:../../papers/surviving-block-loss/visual_proof/width.pdf][Visual guide]] · [[file:review.org][Claim ledger, reviews and export]].
 
 * TODO Develop surviving-block-loss for shared failures
 :PROPERTIES:
@@ -46,9 +46,8 @@ Private work in notes/C1514/. Target =surviving-block-loss=. Carry forward the l
 :ADDED: [2026-12-13 Sun 07:31]
 :END:
 
-Charge each rack once. Show a rank witness and a cheaper plan that fails. Check exact cost replay, the sharp singleton cap and the one-dimension gap for grouped widths. Assume verified rows.
-
-Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
+[[file:algorithm.org][Optimizer audit]] · [[file:equality.org][Equality cases]] · [[file:visual.org][Plate checks]] · [[file:controls.org][Rack swap and direct controls for Opus]].
+Opus owns implementation and timings. Tavis owns release.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge shared purchases once and include the optimizer cost. Compare the rank witness with exhaustive search on small inputs.
 
