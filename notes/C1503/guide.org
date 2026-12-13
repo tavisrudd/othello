@@ -1,0 +1,66 @@
+#+title: C1503 · How much must cross the cut?
+#+date: 2026-12-13
+
+* Private plan
+:PROPERTIES:
+:ID: org:01a26eee-49cc-7564-a92a-3850dbdf130b
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+Secondary White Atlas guide for the [[file:width.org][sharp singleton width theorem]]
+and [[file:path.org][one-loss path]], sources at b6e443974. Tavis Rudd, December 2026.
+Provisional research title /Selecting Row Blocks That Survive One
+Loss/. No manuscript, public landing page or approved charter
+presumed. Keep the private status in the cover description and
+every footer. No public links.
+
+For a reader of linear codes or matroid algorithms, the question is
+what the path must remember if a whole paid group can disappear.
+Demonstrate a cut and a rank witness before specializing to
+one-dimensional groups. The decisive move is to project from a
+missing point. It removes a direction for every dimension lost
+without reducing the minimum avoiding codimension. The six-row
+example separates that bound from a naive parity argument.
+
+* Sequence and evidence
+:PROPERTIES:
+:ID: org:01a26eee-49cc-7564-a92a-384fee1b3a79
+:ADDED: [2026-12-13 Sun 03:23]
+:END:
+
+1. Three rank-two rows over seven. Compute the relation and read
+   its partial sums. How does one check the effect of each possible
+   deletion without enumerating losses? Path, Known inputs.
+2. Two neighboring cuts. Use the three equal sums to absorb a
+   block. Reverse the implication using left and right spans.
+   What else must selection retain? Path, A path of subspaces.
+3. A cheaper independent prefix may block completion. Retain
+   independent exterior products at each cut and count labels.
+   Use simultaneous relations to obtain narrow paths. How narrow
+   for one-dimensional blocks? Path, Preserve the possibility
+   of full rank and A small solution with narrow cuts.
+4. Pair six binary rows. Read support and cut dimensions directly
+   from the two relation rows. Can every narrow path be stitched
+   back into relations? Width, From a path to simultaneous relations.
+5. Glue adjacent surjections. For singletons, a graph in the
+   equal-cut case replaces the general common-complement argument.
+   Why might width one fail to give one relation? Width, The local
+   problem and Joining the transitions.
+6. Switch to relation columns. Show why minimality forces a parallel
+   mate and why a simultaneous family is an avoiding space in dual
+   coordinates. Width, The projective obstruction.
+7. Project six represented points in a binary plane from the
+   missing seventh. Count the loss and prove the general bound.
+   Can the resulting rank threshold be attained? Width, (2).
+8. Double every point of a projective space. Realize those columns
+   with a quotient, then pad by forced pairs. Which case still
+   permits a saving? Width, Equality for every rank and every order.
+9. Track the first and last unsummed step of a width-one binary
+   path. The intervals cross in the wrong order. Conclude the
+   sharp rank cap. Width, (1) and its binary boundary proof.
+
+Use the typography and page grid of skewness-k3 with the geometric
+incidence style of the Clebsch exemplar. The guide explains the
+selection principle but leaves transition counts and storage in
+the private notes. Claims concern known rows and the path certificate.
+No prime search, empirical evidence or general runtime lower bound.
