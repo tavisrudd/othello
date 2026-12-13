@@ -1,0 +1,558 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={What Can a Collision Hide?},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to Finite Measurements of a Tied Softmax Mean}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private proof guide / Tied attention}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\leftkey}[2]{\fill[blue] (#1,#2) circle (3pt);}
+\newcommand{\rightkey}[2]{\draw[red,line width=1.05pt,fill=white] (#1,#2) ++(0,.14)--++(.14,-.14)--++(-.14,-.14)--++(-.14,.14)--cycle;}
+\newcommand{\expect}{\mathbb E}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / TIED ATTENTION}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}What can a\\collision hide?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{30pt}
+{\sizeat{13}{16}Finite Measurements of a\\Tied Softmax Mean\par}
+\vspace{10pt}
+\mono{Tavis Rudd / December 2026}
+\vspace{24pt}
+
+{\sizeat{13}{16}Halve the spacing between keys. How many\\more noisy replies will you need?\par}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \x/\val in {1/{-2},3.5/{-1},6/0,8.5/1,11/2}{
+  \draw[quiet,line width=1pt] (\x,.6)--(\x,6.8);
+  \node at (\x,3.49) {$\val$};
+  \foreach \y in {2.91,4.07} \draw[secondary] (\x,\y-.11)--(\x,\y+.11);}
+ \foreach \y in {2.91,4.07} \draw[secondary] (.37,\y)--(11.63,\y);
+ \foreach \x/\y in {3.5/4.75,3.5/5.53,11/4.75} \fill[blue] (\x,\y) circle (5.7pt);
+ \foreach \x/\y in {1/2.23,8.5/2.23,8.5/1.45}
+   \draw[red,line width=1.5pt,fill=white] (\x,\y) ++(0,.25)--++(.25,-.25)--++(-.25,-.25)--++(-.25,.25)--cycle;
+ \draw[gold,dashed,line width=1pt] (6,.54)--(6,3.16) (6,3.83)--(6,6.39);
+ \node[gold,above] at (6,6.46) {same mean};
+ \node[blue,anchor=west] at (.49,5.86) {one cache};
+ \node[red,anchor=east] at (11.73,1.02) {its reflection};
+\end{tikzpicture}\par}\vspace{12pt}
+\captionline{\argumentlabel{exact example} Each mark is one key of
+mass $1/3$. Locations are in units of the spacing $\delta>0$. The two
+triples have mean zero and the same mean square. Which measurement
+will separate them?}
+\end{minipage}
+\vfill\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE MEASUREMENT}{Which query separates the triples?}
+{A cache is a list of keys. In tied attention each key also supplies its value. A query changes the weights in the average.}
+\begin{panel}
+\sub{Tilt the weights}{exact example}
+For a scalar key $X$ drawn from the cache, put
+$Z(q)=\expect e^{qX}$. The reply is
+$A(q)=(\log Z)'(q)=\expect[Xe^{qX}]/Z(q)$.
+Take the triple $(-1,-1,2)\delta$ with equal weights.
+\begin{fig}
+ \foreach \y/\lab in {4.52/0,2.06/1}{
+  \node[anchor=east] at (1.57,\y) {$q=\lab$};
+  \draw[secondary] (2.03,\y)--(11.47,\y);
+  \foreach \x/\val in {2.81/{-1},5.45/0,8.09/1,10.73/2}{
+   \draw[secondary] (\x,\y-.10)--(\x,\y+.10);
+   \node[below] at (\x,\y-.61) {$\val$};}}
+ \draw[quiet,line width=1pt] (5.45,2.34)--(5.45,3.32);
+ \foreach \x/\y in {2.81/4.86,2.81/4.18,10.73/4.52}
+  \fill[blue] (\x,\y) circle (.245);
+ \foreach \y in {2.4,1.72} \fill[blue] (2.81,\y) circle ({.245*exp(-.1)});
+ \fill[blue] (10.73,2.06) circle ({.245*exp(.2)});
+ \pgfmathsetmacro{\meanx}{5.45+2.64*2*(exp(.6)-1)/(2+exp(.6))}
+ \foreach \x/\y in {5.45/4.52,\meanx/2.06}{
+  \draw[gold,line width=1.5pt] (\x,\y-.27)--(\x,\y+.27);
+  \node[above,anchor=south west,gold] at (\x,\y+.12) {reply};}
+ \node[secondary] at (6.43,.28) {key in units of $\delta$};
+\end{fig}
+\captionline{Here $\delta=1/5$. Circle area is proportional to
+$e^{qX}$ with one scale for both rows. The vertical stroke marks
+the weighted mean. The larger key gains influence.}
+\vspace{9pt}
+
+For vector keys replace $qX$ by $q\cdot X$ and the derivative by
+the gradient. Tying matters. With constant values every query
+would return the same constant whatever the keys.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the first mismatch}{local argument}
+Both triples return zero at $q=0$. Compare their moments with
+those of three keys at the origin. Each column averages the
+indicated power of $U=X/\delta$.
+\begin{fig}
+ \foreach \x/\lab in {5.43/U,7.83/{U^2},10.23/{U^3}}
+  \node at (\x,4.96) {$\expect \lab$};
+ \draw[secondary!45] (.27,4.51)--(11.56,4.51);
+ \foreach \y/\lab/\v/\w/\clr in {3.8/{-1,-1,2}/2/2/blue,2.48/{-2,1,1}/2/{-2}/red,1.16/{0,0,0}/0/0/ink}{
+  \node[anchor=west,\clr] at (1.26,\y) {$(\lab)$};
+  \node at (5.43,\y) {$0$};
+  \node at (7.83,\y) {$\v$};
+  \node at (10.23,\y) {$\w$};}
+ \leftkey{.65}{3.8}\rightkey{.65}{2.48}
+ \draw[gold,line width=1pt] (7.27,2.03) rectangle (8.39,4.25);
+ \draw[red,line width=1pt] (9.6,2.03) rectangle (10.86,4.25);
+ \node[gold] at (7.83,.34) {agree};
+ \node[red] at (10.23,.34) {split};
+\end{fig}
+\captionline{The colored outlines compare the top two rows. Their
+first difference is cubic. Either row differs from the origin in
+the second column of moments.}
+\vspace{9pt}
+
+For these zero-mean lists expand $\log Z$ and differentiate.
+For fixed bounded $q$ the first two terms are
+\[
+ A(q)=q\delta^2\expect U^2+\tfrac12 q^2\delta^3\expect U^3+O(\delta^4).
+\]
+\end{panel}
+\takeaway{At a fixed nonzero query, the gap from zero starts at $2q\delta^2$. The two reflected replies differ first by $2q^2\delta^3$.}
+
+\plate{2}{FREE MASSES}{How far can a small signal move the keys?}
+{Let the two caches choose their masses. Put a chip of mass $1/16$ at each marked site in each row. The horizontal unit is $\delta$.}
+\begin{panel}
+\sub{Match the chips in sorted order}{visual proof}
+Circles form one law and diamonds the other. Match each chip to
+its partner in the same row. How many moves cross each gap?
+\begin{fig}
+ \foreach \j in {0,...,5}{
+  \draw[secondary!25] ({1.25+1.91*\j},.44)--++(0,4.3);
+  \node[below] at ({1.25+1.91*\j},.44) {$\j$};}
+ \foreach \l/\r/\a/\b in {0/1/1/1,2/1/2/5,2/3/6/11,4/3/12/15,4/5/16/16}{
+  \foreach \i in {\a,...,\b}{
+   \pgfmathsetmacro{\ly}{4.59-.257*(\i-1)}
+   \pgfmathsetmacro{\lx}{1.25+1.91*\l}
+   \pgfmathsetmacro{\rx}{1.25+1.91*\r}
+   \draw[secondary,line width=.65pt] (\lx,\ly)--(\rx,\ly);
+   \fill[blue] (\lx,\ly) circle (2.1pt);
+   \draw[red,fill=white,line width=.85pt] (\rx,\ly) ++(0,.095)--++(.095,-.095)--++(-.095,-.095)--++(-.095,.095)--cycle;}}
+ \foreach \x/\v in {2.205/1,4.115/4,6.025/6,7.935/4,9.845/1}
+   \node[gold] at (\x,5.08) {$\v$};
+\end{fig}
+\captionline{Read down each shape's columns. At $0,2,4$ the law
+has $1,10,5$ chips. At $1,3,5$ the other law has $5,10,1$.
+The top numbers count moves across the five gaps.}
+\vspace{8pt}
+
+Every pair costs at least $\delta$ per unit mass because the two
+supports alternate. This matching attains that lower bound for
+every chip. The minimum mean transport distance is $W_1=\delta$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Subtract the two partition sums}{local argument}
+Set $z=e^{q\delta}$. Each chip at site $j$ contributes $z^j/16$
+to its own partition sum. Subtract diamonds from circles.
+\begin{fig}
+ \draw[secondary] (.48,2.69)--(11.53,2.69);
+ \foreach \j/\v in {0/1,1/-5,2/10,3/-10,4/5,5/-1}{
+  \pgfmathsetmacro{\bx}{1.25+1.91*\j}
+  \pgfmathsetmacro{\by}{2.69+.17*\v}
+  \ifnum\v>0
+   \draw[blue,line width=1.2pt] (\bx,2.69)--(\bx,\by);
+   \leftkey{\bx}{\by}
+   \node[blue,above] at (\bx,\by+.12) {$+\v$};
+  \else
+   \draw[red,line width=1.2pt] (\bx,2.69)--(\bx,\by);
+   \rightkey{\bx}{\by}
+   \node[red,below] at (\bx,\by-.12) {$\v$};
+  \fi}
+ \node[secondary,anchor=west] at (6.66,5.03) {signed chip counts};
+ \node[secondary,anchor=west] at (.54,.47) {powers $0$ through $5$};
+\end{fig}
+\captionline{The six signed counts are the coefficients of
+$(1-z)^5$. Thus $Z_{\rm circle}-Z_{\rm diamond}=(1-e^{q\delta})^5/16$.
+Four lower powers of $\delta$ have disappeared.}
+\vspace{8pt}
+
+Both sums tend to one. The log difference starts with
+$-q^5\delta^5/16$. Differentiating in $q$ gives the reply gap
+$-5q^4\delta^5/16+O(\delta^6)$ for bounded queries.
+\end{panel}
+\takeaway{The whole mass moves one step. A fixed nonzero query sees that step only at fifth order.}
+
+\plate{3}{FINITE MEASUREMENTS}{Keep the difference before the keys collide}
+{At the collision both replies become identical. Divide their difference by the moment distance first. What survives?}
+\begin{panel}
+\sub{The fifth coefficient survives}{exact example}
+For the free masses on plate 2 the first four moment differences are exactly zero.
+The fifth is $-5!\delta^5/16$, by taking five derivatives of the
+partition difference at zero. Hence the moment distance is
+$\Delta=5!\delta^5/16$.
+\begin{fig}
+ \draw[axis] (.5,4.77)--(11.43,4.77) node[right] {$q$};
+ \draw[secondary!55] (6,1.09)--(6,4.77);
+ \foreach \x/\v in {1/{-1},3.5/{-1/2},6/{0},8.5/{1/2},11/{1}}{
+  \draw[secondary] (\x,4.69)--(\x,4.86);
+  \node[above] at (\x,4.88) {$\v$};}
+ \draw[solidline,domain=-1:1,samples=121,variable=\t]
+  plot ({6+5*\t},{4.77-3.68*\t*\t*\t*\t});
+ \foreach \x/\y in {1/1.09,3.5/4.54,6/4.77,8.5/4.54,11/1.09}
+   \fill[blue] (\x,\y) circle (2.35pt);
+ \draw[secondary,densely dotted] (1,1.09)--(11,1.09);
+ \node[blue] at (4.21,2.85) {$-q^4/24$};
+ \node[secondary,below] at (6,1.02) {$-1/24$};
+\end{fig}
+\captionline{The curve is the limit of the reply difference divided
+by $\Delta$. Dividing the partition difference by $\delta^5$ gives
+$-q^5/16$ in the limit. Its derivative, scaled by $16/5!$, gives
+this curve. Four of five sites see a nonzero limit.}
+\vspace{8pt}
+
+For keys in a fixed closed ball take the Euclidean distance $\Delta$ between all raw
+moments of degrees 1 through $m$. For $n$ equally weighted slots use $m=n$.
+For a probability supported on at most $n$ points with free masses
+use $m=2n-1$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Make a finite list see every pair}{local argument}
+For two variables and $m=3$, read the nodes by total degree.
+At each new node, one more coefficient becomes visible. Use the
+basis $\binom{x}{i}\binom{y}{j}$, indexed by $i+j\le2$.
+\begin{fig}
+ \foreach \x/\y/\v in {1.1/.91/{0,0},1.1/2.68/{0,1},1.1/4.45/{0,2},2.98/.91/{1,0},2.98/2.68/{1,1},4.86/.91/{2,0}}{
+  \fill[blue] (\x,\y) circle (2.5pt);
+  \node[above] at (\x,\y+.08) {$(\v)$};}
+ \draw[gold,->] (1.29,2.37)--(2.43,1.23);
+ \draw[gold,->] (1.29,4.13)--(2.43,3.0);
+ \draw[gold,->] (3.17,2.37)--(4.31,1.23);
+ \node[secondary] at (2.93,.23) {node indices};
+ \foreach \i/\lab in {0/{00},1/{01},2/{10},3/{02},4/{11},5/{20}}{
+  \node[secondary] at (7.29+.74*\i,5.03) {$\lab$};
+  \node[secondary] at (6.46,4.34-.69*\i) {$\lab$};
+  \fill[blue!9] (6.96+.74*\i,4.03-.69*\i) rectangle ++(.66,.62);
+  \node[blue] at (7.29+.74*\i,4.34-.69*\i) {$1$};}
+ \foreach \i/\j/\v in {1/0/1,2/0/1,3/0/1,3/1/2,4/0/1,4/1/1,4/2/1,5/0/1,5/2/2}
+   \node at (7.29+.74*\j,4.34-.69*\i) {$\v$};
+ \node[secondary] at (9.53,.23) {blanks are zero};
+\end{fig}
+\captionline{Rows are nodes, columns are basis functions. Subtract
+the earlier columns in turn. Each diagonal entry is one, so a
+quadratic vanishing on all six nodes has every coefficient zero.}
+\vspace{8pt}
+
+Every limit of the moment difference divided by $\Delta$ still
+has norm one. If its first nonzero degree is $h$, proof A gives
+a term of degree $h-1$ in the limiting reply difference divided
+by $\Delta$. Proofs A--B use compactness to make
+the comparison uniform. Take $\varepsilon$ times the nonnegative
+integer nodes of total degree at most $m-1$. The polynomial signal
+is at least $c\varepsilon^{m-1}$ and the remainder at most $C\varepsilon^m$.
+\end{panel}
+\takeaway{One sufficiently small fixed grid works for all pairs. Its largest reply gap lies between $c_1\Delta$ and $c_2\Delta$.}
+
+\plate{4}{PROBE GEOMETRY}{Can a projection hide a direction?}
+{Try two keys in the plane. If the keys lie on a line, only the projections of the queries onto that line distinguish positions along it.}
+\begin{panel}
+\sub{Force a third level}{local argument}
+Two free masses with total one leave three scalar parameters,
+including the two positions. Proof D shows that three distinct
+projected sites in every direction are necessary and sufficient
+for the uniform comparison on plate 3.
+\begin{fig}
+ \foreach \x/\labeltext in {1.06/{horizontal},7.31/{diagonal}}{
+  \draw[secondary!40] (\x,1.1) rectangle ++(3.2,3.2);
+  \foreach \a/\b in {0/0,3.2/0,0/3.2} \fill[blue] (\x+\a,1.1+\b) circle (2.6pt);
+  \node[below left] at (\x,1.1) {$0$};
+  \node[below right] at (\x+3.2,1.1) {$e_1$};
+  \node[above left] at (\x,4.3) {$e_2$};
+  \node[secondary] at (\x+1.6,.29) {\labeltext};}
+ \draw[axis] (.6,1.1)--(5.19,1.1);
+ \draw[gold,dashed] (1.06,4.3)--(1.06,1.1);
+ \draw[gold,dashed] (1.86,1.9)--(1.86,1.1);
+ \draw[red,line width=1.35pt] (1.86,.94)--(1.86,1.26);
+ \draw[axis] (7.31,1.1)--(10.9,4.69);
+ \draw[gold,dashed] (7.31,4.3)--(10.51,1.1);
+ \draw[blue,line width=1.4pt] (8.8,2.81)--(9.02,2.59);
+ \foreach \x in {1.86,8.11}{
+  \filldraw[red,fill=white,line width=1.2pt] (\x,1.9) circle (3pt);
+  \node[red,above] at (\x,2.15) {$p$};}
+ \node[anchor=west,gold] at (1.45,3.38) {$p=(1/4,1/4)$};
+\end{fig}
+\captionline{The filled sites $0,e_1,e_2$ give just two levels
+in each view. The open site adds an intermediate one. Projection
+lines are dashed. Both drawings use equal units.}
+\vspace{8pt}
+
+If the first three projections take only two values, these are
+$0$ and $a\ne0$. One or both coordinates of the direction equal
+$a$, the rest zero. So $p$ projects to $a/4$ or $a/2$, strictly
+between the two levels.
+\end{panel}\hfill
+\begin{panel}
+\sub{What changes with equal weights?}{from the paper}
+Now give the two slots equal weight. Write their keys as $c-a,c+a$.
+The reply at zero is $c$. Two more queries suffice in the plane.
+\begin{fig}
+ \draw[secondary!40] (1.06,1.1) rectangle ++(3.2,3.2);
+ \foreach \a/\b in {0/0,3.2/0,0/3.2}
+  \fill[blue] (1.06+\a,1.1+\b) circle (2.6pt);
+ \node[below left] at (1.06,1.1) {$0$};
+ \node[below right] at (4.26,1.1) {$e_1$};
+ \node[above left] at (1.06,4.3) {$e_2$};
+ \node[secondary] at (2.66,.29) {keep three probes};
+ \foreach \x in {6.05,8.48,10.91} \draw[secondary!40] (\x,1.14)--(\x,4.25);
+ \draw[solidline] (6.05,2.57)--(10.91,2.57);
+ \fill[blue] (6.05,2.57) circle (2.8pt);
+ \fill[blue] (10.91,2.57) circle (2.8pt);
+ \draw[gold,line width=1.4pt] (8.48,2.3)--(8.48,2.84);
+ \foreach \x/\lab in {6.05/{c-a},8.48/{c},10.91/{c+a}} \node[below] at (\x,2.16) {$\lab$};
+ \draw[gold,<->] (8.48,3.62)--(10.91,3.62) node[midway,above] {$a$};
+ \node[secondary] at (8.48,.29) {line through the keys};
+\end{fig}
+\captionline{\argumentlabel{illustration} Left, remove $p$ from the
+same probe square. Right, use a separate coordinate on the line
+through the keys. The zero reply fixes the midpoint.}
+\vspace{8pt}
+
+The offsets are $A(e_i)-c=a\tanh(a_i)$. Their $i$th entries
+determine $a_i^2$. Proof D shows that this recovers $aa^\top$
+stably even near a collision. The choice matters. In one
+dimension the distinct sites 1 and 2 can fail for equal weights.
+\end{panel}
+\takeaway{In the plane two free atoms need four probes. Two equally weighted slots need three, including zero in this design.}
+
+\plate{5}{FROM MOMENTS TO KEYS}{How far can the keys move?}
+{Both caches are near the same reference. Proof E projects their keys onto one line, keeping every distance within a fixed factor.}
+\begin{panel}
+\sub{Keep the count inside each cluster}{local argument}
+With equal weights, match the slots to minimize the largest
+displacement. Projected moments give the coefficients of the
+monic polynomial whose roots are the projected keys.
+\begin{fig}
+ \draw[axis] (.38,2.36)--(11.84,2.36);
+ \foreach \x in {2.16,3.84,5.52,9.86}
+   \filldraw[fill=blue!4,draw=blue!70,line width=.85pt] (\x,2.36) circle (1.23);
+ \foreach \x in {2.16,3.84,5.52,9.86}
+   \draw[blue!70,line width=.85pt] (\x,2.36) circle (1.23);
+ \draw[secondary!70] (.9,2.36)--(11.17,2.36);
+ \foreach \x in {2.16,3.84,5.52,9.86} {\leftkey{\x}{2.36}}
+ \foreach \x in {1.6,3.25,6.25,10.36} {\rightkey{\x}{2.36}}
+ \draw[gold,<->] (.93,4.13)--(6.75,4.13) node[midway,above] {three roots};
+ \draw[gold,<->] (8.63,4.13)--(11.09,4.13) node[midway,above] {one root};
+ \node[blue] at (3.83,.57) {one connected component};
+ \node[secondary] at (9.86,.57) {isolated};
+\end{fig}
+\captionline{\argumentlabel{illustration} Disks in the complex
+root plane surround the first list. Diamonds show possible ending
+positions. Radii are schematic. Intermediate roots can leave the
+real axis but must stay in the disks.}
+\vspace{8pt}
+
+Along the segment between coefficient vectors the first polynomial
+at each moving root is $O(\Delta)$. Outside factors stay separated.
+For a cluster of $k$ slots at least one of its $k$ factors has size
+$O(\Delta^{1/k})$. Root continuity keeps the counts fixed in each
+component, so match within components.
+\end{panel}\hfill
+\begin{panel}
+\sub{Balance two costs at one gap}{local argument}
+Merge coincident sites. For $s$ reference locations and at most
+$n$ free atoms, put $r=2(n-s)+1$. Sorted matching moves mass at
+most $\min(1,C\Delta g^{-r})$ across each projected gap of width $g$.
+\begin{fig}
+ \draw[axis] (.89,.67)--(11.55,.67) node[below] {$g$};
+ \draw[axis] (.89,.67)--(.89,5.23) node[right] {cost};
+ \draw[solidline] (.89,.67)--(5.86,5.04);
+ \draw[other,domain=.813:3.24,samples=100,variable=\t]
+  plot ({.89+3.2*\t},{.67+2.813/(\t*\t)});
+ \draw[highlight,line width=1.8pt] (.89,.67)--(4.09,3.483);
+ \draw[highlight,line width=1.8pt,domain=1:3.24,samples=100,variable=\t]
+  plot ({.89+3.2*\t},{.67+2.813/(\t*\t)});
+ \draw[secondary,dashed] (.89,3.483)--(4.09,3.483)--(4.09,.67);
+ \fill[red] (4.09,3.483) circle (2.6pt);
+ \node[below] at (4.09,.62) {$g_*=(C\Delta)^{1/r}$};
+ \node[blue] at (1.97,2.34) {$g$};
+ \node[gold] at (7.78,2.62) {$C\Delta g^{1-r}$};
+ \node[red] at (8.52,4.23) {use the smaller bound};
+\end{fig}
+\captionline{Both axes use $g_*$ as unit, with different plot
+scales. For $r=3$ the descending bound varies as $1/g^2$.
+The heavy line shows the largest cost allowed by both inequalities.}
+\vspace{8pt}
+
+Proof E obtains the mass bound by interpolating a step function.
+Each sufficiently short interval holds at most $r+1$ distinct sites from the two
+laws together. Summing at most $2n-1$ gap costs and lifting the
+coupling gives $W_1=O(\Delta^{1/r})$.
+\end{panel}
+\takeaway{The largest cluster controls matching. With free masses even a distant key can cost little if its mass is small.}
+
+\plate{6}{GAUSSIAN NOISE}{Halve the spacing. How many more replies?}
+{Test two known caches with equal prior chances. At each of $q=-1,-1/2,0,1/2,1$ average $R$ replies. All errors are independent $N(0,\sigma^2)$.}
+\begin{panel}
+\sub{Project onto the line of separation}{local argument}
+Let $a,b$ be the noiseless five-vectors, with $\sigma>0$.
+Choose the nearer one. Only the component along $b-a$ affects which is nearer.
+Its noise has standard deviation $\sigma/\sqrt R$.
+\begin{fig}
+ \begin{scope}[shift={(6,1.05)},x=1.22cm,y=1cm]
+ \draw[axis] (-4.47,0)--(4.51,0);
+ \path[fill=blue!26] (0,0)--
+  plot[domain=0:4.2,samples=91,variable=\t] (\t,{3.13*exp(-.5*(\t+1)*(\t+1))})--(4.2,0)--cycle;
+ \draw[solidline,domain=-4.23:4.23,samples=121,variable=\t]
+  plot (\t,{3.13*exp(-.5*(\t+1)*(\t+1))});
+ \draw[red,line width=1.15pt,dashed,domain=-4.23:4.23,samples=121,variable=\t]
+  plot (\t,{3.13*exp(-.5*(\t-1)*(\t-1))});
+ \draw[ink] (0,-.12)--(0,3.94);
+ \fill[blue] (-1,0) circle (2.8pt);
+ \draw[red,line width=1pt,fill=white] (1,.15)--(1.12,0)--(1,-.15)--(.88,0)--cycle;
+ \node[below] at (-1,-.15) {$a$};
+ \node[below] at (1,-.15) {$b$};
+ \node[above] at (0,3.87) {midpoint};
+ \draw[secondary,->] (2.48,1.33)--(.42,.43);
+ \node[secondary,anchor=west] at (2.51,1.56) {error under $a$};
+ \end{scope}
+\end{fig}
+\captionline{Projected normal densities at separation two standard
+deviations. The shaded part of the solid density falls on the side
+assigned to the dashed law. The other error has equal area.}
+\vspace{8pt}
+
+Write $\Phi$ for the standard normal distribution function. The
+exact error at total budget $M=5R$ is
+\[
+               \Phi\!\left(-\frac{\sqrt R\,\|a-b\|_2}{2\sigma}\right).
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the error fixed}{local argument}
+Take keys in $[-1,1]$ and $0<\delta\le1/5$. If the gap has leading
+order $\delta^\ell$, halving $\delta$ leaves a fraction $2^{-\ell}$
+asymptotically. Recover the old separation by increasing $\sqrt R$.
+\begin{fig}
+ \node[anchor=west] at (.05,5.05) {comparison};
+ \node at (4.44,5.05) {$\ell$};
+ \node at (7.13,5.05) {gap left};
+ \node at (10.69,5.05) {calls needed};
+ \draw[secondary!45] (.1,4.68)--(11.96,4.68);
+ \foreach \y/\lab/\n/\den/\multiple in {3.87/{triple vs.\ origin}/2/4/16,2.44/{reflected triples}/3/8/64,1.01/{free masses}/5/32/1024}{
+  \node[anchor=west] at (.05,\y) {\lab};
+  \node at (4.44,\y) {$\n$};
+  \draw[secondary!55,line width=.7pt] (5.2,\y)--(8.04,\y);
+  \draw[secondary!60] (8.04,\y-.15)--(8.04,\y+.15);
+  \draw[blue,line width=3.1pt,line cap=butt] (5.2,\y)--({5.2+2.84/\den},\y);
+  \node[blue] at (8.78,\y) {$1/\den$};
+  \node[red] at (10.69,\y) {$\times\multiple$};}
+\end{fig}
+\captionline{Each gray segment is the original gap for its row.
+Thick segments give limiting fractions on the same relative scale.
+The three multipliers are limits for fixed error between 0 and $1/2$.}
+\vspace{8pt}
+
+Use the pairs on plates 1 and 2. A fixed nonzero scalar query
+attains each order. Query zero misses all three pairs. A query
+approaching zero can lose signal too.
+\end{panel}
+\takeaway{As the spacing shrinks, the budget factor approaches 64 for the reflected pair and 16 against the origin.}
+
+\plate{7}{UNKNOWN KEYS}{Why the hardest pair can miss the center}
+{Estimate an unknown cache on a small fixed neighborhood. Its center can be easier to estimate than a nearby pair is to distinguish.}
+\begin{panel}
+\sub{Choose two moving alternatives}{local argument}
+Three coincident slots at zero form the reference. Decrease
+$\delta$ inside a fixed positive radius. Both reflected triples
+approach the reference while their moment gap is cubic.
+\begin{fig}
+ \foreach \y/\lab in {4.36/{triple},2.69/{reference},1.02/{reflection}}{
+  \node[anchor=east] at (2.12,\y) {\lab};
+  \draw[secondary!40] (2.58,\y)--(11.72,\y);}
+ \foreach \x/\v in {3/{-2},5.05/{-1},7.1/0,9.15/1,11.2/2}{
+  \draw[secondary!30,dashed] (\x,.59)--(\x,4.83);
+  \node[above] at (\x,4.9) {$\v$};}
+ \foreach \x/\y in {5.05/4.17,5.05/4.55,11.2/4.36} {\leftkey{\x}{\y}}
+ \foreach \x/\y in {3/1.02,9.15/.83,9.15/1.21} {\rightkey{\x}{\y}}
+ \foreach \y in {2.33,2.69,3.05} \fill[secondary] (7.1,\y) circle (2.5pt);
+ \draw[gold,->] (5.3,4.17) to[bend right=23] (8.88,1.21);
+ \draw[secondary!70,dashed] (4.86,4.19)--(3.09,1.21);
+ \draw[secondary!70,dashed] (11.11,4.13)--(9.33,.85);
+ \node[gold] at (8.69,3.24) {longest move $2\delta$};
+\end{fig}
+\captionline{Key coordinates are in units of $\delta$. Ignore the
+middle row and match the sorted outer rows. The middle-ranked key
+moves twice as far as either extreme.}
+\vspace{8pt}
+
+For a pair at distance of order $\delta$ with uniform reply gap
+$O(\delta^\ell)$, proof H bounds total Gaussian relative entropy by
+$CM\delta^{2\ell}$ even for adaptive queries in a fixed bounded
+set. At $\delta=cM^{-1/(2\ell)}$ with $c$ small, testing still
+has error bounded away from zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover the sharp orders}{from the paper}
+Fix the dimension and budget $n$ of keys in a closed ball. Take a
+sufficiently small fixed metric ball about a reference with all
+locations interior. Keep $\sigma>0$ fixed. Divide $M$ calls evenly among fixed sites satisfying plate 3's bounds.
+Use independent Gaussian noise with covariance $\sigma^2 I$.
+\begin{fig}
+ \node[blue] at (6,4.99) {expected moment error $O(M^{-1/2})$};
+ \draw[secondary,->] (5.44,4.64)--(3.06,3.69);
+ \draw[secondary,->] (6.56,4.64)--(8.94,3.69);
+ \node at (3,3.31) {equal weights};
+ \node at (9,3.31) {free masses};
+ \node at (3,2.59) {largest multiplicity $k$};
+ \node at (9,2.59) {$s$ distinct locations};
+ \node[secondary] at (3,1.88) {matching};
+ \node[secondary] at (9,1.88) {transport, $r=2(n-s)+1$};
+ \node[blue] at (3,.88) {$M^{-1/(2k)}$};
+ \node[blue] at (9,.88) {$M^{-1/(2r)}$};
+\end{fig}
+\captionline{These are minimax orders of expected distance over the
+whole neighborhood. Proofs E--H give upper and lower bounds. At
+the colliding reference itself proof G gives an upper bound $O(M^{-1/4})$.}
+\vspace{8pt}
+
+Fit the site means over the whole model. Plate 3 converts the
+$O(M^{-1/2})$ noise into moment error. Plate 5 gives distance.
+A smaller risk would separate the hard pairs by choosing the nearer
+cache. Proof C supplies the five scalar probes for $n=3$ in both models.
+\end{panel}
+\takeaway{Near a triple collision with $n=3$, the sharp orders are $M^{-1/6}$ for equal weights and $M^{-1/10}$ for free masses.}
+\end{document}
