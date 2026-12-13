@@ -21,13 +21,15 @@ pdfkeywords={random walks, power sums, formal series, multipoint evaluation}}
 \maketitle
 \begin{abstract}
 Two independent batches of categorical draws can agree on every count
-even when their orders differ. Their agreement probability is a moment
-of a random sum of planar vectors. We prove that for $n$ positive
-integer lengths of sum $B$, the first $M$ such probabilities and all
-$n$ conditional mean counts at size $M$ can be computed in
-$\soft((n+M)M\log(2B))$ bit operations. A formal logarithm separates
-the lengths from the order and reduces the gradient calculation to
-one convolution and one polynomial evaluation at all squared lengths.
+even when their orders differ. For positive integer lengths $b_i$ of
+sum $B$ and draw probabilities $b_i/B$, the agreement probability is a
+moment of a random sum of planar vectors. We prove that the first $M$
+such probabilities and all $n$ conditional mean counts at size $M$
+can be computed in $\soft((n+M)M\log(2B))$ bit operations for $n$
+categories. More generally, we compute the gradient of one rational
+linear combination of the moments. A formal logarithm separates the
+lengths from the order and reduces differentiation to one convolution
+and one polynomial evaluation at all squared lengths.
 In the other direction, the first $n$ probabilities and the scale $B$
 determine the monic polynomial of the squared lengths. We give an
 exact algorithm that works even when the prime used for series
@@ -102,9 +104,7 @@ to a summand multiplies it by $2k_i$. Division by $2A_j$ gives the mean.
 \end{proof}
 
 In particular $A_2=2(\sum b_i^2)^2-\sum b_i^4$, which gives the
-two receiver values above. The conditioning is part of the model.
-The calculation makes no assumption about how well the model
-describes a particular retrieval system.
+two receiver values above.
 
 \subsection{Outputs and costs}
 Throughout, $n,M\ge1$. We count bit operations on binary integers
@@ -379,9 +379,9 @@ The product of binomials is $(k/j)\binom jk^2$, so the recurrence
 also proves integrality.
 \end{proof}
 
-The first four multipliers are $1,-1,4,-33$. At order four the prime
-$11$ permits every required integration but annihilates $C_4$
-modulo $11$. Even a larger power of $11$ leaves it a nonunit.
+The first four multipliers are $1,-1,4,-33$. For $n=6$ the prime
+$11$ lies in the prescribed interval $(6,12]$. It permits every
+required integration but annihilates $C_4$ modulo $11$. Even a larger power of $11$ leaves it a nonunit.
 
 \begin{proof}[Proof of Theorem~\ref{thm:inverse}]
 Multiply each given moment by $B^{2j}$ to obtain $A_j$.

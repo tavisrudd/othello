@@ -5,13 +5,15 @@ Tavis Rudd · December 2026
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex)
 
 Two independent batches of categorical draws can agree on every count
-even when their orders differ. Their agreement probability is a moment
-of a random sum of planar vectors. We prove that for $n$ positive
-integer lengths of sum $B$, the first $M$ such probabilities and all
-$n$ conditional mean counts at size $M$ can be computed in
-$\widetilde{O}((n+M)M\log(2B))$ bit operations. A formal logarithm separates
-the lengths from the order and reduces the gradient calculation to
-one convolution and one polynomial evaluation at all squared lengths.
+even when their orders differ. For positive integer lengths $b_i$ of
+sum $B$ and draw probabilities $b_i/B$, the agreement probability is a
+moment of a random sum of planar vectors. We prove that the first $M$
+such probabilities and all $n$ conditional mean counts at size $M$
+can be computed in $\widetilde{O}((n+M)M\log(2B))$ bit operations for $n$
+categories. More generally, we compute the gradient of one rational
+linear combination of the moments. A formal logarithm separates the
+lengths from the order and reduces differentiation to one convolution
+and one polynomial evaluation at all squared lengths.
 In the other direction, the first $n$ probabilities and the scale $B$
 determine the monic polynomial of the squared lengths. We give an
 exact algorithm that works even when the prime used for series
