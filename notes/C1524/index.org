@@ -49,3 +49,10 @@ Next compare published odds updates and convergence guarantees. Keep
 the sharpness result separate if the rule is already known.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Compare marginal passes, integer sizes, attainable accuracy and actual sampling cost. Reuse depends on the weights staying fixed.
+
+[[file:comparison.org][Two positive literature matches]] · [[file:split.org][sharp inclusion/exclusion tradeoff, cycle and four-item control]].
+Treat the odds iteration as prior. Distinguish the split guarantee
+from adaptation and from the separate box projection. No novelty verdict.
+Astra independently checked the minimax proof, the printed update
+and both cycling and finite-horizon examples. Parent checked the
+tolerance and stopping-rule references. No public text changed.

@@ -1,0 +1,119 @@
+#+title: C1524 · How much weight should exclusions get? · 13 December 2026
+
+* A two-parameter comparison
+:PROPERTIES:
+:ID: org:01a2703d-61a4-7096-a6b7-eab7ad903a28
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+For the fixed-budget product family in [[file:projection.org][the general proof]], let b be
+the target inclusion rates and x the current ones. All are strictly
+interior, each list sums to m and 0<m<n. Consider fixed s,t≥0 and
+the simultaneous update with no further change except common scaling
+
+  w'_i = w_i (b_i/x_i)^s ((1−x_i)/(1−b_i))^t.
+
+The exact supremum of K'/K, K=KL(target law ∥ current law), over
+all such problems and arbitrary current product laws with K>0, is
+
+- 1−min(s,t) when s+t≤1,
+- infinite when s+t>1.
+
+Thus equal halves uniquely minimize this worst case. This includes
+the older inclusion-only rule and its complement, and isolates
+which symmetry matters. It does not rule out adaptive coefficients.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a2703d-61a4-7096-a6b7-eab62b7b6b49
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+First the one-sided update (1,0) never increases K. Write a_i=b_i/x_i
+and consider Q(z)=e_m(w_i(1+za_i))/e_m(w_i), where e_m takes all
+the displayed coordinates. This polynomial has m negative real
+roots counting multiplicities. Indeed for Im z>0 every root in u
+of ∏_i(u+w_i(1+za_i)) is strictly in the lower half-plane. Its
+derivatives have the same property by Gauss–Lucas. Evaluating the
+(n−m)-th derivative at u=0 gives the numerator times (n−m)!,
+so Q has no upper half-plane zero. Conjugation and positivity of
+the coefficients give the claim.
+
+Write Q=∏_{j=1}^m(1+λ_j z). Since Q'(0)=Σ x_i a_i=m, AM–GM gives
+∏ λ_j≤1. This leading coefficient is exactly the ratio of the new
+to old normalizers. Thus K'−K≤−Σ b_i log(b_i/x_i)≤0 by the log-sum
+inequality. Apply the same proof to the complement law on n−m items
+with reciprocal weights to obtain monotonicity for (0,1).
+
+For s≥t and s+t≤1, the new log weights are a convex mixture of
+the original, the inclusion-only update and the half-step with
+coefficients 1−s−t, s−t and 2t respectively. K is convex in log
+weights. The [[file:2026-12-13-fit.org][half-step inequality]] now gives K'≤(1−t)K. Interchange
+inclusion and exclusion for the other case. This uses the imported
+[[file:../C1523/priority.org][covariance comparison]] through the half-step proof.
+
+For sharpness take one draw from three with uniform target and
+current probabilities (u,(1−u)/2,(1−u)/2). As u decreases to zero
+the first weight has order u^(1−s) after updating, with the others
+bounded above and below. The ratio tends to 1−s, including s=1
+when the updated loss stays bounded. Complementation gives 1−t.
+For s+t>1 take two items and one draw, first target b and current
+first rate u. The new first log odds are
+(1−s−t)logit u+(s+t)logit b. As u decreases to zero at fixed b,
+the loss ratio tends to (s+t−1)(1−b)/b. Now let b decrease to zero.
+
+* A test with a prescribed start
+:PROPERTIES:
+:ID: org:01a2703d-61a4-7096-a6b7-eab5a2f04791
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+[[file:comparison.org][Aubry, Algorithm 15]] sets initial weights to target odds. In the
+one-of-two problem b=(2/3,1/3), the two states are
+
+| weights | actual rates | sum of absolute errors |
+|---------+--------------+------------------------|
+| 2, 1/2  | 4/5, 1/5     | 4/15                   |
+| 1, 1    | 1/2, 1/2     | 1/3                    |
+
+Line 41 multiplies by target odds divided by current inclusion odds.
+It swaps these states. The auxiliary Bernoulli probabilities of
+reciprocal weights sum to one, so lines 9–28 leave them unchanged
+at the paper's proximity tolerance 0.01. Neither state meets (42)
+at 10^(−6). With an exact marginal oracle the iteration cycles.
+Taking the square root of each multiplier instead gives weights
+(√2,1/√2) on the first pass, hence the exact target. In this
+particular case the simplest solution is just to use b as weights.
+
+The two-item case is outside the reported experiment. To rule out
+a uniform step cap even with m=2 and n=4 use targets
+(2/3,1/3,1−δ,δ) with δ>0 small. Complement and swap both pairs.
+At reciprocal-pair weights this involution preserves the law, so
+each pair has complementary rates and line 41 maintains reciprocity.
+The rescaling factor is one even if the near-one entry is set aside
+because the remaining probabilities already sum to the residual.
+The first pair stays away from the proximity cutoff for any fixed
+number of steps as δ tends to zero.
+
+Indeed initially the last weights have orders 1/δ and δ. If these
+orders hold and the first pair tends to a cycle state, the dominant
+pairs select item 3 and one of the first two. Omitting 3 has
+probability Θ(δ) by the pair 12, and 4 enters with probability
+Θ(δ) by the pair 34. Thus the last two update factors are bounded
+above and below away from zero. The first pair converges to the
+next cycle state. Finite induction proves failure to stop for any
+prescribed finite horizon with sufficiently small δ in exact
+arithmetic. This does not prove indefinite cycling at fixed δ.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2703d-61a4-7096-a6b7-eab4ddca9bc7
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+The ej and tt pass identifies the half-step as the geometric mean
+of two classical-style updates and proves the full constant-exponent
+tradeoff. The ordinary full logit rule has s=t=1. The two-cycle
+concerns the printed recurrence, not a claim about software or the
+separate additive algorithm. Priority, adaptive choices and the box
+projection comparison remain distinct questions.

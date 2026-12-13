@@ -1,0 +1,75 @@
+#+title: C1524 · Two published controls for fitting a fixed-size law · 13 December 2026
+
+Zero full texts. Two partial primary reads for the printed formulas,
+two earlier attributions at secondary depth. These are positive
+comparisons only. No conclusion about the first source, novelty of
+damping, convergence rates elsewhere, or the separate box solver.
+
+* Which update?
+:PROPERTIES:
+:ID: org:01a2703e-17b8-7760-82ed-5d99a7a5401a
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+Use x_i=w_i e_{m−1}(w excluding i)/e_m(w) and target b_i.
+In the [[file:split.org][two-parameter theorem]] the exponents apply to b_i/x_i
+and (1−x_i)/(1−b_i), respectively.
+
+1. [[https://www3.stat.sinica.edu.tw/statistica/oldpdf/A7n44.pdf#page=5][Chen and Liu, Statistical Applications of the Poisson-Binomial and Conditional Bernoulli Distributions]], Statistica Sinica 7
+   (1997), partial, §1 (2)–(4) and §2 Example 1 (11) pp. 879–880.
+   The common normalization fixing the last weight drops out.
+   The new weights are proportional to b_i/e_{m−1}(w excluding i),
+   hence w_i b_i/x_i. This is (1,0). It solves one draw immediately.
+   The 1994 attribution to Chen, Dempster and Liu is secondary here.
+   Sol also checked the discussion following (17) p. 885 and p. 891.
+   Regression convergence examples do not establish a global rate
+   for (11). Publisher PDF. No DOI or arXiv key identified for 1997.
+2. [[https://doi.org/10.1016/j.mex.2025.103780][Philippe Aubry, On the implementation of maximum entropy sampling with unequal probabilities and without replacement]], MethodsX 16
+   (2026), 103780. Partial, pp. 16–19 (40)–(45), Algorithms 15 and
+   16, computation subsection p. 42 and reference [29] p. 48.
+   Cache DOI 10.1016/j.mex.2025.103780, published PMC12830118.1
+   SHA-256 8e3e278c81f4378da606a58d9d654a874b6a1363ed12c9ea174d5527655a1aa0.
+   Algorithm 15 line 41 uses (1,1). Lines 9–28 also rescale
+   underlying Bernoulli probabilities, which generally changes the
+   conditional law. Only apply the comparison where rescaling is
+   separately controlled. The [[file:split.org][two-item cycle]] uses the printed
+   initialization and neither test is a reproduction of the empirical
+   grid (sample sizes 2–20 and populations 100–1000). Algorithm 16
+   line 20 is additive, a different algorithm preferred in the paper.
+   Terra checked the PDF and the parent rechecked (40), (42) and
+   Algorithm 15 from the cache. Do not report a software failure.
+3. [[https://doi.org/10.1111/j.1467-9469.2006.00497.x][Bondesson, Traat and Lundqvist (2006)]], metadata on Wiley.
+   Aubry attributes the iterative rule to p. 706. Secondary only
+   for that attribution. Cache miss and publisher PDF access failed.
+   Do not project Algorithm 15 or its rescaling onto that source.
+
+* Evidence limits and next decision
+:PROPERTIES:
+:ID: org:01a2703e-17b8-7760-82ed-5d98bda6fd4d
+:ADDED: [2026-12-13 Sun 09:30]
+:END:
+
+Web title and URL screens on 13 December 2026 including repeats,
+selecting direct weight updates for prescribed inclusion rates.
+- 18 entries
+  - ="conditional Bernoulli" "weights" iterative proportional fitting prescribed inclusion probabilities Chen Liu odds convergence parameter estimation=
+  - ="conditional Poisson" algorithms inclusion probabilities prescribed odds ratios Hájek Chen iterative parameter Aires Bondesson convergence=
+- 18 entries
+  - ="conditional Bernoulli" "weights" "iterative" Chen Liu parameter estimation maximum likelihood inclusion probability sampling w=
+  - ="maximum entropy sampling" "weights" "Chen" odds iterative prescribed inclusion probabilities convergence update conditional poisson=
+- 18 entries
+  - ="Pareto Sampling Versus Sampford and Conditional Poisson Sampling" 706 iterative odds weights algorithm inclusion probabilities rescaling=
+
+Terra's parallel search also used
+- ="On the implementation of maximum entropy sampling with unequal probabilities and without replacement" iterative algorithm sampling R=
+- ="103780" "entropy" site:pmc.ncbi.nlm.nih.gov MethodsX implementation sampling=
+- ="Pareto Sampling versus Sampford and Conditional Poisson Sampling" 706 pdf conditional odds=.
+
+Sol checked the nominated 1997 publisher article directly. The prior
+[[file:2026-12-13-fit.org][code comparison]] records the additive method and initial fitting searches.
+This pass does not trace citations exhaustively. Keep the iteration's
+ancestry explicit. Before a priority claim, check the 1994 and 2006
+originals, damped scaling over marginals and complements, and the
+independent box projection literature. Compare the better method
+for the particular input, including additive updates and a direct
+one-draw solution. The half-step guarantee does not settle timings.
