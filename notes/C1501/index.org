@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1501
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1474 §4 and C1480 held statistics and RF algorithms, clarify the three-wave threshold
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 02:38]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 02:59]
+  Note: Sharp radial inverse through seven paths, logarithmic overhead and candidate algorithm reviewed. C1480 holds approval, Ergodis C1694 owns feasibility.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@
 Private proof, proposed brief, visual guide and examples under
 notes/C1501/ only. No manuscript, priority claim or implementation.
 
-* TODO Determine sharp radial moment requirements with unknown anisotropic Gaussian noise
+* DONE Determine sharp radial moment requirements with unknown anisotropic Gaussian noise
 :PROPERTIES:
 :ID: org:01a26ec4-c5b6-757f-a21c-91ab05a1a122
 :ADDED: [2026-12-13 Sun 02:38]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 02:59] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Resolve whether six moments suffice at three paths. Prove sharpness

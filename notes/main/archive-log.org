@@ -19,6 +19,7 @@
 - [2026-12-13 Sun 02:33] [[file:../C1499/index.org][C1499]] — Private certificate size analysis verified. C1480 retains planning. No implementation or admission change.
 - [2026-12-13 Sun 02:33] [[file:../C1495/index.org][C1495]] — Private ranking, sampling and translation results checked. Guide revised. C1480 retains scope and full DP11 comparison.
 - [2026-12-13 Sun 02:37] [[file:../C1493/index.org][C1493]] — Private proof and plates checked including the scan-three extremum. C1480 retains publication decisions.
+- [2026-12-13 Sun 02:59] [[file:../C1501/index.org][C1501]] — Sharp radial inverse through seven paths, logarithmic overhead and candidate algorithm reviewed. C1480 holds approval, Ergodis C1694 owns feasibility.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
