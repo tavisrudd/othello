@@ -17,7 +17,7 @@ only firing versus silence. On |ψ|≤b, |η|≤a with b>0 fixed, define
 \[
  \Delta_n(a,b)=\inf_K\sup_{\psi,\eta}
  \operatorname{TV}\left(p_{\psi,\eta}^{\otimes n},
-                    K(p_{\psi,\eta}^T)^{\otimes n}\right).
+                    K((p_{\psi,\eta}^T)^{\otimes n})\right).
 \]
 
 The supremum is over this rectangle. The kernel acts on the entire

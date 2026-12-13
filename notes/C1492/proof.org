@@ -3,7 +3,7 @@
 
 Private mathematical verification. Starting claims from [[file:~/Downloads/statistical-structure-packet.zip][statistical-structure-packet]],
 RESEARCH.md §§3–4, archive SHA-256
-=306a93215efa5c25624117e458835c480131251214d9a85aeb349394bd431=.
+=306a93215efa5c25624117e458835c480131251214d9a85a85aeb349394bd431=.
 All arguments below are finite and analytic. No reliance on the
 packet's experimental outputs. No priority or implementation claim.
 
@@ -243,9 +243,10 @@ reconstruction error optimized over kernels and on the minimax risk
 increase. It supplies no derivative control or unbounded-loss bound.
 
 If all D_B vanish throughout Θ, this kernel recovers every law
-exactly. Conversely if the full score is cell-constant along every
-piecewise smooth path from θ₀ to each point of Θ within the model,
-then integration of log ratios within cells gives D_B=0. In
+exactly. A sufficient condition for vanishing oscillation is that
+for each θ in Θ some piecewise smooth path within the model joins
+θ₀ to θ and the full score is cell-constant all along that path.
+Integrating log ratios within each cell gives D_B=0. In
 particular full Fisher equality throughout a path-connected open
 region containing the anchor suffices, by B and polygonal paths.
 Keeping only efficient information admits no such inference.
