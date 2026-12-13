@@ -1,0 +1,137 @@
+#+title: C1484 · A reachable 256-pair sign-flip example
+#+date: 2026-12-13
+
+* Decision at a fixed inclusive cutoff
+:PROPERTIES:
+:ID: org:01a26e37-0df2-763e-8934-bf5ea1c9e17b
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+Private replay of the unstructured 100000-step example in the supplied
+statistics packet, §2. The original synthetic cutoff 34252743 is attainable
+on the original inputs. The 256-character =signs= string in [[file:paired.json][paired.json]]
+is a witness in input order. Its 144 plus and 112 minus signs give
+exactly that dot product. No shift to the cutoff was necessary.
+
+For independent equiprobable signs ε_i, let S = Σ ε_i w_i. The intervals
+below enclose P(S ≥ 34252743). These decimal endpoints are rounded
+outward at twelve places by integer division.
+
+- Global residual radius gives [0.015706770316, 0.072802623439].
+- Conditional ranges give [0.016128291446, 0.072802623439].
+- Ranges and conditional first and second moments give
+  [0.033163174470, 0.039036769414].
+
+The conditional range straddles 1/20. The upper moment endpoint is
+strictly below 1/20. At 7/200 the moment interval is still inconclusive.
+Both comparisons use exact fractions. The calculation neither evaluates
+the exact tail nor compares two actual search rankers. The signs were
+selected to realize a target. Their construction supplies no statistical
+evidence. A paired test would require the stated joint sign-flip law
+under its null and an appropriate prespecified decision rule.
+
+* Input and provenance
+:PROPERTIES:
+:ID: org:01a26e37-0df2-763e-8934-bf5dd5615f1e
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+The source archive =statistical-structure-packet.zip= has 19044 bytes
+and SHA-256 =306a93215efa5c25624117e458835c480131251214d9a85a85aeb349394bd431=.
+[[file:tail_bounds.py][tail_bounds.py]] is byte-identical to the member
+=statistical-structure-packet/code/tail_bounds.py=, with the digest
+from the supplied SHA256SUMS. The optional archive check compares the
+source bytes and the corresponding row of =results/tail_bounds.json=
+against the constants in [[file:verify.py][verify.py]]. The committed source and certificate
+suffice to replay independently of the archive.
+
+Use CPython 3.13.18 with its standard library. Seed 20261208 advances
+past six trials at each n in (12,20,28,32), each using n integer draws
+in [−1000000,1000000] and one uniform draw on [−2,2]. Next come
+three 256-element cases in jitter order 1000, 25000, 50000. Each
+weight is 100000 times a uniform integer from 1 through 20, plus an
+integer uniform from minus to plus the jitter, endpoints included.
+Use the last case. The exact integer vector is pinned in the certificate.
+The total is 268141573. The packet rounds 1.8 times the Euclidean norm
+to the nearest integer. Integer squares independently check that the
+cutoff lies strictly between the two rounding boundaries.
+
+Starting at the target, choose each sign of positions 33 through 256
+to minimize the absolute remaining difference at that step, taking plus at a tie.
+Enumerate both 16-sign halves of the remaining prefix in lexicographic
+order with minus first. Keep the earliest left mask at each sum.
+Scan right masks until the first complementary left sum exists. Replay
+the resulting signed sum directly. No uniqueness or random sampling
+of the witness is assumed.
+
+* Arithmetic checks
+:PROPERTIES:
+:ID: org:01a26e37-0df2-763e-8934-bf5c0c727b07
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+Set g = 100000, a_i = floor((w_i + g/2)/g), r_i = w_i − g a_i.
+The packet propagates counts, residual sums and squares, and residual
+extrema in each cell A = Σ ε_i a_i. Its global radius Σ |r_i| is 6648483.
+The final layer has 2685 occupied cells, of which 65 are ambiguous by
+their ranges. A separate bitset of rounded subset sums verifies 693968
+signed outgoing branches over the ordered prefixes. The inclusive dense
+integer interval from minus to plus the total has width 536283147.
+This is the raw width before parity compression. None of these counts
+gives a time, memory or speed comparison.
+
+For the independent check, start at the all-positive raw score and
+select the positions to negate in reverse order. Index only by the
+sum of their nonnegative rounded weights. Each selection subtracts
+2w_i from the raw score. Compare every resulting record with the packet
+after subtracting the coarse shift, and check reflection symmetry, the
+total mass 2^256 and the unconditional second moment Σ w_i².
+
+In an ambiguous cell let n,y,z be count, sum of raw scores and sum of
+squares, and set V = nz − y² > 0. For cutoff t, add n h²/(V+h²)
+to the range lower count with h = max(0,y−n(t−1)). Subtract the same
+expression from its upper count with h = max(0,nt−y). These are the two
+one-sided variance inequalities in integer form. The complement of the
+inclusive event ends at t−1. Sum and divide by 2^256. The independent
+calculation agrees exactly with all six rational endpoints produced by
+the supplied functions. The certificate encodes reduced numerator and
+positive denominator pairs in hex under =exact_hex=, lower first.
+The integer pairs under =outer= use the common =outer_scale=.
+
+As small independent controls, exhaust all sign choices and all integer
+thresholds from one below the minimum to one above the maximum, inclusive,
+for ([1],2), ([1,1,2,5],4) and ([0,2,3,4,7,7,8],5). The 91 thresholds
+check both procedures against the exact tails including ties and
+degenerate cells. The 256-pair case uses aggregated counts only.
+
+* Trusted boundary and replay
+:PROPERTIES:
+:ID: org:01a26e37-0df2-763e-8934-bf5bac809a75
+:ADDED: [2026-12-13 Sun 00:03]
+:END:
+
+The local Ergodis CLI was checked first, then the standing
+=hadamard evolve= CLI. Their help inventories expose no paired-tail
+operator producing the five conditional labels, and both declined
+=paired-tail --help=. This is a limit of the inspected entry points.
+The compiler proposal on Ergodis C1648 does not itself provide that
+replay. Direct execution of the supplied Python functions is needed
+to recover the original fractions from the supplied rounded row.
+The independent checker uses unbounded integers and Fraction. No
+Ergodis code, demo or benchmark was added. The comparison trusts
+CPython arithmetic and parsing and the stated one-sided inequalities.
+It checks the supplied instance, without certifying all possible inputs.
+
+From =notes/C1484/replay/= run
+
+#+begin_src sh
+sha256sum -c SHA256SUMS
+wc -c tail_bounds.py verify.py paired.json
+python3 -I -B verify.py --check
+#+end_src
+
+The checker regenerates canonical sorted ASCII JSON in memory and
+compares bytes, including the final newline. To check the supplied
+archive as well, append =--packet ~/Downloads/statistical-structure-packet.zip=
+to the last command. Regenerate with =python3 -I -B verify.py --write=.
+[[file:SHA256SUMS][SHA256SUMS]] records the hashes. [[file:BYTES][BYTES]] records byte counts.
