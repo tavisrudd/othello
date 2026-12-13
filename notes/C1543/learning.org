@@ -101,7 +101,7 @@ prediction two of the four pass. With two wrong predictions one
 of the four and the double discard pass.
 
 - For independent decisions let \(s_i\) be the probability of
-  avoiding prediction i. A wrong ending in each coordinate limits
+  avoiding prediction i. Some pair of wrong endings limits
   success to \((1-s_1/2)(1-s_2/2)\le(1-\sqrt C/2)^2\) by
   \(s_1s_2\ge C\) and the arithmetic-geometric mean inequality.
   Equality uses equal trust and uniform alternatives. Mixing full
@@ -112,10 +112,16 @@ of the four and the double discard pass.
   blind 4/9 exactly when q>1/9. Two predictors can each be right
   half the time on each request, yet give q=0 when errors alternate
   and q=1/2 when they coincide. The decision reverses.
-- If, conditional on y, predictions are independently right with
-  probability 4/5 and errors split evenly, avoiding each prediction
+- Define full trust as independent uniform omissions among the
+  two alternatives to each prediction. If, conditional on y, the
+  two true labels are independent, each with masses (4/5,1/10,1/10)
+  in prediction-first order, full trust
   is Bayes optimal. It passes with probability 81/100 against
   parity's 82/125. The robust improvement can cost average performance.
+  Independent correctness indicators alone do not suffice. With
+  errors assigned by one shared fair bit choosing the alternative,
+  always omitting the first alternative in both coordinates gives
+  .64+.32/2+.04/2=.82, exceeding .81.
 - If the ten slots can be pooled, [[file:../C1505/pool.org][C1505]] already guarantees 2/3
   without predictions. If only a slider output is required, check
   [[file:../C1509/2026-12-13-control.org][the aggregate control]]. The separate-slot theorem requires irreversible

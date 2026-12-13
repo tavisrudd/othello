@@ -59,12 +59,15 @@ and verification before dispatch.
 :ID: org:01a270bf-ac66-71eb-9d87-45ef244cc296
 :ADDED: [2026-12-13 Sun 11:52]
 :END:
-Use a fixed finite nonempty policy class, rewards in [0,1],
+Use a fixed finite nonempty policy class containing all nominees,
+0<δ<1, rewards in [0,1],
 known simulator law and fresh independent scenarios. An action
 is a whole policy with the permitted observation history. Never
 optimize with access to a future outcome hidden from that policy.
 Let V(y)=E R(y,Z), y* any fixed maximizer and g(x)=V(y*)−V(x).
 
+All predictable choices use only history before the next fresh
+block. Split the error budget if reporting both procedures jointly.
 Choose x using any training process. Freeze it before validation.
 Before block i choose its positive size from the past. Within
 that block let D_i(y) be average reward of y minus that of x
@@ -179,7 +182,8 @@ compares evidence on the same data, without claiming two samples
 suffice for a useful confidence level.
 
 For a certificate with finite arithmetic use outward bounds for
-logs, roots and rewards. Equivalently compare positive products
+logs, roots and rewards. For rational inputs and rational
+exponents one can clear denominators and compare positive products
 to a rational threshold raised to t. Time to verify and the cost
 of obtaining scenario bounds belong in every comparison.
 
