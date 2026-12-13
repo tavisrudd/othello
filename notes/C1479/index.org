@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1479
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested private briefs and a fresh split assessment before deciding which papers accompany the next Ergodis release.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e03-f41e-71b9-9c7c-3904d9f2c9df
+:ADDED: [2026-12-12 Sat 23:08]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 23:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1479 — Compare three editorial briefs for the Ergodis moment papers
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e03-f41e-71b9-9c7c-39039440c2d2
+:ADDED: [2026-12-12 Sat 23:08]
+:END:
+
+Tavis wants the next Ergodis release coordinated with the completed
+algorithm work. The paper split remains open. Use Othello C1445 and
+C1449–C1453 with the Ergodis C1669 release plan and C1670–C1672.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e03-f41e-71b9-9c7c-390235d34a8f
+:ADDED: [2026-12-12 Sat 23:08]
+:END:
+
+Private planning in =notes/C1479/= only. Deliver three proposed
+briefs and reassess the split, audience, evidence and release order.
+No manuscript drafts or release decisions.
+
+* TODO Compare three editorial briefs for the Ergodis moment papers
+:PROPERTIES:
+:ID: org:01a26e03-f41e-71b9-9c7c-3901b84af281
+:ADDED: [2026-12-12 Sat 23:08]
+:END:
+
+Compare =phasor-moments=, =phasor-recurrences= and
+=weighted-sphere-moments=. Identify claim ownership, the main example,
+the proof and evidence dependencies, and alternatives to three papers.
