@@ -1,0 +1,166 @@
+#+title: C1484 · Independent replay of the integer packing bound · 13 December 2026
+
+* Decision checks
+:PROPERTIES:
+:ID: org:01a26e5f-dde8-7767-bdeb-3f41f32ffca2
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+Private validation of [[file:../2026-12-13-packing.org][the packing argument]] at =b0dfdc85e=,
+SHA-256 =9fcc9d6a2278e7c5e9aedca7a12045f00f2dd206b5947f2aa4314bec798dc196=.
+No discrepancy in the finite domains below. The original lattice test
+is [[file:../lattice-replay/2026-12-13-lattice.org][the pinned predecessor]]. Rounded means its real upper and lower
+counts rounded inward per cell after reserving one of each endpoint.
+Packed intersects those bounds with the surplus caps in both directions.
+Hybrid uses exact integer extrema on at most four sites and packing
+elsewhere. Counts include restored endpoints. The event is S ≥ t for
+independent fair signs. Reject for upper probability ≤ α, do not reject
+for lower probability > α, otherwise remain undecided.
+
+- Nine blocks. Six 23s, 22, 17, 12 at scale 23. Negating 22 gives
+  t=145. Of 512 sign vectors, four succeed including one tie. The
+  one-negative cell gives (D,r,N,J,Q)=(11,1,7,7,37) after reservation.
+  The real upper count 47/11 allows four residual successes after
+  flooring. Packing allows two. Total [4,6] becomes [4,4], turning
+  the undecided 1% test into rejection.
+- Six blocks. Magnitudes 100 through 105 at scale 100, t=413.
+  One-negative scores 405,407,…,415 give (5,4,4,10,30) after peeling.
+  Reflection leaves J,Q unchanged, takes r to 2 and gives C=10.
+  Here b=M=3. The reflected upper count drops from 4 to
+  floor((10−3)/2)=3, forcing one residual success. With 415 and the
+  all-positive assignment restored, [2,3] becomes [3,3] out of 64.
+  There is one tie. At 7/200 an undecided test becomes a definite
+  decision to withhold rejection. At 1/20 both reject.
+- Pinned [[file:../replay/paired.json][256-block fixture]] at =4d6a1c8b4=, scale 100000, inclusive
+  t=34252743. The sign string attains t. All five earlier enclosures
+  match the exact fractions in [[file:../lattice-replay/bounds.json][bounds.json]]. Among 2685 cells, 65
+  straddle the cutoff. Packing changes neither endpoint in any cell.
+  The hybrid agrees too. Probability lies inside
+  [0.033163178383541,0.039036769413556] with enclosure width
+  between 0.005873591030013 and 0.005873591030014. Thus rejection
+  at 1/20 and indecision at 7/200 persist. No exact tail evaluation
+  is inferred for this case.
+
+The script directly enumerates every sign vector on the two small
+controls. On all controls the signed residual DP and independent
+reverse-order subset DP must produce identical counts, sums, second
+sums, extrema and gcd in every cell. The script checks mass,
+unconditional moments, final-step refinement and both reflected
+real extremizers on nonempty ambiguous residuals. For the large
+control the independent fixed-count test below checks each end and
+its first excluded neighbor for both rounded and packed intervals.
+
+* Exhaustive bracket and refinement checks
+:PROPERTIES:
+:ID: org:01a26e5f-dde8-7767-bdeb-3f40b1cc69a7
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+For D=1,…,8 and N=1,…,7 generate every multiset on 0,…,D before
+deduplicating residual records. For each r=1,…,D group lists by
+(J,k) and store all attainable second sums. For every realized
+(J,Q), test every k from 0 to N. The direct oracle accepts k iff
+the stored minimum and maximum straddle Q. No common second sum or
+fresh gcd condition is imposed on the two lists. This exercises
+even residual records whose own spacing is coarser than the grid.
+
+- 24293 residual multisets, 69319 distinct (D,r,N,J,Q) and 472147
+  candidate counts. Accepted counts equal the full integer interval
+  returned by the packing formula in every case. Its upper bound
+  tightened in 3992 queries and its lower bound in 3992 queries.
+- The bracket admitted an unattained count in 17200 queries, including
+  15969 with an unattained endpoint. At (3,2,6,9,19) it gives [2,4]
+  but only 3 is attainable. All 1155 queries with D≤3 also passed
+  the independent comparison of eliminated four-site solutions with
+  the exact attainable set.
+- An independent fixed-k check uses the allowed success-sum interval
+  [max(kr,J−(N−k)(r−1)), min(kD,J)]. For the minimum second sum
+  take its lower end and balance each group on adjacent integers.
+  For the maximum take its upper end and put each group at its own
+  endpoints, with at most one intermediate entry for whole counts.
+  This ordering follows because moving mass from a smaller failing
+  score to a larger successful one at fixed total increases the second
+  sum. For the real test use fractional endpoint mixtures instead.
+  This calculation never inverts the surplus function. Check both
+  versions at every candidate. Additionally compare both real extrema
+  with every feasible support of up to three sites for D≤5 and N≤5,
+  covering 3261 queries by the predecessor's exact support oracle.
+- For parents of sizes 2 through 7 on raw sites 0 through 7 take
+  all unordered nonempty binary multiset splits, canonicalized by size
+  and then lexicographically. For every integer threshold −1 through
+  8, renormalize each cell by its own gcd and test both child sums
+  against the parent for all three rules. The 116226 splits include
+  51806 with distinct positive child spacings and 39324 with a constant
+  child. Across 1162260 split-cutoff pairs the packed interval shrinks
+  strictly in 295066. Singleton support, no residual mass, off-grid
+  thresholds and ties are included.
+
+* Gain checks and limitations
+:PROPERTIES:
+:ID: org:01a26e5f-dde8-7767-bdeb-3f3f25dfa282
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+For every queried side test the gain against the ceiling
+ceil((D−r)²/(4Dr)), using D−r+1 on reflection. At r=1 also check
+the stated G_D for D≥2. The enumerated maxima for D=2,…,8 are
+0,0,1,1,1,2,2, all equal to G_D. Separately test every D=3,…,4096
+with p=floor((D−1)/2), p zeros and 1,2,p+1 after reservation.
+The attained gain equals G_D throughout. For odd D in this range
+also omit the score 2 and check gain floor((p−1)/2). For both
+families through D=17, add 0 and D back, use magnitudes 2D+1−x
+at scale 2D+1, negate the x=1 item, and enumerate every sign vector.
+All 23 sign replays reproduce the specified residual record and count.
+
+The checks stop on the first failure or at the stated limits.
+They test the universal proof on finite domains. They do not prove
+its unbounded claims, establish full integer feasibility at larger
+widths, or assess timing, priority, or empirical relevance.
+
+* Replay and trust
+:PROPERTIES:
+:ID: org:01a26e5f-dde8-7767-bdeb-3f3e5565aa32
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+The native Ergodis tools entry point at fcd71cd30 and then the local
+release hadamard evolve entry point both declined =paired-tail --help=.
+The independent check needs access to the supplied Python fixture,
+arbitrary-size integer counts and rational support witnesses in the
+predecessor. This is a reference replay with the Python standard
+library, no new production kernel. It trusts CPython 3.13.18 integer
+arithmetic, Fraction, parsing and the pinned script's DP and lattice
+routines subject to the separate checks above. No randomness.
+
+From the Othello repository root run
+
+#+begin_src sh
+cd notes/C1484/packing-replay
+sha256sum -c SHA256SUMS
+wc -c check.py packing.json ../lattice-replay/check.py ../lattice-replay/bounds.json ../replay/paired.json
+python3 -I -B check.py --check
+#+end_src
+
+Use =python3 -I -B check.py --write= in the same directory to regenerate
+[[file:packing.json][the certificate]]. Check mode repeats the computation in memory and
+requires identical sorted compact ASCII JSON with one final newline.
+Schema =packing-1= stores counts as integers. Probability triples
+(lower, upper, width) carry reduced hexadecimal numerator/denominator
+pairs and outward decimal bounds scaled by 10^15. Each r1 example is
+[gain,N,J,Q,rounded upper,packed upper] for the first maximum in the
+small sweep. Transcript hashes commit to deterministic ordered records
+as encoded by [[file:check.py][the script]]. [[file:SHA256SUMS][Hashes]] and [[file:BYTES][byte counts]] cover all executable
+inputs and the output.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e5f-dde8-7767-bdeb-3f3dc0d88b59
+:ADDED: [2026-12-13 Sun 00:48]
+:END:
+
+The six-block reflected calculation settles why a lower bound can
+change a decision even when the upper bound stays fixed. The
+four-site gap explains why exact small-site elimination still has
+a role. The large fixture has zero gain on both sides in every cell.
+How often this happens under other designs requires different data
+or a distributional argument. No general rate follows from this replay.
