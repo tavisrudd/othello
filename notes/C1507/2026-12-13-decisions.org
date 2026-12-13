@@ -1,0 +1,49 @@
+#+title: C1507 · What the proofs permit in attention-subset-cost
+
+* Disposition for C1509
+:PROPERTIES:
+:ID: org:01a26fd8-1916-7375-a8e0-542382c3e58b
+:ADDED: [2026-12-13 Sun 07:39]
+:END:
+
+Accept [[file:astra-bounds.org][the four-extract review]] at fc6ddd592 with the following
+reading rules. Carry forward the [[file:../C1505/2026-12-13-review.org][finite game reviews]]. This settles
+the private proof check. Read the assembled manuscript afresh.
+
+- [[file:../C1494/2026-12-13-support.org][Finished data]]. Count positive final weights. One probability
+  vector on original tokens works simultaneously on the query ball.
+  Keep h, d and B fixed in the length-uniform limit. For tied values
+  allow diameter two and state the separate coefficient.
+- [[file:../C1494/2026-12-13-eviction.org][Irreversible retention]]. Count eligible originals after each
+  arrival. Memory in bits is unrestricted. The general leading
+  coefficient allows arbitrary positive masses. Reference the
+  [[file:../C1494/2026-12-13-construction.org][binomial expansion]] for final reduction. Take degree p as supplied
+  for the bit bound. Use H for suffix mass and b for input bit depth
+  when discussing the two together.
+- [[file:../C1494/2026-12-13-two-endings.org][Two endings]]. The union covers every distinct type present in the
+  prefix, including types already evicted. An ending must be fixed
+  before drawing policy coins. Use the proved long-stream condition
+  for equal input masses. The seven-token result has its own proof.
+- [[file:../C1505/pool.org][Shared slots]]. The prefix peak is 6H−6z−2k_z. Full requests
+  release one each before reduced requests or sacrifices add one
+  each. The final peak candidate is 5H−4z. Both are at most M.
+  Here H counts requests. Endings cannot leak through ordinary order.
+  Random independent omissions attain the fixed-vector guarantee.
+  Uniform endings in the upper bound serve only to find a bad vector.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fd8-1916-7375-a8e0-5422e4e3f095
+:ADDED: [2026-12-13 Sun 07:39]
+:END:
+
+Why can identical discarded mass give different results? The vector
+direction controls whether reweighting repairs the lost evidence.
+Use [[file:../C1506/streaming.org::*A diagnostic for the comparison][the three equal losses]] and let the reader try inherited weights
+first. All three then fail. Two become possible when weights can move.
+
+How long must an equal-mass stream be? The extract gives sufficiency.
+[[file:astra-bounds.org::*Major comments][Astra's smaller exponential suffix]] deserves an independent check
+of the constants, both endings and precision assumptions before use.
+Exclude the proposed improvement and any necessity claim from C1509
+pending that check. The original proof has no outstanding blocker.

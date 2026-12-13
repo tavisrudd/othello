@@ -50,3 +50,5 @@ Use the [[file:../C1505/brief.org][equal-mass opening]] with the revised C1494 p
 Check the literature and hypotheses before settling the headline. Link the claim ledger, guide, worked case, fresh assembled mathematical and literary reads, dispositions and validation to this card. Apply the editorial checklist. Leave release decisions to Tavis.
 
 [[file:brief.org][Combined editorial record]] · [[file:opening.org][three reader decisions and Opus controls]] · [[file:../main/sequence.org::*Next algorithm papers · 13 December][order]].
+
+[[file:../C1506/streaming.org][Streaming comparisons]] · [[file:../C1507/2026-12-13-decisions.org][Proof decisions]] · [[file:../C1508/astra-precision.org][Numerical referee]] and [[file:../C1508/precision.org::*Hand control at the neutral slider][control]].

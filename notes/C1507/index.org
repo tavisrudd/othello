@@ -44,3 +44,5 @@ Private analytical work in notes/C1507/ for [[file:../C1509/index.org][attention
 :END:
 
 Check uniformity in length, lower bound constants, order of moves, permitted side information, and the two memory peaks. Keep distinct any stronger conjecture. Resolve objections or isolate exactly what must stay out of C1509.
+
+[[file:astra-bounds.org][Extract referee]] · [[file:2026-12-13-decisions.org][Disposition, game checks and exclusions]].
