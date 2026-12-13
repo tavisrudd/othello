@@ -187,9 +187,14 @@
 - [[file:~/src/ergodis-private/notes/C1694/index.org][C1694]] · [[file:../C1501/index.org][radial inversion with unknown anisotropic noise]] extends
   the noiseless setting of [[file:../../papers/phasor-moments/main.tex][phasor-moments]]. See [[file:../C1501/comparison.org][earlier channel models]].
   For C1684 add [[file:../C1500/index.org][adaptive precision and endpoint costs]] to C1497.
+- [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] adds [[file:../C1505/unit.org][equal masses and shuffled streams]] to C1494.
+  [[file:~/src/ergodis-private/notes/C1695/index.org][C1695]] tests [[file:../C1504/index.org][balanced spectral decoding]] after the inverse in
+  [[file:../../papers/conference-cut-spectra/README.md][conference-cut-spectra]] and the small tests in [[file:../../papers/clebsch-passages/README.md][clebsch-passages]].
+  The [[file:../C1504/clean.org][clean parity design]] and [[file:../C1504/robust.org][anchor theorem]] have distinct hypotheses.
 - [[file:other-notes.org][Other Othello branches and publications]] · [[file:~/src/ergodis-private/notes/C1688/index.org][C1688]] tests projective
   [[file:../C1502/index.org][decoding and lifting]]. [[file:~/src/ergodis-private/notes/C1604/index.org][C1604]] owns prime selection with the [[file:../C1476/full-image-check.org][C1476]]
-  check beyond [[https://doi.org/10.5281/zenodo.25144047][projective-nine-signs]]. [[file:~/src/ergodis-private/notes/C1689/index.org][C1689]] owns offline certificate
+  check beyond [[https://doi.org/10.5281/zenodo.25144047][projective-nine-signs]] and the [[file:../C1503/path.org][C1503 path algorithm]] for
+  supplied rows. See [[file:../C1503/opus.org][checkpoint loss]] for the ML application. [[file:~/src/ergodis-private/notes/C1689/index.org][C1689]] owns offline certificate
   bounds. [[file:ergodis-inventory.org][Solver inventory]] includes C1664 and the unchanged-checker
   gate. Pure proofs, blocked proposals and unrelated private material
   remain cross-references, never automatic authorizations to disclose.

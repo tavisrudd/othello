@@ -69,8 +69,9 @@ scheduling the announcement. No implementation in Ergodis here.
   existed locally but were untracked at inventory time. Do not recreate
   or stage those cards from this checkout.
 
-Next reconcile each brief with the owner, validate the expected-count
-identity and statistical endpoints, and pin the matched baselines.
+Next reconcile each brief with the owner. The private proof records
+below cover the expected-count identity and statistical endpoints.
+Pin and measure the matched baselines before making speed claims.
 Software readiness, final paper splits, versions and coordinated
 disclosure remain open. Do not treat the inventory as release approval.
 
@@ -87,3 +88,6 @@ decisions. Track live state with =c= in the respective repository.
 - Start the AI and statistics comparison with [[file:../C1494/opus.org][irreversible eviction]]
   and [[file:../C1492/opus.org][joint reconstruction]]. Ergodis [[file:~/src/ergodis-private/notes/C1693/index.org][C1693]] and [[file:~/src/ergodis-private/notes/C1692/index.org][C1692]] own feasibility.
   Follow [[file:reading.org::*Additional visual proofs by question][the guide links]] and check each owning card for review scope.
+- [[file:classification.org][Direct K3 classification source]] · [[file:../C1500/rule.org][finite prediction theorem]]
+  · [[file:../C1502/access.org][adaptive access]] · [[file:../C1503/index.org][one lost group]] · [[file:../C1504/index.org][balanced spectral decoder]]
+  · [[file:../C1505/index.org][seven equal masses]]. Follow the [[file:reading.org][reading map]] for claims and reviews.

@@ -9,7 +9,8 @@ Open [[file:../C1480/release.org][the annotated release tree]] first. [[file:../
 [[file:../C1480/papers.org][Published overlaps]] · [[file:../C1480/source-tree.org][private sources since 11 December at 15:00 Vancouver]]
 · [[file:../C1479/opus-cases.pdf][eight proposed screens]].
 
-1. Open with [[file:../C1494/opus.org][the seven-token eviction game]] for AI. Let the reader
+1. Open with [[file:../C1505/unit.org][seven equally weighted tokens]] for AI. Compare the
+   [[file:../C1494/opus.org][earlier weighted game]] separately. Let the reader
    choose a deletion and see which final token makes it irreversible.
    Then test repeated queries on a million-record retrieval audit.
    Keep [[file:../C1492/visual_proof/signs.pdf][the missing-label experiment]] first for statistical reconstruction.
@@ -89,10 +90,23 @@ The numbers in the two repositories have separate meanings.
     [[file:../C1502/index.org][C1502]] checks the local projective decoder and successive
     lifts for Ergodis C1688 separately from the wider C1444 programme.
 
+12. For the finite sampling theorem read [[file:../C1500/finite/visual_proof/finite.pdf][six plates]] and [[file:../C1500/rule.org][the optimal rule]].
+    For C1502 open [[file:../C1502/visual_proof/access.pdf][nine plates]] and distinguish [[file:../C1502/access.org][recovery]] from
+    [[file:../C1502/confidence.org][checking the promise]]. Both distinctions affect the benchmark.
+13. [[file:../C1503/index.org][C1503 · losing a rack]] gives Ergodis [[file:~/src/ergodis-private/notes/C1604/index.org][C1604]] a checkpoint example
+    and a proof for known prime groups. [[file:../C1504/index.org][C1504 · balanced spectra]]
+    answers the efficient decoding question in one residue class.
+    Ergodis [[file:~/src/ergodis-private/notes/C1695/index.org][C1695]] gets a [[file:../C1504/opus.org][ten-channel example]]. Other orders have
+    a [[file:../C1504/robust.org][separate result with a supplied anchor set]].
+14. [[file:../C1505/index.org][C1505 · unit masses and shuffled arrival]] extends C1494. Use
+    Ergodis C1693 for both games. Keep their parameters separate.
+
 For the first three revised PDFs see [[file:../../papers/phasor-moments/main.pdf][phasor-moments]],
 [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] and [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]].
 Find the mathematical and literary referee reports on each card.
 Read [[file:../C1480/2026-12-13-validation.org][the blind comparisons]] and [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]] separately.
+The [[file:../C1480/classification.org][classification source record]] verifies the statement on the
+original page. Access to the full chapter remains incomplete.
 
 For the next author decisions, inspect the [[file:../C1484/visual_proof/decision.pdf][paired-test guide, plates 6–7]],
 [[file:../C1485/visual_proof/allocation.pdf][exact allocation guide]] and [[file:../C1486/visual_proof/attention.pdf][tied-attention guide]]. At nine blocks a

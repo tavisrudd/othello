@@ -71,3 +71,7 @@ Private paper =skewness-k3-five= · [[file:../../papers/skewness-k3-five/main.pd
 [[file:2026-12-12-brief.org][Charter, issue ledger and checklist]] record the revisions through =8fabf6c17=.
 [[file:README.md][Visual companion and build, d1d9fec48]] · [[file:visual_proof/five.pdf][guide PDF]] · [[file:demo.org][demo notes]].
 [[file:2026-12-13-validation.org][Blind comparison and guide findings]] resolved. Author release gates remain open.
+
+- [[file:../C1480/classification.org][Primary page and orientation evidence]]. The classification statement
+  is visible on the original page 119. The full §4 proof remains
+  outside the recorded reading. Keep the personal verification gate.

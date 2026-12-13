@@ -33,7 +33,10 @@ replay, novelty clearance, or finding that every item was held for Ergodis.
   [[file:../../papers/sunset-order/README.md][sunset-order]] already treats the intact signed-square spectrum.
 - [[file:../C1474/2026-12-12-outward-applications.org::79][C1474 · balanced spectral queries]]. Read fourth traces of half-size
   principal restrictions of an unknown signing with adversarial errors.
-  [[file:../C1474/index.org::83][Efficient decoding at quadratic query count]] remains open. Separate the
+  [[file:../C1474/index.org::83][Efficient decoding at quadratic query count]] now has a
+  [[file:../C1504/decoder.org][solution for half size one modulo four]] and an [[file:../C1504/robust.org][all-residue
+  theorem with extra anchors]]. General recovery outside that class
+  without the anchor promise remains open here. Separate the
   complete inverse in [[file:../../papers/conference-cut-spectra/README.md][conference-cut-spectra]] and individual minor tests
   in [[file:../../papers/clebsch-passages/README.md][clebsch-passages]]. The [[file:../main/2026-12-12-older-results-review.md::17][C880 triangle argument]] supports a separate
   fixed-test upper bound with leading constant 9/8. No matching lower bound.

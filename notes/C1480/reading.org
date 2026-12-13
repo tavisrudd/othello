@@ -12,7 +12,8 @@ implementation and measurements. These private notes establish no timings.
 :ADDED: [2026-12-13 Sun 01:29]
 :END:
 
-1. [[file:../C1494/2026-12-13-seven.org][C1494 · irreversible eviction]] · [[file:../C1494/fable-seven.org][seven-token proof review]] · [[file:../C1494/opus.org][Ergodis C1693 examples]].
+1. [[file:../C1505/unit.org][C1505 · unit masses and random order]] · [[file:../C1505/astra.org][independent review]].
+   [[file:../C1494/2026-12-13-seven.org][C1494 · irreversible eviction]] · [[file:../C1494/fable-seven.org][seven-token proof review]] · [[file:../C1494/opus.org][Ergodis C1693 examples]].
    [[file:../C1494/visual_proof/eviction.pdf][Seven-plate proof]] · [[file:../C1494/astra-guide.org][reader report]].
    Read the [[file:../C1494/2026-12-13-support.org][offline bound]], [[file:../C1494/2026-12-13-eviction.org][online lower bound]], [[file:../C1494/2026-12-13-two-endings.org][variants]] and
    [[file:../C1494/2026-12-13-construction.org][one-pass upper bound]] in that order. [[file:../C1494/astra-construction.org][Precision review]].
@@ -49,11 +50,25 @@ implementation and measurements. These private notes establish no timings.
    with the implementation decision. Actual workload costs remain open.
 
 10. [[file:../C1500/proof.org][C1500 · common precision]] · [[file:../C1500/variable.org][adaptive precision]] · [[file:../C1500/endpoint.org][endpoint price]].
+    Start with [[file:../C1500/finite/visual_proof/finite.pdf][the finite theorem]] and [[file:../C1500/rule.org][two readings]] before the
     [[file:../C1500/control.org][Ergodis C1684 control]]. Count requested relative bits separately
     from real arithmetic, representation and elapsed time.
 11. [[file:../C1501/visual_proof/radial.pdf][C1501 · three paths]] · [[file:../C1501/lower.org][ambiguity]] · [[file:../C1501/upper.org][sharp count through seven paths]]
     · [[file:../C1501/uniform.org][arbitrary path count]] · [[file:../C1501/inverse.org][exact candidate list]]. Ergodis C1694 uses
     a [[file:../C1501/opus.org][different exact pair]] from the local fold in the guide.
+
+12. [[file:../C1502/visual_proof/access.pdf][C1502 · calibration with missing or corrupted records]].
+    [[file:../C1502/access.org][Why a second round helps]] · [[file:../C1502/confidence.org][price of confidence]] · [[file:../C1502/opus.org][Ergodis C1688]].
+    At fixed field size the promise allows a linear number of probes
+    in the number of points. Full verification still needs quadratic
+    order. See [[file:../C1502/2026-12-13-disposition.org][reviews and scope]].
+13. [[file:../C1503/visual_proof/width.pdf][C1503 · surviving a lost rack]]. Read the [[file:../C1503/path.org][algorithm]], [[file:../C1503/width.org][sharp singleton cap]],
+    [[file:../C1503/grouped.org][grouped bound]] and [[file:../C1503/2026-12-13-review.org][reviews]]. Ergodis C1604 can test [[file:../C1503/opus.org][the nine racks]]
+    with the same selection problem as a group of arithmetic rows.
+14. [[file:../C1504/visual_proof/matchings.pdf][C1504 · seven matchings]] · [[file:../C1504/clean.org][the exact clean budget]] · [[file:../C1504/checks.org][fixed errors]]
+    · [[file:../C1504/decoder.org][a constant error fraction]] · [[file:../C1504/2026-12-13-review.org][six reviews and the anchor restriction]].
+    For Ergodis C1695 compare [[file:../C1504/opus.org][35 clean bits and 252 readings with nine faults]].
+    These are different promises at the same ten channels.
 
 * Additional visual proofs by question
 :PROPERTIES:
