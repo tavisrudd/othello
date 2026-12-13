@@ -1,0 +1,91 @@
+\section{One rank test for every precision}\label{sec:lift}
+
+A calibration archive sells bundles of line records. We want to
+recover all labelled point coordinates even if one purchased bundle
+is lost. The failed bundle is identified and the other records are
+exact. Can we choose the bundles before deciding how many digits
+to store?
+
+\subsection{What a line records}
+
+Let $V=\mathbb F_q^r$ with $r\ge3$ and $q$ a power of a prime $p$.
+Points and lines are the subspaces of dimensions one and two.
+Represent each point by the vector $x$ whose first nonzero entry,
+its pivot, is one. There are $U=(q^r-1)/(q-1)$ points.
+
+Use the length-$n$ unramified ring $R_n=W_n(\mathbb F_q)$ for $n\ge2$.
+We need only reduction modulo powers of $p$, invertibility of
+matrices invertible modulo $p$, and the digit identification
+$p^k a\mapsto a\bmod p$ on $p^kR_{k+1}$. For $q=p$ these are
+ordinary calculations modulo $p^n$.
+
+A lifted column $v_x$ reduces to $x$ and has pivot exactly one.
+Fix the coordinate columns and the all-ones column exactly. This
+frame can be imposed before recording. Invert the matrix of lifted
+coordinate columns, then scale the rows to restore the all-ones
+column. Both changes reduce to the identity. Only scalar matrices
+fix these labelled frame points projectively, and scaling each
+column to pivot one removes that freedom.
+
+On each line $L$ choose anchors $x,y$ and coordinate columns $W_L$
+completing them to a basis. For each nonzero $c\in\mathbb F_q$ write
+$x+cy=\lambda_c z_c$ with $z_c$ the chosen representative. Expand
+\[
+ v_{z_c}=A_c v_x+B_c v_y+W_L U_c .
+\]
+The line record contains the ordered tuple of transverse vectors
+$U_c\in(pR_n)^{r-2}$. A flag telling whether they vanish would lose
+information.
+
+\subsection{Choosing the bundles}
+
+Allow a field vector $h_x$ at each point with zero pivot entry and
+set it to zero throughout the frame. The number of free coordinates
+is $s=(U-r-1)(r-1)$. Form one linear map per line, using the images
+of $W_L$ as coordinates in $V/L$,
+\[
+ (\delta h)_{L,c}=\lambda_c h_{z_c}-h_x-c h_y\pmod L .
+\]
+Stack the rows for each offered bundle. Pay its price once.
+Minimize the sum of nonnegative prices subject to the surviving
+rows spanning dimension $s$ before and after any single bundle
+deletion. This test is necessary and sufficient at every length.
+
+\paragraph{Recovering a digit.}
+Start with the known residue columns. Given the answer modulo $p^k$,
+choose any normalized extension $v$ modulo $p^{k+1}$. Write the true
+extension as $v'=v+p^k h$. Compute provisional records and subtract
+them from the observed records in the ring. Then
+\[
+ \lambda_c W_L\big((U'_c-U_c)/p^k\bmod p\big)
+       =(\delta h)_{L,c}\pmod L .
+\]
+Indeed the two expansion matrices agree modulo $p^k$, so the
+coefficients agree to that precision. After division, changes in
+the anchor coefficients multiply $x,y$ and disappear in the quotient.
+The anchor displacements have coefficients $1/\lambda_c,c/\lambda_c$
+by reduction. Products of changes vanish since $2k\ge k+1$.
+Full rank determines $h$. Repeat through $k=n-1$.
+
+Conversely, if some surviving matrix has a nonzero kernel vector
+$h$, add $p^{n-1}h$ to a normalized lift. The digit equation makes
+every surviving record identical, since $W_L$ gives a basis modulo
+$L$ and $\lambda_c\ne0$. The lifts differ, defeating any decoder.
+
+\subsection{Seven lines suffice in the binary plane}
+
+For $q=2,r=3$ the three points outside the frame are
+$x=e_1+e_2$, $y=e_1+e_3$, $z=e_2+e_3$. Write their displacements as
+$(0,a,b),(0,c,d),(e,0,f)$. Each line gives one bit per digit.
+The three coordinate planes give $b,c,e$ in order $12,13,23$.
+The lines joining $x,y,z$ respectively to the all-ones point give
+$a,d,f$ by summing the two coordinates in the support of each point.
+The last line contains $x,y,z$. Its quotient coordinate sums all
+three entries, giving $a+b+c+d+e+f$. Thus any six rows suffice.
+With one line per purchase all seven are necessary to survive a loss.
+
+In four binary dimensions the 15 points give rank requirement 30.
+Each of the 35 lines supplies two rows, so at least 16 lines must
+be bought for one-loss recovery. Counting rows alone cannot certify
+a purchase. The test concerns known erasures at a fixed frame and
+makes no allowance for silent replacements.
