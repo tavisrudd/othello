@@ -1,0 +1,178 @@
+#+title: C1547 · Coordinating irreversible choices under unreliable advice
+#+date: 2026-12-13
+
+When every request must pass, the policy can spend its risk on
+whole batches. For three requests, demand success at least 80% when
+the entire prediction is correct. The best guarantee on every other
+input is 24%. A single draw from 50 equally likely tickets implements
+the optimum. The number 50 is forced even without imposing symmetry.
+
+* Decision and result
+:PROPERTIES:
+:ID: org:01a27166-1cbc-7720-aadc-0b6ac7d524ae
+:ADDED: [2026-12-13 Sun 14:54]
+:END:
+
+Use the [[file:../C1543/learning.org][advice protocol and endpoint proofs]] and the [[file:../C1505/unit.org][unit-mass obstruction]].
+Each request has five separate slots. Advice y precedes all choices.
+Every ordinary prefix ends before any special reveal. Inputs x and y
+in \(\{1,2,3\}^k\) are fixed before private coins. For each request
+mark one label with a missing ordinary token. Its compulsory ending
+forces failure. Conversely omitting both signs of each marked label
+implements the pass condition \(z_i\ne x_i\) for every i. Thus a law
+on marked vectors z suffices and dominates the original policy, using
+the same coins. Use a deterministic tie rule for marking.
+
+Fix y. Require success at least C on y and maximize the minimum
+success R over \(x\ne y\). Write \(B=2^k,N=3^k\). For \(C\le B/N\)
+uniform z gives the best *joint floor* B/N. We trace the efficient
+tradeoff from \(B/N\) to 1. For three requests it is
+\[
+ R=\begin{cases}
+ (8-C)/26 & 8/27\le C\le4/7,\\
+ (2-C)/5 & 4/7\le C\le8/9,\\
+ 1-7C/8 & 8/9\le C\le1 .
+ \end{cases}
+\]
+
+Let \(u_j\) be the probability of matching y in j positions,
+\(c=u_0\ge C\). The mean score at distance d from y is
+\[
+ S_d=\sum_{j=0}^d u_j\binom dj\,2^{j-d}/\binom kj .
+\]
+All j matches must lie in the d errors. Each other error leaves
+one safe alternative out of two. Uniform draws within each group j
+attain these means pointwise by symmetry. Upper bounds on the
+means apply to arbitrary laws.
+
+For the middle line take \(u_0=C,u_1=0,u_2=(6/5)(1-9C/8)\)
+and the remainder at j=3. Both remaining masses are nonnegative
+throughout. Then \(S_1=C/2\ge R,\ S_2=S_3=R\). Conversely
+\((3S_2+2S_3)/5=(2-c)/5-u_1/10\).
+The outside lines follow from the linked endpoint proofs.
+
+At \(C=4/5\), give each of the eight plans avoiding y five
+tickets, each of the six plans matching twice one ticket, and
+y four tickets. One shared draw chooses all three omissions.
+A uniform blind draw mixed with full trust needs trust weight
+\(68/95\) to reach the same C. Its worst score is only
+\(33/190\), attained when all predictions fail. Coordinating
+*which two* to distrust buys the improvement over this mixture.
+For a fair-bit implementation draw six bits and retry values
+50 through 63. The expected cost is \(192/25\) bits. No bounded
+number of fair bits gives the exact law since 1/50 is not dyadic.
+
+* The next segment for every k ≥ 2
+:PROPERTIES:
+:ID: org:01a27166-1cbc-7720-aadc-0b69622623f0
+:ADDED: [2026-12-13 Sun 14:54]
+:END:
+
+The first segment is \((B-C)/(N-1)\) up to \(C_0=2B/(N+1)\).
+Let e be the largest even integer at most k and put
+\[
+ D=N-1-2k,\qquad C_1=B/(k+1+D(e-1)/(2e)).
+\]
+On \([C_0,C_1]\) the exact guarantee is
+\(R=(B-(k+1)C)/D\). The optimal law on omissions is unique.
+For k=2 this coincides with the full high-consistency segment.
+
+Indeed write q for the plan probabilities, s for pointwise
+scores, and \(g_x=s_x-R\ge0\) off y. Every plan passes B inputs.
+Inverting the score matrix \((J-I)^{\otimes k}\), with J the
+three by three all-ones matrix and single inverse \(J/2-I\), gives
+\[
+ Bq_z=R+(-1)^j(c-R)+\sum_{x\ne y}(-1)^{m(z,x)}g_x ,
+\]
+where m counts agreements and \(j=m(z,y)\). Average over z with
+j=1. Each error outside the lone match cancels its sign under
+the two alternative choices. Only single errors at the matching
+coordinate survive, with positive sign. Hence
+\[
+ 0\le 2R-c+k^{-1}\sum_{d(x,y)=1}g_x,\qquad
+ B=c+(N-1)R+\sum_{x\ne y}g_x\ge(k+1)c+DR .
+\]
+Equality at the bound forces \(c=C\), every j=1 probability
+zero and all excess confined to single errors. Hold the sole
+match at i. Flipping the choice at any other coordinate exchanges
+the signs of its two single errors and leaves all other terms
+fixed. Their excesses must coincide. Vary i to cover every
+coordinate. The zero equation at i then gives each excess there
+as \((C-2R)/2\).
+
+Conversely prescribe just those scores. Their sum B normalizes
+the inverse, and summing each pair of signs yields
+\[
+ Bq_z=R+(-1)^j(C-R-j(C-2R)).
+\]
+For odd j this is \((j-1)(C-2R)\), nonnegative from \(C_0\).
+For even j it is \(C-j(C-2R)\), nonnegative precisely up to
+\(C_1\) when tested at e. This proves attainment and the strict
+failure of this bound to be sharp above \(C_1\). In particular
+the three-request ticket law is forced. Any equally likely
+finite seed set realizing it has size divisible by 50.
+
+* Working back from full trust
+:PROPERTIES:
+:ID: org:01a27166-1cbc-7720-aadc-0b68d83771ea
+:ADDED: [2026-12-13 Sun 14:54]
+:END:
+
+Write \(h=C/B,\ t=1-C,\ v=t/h\). For \(0\le v\le1\)
+the endpoint result gives \(R=t+h\). For \(k\ge3\) and
+\(1\le v\le 2k/(k-2)\) we have
+\[
+ R=2(t+(k+1)h)/(k+2).
+\]
+Indeed a plan with \(l=k-j\) contributes \(2^{-l}\) to
+\(S_k\) and \((2l/k)2^{-l}\) to \(S_{k-1}\).
+Weight the two means by 2 and k. The coefficient is
+\(2(l+1)2^{-l}\le2\) with equality at l=0,1. At j=0 it
+is \(2(k+1)/B<2\), so the upper bound uses \(c=C\).
+Put \(u_0=C,\ u_{k-1}=2k(t-h)/(k+2)\), remainder at k.
+The stated interval ensures nonnegative masses. The last two
+means tie and earlier means are at least \(4h\ge R\) since
+\(v\le k+3\).
+
+For k=4 and 5 the preceding segment is \(R=2h+t/k\) on
+\(4\le v\le16\) and \(10/3\le v\le20\), respectively.
+Indeed \(S_{k-1}\) alone gives this bound since \(2l/2^l\le1\)
+and \(2/B<1/k\). Take \(u_0=C,\ u_{k-2}=a,\ u_{k-1}=t-a\).
+The last three means in increasing distance order are
+\[
+ 4h+a/\binom k2,\qquad 2h+t/k,\qquad h+t/2-a/4.
+\]
+Thus choose \(a/h=\max(0,(k-1)(v-2k)/2)\). It must be at
+most both v and \((2-4/k)v-4\). For k=4 the positive branch
+is \(3(v-8)/2\le v-4\) up to 16. For k=5 it is
+\(2(v-10)\le\min(v,6v/5-4)\) up to 20. The zero branches
+satisfy both bounds at the stated lower endpoints and above.
+Earlier means are at least \(8h\ge R\). This also exhibits
+nonuniqueness for k=4 at \(C=2/3\), where any \(0\le a\le1/6\)
+works.
+
+* Joining the segments
+:PROPERTIES:
+:ID: org:01a27166-1cbc-7720-aadc-0b67dd196eb1
+:ADDED: [2026-12-13 Sun 14:54]
+:END:
+
+For four requests \(C_0=16/41,\ C_1=1/2\). At the latter
+v=16, completing the curve. The two higher breakpoints are
+\(4/5,16/17\).
+
+For five requests \(C_0=16/61,\ C_1=32/93\). The remaining
+interval is \([32/93,8/13]\), ending at v=20. Here
+\[
+ R=(6-33C/16)/41.
+\]
+In \(25S_3+10S_4+6S_5\) the coefficients for j=0 through 5
+are \(63/16,41/8,6,6,5,6\). This gives the upper line.
+The already constructed laws at the endpoints give respectively
+\(12/93\) and \(3/26\), both on that line. Mixing the two
+laws with the weights interpolating C proves the whole interval.
+The last two breakpoints are \(48/53,32/33\).
+
+These certificates leave the general interior for larger batches
+to the linked finite program. See [[file:controls.org][pooling and label laws]] and
+[[file:workload.org][the inspection scenario]] for the limits of a deployment reading.
