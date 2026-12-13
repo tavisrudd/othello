@@ -1,0 +1,161 @@
+#+title: phasor-recurrences · Private review and release gates
+#+date: 2026-12-12
+
+* Authority and identity
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-707ab4a3782f
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+Tavis authorized private development of this proposed paper on 12 December
+as recorded at [[file:index.org::22][C1482, cf208d0f6]]. The [[file:../C1479/phasor-recurrences.org][C1479 editorial brief]] and
+its audience, example and scope apply to this round. There was no baseline
+PDF. The title, alias, final separation and release still await Tavis.
+Author and owner Tavis Rudd. No release, external upload or export.
+
+The [[file:../../papers/phasor-recurrences/main.tex][source]] and [[file:../../papers/phasor-recurrences/main.pdf][paper]] at =c67a40c4c= are the eight-page first review
+version. SHA-256 =bf4126cf87f0d024ca09232f3ad3b95876bdb92336f664b6829bdde08fd28dea=.
+The [[file:visual-plan.org][plate plan]] and [[file:visual_proof/phasor-width.pdf][guide]] at =4c24de185= use seven numbered
+plates after the cover. SHA-256
+=a982eda60d300488072fb0d9599a0e926d8eaf161d5e0b52832c8624054e8e3e=.
+
+* Calibration and evidence
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-707941cc8ee5
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+At =c67a40c4c= the introduction situates =thm:width= using the five
+sources below. I compared selected extracted primary passages against
+[[file:../C1449/2026-12-12-width-audit.md::35][the existing bibliography, hashes and read-depth register]].
+These are partial checks. No external source was reread in full, no
+absence claim is made and the proof needs no external recurrence theorem.
+
+- Verrill, arXiv math/0407327, §3 Corollary 6 and Example 15. Use
+  squared weights, credit parity and describe loss of a shift at zero.
+- Borwein, Straub, Wan and Zudilin, DOI 10.4153/CJM-2011-079-2, §2.1
+  between Theorems 2.6 and 2.7. Give the equal-step polynomial explicitly.
+- Dumitraşcu and Suciu, arXiv 2607.25160, opening summary of the minimum
+  width before Theorem 1, with §6 located by C1449. Give the equal-step
+  answer separately from the collision theorem.
+- Mishnyakov, Morozov and Reva, DOI 10.1016/j.nuclphysb.2024.116746,
+  §2.1 following (11). Credit the clustered count in product systems.
+- Nguyen-Dang, Hexagon 2611.00019v1, Proposition 2.1. Separate detection
+  of singular points from a multiplicity lower bound.
+
+The [[file:../C1449/2026-12-12-oscillatory-rank.md][analytic argument]] supplies §2 parity compression,
+=lem:pair=, =lem:separation=, =prop:modes= and =lem:indicial=.
+The real-ray estimate excludes a flat remainder. The loop commutators
+resolve individual lengths. Section 5 matches endpoint amplitudes by
+the gamma integral and checks the surviving 2/3 term by hand.
+No numerical elimination, software run or formal proof is invoked.
+[[file:demo.org][The demo]] keeps the seven finite controls separate. Per C1480 the scalar
+Cauchy and degree results (C1450, C1454, C1455) and C1451 complexity
+results need separate release homes before a final split decision.
+
+* Rendered checks
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-7078f15a306d
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+Run =make -C papers/phasor-recurrences check= and
+=make -C notes/C1482/visual_proof check= from the monorepo. Use
+=update= in place of =check= to regenerate. The guide borrows the
+manuscript's pinned environment. Both rebuilt byte-identically in
+temporary directories. The pinned Nix shell may warn about the future
+removal of its TeX scheme. No PDF warning gate failed on the final builds.
+
+- Manuscript pp. 1–2. Read the question, conventions, theorem, two rows,
+  and prior results. The endpoint counts in the example match Figure 1.
+- Pages 3–5. Checked displayed powers, row dimensions, loop arrows,
+  labels for both tens and the two signed differences. The figure and
+  caption share a page. Pages 6–8. Checked symbol, proof conclusion,
+  cancellation table, disclosure before bibliography and final references.
+- Guide. Inspected all eight White Atlas A4 landscape pages in colour
+  and grayscale, including cover vector lengths, exact stack heights,
+  alternating states, distance arrow, loop grid, indicator multiplicity
+  and split comparison. Repositioned labels and shortened arrows to avoid
+  contact with rings. The exact examples use different marks in grayscale.
+  Title, author, language, subject, visible month and plate numbers checked.
+  No public link is offered. The explicit pending destination replaces
+  an unverified URL. The repository checker reports 14 labelled panels
+  (3 exact examples, 9 local arguments, 2 imports from the paper).
+  Run =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1482/visual_proof/phasor-width.pdf=.
+- The author line and =disclosure.tex= match =skewness-peaks= verbatim.
+  Public README and mandatory blocks, accordion, link and browser checks,
+  summary listing, mirror sync and release validation wait for approval.
+  No manuscript text is designated for removal by the guide.
+
+* Checklist disposition
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-70778cf0cb7f
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+The boxes below track this private round against [[file:../editorial/checklist.md][the checklist]].
+A checked preparation item concerns the authorized private draft only.
+
+* Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-70766eafa963
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+* Review and revision
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-70753685be1d
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+:PROPERTIES:
+:ID: org:01a26e2a-0c20-70c4-a03b-707446b156e2
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

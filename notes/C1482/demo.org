@@ -1,0 +1,60 @@
+#+title: phasor-recurrences · Which collision changes the recurrence?
+#+date: 2026-12-12
+
+Private feasibility note for [[file:~/src/ergodis-private/notes/C1677/index.org][Ergodis C1677]]. Implementation, performance
+tests and release decisions remain there. [[file:../C1480/release.org::149][C1480]] sets the boundaries.
+
+* A decision for the user
+:PROPERTIES:
+:ID: org:01a26e2a-0c13-737a-8cbf-cad424ab9737
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+A symbolic-computation user has a moment sequence from a planar walk
+with independent uniform directions. Can they save a shift in a
+polynomial recurrence after changing one step? Show a signed-sum
+histogram and a separate count of occupation vectors. An occupied site
+can hold several vectors. Keep each mark individually selectable.
+The [[file:visual_proof/phasor-width.pdf][guide]] shows the occupation grid on plate 4 and the change on plate 7.
+
+- Start with (3,1,1,1,10). With 10 positive, the remaining signed sums
+  give totals 4,6,8,10,10,12,14,16. Eight positive occupations, seven
+  locations, one double factor at 100. Width eight requires nine terms.
+- Change 3 to 4. The rows become (17,15,13,11) and (9,7,5,3).
+  Select the two old tens and follow them to 9 and 11. The factor pair
+  becomes (x−81)(x−121). Width stays eight. Show the first two columns
+  of the cancellation table only for the original instance. The leading
+  cancellation is a local calculation distinct from the width.
+- Compare (1,2,4,7). Reversing the longest step or all three others gives
+  zero. Of sixteen occupations two are balanced, leaving seven positive
+  ones. Here the width falls. Compare also (1,1,2,2,4) to see three
+  copies of x−4 among just five distinct roots.
+
+* Finite checks and stop conditions
+:PROPERTIES:
+:ID: org:01a26e2a-0c13-737a-8cbf-cad33317366d
+:ADDED: [2026-12-12 Sat 23:49]
+:END:
+
+Use [[file:../C1449/elimination/2026-12-12-c1449-elimination.md][C1449’s seven elimination controls]] with their existing source, hashes
+and stated arithmetic conventions. Count minus signs within equal
+lengths, without binomial weights. For exact rational inputs restore
+squared scale after clearing denominators. Reject equality inferred from
+floating-point proximity. Check D, the zero count, reflection symmetry,
+the sum of all counts, and each factor multiplicity. Changing the
+input order must preserve all outputs. A common positive scale preserves
+width and multiplies each root by its square.
+
+Compare to enumerating the product of the multiplicities plus one per
+group, D = ∏(n_j+1). In the distinct case D = 2^n. For integer lengths
+a histogram via successive additions may help when the total sum is
+small. Include exact-integer cost and memory. Cap the work and report a
+refusal rather than silently merging bins. Distinguish checking a supplied
+recurrence from merely listing its forced leading factors. A finite
+prefix agreeing with a guessed recurrence establishes neither validity
+for all m nor minimality. The analytic lower bound comes from =thm:width=.
+
+Keep scalar variation ranks, the sphere adjustment, recurrence degree
+optimization and counting hardness in separately labelled demonstrations
+after scope decisions. No timing claim follows from the width. Defer a
+speed comparison unless a real caller has a larger exact workload.

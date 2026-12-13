@@ -51,3 +51,7 @@ Check the statements against the cited evidence and literature. Work
 the difficult inference into the figures. Distinguish examples and
 analytic proofs from software or benchmark claims. Check all rendered
 pages. Link the review record, outstanding issues and demonstration.
+
+Private first round · 12 December. [[file:../../papers/phasor-recurrences/main.pdf][Manuscript]] · [[file:visual_proof/phasor-width.pdf][Visual guide]] ·
+[[file:visual-plan.org][Plate plan]] · [[file:demo.org][Ergodis demonstration]] · [[file:review.org][Review, calibration, evidence and open gates]].
+The [[file:../C1479/phasor-recurrences.org][private brief]] governs the first draft. Release remains with Tavis.
