@@ -5,7 +5,9 @@
 :ID: org:01a27099-cead-727f-810a-5dbf26d7de86
 :ADDED: [2026-12-13 Sun 11:10]
 :END:
-Consider a fixed interior mean target x*, corresponding to scores
+Select m of n items, 1≤m<n, with probability proportional
+to the exponential of their total score. Write osc v for the
+maximum entry minus the minimum. Consider a fixed interior mean target x*, corresponding to scores
 β* modulo constants. Write x(β) for the fixed-size mean and
 A(β)=∂x/∂β for its Fisher covariance on the quotient. Work first
 with the linearized model A=A(β*), positive definite there.
@@ -22,8 +24,11 @@ The controller subtracts γw from the current score. A target
 move or additive actuator perturbation after this step has
 norm bounded by a_t.
 
-At γ=3/8, even e=1/3 permits strictly contracting delayed dynamics.
-For comparison, at γ=1 an exact delayed correction has period
+At γ=3/8, even e=1/3 permits geometric decay to zero of the
+unforced state. The certificate does not imply contraction
+between trajectories. An admissible solver may jump between
+two relative errors of opposite signs at a threshold.
+For comparison, at γ=1 an unforced exact delayed correction has period
 six in the nonzero linear modes. More accuracy in the direction
 alone cannot repair that gain choice.
 
@@ -53,7 +58,10 @@ metric and directional certificate at every step.
 
 The [[file:../C1523/extremes.org::*Exact one- and two-step suprema][one-step Fisher bound]] gives e≤1/3 in exact arithmetic
 from a zero solve guess, even though the CG steplength depends
-on the right side. The preconditioner uses the Fisher comparison
+on the right side. Indeed in preconditioned coordinates the
+spectrum lies in [1,2], and energy minimization does at least
+as well as the degree-one error polynomial 1−2z/3.
+The preconditioner uses the Fisher comparison
 credited in [[file:../C1523/sampling.org::*A direct match][C1523]]. In a numerical implementation verify the
 relative solve error with [[file:../C1525/direct.org::*Opus comparison and stop rules][true residual enclosures]]. A zero
 residual input should return zero. A nonzero absolute solve
@@ -67,7 +75,7 @@ For a uniform stability margin any e≤.35 works since
 :ADDED: [2026-12-13 Sun 11:10]
 :END:
 For the true mean map at a stale score β*+v let C=A(β*+v)
-and z=C⁻¹(x(β*+v)−x*). Assume throughout the score segment
+and z=C⁻¹(x(β*+v)−x*). Assume 0≤δ<1 and throughout the score segment
 \[
              (1-\delta)A\preceq A(\beta^*+tv)
                        \preceq(1+\delta)A,\quad 0\le t\le1 .

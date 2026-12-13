@@ -101,9 +101,13 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    the exact worst case at every step. Prioritize a separate
    numerical analysis scope after priority review. Give Opus
    the [[file:../C1525/direct.org][direct solver]] and [[file:../C1525/audit.org][coverage cost without fitting]].
-7. [[file:../C1530/index.org][C1530 · long-run controller stability]]. Tavis's current
-   question. Connect [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]] to sampled
-   feedback and test how implementation errors accumulate.
+7. [[file:../C1530/index.org::*Controller results and review map][C1530 · long-run control]]. [[file:../C1530/switching.org][Change the switching clock]]
+   of [[file:../../papers/conference-noise-metastability/README.md][conference-noise-metastability]] at fixed equilibrium.
+   The same histogram can drive [[file:../C1530/drift.org][different allocation bias]].
+   Distinguish [[file:../C1530/lag.org][stable delayed correction]] from [[file:../C1530/sampled.org][realized quota control]].
+   Prioritize checking the switching and maximum-gap results
+   separately before choosing a paper split. No additional paper
+   counted in the forecast yet.
 8. Next independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
    bundling the bits result with attention. Preserve the access model.
 9. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
