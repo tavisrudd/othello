@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=25mm,headheight=15pt,headsep=10mm,footskip=14mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{ink}{HTML}{152B41}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={What survives a missing observation?},pdfsubject={Six mathematical studies and a scaling law}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}WHAT SURVIVES A MISSING OBSERVATION?}
+\fancyhead[R]{\sffamily\small\color{sea}PRIVATE DRAFT}
+\fancyfoot[L]{\sffamily\small 13 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries\large}{}{0pt}{}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\newcommand{\entry}[3]{\par\medskip\hyperref[sec:#1]{\textsf{\textbf{#2}}}\hfill\pageref{sec:#1}\par #3\par}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\color{sea}\bfseries RESEARCH NOTES\hfill 13 DECEMBER 2026}\par
+\vspace{12mm}
+{\sffamily\color{ink}\bfseries\fontsize{32}{36}\selectfont What survives a\\missing observation?\par}
+\vspace{5mm}
+{\large An audit log loses a setting. A network monitor drops a reading.
+A receiver cannot tell whether a third path is present. In each case
+we can say exactly what the available information buys us.\par}
+\medskip
+The first three studies follow a fixed budget from the selection rule
+to the documents a reader sees. A short interlude asks what happens
+when many audits share one missing setting. The last three studies
+can be read independently.
+\medskip\hrule
+\entry{recovery}{Recover a lottery}{Why changing six weights loses to choosing one count first.}
+\entry{scale}{Interlude \enspace How fast does recovery deteriorate?}{One generating function gives matching bounds across many batches.}
+\entry{fit}{Fit, draw and differentiate}{Turn inclusion promises into integer weights and price a change in allocation.}
+\entry{display}{Display a sample of sources}{Reserve places for heavy sources and measure the error on the remainder.}
+\entry{network}{Protect a network reading}{Five extra measurements protect a basis of thirty-five.}
+\entry{lift}{Choose records before fixing precision}{One test over a finite field protects every digit of a lifted configuration.}
+\entry{signal}{Decide whether a path is present}{Even a continuum of noisy readings can conceal the decisive moment.}
+\vfill
+{\small\sffamily\color{sea}Private working draft \enspace / \enspace Mathematical guarantees only}
+\clearpage\input{recovery}
+\clearpage\input{scale}
+\clearpage\input{fit}
+\input{sensitivity}
+\clearpage\input{display}
+\clearpage\input{network}
+\clearpage\input{lift}
+\clearpage\input{signal}
+\end{document}

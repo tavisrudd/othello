@@ -1,0 +1,143 @@
+\section{From promised rates to an actual draw}\label{sec:fit}
+
+The six-document experiment may start with promises to sources rather
+than weights. At the neutral setting the six inclusion rates are
+\[
+         (7/23,1/2,16/23\mid 1/2,1/2,1/2).
+\]
+Indeed the triples containing the first document have total weight
+$7$ out of $23$. Complementing a triple and swapping documents one
+and three preserves its probability. This gives the remaining rates.
+How can we work backwards when no one supplies the weights?
+
+Let $0<m<n$ and prescribe $0<b_i<1$ with $\sum_i b_i=m$.
+For an $m$-subset with indicator $X$ use probability proportional to
+$\exp(\theta^T X)$, so its item weights are $w_i=e^{\theta_i}$.
+Start all weights at one. Compute the current inclusion probabilities
+$x_i$ and move each log weight by half the difference in log odds,
+\[
+ \theta'_i=\theta_i+\tfrac12(\ell(b_i)-\ell(x_i)),\qquad
+ \ell(y)=\log\frac{y}{1-y}.
+\]
+Each step at least halves the relative entropy
+$K=\mathrm{KL}(P_b\Vert P_x)$ from the desired law to the current
+one. Subscripts on $P$ refer to inclusion rates.
+
+\subsection{Why the joint law improves}
+
+Write $A$ for the log normalizer. Its gradient is $x$ and its
+Hessian is the indicator covariance $C$. Constant shifts of all log
+weights do nothing. On the perpendicular space $C$ is positive
+definite since exchanges span the zero-sum directions. Every interior
+rate vector has a unique fit modulo shifts. Indeed the convex hull
+of the indicators is the unit cube sliced at sum $m$ (two fractional
+coordinates allow a perturbation, and exactly one is impossible).
+It contains a relative ball around $b$, so $A(\theta)-\theta^T b$
+grows at least linearly there as $\|\theta\|\to\infty$ on the
+perpendicular space. Its minimizer has rates $b$.
+
+Put $d_i=x_i(1-x_i)$, $D=\operatorname{diag}(d)$ and
+$M=D-dd^T/\sum_i d_i$. We use the sharp comparison of
+\href{https://arxiv.org/abs/2607.13990v2}{Cesari and Colomboni,
+Theorem 1.1 and (3)}, for this fixed-size product law,
+\[
+                    M\preceq C\preceq 2M .
+\]
+For the upper bound subtract the $d$-weighted mean from a test
+vector before applying $C\preceq 2D$. On zero-sum vectors the
+inverse form of $M$ is $\sum_i h_i^2/d_i$, since $MD^{-1}h=h$.
+
+Let $F$ be the convex conjugate of $A$ on the slice and let
+$\phi(x)=\sum_i[x_i\log x_i+(1-x_i)\log(1-x_i)]$.
+For $B_f(y,x)=f(y)-f(x)-\nabla f(x)^T(y-x)$, inversion of the
+comparison and integration along a segment give
+\[
+ \tfrac12 B_\phi(y,x)\le B_F(y,x)=\mathrm{KL}(P_y\Vert P_x)
+             \le B_\phi(y,x).
+\]
+Here the Hessian of $F$ in the slice is the inverse covariance,
+and the equality follows by taking the mean log likelihood ratio.
+Thus the sum of binary divergences certifies the fit.
+
+Set $s=(\nabla\phi(b)-\nabla\phi(x))/2$. By conjugacy, taking
+the supremum over interior rates,
+\begin{align*}
+ K_{\rm next}-K
+ &= A(\theta+s)-A(\theta)-s^Tb \\
+ &= \sup_y\{s^T(y-b)-B_F(y,x)\}\\
+ &\le \sup_y\{s^T(y-b)-B_\phi(y,x)/2\}
+ =-B_\phi(b,x)/2\le-K/2 .
+\end{align*}
+The middle supremum is attained at $b$ by the choice of $s$.
+
+\paragraph{Why stop halfway?}
+For any fixed multiplier $0\le\alpha\le1/2$ in place of $1/2$,
+convexity in log weights gives worst ratio $K_{\rm next}/K\le1-\alpha$.
+For one draw with current probabilities $(u,(1-u)/2,(1-u)/2)$ and
+uniform target, the updated first probability has order $u^{1-\alpha}$.
+The leading coefficient of $\log(1/u)$ in $K$ changes from $1/3$
+to $(1-\alpha)/3$ as $u\downarrow0$. The bound is sharp.
+For two items, current first probability $u$ and target $b_1$,
+the new log odds are $(1-2\alpha)\ell(u)+2\alpha\ell(b_1)$.
+For $\alpha>1/2$ the limiting ratio is
+$(2\alpha-1)(1-b_1)/b_1$, unbounded as $b_1\downarrow0$.
+
+\subsection{Keeping the sampler exact after rounding}
+
+With rational targets and $0<\tau<1$, take $h=\min(m,n-m)$ and a
+power of two $\delta\in[\tau/(16h),\tau/(8h)]$. At each step
+replace the proposed weights by integers
+\[
+ u_i=w_i^2\frac{b_i(1-x_i)}{(1-b_i)x_i},\qquad
+ w'_i=\left\lceil\delta^{-1}\sqrt{u_i/\min_j u_j}\right\rceil .
+\]
+These ceilings can be taken by integer comparisons. Up to common
+scale the log weight errors lie in $[0,\delta]$. Two samples differ
+by at most $h$ exchanges, so the log score errors have range at most
+$h\delta$. The log normalizer shift lies between the extremes.
+Hence $K_{\rm next}\le K/2+h\delta$. From uniform initialization
+$K_0\le\log\binom nm\le n\log 2$, so $\lceil\log_2(2n/\tau)\rceil$
+steps give $K\le\tau$.
+
+To bound storage, let $S$ be the log weight range and $L$ the range
+of target logits. Excluding item $i$, the ratio $e_m/e_{m-1}$ lies
+between $(n-m)/m$ times the smallest and largest weights by counting
+extensions of each $(m-1)$-set. Since $x_i/(1-x_i)=w_i e_{m-1}/e_m$
+on that exclusion, the next range is at most $S+L/2+\delta$.
+After $k$ steps each weight needs
+$O(1+\log(1/\delta)+k(L+\delta))$ bits. Intermediate sums can
+be far larger.
+
+For an exact draw form a binary tree of products of $(1+w_i z)$
+truncated at degree $m$. At a node asked for $a$ items, split into
+$j$ and $a-j$ with integer masses $e_j(\mathrm{left})e_{a-j}(\mathrm{right})$.
+Choose by a uniform integer in their total range and recurse. Products
+of conditional probabilities telescope to the desired law. The
+same coefficients on item exclusions give every $x_i$ exactly.
+The draw has exactly $m$ items and the rounded law is within
+$\sqrt{\tau/2}$ in total variation of the ideal law by Pinsker's
+inequality.
+
+\subsection{Will later preference changes undo the fit?}
+
+Write $\epsilon=\sqrt{\tau/2}$ and
+$\rho=\min_{i\ne j}b_i(1-b_j)$. When $\epsilon<\rho$, even
+arbitrary common policy changes applied to both laws admit a bound.
+The event that $i$ enters and $j$ does not has ideal probability at
+least $\rho$ by pairwise negative correlation. Indeed on excluding
+both, the sign reduces to $e_{m-1}^2\ge e_{m-2}e_m$ by Newton's
+inequalities. Its probability changes by at most $\epsilon$.
+Dividing by the reverse event recovers $w_i/w_j$. Thus the log
+weight errors have range at most
+$R=\log((\rho+\epsilon)/(\rho-\epsilon))$.
+
+Multiplying each item by the same respective factor in both laws
+leaves these errors unchanged. The log likelihood ratio has range
+at most $hR$. For a likelihood ratio of mean one in $[a,c]$,
+$a<c$, the chord bound on its positive excess over one gives
+$\operatorname{TV}\le(c-1)(1-a)/(c-a)$. Maximizing with
+$c/a\le e^{hR}$ gives $\tanh(hR/4)$ at $c=1/a=e^{hR/2}$.
+Identical laws are immediate. The two optimal recovery errors
+therefore differ by at most this bound. Using a fitted minimax
+lottery on the ideal family costs at most twice this bound in
+excess error by the triangle inequality.
