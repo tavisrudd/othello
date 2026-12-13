@@ -1,0 +1,152 @@
+#+title: C1494 · Two endings suffice against random eviction
+#+date: 2026-12-13
+
+* A fixed pair of continuations
+:PROPERTIES:
+:ID: org:01a26eb4-a90f-70ee-8cf5-41aef38c8137
+:ADDED: [2026-12-13 Sun 02:21]
+:END:
+
+The [[file:2026-12-13-eviction.org][eviction theorem]] remains true for a randomized rule with a
+hard support cap and success probability strictly greater than
+one half on each fixed input. Success is simultaneous over the
+query ball with one realized set of weights. The adversary need
+not observe the random choices. No claim is made about expected
+support, expected error or a fresh randomization for every query.
+
+Keep the same prefix and grids. Fix the two possible endings
+before any eviction. In the notation of the proof they are
+\[
+  (k,l)=(0,1),\qquad (k,l)=(1,0).
+\]
+Success on the first forces every available input type of label
+zero to survive the prefix. Success on the second forces every
+type of label one. Each claim holds simultaneously across the
+whole label because the proof uses the same f and g for every
+node of that label. In both cases the suffix is distinct from
+every prefix type. For any other label j use $f=\lambda_j$ in
+the first ending. It is zero on the suffix and exactly the
+indicator of label j on the prefix. The same g still bounds total
+prefix weight. Inequality (3) of the eviction proof holds, and the
+cardinal polynomial on grid B alone forces every j node to survive,
+without interference from any other label.
+
+Couple the two runs using the same random tape through the prefix.
+The intersection of their success events has positive probability.
+On that intersection every distinct prefix token must have survived
+simultaneously. This proves the online lower bound for the same hard
+cap. When N is small use the deterministic offline obstruction,
+which rules out even a single successful output below its bound.
+The upper construction is deterministic. The tied case likewise
+follows from its offline obstruction.
+
+* Equal input masses
+:PROPERTIES:
+:ID: org:01a26eb4-a90f-70ee-8cf5-41ad6b7bc658
+:ADDED: [2026-12-13 Sun 02:21]
+:END:
+
+For arbitrary values the same streaming coefficient $d+1$ holds
+with equal input masses along every sequence with
+\[
+ \frac{\log N}{L/\sqrt{\log L}}\longrightarrow\infty ,
+ \qquad L=\log(1/\varepsilon)\to\infty.
+\]
+Here an entire suffix of identical tokens replaces the heavy last
+token. The summaries may still reweight survivors. This condition
+on N is sufficient and no lower threshold is claimed.
+
+Indeed fix the lower degree of the eviction proof, put
+$r=(d+1)n_p$ and $H_0=\exp(3p\sqrt{\log(p+1)})$. We need only
+$N\ge r(1+H_0)$, which follows from the displayed condition since
+$\log r=O(\log p)$ and $p\sim(1-\eta)L/\log L$. Put
+\[
+ b=\left\lfloor N/(r(1+H_0))\right\rfloor\ge1 .
+\]
+Present b copies of every prefix type in the same order for both
+endings. Fill the remaining slots with one of the two suffix types.
+With all token masses equal, rescale the prefix to mass one. The
+suffix then has total mass
+\[
+ H=N/(rb)-1,\qquad H_0\le H<2H_0+1 .
+\]
+Combining identical copies is exact for both the input and every
+candidate output. The bounds on $\varepsilon H$ and $1/(\tau H)$
+in the eviction proof are unchanged up to constant factors. The
+same two-success argument applies at the cut after the prefix,
+before any suffix type is revealed. This proves the claim, including
+for streams with $\log N=o(L)$ that meet the stated growth condition.
+
+For the offline theorem, equal input masses suffice uniformly over
+all N. For $N>1$ use $s=\min(N,1+dM_p)$ distinct types of the
+[[file:2026-12-13-support.org][anchored lower example]], including the anchor. Give each type
+$\lfloor N/s\rfloor$ or $\lceil N/s\rceil$ copies, with the
+counts summing to N. The anchor's tilted probability is at least
+$e^{-B}/(2s)$ and each labelled type has mass relative to the
+anchor at least $1/2$. Thus the constant in the ratio error bound
+is $O_{B,d}(s^2)$ and the required absolute error condition at
+the anchor is of order $1/s$. Polynomial factors in p do not
+alter the degree squeeze. In the tied case the same balancing
+gives mass at least $1/(2s)$ on every distinct selected key, now
+using $s=\min(N,M_p)$. The singleton cases are immediate.
+
+* Finite input precision for the equal-mass examples
+:PROPERTIES:
+:ID: org:01a26eb4-a90f-70ee-8cf5-41ac33ccb9ba
+:ADDED: [2026-12-13 Sun 02:21]
+:END:
+
+Fix h,d,B. All keys and values above in the equal-mass lower
+examples can be supplied with $O_{h,d,B}(1+L)$ fractional bits.
+For the streaming lower bound use the two fixed suffixes, and
+round the common prefix identically. Round every coordinate toward
+zero on a dyadic mesh of width δ. This preserves the unit ball
+for the keys. The untied examples have a fixed margin below
+diameter one, so still obey the diameter bound for small enough δ.
+For tied examples use the rounded keys as the values.
+
+Here is the needed uniform comparison for any nonnegative weights
+on the same token indices. A logit changes by at most
+$B\sqrt h\,\delta=\gamma$. Each normalized probability changes
+by a factor between $e^{-2\gamma}$ and $e^{2\gamma}$ on its
+positive support. Subtract an original reference value from all
+values before comparing probability weights. The norm of the
+output difference is then bounded by
+\[
+             2(e^{2\gamma}-1)+\sqrt{\max(h,d)}\,\delta .
+\]
+The same bound holds independently for a summary. Choose δ with
+the stated bit length making each bound at most $\varepsilon/2$.
+A successful rounded output lifts on the same indices to error
+at most $2\varepsilon$ for the ideal example. This constant factor
+leaves all lower tests valid by taking ξ strictly below
+$\eta/(1-\eta)$ in the eviction proof. Equivalently choose the
+lower degree with tolerance $2\varepsilon$ from the start.
+
+In the streaming comparison the discarded types must remain
+distinguishable. The first-coordinate nodes are cosines of angles
+from integer multiples of $\pi/(3p)$, with distinct angles in
+$[0,\pi]$. Adjacent distinct nodes among the two levels differ
+by at least a constant times $p^{-2}$ by the cosine difference
+formula and the chord bound for sine. The remaining coordinate
+lists have spacing $1/p$. The inverse key map has derivative
+$s/(t(1+sy))$ bounded below by $e^{-B/\sqrt h}/\sqrt h$ on
+$[0,1]$. Prefix labels are separated by a fixed distance. The
+new suffix label is at distance at least $\tau/4$ from any
+original label. Since $\log(1/\tau)=o(L)$, rounding at the
+chosen scale preserves these distinctions. Copies of a surviving
+type can always be combined into one entry.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26eb4-a90f-70ee-8cf5-41ab928b745a
+:ADDED: [2026-12-13 Sun 02:21]
+:END:
+
+Two possible final values suffice in every dimension, including
+the scalar case. A success probability above one half therefore
+does not lower the leading support cost. The heavy suffix can be
+replaced by repeated equal masses for the stated lengths. This
+does not settle equal masses for shorter streams, random arrival
+orders, or a model that allows synthesized outputs. No trained
+workload or runtime claim is made.

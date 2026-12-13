@@ -8,7 +8,10 @@
 :END:
 
 In the [[file:2026-12-13-support.org][subset problem]] fix positive integers h,d and query radius
-$B>0$. Tokens arrive with positive, unnormalized masses. The final
+$B>0$. Keys have Euclidean norm at most one and values have
+diameter at most one. In the separate tied model values equal
+keys and diameter two is allowed. Tokens arrive with positive,
+unnormalized masses. The final
 attention uses the normalized masses. A deterministic rule retains
 a set of original tokens after each arrival. A dropped token cannot
 be used in the final output unless a copy arrives again. The rule
@@ -20,8 +23,9 @@ tokens after any step. This is a restriction on which original
 tokens can appear in the output, with no charge or lower bound
 on the size of an auxiliary sketch. Assume exact real arithmetic.
 
-For streams of length N the worst minimum budget achieving uniform
-Euclidean error ε on $\|u\|_2\le B$ is
+For each N take the least budget for which one deterministic rule
+succeeds on every admissible stream of length N. Success means
+uniform Euclidean error at most ε on $\|u\|_2\le B$. This budget is
 \[
  (1+o(1))\min\left(N,\ \frac{d+1}{h!}
        \left(\frac{L}{\log L}\right)^h\right),\qquad
