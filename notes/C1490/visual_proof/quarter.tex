@@ -1,0 +1,445 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdflang={en},pdftitle={A Quarter of the Power},
+ pdfauthor={Tavis Rudd},pdfsubject={Private guide to fixed-target counting for random phasors}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / C1490 / fixed-target counting}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\pmark}[2]{\fill[blue] (#1,#2) circle (3.1pt);}
+\newcommand{\qmark}[2]{\draw[red,line width=1.3pt] (#1,#2) ++(-.10,-.10) rectangle ++(.2,.2);}
+\newcommand{\ticks}[1]{\draw[secondary] (1.8,#1)--(11.4,#1);
+  \foreach \i in {1,...,8}{\draw[secondary] ({1.2+1.2*\i},#1) ++(0,-.07)--++(0,.14);
+  \node[below] at ({1.2+1.2*\i},#1) {\i};}}
+\newcommand{\plist}[1]{\foreach \i in {1,4,6,7}{\pmark{1.2+1.2*\i}{#1}}}
+\newcommand{\qlist}[1]{\foreach \i in {2,3,5,8}{\qmark{1.2+1.2*\i}{#1}}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / RANDOM PHASORS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}A quarter of\\the power\par}
+\vspace{12pt}
+{\sizeat{15}{19}A visual guide to a private proof draft\par}
+\vspace{24pt}
+{\sizeat{13}{16}Exact counting near equal path amplitudes\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{24pt}\par
+Eight paths carry a signal. Keep the mean power fixed and change
+four amplitudes by less than a thousandth of their value.
+Can the power density lose smoothness at exactly one quarter?
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\hfill\argumentlabel{exact example}
+\begin{fig}
+\ticks{2.7}
+\foreach \i in {1,4,6,7}{
+ \draw[secondary,densely dotted] ({1.2+1.2*\i},4.45)--({1.2+1.2*\i},2.8);
+ \draw[secondary,densely dotted] ({1.2+1.2*(9-\i)},2.02)--({1.2+1.2*(9-\i)},.66);}
+\plist{4.45}\qlist{.66}
+\node[blue] at (1,4.45) {$P$};\node[red] at (1,.66) {$Q$};
+\draw[gold,dashed] (6.6,.2)--(6.6,4.86);
+\node[above,gold] at (6.6,4.86) {mirror at $4\tfrac12$};
+\end{fig}
+\captionline{Reflect the four dots across the dashed line to obtain the squares.
+Both rows sum to 18. Their squares sum to 102. Use the two rows as
+offsets from the same large integer.}
+\end{minipage}
+\vfill\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{PAIRING}{Look for opposite offsets}
+{Build two receivers with the same mean power. Which pairs of path amplitudes add to a quarter?}
+\begin{panel}
+\sub{Keep four paths fixed}{exact example}
+Start with $b=4096$. Take the four entries $b+p$ for $p$ in
+$P=(1,4,6,7)$. Complete the list with four entries $b-p$ in A,
+or $b-q$ for $q$ in $Q=(2,3,5,8)$ in B.
+\begin{fig}
+\ticks{2.8}
+\foreach \i in {1,4,6,7}{\draw[solidline] ({1.2+1.2*\i},4.9)--++(0,-1.35);}
+\plist{4.9}\plist{3.55}\plist{1.63}\qlist{.28}
+\foreach \y/\s in {4.9/{A\quad +P},3.55/{-P},1.63/{B\quad +P},.28/{-Q}}
+ \node[anchor=east] at (1.8,\y) {$\s$};
+\end{fig}
+\captionline{Horizontal position gives offset magnitude. A join pairs a positive
+offset with a negative one of exactly the same magnitude.}
+\medskip
+Divide by $8b$ to form the weights $w_i$. Each list sums to one.
+For a quarter we need $2b$ in raw units. One entry is too small,
+and even $3(b-8)>2b$. Only a joined pair works.
+\end{panel}\hfill
+\begin{panel}
+\sub{Check the calibration}{local argument}
+Let the phases $\theta_i$ be independent and uniform on the circle.
+Write $Z=\sum_i w_i e^{i\theta_i}$. Received power is $H=|Z|^2$,
+with maximum one since the weights add to one.
+\begin{fig}
+\foreach \i in {1,...,8}{
+ \foreach \j in {1,...,8}{
+  \ifnum\i=\j \pmark{.53+.55*\i}{5.3-.55*\j}
+  \else \draw[secondary] ({.53+.55*\i},{5.3-.55*\j}) ++(-.065,-.065)--++(.13,.13);\fi}}
+\node[blue,anchor=west] at (6,4.1) {$i=j:\quad w_i^2$ survives};
+\node[anchor=west] at (6,2.78) {$i\ne j:\quad \mathbb E e^{i(\theta_i-\theta_j)}=0$};
+\node[anchor=west] at (6,1.45) {$\mathbb E H=\sum_i w_i^2$};
+\end{fig}
+\captionline{Multiply $Z$ by its conjugate. The eight dots are the diagonal terms.
+The other 56 vanish on averaging.}
+\medskip
+The signed offsets sum to zero and their squares sum to $204$ in each
+list. Thus both receivers have mean power $(8b^2+204)/(8b)^2$.
+The largest relative departure from equal weights is at most $8/b$.
+\end{panel}
+\takeaway{The two means agree. Four subsets have mass one quarter in A and none in B.}
+
+\plate{2}{CRITICAL POINTS}{Turn two arrows around}
+{At positive power, could a configuration with a slanted path be stationary? Move that path alone.}
+\begin{panel}
+\sub{Rotate one path}{local argument}
+Write $z_j=w_j e^{i\theta_j}$. Changing one angle moves the tip of
+$Z$ with velocity $i z_j$. The power changes at rate
+$2\operatorname{Re}(\overline Z\, i z_j)$.
+\begin{fig}
+\coordinate (a) at (1.3,1.2);\coordinate (b) at (6.8,1.2);
+\coordinate (c) at (9.8,3.45);
+\draw[solidline,->] (a)--(b) node[midway,below] {other paths};
+\draw[highlight,->] (b)--(c) node[midway,below right] {$z_j$};
+\draw[ink,->,thick] (a)--(c) node[midway,above] {$Z$};
+\draw[other,->] (c)--++(-1.125,1.5) node[left] {$i z_j$ (half scale)};
+\draw[secondary] (c) ++(-.32,-.24)--++(-.24,.32)--++(.32,.24);
+\end{fig}
+\captionline{Illustration. The velocity is perpendicular to the moving path.
+The drawing shows directions, with the same unit on both axes.}
+\medskip
+At a stationary point every velocity must also be perpendicular
+to $Z$. Since $Z\ne0$, all paths lie on its line. Conversely this
+alignment makes every angular derivative zero.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the reversed mass}{visual proof}
+Common rotation changes no power. Rotate until $Z$ points right.
+Write $p$ for the mass pointing left. The two groups have lengths
+$1-p$ and $p$. Watch the endpoint move.
+\begin{fig}
+\foreach \x/\s in {1/0,3.5/{1/4},6/{1/2},8.5/{3/4},11/1}{
+ \draw[secondary,dotted] (\x,.85)--(\x,4.85);\node[below] at (\x,.85) {$\s$};}
+\draw[solidline,->] (1,4.35)--(11,4.35) node[midway,above] {all forward};
+\draw[solidline,->] (1,3.0)--(8.5,3.0) node[midway,above] {six forward};
+\draw[highlight,->] (8.5,2.24)--(6,2.24) node[midway,below] {two back};
+\draw[ink,thick,->] (1,1.35)--(6,1.35) node[midway,above] {$|Z|$};
+\end{fig}
+\captionline{Exact lengths for any joined pair on plate 1. Its former contribution
+of $1/4$ is removed, then another $1/4$ is subtracted.}
+\medskip
+In general $|Z|=1-2p>0$. Hence $H=1/4$ exactly when $p=1/4$
+among these aligned configurations. Orienting by the sum fixes the
+signs uniquely. Each labelled quarter subset gives one rotation class.
+\end{panel}
+\takeaway{Counting critical configurations reduces to counting labelled quarter subsets.}
+
+\plate{3}{PHASE}{Four arrows point the same way}
+{A critical value alone need not settle smoothness. Check the complex contributions before adding them.}
+\begin{panel}
+\sub{Count the signs of curvature}{local argument}
+Take $n=4m$ or $4m+1$ and $\delta=\max_i|nw_i-1|<4/(3n)$.
+Since $(m-1)(1+\delta)<n/4<(m+1)(1-\delta)$, every quarter
+subset has $m$ labels. At a critical configuration write $v_i=\pm w_i$
+with $m$ negatives and $s=\sum v_i=1/2$.
+\begin{fig}
+\node at (6,4.9) {Eight paths in A, one row per reversed pair};
+\foreach \i/\pair in {1/1,2/4,3/6,4/7}{
+ \node at (1.2,{4.8-.94*\i}) {$\pm\pair$};
+ \foreach \j in {1,...,7}{
+  \ifnum\j<3 \node[blue] at ({1.9+.87*\j},{4.8-.94*\i}) {$+$};
+  \else \node[ink] at ({1.9+.87*\j},{4.8-.94*\i}) {$-$};\fi}
+ \draw[highlight,->] (10.4,{5.13-.94*\i})--++(-.68,-.68);}
+\node[blue] at (3.2,.24) {two positive};\node at (6.9,.24) {five negative};
+\node[red] at (10.1,.24) {$e^{-3\pi i/4}$};
+\end{fig}
+The Hessian $2(vv^\top-s\,\mathrm{diag}\,v)$ kills common rotation.
+On $v^\top u=0$ it reduces to $-2s\,\mathrm{diag}\,v$. The omitted
+constant direction is negative for this diagonal form and orthogonal
+to that hyperplane in the form. This leaves $m$ positive and
+$n-m-1$ negative directions. Their difference is $\sigma=2m-n+1$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Measure the local contribution}{local argument}
+Fix the last angle at zero. The other $d=n-1$ relative angles remain
+independent and uniform. The rank-one determinant formula on the
+remaining Hessian multiplies its diagonal determinant by
+$1-\sum_{i<n}v_i/s=v_n/s$. Its absolute determinant is therefore
+$J=(2s)^d\prod_i w_i/s$, the same for every witness.
+\medskip
+
+Take a smooth compact cutoff $\chi$ equal to one near $1/4$, avoiding
+zero and every other critical value. With $N$ quarter subsets,
+the stationary phase theorem gives
+\[
+ \lim_{t\to+\infty}t^{d/2}e^{-it/4}
+ \mathbb E[\chi(H)e^{itH}]
+ =N\underbrace{\frac{e^{i\pi\sigma/4}}{(2\pi)^{d/2}\sqrt J}}_{K}.
+\]
+\captionline{Imported step, proof B. The positive Fourier sign assigns one factor
+$e^{\pm i\pi/4}$ per signed square. The angular volume is $(2\pi)^d$.}
+\medskip
+If $N>0$, rapid decay for a smooth localized density is impossible
+even after shrinking the cutoff. If $N=0$, the map has no critical
+points nearby. Compactness and submersion coordinates give a smooth
+density there.
+\medskip
+
+Outside the size restriction, $(1,2,4,7,14)/28$ admits both $\{7\}$
+and $\{1,2,4\}$. Their signatures differ by four. The two leading
+terms cancel, so their sum alone cannot decide smoothness.
+\end{panel}
+\takeaway{Dividing by the common factor $K$ gives the count. The density is singular in A and smooth in B at one quarter.}
+
+\plate{4}{LABELS}{Two equal numbers, two different choices}
+{Start a new example. Count subsets of the labelled list $(1,1)$ with sum one. Keep both solutions as the numbers change.}
+\begin{panel}
+\sub{Put the label in a ternary place}{exact example}
+For each entry offer an out tag and an in tag. Give both
+the same multiple of 15. Add the source entry only to the in tag.
+\begin{fig}
+\foreach \x/\t in {1/label,3/out,5/in,7.6/quotient,10.45/remainders}
+ \node[secondary] at (\x,4.88) {\t};
+\foreach \y/\i/\a/\b/\q in {3.75/1/45/46/010,2.68/2/135/136/100}{
+ \node at (1,\y) {\i};\node[blue] at (3,\y) {\a};\node[red] at (5,\y) {\b};
+ \node at (7.6,\y) {$\q_3$};\node at (10.45,\y) {$0,\ 1$};}
+\draw[secondary] (.4,2.08)--(11.6,2.08);
+\node at (2.1,1.43) {target};\node at (5,1.43) {$181$};
+\node at (7.6,1.43) {$110_3$};\node at (10.45,1.43) {$1$};
+\node[blue] at (3.22,.35) {$45+136=181$};
+\node[red] at (8.71,.35) {$46+135=181$};
+\end{fig}
+\captionline{Only the quotient is in base three. Even taking all four tags
+contributes just $2$ to the low part, so no carry enters the quotient.}
+\medskip
+The two target ones force one tag from each row. The single low
+unit forces one in tag. Read its row to recover the original label.
+The tags themselves are now distinct.
+\end{panel}\hfill
+\begin{panel}
+\sub{Run the map in both directions}{visual proof}
+Let $u_1,\ldots,u_m$ be positive binary integers, $A=\sum u_i$,
+and $0\le t\le A$ the desired integer sum. Pick an integer $L>A$.
+\begin{fig}
+\node at (6,4.87) {For each labelled choice $i=1,\ldots,m$};
+\foreach \y/\lab/\tagval/\r/\col in {3.62/out/{L3^i}/0/blue,2.26/in/{L3^i+u_i}/{u_i}/red}{
+ \node[\col] at (1.1,\y) {\lab};
+ \draw[<->,\col,thick] (2,\y)--(3.49,\y);
+ \node[\col] at (5,\y) {$\tagval$};
+ \draw[->,\col,thick] (6.56,\y)--(8,\y);
+ \node at (9.84,\y) {$(3^i,\ \r)$};}
+\node at (6,.76) {$U=L\sum_{i=1}^m 3^i+t$};
+\end{fig}
+Each source solution chooses exactly one tag per row, giving total $U$.
+Conversely all low parts together sum to $A<L$. Each quotient digit
+counts the selected tags in its row, at most two, so no ternary carry
+occurs. At $U$ every digit in positions $1$ to $m$ is one. The selected
+in labels sum to $t$ by the remainder. This bijection preserves zeros
+as well as positive counts.
+\end{panel}
+\takeaway{Each solution now uses exactly $m$ distinct tags. We still need a total of precisely $4U$.}
+
+\plate{5}{NORMALIZATION}{Hide the labels inside nearly equal weights}
+{Pad the list to make the target a quarter. Then move every entry by the same enormous amount.}
+\begin{panel}
+\sub{Make the extra entries unusable}{local argument}
+In the example append $3,4,5,350$. The total is $724=4\cdot181$.
+The largest entry exceeds the target. Even all smaller pads and
+low parts together give only $14<15$, and each pad exceeds the
+allowed remainder one.
+\begin{fig}
+\node at (6,4.89) {Add $B=724\cdot256+1=185345$ to each entry};
+\foreach \i/\x in {1/1,2/5,3/9}{
+ \draw[solidline] (\x,2.69)--++(2,0);
+ \foreach \d in {0,2} \draw[blue] ({\x+\d},2.53)--++(0,.32);
+ \node at ({\x+1},3.5) {$\i$ selected};
+ \node at ({\x+1},1.71) {$\i B+[0,724]$};}
+\foreach \x in {4,8}{\draw[secondary] (\x,2.45)--++(.14,.48) ++(.08,-.48)--++(.14,.48);}
+\fill[red] (5.5,2.69) circle (2.4pt);
+\node[red] at (5.5,.43) {quarter $=2B+181$};
+\end{fig}
+\captionline{Broken scale. Each interval gives the same 724-unit allowance.
+The gaps between different cardinalities are compressed.}
+\medskip
+In general use $2m-1$ pads $A+j$ for $1\le j\le2m-1$, of sum $W$.
+Set $L=A+W+1$ on plate 4. The tag total is $S=2(U-t)+A$.
+Append $4U-S-W$ as the last pad. Since $U-t\ge3L$, it exceeds
+$U$ and every tag. Smaller pads lie below all tags and again prevent
+the required remainder without a carry.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep exactly the original solutions}{local argument}
+With $n=4m$ entries of total $4U$, add $B=4U\,2^n+1$ to each and divide
+by $nB+4U$. A quarter must have shifted sum $mB+U$. Every raw sum is
+between zero and $4U<B$. Only $m$ labels work and their raw sum must
+be $U$. Conversely each tag solution meets both tests.
+\[
+ \delta=\max_a\frac{|a-4U/n|}{B+4U/n}<2^{-n}.
+\]
+The largest ternary place needs $O(m)$ bits and the shift adds
+$O(n)$ bits per integer. The weights remain distinct. The construction
+therefore runs in polynomial bit time.
+\medskip
+
+Counting labelled subset sums is parsimoniously $\#\mathrm P$-complete
+(proof C). Plates 4 and 5 preserve that count, and plate 3 identifies
+it with the normalized coefficient. Membership needs one guessed bit
+per label. Clear the rational denominators by their product and check
+the quarter sum exactly. For positive binary fractions this also checks distinctness,
+normalization and the strict promise. Invalid inputs give zero or rejection.
+\medskip
+
+For $n=4m+1$ a quarter subset of size $k$ forces
+$\delta\ge|n/(4k)-1|$ by averaging. The closest choices $m,m+1$
+give $1/(4m)$ and $3/(4m+4)$. Thus the even construction cannot
+promise exponential closeness in the odd family.
+\end{panel}
+\takeaway{For $n=4m$ and $\delta<2^{-n}$ the singularity test is NP-complete and the count is parsimoniously $\#\mathrm P$-complete.}
+
+\plate{6}{REFLECTION}{A different target hides the change}
+{Return to the two receivers. At half the total amplitude, can the count distinguish them?}
+\begin{panel}
+\sub{Match two offsets on each side}{exact example}
+A sum of $4b$ needs exactly four paths since the total absolute
+offset is below $b$. Three offsets of one sign outweigh any single
+offset of the other sign. Match two positives to two negatives.
+\begin{fig}
+\foreach \x/\a/\b/\s in {1/{1+4}/{2+3}/5,3/{1+6}/{2+5}/7,5/{1+7}/{3+5}/8,7/{4+6}/{2+8}/10,9/{4+7}/{3+8}/11,11/{6+7}/{5+8}/13}{
+ \node[blue] at (\x,4.9) {$\a$}; \node[red] at (\x,2.58) {$\b$};
+ \draw[secondary] (\x,4.5)--(\x,2.96);
+ \node[fill=white] at (\x,3.73) {$\s$};}
+\foreach \x/\y in {1/.23,3/.91,5/1.59}{
+ \draw[other] (\x,2.14)--(\x,\y)--({12-\x},\y)--({12-\x},2.14);}
+\end{fig}
+\captionline{Read pairs in $P$ above and $Q$ below. The central row gives
+the common sums. Each dashed bracket joins complements adding to 18.}
+\medskip
+In A pair the upper row with itself. In B pair it with the lower
+row. Each sum occurs once per row. Both receivers have six balanced
+subsets, or three pairs under complementation.
+\end{panel}\hfill
+\begin{panel}
+\sub{Why all six sums survive}{visual proof}
+Let $P$ contain four distinct positive integers below $c$ with sum $2c$,
+disjoint from $Q=c-P$. For the example $c=9$. Reflecting a pair
+subtracts its sum from $2c$.
+\begin{fig}
+\foreach \x/\p/\q in {1.5/1/8,4.5/7/2,7.5/4/5,10.5/6/3}{
+ \pmark{\x}{4.29}\qmark{\x}{1.09}
+ \node[above] at (\x,4.49) {$\p$};\node[below] at (\x,.89) {$\q$};
+ \draw[secondary,dotted] (\x,4.05)--(\x,1.34);}
+\draw[solidline] (7.5,3.97)--(7.5,3.57)--(10.5,3.57)--(10.5,3.97);
+\draw[highlight] (1.5,1.42)--(1.5,1.82)--(4.5,1.82)--(4.5,1.42);
+\node at (6,2.7) {$8+2=18-(1+7)=4+6$};
+\end{fig}
+That is the sum of the two unused entries. Complementation permutes
+the six pairs. If two different pairs in $P$ had equal sums they
+would share no label, so both would sum to $c$. Then the reflection
+of one entry would be another entry in $P$, violating disjointness.
+\end{panel}
+\takeaway{Reflection preserves every pair sum as a multiset, yet it removes all four opposite-offset matches.}
+
+\plate{7}{MOMENTS}{The second moment sees the reflection}
+{What does a short moment list cost when recognizing the exact singularity is hard? Average one angle at a time.}
+\begin{panel}
+\sub{Keep the diagonal terms}{local argument}
+Write the rational weights as $a_i/D$ with common denominator $D$.
+Let $R_{i,h}$ be the expected $2h$-th power of the modulus of the
+first $i$ paths with integer amplitudes $a_j$.
+\begin{fig}
+\node at (2.81,5.02) {New exponents at $h=2$};
+\foreach \i in {0,1,2}{
+ \node at ({1.98+1.2*\i},4.16) {$\i$};
+ \node at (.82,{3.24-1.15*\i}) {$\i$};
+ \foreach \j in {0,1,2}{
+ \ifnum\i=\j
+   \node[draw=blue,circle,text=blue] at ({1.98+1.2*\i},{3.24-1.15*\j}) {\ifnum\i=1 4\else 1\fi};
+ \else \node[secondary] at ({1.98+1.2*\i},{3.24-1.15*\j}) {$\times$};\fi}}
+\node at (8.81,3.67) {$\mathbb E e^{i(j-k)\theta_i}=0$ for $j\ne k$};
+\node at (8.81,2.35) {$j=k$ leaves $\binom hj^2$};
+\node at (8.81,1.04) {$\mathbb E H^h=R_{n,h}/D^{2h}$};
+\end{fig}
+Expand the two conjugate powers. Start with $R_{0,0}=1$ and all
+other $R_{0,h}=0$. Independence leaves
+\[
+ R_{i,h}=\sum_{j=0}^h\binom hj^2 a_i^{2j} R_{i-1,h-j}.
+\]
+Through $h$ this takes $O(n(h+1)^2)$ arithmetic operations. The
+triangle inequality bounds the nonnegative totals by $D^{2h}$,
+so $O(1+h\log D)$ bits suffice per operand.
+\end{panel}\hfill
+\begin{panel}
+\sub{Factor the difference}{local argument}
+The diagonal coefficients give
+$\mathbb E H^2=2(\sum w_i^2)^2-\sum w_i^4$ by adding one path
+at a time. Only the fourth powers can distinguish A and B here.
+\medskip
+
+Use the four offsets of plate 6 with $b>256c$ and put
+$z_i=p_i-c/2$, $d=b-c/2$. The four changing raw entries are
+$d-z_i$ in A and $d+z_i$ in B.
+\[
+ \sum z_i=0,\qquad
+ \sum_i[(d+z_i)^4-(d-z_i)^4]=8d\sum_i z_i^3.
+\]
+The square sums agree since their difference is $4d\sum z_i$.
+Replace $z_4$ by $-z_1-z_2-z_3$ and expand. The same pairs
+that cannot sum to $c$ on plate 6 appear again.
+\[
+ \sum_i z_i^3=-3
+ \underbrace{(p_1+p_2-c)}_{-4}
+ \underbrace{(p_2+p_3-c)}_{1}
+ \underbrace{(p_3+p_1-c)}_{-2}.
+\]
+\captionline{The numbers under the factors use $1,4,6$ and $c=9$.
+In general disjointness forces every factor to be nonzero.}
+\medskip
+For the receivers the cubic sum is $-24$, so
+\[
+ \mathbb E_{\mathrm B} H^2-\mathbb E_{\mathrm A} H^2
+ =\frac{192b-864}{(8b)^4}>0 .
+\]
+This exact difference says nothing about how many observations
+a receiver would need.
+\end{panel}
+\takeaway{The moment prefix costs polynomial time in its length and the input bits. The fixed-target test encodes a subset count.}
+\end{document}
