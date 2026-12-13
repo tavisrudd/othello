@@ -1,0 +1,368 @@
+#+title: C1492 · Merging outcomes with nuisance parameters
+#+date: 2026-12-13
+
+Private mathematical verification. Starting claims from [[file:~/Downloads/statistical-structure-packet.zip][statistical-structure-packet]],
+RESEARCH.md §§3–4, archive SHA-256
+=306a93215efa5c25624117e458835c480131251214d9a85aeb349394bd431=.
+All arguments below are finite and analytic. No reliance on the
+packet's experimental outputs. No priority or implementation claim.
+
+* A. The two guarantees
+:PROPERTIES:
+:ID: org:01a26e6b-9828-70fa-8c5a-a496dbc2af5b
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+Consider a fixed finite observation space and strictly positive
+probabilities p_θ(x), continuously differentiable on an open subset
+of Euclidean space. Write θ=(ψ,η), with ψ of interest and η nuisance.
+Use one deterministic parameter-independent partition T throughout a
+specified region Θ in that open set. All its nonempty cells have positive
+mass. Directions in ψ are specified in advance, possibly a subspace.
+Fisher comparisons are pointwise ambient tangent comparisons even at
+the boundary of Θ. No invertibility or constant-rank assumption.
+
+1. At each θ an orthogonal projection gives the exact loss of efficient
+   information. A single merge costs the squared difference of current
+   efficient scores times a mass factor divided by one minus a nuisance
+   leverage. At leverage one its cost is zero. See B–C. A positive
+   semidefinite test handles an entire region including rank changes.
+2. Separately, one fixed random reconstruction from the cells works
+   uniformly whenever within-cell log likelihood ratios against an
+   anchor have small oscillation. D gives sharp bounds knowing only this
+   oscillation for one-draw total variation, relative entropy and affinity,
+   then product and bounded-decision consequences.
+3. Neither guarantee forces the other. In E, reconstruction error can
+   be arbitrarily small uniformly at any fixed sample size while one
+   merge destroys all efficient information off the central line.
+   In F, the efficient information agrees everywhere, even with a
+   nonzero compressed nuisance score in an augmented example, yet
+   the attainable minimax error for a task about ψ increases.
+
+* B. What a merge loses
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-ef017c7b8f0b
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+At a fixed θ use the weighted inner product ⟨a,b⟩=Σ p_θ(x)a(x)b(x).
+Scores s=∇ log p_θ have mean zero. For a cell A let w_A be its mass
+and m_A its conditional mean score. Differentiating the cell mass
+gives its score m_A. Thus the cell experiment applies Q=E[·|T], the
+orthogonal projection onto cell-constant functions.
+
+The full information loss is the sum over cells A of
+
+\[
+ \sum_{x\in A}p_x(s_x-m_A)(s_x-m_A)^\top
+ =\frac{1}{2w_A}\sum_{x,y\in A}p_xp_y(s_x-s_y)(s_x-s_y)^\top .
+\]
+
+Expand the products to obtain both sides. Joining two cells A and B
+adds the positive semidefinite matrix
+\(w_Aw_B(m_A-m_B)(m_A-m_B)^\top/(w_A+w_B)\).
+This follows by separating within-cell and between-cell differences.
+The mass and first score moment of the new cell are the sums of the
+old ones. A trace bound gives an absolute bound on each unit-direction loss,
+but a small ratio of traces need not bound all fractional losses.
+For example a diagonal matrix with entries 1 and ε>0 can lose
+its entire second entry with trace fraction ε/(1+ε).
+
+Write g for the score in one direction of interest, V for the span of
+the nuisance scores, P_V for orthogonal projection and r=g−P_V g.
+Define efficient information J=inf_{v∈V} ‖g−v‖²=‖r‖². In the cell
+experiment it is J_T=inf_{v∈V} ‖Q(g−v)‖². These definitions include
+V=0, redundant scores and a singular compressed nuisance Gram matrix.
+Since QP_V g belongs to QV, the compressed residual is
+Qr−P_{QV}Qr. Pythagoras twice gives
+
+\[
+ J-J_T=\|(I-Q)r\|^2+\|P_{QV}Qr\|^2.                         \tag{1}
+\]
+
+If Qr=r, then ⟨r,Qv⟩=⟨Qr,v⟩=0 for every v∈V. Thus J_T=J
+exactly when r is constant on each cell. Equality in a subspace
+requires this for the residuals of a basis, by linearity.
+The second term is the cost of fitting the nuisance again. Equation
+(1) shows why using only the conditional variance of the efficient
+score can underestimate even a single merge.
+
+* C. Exact correction and a regional test
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-ef00dbac8274
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+Let U=ker Q be the discarded space and W=V^⊥. The compressed residual
+is the projection of g onto range(Q)∩W, by orthogonality to QV within
+range(Q). Inside W this retained space is the orthogonal complement
+of P_W U, because ⟨w,P_W u⟩=⟨w,u⟩ for w∈W. Consequently
+
+\[
+ J-J_T=\|P_{P_W U}r\|^2.
+\]
+
+Take any orthonormal basis of U as the columns of a map D. The adjoint
+star below uses the probability inner product on observation functions
+and the Euclidean inner product on coefficients. Set
+H=D^*P_W D=I−D^*P_V D and z=D^*r. The loss is
+
+\[
+ z^\top H^\dagger z.                                       \tag{2}
+\]
+
+Indeed diagonalize H. Under P_W D its orthonormal eigenvectors map to
+orthogonal vectors whose squared lengths are their eigenvalues. Zero
+eigenvalues map to zero and have zero z coordinate. Summing squared
+projections onto the other images gives (2), with reciprocal only on
+positive eigenvalues. In particular if every positive eigenvalue is at
+least γ>0, then
+
+\[
+ \|(I-Q)r\|^2 \le J-J_T \le \|(I-Q)r\|^2/\gamma .
+\]
+
+The statement includes U=0 and H=0 with zero loss. A common γ throughout
+Θ and a uniform direct loss bound εγJ imply J_T≥(1−ε)J throughout
+Θ. The reciprocal factor is attained for a single contrast with positive
+eigenvalue. Compactness alone need not give such a γ.
+
+For one merge, work on the current cells with their current masses and
+scores. Recompute V and r there. The unit discarded contrast is
+
+\[
+ d=\sqrt{\frac{w_A w_B}{w_A+w_B}}
+       \left(\frac{1_A}{w_A}-\frac{1_B}{w_B}\right).
+\]
+
+Write ℓ=‖P_V d‖². At ℓ<1 equation (2) becomes
+
+\[
+ J-J_T=\frac{w_Aw_B}{w_A+w_B}
+             \frac{(r_A-r_B)^2}{1-\ell}.                   \tag{3}
+\]
+
+At ℓ=1 the lost contrast belongs to V, the nuisance dimension falls
+by one, and J-J_T=0 exactly. The zero numerator alone does not justify
+a continuous extension from nearby parameters. Across multiple merges
+the successive losses telescope and are nonnegative. The full
+information matrix update in B uses only the two cells. The efficient
+update also requires the current nuisance projection. A violation of
+a fixed lower bound on retained information cannot be repaired by
+further merging at the same parameter.
+
+For a matrix test let G map directions in the specified interest
+subspace to their scores, N nuisance coefficients to their scores and
+J_* = G^*P_W G. For any 0≤ε≤1 the exact regional criterion is
+
+\[
+ [QG,\ QN]^*[QG,\ QN]-
+ \begin{pmatrix}(1-\epsilon)J_*&0\\0&0\end{pmatrix}
+ \succeq0 \qquad\text{at every }\theta\in\Theta .           \tag{4}
+\]
+
+Indeed taking all interest directions and all nuisance coefficients
+tests precisely the lower bound before the infimum. This works also
+on null directions without dividing by J. A finite grid tests only
+its own points. For a continuum one needs a uniform inequality, e.g.
+an analytic bound, or a separately certified enclosure. Examples E
+and F evaluate the projections on the whole region.
+
+* D. Uniform reconstruction from the retained labels
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-eeffe659772e
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+Fix one anchor θ₀ in the model. From a label B sample x according to
+q_B=p_{θ₀}(·|B). Denote the reconstructed law by
+R_θ(x)=p_θ(B)q_B(x) for x∈B. The kernel is the same for every θ.
+Let D_B(θ) be the maximum minus minimum within B of
+log(p_θ(x)/p_{θ₀}(x)). Assume D_B(θ)≤D<∞ throughout the region.
+This section uses D for a scalar. In a finite exponential family with
+carrier h(x)>0 and natural parameter a(θ), this is the oscillation
+of (a(θ)−a(θ₀))·f(x). For example on a rectangular region in natural
+coordinates, maximize each ordered feature difference by selecting the
+appropriate endpoint in each coordinate, then take the largest result
+over pairs in each cell. This certifies the entire box.
+
+Use total variation TV=½Σ|p−q|, relative entropy KL(p||q)=Σp log(p/q)
+with natural logs and affinity ρ(p,q)=Σ√(pq). For a single cell with
+oscillation at most d write a=exp(d), y=a log(a)/(a−1) and use y=1
+at d=0. For the conditional laws p=p_θ(·|B), q=q_B,
+
+\[
+ \operatorname{TV}(p,q)\le\tanh(d/4),\qquad
+ \operatorname{KL}(p\Vert q)\le y-1-\log y\le d^2/8,\qquad
+ \rho(p,q)\ge\operatorname{sech}(d/4).                       \tag{5}
+\]
+
+For d=0 the laws agree. Otherwise write p/q=L/μ, where 1≤L≤a
+is the exponential of the log ratio above its minimum and μ=E_q L.
+The graph of a convex function on [1,a] lies below its endpoint chord.
+Thus for fixed μ, replacing L by the two endpoints with q mass
+(μ−1)/(a−1) at a increases the expectation of any convex function
+and decreases that of any concave function. Apply this to
+|L−μ|/(2μ), (L/μ) log(L/μ) and √(L/μ) respectively. The resulting
+extrema at that mean are
+
+\[
+ \frac{(\mu-1)(a-\mu)}{(a-1)\mu},\qquad
+ y(1-1/\mu)-\log\mu,\qquad
+ \frac{\mu+\sqrt{a}}{(1+\sqrt a)\sqrt\mu}.
+\]
+
+The first is largest and the last smallest at μ=√a by AM–GM. The
+middle derivative is (y−μ)/μ², and 1<y<a by integrating 1/u from
+1 to a. These choices give (5) and prove sharpness of the three
+oscillation-only extrema separately, using a two-state exponential
+tilt from the indicated q to p. For the quadratic KL bound let
+F(t)=log E_q L^t. Then F'' is the variance of log L under the tilt,
+at most d²/4 by comparison to the midpoint. Integrating t F''(t)
+from 0 to 1 gives F'(1)−F(1)=KL(p||q), at most d²/8. Applied to
+the maximizing law this bounds y−1−log y as asserted.
+
+Both laws have the same cell masses. All three comparisons average
+with those masses using the cell-specific d=D_B(θ), or one may use
+d=D directly. For n independent draws and componentwise compression
+and reconstruction, KL adds and affinity multiplies. By Cauchy–Schwarz
+applied to (√p−√q)(√p+√q), TV≤√(1−ρ²). Hence, uniformly,
+
+\[
+ \operatorname{TV}(p_\theta^{\otimes n},R_\theta^{\otimes n})
+ \le\sqrt{1-\operatorname{sech}^{2n}(D/4)}
+ \le\min(1,\sqrt n\,D/4).                                  \tag{6}
+\]
+
+Use 1−(1−u)^n≤nu with u=tanh²(D/4) and tanh t≤t for t≥0.
+No product sharpness is asserted. For any full-data rule with loss
+in [0,1], reconstruct and then apply that rule. At each θ the change
+in risk is bounded by (6), since conditional expected loss given the
+draw lies in [0,1]. This gives an upper bound on the worst-case
+reconstruction error optimized over kernels and on the minimax risk
+increase. It supplies no derivative control or unbounded-loss bound.
+
+If all D_B vanish throughout Θ, this kernel recovers every law
+exactly. Conversely if the full score is cell-constant along every
+piecewise smooth path from θ₀ to each point of Θ within the model,
+then integration of log ratios within cells gives D_B=0. In
+particular full Fisher equality throughout a path-connected open
+region containing the anchor suffices, by B and polygonal paths.
+Keeping only efficient information admits no such inference.
+
+* E. One merge that loses a whole direction
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-eefee1a1fd7d
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+Use three outcomes +, −, 0 and probabilities proportional to
+
+\[
+ e^{\psi+\eta},\quad e^{\psi-\eta},\quad 1.
+\]
+
+Merge + and − into B. Put I=1_B, C=(1,−1,0) in outcome order,
+w=P(B)=2e^ψ cosh η/(1+2e^ψ cosh η) and z=tanh η. Then
+E(C|B)=z. The two scores are I−w and C−wz. Their Gram entries are
+
+\[
+ w(1-w),\quad w(1-w)z,\quad w(1-wz^2)
+\]
+
+in interest, cross, nuisance order. The full efficient information is
+
+\[
+ J=w(1-w)\frac{1-z^2}{1-wz^2}>0.
+\]
+
+The compressed scores are I−w and z(I−w). At η=0 the nuisance
+disappears and J_T=J. For every η≠0 the nuisance spans the interest
+score and J_T=0. In particular just keeping the center score passes
+the equality test at the center and fails everywhere off that line.
+
+The discarded part of C−wz has squared norm w(1−z²). As there is
+one discarded direction and one nuisance direction, the leverage in
+(3) is this number divided by the nuisance variance, namely
+ℓ=(1−z²)/(1−wz²). For η≠0 the direct squared loss in (1) as a
+fraction of J is therefore 1−ℓ=(1−w)z²/(1−wz²). It tends to zero
+while the total fractional loss remains one. There is no finite
+universal multiplier for the direct loss. This model attains the
+factor in C at every positive gap 1−ℓ it realizes.
+
+Nevertheless on |ψ|≤b, |η|≤a with a,b>0 the best uniform one-draw
+reconstruction error in TV is exactly
+
+\[
+ \inf_K\sup_\theta\operatorname{TV}(p_\theta,Kp_\theta^T)
+       =\tfrac12 w(b,a)\tanh a .                             \tag{7}
+\]
+
+Here p_θ^T denotes the label law and K any fixed random kernel from
+labels to outcomes. At η=0 the conditional signs are fair. Filling
+in a fair sign gives TV=w|z|/2, maximized at ψ=b, |η|=a. Conversely
+(b,a) and (b,−a) induce identical labels. Any K gives them the same
+reconstruction, whereas the two full laws have TV=w(b,a)tanh a.
+The triangle inequality proves the lower bound even for kernels
+allowed to change the label. For n independent observations (6) with
+D=2a gives TV≤√n a/2. Thus for each fixed n the reconstruction error
+can be arbitrarily small uniformly as a decreases, although there
+remain points losing 100 percent of their efficient information.
+
+* F. Exact efficient information everywhere still misses a test
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-eefdda1f896d
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+For a sign S use law p_h(s)=exp(hs)/(2 cosh h) on s=±1. Draw
+independent signs A and B at fields ψ and 3ψ+η. Retain A only.
+The nuisance score is B−E B. The interest score is A−E A plus
+three times that nuisance score. Independence gives efficient score
+A−E A, so both experiments have J=sech² ψ everywhere. The compressed
+nuisance score is zero.
+
+Put t=(log 3)/2. Test ψ=t versus ψ=−t with nuisance |η|≤t,
+using the largest error probability over both hypotheses and all
+allowed nuisance values, permitting randomized decisions. Both
+hypotheses lie in the region |ψ|,|η|≤t. Under the positive hypothesis
+the field of B is at least 2t, and under the negative it is at most
+−2t. Choosing the sign of B has worst error 1/(1+e^{4t})=1/10.
+For the lower bound use the two points (t,−t) and (−t,t) with equal
+prior. Their log likelihood ratio is 2t(A+2B), so B alone attains
+the minimum average error, by choosing the larger probability at
+each outcome. Worst error is at least that average. The full minimax
+error is therefore 1/10. For A alone the same argument gives
+1/(1+e^{2t})=1/4, attained by its sign. The gap 3/20 is a lower
+bound on the optimal uniform TV reconstruction error on the region
+by the risk argument of D.
+
+This effect persists without a singular nuisance matrix. Add a third
+independent sign C with field (3ψ+η)/3, retain (A,C), and discard B.
+In each experiment the interest score is still A−E A plus three
+times the respective nuisance score. The retained nuisance variance
+is sech²((3ψ+η)/3)/9>0. At the same two points divide the log
+likelihood ratio by 2t. For the full experiment the result is
+A+2B+(2/3)C, whose sign is B. For the retained experiment it is
+A+(2/3)C, whose sign is A. The same lower bounds and the same two
+rules on the entire nuisance interval still apply. Thus full-rank
+nuisance information and uniform efficient equality together do not
+give global preservation of the minimax test. The bounded nuisance
+interval is essential to this argument. Reparametrizing the second
+field as an unrestricted nuisance would change the testing problem.
+
+* G. Scope of the checks
+:PROPERTIES:
+:ID: org:01a26e6b-9827-75c8-bad7-eefce0a73277
+:ADDED: [2026-12-13 Sun 01:01]
+:END:
+
+All comparisons use fixed, known families and parameter-independent
+merges. The reconstruction guarantees apply to a specified region
+and independent draws with independent use of the kernel. The minimax
+examples concern one draw. No unknown choice of partition on the same
+sample, search optimality, numerical stability at a rank change,
+asymptotic efficiency of an estimator, or practical speedup is proved.
+The ordinary Fisher identity, efficient projection and exponential
+tilt argument are established tools. The content assessed here is the
+finite chain of deductions and the explicit limits of each certificate.
