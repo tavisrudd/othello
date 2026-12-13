@@ -1,0 +1,167 @@
+#+title: C1510 · Sharp private sampling on the full fixed alphabet · 13 December 2026
+
+* What changes when the input has several free probabilities?
+:PROPERTIES:
+:ID: org:01a27056-6cb1-7676-9d50-03343bc62380
+:ADDED: [2026-12-13 Sun 09:57]
+:END:
+
+Use the [[file:2026-12-13-radius.org::*The direct comparator][private multi-sampling problem of Asoodeh]]. The mechanism
+receives an arbitrary distribution p on k categories and releases
+a sequence of N categories with joint law M_p. The requirement is
+M_p(E)≤a M_q(E) for all p,q and events E, where a=exp(ε_N)≥1.
+Maximize the minimum overlap with the ideal iid output P_p=p^⊗N.
+The overlap is one minus total variation. Call its optimal value B_N.
+
+Fix k≥2. Write d=k−1, W=N^(d/2)/a and suppose W→∞.
+Let v_d be the volume of the Euclidean unit d-ball. Then
+\[
+ B_N\sim \frac{v_d(2\log W)^{d/2}}{V W},
+ \qquad V=\frac{\pi^{k/2}}{\Gamma(k/2)} .
+\]
+Here W omits the volume factor used in the one-dimensional note.
+At k=2 the two conventions agree in the equivalent since
+log(πW)∼log W. At a=1 this is the full simplex common TV center.
+The construction is a statistical existence result. No claim
+about finite-N exact sampling, efficient implementation, growing
+alphabet size or bounded W.
+
+* Geometry
+:PROPERTIES:
+:ID: org:01a27056-6cb1-7676-9d50-033340f6cde2
+:ADDED: [2026-12-13 Sun 09:57]
+:END:
+
+Map p to z(p)=2√p coordinatewise on the closed positive orthant
+of the sphere of radius two. Use geodesic distance and ordinary
+surface volume. This is the Fisher metric in the interior by
+differentiation. The orthant occupies 2^(−k) of the sphere,
+giving volume V. A full spherical ball of small radius t has
+volume v_d t^d(1+O(t²)), uniformly in its center, by polar
+integration with radial factor (2 sin(t/2))^(d−1) at radius t.
+A strip where some |z_i|≤t has volume O(t) by slicing at each
+equator, also for the circle.
+
+Set
+\[
+ R=\sqrt{2\log W/N},\qquad \delta=(\log W)^{-1/4},
+ \qquad \lambda=N^{-1/4}.
+\]
+Call p interior when every √p_i≥λ. The excluded volume is O(λ).
+We have R/λ=o(δ) since W≤N^(d/2). Interior balls of radius R
+lie inside the orthant for large N.
+
+* Upper bound by averaging tests
+:PROPERTIES:
+:ID: org:01a27056-6cb1-7676-9d50-0332192dec17
+:ADDED: [2026-12-13 Sun 09:57]
+:END:
+
+For interior p accept outputs whose empirical law lies within
+(1+δ)R of p. The true miss probability is uniformly o(1/W).
+To verify this, let Y_i=(p̂_i−p_i)/√p_i for empirical frequencies
+p̂. If ‖Y‖≤(1+δ/2)R, Taylor expansion of the square roots gives
+chord at most (1+O(R/λ))‖Y‖. The arc adds a relative O(R²),
+so the test accepts.
+
+For a unit vector u, u·Y averages N independent centered variables
+obtained by centering u_i/√p_i on observing category i. Their
+variance is at most one and their absolute value at most 2/λ.
+Use a Euclidean δ/8 net of the unit sphere of cardinality at most
+(1+16/δ)^k by packing. If the norm threshold fails, a projection
+exceeds (1+δ/4)R. Bernstein and a union bound give at most
+\[
+ (1+16/\delta)^k\exp\left(
+ -\frac{N(1+\delta/4)^2 R^2}{2(1+2(1+\delta/4)R/(3\lambda))}
+ \right)=o(1/W).
+\]
+Indeed δ log W dominates log(1/δ).
+
+For each p, overlap is bounded by the miss plus M_p acceptance.
+Replace the latter by a times acceptance under one fixed reference
+row. Average this bound over interior p by normalized volume.
+For any fixed output, accepting parameters occupy at most one
+full ball of radius (1+δ)R about the empirical law. Hence
+\[
+ B_N\le o(1/W)+(1+o(1))a v_d R^d/V.
+\]
+This uses a finite output sum and never integrates the unknown
+mechanism in its parameter. No sphere packing density enters.
+
+* Lower bound by boosting equal masses
+:PROPERTIES:
+:ID: org:01a27056-6cb1-7676-9d50-0331b3681872
+:ADDED: [2026-12-13 Sun 09:57]
+:END:
+
+Take h=1/(√N log N). Cover the excluded strip with a geodesic
+h-net of points in its closure. A maximal h-separated set has
+O((λ+h)h^(−d)) points since the disjoint full ambient balls of
+radius h/2 lie within enlarged equatorial strips, including across
+orthant boundaries. Put b₀ equal to the full ball volume at
+(1−δ)R divided by V. To uniform orthant probability add mass b₀
+at each net point. The added mass is
+\[
+ O((\lambda+h)(\log N)^d(\log W)^{d/2})=o(1).
+\]
+Normalize by the new total Z to obtain a common prior μ on laws.
+
+For each p take a submeasure ν_p≤μ of mass b=b₀/Z. In the
+interior take just the normalized continuous part on its ball of
+radius (1−δ)R, retaining the factor 1/Z. Outside take one covering
+atom, breaking ties in a fixed order. Mix the ideal product laws
+using the probability measure
+\[
+              \frac{\mu+(a-1)\nu_p}{1+(a-1)b}.
+\]
+Each numerator is between μ and aμ with the same denominator,
+so the joint output satisfies privacy. It dominates α times the
+product mixture under ν_p/b, where
+\[
+ \alpha=\frac{ab}{1+(a-1)b}\sim a v_d R^d/V
+\]
+since ab tends to zero. By concavity of the pointwise minimum
+with a fixed mass, it suffices to show overlap of P_p with the
+subprobability αP_q is at least (1−o(1))α for every selected q.
+
+For a boundary atom the one-draw affinity is at least 1−h²/8
+by the chord formula, so product TV tends uniformly to zero.
+Use min(P_p,αP_q)≥α min(P_p,P_q) pointwise.
+
+Inside, write t for distance from p to q. With u_i=(q_i−p_i)/p_i
+we have max |u_i|=O(R/λ) and Σ p_i u_i²=(1+O(R/λ))t²
+by the chord expansion. Taylor expansion of (1+u)log(1+u)
+and cancellation of the linear term show that under P_q the
+log ratio log(P_q/P_p) has mean at most
+\((1+o(\delta))(1-\delta)^2\log W\).
+Its variance is O(Nt²)=O(log W) by bounding log²(1+u) by O(u²).
+But log(1/α)=log W−(d/2)log log W+O(1), exceeding the mean by
+at least δ log W eventually. Chebyshev gives probability o(1)
+of exceeding this threshold. Otherwise P_p dominates αP_q.
+This proves the lower bound uniformly, even for slowly growing W.
+
+* Direct comparison and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27056-6cb1-7676-9d50-0330d6d27eaa
+:ADDED: [2026-12-13 Sun 09:57]
+:END:
+
+Partial source recheck, no new full text. [[https://arxiv.org/abs/2612.00407v1][Asoodeh v1]], cache and
+SHA-256 as in the [[file:2026-12-13-radius.org][source record]], extracted lines 1317–1332,
+1473–1496 and 1527–1536. Proposition 4.2 (48) and (53) give his
+budget-dependent NML sampler overlap a/(a+C_{N,k}−1), asymptotic
+to (2π)^(d/2)/(VW). Thus the factor in guaranteed overlap is
+\[
+              (\log W)^{d/2}/\Gamma(1+d/2)
+\]
+asymptotically. It is neither a runtime factor nor an improvement
+by that factor in TV risk. Theorem 4.3 (54) treats fixed risk,
+where W stays bounded. Credit the model, benchmark and use of
+testing. This comparison alone cannot establish priority.
+
+The one-dimensional proof used disjoint decision cells. Averaging
+tests replaces packing by volume, removing the possible loss in
+higher dimensions. Equal selected mass resolves normalization at
+faces and corners. Sol checked the proposed argument and constants.
+The bounded-W transition and the support cost of a finite menu in
+several dimensions remain separate questions. No timing claim.
