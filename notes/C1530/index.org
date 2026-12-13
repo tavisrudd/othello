@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1530
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks for cybernetics, dynamics and long-term stochastic stability combining C1524 and C1525.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27093-ad50-7217-ae78-e18cdbc23d38
+:ADDED: [2026-12-13 Sun 11:04]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 11:04]
+  Note: Derive drift and delay bounds and compare population control to sampled feedback.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1530 — Drift, noise and delayed feedback in approximate fixed-budget controllers
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27093-ad50-7217-ae78-e18b9db81cde
+:ADDED: [2026-12-13 Sun 11:04]
+:END:
+
+Drift, noise and delayed feedback in approximate fixed-budget controllers
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27093-ad50-7217-ae78-e18ae59e65b6
+:ADDED: [2026-12-13 Sun 11:04]
+:END:
+
+Private proofs and comparisons in notes/C1530/. Build on [[file:../C1524/2026-12-13-variance.org][C1524]]
+and [[file:../C1525/audit.org][C1525]]. Require independent checks and a concrete counterexample
+or falsifier. Opus owns implementation. No production stability claims.
+
+* TODO Drift, noise and delayed feedback in approximate fixed-budget controllers
+:PROPERTIES:
+:ID: org:01a27093-ad50-7217-ae78-e189e4aa78fb
+:ADDED: [2026-12-13 Sun 11:04]
+:END:
+
+Distinguish closed-loop tracking from a static inverse, sampling
+noise from score bias and stale feedback from stale recomputation.
+Give conditions for long-run bounds, a failure mode and a paired
+audit workload. Keep observations and actuation assumptions explicit.
