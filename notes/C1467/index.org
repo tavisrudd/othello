@@ -65,3 +65,8 @@ curve and dimension-four hypotheses, and the C1391 inputs and fallback.
 Clarified both descents, the CM boundary and the practical limits.
 Theorem A remains assumed. No complete numerical list or converse.
 Card stays open for review.
+
+[[file:genus-three/2026-12-12-genus-three.org][Independent route to the eight points of the genus-three curve]] at =e3e5178ac=.
+The proposed argument uses elliptic Chabauty in place of the effective
+Vojta inequality. Its conclusion for row 7 is four rational cusps
+and no finite rational points. Independent review pending.
