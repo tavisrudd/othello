@@ -618,6 +618,7 @@ Pointers are to item numbers above.
 - abc / Szpiro / Vojta / Bombieri–Lang / effective Roth / subspace theorem: 1.4, 2.9.1–2.
 - Arithmetic tensor geometry, adelic comparison and Hodge filtrations :: 2.9.1 and [[#tensor-proof-search][2.9.4]].
 - Proof enumeration, completeness, compactness and effective exceptional sets :: [[#tensor-proof-search][2.9.4]].
+- Gravitational focusing, order of limits and weighted cycle partitions :: [[#null-cone-gravity][null-cone appendix]].
 - Maxwell fields on the Poincaré homology sphere and amplitude normalization :: [[#maxwell-sphere-check][appendix]].
 - Complex and p-adic Schanuel, periods, odd and multiple zeta values :: 2.9.1.
 - Dedekind zeta functions, finite-order Hecke and Artin L-functions :: 1.4 and 2.9.3.
@@ -654,6 +655,40 @@ Pointers are to item numbers above.
 - Algebraic geometry of threefolds/fourfolds: S^6 complex threefolds 1.5; cubic fourfolds and
   Kuznetsov's conjecture 2.6 (054); cubic threefolds and intermediate Jacobians: nothing found 4.7.
 - AI search plus formal verification as a method: 1.2, 1.3, 2.4, 2.6, 3.3.
+
+* Appendix · Quantizing gravity on intersecting null cones
+:PROPERTIES:
+:CUSTOM_ID: null-cone-gravity
+:END:
+
+Venkatesa Chandrasekaran, [[https://arxiv.org/abs/2611.34924v4][An algebraic quantization of gravity from the null cone]]
+(v4, 9 December 2026). Proposed quantization of four-dimensional vacuum
+gravity. Selected passages checked, including the abstract and the
+finite-dimensionality argument around (5.47). No independent validation
+of the quantization or the path integral.
+
+- Order of limits · The author argues that gravitational focusing keeps
+  fixed-area state overlaps finite at fixed Newton constant and ℏ as
+  short wavelengths enter. Expanding first in the Newton constant gives
+  a divergent loop term. See [[https://arxiv.org/pdf/2611.34924v4#page=86][Appendix C.4]]. Compare which estimates
+  remain uniform when a cutoff is removed before a series expansion.
+- Counting states · The one-loop bound on orthogonal graviton states
+  and the finite-coupling argument for a bounded causal diamond have
+  different inputs. The latter uses a choice of extension of the state
+  and the requirement that gluing reproduce an uncut amplitude.
+- The combinatorial step · Suppose the diamond space were infinite
+  dimensional. A finite partition of the area range leaves one interval
+  with a subspace of full infinite dimension. Group basis vectors into
+  equal-length cycles with at most one outsider per cycle. Weight bounds
+  then control every finite union of cycles. The author obtains nonpositive
+  partial sums where gluing requires a positive limit. See [[https://arxiv.org/pdf/2611.34924v4#page=52][p. 52, (5.47)]]
+  and Appendix D.2. The allowed choice of projections in (4.52) matters.
+- [[file:C1476/index.org][C1476 transfer test]] · For a finite weighted instance, what capacity
+  and weight-ratio bounds would let a solver certify a bound for every
+  union of blocks? A finite pool can run out of inside elements. Each
+  outsider needs at least r−1 distinct insiders for cycles of length r.
+  Check that constraint before importing the infinite argument. No
+  Ergodis performance claim follows from the paper.
 
 * Appendix · Separate claim check · electromagnetism on the Poincaré sphere
 :PROPERTIES:
