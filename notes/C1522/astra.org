@@ -1,0 +1,128 @@
+#+title: Referee report on Bits required by future attention queries
+#+date: 2026-12-13
+
+Astra · Independent first read of =notes/C1522/entropy.org=, Git blob
+=ad28f707cd11d919b1ef6239b76734728b12bc3a=. Line numbers refer to this version.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f440e4fd6c63
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+The note determines the leading deterministic message length for a
+bounded attention prefix with public length T. Two physical appends
+expose the mass as well as the d numerator coordinates. Even on a
+shared finite query set these appends cost as much to leading order
+as all bounded continuations. The key step is to realize a full
+dimensional family of sampled masses and numerators with controlled
+volume, using equal token weights and only one moving coordinate
+per distinct key.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43f1679c8f7
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+The matching constant distinguishes the cost of preserving future
+responses from the cost of preserving current responses. The example
+with zero prefix values makes that distinction particularly clear.
+The result applies for fixed h,d,B with B positive and T at least
+the stated binomial threshold. It gives no lower bound on arithmetic
+workspace, the number of real registers, or the cost when the decoder
+can consult the original tokens. I assessed the argument internally
+and offer no priority verdict.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43edb452036
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+1. Summing each degree before bounding its error gives the advertised
+   factorial saving. The ratio estimate uses ‖N+tg‖≤Z+t and hence
+   stays uniform even for arbitrarily large t. The leading integral
+   is the volume of the unit simplex in h+1 dimensions, with the
+   last coordinate ranging from 0 to 1−Σx_i. The O(p) cost per
+   moment is lower order because p/L tends to zero.
+2. In the Newton basis, a nonzero evaluation requires j≤i coordinate
+   by coordinate. At equal total degree this forces equality. The
+   extra first-coordinate factor contributes only O(n/p) to the
+   log determinant. Each factorial restores one of the two powers
+   of p lost per degree, up to O(np) in the log. The cardinal
+   interpolation bound also holds at the simplex boundary. For
+   degrees r summing to p the product bound is at most
+   (2p)^p (h+1)^p/p!, and differentiating along the chosen line
+   leaves the same exponential scale.
+3. The key Jacobian has the stated row and column factors. After
+   removing the fixed factors the integrand is (I+E)D with
+   ‖D−I‖=O(1/p). Its distance to I is bounded by
+   ‖E‖+(1+‖E‖)‖D−I‖<1 for large p. The line average obeys the
+   same bound. This rules out coincident endpoints globally and
+   justifies counting image volume without multiplicity. Each
+   weight is at least 1/(2n), so all diagonal factors together
+   cost only O(n log p) for fixed dimensions.
+4. For two prefixes with the same message each exact response
+   differs by at most 2ε. The two reciprocal masses therefore
+   differ by at most 4ε, giving |ΔZ|≤4(1+exp B)² ε. Multiplying
+   the first response by Z+1 recovers N with comparable error.
+   Finite enclosing boxes suffice even for nonmeasurable message
+   classes. Applying this argument after rounding and enlarging
+   each box by O(ε) covers the original continuous image.
+5. Subtracting the degree loss leaves the fraction 1/(h+1) of
+   (d+1)nL at leading order. Since n is asymptotic to P^h/h!,
+   the claimed bit coefficient follows. There is no further
+   factor for the two appends or for the diagonal key derivative.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43dafa89617
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+The order works well. The upper bound states the precision budget
+that the determinant must match. The subsequent separation of
+determinant stability from global injectivity is particularly useful.
+I would move the two-response subtraction immediately after the
+theorem so readers can see why a volume in (Z,N) is relevant.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43cedd2bf5f
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+None. I found no gap requiring a different bound, new hypothesis
+on T, or change to the construction.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43b30a4a7f7
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+1. Lines 15–20 should describe arbitrary t,g as an enlargement
+   for the upper bound. At q=0 an actual suffix of length m has
+   t=m/T, so the two input domains are not literally equivalent.
+   Say explicitly that the decoder receives only the message,
+   public parameters, query and suffix. Clarify that each prefix
+   token carries unit weight.
+2. Lines 182–189 can specify the dyadic mesh as
+   2^(−ceil(log₂(1/(cε)))) for a fixed small c. This makes the
+   rounding convention unambiguous for arbitrary real ε.
+3. Lines 192–197 should include the multiplicities in the public
+   lattice data so that Z is known, and restrict the zero-value
+   assumption to the prefix so the probing suffix remains admissible.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26fff-8c6c-73b1-b4b8-f43af2be814e
+:ADDED: [2026-12-13 Sun 08:22]
+:END:
+
+Accept after minor clarification as a private mathematical note.
+The main asymptotic and its two restricted-family coefficients
+survive the checks above. The distinction between physical and
+enlarged suffix domains matters for interpreting the result and
+requires only a wording change.
