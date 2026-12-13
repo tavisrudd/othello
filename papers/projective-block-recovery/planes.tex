@@ -1,0 +1,250 @@
+\section{Recovering a line block from its planes}\label{sec:planes}
+
+Fix a line $L$. Its \emph{star} consists of $L$ and all lines meeting
+it. Each of the latter spans a unique plane with $L$, so removing
+$L$ partitions the star into $t$ punctured planes. A plane may have
+too many faults to tell us the block at $L$ and still tell us its
+projection modulo the plane. We keep this information as a vote
+for a set of blocks. The sets from two different planes intersect
+in at most one block.
+
+\subsection{Interpolation on pencils}
+
+A word on a plane $P$ consists of the defects on its lines arising
+from some heights at its points. The blocks still take values in
+the ambient quotients $V/M$ for lines $M\subset P$. Projecting
+every component further to $V/P$ gives the \emph{exterior word}.
+A pencil consists of all the lines of $P$ through one point,
+its center.
+
+\begin{lemma}\label{lem:plane}
+One pencil and a line avoiding its center determine the exterior
+word from its values there. Three pencils with noncollinear centers
+determine the full word from its values there. In the second case,
+if the given blocks vanish then the heights on $P$ agree modulo
+their points with a single linear map from $P$ to $V$.
+\end{lemma}
+
+\begin{proof}
+Take differences, so that the prescribed blocks vanish.
+On a line $M$, vanishing of the full block means that the
+homogeneous heights modulo $M$ are linear on $M$. Indeed the
+block equations give this for $x+cy$ in the anchor basis, and
+homogeneity covers all other representatives. The same argument
+applies modulo $P$ to a vanishing exterior block.
+
+For the first assertion, interpolate a linear map from $P$ to
+$V/P$ on the avoiding line and at the center. Subtract it from
+the projected heights. On each line of the pencil the difference
+is linear and vanishes at the center and at the intersection
+with the avoiding line. These two points span the line. The
+difference therefore vanishes throughout $P$.
+
+For three pencils, take their centers as a basis $e_1,e_2,e_3$
+of $P$. The line joining the last two avoids the first, so the
+first assertion makes the projected heights linear. Lift this
+linear map to $V$ and subtract it. The remaining heights lie in
+$P$ modulo their points. Subtract an endomorphism of $P$ matching
+the heights at the three basis points. All these subtractions
+preserve the defects.
+
+On each coordinate line the heights now lie in that line, since
+the heights vanish at its two basis points. In particular the
+$k$th component of a representative $h(x)$ is zero if $x_k=0$.
+For $x_i x_j\ne0$ the difference
+\[
+ \frac{h_i(x)}{x_i}-\frac{h_j(x)}{x_j}
+\]
+is independent of the representative. It depends only on $x_j/x_i$.
+Indeed for the remaining index $k$, put $u=x-x_ke_k$.
+Linearity modulo $\langle u,e_k\rangle$ gives
+$h(x)-h(u)\in\langle u,e_k\rangle$. Replacing $x$ by $u$
+preserves the difference, and homogeneity gives the assertion.
+Write it as $f_{ij}(x_j/x_i)$.
+
+Subtract a diagonal map matching the height at $e_1+e_2+e_3$.
+This keeps the three basis heights zero modulo their points and
+sets $f_{ij}(1)=0$. Adding consecutive differences at $(1,u,uv)$
+gives
+\[
+ f_{12}(u)+f_{23}(v)=f_{13}(uv)
+ \qquad (u,v\in\mathbb F_q^\times).
+\]
+Setting each argument in turn to one identifies the three
+functions. The common function is a homomorphism from the
+multiplicative group of the field to its additive group.
+Their orders are coprime, so it vanishes. All nonzero coordinates
+of $x$ now give the same ratio, and the other components of
+$h(x)$ vanish. Thus $h(x)$ is zero modulo $x$. Restoring the
+subtracted maps proves the result.
+\end{proof}
+
+\begin{lemma}\label{lem:plane-distance}
+Distinct full words on a plane differ on at least $q$ lines.
+Distinct exterior words differ on at least $q+1$ lines.
+For two full words predicting different blocks at $L$, the
+punctured distance is at least $q$ if the predictions have
+different projections modulo $P$, and at least $q-1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+If the full words differ on at most $q-1$ lines, at least
+\[
+ q^2+q+1-(q-1)(q+1)=q+2
+\]
+points lie on none of them. Three of these points are noncollinear,
+giving three pencils of agreement. For the exterior words at most
+$q$ exceptional lines leave at least one point on none of them.
+Of the $q^2$ lines avoiding that point at least one is also free
+of disagreement. Lemma~\ref{lem:plane} gives equality in either
+case. Puncturing removes at most one disagreement, and every
+exterior disagreement requires a full disagreement.
+\end{proof}
+
+A candidate block at $L$ belongs to $(V/L)^{q-1}$. Write
+$\pi_P$ for componentwise projection to $(V/P)^{q-1}$.
+For distinct blocks $a,b$, a nonzero component of $a-b$ can
+lie in $P/L$ for at most one plane through $L$, since $P/L$
+is one-dimensional. Thus $\pi_P a=\pi_P b$ for at most one
+such plane. This is where the stronger exterior distance enters.
+Two words differing at $L$ differ in the star on at least
+\[
+ 1+(q-1)+(t-1)q=qt=D
+\]
+lines. Equality occurs by changing one height at a point $X$ of
+$L$ by a vector outside $L$. Among the $J$ lines through $X$,
+only the join of $X$ to that vector is unchanged. Indeed on each
+other line the height enters some block component with nonzero
+coefficient and nonzero image in the quotient. No line away
+from $X$ changes.
+
+\subsection{Votes from a punctured plane}
+
+Charge one for each erasure and two for each disagreement at an
+unerased position. On projection keep every erasure, even when
+$P=V$. In a punctured plane use the following rule in order.
+
+\begin{enumerate}
+\item Seek a full plane word of punctured cost $c\le q-2$.
+If one exists, let $a$ be its block at $L$. Cast $q-c-1$
+votes for $\{a\}$ and one for the fiber of $\pi_P$ through $a$.
+\item If the first search fails, seek an exterior word of
+punctured cost $c'\le q-1$ against the projected data.
+If one exists, cast one vote for the fiber specified by its
+exterior block at $L$. Otherwise cast no votes.
+\end{enumerate}
+
+Each successful search has a unique word. The costs of two words
+against the same received data sum to at least twice their
+punctured distance, since even an erasure at a differing position
+contributes one to each cost. Lemma~\ref{lem:plane-distance}
+therefore excludes two qualifying words in either search.
+
+To implement the first search, enumerate triples of noncollinear
+centers whose pencils avoid $L$ and all erased lines. Solve the
+linear equations for heights on the three pencils and test each
+consistent extension on the entire punctured plane. If a qualifying
+word exists, its disagreements and erasures together with $L$
+give at most $q-1$ exceptional lines. The counting argument of
+Lemma~\ref{lem:plane-distance} gives a triple avoiding all of them.
+Lemma~\ref{lem:plane} ensures that any solution there gives the
+desired word. For the second search enumerate a pencil and an
+avoiding line in the same way, now with at most $q$ exceptions.
+There are $O(q^6)$ triples and $O(q^4)$ pencil and line choices.
+Each system uses $O(rq^2)$ scalar unknowns and $O(rq^3)$ equations.
+
+Score a block by adding one for each vote containing it and
+subtracting one for each other vote. Count repeated votes separately.
+
+\begin{lemma}\label{lem:votes}
+A punctured plane casts at most $q$ votes. If the true word
+has punctured cost $w_P$, its block $b$ at $L$ scores at least
+$q-w_P$ from the plane. For any collection of distinct planes
+through $L$, the combined score of two distinct blocks is at
+most two. This last bound still holds with one extra singleton
+vote for the received block at $L$ if it is unerased.
+\end{lemma}
+
+\begin{proof}
+The count follows from the rule. If the first search succeeds,
+put $m_P=q-c$. When $b=a$ the score is $m_P$. We have $w_P\ge c$
+since a cheaper word would also qualify. When $b\ne a$ but
+$\pi_P b=\pi_P a$, only the fiber vote contains $b$. Its total
+score is $2-m_P$, and $w_P+c\ge2(q-1)$. If their projections
+differ, the score is $-m_P$ and $w_P+c\ge2q$.
+Each case gives the asserted lower bound.
+
+If only the second search succeeds, $w_P\ge q-1$.
+A containing vote suffices. If the vote misses $b$, the two
+exterior words differ at $L$. Projection cannot increase the
+true cost, so $w_P+c'\ge2q$ and $w_P\ge q+1$. The score $-1$
+then suffices. If neither search succeeds, even the true exterior
+word has cost at least $q$, so $w_P\ge q$.
+
+A vote contributes positively to the combined score only if
+it contains both blocks. No singleton can do this. At most one
+plane can project them to the same value, and it casts at most
+one fiber vote.
+\end{proof}
+
+\subsection{Finding a block without enumerating its alphabet}
+
+\begin{lemma}\label{lem:extract}
+For $m$ votes as in Lemma~\ref{lem:votes} and any threshold
+at least two, one can find the unique block reaching the threshold
+or report that none exists in $O((m+1)\operatorname{poly}(q,r))$
+field operations and comparisons.
+\end{lemma}
+
+\begin{proof}
+Any two votes at distinct positions intersect in at most one
+block. For two fibers this follows from the projection argument,
+and a singleton already has size one. Compute the intersection
+by linear algebra. With fewer than two votes no block qualifies.
+With two, test their intersection and report failure if it is
+empty or the score is too small.
+
+For $m\ge3$, arrange the votes cyclically. For each of the $m$
+consecutive triples emit the block from each nonempty pairwise
+intersection, retaining repetitions. A qualifying block belongs
+to $h>m/2$ votes. A triple with $j$ such votes emits it
+$\binom j2\ge j-1$ times. Each position occurs in three triples,
+so the block occurs at least $3h-m>m/2$ times in a stream of
+length at most $3m$.
+
+Apply the cancellation rule of Misra and Gries
+\cite[Theorem~1 and algorithm~(3)]{misra} with $k=6$.
+Keep counts for at most five distinct blocks. Increment an
+existing count or start a new count of one if space permits.
+For a new block with all five places occupied, discard the
+incoming block, decrease all five counts by one and remove
+zero counts. This cancels six distinct occurrences at a time.
+A block occurring more than one sixth of the time must survive.
+Rescore each survivor on the original votes and test the threshold.
+Lemma~\ref{lem:votes} gives uniqueness. Intersections, comparisons
+and membership tests each cost polynomial work in $q,r$.
+\end{proof}
+
+\begin{proposition}\label{prop:star}
+If the star of $L$ contains $e$ erroneous blocks and $s$ erasures
+with $2e+s<D$, the true block at $L$ can be recovered from that
+star alone. The decoder uses $1+t(q^2+q)$ indexed probes and
+$t\operatorname{poly}(q,r)$ field operations and comparisons.
+\end{proposition}
+
+\begin{proof}
+Enumerate the planes by normalized nonzero directions in $V/L$.
+Use all punctured plane votes. Include the singleton vote for
+the reading at $L$ unless erased. The contribution of this last
+position to the true score equals one minus its cost, including
+zero contribution on erasure. Lemma~\ref{lem:votes} now gives
+\[
+ \operatorname{score}(b)\ge qt+1-(2e+s)\ge2 .
+\]
+Apply Lemma~\ref{lem:extract} at threshold two to at most $qt+1$
+votes. Each plane requires $q^2+q$ punctured records and polynomial
+work in $q,r$ for interpolation and checking.
+\end{proof}
+
+The strict inequality is necessary. Erasing the $D$ disagreements
+of the single-height example leaves both target values possible.
