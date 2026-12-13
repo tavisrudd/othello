@@ -1,0 +1,147 @@
+#+title: C1510 · Finite upper and lower certificates for the Gaussian profile · 13 December 2026
+
+* What to compute
+:PROPERTIES:
+:ID: org:01a27069-1293-719f-80f3-fd92b2b82710
+:ADDED: [2026-12-13 Sun 10:17]
+:END:
+
+Use the [[file:2026-12-13-profile.org][proportional limit]] with d,C fixed and λ=L/V>0. Denote
+its value by B. The [[file:2026-12-13-shells.org][optimal radial set]] can require infinitely
+many shells. No root search for those shells is necessary. The
+following finite linear program bounds B to any additive precision.
+This controls the limiting value only. It gives no finite-log
+privacy or accuracy guarantee.
+
+Take R,T>0, S=R+T. Partition the input radii [0,S] into intervals
+I_j of positive width at most δ. Let V_j be their d-dimensional
+shell volumes and u_j their midpoint radii. Partition output
+radii [0,R] into intervals O_i of positive width at most Δ.
+Set
+\[
+ p_i=\Pr(\|Z\|\in O_i),\qquad
+ A_{ij}=\Pr(\|u_j e_1+W\|\in O_i)
+\]
+for standard Gaussian Z and independent W with covariance I/C.
+Only the radius of the input displacement matters. Put
+\[
+ E=\sqrt C\,\delta/4,\quad
+ D=\Delta[R+C(R+S)],\quad
+ Q=\Pr(\|Z\|>R)+\Pr(\|W\|>T).
+\]
+
+* Primal and dual certificates
+:PROPERTIES:
+:ID: org:01a27069-1293-719f-80f3-fd91a1935d67
+:ADDED: [2026-12-13 Sun 10:17]
+:END:
+
+A feasible list of nonnegative shell masses m_j and height H obeys
+\[
+    m_j\le H V_j,\qquad \sum_j m_j+H/\lambda\le1.
+\]
+Its score P is the sum over i of min(p_i,Σ_j A_{ij}m_j).
+Maximizing P is linear after introducing one variable per minimum
+and bounding it above by both arguments.
+
+For the dual choose 0≤w_i≤1 and t≥0 satisfying
+\[
+ \sum_j V_j\left(\sum_i w_i A_{ij}-t\right)_+\le t/\lambda.
+\]
+Put U=Σ_i(1−w_i)p_i+t. Then
+\[
+                e^{-D}P-E\le B\le U+E+Q.
+\]
+Clip both bounds to [0,1]. No optimality of either candidate is
+required. Indeed interpolate each minimum by the convex combination
+with weight w_i on its second argument. The resulting term in m
+is at most tΣm_j+Ht/λ≤t, proving P≤U. These are the ordinary
+dual constraints. Multipliers for the two upper bounds on each
+minimum sum to one when its variable is free. The budget
+multiplier is t and each capacity multiplier can be reduced to
+the displayed positive part. Thus exact finite optima agree by
+linear programming duality.
+
+* Why the bounds cover the continuum
+:PROPERTIES:
+:ID: org:01a27069-1293-719f-80f3-fd90d37655c7
+:ADDED: [2026-12-13 Sun 10:17]
+:END:
+
+For an upper bound use a radial optimizer. Outside the output
+radius R its overlap is at most the first tail in Q. Within R,
+mass at input radius above S can enter only when ‖W‖>T. Discard
+that mass. The retained shell masses are feasible. Move every
+point to its shell midpoint along the same direction. For two
+equal-covariance Gaussian laws separated by distance b the KL
+is C b²/2, hence TV≤√C b/2. The total change in overlap on any
+region is at most E by integration, since equal total mass is
+moved by distance at most δ/2. In detail, for densities of equal
+mass the integral of the positive part of their difference is
+their TV. Clipping and restriction cannot increase this one-sided
+quantity. Grouping by output shell can only increase overlap,
+giving the upper bound.
+
+Conversely realize each m_j by constant density m_j/V_j on its
+input shell. This is feasible in the continuum. Its convolution
+is within E in TV of the midpoint construction with uniform
+directions. Denote the latter density by q. For nonzero m,
+along a fixed ray in the radius-R ball,
+\[
+     |\partial_r\log(q/\varphi)|\le C(R+S)+R .
+\]
+Indeed differentiating q averages the Gaussian log derivatives
+against the posterior weights. Both q and φ are radial. On each
+output shell the ratio q/φ therefore varies by at most a factor
+exp(D). It is everywhere at least exp(−D) times its φ-weighted
+mean there. Integrating the minimum gives at least exp(−D) times
+the histogram overlap. This gives the lower bound, with zero m
+immediate. First take R,T large and then refine both meshes.
+At exact primal and dual optimality the gap is at most
+1−exp(−D)+2E+Q.
+
+* Opus · an auditable comparison for routing logs
+:PROPERTIES:
+:ID: org:01a27069-1293-719f-80f3-fd8f3a226e0d
+:ADDED: [2026-12-13 Sun 10:17]
+:END:
+
+Start with two model routes so d=1. Each entry is the sum of
+two normal interval probabilities, centered at opposite shifts.
+The signs of a displacement give the same absolute-value law.
+At C=1 compare against the [[file:2026-12-13-shells.org::*Equal input and output lengths][single-radius solution]]. For C>1
+keep the best single interval as a restricted control. A plot of
+finite bins does not prove the number of shells. The theorem
+does not imply a practically large advantage over the ball.
+
+Use the same matrix for a sweep of privacy budgets at fixed d,C
+and grid. A candidate solve can use floating point. Check both
+inequalities with outward enclosures before displaying certified
+bounds. Use lower p,A for primal scoring and upper p,A for the
+dual. Certify capacities with lower V_j and upper 1/λ on the
+primal side, upper V_j and lower 1/λ on the dual side. Bound
+E,D,Q upward. Feasible primal masses may be scaled down, and t
+may be increased until dual feasibility is proved. Account for
+all rounding including the midpoint locations and Gaussian tails.
+
+For I output cells, J input cells, setup tabulates IJ entries.
+Each certificate check uses O(IJ) multiply-adds plus reductions
+and O(I+J) vector storage beyond the table. Stream a tile once
+for a batch of budget candidates, checking both products with
+the same entries. Charge solver work, Gaussian evaluations,
+enclosure checks and data movement separately. Compare against
+recomputing directly for one request and against reuse for many.
+No measurements or implementation changes. The independent
+[[file:2026-12-13-three.org][exact three-draw example]] supplies a finite privacy check.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27069-1293-719f-80f3-fd8ed27a40bf
+:ADDED: [2026-12-13 Sun 10:17]
+:END:
+
+An infinite support set does not force an infinite optimization
+for fixed tolerance. The two certificates price the unresolved
+tail and grid instead. How finely one must resolve rings in
+practice, certified normal-tail costs, and any hardware benefit
+remain open.
