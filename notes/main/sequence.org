@@ -2,9 +2,9 @@
 
 * December deposit order
 
-Ready for Tavis · [[file:../C1467/2026-12-12-companion-release.org][C1467]] · =sym5-griffiths-certificates= v0.1.0 is exported locally.
+Deposited · [[file:../C1467/2026-12-12-companion-release.org][C1467]] · =sym5-griffiths-certificates= [[https://doi.org/10.5281/zenodo.25144271][v0.1.0]] · [[https://doi.org/10.5281/zenodo.25144270][all versions]].
 Deposited · [[file:../C1472/2026-12-12-draft.org][C1472]] · =projective-nine-signs= [[https://doi.org/10.5281/zenodo.25144047][v0.1.0]] · [[https://doi.org/10.5281/zenodo.25144046][all versions]].
-The updated portfolio at =e724ed8= includes the C1472 deposit links.
+The updated portfolio at =404a973= includes both deposit links.
 
 Next research priority · D → C880. Keep E in parallel with its existing team.
 Offer Tavis one verified release at a time.

@@ -73,3 +73,12 @@ Manifest verification before and after the pinned build returned
 The PDF matched byte for byte. Summary mirror =0f0db22= agrees with
 the authoritative catalogue and atlas. Publish the paper before
 the summary so the new links resolve. No remote operations performed.
+
+Zenodo follow-up. The API version listing confirms the 2026-12-13 first
+deposit [[https://doi.org/10.5281/zenodo.25144271][v0.1.0]] under [[https://doi.org/10.5281/zenodo.25144270][the all-versions DOI]]. The public GitHub tag matches
+=5975f969589043d3a0ba98ce4765a15270ff18ca=. Metadata refresh =6fa08175c=
+and local mirror =759c37a= tagged =v0.1.1=. Portfolio mirror =404a973=.
+Disclosure, catalogue, export audit and clean pinned rebuild passed.
+Manifest before and after build
+=e2ee191cde464c93f9fb06584ee9fe4160b1a1df6783d5f5fd0970285374b82d=.
+The PDF is unchanged. No further release made.
