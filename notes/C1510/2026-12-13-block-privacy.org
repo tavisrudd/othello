@@ -1,0 +1,293 @@
+#+title: C1510 · Does privacy of a whole observed block cost extra? · 13 December 2026
+
+* Assessment
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7ee892ce5ea
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Zero full texts. Five partial primary preprint checks in this pass.
+The previously recorded upper comparison is credited at the point
+of use. No exhaustive priority verdict. The closest checked result
+already specifies both experiments and compares their risks.
+Credit it for both the setup and empirical construction. The
+[[file:2026-12-13-sharp-gap.org][point under review]] is the lower bound on the *difference*
+of minimax risks, of order $1/C$ when the observed length is
+$n=\lfloor CN\rfloor$, the release length N tends to infinity
+first and $C\ge2$ is fixed. Here the alphabet size $k=d+1$ is
+fixed and $e^\varepsilon/N^{d/2}\to L\in(0,\infty)$.
+
+For each possible input block z, the conditional output law
+$K_z$ must satisfy pure privacy against every other block. Score
+$\mathbb E_{z\sim p^{\otimes n}}K_z$ against $p^{\otimes N}$ in
+total variation, taking the worst p in the closed simplex.
+Dependence in the released string is allowed. Averaging over
+the observations takes place before computing the error.
+
+* Which guarantees transfer?
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7ed2d8211f0
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+- Shahab Asoodeh, [[https://arxiv.org/abs/2612.00407v1][The Role of Dependence in Locally Private Multi-Sampling]],
+  depth =partial=, preprint v1. Shared PDF text =arXiv:2612.00407=,
+  SHA-256 =bd1c9b081e8f4c96b175478ff1113b9775cb5349c0cf2c23180eb488bf11565a=.
+  Rechecked §6.1 (67) p. 26 and Theorem 6.1 (68) p. 27,
+  references to the sampling and user-level comparators.
+  See the [[file:2026-12-13-envelope-sources.org][earlier primary check]] for Appendix B.8 pp. 44–45,
+  the closing empirical discussion and Appendix C.1. This is the
+  direct match. His lower bound on the excess risk is zero and
+  his upper bound is the collision probability
+  $1-(n)_N/n^N$, bounded by $\binom N2/n$. At fixed C the
+  collision probability goes to one. His averaging step turns
+  any feasible block mechanism into an admissible known-law
+  mechanism. It does not force a strictly positive gap. Conversely,
+  his empirical lift plus the [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][recorded finite-exchangeability comparison]]
+  gives the upper order directly. Credit Johnson, Gavalakis and
+  Kontoyiannis there, depth =partial= in the linked publisher
+  audit of DOI =10.1017/jpr.2025.27=, Proposition 2 and
+  Corollary 1 with (6), (16)–(18) and Pinsker passage.
+  No further read here. A lower bound on that particular lift
+  alone would not price all possible block mechanisms.
+
+- Albert Cheu and Debanuj Nayak, [[https://arxiv.org/abs/2412.10512v1][Differentially Private Multi-Sampling from Distributions]],
+  depth =partial=, preprint v1, §§2.2–2.3.1 pp. 5–6 including
+  Definitions 2, 5–7 and Lemma 8. Shared PDF =arXiv:2412.10512=,
+  SHA-256 =d03037414a26df00b15dab7f0e0b7f8ef984a0b0356096c795e43196fa2a9ef9=.
+  Strong sampling compares joint laws but requires independent
+  outputs from one approximating distribution. Their pure
+  privacy compares inputs differing at a single user, each
+  supplying one sample here. Their disjoint partition argument
+  exploits precisely this adjacency. Replacing every input
+  sample together can touch all partitions. A chain of n
+  replacements only certifies budget n times the per-record
+  budget. The changes in privacy and admissible outputs point
+  in opposite directions. No ordering of the optimum follows
+  from these definitions alone.
+
+- Jayadev Acharya, Yuhan Liu and Ziteng Sun,
+  [[https://arxiv.org/abs/2211.03757v1][Discrete Distribution Estimation under User-level Local Differential Privacy]],
+  depth =partial=, preprint v1, Definitions 1.1–1.2 and (1)–(2)
+  pp. 2–3. Shared PDF =arXiv:2211.03757=, SHA-256
+  =b4b709dc2423e8bcfd2da130739ddd6b746db73c9768b90ad505417a90978b96=.
+  One pure local channel has the correct privacy comparison.
+  The server estimates the underlying law from user messages,
+  with expected single-law TV error. A released string here
+  would give an estimator via its type. A coupling bounds
+  that error by the joint TV risk plus $\sqrt{(k-1)/N}/2$
+  by the multinomial variance bound. Conversely N fresh draws
+  from an estimator cost at most N times its expected TV error
+  by coupling. Neither implication isolates a positive excess
+  above the known-law risk.
+
+- Yanxiao Liu, Ayfer Özgür, Wei-Ning Chen and Cheuk Ting Li,
+  [[https://arxiv.org/abs/2405.20782v2][Universal Exact Compression of Differentially Private Mechanisms]],
+  depth =partial=, preprint v2, p. 5 end of encoder description
+  and Proposition 4.2, pp. 6–7 Corollary 4.4, decoder discussion
+  and Theorem 4.5. Shared PDF =arXiv:2405.20782=, SHA-256
+  =ffda3da06ea650fc31d21e5ff837e24381ef18bd527d4c89a56578ceaeb5ca3c=.
+  The exact simulation premise is a supplied conditional output
+  channel. For their PPR construction distinguish its final output
+  from the decoder's view of the message and shared randomness.
+  They bound expected compression length and give a decoder
+  privacy guarantee $2\alpha\varepsilon$ for their parameter
+  $\alpha>1$. Exact simulation of an already chosen channel
+  leaves its output risk intact. It cannot implement a channel
+  indexed by unknown p from just one block without a further
+  statistical argument.
+
+* Stress test of the lower argument
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7ec6161cfef
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+The nonnegative deficit in the [[file:2026-12-13-sharp-gap.org::*A positive deficit cannot turn on abruptly][sharp-gap proof]] must be formed
+before averaging. This is a substantive restriction even if
+one observes all input laws. For instance take two binary
+observations and output the indicator that they differ. The
+averaged probability of one is $2p(1-p)\le1/2$ despite a
+conditional value one. To enforce a positive floor, output one
+with probability $3/4$ on disagreement and $1/4$ on agreement.
+Now the averaged probabilities of one range from $1/4$ to
+$1/2$ and those of zero from $1/2$ to $3/4$. All averaged
+laws satisfy privacy factor two. The raw rows require factor
+three. For the averaged cap $1/2$ on one, the conditional
+deficit even takes a negative value on a disagreement.
+Thus invoking privacy after averaging would erase the very
+assumption used by the three-point inequality. Without privacy,
+copying the first N inputs when $n\ge N$ simulates exactly,
+including at $C=2$.
+
+A further consequence of the proof is that the order lower
+bound applies to every postprocessed private message, with or
+without a communication cap, provided its induced raw-block
+channel obeys the same privacy budget. It does not cover
+approximate privacy, joint limits with diverging C, the best
+coefficient, or a proportional-limit profile.
+
+* Separate adjacent check · How many messages must a decoder see?
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7eb565f0325
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Masahito Hayashi and Vincent Y. F. Tan,
+[[https://arxiv.org/abs/1612.02542v2][Minimum Rates of Approximate Sufficient Statistics]],
+depth =partial=, preprint v2, average error definitions pp. 3–4
+around (5)–(6), Theorem 1 p. 4 including (18), (20), and
+§IV.D pp. 5–6 through the k-nomial example. Shared PDF
+=arXiv:1612.02542=, SHA-256
+=90de92638faf4457623f61c1c7c6f6baad51cf07d19e55968e9605fde4058673=.
+The $d/2$ compression exponent has a direct precedent in their
+visible and blind coding results under their hypotheses and
+prior-averaged loss. Use the following as a uniform elementary
+control on the closed simplex. It is a private deduction needing
+independent review. No priority claim for the exponent or code.
+
+For any $0<h\le1/4$, a single channel from length-N strings to
+strings via at most $O_k((\sqrt N/h)^d)$ messages changes every
+iid target in TV by at most $O_k(h)$. Consequently *any* private
+sampler for the targets, even one emitting dependent outputs,
+can send just the message and incur at most this much additional
+risk. The message itself remains private. The guarantee concerns
+law approximation and does not reconstruct an individual input
+string or simulate the sampler's conditional law exactly.
+
+** Construction and uniform upper bound
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7ea4f9cb6a0
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+For output counts j send the cell of $(\sqrt{j_i})_{i=1}^k$
+in the mesh of half-open cubes of side h. All occupied cubes
+lie in the shell of radii $\sqrt N\pm\sqrt k h$, truncating
+the lower radius at zero. Comparing its volume with $h^k$
+gives the stated count. Preselect a representative count r
+in each occupied cell. Decode by drawing from the product law
+$(r/N)^{\otimes N}$ conditional on that cell, an event of
+positive probability. This is a mathematical decoder, with
+no bound on efficient sampling or table construction.
+
+Let j be the counts under a target $p^{\otimes N}$ and
+$\mu_i=Np_i$. Ignore coordinates with $\mu_i=0$ since a
+cell containing zero in one coordinate forces zero there.
+Call j good when for all remaining i
+\[
+       |j_i-\mu_i|\le \sqrt{\mu_i}/(32h).
+\]
+By Chebyshev and a union bound failure costs at most $1024kh^2$.
+For a coordinate varying within the cell, two distinct integer
+counts have square roots separated by at least the reciprocal of
+their sum of square roots. Therefore $\sqrt{j_i}\ge1/(2h)-h$
+for every member of that cell. On the good event,
+$|\sqrt{j_i}-\sqrt{\mu_i}|\le1/(32h)$. In a varying coordinate
+the square roots of all cell counts, including r, are consequently
+within fixed factors of $\sqrt{\mu_i}$. For any two cell counts
+l and u, the difference of square roots formula and the mean
+value theorem give
+\[
+ |l_i-u_i|\le O(h\sqrt{\mu_i}),\qquad
+ \left|\log\frac{\mu_i}{r_i}\right|
+ \le O\left(\frac{|j_i-\mu_i|}{\mu_i}
+               +\frac h{\sqrt{\mu_i}}\right).
+\]
+Nonvarying coordinates make no contribution to likelihood
+oscillation. Hence the range of the log likelihood ratio
+of the two string laws in this cell is bounded by
+\[
+        O\left(h\sum_{\mu_i>0}|j_i-\mu_i|/\sqrt{\mu_i}
+                         +kh^2\right).
+\]
+Conditioning both laws on the cell subtracts a constant from
+that log ratio. A range R bounds the resulting TV by
+$1-e^{-R}\le R$, since the normalized ratio straddles one.
+Bound cell TV by one on bad j. Average over j using
+$\mathbb E|j_i-\mu_i|\le\sqrt{\mu_i}$. The cell masses agree
+before and after coding under the target, proving the uniform
+claim. Finally contract TV through the channel and use the
+triangle inequality at the target to cover arbitrary samplers.
+
+** Converse and cost boundary
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7e92847ec13
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Even with independent shared randomness, a worst-case fixed
+alphabet of M messages yielding overlap at least a fixed
+$\beta>0$ for every p needs $M=\Omega_{k,\beta}(N^{d/2})$.
+Under the target, the empirical frequency vector f satisfies
+$\mathbb E\|\sqrt f-\sqrt p\|^2\le k/N$ by variance divided by
+each positive $p_i$. Thus the ball of radius $R/\sqrt N$
+around $\sqrt p$ has output probability at least $\beta/2$
+if $k/R^2\le\beta/2$. Average p uniformly in a fixed interior
+patch of the simplex. Every decoded string satisfies the ball
+test on at most $O_{k,R}(N^{-d/2})$ of this volume, by
+$|f_i-p_i|\le2|\sqrt{f_i}-\sqrt{p_i}|$ on the d free
+coordinates. Condition on shared randomness. Discarding each
+encoding probability by bounding it above by one, sum this
+volume estimate for the M decoder laws and then average the
+shared randomness. This proves the lower bound without any
+privacy assumption. The decoder has no separate access to p
+or the raw observations.
+
+Taking $h=1/\log N$ for large N preserves both experiments'
+limiting risks and costs at most $(d/2)\log_2 N+
+O_k(\log\log N)$ bits per fixed-length message. In particular
+the proportional obstruction survives on its original order
+of limits. This changes no risk constant. Exact counts cost
+about twice the leading bits and need no approximation. No
+latency, random-bit, or expected-length optimality claim.
+
+* Search and evidence boundaries · 13 December 2026
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7e8c5862ea7
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+Web search screened titles and URLs of the first six results per
+query or all when fewer appeared, including duplicates. The displayed
+counts are screened entries. Selected formal loss, channel and
+compression statements, checking the direct comparator's references
+to user estimation, private multi-sampling and its closing example.
+No other version of any selected preprint was checked.
+
+- 1 =site:arxiv.org "private multi-sampling" "strong" discrete distributions near-optimal pure differential privacy=
+- 2 =site:arxiv.org "locally private" "simulation" distribution simulation user-level privacy channels common randomness minimax total variation=
+- 6 ="user-level locally private" "sampler" pure LDP empirical distribution sample complexity joint release arxiv sampling=
+- 6 =site:arxiv.org simulation "local differential privacy" channel simulation private-coin public-coin compression LDP exact sampling=
+- 6 =site:arxiv.org "user-level" "local differential privacy" multinomial distribution estimation heterogeneous users averaging minimax small number users=
+- 0 =site:arxiv.org "privacy" "sample amplification" minimax multi-sampling discrete exact data release likelihood approximation deficiency=
+- 6 ="multi-sampling" "joint" privacy per-user group privacy private sampling exact discrete domain 2026 lower bounds information theory=
+- 6 ="2612.00407" Shahab Asoodeh multisampling "cite" related release optimality December 2026=
+- 1 =site:arxiv.org compression "sufficient statistics" "total variation" "parametric" approximate sufficient communication simulation iid fixed length=
+- 2 =site:arxiv.org "approximate sufficient" iid sampling "compression" parametric vanishing error Le Cam classical data k log n=
+- 6 =Hayashi approximate sufficient statistics blind compression parametric multinomial distribution variation distance number parameters=
+- 6 ="total variation" "parametric" classical population compression distribution samples quantum state compression mixed iid multinomial=
+- 6 ="approximate sufficient statistics" "multinomial" minimax compression worst case universal distribution simulation blind Hayashi Tan uniform=
+
+Shared-cache lookups preceded these PDF checks. Four PDFs added.
+The [[file:2026-12-13-envelope-sources.org::*Search record and mystery ledger][earlier resolved OpenAlex seed]] gave HTTP 200 and
+count zero at =https://api.openalex.org/works?filter=cites:W7242029872&per-page=5&select=id,title,doi=.
+Crossref =https://api.crossref.org/works/10.48550%2FarXiv.2612.00407=
+returned HTTP 404. Semantic Scholar
+=https://api.semanticscholar.org/graph/v1/paper/ARXIV:2612.00407?fields=title,citationCount,citations.title=
+returned HTTP 429. The failures do not give counts. No complete
+forward comparison, published-version check, MathSciNet, zbMATH
+or Scholar coverage.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27068-1ea3-7763-9be7-c7e763348b39
+:ADDED: [2026-12-13 Sun 10:16]
+:END:
+
+The raw-versus-averaged counterexample confirms why the lower
+argument uses the common band before taking expectations. The
+fixed-message transfer separates communication from the loss due
+to unknown p. Both serve as controls. No conclusion on historical
+priority follows. The proportional profile, a matching leading constant
+in its large-C gap and numerical costs remain open.
