@@ -35,7 +35,7 @@ comparisons are my deductions. None is needed as a proof input.
    centres on 6, 8 or 10 vertices in even order. Here centres are inferred
    and two partial families share the same labels.
 3. Biondi, Durante and Penttila, /Harmonic ovals/, =partial=, published
-   J. Geom. 115 (2024), 22, header, §4 symmetry definition, Lemma 4.3
+   J. Geom. 115 (2024), 22, header, opening abstract, §4 symmetry definition, Lemma 4.3
    statement, translation and Moufang definitions, Theorem 4.4, Lemma
    4.5 statement and Theorem 4.15.
    =10.1007/s00022-024-00720-x=
@@ -45,7 +45,7 @@ comparisons are my deductions. None is needed as a proof input.
    step once an oval with both ambient elation actions is available.
    Neither a full oval nor the actions are given on q−1 points.
 4. Nagy, /Embeddings of Ree unitals in a projective plane over a field/,
-   =partial=, published FFA 74 (2021), 101875, introduction from the
+   =partial=, published FFA 74 (2021), 101875, header, introduction from the
    Ree action through Theorem 1, §2 dual model through its identification.
    =10.1016/j.ffa.2021.101875=
    =99e5b60d981c80fe358bad28ebbfe5d6cf18b4f19a50fe8480966c74477aed30=.
@@ -62,6 +62,13 @@ comparisons are my deductions. None is needed as a proof input.
    They recognize abstract conics from regularity and Pascalian secants.
    Our question is the placement of the given points in the ambient
    plane and the descent of a labelled frame.
+
+For the printed reference in item 5, =abstract/metadata only= for
+the published version. Web search 2026-12-12, first indexed result,
+query ="On abstract ovals with Pascalian secant lines" Harris pages jgth-2018-0028=.
+[[https://digital.library.adelaide.edu.au/items/95be5883-9b0e-4faf-bfb1-1e7386e552d3][Adelaide record]], authors, title, citation, abstract and DOI. Journal of
+Group Theory 21(6) (2018), 1051–1064. No second mathematical reading
+inferred from the bibliographic check.
 
 * Screen and gap
 

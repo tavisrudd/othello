@@ -1,0 +1,361 @@
+#+TITLE: Referee Report — Reconstructing a Conic from Two Punctured Cubes
+#+SUBTITLE: Independent Astra cold review
+#+AUTHOR: Referee
+#+DATE: December 2026
+
+* 1. Source, coverage and independence
+
+Paper ID =punctured-conic-reconstruction=, source revision =5ec24bccd=.
+
+I read the complete supplied LaTeX manuscript, including the abstract, inspected all seven rendered pages and read the accompanying README. I checked the mathematical arguments directly from the supplied material, including the exceptional orders, coefficient calculations, incidence constructions and counting arguments.
+
+I consulted no external sources. I did not independently verify the cited literature, bibliographical metadata, computational history or reproducibility instructions. No computational certificate or external calculation appears necessary for the mathematical results presented here.
+
+This is a cold assessment. No charter, earlier referee reports, intended submission venue or audience calibration informed it.
+
+* 2. Inferred identity before detailed evaluation
+
+** Question
+
+How little prescribed concurrence information is sufficient to reconstruct a labelled configuration of points on a conic, including its field of definition, when the ambient projective plane and the centres of concurrence are initially unrestricted?
+
+The question first becomes concrete in the opening seven-point experiment on page 1. The subsequent definition of a block makes clear that the prescribed data are incidences among chords, with considerable freedom left to a realization.
+
+** Principal theorem
+
+For \(q=2^d\), \(d\geq3\), two independently based punctured binary cubes and one additional diagonal direction characterize the labelled configurations
+\[
+[1:\sigma(t):\sigma(t)^2],\qquad t\in\mathbb F_q^\times,
+\]
+up to projectivity over the ambient field. The embeddings \(\sigma:\mathbb F_q\hookrightarrow K\) account for the entire ambiguity.
+
+The abstract announces this classification. Theorem 1 on page 1 supplies the decisive qualifications concerning labels, equivalence, the choice of bases and the number of retained pair occurrences.
+
+** Decisive mechanism
+
+Concurrence allows projective representatives to be normalized consistently across a punctured cube. A further incidence forces characteristic two. The resulting additive lifts in two reciprocal coordinates have sharply restricted Frobenius expansions because they represent the same projective points.
+
+The abstract identifies the mechanism in outline. The paragraph “Why two charts?” on page 2 first identifies the crucial intermediate difficulty, namely the possible coincidence of the two missing origins.
+
+** Intended community and scope
+
+I infer a primary readership in finite and projective geometry, particularly researchers interested in arcs, hyperovals, incidence representations and recognition problems. The formulation over arbitrary fields also gives the paper a natural connection to realization and rigidity questions.
+
+The terminology and opening example indicate this audience on page 1. The comparisons on page 2 locate the problem more precisely.
+
+The paper concerns labelled realizations satisfying positive incidence requirements. It permits extra incidences and does not identify realizations through field automorphisms. These distinctions are fundamental to the result.
+
+** Secondary contribution and memorable consequence
+
+The erasure theorem extends the reconstruction mechanism to sufficiently dense arbitrary subsets. Its most memorable consequence is the difference between the linear cost of choosing tests after erasure and the quadratic cost forced upon a single test family at the largest stated erasure allowance.
+
+The abstract signals the adaptive result. Its quantitative form appears in Theorem 6, and the comparison becomes explicit at the end of the paper.
+
+** Evidence boundary
+
+I understand the paper as offering a self-contained mathematical proof, with the references supplying context. The principal conclusions stand or fall on the printed arguments.
+
+* 3. Mathematical assessment
+
+** 3.1. Summary and contribution
+
+The manuscript establishes a particularly economical recognition theorem. A small collection of matchings, specified entirely in the label set, imposes enough structure to determine the characteristic, recover a finite subfield, reconstruct the missing conic parameters and classify the labelled realizations.
+
+There are three recognizably different contributions.
+
+1. The sparse incidence construction and its characteristic obstruction.
+2. The algebraic rigidity of two additive projective lifts related by inversion.
+3. The recovery of that rigidity after arbitrary erasures of bounded density.
+
+The completion theorem and the lower bounds give useful geometric and quantitative interpretations of these results.
+
+The second contribution is the mathematical centre of the paper. The third is sufficiently substantial to justify its own theorem and proof.
+
+** 3.2. Significance and scope
+
+The strength of Theorem 1 lies in the combination of its hypotheses and conclusion. The ambient field is arbitrary, the centres are unprescribed, the two binary bases are independent, and the tested matchings need not be complete. Nevertheless, the result determines the entire labelled projective realization space.
+
+The distinction between \(2d+1\) blocks and \(4q-5-2d\) pair occurrences is important. The paper establishes both kinds of economy and keeps their meanings separate.
+
+The erasure result adds considerable interest. The proof identifies a specific algebraic reason why equations at missing labels can be recovered. Its comparison with fixed tests gives the density theorem a purpose beyond extending the range of the first construction.
+
+The manuscript does not establish minimality of the block count, optimality of the pair count or sharpness of the density threshold. It makes no such claim. The closing questions appropriately identify two of these boundaries.
+
+On internal mathematical evidence, I regard the work as a substantial contribution for a specialist geometry readership. I make no external priority or novelty determination.
+
+** 3.3. Correctness and proof verification
+
+*** The punctured-cube lift — verified
+
+The retained-edge count is correct. There are \(q-2\) nonroot vertices, of which \(d\) have depth one. Each other vertex contributes two distinct parent edges. Every direction occurs once at depth one and \(d-1\) times at depth two, including when \(d=3\).
+
+A centre lies off the arc because two disjoint chords meet there. The root-edge normalization is therefore legitimate and unique.
+
+In Lemma 2 the independence of
+\[
+H,\quad H+D_i,\quad H+D_j
+\]
+implies the independence of \(H,D_i,D_j\). This both distinguishes the two parent lines and ensures that their proposed intersection vector is nonzero. The induction requires only the retained edges at the current vertex and the already normalized representatives at earlier vertices. I found no implicit use of discarded edges.
+
+Lemma 3 is sound in every characteristic other than two. The midpoint vectors are legitimate nonzero vectors because their respective endpoints represent distinct projective points. The first two chords are distinct by the arc hypothesis, so their intersection is indeed the indicated projective midpoint. The third chord then contains both midpoint vectors in its underlying vector plane, and hence \(J_3\). The resulting forbidden collinearity follows.
+
+The count
+\[
+2\bigl(d+2(q-2-d)\bigr)+3=4q-5-2d
+\]
+is correct. At \(q=8\) this gives exactly 21 occurrences.
+
+*** The reciprocal-lift lemma — verified
+
+This is the passage on which I concentrated most closely.
+
+The linearized-polynomial representation is justified by the dimension of the space of binary-linear maps and ordinary polynomial independence. Passing to an algebraic closure after characteristic two has been established is legitimate.
+
+The cyclic-run description of \(2^j-2^i\) modulo \(q-1\) gives a unique ordered pair for every nonempty proper run. The only collisions with the constant-against-nonconstant contributions occur at runs of length one or \(d-1\). Consequently equations (3) and (4) follow with the stated indices. In particular, the negative exponent at \(i\) receives its mixed contribution from \(B_i\wedge F_{i+1}\).
+
+The omitted constant equation is unnecessary.
+
+The separation of the origins is convincing. If \(A,E\) span a common line, the off-diagonal projected products vanish by the displayed identities. For a nonzero projected \(B_i\), the original first identity also places \(F_i\) in \(\langle B_i,E\rangle\), resolving the otherwise missing diagonal product. The spanning hypothesis then gives the required contradiction in the quotient.
+
+With \(H=\langle A,E\rangle\), the argument at an index outside \(H\) correctly forces \(F_i\) along \(B_i\). The symmetry invoked here follows by interchanging the two lifts and replacing the parameter by its inverse. The successor vectors have respective nonzero \(E\)- and \(A\)-components in the indicated planes. They cannot be proportional, so the preceding proportionality criterion puts both in \(H\).
+
+The exclusion of the predecessor also checks out. Wedging with \(B_i\) gives the two asserted plane memberships. Outside \(H\), proportionality would put both predecessor coefficients along \(B_i\), which contradicts the first predecessor identity. Inside \(H\), their respective directions force both coefficients to vanish.
+
+For \(d=3\) this accounts for every index, even though equation (4) supplies no restrictions. For \(d\geq4\), each remaining index is distant from \(i\) in both directions, and the successor argument excludes all remaining coefficients. This includes the single remaining index when \(d=4\).
+
+The lemma establishes precisely the coefficient support and independence required downstream. Its formulation also correctly anticipates the possibility of zero lift values at erased labels.
+
+*** Descent, classification and the one-chart example — verified
+
+The recovered coefficient basis gives the claimed projective model, including the cyclic wrap of the Frobenius exponent.
+
+The two centre formulas are correct. In the first chart the normalized endpoint sum is proportional to
+\[
+[0:1:\sigma(a)],
+\]
+and the reciprocal normalization interchanges the outer coordinates. The centres are geometrically recoverable over \(K\), as are the two origins. Their two lines consequently recover the nucleus over \(K\).
+
+The projective-frame argument successfully descends the coordinates. In particular, the existence of the model over an algebraic closure alone would have been insufficient. The intrinsic frame supplies the missing field-of-definition argument and separates the labelled classes.
+
+The converse follows from the Vandermonde determinant and the explicit centre formulas.
+
+The one-chart example is a useful independent check on the interpretation of the theorem. Trace zero gives \(L^2=\mathrm{id}\) under composition. The recovered origin and centre line force a hypothetical projectivity to act linearly in affine coordinates. The \(d\) nonzero Frobenius coefficients of \(L\) contradict the proposed two-term expression, including in degree three.
+
+*** Completion and one deletion — verified
+
+The reference configuration is a regular hyperoval. Its incidence lists give genuine pairings because every pencil at a hyperoval point is exhausted by the other \(q+1\) points.
+
+For the completion of the punctured configuration, two first-chart joins determine \(P_0\), and the reciprocal joins determine \(P_\infty\). The joins of the respective centre families then recover \(N\). The centres used in this argument are already fixed by surviving chords.
+
+The single-conic-deletion argument is also correct. In particular,
+\[
+(s+u)(s+v)+(s+r)(u+v)
+=s^2+uv+r(u+v)=s^2
+\]
+under the reciprocal pairing condition. There are \(q/2-1\) unordered conic pairs, so the shifted centre is determined even at the smallest permitted order. Its join to \(P_s\) gives \(Z=s^2X\), distinct from \(Z=0\) because \(s\ne0\).
+
+The displayed quadratic-coordinate action has the stated determinant in characteristic two and fixes the nucleus. Transporting the incidence lists establishes the claim for every fixed conic deletion.
+
+*** Additive extension and selection after erasure — verified
+
+Lemma 7 has the required well-definedness argument. The four simultaneous membership conditions leave at least \(q-4(q-M)\) choices. Applying the internal triple equations twice gives independence of the chosen decomposition of \(z\). The subsequent three-translate argument proves additivity.
+
+For Theorem 6, the averaging argument supplies a coset with at least seven surviving points. If all eight survive, choosing seven still gives the required local configuration. The local origin need not be a globally erased label.
+
+The binary matrix has kernel dimension \(d\). In addition to Lemma 7, this uses injectivity of restriction of linear functionals, which follows immediately from the density of \(T\). The argument that every column occurs in a selected row basis is valid.
+
+The third retained pair in a triple is essential to the stated normalization argument. The first two pairs determine the projective point at \(z\). The third identifies the centre on the root chord as \([D_x+D_y]\). Uniqueness of the normalized representative then gives the vector equality \(D_z=D_x+D_y\). Binary row operations apply because the ambient vector space has characteristic two.
+
+The cost simplifies to
+\[
+12+2\bigl((M-1)+3(M-1-d)\bigr)
+=8(M-1)-6d+12.
+\]
+Combining pairs in the same direction cannot increase that count.
+
+The nonvanishing of the two original constants follows from the existence of a surviving additive triple in each untranslated chart.
+
+*** Recovery of the missing equations — verified
+
+This is the second particularly important proof in the manuscript.
+
+All possible nonzero exponent classes of the wedge expansion have one cyclic run of ones. The integers strictly between \(q/4\) and \(3q/8\) have initial bits \(010\) and at least one later one. The initial zero also prevents a cyclic connection of the later run to the isolated one. The asserted gap therefore has exactly \(q/8-1\) coefficients.
+
+The support bound is
+\[
+(q-1)-M\leq q/8-1,
+\]
+so the available consecutive coefficient equations suffice. Multiplicative character orthogonality here is simply summation of powers over the finite cyclic group, with \(q-1\) invertible in characteristic two. The resulting Vandermonde system has nonzero column scalings and distinct nodes.
+
+The boundary cases are handled correctly. At \(q=8\) there is no missing equation to recover. At \(q=16\) the unique coefficient in the indicated interval suffices for a possible one-point support.
+
+The final descent using \(t_0\) is valid. The surviving ratios cannot all belong to a proper subfield, and the recovered ratios therefore determine the embedding. Rescaling restores the original labelled parameters.
+
+*** Lower bounds — verified
+
+The deformation argument in Proposition 8 works over the infinite algebraic closure of \(\mathbb F_2\). If a point has one incident chord, its allowed line is distinct from every line joining two other fixed points by the original arc condition. Only finitely many forbidden positions need be removed.
+
+Four fixed labelled points form a projective frame, so the resulting configurations are mutually projectively inequivalent. This contradicts the finite classification.
+
+For fixed tests, erasing neighbours of a vertex of degree at most \(e+1\) leaves at most one distinct incident chord. Repeated occurrences do not obstruct the motion. The degree sum gives the stated lower bound on distinct pairs.
+
+The distinction between pair occurrences and distinct neighbours is handled correctly.
+
+** 3.4. Imported claims, assumptions and unresolved matters
+
+- *Verified from the manuscript.* Theorem 1, Lemmas 2–4, Corollary 5, Theorem 6, Lemma 7 and Proposition 8, including the subsidiary one-chart construction.
+- *Checked locally.* The standard finite-field, linear-algebraic and projective-geometric facts used in the proofs. I found the level of implicit background appropriate.
+- *Imported and not independently verified.* The historical and mathematical descriptions of references [1]–[5]. They provide positioning and do not supply necessary implications in the proofs.
+- *Conditional.* The existence and number of labelled classes depend exactly on the stated embedding condition. I found no additional hidden hypothesis on \(K\).
+- *Computational evidence.* No essential dependence on a finite search, trusted computation or software implementation appears in the presented proofs.
+- *Not assessed.* External novelty, priority, bibliographic accuracy beyond the supplied entries, build reproducibility and the history of the work.
+
+The comparisons with related problems are proportionate on their face. They distinguish the incidence hypotheses and equivalence relations with useful specificity. The available evidence does not support an independent judgment about the closest prior theorem.
+
+* 4. Mathematical findings
+
+** Major comments
+
+No blocking defect or substantive mathematical revision identified.
+
+The two places most likely to conceal a gap are the elimination of coincident origins in Lemma 4 and the passage from partial agreement to the full reciprocal equation in Theorem 6. Both survive detailed checking.
+
+** Minor comments
+
+*** M1 — Meaning of a completed block after deletion
+
+- *Location.* Section 4, Corollary 5 and its proof.
+- *Severity.* Minor.
+- *Claim.* The specified numbers of full blocks suffice in the two single-deletion cases.
+- *Observation.* Section 1 introduces full blocks in translation charts on the punctured label set. Section 4 naturally enlarges the incidence structure to lists on the hyperoval and then deletes labels. The proof uses the surviving portions of those enlarged lists, including pairs involving the newly available labels.
+- *Consequence.* A reader carrying forward the original chart definition literally may momentarily wonder how a reciprocal block can contain \(\{P_0,N\}\).
+- *Smallest sufficient remedy.* In the introductory prose of Section 4, identify a full block in this section with the surviving part of one complete reference list. The proof already establishes the intended interpretation.
+
+*** M2 — Dimension of the restricted functional space
+
+- *Location.* Page 6, “Choosing the other chords.”
+- *Severity.* Preference.
+- *Claim.* The kernel has dimension \(d\).
+- *Observation.* Lemma 7 gives the extension correspondence. Injectivity of restriction follows because \(T\) has more than \(q/2\) elements and therefore spans the binary space.
+- *Consequence.* None for correctness. The intermediate observation is immediate to the intended reader.
+- *Smallest sufficient remedy.* No change required. If the rank calculation is expanded for another reason, the spanning observation is the relevant justification.
+
+* 5. Literary and editorial assessment
+
+** 5.1. General judgment
+
+The manuscript is unusually economical for the amount of mathematics it contains. Its most effective decision is to give the reader a small geometric object before introducing the general recognition problem. The reader can understand an individual test, see why a corner is missing and appreciate the possibility of reconstruction before encountering the algebra.
+
+The subsequent organization has a genuine progression. The cube gives representatives. The diagonal gives characteristic two. Inversion restricts the representatives. A frame recovers the field. The final section asks how much of this reasoning survives when some labels disappear.
+
+The paper sustains this progression across seven pages without making the reader repeatedly reconstruct the purpose of a calculation.
+
+** 5.2. Audience and terminology
+
+The presentation is well suited to a specialist in finite geometry with ordinary familiarity with projective coordinates and finite fields. The terminology of arcs, chords, nuclei, pencils and projective frames is natural in that setting.
+
+The manuscript introduces its own important conventions early. In particular, the unspecified centres and permitted extra incidences prevent a more restrictive interpretation of realization. The explicit exclusion of field automorphisms from the equivalence is indispensable.
+
+The use of exterior products is accessible. The one sentence explaining how a nonzero bivector determines a plane supplies exactly the geometric interpretation needed for the subsequent algebra.
+
+A reader from an adjacent field may need more time at the transition between binary-linear maps and projective normalization. I do not regard that as evidence that the primary readership requires additional preliminaries.
+
+Charter fit and venue-specific calibration are unassessed.
+
+** 5.3. Dimension scores
+
+| Dimension | Score | Evidence |
+|-----------+-------+----------|
+| Title and framing | 9/10 | The title identifies the geometric object and the unexpected combinatorial instrument. The first page makes both tangible. |
+| Structure and spine | 9/10 | Each principal section resolves a recognizable obstruction left by the preceding one. |
+| Clarity | 8/10 | The elementary geometry is particularly clear. A few changes of origin and incidence universe require careful attention. |
+| Elegance | 9/10 | The midpoint obstruction, quotient argument and missing-coefficient calculation are presented with very little machinery. |
+| Precision of expression | 8/10 | The essential qualifications are explicit. The local meaning of a full block in Section 4 is slightly less immediate. |
+| Surprise and mathematical pleasure | 9/10 | The missing corners become recoverable points, and the same binary runs that classify the lifts later recover erased equations. |
+| Rhythm | 8/10 | Short geometric arguments alternate effectively with denser algebra. Page 6 carries the greatest concentration of transitions. |
+| Economy | 9/10 | The manuscript rarely repeats a conclusion or explains a routine step beyond its usefulness. |
+| Rendered presentation | 8/10 | The figure, displayed equations, section hierarchy and internal proof headings are effective at the supplied resolution. |
+
+These scores concern the supplied writing and rendering. I use 7 for good specialist writing, 9 for exceptional performance and 10 for a rare benchmark.
+
+** 5.4. Passages deserving protection
+
+*** The seven-point opening and Figure 1
+
+The figure gives the word “block” an immediate visual meaning. The distinction between the cube as a record of labels and the pencil as a geometric condition is particularly valuable. It forestalls a plausible misunderstanding without interrupting the reader.
+
+*** “Why two charts?”
+
+This paragraph earns its place. It identifies the missing origins as the central difficulty and explains why the subsequent coefficient comparison matters. Its final sentence also prepares the later return of the exponent argument.
+
+*** The midpoint proof of Lemma 3
+
+The reader can follow the contradiction geometrically while the vector notation makes it rigorous. The proof has both economy and an element of discovery.
+
+*** The internal organization of Lemma 4
+
+“Separating the origins,” “Finding the adjacent powers” and “Excluding the other powers” are effective proof headings. Each identifies a mathematical objective. Together they make a compact algebraic argument navigable.
+
+*** “What one chart misses”
+
+The trace example is especially successful. It makes the need for a second chart concrete even after all first-chart tests have been imposed. It also distinguishes the recognition of a labelled parametrization from recognition of an underlying point set.
+
+*** “Why keep all three pairs?”
+
+This is the right question at the right moment. It anticipates a mathematically productive objection to the cost calculation and answers it with the distinction between a projective point and a normalized vector.
+
+*** “The missing equations”
+
+The binary string \(0101\) at \(q=16\) is a small but effective example. It makes the coefficient gap visible and gives the reader an immediate check on the numerical threshold.
+
+*** The closing questions
+
+The manuscript ends with questions that arise directly from the proofs. The reader understands why the density and the extra diagonal are the quantities worth investigating.
+
+** 5.5. Prioritized editorial findings
+
+*** E1 — Transition between incidence structures
+
+- *Location.* Beginning of Section 4.
+- *Severity.* Minor.
+- *Reader cost.* The reader must reconcile the earlier chart terminology with the enlarged lists used in the completion argument.
+- *Smallest sufficient remedy.* The local terminology clarification described in M1 would resolve this as well.
+- *Risk.* Expanding the section into a separate general theory of incidence lists would interrupt the pace. The existing construction needs very little assistance.
+
+*** E2 — Several origins in the erasure proof
+
+- *Location.* Pages 5–6, from “A local cube” through “Why keep all three pairs?”
+- *Severity.* Preference.
+- *Reader cost.* The omitted corner of the local cube, the translated root of each surviving chart and the original chart origins have different functions. The transitions are correct, although a reader may need to look back when the constants reappear.
+- *Smallest sufficient remedy.* If further clarification is desired, distinguish the chosen translation root by a local symbol when introducing \(T\), and reuse it when undoing the translation.
+- *Risk.* Additional persistent notation could make the proof harder to read. I would keep any such change strictly local.
+
+*** E3 — Bibliographical completeness of reference [1]
+
+- *Location.* Page 7, reference [1].
+- *Severity.* Minor editorial matter.
+- *Reader cost.* The rendered entry gives authors and title without the publication details supplied for most other journal references. The source contains a DOI link, which is less useful to a reader of a printed copy.
+- *Smallest sufficient remedy.* Supply the standard publication metadata if available and verified at bibliographical preparation.
+- *Risk.* No unverified publication details should be inferred from the DOI.
+
+** 5.6. Opening architecture
+
+The existing architecture deserves retention. Begin with the seven labelled points, let one bit flip define a visible concurrence condition, and let the missing corner explain the incomplete matching. Introduce inversion while the reader still has that configuration in mind. Then pass directly to the arbitrary-field formulation and the exact labelled classification. The general proof outline and the literature comparisons belong after the theorem, once the reader knows which recognition problem is being solved. The supplied opening already accomplishes this.
+
+** 5.7. Overall editorial judgment
+
+The prose has a clear individual voice. It relies on concrete mathematical questions, economical transitions and well-chosen examples. I see no benefit in a general stylistic revision, a longer introductory survey or additional proof summaries.
+
+The slight friction in Section 4 is the only recurring terminology issue I would prioritize. The other observations are local matters of presentation.
+
+* 6. Editorial recommendation
+
+*Minor revision.*
+
+I recommend publication on the mathematical merits, subject to ordinary editorial consideration of originality and suitability for the eventual venue.
+
+The principal theorem has a substantial and coherent proof. The reciprocal-lift lemma resolves the most delicate algebraic issue, the descent establishes the advertised classification over the original field, and the erasure theorem introduces an effective additional idea with a meaningful quantitative consequence. I found no unsupported necessary mathematical claim.
+
+My revision recommendation is narrow. Clarify the local meaning of full blocks in the completion section and complete the outstanding bibliographical entry where verified information is available. Neither matter calls for a change to the mathematical results or a restructuring of the paper.
+
+The manuscript's strongest quality is the continuity between its elementary opening and its most sophisticated argument. The missing corner begins as an unpaired label, becomes a recoverable projective origin and ultimately helps determine the field itself. That progression gives the paper both mathematical substance and a memorable form.

@@ -58,3 +58,8 @@ Compare the exact hypotheses with prior work, assemble the manuscript
 and README, obtain fresh independent review, address findings and
 validate a local export. Record the evidence and exact paths here.
 Leave open for Tavis to publish. No SSH or external publication.
+
+The assembled paper at 5ec24bccd received an independent [[file:cold-report.org][Astra journal report]]
+(minor revision) and [[file:calibrated.org][calibrated reading]]. The [[file:2026-12-12-release.org][disposition and validation record]]
+closes the comments at 461c69000. Both theorems and the approved scope
+stand. Seven-page clean rebuild and scoped audit passed.

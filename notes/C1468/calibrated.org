@@ -1,0 +1,44 @@
+#+title: Calibrated Referee Report — Punctured Conic Reconstruction
+#+subtitle: Astra · 5ec24bccd
+
+* Coverage and charter fit
+
+I compared the supplied manuscript, README and cold report against the approved brief and evidence ledger. I retained the first-pass rendering assessment. I did not inspect the linked research notes or independently consult external sources.
+
+The cold inference agrees unusually closely with the approved identity. The intended finite-geometry readership, recognition question, principal theorem, hardest inference and adaptive extension were all recoverable without the brief. Both theorems belong in the same paper.
+
+The three audience comparisons support the existing opening decisions. The geometric question precedes graph terminology, concurrence is distinguished from ambient symmetry, and labelled projective equivalence is specified before counting classes. The schematic figure supplies the adjacent combinatorial reader’s essential translation.
+
+* Mathematical calibration
+
+The cold checks support both claim-ledger entries, including their quantitative bounds and exceptional cases. The evidence ledger confirms the intended division between internal proofs and contextual references. No additional computational or formal evidence is required.
+
+One qualification to my cold formulation is that the ambient plane is always Desarguesian over a field. My description of it as unrestricted was too broad. The manuscript states the correct domain.
+
+The quotient argument, both neighbouring indices, the degree-three endpoint and frame descent receive the attention the brief requires. The adaptive proof also preserves the distinction between recovering wedge equations and assuming nonzero lifts at erased labels.
+
+* Findings and dispositions
+
+** M1/E1 — Full blocks following deletion
+/Minor; recommended clarification./
+
+In =sec:completion= the incidence universe enlarges beyond the original translation charts. The surviving reference lists are defined, but their identification with full blocks remains implicit. This explains the cold hesitation over the reciprocal pair involving \(P_0,N\).
+
+Smallest remedy, immediately after the deletion definition:
+
+#+begin_quote
+Here a full block consists of all surviving pairs in one reference list.
+#+end_quote
+
+This is terminology clarification. The proof is complete.
+
+** M2/E2 — Restriction rank and translated origins
+/Preference; close without change./
+
+The approved background makes the spanning observation routine. The existing translation instructions distinguish the three roles of origins sufficiently. Additional notation would have little benefit.
+
+* Editorial judgment
+
+Retain the cold literary scores and opening architecture. Protect especially the schematic matching, the common-origin argument, the trace example and the return of cyclic runs in the erasure proof.
+
+*No further required changes.* The single recommended clarification improves precision at negligible cost. No substantive discrepancy with the approved brief remains.

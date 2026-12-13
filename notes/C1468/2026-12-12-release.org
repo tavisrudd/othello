@@ -1,0 +1,137 @@
+#+title: C1468 — review disposition and local release checks
+#+date: 2026-12-12
+
+* Scope
+
+[[file:editorial-brief.org][Author's decision]] at 2f2000eb5. One paper, two theorems, one future
+DOI. No baseline paper. Independent checks on the private extracts do
+not count as the cold read. Sol checked the shifted reciprocal block
+and the trace example. Terra checked scale recovery, the missing
+frequencies and costs at q=8 and 16, conditional on the cube and
+reciprocal lemmas. The [[file:2026-12-12-comparison.org][comparison]] gives reading depths and access gaps.
+
+* First reading
+
+Frozen authority 5ec24bccd, main.pdf SHA-256
+=0740c2795df089b2ca865777774abfc9b6ee802e2bf0ab28738f20326e011ee5=.
+The [[file:cold-report.org][journal report]] was requested at the outset from a fresh ephemeral
+gpt-6.3-astra context in an isolated directory with main.tex, README,
+and all seven rendered pages only. The two referee prompts covered
+mathematical and literary roles. No earlier reviews, private notes,
+venue target or author direction supplied. The [[file:calibrated.org][second reading]] used the
+recorded inference, charter, calibration, evidence ledger and style
+guide. This is an internal check. Publication and author sign-off
+remain Tavis's.
+
+* Style checklist
+
+- Brief, readership, style model and governing principles. The seven
+  labels and one missing corner precede the field question. Primary
+  readers know frames and finite fields. A matching is drawn as
+  concurrent chords for the adjacent reader.
+- Layered exposition and two reading routes. The opening theorem,
+  proof idea, three stages of the reciprocal argument and second
+  theorem distinguish geometric and algebraic steps. No programme
+  front matter or separate companion.
+- Introduction, abstract and README. Check the ledes after expanding
+  the field macro, the byline and the one-block example. No DOI or
+  deposit date. Local PDF, source, Build and licence links only.
+- Theorem and proof structure. Eight semantically labelled results,
+  including the two approved theorems. Check character signs modulo
+  q−1, spanning after projection, d=3, descent, deletion, the scale
+  of a triple, Vandermonde inversion and the order of the choices.
+- Computational and formal evidence. None claimed. The build checks
+  reproducibility of the PDF only. No Lean, external computation,
+  verification bundle, detached evidence appendix or imported proof.
+- Disclosure and process. Compare both texts with the approved
+  sym5-griffiths-density copy. Check the pre-deposit citation and
+  licence against symplectic-graph-reconstruction at e9d5ecdce^
+  with the title field instantiated. Only the mandated body contains
+  the string “drafting” in the process scan.
+- Literature and novelty. Five contextual citations. No priority
+  sentence. The closed-arc original is an access gap in the ledger.
+- Terminology and notation. Title case, month, field and equivalence
+  conventions, nonzero labels and additional incidences in §1.
+- Figures, tables and exact data. One schematic with distinct line
+  weights, no colour dependency. Check the three matched pairs and
+  unpaired 100 at page size. No standalone visual proof or table.
+- Sentence discipline and conclusion. Use local proof headings for
+  the algebra changes. End with the different costs and two open
+  questions. No submission or substantial reorganization of an
+  existing paper, so no paired blind comparison at submission stage.
+
+* Decision and issue ledger
+
+Astra recommended minor revision. No blocking or substantive findings.
+The cold reading identified finite geometers, the seven-point question,
+the two embeddings of the label set as cubes, the origin obstruction,
+the projective equivalence and the fixed versus adaptive costs. The
+calibrated pass confirmed the match and corrected its own shorthand
+about unrestricted planes. The domain in the paper was always PG(2,K).
+No changes to audience, theorems, proof dependencies or scope. C1468
+authoring worker owns the following local revisions from 5ec24bccd,
+verified at 461c69000. All closed.
+
+1. M1/E1 (one minor defect, mathematical and literary). The original
+   chart definition alone did not explain a reciprocal block containing
+   P₀ and N. Accept. Define full blocks locally in =sec:completion=.
+   Verified p. 4 definition and p. 5 joins against the reference lists.
+2. M2 (mathematical preference). The restriction of binary functionals
+   preserves dimension. Accept a short explanation at =thm:erasures=,
+   p. 6. Any proper binary subspace has size at most q/2.
+3. E2 (literary preference). Distinguish a surviving root from an
+   omitted corner. Accept alternative without a new symbol, p. 6.
+   Translation sends that root to zero and preserves the directions.
+4. E3 (minor bibliography). Complete BHP from indexed Adelaide
+   metadata recorded in the comparison, including volume and pages.
+   Verified p. 7 and the DOI annotation. The primary passage was
+   checked separately, as for all five contextual references.
+
+Preserve the schematic, proof map, midpoint, quotient and neighbour
+arguments, one-chart trace example, third-pair explanation and exponent
+gap. No general rewrite. Removed a one-word line in =lem:diagonal= and
+kept =prop:cost= with its proof. Count from abstract to disclosure by
+alphabetic words after dropping math, figure, references and macro
+arguments, 2660 to 2692 (+1.2%). Reviewed seven pages before and after,
+including the first-page theorem, the three chords on 010/110, 001/101,
+011/111, both orders 8 and 16, page breaks and all bibliography links.
+No submission-stage blind version contest for these local changes.
+
+* Pre-export validation
+
+Authority =461c69000aa51fb661f6378215181fcbe94010e2=. Registries
+388ae86e7. Source and published PDF at
+=papers/punctured-conic-reconstruction/main.tex= and =main.pdf=.
+=make update= then =make check= passed in the pinned Nix shell.
+Three pdfLaTeX passes in a clean directory, no TeX warnings or box
+diagnostics. Nix emits an upstream deprecation warning for the pinned
+TeX scheme. No change to the common toolchain. Verified title, byline,
+README and abstract agreement, all internal references, bibliography
+keys, PDF metadata and five unique external links. The process scan
+and protected-text comparisons above passed. No local release checksum
+manifest needed for inputs other than the exporter manifest.
+
+Export plan and audit scoped to punctured-conic-reconstruction give
+ten files, zero findings. Allow only .gitignore, .zenodo.json, LICENSE,
+Makefile, README.md, build.py, flake.lock, flake.nix, main.pdf, main.tex
+plus the generated PROVENANCE.md and export-manifest.json. No private
+files. Portfolio and routing remain with the parent.
+
+* Mystery ledger — ej + tt
+
+After the review gate, ask which information is actually recovered
+at each step. The trace shear settles why even all first-chart tests
+cannot identify the labelling. The third edge fixes a scalar that two
+parent edges leave projectively invisible. The cheap rank clarification
+makes explicit that no dimension is lost upon restriction. The count
+gap is structural. A fixed design must leave two neighbours per vertex
+after every allowed erasure, whereas an adaptive row basis needs only
+the surviving triples. These are planned parts of the approved result.
+No incidental discovery requiring a separate log.
+
+The extra direction might be dispensable. The missing evidence is
+either a compatible pair of cubes in odd characteristic or a proof
+excluding every such pair. The erasure radius and minimum constants
+also remain open. The missing-frequency argument proves sufficiency,
+and the degree obstruction bounds fixed tests only. No claim of
+sharpness for the threshold and no new task allocated.
