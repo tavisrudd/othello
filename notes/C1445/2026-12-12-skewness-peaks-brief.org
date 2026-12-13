@@ -1,0 +1,134 @@
+#+title: skewness-peaks · Editorial brief
+#+date: 2026-12-12
+
+* Decision and scope
+Tavis Rudd, C1445, cubic-threefolds. Author-approved 2026-12-12 at
+=2878ea67a= and in the direct delegation. One standalone probability
+paper and one DOI of its own. First assembly, no baseline PDF. Inputs
+at =388ae86e7=. Venue and publication remain with Tavis. This records
+the approved question, scope and audience. Title and exposition below
+are working choices. Reopen for a change in scope or claims.
+
+Separate from =skewness-k3= (central density at six), =skewness-distribution=
+(fixed sample distributions) and =sunset-order=. None supplies an input.
+Omit private methods, computational projects, unrelated results and
+program context. No priority claim. No guessed repository or DOI.
+
+* Reader and first impression
+Write for probabilists studying rare events, at research journal pace.
+They know exponential tilting, Laplace estimates and weak convergence.
+They need to know when a moment expansion actually resolves the mass of
+a rare alternative. A relative error of 1/m on 1+exp(−ηm) can swallow
+the entire second term. Start there. An adjacent reader studying sample
+statistics needs the bridge from the residual radius to the positive
+count. Use divisor n, signed G, Y=√n G² and density proportional to Y^m.
+Define labelled slots, graph law and the two complementary events once.
+
+* Result and route
+Lead with recovery of rare peaks of sample skewness from graph moments.
+=thm:transfer= early in the introduction. For independent normal data,
+m/√n in a sufficiently small fixed interval around coexistence, and a
+fixed separating threshold, each tilted sample probability agrees with
+its own exact graph probability to exponentially small relative error.
+The hard step is to separate the events before approximating the sum.
+
+1. Remove the radius and count flows by expanding the covariance.
+2. Separate component sizes and quantify the two contributions uniformly.
+3. Keep the same rows in shifted moments up to a small multiple of m.
+4. Control high centred differences of each row by complex estimates.
+5. Bound a step above and below on the real line. Apply positivity only
+   to the sample, then shrink the interval to beat even the smaller mass.
+6. Use restricted moment ratios at signed shifts of order √m for widths.
+
+Show the step bound before choosing its degree. Give the saddle odds
+their own statement (relative O(m^−1/2) on each side), then the moving
+centres and weak normal limits. End with the logarithmic shift and
+integer phases as a concrete consequence. Preserve the uniform
+neighbourhood, the parallel edges and the two error estimates. No
+density approximation, coupling, exceptional coordinate, maximal
+interval or optimal rate. No computational or formal dependency.
+
+* Evidence and calibration
+Use [[file:2026-12-12-flajolet-packet-triage.md][§§1–2 for the exact count and crossover]],
+[[file:2026-12-12-exponential-separation.org][the quantitative proof for all three assertions]],
+[[file:2026-12-12-skewness-window-review.md][signed shifts]] and [[file:2026-12-12-skewness-peaks-disposition.md][earlier qualifications]].
+The [[file:2026-12-12-bm-input.md][independent-sum comparison]] is context only.
+The [[file:2026-12-12-rare-peak-comparison.org][bounded comparison, Evidence]] provides editions and digests.
+Four partial primary checks below, zero end-to-end readings. Choices
+are local to this paper, provisional as community conventions.
+
+- Armendáriz, Grosskinsky and Loulakis, /Zero-range condensation at
+  criticality/ ([[https://arxiv.org/abs/0912.1793v2][2011]]), Fig. 1 and Theorem 2.3(c), (2.37).
+  A scaled maximum has a Bernoulli limit under finer centring for λ>1/2.
+  Separate the exponential balance from the finite-size adjustment.
+- Smith, /Subleading-order theory for condensation transitions in large
+  deviations of sums of independent and identically distributed random
+  variables/ ([[https://arxiv.org/abs/2503.19581v2][2025]]), (54) and following paragraph. The condensed
+  term persists below the transition. Show the two terms separately.
+- Wu and Yang, /Optimal estimation of Gaussian mixtures via denoised
+  method of moments/ ([[https://arxiv.org/abs/1807.07237v2][2019]]), Example 4, p. 33 and proof of
+  Proposition 2. State what the majorant buys for a step before
+  introducing coefficient bounds.
+- Frostig, Musco, Musco and Sidford, /Principal Component Projection
+  Without Principal Component Analysis/ ([[https://arxiv.org/abs/1602.06872v1][2016]]), Lemmas 5.2–5.3.
+  Give the exact affine identity next to the polynomial. Prove the
+  envelope beyond the two centres here.
+
+Keep author, disclosure, license and citation protected. Freeze the
+assembly for fresh cold review before calibration. Earlier extract reads
+cannot clear that gate. Record the disposition on C1445.
+
+* Preparation checklist
+At =388ae86e7= the six checks below correspond in order to Decision,
+Reader, Result, Evidence, Result and Decision above.
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+
+* Review and revision
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+* Before export
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
