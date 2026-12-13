@@ -62,3 +62,9 @@ rule yields the two exponents at smaller step sizes. Both historical
 originals remain access gaps. The new four-item lower example and
 padding argument for arbitrary choices of two common exponents need
 independent review.
+
+Astra checked [[file:2026-12-13-scaling.org][the adaptive proof]] at 8f84546cd including the two
+slope signs, the order of limits and arbitrary unbounded choices
+across inputs. Clarified finite-R marginals. The guarantee concerns
+two global nonnegative exponents chosen for a single step. It does
+not bound multi-step strategies or coordinate-specific corrections.

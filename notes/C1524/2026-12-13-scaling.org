@@ -10,7 +10,7 @@ Zero sources read at full text depth. The positive comparison below
 adds one direct scaling formula at partial depth. The two historical
 attributions still rely on secondary evidence. The new deduction is
 a lower bound even for a choice of exponents tailored to each pair
-of laws. It needs independent review.
+of laws. The directed mathematical review is recorded on the card.
 
 Credit the antecedents in [[file:comparison.org][the first comparison]] for the inclusion
 and odds updates. Simultaneous adjustment of both margins with
@@ -120,6 +120,8 @@ order of the two limits is unnecessary.
 
 For general m add $m-2$ items with log weight R and $n-m-2$
 items with log weight $-R$ in both laws. Hold a,L fixed first.
+At each finite R recompute x and b from the two enlarged laws.
+The reversal identities are needed only in the four-item limit.
 Each law converges as R grows to the old one with the added high
 items compulsory and the added low items absent. Each exceptional
 probability of an added item is between fixed positive multiples
