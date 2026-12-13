@@ -193,7 +193,9 @@ in increasing order). Choose such a pair before conditioning.
 
 For s≥2 merging down to two classes gives D≥2n. Thus H≥3n/4 for
 n≥4, whereas one class gives H=⌊(n+1)/2⌋ by direct counting.
-Return the grand mean when feasible. Otherwise with D_* from a width
+For n=3 and s≥2, H≥⌈6/4⌉=2, at least the one-class value.
+Return the grand mean when feasible. For n≥4 when the grand mean
+is infeasible, with D_* from a width
 optimum, a product scheme of tolerance η/2 gives
 \[
  H_{out}/H_*\le\tfrac43(1+\eta/2),\qquad
@@ -220,8 +222,8 @@ rank ⌊n/2⌋ once. Thus the fiber has at most the size of that level.
 Dividing the level size by D gives the middle atom of the sum of
 independent discrete uniforms on [0,n_j]. Center all variables, retaining
 their integer or half-integer lattices. A symmetric unimodal law on
-either such lattice is a mixture of centered consecutive uniforms:
-subtract successive heights moving from the center out, multiplying
+either such lattice is a mixture of centered consecutive uniforms.
+Subtract successive heights moving from the center out, multiplying
 each difference by the number of sites in its centered interval.
 Convolution preserves symmetric unimodality since counts of pairs in
 two intervals rise, possibly plateau, then fall symmetrically.
@@ -329,7 +331,8 @@ K_0 for H and K_0−1 for S, both polynomial even in unary.
 Suppose H≤K_0 on a feasible partition. Use raw units for all means and
 errors, with balanced mass am/2. Merge first. In each central cloud
 of m−2k entries near p or p+1, every assignment outside its radius
-1/4 window costs at least (1/4−1/100)². As E_0<2k, at least
+1/4 window costs at least (1/4−1/100)². As E_0<2k and 2/(0.24)²<35,
+fewer than 35k of those entries can miss their window. Thus at least
 ℓ=m−50k entries from each cloud go to their own window. These are
 disjoint, so there are at least two means.
 
@@ -379,7 +382,8 @@ coincide. The odd part would be at least
 by the chosen m. Consequently d=0 and the fitted means are exactly
 p,p+1. Their width is exactly the target.
 
-The smallest m entries sum to within 1/100 of mp. Compare any m-set
+The smallest m entries consist of the low list and the k smallest
+middle entries. Their sum is mp+Δ with |Δ|<1/100. Compare any m-set
 with these by pairing removed entries with incoming ones. All changes
 are nonnegative. Omitting any low entry or including any high entry
 forces a change above 0.45 by a list gap. Thus the first group of

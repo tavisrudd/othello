@@ -1,0 +1,74 @@
+#+title: C1487 · Independent technical review and dispositions · 13 December 2026
+
+* Frozen private record
+:PROPERTIES:
+:ID: org:01a26e51-c236-70b0-ac1c-aa248d2b81b9
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+Fable_width, fresh independent review of [[file-rev:c2050deb4:~/src/othello/notes/C1487/proof.org][proof.org at c2050deb4]]
+alone, communicated to Sol on 13 December. Condensed report. No
+manuscript, calibrated literary read, priority verdict or release review.
+
+- Reader and question inferred. Approximation algorithms and recurrence
+  researchers ask how far block means can reduce shift span at fixed
+  certified error.
+- Contribution and mechanism. The rounded interval algorithm controls
+  the product. Antichain concentration transfers accuracy. A two-cloud
+  reduction uses counts to force the ratio and divisibility to force
+  equal sizes. The result separates the product FPTAS from a width
+  scheme with parameter-only exponential cost and an obstruction to
+  fully polynomial approximation even with partition-only output.
+- Significance and limits. An interval method can approximate large
+  inputs while missing every optimum. Exact evaluation and actual-error
+  optimization lie outside the result. The reviewer accepted both
+  recurrence identifications and the hardness source as imports.
+- Correctness. No material gap or counterexample found. Review covered
+  moving-sphere derivatives and crossover, the strict ceiling grid,
+  zero cases, rational rounding and merging, exceptional rectangles,
+  odd central levels, k=p=1, zero corrections and either sign of d.
+  Assigned error is E_0+2Δ. The occupation loss dominates d², divisibility
+  excludes unequal sizes, and extracting a subset from a returned
+  partition suffices.
+- Exposition and recommendation. Dependencies and scope clear. No major
+  comments. Accept the private proof record with optional clarifications.
+  Public use still requires accessible sources and research positioning.
+
+* Issue dispositions
+:PROPERTIES:
+:ID: org:01a26e51-c236-70b0-ac1c-aa233cbd7816
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+All three are distinct minor clarifications on c2050deb4, accepted and
+checked by Sol in the accompanying [[file:proof.org][revision]]. No hypothesis changes.
+
+- W1, lines 194–197. Make the n=3 endpoint explicit. The nonconstant
+  product is at least 6, so integrality gives H≥2. Keep the D_*≥8
+  finite ratio calculation explicitly under n≥4. For n=3 the general
+  scheme uses exact search.
+- W2, lines 382–383. Identify the smallest m-set before the exchange.
+  Ordering gives m−k lows followed by k middle items. Substitution
+  recovers Δ with absolute value less than 1/100.
+- W3, line 334. Quantify slack in the leakage estimate. The factor
+  2/(0.24)² equals 625/18, below 35. Subtracting 35k from m−2k
+  leaves more than m−50k.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26e51-c236-70b0-ac1c-aa228ceceac7
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+- Settled. A mixed radical certificate might have appeared to need an
+  irrational input threshold. The exact 1/J distortion grid in the last
+  paragraph of [[file:proof.org::#exclusion][B]] permits rounding upward with strict separation.
+  Both rational endpoint tests and zero cases were checked by Fable.
+- Settled. Optimizing without an evaluation oracle is consistent on both
+  sides. A concentration bound suffices for large n. At high precision
+  the reduction decodes a witness directly from any near-optimal output.
+- Open. The unary verifier can become exponential for a binary threshold.
+  Membership for general binary thresholds would need a different
+  certificate or classification. The base-three source encodes large
+  integers, so strong hardness needs another reduction. Neither question
+  blocks the statements here. No separate priority finding.
