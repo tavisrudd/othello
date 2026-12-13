@@ -1,0 +1,100 @@
+#+title: C1518 · Which teacher heads can a student afford to copy?
+#+date: 2026-12-13
+
+* A reusable linear transfer on the paired sample
+:PROPERTIES:
+:ID: org:01a26fdd-58d0-77d4-a641-de3051b22bcb
+:ADDED: [2026-12-13 Sun 07:45]
+:END:
+
+Use n paired feature rows and subtract each model's own mean.
+Write the resulting matrices as T and S, with K=TTᵀ and L=SSᵀ.
+Choose a nonnegative scalar a and a positive semidefinite matrix E
+such that K ≤ aL+E in positive semidefinite order.
+
+There is one linear map from teacher heads w to student heads v,
+independent of task labels, with the following joint guarantee.
+For each w write Tw=Sv+r. Then v=√a u and r=E^(1/2) z with
+
+  ‖u‖² + ‖z‖² ≤ ‖w‖².
+
+Restore the teacher mean logit using a free intercept, adjusting
+also for the student mean. This is a fixed-sample statement about
+affine readouts. A new sample requires another argument.
+
+Indeed put B=[√a S, E^(1/2)]. The map Bᵀx ↦ Tᵀx is well-defined
+and contractive since ‖Tᵀx‖² ≤ ‖Bᵀx‖². Extend it by zero on the
+orthogonal complement. Its transpose maps w to the required (u,z).
+Equivalently take the minimum norm solution B⁺Tw. This elementary
+operator factorization also shows necessity for this joint budget.
+If a contraction C satisfies T=BC then K=BCCᵀBᵀ ≤ BBᵀ.
+
+* Turn a similarity score into a conditional guarantee
+:PROPERTIES:
+:ID: org:01a26fdd-58d0-77d4-a641-de2fc1f221b1
+:ADDED: [2026-12-13 Sun 07:45]
+:END:
+
+With E=δI the least allowable δ is max(0, λ_max(K−aL)).
+For δ>0 the map gives
+
+  v = a Sᵀ(aL+δI)⁻¹Tw.
+
+This is ridge regression when a>0. At δ=0 use the pseudoinverse.
+The guarantee is for all heads at once. Do not call this the optimal
+residual for two independent norm constraints. It is exact for the
+coupled budget above.
+
+If K,L are nonzero, let c be their ordinary centered linear CKA.
+Choose a=⟨K,L⟩_F/‖L‖²_F, the least-squares scale. Then
+
+  δ ≤ ‖K−aL‖_F = ‖K‖_F sqrt(1−c²).
+
+If uncentered teacher rows have norm at most one, ‖K‖_F ≤ tr K ≤ n.
+For every head of norm at most R the mean squared logit error is at
+most R² δ/n ≤ R² sqrt(1−c²). For soft binary targets given by the
+teacher sigmoid, excess mean cross-entropy over the teacher is at
+most R² δ/(8n), by the 1/4 curvature bound and zero derivative
+at each teacher logit. If each teacher logit has magnitude at least
+m>0, the fraction of sign disagreements is at most R² δ/(nm²).
+Always report the student norm allowance √a R. Rescaling S alone
+preserves c and can make the required head arbitrarily expensive.
+
+* A decision before spending the training budget
+:PROPERTIES:
+:ID: org:01a26fdd-58d0-77d4-a641-de2ec524f712
+:ADDED: [2026-12-13 Sun 07:45]
+:END:
+
+Start with teacher and student norm budgets R>0 and U>0. Use
+a=(U/R)² to minimize δ among allowed scales. A positive top mode
+of K−aL exhibits the contrast setting the joint cost. This can
+be more informative than average neighbor agreement. If a small
+subgroup matters, try diagonal E with stricter entries for that
+group. The same proof gives |r_i| ≤ R sqrt(E_ii) simultaneously.
+A large bound is inconclusive for a particular task.
+
+On [[file:2026-12-13-rings.org][the alternating circle]] the teacher has K=(L+δ₀²yyᵀ)/(1+δ₀²),
+where δ₀ is the lift height. Use a=1/(1+δ₀²). Since Ly=0,
+the sharp scalar residual budget is nδ₀²/(1+δ₀²). The unit
+vertical head attains it and no student slope can improve it.
+The large logit scale in the negative control exactly cancels
+this shrinkage. At fixed teacher norm the defect must instead
+vanish in mean square as c tends to one.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fdd-58d0-77d4-a641-de2dbcafd728
+:ADDED: [2026-12-13 Sun 07:45]
+:END:
+
+Rank agreement can hide an entire direction. Norm control converts
+a metric comparison into a sample guarantee. The construction uses
+ordinary ridge and a standard contraction argument. No priority claim.
+For held-out use, freeze the transfer map before opening paired test
+rows. Evaluate the residual matrix T_test−S_test A for the fitted
+head map A, using training means and the same intercept convention.
+Its squared operator norm divided by test count certifies the worst
+unit-head mean squared error on those rows. Compare with ordinary
+ridge tuned on validation data, direct label training and shuffled
+pairings. Population inference and nonlinear heads remain open.
