@@ -1,0 +1,492 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Is the parcel ready on the third scan?},
+ pdfauthor={Tavis Rudd},pdflang={en},pdfsubject={A private guide to Posterior Bounds and Hidden Memory}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\mono{Private draft / quotient-filter-memory}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/8}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\tikzset{queue/.style={circle,draw=blue,line width=.85pt,minimum size=8mm,inner sep=1pt,fill=white},
+ready/.style={rectangle,draw=red,line width=1.2pt,minimum size=8mm,inner sep=1pt,fill=white},
+gone/.style={rectangle,draw=secondary,dashed,minimum size=8mm,inner sep=1pt,fill=quiet},
+hatchbar/.style={pattern=north east lines,pattern color=red,draw=red}}
+\newcommand{\parcelpath}[4]{
+ \foreach \x/\l in {1.05/#1,4.35/#2,7.65/#3}
+   \node[queue] at (\x,2.22) {$\l$};
+ \foreach \x in {1.05,4.35,7.65}
+   \draw[solidline,->] (\x+.51,2.22)--(\x+2.79,2.22) node[midway,above] {$a$};
+ \node[ready] at (10.95,2.22) {$#4$};}
+\newcommand{\splitbar}[3]{
+ \draw[fill=quiet,draw=secondary] (1.3,#1) rectangle (11.3,#1+.64);
+ \fill[blue] (1.3,#1) rectangle ({1.3+10*#2},#1+.64);
+ \draw[hatchbar] ({1.3+10*#2},#1) rectangle ({1.3+10*#3},#1+.64);}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / HIDDEN MARKOV MODELS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Is the parcel ready\\on the third scan?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to a private research note\par}
+\vspace{31pt}
+{\sizeat{13}{16}Posterior Bounds and Hidden Memory\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=1.07cm,y=1.22cm,>=Stealth]
+\foreach \x/\j in {2.7/1,6/2,9.3/3}{
+ \node[secondary] at (\x,5.44) {scan \j};
+ \node[blue,font=\sizeat{21}{23}] at (\x,4.57) {$a$};
+ \draw[secondary,dotted] (\x,3.91)--(\x,3.04);}
+\parcelpath{C_0}{C_1}{C_2}{G}
+\node at (6,.72) {$\Pr(aaa)=(1/10)^3=1/1000$};
+\end{tikzpicture}\par\vspace{10pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad Three identical updates can advance a parcel through three hidden queue stages. Could it be ready with certainty?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in eight plates}
+
+\plate{1}{THE QUESTION}{A scan reports a local update. It never reports readiness.}
+{A synthetic parcel model has three blocks. The parcel starts queued ($C$). It can be ready for one slot ($G$) or gone for good ($F$).}
+\begin{panel}
+\sub{Read the rules for one slot}{exact example}
+From every hidden state, a local update $a$ has probability
+$\rho=1/10$. Otherwise a diversion $b$ sends the parcel to $F$.
+\begin{fig}
+\node[queue] (C) at (1.71,2.85) {$C$};
+\node[ready] (G) at (6,2.85) {$G$};
+\node[gone] (F) at (10.29,2.85) {$F$};
+\draw[solidline,->] (C) to[loop above,min distance=10mm] node[above] {$a$} (C);
+\draw[solidline,->] (C)--(G) node[midway,above] {$a$};
+\draw[solidline,->] (G)--(F) node[midway,above] {$a$};
+\draw[solidline,->] (F) to[loop above,min distance=10mm] node[above] {$a,b$} (F);
+\draw[other,->] (C) to[bend right=39] node[below] {$b$} (F);
+\draw[other,->] (G) to[bend right=23] node[below] {$b$} (F);
+\end{fig}
+\captionline{The two solid exits from $C$ share the total probability $\rho$. A local update from $G$ also expires the parcel.}
+\medskip
+Inside $C$, a hidden state may split the local probability in any
+proportion between waiting and release. Every state keeps the same
+transition rule at every slot. The parcel can have several hidden
+states within a block.
+\end{panel}\hfill
+\begin{panel}
+\sub{Watch three local updates}{exact example}
+Because the event rate is constant, each extra $a$ multiplies the
+likelihood by $1/10$, whatever the hidden state.
+\begin{fig}
+\foreach \x/\s/\y in {1.11/{\varnothing}/1,4.37/a/{1/10},7.63/{aa}/{1/100},10.89/{aaa}/{1/1000}}{
+ \node[blue] at (\x,3.59) {$\s$};
+ \node at (\x,1.51) {$\y$};}
+\foreach \x in {1.11,4.37,7.63}
+ \draw[solidline,->] (\x+.61,2.5)--(\x+2.65,2.5) node[midway,above] {$\times\,1/10$};
+\end{fig}
+\captionline{The empty record starts with probability one. Each column shows the probability of the entire prefix above it.}
+\medskip
+After $aaa$, could the conditional chance of readiness exceed
+$1/2$? If so, the team asks for a separate check.
+\medskip\par
+The question concerns all hidden models allowed by these rules.
+The likelihood alone gives no way to distinguish them. We need the
+probability in the ready block \emph{within} the observed record.
+\end{panel}
+\takeaway{All models assign the same probability to the scans. Which transitions must we keep to predict the block?}
+
+\plate{2}{AN EXACT TEST}{Keep the event attached to its destination}
+{For a known finite model let $A_e(i,j)$ be the joint probability of observing $e$ and moving to hidden state $j$ from $i$. Each row sums to one over all $e,j$.}
+\begin{panel}
+\sub{Add within each block}{visual proof}
+Let $P$ map hidden states to blocks by its indicator rows.
+A row of $A_eP$ gives the joint masses of event $e$ and each next block.
+\begin{fig}
+\foreach \x/\l in {1.63/C,6/G,10.37/F}{
+ \node at (\x,4.45) {block $\l$};
+ \foreach \j in {-.64,0,.64}{
+ \draw[blue] (\x+\j-.26,3.25) rectangle (\x+\j+.26,3.82);
+ \draw[secondary,->] (\x+\j,3.13)--(\x,1.83);}
+ \draw[solidline] (\x-.9,.91) rectangle (\x+.9,1.64);}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Aggregate destinations for one fixed event. The boxes stand for entries, with no area encoding.}
+\medskip
+To recover likelihood and block posterior from just the initial block
+masses and observations for every start, rows must agree within each
+source block for each event.
+Start at either state to see why. A zero likelihood forces a zero row.
+\medskip\par
+Conversely, write the common rows as $B_e$. Then $A_eP=PB_e$.
+In a product for any event word, move $P$ to the left one factor at
+a time. The initial block masses suffice.
+\end{panel}\hfill
+\begin{panel}
+\sub{Erase the labels and try again}{exact example}
+In a separate model, two states $i,i'$ in $C$ send the same total
+mass to each of $C,G,F$. Look only at the cells marked $a$.
+\begin{fig}
+\foreach \x/\l in {3.6/C,7.65/G,10.35/F}
+ \node at (\x,4.32) {$\l$};
+\foreach \y/\l in {2.69/i,1.02/{i'}}{
+ \node at (.51,\y+.43) {$\l$};
+ \draw[fill=quiet,draw=secondary] (.9,\y) rectangle (6.3,\y+.86);
+ \node at (3.6,\y+.43) {$b\quad1/2$};}
+\foreach \x/\y in {6.3/2.69,9/1.02}{
+ \fill[blue] (\x,\y) rectangle (\x+2.7,\y+.86);
+ \node[white] at (\x+1.35,\y+.43) {$a\quad1/4$};}
+\foreach \x/\y in {9/2.69,6.3/1.02}{
+ \draw[fill=quiet,draw=secondary] (\x,\y) rectangle (\x+2.7,\y+.86);
+ \node at (\x+1.35,\y+.43) {$b\quad1/4$};}
+\end{fig}
+\captionline{Each row has width one. The blue quarter moves from $G$ to $F$. Both unlabelled destination totals and event totals agree.}
+\medskip
+Let $G,F$ stay put and emit $a$ with probability $1/4$.
+Every event record has the same likelihood from either start.
+Yet after $a$, one start gives certainty of $G$, the other of $F$.
+\medskip\par
+For a posterior alone the opposite exception is possible. If every
+nonzero row for an event points in one direction, the event resets
+the posterior even when its probability varies.
+\end{panel}
+\takeaway{Matching event probabilities and matching destinations separately can still give disjoint posteriors.}
+
+\plate{3}{A RARE RECORD}{A small error can occupy the whole observed event}
+{Compare two models with the same starting block masses. Total variation between probability vectors is half their sum of absolute differences.}
+\begin{panel}
+\sub{Magnify a single event}{exact example}
+Give $(a,G)$ mass $p=1/5$ and $(a,F)$ zero. In the second model,
+move $\eta=1/20$ of joint mass from $(a,G)$ to $(a,F)$.
+Leave the complement unchanged.
+\begin{fig}
+\splitbar{3.43}{.15}{.2}
+\draw[secondary,dashed] (1.3,3.36)--(1.3,1.65);
+\draw[secondary,dashed] (3.3,3.36)--(11.3,1.65);
+\splitbar{.94}{.75}{1}
+\node at (2.3,4.52) {$p$};
+\node at (7.1,3.75) {other events};
+\node[white] at (5.05,1.26) {$3/4$ in $G$};
+\node at (10.1,.52) {$1/4$ in $F$};
+\end{fig}
+\captionline{The hatching marks the moved probability. Above, one twentieth of all mass. Below, one quarter of the mass conditional on $a$.}
+\medskip
+The original posterior gave $G$ probability one. Its distance from
+the new posterior is $\eta/p$. The same example works for any
+$0< p\le1$ and $0\le\eta\le p$. At $p=\eta$ the distance reaches one.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the shared mass}{local argument}
+Compare a detailed model to a block model. Suppose each joint row
+of event and next block differs from its block row by at most
+$\eta$ in total variation.
+\begin{fig}
+\foreach \y/\l/\x in {3.22/p/10.76,1.34/q/9.06}{
+ \node at (.74,\y+.38) {$\l$};
+ \fill[blue] (1.42,\y) rectangle (7.26,\y+.76);
+ \draw[hatchbar] (7.26,\y) rectangle (\x,\y+.76);
+ \node[white] at (4.34,\y+.38) {$m$};
+ \node[above] at (\x,\y+.76) {$\l$};}
+\draw[secondary,dotted] (7.26,1.01)--(7.26,4.37);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Align the common mass $m$ within one record. The two unmatched pieces are each at most $d_t$.}
+\medskip
+While histories agree, pair their common next-row mass. They stay
+matched with probability at least $1-\eta$ each step. Joint error
+after $t$ steps is at most $d_t=1-(1-\eta)^t$.
+\medskip\par
+For a word with likelihoods $p,q>0$, the normalized overlap is at
+least $m/\max(p,q)$. Thus posterior error is at most
+$\min(1,d_t/\max(p,q))$. Zero likelihood gives no posterior.
+\end{panel}
+\takeaway{A rare word can make that bound useless. What can all the allowed rows tell us about this particular word?}
+
+\plate{4}{THE REVERSIBLE STEP}{Turn a column of the calculation into hidden states}
+{Fix one word $e_1\cdots e_t$, $t\ge1$. In block $i$ each hidden state can use any joint row in a given probability polytope $K_i$.}
+\begin{panel}
+\sub{Collect the prefix masses}{local argument}
+Start at the given block distribution $x_0$. Let $x_{s,i}$ be the
+probability of the first $s$ events and block $i$. Add the joint rows
+of its states, weighted by their prefix masses, to get a flow $f_{s,i}$.
+\begin{fig}
+\node[queue] (S) at (1.19,2.44) {$C$};
+\foreach \y/\l/\a/\p/\sty in {4.19/C/a/6/queue,2.46/G/a/4/ready,.73/F/b/90/gone}{
+ \node[\sty] (N) at (10.68,\y) {$\l$};
+ \draw[secondary,->] (S)--(N) node[midway,fill=white] {$\a\qquad\p$};}
+\node at (1.19,3.42) {$100$};
+\draw[red,dashed] (9.92,1.71) rectangle (11.44,4.87);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad Units of $1/1000$. From prefix mass $100$, retain $6+4$ on $a$. The other $90$ are assigned to $b$.}
+\medskip
+By convexity $f_{s,i}\in x_{s,i} K_i$. At zero mass the flow is
+zero. Keep only the next observed label, then add by destination,
+\[
+ x_{s+1,j}=\sum_i f_{s,i}(e_{s+1},j).
+\]
+This gives necessary constraints on every permitted hidden model.
+\end{panel}\hfill
+\begin{panel}
+\sub{Build a model from the flows}{local argument}
+Allow free destinations inside each block and independent row choices,
+without a cap on states. Use a hidden state $(i,s)$ per block and
+layer $s=0,\ldots,t-1$. Start in layer zero.
+\begin{fig}
+\foreach \x/\s in {1.44/0,4.49/1,7.54/2,10.59/0}{
+ \node at (\x,4.64) {layer $\s$};
+ \node[queue] at (\x,3.64) {$C_\s$};
+ \node[ready] at (\x,2.26) {$G_\s$};
+ \node[gone] at (\x,.88) {$F_\s$};}
+\foreach \x in {1.44,4.49}{
+ \draw[solidline,->] (\x+.49,3.64)--(\x+2.56,3.64) node[midway,above] {$a$};}
+\draw[solidline,->] (8.01,3.54)--(10.09,2.41) node[midway,above] {$a$};
+\draw[secondary,dashed] (9.44,.23) rectangle (11.74,4.19);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Only the selected path is drawn. The last column repeats the first states. The final block is read on arrival.}
+\medskip
+Install the row $f_{s,i}/x_{s,i}$, or any allowed row at zero mass.
+Send \emph{every} pair $(e,j)$ to $(j,(s+1)\bmod t)$.
+The transition table is now fixed. Induction reproduces all
+the prescribed prefix flows for the chosen word.
+\end{panel}
+\takeaway{Every feasible flow comes from a time-homogeneous model with at most $t$ states per block.}
+
+\plate{5}{THE INTERVAL}{Project the possible answers onto a line}
+{A terminal vector $x_t$ contains joint masses. Its sum $\lambda$ is the probability of the observed word. Only vectors with $\lambda>0$ give answers.}
+\begin{panel}
+\sub{Normalize along a ray}{local argument}
+The flow constraints describe a compact polytope. Indeed a scaled
+row is a combination of the listed vertices with nonnegative
+weights summing to the prefix mass. These are bounded linear constraints.
+\begin{fig}
+\draw[axis] (.92,.47)--(11.28,.47) node[above] {other};
+\draw[axis] (.92,.47)--(.92,4.85) node[right] {ready};
+\draw[solidline] (.92,4.42)--(9.77,.47);
+\foreach \x/\y/\u/\v/\l in {4.23875/.96375/7.5575/1.4575/A,2.02625/1.4575/3.87/3.1033/B}{
+ \draw[secondary,dashed,->] (.92,.47)--(\u,\v);
+ \fill[ink] (\x,\y) circle (2.65pt);
+ \node[below right] at (\x,\y) {$\l$};
+ \fill[red] (\u,\v) circle (2.65pt);}
+\node[above right] at (3.86,3.13) {$B/\lambda_B$};
+\node[above right] at (7.55,1.48) {$A/\lambda_A$};
+\draw[fill=white,red] (.92,.47) circle (3.35pt);
+\node[above left] at (.92,.57) {$0$};
+\node at (8.37,3.71) {unit mass};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad A separate geometric example. In coordinates (other, ready), $A=(3,1)/8$ and $B=(1,2)/8$ project to readiness $1/4$ and $2/3$. The origin has no ray.}
+\medskip
+The possible terminal vectors form a polytope by projection.
+If the largest total mass is zero the word is impossible.
+Otherwise discard the zero vertex if present.
+\end{panel}\hfill
+\begin{panel}
+\sub{Reverse the reweighting}{visual proof}
+A mixture of terminal vertices $x_j$ with weights $a_j$ normalizes
+to a mixture of $x_j/\lambda_j$ with weights proportional to
+$a_j\lambda_j$, where $\lambda_j$ is the mass of vertex $j$.
+\begin{fig}
+\foreach \y/\s/\x in {3.33/{before}/5.9,1.16/{after}/6.6}{
+ \node[anchor=west] at (.17,\y+.38) {\s};
+ \fill[blue] (1.7,\y) rectangle (\x,\y+.76);
+ \draw[hatchbar] (\x,\y) rectangle (11.5,\y+.76);}
+\node[white] at (3.8,3.71) {$A\quad3/7$};
+\node[above] at (8.7,4.14) {$B\quad4/7$};
+\node[white] at (4.15,1.54) {$A\quad1/2$};
+\node[above] at (9.05,1.97) {$B\quad1/2$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad The contributions $3/7\cdot4/8$ and $4/7\cdot3/8$ agree. The two normalized vertices now have equal weights.}
+\medskip
+Want a particular mixture of normalized vertices? Divide each desired
+weight by its positive vertex mass. Rescale to sum to one.
+The forward operation recovers the desired weights.
+\medskip\par
+Thus the posteriors fill precisely the convex hull of normalized
+positive vertices. Any terminal block payoff fills a closed interval.
+\end{panel}
+\takeaway{The interval is sharp for this word over all permitted refinements. A fixed model can allow less.}
+
+\plate{6}{THE DECISION}{Test the threshold without dividing by a small probability}
+{For a payoff $g$ and threshold $z$, the sign of $x_t\cdot(g-z\mathbf1)$ gives the decision whenever the word has positive probability.}
+\begin{panel}
+\sub{Maximize the centered payoff}{local argument}
+Set $V_t=g-z\mathbf1$. For $s=t-1,\ldots,0$ work backward,
+\[
+ V_s(i)=\max_{a'\in K_i}\sum_j a'(e_{s+1},j)V_{s+1}(j).
+\]
+\begin{fig}
+\draw[axis] (1,.41)--(11.41,.41) node[above] {other};
+\draw[axis] (1,.41)--(1,4.8) node[right] {ready};
+\draw[secondary,dashed] (1,.41)--(9.75,4.35) node[above] {$z=1/2$};
+\fill[blue] (3.5,3.72) circle (3pt);
+\node[right] at (3.75,3.72) {positive};
+\fill[red] (7.74,1.52) circle (3pt);
+\node[right] at (7.94,1.52) {negative};
+\draw[ink,fill=white] (1,.41) circle (3pt);
+\node[right] at (1.12,1.64) {zero mass};
+\draw[secondary,->] (1.45,1.39)--(1.07,.63);
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad For readiness at threshold $1/2$ the diagonal means equal masses. The origin also gives zero centered payoff.}
+\medskip
+Multiply each inequality by the prefix mass and sum. Then
+$x_sV_s\ge x_{s+1}V_{s+1}$. Choosing a maximizing row at each
+state in plate 4 attains equality. First test possibility with
+terminal vector $\mathbf1$. A strict crossing needs $x_0V_0>0$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Work back from the third scan}{exact example}
+Use $g=\mathbf1_G$, $z=1/2$. On $a$ a queued parcel can wait
+or become ready. Thus the new $C$ value is $\rho$ times the larger
+of the old $C,G$ values. Both other blocks take $\rho$ times the old $F$ value.
+\begin{fig}
+\foreach \x/\s/\d/\l in {1.15/0/2000/+,4.31/1/200/+,7.47/2/20/+,10.63/3/2/-}{
+ \node[secondary] at (\x,4.5) {$s=\s$};
+ \node at (\x,1.27) {$1/\d$};}
+\foreach \x in {1.15,4.31,7.47}
+ \node[blue] at (\x,2.92) {$(+,-,-)$};
+\node[red] at (10.63,2.92) {$(-,+,-)$};
+\foreach \x/\l in {1.15/wait,4.31/wait,7.47/release}
+ \draw[solidline,<-] (\x+.48,3.62)--(\x+2.68,3.62) node[midway,above] {\l};
+\node[secondary] at (5.89,.45) {common absolute value in each column};
+\end{fig}
+\captionline{Read the signs in order $(C,G,F)$. Compute right to left. Follow the chosen actions left to right.}
+\medskip
+The maximum from $C$ is $1/2000$. The minimum is $-1/2000$
+by waiting throughout. Both have word mass $1/1000$.
+\medskip\par
+In general, a zero maximum can come solely from avoiding the word.
+With $g=0$, $z=1/2$ and an optional event, the largest conditional
+payoff remains zero.
+\end{panel}
+\takeaway{The allowed models span readiness from zero to one. Can the maximizer really use just one queue state?}
+
+\plate{7}{THE HIDDEN CLOCK}{One queue state must use the same wait probability on every visit}
+{Given $a^t$, divide each hidden $a$ transition by $\rho$. This gives a homogeneous chain because the chance of $a$ is the same in every state.}
+\begin{panel}
+\sub{Reuse one wait loop}{visual proof}
+With one state in $C$, let $v$ be the conditional chance to wait.
+The only way to finish ready on scan three is to wait twice, then
+release. Earlier release expires.
+\begin{fig}
+\draw[axis] (.96,.54)--(11.47,.54) node[below] {$v$};
+\draw[axis] (.96,.54)--(.96,4.82);
+\draw[secondary,dotted] (.96,4.14)--(7.36,4.14)--(7.36,.54);
+\draw[solidline,domain=0:1,samples=120,variable=\t]
+ plot({.96+9.6*\t},{.54+24.3*\t*\t*(1-\t)});
+\fill[red] (7.36,4.14) circle (3pt);
+\node[above] at (7.36,4.22) {$4/27$};
+\foreach \x/\l in {.96/0,7.36/{2/3},10.56/1} \node[below] at (\x,.47) {$\l$};
+\node at (3.22,3.41) {$v^2(1-v)$};
+\end{fig}
+\captionline{The derivative $v(2-3v)$ changes from positive to negative at $2/3$. Both endpoints give zero.}
+\medskip
+The largest possible conditional chance is $4/27$, below the
+threshold $1/2$. The one-state screen never asks for a check.
+The word probability is still $1/1000$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Let the queue remember}{visual proof}
+Give $C$ three hidden stages. The conditional transitions below are
+certain. Each state has a fixed rule. The stage number records how
+many scans have passed.
+\begin{fig}
+\parcelpath{C_0}{C_1}{C_2}{G}
+\foreach \x/\l in {2.7/wait,6/wait,9.3/release} \node at (\x,3.62) {\l};
+\draw[secondary] (.48,1.45)--(.48,1.19)--(8.22,1.19)--(8.22,1.45);
+\node at (4.35,.68) {one queue block $C$};
+\end{fig}
+\captionline{The three stages are hidden. Replacing the final release by a coin of bias $u$ gives any readiness probability $u$ in $[0,1]$.}
+\medskip
+Could two states give certainty? Follow any positive path that
+releases on step three. A repeated queue state permits a shortcut.
+Delete the segment between its two visits. The same transitions
+now release earlier with positive probability.
+\medskip\par
+Continuing then forces $F$. This contradicts certainty. The same
+reason requires $t$ queue states for certain release on step $t$.
+\end{panel}
+\takeaway{Three hidden stages trigger the check. With one queue state even the best release rule falls short.}
+
+\plate{8}{THE MEMORY BOUND}{Count the same successful release at every cut}
+{Under the conditional chain, leaving $C$ is irreversible. Readiness on scan $t$ therefore means first exit exactly at $t$. Write $p_t$ for its probability.}
+\begin{panel}
+\sub{Each state has one unit to spend}{visual proof}
+Let $h_i(r)$ be the chance of first exit in exactly $r$ steps from
+queue state $i$. At every cut $0\le s<t$, condition on the state
+$X_s$ just after $s$ steps.
+\[
+ p_t=\sum_{i\in C}\Pr(X_s=i)\,h_i(t-s).
+\]
+\begin{fig}
+\foreach \x/\s/\r in {3.37/0/3,6.4/1/2,9.43/2/1}{
+ \node[secondary] at (\x,4.61) {$s=\s$};
+ \node at (\x,3.84) {$r=\r$};
+ \draw[secondary,thin] (\x-1.19,.51) rectangle (\x+1.19,3.34);}
+\foreach \y/\i/\x in {2.88/0/3.37,1.92/1/6.4,.96/2/9.43}{
+ \node at (.89,\y) {$C_\i$};
+ \fill[blue] (\x-.33,\y-.32) rectangle (\x+.33,\y+.32);
+ \node[white] at (\x,\y) {$1$};}
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad The three-stage path. Entries are the products in the sum, blanks are zero. Each column totals $p_3=1$.}
+\medskip
+Sum over the $t$ cuts and bound each occupancy by one.
+The remaining times visit $1,\ldots,t$ once each. Every row
+sums to at most one since the first-exit times are disjoint.
+With $m$ queue states this proves $t p_t\le m$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Try once per lap}{local argument}
+For $1\le m\le t$ use a cycle of $m$ queue states. At one state,
+exit with probability $1/q$ or advance, where $q=\lceil t/m\rceil$.
+Start so the first chance falls at $t-(q-1)m$.
+\begin{fig}
+\draw[axis] (.46,1.68)--(11.65,1.68);
+\foreach \j in {1,...,8}{
+ \fill[blue] ({1.36*\j},1.68) circle (2.3pt);
+ \node[below] at ({1.36*\j},1.43) {$\j$};}
+\foreach \j/\p in {2/{1/3},5/{2/9},8/{4/27}}{
+ \draw[highlight,->] ({1.36*\j},1.84)--({1.36*\j},3.49);
+ \node at ({1.36*\j},3.96) {$\p$};}
+\draw[secondary,<->] (2.72,.54)--(6.8,.54) node[midway,fill=white] {one lap};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad With $m=3$ and $t=8$, exit opportunities occur at steps 2, 5 and 8. The arrows show first-exit probabilities.}
+\medskip
+If $q=1$ release on the only opportunity. Otherwise
+\[
+ p_t=(1-1/q)^{q-1}/q\ \ge\ 1/(e q)\ \ge\ m/(2e t).
+\]
+Use $\log(1+1/(q-1))\le1/(q-1)$ and $q\le2t/m$.
+These bounds leave the exact intermediate optimum open here.
+\end{panel}
+\takeaway{A fixed positive chance at a chosen late slot requires linearly many queue states. Certainty costs exactly $t$.}
+\end{document}
