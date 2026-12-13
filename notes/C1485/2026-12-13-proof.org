@@ -14,6 +14,9 @@ supplies the integer lifting method for a particular series. Here we
 work through the bit costs, an interval decoder using a single stream
 across the whole tree, the derivative lift and the covariance kernel.
 The interval principle and recursive generation are established tools.
+See [[file:sources.org][the comparison record]] for Tarlow et al. §5.3 on count diagonals,
+Devroye and Gravel Theorem 3 on the interval entropy bound and
+Pearlmutter on differentiating a gradient in one direction.
 No priority, speedup, implementation or training claim.
 
 * Model and outputs
@@ -43,7 +46,7 @@ the mean vector and the action of the covariance matrix on a given
 signed integer vector v. Rational directions reduce to this case by
 clearing one denominator.
 
-Positive rational scores can be cleared by a common factor. Rational
+Positive rational scores can be cleared by a common factor. Nonnegative rational
 base coefficients $a_k$ with $a_0=1$ can be encoded by choosing D
 with $\alpha_k=D^k(k!)^s a_k$ integral. A common denominator suffices.
 Both changes multiply all the weights at a fixed total by the same
@@ -68,7 +71,8 @@ over finite commutative rings and quasi-linear integer multiplication
 and division as in phasor-moments §3. Tildes suppress polylogarithmic
 factors in total size. Treat M=0 separately, returning the zero vector,
 zero moments of the count vector and normalizer one in linear input
-cost. Below M≥1.
+cost. Below M≥1. All distributional statements, means and covariance
+claims require $H_M>0$. When $H_M=0$ stop at the feasibility test.
 
 1. One exact sample including feasibility testing takes
    $\widetilde O(n+M)$ ring operations for the series calculations,
@@ -218,8 +222,8 @@ ends the rational expansion. In the latter case the dyadic interval
 is on the right. On a mismatch to a zero bit the point is on the
 right, and on a mismatch to a one bit it is on the left. The possible
 exception of an alternative infinite binary expansion has probability
-zero. An exact comparison can equivalently be repeated at the end
-of each equal block. Keep the prefix in an appendable bit array
+zero. In particular a boundary at 1/2 is settled by the first bit.
+Never read random bits against padding after a terminating digit. Keep the prefix in an appendable bit array
 rather than recopying it on every bit.
 
 One comparison costs $\widetilde O(L+T)$ bit operations on each

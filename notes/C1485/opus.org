@@ -59,9 +59,11 @@ never as evidence for a distributional claim.
 :ADDED: [2026-12-13 Sun 00:13]
 :END:
 
-Click the third score in the *squared* inputs. A unit change in its
-logarithm differentiates the expected counts by the third column of
-the covariance matrix. Cross-products AC and BC have weights 36 and
+Click the third score in the *squared* inputs. The derivative of the expected
+counts with respect to that log score is the third column of the
+covariance matrix. For a finite slider movement recompute the means.
+Multiplying the C score by r gives the C mean
+$(180r+162r^2)/(33+180r+81r^2)$ by summing the six weights. Cross-products AC and BC have weights 36 and
 144. The second raw C count moment has numerator 36+144+4·81=504.
 Subtract the products of means (9,32,57)/49 to get
 \[

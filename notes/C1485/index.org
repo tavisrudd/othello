@@ -58,3 +58,29 @@ decisions explicit. Follow the linked C1480 release boundaries.
 - [[file:opus.org][Opus · scripted fair-bit decisions, score response, controls and scale]]
 - [[file:brief.org][Proposed charter, visual route and checklist]] · [[file:sources.org][calibrations and comparison controls]].
 - [[file:README.md][Private six-plate accordion]] · [[file:visual_proof/allocation.pdf][How many bits choose a batch?]].
+
+** Technical disposition and mystery ledger
+:PROPERTIES:
+:ID: org:01a26e4a-a067-7383-90c5-71e76f3ae00b
+:ADDED: [2026-12-13 Sun 00:25]
+:END:
+
+[[file:astra-review.org][Astra's cold and calibrated proof review]] accepted the argument with
+minor revisions. Adopt A1–A4. Require nonnegative rational coefficients,
+state the feasibility gate next to the claim, stop at a terminating
+boundary bit and give the exact nonlinear C response for finite changes.
+The interval proof, complexity hypotheses and covariance calculation
+are unchanged. This check covers private mathematics. Any assembled
+paper still needs fresh readers and author approval.
+
+- ej. With r multiplying the squared C score, logarithmic differentiation
+  at one gives 867/2401 directly. The finite formula in the Opus note
+  checks the derivative independently. A common score change has no effect.
+- tt. Can entropy overhead accumulate at each split? Every split refines
+  the same integer interval. Neither multiplier growth nor a forced zero
+  branch requires fresh random bits. At the dyadic boundary 1/2 one bit
+  suffices. The all-equal feasible vector is the only deterministic case.
+- No mathematical mystery remains inside the stated arithmetic model.
+  The practical crossover with saved tables, cost of denominator clearing
+  for large rational inputs and browser memory are Ergodis C1675 gates.
+  No separate incidental lead.
