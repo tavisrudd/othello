@@ -180,7 +180,10 @@ First D≥n+1 by merging, and q≤D/2 by fixing all counts except one.
 In particular widths are positive for n≥4 by integrality. For n=3,
 one class has D=4,q=0 and otherwise D≥6 so both widths are positive.
 
-A useful finite bound for n≥4 and at least two classes is q≤D/4.
+For n=3 evaluate all five partitions and return an exact optimizer.
+The following finite guarantees assume n≥4.
+
+A useful finite bound for at least two classes is q≤D/4.
 Fix the other counts and examine a positive-slope-weight equation
 ui+vj=c in a rectangle with side lengths a+1≤b+1 and distinct u,v>0.
 At most one point per row works, proving the bound for b≥3. In a

@@ -72,3 +72,27 @@ checked by Sol in the accompanying [[file:proof.org][revision]]. No hypothesis c
   certificate or classification. The base-three source encodes large
   integers, so strong hardness needs another reduction. Neither question
   blocks the statements here. No separate priority finding.
+
+* Endpoint addendum
+:PROPERTIES:
+:ID: org:01a26e52-21d6-773a-873e-8dfccfed542f
+:ADDED: [2026-12-13 Sun 00:33]
+:END:
+
+W1 follow-up from Fable_width on c2050deb4, substantive qualification
+of the auxiliary finite-ratio argument. At n=3 take (1,1,2)/4 and B=0.
+Only the original vector can result. The grand mean fails, and
+i+2j=2 has (2,0),(0,1) in [0,2] × [0,1]. Thus D_*=6, q=2, H=2 and
+S=1, disproving D_*≥8 without n≥4. Sol restricted the claim in
+36cd4e11c and here makes exact search explicit before the finite bound.
+The five partitions are three singletons, the three choices of a pair,
+and one triple. The large-n scheme already uses exact search there.
+
+Independent checks for nearby endpoints by Sol. At n=3 one distinct
+mean gives H=2. Three distinct means give D=8. Two means attain the
+exceptional two-by-three concentration precisely when the lone length
+is twice the repeated length, as above. At n=4 take (1,1,1,3)/6
+and B=0. Then i+3j=3 has the two endpoint solutions (3,0),(0,1).
+Here D_*=8, q=D_*/4, H=3 and S=2. Thus both inequalities used in
+the denominator can be tight even though the n=3 premise fails.
+Equal means must be merged in both tests. These are direct hand checks.
