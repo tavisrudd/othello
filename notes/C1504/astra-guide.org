@@ -1,0 +1,132 @@
+#+title: C1504 | Astra cold referee report on What can half the vertices tell us?
+
+I read the cover and ten plates of visual_proof/matchings.pdf at dcedcee8e
+before consulting decoder.org. This is a review of the private guide.
+
+* Summary and contribution | unaided retelling
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bcc0fd87064
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+I took the reader to be a discrete mathematician comfortable with binary
+linear algebra, permutations and polynomial interpolation, new to this
+inverse problem. Given a complete signed graph on 2d labelled vertices,
+can a predetermined quadratic list of fourth traces on d vertices determine
+its signs despite damaged answers? Yes for d at least five and one modulo
+four, allowing vertex switches and reversal of every sign.
+
+Four-walk counting makes the aligned four-set count readable with absolute
+error strictly below 16 on the trace. At these sizes only a constant and
+edge parity survive summing the alignment polynomial. Choose one endpoint
+of each matched pair. Adding four readings after parity conversion cancels
+the base choice and gives a bilinear form. Four path matchings cover every
+adjacent rectangle, so switching clears the difference between cross
+blocks. Identity identifies the two residual blocks. Rotation and one swap
+make them invariant under every permutation. Reversal and switching remove
+the last bit. This gives a linear system for a representative.
+
+To protect both directions, encode a low-degree polynomial's evaluations
+with short binary blocks. Decode rows then columns. Move each square to
+unused halves, so a corrupt reply can spoil only one array cell, even if
+all corruption targets one matching. The strict fraction is 1/(28 · 4096)
+of the actual list. In the small-cube branch this permits zero arbitrary
+errors. I inferred no other residue class, full-integer optimality or
+practical running-time claim.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bcb6771f534
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+The strongest insight is that a square can move without changing the
+equation it measures. This connects a clean identifiability proof to a
+worst-case guarantee for distinct labelled queries. Plate 7 explains why
+order matters by counting orbits, with a separate, weaker bound for the
+full count. The result concerns arbitrary signings. Seven is sufficient.
+I saw no claim that fewer matchings are impossible or that the code
+improves existing coding bounds. I did no priority assessment.
+
+* Correctness and comparison with decoder.org
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bca6e33223f
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+The unaided account agrees with the written guarantee. In particular
+the error budget uses the actual number of queries, and all choices can
+precede the answers. I found no gap in the theorem as presented.
+
+- Plates 1–3 reproduce the two reductions. At d = 5 the offset is 100.
+  The edge a2 b3 costs three aligned sets when both endpoints occur,
+  changing 260 to 164 and flipping the extracted bit. The mixed terms
+  in the square retain both endpoint orders even for overlapping toggles.
+- Plates 4–7 agree with the kernel argument. The odd/even matching on
+  the cover reads the square starting at (1,2). Adding adjacent squares
+  leaves just the four corners. The switch preserves every restriction.
+  The pentagons check the distinction between 13 and 23 under the swap.
+  The 70 equations at order ten are explicitly allowed to be dependent.
+- Plates 8–10 preserve the strict inequalities. In the cubic example six
+  flips are necessary for one symbol error, so eleven can cost only one
+  symbol. Seven roots force a polynomial of degree at most five to vanish.
+  The general row budget follows by dividing N²/4096 by N/64. Four
+  exclusions per old query explain the factor 112. The small branch
+  gives m below 28 times 64², which forces B = 0 as claimed.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bc99231529f
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+The cover gives the reader a move before introducing the algebra. The
+return to its four halves on plate 3 and its exact square on plate 4
+made the transition particularly easy to follow. The fan on plate 7
+explains why a clean list needs redesign. Plate 8 is the abrupt change
+in prerequisites. Readers need some familiarity with finite fields.
+The manuscript supplies the coding names and deterministic conventions.
+
+I inspected the cover and every plate in colour and grayscale. Fills,
+dashes and positions keep the comparisons readable. The title, author,
+subject, A4 landscape format, private status and ten-plate count agree.
+There is no public URL in the PDF. A verified landing page remains a
+release prerequisite. This review covers the PDF and proof text only.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bc8b44bd655
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+None affecting the result or its scope. Keep the direct connection
+between base independence on plate 3 and the exclusions on plate 9.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bc7bbd10023
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+1. Plate 9 left shows damage at (5,5) and (8,8) in the eight by eight
+   grid, counting from the upper left. The right panel correctly skips
+   equal directions. Those entries are known zero and cannot receive
+   a damaged reply. Move the two dots to (5,2) and (8,7), preserving the
+   row counts. The caption could say that the sketch assumes rows with
+   one dot decode correctly. The drawn dimensions omit the actual rates.
+2. Plate 8 could name Berlekamp–Welch at the polynomial solve and mention
+   fixed tie-breaking for nearest words. Plate 10's determinism would
+   then be easier to reproduce without consulting the text.
+3. On plate 2 the label 4 sits close to the descending dashed segment.
+   Lift it slightly to the right of the centre vertex for print.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f02-da24-72c1-bbf7-5bc624b3fa9a
+:ADDED: [2026-12-13 Sun 03:46]
+:END:
+
+Accept as a private companion after minor revision. Correct the impossible
+damage marks before circulation. The remaining suggestions are optional.
+The mathematical story, quantitative limits and distinction between the
+clean and robust designs survived the cold read.
