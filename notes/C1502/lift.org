@@ -22,6 +22,8 @@ block distance D, and the decoder returns its entire transmitted
 word whenever twice the number of erroneous blocks plus the number
 of erased blocks is less than D. For arbitrary input require a
 terminating algorithm returning a proposed word or failure.
+The [[file:integration.org][coordinate-pencil pass]] supplies this oracle because every star
+inherits the global budget.
 
 The full residual code defined here has minimum block distance D.
 The encoding is injective on normalized lifts. Given observations
@@ -91,7 +93,7 @@ maps. The kernel is unchanged if we retain only the r coordinate
 pencils, i.e. all lines containing at least one coordinate point.
 Indeed linear maps give zero. Conversely, assume the blocks on
 these pencils vanish. The projection to $V/L$ on each such
-punctured L agrees with the linear map
+line L away from its zero vector agrees with the linear map
 defined by the anchors, by homogeneity and the displayed equations.
 Thus for independent u,v spanning such a line,
 $h_{u+v}=h_u+h_v\bmod\langle u,v\rangle$.

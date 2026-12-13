@@ -14,7 +14,8 @@ per target line is $t\,\mathrm{poly}(q,r)$ field operations over
 $\mathbb F_q$, where q is any prime power, $V=\mathbb F_q^r$,
 $r\ge3$, and $t=(q^{r-2}-1)/(q-1)$ is the number of planes
 through a projective line. Equality tests and field operations have
-unit cost. Standard field arithmetic is assumed available.
+unit cost. Standard field arithmetic and indexed block access are assumed.
+Enumerate planes by normalized nonzero directions in $V/L$.
 
 Fix a representative of each point. A height at point X is a class
 in $V/X$, extended homogeneously to all nonzero vectors on X.
@@ -174,7 +175,7 @@ score at most two. At most one block can reach score two.
 :END:
 
 With fewer than two votes report failure. With two, use their
-intersection. Otherwise put the m votes in any cyclic order. From
+intersection, reporting failure when it is empty. Otherwise put the m votes in any cyclic order. From
 each consecutive triple emit the unique element of each nonempty
 pairwise intersection, with multiplicity. Intersect projected affine
 spaces by linear algebra. The stream has length at most $3m$.

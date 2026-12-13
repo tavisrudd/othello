@@ -1,0 +1,65 @@
+#+title: C1502 · The full dependence on the failure probability
+#+date: 2026-12-13
+
+* Price of a reliable answer
+:PROPERTIES:
+:ID: org:01a26ee0-931c-75d0-a6df-b153714ab4ee
+:ADDED: [2026-12-13 Sun 03:09]
+:END:
+
+Fix the [[file:access.org][promised access model]]. For every $0<\delta\le1/3$ the
+minimum worst-case number of probes needed for success at least
+$1-\delta$ on every fixed input is
+\[
+                 \Theta_q\big(\min(B,U\log(1/\delta))\big).
+\]
+The constants are independent of the precision n. The first-order
+upper bound still uses at most two rounds.
+
+For the upper bound run k independent trials in parallel, using
+the same fixed array. Let Z count failures. Each trial fails with
+probability at most $1/3$, so $\mathbb E 2^Z\le(4/3)^k$.
+A wrong or missing strict majority requires $Z\ge k/2$.
+The failure probability is at most $(4/(3\sqrt2))^k$.
+Choose k accordingly, or read the entire array when that costs less.
+
+* A transcript that hides the alternative
+:PROPERTIES:
+:ID: org:01a26ee0-931c-75d0-a6df-b152083e258a
+:ADDED: [2026-12-13 Sun 03:09]
+:END:
+
+For the lower bound let M be the worst-case number of probes.
+Suppose $0<M\le B/16$. Use the fixed word A and a uniformly
+chosen minimum support S with alternative word C from access.org.
+Run on A. Let H count distinct queries in S on this transcript.
+Averaging over S independently of the coins gives
+$\mathbb E H\le MD/B$. With probability at least $5/12$ the
+algorithm both returns A's message and has $H\le4MD/B\le D/4$,
+by Markov and the required success on A.
+
+Independently of the coins given S, draw a uniform subset of S of
+size $a=\lfloor(D-1)/2\rfloor$. Restore A on this subset in C.
+The resulting fixed-input distribution always has the message of C
+under the promise. Conditional on S and the coins, the probability
+of covering all H transcript positions is
+\[
+               \prod_{j=0}^{H-1}\frac{a-j}{D-j}\ge4^{-H}
+               \quad\text{when }H\le D/4.
+\]
+Indeed $a\ge D/2-1$, so $a-j\ge D/2-H\ge D/4$.
+The empty product covers $D=2,3$. If covered, each answer agrees
+with the transcript on A. Even an adaptive policy follows the same
+path, and the previously correct output is now wrong. Thus
+\[
+       \delta\ge (5/12)\,4^{-4MD/B}.
+\]
+Since $\log(5/(12\delta))$ is bounded below by a fixed positive
+multiple of $\log(1/\delta)$ throughout this range and
+$B/D=UJ/((q+1)(J-1))$, this gives the claim. Zero probes cannot
+succeed even on two distinct clean inputs. If $M>B/16$ the
+claimed lower bound already holds.
+
+The distribution of the restored entries is oblivious to the
+algorithm's coins. Conditioning serves only to compute the probability
+of identical replies. There is no adaptive choice of corruptions.

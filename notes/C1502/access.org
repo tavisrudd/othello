@@ -27,6 +27,7 @@ numbers of probes have constants independent of the digit length.
   suffice. In general one can use the initial round and at most
   one further round per digit recovered.
 
+For an arbitrary failure probability see [[file:confidence.org][the sharp confidence cost]].
 The full pass gives the matching upper bound for the first two.
 The randomized upper algorithm has polynomial work per probed
 block up to factors polynomial in q, r and the digit length,
@@ -118,6 +119,12 @@ endomorphism, then normalize pivots. Reject any inconsistent solve
 in a trial. Thus the work to integrate all targets is
 $U\,\mathrm{poly}(q,r)$.
 
+Count exact uniform finite draws as primitives. Equivalently, use
+independent uniform columns conditioned successively to extend the
+span, with fewer than two trials on average per column (at most
+two for q=2). Rejection sampling affects expected local work only.
+The probe cap does not depend on the number of discarded draws.
+
 Choose a uniform invertible linear change of coordinates and use
 the images of this target set. The construction applies in that
 basis. Heights, homogeneous representatives and defects can all be
@@ -156,7 +163,8 @@ $2qj\le qt+1$ and integrality gives $j\le t/2$.
 :END:
 
 At every stage compute the received linear blocks on demand from
-the raw records as in lift.org, erasing a block whose earlier
+the raw records as in lift.org, fixing the baseline extension as a
+deterministic function of the previous prefix alone and erasing a block whose earlier
 digits disagree. Reuse the same k planes. On the first failed
 unanimity for a target, read its entire star and use that star
 for all subsequent stages. Cache all raw reads. The first-order

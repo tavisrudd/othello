@@ -14,7 +14,11 @@ number of line blocks. Here $J=1+qt$ and $U=1+qJ$, with t planes
 through a line. Assume indexed access to the input, or build the
 index once. Reduced row bases and projective coordinate normalization
 give canonical keys, sortable in $O(\log B)$ comparisons per item,
-which is polynomial in q and r.
+which is polynomial in q and r. Use a fixed numbering of the field,
+or scan q elements by equality to assign indices. Enumerate incident
+lines by normalized directions in $V/X$ and planes by those in $V/L$.
+In each plane take kernels of nonzero functionals up to scalar to
+enumerate its lines.
 
 Decoding all B blocks independently would inspect t planes per block.
 It suffices to decode only the at most $rJ$ lines containing a
