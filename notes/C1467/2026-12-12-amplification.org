@@ -1,0 +1,196 @@
+#+title: C1467 — Almost every eligible prime supplies a certificate, cofinally in j
+#+date: 2026-12-12
+
+Private proof. The eligibility calculation is in
+[[file:2026-12-12-full-signs.org][Four branch values force all eight signs]]. We use the
+definitions and inputs of sym5-griffiths-exceptional, specifically
+setting.tex (Definition 4.1 of the density paper as recalled there),
+criterion.tex (Lemmas 6.2–6.3, Frobenius conditions, Galois-image
+criterion and its corollary), and the fixed-prime theorem in cofinite.tex.
+The only extra analytic input for amplification is divergence of the
+reciprocal primes in the progression 7 modulo 12, also immediate from
+Chebotarev for the cyclotomic field and partial summation.
+
+* The two limits
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a922fe7b30f9
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+Count rational primes p, not pairs. Let A(j) consist of p for which some
+root w of \(P_j\), reduced at a degree-one place of \(\mathbb Q(w)\)
+over p, supplies an \(\ell\)-certificate for some coefficient prime.
+Write A(j,S) when \(\ell\) is restricted to S. Set
+\[
+ D(j)=\begin{cases}3/16&P_j\text{ irreducible over }\mathbb Q,\\
+                    3/8&\text{otherwise}.\end{cases}
+\]
+For every \(\epsilon>0\) there exists a finite set S of coefficient
+primes, independent of j, such that for all but finitely many rational j
+\[
+ D(j)(1-\epsilon)\le\underline\delta A(j,S)
+ \le\overline\delta A(j)\le D(j).
+\]
+Densities are relative to all rational primes. Thus both lower and
+upper densities approach the indicated value along each stratum as
+j leaves finite sets. No equality for a particular j is needed or
+claimed. One may require at least any prescribed fixed number of
+distinct coefficient primes at the same w and place in the lower
+bound, by enlarging S.
+
+* Upper bound
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a921d26735de
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+Exclude the fixed bad primes for the four roots and their sheet data.
+If a certificate exists, \(p\equiv2\bmod3\) and w reduces at a
+degree-one place. Its line is fixed, with a unique fixed order-nine
+lift over it by Lemma 6.3. As in the proof of Frobenius condition (5),
+the two other lifts give the siblings and their trace over the
+quadratic extension is \((D(h_0)/p)(a^2-2p)\), using the quadratic
+residue symbol. The certificate requires the negative sign, since
+\(a^2=2p\) is impossible for an odd prime. This is precisely the
+sheet exchange giving the four-cycle. The excluded primes here
+involve only the fixed geometric data, discriminants, and good
+reduction, not the auxiliary coefficient prime. No converse to the
+affine sufficient criterion is being used. The upper bound follows
+from the exact level-three density.
+
+* A uniform probability in every determinant fibre
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a92046e30fae
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+Assume a finite set S of distinct primes \(\ell\ge7\) congruent to 7
+modulo 12. For the root w in use, require the hypotheses of the
+published Galois-image criterion for each prime, including nonzero
+specialized class. Put \(K=\mathbb Q(w)\). Denote the six-dimensional
+translation module by \(V_\ell\). For fixed determinant d, give the
+full affine fibre the uniform distribution. The probability of the
+published sufficient set \(C_\ell\) is exactly
+\[
+ c_\ell(d)=\frac1{\ell-1}
+ \sum_{\{\alpha,\beta\}:\ \alpha\beta=d,\ \alpha\ne\beta}
+ (1-\ell^{-m(\alpha,\beta)}),
+\quad m=\#\{0\le i\le5:\alpha^{3-i}\beta^{i-2}=1\}.
+\]
+Pairs are unordered and split over the prime field. Indeed each
+regular split class has centralizer of order \((\ell-1)^2\), hence
+occupies \(1/(\ell-1)\) of the fixed determinant fibre. Exactly
+\(\ell^{-m}\) of translations admit a fixed point. For \(d\ne1\)
+use the pair \(\{1,d\}\), and for \(d=1\) the two primitive cube
+roots. Thus \(c_\ell(d)\ge1/\ell\).
+
+For seven this improves to \(8/49\) for every d. At identity determinant
+the cube-root pair contributes at indices 1 and 4. At order three
+the pair \((1,d)\) works at 2 and 5. At order two it works at 0, 2
+and 4. At order six there are two distinct pairs, \(\{1,d\}\) and
+\(\{d^{-2},d^3\}\), the latter at index zero. This uses the actual
+translation codimension, not a worst-case single forbidden hyperplane.
+
+* Independence after conditioning
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a91fc54f7558
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+For one w, adjoin to K the full specialized sheet field over Q and
+the local finite field of the level-nine and square-root data of
+criterion.tex, and all the S determinants. Call this compositum B.
+It is solvable over K. Adjoin also the S affine fields for w.
+The image over B is precisely
+\[
+ \prod_{\ell\in S} U_\ell,\qquad
+ U_\ell=V_\ell\rtimes\mathrm{SL}_2(\mathbb F_\ell).
+\]
+Indeed the published affine argument gives the full translation
+group and linear part containing SL2 for each projection over K.
+The groups \(U_\ell\) are perfect, since SL2 is perfect and its
+central minus identity generates all translations by commutators
+with translations. The solvable quotient kills each such perfect
+subgroup in the corresponding single-prime image. More explicitly,
+the quotient of that image by the image over B is a quotient of
+\(\mathrm{Gal}(B/K)\). Fixing the determinants gives the reverse
+inclusion. The resulting subdirect product is full by Goursat and
+induction. A nontrivial common quotient would have a simple quotient.
+The only possible simple quotient of \(U_\ell\) is
+\(\mathrm{PSL}_2(\mathbb F_\ell)\), of different order at distinct
+primes. A simple nonabelian quotient of a direct product comes from
+one factor. This proves conditional independence without assuming
+independence of determinants or of distinct roots.
+
+* Counting over rational primes
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a91ecd4553ff
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+Take a single finite Galois extension over Q containing all the above
+fields for all roots and their conjugates. Condition on an element
+of the specialized sheet group. If eligible, select one of its
+successful lines, hence a root w it fixes. All its lifts belong to
+the subgroup over K. Further condition on the restriction to B.
+Restriction of uniform lifts gives a uniform coset of the displayed
+product because the overfield is Galois over K and the fields for
+this w are Galois over K. The probability of success at that w is at
+least
+\[
+ 1-\prod_{\ell\in S}(1-1/\ell).
+\]
+The event used for Chebotarev is existence of a successful fixed root
+and coefficient, with conjugate data transported with that root.
+It is conjugacy invariant even though the auxiliary selection of
+a line need not be. A fixed root gives a degree-one place outside
+the finite ramification and index exceptions. Discard the finite bad
+places and the trace-zero set of density zero as in the published
+corollary. The latter remains null over rational primes because the
+count uses degree-one places of finitely many fields. This proves
+the lower bound with the product as error. No division by four or
+assumption of independence between lines is needed.
+
+Choose S from primes at least 31 in the indicated progression outside
+the finite geometric bad set \(P_\eta\). The union of the finitely
+many exceptional sets in cofinite.tex and the full-sign exceptions
+is finite. Outside it all four roots satisfy the required conditions
+at every chosen prime. Divergence makes the error arbitrarily small.
+For r simultaneous successes take r disjoint finite batches with
+failure bound below \(\epsilon/r\) each, and use the union bound
+at the same selected root. This proves the statement.
+
+* A fixed-prime improvement without the full-sign theorem
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a91db3b07a14
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+For a single w under the published route corollary hypotheses at
+seven, its local image contains a four-cycle. A subgroup of S4
+containing one has order 4, 8 or 24 (the index-two subgroup A4
+cannot occur), and the proportion of four-cycles is at least a
+quarter. Over K this gives density at least \(2/49\) of places
+passing the sufficient test after deleting negligible exceptions.
+Each successful rational prime has at most two such degree-one
+places. Indeed the projective mod-three element has determinant
+−1 modulo three and fixes a line, hence fixes exactly two lines.
+Thus the rational lower density is at least \(1/49\), or \(2/49\)
+when w is rational. For a cubic orbit it is also \(2/49\), since
+the remaining singleton accounts for one of the two fixed lines.
+This statement does not require the new cofinite exceptional set.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d72-5aa4-7036-9b43-a91c7a29de3f
+:ADDED: [2026-12-12 Sat 20:29]
+:END:
+
+The two limiting fractions come from line transpositions and two
+independent sign bits. The count in each determinant fibre explains
+why no disjointness of cyclotomic fields is needed. The quantifier
+order is essential. Finiteness for each fixed coefficient prime does
+not show that a fixed j works for a divergent set of coefficient
+primes. That stronger assertion, or another way of attaining the
+upper density at a fixed j, remains open here. No effective threshold
+for j is asserted. The proof does not invoke effective Vojta.
