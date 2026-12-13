@@ -1,0 +1,138 @@
+#+title: C1505 · Astra cold mathematical referee report on variant.org
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-3340c9f1fc2d
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+I read =variant.org= at =263dc7495= and consulted =unit.org= lines
+10–39 there for the model and statement. I assessed the source alone.
+No venue, rendered manuscript, charter or prior reviews informed this read.
+
+The implied reader studies streaming algorithms or attention summaries.
+Lines 10–24 ask implicitly how far one can simplify a finite example
+while preserving a penalty for late information. Lines 33–53 construct
+two interchangeable omissions. Lines 61–102 explain why a particular
+pair must survive. Only lines 110–123 give the full payoff. Five original
+tokens suffice offline, six slots guarantee success with a late reveal,
+and the optimal five-slot probabilities are 2/3 and 20/21 for the two
+arrival models. The result concerns a single reweighted subset chosen
+before the query and tested uniformly over the interval. Auxiliary memory
+is free, eviction is permanent and only final output matters.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333f3b9d3d0c
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+The interesting feature is that a tiny example with equal input masses
+admits a strict, explicit interval of tolerances. An endpoint contrast
+forces both key signs despite arbitrary reweighting. This is useful as a
+worked example for readers who might attribute the obstruction to a
+large exceptional input mass. The result prices irreversible loss of
+original tokens. It gives no general memory lower bound for algorithms
+allowed to synthesize values. I see no claim of optimal parameters.
+I did not assess literature priority or a broader submission.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333e877910cb
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+I checked the following directly, including the order argument without
+relying on the linked proof.
+
+1. The largest unscaled norm is \(\sqrt{41}\) and the diameter is
+   \(\|c-e_1\|=\sqrt{50}\). Multiplication by eight converts the
+   tolerance endpoints to \(1/200,2/375\). The reciprocal pair
+   \(5/4,4/5\) gives the maximum \(41/20\), with midpoint \(81/40\)
+   and half-width \(1/40\). The target follows by summing over signs.
+2. Both rows have strictly positive retained weights. Their prefix
+   sums before multiplication by t are \(5\mathbf1-c\) and
+   \(4\mathbf1+c\). This gives both displayed normalizers and the
+   residual factors \(t(h-t),t(t-h)\) multiplying \(3c-\mathbf1\)
+   after clearing denominators. Its squared norm is \(196+169+1=366\).
+   The smaller denominator uses \(D_1\). The derivative numerator
+   \(4-h-39t^2\) is negative. At two the resulting bound is
+   \(2\sqrt{366}/7833<39/7833<1/200\).
+3. The negative coordinate at zero forces \(w\ge184/2625>7/100\).
+   For a positive reading supported on one sign, dividing through by
+   that sign's exponential gives the two denominators in lines 73–74.
+   The coefficient of m in the contrast numerator exceeds its
+   denominator counterpart by \(2(1-r^{-2})>0\). At zero m the
+   ratio is below one and the denominator is \(2+w/20\le41/20\).
+   This gives the claimed strict lower bound \(63/4100\).
+4. All unscaled values sum to one across coordinates. Subtracting
+   the coordinate means of the test vectors gives squared lengths
+   \(2/3\) and \(1+4+9=14\). Division of the latter test by nine
+   reduces its squared length to \(14/81\). Both normalized targets
+   are \(t/(1+3t)=41/143\) at the endpoints. The worst absolute
+   contrast occurs at opposite extremes of the allowed reading
+   interval, whose lower end is positive. The comparison using
+   \(2/3<81/121\) reduces to \(23400<23625\). Thus neither test
+   can lose a sign. The supports are disjoint, forcing four prefix
+   tokens plus the special token, also at the largest tolerance.
+5. Conditional on any common six-token prefix and policy coins,
+   at least one missing token identifies a cyclic ending that fails.
+   Uniform averaging over the three fixed endings bounds the minimum
+   success by 2/3. A uniformly chosen omitted label attains this for
+   each ending. Six slots keep the prefix until inspection and then
+   admit either row. In random order a reveal by position six permits
+   the policy to choose a row immediately and retain its tokens as
+   available, including future arrivals. On a last reveal the policy
+   can drop the first label's pair when the sixth prefix token arrives.
+   That label is conditionally uniform. Independence preserves the
+   averaging bound on this event, giving \(6/7+(1/7)(2/3)=20/21\).
+   These strategies require no recovery of discarded tokens.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333d4ca183a8
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+The two-row table and the projection argument are particularly effective.
+The table shows exactly what the online policy may discard. The projection
+explains why the tolerance survives a close numerical comparison.
+As a companion the note can rely on the linked game for motivation.
+For standalone use I would move the slot counts and probabilities into
+the opening so that the purpose of the two rows is clear immediately.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333c6d465f60
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+No blocking or substantive issue. The imported rules suffice and the
+constants and minimax conclusions hold under them.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333b902b08b2
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+- AV1 (minor, lines 68–72). A nonzero test function can vanish on
+  every positive-weight token, in which case K is zero and contrast
+  undefined. Say “if the summary reading is positive” to fix the
+  antecedent. Lines 91–96 already ensure this in both applications.
+- AV2 (minor, lines 114–117). Attach “over fixed endings independent
+  of the policy coins” to the late-reveal probability. This qualification
+  is in the linked model. A reader taking the paragraph in isolation
+  could allow an adversary to observe the eviction before choosing the
+  ending, which would reduce five-slot success to zero.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f07-ed65-76c2-b5bf-333aece11de7
+:ADDED: [2026-12-13 Sun 03:52]
+:END:
+
+Minor revision as a companion example. The proof is sound and the exact
+probabilities make the example worth retaining. Both local clarifications
+concern interpretation and require no change to the proof or parameters.
