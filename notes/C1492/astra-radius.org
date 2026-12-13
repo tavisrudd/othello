@@ -1,0 +1,242 @@
+#+title: C1492 · Astra referee report on the critical reconstruction radius
+#+date: 2026-12-13
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bb22289e4f4
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+I reviewed [[file:2026-12-13-radius.org][the radius argument]] at 9f40a7eb4 using only the opening
+definitions of [[file:regional.org][the regional experiment]] as background. I sent the
+findings before reading the brief, card or earlier report.
+
+** Inferred reader, question and result
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bb126184e95
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+A mathematical statistician comparing experiments asks how accurately
+any joint randomized procedure can recover n full polarity observations
+from their firing labels. For fixed b>0, vanishing bias width a_n and
+n a_n² tending to a positive finite τ, the limiting worst-case TV error
+optimized over procedures is
+\[
+ \max_{k\ge1}\frac{k}{k+1}
+       \left(2\Phi(\sqrt{w_*\tau}/k)-1\right),
+ \qquad w_*=2e^b/(1+2e^b).
+\]
+Here k counts gaps. The result concerns the entire vector and permits
+a procedure to change every label.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bb0ddfedb7f
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+The key is (2), a radius identity for families whose probabilities at
+each outcome have consecutive upper level sets. A union of regions
+below the probability heights gives one direction. Folding ordered
+prior quantiles modulo a coverage threshold gives the other, reducing
+arbitrary priors to lists of alternatives with equal weights. A uniform
+normal approximation evaluates the resulting optimization. Conditional
+centers supply a procedure and a constant firing curve forces the same
+limit for arbitrary procedures.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0baf23d6dcf7
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+The finite lemma can serve other ordered families. Here it explains why
+a pair of alternatives suffices in a small window and why the number
+needed grows without bound as the window widens. This adds information
+beyond the threshold for vanishing error. The result leaves estimator
+risk, efficient implementation and priority open.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bae73b9502d
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+1. The upward closure of distance vectors is convex and closed in the
+   finite model. Upward closure forces nonnegative separating weights.
+   Vertical length allows a fractional tie fill in each column even
+   at α=1. At α=0 the average optimum is zero.
+2. Atoms and zero prior masses preserve interval preimages under the
+   ordered quantile map. Folding an interval of length P covers length
+   min(P,α), including intervals crossing the cut. Repeated parameters
+   only relax the bound. Integrating the number of sampled quantiles
+   over [0,α) gives one by partitioning [0,1) into translates with a
+   possibly short final piece. No divisibility assumption enters.
+   Uniform TV continuity justifies compact grids.
+3. Averaging tanh on the gap avoids division of a remainder by a tiny
+   gap. Along any converging pair of scaled endpoints the centered sums
+   have a continuous normal limit, so lattice ties and coalescing
+   endpoints cause no defect. Compactness gives uniformity. For k gaps
+   the normalized total error is bounded by k/(k+1) times the uniform
+   error. Jensen and the common Lipschitz bound therefore survive the
+   supremum over k.
+4. Projection orders the conditional radii. Coupling the binomial
+   counts bounds the upper risk even at the corner (b,a_n). On the
+   lower curve log cosh(a_n) eventually lies below 2b, so the whole
+   curve is feasible. The common pattern law makes full TV the average
+   conditional TV. Both count limits follow along almost surely
+   convergent subsequences by boundedness. The lower bound is uniform
+   over all kernels already at each n.
+5. The density bound gives the stated finite cutoff. For z at most
+   one, the first term is at least 5z/(6√(2π)), exceeding the bound
+   2z/(3√(2π)) for later terms when z>0. Taking k near √z gives
+   convergence to one as z grows. No fixed list size can do that.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0badfdce4106
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+Keep the conditional construction separate from the unconditional
+lower bound. This makes it clear why a procedure that preserves labels
+proves an upper bound even though the optimization is unrestricted.
+The geometric union argument prepares the harder quantile step well.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bacf2f4adec
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+None. I found no counterexample or substantive proof gap.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0bab2362b999
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+1. Lines 9–14. State explicitly that the n draws are independent.
+2. Lines 151–153. If a=0 is allowed in the auxiliary limit, the
+   singleton has radius zero directly. Only a>0 allows k positive
+   gaps. The main critical regime has a_n>0 eventually.
+3. Lines 200–201. State that the same finite-n lower bound applies to
+   every kernel, hence to Δ_n before taking the lower limit.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0baaabfb4d55
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+Accept for private technical use with minor clarifications. The proof
+answers a well-defined question, and the formula and the geometric
+lemma both warrant retention. A journal decision would require an
+assembled manuscript and positioning.
+
+* Calibration after the cold findings
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0ba91ccf3444
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+I then read [[file:brief.org][the proposed brief]], [[file:index.org][the card]], [[file:regional.org][the complete regional argument]]
+and [[file:astra-review.org][the earlier mathematical review]] as at 070c4b0b3. The intended
+reader matches the inferred audience. The broader project leads with
+the loss from refitting nuisance scores. This supplement answers its
+separate regional reconstruction question. For the detector reader,
+explain that increasing absolute bias can be offset by decreasing
+intensity. Every point on this curve gives each firing pattern the
+same probability, so the labels cannot distinguish the alternatives.
+
+The earlier warning about inferring the intermediate value from the
+threshold bounds remains correct. The new proof supplies independent
+evidence through (2), (3) and the curve at the upper intensity boundary.
+The earlier curve through zero intensity parameter has firing
+probability 2/3 and would miss the factor w_*. The path issue in the
+earlier review does not enter this argument. No literature comparison,
+visual check or assembled manuscript review is covered here.
+
+The C1492 owner can verify items 1–3 against the product law in regional
+A, the one-point case of (2), and the parameter-independent right side
+of the finite union bound. Update the card's open question and date the
+brief's qualification when recording the new result. Keep the regional
+bounds as a separate earlier argument. Approval of scope remains pending.
+
+* Additional checks requested after calibration
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0ba8439d4f01
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+** Finite computation of the radius
+:PROPERTIES:
+:ID: org:01a26e7a-5fea-74f2-a8b4-0ba74cd8879f
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+For N ordered laws let d(i,j) be their TV distance. Set F_1(j)=0.
+For 2≤m≤j≤N use
+\[
+ F_m(j)=\max_{m-1\le i<j}\bigl(F_{m-1}(i)+d(i,j)\bigr).
+\]
+Deleting the last vertex shows inductively that this is the greatest
+total weight among increasing lists with m vertices ending at j.
+By (2) the radius is the maximum of F_m(j)/m over 1≤m≤j≤N. Dividing
+by the number of edges would already double the two-law answer.
+After distances are available this uses O(N³) arithmetic operations
+and comparisons with O(N) extra storage for successive rows. Stored
+predecessors recover a maximizing list, whose uniform prior is least
+favorable by the union bound. Exact rational inputs allow exact
+arithmetic. This computes the value and a witness. It does not output
+a minimizing center.
+
+** Dominated models
+:PROPERTIES:
+:ID: org:01a26e7a-5fe9-7773-b0cb-100e9b6a724c
+:ADDED: [2026-12-13 Sun 01:17]
+:END:
+
+Assume a common σ-finite dominating measure and a compact parameter
+interval with TV-continuous laws. Take densities whose strict upper
+level sets in parameter order are consecutive almost everywhere in
+the outcome and height. It suffices to have this property separately
+for each finite ordered subfamily, allowing its own null set.
+Then (2) holds with TV on the measurable space.
+
+Indeed, fix a finite grid of N laws. Restrict the vertical columns to
+the envelope h=max_i p_i, of area between one and N. The union bound
+works even for an arbitrary center law by adjoining it to the
+dominating measure. For the upper bound use density centers bounded
+by h. Separate against the closure of the upward risk set. Taking
+closure preserves the infimum of maximum risk by continuity in the
+finite vector of risks. The prior coverage P is already simple since
+it sums finitely many weighted indicators. At the threshold, fill
+the same fraction of each tied vertical length from below to obtain
+the missing area, taking zero if the tie has zero area. The column
+lengths are measurable by integration. The quantile proof now applies
+verbatim. TV grids give the claimed infimum since the risk for any
+fixed center changes by at most the TV distance between parameters.
+There is no need to average over outcome bins. That operation can
+break consecutiveness, as merging outcomes one and three in the
+ordered list of three distinct point masses shows.
+
+For attainment pass to an equivalent probability base and take density
+centers q_j with maximal risks tending to the infimum R. For each
+integer M≥1 the truncations min(q_j,M) are bounded in L². A diagonal
+subsequence converges weakly in L² for every M to limits g_M. Order
+passes to the limits by testing against indicators, so 0≤g_M↑g with
+integral at most one. For each target p,
+\[
+ \int\min(g_M,p)\ \ge\ \limsup_j\int\min(q_j,M,p)
+ \ \ge\ 1-R-\int(p-M)_+ .
+\]
+The first inequality follows since overlap is the infimum over
+measurable A of the weakly continuous affine functions
+u ↦ ∫_A u + ∫_{A^c} p. Let M grow and fill any missing mass of g
+with a fixed density. Overlap can only increase. This yields a center
+of risk at most R without assuming an integrable envelope for the
+whole interval. These extensions are mathematical checks only and
+carry no recommendation to widen the proposed brief.
