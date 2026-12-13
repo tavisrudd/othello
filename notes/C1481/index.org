@@ -1,0 +1,53 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1481
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved development in expected-value order following the C1479 briefs. Private drafts, emphasize visual reasoning and record cases for Opus.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a26e21-2bb7-7139-a637-37201ad04a1a
+:ADDED: [2026-12-12 Sat 23:39]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-12 Sat 23:40]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1481 — Develop phasor-moments with visual guide and Ergodis demo notes
+#+date: 2026-12-12
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a26e21-2bb7-7139-a637-371f4616e484
+:ADDED: [2026-12-12 Sat 23:39]
+:END:
+
+On 12 December 2026 Tavis said “good. now develop the math/compsci/stats/... papers in EV order and make notes on demos as you go. emphasize strong visual proofs/guides”.
+This authorizes private drafting under the [[file:../C1479/phasor-moments.org][C1479 brief and checklist]].
+Keep the aliases provisional until release. [[file:../C1480/release.org][Release boundaries]]
+and [[file:../C1479/examples.org][worked cases]] apply. No public disclosure or implementation.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a26e21-2bb7-7139-a637-371ed65c6f85
+:ADDED: [2026-12-12 Sat 23:39]
+:END:
+
+Own =notes/C1481/= and =papers/phasor-moments/= only. Provide a self-contained
+manuscript, a mathematical visual guide with checked examples, demo
+notes, reproducible builds and an independent cold review with private
+disposition. Keep provisional assets on this card. Tavis owns release.
+
+* TODO Develop phasor-moments with visual guide and Ergodis demo notes
+:PROPERTIES:
+:ID: org:01a26e21-2bb7-7139-a637-371dd88a6397
+:ADDED: [2026-12-12 Sat 23:39]
+:END:
+
+Check the statements against the cited evidence and literature. Work
+the difficult inference into the figures. Distinguish examples and
+analytic proofs from software or benchmark claims. Check all rendered
+pages. Link the review record, outstanding issues and demonstration.
