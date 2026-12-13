@@ -1,7 +1,7 @@
 #+title: C1467 — A conic over the ground field decides cofinite access to certificates
 #+date: 2026-12-12
 
-Private theorem draft for review. This addresses the number-field
+Private draft revised after [[file:number-fields-review.org][independent review]]. This addresses the number-field
 question at the end of sym5-griffiths-exceptional for its certificate
 method. It gives a sufficient theorem for the actual Griffiths group.
 No converse for that group is intended.
@@ -12,6 +12,7 @@ No converse for that group is intended.
 :ADDED: [2026-12-12 Sat 20:32]
 :END:
 
+Write \(P_j(w)=(w+27)(w+3)^3-jw\) and \(J_3(w)=(w+27)(w+3)^3/w\).
 Fix any number field F. Let j range over F, always using the smallest
 field \(k=\mathbb Q(j)\) to test the following two exceptions.
 
@@ -31,10 +32,10 @@ on F suffices. For each such j one root w of \(P_j\) supplies certificates
 at degree-one places of \(\mathbb Q(w)\) over a set of rational primes
 of positive lower density.
 
-Conversely, outside the finitely many branch and bad parameters, on
-either locus the degree-one certificate route through the roots of
-\(P_j\) has at most finitely many rational primes for each j, even
-allowing the coefficient prime to vary.
+Conversely, on either locus there is no certificate prime at any
+of these roots, even with varying coefficient primes or after enlarging
+the parameter field. Here degree one means a completion equal to
+\(\mathbb Q_p\), as required in the cycle application.
 
 Consequently this positive-density route works cofinitely on F
 if and only if the smooth projective conic
@@ -94,12 +95,15 @@ gives case 2. The homogenization is \(\mathcal B\) after scaling
 the last coordinate by six.
 
 This proves that away from cases 1 and 2 there is a transposition.
-At an unramified prime admitting a degree-one reduction of w, a
-certificate requires an element fixing the line of w with determinant
-−1 modulo three, hence a transposition. Here \(k\subset\mathbb Q(w)\)
-since \(j=J_3(w)\). We may discard the finitely many primes ramified
-in the fixed normal closures. This proves the obstruction, without
-any assumption about the auxiliary prime. Passing to a larger ground
+The excluded loci contain neither 0 nor 1728, since both generate
+the rational field. On either locus all stabilizers of lines in D
+consist of even elements. Indeed an odd permutation fixing a line
+would be a transposition. Hence the determinant character is trivial
+over each \(K=k(w)=\mathbb Q(w)\), and \(\sqrt{-3}\) lies in K.
+No extension of K embeds into \(\mathbb Q_p\) at any prime
+\(p\ge5\) congruent to 2 modulo three. This violates condition (1)
+at every possible place, including primes ramified in a normal closure.
+Passing to a larger ground
 field to test this obstruction would incorrectly discard some j.
 
 * Positive direction
@@ -111,10 +115,18 @@ field to test this obstruction would incorrectly discard some j.
 There are only finitely many subfields k of F. Work over each one
 not containing \(\sqrt{-3}\). The constant field of the original
 sheet closure is \(\mathbb Q(\sqrt{-3})\), so the arithmetic and
-geometric groups over k are unchanged. The [[file:2026-12-12-full-signs.org][full sign theorem]]
-applies verbatim by Faltings over k. Every transposition on the lines
-therefore has a lift giving a local four-cycle, outside finitely many
-j. Fix such a line and write \(K=k(w)=\mathbb Q(w)\).
+geometric groups over k are unchanged. Use the geometric genus bound of the [[file:2026-12-12-full-signs.org][full sign theorem]]
+and Faltings over k on the missing-sign quotients. Exclude also
+the finite geometric bad values from the proof of Proposition 7.8,
+including all algebraic values in k arising from inadmissible
+parameters, forbidden \(J_1\)-values, zeros and poles of D(h), and
+branch values. Here D(h) denotes the sheet radicand.
+There is no use of complex conjugation over k.
+Lift a transposition to the specialized group and choose either
+fixed line. Among its three order-nine lifts exactly one is fixed.
+If its sheets are not exchanged, multiply by the sign flip there
+and at one other position of that triple. Full signs allow this
+operation. Lemma 6.3(3) gives a four-cycle. Fix this line and write \(K=k(w)=\mathbb Q(w)\).
 
 Choose a prime \(\ell\ge31\), congruent to 7 modulo 12, unramified
 in F and outside the finite set \(P_\eta\) of cofinite.tex. The
@@ -255,5 +267,6 @@ whether its conic has points over the minimal field of the parameter.
 The split case supplies infinitely many genuine obstructions to the
 prime route, while the cofinite cycle theorem there remains open by
 this method. Finiteness and the choice of coefficient prime are
-ineffective. The number-field extension and the comparison with prior
-work still require independent review.
+ineffective. The initial field and height arguments received independent review.
+The explicit completion test and prime-ideal extension were added
+after the reviewed revision. Priority has not been assessed.

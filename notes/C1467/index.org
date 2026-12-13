@@ -84,8 +84,9 @@ least three. The exact eligible densities over Q are 3/16 and 3/8.
 accuracy and multiplicity one finite coefficient set suffices outside
 a finite set depending on those choices. No fixed-j limit asserted.
 
-[[file:2026-12-12-number-fields.org][Number fields and the conic obstruction]]. Private extension under
-independent review. The split obstruction concerns certificates only.
+[[file:2026-12-12-number-fields.org][Number fields and the conic obstruction]]. [[file:number-fields-review.org][Independent field and height review]] addressed. On the
+obstruction loci the required completions do not exist. The later
+local criterion and prime-ideal density extension await a fresh read. The split obstruction concerns certificates only.
 
 [[file:2026-12-12-height.org][Size of the conic obstruction]] and [[file:editorial-brief.org][proposed companion scope]].
 The real and triadic places govern cofinite certificate access.

@@ -1,7 +1,7 @@
 #+title: C1467 — Counting the conic obstruction by absolute height
 #+date: 2026-12-12
 
-Private addendum to [[file:2026-12-12-number-fields.org][the number-field theorem]].
+Private addendum revised after [[file:number-fields-review.org][independent review]] to [[file:2026-12-12-number-fields.org][the number-field theorem]].
 This argument concerns failures of the positive-density certificate
 route. It gives only upper bounds for failures of the cycle conclusion.
 
@@ -53,13 +53,19 @@ bound it below. The constants are one outside finitely many places.
 The map has fibres of size at most six. Hence the number of values
 is of order \(B^{d/3}\).
 
-Fix a proper subfield L of index e. If \(e\ge3\), Schanuel alone
-for j is too weak when e is three. Instead \(t^3=j\in L\), so
+Fix a proper subfield L of index e. If \(e\ge4\), count cube roots rather than j. Instead \(t^3=j\in L\), so
 \(H(t)\le B^{1/3}\). The possible nonzero t in F lie on finitely
 many one-dimensional L-subspaces. Indeed for each L-embedding of
 F into its normal closure the ratio of the image of t to t is a
 cube root of unity. Equal lists of ratios give a quotient in L.
 Counting on these lines gives \(O(B^{2d/(3e)})\), of lower order.
+
+For \(e=3\), if \(t\notin L\) then \(F=L(t)\) and the norm
+of \(t^2+12t+144\) to L is \((j-1728)^2\) by the resolvent.
+But this is also \((-3)^3 N(s)^2\), impossible since F omits
+\(\sqrt{-3}\) and \(j=1728\) cannot occur with t outside L.
+Thus t lies in L, and so does s by odd degree. The conic count
+over L is \(O(B^{d/9})\).
 
 If \(e=2\), then \(t\in L\) because the nontrivial automorphism
 can only multiply t by a cube root of unity in F, necessarily one.
@@ -67,8 +73,11 @@ Write \(F=L(\sqrt a)\). Since \(s^2\in L\), either \(s\in L\) or
 \(s\in\sqrt a L\). Thus the pairs descend to one of two smooth conics
 over L, obtained by substituting \(s=y\) or \(s=\sqrt a y\).
 Discard a conic with no L-point. Each remaining one has the same
-degree-six count over L, \(O(B^{d/6})\). This completes the proper
-subfield exclusion. All remaining values have \(\mathbb Q(j)=F\),
+degree-six count over L, \(O(B^{d/6})\). Thus all proper subfields together cost at most
+\(O(B^{d/6})\). The order is attained for \(F=\mathbb Q(i)\).
+Over the rational subfield the twist \((t+6)^2-3y^2=-108\)
+has the point \((-6,6)\), giving order \(B^{1/3}\) values counted
+by the conic over F but unobstructed over their minimal field. All remaining values have \(\mathbb Q(j)=F\),
 so they are genuinely obstructed; conversely any obstruction of
 type 2 over a subfield already appears in the image over F.
 The finite exceptional set does not affect the estimate.
@@ -80,7 +89,7 @@ The finite exceptional set does not affect the estimate.
 :END:
 
 The power d/3 comes from the quadratic parametrization followed by
-cubing. A quadratic subfield was the borderline case for counting
+cubing. A subfield of index two was the borderline case for counting
 cube roots alone. Its two twists settle that case. This gives order
 of growth, not a leading constant. The individual cycle conclusion
 on the obstructed locus is unknown here.
