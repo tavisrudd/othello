@@ -56,3 +56,5 @@ dependencies, proof boundaries and the smallest useful next test in a
 dated Org report linked here. Leave the card open for review.
 
 [[file:2026-12-12-effective-griffiths.org][2026-12-12 private report — conditional effective exclusions at 7, 31 and 43]]
+
+[[file:2026-12-12-independent-referee.org][Independent referee report on e27cd472c — minor revision]]

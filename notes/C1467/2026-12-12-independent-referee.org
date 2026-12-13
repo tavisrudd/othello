@@ -1,0 +1,409 @@
+#+title: Independent referee report on effective exclusions for the symmetric fifth power
+#+date: 2026-12-12
+
+* Independent reading
+
+I read the complete private note at e27cd472c3b379758108518bee19d853233f5a02
+for arithmetic geometers interested in specialization of cycle classes.
+Its proposed advance is a terminating construction of finite exclusions
+on the rational j-line. The main mechanism is to replace vanishing over
+a variable root field by a rational configuration with distinct base
+coordinates, then compute points on curves. A finite family of torsors
+should suffice for containment. Equality with the specified exclusions
+requires selecting the correct arithmetic cover. A separate symmetric
+power argument asks for stronger input to remove the rational-j condition.
+I read all these as relative effectivity assertions. They promise neither
+feasible computation nor detection of finite-dimensional Griffiths groups.
+
+* Summary and contribution
+
+I recommend *minor revision* of the conditional argument. I found no
+blocking step relative to its stated mathematical and certificate inputs.
+
+For 7 the finite exclusion applies with the non-CM and surjective-image
+hypotheses. For 31 and 43 each exclusion works on its own over all rational
+j. Outside their intersection at least one prime works. Its root yields
+certificates at degree-one places above a positive-lower-density set of
+rational primes and hence infinite dimension of the projected group over
+both algebraically closed fields in the statement. Neither a common root
+nor simultaneous certificates are needed.
+
+The fixed-field resolvent already appears in sym5-griffiths-exceptional.
+The substantial work here is closing the input and output specifications.
+The note constructs arithmetic models, accounts for every omitted fibre,
+and gives two different ways of obtaining the vanishing cover data.
+The second recovers even the integral content in principle. The bounded-
+degree lemma is a separate result of wider interest.
+
+* Significance and scope
+
+Computing a set containing every possible failure, computing the particular
+sets in the cited proofs, and deciding which curves fail the Griffiths
+conclusion are different problems. The note solves the first two conditionally.
+It can also decide the residual failure of the specified three-prime
+sufficient criterion among non-CM j. Even that test can miss other ways
+of proving infinite dimension. No implication from failure of the test to
+finite dimension has been established.
+
+The output is a terminating algorithm in the mathematical sense, conditional
+on the promised algorithm in Theorem A. A height bound follows from the
+list. The proof search has no supplied cost bound. Even before that search,
+the fourth configuration cover has degree \(\ell^{24}\), and the family
+search counts \(\ell^{12}\) classes before descent. Neither an executable
+enumeration nor a numerical exception list follows from this review.
+I make no assessment of priority.
+
+* Correctness
+
+** The exact hypothesis (lines 39–98, 575–593)
+
+The December 11 edition, Theorem A on p. 2, expressly permits a prescribed
+integer C in positive dimension with a changed proper closed set. This
+clause matters. The search in §§2.1–2.2 enumerates equations with witnesses
+of properness and proofs in the stated recursive theory. For fixed C the
+equation alone varies. Termination on promised inputs and correctness of
+the answer are assumed here. I have not verified the claimed proof of A.
+An unspecified bounded error in an inequality would not justify this step.
+
+In fact only the following consequence is used. On the smooth projective
+geometrically integral Q-models in the argument, with big canonical bundle,
+compute a proper closed cut outside which \(h_K/2\le -1\) on rational
+points for the specified presentation. Set the divisor and contact scheme
+empty, use schematic closure over Z, exclude just infinity, take degree
+bound one, \(A=K_X\), identical presentations, epsilon one half and C
+equal to minus one. Both the normalized log discriminant of Q and the
+contact count vanish. Dimension zero is solved directly. On curves of
+genus at least two, Riemann–Roch gives a base point free canonical system.
+Its projective height minus the height of [1] is nonnegative even for a
+hyperelliptic curve. Solving the proper cut gives all rational points.
+This only needs A on curves for all three numbered assertions. No decision
+procedure for bigness or proof-search implementation is tacitly required.
+
+** Explicit part, level three and the image loci (100–237)
+
+I obtain the same five finite values. The logarithmic derivative of
+\(J_3\) away from zeros and poles has numerator proportional to
+\(t^2+18t-27\), with \(P_{1728}=(t^2+18t-27)^2\).
+Both delta arguments have the same quotient j-value. Thus their zeros
+and poles, including the points at infinity, add no finite images outside
+the three stated quotient fibres. Odd valuation puts the octic roots in
+this support for D. At quotient value zero the second parameter is
+\(-243\), giving \(-12288000\). At 1728 the two parameters
+\(243\pm162\sqrt3\) give opposite signs for the original j.
+
+At \(J_1(5)\) the polynomial before removing \(t-5\) reduces to
+\((t-1)(t-2)^3-4t^3\) modulo 7. The quotient is the indicated cubic
+with the seven nonzero evaluations printed in the note. For a rational
+image, comparison of the monic degree-three coefficients in the proposed
+factorization of \(P_j\) forces the remaining constant to be
+\(36-1=0\) modulo 7, contradicting \(729\) at zero. This comparison
+takes place in the 7-integral coefficients in question whatever the
+denominator of j. Adding the inadmissible images gives precisely
+\(0,1728,1792,16384/5,-12288000\).
+
+The splitting field of the degree-twelve polynomial and all twelve
+quadratic radicals gives the normal closure over Q(j). The h and y
+blocks retain the data to test the sheet permutations. The arithmetic
+constants are essential. Surjecting onto the order-two constants quotient
+makes the fixed field regular over Q. The conjugation restriction also
+matters, since dropping it admits the genus-zero ninth row. The printed
+indices 256, 192 and 1536 pick out exactly rows 1, 4 and 7. I accept the
+eight-row classification and the five eliminations as inputs. The latter
+are used for non-CM j. Computing the original eight images still requires
+keeping any CM images for exact equality. The letters and sheet curves
+supply necessary tests for two rows. Rational lifting to the actual row
+restores equality. The rank, twist and bounded-height results do not
+provide a complete rational-point list.
+
+For the proposed short Weierstrass model the invariant is
+\(1728u/(u-1)=j\). On the stated open, bases modulo M give the desired
+modular cover because the automorphisms are scalar signs and every M
+contains them. Full determinant gives geometric connectedness and a
+rational coset is exactly containment in a conjugate. The classification
+allows saturation by scalars while retaining properness. Quadratic twists
+preserve the commutator test. Remove cusps and CM images to get precisely
+\(N_\ell\). At 31 an order-four element lies in the order-32 projective
+torus and has square determinant. At 43 retain the possible extra S4.
+As a check at 31 the triples \((e_2,e_3,e_\infty)\) for the Borel, split
+and nonsplit normalizers are \((0,2,2),(16,1,16),(17,0,15)\).
+Indeed the two dihedral intersections in PSL have orders 30 and 32,
+with 15 and 17 involutions, and two and zero elements of order three.
+The corresponding centralizers have orders 32 and 15. The genus formula
+gives 2, 30 and 28. The bounds at 43 suffice. This argument cannot
+dispose of the three genus-zero families at 7.
+
+** Local to global (182–215, 456–471, 494–511)
+
+At 7, \(-729/11\) reduces to 9 at 23, so the cited transported nonzero
+localization applies. At 37 the marking squares are 3 and 30 as stated.
+The traces give \(38-7=31\) and \(38+5=43\). Modulo the respective
+coefficient primes 37 is 6 and -6, each with cube -1 and order six.
+The only invariant exponent in -2 through 3 is zero. Good reduction,
+rational markings, the rank-45 pairing, dimension and rank three, and
+the span and consistency tests match the local propositions.
+
+Independently substituting the four printed rows in C1391 lines 254–257,
+the first three terms at 31 are 806 and 527, both zero modulo 31.
+The last is \(25\cdot27\equiv24\). At 43 the first three sum to 441
+and 656, both 11 modulo 43, and \(11+21\cdot20\equiv1\). Thus
+\(2N/10\) is 11 and 26 respectively. Noncancellation survives independent
+nonzero square weights because -1 is nonsquare. I use consistency of the
+actual systems, without needing a claim about arbitrary right-hand sides.
+
+The good-residue return lemma requires a degree-one place away from
+ell. It has no condition that 37 be 2 modulo 3. Inflation is injective,
+so these tests imply nonzero specialization, hence nonzero family class.
+Geometric invariants vanish, so restriction is injective. Comparison
+excludes divisibility of eta. This is sufficient for both large primes.
+37 itself fails the certificate definition. Positive lower density enters
+later via the route corollary, with the non-CM and image hypotheses and
+a four-cycle for the *same* root as nonvanishing. Testing each conjugacy
+orbit separately over its root field is correct. Condition (d) is automatic
+for non-CM j. Label the radicals by h even if numerical values coincide.
+
+** Effective cover construction and descent (239–397)
+
+The family argument is sound. The ordered torsion frame together with a
+root of unity supplies the twisted module over Q. On the three-loop graph
+a cocycle has 18 free entries and the coboundary map has rank six since
+the loop at 5 acts by minus one. Thus there are exactly \(\ell^{12}\)
+geometric equivariant classes and each has trivial equivariant automorphism
+group. Tables on free modules suffice over the indicated localization of
+a polynomial PID. These are finite presentations over number fields,
+including the action. One must dovetail across all fields and tables.
+The generic equivariant Isom scheme is finite étale. Geometric comparison
+asks for a point over \(\overline{\mathbf Q}(t)\), keeping t transcendental.
+Over an algebraic closure of the whole function field every torsor would
+split. Normality extends the resulting generic isomorphism. These tests
+and the exact count justify stopping.
+
+For a fixed geometric class the conjugating equivariant maps are unique,
+hence defined over the common Galois field and automatically compatible.
+Taking invariants is effective, for instance by linear equations over
+the localized base PID with a field basis. Only fixed *classes* descend
+this way. Scalar compression is safe afterwards. A nonzero class gives
+full translations since a zero translation kernel would give a complement
+and central minus one kills its cohomology. Irreducibility leaves no
+intermediate kernel. At the cusps the norm kills the size-six block even
+at 7. Elsewhere the two nontrivial inertia types have no fixed vector.
+The affine gonality argument uses exactly this action and signature.
+In its lower bound for squared degree the smaller term at 7 is
+\(16807/180>81\), and both terms increase. Thus every retained cover
+works. The neutral class must indeed be removed.
+
+For equality, the topology is sufficiently constructive. Use the pencil
+\((s-1)p_3+6g_3=0\) on all of W, including s equal to 1. Close the
+recipe graph from the dense open before evaluating on the base line.
+The extension theorem and separatedness identify this closure. Both
+markings already occur in the source, so the half difference of the two
+proper pushforwards counts the trace once. The real dimensions 6 and 12
+give precisely the indicated degree-six class by duality of compact pairs.
+
+Compatible triangulations of sets suffice. Continuity, bijectivity and
+the star tests are first-order for fixed semialgebraic data, so the search
+over real algebraic coefficients terminates by transfer and subdivision.
+For pairs, the open stars of boundary vertices cover the target boundary.
+Their inverse images have a uniform positive neighborhood size on the
+compact source boundary, measured in the whole source. Hence one can
+choose boundary vertices for the approximation and keep the homotopy
+in the pair. A common orientation ambiguity is harmless.
+
+After restriction to the graph the class vanishes on each vertex fibre.
+Excision along the vertices gives the relative edge groups, with degree
+shift one. In terminal endpoint coordinates, for transport \(L_e\) from
+u to v the vertex ambiguity is \(a_v-L_e a_u\). Thus an edge entry
+\(b_e\) acts by \(x\mapsto L_e x+b_e\), up to the common sign convention.
+This identifies the projected class without transporting any periods.
+The projector kills all but the five degree-one slots and the signed
+permutation average there is the symmetric projector by graded signs.
+The free localized lattice admits Smith reduction. The comparison unit
+modulo ell changes only the scalar labeling of the permutation action.
+
+Matching on the same based graph determines the complex étale cover.
+An isomorphism descends first to algebraic coefficients by finite
+presentation, or by the generic Isom test. The centralizer of regular
+translations consists of translations. Commuting also with minus one
+forces zero. Hence the geometric isomorphism over U is unique even for
+unmarked covers and descends to Q. This last step is indispensable for
+using rational points of fibres. The zero class case is handled separately.
+
+** Configurations, boundaries and the small test (399–491)
+
+The diagonals to remove are equalities downstairs in t. In the étale
+tower these are clopen. The symmetric group acts freely on the ordered
+configurations, giving degree \(\binom4d N^d\). A stable configuration
+fixes the unique lift over each root under that root's stabilizer, which
+gives exactly the residue field needed. Conversely an orbit of such a
+lift supplies the configuration. This explains why no transitivity
+test is needed. Over a rational j each selected root has degree at most
+four. For an omitted value, taking a linear factor over the actual root
+field recovers equality even when the quartic has repeated roots. Extra
+boundary points of a normalization need not be counted.
+
+The genus argument is valid. Each component of normalized incidence
+dominates both curves since the common j varies. A pencil of degree k
+on the configuration component gives linearly equivalent divisors of
+degree kd upstairs by pullback and norm. They vary since fixed support
+would force only finitely many j. Removing common base points can only
+lower the pencil degree. Thus even for d equal to four the gonality
+is at least three. Nontrivial constant fields on smooth completions
+cannot contribute Q-points.
+
+The proposed model of Y has no point with all five quartic coordinates
+zero by the last equation. On the two charts the equation is the usual
+smooth double cover. The constant term is \(27\cdot492075=3645^2\)
+and the leading coefficient is 25. At infinity with \(u=1/h\), the
+three differentials become \(-u^{2-i}du/(zu^4)\) for i from 0 to 2.
+They generate there and at simple branch points. All four displayed
+rational points map to the cusp. These are useful necessary checks on
+a cut, insufficient to verify the universal assertion away from it.
+
+** Bounded degree (513–601)
+
+I find the additional lemma correct. Over C work on a single dominating
+component of the finite labeling cover of the generic multiplicity
+stratum. Nonconstant support maps have nonzero differential simultaneously
+on a dense open. The tangent map to the labeled product is injective
+there. Each moving evaluation line therefore occurs with a nonzero
+coefficient functional, since the multiplicity is nonzero in characteristic
+zero. A divisor of degree at most 2d has at most one independent section
+if effective, by removing the base divisor of any putative pencil.
+Riemann–Roch gives independence on the union of any two moving supports.
+Equal tangent images then force identical moving supports, leaving only
+finitely many assignments. Fixed coordinates stay fixed on this component.
+This proves generic finiteness also on diagonals. The Abel morphism exists
+on the resolution via the Picard torsor. Wedges of invariant forms give
+the Plücker map on a dense open, hence a big canonical bundle and a
+nonzero canonical section. Base change gives a section over Q without
+requiring a rational choice of Abel origin.
+
+For a Q-irreducible but geometrically reducible input, every rational
+point lies on intersecting conjugate components, with strict dimension
+drop. Otherwise projective resolution over Q exists, and checking a
+birational morphism and its inverse on matching dense opens by polynomial
+identities suffices. Include the complement downstairs. Off the zeros
+of the chosen section, the subtuple of products has exactly the height
+of the original generators by the product formula. Enlarging the tuple
+cannot decrease that height. The cut and zero divisor thus contain every
+rational lift. Their proper images have smaller dimension. Recursion
+terminates and factoring rational effective divisors recovers all the
+desired closed points. Equal degrees in the final tower of residue fields
+give equality of fields. This avoids a uniform discriminant estimate.
+
+* Exposition and organization
+
+The numbered theorem and distinction between the two cover constructions
+work well. The most important dependency is easy to miss in the closeout.
+Give the bounded-degree lemma its own statement after the rational-j
+argument, with a separate line identifying the stronger hypothesis.
+Keep the small genus-three example near the curve algorithm as a worked
+input. It makes the exact height convention particularly clear.
+
+* Major comments
+
+1. No major mathematical revision is required under the stated imports.
+   For precision, qualify “all \(W_\ell\)” at lines 34 and 595–600 by
+   \(b_\ell\ne0\), including the three displayed primes. If the phrase
+   is read as a finite-list assertion for every coefficient prime, that
+   reading is unjustified. If \(b_\ell=0\), restriction injectivity
+   gives \(c_\ell=0\) and *every* admissible parameter of degree at most
+   four belongs. This infinite alternative is decidable in the proposed
+   integral construction by testing divisibility of eta. No such prime
+   is shown to exist. This clarification preserves all applications.
+2. Preserve the distinction between the two kinds of descent. Vanishing
+   of invariants removes equivariant twists. For the search without
+   actions one needs the separate centralizer proof. Neither a field of
+   moduli assertion alone nor comparison up to a scalar alone would
+   suffice. The note supplies both arguments.
+3. The explicit 31 and 43 claims rely on the C1391 extension of the
+   detector and its finite computations. If that input is withheld, keep
+   7 under its hypotheses and use the integral construction and a search
+   for a prime at least 23 congruent to 3 modulo 4 outside the computed
+   content for the unrestricted assertion. This fallback does not certify
+   those two named primes in advance.
+
+* Minor comments
+
+- Write the geometric generic test as a degree-one factor over
+  \(\overline{\mathbf Q}(t)\) and specify a fair enumeration. This
+  avoids an ambiguity in “split” at lines 263–268.
+- Specify the cleared pencil at s equal to 1 and the endpoint convention
+  above. They simplify reproduction of the integral argument.
+- In line 154 give the inclusions for the reduced set independently of
+  equality of the full and reduced sets. The two definitions are allowed
+  to differ on CM values. Keep the finite part in either definition.
+- For Riemann existence cite SGA 1 directly. The linked secondary copy
+  was inaccessible to me.
+
+* Source depth and evidence boundary
+
+All references below are scoped reads unless explicitly marked complete.
+Line numbers identify source files. I used no previous assessor's report
+or drafting discussion. Workflow and routing material supplied scope only.
+
+- Complete target, notes/C1467/2026-12-12-effective-griffiths.org,
+  e27cd472c3b379758108518bee19d853233f5a02, lines 1–625.
+  notes/openai-math-2026-12-12-portfolio-comparison.org, opening scope
+  and application pointers only. Its assessment is not an input here.
+- OpenAI, Vojta's conjecture and strong Bombieri–Lang, December 11, 2026,
+  [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][pinned deposit]], SHA-256 checked
+  =b99aba8023154463ba36b3dbecee71ec1e15b29153bfe9ed57015be5e3622e7a=.
+  Read p. 2 statement and presentations, pp. 9–11 search lemma, theory,
+  soundness discussion and candidate conventions. No audit of the
+  obstruction proof, no reliance on B.
+- Three directories below checked against the note's source revision
+  8eb6ede6ded7e5efd1bdbadc849d1600606fde79.
+  - sym5-griffiths-exceptional. Main theorem and setup. setting.tex
+    1–70, 138–179, criterion.tex 1–163 and 305–341, levelthree.tex
+    40–61 and 100–255, seven.tex theorem, proof and image discussion,
+    cofinite.tex 1–33. Read the stated criteria and application proofs.
+    Read torsor.tex recipe and extension statements, family theorem,
+    linear, affine, seven and inertia arguments (selected passages
+    1–109, 296–362, 369–454, 464–491). Read integral.tex and
+    largeprimes.tex completely, gonality.tex through the configuration
+    statement at 184. Checked how the affine estimate and comparison
+    apply. Imported the underlying relative cycle construction, finite
+    group classification data and the route's internal theorems.
+  - sym5-griffiths-level3. sym5_griffiths_level3.tex 50–58, 62–151,
+    279–319 and targeted rank, twist and sieve statements around
+    365, 459 and 743. Model and implications checked, classification,
+    descent computations and sieve accepted as stated. The C1397 facts
+    were checked in this incorporated source, without replay.
+  - sym5-griffiths-density. cycles.tex transport, five maps, trace and
+    good residue definition, machinery.tex delta and return lemma,
+    certificates.tex definition and Theorem 4.2 statement,
+    appendix-fano.tex pencil, incidence recipe and degree constant,
+    appendix-certificate.tex C.1–C.2 statements, test setup and selected
+    edge, pairing, diagonal, fixed-line, trace and constant passages
+    (13–27, 41–79, 107–137, 210–231, 262–284, 361–374, 389–407,
+    430–435, 457–464, 806–818). No independent proof of the cycle
+    theorem or repetition of its enumerations.
+- C1391 at 839e03e78f4b2fbe97455dda879f8386c15b73ea.
+  Read prelim/explicit_coefficient_prime.tex 118–282 including the
+  generalization argument, finite proposition, table and local proof.
+  Verified bundle/SHA256SUMS against the files and its own digest
+  =16d90522a84e2754a37ecd699ee7363c3b4f893c8697f13ef70e3217e97ded8f=.
+  Inspected cert settings, linear data, marking conditions, consistency
+  and rows, replay N and agreement, and second-enum agreement fields
+  for 37-31-3 and 37-43-30. The modular arithmetic above is a hand
+  check. Accepted the enumerations and detector as inputs. Manifest
+  verification and reading stored replay outputs are not a fresh replay.
+- External background checked at statement or formula depth only.
+  [[https://josefer-ucm.github.io/articulos/tams3.pdf#page=4][Semialgebraic triangulation, Theorem 2.6]],
+  [[https://pi.math.cornell.edu/~hatcher/AT/AT-doublepage.pdf#page=93][Hatcher, Theorem 2C.1]] (ordinary approximation, pair argument above),
+  [[https://arxiv.org/pdf/math/0206203#page=267][SGA 1 XII, Theorem 5.1]] (the Columbia link returned 403),
+  [[https://www.mi.uni-koeln.de/geometrische_analysis/COMPLEX_GEOM_16_17/lecture5.pdf#page=5][Abel map, Definition 5.4]], and
+  [[https://www.math.purdue.edu/~wlodarcz/Hiron-Complexity/hiron-complex.pdf#page=2][resolution, Theorems 1.0.2–1.0.3]].
+  Projectivity follows by embedded blowups. Used the stated comparison
+  in integral.tex, without independently reading SGA 4 or the original
+  triangulation and resolution monographs.
+
+* Editorial recommendation
+
+Minor revision. The conditional theorem is supported, including exact
+computation of the defined exclusions. The independent bounded-degree
+argument merits retention with its own hypotheses. The remaining limits
+are external validity of the claimed effective inequality, the accepted
+cycle and certificate inputs, the absence of a practical computation,
+and the lack of a converse for individual j. None requires weakening
+the three numbered conclusions under their stated assumptions.
