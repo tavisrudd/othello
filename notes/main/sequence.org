@@ -112,8 +112,10 @@ has [[file:../C1504/brief.org][author approval to draft]] as of 13 December. Kee
    and [[file:../C1519/index.org][C1519]] independent teacher evidence. Keep the broader
    portfolio and editorial queue below in place.
 
-Resume [[file:../C1515/index.org][C1515 balanced-trace-decoding]] at the [[file:../C1515/guide-plan.org][three extra plates]].
-The [[file:../C1515/2026-12-13-review.org][private paper]] passed review. Keep the discovery order above.
+Resume [[file:../C1540/index.org][C1540]] with the [[file:../C1534/ml.org][cache receipt model]]. Hold the report budget
+fixed and vary when the planner learns the outcome. Follow with
+[[file:../C1547/index.org][C1547]] on shared prediction errors. The [[file:../C1515/index.org][balanced-trace-decoding]]
+manuscript and [[file:../C1515/visual_proof/matchings.pdf][thirteen-plate guide]] passed [[file:../C1515/2026-12-13-review.org::*Visual review and handoff][independent review]].
 For the four local exports see [[file:../C1511/2026-12-13-review.org][radial-moment-inversion]],
 [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]], [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] and
 [[file:../C1509/2026-12-13-review.org][attention-subset-cost]]. The [[file:../../papers/radial-moment-inversion/visual_proof/radial.pdf][eleven-plate radial guide]] uses threshold one.

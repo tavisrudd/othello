@@ -93,3 +93,68 @@ placement of coded tests as the principal contribution.
   nonmatching residue classes and possible improvements to the
   corruption fraction remain open here. No independent incidental
   lead for the [[file:../main/discovery-track.org][lane log]].
+
+* Visual review and handoff
+:PROPERTIES:
+:ID: org:01a27147-c95f-71b7-95cf-5247b9fcbf02
+:ADDED: [2026-12-13 Sun 14:20]
+:END:
+
+The [[file:visual_proof/matchings.pdf][thirteen-plate guide]] at 8283c8f8d completes the [[file:guide-plan.org][extension plan]]
+for manuscript 988f8b611. This supersedes the pending visual work
+in the opening decision. The first ten plates retain the reviewed
+[[file:../C1504/guide.org][argument and figures]]. Updated the private title, count and footer.
+The public package and browser checks belong to [[file:../C1480/index.org][C1480]].
+
+A fresh Astra reader saw only the rendered guide and design rules.
+The reader recovered the restriction to d ≥ 5 congruent to one
+modulo four, the moving square, seven matching restrictions,
+switching and global reversal. Recommendation · Accept with one
+minor revision. No major issue.
+
+1. [[file:visual_proof/basis.tex][Plate 11]] · Sol a71649827. The reader supplied the missing
+   exchange row by column parity and recovered the omitted edge
+   13 from the base sum. The other four incident edges follow
+   from degrees. The labels distinguish known, acquired and
+   inferred edges even without color.
+2. [[file:visual_proof/checks.tex][Plate 12]] · Terra 07db19a9e. The reader recovered the
+   fresh detection probability of at least 3/16 and the 29/32
+   factor. The argument on the page gives the upper order.
+   The reader requested explicit support for the matching lower
+   bound. The final line now credits §6 for the two-sided order.
+   Rechecked Theorem 6.1 and its disjoint-ball inequality.
+3. [[file:visual_proof/extension.tex][Plate 13]] · 0d49c08fa. The reader removed the two variable
+   labels to recover each filling and saw why the twenty votes
+   for one coefficient have disjoint supports. A bad reading can
+   enter another coefficient’s vote. The eleven correct votes
+   per coefficient suffice without locating the faults.
+
+The first assembly exposed an extra page on plate 12. Shortened
+that plate. Regenerated after the final edits and reran
+=make -C notes/C1515/visual_proof update= and
+=make -C notes/C1515/visual_proof check=. The pinned replay
+matched all PDF bytes. Inspected all fourteen pages in color and
+grayscale. At 100 dpi the first ten plate interiors matched the
+previous guide pixel for pixel in both modes. A4 landscape, title,
+subject, byline, count and footer sequence passed. The typography
+check =uv run --with pymupdf python notes/main/visual-guide-sources/check_labels.py notes/C1515/visual_proof/matchings.pdf=
+recognized all 28 panel labels. Private PDF has a draft footer.
+The intended GitHub destination returned 404 on 13 December.
+Zenodo API repository substring query returned HTTP 200, zero hits.
+
+** Mystery ledger · visual closeout · ej and tt
+:PROPERTIES:
+:ID: org:01a27147-c95f-71b7-95cf-5246729bea74
+:ADDED: [2026-12-13 Sun 14:20]
+:END:
+
+The apparent conflict between no arbitrary errors at ten vertices
+on plate 10 and nine on plate 13 is settled by the query budget
+and proof. The uniform fraction alone allows zero errors here.
+The full-table decoder uses all 252 halves and exploits disjointness
+within each coefficient. For Opus keep the acquired table fixed
+while selecting different coefficients. Highlight a bad reading
+wherever reused and let the viewer remove the pair labels to see
+the unique damaged row. This is a comparison of guarantees. The
+minimum number of readings for nine faults remains unresolved.
+No new incidental observation for the lane log.

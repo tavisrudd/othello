@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1515
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -25,6 +25,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-13 Sun 13:55]
   Note: Begin approved general recovery manuscript. Separate the parity budget from the cost of acquiring a trace.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 14:21]
+  Note: Manuscript 988f8b611 and guide 8283c8f8d passed independent review and reproducible builds. C1480 owns export.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -52,10 +56,15 @@ Can an instrument measuring only half the channels at once locate a changed coup
 
 Private work in notes/C1515/. Target =balanced-trace-decoding=. Carry forward the linked decisions. Tavis approved the linked brief on 13 December 2026 for drafting under papers/balanced-trace-decoding/. Opus owns implementation and timing.
 
-* TODO Develop balanced-trace-decoding from half-network measurements
+* DONE Develop balanced-trace-decoding from half-network measurements
 :PROPERTIES:
 :ID: org:01a26fd0-9ac9-74c5-9327-04934adef4e7
 :ADDED: [2026-12-13 Sun 07:31]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 14:20] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Contrast the 35 clean bits with the full 252-reading vote. Verify the parity restriction, query counts and known inclusion rank. Keep the all-residue result conditional on supplied anchors.
@@ -123,6 +132,6 @@ are recorded in the report's mystery ledger.
 
 [[file:balanced-trace-decoding.pdf][Private manuscript]] · [[file:2026-12-13-review.org][claim map, two cold reads, calibration and validation]]
 · [[file:2026-12-13-sources.org][comparison limits]] · [[file:guide-plan.org][additional guide plates]].
-Resume at the visual extension. Preserve the ten reviewed plates,
-then explain the exact clean cost, fixed-error checks and finite
-vote. Run visual QA and independent retelling before C1480 export.
+[[file:visual_proof/matchings.pdf][Complete thirteen-plate guide]] · [[file:2026-12-13-review.org::*Visual review and handoff][cold retelling and final checks]].
+The 35-bit clean basis, fixed-error checks and 252-reading vote
+complete the uniform decoder story. [[file:../C1480/index.org][C1480]] owns local export.

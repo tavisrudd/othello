@@ -53,6 +53,7 @@
 - [2026-12-13 Sun 13:05] [[file:../C1509/index.org][C1509]] — Local editorial assembly and guide accepted. See source audit and release disposition. C1480 owns export and landing page check.
 - [2026-12-13 Sun 13:44] [[file:../C1510/index.org][C1510]] — Two private papers and seven-plate guides passed manuscript and guide reviews. See 669bead98, f9d219ee5, db8381658 and 457bfe280. C1480 owns public preparation. Keep high-accuracy extension separate.
 - [2026-12-13 Sun 13:54] [[file:../C1511/index.org][C1511]] — Private assembly at 735689386 passed cold and calibrated mathematical and literary reviews plus clean replay. C1480 owns local export.
+- [2026-12-13 Sun 14:21] [[file:../C1515/index.org][C1515]] — Manuscript 988f8b611 and guide 8283c8f8d passed independent review and reproducible builds. C1480 owns export.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
