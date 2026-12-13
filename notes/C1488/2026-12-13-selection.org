@@ -157,3 +157,26 @@ continuation. The degree-one branch wins on the required positive
 side. Its moved site is $1-\epsilon$ in h units, so the exact local
 radius is $(1-\cos(\pi\sqrt{1-\epsilon}))/2$. The degree-two branch
 would require a site violating the degree-one constraint.
+
+* Mystery ledger · ej + tt · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26ea3-1150-7040-bf74-0792bf6eefd6
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+- Which measurements survive a tie? The ordered slope comparison
+  and the unused-power inequalities settle the local selection. A
+  minimizing set chosen arbitrarily can fail as soon as tolerances
+  shrink. The example above exhibits the failure on a single site.
+- Why is the gain quadratic? The critical responses occur at cosine
+  extrema. The matching predictor and displaced laws prove that the
+  weighted angular loss is the true minimax coefficient. Plate 6
+  shows only the local geometry, with the argument imported.
+- Why can extra readings be useless? The [[file:2026-12-13-half-cycle.org][half-cycle argument]] gives
+  the exact criterion in its range. It does not give a global
+  continuation of the selected branch through finite changes of
+  tolerance. Neither the theorem nor the example assumes an
+  adversary constrained to one fixed physical spectrum.
+- The remaining limits on public claims are in [[file:brief.org][the proposed charter]].
+  All observations above arose in the requested checks. The
+  discovery-track pass found no separate incidental result.

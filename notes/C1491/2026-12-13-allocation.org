@@ -167,3 +167,11 @@ small enough to force nine bits on day 200. The integer exchange
 margin proves uniqueness as well as optimality. No mystery remains
 for this fixed four-day integer design. The argument is a hand
 proof and makes no numerical solver or sampling claim.
+
+The final scope check separates the uniform forecast from the
+one-sided service decision. Both work at 37 bits on the stated
+readings. At 44 equal bits the latter still works and the former
+fails. This distinction and the separate [[file:brief.org][adaptive-rate ledger]]
+resolve the intended questions. A classification over other
+measurement dates is outside this example. The discovery-track
+pass found no separate incidental result.
