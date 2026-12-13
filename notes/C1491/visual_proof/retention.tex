@@ -100,7 +100,7 @@ with fixed probability $x$. Departures are permanent. Put $u=x^{100}$.
 \node[blue] at (5.6,3.42) {$u=1/2$};
 \node[red] at (2.05,1.22) {$u=1/4$};
 \node[left] at (.75,4.8) {$1$};
-\node at (9,4.52) {fraction remaining};
+\node at (8.77,4.52) {expected fraction in each group};
 \end{fig}
 \captionline{Synthetic population. Each curve accounts for half the starting
 customers. Only the marked days enter the calculation.}
@@ -230,7 +230,7 @@ Keep zero total signed mass and signed sum one against $C_5$.
 reach the black square. The target has no reported value.}
 \vspace{7pt}
 See the six-node certificate in the example note. The four lower cosine modes make the adjustment. They preserve
-the signs if $120d_1+432d_2+576d_3+256d_4\le1$, as in both
+the signs if $120d_1+432d_2+576d_3+256d_4\le1$, as in all three
 designs. Substitution in $C_5$ gives $512m_5=1+W$. Some error
 must be at least $m_5$, even for a nonlinear rule.
 \end{panel}
@@ -343,7 +343,7 @@ Use the signed masses on plate 3 with smaller moment differences.
 Each test below would force $512m_5>2$ if the indicated tolerances
 were allowed.
 \begin{fig}
-\node[right] at (.1,4.96) {nonzero absolute differences};
+\node[right] at (.1,4.96) {nonzero $|m_i|$ (half-gaps)};
 \node at (7.25,4.96) {$512m_5$};
 \node at (10.38,4.96) {required};
 \foreach \y/\a/\b/\c in {
@@ -357,7 +357,7 @@ were allowed.
  \node[blue] at (10.38,\y) {$\c$};}
 \end{fig}
 \captionline{The last two days need eleven bits each and cannot
-both stop there. Unlisted moment differences through order four vanish.}
+both stop there. Unlisted half-gaps through order four vanish.}
 \vspace{7pt}
 The allocation proof, section 2, starts with $m_2=1/352$. One mass changes sign.
 Dividing by the new total absolute mass $23/22$ gives $1/368$.
@@ -366,7 +366,7 @@ bits remain for day 100.
 \end{panel}\hfill
 \begin{panel}
 \sub{Hide the unused moment}{from the paper}
-At the five physical extrema set $m_0=0$ and $(m_2,m_3,m_4)=
+At the five physical extrema set total signed mass $m_0=0$ and $(m_2,m_3,m_4)=
 (d_2,-d_3,d_4)$. Choose $m_1$ to make $m_5=D$.
 \begin{fig}
 \draw[secondary] (.76,3.74)--(11.26,3.74);
@@ -375,7 +375,7 @@ At the five physical extrema set $m_0=0$ and $(m_2,m_3,m_4)=
  \fill[ink] (\x,3.74) circle (2.5pt);}
 \node[below] at (1,3.68) {$0$};
 \node[below] at (11,3.68) {$1$};
-\node at (6,3.06) {signs of the five masses};
+\node at (6,3.06) {node locations and signs};
 \draw[solidline,|-|] (1,1.68)--(11,1.68);
 \draw[highlight,line width=3pt] (2.544,1.68)--(6,1.68);
 \foreach \x/\lab in {1/{-1/32},6/0,11/{1/32}}\node[below] at (\x,1.47) {$\lab$};
@@ -384,7 +384,13 @@ At the five physical extrema set $m_0=0$ and $(m_2,m_3,m_4)=
 \captionline{Top, node positions. Bottom, the guaranteed tolerance
 for day 100 contains the entire red interval $[-.0216,0]$.}
 \vspace{7pt}
-The support identity gives $-.0216<m_1<0$. Interpolation gives
+Let $e_i$ be the elementary symmetric sums of the four positive
+nodes. The polynomial vanishing at all five nodes gives
+\[
+ m_5=e_1m_4-e_2m_3+e_3m_2-e_4m_1 .
+\]
+Since $e_4>0$, this fixes $m_1$. The proof bounds it between
+$-.0216$ and zero. Interpolation gives
 alternating masses, so their signs agree with $R$. Their integral
 against $R$ equals $A$, hence their absolute masses sum to one.
 The two populations force error $D$. Section 4 of the allocation proof gives the bounds and signs.
@@ -430,7 +436,7 @@ remaining competitor above $32.084$.
 \draw[solidline,|->] (4.125,3.67)--(.98,3.67);
 \node[blue,above] at (2.68,3.78) {chosen design};
 \draw[highlight,|->] (8.1,2.49)--(11.14,2.49);
-\node[red,above] at (9.28,2.61) {other triples};
+\node[red,above] at (9.28,2.61) {remaining triples};
 \end{fig}
 \captionline{The arrows show one-sided bounds in units of $1/8192$.
 The margin survives even the cheapest exchange.}

@@ -142,4 +142,13 @@ per customer and worst-case population error, with dates fixed.
 - Generated the README with visual_accordion.py. Checked idempotence.
   Firefox at 1120 and 390 pixels loaded the images and followed
   every thumbnail and return link with both initial fold states.
-- Await an unaided retelling. The landing page and title remain open.
+- The landing page and title remain open.
+
+- [[file:fable-guide.org][Unaided retelling and calibration]] led to revisions on plates
+  1, 3, 6 and 7. Identified the expected fraction and all three
+  passing sign checks. Labelled half-gaps, total signed mass and
+  node positions. Added the support polynomial equation and why
+  it determines the first moment. Restricted the comparison to
+  remaining triples. Rechecked the isolated build, all PNGs, label
+  audit, changed plates in color and grayscale and both Firefox
+  viewport sizes with both fold states. Public destination open.
