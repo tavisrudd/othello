@@ -224,7 +224,7 @@ flowchart LR
     sym5_fano_selmer -. same cycles .-> sym5_griffiths_tower
     sym5_griffiths_tower --> sym5_griffiths_density --> sym5_griffiths_exceptional --> sym5_griffiths_level3
     sym5_griffiths_exceptional --> sym5_griffiths_certificates
-    sym5_griffiths_level3 -. level-nine modular covers .-> projective_nine_signs
+    sym5_griffiths_exceptional -. signs on triples .-> projective_nine_signs
     sym5_griffiths_tower --> sym5_griffiths_all_depth
     sym5_griffiths_all_depth -. field degrees .-> optimal_selmer_fields
     sym5_fano_heights -. same pipeline .-> sym5_fano_second_fibre

@@ -592,6 +592,7 @@ def roads(active=None):
         [19, 20, 21, 17, 18, 23, 22, 15, 12, 14, 13, 19],
         [17, 16, 15],
         [17, 52],
+        [17, 53],
         [40, 41, 43, 44, 42, 45, 46, 47, 39, 40],
         [42, 48, 39],
         [30, 31, 32, 36, 33, 35, 37],
@@ -820,6 +821,7 @@ placement = {
     50: (-16, 5, ""),
     51: (14, 6, "Repair"),
     52: (14, 6, ""),
+    53: (14, 6, ""),
     0: (14, 5, "Ergodis"),
 }
 
@@ -868,7 +870,7 @@ def overview():
             y + 26,
             {
                 "AG": "Cubics and Hodge theory",
-                "AR": "Cycles on elliptic curves",
+                "AR": "Elliptic curves and division fields",
                 "ST": "Sample skewness",
                 "CL": "Clebsch and conference matrices",
                 "QI": "Gates and data repair",
@@ -1090,10 +1092,11 @@ def region(a, part, chunk):
     tx(42, 779, "‹  All regions", 23, "B", blue)
     link("papers", 42, 750, 187, 42)
     for i, items in enumerate(chunks):
-        x = 738 - 142 * (len(chunks) - i)
-        rect(x, 745, 132, 46, blue if part == i else white, blue, 1)
-        tx(x + 66, 775, interval(items), 20, "D", white if part == i else blue, "c")
-        link(chapter(a, i), x, 745, 132, 46)
+        tab = max(132, max(width(interval(row), "D", 20) for row in chunks) + 26)
+        x = 738 - (tab + 10) * (len(chunks) - i)
+        rect(x, 745, tab, 46, blue if part == i else white, blue, 1)
+        tx(x + tab / 2, 775, interval(items), 20, "D", white if part == i else blue, "c")
+        link(chapter(a, i), x, 745, tab, 46)
     q = next(i for i, item in enumerate(questions) if item["area"] == a)
     question = questions[q]
     if set(chunk).intersection(question["refs"]):
