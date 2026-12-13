@@ -3,75 +3,295 @@
     "area": "AG",
     "title": "Two extra variables",
     "question": "How many extra variables does it take to make a cubic threefold rational?",
-    "text": "For a smooth complex cubic threefold, one extra variable always falls short. We found a three-parameter family for which two suffice. We can then pass back and forth by rational formulas away from exceptional sets.",
     "refs": [
       "cubic_stabilization_m1__irrationality_after_one_stabilization",
       "cubic_stabilization_irrationality"
+    ],
+    "window": [
+      142,
+      128,
+      195
+    ],
+    "legs": [
+      [
+        265,
+        228,
+        250,
+        237
+      ]
+    ],
+    "stops": [
+      {
+        "id": "cubic_stabilization_m1__irrationality_after_one_stabilization",
+        "label": "One variable",
+        "side": "above",
+        "text": "Start with a smooth complex cubic threefold. Allow one more variable to vary freely. Even with that extra room we still cannot parametrize the result by rational formulas with a rational inverse."
+      },
+      {
+        "id": "cubic_stabilization_irrationality",
+        "label": "Two variables",
+        "side": "below",
+        "text": "Now let two variables vary freely. For a three-parameter family of these threefolds we can write rational maps in both directions, inverse away from exceptional sets. For every member of this family the answer is exactly two."
+      }
     ]
   },
   {
     "area": "AR",
     "title": "A double zero",
     "question": "What does a double zero of an L-function look like in geometry?",
-    "text": "The symmetric fifth power L-function of the elliptic curve 176c2 has a double zero at its centre. On the geometric side, two cycles built from families of lines supply a basis for a rank-two 7-adic Selmer lattice.",
     "refs": [
       "sym5_fano_selmer"
+    ],
+    "window": [
+      524,
+      82,
+      288
+    ],
+    "legs": [
+      [
+        631,
+        244,
+        598,
+        194
+      ]
+    ],
+    "stops": [
+      {
+        "id": "sym5_fano_selmer",
+        "label": "Two cycles",
+        "side": "below",
+        "text": "For the elliptic curve 176c2, the symmetric fifth power L-function has a double zero at the centre. Look at the lines on two cubic threefolds. They supply two cycles on the fifth power of the curve, a basis for a rank-two 7-adic Selmer lattice."
+      },
+      {
+        "id": "sym5_fano_heights",
+        "label": "First term",
+        "side": "right",
+        "text": "Can we see the size of the first nonzero term too? A draft compares it with the heights of those same cycles. After normalization the ratio agrees with 1/(2¹³ × 11³) to 44 digits. The power of two remains unexplained."
+      }
     ]
   },
   {
     "area": "FI",
     "title": "Matching masses",
     "question": "Does a sunset integral get simpler when two pairs of masses have the same total?",
-    "text": "Take masses 1, 2, 3 and 4. The pairs balance, yet the uncut integral in two dimensions still needs a homogeneous linear equation of order seven over rational functions. Change 3 to 2 and the order falls to six.",
     "refs": [
       "sunset_order"
+    ],
+    "window": [
+      724,
+      536,
+      302
+    ],
+    "legs": [
+      [
+        844,
+        617,
+        867,
+        640
+      ],
+      [
+        883,
+        694,
+        907,
+        711
+      ]
+    ],
+    "stops": [
+      {
+        "id": "sunset_order",
+        "label": "A balance",
+        "side": "above",
+        "text": "Working notes. Take masses 1, 2, 3 and 4. Although 1 + 4 = 2 + 3, the uncut integral in two dimensions still needs a homogeneous linear equation of order seven over rational functions. Change 3 to 2 and the order falls to six."
+      },
+      {
+        "id": "sunset_monodromy__sunset_monodromy",
+        "label": "Loops",
+        "side": "left",
+        "text": "Working notes. Now let momentum squared travel around a loop. Which transformations of the periods can occur? To see the difference between the two questions, take five positive masses with all subset sums distinct."
+      },
+      {
+        "id": "sunset_monodromy__sunset_congruence",
+        "label": "Membership",
+        "side": "below",
+        "text": "Working notes. For those five masses we can test membership in the integral monodromy group by reducing modulo 48. The equal sums we started with are outside this test’s hypotheses."
+      }
     ]
   },
   {
     "area": "ST",
     "title": "Near zero skewness",
     "question": "How often do six independent readings from the same normal distribution have skewness close to zero?",
-    "text": "For a small tolerance h, the chance that unadjusted sample skewness falls within h of zero is about 1.37820 times h. The density has a sharp corner whose exact height comes from a K3 surface.",
     "refs": [
       "skewness_distribution",
       "skewness_k3"
+    ],
+    "window": [
+      699,
+      374,
+      209
+    ],
+    "legs": [
+      [
+        836,
+        447,
+        811,
+        430
+      ]
+    ],
+    "stops": [
+      {
+        "id": "skewness_distribution",
+        "label": "The corner",
+        "side": "below",
+        "text": "Working notes. Centre the readings and scale the sample to unit length. At twenty balanced directions, three entries have one sign and three the other, all equal in magnitude. Skewness rises in two directions and falls in two. Together these saddles give the density a corner."
+      },
+      {
+        "id": "skewness_k3",
+        "label": "Its height",
+        "side": "above",
+        "text": "How high is the corner? Even samples far from the saddles contribute. An integral on a K3 surface gives the height, about 0.68910. For small positive h the chance of unadjusted skewness between −h and h is about 1.37820 times h."
+      }
     ]
   },
   {
     "area": "CL",
     "title": "Six resting places",
     "question": "Why do ten noisy oscillators linger at six spots along thirty paths of equal energy?",
-    "text": "In this network of attracting and repelling oscillators, the paths meet at six junctions. Near each junction the oscillators can wander farther at little energy cost. As noise weakens, equilibrium concentrates there.",
     "refs": [
       "conference_noise_metastability"
+    ],
+    "window": [
+      602,
+      364,
+      307
+    ],
+    "legs": [
+      [
+        722,
+        534,
+        802,
+        551
+      ]
+    ],
+    "stops": [
+      {
+        "id": "conference_noise_metastability",
+        "label": "Junctions",
+        "side": "above",
+        "text": "At each junction the oscillators can wander farther at little energy cost. As noise weakens, equilibrium concentrates there. Read one oscillator’s sign across the six favoured states. Three pluses and three minuses. Each of the ten splits occurs once."
+      },
+      {
+        "id": "skewness_distribution",
+        "label": "Saddles",
+        "side": "above",
+        "text": "Working notes. Where else do those splits occur? Centre six independent readings from one normal law and scale to unit length. The same splits, with both choices of sign, give twenty saddles at zero skewness. Here they explain a corner in a density. Only the labels carry over from the oscillators."
+      }
     ]
   },
   {
     "area": "FG",
     "title": "A hidden plane",
     "question": "Can we recover a whole projective plane by counting which bits light up together?",
-    "text": "Across the 364 lightest nonzero words of one binary code, each bit lights up equally often. Counting how often each pair lights up together recovers all 183 points, all 183 lines and the original conic.",
     "refs": [
       "q13_passant_code"
+    ],
+    "window": [
+      0,
+      356,
+      317
+    ],
+    "legs": [
+      [
+        100,
+        553,
+        60,
+        489
+      ]
+    ],
+    "stops": [
+      {
+        "id": "q13_passant_code",
+        "label": "Pair counts",
+        "side": "below",
+        "text": "In a binary code each bit lights up equally often among the 364 lightest nonzero words. Count how often each pair lights up together instead. The counts recover all 183 points and 183 lines of the plane over thirteen elements, even the original conic."
+      },
+      {
+        "id": "continuation_graph_rigidity",
+        "label": "Forbidden pairs",
+        "side": "above",
+        "text": "How far can we get with just a yes or no for each pair? Start afresh with four points forming a projective frame. Record which pairs of possible fifth points cannot extend it together. Over fields with at least nine elements this graph recovers the frame and the field."
+      }
     ]
   },
   {
     "area": "QI",
     "title": "Local quantum gates",
     "question": "How freely can four people change a shared quantum state by acting on their own particles?",
-    "text": "Give each person a three-level particle. If a product of local unitaries takes one absolutely maximally entangled stabilizer state to another, each person’s operation must be a Clifford gate.",
     "refs": [
       "ame_lu"
+    ],
+    "window": [
+      347,
+      569,
+      214
+    ],
+    "legs": [
+      [
+        481,
+        602,
+        422,
+        613
+      ]
+    ],
+    "stops": [
+      {
+        "id": "ame_lu",
+        "label": "A state",
+        "side": "below",
+        "text": "Give each person a three-level particle. Suppose a product of local unitaries takes one absolutely maximally entangled stabilizer state to another. Every person’s operation must belong to the Clifford group."
+      },
+      {
+        "id": "mds_css_transversal_groups",
+        "label": "A code",
+        "side": "below",
+        "text": "What can separate operations do to encoded information? We use this rigidity to rule out non-Clifford implementations for the MDS–CSS codes studied here. Over odd prime fields a count of independent coordinatewise products determines the logical group."
+      }
     ]
   },
   {
     "area": "E",
     "title": "The cheapest repair",
     "question": "Why would Ergodis keep a costlier way to repair one block of data?",
-    "text": "Two repairs can supply different combinations of symbols. A costlier choice in one block can save work elsewhere. Ergodis records the cheapest way to supply each combination, then joins the tables to reconstruct the cheapest overall repair.",
     "refs": [
       "ERG",
       "compositional_recovery"
+    ],
+    "window": [
+      50,
+      515,
+      391
+    ],
+    "legs": [
+      [
+        285,
+        665,
+        214,
+        634
+      ]
+    ],
+    "stops": [
+      {
+        "id": "compositional_recovery",
+        "label": "A block",
+        "side": "above",
+        "text": "A helper can supply a combination of symbols. The cheapest choice in one block may supply the wrong combination for the next. Keep the least cost for each combination and the costlier local choice survives."
+      },
+      {
+        "id": "ERG",
+        "label": "Ergodis",
+        "side": "below",
+        "text": "Now join the tables. Ergodis uses the paper’s composition laws to combine costs across layers of a code. Tracing back the choices that attain the minimum gives a cheapest repair of the whole code."
+      }
     ]
   }
 ]

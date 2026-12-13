@@ -1,164 +1,356 @@
 [
   {
     "title": "Ten splits of six",
-    "intro": "Split six labels into two triples and forget which half came first. The ten splits mark ten nodes on the Segre cubic.",
+    "intro": "Split six labels into two triples. There are ten ways to do it. Why do the same ten choices turn up in a sample of six measurements?",
     "stops": [
       {
         "id": "chordal_conference_reconstruction",
-        "text": "Assign +1 to one triple and −1 to the other and we land on a node of the Segre cubic, where reversing every sign gives the same projective point."
+        "label": "Nodes",
+        "side": "above",
+        "text": "Give one triple a plus sign and the other a minus. Reversing all six signs leaves the same point in projective space. The ten points are the nodes of the Segre cubic."
       },
       {
         "id": "conference_cut_spectra",
-        "text": "We cut a six-by-six conference matrix into two triples. All ten cuts have the same exchange spectrum of 1/5, 4/5 and 4/5."
+        "label": "Cuts",
+        "side": "above",
+        "text": "Use the same splits to cut a 6 × 6 conference matrix in half. Whichever three rows we take against the other three columns, the exchange spectrum is 1/5, 4/5, 4/5."
       },
       {
         "id": "conference_noise_metastability",
-        "text": "Read one oscillator across the six states favoured by noise and its signs give a three-against-three split, one distinct split per oscillator."
+        "label": "Signs",
+        "side": "above",
+        "text": "Now read the sign of one oscillator across the six states favoured by noise. Three pluses, three minuses. Each oscillator gives a different split. The motion needs a separate explanation."
       },
       {
         "id": "skewness_distribution",
-        "text": "For six normal readings the ten nodes lift to twenty saddles on the sample sphere, where the skewness density gets its corner at zero."
+        "label": "Saddles",
+        "side": "below",
+        "text": "Working notes. For six independent readings from one normal law, the cubic itself returns. Centre the sample and scale it to unit length. At zero skewness the ten nodes lift to twenty saddles that give the density a corner.",
+        "offset": [
+          0,
+          22
+        ]
       },
       {
         "id": "skewness_k3",
-        "text": "To measure the corner’s height we integrate over the whole zero level, where parametrizing the Segre cubic brings a quartic with five nodes into view."
+        "label": "K3",
+        "side": "above",
+        "text": "The saddles explain the change of slope. To find the height we need the whole zero level. Parametrizing the Segre cubic turns the calculation into an integral on a K3 surface."
       }
     ],
-    "bends": [
-      22,
-      15,
-      71,
-      -18
+    "window": [
+      351,
+      214,
+      580
+    ],
+    "legs": [
+      [
+        451,
+        451,
+        504,
+        502
+      ],
+      [
+        607,
+        486,
+        629,
+        460
+      ],
+      [
+        741,
+        457,
+        791,
+        549
+      ],
+      [
+        868,
+        450,
+        815,
+        407
+      ]
     ]
   },
   {
     "title": "Clebsch hexagon",
-    "intro": "Draw the fifteen chords of six points in the plane over eleven elements, then look where none of them went.",
+    "intro": "Draw fifteen chords. A conic appears among the points they miss. Keep the two sets of points apart as we follow the hexagon into quantum coding.",
     "stops": [
       {
         "id": "clebsch_rigidity__clebsch_rigidity",
-        "text": "The twelve points the chords miss fill a conic, enough to recover the Clebsch code up to rescaling and permutation."
+        "label": "Missing points",
+        "side": "right",
+        "text": "Join the six points of the Clebsch hexagon over the field of eleven elements. The twelve points its chords miss fill a conic. That conic determines the code up to rescaling and permutation."
       },
       {
         "id": "clebsch_rigidity__clebsch_rigidity_computational_companion",
-        "text": "Change the field and the pattern disappears, for only at field order eleven can a six-arc leave exactly a conic uncovered."
+        "label": "Other fields",
+        "side": "left",
+        "text": "Could the same thing happen in another finite plane? For six points with no three in line, the chords can miss precisely a conic only over the field of eleven elements."
       },
       {
         "id": "mds_css_transversal_groups",
-        "text": "In quantum coding we ask a different question. Do the six original points lie on a conic? For the Clebsch code they do not. This distinction restricts the transversal gates."
+        "label": "Gates",
+        "side": "right",
+        "text": "Return to the original six points. Do they themselves lie on a conic? They do not. In the quantum code this failure restricts which gates can act separately on the particles."
       }
     ],
-    "bends": [
-      -24,
-      24
+    "window": [
+      134,
+      296,
+      525
+    ],
+    "legs": [
+      [
+        321,
+        418,
+        312,
+        447
+      ],
+      [
+        340,
+        535,
+        420,
+        577
+      ]
     ]
   },
   {
     "title": "A matrix of signs",
-    "intro": "Look closely at the ties between nearest codewords and a matrix of signs emerges, its square five times the identity.",
+    "intro": "Can the ambiguities in decoding tell us how to couple six oscillators? In both problems the signs form a matrix whose square is five times the identity.",
     "stops": [
       {
         "id": "clebsch_rigidity__clebsch_rigidity",
-        "text": "The pattern of ties recovers the six-by-six conference matrix up to switching signs at individual vertices and reversing all signs together."
+        "label": "Ties",
+        "side": "above",
+        "text": "When several codewords are equally close, keep track of the ties. For the Clebsch code they recover a 6 × 6 conference matrix up to switching signs at vertices and reversing all signs."
       },
       {
         "id": "clebsch_passages",
-        "text": "Multiply the three signs around each triangle and switching drops out, leaving the coefficients of a cubic that also admits a Pfaffian formula."
+        "label": "Triangles",
+        "side": "below",
+        "text": "Multiply the three signs around a triangle. Switching at a vertex changes two factors, so the product survives. These products supply the coefficients of the conference cubic."
       },
       {
         "id": "conference_cut_spectra",
-        "text": "Among nontrivial symmetric conference matrices only those of order six have the same exchange spectrum across every balanced cut."
+        "label": "Cuts",
+        "side": "above",
+        "text": "Instead of triangles, take two triples and keep the signs between them. Among symmetric conference matrices of order greater than two, only order six gives the same exchange spectrum for every balanced cut."
       },
       {
         "id": "conference_noise_metastability",
-        "text": "The same matrix couples six oscillators up to switching and relabelling, while the ten-oscillator system uses a larger relative whose square is nine times the identity."
+        "label": "Coupling",
+        "side": "above",
+        "text": "Let the signs prescribe attraction and repulsion. The six oscillators use the same matrix up to switching and relabelling. For ten oscillators a larger relative takes its place. Its square is nine times the identity."
       }
     ],
-    "bends": [
-      -12,
-      16,
-      20
+    "window": [
+      272,
+      253,
+      480
+    ],
+    "legs": [
+      [
+        384,
+        457,
+        425,
+        469
+      ],
+      [
+        518,
+        486,
+        531,
+        500
+      ],
+      [
+        610,
+        479,
+        629,
+        443
+      ]
     ]
   },
   {
     "title": "Icosahedral cubic pencil",
-    "intro": "The Segre cubic and the conference cubic span a pencil. Two members are singular along entire quartic curves.",
+    "intro": "Mix the Segre cubic with the conference cubic in varying proportions. Follow this family from its two chordal members to the smooth ones.",
     "stops": [
       {
         "id": "chordal_conference_reconstruction",
-        "text": "Project onto either eigenspace of the conference matrix and the six icosahedral axes give a frame determinant for one of the two chordal cubics."
+        "label": "Two cubics",
+        "side": "left",
+        "text": "Project the six coordinate vectors onto each eigenspace of the conference matrix. In each we see the six icosahedral axes. The two frame determinants give the two chordal cubics, each singular along a quartic curve."
       },
       {
         "id": "clebsch_cubic_phase",
-        "text": "Over the field of eleven elements, restricting the quantum gate’s logical cubic to the five-dimensional A₅ component picks out a chordal member."
+        "label": "A gate",
+        "side": "left",
+        "text": "One of those cubics turns up in a quantum gate. Over the field of eleven elements, restrict its logical cubic to the five-dimensional component for the icosahedral group. A chordal member remains.",
+        "offset": [
+          -3,
+          12
+        ]
       },
       {
         "id": "icosahedral_cubic_pencil",
-        "text": "Each smooth member has three equivariant Pfaffian presentations, and the kernel of an elliptic 3-isogeny explains how Galois acts on the three."
+        "label": "Forms",
+        "side": "below",
+        "text": "Come back to the smooth members in characteristic zero. Each has three equivariant Pfaffian presentations. The kernel of an elliptic 3-isogeny controls how Galois permutes them.",
+        "offset": [
+          -18,
+          0
+        ]
       },
       {
         "id": "cubic_gluing_resolvent",
-        "text": "On that same pencil a second elliptic question arises. How does Galois permute the three nonzero points of order two on the elliptic norm axis?"
+        "label": "Order two",
+        "side": "above",
+        "text": "On that same pencil another triple appears. This time we follow the three nonzero points of order two on an associated elliptic curve. Their permutations account for three of five ways of gluing."
       }
     ],
-    "bends": [
-      38,
-      75,
-      14
+    "window": [
+      223,
+      210,
+      526
+    ],
+    "legs": [
+      [
+        387,
+        424,
+        376,
+        510
+      ],
+      [
+        590,
+        605,
+        676,
+        387
+      ],
+      [
+        532,
+        329,
+        519,
+        314
+      ]
     ]
   },
   {
     "title": "Elliptic curve 176c2",
-    "intro": "Two cubic threefolds lead to one elliptic curve. Follow their families of lines into arithmetic on its fifth power.",
+    "intro": "Two cubic threefolds lead to one elliptic curve. We can measure the cycles their lines give us, or follow a cycle up a tower of curves.",
     "stops": [
       {
         "id": "cubic_gluing_resolvent",
-        "text": "Each smooth member of our pencil has an elliptic curve attached to it. The formula for its j-invariant leads us to a pair of curves related by a 3-isogeny."
+        "label": "The pencil",
+        "side": "below",
+        "text": "On the icosahedral pencil, each smooth cubic has an elliptic curve attached to it. Compare the formulas for the j-invariant in the two papers. After a change of parameter we recognize one of two curves linked by a 3-isogeny.",
+        "offset": [
+          -26,
+          11
+        ]
       },
       {
         "id": "sym5_fano_selmer",
-        "text": "The two surfaces parametrizing lines give cycles on the fifth power of 176c2 whose classes form a basis of the 7-adic symmetric-fifth Selmer lattice."
+        "label": "Two cycles",
+        "side": "left",
+        "text": "Pick two cubics whose intermediate Jacobians are isogenous to the fifth power of 176c2. Their families of lines give two cycles there, a basis for the 7-adic symmetric-fifth Selmer lattice."
       },
       {
         "id": "sym5_fano_heights",
-        "text": "The height calculation compares those cycles with the second derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. The factor 2¹³ remains a puzzle."
+        "label": "Heights",
+        "side": "above",
+        "text": "How large are those cycles? A draft compares their heights with the second derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. Why the factor 2¹³?",
+        "offset": [
+          68,
+          0
+        ]
       },
       {
         "id": "sym5_griffiths_tower",
-        "text": "We carry a Fano cycle up a tower of 3-isogenies. At each positive depth n divisible by three, its conjugates span 3ⁿ dimensions in the Griffiths group."
+        "label": "A tower",
+        "side": "below",
+        "text": "Leave that question open and return to the two cycles. Carry a Fano cycle up a tower of 3-isogenies. At each positive depth n divisible by three, its conjugates span 3ⁿ dimensions in the Griffiths group."
       }
     ],
-    "bends": [
-      30,
-      21,
-      -56
+    "window": [
+      402,
+      61,
+      450
+    ],
+    "legs": [
+      [
+        548,
+        354,
+        663,
+        328
+      ],
+      [
+        704,
+        193,
+        647,
+        191
+      ],
+      [
+        701,
+        97,
+        792,
+        178
+      ]
     ]
   },
   {
     "title": "Returning branches",
-    "intro": "Follow a function around a singularity and count the independent branches that return. The method travels from sample skewness to Feynman integrals.",
+    "intro": "Follow a function around a singularity. How many independent branches come back? At an ordinary point a linear homogeneous equation of order three has room for at most three.",
     "stops": [
       {
         "id": "skewness_distribution",
-        "text": "For six normal readings the full system has four independent branches, but keeping only the skewness density leaves three and forces a third-order equation."
+        "label": "Density",
+        "side": "above",
+        "text": "Working notes. For six independent readings from one normal law the system has four independent branches. Keep just the skewness density and one disappears. Three remain, forcing an equation of order three."
       },
       {
         "id": "sunset_order",
-        "text": "For the two-dimensional sunset integral, differences between branches span the closed periods of dimension d, and the integral itself brings the count to d + 1."
+        "label": "Integral",
+        "side": "left",
+        "text": "Working notes. Try the same count on the two-dimensional sunset integral. Differences of branches span the closed periods. If those have dimension d, the integral itself brings the least homogeneous order to d + 1."
       },
       {
         "id": "sunset_monodromy__sunset_monodromy",
-        "text": "For five masses with distinct subset sums, we carry a shrinking sphere around loops in the mass coordinates. Its translates span a lattice of index 192 in middle homology modulo torsion."
+        "label": "Lattice",
+        "side": "left",
+        "text": "Working notes. Which transformations can a loop produce? Using the closed order and the geometry of the periods, the monodromy paper studies the integral lattice generated by translates of a shrinking sphere.",
+        "offset": [
+          0,
+          12
+        ]
       },
       {
         "id": "sunset_monodromy__sunset_congruence",
-        "text": "For five masses with distinct subset sums, that lattice helps turn membership in the integral monodromy group into a test modulo 48."
+        "label": "Level 48",
+        "side": "below",
+        "text": "Working notes. For five positive masses with distinct subset sums, that lattice calculation helps answer a membership question. To decide whether a transformation belongs to the monodromy group, it suffices to check it modulo 48."
       }
     ],
-    "bends": [
-      26,
-      20,
-      -12
+    "window": [
+      657,
+      404,
+      457
+    ],
+    "legs": [
+      [
+        782,
+        519,
+        790,
+        576
+      ],
+      [
+        846,
+        646,
+        852,
+        646
+      ],
+      [
+        893,
+        679,
+        913,
+        697
+      ]
     ]
   }
 ]

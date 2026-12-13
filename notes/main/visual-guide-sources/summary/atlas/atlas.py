@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 from collections import Counter
 from math import atan2, cos, degrees, hypot, pi, sin
 from pathlib import Path
@@ -37,12 +38,16 @@ gh = "https://github.com/tavisrudd/"
 home = gh + "math-papers-summary"
 url = {"ERG": gh + "ergodis"}
 name = {"ERG": "Ergodis"}
+inventory = tomllib.loads((repo / "papers/repositories.toml").read_text())
+repositories = {r["name"] for r in inventory["repository"]}
 abstracts = (pub / "ABSTRACTS.md").read_text()
 counts = Counter(r for r, f in PDF.findall(abstracts))
 for section in re.split(r"(?m)^####? ", abstracts)[1:]:
     r, f = PDF.findall(section)[0]
     k = node_id(r, f, counts)
-    url[k] = gh + r + "/blob/main/" + f
+    # Both editions resolve manuscript IDs here, even when siblings share a repository.
+    assert r in repositories, r
+    url[k] = gh + r
     name[k] = section.splitlines()[0].removesuffix(" *(companion)*")
 sites = {}
 for line in (here / "sites.txt").read_text().splitlines():
@@ -181,7 +186,9 @@ def paragraph(x, y, s, length, z=22, lead=26, f="T", c=ink):
     return y
 
 
+# Preserve site identities up to the point where an external annotation is emitted.
 hotspots = {}
+paper_links = {}
 viewport = None
 # Origin and width of each regional detail, in coordinates of the whole map.
 windows = {
@@ -208,6 +215,9 @@ def link(to, x, y, w, h):
         w, h = w * magnification, h * magnification
         assert 41.99 <= x and x + w <= 42.01 + mw and 174.99 <= y and y + h <= 175.01 + mh, (page, to, x, y)
     box = (x * scale, (H - y - h) * scale, (x + w) * scale, (H - y) * scale)
+    if to in sites:
+        paper_links.setdefault(sequence[g.getPageNumber()-1], []).append(to)
+        to = url[to]
     if to.startswith("https:"):
         g.linkURL(to, box, relative=0, thickness=0)
     else:
@@ -798,27 +808,19 @@ placement = {
 }
 
 
-def marker(k, shade=None, txt=None, *, named=False):
+def marker(k):
     a, n, x, y, _abbr = sites[k]
-    c = shade or areas[a][1]
-    town(x, y, a, 1 if txt else 0.87)
+    town(x, y, a, 0.87)
     dx, dy, t = placement[int(n)]
-    if not named and n != "00":
+    if n != "00":
         t = ""
-    if not txt:
-        l = "l" if dx > 0 else "r"
-        nx = x + dx
-        caption(nx, y + dy, n if n != "00" else "E", 16, c, l, "B")
-        if t:
-            caption(nx + (21 if dx > 0 else -21), y + dy, t, 16, ink, l)
-    else:
-        dot(x + 13, y - 14, 11, c, land, 1)
-        tx(x + 13, y - 9, txt, 15, "B", white, "c")
-    if txt:
-        link(url[k], 42 + x - 15, 175 + y - 26, 41, 41)
-    else:
-        span = 34 + (width(t, "I", 16) + 3 if t else 0)
-        link(url[k], 42 + x - (15 if dx > 0 else span), 175 + y - 16, span + 15, 30)
+    align = "l" if dx > 0 else "r"
+    nx = x + dx
+    caption(nx, y + dy, n if n != "00" else "E", 16, areas[a][1], align, "B")
+    if t:
+        caption(nx + (21 if dx > 0 else -21), y + dy, t, 16, ink, align)
+    span = 34 + (width(t, "I", 16) + 3 if t else 0)
+    link(k, 42 + x - (15 if dx > 0 else span), 175 + y - 16, span + 15, 30)
 
 
 def overview():
@@ -826,7 +828,7 @@ def overview():
     g.addOutlineEntry("Papers", "papers")
     base(
         "Our map of mathematics",
-        "Choose a numbered site to read the paper, or follow a subject into its neighbourhood.",
+        "Choose a numbered site for its GitHub repository, or follow a subject into its neighbourhood.",
         0,
     )
     roads()
@@ -1006,7 +1008,7 @@ subjects = {
 }
 
 
-def entries(rows, start, *, left=798, bottom=1027, max_size=26):
+def entries(rows, start, *, left=798, bottom=1027, max_size=26, journey=False):
     """Fit complete titles and a short result, without truncation."""
     span = 1558 - left - 52
     for size in range(max_size, 18, -1):
@@ -1031,11 +1033,18 @@ def entries(rows, start, *, left=798, bottom=1027, max_size=26):
             label,
             19,
             "D",
-            red if label.isalpha() and label != "E" else areas[sites[k][0]][1],
+            red if journey else areas[sites[k][0]][1],
         )
         after = paragraph(left + 52, baseline, name[k], span, size, lead, "B", blue)
         paragraph(left + 52, after + 5, text, span, detail, detail * 1.16)
-        link(url[k], left, y, 1558 - left, height + gap - 1)
+        indent = 52 if journey else 0
+        if journey:
+            area, n, *_ = sites[k]
+            part = next(i for i, chunk in enumerate(groups(area)) if k in chunk)
+            tx(left + 1, baseline + 27, "E" if k == "ERG" else n, 18, "D", blue)
+            link(k, left, y, 47, baseline + 6 - y)
+            link(chapter(area, part), left, baseline + 6, 47, 31)
+        link(k, left + indent, y, 1558 - left - indent, height + gap - 1)
         y += height + gap
     assert y <= bottom + 0.1
 
@@ -1052,7 +1061,7 @@ def region(a, part, chunk):
     g.addOutlineEntry(title + ("  /  " + interval(chunk) if len(chunks) > 1 else ""), dest, 1)
     base(
         title,
-        "Choose a landmark or a title to open the paper."
+        "Choose a landmark or a title to visit the paper’s GitHub repository."
         if a != "E"
         else "Open the windmill to visit the Ergodis repository.",
         0,
@@ -1089,7 +1098,7 @@ def region(a, part, chunk):
             ),
         }[a]
         assert nums[cited] in chunk
-        target = url[nums[cited]]
+        target = nums[cited]
     line([(42, 830), (738, 830)], pale, 1)
     tx(42, 874, "A QUESTION FROM  /  " + cited, 18, "D", c)
     y = paragraph(42, 921, prompt, 692, 28, 33, "I", blue)
@@ -1100,104 +1109,125 @@ def region(a, part, chunk):
     bottom(1 + sequence.index(dest))
 
 
-def trail(i, r):
-    dest = "r" + str(i)
+# The order is a reading path. Only the cited refs answer a regional question.
+journeys = {
+    prefix + str(i): item
+    for prefix, items in (("r", routes), ("q", questions))
+    for i, item in enumerate(items)
+}
+for item in journeys.values():
+    ids = [stop["id"] for stop in item["stops"]]
+    assert len(set(ids)) == len(ids) == len(item["legs"]) + 1 >= 2
+    assert set(item.get("refs", [])) <= set(ids) <= sites.keys()
+
+
+def itinerary(item):
+    """One continuous cubic path through the actual sites, with tangent arrows."""
+    active = [stop["id"] for stop in item["stops"]]
+    zoom = viewport[2]
+    # Leave the rivers legible. Omit the dotted roads on this reading scale.
+    for k, s in sites.items():
+        if k not in active:
+            town(*xy(k), s[0], 0.56 / zoom, True)
+    path = g.beginPath()
+    x, y = xy(active[0])
+    path.moveTo(x, -y)
+    arrows = []
+    for leg, next_id in zip(item["legs"], active[1:], strict=True):
+        a, b, c, d = leg
+        u, v = xy(next_id)
+        path.curveTo(a, -b, c, -d, u, -v)
+        # Cubic midpoint and tangent at t=1/2.
+        mx, my = (x + 3 * a + 3 * c + u) / 8, (y + 3 * b + 3 * d + v) / 8
+        dx, dy = c + u - x - a, d + v - y - b
+        length = hypot(dx, dy) * zoom
+        dx, dy = dx / length, dy / length
+        arrows.append(
+            [
+                (mx + 13 * dx, my + 13 * dy),
+                (mx - 10 * dx - 10 * dy, my - 10 * dy + 10 * dx),
+                (mx - 5 * dx, my - 5 * dy),
+                (mx - 10 * dx + 10 * dy, my - 10 * dy - 10 * dx),
+            ]
+        )
+        x, y = u, v
+    paint(path, white, 11 / zoom, None)
+    for head in arrows:
+        line(head, white, 5 / zoom, white)
+    paint(path, red, 5 / zoom, None)
+    for head in arrows:
+        line(head, red, 1 / zoom, red)
+
+    # Constant printed type and town sizes, independent of the selected window.
+    for j, stop in enumerate(item["stops"]):
+        k, label, side = stop["id"], stop["label"], stop["side"]
+        x, y = xy(k)
+        g.saveState()
+        g.translate(x, -y)
+        g.scale(1 / zoom, 1 / zoom)
+        dot(0, 0, 24, land, white, 3)
+        town(0, 0, sites[k][0], 1.38)
+        w = width(label, "B", 25) + 45
+        left, mid = {
+            "left": (-w - 30, 0),
+            "right": (30, 0),
+            "above": (-w / 2, -51),
+            "below": (-w / 2, 51),
+        }[side]
+        dx, dy = stop.get("offset", (0, 0))
+        left, mid = left + dx, mid + dy
+        dot(left + 17, mid, 17, red, white, 2)
+        tx(left + 17, mid + 7, chr(65 + j), 21, "D", white, "c")
+        caption(left + 42, mid + 8, label, 25, ink, "l", "B")
+        g.restoreState()
+        for l, t, w, h in [(-26, -26, 52, 52), (left, mid - 19, w, 38)]:
+            link(k, 42 + x + l / zoom, 175 + y + t / zoom, w / zoom, h / zoom)
+
+
+def journey(i, item, prefix):
+    dest = prefix + str(i)
+    question = prefix == "q"
     g.bookmarkPage(dest)
-    g.addOutlineEntry(r["title"], dest)
+    g.addOutlineEntry(item["title"], dest)
     base(
-        r["title"],
-        "Follow the red trail from A. Each letter opens a paper.",
-        1,
+        item["title"],
+        "Start at A. Titles and towns open GitHub repositories. Numbers beside titles lead to the paper summaries.",
+        2 if question else 1,
+        window=item["window"],
         map_width=720,
         map_height=560,
     )
-    stops = r["stops"]
-    active = [a["id"] for a in stops]
-    muted(active)
-    fieldlinks()
-    assert len(r["bends"]) == len(active) - 1
-    for k, j, t in zip(active, active[1:], r["bends"]):
-        x, y = xy(k)
-        u, v = xy(j)
-        d = hypot(u - x, v - y)
-        a = x + (u - x) * 0.33 - (v - y) / d * t, y + (v - y) * 0.33 + (u - x) / d * t
-        b = u - (u - x) * 0.33 - (v - y) / d * t, v - (v - y) * 0.33 + (u - x) / d * t
-        curve((x, y), a, b, (u, v), land, 6)
-        curve((x, y), a, b, (u, v), red, 3, [6, 6])
-    fieldnames()
-    for j, k in enumerate(active):
-        marker(k, red, chr(65 + j))
+    itinerary(item)
     side()
-    rail(routes, i, "r", "CHOOSE A TRAIL", 42, 720, 755)
-    paragraph(42, 905, r["intro"], 720, 26, 31, "I")
-    entries([(chr(65 + j), stop["id"], stop["text"]) for j, stop in enumerate(stops)], 175)
-    bottom(1 + sequence.index(dest))
-
-
-question_labels = [
-    (312, 191, "Stabilization"),
-    (724, 255, "Double zero"),
-    (858, 627, "Equal masses"),
-    (805, 520, "Skewness"),
-    (616, 490, "Six states"),
-    (112, 574, "Hidden plane"),
-    (367, 641, "Local gates"),
-    (92, 745, "Repair costs"),
-]
-
-
-def puzzle(i, q):
-    dest = "q" + str(i)
-    g.bookmarkPage(dest)
-    g.addOutlineEntry(q["title"], dest)
-    base(
-        q["title"],
-        "Choose a numbered question. Each answer links to the work behind it.",
-        2,
-        map_width=850,
-        map_height=660,
-    )
-    muted([other["refs"][0] for other in questions])
-    fieldnames(q["area"])
-    for j, other in enumerate(questions):
-        a = other["area"]
-        x, y = xy(other["refs"][0])
-        c = red if i == j else blue
-        if j == i:
-            dot(x, y, 24, land, c, 1.2)
-        town(x, y, a, 1.15)
-        dot(x + 17, y - 17, 13, c, land, 1)
-        tx(x + 17, y - 12, str(j + 1).zfill(2), 14, "D", white, "c")
-        link("q" + str(j), 42 + x - 23, 175 + y - 32, 56, 55)
-        u, v, label = question_labels[j]
-        caption(u, v, label, 19, c, "l", "B" if i == j else "I")
-        link("q" + str(j), 42 + u, 175 + v - 17, width(label, "B", 19), 23)
-    side()
-    rail(questions, i, "q", "CHOOSE A QUESTION", 42, 850, 859)
-    tx(42, 1010, "More in this region", 22, "B", blue)
-    link("field" + q["area"], 42, 982, 247, 42)
-    j = (i + 1) % len(questions)
-    tx(892, 1010, "Next   /   " + questions[j]["title"] + "  ›", 22, "B", blue, "r")
-    link("q" + str(j), 460, 982, 432, 42)
-    tx(943, 201, subjects.get(sites[q["refs"][0]][1], areas[q["area"]][0]), 23, "B", red)
-    y = paragraph(943, 266, q["question"], 615, 35, 39) + 22
-    y = paragraph(943, y, q["text"], 615, 26, 31) + 34
-    entries(
-        [(sites[k][1] if k != "ERG" else "E", k, headlines[sites[k][1]]) for k in q["refs"]],
-        y,
-        left=943,
-        max_size=23,
-    )
+    items = questions if question else routes
+    start = 175
+    if question:
+        start = paragraph(798, 210, item["question"], 760, 35, 39) + 5
+        a = item["area"]
+        tx(42, 799, "‹  " + areas[a][0], 23, "B", blue)
+        link("field" + a, 42, 760, 320, 54)
+        j = (i + 1) % len(items)
+        tx(762, 799, "Next   /   " + items[j]["title"] + "  ›", 22, "B", blue, "r")
+        link("q" + str(j), 363, 760, 399, 54)
+    else:
+        end = paragraph(42, 785, item["intro"], 720, 26, 31, "I")
+        assert end <= 913, (dest, end)
+    rail(items, i, prefix, "QUESTIONS" if question else "OBJECTS", 42, 720, 918)
+    stops = item["stops"]
+    rows = [(chr(65 + j), stop["id"], stop["text"]) for j, stop in enumerate(stops)]
+    entries(rows, start, journey=True, max_size=28 if question else 26)
     bottom(1 + sequence.index(dest))
 
 
 def build(target):
     global g, R
     hotspots.clear()
+    paper_links.clear()
     R = Random(176)
-    g = Canvas(str(target), pagesize=landscape(A4), invariant=1, pageCompression=1)
+    g = Canvas(str(target), pagesize=landscape(A4), invariant=1, pageCompression=1, lang="en")
     g.setTitle("Our map of mathematics")
     g.setAuthor("Tavis Rudd")
+    g.setSubject("A field guide to the papers, mathematical objects and questions")
     g.beginForm("world", 0, -854, 1100, 0)
     g.setLineJoin(1)
     g.setLineCap(1)
@@ -1208,21 +1238,21 @@ def build(target):
         for part, chunk in enumerate(groups(a)):
             region(a, part, chunk)
     for i, r in enumerate(routes):
-        trail(i, r)
+        journey(i, r, "r")
     for i, q in enumerate(questions):
-        puzzle(i, q)
+        journey(i, q, "q")
     g.save()
     verify(target)
 
 
 def verify(pdf_path):
-    titles = {url[k]: name[k] for k in sites}
+    destinations_by_site = set(url.values())
     with pikepdf.open(pdf_path) as doc:
         assert len(doc.pages) == len(sequence)
         pages = {p.objgen: i for i, p in enumerate(doc.pages)}
         for page, key in zip(doc.pages, sequence, strict=True):
             destinations = set()
-            external = set()
+            external = []
             for a in page.Annots:
                 left, bottom, right, top = a.Rect
                 assert 0 <= left < right <= page.MediaBox[2] and 0 <= bottom < top <= page.MediaBox[3]
@@ -1230,13 +1260,21 @@ def verify(pdf_path):
                     destinations.add(sequence[pages[a.Dest[0].objgen]])
                 else:
                     dest = str(a.A.URI)
-                    assert dest in titles or dest in (home, home + "/blob/main/ABSTRACTS.md")
-                    external.add(dest)
+                    assert dest in destinations_by_site or dest in (home, home + "/blob/main/ABSTRACTS.md")
+                    external.append(dest)
+            assert external == [url[k] for k in paper_links[key]] + [home], key
             assert {"papers", "r0", "q0"} <= destinations
             if key == "papers":
-                assert external == set(titles) | {home}
+                assert set(external) == destinations_by_site | {home}
                 assert {"field" + a for a in areas} <= destinations
             boxes = hotspots[key]
+            if key == "papers" or key.startswith("field"):
+                expected = sites.keys() if key == "papers" else keys(key.split("-")[0][5:])
+                assert [to for to, *_ in boxes if to in sites] == list(expected)
+            if key in journeys:
+                stops = [stop["id"] for stop in journeys[key]["stops"]]
+                assert [to for to, *_ in boxes] == [k for k in stops for _ in range(2)]
+                assert Counter(paper_links[key]) == Counter({k: 4 for k in stops})
             for i, (target, x, y, w, h) in enumerate(boxes):
                 for other, u, v, r, s in boxes[i + 1 :]:
                     if target != other and min(x + w, u + r) > max(x, u) and min(y + h, v + s) > max(y, v):
@@ -1288,7 +1326,12 @@ def export(root):
         doc.pages[-1].Contents = doc.make_stream(prefix + world + b" Q Q")
         doc.save(layers)
         for key in views:
-            png(layers, sequence.index(key) + 1, art / key, (42, 175, 1100, 854))
+            number = sequence.index(key) + 1
+            if key in journeys:
+                # Crop the finished print window, keeping labels sharp at mobile scale.
+                png(target, number, art / key, (42, 175, 720, 560))
+            else:
+                png(layers, number, art / key, (42, 175, 1100, 854))
         png(layers, len(sequence) + 1, art / "world", (42, 175, 1100, 854))
     papers = {
         k: {
@@ -1305,14 +1348,18 @@ def export(root):
         a: {"label": areas[a][0], "color": areas[a][1], "members": keys(a), "window": windows[a]}
         for a in order
     }
-    by_url = {u: k for k, u in url.items()}
-    links = {
-        key: [[by_url.get(to, to), *box] for to, *box in values]
-        for key, values in hotspots.items()
-        if key in views
-    }
-    assert set(links) == set(views)
+    links = {key: hotspots[key] for key in views}
+    # The journey crops use their own viewport. Keep the same 1100 × 854
+    # fractional link grid as the world map, independent of raster resolution.
+    for key, item in journeys.items():
+        x0, y0, span = item["window"]
+        sx, sy = 1100 / span, 854 / (span * 560 / 720)
+        links[key] = [
+            [k, round((x - x0) * sx, 2), round((y - y0) * sy, 2), round(w * sx, 2), round(h * sy, 2)]
+            for k, x, y, w, h in hotspots[key]
+        ]
     assert all(to in papers or to in links for values in links.values() for to, *box in values)
+    assert {k for k, *_ in links["papers"] if k in papers} == papers.keys()
     meta = {
         "home": home,
         "fields": fields,
