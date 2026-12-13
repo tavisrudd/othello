@@ -1,0 +1,131 @@
+#+title: C1501 · Astra referee report on inverse.org
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6f0db48280
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+I reviewed inverse.org at 6c43bdc01 with upper.org and uniform.org
+as prerequisites. For m = n+3 observations the note gives an exact
+finite inverse for padded squared lengths and the noise spectrum.
+Its key step is to certify a local loss of distinct roots at every
+positive physical t. This makes a single data-dependent determinant
+work for every number of active paths.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6e7ea9b6ce
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+The result separates the cost of generating candidates from the
+number of extra moments needed to certify uniqueness. In particular,
+one can retain the same candidate list when more moments arrive.
+The quadratic bound counts candidates and bounds the degree of one
+eliminant. It leaves open uniqueness from this prefix above seven,
+attainability of the bound and the conditioning of reconstruction.
+I make no literature or priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6def501fe9
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+1. Subtracting the even noise term from the log coefficients in
+   upper.org gives precisely the displayed exponent, including the
+   positive formal sign of the correction with denominator b_{2l}.
+   Differentiating j times in q gives (-1)^j H_{m-j} for H_m.
+   At a physical point H_d is the signed product of the positive
+   lengths squared, or 1 for d = 0. The multiplicity is exact even
+   at collisions. For a positive shift u the degree-m coefficient
+   has the nonzero summand (-u)^m/m! and no cancellation. This
+   proves the largest-root rule without any real-root assumption
+   on the rest of F.
+
+2. After rescaling, the even moment of index 2j has coefficient
+   (-1)^j times the ratio in uniform.org (5) with l = j+1.
+   A signed base contributes v times the real part of the power
+   with Y scaled by sqrt(v). Applying the bound before passing to
+   the subsequence limit is legitimate for this fixed finite form.
+   The error 3/5 leaves a strict alternating margin 2/5. The open
+   arcs lie in one half-turn, so their directions are distinct.
+   The Rolle argument also covers the last step from a quadratic
+   to a linear form. If infinity is a root, the affine derivative
+   is then a nonzero constant and the homogeneous derivative is a
+   nonzero multiple of Y. Repeated directions cause no exception.
+
+3. The coefficient b_l/(2 b_{2l}) equals (-1)^l a_l/a_{2l}.
+   In the convolution H_i multiplies the moment of index d-i
+   or d+1-i, respectively, with a minus sign. These are exactly
+   the evaluations on Q and ZQ. Since m-d is at least three,
+   persistence would force both H_{d+2} and H_{d+3} to vanish,
+   including when d = n. Both q derivatives are zero there.
+   This contradicts the nonzero linear form. For d = 0 already
+   V(1) = 2 suffices.
+
+4. Newton's recursion retains the weight bound also beyond index m.
+   Summing (i+permutation(i))/2 gives h(h-1)/2. The last nonzero
+   determinant at a specialization is the squared Vandermonde
+   times the multiplicity product, nonzero even over the complex
+   numbers. The largest polynomial index therefore measures the
+   maximum distinct count. At any real point attaining it, each
+   root disk keeps precisely one distinct root. The derivative
+   of order e-1 has a simple root there, so the real implicit
+   branch is indeed the persistent root. This justifies applying
+   the obstruction even if the ordinary discriminant is identically
+   zero. A constant selected determinant yields no positive candidates.
+
+5. The trace inequality implies the optional pruning bound and
+   ensures both reconstructed eigenvalues are nonnegative. Checking
+   the monic path polynomial with multiplicities handles zero
+   padding. Every physical input survives, and replay through the
+   supplied finite prefix certifies every survivor by the triangular
+   log transform. Rational data allow exact tests over successive
+   real algebraic extensions. The auxiliary scale alpha is never
+   required numerically. The uniqueness statements follow from the
+   respective prefix results in upper.org and uniform.org.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6c0106cc2a
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+The separation of the local splitting argument from the global
+root count works well. The warning about an identically vanishing
+discriminant explains why the algorithm selects its index from data.
+The dependencies are clear for a reader with the two companion notes.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6b60334072
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+None. I found no missing stratum or unsupported inference.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e6a004d9636
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+- Spell out that t = 0 covers arbitrary isotropic noise, including
+  zero. This helps distinguish the special candidate from s = 0.
+- In the scaling paragraph, explicitly point to applying the
+  bound at finite scales before taking the limit as in uniform.org.
+  This avoids a possible reading that a limiting enumeration of
+  correction bases is assumed.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ed0-ba68-76ee-957e-4e69d5376a48
+:ADDED: [2026-12-13 Sun 02:51]
+:END:
+
+Accept as a technical result. The proof supplies the advertised
+bound and a complete exact filtering procedure under the stated
+model. The two suggestions are optional clarifications.
