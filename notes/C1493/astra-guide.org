@@ -1,0 +1,160 @@
+#+title: C1493 · Astra · Independent visual referee report
+#+date: 2026-12-13
+
+* Unaided reading
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c4b83166551
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+I read the cover and eight rendered plates of visual_proof/scans.pdf at
+2e6ca56ec before consulting the proof records. PDF SHA-256
+91393ec86b880d3983083eb7ab3c88d3d7ffdc8729ff56f6f77672cc08f6b3e8.
+This section records that first reading.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c4ac3aaecbb
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+The third local scan can imply certain readiness, even though the scans
+alone cannot distinguish that queue from one that never releases. The
+decisive freedom is the number of hidden stages inside the queue. A
+calculation that chooses a different row at every time is legitimate for
+one record because the time can be stored in the state. Restrict storage
+and those apparent freedoms disappear. The guide also gives a test for
+when a known model can forget its internal states altogether.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c49210c68f2
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+I infer a reader comfortable with conditional probability, finite Markov
+chains and matrix multiplication, with some familiarity with convexity.
+The parcel is synthetic. The comparison changes what a worst-case screen
+would do. It cannot diagnose an actual parcel. The most useful general
+lesson is why optimizing separately for each word can be exact even with
+time-homogeneous transitions. The linear cost of hitting a late slot is
+specific to the irreversible constant-rate example.
+
+** Correctness and exposition by plate
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c48083221fb
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+1. I can multiply three state-independent rates to get 1/1000. Arrival
+   in G lasts one slot. A release too early spoils readiness. The graph
+   licenses many release rules and leaves the threshold question open.
+2. I can sum event-specific rows by destination block. Two point starts
+   in one block have identical input, so the likelihood times the
+   posterior must coincide, with zero mass handled separately. Moving P
+   through the product proves sufficiency. Moving the blue quarter
+   between G and F defeats either marginal check, even with identical
+   word laws. I see a sufficient posterior reset condition only.
+3. Moving 1/20 inside 1/5 changes the conditional answer by 1/4.
+   Pairing matching rows keeps at least (1−η)^t joint mass together.
+   On a record, divide the shared mass by the larger likelihood to
+   lower-bound normalized overlap. The step uses the elementary identity
+   TV = 1 minus overlap. I can reconstruct it from the definition.
+4. I can pool rows weighted by prefix mass and filter the flow by the next
+   label. Conversely, putting each normalized row at its own phase and
+   routing to the next phase realizes the flows. The repeated first column
+   explains why t layers suffice. Free routing, independent choices,
+   convex sets and a single fixed word matter. The pictured 6/4 split
+   is one example. The highlighted path alone cannot recover those weights.
+5. Conditional answers are directions of positive-mass terminal vectors.
+   I can check 1/4 and 2/3 and undo normalization by dividing desired
+   weights by vertex masses. The full interval conclusion uses standard
+   facts about bounded polytopes and their linear images. A zero vertex
+   contributes nothing, and an impossible word has no answer.
+6. I can follow the signs backward and actions forward. Releasing last
+   gives +1/2000. Never releasing gives −1/2000. The positive likelihood
+   and plate 5 give the whole interval. The general recursion bounds the
+   centered objective by telescoping, with plate 4 realizing equality.
+   Avoiding an optional word can yield zero without meeting the threshold.
+7. Conditional on all local scans the constant rate cancels. A single
+   queue state gives v²(1−v), peaking at 4/27. Three stages can wait,
+   wait, release. A repeated state would allow early release on a shorter
+   positive path, followed by forced expiry. This excludes certainty
+   with two states. It leaves their best probability undetermined.
+8. Each cut counts the same success. After dropping occupancy factors,
+   each state contributes at most one across distinct remaining lifetimes.
+   Hence p_t ≤ m/t. With three states, chances at 2, 5 and 8 give masses
+   1/3, 2/9 and 4/27. The general lap construction and printed logarithm
+   inequality give the order m/t for m ≤ t. The precise intermediate
+   optimum remains open in this account.
+
+** Organization and major comments
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c470b2bc3f6
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+The strongest visual transitions are the moving quarter, reuse of layer
+zero, and the final change from column sums to row sums. I found no
+fatal error. The most consequential ambiguity is the scope of plate 2.
+The guide makes joint recovery precise and illustrates a posterior reset.
+I could not infer a complete posterior-only criterion from it. If that
+criterion is a headline, the reader needs the missing converse or an
+explicit statement of the imported result. No panel identifies any
+theorem from the research note as an external input.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c4660fc9cf7
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+- Plate 3 would be easier to audit with m ≥ max(p,q)−d_t beside the bars.
+- Plate 4 could say whether the two drawings share numerical data.
+  The right drawing shows only one route, so I supplied the other edges.
+- Plate 6 has leftward arrows for the backward computation. Their action
+  names describe forward moves. Keep the helpful reading instruction.
+- Plate 8 could explicitly return to scan three. Two states give an
+  upper bound 2/3, insufficient by itself to settle the strict 1/2 screen.
+
+** Editorial recommendation from the guide alone
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c45fb63be08
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+Minor revision as a private explanatory guide. The main construction
+and its limitation can be retold and checked. Preserve the worked
+threshold and last two plates. Check headline coverage before representing
+the guide as a synopsis of the entire research note.
+
+* Calibration after recording the reading
+:PROPERTIES:
+:ID: org:01a26ebf-c46f-7497-ad34-6c44e3c39903
+:ADDED: [2026-12-13 Sun 02:33]
+:END:
+I compared the reading to proof.org (Contracts through A tight
+hidden-memory obstruction), memory.org (A bounded-memory comparison)
+and the synthetic setup in example.org. No prior review was used.
+
+1. Plates 1, 6 and 7 preserve the example's state-independent rate,
+   expiry rule, strict decision and conditional one-state maximum.
+   The guide answers the cover question by exhibiting certainty and
+   its opposite under the same observed record. The additional
+   two-state threshold question above is optional and outside that aim.
+2. Plate 2 agrees with Exact output tests and the ε = 1/4 construction
+   in A sharp limit to pathwise accuracy. The record explicitly gives
+   an iff for posterior alone. On true possible inputs, for each event
+   either the within-block rows agree or all nonzero rows across all
+   blocks are proportional. Detecting impossibility also requires
+   within-block agreement on zero status. The guide's narrower reset
+   sentence is true. For coverage of the three contracts I would add
+   the eventwise dichotomy as a separately labelled result from
+   proof.org, Posterior alone. The likelihood-only span test and
+   parameter extensions can stay in the record.
+3. Plate 3 uses the correct larger denominator and example. Plates
+   4–6 match Exact enclosure and Backward threshold test, including
+   freedom to route, positive-mass normalization and the zero tie.
+   The geometry on plate 5 is a separate example, as labelled.
+   No need to import the lexicographic equality test for this screen.
+4. Plate 8 matches both bounds in memory.org. The disjoint times
+   belong to one first-exit law per state. That is where homogeneity
+   does work a second time. An explicit reminder beside the row sum
+   would make the link to the previous plate especially clear.
+
+I retain the minor-revision recommendation. No mathematical blocker
+emerged. The principal editorial decision is how fully to state the
+posterior-only contract within a guide focused on hidden memory.
