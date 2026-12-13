@@ -1,0 +1,90 @@
+#+title: balanced-trace-decoding · local export
+#+date: 2026-12-13
+
+* Scope and review
+:PROPERTIES:
+:ID: org:01a27149-4147-7028-9967-f53e9ff59ffd
+:ADDED: [2026-12-13 Sun 14:22]
+:END:
+
+Carry forward the [[file:../C1504/brief.org][approved scope]], [[file:../C1515/2026-12-13-sources.org][attribution limits]] and
+[[file:../C1515/2026-12-13-review.org][C1515 cold reviews, revisions and guide replay]] at 284b4bcb9.
+The ten-label example separates three guarantees. The uniform
+fraction permits zero arbitrary bad readings here. The clean
+35-bit list accepts every word. The full 252 readings allow
+nine errors by twenty disjoint votes per coefficient. There is no
+minimality claim for that last list or priority claim.
+
+Removing the disclosure input recovers the exact master at
+=988f8b6114da6755679b03b00546730af6f2d852=. All six inputs match.
+Compared disclosure.tex byte for byte with skewness-k3 and both
+the README and manuscript versions word for word with the
+sym5-griffiths-density README before export. Checked metadata,
+author, citation, license and drafting terms. Adding the disclosure
+changes page breaks. Poppler reordered the superscript s in 2^s
+on page 8 during text extraction. The TeX is unchanged and
+MuPDF extracted identical mathematical text through the end of
+the proof after whitespace normalization.
+
+The guide at =8283c8f8dbb8cc6ee0a6d6a69bb4511bb08eb9d8= supplied
+the cover and thirteen plates. Replaced private labels with public
+cover and subject text and the intended repository link. Checked
+numbering, page count, metadata and all fourteen link annotations,
+inspected RGB and grayscale renders and compared plate interiors
+with the reviewed PDF. The accordion generator and checker passed.
+At 1120 and 390 pixels Firefox loaded every image and followed
+all thirteen thumbnail and return links from both fold states.
+
+* Export evidence
+:PROPERTIES:
+:ID: org:01a27149-4147-7028-9967-f53dd2f87789
+:ADDED: [2026-12-13 Sun 14:22]
+:END:
+
+Package 72d3f2e0e and immutable registry and catalogue source
+=4dc10122a2f6eb2cf2b55f8f9a599744defab455=. The public allowlist
+of 35 files comprises .zenodo.json, LICENSE, README.md, Makefile,
+flake.nix, flake.lock, main.pdf and the TeX files main, disclosure,
+observable, clean, matchings, protection, checks and trace-refs.
+Under visual_proof include Makefile, matchings.pdf, the TeX files
+matchings, basis, checks and extension and the fourteen 180 dpi
+pages from pages/page-01.png through pages/page-14.png.
+The exporter adds .gitignore, PROVENANCE.md and export-manifest.json.
+No private records, formal build or verification manifest.
+
+Ran export-paper-repos.py plan and audit with that source and
+repository balanced-trace-decoding. Zero findings. Materialized
+=~/src/math-papers/balanced-trace-decoding= and compared each
+of the 35 files with the authority. The exporter verified all
+38 files before and after clean replay. Both trees passed
+=make check= and =make -C visual_proof check= with byte identity
+for the nine-page paper, fourteen-page guide and fourteen PNGs.
+Compared both committed PDFs directly between the two revisions.
+
+- Mirror =21802227f087eb25f5d016e64a53ef1e39475ef9= is the direct target of local lightweight unsigned tag =v0.1.0=. Clean before and after replay.
+- Content SHA-256 =49f7f9774b9f7d975595ea2ecaf4052c0c848d6ee2c05ba5464c143122e21992=.
+- main.pdf SHA-256 =9c3c4153bb287c8047b503f1de6d13e398b82e08127027864eb2b51c6e101414=.
+- visual_proof/matchings.pdf SHA-256 =e5e71171bd1dcdf8bab6c286375f85c8ed857de0d3b813405ed19cd0accaeb32=.
+
+* Portfolio and destination
+:PROPERTIES:
+:ID: org:01a27149-4147-7028-9967-f53ce1a43148
+:ADDED: [2026-12-13 Sun 14:22]
+:END:
+
+The coding result appears under Finite Geometry, Arcs, and
+Reed–Solomon Codes. check_summary.py refresh and read-only checks
+passed for 62 manuscripts, 58 repositories and nine areas.
+Rendered the diagram in Firefox and checked the new entry.
+The clean local math-papers-summary mirror at
+=021365f7dbf9f94ab25b78d6e621f6ab48a4114b= matches papers/summary
+byte for byte outside Git metadata.
+
+On 13 December the intended repository at
+https://github.com/tavisrudd/balanced-trace-decoding returned
+HTTP 404. Its public links await repository creation and verification.
+The independent Zenodo records API lookup with size 5 and
+=q=metadata.related_identifiers.identifier:*balanced-trace-decoding*=
+returned HTTP 200 and zero hits. No concept DOI badge.
+Checked the local SSH-form origin without opening SSH. No push,
+remote release or DOI registration. Those steps remain with Tavis.
