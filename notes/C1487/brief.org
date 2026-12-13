@@ -118,7 +118,7 @@ containing this file. Locators in order are Identity and audience
 calibrations (fourth). Baseline PDF is inapplicable before drafting.
 The remaining boxes are pending author approval, manuscript assembly
 and separate review. The [[file:guide.org::#checks][private guide checks]] cover c854aa6f0.
-The visual review box awaits an independent retell. A cold read of a
+See [[file:guide.org::#retell][private visual disposition]] for the independent retell and recheck. A cold read of a
 future assembled manuscript remains separate.
 
 ** Before drafting or substantial revision
@@ -165,7 +165,7 @@ future assembled manuscript remains separate.
 - [ ] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route

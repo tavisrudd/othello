@@ -224,7 +224,7 @@ $(a+1)(b+1)>a+b+1$. Thus some product optimum uses intervals.
 \end{panel}\hfill
 \begin{panel}
 \sub{Round the product, keep the error exact}{local argument}
-For $0<\eta\le1$ set $\gamma=1+\eta/(2n)$.
+For rational $0<\eta\le1$ set $\gamma=1+\eta/(2n)$.
 Charge an interval of length $a$ the least integer $c_a$ with
 $\gamma^{c_a}\ge a+1$. Add charges to approximate multiplication.
 \begin{fig}
@@ -289,9 +289,10 @@ rank $\lfloor n/2\rfloor$ once, bounding $q$ by the size of that rank.
 \end{panel}\hfill
 \begin{panel}
 \sub{Choose the algorithm by size}{from the paper}
-Section A bounds the middle rank as a fraction of $D$. For independent
-uniform counts, replacing each by a fair binomial with the same range
-can only increase the central probability. Hence
+Section A studies the unweighted sum of independent uniform counts.
+Replacing each count in turn by a fair binomial on its range can only
+increase the central probability. For odd $n$, use both middle ranks,
+then halve by symmetry. Thus
 \[
  \frac qD\le 2^{-n}\binom n{\lfloor n/2\rfloor}\le\frac1{\sqrt{n+1}}.
 \]
@@ -373,8 +374,7 @@ by $(p+1,-p)$ in either direction. Set
  \node[below] at (2,-.21) {run $\step$};
 \end{scope}}
 \end{fig}
-\captionline{\argumentlabel{exact example}\quad Ratios $3/2$ and $4/3$
-give runs three and four. Steps only.}
+\captionline{\argumentlabel{exact example}\quad The arrows show differences between count vectors for ratios $3/2$ and $4/3$. Only the steps matter here.}
 \skipline
 Section B forces a feasible fit with $H\le K_0$ to have two means near $p,p+1$ with sizes $m\pm d$, $|d|\le50k$. If their ratio differs from $(p+1)/p$, Section B forces its reduced
 form $b/c$ to have $b\ge p+2$. The mass equation fixes $ci+bj$,
