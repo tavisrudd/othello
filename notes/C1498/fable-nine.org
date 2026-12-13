@@ -1,0 +1,129 @@
+#+title: C1498 · Fable referee report on the nine-state example
+#+date: 2026-12-13
+
+* Cold reading and inferred scope
+:PROPERTIES:
+:ID: org:01a26ea2-be4d-74c0-a1e2-5fafaadf2edc
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+At cb19a2369 I read sharp.org §2 with opus.org A and proof.org B–C,
+using the displayed coefficient formulas in proof.org A for controls.
+I infer a reader familiar with digit automata who wants to know what
+the dimension bound means for a particular arithmetic sequence.
+The theorem gives two linear coordinates over ℤ/8 and nine deterministic
+output states for S_m. The mechanism is a short block expansion followed
+by reachability and separation. Words run from low to high bits, permit
+arbitrary final zeros and include the empty word. The example concerns
+residues of the five-sample coefficient, with no claim about analytic
+approximation, runtime optimality or other input conventions.
+
+* Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a26ea2-be4d-74c0-a1e2-5fae42acc2bc
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+The note attains the general block bound by arranging full rank at
+every cut of a single family of words. The even construction repeats
+a half and the odd one recovers the missing symbol by subtraction.
+Disjoint nonempty supports on the smaller side suffice even at p=2.
+The construction permits arbitrary admissible block weights. Attainment
+for Laurent constant terms remains outside its scope. For r=3 and p=2
+the bound is four. The five-sample example shows how an actual constant
+term can admit linear compression while retaining nine distinct
+continuation functions. This is a useful illustration for readers who
+might treat a coordinate count as a state count.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ea2-be4d-74c0-a1e2-5fadbf317f26
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+For S_m the Newton support in the unit box contains the signed basis
+vectors. The cut argument in B therefore applies, including digits
+zero. At precision eight the connected blocks have length at most
+three. The displayed binomial sum gives residues 1,4,6,0,2,0,0,0.
+Removing proper first blocks gives weights 1,4,2,4 on 0,1,01,001.
+Every remaining weight vanishes, since longer final-zero blocks are
+excluded and every proper decomposition of a word with two or more
+ones has weight divisible by eight at these lengths.
+
+A run of h zeros from (x,0) produces second coordinate
+2x(2^h−1), so a following one contributes the factor 4,6,2 for
+h=0, h=1, h≥2 respectively. This agrees with summing the permitted
+blocks ending at that one. Arbitrary final zeros preserve x. In the
+crossing matrix the second row is twice the first, and subtracting
+twice the first column from the second leaves the factor 2. C counts
+this torsion generator correctly. Independently, the Hankel minor
+with prefixes ε,0 and suffixes ε,1 has rows (1,4),(1,6). Its
+determinant 2 is nonzero over the ring, impossible for an outer
+product in one coordinate. The displayed matrices supply the upper
+bound.
+
+Here is my full check of the deterministic transitions. Each witness
+is itself in reading order. The output is the first entry of its row.
+
+#+begin_example
+word    row     on 0    on 1
+ε       (1,0)   (1,2)   (4,0)
+0       (1,2)   (1,6)   (6,0)
+00      (1,6)   (1,6)   (2,0)
+1       (4,0)   (4,0)   (0,0)
+01      (6,0)   (6,4)   (0,0)
+010     (6,4)   (6,4)   (4,0)
+001     (2,0)   (2,4)   (0,0)
+0010    (2,4)   (2,4)   (4,0)
+11      (0,0)   (0,0)   (0,0)
+#+end_example
+
+The output pair on continuations ε and 1 is (x,4x+y), which
+recovers the row by subtraction. Thus the lower bound applies to
+every deterministic machine with output on states. In particular
+prefixes representing the same index can have different futures.
+
+The controls at 0,2,6,10 give 1,6,0,4. Reversing 0101 gives 1010
+with output zero. The isolated bit at position 1000 gives 2,
+adding 2 gives 6·2 ≡ 4 and adding 3 instead forces zero. Each
+factor is even and a pair survives precisely when both factors
+have valuation one. The comparison recurrence at m=2 gives
+8·30=66·4−24. Its pivot stays even, so this comparison requires
+integer arithmetic. The recurrence is ancillary and I have not
+audited its source. The two refusal controls are correct since
+β_4(4) has valuation 2−4=−2 and μ_1(5)=72/(8·24)=3/8.
+
+* Exposition, organization and recommendation
+:PROPERTIES:
+:ID: org:01a26ea2-be4d-74c0-a1e2-5fac95249193
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+The progression from worst-case linear size through the deterministic
+embedding to the exact example is effective. The grouped row list
+and short distinguishing words carry the proof economically.
+
+Major comments. None.
+
+Minor comment. If the example is excerpted, retain the padding and
+output conventions next to it. The determinant check above is an
+optional shortcut for readers who have skipped the Smith argument.
+
+Accept the example as written. The two independent lower bounds
+and matching realizations settle both minima in the stipulated model.
+This recommendation covers the mathematical section reviewed here.
+
+* Separate calibration against the proposed brief
+:PROPERTIES:
+:ID: org:01a26ea2-be4d-74c0-a1e2-5fabe73605e4
+:ADDED: [2026-12-13 Sun 02:01]
+:END:
+
+The inferred result and limits agree with brief.org, Decision and
+reader. I support keeping this as a separate arithmetic demonstration.
+Proof B supplies the block order and zero convention requested in
+Calibration passages. No mathematical remedy is required. If the
+editor extracts the example, verify its reading convention by the
+0101 reversal control and distinguish 0 from 00 by appending 1.
+The review establishes neither workload demand nor publication
+priority. The brief is a proposal and this is a private result review.
