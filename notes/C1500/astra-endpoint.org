@@ -1,0 +1,115 @@
+#+title: C1500 · Astra referee report on the endpoint charge
+#+date: 2026-12-13
+
+Independent read of endpoint.org at 3a182b99d, with proof.org
+(U, V1) and variable.org (W1–W3). I checked the application of
+the stated upper construction. I did not audit its construction
+or assess priority.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c7761123aebe
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+A deterministic adaptive sampler must request at least
+(R+1/8)P log(2)/π² readings of precision ≥P/64 on the reference
+branch. This count survives arbitrarily many cheaper readings
+on any terminating branch of that form. The proof combines a
+bounded analytic taper with a finite product vanishing at the
+counted settings. A second argument combines the count with W3
+to give a positive quadratic term in the total charge alongside
+the leading and logarithmic terms.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c775c04001b8
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+The count is the substantive advance over an endpoint bound for
+all queries. A cheap query could otherwise pay the same share
+of that count as an exact one. Formula (7) detects the extra
+cost especially well for R=o(P), when O(N) is smaller than P².
+It leaves the leading endpoint coefficient open. The proof uses
+unrestricted positive measures and adversarial relative errors.
+It gives no bound for a prescribed mass or a stochastic oracle.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c77407e1ae72
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+1. The branch is legitimate by V1 with H=1. If b>ε, the proposed
+   q exists and q/b<1. Each H has real part at least 1−q/b
+   even on the punctured imaginary axis. For fixed w>0 the
+   indentation and outer circle in the V1 integral contribute
+   O(radius) and O(1/radius), respectively. The resulting density
+   lies between (1±q/b)/(π√x) in the sense of the two respective
+   bounds. Its transform is finite and strictly positive at 1.
+2. On cheap settings the perturbation is bounded by q inside
+   and by exp(−a) outside. Since 1+2^{p_j}≤2^{1+γP}, dividing
+   by the smaller possible true value gives the required relative
+   tolerance. Expensive readings coincide exactly. The finite
+   reference path therefore reproduces itself for both laws.
+   The relative minimax error at the maximizer is q, as required.
+3. Each omitted half-line in V1 pays for its corresponding edge
+   strip. For u≤2 the left tail is at least 4/e>π²/8, and for
+   u>2 the strip-to-tail ratio is at most √e/[2(1−1/e)]<8.
+   Reflection covers the other end even at R=1. The taper costs
+   at most 5a≤15L/128, leaving 17L/128 beyond RL. This verifies
+   the claimed L/8 with slack. Logarithmic singularities at the
+   finitely many zeros are integrable, including repetitions.
+4. W1 and W3 apply on this same finite branch. In the small
+   surplus case x=d/(r+1)≥√P, the global inequality (2) gives
+   the stated extra bits within a constant. Its bounded-x case
+   covers the possibility √P<16. In the other case P/d is
+   bounded since N≥128 log(2)/π² and d≥N−1. The remaining
+   (1−γ)rP therefore suffices. The baseline and endpoint terms
+   together contribute at least
+   NP+γP L/(8π²)−(1−γ)P before the extra bits. This checks c
+   and excludes double counting. In U take the ceiling of
+   P+log₂(2C_{1/P}). The extra count times O(P) costs
+   O(NP/R+N)=O(P²+N), uniformly in the asserted range.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c77348a6588b
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+The separation of the analytic construction, integration and
+accounting makes clear which parts use the variable precision
+theorem. In particular the explanation of normalization by b
+shows why a bound on exterior settings has to be proved separately.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c772f789a86d
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+None. Both inequalities follow with the stated quantifiers.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c77131f94adc
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+For ease of independent reading, E3 could explicitly cite (2) of
+variable.org. Its bounded-x clause matters at the lower end of P.
+In E1, use the absolute difference of the target values in the
+last comparison, since G may be negative at a maximizer.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ece-f9e0-7057-b2e9-c7702ba0509f
+:ADDED: [2026-12-13 Sun 02:49]
+:END:
+
+Accept as a private proof supplement. The count has independent
+content, the two lower bounds combine without spending the same
+bits twice, and the stated allowances accurately describe the
+precision of the conclusion. The two wording suggestions are optional.
