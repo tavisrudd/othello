@@ -58,10 +58,11 @@ The earlier cards retain the proofs, examples, briefs and reviews.
 
 1. [[file:../C1509/index.org][C1509]] · [[file:../C1509/brief.org][attention-subset-cost]]. Can a cache safely discard
    evidence before the last clue arrives? Combine [[file:../C1494/index.org][C1494]] and [[file:../C1505/index.org][C1505]].
-   Run [[file:../C1506/index.org][C1506 comparison]] and [[file:../C1507/index.org][C1507 proof review]] before fixing the claims.
+   Finish [[file:../C1506/index.org][C1506 comparison]] and apply [[file:../C1507/2026-12-13-decisions.org][C1507 proof decisions]].
    [[file:../C1508/index.org][C1508 arithmetic]] gates the retrieval example alone.
 2. [[file:../C1510/index.org][C1510]] · [[file:../C1492/brief.org::*Revised recommendation · reconstruction as a separate question][ordered-reconstruction]]. Which missing signs can change
    the answer? Follow [[file:../C1492/brief.org::*Updated lead after the cost proof][the cost proof]] through the continuous worst case.
+   Also test [[file:../C1516/astra-transfer.org::*Major comment][the lost common setting]] in an AI sampler.
 3. [[file:../C1511/index.org][C1511]] · [[file:../C1501/brief.org][radial-moment-inversion]]. Could an extra signal path
    be hiding in the noise? Show why five readings agree and the sixth
    distinguishes two fits. State which sharpness claims are proved.
@@ -69,6 +70,8 @@ The earlier cards retain the proofs, examples, briefs and reviews.
    a damaged block? Fix the access model before comparing guarantees.
 5. [[file:../C1513/index.org][C1513]] · [[file:../C1500/brief.org::*Revised proposal after the finite theorem · 13 December][stieltjes-precision]] (working alias). When is a
    more precise reading worth paying for? Test the two-site example.
+   Try [[file:../C1516/opportunities.org::*3. Predict an attention intervention from aggregate replies][the attention lift]] after C1510. Move this paper up only if
+   a real user receives aggregates without access to individual odds.
 6. [[file:../C1514/index.org][C1514]] · [[file:../C1503/brief.org][surviving-block-loss]]. Can the data survive a whole
    rack failing? Price the rack once and exhibit the failed cheaper plan.
 7. [[file:../C1515/index.org][C1515]] · [[file:../C1504/brief.org][balanced-trace-decoding]]. What can readings of half
@@ -76,11 +79,11 @@ The earlier cards retain the proofs, examples, briefs and reviews.
 
 The first three have decisions the reader can make before the proof.
 For the remaining four, establish the access, cost and failure assumptions
-before selling a comparison. [[file:../C1516/index.org][C1516 · Astra xhigh]] tests this order against
+before selling a comparison. [[file:../C1516/opportunities.org][C1516 · Astra xhigh]] retained the first two after checking
 [[file:../recent-advances-in-math.org][recent advances]]. Reconsider on a concrete new result or application.
 Advance the next independent brief if a comparison stalls. Keep every
 paper behind its own charter, proof, editorial and release gates.
-[[file:../C1517/index.org][C1517]] separately scouts algorithms from third-party results alone.
+[[file:../C1517/algorithms.org][C1517]] ranks three independent designs from third-party results.
 [[file:../C1518/index.org][C1518]] tests representation convergence and knowledge distillation.
 Opus can run Ergodis [[file:~/src/ergodis-private/notes/C1672/index.org][C1672]] in parallel. No speed claim follows from a theorem.
 

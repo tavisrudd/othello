@@ -13,7 +13,8 @@ One target, no manuscript baseline PDF. Evidence at aad28b757 plus
 [[file:../C1508/precision.org][dd39c57f8]] and [[file:../C1508/rare.org][56741dccc]]. Confirm the final charter, split and public
 claims with Tavis. This record supersedes the two proposed openings.
 
-Write for approximation and streaming algorithms researchers who know
+Target a theoretical computer science journal. Write for
+approximation and streaming algorithms researchers who know
 convex combinations and worst-case error. A systems reader will ask
 why five slots for the answer do not suffice to compute it. Count
 eligible originals after each arrival. Side information is free and
@@ -60,18 +61,22 @@ the assembled revision remain essential.
 :ADDED: [2026-12-13 Sun 07:38]
 :END:
 
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+At fdb0ed170, see Editorial decision and reader for identity,
+Argument and placement for the theorem chain, placements and
+provisional passage decisions. The venue class follows C1505.
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
 - [ ] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.

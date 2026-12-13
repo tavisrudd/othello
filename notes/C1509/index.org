@@ -27,7 +27,7 @@
 
 Before a final clue arrives, which original tokens must an attention summary keep?
 
-[[file:../C1494/brief.org::*Revised proposal · attention-subset-cost][Editorial brief]] · [[file:../C1494/index.org][C1494 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
+[[file:brief.org][Editorial brief]] · [[file:../C1494/brief.org::*Revised proposal · attention-subset-cost][Prior proposal]] · [[file:../C1494/index.org][C1494 evidence and reviews]] · [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
 
 [[file:../main/sequence.org][Main sequence]] · [[file:../C1480/index.org][C1480 release coordination]].
 
