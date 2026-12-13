@@ -184,14 +184,14 @@ The reader imports V1–V2, E1 and U, as the README specifies.
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
   No manuscript or baseline prose growth. Checked private README and guide at f6340d60b.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-  Rendered checks above. Independent guide retelling pending.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  Rendered checks above and below. Astra retelling at 37f99af33.
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
-  Technical findings resolved at f3bcf8f81. Guide retelling remains separate.
+  Technical findings resolved at f3bcf8f81. Guide changes verified at a1a18da45.
 - [ ] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
@@ -200,3 +200,37 @@ The reader imports V1–V2, E1 and U, as the README specifies.
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
   No export, mandatory blocks, mirror commit or tag for this private research card.
+
+* Independent guide retelling and disposition
+:PROPERTIES:
+:ID: org:01a26ed9-7ca0-755f-a5ee-d37b6293cb4f
+:ADDED: [2026-12-13 Sun 03:01]
+:END:
+
+[[file:astra-guide.org][Astra, 37f99af33]], read the PDF at f6340d60b first and recovered the
+intended audience, conditional role of U and V1–V2, weighted reversal,
+projected rank and two charges. This agrees with [[file:guide.org][the supplemental plan]].
+The reviewer accepted the private lower-bound guide with four minor
+comments. I implemented all four in a1a18da45.
+
+1. Plate 9 now gives both the reading count and common precision for
+   U at δ=1/P. Multiplication recovers H+O(N+P²), answering the
+   cover question to the accuracy of E3. This leaves the exact best
+   allocation open.
+2. Plates 3, 5 and 6 distinguish the test-angle dependent matrix T,
+   the fresh d-row version used for the determinant, and the return
+   to 4n+1 rows for the high projection.
+3. Plates 5, 6 and 8 state 1≤h≤n at reservation, r<h before pairing
+   and the full range when the geometric mean supplies it.
+4. Plate 9 states the masking effect of O(N) when R≥P, since then
+   P²≤π²N/log 2. The estimate remains two-sided with absolute constants.
+
+Reran update and isolated byte check, metadata and private footer
+checks, all 18 argument labels, accordion idempotence, relative links
+and Firefox jumps both ways from both fold states at 1120 and 390 px.
+Reinspected plates 3, 5, 6, 8 and 9 in colour and grayscale. Other
+PNGs are unchanged. Approximate alphabetic prose tokens with commands,
+formulae and figure bodies excluded rose from 1742 to 1752. Final PDF
+SHA-256 =def995052a25f7ba6a23226672de809d7cea689ba53dcfe91786f4fceba91b52=.
+No outstanding guide issue or changed mathematical claim. The review
+does not constitute approval for a paper or release.

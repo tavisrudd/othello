@@ -58,4 +58,5 @@ checkable example for Ergodis C1684. Require independent review.
 - [[file:variable.org][Adaptive choices of bits]] · [[file:astra-variable.org][Astra review]].
 - [[file:endpoint.org][The endpoint charge]] · [[file:astra-endpoint.org][Astra review]].
 - [[file:brief.org][Proposed editorial brief]] · [[file:guide.org][Supplemental visual plan]] · [[file:README.md][Private reader route]] · [[file:visual_proof/precision.pdf][Nine-plate guide]].
+- [[file:astra-guide.org][Independent guide retelling]] · [[file:2026-12-13-disposition.org::*Independent guide retelling and disposition][Changes and final validation]].
 - [[file:2026-12-13-disposition.org][Technical dispositions, scope, guide QA, checklist and mystery ledger]].
