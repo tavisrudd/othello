@@ -1,0 +1,84 @@
+#+title: C1490 · Private plan for a visual guide
+#+date: 2026-12-13
+
+For the exact-counting reader in the [[file:brief.org][proposed charter]], with a receiver
+example for an applied reader. Use [[file:proof.org][the private verification]] at beeaa3e53
+and [[file:opus.org][the two eight-path lists]] at f27d6d822. How can two receivers agree
+on mean power yet differ at one target? Remember that fixing the size
+of every witness aligns the stationary phases. The strongest conclusion
+is exact counting hardness, even at exponentially small relative error
+from uniform weights in the even family. No experimental detectability
+or speed claim.
+
+* Candidate sequence
+:PROPERTIES:
+:ID: org:01a26e64-0ae3-76bc-8760-db21d5751fb6
+:ADDED: [2026-12-13 Sun 00:52]
+:END:
+
+- Cover. Show P across the top and a reflected copy of Q below, with
+  integer ticks at 1 through 8. Ask which pairs would restore the
+  target power if Q were replaced by P. Use the two actual sums and
+  sums of squares from the example, without revealing the count.
+- 1. Hold b=4096 fixed. Pair the two lists against the same tick marks
+  for the offset magnitudes. Matching ticks mean a pair of raw entries
+  adds to 2b. Show four vertical joins versus none. A single entry is
+  too short and three are too long. Why is this the relevant sum?
+  License from A–B and the quarter check in the example.
+- 2. Start with eight directed segments. Reverse a chosen pair and
+  subtract its mass twice. Resultant length 1/2 gives power 1/4.
+  Show the angular derivative as a tangent vector whose projection
+  on the resultant must vanish. Rotate all segments together to
+  identify the single critical configuration per witness. Why could
+  these points cancel? Use B. Draw exact lengths for the collinear
+  sum with a separate enlarged inset for offsets.
+- 3. Put all four configurations over a common row of two positive
+  and five negative squares on the rotation quotient. The identical
+  signature gives four aligned complex arrows. Their magnitudes agree
+  by the determinant in B. Alongside, (1,2,4,7,14)/28 yields sizes one
+  and three, giving opposite arrows. A zero leading sum alone cannot
+  certify smoothness. Can an arbitrary witness count be encoded?
+  License from B and E. Label stationary phase as an imported step.
+- 4. Give the source list (1,1) with target 1. The two labels matter.
+  Use L₀=15, tag pairs (45,46) and (135,136), and target 181.
+  Display quotient in ternary and remainder in decimal. Target quotient
+  110 in base three forces one tag per pair. Only 45+136 and 46+135
+  have remainder one. How can the target be fixed at a quarter?
+  Use C. This example starts a different eight-path list.
+- 5. Add 3,4,5,350. Total 724. Cross off 350 as too large, then the
+  small pads as exceeding the allowed remainder without carry. Shift
+  all eight entries by 185345=724·256+1. Use a broken axis with explicit
+  offset to show the separated cardinality bands. The two solutions
+  survive and relative deviation is below 1/256. Why does odd size
+  resist the same shift? In a second panel mark 1/4 between m/n and
+  (m+1)/n for n=4m+1. Give the sharp lower bound and refer the pad
+  argument to D. No arbitrary-precision inference from this example.
+- 6. Return to P and Q. Draw the six pair sums per row, align equal
+  sums, and join complements adding to 18. In each case six balanced
+  subsets give three complement pairs. The imported formulas in E–F
+  give the same width 125, while the earlier four versus zero gives
+  the local variation ranks if C1489 is available. Keep the distinction
+  between a deficit counted directly and a width recovered by subtraction.
+  Does this force expensive moment evaluation?
+- 7. In the angle average of the two conjugate powers, cross out the
+  off-diagonal terms. At h=2 only the indices (0,0),(1,1),(2,2)
+  survive, with coefficients 1,4,1. Use G to show why a prefix costs
+  polynomial time in its length and the input bit length. Return to
+  the two matched first moments and distinct second moments. The
+  example illustrates the theorem. Only the reductions establish it.
+
+* Future checks
+:PROPERTIES:
+:ID: org:01a26e64-0ae3-76bc-8760-db20ff0120a1
+:ADDED: [2026-12-13 Sun 00:52]
+:END:
+
+Use [[file:../visual-proof-design.md][White Atlas]]. No approved manuscript, title, byline, baseline PDF
+or public landing page yet. Reconcile the sequence with the approved
+opening and evidence before rendering. If rank or width is deferred,
+keep the balance example and remove the dependent conclusion. Mark the
+status of all imports and distinguish schematic offsets from exact sums.
+Use separate shapes and labels for P and Q in grayscale. Inspect each
+A4 landscape page in color and grayscale. Generate the linked accordion
+from that PDF, check desktop and mobile jumps, and ask a fresh reader
+to explain the coincident arrows and both directions of the tag map.
