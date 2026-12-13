@@ -1,0 +1,151 @@
+#+title: C1512 · Two batches suffice at every precision
+#+date: 2026-12-13
+
+* Claim
+:PROPERTIES:
+:ID: org:01a271aa-2f7c-728b-a3a9-b505e683f09c
+:ADDED: [2026-12-13 Sun 16:08]
+:END:
+
+Use the [[file:../C1502/access.org][indexed block model]] with a fixed array, prime power q,
+dimension \(r\ge3\), and \(2e+s<D=qt=J-1\). A paid read returns
+one complete framed line record at the requested precision, or
+an erasure. Recover the entire normalized message. There are U
+points, J lines per point, B lines and t planes per line. The
+[[file:../C1502/lift.org][framed residuals]] may have any length \(n\ge2\).
+
+Two batches of randomized probes suffice with worst-case budget
+\(O_q(U)\) and success at least \(2/3\) on each promised input.
+This includes the first-order problem. Both batches read raw
+records. Local computation can still be sequential in the number
+of digits. This strengthens the *upper* batch count of C1502.
+Its lower bounds already apply. Fixed lists with private randomness
+and deterministic adaptive policies each need order B at fixed q.
+The [[file:../C1502/confidence.org][confidence argument]] gives the sharp randomized probe order
+\(\Theta_q(\min\{B,U[punctured plane votes]og(1/\delta)\})\) with the same two batches
+for \(0<\delta\le1/3\), by parallel independent repetitions or a
+full scan. Testing whether the input satisfies the promise remains
+a separate full-order problem.
+
+The reason the batch count stops at two is geometric. A line that
+ever needs extra data must see most of the original fault budget
+in its neighborhood. Any two such lines meet at a point carrying
+substantial fault weight. Once the first line asks for help, we can
+prefetch every potential later request through its points, with
+a cap that controls the occasional high-degree point.
+
+* One event for every digit
+:PROPERTIES:
+:ID: org:01a271aa-2f7c-728b-a3a9-b50466b6f58d
+:ADDED: [2026-12-13 Sun 16:08]
+:END:
+
+Use the random change of basis and determining line set from
+[[file:../C1502/access.org::*A set of at most $C_q U$ target lines][C1502]]. Its size is at most \(C U\), with \(C=2+2(2+q+q^2)\).
+Each target is marginally a uniform line. Write \(A=C(q+1)^2\),
+\(k=768A,\ H=48A\). If \(t<k\) or \(D\le16(q+1)^2\), read the
+whole array. Then \(B/U=J/(q+1)\) is bounded in terms of q.
+
+Otherwise batch one reads the punctured planes of k uniformly
+sampled *distinct* planes through each target L. A punctured plane
+omits L itself. Deduplicate all addresses. Each plane costs at most
+\(q^2+q\) reads. All samples are chosen before observing the array.
+
+Give each original bad record weight two, each erasure one and
+the others zero. Let \(w_P\) be the weight in plane P off L,
+\(W_L=\sum_{P\supset L} w_P\) the weight of lines other than L
+meeting L, and \(\mu_L=W_L/D<1\). These quantities are for the
+proof alone. Let
+\[
+ X_P=\min(2,w_P/q),\qquad \overline X_L=k^{-1}\sum_{P\ sampled} X_P .
+\]
+The mean over all t planes is at most \(\mu_L\). Since
+\(X_P^2\le2X_P\), the sample mean has variance at most
+\(2\mu_L/k\). Indeed two distinct draws have covariance equal
+to minus the population variance divided by \(t-1\).
+Consequently
+\[
+ \Pr\{\overline X_L>\mu_L+1/8\}\le128\mu_L/k.
+\]
+Each faulty record contributes its weight to exactly \((q+1)D\)
+punctured stars. Thus \(\sum_L\mu_L<(q+1)D\) over all lines.
+Since \(B=UJ/(q+1)\), the expected sum over targets is at most A.
+Condition on the target set for the sampling bound and then average.
+With failure probability at most \(128A/k=1/6\), all targets
+simultaneously satisfy the displayed upper deviation limit.
+
+At a digit with the correct earlier prefix, apply the [[file:../C1502/patch.org][punctured
+plane votes]] to each sampled plane, with no vote for L itself.
+Use the fixed-prefix digit reduction of C1502. Earlier mismatches
+become erasures. Each current weighted cost is bounded by its
+original weight. The true digit block scores at least \(q-w_P\)
+from P. As there are at most q votes per plane, it also scores at
+least \(-q\). Hence the true total score is at least
+\(kq(1-\overline X_L)\).
+
+Accept a block only if its score is at least \(kq/4\). The
+positive threshold exceeds two, so the same majority extraction
+as in C1502 works, with final rescoring at this threshold. Indeed
+a positive score places the candidate in more than half of all
+votes. With at least three votes it lies in some pairwise
+intersection. The cyclic triple procedure finds the candidate
+in linear vote work. Fewer than three votes cannot pass.
+
+On the simultaneous event the true score exceeds \(-kq/8\).
+Two distinct blocks have combined score at most two, since only
+one projected vote per plane can contain both and at most one plane
+can do so. All other votes have nonpositive combined contribution.
+Thus a wrong acceptance would force combined score above \(kq/8>2\).
+A failure to accept requires \(\overline X_L>3/4\), hence
+\(W_L>5D/8\). The same event works for every possible digit with
+a correct prefix. No independence between digits is required.
+
+* One prefetch covers all later failures
+:PROPERTIES:
+:ID: org:01a271aa-2f7c-728b-a3a9-b503c3ef1a86
+:ADDED: [2026-12-13 Sun 16:08]
+:END:
+
+For each point X let \(f_X\) be the weight on its pencil of lines.
+If distinct L and M both have \(W>5D/8\), their punctured stars
+overlap in weight greater than \(D/4\) since total weight is less
+than D. For skew lines at most \((q+1)^2\) lines meet both,
+one per choice of points. Their combined weight is at most
+\(2(q+1)^2<D/8\). Thus L and M meet, say at X. All common lines
+not through X are in the plane of L and M. There are at most
+\(q^2\) of these. Therefore \(f_X>D/8\).
+
+There are fewer than \(8(q+1)\) such heavy points because
+\(\sum_X f_X<(q+1)D\). Their identities are fixed before the
+random basis. Each fixed point has expected target degree at most
+\(C(q+1)\), by uniformity. By Markov and a union bound the chance
+that any heavy point has target degree greater than H is at most
+\(8A/H=1/6\). High degrees elsewhere do no harm.
+
+Run the digit solves in order. At the first failure to accept,
+choose one failing target L by a fixed rule. Batch two reads
+the full stars of L and of all targets through each point of L
+whose *target degree* is at most H. This is a computable condition
+using only the target list. It requires no knowledge of the faulty
+points. There are at most \(1+(q+1)H\) stars. Use the full decoder
+for these targets now and on all later digits. Keep using the
+sampled votes elsewhere. Abort on any uncovered failure, impossible
+solve or inconsistency. With no failure, batch one suffices.
+
+On both good events every other target ever failing the threshold
+with a correct prefix meets L at a heavy point of degree at most H.
+This includes failures at the same digit. Full stars decode under
+the original promise. The determining set integrates correct blocks
+and the original frame is restored at every step. Induction gives
+the correct prefix throughout, so abort cannot occur. The two
+failure bounds sum to at most one third, without conditioning
+on the data-dependent choice of L.
+
+Even off these events, the worst-case read count is at most
+\[
+ \min\{B,\ CU k(q^2+q)+(1+(q+1)H)(1+t(q^2+q))\}.
+\]
+For fixed q this is linear in U since \(U=1+qJ\). The constants
+are conservative. Count distinct raw records, retain the cache
+across digits and use exact uniform finite draws as in C1502.
+This proof gives no measured latency or practical crossover.
