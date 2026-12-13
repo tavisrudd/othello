@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1511
 :LANE:     main
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480. Tavis requested a clear EV sequence of algorithm papers with editorial briefs. Preserve the original proof cards and separate software ownership.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -21,6 +21,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state WAITING → NEXT [2026-12-13 Sun 12:38]
   Note: Tavis approved expanded receiver scope on 13 December. Lead with general theory and algorithms.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-13 Sun 13:45]
+  Note: Begin approved assembly. Lead with general theory of identifiability under unknown broadening.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
