@@ -1,0 +1,141 @@
+#+title: C1492 · Astra referee report on the continuous translate center
+#+date: 2026-12-13
+
+* Cold read of 2026-12-13-translates.org at af4d00f9a
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e4da706ce76
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e4c6b8addf9
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+I infer a mathematical statistics reader familiar with total variation
+and integration who wants a single probability law approximating every
+location on a compact interval. How well can one do, even allowing
+singular laws, and what law achieves it? For a positive even C¹ density
+with negative derivative on the positive half-line the largest equally
+spaced chain bound gives the exact radius. A prefix budget and its
+extension to exit positions pick the heights of an attaining density.
+This proves a continuum optimization result. A finite detector would
+require a further argument.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e4b3991097d
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+The valuable step is turning the scalar obstruction into a law by
+matching the derivative of the exit budget to selected area. This
+gives a usable formula without discretizing the interval. The proof
+stands independently of the linked Gaussian application. I have assessed
+neither priority nor the passage from the detector to that limit.
+
+** Correctness
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e4a73aef6b2
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+1. Lines 49–67. At each height membership is consecutive, so adding a
+   translate costs precisely the area outside its predecessor. For
+   Q with density part f the missed area on member t is
+   $1-\int\min(f,g(\cdot-t))$, including all effects of singular mass.
+   The missed union lies in the union of the misses. Equal gaps maximize
+   the resulting sum by concavity. The j-gap excess is bounded by
+   $g(0)T-jR$, a uniform cutoff independent of the exit v.
+2. Lines 69–96. For fixed j the optimal final split is unique by strict
+   concavity, with the zero-gap branch maximized at s=0. At v=0 the
+   value is zero and at v=T it is R. The clipped split formulas agree
+   across their breakpoints. Taking their finite maximum with zero
+   preserves local absolute continuity. A previous maximizing s stays
+   feasible as v grows and its value strictly improves relative to
+   each smaller s. Ties and the initial zero plateau preserve order.
+3. Lines 98–113. Positive activity excludes s=v. Even when s=T the
+   fixed candidate remains feasible on a two-sided neighborhood.
+   Differentiating the touching lower bound is valid wherever E is
+   differentiable. The sentinel accounts for zero derivative almost
+   everywhere else. The shear has unit Jacobian and the selected
+   radii give the displayed derivative. Local absolute continuity
+   on finite intervals and the stated limits give total mass one.
+4. Lines 121–135. Vertical sections are bottom intervals modulo their
+   boundary, so intersecting them really computes overlap. On v≥t the
+   threshold in r is the larger of the two lower bounds. The split at
+   w integrates to the claimed budget increment and tail, including
+   the factor two from halving the argument. At t=0 the first positive
+   exits approach w even if the sentinel persists at w. At t=T the
+   candidate s=T is available at w regardless of tie selection. In
+   fact w is always finite, as detailed below.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e4951f6deec
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+The ordering works well. The chain argument motivates the budget,
+the mass calculation explains the derivative, and the final overlap
+uses the same integral a second time. Introduce v as the last shift
+covering the height g(r) at x in the unrestricted family, before
+defining E. This would explain why exits beyond T still count.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e48ad7be04b
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+No correctness blocker. The proof gives the claimed infimum and
+attainment with the stated smoothness and strict decrease.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e47e583cb2a
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+- Lines 17 and 26 should explicitly quantify k and j as positive
+  integers. Their interpretation as gap counts appears later.
+- For v≥2T every positive j branch maximizes at T. Together these
+  branches give d(v−T) since L(T)=1 is attained by a positive j.
+  The zero-gap branch gives d(v)−R. Their limits are 1 and 1−R,
+  respectively, so eventually σ=T. This removes the infinite w case.
+- The asymmetry remark admits a direct check. Put $a=d^{-1}(R)$.
+  On [0,T], (2) is positive exactly for v>a since d(v/j)≤d(v)
+  and j=1 suffices. Here a<T since the maximizing k is finite.
+  For x<0 the only restriction is x+r>a, hence q(x)=g(a−x).
+  For large positive x, σ(x+r)=T throughout and q(x)=g(x−T).
+  Reflection therefore gives a distinct optimal density for every
+  T>0 under these assumptions. This settles nonuniqueness among all
+  laws while leaving uniqueness among symmetric centers open.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e46c943122d
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+Accept as a technical result with minor clarifications. The construction
+and lower bound meet exactly and the endpoint conventions withstand
+scrutiny. The two short consequences above would make the argument
+easier to check and its implications more explicit.
+
+* Separate calibration after the cold verdict
+:PROPERTIES:
+:ID: org:01a26e91-ae70-73eb-ac07-1e45814e625a
+:ADDED: [2026-12-13 Sun 01:42]
+:END:
+
+The proposed brief in brief.org centers on nuisance refitting under
+compression. The inferred mathematical reader fits its methods audience.
+The translate theorem belongs with the regional reconstruction supplement
+if that scope is approved. For the adjacent detector reader, explain why
+the indistinguishable inputs must share a single output law before
+introducing the optimization. The explicit half-variation convention
+addresses the factor-of-two concern in the brief's calibration passages.
+Keep the Gaussian application conditional on the separately established
+limit. This review covers only the indicated proof fragment.
