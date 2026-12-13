@@ -1,0 +1,124 @@
+#+title: C1519 · Which outputs have to stay the same?
+#+date: 2026-12-13
+
+* A fixed scalar task changes the story
+:PROPERTIES:
+:ID: org:01a26fea-08bc-72b5-b476-8e4d2ee142dd
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+Suppose every check scores predictions from the same fitted scalar
+ridge head. Give the student as many new features as it likes.
+After fitting, one new feature suffices to preserve its predictions
+on every possible query. It preserves the size of every gain, even
+with many checks. This observation needs no convexity of the checks.
+
+Indeed append UV to the original features, where U is the row of
+dictionary functions and VVᵀ ≤ τI. Stack the fitted coefficients
+on the appended features into a matrix W, one column per scalar
+output. Choose J with orthonormal columns spanning the image of W.
+Append UVJ instead. The new coefficients JᵀW give the same predictions
+and the same squared penalty. The original coefficients on the old
+features are unchanged. Every competitor in the reduced fit embeds
+isometrically into the old fit. Hence these coefficients minimize
+the new objective and are its unique ridge solution. The cap survives
+because VJJᵀVᵀ ≤ VVᵀ.
+
+The width is rank W. Concatenate the W matrices to preserve several
+separately fitted heads, even from different supports when V is common.
+The compressed dictionary is chosen after those fits. No preservation
+on future refits is implied. The zero-rank case needs no new feature.
+This is a simple restriction of the fitted parameter space. Treat it
+as a baseline. New queries and new training labels are different tests.
+
+* Exact width with a specified label subspace
+:PROPERTIES:
+:ID: org:01a26fea-08bc-72b5-b476-8e4c06891d3c
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+In the [[file:../C1518/astra.org][common ridge model]], concatenate the support-label matrices
+used in all checks. Write k for the rank of their transformed
+directions Q=[Q₁ … Q_m] in the notation of §3. For any feasible Z,
+project orthogonally onto the image of Z^(1/2)Q using Π. Then
+
+  Z' = Z^(1/2) Π Z^(1/2) ≤ Z,    Z'Q=ZQ,    rank Z' ≤ k.
+
+Thus all fitted predictions are unchanged simultaneously, including
+on unseen query rows with those same support labels. Equivalently
+the full ridge fit is linear in its labels, so a basis of predicted
+responses suffices. For a fixed scalar label vector, k≤1. A loss
+matching the entire teacher adaptation map uses many label directions
+even when each episode has scalar outputs.
+
+For 1≤k≤p and m≥1 the sharp worst minimum width for *some* strict
+gain in all m losses is the smaller of k and the [[file:../C1518/width.org][triangular bound]].
+The upper bound follows by the two reductions. To attain r equal
+to this minimum, take the r-dimensional construction in that note.
+Extend support and query blocks to p, keep the identity dictionary
+and kernel, and use the first k coordinate columns as labels.
+Embed each teacher target L_j in the leading r by r block with
+zeros elsewhere. Give the teacher identity support and query
+features twice the zero-extended matrices. The gradient on the
+leading block is L_j/3, zero elsewhere. A strict joint improvement
+forces that block positive definite. A small multiple of the sum of
+the B_j in that block achieves it. Duplicate checks to reach m.
+Here arbitrary vector-valued regression targets are allowed.
+
+For *exact* reproduction the k bound alone can be necessary even
+for one check. With the same identity setup and k coordinate labels
+the map Z=I gives the first k columns of I/3, of rank k. No matrix
+of smaller rank reproduces them. A squared-error target equal to
+these columns gives a concrete separation of optimal and strict gain.
+
+* No unused directions in the strict-gain obstruction
+:PROPERTIES:
+:ID: org:01a26fea-08bc-72b5-b476-8e4b75b5f362
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+There is a stronger control when the checks test the entire map
+(k=p). For p≥r≥2 let d=r(r+1)/2. Use the basis B_j=I+v_jv_jᵀ
+and its trace-dual L_j from [[file:../C1518/width.org][the sharpness construction]]. Replace
+each L_j by
+
+  D_j = diag(L_j, −tr(L_j) I_(p−r)).
+
+Give every block the full identity dictionary and labels. Retain
+the identity base kernel and teacher query features 2D_j. Every
+dictionary column changes some predictions. The ascent scores for
+loss reduction are ⟨D_j,Z⟩/3.
+
+Normalize any nonzero positive semidefinite direction to trace one.
+Write X for the leading r block and s for the trace of the remaining
+block. Then a_j=⟨D_j,Z⟩ are the coefficients of X−sI in the B basis.
+Taking traces gives Σa_j=1/(r+1)−s. Consequently
+
+  X = I/(r+1) + Σ a_j v_jv_jᵀ.
+
+If rank Z<r, take a unit null vector of X. Testing the identity on it
+gives min a_j ≤ −1/[d(r+1)] since the squared projections sum to at
+most d. Conversely the trace-normalized sum of B_j in the leading
+block gives all scores exactly 1/[3d(r+1)]. Thus independent symmetric
+perturbations of each improvement matrix with operator norm strictly
+below 1/[3d(r+1)] preserve the width obstruction and its attainability.
+Here the cap only limits the step. The test concerns the sign at zero.
+
+This survives the [[file:prior.org][bounded-slice check]]. The matrix diag(I_r,I_(p−r)/(p−r))
+for p>r annihilates all D_j in trace pairing. Hence the fixed-score
+slice is unbounded. In contrast there is no common nonzero rank-one
+direction with all scores zero.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26fea-08bc-72b5-b476-8e4adc510b14
+:ADDED: [2026-12-13 Sun 07:58]
+:END:
+
+The number of label directions can matter more than the number of
+objectives. On one fixed scalar task the elementary compression already
+settles the width question. The genuinely harder comparison is copying
+the response to many potential labelings while also improving a task.
+A full dictionary can require the worst-case width robustly. No
+novelty claim. Check against representer results, kernel learning
+and the cost of discovering a useful feature before promoting.

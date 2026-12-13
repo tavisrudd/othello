@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1519
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1518. Exact width theorem is a candidate. Check prior art and the value of a real teacher before promotion.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26fe1-edcc-729e-ade9-bcd94c517682
 :ADDED: [2026-12-13 Sun 07:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 07:56]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1519 — Test the one-feature distillation theorem against prior work and teacher controls
 #+date: 2026-12-13
@@ -42,3 +47,5 @@ ridge model selection and feature augmentation. Test sharpness
 and the two-support obstruction independently. Record pre-emption
 and adjacent extraction if necessary. Keep recognition of a useful
 algorithm separate from proof of priority and empirical teacher value.
+
+[[file:prior.org][Rank precedents]] · [[file:width-tests.org][Label dimension and full dictionary]] · [[file:checks.org][Independent refits and hidden-sign controls]].

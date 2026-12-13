@@ -1,0 +1,89 @@
+#+title: C1519 · What the rank and quadratic-form literature already gives
+#+date: 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a26fea-d170-7689-9d68-42f772b07229
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+
+Zero of three primary texts read in full. Three partial reads. The
+following positive implications use explicit statements. No priority,
+citation closure or absence claim. For the models see [[file:../C1518/astra.org][the ridge change of variable]].
+
+1. Credit the triangular bound to classical semidefinite rank theory.
+   Fix the m improvement scores of any improving direction. Among
+   positive semidefinite matrices realizing them minimize trace.
+   A compact trace sublevel gives attainment. An extreme point of the
+   minimum face is extreme in the fixed-score slice. Pataki's bound
+   gives k(k+1)/2 ≤ m for its rank k. Rescale to fit the cap and
+   take a short step. This argument uses no extra equation for trace.
+2. Credit the two-objective alternative to Yuan's lemma. Substitute
+   −L₁ and −L₂ in the version below. Either some vector has both
+   scores positive, or a convex combination is negative semidefinite,
+   excluding positive scores for every positive semidefinite matrix.
+   The scalar eigenvalue test also follows by shifting both matrices
+   by the same multiple of I. A tied top eigenspace needs the explicit
+   choice in the ridge note. This is not a new theorem of alternatives.
+3. An immediate check on sharpness. For m=r(r+1)/2 with r≥2,
+   dictionary dimension p≥r+1 and independent score matrices whose
+   span contains a positive definite matrix, any feasible fixed-score
+   slice is bounded. Pair with that positive definite matrix to bound
+   trace. Barvinok's Theorem 1.2 then gives rank at most r−1. For
+   dependent scores Pataki already gives this. Three independent tests
+   in dimension at least three with that span condition need only one
+   direction if feasible. Keep this caveat next to the three-goal
+   example. The example in dimension two and the unbounded slice in
+   [[file:width-tests.org][the full dictionary test]] both survive.
+
+* Sources and locators
+:PROPERTIES:
+:ID: org:01a26fea-d170-7689-9d68-42f69e658219
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+
+- Gábor Pataki, [[https://doi.org/10.1287/moor.23.2.339][On the Rank of Extreme Matrices in Semidefinite Programs and the Multiplicity of Optimal Eigenvalues]].
+  Partial, May 1998 journal print, [[https://convexoptimization.com/TOOLS/Pataki.pdf][scanned PDF]], triangular-number notation,
+  p. 342 Theorem 2.1(1), proof through (2.6). The zero-dimensional
+  face is the extreme-point case. Cache =10.1287/moor.23.2.339=,
+  SHA-256 =fb45b080551c16ba1f9233662a0af6ad1ac9a0276e4990aa35d1ea7e91c18ad6=.
+- Mengmeng Song and Yong Xia, [[https://arxiv.org/abs/2108.08517v1][Polyak’s convexity theorem, Yuan’s lemma and S-lemma]].
+  Partial, v1, introduction, Theorems 3–5 and closing discussion
+  and references [1], [5]. Theorem 3 explicitly states the two-form
+  result. Theorem 5 covers a span of three with a positive definite
+  combination under the cone and dimension hypotheses. Attribution
+  to Yuan (1990) here is through their [5], not a separate reading.
+  Cache =arXiv:2108.08517=, SHA-256
+  =b64cab1b487a01a2a153dfd71c161539e634b1e6ca62caf703cdb1bb71d32a4e=.
+- Alexander Barvinok, [[https://sites.lsa.umich.edu/barvinok/wp-content/uploads/sites/1434/2025/05/rank.pdf][A Remark on the Rank of Positive Semidefinite Matrices Subject to Affine Constraints]].
+  Partial, nine-page author copy, pp. 1–2 Theorems 1.1–1.2 and
+  surrounding text, p. 5 construction question and remark before
+  §4. Use parameter r−1 in 1.2. Its existence statement does not
+  supply an efficient algorithm here. Cache =10.1007/s004540010074=,
+  SHA-256 =86d95c218e462573f06939bc8402be4c77cd9ed9ccbbe459887e6a4eb8d65cb1=.
+
+* Discovery record and bounded adjacent check
+:PROPERTIES:
+:ID: org:01a26fea-d170-7689-9d68-42f5044eca68
+:ADDED: [2026-12-13 Sun 07:59]
+:END:
+
+Web, default dates, title and URL screening for explicit rank or
+two-form alternatives. First two queries together returned 30 entries,
+then 21 and 18 entries, duplicates included. Three items promoted
+for direct inspection via the cached PDFs. Counts are search entries,
+not citation counts. No systematic forward search or database audit.
+
+- semidefinite programming rank bounds Pataki Barvinok m constraints SDP rank reduction theorem sharp rank positive definite inequalities pdf
+- positive semidefinite quadratic forms Dines theorem Yuan lemma two quadratic forms simultaneous negative optimization semidefinite rank one joint numerical range pdf
+- Barvinok improved rank bound compact affine spectrahedra triangular m connected extreme points rank one fewer semidefinite bound
+- Alexander Barvinok "A remark" rank positive semidefinite matrices trace compact 2001 2002 DOI quadratic equations rank bound
+
+The generic rank claim is fully accounted for. The research target
+is its realization in learning. The source passages suggest two
+immediate failure tests. Force every dictionary column into use
+and reduce the available label space. [[file:width-tests.org][Both tests]] are decisive.
+A full dictionary admits robust hard instances. A single fitted
+scalar response admits exact compression by orthogonal projection.
+Do not pursue the historical efficient-construction question or
+broader quadratic alternatives here. No additional allocation.
