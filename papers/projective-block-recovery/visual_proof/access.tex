@@ -1,0 +1,893 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Which Lines Should We Read?},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius},pdflang={en-US}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/projective-block-recovery}{\mono{github.com/tavisrudd/projective-block-recovery}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / \ifnum#1<10 0\fi#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/13}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}[1]{\langle #1\rangle}
+\newcommand{\fano}{
+ \coordinate (A) at (0,0);
+ \coordinate (B) at (8,0);
+ \coordinate (C) at (4,6.928203);
+ \coordinate (X) at (4,0);
+ \coordinate (Y) at (2,3.464102);
+ \coordinate (Z) at (6,3.464102);
+ \coordinate (O) at (4,2.309401);
+ \draw[secondary,thick] (A)--(C)--(B) (A)--(Z) (B)--(Y);
+ \draw[other] (X)--(C);
+ \draw[solidline] (A)--(B);
+ \draw[highlight] (O) circle[radius=2.309401];
+ \foreach \pt in {A,B,C,X,Y,Z,O} \fill[ink] (\pt) circle(2.45pt);
+ \draw[blue,thick] (X) circle(4.5pt);
+ \node[below left=1pt] at (A) {$a$}; \node[below right=1pt] at (B) {$b$};
+ \node[above=3pt] at (C) {$c$}; \node[below=4pt] at (X) {$ab$};
+ \node[left=2pt] at (Y) {$ac$}; \node[right=2pt] at (Z) {$bc$};
+ \node at (5.2,2.309401) {$abc$};
+ \node[blue,below] at (1,0) {$L$};
+ \draw[red,->] (7.52,2.26)--(6.43,2.26);
+ \node[red,right] at (7.52,2.26) {$M$};
+ \node[gold,left] at (3.93,5.41) {$L_0$};}
+\newcommand{\starrows}{
+ \foreach \y/\p in {4.43/c,2.75/d,1.07/{cd}}{
+  \node[left] at (1.33,\y) {$P_{\p}$};
+  \foreach \i in {0,...,5} \draw[secondary] ({2+.95*\i},\y) circle(.134);
+ }}
+\newcommand{\wordrow}[3]{
+ \node[left] at (2.34,#1) {#3};
+ \foreach \i in {1,...,6}{
+ \ifnum\i>#2
+  \draw[blue,thick] (1.94+1.35*\i,#1) circle(.126);
+ \else
+  \fill[red] (1.94+1.35*\i-.113,#1-.113) rectangle ++(.226,.226);
+ \fi}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / PROJECTIVE LINE RECORDS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Which lines should\\we read?\par}
+\vspace{14pt}
+{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{28pt}
+{\sizeat{13}{16}Two-Batch Recovery of Projective Line Records\\at the Unique Decoding Radius\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\gap
+One wrong reading can make a whole plane tell a convincing lie.
+How many more lines should we check?
+\gap
+At fixed field size, two batches cost only a constant times the
+point count in complete records, at every finite precision.
+Success is at least $2/3$ on each promised input. Start with one
+correction digit. Plate 8 explains how to reuse the readings.
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering\begin{tikzpicture}[scale=1.21,>=Stealth,line cap=round]
+\fano
+\end{tikzpicture}\par\vspace{9pt}
+\raggedright\captionline{\argumentlabel{exact example}\quad
+Find the three lines through $ab$. The base, the circle and the
+dashed vertical each contain three marked points. In this binary
+plane, letters add and repeated letters cancel. Only dots count.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in thirteen plates}
+
+\plate{1}{ONE PROBE}{A line carries one block of readings}
+{The array is indexed. You want the entire message. May you choose the next lines after seeing what the first ones say?}
+\begin{panel}
+\sub{What the block measures}{local argument}
+Let $V=\F_q^r$, $r\ge3$, with $q$ a prime power. Points, lines
+and planes have vector dimensions one, two and three.
+A height at $X=\spn{x}$ is a vector $h(x)$ modulo $X$.
+Extend by $h(ax)=a h(x)$ for $a\ne0$.
+\begin{fig}
+\draw[solidline] (1.05,2.87)--(10.95,2.87);
+\foreach \x/\p in {1.05/x,4/{x+y},7.12/{x+2y},10.95/y}{
+ \fill[blue] (\x,2.87) circle(2.4pt);
+ \node[below=3pt] at (\x,2.87) {$\p$};}
+\draw[secondary,->] (1.05,3.27)--(1.05,4.05)--(3.73,4.05);
+\draw[secondary,->] (10.95,3.27)--(10.95,4.05)--(7.44,4.05);
+\node at (5.56,4.05) {two anchors};
+\node at (6,1.18) {$h(x+2y)-h(x)-2h(y)\pmod L$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+At $q=3$ the line $L=\spn{x,y}$ has four points. The formula is
+one component. Replacing 2 by 1 gives the other.}
+\gap
+A probe returns an erasure or the whole block for fixed anchors $x,y$,
+\[
+   \big(h(x+c y)-h(x)-c h(y)\bmod L\big)_{c\in\F_q^\times}.
+\]
+Changing representatives of the heights has no effect in $V/L$.
+Subtracting a linear map from all heights also leaves every block fixed.
+\end{panel}\hfill
+\begin{panel}
+\sub{How many choices do we have?}{visual proof}
+Let $U$ count points, $J$ lines through a point, $t$ planes
+through a line and $B$ all lines. In each row below, count
+one-dimensional subspaces of the space on the left.
+\begin{fig}
+\foreach \y/\v/\f/\s in {4.45/V/{U=(q^r-1)/(q-1)}/15,
+  2.92/{V/X}/{J=(q^{r-1}-1)/(q-1)}/7,
+  1.39/{V/L}/{t=(q^{r-2}-1)/(q-1)}/3}{
+ \node at (1.19,\y) {$\v$};
+ \node at (5.07,\y) {$\f$};
+ \foreach \i in {1,...,\s} \fill[blue] (8.13+.226*\i,\y) circle(1.95pt);}
+\node[below] at (9.92,.84) {$q=2,\ r=4$};
+\end{fig}
+\captionline{Every nonzero vector belongs to one point, with $q-1$
+choices per point. A point in $V/X$ lifts to a line through $X$.}
+\gap
+Count incident point--line pairs in either order. Then
+\[
+    U=1+qJ,\qquad J=1+qt,\qquad B=UJ/(q+1).
+\]
+Our binary example has $15\cdot7/3=35$ blocks. For fixed $q$,
+$B$ grows quadratically in $U$. Fix the heights at the basis points
+and the all-ones point to zero. This fixes the message frame.
+\end{panel}
+\takeaway{A probe reads one line. The message has one free height at each of $U-r-1$ points.}
+
+\plate{2}{A FALSE READING}{One change can pass every check on a punctured plane}
+{Work over $\F_2$ with basis $a,b,c,d$. Write $ab=a+b$, $abc=a+b+c$ and so on. Let $X=ab$ and $L=\spn{a,b}$.}
+\begin{panel}
+\sub{Trace the three lines through the ring}{exact example}
+Start with all heights zero. Change only $h(ab)$ to $c$.
+A binary line block is the sum of its three heights modulo the line.
+\gap
+{\centering\begin{tikzpicture}[scale=.86,>=Stealth,line cap=round]
+\fano
+\end{tikzpicture}\par}
+\gap
+\captionline{In $P_c=\spn{a,b,c}$, the dashed vertical $L_0$
+contains $c$. Its block stays zero. The base $L$ and the circle
+$M$ both change, since neither contains $c$.}
+\gap
+The circle is the line $\{ab,ac,bc\}$ because $ab+ac=bc$.
+In coordinates $a,b,c,d$ the bad reading is $0010\bmod M$.
+Unmarked crossings carry no incidence.
+\end{panel}\hfill
+\begin{panel}
+\sub{Hide the base}{exact example}
+Call the zero array $A$ and the changed one $C$. Transmit $A$.
+Let a single block be wrong, at $M$, where we read $c\bmod M$.
+\begin{fig}
+\foreach \x/\l in {2.57/L,4.31/M,6.02/{L_0},9.35/{\text{other four}}}
+ \node at (\x,4.85) {$\l$};
+\foreach \y/\l in {3.83/A,2.67/C,1.51/{\text{read}}}{
+ \node[left] at (1.62,\y) {$\l$};
+ \node at (6.02,\y) {$0$};
+ \foreach \i in {0,1,2,3} \node at (7.78+1.01*\i,\y) {$0$};}
+\node at (2.57,3.83) {$0$};
+\node at (4.31,3.83) {$0$};
+\node at (2.57,2.67) {$c$};
+\node[red] at (4.31,2.67) {$c$};
+\node[red] at (4.31,1.51) {$c$};
+\node at (2.57,1.51) {$0$};
+\draw[blue,dashed,thick] (2.04,.99) rectangle (3.1,4.31);
+\draw[red,thick] (3.69,.99) rectangle (11.45,3.18);
+\node[red] at (7.55,.46) {six exact matches};
+\end{fig}
+\captionline{Each entry is reduced modulo its column line.
+Cover the dashed column. The received row now agrees with $C$
+on every visible block.}
+\gap
+Any full plane word matching those six readings predicts $c\bmod L$,
+by the distance argument on plate 3. But the true value is zero.
+The other two planes through $L$, namely $P_d$ and $P_{cd}$,
+see six zeros each. Here $P_z=\spn{a,b,z}$.
+\end{panel}
+\takeaway{The wrong plane gives an exact fit. The two clean planes supply the missing comparison.}
+
+\plate{3}{THE STAR}{Why can we trust a full star?}
+{Let $e$ blocks be wrong and $s$ erased. The promise is $2e+s<D$, where $D=qt=J-1$. The received array is fixed before any coins.}
+\begin{panel}
+\sub{Two distances on one plane}{local argument}
+A plane word comes from heights at its points. Projecting further
+to $V/P$ gives the exterior word. We use the interpolation facts
+in \emph{Interpolation on pencils} in the paper.
+\begin{fig}
+\foreach \i in {0,...,3}{
+ \draw[blue] (.86+\i*1.17,1.33)--(2.61,4.41);
+ \fill[blue] (.86+\i*1.17,1.33) circle(2pt);}
+\draw[highlight] (.59,1.33)--(4.68,1.33);
+\fill[ink] (2.61,4.41) circle(2.7pt);
+\node at (2.61,.57) {exterior};
+\draw[blue] (7.05,1.33)--(10.94,1.33)--(9,4.41)--cycle;
+\foreach \x/\y in {7.05/1.33,10.94/1.33,9/4.41}
+ \fill[blue] (\x,\y) circle(2.7pt);
+\draw[blue] (7.05,1.33)--(10,2.82) (10.94,1.33)--(8,2.82) (9,4.41)--(9,1.33);
+\node at (9,.57) {full};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+All lines through one point and one avoiding it determine the
+exterior word. All lines through three noncollinear points determine
+the full word. Only some joins are drawn.}
+\gap
+With $\le q-1$ differing lines, at least
+$q^2+q+1-(q-1)(q+1)=q+2$ points avoid them. Three are
+noncollinear. With $\le q$ differences, one point and an avoiding
+line remain clean since $q^2>q$. Thus distinct full words differ
+on at least $q$ lines and distinct exterior words on at least $q+1$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Only one plane can hide the change}{visual proof}
+The star consists of every plane through $L$, with $L$ counted once.
+Suppose two words differ at $L$. A nonzero component of the difference
+in $V/L$ can vanish in $V/P$ only if it lies in $P/L$, a point of
+the quotient. This singles out at most one plane.
+\begin{fig}
+\starrows
+\foreach \x/\y in {2/4.43,2/2.75,2.95/2.75,2/1.07,2.95/1.07}
+ \fill[red] (\x,\y) circle(.134);
+\draw[blue,thick] (8.03,.56)--(8.03,4.94);
+\fill[blue] (9.94,2.75) circle(.134);
+\node at (9.94,3.58) {$L$};
+\node at (9.94,1.77) {count once};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+Compare $A$ and $C$ from plate 2. Off $L$ count one change in $P_c$,
+two in each other row, plus $L$. Positions inside rows are unordered.}
+\gap
+The punctured rows are disjoint since two planes through $L$
+meet exactly in $L$. Hence the star distance for different target
+values is at least
+\[
+                    1+(q-1)+(t-1)q=D .
+\]
+Every difference costs the two explanations together at least two
+in weighted errors. Two explanations each costing less than $D$
+must agree at $L$. A finite search on the star suffices.
+\end{panel}
+\takeaway{When in doubt, read the star and take the unique feasible target value.}
+
+\plate{4}{TWO HARD INPUTS}{What if you decide where to look too soon?}
+{Take $A$ to be zero. Form $C$ by changing a height at $X$ towards a line $L_0$ through it. Exactly $J-1=D$ blocks change.}
+\begin{panel}
+\sub{A deterministic transcript}{visual proof}
+Add a nonzero vector in $L_0/X$. Each point
+appears with a nonzero coefficient in some component of its line.
+Only $L_0$ there contains the direction. Restore the frame by a linear map as on plate 6.
+\begin{fig}
+\wordrow{4.49}{0}{$A$}
+\wordrow{3.34}{6}{$C$}
+\wordrow{1.94}{6}{restore}
+\foreach \i in {2,5}{
+ \fill[white] (1.94+1.35*\i,1.94) circle(.20);
+ \draw[blue,thick] (1.94+1.35*\i,1.94) circle(.126);
+ \draw[secondary,dashed] (1.61+1.35*\i,1.47) rectangle ++(.66,3.46);}
+\node at (6.42,.67) {two probes in the support};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $D=6$, restore the two probed values to circles. The last row
+is within two errors of the squares, yet imitates the circles on
+the entire transcript. Outside these columns $A=C$.}
+\gap
+Let $a_*=\lfloor(D-1)/2\rfloor$. Run on $A$. Every such support
+must meet more than $a_*$ probes or the restoration works.
+For a uniform incident pair each line is included with probability
+$D/B$ by symmetry. Thus even an adaptive deterministic algorithm
+requires at least $(a_*+1)B/D\ge B/2$ probes.
+\end{panel}\hfill
+\begin{panel}
+\sub{Randomness with a fixed list}{visual proof}
+Draw $(X,L_0)$ uniformly among incident pairs, then order its
+support uniformly at random. Starting from $A$,
+replace the first $a_*$ entries by those of $C$ for one input,
+the first $D-a_*$ for another.
+\begin{fig}
+\wordrow{4.49}{0}{$A$}
+\wordrow{3.34}{2}{first}
+\wordrow{2.19}{4}{second}
+\wordrow{1.04}{6}{$C$}
+\draw[red,thick] (5.5,1.72) rectangle (7.85,3.81);
+\node[red] at (6.67,.33) {only these differ};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+With six positions the two middle rows require opposite messages.
+Only two positions distinguish them. The solid squares are values
+from $C$.}
+\gap
+In general each input lies within $a_*$ errors of its own word.
+At most two positions differ. Use the same coins on
+both inputs, with success at least $2/3$ on each. Both answers
+are correct with probability at least $1/3$, requiring a hit.
+Each line is a difference with probability at most $2/B$ by symmetry.
+A nonadaptive list of at most $m$ probes is independent of the
+pair, so hit probability is at most $2m/B$.
+Hence $m\ge B/6$. With erasures, hide $D-1$ support entries
+in both words. The one difference now forces $m\ge B/3$
+if erasures are learned only on reading.
+\end{panel}
+\takeaway{Both strategies have to read a constant fraction. Can random adaptive choices break that barrier?}
+
+\plate{5}{A SMALL DETERMINING SET}{Start on the coordinate planes}
+{We will recover a chosen set of line blocks first. Fix a basis and measure support by the number of nonzero coordinates.}
+\begin{panel}
+\sub{Three coordinates at a time}{local argument}
+Take all lines in each coordinate pair and triple. Solve the block
+equations on all points of support at most three. How much freedom
+does a solution leave?
+\begin{fig}
+\foreach \x/\y/\l in {2/1.07/a,9.94/1.07/b,4/4.25/c,8/4.25/d}
+ {\fill[blue] (\x,\y) circle(2.45pt);
+ \node[above=7pt] at (\x,\y) {$\l$};}
+\draw[blue,thick] (2,1.07)--(4,4.25)--(9.94,1.07);
+\draw[secondary,dashed,thick] (2,1.07)--(8,4.25)--(9.94,1.07);
+\draw[highlight] (2,1.07)--(9.94,1.07);
+\fill[red] (5.97,1.07) circle(2.45pt);
+\node[below=2pt] at (5.97,1.07) {$ab$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Two coordinate triples share the line on $a,b$. This is a diagram
+of basis labels. Crossing edges are unrelated.}
+\gap
+Plate 3 determines blocks. For heights we need the stronger
+kernel statement proved in the paper under
+\emph{Interpolation on pencils}. On each triple,
+solutions with the same blocks differ by a linear map modulo
+point directions.
+Subtract one global map matching the basis heights. On each triple
+the remaining map takes every basis vector into its own span.
+It is diagonal there.
+\end{panel}\hfill
+\begin{panel}
+\sub{Match the diagonal differences}{visual proof}
+A diagonal map with entries $d_i$ sends $e_i+e_j$ to
+$d_i e_i+d_j e_j$. Modulo that point we can read the difference
+$d_i-d_j$ by subtracting coordinates. Every triple containing
+this pair therefore gives the same $\Delta_{ij}$.
+\begin{fig}
+\draw[solidline,->] (2.32,1.13)--(5.83,4.32);
+\draw[solidline,->] (6.17,4.32)--(9.68,1.13);
+\draw[highlight,->] (2.47,.97)--(9.53,.97);
+\foreach \x/\y/\l in {2.14/.97/i,6/4.48/j,9.86/.97/k}{
+ \fill[ink] (\x,\y) circle(2pt);}
+\node[left] at (2,.97) {$i$}; \node[above] at (6,4.49) {$j$};
+\node[right] at (10,.97) {$k$};
+\node[blue] at (3.04,2.93) {$\Delta_{ij}$};
+\node[blue] at (8.96,2.93) {$\Delta_{jk}$};
+\node[red] at (6,.52) {$\Delta_{ik}$};
+\end{fig}
+\captionline{On each triple the two steps give
+$\Delta_{ij}+\Delta_{jk}=\Delta_{ik}$. Fix the last vertex
+to be the same reference coordinate every time.}
+\gap
+Take $d_1=0$ and $d_i=\Delta_{i1}$ for $i\ne1$. Then
+$d_i-d_j=\Delta_{ij}$ on every pair. This one diagonal agrees
+on each triple up to a scalar, invisible modulo points.
+Thus any solution is correct on the small supports up to one
+global linear map.
+\end{panel}
+\takeaway{No separate choice on a coordinate plane survives the overlap test.}
+
+\plate{6}{TWO JOINS}{Recover one more point from two shadows}
+{Proceed by increasing support. For $x$ with at least four nonzero coordinates, strip off either of two different ones.}
+\begin{panel}
+\sub{Two projections determine the height}{visual proof}
+For $x=u+v$ with $v=x_i e_i$, both $h(u)$ and $h(v)$ are
+known in the chosen solution. Read the block at $\spn{u,v}$.
+\begin{fig}
+\draw[solidline] (1.64,4.46)--(10.36,.94);
+\draw[red,dashed,line width=1.2pt] (1.64,.94)--(10.36,4.46);
+\foreach \x/\y/\p in {1.64/4.46/a,10.36/.94/{bcd},1.64/.94/b,10.36/4.46/{acd}}{
+ \fill[ink] (\x,\y) circle(2.6pt);}
+\node[left] at (1.5,4.46) {$a$}; \node[left] at (1.5,.94) {$b$};
+\node[right] at (10.47,4.46) {$acd$}; \node[right] at (10.47,.94) {$bcd$};
+\fill[ink] (6,2.7) circle(2.6pt);
+\node[above=8pt] at (6,2.7) {$abcd$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+In the binary case $a+bcd=b+acd$. Both lines give a condition
+on the middle height before restoring the original frame.}
+\gap
+To change anchors, assign the stored anchors zero in the quotient
+and the other points their components, extended homogeneously.
+This removes a linear map on the line, so the defect at $u,v$
+is unchanged. Adding the known heights gives $h(x)$ modulo the join.
+Their intersection is $\spn{x}$ since $x$ lies
+outside the span of the two chosen coordinate points. Thus the
+two conditions determine its height.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count the information}{visual proof}
+At the end, subtract a global linear map to restore the frame.
+Its columns can match the basis heights, leaving diagonal freedom
+to match the all-ones height. The only remaining maps are scalars.
+\begin{fig}
+\node at (6,4.86) {binary message};
+\foreach \i in {0,...,14}{
+ \ifnum\i<5
+  \draw[secondary,dashed] (.64+.72*\i,3.37) rectangle ++(.57,.78);
+ \else
+  \draw[blue,fill=blue!9] (.64+.72*\i,3.37) rectangle ++(.57,.78);
+  \node at (.925+.72*\i,3.76) {$3$};
+ \fi}
+\node at (2.34,2.83) {frame};
+\node[blue] at (7.62,2.83) {ten free heights};
+\node at (6,1.63) {$10\cdot 3=30$ bits};
+\node at (6,.74) {$2$ bits per block};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $q=2$, $r=4$ the frame fixes five points. The other ten
+each have three binary coordinates.}
+\gap
+On exact inputs a depth-$m$ tree has at most
+$q^{m(r-2)(q-1)}$ leaves. There are $q^{(r-1)(U-r-1)}$
+distinct messages by the reconstruction. Average success over
+uniform messages and coins. To get $2/3$, the leaf count must
+reach at least that fraction of the message count.
+\end{panel}
+\takeaway{Even a randomized adaptive strategy needs $\Omega_q(U)$ probes. Two joins per large support will suffice as targets.}
+
+\plate{7}{TWO KINDS OF VOTE}{What can we still trust on a plane that lies?}
+{A vote is a set of possible blocks at $L$. A candidate scores $+1$ inside it and $-1$ outside. Keep the projection as a separate vote.}
+\begin{panel}
+\sub{A false vote and a true one}{exact example}
+Return to the single error at $M$ on plate 2. Each row fits a
+full plane word perfectly. At $q=2$ each fit casts one singleton vote for its prediction and
+one vote for the entire set of blocks with that projection.
+\begin{fig}
+\starrows
+\fill[red] (2,4.43) circle(.134);
+\node[red,above] at (2,4.57) {$M$};
+\foreach \y/\u/\v in {4.43/{-1}/0,2.75/{+1}/2,1.07/{+1}/2}{
+ \node at (8.37,\y) {$\u$};
+ \node at (9.55,\y) {$+1$};
+ \node at (10.98,\y) {$=\v$};}
+\node at (9.52,5.1) {score of zero};
+\draw[solidline] (8,.58)--(11.5,.58);
+\end{fig}
+\captionline{The first row predicts $c$ modulo $L$. Its singleton
+misses zero. Its projection includes zero since $c\in P_c$.
+Both votes from each clean row contain zero.}
+\gap
+Let $w$ be the true row cost. The paper's rule in \emph{Votes
+from a punctured plane} gives at most $q$ votes and true score
+at least $q-w$. With a full fit of cost $u\le q-2$ it casts
+$q-u-1$ singleton votes and one projection vote. Failing that,
+only a projected fit of cost at most $q-1$ earns a vote.
+\end{panel}\hfill
+\begin{panel}
+\sub{Two rivals can share at most one vote}{visual proof}
+A singleton never contains two rivals. A projection vote contains
+both only if their blocks agree modulo the plane. Plate 3 allows
+that on at most one plane through $L$.
+\begin{fig}
+\foreach \x/\u/\v/\w in {3.45/1/1/{+2},7.45/1/0/0,11.45/0/0/{-2}}{
+ \draw[solidline] (\x-1.46,2.7) ellipse (1.52 and 1.39);
+ \fill[ink] (\x-1.94,{2.7+2*(1-\u)}) circle (2.6pt);
+ \draw[red,thick] (\x-.98,{2.7+2*(1-\v)}) rectangle ++(.18,.18);
+ \node at (\x-1.46,.65) {$\w$};}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+A dot and a square mark two candidates. The oval is one vote.
+Only the first kind increases their combined score.}
+\gap
+Thus any two distinct candidates score at most two together,
+even with a singleton for $L$ if received. On the full star the
+true block scores at least
+\[
+                  qt+1-2e-s\ge2.
+\]
+In the example its score is $4+1=5$. The paper shows how
+to find the winner without listing every block.
+\end{panel}
+\takeaway{On a sample we omit the vote at $L$. The same ceiling of two still holds for any two distinct blocks.}
+
+\plate{8}{SUCCESSIVE DIGITS}{How does one line record supply each successive digit?}
+{Now lift each point column over the length-$n$ unramified ring with residue field $\F_q$, $q=p^f$, $n\ge2$. Keep the frame fixed and pivots one.}
+\begin{panel}
+\sub{Subtract before extracting a digit}{from the paper}
+The pivot is the first nonzero coordinate of the residue column,
+scaled to one. Start with the known residues. Given the correct prefix modulo
+$p^j$, extend it arbitrarily by one digit respecting the frame
+and pivots. Compare this extension with a record modulo $p^{j+1}$.
+\begin{fig}
+\node at (6,4.88) {one coefficient modulo $8$};
+\foreach \y/\l/\a/\b/\d in {3.95/extension/1/1/0,2.95/observed/0/1/0,1.45/difference/1/0/0}{
+ \node[left] at (4.24,\y) {\l};
+ \node at (5.2,\y) {$\a$};
+ \node at (6.7,\y) {$\b$};
+ \node at (8.2,\y) {$\d$};}
+\draw[other] (6,2.53) rectangle (8.87,4.34);
+\draw[solidline] (4.73,.99) rectangle (5.67,1.91);
+\draw[secondary] (4.65,2.2)--(8.87,2.2);
+\node at (6,.41) {$2-6\equiv4\pmod8,\qquad \nu_2(4)=1$};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+The two rightmost bits agree. Subtract in the ring, divide the
+difference by $p^j$ and reduce modulo $p$. Call this map $\nu_j$.}
+\gap
+For $x+cy=\lambda_c z_c$, the record stores the coefficients
+$u_c$ of the lifted $z_c$ along fixed complement columns $C_L$
+in a basis completed by the two lifted anchors. Write $u'_c$ for
+the observed coefficients. Products of two corrections vanish
+since $2j\ge j+1$. For a clean record, \emph{The correction at a
+known prefix} gives the plate 1 block of the correction $h$, written
+$\delta h$, by
+\[
+   (\delta h)_{L;c}=\lambda_c C_L\nu_j(u'_c-u_c)\pmod L .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{One budget for all the digits}{local argument}
+Keep erasures. Temporarily erase a malformed record or one that
+disagrees with the known prefix. Otherwise apply the conversion
+on the left. What can a single bad record cost?
+\begin{fig}
+\foreach \x/\l in {5/{j=1},6.6/{j=2},8.2/{j=3},10.6/{\text{raw}}}
+ \node at (\x,4.9) {$\l$};
+\foreach \y/\l/\a/\b/\d/\w in {3.85/clean/0/0/0/0,2.62/erased/1/1/1/1,1.39/error/0/2/1/2}{
+ \node[left] at (3.67,\y) {\l};
+ \node at (5,\y) {$\a$};
+ \node at (6.6,\y) {$\b$};
+ \node at (8.2,\y) {$\d$};
+ \node at (10.6,\y) {$\w$};}
+\draw[solidline] (9.4,.77)--(9.4,5.19);
+\draw[highlight] (5.98,.91) rectangle (7.22,1.87);
+\draw[other] (7.58,.91) rectangle (8.82,1.87);
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+A record correct modulo $p^2$ first differs modulo $p^3$.
+At the next step it conflicts with the recovered prefix.}
+\gap
+A clean record stays clean at every correct prefix. An error
+can never cost more than its original two units. Thus the same
+raw weights bound every first-order problem, even when the
+locations of the visible errors change.
+\gap
+The paper's digit argument also puts the height change on
+plate 4 in the last digit alone, with the same support.
+\end{panel}
+\takeaway{Cache complete records. We can bound every future correction by looking at just one fixed pattern of faults.}
+
+\plate{9}{THE RANDOM BASIS}{Count the trouble caused by one bad line}
+{Write $W_L$ for the raw weight in the star outside $L$ and $\mu_L=W_L/D<1$. How large is the sum over our targets?}
+\begin{panel}
+\sub{Charge each meeting line once}{visual proof}
+A bad block at $M$ can spoil a punctured test at another line $L$
+only if $L$ meets $M$. Then those two lines span exactly one plane.
+\begin{fig}
+\draw[highlight] (1.11,2.72)--(10.86,2.72);
+\node[red,left] at (1.06,2.72) {$M$};
+\foreach \x in {2.21,5.98,9.75}{
+ \foreach \i in {0,...,5}{
+  \draw[blue,thick] (\x,2.72)--++({40+16*\i}:1.54);
+  \draw[blue,thick] (\x,2.72)--++({220+16*\i}:1.54);}
+ \fill[ink] (\x,2.72) circle(2.45pt);}
+\node at (6,.43) {$3\cdot6$ other lines};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+At $q=2$, $r=4$ count six other lines at each of three points.
+Only incidences with $M$ are drawn. Each gets $1/6$ of its weight.}
+\gap
+Each of the $q+1$ points of $M$ gives $J-1=D$ other
+lines, without repetition. A fault of weight $w$ contributes
+$w/D$ to $\mu_L$ at each. Thus
+\[
+ \sum_{\text{all }L}\mu_L=(2e+s)(q+1)<(q+1)D.
+\]
+This counts even faults sharing a plane.
+\end{panel}\hfill
+\begin{panel}
+\sub{Move all targets together}{local argument}
+Plates 5 and 6 need a target set $\mathcal T$ of size at most
+\[
+  2U+\binom r2+\binom r3(q^2+q+1)\le C U.
+\]
+Use $\binom rj\le2^r\le2U$ and $C=2+2(2+q+q^2)$. Choose a uniform invertible change
+of basis independently of the array and use the moved set.
+\begin{fig}
+\foreach \i in {0,...,6}{
+ \foreach \j in {0,...,4}{
+ \pgfmathtruncatemacro{\v}{7*\j+\i}
+ \ifnum\v<24
+  \fill[blue] (1.1+.62*\i,1.61+.72*\j) circle(2.65pt);
+ \else
+  \draw[secondary] (1.1+.62*\i,1.61+.72*\j) circle(2.65pt);
+ \fi}}
+\draw[secondary,->] (5.46,3.05)--(6.72,3.05);
+\node at (9.12,3.66) {one fixed line};
+\node at (9.12,2.62) {$\Pr(L\in\mathcal T)=24/35$};
+\node at (3,.7) {$22+2$ targets};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+In four binary coordinates the four planes give $4\cdot7-6=22$
+lines after pair overlaps. Two joins add the last point. Dots
+count records in arbitrary order.}
+\gap
+Every target is marginally uniform since a line basis extends
+to a basis of $V$. As
+$B=UJ/(q+1)$ and $qt<J$, multiply the all-line bound by
+$C U/B$. No independence across targets is needed.
+\end{panel}
+\takeaway{The expected sum of $\mu_L$ over the targets is bounded by $A=C(q+1)^2$, independent of dimension.}
+
+\plate{10}{THE FIRST BATCH}{How can one random sample protect every digit?}
+{Take $k=768A$. If $t<k$, scan all $B=O_q(U)$ lines. Otherwise sample $k$ distinct planes uniformly at each target and read them off $L$.}
+\begin{panel}
+\sub{Clip the cost of a badly hit plane}{local argument}
+Let $w_P$ count raw weight in $P$ outside $L$. The true score
+on this row is at least $q-w_P$ and at least $-q$ by plate 7.
+Divide the loss from $q$ by $q$ to get the upper bound below.
+\begin{fig}
+\draw[axis] (1.35,.87)--(10.68,.87) node[right] {$w_P/q$};
+\draw[axis] (1.35,.87)--(1.35,5.07) node[left] {$X_P$};
+\foreach \x/\l in {1.35/0,4.1/1,6.85/2,9.6/3}
+ \node[below] at (\x,.8) {$\l$};
+\draw[other] (1.35,3.67)--(6.85,3.67)--(6.85,.87);
+\draw[solidline] (1.35,.87)--(6.85,3.67)--(10,3.67);
+\node[left] at (1.35,3.67) {$2$};
+\node at (6.9,4.56) {$X_P=\min(2,w_P/q)$};
+\end{fig}
+\captionline{These are proof quantities. The reader need never know
+which planes carry a fault. The horizontal piece bounds the influence
+of even the worst plane.}
+\gap
+Since $D=qt$, the population mean of $X_P$ is at most $\mu_L$.
+Also $X_P^2\le2X_P$. Sampling without replacement gives
+nonpositive covariance, so the sample mean $\overline X_L$ has
+variance at most $2\mu_L/k$ conditional on the basis. Chebyshev
+bounds its chance of exceeding $\mu_L+1/8$ by $128\mu_L/k$.
+Sum over targets and average using plate 9. The failure
+probability is at most $128A/k=1/6$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Place the acceptance threshold}{visual proof}
+On the simultaneous good event, for every correct prefix the true
+score divided by $kq$ is at least
+$1-\overline X_L\ge7/8-\mu_L$. Accept a block scoring at least
+$1/4$ in these units.
+\begin{fig}
+\draw[axis] (1.95,1.2)--(10.92,1.2) node[right] {$\mu_L$};
+\draw[axis] (1.95,.46)--(1.95,5.19);
+\draw[solidline] (1.95,4.35)--(9.95,.75);
+\draw[other] (1.95,2.1)--(9.95,2.1);
+\draw[secondary,dotted,thick] (6.95,2.1)--(6.95,1.2) (9.95,1.2)--(9.95,.75);
+\foreach \y/\l in {4.35/{7/8},2.1/{1/4},.75/{-1/8}}
+ \node[left] at (1.95,\y) {$\l$};
+\node[below] at (6.95,1.17) {$5/8$};
+\node[above] at (9.95,1.23) {$1$};
+\node at (6.95,3.96) {true score bound};
+\node at (9.25,2.57) {threshold};
+\fill[ink] (6.95,2.1) circle(2.5pt);
+\end{fig}
+\captionline{To the left of the crossing, the true block must pass.
+To the right, it can fail. Even there its normalized score is
+strictly above $-1/8$ since $\mu_L<1$.}
+\gap
+If a wrong block passed, the two scores together would exceed
+$kq(1/4-1/8)=kq/8>2$. Plate 7 rules this out.
+The paper gives the search procedure.
+\gap
+If nothing passes, the target has raw weight $W_L>5D/8$.
+The sample event uses only the original records. There is no
+failure probability to add for another digit.
+\end{panel}
+\takeaway{Every request for help points to a line whose neighbors carry more than five eighths of the entire distance.}
+
+\plate{11}{THE COMMON PENCIL}{Where can two requests for help occur?}
+{Suppose distinct targets $L,M$ both have weight above $5D/8$. Their punctured stars share weight above $D/4$ since total weight is below $D$.}
+\begin{panel}
+\sub{Skew lines have too few connectors}{visual proof}
+If $L$ and $M$ are disjoint, a line meeting both is determined
+by one point on each. There are only $(q+1)^2$ possible pairs.
+\begin{fig}
+\foreach \x in {1.94,5.92,9.9}{
+ \foreach \u in {1.94,5.92,9.9}
+  \draw[secondary] (\x,4.31)--(\u,1.07);}
+\foreach \y/\l in {4.31/L,1.07/M}{
+ \draw[solidline] (1.38,\y)--(10.46,\y);
+ \node[left] at (1.33,\y) {$\l$};
+ \foreach \x in {1.94,5.92,9.9} \fill[ink] (\x,\y) circle(2.55pt);}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Three points on each line give nine pairs for $q=2$.
+Only endpoints describe incidences. Crossings of connectors
+in this layout have no meaning.}
+\gap
+In the sampling branch, $t\ge k$ implies $D=qt>16(q+1)^2$.
+Even if every connector is wrong, together they cost at most
+\[
+                       2(q+1)^2<D/8.
+\]
+This cannot supply the overlap. So $L$ and $M$ meet.
+\end{panel}\hfill
+\begin{panel}
+\sub{Most overlap passes through one point}{visual proof}
+Call the intersection $X$. A common neighbor missing $X$
+must join two distinct points of the plane spanned by $L,M$.
+It stays in that plane.
+\begin{fig}
+\fill[quiet] (.9,.62)--(8.1,.62)--(11.29,4.08)--(4.09,4.08)--cycle;
+\draw[solidline] (2.38,1.12)--(9.43,3.58) (4.11,3.64)--(7.7,1.06);
+\node[left] at (2.38,1.12) {$L$};
+\node[left] at (4.11,3.64) {$M$};
+\draw[other] (3.95,1.668)--(5.16,2.885);
+\foreach \x/\y in {3.95/1.668,5.16/2.885} \fill[ink] (\x,\y) circle(2.4pt);
+\foreach \x in {5.34,6.98,8.72} \draw[highlight] (5.905,2.35)--(\x,5.13);
+\fill[ink] (5.905,2.35) circle(2.75pt);
+\node[below=4pt] at (5.905,2.35) {$X$};
+\node at (9.97,4.79) {pencil};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The dashed join misses $X$. The three rising strokes suggest
+lines through $X$ that can leave the plane. Only marked
+intersections matter.}
+\gap
+Of the $q^2+q+1$ lines in the plane, $q+1$ contain $X$.
+Those missing it cost at most $2q^2<D/8$. Thus the pencil of all
+lines through $X$ carries weight
+\[
+                     f_X>D/4-D/8=D/8.
+\]
+Call such a point heavy.
+\end{panel}
+\takeaway{On the good sample event, two distinct doubtful targets meet at a heavy point even across different digits.}
+
+\plate{12}{THE SECOND BATCH}{How can we fetch the right stars without knowing which points are heavy?}
+{At the first inconclusive digit pick one doubtful line $L$ by a fixed rule. All the points we have to consider now lie on $L$.}
+\begin{panel}
+\sub{Count targets through each point}{local argument}
+There are fewer than $8(q+1)$ heavy points since
+$\sum_X f_X=(q+1)(2e+s)<(q+1)D$. The input fixes these
+points before we choose our random basis.
+\begin{fig}
+\draw[solidline] (1.05,2.69)--(10.75,2.69);
+\node[left] at (1.05,2.69) {$L$};
+\foreach \x/\n in {2.38/2,6/7,9.62/3}{
+ \foreach \i in {1,...,\n}{
+  \draw[secondary] (\x,2.69)--++({43+\i*95/(\n+1)}:1.43);}
+ \fill[ink] (\x,2.69) circle(2.55pt);}
+\draw[other] (6,2.69) circle(.24);
+\draw[highlight] (9.62,2.69)--++(66.75:1.43) node[above] {$M$};
+\node at (2.38,1.62) {include};
+\node at (6,1.62) {skip};
+\node at (9.62,1.62) {include};
+\node at (6,.63) {degree above $H$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Strokes suggest low and high target counts. The reader can see
+degrees directly from the target list. The actual cutoff is $H=48A$.}
+\gap
+Each fixed point has expected target degree at most
+$CUJ/B=C(q+1)$ by plate 9. By Markov's inequality, the chance
+that any heavy point has degree above $H$ is at most
+\[
+                 8(q+1)C(q+1)/H=1/6 .
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Fetch now for a later digit}{visual proof}
+Read the full star of $L$ and the stars of every target through
+each point on $L$ of degree at most $H$. This costs at most
+$1+(q+1)H$ stars. If no help is needed, omit this batch.
+\begin{fig}
+\foreach \x/\l in {3/{j-1},5.3/j,7.6/{j+1},9.9/{j+2}}{
+ \node at (\x,4.8) {$\l$};}
+\foreach \y/\l in {3.52/L,2.32/M,1.12/N}{
+ \node at (1.26,\y) {$\l$};
+ \foreach \x in {3,5.3,7.6,9.9}
+  \draw[blue,thick] (\x,\y) circle(.13);}
+\draw[highlight] (5.3,3.52) circle(.3);
+\draw[other] (4.54,1.8) rectangle (10.68,4.07);
+\foreach \x in {5.3,7.6,9.9}
+ \foreach \y in {3.52,2.32} \fill[blue] (\x,\y) circle(.13);
+\node at (7.6,.38) {digits in order};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+The ring marks the first request. Filled dots use full stars,
+open dots use the sample. $M$ is covered even if only a later
+digit would have caused trouble.}
+\gap
+On both good events, plate 11 puts any other doubtful target at
+a heavy point on $L$, and this point has degree at most $H$. Every
+required star is in hand. The correct blocks give the next digit
+in the original frame by plates 5 and 6. Induct from the residues.
+Abort on uncovered doubt or inconsistent reconstruction.
+\gap
+Count at most $CUk(q^2+q)$ reads first and $1+t(q^2+q)$
+per extra star, even on failure. Read each address only once.
+\end{panel}
+\takeaway{At fixed $q$ the cap is $O_q(U)$ complete records. The two failure bounds add to $1/3$, regardless of precision.}
+
+\plate{13}{THE PRICE OF CERTAINTY}{Can we also check that the input satisfies the promise?}
+{First drive the chance of a wrong recovery down to $\varepsilon$ on promised inputs. Then ask to distinguish every yes instance from every no instance.}
+\begin{panel}
+\sub{Repeat in parallel}{local argument}
+Take $b$ independent copies on the same input. Submit every
+first batch together and every second batch together.
+Return a strict majority of identical messages if one exists.
+\begin{fig}
+\foreach \x/\l in {2/{first},5.5/{second},9.6/{message}}
+ \node at (\x,4.95) {\l};
+\foreach \y/\l in {4/A,3.26/A,2.52/C,1.78/A,1.04/{\text{abort}}}{
+ \draw[blue,fill=quiet] (1.27,\y-.21) rectangle (2.73,\y+.21);
+ \draw[secondary,->] (2.91,\y)--(4.54,\y);
+ \draw[other] (4.77,\y-.21) rectangle (6.23,\y+.21);
+ \draw[secondary,->] (6.41,\y)--(8.54,\y);
+ \node at (9.6,\y) {$\l$};}
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad
+Three copies agree out of five. Each second list uses just
+its own first replies. Aborts count as failures.}
+\gap
+For $Z$ failed copies, independence gives
+$\mathbb E 2^Z\le(4/3)^b$. Thus
+$\Pr(Z\ge b/2)\le(4/(3\sqrt2))^b$. Use the full array
+when cheaper. For $0<\varepsilon\le1/3$, the paper proves the
+matching lower bound in \emph{Confidence under adaptive access}
+by hiding a different message along a transcript. The optimal cap is
+\[
+              \Theta_q(\min\{B,U\log(1/\varepsilon)\}).
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{One more change can break the promise}{visual proof}
+Take an exact array, erase $s=D\bmod2$ records and change
+$e=(D-s)/2-1$ others. This is a yes instance since its
+cost is $D-2$.
+\begin{fig}
+\wordrow{4.42}{0}{exact}
+\wordrow{2.87}{2}{yes}
+\wordrow{1.32}{3}{no}
+\draw[other] (5.57,.84) rectangle (6.41,3.35);
+\node at (6,.29) {one more error};
+\end{fig}
+\captionline{\argumentlabel{exact example}\quad
+For $D=6$, a third error takes the cost to six. A second word
+within two errors would differ from the first at most five times.
+All other records stay unchanged.}
+\gap
+Change any pristine record. Now the original fails and any
+qualifying word would differ from it on at most
+$2e+1+s=D-1$ lines, impossible.
+\gap
+With shared coins, the two decisions must differ with probability
+at least $1-2\varepsilon$. Each pristine record must therefore be
+read at least that often on the yes input. Summing gives at least
+$(1-2\varepsilon)(B-s-e)$ expected reads.
+\end{panel}
+\takeaway{At fixed field size and fixed positive error below one third, recovery costs order $U$. Checking the promise costs order $B$.}
+\end{document}

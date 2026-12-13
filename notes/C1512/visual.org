@@ -1,0 +1,106 @@
+#+title: Which lines should we read? • projective-block-recovery
+#+date: 2026-12-13
+
+* Editorial plan
+:PROPERTIES:
+:ID: org:01a271b4-9a99-7287-8d54-011344c7f5d4
+:ADDED: [2026-12-13 Sun 16:19]
+:END:
+For query complexity readers. How can the second list cover even a
+digit we have yet to see? Start with a binary plane that lies, show
+why reading all records near it repairs the lie, then bound how often
+we need that repair. Count distinct complete line reads on a fixed
+input. Arithmetic and record size still depend on precision.
+
+Use [[file:charter.org][approved scope]] and [[file:../../papers/projective-block-recovery/main.tex][manuscript]] at 2711c8d72.
+Adapt the first six plates of the [[file:../C1502/guide.org][first-order guide]] at b1983867d.
+Replace its final test and sampling argument to cover arbitrary lifts.
+The paper supplies interpolation, vote implementation, lift algebra
+and the adaptive confidence converse. The guide illustrates their use.
+For the local export, use the intended footer and record its status here.
+
+* Plate sequence and image descriptions
+:PROPERTIES:
+:ID: org:01a271b4-9a99-7287-8d54-0112a0efd298
+:ADDED: [2026-12-13 Sun 16:19]
+:END:
+1. A ternary line gives two quotient readings. Counting quotient
+   directions gives 15 points and 35 records in binary dimension four.
+2. A change at ab disappears along one direction. A single bad record
+   makes the punctured binary plane agree with the wrong block.
+3. One plane can hide the change under projection. The three
+   punctured rows contribute one, two and two differences plus the target.
+4. Restoring the two inspected symbols hides a six-symbol change.
+   Two fixed-list inputs differ only at the middle pair.
+5. Two coordinate triples overlap on a line. Differences of diagonal
+   entries agree across the overlap and determine one global adjustment.
+6. Two joins to a new point give independent quotient constraints
+   that recover its height in the chosen frame.
+7. One false singleton vote offsets a true projection vote. Only one
+   projection can include two different candidates together.
+8. Subtracting in the ring extracts a correction digit. A raw error
+   can cost zero, two and then one as the prefix grows.
+9. One faulty line charges three pencils of six other lines. A random
+   change of basis spreads 24 target addresses over 35 positions.
+10. Clipping bounds the variance. The true score reaches threshold
+    up to normalized weight five eighths on a single sampling event.
+11. Two large weights overlap. Connector counts exclude skew lines
+    and leave a heavy pencil at the intersection.
+12. Count targets through each point of the first doubtful line.
+    Fetch stars through low-degree points for every later correction.
+13. Parallel trials still take two batches. Three errors instead
+    of two in a six-position support can defeat the promise.
+
+* Coverage and transitions
+:PROPERTIES:
+:ID: org:01a271b4-9a99-7287-8d54-0111d063db9e
+:ADDED: [2026-12-13 Sun 16:19]
+:END:
+Checked against e592f14f4 including the conditional language in
+the abstract. The upper bound in =thm:access= needs both good events.
+Read the first six plates as the first-order problem. For that
+problem alone, skip plate 8. No computation or outside numerical
+premise enters the drawings.
+
+| Plate | License in the manuscript | Question carried forward |
+|-------+---------------------------+--------------------------|
+| Cover | =sec:records= and =thm:access= | What is one reading? |
+| 1 | =sec:records= | Can a single fault fool a local test? |
+| 2 | Example after =lem:plane-distance= applied to the binary plane | Can a full star be fooled? |
+| 3 | =lem:plane= and =lem:plane-distance= | What if probes miss most of the support? |
+| 4 | =sec:limits=, deterministic and fixed lists | Which lines suffice when clean? |
+| 5 | =prop:integration=, diagonal adjustment | What about larger supports? |
+| 6 | =prop:integration= and exact transcript count | Can we recover individual targets cheaply? |
+| 7 | =lem:votes=, =lem:extract= and =prop:star= | Does the cost survive conversion? |
+| 8 | =prop:lift= and =eq:lift-digit= | Can correlated targets avoid concentrated cost? |
+| 9 | =prop:integration= and =lem:sample= | Can we avoid a union bound over digits? |
+| 10 | =lem:sample= and =lem:threshold= | Where can two failures to decide occur? |
+| 11 | =lem:overlap=, connector count | Can we exploit weight we cannot see? |
+| 12 | =lem:overlap= and end of =sec:batches= | Can we verify the promise as cheaply? |
+| 13 | =sec:limits= and =prop:verification= | Recovery and testing have different orders. |
+
+* Checks and review handoff
+:PROPERTIES:
+:ID: org:01a271b4-9a99-7287-8d54-0110423c5c08
+:ADDED: [2026-12-13 Sun 16:19]
+:END:
+- [[file:../../papers/projective-block-recovery/visual_proof/access.tex][Source]] and [[file:../../papers/projective-block-recovery/visual_proof/access.pdf][guide]]. From that directory, =make update= then
+  =make check= reproduced the PDF and 14 ordered 180 dpi images.
+  The pinned TeX build issued no typesetting warnings. Nix warns
+  that the upstream TeX package name is deprecated.
+- Inspected cover and every plate in color and grayscale. Binary
+  incidence drawings count marked points only. The connector and
+  target degree drawings are schematic. The binary counts on plate 9
+  illustrate the basis calculation only. That dimension uses a scan.
+- Checked all page headers, footers and numbers, landscape A4, title,
+  author and subject. Each page has one unbordered HTTPS footer link.
+  The panel checker found 26 labels across 13 plates.
+- The expanded mechanism required a fresh visual read. The coordinator
+  relayed Astra’s suggestions. Plate 3 now names the two underlying
+  words, plate 7 makes clear that the projected set gets a single
+  vote, and plate 8 gives the section locator, pivot and block gloss.
+  The coordinator owns final disposition and README navigation.
+- Public destination pending. The coordinator checked
+  https://github.com/tavisrudd/projective-block-recovery and received
+  HTTP 404. As in [[file:../C1480/2026-12-13-balanced-export.org][balanced-trace-decoding]], local export uses the
+  intended repository address. Verify it again after repository creation.
