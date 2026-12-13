@@ -1,0 +1,219 @@
+#+title: C1489 · Proposed charter for projected-cauchy-monodromy
+#+date: 2026-12-13
+
+Private proposal for Tavis Rudd. Working alias =projected-cauchy-monodromy=.
+[[file:proof.org][Technical proof]] at 908adb24d and [[file:controls.org][cases and guide]] at 0b1e016fc.
+No approved alias, manuscript, baseline PDF or public destination for
+this proposal in the linked records. Four article sources below. Zero
+full reads, four partial reads. No priority or performance verdict.
+
+* Identity and reader
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6cea14d531b
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+Principal result T is the local Jordan table for the least homogeneous
+scalar equation of G. Readers of regular singular differential equations
+will ask whether a coincident signed sum loses a vanishing direction
+after projection to one coordinate. Even at resonance the exact number
+of independent variations is the occupation count. A missing or hidden
+logarithm would force an isolated exponential solution in one of two
+simple systems. The hardest step is checking those two exclusions
+separately. Local classes can still fail to distinguish the scalar germs.
+
+Primary venue class proposed for discussion is a specialist analysis
+journal covering differential equations and special functions. Assume
+familiarity with monodromy, meromorphic gauges, nilpotent blocks and
+ordinary Laplace transforms. Explain the endpoint lemma in terms of the
+jump of a logarithm and one missing pole string per chain. For a lattice
+Green function reader identify X with the anisotropic dispersion at the
+origin and state the choice of analytic branch. Avoid suggesting the
+rank of variation counts terms visible in a particular boundary value.
+
+* Placement and proof obligations
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6cda35a9f35
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+Open with the two balanced occupations at 1,2,3,4. State T for positive
+lengths including multiplicities, the meaning of local classes and the
+distinction between a branch and a full solution space. Give the
+mechanism for the resonant case near the statement. Suggested order:
+
+1. Apply the published simplicity argument and endpoint lemma after
+   checking coordinates, jump and growth (A).
+2. Exhibit the entire polynomial kernel and prove scalar minimality (B).
+3. Use one flip to evaluate the residue. Separate the odd case (C).
+4. Force all logarithms in the dual, then exclude polynomial variation
+   columns in the primal (D–E). Keep both recurrences in the main proof.
+5. Use the grading at infinity to retain the long chain (I).
+6. Compare identical local tables with differing moments (X).
+
+Use R for the scalar order, q for occupation counts, and distinct symbols
+for a spectral projection and the local meromorphic gauge. Keep the
+finite examples and the two-slot degeneracy. Put the analytic majorant
+in supporting material if needed. Omit recurrence optimization, global
+conjugacy, individual physical singular coefficients and radial Jordan
+tables. There are no existing manuscript passages to protect. All
+mandatory blocks remain reserved to Tavis. No author approval to draft.
+
+* Public and held dependencies
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6ccad2551f9
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+- Published input. Tavis Rudd, /The Picard–Fuchs Order of the Two-Dimensional
+  Sunset Pencil/, =sunset-order= v0.2.0, local TeX 86ce7e635, partial
+  lines 227–540, SHA-256
+  =b6071d9f5fdf4bc16e89368bc07da0a1f53613bc762f96f5547b4957e30f6c90=.
+  Cite =lem:cyclic= at the pulled-back system and =lem:lap= with the
+  assumptions in A. The first application in that article restores one
+  factorial and has rank D−b. Our projected transform also has rank D−b
+  but uses X and the unsquared s coordinate. The second restoration
+  gives closed-period order D−b−b_{⌊(n−1)/2⌋} for n≥2. This subtraction
+  is absent in G. Keep both variables explicit when introducing G.
+- Held provenance. [[file:../C1450/2026-12-12-scalar-cauchy.md][C1450 §§1–6]] and [[file:../C1454/2026-12-12-even-variation.md][C1454 §§1–6]] supplied the scalar
+  and finite arguments, including the packet's proposed system and
+  odd count as attributed in C1450. Both notes read in full at
+  533089220. C1489 proves the needed steps here. Section I uses the
+  projected system directly. The second-moment check in X uses elementary
+  independence. No private result is required as a black box.
+- [[file:../C1479/phasor-recurrences.org][phasor-recurrences]] is provisional. Its width and leading-polynomial
+  claims for squared-displacement moments share occupations and the
+  oscillatory basis but have a distinct conclusion. See that brief's
+  proof outline and [[file:../C1449/2026-12-12-oscillatory-rank.md][C1449 §1]] (partial). Only the separate cross-check
+  in controls uses its proposed width formula.
+- [[file:../C1455/2026-12-12-order-closeout.md][C1455 closeout]] read in full and [[file:../C1455/2026-12-12-radial-zero-infinity.md][radial tables]] §1 and projected
+  comparison excerpts (partial) concern another equation. Their finite
+  and infinite local tables stay separate. The radial argument uses the
+  projected input, so importing the radial result here would obscure
+  the direction of dependence. No reliance on =sunset-monodromy=,
+  projective certificates, formal proofs or program output.
+
+* Three external comparisons for calibration
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6cb77fc00a6
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+Reopened the cached pdftotext extractions on 13 December from the C1450
+reading list and verified each corresponding PDF hash. Ranges refer to
+extraction lines. The source observations concern those versions only.
+Writing choices and changes of variables are this reader's deductions.
+These excerpts calibrate the proposal. They supply no proof input.
+
+- Yen Lee Loh, [[https://arxiv.org/abs/1211.3368v1][Accurate Calculation of Off-Diagonal Green Functions on
+  Anisotropic Hypercubic Lattices]] (2012). Partial. Cache =arXiv:1211.3368=,
+  SHA-256 =b94e93e216e89c795b8d7afa001fd24c565f10177911f08381d9b4477d5908e8=.
+  Header, abstract and introduction opening, (4)–(5) and the van Hove
+  discussion, lines 1–18, 60–89, 340–63. At lattice index zero (4)
+  gives the upper boundary prescription for the same denominator.
+  State this dictionary before changing to the positive real Laplace
+  ray. Credit the signed locations separately from the variation ranks.
+- Dorin Dumitraşcu and Liviu Suciu, [[https://arxiv.org/abs/2607.25160v1][On the Irreducibility of the Differential Operators Associated to Random Walks in the Standard Euclidean Lattice]]
+  (2026). Partial. Cache =arXiv:2607.25160=,
+  SHA-256 =94b97f68e2a07b1ddf920e8bcad14ee5ca39b590fb5b6964c572da780b7331af=.
+  Header and opening excerpts 1–12, 22–35, 44–55, Theorem 2 and
+  Corollary 2 through the even-case proof transition 1080–1141.
+  Their order-d lattice series theorem enumerates singularities,
+  exponents and analytic solution dimensions separately. State the
+  equal-step comparison before the mixed case. Keep local solution
+  claims separate from irreducibility under changes of variable.
+- D. Arinkin, [[https://arxiv.org/abs/0808.0699v1][Fourier Transform and Middle Convolution for Irregular D-Modules]]
+  (2008). Partial. Cache =arXiv:0808.0699=,
+  SHA-256 =9895a36feca210894534f5d3019d7bba94155ae4e70da9c979d430339cba39ca=.
+  Header, introduction 15–29, Theorem A opening 244–58, Corollary 2.3
+  and proof 295–316, formal type discussion 338–46. The corollary
+  relates finite formal vanishing cycles to local Fourier data. Credit
+  that general mechanism. If invoking it later, check the exact extension,
+  Fourier sign and formal-to-analytic passage. Retain the explicit D–E
+  argument to make the proof independent of that comparison.
+
+* Review record
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6ca8d00f85f
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+Independent technical read requested for 908adb24d. No findings or
+disposition assumed. A technical review cannot certify the future
+manuscript. Approval of scope, venue and split remains with Tavis.
+Calibration is provisional. No novelty search or ledger verdict here.
+
+* Editorial checklist · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6c9c9f58dd5
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+Preparation locators respectively refer to this header, Identity and
+reader, Placement and proof obligations with T–X, the three external
+comparisons and the dependency map. Pending items apply after independent
+technical disposition and author approval. Guide planning alone leaves
+all rendered checks open.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6c83f23a558
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6c77d8ca769
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e59-7d08-7797-bd15-e6c60e9f0961
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

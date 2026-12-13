@@ -53,3 +53,20 @@ any proof dependency on unreleased material.
 Record evidence and limits, independent technical review, dispositions
 and a calibrated editorial brief. Give Opus one concrete example and
 a precise comparison task. Withhold performance and priority claims.
+
+[[file:proof.org][Proof T–X]] frozen at 908adb24d for independent technical review.
+[[file:controls.org][Exact controls for C1677 and private visual plan]] at 0b1e016fc.
+[[file:brief.org][Proposed charter, dependency map, checklist and review status]].
+Keep STARTED for findings and disposition. No author approval to draft.
+
+** Mystery ledger · preliminary
+:PROPERTIES:
+:ID: org:01a26e59-7cfb-750b-abe7-385bd2445b70
+:ADDED: [2026-12-13 Sun 00:41]
+:END:
+The projected order uses the published endpoint lemma after a new
+coordinate check. D–E distinguish missing logs from logs hidden in the
+kernel. I explains the surviving long chain at infinity. X separates
+local classes from the second moment even for exponentially many lists.
+The proof does not determine simultaneous conjugacy or the apparent
+coefficient poles. Review and post-review closeout remain pending.
