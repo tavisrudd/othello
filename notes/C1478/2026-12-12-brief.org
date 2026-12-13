@@ -81,7 +81,7 @@ remain pending. Record the exact revision, findings and resolutions here.
 :ADDED: [2026-12-12 Sat 22:56]
 :END:
 
-- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
@@ -168,3 +168,87 @@ Corollary 3.4 and Theorem 4.2 of [[https://qseries.org/fgarvan/papers/alternativ
 fix the cubic nome and modular normalization. [[file:../main/2026-12-12-five-sample-e-return.md][Import notes]] corroborate
 these readings. The original Shioda–Inose chapter was access limited.
 Use the precise oriented classification as stated by Shimada.
+
+* Frozen first reading · 13 December 2026
+:PROPERTIES:
+:ID: org:01a26e42-371e-761f-a75f-1bd77a72afa6
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+[[file:../../papers/skewness-k3-five/main.pdf][A K3 Period for Sample Skewness with Five Observations]], Tavis Rudd,
+December 2026. First paper =6de443245=, 11 pages, SHA-256
+=019074f53ec16b5f0e001e280003740947b856745871f896f08704db38330afe=.
+No public mirror or DOI. [[file:guide-plan.org][Private plate plan]]. Review the assembled
+paper independently of the prior technical read and reveal this
+brief only in the calibrated pass. The coordinating editor owns
+the two cold assignments, later dispositions and revision authority.
+
+** Claim dependencies and trust
+:PROPERTIES:
+:ID: org:01a26e42-371e-761f-a75f-1bd6b8f41d07
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+- =thm:d5= uses =lem:normalization=, =prop:denom=, =lem:separation=,
+  and Wan–Zucker (53). It refers to divisor-five sample skewness.
+  The short-probability statement uses continuity at a regular value.
+- =lem:normalization= is proved by coarea and Newton's identities.
+  =prop:real= uses §2's twisted real form, Brandhorst–Hashimoto 70a,
+  Schütt–Shioda's component and lattice results and an integral graph
+  class. The 3-primary group and the real axis require separate checks.
+- =prop:marking= uses one local Picard–Lefschetz reflection after
+  excision and Clausen with the quadratic transformation.
+  =prop:rational= compares both marked rows via the oriented
+  classification, the cubic inversion formulas and Jacobi identities.
+  =lem:local= treats both branches at a double root. =prop:denom=
+  needs only the smooth generic charts and rationality at 5.
+- =lem:separation= uses monotonicity, convexity and tail estimates in
+  Appendix A. Its 15 arithmetic entries and the target are backed
+  by [[file:../../papers/skewness-k3-five/verification/README.md][the replay]] at =cdf2c67cb=. The paper-local =chamber-separation=
+  identifier on the lemma and theorem resolves in [[file:../../papers/skewness-k3-five/verification/evidence.json][evidence.json]].
+  This is the non-Lean pattern of =skewness-k3=. No formalization
+  or formal checker claimed. The supplied CPython transcript and
+  assertions require CPython, outside Ergodis and Evolve. The
+  unmodified script and transcript match the C1446 hashes. Replayed
+  with 3.13.18 and 3.12.12. See [[file:../C1446/2026-12-12-five-sample-e-replay/README.md][C1446]] for the independent Arb comparison.
+- No broad priority statement. The Lawford comparison concerns
+  Theorem 5 specifically. [[file:../C1446/2026-12-11-c1446-d5-closed-form.md][C1446 item 6]] owns the earlier search.
+  The original classification chapter access gap above remains
+  flagged for source verification. The paper cites the precise
+  theorem in Shimada. No explicit isomorphism or eta identity used.
+
+** Rendered and editorial checks
+:PROPERTIES:
+:ID: org:01a26e42-371e-761f-a75f-1bd5326c0b27
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+- Charter, stylistic model, governing principles and layered exposition.
+  The opening gives the probability, obstruction and one-point grid
+  on page 1. The transition to chamber measure precedes the complex
+  model. §§4 and 6 give space to the geometric and local inferences.
+- Introduction, abstract and README. The theorem and lede specify
+  the same population and central value. No programme banner.
+  The six-observation comparison names the separate paper.
+  Checked GitHub math spelling, byline, title and month. No deposited
+  DOI badge applies.
+- Theorem architecture and evidence. Semantic labels, cross-links
+  and proof hypotheses checked. The appendix gives independently
+  checkable rational steps. No computational search enters the claim.
+  The standard TeX disclosure matches =skewness-peaks= byte for byte.
+  README disclosure matches =weighted-sphere-moments=. License copied.
+  Process scan hits only the mandatory block.
+- Literature, terminology, exact data and tone. Calibration locators
+  above. Use modulus k, distinguish cubic and elliptic nomes, compare
+  the two signs together, and preserve integral versus dual periods.
+  Three inline arrays compare the two markings, valuations and sums.
+  No float or figure depends on a page number.
+- Sentences and close. The appendix explains what sets the arithmetic
+  precision. Read the statements and transitions in sequence and
+  removed ambiguity about the sign of the real two-form.
+- Revision checks. From =papers/skewness-k3-five=, =make update=
+  followed by =make check= with isolated temporary builds and pinned
+  inputs matched the PDF bytes. Only the future Nix TeX package
+  deprecation notice remains. Inspected every rendered page and
+  the revised pages anew, including the two tables and appendix
+  endpoints. Review, final validation and export gates remain open.

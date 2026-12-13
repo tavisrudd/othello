@@ -1,0 +1,68 @@
+#+title: C1478 · A private guide to the absolute period
+#+date: 2026-12-13
+
+* Scope
+:PROPERTIES:
+:ID: org:01a26e42-372a-755c-b2c5-8db24878bf21
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+Use the [[file:2026-12-12-brief.org][charter]] and [[file:../../papers/skewness-k3-five/main.pdf][eleven-page paper]] at =6de443245=. Arithmetic
+geometers and probability readers should be able to explain why
+one intersection and a loose numerical interval can determine a
+density. Use the whole proof, from divisor five to the Gamma quotient.
+Mark imports and mathematical omissions on the plate. The guide
+does not independently prove the classification or the local bounds.
+Tavis Rudd, December 2026. Private, no public release or confirmed
+repository destination. No link in the footer until there is one.
+
+* Page sequence
+:PROPERTIES:
+:ID: org:01a26e42-372a-755c-b2c5-8db15b5d306e
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+- Cover. Cross two circles by two real intervals. Pick the single
+  common pair of coordinates. Which lift belongs to the torus?
+  Illustration of =prop:marking=, with incidence only.
+- 1. Take the five readings −2 through 2. Read their sum and cubic
+  sum, then change the height of the rescaled quintic. The horizontal
+  intersections explain why five real roots describe one chamber.
+  Introduce coarea and T. How do the chambers meet? §2.1.
+- 2. Count the triple and double corners in a disc, sharing each
+  across permutations. Deduce Euler characteristic and self-pairing.
+  Read the hyperplane direction orthogonal to the period plane.
+  What fixes the real axis on the quotient? §2.2 and =eq:y-norm=.
+- 3. Use the two possible rectangular period grids in fixed T units.
+  Compare the real period 240T with each horizontal step. Identify
+  the length on the square-12 axis. How can it be compared with an
+  explicit integral? =prop:real= imports the K3 lattice calculation.
+- 4. Cross the base and fibre circles by the segment and root interval.
+  The two signs over the crossing give one torus lift. What does a
+  single circuit do to this primitive torus? =prop:marking=.
+- 5. Follow the exchange of hypergeometric arguments and reflect
+  the torus class in the vanishing sphere. Pair the two integral
+  basis vectors with each square-12 vector. Which quantities are
+  algebraic under the two embeddings? §§4–5 and the classification.
+- 6. Compare the two real scales, square and divide by conjugate
+  factors. In a second panel compare the competing differential
+  estimates at a double root. Which denominators can remain?
+  =prop:rational=, =lem:local= and the cubic inversion formulas.
+- 7. Balance the local accounts at 2 and 5. Read the rounding at 5
+  and the integer spacing at 2. How precise must the final comparison
+  be? =prop:denom=, with the generic source chart and bounds imported.
+- 8. Compare midpoint and trapezoid areas. Use =lem:separation= and
+  its rational replay to select exactly one integer on the scale
+  for 8R. Positivity, coarea and the singular modulus give the answer
+  in =thm:d5=. No further calculation of an isomorphism is needed.
+
+* Private checks
+:PROPERTIES:
+:ID: org:01a26e42-372a-755c-b2c5-8db005949202
+:ADDED: [2026-12-13 Sun 00:16]
+:END:
+
+Use the house templates and inspect plate baselines, right-edge
+labels, grayscale, mathematics, links and phone-width jumps. Keep
+the replay separate. Recheck the story against the final manuscript
+and obtain an independent retelling before release.
