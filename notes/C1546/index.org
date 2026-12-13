@@ -57,3 +57,5 @@ a reason to reject it. Retain ordinary global bounds if cheaper.
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
 - [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
 - [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]
+
+See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

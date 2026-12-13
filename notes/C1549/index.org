@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1549
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis asks how C1543 and earlier results could improve structure discovery in Ergodis Evolve.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 12:00]
   Note: Assess Evolve proposal ordering, counterexample-guided discovery and exact admission.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 12:04]
+  Note: Reviewed component reduction and probe-order certificates. Ergodis C1699 holds the Opus assessment.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,12 +40,52 @@ Use approximate evidence to choose where Evolve searches for exact structure
 
 Private analysis under notes/C1549/. See [[file:../C1543/index.org][the heuristic study]]. No changes to implementations or demos.
 
-* TODO Use approximate evidence to choose where Evolve searches for exact structure
+* DONE Use approximate evidence to choose where Evolve searches for exact structure
 :PROPERTIES:
 :ID: org:01a270c7-4980-7039-adb6-163a911e734a
 :ADDED: [2026-12-13 Sun 12:00]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 12:04] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Separate discovering a representation from choosing among known
 plans. Give a concrete search example, cheap evidence to prioritize
 it, independent acceptance requirements and controls for Opus.
+
+* Recommendation for Evolve · 13 December
+:PROPERTIES:
+:ID: org:01a270cb-0da3-737a-bde5-a24c5633af6b
+:ADDED: [2026-12-13 Sun 12:04]
+:END:
+Read [[file:discovery.org][where to search]] and [[file:probes.org][how to audit a probe order]].
+[[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the assessment for Opus.
+1. Remove impossible groups by rule propagation before scoring.
+2. For expensive survivors, predict which small probes expose
+   a useful distinction. Compare direct counts and full hashing.
+3. Use localized failures to suggest guarded reductions. Retain
+   alternative representations. Check every proposed rule on
+   its declared region and transitions before applying it.
+4. Charge discovery, checking and expansion through first net
+   saving. No measured performance or novelty claim.
+
+Two cold Astra reads accepted with minor clarifications. The
+first traced both fixtures against the source. Clarified the
+redundant conflict and common signature requirement. The second
+checked the coverage argument and sampled greedy guarantee.
+Included its tighter recurrence sum and joint error conditions.
+Both mystery ledgers are in the reports. No incidental lead
+outside the requested search.
+
+* Related cards
+:PROPERTIES:
+:ID: org:01a270cb-0da3-737a-bde5-a24bb86fad6e
+:ADDED: [2026-12-13 Sun 12:04]
+:END:
+- [[file:../C1493/index.org][C1493 · Exact quotient tests]]
+- [[file:../C1534/index.org][C1534 · Hidden symmetry example]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics]]
+- [[file:../C1544/index.org][C1544 · Failure witnesses]]
+- [[file:../C1546/index.org][C1546 · Coverage assumptions]]

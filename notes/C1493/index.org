@@ -88,3 +88,5 @@ applied comparison for Opus. Use a private report if no paper is justified.
 
 - [[file:../C1537/index.org][C1537 · Agreement under private losses]]
 - [[file:../C1541/index.org][C1541 · Individual changes in attention gates]]
+
+See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

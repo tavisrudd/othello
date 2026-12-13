@@ -97,3 +97,5 @@ counting distinct nonzero columns. No priority or measured
 performance conclusion. See each report's mystery ledger.
 These comparisons directly answer the task, with no separate
 incidental discovery.
+
+See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

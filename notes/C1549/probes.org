@@ -1,4 +1,4 @@
-#+title: C1549 · How many expensive comparisons could a few probes rule out? · 13 December 2026
+#+title: C1549 · How many candidate pairs could a few probes rule out? · 13 December 2026
 
 * Certificate for the search heuristic
 :PROPERTIES:
@@ -22,7 +22,9 @@ with S. Thus for any current S the best k-test value OPT satisfies
 Indeed charge pairs covered by an optimal set outside the current
 coverage to individual tests of that set. Pad by zeros as needed.
 Keep the smallest upper bound seen across prefixes. It certifies
-the score of an arbitrary learned order as well. With exact greedy
+the score of an arbitrary learned order as well. For a positive
+upper bound U and positive optimum, the observed k tests earn at
+least F(S_k)/U of optimum. With exact greedy
 steps the residual to OPT contracts by at least a 1/k fraction
 at each step through k, giving 1−(1−1/k)^k for 1≤k≤M.
 This is the classical [[https://link.springer.com/article/10.1007/BF01588971][Nemhauser, Wolsey and Fisher]] guarantee
@@ -42,10 +44,11 @@ h simultaneously except with probability δ by conditional
 Hoeffding and a union bound. The empirical leader is within
 2h of the best true gain. The same contraction proof gives
 
-   F(S_k) ≥ [1−(1−1/k)^k] OPT − 2kh.
+   F(S_k) ≥ [1−(1−1/k)^k] (OPT − 2kh).
 
 When using the earlier upper certificate, add h to each estimated
-gain and evaluate F(S) exactly or protect its own error separately.
+gain for every remaining test at that prefix. Evaluate F(S)
+exactly or split the joint error budget to cover its estimate.
 For equal pair weights on all pairs of n rows, count unresolved
 pairs exactly as Σ_B |B|(|B|−1)/2 over current signature buckets.
 A split into sizes u and v removes uv pairs. For a binary test,
@@ -65,7 +68,7 @@ Bucket count lacks diminishing returns. The coverage theorem
 does not apply to class count, saved facts, probability of
 admission or execution time. In [[file:discovery.org][the entity example]] use
 the weighted representative bound for facts and an independent
-admission check for truth. With unequal test costs the cardinality
+admission check for truth. With a total cost budget and unequal costs the cardinality
 guarantee also requires replacement.
 
 * Mystery ledger · ej and tt

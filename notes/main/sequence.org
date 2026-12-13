@@ -119,6 +119,8 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
      Then [[file:../C1546/index.org][C1546 · search coverage]], [[file:../C1547/index.org][C1547 · prediction robustness]]
      and [[file:../C1548/index.org][C1548 · sampling]]. These are research gates, with no
      change to approved paper scopes or the Ergodis queue order.
+     [[file:../C1549/index.org][C1549 · Evolve discovery]] uses exact rule propagation before
+     [[file:../C1549/probes.org][ranking probes]] for hidden structure. [[file:~/src/ergodis-private/notes/C1699/index.org][Ergodis C1699]] owns the comparison.
    - [[file:../C1534/index.org::*Portfolio decision · 13 December][C1534 · active inference across the portfolio]]. Start with one
      batch versus adaptive testing. For AI compare what the
      cache learns from a miss with the cost of causing it.

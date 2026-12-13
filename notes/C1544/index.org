@@ -59,3 +59,5 @@ retain the one-change result as a diagnostic.
 - [[file:../C1537/index.org][C1537 · Common bits]]
 - [[file:../C1538/index.org][C1538 · Adaptive comparator]]
 - [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+
+See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

@@ -112,3 +112,5 @@ No priority verdict, new paper allocation or public changes.
 - [[file:../C1542/index.org][C1542 · When to observe a noisy network]]
 
 [[file:../C1534/programme.org][Ranked follow-ups, comparison criteria and application leads]]
+
+See [[file:../C1549/index.org][C1549 · choosing where Evolve searches for structure]].

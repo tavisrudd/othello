@@ -52,7 +52,10 @@ variable in the rule to be selected. A selected body variable
 must occur in the head, since the head must select some entity
 and a second variable or constant fails. The other exclusions
 and conflicts follow from the single column and single variable
-requirements. Conversely a conflict-free union selects no
+requirements. Among survivors the cross-component variable
+conflict is redundant. Both variables would occur in that rule’s
+head, forcing two columns of its relation. Thus relation conflicts
+alone suffice between survivors. Conversely a conflict-free union selects no
 constant, selects every occurrence of each chosen variable,
 and propagates each body entity to its head. These are exactly
 the four rule checks. This does not prove anything about facts,
@@ -99,7 +102,9 @@ For a valid position choice in the equal-slice problem, let w_u
 be the number of facts in the masked slice of entity u. Identical
 slices have equal w. Group by length and cheap necessary signatures,
 such as per-relation counts, then probe selected columns of the
-sorted masked slices. Two unequal answers disprove equality.
+sorted masked slices. Compare the same masked entry or deterministic
+signature across a bucket, even if previous results selected the
+probe. Two unequal answers disprove equality.
 Identical hashes are tentative. For each tentative bucket B of
 common length w_B, the removable facts in that bucket are at most
 
