@@ -1,0 +1,179 @@
+#+title: C1502 · Can a second read rescue a calibration table?
+#+date: 2026-12-13
+
+* Private recommendation for Opus
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a3427fb47f23
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+Use a synthetic storage audit of a projective calibration grid.
+A fixture builder retains the labelled grid and its frame convention.
+The archive stores transverse residuals for each line. A reader wants
+to restore the calibration columns after some records went missing
+and others were silently replaced. Show the reader two buttons with
+different contracts, “recover under a fault budget” and “check the
+whole archive”. The first can save probes. The second can support a
+distance claim about the stored array.
+
+This is an exact finite-ring fixture. No camera measurements, physical
+noise model, production deployment or throughput evidence is assumed.
+The attraction for a storage engineer is a testable read policy on an
+indexed, immutable snapshot. A coding theorist can check every local
+decision and see why nonadaptive random probes face a different bound.
+An archive storing only pass/fail collinearity flags lacks the inputs.
+
+* A missing record and two silent replacements
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a34122736dc0
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+Take binary residue labels in four dimensions and three digits over
+the integers modulo 8. There are 15 points and 35 lines. Fix the
+basis columns and the all-ones column. Use ordinary binary columns
+everywhere except at \(x=e_1+e_2\), where the stored configuration has
+\[
+                 v_x=x+2e_3+4e_4 .
+\]
+A line record is the ordered pair of transverse coefficients of its
+third column in the basis formed by the two lifted anchors and two
+specified complement columns. The pair costs one probe. Keep the
+[[file:lift.org][frame and record conventions]] fixed for every comparison.
+
+Erase \(L=\langle e_1,e_2\rangle\), whose anchors and complement in
+coordinate order give the answer (2,4). For \(d=e_3\) and
+\(d=e_3+e_4\), use anchors d and x+d on the line through x and d,
+with complement \(e_2,e_4\). Supply (0,6) on both. To check the true
+pairs, subtract the sum of the two binary anchor columns from vₓ.
+The remainder is \(4e_4\) in the first case and \(2e_4\) in the second.
+All other records come from the true columns, with any fixed valid
+anchor and complement choices. The three planes through L add the
+directions \(e_3,e_4,e_3+e_4\) respectively. Call them P, Q, S.
+Here \(D=2\cdot3=6\) and \(2e+s=5\).
+
+** What the erased line sees
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a3407b02f6ef
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+Use the [[file:patch.org][star rule]] on digit differences. Each punctured plane
+has six lines. A perfect full fit gives a singleton vote and a vote
+for all answers with the same exterior projection. A single nonzero
+exterior error rules out an exact exterior fit by punctured exterior
+distance two. At q=2, with no punctured erasures, this leaves no vote.
+
+1. Start from binary columns, subtract their residuals modulo 4 and
+   divide by two. The first replacement changes the exterior bit
+   of P because \(e_4\notin P\). The second is invisible modulo 4.
+   Q and S each give both votes to the correct answer \(e_3\bmod L\).
+   The score is four.
+2. With that prefix recovered globally, extend x provisionally to
+   \(x+2e_3\). Temporarily erase the first replacement since it
+   fails the prefix comparison. On the second replacement the
+   provisional residual is (0,−2)=(0,6), so its apparent increment
+   is zero. Its true increment is (0,4). After division by four
+   this error survives projection since \(e_4\notin S\).
+   P gives just its exterior vote at cost one, Q gives both votes
+   and S gives none. The score for \(e_4\bmod L\) is three.
+
+The recovered pair is (2,4). This traces one line. Recover the
+columns using the [[file:integration.org][full pass]] at each digit before depending on
+their prefixes. On final replay restore the temporary erasure to the
+comparison. It counts as a disagreement again. Charge the original
+two altered records and one erasure exactly once each.
+
+** A wrong plane that passes every local test
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a33f981793d9
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+Reset to the true array and erase L again. Now replace just the two
+other lines through x in P with their values from the alternate lift
+\(v'_x=x+2e_3\). Every other column stays fixed. The final-digit
+change along \(e_4\) affects exactly the seven lines through x
+except the join with \(e_4\). Both replacements therefore differ.
+P fits the alternate digit perfectly. Q and S fit the true digit.
+The full score for the true digit is \(2+2-2=2\), just enough.
+
+For this target with correct prefixes, k independent plane draws
+with replacement all predict the wrong digit with probability
+\(3^{-k}\). Any mix of P and a clean plane forces a star read.
+Each distinct sampled plane costs six records. A full star costs
+19 including L, with cached records counted only once. This is a
+single-target calculation. The success guarantee for all targets
+uses the random basis and the shared budget in [[file:access.org][the access proof]].
+
+** Equality and a misleading success
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a33ecfca8c25
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+The same two arrays differ in six places. Erase L and one other
+difference. Split the four remaining differences evenly between
+the two arrays. Both explanations cost six. Strict replay rejects
+both, and triangle distance excludes a third at cost below six
+since its disagreements plus two would have to cover the four
+remaining differences. Conversely replace all six with the alternate
+values. Replay accepts that lift with zero discrepancies, even if
+the original was sent. The radius certifies proximity to the input.
+
+* A finite read budget for the storage audience
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a33d765ddb96
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+For a larger synthetic instance take q=2, r=17 and three digits.
+There are \(U=131071\) points, \(J=65535\) lines per point,
+\(B=UJ/3=2863245995\) records and \(D=65534\). A complete record
+has fifteen even residues modulo eight, or thirty packed payload
+bits before erasure markers, indexing and alignment. This is about
+10.7 decimal GB of payload. A budget of 30000 replacements and
+5533 erasures still lies strictly inside the radius.
+
+The following are analytical ceilings for this fixed instance.
+Keep the actual target count in the averaging argument. It is at most
+\[
+ T=2U+\binom{17}2+7\binom{17}3=267038 .
+\]
+The expected sum of contaminated fractions is below \(18T/U<37\).
+Use nine draws per target. Abort before reading a 1999th fallback
+star. The probability of a wrong unanimous decision is at most
+\(37/256<1/6\), and the fallback tail is at most
+\(9\cdot37/1998=1/6\). Count each fallback once across digits.
+Reuse the same initial planes and cached raw records. Abort on a
+failed solve or failed star decode. With \(t=32767\), the cap is
+\[
+       54T+1998(1+6t)=407232846 < B/6 .
+\]
+Thus even this conservative probe ceiling beats the randomized
+nonadaptive worst-case lower bound for success at least two thirds
+on every promised array. The deterministic lower bound is B/2.
+The recovery trial uses one initial batch and at most two further
+batches. Its input must be fixed before the random choices.
+
+* Feasibility decision
+:PROPERTIES:
+:ID: org:01a26ee1-8a68-76fc-b9db-a33c3fe6e810
+:ADDED: [2026-12-13 Sun 03:10]
+:END:
+
+Proceed first with the 35-record fixture. Require the trace, forced
+fallback on mixed predictions, equality rejection and misleading
+success controls above. Distinguish a trial abort from a proof of
+infeasibility. For a complete decision use deterministic decoding
+and full re-encoding against every original record. A failed replay
+of a randomized candidate alone can discard a good input.
+
+Keep the large instance as a budget illustration. Hundreds of millions
+of random record probes could be expensive even if a packed sequential
+scan fits comfortably. An index build, page fetches, arithmetic, cache
+space, repeated trials and final verification need separate accounting.
+A later engineering comparison would need a supplied index and a
+sequential baseline on the same snapshot, with bytes transferred,
+rounds, memory and end-to-end time recorded separately. The probe
+theorem alone cannot choose the faster storage strategy.
