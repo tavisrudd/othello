@@ -1,0 +1,149 @@
+#+title: Morning handoff · Which papers and demonstrations to lead with
+#+date: 2026-12-13
+
+* Start here
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e6644ed32e6f
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+The release objective covers all held algorithms, including statistics,
+with the next Ergodis release. This is the proposed reading and
+announcement order. Tavis decides scope, release dates and public
+destinations. Keep private material here until then.
+
+1. In Othello use =c 1480= and [[file:../main/sequence.org][main sequence]]. Follow [[file:release.org][the release tree]]
+   for the full inventory, published overlaps and matching Ergodis
+   cards. [[file:reading.org][The proof map]] gives the individual arguments, reviews and
+   examples. Open the owning card before revising a result.
+2. In =~/src/ergodis-private= read [[file:~/src/ergodis-private/notes/C1669/index.org][C1669]] and [[file:~/src/ergodis-private/notes/C1673/index.org][C1673]] with the
+   individual assessment cards. The same number in Othello has a
+   different meaning. Opus owns architecture, implementations and
+   demos. The planning notes here authorize no deployment.
+3. [[file:source-tree.org][Sources after 15:00 Vancouver on 11 December]] · [[file:ergodis-inventory.org][Ergodis packets]]
+   · [[file:other-notes.org][nearby branches]] · [[file:papers.org][historical count]]. The eleven manuscripts
+   in ten directories across five fields refer to the 35 hours
+   ending 23:34 on 12 December. Do not add proof notes, revisions
+   or guide PDFs to that count.
+
+* Decisions with the highest return
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e663da303a57
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+** 1 · AI · choose a token before the last clue arrives
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e662d007c160
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+Read the [[file:../C1505/visual_proof/tokens.pdf][five plates]] and [[file:../C1505/opus.org][visitor sequence]] first. Seven tokens,
+all input masses one. Five slots suffice in hindsight. With the
+special token last, deterministic retention needs six. With five,
+the best success against a fixed ending is 2/3. Shuffle the input
+and it becomes 20/21. Keep the adaptive challenge separate from
+the probability game.
+
+The [[file:../C1505/pool.org][shared budget theorem]] makes the consequence visible at 64
+requests. The same 320 slots fit all offline witnesses. With all
+ordinary tokens first, a known reveal order and all summaries kept
+until the end, the sharp online guarantee that all pass is
+$(2/3)^{32}$. Show how the optimal strategy changes if failures
+are allowed. [[file:../C1505/brief.org][Proposed opening]] · [[file:../C1494/brief.org][larger paper]] · [[file:~/src/ergodis-private/notes/C1693/index.org][Ergodis C1693]].
+
+For the scale study switch explicitly to [[file:../C1494/opus.org][synthetic retrieval flags]].
+Up to 1,048,576 records, a scalar score and a binary flag. The exact
+bound for the whole slider permits nine final records, up to sixteen
+during construction, at two parts per million. Test representation,
+preprocessing and repeated-query costs. No trained-model claim.
+
+** 2 · Statistics · what can three missing signs tell us?
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e661906446ef
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+Start with [[file:../C1492/visual_proof/signs.pdf][the count bars]]. At unknown common bias on the full
+unit interval, independent fair reconstruction guarantees overlap
+1/8. Choosing the count jointly with probabilities (5,1,1,5)/12
+raises it to 5/12 while every reconstructed sign stays fair.
+The target is the law. The original missing observations remain
+unknown. The [[file:../C1492/2026-12-13-bits.org][certified algorithm]] includes the continuous worst-case
+check and has near-linear dependence on the count up to precision
+and logarithmic factors. [[file:../C1492/brief.org][Charter]] · [[file:../C1492/opus.org][controls]] · [[file:~/src/ergodis-private/notes/C1692/index.org][Ergodis C1692]].
+Keep the [[file:../C1484/index.org][paired-test replay]] and [[file:../C1485/index.org][exact sampling]] in the launch.
+
+** 3 · RF · hide a third path for five readings
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e660f2e77960
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+Use [[file:../C1501/opus.org][the algebraic pair]] and let the visitor report whether the
+weakest squared length exceeds 1/2. The sixth reading distinguishes
+the fits. The [[file:../C1501/visual_proof/radial.pdf][interior guide]] uses a different threshold of one.
+These are exact population moments. With the unknown Gaussian
+noise spectrum in the stated model the sharp count is n+3 for
+two through seven paths. [[file:../C1501/brief.org][Charter]] · [[file:../C1501/index.org][proofs and reviews]] · [[file:~/src/ergodis-private/notes/C1694/index.org][Ergodis C1694]].
+
+** Other proofs to consider before fixing the paper split
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e65ff3e8de67
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+- [[file:../C1502/visual_proof/access.pdf][C1502 · adaptive decoding]]. A randomized second round changes the
+  first-order probe count from quadratic to linear at fixed field
+  size under the fault promise. [[file:../C1502/confidence.org][Full verification]] costs more.
+- [[file:../C1500/finite/visual_proof/finite.pdf][C1500 · finite minimax prediction]]. See [[file:../C1500/rule.org][the two-site 8/17 example]]
+  before the comparison of adaptive and fixed precision policies.
+- [[file:../C1503/opus.org][C1503 · nine checkpoint racks]]. One lost rack gives a concrete
+  group-erasure test for Ergodis C1604. [[file:../C1503/visual_proof/width.pdf][Why width matters]].
+- [[file:../C1504/opus.org][C1504 · ten coupled channels]]. Thirty-five clean bits suffice.
+  All 252 labelled halves correct nine bad readings by voting.
+  [[file:../C1504/2026-12-13-review.org][The residue and anchor restrictions]] matter when scaling.
+
+* Four private manuscripts for author review
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e65e530cf313
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+The three [[file:2026-12-13-validation.org][blind comparisons]] and the [[file:../C1478/2026-12-13-validation.org][separate companion validation]]
+record what was read. Follow the cards for source and trust limits.
+
+- [[file:../../papers/phasor-moments/main.pdf][phasor-moments]] · [[file:../C1481/visual_proof/agreement.pdf][guide]] · [[file:../C1481/index.org][C1481]]. Start with the two-slot
+  agreement experiment before the 4,096-collection comparison.
+- [[file:../../papers/phasor-recurrences/main.pdf][phasor-recurrences]] · [[file:../C1482/visual_proof/phasor-width.pdf][guide]] · [[file:../C1482/index.org][C1482]]. A collision can split
+  while the width stays eight.
+- [[file:../../papers/weighted-sphere-moments/main.pdf][weighted-sphere-moments]] · [[file:../C1483/visual_proof/survival.pdf][guide]] · [[file:../C1483/index.org][C1483]]. Preserve the
+  distinction between sphere and independent phase laws.
+- [[file:../../papers/skewness-k3-five/main.pdf][skewness-k3-five]] · [[file:../C1478/visual_proof/five.pdf][guide]] · [[file:../C1478/index.org][C1478]]. The [[file:classification.org][primary source]]
+  verifies the classification statement. The full original §4
+  proof was inaccessible. Keep the author's verification separate.
+
+* Gates before public use
+:PROPERTIES:
+:ID: org:01a26f0c-e0ea-75d6-adc0-e65d207b328c
+:ADDED: [2026-12-13 Sun 03:57]
+:END:
+
+- These four are assembled papers. Further results are private
+  technical development and proposals. Each needs scope approval
+  before drafting and fresh review of the assembled manuscript.
+  Do not transfer review acceptance from a lemma to a paper.
+- The private guide set on C1478 and C1481 through C1505 contains
+  26 PDFs with 190 numbered plates plus covers. C1499 has engineering
+  evidence only. C1500 has two guides. This counts artifacts, not
+  approvals. The PDF page counts agree with the individual page
+  image counts. Check destinations and repeat export QA at promotion.
+- Tavis verifies personal attestations, titles, versions, release
+  destinations and the final split. Review literature gaps before
+  claiming priority. Observe mirror and disclosure checks before any
+  export. Tavis handles pushes, public repositories and DOIs.
+- Opus should use the same data, precision, stopping rules and
+  output checks on both sides. Label recorded runs and live browser
+  work, setup and amortization, hardware, memory and time limits.
+  Preserve cases where the competitor wins or the crossover never
+  arrives. No speed comparison is established by these notes.

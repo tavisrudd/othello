@@ -2,6 +2,9 @@
 
 * First release priority · Ergodis, the algorithms and their mathematics
 
+Start with [[file:../C1480/2026-12-13-morning.org][the 13 December morning handoff]]. It separates the four
+private manuscripts from the remaining proof and charter decisions.
+
 Tavis, 12 December · Coordinate *all* algorithms held for Ergodis and
 their supporting mathematics with the next Ergodis release. Lead with
 AI and statistics. Keep RF and scientific computing in the same launch.

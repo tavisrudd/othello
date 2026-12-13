@@ -13,6 +13,7 @@ implementation and measurements. These private notes establish no timings.
 :END:
 
 1. [[file:../C1505/unit.org][C1505 · unit masses and random order]] · [[file:../C1505/astra.org][independent review]].
+   [[file:../C1505/visual_proof/tokens.pdf][Five plates]] · [[file:../C1505/pool.org][64 requests]] · [[file:../C1505/opus.org][visitor controls]] · [[file:../C1505/index.org][all reviews]].
    [[file:../C1494/2026-12-13-seven.org][C1494 · irreversible eviction]] · [[file:../C1494/fable-seven.org][seven-token proof review]] · [[file:../C1494/opus.org][Ergodis C1693 examples]].
    [[file:../C1494/visual_proof/eviction.pdf][Seven-plate proof]] · [[file:../C1494/astra-guide.org][reader report]].
    Read the [[file:../C1494/2026-12-13-support.org][offline bound]], [[file:../C1494/2026-12-13-eviction.org][online lower bound]], [[file:../C1494/2026-12-13-two-endings.org][variants]] and

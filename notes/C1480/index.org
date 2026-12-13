@@ -25,6 +25,8 @@
 :ADDED: [2026-12-12 Sat 23:23]
 :END:
 
+[[file:2026-12-13-morning.org][Morning handoff · decisions, evidence and release gates]].
+
 Tavis wants all the private algorithms held for Ergodis and their
 mathematics released together. Give AI first billing and retain RF.
 See [[file:../main/sequence.org][authored sequence]] and [[file:../C1479/index.org][C1479]]. Coordinate with
