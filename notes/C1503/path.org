@@ -1,0 +1,183 @@
+#+title: C1503 · Selecting row blocks that survive one loss
+#+date: 2026-12-13
+
+* Known inputs and result
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10dfa71eb0dd
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+Let $V=\mathbb F_q^r$ with $r>0$. Candidate i supplies the row
+space $W_i\subset V$ of a known matrix for a nonnegative integer
+cost. Pay once per selected block. The selected blocks must span V
+after deletion of any one of them and before deletion. The prime
+selection setting in [[file:../C1476/2026-12-12-ergodis.org::266][C1476]] additionally requires verified rows.
+No prediction, prime discovery, modular image proof or bad-prime
+test is included in this optimization.
+
+Delete zero spaces. Write m for the number of remaining candidates,
+b for their maximum dimension. If none remain, report infeasibility.
+Set
+\[
+ k=\min(r,b+\lceil\log_q(2r)\rceil),\qquad
+ S=\sum_{i=0}^k {r\brack i}_q,\qquad
+ D=(b+1)q^{b^2+kb}.
+\]
+Here the Gaussian coefficient counts i-dimensional subspaces.
+There is an exact minimum-cost algorithm using at most
+\[
+                  m S D\,2^{O(r)}\,\mathrm{poly}(r,\log q)
+\]
+field and elementary indexing operations after reading and reducing
+the blocks, plus integer cost comparisons and additions of polynomial
+bit size in the input. Only two consecutive layers of at most
+$S2^r$ labels need be live, apart from temporary elimination work,
+input and witness records. In particular for bounded q and b this
+is $m\,2^{O(r\log(r+1))}$ rather than an enumeration of coverage
+counts at all $(q^r-1)/(q-1)$ projective points. This is a
+parameter bound and does not imply a practical crossover.
+
+* A path of subspaces
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10de630d0988
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+For a chosen subsequence in its input order, renumber its spaces
+$W_1,\ldots,W_l$. Say it admits a path if $U_0=U_l=0$ and
+\[
+ U_{i-1}+W_i=U_{i-1}+U_i=W_i+U_i                         \tag{P}
+\]
+at each step. The paths characterize redundancy within the selected
+span. Full rank is an additional condition.
+
+Indeed (P) puts $U_{i-1}$ in the span of the earlier blocks by
+forward induction and $U_i$ in the later span by backward induction.
+It also puts $W_i$ in $U_{i-1}+U_i$. Hence every selected block
+is redundant. Conversely suppose this redundancy holds. Let A and
+B be the spans strictly before and strictly after block i. On
+each cut take the intersection of the left and right spans.
+Then
+\[
+ U_{i-1}=A\cap(W_i+B),\qquad U_i=(A+W_i)\cap B .
+\]
+Each side difference can be absorbed into the other cut and
+$W_i$. Explicitly, $a=w+b$ in the first cut implies
+$b=a-w\in U_i$, and similarly in reverse. Finally
+$W_i\subset A+B$ lets us write each w as $a+b$ with a,b in the
+two respective cuts. This proves (P).
+
+* A small solution with narrow cuts
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10dd34c54436
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+First retain at most $2r$ blocks of any feasible solution. Extract
+a basis from their union and keep its supplying blocks. From the
+remaining blocks retain suppliers of a basis of the span of all
+remaining blocks. Losing one of the first suppliers still leaves
+the same span as after that loss in the original solution.
+Losing any other supplier leaves the first basis. Nonnegative
+costs allow this reduction in an optimum.
+
+For the shortened list consider the relation space
+\[
+        R=\{(w_i)\in\bigoplus_i W_i:\sum_i w_i=0\}.
+\]
+Its projection to each block is onto by redundancy. Draw
+$j=b+\lceil\log_q(2r)\rceil$ independent uniform relations. For
+a block of dimension h the chance its components fail to span is
+at most $(q^h-1)q^{-j}/(q-1)$ by union over projective linear
+forms. This is strictly less than $1/(2r)$. Thus some j relations
+span every block in this sense. At each cut take the span of their
+partial sums as $U_i$. The partial sums change by the block entries
+of those relations, so all three inclusions in (P) hold, including
+the one requiring that the block entries span $W_i$. These spaces
+have dimension at most k. This is an existence proof only. The
+algorithm uses no random samples.
+
+* Transitions without enumerating arbitrary cuts
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10dc6da1d085
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+From U one may skip, leaving U unchanged, or pay for W and choose
+a next space T satisfying (P) with $\dim T\le k$. Compute
+$H=U\cap W$ and a complement A of H in U. Then $U+W=A\oplus W$.
+The condition $T+W=U+W$ says that T projects onto A. Thus
+$T\cap W=J$ can be any subspace of W to start, and modulo J
+the space T is the graph of a linear map $A\to W/J$. Conversely
+each such graph lifted with J gives one T. Filter the dimension
+and the remaining equality $T+U=U+W$ directly. There are at most
+$(b+1)q^{b^2}$ choices of J by enumerating spanning tuples of
+length at most b, and at most $q^{kb}$ maps. One may enumerate
+with repetitions. Reduced row bases give canonical keys.
+
+* Preserve the possibility of full rank
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10db3bdd1eea
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+At each layer, cut U and dimension h store labels consisting of
+a cost and an ordered independent list of h rows from paid blocks
+in the prefix. The associated vector is the exterior product of
+these rows, in dimension $\binom rh$. Store the chosen path and
+original row identifiers for later verification. Start at zero
+with the empty product of cost zero.
+
+On paying for W, independently of the cut transition, append any
+subset of a fixed basis of W taken from the input rows. Charge
+once even for the empty subset. Drop dependent results. Skipping
+adds nothing. One can realize every full-rank selection by choosing
+an appropriate basis from the union of those fixed bases.
+
+For each new cut and h process the candidates in increasing cost,
+retaining a candidate exactly when its exterior product increases
+the span of the retained products. If a discarded product could
+be completed to a basis by a specified suffix, wedging by that
+suffix is a linear functional nonzero on that product. It must be
+nonzero on an earlier retained product of no greater cost.
+The suffix still follows the same cut transitions. Iterating
+this replacement preserves an optimal completable label. No
+mixing of the paid blocks of different labels is allowed. A path
+with U zero and h=r at the last layer gives a robust selection,
+by the first implication of (P). These implications and the
+shortening and width proofs give optimality or infeasibility.
+
+At most $\sum_h\binom rh=2^r$ labels survive per U. Each has at
+most $1+D2^b$ candidate updates. Exterior coordinates are minors
+and ordinary elimination in these dimensions costs $2^{O(r)}$
+operations per update. To avoid sorting all m costs together,
+sort per layer, using fixed field element encodings for keys.
+The logarithm of the largest layer size is polynomial in r and
+$\log q$, since $S\le(r+1)q^{r^2}$. This proves the bound. One
+may store the selected indices as a separate witness, or use
+predecessor pointers across layers. The two-layer bound does not
+include these records.
+
+* Checks and limits
+:PROPERTIES:
+:ID: org:01a26eea-7213-777d-a22b-10daeb8d84eb
+:ADDED: [2026-12-13 Sun 03:19]
+:END:
+
+Check feasibility by independent rank tests after deleting each
+paid block. To check optimality by replay, verify each layer
+starting from the empty product, enumerating all dimension-legal
+transitions. Every stored label must have a paying or skipping
+predecessor and the declared cost and exterior product. Each
+generated label must lie in the span of stored products in its
+own state with no larger cost. This suffices by the same suffix
+argument even when different tie breaks retain different bases.
+The last minimum, or the missing terminal state, is then certified.
+A rank witness alone does not certify a minimum.
+
+Ties, repeated block spaces and zero costs pose no problem.
+Negative prices invalidate shortening. Unknown rows, additional
+image constraints and more than one simultaneous deletion need
+separate arguments. In particular one loss means distance at
+least two in the block alphabet. That detects a changed block
+but does not generally correct its unknown location.
