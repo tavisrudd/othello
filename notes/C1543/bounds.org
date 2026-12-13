@@ -1,0 +1,203 @@
+#+title: C1543 · What an interrupted heuristic can guarantee · 13 December 2026
+
+* Start with the question a customer asks
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45f1f2e0fd7a
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+A dispatcher must commit crews by noon. The planner has found a
+schedule for twelve jobs. Could waiting add three jobs? Could a
+different schedule serve more on average if demand changes?
+Could an individual dispatch still fail? These are three different
+claims. Preserve the model, units, horizon, scenario population,
+snapshot and policy information set for each answer.
+
+** Fixed input, maximizing jobs
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45f083526ba3
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+Use [[file:~/src/ergodis-private/notes/C1283/index.org][Ergodis C1283]] for existing checked partition proofs.
+Its scheduling results include schedule-24-9-73 with optimum 13.
+The following is an illustrative hand trace, not that run.
+
+1. Check a feasible twelve-job assignment against the original
+   constraints. If the only global upper bound is 16, the loss
+   is at most four jobs. No bound from how promising it looks.
+2. Partition all schedules on one binary decision. The first
+   side has bound 13. Retain 16 until the other side is covered.
+   With a checked bound 14 there, the loss is at most two.
+   Waiting cannot add three. A dispatch threshold may already
+   be met even though exact closure remains open.
+3. Improve the incumbent to 13 and the second bound to 13.
+   Now the incumbent is optimal. If maximizing integer reward,
+   an outward verified 13.9 already implies at most 13.
+
+In general, use the maximum upper bound over a covering family,
+taking the minimum of applicable upper bounds on each piece.
+Closed pieces need an infeasibility or dominance proof. An
+interrupted refinement may keep the previous parent. Preserve
+the best verified lower bound for that same problem. A local
+repair solves only its restricted problem. A learned order can
+choose which child to visit. Dropping a child requires proof.
+If no witness exists yet, a bound alone supplies no action.
+A missing global bound leaves only feasibility. Unsatisfiability
+requires complete exclusion. Use absolute loss before quoting
+relative loss around zero. Recheck after a changed snapshot.
+
+For a model family with a common feasible decision x and payoff
+R(x,θ), a checked upper bound on max over θ and y feasible at θ
+of R(y,θ)−R(x,θ) gives simultaneous regret over that family.
+Pair the same θ on both sides. With two states and payoffs
+(100,0) and (101,1) the first action loses at most one despite
+the separate extrema suggesting 101. Feasibility under each
+state is a separate requirement. [[file:../C1532/modes.org][C1532]] adds admissible continuation
+and verification before dispatch.
+
+* Fresh scenarios · certify one chosen policy
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45ef244cc296
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+Use a fixed finite nonempty policy class, rewards in [0,1],
+known simulator law and fresh independent scenarios. An action
+is a whole policy with the permitted observation history. Never
+optimize with access to a future outcome hidden from that policy.
+Let V(y)=E R(y,Z), y* any fixed maximizer and g(x)=V(y*)−V(x).
+
+Choose x using any training process. Freeze it before validation.
+Before block i choose its positive size from the past. Within
+that block let D_i(y) be average reward of y minus that of x
+on the SAME scenarios. Let H_i=max_y D_i(y). Then 0≤H_i≤1
+and E[H_i|past]≥g(x), by comparison with y*. A certified solver
+upper bound B_i≥H_i can be capped at one. Use one for unknown.
+A feasible challenger by itself bounds H_i in the wrong direction.
+
+Choose 0<λ<1 in advance. For 0≤r≤g(x), the product through t of
+
+   (1−λ H_i)/(1−λ r)
+
+is a nonnegative supermartingale starting at one. Conditional
+expectation proves this factor by factor. Stopping at its first
+crossing of 1/δ up to a finite horizon bounds the crossing
+probability by δ. Increase the horizon to infinity. Substituting
+r=g(x) and reducing the numerator with B_i gives, simultaneously
+for every t≥1, with probability at least 1−δ,
+
+   g(x) ≤ [1−(δ Π_{i≤t}(1−λ B_i))^(1/t)]/λ.
+
+Cap at one. The same argument works with λ=1 for g<1. At g=1
+all H_i and B_i equal one almost surely, so the bound is trivial.
+For 59 certified zero blocks, λ=1 and δ=.05 give less than .05
+since .95^59<.05. A single unfinished block with bound one kills
+this particular bet. Smaller λ avoids that failure. Do not pick
+the best bet after inspection without a valid mixture or budget.
+
+Every revision satisfying B_i≥H_i is dominated by the SAME
+latent product. Solves can finish late, in any order, and focus
+on promising blocks. Evaluate actual prefixes of generated
+blocks, including the slow ones. Replacing an unfinished one
+by an easier draw invalidates the argument. A fresh candidate
+needs fresh validation and an allocated error probability, for
+example δ/[j(j+1)] at nomination j. Simultaneous bounds permit
+selection after checking. Unchecked simulator bias is outside
+the coverage statement. If uniform payoff bias is proved ≤η
+for every policy, add 2η for the real-law regret.
+
+** Why larger blocks matter
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45ee15bc8fc7
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+Two equally likely jobs require opposite commitments. A fixed
+choice of A and a fixed choice of B each earn 1/2 in expectation.
+For candidate A, single-scenario H has mean 1/2. With two
+scenarios its mean is 1/4, positive only on BB. In general
+the maximum of a pooled average is at most the average of
+the separate maxima. Thus doubling fixed block size cannot
+increase expected H. The true regret is zero. Too many small
+solves may yield a precise but useless upper bound.
+
+* Reuse one comparator across a changing search
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45ed15a46c3a
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+This second guarantee is for the equal mixture of the nominated
+policies, including repeated ones. It does not certify the last
+incumbent. Now allow x_i to change predictably before each fresh
+block, and replace x by x_i in D_i(y). Put g_i=V(y*)−V(x_i).
+For fixed 0<λ<1 the product
+
+   Π_{i≤t} (1−λ D_i(y*))/(1−λ g_i)
+
+is a nonnegative martingale. D_i(y*) can be negative. Suppose
+an interrupted solve can certify
+
+   L_t ≤ min_y Σ_{i≤t} log(1−λ D_i(y)).
+
+Then with probability at least 1−δ simultaneously over t,
+
+   (Σ g_i)/t ≤ [1−exp((L_t+log δ)/t)]/λ.
+
+Indeed the numerator at y* is at least exp L_t. On the event
+of no crossing, the denominator exceeds δ exp L_t. Apply the
+arithmetic-geometric mean inequality to 1−λ g_i. The left
+side is the expected regret of choosing a uniform recorded
+policy before a new independent deployment. Nothing here
+guarantees that randomization meets a per-action constraint.
+
+** A cheap bound using existing linear objectives
+:PROPERTIES:
+:ID: org:01a270bf-ac66-71eb-9d87-45ec88193a11
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+Partition challenger policies into covering cells C. Maintain
+certified upper bounds b_i(C) on D_i over C and U_t(C) on
+Σ D_i over C. Safe defaults are 1 and t. With
+a=log(1−λ²)/2 and b=log((1−λ)/(1+λ))/2<0 the chord gives
+log(1−λ d)≥a+b d for d in [−1,1]. Thus one admissible L_t is
+
+   min_C max{Σ log(1−λ b_i(C)), t a+b U_t(C)}.
+
+Clip b_i above at one and discard empty cells only by proof.
+The second term charges one common challenger. It can reuse
+a linear solver when the cumulative rewards are linear in the
+same decisions. The first term tolerates unfinished individual
+solves. Additional partitions tighten the bound if inherited
+bounds are kept. For the fixed candidate, one cell with
+b_i=H_i recovers the first numerator. No multiplicity charge
+for searching the cells or revising valid lower bounds, since
+only the fixed y* enters the probability argument.
+
+For a hand check use candidate reward 1/2 on either job, plus
+specialists with rewards (1,0) and (0,1). On an observed AB pair
+each separate maximum is 1/2. At λ=1/2 the separate product is
+9/16. The chord bound with U=0 gives 3/4. Separate all three
+policies into singletons for the exact minimum 15/16. This
+compares evidence on the same data, without claiming two samples
+suffice for a useful confidence level.
+
+For a certificate with finite arithmetic use outward bounds for
+logs, roots and rewards. Equivalently compare positive products
+to a rational threshold raised to t. Time to verify and the cost
+of obtaining scenario bounds belong in every comparison.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270bf-ac65-7382-a666-dbf870bb2822
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+- Settled. Late completion is safe via deterministic domination.
+  Optional omission of difficult scenarios has no such argument.
+- Settled. The common challenger can remove artificial foresight.
+  Compare against direct sample-average optimization and betting
+  on paired differences before introducing more machinery.
+- Open. Does the tighter bound justify its checking cost? Try
+  shared resource scheduling under correlated demand within
+  each independent scenario. Measure certificate width against
+  wall time, including failed proposals. Test an input-law shift.
+- A probability of deadline failure needs its own event and
+  guarantee. A bound on mean regret cannot substitute for it.
+  A confidence level is over validation draws, never a posterior
+  probability that this solution is optimal.
