@@ -1,0 +1,255 @@
+#+title: sym5-griffiths-certificates | Focused comparison and provisional claim ledger
+#+date: 2026-12-12
+
+* Decision for DOI preparation
+
+Zero external works read in full. Seven partial reads and two abstract-only reads of original preprints,
+including the relevant theorem statements or passages below. This is a
+targeted comparison for [[file:../editorial-brief.org][the approved brief]] at eb7f181f9, not a referee
+report or citation closure. Lead with the field theorem and give the
+prime limits their own statement. Credit the actual Cartan model and
+the general distinct-value count. See rows F and P for the limited
+priority finding. Omit priority language from the release.
+
+* Provisional claim–proof–novelty ledger
+
+These private rows are the only proposed home for the comparisons for
+sym5-griffiths-certificates. Source codes refer to the read ledger below.
+All comparisons and deductions beyond the cited statements are the
+auditor's. No earlier verdict changed. No public text or card edited.
+
+- C | [[file:../2026-12-12-number-fields.org][Why this conic occurs]]. Prior work. CN Proposition 7.1.3(1),(3)
+  gives both the four-line map and j=x³ on the normalizer quotient.
+  In the *proof* of Proposition 7.2.1, p. 98, CN obtains
+  y²=−3(x²+12x+144) for the Cartan cover itself. The proposition's
+  displayed genus-one quartic includes level five and is a different
+  curve. Set x=t, y=3s and complete the square to recover exactly
+  (t+6)²+3s²=−108. Homogenize with (X,Y,Z)=(t+6,s,6).
+  RW explains the oriented versus unoriented structure. At three the
+  projective rotation group C4 preserves orientation, its normalizer D8
+  preserves the opposite pairs. Thus a rational partition alone gives
+  the cube, not the Cartan lift. Credit the quartic resolvent and block
+  character as an elementary derivation here. The local criterion is
+  routine from the conic by the norm and local-global argument in
+  “Sharpness for the method”. Do not attribute that deduction to CN.
+- S | [[file:../2026-12-12-full-signs.org][Full signs outside a finite set]]. The earlier
+  sym5-griffiths-exceptional ledger C7–C8 supplies the generic action
+  and inertia. Its levelthree.tex, rem:ninth, already singles out the
+  index-six genus-zero Cartan avoider. The extra assertion here is
+  specialization retaining all eight binary dimensions. Missing flips
+  give relative ramification at four values. In the borderline case
+  the block argument reduces to indices 1 and 4 and inertia at 0 and
+  infinity supplies ≥4 more, hence genus ≥3. Finiteness follows over
+  each fixed minimal field with full constant quotient. The result
+  concerns the kernel, with no demand for full specialized linear image.
+  No independent priority claim for this genus argument. Search z was
+  particularly weak. No exceptional-point classification follows.
+- F | [[file:../2026-12-12-number-fields.org][Statement, Positive direction and Sharpness]]. To our knowledge
+  within the screen below, no external predecessor located for this
+  cofinite symmetric-fifth result on E^5 over a fixed field F with a
+  real place or an odd local degree above three, or the exact boundary
+  for this certificate route. The comparison is with SS, SF and L
+  below and the rational starting point sym5-griffiths-exceptional,
+  ledger C7–C11. S makes a transposition sufficient. The fixed-field
+  steps are bounded degree ≤4 over k=Q(j), a common auxiliary prime
+  unramified in F, and finitely many subfields. The infinite-dimensional
+  conclusion over Qbar and C is for every curve of the indicated j
+  outside a finite set and the two stated loci. The converse concerns
+  only degree-one certificates. If k contains √−3 or admits the Cartan
+  lift, every root field contains √−3, excluding p≡2 mod 3 even after
+  extension. A split conic supplies infinitely many primitive failures.
+  The local condition tests cofiniteness on F. Test individual j over k.
+  In particular Q(i) has infinitely many failures, Q(√−2) only finitely
+  many. Neither observation decides a cycle group at an excluded j.
+- H | [[file:../2026-12-12-height.org][Three regimes and Proof]]. O Theorems 1.3 and 2.1 already give
+  stronger estimates for parameters and distinct values respectively
+  for the split degree-six map. No priority for the exponent d/3 or
+  the raw image count. The additional bookkeeping here bounds the
+  overcount from changing the field of definition by O_F(B^{d/6})
+  using quadratic twists, the cubic norm and higher-index lines.
+  The Q(i) twist example shows the possible size of this correction.
+  The two outside regimes come from F and proper-subfield counts
+  (bounded failures, or at most O_F(B^d) successes if √−3 belongs
+  to F). These are method counts. No separate priority for descent.
+- P | [[file:../2026-12-12-full-signs.org][Exact prime density]] and [[file:../2026-12-12-amplification.org][The two limits]].
+  To our knowledge within this screen, no external match located for
+  these certificate frequencies or the stated approximation uniform
+  off a finite set. JR, BP and ELS give related prime tests below.
+  Under S and the geometric exclusions, conditioning on a transposition
+  gives two independent signs, hence eligibility probability 3/4.
+  The transposition shares 1/4 and 1/2 give 3/16 for irreducible P_j
+  and 3/8 otherwise in the unobstructed case. Exact for eligibility.
+  For certificates the necessary sign bounds even the unrestricted
+  upper density. For each ε>0 choose finite S_coeff first, then discard
+  finitely many j depending on ε and F. The lower density with S_coeff
+  is ≥(1−ε)D. Perfect affine kernels over the solvable compositum and
+  distinct simple quotients justify multiplying failure bounds for
+  one selected root, without multiplying across roots or determinants.
+  Each determinant fibre gives ≥1/ℓ. Disjoint batches allow any fixed
+  multiplicity. No equality for certificates at a given j follows.
+  Count rational primes once over Q. Over k count prime ideals by norm,
+  D=0 on the two loci. Projecting to Q can cost [k:Q] in the lower
+  bound. Do not export exact fractions across overlapping conjugates.
+  At seven the separate conditional bound uses ≥8/49 per determinant,
+  ≥1/4 four-cycles and at most two places, giving ≥1/49 rationally
+  (≥2/49 for a singleton or cubic orbit). No S hypothesis there.
+  The earlier sym5-griffiths-density ledger N1–N3 concerns populations
+  of curves and carries its own comparison obligations.
+
+* Three external calibrations for the brief
+
+1. RW, introduction, p. 1, paragraph introducing the moduli picture,
+   “Roughly speaking, a necklace is a regular (p + 1)-gon whose corners,
+   called pearls,” (sentence continues on p. 2). Draw four lines as
+   vertices, pair opposites, then reverse orientation. Label the three
+   pairings and their two orientations. Distinguish these six choices
+   from the three lifts with two signs over a fixed line.
+2. SS, §13, immediately before Theorem 13.2,
+   “a similar argument works over any number field containing a prime
+   above 3 with odd residue degree.” Give the extension in the theorem
+   here and spell out local degree ef. For instance Q(√−3) has f=1,
+   e=2 and contains the forbidden constant. The wording matters.
+3. BP, §1, paragraph after (1), “In general, (1) does not hold; see
+   Section 7.2 for an explicit example.” Put the conditional product
+   beside the density statement, naming the fixed root, sheet action
+   and determinants before the reader encounters any product.
+
+* Source ledger
+
+All nine accessed via shared litcache PDF text, arXiv preprints only.
+Each link gives the version, the unversioned arXiv ID after the prefix
+arXiv: is the cache key. Hashes are SHA-256 of PDF bytes. No published
+version inferred. Locations delimit each read. No scan sets used.
+
+- CN | partial | Caraiani–Newton, [[https://arxiv.org/pdf/2301.10509v4][On the modularity of elliptic curves over imaginary quadratic fields]].
+  Proposition 7.1.3(1),(3), Proposition 7.2.1 statement and proof
+  from the branch calculation through d=−3, model recalled in §7.4.
+  59bd37dd6c5724706e0f24843280b8be24060fc21440cb3fbe9849ff81b1fb74
+- RW | partial | Rebolledo–Wuthrich, [[https://arxiv.org/pdf/1402.3498v2][A moduli interpretation for the non-split Cartan modular curve]].
+  Introduction pp. 1–2 necklace paragraph and subgroup table,
+  Cartan and normalizer rows. Orientation distinguishes the covers.
+  10cee9475c4fc778526ef1d0c11bb8e73647b2305eb7897d7613ee7ca545eaed
+- O | partial | Olechnowicz, [[https://arxiv.org/pdf/2411.13522v1][Heights and morphisms in number fields]].
+  Abstract, Question 1.1, Theorem 1.3 hypotheses, local factors and
+  main term, Theorem 2.1 pp. 9–10 (checked layout of cases) and
+  opening fibre count in its proof. See H and closeout.
+  ceaced6c1958f1ce788ed63fb7023b601666663cea25f6c6acbc4ec97b0a3bf5
+- SS | partial | Shnidman–Sweeting, [[https://arxiv.org/pdf/2612.00336v1][Nonvanishing of modified diagonal classes via semistable reduction]].
+  Theorem C and next paragraph, §13 Theorems 13.1–2 and transition,
+  end of proof of 13.2 and Remark 13.6. Infinite-dimensional on E³
+  for height-density one in the rational Legendre parameter. The
+  extension suggestion precedes 13.2. A product with E and a point
+  contributes to the fifth power but dies on projecting to five H¹
+  factors, the distinction already made in sym5-griffiths-density N3.
+  422184f994994963a13cd7c9dd5c55b2289dd7beb99fdad3389819569cef7ee7
+- SF | partial | Shnidman–Sweeting, [[https://arxiv.org/pdf/2612.00332v1][Griffiths non-vanishing in families of triple products of curves]].
+  Abstract and p. 2 Theorem B through Corollary C. Over number fields
+  the elliptic conclusion there is rank ≥1 on E³ for 100% of u by
+  height in a twisted family. Compare both the rank and the quantifier.
+  38ce5dd7ca02d87b6ce5e0bc361ec6a70ca15c9bbff83b5111071c9fc264c291
+- L | abstract/metadata only | Lilienfeldt, [[https://arxiv.org/pdf/2107.06731v3][Heegner cycles in Griffiths groups of Kuga–Sato varieties]].
+  Abstract on p. 1 only. Infinite rank on Kuga–Sato varieties and
+  products with CM elliptic powers. Different ambient variety.
+  4ca132e983f26d261da63f2601093fe2d99b0ee69c6f3846f17a98661fb1c306
+- ELS | partial | Ellenberg–Logan–Srinivasan, [[https://arxiv.org/pdf/2412.02015v1][Certifying nontriviality of Ceresa classes of curves]].
+  Abstract and §3.2 opening through Theorem 3.7 and proof outline.
+  For open symplectic similitude image and nontorsion class, ℓ>3,
+  each prescribed ℓ-power divides a Frobenius shadow order at some
+  good prime. This is an existence test for an individual curve.
+  7e78879685aa8e02a7b9cceca6613522a91eee5898db76f29f75cbd75fe41433
+- JR | abstract/metadata only | Jones–Rouse, [[https://arxiv.org/pdf/0706.2384v4][Galois theory of iterated endomorphisms]].
+  Abstract on p. 1 only. Kummer towers give densities for reductions
+  of a point of order prime to a fixed ℓ. Compare the counting event.
+  4580566e404b20e042dc8401095958983f665d4f885b52159909c5cdf4505c42
+- BP | partial | Bruin–Perucca, [[https://arxiv.org/pdf/1802.08527v1][Reductions of points on algebraic groups, II]].
+  Abstract, §1 from the squarefree setup through (1) and discussion,
+  Theorem 20 statement. Several coefficient primes, with a sum over
+  cosets of products under degree hypotheses for Kummer extensions.
+  This is a close methodological precedent for conditional counting.
+  0fd08867f713055b97c3061a907f727dd17ed5bedba71d9891166620d7bd545a
+
+* Search record and limits
+
+12 December 2026. Web search, short results, first five displayed
+title/URL lines containing “(http” per query or all if fewer. Counts
+include duplicates and snippet headings, 129 lines total. Triage on
+heading and URL (including truncated headings), then selected snippets
+and primary passages. Promote direct Cartan maps, height of images,
+elliptic-power cycle results, or comparable Frobenius and affine
+prime tests. Additional seeds from the two earlier local ledgers.
+Stop at these nine primary comparisons. p and v returned explicit
+empty results. The rest of the lists carry no claim of exhaustiveness.
+
+#+begin_example
+a | 5 | "non-split Cartan" "conic" modular curve 3 j invariant Xns(3)
+b | 5 | "Griffiths group" "fifth power" elliptic curves symmetric fifth cycles Rudd
+c | 5 | counting points height images rational maps projective line number fields Schanuel morphism
+d | 5 | "Xns(3)" "conic" modular curve equation -3 nonsplit Cartan
+e | 5 | site:lmfdb.org modular curve 3.6.0 nonsplit Cartan 3 conic
+f | 5 | "non-split Cartan" "3" elliptic curves imaginary quadratic fields modularity conic 3 Freitas 3 splitting
+g | 5 | site:arxiv.org morphisms heights projective space counting images Olechnowicz number field
+h | 5 | site:arxiv.org "Griffiths groups" elliptic curves powers symmetric Shnidman Sweeting
+i | 5 | site:arxiv.org primes density affine Galois representation elliptic curves reductions Jones Rouse
+j | 5 | "X(ns3)" conic modular curve equation Cartan 3 elliptic curves
+k | 5 | "X(ns3)" "3" modular curves conic quadratic points modularity Cartan splitting
+l | 5 | "Xns(3)" Cartan equation "3" x^2 elliptic curves conics -Fermat
+m | 4 | site:arxiv.org "non-split Cartan" conics "genus 0" 3 modular curves Zywina Rakvi
+n | 5 | site:arxiv.org "Griffiths" "elliptic curves" Ceresa Shnidman Sweeting families
+o | 5 | site:arxiv.org Caraiani Newton modularity imaginary quadratic fields
+p | 0 | site:arxiv.org "symmetric fifth" "Griffiths group" fifth powers elliptic curves
+q | 5 | site:arxiv.org "non-split Cartan" necklace Rebolledo Wuthrich 3
+r | 5 | site:arxiv.org "Griffiths" "fifth" elliptic cycles E^5 infinite rank algebraic equivalence Sym5
+s | 5 | "Griffiths" "certificate" "elliptic" fifth powers density Frobenius primes -site:rstation.ai
+t | 5 | site:arxiv.org density primes reductions points products primes independence multiple primes Perucca elliptic
+u | 5 | "non-split Cartan" "3 splits" conic modular curves Caraiani Newton odd degree
+v | 0 | site:arxiv.org "Griffiths" "cofinite" elliptic curves symmetric powers number field cycles
+w | 5 | site:arxiv.org number fields counting height rational function values generating field subfields primitive Schanuel
+x | 5 | site:arxiv.org Ceresa cycle "density" primes Frobenius nonvanishing reductions certificates
+y | 5 | "Griffiths" "3/16" "3/8" elliptic curves certificate density primes cycles -site:rstation.ai
+z | 5 | "sibling" "level nine" modular curves Galois monodromy elliptic specializations "Griffiths"
+aa | 5 | "Heights and morphisms in number fields" Olechnowicz corrigendum image points theorem 2.1
+ab | 5 | site:arxiv.org "number fields" "Griffiths" "elliptic curves" infinite-dimensional modified diagonal powers
+#+end_example
+
+zbMATH Open GET https://api.zbmath.org/v1/document/_search with
+results_per_page=6, first result page, search_string below. Screened
+returned titles for elliptic fifth powers or relevant infinite rank.
+The second query's titles concerned torsion and abelian threefolds.
+
+#+begin_example
+ti:"Griffiths groups" & any:elliptic     1   7946728 (L checked via preprint)
+ti:"Griffiths group" & any:elliptic      2   126352, 9344
+ti:"Griffiths" & any:"symmetric fifth"   HTTP 404
+ti:"Griffiths" & any:"symmetric power"   HTTP 404
+#+end_example
+
+An unfielded probe “griffiths group elliptic curves” with page size 10
+matched author names and was discarded. The two 404s give no evidence.
+MathSciNet NOT COVERED (institutional access), Google Scholar NOT COVERED
+(automated access restrictions). No citing set enumerated. No unreachable
+target among the nine. No independent recheck of the earlier papers'
+full import chains, latest published versions or proof correctness.
+In particular the signed-cover search does little against work phrased
+in other terminology. Keep any later priority sentence qualified and
+tied to the relevant row after author review.
+
+* Mystery ledger | ej + tt closeout
+
+- Settled at comparison level. The conic, its twist and the exponent
+  have external precedents. The field-sensitive correction survives
+  as a separate step. An optional consequence of H, auditor's deduction,
+  is a main term for the middle regime. Take f from any F-parametrization
+  of the split conic followed by cubing t. O Theorem 2.1 with m=M=1,
+  n=d>1 and map degree six gives distinct values
+  c_F(f) B^{d/3}/γ + O_F(B^{(2d−1)/6}) for a fixed choice of f.
+  Here γ=2. Any F-deck transformation multiplies t by a cube root of
+  unity in F(u), hence fixes t since F omits √−3. The double cover
+  has exactly identity and s↦−s. The proper-subfield loss O_F(B^{d/6})
+  and finite exclusions fit inside this error. Thus the same formula
+  counts method failures. This optional strengthening needs author and
+  proof review before inclusion. It is unnecessary for the brief.
+- Open. Equality of certificate densities at fixed j needs further
+  control across auxiliary primes. Prime projection needs conjugate
+  overlap data. Obstructed parameters need a different cycle argument.
+  None follows from the comparisons. No unresolved bibliographic
+  identification among the nine. Search coverage remains limited above.
