@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1528
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks about SIMD and hardware-aware algorithm refactoring
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2701f-dd19-735a-b575-bb23c26a02b0
+:ADDED: [2026-12-13 Sun 08:57]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 08:57]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1528 — Hardware opportunities across the algorithm chains
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2701f-dd19-735a-b575-bb228a6387db
+:ADDED: [2026-12-13 Sun 08:57]
+:END:
+
+Hardware opportunities across the algorithm chains
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2701f-dd19-735a-b575-bb21c96b20e7
+:ADDED: [2026-12-13 Sun 08:57]
+:END:
+
+Private hardware assessment and Opus handoff only under notes/C1528/. No implementation or product changes.
+
+* TODO Hardware opportunities across the algorithm chains
+:PROPERTIES:
+:ID: org:01a2701f-dd19-735a-b575-bb206a3c56d3
+:ADDED: [2026-12-13 Sun 08:57]
+:END:
+
+Rank workloads by likely benefit, inspect existing kernels, specify controls and falsifiers.
