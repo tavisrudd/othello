@@ -1,0 +1,162 @@
+#+title: C1497 · A private guide to exact Stieltjes recovery
+#+date: 2026-12-13
+
+* Proposed companion brief
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf6d6dfefd2f
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Separate candidate =stieltjes-recovery=, Tavis Rudd, 001073672.
+No manuscript, prior PDF, approved title, public URL or permission to
+draft. This private visualization of the accepted research argument
+has no publication standing. Preserve the separate [[file:brief.org][evaluation brief]].
+The question for an optimal recovery reader is whether answers to
+early queries let the remaining queries shrink worst-case relative
+error. A numerical analyst needs the distinction between exact
+coefficients and noisy input made before the first example.
+A constructive approximation venue might fit after positioning.
+
+The principal result is [[file:adaptive.org::*Exact oracle and statement][the exact oracle theorem]]. Given the entire
+target set, even a deterministic adaptive choice of repeated samples
+has an optimal fixed competitor. The surprising step is that one
+answer sequence stays compatible with opposite extremes. Follow a
+two-reading collision, normalize a rational residual, lock every
+measurement with its zeros, realize both completions as positive
+densities, then price the whole log interval. The companion omits
+the finite atomic compression and full derivation of the count
+constant, marked as imports when used. Exclude known total mass,
+randomization, noisy hardware and any physical mass-list lower bound.
+
+Use the concrete example and the reference branch in the opening.
+Keep the contour as a proof step. Put finite compression and the
+grid corollary after the main theorem. Omit the operator and bit
+theorems from this story. No manuscript prose exists to protect.
+Tavis would decide scope and whether to pursue this question alone.
+Astra and Fable reviewed the mathematical record, not a manuscript.
+The independent retelling is a visual check only.
+
+Calibration is provisional. Reuse the Moussa passage and hash in
+[[file:brief.org::*Calibration from actual passages][the existing record]] to lead with the relative objective. Two other
+partial calibrations use [[file:../C1491/brief.org][C1491's cached editions]]. Brown and Grabovsky,
+[[https://arxiv.org/pdf/2401.15178][On feasibility of extrapolation of completely monotone functions]],
+v2 §2 (2.4), cache text lines 197–206, compare two possible functions
+under an interval discrepancy constraint. Give the pair before the
+estimator but specify that our observations are exact and discrete.
+SHA-256 =ca21f30d9960412cef8d0c450af43e27e252a3bf85c6a7c16c12ee9552f0756c=.
+Saibaba, [[https://arxiv.org/pdf/2101.06818][Approximating monomials using Chebyshev polynomials]],
+v1 Theorem 1, lines 309–318, controls a tail by positivity and the
+unit sup norm. Show why a uniform residual bound integrates before
+proving its necessity. SHA-256
+=d0b7ecf5ee5f13dddb93df92732af4c1ed36f0c73840b948d93b6794f841cc03=.
+Zero of three at full depth. No priority assessment.
+
+* Plate plan before drawing
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf6c411e7594
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+Each plate has one problem and two linked checks. The first three
+use hand identities in the diagrams. No empirical illustration or
+external numerical computation enters the claims.
+
+1. Discount an exponential component and integrate to get a kernel.
+   Add positive contributions and place readings at 1 and 16 on a
+   log axis. What remains possible at 4? Use proof.org, sharp transfer.
+2. Compare a single rate 4 with a pair at 0,T chosen to preserve
+   both readings. Take T large to spread the possibilities. Where can
+   one estimate sit? Apply the two-answer loss in adaptive.org.
+3. Combine the readings. Change variable t=(x−4)/(x+4) to see
+   residual extrema. The check at every rate integrates. How to
+   choose coefficients for arbitrary readings? Use proof.org.
+4. Reflect the sample zeros into a product of unit modulus on the
+   imaginary axis. Take its real part there, normalize at −g and
+   cancel the target pole. Can adaptivity beat this upper rule?
+5. Follow the branch with reference F(g)=1/√g. Put zeros at the
+   realized queries and vary a parameter without changing the replies.
+   Is the resulting formula still a positive transform?
+6. Map the half-plane to a disk then back to the right half-plane.
+   Use the imaginary diameter to read off the density, with the
+   contour identity in adaptive.org. How far can two completions go?
+7. Move the two ends of the same branch to limiting separation.
+   Compare the resulting relative error to plate 4 and minimize over
+   designs. What does a longer target interval cost?
+8. Logarithms turn the product into translates. Charge the area of
+   one peak, then compare the grid sum to the covered area. The
+   log-grid.org constant answers the simultaneous question.
+
+* Checklist disposition at 001073672
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf6b100affdc
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+First five items refer to Proposed companion brief (identity,
+reader, theorem, calibration and scope) and Plate plan before drawing
+(sequence). These describe a proposal. No manuscript or public release
+has passed these gates.
+
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf6a73a961d8
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf69c03834ac
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a26e99-35d2-724e-ad0f-cf68e25ab523
+:ADDED: [2026-12-13 Sun 01:51]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
