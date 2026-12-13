@@ -1,0 +1,83 @@
+#+title: Can you keep five tokens before the important label arrives?
+#+date: 2026-12-13
+
+* First interaction for Ergodis C1693
+:PROPERTIES:
+:ID: org:01a26f0b-3a60-76ba-82c6-6a8ef5301829
+:ADDED: [2026-12-13 Sun 03:55]
+:END:
+
+Use [[file:unit.org][the equal-mass control]] and its [[file:visual_proof/tokens.pdf][five plates]]. This is a synthetic
+scalar-query head. A retained original token may receive any
+nonnegative weight. It must serve every query. Only final outputs
+are tested. A deleted token can never return. Give the visitor
+the choice of keeping any five of six ordinary tokens. Show the
+three possible arrivals in advance without revealing which is due.
+
+1. Each row has a label and two key signs. In challenge mode choose
+   the ending with zero at the discarded label. The last token
+   forces both signs of that label. Show the bound at zero and
+   compare the endpoint ratios 276/265 and 507/493. No adjustment
+   of the surviving weights can close that gap.
+2. In probability mode choose the ending *before* the eviction,
+   independent of the policy. Draw a uniform label to discard,
+   both signs together. Reveal its chance of being compulsory.
+   A fixed ending gives success 2/3. An adversary watching the draw
+   could force failure every time. Keep the two modes distinct.
+3. Let the visitor reveal the ending early and select either winning
+   witness. Rotate coordinates so the special value is (20,−19,0)/32.
+   Show t running from 2 to 61/30. The sign of the residual switches
+   at 121/60. For integer summary weights in label order and then
+   the special token use (0,2340,1200,1321) or (2340,0,1140,1019).
+   Each ordinary entry applies separately to both signs. These are
+   the two rows of the proof multiplied by 1200 and 1140 respectively.
+   The output tolerance after scaling is 1/8000.
+4. Shuffle all seven tokens uniformly. The special one comes too
+   late only one time in seven. Conditional on that event discard
+   the first label when the sixth ordinary token arrives. Failure
+   needs both a late reveal and that label to be compulsory. Show
+   the exact 20/21 guarantee and the 2/3 late-only guarantee side
+   by side.
+
+The [[file:variant.org][wider tolerance]] control instead uses (5,−4,0)/8, query endpoint
+log(5/4) and tolerance 1/1600. The [[file:../C1494/opus.org][earlier weighted control]] uses
+a prior of 18 and endpoint log 2. Keep all constants inside their
+own example.
+
+* Sixty-four requests at once
+:PROPERTIES:
+:ID: org:01a26f0b-3a60-76ba-82c6-6a8d73ca4e5f
+:ADDED: [2026-12-13 Sun 03:55]
+:END:
+
+For a synthetic batched retrieval service show [[file:pool.org][64 independent
+requests sharing 320 original-token slots]]. Six ordinary tokens
+per request arrive before the 64 reveals in a known fixed order.
+Request identities never share support. All summaries remain resident.
+The oracle fits every request in hindsight. With no failed requests
+allowed, even the best online policy guarantees only $(2/3)^{32}$.
+This is below one chance in 400,000 because $(3/2)^8>51/2$ and
+$(51/2)^4>400000$. A random animation is unlikely to show an all-pass
+run. Display the exact probabilities.
+
+Show the full first 32 requests and reduced last 32 at the common
+cut. The first 32 reveals free one slot each. The last 32 take
+those slots back. Let the visitor change the number of allowed
+failures and show the maximizing z in (P). At eleven the deterministic
+guarantee reaches one. Display that eleven requests were deliberately
+left with only their special tokens. This is an extreme control to
+expose the objective, never a service recommendation.
+
+* Separate the scale and cost question
+:PROPERTIES:
+:ID: org:01a26f0b-3a60-76ba-82c6-6a8c5d96c84c
+:ADDED: [2026-12-13 Sun 03:55]
+:END:
+
+Use the [[file:../C1494/opus.org::*Why a short list can answer the entire slider][repeated-query comparison]] for synthetic retrieval flags,
+including the cost of forming and checking a summary. Distinguish
+nine final tokens and up to sixteen during construction. Both refer
+to the scalar flag example with exact weights. Neither is a claim
+about trained model quality. Compare live and recorded costs on the
+same data, query count and accuracy contract. Display any crossover
+or lack of one and charge input reading to both methods.
