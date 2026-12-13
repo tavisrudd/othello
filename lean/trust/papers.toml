@@ -517,3 +517,9 @@ id = "punctured_conic_reconstruction"
 dir = "papers/punctured-conic-reconstruction"
 main = "main.tex"
 lane = "relconic"
+
+[[paper]]
+id = "skewness_peaks"
+dir = "papers/skewness-peaks"
+main = "main.tex"
+lane = "cubic-threefolds"
