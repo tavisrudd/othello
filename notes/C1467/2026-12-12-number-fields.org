@@ -206,6 +206,44 @@ equivalent to splitting of 3 into two primes.
 For fields without \(\sqrt{-3}\) where the conic does split, the
 [[file:2026-12-12-height.org][height count]] shows why the infinite obstruction is still sparse.
 
+* The same two limits over the minimal field
+:PROPERTIES:
+:ID: org:01a26d78-ef66-7238-819c-0d4c719f2c8f
+:ADDED: [2026-12-12 Sat 20:36]
+:END:
+
+Fix F and count prime *ideals of k* by absolute norm, discarding
+higher residue degrees. For a prime of k we require the successful
+place of \(K=k(w)\) to lie over that prime. Define \(D_k(j)\)
+to be zero on the two obstructed loci, \(3/16\) when unobstructed
+and \(P_j\) irreducible over k, and \(3/8\) otherwise.
+
+For every positive error tolerance, the two-sided density bounds
+of [[file:2026-12-12-amplification.org][the amplification theorem]] hold with these conventions, with a
+single finite coefficient set for F and finitely many exceptional
+j in F. Indeed, in the unobstructed cases the transposition graph
+uses only the existence of one transposition in D. Complex conjugation
+was one way to secure it over the rationals. Here the conic argument
+secures it. Count in the normal closure over k, with the selected
+embeddings fixing k. At degree-one primes of k the determinant is
+still the rational residue characteristic modulo three, and higher
+degree prime ideals have density zero. The field and torsor checks
+above apply for each of finitely many coefficients, chosen unramified
+in F. Take the union of exceptional sets over the finitely many k.
+For the zero case both bounds follow from the obstruction alone.
+
+On projecting to rational primes there can be several primes of k
+above p. Thus one obtains a lower bound divided by \([k:\mathbb Q]\)
+and the same upper bound, without an exact formula for the overlaps.
+For example, outside the finite set in the unobstructed case,
+requiring the certificates at a single chosen orbit of lines gives
+rational lower density at least
+\(3(1-\epsilon)/(16[F:\mathbb Q])\) by the last paragraph of the
+density calculation in the full-sign theorem. This counts certificates
+at a single fixed root w with varying degree-one places. To require
+just one coefficient as well, choose a single eligible \(\ell\) in
+the progression. The same argument gives \(3/(16\ell[F:\mathbb Q])\).
+
 * Mystery ledger
 :PROPERTIES:
 :ID: org:01a26d75-1c3d-714c-8690-62f43f491bd2
