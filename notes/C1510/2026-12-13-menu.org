@@ -9,9 +9,10 @@
 Keep the [[file:2026-12-13-length.org][fixed finite score family, moving interval and notation]].
 A replay law draws one discrete index, then generates N batches
 independently given the index. Within a component the batch laws
-may differ and need not belong to the family. Use the joint law
-of the replay. Restricting to total score gives valid upper bounds
-on overlap, but one proof below uses the entire score histogram.
+may differ and need not belong to the family. Each score stays in
+[0,r]. Use the joint law of the replay. Restricting to total score
+gives valid upper bounds on overlap. The short-menu converse below
+uses two totals, the scores and their squares.
 Write M for menu size, counting positive masses, and W for worst
 overlap. Logs are natural except for entropy in bits.
 
@@ -54,7 +55,7 @@ and its reflected version with
 \(\operatorname{Var}X\le r\min(m,r-m)/N\).
 At either endpoint X=m almost surely.
 
-Trim the same strips as in the length proof. For a truth s there
+Trim the same strips as in the length proof. For a truth s outside them
 and h of fixed positive multiple of H/√N, either one-sided tail
 of g(X) beyond s±h has probability at most
 \[
@@ -103,7 +104,8 @@ This costs (1+o(1))log₂ J expected shared bits. A dyadic gate
 using O(log log J) bits suffices given an approximation of c
 at that precision. Any fair-bit decision tree generating the
 shared index costs at least its entropy in expectation, by grouping
-its leaves. All local random draws are excluded from this count.
+its leaves. This counts index generation given the grid size and
+gate probability. Grid construction and local draws are separate.
 
 * Short menus · achieving the exponent
 :PROPERTIES:
@@ -210,5 +212,20 @@ first, then let γ decrease to β.
   on total score lacks this second test.
 - Open here are the transition as β approaches one with N and the
   multiplicative prefactor for fixed β. Neither enters the claim.
-  Obtain a separate read of the written proof before drafting.
-  No priority verdict or timing result.
+  The cold read below covers this proof only. No priority verdict
+  or timing result.
+
+* Cold referee · disposition
+:PROPERTIES:
+:ID: org:01a27053-3a60-7019-9a51-97eb41d5f800
+:ADDED: [2026-12-13 Sun 09:53]
+:END:
+
+Fresh Astra, 4fa9a4911, menu extract with length notation. Accept
+with minor revisions. The report identifies the heterogeneous
+product converse as the strongest part. It checked the endpoint
+variance, mass deficit, balanced tilt, uniform logarithmic inequality,
+tent summation, averaging and order of limits. No major comments.
+Applied the three clarifications on bounded scores and two moments,
+the trimmed truth location, and the separate costs of index sampling
+and grid construction. The assembled paper still needs its own reads.

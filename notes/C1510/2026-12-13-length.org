@@ -10,7 +10,7 @@ The [[file:2026-12-13-bridge.org][shared-policy construction]] gives the order. 
 [[file:../C1492/2026-12-13-wide.org][binomial path proof]] supplies a sharper tool. It extends even to
 moving intervals for any one fixed nonconstant finite score family.
 Here the constant concerns the best possible reconstruction. The
-coarse randomized menu is still only proved optimal in order.
+[[file:2026-12-13-menu.org][menu converse]] settles the leading size for a sharp replay.
 
 Logs are natural unless a base is indicated. Let scores j have probabilities proportional to c_j exp(θ j), with
 fixed finite support, smallest score zero, largest r>0 and positive
@@ -167,8 +167,8 @@ of s and exact random sampling from those centers are separate
 costs. The [[file:2026-12-13-bridge.org::*Exact replay cost and controls][rational square grid]] supplies the distinct exact replay
 guarantee at the order level. On the full interval the independent
 component lower bound now proves optimal order of the list length
-even for asymptotically sharp overlap. It does not fix the least
-possible leading constant in that length.
+even for asymptotically sharp overlap. The [[file:2026-12-13-menu.org][separate converse]] fixes
+the leading constant in that length.
 
 * Rational centers and exact replay on the full range
 :PROPERTIES:
@@ -231,7 +231,7 @@ There are \(O(N^{1/4}\log N)=o(K)\) boundary cells and
 \((1+o(1))K\) entries in all.
 
 Two sweeps suffice. Estimate S first, sample a uniform cell index
-and locate only its midpoint on the second sweep. Construction takes
+and locate only its midpoint on the second sweep. Construction including the index draw takes expected
 \(O(\sqrt N\,\mathrm{polylog}(N))\) bit operations. For logarithmic
 workspace in the log 2 calculation, truncate at
 \(O(\log\log N)\) terms, using the product of the small denominators
@@ -256,9 +256,8 @@ using the common integer denominator times its dyadic denominator.
 The fallback has probability O(1/N) and O(log N) expected bit cost
 given invocation. The shared cell index uses O(log N) expected bits.
 
-This samples the specified mixture exactly. It neither computes
-the exact finite-N minimax risk nor guarantees a sharp constant
-for the smallest possible number of shared settings.
+This samples the specified mixture exactly. The exact finite-N
+minimax risk is a separate problem.
 
 * Mystery ledger
 :PROPERTIES:
