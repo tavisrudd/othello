@@ -15,5 +15,11 @@ typeset:
 	done; \
 	if grep -m 10 -E 'Overfull|Underfull|LaTeX Warning:|Package .* Warning:|Missing character:' "$$tmp/agreement.log"; then exit 1; fi; \
 	pdfinfo "$$tmp/agreement.pdf" | grep -E '^(Title|Author|Pages):'; \
-	if test "$(ACTION)" = update; then cp "$$tmp/agreement.pdf" agreement.pdf; \
-	else cmp "$$tmp/agreement.pdf" agreement.pdf; fi
+	test "$$(pdfinfo "$$tmp/agreement.pdf" | awk '/^Pages:/ {print $$2}')" = 7; \
+	mkdir "$$tmp/pages"; pdftoppm -r 180 -png "$$tmp/agreement.pdf" "$$tmp/pages/page"; \
+	if test "$(ACTION)" = update; then \
+	 mkdir -p pages; cp "$$tmp/agreement.pdf" agreement.pdf; \
+	 cp "$$tmp/pages/"*.png pages/; \
+	fi; \
+	cmp "$$tmp/agreement.pdf" agreement.pdf; \
+	diff -qr "$$tmp/pages" pages

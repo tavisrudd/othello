@@ -98,3 +98,19 @@ hypothesis, plate 5 states the bit cost, plate 6 names the five inputs
 and distinguishes the n=6 prime example. The build and comparison
 passed again. Checked changed plates in both colour modes and all
 12 panel labels. Scope, plate count and mandatory text are unchanged.
+
+** Private accordion and evidence links
+:PROPERTIES:
+:ID: org:01a26e33-417e-773c-9170-105e772d3da7
+:ADDED: [2026-12-12 Sat 23:59]
+:END:
+
+Generated [[file:README.md][the local accordion]] with the =convert= function of
+=papers/scripts/visual_accordion.py= and verified idempotence. In
+=visual_proof= the isolated update and check targets also render and
+compare all seven PNGs at 180 dpi from the checked PDF. Local GFM
+rendering in Firefox 157 at 1120 and 390 px loaded all 13 image
+instances. Clicked each thumbnail and return link with details initially
+closed and initially open. Public placement awaits a real destination.
+The live demo and all comparative timings remain outside this paper.
+See [[file:opus.org][Opus checks]] and [[file:astra-review.org][Astra's source record and mathematical report]].
