@@ -1,0 +1,135 @@
+#+title: Astra cold referee report on the pooled eviction budget
+#+date: 2026-12-13
+
+* First reading and summary of the contribution
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e0aed17d0f9
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+I read pool.org at 9e8cbda67 cold. The title and opening suggest
+readers of online algorithms who know attention summaries. The
+question in lines 10–27 is how reliably one can keep failures below
+a prescribed count when requests compete for a common token budget.
+Equation (P) answers this exactly for 5H through 6H slots. Lines
+38–40 confine the claim to retained originals with separate outputs.
+Lines 48–58 identify the decisive step. At a common time before
+any ending is known, a request can save up to two slots at the risk
+of one fatal ending, or up to six at the cost of certain failure.
+Lines 76–93 turn that accounting into a feasible online schedule.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e09980ef191
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+The interesting contribution is the equality between a bound
+obtained at one time and a guarantee maintained through the entire
+stream, including storage for completed outputs. This makes the
+threshold objective informative even for readers who already know
+the one-request example. The result is well suited to a section
+following that example. Its force depends on a common unrevealed
+prefix, known reveal order, and an oblivious choice of endings.
+It gives no general bit bound or guarantee for interleaved reveals.
+I assessed the mathematics from the Org sources, including unit.org
+and variant.org at the same revision. I did not assess priority,
+a rendered manuscript or a venue-specific novelty threshold.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e083aa6c0fc
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+The required local facts hold in both linked games. In unit.org
+the two weight choices kill exactly the intended pairs. In scaled
+units the error bound is 5063/1436400, below 1/250. At zero,
+(22/7−1/250−1)/19 exceeds 1/9. At the endpoints a single contributing
+sign forces a ratio above 276/265 while accuracy bounds it by
+507/493. The two disjoint tests thus require four ordinary tokens,
+including both signs of the zero coordinate label of c. Cyclic
+rotation makes each label compulsory in exactly one ending.
+
+For variant.org the smaller denominator is 4−h+13t. The derivative
+sign is that of 4−h−39t², so the error is below 39/7833 < 1/200.
+At tolerance 2/375 the special mass exceeds 7/100. The opposite
+sign mass increases contrast, whose lower bound exceeds 63/4100.
+The projected test norms are √(2/3) and √14/9 after normalization,
+giving contrast at most (2/375)√(2/3)·143/41 < 63/4100.
+The identical compulsory pair and the two optional omissions follow.
+Only these local properties are needed from the linked games.
+
+At the cut every request with three or more omissions lacks the
+four ordinary tokens needed for success. The other impaired requests
+save at most two slots apiece, proving the rounded lower bound k_z
+even if the policy leaves slots idle. Conditional on the policy seed
+and a common ordinary order, the selected requests and their marked
+endings are fixed. Independent uniform endings therefore give exactly
+k_z independent trials of probability 1/3, even if the policy later
+uses one reveal to change another request's weights. Maximizing over
+z before averaging is valid. Taking the minimum over fixed vectors
+after averaging supplies an adversary independent of the random seed.
+For a deterministic policy all impaired requests can be defeated
+together, and at most six omissions per request give the stated ceiling.
+
+Conversely b ≤ H implies b−6z ≤ 2(H−z), so the three group sizes
+are feasible. The prefix peaks at 6H−6z−2k_z ≤ M. Full reveals each
+reduce occupancy by one under the incoming-token convention. Each
+remaining reveal adds one, reaching 5H−4z ≤ M. Even failed requests
+can return positive legal weights. For every fixed ending vector the
+independent omitted labels realize exactly the claimed binomial law.
+Taking z = ⌈b/6⌉ leaves k_z = 0, giving the deterministic match.
+At b = 0 all can pass. At s = 0 only z = 0 is available, yielding
+(2/3)^⌈b/2⌉. At s = H the probability is one. Knowing the endings
+in advance permits storing only the five witness tokens per request.
+For H = 64 and M = 320 the exponent is 32 and eleven sacrifices
+give 53·6 = 318 slots at the cut and 53·5+11 = 276 at completion.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e07b2e6d941
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+Keep the separation between the common cut and the schedule. It
+shows why counting omissions suffices for necessity and why the
+known reveal order matters for sufficiency. The closing example
+makes the effect of allowing failures concrete.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e06ce77835a
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+No blocking or substantive mathematical issue. The independent
+distribution in the proof is a device for bounding the worst case.
+The construction attains the value separately for each fixed vector.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e051461610b
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+1. AP1 (minor, pool.org lines 10–16, 48–49). The proof first calls
+   the ordinary order fixed at the cut. State earlier that the claim
+   holds for any fixed ordinary order common to all endings. This
+   rules out encoding the hidden vector in the order and leaves the
+   order unknown to the policy if desired.
+2. AP2 (minor, unit.org line 18 and variant.org line 11). Literal
+   backslash-n sequences interrupt the inherited timing and output
+   rules. Replace those separators with actual line breaks and check
+   the resulting paragraph boundaries.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26f0a-02ac-75c2-8be9-0e04a1691d4a
+:ADDED: [2026-12-13 Sun 03:54]
+:END:
+
+Minor revision. The exact threshold law, deterministic optimum and
+storage argument are sound. Both requested clarifications concern
+the reader's access to the game definition and require no change
+to the formula or proof.
