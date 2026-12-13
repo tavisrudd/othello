@@ -1,0 +1,170 @@
+#+title: C1539 · Which question does a repair desk need answered?
+#+date: 2026-12-13
+
+* Attribution check
+:PROPERTIES:
+:ID: org:01a2716f-bbec-771a-a3fd-26b041226188
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Use the root-only availability model and [[file:../C1535/causes.org::*Three contingency conventions][source-backed HP comparison]].
+Any subset of bits may be intervened on. The effect is failure of
+a monotone success predicate, with no intervenable decoder gates or
+normality filter. Write H for healthy and F for failed. Assume a
+current failure. The [[file:relevance.org][expiry list]] tracks membership in the union of
+minimal restorations with H held up.
+
+- Modified HP freezes contingency roots at their actual values.
+  Monotonicity removes any disabled healthy bit from a minimal
+  witness. The causes are exactly the joint down literals of
+  minimal restorations. Singleton causation needs success on
+  restoring that helper alone.
+- Updated HP permits alternative settings but requires failure
+  with the cause at actuality under every subset of the contingency.
+  Restoring all other members of a minimal restoration makes i
+  pivotal and every subset still fails without i. Conversely keep
+  just the contingency's newly enabled bits. They alone fail by
+  the subset test. Together with newly enabled candidate bits they
+  succeed by monotonicity. A minimal restoration inside this union
+  uses a candidate bit. That bit already gives a singleton witness,
+  so minimality leaves just singletons of relevant labels.
+- Original HP tests failure with the whole contingency retained.
+  A successful counterfactual must use a newly enabled candidate
+  bit in some globally minimal success set, since reverting the
+  candidate fails. Conversely set all other inputs to realize just
+  the remainder of that set, even disabling healthy bits. Thus
+  singleton causes are the failed members of globally minimal
+  success sets. For a fixed target apply the graph test before
+  contracting H and restrict the answer to F.
+
+Check the distinction with helpers x,y,z providing u,v,v for
+independent u,v. Demand both. With z healthy only x is relevant.
+Original HP also admits y by turning on x and disabling z.
+With all down, xy and xz are modified joint causes and no singleton
+is one. Updated HP admits all three singletons.
+
+For the [[file:../C1535/causes.org::*Which degree?][local degree convention]] let k_i be the smallest cardinality
+of a minimal restoration containing i, infinite when absent. The
+score is \(1/k_i\), taking \(1/\infty=0\). Restoring the other
+members makes i pivotal and any pivotal set shrinks to such a
+restoration with i retained. This gives the same number from the
+fewest extra restorations. The static test only decides finiteness.
+The shortest circuit containing the formal target and i has size
+\(k_i+1\). Merely forcing i into a feasible solution fails this test.
+With target u and helpers u,v,v all down, even the binary sum of
+all three uses two irrelevant labels.
+
+* Change the target on one Fano outage
+:PROPERTIES:
+:ID: org:01a2716f-bbec-771a-a3fd-26afd5117397
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Use the [[file:../C1535/causes.org::*What geometry contributes when the target can adapt][projective-simplex recovery contract]]. A combination w
+requires all helper points p with nonzero pairing w·p. Over the
+binary field fail the following five points and keep the rest up.
+
+| c | a | b | u | v |
+|---+---+---+---+---|
+| 100 | 010 | 110 | 001 | 101 |
+
+A prescribed \(w=001\) needs exactly u and v restored. Their
+degrees are 1/2 and the others zero. Allow *any* nonzero w instead.
+The points still down must lie in a plane through zero. The maximal
+subsets are cab and cuv, and the four cross pairs from ab and uv.
+Indeed the third point on a cross line has both last bits one and
+is healthy. The complements give ab, uv and the four triples
+containing c and one point from each pair. Now all five matter.
+The center has degree 1/3 and the others 1/2. A formal generic
+target would demand all its generators. It cannot stand for this
+existential choice.
+
+With independent retries of each other failed helper at probability
+p, the improvement from forcing c up is \(4p^2(1-p)^2\). It is
+pivotal precisely when each pair has one returning member. In
+general the smallest pivotal retry sets have size \(k_i-1\), so
+the first power of p in the improvement has that exponent, with
+coefficient the number of minimum-size minimal restorations using i.
+Zero relevance gives zero improvement for any common law of other
+returns held fixed across the comparison. Dependence can invalidate
+the power law. See [[file:../C1535/causes.org::*Retry interpretation][retry assumptions]].
+
+* Workload and matched controls
+:PROPERTIES:
+:ID: org:01a2716f-bbec-771a-a3fd-26ae6a12133f
+:ADDED: [2026-12-13 Sun 15:04]
+:END:
+
+Proposed workload · A coded storage operator has a fixed linear
+read request and a planned sequence of storage nodes returning
+from maintenance. Each node in this test exposes one coded symbol
+and each stage is a confirmed return batch. Before scheduling
+expensive reads, flag nodes that cannot participate in any minimal
+completion, now and after each planned batch. Preserve ties,
+parallel symbols, an unreachable target and an already satisfied
+request in the tests. Compare the predicted return order with
+actual returns and charge rebuilds. This is a proposed trace
+specification. No operator data or performance measurements.
+
+1. Charge setup. For ambient dimension D, h healthy vectors,
+   n failed and g target generators, dense elimination and coordinate
+   extraction cost \(O(D^2(h+n+g)+D^2)\) field operations with
+   a maintained echelon basis and change of coordinates. Record
+   healthy pivots before the ordered failed pivots. Check rank,
+   order and reconstructions independently, charging comparable
+   dense work. Charge sorting separately if stages arrive unsorted.
+   At residual rank r, scanning a dense residual array costs
+   \(O(r(n-r+g))\) before building adjacency. Dense and sparse
+   representations can have very different costs.
+2. For one outage compare a single component traversal against
+   running a fresh search from each helper on the same graph.
+   One takes \(O(n+m)\) after setup, n fresh searches cost at most
+   \(O(n(n+m))\) with m edges. The fair direct algorithm already
+   reuses the component, eliminating that apparent advantage.
+3. Compare also with forced pivotal searches. For i search
+   \(S\subseteq F\setminus\{i\}\) requiring failure on S and
+   success on \(S\cup\{i\}\) after H. A naive exhaustive control
+   tests up to \(2^{n-1}\) sets per label using shared coordinates.
+   This is a search budget, never a lower bound. One can share
+   span tests across labels, or use connectivity for the Boolean
+   query. If minimum size is requested, price the [[file:../C1535/causes.org::*Recovering the score, including minimality][separating-form search]]
+   or another shortest-circuit method for survivors on both sides.
+4. For all scheduled prefixes compare repeated graph traversals
+   after the same ordered elimination with the bucket method.
+   Repeated full scans cost \(O((L+1)(n+m))\). A strong comparator
+   adds vertices in reverse return order and merges components,
+   recording the newly rooted members as they join. Maintain a
+   list of still unreported members per component and splice
+   lists in constant time. Each label is emitted at most once.
+   Even merging smaller components into larger by relabelling
+   moves each vertex at most \(\lfloor\log_2(n+1)\rfloor\) times.
+   The direct comparator can also use the identical widest paths.
+   There is no exclusive acceleration claim.
+5. Compare identical outputs. A compact expiry certificate needs
+   one value and at most one parent per label beyond the checked
+   representation. For explicit positive witnesses, charge a graph
+   search per requested stage, then expansion of each requested
+   path and verification of minimality. For a path with b nonbasis
+   vertices, cancellation can keep the formal target as g base-field
+   coefficients. After the first cancellation all nonroot path
+   coefficients are scalar multiples of one target row. Accumulate
+   the residual in \(O(br+rg)\) field operations per path by summing
+   the scalar multiples first and adding their common factor to
+   each target row. Alternatively check independence and the
+   spanning condition after every single deletion by elimination.
+   Report output bytes. A full stage by label table and many
+   restoration lists can dominate a shared certificate.
+6. Measure elapsed setup, memory traffic, graph work, checker,
+   materialization and repair optimization separately. For binary
+   inputs compare packed row XOR and word scans with sparse
+   adjacency. For scheduled runs record fill from respecting return
+   order. A changed initial healthy span, an off-order return or
+   a new outage requires revalidation. Rebuild unless the prefix
+   span test still holds for the new data.
+
+The benefit is a verifiable answer to a smaller question. A direct
+linear solver has the same certificate available. Drop any speed
+comparison that hides shared work, as in the [[file:../2026-09-05-c1062-closeout-synthesis.md][C1062 limitations]].
+A zero label can be excluded from minimal plans. With nonnegative
+costs some optimum is minimal. Negative subsidies, bundle discounts
+or an objective rewarding redundancy require their own analysis.
