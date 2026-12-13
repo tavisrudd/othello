@@ -173,7 +173,8 @@ without extrapolating a small-ε expansion.
 :END:
 
 Now allow any row, including reuse with fresh independent erasures.
-A probe issued at slot j is visible before choosing slot j+d,
+A receipt for slot j first becomes visible immediately before
+choosing slot j+d (or at terminal collection if later),
 for a fixed integer d≥1. Thus d=1 means immediate feedback.
 All receipts are still awaited for the terminal decision.
 
@@ -285,8 +286,8 @@ suboptimal pattern has slots one and four alone successful.
 It loses one bit and half the guessing probability. This attains
 both converse bounds even against nonlinear alternatives.
 
-Thus the exact extra cost justified for d=3 over d≥4 with
-whole-word reward β is at most
+Thus the break-even extra cost for d=3 over d≥4 with
+whole-word reward β equals
 \[
        (\log 2+\beta/2)(1-\epsilon)^2\epsilon^2 .
 \]

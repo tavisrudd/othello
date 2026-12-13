@@ -75,7 +75,8 @@ After fixing vertex values by a smooth extension, any strictly
 positive conductance can be assigned to each arc. To reduce
 resistance, first choose a compact interior subarc so the two
 remaining end pieces contribute less than the desired resistance.
-Use a smooth nonnegative bump equal to one on the subarc, supported
+Use a smooth nonnegative bump equal to one in a neighborhood of the nondegenerate
+subarc, supported
 in an interior tube disjoint from the other arcs. Subtract a
 large multiple from V. The resulting resistance is below target
 for a sufficiently large multiple. Adding a large multiple makes
@@ -243,7 +244,7 @@ More accurate equilibrium computation cannot distinguish the
 two partition functions. A program using the full labelled
 dynamics has additional inputs and a different task.
 
-* A quantum control for the information claim
+* Appendix · A quantum control for the information claim
 :PROPERTIES:
 :ID: org:01a270af-98c9-70a8-9a20-64c263476858
 :ADDED: [2026-12-13 Sun 11:34]
