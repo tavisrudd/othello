@@ -1,0 +1,221 @@
+#+title: C1525 · Which trace bounds survive the energy norm transfer · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b75ead6c660
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+Zero full-text reads. Three partial primary checks and one secondary
+attribution. Bounded positive comparison. No priority verdict.
+
+Credit the Krylov least-squares reduction, the determinant quotient
+as an immediate calculation, superlinear convergence for compact
+perturbations and the singular-value product comparison. Distinguish
+three uses of trace and determinant. A whole-matrix condition number
+uses the arithmetic and geometric eigenvalue means. A product bound
+uses singular values after a freely chosen shift. The
+[[file:2026-12-13-decision.org][local estimate]] uses the trace of a *positive* perturbation to
+control successive entries of a particular tridiagonal compression
+while keeping its determinant. Even optimizing the shifted product
+can lose a factor proportional to k relative to the local bound on
+a (k+1)-dimensional trace-one example, as shown below.
+
+* Direct transfer, including the exact determinant
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b749ea1bf4b
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+Use [[file:../C1523/extremes.org::*Why the k-step bound improves on a fixed interval][the energy-space construction]] for A=I+F with F positive
+semidefinite and tr F≤1. Work in finite dimension after any quotient.
+The initial error is nonzero. Exact CG minimizes the A-norm of
+p(A)e₀ over polynomials of degree at most k with p(0)=1. By the
+isometry v↦A^{1/2}v, commuting with A, this equals the Euclidean
+GMRES residual minimum for A with initial residual A^{1/2}e₀.
+Normalize by the initial norm throughout. This is a comparison
+on an auxiliary right side, with no need to compute the square
+root for the algorithm. Complexification does not change the
+minimum for real data, since dropping the imaginary part cannot
+increase the norm.
+
+Until termination, orthogonalization gives Meurant's least-squares
+matrix H with top k rows J_k and bottom row β_k e_kᵀ. Here J_k
+is symmetric tridiagonal with positive subdiagonal β₁,…,β_{k−1}.
+The minimum is the distance from the first unit vector to the
+column span of H. Append that vector as the first column and
+divide the absolute determinant by the volume of the k columns.
+Expansion down the first column immediately gives
+\[
+ E_k=\frac{\prod_{i=1}^k\beta_i}
+ {\sqrt{\det(J_k^2+\beta_k^2 e_k e_k^T)}}
+ =\frac{\prod_{i=1}^k\beta_i}
+ {\det J_k\sqrt{1+\beta_k^2\|J_k^{-1}e_k\|_2^2}} .
+\]
+The determinant bound in the card follows by dropping the square
+root correction. The same identity follows from Blechta's Lemma 4.1
+with scalar zero. In thin QR of H each normalized new column has
+last entry β_i divided by the i-th diagonal of R, because earlier
+columns vanish there. The product of these diagonals is the volume.
+If the Krylov space stops growing earlier the error is zero. These
+identities alone impose no trace scale.
+
+* What the general product estimates yield
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b73fd29cdad
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+Write the descending excess eigenvalues as f_i. Blechta's Theorem
+1.1 (1.2) with base I gives
+\(E_k\le\|A^{-1}\|^k\prod_{i=1}^k f_i\le k^{-k}\).
+His Lemma 4.3 (4.5) is stronger here. For every scalar λ it gives
+the product of the k largest numbers
+\(|1-\lambda/(1+f_i)|\). At λ=1 the resulting bound is
+\[
+  E_k\le\prod_{i=1}^k\frac{f_i}{1+f_i}\le (k+1)^{-k}
+\]
+by log concavity of t/(1+t) for t>0 and continuity at zero.
+This already captures an order-one improvement on k^{-k}.
+The alternating test of the local proof gives the additional
+base two in (2k)^{-k}. Its weighted final-coordinate test and
+the determinant bound give the stated further multiplier
+\(2^{1/(2k)-1}\). Keep the distinction between a bound uniform
+over matrices varying with k and the asymptotic rate for a single
+compact perturbation.
+
+For another comparison, Karátson's §2 uses
+\(K(A)=(\operatorname{tr}(A)/N)^N/\det A\)
+in dimension N. Proposition 2 gives log K≤‖F‖_F²/2≤1/2.
+Corollary 1 therefore gives at most \((3/(2k))^{k/2}\) on the
+paper's left side for even k≥2. The passage calls the quantities
+residuals. We only compare the displayed rate, without presuming
+that its unspecified norm is the present energy error. In any
+event the determinant of the whole matrix in K is a different
+quantity from the volume in the preceding identity.
+
+* Can an optimal scalar already give the local rate?
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b7250c53183
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+Consider the bound in (4.5) itself, allowing any complex scalar,
+on just N=k+1 distinct eigenvalues. Take
+\[
+  \lambda_j=1+(1+x_j)/N,\quad
+  x_j=\cos\theta_j,\qquad
+  \theta_j=(2j-1)\pi/(2N),\quad 1\le j\le N .
+\]
+This diagonal matrix has positive excess of trace one by symmetry.
+An initial vector with all components nonzero uses the full space.
+Projecting the scalar to the real spectral interval decreases
+every distance weakly. Thus take it to be 1+(1+x)/N with
+x=cos θ, 0≤θ≤π. Put j at the nearest angle to θ. Dropping that
+factor gives one candidate product of k factors, hence a lower
+bound on the largest such product. Its denominator
+\(\prod_{i\ne j}\lambda_i\) is at most e, and its numerator is
+\[
+ N^{-k}\prod_{i\ne j}|x-x_i|
+ =(2N)^{-k}\frac{|\cos(N\theta)|}{|\cos\theta-\cos\theta_j|}
+ \ \ge\ (2N)^{-k}\frac{2N}{\pi}.
+\]
+Indeed the degree N cosine polynomial has leading coefficient
+2^{N−1}. The angular distance is at most π/(2N), so the absolute
+sine of N times that distance is at least 2N/π times the distance.
+The denominator is at most the distance. Take limits at a root.
+Consequently even the infimum of the product over all shifts is
+at least \(2N(2k)^{-k}/(\pi e^2)\), using (1+1/k)^k≤e.
+The actual relative error is at most (2k)^{-k} for every initial
+vector by the local argument. This separates that particular
+published inequality from a uniform constant-factor estimate.
+It does not limit other uses of Krylov identities or establish
+realizability of this exact spectrum by a subset Fisher matrix.
+
+* Attribution and scope
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b7176e1946d
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+- Jan Blechta, [[https://arxiv.org/abs/2005.12960v3][Stability of linear GMRES convergence with respect to compact perturbations]],
+  depth =partial=, preprint v3, 4 November 2020. Cache
+  =arXiv:2005.12960=, SHA-256
+  =730907e793bfe28c5e8d5528049fe680286092af81d5c6e93dccbbc837e9a5b3=.
+  Read abstract opening, Theorem 1.1 through (1.3), comparison
+  with [22] following (1.6), Lemma 4.1 (4.1), Lemma 4.3
+  (4.5) and its triangular determinant proof, opening of the
+  proof of Theorem 1.1, §5 and reference [22]. His Hilbert-space
+  setup covers the finite positive definite instance. The closing
+  questions on essential linear rates and s-step reductions have
+  different quantifiers from the uniform trace budget.
+- I. Moret, [[https://doi.org/10.1137/S0036142993259792][A note on the superlinear convergence of GMRES]],
+  SIAM J. Numer. Anal. 34 (1997), 513–516. Depth =secondary only=
+  via Blechta's discussion of [22] (2.7) and attribution of
+  Lemma 4.1 to [22] Lemma 6 among others. No original text
+  verified. Keep (4.5) attributed to the checked source.
+- Gérard Meurant, [[https://doi.org/10.1137/15M1053827][The coefficients of the FOM and GMRES residual polynomials]],
+  depth =partial=, SIAM J. Matrix Anal. Appl. 38 (2017), 96–117.
+  Author-hosted published PDF, cache =10.1137/15M1053827=, SHA-256
+  =7d4833ed2d772274a06e410069557cf8b2df3c0fc897a8cfed080af97d2c710d=.
+  Checked abstract, pp. 96–97 (1.1), the appended Hessenberg
+  least-squares problem and (1.2), and the passage on prescribing
+  FOM residual norms and Ritz values. His opening uses no early
+  breakdown. The same first k columns suffice here, restricting
+  to the cyclic subspace when necessary.
+- János Karátson, [[https://doi.org/10.1007/s10492-005-0017-z][Mesh independent superlinear convergence estimates of the conjugate gradient method for some equivalent self-adjoint operators]],
+  depth =partial=, Applications of Mathematics 50 (2005), 277–290.
+  DML-CZ published PDF, cache =10.1007/s10492-005-0017-z=, SHA-256
+  =01cdbfab274c56641eb48872fb932d4d521fd31c95d783d2ac0cd50ef1506b45=.
+  Checked opening and mesh discussion, pp. 279–280 §2
+  (2)–(6), Propositions 1–2 and Corollary 1, and reference
+  entries [1]–[3]. Propositions credit earlier work.
+
+* Search scope
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b7089037eb7
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+Web, 13 December 2026. Screened the first five heading/URL matches
+per query, including repeats, 85 matches in 17 nonempty searches.
+Two additional empty searches marked below. One tangential record
+=arXiv:1301.7530=, depth =metadata only=, was screened by title.
+Prioritized direct finite product estimates, the least-squares
+identity and a positive perturbation comparison. DOI metadata
+checked for the DML copy. No forward-citation closure or exhaustive
+check of trace-constrained minimax problems.
+
+- =conjugate gradient trace class perturbation convergence superlinear singular values product bounds Hilbert space Axelsson Karatson=
+- =conjugate gradient superlinear convergence rates trace of matrix tridiagonal eigenvalues determinant bound PSD trace=
+- =Krylov convergence trace class operators CG estimates known eigenvalues sharp positive compact perturbations conjugate gradients Chebyshev=
+- =Lanczos product subdiagonal determinant error bound conjugate gradients Meurant superlinear convergence bounds polynomial=
+- =site:arxiv.org superlinear convergence trace class GMRES singular values product Blechta conjugate gradients=
+- =site:arxiv.org conjugate gradients sharp superlinear convergence preconditioning trace class kernel matrices low rank eigenvalues=
+- =site:arxiv.org tridiagonal determinant product conjugate gradients lanczos coefficients bound quasi residual orthogonal polynomials optimal CG=
+- =site:arxiv.org trace constraint sharp convergence conjugate gradients Ky Fan trace class eigenvalue clustering preconditioned positive compact=
+- ="Schatten" "conjugate gradient" superlinear preconditioned low rank iteration complexity eigenvalues kth root CG sharp=
+- ="conjugate gradient" trace norm matrix additional Schatten superlinear "Karatson" estimates=
+- ="conjugate gradient" "trace" distribution eigenvalues worst case bounds lower trace Lagrange orthogonal polynomials Meurant=
+- ="superlinear" GMRES singular values product trace bound sharp convergence identity positive definite Schatten Moret=
+- =site:arxiv.org 'conjugate gradient' average condition number Schatten p k-th convergence CG low rank PSD superlinear iteration estimates Axelsson=
+- Empty =site:arxiv.org "Christoffel" "conjugate gradient" energy minimization residual polynomial conjugate gradients exact=
+- Empty =site:arxiv.org "Krylov" "superlinear" "trace" positive semidefinite conjugate gradient mean condition number k range worst-case Derezinski=
+- ="trace" "positive" conjugate gradient "superlinear" determinant trace condition number Kaporin improved products bounds CG Krylov=
+- =GMRES residual norm exact formula Jacobi coefficients orthogonal polynomials Christoffel function GMRES residual minimal residual sum square tridiagonal=
+- =GMRES determinant formula product subdiagonal Hessenberg exact residual norm determinant Krylov Gram matrix theorem site:arxiv.org=
+- ="Mesh independent superlinear convergence estimates" DOI Springer Karatson=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27090-1b60-70b1-a202-0b6f76dcc256
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+
+The inexpensive test was to give the singular-value product its
+best possible scalar and only k+1 active directions. The cosine
+example resolves whether this alone recovers the sharp scale.
+The [[file:sharp.org][two-term Fisher estimate]] requires
+its own realization argument, outside this comparison. The sources
+supply no rounding guarantee and no timing evidence. No new
+allocation or priority inference.
