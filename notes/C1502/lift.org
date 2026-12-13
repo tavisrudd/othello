@@ -1,0 +1,234 @@
+#+title: C1502 · Decoding complete framed residuals at arbitrary precision
+#+date: 2026-12-13
+
+* Statement and dependency
+:PROPERTIES:
+:ID: org:01a26eda-3174-737e-b6af-20413209a651
+:ADDED: [2026-12-13 Sun 03:02]
+:END:
+
+This proves the precision step of C1444 §4, Theorem G2. The binary
+measurement convention comes from deformation_ceiling/report.tex,
+lines 199–213 of deformation_ceiling_research_packet.zip
+(SHA-256 adc4b95553eb19288478b84a507faa6803e2fd36e85db06addd8b6ede5b2b89f).
+The scaling for general residue fields is specified below.
+
+Let $q=p^f$ be any prime power, $V=\mathbb F_q^r$ with $r\ge3$,
+and $R_j=W_j(\mathbb F_q)$ for $1\le j\le n$, $n\ge2$.
+Set $t=(q^{r-2}-1)/(q-1)$ and $D=qt$.
+Use the first-order theorem of [[file:patch.org][the plane decoder]] as a black box.
+Its homogeneous code $\operatorname{im}\delta$ defined below has
+block distance D, and the decoder returns its entire transmitted
+word whenever twice the number of erroneous blocks plus the number
+of erased blocks is less than D. For arbitrary input require a
+terminating algorithm returning a proposed word or failure.
+
+The full residual code defined here has minimum block distance D.
+The encoding is injective on normalized lifts. Given observations
+with s erased lines, the algorithm returns the unique normalized lift
+whose residuals disagree on e observed lines with $2e+s<D$, or
+reports that none meets this inequality. One can impose a smaller
+error budget by a final check.
+
+* What is measured
+:PROPERTIES:
+:ID: org:01a26eda-3174-737e-b6af-20409c6458d2
+:ADDED: [2026-12-13 Sun 03:02]
+:END:
+
+Points X and lines L are one- and two-dimensional subspaces of V.
+Every X has a fixed representative x whose first nonzero entry is
+one. Call that index its pivot. Lift each labelled point to a column
+$v_x\in R_n^r$ reducing to x, with pivot exactly one. Entries before
+the pivot can be nonzero multiples of p. Fix the coordinate columns
+and the all-ones column exactly. No further collinearity constraints
+are imposed on the lift.
+
+This is a projective normalization. Given arbitrary projective lifts
+of the labels, choose representatives of the coordinate points
+reducing to the coordinate vectors. Their column matrix is invertible
+since its determinant is a unit. Its inverse sends these columns to
+the coordinate vectors. Now the all-ones point has unit coordinates,
+so a diagonal transformation sends its representative to all ones.
+Choosing that representative to reduce to all ones makes both
+transformations the identity modulo p. The remaining stabilizer of
+the ordered frame consists of scalar matrices, since a diagonal
+matrix fixing the all-ones point is scalar. Pivot scaling now fixes
+every column uniquely. Measurements must be made in this frame.
+
+For each L fix ordered distinct anchor points with representatives
+$x,y$, and standard coordinate columns $W_L$ extending them to a
+residue basis. For each $c\in\mathbb F_q^\times$ write
+$x+c y=\lambda_c z_c$ with $z_c$ the fixed representative. These
+are all remaining points of L exactly once. Compute over $R_n$
+\[
+ v_{z_c}=A_c v_x+B_c v_y+W_L U_c .
+\]
+The matrix is invertible by reduction. The residues of $A_c,B_c$
+are $1/\lambda_c,c/\lambda_c$, and $U_c\in(pR_n)^{r-2}$.
+Transmit the whole tuple $R_L(v)=(U_c)_c$ as one block.
+All entries vanish exactly when the lifted points on L lie in the
+free rank-two summand spanned by the anchors. The algorithm requires
+the coefficients themselves, including their order and complement
+coordinates. Hamming distance counts differing lines once, regardless
+of the number of differing entries or digits. A received line is
+either erased or supplies an entire tuple over $R_n$.
+
+* The normalized linear system
+:PROPERTIES:
+:ID: org:01a26eda-3174-737e-b6af-203f0be712fe
+:ADDED: [2026-12-13 Sun 03:02]
+:END:
+
+A tangent field assigns $h_x\in V/X$ at the fixed representative x.
+Extend homogeneously by $h_{a x}=a h_x$ for $a\ne0$. Define
+\[
+ (\delta h)_{L;c}=\lambda_c h_{z_c}-h_x-c h_y\pmod L .
+\]
+The coordinates in $V/L$ use the images of $W_L$. The kernel consists
+exactly of fields induced by linear maps $M:V\to V$, modulo scalar
+maps. The kernel is unchanged if we retain only the r coordinate
+pencils, i.e. all lines containing at least one coordinate point.
+Indeed linear maps give zero. Conversely, assume the blocks on
+these pencils vanish. The projection to $V/L$ on each such
+punctured L agrees with the linear map
+defined by the anchors, by homogeneity and the displayed equations.
+Thus for independent u,v spanning such a line,
+$h_{u+v}=h_u+h_v\bmod\langle u,v\rangle$.
+
+Subtract a linear map whose columns represent the coordinate heights.
+The remaining field is zero at coordinate points. Every representative
+of $h_u$ is supported on the support of u. This follows by induction
+on support size, splitting off one nonzero coordinate and using the
+preceding line relation. For distinct i,j and $a\ne0$ define
+\[
+ g_{ij}(a)=h_{e_i+a e_j,j}/a-h_{e_i+a e_j,i},
+\]
+where the last subscript selects a coordinate of any representative.
+Adding a multiple of the underlying vector does not affect this
+difference. For any u with $u_i u_j\ne0$,
+\[
+ h_{u,j}/u_j-h_{u,i}/u_i=g_{ij}(u_j/u_i).
+\]
+Indeed remove one nonzero coordinate outside i,j at a time. Each
+step uses a line through the corresponding coordinate point, whose
+height is zero. On coordinates i,j the ambiguity in the line
+relation is proportional to the unchanged i,j part. This preserves
+the ratio difference until only i,j remain. Then use homogeneity.
+
+Apply this identity to the triple of entries $1,a,ab$ at distinct
+i,j,k. Telescoping gives
+$g_{ik}(ab)=g_{ij}(a)+g_{jk}(b)$.
+After subtracting the values at one, setting either a or b to one
+identifies the three centered functions. Their common value defines
+a homomorphism from the multiplicative group to the additive group
+of the field. It vanishes since $q-1$ is prime to p. Every ordered
+pair occurs in such a triple. The constants are differences
+$d_j-d_i$ by evaluating all ratios on the all-ones vector with
+height representative d. Hence the remaining field is induced by
+the diagonal matrix with diagonal d, by equality of the coordinate
+ratios up to a common additive constant and the support property.
+Only scalar maps induce zero, by evaluating on the frame.
+
+Restrict to fields zero on the frame and represented elsewhere with
+zero pivot coordinate. The restricted map is injective by the same
+frame test. Its image is unchanged. Subtracting the map with the
+prescribed coordinate columns and then a diagonal map matching the
+remaining all-ones height removes all frame heights from any field.
+Subtracting a multiple of x from each representative fixes its pivot.
+Thus every homogeneous codeword has exactly one normalized solution.
+
+* One digit and the distance
+:PROPERTIES:
+:ID: org:01a26eda-3174-737e-b6af-203e35e6e4a2
+:ADDED: [2026-12-13 Sun 03:02]
+:END:
+
+Use the identification $p^kR_{k+1}\to\mathbb F_q$ taking
+$p^k a$ to $a\bmod p$, for $1\le k<n$. Indeed the unramified
+ring has uniformizer p and length $k+1$, so the annihilator of
+$p^k$ is $(p)$. This identification uses multiplication by p,
+independently of how Witt coordinates encode the digit. In particular
+a raw Witt component need not be the quotient in this convention.
+
+Take two normalized lifts v and v' agreeing modulo $p^k$. Work
+modulo $p^{k+1}$ and write $v'_x-v_x=p^k h_x$ with the quotient
+understood as above. The normalized pivot and frame constraints hold
+on h. The expansion coefficients also agree modulo $p^k$ because
+matrix inversion commutes with reduction. Subtract the expansions,
+divide the difference by $p^k$ and reduce to V. Changes in A and B
+multiply x and y after reduction, and products of changes vanish
+since $2k\ge k+1$. Projection to $V/L$ therefore gives
+\[
+ \lambda_c W_L\big((U'_c-U_c)/p^k\bmod p\big)
+      =(\delta h)_{L;c}\quad\bmod L .
+\]
+Thus the raw differential needs the indicated nonzero factor in
+each component. This conversion preserves block support. Carries
+are already included by subtraction in the ring.
+
+For distinct normalized lifts take their first differing digit.
+Injectivity gives a nonzero homogeneous codeword, hence at least D
+differing blocks that remain different at full precision. Conversely
+choose any non-frame point (for instance $e_1+e_2$) and change only
+its final digit by a nonzero pivot-zero vector. Exactly the lines
+through the point except the one spanned with this vector detect the
+change. On such a line its contribution has a nonzero scalar factor
+in at least one component whether it is an anchor or a remaining
+point. There are $(q^{r-1}-1)/(q-1)-1=D$ such lines. This proves
+both distance and injectivity.
+
+* Recovery and certification
+:PROPERTIES:
+:ID: org:01a26eda-3174-737e-b6af-203dbc1b727a
+:ADDED: [2026-12-13 Sun 03:02]
+:END:
+
+Start at precision one with the prescribed residue columns. For
+$k=1,\ldots,n-1$ proceed as follows.
+
+1. Extend the recovered columns arbitrarily to precision $k+1$
+   respecting the frame and pivots. Compute their baseline residuals.
+2. Preserve the original erasures. Temporarily erase any other line
+   whose observed tuple differs from the baseline modulo $p^k$.
+   On surviving lines subtract baseline from observation modulo
+   $p^{k+1}$, divide by $p^k$ in the stated convention and multiply
+   each component by its $\lambda_c$. Use the complement coordinates.
+3. Decode this homogeneous word. On failure stop with rejection.
+   Solve the normalized linear system for the proposed word, rejecting
+   inconsistency. Add $p^k$ times the solution to the baseline columns.
+   This is well-defined independently of the lifts of the solution.
+4. After the last iteration recompute the full residuals. Count
+   mismatches on *all originally observed lines*, including every
+   temporary erasure. Return the candidate only if the strict bound
+   and any specified smaller budget hold. Otherwise reject.
+
+Suppose a qualifying lift exists and the recovered prefix is correct.
+Every additional erasure is then among the e erroneous observed lines.
+With b such erasures the new counts satisfy
+$2e_k+s_k\le2(e-b)+s+b=2e+s-b<D$.
+An error confined to a future digit may even be invisible at this
+step. The differential identity makes every originally correct
+surviving block correct for the true digit relative to the baseline.
+The decoder and normalized solve therefore recover the next prefix.
+Induction proves completeness. Two qualifying words would differ on
+at most $s+e+e'<D$ lines, impossible. Final replay proves soundness
+even when intermediate guesses have no guarantee. Rejection excludes
+only a lift within the tested budget. If the actual transmission had
+more corruption, a different nearby lift may pass. No transmitted
+identity can be certified from the radius test in that situation.
+
+For $N=(q^r-1)/(q-1)$ points and B lines, the fixed system has
+$(N-r-1)(r-1)$ columns and $B(q-1)(r-2)$ scalar rows. Elimination
+can be reused. Each of the $n-1$ rounds uses one full first-order
+decode, one linear solve and B basis inversions with $q-1$ right
+sides each, plus tuple operations. Replay adds another residual
+evaluation. These costs are polynomial in $q^r$ and n given a
+polynomial first-order decoder and ordinary unramified ring
+arithmetic. For example, represent the ring by a supplied monic
+degree-f lift of an irreducible residue polynomial over
+$\mathbb Z/p^n$, using compatible reductions. Units invert by
+residue inversion and successive precision lifting, and invertible
+matrices admit unit pivots after row swaps. The precision algorithm
+recovers the entire configuration and makes no locality claim for
+the normalized linear solve.
