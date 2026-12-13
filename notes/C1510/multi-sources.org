@@ -1,0 +1,158 @@
+#+title: private-multisampling · attribution map for the private bibliography
+#+date: 2026-12-13
+
+* Evidence boundary
+:PROPERTIES:
+:ID: org:01a2711b-cdc0-726f-8c43-e0aee1d945b7
+:ADDED: [2026-12-13 Sun 13:32]
+:END:
+
+Zero of the thirteen works in [[file:multi-refs.tex][the bibliography]] read at =full text=
+depth. All thirteen have =partial= passage records. This map reuses
+only the comparisons linked by the [[file:2026-12-13-charter.org][approved charter]]. No new external
+read, search, priority assessment or inference about other versions.
+Titles, identifiers and author names match the available records.
+Where those give surnames alone, the bibliography does likewise.
+
+For each preprint, the cache key is arXiv followed by a colon and
+the versionless number below. Access was through shared PDF text
+extractions. Each hash identifies the cached PDF. The two journal
+items have no cached bytes. Passage selections below identify what
+supports the suggested citations. The conclusions about transfer to
+this manuscript are comparisons, separate from the cited results.
+
+* Benchmark and finite program
+:PROPERTIES:
+:ID: org:01a2711b-cdc0-726f-8c43-e0add0a76fec
+:ADDED: [2026-12-13 Sun 13:32]
+:END:
+
+- =asoodeh= · =partial= · arXiv:2612.00407v1.
+  SHA-256 =bd1c9b081e8f4c96b175478ff1113b9775cb5349c0cf2c23180eb488bf11565a=.
+  [[file:2026-12-13-radius.org][Definitions 2.1–2.2 and the intervening risk]] give the protected
+  input and joint TV convention. At zero budget the law is common.
+  [[file:2026-12-13-envelope-sources.org][Proposition 4.2 (48), (52)–(53), Theorem 4.3 (54)–(55)]] give
+  the normalized maximum likelihood sampler's exact worst risk,
+  the normalizing sum asymptotic and the minimax leading term
+  (d/2) log N with bounded remainder at fixed error. Attribute
+  these before discussing the constant inside that remainder.
+  Example 4.4 and Remark 4.5 cover the finite illustration and
+  two-draw binary zero-budget comparison. Theorem 5.1 and Appendix
+  B.4, pp. 39–41, treat joint clipping and positive-part bounds
+  in the continuous reference band. Appendix C.1, pp. 45–46,
+  gives finite projection with redistribution, the common floor
+  and the exact binary event program. Credit these methods beside
+  the three-draw calculation. [[file:2026-12-13-block-privacy.org][§6.1 (67), Theorem 6.1 (68)]]
+  and Appendix B.8, pp. 44–45, supply averaging over input blocks,
+  the empirical construction and collision bound. That upper bound
+  tends to one at fixed n/N. A positive minimax deficit at finite
+  ratio needs a separate argument.
+
+- =johnson= · =partial= · published 2025, DOI 10.1017/jpr.2025.27.
+  [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][Publisher HTML]], cache miss. Read (6), (16)–(18), Proposition 2,
+  Corollary 1 and the Pinsker discussion. Apply the empirical
+  mixing law with population n, sample N and alphabet k. The
+  estimate concerns the average resampled product. It gives the
+  O(N/n) TV rate for fixed k as n/N grows. Carry that rate through
+  the empirical construction without claiming an optimal gap
+  from an upper bound on one mechanism.
+
+* Coding and simplex faces
+:PROPERTIES:
+:ID: org:01a2711b-cdc0-726f-8c43-e0acbe84dbc8
+:ADDED: [2026-12-13 Sun 13:32]
+:END:
+
+- =xie= · =partial= · published 2000, DOI 10.1109/18.825803.
+  [[file:2026-12-13-constant-sources.org][Indexed author-hosted journal PDF]], direct access failed on a
+  hostname mismatch and alternate host resolution. No cache copy.
+  Abstract opening, introduction on boundary repair, simplex
+  discussion after the formula for C_m, note after (22)–(23),
+  Lemma 3 and its opening gamma calculation. Credit the Jeffreys
+  mixture's extra (d/2) log 2 worst-case coding regret on constant
+  strings and the use of N-dependent boundary mass. The effect on
+  a prescribed privacy floor requires the private sampling argument.
+
+- =yagli= · =partial= · arXiv:1701.01103v4.
+  SHA-256 =77e2ba27a0d457b40e773f2485b233eff05b7eeaf5d7a2d83ac6b0b8a4e597cd=.
+  [[file:2026-12-13-radius.org][Abstract opening, (15)–(16), Theorem 2 (54) and ensuing discussion]],
+  [[file:2026-12-13-constant-sources.org][Appendix J, Lemma 14 (322)]]. Credit face corrections and a
+  face-dependent Jeffreys lower bound for fixed Rényi order above
+  one. The private objective here uses joint TV.
+
+- =takeuchi= · =partial= · arXiv:2406.17929v2.
+  SHA-256 =10188f3de2011bf79168c1755c1d92dff56488a4be3b10d3eb33a311e3df9282=.
+  [[file:2026-12-13-radius.org][Introductory domain restriction, §II, fitted strings and Theorem 5 (54)]].
+  Credit the Fisher volume in regret for strings with fitted
+  natural parameter in a compact convex interior set. Boundary
+  strings require separate treatment.
+
+* Input privacy and simulation
+:PROPERTIES:
+:ID: org:01a2711b-cdc0-726f-8c43-e0ab2ddd02ee
+:ADDED: [2026-12-13 Sun 13:32]
+:END:
+
+- =cheu= · =partial= · arXiv:2412.10512v1.
+  SHA-256 =d03037414a26df00b15dab7f0e0b7f8ef984a0b0356096c795e43196fa2a9ef9=.
+  [[file:2026-12-13-block-privacy.org][§§2.2–2.3.1, Definitions 2, 5–7 and Lemma 8]]. Their strong sampling
+  output is a product and privacy concerns one user supplying one
+  sample. Here the channel may correlate outputs and must protect
+  the entire input block.
+
+- =acharya= · =partial= · arXiv:2211.03757v1.
+  SHA-256 =b4b709dc2423e8bcfd2da130739ddd6b746db73c9768b90ad505417a90978b96=.
+  [[file:2026-12-13-block-privacy.org][Definitions 1.1–1.2 and (1)–(2)]]. The comparison for one local
+  channel protects one user's block. Their server estimates a law
+  under expected TV. Here the loss tests the joint released string.
+
+- =axelrod= · =partial= · arXiv:2201.04315v2.
+  SHA-256 =cdd4ca38815c06e49f1af375f06ec2da68b5b7db6c043b718bd3fc87e46ee8e4=.
+  [[file:2026-12-13-block-simulation.org][§3 after Definition 3.1 to the start of §4 and Theorem 6.2 statement]].
+  Gaussian location amplification costs TV between the indicated
+  normal laws. In the reverse direction deletion is free without
+  privacy. Disclosing a retained substring need not protect a block.
+
+- =vuursteen= · =partial= · arXiv:2411.01275v1.
+  SHA-256 =ae27f8ca862c4ecccf62c626f2d75aaabe2b1f64a3df8f0ad2edd78004543333=.
+  [[file:2026-12-13-block-simulation.org][Theorem 3 and discussion, Appendix A.2 Lemma 3 statement and proof opening, Lemma 5 opening]].
+  Cite Lemma 3 for preservation of local privacy by input
+  simulation. The block is one input here. The testing theorem
+  concerns a separate risk.
+
+- =ouimet= · =partial= · arXiv:2001.08512v4.
+  SHA-256 =3532143f133fd9c91272c2a229c7ac74553b75f5843bc93bd00729a865d3eb93=.
+  [[file:2026-12-13-block-simulation.org][Theorem 3.2 including (3.23) and deficiency definitions]].
+  The count experiment comparison assumes a bounded ratio of
+  largest to smallest probability across all categories and uses
+  parameter-dependent covariance. Rare categories need more than
+  this interior approximation.
+
+* Analytic support and approximation
+:PROPERTIES:
+:ID: org:01a2711b-cdc0-726f-8c43-e0aa3f572bf4
+:ADDED: [2026-12-13 Sun 13:32]
+:END:
+
+- =zhang= · =partial= · arXiv:1209.4687v1.
+  SHA-256 =a24c844c173db8a0a39ab3965f8114fc6c81d3411015336f0412fbd9a3b94f2d=.
+  [[file:2026-12-13-shell-sources.org][Theorem 1 (5), §IV after Lemma 6 at (69), (72)–(73), (76)]].
+  Credit analytic optimality zeros and infinitely many locally
+  finite atoms for a scalar Gaussian channel with duty cycle and
+  power constraints. Here the tail comparison changes at C=1.
+
+- =dytso= · =partial= · arXiv:1901.03264v4.
+  SHA-256 =b8afba7ce75ce6466f638f4fb5e29d6f75b182794195eb479396f9baeac350a2=.
+  [[file:2026-12-13-shell-sources.org][Abstract opening, Theorem 2 through (14), Remark 2, introduction to Lemma 4 and (70)]].
+  Credit complex zero counting and the quadratic radius count in
+  the amplitude-constrained vector Gaussian capacity problem. Here
+  the radius truncates a fixed optimizer and the centered Jensen
+  estimate uses a separate lower bound.
+
+- =ma= · =partial= · arXiv:2404.08913v2.
+  SHA-256 =e02e3e067ddf451f0dbdf40873cad0ecf5ee5b6bd388e2e89965cb7f62e5ef93=.
+  [[file:2026-12-13-shell-sources.org][§1 model, (2), Assumption 1, (6)–(8), Theorem 2 and discussion]].
+  In one dimension the subgaussian mixture result gives logarithmic
+  atomic approximation size for a normalized smoothed output after
+  rescaling and squaring the TV tolerance. An atomic input violates
+  the density cap. No shell lower bound transfers.
