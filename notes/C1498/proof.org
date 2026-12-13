@@ -448,9 +448,10 @@ The bound is absolute, including at a zero of the characteristic value.
 :ADDED: [2026-12-13 Sun 01:36]
 :END:
 
-Assume fixed s≥0. For example enclose each true node within its
-support, with maximum deviations ε_y, ε_u from chosen representatives
-also in the supports. Assume nonnegative representative weights with
+Assume fixed s≥0. Enclose the true nodes and their representatives
+in [0,K] for Y and [0,U] for u. Suppose each node differs from its
+representative by at most ε_y or ε_u respectively. These intervals
+need only contain the supports. Assume nonnegative representative weights with
 masses ≤1 and total absolute weight errors η_w,η_v. Besides (5) allow
 \[
  C_P\big(\eta_w+\eta_v+
