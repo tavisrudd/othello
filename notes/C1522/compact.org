@@ -1,0 +1,155 @@
+#+title: C1522 · Compactly supported transforms and entire functions of exponential type
+#+date: 2026-12-13
+
+* What matches
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e346862f040f
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+One primary comparison, zero of one sources read at full text.
+For a scalar key and a scalar value the two real quantities Z and N
+already attain the first two entropy terms of an entire complex
+function class on a disk. Real queries and two fixed physical suffixes
+suffice. The [[file:entropy.org][C1522 volume and quantization bounds]] give the corresponding
+second term for all fixed key and value dimensions. These are deductions
+here. This is a positive comparison with no priority verdict.
+
+* Primary result and access
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e34580d2852f
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Thomas Allard and Helmut Bölcskei, [[https://arxiv.org/pdf/2405.11066v2][Metric Entropy of Analytic Function
+Classes via Ellipsoidal Methods]], arXiv:2405.11066v2, 25 June 2026.
+Read depth *partial*. Checked the PDF's notation and Definition 1,
+metric (15) on p. 9, Definition 17, the discussion of (26), and the
+statements of Theorem 18 and Corollary 19 on p. 11. Used the extracted
+text and the page-layout rendering of Corollary 19. Cache miss on
+13 December followed by ingestion under arXiv:2405.11066, SHA-256
+=7167d547d017e1879bb6d7b329f8f99da1503283b192a81d1aa15fd0e6207d4a=.
+The targeted search =site:arxiv.org Allard Bölcskei metric entropy entire functions several variables finite type order analytic sharp asymptotic compact interval=
+located the preprint. No citation or absence search.
+
+Their class comprises entire functions of one complex variable
+satisfying \(|f(z)|\le C e^{A|z|}\) everywhere, for fixed \(A,C>0\).
+The metric is uniform distance on the open complex unit disk. They
+count bits by the base-two logarithm of the covering number. Write
+\(b=\log_2(1/\varepsilon)\). Corollary 19 gives
+\[
+ \frac{b^2}{\log_2 b}
+ \left(1+\frac{\log_2\log_2 b}{\log_2 b}
+ +o\left(\frac{\log_2\log_2 b}{\log_2 b}\right)\right).
+\]
+They present the leading equivalent as earlier work. With natural
+\(L=\ln(1/\varepsilon),\ \ell=\ln L,\ r=\ln\ell\), this becomes
+\(L^2/(\ell\ln2)\) times \(1+r/\ell+o(r/\ell)\). The source has
+neither a finite equal-mass input length nor an append operation.
+
+* The factor of two has a direct test
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e344c4437e6e
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Fix \(h=d=1\) in C1522 and extend the two real functions to
+\[
+ f(z)=T^{-1}\sum_i(1+\mathrm i v_i)e^{Bzx_i}
+     = Z(Bz)+\mathrm i N(Bz).
+\]
+The source's bound holds with \(C=\sqrt2,\ A=B\). On the real
+interval the real and imaginary parts recover Z and N separately.
+Thus a disk cover to accuracy \(c_B\varepsilon\) suffices to answer
+every physical suffix. The closed endpoints can be handled by taking
+one represented prefix per nonempty cover cell and using continuity,
+at a factor two in distance. The uniform ratio bound uses \(Z\ge e^{-B}\).
+
+In reverse, recovering both suffix responses for T copies of (0,0)
+or of (0,1) recovers \(1/(Z+1)\) by subtraction and then N to
+\(O_B(\varepsilon)\). The volume lower bound below applies even
+at the prescribed finite real query set. Hence the compact-support
+subclass attains both terms in the comparison, even in the weaker
+real-query metric. One real channel alone has half the displayed
+leading coefficient, as is also seen by keeping only Z in the
+moment and key-volume arguments. This conclusion uses the C1522
+lower bound. Inclusion in the entire class alone supplies an upper bound.
+
+* Sharpening the C1522 estimate
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e3436464d2bc
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Put \(P=L/\ell,\ p=\lfloor P\rfloor,\ n=\binom{h+p}h\). For fixed
+\(h,d\ge1,\ B>0\), uniformly in public \(T\ge n\), the minimum
+deterministic fixed-length message in bits is
+\[
+ \frac{(d+1)LP^h}{(h+1)!\ln2}
+ \left(1+\frac{h r}{\ell}+O_{h,d,B}(1/\ell)\right).
+\]
+This holds for the two test suffixes and for all common physical
+appends, with the same quantifiers as [[file:entropy.org][the bit proof]]. No cost is
+assigned to finding a codeword or querying it. A fixed factor in
+accuracy changes the expansion by less than the displayed remainder.
+
+** Lower estimate
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e3427ec6ca40
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+The last volume bound of that proof, in nats, is
+\[
+ (d+1)n\left(L-\frac{h}{h+1}p\ln p-O_{h,d,B}(p)\right).
+\]
+Use \(n=P^h(1+O_h(1/P))/h!\) and
+\(p\ln p=L-Pr+O(\ell)\). The bracket becomes
+\((L+hPr)/(h+1)-O_{h,d,B}(P)\) as a lower estimate. Thus the
+slightly smaller cutoff p in the required prefix length already
+captures the second term.
+
+** Upper estimate
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e341ee2669d4
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+Choose Taylor degree \(m=2p\). The exponential tail is
+\(\exp(-2L+o(L))\). At each degree k through m the earlier moment
+grid uses at most \([L-k\ln p]_+ + O_{h,d,B}(p)\) nats per scalar
+multi-index, since \(\ln k!=k\ln p+O(p)\) uniformly over this range.
+There are \(O_h(p^h)\) indices. Put \(u=L/\ln p,\ j=\lfloor u\rfloor\),
+so \(j\le m\) for large L. The sum of the positive parts for one
+channel is exactly
+\[
+ \sum_{k=0}^j \binom{h+k-1}{h-1}(L-k\ln p)
+ =\binom{h+j}h\left(L-\frac{hj\ln p}{h+1}\right)
+ =\frac{Lu^h}{(h+1)!}+O_h(Lu^{h-1}).
+\]
+The first equality uses \(k\binom{h+k-1}{h-1}=h\binom{h+k-1}h\)
+and the finite binomial sums. Now
+\[
+ \frac{u^h}{P^h}
+ =\left(\frac{\ell}{\ell-r+O(1/P)}\right)^h
+ =1+\frac{hr}{\ell}+O_h(1/\ell)
+\]
+since \(r^2=o(\ell)\). The total rounding and grid overhead
+\(O_{h,d,B}(p^{h+1})\) is \(O_{h,d,B}(LP^h/\ell)\).
+Multiply by d+1 and divide by \(\ln 2\).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270d2-0147-742d-bfbc-e34037d3be21
+:ADDED: [2026-12-13 Sun 12:12]
+:END:
+
+- Settled. The doubled one-dimensional constant comes from two
+  real channels that can share a single complex function. The first
+  correction comes from the factorial decay of Taylor coefficients.
+  It survives restriction to compact support, equal masses and
+  finitely many real probes.
+- Open. Coefficients at relative scale \(1/\ell\) are unresolved.
+  The constants lost in the determinant, key volume and grid would
+  have to be controlled at order \(p^{h+1}\). The comparison gives
+  no reason to identify that finer term across the two classes.
