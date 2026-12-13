@@ -1,0 +1,127 @@
+#+title: C1510 · The price of observing the law is inverse in the sample ratio · 13 December 2026
+
+* Sharp order
+:PROPERTIES:
+:ID: org:01a27062-baec-701c-a8bc-b441326cf6b5
+:ADDED: [2026-12-13 Sun 10:10]
+:END:
+
+Use the [[file:2026-12-13-block.org][whole-block privacy model]], fixed alphabet k≥2, and
+a/N^(d/2)→L in (0,∞). Let n=⌊CN⌋ for any fixed C≥2. There
+are positive constants c₀,c₁ depending only on k,L such that
+\[
+ \frac{c_0}{C}\le B(L)-\limsup_N B_{\rm blk}
+ \le B(L)-\liminf_N B_{\rm blk}\le \frac{c_1}{C}.
+\]
+This prices the loss of guaranteed joint overlap relative to
+knowing the distribution. The upper bound is the [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][empirical control]].
+The lower bound improves the [[file:2026-12-13-gap.org][finite-difference argument]] by using
+positivity of the deficit below the privacy cap. It also implies
+the [[file:2026-12-13-block.org][threshold]] directly by ignoring extra input observations.
+
+* Choose a band before averaging over data
+:PROPERTIES:
+:ID: org:01a27062-baec-701c-a8bc-b44005cbeef7
+:ADDED: [2026-12-13 Sun 10:10]
+:END:
+
+Let K_z(y) be the conditional output probability at input block z.
+It is essential to take g(y)=min_z K_z(y). Whole-block privacy
+gives g≤K_z≤ag for every z. For input law p let M_p be the
+average of K_z under p^⊗n. The same band encloses all M_p.
+
+Use the subsequence and e=B(L)−limsup B_blk from
+[[file:2026-12-13-gap.org::*Charge errors in the two tests][the two slack bounds]]. On the fixed compact patch D and its
+small translates, the following quantities summed over outcomes
+and integrated in affine p have bounds O(e)+o(1).
+- Inside the ball event E_p, both ag−M_p and (ag−P_p)₊.
+- Outside E_p, both (P_p−M_p)₊ and (P_p−ag)₊.
+- Everywhere, (M_p−g−P_p)₊.
+
+Indeed on E_p the cap test slack is ag−min(P_p,M_p), and
+outside it is P_p−min(P_p,M_p). The last bound uses the floor.
+The constants depend only on k,L after fixing D and direction b
+once for k. All o(1) terms take N to infinity at fixed C,h.
+
+* A positive deficit cannot turn on abruptly
+:PROPERTIES:
+:ID: org:01a27062-baec-701c-a8bc-b43fb260ba83
+:ADDED: [2026-12-13 Sun 10:10]
+:END:
+
+Write p_j=p+jhb/√N for j=−1,0,1/2,1. Abbreviate P_{p_j}, M_{p_j}
+and E_{p_j} by P_j,M_j,E_j. For each string y define
+d_j=ag(y)−M_j(y). Uniformly on D and for small h,
+\[
+               d_0^2\le \exp(A C h^2) d_1d_{-1}.
+\]
+Indeed each input letter i contributes the ratio
+\[
+ \frac{p_i^2}{(p_i+hb_i/\sqrt N)(p_i-hb_i/\sqrt N)}
+       \le \exp(A h^2/N)
+\]
+since the patch stays away from zero. Multiply over the input
+block, take square roots, weight by the nonnegative function
+ag(y)−K_z(y) and sum in z using Cauchy–Schwarz. A band valid
+only after averaging would not justify this step.
+
+* A shell forces a cost
+:PROPERTIES:
+:ID: org:01a27062-baec-701c-a8bc-b43e3aad9d48
+:ADDED: [2026-12-13 Sun 10:10]
+:END:
+
+Integrate over p in D and sum over strings satisfying
+\[
+ E_1,\qquad E_{-1}^c, E_0^c, E_{1/2}^c,\qquad
+                     P_{1/2}\ge(1+c h)P_0
+\]
+for a fixed small c>0. Denote this restricted integral and sum
+by brackets. Then ⟨P₀⟩ is bounded below by a positive constant
+times h and above by a constant times h, up to o(1).
+
+For the lower bound use the [[file:2026-12-13-gap.org::*The crossing has enough mass][Gaussian cone and shell]] there.
+The additional negative shift stays outside because it adds
+h v·Z+h²‖v‖²/2 to the radial expression on that cone.
+For the upper bound E₁ and E₀ complement place the empirical law
+at scaled distance between r and r+O(h) from p by the triangle
+inequality and smoothness on D. The χ_d radial density is bounded
+there, giving the claim by the uniform interior limit.
+On these strings |P₁−P_{−1}|≤O(h)P₀. Indeed the empirical law
+differs from p by O(1/√N) and the two log ratios against P₀
+have first term ±h√N Σ_i (p̂_i−p_i)b_i/p_i and remainder O(h²).
+Also ⟨g⟩=o(1) since each output in E₁ covers O(N^(−d/2))
+volume in p and g has mass at most one.
+
+Now ⟨d₁⟩≤O(e)+o(1). On the selected strings,
+\[
+ d_0\ge P_{1/2}-P_0-g-(P_{1/2}-ag)_+-(M_0-g-P_0)_+,
+\]
+so ⟨d₀⟩≥c' h²−O(e)−o(1) for a fixed c'>0. Moreover
+\[
+ d_{-1}\le (ag-P_1)_+ + |P_1-P_{-1}| + (P_{-1}-M_{-1})_+ ,
+\]
+whence ⟨d_{−1}⟩≤O(e+h²)+o(1). Each shifted test error here
+is integrated by translation, with no density approximation.
+
+Cauchy–Schwarz on this same restricted measure and the positive
+deficit inequality give, after the N limit,
+\[
+ c' h^2\le A_1 e+A_2 e^{A C h^2/2}\sqrt{e(e+h^2)} .
+\]
+Here the exponential uses the natural base. Choose h=δ/√C with
+δ small and fixed. Dividing by h² bounds e/h² away from zero
+uniformly in C, proving the claim.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27062-baec-701c-a8bc-b43dd05c031e
+:ADDED: [2026-12-13 Sun 10:10]
+:END:
+
+The nonnegative function of the raw input block is decisive.
+Smoothness alone lost an arbitrarily small power. The same shell
+and the cap before averaging recover it. This gives order only,
+with N first at fixed C. A common proportional-limit profile, a
+sharp coefficient, and a uniform simultaneous limit remain open.
+No external priority claim.
