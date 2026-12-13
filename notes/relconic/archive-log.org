@@ -9,6 +9,7 @@
 =c set <ID> done --note ...= appends one short dated completion entry here.
 - [2026-11-26 Thu 20:07] [[file:../C1231/index.org][C1231]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
 - [2026-11-26 Thu 20:07] [[file:../C1232/index.org][C1232]] — C1223 audit errors re-verified and fixed; paper builds clean; Lean/annotation checks pass; mirror synced (see report.org)
+- [2026-12-12 Sat 20:04] [[file:../C1468/index.org][C1468]] — punctured-conic-reconstruction v0.1.0 deposited as 10.5281/zenodo.25141307 (all versions). All 12 files verified. Local metadata tag v0.1.1 at 65798e8.
 * COMMENT meta
 :PROPERTIES:
 :LANE: relconic

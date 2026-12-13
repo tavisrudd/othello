@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1468
 :LANE:     relconic
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Author approved 2026-12-12. Publication successor to C1015, both sparse reconstruction and adaptive erasure theorems, one new DOI.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 19:10]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-12 Sat 20:04]
+  Note: punctured-conic-reconstruction v0.1.0 deposited as 10.5281/zenodo.25141307 (all versions). All 12 files verified. Local metadata tag v0.1.1 at 65798e8.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
@@ -48,10 +52,15 @@ source-depth and attribution rules, mandatory blocks and export checks.
 Require a fresh journal-style cold report and disposition before release.
 Tavis retains GitHub, push, release and DOI control.
 
-* TODO Prepare the reviewed working paper and validate the local deposit
+* DONE Prepare the reviewed working paper and validate the local deposit
 :PROPERTIES:
 :ID: org:01a26d2a-90a4-77bb-9256-90aceac7c495
 :ADDED: [2026-12-12 Sat 19:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-12 Sat 20:04] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
 :END:
 
 Compare the exact hypotheses with prior work, assemble the manuscript
@@ -65,5 +74,6 @@ closes the comments at 461c69000. Both theorems and the approved scope
 stand. Seven-page clean rebuild and scoped audit passed.
 
 [[file:2026-12-12-release.org::*Verified local release][Local release verified]]. Mirror =~/src/math-papers/punctured-conic-reconstruction=
-at 477bd70, local tag =v0.1.0=. The [[file:../../papers/punctured-conic-reconstruction/main.pdf][paper]] and [[file:../../papers/punctured-conic-reconstruction/README.md][README]] are ready for
-Tavis. No publication or DOI. Portfolio and routing remain with the parent.
+at 477bd70, local tag =v0.1.0=. The [[file:../../papers/punctured-conic-reconstruction/main.pdf][paper]] and [[file:../../papers/punctured-conic-reconstruction/README.md][README]] carry the approved results.
+[[https://doi.org/10.5281/zenodo.25141308][v0.1.0]] deposited on [[https://doi.org/10.5281/zenodo.25141307][Zenodo]] on 2026-12-13 UTC. Archive verified.
+DOI metadata is ready locally at =65798e8= (=v0.1.1=).

@@ -159,3 +159,16 @@ seven-page PDF has the recorded hash. The tracked PDF compares equal
 to the authority. Rechecked the tag and twelve tracked paths with
 =python3 papers/scripts/export-paper-repos.py verify --root ~/src/math-papers/punctured-conic-reconstruction=.
 No SSH, push, public release or DOI. Tavis retains those decisions.
+
+Tavis published [[https://doi.org/10.5281/zenodo.25141308][v0.1.0]] on 2026-12-13 UTC (12 December in Vancouver).
+All versions at [[https://doi.org/10.5281/zenodo.25141307][Zenodo]]. The versions API returned exactly one release.
+The downloaded ZIP matched Zenodo's =md5:31d322c31f0a135060084ce887bd98eb=.
+All 12 archived files matched =477bd70= byte for byte.
+
+Local metadata revision =v0.1.1= points at =65798e8= from =791db0064=.
+The approved scope, review disposition, TeX and PDF are unchanged.
+Checked both disclosures, the allowlist and the export audit. A clean
+=make check= reproduced the PDF. The exporter verified all 12 paths
+and matched the sync content hash
+=44bc85e32a1650e2f18efdd37464a597bdc764e047a5afc4f6f0804bf724d74c=.
+The portfolio check passed and the local summary is at =a08f9c6=.

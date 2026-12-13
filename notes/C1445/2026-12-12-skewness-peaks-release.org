@@ -121,3 +121,17 @@ not apply. The scoped plan and audit had zero findings.
   verified eleven files including the three exporter additions.
 
 Tavis controls publication. No GitHub push or DOI deposit was made.
+
+Tavis published [[https://doi.org/10.5281/zenodo.25141298][v0.1.0]] on 2026-12-13 UTC (12 December in Vancouver).
+All versions at [[https://doi.org/10.5281/zenodo.25141297][Zenodo]]. The versions API returned exactly one release.
+The downloaded ZIP matched Zenodo's =md5:90588ae94d71333dffe5bd40379e92b6=.
+All 11 archived files matched =0d64c86= byte for byte.
+
+Local metadata revision =v0.1.1= points at =e7679ac= from =791db0064=.
+The approved scope, review disposition, TeX and PDF are unchanged.
+Checked both disclosures, the allowlist and the export audit. A clean
+=make check= reproduced the PDF. The exporter verified all 12 paths
+and matched the sync content hash
+=32d44b7406cd9c58ac8a263dbc455a3946d0e5d5c7f642d26fd7057e570d997f=.
+The portfolio check passed and the local summary is at =a08f9c6=.
+The first export omitted =.zenodo.json=. Zenodo classified the release as software. The local revision supplies the paper title, abstract and preprint type for future releases. The existing record requires an author edit.
