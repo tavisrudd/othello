@@ -1,0 +1,255 @@
+#+title: C1472 — Argument spine and proof obligations
+#+date: 2026-12-12
+
+Private consolidation plan at =f9151132f=. Labels are semantic. Sources
+A [[file:../C1467/2026-12-12-kummer-codes.org][construction]] at =751a93ff4=, B [[file:../C1467/kummer-review.org][review]] at =e0896ceb5=,
+C [[file:../C1467/2026-12-12-three-ratios.org][ratios]] at =11becc302=, D [[file:../C1467/2026-12-12-factor-signs.org][prime law]] at =cbff50555=.
+All curves below mean smooth projective models. No enumeration or
+computer-assisted premise.
+
+* 1. The arithmetic question
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c4c443d8aea
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Use [[file:editorial-brief.org][the two choices of b]] first. Fix a number field K and n ≥ 1 marks
+a_i in K× with pairwise distinct finite J(a_i) outside {0,1728}, where
+w = x³−27 and J(x) = (w+27)(w+3)³/w. Exclude those marked values and
+0,1728,∞ from j. Write q_a = x²+ax+a². For a nonzero subspace
+C ≤ F₂ⁿ of dimension r and least nonzero weight δ define F_c as the
+product of q_{a_i} on the support of c. Let L_j split J(x) = j over K.
+Let E_j adjoin to L_j the square roots of F_c at all twelve roots
+for c in any basis. Products differ from the corresponding sum of rows
+only by squares. Call j deficient when [E_j:L_j] < 2^(8r).
+
+- =thm:rational= (C). For K = Q only finitely many j in Q are
+  deficient iff C contains no unit vector and for every e_i+e_l in C
+  with i distinct from l the ratio a_i/a_l belongs to {−1,−3,−1/3}.
+  The set is closed under inversion. For positive marks this means δ ≥ 3.
+  No condition on the specialized modular image.
+- =thm:pairs= (A,B). Over each fixed K the deficient set is infinite
+  for δ = 1 and finite for δ ≥ 3. For δ = 2 it is infinite iff some
+  weight-two c has infinitely many K-points on at least one of
+  Y_c given by y² = F_c(x) and Y'_c given by y² = −3F_c(x).
+  Check solubility as well as Jacobian rank on Y'_c. When ζ₃ belongs
+  to K the two curves are isomorphic. No effectiveness assertion.
+
+Explain the converse problem before introducing groups. Give the
+specialization literature here. Put the genus statement immediately
+after the definition of quotient below.
+
+* 2. Which curves detect loss?
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c4b5c3e06fd
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+=lem:modular= (input to A,B). Identify x = h+3, w = h(h²+9h+27)
+with the maps X₀(9) → X₀(3) → X(1). The twelve positions are lines
+over Z/9, grouped by reduction into four triples. The action on cyclic
+order-nine subgroups is faithful modulo scalars, so L_j is the
+projective division field. Over the generic j-line take G = PGL₂(Z/9)
+if ζ₃ is absent from K, otherwise G = G⁺ = PSL₂(Z/9). The geometric
+group is G⁺. The determinant square class acts on ζ₃, visible in ratios
+of roots. Record inertia at 0,1728,∞ as ST,S,T up to conjugacy and
+choice of generator, of orders 3,2,9. Use S acting by (u,v) ↦ (−v,u)
+and T by (u,v) ↦ (u+v,v).
+
+=lem:signs= (A,B). Orient each row's three radicals over u = x³ to
+have product ∏(u−a_i³) on its support, using q_a = (x³−a³)/(x−a).
+Write M for the sum of the four even sign planes, V = F₂ʳ, v_i the
+columns of the chosen generator matrix and W = M ⊗ V. At J(a_i)
+the two simple zeros give the flip omitting a_i tensored with v_i.
+A zero column contributes nothing. Geometric conjugation gives every
+flip, and the columns span V. This attains the oriented upper bound
+Γ = W ⋊ G, with geometric group W ⋊ G⁺ and constants K(ζ₃).
+Even pole orders and units give no extra geometric inertia above the
+modular places. Pure permutations preserve the chosen root labels.
+
+=lem:loss= (B). For H ≤ Γ mapping onto G/G⁺ with N = H ∩ W proper
+in W let X_H be the quotient of the total Galois cover by H. This
+constant condition gives geometric connectedness. The deficient set
+is exactly the union of images of X_H(K) on the allowed open. At a
+chosen place the decomposition group maps onto constants and intersects
+W in Gal(E_j/L_j). Distinct roots and nonzero radicals distinguish
+all labels under specialization. A K-point in a quotient fibre means
+the decomposition group fixes a coset, hence is contained in a conjugate
+of H. Use actual decomposition groups for the reverse inclusion.
+
+* 3. Distance and the lowest genus
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c4a09a1128c
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+=thm:genus= (B). For δ ≥ 2 the minimum of g(X_H) over exactly the
+subgroups above is δ−1. Attainment uses the stabilizer of a position x
+and one radical √F_c(x) for a minimum word. The field K(x,√F_c(x))
+has 2δ distinct simple branch points over x and none at infinity.
+
+For the lower bound put P = image of H in G, d = [G:P], m = [W:N],
+B₀ = X_{W ⋊ P}. Over gP use the torsor W/gN, with gN denoting the
+translate by the linear action. No splitting of H is assumed. If r_i
+flips tensored with v_i miss N, each labelled flip misses on exactly
+k_i = dr_i/12 base cosets by transitivity. With s = ∑ k_i one gets
+
+  2g(X_H)−2 = 2m(g(B₀)−1) + ms/2 + R_mod.
+
+Each active fibre contributes m/2 by translation. A nonzero functional
+annihilating N restricts nontrivially on some flip tensored with V.
+Evaluation on the columns gives a word supported among positive k_i.
+If every positive count is ≥ 2 then s ≥ 2δ, giving at least m(δ−2)
+on the right, with m ≥ 2.
+
+If one count is 1, its translated missing sets partition all flips.
+Each part meets any triple in zero or at least two flips, so triples
+stay intact. Primitivity of A₄ or S₄ on four lines gives d = 1 or 4.
+An active plane injects, hence m ≥ 4. At 0 use the ST-fixed line
+(discriminant −3 has no square root mod 9). At ∞ use the line with
+lifts (3a,1) cycled by T³. Choose the active coset for each line.
+ST fixes its coset and the T-orbit length divides three. Each order-three
+action has at most m/4 affine fixed points, giving deficit ≥ m/2.
+Use the return permutation on one fibre, whose deficit at ∞ is at
+least that of its cube if the return time is one. Thus the right side
+is ≥ m(s−2)/2 ≥ 2(δ−2). This covers mixed counts as well.
+
+Faltings applies to finitely many quotient curves for δ ≥ 3. For δ = 1
+the conic with point (0,a_i) supplies infinitely many losses. In every
+low-weight example a square at one position kills a nonzero functional
+on W, and finite maps preserve infinitude of images.
+
+* 4. Exhaust the genus-one cases
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c49c10cfdd3
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+=prop:equality= (B, both counts sections). For δ = 2 infinitely many
+losses force a genus-one X_H with infinitely many K-points. Equality
+above forces exactly two positive indices, with counts (2,2) and
+R_mod = 0 or (1,1) and equality in both modular deficits. The span U₀
+of all other columns has codimension one since its annihilator gives
+the words supported on that pair and there are no singleton words.
+N contains M ⊗ U₀. Pass to the single-word cover, now with W = M.
+The normal congruence kernel R is a 3-group. It rotates any two triples
+independently by upper and lower unipotents with entry 3 on coordinate
+lines and double transitivity modulo three.
+
+- (2,2). If every missing plane is entire, ST fixes both active cosets
+  for its fixed line, contradicting R_mod = 0. For a line with two
+  missing flips mark the position omitted by its surviving flip.
+  With t such lines, transitivity gives 12 ≤ dt ≤ 12 by counting
+  missing flips. Hence there are no entire missing planes. Two marks
+  would give at least nine translates by R whereas d ≤ 6. Thus t = 1,
+  d = 12, m = 2. P fixes the marked position and has the full stabilizer
+  order. Modulo N, H is the graph of a character of P. Its geometric
+  subgroup has order 27. Only the trivial and available constant
+  characters occur, giving precisely Y_c or Y'_c over the x-line.
+- (1,1). Equality leaves no contribution at 1728. For d = 1 the
+  linear action of S on M/N would be trivial, identifying images of
+  exchanged injected planes, impossible under independent rotations.
+  Hence d = 4. Only one plane survives and m = 4. H/N acts as P on
+  its four oriented assignments. R fixes a unique assignment by
+  odd-order averaging and the rotation on that plane. Normality makes
+  it P-fixed. Compare indices to get the full assignment stabilizer.
+  Over the w-line send the assignment to its three signed points on
+  Y_c minus three copies of a rational infinity. This defines a K-map
+  to Jac(Y_c), extending by properness. On the generic fibre the
+  incidence followed by its transpose counts three agreements with
+  itself and one with any other assignment. Thus on Jac(X_H) the
+  composite is [2], since the whole-fibre term factors through P¹.
+  Justify passage to closures by discarding vertical or horizontal
+  terms on Pic⁰. The map is nonconstant and finite. Y_c has a K-origin.
+
+This proves necessity. For sufficiency √−3 belongs to L_j by the
+triple ratios. Either quartic supplies a square at one position.
+Remove only finitely many bad fibres. This completes =thm:pairs=.
+
+* 5. The rational calculation
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c48b4e0bc9e
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+=prop:rank= (C). For admissible rational a,b the rank of Y over Q
+vanishes exactly at the three ratios. The twist has no real points
+including infinity. Scale x,y with weights 1,2 to coprime integral
+a,b. Put s₀ = a+b, p = ab, D₀ = a−b. Set U = 2y+2x²+s₀x+2p and
+2V₀ = (4U+3D₀²)x+s₀U. The inverse recovers x linearly away from a
+finite set. Obtain V₀² = U(U+D₀²)(U−3p), P₀ = (4p,2ps₀).
+Here D₀²+3p = a²+ab+b² is positive.
+
+For s₀ ≠ 0 torsion requires integral U(2P₀) = ((3s₀²+4p)/(4s₀))².
+Coprimality gives s₀ dividing 4. Parity excludes odd s₀ and ±4.
+After changing both signs and swapping, a,b = 1±k with positive even k.
+For k > 2, t = k² gives U(2P₀) = (t−4)²/4 and
+V₀(2P₀) = ±(t−4)(t+4)(t+2)/8. An odd prime dividing t+4 exists
+by factoring out 4 and checking k/2 modulo two. It divides this ordinate
+but U(2P₀)²+3pD₀² reduces to 16. Duplication contradicts integrality
+at 4P₀. For (1,2) the first test already suffices.
+
+For s₀ = 0 or k = 2 use 2-isogeny descent on coefficients (A,B)
+= (7,12),(25,144) in U(U²+AU+B). The original square-class images
+contain −1,−3. Exclude d = 2 in N² = du⁴+Au²v²+(B/d)v⁴ for coprime
+u,v. Modulo 8 the first gives 7,2,6 and the second for odd u gives
+2,3,6. For even u = 2w₀ and odd v the second after division by four
+gives w₀²+2 mod 8. The dual coefficients (−2A,A²−4B) allow only
+positive classes, with constants 1,49. For d = 7 the second gives
+−u²v² mod 7, then valuation one. Image sizes 4 and 1 give rank zero.
+Return to b = −1. Combine with =thm:pairs= for =thm:rational=.
+
+* 6. Consequences and dependency map
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c472a2448d5
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+- =cor:matching= (C). Join marks at the three ratios. For maximum
+  matching size ν the largest allowable dimension including zero is
+  n−ceil(log₂(n−ν+1)). Parity-check columns must be nonzero. Equal
+  columns form cliques of size at most two by opposite signs. Give
+  matched pairs and unmatched vertices distinct nonzero labels across
+  groups including a basis. Six marks in three admissible opposite
+  pairs allow four rows versus three for positive marks.
+- =cor:factors= (D). Fix any rational j with full relative degree.
+  Among good unramified primes away from zero evaluations condition
+  on one Frobenius class in Gal(L_j/Q). Count each nonsquare once
+  per row and irreducible factor in its own residue field. For each
+  orbit of t triples use the return permutation. Multiply the following
+  factors raised to r over orbits.
+
+| Return | Degrees | One row |
+|--------+---------+---------|
+| identity | t,t,t | (1+3z_t²)/4 |
+| transposition | t,2t | (1+z_t z_{2t})/2 |
+| three-cycle | 3t | 1 |
+
+Transport and sum the independent uniform even vectors around the
+orbit. Each cycle sum is the sign of Frobenius raised to the factor
+degree. Conditional Chebotarev applies to this conjugacy invariant.
+Mix classes by size for a splitting pattern. For split primes half
+the count has distribution Bin(4r,3/4). Avoid labelled rational-prime
+claims and effective error terms.
+
+Logical dependencies, independent of reading order
+
+- modular → signs → loss. Modular + signs + Riemann–Hurwitz → genus.
+- genus + loss + Faltings + equality + conic → pairs.
+- pairs + rank (integrality, duplication, descent) → rational → matching.
+- signs + fixed full degree + Chebotarev → factors. No rank input.
+
+* Independent verification queue
+:PROPERTIES:
+:ID: org:01a26d99-967e-70d3-b038-1c4616d2c4b2
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Check the modular identification and inertia normalization at source,
+the constant field and specialized residue argument. Reconstruct the
+two equality cases without assuming H splits, especially descent of
+the incidence and the constant character. Check the integral-model
+torsion theorem, both descent images including v = 2 mod 4, and the
+prime statistic under changes of labels. The previous component
+checks in B and C do not review this combined argument. No independent
+review commissioned here. Record unresolved issues in the audit.

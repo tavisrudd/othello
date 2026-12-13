@@ -1,0 +1,95 @@
+#+title: C1472 — Proposed editorial brief
+#+date: 2026-12-12
+
+* Decision for Tavis
+:PROPERTIES:
+:ID: org:01a26d99-9671-7564-98b6-2c9f13aef9a6
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Proposed only. Owner Tavis Rudd. Working alias =projective-nine-signs=,
+unassigned. No manuscript, baseline PDF, prior charter or approval.
+Baseline =f9151132f=, with the four source revisions on [[file:index.org][the card]].
+Use [[file:argument-spine.org][the argument spine]] for exact statements and evidence.
+
+Working title — /When Do Square Roots over Projective 9-Division Fields Retain Full Degree?/
+
+Primary reader — arithmetic geometers studying exceptional specializations
+of covers. They can often exclude a thin set. They have a reason to care
+which covers admit only finitely many losses, even when the underlying
+elliptic curve has small projective image. Aim for a specialist research
+article in arithmetic geometry or number theory, contingent on comparison
+and review. Assume inertia, Riemann–Hurwitz, Faltings and elliptic descent.
+For elliptic-curve readers explain once how a subgroup gives a curve
+detecting a failed specialization. Give the code as a space of products
+modulo squares. Coding theorists would have to wait through the entire
+proof for a short parity-check application.
+
+* Test the opening with one row
+:PROPERTIES:
+:ID: org:01a26d99-9671-7564-98b6-2c9e706c4896
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Use the degree-twelve equation x³(x³−24)³ = j(x³−27). In its splitting
+field take square roots of (x²+x+1)(x²+bx+b²) at all twelve roots.
+Grouping roots by their cubes leaves at most eight independent choices.
+What happens to the bound 256 when b changes?
+
+| b | J(b) | Test on the visible quartic | Relative degree over the splitting field |
+|---+------+------------------------------+-----------------------------------------|
+| 2 | 32768/19 | U(2P) = 1225/144 rules out torsion | at most 128 infinitely often |
+| −1 | −15625/28 | y² = x⁴+x²+1 has rank zero | 256 outside a finite set |
+
+Here J(1) = 12167/26. All three values avoid 0, 1728 and infinity.
+The numerical tests belong later, on returning to the example. Initially
+show just the product on one triple and the loss caused by a rational
+square at one root. A rational x suffices for a loss. A loss could involve
+several nonrational roots. Why should the second row of the table follow
+from rank zero? That question leads directly to the completeness proof.
+This is a desk test, with no independent reader inference yet.
+
+* What to remember
+:PROPERTIES:
+:ID: org:01a26d99-9671-7564-98b6-2c9d5edb2549
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Lead with =thm:rational= on page one or two. Put the three ratios and
+the absence of singleton words together. A pair is a word anywhere in
+the span, even if every displayed generator uses three or more marks.
+In the abstract give the family, fixed rational data, relative degree and
+criterion, then the least genus as the reason. Preserve the quantifier
+on j. The ratios describe marks, never exceptional j-values.
+
+1. The product identity limits signs. Marked inertia realizes all of them.
+2. Each loss gives a point on a quotient missing some signs.
+3. A missing direction detects a word. Two modular places supply the
+   ramification that a count of marked values alone misses.
+4. At equality classify the genus-one quotients. The four choices on
+   one triple map to the Jacobian of the visible quartic.
+5. Over the rationals, real solubility removes the twist. A distinguished
+   point and two descents settle the remaining ranks.
+
+Give =thm:genus= and =thm:pairs= full statements over a fixed number
+field. Expand step 4. Keep the matching formula as one corollary and the
+three-row Frobenius table as a short final application. Cut progressions,
+the second positive-rank proof, separate Hamming exposition, subgroup
+catalogues, programme history and point searches. Leave effective
+exceptional sets and uniformity in varying fields or marks open.
+Use active verbs naming what inertia moves and which point descends.
+Protect the example's unanswered converse until the proof resolves it.
+No existing manuscript passages. All mandatory blocks remain reserved.
+
+* Review disposition
+:PROPERTIES:
+:ID: org:01a26d99-9671-7564-98b6-2c9c3edb83b4
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+Provisional reader, title, scope and venue class await Tavis. Literature
+calibration and claim comparison belong to the audit. No priority inference
+from the private notes. Request a separate check of the combined proof
+before drafting. After approval and assembly a fresh blind journal-style
+read must test whether the reader recovers the relative question, the
+three ratios, the role of the hidden quotient and the ineffective boundary.

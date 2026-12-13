@@ -69,3 +69,12 @@ The [[file:../main/sequence.org][deposit order]] prioritizes the audit. No manus
    Recommend a standalone paper only if the audit supports it. If the
    main result is pre-empted, apply the bounded novelty extraction rule.
    An effective list of exceptional j is beyond the present gate.
+
+* Private preparation
+:PROPERTIES:
+:ID: org:01a26d99-9650-76c1-8b13-bb55f2e84259
+:ADDED: [2026-12-12 Sat 21:11]
+:END:
+
+- [[file:editorial-brief.org][Proposed brief and review disposition]]
+- [[file:argument-spine.org][Argument spine and verification queue]]
