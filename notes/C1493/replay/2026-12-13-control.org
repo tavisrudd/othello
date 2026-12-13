@@ -1,0 +1,135 @@
+#+title: C1493 · The 24-state control after one changed entry · 13 December 2026
+
+* What to compare
+:PROPERTIES:
+:ID: org:01a26e70-bc82-76d4-95cb-2e85828ec837
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+The supplied synthetic control has 24 hidden states, six consecutive
+blocks of four and events 0,1,2. Use zero-based indices. It tests an
+exact labelled quotient. It does not measure runtime or represent
+real data. After the supplied transfer it also tests the difference
+between a fixed model and its [[file:../proof.org::#bounds][row uncertainty class]].
+
+Before perturbation all 432 labelled destination-block sums match.
+The six full source row totals are 93,90,86,105,102,106. Dividing each
+detailed or quotient row across all events by its own full total gives
+a stochastic labelled model. All 1000 original unnormalized integer
+prefix comparisons pass. The corresponding 1000 stochastic comparisons
+also pass exactly. These are separate claims. A dense multiplication
+counts 24² versus 6² entries, a factor 16 before implementation costs.
+
+For event 0 the first source state's block row starts at
+(2,6,2,3,5,9). Transfer one unit from hidden destination 2 to 6
+in this row only. The two block changes are −1 in block 0 and +1
+in block 1. The first witness (event,source,destination block) is
+(0,0,0). From state 0 the event likelihood remains 27/93=9/31.
+The posterior probability of block 1 changes from 2/9 to 7/27.
+This attains the one-step total variation bound, since the joint
+distance 1/93 divided by 9/31 is 1/27.
+
+* Two observations separate the two model classes
+:PROPERTIES:
+:ID: org:01a26e70-bc82-76d4-95cb-2e849bac5d31
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+Fix initial block 0, word (0,0), payoff the indicator of terminal
+block 1. In the perturbed detailed model the four possible starting
+states have posterior probabilities
+
+- 933741281/6647706113 for state 0,
+- 108208781/735952136 for each of states 1,2,3.
+
+Every mixture of these initial states gives a likelihood-reweighted
+mixture of the displayed probabilities. They are all strictly below
+the illustrative threshold 4/27.
+
+Keep only the hull of the labelled joint rows in each source block.
+Only block 0 now has two distinct choices, original or changed. The
+sharp interval over hidden refinements is
+
+\[
+ [933741281/6647706113,\quad 327338353/2207856408].
+\]
+
+It straddles 4/27. The upper endpoint uses the original block-0 row
+first and the changed one second. The detailed model does not have
+that freedom. The threshold was selected after inspecting the
+fractions to illustrate the distinction. It has no inferential status.
+Do not substitute an arbitrary quotient for either bound.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a26e70-bc82-76d4-95cb-2e83883e38f7
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+From the Othello repository root
+
+#+begin_src sh
+cd notes/C1493/replay
+sha256sum -c SHA256SUMS
+wc -c check.py check_geometry.py geometry.json control.json
+python3 -I -B check.py --check
+#+end_src
+
+The optional additional argument
+=--archive ~/Downloads/statistical-structure-packet.zip= checks the
+original ZIP hash and the two retained members. Use =--write= instead
+of =--check= to regenerate [[file:control.json][the certificate]]. Check mode recomputes
+canonical sorted compact ASCII JSON with one final newline in memory.
+[[file:SHA256SUMS][Hashes]] and [[file:BYTES][byte counts]] pin the script, inputs and output.
+
+The supplied ZIP SHA-256 is
+=306a93215efa5c25624117e458835c480131251214d9a85a85aeb349394bd431=.
+The retained [[file:check_geometry.py][code/check_geometry.py]] and [[file:geometry.json][results/geometry.json]]
+match the member hashes in the supplied manifest. Read depth
+=partial= for the packet. The script uses the full supplied Python
+module and checks the lumpability section of its output. The earlier
+Fisher cases are needed for the random stream and are outside the
+claimed results. The accompanying text is RESEARCH.md §5.
+
+The native Ergodis tools entry point fcd71cd30, followed by the
+standing hadamard evolve entry point, declined =quotient-filter --help=.
+Reproducing the supplied Python random stream and embedded assertions
+requires that input environment. The independent reference uses
+standard-library exact integers and fractions. No production kernel
+or Ergodis code was changed.
+
+* Independent checks and limits
+:PROPERTIES:
+:ID: org:01a26e70-bc82-76d4-95cb-2e82115c4a81
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+Use CPython 3.13.18, assertions enabled and seed 113. First run the
+packet functions with a random generator recording each choice.
+Independently advance the prelude by its draw ranges, construct the
+rows by counting offsets in each destination block and regenerate all
+50 initial vectors with their 20-event strings. Compare all 14636
+pairs (range size, zero-based draw) including the prelude. Check the
+full labelled criterion and all prefix outputs by column dot products.
+For probabilities multiply each normalized matrix by the same
+denominator 756650790. On each prefix both sides then share the same
+scaling power and the same initial normalization.
+
+After transfer enumerate the four deterministic two-layer row policies
+in order 00,01,10,11, where 1 selects the changed row. All event
+probabilities are positive. Compare the exact extrema with a separate
+backward centered calculation on the individual hidden rows at both
+candidate thresholds. The appropriate minimum and maximum equal zero.
+Compute fixed-model predictions directly from each source state in
+block 0, with no intermediate averaging. All fractions are reduced.
+Schema =quotient-control-1= records the target rows, policy order,
+likelihoods, witnesses, SHA-256 of the input reconstruction and draw
+stream, and hashes of the ordered six-entry prefix vectors in the two
+arithmetic conventions. Halt on any failed check.
+
+This validates the specified control and perturbation only. The two
+reconstructions share CPython's random number generator, the supplied
+seed and the stated convention for transferring a unit. The argument
+for all initial distributions uses labelled row equalities. It does not depend
+on how many test words were drawn. The sharp refinement interval uses
+the separate mathematical result in [[file:../proof.org][the private proof]].

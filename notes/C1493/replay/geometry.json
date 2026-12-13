@@ -1,0 +1,37 @@
+{
+  "fisher": {
+    "exact_random_cases": 100,
+    "nuisance_full": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "nuisance_compressed": [
+      [
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "curved_family_retained_fraction_at_1": 0.2
+  },
+  "lumpability": {
+    "hidden_states": 24,
+    "quotient_states": 6,
+    "exact_integer_forward_checks": 1000,
+    "perturbation_witness": [
+      0,
+      0,
+      0
+    ],
+    "dense_matvec_operation_ratio": 16.0
+  }
+}
