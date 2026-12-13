@@ -1,0 +1,188 @@
+#+title: C1504 · Fourth differences with a fixed set of anchors
+#+date: 2026-12-13
+
+* Conditional recovery at every residue class
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff397c617b9c
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+Private proof. Use the labelled, exact balanced queries of
+[[file:../C1474/2026-12-12-outward-applications.org::*3. Inverse spectral theory · balanced restrictions with adversarial errors][C1474 §3]].
+Let n=2d, d≥4, and let S be symmetric, zero on the diagonal,
+with off-diagonal entries ±1. Write A(U) for the indicator that
+the four triangles of a four-set U have the same signing product.
+A query at a d-set Y returns the sum of A over its four-sets.
+
+Call a subset homogeneous if some switching of its induced signing
+makes every edge the same sign. Either sign is permitted. Different
+parts of a partition may use different switchings and signs. Assume
+we are given a set R of r≥8 labelled vertices of fixed size whose
+induced signing admits no partition into at most four homogeneous
+parts. Its edge signs are unknown.
+
+- A deterministic nonadaptive design of \(O_r(n^2)\) queries produces
+  a list of at most \(2^{\binom r2}\) signings containing the answer
+  modulo switching and global negation.
+- A second deterministic batch of \(O_r(1)\) queries selects the
+  answer. All work is polynomial in n for fixed r. Alternatively
+  a randomized nonadaptive design adds \(O_r(1+\log(1/\delta))\)
+  queries for error probability at most δ on each promised input.
+- This is a clean result. It gives neither worst-case anchor discovery
+  nor resilience to adversarial errors. In particular every switched
+  constant signing violates this anchor hypothesis. The constants
+  from enumeration can be very large.
+
+* Local information independent of the filling set
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff38a916ce1b
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+For four disjoint ordered pairs take the alternating sum of the 16
+queries that choose one member per pair and the same d−4 other
+vertices. Give the first member sign +1 and the second −1 and use
+the product sign. This filling set exists since n−8≥d−4. Every
+term missing a pair cancels, so the result is precisely the alternating
+sum of A on the 16 transversals. Request these differences whenever
+at most two distinct vertices among the eight lie outside R, using a
+fixed filling rule. This takes \(O_r(n^2)\) nonadaptive queries.
+
+For any four labels i,a,b,c,
+\[
+ 4A(iabc)=1+S_{ia}S_{ib}S_{ac}S_{bc}
+             +S_{ia}S_{ic}S_{ab}S_{bc}
+             +S_{ib}S_{ic}S_{ab}S_{ac}.
+\]
+Indeed the four triangle signs multiply to one. Comparing one sign
+with the other three gives either three agreements or one agreement
+and two disagreements. Their three pair products are the cycle terms.
+
+We use two elementary facts on a symmetric table K on distinct pairs
+of a set H with at least four elements.
+
+1. If all rectangular differences on four distinct labels vanish,
+   \(K_{ab}=g_a+g_b\). For fixed o, \(K_{ab}-K_{ob}\) is independent
+   of b outside a,o. By symmetry this difference minus \(K_{oa}\)
+   is a constant c. Use \(g_a=K_{oa}+c/2\) and \(g_o=-c/2\).
+2. If in addition all entries are ±1, H splits into at most two
+   constant-sign parts. If the g values differ, take a pair with
+   unequal values. Their differences against any third label must
+   be ±2, with the same sign for every third label. Thus all
+   remaining g values are equal. The chosen pair and the remaining
+   set suffice. If all g values agree, H is already constant.
+
+* Recover one row on R after guessing its induced signing
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff37f80cb90a
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+Enumerate the possible induced signings on R, retaining only those
+satisfying the partition hypothesis. For a given guess and each
+outside vertex i, test all sign vectors from i to R, fixing its sign
+at one chosen anchor to +1 by switching i. Require agreement with
+all first-batch differences on R and i. In particular we know all
+third rectangular differences on R of the triple table A(iabc).
+To obtain one use the six vertices of its three ordered pairs and
+take the remaining pair to be i and a spare anchor. The term on
+that anchor is known from the guess.
+
+Suppose two candidate rows pass. Switch R for this comparison so
+the first row is all +1. This does not change A or the partition
+condition. The second row splits R into its two sign classes. If
+both classes are present, write H for either class and z for a
+member of the opposite class. Let D be the second triple table
+minus the first. On triples inside H, D vanishes. On two elements
+of H and z the cycle formula gives
+\[
+             D(abz)=-S_{ab}(X_a+X_b)/2,\qquad X_a=S_{az}.
+\]
+Here and below S on R denotes the switched guess.
+
+If H has at most four vertices, split it into two parts of size at
+most two. Otherwise the table K on H given by \(K_{ab}=D(abz)\)
+has zero rectangular differences. For any four distinct vertices
+of H use the two corresponding pairs and the pair z versus a fifth
+vertex of H. The latter triple table vanishes, leaving the required
+rectangle. Thus K is additive by fact 1.
+
+If X is constant on H, K is a fixed sign times S on H, so fact 2
+applies. If X has both signs, K vanishes between its two classes.
+The additive representation forces g constant in each class, with
+opposite constants. Thus S is constant within each X class because
+the multiplier there is ±1. In either case H splits into at most
+two homogeneous parts. Applying this to both row classes contradicts
+the hypothesis on R. Therefore the rows agree up to one overall sign,
+which was already fixed. Discard a guess if any row has no solution.
+
+* Recover an edge between two outside vertices
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff36586e4827
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+For each i,j outside R test the two choices for their edge using the
+known rows \(p_a=S_{ia},q_a=S_{ja}\). For any two disjoint anchor
+pairs, use also i versus a spare anchor and j versus another spare
+anchor. Every term not containing both outsiders is already known.
+If both signs pass, all rectangular differences vanish for the
+coefficient of that edge in \(4A(ijab)\), namely
+\[
+                 K_{ab}=S_{ab}(p_aq_b+p_bq_a).
+\]
+Switch R by p. With the switched signing and \(X_a=p_a q_a\), this
+is \(S_{ab}(X_a+X_b)\). If X is constant, apply facts 1 and 2 to
+K divided by that nonzero constant factor. Otherwise the vanishing
+cross entries again force g constant on each X class and hence S
+constant within each class. Both possibilities violate the hypothesis.
+At most one sign passes. Discard failed guesses. For the true guess
+every step succeeds in a consistent switching, proving the list claim.
+
+* Selecting the list member
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff35dbad4e0d
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+Merge equivalent candidates by switching one fixed vertex's incident
+edges positive and comparing the remaining edges up to global sign.
+For each inequivalent pair put \(b_U=A_1(U)-A_2(U)\). Their balanced
+difference \(f(Y)=\sum_{U\subset Y} b_U\) is nonzero somewhere by
+the complete labelled inverse in C1474 §3 (aligned faithfulness for
+n≥7 and full column rank of the inclusion matrix for 4≤d≤n−4).
+These facts are imported here.
+
+Choose a witness deterministically by maintaining positive conditional
+expectation of \(f^2\) on uniform balanced completions. With I included
+and J excluded, let \(N=n-|I|-|J|\) and \(k=d-|I|\). Each pair U,V
+of four-sets contributes zero if its union meets J. Otherwise its
+contribution is
+\[
+ b_U b_V\binom{N-h}{k-h}/\binom Nk,\qquad
+ h=|(U\cup V)\setminus I|,
+\]
+zero if h>k. There are \(O(n^8)\) terms with a common denominator.
+At every vertex select a feasible decision with positive conditional
+expectation. At the end the chosen d-set separates the pair. Query
+all these witnesses together. This second batch depends on the first.
+
+For the randomized option preselect m independent uniform d-sets
+besides the deterministic first batch. The list is independent of
+those draws. The degree-four support bound of C1474 §3 gives failure
+probability at most \(2^{2\binom r2}(1-1/256)^m\) by a union bound.
+The extra batch can be read at the same time as the first.
+
+* How strong is the hypothesis?
+:PROPERTIES:
+:ID: org:01a26efe-181b-712d-98ad-ff34a88ffca9
+:ADDED: [2026-12-13 Sun 03:41]
+:END:
+
+For independently uniform edge signs and any fixed 32 anchors the
+failure probability is at most \(2^{-12}\). Indeed the four labelled
+parts have at most \(4^{32}\) assignments, at most \(2^{32}\) choices
+of switches and at most 16 patterns of part signs. The smallest
+total number of internal edges occurs at four equal sizes and is
+\(4\binom82=112\). Each pattern forces all these independent signs.
+This calculation does not change the arbitrary-input limitation.
