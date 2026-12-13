@@ -1,0 +1,155 @@
+#+title: C1510 · When can an observed block replace knowledge of the law? · 13 December 2026
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2705f-723a-77cf-8d90-250054e72193
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Fix k=d+1≥2, a=exp(ε_N) with a/N^(d/2)→L in (0,∞).
+Use the [[file:2026-12-13-transition.org][fixed-error profile]] B=B(L). In the observed-block model
+of [[file:2026-12-13-envelope-sources.org][Asoodeh §6]], the sampler sees n iid draws from p and releases
+N draws. Any two possible input blocks must induce output laws
+within factor a on every event. Score the marginal output law,
+averaged over the input data, against P_p=p^⊗N in TV. Let B_blk
+be the best guaranteed overlap, taking the worst p.
+
+Then B_blk→B if and only if n/N→∞. More precisely, for every
+fixed C<∞, along n≤CN the limsup is strictly below B. No explicit
+size of this gap or optimal proportional-regime profile is claimed.
+
+Consequently, at fixed 0<α<1 the same additive budget constant
+as for a known law is attainable precisely when n/N→∞. These
+are joint error and whole-block privacy statements. They do not
+address privacy of changing just one record.
+
+* The easy direction and the obstruction
+:PROPERTIES:
+:ID: org:01a2705f-723a-77cf-8d90-24ff593cd11e
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Averaging any block kernel over p^⊗n gives a mechanism M_p in the
+known-law model, since the privacy inequalities hold between all
+pairs of blocks. Thus limsup B_blk≤B. Conversely the empirical
+input construction and [[file:2026-12-13-envelope-sources.org::*Follow-up · the empirical discrepancy already has a stronger control][finite exchangeability bound]] give a vanishing
+loss when n/N→∞. This direction uses existing tools.
+
+Suppose to the contrary that for some fixed C and a subsequence
+n≤CN there are mechanisms with worst overlap tending to B.
+By [[file:2026-12-13-rigidity.org][average row rigidity]] their induced laws M_p satisfy
+\[
+ \int\|M_p-x_*J-T_p\|_1\,d\pi(p)=o(1),\qquad
+ T_p=\min(P_p,a x_*J).
+\]
+Here J is Jeffreys predictive on ordered sequences, π is normalized
+Fisher volume and x_* is the crossing. Dependence on N is implicit.
+The constant common part drops out of differences. The clipped
+part changes too sharply to come from a bounded multiple of N
+observations. We use third differences to detect that change.
+
+* Every block sampler is smooth at the local scale
+:PROPERTIES:
+:ID: org:01a2705f-723a-77cf-8d90-24fe863fa0ca
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Fix a closed ball D of positive radius inside the open simplex
+in affine coordinates and a fixed nonzero tangent vector b with
+Σ b_i=0. For small h>0 let p_j=p+jhb/√N for j=0,1,2,3.
+Write Δ³ for the forward difference with coefficients −1,3,−3,1.
+All shifts stay in a fixed compact interior set for large N.
+
+For any block kernel, uniformly on D,
+\[
+                   \|\Delta^3 M_p\|_1\le C_0 h^3
+\]
+with C₀ independent of N and small h. Indeed differentiate the
+input product three times along b at a point q of the segment.
+Its derivative divided by q^⊗n is
+\[
+  6\sum_{i<j<l}\frac{b_{X_i}}{q_{X_i}}
+                    \frac{b_{X_j}}{q_{X_j}}
+                    \frac{b_{X_l}}{q_{X_l}} .
+\]
+Distinct triples are orthogonal under q^⊗n by independence and
+centering. The derivative has L¹ norm at most
+\(6\sqrt{\binom n3}(\sum b_i^2/q_i)^{3/2}=O(n^{3/2})\),
+including zero for n<3. A Markov kernel contracts this norm.
+Integrate three times over [0,h/√N] to get the bound.
+
+The density of π in affine coordinates is bounded below on the
+compact set. Translation thus gives, for fixed h, with dp affine
+Lebesgue measure,
+\[
+ \int_D\|\Delta^3 T_p\|_1\,dp \le |D|C_0h^3+o(1).
+\]
+Indeed the four integrals of translated approximation errors are
+each o(1). The shape x_*J is the same for all four rows.
+
+* Clipping violates this bound
+:PROPERTIES:
+:ID: org:01a2705f-723a-77cf-8d90-24fd3a502b17
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Fix p in D. For a sequence from P_p put
+\(Z_N=\sqrt N(\hat p-p)/\sqrt p\) coordinatewise and
+\(v=b/\sqrt p\). Then Z_N converges to a standard normal Z
+on the d-plane perpendicular to √p, containing v. Write r>0 for
+the radius satisfying φ(r)=Lx_*/V. Jointly for j=0,1,2,3,
+\[
+ \frac{P_{p_j}}{P_p}\Rightarrow
+ e^{jh v\cdot Z-j^2 h^2\|v\|^2/2},\qquad
+ \frac{a x_* J}{P_p}\Rightarrow e^{(\|Z\|^2-r^2)/2}.
+\]
+For the first expansion sum log(1+jhb_i/(√N p_i)) over the
+observed letters. The linear term uses Σ b_i=0, the quadratic
+term uses the law of large numbers and the remainder is O(N^(−1/2))
+for fixed h. For the second use Stirling and the empirical KL
+expansion from the transition proof with the same Z_N.
+
+Let f_j be the minimum of the two limiting quantities. By lower
+semicontinuity of expectation for a nonnegative continuous
+function of these ratios (or truncate first),
+\[
+ \liminf_N\|\Delta^3 T_p\|_1\ge
+ E|f_3-3f_2+3f_1-f_0|.
+\]
+Take the exterior shell r+c₁h<‖Z‖<r+c₂h in directions with
+v·Z≥‖v‖‖Z‖/2. It has probability at least c₃h uniformly in p,
+including d=1 where the direction event selects one sign.
+Choose 0<c₁<c₂<min_D‖v‖/4. For all sufficiently small h the
+log of the cap is at least rc₁h and at most rc₂h+O(h²).
+The three positive-j log likelihoods are at least
+h r min_D‖v‖/2−O(h²), since max_D‖v‖ is finite.
+Hence f₀=1 and all three remaining terms equal the cap.
+The absolute difference is at least rc₁h on this shell.
+It follows that the lower bound is at least c₄h² for c₄>0
+independent of p and small h.
+
+Fatou on D contradicts the integrated upper bound by taking h
+fixed with c₄h²>C₀h³ and then letting N grow. This proves the
+strict limsup claim. In particular no subsequence with bounded
+n/N can share the limiting performance.
+
+* Budget interpretation and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2705f-723a-77cf-8d90-24fc72c9f991
+:ADDED: [2026-12-13 Sun 10:07]
+:END:
+
+Take L=V F^{-1}(1−α)/α. A sequence of budgets with the known-law
+expansion would have a/N^(d/2)→L. If the block budget infimum
+had that expansion, choose feasible budgets within o(1) of it.
+A bounded-ratio subsequence would violate the strict bound. In the
+other direction squeeze at L±η as in the transition proof.
+
+The empirical discrepancy alone could not rule out a different
+block algorithm. The obstruction comes from the corner in the
+limiting clipped likelihood. Integration across the switching
+surface costs an extra factor h, which explains using a third
+difference. Astra caught the shell orientation in the preliminary
+argument. The shell must be outside for the positive direction.
+The exact positive gap for each finite ratio remains unknown.
+No claim about the priority of this converse.
