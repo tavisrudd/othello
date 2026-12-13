@@ -1,6 +1,6 @@
 # Can six power moments identify three paths?
 
-[Private guide (PDF)](visual_proof/radial.pdf) · [Lower bound](lower.org) · [Global proof](upper.org) · [Any path count](uniform.org) · [Build](#build)
+[Private guide (PDF)](visual_proof/radial.pdf) · [Lower bound](lower.org) · [Global proof](upper.org) · [Any path count](uniform.org) · [Exact example](opus.org) · [Inverse](inverse.org) · [Build](#build)
 
 A radio receiver measures power without phase. Three paths arrive with independent uniform directions. Independent centered Gaussian noise can have unequal variances along its two principal axes. Suppose the receiver needs to decide whether even the weakest path contributes more than one power unit on its own.
 
@@ -9,6 +9,8 @@ A radio receiver measures power without phase. Three paths arrive with independe
 Five consecutive population moments can give two fits with opposite answers. In the [eight plates](visual_proof/radial.pdf), hold four observations fixed and follow a curve of fits. The fifth observation turns around. The sixth keeps moving. This separates the two nearby fits. A second argument excludes every distant alternative by counting sign changes and differentiating a quartic.
 
 **Try the decision.** Use the transformed moments from plate 1. Fix the first four at 12, 31/6, 12 and 305/12. These are the values for path powers 1, 2, 3, noise trace 6 and anisotropy 11/12. Raise the fifth from 276/5 by a sufficiently small positive amount. On the two local branches the weakest path falls below one or rises above one. Its side of the threshold agrees with the side of the sixth transformed moment relative to 397/3 − 605/774. This comparison is local to the displayed branches. Global identification from six exact moments does not supply a universal scalar threshold rule.
+
+The [Opus example](opus.org) uses a different threshold of **one half**. Its two exact fits agree through order five. One has a missing path and the other has all three powers above one half. The [inverse procedure](inverse.org) lists candidate fits from exact moments and checks them against the available observations.
 
 The [upper proof](upper.org) includes zero and coincident paths. It determines sorted path powers and unordered noise eigenvalues. The noise orientation is invisible. On bounded sets of these parameters the inverse has a uniform one-sixth Hölder bound for three paths. Uniform sharpness compares **two** fits near zero. The first moment alone bounds the distance to zero itself. No practical sample guarantee follows.
 

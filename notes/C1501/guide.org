@@ -120,5 +120,43 @@ abstract, introduction and evidence before considering public use.
   Firefox 159.0.1 loaded all 17 images at 1120 and 390 px. Inspected
   both opening views and tested every jump and return with the
   accordion initially closed and initially open.
-- Independent reader disposition pending. No manuscript, test
+- For the subsequent reader disposition see [[#retell][retell and revision]]. No manuscript, test
   implementation, public release or priority assessment.
+
+* Retell and revision · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: retell
+:ID: org:01a26ed3-d174-76da-a1fb-f9a221936b3b
+:ADDED: [2026-12-13 Sun 02:55]
+:END:
+
+[[file:astra-guide.org][Astra’s independent read and calibration]] at 8e5800797 accepted
+the private guide at d196af1fc with minor clarifications. The
+reader verified the fixed cubic elimination and degree-four
+contradiction. The quantitative estimates and the extension through
+seven paths remain imports. Terra applied all four suggestions.
+
+- Plate 2 uses R for the fixed cubic. Plate 4 introduces Q anew,
+  with roots chosen between opposite signs of the count difference.
+- Plate 3 names the two-path base case with powers 1 and 2 and
+  t=11/6. The three-path fold at t=11/12 is a separate example.
+- Plate 7 specifies differentiation in u for constant padding.
+  This preserves the degree of the polynomial tested against
+  the observations.
+- The running label reads VISUAL GUIDE on every page. The
+  [[file:README.md][private navigation]] links [[file:opus.org][the exact pair for Opus]] and [[file:inverse.org][candidate recovery]].
+  The separate example uses a threshold of one half. The local
+  fold comparison uses one.
+
+Revised [[file:visual_proof/radial.pdf][guide PDF]] SHA-256
+=a6bf26191244e59c993a72700a300029536d3e471bfc0966d1812defc9b50dad=.
+Rebuilt all nine pages. =make check= reproduced the PDF and each PNG.
+Inspected the revised plates and running lines in colour and grayscale.
+The six pages changing only the running line matched the original
+body pixels in both modes. All 16 panel labels passed. Rechecked
+metadata, page size, numbering and duplicate coordinates. The same
+PDF word extraction counted 2602 words before and 2622 after, under 1%
+growth. Verified idempotent accordion conversion, relative targets,
+both opening views, all 17 images and every jump and return from both
+initial fold states in Firefox at 1120 and 390 px. No companion
+issue remains open. Public use and manuscript review remain separate.

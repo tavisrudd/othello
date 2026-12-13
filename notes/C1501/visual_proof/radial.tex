@@ -33,7 +33,7 @@
 \newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
 \newcommand{\repo}{\mono{Private draft / Radial moment inversion}}
 \newcommand{\plate}[4]{\newpage\def\pageno{#1}%
- \mono{VISUAL PROOF / 0#1 / #2}\par\vspace{8pt}
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
  {\sizeat{22}{25}#3\par}\vspace{4pt}
  {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
 \newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
@@ -60,7 +60,7 @@
  \node[anchor=west] at (6.1,4.71) {$Y_5-Y_5(\tau)$};
 }
 \begin{document}\color{ink}\sizeat{10.5}{12.6}
-\mono{VISUAL PROOF / INVERSE PROBLEMS}\par\vfill
+\mono{VISUAL GUIDE / INVERSE PROBLEMS}\par\vfill
 \begin{minipage}{.467\linewidth}
 {\sizeat{36}{40}Can six power moments\\identify three paths?\par}
 \vspace{18pt}
@@ -172,19 +172,19 @@ Multiply each entry once more by its $x_i$. At the starting point
 The vanishing first derivative of $Y_5$ leaves its curvature
 undecided. Freeze the polynomial
 \[
- Q(z)=(z-1)(z-2)(z-3)=z^3-6z^2+11z-6 .
+ R(z)=(z-1)(z-2)(z-3)=z^3-6z^2+11z-6 .
 \]
 Since rows 2 through 4 stay fixed, we may replace $Y_5$ by
 $Y_5-6Y_4+11Y_3-6Y_2$ before differentiating. Thus
 \[
- \dot Y_5=\sum_i x_i\dot x_i Q(x_i)-144t/11+12 .
+ \dot Y_5=\sum_i x_i\dot x_i R(x_i)-144t/11+12 .
 \]
 Differentiate again at $\tau$. Each acceleration multiplies
-$Q(x_i)=0$. Only the slopes of $Q$ at the three roots remain in
+$R(x_i)=0$. Only the slopes of $R$ at the three roots remain in
 the path term.
 \[
  \begin{aligned}
- \ddot Y_5&=\sum_i x_i\dot x_i^2 Q'(x_i)-144/11\\
+ \ddot Y_5&=\sum_i x_i\dot x_i^2 R'(x_i)-144/11\\
  &=50-8+2/3-144/11=976/33>0 .
  \end{aligned}
 \]
@@ -246,8 +246,9 @@ these two fits. The example uses three distinct positive paths,
 which are allowed in the model with at most three paths.
 \skipline
 \argumentlabel{from the paper}\quad The private lower proof, Construction
-for all $n$, adds large distinct powers and adjusts the noise to
-produce an open ambiguity through $n+2$ moments for every $n\ge2$.
+for all $n$, starts with powers $1,2$ and $t=11/6$. Adding $n-2$
+large distinct powers and adjusting $t$ gives open ambiguity through
+$n+2$ moments for each $n\ge2$.
 \end{panel}
 \takeaway{The sixth moment distinguishes the nearby branches. Could a distant third fit agree with all six?}
 
@@ -474,8 +475,9 @@ $T((\sqrt u+Z)^8)$ uniformly in $w_0$.
 suppressed. Every positive root in $u$ gives two real square roots.
 The last plus denotes eventual positivity.}
 \skipline
-Use six derivatives, padding with constants up to six factors.
-For $2\le n\le7$ the same contradiction proves sufficiency.
+Pad $Q$ to six factors with constants. Each extra factor
+differentiates in $u$ without raising the degree tested against
+the data. Six derivatives again give a quadratic. For $2\le n\le7$ the same contradiction proves sufficiency.
 With the fold this gives the sharp prefix length $n+3$.
 The exact threshold above seven is outside this guide.
 \end{panel}
