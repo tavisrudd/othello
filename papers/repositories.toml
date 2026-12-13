@@ -1117,3 +1117,11 @@ paper_ids = ["radial_moment_inversion"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "balanced-trace-decoding"
+source = "papers/balanced-trace-decoding"
+paper_ids = ["balanced_trace_decoding"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"

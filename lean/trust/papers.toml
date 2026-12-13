@@ -583,3 +583,9 @@ id = "radial_moment_inversion"
 dir = "papers/radial-moment-inversion"
 main = "main.tex"
 lane = "main"
+
+[[paper]]
+id = "balanced_trace_decoding"
+dir = "papers/balanced-trace-decoding"
+main = "main.tex"
+lane = "main"
