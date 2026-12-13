@@ -41,6 +41,7 @@
 - [2026-12-13 Sun 11:12] [[file:../C1530/index.org][C1530]] — Reviewed switching controller, gain-dependent drift, delayed Fisher stability and maximum count gap. No priority or hardware claim.
 - [2026-12-13 Sun 11:26] [[file:../C1532/index.org][C1532]] — Two certified modes, sharp rolling budget, uncertain observations and actuator outcomes, asynchronous recourse. Reviewed proof and proposal only.
 - [2026-12-13 Sun 11:40] [[file:../C1534/index.org][C1534]] — Four reviewed portfolio reports and ranked experiments. Follow C1535 for distributed knowledge, interventions and responsibility.
+- [2026-12-13 Sun 11:41] [[file:../C1535/index.org][C1535]] — Reviewed knowledge, recovery responsibility and intervention proofs. Main sequence links both comparisons. No implementation or priority claims.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

@@ -26,7 +26,9 @@ finite populations with arbitrary positive real mixing weights is
 Here sharp means closure at the given exact means. The third term
 can improve the ordinary two-Bernoulli bound. For s=1,t=4 take
 equal masses at x=1/2 and x=8. Then A=11/18, B=7/18. The upper
-bound drops from 11/18 to 4/9. Thus even the sign of the change
+bound drops from 11/18 to 4/9. Among baseline selections the
+prevented fraction lies between 4/11 and 8/11 in closure.
+Thus even the sign of the change
 in every row probability leaves a range of individual effects.
 
 * Proof
@@ -66,7 +68,10 @@ abscissa A toward zero sweeps the entire required range by
 continuity. Both points have conditional maximum u, giving A.
 The right arc gives 1−B by the same secant construction.
 These cases exhaust the region between the curve and diagonal.
-Randomizing the coupling fills intermediate masses.
+Randomizing the coupling fills intermediate masses. With strictly
+positive finite odds, equality in the third bound requires the
+single point P by strict convexity on each side. Elsewhere when
+that bound is active, it is only a supremum.
 
 * What the implementation decides
 :PROPERTIES:
@@ -84,6 +89,7 @@ Randomizing the coupling fills intermediate masses.
   changes the question. The report is about a specified gate,
   with no claim about the model's generated tokens.
 - For [[file:../C1493/proof.org][C1493]] compare kernels for each allowed intervention.
+  Start the reduced process at the original initial law times P.
   If A_{a,y}P=P B_{a,y} for every action and report, induction
   along each fixed transcript multiplies the same action
   probabilities under an observed-history policy. It preserves

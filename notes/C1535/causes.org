@@ -9,15 +9,16 @@
 Zero full-text reads. Three partial primary checks below. Private
 deductions with no priority claim or implementation result.
 
-The best fit here is a specific outage of a represented linear
+The best fit here is a specific outage of a finite linear
 recovery system. The same incident supports three questions.
 
 1. Did the failed label belong to any minimal joint cause?
    After contracting healthy helpers, linear algebra answers this
    for all labels together and certifies negative answers.
 2. How many restorations are needed to make that label matter?
-   For prescribed targets the exact answer is a shortest circuit
-   through two labels, less one. An explicit optimization over
+   For prescribed targets a shortest circuit of size ℓ
+   through the target and i requires ℓ−1 restorations including i,
+   or ℓ−2 others to make i pivotal. An explicit optimization over
    linear functionals recovers the role of the queried label.
 3. What is the value of restoring it now? The causal score gives
    the leading exponent of a rare-retry experiment. Other actions
@@ -202,7 +203,7 @@ read every helper with a nonzero pairing against a, since its
 dual representation is unique. The question now is whether
 *some* d independent combinations are recoverable. A remaining
 failed set B permits exactly m−rank B independent combinations.
-Put k=m−d and assume rank F>k.
+Take 1≤d≤m. Put k=m−d and assume rank F>k.
 
 Minimal restores are precisely complements in F of rank-k flats
 of the restriction to F. Indeed success after a restore means

@@ -114,6 +114,12 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    state. The [[file:../C1532/cadence.org][rolling budget]] prices exact calls on a common
    deadline. Next controller comparison · [[file:../C1533/index.org][C1533]]. Keep the
    proposed experiment separate from the paper count.
+   - [[file:../C1534/index.org::*Portfolio decision · 13 December][C1534 · active inference across the portfolio]]. Start with one
+     batch versus adaptive testing. For AI compare what the
+     cache learns from a miss with the cost of causing it.
+   - [[file:../C1535/index.org::*Portfolio decision · 13 December][C1535 · Halpern and Pearl]]. Separate agreement after private
+     losses, responsibility for an outage and individual effects
+     of an attention intervention. Private results, no added papers.
 9. Next independent comparison · [[file:../C1522/index.org][C1522]]. Check metric entropy for bounded histories before
    bundling the bits result with attention. Preserve the access model.
 10. [[file:../C1512/index.org][C1512]] with [[file:../C1514/index.org][C1514]] · Test priced line bundles on exact records.
