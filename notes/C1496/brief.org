@@ -103,7 +103,7 @@ For the first five items see the header, Identity and readers,
 Placement and evidence, and Calibration passages above at the stated
 revisions. The card owns proof review and any revisions. No charter
 approval or manuscript review has occurred. For the private guide see
-[[file:guide.org::#validation][rendered checks at 47325c22e]]. Independent retell pending. Manuscript
+[[file:guide.org::#validation][rendered checks at 47325c22e]]. See [[file:guide.org::#disposition][retell and disposition]]. Manuscript
 drafting, attribution checks and export remain gated.
 
 ** Before drafting or substantial revision
@@ -150,7 +150,7 @@ drafting, attribution checks and export remain gated.
 - [ ] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+- [X] For a visual companion, use =notes/visual-proof-design.md= for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route

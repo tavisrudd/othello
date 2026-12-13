@@ -253,10 +253,10 @@ intersection isolates one member of $F$ in this case. Bands of degree divisible 
 \takeaway{We have one relation in hand. Switch back to ordinary counts to find the seven hidden neighbors.}
 
 \plate{4}{INTEGER PATH COUNTS}{Look for pairs with no common neighbor}
-{Compute an ordinary matrix square. Each off-diagonal entry counts two-step paths between its endpoints. A count class of degree seven must be $A_0$ because the five other relations have degree fourteen each.}
+{By part B, template symmetries preserve every band and carry a pair to any other in its relation, taking its paths along. Each off-diagonal count therefore selects whole relations. Only $A_0$ can have degree seven. The others each have degree fourteen.}
 \begin{panel}
 \sub{Read the zero count}{exact example}
-For the matrix isolated on plate 3 count paths using its edges only.
+Square the matrix from plate 3 over the integers to count two-step paths.
 Each column below represents a relation. Each dot counts one common
 neighbor of a pair of that type.
 \begin{fig}
@@ -299,11 +299,11 @@ If $F$ itself is a band, count twenty in $F^2$ gives $A_0$ directly.}
 These two tests cover $F$ alone or joined only by $A_0$, since in the latter case $S$ is the complement. If the common band meets $S$, part E uses
 $k_9+k_{10}+k_{12}=7$ and the $0.01$ bound to show $A_0$ already
 stands alone. Try the possible bands and unions. Accept only a
-degree-seven result. Every step preserves unions of relations.
+degree-seven result.
 \end{panel}
 \takeaway{Across the whole mixture simplex, path counts recover the same seven-neighbor graph.}
 
-\plate{5}{SIGNS AND SCALE}{Follow the signs along the recovered edges}
+\plate{5}{SIGNS AND SCALE}{Follow the signs along $S=A_1+A_3$}
 {Part F matches $A_0$ to the fixed template. Its automorphism group is $\mathrm{PGL}(2,13)$ by the code theorem. Every match gives the same six relations and four family names.}
 \begin{panel}
 \sub{Choose one sign and propagate}{local argument}
@@ -359,7 +359,7 @@ selects the true orientation. Without it we may need third moments.
 \end{panel}
 \takeaway{Pairs determine the geometry up to its symmetries and leave at most two channel choices. What changes under reversal?}
 
-\plate{6}{SAMPLE COST}{Three distinct readings can fix the last sign}
+\plate{6}{SAMPLE COST}{A sum over distinct triples fixes the last sign}
 {Compare two admissible orientations with the same means. For distinct sensors, conditional independence scales each joint centered moment by the product of their gains.}
 \begin{panel}
 \sub{Cube the centered total}{local argument}
@@ -408,8 +408,7 @@ the correct orientation on the same event.
 At fixed confidence (say $3/4$) the worst-case draw counts grow as
 $\gamma^{-4}$ for geometry and $\gamma^{-6}$ for orientation as
 $\gamma$ decreases to zero. Part H supplies the matching lower powers.
-Changing geometry can first alter quadratic terms. Reversing all
-gains leaves all even terms fixed.
+Changing geometry can first alter quadratic terms. Reversing every gain and adjusting the intercepts to keep all means fixed preserves every even term.
 \skipline
 The intercept bound uses the true orientation. The raw estimates may fall outside probability ranges. These conditions assume exact fitting. Their constants
 are conservative and template matching may require exhaustive search.
@@ -436,8 +435,7 @@ zero relations take different paths.
  \node[below left] at (.86,1.48) {$0$};
  \node[above] at (8.9,1.52) {$1$};
 \end{fig}
-\captionline{Use the four concurrence rows of B. The changes in columns
-0 and 12 are $4$ and $-1$ per unit $h$ in scaled covariance.}
+\captionline{In columns 0 and 12 of B, families two and three have concurrence pairs $(0,2)$ and $(4,1)$. Multiply their difference $(4,-1)$ by $13(h/13)$ to get the changes in $k$.}
 \skipline
 Couple the two family draws so they agree except with probability
 $h/13$. On agreement use identical supports and sensor randomness.

@@ -70,9 +70,9 @@ at d8819d572, with the pair-law qualification in cd03390bf. The
 supplement. Fable checked it separately at c763314a7. Specified fixed
 weights for the limiting separation statement as suggested.
 
-[[file:README.md][Private visual companion]] · [[file:visual_proof/sensors.pdf][Seven plates at 47325c22e]] · [[file:guide.org::#validation][Rendered checks]].
+[[file:README.md][Private visual companion]] · [[file:visual_proof/sensors.pdf][Revised seven plates]] · [[file:guide.org::#validation][Rendered checks]].
 The seventh plate pairs the perturbation with the abstaining certificate.
-Independent retell pending. The manuscript hold remains.
+[[file:astra-guide.org][Astra’s independent retell]] · [[file:guide.org::#disposition][Disposition and revised checks]]. The manuscript hold remains.
 
 Fable found no major defect. The review checked the published
 intersection inputs as assumptions, the all-simplex deduction, the
@@ -118,3 +118,12 @@ paper, public claim or priority result has been approved.
   classification with one dead sensor lies outside the nonzero-gain
   model. No extension to unknown support families or correlated
   channels follows. The [[file:../C1474/mixture-audit.org][prior comparison]] also keeps novelty open.
+- Final ej + tt after [[file:guide.org::#disposition][companion revision]]. Settled why the certificate
+  needs no small diameter to validate a hit. Every component is a
+  union of whole relations on the moment event. Its row degree is
+  constant and is a multiple of 14 or seven more than one. Exactly
+  one component has odd degree, since exactly one contains A₀.
+  This gives a quick consistency check on interval grouping.
+  The cover has degrees 21, 14, 28 and 14. The odd component still
+  hides fourteen extra partners, so parity alone does not identify
+  A₀. No new mystery surfaced. The open boundaries above remain.

@@ -141,4 +141,38 @@ PDF SHA-256 =6f74bfc94582c42fb09464173f8bc3707c281fe6e9d46337029c89966c53aede=.
   Checked order, relative paths, descriptions and both opening
   views. Firefox 159.0.1 at 1120 and 390 px loaded all 15 images.
   Tested every jump and return from both initial disclosure states
-  on both widths. Reader disposition pending for the private guide.
+  on both widths. See [[#disposition][reader disposition]] below.
+
+* Astra retell and disposition · 13 December 2026
+:PROPERTIES:
+:CUSTOM_ID: disposition
+:ID: org:01a26ebe-7bb1-74bc-bdb8-5fff88a44e30
+:ADDED: [2026-12-13 Sun 02:31]
+:END:
+
+[[file:astra-guide.org][Astra at 20cb28df8]] independently retold the guide at 47325c22e,
+then calibrated against the proof, certificate and controls. Minor
+revision. No mathematical blocker. Terra adopted all four suggestions.
+
+- Plate 4 now opens with B. Template symmetries preserve whole bands
+  and transport paths between pairs in the same relation. Thus the
+  degree-seven test applies before any template match. This is also
+  why a certificate can accept a hit even with broad intervals.
+- Plate 5 names S in the title. Matching A₀ reveals the two relations
+  whose union carries signs. On the cover A₀ itself carries none.
+- Plate 6 names the sum over triples. In H the reversal changes the
+  intercepts so each observed mean stays fixed. A single triple
+  observation has no sign guarantee.
+- Plate 7 prints the two concurrence pairs, so the slopes follow
+  directly by subtraction and the factor 13 in B.
+
+The [[file:visual_proof/sensors.pdf][revised PDF]] has SHA-256
+=b118abe02205623d01847f31c1167eb8460115052bd34e4588c084e959d63313=.
+Repeated the build and validation commands above. Byte comparison
+passed. Only PNGs 5–8 changed. Inspected all four changed pages in
+colour and grayscale. The label checker passed all 14 panels.
+Metadata, size, numbering and duplicate text checks passed. The same
+PDF word extraction moved from 2456 to 2477 words, below 1% growth.
+Firefox loaded all images and passed every jump and return at 1120
+and 390 px with the accordion open and closed. No further companion
+issue remains. This is separate from any future manuscript review.
