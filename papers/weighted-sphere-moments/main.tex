@@ -1,0 +1,198 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Critical values of a cubic on a sphere},
+ pdfkeywords={sample skewness, stationary phase, Airy functions, moment recurrences}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\AiP}{\mathcal A}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\fall}[2]{(#1)^{\underline{#2}}}
+\newcommand{\sphere}{\mathcal S}
+\title{Survival of Singularities in Weighted Sample Skewness}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every critical value of the weighted cubic on a centered
+unit sphere is a singularity of its density. This is the law of
+standardized skewness for independent Gaussian measurements of a common
+mean with known relative precisions. At a shared height even two
+contributions can cancel to arbitrarily high finite order. We separate
+the oscillations of a product of Airy functions on three rays and
+transfer their multiplicities to the sphere. These multiplicities
+determine the least differential order of the characteristic function
+and the least recurrence width of the even moments. Despite generically
+exponential width, the first \(n-1\) nonconstant even moments determine
+the \(n\) weights, with quasi-linear arithmetic in both directions.
+\end{abstract}
+
+\section{A missing term}\label{sec:question}
+
+Five laboratories measure one quantity with relative precisions
+\(3,1,1,1,10\). Which group reads high? For skewness there is a
+coincidence. The first laboratory alone and the three laboratories of
+unit precision together give the same critical value, \(10/\sqrt{39}\).
+One configuration is a local maximum and the other a saddle.
+Their leading contributions to the density cancel. Could the density be
+smooth there?
+
+Let \(w_i>0\), \(1\le i\le n\), with \(n\ge3\) and \(\sum_i w_i=1\).
+Use the metric \(\sum_i w_i\dd X_i^2\) and normalized area on
+\[
+ \sphere=\left\{X:\ \sum_i w_i X_i=0,\quad\sum_i w_i X_i^2=1\right\}.
+ \qquad T=\sum_i w_i X_i^3 .
+\]
+Indeed, take independent normal readings \(Y_i\) with common mean and
+variances \(\sigma^2/w_i\), where \(\sigma>0\).
+Subtract the weighted mean and divide by the weighted root mean square
+of the residuals. Multiplication by \(\sqrt{w_i}\) in coordinate \(i\)
+turns centering into orthogonal projection onto \(\sqrt w^\perp\)
+and makes the noise isotropic. The direction is therefore uniform.
+Applying unequal weights to identically distributed observations
+generally gives a different law.
+
+Group equal weights. Write \(a_j\) for the distinct weights and
+\(n_j\) for their multiplicities. An \emph{occupation} \(k\) selects
+\(k_j\) of the \(n_j\) entries in each group. Put
+\[
+ D=\prod_j(n_j+1),\qquad p_k=\sum_j k_j a_j,\qquad
+ \lambda_k=1-2p_k,\qquad q_\lambda=\#\{k:\lambda_k=\lambda\}.
+\]
+Thus \(q_\lambda\) counts occupations, even when an occupation has
+many labelled realizations. For \(|\lambda|<1\) put
+\(h(\lambda)=2\lambda/\sqrt{1-\lambda^2}\).
+Write \(\phi(t)=\E\ee^{\ii tT}\) and \(m_l=\E T^{2l}\).
+
+\begin{theorem}[Survival]\label{thm:survival}
+The law of \(T\) has a density. Its singular support on the line is exactly
+\[
+ \{h(\lambda_k):0<p_k<1\}.
+\]
+At any such height \(h\), multiply the density by a smooth cutoff
+supported away from the other critical values and equal to one near \(h\).
+For \(t\to+\infty\) its Fourier transform, with positive sign, has
+first term \(C\ee^{\ii ht}t^{-(n-2)/2-K}\) with \(C\ne0\) and
+\[
+ 0\le K\le\left\lfloor D(D-1-n)/6\right\rfloor .
+\]
+\end{theorem}
+
+The integer \(K\) counts missing powers. In the laboratory example it
+is one. Section~\ref{sec:collision} gives a sharp rule when precisely
+two occupations meet. To see what forbids cancellation to all orders,
+first let the mean and radius vary. The resulting integral factors.
+Each factor has two oscillations. At one frequency different products
+of oscillations may have the same exponential and even the same first
+coefficient. Three rotations of the independent variable let us prove
+that their \emph{series} are independent. Integrating in mean and radius
+preserves the first surviving power.
+
+\begin{theorem}[Multiplicity]\label{thm:minima}
+The least order of a nonzero homogeneous linear differential
+equation for \(\phi\) over \(\C(t)\) is \(D-2\). Among recurrences
+\begin{equation}\label{eq:recurrence}
+ \sum_{j=0}^b P_j(l)m_{l+j}=0\quad(l\text{ sufficiently large}),
+ \qquad P_j\in\C[l],\quad P_0P_b\ne0 ,
+\end{equation}
+the least width \(b\) is \(r=(D-q_0)/2-1\). If \(d=\max_j\deg P_j\)
+and \(p(x)=\sum_j [l^d]P_j(l)x^j\), then
+\begin{equation}\label{eq:roots}
+ \prod_{0<\lambda<1,\ q_\lambda>0}
+ (x-h(\lambda)^2)^{q_\lambda}\ \mid\ p(x).
+\end{equation}
+At least \(r+1\) coefficients have degree \(d\). At minimum width
+the quotient in \eqref{eq:roots} is constant and \(d\ge q_0\).
+\end{theorem}
+
+Both constant signs disappear on centering. Balanced occupations,
+with \(p_k=1/2\), contribute to differential order and can give a
+singularity at zero. They drop out of the width. For the five
+laboratories \(D=16,\ q_0=0\), so order and width are 14 and 7.
+The shared height gives a double root at \(100/39\).
+
+Equal weights give order \(n-1\) and width \(\lfloor(n-1)/2\rfloor\).
+For distinct weights outside finitely many proper hyperplanes, the
+subset masses are distinct and the width is \(2^{n-1}-1\).
+Nevertheless, one can calculate an initial segment of the moments
+without forming a scalar recurrence.
+
+\begin{theorem}[Recovery]\label{thm:recovery}
+Let \(\mathsf M\) be a regular polynomial multiplication cost. For
+\(M\ge1\), computing \(m_0,\ldots,m_M\) from the weights takes
+\[
+ O\big(\mathsf M(n)\log(2n)+\mathsf M(M)\log(2M)\big)
+\]
+arithmetic operations. Conversely, given \(n\) and
+\(m_1,\ldots,m_{n-1}\), one can recover the monic polynomial
+\(\prod_i(u-w_i)\) in \(O(\mathsf M(n)\log(2n))\) operations,
+including when weights repeat.
+\end{theorem}
+
+\paragraph{Related work.}
+For the ordinary Gaussian sample, Mulholland \cite[Summary]{Mul}
+obtained leading singular terms. Rudd \cite[Moments and Fourier
+transform]{Dist} gives the equal-weight order and width and studies
+continuation of the density. The local Morse formulas of Kastner,
+Schnetz and Schreiber \cite[Prop.~1]{KSS} display the dependence on
+the index modulo four. Here several indices can occur at one value.
+Our question concerns their sum.
+
+Marumo, Oaku and Takemura \cite[\S3.2]{MOT} express the transform of
+a Gaussian cube using an Airy function and construct a density equation
+for sums of independent cubes. For one scale the irreducibility of
+symmetric powers of the Airy connection is recorded in
+\cite[Prop.~2.24]{Qin}. We give a direct argument for different
+dilations, allowing all additive relations among them. To pass from
+these products to exact orders on the centered sphere, we use both
+a local comparison at each critical point and an exact Fourier
+transform that retains the endpoint at radius zero.
+Section~\ref{sec:recovery} gives a separate proof of
+Theorem~\ref{thm:recovery} by removing the Gaussian mean in formal series.
+
+\input{oscillations}
+\input{collisions}
+\input{orders}
+\input{recovery}
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{BS}
+A.~Bostan and É.~Schost,
+\emph{Polynomial evaluation and interpolation on special sets of points},
+\href{https://doi.org/10.1016/j.jco.2004.09.009}{J. Complexity \textbf{21} (2005), 420--446}.
+\bibitem{KSS}
+M.~Kastner, O.~Schnetz and S.~Schreiber,
+\emph{Nonanalyticities of the entropy induced by saddle points of the
+potential energy landscape},
+\href{https://arxiv.org/abs/0803.1550v2}{arXiv:0803.1550v2} (2008).
+\bibitem{MOT}
+N.~Marumo, T.~Oaku and A.~Takemura,
+\emph{Properties of powers of functions satisfying second-order
+linear differential equations with applications to statistics},
+\href{https://arxiv.org/abs/1405.4451v1}{arXiv:1405.4451v1} (2014).
+\bibitem{Mul}
+H.~P.~Mulholland, \emph{On the null distribution of \(\sqrt{b_1}\)
+for samples of size at most 25, with tables},
+\href{https://doi.org/10.1093/biomet/64.2.401}{Biometrika \textbf{64} (1977), 401--409}.
+\bibitem{Qin}
+Y.~Qin, \emph{Hodge numbers of motives attached to Kloosterman and Airy moments},
+\href{https://arxiv.org/abs/2302.05365v2}{arXiv:2302.05365v2} (2023).
+\bibitem{Dist}
+T.~Rudd, \emph{Reconstructing the Distribution of Sample Skewness at Fixed
+Sample Size}, \href{https://doi.org/10.5281/zenodo.25115445}{Zenodo,
+version 0.6.0} (2026).
+\end{thebibliography}
+\end{document}

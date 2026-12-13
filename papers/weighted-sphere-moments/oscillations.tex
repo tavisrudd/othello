@@ -1,0 +1,270 @@
+\section{Heights on the sphere}\label{sec:geometry}
+
+Write \(\nu=(n-2)/2\). At a constrained critical point of \(T\),
+the entries solve \(3X_i^2=b+cX_i\) for common \(b,c\).
+They cannot all agree. Mark the larger entry by \(\eps_i=1\)
+and the other by \(\eps_i=-1\). If the marked set has mass \(p\), put
+\(\lambda=1-2p\) and \(s=\sqrt{1-\lambda^2}\). The constraints give
+\[
+ X_i=(\eps_i+\lambda)/s,\qquad T=h(\lambda).
+\]
+Conversely every nonconstant sign pattern gives a critical point.
+A tangent vector has weighted mean zero on each of the two blocks.
+Since \(c=6\lambda/s\), the constrained Hessian has eigenvalues
+\(6/s,-6/s\) on these subspaces, of dimensions \(l-1,n-l-1\)
+if \(l\) signs are positive. The critical points are Morse.
+They have area zero. The submersion theorem off them gives absolute
+continuity and, by compactness, a smooth density off the critical values.
+
+We recall how we use stationary phase. For a real phase in \(d\)
+variables with a single nondegenerate stationary point on a smooth
+compact amplitude, the expansion, after removing the exponential,
+starts with \(t^{-d/2}\) times
+\[
+ (2\pi)^{d/2}\ee^{\ii\pi\operatorname{sgn}(H)/4}
+ |\det H|^{-1/2}
+\]
+times the amplitude there. Here \(\operatorname{sgn}(H)\) is the
+signature of the Hessian. Further powers fall in integer steps.
+Indeed, after a cutoff and the Morse change of variables, Fourier
+inversion of the amplitude reduces the integral to the Fresnel
+factor times the integral of its Fourier transform against
+\(\exp(-\ii\xi^t H^{-1}\xi/(2t))\), with the inversion constant.
+Gaussian damping justifies this identity. Taylor expansion against
+the rapidly decreasing transform gives the series with differentiated
+remainders. The complement is rapidly decreasing by integration by
+parts along the gradient. This proof also gives uniform estimates
+when \(t\) is multiplied by a smooth positive factor bounded away
+from zero on a compact parameter set.
+
+Consequently each critical point contributes to \(\phi(t)\) the
+leading term
+\begin{equation}\label{eq:phase}
+ \frac{(2\pi s/6)^\nu}{|S^{n-2}|}
+ \ee^{\ii\pi(2l-n)/4}\ee^{\ii t h(\lambda)}t^{-\nu}.
+\end{equation}
+Here \(|S^{n-2}|\) denotes ordinary unit sphere area. In our example
+the phases are \(\ee^{-3\pi\ii/4}\) and \(\ee^{\pi\ii/4}\).
+We need a way to compare the entire series at the two points.
+
+\section{Independent products on three rays}\label{sec:airy}
+
+For \(a>0\) set
+\[
+ Y_a(z)=\int_\R\ee^{\ii a(v^3/3-zv)}\dd v,\qquad
+ \AiP(z)=\prod_i Y_{w_i}(z).
+\]
+The first integral is a tempered Fourier transform. Integration by parts
+gives \(Y_a''+a^2zY_a=0\). Multiplying the corresponding distributional
+system by an inverse fundamental matrix gives a constant vector, so
+the solutions extend to entire functions. For \(z>0\) use
+\(\tau=2z^{3/2}/3\).
+
+\begin{lemma}[Three rays]\label{lem:three-rays}
+For each distinct weight \(a\) take the two solutions \(y_{a,\pm}\)
+with expansions
+\[
+ y_{a,\pm}(z)\sim z^{-1/4}\ee^{\pm\ii a\tau}
+                 (1+c_1^\pm/\tau+c_2^\pm/\tau^2+\cdots).
+\]
+Form the \(D\) products with \(k_j\) minus choices among the
+\(n_j\) copies of \(a_j\). Every rational differential operator
+annihilating \(\AiP\) annihilates all these products. They are linearly
+independent over the constants. Even after grouping by frequency
+\(\lambda\), the \(q_\lambda\) formal series at that frequency are
+linearly independent.
+\end{lemma}
+
+\begin{proof}
+\emph{The waves.} Substituting \(y=z^{-1/4}u(\tau)\) gives
+\(u''+(a^2+5/(36\tau^2))u=0\).
+On a sufficiently distant half-line the equation
+\[
+ u(\tau)=\ee^{\ii a\tau}
+ -\int_\tau^\infty\frac{\sin(a(v-\tau))}{a}\frac{5u(v)}{36v^2}\dd v
+\]
+is a contraction on bounded functions. Substitution of the series
+determines each successive coefficient because the term \(\tau^{-j}\)
+after removal of the exponential contributes \(-2\ii aj\) at
+order \(j+1\) in the equation. Truncation through \(j=N\) leaves
+residual \(O(\tau^{-N-2})\). Applying the same integral formula to
+the difference gives \(O(\tau^{-N-1})\) for it and its derivative.
+The equation supplies the higher derivatives. Conjugation gives the
+other wave, independent by the leading Wronskian. The real nonzero
+solution \(Y_a\) uses both waves, since a real solution confined to
+one line would belong to its conjugate too. Nonvanishing follows
+from Fourier injectivity.
+
+\emph{Separating frequencies in an exact identity.}
+In each factor take the state \((y,y'/a)\), and form the tensor product
+of the symmetric powers of degrees \(n_j\). Write its equation as
+\(V'=A(z)V\). Choose the fundamental matrix \(\Phi\) with columns
+the symmetrized wave tensors, normalized so their first entries are
+the scalar products in the statement. Index a row by the counts
+\(b_j\) of differentiated entries. With \(|b|=\sum b_j\),
+\begin{equation}\label{eq:fundamental}
+ \diag_b(z^{-|b|/2})\,\Phi(z)=
+ z^{-n/4}\big(U+O(\tau^{-1})\big)
+ \diag_k(\ee^{\ii\lambda_k\tau}).
+\end{equation}
+The matrix \(U\) is invertible, since it is induced by the two columns
+\((1,\pm\ii)^t\) at each scale. Both \(\Phi\) and its inverse have at
+most polynomial growth on this ray.
+
+For any rational row \(b(z)\), let \(V_b\) be the space of constant
+vectors \(c\) with \(b\Phi c\equiv0\). Write \(c=\sum_\lambda c_\lambda\)
+by frequency. Every coefficient of \(b\Phi c_\lambda\) vanishes
+formally. Indeed the powers of \(\tau\) lie in one translate of
+\(\tfrac13\mathbb Z\) and are bounded above. After division by the
+highest power, average against each conjugate exponential over
+\([L,2L]\) and let \(L\to\infty\). This separates the coefficients.
+Iterate down the powers. Each summand and every fixed derivative
+thus decays faster than any power.
+
+We need an identity, even if there could be errors smaller than all
+powers. Starting at \(b_0=b\), stack the rows \(b_{j+1}=b_j'+b_j A\)
+up to but excluding the first dependent row over \(\C(z)\).
+The resulting matrix \(B\) has a rational right inverse \(B^+\)
+when \(b\ne0\). On a distant half-line \((B\Phi)'=G B\Phi\)
+for a rational matrix \(G\) without poles there. Uniqueness gives
+\(\ker(B(z)\Phi(z))=V_b\) at each such \(z\). Hence
+\[
+ \operatorname{dist}(c_\lambda,V_b)
+ \le \|\Phi^{-1} B^+\|\ \|B\Phi c_\lambda\|\longrightarrow0.
+\]
+The first factor grows at most polynomially. Thus \(V_b\) is invariant
+under all \(\diag_k(\ee^{\ii\lambda_k v})\), \(v\in\R\).
+The zero row has the same property.
+
+\emph{Separating occupations.} Put \(\omega=\ee^{2\pi\ii/3}\).
+If \(y\) solves the scalar equation then so does \(y(\omega z)\).
+On the other two rays \(\omega^j\R_{>0}\), \(j=1,2\), the preceding
+argument applies to the rotated wave bases. The change in the
+differentiated coordinates is a constant diagonal scaling, absorbed
+in the rational row. Analytic continuation gives the same space of
+identities \(V_b\) on all three rays. Thus it is invariant under three
+conjugate one-parameter groups.
+
+On the solution space at a single scale rotation acts in initial
+data by \(\diag(1,\omega)\). Neither wave line is a coordinate axis,
+since a coordinate axis would be fixed by complex conjugation.
+No line occurs in all three rotated pairs. Otherwise its orbit of
+three lines would fit in one pair.
+
+Let \(H\) be the infinitesimal generator for the first ray. It acts
+as the sum of the generators with eigenvalues \(\pm\ii a_j\)
+on the individual slots. Conjugate either other generator by
+\(\exp(vH)\). In the first wave bases its diagonal part stays fixed.
+Its two off-diagonal parts at scale \(a_j\) acquire factors
+\(\exp(\pm2\ii a_j v)\). For each scale and each direction one
+of the two generators has a nonzero entry, since otherwise one
+wave line would occur in all three pairs. The frequencies
+\(\pm2a_j\) are all distinct. Averaging the conjugates against
+the opposite phases isolates the two operators changing a single
+occupation coordinate by one, summed over its identical slots.
+
+Both operators preserve \(V_b\), as does their commutator. At scale
+\(a_j\) the commutator, after normalization, is diagonal with entries
+\(n_j-2k_j\). Polynomial interpolation in these commuting diagonals
+projects onto individual occupations. The two moves have nonzero
+coefficients whenever the destination is in the box. Hence any nonzero
+\(V_b\) contains every coordinate vector.
+
+\emph{Returning to scalar series.}
+The first coordinate row has zero kernel of identities since its scalar
+outputs are nonzero. A differential operator applied to it gives a
+rational row. If it kills \(\AiP\), that row has a nonzero vector
+of identities and so kills all columns. The first \(D\) scalar
+derivative rows form an invertible rational matrix \(O\), for otherwise
+a scalar equation of order less than \(D\) would have \(D\) independent
+solutions at an ordinary point. A formal cancellation at one frequency
+would make \(O\Phi c_\lambda\) rapidly decreasing. Applying \(O^{-1}\)
+contradicts \eqref{eq:fundamental} for \(c_\lambda\ne0\).
+\end{proof}
+
+\section{Putting the mean and radius back}\label{sec:transfer}
+
+In the product integral scale \(v_i=\sqrt z\,y_i\), put \(\rho=z^{3/2}\)
+and remove the factor \(z^{n/2}\). The phase multiplying \(\rho\) is
+\[
+ \sum_i w_i(y_i^3/3-y_i).
+\]
+Its critical points are the sign patterns \(\eps\), with mean
+\(-\lambda\) and critical value \(2\lambda/3\). The local sum at any
+one frequency has a nonzero formal series. To see this, use product
+cutoffs around the signs. For each factor integration by parts away
+from \(y_i=\pm1\) with phase derivative \(w_i(y_i^2-1)\) makes the
+tails rapidly decreasing, also after any fixed number of derivatives.
+The two local series are precisely the two wave contributions by
+uniqueness of the asymptotic coefficients. The sign \(+1\) gives
+the minus wave. Every occupation occurs with a nonzero coefficient
+times \(\prod_j\binom{n_j}{k_j}\), so Lemma~\ref{lem:three-rays} applies.
+
+\begin{proposition}[Transfer of a first surviving term]\label{prop:transfer}
+Fix \(|\lambda|<1\) with \(q_\lambda>0\), and \(s=\sqrt{1-\lambda^2}\).
+If the angular expansion at \(h=h(\lambda)\) first contributes
+\(C\ee^{\ii ht}t^{-\nu-K}\), the scaled product at \(2\lambda/3\)
+first contributes
+\begin{equation}\label{eq:transfer}
+ \ee^{2\ii\rho\lambda/3}\rho^{-n/2-K}
+ \frac{\pi |S^{n-2}|}{\sqrt{\prod_i w_i}}\,
+ s^{n-2}(s^3/3)^{-\nu-K} C .
+\end{equation}
+If the angular series vanishes, so does the product series there.
+\end{proposition}
+
+\begin{proof}
+Write \(y_i=m+RX_i\) with \(R>0\). A smooth cutoff in \((m,R)\)
+near \((-\lambda,s)\), equal to one on a smaller neighborhood,
+selects exactly the same critical points. The difference from the
+sum of product cutoffs is compactly supported away from stationary
+points. Polar coordinates after whitening give the volume element
+and phase
+\[
+ \frac{|S^{n-2}|R^{n-2}}{\sqrt{\prod_i w_i}}\dd m\dd R\dd\mathbb P(X),
+ \qquad
+ \psi=m^3/3-m+mR^2+R^3T/3 .
+\]
+The angular integral is \(\phi(\rho R^3/3)\). Use the expansion
+from Section~\ref{sec:geometry} with \(R\) in this compact positive
+interval. After removing each exponential the remainders are uniform
+with derivatives. For a height \(h'\) the remaining phase is stationary
+only when \(m^2+R^2=1\) and \(2m+Rh'=0\). Shrink the cutoff so only
+\(h'=h\) contributes. At the selected point the Hessian is
+\[
+ \begin{pmatrix}2m&2R\\2R&-2m\end{pmatrix},
+ \qquad \det=-4,\qquad \operatorname{sgn}=0 .
+\]
+The leading multiplier is therefore \(\pi/\rho\). Each further
+stationary phase correction costs at least one additional inverse
+power. Thus if all earlier angular coefficients vanish, only the
+current coefficient enters at this order, with the nonzero multiplier
+in \eqref{eq:transfer}. This proves both statements.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:survival}]
+The nonzero product series forces a nonzero localized Fourier term.
+A smooth compactly supported density would have rapid Fourier decay.
+
+For the bound, let \(O\) be the derivative matrix in the proof of
+Lemma~\ref{lem:three-rays}. In row \(j=0,\ldots,D-1\) and derivative
+column \(b\), its entry has degree at most \((j-|b|)/2\) in \(z\).
+Indeed moving up a derivative costs no \(z\), moving down introduces
+one \(z\), and differentiating a coefficient lowers its degree.
+Consequently \(N=\diag_j(z^{-j/2})O\diag_b(z^{|b|/2})\) is bounded.
+Since \(\sum_b |b|=nD/2\),
+\[
+ \det N=z^{-D(D-1-n)/4}\det O .
+\]
+The nonzero polynomial \(\det O\) is bounded away from zero for
+large positive \(z\). The cofactor formula now bounds
+\(\|N^{-1}\|=O(\rho^{D(D-1-n)/6})\). On a nonzero combination at
+one frequency, the state in \eqref{eq:fundamental} after removal
+of the common power and exponential has nonzero limit. If its
+scalar output starts at delay \(K\), the normalized derivatives
+through order \(D-1\) are all \(O(\rho^{-K})\), since
+\(\partial_z=\sqrt z\,\partial_\tau\).
+Applying \(N^{-1}\) gives the asserted bound. Rescaling the product
+by \(z^{-n/2}\) changes its baseline from \(z^{-n/4}\) to
+\(\rho^{-n/2}\), so \eqref{eq:transfer} gives the same angular delay.
+\end{proof}

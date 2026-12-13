@@ -1,0 +1,164 @@
+\section{Recovering the weights}\label{sec:recovery}
+
+For Theorem~\ref{thm:recovery} we need only one series for each
+sample size. It accounts for the weighted mean. The dependence
+on the individual weights enters separately through power sums.
+
+\subsection{Separating the mean}
+
+Let \(Y_i\) be independent centered normals of variances \(1/w_i\).
+The weighted mean \(B\) is standard normal. In \(Y_i=B+RX_i\)
+the variables \(B,R,X\) are independent and \(R^2\) is chi-square
+with \(n-1\) degrees of freedom. Thus
+\[
+ \sum_i w_iY_i^3=B^3+3BR^2+R^3T .
+\]
+All exponential expectations below denote formal Gaussian moments.
+We never need convergence of the moment generating function of a
+Gaussian cube. Put \(t^2=1/(216x)\), \(\alpha=(n-1)/2\), and
+\[
+ A(u)=\sum_{j\ge0}\frac{(6j-1)!!}{216^j(2j)!}u^j,\qquad
+ G(x)=\E\exp\left(t\sum_i w_iY_i^3\right)
+      =\prod_i A(1/(w_i x)),
+\]
+where \((-1)!!=1\). Expand in the even powers of \(T\).
+The expectation of \(R^{6j}\exp(3tBR^2)\) at fixed \(B\) is
+\(2^{3j}(\alpha)_{3j}(1-6tB)^{-\alpha-3j}\), with rising factorials.
+Consequently
+\begin{equation}\label{eq:columns}
+ G=\sum_{j\ge0} c_j I_j,\qquad
+ c_j=\frac{(\alpha)_{3j}}{27^j(2j)!}m_j,\qquad
+ I_j=x^{-j}\E_B\!\left[\ee^{tB^3}(1-6tB)^{-\alpha-3j}\right].
+\end{equation}
+Each \(I_j\) starts with \(x^{-j}\). Solving one coefficient at a
+time would recompute much of the same information.
+
+\begin{lemma}[A common lowering operator]\label{lem:lowering}
+For \(H=x+\tfrac12 x\partial_x+(2-n)/4\) and \(j\ge1\),
+\((H-j)I_j=I_{j-1}\).
+\end{lemma}
+\begin{proof}
+With \(v=1-6tB\), the expansion defining \(I_j\) is the expansion
+at \(v=1\) of
+\[
+ \sqrt{3x/\pi}\int_{v\sim1}\ee^{-x(v^3-3v+2)}
+              v^{-\alpha}(xv^3)^{-j}\dd v .
+\]
+Use a smooth cutoff supported near 1 and equal to one there.
+The substitution \(v=1+u/\sqrt{6x}\) recovers \eqref{eq:columns}
+by symmetry of the Gaussian. Taylor remainders under this substitution
+are controlled by a polynomial times \(\ee^{-c u^2}\) for some \(c>0\):
+the phase is \((v-1)^2(v+2)\), and every fixed number of derivatives
+in \(x^{-1/2}\) costs only polynomial factors. Cutoff derivatives are
+exponentially small. Thus differentiation and integration by parts
+are valid coefficientwise.
+
+Write \(\langle f\rangle\) for this expression with the extra factor
+\(f(v)\). Integration of the derivative of the integrand times \(v\)
+gives
+\[
+ 3x\langle v^3-v\rangle=(1-\alpha-3j)\langle1\rangle.
+\]
+Applying \(H-j\) under the integral and subtracting
+\(I_{j-1}=\langle xv^3\rangle\) leaves
+\(\langle-3x(v^3-v)/2+(3-n)/4-3j/2\rangle=0\).
+\end{proof}
+
+Define the triangular map on series at infinity by
+\[
+ {\cal T}(x^{-k})=\prod_{i=1}^k(z+i/2+(n-2)/4)^{-1}.
+\]
+For \(k\ge1\), \({\cal T}H(x^{-k})=z{\cal T}(x^{-k})\).
+This identity is needed only on strictly negative powers.
+Apply it to the columns \(I_j\), \(j\ge1\), and telescope:
+\begin{equation}\label{eq:factorial}
+ \frac{{\cal T}G}{{\cal T} I_0}
+ =\sum_{j\ge0}\frac{c_j}{(z-1)\cdots(z-j)} .
+\end{equation}
+Empty products equal one. Both changes of basis preserve the first
+\(M+1\) coefficients independently of later ones.
+
+\subsection{Cost in either direction}
+
+We count exact field operations in characteristic zero. Assume
+\(\mathsf M(k)/k\) nondecreasing and \(\mathsf M(2k)=O(\mathsf M(k))\).
+Balanced product trees cost \(O(\mathsf M(k)\log(2k))\) on \(k\)
+linear factors. Series inversion uses Newton doubling
+\(g\mapsto g(2-fg)\), logarithms use the integral of \(f'/f\), and
+exponentials use \(g\mapsto g(1+f-\log g)\) for \(f(0)=0\).
+Each doubles precision at multiplication cost. These bounds concern
+arithmetic. Coefficient sizes and numerical conditioning enter
+separately.
+
+\paragraph{Raw moments.}
+Form \(Q(u)=\prod_i(1-u/w_i)\) and write \(q_j^*=\sum_i w_i^{-j}\).
+Then
+\[
+ -uQ'/Q=\sum_{j\ge1}q_j^*u^j,\qquad
+ [x^{-j}]\log G=q_j^*[u^j]\log A \quad(j\ge1).
+\]
+Thus one product tree, followed by series arithmetic through degree
+\(M\), computes \(G\). Consecutive coefficients of \(A\) have a
+constant-cost ratio.
+
+\paragraph{The universal column.}
+Solve \(y=(v-1)\sqrt{(v+2)/3}\) near \(v(0)=1\), with positive
+square root there. The derivative at 1 is one. Newton doubling
+for this equation uses ordinary series arithmetic by the displayed
+formula. Now \(v^3-3v+2=3y^2\). Gaussian integration gives
+\[
+ [x^{-k}]I_0=\frac{(2k-1)!!}{6^k}
+               [y^{2k}]v(y)^{-\alpha}v'(y).
+\]
+Compute \(v\) through degree \(2M+1\) and use logarithm and exponential
+for its power. This costs \(O(\mathsf M(M))\).
+
+\paragraph{The two conversions.}
+For either shift list \(b_i=i/2+(n-2)/4\) or \(b_i=-i\), set \(v=1/z\).
+The required conversion is
+\[
+ (s_0,\ldots,s_M)\longmapsto
+ \sum_{j=0}^M s_j v^j\Big/\prod_{i=1}^j(1+b_i v)
+                   \pmod{v^{M+1}} .
+\]
+This is Newton basis conversion in reversed coordinates
+\cite[\S3.1]{BS}. Clear the full denominator to get a polynomial
+\(P\) of degree at most \(M\). Split after \(h\) coefficients:
+\[
+ P=P_L Q_R+v^h P_R,\qquad Q_R=\prod_{i=h}^M(1+b_i v).
+\]
+The left coefficients use shifts through \(h-1\), and the right
+ones start at \(s_h\) with shifts from \(h+1\). To invert, recover
+\(P_L=P/Q_R\bmod v^h\), then subtract and divide by \(v^h\).
+Balanced recursion costs \(O(\mathsf M(M)\log(2M))\) either way.
+Apply the first conversion to \(G,I_0\), divide, invert the second,
+and rescale by \eqref{eq:columns}. This gives the forward bound.
+
+\paragraph{The inverse.}
+Reverse these steps with \(M=n-1\). To recover \(q_j^*\) from
+\(\log G\), we must know that \([u^j]\log A\ne0\).
+Give each of \(2j\) labelled vertices three distinct half-edges.
+There are \((6j-1)!!\) pairings. Every component has even order.
+Summing over partitions into connected components gives the
+exponential of the connected series, with the weight \(216^{-j}\)
+multiplicative over components. Hence \([u^j]\log A\) is the number
+of connected pairings divided by \(216^j(2j)!\). A cycle through
+the vertices and a matching of the remaining half-edges supply one
+such pairing, using two parallel edges for a two-vertex cycle.
+
+Compute \(Q(u)=\exp(-\sum_{j\ge1} q_j^*u^j/j)\) through degree
+\(n-1\). The reciprocal weights have elementary symmetric functions
+satisfying \(e_{n-1}=e_n\sum_i w_i=e_n\). Thus the last coefficient
+is the negative of the preceding one. Dividing by that last coefficient
+gives the desired monic polynomial, completing the proof of
+Theorem~\ref{thm:recovery}.
+
+The count of moments is sharp even among continuous real measurements
+on an open chamber of strictly ordered weights. That chamber has
+dimension \(n-1\). A continuous injection into fewer coordinates,
+padded by zeros, would contradict invariance of domain.
+Recovery preserves multiplicities as polynomial factors. It leaves
+open how accurately one can separate nearby weights from noisy moments.
+On the analytic side a different question remains. For two
+occupations an odd polynomial coefficient detects the exact delay.
+What bound replaces \(N-3\) when three or more occupations meet?

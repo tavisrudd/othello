@@ -1,0 +1,223 @@
+\section{What every equation must remember}\label{sec:lower}
+
+The singularities alone count distinct heights. To count the different
+occupations at a shared height we need to transport a differential
+equation to the product before taking its highest terms.
+
+\subsection{An exact transform}
+
+Put \(\beta=(n-3)/2\) and \(C(u)=\mathbf1_{u>0}\,u^\beta
+\phi(u^{3/2}/3)\). In the unscaled product integral separate the
+mean \(m\) and put \(u=R^2\). Then
+\begin{equation}\label{eq:exact}
+ \AiP(z)=\frac{|S^{n-2}|}{2\sqrt{\prod_i w_i}}
+ \int_\R\ee^{\ii(m^3/3-zm)}
+       \int_\R\ee^{\ii mu}C(u)\dd u\dd m .
+\end{equation}
+Here both transforms act on tempered distributions. Indeed, insert
+\(\exp(-\delta\sum_i w_i v_i^2)\), \(\delta>0\), on the product side.
+On the right this inserts \(\ee^{-\delta m^2}\) and
+\(\ee^{-\delta u}\) on the positive half-line. The damped \(C\)
+converge with a common polynomial bound. Multiplication of a Schwartz
+test function by \(\exp(\ii m^3/3-\delta m^2)\) converges in every
+Schwartz seminorm by uniform polynomial derivative bounds. Fourier
+continuity gives convergence of the right side. On the left the scalar
+integrals converge locally smoothly. For bounded \(z\), integrate by
+parts on the tails using the derivative \(a(v^2-z)\). Derivatives of
+order \(j\) of the damping there are uniformly \(O(|v|^{-j})\),
+so enough integrations suffice after any fixed number of \(z\)
+derivatives. The limits agree on compact tests.
+
+Integration by parts in \(u\) and \(m\) in \eqref{eq:exact} gives
+the operator substitutions
+\begin{equation}\label{eq:weyl}
+ \partial_u\longmapsto\partial_z,\qquad
+ u\longmapsto z+\partial_z^2 .
+\end{equation}
+In particular the two substituted operators have commutator one
+in the indicated order. An equation in \(u\) and \(u\partial_u\)
+with polynomial coefficients that holds for \(C\) on \(u>0\)
+holds across zero. Near the origin \(C\) is \(u_+^\beta\) times
+a convergent series in \(u^3\). The Euler operator multiplies each
+term by its exponent, even for the step function at \(\beta=0\).
+This is where we check that the transform gains no point source.
+
+\subsection{Multiplicity at a frequency}
+
+Give \(z\) weight two and \(\partial_z\) weight one. Commuting them
+lowers weight by three in the correction term. For a nonzero operator
+with polynomial coefficients let \(\sigma(z,\xi)\) denote the
+highest-weight part in commuting variables.
+
+\begin{lemma}\label{lem:symbol}
+If every term has the same weight modulo three and the operator
+annihilates \(\AiP\), then \(\sigma(1,\xi)\) vanishes at \(\ii\lambda\)
+to order at least \(q_\lambda\).
+\end{lemma}
+\begin{proof}
+Divide on the left by \(z^{W/2}\) for top weight \(W\), and use
+\(\partial_z=\sqrt z\,\partial_\tau\). The resulting polynomial in
+\(\partial_\tau\) has coefficients polynomial in \(\tau^{-1}\)
+and constant part \(\sigma(1,\partial_\tau)\). Each differentiation
+of a prefactor in place of a derivative on the function costs a
+factor \(z^{-3/2}\). Distinct highest monomials give distinct
+powers of \(\xi\) at \(z=1\).
+
+By Lemma~\ref{lem:three-rays} the equation holds on every product.
+Remove \(\ee^{\ii\lambda\tau}\) and eliminate leading coefficients
+in the \(q_\lambda\) independent series at this frequency. This gives
+\(q_\lambda\) distinct leading exponents. If the root multiplicity
+is \(s\), the shifted operator
+\(\sum b_{lj}\tau^{-l}\partial_\tau^j\) has \(b_{0s}\ne0\).
+Let \(h\) be the least \(l+j\) with \(b_{lj}\ne0\). Each leading
+exponent must be a root of
+\[
+ \sum_{l+j=h} b_{lj}\fall{x}{j},
+ \qquad \fall{x}{j}=x(x-1)\cdots(x-j+1).
+\]
+Distinct falling factorials are independent, so this is a nonzero
+polynomial of degree at most \(h\le s\).
+\end{proof}
+
+\paragraph{Differential order.}
+Clear a putative order \(a\) equation for \(\phi\) and rewrite it
+in \(t\) and \(t\partial_t\), multiplying by a power of \(t\) if
+necessary. Since \(\phi\) is even, its even and odd coefficient parts
+separately annihilate it. Removing a factor \(t\) from the odd part
+if used, take one nonzero relation
+\(\sum c_{jl}t^{2j}(t\partial_t)^l\), \(l\le a\).
+For \(C\) substitute \(t^2=u^3/9\) and
+\(t\partial_t=(2/3)(u\partial_u-\beta)\).
+Apply \eqref{eq:weyl}. For \(L=\max\{2j+l:c_{jl}\ne0\}\) the
+weight \(3L\) part at \(z=1\) is
+\[
+ \frac{(1+\xi^2)^{3L/2}}{3^L}
+ \sum_{2j+l=L} c_{jl}
+     \left(\frac{2\xi}{\sqrt{1+\xi^2}}\right)^l .
+\]
+Along the open segment \(\xi=\ii\lambda,\ |\lambda|<1\), take
+the positive square root. The sum is a nonzero polynomial of degree
+at most \(a\) in the displayed argument, since \(l\) determines
+\(j\). The argument is locally invertible and takes distinct values
+\(\ii h(\lambda)\). Lemma~\ref{lem:symbol} requires at least
+\(\sum_{|\lambda|<1}q_\lambda=D-2\) roots counted with multiplicity,
+including the balanced frequency.
+
+\paragraph{No exceptional moment indices.}
+An eventual recurrence \eqref{eq:recurrence} holds for every \(l\ge0\)
+with exactly the same polynomials. Indeed, let \(\mu\) be the law of
+\(T^2\), a compactly supported measure without an atom at zero.
+On an interval containing its support and zero set
+\[
+ \mathcal L(f)=\sum_j\int x^j P_j(x\partial_x)f(x)\dd\mu(x).
+\]
+This continuous functional on \(C^d\) kills all multiples of \(x^M\)
+by polynomials for some \(M\). Approximate the highest derivative
+uniformly by polynomials and integrate back with matching endpoint
+jets. Thus \(\mathcal L\) kills \(x^M\) times any smooth function,
+including every smooth function vanishing near zero. For a compact
+smooth cutoff \(\chi\) equal to one near zero,
+\(\mathcal L(f)=\mathcal L(\chi(x/\eps)f)\).
+Euler derivatives through order \(d\) of the product stay bounded
+independently of \(\eps\) on a shrinking support. The absence of an
+atom gives zero in the limit. Take \(f=x^l\).
+
+\paragraph{Width and sparsity.}
+Put \(\Theta=(u\partial_u-\beta)/3\). The series
+\[
+ C(u)=u_+^\beta\sum_{l\ge0}
+          \frac{(-1)^l m_l}{9^l(2l)!}u^{3l}
+\]
+is annihilated by
+\[
+ \sum_{j=0}^b u^{3(b-j)}P_j(\Theta-j)(-9)^j\fall{2\Theta}{2j}.
+\]
+The coefficient at index \(l+b\) gives the recurrence with a common
+factor. Lower indices vanish by the falling factorials. Transport
+by \eqref{eq:weyl}. With \(B=z+\xi^2\) the part of weight \(6b+3d\)
+is
+\[
+ (B\xi/3)^d B^{3b}\,p(-4\xi^2/B).
+\]
+It is nonzero since the argument of \(p\) varies. At \(z=1\) and
+\(\xi=\ii\lambda\), \(0<\lambda<1\), the argument has nonzero
+derivative and equals \(h(\lambda)^2\).
+Lemma~\ref{lem:symbol} gives \eqref{eq:roots}. The total root
+multiplicity there is \(r\) by complementation, so \(b\ge r\).
+At zero we get \(d+2\operatorname{ord}_0 p\ge q_0\). If \(b=r\)
+all roots of \(p\) are already accounted for, giving \(d\ge q_0\).
+A nonzero real or imaginary part of \(p\) has the same required
+positive roots. Descartes' rule gives at least \(r+1\) nonzero
+terms in that part and hence in \(p\).
+
+\section{Attaining the bounds on the sphere}\label{sec:upper}
+
+We now construct equations on the real sphere. One reduction uses
+the two centering identities. A second reduction removes balanced
+occupations before advancing the moment index.
+
+For a labelled subset \(A\) put \(X_A=\prod_{i\in A}X_i\),
+\(p_A=\sum_{i\in A}w_i\) and \(f_A=\E(X_A\ee^{\ii tT})\). Define
+\[
+ (Jf)_A=\sum_i w_i f_{A\triangle\{i\}},\qquad
+ (Lf)_A=\sum_{i\in A}w_i\sum_{j\in A\setminus\{i\}}
+                  f_{A\setminus\{i,j\}} .
+\]
+All rows are invariant under within-group permutations, giving
+\(D\) coordinates. For \(A\ne\varnothing\),
+\begin{equation}\label{eq:subset}
+ p_A(3t\partial_t+n+|A|-3)f_A=-3\ii t(Jf)_A-(Lf)_A .
+\end{equation}
+Indeed, the spherical gradient and Laplacian give
+\[
+ \Delta X_i=-(n-2)X_i,\quad
+ \nabla X_i\cdot\nabla X_j=\delta_{ij}/w_i-1-X_iX_j,\quad
+ \nabla T\cdot\nabla X_i=3(X_i^2-1-X_iT).
+\]
+These follow by projecting away the mean and radial directions.
+Integrate the divergence of
+\(X_{A\setminus\{i\}}\ee^{\ii tT}\nabla X_i\),
+multiply by \(w_i\) and sum over \(i\in A\).
+The squared entries disappear since multiplying the centering
+constraint by \(X_A\) gives
+\(\sum_{i\in A}w_i X_i^2 X_{A\setminus\{i\}}
+=-\sum_{i\notin A} w_i X_{A\cup\{i\}}\).
+
+Centering and the sum of the singleton equations give
+\begin{equation}\label{eq:constraints}
+ \sum_i w_i f_{\{i\}}=0,\qquad
+ f_\varnothing+\sum_i\sum_{j\ne i}w_j f_{\{i,j\}}=0 .
+\end{equation}
+Eliminate one singleton coordinate and the empty coordinate.
+The remaining equations \eqref{eq:subset} form a rational system
+of size \(D-2\). Expressing \(\phi=f_\varnothing\) and its first
+\(D-2\) derivatives as rows on that system gives a dependence.
+This attains the differential order.
+
+For the moment calculation let \(g_A(k)=\E(X_A T^k)\).
+Equating coefficients of \((\ii t)^k/k!\) replaces the left operator
+in \eqref{eq:subset} by \(p_A(3k+n+|A|-3)\) and the right side by
+\(-3k(Jg(k-1))_A-(Lg(k))_A\) for \(k\ge1\).
+The only nonzero rows have \(|A|\equiv k\bmod 2\).
+The operator \(J\) exchanges parities and is self-adjoint for
+counting measure on labelled subsets. Its eigenvectors on that space
+are \(A\mapsto(-1)^{|A\cap S|}\) for all subsets \(S\), with
+eigenvalues \(1-2p_S\). Summing the characters over each orbit
+of \(S\) gives a basis on invariant rows. Thus the kernel has
+dimension \(q_0\), and each parity block has rank \((D-q_0)/2\)
+since the two blocks are adjoints.
+
+For even \(k\ge2\) store only \(v=Jg(k-1)\). Its empty row is
+zero by \eqref{eq:constraints}, and the empty row is a nonzero
+functional on the image of the odd block. This leaves dimension \(r\).
+Temporarily prescribe \(g_\varnothing(k)=s\). Equation~\eqref{eq:subset}
+in increasing subset size gives all even rows from \(v,s\).
+Each pair has coefficient \(-1/(3k+n-1)\) on \(s\). Hence the second
+constraint in \eqref{eq:constraints} has coefficient
+\(1-(n-1)/(3k+n-1)>0\) on \(s\) and determines it.
+Compute the odd rows at \(k+1\) in increasing size and apply \(J\)
+again. The outputs and transitions are rational in \(k\).
+Any \(r+1\) consecutive outputs are dependent rows on this
+\(r\)-dimensional state. Clearing denominators and shifting to the first
+nonzero index gives width at most \(r\). Together with the lower
+bounds this proves Theorem~\ref{thm:minima}.
