@@ -1,0 +1,142 @@
+#+title: C1494 · Six memories and one late token
+#+date: 2026-12-13
+
+* Exact finite game
+:PROPERTIES:
+:ID: org:01a26eb6-f5e2-7434-b733-9bfc55b364b9
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+A weighted attention head has scalar keys and a query
+$-\log2\le u\le\log2$. Write $e_0,e_1,e_2$ for the coordinate
+vectors in three dimensions. All values below lie in the affine
+plane with coordinate sum $1/3$. Use Euclidean output error.
+The plane is isometric to two dimensions. All pairwise value
+distances within an input are at most $\sqrt8/3<1$.
+
+The common prefix has a token at each of the keys $-1,+1$ for
+each label $e_i/3$, with unit masses. The seventh token has key
+zero and mass 18. Its value is one of the three cyclic permutations
+of $(2,-1,0)/3$. Choose a positive reweighting of original tokens,
+allowing zero for omissions, before seeing u. Require error at most
+$1/240$ simultaneously on the whole query interval. The three
+possible endings and the entire prefix can be known in advance.
+
+- Given the ending, exactly five tokens are necessary and sufficient.
+- If prefix eviction is irreversible and the ending is still unknown,
+  six slots are necessary and sufficient for a deterministic guarantee.
+- A randomized policy with at most five slots can guarantee success
+  probability exactly $2/3$ against any fixed ending, but no more.
+  With four slots success is impossible even for a known ending.
+
+A slot means a retained original token after processing the arrival.
+The policy can inspect an incoming token before deleting others.
+The ending may be read before the final choice. We charge neither a
+transient input register nor auxiliary arithmetic. No deleted prefix
+token can contribute to the final answer. The proof below allows any
+auxiliary information. No claim about general encodings is needed.
+
+* Five always suffice after the ending
+:PROPERTIES:
+:ID: org:01a26eb6-f5e2-7434-b733-9bfbfb0d6939
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+Multiply outputs by three for the proof, so the error allowance is
+$1/80$. Relabel cyclically to make the last token $c=(2,-1,0)$.
+Set $t=e^u+e^{-u}$, so $2\le t\le5/2$. The target is
+\[
+ A(t)=\frac{(36+t,-18+t,t)}{18+3t}.
+\]
+Keep both signs for each of two labels. Their masses per sign and
+the mass at the final token are
+\[
+\begin{array}{c|rrrr}
+ &e_0&e_1&e_2&c\\
+ \text{omit 0}&0&6&4&77\\
+ \text{omit 1}&6&0&2&31 .
+\end{array}
+\]
+In the first case the answer is $(154,-77+6t,4t)/(77+10t)$.
+In the second it is $(62+6t,-31,2t)/(31+8t)$. Subtracting the
+target gives, respectively,
+\[
+ \frac{t(5-2t)(5,-4,-1)}{(18+3t)(77+10t)},\qquad
+ \frac{-t(5-2t)(5,-4,-1)}{(18+3t)(31+8t)}.
+\]
+The scalar numerator is between zero and two. Both norms are at
+most $2\sqrt{42}/(24\cdot47)<1/80$. In fact equality with the
+target holds at both outer queries. Thus either of two whole labels
+can be dropped, even though the allowable one depends on the ending.
+
+* Four cannot work even at three queries
+:PROPERTIES:
+:ID: org:01a26eb6-f5e2-7434-b733-9bfa325fd35e
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+Let S be any proposed summary in the unscaled coordinates, with
+weights normalized at query zero. At zero the target's first
+coordinate is $19/12$. Only c has first coordinate above one.
+If w is its summary weight, then $1+w\ge19/12-1/80$, hence
+$w>1/2$. In particular the last token is compulsory.
+
+Write $Z_+$ and $Z_-$ for the two summary normalizers at
+$u=\log2$ and $u=-\log2$. Both are in
+$[w+(1-w)/2,w+2(1-w)]\subset(3/4,3/2)$. A nonnegative linear
+test of the token values that is supported on just one sign of
+key, and vanishes at c, has output ratio greater than two between
+the larger and smaller endpoint readings, provided it is nonzero.
+Indeed the numerator ratio is four and the denominator ratio is
+less than two. Here nonnegativity is needed only on these four
+types of values.
+
+Take the two tests
+\[
+       f(x)=x_2,\qquad g(x)=x_0+2x_1 .
+\]
+They vanish at c. On the prefix f is supported on label 2 and g
+on labels 0 and 1. The target at either endpoint has
+$f=5/51$ and $g=15/51$. The allowed errors are $1/80$ and
+$\sqrt5/80$, respectively. Each is less than one third of its
+positive target. Thus neither test can be zero or have endpoint
+ratio as large as two. Each needs a positive-weight prefix token
+of both key signs. Their prefix supports are disjoint. Together
+with c this proves the five-token lower bound. In particular both
+tokens of label 2 are compulsory.
+
+* The adversary chooses a missing label
+:PROPERTIES:
+:ID: org:01a26eb6-f5e2-7434-b733-9bf969bf3109
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+Before the last arrival every eviction removes a sign of some
+label. One cyclic ending makes that label the compulsory one.
+Thus a deterministic policy needs all six prefix tokens. It can
+then choose either row of the table when the last token arrives.
+For a randomized policy fix its randomness. At most two endings
+can succeed after any eviction. Averaging over randomness, the three
+success probabilities sum to at most two, so some fixed ending
+has success probability at most $2/3$.
+
+Conversely drop both signs of a uniformly chosen label from
+the prefix. At the last arrival the discarded label occupies one
+of the two optional positions with probability $2/3$. Apply its
+table row. This uses at most four prefix slots if the random label
+is chosen from the beginning and five slots in the final output.
+This proves the exact tradeoff.
+
+* Mystery ledger · ej + tt
+:PROPERTIES:
+:ID: org:01a26eb6-f5e2-7434-b733-9bf8d1a8a073
+:ADDED: [2026-12-13 Sun 02:23]
+:END:
+
+The full query guarantee follows from the single factor $t(5-2t)$.
+The obstruction needs only three queries and two scalar tests.
+There are two different successful reweightings for each ending,
+so demanding exact agreement with one reference summary would
+incorrectly reject the other. A random choice can hedge the ending
+only up to the proved probability. The game is an exact synthetic
+instance. The [[file:2026-12-13-eviction.org][asymptotic theorem]] has separate quantifiers.
