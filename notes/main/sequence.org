@@ -2,6 +2,9 @@
 
 * First release priority · Ergodis, the algorithms and their mathematics
 
+13 December · [[file:../C1480/2026-12-13-export.org][Four verified local v0.1.0 exports]] and the updated
+portfolio are ready for Tavis. Publication remains separate.
+
 Start with [[file:../C1480/2026-12-13-morning.org][the 13 December morning handoff]]. It separates the four
 private manuscripts from the remaining proof and charter decisions.
 

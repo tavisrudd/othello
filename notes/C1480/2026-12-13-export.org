@@ -76,3 +76,116 @@ access to the rest of the chapter. Do not infer full proof access.
 - Eight plates plus cover. The [[file:../C1478/2026-12-12-brief.org::376][independent reader's two corrections]]
   are part of the private baseline. The intended public endpoint
   returned 404 at the initial check.
+
+* Final presentation and public destinations
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a106b77c3ec
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+- [X] =skewness-k3-five= at 6472a0be8. The guide preserves the
+  reviewed plate bodies. Verified labels, links, all colour and
+  grayscale pages, both browser widths and both disclosure states.
+  The arithmetic replay passes in the source and in the mirror.
+- [X] [[file:phasor-guide-export.org][Fresh readings of the two phasor guides]]. Both accepted.
+  Plate 2 of =phasor-moments= already specified integer scores.
+  At ebf66f3ec plates 5 and 6 make the hypotheses, outputs,
+  arithmetic model and location of the precision proof explicit.
+  Rechecked the build, visuals and navigation. The other five
+  pages are unchanged. Keep the accepted recurrence example.
+- [X] [[file:sphere-guide-export.org][Fresh reading of the weighted guide]]. Accepted. Preserve
+  the current presentation. The manuscript and README clarify
+  that the arbitrary odd delays concern varying n. For the precise
+  coefficient field of the differential equation see the manuscript.
+- [X] All four GitHub destinations returned 200 on a second check
+  at 07:08 Vancouver. Both initially unavailable repositories now
+  resolve under the intended names. This establishes the landing
+  pages only. No remote contents or releases have been published
+  by this session.
+
+* Local verification
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a0f57e7a11b
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+For each alias use the source and tag below. Ran the guarded
+=export-paper-repos.py= plan, audit, materialize and verify sequence
+under =papers/scripts/= from the recorded committed source. Zero
+private-reference findings. Checked the public allowlist and all
+tracked manifest inputs. Compared disclosure.tex with =skewness-k3=
+byte for byte and both forms with the standard README disclosure
+of =sym5-griffiths-density= word for word. Checked README mathematics
+and process language. All four reviewed main PDFs are unchanged.
+
+Ran =make check= in each authoritative root and standalone tree,
+plus =make -C visual_proof check= for each phasor root on both
+sides. The other two root checks include the guide. Each mirror
+contains exactly the allowlisted source files plus the generated
+ignore file, provenance and export manifest. Checked all source
+bytes, the exporter digest, clean status, SSH-form origin and
+the direct commit target of the unsigned local tag. No SSH session.
+The pinned TeX Live environment still works. Nix warns of a future
+package deprecation.
+
+Portfolio source 115c198c1 and local =math-papers-summary= 1eccb11
+agree byte for byte outside Git. The catalogue, abstracts, map and
+guide index pass =python3 papers/scripts/check_summary.py= with
+57 manuscripts, 53 paper repositories and eight areas. Inspected
+the rendered Mermaid diagram. The separate C1470 atlas retains its
+own seven-region organization.
+** phasor-moments
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a0e9c0ac43a
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+- [X] Source =ebf66f3ecc596eb31bf650ceddd3c13a865ea22b= · [[file:~/src/math-papers/phasor-moments/README.md][local standalone README]]
+  · [[file:~/src/math-papers/phasor-moments/main.pdf][manuscript]] · [[file:~/src/math-papers/phasor-moments/visual_proof/agreement.pdf][visual guide]].
+- [X] Lightweight =v0.1.0= at =579e74edc7f23ec215760c54d926887e423e2c14=.
+  22 tracked files. Exported-content SHA-256
+  =7afa6a402d9a6177b67d88d4077f81503dc700c08b6fa72e007283967da42b1b=.
+- Manuscript SHA-256 =2fff39a1d39db9f9de6aff395d91190be71e831295aefdb58b84124076dc7b6d=.
+- Guide SHA-256 =0d30359d2db78d8db6eb624e32288297a1cc39457c847c2d1a503067e55a152c=.
+
+** phasor-recurrences
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a0d5501eca3
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+- [X] Source =bee75996d7e85cbcc6a08d00689221184a058f3b= · [[file:~/src/math-papers/phasor-recurrences/README.md][local standalone README]]
+  · [[file:~/src/math-papers/phasor-recurrences/main.pdf][manuscript]] · [[file:~/src/math-papers/phasor-recurrences/visual_proof/phasor-width.pdf][visual guide]].
+- [X] Lightweight =v0.1.0= at =754ac1766d58bed8f6248f0531c92a36cc69d5c8=.
+  23 tracked files. Exported-content SHA-256
+  =a64432a9dbbf05f9570195dd6700118a3631183839082a78c9d74cd4fd3a86fd=.
+- Manuscript SHA-256 =e220e7aadc541c303161bdcb891b6a87d2b62ec01c0db6f2e87f2b1506e48ef9=.
+- Guide SHA-256 =cbd43affa38f285bab6c74d01aefa254032712404de533005a3c78288b343b03=.
+
+** weighted-sphere-moments
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a0cc0c166e1
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+- [X] Source =583760c3397a71b7267ba26f799da1e7c41cd7d5= · [[file:~/src/math-papers/weighted-sphere-moments/README.md][local standalone README]]
+  · [[file:~/src/math-papers/weighted-sphere-moments/main.pdf][manuscript]] · [[file:~/src/math-papers/weighted-sphere-moments/visual_proof/survival.pdf][visual guide]].
+- [X] Lightweight =v0.1.0= at =339fa3182c59104242a9de6a9a6a78bcc0f0f318=.
+  26 tracked files. Exported-content SHA-256
+  =9733b4b3fa2b695b09bb41ee95e7f95fd8babb51a8a35fefe137b503352c23f6=.
+- Manuscript SHA-256 =b99085be5f4f2da1912fc5f60b42bf8e5f784b1d5aee5e5d8d5ef885853ee6a4=.
+- Guide SHA-256 =d7742140f693c71c3ca9584c98ba7ee3e1689184d902de6c9248b95b54c02d6c=.
+
+** skewness-k3-five
+:PROPERTIES:
+:ID: org:01a26fbc-52f7-7712-a854-9a0b40b0162d
+:ADDED: [2026-12-13 Sun 07:09]
+:END:
+
+- [X] Source =bee75996d7e85cbcc6a08d00689221184a058f3b= · [[file:~/src/math-papers/skewness-k3-five/README.md][local standalone README]]
+  · [[file:~/src/math-papers/skewness-k3-five/main.pdf][manuscript]] · [[file:~/src/math-papers/skewness-k3-five/visual_proof/five.pdf][visual guide]].
+- [X] Lightweight =v0.1.0= at =5e3a7d385a61c7bf8b0cf3e75562b6d9dd2f0999=.
+  33 tracked files. Exported-content SHA-256
+  =b3a71daa1d4c67c4a8760a19f061276d1b569bcab1f7aada7a409e129f05ef96=.
+- Manuscript SHA-256 =eaf8bf164ac40ba4278e8e0c37b0076b54a286ee75ca1261268aeba811eb4469=.
+- Guide SHA-256 =0c2cc9b71a30f139d87d6f63f3aff96c608bd88b25e0f5625b4925bf7b593fdd=.

@@ -7,6 +7,10 @@
 :ADDED: [2026-12-13 Sun 03:57]
 :END:
 
+Update at 07:09 · See [[file:2026-12-13-export.org][local exports and checks]] for the four
+paper repositories, visual companions, local tags and updated
+portfolio. This supersedes the local packaging steps below.
+
 The release objective covers all held algorithms, including statistics,
 with the next Ergodis release. This is the proposed reading and
 announcement order. Tavis decides scope, release dates and public
