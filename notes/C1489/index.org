@@ -80,6 +80,7 @@ multiplicity information can be extracted before assigning lengths.
 :ADDED: [2026-12-13 Sun 02:14]
 :END:
 [[file:README.md][Navigation]] · [[file:visual_proof/loops.pdf][Eight plates]] ·
-[[file:guide.org][Scope, mathematical checks, visual ledger and pending review]].
-Frozen at bfceabda5 for an independent retelling. The proposed alias
+[[file:guide.org][Scope, mathematical checks, visual ledger and review]].
+[[file:fable-guide.org][Fable’s independent retelling]] at bfceabda5 accepted the guide.
+[[file:guide.org::*Retelling and final private checks][All four clarifications verified]]. The proposed alias
 and manuscript remain unapproved. No publication or Ergodis change.
