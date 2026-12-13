@@ -13,6 +13,7 @@
 - [2026-11-27 Fri 10:19] [[file:../C1249/index.org][C1249]] — Rewrote papers/summary/README.md (13.8k->2.9k words), split ABSTRACTS.md, added Mermaid map + 4 visually verified SVGs, removed unused telemetry charts (auth 2b9dc790b; mirror 971ed32 + a020e61)
 - [2026-12-03 Thu 11:30] [[file:../C1312/index.org][C1312]] — Documented public Lean artifact practices and a one-theorem comparator pilot.
 - [2026-12-12 Sat 20:23] [[file:../C1471/index.org][C1471]] — Removed all 16 startup folding directives at d1060d619. Workspace instructions updated at a02eef5b1. No remaining Org startup controls.
+- [2026-12-13 Sun 00:51] [[file:../C1484/index.org][C1484]] — Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

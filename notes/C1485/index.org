@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1485
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release inventory and C1445 Packet IV. Develop the AI and algorithms paper candidates in EV order, rigorous proofs and applied visual examples.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 00:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 00:51]
+  Note: Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Own notes/C1485/ for private proof work, example, review and calibrated
 editorial brief. Keep the paper alias and scope provisional until Tavis
 approves the charter. No Ergodis code, demos, export or priority claims.
 
-* TODO Develop the fixed-total sampler, exact draw costs and covariance proof for Ergodis C1675
+* DONE Develop the fixed-total sampler, exact draw costs and covariance proof for Ergodis C1675
 :PROPERTIES:
 :ID: org:01a26e3b-11ee-7439-881d-6848bebe4f63
 :ADDED: [2026-12-13 Sun 00:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 00:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Prove the adaptive tree algorithm including zeros, prefix cost, bit

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1484
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 launch, Ergodis C1648 and C1479 case 2. Tavis requests statistics, proofs first, visual guides and private editorial preparation.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-12 Sat 23:55]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 00:51]
+  Note: Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -42,10 +46,15 @@ a calibrated brief, author scope decision and a mathematical result
 worth a paper before moving to papers/. No performance or priority
 claims from a count of states.
 
-* TODO Verify paired randomization bounds and prepare the statistical decision paper and demo
+* DONE Verify paired randomization bounds and prepare the statistical decision paper and demo
 :PROPERTIES:
 :ID: org:01a26e2e-ef96-761b-ba4f-8bbe668f6208
 :ADDED: [2026-12-12 Sat 23:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 00:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 1. Check the conditional tail proof, including ties, finite lattice

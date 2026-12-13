@@ -145,7 +145,14 @@ PDF SHA-256 =8507ed75c8b95b627293ed5110faea8e2ec05caca4299df295fe105ed3db6154=.
   seven corresponding images in order, and both directions of every
   jump with the accordion initially closed and initially open. This
   checks browser navigation locally. No public destination exists.
-- Pending independent guide-only retelling, especially the uniform
-  signal argument on plate 3 and the testing calculation on plate 6.
-  The working title and proof references remain provisional. No
-  manuscript, deployment, export or publication is implied.
+- Independent guide-only read by Fable at 3f92ee1c4. Accept. The
+  reader recovered the finite-grid theorem and the role of the uniform
+  argument in A–B, including the normalized limit −q⁴/24, the four
+  detecting sites and the six-node triangular array. Plate 6 gave
+  the projection formula Φ(−√R‖a−b‖₂/(2σ)), five averages and M=5R,
+  hence the limiting 16, 64 and 1024 cost ratios. The reader separated
+  the two-template calculation from neighborhood risk and the fixed
+  collision. No major issue. Keep the triangular elimination caption
+  for this draft. The optional wording “Solve each row using the
+  coefficients already determined” is available at manuscript layout.
+  The proof, title and destination remain private.

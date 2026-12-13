@@ -107,6 +107,8 @@
 - [2026-12-13 Sun 00:07] [[file:../C1481/index.org][C1481]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
 - [2026-12-13 Sun 00:07] [[file:../C1482/index.org][C1482]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
 - [2026-12-13 Sun 00:07] [[file:../C1483/index.org][C1483]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
+- [2026-12-13 Sun 00:51] [[file:../C1485/index.org][C1485]] — Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
+- [2026-12-13 Sun 00:51] [[file:../C1486/index.org][C1486]] — Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1486
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release inventory and C1445 Packet III. Tavis prioritizes AI and statistics and asks for rigorous proofs, visual explanations and concrete demo cases.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 00:08]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 00:51]
+  Note: Private proof, reviewed example, guide and proposed charter complete. Manuscript approval and software comparison remain separate under C1480.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -37,10 +41,15 @@ Own notes/C1486/ for private proof work, example, review and calibrated
 editorial brief. Keep the paper alias and scope provisional until Tavis
 approves the charter. No Ergodis code, demos, export or priority claims.
 
-* TODO Stress-test the finite tied-attention experiment and its sharp statistical bounds for Ergodis C1680
+* DONE Stress-test the finite tied-attention experiment and its sharp statistical bounds for Ergodis C1680
 :PROPERTIES:
 :ID: org:01a26e3b-1226-7561-8644-e73f5cf02ef4
 :ADDED: [2026-12-13 Sun 00:08]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 00:51] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Check all finite-query, closure, identifiability and local risk
@@ -88,3 +97,7 @@ nonzero scalar sites achieve the stated orders. Moving sites approaching
 zero can do worse. These edits preserve the proof, finite-list scope,
 fixed-radius quantifiers and known-template Gaussian example. A fresh
 review of any future manuscript and the proposed charter remain open.
+
+The [[file:guide.org][independent guide-only read of 3f92ee1c4]] reconstructed the finite
+probe and Gaussian arguments. No blocker. Hold the manuscript for the
+author's decision. The private preparation gate is met.
