@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1495
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1480 release, C1474 first transfer and Ergodis C1687. Verify dictionary recovery and the comparison with earlier signal processing.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a26e78-be5a-73cd-aeb2-6b1d0a5a6558
 :ADDED: [2026-12-13 Sun 01:15]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 01:16]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1495 — Prove sharp robustness and sampling limits for corrupted subset-sum dictionaries
 #+date: 2026-12-13
