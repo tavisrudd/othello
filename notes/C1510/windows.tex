@@ -1,0 +1,221 @@
+\section{How many settings compete?}\label{sec:windows}
+
+Write $R_m$ for the binomial radius over $[a,b]$, allowing both
+endpoints to depend on the number $m$ of trials. Measure the width by
+\[
+ \theta(p)=2\arcsin\sqrt p,\qquad
+ \ell_m=\theta(b)-\theta(a),\qquad U_m=\sqrt m\,\ell_m .
+\]
+This choice has two uses. A change of angle $1/\sqrt m$ moves the
+mean count by about one standard deviation in the interior, since
+$dp/d\theta=\sqrt{p(1-p)}$. Even at the boundary, the affinity of two
+laws depends only on their angular separation $h$.
+Indeed, for $p<q$ and $h=\theta(q)-\theta(p)$ the binomial theorem gives
+\begin{equation}\label{eq:angular-affinity}
+ B=\sum_{i=0}^m\sqrt{P_p(i)P_q(i)}
+   =\bigl(\sqrt{pq}+\sqrt{(1-p)(1-q)}\bigr)^m
+   =\cos(h/2)^m .
+\end{equation}
+Let $\omega(p,q)=1-\TV(P_p,P_q)$ denote overlap. Summing the
+geometric means of the smaller and larger probabilities gives
+\begin{equation}\label{eq:overlap-bounds}
+ \omega(p,q)\le B\le\sqrt{\omega(p,q)(2-\omega(p,q))}.
+\end{equation}
+The second inequality is Cauchy--Schwarz.
+
+For $a<b$, call a path $a\le p_0<\cdots<p_k\le b$ optimal if it
+maximizes the sum of successive total variations divided by $k+1$.
+By Theorem~\ref{thm:path} this is equivalent to attaining
+\begin{equation}\label{eq:overlap-path}
+ 1-R_m=\min_{k\ge1,\ p_0<\cdots<p_k}
+ \frac{1+\sum_{j=1}^k\omega(p_{j-1},p_j)}{k+1},
+ \qquad p_j\in[a,b].
+\end{equation}
+Indeed, the sum of successive variations is at most $m$.
+In each count column the total of the positive increments is
+at most its maximum minus its initial height, by unimodality.
+Summing gives at most $(m+1)-1$. The two endpoints already give
+a positive path value, leaving finitely many $k$ to test.
+For each, allow ties to obtain compactness. Deleting a tie improves
+any positive path value.
+
+\subsection{A bounded window}
+
+Let $\Phi$ be the standard normal distribution function.
+\begin{theorem}\label{thm:critical}
+If $U_m\to u<\infty$ and $m\min(a,1-b)\to\infty$, then
+\begin{equation}\label{eq:critical-radius}
+ R_m\longrightarrow
+ \max_{k\ge1}\frac{k}{k+1}\left(2\Phi\left(\frac{u}{2k}\right)-1\right),
+\end{equation}
+where $k$ is an integer. For $u=0$ the conclusion holds without
+the second hypothesis.
+\end{theorem}
+
+\begin{proof}
+When $U_m\to0$, equations \eqref{eq:angular-affinity}
+and \eqref{eq:overlap-bounds} bound every pairwise distance by
+$\sqrt{1-B^2}\le\sqrt m\,\sin(h/2)\le U_m/2$.
+A single member of the family suffices, including for $a=b$.
+
+For positive $u$ we show uniformly over $a\le p<q\le b$ that
+\begin{equation}\label{eq:normal-gap}
+ \TV(P_p,P_q)=2\Phi(\sqrt m\,h/2)-1+o(1).
+\end{equation}
+Put $v(t)=t(1-t)$. The function $\sqrt{v(t)}=\sin(\theta(t))/2$
+varies by $O(1/\sqrt m)$ across the window, while
+$m\min_{[a,b]}v\to\infty$. Thus all its values agree to relative
+error $o(1)$, and
+$q-p=h\sqrt{v(p)}(1+o(1))$.
+
+For a count $i$ the log likelihood ratio is
+\[
+ \log\frac{P_q(i)}{P_p(i)}=\int_p^q\frac{i-mt}{v(t)}\,dt .
+\]
+It changes sign at $i=m c$, where $c$ is the mean of $t$ on
+$[p,q]$ with weights $1/v(t)$. These weights agree to relative
+error $o(1)$, so $c=(p+q)/2+o(q-p)$ uniformly. In standard
+deviations from the means under $p$ and $q$, the threshold is
+therefore $\sqrt m\,h/2+o(1)$ and $-\sqrt m\,h/2+o(1)$ respectively.
+
+Here is a direct normal approximation for these moving thresholds.
+For $t\in[a,b]$ replace the $m$ independent summands
+$(X-t)/\sqrt{m v(t)}$, $X$ Bernoulli with mean $t$, one at a time
+by independent centered normals of variance $1/m$.
+For any bounded smooth test with bounded third derivative, Taylor
+expansion about the sum of the other terms cancels through degree two.
+The total change in expectation is bounded by a constant depending
+on the test times
+\[
+ m\,\frac{\mathbb E|X-t|^3}{(m v(t))^{3/2}}+O(m^{-1/2})
+ =O\bigl((m v(t))^{-1/2}\bigr)=o(1).
+\]
+We used $|X-t|\le1$. Bracket each half-line indicator by translates
+of smooth cutoffs with transition width $\delta$. The derivative
+bounds depend only on $\delta$, and the normal probability across
+the two transition intervals is at most $2\delta/\sqrt{2\pi}$.
+Letting $\delta$ decrease proves uniform convergence, with either
+convention at a tie. Subtracting the probabilities of $i\le mc$
+proves \eqref{eq:normal-gap}.
+
+In a path the uniform error remains $o(1)$ after division by the
+vertex count, even if the number of gaps grows. The function
+$D(x)=2\Phi(x/2)-1$ is increasing and concave for $x\ge0$.
+For $k$ gaps the largest approximating sum is therefore
+$kD(U_m/k)$, attained by equal angular gaps spanning the window.
+After division by $k+1$ these functions of $U_m$ have a common
+Lipschitz bound $1/\sqrt{2\pi}$, so we can replace $U_m$ by $u$.
+The terms tend to zero as $k$ increases, giving the maximum in
+\eqref{eq:critical-radius}.
+\end{proof}
+
+For $u>0$ this maximum needs only finitely many comparisons.
+The first term is $\Phi(u/2)-1/2$, and the $k$th is at most
+$u/((k+1)\sqrt{2\pi})$. For $0<u\le2$ the endpoints alone
+give the limiting value. Indeed, integrating $e^{-x^2/2}\ge1-x^2/2$
+gives a first term at least $5u/(12\sqrt{2\pi})$, whereas all
+later terms are at most $u/(3\sqrt{2\pi})$.
+
+\subsection{A growing window}
+
+When the radius approaches one, an additive $o(1)$ estimate can
+lose the whole overlap. We now estimate the overlap directly.
+
+\begin{theorem}\label{thm:wide}
+Suppose $U_m\to\infty$ and put $H_m=\sqrt{8\log U_m}$.
+For every sequence of optimal paths with $k_m$ gaps,
+\[
+ 1-R_m\sim H_m/U_m,\qquad k_m\sim U_m/H_m .
+\]
+For every fixed $\epsilon>0$, all but $o(k_m)$ angular gaps have
+length within relative error $\epsilon$ of $H_m/\sqrt m$.
+The interval may meet either or both endpoints of $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Write $U=U_m$, $H=H_m$, $K=U/H$. By \eqref{eq:angular-affinity}
+and $\tan x\ge x$ on $[0,\pi/2)$,
+$\omega(p,q)\le B\le\exp(-mh^2/8)$, also at $h=\pi$.
+Divide the window into $\lfloor K\rfloor$ equal gaps.
+Each overlap is at most $1/U$. Hence \eqref{eq:overlap-path}
+gives $1-R_m\le(1+o(1))/K$.
+The initial one in its numerator forces any optimal path to have
+$k\ge(1-o(1))K$ gaps. Its mean overlap per gap is $O(1/K)$.
+
+To rule out too many gaps, we need lower bounds on overlap.
+Everywhere, $\omega(p,q)\ge B^2/2$ by \eqref{eq:overlap-bounds}.
+For $h\le H/(2\sqrt m)$ this gives
+\begin{equation}\label{eq:short-gap}
+ \omega(p,q)\ge\tfrac12 U^{-1/2-o(1)} .
+\end{equation}
+Indeed $\log B=-mh^2/8+O(mh^4)$ and $H^4/m\to0$ since
+$U\le\pi\sqrt m$. To recover the correct length scale we must
+avoid squaring $B$ over most of the window.
+
+Fix $0<\delta<1$ and put $\rho=\ell_m/\sqrt U$.
+For $h\le(1-\delta)H/\sqrt m$ with both angles in $[\rho,\pi-\rho]$
+we claim uniformly that
+\begin{equation}\label{eq:interior-gap}
+ \omega(p,q)\ge U^{-(1-\delta)^2-o(1)} .
+\end{equation}
+Take the one-trial Bernoulli laws $P,Q$ of parameters $p,q$.
+Give each outcome probability $\sqrt{PQ}/\cos(h/2)$ and write
+$Y=\log(P/Q)$ under this law. For $S$ the sum of $m$ independent
+copies of $Y$,
+\[
+ \omega(p,q)=B\,\mathbb E e^{-|S|/2}.
+\]
+In fact the smaller of two positive probabilities equals their
+geometric mean times this exponential of the absolute log ratio.
+Grouping patterns by count preserves the overlap.
+
+The logarithms of the two outcome probabilities have angular
+derivatives $\cot(\theta/2)$ and $-\tan(\theta/2)$. Hence
+$|Y|=O(h/\rho)=O(H/\sqrt U)=o(1)$. The choice of law gives
+\[
+ \mathbb E\sinh(Y/2)=0,\qquad \mathbb E\cosh(Y/2)=1/\cos(h/2).
+\]
+The second identity gives $\mathbb E Y^2=O(h^2)$ by
+$\cosh x\ge1+x^2/2$. The first then gives
+$|\mathbb E Y|=O(\mathbb E|Y|^3)=O(h^3/\rho)$.
+Consequently
+\[
+ \mathbb E|S|\le m|\mathbb E Y|+\sqrt{m\mathbb E Y^2}
+  =O(H^3/\sqrt U+H)=o(\log U).
+\]
+Jensen's inequality yields $\omega(p,q)\ge B e^{-\mathbb E|S|/2}$.
+Expanding $\log B$ as before proves \eqref{eq:interior-gap}.
+
+Since $K U^{-(1-\delta)^2-o(1)}\to\infty$, the mean overlap
+bound allows only $o(k)$ gaps satisfying the hypotheses of
+\eqref{eq:interior-gap}. By \eqref{eq:short-gap} only $o(k)$
+gaps anywhere have length at most $H/(2\sqrt m)$.
+Of the longer gaps, at most $4\rho\sqrt m/H+2=o(K)$ can
+meet the two boundary strips. Their interiors are disjoint,
+and at most one gap can cross each inner edge.
+
+Thus all but $o(k)$ gaps exceed $(1-\delta)H/\sqrt m$.
+Their total length is at most $\ell_m$, giving
+$\limsup k/K\le1/(1-\delta)$. Letting $\delta$ decrease to zero
+gives $k\sim K$. Now $1-R_m\ge1/(k+1)$ proves the overlap claim.
+In units of $H/\sqrt m$, the mean length is at most $1+o(1)$.
+The mean shortfall below one tends to zero, since each shortfall
+is bounded by one and only a vanishing fraction exceed any fixed
+$\delta>0$. The mean excess above one must then tend to zero too.
+This proves the assertion about relative errors.
+\end{proof}
+
+\begin{corollary}\label{cor:full-overlap}
+On $[0,1]$ the optimal worst overlap is asymptotic to
+$2\sqrt{\log m}/(\pi\sqrt m)$. If the reconstructed binary
+outcomes must be independent, the best worst overlap is $2^{-m}$.
+\end{corollary}
+
+\begin{proof}
+Take $U_m=\pi\sqrt m$ in Theorem~\ref{thm:wide}.
+For independent outputs of respective biases $q_i$, the two
+endpoint overlaps have product $\prod_i q_i(1-q_i)\le4^{-m}$.
+Fair independent draws attain the bound on the smaller overlap
+throughout the interval. Indeed each pattern of probability $x$
+under any target contributes $\min(x,2^{-m})\ge2^{-m}x$.
+\end{proof}
