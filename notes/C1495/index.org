@@ -72,3 +72,7 @@ controls and a reason to stop if the use case fails.
 [[file:README.md][Private guide and navigation]] · [[file:visual_proof/peaks.pdf][Six plates]] · [[file:guide.org::*Rendered draft and checks · 13 December 2026][Scope and checks]]
 at 3366a4967. This draft addresses strict peak ranking under exact
 sampling, with the adversarial model treated separately.
+
+[[file:fable-guide.org][Fable's unaided guide report]] · [[file:2026-12-13-guide-review.org][Disposition, checks and final mystery ledger]].
+Revised guide at 6d7585c9f. The separate translation check responds
+to the reader's scope question and postdates the review.

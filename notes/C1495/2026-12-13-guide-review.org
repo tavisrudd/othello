@@ -1,0 +1,118 @@
+#+title: C1495 · Visual guide review and closeout
+#+date: 2026-12-13
+
+* Reader and disposition
+:PROPERTIES:
+:ID: org:01a26ebe-ec6a-7030-b1a2-5f38bb8e0e00
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+[[file:fable-guide.org][Fable's unaided report]] at 409cbb9c6 covers the [[file:visual_proof/peaks.pdf][six-plate guide]]
+frozen at 3366a4967. The reader recovered the matching argument,
+joint comparison, rate crossing, role of ties and distinction between
+the sample requirements of the ranking rule and uniqueness. They
+inferred the intended probabilistic readership. Accept the minor
+revision recommendation for private use. The report did not review
+a manuscript or independently reprove the research.
+
+Applied both major and all minor clarifications in 6d7585c9f.
+
+1. Plates 1 and 6, and the [[file:README.md][README]], name the goal. Recover the
+   directions up to sign and permutation, given exact real levels
+   and known dimension and scale. Plate 6 compares n-step cubes with
+   distinct vertices, states feasibility and includes the miss
+   probability (3/4)^m. The picture uses the case where each lost
+   endpoint hits a different edge. Putting both losses on one edge
+   only increases the surviving count.
+2. Plate 2 locates the all-splits construction in “Sharpness and
+   detection”. Plate 3 explains why clean raw counts suffice.
+   Plate 4 states the rule before its analysis, including refusal.
+3. Plate 5 introduces the limiting ratio on entry. For c=0 at least
+   one true peak vanishes with high probability. At c=c_* the ratio
+   alone leaves room for either outcome. “Critical window and integer
+   ties” supplies the bounded window and subsequence formula. The
+   guide retains the tie picture and leaves the infinite sum there.
+4. Plate 6 opens with the question of identification. It separates
+   uniform sampling without replacement and independent uniform
+   draws after deduplication in “Other sampling access” from the
+   histogram counting every draw in the supplement's “Sparse
+   comparison” and “Dense comparison”. The repeated endpoint
+   calculation illustrates only one part of that transfer.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a26ebe-ec6a-7030-b1a2-5f375df0458c
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+At 6d7585c9f the isolated Makefile update and check reproduced the
+PDF and seven 180 dpi PNGs byte for byte. No TeX diagnostics. All
+six interior images changed. Checked the cover and six plates again
+in colour and grayscale, including the numbering, title, author,
+crossing, strict tie symbols, incidence diagrams and argument labels.
+The repository checker found 12 panel labels. Private footer and no
+public URL remain intentional. The accordion conversion is idempotent.
+Firefox loaded all 13 images in local GFM rendering. All six thumbnail
+and return jumps passed at 1120 and 390 pixels from both initial fold
+states. No public export, manuscript or approval is implied.
+
+* Mystery ledger · final ej + tt
+:PROPERTIES:
+:ID: org:01a26ebe-ec6a-7030-b1a2-5f369a90a63e
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+- Settled in the reviewed proof. Shared readings create dependence
+  across scores, but the joint error for the first two supports tends
+  to zero at logarithmic λ. The n versus n(n−1) competition explains
+  the halved rate. Integer ties explain the fractional phase. The
+  leading center alone is already above the shifted window.
+- Settled in the supplement. Repeating one endpoint can change an
+  individual score. Near transition a retained low-support edge with
+  a repeat needs a triple of draw indices, of total expected count
+  O(m³n²/D²)=o(1). Separate higher-support and dense estimates are
+  needed to transfer the whole result.
+- Reader question, settled below as a private post-review deduction.
+  Direction uniqueness is the advertised task. Once signs are fixed,
+  the same sufficient sample bound also controls translations in
+  the ordinary real-level model. This extra observation is outside
+  the frozen reader report and guide.
+- Open. The gap between sufficient sample size for uniqueness and
+  a necessary bound for unrestricted estimators needs a separate
+  lower bound or a sharper identification argument. Efficient search
+  needs an algorithm and cost proof. Dependent windows require a
+  specified sampling law. None is needed for the strict ranking
+  theorem. The [[file:sources.org][DP11 full-text gap]], positioning and approval in
+  [[file:brief.org][the brief]] still gate any manuscript. No new task or priority
+  claim follows.
+
+** Translation check prompted by the reader
+:PROPERTIES:
+:ID: org:01a26ebe-ec6a-7030-b1a2-5f35e203dc76
+:ADDED: [2026-12-13 Sun 02:32]
+:END:
+
+Work on exact real levels in the clean random model. Fix positive
+representatives of each step. Reversing one sign only shifts the
+baseline when describing the same whole cube, since the two choices
+0 and −a equal the translate by −a of the choices 0 and a. Thus the
+original baseline without an orientation convention is ambiguous
+even with every reading.
+
+After fixing signs, a competing cube with the same directions and
+a different baseline equals C+t for nonzero t. Its overlap with C
+counts ordered pairs of clean vertices whose difference is t.
+There is at most one ternary word for t. If present, it fixes at
+least one bit and leaves at most n−1 free, so the overlap is at
+most N/2. A one-step translate attains N/2. This explains how a
+particular small sample can fit two baselines.
+
+The same-direction competitors therefore also obey the weaker 3N/4
+bound used in [[file:proof.org::#information][the information argument]]. The bound on the number of
+overlap patterns already counts all affine n-step incidence systems.
+It does not require a new direction. Hence applying the same union
+bound to all different cubes, including translates, gives the
+same sufficient r for uniqueness of the whole clean level set.
+Its minimum fixes the baseline in the positive-step convention.
+This argument neither identifies an unoriented original baseline
+nor supplies a search algorithm.
