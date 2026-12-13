@@ -1,0 +1,143 @@
+#+title: C1502 · Astra referee report on random adaptive access
+#+date: 2026-12-13
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d93d2850aa40
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+I reviewed access.org at d1a09f548, using patch.org, integration.org
+and lift.org for the stated prerequisites. The question is recovery
+of the complete normalized message from indexed line records under
+$2e+s<qt$. For fixed q, the algorithm reduces worst-case probes from
+quadratic to linear in the number U of points by combining random
+coordinates with adaptive reads of whole stars. The same sampled
+planes serve every precision step.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d93c32215ab2
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+The separation is substantial within this model. Each of randomness
+and adaptivity is necessary for subquadratic probes, even with no
+computational restriction. The digit-independent upper bound is
+particularly useful when an entire ring record costs one probe.
+Success is for each fixed promised array over the algorithm's coins.
+This leaves online corruption, bit costs and distance certification
+outside the theorem. I make no priority assessment.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d93bc3c4ef62
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+1. Lower bounds (lines 43–81). A direction in $L_0/X$ gives exactly
+   the asserted support even at a frame point. An endomorphism can
+   prescribe arbitrary classes at the basis points and then use its
+   diagonal to prescribe the remaining frame class. Subtracting it
+   preserves every defect, and pivot normalization preserves the
+   classes. The final-digit differential transfers this argument
+   without requiring a symmetry of the nonlinear code.
+
+   On the deterministic path, restoring the probed support entries
+   produces a fixed second input with at most a errors. Induction on
+   the transcript validates the adversary even with repeated probes.
+   In the nonadaptive coupling the two inputs each incur a errors
+   relative to their respective centers. For each fixed pair the
+   two success events under common coins intersect with probability
+   at least one third. Their intersection requires a distinguishing
+   query. Averaging over the independent pair gives the bound even
+   for correlated queries. For adaptive trees the alphabet count
+   applies on exact arrays because each residual coordinate lies in
+   the maximal ideal. Each leaf can identify at most one message.
+   Thus the factor of digit length cancels as claimed.
+
+2. Reconstruction (lines 89–127). Subtracting one map matching the
+   basis heights ensures that on each coordinate triple the residual
+   map sends each basis vector into its own span, including when
+   the codomain is the whole ambient space. Pair evaluations fix
+   the differences, and triangles through a single fixed vertex
+   suffice to glue them. Larger supports then require only two
+   projections. In random coordinates the target set moves, while
+   the measured frame stays fixed. Restoring that frame on each
+   linear digit before updating the prefix is essential and explicit.
+
+3. Sampling (lines 135–183). The punctured planes are disjoint as
+   sets of tested lines. For any fixed wrong block only one plane
+   can lose one unit of the exterior distance bound. Hence
+   $2qj\le qt+1$ implies $2j\le t$ even at q=2. When t=1 no wrong
+   fit is possible. The independent draws may coincide.
+
+   Condition on the target basis and supply the correct prefixes.
+   For each target the first draw alone determines its first
+   departure from a correct prediction, if any. A failed fit then
+   precludes a wrong unanimity before fallback. A wrong value then
+   requires every other draw to predict that very value at that
+   very stage, or there is fallback by that stage. Dropping the
+   requirement that earlier stages passed only enlarges this event.
+   This avoids conditioning other draws on earlier successes.
+   Counting potential fallbacks in the supplied-prefix process
+   likewise avoids relying on behavior after an actual error.
+
+4. Budget (lines 191–217). Each corrupted or erased line contributes
+   at most $(q+1)(J-1)/t$ to the total contamination fraction.
+   Multiplying by at most $C_qU/B$ gives the claimed expectation
+   using $e+s<qt<J$. Marginal uniformity suffices. Linearity of
+   expectation and Markov control distinct fallback stars, with no
+   independence assumption between targets. The cap holds on every
+   execution and the parallel reads respect the claimed round bound.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d93a00060ef6
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+The progression from lower bounds to a sparse determining set and
+then to error control makes the role of each resource clear. The
+supplied-prefix argument deserves its separate section. I would
+state explicitly there that a fallback is charged once per target
+over the entire run and that a failed star decode aborts the trial.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d939957402c8
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+None. I found no gap in the separation or its extension to all
+precisions under the stated promises.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d93805a04f2c
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+1. At lines 158–167 fix a deterministic extension rule depending
+   only on the recovered prefix, for example zero next digits in a
+   fixed representation. The arbitrary extension allowed in lift.org
+   then gives a fixed received digit word before the plane draws.
+2. At lines 31–35 specify the random sampling convention. Uniform
+   draws of finite indices suffice by choosing successive basis
+   vectors outside the current span and planes as projective points
+   of the quotient. With fair bits and rejection sampling, describe
+   sampling work as expected. The worst-case probe cap is unchanged.
+3. At line 70 the displayed reasoning already yields the sharper
+   $M\ge B/[3(D-2a)]$, hence $B/3$ for odd D. The stated uniform
+   constant is valid.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a26ee0-2679-778b-a3ff-d937367d2711
+:ADDED: [2026-12-13 Sun 03:08]
+:END:
+
+Accept with minor clarifications. The key probability estimate
+survives reuse of the same randomness across arbitrarily many
+digits, and all three converse arguments match the corresponding
+access models. The suggested edits concern conventions and clarity.
