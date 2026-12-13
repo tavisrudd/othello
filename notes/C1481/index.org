@@ -69,3 +69,5 @@ pages. Link the review record, outstanding issues and demonstration.
 
 13 December · [[file:../C1480/2026-12-13-validation.org::*phasor-moments][Both fresh readers chose the revision]].
 Private development complete. Tavis retains release and attestation.
+
+13 December · [[file:../C1480/2026-12-13-export.org::*phasor-moments][Export disposition and local release checks]].

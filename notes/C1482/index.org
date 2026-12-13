@@ -73,3 +73,5 @@ Private review scope only. No export.
 
 13 December · [[file:../C1480/2026-12-13-validation.org::*phasor-recurrences][Both fresh readers chose the revision]].
 Private development complete. Tavis retains release and attestation.
+
+13 December · [[file:../C1480/2026-12-13-export.org::*phasor-recurrences][Export disposition and local release checks]].

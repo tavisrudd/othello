@@ -1,0 +1,78 @@
+#+title: First standalone exports · 13 December 2026
+#+date: 2026-12-13
+
+* Scope and shared checks
+:PROPERTIES:
+:ID: org:01a26fb9-7500-76ab-ad6b-5d192c087d8e
+:ADDED: [2026-12-13 Sun 07:05]
+:END:
+
+Tavis requested exports of the new papers after the [[file:2026-12-13-morning.org][morning handoff]].
+This authorizes local versions of the four assembled manuscripts and
+their reviewed visual companions. The separate [[file:papers.org][earlier eleven manuscripts]]
+already have local mirrors with identical top-level PDF bytes. Further
+private proofs and proposals remain outside the exports.
+
+Use the four manuscript revisions below as mathematical baselines.
+The new work packages the same papers, including their visual guides,
+source, page images, reproducible builds, README, license and Zenodo
+metadata. The only additional research files are the five verification
+files for =skewness-k3-five=. No administrative notes or other private
+material are part of the allowlist. Registry commit 0a08e43ff.
+
+The author retains personal verification, publication, pushes and DOI
+decisions. No remote writing. In particular the [[file:classification.org][K3 source record]]
+confirms the imported statement directly and records the limits of
+access to the rest of the chapter. Do not infer full proof access.
+
+* phasor-moments
+:PROPERTIES:
+:ID: org:01a26fb9-7500-76ab-ad6b-5d18e126978f
+:ADDED: [2026-12-13 Sun 07:05]
+:END:
+
+- [X] [[file:../C1481/index.org][C1481]] · [[file:../C1479/phasor-moments.org][brief]] · [[file:../C1481/2026-12-12-review.org][assembled reviews and disposition]]
+  · [[file:2026-12-13-validation.org::*phasor-moments][blind comparison]]. Preserve 4b1fb2499.
+- [X] Presentation 35dcf8112. Six plates plus cover. Verified links
+  and image order at 1120 and 390 px, open and closed. Rebuilt all
+  pages and inspected colour and grayscale. Public endpoint empty
+  at the initial check. See the mirror record below.
+
+* phasor-recurrences
+:PROPERTIES:
+:ID: org:01a26fb9-7500-76ab-ad6b-5d1780a772d4
+:ADDED: [2026-12-13 Sun 07:05]
+:END:
+
+- [X] [[file:../C1482/index.org][C1482]] · [[file:../C1479/phasor-recurrences.org][brief]] · [[file:../C1482/review.org][assembled reviews and disposition]]
+  · [[file:2026-12-13-validation.org::*phasor-recurrences][blind comparison]]. Preserve 5a7b4171c.
+- [X] Presentation 35dcf8112 includes the README and license.
+  Seven plates plus cover. Both phasor guides passed panel checks
+  and the same colour, grayscale and navigation checks. Interior
+  page images above the footers agree with the private guides.
+  The intended public endpoint returned 404 at the initial check.
+
+* weighted-sphere-moments
+:PROPERTIES:
+:ID: org:01a26fb9-7500-76ab-ad6b-5d16fe6d2e4a
+:ADDED: [2026-12-13 Sun 07:05]
+:END:
+
+- [X] [[file:../C1483/index.org][C1483]] · [[file:../C1479/weighted-sphere-moments.org][brief]] · [[file:../C1483/editorial.org][assembled reviews and disposition]]
+  · [[file:2026-12-13-validation.org::*weighted-sphere-moments][blind comparison]]. Preserve 09c2bdcd7.
+- [X] Presentation cfd3ef39d. Seven plates plus cover. Checked
+  all pages in colour and grayscale, labels, metadata, links and
+  navigation at 1120 and 390 px from both fold states. Public
+  endpoint empty at the initial check.
+
+* skewness-k3-five
+:PROPERTIES:
+:ID: org:01a26fb9-7500-76ab-ad6b-5d15bee446b4
+:ADDED: [2026-12-13 Sun 07:05]
+:END:
+
+- [X] [[file:../C1478/index.org][C1478]] · [[file:../C1478/2026-12-12-brief.org][brief, assembled reviews and disposition]]
+  · [[file:../C1478/2026-12-13-validation.org][blind comparison]]. Preserve 8fabf6c17.
+- Eight plates plus cover. The [[file:../C1478/2026-12-12-brief.org::376][independent reader's two corrections]]
+  are part of the private baseline. The intended public endpoint
+  returned 404 at the initial check.

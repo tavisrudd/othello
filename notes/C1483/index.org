@@ -73,3 +73,5 @@ Keep private until coordinated release.
 
 13 December · [[file:../C1480/2026-12-13-validation.org::*weighted-sphere-moments][Both fresh readers chose the revision]].
 Private development complete. Tavis retains release and attestation.
+
+13 December · [[file:../C1480/2026-12-13-export.org::*weighted-sphere-moments][Export disposition and local release checks]].

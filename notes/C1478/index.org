@@ -75,3 +75,5 @@ Private paper =skewness-k3-five= · [[file:../../papers/skewness-k3-five/main.pd
 - [[file:../C1480/classification.org][Primary page and orientation evidence]]. The classification statement
   is visible on the original page 119. The full §4 proof remains
   outside the recorded reading. Keep the personal verification gate.
+
+13 December · [[file:../C1480/2026-12-13-export.org::*skewness-k3-five][Export disposition and local release checks]].
