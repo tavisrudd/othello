@@ -1,0 +1,230 @@
+#+title: phasor-moments · Astra mathematical referee · 12 December 2026
+
+* Cold report · 81da8a001
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c92cbc15517
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+No further required mathematical changes to the manuscript. Six external
+sources consulted, all partial reads, zero full-text reads. No priority
+verdict. The guide was supplied separately after this report.
+
+** Sources and first reading
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c912ef0b768
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+I read =papers/phasor-moments/main.tex= and its README and inspected
+text extraction from all seven PDF pages. I checked the algebra, examples,
+proofs, cost model and source passages below. I did not run software,
+check printed typography or assess an implementation. The charter, other
+reports and guide were withheld. I recorded this identity before auditing
+the proofs.
+
+The title and abstract address designers of exact algorithms for phase
+moments or categorical count collisions. The opening two-slot example
+asks how to avoid enumerating the matching count vectors. Section 1.1
+states =thm:prefix-adjoint= for the whole integer moment prefix, one
+scalar loss gradient and conditional means, and =thm:inverse= for the
+polynomial of squared lengths. The abstract and §2 opening give the
+mechanism of logarithmic separation into power sums, a transposed
+convolution and multipoint evaluation. Page 2 requires positive integer
+lengths and exact realizable inverse data at known scale. The polynomial
+preserves multiplicities and loses the labels. No noisy recovery follows.
+
+** Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c906f944c0e
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+The paper treats growing input count and growing moment order jointly.
+It prices the precision of signed derivatives and gives an inverse
+that survives a nonunit logarithmic multiplier by lifting two integer
+lists before division. This is a useful short contribution to exact
+computation. The two-path example explains the quadratic output size of
+a separately written prefix. Its argument supplies no lower bound for a
+single coefficient, the gradient or the inverse. The comparisons with
+weighted and unit-step recurrences are proportionate to the results.
+
+** Correctness and evidence
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8f93019a3e
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- Phase orthogonality keeps matching counts and both multinomial factors.
+  The two-slot masses sum to 294 and the marked totals are 54, 192, 342.
+  The equal-mean profiles give the two stated quadratic responses.
+- Coefficient reversal selects exactly j−k from F. Differentiating the
+  power sums supplies the factor k, then the chain rule supplies 2b_i.
+  Euler's identity removes the independent scale derivative. The projected
+  gradient annihilates b. The unprojected derivative counts marks.
+- The word-pair majorant remains coefficientwise valid after differentiation.
+  Strict precision inequalities cover the zero loss, B=1, M=1 and primes
+  dividing B. The modulus-27 example exposes a wrap invisible to projection.
+  All needed small divisors are units. Monic division handles repeated
+  points, including the case when the dividend already has smaller degree.
+- Packing allows every unreduced convolution coefficient to fit. The rounded
+  reciprocal stays below the exact reciprocal and reaches the stated
+  one-correction accuracy. Series doubling uses only the permitted divisions.
+  Tree degrees sum to n per level after the initial reduction. The ring
+  count begins with scalar residues supplied. The two multiplication inputs
+  below support the separate bit and arithmetic counts.
+- At prime B>2M the central binomial coefficient is nonzero modulo B, so
+  each reduced denominator really is B raised to twice the order.
+- The Riccati recurrence gives alternating nonzero coefficients, and the
+  binomial recurrence proves integrality. Centered lifts recover both lists
+  before exact division under the input promise. The exponential recovers
+  Q through its full degree. Its coefficient sum bound permits the last
+  lift. The five-path calculation gives 112, 15004 and H_2=−10084, with
+  a triple root at 1. No empirical step or computational certificate enters.
+
+** Exposition, major and minor comments, recommendation
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8ef4f32366
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Keep the count table, the degree-three reversal and the one-path modulus
+example. They distinguish events, explain the index and expose a false
+validation test respectively. No major or required minor corrections.
+P1 (preference, §4 after =lem:multiplier=) could mention n=6, p=11 as
+a case within the prescribed prime interval where the fourth multiplier
+fails to be a unit. The existing local example is correct.
+
+I recommend no further required changes on mathematical grounds. The
+proofs justify the advertised outputs within their respective cost models.
+
+* Calibrated review · separate second pass
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8d6be867ad
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+I then read [[file:../C1479/phasor-moments.org][the proposed brief]] and
+[[file:2026-12-12-review.org][the editorial record]]. The intended symbolic
+computation audience matches the first reading. Lemma 1.1 and the factorial
+division in §2 supply the receiver designer's bridge. The title, abstract,
+README and proof hierarchy agree. The inverse certifies the monic
+polynomial, with no factoring, ordering or phase claims. There is no
+implementation timing claim. The manuscript recommendation stands.
+
+** Mathematical red team of the six private plates · 2f62ba5f0
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8cf17e687d
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+I inspected the TikZ coordinates, captions and formulas in
+[[file:visual_proof/agreement.tex][agreement.tex]]. This is a source audit.
+Rendered colour, grayscale and print sign-off remain separate.
+
+1. The cover and plate 1 put three singleton blocks and three two-by-two
+   blocks on the diagonal. The nine dots and six crosses are correct.
+   Each displayed cancellation has the correct sign.
+2. The six areas are proportional to the squared class masses. The repeated
+   CC bar correctly counts C twice. Its expected share is 57/98.
+3. The log columns give 14 and −98/4. Exponentiation contributes 392−98
+   after rescaling. Logarithmic differentiation gives the indicated sums.
+4. The highlighted row reads a_2 f_0 + a_3 f_1. The line R(x)=56−2x gives
+   all three marked totals after multiplication by x. See V1 for its scale.
+5. The aligned strips put 32 over residue 5. The strict signed bound and
+   the separate-denominator staircase check out. The five rows illustrate
+   orders 1 through 5 when M is at least 5.
+6. The three products in the q_4 recurrence are positive. C_4=−33.
+   The triple factor survives reversal. The example with n=5 uses p=7
+   under the prescribed rule, independently of the illustration modulo 11.
+
+** Findings for the guide editor
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8b475db5b3
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+- V1 (minor, plate 4 right, lines 263–270). The ordinate marked 32 is
+  drawn at .84. The line starts at 4.52 for 56 and drops .30 for two
+  units, giving 4.52−24(.15)=.92 for 32. Move the baseline, axis foot,
+  label and dashed feet to .92. Verify that the same scale gives 54, 48
+  and 38 at the three dots in the new rendering.
+- V2 (substantive for standalone reading, plates 2–3 and 6). The reader
+  receives exact moments on plate 6 but needs the unnormalized A_j to
+  construct F. Without the conversion, the same coefficients would
+  recover squared relative amplitudes. State the independent draw model
+  with positive integer scores, B their sum and probabilities b_i/B.
+  Identify the normalized phase moment with the agreement probability
+  m_j=A_j/B^{2j}. Check that the reader can reconstruct A_2=294 from
+  294/36² and B=6, and start the inverse with B=16 in the five-path case.
+- V3 (minor, plate 5 closing line). The ring count and denominator lower
+  bound leave the headline bit upper bound implicit. Give the bound for
+  the prefix and means from Theorem 1.2 alongside the ring count. Check
+  that a general loss would also require its coefficient height.
+- P2 (preference, plate 6 right). Identify the five lengths at the start
+  of the exact example so the three identical factors can be predicted.
+  Keep the multiplier example logically separate.
+
+Recheck affected captions, axes and page fit after revision. The plate
+findings concern the private guide only.
+
+* Partial source checks
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c8a58a85f60
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+Access throughout was by the shared lit-search cache, via PDF text
+extractions. Each SHA-256 identifies the cached PDF. The source roles
+below are my assessment of the passages inspected. Version equivalence
+to a separate publisher copy was not assessed.
+
+- partial · Verrill, arXiv v1, §3 opening and (17). The weighted
+  multinomial squares are the same after setting the weights to squared
+  lengths.
+  Cache =arXiv:math/0407327=, SHA-256
+  =49539681097bfb8f6fc5272402d6bbdd0db8fec865516a529eba310c6185cc9d=.
+
+- partial · Borwein, Nuyens, Straub and Wan, author PDF dated 1 June 2011,
+  Proposition 1, (14) and Theorem 2 statement. The unit-step series and
+  fixed-n recurrence match the comparison.
+  Cache =10.1007/s11139-011-9325-y=, SHA-256
+  =ef5f22ea2d98df9cf30be1ceba4c8e67fb2a820ca9a46e52a729fcfb99f90bca=.
+
+- partial · Brent, arXiv v2, §13 (13.1)–(13.3) and surrounding logarithm
+  and exponential paragraphs. These are the formal derivative and Newton
+  steps. The manuscript supplies its own modular justification.
+  Cache =arXiv:1004.3412=, SHA-256
+  =8f09fc6272cab55a2acec97f6827a0f6d0e13d6b737c006344abf5991ec8ecf7=.
+
+- partial · Bostan, Lecerf and Schost, author PDF BoLeSc03, §4 p. 39,
+  transpose formula and middle product explanation. The reversal here
+  specializes that coefficient selection.
+  Cache =10.1145/860854.860870=, SHA-256
+  =c179b22688abc2ccf2deadc1fb5398ef9916e49f10688edc7a2a4b20a412e269=.
+
+- partial · Harvey and van der Hoeven, HAL hal-02070778v2, Theorem 1.1
+  statement. Integer multiplication in O(n log n) supports the packing
+  estimate.
+  Cache =10.4007/annals.2021.193.2.4=, SHA-256
+  =291dfc2381891370ecbd91380015e8be1395903378ab839411a369de56f09aee=.
+
+- partial · Cantor and Kaltofen, author PDF CaKa91, §1 opening and final
+  Theorem on PDF p. 9. The bilinear bound includes the coefficient rings
+  used here.
+  Cache =10.1007/bf01178683=, SHA-256
+  =77ffaa44cbd00cb10e7ede057de1f1744624370a1eaed7eeae44391e80bab647=.
+
+* Follow-up source check · 23be45d12
+:PROPERTIES:
+:ID: org:01a26e31-136b-75fc-a60a-7c898140e681
+:ADDED: [2026-12-12 Sat 23:57]
+:END:
+
+V1, V2, V3 and P2 are resolved in the revised guide source. The new
+baseline .92 gives .92+22(.15)=4.22 at A, 3.32 at B and 1.82 at C.
+Plate 2 supplies independence, integer scores, the total and the
+normalized moment identity. Plate 5 states the specialized bit bound.
+Plate 6 gives the five lengths and distinguishes n=6 for the example
+modulo 11. No outstanding mathematical correction. The guide editor
+owns the separate final rendered check.
