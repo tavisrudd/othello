@@ -1,0 +1,140 @@
+#+title: C1543 · How good is the plan we have right now? · 13 December 2026
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a270c2-c010-7673-a7f3-bd53e68f4dcd
+:ADDED: [2026-12-13 Sun 11:55]
+:END:
+Give the user a checked plan, an explicit comparator and a bound
+on what waiting might buy. Let the proposal method change freely.
+The evidence determines which statement the user can make. Start
+with a fixed scheduling instance. Follow with fresh demand scenarios.
+The cards below are assessments for Opus. No architecture choice,
+implementation, public promise, timing or new paper is assumed.
+
+1. [[file:~/src/ergodis-private/notes/C1696/index.org][Ergodis C1696 · interruption]]. Preserve the strongest
+   checked result at a deadline. Test a broken partition, a
+   stale schedule and a solver that finds a good incumbent
+   quickly but takes too long to verify it.
+2. [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697 · uncertainty]]. Compare schedules on
+   the same demand draws. Freeze the policy or explicitly
+   deploy the mixture that was validated. Publish the sampling
+   assumptions alongside the confidence level.
+3. [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698 · competing proposals]]. Optimize time
+   to a verified threshold. Compare greedy, restricted exact
+   repair, adaptive and learned ordering against the existing
+   exact route at the same stop time. The same check must
+   accept a surprise solution from any source.
+
+* What is certified?
+:PROPERTIES:
+:ID: org:01a270c2-c010-7673-a7f3-bd52eb97fe81
+:ADDED: [2026-12-13 Sun 11:55]
+:END:
+| Question | Required evidence | Example of overclaiming |
+|----------+-------------------+-------------------------|
+| Can I use it? | Checked feasible witness on current input | A score implies feasibility |
+| Could another plan beat it? | Full covering bound in objective units | One local optimum is global |
+| Will it work across all declared states? | Uniform feasibility and paired regret bound | Two averages guarantee safety |
+| How much do I lose on average? | Scenario law and simultaneous validation | Tuning data count as fresh tests |
+| Could random search have missed a better area? | Certified conditional hit rates and score modulus | A long plateau proves convergence |
+| How often does the controller fail? | A defined failure event and its own bound | Small mean regret controls every failure |
+| How long to the next improvement? | A separately validated runtime model | A small proof gap predicts short runtime |
+
+Only the first two rows are needed to certify deterministic
+approximation on a fixed instance. A feasible-only answer is
+useful when labelled. A bound without a plan cannot dispatch.
+For pure satisfaction check the witness or a complete refutation.
+A timed-out search for a witness leaves the question open.
+For action under uncertainty preserve [[file:../C1532/index.org][C1532]] and the
+[[file:../C1533/index.org][separate computation budget comparison]].
+
+* Where to use established theory immediately
+:PROPERTIES:
+:ID: org:01a270c2-c010-7673-a7f3-bd51fa04460d
+:ADDED: [2026-12-13 Sun 11:55]
+:END:
+The [[https://link.springer.com/book/10.1007/978-3-662-07807-5][second edition of Michalewicz and Fogel]] frames the search
+questions below. Publisher contents and description checked,
+not a chapter-by-chapter reading. Modern methods and our proposed
+certificates are separate from the book's claims.
+
+- Representation and constraints. Search over a feasible encoding
+  where possible. A valid basis can still use an unavailable
+  physical reading. Check the decoded object. Compare the
+  [[file:discrete.org::*Modern method controls][rank-preserving mutation literature]] with the physical library.
+- Escape and hybrid search. Free a subset of variables and
+  reoptimize, keeping the rest fixed. [[https://arxiv.org/abs/2107.10201][Learned large-neighborhood search]] can propose the free set. Keep the complementary space
+  in the global proof. [[https://github.com/ambros-gleixner/VIPR][VIPR]] supplies a concrete precedent for
+  exact rational proof checking in mixed-integer optimization.
+  Use the existing Ergodis checks first.
+- Evolution and adaptation. Use [[https://doi.org/10.1007/s10479-005-5724-z][cross-entropy search]] to bias
+  draws toward good regions. For fixed-size sets use [[file:../C1524/index.org][C1524]]
+  to fit interior smoothed elite rates. Equal mixtures of two
+  complementary elite halves have all rates 1/2. Their fitted
+  single product law is uniform by symmetry and uniqueness,
+  erasing all pair structure. Keep both modes as a control.
+  Steering weights are separate from [[file:coverage.org][coverage evidence]].
+- Noise and changing environments. [[https://doi.org/10.1016/S0167-6377(98)00054-6][Mak, Morton and Wood]]
+  use sampled optimization to bound solution quality. Combine
+  that perspective with [[https://arxiv.org/abs/1810.08240][time-uniform confidence sequences]]
+  and [[https://arxiv.org/abs/2010.09686][bounded-mean betting]]. The specific [[file:bounds.org][common challenger]]
+  construction is derived here. In contrast [[https://arxiv.org/abs/2512.13123][the SGD stopping study]]
+  monitors an optimization trajectory. Never substitute stationarity
+  for global quality. Restart or justify transfer on model changes.
+- Learned prediction and competing objectives. Compare
+  [[file:learning.org][trust against worst-case success]] on the same workload.
+  Show the achievable tradeoff before choosing a weighted score.
+  If an adversary sees the random eviction, the stated guarantee
+  no longer follows.
+- Annealing and landscape geometry. For [[file:landscape.org][conference-noise-metastability]]
+  the ground geometry suggests a direct proposal. A mixing bound
+  concerns sampling. An optimizer also needs a lower bound on
+  near-optimal mass to infer its chance of finding a good state.
+
+Depth for these external comparisons is partial. VIPR project
+description, Mak and cross-entropy abstract excerpts, other linked
+research abstracts and the sections named in the individual reports.
+This is a positive method comparison only. No priority determination.
+
+* Ranked research tests
+:PROPERTIES:
+:ID: org:01a270c2-c010-7673-a7f3-bd5073d41fed
+:ADDED: [2026-12-13 Sun 11:55]
+:END:
+1. A+ · [[file:../C1544/index.org][C1544 · best physical repair]]. Forty probes have 780
+   possible loss pairs. One change lowers the number that defeat
+   recovery from 153 to 72. Show the same answer with three scopes
+   and three upper bounds on possible improvement, 0, 44 and 63.
+   Every loss pattern through three erasures is at least as well
+   served. Four losses can reverse the choice.
+2. A+ · [[file:../C1545/index.org][C1545 · expected regret]]. One fixed rival across
+   scenarios can be much tighter than allowing a clairvoyant
+   rival to change on every draw. Keep unfinished blocks in the
+   evidence. No real-world guarantee without a credible law.
+3. A · [[file:../C1546/index.org][C1546 · search uncertainty]]. A changing sampler can
+   accumulate coverage against one fixed optimizer. First test
+   whether deterministic coverage or a direct bound is cheaper.
+4. A · [[file:../C1547/index.org][C1547 · unreliable hints]]. Two separate caches
+   can guarantee 40% joint success against wrong hints while
+   retaining 80% on correct hints. Pooled storage changes the game.
+5. A for theory, conditional for product · [[file:../C1548/index.org][C1548 · sampling]].
+   At fixed geometry a temperature-independent proposal count
+   can hide a prohibitive per-step cost. Require explicit constants.
+
+* Measurement advice for Opus
+:PROPERTIES:
+:ID: org:01a270c2-c010-7673-a7f3-bd4f81ab8786
+:ADDED: [2026-12-13 Sun 11:55]
+:END:
+Report time to first checked witness, first gap below a declared
+threshold, and proof of optimality. Include all runs that miss
+the deadline. Track certificate size, memory traffic, work spent
+on rejected candidates and verification latency. Batch independent
+scenario rows and packed syndrome updates. Compare scalar and
+vectorized implementations at equal precision, plus one thread
+and the same total worker budget. Include startup and transfer.
+Do not use a solver's own gap display as independent verification.
+Keep scenario seeds, solver randomness and realized execution
+noise distinct. Use the existing scheduling comparator controls
+in [[file:~/src/ergodis-private/notes/C1288/index.org][Ergodis C1288]]. No implementation or benchmark was run here.

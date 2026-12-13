@@ -58,8 +58,12 @@ the draw law.
 :END:
 Fix an optimizer Y* by a deterministic tie break. Let q_i(Y)
 be a predictable lower bound for the conditional probability
-of a valid radius-r hit at step i. For a mixture one can multiply
-the ball probability by the share assigned to the known draw.
+of a valid radius-r hit at step i given the full earlier draw
+history, including proposals still in flight. Marginal probabilities
+can fail for correlated draws. For a mixture one can multiply
+the ball probability by the share assigned to the known draw
+when every hit earns a checked score within the modulus. Otherwise
+include a lower bound on conditional evaluation success too.
 No assumption about the other component is needed. Maintain a
 proved superset S_t of possible optimizers containing Y*. At
 any time certify loss ≤ω(r) with error probability at most δ
@@ -93,7 +97,7 @@ fixed unknown optimum must explain the whole run.
 For n=4,m=2,r=1 a miss requires the complementary pair. Alternate
 weights (3,3,1,1) and (1,1,3,3). Each normalizer is 22. The
 product of the two miss probabilities is 9/484 for EVERY center.
-Multiplying independent worst cases gives 81/484. Two uniform
+Multiplying per-step worst cases gives 81/484. Two uniform
 independent draws give 1/36. Precommitting to two complementary
 sets gives deterministic coverage, the stronger simple control.
 These comparisons concern a fixed problem and the sampling rule.

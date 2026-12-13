@@ -72,3 +72,12 @@ if a known theorem gives the same bound under these hypotheses.
 - [[file:../C1533/index.org][C1533 · solver budgets]]
 - [[file:../C1534/index.org][C1534 · active inference]]
 - [[file:../C1542/index.org][C1542 · observation timing]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73f3-73c7-81e6-a26733f8f266
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]
+- [[file:../C1546/index.org][C1546 · Randomized search coverage]]

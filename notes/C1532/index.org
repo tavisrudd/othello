@@ -139,3 +139,12 @@ work. Opus retains implementation choices. No Ergodis changes.
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
 - [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]
 - [[file:../C1540/index.org][C1540 · Learning from eviction failures]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73dd-75de-a8b5-2e6bf4413512
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+- [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]

@@ -102,3 +102,11 @@ costs need one block action for relative interval width below
 :END:
 
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7414-71f4-94ef-0613069d40e9
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1546/index.org][C1546 · Randomized search coverage]]

@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1547
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c1-f470-74e0-aad9-f5964e66fb3f
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+#+title: C1547 — Test coordinated eviction under unreliable batch predictions
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c1-f470-74e0-aad9-f595499d1a82
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Test coordinated eviction under unreliable batch predictions
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c1-f470-74e0-aad9-f594ca3753fd
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Private assessment under notes/C1547/. Use [[file:../C1543/learning.org][the reviewed proof]]
+and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
+Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]].
+
+* TODO Test coordinated eviction under unreliable batch predictions
+:PROPERTIES:
+:ID: org:01a270c1-f46f-709c-9c12-9589d93cfa80
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Compare advice-robust policies under the same irreversible
+separate-slot model. Check the intermediate consistency range
+for three requests. Contrast a shared error source with
+independent true labels and with pooled capacity. Pin down what
+the teacher knows before eviction. Deliver an exact small frontier
+and one plausible workload. Without separate slots and batch
+scoring keep the example as a falsifier of broader claims.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7420-768f-a409-a41e9ab3c56e
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1505/index.org][C1505 · Pooling control]]
+- [[file:../C1509/index.org][C1509 · attention-subset-cost]]
+- [[file:../C1520/index.org][C1520 · Teacher control]]
+- [[file:../C1540/index.org][C1540 · Learning from misses]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]

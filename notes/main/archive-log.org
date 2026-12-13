@@ -42,6 +42,7 @@
 - [2026-12-13 Sun 11:26] [[file:../C1532/index.org][C1532]] — Two certified modes, sharp rolling budget, uncertain observations and actuator outcomes, asynchronous recourse. Reviewed proof and proposal only.
 - [2026-12-13 Sun 11:40] [[file:../C1534/index.org][C1534]] — Four reviewed portfolio reports and ranked experiments. Follow C1535 for distributed knowledge, interventions and responsibility.
 - [2026-12-13 Sun 11:41] [[file:../C1535/index.org][C1535]] — Reviewed knowledge, recovery responsibility and intervention proofs. Main sequence links both comparisons. No implementation or priority claims.
+- [2026-12-13 Sun 11:56] [[file:../C1543/index.org][C1543]] — Reviewed search, repair, regret, advice and sampling proofs. See opus.org for priority order and three Ergodis assessments.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

@@ -61,3 +61,11 @@ No product performance claim. Keep evidence and decisions here.
 
 [[file:rounds.org][Five decisions, ranks and evidence]] · [[file:alternatives.org][analytical controls]] · [[file:2026-12-13-reserve.org][sealed comparison]].
 All four computational replays matched. [[file:dropout.org][Repair]] and [[file:modular.org][modular rank]] checks are independent hand probes.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7444-717a-8be7-d4ffb10b36a8
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1547/index.org][C1547 · Robustness to wrong hints]]

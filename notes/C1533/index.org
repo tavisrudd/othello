@@ -51,3 +51,12 @@ No code, public changes or performance inference.
 
 - [[file:../C1534/index.org][C1534 · information versus solve value]]
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73e8-7338-9bf7-5b2b6b13ff09
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+- [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]

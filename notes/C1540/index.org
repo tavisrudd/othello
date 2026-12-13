@@ -73,3 +73,11 @@ ridge-width transfers with their own source cards.
 - [[file:../C1532/index.org][C1532 · execution model]]
 - [[file:../C1534/index.org][C1534 · active inference]]
 - [[file:../C1541/index.org][C1541 · paired gate outcomes]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-744f-7784-afc9-1c384cddeae8
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1547/index.org][C1547 · Robustness to wrong hints]]

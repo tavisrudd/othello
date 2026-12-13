@@ -54,3 +54,11 @@ Check the literature and hypotheses before settling the headline. Link the claim
 
 - [[file:../C1537/index.org][C1537 · Agreement under private losses]]
 - [[file:../C1538/index.org][C1538 · Delayed feedback and recovery]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73c4-7211-a216-fcff1078e52c
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1544/index.org][C1544 · Optimal physical repair]]

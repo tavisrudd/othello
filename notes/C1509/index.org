@@ -78,3 +78,11 @@ before public preparation. Keep all measurements with Opus.
 :END:
 
 - [[file:../C1540/index.org][C1540 · Learning from eviction failures]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7438-71cb-bd95-3db33cd8cf73
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1547/index.org][C1547 · Robustness to wrong hints]]

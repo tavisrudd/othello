@@ -1,0 +1,60 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1545
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c1-f3dd-75ff-a78b-fa6e5f17398f
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+#+title: C1545 — Test anytime bounds on expected regret with unfinished scenario solves
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c1-f3dd-75ff-a78b-fa6d2bd52d1a
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Test anytime bounds on expected regret with unfinished scenario solves
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c1-f3dd-75ff-a78b-fa6cb50fda24
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Private assessment under notes/C1545/. Use [[file:../C1543/bounds.org][the reviewed proof]]
+and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
+Coordinate evidence with [[file:~/src/ergodis-private/notes/C1697/index.org][Ergodis C1697]].
+
+* TODO Test anytime bounds on expected regret with unfinished scenario solves
+:PROPERTIES:
+:ID: org:01a270c1-f3dd-75ff-a78b-fa6b6a958fe4
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Audit multiple-replication gap estimates, sequential inference
+and sample-average bounds with inexact solves. Start with the
+three-policy example. Compare the single-challenger product,
+the chord relaxation and the independent block maxima on equal
+data. Vary completion order and deliberately omit a slow block.
+Deliver precise coverage for the declared deployment, a failure
+case and proof cost. Separate a last incumbent from a mixture.
+Retain the established validation route if it dominates.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73d1-7033-90ff-7a54f1c19872
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1532/index.org][C1532 · Two certified modes]]
+- [[file:../C1533/index.org][C1533 · Compute budget]]
+- [[file:../C1536/index.org][C1536 · Sensing comparison]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+- [[file:../C1546/index.org][C1546 · Randomness in search]]

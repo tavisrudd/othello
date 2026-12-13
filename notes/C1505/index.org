@@ -63,3 +63,11 @@ Test the whole query interval and arbitrary positive reweighting. Separate final
 :END:
 
 - [[file:../C1540/index.org][C1540 · Learning from eviction failures]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-742c-77ed-932e-ba35b0bb7c38
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1547/index.org][C1547 · Robustness to wrong hints]]

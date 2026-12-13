@@ -1,0 +1,59 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1546
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c1-f422-754b-b597-47e357336c4c
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+#+title: C1546 — Decide when randomized subset search can certify a useful loss bound
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c1-f422-754b-b597-47e25b665ecb
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Decide when randomized subset search can certify a useful loss bound
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c1-f422-754b-b597-47e1accf912d
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Private assessment under notes/C1546/. Use [[file:../C1543/coverage.org][the reviewed proof]]
+and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
+Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]].
+
+* TODO Decide when randomized subset search can certify a useful loss bound
+:PROPERTIES:
+:ID: org:01a270c1-f422-754b-b597-47e0793c9d8f
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Check adaptive random search and weighted covering designs.
+Compare exact ball mass, cell bounds and deterministic coverage
+for an actual fixed-size workload. Start with the complementary
+pairs. Verify the score modulus, conditional draw law, repair
+success and all randomized approximation errors. Give an
+explicit budget at which the guarantee becomes informative or
+a reason to reject it. Retain ordinary global bounds if cheaper.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73fe-705c-bf09-f2a7725512af
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1524/index.org][C1524 · Fixed-size fitting]]
+- [[file:../C1525/index.org][C1525 · Movement of a subset law]]
+- [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
+- [[file:../C1545/index.org][C1545 · Regret under uncertain demand]]

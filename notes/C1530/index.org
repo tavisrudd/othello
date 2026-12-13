@@ -139,3 +139,11 @@ induces. Keep the quota proof independent until those checks.
 :END:
 
 - [[file:../C1542/index.org][C1542 · When to observe a noisy network]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7465-726b-98a7-f6d84fdb5854
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1548/index.org][C1548 · Sampling near singular ground states]]

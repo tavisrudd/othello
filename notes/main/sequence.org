@@ -114,6 +114,11 @@ answering the slider with [[file:../C1509/2026-12-13-control.org][fifteen totals
    state. The [[file:../C1532/cadence.org][rolling budget]] prices exact calls on a common
    deadline. Next controller comparison · [[file:../C1533/index.org][C1533]]. Keep the
    proposed experiment separate from the paper count.
+   - [[file:../C1543/index.org][C1543 · certified heuristics]]. [[file:../C1543/opus.org][Opus handoff and third-party theory]].
+     First [[file:../C1544/index.org][C1544 · repair bounds]] and [[file:../C1545/index.org][C1545 · uncertainty in expected regret]].
+     Then [[file:../C1546/index.org][C1546 · search coverage]], [[file:../C1547/index.org][C1547 · prediction robustness]]
+     and [[file:../C1548/index.org][C1548 · sampling]]. These are research gates, with no
+     change to approved paper scopes or the Ergodis queue order.
    - [[file:../C1534/index.org::*Portfolio decision · 13 December][C1534 · active inference across the portfolio]]. Start with one
      batch versus adaptive testing. For AI compare what the
      cache learns from a miss with the cost of causing it.

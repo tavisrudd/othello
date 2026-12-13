@@ -134,3 +134,11 @@ and sampling. No public paper scope or speed claim approved.
 :END:
 
 - [[file:../C1536/index.org][C1536 · Parallel diagnostics]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7409-7135-b091-e48d6aa41720
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1546/index.org][C1546 · Randomized search coverage]]

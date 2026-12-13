@@ -67,3 +67,11 @@ threshold example, with no thermodynamic interpretation.
 - [[file:../C1531/index.org][C1531 · switching priority]]
 - [[file:../C1534/index.org][C1534 · thermal and epistemic objectives]]
 - [[file:../C1536/index.org][C1536 · batch design]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7471-74ad-a163-399e94df152d
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1548/index.org][C1548 · Sampling near singular ground states]]

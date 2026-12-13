@@ -67,3 +67,11 @@ Keep a comparator gap explicit if the best fixed design is unknown.
 - [[file:../C1532/index.org][C1532 · acknowledgment timing]]
 - [[file:../C1534/index.org][C1534 · epistemic reward]]
 - [[file:../C1537/index.org][C1537 · two receivers]]
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-73ba-7460-82a5-ec83ba4f2bc9
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1544/index.org][C1544 · Optimal physical repair]]

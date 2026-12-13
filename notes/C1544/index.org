@@ -1,0 +1,61 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1544
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c1-f390-73b4-8d53-9daae061f568
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+#+title: C1544 — Certify repair quality across nested neighborhoods of physical probes
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c1-f390-73b4-8d53-9da9c8ea79b6
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Certify repair quality across nested neighborhoods of physical probes
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c1-f390-73b4-8d53-9da856fdb900
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Private assessment under notes/C1544/. Use [[file:../C1543/discrete.org][the reviewed proof]]
+and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
+Coordinate evidence with [[file:~/src/ergodis-private/notes/C1698/index.org][Ergodis C1698]].
+
+* TODO Certify repair quality across nested neighborhoods of physical probes
+:PROPERTIES:
+:ID: org:01a270c1-f390-73b4-8d53-9da748998b0b
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Check the syndrome projection bound against coding and local
+repair literature. First attempt to close the two-replacement
+interval [28,72] with physical halves and one-loss safety.
+Preserve a checked incumbent and lower bound after each split.
+Test the four-loss reversal. Compare with direct enumeration.
+Deliver the sharpest justified interval, a small proof trace
+and the cost of checking it. Keep the unrestricted floor of nine
+separate. Stop if structure costs more than brute force and
+retain the one-change result as a diagnostic.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-7388-727a-9037-b3c296424ba4
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1515/index.org][C1515 · balanced-trace-decoding]]
+- [[file:../C1526/index.org][C1526 · Original forty]]
+- [[file:../C1537/index.org][C1537 · Common bits]]
+- [[file:../C1538/index.org][C1538 · Adaptive comparator]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]

@@ -1,0 +1,57 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1548
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1543 portfolio study of modern heuristics for Ergodis. Tavis wants theoretical advances and established third-party guarantees.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a270c1-f4b9-7326-8d9f-d400b472729c
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+#+title: C1548 — Quantify the practical cost of a geometry-aware low-temperature sampler
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a270c1-f4b9-7326-8d9f-d3ffdf3fad0b
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Quantify the practical cost of a geometry-aware low-temperature sampler
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a270c1-f4b9-7326-8d9f-d3fed93c25aa
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Private assessment under notes/C1548/. Use [[file:../C1543/landscape.org][the reviewed proof]]
+and [[file:../C1543/opus.org][the ranked comparison]]. No public or code changes.
+
+* TODO Quantify the practical cost of a geometry-aware low-temperature sampler
+:PROPERTIES:
+:ID: org:01a270c1-f4b9-7326-8d9f-d3fd6a4244a0
+:ADDED: [2026-12-13 Sun 11:54]
+:END:
+
+Check geometric proposals against independence samplers and
+replica transport. For conference-noise-metastability bound a
+usable minorization constant and price mixture evaluation.
+Compare symmetry moves, isotropic proposals and ordinary exchange
+at the same observable and start. Deliver explicit finite-temperature
+limits or state why the asymptotic result is impractical.
+Do not transfer an equilibrium guarantee to physical dynamics
+or a search gap without a separate argument.
+
+* Certified heuristic comparisons · 13 December
+:PROPERTIES:
+:ID: org:01a270c3-745b-7336-8c1d-72db122a9b37
+:ADDED: [2026-12-13 Sun 11:56]
+:END:
+
+- [[file:../C1530/index.org][C1530 · Controlled dynamics]]
+- [[file:../C1542/index.org][C1542 · Observation timing]]
+- [[file:../C1543/index.org][C1543 · Certified heuristics and uncertainty]]
