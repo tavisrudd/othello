@@ -137,8 +137,8 @@ for some padded-word sequence in this class, namely
  \sum_{i=1}^{\lfloor(r-1)/2\rfloor}p^i .                     \tag{3}
 \]
 There is no assertion of attainment by constant terms of Laurent
-polynomials. For example the five-sample sequence modulo eight
-uses two coordinates against the worst-case bound of four.
+polynomials. For example the five-sample integer sequence S_m modulo eight in
+[[file:opus.org::*A. Read the five-sample coefficient modulo eight][Opus A]] uses two coordinates against the worst-case bound of four.
 
 For r=1 use the one-coordinate digit product. For r≥2 take all
 block weights zero except c(0)=1 and some length-r words assigned
@@ -175,5 +175,27 @@ Thus the exact minimum from the finite Smith test is one plus
 \(\sum_{i=1}^{r-1}\min(p^i,(p-1)p^{r-i-1})\).
 For i≤floor((r−1)/2) the first term is the smaller or tied. The
 remaining terms telescope, giving (3). This lower bound uses the
-padded-input linear model only. It gives no lower bound for computing
-one coefficient, the number of deterministic states, or running time.
+padded-input linear model only. For these witnesses it also lower-bounds the number of states in
+any deterministic automaton with output on states reading the same
+padded words. Indeed each state is a basis row, each transition matrix
+has a single one in each row at its successor, and the final column
+lists state outputs. This does not determine the minimum state count
+for those witnesses, or give a running-time lower bound for one index.
+
+For the specific S_m modulo eight one can even count deterministic
+states exactly. The row (x,y) in Opus A goes to (x,2x+2y) on zero
+and (4x+y,0) on one. The output is x. Starting at (1,0), the possible
+rows form the following closed set, with the entries grouped by x.
+
+#+begin_example
+x     1      4     6       2       0
+y    0,2,6   0     0,4     0,4     0
+#+end_example
+
+For reachability, successive zeros give the three rows at x=1.
+A one after each gives the rows with y=0 at x=4,6,2. A zero from
+the latter two gives y=4 and a one from x=4 gives (0,0). The two
+updates preserve the list directly. Distinct rows are distinguished
+by the empty continuation if x differs, and by the single digit one
+otherwise. Hence nine deterministic output states are necessary and
+sufficient, although just two ring coordinates suffice.
