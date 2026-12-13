@@ -1,0 +1,114 @@
+#+title: C1497 · A common transcript for adaptive Stieltjes recovery
+#+date: 2026-12-13
+
+Supplement to [[file:proof.org][the fixed-design proof, 95df68859]]. Private, pending
+independent verification. No change to the known-mass bit theorem.
+
+* Exact oracle and statement
+:PROPERTIES:
+:ID: org:01a26e92-0f3a-77dc-adf1-c4f4b8403cd4
+:ADDED: [2026-12-13 Sun 01:43]
+:END:
+
+Fix a nonempty target set E of positive gaps. A deterministic algorithm
+first acquires at most m ≥ 1 scalar coefficients, then estimates the
+whole function on E. A first visit to h returns F(h). The jth visit
+returns (−1)^(j−1) F^(j−1)(h)/(j−1)!. Each h>0 and the stopping
+decision may depend on all earlier answers. Cost counts coefficients.
+All data are exact. The loss is sup over g∈E of |estimate(g)/F(g)−1|.
+
+For nonzero positive laws μ on [0,∞) with ∫ dμ/(1+x)<∞, F(g) =
+∫ dμ(x)/(x+g), the minimax loss is exactly
+
+  inf_{h_1,…,h_m>0} sup_{g∈E} 2|B(√g)|/(1+B(√g)²),
+  B(z) = ∏_{j=1}^m (z−√h_j)/(z+√h_j).
+
+The same equality holds restricting the class to laws with at most
+m+1 finite atoms and arbitrary positive weights. Here that restriction
+means purely atomic measures on finite sites. The infimum need not
+be taken by any particular design. The fixed-design theorem supplies
+the upper bound. Thus the Θ(R log(1/ε)) count for reporting the
+whole log-gap interval of length R≥1 persists under adaptation.
+
+* One branch determines the lower bound
+:PROPERTIES:
+:ID: org:01a26e92-0f3a-77dc-adf1-c4f3382f54ab
+:ADDED: [2026-12-13 Sun 01:43]
+:END:
+
+Answer every query with the coefficients of F_0(g)=1/√g. This is
+the law dx/(π√x), by x=t² and elementary integration. Take the
+actual list of visits along this branch, with repetitions. If needed
+pad to m by any positive gaps. Form B from this completed list.
+For real −1<α<1 put
+
+  H_α(z)=(1+αB(z))/(1−αB(z)),
+  F_α(g)=H_α(√g)/√g.
+
+On the closed right half-plane |B|≤1 since each factor has that
+property. Thus H_α is bounded there, analytic through its boundary,
+and has strictly positive real part (multiply by the conjugate
+denominator). For a real w>0,
+
+  H_α(w) = (1/π) ∫_{−∞}^∞ w Re H_α(it)/(w²+t²) dt.
+
+Indeed integrate w H_α(z)/(w²−z²) around a right semicircle with
+its imaginary diameter traversed upward. The arc vanishes by
+boundedness. Clockwise orientation and residue −H_α(w)/2 give the
+formula after taking real parts. By conjugation the real part is even.
+Consequently F_α has positive density Re H_α(i√x)/(π√x), bounded
+above and below by positive multiples of the reference density.
+At every visited gap h, F_α−F_0 vanishes to at least the number of
+visits there since g↦√g has nonzero derivative and B has the required
+zero. Thus each such law generates exactly the same branch.
+
+For fixed g let b=B(√g). The two answers F_α(g), F_{−α}(g) have
+absolute difference divided by sum equal to 2|αb|/(1+α²b²).
+Every common estimate has worst relative error at least this ratio.
+Taking α↑1 and the supremum over g gives the lower bound for this
+list, hence at least the infimum over lists. No endpoint law at
+α=1 is required. The same pair works simultaneously over E before
+taking this limit.
+
+* Why finite atomic laws suffice
+:PROPERTIES:
+:ID: org:01a26e92-0f3a-77dc-adf1-c4f21b9f831d
+:ADDED: [2026-12-13 Sun 01:43]
+:END:
+
+Any l≥1 distinct query kernels including, if needed, one target
+kernel can be matched on these laws using at most l atoms. To see
+this, write k_1,…,k_l for the strictly positive kernels in question.
+Use the probability measure proportional to k_1 dμ and average the
+vector (k_2/k_1,…,k_l/k_1), whose coordinates are integrable.
+The mean lies in the convex hull of the range on (0,∞). Indeed
+it lies in the closed convex hull by separation. A supporting
+hyperplane at a relative boundary mean would force the vector into
+that hyperplane almost everywhere. By continuity and full support
+this holds everywhere, contradicting a proper support in the affine
+hull. A relative interior point is already in the convex hull, by
+approximating vertices of a small enclosing simplex in the affine
+hull. The singleton case is immediate. Carathéodory gives at most
+l sites. Multiply each weight by ∫ k_1 dμ and divide it by k_1
+at its site to match all the original integrals.
+
+In particular every reference prefix through m is feasible in the
+atomic class, so running a policy specified only on feasible histories
+is legitimate and it must stop by m. At a given g compress each of
+the two completing laws using the query kernels and that target.
+The resulting histories and two target values are unchanged. The
+atoms may now depend on g, which suffices for a supremum over pairs
+of laws and targets. There is no assertion of simultaneous finite
+compression on an infinite target set.
+
+* Boundary
+:PROPERTIES:
+:ID: org:01a26e92-0f3a-77dc-adf1-c4f1bd794eb9
+:ADDED: [2026-12-13 Sun 01:43]
+:END:
+
+The oracle chooses gaps before any individual target is revealed.
+An oracle allowed to query a disclosed singleton can read it exactly.
+The statement gives no lower bound for known masses, known total
+measure, arbitrary derivative orders at unit cost, arbitrary linear
+functionals, randomized expected loss or adaptive noisy data.
