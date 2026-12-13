@@ -1,0 +1,223 @@
+#+title: C1530 · A stable controller can produce a persistent allocation bias
+
+* A paired experiment
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cdb5b8fa438
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+Use the [[file:../C1525/audit.org][fixed-size audit]] with n=4096, m=64.
+Split off a quarter of the collections as one language group.
+The goal is equal expected coverage per item. Compare two
+controllers under the same persistent, centered disturbance.
+Use the [[file:switching.org][six-state oscillator controller]] as a controlled source
+of correlated noise, observed at the ends of blocks. This is a
+proposed coupling of models. No such coupling is assumed in
+=conference-noise-metastability= itself.
+
+In the first controller the state is stable and its measured
+log odds difference averages to zero. Nevertheless the smaller
+group receives *more* service than requested in the long run.
+Slowing the oscillator switches can increase this bias. The
+second controller observes actual service and corrects cumulative
+debt. For bounded disturbances its worst count discrepancy grows
+only as the square root of log time, under the hypotheses below.
+
+* An exact two-group reduction
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cda8f41a894
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+Take p=m/n<1/2. Group A has fraction a<1/2 of n items, B the rest,
+with both groups nonempty. Give every A item log weight θ and
+every B item log weight zero. Let x,y be individual inclusion
+rates in A,B. Then ax+(1−a)y=p. Define
+\[
+ u(\theta)=\operatorname{logit}x-\operatorname{logit}y .
+\]
+This is the difference the full odds update seeks to eliminate.
+At θ=0 all rates equal p, and κ=u'(0)=n/(n−1). Indeed the
+uniform covariance has diagonal d=p(1−p) and off-diagonal
+−d/(n−1), so x'(0)=κd(1−a) and y'(0)=−κda.
+All functions are analytic near zero by the finite partition sum.
+Solving for x as a function of u gives
+\[
+ x=p+d(1-a)u+\tfrac12 d(1-2p)(1-2a)(1-a)u^2+O(u^3).
+\]
+To check, substitute y=(p−ax)/(1−a) and differentiate the
+difference of logits twice at x=p. The derivatives are
+1/[d(1−a)] and −(1−2p)(1−2a)/[d²(1−a)²]. Thus the inverse
+is strictly convex on a neighborhood of zero.
+
+* Stable tracking, wrong average
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd927beb3d5
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+Use the relaxed population update with additive actuator error
+\[
+ \theta_{t+1}=\theta_t-\gamma u(\theta_t)+\sigma Z_t,\qquad
+ \rho=1-\gamma\kappa,\quad |\rho|<1.
+\]
+Let Z be stationary, bounded by one and centered. This update
+uses exact current rates. It does not integrate realized counts.
+For small σ>0 choose a fixed q strictly between |ρ| and one.
+On a small interval about zero the deterministic part has
+derivative of magnitude ≤q. The interval of radius σ/(1−q)
+is invariant for all disturbance sequences once σ is small.
+Iteration from the remote past gives the unique stationary
+solution there by contraction. Initial states there forget
+their differences at rate q^t for a common input.
+
+Stationarity forces E u=0. Thus if Z has positive variance,
+u cannot be constant, and Jensen gives E x>p for every such
+small σ. This uses no time asymptotic expansion and no specific
+noise spectrum. If an actual draw is made from each current law,
+the stationary expected excess count after N rounds in group A
+is exactly Na n(E x−p). For ergodic forcing and independent
+draw randomization the same slope holds almost surely by
+ergodic averaging and the bounded martingale difference law.
+One can instead use the stationary expectation alone.
+
+** Two clocks with identical one-time distributions
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd825391b38
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+In the limiting six-state chain take Z=+1 on three vertices
+and −1 on the others. For cross-triple rate αr and block
+duration T the lag-j covariance is c^j with c=exp(−6αrT).
+Compare α=1 with α=1/10. The one-time law is identical.
+Taylor expansion and the geometric filter give uniformly
+\[
+ \theta_t=\sigma\sum_{j\ge0}\rho^j Z_{t-1-j}+O(\sigma^2),
+ \quad
+ E u^2=\frac{\kappa^2\sigma^2}{1-\rho^2}
+                   \frac{1+\rho c}{1-\rho c}+O(\sigma^3).
+\]
+Indeed the nonlinearity is O(σ²) each step on the invariant
+interval. Sum the linear error geometrically. In the double sum
+for the variance, group terms by |i−j| using the lag covariance.
+Combining with the inverse expansion proves
+\[
+ E x-p=
+ \frac{d(1-2p)(1-2a)(1-a)\kappa^2}{2(1-\rho^2)}
+          \frac{1+\rho c}{1-\rho c}\sigma^2+O(\sigma^3).
+\]
+For ρ>0 slow switching increases the leading drift, for ρ<0
+it decreases it. At γ=1/κ the leading term is independent of c.
+For ρ=1/2 take T=log(2)/(6r). The ratio of the slow to fast
+leading coefficients is
+\[
+ \frac35\frac{1+2^{-1/10}/2}{1-2^{-1/10}/2}>1 .
+\]
+The unbiased one-time noise histogram cannot predict this effect.
+For the unrelaxed full step γ=1, ρ=−1/(n−1), so the effect of
+changing correlation is weak at large n. Do not claim a large
+correlation effect for that tuning.
+
+For the stationary physical oscillator process use the valley
+contrast, zero outside, subtract its μ mean and divide by one
+plus the absolute value of that mean. This gives a centered
+input bounded by one which tends to the stated contrast in
+finite-dimensional distributions at block times. For the variance
+coefficient only two-time convergence is needed by summable
+domination. For fixed small σ the stationary response expectation
+also converges by truncating the filter history using contraction
+and then taking the finite-dimensional limit. No rate in ε,
+path approximation or exchange with a diverging control gain
+is required.
+
+** What to integrate
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd7915d9d8a
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+If the disturbance has a nonzero mean, the same recurrence gives
+E u=σ E Z/γ. This is a first-order calibration error. A constant
+small input is already enough. For centered disturbances replace
+u by (x−p)/(d(1−a)) in the update. The linearization is unchanged
+and stationarity now forces E x=p exactly. This fixes mean drift
+but still leaves realized sampling noise. At balanced group sizes
+or half occupancy the quadratic coefficient vanishes, so those
+are useful negative controls.
+
+For actual service use the [[file:sampled.org][sampled quota controller]] instead.
+The score disturbance σ Z_t on the A group is bounded and may
+be observed before drawing. Integrate the actual item deficits
+and tilt by them. Then the equal-quota maximum count difference
+through N draws is √(2 log N/η)+O(1) almost surely under the
+linked model. Each item's deviation from Np is bounded by that
+spread. The group deviation is at most its size times the spread.
+This changes conditional laws, and no longer guarantees the
+original product law each round. A biased record of actual counts
+can restore linear drift. Demand an explicit choice of output.
+
+* Stale corrections versus stale recomputation
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd64e59b10d
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+Delay by one block in the incremental log-odds controller
+linearizes to θ_{t+1}=θ_t−γκθ_{t−1}. Its characteristic
+polynomial is z²−z+γκ. For 0<γκ≤1/4 both roots lie in (0,1),
+and beyond this they are conjugates of modulus √(γκ).
+Thus the linear threshold is one. At equality the linear
+modes have period six. No nonlinear cycle is asserted. At
+γ=1 undelayed control is locally attracting for n>2, whereas
+a one-block stale increment is unstable. The growth factor
+√(4096/4095) can conceal the instability in short simulations.
+See [[file:control-sources.org::*Which feedback actually transfers?][the prior delay comparison]] for general lags.
+
+Now recompute a whole new score from the stale score and its
+matching stale response, instead of adding a stale increment
+to the current score. For uniform targets and γ=1 the scalar
+rule becomes θ_{t+1}=θ_{t−1}−u(θ_{t−1}), locally stable
+for n>2 by the two decoupled subsequences. The full score
+version has an explicit drifting-target bound.
+
+** Drifting sparse targets
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd5741a7cb9
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+Use the [[file:../C1524/2026-12-13-variance.org][deleted field]] F and work in oscillation norm
+modulo constants. Suppose all desired vectors b_t are interior
+with sum 64 and maximum ≤1/32. Write l_t=logit b_t and let
+β*_t denote exact fitted scores. Between two fits the straight
+line in *rates* stays under the cap. Along it
+\((I-F')d\beta^*=d\ell\). The [[file:../C1525/audit.org][sparse derivative estimate]]
+gives operator norm at most q=.00054 for F' on the quotient.
+Thus a bound v on the integral of the oscillation norm of dℓ
+along each such one-step segment bounds the optimum motion
+by v/(1−q), by the geometric inverse series.
+
+Use β_{t+1}=l_{t+1}+F(β_{t-j})+e_t with 0≤j≤min(t,L) and
+osc e_t≤a₀. This requires the new target to be known when
+issuing the update. Put E_t=osc(β_t−β*_t). Whenever
+E_{t−j}+(L+1)v/(1−q)≤.0004, the score segment to the new
+optimum stays at rates ≤exp(.0004)/32<.0313 by the averaging
+derivative of F. Consequently
+\[
+ E_{t+1}\le q E_{t-j}+q(L+1)v/(1-q)+a_0 .
+\]
+For B=[q(L+1)v/(1−q)+a₀]/(1−q), require
+max(E₀,B)+(L+1)v/(1−q)≤.0004. Induction then gives
+\(E_t\le B+q^{\lceil t/(L+1)\rceil}(E_0-B)_+\).
+These are deterministic small-motion conditions, without an
+assumption that sampling errors automatically obey them.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27098-ae2b-77d4-b6db-4cd4938f0eca
+:ADDED: [2026-12-13 Sun 11:09]
+:END:
+In the asymmetric group example the convex inverse link converts
+variance to a persistent service bias. The controlled oscillator
+clock changes that variance at fixed histogram, and gain can
+reverse the effect. Counting realized service changes the
+long-run error class again. The fast static iteration alone
+cannot detect any of these distinctions. A real controller must
+specify which signal is sensed, whether an entire command or
+only a correction is delayed, and how rare selection events are
+represented. The optimal gain under uncertain lag and the
+numerical cost of certifying conditional odds remain open.
