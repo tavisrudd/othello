@@ -1,0 +1,366 @@
+#+title: C1543 · A low-temperature sampler using the five flat directions · 13 December 2026
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5cee5d83697
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Zero full-text reads. Six partial primary checks below. No
+priority or performance verdict.
+
+For [[file:../../papers/conference-noise-metastability/body.tex][conference-noise-metastability]] prioritize a direct independent
+Metropolis proposal over tuning a temperature ladder. At any fixed
+total variation tolerance it takes a bounded number of proposals
+as ε→0 from *every* initial point. A closely matched proposal
+that gets the local length scales right but ignores the five flat
+directions can require order ε^{−4} steps. These are private
+mathematical deductions awaiting independent review. The sampler
+uses ideal continuous draws and real arithmetic. No numerical
+constants for convergence, implementation or measured speedup.
+
+The objective matters. To find a ground state, use the known
+ground-state graph directly. To randomize the valley at zero tilt,
+a random signed symmetry already suffices within the valleys.
+To sample the entire equilibrium distribution use the proposal
+below. To model physical switching, none of these artificial jumps
+can replace the diffusion or its proved finite-time-distribution
+limit.
+
+* Proposal and proof
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5cd0c13712b
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Use the shifted potential U≥0 of the paper on the nine-dimensional
+flat quotient torus. Fix a bounded smooth tilt V. Relative to the
+Riemannian volume let
+\[
+  \pi_\varepsilon(z)=Z^{-1}\exp(-U(z)/\varepsilon-V(z)).
+\]
+We use the paper's simplex symmetry, ground-state graph, restoring
+rates, uniform quartic comparison and noise-induced selection
+theorems. In particular \(Z\sim m_\star\varepsilon^{7/2}
+\sum_i e^{-V(s_i)}\). All constants may depend on this fixed
+landscape and tilt.
+
+** An envelope without solving the curved minimization problem
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5ccfcdecbaa
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+At each of the six vertices s_i decompose a horizontal lift of
+z−s_i as x+y with four soft and five fast orthogonal coordinates.
+There are five soft lines L through this vertex tangent to the
+ground circles. For one line define
+\[
+ h_L(x,y)=|y|^2+|x|^2\operatorname{dist}(x,L)^2 .
+\]
+Use every lift with length at most 10. Explicitly, project phase
+differences plus integer multiples of 2π onto the zero-sum
+hyperplane, counting each distinct lift once. The projected
+integer lattice is discrete since its entries are multiples of
+1/10 before scaling by 2π. Thus the number of lifts is bounded
+uniformly. Taking all ten phase differences in [−π,π] guarantees
+one of length at most π√10<10. Let H(z) be the minimum of h_L
+over all these choices, including all vertices.
+
+There is c>0 independent of temperature such that U≥cH.
+
+1. Near s_i the paper gives
+   \(U\ge c_1(q(x)+|y-y_*(x)|^2)\), where the quartic q is
+   comparable to \(|x|^2\min_L\operatorname{dist}(x,L)^2\).
+   The analytic minimizing graph y_* vanishes on the five lines
+   and begins at order three. Its derivative is O(|x|²). Integrate
+   from the nearest line projection to x to get
+   \(|y_*(x)|^2\le C|x|^4\min_L\operatorname{dist}(x,L)^2\).
+   Thus \(|y|^2\le 2|y-y_*|^2+C' q(x)\) locally. The raw
+   linear coordinates suffice.
+2. Away from small vertex neighborhoods the remaining ground
+   arcs are compact segments. In straight horizontal coordinates
+   from an incident vertex each runs along L with y=0, with
+   total arc length \(\sqrt{48/5}\,\pi/2<10\). A neighborhood
+   therefore has a lift in the permitted ball. Its h_L is at
+   most a fixed multiple of squared transverse distance. The
+   positive normal Hessian gives the reverse lower bound on U
+   by compactness and Taylor expansion.
+3. Outside those open neighborhoods of the ground set, U has a
+   strictly positive minimum and H is bounded. No exclusion of
+   higher local minima is required.
+
+** A draw in elementary variables
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5cbcb9a0f09
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Choose one of the 30 vertex-line pairs uniformly. On its full
+Euclidean lift use density proportional to
+\((1+h_L/\varepsilon)^{-4}\). The following construction avoids
+angular rejection near a flat direction.
+
+- Draw D with Gamma shape 1/2 and rate one. Put κ=D/ε.
+- Draw y as a centered five-dimensional normal with covariance
+  I/(2κ). Independently given κ, choose a uniform angle φ in
+  (0,π), a uniform direction u on the two-sphere perpendicular to
+  a chosen unit vector v along L in the soft space, and an
+  independent unit-rate exponential E.
+- Set \(r=(E/(\kappa\sin^2\phi))^{1/4}\) and
+  \(x=r(v\cos\phi+u\sin\phi)\).
+
+Indeed the soft volume element is r³ dr sin²φ dφ dσ(u).
+The radial density contributes exactly the sin²φ factor.
+Integrating the soft exponential gives
+\[
+  4\pi\int_0^\pi\frac{\sin^2\phi}{4\kappa\sin^2\phi}\,d\phi
+       =\pi^2/\kappa.
+\]
+Together with the five fast coordinates the exponential normalizer
+is \(\pi^{9/2}\kappa^{-7/2}\). Mixing the normalized densities
+over D therefore yields
+\[
+  \frac{6}{\pi^5\varepsilon^{7/2}}(1+h_L/\varepsilon)^{-4}.
+\]
+The power four exceeds the integrability threshold 7/2.
+
+If the lift is longer than 10, stay put. Otherwise map back to
+the torus. The resulting proposal subdensity p is the sum of
+the displayed densities divided by 30 over all eligible lifts
+and pairs, since the covering maps are local isometries. Evaluate
+the sum at both the candidate and the incumbent. Using only the
+generating component in the ratio is not justified. Accept a
+candidate z' from z with probability
+\[
+ \min\{1,\pi_\varepsilon(z')p(z)/(\pi_\varepsilon(z)p(z'))\}.
+\]
+All normalizers cancel. The symmetric minimum of forward and
+reverse probability fluxes proves invariance.
+
+** Uniform bound and a sharp failure control
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5ca28420262
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+The term attaining H gives
+\[
+ \frac{\pi_\varepsilon(z)}{p(z)}
+ \le C e^{-cH(z)/\varepsilon}(1+H(z)/\varepsilon)^4\le M
+\]
+for all sufficiently small ε and all z. Take M>1. Hence the
+accepted transition density, the minimum of p(z') and
+\(p(z)\pi_\varepsilon(z')/\pi_\varepsilon(z)\), is at least
+\(\pi_\varepsilon(z')/M\). At every step the kernel thus
+contains a common draw from equilibrium with probability 1/M.
+Splitting it off gives total variation error at most
+\((1-1/M)^k\) after k proposals, including the overlength
+self-loops. The algorithm needs no value for M. To *certify*
+a sufficient finite k requires such a value.
+
+Replace h_L everywhere in the proposal by \(|y|^2+|x|^4\).
+This keeps the soft scale ε^{1/4}, fast scale ε^{1/2}, heavy
+tails, vertices and truncation. Its normalizer is still a finite
+constant times ε^{7/2} by dilation. At a fixed interior arc point
+all eligible lifts stay a positive distance from zero, so the
+proposal density is O(ε^{1/2}). The target density is of order
+ε^{−7/2}. The chance to move is at most the proposal-to-target
+ratio there, O(ε^4), by integrating the second term of the
+accepted minimum. The initial point is a stationary null set,
+so the atom that remains gives a worst-start lower bound of
+order ε^{−4} steps to get below 1/2 in total variation. Conversely
+a bounded lift always exists and the replacement polynomial is
+bounded on that ball. Thus proposal density is at least a constant
+times ε^{1/2} globally. The same minorization proves a matching
+worst-start upper order. This compares two specified kernels,
+without implying slow mixing from every typical start.
+
+* Other baselines and what they measure
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c92289fec5
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+** Ordinary exchange
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c843fdad90
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Take two independent equilibrium replicas at temperatures ε and
+T≥ε with the same dimensionless V. The expected ordinary swap
+acceptance is twice the probability that the hotter replica has
+the smaller U. This follows by exchanging integration variables
+on the side with acceptance below one. The equal-energy event is
+null since U is nonconstant analytic. With both temperatures
+tending to zero and T/ε→R finite, the paper gives independent
+unit-rate Gamma limits of shape 7/2 for U divided by its own
+temperature. Thus the acceptance tends to
+\[
+ 2\Pr\{B<1/(1+R)\},\qquad B\sim\mathrm{Beta}(7/2,7/2),
+\]
+by transforming the two Gamma variables to their sum and one
+fraction. For T/ε→∞ acceptance tends to zero by tightness of the
+cold scaled energy and absence of a hot scaled atom at zero.
+The effective shape is 7/2 despite nine ambient dimensions.
+Geometric ladders give constant limiting overlap at fixed ratio.
+This is a stationary diagnostic, with no mixing-time implication.
+
+** Transport between replicas
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c742d80348
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+One can also avoid a long ladder in the two-cold-replica limit.
+In disjoint small vertex balls exchange the two points after
+dilating each in its own vertex chart to the destination
+temperature. A temperature ratio R multiplies soft coordinates
+by R^{1/4} and fast ones by R^{1/2}. Perform the move only if
+both initial and both proposed points belong to their assigned
+balls. Else stay. This is an involution with unit combined
+Jacobian, since the two determinants are R^{7/2} and R^{−7/2}.
+Use the ordinary Metropolis correction for the product density.
+
+At stationarity the scaled coordinates are tight, including in
+raw charts since y_* is cubic. On bounded scaled sets,
+\(U(\varepsilon^{1/4}X+\varepsilon^{1/2}Y)/\varepsilon\)
+in a vertex chart tends uniformly to \(q(X)+3|Y|^2\) by the
+paper's fast Hessian and Taylor expansion. V tends to its value
+at that vertex. Each point retains its scaled coordinates and
+vertex as it moves between temperatures. The log ratio tends
+to zero in probability and the chart tests pass with probability
+tending to one. Thus acceptance tends to one even for T/ε→∞
+when T→0. Exchange alone preserves the unordered vertex labels
+inside the balls. High acceptance cannot supply missing modes.
+
+** Exact symmetry and the actual dynamics
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c61e0d5344
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+At V=0 the signed simplex symmetry acts transitively on six
+equivalent vertex balls. Applying a uniform group element is
+always accepted and makes the new label uniform conditional on
+any starting point in these balls. It preserves U and therefore
+cannot give full equilibrium from a fixed point by itself.
+At nonconstant V the acceptance correction for a uniform group
+proposal is min(1,exp(V(z)−V(z'))). The
+[[file:../C1534/physics.org][equal-partition example]] shows why matching equilibrium should
+not be used to certify the physical switching law. The physical
+diffusion has its own ε^{−3/2} switching scale for specified
+starts. This is a different unit of work and a different process.
+
+* Extension and limits
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c5427ef93d
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+The independent proposal extends to the paper's general
+quartic-junction theorem with d>2 soft and f fast directions,
+common dimensions, and at least one incident line at every vertex.
+Use a lift cutoff exceeding both the covering radius and the maximum
+arc length. A smooth fast graph may begin at second order, but
+its derivative is still O(|x|), so its squared norm is bounded
+by a constant times q from its vanishing on the lines. This
+suffices for the same lower energy comparison. Keep all incident
+lines with fixed positive mixture weights. For fixed κ, radial
+integration contributes a factor
+\((\kappa\sin^2\phi)^{-d/4}\). Hence take angle density
+proportional to \(\sin^{d/2-2}\phi\) and replace E by a unit-rate
+Gamma variable of shape d/4. This gives the exponential kernel
+with normalizer proportional to κ^{−s}, s=f/2+d/4. The same
+Gamma(1/2) mixing gives a power −s−1/2 and total proposal scale
+ε^s, matching the partition function. Thus the minorization
+continues to hold. At d=2 the angular law fails to normalize.
+The raw dilation exchange above used the stronger cubic estimate
+and is asserted only for the ten oscillators.
+
+* Primary comparisons
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c4a9ea3100
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+Cache keys identify the actual preprints. Hashes are SHA-256.
+
+- Guanyang Wang, [[https://arxiv.org/abs/2008.02455v6][Exact Convergence Analysis of the Independent Metropolis-Hastings Algorithms]],
+  depth =partial=, v6, 19 August 2021, =arXiv:2008.02455=,
+  =763fbd574959a7d23850cfc07dcfb51692582816a74112f955e58f8d056c8686=.
+  Checked abstract, §3.1 Theorem 1, Corollary 1 and Theorem 2
+  through (3.3). Credit the bounded density ratio criterion to
+  the earlier result identified there as [MT96, Theorem 2.1],
+  depth =secondary only=, original unexamined. The comparison
+  here uses a direct minorization for the truncated draw with
+  its extra self-loop. The model-specific job is to bound the
+  density ratio independently of temperature.
+- Daniel Rudolf and Björn Sprungk,
+  [[https://arxiv.org/abs/2202.12127v1][Robust random walk-like Metropolis–Hastings algorithms for concentrating posteriors]],
+  depth =partial=, v1, 24 February 2022, =arXiv:2202.12127=,
+  =272d7379761a437679c7b3273549838a144bb6d0c7c47fa05450b6ed053b0e4d=.
+  Checked abstract and Theorem 11 opening hypotheses. Their
+  abstract distinguishes Gaussian spectral gaps from acceptance
+  and jump-distance comparisons under Laplace approximations.
+  A positive definite limiting Hessian as in Theorem 11 fails
+  at the junctions here.
+- Cristian Predescu, Mihaela Predescu and Cristian V. Ciobanu,
+  [[https://arxiv.org/abs/physics/0310101v2][The incomplete beta function law for parallel tempering sampling of classical canonical systems]],
+  depth =partial=, v2, 2 December 2003, =arXiv:physics/0310101=,
+  =b147cccc3c6f252c9339cc03f1420e686ac3fea8adda59919b6f9a18a45fc2d9=.
+  Checked abstract and harmonic calculation at (15). Credit the
+  beta law and geometric spacing. Here the limiting Gamma shape
+  comes from a singular ground network.
+- Nicholas G. Tawn and Gareth O. Roberts,
+  [[https://arxiv.org/abs/1808.10415v1][Accelerating Parallel Tempering: Quantile Tempering Algorithm (QuanTA)]],
+  depth =partial=, v1, 30 August 2018, =arXiv:1808.10415=,
+  =f5e1f961e56042d41602c602ca0f283d05feca202d18b140c69c8f8d19d339fe=.
+  Checked Gaussian transport (7), mode allocation and acceptance
+  after (8)–(9). Credit the reversible chart tests and scaling
+  idea. A uniform square-root dilation misses the quartic scale.
+- Michele Invernizzi, Andreas Krämer, Cecilia Clementi and Frank Noé,
+  [[https://arxiv.org/abs/2210.14104v2][Skipping the Replica Exchange Ladder with Normalizing Flows]],
+  depth =partial=, v2, 5 December 2022, =arXiv:2210.14104=,
+  =b6f7305d3c061c8fb2c673154bdde7fc72fe1eb3e24061a948be783238f37d81=.
+  Checked learned replica exchange description, (2)–(4) and
+  the mapped exchange probability following the training account.
+  These are direct precedents for correcting imperfect transport.
+  No comparison with a trained model was run.
+- Mathias Niepert, [[https://arxiv.org/abs/1408.2052v1][Markov Chains on Orbits of Permutation Groups]],
+  depth =partial=, v1, UAI 2012, =arXiv:1408.2052=,
+  =bce5bbbe8fe8daf8f745f623b60ae1adacd7fb0dd393acce193281ee644109ad=.
+  Checked abstract and the two-step orbital construction.
+  The original chain there has finite state space. The present
+  torus move uses an elementary finite group of isometries.
+
+Web, 13 December 2026. First five heading/URL matches per query,
+30 including repeats. Selected primary comparators on geometry,
+ratio bounds and exchange mechanics. No exhaustive search for
+other proposals or claim of precedence.
+
+- =site:arxiv.org Predescu incomplete beta law parallel tempering exchange acceptance harmonic models temperature schedule=
+- =site:arxiv.org transformed replica exchange normalizing flows transport maps parallel tempering swaps acceptance rates QuanTA Tawn Roberts=
+- =site:arxiv.org group symmetries orbit Markov chains orbital MCMC permutation side information approximate symmetry Markov chains=
+- =site:arxiv.org parallel tempering rapid mixing counterexample bottleneck swaps local acceptance slow mixing entropy barriers=
+- =site:arxiv.org independent Metropolis Hastings exact convergence uniform ergodicity bounded ratio Mengersen Tweedie Wang 2022=
+- =site:arxiv.org Bayesian posterior singular concentration independent Metropolis low temperature robustness Laplace approximation Schillings Wacker=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270bf-db58-73c4-8ca5-b5c35c770dd6
+:ADDED: [2026-12-13 Sun 11:52]
+:END:
+
+The five lines solve two problems together. They produce the
+exact angular proposal and cover the entire regular arc without
+a separate learned chart. The isotropic control isolates what
+the typical fluctuation scales alone miss. A practical gate is
+a certified lower comparison constant, a cheaper bounded-lift
+enumeration, and matched effective-sample costs versus symmetry
+moves and ordinary exchange. The proof fixes dimension. Even a
+temperature-independent constant can be too small to use, and
+the number of vertices may itself be prohibitive on larger
+networks. No estimates are offered for unknown ground graphs,
+a changing tilt or arithmetic near arbitrarily small angles.
