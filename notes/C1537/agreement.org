@@ -7,12 +7,13 @@
 :END:
 Use the four lists of forty half-network readings in the table.
 There is no single best repair without a communication model.
-The two-change design preserving the most common information
+The displayed two-change design preserving the most common information
 without a message falls behind the 34-pair design after just one
 public bit. With two public bits only the latter of those two
 restores all 35 bits. These are exact optima for communication
 on each displayed list. [[file:repair.org][The separate repair argument]] compares
-the lists against other legal replacements.
+the lists against other legal replacements. See the [[file:frontier.org][complete rank frontier]]
+for the stronger comparison across every design.
 
 | Design | Bad pairs | b=0 | b=1 | b=2 | b=3 | b=4 | Messages for full recovery |
 |--------+-----------+-----+-----+-----+-----+-----+----------------------------|
@@ -133,8 +134,9 @@ defeats decoding. Puncturing one coordinate gives a length-12
 binary code of distance at least three and the same size.
 
 [[https://ir.cwi.nl/pub/6915/6915D.pdf][Best and Brouwer, The triply shortened binary Hamming code is optimal]]
-implies A(12,3)=256 by shortening the [15,11,3] Hamming code
-three times. The bound includes nonlinear codes. Therefore
+gives the upper bound A(12,3)≤256 including nonlinear codes.
+Shortening the [15,11,3] Hamming code on three information
+positions attains it. Therefore
 each message covers at most 1/16 of every such fiber. Sixteen
 are necessary and the XOR construction suffices. This resolves
 the arithmetic left open in [[file:../C1535/knowledge.org][the earlier note]] by direct application
@@ -174,8 +176,8 @@ a single announcement with no interaction or mask information.
   view forces every always-agreed function of the word to be
   invariant under all pair flips. The no-message quotient
   remains exact. Even when both happen to receive copies,
-  if either may privately miss the message and this is possible
-  for every mask, the same universal agreement obstruction
+  if either receiver may privately miss the message for every
+  word and mask pair where that receiver is ambiguous, the same universal agreement obstruction
   applies. For common knowledge at a particular successful run,
   assume also independent possible receipt flags, with all
   combinations possible for every word and mask. Change one

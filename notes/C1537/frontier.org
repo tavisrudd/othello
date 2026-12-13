@@ -1,0 +1,142 @@
+#+title: C1537 · Buy a replacement or send a bit? · 13 December 2026
+
+* Exact optimum over physical lists
+:PROPERTIES:
+:ID: org:01a270e2-d3c6-7513-a72d-8171cd3525ef
+:ADDED: [2026-12-13 Sun 12:30]
+:END:
+Start with the original forty readings. The rows below maximize
+the number of independent binary linear facts the two teams
+can always agree on. Use at most r legal replacements with the
+same one-erasure safety condition and one reliable public message
+with at most 2^b possible values from a sender seeing the word
+alone. There is no free signal from message length. The encoder may be
+nonlinear. Use [[file:agreement.org][the private-mask assumptions]] throughout.
+
+| r | b=0 | b=1 | b=2 | b=3 | b=4 |
+|---+-----+-----+-----+-----+-----|
+| 0 |   2 |   7 |  17 |  28 |  35 |
+| 1 |   7 |  17 |  27 |  35 |  35 |
+| 2 |  14 |  26 |  35 |  35 |  35 |
+
+Two replacements and no public bit favor a different design
+from two replacements and one public bit. The 38-pair witness
+is optimal at b=0 and gives 25 at b=1. The 34-pair witness
+gives 13 and 26 respectively. The proof below also excludes
+any single design attaining both maxima. If the cost of a
+replacement equals the cost of one public bit, sending two
+bits gives 17 facts, tying one of each and beating two repairs.
+At total budget three, public bits alone give 28, one repair
+and two bits give 27, and two repairs and one bit give 26.
+Acquisition can be reused across runs, so equal unit prices
+are only one interpretation.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a270e2-d3c6-7513-a72d-817055928429
+:ADDED: [2026-12-13 Sun 12:30]
+:END:
+For a list with syndrome class sizes m write S_q for the sum
+of min(m,q) over classes. The [[file:agreement.org][linear agreement theorem]]
+gives S_q−5 for q=2^b. The [[file:repair.org][no-message proof]] gives the
+first column. The four witnesses attain the displayed values.
+For a fixed list the checksum can be progressive. Number slots
+within classes from zero and send the XOR of their labels on
+ones, least significant bit first. Every prefix gives the
+corresponding optimal grouping for that list.
+
+Keep the [[file:repair.org][notation of the physical proof]]. The original classes
+are three groups of five singles, V of size ten, T of size
+thirteen and singleton types a,b' (the latter is called b in
+the physical proof). After r changes each old class splits into
+at most 2^r new types by projection. Mergers never increase S_q.
+For r=1 this gives S_2≤3·4+4+4+2=22 as needed. Only two
+interior upper bounds remain.
+
+** One repair and two public bits
+:PROPERTIES:
+:ID: org:01a270e2-d3c6-7513-a72d-816fab12b0b5
+:ADDED: [2026-12-13 Sun 12:30]
+:END:
+The free splitting bound is S_4≤3·5+8+8+2=33. We need 32.
+Removing a repeated type leaves it in the zero projection,
+with only one permitted nonzero refined type. This loses at
+least one from the displayed bound. Removing b' merges V and
+T in projection, also losing capacity. On removing a, if the
+inserted B set K misses any of 345 then the corresponding five
+singles do not split, losing one. Otherwise K=345 gives a V
+cut of size three, and K=1345 or 2345 gives a T cut of size
+at most three, up to complements. The smaller side can use at
+most three of the four slots allowed in its bin. In all cases
+S_4≤32.
+
+** Two repairs and one public bit
+:PROPERTIES:
+:ID: org:01a270e2-d3c6-7513-a72d-816e82050e2b
+:ADDED: [2026-12-13 Sun 12:30]
+:END:
+For two independent removed columns each projected class allows
+four types, except the zero class which allows only three. Their
+respective contributions to S_2 are at most eight and six.
+Smaller removal rank permits at most two types per old class,
+already sufficient. Two repeated types removed give at most
+6+5+8+8+2=29. Removing both singletons merges V and T and
+gives at most 2+15+8=25. Removing b' with a repeated type
+merges V and T, giving at most 6+10+8=24 if a five is touched
+plus one for a, or 6+15+1=22 if a large class is touched.
+Removing a with a large class gives at most 6+15+8=29,
+since the remaining large class merges with b'.
+
+Only removal of a and a single in column 3 remains after
+relabeling. The projected classes in order are the zero class,
+singles for 4 and 5, V, T and b'. This gives
+S_2≤6+5+5+8+8+1=33. We must lose two. Use the
+[[file:../C1544/two.org::*Restrictions from physical readings][cut restrictions]] and
+[[file:repair.org::*Why 19 is the ceiling and 38 is necessary there][the two-insertion analysis]].
+
+- If either K omits 3, the four retained singles there have
+  the same refined column by the zero-column obstruction.
+  Even with the two new slots this gives at most four, losing
+  two. Each omission of 4 or 5 leaves at most two bins in that
+  group, losing at least one. Two omissions in the same group
+  leave one bin and lose three.
+- With just one omission of 4 or 5, the other insertion includes
+  345. If it is 345 then its V cut of size three can contribute
+  at most three on that side and four on the other after a
+  further split. If it has size four the same argument applies
+  to its T cut. Either loses one more.
+- With no omissions, identical K give at most two V bins.
+  A nested 345 and four-element K give three V bins. Two
+  distinct four-element K give disjoint T cuts after possible
+  complements, hence at most three T bins. Each case loses at
+  least two.
+
+Thus S_2≤31. Moreover a design with fourteen initial facts
+must have nineteen types. In the case with a large class
+removed we already have S_2≤29. In the remaining case the
+nineteen-type proof forces no omissions, so every such design
+has either at most three V bins or at most three T bins.
+In the nested case V contributes at most six and T at most
+seven by the small T cut. In the disjoint case both T cuts
+have size at most three, leaving at least seven T positions
+in one bin. To finish this latter case, examine V. The two
+cliques of pairs inside 1345 and 2345 have sizes six each,
+intersection three and union nine. The tenth V slot is f(B).
+Hence V has counts (3,3,3,1), contributing at most seven.
+In either case S_2≤30. Thus the best rank after one bit among
+designs attaining fourteen facts initially is exactly 25, attained
+by the 38-pair witness. This proves the incompatibility.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270e2-d3c5-7065-a8e9-71683dc1b6ea
+:ADDED: [2026-12-13 Sun 12:30]
+:END:
+- Settled. Optimizing the public message for the selected list
+  gives an exact rank curve, and the physical restrictions
+  close all interior maxima at radii zero through two.
+- Settled. Optimizing agreement before hearing a message and
+  optimizing it after the first bit are incompatible at radius two.
+- Open. These are linear decision dimensions. Arbitrary utility,
+  interactive communication and unknown error locations change
+  the question. No performance or priority conclusion follows.

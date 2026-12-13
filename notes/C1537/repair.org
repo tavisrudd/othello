@@ -19,7 +19,7 @@ full agreement are *4, 3, 2*. At radius two these optima conflict.
 
 - The [[file:../C1544/two.org::*Witness and replay][pair-optimal repair]] has 34 losing pairs, 13 common
   bits and needs four public messages. All three values are
-  optimal with a public budget of two bits.
+  optimal when full agreement must be possible with two public bits.
 - Reaching 14 common bits costs at least 38 losing pairs and
   at least eight public messages. Both lower bounds are attained
   together. This is a restriction on that neighborhood, not
@@ -141,9 +141,8 @@ facts about the cuts.
    original list. The difference of the two expansions is
    an old check and hence constant within each syndrome type.
 2. If K contains 345 it must be 345, 1345 or 2345, since
-   f(B) remains in the list in the cases below. If f(B) was
-   itself deleted and then reinserted the design is already
-   within one change. On V the marked pairs are precisely
+   inserting f(B) either duplicates a retained slot or restores
+   a deleted one, leaving at most one effective change. On V the marked pairs are precisely
    the pairs in K, with f(B) unmarked, up to complementation.
    In the four-index cases the T marks lie on at most three
    singles in column 1 or 2 respectively, using the four-exchange

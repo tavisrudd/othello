@@ -78,8 +78,8 @@ Assign distinct four-bit labels within each class, reusing labels
 between classes. Announce the XOR of labels at ones. Every
 confusable pair separates. Each receiver now
 decodes uniquely, so all 35 bits are common. This proves exactly
-four fixed-length bits, leaving the minimum alphabet between
-15 and 16. No assumption of a reliable public channel can be
+four fixed-length bits. The argument here permits 15 or 16
+messages. [[file:../C1537/agreement.org][C1537 applies Best and Brouwer]] to prove exactly 16. No assumption of a reliable public channel can be
 silently dropped. If both views are pooled privately the task
 is different again.
 
