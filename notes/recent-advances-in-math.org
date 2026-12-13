@@ -6,6 +6,7 @@
   author pages, GitHub repositories, Lean community posts), plus reputable news (Quanta,
   Scientific American) where no primary source was reachable. Each item lists its sources.
 - Updated 2026-12-12 for [[#openai-dec12][OpenAI’s twelve new manuscripts]] and the techniques index.
+  See also [[#tensor-proof-search][the proof-search analysis]] and the separate [[#maxwell-sphere-check][physics claim check]].
   Earlier entries retain their original review dates.
 - Status vocabulary used throughout:
   - Claim :: stated by the authors; no proof public, or proof public but unchecked.
@@ -444,6 +445,93 @@ would turn a monodromy dimension into a lower bound on transcendence degree.
   Galois representations the stated conclusion locates both zeros and poles in
   the strip. It leaves open whether poles occur there.
 
+*** 2.9.4 What connects matrix multiplication, primes and proof search?
+:PROPERTIES:
+:CUSTOM_ID: tensor-proof-search
+:END:
+
+A check of two claims circulating on X, 12 December 2026. The posts were
+supplied as excerpts. The links below point to the underlying sources.
+I checked selected passages and statements. I have not verified the
+proofs, run the search or replayed Lean.
+
+**** What the plane measures
+
+Give a shared index m possible values and put its occurrences at points
+of an auxiliary plane. The cost in [[https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf][Arithmetic tensor geometry, p. 1]] is
+
+\[
+ \tfrac12\,\mathrm{perimeter}(\mathrm{conv}\{p_1,\dots,p_s\})\log_2 m.
+\]
+
+A bit shared between two points a unit apart costs one. Share the same
+bit among the vertices of a unit equilateral triangle and it costs 3/2.
+The substantive theorem limits how cheaply networks of two-point wires
+can simulate many such shared bits under specified approximation and
+divisibility conditions. The locations belong to tensor factors. No
+placement of the primes themselves in a plane is required.
+
+- [[https://github.com/openai/math/blob/main/history.md#november-24-2026][24 November]] · The [[https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf][matrix multiplication paper, p. 1]] claims the matching lower
+  bound giving exponent 9/4 over every field. Its argument passes through
+  tensor-network compression and a distinctness problem.
+- [[https://github.com/openai/math/blob/main/history.md#december-12-2026][12 December]] · The twelve manuscripts fall into three families. The
+  arithmetic comparison lets the authors combine approximations at
+  different primes even when each prime calls for a different linear
+  combination. See [[https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf][abc, p. 7 and §9]], [[https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][Vojta, introduction and §5]] and
+  [[https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf][Dedekind ERH, p. 11]]. The transcendence family includes Schanuel.
+  The common method is real. A single cost formula does not establish
+  any of those conclusions on its own. This check does not trace the
+  dependencies of every manuscript.
+
+**** How a failed search would produce one point
+
+[[https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][Vojta, Theorem A and §2, especially Lemma 2.1, pp. 9–10]] describes a
+search for a proper closed exceptional set Z and a constant C in a
+height inequality. Run two enumerations in parallel, one of candidates
+and one of formal proofs. Stop when a proof certifies a candidate.
+The theory restricts Replacement in ZFC to Σ₁₀₀₀ formulas and adds an
+arithmetic obstruction established separately in §§3–5.
+
+1. If the search never succeeds, completeness supplies a model in which
+   any particular candidate fails. Different candidates can fail at
+   different points in different models.
+2. Take finitely many candidates. Unite their exceptional sets and take
+   the largest constant. Irreducibility keeps the union proper. A point
+   defeating this more generous proposal defeats every proposal on the
+   list. This is the key to getting a *common* witness.
+3. Compactness now gives one model and one point defeating all standard
+   proposals. Pass to a countably saturated elementary extension. In the
+   projective embedding case the point escapes every standard height
+   bound because bounded degree and bounded height give a finite set
+   which one can add to Z.
+4. The arithmetic argument rules out that witness. This proves termination.
+   The paper separately addresses soundness for the success statement.
+   No practical running time follows from this reasoning.
+
+For general type the finiteness conclusions apply outside the geometric
+exceptional locus, with log general type and the stated models for integral
+points. The manuscript invokes Caporaso–Harris–Mazur, Theorem 1.1, to
+deduce uniformity for smooth projective curves of fixed genus ≥2 over
+a fixed number field. The [[https://github.com/openai/math/blob/main/lean/docs/383.md][family 383 Lean scope]] explicitly distinguishes
+its per-field finiteness statement from this uniform bound.
+
+**** What this could give our arithmetic work
+
+Apply the [[file:openai-math-2026-12-12-portfolio-comparison.org][curve argument for sym5-griffiths-level3]] to the
+[[file:C1472/argument-spine.org][C1472 specialization quotients]]. For a smooth projective curve of
+genus ≥2 over ℚ take empty boundary, degree one, A the canonical bundle,
+the same nonnegative height on both sides, ε = 1/2 and C = −1.
+Outside Z the inequality forces h/2 ≤ −1. Thus a computed Z would
+contain every rational point and be finite. Over a fixed number field
+choose C below the negative of its normalized log discriminant.
+
+For code distance ≥3 the proposed minimum genus δ−1 puts every
+deficient quotient in range. Given explicit models, height presentations
+and maps to the j-line, one could project these finite sets and test
+the candidates for actual degree loss. At distance two the genus-one
+quotients still require the separate rank analysis. This is conditional
+on Theorem A and the quotient argument. No point list has been computed.
+
 * 3. Anthropic
 ** 3.1 Claude-assisted mathematics before the 2026 internal models
 - Knuth, "Claude's Cycles" (2026-02-28, rev. 2026-03-02):
@@ -528,7 +616,9 @@ Pointers are to item numbers above.
   Lang–Silverman 1.4 (claims); Hodge for CM abelian varieties, Milne rationality, abelian
   Zilber–Pink 2.6 (claims); Mumford–Tate and periods 2.9.1 (claims); modularity of abelian surfaces 4.1.
 - abc / Szpiro / Vojta / Bombieri–Lang / effective Roth / subspace theorem: 1.4, 2.9.1–2.
-- Arithmetic tensor geometry, adelic comparison and Hodge filtrations :: 2.9.1.
+- Arithmetic tensor geometry, adelic comparison and Hodge filtrations :: 2.9.1 and [[#tensor-proof-search][2.9.4]].
+- Proof enumeration, completeness, compactness and effective exceptional sets :: [[#tensor-proof-search][2.9.4]].
+- Maxwell fields on the Poincaré homology sphere and amplitude normalization :: [[#maxwell-sphere-check][appendix]].
 - Complex and p-adic Schanuel, periods, odd and multiple zeta values :: 2.9.1.
 - Dedekind zeta functions, finite-order Hecke and Artin L-functions :: 1.4 and 2.9.3.
 - Additive combinatorics: 4.2; Erdős–Szemerédi 1.4.
@@ -564,3 +654,26 @@ Pointers are to item numbers above.
 - Algebraic geometry of threefolds/fourfolds: S^6 complex threefolds 1.5; cubic fourfolds and
   Kuznetsov's conjecture 2.6 (054); cubic threefolds and intermediate Jacobians: nothing found 4.7.
 - AI search plus formal verification as a method: 1.2, 1.3, 2.4, 2.6, 3.3.
+
+* Appendix · Separate claim check · electromagnetism on the Poincaré sphere
+:PROPERTIES:
+:CUSTOM_ID: maxwell-sphere-check
+:END:
+
+The anonymous [[https://zenodo.org/records/24616012][Zenodo preprint, v1, 28 November 2026]] is independent of
+the OpenAI releases. Its opening theorem proposes a source-free null
+Maxwell field on a quotient of the three-sphere by the binary icosahedral
+group. The prescribed energy already contains the electron mass and
+fine-structure constant. See the energy normalization on p. 2 and
+the discussion of amplitude and periods on p. 26.
+
+For source-free Maxwell equations on a fixed background, scaling both
+fields by a constant preserves the equations and scales the energy by
+the square of that constant. The author explicitly describes the integer
+parameter as changing the amplitude while the geometry stays fixed.
+A family with prescribed energies therefore needs an additional
+selection principle to explain why those energies occur in nature.
+The displayed construction alone does not derive particle properties
+from integers. This is a check of the inference in the circulating
+claim, leaving the field construction and physical interpretation
+unverified.
