@@ -53,3 +53,44 @@ region. Verify reconstruction bounds and a finite counterexample.
 Obtain an independent mathematical review. Record evidence, limits and
 disposition. Prepare a calibrated brief, strong visual argument and an
 applied comparison for Opus. Use a private report if no paper is justified.
+
+** Private verification · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e6f-f68b-75e8-bae5-12261a29e31f
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+[[file:proof.org][Finite proofs A–G]] frozen at 27b3c2536. [[file:regional.org][Independent-draw threshold]]
+at d4184d930. Both sent for independent technical review. Record the
+review and disposition separately. [[file:opus.org][Exact detector controls and Opus
+comparison]] at 96352300a. [[file:brief.org][Proposed charter, calibration and checklist]]
+and [[file:guide.org][visual plan]] at e1f6f45b6 with later regional addenda.
+The recommended home is a private report. No manuscript, experiment,
+implementation, novelty verdict or publication approved here.
+
+** Mystery ledger · ej and tt · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e6f-f68b-75e8-bae5-1225ad15c155
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+- Settled by B–C and E. A tiny within-cell variance of the efficient
+  score can coexist with total loss. The second nuisance fit consumes
+  the rest. At leverage one the nuisance direction itself disappears.
+  The equality condition is exact and the correction can jump at a
+  rank change.
+- Settled by F. A bounded nuisance interval makes a second channel
+  useful for a global test even when every efficient tangent is
+  retained everywhere. A third channel keeps the compressed nuisance
+  variance positive. The effect persists.
+- Closeout question. Can joint random reconstruction defeat independent
+  polarity loss? The supplement gives both endpoint equivalences on
+  the shrinking rectangle, using disjoint empirical-mean events along
+  the constant-firing curve. Its intermediate bounds do not coincide.
+  The exact critical-window value is open and unnecessary for either
+  equivalence. The many-alternative lower bound uses unknown intensity.
+- The finite tanh inequality already appears in Cohen and Fausti,
+  Theorem 5.1 with twice our TV normalization. See the brief for the
+  other calibration passages. No claim that the projection identities
+  or the bounds are new. Search cost, robustness to fitted models and
+  useful real-data partitions remain untested under the C1682 boundary.

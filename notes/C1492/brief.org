@@ -166,3 +166,18 @@ review, rendering, export and mirror steps remain pending.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Proposed supplement · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e6f-f67f-7076-84bc-47f4c0526aa0
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+[[file:regional.org][Regional reconstruction at d4184d930]] sharpens D–E for repeated
+observations. A curve with constant firing probability supports many
+alternatives that a single reconstruction cannot serve. The one-draw
+error can vanish while the n-draw error tends to one. This supplies
+a possible second result for the technical report after review.
+Keep its fixed positive intensity range and shrinking bias range
+beside the claim. Do not infer the exact intermediate limit or a
+minimax risk for a fixed task. No scope approval has been given.

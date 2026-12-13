@@ -80,3 +80,23 @@ in color and grayscale. Build the README accordion from the same
 final PDF and check mobile and desktop jumps. Have a fresh reader
 explain the missing second fit and why the common-label midpoint is
 unavoidable. No drawing, rendering or publication implied by this plan.
+
+* Optional regional plate · 2026-12-13
+:PROPERTIES:
+:ID: org:01a26e6f-f672-7461-a937-e2e91af21ebc
+:ADDED: [2026-12-13 Sun 01:06]
+:END:
+
+For the [[file:regional.org][separate supplement]] at d4184d930, insert after plate 5 if the
+technical review supports inclusion. On the curve ψ=−log cosh η all
+models have the same firing frequency. Draw five copies of the same
+two-thirds firing bar above five disjoint intervals for the average
+signed pulse. They share one reconstructed law, so some interval gets
+at most one fifth of its probability. Its own full law puts nearly
+everything there once nv² is large, by the Chebyshev bound in C of
+the supplement. Use open intervals, mark their half-width v/4 and
+label probability concentration as a bound. Increase the number of
+intervals slowly to force the reconstruction error to one. Pair this
+with the small-na² upper bound. What if local task information is
+preserved everywhere? Return to the two-channel test. This adds a
+separate scale question and leaves the one-draw calculations intact.
