@@ -1,0 +1,121 @@
+#+title: C1503 · The grouped width cap to within one dimension
+#+date: 2026-12-13
+
+* Bound for arbitrary block ranks
+:PROPERTIES:
+:ID: org:01a26ef0-4686-7424-8b94-9a8cff02cf56
+:ADDED: [2026-12-13 Sun 03:26]
+:END:
+
+Use the [[file:width.org][relational width characterization]] and [[file:path.org][path algorithm]].
+Fix $1\le b\le r$. If every row block has dimension at most b,
+then every robust selection, in every order, has a path of width
+at most
+\[
+              K=\min(r,b+\lfloor\log_q(1+r/b)\rfloor).      \tag{G}
+\]
+No minimality assumption is needed for this upper bound. When
+$b\ge2$, there are inclusion-minimal examples of rank exactly r
+in which every order requires width at least $\max(b,K-1)$.
+Thus one can reduce the cap in the algorithm to K, and at most
+one further dimension of universal improvement remains for the
+class with arbitrary ranks at most b. The singleton optimum has
+its own sharper formula in width.org.
+
+* A family on which every linear functional has large support
+:PROPERTIES:
+:ID: org:01a26ef0-4686-7424-8b94-9a8b9942f796
+:ADDED: [2026-12-13 Sun 03:26]
+:END:
+
+Use the dual arrangement $S_i\subset E=R^*$ of width.org, where R
+is the relation space. It spans E and
+$\sum_i\dim S_i-\dim E=r$. Write $\tau$ for the least number of
+linear coordinates jointly injective on each $S_i$. Equivalently
+one seeks a linear map $E\to\mathbb F_q^\tau$ whose kernel avoids
+all nonzero vectors in the union. If $\tau\le b$ there is nothing
+to prove.
+
+Restrict to a subspace H of smallest dimension on which the family
+$T_i=S_i\cap H$ still requires $\tau$ coordinates. The $T_i$ span H,
+since otherwise we could take their span. Set $b_i=\dim T_i$.
+Their excess $\sum b_i-\dim H$ is at most r. Indeed the addition
+map on $\bigoplus T_i$ has kernel contained in the kernel for
+$\bigoplus S_i$.
+
+Let f be any nonzero linear functional on H. Its kernel admits a
+map to $\mathbb F_q^{\tau-1}$ injective on every $T_i\cap\ker f$.
+Choose a vector u with $f(u)=1$. To extend the map to H one chooses
+the image of u. For each i with $f(T_i)\ne0$, the vectors of $T_i$
+with f value one form an affine space of size $q^{b_i-1}$.
+Each forbids one possible image of u if injectivity is to survive.
+Every nonzero f value scales to one. No extension works, so
+\[
+                   \sum_{i:f(T_i)\ne0}q^{b_i-1}
+                             \ge q^{\tau-1}.                 \tag{H}
+\]
+Thus deleting any collection of nonzero blocks with total weight
+strictly below $q^{\tau-1}$ leaves a family spanning H. Otherwise
+a nonzero f annihilating the rest would violate (H).
+
+Add nonzero blocks in any order until the next would bring total
+weight to or above that threshold, omitting that next block. The
+stopping point exists by (H). The omitted block weighs at most
+$q^{b-1}$, so the chosen weight is at least $q^{\tau-1}-q^{b-1}$.
+The remaining dimensions sum to at least $\dim H$. Since
+$j/q^{j-1}$ is nonincreasing for positive integers j,
+\[
+       r\ge\sum b_i-\dim H
+         \ge\sum_{\rm chosen} b_i
+         \ge b(q^{\tau-b}-1).
+\]
+Now $w\le\tau$ and trivially $w\le r$. This proves (G).
+
+* The lower example at every rank
+:PROPERTIES:
+:ID: org:01a26ef0-4686-7424-8b94-9a8ae4187213
+:ADDED: [2026-12-13 Sun 03:26]
+:END:
+
+Two identical full b-blocks in dimension b need width b since
+the first cut must be the first block. Raise any example to a
+larger rank by adjoining pairs of identical singleton blocks on
+new independent axes. Each pair remains essential. Projecting a
+path to the original space removes those steps since a zero
+step leaves the state unchanged. Thus the lower bound holds in
+every interleaving.
+
+Write $j=\lfloor\log_q(1+r/b)\rfloor$. For $j\le1$ the two-block
+example suffices. For $j\ge3$ take the final family in width.org
+with $d=j$. Its rank $bN_j-(b-1+j)$ is at most
+$b(q^j-1)\le r$. Its width is $b+j-1$, as required. At $j=2$
+and $q>2$ the same construction with d=2 works. Its dual spaces
+still meet and cover, every other collection after one omission
+still spans the dual, and there is no binary exception. Thus its
+width is $b+1$ and its rank is $bq-1$.
+
+For $j=2,q=2,b\ge2$ use a dual space E of dimension $b+1$.
+Take four distinct hyperplanes $S_i$ with normals
+$a,c,a+c,d$ for independent $a,c,d$ in $E^*$. The first three
+already cover E. Each pair of hyperplanes spans E, and each pair
+meets nontrivially. As in width.org embed $E^*$ in
+$\bigoplus S_i^*$ by restriction and take the quotient as the
+primal space. The four summands embed as b-blocks of total rank
+$3b-1\le r$. Single deletions preserve span and double deletions
+do not. The relation width is $b+1$.
+
+To check the path width in any order, split the four blocks into
+the first two and the last two. In each half the two primal blocks
+have direct sum, because a relation supported in that half vanishes
+on the other two hyperplanes and hence vanishes everywhere.
+The central cut lies in the intersection of the two half spans.
+Each vector there determines a unique relation by its two
+decompositions, bijectively. At either end the adjacent cut equals
+the end block. Condition (P) on the next step then says the
+projection of the central cut onto each summand of its half is
+onto. Explicitly adding either summand to the cut spans that
+half. This applies on both sides. The corresponding relation
+subspace therefore projects onto all four blocks and must have
+dimension at least $b+1$. The reverse bound follows from the
+relation width. This handles the binary exception and finishes
+the lower construction.
