@@ -1,11 +1,13 @@
 #+TITLE: Recent advances in mathematics, 2025 to December 2026 (research briefing)
-#+DATE: 2026-12-09
+#+DATE: 2026-12-12
 #+STARTUP: overview
 
 * How to read this briefing
 - Compiled 2026-12-09 from web searches and primary sources (arXiv abstract pages, lab posts,
   author pages, GitHub repositories, Lean community posts), plus reputable news (Quanta,
   Scientific American) where no primary source was reachable. Each item lists its sources.
+- Updated 2026-12-12 for [[#openai-dec12][OpenAI’s twelve new manuscripts]] and the techniques index.
+  Earlier entries retain their original review dates.
 - Status vocabulary used throughout:
   - Claim :: stated by the authors; no proof public, or proof public but unchecked.
   - Machine-checked :: a Lean proof compiles and has been checked by people other than the
@@ -173,6 +175,7 @@ Lean archives instead of papers. His arXiv author page (arxiv.org/a/alpoge_l_1) 
 - Significance :: If proved, the largest single change to Diophantine geometry in decades; the
   torsion, Serre uniformity and Szpiro statements bear directly on elliptic curves, modular curves
   X_0(N) and abelian varieties.
+- Follow-up :: See [[#openai-dec12][2.9]] for OpenAI’s 12 December release on several of the same problems.
 
 ** 1.5 Other 2026 Alpöge announcements (outside number theory)
 - Jacobian conjecture counterexample in dimension 3 (announced 2026-07-19/20 on X,
@@ -360,6 +363,85 @@ Lean archives instead of papers. His arXiv author page (arxiv.org/a/alpoge_l_1) 
   9/4, strongly polynomial LP (Smale's 9th), Exponential Time Hypothesis false, Kakeya via local
   smoothing. All claims; not examined here.
 
+** 2.9 Arithmetic tensor geometry, Diophantine problems and Dedekind ERH (12 December 2026)
+:PROPERTIES:
+:CUSTOM_ID: openai-dec12
+:END:
+- Release :: OpenAI added twelve manuscripts in three families. The repository dates the
+  announcement 12 December and the manuscript directories 11 December. The links below
+  pin the [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md#december-12-2026][announcement]] and [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/CONTENTS.md#family-382][catalogue]] to revision =2c4c41bc28c6=.
+- Status :: Claim throughout. Sources include the release notice, the twelve catalogue
+  abstracts and the three Lean scope notes. “Lean scope” records what OpenAI says
+  its Comparator statements cover. This briefing neither replays the formal proofs nor
+  checks that each statement captures the corresponding manuscript claim.
+- Chronology :: OpenAI cites the 7 December Alpöge announcement in connection with
+  families 383 and 384. Item 1.4 records what Alpöge released then. The shared problem
+  names alone do not establish that the hypotheses, constants or conclusions agree.
+
+*** 2.9.1 Family 382, eight manuscripts on tensors and transcendence
+How much information must move between points in the plane to reproduce a tensor?
+OpenAI first used this geometry in its 24 November work on the cost of matrix
+multiplication and finite Fourier transforms. Here the authors compare the same tensor
+at different places of a number field. Their proposed application to periods
+would turn a monodromy dimension into a lower bound on transcendence degree.
+
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf][Arithmetic tensor geometry]] :: The cost of sharing an index depends on the
+  size of the index and the half-perimeter of the convex hull of its locations. The
+  authors bound the cost of simulating many copies with simultaneous error constraints.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf][Adelic comparison for tensors and Hodge filtrations]] :: A product formula compares
+  local tensor measurements with a global one. A height bound controls the aggregate
+  discrepancy in the comparison used for Hodge filtrations.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf][Monodromy and algebraic relations among periods]] :: For the specified geometric
+  systems, a polynomial over the algebraic numbers vanishing at the period matrix
+  vanishes on its entire connected 2-adic monodromy orbit in Betti coordinates.
+  For a non-CM elliptic curve over a number field the authors claim algebraic
+  independence of both periods together with both quasiperiods.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Schanuels-conjecture-December-11-2026/paper.pdf][Schanuel’s conjecture]] :: A complex tuple together with its exponentials
+  has transcendence degree at least the rational rank of the tuple. This would imply
+  algebraic independence of e and π.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf][The Mumford–Tate conjecture for abelian varieties]] :: The authors claim the
+  conjecture at every prime over number fields and identify the transcendence degree
+  of the full H¹ period matrix with the dimension of the Mumford–Tate group.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf][Algebraic independence of odd zeta values]] :: The joint claim includes π and
+  all odd zeta values starting with ζ(3). The paper also proposes a basis of multiple
+  zeta values indexed by words in 2 and 3, including the empty word.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf][The conjectures of Leopoldt and Gross–Kuz’min]] :: Algebraic independence of
+  rationally independent normalized p-adic logarithms of algebraic numbers yields the
+  asserted regulator ranks for every prime and number field.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf][The p-adic Schanuel conjecture]] :: The rank bound holds for tuples
+  in the open disk of convergence of the p-adic exponential, for each prime p.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md][Lean scope for 382]] :: Includes both Schanuel statements, the zeta and regulator
+  results, and selected approximation results. The authors explicitly exclude the
+  general tensor bounds, the Hodge comparison, the period-orbit theorem and the
+  Mumford–Tate conjecture from the Comparator statements.
+
+*** 2.9.2 Family 383, three manuscripts on Diophantine problems
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-abc-conjecture-December-11-2026/paper.pdf][The abc conjecture]] :: For coprime positive integers with a + b = c and
+  ε > 0, the authors give an explicit bound on c / rad(abc)^(1+ε). For rational ε they
+  claim an algorithm computing the least constant and all maximizing triples.
+  They also treat number fields.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf][Vojta’s conjecture and strong Bombieri–Lang]] :: For bounded-degree points on smooth
+  proper integral varieties over number fields with normal crossings boundary, the
+  claimed truncated inequality makes a proper exceptional set and additive constant
+  computable. The applications include finiteness outside the geometric exceptional
+  locus over finitely generated fields of characteristic zero.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf][Effective Zilber–Pink for mixed Shimura varieties]] :: Fix a locally closed embedding into
+  projective space. For irreducible input, its degree effectively bounds the sum of
+  the degrees of all optimal subvarieties, including points. The
+  authors also give a listing algorithm under algebraic model and input hypotheses.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/383.md][Lean scope for 383]] :: Lists versions of all three results. The scope note distinguishes
+  finiteness over each field from the stronger bound on rational points depending only
+  on genus and number field mentioned in the catalogue.
+
+*** 2.9.3 Family 384, one manuscript on Dedekind zeta functions
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf][The extended Riemann hypothesis for Dedekind zeta functions]] :: For every number field K, all
+  zeros of its Dedekind zeta function in the open critical strip have real part 1/2.
+  Taking K = ℚ gives ordinary RH. This goes beyond the Dirichlet scope in item 1.3.
+- [[https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/384.md][Lean scope for 384]] :: Lists Dedekind zeta, classical RH, primitive Dirichlet
+  characters and finite-order Hecke characters. For Artin L-functions of finite
+  Galois representations the stated conclusion locates both zeros and poles in
+  the strip. It leaves open whether poles occur there.
+
 * 3. Anthropic
 ** 3.1 Claude-assisted mathematics before the 2026 internal models
 - Knuth, "Claude's Cycles" (2026-02-28, rev. 2026-03-02):
@@ -442,8 +524,11 @@ Lean archives instead of papers. His arXiv author page (arxiv.org/a/alpoge_l_1) 
 Pointers are to item numbers above.
 - Abelian varieties: rank stability 1.1; uniform torsion, Faltings height, effective Shafarevich,
   Lang–Silverman 1.4 (claims); Hodge for CM abelian varieties, Milne rationality, abelian
-  Zilber–Pink 2.6 (claims); modularity of abelian surfaces 4.1.
-- abc / Szpiro / Vojta / Bombieri–Lang / effective Roth / subspace theorem: 1.4.
+  Zilber–Pink 2.6 (claims); Mumford–Tate and periods 2.9.1 (claims); modularity of abelian surfaces 4.1.
+- abc / Szpiro / Vojta / Bombieri–Lang / effective Roth / subspace theorem: 1.4, 2.9.1–2.
+- Arithmetic tensor geometry, adelic comparison and Hodge filtrations :: 2.9.1.
+- Complex and p-adic Schanuel, periods, odd and multiple zeta values :: 2.9.1.
+- Dedekind zeta functions, finite-order Hecke and Artin L-functions :: 1.4 and 2.9.3.
 - Additive combinatorics: 4.2; Erdős–Szemerédi 1.4.
 - Arakelov geometry, heights, product formula, Bost slope inequality: 1.3 (RH proof); 1.4; height
   contradiction in H10 over Q 2.6.
@@ -462,16 +547,16 @@ Pointers are to item numbers above.
 - Finite group actions / Galois images: Serre uniformity mod p surjectivity 1.4; Fontaine–Mazur at 2
   2.6 (010).
 - Formal verification (Lean, comparator, independent kernels): 1.2, 1.3, 1.5 (Euler, S^6), 2.2,
-  2.4, 2.5, 2.6, 2.7, 3.3, 4.6. Isabelle: 1.5 (Jacobian).
+  2.4, 2.5, 2.6, 2.7, 2.9 (reported scope), 3.3, 4.6. Isabelle: 1.5 (Jacobian).
 - Heegner points / Gross–Zagier / Kolyvagin: not explicitly named in any primary text read; likely
   inputs to 2.6 (002, 006) but unconfirmed.
-- Iwasawa theory, Vandiver-type statements, K-groups of Z: 1.3.
+- Iwasawa theory, Vandiver-type statements, K-groups of Z: 1.3. Leopoldt and Gross–Kuz’min: 2.9.1.
 - Metaplectic forms, cubic theta functions, cubic Gauss sums: 2.6 (003 quasi-RH, 023).
 - Modular curves X_0(N), Mazur: FLT formalization 3.3 (Mazur's theorem as an ingredient); uniform
   Serre and torsion claims 1.4 would subsume large parts of Mazur's program B.
 - Modularity and automorphy lifting: 3.3, 4.1, 2.6 (030, 010); 1.6.
 - Shimura varieties, Zilber–Pink, André–Oort, o-minimality: 1.4 (mixed Shimura claim), 2.6 (016),
-  4.5 (Tsimerman).
+  2.9.2 (effective mixed case), 4.5 (Tsimerman).
 - Theta correspondence, seesaw, Siegel–Weil, Rallis inner product, GGP/Bessel periods, unitary
   groups, relative trace formula: 1.3.
 - Algebraic geometry of threefolds/fourfolds: S^6 complex threefolds 1.5; cubic fourfolds and
