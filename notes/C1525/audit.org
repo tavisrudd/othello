@@ -1,0 +1,167 @@
+#+title: C1525 · What would it cost to move an audit slot? · 13 December 2026
+
+* An application that reuses one fit
+:PROPERTIES:
+:ID: org:01a2708f-d551-720e-baf0-dede780aa505
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+Use [[file:../C1524/2026-12-13-variance.org::*Two updates with one marginal computation for a proposed retrieval audit][the retrieval audit]] for Ergodis C1675. Choose exactly
+64 distinct collections from 4,096. After fitting a law with
+specified inclusion rates, a quality team wants to give more
+coverage to one language, date range or document source. How
+much would reallocating coverage alter the selection law?
+For example partition the collections into 64 banks of 64.
+Pair banks as donors and recipients. For each of the 32 pairs
+put −1/64 on each donor and +1/64 on each recipient. These
+are directions in expected counts. A simultaneous change with
+coefficients u shifts rates by Gu where G has these columns.
+One can also contrast each of 32 banks with the same reference
+bank. This makes the comparisons overlap.
+
+Use a specified interior rate vector x with sum 64, such as
+the achieved rates at a given fit. Restrict changes to feasible
+ones, with a one-sided test at active bounds. These are changes
+to target rates, not derivatives of an inequality-constrained
+optimizer through an active-set switch. Keep the desired and
+achieved rates separate throughout.
+
+* A bound for an entire finite change without computing the fit
+:PROPERTIES:
+:ID: org:01a2708f-d551-720e-baf0-dedd3776e006
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+For a positive product-weight size-m law write C for indicator
+covariance, D=diag(d), d_i=x_i(1−x_i), M=D−ddᵀ/Σd_i. Work
+modulo constant scores, with zero-sum right sides. Use the
+[[file:../C1523/sampling.org::*A direct match][imported Cesari and Colomboni comparison]] C≥M. In the
+notation of [[file:../C1524/2026-12-13-variance.org::*Sharper derivative for rare items][the rare-item proof]], the deleted log ratio F has
+derivative I−D⁻¹C because x is the gradient of log partition.
+On the quotient this derivative has real eigenvalues 1−λ where
+λ are the generalized eigenvalues of (C,M). Indeed D⁻¹ takes
+zero-sum vectors to representatives of their M-inverse images.
+An oscillation bound on the derivative therefore gives
+\[
+                  M\preceq C\preceq (1+q)M .
+\]
+Specifically, for any such law with m=64 and max x_i≤.0313
+the reduced rate bound is .0313/(1−.0313)<.033. Put
+h=1/(64·.967). The [[file:../C1524/2026-12-13-variance.org::*Sparse selections gain another factor][sparse derivative estimate]] gives
+\[
+ q=.00054 >
+ .0313\left(\frac{.033}{64\cdot.967^2(1-h)^2}+\frac h{1-h}\right).
+\]
+Here the supremum over the unit cube gives the induced oscillation
+norm by subtraction of the minimum and rescaling. No common
+positive lower margin enters q. The same holds for the fitted
+rates in the example with the certified C1524 marginal error.
+
+For any two such rate lists x,y let p_x,p_y denote their
+fixed-size product laws. Then
+\[
+ \frac{\sum_i {\rm KL}({\rm Ber}(y_i)\Vert{\rm Ber}(x_i))}{1+q}
+ \le {\rm KL}(p_y\Vert p_x)
+ \le \sum_i {\rm KL}({\rm Ber}(y_i)\Vert{\rm Ber}(x_i)).
+\]
+Indeed each interior rate vector has unique scores modulo constants
+by [[file:../C1524/projection.org][equality projection]] and positivity of C on the quotient.
+The convex conjugate of log partition has gradient the fitted
+scores and Hessian C⁻¹ on the tangent space by differentiating
+the mean map. Its Bregman difference is the displayed joint KL
+by substituting the exponential densities. The sum of negative
+binary entropies has Hessian D⁻¹, the quadratic form of M⁻¹
+on zero-sum changes. Invert the spectral bounds and integrate
+the two Hessians along the segment with weight 1−t. The cap
+persists throughout. Thus the binary sum overestimates the
+finite joint cost by at most 0.054 percent relative to the
+true cost. This is a sparse refinement of the earlier
+[[file:../C1524/projection.org][factor-two comparison]]. Computing this interval needs just
+the target lists. It gives no sampling law by itself.
+
+For a hand control begin at x_i=1/64 everywhere. Transfer half
+an expected slot between two disjoint banks. Their final rates
+are 1/128 and 3/128 and all others are unchanged. Multiply
+the two binary divergences by 64 and use the displayed interval.
+If desired, exact verification reduces to three groups by symmetry.
+Do not time a full-dimensional iterative solve against a grouped
+instance without giving the direct method the same symmetry.
+
+* Local sensitivities and one block product
+:PROPERTIES:
+:ID: org:01a2708f-d551-720e-baf0-dedc74730980
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+At one fit set K=GᵀC⁻¹G. The KL cost at x+tGu starts at
+t²uᵀKu/2 for fixed u. The matrix K prices every combination,
+including cross terms. For this local question let A=C, B=M.
+The same algebra applies to grouped or damped A,B under
+congruence and addition of the same positive semidefinite
+penalty, taking compatible right sides on the common quotient.
+The KL interpretation here concerns only the original problem.
+
+Write X=B⁻¹G, Y=AX, R=G−Y and H=GᵀX. Form
+\[
+ J=2H-X^\top Y,\qquad T=R^\top B^{-1}R .
+\]
+From completing the square, K=J+RᵀA⁻¹R, so
+\[
+ J+T/(1+q)\preceq K\preceq J+T,\qquad
+ \frac q{1+q}T\preceq q^3 K .
+\]
+For the width inequality conjugate by B and diagonalize the
+resulting operator. In those coordinates R has multiplier
+1−λ on the transformed right sides, so T≤q²H≤q²(1+q)K.
+This proves a relative interval width ≤.00054³ < 2^(−32)
+for every quadratic query after one block application of A.
+If G has redundant columns this is still a form inequality.
+It is not an entrywise relative guarantee for small cross terms.
+For uniform rates the exact answer K=(4095/4096)H follows
+from exchangeability and the trace. This is a mandatory
+analytic control before using a heterogeneous example.
+
+If full score shifts are needed, use X₁=X and
+X_{j+1}=X_j+B⁻¹(G−AX_j). Each column has relative energy
+error at most q^j at X_j from the same diagonalization. Thus
+two block applications give X₃ at the same target in exact
+arithmetic. A fresh true residual costs another application.
+For a candidate Z use J_Z=GᵀZ+ZᵀG−ZᵀAZ and T_Z from its
+true residual. The same interval with J_Z,T_Z holds for any Z.
+In particular for each column the squared energy error lies
+between its residual B⁻¹ norm squared divided by 1+q and that
+norm squared. The q³ width bound requires the specified X.
+In finite precision use enclosures for J_Z and T_Z and check
+the final interval, paying for renewed residuals and checks.
+The exact target may leave little allowance for rounding.
+
+* Opus comparisons and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2708f-d551-720e-baf0-dedb5055ae86
+:ADDED: [2026-12-13 Sun 11:00]
+:END:
+1. Decide the output first. For finite KL at the stated coarse
+   accuracy start with the binary sum alone. For curvature compare
+   diagonal division alone, one block action plus two Gram
+   products, and direct inverse actions. For a single direction
+   accumulate only scalars. Full shifts require separate tests.
+2. Use uniform, tied, and distinct positive weights at the same
+   achieved cap. For distinct input a simple family uses weights
+   1+i/(4n), i=1,…,n. The ratio of any two inclusion rates is
+   bounded by the weight ratio by comparing the two exclusive
+   patterns and adding the common joint inclusion probability.
+   Thus every rate is between (1/64)/1.25 and 1.25/64.
+3. Give all methods the same reuse. Compare 1, 2, 8 and 32
+   independent directions, vectorized across columns, against
+   scalar and [[file:../C1528/hardware.org][fixed-table baselines]]. Include setup, storage,
+   near ties, cancellation, final checks and direct grouped
+   controls. Do not turn successive iterations into independent
+   lanes. In a sparse direction test also allow selected covariance
+   entries and restrict the inverse request to the needed output.
+   No machine timing or demonstrated production demand here.
+
+The strongest shortcut depends on the question being asked.
+The variance cap controls an entire line of fits, so a finite
+cost comparison can skip inversion. Local quadratic responses
+square the solution error and admit the extra factor q in the
+interval width. The open issue is whether a workload needs enough
+independent directions and tight enough accuracy to pay for the
+block products. A worst-case convergence example alone cannot
+settle that issue.
