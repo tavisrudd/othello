@@ -1,0 +1,71 @@
+#+title: C1467 — Quadratic residues at irreducible factors
+#+date: 2026-12-12
+
+Private consequence of [[file:2026-12-12-kummer-codes.org][the code construction]]. Fix any rational j
+attaining the full relative degree, and discard ramified primes and
+primes of bad reduction or zero evaluations.
+
+* A law for each splitting pattern
+:PROPERTIES:
+:ID: org:01a26d82-d896-7323-945c-7ee99d05568d
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+Condition on any Frobenius class in Gal(L/Q). For each irreducible
+factor of the degree-twelve polynomial modulo p, evaluate each basis
+row in the residue field of that factor. Count a nonsquare once,
+irrespective of factor degree. To record degree too, use a variable
+\(z_d\) for nonsquares in factors of degree d.
+
+Permute the four triples by a representative of the class. For each
+orbit of t triples let \(\pi\) permute the three roots of the
+first triple on return after t steps. The conditional probability
+generating function is the product over these orbits of the following
+entries raised to the power r.
+
+| Return         | Factor degrees | One row                         |
+|----------------+----------------+---------------------------------|
+| Identity       | t, t, t        | \((1+3z_t^2)/4\)               |
+| Transposition  | t, 2t          | \((1+z_t z_{2t})/2\)           |
+| Three-cycle    | 3t             | \(1\)                           |
+
+In particular each factor of degree 3t coming from a three-cycle
+gives a square in its own residue field, in every row. For the joint
+law on roots in the prime field alone set all \(z_d=1\) for \(d>1\).
+A splitting pattern that combines several conjugacy classes calls for
+a mixture weighted by their sizes.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a26d82-d896-7323-945c-7ee8a4bf690b
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+Choose square roots with the prescribed product on each triple.
+A lift of Frobenius assigns an even sign vector to each triple in
+each row. The product prescription is equivariant, so the zero vector
+is allowed. Full relative degree ensures that every assignment occurs
+exactly once above the chosen representative. Over one circuit of t
+triples transport each vector back to the first triple and add modulo
+two. The sum is uniform on the four even vectors, independently for
+distinct rows and triple orbits.
+
+For a cycle of length e in the return permutation, Frobenius to
+power te fixes a root of the corresponding factor. Its action on
+the chosen square root is the product of the signs around that cycle,
+which detects precisely nonsquareness over the field of size \(p^{te}\).
+For a transposition the two cycle products agree and are equally
+likely to have either sign. The whole triple has positive product.
+This proves the table by Chebotarev since the recorded statistic
+is invariant under conjugation, including changes of square roots.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a26d82-d896-7323-945c-7ee7c5460dc5
+:ADDED: [2026-12-12 Sat 20:47]
+:END:
+
+The split binomial law is the four identity orbits case. The table
+settles every Frobenius type without enumerating the specialized
+modular group. Unconditional frequencies still require its class
+weights. The effective determination of the exceptional j remains open.
