@@ -1,0 +1,138 @@
+#+title: C1545 · One held reply and a selective completion trap · 13 December 2026
+
+* Decision on the three policies
+:PROPERTIES:
+:ID: org:01a270da-e1db-748f-a399-74cd32490d2b
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+
+Use the [[file:../C1543/bounds.org][reviewed validation model]]. A fresh independent job is A
+with probability p and B otherwise. The fixed nominee x earns
+1/2 on either. The two specialists earn one on their own job
+and zero otherwise. Validation sees a ticket's type when its
+payoff record is verified. If the type already determines a
+verified payoff, use it immediately. Artificially holding tickets
+here tests coverage under interruptions, not expensive solving.
+
+The regret of x is \(|p-1/2|\). Use one job per block,
+\(\lambda=1/2,\ \delta=1/20\), and target regret \(r=1/6\).
+At prefix t let P be a certified lower bound on
+\(\min_y\prod_{i\le t}(1-\lambda D_i(y))\), where D is reward
+minus the nominee's on the same job. Certify if
+\[
+                         P/(11/12)^t\ge20 .
+\]
+Indeed the numerator at a fixed true best specialist divided
+by \((1-\lambda g)^t\) for true regret g is a mean-one
+nonnegative martingale. If g>r the displayed test implies a
+crossing of 20 by that martingale. The resulting 95 percent
+guarantee covers every generated prefix and every valid revision,
+including the strongest of the following lower bounds. Equality
+at g=r is harmless. The guarantee is over validation draws for
+the specified deployment law.
+
+With a verified A count a, B count b and u held tickets,
+\(t=a+b+u\), the controls are as follows.
+
+- Independent block maxima give \(P=(3/4)^t\), even for unknown
+  jobs, since each maximum is 1/2. This can never pass.
+- The global chord on [−1,1] uses the upper bound
+  \(U=(|a-b|+u)/2\) on the maximum cumulative advantage.
+  Its numerator is
+  \((3/4)^{t/2}(1/3)^{U/2}\). Keep the larger of this and
+  the independent product. Even the balanced case cannot pass
+  since \(\sqrt{3/4}<11/12\).
+- The exact worst completion for a single common challenger gives
+  \[
+    P=(3/4)^{\max(a,b)+u}(5/4)^{\min(a,b)}.
+  \]
+  Assign every hold to the majority. That minimizes the product
+  over both specialists and all completions. The nominee's
+  product is one, at least this large. The chord on the true
+  support [−1/2,1/2] gives *exactly the same formula*. Its
+  secant hits both specialist outcomes and its negative slope
+  selects the same U. Thus an interval-aware linear control
+  already ties exact product search on every prefix here.
+
+On a completed AB pair these give 9/16, 3/4 and 15/16 respectively.
+
+* Hold the first B
+:PROPERTIES:
+:ID: org:01a270da-e1db-748f-a399-74cc92a22e67
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+
+Generate BA repeated 28 times, a possible path under any interior
+p. Hold just ticket one and release all others in any order.
+Write \(R=135/121\), the exact completed pair ratio in the test.
+For t=2k the best ratio with that hold is \((3/5)R^k\).
+For t=2k+1 it is \((9/11)R^k\). Further holds can only lower
+the worst-completion bound. Since
+\[
+                2.12<R^7<2.2,\qquad 20<R^{28}<24,
+\]
+both ratios stay below 20 on every prefix through 56. Once
+the initial ticket clears, the full prefix passes. Counting
+generated positions avoids a statistical choice of easy tickets.
+
+For a stronger fixed-nominee baseline predeclare two-job blocks
+and use the independent maxima with λ=1. Every completed BA
+block then has maximum zero. The ratio \((6/5)^k\) passes
+at k=17 since \((6/5)^{16}<20<(6/5)^{17}\). This baseline wins
+on this path. Predeclare the grouping and bet or allocate error
+for a joint comparison. Do not regroup by observed types.
+
+* A false 95 percent certificate
+:PROPERTIES:
+:ID: org:01a270da-e1db-748f-a399-74cb95f14787
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+
+Set p=3/4, so true regret is 1/4. Generate 224 jobs. Let the
+completion mechanism return the first 28 of each type before
+the rest, whenever available. Treating just those 56 as the
+generated prefix reports the passing balanced product. Yet the
+number of B jobs has mean 56 and variance 42. Failure to have
+28 of both types implies deviation at least 29, of probability
+at most \(42/29^2<1/20\). The invalid method therefore gives a
+false certificate with probability greater than 95 percent.
+Keeping all 168 holds in the 224-position test instead multiplies
+the balanced ratio by \((9/11)^{168}\), preventing that claim.
+
+* Whose regret and what cost?
+:PROPERTIES:
+:ID: org:01a270da-e1db-748f-a399-74ca9e0fb6f6
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+
+Switch to a different deployment. Predeclare x for 55 tickets,
+then specialist A for the last. On the same BA path the last
+nominee now earns one. Every common challenger's product is
+at least its previous value. The [[file:../C1543/bounds.org::*Reuse one comparator across a changing search][changing-policy test]]
+therefore passes for uniform random deployment of one of the
+56 recorded nominees on a fresh job. For p=3/8 the true mixture
+regret is \(57/448<1/6\), while the last nominee's regret is
+1/4. The fixed-nominee support bound need not hold after a switch.
+
+A checker needs unique ticket indices, the nomination log, and
+a valid count of held and verified positions. For fixed x, one
+count update per completion suffices for the full horizon. An
+indexed prefix sum tree permits arbitrary prefix revisions and
+queries in O(log t) count operations each with O(t) entries.
+The exact single-challenger test is the integer comparison
+\(9^{\max(a,b)+u}15^{\min(a,b)}\ge20\cdot11^t\).
+These integers have O(t) bits. Count their construction and
+comparison separately from maintaining counts. The paired
+baseline also needs fixed block membership and completion.
+No faster general solver follows from this small example.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a270da-e1db-748f-a399-74c9efdc93c5
+:ADDED: [2026-12-13 Sun 12:22]
+:END:
+
+The apparent nonlinear advantage disappears at the correct
+support endpoints. A different predeclared block size can win.
+The open comparison is the check and solver cost on data with
+interior challenger differences and informative partial bounds.
