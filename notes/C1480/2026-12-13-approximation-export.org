@@ -1,0 +1,101 @@
+#+title: Local exports · approximation and simulation plus a disclosure refresh
+#+date: 2026-12-13
+
+* Decision and sources
+:PROPERTIES:
+:ID: org:01a2712d-d17e-7649-9a58-1ad7bd0e2b2b
+:ADDED: [2026-12-13 Sun 13:52]
+:END:
+
+Tavis requested all ready papers be exported locally. No remote
+write, SSH session, publication or deposit. The shared source is
+=f6322637c7880c77e6be6392d4989fedac94662b=. The two new statistical
+packages were assembled at b317aba83. The approximation and
+simulation portfolio entries and registry were committed together.
+Use [[file:../export-and-mirror-conventions.md][the mirror protocol]]. Each release uses its own allowlist.
+GitHub landing pages for the three new names returned HTTP 404
+on two checks on 13 December. The links in the guides name the
+prospective repositories. Recheck all three before publication.
+The local tags do not certify availability on GitHub or Zenodo.
+
+- [[file:../C1509/2026-12-13-review.org][attention-subset-cost]] · [[file:../C1509/brief.org][brief]]. Carry the release reviews through
+  1bb8c2855. The manuscript is unchanged. The six plates show
+  the difference between preserving a finished answer and keeping
+  eligible originals. No disclosure or mathematical change.
+- [[file:../C1510/2026-12-13-ordered-review.org][ordered-reconstruction]] · [[file:../C1510/ordered-brief.org][brief]]. Carry the assembled cold reads
+  and dispositions for the revision at 669bead98. Seven plates
+  distinguish an ordered witness from the attaining law. Reviewed
+  sources under notes/C1510, master ordered-reconstruction.tex.
+- [[file:../C1510/2026-12-13-multi-review.org][private-multisampling]] · [[file:../C1510/2026-12-13-charter.org][charter]]. Carry the assembled cold reads
+  and dispositions for the revision at db8381658. Seven plates on
+  a limiting density before Gaussian smoothing. Reviewed sources
+  under notes/C1510, master private-multisampling.tex. No extension
+  of the fixed-error scope or numerical guarantee.
+- [[file:../2026-09-06-c1078-secant-hyperplane-paper.md][secant-hyperplane-defects]] · legacy release. Carry the existing
+  published scope and validation record only for the already
+  committed disclosure correction babcb9d24. Against the previous
+  local tag v0.3.0 the changes concern only disclosure in the
+  manuscript and README, with the rebuilt PDF. No new mathematical
+  review or claim of a retrospective cold read. The prior report
+  flags a cold read as open at that time.
+
+* Authority checks and allowlists
+:PROPERTIES:
+:ID: org:01a2712d-d17e-7649-9a58-1ad694d00750
+:ADDED: [2026-12-13 Sun 13:52]
+:END:
+
+The opening review of 53 active repositories compared tracked
+source blobs with local manifests and checked for additional
+TeX or PDF files. Only secant-hyperplane-defects differed.
+The two gated registry entries remain gated. Dihedral has an
+even-h classification and integration issue. Golden has no
+adopted standalone publication. The three new entries bring the
+active total to 56. Unassembled drafts including C1511 are excluded.
+
+For each new paper the common allowlist consists of .zenodo.json,
+LICENSE, Makefile, README.md, flake.nix, flake.lock, disclosure.tex,
+main.tex and main.pdf. Include visual_proof/Makefile, the named
+guide TeX and PDF and exactly one page PNG for the cover and each
+plate. Include only the following additional TeX inputs.
+
+- attention-subset-cost · 23 paths. game, finished, stream,
+  construction. Guide support, seven images.
+- ordered-reconstruction · 27 paths. binomial, search, precision,
+  windows, ordered-refs. Guide ordered, entry and precision in
+  visual_proof, eight images.
+- private-multisampling · 29 paths. band, known, profile, shells,
+  premium, radial, multi-refs. Guide simulation, shells and corner
+  in visual_proof, eight images.
+- secant-hyperplane-defects · 22 paths from secant_hyperplane_defects.
+  Metadata, license, Makefile, README, flake and lock, main pair
+  named secant_hyperplane_defects, nine numbered sections and
+  bibliography, verification README, checker, JSON and digest.
+  Registry exclusions retain the ledger and audit privately and
+  the existing Makefile rewrites use the local pin and omit the
+  monorepo spacing helper. Verified certificate tracking directly.
+
+The exporter adds .gitignore, PROVENANCE.md and export-manifest.json.
+For each alias, ran plan and audit at the source above with zero
+findings. Checked the standard disclosure before export for each
+paper and README against sym5-griffiths-density after whitespace
+normalization and all three standalone disclosure files byte for
+byte against skewness-k3. Process checks found only the standard
+disclosure and ordinary mathematical usages. The four authority
+make check gates passed, including exact certificate replay on the
+older paper. Each new visual_proof passed its pinned make check.
+
+For each C1510 paper, removing only the disclosure input gives
+exactly the reviewed mathematical body, with all included files
+unchanged. Extracted PDF text from the start through the last
+mathematical section matches the private PDF after whitespace
+normalization. README ledes follow the abstracts, using supported
+math syntax. Reviewed the metadata, guide headers, footers, URLs
+and regenerated images. Reused the prior inspection for the
+unchanged interiors. Rendering both sets at 96 dpi in color and
+grayscale confirmed no plate changes above the footers. Checked
+the new covers and footer contrast. Every guide page links to its
+intended repository. The URL checks remain open as above.
+All three accordions passed visual_accordion.py. Local Firefox
+at widths 1120 and 390 loaded every image and opened every plate
+from both disclosure states with return navigation.
