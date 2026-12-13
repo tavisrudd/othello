@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1532
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asks to combine Halpern and Pearl with C1530. Reuse the C1062 causal review and counterfactual lessons.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2709d-13dd-7299-b93a-2ac5371609d5
+:ADDED: [2026-12-13 Sun 11:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 11:14]
+  Note: Check causal semantics, common randomness and actual-cause witnesses.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1532 — Budget fast approximations and exact solves in uncertain feedback control
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2709d-13dd-7299-b93a-2ac4a2c9148a
+:ADDED: [2026-12-13 Sun 11:14]
+:END:
+
+Budget fast approximations and exact solves in uncertain feedback control
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2709d-13dd-7299-b93a-2ac3511f66b4
+:ADDED: [2026-12-13 Sun 11:14]
+:END:
+
+Tavis clarified that the question is the decision to spend
+computation on control under uncertainty. Actual-cause attribution
+is outside this task. Private notes in notes/C1532/ only, no code.
+Use [[file:../C1530/lag.org][the delayed controller]], [[file:../C1525/audit.org][the audit cost]] and
+[[file:../2026-07-17-c252-decision-focused-fault-discovery.md][the common decision criterion]].
+
+* TODO Budget fast approximations and exact solves in uncertain feedback control
+:PROPERTIES:
+:ID: org:01a2709d-13dd-7299-b93a-2ac21fa944d9
+:ADDED: [2026-12-13 Sun 11:14]
+:END:
+
+Give a rule that prices computation, verification and latency,
+distinguishes model uncertainty from solve uncertainty, and
+retains a horizon-wide stability guarantee. Require a worked
+switch between fast and exact modes and an independent check.
