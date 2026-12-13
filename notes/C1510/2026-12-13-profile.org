@@ -129,9 +129,11 @@ in the test argument and relative weights, and enlarge to the
 whole local lattice. A bounded enlargement of the support has
 O(n^d/N^(d/2)) points. Apply the input Riemann sum above.
 Multiplying by (a−1)g(y) and summing bounds the restricted integral.
-The omitted contribution before this multiplication is bounded
-directly by ‖ψ‖∞ times the predictive mass of omitted inputs,
-arbitrarily small on exhausting the interior since q→p under π.
+For omitted inputs bound their contribution to ν_N(ψ) directly
+by \(\|\psi\|_\infty\sum_{q\ {\rm omitted}}J_n(q)\) using
+\(\sum_y(K_q(y)-g(y))\le1\). No growing factor multiplies
+this error. It vanishes on exhausting the interior since q→p
+under π.
 Thus ν=f du for some 0≤f≤Lx/V.
 
 The transformed remainder converges vaguely to G*f. To see why,
@@ -189,7 +191,7 @@ is at least b/2 for large N and D(y)/D(q)→1 uniformly. Thus
 (a−1)g(y) is at least (λx−o(1))D(q)N^(−d/2) by the predictive
 formula. Strict height slack proves feasibility. Elsewhere define
 this interior rule arbitrarily within the band, for example using
-the full row g/x.
+the full row g/x since ax≥1 eventually.
 
 For truth p with min √p_i≥3b/2 the interior rule averaged over
 q has overlap at least ∫min(φ,G*f)−o(1), uniformly. For output
@@ -204,7 +206,7 @@ bound by the convolution with the cutoff Gaussian, minus o(1).
 This follows along every sequence of z in the compact region by
 passing to a convergent subsequence. Take the minimum with the
 target local density and sum by the lattice rule. Then exhaust
-the input and output regions. The nonnegative floor need not be
+the input and output regions by balls with null boundaries. The nonnegative floor need not be
 counted toward this guarantee.
 
 * Attainment · input types near faces
@@ -273,5 +275,5 @@ Its convolution is unavoidable. The raw privacy restriction
 survives as a bound on density before convolution. This avoids
 an assumption of translation invariance on the original simplex.
 Astra checked the boundary envelope and the extra approximation
-for C=1. The interior and global argument require independent review.
+for C=1. A fresh mathematical referee checked the whole proof. See [[file:index.org][the review disposition]].
 No statement about C<1, growing dimension, finite rates or priority.
