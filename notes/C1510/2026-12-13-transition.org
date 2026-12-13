@@ -24,6 +24,8 @@ achieving worst error at most α. For fixed k=d+1≥2,
  \varepsilon^*_N(\alpha)=\frac d2\log N+
     \log\!\left(\frac{V F^{-1}(1-\alpha)}{\alpha}\right)+o(1).
 \]
+Equivalently, if a/N^(d/2)→L in (0,∞), the limiting optimal
+overlap is max over 0≤x≤1 of min(1−x,F(Lx/V)).
 Compare [[file:2026-12-13-radius.org::*The direct comparator][Asoodeh v1]], Theorem 4.3 (54) for the leading logarithm
 with bounded remainder. The proposed refinement identifies the
 constant. Source depth and comparison limits are recorded in the
@@ -34,6 +36,15 @@ constant. Source depth and comparison limits are recorded in the
 :ID: org:01a27058-f94b-7038-aef1-42ae373ad8aa
 :ADDED: [2026-12-13 Sun 10:00]
 :END:
+
+Credit [[https://arxiv.org/abs/2612.00407v1][Asoodeh v1]], Appendix B.4 pp. 39–40, for the fixed-band TV
+projection and Appendix C.1 pp. 45–46 for the free common vector,
+finite LP on binary counts and clipping with redistribution. Partial
+recheck of the same cached text, lines 3384–3402 and 4050–4092.
+In his notation take g=bμ. Subtracting his larger of the two
+violations from one gives precisely the row formula below.
+We repeat this argument on finite strings to track the common
+measure without symmetrization. Treat the finite reduction as prior.
 
 On sequences let ov denote the sum of pointwise minima even for
 unnormalized arguments. Write a=exp(ε). For any private mechanism
@@ -108,8 +119,8 @@ the Dirichlet integral yields
 \[
  J(y)=\frac{\prod_i\Gamma(n_i+1/2)}{V\Gamma(N+k/2)} .
 \]
-For every interior p the probability that any count falls below
-√N/2 tends uniformly to zero by Chebyshev. On the complement
+Uniformly over √p_i≥N^(−1/4) for all i, the probability that any count falls below
+√N/2 tends to zero by Chebyshev. On the complement
 Stirling's formula gives uniformly
 \[
  \frac{J(y)}{P_p(y)}=(1+o(1))\frac{(2\pi/N)^{d/2}}{V}
@@ -144,7 +155,9 @@ This lower bound and the upper bound agree after maximization.
 
 The unique optimum is the crossing 1−x=F(Lx/V) in (0,1).
 It lies strictly below the saturation point of F in its argument.
-The limiting overlap is continuous and strictly increasing with L.
+Indeed L=Vc/(1−F(c)) increases continuously from zero to infinity
+as c ranges from zero to φ(0). Thus limiting overlap increases
+continuously and strictly with L.
 To obtain overlap 1−α take x=α, so L=V F^{-1}(1−α)/α.
 Squeezing the finite budget between log((L±η)N^(d/2)) for
 fixed 0<η<L and then letting η decrease to zero proves the claim
@@ -167,8 +180,8 @@ The saving is additive at fixed error. No runtime comparison.
 :END:
 
 The common floor costs probability mass even when it has negligible
-average overlap. Sol identified the exact finite row formula and
-checked the floor qualification. At the optimum its limiting mass
+average overlap. Sol checked the finite row formula and floor qualification.
+Terra located the precedents in Appendices B.4 and C.1. At the optimum its limiting mass
 is the requested error itself. Boundary protection costs vanishing
 mass on the full closed simplex. The formula does not determine
 finite sample slack, growing-alphabet behavior or efficient

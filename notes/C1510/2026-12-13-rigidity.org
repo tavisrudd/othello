@@ -1,0 +1,117 @@
+#+title: C1510 · The common part of every near-optimal sampler · 13 December 2026
+
+* What is forced?
+:PROPERTIES:
+:ID: org:01a2705b-6079-70de-9526-bf3ff7cc8c65
+:ADDED: [2026-12-13 Sun 10:02]
+:END:
+
+Use the [[file:2026-12-13-transition.org][fixed-error notation and proof]] with a/N^(d/2)→L in (0,∞).
+Let x_* be the unique crossing, B=1−x_*, and J the Jeffreys
+predictive probability on ordered strings of length N. Consider
+any sequence of mechanisms with guaranteed overlap at least B−o(1).
+Choose any feasible common band g≤M_p≤ag for all p. For example
+the pointwise minimum over rows, interpreted as an infimum, works.
+Then
+\[
+ \|g-x_*J\|_1\to0 .
+\]
+This compares probabilities on individual strings, even for a
+mechanism that treats permutations differently. No symmetry is
+assumed. For measurable mechanisms we also have
+\[
+ \int\|M_p-x_*J-\min(P_p,a x_*J)\|_1\,d\pi(p)\to0,
+\]
+where π is normalized Fisher volume. The approximant need not be
+normalized at finite N. The row statement is an average.
+
+* Read the slack just outside a test ball
+:PROPERTIES:
+:ID: org:01a2705b-6079-70de-9526-bf3e2f69ad20
+:ADDED: [2026-12-13 Sun 10:02]
+:END:
+
+The two upper bounds in the transition proof apply to any such
+g. Every subsequential limit of its mass x must therefore equal
+x_* by uniqueness. Take r>0 with φ(r)=Lx_*/V, writing φ(r)
+for the d-dimensional density at radius r. On the interior
+I_N where min √p_i≥λ=N^(−1/4), accept the event E_p that the
+empirical law lies within r/√N in Fisher distance. Put
+\[
+ D_N=\int_{I_N}\big[ag(E_p)+P_p(E_p^c)-
+                    \operatorname{ov}(P_p,ag)\big]\,d\pi(p).
+\]
+This is nonnegative. The integral of the first two terms has
+limsup at most B by the ball bound at the minimizing radius.
+The last term is at least B−o(1) pointwise since M_p≤ag and
+π(I_N)→1. Hence D_N→0. In particular it dominates the integral
+of the sum of (P_p(y)−ag(y))₊ over strings outside E_p.
+
+Fix η>0. For each y with minimum square root empirical frequency
+at least 2λ, integrate only over the annulus
+\[
+ r<\sqrt N\,\mathrm{dist}(p,\hat p_y)<r+\eta .
+\]
+It lies inside I_N for large N. Its π mass is
+\((v_d((r+\eta)^d-r^d)/V+o(1))N^{-d/2}\).
+Uniformly there, the relative coordinate changes are O(1/(√Nλ)).
+The same Taylor estimate as for the simplex ball gives
+\[
+ N\,\mathrm{KL}(\hat p_y\Vert p)
+ =N\,\mathrm{dist}(p,\hat p_y)^2/2+o(1).
+\]
+Divide P_p(y) by the likelihood at the empirical law. Its ratio
+is exp(−N KL(p̂_y∥p)). By the uniform Stirling estimate,
+\[
+ \frac{a x_* J(y)}{P_{\hat p_y}(y)}
+  =(1+o(1))(2\pi)^{d/2}Lx_*/V=(1+o(1))e^{-r^2/2}.
+\]
+Thus P_p(y)≥(exp(−rη−η²/2)−o(1))a x_*J(y).
+The annulus mass times a has a strictly positive limit for each
+fixed η. Summing these contributions to D_N shows
+\[
+ \sum_{y\ \mathrm{as\ above}}
+   (e^{-r\eta-\eta^2/2} x_*J(y)-g(y))_+\to0.
+\]
+Excluded strings have J mass o(1). Indeed the generating input
+under π has min √p_i<3λ with probability O(λ). Otherwise
+Chebyshev and the union bound make the probability of any count
+below 4√N tend to zero. Let η decrease to zero after the limit.
+The total deficit tends to zero, and x→x_* gives the L¹ result.
+
+* What remains after removing the common part?
+:PROPERTIES:
+:ID: org:01a2705b-6079-70de-9526-bf3d88c375c8
+:ADDED: [2026-12-13 Sun 10:02]
+:END:
+
+Put R_p=M_p−g and T_p=min(P_p,ag). Since R_p≤ag,
+\[
+ \operatorname{ov}(R_p,T_p)=\operatorname{ov}(R_p,P_p)
+ \ge \operatorname{ov}(M_p,P_p)-\operatorname{ov}(g,P_p).
+\]
+The last term averages to o(1) by the floor test. The mass of
+R_p tends to B and the average mass of T_p tends to B by the
+cap test and the guarantee. The identity for L¹ distance as
+total masses minus twice overlap gives average distance o(1).
+
+To replace g by x_*J inside T_p, restrict first to strings within
+fixed radius K/√N of p. Integrating their absolute change gives
+at most O(K^d)‖g−x_*J‖₁ by ball volume and a=O(N^(d/2)).
+Outside, both clipped terms lie between zero and P_p, costing
+at most Pr(χ_d>K)+o(1) on average. Let N grow and then K grow.
+Together with the common part this proves the second claim.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2705b-6079-70de-9526-bf3cb644e79a
+:ADDED: [2026-12-13 Sun 10:02]
+:END:
+
+A variance-stabilizing coordinate suggested testing empirical
+frequency balls. Equality in their volume bound forces much more
+than the empirical frequency law. The thin annulus prices each
+ordered outcome separately. Sol checked the uniform likelihood
+ratio and the average row deduction independently. Uniform row
+rigidity is not asserted. Neither finite sample rates nor priority
+are settled here.
