@@ -63,6 +63,7 @@
 - [2026-12-13 Sun 17:35] [[file:../C1551/index.org][C1551]] — Private proof checks passed. See review.org for the claims requiring a new priority audit.
 - [2026-12-13 Sun 17:50] [[file:../C1552/index.org][C1552]] — Bounded comparisons complete. C1553 takes the finite-field algorithm.
 - [2026-12-13 Sun 17:56] [[file:../C1553/index.org][C1553]] — Independent reviews resolved. Clean local export at v0.1.0 with portfolio synchronized.
+- [2026-12-14 Mon 11:05] [[file:../C1569/index.org][C1569]] — 66 manuscripts reviewed at catalogue level. See ev.org, brainstorm.org and checks.org for the AME proof candidate and collaboration tests.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main
