@@ -1,0 +1,114 @@
+#+title: C1551 · Ternary shared covers by lines and points
+#+date: 2026-12-13
+
+Private hand argument for [[file:index.org][C1551]]. Write \(N=(3^t-1)/2\) for the
+number of projective points of a vector t-space. A shared cover
+has cost two per line and one per point. Each block meets a
+different index of the list in a point. Write \(C(t)\) for minimum
+cost and \(D(t)=7C(t)-4N\). The [[file:../C1514/tiles.org][six-space partition and lift]]
+give \(D(t+6)\le D(t)\) for every \(t\ge2\).
+The [[file:../C1514/stability.org][rank transfer]] applies for sufficiently large dimensions.
+
+* Four exact classes and two bounds
+:PROPERTIES:
+:ID: org:01a271f0-8a87-7578-9103-4b9b36a2d94c
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+| t modulo 6 | N modulo 7 | lower D | upper D |
+|------------+------------+---------+---------|
+|          0 |          0 |       0 |       0 |
+|          1 |          1 |      10 |     164 |
+|          2 |          4 |       5 |       5 |
+|          3 |          6 |       4 |       4 |
+|          4 |          5 |       8 |       8 |
+|          5 |          2 |       6 |      20 |
+
+All entries apply from \(t=2\) onward. Divide D by seven for
+the additive correction to \(4N/7\).
+
+Share each point equally among all blocks through it. A line
+gets at most \(7/2\) and a singleton at most \(1/2\).
+Thus D is at least five times the singleton count. Also
+\(D\equiv -4N\pmod7\), with odd D requiring an odd number of
+singletons. These constraints give all six lower bounds.
+In particular an odd candidate D of one or three fails.
+
+The exact seeds use the six-space partition at zero, a line with
+a singleton on it at two and the four lines through one point
+at three. At four, biject the four points of a line with the
+four planes through it. In each plane use the three other lines
+through the assigned point. They cover the nine points off
+the common line in that plane and exactly the assigned point
+on it. This is the pencil construction recorded in the
+[[file:../C1514/review.org][surviving-block-loss review]]. Its cost is 24.
+
+* Parallel affine slices with varying directions
+:PROPERTIES:
+:ID: org:01a271f0-8a87-7578-9103-4b9a5c9ba1dd
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+For \(t=5\) write the space as \(H\oplus U\) of dimensions
+\(t-2,2\). Outside H there are four copies of affine H, by
+normalizing the U component to each of four fixed representatives.
+Choose four hyperplanes in H with no point in three,
+using the kernels of three coordinates and their
+sum.
+
+For each slice use its chosen hyperplane W and write
+\(H=\mathbb F_3\oplus W\), identifying W with a field.
+Choose \(\omega\in W\setminus\mathbb F_3\). For every \(a\in W\)
+take the affine line
+\[
+        \{(j,a+j\omega a):j\in\mathbb F_3\}.
+\]
+At fixed j multiplication by \(1+j\omega\) is invertible,
+so the lines partition the slice. Their projective completions
+each add one point in H, running once through all directions
+outside W. Every point of H therefore
+appears at least twice. Every line already has a mate.
+
+This gives 36 lines of cost 72. Moreover x represented by
+\((1,1,-1)\) lies outside all four hyperplanes. Remove all
+four lines over x. This removes precisely the projective points
+of a three-space B provided the four affine lines go through
+the slice origins. Arrange this by choosing the first summand
+in each splitting to be x, so these are the four lines
+with \(a=0\) and \(B=x\oplus U\). Every remaining line
+still has a mate since the removed lines avoid all other
+directions in H and the affine partitions were disjoint.
+
+For seven add an old two-space E. Lift each of the 32 surviving
+lines independently by taking graphs of the nine scalar multiples
+of an isomorphism to E viewed as the nine-element field. These
+graphs partition the fibers above the line. At any shared point
+a lifted line has a mate because each fiber point belongs to a
+lift over each incident line. The complement is precisely the
+five-space \(B\oplus E\). Cover it with an optimal shared cover.
+Thus \(C(7)\le576+C(5)\le648\).
+
+* One sufficient packing for both open classes
+:PROPERTIES:
+:ID: org:01a271f0-8a87-7578-9103-4b9911d66caf
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+Suppose 17 disjoint seven-point unions of two intersecting lines
+fit in a five-space. The two remaining points span a line. Its
+other two points already have covering lines, so adding it
+gives cost 70 and D equal to six.
+
+For seven, lift just the 17 pairs using a two-dimensional old
+space E. On each pair choose a linear map from its span to E
+injective on each line, by extending a common nonzero image of
+the intersection generator independently on both sides. Identify
+E with the nine-element field and take the graphs of all nine
+scalar multiples of this map. Each pair lifts to nine pairs
+and covers exactly the fibers of its points outside E.
+The remaining set consists of two projective planes meeting
+in the line E. In one take a full pencil through a point on E.
+In the other take the three lines besides E through that point.
+Total cost is \(17\cdot9\cdot4+14=626\), attaining D equal to ten.
+
+This packing is sufficient. Necessity has not been shown.
