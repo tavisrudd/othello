@@ -1,0 +1,85 @@
+#+title: surviving-multiple-losses · Fable follow-up
+#+date: 2026-12-13
+
+User-supplied review and [[file:certificate_lemma_check.py][independent Python checker]] of the
+five-page paper. Keep for the next revision. No change to
+the published claims, priority verdict or current research order.
+
+* Review and evidence
+:PROPERTIES:
+:ID: org:01a27216-23f5-7655-96af-999f408cf8c2
+:ADDED: [2026-12-13 Sun 18:06]
+:END:
+
+Fable reports reading the full proof, including shortening to
+$(k+1)r$, projection, polynomial encoding and exterior compression,
+and finding no gap. Fable reports 415 small spanning cases, 216
+resilient and 199 nonresilient, with exact agreement and no
+counterexample. Seed, trial count and any aggregation for that
+run are unavailable. The default 400 trials skip nonspanning
+families, so cannot reproduce that total in one invocation.
+
+The supplied text was saved with the outer quotation marks and
+trailing whitespace removed. Replay this separate local sample
+from notes/C1553 with Python 3.13.18, standard library only.
+
+#+begin_src sh
+sha256sum -c certificate_lemma_check.sha256
+python3 certificate_lemma_check.py 1 40 | cmp - certificate_lemma_check.txt
+#+end_src
+
+Seed 1, 40 draws, 28 spanning, 11 resilient and 17 nonresilient.
+No disagreement or bad-seed bound diagnostic. [[file:certificate_lemma_check.txt][Raw result]] and
+[[file:certificate_lemma_check.sha256][hashes]], 5819 script bytes and 78 output bytes. This replays
+the independent Python implementation supplied for review.
+Substituting a solver implementation would change the check.
+
+The generator draws q from (2,2,3), rank 1–3, k 1–2, b between
+one and min(2,r), and one to min(5,(k+1)r) purchases. Each has
+one to b independent columns and vulnerability probability 0.7.
+It compares direct deletion of every allowed subset with joint
+rank on maximal losses for every extension element for the
+chosen pivots. Both paths share rank_mod. The construction
+relies on solve and does not separately assert WG=0. It does
+not test safe dimensions above b, price optimality, the full
+search, its complexity or implementation speed. Diagnostics
+print without forcing a failing exit, hence the exact comparison.
+
+* Proposed revisions and assessment
+:PROPERTIES:
+:ID: org:01a27216-23f5-7655-96af-999ef2b2ac3f
+:ADDED: [2026-12-13 Sun 18:06]
+:END:
+
+1. Fable recommends stating both bounds of Kundu, Nandi and
+   Saurabh. See [[file:../C1552/algorithm.org][M1 and A2, partial read of v1]] for evidence.
+   On singleton purchases at fixed q the exponent
+   $O(kr\log(r+1))$ compares to Theorem 2's arbitrary-field
+   $O(kr(r+k)\log(r+1))$ for every k. These are expressions
+   in upper bounds. Corollary 1 gives a stronger fixed-field
+   comparison, $O(kr^2+kr\log(k+2))$, and A2 sharpens the
+   enumeration to $O(kr^2)$. Do not advertise an unconditional
+   factor r+k speedup or quadratic k dependence of their best
+   fixed-field method. State linear m after input reduction.
+2. Fable suggests incorporating the sharp cut theorem from
+   [[file:../C1514/index.org][surviving-block-loss]]. Evaluate as a combined submission
+   only with author approval. The one-loss theorem does not
+   itself establish sharpness for multiple losses.
+3. Fable proposes randomizing the seed. For a fixed short optimum
+   put $B=Nb\binom Nk q^{kb}$. Taking $q^h>2B$ gives miss
+   probability below one half per uniform scan by lem:seed.
+   Keep the cheapest verified success over t independent scans.
+   The probability of missing optimality is at most $2^{-t}$.
+   A returned witness remains feasible. Failure to find one
+   cannot certify infeasibility. Account for extension construction
+   and larger state width when comparing costs.
+4. Opus warning · At q=2, r=3, k=2 and b=1 the seed threshold
+   is 1296, so h=11. The running sum alone has $2^{33}$
+   possible matrices. This is capacity, not a reachable count.
+   Require reachable-state measurements and pruning or another
+   use of the certificate before making an Ergodis speed claim.
+5. Fable's venue judgment · ESA, ICALP or IPEC in current form.
+   For SODA investigate arbitrary fields, a lower bound explaining
+   the logarithm, or improved field dependence. Compare large q
+   separately because of the $q^{O(krb)}$ factor. These are
+   suggestions for later investigation, not acceptance predictions.

@@ -1,0 +1,1 @@
+(resilient, certificate found): counts {(True, True): 11, (False, False): 17}
