@@ -1,0 +1,100 @@
+#+title: Hardness for ordinary braid words in one abelian unipotent subgroup
+#+date: 2026-12-14
+
+* Statement and quantifiers
+:PROPERTIES:
+:ID: org:01a27646-9bed-7413-b042-154335662128
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+The NP and parsimonious #P results in [[file:selection.org][the reduction]] hold even when
+the input describing g is an ordinary Artin word for a pure braid.
+Take n explicit (e.g. unary), k variable, one generator or inverse per
+letter. We ask if *some* pure representative of the same integral Burau
+image passes the indicated tests, and count labelled k-sets for which
+one exists. The given braid need not pass any of the tests itself.
+One cannot replace image equality by equality in the braid group.
+In that problem the deletions of the given braid decide every selection.
+
+Even the following restriction suffices. Take even \(n\ge12\) and
+put \(x_i=a_{2i-1}=e_{2i-1}+e_{2i}\). All hard images lie in
+\[
+ \left\{I+\sum_{i<j}2c_{ij} E(x_i,x_j):c_{ij}\in\mathbb Z\right\}.
+\]
+The tensors have pairwise zero products, since the chain vectors
+in this list are mutually orthogonal. Thus all images commute,
+their differences from the identity square to zero, and the displayed
+coefficient array adds under multiplication. This concerns the images.
+No mutual commutativity of braid representatives is asserted.
+
+* An explicit word
+:PROPERTIES:
+:ID: org:01a27646-9bed-7413-b042-1542b5b3bbad
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+In the conventions of [[file:../../papers/strand-deletion-images/integral.tex][the chain model]], for any \(j\ge i+2\) and
+\(h\ge1\), construct \(I+2^h E(a_i,a_j)\).
+
+For \(j=i+2\), let \(C=\sigma_i\sigma_{i+1}\sigma_{i+2}\).
+On the four coordinates it sends \((a,b,c,d)\) to
+\((d+2\alpha,a,b,c)\), preserving \(\alpha=a-b+c-d\).
+Hence \(C^4\) gives \(T_{a_i+a_{i+2}}^2\). Multiplying by
+\(\sigma_i^{-2}\sigma_{i+2}^{-2}\) gives exactly the required
+mixed tensor at h=1. For a wider gap, \(\sigma_i\sigma_{i+1}\)
+sends \(a_i\) to \(a_{i+1}\) and fixes \(a_j\) when \(j\ge i+3\).
+Shift until the gap is two, then conjugate the constructed word back.
+This uses \(O(n)\) letters and the word is pure.
+
+For h at least two put \(l=\lfloor h/2\rfloor,\ r=h-l\). Choose two
+adjacent chain vectors \(u,v\) orthogonal to \(x=a_i,y=a_j\)
+with \(\langle u,v\rangle=1\). Removing the closed neighbourhoods of
+i,j from the index path leaves at least \(n-7\) vertices in at most
+three intervals, so such a pair exists. With \(A=E(x,u),B=E(y,v)\),
+\[
+ AB=-x\otimes y,\qquad BA=y\otimes x,\qquad
+ A^2=B^2=ABA=BAB=0 .
+\]
+Consequently
+\[
+ [I+2^r B,I+2^l A]=I+2^h E(x,y)
+\]
+for \([X,Y]=XYX^{-1}Y^{-1}\). Recurse on the two inputs with fresh
+choices of auxiliary pair, allowing reuse between calls. The expanded
+word has depth at most \(\lceil\log_2 h\rceil\) in commutators and at
+most \(4^{\lceil\log_2 h\rceil}\) base words or inverses. In particular
+it has \(O(nh^2)\) letters. This is a literal word construction.
+
+* Realizing the hard instances
+:PROPERTIES:
+:ID: org:01a27646-9bed-7413-b042-1541e6d64d43
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+Take the conflict graph J of the circuit construction, padding by
+deterministic gates so that \(|V(J)|\ge6\) and \(t=|V(J)|-b\ge3\),
+where b counts the cliques. Put \(n=2|V(J)|,\ k=2t\). Multiply the
+above words with h=k on the twin pairs i,j for every edge of J. Exactly
+\[
+             g=I+2^k\sum_{ij\in E(J)}E(x_i,x_j).
+\]
+Using the ordinary coordinate lifts, the divided tensor has zero
+diagonal and binary graph the independent-twin double of J. This
+realizes the full hardness promise of [[file:selection.org][the matrix proof]], including
+every smaller set and no larger set. The output uses \(O(n^3 k^2)\)
+letters. Conversely evaluating a length L word on the full lattice
+takes polynomial time since a generator or inverse increases maximum
+absolute entry by a factor of at most three. Guess just the selection
+bits and test its matrix. The counting reduction remains parsimonious.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27646-9bed-7413-b042-1540024ce1f8
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+- The twin construction was introduced to enforce parity. It also
+  supplies perpendicular chain pairs, so the graph lifts additively.
+  There is no appeal to compressed braid words or a distortion theorem.
+- Terra checked the shifts, the fourth power, both signs and the
+  recursion independently. Its handle check fails for indices 3 and 7
+  at n=10. Padding avoids this issue. Optimal word length is immaterial.
+- Distinct physical questions remain. Testing the supplied braid
+  directly and minimizing its length concern different quantifiers.
+  Here different feasible sets may choose different representatives.

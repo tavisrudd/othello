@@ -31,7 +31,7 @@ reductions. In fact this holds on a family where
 Consequently the exact maximum is hard even when only two adjacent
 answers remain possible. The input consists of the full integral
 matrix of signed integers encoded in binary, and k. Counting is of labelled sets, without witnesses or
-permutation quotients. No assertion about complexity for a word in
+permutation quotients. See [[file:words.org][the word construction]] for the extension to a word in
 Artin generators written out letter by letter.
 
 * A test on all n labels
