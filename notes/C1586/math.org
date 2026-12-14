@@ -1,0 +1,155 @@
+#+title: Mathematical referee report on ame_lu
+#+date: 2026-12-14
+
+* Cold reading, before proof checks and calibration
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbcc460a19d6
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The first question in the abstract and introduction concerns a size-independent gap between inequivalent stabilizer perfect tensors after arbitrary local basis changes. The stronger issue is what one can recover about the given local factors. The abstract and thm:quantitative-rounding give an inclusive ray-distance threshold of 1/4 for additive stabilizer AME(2m,q) at every prime power, m at least two. An exact product Clifford then lies within the defect on each factor, and within 4/3 times its square in total squared phase-optimized normalized Hilbert–Schmidt error.
+
+The audience I infer from the title, index terms, and opening two pages is quantum information and quantum coding theorists interested in local equivalence and transversal gates. Finite geometry and stabilizer specialists have an independent interest in the exact invariant. The abstract names paired supports and balanced cuts. The introduction first explains why comparing a stabilizer to a matched family concentrates its Weyl labels on two common sites, then why a translation of coefficient distributions detects a wrong character.
+
+The scope first becomes clear in the opening LU conventions and theorem. Party labels are fixed after any specified permutation, local symplecticity is additive over the prime field, and the result concerns normalized vector distance to a ray. The leakage paragraphs give a separate continuous-path obstruction on a fixed code, allowing arbitrary AME Choi states, and an approximation result for stabilizer encoders. I infer conceptual proofs with separate finite recognition and no dependency on an empirical census. I will distinguish this from any supplementary formal evidence.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbcb5f1c0cd8
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I verified the supplied source manifest bc2d487ae6b474603c76dd9949f6409a0cf62e4c7e8c0ca6bdee601016557a37 and read the assembled source including figures and appendices. I used the 54-page PDF (SHA-256 3e12c74ee3a8fc410a686e9e59daa85f073383c093df78ab9e649a8837b52c42) for statement locations, rendered bibliography and visual checks on pp. 1, 7, 11, 24, 35, 37 and 42. The separate corollary discussed at the end came after recording my initial reading. I had no charter, drafts, earlier reports or author responses.
+
+* Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbcaad6a8788
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The manuscript converts proximity between two particular product-unitary images to an exact conversion close to the proposed factors, with a dimension- and length-independent bound. This is stronger than a decision about orbits. For a single finite instance compactness already separates distinct compact orbits. Theorem 1.1 gives a common threshold as the instances vary and controls total error even as the number of factors grows. The proof explains how to avoid accumulating independent local errors.
+
+A second substantial result constrains movement between physically different exact transversal gates even if they induce the same logical action. It applies beyond stabilizers and uses a different mechanism. This reader would value either result in a quantum information journal. The algorithmic and verification statements broaden the audience and largely share the support geometry. I see no reason to widen the scope to odd party count, arbitrary stabilizers or active recovery.
+
+* Correctness and evidence
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc9cf2f962c
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+** Principal quantitative claims checked in detail
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc85ff0d28d
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+1. In thm:uniform-transport, averaging the group commutator indeed inserts an orthogonal projection between P and its adjoint. Maximal mixing applies to the two overlap sites even at m=2. The two projected subgroups annihilate each other and both have size q² in a nondegenerate space of order q⁴. Thus the graph probability bound is exact. At the inclusive endpoint it is at least 49/64, strictly above 3/4. Both modes must match. Averaging the resulting positive product inequality over a common source label gives the advertised pair bound without independence of its input coordinates.
+
+2. The strict angle bound makes the three errors in testing additivity sum to less than π/2. No predicted symplectic lift is needed. The projective operators D permute the rank-one projectors even for the binary Weyl convention. Trace one and the Rayleigh quotient give a unique leading line. Its matrix has scalar positive Gram matrix by Weyl irreducibility and the normalization makes that matrix I. Distinct commutation characters then diagonalize the average in the translated Clifford basis. This justifies both bounds relating p and b, including p<0.147 everywhere and p<0.08 at one member of every pair.
+
+3. The graph map on the source cut has the right sign. Taking the adjoint on B negates its label, and adding the source stabilizer cancels that label and gives the translation on A. Injectivity prevents interference. Each row is a convolution with independent increments and invertible blocks preserve their nonzero probabilities. For a mass M>1/2 the two possible bounds at and away from its maximizer differ by (1−2p)(2M−1)≥0. The concentration step therefore holds also for a biased increment. The good coordinate gives mass >0.71 at zero, whence exp(−2s_B)>0.42 and s_B<0.45. The all-zero event then has probability >0.55, contradicting the bound <0.41 on any nonzero translated coordinate. This is the crucial character calculation. It leaves the original rounded factors unchanged.
+
+4. The absolute expansion bounds use injective projections on both halves. I checked the separate weight-one and full-weight cases at m=2, and the two weight-one cases and double-tail bound at m≥3. They give H^(3/2)/√8. Concavity excludes the whole interval [0.085,0.9] since the endpoint values exceed 1/16. On the remaining interval the lower ratio exceeds 0.772 for H>0 and 1.023/0.772<4/3. In the single-site refinement the two error bounds sum to at most (1/√2+1/2)√H times the remaining mass. At H=0.085 this coefficient is below 0.353, while (1−H)^(3/2)/2 exceeds 0.437. The estimates extend to zero by the displayed nondisjunctive inequalities. Centering the logarithms preserves the product up to phase.
+
+5. In thm:sharp-chart two angles separated by at least π cost at least four in squared chords. The converse perturbation has three gaps strictly less than π. Excluding a different exact branch needs two nonscalar local factors by full one-party Schmidt rank. The resulting Clifford Choi gap √(2(2−√2)) exceeds (1+π)/4, including q=64. This proves the stated supremum for the prescribed spectral and collective constraints.
+
+6. In cor:uniform-encoder the unitary extension of the polar factor works for singular compression. Vectorization uses its complex conjugate on the reference. The singular-value inequality gives squared defect at most 2ℓ. Dropping the reference logarithm yields the stated physical estimate by one- and two-site compression. At m=2 the three-output Cauchy–Schwarz step correctly avoids an unsupported two-output operator compression. The state threshold uses 1−(31/32)²=63/1024. For prop:output-tests the intersection argument uses only m sites, and any m−1 listed labels span the zero-reference group by order. The repeated test at m=2 is harmless. The confidence bounds require the independent fixed-preparation model stated.
+
+7. In prop:endpoint-separation and thm:path-barrier, centering each half and applying maximum modulus after dividing out z^(m+1) works for arbitrary reference matrices. The adjoint has the same normalized second moment. A zero trace forces at least m+1 zero traces including possible reference. Otherwise balanced swaps equalize all moduli. Differentiating the inequality from the right gives the geometric sum bound, with equality in the comparison at m=2. Prescribing the reference and m−1 zeros proves sharpness for additive stabilizers. The survival calculation maximizes over the full normalized Hilbert–Schmidt sphere, giving exactly the required compressed norm. The projection formula for the trace defect avoids any lifting assumption on paths. I obtain the same two terms at r=2, a=1/5, with coefficients 5/3 and 5/8, and 3/4 at m=2, r=1+√3, a=1/(r+2). The optimization concerns this bound only.
+
+** Other proofs checked locally
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc74fccca49
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The rank-one contraction criterion recovers the dual axes. A monomial dual map has monomial primal map. Minimum support and the half-set graph argument work additively over the prime field. The character ratio is an ordinary character even with nonmultiplicative bare Weyl representatives. The Lagrangian quotient, half-supported correction, exact sequence, four-qutrit example and Frobenius example are consistent. In the recognition argument I checked the cycle orientation, rank-zero through rank-four determinant tests, binary enumeration, character count, Cipolla exponent and expected field-operation bounds assuming ordinary basis-sized input check matrices. The low-party normal forms preserve weighted alternating forms, the six-party row and column identities force commuting blocks, and Appendix A supplies the listed module structures. Two deductions about necessity need local corrections below.
+
+The marginal projectors, converse by the uniform supported-subgroup density operator, gap and one-site upper bound check. The weighted stabilizer bound follows by annihilating m−1 selected summands. In Appendix C the two low-error spectral subspaces are orthogonal by disjoint support and maximal mixing. The truncations can be summed without simultaneous spectral calculus. The stochastic proof eliminates all positive factors via convexity and the two-site variance. The Choi orientation gives the conjugate reference Clifford as claimed.
+
+For §6 I checked the four implementation errors and the scalar-phase doubling, the two Fourier applications including averaging multiples in the prime field, the residual bound including the m=2 term H/2−3P, and the chord and branch thresholds. The 68 factor and all logical and leakage reductions follow. Appendix B's Lie argument and Taylor remainder give the local estimates subject to the zero-case correction below.
+
+** Imports and limits of this assessment
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc6f7a12d84
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I treated the additive Clifford exact sequence, stabilizer correspondence, standard erasure and Singleton facts, and routine finite-dimensional and Lie theory as imports where invoked. The headline proof supplies its own Clifford extraction and the path theorem needs no Clifford input. The classical tensor uniqueness and cleaning comparisons are identified separately from the new quantitative work. The attribution to qubit precursors is generous on the face of the manuscript. I did not check the underlying publications or absence of competing work, so independent priority and citation verification remain outside this reading. I did not inspect or run the formal developments, recognition software, finite comparison oracles or certificates. The explicit limits in Appendix D agree with my reading of what the arguments need. No theorem I checked relies on an uninspected empirical threshold or exhaustive search.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc58afb9a76
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The title and first page establish a precise quantitative question. The four-qutrit phase change is a particularly good explanation of why a symplectic classification alone cannot identify a state ray. The paragraph headings on pp. 35–37 make the distinct uses of probability visible. The choice of a nonunitary reference on p. 42 explains directly why the leakage criterion requires no logical gate.
+
+The main cost to a reader is that a full weaker theorem occupies §6 before the stronger direct proof in §7. The reading paragraph mitigates this. As a preference, point the short route to §4's graph and character facts and directly to §7. Proposition 6.9 motivates the support choice, but its proof and numerical radius are dispensable for Theorem 7.1.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc4c73ed396
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I found no blocking defect, missing proof step needing substantial revision, or dependence of the principal claims on a trusted computation. The following limited mathematical corrections are needed. The first two concern unnecessary restrictions and admit short strengthenings.
+
+* Minor comments and required local corrections
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc396939b61
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+1. M1, minor, thm:local-endomorphism-algebra, end of proof, p. 21. The assertion that for e>1 one must retain all transported symplectic conditions is too strong. For a block endomorphism T preserving L, its symplectic adjoint T* preserves L as well. Indeed [T*x,y]=[x,Ty]=0 for x,y in L, and L equals its orthogonal complement. Thus T*T belongs to the same algebra. Evaluation at b is injective, so T_b symplectic implies T*T=I at every site. The same reasoning applies to equivalences between two Lagrangians by taking the adjoint in the reverse direction. Checking all components remains valid. Replace the assertion by the need for symplecticity of the base block, with the adjoint argument if claiming sufficiency. A determinant condition alone still fails in general for e>1.
+
+2. M2, minor, thm:low-party-endomorphisms, closing lines, p. 23. The purported necessity of q≥5 does not follow from the abstract split group at q=3. In fact the split row is impossible for six parties at q=2 or 3. Appendix A gives a classical [6,3,4] MDS code in that row. Shortening at one coordinate gives [5,2,4], whose generator would need five distinct points of the projective line with only q+1 points. Four parties already give the full matrix algebra. Every remaining nonscalar row at these small primes has order greater than gcd(2,q−1). Delete the necessity assertion, or remove the qualification with this short argument. Specify that noncentral refers to the ambient local symplectic group, since the quadratic rows themselves are abelian.
+
+3. M3, minor, paragraph after cor:logical-clifford-rounding, p. 32. A nonzero correction modulo L is possible for an arbitrary lift having the same symplectic maps. It is impossible for the actual K satisfying (6.5) at the radius of Proposition 6.9. Theorem 7.1 gives an exact K′ with δ(K_i,K′_i)≤9ε<0.19. The stabilizer Choi gap for distinct projective Cliffords exceeds 0.76. Hence these local rays coincide and the correction is zero modulo L. Limit the ambiguity claim to the information contained in the commutators or to arbitrary lifts without (6.5).
+
+4. M4, minor, fig:axis-recovery caption, p. 7. The closing claim about an AME marginal needs the stabilizer hypothesis and m≥2. Apply an arbitrary non-Clifford change of basis at one retained site of the four-qutrit example. This preserves AME and moves some recovered axes away from the fixed Weyl axes. Specify a marginal of a stabilizer AME(2m,q) state with m≥2.
+
+5. M5, minor, thm:two-uniform-stability, p. 46, immediately after (B.3). The strict inequality ending in 1.096√q ε(U) reads 0<0 when all generators vanish. Use a weak inequality or omit the decimal estimate. The limiting ratio is taken for D>0.
+
+* Separate additional corollary
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc280db8d36
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I checked component.tex (SHA-256 ce43ab33f98cf343debc2fd91f2bde9618f3896cbc2df875c13cbbc8a3bcbf6b) against the frozen results. The proof is valid. The trace of the compressed square uses only the two-output marginals, including at m=2. Its normalized value is q⁻¹ times the sum of the squared Frobenius norms. The rounding arcs have leakage at most π²/48, strictly below 1/4. Left translation by an exact product conversion reduces the two-code problem to the fixed code. Appending both arcs puts the full barrier on the middle path, proving the uniqueness, connectivity statement and converse.
+
+M6, minor, cor:leakage-components, final sentence of the statement. Write “If their rounded rays differ”. Different imperfect physical rays arbitrarily near an exact gate are joined by small perturbations and need not incur any such barrier. The proof already uses the correct qualification. In the translation step specify an exact product conversion so that left translation preserves product paths.
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc133432fae
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+Minor revision. The uniform conversion and independent path obstruction have clear significance and complete proofs at the stated constants. M1–M5 correct local scope, necessity and endpoint claims without changing those arguments. The additional corollary is a useful consequence once M6 is clarified. The assessment concerns manuscript mathematics, with the external source and ancillary artifact limits given above.
+
+* Calibrated reading and disposition
+:PROPERTIES:
+:ID: org:01a27622-9e33-750d-bf22-cbc07991f807
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+After the cold report I consulted notes/C1586/release.org, the transport, character and chart portions of C1571, the C1574 endpoint check, the C1575 theorem and proof, and C1577's claim ledger P1–P4, E/T/H/L comparison entries and timeline finding. These are internal records. The external-source limitations above remain in force.
+
+My inferred audience, main result and proof mechanism match the charter. The original threshold in C1571 has been superseded by C1574, whose inclusive quarter, squared-error coefficient 4/3, dimension 64 and encoder threshold 1/32 all appear correctly. The proof uses concentration and a balanced-cut expansion to control total error. It keeps the original chart budget distinct from the stronger bound on centered logarithms. The two quarter thresholds have different units, clearly distinguished in the theorem statements. The physical endpoint distinction, possible equality of logical actions, fixed-code restriction and permission to use all normalized reference matrices match C1575 and P1–P2. The exposition separates the nearby literature's logical actions, angular widths and prescribed rotations in the terms indicated by the comparison entries. I found no expansion to a general-code theorem or an optimal separation claim. The new corollary combines the two main results at the stated scope.
+
+I compared the edited source under papers/ame_lu against the frozen version, including the introduction and the added commutator definition. The shorter reading route now directs readers straight from the half-set, transition and phase facts to uniform rounding. The commutator convention is explicit on that route.
+
+- M1 resolved in cor:finite-recognition and thm:local-endomorphism-algebra. The blockwise adjoint sends the target Lagrangian back into the source Lagrangian. Evaluation injectivity also holds for endomorphisms, so the identity propagates without a prior invertibility assumption.
+- M2 resolved in thm:low-party-endomorphisms. Shortening drops dimension by one since evaluation is surjective, and retains minimum distance at least four. Singleton gives equality. The obstruction and ambient-center conclusion follow.
+- M3 resolved after cor:logical-clifford-rounding. The local Choi gap and 9ε comparison apply within the stated radius. The invocation of the later theorem introduces no cycle because its direct graph-mass argument is independent.
+- M4 resolved in fig:axis-recovery. The corrected caption specifies stabilizers and m≥2.
+- M5 resolved in thm:two-uniform-stability. The bound is weak at zero and the ratio uses positive t.
+- M6 resolved in cor:leakage-components. Both the rounded rays and the translating product conversion are explicit.
+
+These checks concern the revised mathematical source. I did not re-render the revised PDF or inspect the release package.
+
+During calibration I flagged two potentially ambiguous phrases in the shortened introduction. I verified both corrections in the current source. The path consequence now specifies product gates. The fidelity certificate explicitly requires target stabilizer phases, as the four-qutrit character example requires.
+
+Revised recommendation is no further required mathematical changes. There are no pending issues in the requested source passages. I leave rendering, archival integrity and independent checks of citations and ancillary artifacts to the corresponding release checks.

@@ -1,0 +1,249 @@
+#+title: C1586 · ame_lu · Astra literary referee · 2026-12-14
+
+* Cold reading
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b64a0034eed
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+** Inferred reader, question, theorem, mechanism and limits
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b63e3628add
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The natural reader works on quantum information, probably stabilizer
+equivalence or fault-tolerant gates. A coding theorist can follow the
+argument once the author identifies a balanced cut with a change of
+operator basis. Can the distance between inequivalent stabilizer perfect
+tensors after local changes of basis go to zero as the system grows?
+
+No. For additive stabilizer AME(2m,q) rays, m at least two and q a prime
+power, a proposed product conversion with phase-minimized vector error
+ε at most 1/4 can be corrected to an exact product Clifford. Each local
+correction costs at most ε in phase-optimized normalized Hilbert–Schmidt
+distance, and their squared costs sum to at most 4ε²/3
+(=thm:quantitative-rounding=, proved in =thm:uniform-transport=).
+Thus even the given factors in an exact conversion must be Clifford.
+Relabel parties first if required. The local label space is over the
+prime field. The gap need not be optimal. The semicircle constraint on
+logarithms is a separate issue, and a Bell pair evades rigidity.
+
+The proof counts the supported labels to obtain bijections, overlaps
+two supports in exactly two parties, and averages a commutator to turn
+near agreement into high probability of a match. Dominant labels give
+compatible frames. An error in the stabilizer character would shift a
+concentrated distribution across a balanced cut. Showing that shift
+vanishes selects the right Clifford, after which minimum weight controls
+the total cost. The memorable application is a worst-case bound on
+every encoded input from *average* leakage. Independently, fixed-code
+physical product paths between projectively distinct exact endpoints
+have large peak leakage even for nonstabilizer AME Choi states and even
+when the endpoints agree on the code.
+
+** Source and coverage
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b62747f79bc
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I checked the supplied manifest and its entries, SHA-256 of the manifest
+bc2d487ae6b474603c76dd9949f6409a0cf62e4c7e8c0ca6bdee601016557a37.
+I used the 54-page assembled PDF, its text and selected TeX sources.
+I surveyed the sequence throughout and read pp. 1–9, 15–16, 28–31,
+33–42 in detail, including the exact contraction and counting proofs,
+the cleaning-to-compatibility transition, all of the uniform proof, the
+encoder consequences and the path argument. I inspected rendered pages
+1, 7, 11, 22, 24, 35–37, 42, 49–50, with enlargements of all three
+figures. Coverage of the intervening classification, appendices and
+bibliography was selective. No private brief or previous review informed
+this part.
+
+** Summary and contribution
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b6122ffe48a
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The opening question promises a quantitative result and the first page
+delivers it. The central achievement as writing is to make a continuous
+optimization problem intelligible through a pair of finite probability
+laws. Exact classification and recognition give useful independent
+reasons to learn the support geometry. The eventual return to general
+AME tensors in the path theorem gives the paper a mathematically natural
+ending.
+
+** Significance and scope
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b60192a7716
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The sum over parties gives the result force when length grows. A reader
+interested in a particular code gets a bound on implementation error
+without specifying the logical gate. The independent path result asks
+a different question about physical endpoints, with the code fixed and
+no recovery. The authorship of the older qubit argument and cleaning
+obstruction is clear. I did no external priority assessment.
+
+** Correctness as perceived
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5f06cc20c9
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+I provisionally accepted the mathematics. The two genuinely vulnerable
+changes of language are visible. The annihilator in (7.1) is identified
+by isotropy *and* equality of orders. The shifted product law on p. 36
+uses the adjoint sign and explains why amplitudes do not interfere.
+The cases m = 2 and m ≥ 3 are distinguishable in both error estimates.
+I saw no mathematical issue requiring referral in the passages read.
+The manuscript-only status of the main results is explicit on p. 50.
+I did not check the formal artifacts, external claims or software.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5e0cc40a42
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+The most effective invitation to continue reading is the loss of the
+signal in a single marginal on p. 2. It makes the choice of two sites
+feel necessary. My attention first faltered on p. 4, where operation
+counts, lists of consequences and a weaker threshold intervene before
+the main proof. It faltered again when the reading directions on pp. 5
+and 9 led to a long argument under different hypotheses. The five short
+headings of the actual proof on pp. 35–37 repay the search.
+
+Scores use 5 for competent writing with substantial friction, 7 for good
+specialist writing, 9 for exceptional work and 10 for a rare benchmark.
+
+| Dimension | /10 | Evidence |
+|-----------+-----+----------|
+| Structure |   7 | Theorem on p. 1 and a distinct path section. The route to p. 35 is longer than the proof needs. |
+| Spine |   8 | Matched supports become laws and then a character test. Section 6 temporarily changes the question. |
+| Clarity |   8 | The four-qutrit calculation and proof headings help. Figure collisions interfere. |
+| Elegance |   9 | The rank-one locus, graph probability and shifted law each encode an inference in one object. |
+| Precision of expression |   8 | The phase conventions, physical endpoints and spectral chart are well separated. Figure 3 has a stray threshold symbol. |
+| Surprise and delight |   9 | The character example and the use of the same polynomial at two radii reward attention. |
+| Rhythm |   7 | Excellent short transitions in Sections 7–8, interrupted earlier by lists and repeated bounds. |
+| Economy |   7 | Compact proofs, with some duplicated orientation and priority language. |
+
+** Protected passages
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5d6ff0f284
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+- Keep the distinction between correcting one factor and bounding the
+  whole correction on pp. 1–2. The growth question depends on it.
+- Keep the last two moves in Section 4.1. A single Z changes the ray
+  while preserving every transition. Frobenius then shows exactly what
+  a field-linear convention would miss.
+- Keep “Bijectivity excludes interference” with the preceding sign
+  calculation on p. 36. The sentence earns its brevity.
+- Keep the two uses of the polynomial announced on p. 41 and the
+  specified-endpoint question on p. 42. They give the independent
+  theorem both a method and a precise remaining problem.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5cb99b24dc
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+1. High priority for navigation, local remedy. On pp. 5 and 9 the
+   directions to the principal theorem risk making the cleaning estimates
+   and their smaller radius seem prerequisite. The proof on pp. 35–37
+   sets up the two-site comparison afresh. Point the reader to the
+   systematic map, (4.3), the phase correction and classification in
+   early Section 4, then to Section 7. Identify the role of Lemma 6.4
+   at the projection bound and give the group-commutator convention at
+   (7.1) if Section 6 is skipped. Retain Proposition 6.9 as motivation.
+   Risk of cutting too far is losing the distinction between symplectic
+   compatibility and character recovery. No section move is needed.
+
+2. Production correction before circulation. The rendered Fig. 1 on
+   p. 7 covers part of x_j with the top black cell. The divider crosses
+   the lower text. In Fig. 2 on p. 11 arrows run through party numerals
+   1, 3 and 5. In Fig. 3 on p. 24 the radius label hides the whole
+   double arrow and parts of the central curve, another label interrupts
+   the right curve and a diamond crowds two lines of type. The symbol
+   ε₀² is hard to connect to (6.3). Separate the formula from the grid,
+   shorten the divider, stop arrows on node boundaries and offset
+   annotations from curves. Use the threshold notation from (6.3) or
+   a verbal label. Check all three at print size. Preserve the arrows'
+   direction and the distinction between a schematic and a global claim.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5b7c883e9d
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+1. Medium, pp. 4–5. Keep the reduction to one base frame, but leave the
+   operation counts and witness accounting to the recognition result.
+   The closing sentences of the qubit literature paragraph repeat the
+   extension already described there. Trim the repetition, preserving
+   the precise credit for factorwise recovery.
+2. Low, p. 2. The displayed chain (1.1) repeats the preceding explanation
+   at lower precision. If space is needed this is a safe cut after
+   checking references. Keep the bijectivity explanation.
+3. Low, pp. 49–50. A scanner of Table 3 may miss the main results'
+   manuscript-only status. A short pointer in the caption to the next
+   page would suffice if space allows. Avoid expanding a full table.
+
+** Opening architecture and editorial recommendation
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b5a4d9d7706
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+Retain the question about increasingly accurate local agreement, make
+the total correction the reason to care about growing systems, define
+the AME and additive Clifford conventions, and give the theorem where
+it stands. Let the failure of a one-marginal estimate motivate paired
+supports and the balanced-cut phase test before subsidiary thresholds
+or algorithms take the reader elsewhere.
+
+I recommend minor revision. The core prose already communicates a
+substantial theorem and its mechanism. The reading route and figure
+collisions warrant correction. No broad rewrite or additional overview
+is needed. Audience calibration follows separately.
+
+* Calibrated assessment
+:PROPERTIES:
+:ID: org:01a27622-9e41-7481-8fb6-2b599960c17d
+:ADDED: [2026-12-14 Mon 12:58]
+:END:
+
+After recording the cold reading I compared it with C1586 release.org,
+the P1–P4 register and exemplar passages in C1577 path-audit.org, the
+opening finding of timeline.org, and the paired-law, endpoint and path
+arguments in C1571, C1574 and C1575. I used the recorded sources at
+their stated depths, without an independent literature audit.
+
+The inferred audience, theorem, proof obstacle and hierarchy match the
+brief. The title directly addresses the quantum information specialist.
+Additive Clifford, trace-symplectic and transversal are natural once
+their local conventions are supplied. No primer on stabilizers or matrix
+norms is called for. Correctness requires the character step, the two
+different error metrics and the physical endpoint condition. Eastin–Knill
+and Liu–Zhou explain why the last condition and absence of a prescribed
+intermediate action matter to this audience. The reflection example makes
+the distinction from Ehara–Haruna concrete. For the adjacent reader the
+reference leg and transpose rule at the Choi conversion supply the useful
+translation highlighted by Tan. Further priority defenses would distract.
+
+I compared the revised TeX with the cold sources. The symplectic adjoint
+and short-distance argument clarify what the given factors determine.
+The new =cor:leakage-components= is an especially good reason to keep one
+paper. The short rounding paths cost strictly less than the barrier,
+so the original path must pay the entire peak. Preserve the qualification
+that the component must meet the smaller leakage sublevel and the sentence
+explaining why the trace argument includes m = 2.
+
+The revised figure sources address the collisions. This is a source
+assessment pending inspection of the new rendering. With the proposed
+shorter reading directions and that production check, I would accept
+on literary grounds. No further substantive editorial change is needed.
