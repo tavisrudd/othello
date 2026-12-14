@@ -125,9 +125,79 @@ factor is free so the projection onto (4,6) is integral.
 The target is a tensor of two free definite function modules.
 Even a rational verification of equality of these integral
 maps therefore suffices. Never argue this way after reducing
-modulo the raising relation. For (1b,c) the same odd
-cancellation applies and (1d) uses the signed edge relation
-before reduction.
+modulo the raising relation. For (1b) a product with odd
+index circle reaches a tested vertex only by changing that
+index or via the exceptional edge. The latter contribution
+integrates a pullback and is zero. The former contains the
+odd Gysin and is killed by the odd identity above.
+
+** Exceptional sources, including signs
+:PROPERTIES:
+:ID: org:01a272ee-4046-7422-867a-b80435bd4263
+:ADDED: [2026-12-13 Sun 22:02]
+:END:
+
+Write A=◦◦, B=◦•, C=•• and D=•◦. Use the oriented edges
+AB, BC, CD, AD, AC of the v3 PDF p. 105 for both restriction
+and Gysin, target minus source. Only B and C are tested.
+Let Z be the product of the two intersection strata in the
+unmodified product, E the edge AC, π:E→Z and i_A,i_C the
+two exceptional immersions. Write k_V for the inclusion of Z
+in the original vertex V, and σ_V for its blow-down map.
+
+On a geometric component of the original vertex A,
+the two normal lines of Z have degrees
+(p+1,0) and (0,p+1) by LTXZZ 5.3.4 and 5.3.5. Hence E is
+the projectivization of their direct sum, in the lines
+convention. In the first Fermat hypersurface take a projective
+line coming from a totally isotropic two-plane in the
+six-dimensional residue Hermitian space. Over its product
+with a point of the second hypersurface the bundle restricts to
+\[
+       \mathbf P_{\mathbf P^1}(\mathcal O(p+1)\oplus\mathcal O).
+\]
+The section belonging to the first summand has normal degree
+−(p+1). A section of the trivial bundle is a graph with
+nonnegative normal degree. Thus the triviality assertion in
+5.11.3(2) fails. The two sections, the degree-one relative
+hyperplane class and the [[file:strata.org][three push-pull identities]] suffice.
+
+For α in degree eight on Z take X_A=i_{A!}π^*α or
+X_C=i_{C!}π^*α. In the composite δ₁!δ₀^* followed by
+blow-down the outputs in the two tested vertices are
+\[
+ \begin{array}{c|cc}
+       & B & C\\ \hline
+ X_A & -k_{B!}α & +k_{C!}α\\
+ X_C & -k_{B!}α & (+1+1-1)k_{C!}α .
+ \end{array}
+\]
+Indeed restriction from A to AB meets E transversely in a
+section, and the two incidence signs have product −1 at B.
+On AC the source sign is negative. Self-intersection gives
+i_A^*i_{A!}π^*α=−ξ_A π^*α where ξ_A is the relative
+hyperplane class. Its integral is −α, so the contribution at
+C is positive. For X_C the edge BC gives a negative sign at B.
+At C each of BC and CD gives one positive transverse section
+term. The AC self term has positive incidence sign and integral
+−α, since the normal of E in this blow-up also has degree
+−1 on the line. This agrees with X_C−X_A being the signed
+Gysin from AC. The classes ξ_A and ξ_C need not agree.
+
+Each surviving term factors through the product Gysin from
+Z. Only bidegree (4,4) of α can land in the tested (6,6).
+Its odd factor maps by the Gysin into the odd bullet, then
+by the odd incidence K, giving zero by 5.9.2(3). Thus the
+exceptional terms vanish after testing. Declaring the
+self-intersection zero before testing would give a wrong sign
+calculation and a wrong intermediate image.
+
+Partial checks with Sol, [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], cache arXiv:1912.11942,
+hash in [[file:source-repairs.org][the incidence record]]. Text lines 4993–5001, 5161–76,
+10463–10515, 12055–74, 12110–56 and PDF pp. 85, 98, 104–5,
+125. The projective bundle and blow-up formulas are standard
+inputs. The nontriviality test comes from the second isolated
+review of the direct implication.
 
 * A smaller even input for the tested functional
 :PROPERTIES:
@@ -145,10 +215,32 @@ even bullet with twist two. In the proof of 6.3.1(1) write
  j=(inc_{\dagger!},inc_{\bullet!}T^{\bullet\circ}):D^2\to V,
  \qquad L_0=(inc_\dagger^*,T^{\circ\bullet}inc_\bullet^*)\Theta_L.
 \]
-The determinant calculation on pp. 111–112 uses P2, P4 and
-P5 to make $L_0j$ invertible integrally before any upper
-bound on the rank of V. Thus $j(L_0j)^{-1}L_0$ splits off
-the image over O, equivariantly away from p.
+Use [[file:source-repairs.org][the two derivations of the incidence products]], including
+the corrected coefficient and derivative. For every rational
+constituent of the localized definite D, the split test gives
+genericity, the common residual representation follows from
+split traces by Chebotarev, and local compatibility at the
+moving prime gives the same residual normalized polynomial.
+Here the definite level is hyperspecial at that prime and the
+residual roots are units. Thus the following argument applies
+to every constituent before restricting to the target.
+
+Put μᵢ=αᵢ+αᵢ⁻¹ for one root from each pair, and
+xᵢ=μᵢ−p−p⁻¹. For r=3 the determinant in the v3 PDF
+pp. 111–112 reduces modulo the residue characteristic to
+\[
+   -p^9\prod_i(μ_i+2)
+    \left((p+1)^2 p^9\prod_i x_i
+        +(p+1)^3(p^{10}-p^8)\sum_j\prod_{i\ne j} x_i\right).
+\]
+P4 gives one simple zero among the xᵢ. Hence the product
+vanishes and exactly one derivative term survives. P5 excludes
+μᵢ=−2, and P2 makes the remaining scalar a unit. The product
+of these determinants with automorphic multiplicities is a
+unit. Consequently $L_0j$ is invertible on the free integral
+module, with no semisimplicity assertion after reduction.
+Thus $j(L_0j)^{-1}L_0$ splits off the image over O,
+equivariantly away from p.
 
 Only the rational away character $\phi_0$ of the period
 can be seen by the test. At that character the injection
@@ -160,9 +252,15 @@ is unramified tempered, excluding the exact pair $p,p^{-1}$.
 P5 excludes the pair $-1,-1$. Lemma C.2.2(1) forces a
 hyperspecial vector whenever the primitive type occurs.
 Its multiplicity is at most one by Case 1 of 6.3.2, using
-C.2.1(2). Counting the same away vectors with their
-multiplicities bounds this primitive term by one more copy
-of D in dimension. Semisimplicity here follows from the
+C.2.1(2). Explicitly, in (5.13) the primitive summand of
+π has dimension its automorphic multiplicity times the
+dimension of the fixed vectors away from the chosen place
+times the multiplicity of the indicated finite type there.
+The last factor is at most one. Each such π contributes the
+same first two factors times a one-dimensional hyperspecial
+space to D, at the very same away levels. Summing over π at
+the target character bounds the primitive term by one more
+copy of D in dimension. Semisimplicity here follows from the
 injection into the definite spaces in (6.4) and the
 nonprimitive part. Consequently the split complement of j
 has no rational $\phi_0$ part.

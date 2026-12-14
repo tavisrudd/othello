@@ -15,11 +15,15 @@ give exactly (1−(−q)^d) times that product as the coefficient
 in (q+1)R°. The distinction affects the rank-six raising
 relation. Is there a correction or a preferred version to cite?
 
-Two smaller points may be worth checking in the same version.
+I also had two questions about the same version.
 
-- In 5.11.3(5), p. 98, is the class f the relative hyperplane
-  class of the trivial projective-line bundle, represented by
-  a section? In ranks six and seven the base has dimension
+- In 5.11.3(2), does “trivial” mean locally trivial? In the
+  circle-circle blow-up, restricting the exceptional bundle
+  to a line in the first Fermat hypersurface times a point
+  in the second appears to give P(O(p+1) ⊕ O) by 5.3.4–5.
+  The section from O(p+1) has negative self-intersection.
+  In (5), p. 98, would the degree-one relative class of
+  a section suffice? In ranks six and seven the base has dimension
   nine, so an orbit of fibres appears to give degree eighteen
   in cohomology. Either section from (2) has degree two and
   its Gysin map splits by integration along the line.
@@ -29,3 +33,20 @@ Two smaller points may be worth checking in the same version.
   sends the p^{−2r} line to the p^{−2r+2} line.
 
 Thank you for your help.
+
+* Separate notation check before sending
+:PROPERTIES:
+:ID: org:01a272ee-405f-7179-9bb3-b3178c6225ba
+:ADDED: [2026-12-13 Sun 22:02]
+:END:
+
+The same authors' deformation paper [[https://arxiv.org/abs/2108.06998v1][arXiv:2108.06998v1]],
+Corollary 2.3.7, calls a unipotent matrix the monodromy
+operator. Check the authors' convention and journal version
+before deciding whether to ask about it. The proof supplies
+the untwisted Steinberg pair. Our nilpotent is the logarithm
+of the indicated matrix. Partial read of the corollary and
+proof, text lines 473–489. SHA-256
+=fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+See [[file:../C1554/filtered-check.org][the normal bundle and signed edge check]] for the
+rank-zero paper. Both questions above concern that paper.

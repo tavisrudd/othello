@@ -63,8 +63,11 @@ terms vanish already by freeness on this side.
 In the product the following splittings work over O, including
 after tensoring with an even module that has torsion.
 
-For the exceptional edge use LTXZZ v3 Lemma 5.11.3(2)
-(PDF p. 98) and the projective bundle formula directly.
+For the exceptional edge retain the blow-ups and sections in
+LTXZZ v3 Lemma 5.11.3(2) (PDF p. 98). Use the projective
+bundle formula directly. Discard the word "trivial" in (2)
+and the displayed choice of generator in (5). See the
+[[file:filtered-check.org][normal bundle calculation and signed pushforwards]].
 Write π for the projection of the edge onto the product
 of the two intersection strata and i for either section from
 a triple stratum. Then πi=id gives π_*i_*=id and i^*π^*=id
