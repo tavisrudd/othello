@@ -1,0 +1,49 @@
+#+title: Conjugate-dual pairs at a nonsplit place · unsent
+#+date: 2026-12-14
+
+* Draft for Tavis
+:PROPERTIES:
+:ID: org:01a27533-969f-7637-a741-664162be1e1a
+:ADDED: [2026-12-14 Mon 08:37]
+:END:
+
+Dear Professors Chen and Zou,
+
+I have a question about the first bullet after (2.3) on p. 4776 of
+your JEMS paper on Arthur's multiplicity formula. Should the
+self-duality condition apply to the whole parameter, allowing
+individual summands in conjugate-dual pairs?
+
+For example, over an unramified quadratic extension take a unitary
+unramified character \(\xi\) with \(\xi^2\ne1\). The parameter
+\(\xi\oplus(\xi^c)^\vee\) for \(U(2)\) has a conjugate-symplectic
+pairing between the lines, although neither line is conjugate
+self-dual. I would count no component generator here, following
+§3.4 and §2.2 of your local correspondence paper.
+
+Is that the intended reading of §2.1?
+
+* Verification
+:PROPERTIES:
+:ID: org:01a27533-969f-7637-a741-6640b5844f9b
+:ADDED: [2026-12-14 Mon 08:37]
+:END:
+
+The restriction appears both in [[https://arxiv.org/pdf/2103.07956v3#page=7][v3 p. 7]] and in
+[[https://doi.org/10.4171/JEMS/1564][JEMS 27 (2025) p. 4776]]. Compare §3.4 there, which first decomposes
+into irreducibles, then selects the same-parity self-dual ones for
+the component group. In [[https://arxiv.org/pdf/2008.01771v2#page=3][the local paper]] see §2.2 and Theorem 2.5.1(7).
+In the example conjugation preserves unramified characters.
+For a Frobenius lift \(s\) of conjugation let \(a=\xi(s^2)\).
+In the ordered basis the off-diagonal form with entries
+\(B_{12}=1,\ B_{21}=-a^{-1}\) satisfies
+\(B(y,x)=-B(x,\phi(s^2)y)\). Its isometry centralizer in the
+diagonal torus consists of \((t,t^{-1})\) and is connected.
+This is a wording question. There is no identified counterexample
+to Theorem 2.6.
+
+Partial reads, cache SHA-256 in order above.
+
+- =arXiv:2103.07956= e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5
+- =10.4171/JEMS/1564= 0ef48790281a8d8ee952f67d71dc39273f39149ca881faa8ca1a3f01b1afc860
+- =arXiv:2008.01771= 540624007ac68bd7bbd036bc01ed36c41b25408749d69d02867cad96cbd98274

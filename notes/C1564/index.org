@@ -1,0 +1,41 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1564
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User requested contact cards for upstream discrepancies found during C1554. Check the wording of JEMS §2.1 (2.3) against §3.4 and their local correspondence. Draft for Tavis only.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27533-06dd-7766-b0de-e3aaddaa5c60
+:ADDED: [2026-12-14 Mon 08:36]
+:END:
+#+title: C1564 — Contact Chen and Zou about conjugate-dual pairs in the local parameter definition
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27533-06dd-7766-b0de-e3a9b00545f0
+:ADDED: [2026-12-14 Mon 08:36]
+:END:
+
+The [[file:../C1554/index.org][sym5-fano-selmer audit]] uses unramified reciprocal pairs at
+an inert place. The wording under (2.3) would exclude them.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27533-06dd-7766-b0de-e3a8b3f68c7e
+:ADDED: [2026-12-14 Mon 08:36]
+:END:
+
+Only =notes/C1564/=. Check both versions, exhibit a rank-two
+example and leave all external contact to Tavis.
+
+* TODO Contact Chen and Zou about conjugate-dual pairs in the local parameter definition
+:PROPERTIES:
+:ID: org:01a27533-06dd-7766-b0de-e3a7e7d6b348
+:ADDED: [2026-12-14 Mon 08:36]
+:END:
+
+[[file:contact.org][Draft and verification]]. Record any response and its effect on C1554.
