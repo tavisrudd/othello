@@ -1,0 +1,138 @@
+#+title: C1552 · Listed losses and separator profiles
+#+date: 2026-12-13
+
+Zero sources read at full text. Four primary PDFs read in part,
+one additional abstract only. This directed comparison concerns
+[[file:../C1551/overlap.org][failure menus]] and [[file:../C1551/profiles.org][weighted profiles]]. The rows below are
+private editorial judgments. Keep these results separate from
+the short multiple-loss article. None supports a global priority claim.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27206-fdba-727b-b521-1dd40bcab7e4
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+- M1. K already proves W[1]-hardness for pairs with budget r+1.
+  Credit the reduction idea. The incremental claim is the restriction
+  to parallel copies of a single circuit over a fixed binary field.
+  Indeed these are graphic even over every field. Orient a cycle,
+  delete one incidence row and use the first r edges as a basis.
+  The last column is minus their sum. Parallel edges give exactly
+  the copies of the construction, up to scaling. Thus any deeper
+  search must include bulk-robust spanning on multigraphs. Priority
+  there remains open. Do not claim hardness on simple graphs.
+- M2. K's positive theorem charges the number of listed scenarios.
+  C1551 charges degeneracy of the graph joining indices sharing
+  a scenario, allowing arbitrarily many scenarios at fixed rank and
+  degeneracy. For example a star has degeneracy one. A covers
+  independent solutions in sparse conflict graphs. That mechanism
+  alone cannot capture simultaneous losses. Take two copies of each
+  of two independent directions. List two disjoint failures, each
+  hitting one copy of each direction. Surviving either forces all
+  four purchases, including both ends of both edges. The substantive
+  distinction is remembering which co-selected sets need a joint
+  rank check. No comparison here excludes a general sparse-constraint
+  theorem giving this conclusion.
+- P1. The boundary dimension and combination of local linear
+  constraints have a classical analogue in T. For the code obtained
+  by evaluating forms on the offer columns, projection dimensions
+  are the ranks of their spans. Thus T's equation (5) gives exactly
+  the dimension of the intersection. The issue in C1551 is the
+  number of possible functions of a boundary form across competing
+  purchase decisions. Distinguish this from the number of possible
+  states for one fixed code. Test the profile claim together with
+  P2, including the hidden zero-boundary rejection.
+- P2. B supplies both the representative-set principle and a
+  submatrix argument limiting factorization. K already requires
+  same-completion replacement. The precise target here is a family
+  on one input forcing the degree (q^p−1)/(q−1) in the removal
+  budget at fixed field and width p, along the specified subsequence.
+  The argument uses complementary multiplicities and a triangular
+  submatrix over every field. It concerns actual witnesses and
+  factorizations with that zero pattern. A time lower bound for
+  optimizing one instance would require a different proof.
+
+* Source records
+:PROPERTIES:
+:ID: org:01a27206-fdba-727b-b521-1dd383ec6a76
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+Cache keys below refer to the shared lit-search manifest. Ranges
+are line numbers in its pdftotext extraction. Each comparison is
+restricted to the named version.
+
+- K · Madhumita Kundu, Soumi Nandi and Saket Saurabh,
+  [[https://arxiv.org/abs/2611.16333v1][When Elements Fail: Weighted Fault-Tolerant Matroid Bases]].
+  Depth =partial=. Preprint v1, opening 1–4, §5 definitions,
+  Theorem 6 and reduction excerpts 2094–2113 and 2124–2163,
+  Theorem 7 and proof opening 2203–2213, conclusion 2458–2493.
+  Cache =arXiv:2611.16333=, SHA-256
+  =8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea=.
+  Their question on common completions concerns arbitrary fields.
+  The profile result varies the budget under a separate width
+  hypothesis and does not settle that question.
+- A · Agrawal, Jain, Kanesh and Saurabh,
+  [[https://doi.org/10.4230/LIPIcs.MFCS.2019.35][Parameterized Complexity of Conflict-Free Matchings and Paths]].
+  Depth =partial=. Proceedings PDF, author block and abstract
+  opening 1–33, covering families 735–743, Theorem 23 and proof
+  opening 805–830, proof end and Theorem 24 at 839–853.
+  Cache =10.4230/LIPIcs.MFCS.2019.35=, SHA-256
+  =e9bcd53a76a4c7726713f134ffeb89aaecdd7bd45438973397f7a570c03f1fde=.
+- T · Navin Kashyap, [[https://arxiv.org/abs/0711.1383v1][On Minimal Tree Realizations of Linear Codes]].
+  Depth =partial=. Preprint v1, §3 minimal realization and
+  equations (3)–(5), lines 311–331. Cache =arXiv:0711.1383=,
+  SHA-256 =3bd157d011afbb63807a80576584c172eede6758584500c12602b04b8ad68add=.
+- B · Bodlaender, Cygan, Kratsch and Nederlof, [[https://arxiv.org/abs/1211.1505v1][Solving weighted and
+  counting variants of connectivity problems parameterized by treewidth
+  deterministically in single exponential time]]. Depth =partial=.
+  Preprint v1, Definition 3.4 at 536–547, proof end and §3.7
+  opening 1168–1192. Cache =arXiv:1211.1505=, SHA-256
+  =26a214e72d440e11c83e8d062a22456bda5b6e8050e4321a5d2772c6b929065a=.
+- R · [[https://doi.org/10.1016/j.orl.2022.05.001][Operations Research Letters 50, 370–375]].
+  Depth =abstract/metadata only=. Indexed published abstract
+  fragments in web query 8, ScienceDirect and Kyoto results
+  1 and 4, describing recoverable matroid bases. The Kyoto PDF
+  URL returned HTML and the publisher PDF returned HTTP 403.
+  No valid cached bytes. Leave model comparison open.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27206-fdba-727b-b521-1dd249934a57
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+On 13 December, web.run search_query, medium response, first
+eight result blocks per query, 80 slots including repeats. Screen
+by displayed title or header. Promote direct matroid failure
+results, sparse conflict selection, minimal tree realization and
+representative-set bounds. Inspect indexed excerpts on the closest
+recoverable basis hit and for hardness cues in the last three
+queries. B was also checked by known cache identifier. This was
+a bounded analogue search. No forward graph, MathSciNet, zbMATH
+or Google Scholar coverage. Bulk-robust graphic reductions and
+general lower bounds for code design on trees remain open checks.
+No change to an existing public novelty verdict.
+
+- ="fault-tolerant" matroid bases failure scenarios bounded degeneracy graph rank pair=
+- =parameterized "conflict graph" matroid independent set degeneracy spanning tree forbidden pairs=
+- =linear codes "branchwidth" minimum distance trellis sum product min sum code realization=
+- ="branch-width" matroid cogirth dynamic programming bounded rank finite field failure=
+- =connectivity matrix lower bound representative sets dynamic programming cut rank bounded treewidth=
+- ="degenerate" "conflict-free" matching graph degeneracy parameterized independent sampling FPT=
+- ="spanning tree" conflict graph degeneracy "matroid" parameterized constraints dual=
+- ="robust" optimization matroid "scenarios" failure sets "spanning tree" forbidden pairs k=
+- ="bulk-robust" "spanning tree" W[1] parameterized rank graphs clique parallel pairs=
+- ="bulk-robust" "spanning tree" "pairs" scenarios conflict graph degeneracy hardness=
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27206-fdba-727b-b521-1dd16d6ddc0b
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+The two quick checks in M1 and M2 identify a narrower graphic
+comparison and exclude a direct independence-only explanation.
+The budget exponent is established only for the specified
+completion model. No new mathematical gap identified here.
