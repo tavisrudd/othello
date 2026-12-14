@@ -20,7 +20,7 @@
 :ADDED: [2026-12-13 Sun 21:25]
 :END:
 
-From [[file:../C1554/cold-assembly.org][C1554 central vanishing review]].
+From [[file:../C1554/cold-assembly.org][C1554 central vanishing review]]. Coordinate with [[file:../C1566/index.org][the ground-field question]].
 
 * Scope and gate
 :PROPERTIES:

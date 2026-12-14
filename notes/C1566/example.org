@@ -45,6 +45,43 @@ Frobenius permutes them without a fixed point. Its action on
 is nontrivial. The twist in A.1.4(4) is zero. The coefficient
 condition on \(p+1\) is satisfied.
 
+* Same obstruction in every even rank
+:PROPERTIES:
+:ID: org:01a2755c-188f-74af-9d42-98efaef859f5
+:ADDED: [2026-12-14 Mon 09:21]
+:END:
+
+Sol independently checked the rank-two case and supplied the
+following geometric test. I checked the dual equation and
+intersection dimensions. These are internal checks.
+
+Let \(N=2r\ge4\). Use the matrix \(A=\operatorname{diag}
+(1,\ldots,1,a)\) for the pairing \(x^{(p)t}Ay\). As before
+it is geometrically admissible. For the hyperplane \(\ker b^t\)
+the right orthogonal is spanned by \(A^{-1}b^{(p)}\). Thus
+the variety is the smooth hypersurface
+\[
+   \sum_{i<2r}b_i^{p+1}+a^{-1}b_{2r}^{p+1}=0.
+\]
+Choose distinct \(\alpha,\alpha'\in k\) of norm \(-1\)
+and \(\beta^{p+1}=-a^{-1}\). Then \(\beta\notin k\).
+In the hypersurface take two \((r-1)\)-planes \(P,Q\) by setting
+\[
+ b_{2j-1}=\alpha b_{2j}\ (1\le j<r),\qquad
+ b_{2r-1}=\beta b_{2r}
+\]
+on \(P\), and substituting \(\alpha'\) for \(\alpha\) on
+\(Q\), keeping the last slope. The planes meet at just the
+last coordinate pair \([\beta:1]\). Their tangent spaces there
+have zero intersection and dimensions summing to \(2r-2\),
+the dimension of the hypersurface. The intersection number
+is 1. Frobenius over \(k\) replaces the last slope of \(P\)
+by \(\beta^{p^2}\ne\beta\), so its conjugate misses \(Q\)
+and has intersection number 0. The cycle class pairing
+therefore distinguishes the two classes of \(P\) in
+\(H^{2r-2}(r-1)\). This also tests the exact rank and twist
+at \(r=3\).
+
 * Question to check before sending
 :PROPERTIES:
 :ID: org:01a27559-761a-715a-9829-d19c117ff87d
@@ -58,5 +95,19 @@ seems insufficient. Is the additional descent in 5.6.2(3)
 implicit in the relative frame of 5.6.1?
 
 This concerns the scope of the appendix lemma. The actual
-circle fibre has extra data and the rank-six proof can check
-its descent directly. Nothing here disproves the application.
+circle fibre has extra data. The [[file:../C1554/raised-support.org][rank-six calculation]] checks the
+relative frame and attains the purity bound on point counts.
+Nothing here disproves the application.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2755c-188f-74af-9d42-98ee491bef53
+:ADDED: [2026-12-14 Mon 09:21]
+:END:
+
+The ground-field qualification is substantive in all even
+ranks. The example uses a descent twist which the relative
+tensor frame excludes for the actual circle model. Checking
+the final journal text remains the gate for outreach. The
+[[https://dspace.mit.edu/entities/publication/1ae47e0c-5d5f-4538-9432-5637db7d0578][MIT repository record]] labels its copy as the author's final
+manuscript. It cannot settle the publisher's wording.
