@@ -1,0 +1,116 @@
+#+title: A binary code formula for the diagonal of a transvection relation
+#+date: 2026-12-14
+
+* What this explains
+:PROPERTIES:
+:ID: org:01a2760a-7824-76f0-9d05-092c8dea6548
+:ADDED: [2026-12-14 Mon 12:32]
+:END:
+
+Byoungwoo Lee's [[https://doi.org/10.5281/zenodo.24556679][Packet Parity, Quadratic Defects, and Nonadditive
+Integral Monodromy Across Hyperelliptic Collision Walls]], Lemma 7.1
+and Theorem 7.2, computes the second diagonal on an even cut or its
+complement. His proof expands the product and counts intersecting
+crossing edges. The following reformulation uses the expansion but
+allows arbitrary directions, repetitions and individually signed powers.
+It explains which part can be read from a binary code. It makes no
+assertion of geometric realization. See [[file:../C1578/audit.org][the source ledger]].
+
+* Formula
+:PROPERTIES:
+:ID: org:01a2760a-7824-76f0-9d05-092b4ab6012a
+:ADDED: [2026-12-14 Mon 12:32]
+:END:
+
+Use a unimodular integral symplectic lattice and its binary reduction V.
+Take integral vectors with reductions \(v_i\) and integer exponents
+\(2a_i\) on their transvections. Write \(J=\{i:a_i\text{ odd}\}\).
+Suppose \(\sum_{i\in J}Q_{v_i}=0\), precisely the condition that
+the product is \(I+4A\). Put \(\Delta=\operatorname{diag}(A\bmod2)\)
+in the tensor convention of [[file:span.org][the normal-closure proof]].
+For any quadratic refinement q of the binary pairing one has
+\[
+ \Delta=\eta+\sum_{i\in J}q(v_i)v_i
+                 +\sum_i \lfloor a_i/2\rfloor v_i,\qquad
+ f(\eta)=\tfrac12\operatorname{wt}\big((f(v_i))_{i\in J}\big)
+              \pmod2 \quad(f\in V^*).
+\]
+In particular the answer is independent of ordering, integral lifts
+and the chosen refinement. The first term vanishes precisely when
+the evaluation code is doubly even. For unit positive exponents
+and q constant on the selected directions, this is exactly the
+criterion for vanishing of the full diagonal.
+
+Indeed the code is self-orthogonal by the tensor relation, evaluated
+on any two covectors. Hence weights are even and half-weight is
+additive modulo two by the even sizes of pairwise intersections.
+This defines \(\eta\). For the last term split \(a_i\) into its
+zero-or-one residue and twice its floor half. The latter contributes
+additively modulo eight to the level-four increment.
+
+For the remaining factors expand the product through modulus eight.
+Evaluate the resulting tensor twice at an integral lift of f. The
+linear part of the product after division by four gives the half-weight,
+since the square of any integer equals its parity modulo four. The
+ordered cross terms give, writing \(x_i=f(v_i)\),
+\[
+ \sum_{i<j,\ i,j\in J}x_i x_j\langle v_i,v_j\rangle
+ =q\left(\sum_{i\in J} x_i v_i\right)+\sum_{i\in J}x_i q(v_i).
+\]
+The vector inside q is zero by contraction of the relation with f.
+Refinements exist by choosing a symplectic basis. Their differences
+are linear, so contraction also proves independence. When q is
+constant the second term of the vector formula vanishes since
+\(\sum_{i\in J}v_i=0\) by the diagonal map.
+
+* Recovering Lee's Theorem 7.2
+:PROPERTIES:
+:ID: org:01a2760a-7824-76f0-9d05-092a9bb2d8a8
+:ADDED: [2026-12-14 Mon 12:32]
+:END:
+
+Take \(m=2g+2\) labels. Use the even subspace of the binary label
+space modulo the all-ones vector, with its dot product. The vectors
+are pairs \(v_{ij}=[e_i+e_j]\). Take once each edge of the cut of
+an even set S, with positive meridians. These squares sum to zero
+over the binary field by Lee Lemma 7.1. Fix a label p and use
+\[
+ q([x])=\operatorname{wt}(x)/2+(g+1)x_p\pmod2 .
+\]
+This descends since the all-ones vector pairs trivially with every
+even vector and has q-value zero. On an edge the value is one plus
+\(g+1\) times its incidence with p.
+
+Test against the dot product with an even set T. Put
+\(a=|S\cap T|,\ b=|S\setminus T|,\ c=|T\setminus S|,\ d=m-a-b-c\).
+All four have the same parity. The evaluation word has weight
+\(ad+bc\), the number of edges crossing both cuts. When a is even
+this weight vanishes modulo four. When a is odd it equals
+\(a+d-1+b+c-1=2g\) modulo four, since \((a-1)(d-1)\) and
+\((b-1)(c-1)\) are multiples of four. Thus half-weight gives ga
+modulo two. Among the crossing edges the degree at p is one of
+a,b,c,d, so the refinement term contributes \((g+1)a\).
+Their sum is a modulo two. Hence \(\Delta=[S]\).
+
+For the full edge set the evaluation weight is \(|T|(m-|T|)\),
+divisible by four, and every degree in the crossing graph is even.
+The diagonal is zero. Concatenating the cut and its complement now
+gives the same diagonal on the complement, by order independence
+and additivity at level four. This recovers both cases, with Lee's
+convention on meridian signs. It does not recover his index theorems.
+
+* Mystery ledger and scope
+:PROPERTIES:
+:ID: org:01a2760a-7824-76f0-9d05-09297ec1b1d9
+:ADDED: [2026-12-14 Mon 12:32]
+:END:
+
+The two genus-dependent bits cancel to give the genus-independent
+answer. Reversing a single meridian instead changes the diagonal by
+its binary vector, explaining the sign restriction. This calculation
+is about a chosen relation. In contrast [[file:span.org][normal closure]] makes all
+inside diagonals available independently. The [[file:recognition.org][deletion test]]
+concerns a different obstruction, a weighted sum of off-diagonal
+entries one step after a triple bracket. Do not identify the three.
+This is a private comparison derived after reading Lee. It has not
+received independent review. Keep it separate from the main proof.

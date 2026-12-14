@@ -1,0 +1,124 @@
+#+title: C1583 and C1584 · targeted comparison after the layer proof
+#+date: 2026-12-14
+
+* Coverage
+:PROPERTIES:
+:ID: org:01a2760c-eaf0-72a5-b780-affeebb145c8
+:ADDED: [2026-12-14 Mon 12:34]
+:END:
+
+Zero additional sources read in full. Three additional partial PDF
+reads. This supplements [[file:../C1578/audit.org][the single claim ledger]] and its source registers,
+including the earlier full read of L, partial B and original M65
+check. The claims and limits of comparison are in B4–B8 there.
+No new citing-set inference. The earlier coverage gaps remain,
+including MathSciNet and unindexed recent work.
+
+Zenodo GET =/api/records/25124246/versions= returned one item,
+version 25124246 under concept 25124245. DataCite
+=/dois/10.5281/zenodo.25124246= reported an update on December 12.
+Read depth for these checks of L is abstract/metadata only. GitHub
+GET =/repos/eulogica/burau-strand-deletion= returned HTTP 404.
+No inference from that failure. All searches below on December 14.
+
+* Search register
+:PROPERTIES:
+:ID: org:01a2760c-eaf0-72a5-b780-affd2c87760f
+:ADDED: [2026-12-14 Mon 12:34]
+:END:
+
+OpenAlex works, search parameter as below, per_page=100, id, title,
+doi and abstract_inverted_index. Counts are total returned, each
+fitting on one page. Deduplication by record id left 84 titles,
+64 with reconstructed abstracts. Filter on concatenated title and
+available abstract, case insensitive, 22 hits. Additionally inspected
+the 20 titles without abstracts and looked for subnormal and symplectic
+group titles. Zenodo records, q as below, size=20. All nine distinct
+Zenodo record titles inspected, with descriptions for close matches.
+Duplicates across services retained.
+
+#+begin_example
+burau|brunnian|strand[- ]deletion|pure braid|hyperelliptic|braid monodromy
+#+end_example
+
+- OpenAlex (4) "strand deletion" AND ("congruence" OR "symplectic" OR "Burau")
+- OpenAlex (19) "level four" AND "Burau" AND "index" AND "pure braid"
+- OpenAlex (20) "Brunnian" AND ("symplectic representation" OR "Burau representation")
+- OpenAlex (51) "congruence subgroup" AND "transvections" AND "normal closure" AND "symplectic"
+- Zenodo (1) "Brunnian" AND ("symplectic" OR "strand-deletion")
+- Zenodo (6) "pure braid" AND ("2-adic" OR "congruence" OR "symplectic")
+- Zenodo (3) "level-four containment"
+- Zenodo (1) "Brendle" AND "Margalit" AND "Burau"
+
+Web keyword search. Counts are returned entries including duplicate
+pages, then matches on the entire returned title, URL and excerpt
+block under the following case-insensitive pattern. C84a returned
+an explicit empty result. Used as a title and snippet screen only.
+
+#+begin_example
+strand[- ]deletion|brunnian|[Tt]heorem 5\.1|normal closure|subnormal|heisenberg|lupini|level four braid|burau.{0,45}(?:index|image)|quadratic refinement
+#+end_example
+
+- C84a (0, 0) "strand-deletion" "Burau" "Lupini" symplectic image index
+- C84b (18, 16) "Brunnian braids" "symplectic" integral Burau image congruence subgroup index strand forgetting
+- C84c (18, 15) "pure braid" "normal closure" "congruence" symplectic representation edge transvections graph level-four
+- C84d (18, 0) symplectic group "normal subgroups" transvections "level two" Mennicke congruence subgroup dyadic Sp integral subnormal
+- C84e (12, 2) "quadratic refinement" "transvections" "monodromy" modulo 8 carry binary code half weight diagonal hyperelliptic
+- C84f (21, 20) "normal closure" transvection principal congruence subgroup sp symplectic transvections relative elementary group integers form ideals 2
+- C84g (19, 11) "four strands" Brunnian braids Burau minus one symplectic image "index" folding pure deletion Heisenberg
+
+* Additional source register
+:PROPERTIES:
+:ID: org:01a2760c-eaf0-72a5-b780-affc77c7a769
+:ADDED: [2026-12-14 Mon 12:34]
+:END:
+
+All three preprints by Byoungwoo Lee, Zenodo v1.0. Read from shared
+litcache PDF text, version DOI as key. Checksums below are for the
+PDFs. Page-layout extraction can scramble displayed formulae. Use
+the PDF itself before quoting any formula in a manuscript.
+
+- LP, [[https://doi.org/10.5281/zenodo.24556679][Packet Parity, Quadratic Defects, and Nonadditive Integral Monodromy Across Hyperelliptic Collision Walls]]
+  (26 November 2026). Read depth partial. Theorem 3.2 statement
+  and start of proof, §7 Lemma 7.1 and Theorem 7.2 with proofs,
+  Corollary 38.2 and start of proof, bibliography [11].
+  SHA-256 cb6592e938275dc89146cce420ff33e788ce6b544b7a85d99720818a8ed96044.
+  Records the earlier even-cut case in [11, Lemma 3.1], DOI
+  10.5281/zenodo.24452384, secondary only via LP proof of 7.2.
+- LG, [[https://doi.org/10.5281/zenodo.24629664][Genus Parity, Hidden Quadratic Defects, and Exact Integral Monodromy in Reflected Hyperelliptic Pencils]]
+  (28 November 2026). Read depth partial. Opening statements of
+  Theorems 1.1 and 4.1 on two reflected specializations.
+  SHA-256 3037b4e8fc306a2a2d511771f92379c30c260d7f7fc98851d3d41775af0da83b.
+- LI, [[https://doi.org/10.5281/zenodo.24294573][Integral Symplectic Monodromy Across Hyperelliptic Collision Walls: Congruence Depth, Exact Global Indices, and Reflection Centralizers]]
+  (17 November 2026). Read depth partial. Opening statements of
+  Theorems 2.1 and 3.1, Lemma 2.3 and start of proof on the
+  edge-square basis after removing one label.
+  SHA-256 ce0c1dfe616ffa2be25a1acf819a5e1d64106231c537f0e6a872c56932b595be.
+- [[https://doi.org/10.1515/jgth-2020-0136][The subnormal structure of classical-like groups over commutative rings]]
+  (W3083562393) and [[https://doi.org/10.1090/s1061-0022-04-00820-9][Overgroups of elementary symplectic groups]]
+  (W1527128942). Read depth abstract/metadata only via OpenAlex.
+  The former abstract is truncated in the returned record. Treat
+  the relative elementary subgroup bounds as a lead requiring a
+  theorem-level check before promoting the general normal-closure
+  statement. The latter asks for overgroups of the elementary
+  symplectic group.
+
+* My comparison of the objects
+:PROPERTIES:
+:ID: org:01a2760c-eaf0-72a5-b780-affb81f0f89d
+:ADDED: [2026-12-14 Mon 12:34]
+:END:
+
+LI Lemma 2.3 removes a label to choose a basis of a binary
+symplectic Lie algebra. No deletion homomorphism is being applied
+there. LP Theorem 3.2 compares groups generated by exact block
+products modulo eight, with a separate deeper-containment hypothesis.
+LG Theorem 1.1 compares two subgroups of a reflection centralizer.
+Their use of higher bits after a first-layer coincidence is close
+enough to discuss. The [[file:recognition.org][four-deletion constraint]] is an upper
+off-diagonal sum on an intersection of deletion kernels. It is
+different from the diagonal of a chosen relation, which is the
+quantity in LP Theorem 7.2. See [[file:carry.org][the algebraic comparison]].
+The [[file:span.org][span theorem]] requires independent access to each transvection
+square and its conjugates. Applying it to a collision product would
+enlarge the group without justification.

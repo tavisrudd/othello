@@ -50,4 +50,4 @@ Resolve the open index case in [[file:../C1578/audit.org][Lupini’s theorem dis
 
 [[file:rank-one.org][Projective images and index obstruction]] · [[file:radical.org][full integral images]].
 
-[[file:../C1584/decision.org][Joint brief and next review]].
+[[file:../C1584/decision.org][Joint brief and disposition]] · [[file:../C1584/cold-referee.org][cold report]] · [[file:../C1584/verification.org][comparison]].

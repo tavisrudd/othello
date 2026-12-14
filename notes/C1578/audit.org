@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 11:53]
 :END:
 
-Read [[file:extraction.org][the follow-up source register]] and [[file:braid-followup.org][the keyword search]] with this ledger.
+Read [[file:extraction.org][the follow-up source register]], [[file:braid-followup.org][the keyword search]] and [[file:../C1584/verification.org][the later classification comparison]] with this ledger.
 The initial comparison covered two author-hosted versions of one correction and one partial
 paper. The lead follow-up included the full text of L. PDF via shared litcache and its Poppler text. No assumption
 that the typeset correction is identical. MathSciNet NOT COVERED
@@ -53,7 +53,9 @@ All comparisons below are mine. See [[file:2026-12-14-graph.org][the proof]].
 | B3 | Finite index in both parities and first nonzero depth k−1 | L Theorem 1.1, §§3–4 | Both are prior. Our shear argument gives constructive containment in the opposite direction. Do not claim the original index dichotomy above rank one. |
 | B4 | Three layers for arbitrary graphs of pair meridians | [[file:2026-12-14-graph.org][Graph proof]], M65 §10 and [[file:parabolic.org][parabolic reduction]] | L does not determine the subgroup or index. M65 allows full symplectic conjugation. No direct match in the passages checked. Broader subnormal and relative congruence theory remains a gap. |
 | B5 | Four strands, infinite index, exact projective and integral images | [[file:../C1583/rank-one.org][Free quotient]] and [[file:../C1583/radical.org][radical]] | L p. 3 leaves the rank-one question open. The projection itself is prior (CF (3.2) and Remark 3.1). The infinite-index step follows quickly from that map and L §2. Exact deletion images and integral lifts are the stronger candidate. |
-| B6 | All higher-rank indices, least contained principal levels and finite membership rule | [[file:../C1584/layers.org][Congruence layers]] | L §3 supplies the first-depth method. L p. 3 expressly leaves index and subgroup uncomputed. Our candidate recovers L Theorem 1.1 and adds the complete layers. Independent priority for those layers remains open. |
+| B6 | All higher-rank indices, least contained principal levels and direct matrix membership | [[file:../C1584/layers.org][Congruence layers]] and [[file:../C1584/recognition.org][three normalized bits]] | L §3 supplies the first-depth method. L p. 3 expressly leaves index and subgroup uncomputed. Our candidate recovers L Theorem 1.1 and adds the complete layers. No later version of L or matching deletion classification surfaced in the [[file:../C1584/verification.org][targeted follow-up]]. Independent priority remains open. |
+| B7 | Normal closures of individual transvection squares with integral partners determined by their first layer | [[file:../C1584/span.org][Binary span argument]], B4, M65 | LI Lemma 2.3 has the related basis observation. LP Theorem 3.2 addresses exact block products under a deeper inclusion. Neither passage gives this test. Relative elementary subgroup and subnormal structure literature remains open. Keep as a proof tool. |
+| B8 | Half-weight and quadratic refinement give the diagonal for arbitrary transvection relations | [[file:../C1584/carry.org][Code calculation]] after LP Lemma 7.1 and Theorem 7.2 | Lee's cut and co-cut law is prior. The formula recovers both under his signs. No priority assessment for the algebraic extension. Keep separate from deletion claims. |
 
 There is no public paper, README, abstract, snapshot entry, or summary
 for this candidate to correct. [[file:../C1579/index.org][Author follow-up]] belongs to Tavis.

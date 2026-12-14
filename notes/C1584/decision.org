@@ -56,6 +56,26 @@ requires information at levels eight and sixteen. In rank one the
 projective index is infinite even though each lift loses just a
 finite factor relative to its projective row's preimage.
 
+* Proof economy
+:PROPERTIES:
+:ID: org:01a2760d-7ac2-74ec-bba4-df500f9a4e0d
+:ADDED: [2026-12-14 Mon 12:35]
+:END:
+
+Use the [[file:span.org][normal-closure lemma]] to subsume the graph and one-edge
+calculations if the additional generality shortens the exposition.
+A single binary span determines these normal closures. The deletion
+groups show where that principle breaks down. The two five-strand
+examples have the same reduction modulo four and the same least
+contained principal level, yet differ in index by a factor of 32.
+The direct matrix test explains what data distinguish them.
+
+See [[file:verification.org][the targeted comparison]] and [[file:../C1578/audit.org][ledger B4–B8]].
+Credit Lee on quadratic relation lifts if discussed. Keep the
+[[file:carry.org][binary code application]] in private notes. It is independent of
+the deletion proof. Before promoting the general lemma, check the
+relative subgroup literature at theorem level.
+
 * Review disposition
 :PROPERTIES:
 :ID: org:01a27600-8adb-7758-9b89-fe973d7ac62a
@@ -71,5 +91,6 @@ and six strands. It checks finite images under collection.
 
 Lead with [[file:recognition.org][direct recognition]] after the table and keep enumeration
 as a check. This upgrade received a directed check after the cold read.
-Include it in a fresh manuscript review if approved. No priority or
+Include it and any use of the normal-closure lemma in a fresh
+manuscript review if approved. No priority or
 venue claim. No external referee has reviewed these proofs.
