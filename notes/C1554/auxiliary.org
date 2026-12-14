@@ -189,6 +189,104 @@ The comparison does not construct transfers, prove cuspidality
 of the six-dimensional auxiliary block, or identify its local
 parameter at q.
 
+* Force a simple parameter before identifying the transfer at q
+:PROPERTIES:
+:ID: org:01a272b2-376a-7519-9593-5393420914c3
+:ADDED: [2026-12-13 Sun 20:56]
+:END:
+
+Candidate addition to the direct route only. Retain the inert
+places and their residual tests. Add one good finite place t of k
+split in K away from ℓ and all previous choices. Use a large odd
+residue field f. At t only prescribe a type on C=GL₆(O_t).
+The split center is noncompact. A C-type by itself gives no
+prescribed value on a central uniformizer. We will need none.
+
+** A finite flag argument
+:PROPERTIES:
+:ID: org:01a272b2-376a-7519-9593-5392f280d5bf
+:ADDED: [2026-12-13 Sun 20:56]
+:END:
+
+Here σ₀,t is a spherical tempered principal series. Indeed the
+unramified parameters are unitary and the GL reducibility ratios
+are absent. Its first congruence invariants give the full finite
+flag module by Iwasawa decomposition. The split line oscillator
+contains the permutation module of nonzero rows of f⁶, by taking
+indicators of primitive residue classes. The determinant twists
+are trivial on C. One can use the dual polarization by Fourier
+transform. Thus the tensor contains the permutation representation
+of complete flags paired with nonzero rows. Choose the row e₆*
+and an opposite flag whose stabilizer is lower triangular. The
+common stabilizer is H=diag(B₅⁻,1).
+
+Every irreducible cuspidal representation D of GL₆(f) occurs in
+this orbit module. Existence uses the usual finite GL cuspidal
+construction from a regular character of the degree-six extension
+(Green). To see occurrence, restrict D to the mirabolic P fixing
+e₆*. It contains the induction from the upper unitriangular N of
+a nondegenerate character ψ. Here is the short argument. On the
+last-column radical take a nonzero character space, arranged by
+GL₅ to use only entry (5,6). The stabilizer contains the next
+mirabolic. Repeat with column j in descending order. The preceding
+column characters are preserved by the current mirabolic. A
+vector fixed by the entire j-th column above the diagonal would
+be fixed by the radical of the parabolic (j−1,7−j), since all
+later column characters vanish on its other entries. Cuspidality
+excludes this. Hence one can choose the character using (j−1,j)
+at each step. This gives a ψ-vector. The induction to P is
+irreducible by the same recursion, since P is the semidirect
+product of GL₅ with the column group and the chosen character
+has stabilizer the smaller mirabolic in GL₅. Equivalently apply
+Clifford theory starting with the trivial group in rank one.
+Now N intersects H trivially. The function supported on NH
+with value ψ(n) at nh is a nonzero H-fixed vector in the
+induction. Finite Frobenius reciprocity proves the assertion,
+also for the dual type.
+
+** What the type forces
+:PROPERTIES:
+:ID: org:01a272b2-376a-7519-9593-5391485e934c
+:ADDED: [2026-12-13 Sun 20:56]
+:END:
+
+Include the inflated dual type at t in the finite tensor in
+[[file:split-test.org][the separated evaluation argument]]. That argument allows sums
+of elementary tensors, essential for this orbit projection.
+The product map is C-equivariant. Nonzero evaluation and
+projection to a contributing cuspidal summand preserve the
+chosen type up to duality. As before the inert compact types
+already ensure cuspidality of the automorphic construction.
+
+Any irreducible local GL₆ representation containing this type
+is supercuspidal. Otherwise realize it as a subquotient of a
+proper parabolic induction. Restrict to C by Iwasawa and use
+exactness of the compact type functor. Compact Frobenius
+reciprocity would give a nonzero map from D trivial on the
+integral unipotent radical, which surjects onto its finite
+counterpart. This contradicts finite cuspidality. No choice of
+unramified twist enters.
+
+Apply the quasi-split packet argument used in Chen–Zou, proof
+of Lemma 6.14, Case U. Their globalization is different. We
+use only the implication from a split supercuspidal component
+to genericity under Mok's classification. At a split place any
+multiple block or longer Arthur string would give proper
+parabolic support on GL₆. Thus the parameter is simple generic.
+Chen–Zou §2.3 and Theorem 2.6 now put each component in
+the local L-packet of that parameter, including at q. By
+disjointness of L-packets the prescribed local parameter at q
+identifies the localization there. This uses the full local
+L-packet assertion, so there is no preliminary purity test at q. In particular the argument never
+infers the q-localization from weak base change alone.
+
+The extra t is fixed before choosing a moving raising place.
+Include it in the omitted set and the initial scaling above.
+It imposes no congruence on ℓ. For varying ℓ choose t after ℓ.
+Do not add this exception silently to a theorem demanding
+minimal levels. This is a proposal for the direct argument
+with fixed exceptional levels.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a272a6-dceb-74cb-b181-f1abf95f5dd2
@@ -199,13 +297,18 @@ The vector selection, central order and singleton now have
 specific reductions. The unitary-tuple restriction disappears
 by calibration of two fixed characters. The global comparison
 needs the degree-one theorem or another density argument.
-The next test is whether the auxiliary packet at q forces a
-simple global parameter and the required transfer at q before
-using the odd theta identity. Retain the import of Yamana via
+The extra split type forces simplicity under the indicated
+classification input. The generic packet formula then identifies
+the component at q. Next check the added level and type
+projection against the full proof. Retain the import of Yamana via
 Li–Liu and have the phase calculation checked in the assembled
 argument. No unconditional upgrade.
 
 Additional partial reads, cached pdftotext lines.
+- Chen–Zou v3 542–595, 2299–2310, 2330–2352 and Peng 3960–4039,
+  4169–4218. Hashes below. The compact flag argument is a
+  proposed derivation here. Green's existence theorem and
+  Mok's classification are imported, not independently audited.
 - [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]] 744–747, 864–868, 1095–1131, 1143–1196.
   SHA-256 b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289.
 - [[https://arxiv.org/abs/2008.06174v2][Ichino v2]] 1494–1520, 3129–3149, 3154–3187, 3201–3210.

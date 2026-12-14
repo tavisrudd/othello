@@ -48,7 +48,7 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
-Check the auxiliary transfer at q against [[file:auxiliary.org][the auxiliary period audit]].
+Review the split type, transfer at q and fixed levels in [[file:auxiliary.org][the auxiliary period audit]].
 - [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
 - [[file:adjoint-check.org][Polarized tangent and split descent]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
