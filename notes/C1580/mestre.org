@@ -3,46 +3,61 @@
 
 * Version and scope
 :PROPERTIES:
-:ID: org:01a275ed-24bf-7514-809e-0074c2667cfa
-:ADDED: [2026-12-14 Mon 12:00]
+:ID: org:01a276a6-7aba-72f6-883f-222ca8e7cc44
+:ADDED: [2026-12-14 Mon 15:22]
 :END:
 
-Unsent. See [[file:../C1573/audit.org][source register S3 and S15]] for the French preprint
-arXiv:0902.3470v1 and English translation. Both show untwisted
-equations in the theorem, then a scaled source in the even-genus
-proof. Section 2.2 handles odd genus by specialization. The theorem
-introduces K without explicitly saying “defined over K”. Its geometric
-claim survives. Check for a later clarification before contact.
+Unsent. Tavis owns sending.
 
-The [[file:../C1573/incidence.org][norm calculation]] gives the factor in both parities and the
-endomorphism argument shows why passing to a quadratic extension
-matters for these models. A directed check agreed on both points.
-A separate wording question is whether the dimension clause was
-intended for g≥2 as the introductory sentence suggests. In genus
-one the moduli of elliptic curves have dimension one.
+- *Preprint (read at =full text=):* J.-F. Mestre, *Couples de Jacobiennes isogènes de courbes hyperelliptiques de genre arbitraire*, =arXiv:0902.3470v1= (19 Feb 2009, 4 pp., never revised past v1; arXiv API checked 2026-12-14, no =journal_ref= or =doi= on arXiv). Cache =arXiv:0902.3470=, SHA-256 =de03872d368317a1f3b06bfd314757e1f02409f7a138539abea5841bd6eef51b=.
+- *English translation (read at =full text=):* Benjamin Smith, *Pairs of isogenous Jacobians of hyperelliptic curves of arbitrary genus*, compiled 4 Oct 2011 (4 pp.). Cache =Mestre-pairs-Smith=, SHA-256 =44d4ad163a5c7dff4a0a461d91d35425a1565e17d3088d4cfe3d4cc2af21fc8b=. (Minor translator typo noted in §2.4: =228y= for French =338 y=.)
+- *Published journal version discovered (2026-12-14):* J.-F. Mestre, *Une généralisation d'une construction de Richelot*, *Journal of Algebraic Geometry* 22 (2013), no. 3, 575–580, DOI =10.1090/S1056-3911-2012-00589-X=, =Zbl 1312.14085= (OpenAlex =W1986126696=, 8 citations; Crossref 4 citations). *Access gap:* AMS PDF returned HTTP 403 (=review only= / =abstract/metadata only= via zbMATH Open and Crossref). Because the journal article is 6 pages (vs. 4 in the arXiv preprint), *do not assume* the theorem wording in JAG 2013 matches =arXiv:0902.3470v1=.
+- *Citing-works check (2026-12-14):* OpenAlex lists 9 citing works for =arXiv:0902.3470= (=W1734065492=) and 7 for JAG 2013 (=W1986126696=); Semantic Scholar returned HTTP 429; MathSciNet NOT COVERED. No published erratum or clarification of the twist factor $A$ was located in Crossref, OpenAlex, or zbMATH Open.
+
+* Mathematical verification
+:PROPERTIES:
+:ID: org:01a276a6-7aba-72f6-883f-222b826ba962
+:ADDED: [2026-12-14 Mon 15:22]
+:END:
+
+Both =arXiv:0902.3470v1= and Smith's translation display untwisted equations for $C$ and $C'$ in the p. 1 theorem (introducing $K=\mathbf Q(a_1,\ldots,a_g,v)$ without explicitly stating "defined over $K$"), then twist the source curve in §2.1 (even $g$) to
+\[
+ C : y^2 = A\prod_{i=0}^g p_i(x),\qquad A = 2(v^2+1)\prod_{i=1}^g (v^2 - a_i),
+\]
+against untwisted $C' : t^2 = \prod_{i=0}^g q_i(z)$, with correspondence $\Gamma$ defined over $K$. Direct check of Mestre's §2.2 specialization $a_g \to 0$ (passing from even $g$ to odd $g'=g-1$) confirms that $A_{\text{even}} = v^2 \cdot 2(v^2+1)\prod_{i=1}^{g'}(v^2-a_i)$ keeps the exact same square class $A$ in $K^\times/(K^\times)^2$ after dividing $y$ by $vx$ and $t$ by $(vz-1)/v$.
+
+The [[file:../C1573/incidence.org][C1573 norm calculation]] independently recovers this same square class $A$ in both parities, and its endomorphism argument shows $\operatorname{End}_{\bar K}(JC)=\mathbf Z$ generically, so no nonzero $\operatorname{Hom}$ between the two untwisted models descends to $K$ (the geometric claim over $K(\sqrt A)$ survives). A separate minor wording point: the p. 1 theorem writes $g \ge 1$ for the $(g+1)$-dimensional moduli image, whereas the preceding sentence says $g \ge 2$ and §2.3 checks $g=2$ and $g \ge 3$ (for $g=1$, $\dim\mathcal M_1 = 1$).
 
 * Draft for Tavis
 :PROPERTIES:
-:ID: org:01a275ed-24bf-7514-809e-00737a69b721
-:ADDED: [2026-12-14 Mon 12:00]
+:ID: org:01a276a6-7aba-72f6-883f-222a098918f2
+:ADDED: [2026-12-14 Mon 15:22]
 :END:
 
 Dear Professor Mestre,
 
 I am working on a related construction and would like to cite your
-result precisely. In arXiv:0902.3470 the theorem on page 1 introduces
-\(K=\mathbf Q(a_1,\ldots,a_g,v)\). Did you intend the correspondence
-between the two displayed curves geometrically, or over K after
-including the factor \(A=2(v^2+1)\prod_i(v^2-a_i)\) on the first
-curve as in §2.1?
+result precisely. I have read arXiv:0902.3470v1 (and Benjamin Smith's
+translation), but I have not yet been able to consult the published
+version in the Journal of Algebraic Geometry 22 (2013), 575--580.
 
-I get this same square class for both parities by taking the two
-lifts above x and −x and using their product to parametrize the
-norm conic. For the untwisted models the resulting isogeny changes
-sign under the quadratic character of A. The generic source appears
-to have only scalar endomorphisms, so I would expect the distinction
-to matter over K. Is there a preferred version or reference for
-this field-of-definition point?
+In arXiv:0902.3470v1, the theorem on page 1 introduces
+\(K=\mathbf Q(a_1,\ldots,a_g,v)\) and displays untwisted equations for
+\(C\) and \(C'\), while §2.1 includes the factor
+\(A=2(v^2+1)\prod_{i=1}^g(v^2-a_i)\) on \(C\) (and the same square class
+persists under the specialization \(a_g\to 0\) in §2.2). Did you intend
+the theorem's correspondence geometrically, or over \(K\) after
+including the twist factor \(A\) — and does the 2013 JAG version already
+clarify this field-of-definition point (as well as the \(g\ge 2\) range
+for the \((g+1)\)-dimensional image in moduli)?
+
+In my own calculation (taking the two lifts above \(x\) and \(-x\) and
+using their product to parametrize the norm conic) I obtain the same
+square class \(A\) in both parities. For the untwisted models the
+isogeny changes sign under the quadratic character of \(A\), and since
+the generic source appears to have only scalar endomorphisms, the
+distinction seems to matter over \(K\). Is there a preferred version or
+reference I should cite for the statement over \(K\)?
 
 Best wishes,
 Tavis

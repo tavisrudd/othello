@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1580
 :LANE:     priority
-:TODO_STATE: NEXT
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested author cards. C1573 found a difference between the theorem on p. 1 and the equations of §2.1 in arXiv:0902.3470v1.
 :CREATED_BY: gpt-6.3-astra-high
@@ -15,6 +15,12 @@
   Note: Draft ready for Tavis. Check for later clarification before sending.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 15:20]
+  Note: Checking arXiv:0902.3470 publication/version history, citing works, and verifying the theorem vs §2.1 algebra for Tavis's draft.
+  User: tavis
+- Card state STARTED → WAITING [2026-12-14 Mon 15:22]
+  Note: Version check complete: found published journal version J. Algebr. Geom. 22 (2013), 575-580 (DOI 10.1090/S1056-3911-2012-00589-X, AMS PDF HTTP 403). Verified arXiv:0902.3470v1 and Smith translation at full text, confirmed identical twist square class A under §2.2 specialization, and updated draft in notes/C1580/mestre.org. Awaiting Tavis to check JAG 2013 or send.
+  User: tavis
 :END:
 #+title: C1580 — Check Mestre’s quadratic factor with the author before citing a descent statement
 #+date: 2026-12-14
