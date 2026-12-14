@@ -1,0 +1,159 @@
+#+title: C1552 · Ternary threshold and the dual total transversal problem
+#+date: 2026-12-13
+
+Zero full-text reads. Three partial primary preprint reads and one
+abstract record. This is a bounded comparison for [[file:index.org][C1552]].
+The algorithm paper can proceed independently of these questions.
+
+* T1 · Claim, proof and priority
+:PROPERTIES:
+:ID: org:01a27206-dc21-708e-b4a4-93b54e6a2b80
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+Claim in [[file:../C1551/orbit.org][the threshold theorem]]. Over the ternary field with
+block dimensions at most two, the least rank forcing certificate
+width at least t in some order equals the least rank forcing it in
+every order. For $t\ge3$, $N=(3^t-1)/2$, both are $(4N+D)/7-t$,
+with $D=0,10,5,4,8,6$ as t runs through residues zero to five
+modulo six. This is an extremum over minimal robust lists.
+
+Evidence. The integer obstruction and quotient transfer are in
+the linked proof. The [[file:../C1551/pencil.org][five-dimensional pencil]] and seven-dimensional
+orbit cover supply the last two seeds. See [[file:../C1551/offsets.org][earlier seeds]] and
+[[file:../C1514/tiles.org][the six-dimensional partition and lift]]. No new computation here.
+
+Audit inference. The definitions in A–D below do not settle this
+width threshold. I did not locate the specific two seed covers or
+a general construction implying both in the bounded screen below.
+This does not clear a public priority claim, especially for the
+equivalent line-cover question below. Give credit for the standard
+methods as recorded in [[file:../C1550/designs.org][C1550]]. Keep the threshold and its proof
+independent of any novelty claim for orbit development, ordinary
+covers or the notion of total transversals.
+
+* A direct geometric consequence
+:PROPERTIES:
+:ID: org:01a27206-dc21-708e-b4a4-93b438f65b21
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+My deduction from the constructions. Form the dual incidence
+hypergraph with one vertex per projective line of $PG(t-1,3)$ and
+one edge per point, consisting of all lines through it. Its total
+transversal number in the sense of A is exactly
+\[
+                 \left\lceil 2N/7\right\rceil,\qquad t\ge3 .
+\]
+Indeed a total transversal covers all points and each chosen line
+meets another chosen line. Splitting each point equally among its
+chosen lines gives each line at most $3+1/2$ units. Conversely, the
+seed constructions and the lift use distinct lines, except that
+the residue two construction includes a singleton on its seed
+line. In this residue $t\ge8$. Replace that singleton by a second
+line through its point. Such a line is available since the lifted
+pairs avoid the seed space and no other chosen line contains the
+point. Thus the number of lines is $\lceil (4N+D)/14\rceil$,
+which equals $\lceil 2N/7\rceil$ by the six residues. The five-
+and seven-dimensional cases require 35 and 313 lines respectively.
+
+This gives a compact statement for a geometry audience. It loses
+the odd-cost correction needed for the rank theorem. It also gives
+a precise query target for further checking of the dual problem.
+
+* Consulted sources and attribution
+:PROPERTIES:
+:ID: org:01a27206-dc21-708e-b4a4-93b37b0625f6
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+A. [[https://arxiv.org/abs/1310.7359v1][Total Transversals and Total Domination in Uniform Hypergraphs]].
+Depth =partial=. Preprint v1 via arXiv PDF =arXiv:1310.7359=,
+SHA-256 =24b1b4226a2428da609cd39f9bd44abaa1b2cb63ef1c1f3799d2b5169ceda6e8=.
+Read extracted lines 94–104 and 111–127 for the definitions of
+neighbor, transversal and total transversal. A selected vertex
+requires a neighbor among the selected vertices. The translation
+to projective lines and the displayed formula above are mine.
+
+B. [[https://arxiv.org/abs/1807.00156v1][On line covers of finite projective and polar spaces]].
+Depth =partial=. Preprint v1 via arXiv PDF =arXiv:1807.00156=,
+SHA-256 =f14162e452f91d8830d9871b8d7c2ca22e694a9cecb96e491b2d24c87efd395e=.
+Read abstract and §2 definition through Lemma 2.1(i)–(iii),
+extracted lines 8–26 and 83–91. Their m-cover has constant point
+multiplicity. My check is that neither 140 incidences on 121
+points nor 1252 on 1093 can have constant multiplicity.
+
+C. [[https://arxiv.org/abs/2412.14615v3][Additive codes attaining the Griesmer bound]].
+Depth =partial=. Preprint v3 via arXiv PDF =arXiv:2412.14615=,
+SHA-256 =d3d77be8e3e7ca1431273892b40100fad41ed9d73099bd89b8c13110d66b70ac=.
+Read abstract, equation (4), Lemma 3, Definition 2 and Lemma 4
+statement in extracted lines 8–20 and 457–484. Literal matches
+for 35 lines and PG(4, 3) at lines 2299 and 4449 concern a binary
+space and a six-point multiset respectively. My inference from
+Lemma 3 is that the point multiplicities in excess of one here
+form a 3-divisible multiset of size 19 or 159. That necessary
+condition alone does not encode which chosen lines meet.
+
+D. [[https://doi.org/10.1007/s000130050034][On smallest covers of finite projective spaces]].
+Depth =abstract/metadata only=. Published article, title, abstract
+and DOI from EBSCO indexed text in query 6. Ordinary covers
+require all points to lie in a chosen subspace. The definition
+in the abstract omits the partner constraint. The cache missed
+=10.1007/s000130050034= and the Springer PDF endpoint returned
+HTTP 200 HTML. No inference about the full proof.
+
+* Bounded screen and gaps
+:PROPERTIES:
+:ID: org:01a27206-dc21-708e-b4a4-93b27116a387
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+Web search, 13 December 2026. For each query below I examined
+the first five result headings with links, truncated to 145
+characters, or all available if fewer. Query 3 returned three
+such records and query 9 one. Total 84 entries with duplicates.
+The manual discriminator was a possible line cover, pair packing,
+matching numerical construction or definition via transversals.
+Queries 3, 6, 12 and 16 also had opening snippets inspected.
+Metadata hits led to the four source records above.
+
+1. ="projective space" "line covers" minimum size intersecting lines PG(n,q) spreads=
+2. ="pairs of intersecting lines" "partition" finite projective geometry PG ternary point sets=
+3. ="PG(4,3)" "35 lines" cover partition ternary projective space=
+4. ="PG(6,3)" "313 lines" cover projective geometry packing 1093 points=
+5. ="total domination" projective space lines point cover finite geometry line cover=
+6. ="smallest covers" Beutelspacher "projective spaces" subspaces partial spreads=
+7. =site:arxiv.org finite projective spaces line covers "excess" partial spreads divisible point sets=
+8. ="no isolated" lines covering points projective spaces line covers partition designs=
+9. =site:arxiv.org "Additive codes attaining the Griesmer bound" PG(4,3) 35 lines=
+10. ="line covers" projective space "intersects" every line meets another "point" q covers finite geometry=
+11. ="PG(4,3)" "line covers" partial spread ternary "lines" projective space=
+12. ="total edge cover" hypergraph minimum "isolated" intersecting edges uniform hypergraph total edge covering=
+13. ="projective spaces" "line covers" "excess" k-cover t-cover deficiency finite geometry Eisfeld=
+14. ="total transversal" "projective spaces" finite projective space lines hypergraphs=
+15. =site:arxiv.org "total transversal" Henning hypergraph uniform transversals=
+16. ="total transversal number" "projective" lines Steiner systems design dual projective geometry hypergraph=
+17. ="total transversal" "Steiner" line cover projective spaces minimum intersection block cover=
+18. ="total edge cover" projective spaces uniform hypergraphs Steiner design blocks intersecting=
+
+zbMATH Open API GET /v1/document/_search, rows=5, search_string
+="line covers" & "projective spaces"= returned successful status
+and two titles. I screened both for the ambient projective space
+rather than a quadric. The ambient hit was B. The independent
+query ="total transversal" & "projective spaces"= returned HTTP
+404 and remains unassessed. MathSciNet NOT COVERED (institutional
+access), Google Scholar NOT COVERED (automated access), no
+forward-citation enumeration. No journal versions inferred
+from A–C. No change to any earlier published novelty statement.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27206-dc21-708e-b4a4-93b12a74a57f
+:ADDED: [2026-12-13 Sun 17:49]
+:END:
+
+The reason a single sharp formula survives all six total-transversal
+residues is rounding after replacing the one singleton. The rank
+threshold retains finer information. The open comparison is whether
+earlier work under a different incidence or design formulation gives
+these exact constructions. No unrestricted negative is licensed.
