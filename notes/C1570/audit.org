@@ -7,11 +7,11 @@
 :ADDED: [2026-12-14 Mon 11:04]
 :END:
 
-Audited the 149 files returned by =rg --files papers -g README.md= in sorted
-order, split into paths 1–75 and 76–149. The scan classified DOI URLs by role:
-paper navigation, the README's own DOI/version citation, external bibliography,
-or software/release provenance. Repository roots for navigation targets were
-checked against the corresponding local mirror's configured GitHub origin.
+Luna inventoried 149 READMEs in two groups. The second check enumerated
+tracked README files by case-insensitive filename and compared DOI targets
+with each paper's publication line. It caught two missed links, to balanced
+cuts and to the construction used in the Green frames. Repository roots
+were checked against the corresponding local mirror's GitHub origin.
 
 * Changes
 :PROPERTIES:
@@ -19,11 +19,13 @@ checked against the corresponding local mirror's configured GitHub origin.
 :ADDED: [2026-12-14 Mon 11:04]
 :END:
 
-Replaced 12 DOI navigation URLs with GitHub repository roots in these README
-files:
+Fourteen links now go directly to the GitHub repository root. One
+additional paper title now links to its repository in a versioned citation.
 
 | Source README | DOI destination | GitHub root |
 |---------------+-----------------+-------------|
+| =papers/conference-noise-metastability/README.md= | =10.5281/zenodo.21766747= | =https://github.com/tavisrudd/conference-cut-spectra= |
+| =papers/sym5-fano-heights/verification/frames/README.md= | =10.5281/zenodo.24802771= | =https://github.com/tavisrudd/sym5-fano-selmer= |
 | =papers/skewness-distribution/README.md= | =10.5281/zenodo.25111166= | =https://github.com/tavisrudd/skewness-k3= |
 | =papers/sunset-monodromy/README.md= | =10.5281/zenodo.25130889= | =https://github.com/tavisrudd/sunset-order= |
 | =papers/sym5-fano-family/README.md= | =10.5281/zenodo.24802771= | =https://github.com/tavisrudd/sym5-fano-selmer= |
@@ -42,9 +44,10 @@ Also linked the title in =papers/sym5-griffiths-tower/README.md= to
 v0.6.0 tag and commit, preserving exact citation provenance.
 
 Version labels in other links (including v0.8.0, v0.7.0 and v0.2.0) remain
-unchanged. The two dependent manifests for the edited analytic README were
-refreshed: =papers/sym5-fano-heights/verification/analytic/SHA256SUMS= and
-=papers/sym5-fano-heights/verification/SHA256SUMS=.
+unchanged. Both child manifests in =sym5-fano-heights= and their parent
+manifest were refreshed. The release gate compares the parent digest
+with [[file:../../papers/sym5-fano-heights/sections/comparison.tex::111][the appendix]]. Only this digest changed in TeX. The visual guide
+was untouched.
 
 * Retained and excluded
 :PROPERTIES:
@@ -52,13 +55,10 @@ refreshed: =papers/sym5-fano-heights/verification/analytic/SHA256SUMS= and
 :ADDED: [2026-12-14 Mon 11:04]
 :END:
 
-The first 75 README paths had no internal paper-navigation DOI. The archived
-=finitegeom= software-release DOI in
-=papers/arcs_complete_outside_conic/README.md= was retained. The q13 software
-release DOI and own-paper DOI/citation links were also retained. The scan found
-DOI-backed portfolio entries in =papers/summary/README.md=; it was left
-unchanged under the explicit C1570 scope restriction. No snapshot, C1569, or
-sequence files were edited.
+Retain the =finitegeom= and q13 software identifiers, the source data for
+=cubic-stabilization-m1=, the paper's own dated releases and its explicit
+archive links alongside GitHub titles. Leave the separate =papers/summary/=
+catalogue's DOI and release links intact. Preserve mandatory blocks.
 
 * Validation
 :PROPERTIES:
@@ -66,12 +66,78 @@ sequence files were edited.
 :ADDED: [2026-12-14 Mon 11:04]
 :END:
 
-- All 149 README paths were classified; the 75/74 partition covered the full
-  sorted inventory.
+- All 149 tracked README paths were classified. The second pass also
+  inspected the remaining non-badge Zenodo link labels.
 - Local mirror origins confirmed every destination repository root.
 - =git diff --check= passed for all edited README and checksum files.
-- Targeted =sha256sum -c= checks passed for the analytic README and its parent
-  manifest (=README.md: OK=; =analytic/SHA256SUMS: OK=).
-- Exact target DOI scans show no remaining navigation URL for the audited
-  cross-paper links. Remaining matching DOI URLs in edited files are the
-  =sym5-fano-heights= and =sym5-fano-family= README's own DOI/version entries.
+- The first heights release check caught the stale printed evidence
+  digest. Refreshing it and rebuilding the PDF restored the authority's
+  =make release-check=. The verification manifests remain tracked.
+
+* Local release checks
+:PROPERTIES:
+:ID: org:01a275bf-b4a5-7569-9a9e-9de4a5272e9c
+:ADDED: [2026-12-14 Mon 11:10]
+:END:
+
+The README-only scope carries forward each existing paper's review.
+For =sym5-fano-heights= see [[file:../C1568/checklist.org][the approved revision]]. No mathematical
+claim, evidence program or input changed. The exact source commits
+are =0005b14c2= and =8229ebbde=. The second commit completes the
+checksum correction. No intermediate heights revision was tagged.
+
+Before each sync, compare the standard disclosures, check manifest
+members are tracked, inspect the candidate file set and compare every
+removed link against the intended DOI list. Allow only those recorded
+link replacements. The exporter's bare-URL parser also sees copies
+ending in closing parentheses. The final exporter verification passed
+on every clean mirror. Tracked PDFs, READMEs and manifests match the
+authority byte for byte. All tags below are local and lightweight.
+
+| Repository | Commit | Tag | Check |
+|------------+--------+-----+-------|
+| sym5-fano-heights | 7cb5922 | v0.21.1 | make release-check |
+| skewness-distribution | 968ab21 | v0.8.4 | make check |
+| sunset-monodromy | 03bd593 | v0.1.6 | make check |
+| sym5-fano-family | d1b940f | v0.9.1 | make release-check |
+| sym5-fano-second-fibre | fc1e85e | v0.4.1 | make release-check |
+| sym5-griffiths-certificates | 6eaf4a8 | v0.1.2 | make check |
+| sym5-griffiths-tower | 67cdb76 | v0.4.1 | make release-check |
+| conference-noise-metastability | 1b79f43 | v0.17.5 | make check and make visual-check, caveat below |
+
+For =conference-noise-metastability=, the make targets passed with
+manuscript TeX output redirected to a fresh directory. The separate
+byte comparison against the rebuilt manuscript failed. Comparing both
+the authority and mirror scratch builds with the tracked PDF located
+all differences in the final PDF trailer's /ID field. Each PDF was
+915436 bytes. The visual check passed unchanged. The static formal
+check is source-only. No Lean build ran. Reproducibility of the
+manuscript trailer across output paths remains unresolved.
+
+* Are printed checksums necessary?
+:PROPERTIES:
+:ID: org:01a275bf-b4a5-7569-9a9e-9de3d70055ff
+:ADDED: [2026-12-14 Mon 11:10]
+:END:
+
+[[file:../research-reproducibility-conventions.md][The reproducibility rules]] allow hashes in the report or a tracked
+manifest. [[file:../formal-annotation-conventions.md][The annotation rules]] connect a statement to evidence via
+a registry. Neither requires printing a 64-character digest in the PDF.
+A detached PDF does need a way to identify the matching evidence.
+A concept DOI alone can point to a later version.
+
+For future releases, identify the evidence bundle in the appendix,
+keep full checksums in the archive and check that a release contains
+both that PDF and the matching bundle. A reader with only a detached
+PDF can match its hash against the archived release manifest. If exact
+version identifiers are available at drafting time they also work.
+Distinguish the mathematical evidence from the complete distribution
+so a navigation edit need not change the former. Any change to
+[[file:../../papers/sym5-fano-heights/Makefile::15][the current heights release check]] requires a separate decision.
+It remains enforced.
+
+A bounded screen for literal 64-hex strings in manuscript TeX outside
+generated, verification and visual trees also found =sym3-bst-comparison=,
+=clebsch-rigidity=, =higher-dim-projective-rigidity=,
+=m0n-forgetful-rigidity= and =transformation-group-rigidity=. This
+is a spot check for the editorial question, not a list of all gates.
