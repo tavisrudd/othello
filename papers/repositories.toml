@@ -1141,3 +1141,11 @@ paper_ids = ["surviving_block_loss"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "surviving-multiple-losses"
+source = "papers/surviving-multiple-losses"
+paper_ids = ["surviving_multiple_losses"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
