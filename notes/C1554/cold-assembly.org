@@ -1,0 +1,38 @@
+#+title: Independent CLI review of the assembled implication · sym5-fano-selmer
+#+date: 2026-12-13
+
+Target [[file:assembly.org][the direct argument]] at 2a323a667261ee2ba2f240ebf075e82790d4f6b6.
+Fresh codex exec, gpt-6.3-astra at xhigh, ephemeral, read-only,
+no user config or previous session, web search disabled. The
+temporary mount namespace presents the proof packet as /work
+and excludes the repository and session history. Run directory
+=/tmp/c1554-cold.XjvTReWh=. The CLI writes report.md and exit-status there.
+The report concerns this proof and does not serve as the cold
+read of a revised full manuscript.
+
+The reviewer received 22 Org files, the §6 sources and refs.bib,
+and 22 cached source papers with text extractions. Prior referee
+reports, task metadata, assessment paragraphs and closeout
+ledgers were withheld. The packet uses its own line numbers.
+
+| Packet body in assembly.org | Original body at the target commit |
+|-----------------------------+------------------------------------|
+| 4–33 | 17–46 |
+| 34–90 | 51–107 |
+| 91–157 | 112–178 |
+| 158–216 | 183–241 |
+| 217–256 | 246–285 |
+
+* Exact prompt
+:PROPERTIES:
+:ID: org:01a272b9-8c37-7535-b34c-5e32f2bfad35
+:ADDED: [2026-12-13 Sun 21:04]
+:END:
+
+#+begin_example
+Write an independent, hostile, journal-style mathematical referee report on the proposed proof in notes/C1554/assembly.org. Treat the authors as anonymous. Start first with the inferred reader, question, result, mechanism and boundaries. Then include summary and contribution, significance and scope, correctness, exposition and organization, major and minor comments, and a reasoned editorial recommendation. Separate mathematical validity from writing quality. Be skeptical but fair. Seek the strongest objection you can actually substantiate, and try to refute your own objection. Do not presume there is an error. Do not fill in missing mathematics by assuming the desired implication.
+
+Read the entire assembly first, then follow its mathematical dependencies in the accompanying notes. It governs where earlier variants conflict. The target is the proposed direct central vanishing implication for 176c2, including the justifications offered for its inputs. Distinguish genuinely stipulated assumptions from intermediate assertions that the argument needs to establish. Treat the existence of the stated initial rational finite class as given. Evaluate what follows even conditional on the named external results. No evaluation of a second example, alternative proof, final numerical deductions or publication priority is requested. Files for those branches including two-routes.org are omitted. The sections and bibliography under papers supply mathematical context and conventions for steps invoked by the assembly. Do not treat the old proof as evidence for a replacement step.
+
+Check dependencies at their actual use sites, including quantifiers, categories and normalizations. For every serious concern give exact file and line or theorem references, the inference at issue, whether it breaks the claimed conditional conclusion, and a minimal repair or precise outstanding test where possible. Distinguish a counterexample, an invalid inference, a missing proof, and an unchecked citation. State explicitly what you verified independently and which material you did not check. Use the included primary source texts and PDFs in sources/ named by arXiv number, checking mangled formulas against PDFs where necessary. Use bounded local reads. This is a closed-packet review. Do not look up the authors, reach out, access anything outside /work except standard tools, or delegate. Do not edit files. Return the full self-contained report as your final answer.
+#+end_example
