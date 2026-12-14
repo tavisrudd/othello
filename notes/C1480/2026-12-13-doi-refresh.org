@@ -129,3 +129,47 @@ the [[file:2026-12-13-balanced-export.org][reviewed package]] at immutable badge
 
 No SSH session or remote writes. Pushing local commits and tags,
 publishing releases and creating deposits remain with Tavis.
+
+* Projective decoding and resilient spanning · 14 December UTC
+:PROPERTIES:
+:ID: org:01a27209-6e11-7759-82fb-fd7cfad8fb0a
+:ADDED: [2026-12-13 Sun 17:52]
+:END:
+
+Local 13 December. GitHub release v0.1.0 and Zenodo publication
+date 2026-12-14 for both. Exact repository-name search returned
+no hits. Title search followed by record inspection matched the
+GitHub repository, tree/v0.1.0 URL and ZIP name in each case.
+Both versions endpoints with size 25 returned a single record.
+All four DOI redirects reached the correct records. Both badge
+SVGs served the matching concept numbers. The public main PDFs
+and guides on GitHub matched local files byte for byte.
+
+| Repository | Concept DOI | First DOI | Local v0.1.1 |
+|------------+-------------+-----------+--------------|
+| projective-block-recovery | 10.5281/zenodo.25171184 | 10.5281/zenodo.25171185 | aafdff4 |
+| surviving-block-loss | 10.5281/zenodo.25171262 | 10.5281/zenodo.25171263 | 53335dd |
+
+Metadata only, authority 808c16a29. Carry forward [[file:../C1512/review.org][C1512]]
+and [[file:../C1514/review.org][C1514]] approvals, reviews and validation. No claim,
+visual, abstract or protected block changes. Both article and
+README disclosures matched the normalized sym5-fano-selmer
+standard. No administration files, verification SHA256SUMS or
+new export paths. One guide uses “fixed before” to specify the
+adversary. Other process hits were in the mandatory disclosure.
+
+Exporter plan, audit, sync and verify passed. Replayed make check
+and make -C visual_proof check in clean mirrors. Nix warned only
+about future removal of the combined TeX Live scheme. Reverified
+all 33 and 32 authority files respectively and the clean trees.
+Lightweight local patch tags match the verified commits.
+Content SHA-256, in table order
+
+- 49bf22c9650fde84df2a8861395a4d0c55c978f02ade43697151b98f6f8483e7
+- e9b293b581c76f9bbff8cc9754b4ca5f7963e8fa1d7de318c0468b38154fc2f0
+
+Portfolio catalogue and abstracts received deposit links.
+GUIDES.md and the diagram already include both papers.
+check_summary.py --refresh and check_summary.py passed for 64
+manuscripts in 60 repositories and nine areas. Summary commit
+0f93fcd matched the authority outside Git metadata. No push.
