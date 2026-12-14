@@ -1,0 +1,101 @@
+#+title: C1588 — ame_lu Lean coverage at v0.12.0
+#+date: 2026-12-14
+
+* What changed
+:PROPERTIES:
+:ID: org:01a27630-aae4-71a3-a12c-a6ab1226e71c
+:ADDED: [2026-12-14 Mon 13:13]
+:END:
+[[file:../C1586/release.org][C1586 release record]] and =papers/ame_lu/README.md= lines 82–116,
+233–239 at =3b2366c3390a008a1b77914774fa5616591f7d23= are the baseline.
+The =formal_companion= in =release/RELEASE-MANIFEST.json= carries the
+same 84 files as =0f5b6f292=. This is a source and records review.
+No new Lean check or claim of end-to-end verification was made.
+
+The introduction in =sections/01-introduction.tex= reuses
+=thm:quantitative-rounding= for the uniform conclusion proved in
+=sections/05b-uniform.tex= as =thm:uniform-transport=. A label match to
+the old cleaning proof cannot establish it. The README correctly limits
+formal coverage. Reconcile =theorem-map.md= lines 20–24 and 72ff,
+=formalization-ledger.md= lines 9–36 and =formal-statement-adequacy.md=
+lines 11–32 with Appendix D, including retained older estimates.
+
+* What can be reused
+:PROPERTIES:
+:ID: org:01a27630-aae4-71a3-a12c-a6aa65407510
+:ADDED: [2026-12-14 Mon 13:13]
+:END:
+- The [[file:../2026-07-25-c649-stabilizer-ame-full-weyl-rigidity.md][updated C649 report]] supersedes the July handoff's pending
+  composition. In =lean/RelativeConicArcs/AMELU/StabilizerAMERigidity.lean=
+  lines 56–78 and 495–508, =AdditiveStabilizerProjector= takes the
+  label and supported-kernel ranks and =AdditiveStabilizerState= takes
+  =marginalWeylExpansion=. Above these hypotheses Lean gives the diagonal
+  marginal, covariance and LU-to-LC including relabelling. See
+  =Gates/AMELUAggregateAxioms.lean= lines 36–48 under =RelativeConicArcs=.
+  Derive the fields from physical stabilizer lifts and AME reductions.
+  Preserve the existing conditional theorem. The formalization ledger
+  understates its scope compared with the adequacy ledger.
+- =release/verify_release.py= lines 18–27 explicitly selects
+  =AMELUAggregate= (mixed with =mds_css_transversal_groups=) and
+  =AMELUTwoUniformRigidity= plus both axiom roots. The old planned
+  =AMEStabilizerRigidity= pair is absent. A paper-exclusive exact root
+  remains a separate design question. Keep the existing release contract.
+- C777 covers the multipartite generator and second moment core.
+  C890's =relative_approximate_decomposition= preserves an input threshold
+  and coefficient given an exact base. Neither supplies a numerical
+  rounding theorem. [[file:../C1328/index.org][C1328]] covers the finite singular-value sandwich and
+  encoded residual bound given a scalar Gram identity in =EncodedPhaseResidual=.
+  The Gram identity, polar optimization and chosen exact branch still need proofs.
+
+* Proof order and acceptance
+:PROPERTIES:
+:ID: org:01a27630-aae4-71a3-a12c-a6a95b276fd0
+:ADDED: [2026-12-14 Mon 13:13]
+:END:
+1. Complete =lem:pauli-phase-correction= from =exists_pauliLabel_pairing_eq_dual=
+   to equality of state rays for the corrected lift. Separate existence
+   from closeness. Then formalize the paired-cut concentration, compatible
+   symplectic frames, balanced-cut character selection and averaging in
+   [[file:../C1571/2026-12-14-proof.org][C1571]] with the [[file:../C1574/2026-12-14-endpoint.org][C1574 endpoint check]]. Require two stabilizer AME states,
+   m ≥ 2, arbitrary prime power, any specified relabelling and ε ≤ 1/4
+   inclusive. Produce the exact product Clifford with each normalized
+   phase-minimized Hilbert–Schmidt chord ≤ ε and squared sum ≤ 4ε²/3.
+   Include the orbit gap and the same-state sharp log chart at 2/√q
+   for q ≥ 64 with the stated spread, Frobenius budget and obstruction.
+2. Complete the physical realization above, concrete atlas equivalence
+   and encoder composition. Check transport of the form by the adjoint
+   over extension fields and the corrected shortening argument
+   (=232fe9927=, C1586 M1–M2). For =cor:uniform-encoder= include distinct
+   codes, leakage ℓ ≤ 1/32, and bounds π√(2ℓ/3) for m ≥ 3 and π√(2ℓ)
+   for m = 2. Trace §7's unnumbered marginal and output-test deductions
+   to the stated entry guarantee. Reserve stronger optimality for C1587.
+3. Prove =prop:endpoint-separation= and =thm:path-barrier= using
+   [[file:../C1575/2026-12-14-barrier.org][C1575]]. Keep arbitrary AME Choi states for exact physical endpoints,
+   even when logical actions agree. Require fixed-code continuous product
+   paths, no recovery, and peak leakage ≥ max{1/4, 1 − (55/24)(16/25)^m}.
+   Separately derive the low-leakage stabilizer path criterion.
+4. Carry forward the older manuscript-only results still present. Check
+   C804 partial-Weyl recognition, C989 endomorphisms and C1138 obstructions,
+   C1139 prime-field recognition and cost, C1089 certification and
+   stochastic conversion, C1137 spectral and weighted tests, C833–C838
+   cleaning and robust atlas bounds, and the quantitative uniformity
+   appendix. Record the exact remaining bridges by current statement.
+   Finite recognition tests do not prove the general algorithm.
+
+* Earlier ownership checked on 2026-12-14
+:PROPERTIES:
+:ID: org:01a27630-aae4-71a3-a12c-a6a8de48ca76
+:ADDED: [2026-12-14 Mon 13:13]
+:END:
+The lane queue and cross-lane =c list= title checks for STARTED, NEXT,
+TODO and WAITING found no earlier open =ame_lu= Lean implementation card.
+The frozen exact C777 and C890 archive rows record their limited successes.
+- [[file:../C795/index.org][C795]] still shows TODO despite the handoff's closure. Its [[file:../2026-08-01-c795-region-scope-and-explicit-threshold-adoption.md][report]]
+  explicitly preserves the Lean gap. [[file:../C807/index.org][C807]] still shows STARTED for the
+  novelty audit already cited by the C804 handoff. Leave both states alone.
+- [[file:../C1246/index.org][C1246]] remains TODO for GU₂ and additive conductor rigidity in
+  =mds_css_transversal_groups=. [[file:../C1338/2026-12-03-constructive-product-unitaries.org][C1338]] completed the constructive
+  direction. Its reverse direction still uses rigidity and the conductor
+  argument in prose. Keep that application with its own paper.
+- [[file:../C287/index.org][C287]] concerns shared extraction. [[file:../C1581/index.org][C1581]] concerns CSS conversion
+  and [[file:../C1587/index.org][C1587]] tests optimality. None replaces the proof work here.

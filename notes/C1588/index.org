@@ -1,0 +1,62 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1588
+:LANE:     ame-lu
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a Sol audit of earlier unfinished Lean work and a nonduplicating follow-up for C1586, paper source 3b2366c33.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2762d-6e27-76ac-b649-b62a548e5707
+:ADDED: [2026-12-14 Mon 13:10]
+:END:
+#+title: C1588 — ame_lu — bring Lean coverage up to date with v0.12.0 and fill remaining proof gaps
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2762d-6e27-76ac-b649-b6292dceda69
+:ADDED: [2026-12-14 Mon 13:10]
+:END:
+
+[[file:../C1586/release.org][C1586]] released the local =ame_lu= v0.12.0 candidate at =3b2366c33=
+without new Lean coverage. [[file:coverage.org][Coverage review and ordered work]] distinguishes
+the older conditional results, stale descriptions and missing proofs.
+The headline now requires finding an exact two-state conversion at
+ε ≤ 1/4 without assuming a base intertwiner. C890 only transports
+a supplied estimate. Preserve that result and the separate cleaning route.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2762d-6e27-76ac-b649-b6283d8cb849
+:ADDED: [2026-12-14 Mon 13:10]
+:END:
+
+Own =notes/C1588/=, =lean/RelativeConicArcs/AMELU/= and its existing
+=lean/RelativeConicArcs/Gates/AMELU*.lean= gates, plus the corresponding
+=papers/ame_lu/= coverage records and release pins. Read the nested Lean
+guide before Lean operations and follow the paper and annotation rules
+before changing those surfaces. Preserve the current validation contract.
+Any different gate architecture requires Tavis's decision. Public extraction
+belongs to build-sys. Keep [[file:../C1246/index.org][C1246]] and [[file:../C1587/index.org][C1587]] independent.
+
+* TODO Reconcile the v0.12.0 statements and prove the missing AME conversion and leakage results
+:PROPERTIES:
+:ID: org:01a2762d-6e27-76ac-b649-b62714ec729c
+:ADDED: [2026-12-14 Mon 13:10]
+:END:
+
+1. Trace each current statement to its declarations, exact hypotheses and
+   actual roots. Repair the incompatible descriptions in the two ledgers.
+2. First prove state-ray phase correction from the symplectic character
+   calculation for a prescribed valid lift. Then prove that the two-state
+   construction selects the nearby correction, with the stated constants.
+   Follow the remaining proof order in [[file:coverage.org][the review]].
+3. For each tranche record guarded elaboration, aggregate and axiom audits
+   for the new terminals, declaration-level adequacy and the paper release
+   check against the refreshed formal manifest. Keep any supplied assumption
+   visible. No promotion from an axiom list alone.
+4. Close with a dated report mapping the current results to checked proofs.
+   Record each unresolved hypothesis and its owner. Keep this card open
+   for outstanding work unless an explicit successor takes it over.
