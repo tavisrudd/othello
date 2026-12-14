@@ -1,0 +1,115 @@
+#+title: Proposed editorial charter · frobenius-avoidance
+#+date: 2026-12-13
+
+Tavis Rudd · [[file:index.org][C1561]] · Proposed alias =frobenius-avoidance=.
+Working title “Which Frobenius eigenvalue ratios are forced in
+conjugate-orthogonal Weil representations?” No manuscript or
+baseline PDF yet. Drafting, title and scope await author approval.
+
+* Question and contribution
+:PROPERTIES:
+:ID: org:01a272fa-55d2-7176-8c01-b00cf6e200d3
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Given a fixed local field and even dimension, which finite
+lists of residual ratios can be avoided while keeping every
+Frobenius eigenvalue away from any prescribed finite set?
+The proposed main theorem is the equivalence in
+[[file:../C1554/local-avoidance.org::*Criterion][Criterion]], revision =e183c226c9a905a1e4800864204715b04c1286b4=.
+Keep this as one paper. The obstruction and its realization
+are each much easier to assess alongside the other.
+
+- The entry problem permits all even ranks. Ratios are restricted
+  because permuting blocks forces whole cycles of roots. A single
+  irreducible can avoid arbitrary entry and ratio sets exactly
+  when twice the prime-to-p part of the dimension divides q²−1.
+- The finer statement fixes a finite ratio set C and asks for
+  every finite entry set B. For some odd divisor f of the
+  prime-to-p part of n, C must miss the ratios forced by H_f.
+  Necessity must apply beyond the inducing fields used in the
+  construction. Its hardest step is finding one actual cycle
+  that carries all the required prime-power divisibilities.
+- State the ground field as a finite extension of Q_p with p
+  odd, the quadratic extension unramified, and ℓ different
+  from p. Work on the square of one arithmetic lift over the
+  ground field. Count ratios between distinct indices, including
+  collisions after reduction. Keep the distinction between
+  conjugate duality for necessity and the positive sign and
+  residual absolute irreducibility attained in the construction.
+- Preserve the order of choices. The basic theorem allows a new
+  parameter and lift for each test. Fixing a bounded family of
+  parameters before the residue prime is a separate assertion.
+  No optimal conductor, equal-characteristic extension or result
+  for one small prescribed B is claimed.
+
+* Readers and proof sequence
+:PROPERTIES:
+:ID: org:01a272fa-55d2-7176-8c01-b00b5aa98c44
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Primary audience of local representation theorists working with
+Weil parameters and supercuspidals. Aim for a specialist research
+article. Assume local class field theory, smooth induction, inertia
+and Clifford theory. For arithmetic readers explain exactly how
+the Weil sign and the symmetry of the smooth GL representation
+are established, with separate references. Define the arithmetic
+Frobenius convention before any comparison.
+
+1. Restrict to inertia and then wild inertia. Duality pairs the
+   blocks and its permutation squares to Frobenius action.
+2. Exclude odd cycles using one finite entry set. Its job is to
+   test the universal quantifier. Read the divisibility bound
+   from the affine permutation on tame indices.
+3. Build a tower realizing the allowed cycle lengths. Separate
+   the wild p-power degree from the tame and unramified choices.
+4. Use the normal basis and trace lattice to prescribe diagonal
+   inertia independently even after reduction.
+5. Pair cycles and vary their scalar products using a single
+   lift. Exclude the remaining finitely many choices. Derive
+   the corollaries in increasing order of additional assumptions.
+
+* Placement and evidence
+:PROPERTIES:
+:ID: org:01a272fa-55d2-7176-8c01-b00a47e0e323
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Lead the title, abstract and first theorem with the general
+classification. State the special unrestricted threshold in the
+opening. Use n=10, q=3, ℓ=7 afterwards to show why two separate
+successes can fail simultaneously. Use n=8, q=3, ℓ=5 for the
+sharp two-summand obstruction if the sums argument survives.
+Keep the distinction between choosing from several inductions
+and summing them explicit. The latter needs a common lift.
+
+Put the closed gcd formula, uniformity for bounded exclusions
+and the optimal number of advance choices after the main proof
+if the evidence warrants them. Give the common-lift argument
+its own section. Treat the application to Peng as motivation
+and a corollary. Exclude curve-specific applications, global
+vanishing, author correspondence and the history of repairs.
+No change to any protected text. No visual companion is in
+this proposed first scope.
+
+Provisional calibration from [[file:../C1554/avoidance-literature.org][the partial source checks]], zero
+full reads here. Peng A.1.2 and 3.8.2 motivate contrasting the
+orders of quantifiers. Takanashi 4.1 and 4.3 motivate stating
+the sign on each object explicitly. Mieda's newform paragraph
+at cached lines 1365–75 motivates giving the fixed-line argument
+at its use. [[file:../C1560/plan.org][C1560]] should complete calibration, including
+introductions and theorem framing, and the independent priority
+comparison. These observations carry no priority judgment.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a272fa-55d2-7176-8c01-b009711dbf37
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+[[file:../C1559/plan.org][C1559]] owns the mathematical objections. [[file:plan.org][The release plan]]
+sets the options after both checks. Record Tavis's decision here
+before drafting. The [[file:checklist.org][private review record]] will hold the
+cold reader's inferred identity, differences, verification and
+release disposition. Earlier local reviews covered narrower texts.

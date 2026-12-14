@@ -1,0 +1,86 @@
+#+title: Priority research plan for frobenius-avoidance
+#+date: 2026-12-13
+
+Search design only. Zero full external reads in this plan.
+The [[file:../C1554/avoidance-literature.org][earlier source check]] records partial reads, versions and
+hashes for Peng, Takanashi and Mieda. It cannot settle priority.
+
+* The comparison that matters
+:PROPERTIES:
+:ID: org:01a272fa-55b4-7081-a92d-5dddf037a261
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Fix the local field and an even degree. Can an irreducible
+conjugate-orthogonal Weil parameter, absolutely irreducible on
+reduction, avoid every prescribed finite entry set and a specified
+finite set of ratios at the square of a single arithmetic lift?
+Compare necessity and construction separately. Search for direct
+implications of prior theorems even where the terminology differs.
+
+Read [[file:../C1554/local-avoidance.org][the full statement]] at =e183c226c9a905a1e4800864204715b04c1286b4=.
+Compare each candidate's field, ramification, degree, sign,
+Frobenius convention, residual prime, multiplicities, finiteness,
+uniformity and order of choices. Distinguish a prime selected
+after the exclusions from a fixed local field. At q=3, n=10,
+ℓ=7 test whether one object handles −1 and a primitive fifth
+root together. At q=3, n=8 use ℓ=5 and ℓ=2 to separate the
+q² test from entry avoidance and residual simplicity.
+
+* Search order
+:PROPERTIES:
+:ID: org:01a272fa-55b4-7081-a92d-5ddc90536488
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+1. Pin [[https://arxiv.org/abs/2509.18615][Peng 2509.18615]] and all relevant revisions, author copies,
+   companions and forward citations. Check A.1.1–3, A.2.2,
+   3.8.2 and 5.1.8 in the PDFs. Test the restriction from the
+   ordinary construction when n/2 is odd as a deduction of
+   our own. Record whether it addresses ratios. Keep possible
+   corrections in [[file:../C1556/index.org][C1556]] private.
+2. Look for the spectral condition under genericity and
+   level-raising terminology. Start with “decomposed generic”,
+   “residual Satake”, “cyclotomic ratio”, “banal” and “adjoint
+   Frobenius spectrum”, combined with “supercuspidal”, “unitary”
+   and “Frobenius coset”. Search for forced ratio results as
+   well as constructions.
+3. Compare representation-theoretic classifications. Combine
+   “conjugate self-dual”, “Asai plus”, “distinguished” and
+   “conjugate orthogonal” with “admissible pairs”, “wild
+   inertia”, “torsion number”, “unramified self-twist” and
+   “monomial Weil”. Check whether known descriptions plus
+   affine cycle lengths already imply the exact obstruction.
+4. Search separately for bounded forbidden sets uniformly
+   in ℓ, simultaneous variation of a lift in several induced
+   representations, and sharp bounds on the number of blocks.
+   Trace the local Langlands and sign references to the exact
+   conventions used. Supply three to five calibration passages
+   for [[file:../C1561/brief.org][the brief]], including proof transitions and actual locators.
+
+* Evidence and stopping decision
+:PROPERTIES:
+:ID: org:01a272fa-55b4-7081-a92d-5ddbb48240e0
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Follow [[file:../literature-audit-conventions.md][the literature rules]] and the shared cache instructions.
+Archive exact queries, dates, stable identifiers, cache keys,
+hashes, explicit read depth for each named source, screen counts,
+fields, filters, inaccessible sources and a full-read count at the
+top. For any citing-set negative record OpenAlex, Crossref and
+Semantic Scholar results separately, screen the largest set and
+distinguish empty responses from errors. State coverage limitations.
+
+For each outcome give the closest theorem, a precise reduction
+or the missing inference, and the evidence supporting that
+assessment. Address basic entry avoidance, arbitrary ratios,
+fixed finite ratio sets, the advance choice of inductions,
+and direct sums separately. Keep any eventual priority language
+in the owning paper's reviewed ledger. No priority sentence
+is approved by this plan.
+
+If the principal result is pre-empted follow the single bounded
+pass in [[file:../novelty-extraction-conventions.md][the extraction rules]], then close that failed objective.
+Report any surviving contribution to [[file:../C1561/plan.org][the scope decision]] with
+its own evidence. No automatic paper split or release.

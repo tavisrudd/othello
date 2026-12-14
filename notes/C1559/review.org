@@ -1,0 +1,50 @@
+#+title: Independent referee · full Frobenius avoidance proof
+#+date: 2026-12-13
+
+* Frozen input
+:PROPERTIES:
+:ID: org:01a272fa-55a1-717a-8801-b5dd4e58e374
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Fresh isolated codex exec, gpt-6.3-astra xhigh, ephemeral and
+read-only, memory and web search disabled. A separate mount
+namespace presents only the proof packet as /work and the
+execution tools. Run directory =/tmp/c1559-avoidance.smXVC7GG=.
+Collect =report.md= after =exit-status= is zero. Preserve the
+frozen version and record the response separately. The later
+manuscript needs its own independent cold review.
+
+The main text comes from [[file:../C1554/local-avoidance.org][local-avoidance.org]] at
+=e183c226c9a905a1e4800864204715b04c1286b4= from “Two questions”
+up to the mystery ledger, exclusive. The sign argument comes
+from [[file:../C1554/avoidance-literature.org][avoidance-literature.org]] at =5f81fbc93=, section
+“What the two signs mean”. Strip property drawers and replace
+local file links by their descriptions. Withhold the draft
+brief, ledgers, directed checks, earlier reviews and other
+correspondence. The packet has 348 and 26 lines respectively.
+
+#+begin_example
+bcc3f72f754a96a8c83f6455cd99325fb4951aa49da1bddca2d7640def7577a9  proof.org
+9a8a26c8815b29abb726cd147197fa7cbb4b3f02f55351604d2feb5e22141985  sign.org
+2e797c55550de323105c8e153ccf131f5899127b03a44c3f7df058d31a6fcdb1  sources/1603.04691.pdf
+987b4370c52b1f2bd0268c4edfc0dc3f2ec457865e154843184366a60d33377f  sources/1603.04691.txt
+e9e781612e8ee3e9de935b9fcdc023288e010893a8276ffc70db8fade0000554  sources/2204.08830.pdf
+e48c41569ea0fc0e5c5fb95b985022d2cadc79ec499d23ace97a274e14f04c86  sources/2204.08830.txt
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664  sources/2509.18615.pdf
+cfb16364065b8da6d0198a6dc1e7d8ae239ac67c97addaebb99bb592056825d5  sources/2509.18615.txt
+#+end_example
+
+* Exact prompt
+:PROPERTIES:
+:ID: org:01a272fa-55a1-717a-8801-b5dc520f0f08
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+#+begin_example
+Write an independent, hostile, journal-style mathematical referee report on the anonymous proof in proof.org, with sign.org as the companion argument. First infer the intended reader, central question, result, mechanism and boundaries. Then cover summary and contribution, significance and scope, correctness, exposition and organization, major and minor comments, and a reasoned editorial recommendation. Distinguish mathematical validity from writing quality. Be skeptical and fair. Seek the strongest objection you can substantiate, try to refute that objection and do not assume a fault exists.
+
+Read the entire proof, including the statements on advance choices and sums. Independently reconstruct necessity and sufficiency, check every quantifier, exceptional case and claimed consequence, and try to produce counterexamples. Give exact file/line references, a classification of each issue, and a minimal repair or precise remaining question. Give a separate verdict for the main theorem and each extension. State what you could independently check, which dependencies you assumed, and what remains unverified. Verify use of the supplied sources where relevant. 2509.18615 is Peng, 2204.08830 is Takanashi, 1603.04691 is Mieda. Check garbled formulas against the PDFs. No priority search requested.
+
+Use bounded local reads, the closed packet in /work and standard tools only. Do not contact anyone, search online, look up the authors, consult other workspaces, delegate or edit files. Return your whole report in your final answer.
+#+end_example

@@ -1,0 +1,78 @@
+#+title: Independent proof test for frobenius-avoidance
+#+date: 2026-12-13
+
+* First action
+:PROPERTIES:
+:ID: org:01a272fa-5590-74aa-bf2d-13aef936ba55
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Freeze [[file:../C1554/local-avoidance.org][the proof]] at =e183c226c9a905a1e4800864204715b04c1286b4=.
+The [[file:../C1554/cold-avoidance.org][earlier report]] tested a shorter argument.
+Keep it and this plan out of the cold packet. A fresh Astra xhigh
+CLI in a new temporary directory should receive only the anonymous
+proof from “Two questions” through the last proof of “How many
+irreducible summands”, with the mathematical sign convention
+and any relevant primary texts. Remove metadata and review credits.
+Keep a line map, hashes, prompt, revision and verbatim output.
+
+Request the inferred reader, question, result, mechanism and limits
+first, then a journal-style report covering contribution, significance,
+scope, correctness, exposition, organization, major and minor comments
+and a reasoned editorial recommendation. Ask the reader to distinguish
+counterexamples, missing inferences and missing citations. Keep the
+report independent of the positioning work. This review concerns
+mathematical scope. The eventual assembled paper needs its own cold read.
+
+* Directed checks after the blind read
+:PROPERTIES:
+:ID: org:01a272fa-5590-74aa-bf2d-13adecdb249c
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+1. Quantifiers and signs. Fix the field and residual prime. Keep
+   C fixed while quantifying over every finite B. Spell out which
+   of ρ and F can depend on the tests. Use arithmetic F over K
+   and its square over the unramified quadratic. Test the positive
+   Weil sign and smooth GL symmetry separately.
+2. Necessity. Reconstruct the inertia and wild decomposition,
+   keeping equal wild types in different parents labelled. Test
+   the odd-cycle obstruction, reduction of the cyclic polynomial,
+   the two-adic lower bound and simultaneous odd-prime choices.
+   For q=3, n=30 test an inertia orbit of length 3 with ten wild
+   types per parent. Check the effect of removing the p-part
+   without assuming such a configuration must occur.
+3. Attainment. Check disjointness, the fixed uniformizer, the
+   normal-basis trace lattice, the monomial reduction for ℓ|n
+   and variation of cycle products by one inertia element.
+   Keep the baseline scalars. Test q=3, n=8 at ℓ=2 and ℓ=5
+   for distinct indices giving 1 by repetition or −1 by sign.
+4. Corollaries. At q=3, n=10, ℓ=7 compare excluding −1 and
+   a primitive fifth root separately and jointly. Check the
+   distinction between changing F and changing the induction.
+   At q=3, n=50, ℓ=5 derive the gcd test directly from the
+   three divisors of 25. Check the minimum number of inductions
+   chosen before ℓ independently of the single-ratio proof.
+5. Sums. At q=5 use degrees 2,4,10,10 to challenge the common
+   Frobenius with incompatible tame offsets on an unshifted
+   radical. Check the independent choices of uniformizer,
+   nested wild fields, open inertia kernels and both cross
+   ratios. Verify distinct summands and the sharp two-block
+   example. The two-block argument can use H_m directly if
+   the closed gcd formula is withheld.
+
+* Decision for C1561
+:PROPERTIES:
+:ID: org:01a272fa-5590-74aa-bf2d-13aca15f23c0
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+For each part give the smallest valid hypotheses, exact evidence,
+objection, disposition and independent recheck. Keep any proposed
+repairs in this card, with a single frozen accepted input revision
+for [[file:../C1561/plan.org][the scope decision]]. Separate the main equivalence from
+the uniform variant, gcd formula and sums. If the equivalence
+fails, test the unrestricted threshold separately. Do not replace
+the main theorem with a weaker claim without Tavis's decision.
+Run the ej and tt closeout and record unresolved issues in the
+dated review disposition. No manuscript or external contact here.

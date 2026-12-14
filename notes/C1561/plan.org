@@ -1,0 +1,86 @@
+#+title: A quiet release for frobenius-avoidance
+#+date: 2026-12-13
+
+* Decision to prepare
+:PROPERTIES:
+:ID: org:01a272fa-55c7-7390-b7a3-bc9025be62b5
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+Propose one standalone working preprint on the local theorem.
+A reader should be able to verify and use it without any of the
+symmetric-fifth papers. No new version of [[file:../C1554/index.org][sym5-fano-selmer]]
+is needed to release it. Tavis has requested planning. The
+[[file:brief.org][charter]] and public release are undecided.
+
+* Shortest defensible sequence
+:PROPERTIES:
+:ID: org:01a272fa-55c7-7390-b7a3-bc8faafca0ec
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+1. Run [[file:../C1559/plan.org][C1559 proof review]] and [[file:../C1560/plan.org][C1560 priority research]] in parallel
+   on the same statement. Keep the cold reviewer blind to the
+   audit, earlier reviews, suggested fixes and publication goals.
+   If a correction changes a quantifier, compare the revised claim
+   with the literature again.
+2. Reconcile both written outcomes, including any limitations.
+   Present Tavis with the recommended theorem, retained corollaries,
+   closest comparison and remaining risk. Record approval of the
+   audience, title direction and scope before drafting. Check
+   [[file:checklist.org][the preparation record]] at each stage.
+3. After approval, draft in the monorepo. Freeze the assembled
+   TeX, rendered PDF and evidence at a single revision. Get a
+   fresh journal-style cold read and a separate literary review.
+   Follow the [[file:../editorial/review-workflow.md][editorial workflow]] through calibrated review,
+   disposition and rechecks. The technical review on C1559
+   cannot discharge this requirement.
+4. Validate the final proof, all imported inputs, title, abstract,
+   README, links, build and protected text. Apply the formal
+   annotation and reproducibility conventions where applicable.
+   Read [[file:../export-and-mirror-conventions.md][the export rules]] before preparing a local standalone
+   mirror. Record the exact commits, local tag, PDF hash and
+   checks. Leave pushes, public repository, release and DOI
+   to Tavis. Keep research logs, reviewer reports, drafts of
+   correspondence and global claims out of the export.
+5. If Tavis releases, verify the landing page and version against
+   the actual artifact. Record concept and first-version identifiers
+   separately, update the paper metadata, badges, summary and
+   relevant indexes, then validate the local mirror again. No
+   announcement is planned. A quiet release is still public.
+
+* Scope choices after both reviews
+:PROPERTIES:
+:ID: org:01a272fa-55c6-70f0-bb63-7207c60206cc
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+| Finding | Recommendation to Tavis |
+|---------+--------------------------|
+| Exact criterion survives both checks | One paper, lead with necessity and matching constructions. Include the two-block bound if its common lift passes. |
+| Only a secondary result fails | Remove that result and recheck its dependants. Keep the central paper moving. |
+| The exact criterion fails | Consider the unrestricted ratio threshold only if its own proof and independent value survive. Reapprove a narrower charter. |
+| The main theorem is already implied | Apply the bounded extraction rule. Assess independent value of the uniform or common-lift results. Keep a purely routine repair private. |
+| A central mathematical or attribution question stays open | Keep the note private. Record precisely what would resolve it. |
+
+* Adjacent work, independent of this release
+:PROPERTIES:
+:ID: org:01a272fa-55c6-70f0-bb63-72069176836a
+:ADDED: [2026-12-13 Sun 22:15]
+:END:
+
+- [[file:../C1554/reviews-2.org][C1554 · sym5-fano-selmer]]. Check the supported diagonal and
+  its integral filtered square against the primary construction.
+  Audit the input at 29 and the numerical exclusions separately.
+  Prefer a coherent revision of the existing paper for repairs.
+  Reconsider a standalone methods note only if there is a general
+  statement with independent evidence and audience.
+- [[file:../C1555/index.org][C1555 · Beyond 176c2]]. For the second fibre, separate the
+  conditional analytic order and one Selmer class at 89 from
+  any rank upper bound. For the family, resolve uniformity and
+  the positive-sign scope before proposing publication. No
+  additional preprint is commissioned here.
+- Keep [[file:../C1556/index.org][Peng]], [[file:../C1557/index.org][Liu–Tian–Xiao–Zhang–Zhu]] and [[file:../C1558/index.org][Nizioł]] questions
+  on their existing cards. Check for corrections before Tavis
+  decides on contact. A response is not a prerequisite for
+  the local theorem if its proof and citations stand alone.

@@ -1,0 +1,56 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1560
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a quiet preprint plan. Compare each local claim with Peng and the representation theory literature before any priority language.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a272f5-4931-7075-82a0-24fcf0fa898e
+:ADDED: [2026-12-13 Sun 22:10]
+:CARD_PRIORITY: A
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → A [2026-12-13 Sun 22:10]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state TODO → NEXT [2026-12-13 Sun 22:10]
+  Note: Compare the precise entry and ratio statements alongside C1559.
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-13 Sun 22:14]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1560 — Frobenius avoidance — audit priority and position the exact ratio criterion
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a272f5-4931-7075-82a0-24fb0c85b07f
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+For [[file:../C1561/index.org][frobenius-avoidance]], start from [[file:../C1554/avoidance-literature.org][the source comparison]]
+and the exact quantifiers of [[file:../C1554/local-avoidance.org][the general result]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a272f5-4931-7075-82a0-24fa6c1ecfd4
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+Private research in notes/C1560. Follow [[file:../literature-audit-conventions.md][the audit conventions]].
+No public novelty language or correspondence.
+
+* TODO Frobenius avoidance — audit priority and position the exact ratio criterion
+:PROPERTIES:
+:ID: org:01a272f5-4931-7075-82a0-24f952c66347
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+Use [[file:plan.org][the questions and search plan]]. Compare the closest results
+claim by claim and report coverage limits to [[file:../C1561/index.org][C1561]].
+Run independently of [[file:../C1559/index.org][the proof review]].

@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1559
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1554 found a possible standalone theorem. Tavis requested a plan for an early DOI. The isolated review covered an earlier tower only.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a272f5-48cf-7669-a901-ed8904bb8e32
+:ADDED: [2026-12-13 Sun 22:10]
+:CARD_PRIORITY: A
+:END:
+:LOGBOOK:
+- CARD_PRIORITY (none) → A [2026-12-13 Sun 22:10]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state TODO → NEXT [2026-12-13 Sun 22:10]
+  Note: Start the full local proof audit alongside C1560.
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-13 Sun 22:14]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1559 — Frobenius avoidance — independently test the full criterion and common lift
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a272f5-48cf-7669-a901-ed88650cdbe2
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+The proposed [[file:../C1561/index.org][frobenius-avoidance]] preprint comes from [[file:../C1554/local-avoidance.org][C1554's full proof]].
+Use [[file:plan.org][the independent test plan]] and [[file:review.org][the frozen review record]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a272f5-48cf-7669-a901-ed87d296626d
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+Private review in notes/C1559. Freeze the input and archive a new
+isolated referee report and the disposition of every proof objection.
+
+* TODO Frobenius avoidance — independently test the full criterion and common lift
+:PROPERTIES:
+:ID: org:01a272f5-48cf-7669-a901-ed8610fe8402
+:ADDED: [2026-12-13 Sun 22:10]
+:END:
+
+Return a justified scope for [[file:../C1561/index.org][C1561]], with an explicit verdict
+on the common lift. Run independently of [[file:../C1560/index.org][the priority audit]].
