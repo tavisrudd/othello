@@ -1,0 +1,148 @@
+#+title: C1551 · Exact ternary width thresholds in all dimensions
+#+date: 2026-12-13
+
+Private proof and evidence supplement to [[file:offsets.org][the first four classes]].
+This closes its two remaining bounds with [[file:pencil.org][the five-space pencil]]
+and the seven-space partition below.
+
+* Threshold theorem
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-1819dfcb6876
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+Let $q=3$ and allow nonzero block dimensions at most two. For
+$t\ge3$ let $N=(3^t-1)/2$ and take $D$ by the following table.
+
+| t mod 6 | 0 | 1 | 2 | 3 | 4 | 5 |
+|---------+---+---+---+---+---+---|
+| N mod 7 | 0 | 1 | 4 | 6 | 5 | 2 |
+| D       | 0 | 10 | 5 | 4 | 8 | 6 |
+
+The least rank of a minimal robust list requiring width at least
+$t$, in some order or in every order, is exactly
+\[
+                         (4N+D)/7-t .
+\]
+For $t=1,2$ the thresholds are one and two by duplicated full
+blocks. In particular the ranks at widths three through seven
+are 5, 20, 65, 202 and 619. Independent-axis padding realizes
+every larger rank. The width is the certificate width from
+[[file:../../papers/surviving-block-loss/paths.tex][surviving-block-loss]], not a time lower bound.
+
+** Direct lower proof
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-1818451b195b
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+Write $s=\tau\ge t$, $M=r+s$. By [[file:../../papers/surviving-block-loss/bound.tex][eq:paired and cor:integer]],
+$M\ge4N_s/7$ and $N_s\le(7/2)\lfloor M/2\rfloor+(M\bmod2)$.
+The real bound $4N_s/7-s$ increases by $4\cdot3^s/7-1$
+per step, greater than $10/7$ here, so only $s=t$ matters.
+The ceiling already gives the table except in residues one and
+four. For $N=7a+5$, $M=4a+3$ would give $N\le7a+4.5$.
+
+For $N=7a+1$, $M=4a+1$ forces exact equality in the integer
+bound. Use the notation of its proof. Packing two unit parts
+into one two strictly raises weight, so there must be exactly
+one unit part including the virtual remainder $j$. There can
+be no padding and every weight and dimension inequality is tight.
+The restricted addition kernel therefore equals the original
+one. All shared vectors survive restriction by the two-term
+relations. Every outside two-space gets its full 7/2 units and
+misses $A$ on points. An outside unit space could not earn one
+since it must share its point. Hence the unit is $j=1$.
+The contained restrictions sum directly to $A$ and could share
+no point with any block. Minimality forces them absent. Then
+$A=0$ contradicts $\dim H\ge t$ and $d=t-1$.
+
+This proves the lower bounds for lists without using eventual
+stability or imported blocking gaps.
+
+** Upper proof
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-1817c22bd0d5
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+Use the shared covers of dimensions two, three, four and six
+in offsets.org, the [[file:pencil.txt][five-space cover]] and the [[file:orbit.txt][seven-space
+representatives]]. Their costs are respectively 3, 8, 24, 208,
+70 and 626. The [[file:../C1514/tiles.org][six-step lift]] preserves the displayed defect
+for every starting dimension at least two. The dimension-two
+cover serves only as a seed. In larger dimensions omitting a
+proper block leaves every exterior point covered, so the other
+blocks still span. The quotient construction realizes rank
+$C-t$, where $C$ is the constructed cost. Every block has a
+mate, the union forces $\tau=t$, and the nonbinary transport
+theorem gives width $t$ in every order.
+
+* The missing point in dimension seven
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-18161c6e8d49
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+In coordinates write $V=\mathbb F_{27}^2\oplus\mathbb F_3$ using
+$X^3=X+1$, with coefficients low to high. The cubic has no
+ternary root and the norm of $X$ is one, so $X$ has order
+thirteen. Multiply the first two entries by $X$ simultaneously.
+The only fixed projective point is the last axis. The other
+1092 points form 84 orbits. Each consecutive pair of rows in
+orbit.txt gives two lines with four points each meeting once.
+Their seven points lie in seven distinct orbits. All twelve
+orbit sets are disjoint. Applying the thirteen powers therefore
+partitions all points except the last axis into 156 pairs.
+Add the line through that point and the first coordinate axis.
+Its other three points are covered. Every block has a mate
+and the cost is twice 313, as required.
+
+** Evidence and replay
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-18154cb7b6ca
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+Working directory notes/C1551. Python 3.13.18, no random seed.
+
+#+begin_src sh
+sha256sum -c pencil.sha256
+sha256sum -c orbit.sha256
+python3 check_pencil.py
+python3 check_orbit.py
+python3 pencil.py
+python3 orbit.py
+#+end_src
+
+The [[file:check_orbit.py][independent checker]] reads only the 24-row certificate,
+computes every power by direct polynomial reduction, builds lines
+from all nonzero coefficient pairs, and verifies intersections,
+disjointness and the sole missing point against the entire vector
+cube. All checks require ordinary Python assertions enabled.
+The proof relies on that explicit finite check or direct inspection,
+not on solver completeness. The [[file:orbit.py][discovery compiler]] uses native
+Ergodis SMT 0.1.0, binary and environment as in pencil.org.
+It enumerates orbit-valid lines by a one-step field recurrence.
+It fixes the first two mixed and six further affine-centered
+orbit choices in the stated enumeration, and uses sequential
+at-most-one constraints with at-least-one clauses on the remaining
+28 orbits. The first checked model suffices. Timeout 35 seconds,
+non-sat or unknown fails the replay. No Evolve fallback needed.
+The --write flag is for intentional regeneration. Other versions
+may choose different models. No exhaustion claim or timing.
+[[file:orbit.sha256][SHA-256 manifest]]. Bytes for orbit.py, orbit.txt and
+check_orbit.py respectively 3113, 768 and 1444.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a271f6-bcfa-704e-9b1c-1814b8ee3d5f
+:ADDED: [2026-12-13 Sun 17:32]
+:END:
+
+The original five-space packing target is unnecessary. The
+five-pencil and a cyclic partition outside one point in dimension
+seven solve distinct residual problems. The full rank conclusion
+uses only the two integer obstructions above. No unresolved
+ternary correction remains in this block-size class. A general
+construction beyond the concrete seeds is a separate question.
