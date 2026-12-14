@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1589
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
 :CREATED_BY: gpt-6.3-astra-high
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → NEXT [2026-12-14 Mon 13:31]
   Note: Selection and counting proofs checked internally. Next compare prior work and settle placement before changing the reviewed manuscript.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 13:33]
+  Note: Check braid and complexity precedents, derive the family index and recommend placement.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -58,10 +62,15 @@ Prove the graph rule, its converse, and the binary-matrix selection and
 counting results with explicit input sizes. Verify both adjacent sizes.
 Separate the proof from the literature and publication decisions.
 
-* TODO Check priority and decide placement
+* STARTED Check priority and decide placement
 :PROPERTIES:
 :ID: org:01a27640-d0b0-7042-9e1b-55b5697741a4
 :ADDED: [2026-12-14 Mon 13:31]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 13:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 Compare the exact marked graph quotient, family-index formula and
 complexity of selecting a subset with the closest predecessors.
