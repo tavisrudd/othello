@@ -1,0 +1,26 @@
+{
+  "mean_log": 35,
+  "order": 89,
+  "raw": [
+    65,
+    53,
+    65,
+    53
+  ],
+  "root_generator": [
+    1,
+    15
+  ],
+  "root_logs": [
+    35,
+    35
+  ],
+  "target": [
+    191,
+    211
+  ],
+  "target_generator": [
+    235,
+    73
+  ]
+}

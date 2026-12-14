@@ -1,0 +1,140 @@
+{
+  "ell": 89,
+  "generator": [
+    1,
+    15
+  ],
+  "order": 267,
+  "p": 257,
+  "root": [
+    52,
+    172
+  ],
+  "rows": [
+    {
+      "chord_checks": 34893,
+      "closed_points": {
+        "1": 291,
+        "2": 34602
+      },
+      "count": 69495,
+      "edge": 2,
+      "incidence": {
+        "fallback": 4517,
+        "fast": 518878,
+        "verified": 0
+      },
+      "log": 65,
+      "logs": [
+        71,
+        71,
+        65,
+        65,
+        0
+      ],
+      "marking": 2,
+      "permutation": [
+        0,
+        1,
+        3,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "chord_checks": 21186,
+      "closed_points": {
+        "1": 3,
+        "3": 21183
+      },
+      "count": 63552,
+      "edge": 0,
+      "incidence": {
+        "fallback": 9,
+        "fast": 317781,
+        "verified": 0
+      },
+      "log": 53,
+      "logs": [
+        53,
+        53,
+        53,
+        0,
+        0
+      ],
+      "marking": 2,
+      "permutation": [
+        1,
+        2,
+        0,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "chord_checks": 34893,
+      "closed_points": {
+        "1": 291,
+        "2": 34602
+      },
+      "count": 69495,
+      "edge": 2,
+      "incidence": {
+        "fallback": 4592,
+        "fast": 518803,
+        "verified": 0
+      },
+      "log": 65,
+      "logs": [
+        83,
+        83,
+        65,
+        65,
+        0
+      ],
+      "marking": -2,
+      "permutation": [
+        0,
+        1,
+        3,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "chord_checks": 21186,
+      "closed_points": {
+        "1": 3,
+        "3": 21183
+      },
+      "count": 63552,
+      "edge": 0,
+      "incidence": {
+        "fallback": 9,
+        "fast": 317781,
+        "verified": 0
+      },
+      "log": 53,
+      "logs": [
+        53,
+        53,
+        53,
+        0,
+        0
+      ],
+      "marking": -2,
+      "permutation": [
+        1,
+        2,
+        0,
+        5,
+        3,
+        4
+      ]
+    }
+  ],
+  "total": 58
+}

@@ -1,0 +1,110 @@
+#+title: C1555 · A nonzero graph at 257 on the second fibre
+#+date: 2026-12-13
+
+* Measurement
+:PROPERTIES:
+:ID: org:01a27244-347d-7100-9f6d-98469e97f6dc
+:ADDED: [2026-12-13 Sun 18:56]
+:END:
+
+The direct half-trace at $u=3/2$ gives $(191,211)$ of order
+89 on $y^2=x^3-3024x-26136$ over the field of 257 elements.
+This is a private computational result with the [[file:../geometry/report.org][geometric and tensor
+inputs]] and [[file:preflight.org][integrality assumptions]] specified separately.
+
+| s | permutation | slot | lines | Frobenius orbits by degree | chord checks | log |
+|---+-------------+------+-------+----------------------------+--------------+-----|
+| 2 | 013254 | 2 | 69495 | 291 + 34602 of degree two | 34893 | 65 |
+| 2 | 120534 | 0 | 63552 | 3 + 21183 of degree three | 21186 | 53 |
+| −2 | 013254 | 2 | 69495 | 291 + 34602 of degree two | 34893 | 65 |
+| −2 | 120534 | 0 | 63552 | 3 + 21183 of degree three | 21186 | 53 |
+
+The first orbit count in each entry counts rational points.
+Slots and image lists are zero-based. The common reduced root
+curve has coefficients (52,172), group order 267 and chosen
+order-89 generator (1,15). Ergodis checks the character sum.
+Sage verifies the order. The C1322 enumerator supplies twisted
+lines. K1 checks their count by the elliptic trace and follows
+each Frobenius orbit. The conic incidence evaluator uses the
+quadratic algebra, reverting to the original routine on
+exceptional inputs. Every orbit had a transverse chord check
+on one edge. The optional full second evaluation of every
+incidence is off, hence the zero verified counter in rows.json.
+
+Doubling edges eliminates the possible two-torsion offsets.
+The log dictionary multiplies each doubled total by three
+then divides its order-89 coordinate by six. Hence it returns
+the primary log of the undoubled total. In particular the
+result is independent of the order-three component. Both
+signs give $-8(65+53)=35\bmod89$. Their mean is 35.
+The direct isogeny has kernel abscissa $3(z-5)(z+27)$.
+Its image followed by multiplication by nine for the two
+contracted pairs and division of coordinates by $96^2,96^3$
+takes the chosen generator to (235,73). The 35th multiple
+is the point stated above. The full trace in
+[[file:../../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::219][sym5-fano-second-fibre]] doubles this value.
+
+* Inference and limits
+:PROPERTIES:
+:ID: org:01a27244-347d-7100-9f6d-9845fde3703f
+:ADDED: [2026-12-13 Sun 18:56]
+:END:
+
+The target point is nonzero in the quotient by 89 because the
+group order is divisible by 89 exactly once. Subject to the
+specialization and arithmetic graph identification of
+[[file:../../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][sym5-fano-selmer §6a]], the global integral class therefore
+has nonzero mod-89 localization. [[file:../screen/report.org][The image argument]] and
+preflight give rational survival, also after restriction by
+corestriction of degree four. Finiteness uses the separate
+regulator comparison at good 89 and local vanishing elsewhere.
+Only one class is detected here. No analytic order follows
+without the automorphic implication and rational descent.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a27244-347d-7100-9f6d-984424c46982
+:ADDED: [2026-12-13 Sun 18:56]
+:END:
+
+From the Othello root, the last two checks are fast.
+
+#+begin_src sh
+set -eo pipefail
+d=notes/C1555/graph
+nix develop ~/src/ergodis/nix -c nix shell nixpkgs#sage -c bash "$d/run.sh"
+nix shell nixpkgs#pari -c python3 "$d/transport.py" | cmp - "$d/transport.json"
+bash "$d/manifest.sh" | cmp - "$d/manifest.txt"
+#+end_src
+
+The first command recomputes the four sums and compares
+[[file:rows.json][rows.json]]. Use argument generate for initial production.
+[[file:transport.py][Transport]] independently checks the two curve groups and
+compares the rational Vélu formulas with PARI on all 88
+nonidentity multiples before producing [[file:transport.json][transport.json]].
+It takes the line logs as inputs. The two domain counts, orbit
+closure, extra incidence relations, independent chord tests
+and transport comparison are the cross-checks for this run.
+No second complete line enumeration was performed here.
+
+[[file:manifest.txt][SHA-256 and byte counts]] bind the local scripts, outputs and
+imported source files. Sage 10.9, PARI/GP 2.17.3, four worker
+processes, no random selection. Ergodis RPC SHA-256
+3cabd84f545bce0eb4f48be3345f5cff1376704927c8ed22d88e539fe59875df.
+Ergodis supplies the native elliptic trace. The existing C and
+Sage routines cover the twisted line and incidence geometry
+outside the native census and Evolve. Zero new external reads.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27244-347d-7100-9f6d-9843a76c4e2d
+:ADDED: [2026-12-13 Sun 18:56]
+:END:
+
+The signs agree separately in both measured coordinates,
+despite different exceptional incidence counts. This prevents
+cancellation. No equality of global marked classes is inferred.
+The fallback is unnecessary. Independent proof review should
+check the tensor-to-cycle identification and conventions on
+this new fibre. The next dependencies are the three companion
+values and the fixed-prime packet argument.
