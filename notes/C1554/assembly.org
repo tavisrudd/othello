@@ -248,13 +248,13 @@ is therefore an integral global projector to a free trivial
 module. Only that summand contributes to P by the avoiding
 condition.
 
-On the even side [[file:integral.org][matrix units]] give a rank-six representation
+On the even side [[file:coefficient-descent.org][trace descent and matrix units]] give a rank-six representation
 r_S^c(3) with the selected split embedding of [[file:normalization.org][the Satake dictionary]]
 over the reduced split Hecke image S tensored with a finite
-multiplicity module U. Use only the matrix-units step of
-integral.org, with S
-as in [[file:trace-action.org][the split trace argument]]. In particular there is no
-appeal to integral.org steps 1–2 for existence or freeness.
+multiplicity module U. The trace-pairing determinant is a unit
+even when branches are congruent. For polarization the fixed
+multiplier is the cyclotomic character to power −5, with
+value −1 on complex conjugation.
 
 For each characteristic-zero component the local support at
 the nonsplit special maximal level is the unramified pairs
@@ -324,7 +324,7 @@ into A_m by multiplication by ϖ^{m−i}. The multiplicity
 action is trivial, T_m^D is free and the final modules are
 unramified. Taking twisted Frobenius invariants preserves
 injections, so one global even coordinate retains the same
-exponent. See [[file:coordinate.org][the coordinate argument]]. The local scalar
+exponent. See [[file:coefficient-descent.org][the detection proposition]]. The local scalar
 itself never needs to be a global map.
 
 Apply the integral odd coordinate before the finite even
@@ -333,7 +333,11 @@ regulator comparison, purity and crystalline pushout in
 [[file:review-passages.org][Passage 2]]. The local cup is zero by testing every
 additive character of A_m. At fixed bad places the scaled
 class vanishes. At the other good places, including the
-other place over p, both classes are unramified. At w the
+other place over p, apply the integral odd coordinate first.
+The resulting even module is unramified and pure of weight
+−1, so rational local H¹ vanishes. Restriction of the integral
+class to inertia is torsion in a torsion-free module, hence
+zero. The finite pushout stays unramified. At w the
 paired rank-one lines give a cup of exponent at least
 m−a−h₀−h₁−c>0. Global reciprocity is impossible.
 

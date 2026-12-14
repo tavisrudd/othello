@@ -54,6 +54,7 @@ See [[file:cold-assembly.org][the independent CLI review and response map]].
 - [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]]
 - [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
 - [[file:adjoint-check.org][Polarized tangent and split descent]]
+- [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
 - [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle and incidence audit]]
 

@@ -1,0 +1,214 @@
+#+title: From a trace algebra to a finite global coordinate · sym5-fano-selmer
+#+date: 2026-12-13
+
+Private algebra for [[file:assembly.org][the direct implication]]. Two propositions
+separate the integral representation from the local scalar.
+All coefficient lengths below are over the complete DVR O with
+uniformizer ϖ, fraction field K and finite residue field κ of
+characteristic 29. Write A_i=O/ϖ^i. All Galois actions and ring
+maps are continuous. Finite test rings are Artinian local
+O-algebras with the specified residue field κ and identity
+on that field.
+
+* A representation over the actual split image
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf9713d34a4
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+Let S be the finite local reduced O-flat image of the split
+spherical operators on the raised lattice. It is complete. Assume
+the characteristic-zero systems r_λ attached to all its eigenpackets
+have a common absolutely irreducible residual representation
+r₀ of degree six over κ, and their traces on the dense set of
+split Frobenius classes lie jointly in S in the untwisted
+normalization. Then the systems descend to a free representation
+r_S over S. For any two free lifts with absolutely irreducible
+common reduction over a local quotient, equality of traces implies
+conjugacy. These statements allow several branches and congruences
+between them.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf861235a38
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+Work first in the product of matrix algebras over finite splitting
+fields, with stable lattices for the finitely many characteristic-zero
+systems. Include all eigenpackets seen by S. Write r(g) for the tuple.
+By continuity, split Chebotarev and closedness of the finite O-module
+S all joint traces are in S. For density, prescribe any element
+of a finite Galois quotient over F in a normal closure over Q.
+It fixes the biquadratic field F, so a corresponding rational
+prime splits there. Choose the place giving the prescribed element.
+Finite omissions make no difference.
+
+Choose g₁,…,g₃₆ so that the residual matrices form a κ-basis
+of M₆(κ), by absolute irreducibility and scalar extension.
+The matrix of traces tr(r(g_i g_j)) has unit determinant in S
+by the perfect matrix trace pairing modulo the maximal ideal.
+Thus these 36 tuples are a basis on every field factor. For
+each g, solve for its coordinates by pairing with the same
+basis. The right hand side has entries tr(r(gg_j)) in S, so
+all coefficients are in S. Applying this also to products
+shows their S-span E is a unital algebra free of rank 36,
+reducing to M₆(κ).
+
+Lift one rank-one idempotent e₀ to e in E. For example iterate
+a↦3a²−2a³ starting with any lift. The defect a²−a is squared
+up to a polynomial factor, and the changes tend to zero.
+The summand Ee is projective, hence free of rank six by
+reduction. Left multiplication E→End_S(Ee) is an isomorphism
+by reduction and Nakayama between free modules of equal rank.
+This constructs r_S. Its rationalizations give the specified
+systems since the basis specializes to a full matrix basis on
+each field factor.
+
+The trace pairing argument also applies directly to two lifts
+over a common local quotient, including quotients with nilpotents.
+The coordinates of every group element and every product agree,
+so the induced matrix-algebra isomorphism respects the two lifts.
+It is inner. The images of the diagonal matrix units split the
+free module into rank-one free modules. Choose a basis vector
+of the first and transport it by the images of e_{i1}.
+Schur permits the conjugating matrix to be normalized modulo the
+maximal ideal when the two residual matrices agree.
+
+In the cohomological convention take V=r_S^c(3). The abstract
+group algebra over S maps onto End_S(V) by the same residual
+basis argument. Its kernel acts trivially on the raised lattice
+A after inverting ϖ by the rational packet calculation. Thus
+it acts trivially already over O by torsion freeness. Matrix
+units identify A=V⊗_S U with U=e₁₁A of trivial multiplicity
+action. No freeness or flatness of U over S is needed.
+
+** Fixed multiplier and sign
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf78398f14d
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+Take χ=ε_ℓ^{-5} on the totally real field for the untwisted
+system, with ε_ℓ the cyclotomic character. Thus χ(c)=−1 for
+complex conjugation c. The residual Sym⁵ H¹ has a perfect
+alternating form J with multiplier χ from the elliptic pairing
+(the symmetric-power denominators are units). For C=r₀(c)
+on its extension before restriction to F, C²=1 and
+C^t J C=−J. A conjugator between χr₀^∨ and r₀^c is
+C J^{-1}. It is symmetric by the preceding identity.
+
+By characteristic-zero polarization on every branch and
+reducedness, the traces of r_S^c and χr_S^∨ coincide. Choose
+their conjugator B lifting the residual one. Applying c twice
+gives BB^{-t} scalar since the group matrices span the full
+algebra. Transposing forces the scalar to square to 1. It
+reduces to +1, so it is +1 over S. In LTXZZ deformation
+Lemma 2.1.3 the condition is BB^{-t}=μ_B χ(c)^{-1}r_S(c²).
+Thus μ_B=−1 and the image of c is (B,−χ(c)) times the
+disconnected generator, giving the required multiplier. This
+persists modulo the tame entry x. Apply the finite tests of
+[[file:adjoint-check.org][the fixed deformation ring]] there.
+
+* Detection proposition
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf655074d9a
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+Let A be as above, B the transported free odd lattice unramified
+at w, and D the inertia-cohomology functor at w. Retain the
+tame shape so D is twisted coinvariants, right exact on the
+modules used here. Write Φ for arithmetic Frobenius at w.
+Assume the following data.
+
+1. An away-stable submodule Y of D(A⊗B) contains the Φ-fixed
+   restriction y of the global class. An O-linear test λ_Y
+   to A_L transforms by the two target characters on Y and
+   has value of valuation a at y.
+2. An odd global operator u₁ of target value ϖ^{h₁} factors
+   as B → B_* → B by surjection v onto its image and inclusion
+   i. There is a global integral projection of B_* onto a
+   free trivial summand B₀. Its complement contributes nothing
+   to the residual-one primary part of D(A⊗B_*).
+3. On that primary part, with projector P, an even split
+   operator u₀ acts with image killed by ϖ^L and is annihilated
+   there by all split character differences t−φ₀(t). It has
+   target value ϖ^{h₀}. Both operators are chosen on the
+   original spaces and preserve Y. They commute, and the
+   split action commutes with P.
+4. For L≥m>a+h₀+h₁ form J in S from ϖ^m and the images of
+   those differences. The specialization of V at S/J has
+   traces of the fixed free target T^D in that quotient.
+   The target is unramified at w.
+
+Then there is a global coefficient map A⊗B→T_m^D whose
+localized boundary has exponent at least r=m−a−h₀−h₁ in
+powers of ϖ. This assertion allows a shorter quotient S/J.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf56d959b84
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+Embed A_L in K/O by ϖ^{-L}. Extend λ_Y to f on D(A⊗B)
+with values in K/O by divisibility over a DVR. No equivariance
+is requested of f. On D(A⊗B_*) use
+\[
+           d\longmapsto f\big(D(1⊗i)u_0Pd\big).
+\]
+Its image lies in (K/O)[ϖ^L], which we identify with A_L
+by the same embedding. Every even character difference is
+killed before evaluation by f. At d=D(1⊗v)y we have Pd=d.
+The argument of f is u₀u₁y in Y. Consequently the value in
+A_L has valuation a+h₀+h₁. This uses neither injectivity of
+D(1⊗i) nor saturation of B_*.
+
+Apply the quotient A_L→A_m now. Its nonzero value has exponent
+r. The functional factors through D((A/JA)⊗B_*) by right
+exactness and the character identities. Since y was Φ-fixed,
+its projection to the complementary odd module was zero
+already before specialization. Thus the image in
+D((A/JA)⊗B₀) has exponent at least r.
+
+The quotient S/J is generated by O since all split generators
+specialize to scalars. Hence S/J=A_j with r≤j≤m, the lower
+bound following from detection. Equality of traces gives
+V/JV ≅ T_j^D by the first proposition. Decompose U/JU over
+the DVR into cyclic modules A_i with i≤j. In these coordinates
+the global coefficient maps are
+\[
+ A⊗B \xrightarrow{1⊗v} A⊗B_*
+ \longrightarrow (A/JA)⊗B₀
+ \longrightarrow T_i^D \xrightarrow{ϖ^{m-i}} T_m^D .
+\]
+The penultimate map uses one coordinate of B₀ and one cyclic
+factor of U/JU. One such pair realizes the maximum exponent
+by additivity of D on finite sums. On unramified modules D
+is just the twist by −1. The last arrow stays injective under
+D and under Φ-invariants. This proves the claim. In particular
+the final global map need not realize the original scalar test.
+
+* Application and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272ef-975c-75aa-97ac-4cf40c0b1267
+:ADDED: [2026-12-13 Sun 22:03]
+:END:
+
+In [[file:assembly.org][the direct proof]] the four inputs come respectively from
+[[file:cone-compatibility.org][the supported cone]] with [[file:filtered-check.org][the tested incidence]], the
+[[file:packet-check.org][fixed odd argument]], the [[file:adjoint-check.org][annihilator on S/(x)]] and the split
+Hecke normalization. If necessary first use the test at L>a
+to establish nonzero raised cohomology, then form S. The
+inequality m>a+h₀+h₁+c gives r>c. No length deficit, odd
+torsion or coefficient different needs to be charged again.
+The apparent freedom of the extended functional disappears
+because it is evaluated on the original submodule. No further
+algebraic mystery under these four inputs.
+
+Partial source read, zero full reads. [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]],
+Lemma 2.1.3, Proposition 2.3.3(2c), Corollary 2.3.7 and the
+coefficient category opening §3, cached lines 221–246,
+413–425, 473–512. SHA-256
+=fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.

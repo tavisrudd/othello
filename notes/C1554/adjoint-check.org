@@ -25,7 +25,9 @@ and unramified outside Σ (LTXZZ deformation 3.1.6–7). Absolute
 irreducibility on $G_F$ gives representability. This uses no
 patching, minimal local conditions or freeness theorem.
 
-For every map from P to a finite-length local O-algebra keep the map
+Use Artinian local O-algebras with the fixed finite residue
+field and local maps inducing its identity (deformation §3).
+For every continuous map from P to such an algebra keep the map
 if, at each coefficient place on F, the underlying finite
 representation is a subquotient of a lattice in a crystalline
 representation with the chosen weights. Put R equal to P modulo
@@ -56,7 +58,8 @@ normalization converting the two split Satake polynomials
 to the untwisted Galois polynomials. Include both choices of
 place over each split prime. Assume the rational identification
 and local compatibility specified in [[file:trace-action.org][trace-action.org]]. The
-split trace lattice gives $r_S$ there by Carayol descent.
+split trace lattice gives $r_S$ by the [[file:coefficient-descent.org][rank-36 trace argument]],
+which also verifies χ(c)=−1 and the symmetric residual pairing.
 At the moving inert place the distinguished tame entry is x.
 The representation over $S/(x)$ is unramified there, since
 the tame action is trivial on the complementary block. Include
@@ -181,7 +184,8 @@ The finite coefficient pushout of [[file:review-passages.org][Passage 2]] needs 
 Galois equivariance. The original full localization and the
 odd transport are unchanged. Thus [[file:coordinate.org][the coordinate]] preserves
 the detected exponent with the same condition
-$m>a+h_0+h_1+b+c$. A shorter raised quotient causes no
+$m>a+h_0+h_1+c$ by using the fixed odd image first.
+A shorter raised quotient causes no
 extra loss.
 
 * Mystery ledger · ej and tt
