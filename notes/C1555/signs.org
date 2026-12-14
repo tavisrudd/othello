@@ -1,0 +1,160 @@
+#+title: C1555 · Choosing a CM field without a parity-forced zero
+#+date: 2026-12-13
+
+For [[file:bridge.org][the moving-prime argument]]. Zero full external reads,
+two partial preprints or articles recorded below. Fable supplied
+the coprime-twist formula in discussion. The derivation and
+field choices here are independent checks. No computation.
+
+* Local signs
+:PROPERTIES:
+:ID: org:01a27226-3c86-7554-a3d9-70d2186eba94
+:ADDED: [2026-12-13 Sun 18:23]
+:END:
+
+Write V for the unitary normalization of the symmetric fifth of
+an elliptic curve over the rationals and M for its conductor.
+For a fundamental discriminant d prime to M let $\chi=\chi_d$.
+Then
+\[
+               w(V\otimes\chi)=w(V)\chi(-1)\chi(M).
+\]
+Use the standard additive character of conductor zero at every
+finite prime. At a prime away from d the unramified twist gives
+the multiplier $\chi(p)^{a_p(V)}$. Indeed the Weil part gives
+the Artin conductor exponent by DMW (ε6′), while the determinant
+on inertia invariants modulo monodromy-kernel invariants adds
+exactly the other conductor term. At a prime dividing d the
+representation V is unramified and has determinant one. Factor
+it into six unramified characters. Their contributions to the
+twisted root number multiply to one by the determinant, leaving
+$w(\chi_p)^6=\chi_p(-1)^3=\chi_p(-1)$ by (ε7). Their product over
+the ramified primes is $\chi_d(-1)$ by the global character law.
+At infinity the original two-dimensional parameter is induced
+from the complex Weil group and unchanged by the sign twist
+(the sign restricts trivially there). Its odd symmetric fifth
+is therefore also unchanged. This proves the formula including
+the case of a ramified quadratic character at two.
+
+* Choose the fields before the coefficient prime
+:PROPERTIES:
+:ID: org:01a27226-3c86-7554-a3d9-70d17cfedbe6
+:ADDED: [2026-12-13 Sun 18:23]
+:END:
+
+Assume w(V)=+1. Let B be the odd radical of the primes to avoid,
+including all odd bad primes and fixed model exceptions, and
+suppose an odd prime P has odd exponent in M. Take B divisible
+by P. In [[file:../C1358/report.org][the integral model, lines 6–16 and 115–126]], a
+prime P outside 2,3,11 dividing $a^2-5b^2$ has multiplicative
+reduction by the unit $c_4$ test. Its exponent in M is five
+by DMW, Proposition 4.1(2), irrespective of the discriminant
+valuation. The family argument supplying such P and the
+distribution of the original sign are separate questions.
+
+1. Let $d_1$ be the squarefree part of $(8B)^2+1$. This lies
+   strictly between consecutive squares before removing the
+   square factor. Thus $d_1>1$, it is one modulo eight and
+   a nonzero square modulo every prime of B.
+2. Choose a residue A modulo 8B equal to one modulo eight and
+   at all odd primes of B except P. At P choose a nonresidue.
+   Take the representative in $(-8B,0)$ and remove its square
+   factor to get $d_2<0$. All prescribed quadratic characters
+   are unchanged.
+
+Both discriminants are fundamental. They need not be coprime
+to each other. Their product character is the primitive quadratic
+character of the third subfield, with conductor still prime to
+M. The characters evaluate to +1 and −1 respectively on M,
+so the two twists and their product all have positive sign.
+The compositum is biquadratic CM with maximal real field
+$\mathbf Q(\sqrt{d_1})$. Each new ramified prime divides
+$d_1d_2$, and $\log|d_1d_2|=O(\log(2B))=O(\log H)$ for the
+model of polynomial height. Add these primes to the exclusions
+in [[file:rigidity.org][the rigidity argument]]. Its local bounds are uniform in
+these fields since the local degrees are bounded by four.
+Discard coefficient primes dividing the discriminants too.
+All indicator and detection arguments over the rationals can
+still precede restriction to this field.
+
+A fixed real quadratic discriminant D also works on fibres
+where $(D,M)=1$ and $\chi_D(M)=+1$, with the same choice of
+$d_2$. If $\chi_D(M)=-1$, varying the imaginary generator alone
+cannot fix the real factor. A square M forces negative sign on
+every coprime imaginary twist for positive-sign V. If only two
+has odd exponent in M, prescribe A equal to five modulo eight
+and one at every odd prime of B instead.
+
+* Choose the fields after the coefficient prime
+:PROPERTIES:
+:ID: org:01a27226-3c86-7554-a3d9-70d05b4bc27d
+:ADDED: [2026-12-13 Sun 18:23]
+:END:
+
+Fix a large good coefficient prime ℓ outside 2B. For independent
+prime discriminants $d_1=p$ and $d_2=-t$, take distinct primes
+\[
+ p\equiv1\pmod{8B},\qquad t\equiv-A\pmod{8B},\qquad
+ p\equiv r,\quad t\equiv s\pmod\ell.
+\]
+Choose r and $-s$ nonsquares mod ℓ, with r and s each of
+multiplicative order above 24. Such choices exist for sufficiently
+large ℓ since the number of elements of bounded order is bounded.
+The progressions are reduced. Infinitely many prime pairs exist
+by the theorem on primes in arithmetic progressions. Both
+generating quadratic fields are inert at ℓ, which splits in the
+third. The compositum has residue degree two at ℓ and remains
+unramified there. At p and t all residue degrees are at most
+two, so the order conditions exclude $q^i=1\bmod\ell$ for
+$i=1,\ldots,6$ and local residue size q. The number of added
+ramification primes is at most two. No bound on their size
+is needed after ℓ has been fixed.
+
+The congruences alone do not exclude Frobenius ratios at the
+new omitted places. With full elliptic image, impose at a
+prime with determinant y (either r or s) a Frobenius conjugate
+to $\mathrm{diag}(x,y/x)$. Exclude
+$(x^2/y)^{if}=y^f$ for $i=\pm1,\ldots,\pm5$ and $f=1,2$.
+Each equation excludes at most $2|i|f$ elements, at most 180
+in total. Since the abelianization of the full image is the
+determinant, the intersection of the ℓ-division field with
+$\mathbf Q(\zeta_{8B\ell})$ is exactly $\mathbf Q(\zeta_\ell)$.
+The chosen conjugacy and congruences agree on it. Chebotarev
+therefore realizes the combined conditions. For this argument
+use the actual good reduction at p and t, without passing to
+an additional torsion extension in the local test.
+
+* Evidence and limits
+:PROPERTIES:
+:ID: org:01a27226-3c86-7554-a3d9-70cff5f9e738
+:ADDED: [2026-12-13 Sun 18:23]
+:END:
+
+- DMW · Neil Dummigan, Phil Martin and Mark Watkins,
+  [[https://doi.org/10.4310/PAMQ.2009.v5.n4.a5][Euler Factors and Local Root Numbers for Symmetric Powers
+  of Elliptic Curves]], depth =partial=. Publisher PDF, 2009.
+  Shared cache =10.4310/PAMQ.2009.v5.n4.a5=, SHA-256
+  =2117e594cb278522034646bcde9eb533139eac3ba08e23d2fc40c6f40f059d13=.
+  Extract lines 1–14, 229–349 and 375–422. Sections 3.2–3.3
+  and Proposition 4.1(2). The twist formula above combines
+  the displayed local identities.
+- Hao Peng, [[https://arxiv.org/abs/2509.18615v1][On the Beilinson–Bloch–Kato conjecture for
+  polarized motives]], depth =partial=, v1 via shared cache
+  =arXiv:2509.18615=, SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+  Extract lines 121–130, 3823–3836 and 4130–4168,
+  Theorem 5.1.8 and setting. This comparison checks the CM
+  field shape only. The full applicability checks are separate.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27226-3c86-7554-a3d9-70ce9e8a7078
+:ADDED: [2026-12-13 Sun 18:23]
+:END:
+
+Two choices avoid needing an effective bound for least primes.
+Before ℓ use small composite representatives and count excluded
+coefficients. After ℓ prescribe residual Frobenius and allow
+large auxiliary primes. All-positive signs remove parity as an
+explanation for a zero. They do not imply nonvanishing of any
+companion factor. The missing rational descent remains open.
