@@ -1,0 +1,47 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1595
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Compare C1594 with C1592 and C1593. Test residual-distance scaling and exact jump optimum; keep separate from release.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27688-df19-7243-aa38-bcda38ec2dca
+:ADDED: [2026-12-14 Mon 14:50]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 14:51]
+  Note: Check both proof routes and extract the static endpoint gap.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1595 — Bound survival when transversal paths may jump on s qubits
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27688-df19-7243-aa38-bcd91c73e72d
+:ADDED: [2026-12-14 Mon 14:50]
+:END:
+
+Compare [[file:../C1594/report.org][neon’s two-factor estimate]] with [[file:../C1592/release.org][transversal-survival]] and [[file:../C1593/geometry.org][the array criterion]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27688-df19-7243-aa38-bcd8c48a15c1
+:ADDED: [2026-12-14 Mon 14:50]
+:END:
+
+Private proof notes here only. Test the distance bound, exact minimax, attainment and endpoint separation. No change to the tagged note.
+
+* TODO Bound survival when transversal paths may jump on s qubits
+:PROPERTIES:
+:ID: org:01a27688-df19-7243-aa38-bcd7526e09ea
+:ADDED: [2026-12-14 Mon 14:50]
+:END:
+
+Test finite sequences of arbitrary length, with each update confined to s qubits. Verify the general argument and the sharp array bound independently.
+
+[[file:distance.org][Comparison, static separation, discrete upper bound and endpoint gap]].

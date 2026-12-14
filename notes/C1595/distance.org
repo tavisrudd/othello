@@ -1,0 +1,81 @@
+#+title: Discrete changes of transversal gates and separation of their polar actions
+#+date: 2026-12-14
+
+* Comparison and disposition
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7de316325df1
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+The [[file:../C1594/report.org][parallel C1594 report]] at 7f170b05f gives results on a different route. Its open verdict describes that route. It neither identifies a counterexample nor tests the [[file:../C1592/release.org][assembled transversal-survival proof]] at 677314951. Theorem A integrates local drift and assumes a bound on action relative to the terminal spectral diameter. Theorem B uses additional local stabilizer and axis hypotheses to identify Pauli sectors. Neither assumption occurs in the released argument. No revision of the tag follows from this comparison.
+
+I checked the algebra of C1594 Lemma 2, including its use of a one-sided insertion, for this extension. Its interpolant is precisely the inclusion–exclusion polynomial of [[file:../../papers/transversal-survival/relations.tex][transversal-survival, Lemma on interpolation]] by equality on integers 0 through k. Neon uses the original count for an encoded input. Completing the local tests gives the prefix metric and permits arbitrary coherent low-energy inputs in the longer-word proof. A bound on spread of squared singular values controls spread of singular values by a square root in general. Relative polar control uses the additional lower bound on survival. I have not certified the separate cluster argument, graph examples or verification script. The two-factor overlap does not require those results.
+
+* Proposition
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7de259806943
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+Take the hypotheses of thm:distance with d sufficiently large depending only on q,w,Δ. Let \(1\le s<d\). Consider arbitrary finite sequences of product unitaries with exact endpoints of projectively distinct logical actions. At each step change factors on a union of whole sites containing at most s physical qubits. Test survival only at the listed vertices, without intermediate recovery. There exists \(c>0\) depending only on the local bounds such that
+\[
+               \min_i\|A(U_i)\|^2\le e^{-c(d-s)}.
+\]
+There is no bound on the number of vertices. For single-qubit sites the optimal scale is exponential in d−s. If s≥d a minimum logical Pauli can be applied in one jump with survival one. For grouped sites a jump counts every qubit of each changed site.
+
+** Static separation of high-survival actions
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7de1b4c8d4fc
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+Use lem:energy, lem:interpolation, lem:words and the r cleanable colours from Section 3 of [[file:../../papers/transversal-survival/transversal_survival.pdf][the note]]. Put \(r=1+q\Delta(w-1)\), \(m=4\cdot 2^r-2\). Write \(L_U\) for the polar factor of \(A(U)\). There exist positive constants a,b such that for survival \(>e^{-ad}\), L exists and
+\[
+     \|A(U)/\|A(U)\|-L_U\|\le e^{-bd}.
+\]
+Indeed choose \(Ca\le\epsilon,\ ma/2<\gamma/2\) for the m-letter estimate. Use the word \(UU^*\) and the polar argument of the note.
+
+For any two such gates U and V' the logical unitary \(F=L_U L_{V'}^*\) has all depth-r cleaned logical commutators within \(e^{-bd}\) of complex scalars, reducing b if necessary. Start with the physical two-letter word \(U(V')^*\). Each commutator intersects supports and replaces length h by \(2h+2\), so depth-r physical words are scalar and have length at most m. Apply lem:words to the *expanded* word, divide each gate letter by the norm of its own compression and telescope the polar replacements. This costs at most \(e^{-\gamma d+mad/2}+m e^{-bd}\) before reducing b. In particular the two-letter product itself need have no appreciable survival.
+
+Let \(\rho(F)=\min_{|z|=1}\|F-zI\|\), \(\tau=2^{-r-2}\). Either \(\rho(F)\ge\tau\) or \(\rho(F)\le e^{-b'd}\) for some \(b'>0\). In the latter argument suppose \(\rho(F)<\tau\). Every descendant at depth \(1\le j\le r\) is within \(2^j\tau\le1/4\) of I by telescoping. Its normalized trace is real and positive since it is a product of two Hermitian involutions. If the children of Y are within δ of scalars they are therefore within 4δ of I, as in the note. Pauli averaging makes Y within 4δ of scalars. Descending r times and replacing the final scalar by its phase proves the dichotomy. If the pair consists of exact gates, the leaves are exactly scalar, so the small alternative entails exact projective equality.
+
+Thus proximity \(<\tau\) on the polar actions is transitive for large d, since two exponentially small distances add to less than τ. This is a static partition of the entire high-survival set. Its classes have exponentially small projective diameter. There is no summation of errors over the sequence.
+
+** A local jump cannot change the class
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7de07d00cf00
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+Set \(t=d-s\). Suppose all vertices have survival \(>e^{-ct}\), with \(0<c\le a\) to be chosen. For neighbouring products U and \(U'=OU\), let \(k=\lfloor(t-1)/(qw)\rfloor\). For t large each term of \(U^*b_k(H)OU\) has weight \(\le qwk+s<d\), so its compression is scalar. Consequently
+\[
+ \operatorname{dist}(A(U)^* A(U'),\mathbb C I)
+ \le \|V^*U^*(\Pi-b_k(H))OUV\|
+ \le 2^{-k/2}\exp(K\ell Cct/2).
+\]
+Here V denotes the encoder. Take the adjoint of the left part \(V^*U^*(\Pi-b_k(H))\), then use lem:interpolation with \(X=U\) and energy threshold zero on the input. The vector \(OUVx\) needs no low-energy estimate. This is the mixed overlap of C1594 Lemma 2.
+
+Divide by both compression norms at cost at most \(e^{ct}\) and replace the normalized factors by polars at cost \(2e^{-bd}\). Choose \(c(1+K\ell C/2)<\log(2)/(4qw)\). For \(t\ge t_0\) sufficiently large this puts the projective distance below τ, since replacing a scalar approximant to a unitary by its phase costs at most twice the error.
+
+The finitely many smaller t require no interpolation. The compression of \(U^*U'\) is scalar. Its difference from \(A(U)^*A(U')\) is \(V^*U^*(I-\Pi)U'V\), bounded by the product of the two worst-input leakage amplitudes. Each squared amplitude is at most \(1-e^{-ct_0}(1-e^{-bd})^2\) by the polar estimate. After division and polar replacement the scalar distance is at most
+\(e^{ct_0}-(1-e^{-bd})^2+2e^{-bd}\).
+Decrease c and increase the distance threshold so twice this is below τ. The earlier large-t bound remains valid. All neighbours are in one class and transitivity contradicts the exact endpoint distinction.
+
+** Lower construction
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7ddfc1f39708
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+On a minimum logical string reserve s factors. Rotate the other d−s one by one to angle π/4, change all s reserved factors from I to their Pauli times i in one jump, and finish the rotations one by one to π/2. Before the jump only the empty term survives, afterwards only the full term. Each side has minimum survival \(2^{-(d-s)}\). This also explains why the residual distance, rather than d, matters when a test can miss many rotations.
+
+* Exact endpoint gap (C1594 mystery 4)
+:PROPERTIES:
+:ID: org:01a2768b-733d-7305-89f6-7dde700b4b95
+:ADDED: [2026-12-14 Mon 14:53]
+:END:
+For any qubit stabilizer code with a partition into r≥2 cleanable colours and an exact product over the sites with nonscalar logical action L, the complex spectral diameter obeys
+\[
+            \operatorname{diam}\operatorname{spec}(L)
+                     \ge 2\sin(\pi/2^{r-1}).
+\]
+At every nonscalar logical parent choose a Pauli giving a nonidentity commutator and clean its representative off the next colour. Every depth-r word is physically I, since on each site some commutator has an identity Pauli factor. The first scalar in this chain is therefore −I at a depth \(j\le r-1\), by Hermiticity of the Paulis. For r=2 this says L anticommutes with some Pauli, so its spectrum contains an antipodal pair.
+
+For r≥3, a strictly smaller diameter would put the spectrum in an arc of length \(\theta<2\pi/2^{r-1}\le\pi/2\). Indeed choose one eigenvalue as origin. All angles have absolute value below this bound, and the two extremes are separated by less than π, so their separation also satisfies the bound. Rephase to center the arc. The largest absolute eigenangle equals the maximum real spherical angle between a unit vector and its image, by taking real parts of the inner product in an eigenbasis. This angle is subadditive under products and invariant under inverse and conjugation. Every commutator at depth j thus has largest absolute eigenangle at most \(2^j\theta/2<\pi\), impossible for −I.
+
+For one-qubit products with d≥2 use \(r=1+\Delta(w-1)\) colours, allowing empty colours. For d≥3 one can instead use \(r=\lfloor\Delta(w-1)/2\rfloor+1\), enlarged to two if needed. Minimize the number of monochromatic edges in the site interaction graph over r colours. A vertex with two same-colour neighbours could move to a colour with at most one neighbour, since the degree is less than 2r. Hence monochromatic components have size at most two. They are correctable together by the same separated-component argument. This bound is a direct consequence of the exact commutator method, with no priority claim.
