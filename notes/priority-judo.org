@@ -60,7 +60,7 @@ constraint or opens a route the old proof could not take. Specify which.
   pushing one puncture supplies level four while requiring deletion of
   either of two punctures loses it. The test is whether the proof can
   recover the star case without assuming the one-point theorem.
-  This is a private proof target.
+  See the [[file:C1578/2026-12-14-graph.org][private proof]] for the reduction and the odd-cycle test.
 - *Use the prior theorem as a tool.* [[file:C1524/index.org][C1524]] starts from the sharp spectrum
   credited in [[file:C1523/index.org][C1523]]. It asks what a fitting algorithm can now do with
   marginal evaluations and a fixed step. The contribution to check is

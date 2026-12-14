@@ -1,0 +1,243 @@
+#+title: Which pure braid meridians force a congruence subgroup?
+#+date: 2026-12-14
+
+* Statement and inputs
+:PROPERTIES:
+:ID: org:01a275e6-ea13-74c0-8f38-868cd9d84a32
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+Private derivation for [[file:index.org][C1578]]. Source pins and claim ledger in
+[[file:audit.org][the audit]]. Sol checked the obstruction and contributed the level
+sixteen calculation for one edge and the positive commutator bound.
+A separate directed check passed the graph proof conditional on the cited
+inputs. External review remains open. All groups below are discrete.
+
+Use Brendle–Margalit's integral Burau representation at −1 for n≥5,
+with n=2g+1 or 2g+2. In odd degree take the unimodular symplectic
+lattice L of rank 2g and R=L. In even degree take L of rank 2g+2,
+fix the primitive vector e, and set R=e^⊥. Use the full lattice L to
+test matrices, including in even degree. Write Γ[m] for the principal
+level m subgroup in Sp(L), fixing e in even degree. Use their §2.2,
+Theorems 3.3 and 5.2, independently of Theorem 5.1.
+
+- Pure braids map onto Γ[2]. A meridian of pair ij acts up to inversion
+  by \(T_v^2\), with \(T_v x=x+\langle x,v\rangle v\). The arc lift v
+  reduces to \(e_i+e_j\) in \(V=R/2R\), the even vectors on n letters.
+  Indeed the projection of its displaced lift circles the two endpoints.
+  Adjacent arc lifts pair to ±1 and disjoint consecutive-chain arcs
+  pair to zero. Thus v has a partner s in R pairing to 1, including
+  for an arbitrary arc by transport. The pairing mod two is dot product
+  on the chain basis. In even degree keep the radical.
+- For m≥2 the \(T_w^m\) for primitive w in R generate Γ[m].
+  In particular the layer Γ[2^j]/Γ[2^{j+1}] for j≥1 identifies via
+  \((G-I)/2^j\) and the ambient form with symmetric matrices on V
+  (symmetric tensors inside \(V\otimes V\)). Rank-one squares span,
+  since every nonzero class has a primitive lift. Write \(D=r(r+1)/2\),
+  \(r=n-1\), for its dimension.
+
+For a nonempty simple graph A on these n vertices let N be the image
+of the normal closure in the pure braid group of the indicated pair
+meridians. Put b=number of edges, W=span of their vectors, t=dim W
+(so t=n minus the number of components, counting isolated vertices).
+Put \(\epsilon=1\) if A is bipartite and 0 otherwise.
+
+** Graph theorem
+:PROPERTIES:
+:ID: org:01a275e6-ea13-74c0-8f38-868ba85099e7
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+N contains Γ[16]. Its successive dimensions, always intersecting N
+with the indicated level before reducing, are
+
+| level | dimension |
+| 2 | b |
+| 4 | \(t+\binom r2-\binom{r-t}2\) |
+| 8 | \(D-\epsilon(r-t)\) |
+
+Consequently the index in Γ[2] is two to the sum of the three
+codimensions. The least principal level is 2 for the complete graph,
+4 for other connected graphs, 8 for disconnected graphs with an odd
+cycle and 16 for disconnected bipartite graphs. To see minimality
+among all integers, containment at m and 16 implies containment at
+gcd(m,16) by powers of each transvection. Odd m is impossible mod two.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a275e6-ea13-74c0-8f38-868a818dbbfc
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+** Obtain an integral starting level without the point-pushing theorem
+:PROPERTIES:
+:ID: org:01a275e6-ea13-74c0-8f38-868964f8658c
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+Write \(Q_v(x)=\langle x,v\rangle v\) and
+\(E(v,z)=Q_{v+z}-Q_v-Q_z\). If u,z are orthogonal,
+\(I+aE(u,z)=T_{u+z}^a T_u^{-a}T_z^{-a}\).
+For an edge lift v choose s as above, and split
+\(R=P\oplus U\) with P the hyperbolic plane on v,s and U its
+orthogonal complement in R. U still contains a hyperbolic plane
+since g≥2 (in even degree work modulo the radical and lift).
+
+For z in U the shears \(I\pm2E(s,z)\) send v to \(v\pm2z\).
+By normality in Γ[2], N contains their conjugates of \(T_v^2\).
+The directions v and z are orthogonal, hence
+\[
+ T_{v+2z}^2 T_{v-2z}^2 T_v^{-4}=T_z^{16}.
+\]
+Starting instead with a hyperbolic pair in U and exponent 16 gives
+\(T_p^{128}\in N\) for every p in P. We also have \(T_{v+2z}^2\)
+and \(T_{s+2z}^{128}\), but need mixed terms at a uniform level.
+For p=v, subtract the pure powers in \(T_{v+2z}^2\) after raising
+to the fourth power to obtain \(I+16E(v,z)\). For p=s use
+\(T_{s+2z}^{128}\), obtained by conjugating \(T_s^{128}\) via a
+shear using its dual, and subtract pure powers to obtain
+\(I+256E(s,z)\). Thus N contains \(I+256E(p,z)\) for all p in P
+by taking powers and multiplying modulo the central term, a multiple
+of \(256^2 Q_z\) absorbed by \(T_z^{16}\). Hence every
+\(T_{p+z}^{256}\) lies in N. Theorem 5.2 gives Γ[256].
+
+** Descend to sixteen
+:PROPERTIES:
+:ID: org:01a275e6-ea13-74c0-8f38-8688b73a8a5f
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+For any w in R one can move v to \(v\pm2w\bmod16\) by Γ[2].
+Correct one bit at a time at j=1,2,3 by products of \(T_z^{2^j}\).
+The available increments are the classes z pairing oddly with v.
+They span V since they form a nonempty affine hyperplane missing 0.
+Divisibility in R agrees with that in L by primitivity of R.
+The resulting conjugate squares agree with the desired ones mod 32.
+Now expand
+\[
+ T_{v+2w}^2 T_{v-2w}^2 T_v^{-4}
+  \equiv I+16 Q_w+16\langle v,w\rangle Q_v\pmod {32}.
+\]
+Indeed the pairing of the two shifted directions is ±4 times that
+of v,w. After the linear terms are added, multiplication by the last
+factor kills \(4Q_v\). Cancel the remaining v term by \(T_v^{16}\).
+This fills the layer at 16. Squaring an element beginning at a level
+divisible by 4 copies its leading coefficient into the next layer.
+Together with Γ[256] this proves the discrete containment.
+
+** First and second layers
+:PROPERTIES:
+:ID: org:01a275e6-ea12-701d-9ed8-9e8818f063c7
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+In the basis \(e_i+e_n\), i<n, the squares of all pair vectors are
+independent. Each edge away from n owns its off-diagonal entry, and
+the remaining edges own the diagonal. This proves the first row.
+
+Every word is a product of \(I+2a_iQ_{v_i+2z_i}\), with signed exponents
+and v_i the chosen lift of the corresponding edge. If it is identity
+mod 4, the total exponent on each edge is even. Mod 8 the layer at 4
+therefore lies in the span of the edge squares and \(E(W,V)\).
+Indeed cross products come from \(W\otimes W\), and their sum is
+symmetric. Conversely edge fourth powers and
+\(h_v(z)=T_{v+2z}^2T_v^{-2}\) attain these generators in this layer,
+using the bit correction above whenever working modulo a finite power.
+In a basis adapted to W this consists of t diagonal directions and
+all off-diagonal pairs touching W, proving row two.
+
+** Third layer and the odd cycle
+:PROPERTIES:
+:ID: org:01a275e6-ea12-701d-9ed8-9e87df4c944e
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+The edge eighth powers supply diagonals in W. All alternating tensors
+occur, because modulo 16
+\[
+ h_v(z)=I+4E(v,z)+8(Q_z\pm\langle v,z\rangle Q_v),\qquad
+ h_v(z)h_v(u)h_v(z+u)^{-1}=I+8E(z,u).
+\]
+Here and below the notation h refers to representatives in N modulo
+16. If the graph contains an odd cycle, multiply \(h_v(z)\) for its
+edges. Their residual sum is zero, so the word starts at 8. On any y
+annihilating W modulo two, the quadratic evaluation of that layer is
+\(\langle y,z\rangle^2\bmod2\). The term from the even sum of the
+v's is alternating after division. Varying z fills V/W.
+
+Conversely consider a word as above starting at 8. Reducing the
+second-layer equation into \(W\otimes(V/W)\) gives
+\(\sum_i a_i v_i\otimes \bar z_i=0\).
+Here one projects the second leg only, killing all unshifted terms.
+For a bipartite graph a coloring gives a linear functional on V
+equal to 1 on every edge. Thus \(\sum_i a_i z_i\in W\bmod2\).
+Choose an integral y in L pairing evenly with every v_i. Then
+\[
+ \langle (G-I)y,y\rangle\equiv
+ -8\sum_i a_i(\langle y,v_i\rangle/2+\langle y,z_i\rangle)^2
+ \equiv 0\pmod {16}.
+\]
+Cross terms vanish since both end pairings are even. Each fixed
+edge has even exponent sum. The remaining terms vanish by the coloring
+constraint. Such y realize all functionals on V/W by the ambient
+unimodular pairing. This excludes exactly the r−t remaining diagonals.
+This argument also explains why quotienting out the even radical would
+give an incorrect count.
+
+* Consequences for intersecting point pushes
+:PROPERTIES:
+:ID: org:01a275e6-ea12-701d-9ed8-9e860ddeb2ce
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+Write \(P_i=\ker(PB_n\to PB_{n-1})\) for deletion of i. Forgetting
+one point is a locally trivial configuration fibration (move the
+remaining points in disjoint discs). Its base is aspherical by induction
+from the punctured-disc fibres. Hence \(P_i\) is the free group on
+meridians of the other points. Its image is the star case, since the
+kernel is normal. This recovers both parts of the corrected Theorem 5.1
+for k=1, with quotient rank n−1.
+
+On \(P_1\) deletion of 2 fills the puncture 2. Its kernel is normally
+generated there by the meridian 12. The intersection is normal in
+the pure group too, so \(P_1\cap P_2\) is precisely the one-edge
+normal closure. Its dimensions are \(1,r,D-r+1\), least level 16,
+index \(2^{2D-2}\) in Γ[2]. Its intersection with Γ[4] has index
+\(2^{D-1}\) there. Thus every k≥2 misses Γ[4], even Γ[8].
+
+A short separate obstruction needs only the meridian description.
+Take y pairing evenly with v. Every conjugate square moves y modulo
+8 by a multiple of 4v. This persists under products. An allowed w
+independent of v modulo two and y pairing oddly with w give a fourth
+power violating the restriction.
+
+For a lower inclusion let w in R be primitive. Choose a hyperbolic
+pair u,z in R perpendicular to w, using the complementary plane to
+the primitive part of its projection in a symplectic summand of R
+(or any plane for zero projection). Direct multiplication gives
+\[
+ [I+aE(w,u),I+bE(w,z)]=T_w^{\pm2ab}.
+\]
+The two factors lie at levels a,b. Theorem 5.2 yields
+\([\Gamma[a],\Gamma[b]]\supseteq\Gamma[2ab]\) for a,b≥2.
+Lift each input to the respective subgroup before taking commutators.
+Normality puts the commutator in the intersection. Starting at k=2
+gives \(\Gamma[2^{3k-2}]\subseteq\rho(\bigcap_{i=1}^k P_i)\)
+for all 2≤k≤n. In particular these images have finite index in Γ[2].
+For k=2 they are not subgroups of Γ[4].
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275e6-ea12-701d-9ed8-9e853d035bba
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+- Settled by tt and pj. The sharp loss comes from the incidence span
+  and a coloring. Even a disconnected graph can fill the third layer
+  if one component has an odd cycle. A triangle plus isolated vertices
+  and a three-edge tree plus isolated vertices separate these mechanisms.
+- Settled by ej2. A coarse integral starting level avoids assuming the
+  one-point result or passing from density to integral equality.
+- Open. Sharp levels for k≥3 require more than the single-edge reduction.
+  No assertion for n=3,4. Check the graph argument independently before
+  releasing it or sending [[file:../C1579/index.org][the proposed correspondence]].

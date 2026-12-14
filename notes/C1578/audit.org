@@ -1,0 +1,116 @@
+#+title: C1578 · Intersecting point pushes · source and claim ledger
+#+date: 2026-12-14
+
+* Coverage and source pins
+:PROPERTIES:
+:ID: org:01a275e6-ea24-7108-a788-42a501e7a735
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+Two complete author-hosted versions of one correction, one partial
+paper. PDF via shared litcache and its Poppler text. No assumption
+that the typeset correction is identical. MathSciNet NOT COVERED
+(institutional access). No Scholar or full-text forward closure.
+No access claim about later private work.
+
+- B. Brendle–Margalit, The level four braid group. Read depth: partial.
+  Cache arXiv:1410.7416v3 (21 April 2021), SHA-256
+  dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f.
+  Abstract, §2.2 final identification, §3 transvections and Theorem 3.3
+  statement with proof opening, §5 definitions, Theorems 5.1–2,
+  proof of 5.1 (odd construction and mod-four argument, even reduction
+  and g=1 paragraph), appended erratum pp. 1–2 on containment and
+  quotient. The revised Theorem 5.1 has k=1 only.
+- M. Same authors, Corrigendum to The level four braid group.
+  Read depth: full text, pp. 1–2 including references. Author PDF
+  https://margalit.droppages.net/papers/bncong_corrigendum.pdf
+  cached under 10.1515/crelle-2023-0093, SHA-256
+  ca5ca1bd65e1ede8f86ae843291639cf71a0644102ab6ebe0ac8c4912a20e185.
+- G. Same authors, Erratum to The level four braid group.
+  Read depth: full text, pp. 1–2 including references. Author PDF
+  https://www.maths.gla.ac.uk/~tbrendle/papers/bncong_erratum.pdf
+  cache Brendle-Margalit-erratum-Glasgow, SHA-256
+  45835c84f2c0f081ca5e7efd42573c7abd34c030367e5c9dc483dee711157364.
+- Journal identifiers below, read depth: abstract/metadata only via
+  title and citation metadata. M and G state an expectation about
+  infinite index. That is distinct from a theorem. Both also print
+  rank 2g for k=1 in the last quotient discussion, whereas B Theorem
+  5.1(2) gives 2g+1 for even n. Check version before raising that point.
+
+* Claim, proof and novelty ledger
+:PROPERTIES:
+:ID: org:01a275e6-ea24-7108-a788-42a4b1b5257d
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+All comparisons below are mine. See [[file:2026-12-14-graph.org][the proof]].
+
+| ID | Claim | Evidence and credit | Comparison |
+| B1 | Star gives level four, quotient rank n−1 | B Theorem 5.1 and graph specialization | Prior, both parities. Do not claim the star. |
+| B2 | Two deletions give least level 16, finite index, and exclude level four for every k≥2 | One-edge case and nested intersections | M and G pose containment explicitly and expect failure. No solution identified in the bounded screen below. Priority open. |
+| B3 | Explicit principal subgroup for all k and n≥5 | Commutator of shears, B Theorem 5.2 | Opposite to the infinite-index expectation in M and G. No assessment of earlier general commutator bounds. |
+| B4 | Three layers for arbitrary meridian graphs | Integral starting level, polarization and odd-cycle test | Private generalization. A classification search on normal closures in symplectic groups is still needed. |
+
+There is no public paper, README, abstract, snapshot entry, or summary
+for this candidate to correct. [[file:../C1579/index.org][Author follow-up]] belongs to Tavis.
+
+* Citation graphs
+:PROPERTIES:
+:ID: org:01a275e6-ea24-7108-a788-42a3657b7104
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+14 December 2026. Pinned seeds D = 10.1515/crelle-2015-0032 and
+10.1515/crelle-2023-0093 respectively. Exact GET templates, with D
+and W substituted literally, no title resolution.
+
+#+begin_example
+https://api.openalex.org/works/https://doi.org/D
+https://api.openalex.org/works?filter=cites:W&per_page=200&select=id,title,doi
+https://api.crossref.org/works/D
+https://api.semanticscholar.org/graph/v1/paper/DOI:D?fields=title,citationCount,citations.title,citations.externalIds
+#+end_example
+
+| D suffix | W | OpenAlex cited_by_count / returned | Crossref is-referenced-by-count | Semantic Scholar citationCount / returned |
+| 2015-0032 | W1560709002 | 28 / 24 | 17 | 28 / 28 |
+| 2023-0093 | W4390483411 | 0 / 0 | 0 | 0 / 0 |
+
+Only a resolved work with numeric count qualified, lists required a
+results or citations array. Crossref supplied counts only. OpenAlex's
+original-work list had meta.count 24 despite the seed count of 28.
+Semantic Scholar IDs 26f6f532ad5bf176f0b24914d813fe518d802c64 and
+fe0f13c348b325d0371bf1f26a205a17202ed1da. Screened the 28 Semantic
+Scholar titles with lowercase substring test any of
+=push, brunn, erratum, burau, level four, level 4= (four hits)
+and the 24 OpenAlex titles by inspection for a claim about intersecting
+point pushes, Brunnian symplectic image or correction. Only the
+correction was promoted. Titles cannot exclude a buried result.
+
+zbMATH Open document/_search, search_string values =ti:"level four braid group"=
+and =ti:"Brunnian" & ti:"braid"= (2 and 1 records). Lowercase title
+contains any of =level four, congruence, burau, symplectic=. Used to
+locate the two DOI records. J28 below returned explicit empty results.
+
+* Keyword sets
+:PROPERTIES:
+:ID: org:01a275e6-ea24-7108-a788-42a2d1ccf96e
+:ADDED: [2026-12-14 Mon 11:53]
+:END:
+
+Web search, 2026-12-14. Counts are returned entries and filter hits,
+including duplicates. Applied to title, URL and returned text together.
+Case-insensitive expression, verbatim
+#+begin_example
+brunnian|point[ -]?push|theorem 5\.1|corrigendum|erratum|1410\.7416
+#+end_example
+A hit is a lead only. Individual reads are listed separately.
+
+- J23 (28, 13) Brunnian braid group image symplectic representation Brendle Margalit erratum 2026 Yelton K n k level four congruence subgroups
+- J24 (18, 17) "point pushing" symplectic braid groups intersection "Brunnian" image Sp Burau -1 Brendle Margalit correction 2025 2026
+- J25 (18, 13) "Brunnian" "Burau" finite index Venkataramana hyperelliptic groups 2026 integral
+- J26 (11, 8) "The level four braid group" "corrigendum" question image k≥2 Burau resolved counterexample Brendle Margalit Margulis finite index 2026
+- J27 (18, 18) symplectic representation "Brunnian" braids congruence level four 2026 -faithful intersection point-pushing Margalit Yelton arxiv
+- J28 (0, 0) site:arxiv.org "Brunnian" "level four" braid group Margalit congruence property image point pushing Brendle theorem 5.1
+- J29 (9, 1) site:arxiv.org braid group integral Burau representation symplectic congruence point pushing 2026 Margalit Stylianakis contains 4 image braid subgroup
+- J30 (18, 16) "Brunnian" "symplectic representation" braid group point-pushing subgroups finite index Brendle Margalit question solution image 2026
+- J31 (18, 0) symplectic group "normal closure" transvections level 2 subgroup graph pure braid monodromy symplectic congruence 2-adic transvection squares graph Yelton

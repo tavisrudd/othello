@@ -528,3 +528,10 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator.** Compare the column construction for irreducible and multiplicity-free reducible reductions in a single congruence of higher-rank systems. Check where the local stable-subquotient assertion ceases to follow.
 **Evidence.** REASONED for the trace construction under absolute irreducibility. No assessment of the separate Hilbert modular forms application or later literature.
 **Status.** Open lead.
+
+### 2026-12-14 — Intersect before or after taking the braid image?
+
+**Provenance.** C1573, checking the pure braid comparison in arXiv:1410.7416v3, appended erratum pp. 1–2.
+**Was I looking for this?** No. The question concerned monodromy on overlapping sets of marks.
+**Observed.** The authors identify the gap between intersections of images and images of intersections. Deleting two strands suggests testing a single meridian's normal closure at the next layer.
+**Evidence.** Reasoned. **Status.** Graduated -> C1578, notes/C1578/2026-12-14-graph.org.
