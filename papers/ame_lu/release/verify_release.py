@@ -122,8 +122,8 @@ def create_manifest() -> dict[str, object]:
     formal = [record(REPO_ROOT / path, path) for path in formal_paths()]
     return {
         "schema": "ame-lu-release-manifest-v1",
-        "release": "ame-lu-2026-08-03",
-        "date": "2026-08-03",
+        "release": "ame-lu-2026-12-14",
+        "date": "2026-12-14",
         "title": (
             "Robust Local-Unitary Rigidity of Stabilizer AME States"
         ),

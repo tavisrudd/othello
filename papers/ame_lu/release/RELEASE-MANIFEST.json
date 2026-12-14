@@ -1,7 +1,7 @@
 {
   "schema": "ame-lu-release-manifest-v1",
-  "release": "ame-lu-2026-08-03",
-  "date": "2026-08-03",
+  "release": "ame-lu-2026-12-14",
+  "date": "2026-12-14",
   "title": "Robust Local-Unitary Rigidity of Stabilizer AME States",
   "public_export": {
     "artifacts": [
@@ -11,24 +11,24 @@
         "sha256": "a240f0c0f8426c27f4f5f31f3887a464fa0c5af3a5784ed5c332934ef69e9d53"
       },
       {
-        "bytes": 362804,
+        "bytes": 403299,
         "path": "ame-lu.pdf",
-        "sha256": "53ae2075b9ed1f683725e181574769ee48eaa0463fea7fbb23072a7c9c66f0cd"
+        "sha256": "a56e7e07bed5f3ffebc2ea3cdddcd2eaaeaf4684126699d827fa016b42b44642"
       },
       {
-        "bytes": 2650,
+        "bytes": 2682,
         "path": "figures/01-operator-holonomy.tex",
-        "sha256": "0770e1fde7eeb81495a239e79dc8b2a310ce291fbe1e5166c6fcce7ef8635f49"
+        "sha256": "3179a5cff343d9bcb3c43196ada786fbb9fdd3db1137d4448387a7db7aab79fc"
       },
       {
-        "bytes": 1805,
+        "bytes": 1883,
         "path": "figures/02-axis-recovery.tex",
-        "sha256": "4f092394e22d1b4df56b7580d4ff32a76f32524d51f7e89f12072b1b8a42d755"
+        "sha256": "ce2383318854e09df732afe647668d13d1d12cee1e2f43b6cb5ce8b2ce6cb844"
       },
       {
-        "bytes": 2617,
+        "bytes": 2186,
         "path": "figures/04-defect-landscape.tex",
-        "sha256": "ae202ff5103c2208d915e0c065026433b6a97454d97397a66039de6e7dfa3e1f"
+        "sha256": "559abd888d4469c2bb9e4bc8623f977d1714ab4ac95967c47d075589d52baba8"
       },
       {
         "bytes": 186,
@@ -36,24 +36,24 @@
         "sha256": "187e03eb0106383ebcd2aebcd0c728bb0a265591ca1ceffda277c90302044723"
       },
       {
-        "bytes": 5458,
+        "bytes": 4671,
         "path": "main.tex",
-        "sha256": "7f7011e37471a369e9095bcb74d901a96321a7ce4a2daa8a34c7a3d0bbd35fd6"
+        "sha256": "5004ef54ca152771f6597b7a98ed7447aff1bf819bf36ee625b8977fa9d1f501"
       },
       {
-        "bytes": 31933,
+        "bytes": 32329,
         "path": "refs.bib",
-        "sha256": "41d0036708fd4ca686ef6451681f9de35d1ceabe5fe80b332ea67462f5b773c7"
+        "sha256": "3ab041080673a16ff937f091a7eb98c42ca494e7c509addc62781c72704ff307"
       },
       {
         "bytes": 9029,
         "path": "release/verify_release.py",
-        "sha256": "a9aa8eafaa736ec687771338e4b9134d6a54ff24b50eae07469c9c4b2c6a1781"
+        "sha256": "cdca5d049d73ed62eb96e7f777410cfbe83d9aca69c6f0a745e0104df68ea7a7"
       },
       {
-        "bytes": 20361,
+        "bytes": 16951,
         "path": "sections/01-introduction.tex",
-        "sha256": "00d254c7735ca631cd420c49842eb70544c9e99c96f8c9ee7e0ba9deb63cb084"
+        "sha256": "95e4907fede7184e87dc22cf8a4acde76d986b9671dd5d43d29a80c0d7fdc997"
       },
       {
         "bytes": 3682,
@@ -61,9 +61,9 @@
         "sha256": "3269f501922c555009d18110d7b6d760cf6b57fd1d27417fe53189c8d5521c86"
       },
       {
-        "bytes": 41414,
+        "bytes": 41868,
         "path": "sections/03-exact-rigidity-atlas.tex",
-        "sha256": "f74218b139c9b4558570b6c32a1a85fb850dfd76299a0a42a1ed65a356963228"
+        "sha256": "6e21bdf7e8a10542212acd0094faf84967931b79a5b13c7c432a1fd8b222fd08"
       },
       {
         "bytes": 5640,
@@ -76,29 +76,44 @@
         "sha256": "2c118026c6c08876936e822c937ef39364515e6e7faf3d91caf4faff57b96b07"
       },
       {
-        "bytes": 10864,
+        "bytes": 11125,
         "path": "sections/04-prime-endomorphism-algebra.tex",
-        "sha256": "b0f4bc5e3b4f8a8890a7e84959c5969c51e8f3836c4da816e1851715784132f1"
+        "sha256": "e8da315b0e164c56449d4aa328dece3af8167f0b499271418398d48b2d84cb9d"
       },
       {
-        "bytes": 38499,
+        "bytes": 37857,
         "path": "sections/05-quantitative-rounding.tex",
-        "sha256": "f7440f98d778202a5f96c4f01355884931610b989638d6bbc0cfebf3096f2ae0"
+        "sha256": "4034b9822e6262aa8f1aaf7f9e9ad59f9cff361df76fe89f5a2c0b6df1b313ad"
       },
       {
-        "bytes": 2682,
+        "bytes": 13181,
+        "path": "sections/05b-uniform.tex",
+        "sha256": "d7216590408c0ee32fdfc68334e8c336e78246909eca60db71d75afa28a34fec"
+      },
+      {
+        "bytes": 5305,
+        "path": "sections/05c-operational.tex",
+        "sha256": "9a9e920c010ef843683027ef9e59b453d653ae258803beb9032fdd7185083ebe"
+      },
+      {
+        "bytes": 9920,
+        "path": "sections/06-paths.tex",
+        "sha256": "24f6aa901c9bd8c9087e0b0dfbc0a64427f3f88bf40771ea80de8d35400c2977"
+      },
+      {
+        "bytes": 1116,
         "path": "sections/07-conclusion.tex",
-        "sha256": "8a94d569ae0dd4e887057e8a4b20959eec2c3b30b2c7a19075decee4a19a8338"
+        "sha256": "09fe855deb0e23bf668254bc47daa642fe009fb855c84383aae799842672f41b"
       },
       {
-        "bytes": 5031,
+        "bytes": 5100,
         "path": "sections/08-verification-boundary.tex",
-        "sha256": "afd195c988c0ab11bf44ac0fe47c64a5a719a92c2755d0d90f60cbcae95064c7"
+        "sha256": "a7aea80c74cc893f06bcc8119f20e76ec2483b8a7f99481e9ef800bd45a2db0a"
       },
       {
-        "bytes": 11843,
+        "bytes": 11870,
         "path": "sections/A-secondary-quantitative.tex",
-        "sha256": "0ed86b2ef8f3519da65b39d5ddf3a020e31591c917fdda91c72d9fd77005eb7b"
+        "sha256": "4c436d53ceafd34841dfa9327c785a46e127ba593ccaccb573f69c6a1d08aa0d"
       },
       {
         "bytes": 2850,
@@ -146,7 +161,7 @@
         "sha256": "463b2b3e9e674f69c5449ade4f0d3fc99a42c1a39ba9760fbb71ad7a78c881ce"
       }
     ],
-    "tree_sha256": "6d4b4f3b72fc2e08cc8fd6d9e8d926b26573284369a11292dea2a701be38b937"
+    "tree_sha256": "c3266ad991c017cee7f81c34ffe7f18b5e67bb898e918aa8b37024193487e1ac"
   },
   "formal_companion": {
     "artifacts": [

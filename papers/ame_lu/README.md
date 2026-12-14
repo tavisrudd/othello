@@ -8,72 +8,77 @@
 
 Tavis Rudd · December 2026
 
-An absolutely maximally entangled state, or AME state, is maximally mixed on
-every subset containing at most half its parties. Such states are perfect
-tensors: any balanced cut identifies one half with the other by a unitary.
+Can two inequivalent stabilizer perfect tensors become arbitrarily close
+under independent changes of local basis? We prove a uniform gap. Let ψ, φ
+be additive stabilizer AME(2m,q) states, where m ≥ 2 and q is a prime power.
+If a product unitary takes ψ within vector distance ε ≤ 1/4 of the ray of φ,
+a product Clifford takes it there exactly. The sum of squared local errors
+in phase-optimized normalized Hilbert–Schmidt distance is at most 4ε²/3. In
+particular, every exact conversion is factorwise Clifford. The proof
+recovers the local Weyl axes from paired stabilizer supports and uses
+balanced cuts to recover their phases.
 
-For additive stabilizer `AME(2m,q)` states, with `q=p^e` and `m≥2`, the paper
-asks how much freedom remains in a product change of basis. It proves two
-rigidity results: an exact conversion has Clifford factors, and a sufficiently
-accurate product symmetry is close to an exact symmetry with a controlled
-collective residual.
+For encoders this gives a worst-case conversion bound from average leakage
+alone. We also prove a converse constraint on continuous paths for any
+encoder with an AME(2m,q) Choi state, without assuming a stabilizer. Between
+exact physical product gates distinct up to phase, every continuous product
+path has average leakage at least 1/4 somewhere, with a lower bound tending
+to one exponentially in m.
 
-The local Clifford action is `Sp(2e,F_p)`. No `F_q`-linearity assumption is
-made, and the result concerns the factors of the supplied unitary itself.
+## Correcting a proposed conversion
 
-## The two rigidity results
+An absolutely maximally entangled (AME) state has maximally mixed
+reductions on every set containing at most half its parties. Fix the
+party labels, applying any specified permutation first. Write ε for
+the distance from Uψ to the ray of φ. For one-party unitaries write δ
+for normalized Hilbert–Schmidt distance minimized over phase.
 
-| Result | Hypothesis | Conclusion |
-|---|---|---|
-| Exact rigidity | A product unitary maps one stabilizer `AME(2m,q)` state to another | Every one-party factor is Clifford; party relabelling is allowed |
-| Robust rigidity | A product unitary approximately preserves a fixed stabilizer AME state, with defect below `R(n,q)` | It factors into an exact product symmetry and a quantitatively small residual |
+| Question | Guarantee |
+|---|---|
+| Does an exact conversion exist? | At ε ≤ 1/4, a product Clifford K takes ψ to the ray of φ. |
+| How much must the factors change? | Each δ(Uᵢ,Kᵢ) ≤ ε and their squared sum is at most 4ε²/3. |
+| How close can distinct Clifford orbits come? | For each inequivalent pair the minimum product-unitary error exceeds 1/4. |
+| How large is the radius for logarithms of limited spectral spread? | For approximate symmetries and q ≥ 64 the exact radius is 2/√q under the budget below. |
 
-For `n=2m`, define the phase-optimized state-vector defect and radius by
+The last question requires a decomposition up to phase
 
-```text
-ε(U)   = min_{|z|=1} ||Uψ − zψ||,
-R(n,q) = min{1/(4 sqrt(2q)), 1/(8π sqrt(n))}.
-```
+    U = K ⊗ᵢ exp(i hᵢ),      Kψ ∝ ψ,
+    (sumᵢ ||hᵢ||_F²)^(1/2) ≤ π sqrt(q) ε.
 
-If `ε(U)<R(n,q)`, then, up to a global phase,
+Each hᵢ is traceless Hermitian with spectral spread at most π and
+the Frobenius norm is unnormalized. Three eigenvalues of a single
+factor can prevent its spectrum from fitting in a semicircle.
 
-```text
-U = g ⊗_i exp(i h_i),       gψ ∝ ψ,
-(sum_i ||h_i||_F²)^(1/2) ≤ π sqrt(q) ε(U).
-```
+## From leakage to exact gates
 
-Each `h_i` is traceless Hermitian with spectral spread at most `π`;
-`||·||_F` is the unnormalized Frobenius norm. Before exact-branch selection,
-every local factor rounds to a Clifford within normalized Hilbert–Schmidt
-distance `8ε(U)`.
+For a product unitary on the physical outputs of a stabilizer AME
+encoder, let ℓ be the probability of leaving the target code on the
+maximally mixed encoded input. The two codes may differ. At ℓ ≤ 1/32
+an exact transversal Clifford conversion exists. The worst-case
+encoded-input operator error up to phase is at most π√(2ℓ/3) for
+m ≥ 3 and π√(2ℓ) for m = 2. The output tests in Section 7 certify
+entry without access to the reference.
 
-For the encoder obtained by choosing one Choi party as the reference, a
-product unitary on the outputs can be rounded using only its average
-leakage `ℓ` on the maximally mixed code input. If
-`2ℓ < R(2m,q)²`, the worst-case encoded-input operator-norm error to an
-exact transversal Clifford, up to phase, is at most `π sqrt(2ℓ)` for
-`m≥3` and `π sqrt(6ℓ)` for `m=2`.
-
-The radius is a two-parameter statement. The support count implies
-`n≤2(q²−1)`, excluding unbounded fixed-`q` families. On Reed–Solomon families
-with `n≤q+1`, the certified scale is `Theta(q^(-1/2))`. A one-party
-three-eigenvalue perturbation shows that this dimension exponent is necessary
-when the spectral-spread requirement and collective coefficient are both
-retained. The upper and lower bounds match in order on every existing family with
-`n≤Cq`; their general party-count dependence remains open.
+Two such low-leakage gates can be joined by a continuous product path
+with leakage below 1/4 exactly when their rounded physical gates agree
+up to phase. If the rounded gates differ up to phase, the path reaches
+at least max{1/4, 1 − (55/24)(16/25)ᵐ}. The underlying bound for exact
+endpoints holds for every AME Choi state. The path uses a fixed code
+with no recovery, ancillas or entangling operations.
 
 ## Why the proofs work
 
-1. **A marginal exposes every Weyl axis.** Stabilizers supported on any
-   `m+1` parties project bijectively onto the Weyl labels of each retained
-   party. Tensor uniqueness then forces each local unitary to preserve
-   those axes, which is precisely Cliffordness.
-2. **Cleaning recovers the same discrete frames approximately.** Regard one
-   party as the logical input of a stabilizer encoder. Three correctable
-   regions and a Weyl–Fourier concentration argument round the local action.
-3. **Overlap separation selects an exact symmetry.** Quantized stabilizer
-   overlaps resolve the discrete branch. A balanced-cut estimate controls
-   the combined residual generators.
+1. **A marginal exposes every Weyl axis.** Stabilizers supported on
+   any m+1 parties project bijectively onto each retained party’s Weyl
+   labels. An exact conversion must permute these axes.
+2. **Two shared sites expose the approximate axes.** Comparing source
+   and target stabilizers whose supports overlap on two sites forces
+   dominant Weyl labels to match. A balanced cut then detects any
+   remaining error in the stabilizer phases.
+3. **A balanced cut bounds survival.** Maximal mixing removes the
+   low-degree terms of a polynomial in the nonscalar parts of the
+   local gates. The same polynomial separates exact gates and bounds
+   survival at an intermediate point of a path.
 
 The four-qutrit state
 
@@ -144,10 +149,12 @@ results.
   tests in this complementary library hold for arbitrary AME targets. The
   exact weighted and test-count tradeoffs are proved for stabilizer targets;
   the universal weighted result is a lower bound.
-- **An observable entry criterion.** Under a product-unitary preparation
-  promise, a rejection bound below `ν(R²−R⁴/4)` implies robust rigidity.
-  Independent all-pass repetitions give an explicit confidence bound and a
-  sufficient sample count of order `max{q,n} log(1/α)`, up to integer rounding.
+- **An observable entry criterion.** For a product-unitary image of a
+  stabilizer AME state tested against another such target, rejection
+  probability at most ν·63/1024 guarantees defect at most 1/4. An
+  all-pass record on independent copies gives a sufficient count of
+  order log(1/α) for confidence 1−α. The count is uniform in m and q.
+  Each test still acts jointly on m+1 parties.
 - **Exact stochastic conversion.** Every successful product-Kraus branch
   between two stabilizer AME states has factors proportional to Clifford
   unitaries. Exact single-copy conversion therefore has optimal success
@@ -155,18 +162,11 @@ results.
 
 ## Reading guide and scope
 
-Start with the two introductory rigidity theorems, the support dictionary,
-and the exact proof. The worked example connects the notation before the
-marginal and verification consequences. The robust proof uses the
-Pauli-compatible Choi encoder constructed in the encoder subsection.
-Prime-field algebra classification and the weighted/universal verification
-proofs are separate routes for readers interested in those questions.
-
-At the universal defect radius `sqrt(2)/68`, the rounded symplectic frames
-already preserve the transition maps. This does **not** ensure a nearby exact
-product symmetry: the stabilizer-character correction can remain large.
-The paper distinguishes this obstruction from local Clifford rounding and
-from the smaller global radius above.
+For uniform rigidity, read the introduction, support dictionary
+and the transition-map and phase-correction arguments at the start of
+Section 4, then Section 7. Section 6 gives a separate cleaning argument
+for approximate symmetries. Section 8 derives the path bound directly
+from maximal mixing and ends by combining it with uniform rounding.
 
 The verification statements assume trusted measurements. The stochastic
 conversion results are exact and single-copy; they do not cover approximate
@@ -178,13 +178,15 @@ logical groups and six-point applications are treated separately.
 The results have manuscript proofs, with standard inputs cited at their use.
 The theorem proofs do not depend on a computation or certificate. The
 companion recognition implementation has exhaustive small-field regression
-tests and independent reference oracles. Selected support, axis, holonomy, character, Choi and second-moment
-algebraic cores have partial Lean formalizations. The encoded
-operator-norm estimate also has a conditional Lean proof given a scalar
-compressed Gram matrix. The principal rigidity,
-verification, low-party algebra and spectral-chart theorems are not
-end-to-end formalized. Appendix D states the precise boundary; the paper does
-not supply a self-contained replay contract for those partial developments.
+tests and independent reference oracles.
+
+The uniform transport and path theorems have manuscript proofs only.
+Selected support, axis, holonomy, character, Choi and second-moment
+arguments have partial Lean formalizations. The encoded norm estimate in
+the cleaning argument has a conditional Lean proof given a scalar
+compressed Gram matrix. Appendix D describes the limits of this coverage.
+The paper supplies no end-to-end formal verification of the main results
+or self-contained replay of those partial developments.
 
 ## Build and verification
 
