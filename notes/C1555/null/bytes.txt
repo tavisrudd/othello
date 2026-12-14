@@ -1,0 +1,18 @@
+  500 notes/C1555/null/manifest.sh
+ 3011 notes/C1555/null/replay.py
+  628 notes/C1555/null/replay.sh
+12443 notes/C1555/null/control.json
+ 2798 notes/C1555/graph/measure.py
+ 5822 notes/C1349/graphs/transport/verify.py
+ 4289 notes/C1331/k1-native/adapter.py
+ 5437 notes/C1331/k1-native/trace.py
+ 4324 notes/C1331/k1-native/pair_trace.py
+ 6643 notes/C1322/computational-audit/fixed-lines/enumlines.c
+ 7434 papers/sym5-fano-selmer/verification/elliptic-factor.py
+ 8255 papers/sym5-fano-selmer/verification/fixed_lines.py
+12171 papers/sym5-fano-selmer/verification/twist_fixed_lines.py
+ 7924 papers/sym5-fano-selmer/verification/k1_lines.py
+ 4655 papers/sym5-fano-selmer/verification/k1_fixed_class.py
+ 5893 papers/sym5-fano-selmer/verification/source_orbits.py
+ 6985 papers/sym5-fano-selmer/verification/conjugate_pair.py
+99212 total

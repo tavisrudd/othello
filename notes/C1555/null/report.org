@@ -1,0 +1,91 @@
+#+title: C1555 · Matched null and positive control on 176c2
+#+date: 2026-12-13
+
+* Result
+:PROPERTIES:
+:ID: org:01a27250-9bbd-75c3-9c25-151dad6ad00a
+:ADDED: [2026-12-13 Sun 19:10]
+:END:
+The shared [[file:../graph/measure.py::17][C1555 line and incidence routine]] reproduces the published
+[[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex::718][sym5-fano-selmer row at 23]] with coefficients modulo seven. The
+direct class A gives the identity. The reciprocal class B gives the
+generator (0,6). Every entry of the [[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex::698][four raw rows]] agrees, including
+the signs. Each direct marking vanishes *before* taking the mean.
+
+| class | marking | raw five logarithms | root detector |
+|-------+---------+----------------------+---------------|
+| A | 9 | 3,4,5,4,4 | 0 |
+| A | −9 | 1,4,3,2,4 | 0 |
+| B | 3 | 3,3,5,5,6 | 4 |
+| B | −3 | 0,3,2,2,6 | 4 |
+
+Each row enumerates 555, 530, 530, 588 fixed lines for the permutations
+013254, 024153, 045231, 120534, respectively. The first two raw coordinates
+come from slots 0 and 2 of the first permutation. The rest use slot 0.
+The [[file:control.json][certificate]] retains all five slots of each permutation, orbit degrees
+and chord checks. This is a bounded regression on the indicated cases.
+
+* Why the zero is informative
+:PROPERTIES:
+:ID: org:01a27250-9bbd-75c3-9c25-151c3732afdb
+:ADDED: [2026-12-13 Sun 19:10]
+:END:
+The [[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex::652][published detector]] is 8(5r₁+5r₂+2r₃+r₅) modulo seven.
+At 23 the correction factor 5p²+6p+5 is 2 modulo seven. Blindly
+substituting −8(r₂+r₅) would give 6 on each direct marking and miss
+the zero. The [[file:../geometry/report.org][two-trace identity at 257]] has its own tensor test. The
+present regression checks the shared measurement, logarithm conventions
+and transport against known answers. It cannot validate that separate
+identity, the larger coordinate encoding, or global nonvanishing.
+
+* Normalization
+:PROPERTIES:
+:ID: org:01a27250-9bbd-75c3-9c25-151bfd506bba
+:ADDED: [2026-12-13 Sun 19:10]
+:END:
+Use z=−11 and w=−729/11. The root models have short coefficients
+(18,13) and (21,12), respectively, and order 21. For each use the first
+full generator in lexicographic order and project by [15]. This gives
+(16,2) and (5,14). The shared measurement doubles incidence and chord
+values. Multiplication by three removes the complementary torsion.
+Divide the resulting primary logarithm by six modulo seven. The driver
+checks that convention on all 21 multiples of each full generator.
+
+For A use the normalized Vélu isogeny and for B use the scaling by
+c=−21/11 of [[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex::112][sym5-fano-selmer §2]]. After the common model change,
+the primary generators map to (5,2) and (4,12), respectively 4 and 2
+times (0,6). Allowing for the two contraction degree factors gives
+9·4·0=0 and 2·4=1 modulo seven. The B signs use the root convention
+described in the [[file:../../../papers/sym5-fano-selmer/verification/README.md::111][verification notes]].
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27250-9bbc-73de-8d05-6ee102398f08
+:ADDED: [2026-12-13 Sun 19:10]
+:END:
+Run from the Othello root with Sage 10.9, GCC 15.3.0, assertions
+enabled and one worker. The Sage call has a 120-second timeout.
+The native Ergodis character census runs before the geometry.
+The recorded RPC SHA-256 is
+=3cabd84f545bce0eb4f48be3345f5cff1376704927c8ed22d88e539fe59875df=.
+Set ERGODIS_RPC for an equivalent binary in another location.
+Existing C and Sage routines cover twisted fixed lines, incidence and
+elliptic arithmetic outside that census and Evolve. No new kernel.
+
+#+begin_src sh
+nix shell nixpkgs#sage -c bash notes/C1555/null/replay.sh
+#+end_src
+
+The [[file:replay.sh][runner]] compares canonical output byte for byte. To regenerate use
+the argument =generate=, then from the root run
+#+begin_src sh
+d=notes/C1555/null
+bash "$d/manifest.sh" > "$d/SHA256SUMS" 2> "$d/bytes.txt"
+#+end_src
+
+[[file:SHA256SUMS][Hashes]] and [[file:bytes.txt][byte counts]] include the [[file:replay.py][driver]], runner, [[file:manifest.sh][manifest generator]],
+shared dependencies and certificate. No random selection. The published
+rows are assertions only. The chord calculation and predicted fixed
+counts cross-check the computation. It shares K1 code with the published
+work and is not an independent implementation of the geometry. No
+structural explanation of the published zero is inferred.
