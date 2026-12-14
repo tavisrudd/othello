@@ -1,0 +1,263 @@
+#+title: C1555 · What travels from the single curve to the family
+#+date: 2026-12-13
+
+Private directed audit. The source check supports a conditional
+implication. The auxiliary choices below are a route to checking
+the proof independently, not a verification of its global inputs.
+
+* Exactly which implication
+:PROPERTIES:
+:ID: org:01a27226-f0cd-71aa-898a-2d281d081577
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+In [[https://arxiv.org/abs/2509.18615v1][Peng v1]], Theorem A and Corollary 5.1.9 allow a finite
+exceptional set depending on the curve. One nonzero class at an
+unspecified good prime cannot contradict them. The stronger input
+is Theorem B and Theorem 5.1.8 with r=3. Read the stray (n) in
+the latter as (r), by B, the end of the proof and Corollary 5.1.9.
+The field condition permits more general CM extensions with
+$F^+\ne\mathbf Q$. Biquadratic F makes the four factors explicit.
+
+Assume the modular realization and local compatibility of
+[[file:../C1359/report.org][C1359 §1]]. For a smooth fibre, fix F and choose a prime with
+the following tests. The coefficient field of the even system
+is Q. Definition 5.1.6 tests that system alone.
+
+| Test | What depends on the fibre | Cost or witness |
+|------+--------------------------+-----------------|
+| Λ1 | nothing | ℓ ≥ 14 |
+| Λ2 | bad places plus field ramification | exclude divisors of the model discriminant and field discriminant |
+| Λ3 | full residual image | [[file:window.org][joint specialization]] plus the polarization below |
+| Λ4-1 | same | −I |
+| Λ4-2 | same | diag(2,1) in the inert coset |
+| Λ5 | local inertia, residue sizes and good reduction spectra | [[file:rigidity.org][local product bound]], plus SL₂ over the cyclotomic extension |
+| Λ6 | full image and local compatibility | [[file:generic.org][two split tests]], fixed finite exclusions |
+
+For fixed F the only growing list after specialization costs
+$O(\log H/\log\log H)$ primes in the window. The 3-isogeny
+precludes a full image at 3. The geometric proof uses the
+specific family, restricting the root-model monodromy across
+an index-at-most-two subgroup, at primes large enough that the
+isogeny induces an isomorphism. No assertion about generic
+elliptic curves replaces the simultaneous specialization step.
+
+Let $T=\mathrm{Sym}^5 T_\ell E(-2)$, $U=T(-3)$.
+The perfect alternating pairing B on T has multiplier ε.
+For actual complex conjugation c use
+$\Xi(x)(y)=B(\rho_T(c)x,y)$. This is symmetric since c reverses
+B and squares to one. For $g\in G_F$ its value on $(gx,cgc^{-1}y)$
+is ε(g) times the old value. Untwisting gives the conjugate
+pairing of multiplier $\epsilon^{-5}$ on U. Test Λ4 on T,
+rigidity in Λ5 on U. The inertia and eigenvalue ratio arguments
+are invariant under this unramified twist away from ℓ.
+The crystalline weights on U are 0 through 5.
+
+Only now suppose the central value nonzero. The proof selects an
+auxiliary representation depending on the prime and the fibre.
+There is no second cofinite exceptional set to intersect in the
+statement. The auxiliary odd six-block includes the splitting
+twist in the theta lift. The theorem, if applied, contradicts
+even one nonzero rational finite class over F. For 176c2 the
+existing candidate is already 29. Changing primes cannot justify
+a missing comparison theorem. Keep [[file:../C1554/adjunction.org][the direct repair]].
+
+* What the citation leaves open
+:PROPERTIES:
+:ID: org:01a27226-f0cd-71aa-898a-2d2783bf3e80
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+Hypothesis 3.2.3 concerns the actual middle-degree Galois
+multiplicity space for each finite part. For irreducible base
+change it gives its conjugate. For an odd six-plus-one parameter
+it gives one of the two conjugate summands and, at the indicated
+inert discrete place, a unique companion giving the other.
+Proposition 3.2.4 refers this case to a sequel. The November 2026
+author version of [[https://yhzhumath.github.io/KSZ.pdf][Kisin–Shin–Zhu]], §0.2 p.7, explicitly defers
+the virtual module calculation and the anisotropic cancellation
+step. Endoscopic classification alone does not perform that step.
+This audit did not identify a replacement in the screened sources.
+
+Even granting tower comparison, taking K-invariants weights
+each summand by its own $\dim\pi_f^K$. These can be unequal
+as a matter of representation theory. Check the passage in
+Peng §3.9 before importing the fixed-level multiplicity assertion.
+The occurrence of a companion in the tower alone does not
+establish matched dimensions. This is a proof obligation, not
+a counterexample to the theorem.
+
+* Uniform replacements for the numerical choices
+:PROPERTIES:
+:ID: org:01a27226-f0cd-71aa-898a-2d26514d52f1
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+Use [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][sym5-fano-selmer §6b]] and [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex][§6c]] as proof templates.
+For the original F keep only $\ell\equiv29\bmod132$.
+Both quadratic subfields defining F are inert at ℓ, so F splits
+over the real completion there. The prime number theorem in this
+fixed progression still supplies order $L/\log L$ candidates.
+
+1. Replace 11 in the product-of-invariants adjustment. For
+   $D=a^2-5b^2$ take a prime $s\mid D$ with $s=1\bmod60$ and
+   $s=2\bmod11$. Then s splits in the real field and is inert
+   in the imaginary one. The formula in [[file:../C1358/report.org][C1358 lines 121–126]]
+   gives split multiplicative reduction. Indeed P and R reduce
+   to $-22b^2,-88b^2$, both units. Such an s exists on a
+   density-one set. For each finite list of candidate primes,
+   primitive pairs are equidistributed projectively by CRT and
+   Möbius inversion. Avoiding both roots costs the product of
+   $1-2/(s+1)$. Take the height limit first and then enlarge
+   the list. The reciprocal sum diverges by Dirichlet. This
+   additional sieve gives no inherited power saving. A nonzero
+   Tate direction and a conjugate with different fixed line
+   also supply the Lie algebra step of §6c.
+
+2. Replace 349 by arbitrarily large good q with
+   $q\equiv349\bmod924$ and Frobenius I on elliptic ℓ-torsion.
+   The joint choices are independent since the abelianization
+   of the full image is determinant and the cyclotomic fields
+   are disjoint. Thus q splits in the real field, is inert in
+   the imaginary one, $6\ell\mid q-1$ and $7\mid q+1$.
+   Trace is 2 modulo ℓ. At both places the ordinary elliptic
+   roots have unequal valuations by Hasse and q large.
+   The six normalized even roots form distinct non-self-dual
+   inverse pairs. Use the same degree-six tame extension and
+   trace character of order q on first units. Distinct sixth
+   roots remain distinct in the residue field at q, and the
+   order-q characters stay distinct modulo ℓ. The order-seven
+   scalar twist is available on the norm-one quotient. For
+   odd concentration use the joint wild element as in §6b,
+   refining away from the test prime at a separate split t
+   with $t=6\bmod\ell$ as in generic.org, now through i=7.
+
+3. Replace the class of 13 by a large good prime split in the
+   real and inert in the imaginary field, with residual elliptic
+   class diag(2,1). Trace is 3 modulo ℓ, again ordinary. On T
+   the unsquared exponents of 2 run from −2 to 3. The simple
+   fixed line has sign +1, essential when squaring a cocycle.
+   In Lemma A.1.3 take the forbidden set to be the whole
+   prime field. Use its specified Weil lift. Taking the
+   prime-to-ℓ part in the joint image preserves residual
+   eigenvalues, including those outside the prime field.
+   At each subsequent raising prime p, $p=2\bmod\ell$.
+   The split integral fixed line supplies the root p at full
+   precision in the normalized polynomial. Its derivative
+   is a unit. Only the odd +1 can pair with an even root to
+   give p. The even squared spectrum excludes −2 and the odd
+   spectrum excludes −2. These are the polynomial tests of
+   Definition 3.1.4 and PI4–5. On U the shifted exponents are
+   −10,−8,−6,−4,−2,0 as required at the raised place.
+
+4. Replace equal odd multiplicities by the projector
+   $e=(1+h+\cdots+h^6)/7$ at q on the torsion-free quotient
+   of the fixed odd lattice. Given actual comparison, this
+   is rationally identity on the trivial part and zero on the
+   six-block. Torsion freeness descends idempotence and Galois
+   equivariance. The complement contributes zero singular
+   quotient since all its roots lie outside the prime field
+   and the even roots lie inside. A boundary surviving the
+   fixed torsion loss must therefore survive on e. Even zero
+   trivial multiplicity would contradict the boundary estimate
+   for sufficiently large precision. No equal multiplicities
+   are required. Period valuation, torsion and different costs
+   need only be fixed before precision grows on this one fibre.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27226-f0cd-71aa-898a-2d25d72aa67a
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+Settled here at the level of arithmetic choices are the apparent
+dependence on 11, 13, 349 and the unsquared sign. The new sieve
+and test primes have no height-bound requirement. The odd
+projection removes a dimension equality from the intended proof.
+Open in [[file:../C1554/index.org][C1554]] are the actual localized comparison, globalization,
+deformation and reciprocity maps including the boundary estimate.
+Check the simple-packet Hodge and spectral reconstruction first.
+For variable F recheck the splitting character, CM type and
+local inputs. No uniform direct theorem is asserted. A directed
+model read shares possible blind spots. Small-height statistics
+cannot validate a uniform error term.
+
+* Evidence
+:PROPERTIES:
+:ID: org:01a27226-f0cd-71aa-898a-2d24f80c2df3
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+Zero full external reads. Partial primary preprint checks on
+2026-12-13, in addition to [[file:bridge.org][the bridge]], rigidity.org and generic.org.
+
+- Peng v1, cache arXiv:2509.18615, SHA-256
+  795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+  Extract 132–188, 836–885, 908–945, 1049–1087, 1398–1419,
+  1809–1847, 2144–2151, 2599–2645, 2732–2902, 2925–2954,
+  3964–3987, 4030–4184, 4300–4408, 5047–5099. Includes
+  directed checks by Terra. [[https://arxiv.org/abs/2509.18615][arXiv metadata]] showed v1.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], cache arXiv:1912.11942, SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+  Terra partial, extract 1159–1210, polarization and square.
+- KSZ author PDF above, cache arXiv:2110.05381, SHA-256
+  a4e2bc7d54d339075556b75dda02a13aaf1b76706a8496367c64e0dd4393612b.
+  Abstract and extract 414–457. [[https://yhzhumath.github.io/][Zhu listing]] lines 55–66
+  labels this the November 2026 revision. No identification of
+  the author PDF with a particular arXiv version is assumed.
+
+** Search screen
+:PROPERTIES:
+:ID: org:01a27226-f0cc-7364-a1fc-8dd418c70057
+:ADDED: [2026-12-13 Sun 18:24]
+:END:
+
+Web search 2026-12-13. First at most eight parsed title/URL
+rows per query, duplicates retained. Title-only unless listed
+above. The last two searches are exploratory parity leads only.
+No novelty verdict or citation-graph closure. A screen can miss
+unindexed sequels and newer versions.
+
+- "Kisin" "Shin" "Zhu" cohomology Shimura varieties Kottwitz conjecture abelian type sequel 2026 (8 titles)
+  - The stable trace formula for Shimura varieties of abelian type (https://searcharxiv.org/abs/2110.05381)
+  - THE STABLE TRACE FORMULA FOR SHIMURA VARIETIES (https://yhzhumath.github.io/KSZ.pdf#page=1)
+  - THE STABLE TRACE FORMULA FOR SHIMURA VARIETIES (https://people.math.harvard.edu/~kisin/dvifiles/stabletrace.pdf#page=1)
+  - 6  MARK KISIN, SUG WOO SHIN, AND YIHANG ZHU (https://people.math.harvard.edu/~kisin/dvifiles/stabletrace.pdf#page=6)
+  - OWR-2023-5 (https://ems.press/content/serial-article-files/46998?nt=1#page=36)
+  - OWR-2023-5 (https://oa.tib.eu/renate/server/api/core/bitstreams/ae468b44-47d2-4568-9d88-ffcb4023f8d4/content#page=36)
+  - Integral models of Shimura varieties with parahoric level structure, II (https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/integral-models-of-shimura-varieties-with-parahoric-level-structure-ii/6C2640CC5856BDF975AF97EE30CA7906)
+  - THE STABLE TRACE FORMULA FOR SHIMURA VARIETIES (https://yhzhumath.github.io/KSZ.pdf#page=2)
+- "Hypothesis 3.2.3" Peng "Shimura" symmetric Selmer 2509.18615 (8 titles)
+  - 1. INTRODUCTION (https://math.mit.edu/~hao_peng/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf#page=2)
+  - (1) Let \(m_{\mathrm{per}}\) denote the largest nonnegative integer such that (https://math.mit.edu/~hao_peng/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf#page=29)
+  - p-adic Eichler–Shimura maps for the modular curve (https://www.cambridge.org/core/journals/compositio-mathematica/article/padic-eichlershimura-maps-for-the-modular-curve/B89C1CDD5DD77A143F7BEFF81EFC8872)
+  - pdf (https://paperzz.com/doc/7404298/pdf)
+  - A higher Gross–Zagier formula and the structure of Selmer groups (https://www.researchgate.net/publication/359435831_A_higher_Gross-Zagier_formula_and_the_structure_of_Selmer_groups)
+  - REFERENCES.md · shoal/riemann-hypothesis · Shoal (https://dev.weagentchat.com/shoal/riemann-hypothesis/blob/85119ae1615d914d5101cc3d20c2e5f285e93ce8/REFERENCES.md)
+  - TauCetiRoadmap/TauCetiRoadmap/IgusaVarietiesAndTorsionConcentration/README.md at main · TauCetiProject/TauCetiRoadmap · GitHub (https://www.webkkk.net/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/IgusaVarietiesAndTorsionConcentration/README.md)
+  - Wall-crossing and $p$-adic Artin formalism for ${\rm GSp}_4 \times {\rm GL}_2 \times {\rm GL}_2 (https://www.researchgate.net/publication/395848270_Wall-crossing_and_p-adic_Artin_formalism_for_rm_GSp_4_times_rm_GL_2_times_rm_GL_2)
+- "Kottwitz" "Kisin" "Shin" "Zhu" Shimura varieties cohomology Galois representations 2026 site:arxiv.org (6 titles)
+  - The stable trace formula for Shimura varieties of abelian type (https://arxiv.org/abs/2110.05381)
+  - Counting Points on Igusa Varieties of Hodge Type (https://arxiv.org/abs/2203.01448)
+  - ACCEPTED MANUSCRIPT (https://arxiv.org/pdf/1912.11942#page=179)
+  - 29. S. Shin M. Kisin, K. Madapusi Pera, *Honda-tate theory for shimura varieties*, in preparation. (https://arxiv.org/pdf/1707.09685#page=48)
+  - THE SUPERSINGULAR LOCUS — 59 (https://arxiv.org/pdf/1907.07026#page=59)
+  - SATO-TATE EQUIDISTRIBUTION THROUGH THE STABLE TRACE FORMULA　　　　　　　　　　　　　　　　　73 (https://arxiv.org/pdf/1910.10800#page=73)
+- Chowla conjecture binary quartic forms product two quadratic forms 2026 Helfgott arxiv Liouville (8 titles)
+  - Ordinary two-point correlations of multiplicative functions (https://github.com/openai/math/tree/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026)
+  - Ordinary two-point correlations of multiplicative functions · oai-math-revised (https://mathcommunity.github.io/oai-math-revised/papers/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/)
+  - Chowla conjecture | MathDB (https://mathdb.com/p/r56092ae7ebd/chowla-conjecture)
+  - On the polynomial values represented by binary quadratic forms (https://arxiv.cnoctave.top/abs/2607.06627)
+  - Chowla conjecture | aiXiv (https://aixiv.online/problems/chowla-conjecture)
+  - Glasgow Mathematical Journal (2026), 1–34 (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F65AFB5CD021DAA142DB3CA3852F622F/S0017089526101074a.pdf/liouville_function_von_mangoldt_function_and_norm_forms_at_random_binary_forms.pdf#page=1)
+  - S-squareful values of binary quadratic forms (https://arxiv.t3mt.com/abs/2610.20316)
+  - Liouville function, von Mangoldt function, and norm forms at random binary forms (https://www.cambridge.org/core/journals/glasgow-mathematical-journal/article/liouville-function-von-mangoldt-function-and-norm-forms-at-random-binary-forms/F65AFB5CD021DAA142DB3CA3852F622F)
+- Chowla conjecture homogeneous polynomial two quadratics root number 2026 Tao binary forms parity (8 titles)
+  - Chowla conjecture | MathDB (https://mathdb.com/p/r56092ae7ebd/chowla-conjecture)
+  - math/overview.tex at main · openai/math · GitHub (https://github.com/openai/math/blob/main/overview.tex)
+  - Higher Moments for Polynomial Chowla (https://academic.oup.com/imrn/article/2025/8/rnaf097/8114239)
+  - Why expansion methods for Chowla do not reach twin primes: a method-limitation theorem and an explicit parity compiler (https://zenodo.org/records/23736249)
+  - OWR-2022-50 (https://publications.mfo.de/bitstream/handle/mfo/4000/OWR_2022_50.pdf?isAllowed=y&sequence=4#page=15)
+  - Report: The Chowla and twin primes conjectures over Fq[T] in characteristic 2 (https://hexagonmath.org/pdf/2612.01091v1#page=9)
+  - Glasgow Mathematical Journal (2026), 1–34 (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F65AFB5CD021DAA142DB3CA3852F622F/S0017089526101074a.pdf/liouville_function_von_mangoldt_function_and_norm_forms_at_random_binary_forms.pdf#page=1)
+  - # SIGN CHANGES OF THE LIOUVILLE FUNCTION ON QUADRATICS (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C214BDE96173BE939BB043C1DC6A83EB/S0008439500003209a.pdf/div-class-title-sign-changes-of-the-liouville-function-on-quadratics-div.pdf#page=1)

@@ -1,0 +1,102 @@
+#+title: C1555 · A quantitative alternative to rational descent
+#+date: 2026-12-13
+
+Private consequence of [[file:transfer.org][the admissibility audit]] and [[file:signs.org][the twist calculation]].
+Conditional on the automorphic implication for each chosen field,
+the modular and local inputs and one detected rational finite
+class. No new external reads or computations.
+
+* A one-fibre dichotomy
+:PROPERTIES:
+:ID: org:01a27227-7fca-725b-bd07-02a270a357bd
+:ADDED: [2026-12-13 Sun 18:25]
+:END:
+
+Write $L_d$ for the central value of the symmetric fifth twisted
+by fundamental discriminant d. For a qualifying fibre, either
+$L_1=0$ or
+\[
+ \#\{d: |d|\le X,\ w_d=+1,\ L_d=0,\ d\text{ fundamental},
+                 \ (d,N_5)=1\}\gg_{E,\ell} X/\log X.
+\]
+In the second case one can take prime discriminants or products
+of a single fixed prime discriminant with prime discriminants.
+Every zero counted has order at least two by the functional
+equation. This is a conditional reduction. It supplies neither
+a nonvanishing theorem nor an upper bound on the exceptional
+twists.
+
+Indeed if $L_1\ne0$ then the original sign is positive. Assume
+an odd multiplicative prime P outside the fixed bad constants.
+The D-prime argument in transfer.org supplies one for density-one
+many parameters independently of signs. Fix a large good ℓ with
+full image, a detected finite class and the initial rigidity
+exclusions below. Use the after-ℓ construction in signs.org.
+It gives two disjoint sets of primes p and t (opposite classes
+modulo eight), each of positive prime density by Chebotarev.
+Every pair works. In particular no symbol involving p modulo t
+was prescribed. At the old bad primes the two quadratic local
+square classes are fixed, including at two. One may impose the
+rigidity exclusions for these completions before choosing ℓ,
+or for all quadratic pairs locally. There are boundedly many
+choices even at two, hence the same logarithmic product cost.
+At the two new primes the Frobenius tests cover both possible
+residue degrees. At ℓ both fields are unramified. The full
+elliptic image survives restriction by the determinant argument.
+The class survives by corestriction. The split and inert tests
+can be chosen anew for every field, with no uniform norm bound.
+Thus the single-prime implication, if valid in each case, gives
+\[
+                  L_1 L_p L_{-t} L_{-pt}=0
+\]
+with all four signs positive. If all $L_p$ vanish we are done.
+Otherwise fix just one p with $L_p\ne0$. Every t up to X/p
+contributes either −t or −pt. These discriminants are distinct
+for distinct t, proving the count. The constant can depend on
+this p. This argument uses no independence heuristic.
+
+The needed analytic input could therefore be an upper bound
+$o(X/\log X)$ on all even-sign vanishing twists of this fibre.
+Alternatively it suffices to rule out that all primes in the
+first set vanish and that the two imaginary twists cover the
+second set for one successful p. A positive proportion of
+nonvanishing among unrestricted twists would not imply either.
+The price of this reduction is that the field varies even for
+one curve. The fixed-field result alone cannot imply it.
+
+* Sign evidence and scope
+:PROPERTIES:
+:ID: org:01a27227-7fc9-7688-b3ab-eb772c2aadca
+:ADDED: [2026-12-13 Sun 18:25]
+:END:
+
+[[file:../C1358/report.org][C1358, proportion by height]] reports 4,861,106 negative signs
+among 9,727,203 positive reduced parameters through height 4000.
+The complement is 4,866,097 (about 50.03%). This is the
+imported PARI census of the original factor, before deleting
+any further exceptional parameters of the geometric open.
+The small-prime sign rule there is fitted. No joint census or
+asymptotic distribution follows. The coprime formula cannot
+simply be applied to 3 and −11 when they meet the conductor.
+The involutions changing sign of u and sending u to 27/u
+preserve the L-function. Neither pairs opposite signs.
+
+The unconditional quantifier for the proposed sieve is an
+absolute exceptional set of size $o(H^2)$. Restricting to a
+positive-lower-density sign stratum would give relative density
+one. Without that lower bound we cannot assert even infinitude
+of surviving positive-sign fibres from that error alone.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27227-7fc9-7688-b3ab-eb766e541b8c
+:ADDED: [2026-12-13 Sun 18:25]
+:END:
+
+The grid of auxiliary fields turns failure of rational descent
+into many distinct even-sign twist zeros. No joint nonvanishing
+is presumed. The remaining analytic obstacle is a bound or
+a non-covering result on these thin prime sets. The separate
+geometric obstacle is verifying the automorphic implication.
+Prioritize the latter since it also controls 176c2. A moving
+prime cannot remove a proof gap shared by every prime.

@@ -36,11 +36,11 @@ so SL₂ remains, and the determinant is full by disjointness
 from the cyclotomic field outside the fixed ramification set.
 Over $F(\mu_\ell)$ the image is SL₂. Apply the following tests
 for every sufficiently large surviving prime, with the Tate
-module normalization $T=\mathrm{Sym}^5 T_\ell(E_u)(-2)$.
+module normalization for Λ4, $T=\mathrm{Sym}^5 T_\ell(E_u)(-2)$.
 
 - Λ1–3 and Λ4-1. The prime is large, unramified and good.
   The residual fifth is absolutely irreducible on SL₂, the
-  symmetric Weil pairing is perfect (5! invertible), and
+  induced alternating pairing is perfect (5! invertible), and
   minus identity acts by minus identity.
 - Λ4-2. The reflexive closure is F. In the nonidentity CM
   coset over the real quadratic field choose elliptic image
@@ -52,7 +52,8 @@ module normalization $T=\mathrm{Sym}^5 T_\ell(E_u)(-2)$.
   component also has prime-to-ℓ order). This checks the
   rank-one condition with $P(X)=X^2-1$.
 - Λ5. The local proof excludes only $O(\log H/\log\log H)$
-  candidates per fibre. Irreducibility on the cyclotomic
+  candidates per fibre. Apply rigidity to $U=T(-3)$ as in
+  [[file:transfer.org][the normalization and dependence audit]]. Irreducibility on the cyclotomic
   restriction was checked above.
 - Λ6. In the split coset choose elliptic image diag(2,3).
   Its determinant is six, and no $(2/3)^i$ for $-5\le i\le5$
@@ -60,9 +61,7 @@ module normalization $T=\mathrm{Sym}^5 T_\ell(E_u)(-2)$.
   finitely many primes. Chebotarev supplies completely split
   test primes outside each finite omission set. Since E comes
   from the rationals, the same test works at all conjugate
-  places. Use the generic concentration implication as in
-  sym5-fano-selmer, 06b lines 487–505. Verify that import
-  independently before claiming unconditional admissibility.
+  places. See [[file:generic.org][the direct concentration check]] including neatness.
 
 Independence mod ℓ survives rationalization: residual invariants
 are zero, hence the integral H^1 has no ℓ-torsion. Clear
@@ -113,9 +112,8 @@ lines 835–855, 1065–1106, 1151–1164, 2654–2713, 4037–4153,
 4383–4408. LTXZZ v3 arXiv:1912.11942, SHA-256
 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86,
 Notation 2.6.2, 1205–1210. These are private derivations.
-No source or priority closure. The application of the generic
-concentration theorem is secondary only via the cited subsection
-and Peng's proof of Lemma 3.8.2.
+No source or priority closure. See [[file:generic.org][the subsequent primary check]]
+for the generic concentration step.
 
 The decisive open check is Peng Proposition 3.2.4, whose proof
 for this case points to a sequel. Verify the exact packet

@@ -45,3 +45,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 176c2 and the second fibre, or isolate a precise missing input.
 
 [[file:window.org][Joint specialization]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][Conditional base-changed vanishing]].
+
+[[file:transfer.org][Admissibility and packet audit]] · [[file:generic.org][Generic concentration]] · [[file:signs.org][Choosing all four signs]] · [[file:descent.org][Rational descent dichotomy]].
