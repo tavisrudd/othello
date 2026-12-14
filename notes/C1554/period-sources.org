@@ -1,0 +1,361 @@
+#+title: C1554 · Compact types and equal-rank doubling for sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed response to [[file:reviews-2.org][the period gate]]. Read with
+[[file:theta-repair.org][the local quotient argument]] and [[file:auxiliary.org][the period construction]].
+Zero full external reads. Source checks below are partial.
+
+Both the original places and the [[file:combined-place.org][combined place at 13]]
+pass the compact-induction test. A direct estimate verifies the
+local doubling unit needed at the center, conditional on the
+usual local gcd normalization. I checked the statement of that
+normalization in Gan–Qiu–Takeda. I could not consult the original
+journal proof by Yamana. This note does not claim global
+nonvanishing without the remaining inputs in the assembly.
+
+* The representations being induced
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c500380c40ed
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+At a prescribed inert place let E/D be the unramified quadratic
+extension. In the notation of theta-repair.org, the odd Bessel
+member has parameter \(B\oplus1\). In rank six on the skew side
+the representation τ has parameter \(B\otimes\mu\). Here μ is
+unramified, trivial on units and −1 on a uniformizer of E.
+Consequently it is conjugate self-dual with negative Weil sign,
+since the square of a lift of the field involution has value −1.
+In particular it changes every positive block to negative sign.
+Gan–Ichino Theorem 4.4(i) applies since B omits 1. The direction
+used is the bijection to the packet for the given odd space.
+Keep the smooth dual convention \(\sigma_1=\tau^\vee\).
+
+| Local choice | Constituents of B | Jordan sizes on the rank-six side |
+|--------------+-------------------+-----------------------------------|
+| Separate avoiding place | Three distinct irreducible positive pairs of dimension two | 1,1,1 |
+| Both places above 349 | One irreducible positive six-dimensional parameter | 1 |
+| Both places above 13 instead | One irreducible positive six-dimensional parameter | 1 |
+
+In the first row the pairs mean irreducible Weil inductions.
+A pair of inverse one-dimensional characters would not suffice.
+The sizes in the third column measure the dimensions of the
+Deligne SL₂ factors, independently of the Weil dimensions.
+These assertions use the chosen finite-image local parameters
+and signs as input. In particular they do not use a construction
+of an arbitrary avoiding supercuspidal. At 13 no extra packet
+member for the avoiding condition is required. Count that local
+place once, even though it supplies two spectral tests.
+
+All three parameters on the skew side are discrete tempered.
+Indeed each irreducible is conjugate self-dual of the required
+sign and occurs once. Each multiplicity-space isometry group is
+O(1), giving a finite centralizer. The orthogonal odd parameter
+with the additional trivial line is also discrete. The local
+claim about the prescribed compact representation only needs
+the rank-six result.
+
+Mœglin–Renard §3.4 and the corollary in §3.5 now give the
+supercuspidality of every allowed member. A hole could occur
+only for a Jordan size greater than two. The alternating-label
+test has a condition only from size two onwards. Both tests
+are empty. The condition on the central restriction of the
+label selects the given inner form and poses no additional
+test on a member already known to occur there. The Jacquet
+calculation just before the corollary makes the same point
+directly, since a nonzero term would need size greater than
+one. This uses the usual tempered packet classification with
+its cuspidal criterion. On the quasi-split form the authors
+invoke that classification in §3.4. It is not rederived here.
+
+** Getting an actual compact induction
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4ffa3b75211
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+Fintzen §8 assumes tame splitting and residue characteristic
+prime to the absolute Weyl group order. The group U(W₆)
+splits over E. Its absolute Weyl group has order 6! = 720.
+The primes 13 and 349 both pass, as does a sufficiently large
+avoiding prime. The residue characteristic here is the one at
+the type place, independent of the coefficient prime. Theorem
+8.1 and the last step of its proof give actual compact induction
+of the supercuspidal, rather than a bare containment of a type.
+A subgroup compact modulo the center is compact here since
+the norm-one center is compact.
+
+For one short citation use Stevens Theorem 7.14 directly after
+the packet test. His group includes the unitary group of an
+ε-Hermitian form, and odd residue characteristic suffices.
+The theorem gives \(\tau\simeq{\rm c\text{-}Ind}_J^G\lambda\)
+from the maximal simple type in Definition 6.17. Compact
+induction is exact over the complex numbers. Irreducibility
+of the induced representation forces irreducibility of λ.
+One may apply this theorem directly to the member or its
+smooth dual as required. Equivalently compactly supported
+dual-type functions pair with the original induction by
+summation over J-cosets. This gives a nonzero map to the
+smooth dual. Irreducibility of the dual induction follows
+also by complex conjugation of the unitary compact type.
+Thus equivariant projection retaining this particular type
+yields a nonzero map from the prescribed irreducible induction.
+At the separate split place with noncompact center the finite
+type argument of auxiliary.org remains necessary. Nothing
+here identifies that GL₆ representation up to unramified twist.
+
+* The scalar needed at the center
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4feb4f86a38
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+Here the input to doubling is the equal-rank cuspidal σ₀ on
+the globally split skew-Hermitian group. Do not use the
+ramification of the auxiliary σ₁ to infer anything about it.
+Assume temperedness at every finite place and the stated real
+component, with splitting character χ_V = 1. The Siegel
+parabolic of the doubled group stabilizes a maximal isotropic
+six-plane. Use normalized induction with variable s on its
+GL₆ Levi. The local L-argument is \(s+1/2\), and the equal-rank
+evaluation is s=0.
+
+The local input that suffices at finite v is the following
+form of the doubling gcd assertion, recorded explicitly in
+Gan–Qiu–Takeda §11.6, p.54. For local standard sections and
+matrix coefficients let Z(s) be the local doubling integral
+and let \(L(s+1/2)\) be the local doubling factor. The
+quotients \(Z(s)/L(s+1/2)\) are holomorphic at zero and at
+least one has nonzero value there. This statement uses no
+factor b in the quotient. Li–Liu multiply this quotient by
+\(b_{6,v}(s)\), a unit at zero. The two tests are equivalent.
+
+There is a range trap in citing §11. The authors impose
+\(d(n)<m\le 2d(n)\) from §11.4. One may take the auxiliary
+Hermitian variable m=8, n=6 in the unitary case d(n)=n,
+with both splitting characters trivial, to read just the
+local assertion in precisely this range. In §§11.5–11.6
+the section for the unrestricted local integral lives on
+the double of U₆ and the inducing character is χ_V. Neither
+the auxiliary dimension nor a special theta section enters
+that assertion. It is for the family with variable s. We
+do not set s to the rank-eight Siegel–Weil point or use
+Theorem 11.4. The rank-six global formula is a separate
+convergent-range input.
+
+** Why the factor is a unit at every finite place
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4fd4660efad
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+Here is an independent derivation from that local assertion.
+Use Cartan decomposition, the usual double-coset volume bound
+and the Harish-Chandra estimate for K-finite coefficients of
+tempered representations with unitary central character.
+These standard estimates are inputs. Write Q for the size
+of the residue field of E in the field case, and of D in
+the split case. Use normalized absolute values. Up to fixed
+compact factors the elementary divisors in the field case
+have valuations
+\[
+ (m_1,m_2,m_3,-m_3,-m_2,-m_1),\qquad m_1\ge m_2\ge m_3\ge0.
+\]
+Put \(M=m_1+m_2+m_3\). In the split case the group is GL₆(D),
+with arbitrary decreasing Cartan integers \(m_i\) for \(1\le i\le6\).
+Put \(M=\sum |m_i|\) there.
+
+A standard section evaluated on \((g,1)\) has absolute value
+bounded, locally uniformly in s, by
+\[
+                    C Q^{-(3+\Re s)M}.
+\]
+Indeed in the column convention take a generating top exterior
+vector of the diagonal isotropic plane and act by \((g,1)^{-1}\).
+Its exterior norm for diagonal g is the product of the larger
+of 1 and the absolute value of each inverse elementary divisor.
+This follows by expanding the wedge in the two coordinate
+summands. Compact left and right factors cost bounded constants.
+In the split algebra take the product in the two factors,
+where the second GL action is contragredient. This yields
+\(Q^M\) in both conventions up to bounded factors. In Siegel
+Iwasawa coordinates the norm is the inverse of the absolute
+Levi determinant up to the same bounded factors. The parabolic
+modulus on the Levi is \(|\det|_E^6\), using the product norm
+in the split algebra. Its square root accounts for the 3.
+A fixed change from the diagonal to the antidiagonal plane
+does not change the estimate.
+
+Volume times a tempered matrix coefficient is bounded by a
+polynomial in \(1+M\) times \(Q^{D_0/2}\), where
+\[
+ D_0=5m_1+3m_2+m_3\quad\hbox{or}\quad
+ D_0=\sum_{i=1}^6(7-2i)m_i,
+\]
+respectively. In the field case the short positive roots
+\(e_i\pm e_j\) have E-valued coordinates and \(2e_i\)
+has a one-dimensional base-field coordinate with scaling
+by the norm. Thus the same exponents apply at ramified
+places too. In the split case taking differences gives the
+displayed sum, with no central growth. More explicitly the
+Cartan volume bound is \(O(Q^{D_0})\) and the coefficient
+bound is \(O((1+M)^A Q^{-D_0/2})\) for a fixed A. The
+estimate along the split center uses the unitary central
+character.
+In particular \(D_0\le 5M\). There are only
+polynomially many Cartan points for each M. The product is
+therefore summable locally uniformly for \(\Re s>-1/2\).
+This proves holomorphy of every standard Z near zero.
+
+Some Z is nonzero at zero. Take a matrix coefficient equal
+to 1 near the identity. The graphs of isometries form the
+open orbit in the doubled isotropic Grassmannian. At s=0
+specify on that chart the indicator of a sufficiently small
+compact open subgroup using the representatives \((g,1)\).
+Extension by zero gives a smooth section there and its compact
+picture extends it to a standard family. The integral at zero
+is the volume of the subgroup. Thus L cannot have a zero,
+since all normalized quotients are holomorphic, and L cannot
+have a pole, since all Z are holomorphic and one quotient
+is nonzero. This recovers the necessary finite local order
+without identifying any ramified L-factor with a GL factor.
+
+** Infinity and passage back to the global value
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4fc586412b6
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+Li–Liu (G6), Assumption 3.1(1) and Definition 3.3 give the
+real convention. Use the holomorphic representation with lowest
+type \(\det^3\boxtimes\det^{-3}\), or conjugate the comparison
+throughout. The complex argument exponents are
+\(5,3,1,-1,-3,-5\). Formula (3.2) gives
+\[
+ L_v(s+1/2)=\prod_{i=1}^3
+        \big(2(2\pi)^{-(s+i)}\Gamma(s+i)\big)^2 .
+\]
+In particular the arguments at zero are 1, 2 and 3 twice,
+and complex conjugation preserves the multiset. Remark 3.4(1)
+identifies this as an allowed doubling normalization up to an
+entire zero-free function. This latter comparison is an input.
+It is independent of the finite local statement in Remark 3.5.
+For the order one may alternatively use the Cartan proof above
+at infinity under the local gcd assertion there. For U(3,3)
+write the singular values as \(\exp(\pm x_i)\), \(x_i\ge0\).
+The section decays as \(\exp(-(6+2\Re s)\sum x_i)\)
+because the complex absolute value is squared. The volume
+times coefficient grows at most polynomially times
+\(\exp(5x_1+3x_2+x_3)\). A smooth bump in the graph chart
+paired with a coefficient nonzero near 1 gives nonzero
+integral. Compact-picture K-finite approximation preserves this
+by the integrable uniform bound. The direct gamma formula is
+simpler here.
+
+Li–Liu (F4) gives \(b_{6,v}(s)=\prod_{i=1}^6
+ L_v(2s+i,\eta_v^{6-i})\). Every local factor is regular
+and nonzero at zero, including \(L_v(1,1)\) at a split
+finite place. Globally the first factor is \(L(1,\eta)\)
+with η nontrivial quadratic, so no global zeta pole occurs.
+All others have argument at least two. Outside a finite set
+the doubling and GL factors agree by the spherical formula.
+At the omitted places the doubling factors are units as above,
+and the GL factors are units by temperedness. Analytic
+continuation therefore identifies orders at the center. There
+is no assertion of pointwise convergence of an infinite
+product there.
+
+For the global implication use Li §§2.4–2.5 in their own
+normalization. The incoherent case forces a zero, hence is
+excluded by central nonvanishing. For the coherent collection
+the real local theta choice is assumed to give the definite
+target, so that convergence holds. The equal-rank formula
+then gives the nonzero lift. This uses local theta dichotomy
+and the global functional equation as inputs. The gamma
+computation does not prove a real theta identification,
+and an entire zero-free change of normalization is used
+only to compare orders, never to transfer an epsilon sign.
+
+* Sources and limits
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4fb26321897
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+All SHA-256 values below were checked on shared cache PDFs.
+The citations pin the statements actually used. No journal
+version is inferred from a preprint.
+
+- Partial · [[https://arxiv.org/abs/2509.18615v1][arXiv:2509.18615 v1, Peng]],
+  cached text 4200–4218 and reference entries 5546 and 5645–46,
+  for the compact-induction use and bibliography. Doubling
+  comparison 3804–3820. SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- Partial · [[https://arxiv.org/abs/1409.6824v2][arXiv:1409.6824 v2, Gan–Ichino]],
+  Theorem 4.4(i), lines 833–860. For the applications of
+  big and small theta see [[file:theta-repair.org][the separate repair]]. SHA-256
+  =4aaf7bd6281dd8726cdfca2de32b6f515924a8277865684fc9e011770ec0be5e=.
+- Partial · [[https://arxiv.org/abs/1803.07662v1][arXiv:1803.07662 v1, Mœglin–Renard]],
+  pp. 9–10, 600–641 especially §3.5, introduction 97–110.
+  SHA-256
+  =fd5423387c22d41f5434a31156df3de696e7ce4f65352f9cc61e3d7413fa1582=.
+- Partial · [[https://arxiv.org/abs/1810.04198v2][arXiv:1810.04198 v2, Fintzen]],
+  §8 standing assumptions and Theorem 8.1 with the end of
+  the proof, 2301–2364. SHA-256
+  =bd332fd73956082656d767870566fdafd0fce3d834cccb223779a7724c3da8cc=.
+- Partial · [[https://arxiv.org/abs/math/0607622v2][arXiv:math/0607622 v2, Stevens]],
+  scope 9–15 and 45–49, Definition 6.17 at 3826–38 and
+  Theorem 7.14 at 4740–42. SHA-256
+  =b5b409260344f0d86fbe98bee2c046971a5e9042ab8174f199343d10b5857109=.
+- Partial · [[https://arxiv.org/abs/1207.4709v3][arXiv:1207.4709 v3, Gan–Qiu–Takeda]],
+  d(n) at 515, §11.1–2 at 4393–4409 and 4418–4445,
+  §11.4 at 4524–55, §11.5–6 at 4575–82 and 4596–4643.
+  The normalization/nonzero test at p.54 is cited there
+  from Yamana and used above as an external theorem. SHA-256
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=.
+- Partial · [[https://arxiv.org/abs/2006.06139v5][arXiv:2006.06139 v5, Li–Liu]],
+  (F4) 665–681, (G6) 864–874, (H5) 744–747,
+  Assumption 3.1 and Definition 3.3 with (3.2), Remarks
+  3.4–5 at 1096–1160 and 1192–96. SHA-256
+  =b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289=.
+- Partial · [[https://arxiv.org/abs/2402.12159v2][arXiv:2402.12159 v2, Li]],
+  §2.4 doubling setup at 311–329, spherical computation
+  349–388, Theorem 2.4.1 and §2.5 at 396–461.
+  SHA-256
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=.
+- Secondary only · [[https://doi.org/10.1007/s00222-013-0476-x][Yamana, L-functions and theta correspondence
+  for classical groups]], through the preceding §11.6,
+  Li–Liu Definition 3.3 and Remarks 3.4–5, and Peng 4.4.4.
+  Cache lookup by DOI missed. The publisher PDF path returned
+  HTML, the author's bibliography points to the publisher,
+  and OpenAlex supplied no PDF. No direct verification of
+  Theorem 5.2 or Lemma 7.2 of the journal article.
+- Partial · [[https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1826-20.pdf][RIMS:1826-20, Yamana, Multiplicativity of the L-factors]],
+  scanned pages 214 and 219 checked visually on the cached
+  PDF. The former specializes the discussion to orthogonal
+  groups, the latter compares GL factors. I did not import a
+  unitary-group statement from this exposition. SHA-256
+  =aa6157d4a7bf290ad2fdc57f239bbaa327418032a004d81d6bde5d12c72ea908=.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2730b-4f68-723e-aa22-c4fa87c55a90
+:ADDED: [2026-12-13 Sun 22:34]
+:END:
+
+- Settled the small-place objection. The residue prime for
+  compact induction is 13 even when the induced Weil group
+  has wild order divisible by 13. It is the Weyl group
+  order that enters Fintzen. Stevens removes even that test.
+- Settled why two-dimensional summands pose no Jacquet
+  obstruction. Each has Jordan size one. Supercuspidality
+  follows for all allowed labels, including the dual type.
+- The ordinary integral estimate and a graph-chart test
+  recover the unit assertion directly from the local gcd
+  theorem. Restricting to theta sections would lose the
+  graph-chart test. The gcd theorem and the real normalization
+  comparison remain explicit imports. The unavailable primary
+  Yamana proof is the remaining source gap for a deeper audit.
+- No conclusion here replaces the actual Bessel functional,
+  real lowest-type calculation, global seesaw or the other
+  inputs to [[file:assembly.org][the assembled proof]].
