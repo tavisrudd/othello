@@ -607,3 +607,9 @@ id = "surviving_multiple_losses"
 dir = "papers/surviving-multiple-losses"
 main = "main.tex"
 lane = "main"
+
+[[paper]]
+id = "frobenius_avoidance"
+dir = "papers/frobenius-avoidance"
+main = "frobenius_avoidance.tex"
+lane = "cubic-threefolds"

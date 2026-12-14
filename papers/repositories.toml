@@ -1149,3 +1149,11 @@ paper_ids = ["surviving_multiple_losses"]
 disposition = "active"
 include_release_pdfs = true
 release_output_policy = "immutable-source"
+
+[[repository]]
+name = "frobenius-avoidance"
+source = "papers/frobenius-avoidance"
+paper_ids = ["frobenius_avoidance"]
+disposition = "active"
+include_release_pdfs = true
+release_output_policy = "immutable-source"
