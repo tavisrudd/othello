@@ -11,6 +11,7 @@ for row in Path(__file__).with_name('pencil.txt').read_text().splitlines():
     assert len(points)==len(set(points))==4
     for x,y in combinations(points,2):
         assert pt((i+j)%3 for i,j in zip(x,y)) in points
+        assert pt((i-j)%3 for i,j in zip(x,y)) in points
     for i in range(5):
         lines.append(frozenset(pt(x[i:]+x[:i]) for x in points))
 assert len(set(lines))==len(lines)==35

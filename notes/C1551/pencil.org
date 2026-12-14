@@ -56,4 +56,4 @@ witness. Use --write only for intentional regeneration.
 No Evolve step needed since the native Boolean constraints
 suffice. Evidence is positive only. No exhaustive negative or
 timing. [[file:pencil.sha256][SHA-256 manifest]]. Bytes for pencil.py, pencil.txt
-and check_pencil.py respectively 2831, 168 and 929.
+and check_pencil.py respectively 2831, 168 and 986.
