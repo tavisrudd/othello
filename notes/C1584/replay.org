@@ -74,6 +74,33 @@ the tail. Its square also sifts in the tail. Thus adjoining it doubles
 the tail group. The product size is exactly two raised to the number
 of stored pivots, and the per-depth pivot counts are the dimensions.
 
+* Comparing membership decisions
+:PROPERTIES:
+:ID: org:01a2760b-fe2d-75b7-a103-f4017c4c366e
+:ADDED: [2026-12-14 Mon 12:33]
+:END:
+
+Schema 2 adds a check of [[file:recognition.org][direct recognition]] after the initial
+finite replay. With standard coordinate indices 0 through n−1, the
+ordered fan has \(v_i=e_0+2(e_1+\cdots+e_{i-1})+e_i\) and pairing
+covector \(x_0-x_i\), by applying the displayed half twists. Thus
+the upper pairings are one. Dropping the first row and column of
+\((I-g)/2^s\) gives the upper unitriangular fan matrix times the
+normalized tensor. The checker recovers the tensor by back substitution.
+Every listed nontrivial fan word passes, 23,920 occurrences across
+the nine cases in one traversal. This counts repeated images.
+
+For each case, take z to be each nonempty binary sum of fan vectors.
+For every depth d from one through the first full layer compare the
+direct criterion on \(T_z^{2^d}\) and on its left translate by the
+product of the stored subgroup representatives in insertion order
+against exact subgroup sifting. There are 512 accepted and 1,916
+rejected probes in one traversal, with no disagreements. Repeat in
+the reverse traversal, forming its own product, and check the same
+counts. The sifter uses only the original ambient matrices. This
+comparison is exhaustive over the specified probes, not the ambient
+finite group. The proof of sufficiency is separate.
+
 * Replay
 :PROPERTIES:
 :ID: org:01a27604-a2cb-76ab-a8c5-527687987aa3
@@ -98,5 +125,5 @@ sift representatives. Both runs must give the same counts. The replay
 depends on the generator formula, the free-group collection argument,
 and the sift closure argument above.
 
-The checker is 6,216 bytes and the JSON certificate is 2,372 bytes.
+The checker is 8,719 bytes and the JSON certificate is 2,776 bytes.
 The adjacent manifest records their SHA-256 digests.

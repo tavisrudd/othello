@@ -139,8 +139,8 @@ This proves equality without first proving closure of the test set.
 :ADDED: [2026-12-14 Mon 12:28]
 :END:
 
-The [[file:cold-referee.org][cold read]] and [[file:replay.org][finite replay]] cover the underlying layers.
-This subsequent criterion received a separate directed algebraic
+The [[file:cold-referee.org][cold read]] covers the underlying layers. The extended [[file:replay.org][finite replay]]
+also compares membership decisions. This criterion received a directed algebraic
 check. Sol checked the exceptional equations, including a second
 calculation on the two standard triple brackets, and the bound on
 each fibre of lifts. The direct test has not had a cold read.
