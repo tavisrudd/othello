@@ -1,0 +1,164 @@
+#+title: C1551 · Fixed binary hardness and an ordering condition for overlapping failures
+#+date: 2026-12-13
+
+Private deductions for [[file:index.org][C1551]]. One external source, zero full
+reads. Kundu, Nandi and Saurabh, [[https://arxiv.org/abs/2611.16333v1][When Elements Fail: Weighted
+Fault-Tolerant Matroid Bases]], depth =partial=, preprint v1,
+§5 definitions and Theorem 6 with the opening of the reduction,
+lines 2094–2143, as recorded in [[file:../C1550/extension.org][the audit]]. Cache
+=arXiv:2611.16333=, SHA-256
+=8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea=.
+Their graph obstruction uses a uniform matroid. The following
+variant uses only parallel copies of a single binary circuit.
+The upper bound uses [[file:maps.org][the finite relation test]]. No absence claim.
+
+* Question
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9aeca335418
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+Use nonnegative additive purchase prices. For rank zero return the empty selection.
+Given a list of failure scenarios, the purchases must span before
+a loss and after any one listed scenario disappears. A scenario
+removes just its intersection with the purchased indices. All
+subsets of such intersections are harmless to include as tests
+by monotonicity. This differs from asking for all losses of a
+fixed number of purchases. Failure sets can distinguish two
+identical offers at different indices.
+
+* Hardness with only r+1 distinct directions
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9adbada3520
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+Reduce a graph clique question of size $\ell\ge3$. Form $\ell$
+color classes of candidates, each containing one copy of every
+graph vertex, duplicated if needed so that every class has at
+least two offers. An empty graph with no vertices is an immediate
+no. Give each offer unit price. With $r=\ell-1$ use the $r$
+binary basis vectors and their sum as the $\ell$ class directions,
+one indexed row per offer. Include a two-offer scenario for every
+pair within a class. Between classes include all pairs corresponding
+to the same vertex or a nonedge. The budget is $\ell$.
+
+A clique gives one compatible offer per class. No listed scenario
+hits more than one and every $r$ of the class directions form a
+basis. Conversely every offer belongs to a scenario, so any
+solution needs at least $r+1$ purchases. At budget $r+1$ it can
+contain no listed pair, since only $r-1$ rows would remain.
+Hence it uses exactly one per class and identifies distinct
+pairwise adjacent vertices. This proves a parameterized reduction
+from Clique, hence W[1]-hardness in rank even over a fixed binary
+field with two-element scenarios. The same circuit works over
+any field. The parallel copies matter. A simple binary matroid
+has at most $2^r-1$ nonloop elements and admits brute force in
+rank. There is no contradiction with a positive result for all
+pairs equally vulnerable.
+
+* Bounded degeneracy permits exact selection
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9ac719cd30b
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+Join offers in a graph when some listed scenario contains both.
+Suppose every nonempty induced subgraph has a vertex of degree
+at most $d$. Repeated removal gives an order in which each vertex
+has at most $d$ later neighbors. Every scenario is a clique of
+size at most $k=d+1$. The result below allows unbounded degree
+and unbounded frequency of a single offer. Fix field size and
+a bound $b$ on dimensions of offers appearing in scenarios.
+Other offers are safe. Then the problem is fixed-parameter
+tractable in $r,d,b$ with polynomial dependence on explicit input
+size. For fixed $d,b,q$ the rank factor is $2^{O(r\log(r+1))}$.
+
+** Separating the few relevant indices
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9ab7c0e58ff
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+As in maps.org a short optimum has at most $N=(k+1)r$ offers.
+Given that unknown optimum, its indices and all their later
+neighbors occupy at most $s=(d+1)N$ positions. For each of a
+family of colorings of all $m$ indices run the search below.
+We need one coloring injective on that particular set.
+
+Here is an elementary deterministic family. Write distinct
+indices as binary strings of length $l=\lceil\log_2(m+1)\rceil$,
+interpreted as coefficient lists of polynomials over a binary
+extension of size $Q$ the least power of two greater than
+$s^2(l+1)$. For each argument in that field use the evaluation
+as a color. Each distinct pair collides at at most $l-1$ arguments,
+so the union of collisions on $s$ indices misses some argument.
+Field construction by trial as in maps.org is polynomial in $Q$.
+
+** What to record
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9aa4aef055d
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+Sweep in the removal order. Store the history in purchase order,
+including safe flags and vulnerable dimensions. For safe matrices
+keep only their contribution to the running sum.
+Use a short relation matrix per bought offer as in the first
+construction of maps.org. It suffices to try all matrices and
+keep the history of those for bought offers appearing in some
+scenario. Use the same column count $h$ as there, with $k=d+1$.
+For completeness, only the coordinate projections for subsets
+of a *common* scenario are required. There are at most
+$\sum_{j\le k}\binom Nj$ such tests before counting nonzero
+functionals. Use $q^h>q^{kb}\sum_{j\le k}\binom Nj$ if larger.
+The union bound applies verbatim. Keep the running sum and the
+ordinary independent row count with exterior price compression.
+
+Require distinct colors on bought indices. For each bought
+vulnerable index $i$ retain its color, the colors of its later
+neighbors, and the family of subsets of these neighbors lying
+in a common listed scenario with $i$. Compute the latter from
+each scenario containing $i$, ignoring all earlier vertices.
+Keep the empty subset too. Encode this table by at most $2^d$
+bits referring to the at most $d$ positions. Discard a purchase
+branch if its own color and these neighbor colors are not mutually
+distinct. Assign the same distinct-color requirement across
+purchases to safe offers, but give them no scenario tables.
+
+For every recorded subset whose colors occur among later bought
+indices, require joint row independence of the matrices at $i$
+and the corresponding indices. If an indicated color belongs to
+a bought safe index, reject that branch instead of using a matrix.
+This can be done at the end. A true hit set always occurs in the
+table of its earliest purchased member, even if an earlier
+unselected vertex also belongs to the scenario. Thus false
+color collisions can add constraints but never erase a true
+one. For the coloring injective on the optimum and its later
+neighbors, there are no false constraints on that optimum.
+The same history implies identical tests for any fixed suffix.
+Therefore the exterior-product replacement and minimum over
+colorings are exact.
+
+For fixed $d,b,q$ the matrices cost $O(r\log(r+1))$ bits in
+total. The color and table histories give at most
+$Q^{(d+1)N}2^{O(N(2^d+d))}$ possibilities up to counts and flags.
+This has the claimed parameter dependence, since for $a\ge1$
+the factor $(1+\log(m+1))^a$ is bounded by
+$(O(a))^a(m+1)$ by maximizing $x^a e^{-x}$. Color iteration
+and constructing the tables cost polynomial input factors and
+functions of the parameters. There is no claim of a linear
+sweep for arbitrary scenario lists.
+
+* Why this comparison matters
+:PROPERTIES:
+:ID: org:01a271f0-6b08-76db-b784-b9a9bb805421
+:ADDED: [2026-12-13 Sun 17:25]
+:END:
+
+One star of pair scenarios is allowed at $d=1$ even if one offer
+belongs to every scenario. The negative example uses unrestricted
+overlap on many parallel copies. The disjoint menu argument of
+C1550 remains preferable for large disjoint groups of bounded
+row rank, whose cardinalities can be arbitrarily large. The two
+positive conditions are incomparable.

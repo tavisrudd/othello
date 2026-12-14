@@ -160,7 +160,8 @@ future stack test depends only on the regenerable history and
 the future choices. Every future matrix sum depends only on $D$
 and the updates. Thus wedging with a successful suffix proves
 the usual no-more-expensive replacement, even when the earlier
-purchases have changed. No old row is read by the stack test.
+purchases have changed. The stack test reads stored exceptions and regenerated rows, never old input columns.
+Report infeasibility if no terminal state succeeds at any seed.
 At the end require row count $r$, $D=0$ and the stack tests.
 Both directions now follow from the existence proof and the
 cancellation argument. A predecessor chain recovers purchases.
