@@ -47,7 +47,7 @@ Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
-Start with [[file:reviews-2.org][the two routes and the second referee report]].
+Start with [[file:../C1562/review.org][the consolidated revision and outstanding specialist questions]] and [[file:reviews-2.org][the two routes]].
 See [[file:period-crosscheck.org][the period check]], [[file:yamana.org][the direct doubling integral]], [[file:labels-audit.org][the labels]] and [[file:packet-crosscheck.org][the odd packet check]].
 The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
 See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][private revision]].

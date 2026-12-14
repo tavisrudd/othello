@@ -27,6 +27,8 @@
 
 Use [[file:../C1554/reviews-2.org][the independent proof audit]] and [[file:brief.org][editorial charter]].
 
+[[file:sym5_fano_selmer.pdf][Private PDF]] · [[file:review.org][Reviews and corrections]] · [[file:revision.patch.gz][Source patch]]. Hold for specialist review of R1.
+
 * Scope and gate
 :PROPERTIES:
 :ID: org:01a27303-1501-7323-98fb-b90d15d12035

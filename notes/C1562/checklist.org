@@ -2,10 +2,9 @@
 #+date: 2026-12-13
 
 See [[file:brief.org][the charter]] and [[file:../editorial/checklist.md][the editorial rules]].
-Pending. Supply the revision and locator for each completed check
-and give the reason for each inapplicable item. Record issues by
-stable ID with severity, evidence, owner, disposition and retest
-per [[file:../editorial/review-workflow.md][the review workflow]]. Earlier reads concern specific arguments in the original text or private notes.
+See [[file:review.org][the review and issue ledger]] for revisions, locators and checks
+under [[file:../editorial/review-workflow.md][the review workflow]]. The private revision is ready for
+specialist review. R1 remains open. No export or visual companion.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -40,23 +39,23 @@ a distinct report.
 :ADDED: [2026-12-13 Sun 22:26]
 :END:
 
-- [ ] Freeze the exact review revision. Follow =review-workflow.md= and use the
+- [X] Freeze the exact review revision. Follow =review-workflow.md= and use the
   context envelope and role prompts in =prompts/=. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use =notes/visual-proof-design.md= for the plate
+- N/A. For a visual companion, use =notes/visual-proof-design.md= for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
 - [ ] Resolve correctness blockers. Verify affected claims and the reader's route
@@ -69,7 +68,7 @@ a distinct report.
 :ADDED: [2026-12-13 Sun 22:26]
 :END:
 
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,

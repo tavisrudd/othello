@@ -1,0 +1,197 @@
+#+title: sym5-fano-selmer · what changed and what still needs a referee
+#+date: 2026-12-13
+
+[[file:sym5_fano_selmer.pdf][Read the revised paper]] · [[file:revision.patch.gz][Source changes]] · [[file:brief.org][Brief]] · [[file:checklist.org][Checklist]] · [[file:../C1554/index.org][Proof audits]]
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27351-8837-75e1-a6fb-bfd85c0ca1df
+:ADDED: [2026-12-13 Sun 23:50]
+:END:
+
+Ready for specialist review. Hold the release. Keep the arithmetic
+basis theorem at seven independent. With the verified numerical
+inputs the central order at 176c2 is zero or two. To conclude
+two, the revision uses either the fixed-prime theorem with its
+comparison assumption (P) or a direct argument with the imported
+inputs listed under (D). The [[file:../C1554/replay.org][numerical replay]] checks the three
+companion exclusions and the derivative. An interval around zero
+does not establish the central zero.
+
+There is a substantive reason to revisit the public claim before
+using it. In v0.6.0, =06c-integral-reciprocity.tex= lines 496–518,
+moving a split Hecke operator through the counting pairing
+produces the transpose character. In general this need not be
+the character used for the quotient. The correction conjugates
+the algebraic eigenvector before the chosen embedding. Equality
+of valuations alone cannot give descent. Separately, the public
+period citation does not settle equal rank and its comparison
+on the odd side overreaches the irreducibility hypotheses.
+The current public argument should not be cited as verification
+of unconditional order two. This assessment concerns the proof,
+not evidence of a contrary central value. Tavis owns any public
+clarification or replacement. No contact or publication occurred.
+
+* Versions and checks
+:PROPERTIES:
+:ID: org:01a27351-8837-75e1-a6fb-bfd75715cf91
+:ADDED: [2026-12-13 Sun 23:50]
+:END:
+
+- Preserved public baseline =a7410686b181cbf5a26902fcacd3b7d35401ea75=,
+  identical for this paper to the charter baseline. The release
+  PDF has SHA-256 =da72c9349bcf3d384d31c640d3704c764ef7527a1a9ad28e0ba917da816a2803=.
+- Private monorepo branch =private/c1562-sym5-fano-selmer= at
+  =f0bf76a63e6552f1368b68c34ac62676a9e0c8d2=,
+  checkout =~/.cache/othello/c1562-revision=, authoritative path
+  =papers/sym5-fano-selmer=. The source patch is the gzip -n
+  binary-capable git diff from the baseline excluding the PDF.
+  Checked forward against the baseline and in reverse against
+  this branch. SHA-256 =b5e48f1d16a194829f73864839d7847cbdf9a6f4eae1e674a0af72e42b325ec5=.
+- Final PDF 87 pages, SHA-256
+  =7de09a1541a722a838d09429cc4e69271e89051d012f7b234cc88073d751303b=.
+  Passed =make check= in the manuscript Nix shell. Reviewed
+  thumbnails of all pages and enlarged pp. 69–70 for the signs,
+  diagram, paragraph flow and displayed maps. The protected
+  disclosure, author line, README through its protected ending,
+  license and verification tree were compared with baseline
+  for their protected content. Verification hashes passed.
+  The private PDF was copied from the branch. No mirror change.
+- Same-scope approximate English word counts were 26,904 in
+  the public version, 33,822 in the cold copy and 35,119 now.
+  Recursively expand inputs, stop before the disclosure,
+  omit math, tables, comments, figures, references and commands.
+  About 31 percent growth. The added local construction, restricted
+  spectral comparison, period calculation, finite denominators
+  and supported diagram are substantive proof obligations. Both
+  comparisons favored keeping those arguments. The opening
+  separates the basis theorem from the analytic question. A
+  reader taking (P) can proceed directly to the final estimates.
+  No new visual companion was commissioned.
+
+* Review process and frozen inputs
+:PROPERTIES:
+:ID: org:01a27351-8837-75e1-a6fb-bfd6d7029142
+:ADDED: [2026-12-13 Sun 23:50]
+:END:
+
+Fresh isolated local Astra xhigh CLI readers received read-only
+packets without access to this checkout, earlier conversations
+or the network. The two journal reports first read the assembled
+84-page =e7c922d86623d41f2c0209a6dd8889990112a0b8=,
+PDF =fb0449ef50114877deccb9802450fa0f67f7a73da506e98638511e984bbec8a3=.
+Both recommended minor revision. Calibration was a separate
+pass. The inferred question, arithmetic geometry audience,
+cycle mechanism and conditional boundary matched the brief.
+
+Two independent comparative reports read the 86-page
+=29b5a489db6e1b495312c49a0c0f8e4d608d6c7e= against the
+69-page public baseline. Mathematics saw the revision as A,
+literary review as B. Both preferred the revision and called
+for major revision. The more demanding comparison governs.
+The single-row reader received the incidence file matching
+=e8e51eab8=, the doubling reader the period file matching
+that commit, and the level reader the assembled =3eeb8d171=.
+These are directed checks. The latest amendments have not
+had a further whole-paper cold read. All reviews are model
+reviews. None is human refereeing or a full independent replay.
+
+Reported hashes are SHA-256 of the input file list with digests,
+the prompt, and the original reply before trimming line-end
+whitespace. The linked reports preserve reviewer language.
+
+| Report | Manifest | Prompt | Reply |
+|--------+----------+--------+-------|
+| [[file:math-cold.md][math-cold]] | =2dd5ffe0abcc4ca522b14c5a4562538599e8456b55c92355c8e490d0c89cb598= | =9fcd648a6199b6025e4658638392d108d5cf74a632e2e3cea61653699c88015b= | =a9dd3c0271080c9d1b0a097e1e2c4e5a4eb1af3cad8aa7097a0080a286754c8f= |
+| [[file:literary-cold.md][literary-cold]] | =6c8bf53117bb491099622ebe43dd6c2afea5780a56a8b7d9bc2739af78d3c2a7= | =0bccf0be16461a1dbbf2ec37ce459bb2435cc689d1e50d72a5a5af2adddc3de7= | =9bea6abf5b1a8f4c34c2aefbfbccf4714bcbabb365a8fbe7e6ba0e30207847e2= |
+| [[file:math-calibrated.md][math-calibrated]] | =0892cbb7a9a029ed28119dfbf6fbc41f6253b11d81b9fa746968cbddf0dbcd83= | =d9020fa9d6cb4f43a7f0c3bbcde00df36a1c750974abb6f3029bcf746435d365= | =bd03ef2a0412e267c1c7f24974f17e880bb7624cf51c59c5ff98cbf7d81b10c0= |
+| [[file:literary-calibrated.md][literary-calibrated]] | =020305895f4a9cd6afbab803bd38f2a0afef85a7bec228cc65bbffaca84daf5f= | =ef300d78b9ce1e38ffb2116a8f861c443f35f7711c5cdbf18d56a887f97f73d6= | =9ee837969792b0e1dae923d9d149aaf4a49e4d447a299d9e6117e758fda87ece= |
+| [[file:mathematical-comparison.md][mathematical-comparison]] | =b9e78fc612480935d9302ac9e274bdae4c35b88e1c55b2a1f2b53ba8f504c288= | =77573c8e6abf7141fd43f73b9a13263a3d4851e726576f32f934ed5d69728424= | =3926514a8034e2cee7b5d71b75b28defa6f579128740cd94857507ba0153ec60= |
+| [[file:literary-comparison.md][literary-comparison]] | =a470f6cbe59370bdc80cbcc00677625f76fa383baaf7f085429ad05773da7255= | =26151bc91982d1d4ae1cd74814dabf52cba7e1def67a71a2aa7bd8a0a255daf6= | =03b0c1dd141bc2e2c4274bc0a67e3670bf2cdb28c3c1f6fdf5839d042d1cb263= |
+| [[file:single-row-directed.md][single-row-directed]] | =f246d5790f3820192ba6e33e9ccea69da87a40740463fa8f933e54b58d1b8264= | =0732f51d61209f49d558935cf681ca001fa5418cfbea6bfc7ee904f2688112bd= | =744add3a448195117d691e7d0ef265ad0277889e9607cfcd307ee2c935a8ff6e= |
+| [[file:doubling-directed.md][doubling-directed]] | =8efa703a8afcd03ce7329eb0262ae153c9a028f434e1daab90181c70fec39fbd= | =b7c297e22f20a7c026a4afa7417c0fef310d1776d0f76d63acedac8e2ad16ab2= | =547c46054fb66b52856bf0f124739970b9fb3bdc8ca4c9047f6506e8488794fc= |
+| [[file:level-directed.md][level-directed]] | =0d4dd9b7fed698a33837a68f9f17ea62c6cac964ae66d57ebace16f4ec53c68b= | =ce3bddfc237cda49fb241b532a149299733ea7321ef6ab328d5be60de90d9c2a= | =ddac9d12829c8bc81e51332f0df039e6161293e433008a13dc65f23c7f1634d2= |
+
+* Issues and disposition
+:PROPERTIES:
+:ID: org:01a27351-8837-75e1-a6fb-bfd58d8bdf6d
+:ADDED: [2026-12-13 Sun 23:50]
+:END:
+
+All implementation and editorial changes below belong to C1562.
+C1554 owns verification of imported mathematics. IDs refer to
+the reports above and to the issue group in this ledger.
+
+1. B1 · blocker in the baseline. The transpose, equal-rank and
+   parity issues prevent the unconditional implication. Keep the
+   revised abstract, Theorem 1.2 and §6.5 explicit about (P) and
+   (D). The direct route corrects the eigencharacter, twists the
+   even-dimensional constituent to restore algebraicity and
+   separates spectral containment from multiplicities. Checked
+   the fixed odd character and rank-six reconstruction against
+   [[file:../C1554/packet-crosscheck.org][the packet audit]]. Remaining gate below.
+2. M1, C1 · required. The spherical unit uses simplicity of
+   the central +1. The two exclusions $-p^{\pm1}$ apply to the
+   other operator. Cite the geometric construction before
+   Proposition 7.2.7, without importing its potential comparison.
+   Fixed in the incidence proof, retested against the single-row
+   and level reviews. The Lie and exceptional terms and corrected
+   coefficients are explicit. Upstream questions are separate
+   in [[file:../C1557/index.org][C1557]].
+3. M2–M5 · minor precision. Corrected the negative Kummer
+   representative, restriction to the valuation subspace, complex
+   induction and conjugate K3 characters, the reciprocal Euler
+   convention, Taylor and node indices, and export rounding in
+   §§4 and 7. Checked against the unchanged producer conventions.
+   The README gives absolute degree 48 and relative degree six.
+   The hand proof of the local conductors is distinguished from
+   the numerical checks in the tables and text.
+4. L1–L5 · reader and proof clarity. §§6.4–6.8 now distinguish
+   arithmetic Frobenius from the weight, fixed annihilator from
+   variable representative, and $L,m,j$ from the ultimate exponent.
+   The supported representative is tracked through both quotient
+   ambiguities. Table 7 points back to the evidence. Preserved the
+   introduction's distinction between the two classes at seven
+   and the single detector at 29. The extra contents list and a
+   separate technical part remain optional. Kept the proof in
+   sequence with the skip instruction for (P).
+5. D1 · substantive. Equal-rank unfolding now takes the arbitrary
+   section identity from the admissible eight-dimensional case,
+   isolates the spherical factors, and uses unnormalized sections
+   at bad places. No comparison of ramified local factors or direct
+   use of the out-of-range proposition. See [[file:../C1554/yamana.org][the period calculation]]
+   and [[file:../C1563/index.org][C1563]] on the independent normalization question.
+6. D2 · substantive. §§6.5–6.8 list the hypotheses for the
+   relevant levels, identify the common torsor by its base index,
+   and distinguish the arbitrary neat models from Peng's narrower
+   setup. The directed level review supports this under the
+   earlier inputs. The final revision takes the same integral
+   multiplier at each level, corrects the reference to the top
+   row, and uses $-p_S$ for both cohomological boundaries.
+   Rechecked the two paths on pp. 69–71 and the valuation conclusion.
+7. R1 · release hold. Request specialist assessment of the
+   equivariant supported comparison in Lemma 6.13 through integral
+   coefficients, including the level transport. Ask separately
+   which of the listed classification, genericity and transfer
+   inputs can be cited as established in this exact generality.
+   For (P) ask about Hypothesis 3.2.3 at this datum. Do not
+   conflate a proof conditional on those results with removal
+   of the conditions. Reassess the complete text after the replies.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27351-8837-75e1-a6fb-bfd4a0e544bd
+:ADDED: [2026-12-13 Sun 23:50]
+:END:
+
+- Settled in the revised deduction. A single detected row
+  suffices. The full odd potential isomorphism and an integral
+  decomposition of every odd packet are unnecessary. The same
+  sign on both support boundaries determines the specialization
+  and its valuation is insensitive to a common reversal.
+- The rational unrestricted tangent calculation explains why
+  residual minimality at new bad primes need not be uniform.
+  The [[file:../C1555/minimal-bypass.org][family audit]] records the separate quantifiers.
+- Open. External verification of R1 remains the limiting step.
+  The successful numerical checks and the arithmetic theorem
+  do not settle it.
