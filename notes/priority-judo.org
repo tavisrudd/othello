@@ -54,13 +54,13 @@ constraint or opens a route the old proof could not take. Specify which.
 :ADDED: [2026-12-14 Mon 11:50]
 :END:
 
-- *A common mechanism.* In [[file:C1578/index.org][C1578]], choose a graph of allowed pairs
-  of punctures. The edges of a star span the even subspace. A single
-  edge spans just one line. The same calculation explains why
-  pushing one puncture supplies level four while requiring deletion of
-  either of two punctures loses it. The proof recovers the star case
-  without assuming the one-point theorem.
-  See the [[file:C1578/2026-12-14-graph.org][private proof]] for the reduction and the odd-cycle test.
+- *Reverse the inclusion.* [[file:C1578/audit.org][C1578]] identified a prior answer to the
+  braid containment question. It gives the deepest principal subgroup
+  containing the image. [[file:C1584/layers.org][C1584]] asks for the first principal subgroup
+  contained in the image and computes the intervening layers. Test
+  the stronger form by deriving every assertion of the prior theorem,
+  including its explicit witness. [[file:C1583/rank-one.org][C1583]] tackles the exceptional
+  rank the prior theorem leaves open. Both are private proof candidates.
 - *Recover the original bound.* In [[file:C1577/angle-bridge.org][C1577 Part A]], let the code leak.
   The quantitative bound tells us how much leakage is unavoidable if
   the rotation is too small. Setting leakage to zero recovers the exact

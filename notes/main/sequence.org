@@ -9,9 +9,9 @@
 :END:
 
 While quota is limited, verify the four private results in this order.
-Start with the braid result because a short argument could settle the question in Brendle–Margalit’s correction.
+Start with the braid classification. Build on [[file:../C1578/audit.org][Lupini’s theorem]] and test what determines the full integral image.
 
-1. [[file:../C1578/index.org][C1578 · braid containment]] — verify the level-16 claim for two point pushes. Check priority for the graph theorem.
+1. [[file:../C1584/index.org][C1584 · exact indices and levels]] and [[file:../C1583/index.org][C1583 · four strands]] — check priority and review the [[file:../C1584/decision.org][combined theorem]] before drafting.
 2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
 3. [[file:../C1577/angle-bridge.org][Quantum leakage · C1577 analysis]] — check priority for the quantitative angle bound and decide [[file:../C1577/decision.org][what belongs in ame_lu]].
 4. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].

@@ -44,7 +44,7 @@ Tavis owns sending. Keep drafts and evidence under =notes/C1579/=. Never infer a
 
 Start with [[file:../C1578/index.org][Brendle–Margalit]]. Check the exact version and any later correction. Separate possible errata from answers to questions. Add any verified cases from [[file:../C1573/index.org][C1573]] or [[file:../C1577/index.org][C1577]] with pinpoint, argument, impact and a short draft. Record dispositions here.
 
-[[file:brendle-margalit.org][Brendle and Margalit · open question and possible even-rank typo]].
+[[file:brendle-margalit.org][Brendle and Margalit · preprint notation and correction rank]].
 
 [[file:../C1580/index.org][Mestre · arithmetic or geometric correspondence]].
 
