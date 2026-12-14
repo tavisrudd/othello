@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1552
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1551 extends the claims beyond C1550. Check priority before proposing the paper split.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 17:47]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 17:50]
+  Note: Bounded comparisons complete. C1553 takes the finite-field algorithm.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,13 +39,20 @@ Start with [[file:../C1551/review.org][C1551 proofs]] and [[file:../C1550/ledger
 
 Private reports under notes/C1552/ per [[file:../literature-audit-conventions.md][audit conventions]]. No manuscript edits.
 
-* TODO Audit the extended resilient selection algorithms and exact cover thresholds
+* DONE Audit the extended resilient selection algorithms and exact cover thresholds
 :PROPERTIES:
 :ID: org:01a271f9-dcb7-75be-ba4d-a3fd0d2f14e3
 :ADDED: [2026-12-13 Sun 17:35]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 17:50] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Compare multiple losses and arbitrary-field repairs first, then
 separator profiles, sparse failure menus and ternary thresholds.
 Return a claim ledger and recommended paper scopes with open
 source gaps explicit. Apply bounded extraction on pre-emption.
+
+[[file:algorithm.org][Algorithm ledger]] · [[file:menus.org][Scenarios and profiles]] · [[file:ternary.org][Ternary covers]] · [[file:../C1553/index.org][C1553 paper]].

@@ -1,0 +1,44 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1553
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved the standalone finite-field algorithm charter on 13 December. One focused paper cycle before flagship verification.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27206-2cee-77b5-ada2-6e3fd79527c0
+:ADDED: [2026-12-13 Sun 17:48]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 17:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1553 — surviving-multiple-losses — finite-field optimization under simultaneous failures
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27206-2cee-77b5-ada2-6e3eae9a38c8
+:ADDED: [2026-12-13 Sun 17:48]
+:END:
+
+[[file:../C1552/algorithm.org][Priority comparison]] · [[file:../C1551/maps.org][Proof]] · [[file:charter.org][Approved brief and review gates]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27206-2cee-77b5-ada2-6e3d73e1910d
+:ADDED: [2026-12-13 Sun 17:48]
+:END:
+
+Own notes/C1553 and papers/surviving-multiple-losses. Review, validate and export locally.
+
+* TODO surviving-multiple-losses — finite-field optimization under simultaneous failures
+:PROPERTIES:
+:ID: org:01a27206-2cee-77b5-ada2-6e3c87a350a1
+:ADDED: [2026-12-13 Sun 17:48]
+:END:
+
+Return a standalone, reviewed proof and a release-ready local mirror.

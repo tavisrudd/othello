@@ -1,0 +1,103 @@
+#+title: surviving-multiple-losses · Editorial decisions
+#+date: 2026-12-13
+
+Tavis Rudd approved the new standalone scope on 13 December
+after the C1552 comparison began. Baseline [[file:../C1551/maps.org][maps.org]] at
+1a61e6165. New paper, no baseline PDF. Owner C1553 main.
+
+* Scope and calibration
+:PROPERTIES:
+:ID: org:01a27207-bce7-707e-8191-c903160380fd
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+Parameterized algorithms readers want a minimum price after
+any k vulnerable purchases fail. Assume basic linear algebra
+and dynamic programming. For coding readers explain why
+indexed subspaces fail together and why a relation matrix
+must project onto a whole lost stack. Lead with thm:selection,
+the finite-field operation count. Use m offers, rank r, field
+size q and vulnerable dimension bound b. Safe dimensions
+unrestricted. Theorem and proof by hand. No timing claims.
+
+Open with a pair of equal columns failing jointly. Shorten
+the optimum, characterize losses by coordinate projections,
+encode free columns by monomials, avoid the roots jointly,
+then retain cheapest independent exterior vectors at each
+state. Expand why a single extension value can test base-field
+independence, and why the exceptional rows alone suffice.
+Close with the cost and what happens as the field grows.
+Defer arbitrary fields, geometry and scenario variants.
+Use [[file:../C1552/algorithm.org][M1, M2 and the four calibrated passages]].
+Keep the disclosure, byline, license and citation conventions
+of surviving-block-loss. A concise paper with no separate guide
+in this priority cycle. Protect the proof from demo details.
+
+* Checklist
+:PROPERTIES:
+:ID: org:01a27207-bce7-707e-8191-c902f1cb551c
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a27207-bce7-707e-8191-c901be44fe77
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a27207-bce7-707e-8191-c90064ea31d3
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a27207-bce7-707e-8191-c8ff705f91c3
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.

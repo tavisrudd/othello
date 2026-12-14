@@ -1,0 +1,114 @@
+#+title: C1552 · Comparison for surviving-multiple-losses
+#+date: 2026-12-13
+
+Zero full texts. Four partial preprint reads including the
+version-pinned records reused below. No citation graph or general
+priority claim. The comparisons concern stated operation bounds.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27207-4a28-7234-bb11-e9f9ce7ae535
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+Web search, 13 December. First eight headings carrying HTTPS
+links per query, 64 records with repeats. Screened titles and
+URLs for spanning under failures in represented matroids or
+linear systems with a purchase objective. Generic search indexes,
+fragments lacking an identifiable problem, coding with a fixed
+frame and other objectives did not inform the verdict.
+
+1. ="fault-tolerant matroid bases" rank field faster parameterized 2026 weighted=
+2. ="fault-tolerant" "linear matroid" grouped failures rank k representative family basis algorithm finite fields spanning=
+3. ="robust" subspace selection erasures minimum cost spanning rank linear matroid subspaces block failures FPT=
+4. ="fault tolerant" matroid basis "rank" single exponential 2^O algorithm site:arxiv.org=
+5. ="resilient spanning" "matroid" "finite fields" group survival cost bases fixed parameter=
+6. ="When Elements Fail" "Kundu" parameterized compression matroid algorithm fault November December 2026 rank=
+7. ="robust matroid" "bundles" fault tolerant spanning minimum cost subspace rank field=
+8. ="subspace" "erasure" spanning minimum cost resilient frames selection fault tolerant rank algorithm=
+
+No closure beyond this screen. MathSciNet, Scholar and zbMATH
+not covered. No inference from missing index access. No journal
+version substituted. Unidentified results remain a gap.
+
+* Evidence and charter calibration
+:PROPERTIES:
+:ID: org:01a27207-4a28-7234-bb11-e9f88a56dcb4
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+1. Bentert et al., /Fault-Tolerant Matroid Bases/, depth =partial=,
+   [[file:../C1550/ledger.org][C1550 oracle row]] and [[file:../C1503/comparison.org][C1503 comparison]] for preprint
+   v1, authors, links, cache hashes and exact passages. Theorem 1
+   and the opening distinguish oracle access. Put the explicit
+   field representation in the first theorem here.
+2. Kundu, Nandi and Saurabh, /When Elements Fail/, depth =partial=,
+   [[file:../C1550/algorithms.org][C1550 algorithm record]] for v1, hash and passages.
+   Rechecked cached text lines 124–143, 1976–1995, 2018–2059
+   and 2478–2486. See also [[file:../C1551/review.org][the coefficient estimate]].
+   Match the safe and vulnerable distinction of Theorem 2.
+   Compare to Corollary 1 only for single columns. Their final
+   question concerns arbitrary fields and common completions.
+3. Fomin et al., /Efficient Computation of Representative Sets
+   with Applications in Parameterized and Exact Algorithms/,
+   depth =partial=, [[file:../C1550/algorithms.org][same record]] for v4, key, hash,
+   passages and URL. Theorem 3 and Claim 3.1 motivate giving
+   the exchange step immediately after the price-ordered basis.
+4. Qichao Wang and Daoyu Dong, [[https://arxiv.org/abs/2611.15205v2][Algorithms for Robust Dedicated
+   Actuator Placement]], depth =partial=, v2 via shared cache
+   =arXiv:2611.15205=, SHA-256
+   =ad4a31d540a1e3b6fcb2d05d77fb464f467128ef9811769a1f0c246d2c32cd58=.
+   Extract lines 1–19, 64–80, 106–116, 730–746. Theorem 5.1
+   imposes surviving coverage of disjoint groups of elements.
+   The failure unit is an element. Explain the failure unit
+   before discussing block size here.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a27207-4a28-7234-bb11-e9f7495c58fd
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+- M1 · [[file:../C1551/maps.org][Finite-field theorem]]. Compare deterministic
+  weighted optimization at equal field, budget and rank for
+  singleton purchases. The displayed exponent in Corollary 1
+  is quadratic in rank for fixed budget. Our exponent is
+  O(r log(r+1)) in that regime. The proof also handles arbitrary
+  safe dimensions and a variable budget. The earlier one-loss
+  paper already attains the rank dependence for one loss of
+  bounded vulnerable blocks with no safe purchases. Attribute
+  sparsification and representative families. Claim no first.
+- M2 · Distinct monomials, root avoidance and expanding one
+  field element are elementary. Emphasize their combination
+  with at most r exceptional rows and the sufficiency of this
+  history for all later stack tests. No claim to invent any
+  of the ingredients separately.
+- A1 · [[file:../C1551/review.org][Arbitrary fields]]. Count the sharper degree bound
+  at one failure as an inference from their equation (19).
+  Retain the grouped repair argument privately. No general
+  resolution of their closing question.
+- A2 · Even the fixed-field scalar enumeration can absorb the
+  log k in its displayed exponent. With at most (k+2) times
+  the number of directions available, pad that universe up to
+  the cap B=(k+1)r if smaller. The standard subset count to B
+  is at most (e times padded size / B)^B, hence exp(O(kr²))
+  for fixed field. Compare rank dependence only.
+
+No changed verdict for surviving-block-loss. Its article, ledger,
+snapshot and public summary require no correction from this comparison.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27207-bb90-70ce-ac91-658032c66597
+:ADDED: [2026-12-13 Sun 17:50]
+:END:
+
+The extra log k in the crude enumeration is dispensable (A2).
+The one-loss arbitrary-field binomial saving has a source (A1).
+Whether the finite-field proof can lose the log r while retaining
+price optimality is open here. A different representation of
+the exceptional rows or a lower bound is needed. The [[file:menus.org][scenario
+audit]] and [[file:ternary.org][geometry audit]] each report zero full texts. Depths
+checked against their individual source entries. Their strengthened
+interpretations are directed comparisons. Leave both outside
+[[file:../C1553/index.org][the approved paper]].
