@@ -15,7 +15,7 @@ Prefer a proof that travels across curves to another numerical example.
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
-While quota is limited, start [[file:../C1573/index.org][C1573 · projective-nine-signs]] with a comparison of the joint 2-adic image. For [[file:../C1574/index.org][ame_lu]], decide the scope of a revision before drafting.
+While quota is limited, check [[file:../C1578/index.org][C1578 · braid containment]] against the corrected question, then stress-test [[file:../C1581/index.org][C1581 · prime CSS conversion]]. Decide scope separately for [[file:../C1573/index.org][projective-nine-signs]] and [[file:../C1577/decision.org][ame_lu]].
 For a joint project, start with =sunset-order= and =weighted-sphere-moments=.
 
 * Algorithms after flagship verification

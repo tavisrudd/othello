@@ -56,11 +56,21 @@ constraint or opens a route the old proof could not take. Specify which.
 
 - *A common mechanism.* In [[file:C1578/index.org][C1578]], choose a graph of allowed pairs
   of punctures. The edges of a star span the even subspace. A single
-  edge spans just one line. The same calculation should explain why
+  edge spans just one line. The same calculation explains why
   pushing one puncture supplies level four while requiring deletion of
-  either of two punctures loses it. The test is whether the proof can
-  recover the star case without assuming the one-point theorem.
+  either of two punctures loses it. The proof recovers the star case
+  without assuming the one-point theorem.
   See the [[file:C1578/2026-12-14-graph.org][private proof]] for the reduction and the odd-cycle test.
+- *Recover the original bound.* In [[file:C1577/angle-bridge.org][C1577 Part A]], let the code leak.
+  The quantitative bound tells us how much leakage is unavoidable if
+  the rotation is too small. Setting leakage to zero recovers the exact
+  threshold, including the odd-distance correction. It says nothing
+  about the other structural theorem in that source.
+- *Keep the quantifiers straight.* The [[file:C1577/css-bridge.org][CSS argument in C1577]] recovers
+  the qubit existence theorem by setting the local prime to two.
+  The three-qubit example in its limitations section shows why one
+  cannot require every implementing gate to be Clifford. Both C1577
+  arguments are private candidates. See [[file:C1577/decision.org][the review and attribution]].
 - *Use the prior theorem as a tool.* [[file:C1524/index.org][C1524]] starts from the sharp spectrum
   credited in [[file:C1523/index.org][C1523]]. It asks what a fitting algorithm can now do with
   marginal evaluations and a fixed step. The contribution to check is
