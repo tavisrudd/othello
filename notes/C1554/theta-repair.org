@@ -1,0 +1,156 @@
+#+title: The tempered equal-rank lift in the inert seesaw
+#+date: 2026-12-13
+
+For [[file:astra-cold-assembly.md][Astra §6, major comment 2]] and [[file:assembly.org][First fix a period]].
+The missing assertion holds by Gan–Ichino, Theorem 4.1(v).
+The input is tempered. No depth or supercuspidality assumption
+on the even member is needed.
+
+* Which Weil representations
+:PROPERTIES:
+:ID: org:01a272cf-0cef-7433-b30c-89c41d9c663a
+:ADDED: [2026-12-13 Sun 21:28]
+:END:
+
+At a prescribed inert place write E/K for the quadratic extension,
+V for the Hermitian six-space, L for the line of norm one,
+V⁺ = V ⊕ L and W for a skew-Hermitian six-space. Use the same
+additive character throughout. On the three pairs with W take
+χ_W = 1 and respectively χ_V = 1, χ_L = μ and χ_{V⁺} = μ.
+Here μ restricts to the quadratic character of K attached to E.
+
+There is a useful reason the precise conventions of Gan–Ichino
+§§5.1–5.2 apply. Require these places to be away from the
+conductor of μ. For the seed norm character from the imaginary
+quadratic field the residue Legendre factor has modulus the prime
+over 11, away from 13 and 349. For [[file:../C1555/field.org][the second field]] the modulus
+divides (3). In each case taking a norm pullback preserves
+unramifiedness here. At a new moving place avoid this finite
+set. Since E/K is unramified a common uniformizer has μ-value
+−1. Hence μ² = 1 locally. With their χ = μ their powers 6, 7
+and 1 give exactly our splittings. This simplification is local.
+
+Write Ω₆ and Ω₇ for the two Weil representations, ω for that
+of the line restricted to U(W). Under restriction to U(V) and
+diagonal U(W), Ω₇ gives Ω₆ ⊗ ω. In §5.1 the even parity gives
+ω itself. The norm of the line and the parity both matter.
+
+* Why the big lift suffices
+:PROPERTIES:
+:ID: org:01a272cf-0cef-7433-b30c-89c37e5e5b0f
+:ADDED: [2026-12-13 Sun 21:28]
+:END:
+
+Use the local tempered Bessel input to obtain π₀, π₁ on V, V⁺
+with a nonzero map π₁ → π₀ᵛ on U(V). Here ᵛ denotes smooth
+dual. The odd parameter is B ⊕ 1. In each case below B has no
+trivial summand. Apply Gan–Ichino 4.4(i)(a,b) to B ⊗ μ.
+It omits χ_{V⁺} and its upward parameter is B ⊕ 1. For the
+given V⁺ the packet bijection supplies W and τ with
+θ_{W→V⁺}(τ) = π₁. Set σ₁ = τᵛ. Equivalently τ is the reverse
+small lift of π₁. Only the surjection Θ_{W→V⁺}(τ) → π₁
+is needed.
+
+Compose this surjection with the Bessel map. The nonzero
+composite belongs to
+\[
+ \operatorname{Hom}_{U(V)}(\Theta_{W\to V^+}(\tau),\pi_0^\vee)
+ \simeq
+ \operatorname{Hom}_{U(W)}
+ (\Theta_{V\to W}(\pi_0^\vee)\otimes\omega,\tau).
+\]
+Indeed both sides come from the maps Ω₇ → π₀ᵛ ⊠ τ under
+U(V) × U(W), taking the maximal isotypic quotient for one
+factor at a time. This fixes the unnamed target in Peng 5.1.1
+and the rank of the even source on p. 42. In Gan–Ichino §5.2
+the three labels σ, π♦, π♥ correspond to π₀ᵛ, σ₀ᵛ, τ.
+
+In particular the even big lift is nonzero. Theorem 4.1(v)
+makes it irreducible, so it equals σ₀ = θ_{V→W}(π₀ᵛ).
+The displayed Hom gives the required invariant linear form
+on σ₀ ⊗ ω ⊗ σ₁. This proves descent to the small lift before
+any compact averaging.
+
+For clarity, 4.1(v) is printed with skew input. Section 5.2
+already uses the reverse direction. To see why irreducibility
+transfers, take a nonzero trace-zero δ in E and give V the
+skew form δ times its form and W the Hermitian form δ⁻¹ times
+its form. The groups are unchanged. Flipping the factors
+preserves the trace of the product of the two forms in §4.1.
+The two splittings of the same circle extension differ at
+most by a unitary character of the product, hence a character
+on each factor. Twisting the input by the inverse input
+character preserves temperedness. Twisting the resulting lift
+by the output character preserves irreducibility. This argument
+only transports irreducibility. For parameter labels use the
+original pair and 4.1(iii,iv) in the forward direction from W.
+The occurrence in Ω₆ pairs σ₀ with π₀ᵛ, so their parameters
+agree because both splitting characters are trivial.
+
+* Local scope
+:PROPERTIES:
+:ID: org:01a272cf-0cef-7433-b30c-89c2537d96d6
+:ADDED: [2026-12-13 Sun 21:28]
+:END:
+
+At the avoiding place B is a sum of three irreducible
+two-dimensional blocks. At both places over 349 it is
+irreducible of dimension six. Neither case contains 1.
+The same tests apply to the proposed replacements in
+[[file:../C1555/transfer.org][the moving-prime construction]] and [[file:../C1555/field.org][the second fibre]].
+At all these places the assumed ordinary good even input gives
+three distinct non-self-dual inverse pairs. Indeed the two
+elliptic roots have different valuations, so their quotient
+has infinite order even after residue extension. The normalized
+symmetric fifth powers have opposite nonzero valuations in
+pairs, and the unramified unitary characters are fixed under
+conjugation. The component group is trivial since the
+centralizer is a product of three connected general linear
+groups. Thus both even packets are singletons on the
+quasi-split forms. This forces W to be the prescribed split
+space and identifies the even member with the fixed reverse
+lift of the conjugate in [[file:auxiliary.org][the global seesaw]]. The compact types
+used later must be chosen from this τ and its dual.
+
+This check takes the local parameters, ordinary reduction and
+tempered Bessel theorem as inputs. It does not establish compact
+induction of σ₁, the global period or the split and real tests.
+No singleton claim is needed at arbitrary other inert places.
+
+* Sources and reading depth
+:PROPERTIES:
+:ID: org:01a272cf-0cef-7433-b30c-89c1d46875ba
+:ADDED: [2026-12-13 Sun 21:28]
+:END:
+
+Partial directed reads. Hashes are SHA-256 of PDFs.
+
+- [[https://arxiv.org/abs/1409.6824v2][Gan–Ichino v2]], §§4.1–4.3 pp. 12–13, Theorem 4.1(i–v),
+  §4.5 Theorem 4.4(i) p. 14 and §§5.1–5.2 pp. 16–17 through
+  the even seesaw. The theorem statements are imported.
+  =4aaf7bd6281dd8726cdfca2de32b6f515924a8277865684fc9e011770ec0be5e=
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]], Theorem 4.2.1(1), §4.3 through Theorem 4.3.3(3),
+  §5.1 opening, Lemma 5.1.1 and the local step of 5.1.8
+  on p. 42. Cached text 3509–3522, 3540–3598, 3821–3865,
+  4188–4227. Use the compatible splittings above.
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=
+- [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]], Proposition 3.6(3) and proof, cached text
+  1197–1231, as a cross-check. Its semisimplicity argument
+  refers to the same Gan–Ichino theorem.
+  =b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289=
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a272cf-0cef-7433-b30c-89c0d886115d
+:ADDED: [2026-12-13 Sun 21:28]
+:END:
+
+- Settled. Temperedness alone closes the even quotient gap.
+  A formal passage through the cosocle after tensoring with
+  ω would have been invalid.
+- Simplification. The odd lift needs only a quotient. Its
+  packet bijection applies without the exceptional branch.
+  The local quadratic character also removes the apparent
+  mismatch of splitting powers.
+- No further mystery in this Hom calculation. Separate type
+  and globalization inputs remain with [[file:cold-assembly.org][the assembly audit]].
