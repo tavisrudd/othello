@@ -1,0 +1,121 @@
+#+title: Where the next independent review is worth spending
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a275b7-11d7-7750-a98d-b219a1d6cfdf
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+Give the next independent mathematical check to [[file:brainstorm.org::*A. Stabilizer AME states and concentration of a sum][A]]. It could turn an
+explicitly unresolved compatibility question into a uniform guarantee
+for a physical gate. The shortest path is to try to refute a two-page
+argument. Give the next exploratory geometry session to [[file:brainstorm.org::*B. A family of paired Jacobians hidden in a binary code][B]]. If the
+goal is a collaboration with a concrete already-existing theorem to
+discuss, [[file:brainstorm.org::*C. Weighted skewness gives fractional sunset propagators][C]] moves ahead of B.
+
+These grades value the next increment of work. A means do the small
+test first, B means spend a bounded exploratory session, C means hold
+for demand or a missing ingredient. The chance column concerns a
+useful mathematical result after the indicated test. These are
+judgments under uncertainty. Names and publication status add no
+points. The horizons measure focused mathematical work and exclude
+publication, formalization, and comprehensive literature review.
+
+| Rank | Lead | EV | Ceiling | Chance | First test budget | What a failure buys |
+|------+------+----+---------+--------+-------------------+---------------------|
+| 1 | A · AME correction | A+ | High | High | One independent read | Identifies exactly where coherent interference survives |
+| 2 | B · paired Jacobians | A | Very high | Medium-high | One to two days | Separates monodromy from the isogeny construction |
+| 3 | C · fractional sunset | A− | Very high | Medium | One to two days | Distinguishes a lost solution from a threshold collision |
+| 4 | D · oscillator tilt | B+ | High | Medium-high for equilibrium | Half a day | Excludes the wrong experimental perturbation |
+| 5 | E · finite privacy certificates | B− | Medium | Medium-low | One day | Locates the cost of enforcing the density bound |
+| 6 | E · priced trace measurements | C+ | Moderate | High for reduction | One hour | Exposes when residual rank makes the algorithm impractical |
+
+* What would move the ordering?
+:PROPERTIES:
+:ID: org:01a275b7-11d7-7750-a98d-b2189a4cc3b6
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+1. *A.* Start from the exact statement of the
+   [[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::553][transition proposition]]. One reader should reconstruct the Weyl
+   bases on both halves, including the character shift over extension
+   fields. Another should attack the probabilistic lemma without any
+   quantum vocabulary, then check the one-error projection and the
+   physical compression. A single unsupported step from average
+   leakage to worst-case error would lower the application grade,
+   leaving character correction valuable on its own. The original
+   π-spread chart still incurs a dimension cost. A useful outward
+   question for Pastawski and Yoshida comes after this audit. Can
+   imperfect cuts retain enough independent label information for a
+   quantitative version of cleaning?
+2. *B.* Separate the classical construction from the potential theorem.
+   First check simultaneous independence for two five-element
+   supports with four common marks, including the loop that acts on
+   just one. In parallel derive the genus-four target and its
+   polarized kernel. Before widening, compare the exact family,
+   incidence and monodromy against Donagi–Livné, Smith, Mestre and
+   later work. If only a known single-pair construction survives,
+   drop the project. If both pieces work, the interesting output
+   for Smith or Donagi is a common degeneration diagram for many
+   independent pairs, with a precise kernel on each. Rational
+   specialization is a higher-cost successor requiring its own
+   proof.
+3. *C.* The unusually strong contact case is the generic unit-power
+   order conjecture of [[https://arxiv.org/abs/2209.10962][Lairez and Vanhove, §4]]. The working notes
+   [[file:../../papers/sunset-order/sunset-order.tex::46][sunset-order]] claim that result, equal-mass and collision cases,
+   and the uncut distinction. Verify the relevant statement against
+   their conventions before presenting it. Separately, the fractional
+   identity costs one line to test and suggests a new common problem.
+   Compare a two-mass Mellin recurrence with its differential
+   operator under the external Hankel transform. Then demand a
+   multiplicity lower bound on one colliding list. Stop at an
+   identity if the proposed minimality is already a routine instance
+   of a general result. This lead advances to second for a
+   period-theory collaboration because there is a substantive
+   comparison even if the extension fails.
+4. *D.* Route any follow-up through [[file:../C1408/index.org][C1408]]. First verify the
+   absence of an interior winner at first order for real coupling
+   errors. Then test one second harmonic and the predicted log-log
+   correction by bounding the junction annulus. This equilibrium
+   question fits a short session. Kinetic limits, heterogeneous
+   frequencies and nonreversible drift each require more.
+5. *E.* For privacy require a certified dimension-one upper and
+   lower bound with polylogarithmic representation cost. For priced
+   measurements write down a family with a small residual rank
+   and nonuniform costs before building a solver. Otherwise retain
+   the two reductions as notes only.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275b7-11d7-7750-a98d-b217f4fb38b0
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+The extra-value pass asked what was stronger than needed and what
+the counterexamples actually excluded. The alternative-method pass
+asked what could be tested without solving the largest conjecture.
+
+- *A.* The apparent loss of the Pauli character can be tested by
+  the bias of a single marginal. The weight-one projection then
+  controls all local errors together. The reason the π threshold
+  differs is a pair of extreme eigenangles. All three deductions
+  are pending independent checking. No unexplained dependence on
+  the party count appears in this argument.
+- *B.* The single-support relation BA=[2] was already visible.
+  The genuine unknown is how much is prescribed simultaneously
+  across supports, especially at two. Product Zariski closure
+  would leave integral entanglement open.
+- *C.* The exact kernel match fixes the exponent 4/3. It leaves
+  the order, width and boundary contributions after radial
+  integration open. They are separate invariants.
+- *D.* Real symmetric tilts are constrained on each arc. The
+  uniform estimate across scales is missing. The log-log correction
+  is a prediction until that estimate holds.
+- *E.* For privacy the difficulty is a certified capped moment
+  problem, for measurement selection the availability of a small
+  residual rank. The varying-quadratic-field objection at the end
+  of [[file:brainstorm.org][the brainstorm]] is settled by the degree-two map.
+
+This ranking allocates no cards. It presupposes no release or
+outreach and makes no claim to have settled a priority question.

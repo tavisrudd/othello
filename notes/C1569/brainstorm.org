@@ -1,0 +1,454 @@
+#+title: What the portfolio almost proves
+#+date: 2026-12-14
+
+* The three questions I would put on the board
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f8492c4efbbe
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+1. Can a product of tiny local errors collectively change a stabilizer
+   character? A split into two halves turns this quantum question into
+   one about the largest atom of a sum of independent finite-group
+   variables. Below is a candidate proof at the full transition radius.
+2. Can a binary code prescribe a whole family of distinct Jacobians,
+   each with a second Jacobian a polarized 2-isogeny away? The
+   four-sheeted sign cover in a genus-one argument gives the candidate
+   partner in every genus. Moving the marks can test independence.
+3. Which collisions of physical thresholds still count multiple times
+   for a Feynman integral with fractional powers? Weighted Gaussian
+   skewness supplies its exact position-space factors.
+
+These are private research proposals. The first includes a proof for
+adversarial checking. The second includes a geometric argument to test.
+The third identifies a transform and leaves a minimality problem. None
+has an independent referee decision or priority clearance. See
+[[file:ev.org][the separate ranking]] for how much work to spend.
+
+* A. Stabilizer AME states and concentration of a sum
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f8484f3f8e58
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+** The sharper target
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f847f6d760e5
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+The [[file:../../papers/ame_lu/sections/07-conclusion.tex::33][conclusion of ame_lu]] isolates a gap. For a stabilizer absolutely
+maximally entangled state ψ on 2m parties, m ≥ 2, local prime-power
+dimension q, take a product unitary U with ray defect ε. The
+[[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::553][robust transition proposition]] supplies local Clifford approximants K_i
+at ε < √2/68. After phases their normalized Hilbert–Schmidt distances
+are ≤ 8ε. Their product K preserves the stabilizer labels. A Pauli
+correction would make K an exact ray symmetry, but could itself be far
+from the identity. One logical leg can already be corrected.
+
+*Candidate strengthening.* At that same radius K itself preserves the
+ray. The sum of squared projective normalized Hilbert–Schmidt errors
+is ≤ 4ε². The traceless local logarithms can have total squared
+Frobenius norm ≤ π²qε² if the spectral spread bound is relaxed to 2π.
+This leaves the paper's obstruction for the π chart intact.
+For the Choi encoder this would also remove the length and dimension
+dependence of the leakage threshold for worst-case implementation error.
+
+** A proof to attack
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f84603ddc0da
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+Choose a global phase so that the defect is attained. Write V_i=K_i†U_i,
+φ=K†ψ. For any balanced cut A,B,
+\[
+  \|V_A\psi-V_B^\dagger\phi\|=\varepsilon .
+\]
+Every Weyl string on A sends ψ to a member of an orthonormal basis.
+This follows by tracing against the maximally mixed A marginal and
+counting dimensions. The same holds on B. A Pauli translate of ψ
+belongs to the same basis up to phase. Indeed the stabilizer label
+space L has no nonzero vector of weight ≤ m, since such a stabilizer
+would have zero expectation by maximal mixing. Each half-label space
+therefore projects bijectively to the quotient of all labels by L.
+By the transition proposition φ is a Pauli translate of ψ.
+
+Consequently the B basis applied to φ is the A basis applied to ψ up
+to phases and an affine reindexing y=v+Tx, additive over the prime
+field. The origin maps to φ. Every block T_ij is bijective. If a
+single nonzero B input had zero i-th output under T, the two labels
+would differ by a nonzero stabilizer of weight ≤ 1+(m−1). The same
+argument applies to the inverse. This works also in characteristic
+two, since the phases have dropped out.
+
+Expand each V_i or V_i† in the Weyl basis with normalized trace inner
+product. Its squared coefficient moduli are a probability law with
+nonzero mass
+\[
+ p_i=1-|\operatorname{tr}(V_i)/q|^2\le 64\varepsilon^2<0.028 .
+\]
+The inequality follows by projecting off the identity. On either
+side of the balanced-cut comparison, squared coefficients factor
+because the operators are products. Thus in A coordinates the two
+laws are a product law and the law of v+TX, where the X_j on B are
+independent. There is no claim of independence among output rows.
+For a fixed i in A project the two vectors onto y_i ≠ 0. The
+triangle inequality bounds the second projected norm by √p_i+ε.
+In particular
+\[
+  \Pr[v_i+\textstyle\sum_j T_{ij} X_j=0]
+      \ge 1-81\varepsilon^2 > 0.964 .
+\]
+
+Suppose s_B=Σ_{j∈B} p_j ≥ 0.1. Take a first partial sum s reaching
+0.1, so s < 0.128. The corresponding partial random sum is zero
+with probability at least 1−s. It is nonzero with probability at
+least s(1−s) ≥ 0.0872 by the disjoint events of exactly one error
+and invertibility of each block. Its largest atom is therefore
+≤ 0.9128. Further independent additions and translation cannot
+increase that maximum. This contradicts the displayed bound.
+
+Hence s_B < 0.1. With probability > 0.9 the output row equals v_i.
+The bound at zero forces every v_i=0. Thus φ is on the ray of ψ,
+as wanted. Interchanging halves gives s_A < 0.1 as well.
+
+There is a further gain. Take A with s_A ≥ s_B, and project onto A
+labels of weight exactly one. The first projected vector has norm
+≥ √(0.9 s_A). On the second side a weight-one output requires all
+m input labels nonzero by the inverse block property and v=0. Its
+projected norm is ≤ ∏_{j∈B}√p_j ≤ (s_B/m)^{m/2} ≤ s_A/2. Therefore
+\[
+  (\sqrt{0.9}-\sqrt{0.1}/2)\sqrt{s_A}\le\varepsilon,
+  \qquad s_A+s_B\le 3.2\varepsilon^2 .
+\]
+The squared local projective chord is 2p_i/(1+√(1−p_i)) ≤ 1.03p_i.
+This proves the claimed 4ε² bound. Choose the minimizing local phases
+and take principal angles. The angle is bounded in absolute value by
+π/2 times its chord. Subtracting the mean of the angles can only
+reduce the sum of squares and changes the unitary by a scalar.
+This gives the claimed logarithm estimate.
+
+For the original π chart there is a further consequence of the
+collective estimate. If also ε < 1/√q the total unnormalized squared
+chord is < 4. Two principal angles differing by at least π would
+already contribute at least 4, since the cosine of their average is
+nonnegative and the cosine of their half-difference nonpositive.
+Recentering preserves their separation. This would improve the lower
+side of [[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::843][the radius bounds]] even when the ratio of party count to q grows.
+
+** Consequence, scope and decisive check
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f845873c987c
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+In [[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::690][the average-leakage corollary]], polar decomposition gives
+ε² ≤ 2ℓ, where ℓ is leakage on the maximally mixed encoded input.
+Thus ℓ < 1/68² suffices for the candidate. The argument at
+[[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex::736][the compression of H²]] uses only tracelessness, the norm budget and the
+one- or two-site identities. It would give the same worst-case
+operator error π√(2ℓ) for m ≥ 3, √3π√(2ℓ) for m=2, up to phase.
+Dimension-independent entry here concerns product unitaries on an
+exact stabilizer AME encoder. It gives no universal promise for
+approximate codes or for a π-spread logarithm.
+
+First try to break the affine permutation at q nonprime, m=2, and
+the passage from amplitudes to one-row probabilities. A many-to-one
+label map would permit interference. Then have a second reader derive
+the leakage corollary from the weaker chart statement alone.
+[[file:../C795/index.org][C795]] concerns uniformity and the local region. [[file:../C1373/index.org][C1373]] concerns an
+exact cubic gate obstruction. Neither is the concentration argument.
+[[file:../../papers/mds_css_transversal_groups/sections/01-introduction.tex::213][mds_css_transversal_groups]] would identify the exact target subgroup
+in its CSS setting.
+
+[[https://arxiv.org/abs/1408.1720][Fernando Pastawski and Beni Yoshida, Lemma 5]] constrain exact gates by
+cleanable regions. Ask them whether a weaker replacement for an AME
+cut, with each input label visible to a fixed fraction of output
+sites, still gives a length-independent leakage theorem. The proof
+explains why visibility matters. With [[https://arxiv.org/abs/2509.14658][Lukas Brenner, Beatriz Dias and
+Robert König]], the question is whether experimentally estimated
+average leakage can certify their composable metric for families
+with approximately maximally mixed marginals. Their GKP setting
+does not satisfy these hypotheses. Both extensions are our questions.
+
+* B. A family of paired Jacobians hidden in a binary code
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f844d31fb718
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+** Change the parameter that moves
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f843d8897d2b
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+In [[file:../../papers/projective-nine-signs/geometry.tex::548][projective-nine-signs]] a correspondence over the w-line rules out a
+hidden source of infinitely many deficient specializations at distance
+two. Keep that correspondence for each codeword c, and *move the marks*
+a_i together across the code. The variable j of the original
+specialization problem no longer indexes the family. This also differs
+from [[file:../C1476/full-image-check.org][C1476's fixed-mark image tests]].
+
+For support S of size d ≥ 3 set
+\[
+ Y_S:\quad y^2=\prod_{i\in S}(x^2+a_ix+a_i^2),\qquad u=x^3.
+\]
+Take nonzero marks with distinct cubes in characteristic zero.
+Above u, X_S chooses one lift at each of the three x positions with
+product of the y's equal to ∏(u−a_i³). This prescription descends
+over the ground field by [[file:../../papers/projective-nine-signs/main.tex::66][the triple identity]]. Use normalized projective
+curves. There are four choices over a general u.
+
+*Target.* Over one open mark space produce, simultaneously for every
+such support, a polarized isogeny JY_S → JX_S with kernel generated
+by the paired branch-point differences. Show full product symplectic
+connected geometric monodromy for the JY_S, one factor per distinct
+support. Thus even exponentially many pairs could coexist with
+generically simple, mutually nonisogenous source Jacobians. The two
+partners of each pair are deliberately isogenous.
+
+** Two short arguments worth checking together
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f8427f6966ad
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+1. Each marked cube exchanges two pairs of choices, giving deficit
+   two. Around zero and infinity the order-three permutation on the
+   positions acts as a three-cycle plus a fixed assignment, again
+   deficit two. Check this by taking x as the local parameter at
+   zero and 1/x at infinity, dividing y by x^d there. The translates
+   of a mark flip by a rotation generate the four translations, so
+   the cover should be connected. Riemann–Hurwitz then gives
+   2g(X_S)−2 = −8+2d+4, hence g(X_S)=d−1=g(Y_S).
+   The [[file:../../papers/projective-nine-signs/geometry.tex::568][incidence count]] BA=[2] on JX_S uses a degree-zero divisor
+   difference and works in every genus. Transpose correspondences
+   are adjoint for the canonical polarizations. Equal dimensions
+   would give isogenies of degree 2^{d−1} in each direction. At a
+   marked cube the two ramifying signed points on Y should give
+   the same two-point divisor on X. Check multiplicities on the
+   normalized incidence. Their pair differences generate a group
+   of rank d−1 in the usual even-subset model of hyperelliptic
+   2-torsion, with the sum of all pairs the single relation.
+2. Write ζ for a primitive cube root of unity. The branch points
+   are ζa_i and ζ²a_i. A small loop round a_i=ζa_j collides exactly
+   one pair on each support containing i,j. Ordered marks give a
+   *square* of a Picard–Lefschetz transvection. Take its logarithm
+   in characteristic zero. Reduce the primitive vanishing vector,
+   not the transvection square, modulo two. Its class should be the
+   edge joining (i,+) to (j,−). The available edges form the complete
+   bipartite graph minus the diagonal matching, connected for d≥3.
+   Their classes span the even subsets modulo the full set. Edges
+   sharing exactly one endpoint pair oddly, so the graph of nonzero
+   intersections is connected. Check generation of the full
+   symplectic Lie algebra by the rank-one squares. Bracketing
+   adjacent squares gives the symmetric cross term. Bracketing a
+   cross term along a shortest path propagates this to every pair.
+   For two different supports there is a pair of indices in one
+   and absent as a pair in the other. Its loop acts trivially on
+   the latter. This rules out a diagonal Lie algebra even when
+   the genera agree. Apply the subdirect-product lemma for simple
+   Lie algebras. This targets geometric Zariski closure only.
+
+First use d=5 (genus four) and two supports differing by one mark.
+Check local inertia, the two boundary divisors in the correspondence
+and the asymmetric loop. Stop the paired claim if a boundary
+contribution changes the genus. Keep a valid product-monodromy result
+separate. A second test is to identify the character factors of the
+Jacobian of the common multiquadratic cover of the x-line. Rational
+isotypic splitting need not give an integral splitting at two.
+Simultaneously certifying a rational specialization is further work.
+
+** The right comparison and question
+:PROPERTIES:
+:ID: org:01a275b7-11cb-75dc-a31d-f841d8022155
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+[[file:../C1472/2026-12-12-audit.org::94][C1472 already flags the trigonal construction]]. [[https://arxiv.org/abs/alg-geom/9712027][Ron Donagi and Ron Livné]]
+treat genus three and a generic obstruction in higher genus.
+[[https://doi.org/10.1007/s00145-009-9038-1][Benjamin Smith]] makes the paired genus-three construction explicit.
+[[https://arxiv.org/abs/0902.3470][Jean-François Mestre]] already gives arbitrary-genus hyperelliptic
+examples with absolute simplicity. Bare
+existence would be a poor pitch. The test is the simultaneous
+correspondences with prescribed common degeneration divisors and
+independence across overlapping supports. Ask Donagi or Smith whether
+this constrained locus can be recognized from the branch partition
+and polarized kernel alone, or whether it is already a known locus
+in another presentation. The next calculation for an explicit
+collaboration is the normalized genus-four target and kernel over
+the mark field.
+
+* C. Weighted skewness gives fractional sunset propagators
+:PROPERTIES:
+:ID: org:01a275b7-11ca-707f-b576-35f63fa5dcb6
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+[[file:../../papers/summary/THREADS.md::142][The portfolio]] already compares branch counting. There is an exact
+function identity one step earlier. Take the oscillatory factors
+[[file:../../papers/weighted-sphere-moments/oscillations.tex::50][Y_a of weighted-sphere-moments]], x>0 and r=2x^{3/2}/3. The Airy
+integral and [[https://dlmf.nist.gov/9.6#E2][the Airy–Bessel identity]] give
+\[
+ Y_a(-x)=2\pi a^{-1/3}\operatorname{Ai}(a^{2/3}x)
+       ={2\sqrt x\over\sqrt3}K_{1/3}(ar).
+\]
+In two dimensions the inverse Fourier transform with measure
+d²p/(2π)² of (p²+a²)^{−ν} is
+\[
+ G_{a,\nu}(r)={1\over 2\pi\Gamma(\nu)}
+       (r/(2a))^{\nu-1}K_{\nu-1}(ar).
+\]
+This follows by inserting the Gamma integral and doing the Gaussian.
+Thus Y_a(−x) is exactly G_{a,4/3}(r) times
+4π Γ(4/3)(3a)^{1/3}/√3. The power 2/3 gives a different radial weight.
+
+For positive masses normalized to sum one the Euclidean banana
+integral with all powers 4/3 has radial transform
+\[
+  2\pi\int_0^\infty r J_0(pr)\prod_i G_{a_i,4/3}(r)\,dr .
+\]
+This integral converges at zero (each factor is bounded) and decays
+exponentially at infinity for real p. The [[file:../../papers/weighted-sphere-moments/orders.tex::7][skewness transform]] uses
+an oscillatory mean integral and a different radial variable.
+Identical products do not identify the observables.
+
+*Proposed theorem to test.* For the Taylor coefficients in −p², is
+the minimum polynomial recurrence width the number of positive signed
+sums counted once per occupation vector, retaining repetitions? The
+two constant-sign occupations lost on centering must be reconsidered.
+Take the [[file:../../papers/phasor-recurrences/main.tex::91][collision example of phasor-recurrences]] and the balanced
+case (1,1,2,2,4). The radial coefficients before factorial normalization
+are Mellin moments at 2k+2. At sufficiently large k integration by parts
+may remove boundary terms even when low k leaves a source. Prove that
+an eventual recurrence gives an operator killing the radial product
+away from zero, then transport the three-ray multiplicity obstruction.
+Check the reverse construction by eliminating the Bessel system in
+even radial powers. If a repeated nonzero threshold loses multiplicity
+under the Hankel transform, stop the proposed formula and identify
+the quotient responsible. Test two unequal masses first against direct
+one-parameter integration. Differential order of the uncut function
+is a separate question.
+
+[[https://arxiv.org/abs/2209.10962][Pierre Lairez and Pierre Vanhove, Conjecture 4.0.1]] ask the generic
+unit-power order question addressed in [[file:../../papers/sunset-order/sunset-order.tex::179][sunset-order]]. Bring them that
+specific extension plus the two-mass calculation. Ask whether their
+twisted-period methods supply a matching upper bound at the resonant
+index 4/3 and which closed cycles survive collisions. [[https://arxiv.org/abs/2302.05365][Yichen Qin,
+Theorem 1.4]] treats Hodge filtrations of Airy moments under a
+coprimality condition. Ask how the filtration changes for a tensor
+of distinct dilations with an external Bessel factor. These are
+proposed extensions. The published conjecture does not say this.
+
+* D. Which imperfections can ever select an interior oscillator state?
+:PROPERTIES:
+:ID: org:01a275b7-11ca-707f-b576-35f5027cca99
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+[[file:../C1408/index.org][C1408]] already asks for the crossover and mentions a Strogatz
+assessment. There is a sharp way to split the experiment. On the
+[[file:../../papers/conference-noise-metastability/body.tex::99][arcs of conference-noise-metastability]], z=s_a cos τ+i s_b sin τ.
+For any real symmetric coupling error D the energy correction z*Dz
+is exactly V_a cos²τ+V_b sin²τ with V_a=s_aᵀDs_a. No interior point
+can beat both ends to first order. Compare endpoint splitting with a
+second harmonic that vanishes on every binary state and lowers a
+chosen arc in its interior. For example −sin²(θ_i−θ_j) does this
+where the relative signs of i,j change. It may select several arcs.
+
+For an isolated nondegenerate interior winner of advantage Δ>0,
+let L=log(1/ε), b=η/ε. Compare its mass against the best junction.
+The [[file:../../papers/conference-noise-metastability/body.tex::40][volume ratio]] and one-dimensional Laplace estimate predict
+ε^{(d−2)/4} exp(bΔ)/√b, so comparable weights require
+bΔ=((d−2)/4)L+(1/2)log L+O(1). At d=4 the first coefficient is 1/2.
+The second term matters. Use [[file:../../papers/skewness-peaks/main.tex][skewness-peaks]] as a standard for
+requiring *relative* control of both contributions even when one is
+small. Its random graph identity does not transfer.
+
+First prove uniform control across the junction-to-arc overlap for
+b=O(L), including the variation of the normal minima. Stop the
+two-contribution model if an intermediate annulus has comparable
+mass. A tuned D with equal endpoint energies would need a second-order
+calculation, singular near the vertices. Neither an equilibrium
+comparison nor the existing fixed-b tilt proves a switching law.
+A specific question for Steven Strogatz after that check is whether
+independently programmable second harmonics can distinguish the two
+predicted responses. The existing contact lead stays with C1408.
+
+* E. Two smaller experiments and a useful rejection
+:PROPERTIES:
+:ID: org:01a275b7-11ca-707f-b576-35f47b36b413
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+- [[file:../../papers/private-multisampling/shells.tex::124][private-multisampling]] already truncates to O(log(1/δ)) shells.
+  [[file:../../papers/private-multisampling/radial.tex::1][Its finite certificates]] use a grid. Can one get upper and lower
+  certificates of comparable size to the shell count *without knowing
+  the shell locations*? Borrow the moment truncation idea from
+  [[file:../../papers/attention-subset-cost/main.tex][attention-subset-cost]]. On a truncated ball expand the angularly
+  averaged Gaussian kernel in powers of the two squared radii. Both
+  squared radii are O(log(1/δ)), so a sufficiently large constant
+  times log(1/δ) terms is the first trial. Keep the density cap by
+  optimizing linear functions of these moments through their support
+  function, integrating the positive part of a polynomial after a
+  mass multiplier. Gaussian factors in the radial measure must stay
+  inside that oracle, or be uniformly approximated as well. Start
+  in dimension one. Stop if the TV dual or the tail enclosure
+  requires a polynomial-in-1/δ mesh. Atomic coresets violate the cap.
+- [[file:../../papers/balanced-trace-decoding/README.md][balanced-trace-decoding]] and [[file:../../papers/surviving-multiple-losses/README.md][surviving-multiple-losses]] suggest a
+  separate design problem for a priced library of trace queries.
+  Express each bit in switching-quotient coordinates. For a reliable
+  library plus optional fragile measurements, require rank after
+  deleting any k fragile bits. With a fixed safe span, quotient it
+  out first. The relevant parameter is its codimension, potentially
+  far smaller than the matrix dimension squared. For arbitrary k bad
+  answers on fragile bits, uniqueness instead requires surviving 2k
+  deletions. Check that every ambiguity vector is a realizable sign
+  difference. If all costs are equal and a complete library is given,
+  the known robust construction may be preferable. This is an
+  application of existing results with a clear parameter regime.
+- A blind finite-degree upgrade to the specialization theorem in B
+  fails at once. The extremal quotient y²=F_c(x) has arbitrarily high
+  genus and a degree-two map to the x-line. Vary rational x and adjoin
+  the square root. One gets infinitely many values of j in the base
+  field with a lost radical over *varying* extensions of degree ≤2.
+  This is consistent with finiteness over each fixed field. The
+  gonality step in [[file:../C1476/2026-12-12-portfolio.org::332][C1476]] cannot be imported here.
+
+* What the comparison covered
+:PROPERTIES:
+:ID: org:01a275b7-11ca-707f-b576-35f3a61e80c5
+:ADDED: [2026-12-14 Mon 11:01]
+:END:
+
+I used [[file:../work-summary-results-snapshot.md::23][the December 14 corrections]] at e7acf58f1, the nine areas of
+[[file:../../papers/summary/README.md][the catalogue]], [[file:../../papers/summary/ABSTRACTS.md][the abstracts]], [[file:../../papers/summary/THREADS.md][THREADS]], [[file:../../papers/summary/GUIDES.md][the guide index]] and
+[[file:../../papers/summary/VERIFICATION.md][the evidence distinctions]]. I screened the 249 open card titles
+from 21 lanes including one parked item and followed selected cards,
+reports and source passages. This is a portfolio screen, not a
+rereading of all 66 manuscripts or every card attachment.
+
+- [[file:../C1470/2026-12-12-preview.org][C1470]] and THREADS already map the six-point carrier, Segre cubic,
+  the elliptic axis and branch counting. [[file:../C1473/2026-12-12-number-theory.org][C1473]] and [[file:../C1475/index.org][C1475]] own the
+  section and twist tests, Waring, Tate and torus applications.
+  [[file:../C1474/index.org][C1474]] owns the mixture, dictionary, balanced and radial inversions.
+  [[file:../C1476/2026-12-12-portfolio.org][C1476]] owns the tensor, effective-exception and proof-search tests.
+- [[file:../recent-advances-in-math.org::31][Recent advances §§1.1 and 4.2]] sharpen the distinction between a
+  rank statement over a chosen extension and absolute geometric
+  independence. B would give the latter. It implies no rank gain
+  or stability. [[file:../recent-advances-in-math.org::366][§2.9]] suggests an attractive but unnecessary
+  shortcut from arithmetic tensor claims. B has a direct local
+  monodromy test. [[file:../recent-advances-in-math.org::600][§4.6]] motivates isolating A's finite additive
+  lemma from the quantum input for verification. The two physics
+  appendices supply warnings about uniform limits and prescribed
+  normalizations, especially relevant to D and C. No result here
+  assumes the announced frontier claims.
+- Existing exchanges or plans concerning Voisin and Gong–Xu
+  ([[file:../C1442/index.org][C1442]], [[file:../C1303/index.org][C1303]]), and the verification requests
+  [[file:../C1556/index.org][C1556]], [[file:../C1557/index.org][C1557]], [[file:../C1558/index.org][C1558]], [[file:../C1563/index.org][C1563]], [[file:../C1564/index.org][C1564]], [[file:../C1566/index.org][C1566]]
+  are distinct. The unconditional integral lattice statement for
+  176c2 leaves analytic order zero or two before extra hypotheses.
+  No recommendation depends on central vanishing. No outreach or
+  new allocation is implied.
