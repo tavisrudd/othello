@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1573
 :LANE:     cubic-threefolds
-:TODO_STATE: WAITING
+:TODO_STATE: NEXT
 :CARD_PRIORITY: B
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants the success path from the two-support probe scheduled separately. Require a positive mathematical result before proceeding.
@@ -20,6 +20,10 @@
   Note: Start only on a positive C1572 verdict for the paired construction and joint monodromy. A negative or partial verdict requires reassessment.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-14 Mon 11:28]
+  Note: C1572 passed both checks. Compare the joint geometric theorem and the exact 2-adic constraint with existing work before widening.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1573 — projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports
 #+date: 2026-12-14
@@ -31,7 +35,7 @@
 :ADDED: [2026-12-14 Mon 11:17]
 :END:
 
-Read [[file:../C1572/index.org][the two-support verdict]] and [[file:programme.org][the proposed theorem and work order]].
+Read [[file:../C1572/2026-12-14-proof.org][the two-support proof]] and [[file:programme.org][the proposed theorem and work order]].
 This is a moving family over one parameter space. [[file:../C1472/index.org][C1472]] holds the
 marks fixed and varies the specialization parameter.
 
@@ -41,8 +45,7 @@ marks fixed and varies the specialization parameter.
 :ADDED: [2026-12-14 Mon 11:17]
 :END:
 
-Require both [[file:../C1572/probe.org][C1572 tests]] to pass. Completion of the card alone is
-insufficient. Work under =notes/C1573/= only. Keep any paper decision
+Both [[file:../C1572/probe.org][C1572 tests]] passed. Work under =notes/C1573/= only. Keep any paper decision
 and external contact separate.
 
 * TODO projective-nine-signs — prove simultaneous polarized isogenies and independent monodromy for coded supports

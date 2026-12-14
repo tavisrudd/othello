@@ -132,3 +132,4 @@
 - [2026-12-14 Mon 09:15] [[file:../C1565/index.org][C1565]] — Keep one reconstruction proof with sym5-fano-selmer. See assessment.org.
 - [2026-12-14 Mon 10:27] [[file:../C1567/index.org][C1567]] — Local v0.8.0 and portfolio verified. See checklist.org and review.org. C1554 retains the external input audit.
 - [2026-12-14 Mon 10:41] [[file:../C1568/index.org][C1568]] — Qualified analytic hypotheses. Local v0.21.0 and summary verified. See review.org and checklist.org.
+- [2026-12-14 Mon 11:28] [[file:../C1572/index.org][C1572]] — Two genus-four tests pass. Degree 16, joint Sp₈ × Sp₈, 2-adic index 2^18 in the product of projections. See 2026-12-14-proof.org.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1572
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants the bounded Jacobian probe from C1569 carded before spending more of the weekly quota.
@@ -18,6 +18,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 11:23]
   Note: Run the two genus-four checks only. Keep generalization separate.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 11:28]
+  Note: Two genus-four tests pass. Degree 16, joint Sp₈ × Sp₈, 2-adic index 2^18 in the product of projections. See 2026-12-14-proof.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -44,13 +48,16 @@ has a prescribed isogenous partner? See [[file:probe.org][the test and stop rule
 One short proof session on two supports. Write only under =notes/C1572/=.
 No full code, rational specialization, manuscript or outreach.
 
-* STARTED projective-nine-signs — test paired Jacobians on two overlapping genus-four supports
+* DONE projective-nine-signs — test paired Jacobians on two overlapping genus-four supports
 :PROPERTIES:
 :ID: org:01a275c6-5f39-7516-ad72-dd05eb9624eb
 :ADDED: [2026-12-14 Mon 11:17]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 11:24] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 11:28] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
