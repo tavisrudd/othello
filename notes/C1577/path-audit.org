@@ -1,0 +1,312 @@
+#+title: C1577 · ame_lu · Quantitative rigidity and leakage along product paths
+#+date: 2026-12-14
+
+* Decision boundary
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e88b718d2db
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+Private directed comparison. Of nine external papers discussed, one
+was read at full text and eight in part. The ledger below owns the
+bounded findings for this slice. Separate four quantities before citing
+anything together: exact logical actions, local angular widths, average
+leakage before recovery, and a state's phase-minimized vector defect.
+The last two both involve a quarter in the recent proofs, in different units.
+
+Internal inputs and read depth (local Git)
+- C1571 e07438a93, 2026-12-14-proof.org, partial, lines 103–273.
+- C1574 f9e1f9407, 2026-12-14-endpoint.org, full text.
+- C1575 efa0edb0e, 2026-12-14-barrier.org, full text.
+- papers/ame_lu/sections/05-quantitative-rounding.tex, partial,
+  working tree lines 833–851 for the existing chart definition.
+
+* Private claim–proof–novelty ledger
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e871bbf74b9
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+These are comparisons with the passages in the source register. No
+unconditional priority claim, comprehensive citation search, or revision
+of an approved verdict. Related studies are attributed in that register.
+
+| ID | Claim | Proof / dependency | Finding and action |
+|----+-------+--------------------+--------------------|
+| P0 | Exact product gates have finite projective logical image under local error detection. Even-party AME states and the corresponding encoders have related symmetries. | E, T | Established context. Cite E and T. Do not count the correspondence or logical discreteness as the path result. |
+| P1 | For any AME Choi encoder with N=2m−1 physical sites, m≥2, distinct projective physical exact endpoints have sum of local trace defects ≥m. Stabilizer examples attain equality. | C1575, equal trace moduli or ≥m physical zeros, derivative at radius one, minimum Weyl support. | No matching bound located in this screen. Cite H for the close angle bound, L for gate precision. Preserve the trace metric, physical distinction and equality example. |
+| P2 | On a continuous physical product path between P1 endpoints, average leakage reaches max{1/4,1−(55/24)(16/25)^m}. | C1575, centered balanced-cut polynomial, duality over all normalized reference matrices, intermediate shell. | No matching path theorem located in E, T, H, L, F, A, G passages or targeted screen. Present as an interpolation result on one fixed code. Exclude recovery, ancillary systems and entangling steps. No sharpness claim for this bound. |
+| P3 | Two prime-power additive stabilizer AME states at product-unitary defect ε≤1/4 admit an exact Clifford transport with max local chord ≤ε and sum of squared chords ≤4ε²/3. | C1571 plus C1574 endpoint, paired modes, ray averaging, shift recovery and collective estimate. | V and C supply exact minimal-support precedents. No matching quantitative statement located here. The quarter is sufficient, with separation alone admitting the stronger candidate P5. |
+| P4 | Same-state chart radius exactly 2/√q for q≥64 in P3, with spread ≤π and collective budget π√q ε. | C1574, one-site three-phase obstruction and P3 lower bound. | No matching chart threshold located here. Cite existing ame_lu definition and distinguish an exact radius under that budget from the unresolved optimal two-state gap. |
+| P5 | Separation without factor estimates, candidate below. | This audit, using C1571 axis transport and C1574 ray averaging. | Private extension of P3's separation consequence. No separate priority assessment. Check independently before promoting. |
+| P6 | Same chart upper obstruction for arbitrary AME when q≥3 and qm>4π². | This audit, P1 with the perturbed party as reference. | Private corollary, no separate priority assessment. Does not extend the lower bound to arbitrary AME. |
+
+For P1 the defect of a relative factor U is \(1-|\mathrm{tr}(U)/q|^2\).
+For P2 leakage is \(1-\|V^\dagger T V\|_F^2/q\), with V fixed.
+For P3–P5, \(\varepsilon^2=2-2|\langle\phi,U\psi\rangle|\).
+In particular the P3 corollary for an encoder uses leakage at most
+\(1/32\), by polar completion giving \(\varepsilon^2\le2\ell\).
+It cannot by itself yield P2.
+
+* External source register
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e869078be1a
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+Each key denotes the arXiv preprint PDF, accessed via shared litcache
+and its pdftotext extraction. Versions below come from the PDF.
+SHA-256 values refer to the PDFs, rechecked against disk. The direct
+URL for a key arXiv:X is https://arxiv.org/pdf/X, with the indicated
+version suffix for a pinned link. No journal version inferred. All
+comparisons and exclusions in the ledger are my inferences.
+
+- E, Bryan Eastin and Emanuel Knill, arXiv:0811.4262v2 (9 Jul 2009).
+  Read depth: full text. Eq. (1), Lemma 2, Theorem 1, Corollary 1
+  and discussion. The connected component acts by scalars on the
+  code, giving finite logical image modulo phases. In using this
+  proof take compactness of the quotient itself. A discrete subset
+  of a compact space need not be finite, and unitarity alone only
+  fixes a scalar's modulus. These two repairs suffice.
+  Cache arXiv:0811.4262 SHA-256 7b08440c2cbda17452eb4eac8b6e786379b498eec3de361331a04aaff71e3ef6
+- T, Ian Tan, arXiv:2601.19677v2 (6 May 2026).
+  Read depth: partial. Opening abstract, statements and opening
+  proof lines of Theorems 3.5, 3.6 and 5.1. LU orbits of even AME
+  states match the indicated code orbits. The symmetry action
+  determines the inverse transpose on the distinguished site.
+  Theorem 5.1 identifies the transversal group for its specific code.
+  Cache arXiv:2601.19677 SHA-256 460f398f1fe63aa347f2457e44c0fe12d1164bdc33a25ee3f44ce3805d4f48e6
+- H, Koki Ehara and Junichi Haruna, arXiv:2612.16341v1 (10 Dec 2026).
+  Read depth: partial. Theorem 3, Eq. (13), Fig. 1, proof through
+  the start of the ordering argument, consequences through Eq. (16).
+  For a nonzero logical phase difference δ in turns the sum of local
+  shortest containing arc widths is at least d_diag/2 for even
+  diagonal distance and (d_diag−1)/2 + ‖δ‖ for odd. They interpolate
+  a polynomial on the generator spectrum. A local reflection with
+  one negative eigenvalue has width 1/2 and trace defect
+  \(4(q-1)/q^2\), so width alone gives no dimension-free local lower
+  bound on that defect. This metric comparison makes no claim that
+  the reflection is an exact gate. H's stated hypothesis also
+  requires distinct logical eigenvalues.
+  Cache arXiv:2612.16341 SHA-256 9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af
+- L, Zi-Wen Liu and Sisi Zhou, arXiv:2111.06355v4 (8 Dec 2023).
+  Read depth: partial. Group-global covariance violation definition,
+  Theorem 1 opening and Corollary 5, Eq. (27) with first explanatory
+  paragraph. They compare prescribed physical and logical group
+  actions and constrain the denominator for transversal rotations
+  with integer-spectrum generators. A path here needs neither a
+  group law nor prescribed intermediate logical rotations.
+  Cache arXiv:2111.06355 SHA-256 b035939c69cfa0d874191f7465487f6339b74a154f112e7be8e5e8b274280d6b
+- F, Philippe Faist et al., arXiv:1902.07714v1 (20 Feb 2019).
+  Read depth: partial. Theorem 1, Eqs. (26)–(27), and introduction
+  and hypotheses (a)–(d) of Theorem 2 through the erasure condition.
+  These compare error correction with covariance or approximate
+  charge conservation, using charge spreads and noise parameters.
+  Cache arXiv:1902.07714 SHA-256 0c03d254a94cbc89427381aec3dfd1c5392913cd68a6f9cd87062ef0a8156572
+- A, Rhea Alexander, arXiv:2505.00427v2 (29 May 2025).
+  Read depth: partial. Main results opening, Theorem 1 Eq. (26),
+  covariant noise Eqs. (27)–(28), discussion at Eq. (40).
+  Correctability for a covariant encoder and covariant noise is
+  characterized by a conditional min-entropy bound.
+  Cache arXiv:2505.00427 SHA-256 fc5e816564d7e51ad6779f5cae3f4cbcad1bafb91104ce3353b01e33917d0e85
+- G, Eric Huang et al., arXiv:2510.01319v2 (2 Feb 2026).
+  Read depth: partial. Introduction from the continuous-angle
+  surface-code result through the start of Background (extraction
+  lines 48–71). Their protocol combines coherent rotations,
+  syndrome measurement, decoder corrections and feed-forward.
+  The dephasing comparison concerns the resulting logical operation.
+  Cache arXiv:2510.01319 SHA-256 179e0303553d46dd87eac22adbe1129dadab9e0945c5d51a1d6a19e013db87aa
+- V, Maarten Van den Nest, Jeroen Dehaene and Bart De Moor,
+  arXiv:quant-ph/0411115v2 (23 Nov 2005).
+  Read depth: partial. Theorem 1 and opening proof (lines 371–381).
+  Their all-three-Pauli condition on minimal supports yields exact
+  factorwise Clifford transport for the stated qubit class.
+  Cache arXiv:quant-ph/0411115 SHA-256 c0f8e192552369d5af9304ebf08995f59b6917e243a570f37ff1b29f3b4cb735
+- C, Xie Chen et al., arXiv:0801.2360v1 (15 Jan 2008).
+  Read depth: partial. Theorem 2 and opening of Minimal subcodes
+  (lines 1073–1109). Their qudit transversal restrictions include
+  subgroup and span alternatives to a Clifford factor under the
+  theorem's hypotheses. Keep the Pauli conventions explicit.
+  Cache arXiv:0801.2360 SHA-256 26b3a596af613fbcc010500db56f8fff17f4806b2b73c5ad4ae8d00939dcdde2
+
+* Search record
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e85df3ac48d
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+2026-12-14, web.run search_query, medium result budget, one query per
+response. Counts are returned result entries before deduplication,
+including repeated pages and PDF fragments, 254 across 17 searches.
+Screened the displayed headings (which sometimes are text fragments),
+then selected snippets and URLs. Human discriminator: mathematical
+claims about a continuous or approximately code-preserving product
+gate, an exact transversal gate's distance, quantitative LU/LC or
+spectral charts of AME states, or a direct technical predecessor.
+Distinguish physical-level leakage out of a hardware qudit, erasure
+recovery and general simulation. Skip self-listings in the external
+comparison. Promote close theorem comparisons to the register above.
+Stop at these queries and the selected passages. Counts measure
+screen width, never independent works.
+
+| Query | Entries | Verbatim string |
+|-------+---------+-----------------|
+| 1 | 24 | transversal gates paths leakage code space barrier Eastin Knill quantitative distance logical gates approximate transversality |
+| 2 | 18 | "transversal" "leakage" nonzero intermediate gates quantum codes logical gate continuous evolution Eastin Knill |
+| 3 | 22 | approximate LU LC rigidity robust stabilizer AME local Clifford gap separation local unitaries |
+| 4 | 6 | site:arxiv.org "transversal" "leakage" codespace "logical" intermediate quantum gates paths code subspace |
+| 5 | 10 | site:arxiv.org "distance" "transversal gates" bound quantum code minimal angle logical operations Eastin Knill fault tolerant |
+| 6 | 10 | site:arxiv.org "approximate" local Clifford equivalence stabilizer states robust LU LC distance AME states fidelity |
+| 7 | 18 | "leakage" "Eastin-Knill" approximate transversal gates code space leakage physical evolution quantum continuous no go |
+| 8 | 18 | "transversal gates" "code space" continuous path leaves code space intermediate transversal gates physical rotation leakage |
+| 9 | 23 | "stabilizer" "local Clifford" robust LU-LC AME states approximate equivalence -site:github.com |
+| 10 | 4 | "transversal" "quantum codes" "minimum angle" subsystems angular distance implementing logical gate Eastin Knill approximate symmetry |
+| 11 | 18 | "transversal" "approximate logical gates" approximate covariance code-preserving Eastin Knill logical gate error physical gates distance |
+| 12 | 13 | "transversal" code "leakage" "energy barrier" logical operations stabilizer errors path fault tolerance Eastin Knill quantum error correcting code product unitaries |
+| 13 | 10 | site:arxiv.org 'approximate transversal' quantum code approximate logical actions Eastin Knill approximately transversal gates |
+| 14 | 6 | site:arxiv.org 'transversal gates' 'codespace' preserving approximate leakage small rotations error correction without recovery |
+| 15 | 18 | "local unitary" "approximate" absolutely maximally entangled rigid stabilizer LU Clifford robust threshold states AME verification -github |
+| 16 | 18 | "AME" "spectral" local unitary stabilizer Clifford rounding radius projective rigidity log chord |
+| 17 | 18 | "AME states" "robust" "local-unitary" stabilizer LU equivalence separation gap approximate local unitaries distance quantum AME |
+
+Coverage limits. The nine selected PDFs were accessible. No
+conclusion about omitted sections, subsequent versions or works absent
+from these pages. No citing set enumerated or used. OpenAlex,
+Crossref, Semantic Scholar, zbMATH Open and Google Scholar not
+screened here. MathSciNet NOT COVERED (institutional access).
+No manuscript-ready priority conclusion. No existing verdict was
+changed and no claim was propagated to a manuscript, approved ledger,
+snapshot or public summary.
+
+* tt and ej2 after the comparison
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e8441068556
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+** P5. Separate the existence of an exact transport from its distance
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e83c86d8b3a
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+Here is a directed candidate for independent checking. Keep P3's
+assumptions and put
+\[
+ d=m+1,\qquad k_d=\max\{2^{-1/2},(\sqrt3/2)^d+2^{-d}\}.
+\]
+If no local Clifford carries the source ray to the target, then
+\[
+ \varepsilon\ge\sqrt{2-\sqrt{2+2k_d}} .
+\]
+This lower bound is about 0.34075 for m=2 and 0.39018 for m≥3.
+It does not control the distance from U to a transporter.
+
+Suppose \(s=|\langle\phi,U\psi\rangle|\) satisfies \(k=2s^2-1>k_d\).
+Fix any d-site support D and a source stabilizer element supported
+there. Let P be its conjugate by U. Since P fixes \(U\psi\),
+decomposing \(\phi\) along that line gives
+\(|\langle\phi,P\phi\rangle|\ge k\).
+
+For either state the labels supported on D project bijectively onto
+each individual site in D. Indeed projection onto the complement of
+D together with that site is bijective by maximum mixing and
+cardinality. Transitions between sites are additive isomorphisms.
+Index the target labels on D by b. Let \(c_{i,b}\) be the absolute
+normalized Weyl coefficient of the local factor of P at site i,
+indexed by the local component of b. Each row has squared norm one.
+Only target stabilizer labels contribute to the expectation, hence
+\[
+ k\le\sum_b\prod_{i\in D} c_{i,b}.
+\]
+Every row maximum is at least k by Cauchy–Schwarz on two other rows
+and the bound one on all remaining entries. For any pair of rows i,j,
+Cauchy–Schwarz against the remaining product gives
+\(k^2\le\sum_b c_{i,b}^2c_{j,b}^2\), since at least one row remains.
+If the peaks differ, writing A,B for the two squared maxima bounds
+the latter sum by \(A(1-B)+(1-A)B<1/2\), a contradiction.
+
+Thus the local peak functions \(F_i\) are intrinsic to each input
+Weyl and carry all source transitions to target transitions. They are
+permutations since the coefficient matrix for conjugation is unitary
+and a squared peak exceeds half. Put \(\alpha_i=\arccos\max_b c_{i,b}\)
+and write \(\bar\alpha\) for their mean on D. Separating the common
+peak and bounding the remaining sum by the product of row norms gives
+\[
+ k\le\prod_i\cos\alpha_i+\prod_i\sin\alpha_i
+ \le\cos^d\bar\alpha+\sin^d\bar\alpha.
+\]
+The last step uses log-concavity, with zero by continuity.
+The right side decreases on \([0,\pi/4]\), so every input has
+\(\bar\alpha<\pi/6\).
+
+If additivity fails for a pair of inputs at one site of D, transport
+the inputs along D. It fails at every site since both transition
+systems are additive. At each site the three angles for the two
+inputs and their sum must total at least \(\pi/2\). Indeed the
+incorrect product of the two peak Weyl rays is orthogonal to the
+third peak, and the projective angle obeys the triangle inequality
+and is invariant under multiplication by a unitary. Averaging over
+D contradicts the three strict mean bounds. This proves additivity.
+
+For clarity, on the local matrix space average the projectors onto
+the rays of \(W(F_i a)^\dagger U_i W(a)\) over a. Additivity gives
+invariance under this projective action. The Rayleigh quotient at
+\(U_i\) exceeds half, so the trace-one average has a unique top
+line. A nonzero matrix on this line intertwines the two Weyl systems
+up to phases and is proportional to a unitary since its squared
+modulus commutes with all Weyls. This gives a local Clifford with
+label action \(F_i\). The minimum supports span: fix m sites,
+and for each one use D consisting of that site and the other half.
+Projection onto the fixed m sites now spans their full label space.
+The resulting Clifford product matches the stabilizer label spaces.
+The ratio of the two lift assignments is a character, realized by a
+Weyl correction via the nondegenerate trace pairing. This proves
+existence without controlling the size of the correction.
+
+** P6. Use the endpoint theorem in the chart obstruction
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e82d2129c57
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+Take any AME state on \(2m\) parties. Designate the perturbed party
+as reference. A nonscalar exact symmetry has a nonscalar physical
+part by full Schmidt rank. Hence P1 gives
+\(\sum_{i\ne0}(1-|\mathrm{tr}(K_i)/q|^2)\ge m\).
+For a perturbation supported on the reference, any decomposition
+about that symmetry must implement the inverse of every other
+factor up to phase. Its centered logarithms there obey
+\[
+ q^{-1}\|H_i\|_F^2\ge
+ q^{-1}\|e^{iH_i}-I\|_F^2\ge1-|\mathrm{tr}(K_i)/q|^2 .
+\]
+The budget therefore requires \(m\le\pi^2\varepsilon^2\).
+With \(q\ge3\) take the reference eigenvalues \(1\) repeated q−2
+times and \(e^{\pm i(\pi/2+\alpha)}\) for small positive α.
+Their circular gaps are all below π, excluding a scalar center,
+and \(\varepsilon^2=4(1+\sin\alpha)/q\).
+If \(qm>4\pi^2\), take α arbitrarily small and rule out every
+nonscalar center as well. This gives the claimed upper obstruction
+whenever the chart is defined by the same conditions. The q≥3
+restriction is essential to this construction.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275de-f64f-7381-a9ec-3e8196e3f4de
+:ADDED: [2026-12-14 Mon 11:44]
+:END:
+
+1. Logical versus physical separation is settled for the comparison.
+   The scalar-logical case escapes the hypothesis of H but is covered
+   by P1 and P2. A useful next test for sharpness would be an explicit
+   family of interpolations with maximum leakage approaching the P2
+   lower bound. No matching construction is established here.
+2. The common quarter in P2 and P3 has different units and proofs.
+   P5 isolates the extra work needed for collective rounding. Check
+   its common-peak and additivity argument independently. The optimal
+   inequivalent-pair separation and optimal rounding radius remain open.
+3. P6 removes the Clifford assumption from one side of the chart
+   argument in the stated range. A lower bound matching it outside
+   P4 would require control of nearby symmetries or an alternate
+   chart construction. P6 alone supplies neither.
