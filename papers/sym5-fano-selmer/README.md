@@ -153,7 +153,7 @@ The seven-adic Selmer basis is independent of both assumptions.
 
 ## Related papers
 
-**Where the method comes from.** The local construction in Section 6.6
+**Frobenius ratios and geometric classes.** The local construction in Section 6.6
 chooses Frobenius eigenvalues while controlling their ratios.
 [Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations](https://github.com/tavisrudd/frobenius-avoidance)
 treats the general obstruction to those choices. We give the calculation
@@ -179,10 +179,11 @@ classes over the algebraic closure.
 
 **Beyond the rank.**
 [Finite Height Contributions of Two Fano Cycles](https://github.com/tavisrudd/sym5-fano-heights)
-uses the same cycles and computes their height determinant independently
-of the second derivative. The resulting numerical comparison leaves the
-exact ratio open. Interpreting the quadratic Taylor coefficient as the
-leading term uses (P) or (D) here.
+uses the same cycles. Its enclosure of their height determinant depends
+on identifying the integral source and the mixed and diagonal arithmetic
+frames. Comparing that enclosure with the independently computed second
+derivative leaves the exact ratio open. Interpreting the quadratic Taylor
+coefficient as the leading term uses (P) or (D) here.
 [A Second Leading-Term Comparison](https://github.com/tavisrudd/sym5-fano-second-fibre)
 carries out the comparison at a different fibre under its own local
 and height assumptions.
