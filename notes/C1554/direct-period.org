@@ -1,0 +1,269 @@
+#+title: A definite period from one pairing and finite local types
+#+date: 2026-12-14
+
+Private replacement for the two uses of Peng 4.4.1 and the
+global reversal assertion in =sym5-fano-selmer= v0.7.0 §6.6
+(=b92da2b90=). The local Bessel and theta calculations of
+§6.6 are inputs. This argument does not require irreducibility
+of either global theta image, any assertion of first occurrence,
+or a global theorem reversing a theta lift. Its output is the
+pair of definite representations and a period at the fixed
+levels. It does not claim equality of entire theta images.
+
+* The single input from doubling
+:PROPERTIES:
+:ID: org:01a27522-7467-7211-a701-2db2fe20c9db
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+Write \(G=U(W)\), \(H_i=U(V_i)\), \(V_7=V_6\perp\langle1\rangle\).
+Use the splitting and additive character of §6.6. Let
+\(\Theta_i(g,h;\varphi)\) denote the theta kernel. The
+[[file:yamana.org][equal-rank pairing]] gives a positive definite \(V_6\) and
+a nonzero form on the compact quotient of \(H_6\)
+\[
+ h\longmapsto\int_{[G]}
+      \Theta_6(g,h;\varphi)\overline{u(g)}\,dg ,
+       \qquad u\in\sigma_0.
+\]
+Here \(u\) is pure with its prescribed lowest real vectors and
+\(\varphi\) has the corresponding two real vacuum factors.
+If a finite sum is detected, select a term. Compact target
+invariance of the vacua makes this form trivial at infinity.
+
+At fixed finite level this is a function on a finite double
+quotient. Choose an irreducible automorphic copy \(A\) in the
+definite spectrum and \(a\in A\) with nonzero inner product
+against the form. More precisely decompose in the discrete
+spectrum with this level and trivial infinity. Only finitely
+many copies can contribute, since their invariant spaces form
+a direct sum in the finite function space. Set \(\pi_0=\bar A\).
+The pairing is
+\[
+ \int_{[G]\times[H_6]}\Theta_6(g,h;\varphi)
+               \overline{u(g)}\,\overline{a(h)}\,dg\,dh\ne0 .
+\]
+It converges absolutely by cuspidal decay and compactness.
+
+At any finite place freeze the other variables on pure tensors
+giving a nonzero term. The pairing is invariant under simultaneous
+translations of Schwartz data and test vectors. By smooth
+contragredients this gives
+\[
+       \operatorname{Hom}_{G_v\times H_{6,v}}
+               (\omega_{6,v},\sigma_{0,v}\boxtimes A_v)\ne0 .
+\]
+In detail each local Schwartz vector is fixed by some product
+of compact opens. The functional it defines on the conjugate
+test space therefore belongs to the smooth dual, which is the
+displayed target by admissibility and unitarity. This supplies
+precisely the local small-lift conclusion used in §6.6 by
+local Howe duality. It also fixes the variance of \(A\).
+
+* The reverse functions need only pair with a cusp form
+:PROPERTIES:
+:ID: org:01a27522-7467-7211-a701-2db1aa1d12d2
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+Let \(S_f=\{q_1,q_2,t,v\}\), with \(v\mid29\), and set
+\(S=S_f\cup S_\infty\). Keep both real six-vacua fixed. Let
+\(\mathcal R\) be the span of the actual functions
+\[
+          r(g)=\int_{[H_6]}\Theta_6(g,h;\varphi)
+                                      \overline{a(h)}\,dh ,
+        \qquad a\in A ,
+\]
+allowing all smooth finite data and the fixed real vacua.
+These are left rational-invariant, smooth, of moderate growth,
+stable under all finite right translations. At infinity each
+has the lowest compact character and is killed by the lowering
+operators. This follows by applying those operations to the
+vacuum in the kernel. No assertion that these functions are
+cuspidal or square integrable is needed.
+
+Keep \(u^{S_f}\) from the nonzero pairing, including its real
+vectors. The map
+\[
+ r\longmapsto\left[\bar w\longmapsto
+ \int_{[G]}r(g)\overline{(w\otimes u^{S_f})(g)}\,dg\right]
+       \quad \big(w\in\sigma_{0,S_f}\big)
+\]
+is nonzero by Fubini, equivariant for \(G_{S_f}\), and has
+values in the smooth dual of \(\overline{\sigma_{0,S_f}}\).
+Indeed a compact open fixing \(r\) also fixes the functional.
+The target is the irreducible smooth module \(\sigma_{0,S_f}\),
+so the map is onto. This uses only a pairing with the cusp
+form. It does not infer that a nonzero projection onto a
+cuspidal representation places that representation inside
+\(\mathcal R\).
+
+* Prescribe the types before multiplying
+:PROPERTIES:
+:ID: org:01a27522-7467-7211-a701-2db0b5aebb1f
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+Use the Schrödinger space of the line, with rational
+polarization \(L\). By the local tests in §6.6 the tensor
+\(\sigma_{0,S_f}\otimes\mathcal S(L_{S_f})\) contains the
+product of the prescribed compact types. These are \(D_J\)
+at both \(q_i\), the inflated \(D_t^\vee\) at \(t\), and
+the trivial hyperspecial type at \(v\). Take a preimage of
+a nonzero vector under the preceding surjection tensored
+with the identity. Apply the isotypic projector for the
+product of the four compact groups. Averaging is exact over
+\(\mathbf C\), so the projected preimage is still nonzero.
+Adjoin the fixed line vacua at both real places. We have
+a nonzero finite tensor sum
+\[
+                b=\sum_i r_i\otimes y_i
+           \in\mathcal R\otimes\mathcal S(L_S).
+\]
+The two vacuum choices were imposed separately. A projector
+onto the joint real compact character alone would not specify
+the two Schwartz factors.
+
+Choose a finite adele \(x^S\in G(\mathbf A^{S})\) and an
+outside line function \(d\in\mathcal S(L(\mathbf A^S))\).
+The two families of functionals
+\[
+       r\mapsto r(1_S,x^S),\qquad
+       y\mapsto\sum_{\xi\in L(F^+)}y(\xi_S)d(\xi^S)
+\]
+span the duals of the respective finite spans. For the first,
+a function vanishing on every such point vanishes also on
+all rational left translates. These are dense by weak
+approximation on the rational Cayley chart of \(G\), whose
+complement has empty interior at every place in \(S\).
+For the second choose a rational \(\xi_0\) with nonzero
+value of \(y\) at its \(S\)-coordinates. Cut down outside
+\(S\) to compact integral cosets through \(\xi_0\), shrinking
+one finite coset to the point. The finite supports, including
+those of \(y\), bound denominators in one fractional lattice.
+The real Schwartz estimates give an absolutely summable
+majorant on that lattice. Only \(\xi_0\) survives in the limit.
+Thus one independent pair of outside choices detects \(b\).
+
+The resulting function
+\[
+          F_b(g)=\sum_i r_i(g x^S)
+                         \Theta_{\langle1\rangle}(g; y_i\otimes d)
+\]
+is nonzero already at the identity. The construction intertwines
+the diagonal \(G_{S_f}\)-action. It therefore retains the four
+types. In particular the nonzero image of the \(J\)-type at
+\(q_1\) generates copies of the irreducible compact induction
+\(\tau_1\). All proper constant terms vanish. Indeed a rational
+proper parabolic remains proper locally. Its constant term at
+the identity is invariant under the local unipotent radical by
+right translation in the unipotent integral. Evaluation elsewhere
+uses translates. The \(q_1\)-span of this type and all its
+translates have zero such coinvariants.
+
+The products have moderate growth with derivatives by the theta
+bounds and compactness of \([H_6]\). They are smooth with fixed
+finite level. At each real place they have scalar compact
+character \(\det_1^4\det_2^{-3}\) and are killed by the
+lowering operators by the product rule. More directly the
+kernel identity below puts each product in the image of
+the compact-target invariant real oscillator module generated
+by the seven-vacuum. Indeed translate that vacuum under the
+source group before integrating over the compact six-group.
+The map intertwines the real action. Thus the products have
+the stated infinitesimal character by compact Howe duality.
+These properties give a cusp
+form, hence rapid decay and square integrability. Select an
+irreducible cuspidal copy \(\tau\) pairing nontrivially with
+\(F_b\). Its real components are the irreducible holomorphic
+modules of the displayed lowest types. The projections
+preserve the prescribed finite types. Put \(\sigma_1=\bar\tau\).
+The factors of \(\tau\) at both \(q_i\) are the prescribed
+\(\tau_1\), and the type at \(t\) forces supercuspidality by
+the separate compact calculation of §6.6.
+
+* The diagonal period is the same integral
+:PROPERTIES:
+:ID: org:01a27522-7467-7211-a701-2daf49688f6c
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+After selecting a nonzero summand against \(w\in\tau\), absorb
+\(x^S\) into the finite six-space Schwartz data. Retain a term
+with reverse input \(a\in A\) and line data \(\varphi_1\).
+The kernel identity for \(h\in H_6\) is
+\[
+  \Theta_6(g,h;\varphi_6)\Theta_{\langle1\rangle}(g;\varphi_1)
+    =\Theta_7(g,h\oplus1;\varphi_6\otimes\varphi_1).
+\]
+In the common split polarization the rational sum is a product.
+The moment matrix adds, the Levi exponents add and the splitting
+characters multiply, \(1\cdot\mu=\mu\). The target acts by
+pullback since \(\chi_W=1\). These facts give the identity for
+the source Siegel parabolic. The Fourier transformation on an
+orthogonal sum factors with product self-dual measure and
+multiplicative Weil index. Equivalently both implementations of
+the Heisenberg action differ by a character trivial on the
+parabolic and hence on its opposite. These parabolics generate
+the split hyperbolic unitary group. Thus no additional character
+occurs. In compatible real Fock models the product vacuum is the
+seven-space vacuum.
+
+Substitute this identity and integrate against \(\bar w\).
+Compactness and cuspidal decay justify interchange. The resulting
+form
+\[
+          a_7(h')=\int_{[G]}
+            \Theta_7(g,h';\varphi_6\otimes\varphi_1)
+                           \overline{w(g)}\,dg
+\]
+satisfies
+\[
+                  \int_{[H_6]} \overline{a(h)}\,a_7(h\oplus1)\,dh
+                       \ne0 .
+\]
+Again \(a_7\) has trivial infinity. Choose a definite irreducible
+projection \(\pi_1\) retaining this period at finite level. As
+for \(A\), its nonzero Petersson coefficient gives
+\(\operatorname{Hom}(\omega_{7,v},\tau_v\boxtimes\pi_{1,v})\ne0\)
+at each finite place. This is all that is needed from the
+theta image. The remaining local support, classification,
+base change and fixed hyperspecial period steps in §6.6 must
+still be proved. No assertion about an unprojected odd lift is
+part of the output.
+
+* Inputs and review boundary
+:PROPERTIES:
+:ID: org:01a27522-7467-7211-a701-2dae4ff72b52
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+- Use [[https://arxiv.org/abs/1207.4709v3][GQT §§11.2–3]] for the admissible splitting and doubled
+  convention. Use the split Schrödinger formulas of
+  [[https://arxiv.org/abs/2402.12159v2][Li §2.1]] with a common additive character and moment
+  normalization. Use the local oscillator and compact types
+  checked in [[file:period-crosscheck.org][the earlier audit]]. In particular the split
+  oscillator over the line uses the character \(\mu\).
+- The variance in the integrals is fixed here directly. The
+  [[file:../C1556/contact.org][question about Peng's printed conventions]] stays separate.
+  The argument uses the local Hom spaces with these splittings.
+- The construction requires the usual moderate-growth theorem
+  for the theta kernel, rapid decay of cusp forms, the
+  discrete cusp spectrum, admissibility and local Howe duality.
+  The two definite projections are on compact quotients.
+  The projection on \(G\) takes place only after cuspidality.
+  Sol and Terra checked the finite-type argument independently.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27522-7466-7582-914d-55dd675835e8
+:ADDED: [2026-12-14 Mon 08:18]
+:END:
+
+The apparent need to recover a whole cuspidal representation
+from a reverse theta lift comes from prescribing finitely many
+types. The pairing gives a quotient onto exactly those local
+factors. Independent evaluation away from them and a single
+supercuspidal place supply the rest. This settles the reversal
+issue for this construction. It makes no claim about which other
+automorphic constituents occur in a reverse lift.
