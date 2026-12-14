@@ -1,48 +1,21 @@
 \section{Conclusion}\label{sec:conclusion}
 
-The same support geometry controls the exact and approximate problems.
-On an \((m+1)\)-party marginal it exposes every local Weyl axis, which
-turns arbitrary product-unitary intertwiners into product Cliffords.  The
-transition maps between the resulting local Weyl frames organize the
-residual freedom.  After one party is reinterpreted as a logical input, the
-support geometry becomes
-three-region correctability.  Cleaning and Weyl--Fourier concentration
-then recover the same discrete Clifford frame without paying the
-exponentially small amplitude of a single marginal.
+A minimum-support marginal of a stabilizer perfect tensor records
+all Weyl axes on every site it contains.  Their exact correspondence
+gives a finite invariant and a recognition algorithm.  For approximate
+conversion the phases matter as well.  Balanced cuts force the
+stabilizer characters to match and bound the total change of local
+basis needed to make the conversion exact.
 
-The half-set direct sum reduces exact recognition to \(m\) minimum supports.
-The same supports determine the state from its marginals, and testing the two
-complementary families provides a fidelity certificate.  For a product-unitary
-image of the state, that certificate can certify entry into the rounding
-neighborhood.
+The thresholds measure different features of a product unitary.
+The vector error \(1/4\) suffices for Clifford rounding at every
+length and dimension.  The smaller radius \(2/\sqrt q\) for
+\(q>64\) is imposed by fitting each residual spectrum into a
+semicircle under the prescribed collective bound.  The optimal
+separation of distinct Clifford orbits remains open.
 
-The quantitative conclusion is uniform only when all varying parameters
-are displayed:
-\[
- R^{\mathrm{clean}}_{n,q}
- =\Theta\!\left(\min\{q^{-1/2},n^{-1/2}\}\right),
- \qquad q=p^e.
-\]
-Inside the corresponding leakage neighborhood, exact transversal Clifford
-rounding controls the error uniformly over encoded inputs.  The coefficient of
-the square root of average leakage is independent of \(n\) and \(q\).
-The length restriction \(n\leq2(q^2-1)\) excludes unbounded fixed-dimension
-families.  On generalized and extended
-Reed--Solomon constructions, where \(n\leq q+1\), the scale is
-\(\Theta(q^{-1/2})\) over both prime and extension fields.  Proposition~\ref{prop:spectral-chart-obstruction} shows that the dimension
-exponent is necessary when both the spectral-spread condition and collective
-coefficient are retained.  The matching bounds in
-Remark~\ref{rem:radius-sandwich} give order-sharpness whenever \(n\leq Cq\);
-they need not match in regimes where \(n/q\) grows.
-
-The robust transition-map result identifies the remaining bottleneck.
-Linear symplectic compatibility becomes exact for
-\(\varepsilon<\sqrt2/68\), independently of party count and local dimension, but commutators discard the affine Weyl phases.  They
-therefore determine the stabilizer label group and not its character.  The
-logical action of any chosen encoder can nevertheless be rounded within
-\(8\varepsilon\) to an exactly transversally realizable Clifford, because a
-stabilizer cancels the Pauli correction on the logical leg.  A
-party-count-independent global entry theorem would need a new way to
-control that character discrepancy, or an equivalent collective branch
-selection principle, before the product-Pauli correction is known to be
-locally small.
+Even without stabilizers, maximal mixing constrains how product
+gates can move between exact endpoints.  Along any family of AME
+encoders with \(m\) growing, the path must at some point send
+almost the entire maximally mixed encoded input outside the code.
+How small can this maximum leakage be for specified endpoint gates?

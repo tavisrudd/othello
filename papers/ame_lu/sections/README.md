@@ -10,9 +10,10 @@ hierarchy:
 4. classification by minimum-support transition maps and the encoder
    consequence;
 5. the prime-dimensional endomorphism algebra and its low-party restriction;
-6. cleaning-based quantitative rounding, robust transition compatibility,
-   and the unresolved stabilizer-character correction; and
-7. conclusions and open quantitative questions.
+6. cleaning and robust transition compatibility
+7. uniform conversion, character recovery, the sharp chart and encoder tests
+8. leakage along product paths for arbitrary AME encoders
+9. conclusions and open quantitative questions.
 
 The appendices contain material that is not needed for a first reading:
 

@@ -535,17 +535,10 @@ all three estimates.  Exact rigidity also makes every \(B_i\) Clifford, but
 that fact is not needed for the reduction.
 \end{proof}
 
-This does not enlarge the entry radius in (6.3).  Before the branch is
-known, cleaning supplies only the separate bounds (6.5) for locally
-chosen Cliffords \(K_i\).  The \(n\) encoded implementation errors are
-unitary reshapings of the same global defect vector, not projections onto
-orthogonal sectors, so their squared bounds cannot be summed by a Bessel
-argument.  A radius-improving collective estimate would itself imply
-constant-radius branch selection: the chord--angle inequality would make
-\(\sum_i\lVert h_i\rVert_F^2=O(q\varepsilon^2)\), and the uniform
-stabilizer gap would force \(\bigotimes_iK_i\) to be exact.  The missing
-input is therefore compatibility of the recovered discrete Clifford data,
-not a sharper final norm summation.
+The \(n\) encoded implementation errors in this argument are unitary
+reshapings of the same global defect vector.  Summing their separate
+squared estimates introduces a factor of \(n\).  A collective bound
+requires a way to enforce compatibility of the local Clifford choices.
 
 The linear part of that compatibility can in fact be recovered without a
 party-count or local-dimension loss.
@@ -678,8 +671,8 @@ does not bound its distance from the identity.  Exact affine compatibility
 cannot be obtained from these commutator tests, and
 Proposition~\ref{prop:robust-linear-atlas} alone
 does not improve (6.3).  Controlling the character discrepancy is the
-same remaining branch-selection problem isolated by the collective
-estimate above.
+step supplied by the balanced-cut argument in
+Section~\ref{sec:uniform-rounding}.
 
 Average leakage can also serve as the only input to rounding.  For a unitary
 on an encoded subspace, the leakage rate of Wood--Gambetta
@@ -792,9 +785,9 @@ The radius is a uniform two-parameter bound.  Equation~\eqref{eq:ame-length-boun
 excludes unbounded fixed-\(q\) families; asymptotic interpretations require
 a specified relation between \(n\) and \(q\).
 
-The party-count dependence remains an open sharpness question.  The local-dimension
-exponent, however, is forced by the spectral-spread requirement together
-with the collective coefficient in the theorem.
+The following example isolates the local-dimension dependence of the
+spectral-spread requirement.  Theorem~\ref{thm:sharp-chart} will
+sharpen both bounds.
 
 
 \begin{proposition}[Dimension obstruction for the spectral chart]
@@ -853,8 +846,8 @@ range of \(q\),
  \leq R_{\mathrm{opt}}(\psi)\leq\sqrt{\frac6q},\qquad n=2m.
 \]
 Thus \(R_{\mathrm{opt}}(\psi)=\Theta_C(q^{-1/2})\) along every existing
-family with \(n\leq Cq\), including the Reed--Solomon regime.  These bounds
-need not match when \(n/q\) grows.  The obstruction does not apply to local
+family with \(n\leq Cq\), including the Reed--Solomon regime.  Theorem~\ref{thm:sharp-chart} removes
+this restriction on length.  The obstruction does not apply to local
 Clifford rounding alone or a conclusion allowing a larger logarithm chart.
 \end{remark}
 

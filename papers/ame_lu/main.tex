@@ -72,37 +72,25 @@
 \maketitle
 
 \begin{abstract}
-Let \(q=p^e\) and \(m\geq2\).  We prove that every product unitary
-mapping one stabilizer \(\AME(2m,q)\) state to another is Clifford on each
-party, also when party relabelling is allowed.  The result covers arbitrary
-additive stabilizers: local Clifford actions lie in
-\(\operatorname{Sp}_{2e}(\F_p)\), with no \(\F_q\)-linearity assumption.
-The proof is a support count.  Stabilizers contained in any
-\((m+1)\)-party set project bijectively onto every retained party's Weyl
-labels, so the reduced operator determines all local Weyl axes.
+Can two inequivalent stabilizer perfect tensors become arbitrarily close
+under independent changes of local basis?  We prove a uniform gap.
+Let \(\psi,\phi\) be additive stabilizer \(\AME(2m,q)\) states,
+where \(m\geq2\) and \(q\) is a prime power.  If a product unitary
+takes \(\psi\) within vector distance \(\varepsilon\leq1/4\) of the
+ray of \(\phi\), a product Clifford takes it there exactly.
+The sum of squared local errors in phase-optimized normalized
+Hilbert--Schmidt distance is at most \(4\varepsilon^2/3\).
+In particular, every exact conversion is factorwise Clifford.
+The proof recovers the local Weyl axes from paired stabilizer supports
+and uses balanced cuts to recover their phases.
 
-We also prove robust rigidity.  Below an explicit state-vector defect
-threshold of order \(\min\{q^{-1/2},(2m)^{-1/2}\}\), a product unitary
-decomposes into an exact symmetry and a residual whose collective generator
-norm is at most \(\pi\sqrt q\,\varepsilon\).  Each local factor first
-rounds to a Clifford within normalized Hilbert--Schmidt distance
-\(8\varepsilon\).  Three-region cleaning and Weyl--Fourier concentration
-give these frames; quantized stabilizer overlaps and a balanced-cut estimate
-control the residual.  For a product unitary on the encoded outputs,
-average leakage below a dimension- and length-dependent threshold gives
-a worst-case error from an exact transversal Clifford bounded by a constant
-times the square root of the leakage.  The constant is independent of
-local dimension and party count.
-
-The exact proof also gives a complete finite transition-map invariant and
-factorwise Clifford rigidity for transversal encoder conversions.
-For promised stabilizer-AME check matrices, fixed-label recognition returns
-compact symplectic witnesses with an explicit field-operation bound;
-in prime dimension, a four-variable quadratic reduction gives deterministic
-decision in \(O(m^3+\log q)\) field operations and exact witnesses with
-the same expected cost.  Stabilizer phases determine a Clifford--Pauli conversion.
-Selected marginal tests give fidelity certificates and an observable
-sufficient condition for the robust theorem.
+For encoders this gives a worst-case conversion bound from average
+leakage alone.  We also prove a converse constraint on continuous
+paths for any encoder with an \(\AME(2m,q)\) Choi state, without
+assuming a stabilizer.  Between exact physical product gates distinct
+up to phase, every continuous product path has average leakage at least
+\(1/4\) somewhere, with a lower bound tending to one exponentially in
+\(m\).
 \end{abstract}
 \noindent\textbf{Index Terms---}\input{frontmatter/index-terms}
 
@@ -112,6 +100,9 @@ sufficient condition for the robust theorem.
 \input{sections/03-exact-rigidity-atlas}
 \input{sections/04-prime-endomorphism-algebra}
 \input{sections/05-quantitative-rounding}
+\input{sections/05b-uniform}
+\input{sections/05c-operational}
+\input{sections/06-paths}
 \input{sections/07-conclusion}
 \appendix
 \input{sections/B-endomorphism-code-structures}

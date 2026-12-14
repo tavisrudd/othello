@@ -1,46 +1,52 @@
 \section{Introduction}
 
-An absolutely maximally entangled state has maximally mixed reductions on
-every set containing at most half of its parties.  Such states are also
-called perfect tensors and, after one party is designated as an input, give
-quantum maximum-distance-separable encoders.  They therefore sit at the
-intersection of multipartite entanglement, stabilizer codes, transversal
-gates, and tensor-network constructions.  Operationally, AME states serve as
-resources for quantum error correction, threshold secret sharing, and
-multi-user teleportation; a recent survey reviews these applications and
-the known local-unitary classes \cite{RajchelMieldziocEtAl2026}.
+Two preparations of a multipartite state may agree only after a change
+of basis at each site.  Can a sequence of ever larger systems make
+such agreement arbitrarily accurate while exact conversion remains
+impossible?  For stabilizer perfect tensors a single error threshold
+works for all sizes.  Below it, one can correct the proposed local
+bases to give an exact conversion, with a bound on the total squared
+correction.
 
-This paper asks how rigid their local coordinates are.  With the party labels
-fixed, two states are \emph{local-unitary (LU) equivalent} if a tensor product
-of one-party unitaries maps one state ray to the other.  We say \emph{LU up to
-party relabelling} when a party permutation is also allowed.  The analogous
-relations are \emph{local-Clifford (LC) equivalence} and LC equivalence up to
-party relabelling, with every one-party factor required to normalize the
-chosen Weyl, or Pauli, system.  The theorem below uses the latter convention;
-setting the permutation to the identity gives the fixed-label statement.
-Local-Clifford equivalence is
-discrete and can be studied through finite symplectic linear algebra;
-local-unitary equivalence is a priori continuous and much larger.  The two
-relations do not coincide for general stabilizer states
-\cite{JiChenWeiYing2008}.
+An absolutely maximally entangled (AME) state has maximally mixed
+reductions on every set of at most half its parties.  On \(2m\)
+parties each balanced cut therefore identifies one half with the other
+by a unitary, up to normalization.  Such perfect tensors occur in
+quantum error correction, secret sharing and teleportation
+\cite{RajchelMieldziocEtAl2026}.  Regarding one party as the input
+gives a quantum maximum-distance-separable encoder.
 
-The distinction is both structural and operational.  LU equivalence asks
-whether two preparations represent the same multipartite entanglement
-resource after independent changes of local basis.  LC equivalence reduces
-that question to finite symplectic data and is directly compatible with the
-stabilizer description used for encoding and fault-tolerant gates.  For an
-AME state viewed as an encoder Choi state, the same question asks whether a
-transversal conversion can contain a genuinely non-Clifford factor.  A
-quantitative version is needed when the conversion or symmetry is only
-approximately realized.
+Two states are local-unitary (LU) equivalent if a tensor product of
+one-party unitaries maps one ray to the other.  Local-Clifford (LC)
+equivalence requires each factor to normalize the additive Weyl system.
+For \(q=p^e\) its action on the local labels lies in
+\(\operatorname{Sp}_{2e}(\F_p)\) and need not be \(\F_q\)-linear.
+We fix the party labels unless a permutation is specified, in which
+case we first relabel the source.  LU and LC equivalence differ for
+general stabilizer states \cite{JiChenWeiYing2008}.
 
-Within the stabilizer AME class on an even number of at least four parties, maximal
-entanglement removes that difference.
+\begin{theorem}[Uniform rigidity]\label{thm:quantitative-rounding}
+Let \(\psi,\phi\) be additive stabilizer \(\AME(2m,q)\) states,
+\(m\geq2\), \(q=p^e\).  For a product unitary \(U=\bigotimes_i U_i\)
+put \(\varepsilon=\min_{|z|=1}\|U\psi-z\phi\|\).  If
+\(\varepsilon\leq1/4\), there is a product Clifford
+\(K=\bigotimes_i K_i\) with \(K\psi\in\mathbb C\phi\) and
+\[
+ \max_i\delta(U_i,K_i)\leq\varepsilon,\qquad
+ \sum_i\delta(U_i,K_i)^2\leq\tfrac43\varepsilon^2,\qquad
+ \delta(X,Y)=q^{-1/2}\min_{|z|=1}\|X-zY\|_F .
+\]
+Here \(\|X\|_F^2=\Tr(X^\dagger X)\).
+\end{theorem}
 
-For \(q=p^e\), ``Clifford'' below always means the normalizer of the
-additive Weyl system.  Its action on one-party labels lies in
-\(\operatorname{Sp}_{2e}(\F_p)\); it need not be an \(\F_q\)-linear
-\(2\times2\) transformation.
+Theorem~\ref{thm:uniform-transport} proves this result.  No exact
+conversion is assumed.  Even when the number of sites grows, the
+combined correction stays small.  For each pair in different LC
+orbits the minimum LU error exceeds \(1/4\) by compactness.  We do
+not assert that this separation constant is optimal.
+
+The zero-error case admits a short proof that also produces a finite
+invariant.  We give it separately.
 
 \begin{theorem}[Local-unitary rigidity]\label{thm:lu-lc-rigidity}
 Let \(q=p^e\), let \(m\geq2\), and let
@@ -76,91 +82,60 @@ hence to be Clifford.  In ordinary language,
  \text{every local factor is Clifford}.                 \tag{1.1}
 \]
 
-\subsection*{Quantitative question}
+\subsection*{Where the uniform bound comes from}
 
-Exact rigidity does not by itself say what happens when a product unitary
-only approximately preserves the state.  For
-\(U=\bigotimes_iU_i\), define its state-vector defect by
+Estimating a single minimum-support marginal in Hilbert--Schmidt norm
+loses an exponentially small signal.  Instead compare one stabilizer
+of the source with a family of stabilizers of the target.  Choose
+their supports to overlap in two sites.  On those sites the Weyl
+coefficients give two probability distributions.  Their mass on
+the graph of the target correspondence forces a matched pair of
+dominant labels.  Varying the supports recovers local Clifford frames.
+
+The labels alone leave a freedom to change the phases of the
+stabilizers.  On a balanced cut such a change translates a probability
+distribution of Weyl coefficients.  Each side is concentrated near
+the identity in each coordinate.  A nonzero translation would
+separate those concentrations and contradict the assumed overlap.
+A final average bounds the sum of the local errors.
+
+For symmetries write \(G(\psi)\) for the product unitaries preserving
+the ray of \(\psi\), and \(\varepsilon(U)=\min_{|z|=1}\|U\psi-z\psi\|\).
+There is a distinction between approximating the factors and choosing
+their logarithms.  If we require
 \[
- \varepsilon(U)=\min_{|z|=1}
-   \lVert U\lvert\psi\rangle-z\lvert\psi\rangle\rVert.
+ U=g\bigotimes_i e^{ih_i}\quad\text{up to phase},\quad
+ g\in G(\psi),\qquad \sum_i\|h_i\|_F^2\leq\pi^2q\,\varepsilon(U)^2
 \]
-The direct marginal proof is poorly conditioned for this problem: the
-nonidentity part of one minimum-support marginal has exponentially small
-Hilbert--Schmidt norm.  We instead regard each party in turn as the logical
-leg of the associated \([[2m-1,1,m]]_q\) code.  Its physical parties can be
-partitioned into three correctable regions.  A leakage-aware cleaning
-argument tests the induced logical action by nested commutators, and a
-finite Fourier argument rounds that action to a Clifford.
+with traceless Hermitian \(h_i\) of spectral spread at most \(\pi\),
+the supremal guaranteed radius for each such state is exactly
+\(2/\sqrt q\) for \(q\geq64\) (Theorem~\ref{thm:sharp-chart}).
+Already a perturbation of one site can prevent all eigenvalues
+from fitting in a semicircle.
 
-The exact constants are useful for applications, so we state them once in
-the introduction.  Their scaling and proof mechanism are the main points.
-Write \(G(\psi)\) for the group of product unitaries that preserve the ray
-of \(\lvert\psi\rangle\).  We use the unnormalized Frobenius norm
-\(\|h\|_F=(\Tr h^\dagger h)^{1/2}\); the normalized Hilbert--Schmidt
-norm on one party is \(q^{-1/2}\|h\|_F\).
+\subsection*{What leakage detects}
 
-\begin{theorem}[Quantitative rounding]\label{thm:quantitative-rounding}
-Let \(\lvert\psi\rangle\) be a stabilizer \(\AME(n,q)\) state with
-\(n=2m\), \(m\geq2\), and let \(U=\bigotimes_iU_i\) be a product
-unitary.  Put
+For a product unitary acting on encoded outputs, leakage is the
+probability that a maximally mixed encoded input lands outside the
+target code.  At leakage \(\ell\leq1/32\), even between two different
+stabilizer AME encoders, Corollary~\ref{cor:uniform-encoder} gives an
+exact transversal Clifford conversion with worst-case operator error
+at most \(\pi\sqrt{2\ell/3}\) for \(m\geq3\) and
+\(\pi\sqrt{2\ell}\) for \(m=2\).
+
+A continuous interpolation on one fixed code faces a different
+constraint.  For any AME Choi state, including a nonstabilizer state,
+a continuous path of physical product unitaries between exact gates
+distinct up to phase must reach leakage at least
 \[
- R^{\mathrm{clean}}_{n,q}=
- \min\left\{\frac1{4\sqrt{2q}},\frac1{8\pi\sqrt n}\right\}.       \tag{1.2}
+ \max\left\{\tfrac14,\ 1-\tfrac{55}{24}(16/25)^m\right\}.
 \]
-If \(\varepsilon(U)<R^{\mathrm{clean}}_{n,q}\), then, up to phase,
-\[
- U=g\bigotimes_{i=1}^n e^{ih_i},\qquad g\in G(\psi),
- \qquad
- \left(\sum_i\lVert h_i\rVert_F^2\right)^{1/2}
-   \leq\pi\sqrt q\,\varepsilon(U),                     \tag{1.3}
-\]
-where the \(h_i\) are traceless Hermitian with spectral spread
-\(\lambda_{\max}(h_i)-\lambda_{\min}(h_i)\) at most \(\pi\).  Before the
-exact symmetry \(g\) is selected, each \(U_i\) is
-within normalized Hilbert--Schmidt distance \(8\varepsilon(U)\) of a
-one-qudit Clifford.  Uniformly over prime powers and existing AME states,
-\[
- R^{\mathrm{clean}}_{n,q}
- =\Theta\!\left(\min\{q^{-1/2},n^{-1/2}\}\right).
-\]
-\end{theorem}
-
-The proof has three stages.  First, quantitative cleaning places every
-nested logical Weyl commutator within \(8\varepsilon\) of a scalar.
-Second, Fourier concentration on the finite Weyl group produces a nearby
-local Clifford at each party.  Third, the quantized overlap of stabilizer
-states separates distinct product-Clifford branches by the uniform gap
-\(d_p=(2-2p^{-1/2})^{1/2}\).  The AME second moment bounds the distance to the rounded Clifford branch;
-a balanced-cut estimate using minimum-support labels then gives the
-collective residual bound in \((1.3)\).  The radius is a
-certified lower bound, not an optimality claim.
-
-For the encoder obtained by treating one AME party as the logical input,
-Corollary~\ref{cor:average-leakage-rounding} applies to a product unitary on
-the remaining parties.  If its average leakage \(\ell\) on the maximally
-mixed code input satisfies \(\ell<\min\{1/(64q),1/(128\pi^2 n)\}\), then
-its worst-case encoded-input error, up to phase, from an exact transversal
-Clifford is at most \(\pi\sqrt{2\ell}\) for \(m\geq3\) and
-\(\pi\sqrt{6\ell}\) for \(m=2\).  The error constants are independent of
-\(q\) and \(n\); the sufficient leakage threshold depends on both.
-
-Here approximation refers to the state-vector defect of a product unitary
-acting on an exact code state.  This differs from approximate
-Eastin--Knill results, where error correction itself is relaxed; see, for
-example, \cite{Alexander2025}.  The two questions share the same
-fault-tolerance motivation but control different errors.
-
-An exact product-unitary intertwiner between two states transfers this
-result without changing the constants
-(Corollary~\ref{cor:relative-intertwiner-rounding}).
-
-The two headline proof branches are independent.  Support geometry first
-recovers every Weyl axis, which yields exact rigidity and then the
-transition-map and endomorphism structure.  Separately, the same support
-geometry gives correctable regions, which feed the robust rounding theorem.
-Appendix~\ref{sec:two-uniform} isolates the weaker consequences of pairwise
-maximal mixing alone and is not used to prove either branch.
+The endpoint gates may even agree on the code.  The proof uses
+maximal mixing across balanced cuts to bound the compression of a
+product operator at an intermediate distance from the identity
+(Theorem~\ref{thm:path-barrier}).  The code is fixed throughout
+and there is no intervening recovery.  Approximate Eastin--Knill
+bounds instead allow imperfect error correction \cite{Alexander2025}.
 
 \subsection*{Consequences of the exact theorem}
 
@@ -249,19 +224,12 @@ rigidity when the preparation is promised to be a product-unitary image
 (Section~\ref{subsec:optimal-marginal-verification}).  These consequences
 follow from the same support geometry.
 
-At the radius
-\[
- R^{\mathrm{trans}}=\frac{\sqrt2}{68},                 \tag{1.4}
-\]
-independent of both party count and local dimension,
-the symplectic maps recovered by cleaning already preserve every transition
-map exactly.  This does not yet identify the exact product symmetry.
-Localized commutators cancel Weyl-translation phases, so they determine the
-stabilizer label space but not its character.  The resulting product-Pauli
-correction need not be close to the rounded product Clifford.  We refer to
-this as the unresolved stabilizer-character, or product-Pauli phase,
-correction.  Controlling it is the missing ingredient in a
-party-count-independent global entry radius.
+The cleaning argument in Section~\ref{sec:quantitative} illustrates
+why the character matters.  For defect below \(\sqrt2/68\) the
+recovered symplectic maps already preserve every transition map.
+Localized commutators discard the Weyl-translation phases.
+Section~\ref{sec:uniform-rounding} restores this information by
+comparing the two sides of a balanced cut.
 
 \subsection*{Relation to prior work and contribution}
 
@@ -330,8 +298,8 @@ endomorphism algebra behind the symmetry calculation: it is the full
 computation supplies the corresponding example.  The
 quantitative result supplies an explicit neighborhood in which an
 approximate product symmetry can be assigned to an exact Clifford branch,
-while distinguishing symplectic compatibility from the remaining
-stabilizer-character correction.  No new qualitative
+while distinguishing symplectic compatibility from recovery of the
+stabilizer character.  No new qualitative
 transversal-hierarchy obstruction is claimed.
 
 The class continues to acquire nontrivial examples: recent self-dual MDS
@@ -353,21 +321,14 @@ holographic codes \cite[Eq.~(2.3) and Section~5.7]{PastawskiYoshidaHarlowPreskil
 
 \subsection*{Reading the paper}
 
-For the two main results, read the support dictionary in
-Section~\ref{sec:dictionary}, the exact proof in
-Section~\ref{sec:rigidity}, and the robust proof in
-Section~\ref{sec:quantitative}.  The four-qutrit example in
-Section~\ref{subsec:four-qutrit-example} makes the support, frame and
-character data explicit.  Its marginal tests in
-Section~\ref{subsec:optimal-marginal-verification} lead to the observable
-rounding criterion in Corollary~\ref{cor:marginal-certified-rounding}.
-
-The finite classification and encoder consequences occupy the rest of
-Section~\ref{sec:atlas}; Section~\ref{sec:endomorphism-algebra} refines
-the classification in prime dimension.  The robust proof uses the Pauli-compatible Choi encoder from
-Section~\ref{subsec:encoder-consequences}; its transition-map refinement
-also uses the atlas and character repair in Section~\ref{sec:atlas}.
-The remaining classification material is optional on the first route.  The appendices give the associated code structures,
-stabilizer-independent infinitesimal estimates, weighted and nonstabilizer
-marginal-test refinements, and the formal trust boundary.  They are not
-needed for either headline rigidity theorem.
+For exact rigidity read Sections~\ref{sec:dictionary}
+and~\ref{sec:rigidity}.  The example in
+Section~\ref{subsec:four-qutrit-example} exhibits the frames and
+character repair.  For uniform rounding use the transition maps of
+Section~\ref{sec:atlas} and the two-site comparison in
+Proposition~\ref{prop:robust-linear-atlas}, then go to
+Section~\ref{sec:uniform-rounding}.  The independent path argument
+in Section~\ref{sec:paths} requires only the AME and encoder
+definitions.  The prime-field refinement in
+Section~\ref{sec:endomorphism-algebra} and the appendices can be
+read separately.
