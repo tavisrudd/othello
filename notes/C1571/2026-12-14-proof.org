@@ -1,0 +1,292 @@
+#+title: C1571 · Uniform rounding and the exact large-q chart radius in ame_lu
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e30a8d06544
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+The character, collective, chart and leakage claims in
+[[file:../C1569/checks.org][checks.org]] and [[file:../C1569/brainstorm.org][brainstorm.org A]] pass, including their upstream inputs.
+Private analytic check at 955d8c5b0, with references below to
+[[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex][ame_lu, quantitative rounding]]. No priority or formal verification claim.
+
+A stronger statement follows. Take two stabilizer AME states \(\psi,\phi\)
+on \(2m\) parties, \(m\ge2\), \(q=p^e\), and a product unitary \(U\).
+Write \(d\) for phase-minimized normalized Hilbert–Schmidt distance on
+one site and \(x=\varepsilon^2=2-2|\langle\phi,U\psi\rangle|\).
+For \(\varepsilon<1/6\) there is a product Clifford \(K\) with
+\[
+ K\psi\sim\phi,\qquad \max_i d(U_i,K_i)\le\varepsilon,\qquad
+ \sum_i d(U_i,K_i)^2\le 3x/2 .
+\]
+Here \(\sim\) means equality of rays. Thus distinct product-Clifford
+orbits have product-unitary ray distance at least \(1/6\).
+For the original same-state radius in rem:radius-sandwich,
+\[
+ R_{\rm opt}(\psi)\ge\min\{1/6,2/\sqrt q\},
+ \qquad R_{\rm opt}(\psi)=2/\sqrt q\quad(q\ge144).
+\]
+Average leakage \(\ell<1/72\) suffices for the original worst-case
+operator estimate. All constants are independent of the party count.
+
+* Independent check of the original input
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e2f0890bf41
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+Maximal mixing excludes stabilizer labels of weight at most \(m\)
+except zero. Restriction to any half is bijective by counting. Hence
+on any \((m+1)\)-set, the supported subgroup evaluates bijectively at
+each site (specify one value and zeros on its complement outside the
+set). These subgroups span the labels by using single-coordinate basis
+vectors on one fixed half.
+
+Choosing one logical leg gives a Pauli-compatible isometry \(V\).
+A Choi stabilizer \(A\otimes T\) gives \(TV=V(A^T)^{-1}\) and all
+reference labels occur. Tracing the reference with any \(m-1\) outputs
+gives scalar compression on those outputs. In particular the regions
+of sizes \(m-1,m-1,1\) are correctable. If \(S\) is the code stabilizer
+space, correctability gives \(S^\perp\cap P_R=S\cap P_R\) for the
+region label space \(P_R\). Indeed a supported logical Pauli must be
+scalar on the code, hence a stabilizer up to phase. Taking orthogonals
+in \(P_R\) gives equal restrictions of \(S^\perp,S\), proving cleaning.
+
+In the same-state problem with optimal phase \(z\), vectorization gives
+\(E(T_i,z(U_i^T)^{-1})=\varepsilon\). The normalized intertwining
+error is invariant under simultaneous adjoints and subadditive under
+composition by unitary invariance. Clean the two Paulis off the first
+and second regions respectively. The nested physical commutator lives
+on the third, with four uses of the physical unitary or adjoint. Its
+compression is \(cI\), within \(4\varepsilon\) of the logical commutator.
+Replacing \(c\) by a phase costs at most another \(4\varepsilon\)
+by reverse triangle inequality, including the zero case.
+
+For a unitary with squared Weyl coefficients \(P\), normalized traces
+of its Weyl commutators are the Fourier coefficients of \(P\) up to
+choice of sign. Distance at most \(\eta\) to scalars gives modulus
+at least \(1-\eta^2/2\), so Parseval gives
+\(\max P\ge\sum P^2\ge(1-\eta^2/2)^2\).
+Apply to each conjugated Weyl (the inner commutator's extra Weyl
+changes only the scalar). For \(\eta<\sqrt2/4\), the dominant axes
+are unique and additive by the \(3\eta<\sqrt2\) triangle bound.
+Commutator phases differ by at most \(4\eta\) by telescoping.
+A nonzero pairing discrepancy on prime-field multiples would give
+mean squared difference 2, impossible. Thus the map is symplectic.
+A Clifford lift exists also at \(p=2\). For instance send the standard
+prime-field generators to their indicated Weyls rephased to order
+\(p\). Their commutation relations give a star automorphism of the
+full matrix algebra by the Weyl basis, hence unitary conjugation
+(by mapping matrix units). Undoing the lift and applying the same Fourier
+argument recovers the residual Weyl. Transpose-inverse preserves Clifford
+axes. This proves (6.5) for \(\eta=8\varepsilon<1/3\).
+
+For distinct \(i,j\) in an \((m+1)\)-set \(D\), put
+\(E=D^c\cup\{i,j\}\). Take stabilizer lifts supported in \(D,E\)
+with labels \(a,b\), respectively, and set \(P=U\widetilde W_a U^\dagger\).
+In the original same-state proof \(P,P^\dagger\) move the state by
+at most \(2\varepsilon\), giving (6.8) with \(4\varepsilon\).
+The commutator lives on the two common sites, so its state norm
+difference from the Clifford version equals the normalized two-site
+Hilbert–Schmidt difference. Four replacements per site cost at most
+\(64\varepsilon\) total. The resulting scalar is within
+\(68\varepsilon\) of 1, also for each prime-field multiple of \(a\).
+Averaging squares forces equality for \(\varepsilon<\sqrt2/68\).
+The annihilator of the two-site projection of \(L(E)\) is the projection
+of \(L(D)\), by isotropy and equal half dimensions on this pair.
+Thus the transition equation holds, and spanning gives preservation of
+the entire label space. No division by 2 or extension-field linearity
+occurs. This verifies prop:robust-linear-atlas.
+
+* Stronger proof by averaging the same test first
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e2ee40d4341
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+For two states use \(a\in L_\psi(D), b\in L_\phi(E)\). Then
+\(\|(P^\dagger-I)\phi\|\le2\varepsilon\) by comparison with the
+rephased \(U\psi\). Let \(\Pi\) be the average of the target stabilizer
+lifts over \(L_\phi(E)\), an orthogonal projector fixing \(\phi\).
+The mean over \(b\) of the commutator expectation is exactly
+\[
+ \mathbb E_b\langle\phi,[P,\widetilde W_b]\phi\rangle
+ =\|\Pi P^\dagger\phi\|^2\ge1-4x.
+\]
+On the two common sites this expectation before averaging is a product
+of normalized traces by maximal mixing. Fourier inversion therefore
+identifies the mean with the probability that independent labels
+drawn from the squared Weyl coefficients of
+\(U_s W_{a_s}U_s^\dagger\), \(s=i,j\), lie on the target transition
+graph (the annihilator above). This graph is a bijection. Its mass
+bounds each marginal maximum from below. The two modes must be paired,
+since otherwise the graph mass is at most \(8x<1-4x\).
+
+Every site and input occurs. Thus the mode maps are compatible and
+each axis error is at most \(\eta=\sqrt{2-2\sqrt{1-4x}}<\sqrt2/4\)
+for \(x<1/36\). The preceding additivity, pairing and lift arguments
+apply. After undoing each lift, the squared commutator trace moduli
+are at least \(1-4x\), so Fourier averaging gives a Weyl correction
+at each site making
+\[
+ V_i=K_i^\dagger U_i,\quad p_i=1-|\operatorname{tr}(V_i)/q|^2\le4x.
+\]
+These corrections preserve the mode maps \(F_i\). Compatibility gives
+\(F_j M_D^\psi(i,j)=M_D^\phi(i,j) F_i\), hence
+\(F L_\psi=L_\phi\) by spanning. On the original radius this choice
+agrees projectively with (6.5) since distinct Clifford axes have
+distance at least \(\sqrt{2-\sqrt2}\) by their stabilizer Choi overlap,
+and \(\eta+8\varepsilon\) there is smaller. Indeed the two Choi
+projectors have trace product zero for incompatible lifts on their
+common labels by character cancellation. Otherwise it equals the
+fraction of common labels by Weyl orthogonality, at most \(1/p\)
+unless the rays coincide.
+
+* Character and collective estimate
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e2d78691e45
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+Now \(K^\dagger\phi\) has the same stabilizer axes as \(\psi\).
+The ratio of lift assignments is an ordinary character since cocycles
+cancel. Pairing identifies the ambient labels modulo \(L_\psi\)
+with its dual by maximal isotropy, so \(K^\dagger\phi\sim W_u\psi\).
+If \(W_w K\psi\sim\phi\), then \([u]=[F^{-1}w]\).
+Each half-label space maps bijectively to this quotient. For a balanced
+cut \(A,B\), let \(v\) represent \([u]\) on \(A\), and let \(T\)
+convert \(B\)-representatives to \(A\)-representatives. Every block
+of \(T,T^{-1}\) is invertible. Otherwise one nonzero input and its
+image would differ by a stabilizer of weight at most \(m\).
+
+Up to phase, \(V_A\psi,V_B^\dagger K^\dagger\phi\) are distance
+\(\varepsilon\) apart. The half-Weyl translates are orthonormal bases
+by maximal mixing. In the first basis the squared coefficient laws
+are respectively a product on \(A\) and \(v+TY\) for independent
+\(B\)-inputs. Each input on either half has nonzero probability \(p_i\)
+at its own site.
+Adjoints reflect labels and the bijective reindexing prevents interference,
+including in characteristic two. Project onto nonzero output at site
+\(i\). Its second probability is at most
+\((\sqrt{p_i}+\varepsilon)^2\le9x<1/4\).
+
+Write \(s_B=\sum_B p_j\). If this reaches \(1/2\), stop at the first
+prefix of mass \(s\ge1/2\), with \(s<1/2+1/9<3/4\). Its unshifted
+row sum is nonzero with probability at least
+\[
+ \sum_j p_j(1-s+p_j)=s(1-s)+\sum_j p_j^2\ge1/4
+\]
+by counting exactly one error and using the last \(p_j\ge s-1/2\).
+Any nonzero atom has mass at most \(s\). Independent additions and
+translation cannot increase the largest atom, contradicting mass
+above \(3/4\) at zero. Thus \(s_B<1/2\) and \(\Pr(Y=0)>1/2\),
+forcing \(v=0\) in every row. Swap halves too.
+Hence \(K\psi\sim\phi\).
+
+Put \(S=\max(s_A,s_B)\), \(H=s_A+s_B\). Weight one on either half
+requires full weight on the other, so the two weight-one projections
+have disjoint supports even for \(m=2\). In their direct sum the two
+own-side components have combined norm at least \(\sqrt{(1-S)H}\)
+by counting exactly one error. The opposite components have squared
+norm at most \(\sum_{C=A,B}(s_C/m)^m\le SH/4\) by AM–GM.
+Reverse triangle gives
+\[
+ \varepsilon\ge(\sqrt{1-S}-\sqrt S/2)\sqrt H .
+\]
+Starting with \(S<1/2\) gives \(H\le8x<1/4\). Substitution of
+\(S<1/4,2/25,1/20\) in order gives coefficients above
+\(3/5,4/5,6/7\), respectively (use \(x<1/36\) after each step).
+Thus \(H\le49x/36\). Since
+\(d_i^2=2p_i/(1+\sqrt{1-p_i})\le(18/17)p_i\),
+the collective bound follows.
+
+For comparison, at the original radius with only \(p_i\le64x\),
+the C1569 prefix reaching 0.1 has mass below 0.128 and single-error
+probability at least 0.0872, exceeding \(81x\). The alternate Fourier
+test also works. Each row character has modulus at least \(1-162x\).
+Independence, invertible blocks and Parseval give
+\(2(1-64x)s_B\le -2\log(1-162x)\)
+by averaging minus logs of squared moduli and counting collisions
+between zero and nonzero. This gives \(s_B<0.078\).
+Either proof recovers the shift and the one-sided weight-one test gives
+\(H\le 2x/(\sqrt{0.9}-\sqrt{0.1}/2)^2=16x/5\).
+Thus the original claims do not require the improved averaging step.
+
+* Sharp chart and leakage
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e2c51fa40ad
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+Fix \(i\in A\), \(r=H-p_i\). In the absolute Weyl expansion of
+\(\langle\psi,V\psi\rangle\), the zero label contributes
+\(\sqrt{1-p_i}\prod_{j\ne i}\sqrt{1-p_j}\), less than or equal to
+\(\sqrt{1-p_i}\) by a margin at least
+\(\sqrt{1-H}(1-H)r/2\) by counting exactly one error off \(i\).
+Split the remaining sum over stabilizer labels by weight on \(B\).
+For weight at least two, Cauchy–Schwarz gives at most
+\(\sqrt H\,s_B/\sqrt2\) using nonzero weight on \(A\) and the
+pair union bound on \(B\). For weight one the bound is
+\(\sqrt{s_B p_i(s_A-p_i)}\) since all of \(A\) must be nonzero.
+Each estimate uses bijective restriction to both halves.
+Together these cost at most \((1/\sqrt2+1/2)\sqrt H\,r\), covered
+by the margin for \(H<1/20\). Thus \(d_i\le\varepsilon\), with
+equality attained by a perturbation on one party.
+
+Use principal angles after minimizing local phases, then subtract
+their means. Spread is at most \(2\pi\), and the collective Frobenius
+norm is at most \(\pi\sqrt{3q/8}\,\varepsilon\) by the chord inequality.
+If \(\varepsilon<2/\sqrt q\), each site's squared chord sum is below
+four. Two angles differing by at least \(\pi\) alone cost at least
+four since the cosine of their mean is nonnegative and that of their
+half-difference nonpositive. This proves the lower bound.
+
+For the matching upper bound perturb one party by eigenvalues
+\(1\) repeated \(q-2\) times and \(e^{\pm i(\pi/2+\alpha)}\) with
+\(0<\alpha<\pi/2\). The three circular gaps are all below \(\pi\),
+so no rephasing fits a closed semicircle. The squared defect is
+\(4(1+\sin\alpha)/q\) for \(q\ge144\).
+An exact symmetry in the original chart would be factorwise Clifford
+(by the zero-defect case above), each factor at distance at most
+\((1+\pi)\varepsilon\) from identity by the prescribed budget.
+This is below \(\sqrt{2-\sqrt2}\) for sufficiently small \(\alpha\)
+since \(2(1+\pi)/12<\sqrt{2-\sqrt2}\). All factors must be scalar.
+Taking \(\alpha\downarrow0\) proves sharpness of the open radius.
+
+For an encoder \(V_0\) with such a Choi state and physical product \(T\),
+choose a unitary polar factor \(Q\) of \(V_0^\dagger T V_0\).
+The same-state defect of \(\bar Q\otimes T\) has square
+\(2\operatorname{avg}(1-s)\le2\ell\), where \(s\) are compression
+singular values and \(\ell=\operatorname{avg}(1-s^2)\). Thus
+\(\ell<1/72\) suffices. The rounded physical Clifford implements an
+exact logical Clifford \(G\) by vectorization. If \(J\) sums the
+physical centered generators, the implementation error up to phase
+is at most \(\|JV_0\|_{\rm op}\) by functional calculus. For
+\(m\ge3\) the reference plus each physical pair is maximally mixed,
+so compression of \(J^2\) kills cross terms and gives the physical
+squared Frobenius sum divided by \(q\) times identity. For \(m=2\)
+use one-site compression and Cauchy–Schwarz on three norms. This gives
+\(\pi\sqrt{3/8}\,\varepsilon\) and \(\sqrt3\) times that,
+respectively, including leakage. No spread condition enters.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275c7-c26a-71d2-8522-4e2bfb03a138
+:ADDED: [2026-12-14 Mon 11:19]
+:END:
+
+- Settled by ej + tt. Averaging before rounding removes the phase test's
+  telescoping loss. Using the target stabilizer in that average also
+  removes the prior exact-intertwiner assumption. Both upgrades use
+  the same two-site projection identity.
+- Settled. The large-dimension chart constant is 2. The one-site
+  margin explains why distributing the defect cannot lower it.
+- Open. The absolute threshold 1/6 is sufficient. Its optimality and
+  the small-q chart radius remain undetermined. The prefix argument
+  uses a strict 3/4 atom bound. No endpoint claim for that step.
+- Highest-value next check before adoption is an independent attempt
+  to break the two-state projection identity and the off-zero overlap
+  margin, especially for m=2 in characteristic two. The C1569 checks
+  precede those upgrades. No incidental lead outside the task.

@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1571
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a sub to pursue C1569’s first-ranked lead. Independently check the compatibility input and proof before any paper revision.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 11:15]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 11:19]
+  Note: Verified C1569 and upstream rounding. Proved two-state threshold 1/6, leakage below 1/72 and exact chart radius 2/√q for q ≥ 144. See notes/C1571/2026-12-14-proof.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,7 +42,7 @@ Write only notes/C1571/ and the associated ame-lu card lifecycle records.
 Deliver a private dated Org proof check with explicit hypotheses and constants.
 No manuscript, Lean, release, novelty or outreach work.
 
-* STARTED ame_lu — verify the uniform character correction, sharp radius and leakage bound
+* DONE ame_lu — verify the uniform character correction, sharp radius and leakage bound
 :PROPERTIES:
 :ID: org:01a275c3-d204-71d9-8026-845feb641a6b
 :ADDED: [2026-12-14 Mon 11:14]
@@ -47,9 +51,18 @@ No manuscript, Lean, release, novelty or outreach work.
 - State "STARTED"       from "TODO" [2026-12-14 Mon 11:15] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 11:19] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Independently rederive (6.5), cleaning and transition compatibility. Then
 stress test the proposed character, collective, chart and leakage estimates
 in C1569/checks.org and C1569/brainstorm.org part A. Stop with a proof or
 precise gap, the next decisive check, and an ej + tt mystery ledger.
+
+[[file:2026-12-14-proof.org][Dated proof and mystery ledger]]. The original claims pass. Averaging the
+two-site test first gives a uniform 1/6 threshold also for two states.
+The one-site estimate gives the exact original chart radius 2/√q
+for q ≥ 144. A separate independent check of these upgrades remains
+the next step before adoption.
