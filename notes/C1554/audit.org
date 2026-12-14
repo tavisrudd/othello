@@ -35,3 +35,37 @@ outline. The following is an audit plan, not a correctness verdict.
    Track what survives if any earlier step fails.
 
 [[file:../C1555/programme.org][C1555]] owns transfer beyond the seed.
+
+* First checks from the cold read
+:PROPERTIES:
+:ID: org:01a27214-85c1-72f7-a76c-d7fed967ed49
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+The first priority is descent of the functional in
+prop:integral-reciprocity, [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::496][period and coefficient map]].
+Check separately that it kills the potential relations and
+annihilates $JC_\Delta$. For a generator $T-\phi_i(T)$ away
+from p, compute $\langle\nabla(Tx),f\rangle$ with the exact
+trace pairing, action on cycles and action on functions.
+If adjunction moves T to its transpose, identify the eigencharacter
+there. Check the convention at split places before assuming
+the same character. A dual period vector or an opposite action
+could already account for it. Verify against the actual sources.
+This is a question about well-definedness, no counterexample.
+
+Also check the coefficient field of the Hecke projector in
+[[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::562][lem:projected-finite]] and compatibility of extension of
+scalars with the regulator comparison. Confirm the packet
+comparison independently. A theorem valid at cofinitely many
+primes would not by itself settle the fixed-prime application.
+
+Cold Astra triage on v0.6.0, 13 December. Read the opening,
+closing arguments of sections 4 and 5, section 6 and the evidence
+description. Provisional substantive revision pending the first
+check above and source verification. The second check is minor.
+No fatal error established. The final order deduction was coherent
+conditional on its inputs. The algebraic basis and conditional
+height comparison have separate dependencies. Preserve Table 7
+and diagram (24). No external source checks, full algebraic audit
+or computational replay in this pass.
