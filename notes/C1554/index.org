@@ -47,24 +47,10 @@ Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
-[[file:audit.org][Frozen target and dependency checks]] · [[file:../C1555/index.org][C1555 transfer]].
+Start with [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
+For the direct proof check the product potential map and local finite conditions next.
 
-[[file:adjunction.org][A1 and A2 · Dual period and regulator coefficients]].
-
-[[file:reconstruction.org][Packet reconstruction and fixed levels]] · [[file:lee.org][Frobenius comparison hold]].
-
-[[file:containment.org][Independent containment via Igusa stacks II, Theorem 5.5.10]].
-
-[[file:integral.org][Small images, integral matrix action and remaining hypotheses]].
-
-[[file:split-test.org][Genericity before Galois realization and the auxiliary period]].
-
-[[file:two-routes.org][Fixed-prime deduction for both fibres and scope of the bypass]].
-
-[[file:levels.org][Deformation levels and the two freeness statements]].
-
-[[file:rescale.org][Simultaneous self-dual levels by scalar rescaling]].
-
-[[file:defect.org][The torsion identity and one-point rank comparison]].
-
-[[file:odd-minimum.org][One-prime odd reconstruction and integral level transport]].
+- [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
+- [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
+- [[file:levels.org][Levels]] · [[file:rescale.org][Rescaling]] · [[file:integral.org][Matrix units]] · [[file:defect.org][Torsion and ranks]]
+- [[file:odd-minimum.org][Minimal odd input and transport]] · [[file:adjunction.org][Dual period and regulator]]

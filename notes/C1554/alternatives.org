@@ -1,0 +1,108 @@
+#+title: C1554 · What an independent rank-six route can certify
+#+date: 2026-12-13
+
+* A different consequence of the same cycle
+:PROPERTIES:
+:ID: org:01a27263-9263-72ae-96b8-f070c2a9e1af
+:ADDED: [2026-12-13 Sun 19:30]
+:END:
+
+[[https://arxiv.org/abs/2602.09831v1][Corato-Zanarella v1]] Theorem 7.3.2 has no auxiliary rank seven.
+Take a definite weight-zero unitary descent π of the cuspidal
+base change Π and a decomposition into two Hermitian three-spaces.
+Grant LR0 for rank six and all the hypotheses of 7.3.2,
+except for nonvanishing of the period. Assume the finite
+cycle class survives at the coefficient prime. Then the
+unitary Friedberg–Jacquet integral over U(3) × U(3) vanishes
+on every vector at the stipulated admissible level. Otherwise
+7.3.2 would kill the class. This is a potential independent
+period statement, conditional on those inputs. It is not a
+statement about every vector at arbitrary depth or about
+the existence of a distinguished descent.
+
+For the minimal set the [[file:two-routes.org][two tables]] already address the
+large-image test. In particular 7.2.1 L4-2c excludes −1,
+whereas Peng's test excludes minus the cyclotomic value.
+Both lists giving
+the spectrum of $h_\gamma=\gamma^2$ avoid −1 as well.
+For 29 they are 24,7,25,23,20,1. For 89 they are
+39,67,1,4,16,64. The simple fixed line remains. Concentration
+over the residue field propagates to finite coefficient
+quotients by the coefficient exact sequences. Check the
+actual omitted set and level before using this. Remark 7.3.3
+only expects a choice at minimal support. LR0 invokes LTXZZ
+3.2.10, so an independent rank-six comparison remains relevant.
+
+The missing implication for analytic vanishing is from a
+nonzero central value to a nonzero period at such a level.
+Theorem 1.1.4 includes a split distinguished supercuspidal
+place. This is structurally impossible. The seed also has
+ramification above 11. For the second fibre the dyadic place
+is inert and the two places over 29 are inert with special
+ramification. A new theorem or a direct period construction
+would be needed.
+
+* Why changing fields cannot give the supercuspidal place
+:PROPERTIES:
+:ID: org:01a27263-9263-72ae-96b8-f06f515bc4ae
+:ADDED: [2026-12-13 Sun 19:30]
+:END:
+
+For a two-dimensional Weil–Deligne parameter of a local
+number field, every symmetric power of degree at least five
+fails to be supercuspidal under local Langlands. Reducibility
+of the Weil representation gives an invariant line after
+taking a symmetric power. Nonzero monodromy remains nonzero.
+In the remaining case the projective image is finite solvable.
+Indeed inertia is finite with a wild p-group and cyclic tame
+quotient. A power of Frobenius centralizes it and hence acts
+by a scalar by irreducibility. The quotient by inertia is
+cyclic on the finite projective image.
+
+Here is an elementary version of the group argument. A
+nontrivial finite solvable subgroup of PGL₂(C) has a minimal
+normal elementary abelian subgroup. For a cyclic such subgroup
+the group preserves the unordered pair of fixed points. The
+two pure powers of their lines span a proper stable subspace.
+Otherwise diagonalize one element. Its commuting partners
+preserve its two eigenlines as a set. The diagonal subgroup
+is cyclic, and a partner exchanging the two lines forces the
+diagonal element to have order two. The elementary abelian
+subgroup is therefore a Klein four. Its centralizer is itself,
+as seen from $z\mapsto-z$ and $z\mapsto1/z$. Its automorphism
+group has order six. Hence the projective group has order at
+most 24. An irreducible projective representation of dimension
+d requires at least $d^2$ group elements, by the span of
+representative matrices and Burnside. Here $d\ge6$. This
+argument applies again after any finite local extension.
+It closes this attempted repair without excluding other
+period theorems.
+
+* Other substitutions and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27263-9263-72ae-96b8-f06ee9568a05
+:ADDED: [2026-12-13 Sun 19:30]
+:END:
+
+Using Sym² and Sym³ of the same curve would contain Sym⁵
+by Clebsch–Gordan. It also contains the lower two summands.
+LTXZZ Theorem 1.1.1 and Remark 1.1.2 explicitly exclude
+isogenous inputs and point to L3 and L5. Moreover a zero
+of a tensor-product L-function would still require isolating
+its factor. The cited symmetric-cube work of Loeffler–Zerbes
+does not furnish a symmetric-fifth result.
+
+The high-value question for the period approach is thus
+whether nonvanishing forces a distinguished vector for
+these particular local types without a supercuspidal place.
+This bounded comparison gives no answer to that question.
+Prioritize the existing [[file:odd-minimum.org][one-prime route]] in the meantime.
+
+Partial cached sources. Terra checked Corato-Zanarella v1
+SHA-256 3311b2290eb5b040cc9fcfd0168861722e50b493ae8b387addd3565743eec962,
+extracts 120–175, 4215–16, 6153–93, 6276–6335, 6450–70.
+Additional direct checks 98–175, 4211–19, 6153–97, 6205–6262
+and 6276–6335. LTXZZ rank-zero v3 168–194, 217–239, hash
+in [[file:integral.org][integral.org]]. Terra checked arXiv:2005.04786v2 opening
+1–15, SHA-256 8378bb3f0532e11ace72dd4b5be7ae641a3218dfcf85017a40321651f1b1244e.
+Narrow comparison only, no absence or priority claim.
