@@ -117,7 +117,32 @@ summary files were copied, after byte comparison of the preceding
 versions. Local math-papers-summary tip
 =82770eaba39959f0a799ed0814fa046284f4bc9a= matches those files.
 
-No public deposit was requested or made. Concept and first-version
-links await an actual release by Tavis. The local summary links
-assume that GitHub repository name. No editorial blocker remained.
+No editorial blocker remained at the initial export.
 The discovery-track check found only intended tests of this theorem.
+
+* Zenodo and original release · 2026-12-14
+:PROPERTIES:
+:ID: org:01a274ed-8920-77e8-84e6-25fd7891b32b
+:ADDED: [2026-12-14 Mon 07:20]
+:END:
+
+Tavis supplied the [[https://doi.org/10.5281/zenodo.25196853][all-versions DOI]]. The [[https://zenodo.org/api/records/25196854/versions?size=25][Zenodo version list]]
+returned one record, index zero, published 2026-12-14 for
+[[https://github.com/tavisrudd/frobenius-avoidance/tree/v0.1.0][v0.1.0]]. [[https://api.datacite.org/dois/10.5281/zenodo.25196853][DataCite]] confirms the [[https://doi.org/10.5281/zenodo.25196854][first version]]. The deposited
+ZIP matches Zenodo's MD5 =99b131a7e1d67337fb13717c4303ade6=.
+Its PDF is byte-identical to the verified release above.
+
+Metadata only. The approved scope and review disposition carry
+forward. Authority =4e266284a3633696ef5dff33db4cf13f885262f5=
+adds the concept badge and first release to the README and both
+portfolio listings, and the concept link to the papers index.
+The protected blocks are unchanged. Both disclosures matched
+the standard before sync. The only changed paper path was the
+README. The export audit reported no findings. The 23-file
+mirror verified with content SHA-256
+=9d729301fb504aff0adc45e63e65cc3fd971a657a7e4a126a5e6a31ae2d498f3=.
+Both =make release-check= runs reproduced the original PDF.
+Local tag =v0.1.1= points to =3e6f65abede1bbbd6d36f1a7134bd70d3d16e645=.
+The summary check passed. Both updated listings matched local
+summary revision =5d9d9d4e810d8d2833a71a29e7663518dc993734=.
+No push or new deposit.
