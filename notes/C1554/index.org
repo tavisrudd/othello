@@ -48,7 +48,7 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:../C1562/review.org][the consolidated revision and outstanding specialist questions]] and [[file:reviews-2.org][the two routes]].
-For §§6.8.2–5 start with [[file:odd-contraction.org][the integral odd coordinate]], then [[file:vertical-support.org][vertical supports and the global image]] and [[file:absolute-boundary.org][the sign cross-check]].
+For §§6.8.2–6 use [[file:one-factor-review.org][the specialist questions and review disposition]], [[file:odd-contraction.org][the integral odd coordinate]] and [[file:vertical-support.org][vertical supports and the global image]].
 See [[file:period-crosscheck.org][the period check]], [[file:yamana.org][the direct doubling integral]], [[file:labels-audit.org][the labels]] and [[file:packet-crosscheck.org][the odd packet check]].
 The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
 See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][conditional revision]].

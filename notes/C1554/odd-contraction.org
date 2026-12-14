@@ -53,8 +53,9 @@ Use the actual moving levels of §§6.7–6.8. Write
 relative dimensions five and six over the strict henselian trait,
 with strata \(X_{j,\circ},X_{j,\bullet},X_{j,\dagger}\).
 Use the auxiliary torsor and trace conventions of the
-[[file:vertical-support.org][model argument]]. In particular one representative of each
-torsor orbit computes the trace, by LTXZZ Definition 3.5.8.
+[[file:vertical-support.org][model argument]]. The trace sums over all components at
+one torsor index, one per component orbit by LTXZZ Definition
+3.5.8. There is no division by the torsor order.
 Use the actual morphism \(m:\mathscr X_0\to\mathscr X_1\)
 of LTXZZ (5.21) for the fixed paired level. Its restrictions
 are \(m_\circ,m_\bullet,m_\dagger\) by (5.22), and (5.23)
@@ -93,9 +94,13 @@ the odd intersection vanishes here. Indeed the vanishing in the
 original localization in Lemma 6.12 implies this by integral
 middle duality on the smooth proper fivefold and freeness in
 LTXZZ Lemma 5.6.2(2). For the original vanishing one can use
-LTXZZ Proposition 5.6.4(2) directly with the transfer inputs of
-(D). A surviving rational constituent in degree five is primitive
-since the circle has zero degree seven by Lemma 5.6.2(1).
+LTXZZ Proposition 5.6.4(2) with the following scope requirement
+on (D). Weak transfer and compatibility at the moving place
+must also cover the *definite primitive contributor*. The
+indefinite packet statement alone does not imply this. A surviving
+rational constituent in degree five is primitive since the
+intersection has zero degree seven by Lemma 5.6.2(1), the target
+in Definition 5.6.3.
 Its definite completion has normalized base-change roots
 \(-p,-p^{-1}\). Apply the split residual comparison and
 moving-place normalization of =06b-packets.tex= to this definite
@@ -128,7 +133,9 @@ by arithmetic extension. It is also Frobenius invariant.
 Indeed LTXZZ Constructions 5.3.6 and 5.4.6 give trivial action
 on the two definite sets after the torsor convention. The
 residue field of the reflex completion is \(\mathbf F_{p^2}\)
-by (PI3). The incidence maps of Construction 5.8.3 with their
+by (PI3). In LTXZZ Remark 3.3.3 and Notation 3.3.6, the
+compositum uses the reflex field inside the Galois field \(F\),
+so the completion is \(F_w\). The incidence maps of Construction 5.8.3 with their
 indicated Tate twists and the two level correspondences are
 defined over this field. The vertex data, hence their unique
 lift, are fixed. The trace pairing uses total twist six.
@@ -151,14 +158,18 @@ On its complement the Frobenius roots reduce outside
 The original odd denominator arose from mapping the image back
 inside \(B\). The scalar is already integral on the image.
 
-For a direct check retaining the old local unramifiedness input,
-one can even dispense with Frobenius invariance of the lift.
+For a check independent of Frobenius descent of the incidence
+classes one can dispense with Frobenius invariance of the lift.
 Use the global functional \(\ell'ev\). The class
-\(D(1\otimes v)y\) is Frobenius fixed. The odd lattice \(B'\)
-is unramified at \(w\) by the old level comparison, and the even
-roots after the tame twist reduce in \(\mathbf F_{29}\).
-Thus there are no fixed vectors on
-\(D(A)\otimes (1-e)B'\), including on torsion. Consequently
+\(D(1\otimes v)y\) is Frobenius fixed. Put
+\(N=A\otimes(1-e)B'\). On \(N(-1)\) all roots miss one
+residually since the even roots with the tame twist reduce in
+\(\mathbf F_{29}\) and the odd roots lie outside it.
+Take invariants under the kernel of the pro-29 tame quotient,
+then twisted coinvariants of that quotient. This presents
+\(D(N)\) as a Frobenius-stable subquotient of \(N(-1)\).
+By Cayley–Hamilton, \(\Phi-1\) has a polynomial inverse there,
+which descends even on torsion. Consequently
 \(D(1\otimes\ell)y=D(1\otimes\ell'ev)y\) integrally.
 This latter version needs only the local inertia invariance of
 the lift and proves the same bound.

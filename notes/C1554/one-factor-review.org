@@ -1,0 +1,149 @@
+#+title: Can the odd incidence class replace the supported boundary?
+#+date: 2026-12-14
+
+Private specialist reading plan for =sym5-fano-selmer= v0.7.0,
+§§6.8.2–6. No change to the released argument. No message sent.
+
+* The point to test
+:PROPERTIES:
+:ID: org:01a27515-1ce8-753f-bc0b-9c3555f05c90
+:ADDED: [2026-12-14 Mon 08:04]
+:END:
+
+Grant the transfer, packet and even deformation comparisons
+in (D) and the even matrix calculation of Lemma 6.12. The
+[[file:odd-contraction.org][proposed replacement]] tests the graph before any product
+degeneration. Its novelty for this proof is the global
+integrality of the odd coordinate. Under the stated inputs
+it would remove the reference-level comparison, the product
+blowup, the filtered supported boundary and one fixed loss.
+
+1. With \(u=p+1\) and \(f\) an integral adjoint odd eigenvector,
+   take the odd bullet class
+   \[
+   \kappa_\bullet=\operatorname{Inc}_{\dagger!}(I^\circ f)
+           +u^2\operatorname{Inc}_{\bullet!}(T^{\bullet\circ}f).
+   \]
+   Does LTXZZ 5.9.2(3) and duality on the intersection put
+   \((0,\kappa_\bullet)\) in the equalizer integrally? Check
+   the two unnormalized finite correspondences by exchanging
+   their projections. The parahorics need not have equal Haar
+   volume.
+2. Does 5.6.4(2), with precisely the definite transfer and
+   local compatibility available in (D), exclude the middle
+   intersection at the residual ideal? The adjoint version
+   then follows by perfect duality. This makes the lift unique.
+   Check the Galois action on that lift using the torsor in
+   3.5, the fields in 3.3, and 5.3.6, 5.4.6, 5.8.3.
+3. Is there any extra Galois input in passing from a fixed
+   Frobenius vector in this adjoint character space to a global
+   functional? On the exact rational packet the complementary
+   block has no eigenvalue one at \(w\). The remaining summand
+   is globally trivial. The original functional is integral
+   on \(B\), so equality over the fraction field descends
+   without projecting a lattice back into itself.
+4. Check the contraction in arithmetic degree twelve, especially
+   the adjoint localization before removing the odd projector.
+   The resulting class on the even model has vertex pair
+   \((0,m_\bullet^*\kappa_\bullet)\). Its test is \(u\)
+   times LTXZZ 5.11.5(3). Only the even row on vertical
+   classes is needed, by vanishing of intersection degree three.
+5. Finally check the [[file:vertical-support.org][map through the image on multiplicities]].
+   Apply it directly to the even class. Does this give the
+   bound \(m-a-h_0\) before pairing, with the required integral
+   factorization at 29?
+
+If the first failure is at Frobenius descent, the second
+version in the proposal retains the earlier unramifiedness
+comparison and uses the fixed inertia class instead. If it is
+at exact odd eigenlifting, the [[file:vertical-support.org][two-factor argument]] needs
+neither the lift nor a new proof that the test is global.
+The [[file:../C1562/specialist.org][questions on the published proof and imported theorems]]
+remain independent.
+
+* Two consequences to check separately
+:PROPERTIES:
+:ID: org:01a27515-1ce8-753f-bc0b-9c34e3f6e99e
+:ADDED: [2026-12-14 Mon 08:04]
+:END:
+
+** A global cohomology class
+:PROPERTIES:
+:ID: org:01a27515-1ce8-753f-bc0b-9c3397ebaebb
+:ADDED: [2026-12-14 Mon 08:04]
+:END:
+
+The odd functional, viewed by geometric duality as a class
+\(\bar\kappa\) in the adjoint \(H^6(3)\), is Galois fixed.
+The localized geometric complex has cohomology only in degree
+six and it is free, also for the adjoint localization by
+duality. Thus \(\bar\kappa\) has a unique arithmetic lift
+\(\kappa_F\) on the odd generic variety over \(F\) in that
+localization. At finite coefficients this is the single
+Hochschild–Serre term \((0,6)\), and total degree five is
+zero. Passage to the limit therefore introduces no ambiguity.
+Over the maximal unramified field this lift restricts to the
+arithmetic restriction of the special-fibre construction by
+the same uniqueness.
+
+Consequently one can describe \(b_0\) globally as the
+even-localized pullback of \(\kappa_F\) along the generic
+Shimura morphism. In total degree six the even localization
+has just the term \((1,5)\). Cup product and trace applied to
+the graph give the same identity over \(F\) as locally. The
+higher filtration pieces of the even target vanish by
+concentration. Retain the graph description for the
+[[file:open-complement.org][de Rham check]]. This construction makes no assertion that
+the fixed geometric class is a global algebraic cycle.
+
+** Precision before and after specialization
+:PROPERTIES:
+:ID: org:01a27515-1ce8-753f-bc0b-9c32b0a0595a
+:ADDED: [2026-12-14 Mon 08:04]
+:END:
+
+The annihilator test with \(T=\varpi^k\) gives exponent at
+least \(L-a'\) for \(d\) itself. Any split relation vanishing
+on \(S/(x)\) kills \(d\), so the target character exists on
+\(S/(x)\) modulo \(\varpi^{L-a'}\). Specialization of the
+class can still lose precision, measured by
+[[file:even-defect.org][the even obstruction]]. If the content of the nonzero
+functional \(\ell\) is \(\varpi^s\), the global integral map
+\(\varpi^{-s}\ell\) is also available. Its inertia value
+multiplied by \(\varpi^s\) is \(d\). On the quotient \(P\)
+in that calculation, provided \(L>a'+\delta\), its exponent
+is therefore at least \(L-a'-\delta+s\). In particular
+\(s\le a'+\delta\) since \(\varpi^L P=0\). Here \(\delta\)
+denotes the length of the obstruction, not the earlier
+definite diagonal. The uniform argument needs no estimate
+on the content.
+
+* Directed review disposition
+:PROPERTIES:
+:ID: org:01a27515-1ce8-753f-bc0b-9c3183a12c70
+:ADDED: [2026-12-14 Mon 08:04]
+:END:
+
+Isolated Astra xhigh, CLI, read-only, sources supplied, no
+network. Directed check of =836d48e19= under the stated inputs.
+The [[file:odd-directed.md][report]] passes the improved exponent conditionally. It is
+a model review. The packet and even matrix inputs were granted.
+
+1. Corrected the primitive target to intersection degree seven.
+   Both circle and intersection degree seven vanish, but the
+   latter is the actual target in LTXZZ Definition 5.6.3.
+2. Made the scope of the definite weak transfer and moving-place
+   comparison explicit. A proof just for the indefinite
+   localization would be insufficient.
+3. Took the reviewer's subquotient argument for the alternative
+   proof without Frobenius descent. It removes the appeal to
+   the special-level comparison there, too. At the torsor step
+   retain all components above the selected index.
+4. Checked the paired morphism directly in LTXZZ v3 (5.21)–(5.23),
+   p. 88, separately from the reviewer. These identities are at
+   one paired object. All independent Hecke operators act by
+   adjunction, never by commuting with that morphism.
+
+| Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
+|------+-------------------------+----------------+--------------------|
+| [[file:odd-directed.md][odd-directed]] | =b2e3c767d5314b52e466f11fcc935bf53c472a0cad7c73e547463b6d1e053abe= | =4ebd2e15a855ba6787c53a5925e9283179f4ad9af53123ddb206d83b70b4d77c= | =0efcaa7d0acdc7996b678e67878be2481143a2b289f83aee34e5d9cc2ff0d02b= |
