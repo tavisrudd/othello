@@ -25,8 +25,8 @@ relative to 7,920,000,000 terms. No use of the estimate of
 the untwisted central value. The evidence depends on the
 native trace and kernel algorithms, the stated numerical
 error bounds and the identification of the local data with
-the automorphic realization. As with the original derivative
-test, the imported wild factors and [[file:replay.org][the two-smoothing replay]].
+the automorphic realization. See the [[file:../wild.org][local proof]] and the
+[[file:replay.org][two-smoothing replay]].
 
 * The extra local check for the two quadratic factors
 :PROPERTIES:

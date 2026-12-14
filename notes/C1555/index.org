@@ -61,3 +61,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 [[file:specialist.org][Directed question on Peng at 89]] · [[file:../C1554/two-routes.org][Two routes for both fibres]].
 
 [[file:values/replay.org][Full trace checks and two smoothings]].
+
+[[file:specialist.html][Standalone review copy for a browser]].

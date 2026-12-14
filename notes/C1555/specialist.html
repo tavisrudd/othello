@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-13" />
+  <title>Fixed-prime vanishing for the symmetric fifth over a biquadratic CM field</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Fixed-prime vanishing for the symmetric fifth over a biquadratic CM field</h1>
+<p class="date">2026-12-13</p>
+</header>
+<p>Private question for directed review. All theorem numbers below refer to <a href="https://arxiv.org/abs/2509.18615v1">Hao Peng, arXiv:2509.18615v1</a>, unless otherwise indicated.</p>
+<h1 id="question">Question</h1>
+<p>Does Theorem B (5.1.8, with r=3) give the following implication at the specific place 89, assuming Hypothesis 3.2.3 for N=6,7 and the unitary classification inputs used in its proof? In particular, is the auxiliary-prime replacement below sufficient when the CM field contains the cube roots of unity?</p>
+<p>Let <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>:</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3024</mn><mi>x</mi><mo>−</mo><mn>26136</mn><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>F</mi><mo>+</mo></msup><mo>=</mo><mi>𝐐</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mn>6</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>=</mo><msup><mi>F</mi><mo>+</mo></msup><mo stretchy="false" form="prefix">(</mo><msqrt><mrow><mi>−</mi><mn>3</mn></mrow></msqrt><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ E:y^2=x^3-3024x-26136,\qquad F^+=\mathbf Q(\sqrt6),
+ \qquad F=F^+(\sqrt{-3}).
+</annotation></semantics></math> Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi></mrow><mn>5</mn></msup><msub><mi>T</mi><mn>89</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T=\mathrm{Sym}^5T_{89}(E)(-2)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>T</mi><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>89</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">V=T[1/89]</annotation></semantics></math>. The desired implication is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><msup><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">m</mi></mrow><mn>5</mn></msup><mi>E</mi><mi>/</mi><mi>F</mi><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>≠</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msubsup><mi>H</mi><mi>f</mi><mn>1</mn></msubsup><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>,</mo><mi>V</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ L(\mathrm{Sym}^5 E/F,3)\ne0\quad\Longrightarrow\quad
+ H^1_f(F,V)=0.
+</annotation></semantics></math> No uniformity in the coefficient prime is requested. The cofinite conclusion of Corollary 5.1.9 alone would not suffice.</p>
+<h1 id="representation-and-admissibility">Representation and admissibility</h1>
+<p>Take the unitary base change Π of the symmetric fifth. E is modular and non-CM by multiplicative reduction at 29. Use Newton–Thorne II Theorem A and solvable base change as in Corollary 5.1.9. Cuspidality persists since the special parameter at 29 remains a single block under restriction, incompatible with a nontrivial isobaric sum. The representation is conjugate self-dual, with infinity exponents −5,−3,−1,1,3,5 on arg and strong coefficient field Q. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">Π</mi><mo>,</mo><mn>89</mn></mrow></msub><mo>=</mo><mi>V</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\rho_{\Pi,89}=V(-3)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">s=1/2</annotation></semantics></math> corresponds to arithmetic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=3</annotation></semantics></math>. We read (n) in 5.1.8 as (r), following B and 3.9.2.</p>
+<p>Proposed witnesses for Definition 5.1.6 follow. We would especially welcome corrections concerning Λ4-2, Λ5 and the quantifiers in Λ6.</p>
+<ol>
+<li>Λ1–2. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>89</mn><mo>≥</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">89\ge14</annotation></semantics></math>. The only possible bad rational primes are 2,3,29. The field ramifies only at 2 and 3. The place over 89 in the real field splits in F.</li>
+<li>Λ3. The discriminant has 29-valuation three, giving a Tate transvection. Trace −1 at 7 gives discriminant −27, nonsquare modulo 89. A conjugate transvection with a different fixed line gives SL₂. The determinant is cyclotomic. Restriction to F preserves GL₂ by abelianity and disjointness from the 89th cyclotomic field. The symmetric fifth is absolutely irreducible even on SL₂. Its symmetrized alternating form B is perfect since 5! is a unit. For complex conjugation c use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(cx,y)</annotation></semantics></math> for the conjugate polarization of multiplier ε.</li>
+<li>Λ4. Minus identity acts as a nontrivial scalar. Since F is Galois the real reflexive closure is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>F</mi><mo>+</mo></msup><annotation encoding="application/x-tex">F^+</annotation></semantics></math>. In the nontrivial coset over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>F</mi><mo>+</mo></msup><annotation encoding="application/x-tex">F^+</annotation></semantics></math> prescribe elliptic matrix diag(2,1), possible by full image over F. Cyclotomic residue is 2. On T the square has roots <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>2</mn><mi>i</mi><mo>−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">2^{2i-4}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0\le i\le5</annotation></semantics></math>, giving 39,67,1,4,16,64 modulo 89. Thus the polarized element has prime-to-89 order, the fixed line is simple, −2 is absent and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^2-1</annotation></semantics></math> is a unit (Lemma 2.3.4).</li>
+<li>Λ5. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(-3)</annotation></semantics></math>, crystalline weights 0 through 5, and the SL₂ image over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mn>89</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(\mu_{89})</annotation></semantics></math>. At 29 the residue size has order 44 modulo 89. The residual tame unipotent is one block of size six. In any lift the pro-89 generator is conjugate to its residue-size power. On the elementary symmetric functions of its roots minus one this power map has triangular linearization with diagonal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>i</mi></msup><annotation encoding="application/x-tex">q^i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1\le i\le6</annotation></semantics></math>. Thus all six functions vanish by successive reduction. A residual cyclic vector lifts, preserving the block. Over Q₂ and Q₃ the elliptic projective inertia has order three, Frobenius acts by inversion, and scalar twists have order at most two. One sees this at 2 on the twist by −6 using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>3</mn></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t^3=2</annotation></semantics></math>, and at 3 on the twist by 6 using a root of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>81</mn><mi>t</mi><mo>−</mo><mn>204</mn></mrow><annotation encoding="application/x-tex">t^3+3t^2-81t-204</annotation></semantics></math>. Each gives good reduction over the cubic with unramified quadratic resolvent. Over F the residue sizes are 4 and 3 respectively. At 2 Frobenius now centralizes projective inertia. At 3 it inverts it. Kill inertia without changing the residue field. Frobenius ratios then have orders at most three whereas the residue size has order at least eleven. The first nonzero congruence layer of new inertia would give a tame map to End with eigenvalue q, impossible. Hence any lift retains finite prime-to-89 inertia.</li>
+<li>Λ6. After any finite enlargement choose two completely split primes with elliptic matrix diag(2,3) modulo 89. In both split factors the five positive powers of 2/3 are 60,40,86,87,58. They avoid 1,6 and 1/6. Use Yang–Zhu (arXiv:2505.04329v2, Theorem 1.5) for abelian type at the first prime. All standard indefinite spaces are anisotropic by the definite real place. Ordinary and compactly supported ranges meet only in degree five by properness. If needed refine at the second prime by principal congruence to enforce neatness away from the first. Its index is prime to 89 since 6 has order 88. Pullback is injective by trace.</li>
+</ol>
+<h1 id="the-auxiliary-place-in-the-proof">The auxiliary place in the proof</h1>
+<p>The proof of 5.1.8 chooses an inert place with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>ℓ</mi><mo>∣</mo><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6\ell\mid q-1</annotation></semantics></math>. Here every inert place away from 3 has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>−</mi><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi>mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=-1\pmod3</annotation></semantics></math>. Lemma A.1.1 itself needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>∣</mo><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6\mid q^2-1</annotation></semantics></math>. We propose taking a sufficiently large rational prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>−</mi><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi>mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>168</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=-1\pmod{168}</annotation></semantics></math> with elliptic Frobenius identity modulo 89. The maximal abelian subextension of the residual field is cyclotomic of conductor 89. Thus Chebotarev permits this choice. It gives two degree-one places of the real field inert in F, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mrow><mi>mod</mi><mo>&#8289;</mo></mrow><mspace width="0.222em"></mspace><mn>89</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=1\pmod{89}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>∣</mo><mi>q</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">7\mid q+1</annotation></semantics></math>.</p>
+<p>Over the unramified quadratic L of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐐</mi><mi>q</mi></msub><annotation encoding="application/x-tex">\mathbf Q_q</annotation></semantics></math>, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M=L(u)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>6</mn></msup><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">u^6=q</annotation></semantics></math>. Extend conjugation by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>↦</mo><mi>−</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">u\mapsto-u</annotation></semantics></math>. On first units modulo second units take the additive character given by the residue trace to the prime field, trivial on u and Teichmüller units. Its six tame conjugates are distinct even after reduction at 89. Conjugation inverts the character and its value on the square of a Weil lift is one by odd order. Induction gives the conjugate-orthogonal sign by (A.1). An optional tame order-seven twist trivial on base units and the uniformizer preserves this sign. Avoiding the kernels of the six trace forms and their fifteen differences at each of the two places gives a common wild element with seven distinct roots after adjoining the trivial line. This is the odd genericity test. The separate avoiding place uses the Λ4 element above. Does any later step require the stronger congruence at q, including after prescribing the local types?</p>
+<h1 id="scope-of-the-question">Scope of the question</h1>
+<p>Assume separately a nonzero finite class over Q at 89. It survives restriction by corestriction. The implication then forces a zero over F. With the three nonzero companion values for discriminants 24, −8, −3, Artin formalism forces the rational zero. The positive sign and nonzero second derivative would give analytic order exactly two. This gives a Selmer lower bound of one at 89. No second independent class or upper bound is assumed or deduced. The cycle calculation and the numerical bounds are outside this request.</p>
+</body>
+</html>
