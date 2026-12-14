@@ -1,0 +1,222 @@
+#+title: Four transvections and two Selmer classes outside a finite set
+#+date: 2026-12-13
+
+Private theorem candidate for [[file:index.org][C1555]]. This strengthens
+[[file:../../papers/sym5-fano-family/sym5_fano_family.tex][sym5-fano-family]], Theorem =thm:family-selmer=. The arithmetic
+statement here is independent of Peng and both analytic routes.
+The cofinite assertion is ineffective. No priority claim.
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27342-bc0c-705f-a35e-5b469fab84a7
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+Use the open U, curves $E_u$ and the two rational cycles $A_u,B_u$
+of =sym5-fano-family=. Put
+$T_{u,\ell}=\mathrm{Sym}^5 T_\ell(E_u)(-2)$ and
+$M_{u,\ell}=T_{u,\ell}/\ell$. Fix $\ell\ge7$ for which the direct
+class of [[file:../../papers/sym5-griffiths-exceptional/integral.tex][sym5-griffiths-exceptional]], Theorem =thm:almost-all-primes=,
+is geometrically nonzero. This includes seven and every sufficiently
+large prime. Then outside a finite set of rational u depending on
+$\ell$ the following hold simultaneously.
+
+1. The elliptic image on $E_u[\ell]$ is $\mathrm{GL}_2(\mathbf F_\ell)$.
+2. The two cycle classes in $H^1(\mathbf Q,M_{u,\ell})$ are independent.
+   In fact the joint affine image is the entire
+   $M_{u,\ell}^2\rtimes\mathrm{GL}_2(\mathbf F_\ell)$, keeping
+   the elliptic linear part in the definition.
+3. At a good coefficient prime the two integral classes generate
+   a saturated free rank-two submodule of the inverse image of
+   the finite rational Selmer group in $H^1(\mathbf Q,T_{u,\ell})$.
+   This uses the usual finite regulator comparison. At seven
+   one can use directly the established local conditions of
+   =sym5-fano-family=.
+
+This gives rank at least two for all but finitely many rational
+parameters already at seven. It gives no Selmer upper bound or
+assertion uniform in the coefficient prime.
+
+* Four inertia groups
+:PROPERTIES:
+:ID: org:01a27342-bc0c-705f-a35e-5b4555cbe710
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+Work on a common smaller open, stable under $u\mapsto-u$. Removing
+a finite set does not change the claimed finiteness. The maps
+\[
+ z=(5u^2-729)/(u^2-5),\qquad w=729/z
+\]
+have degree two, and each has two distinct points above each of
+zero and infinity. These four points are the same for the two
+maps and are unramified over the corresponding values. The
+root family $R_z$ has multiplicative fibres of widths one and
+three there by [[file:../../papers/sym5-griffiths-exceptional/torsor.tex][sym5-griffiths-exceptional]], Lemma =lem:kodaira=.
+Its degree-three isogeny to $E_u$ identifies the mod-$\ell$
+linear systems. Thus inertia on the elliptic system at each of
+the four points is a nontrivial transvection. Geometric monodromy
+is $S=\mathrm{SL}_2(\mathbf F_\ell)$ by =lem:linear-monodromy=
+there. Indeed pulling back to an étale double cover gives a
+subgroup of index at most two and S is perfect. Shrinking the
+base further preserves that image.
+
+* Linear specializations
+:PROPERTIES:
+:ID: org:01a27342-bc0c-705f-a35e-5b4444282ec5
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+Over $K=\mathbf Q(\mu_\ell)$ take the symplectic frame cover,
+fixing the Weil pairing of the frame. It is geometrically
+connected with group S. A rational u whose image over K is
+proper gives a K-point on a quotient by a proper subgroup H
+of S. Indeed a frame identifies its specialized image with a
+subgroup, and the corresponding orbit under change of frame is
+Galois fixed. There are only finitely many H for this fixed
+$\ell$.
+
+If $\ell$ divides $|H|$, a nonidentity element of order $\ell$
+fixes one line. If H moves the line, its conjugate gives a
+second transvection with another fixed line. Their powers give
+the two full elementary subgroups in the basis of these lines,
+contradicting properness. Thus the point descends to the line
+cover of degree $\ell+1$. At each of the four punctures the
+action on lines has one fixed point and one orbit of length
+$\ell$. On the smooth compactification Riemann--Hurwitz gives
+\[
+  2g-2\ \ge\ -2(\ell+1)+4(\ell-1)=2\ell-6>0 .
+\]
+If $\ell$ does not divide $|H|$, inertia at each puncture acts
+freely on $S/H$. With $d=[S:H]$ one obtains
+\[
+  2g-2\ \ge\ -2d+4d(1-1/\ell)>0 .
+\]
+Other branch points only increase these bounds. Faltings on
+the finite list of curves over K leaves finitely many u.
+Full determinant gives the first conclusion over the rationals.
+No classification of subgroups of the projective group is needed.
+
+* Affine specializations
+:PROPERTIES:
+:ID: org:01a27342-bc0c-705f-a35e-5b43104f685a
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+The two relative classes on the u-line are the transports of
+the direct classes from z and w by the isogeny and the
+isomorphism with factor $c=3u/z$. Use the relative construction
+in =sym5-fano-family=, Lemma =lem:family-class=, or
+=sym5-griffiths-exceptional=, Theorem =thm:family-class=.
+The projectors, traces and transports have denominators or
+degrees supported on 2, 3 and 5. Proper pushforward, the
+relative projector and specialization identify the fibre
+classes. For each of z and w pullback on geometric cohomology
+is injective by corestriction after restricting to the étale
+locus. Restriction to that smaller open was injective by the
+surjection of fundamental groups. Thus both pullbacks are
+geometrically nonzero. One can also pass from arithmetic to
+geometric nonvanishing directly by inflation--restriction
+since the geometric module has no invariants.
+
+The deck involution preserves the target through its equation
+over z. It fixes the first class and negates the second, by
+the change of sign of c and the calculation of
+=sym5-fano-family=, Proposition =prop:fricke-exchange=.
+They are therefore independent already geometrically.
+
+For each of the $\ell+1$ scalar directions in
+$\mathbf P^1(\mathbf F_\ell)$ take the torsor of the corresponding
+linear combination. It has full geometric affine image
+$M\rtimes S$. Indeed the translation kernel is S-stable, so is
+zero or M by irreducibility. In the first case the cocycle
+would factor through S, where the central minus identity kills
+$H^1(S,M)$. This contradicts geometric nonvanishing.
+
+The cover is therefore geometrically connected of degree
+$d=\ell^6$. At each of the four punctures the linear part of
+affine inertia on M has one Jordan block of length six.
+An augmented affine matrix is unipotent of size seven, so has
+order $\ell$, including when $\ell=7$. Its fixed set is empty
+or a translate of a one-dimensional kernel. Hence each of the
+four inertia groups contributes at least
+$(d-\ell)(1-1/\ell)$ to ramification. Thus
+\[
+  2g-2\ \ge\ -2d+4(d-\ell)(1-1/\ell)>0 .
+\]
+A dependence over the rationals supplies a rational point
+on one of these torsors. Faltings again leaves finitely many
+parameters. This proof does not assume local triviality of any
+torsor at a puncture. It does not use an estimate on how
+specialization varies with $\ell$.
+
+At a remaining u any proper translation kernel in $M^2$ is
+killed by a nonzero scalar pair, by absolute simplicity of M
+and semisimplicity of the sum of two copies. The corresponding
+cocycle factors through the full linear image. Its first
+cohomology again vanishes by the central minus identity.
+This proves the joint assertion, including in the presence of
+a kernel in the action of the linear group on M.
+
+* Integral classes and good reduction
+:PROPERTIES:
+:ID: org:01a27342-bc0b-75f2-9605-66baa51f19ec
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+Residual invariants vanish, so the integral first cohomology
+has no $\ell$-torsion. A dependence between the rational
+classes would give a primitive integral dependence by clearing
+denominators and dividing by $\ell$. Reduction rules it out.
+The same reduction shows that an integral combination divisible
+by $\ell$ in cohomology has both coefficients divisible by
+$\ell$. This gives saturation, and hence saturation in the
+inverse image of the finite subspace. At seven the local
+conditions and good reduction are in =sym5-fano-family=.
+For a good larger $\ell$ use the projected closure over the
+good model and reapply the relative projector to kill degree
+six before the finite regulator comparison as in
+[[file:../C1554/class29-audit.org][the fixed-class argument]]. At a different prime pass to good
+or split multiplicative reduction. Purity or the fixed Tate
+line excludes rational invariants, and self-duality and local
+duality give vanishing of rational first cohomology.
+
+Take now $\ell\equiv7\bmod60$ arbitrarily large outside the
+fixed exceptional set. Both 3 and 5 are nonsquares. For
+primitive $(a,b)$ the three forms
+\[
+  5a^2-729b^2,\quad a^2-5b^2,\quad a^2-27b^2
+\]
+are all units at $\ell$. For the first use $729=27^2$,
+for the third use $27=3\cdot3^2$. This includes $b=0\bmod\ell$.
+The [[file:../C1358/report.org][integral model]] has discriminant supported on these
+forms and 2, 3, 11, so every fibre has good reduction at
+this *single* coefficient prime. The real quadratic field
+$\mathbf Q(\sqrt3)$ is inert there, so either unramified
+quadratic imaginary field splits after base change to the
+real completion.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27342-bc0b-75f2-9605-66b98ce294b2
+:ADDED: [2026-12-13 Sun 23:34]
+:END:
+
+- Settled. Four order-$\ell$ inertia groups already force
+  genus greater than one on every relevant cover. No growing
+  prime sieve or gonality input is needed over the rationals.
+  The same proof works for u in any one fixed number field
+  after changing the field of frames accordingly, with the
+  elliptic determinant restricted to its actual image and
+  the local conditions checked over that field.
+- Settled. A single residue class of coefficient primes avoids
+  all fibre discriminants. It is possible to demand this only
+  because the family has these specific three binary forms.
+- Open. The exceptions vary with the chosen coefficient. This
+  proof does not give a single finite set working for every
+  coefficient or compute the exceptional u. The [[file:window.org][window argument]]
+  retains a different quantitative use. The analytic application
+  needs the direct implication without residual minimality.
+- Scope. This is a deduction from the stated family and torsor
+  theorems, read at the labels above. No empirical evidence or
+  assertion about absence of prior literature enters.

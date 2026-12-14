@@ -51,7 +51,7 @@ Start with [[file:reviews-2.org][the two routes and the second referee report]].
 See [[file:period-crosscheck.org][the period check]], [[file:yamana.org][the direct doubling integral]], [[file:labels-audit.org][the labels]] and [[file:packet-crosscheck.org][the odd packet check]].
 The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
 See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][private revision]].
-Compare [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
+Compare [[file:two-routes.org][the two conditional deductions]], [[file:transfer-89.org][the direct test at 89]] and the [[file:../C1555/specialist.org][question at 89]].
 Read [[file:assembly.org][the assembled direct implication]] and [[file:auxiliary.org][the auxiliary period audit]].
 See [[file:automorphic-inputs.org][classification, block twists and local compatibility]].
 See [[file:cold-assembly.org][the independent CLI review and response map]].

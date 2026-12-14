@@ -44,7 +44,9 @@ Private reports in notes/C1555. No manuscript changes or heavy computation.
 Seek base-changed vanishing first. Test rational descent separately on
 176c2 and the second fibre, or isolate a precise missing input.
 
-[[file:window.org][Joint specialization]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][Conditional base-changed vanishing]].
+[[file:cofinite.org][Four transvections · all but finitely many parameters]] · [[file:../C1554/transfer-89.org][The direct test at 89]].
+
+[[file:window.org][Joint specialization in a growing window]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][The Peng route]].
 
 [[file:transfer.org][Admissibility and packet audit]] · [[file:generic.org][Generic concentration]] · [[file:signs.org][Choosing all four signs]] · [[file:descent.org][Rational descent dichotomy]].
 
