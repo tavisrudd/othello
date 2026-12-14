@@ -1,0 +1,64 @@
+#+title: C1573 · Decision, review and brief for approval
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a275ed-9fbc-77b3-b05f-7eb378415264
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+A separate paper is justified if the remaining literature check on
+joint images clears [[file:audit.org][J-D]]. The older =projective-nine-signs= uses
+a small instance. Its application and the general arithmetic question
+have different readers. Hold drafting for Tavis. Keep [[file:../C1578/index.org][C1578]]
+separate because its ambient lattice and discrete question differ.
+
+* Proposed brief
+:PROPERTIES:
+:ID: org:01a275ed-9fbc-77b3-b05f-7eb22f35c47a
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+- Working title. Intersections of 2-power division fields for
+  hyperelliptic Jacobians with paired branch points.
+- Audience. Arithmetic geometers and low-dimensional topologists
+  interested in constrained braid images. Define the geometric
+  function field and the paired configuration in the opening lines.
+- Lead. Two overlapping sets of marks can have a common torsion field
+  one quadratic step above or below the four-torsion field of their
+  intersection. The whole tower comparison is decided at four. State
+  the parity rule, including nesting, before the genus-four illustration.
+- Proof. The first layer sees an extra kernel direction in even size.
+  The second layer sees a spanning tree with an exclusive endpoint.
+  Commutators isolate a whole factor even with shared collisions.
+  The two mechanisms together explain both signs of the discrepancy.
+- Scope. Include rational product monodromy and the joint obstruction
+  modulo eight. Treat codes as examples. Include normalized incidence
+  if it clarifies why the partner families matter. Credit the
+  constructions in [[file:audit.org][J-A to J-C]]. Keep the Mestre field question
+  private pending [[file:../C1580/index.org][C1580]]. No arithmetic specialization promise.
+- Reader check. Contrast 5,5 sharing four marks with 4,4 sharing
+  three. The same two hyperplanes witness opposite discrepancies.
+  Plan any visual companion only after approval.
+
+* Directed review
+:PROPERTIES:
+:ID: org:01a275ed-9fbc-77b3-b05f-7eb1ca4a09e3
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+An independent model checked [[file:incidence.org][incidence]] and [[file:overlap.org][the support proof]].
+It found a miscount at single marks of a quadratic pencil. A flip
+moves two pairs, contributing two. The corrected total 2g+6 and
+mixed cubic case were rechecked. The reviewer agreed with the
+twist obstruction, even d tree, nested cancellation, character
+restriction, parity examples and joint dimension bound. No cold
+referee or external specialist review yet. No new incidental leads
+beyond the question promoted to C1578.
+
+Question for a future technical discussion with Smith or Donagi,
+unsent. Given the paired Lagrangian kernels and the polarized
+quotients, what intrinsic condition recognizes that all the
+partitions come from a single ordered configuration and cubic pencil?
+In particular can the overlap be recovered without labelling the
+Weierstrass points?

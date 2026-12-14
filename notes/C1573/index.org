@@ -66,3 +66,6 @@ and external contact separate.
 Compare the joint claim with prior work, prove or delimit the general
 result, obtain independent scrutiny and return a publication decision.
 Link the proof, comparison and review here.
+
+[[file:audit.org][Comparison and ledger]] · [[file:incidence.org][incidence]] · [[file:overlap.org][division fields]] · [[file:decision.org][review and proposed brief]].
+Check J-D before drafting. [[file:../C1578/index.org][Braid application]] · [[file:../C1580/index.org][Mestre follow-up]].

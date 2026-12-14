@@ -1,0 +1,197 @@
+#+title: C1573 · projective-nine-signs · what the close precedents imply
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a275ed-24c9-73f2-bee7-09e31525c15b
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+The present question concerns a moving set of marked pairs, not
+the fixed-mark theorem in =projective-nine-signs=. Zero full external
+texts read for this comparison, eleven partial reads including a
+translation, four at abstract depth. PDF via shared litcache and
+Poppler. Cache keys are the displayed DOI or arXiv identifier without
+version suffix, plus the named translation. The screen below is
+bounded. MathSciNet NOT COVERED (authentication), Scholar and
+exhaustive citation graphs not covered. No verdict rests on enumerating
+citations. No general priority assertion is licensed.
+
+Private evidence, partial via local Git. [[file:../C1472/2026-12-12-audit.org::94][C1472 row E]],
+[[file:../C1572/2026-12-14-proof.org][C1572 construction and both monodromy layers]],
+[[file:../C1576/2026-12-14-field.org][C1576 character and shared-curve arguments]].
+See [[file:incidence.org][the common incidence calculation]] and [[file:overlap.org][the support theorem]] for the
+new deductions. Claims and comparisons here are the auditor's.
+
+* Claim, proof and novelty ledger for the proposed extension
+:PROPERTIES:
+:ID: org:01a275ed-24c9-73f2-bee7-09e22a69050f
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+- J-A. The genus-three isogeny killing paired differences is prior.
+  Credit S1 §5 Proposition 4(3) directly and S2 Theorem 1 for the
+  explicit formulation and finite-field context. S4 is a related Prym
+  construction with different ramification. Retain it as comparison,
+  never as sole credit for the paired kernel. S1's normalization
+  mechanism already explains the power of two. Even arbitrary genus
+  with a compatible cubic may be implicit there. Our reduction supplies
+  direct incidence and local multiplicities, including a ramified pair.
+  No separate novelty claim for this construction.
+- J-B. Bare all-genus existence, even with both curves hyperelliptic,
+  is covered by S3. S12 concerns other explicit families. S13 concerns
+  a decomposition, not the asserted simple pair. The two-position
+  specialization recovers S3's geometric correspondence and explains
+  the scalar in its proof. Distinguish the field of definition as in
+  [[file:../C1580/index.org][C1580]]. S5 addresses very general hyperelliptic Jacobians.
+  The cyclic family lies on a special locus (d parameters modulo
+  scaling versus 2d−3 for genus d−1, strictly smaller for d≥3).
+- J-C. Individual full generic braid images and formulas in branch
+  differences for four-division fields are prior (S6–S9). In particular
+  use S7, even-degree γ and Corollary 1.2(a), before claiming any
+  radical calculation. The finite étale cover on labelled distinct
+  roots can be pulled back, allowing the fibre product to disconnect.
+  Its individual characters restrict, and all characters on a subspace
+  extend. The first-layer ranks in C1572 are thus a specialized linear
+  calculation, not a new generic radical theorem. S9 uses a larger
+  lattice in even degree than the compact Jacobian. Do not transfer its
+  level counts unaltered. The two-point question found en route belongs
+  to [[file:../C1578/audit.org][C1578]].
+- J-D. The priority candidate is the *full tower* comparison across
+  supports including nesting, and the two-way parity discrepancy with
+  the shared Jacobian. Proof in [[file:overlap.org][the layer calculation]]. S10 treats
+  arithmetic products under maximal-image and discriminant hypotheses.
+  S14 assumes large residual permutations. All our roots are labelled
+  and rational over a complex function field. S11 is a warning against
+  deducing division-field intersections from nonisogeny. I located no
+  direct match for this combination in the consulted passages. Test
+  alternative arrangement and braid formulations before any public
+  claim. The abstract-only reads cannot exclude stronger theorems.
+- J-E. Product Zariski closure after proving the pair statement is a
+  formal simple-Lie-algebra consequence. The code selects subfamilies.
+  Neither that inference nor the selection mechanism is an independent
+  priority target. Do not extrapolate the pairwise integral statement
+  to an unrestricted joint direct product.
+
+* Source pins
+:PROPERTIES:
+:ID: org:01a275ed-24c9-73f2-bee7-09e127d5099f
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+- S1. Donagi–Livné, arXiv:alg-geom/9712027v1. Read depth: partial.
+  §5 opening on pair maps, Prop. 4 especially (3), Thm. 6 opening, Lemma 1 on normalization.
+  SHA-256 6f8825051a1f5dad3e2c2194a1fa17d8da509e6a95bf1fc52ad25363ecab5306.
+- S2. Smith, 10.1007/s00145-009-9038-1. Read depth: partial.
+  published, introduction on characteristic restrictions, §4 Theorem 1.
+  SHA-256 f09b45deef57ab2d127064719d049c2af0982b2500f5ed21d6c64d14a71a1872.
+- S3. Mestre, arXiv:0902.3470v1. Read depth: partial.
+  p. 1 theorem, §2.1 identities and correspondence, §2.2 specialization, pp. 1–2 layout check.
+  SHA-256 de03872d368317a1f3b06bfd314757e1f02409f7a138539abea5841bd6eef51b.
+- S4. Lange–Ortega, arXiv:1902.00251v1. Read depth: partial.
+  abstract and §1 opening on ramification.
+  SHA-256 b1e3bbd0b6d0a3c169406c8db996610f9140efd0c54d09b803ea96e4339c81e3.
+- S5. Naranjo–Pirola, arXiv:1705.10154v2. Read depth: partial.
+  abstract and Theorem 1.1.
+  SHA-256 e2b3b3a98f3d3e02042085d14de453ee9573da6cae9836a8f2de8c5565bdd9ff.
+- S6. Yelton, arXiv:1410.2668v1. Read depth: partial.
+  Theorem 1.1 and Proposition 2.2 with preceding comparison paragraph.
+  SHA-256 6da353e998a7ba6870c6ef311963450807526ba1a5dd4b92656e6be2ed04ad15.
+- S7. Yelton, arXiv:1802.10504v2. Read depth: partial.
+  abstract, §1 Theorem 1.1 and Cor. 1.2(a), §2 Lemma 2.1, Prop. 2.2, Lemma 2.3, Thm. 2.4 statement and proof opening.
+  SHA-256 a1cb781b109a60561b482b3057db3482cdfc186bbf1ba7eda09d2db1a909a57f.
+- S8. Yelton, arXiv:1703.10917v5. Read depth: partial.
+  §2 Theorem 2.1(a,b) on twists.
+  SHA-256 2d0b44452dbcb7064dd1dc0e979454a146b5cd62e65fdf20b9e7a487812b988e.
+- S9. Brendle–Margalit, arXiv:1410.7416v3. Read depth: partial.
+  §2.2 final identification, §3 transvections, Thm. 3.3, §5 Thms. 5.1–2, appended erratum. See also C1578 audit B for proof excerpts.
+  SHA-256 dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f.
+- S10. Garnek, arXiv:2207.01951v2. Read depth: partial.
+  Theorems 1.2 and 1.6.
+  SHA-256 2c84fdef83a4011f73f6530f9a838f9528bea498e3c812901fe2466b56df1667.
+- S11. Lombardo, arXiv:2108.04270v1. Read depth: abstract/metadata only.
+  abstract on equal division fields.
+  SHA-256 fdf974269e3a1f44623d75734c1d98f70bf5e549081b0b5f34c1aa6734ddcf6b.
+- S12. Smith, arXiv:1009.1610v1. Read depth: abstract/metadata only.
+  abstract on separated variables.
+  SHA-256 e8cce3f1968e585d2c006ba1e466a04b12b9ddeab7834841532fccf2578d2ac2.
+- S13. Bruin–Kulkarni, arXiv:2309.01959v1. Read depth: abstract/metadata only.
+  abstract first nine lines on genus four.
+  SHA-256 5c45960d22b6286f0d717325a0a91e55c6fd5f0c4ceefd2d64870b6e7908a4ad.
+- S14. Zarhin, arXiv:1310.6532v3. Read depth: abstract/metadata only.
+  abstract on large residual group.
+  SHA-256 97b1bb2b5558ba420cdab800b9fad8a37666d2378aa45aec64a1b2ffaf97c149.
+- S15. Mestre, English translation by Benjamin Smith, compiled 4 Oct
+  2011, author-hosted translator PDF. Read depth: partial. Theorem and
+  Remark 2, §2 even-case equations defining A, C and C′.
+  https://www.lix.polytechnique.fr/~smith/Mestre---pairs.pdf
+  Cache Mestre-pairs-Smith, SHA-256
+  44d4ad163a5c7dff4a0a461d91d35425a1565e17d3088d4cfe3d4cc2af21fc8b.
+
+* Screen
+:PROPERTIES:
+:ID: org:01a275ed-24c9-73f2-bee7-09e0dcc42a1a
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+zbMATH Open https://api.zbmath.org/v1/document/_search with results_per_page=100.
+Inspected titles for paired branch-point constructions, explicit
+4-division generators, joint images or field intersections. Number
+of returned records in parentheses.
+
+- (2) ti:"hyperelliptic" & ti:"division field"
+- (5) ti:"hyperelliptic" & ti:"monodromy"
+- (4) ti:"trigonal construction"
+- (12) ti:"hyperelliptic" & ti:"isogenies"
+- (6) ti:"division fields" & ti:"abelian varieties"
+
+Web search, 2026-12-14. Counts are returned entries and filter hits,
+including duplicates. Applied to title, URL and returned text together.
+Case-insensitive expression, verbatim
+#+begin_example
+trigonal|donagi|livn[eé]|mestre|richelot|yelton|division field|torsion field|garnek|brendle|hyperelliptic.{0,80}(monodromy|isogen|galois)
+#+end_example
+A hit is a lead only. Individual reads are listed separately.
+
+- J1 (29, 15) hyperelliptic jacobian division field entanglement common branch points 2-adic monodromy product Yelton intersection torsion fields shared roots
+- J2 (27, 5) hyperelliptic curve 4-division field even degree roots generators Yelton Zarhin paired branch points 2-torsion
+- J3 (28, 20) isogeny family trigonal construction paired points hyperelliptic jacobian quotient maximal isotropic subgroup genus greater than three generalized Richelot Smith Donagi Livne
+- J4 (18, 17) "hyperelliptic" "entanglements" products Jacobians intersections 2-adic Galois image division fields common Weierstrass points
+- J5 (30, 10) hyperelliptic curve jacobians sharing branch points fiber product big monodromy Galois images abelian varieties simultaneous Goursat torsion
+- J6 (21, 21) hyperelliptic trigonal construction "Richelot" paired branch points degree 3 isogenies genus Smith Recillas Lehavi general genus trigonal cover
+- J7 (19, 17) isogeny of hyperelliptic Jacobians by pairing Weierstrass points 'trigonal construction' genus arbitrary subgroup degenerate double ramified pairs Smith
+- J8 (19, 17) "hyperelliptic" "trigonal construction" "genus g" lagrangian isogenies paired same fibre tetragonal jacobians genus g
+- J9 (30, 15) hyperelliptic curves 'Jacobian' pairs isogenous quotient (2,...,2) branch points common degree three map any genus Richelot construction Smith higher genus arxiv
+- J10 (10, 3) site:arxiv.org 2-adic product representations abelian varieties hyperelliptic Jacobian related fields intersection linear disjointness monodromy geometric Galois
+- J11 (10, 10) site:arxiv.org "division fields" intersection varieties jacobians almost independence torsion fields hyperelliptic Galois entanglement Commelin Lombardo related
+- J12 (9, 3) site:arxiv.org monodromy family hyperelliptic Jacobians sharing roots colliding multiple symplectic product independent transvections Hall Katz
+- J13 (17, 13) hyperelliptic Jacobian 'Galois image' product of Jacobians adelic Goursat Landesman Mayle Garnek Jones 2-adic entanglement disjoint
+- J14 (23, 11) "2-adic" "hyperelliptic" monodromy hyperplane arrangements pure braid level 4 symplectic image Yelton 2-adic subgroup Zarhin explicit division fields
+- J15 (30, 10) intersection of torsion fields 'abelian varieties' torsion infinite intersection Lombardo Perucca Kowalski counterexamples disjoint torsion
+- J16 (9, 5) site:arxiv.org/Bruin Kulkarni Jacobians degree isogenies trigonal genus g hyperelliptic curves
+- J17 (6, 6) site:arxiv.org trigonal construction in the ramified case Ortega Lange
+- J18 (18, 12) "A4" "Prym" trigonal tetragonal curves hyperelliptic isogenies Klein four 3 cyclic trigonal constructions paired
+- J19 (19, 18) "trigonal construction" general genus pairing isogeny type Jacobians hyperelliptic pairs odd ramified double covers generalized Richelot 2026
+- J20 (15, 0) "4-division" fields Jacobians hyperelliptic "intersections" Yelton 2-adic images hyperelliptic torsion fields common subextension
+- J21 (10, 10) site:arxiv.org "torsion fields" intersection abelian varieties non-isogenous sharing torsion fields
+- J22 (17, 5) "2-adic" "Products of hyperelliptic Jacobians" Galois 2025 2026 hyperelliptic entanglement intersection quadratic 4-division field
+- J32 (19, 14) "Couples de jacobiennes isogènes" Mestre facteur A twist corrigendum 0902.3470 PDF isogeny hyperelliptic erratum
+- J33 (15, 15) "Mestre" "0902.3470" hyperelliptic isogenies arbitrary genus bigonal construction twists Richelot explicit correspondence genus
+
+This filter is for discovery (448 entries, 272 hits), not 272 reads.
+Promoted sources by proximity to the claims above. The remaining
+hits cannot support an absence claim.
+
+* Surfaces
+:PROPERTIES:
+:ID: org:01a275ed-24c9-73f2-bee7-09df4c7aa49f
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+The released geometry.tex lines 548–590 use a genus-one instance
+and a comparison. No moving-family claim in main.tex, the README,
+papers/summary/README.md or ABSTRACTS.md, or the portfolio snapshot.
+C1472 row E already disclaims the general construction. No revision
+of public wording or of that ledger. For any extension lead with J-D
+and give J-A to J-C at their respective first uses. Keep the arithmetic
+qualification even if the example is stated geometrically.

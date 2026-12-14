@@ -1,0 +1,166 @@
+#+title: C1573 · Division towers can remember more or less than the common curve
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a275ed-24d4-76d1-94e3-d3a3ee144f1a
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+See [[file:audit.org][ledger J-C to J-E]]. Work over K, the complex function field of n
+ordered nonzero marks with distinct cubes. A support R of size d picks
+\(Y_R:y^2=\prod_{i\in R}(x^2+a_ix+a_i^2)\), genus d−1. Write L_R
+for the full 2-power division field of its Jacobian and F_R for the
+four-torsion field. Use Γ_R(m) for the 2-adic symplectic level m group.
+
+Take at least two distinct supports of sizes ≥3, D their intersection,
+h=|D| and e=1 if any support has even size, 0 otherwise.
+
+1. The joint connected geometric monodromy on rational homology is the
+   full product of the symplectic groups. Each generic geometric
+   endomorphism ring is Z. Different supports give nonisogenous factors.
+2. For each pair the closed 2-adic image contains both level-four groups
+   in direct product. The remaining constraint is exactly the span of
+   the simultaneous meridians modulo four.
+3. \(C=\bigcap_R L_R=\bigcap_R F_R\). For h≤1 this is K. Otherwise C
+   is elementary of rank \(3\binom h2-e\). For any two common marks
+   write \(b=(a_i-a_j)(a_i-\zeta a_j)\), ζ a primitive cube root.
+
+| parity for h≥2 | relation | witness |
+| h even, e=0 | \(C=F_D(\sqrt b)\) | \(\sqrt b\notin L_D\) |
+| h odd, e=1 | \(F_D=C(\sqrt b)\) | \(\sqrt b\notin C\) |
+| otherwise | \(C=F_D\) | equal annihilators |
+
+The conclusion holds at all mixed truncations retaining four-torsion.
+The shared curve can have just two marks.
+
+* Proof of the group statements
+:PROPERTIES:
+:ID: org:01a275ed-24d4-76d1-94e3-d3a2a392aa7e
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Use the comparison of torsion covers with topological monodromy in
+[[file:../C1576/2026-12-14-field.org][C1576]]. The mod-two space is even subsets of the 2d branch points
+modulo the full set. Each image is trivial mod two. At the next
+layer a meridian of \(a_i=0\) gives the edge between the two signs
+at i. Those of \(a_i=\zeta^{\pm1}a_j\) give the individual cross-sign
+edges and \(a_i=a_j\) gives the sum of the two like-sign edges.
+Here edge v means \(vv^t\) via the symplectic pairing. This follows
+by the local calculation in [[file:../C1572/2026-12-14-proof.org][C1572]]. Missing marks give identity.
+Transverse discs give normal generation, hence additive spanning.
+
+Fix a mark r. Keep all the individual edges
+\(p=(r^+,r^-), A_i=(r^+,i^-), B_i=(r^-,i^+)\) for i≠r.
+They form a tree, hence span before and after the full-set quotient.
+Retaining p matters for even d. Squaring the meridians gives all their
+diagonal directions in the layer at four. Commutators for pairing one
+give the symmetric mixed tensors. This handles p against each edge and
+pairs in either star. For the remaining pairs commute \(A_i\) with
+\(C_{ij}=(i^-,j^+)=A_i+B_j+p\), a single edge even for i=j.
+This gives \(A_i\odot B_j+A_i\odot p\), as required. Thus every
+symmetric tensor on a basis occurs. Squaring from level four copies
+each direction to the next layer. Closedness gives Γ_R(4), also for
+d=2. In fact squares and commutators topologically generate Γ_R(4),
+since the first layer is elementary. Thus F_R is the maximal elementary
+subfield of L_R.
+
+If r is missing on another support, every word just used is a square
+of an exclusive meridian or a commutator with at least one exclusive
+input. Thus it acts trivially there. For nested supports choose r in
+the larger difference, obtaining the larger level-four group alone.
+Use the same square and commutator words to generate the smaller
+layer. Their larger coordinates necessarily belong to level four and
+can therefore be cancelled. This last step requires controlling the
+depth of the lifts. It proves assertion 2 also in the nested case.
+
+Each pair product is Zariski dense by 2-adic openness. The identity
+component projects onto every connected pair target. Induct on the
+number of simple Lie factors. The kernel of projection off the last
+factor is an ideal there. If zero, the last simple algebra is a
+quotient of the earlier product, hence of one factor by commutation
+of the images. This contradicts surjectivity on pairs. Thus the kernel
+is full. Geometric generic homomorphisms spread over a finite cover
+of an open base and commute with the connected group. Scalar
+centralizers and zero cross intertwiners give assertion 1 by integral
+homology. This transports rationally to the [[file:incidence.org][partners]].
+
+* The single parity bit
+:PROPERTIES:
+:ID: org:01a275ed-24d4-76d1-94e3-d3a1df61a868
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+For each pair, elements common to the towers are fixed by both isolated
+level-four groups. Comparing each support with another proves the first
+equality in assertion 3. Characters identify with subsets of hyperplane
+forms by taking a square root of the product. Independence follows by
+valuation and the corresponding meridians distinguish these characters.
+A common character vanishes on every form involving a mark omitted
+somewhere. On the remaining forms it must annihilate each restricted
+kernel. Conversely extension by zero then works on every support.
+
+A symmetric sum of edge matrices with zero row sums vanishes as a form
+on the even hyperplane exactly when its off-diagonal coefficients are
+\(u_p+u_q+c\), \(\sum_p u_p=0\). Indeed such forms have matrix
+\(u1^t+1u^t+c11^t\) in the original coordinates, by writing them in
+a basis adapted to the hyperplane. Row sums give the displayed condition.
+Equality on the two like-sign edges forces \(u_{i^+}+u_{i^-}=\nu\)
+independent of i. Thus dν=0 over the binary field. Write \(b_i=u_{i^+}\).
+The meridian kernel coordinates are
+
+| within i | like signs i,j | either unlike sign i,j |
+| \(c+\nu\) | \(b_i+b_j+c\) | \(b_i+b_j+c+\nu\) |
+
+The b's are taken modulo a common shift. For h≥2 the restrictions span
+h parameters at ν=0, and one more precisely if e=1, since every choice
+extends and unlike versus like detects ν. Subtract from \(h+3\binom h2\).
+For h=1 the singleton coordinate is already unrestricted. This proves
+the rank and gives individual rank \(3\binom d2-[d\text{ even}]\).
+Apply the same calculation to D. The product b kills the ν=0 kernel
+and detects ν. Maximality of the elementary subfield excludes later
+entry of the missing radical. Thus sizes 5,5 and h=4 give ranks
+30,30,18 and joint rank 42. Sizes 4,4 with h=3 reverse the defect,
+giving 17,17,8 against 9 for the shared curve.
+
+* A limit and an application
+:PROPERTIES:
+:ID: org:01a275ed-24d4-76d1-94e3-d3a03d47562e
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Take all supports of size ≥3 on eight marks. There are
+\(M=8+3\binom82=92\) meridians. The joint mod-eight image is a finite
+2-group, generated by these normal generators since maximal subgroups
+are normal. By expanding \(1+2A\) it has class at most two, exponent
+dividing four and commutators of exponent at most two. Collecting words
+bounds log₂ order by \(2M+\binom M2=4370\). The level-four product
+alone would have log₂ order
+\(\sum_{s=3}^8\binom8s(s-1)(2s-1)=6315\) modulo eight.
+So pairwise fullness at the second layer does not imply joint fullness.
+
+For a binary linear code B of minimum weight ≥3 normalize the cover
+adjoining square roots of the support products for a basis. Independence
+follows at individual branch points. Its deck group is dual to B. Each
+nontrivial character selects the double quotient Y_R for a nonzero
+word. Pullback identifies its rational first cohomology with that
+character space by averaging over the kernel and using genus zero of
+the base. Thus the Jacobian is isogenous to the product of all these
+pairwise nonisogenous factors once each, hence also to their partners.
+Its rational geometric endomorphism algebra is a product of copies
+of Q. Repeating each of k independent bits three times gives length
+3k, \(2^k-1\) factors and genus \(3k\,2^{k-1}-(2^k-1)\) by summing.
+There is no assertion of integral splitting at two.
+
+* Mystery ledger · tt and ej2
+:PROPERTIES:
+:ID: org:01a275ed-24d4-76d1-94e3-d39f2d466a1e
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+- Settled. The extra bit is ν. The defect can reverse. Nesting requires
+  cancellation at a controlled depth.
+- Settled. The rational product survives simultaneous passage even when
+  the joint second layer cannot.
+- Open. Describe the higher joint constraints from support incidence.
+  No arithmetic specialization claim. Check independently before use.

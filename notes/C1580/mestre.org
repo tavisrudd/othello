@@ -1,0 +1,48 @@
+#+title: C1580 · Field of definition in the paired hyperelliptic construction
+#+date: 2026-12-14
+
+* Version and scope
+:PROPERTIES:
+:ID: org:01a275ed-24bf-7514-809e-0074c2667cfa
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Unsent. See [[file:../C1573/audit.org][source register S3 and S15]] for the French preprint
+arXiv:0902.3470v1 and English translation. Both show untwisted
+equations in the theorem, then a scaled source in the even-genus
+proof. Section 2.2 handles odd genus by specialization. The theorem
+introduces K without explicitly saying “defined over K”. Its geometric
+claim survives. Check for a later clarification before contact.
+
+The [[file:../C1573/incidence.org][norm calculation]] gives the factor in both parities and the
+endomorphism argument shows why passing to a quadratic extension
+matters for these models. A directed check agreed on both points.
+A separate wording question is whether the dimension clause was
+intended for g≥2 as the introductory sentence suggests. In genus
+one the moduli of elliptic curves have dimension one.
+
+* Draft for Tavis
+:PROPERTIES:
+:ID: org:01a275ed-24bf-7514-809e-00737a69b721
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Dear Professor Mestre,
+
+I am working on a related construction and would like to cite your
+result precisely. In arXiv:0902.3470 the theorem on page 1 introduces
+\(K=\mathbf Q(a_1,\ldots,a_g,v)\). Did you intend the correspondence
+between the two displayed curves geometrically, or over K after
+including the factor \(A=2(v^2+1)\prod_i(v^2-a_i)\) on the first
+curve as in §2.1?
+
+I get this same square class for both parities by taking the two
+lifts above x and −x and using their product to parametrize the
+norm conic. For the untwisted models the resulting isogeny changes
+sign under the quadratic character of A. The generic source appears
+to have only scalar endomorphisms, so I would expect the distinction
+to matter over K. Is there a preferred version or reference for
+this field-of-definition point?
+
+Best wishes,
+Tavis

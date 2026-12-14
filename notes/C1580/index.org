@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1580
+:LANE:     priority
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested author cards. C1573 found a difference between the theorem on p. 1 and the equations of §2.1 in arXiv:0902.3470v1.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275e8-583a-767d-bd07-4ff17a41cf4b
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 12:00]
+  Note: Draft ready for Tavis. Check for later clarification before sending.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1580 — Check Mestre’s quadratic factor with the author before citing a descent statement
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275e8-583a-767d-bd07-4ff04a3f2111
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+
+Check Mestre’s quadratic factor with the author before citing a descent statement
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275e8-583a-767d-bd07-4fef88e6be2f
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+
+Private draft only under =notes/C1580/=. Tavis owns sending.
+
+* TODO Check Mestre’s quadratic factor with the author before citing a descent statement
+:PROPERTIES:
+:ID: org:01a275e8-583a-767d-bd07-4fee70d50c87
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+
+Compare the stated base with the proof, then keep the [[file:mestre.org][version check and draft]] ready for Tavis. See [[file:../C1579/index.org][author follow-up]].
