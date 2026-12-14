@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 12:14]
 :END:
 
-Private directed calculation, pending independent verification. Use the
+Private calculation. See the directed review disposition below. Use the
 notation and projective rows of =notes/C1583/rank-one.org=. We compute
 the finite multipliers there. The only external text consulted for the
 matrix convention was read partially, so the full-text count is zero.
@@ -320,3 +320,57 @@ step above uses higher-rank generation in genus one.
   =7f043f4fc2e74dfb28ed55a7db211ca0af7f715628707c9b6899cf0e422a2b2e=.
   The radical calculations here are my derivations. No priority
   inference is made from this directed check.
+
+* Completing the one-point row
+:PROPERTIES:
+:ID: org:01a275ff-d604-71a5-8f10-d4718aac3542
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+For k=1 put \(S=\rho(ZXY)=N(2b,2)\widehat{-I}\). This follows
+from \(zxy=-I\). Then \(N_1=\langle\widehat x,\widehat y,S\rangle\)
+and \(S^2=N(0,4)\). All three generators act by the identity mod two
+on W. In any word the horizontal and central coordinates modulo four
+are the exponent of S times \(2b,2\), because the cross pairings of
+even vectors vanish modulo four. In a word acting trivially on W the
+S exponent is even, since \(-I\) is outside the free section.
+Hence \(R_1\subseteq N(4W,4\mathbf Z)\).
+The commutators of \(\widehat x,\widehat y\) with S have horizontal
+parts \((x-I)2b,(y-I)2b\), respectively \(-4u,-4v\).
+Together with \(S^2\) this proves equality. Thus \(N_1\) consists of
+the two sets \(R_1\widehat F\) and \(R_1 S\widehat F\).
+The full linear quotient occurs, so \([H:N_1]=4\cdot2=8\).
+
+* Three strands for comparison
+:PROPERTIES:
+:ID: org:01a275ff-d604-71a5-8f10-d4706d933920
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+The two half twists S,R of the rank-one calculation already give
+the three-strand action after dropping the invariant line. Indeed
+the first two arc vectors span the kernel of the alternating sum on
+three coordinates. The moving group is free on X,Y with images x,y
+generating the free section in the linear level-two group. Deleting
+the second point gives the normal closure of x in that section,
+and deleting either of the two remaining points gives its derived
+subgroup, by the two-letter exponent sums. Thus k=1 has index two
+and both other images have infinite index. This recovers the old
+three-strand obstruction without a claim of novelty.
+
+* Review disposition and mystery ledger
+:PROPERTIES:
+:ID: org:01a275ff-d604-71a5-8f10-d46f40a84dc9
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+A separate directed review checked the three displayed multiple-deletion
+rows, including the sign, the degree-three horizontal constraint and
+the central residue modulo 64. The reviewer supplied the one-point
+argument above, which the lead checked using (1). The computed finite
+multipliers 128, 512 and 2048 are indices in the preimages of the
+projective rows. In the full level-two group each of these subgroups
+has infinite index. The four-deletion horizontal constraint records
+the degree-three word even when its two-dimensional matrix has lost
+the corresponding leading term. The only remaining gates here are
+broader comparison and a cold proof check.

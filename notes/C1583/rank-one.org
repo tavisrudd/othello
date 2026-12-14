@@ -9,7 +9,9 @@
 
 Private proof. Use [[file:../C1578/audit.org][the source and comparison ledger]] for the scope
 of Lupini's Theorem 1.1, its discussion on p. 3, and Brendle–Margalit's
-correction. Take the unreduced integral Burau representation at −1.
+correction. Take the unreduced integral Burau representation at −1. Credit Cohen,
+Falk and Randell (3.2) and Remark 3.1 for the free quotient and folding
+map (source CF in the [[file:../C1578/extraction.org][follow-up register]]).
 Write \(H=\Gamma_4[2]\) in the full stabilizer of the primitive
 fixed vector e, \(P_i=\ker d_i\) in the pure four-strand group and
 \(N_k=\rho(\bigcap_{i=1}^kP_i)\). On the symplectic quotient
