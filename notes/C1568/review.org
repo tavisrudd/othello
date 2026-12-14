@@ -1,0 +1,90 @@
+#+title: sym5-fano-heights · central vanishing and the two comparisons
+#+date: 2026-12-14
+
+The [[file:brief.org][revision brief]] keeps the main numerical conclusion. See
+[[file:checklist.org][the checks and export record]]. The corrected paper is
+=7fd0883fc94a155acbdc55f31cb2c6372b6f2299=.
+
+* What the comparison uses
+:PROPERTIES:
+:ID: org:01a275a3-ddcf-75ec-914d-3921d2a15074
+:ADDED: [2026-12-14 Mon 10:40]
+:END:
+
+- The derivative calculation in Proposition 5.1 uses the sign,
+  continuation, conductor and local factors from =sym5-fano-selmer=
+  v0.7.0, Lemmas 6.1–6.3. Its completed function is even.
+  In the normalization of =sym5-fano-heights=, the constant
+  term is A₁ = 2L(3). The first calculation encloses that term
+  and retains its contribution to L″(3)/2. Its relative bound
+  of 5.08 × 10⁻⁴⁵ needs no central vanishing. The determinant
+  calculation uses the identified source and frames of §4.
+- The second calculation sets A₁ = 0. This is the sole extra
+  analytic input for 3.21 × 10⁻⁴⁹. Theorem 1.2 of the companion
+  gives it under either (P) or (D) of its §6.5. The archived
+  version used here is 10.5281/zenodo.25197861. Checked against
+  the matching v0.7.0 text including the numbered geometric
+  references in §§2–3 and the discrete quotient in §6.10.
+- Proposition 6.9 now assumes L(3)=0 separately from (H1)–(H5).
+  Evenness of the completion and positivity of L″(3) then make
+  the quadratic coefficient leading. Theorem 1.1 and Theorem 6.14
+  of the companion supply the basis and discrete quotient at seven
+  without this extra hypothesis. The arithmetic factor is a unit
+  there. Transferring a valuation to the real quotient requires an
+  algebraic identification. The example at five and the local
+  factors retain their own hypotheses.
+- §7 and the README distinguish a test of a predicted coefficient
+  from an exact identity. Neither recognition of the proposed
+  fraction nor an interval containing zero proves equality.
+  The portfolio now quotes the certified upper bound instead of a
+  downward rounding. The existing deposit description already
+  distinguishes the wider calculation. Priority quotations and
+  mandatory blocks are unchanged.
+
+* Referee comparison and disposition
+:PROPERTIES:
+:ID: org:01a275a3-ddcf-75ec-914d-3920fc6f5ab4
+:ADDED: [2026-12-14 Mon 10:40]
+:END:
+
+Sol audited dependencies in the sections. Terra checked public
+summaries, scripts and documentation. Two isolated local Astra
+xhigh readers compared the baseline and assembled corrected paper,
+without the brief or prior discussion, under separate mathematical
+and literary prompts. Their PDF had SHA-256
+=69f3908d24a69c0449a658bdee19a1731cd3005c67df4f700ac0a51e9f651d77=.
+These are model checks, not outside peer review. The digests
+identify the packet, prompt and original reply before whitespace
+cleanup.
+
+| Read | Manifest SHA-256 | Prompt SHA-256 | Response SHA-256 |
+|------+------------------+----------------+------------------|
+| [[file:math-comparison.md][math-comparison]] | =a6938c5173aad3b82aa99ea334771d1140634392fedd80e7a2032d470406ad12= | =950022699e8333876fb82ace1b83b5e636453dbb24ba081778a24b551b237105= | =138f4df119e3b3dc19e0453eb0a1fbf6f4af838df061dfc616cbf4d472e0a6ce= |
+| [[file:literary-comparison.md][literary-comparison]] | =70f7312c8e38d8fca58001c74889a9007bbdd0b813da4d42973b42e92be2e5d5= | =b0676973db8cd53321a650de0a6103bf161585a33fa0751434149890bd366dc5= | =dcdbc0aef17d5d08f46e78357d4a07818cf9148b965f7dd1e3266f72edd9fe18= |
+| [[file:calibrated.md][calibrated]] | =64254fb6fbd69e8f4d87a9ea55638889db293b754a673eb51eb152fb09977bec= | =c9eb075d0f98de82c58b55f8ee8fef5449bbd98759aaaec353cfc6fdbd8fc395= | =fb3b07b5f24d7a246d77ca37e1edf761b9a75b8af2db16ca4565b3db012ca7df= |
+
+Both readers identified the independent comparison and its
+conditional interpretation. Both supported the correction.
+
+1. Mathematical reader. Verified the coefficient identity and
+   the consistency of the two bounds, including a calculation
+   from the wider printed determinant. The review packet omitted
+   the Green target used in the replay. The full checkout and
+   mirror include it. §4.2 and Proposition 4.44 confirm the two
+   stale geometric references in the claim map. Fixed both.
+   The only changed theorem statement is the arithmetic criterion,
+   with digest =683c12ef3be3fcc418588716e01753dc348cbdaf55c7ad5f82cebe2be71c80ea=.
+   Checked coverage absent, no terminals and unchanged dependencies.
+2. Literary reader. Moved the question about independent evaluation
+   to the opening. Kept the five-primary result in a tighter abstract.
+   The last dyadic sentence of Theorem 1.1 now sits on page one with
+   its matrix. Removed residual leading-coefficient language in §7.
+   Explained the precision gain in the README. The title and scope
+   carry forward. Inspected the rendered opening, proof map and
+   affected analytic and arithmetic pages. Same-scope approximate
+   prose counts 54,961 → 54,987 after expansion of inputs, excluding
+   display and inline math, commands, references, tables and figures.
+3. Calibrated pass. A fresh reader received both reports, the brief,
+   final PDF, TeX and Green target. Accepted within scope. No
+   blocking issue remains in this correction. Unchanged geometry
+   and external theorems were outside the review.

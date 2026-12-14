@@ -36,6 +36,7 @@ conclusion without its hypotheses. The basis at seven stands separately.
 :ADDED: [2026-12-14 Mon 10:13]
 :END:
 
+See [[file:review.org][the review and disposition]] and [[file:checklist.org][the replay record]].
 The [[file:brief.org][approved correction]] covers =papers/sym5-fano-heights/=, its summary
 entries as required and this card. Check its formal annotations before
 touching any dependent claim. Keep the evidence and public version
