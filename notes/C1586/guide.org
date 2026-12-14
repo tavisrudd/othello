@@ -1,0 +1,43 @@
+#+title: ame_lu · visual guide and reader checks
+#+date: 2026-12-14
+
+* Reader and scope
+:PROPERTIES:
+:ID: org:01a27624-5a20-718e-bba7-e5a8b68b0990
+:ADDED: [2026-12-14 Mon 13:00]
+:END:
+Tavis approved adding a proof and results guide on 14 December and asked
+for a section showing what the result buys, preferably at the end. This
+extends the original [[file:release.org][brief]]. Pinned manuscript b43a1b414. Title and
+December byline from the PDF. Public landing https://github.com/tavisrudd/ame-lu
+returned 200 and agrees with the mirror. Keep this a single main guide.
+For a reader designing a transversal gate, a calibration on the mixed
+input might hide a bad logical direction. Why can they trust it here?
+Make them see that a single high-probability match forces both axes,
+then remove the phase ambiguity. Finish with what can be certified and
+which retunings are impossible. No arbitrary hardware noise claim.
+
+* Plate plan
+:PROPERTIES:
+:ID: org:01a27624-5a20-718e-bba7-e5a77420b0cf
+:ADDED: [2026-12-14 Mon 13:00]
+:END:
+- Cover. Superpose two linear forms from §4.1 to encode all nine pairs.
+  Where does this combinatorial rigidity come from?
+- 01. Split the four-qutrit array in two. Read the permutation, trace out
+  either half, then commute two overlapping supports. §4.1 and §7 (7.1).
+  How can the two surviving sites recognize a frame?
+- 02. Independent row and column weights on a bijection. (7.1) forces
+  the modes to meet. Import the local Clifford construction of Theorem
+  7.1 and Theorem 1.4. What about phases?
+- 03. Compare the peak at zero with its translate on a balanced cut.
+  Import (7.3) and the row estimate. Read the forbidden interval for
+  the sum of errors by concavity in Theorem 7.1. Does this help an encoder?
+- 04. Turn a party into a reference. Compare singular values with their
+  squares. Show how vanishing cross terms turn the total error into a
+  bound on every input in Corollary 7.3. Can one tune between exact gates?
+- 05. Follow the continuous trace defect across two competing exponential
+  bases, using Proposition 8.2 and (8.2). Separate m=2. Theorem 8.1.
+  What remains true for imperfect endpoints?
+- 06. Resolve an average calibration and join two short arcs or complete
+  a forbidden path. Corollaries 7.3 and 8.3. State the practical limits.
