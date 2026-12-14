@@ -49,3 +49,14 @@ Standalone =~/src/math-papers/limited-independence-leakage= on main, local tag =
 :ADDED: [2026-12-14 Mon 15:06]
 :END:
 The ej and tt pass checked the plateau, the two crossing levels and the first failure below the threshold. A round trip costs two independent coordinates per power. Reflection matches one more odd moment, closing the plateau on the lower side. The two crossing levels need only bound the same attained minimum. The fourth moment distinguishes the logical laws while the residues force a full logical Pauli, so the obstruction survives fixed local dimension and physical endpoint equivalence is unnecessary for the counterexample. The sharp minimax constant at distance five and a smaller approximate penalty remain open. See [[file:boundary.org][boundary examples]] for what a proposed improvement must beat. Neither affects this deposit. No separate incidental lead.
+
+* Public deposit and badge update · 2026-12-14
+:PROPERTIES:
+:ID: org:01a276a2-65cf-77b3-8986-fe519e9128bf
+:ADDED: [2026-12-14 Mon 15:18]
+:END:
+Tavis released =v0.1.0=. GitHub tag check returned =12019dc99eb100956edd25c5ceb550a006915b0b=. [[https://zenodo.org/records/25213744][Zenodo]] reports published 2026-12-14 and links this repository at that tag. Its versions endpoint (size 25) returned exactly one version. [[https://doi.org/10.5281/zenodo.25213743][Concept DOI]] and [[https://doi.org/10.5281/zenodo.25213744][first release DOI]] both resolved to that record. Direct DataCite records were findable even while keyword search lagged.
+
+Authority =f683bda441a8b2e1e63dc418e44512e82b7cfed9=. Scope and review carry forward for the README and portfolio links only. The rendered Shields SVG contains the concept DOI. Abstract, disclosure, license, catalogue and byte-identical PDF rebuild checks passed. Plan and audit passed with no findings. Keep the deposited tag fixed.
+
+Local =v0.1.1= at =e25fc646968a82bbfb0a97d3359c93755097d732= updates README and exporter provenance. Guarded sync and verification agree on content SHA-256 =526de8580b8307d249e7273011ec5af8f3e73703f08ea4c6a9ff4656db5238cb=. All 14 payloads compared with authority. Clean standalone build passed and its PDF matches both authority and =v0.1.0=. Summary mirror =7f15c0acc24c32108f194f12e9389ec5ed35e0f3= matches both changed files. No remote write or new deposit.
