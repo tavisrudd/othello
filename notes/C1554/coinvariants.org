@@ -1,0 +1,144 @@
+#+title: C1554 · Test the period on coinvariants
+#+date: 2026-12-13
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a27277-f90d-70fe-b9d2-453b36d38764
+:ADDED: [2026-12-13 Sun 19:53]
+:END:
+
+Use [[file:review-passages.org][the two directed review passages]] for the direct route.
+They narrow the claims of [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::335][sym5-fano-selmer §6c]].
+The shortcut targets the scalar lower bound alone. It neither
+asserts Peng's isomorphisms nor changes the fixed-place route.
+No manuscript changes. Fable's note prompted this check.
+Sol checked the commutative square and Terra the local finite
+passage independently within the team. No human review yet.
+
+* The proposed tensor lemma
+:PROPERTIES:
+:ID: org:01a27277-f90d-70fe-b9d2-453ab8b875b0
+:ADDED: [2026-12-13 Sun 19:53]
+:END:
+
+If B is free unramified and $B=B_1\oplus B'$ with Φ exactly
+one on $B_1$ and $\Phi-1$ invertible on $B'$, then
+$D(A\otimes B)=D(A)\otimes B$ with $D(A)=H^1(I_w,A)$.
+Require no residual product one between D(A) and the
+complement. This gives
+\[
+ H_s^1(A\otimes B)=H_s^1(A)\otimes B_1 .
+\]
+Indeed the complement has invertible $\Phi-1$ by reduction
+and Nakayama, and $B_1$ is free. Test roots on A(−1)
+before passing to the tame quotient, not on A itself.
+
+The extra assertion about base change does not follow.
+For residue characteristic different from ℓ, take
+$A=O(1)\otimes\mathrm{ur}(1+\varpi)$ with the unramified
+character specified at arithmetic Frobenius. Take $B=O$
+trivial and $J=(\varpi)$. The twisted inertia cohomology
+D(A) is free of rank one with Φ acting as $1+\varpi$.
+The residual pair is (1,1) alone. Integral invariants are
+zero but reduction produces a whole fixed line. A sufficient
+repair is exact identity on the residual-one summand of
+D(A), using the integral projector on D(A) and B and the
+separate Hecke actions. The scalar proof avoids needing it.
+
+* The smaller square
+:PROPERTIES:
+:ID: org:01a27277-f90d-70fe-b9d2-453960a5da83
+:ADDED: [2026-12-13 Sun 19:53]
+:END:
+
+For $D=H^1(I_w,M)$ the commutative square is
+#+begin_example
+D^Φ   ─────────→  D_Φ
+ ≃                 ≃
+W^Φ   ─────────→  W_Φ  ──→  A_m .
+#+end_example
+The horizontal maps need not be injective. N2 isolates
+a single column. If its filtered submodule is L with
+preceding submodule K, then $W=L/K$. Both K and D/L
+have invertible $\Phi-1$. Apply the kernel and cokernel
+sequence of $\Phi-1$ twice to obtain both vertical
+isomorphisms, natural for the Hecke action. Use Liu's
+(2.8)–(2.12) in the localized version. The geometric
+incidence check supplies the last arrow.
+
+If x is the boundary and its reduction in $(D/JD)^\Phi$
+is killed by $\varpi^j$, then $\varpi^jx\in JD$.
+The scalar is therefore also killed by $\varpi^j$.
+This argument never tests whether invariants commute
+with the nonflat quotient. It needs no extension of a
+functional, no choice of inverse for a horizontal arrow
+and no conversion between valuations of two periods.
+
+* What still has to be checked
+:PROPERTIES:
+:ID: org:01a27277-f90d-70fe-b9d2-4538c5fd084f
+:ADDED: [2026-12-13 Sun 19:53]
+:END:
+
+- Use the proof of LTXZZ 7.2.8(1), not the statement on
+  invariant classes alone. The full degree-ten decomposition
+  in 5.11.3 and (1a)–(1d) is the key. The geometric inputs
+  required on the reducible odd localization are the free
+  strata and Künneth comparison, the vanishing on odd
+  intersection cohomology in odd degrees, and the differential
+  identities and sign conventions. Audit these separately.
+  The even [[file:defect.org][torsion check]] remains necessary.
+- N1 and N2 and the compact-support comparison remain.
+  N2 only asks for exclusions in the other two graded terms.
+  On the odd side containment of the residual root set is
+  sufficient for these exclusions. The abstract map to
+  coinvariants uses no odd multiplicity or weak semisimplicity.
+  If no other step needs it, [[file:odd-minimum.org][the exact +1 test]] can be
+  retained as a backup. The fixed odd actual decomposition,
+  integral level transport and projection after reduction
+  still matter. Audit each independent use before deleting
+  a stronger assertion from the public text.
+- Apply 7.2.8(3) directly on the cycle via 5.11.5(3) and
+  [[file:adjunction.org][a left eigenfunctional]]. The diagonal evaluation and
+  prefactor must be verified in the same convention.
+  Use neither 7.2.8(2) nor identification of the entire
+  potential cokernel with singular cohomology.
+- At v above ℓ, use the local lattice lemma 2.2.6.
+  Lemma 2.4.3(2) concerns a globally finite input and
+  cannot by itself justify the projected class. The rational
+  correspondence argument takes place in two cohomological
+  degrees only. The finite Betti relation argument of
+  adjunction.org remains an alternative. Neither requires
+  any injectivity theorem for algebraic cycles.
+- For additive characters of $A_m$ the invariant comparison
+  is $H^2(F_v,A_m(1))\simeq A_m$, natural in the underlying
+  finite trivial coefficient module by local duality and
+  biduality. This is why testing every character beats
+  testing only the trace. With the other local vanishings of
+  §6c, the contradiction needs only $m>a+b+c$. The published
+  weaker different bound would suffice as well.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27277-f90d-70fe-b9d2-453709d3264d
+:ADDED: [2026-12-13 Sun 19:53]
+:END:
+
+The possible lost exponent under nonflat specialization
+is resolved by testing in coinvariants. The inference from
+residual separation to base change of invariants fails even
+in rank one. Exact vanishing over ramified coefficients
+uses all additive characters. The next independent proof
+obligation is the product geometry just listed.
+
+Partial primary reads on 2026-12-13. [[https://arxiv.org/abs/1511.08268v2][Liu v2]], SHA-256
+1fa785a5836280044133bc015982102503194d25219908ddab270c31eada2436,
+extract 665–735, 732–980, 1196–1272, 1341–1379,
+1570–1618, 1656–1688. [[https://arxiv.org/abs/1912.11942v3][LTXZZ rank-zero v3]], hash in
+[[file:integral.org][integral.org]], extracts 693–735, 840–942, 1057–1089,
+12074–12116, 12147–12225, 14653–14788, 14809–14936,
+14988–15025. [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], same hash reference,
+378–428. Peng v1 633–697, hash in [[file:split-test.org][split-test.org]].
+[[https://arxiv.org/abs/1309.7620v5][Nekovář–Nizioł v5]] 7730–7864, 7880–7896 and prior
+published check in adjunction.org. Bloch–Kato dimension
+formula imported as in §6c, no fresh source audit.

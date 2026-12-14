@@ -1,0 +1,173 @@
+#+title: Two passages for directed review · sym5-fano-selmer
+#+date: 2026-12-13
+
+Private replacement arguments for §6c, also intended for the
+second fibre. The two cases have coefficient primes ℓ=29,89
+respectively. O is the valuation ring of a finite extension
+of the coefficient field, ϖ a uniformizer and $A_m=O/\varpi^m$.
+At the moving place w away from ℓ let Φ be arithmetic
+Frobenius. Write $M=A\otimes_O B$ for the localized nearby
+cohomology, where A and B come from the even and odd factors
+in degrees five and six respectively, each twisted by three.
+All Hecke ideals below act away from w and commute with Galois.
+
+* Passage 1 · Detect the boundary before taking invariants
+:PROPERTIES:
+:ID: org:01a27277-0099-7537-9b94-72e0b82118e3
+:ADDED: [2026-12-13 Sun 19:52]
+:END:
+
+Let $J=(\mathfrak n_0,\mathfrak n_1,\varpi^m)$ be the joint
+eigenideal. Put $D(M)=H^1(I_w,M)$. Thus
+$H^1_s(F_w,M)=D(M)^\Phi$. For tame unipotent inertia,
+$D(M)=(M/(\tau-1)M)(-1)$, with τ a generator of the
+pro-ℓ tame quotient. More generally first take invariants
+of its prime-to-ℓ kernel. Averaging there and right exactness
+of coinvariants give
+\[
+ D(M/JM)=D(M)/JD(M).
+\]
+In particular this computation retains torsion. We will
+not interchange Frobenius invariants with reduction.
+
+Assume Liu's localized conditions N1 and N2, the required
+comparison with compact supports, and compatibility of the
+nearby-cycle and incidence maps with the two Hecke actions.
+Here N1 is degeneration at the second page for the product
+blow-up. N2 excludes trivial Frobenius subquotients in the
+twisted degree-eleven row outside column one. Write W for
+\[
+ E_2^{1,10}(-1)/\widetilde\mu E_2^{-1,12}.
+\]
+It is the exceptional graded quotient in the filtration of
+D(M). Every other quotient has invertible $\Phi-1$. Thus
+the two identifications of Liu (2.8) and (2.9) give
+\[
+ D(M)^\Phi\simeq W^\Phi,\qquad
+ D(M)_\Phi\simeq W_\Phi .
+\]
+They commute with the natural maps from invariants to
+coinvariants. Indeed use the same inclusion and projection
+of filtered submodules on both sides. Submodules discarded
+in these maps have neither invariants nor coinvariants.
+The vertical maps themselves need not be isomorphisms.
+
+In the notation of Liu (2.11), before taking Frobenius
+invariants the geometric sequence is right exact
+\[
+ B_6(Q,O)^0 \xrightarrow{\delta_{1!}\delta_0^*}
+ B^6(Q,O)^0 \longrightarrow W\longrightarrow0 .
+\]
+Here the B symbols denote strata groups of the blow-up Q,
+not the odd lattice. The incidence map ∇ on geometric degree
+twelve factors through Frobenius coinvariants by LTXZZ
+Remark 5.11.8. Compose with the integral left Hecke
+eigenfunctional λ of the definite period, reduced modulo
+$\varpi^m$. Use the geometric calculation of LTXZZ 7.2.8(1),
+parts (1a)–(1d). It must kill the image of the displayed
+geometric arrow, not just the image on fixed vectors.
+In (1a) the even relation lands in the even eigenideal.
+The terms (1b) and (1c) vanish by the odd differential
+identity and (1d) follows from the relation between the
+exceptional summands. These are statements on the four
+product summands and two exceptional summands of geometric
+degree ten. Their validity on this localization is a separate
+input. Since degree ten surjects onto the source in (2.11),
+$\lambda\nabla$ then induces a functional $W_\Phi\to A_m$
+annihilating J.
+
+Now Liu 2.16(1) and 2.18 identify the boundary of the
+localized Abel–Jacobi class with the image of the
+specialization in $W^\Phi$. The composite
+\[
+ D(M)^\Phi\longrightarrow D(M)_\Phi
+       \simeq W_\Phi\longrightarrow A_m
+\]
+on that boundary therefore equals $\lambda\nabla$ on
+the special class. By the diagonal incidence evaluation
+this is a unit times the fixed period, of valuation a.
+The composite factors through $D(M)/JD(M)$, and the
+reduced boundary lies in its Φ-invariants by naturality.
+Its exponent there is at least $m-a$. This proves the
+required one-sided bound. Neither injectivity on the
+whole potential cokernel nor Liu's N3 is used in this
+deduction. Subsequent projection to the trivial odd
+summand and the final even coordinate are separate steps.
+
+* Passage 2 · The finite condition at the coefficient prime
+:PROPERTIES:
+:ID: org:01a27277-0099-7537-9b94-72df1d892a8b
+:ADDED: [2026-12-13 Sun 19:52]
+:END:
+
+Fix a place v above ℓ. First apply the integral odd
+coordinate to the localized Abel–Jacobi class. The
+result has coefficients in the free even lattice H in
+degree five with twist three. The coordinate can depend
+on m. It must be defined on the integral odd lattice
+before reducing the even coefficients.
+
+At this fixed level use the finite-dimensional commutative
+rational algebra of away Hecke correspondences acting on
+the direct sum of Betti cohomology in degrees eleven and
+twelve. Take the sum e of the rational Artin-factor
+idempotents whose factors have zero degree-twelve module.
+It kills degree twelve and acts as identity on the selected
+ℓ-adic degree-eleven localization. Indeed by concentration
+the degree-twelve localization vanishes. If a rational
+local factor had nonzero degree-twelve module, its
+nonzero residue-field quotient by Nakayama would remain
+nonzero at every field factor after extension to the local
+coefficient field. Thus no characteristic-zero point of
+the selected localization belongs to such a factor.
+Betti–étale comparison here is compatible with the rational
+correspondences. If using normalized operators, take the
+rational double cosets before adjoining scalar factors.
+
+Lift e to a rational linear combination of algebraic
+correspondences over F. Its action on the cycle gives a
+rationally combined cycle with zero geometric cohomology
+class. No idempotence on Chow groups or injectivity of a
+cycle class map is required. Functoriality of the edge map
+recovers the original localized rational class. Apply
+Nekovář–Nizioł §5B, proof of Theorem 5.9 and Remark 5.10,
+with $r=6,i=11$. In $K_0$ use the structure sheaves of
+the codimension-six cycles. The leading Chern character
+is the cycle class, and the sixth Chern class differs by
+$-5!$. The rational extension is de Rham, as is its
+projection to H.
+
+Assume the even packet realization at hyperspecial level.
+The weight-zero regular algebraic cuspidal constituents
+have crystalline realizations at v by LTXZZ deformation
+Proposition 2.3.3(2b). After twist three the Hodge–Tate
+interval is $[-3,2]$. Purity of weight −1 implies that
+crystalline Frobenius on the dual twist has no fixed vector.
+Thus $H^1_g=H^1_f$ by the Bloch–Kato dimension formulas.
+Over the unramified completion, LTXZZ rank-zero Lemma 2.2.6
+puts the integral local extension in the crystalline
+condition. This is a local assertion. The class need not
+be globally finite at the moving place.
+
+For any equivariant coefficient map $H\to T_m^D$ push out
+the extension of $\mathbf Z_\ell$ by H. Modulo every power
+of ℓ the new middle term is a quotient of the direct sum
+of the old middle term and the target, both reduced modulo
+that power. These finite modules are quotients of stable
+lattices in crystalline representations in the same interval.
+Finite sums and quotients preserve this description by taking
+inverse images of lattices. Definitions 2.2.4–5 therefore
+give the required finite condition, even for a nonsurjective
+coordinate that does not lift in characteristic zero.
+
+In fact the local cup with the finite class in $T_m$ vanishes.
+For each additive character $u:A_m\to\mathbf Q_\ell/\mathbf Z_\ell$
+push $T_m^D=\operatorname{Hom}_{A_m}(T_m,A_m)(1)$ to
+the ordinary Pontryagin dual twist by postcomposition with u.
+This preserves the finite condition by the same pushout
+argument. The dual interval is again $[-3,2]$. Apply LTXZZ
+Lemma 2.2.7 over $\mathbf Z_\ell$, whose different is the
+unit ideal. Its width bound holds since $5\le(\ell-2)/2$.
+Naturality of the local invariant gives zero after every u.
+The additive characters separate $A_m$, proving exact
+vanishing even for ramified O.
