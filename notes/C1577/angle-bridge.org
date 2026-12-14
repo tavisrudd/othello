@@ -1,0 +1,330 @@
+#+title: C1577 · ame_lu · Spectral width and leakage from one compressed spectral measure
+#+date: 2026-12-14
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a275e5-1ebe-73b1-be69-414933a1815d
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+Private directed derivation, pending independent review. Of one
+external source discussed, zero were read at full text. Use H below
+for the existing theorem, including its exact odd-distance term.
+The three estimates here share an operator-valued probability measure.
+The width estimate tests distinct logical phases. Two path estimates
+test physical departure from a scalar product even when the logical
+action returns to the same ray. The width estimate alone cannot do
+that.
+
+- H. Koki Ehara and Junichi Haruna, Structure theorem and angle bound
+  for transversal gates of quantum codes. Read depth: partial.
+  Preprint arXiv:2612.16341v1, 10 Dec 2026, https://arxiv.org/pdf/2612.16341v1,
+  shared litcache PDF via pdftotext. Setup opening, detectability
+  and distance definition at Eq. (10), Corollary 1 statement and
+  following discussion, total rotation angle through Theorem 3 and
+  proof Eqs. (12)–(15), consequences through Eq. (16), opening
+  tightness discussion. Cache arXiv:2612.16341 SHA-256
+  9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af.
+  No reliance on an unexamined proof of their sharp examples.
+- Internal, notes/C1575/2026-12-14-barrier.org at efa0edb0e,
+  read depth: full text via local Git. Use the centered balanced-cut
+  argument and endpoint estimate there.
+- The private comparisons are P1–P2 in notes/C1577/path-audit.org
+  at 63a359309, read depth: full text as author. No additional
+  external search or priority verdict here.
+
+* A common measure
+:PROPERTIES:
+:ID: org:01a275e5-1ebe-73b1-be69-4148f1ef812f
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+Let V be an isometry from a K-dimensional code input to a finite
+tensor product of dimensions \(q_j\), P its range projector and U
+a product unitary. In a product eigenbasis indexed by x put
+\[
+ E_x=V^\dagger|x\rangle\langle x|V,\quad
+ C(f)=\sum_x f(x)E_x,\quad \mu_x=K^{-1}\mathrm{tr}(E_x).
+\]
+Then \(E_x\ge0\) and \(\sum E_x=I\). Write f for the eigenvalues
+of U. The average leakage before any recovery is
+\[
+ \ell=1-K^{-1}\|C(f)\|_F^2
+     =\tfrac12\sum_{x,y}p_{xy}|f(x)-f(y)|^2,\qquad
+ p_{xy}=K^{-1}\mathrm{tr}(E_x E_y).
+\]
+The weights p are nonnegative, symmetric and have both marginals μ.
+Expanding the square proves the identity. In particular every
+detectable real test h, meaning \(C(h)=\mathbb E_\mu h\,I\), satisfies
+\[
+ \mathbb E_p h(x)g(y)=\mathbb E_\mu h\,\mathbb E_\mu g
+\]
+for arbitrary g. Compression also contracts normalized second
+moments, \(K^{-1}\|C(h)\|_F^2\le\mathbb E_\mu |h|^2\), by inserting
+\(P\le I\). These formulas require no AME assumption.
+
+* A. Quantitative angle bound with H as the zero-leakage case
+:PROPERTIES:
+:ID: org:01a275e5-1ebe-73b1-be69-414778b62af4
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+Measure angles in turns. Independently rephase the factors so that
+the lifted single-site angles lie in \([0,w_j]\), where \(w_j\)
+is the width of a shortest containing arc. Put
+\(S(x)=\sum_j\theta_j(x_j)\), \(L=\sum_jw_j\) and
+\(f(x)=\exp(2\pi iS(x))\). Rephase logical phases accordingly.
+Let d be the diagonal distance in this basis, i.e. the least support
+size of an undetectable diagonal operator. Assume K≥2. Such an
+operator exists because a nonzero \(E_x\) has rank one. For every
+polynomial h of degree less than d, \(h(S)\) is detectable by
+expansion into terms supported on fewer than d sites.
+
+Take any unitary completion W in \(C(f)=W|C(f)|\).
+Pick two orthogonal normalized eigenvectors of W with different
+phases \(\alpha_1,\alpha_2\), and set
+\[
+ \delta=\mathrm{dist}(\alpha_1-\alpha_2,\mathbf Z)\in(0,1/2],
+ \qquad B=\lfloor d/2\rfloor+(d\bmod2)\delta .
+\]
+Whenever \(L<B\), for every \(0<\eta<\min(\delta,B-L)/2\),
+\[
+ \ell\ge\frac{2(1-\cos(2\pi\eta))}{K(1+M)},\qquad
+ M=\max\{1,L/(\delta/2-\eta)\}^{d-1}.                 \tag{A}
+\]
+A sum of the right sides is valid for disjoint pairs from one
+orthonormal eigenbasis. The phases need not vary continuously.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a275e5-1ebe-73b1-be69-41463839a5cb
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+The two eigenvectors give probability laws
+\(\nu_i(x)=\langle i|E_x|i\rangle\) with matching S moments through
+degree d−1. Let \(b_i\) be the mass outside the union of the closed
+η-bands about \(\alpha_i+\mathbf Z\). Since W acts on the left of
+the polar decomposition,
+\[
+ \langle i|\,(I-|C(f)|)\,|i\rangle
+ =\mathbb E_{\nu_i}[1-\cos(2\pi(S-\alpha_i))]
+ \ge b_i(1-\cos(2\pi\eta)).
+\]
+The trace of \(I-|C(f)|^2\) dominates the sum of any such diagonal
+terms because \(|C(f)|\le I\).
+
+Count all centers of both colors in \([-\eta,L+\eta]\), including
+any whose band merely touches an endpoint. Take consecutive centers
+\(t_0<\cdots<t_d\) if there are at least d+1. Every three have
+two of the same color, so \(t_{i+2}-t_i\ge1\), and each adjacent
+gap is at least δ. Therefore \(t_d-t_0\ge B\), impossible in an
+interval of length \(L+2\eta<B\). This is H's counting argument
+on the enlarged interval, retaining partial bands at both ends.
+
+If a color is absent then \(b_1+b_2\ge1\). Otherwise place a root
+at the midpoint of every adjacent change of color. These roots all
+lie inside \([0,L]\), since each gap exceeds 2η. Choose the sign
+of the product of the corresponding linear factors so it is positive
+on color one, and divide each factor by \(\delta/2-\eta\).
+The resulting polynomial h has degree at most d−1, modulus at most M
+on \([0,L]\), and values at least 1 on the first color and at most
+−1 on the second. Indeed, any point in a retained band lies at
+distance at least \(\delta/2-\eta\) from each root. The equal moments
+now give
+\[
+ 0=\mathbb E_{\nu_1}h(S)-\mathbb E_{\nu_2}h(S)
+   \ge 2-(1+M)(b_1+b_2).
+\]
+This proves (A), including the absent-color case.
+
+** Exact recovery and refinement
+:PROPERTIES:
+:ID: org:01a275e5-1ebd-731b-85cb-78e719e941c6
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+If U preserves the code then \(C(f)\) is unitary, W equals that
+compression and \(\ell=0\). Thus \(L\ge B\) for every nonzero logical
+phase difference. In H's notation our d is \(d_{\rm diag}\), our δ
+is their \(\|\delta\|\), and L is their \(W(\theta)\). The even
+case gives d/2, the odd case \((d-1)/2+\delta\), exactly H Theorem 3,
+Eq. (13). The bound is nondecreasing in d, so the ordinary distance
+also works after local diagonalization in any product eigenbasis.
+The derivation does not address H's lattice structure theorem.
+
+For fixed spectra one can replace the explicit certificate by a
+finite linear program. Put \(g_i(x)=1-\cos(2\pi(S(x)-\alpha_i))\).
+For any real linear subspace D of detectable real tests,
+\[
+ K\ell\ \ge\
+ \sup_{h\in D}\left[\min_x(g_1(x)-h(x))+\min_y(g_2(y)+h(y))\right].
+\]
+This follows immediately by integrating against the two laws.
+By finite linear programming duality the supremum equals the minimum
+of \(\mathbb E_{\lambda_1}g_1+\mathbb E_{\lambda_2}g_2\) over
+probability laws agreeing on D. The feasible set contains the actual
+pair and is compact. This is exact for the relaxed optimization.
+It need not equal physical leakage. Taking D to include all functions
+supported on fewer than d sites retains more information than moments
+of S alone. Formula (A) is obtained from the separating polynomial
+scaled by \((1-\cos(2\pi\eta))/(1+M)\), with its sign reversed
+for the displayed dual convention. If one color is absent, a constant
+test suffices.
+
+* B. Paths from low-order product marginals
+:PROPERTIES:
+:ID: org:01a275e5-1ebd-731b-85cb-78e600cf4553
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+Assume all one-site operators are detectable. Suppose also that every
+marginal of \(P/K\) on at most four physical sites equals the product
+of its one-site marginals, which have full rank. Then each continuous
+product path between exact endpoints distinct as physical operators
+up to phase has average leakage at least \(1/12\) somewhere. If
+all two-site operators are detectable, the bound is \(1/6\).
+There is no reference to an additive code or to equal local dimensions.
+
+Translate by the inverse starting gate. This leaves leakage unchanged
+because the starting gate commutes with P. Now measure angles in
+radians. For each local unitary choose an overall phase minimizing the
+mean squared principal angle in its local marginal. The resulting
+angle \(\theta_j\) is mean zero and \(|\theta_j|\le\pi\). Indeed,
+a minimizing cut never meets a positive-weight eigenangle at π:
+the derivative of squared circular distance jumps downward there,
+incompatible with a local minimum. Elsewhere differentiation yields
+mean zero. The minimum \(v_j=\mathbb E_\mu\theta_j^2\) is continuous
+as a minimum over the compact phase circle of a continuous function
+of the local unitary and phase, by continuous functional calculus.
+It depends only on the local projective factor. These projective
+factors vary continuously even if no phases were specified, since
+the product of the projective groups maps continuously and injectively
+from a compact space into the projective group of the tensor product.
+
+Set \(s=\sum_jv_j,\ X=\sum_j\theta_j(x_j),\
+Y=\sum_j\theta_j(y_j)\). The product marginals give independence
+of up to four distinct local angles under μ. By the coupling above,
+\(C(X)=0\) and hence
+\[
+ \mathbb E_p(X-Y)^2=2s,\qquad
+ \mathbb E_p X^3Y=\mathbb E_p XY^3=0,\qquad
+ \mathbb E_p X^4
+ =\sum_j\mathbb E_\mu\theta_j^4+6\sum_{i<j}v_iv_j
+ \le\pi^2s+3s^2 .
+\]
+Also \(\mathbb E_p X^2Y^2=K^{-1}\|C(X^2)\|_F^2\).
+The one-site squares compress to \(sI\) in sum. The remaining
+\(R=2\sum_{i<j}\theta_i\theta_j\) has mean zero, and
+\(K^{-1}\|C(R)\|_F^2\le\mathbb E_\mu R^2
+=4\sum_{i<j}v_iv_j\le2s^2\).
+Thus \(\mathbb E_p X^2Y^2\le3s^2\), improving to \(s^2\) when
+two-site operators are detectable. Consequently
+\[
+ \mathbb E_p(X-Y)^4\le2\pi^2s+c s^2,\qquad
+ c=24\quad\text{or}\quad12
+\]
+respectively.
+
+For every real t,
+\[
+ 1-\cos t\ge4t^2/\pi^2-2t^4/\pi^4 .
+\]
+Equivalently \(|\cos(t/2)|\le|1-t^2/\pi^2|\). For
+\(0\le t\le\pi\), concavity gives
+\(\sin(t/4)\ge t/(\pi\sqrt2)\). For \(t\ge\pi\), use
+\(|\cos(t/2)|\le(t-\pi)/2\le t^2/\pi^2-1\), then symmetry.
+We obtain
+\[
+ \ell=\mathbb E_p[1-\cos(X-Y)]
+ \ge 4s/\pi^2-2c s^2/\pi^4.                       \tag{B}
+\]
+At the exact endpoint, full rank and physical distinctness give
+\(s>0\), so \(s\ge 2\pi^2/c\). The path starts at zero and crosses
+\(s=\pi^2/c\). The displayed bound there is \(2/c\), as claimed.
+
+** A variant needing only pairs
+:PROPERTIES:
+:ID: org:01a275e5-1ebd-731b-85cb-78e5dbb3bc80
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+When only physical pairs are maximally mixed and one-site operators
+are detectable, use the lifts in turns from A. For \(0<L<1\),
+concavity of sine gives
+\[
+ \ell\ge 4\left(\frac{\sin(\pi L)}{L}\right)^2
+                 \mathrm{Var}_\mu(S)
+ \ge\frac{2\sin^2(\pi L)}{\sum_j q_j}.
+\]
+Indeed \(C(S)\) is scalar and the two lifted extreme angles at a
+nonconstant site contribute at least \(w_j^2/(2q_j)\) to local
+variance. Pairwise independence and Cauchy–Schwarz finish the bound.
+Widths vary continuously, since the shortest containing arc length
+is twice the least enclosing circular radius, a continuous function
+of the spectrum. A nonscalar exact endpoint therefore requires
+\(L\ge1\), so a path crosses \(L=1/2\).
+
+* C. AME and the centered polynomial
+:PROPERTIES:
+:ID: org:01a275e5-1ebd-731b-85cb-78e4ce982a86
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+For an AME Choi state with \(2m\) parties including the reference,
+\(K=q,\ N=2m-1\). In the same spectral representation set
+\(u_j(x_j)\) equal to the physical eigenvalues and
+\(D_j(z)=c_j+z(u_j-c_j)\), \(c_j=\mathbb E_\mu u_j\).
+For a normalized Hilbert–Schmidt test R on the logical space let
+\(R(z)=r_0 I+z(R-r_0I)\), \(r_0=\mathrm{tr}(R)/q\). Then
+\[
+ F(z)=q^{-1}\mathrm{tr}\Big(R(z) C(\prod_j D_j(z))\Big).
+\]
+The supremum of \(|F(1)|\) over such R is \(\sqrt{1-\ell}\).
+This is exactly the C1575 polynomial after transposing its reference
+test. Physical products of at most m centered factors have mean zero.
+Products of fewer than m physical factors compress to a scalar, by
+maximal mixing also with the reference. Thus \(F(z)-F(0)\) vanishes
+through degree m. This is the same low-support detectability as in
+A, with the scalar moments fixed as well. The extra input for C1575
+is that each balanced half has an exactly known second moment.
+
+For clarity, adjoining the reference as site zero, put
+\(p_i=1-|c_i|^2\) with \(c_0=r_0\).
+On \(|z|=r>1\), for a balanced cut A,B write
+\(P_A=\prod_{i\in A}(1-p_i+r^2p_i)\),
+\(b_A=\prod_{i\in A}(1-p_i)\), similarly for B.
+Center each half by its scalar product of means. Cauchy–Schwarz on
+the state and then on the two real square-root coordinates gives
+\[
+ |F(z)-F(0)|\le\sqrt{(P_A-b_A)(P_B-b_B)}
+ \le\sqrt{P_AP_B}-|F(0)|.
+\]
+Apply maximum modulus after dividing by \(z^{m+1}\). This recovers
+C1575 Eq. (1) and hence its optimized survival estimate Eq. (2).
+The exact endpoint separation and the radius choices there give
+\(\ell\ge\max\{1/4,1-(55/24)(16/25)^m\}\) somewhere on the path.
+Use C1575 for those steps. This argument retains its stronger AME
+hypotheses. Neither arbitrary-code estimate (A) nor the four-site
+estimate (B) alone implies this exponential conclusion.
+
+* Mystery ledger · tt and ej2
+:PROPERTIES:
+:ID: org:01a275e5-1ebd-731b-85cb-78e3fe380624
+:ADDED: [2026-12-14 Mon 11:51]
+:END:
+
+1. H's phase shifts, parity and boundary bands are accounted for.
+   The uncertainty about extending the argument to singular
+   compressions is resolved by allowing any completed polar factor.
+   The bound weakens at coincident phases. It imposes no obstruction
+   there, as it should.
+2. The physical endpoint issue survives even when the logical spectrum
+   collapses to one phase. Estimate (B) handles this with only four
+   marginal orders. The pair-only variant trades the uniform constant
+   for a dimension-dependent one.
+3. Independent checks remain necessary for A and B. There is no
+   claim of optimal constants or of an attainable minimizer for the
+   physical problem. The exact finite linear program applies only to
+   the relaxation. A useful check would compare its certificates with
+   actual leakage near equality in the exact angle theorem.
