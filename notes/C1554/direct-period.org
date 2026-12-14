@@ -3,8 +3,8 @@
 
 Private replacement for the two uses of Peng 4.4.1 and the
 global reversal assertion in =sym5-fano-selmer= v0.7.0 §6.6
-(=b92da2b90=). The local Bessel and theta calculations of
-§6.6 are inputs. This argument does not require irreducibility
+(=b92da2b90=). For the local map at 13 use [[file:period-inputs.org][the direct Fourier–Jacobi test]]
+or the local Bessel and theta calculations of §6.6. This argument does not require irreducibility
 of either global theta image, any assertion of first occurrence,
 or a global theorem reversing a theta lift. Its output is the
 pair of definite representations and a period at the fixed
@@ -110,7 +110,7 @@ polarization \(L\). By the local tests in §6.6 the tensor
 product of the prescribed compact types. These are \(D_J\)
 at both \(q_i\), the inflated \(D_t^\vee\) at \(t\), and
 the trivial hyperspecial type at \(v\). Take a preimage of
-a nonzero vector under the preceding surjection tensored
+a nonzero vector of this exact product type under the surjection tensored
 with the identity. Apply the isotypic projector for the
 product of the four compact groups. Averaging is exact over
 \(\mathbf C\), so the projected preimage is still nonzero.
@@ -124,33 +124,31 @@ The two vacuum choices were imposed separately. A projector
 onto the joint real compact character alone would not specify
 the two Schwartz factors.
 
-Choose a finite adele \(x^S\in G(\mathbf A^{S})\) and an
-outside line function \(d\in\mathcal S(L(\mathbf A^S))\).
-The two families of functionals
+Since the \(r_i\) are actual functions, choose \(g_0\)
+with \(\sum_i r_i(g_0)y_i\ne0\), for instance by expanding in
+a basis of the span of the \(y_i\). Thus
 \[
-       r\mapsto r(1_S,x^S),\qquad
-       y\mapsto\sum_{\xi\in L(F^+)}y(\xi_S)d(\xi^S)
+ y=\omega_{\langle1\rangle}(g_{0,S})\sum_i r_i(g_0)y_i
 \]
-span the duals of the respective finite spans. For the first,
-a function vanishing on every such point vanishes also on
-all rational left translates. These are dense by weak
-approximation on the rational Cayley chart of \(G\), whose
-complement has empty interior at every place in \(S\).
-For the second choose a rational \(\xi_0\) with nonzero
-value of \(y\) at its \(S\)-coordinates. Cut down outside
-\(S\) to compact integral cosets through \(\xi_0\), shrinking
-one finite coset to the point. The finite supports, including
-those of \(y\), bound denominators in one fractional lattice.
-The real Schwartz estimates give an absolutely summable
-majorant on that lattice. Only \(\xi_0\) survives in the limit.
-Thus one independent pair of outside choices detects \(b\).
+is a nonzero Schwartz function. Choose a rational \(\xi_0\)
+with \(y((\xi_0)_S)\ne0\) by weak approximation on \(L\).
+For an outside test \(d'\) take unnormalized indicators of
+compact integral cosets through \(\xi_0\), shrinking one finite
+coset to the point. The finite supports, including those of
+\(y\), bound denominators in one fractional lattice. Real
+Schwartz estimates give a summable majorant on that lattice.
+Only \(\xi_0\) survives in the limit, so one \(d'\) makes
+\(\sum_{\xi\in L(F^+)} y(\xi_S)d'(\xi^S)\ne0\).
+Use the outside data \(d=\omega_{\langle1\rangle}(g_0^S)^{-1}d'\).
+The action at \(g_{0,S}\) was for evaluation only. The
+Schwartz inputs in \(b\) still have the original real vacua.
 
 The resulting function
 \[
-          F_b(g)=\sum_i r_i(g x^S)
+          F_b(g)=\sum_i r_i(g)
                          \Theta_{\langle1\rangle}(g; y_i\otimes d)
 \]
-is nonzero already at the identity. The construction intertwines
+is nonzero at \(g_0\). The construction intertwines
 the diagonal \(G_{S_f}\)-action. It therefore retains the four
 types. In particular the nonzero image of the \(J\)-type at
 \(q_1\) generates copies of the irreducible compact induction
@@ -158,7 +156,8 @@ types. In particular the nonzero image of the \(J\)-type at
 proper parabolic remains proper locally. Its constant term at
 the identity is invariant under the local unipotent radical by
 right translation in the unipotent integral. Evaluation elsewhere
-uses translates. The \(q_1\)-span of this type and all its
+uses translates. Translations away from \(q_1\) commute with
+the \(q_1\)-action. The \(q_1\)-span of this type and all its
 translates have zero such coinvariants.
 
 The products have moderate growth with derivatives by the theta
@@ -188,8 +187,10 @@ the separate compact calculation of §6.6.
 :ADDED: [2026-12-14 Mon 08:18]
 :END:
 
-After selecting a nonzero summand against \(w\in\tau\), absorb
-\(x^S\) into the finite six-space Schwartz data. Retain a term
+Take \(w=P_\tau F_b\ne0\). Its pairing with the sum is
+\(\|w\|^2\), so some expanded term pairs nontrivially.
+Only the sum had to be cuspidal. Each separate pairing with
+\(w\) converges by moderate growth and cuspidal decay. Retain a term
 with reverse input \(a\in A\) and line data \(\varphi_1\).
 The kernel identity for \(h\in H_6\) is
 \[
@@ -263,7 +264,51 @@ part of the output.
 The apparent need to recover a whole cuspidal representation
 from a reverse theta lift comes from prescribing finitely many
 types. The pairing gives a quotient onto exactly those local
-factors. Independent evaluation away from them and a single
+factors. Evaluation at one point and a single
 supercuspidal place supply the rest. This settles the reversal
 issue for this construction. It makes no claim about which other
 automorphic constituents occur in a reverse lift.
+
+* Scope of the replacement and the adversarial check
+:PROPERTIES:
+:ID: org:01a27527-7799-7161-87dc-2fa24336d5e9
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+For a future revision replace the two appeals to Peng 4.4.1
+and the global reversal part of the spherical globalization
+lemma together. A precise output for this argument is as follows.
+
+There are a cuspidal \(\sigma_1\) on \(U(W)\) with the specified
+dual members at \(q_i\), supercuspidal type at \(t\), spherical
+component at \(v\) and specified conjugate lowest real types,
+and irreducible definite representations \(\pi_0,\pi_1\) with a
+nonzero diagonal period. Here \(\overline{\pi_0}\) and \(\pi_1\)
+are selected projections of lifts of \(\sigma_0\) and
+\(\overline{\sigma_1}\), respectively. The remaining arguments
+of §6.6 identify the two transfers and give a nonzero period
+on compatible spherical vectors above 29.
+
+This does not assert a global Fourier–Jacobi period between
+\(\sigma_1\) and the original embedded \(\sigma_0\). At
+multiplicity greater than one, projecting onto a copy need
+not put that copy inside the original subspace. Even the
+diagonal in \(U\oplus U\) projects onto the first factor
+without containing it. The definite period, local types and
+transfer identities are the data used in §§6.7–6.8. Retain
+the original global input if the extra assertion is desired.
+
+[[file:period-directed.md][Isolated Astra xhigh report]] on =8b1947356=, directed check
+of the replacement, conditional on the initial nonzero pairing
+and local and classification results. The reader verified both
+projection arguments and identified the change in output above.
+After the report, evaluation at \(g_0\) replaced the group weak
+approximation step. The compact projector now explicitly lifts
+a vector of the prescribed product type. The choice of \(w\)
+also separates cuspidality of the sum from termwise integration.
+The reader did not referee the separate
+[[file:period-inputs.org][unfolding and Fourier–Jacobi alternative]].
+
+| Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
+|------+-------------------------+----------------+--------------------|
+| [[file:period-directed.md][period-directed]] | =c24860ff18422c5742ad713e8af129ac7d15c347bbb5fa3714c277061309fe98= | =0542b569aabfe7a58c4738c6721a5d510c8d6e69b2f2f4732750d956f9ff1f1b= | =be7e137e89a661e2c1eea204c930845d8dd7e405b7b3ae077a07e00f89a09bd5= |

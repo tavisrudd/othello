@@ -104,19 +104,17 @@ theorem in a preprint does not certify its proof.
    a nonzero definite period with the correct almost-cuspidal
    transfer. The analytic inputs are not a theorem that this
    period is nonzero for a preselected target. Use the local
-   compact types, theta and Bessel identities, unfolding,
-   continuation, spherical calculation, Siegel–Weil and global
-   period steps of [[file:auxiliary.org][the auxiliary audit]] and [[file:yamana.org][the doubling audit]].
-   In particular GQT §§11.5–6 concern holomorphic sections.
-   Check their range with the auxiliary \(m=8,n=6\), Witt index
-   zero and trivial auxiliary character. The actual equal-rank
-   value at \(m=6\) uses the separate convergent argument.
-   Importing a formula from one range unchanged into the other,
-   or assuming nonvanishing of the desired theta lift at the
-   outset, would leave a gap. Real conjugation conventions,
-   evaluation under continuation and the fixed hyperspecial
-   vector are proofs to check in the paper. They are credible
-   specialist questions and remain an independent risk.
+   compact types, local theta correspondence, unramified spherical
+   calculation, Siegel–Weil and the analytic inputs in
+   [[file:period-inputs.org][the direct period checks]]. The new proof unfolds at the actual
+   dimension and uses Bernstein–Lapid for uniform growth. It
+   uses the tempered local Fourier–Jacobi theorem directly, or
+   the earlier local Bessel calculation. The
+   [[file:direct-period.org][two projections]] avoid assuming global theta irreducibility
+   and reversal. They give the required definite period, with
+   no assertion about the extra global Fourier–Jacobi period
+   in the printed lemma. Keep [[file:auxiliary.org][the auxiliary audit]] and
+   [[file:yamana.org][the original doubling audit]] for the older argument.
 
 ** Cohomology, §6.7
 :PROPERTIES:
@@ -258,15 +256,11 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Audit the definite period at the actual levels, beginning
-   with the real and rational normalizations of the doubling
-   calculation. A nonzero value somewhere in a tower is not
-   enough without the fixed vector and nonzero diagonal test.
-2. Match the pure-inner packet labels, split Satake twist and
+1. Match the pure-inner packet labels, split Satake twist and
    definite rank-six local transfer in one convention. Keep
    the special-maximal support calculation separate from
    generic global transfer.
-3. Check the reconstruction on all raised rank-six contributors
+2. Check the reconstruction on all raised rank-six contributors
    and the exact rank-seven ones. Freeze the list of accepted
    classification and cohomology sources only after that check.
    A specialist should see the [[file:one-factor-review.org][precise local questions]] and the
@@ -278,10 +272,10 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-Directed checks by Sol, Terra and the parent, with two isolated
-read-only Astra xhigh checks. Neither model review was a
-referee report on the full paper or an independent proof of
-the imported classification. The [[file:one-factor-review.org][first review]] granted the
+Directed checks by Sol, Terra and the parent, with isolated
+read-only Astra xhigh checks. These are local model reviews.
+They do not referee the full paper or prove the imported
+classification. The [[file:one-factor-review.org][first review]] granted the
 packet, period and even matrix steps. The second tested the
 fixed-lift argument at =3011bdd6b=. It required a clarification
 in the prime-to-\(p\) quasi-isogeny category, now made using

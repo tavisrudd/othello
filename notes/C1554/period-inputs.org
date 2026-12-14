@@ -1,0 +1,341 @@
+#+title: Equal-rank unfolding and the local inputs to the finite-type argument
+#+date: 2026-12-14
+
+Private audit for =sym5-fano-selmer= v0.7.0 §6.6.
+Use with [[file:direct-period.org][the finite-type construction]]. The two points where a
+stronger theorem might slip in are evaluation of the global
+pairing by continuation and selection of a local member at 13.
+Both can be treated directly.
+
+* Unfold in dimension six
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f826a36fbc5
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+Use the notation of [[file:yamana.org][the doubling calculation]] with \(G=U(W)\),
+\(G^\square=U(W\oplus -W)\) and \(P\) the stabilizer of the
+diagonal six-plane. The section transforms on the Levi by
+\(|\det|_F^{s+3}\). We can avoid introducing an auxiliary
+eight-space and avoid any use of an inner product theorem
+outside its range.
+
+For \(\Re s\) sufficiently large, the absolute series for the
+chosen standard section is majorized by a constant times the
+Eisenstein series for positive spherical data in the compact
+picture at \(\Re s\), with the same real power. Indeed the
+compact restrictions are bounded, with bound one almost
+everywhere. This positive series has moderate growth in the
+region of absolute convergence. The algebraic embedding
+\(G\times G\to G^\square\) has at most polynomial growth in
+adelic matrix heights, and the two cusp forms decay rapidly
+on Siegel sets. This proves absolute convergence of the
+integration of the sum. Use compact real stabilizers compatible
+with the positive complex structure on the oscillator and
+its negative on the second copy.
+
+The rational cosets correspond to maximal isotropic planes
+\(D\subset W\oplus(-W)\). Write \(E_i=D\cap W_i\), where \(W_i\)
+are the two copies. Since \(D=D^\perp\), projection on the
+\(i\)-th copy has image \(E_i^\perp\). In particular both
+intersections have the same dimension. The plane is the inverse
+image of the graph of an isometry
+\(E_1^\perp/E_1\to E_2^\perp/E_2\). Witt extension gives one
+orbit for each common dimension \(0,1,2,3\). For a positive
+dimension, the unipotent radical of the parabolic preserving
+\(E_1\) in the first group preserves the plane and acts on it
+with determinant one. It is normal in the orbit stabilizer.
+Unfolding this orbit first over the rational quotient of that
+unipotent radical gives a vanishing constant term of the first
+cusp form. Only the open orbit remains.
+
+Its stabilizer is \(\Delta G\), on which the Levi modulus is
+trivial. Write \(g_1=xg,\ g_2=x\). With the inner product
+linear in the first argument the inner integral is
+\(\int_{[G]}\overline{u(xg)}u(x)\,dx\). Factoring the invariant
+pairing on the irreducible restricted tensor product yields
+\[
+ Z(s)=c\prod_v\int_{G(F_v^+)}
+      \overline{\langle\sigma_{0,v}(g)u_v,u_v\rangle}
+                         \Phi_{v,s}((g,1))\,dg
+\]
+for \(c\ne0\) independent of \(s\). Normalize unit spherical
+vectors and hyperspecial measure one almost everywhere.
+Absolute convergence justifies exhaustion by products with
+compact groups outside finite sets. This proves the required
+unfolding for the chosen sections. Neither the vanishing of
+lower lifts nor a theorem for good local sections is needed.
+
+Use [[https://arxiv.org/abs/2402.12159v2][Li v2 §2.4, p. 6]] only at unramified places. Its
+anti-diagonal is conjugate by \((1,-1)\), preserving the
+hyperspecial subgroup at the good places and commuting with
+\((g,1)\). For the conjugate input the numerator is
+\(L^S(s+1/2,\Pi_0)\) and the denominator is
+\(\prod_{i=1}^6 L^S(2s+i,\eta^{6-i})\). At zero its first
+factor is \(L^S(1,\eta)\), finite and nonzero since the
+extension is quadratic. The higher factors are nonzero by
+absolute convergence. The omitted local numerator factors are
+regular and nonzero by temperedness. The initial hypothesis of
+central nonvanishing concerns the numerator only.
+
+* Exactly why specialization commutes with integration
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f81934edc5a
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+The assertion needed is meromorphy into a space where the period
+is continuous. Pointwise continuation alone would leave this
+step open. Use [[https://arxiv.org/pdf/1911.02342v3#page=43][Bernstein–Lapid v3, Theorem 2.3 and the corollary
+at the end of §8]], with the growth spaces in §7.1.
+Our standard section is a fixed smooth finite-level,
+compact-finite inducing automorphic form on the parabolic
+quotient times the spectral character. The normalization shifts
+the unnormalized exponent by three. In a bounded parameter
+neighbourhood the series is meromorphic in a fixed Fréchet
+space of smooth functions with one moderate growth exponent.
+
+For specificity, on a Siegel set for the double the controlling
+weight is \(\exp(R\|H_0\|)\). It is bounded by a power of
+the height in a faithful representation and its inverse.
+For an arbitrary representative the same bound follows from
+reduction theory for quotient height, or directly by taking
+rational exterior vectors for the opposite extremal weights.
+On a reduced representative with positive chamber height,
+a contracting rational extremal vector has adelic norm at
+most a constant times \(\exp(-c\|H_0\|)\) in a suitable
+representation. Translating it back gives a nonzero rational
+vector, of adelic norm bounded below by the product formula.
+The inverse matrix height of the representative thus controls
+\(\exp(c\|H_0\|)\). More explicitly, in left quotient
+coordinates \(g=nak\) use a highest weight row vector fixed
+by the positive unipotent and acted on from the right by an
+anti-dominant weight strictly negative on the positive cone.
+One may use the exterior product of the positive root spaces
+in the inverse adjoint action on rows, of weight \(-2\rho\).
+The center is anisotropic. Compact factors and the fixed
+lower chamber bound change only the constant. Polynomial
+growth under the embedding of the two factors then bounds
+the pairing by a continuous growth seminorm times a finite
+integral of the two rapidly decreasing cusp forms.
+
+By [[https://arxiv.org/abs/1207.4709v3][Gan–Qiu–Takeda v3]] Proposition 6.1 there is no pole at
+zero. Indeed continuous point evaluations detect each Laurent
+coefficient in the preceding space. The principal part is
+therefore zero there as well. Applying the continuous pairing
+termwise gives the actual integral at zero. On the Euler side
+use the identity initially on the convergence half-plane and
+continue to \(\Re s>0\), then take \(s\downarrow0\).
+
+- At every exceptional finite place, an indicator of a
+  compact open \(J\) on the graph chart extends by zero.
+  Its support is compact in that open chart, hence closed
+  in the full flag variety. With \((J,1)\) in the maximal
+  compact and \(J\) fixing the unit vector, the entire local
+  integral is \(\operatorname{vol}(J)\).
+- At either real place the two opposite oscillator structures
+  give a compatible compact on the double. The tensor of the
+  vacuum and its conjugate is the doubled vacuum and is
+  compact-finite there. By GQT §11.3 evaluation of its doubled
+  Schwartz function at zero is the oscillator pairing. After
+  applying \((g,1)\) this gives the lowest matrix coefficient.
+  The unfolded conjugate gives its absolute square, up to a
+  fixed nonzero scalar. Discrete series give integrability.
+  The exterior vector of the diagonal has fixed nonzero
+  projection on the second factor under \((g,1)^{-1}\), so
+  \(|\det a(g,1)|_{\mathbf C}\) is bounded above. This proves
+  holomorphy in the open right half-plane and continuity to
+  zero, with no assertion of absolute convergence to its left.
+
+* Extracting the first pairing
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f808c9233e5
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+Retain GQT 5.1, 5.2(ii), 6.3(ii), the functional equation and
+the convergent Siegel–Weil identity of Theorem 7.1 for the
+anisotropic target, or [[https://doi.org/10.1112/S0010437X11005379][Yamana 2011, Case 2 and Proposition 5.8(i)]].
+The local images span at \(s=0\). At almost all finite places
+there is a fixed unramified lattice preimage. Holomorphy on a
+basis of the fixed compact types and finite levels implies that
+the value depends only on the section at zero. Incoherent
+summands die by the functional equation. At least one coherent
+summand has a nonzero pairing with the original cusp forms
+and has the prescribed positive real signatures.
+
+To see the kernel identity, take a rational polarization with
+coordinates \(x,y\) on the two copies. In diagonal coordinates
+the partial transform of
+\(K(x,y)=\varphi_1(x)\overline{\varphi_2(y)}\) is, up to
+compatible rational coordinate changes,
+\[
+       \int K(t+u/2,t-u/2)\psi(\langle t,\xi\rangle)\,dt .
+\]
+At the origin this is the oscillator pairing. Summing over
+rational \(u,\xi\) and applying Poisson summation in \(\xi\)
+gives the sum over rational \(u,t\), which is the sum over
+rational \(x,y\). There is no global power of two by the
+product formula. The second oscillator is conjugate, and the
+simultaneous target action preserves the pairing. Finite
+Schwartz data are finite sums of products. Thus the coherent
+value is a nonzero scalar times a sum of pairings of ordinary
+theta lifts, one factor at a time with the fixed real vacua.
+This gives exactly the input of [[file:direct-period.org][the finite-type proof]].
+
+As a check, for the given \(\sigma_0\), at a nonsplit finite
+place the equal-rank dichotomy of Gan–Ichino Theorem 4.1(i)
+allows at most one six-space admitting a nonzero lift.
+The real places are prescribed and the split space is unique.
+Two coherent summands with nonzero pairing therefore have
+isometric local spaces everywhere, hence the same global
+isometry class by the Hermitian local-global theorem. This
+uniqueness is optional. No local target was chosen to force
+the original nonvanishing.
+
+* The local map at 13 directly
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f7f7655ce2e
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+Work at either \(q_i\), with quadratic extension \(D_1/D\).
+Use [[https://arxiv.org/abs/1409.6824v2][Gan–Ichino v2]] Theorem 1.3, §§3.1–3.3 and 5.1–5.2.
+Take the tempered parameter pair
+\[
+     \phi^\diamond=\operatorname{rec}(\sigma_{0,q_i}^\vee),
+       \qquad \phi^\heartsuit=B\otimes\mu .
+\]
+The first consists of three non-self-dual conjugate pairs by
+the unequal valuations of the elliptic roots. The second is
+irreducible and conjugate symplectic by the sign calculation in
+§6.6. Here \(\mu\) is unramified quadratic. The two splittings
+in rank six are trivial and the line character is \(\mu\),
+as in the even case of Gan–Ichino §5 with \(\chi=\mu\).
+The line is \(L_{(-1)^6}=L_1\).
+
+The first packet has trivial component group, so the only
+member is the prescribed one on the split skew space.
+The Fourier–Jacobi theorem gives a pair on a common skew space,
+which consequently must be this space. As a direct check on
+relevance, the only generator in the second component group
+has distinguished sign
+\[
+      \epsilon(1/2,\phi^\diamond\otimes B,\psi^{D_1}).
+\]
+Here choose the additive character of \(D_1\) trivial on \(D\)
+in the even recipe of §3.2, so its conjugate is its inverse.
+For a pair \(\rho,\rho^{c\vee}\) in the first factor the
+matching products with \(B\) are again conjugate dual since
+\(B^c=B^\vee\). Invariance under conjugation and the local
+functional equation give product one for their epsilon factors.
+All three pairs contribute one. This is the split label.
+
+Thus for a tempered member \(\tau_1\) of the prescribed second
+parameter we have a nonzero map
+\[
+         M:\overline{\sigma_{0,q_i}}\otimes\tau_1\to\omega ,
+\]
+where \(\omega\) is the line oscillator on \(U(W)\). Equip the
+unitary modules with inner products linear in the first variable.
+Define \(T\) by
+\[
+     \langle T(u,\varphi),v\rangle_{\tau_1}
+            =\langle\varphi,M(\bar u,v)\rangle_{\omega}.
+\]
+This gives a nonzero equivariant smooth map
+\(\sigma_{0,q_i}\otimes\omega\to\tau_1\). Indeed the right
+side as a functional of \(\bar v\) is fixed by a compact open
+fixing both inputs. Admissibility gives a smooth representing
+vector, without invoking Hilbert-space boundedness of \(M\).
+This is also the variance in Gan–Ichino §5.2.
+
+The single-block supercuspidality and compact induction
+arguments in §6.6 now give \(D_J\) as before. No reverse local
+theta lift of a Bessel member is needed. Once the output
+\(\pi_1\) is selected globally, the nonzero local Hom into
+\(\tau_1\boxtimes\pi_{1,q_i}\) identifies its parameter by
+Gan–Ichino Theorem 4.4(i). The six-block omits the character
+\(\mu\) by irreducibility. The formula gives
+\((B\otimes\mu)\mu^{-1}\oplus 1=B\oplus 1\).
+This uses a local Fourier–Jacobi theorem with its own LLC
+dependencies. No new global period conjecture is introduced.
+
+* After projection, at 29
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f7e8141e1f4
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+Avoid transferring a particular spherical vector through a
+projection of a sum. Choose a definite irreducible output with
+nonzero period first. Retain the distinct local support arguments
+for split equal rank and split unequal rank in §6.6. They
+give unramified tempered generic local representations at
+the split place above 29. For \(n=7,m=6\) and opposite Whittaker
+characters of conductor the integers, the local Rankin integral
+has determinant exponent \(s-1/2\). By
+[[https://arxiv.org/abs/1201.5506v5][Matringe v5, pp. 9 and 11, (4)]] the integrals are Laurent
+polynomial multiples of the local \(L\)-factor. All are regular
+at \(1/2\) by temperedness. The transformation rule, continued
+from the convergence region, gives an invariant functional
+there. Its value on normalized spherical vectors is the
+nonzero local factor. By [[https://annals.math.princeton.edu/2010/172-2/p14][Aizenbud–Gourevitch–Rallis–Schiffmann,
+Theorem 1]] the space of invariant forms on this pair has
+dimension at most one, using the smooth contragredient of
+the smaller representation. Freeze outside components of the
+nonzero global period on pure tensors. This local form is
+nonzero and is a scalar multiple of the preceding one. Thus
+the two spherical vectors work simultaneously. There is no
+absolute convergence assertion at \(1/2\).
+
+Fix neat levels away from 29. The two finite isotypic spaces
+are defined over a number field after splitting their Hecke
+algebras. A nonzero linear functional on their tensor product
+detects some algebraic pure tensor. Clearing denominators in
+each factor gives an integral pure test before the raising
+prime is chosen. This also supplies the separate eigenvectors
+in [[file:odd-contraction.org][the contraction argument]].
+
+* Source checks and limits
+:PROPERTIES:
+:ID: org:01a27527-7777-76c4-bab2-2f7d2bbc927e
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+These are directed readings. The new sources in the shared
+cache are Bernstein–Lapid v3, pp. 5–7, 26–27 and 43, SHA-256
+=ce6f72bbc5f63c37aa7d2b025ba0449e227e2d107026f8bd6f11264a20940837=,
+and AGRS v1, Theorem 1 on p. 1, SHA-256
+=3f197be72e37579768c85bbe87e65c5ffd5da7346c862afcb5bb546edfa9cf58=.
+The GQT, Li, Yamana, Gan–Ichino and Matringe editions and
+source hashes are in [[file:yamana.org][the doubling ledger]] and
+[[file:period-crosscheck.org][the local ledger]]. This check concerns the theorem statements
+and the deductions above. It is independent of Peng's rank-zero
+implication. The classification and local LLC inputs are still
+explicit imports. The [[file:../C1556/contact.org][pending Peng question]] covers the theta
+conventions. The exponent \((1+(-1)^d)/2\) printed on p. 36
+of v1 has the opposite parity to the restriction
+\(\chi_X|_{\mathbf A_{F^+}^\times}=\eta^{\dim X}\) for powers of
+\(\mu\). We use the latter condition from GQT §11.2 directly.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27527-7776-72fe-b3d9-e6408c5bd1a0
+:ADDED: [2026-12-14 Mon 08:24]
+:END:
+
+- The specialization of the global pairing uses a uniform
+  growth theorem. The direct unfolding works at the actual
+  dimension, with no lower-lift assumption.
+- The real coefficient is squared because the first cusp factor
+  is conjugated. Orthogonal sum and the rational partial Fourier
+  transform fix the two kernel identities.
+- The signature of the local Fourier–Jacobi pair is forced by
+  the singleton first packet. The epsilon calculation checks it.
+- Equal-rank local dichotomy also determines the global target
+  up to isometry whenever the initial pairing is nonzero.
+  No uniqueness of a global automorphic copy follows.
+- The remaining imports are the analytic and representation
+  theorems identified above and in [[file:hypotheses.org][the hypothesis register]].
+  There is no residual question here about a ramified local gcd.
