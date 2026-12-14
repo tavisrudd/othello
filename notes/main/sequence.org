@@ -8,6 +8,8 @@
 :ADDED: [2026-12-13 Sun 18:04]
 :END:
 
+First [[file:../C1569/index.org][C1569 · review the portfolio for missed connections and collaborations]] before resuming the proof.
+
 Prioritize rank-two Bloch–Kato and verification of the shared global argument.
 Prefer a proof that travels across curves to another numerical example.
 

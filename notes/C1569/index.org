@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1569
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants Terra to refresh the portfolio snapshot first, then Astra xhigh to review recent advances, public summaries and open cards and produce a brainstorm followed by an EV grading.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275aa-ec72-70e5-aaea-e3dea9dafd8d
+:ADDED: [2026-12-14 Mon 10:47]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 10:47]
+  Note: Run Terra snapshot refresh before the Astra xhigh portfolio brainstorm and EV assessment.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1569 — Portfolio-wide discovery — missed mathematical bridges, open questions and collaborators
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275aa-ec72-70e5-aaea-e3dd346654da
+:ADDED: [2026-12-14 Mon 10:47]
+:END:
+
+Start with [[file:../work-summary-results-snapshot.md][Terra’s refreshed snapshot]], [[file:../recent-advances-in-math.org][recent advances]], [[file:../../papers/summary/README.md][the portfolio]] and live open cards. Compare against [[file:../C1476/index.org][C1476]] and [[file:../C1470/index.org][C1470]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275aa-ec72-70e5-aaea-e3dcf39cf3f6
+:ADDED: [2026-12-14 Mon 10:47]
+:END:
+
+Write only the snapshot, C1569 reports and main planning links. Keep the
+Selmer proof paused. No manuscript edits, outreach or public commitments.
+
+* TODO Portfolio-wide discovery — missed mathematical bridges, open questions and collaborators
+:PROPERTIES:
+:ID: org:01a275aa-ec72-70e5-aaea-e3dbdac12b67
+:ADDED: [2026-12-14 Mon 10:47]
+:END:
+
+Terra updates the snapshot first. Then Astra xhigh writes a brainstorm
+and ranks the opportunities by expected value. For each top lead give
+the real overlap with existing work, first decisive test, failure
+condition and a collaborator with a specific mathematical question.
