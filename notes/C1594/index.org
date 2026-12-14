@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1594
+:LANE:     ame-lu
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested the agy/neon high-EV probe between C1592 and C1593. Prove a universal distance bound or separate it by a bounded-degree family.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2766b-2c6c-70dc-a669-6317ee5c133a
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 14:18]
+  Note: Ready for Tavis to pass to agy/neon in parallel.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1594 — Does distance force exponential transversal leakage for every qubit stabilizer LDPC code?
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2766b-2c6c-70dc-a669-631641445c40
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+Parallel probe for [[file:../C1592/index.org][C1592]] and [[file:../C1593/index.org][C1593]]. Give agy/neon [[file:neon.org][the self-contained question and test case]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2766b-2c6c-70dc-a669-6315357a4df9
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+Private proof or counterexample only. Return a report here for independent checking. Paper scope stays separate.
+
+* TODO Does distance force exponential transversal leakage for every qubit stabilizer LDPC code?
+:PROPERTIES:
+:ID: org:01a2766b-2c6c-70dc-a669-6314f35893ad
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+Return a uniform distance theorem, an explicit separating family, or the exact obstacle with a new lemma. See [[file:neon.org][assignment]].

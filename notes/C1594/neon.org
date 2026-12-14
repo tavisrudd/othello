@@ -1,0 +1,43 @@
+#+title: agy/neon · Is distance enough for exponential leakage?
+#+date: 2026-12-14
+
+* Assignment
+:PROPERTIES:
+:ID: org:01a2766b-f42c-7337-bbaa-6489d1c9e4df
+:ADDED: [2026-12-14 Mon 14:18]
+:END:
+Try to prove the following statement or build a counterexample. Work independently. Return the shortest checkable argument and attack its weakest step. Treat all leads below as provisional. No paper edits or release actions.
+
+Let V encode at least one logical qubit in a qubit stabilizer code with distance d. Assume a generating set of commuting Pauli checks of weight ≤w with each qubit in ≤Δ checks. Both bounds are fixed. Allow degeneracy, redundant checks, arbitrary rate and arbitrarily large n relative to d.
+
+Is there c(w,Δ)>0 and d₀(w,Δ) such that for d≥d₀ every continuous path U(t) of products of one-qubit unitaries from I to a code-preserving product with nonscalar logical action satisfies
+\[
+       \min_t\|V^\dagger U(t)V\|_{\rm op}^2\le e^{-cd} \ ?
+\]
+No recovery, entangling gates, site permutations or changing code. One common time for all inputs. Arbitrary duration. Translating by the initial exact gate covers any two exact endpoints with different logical actions up to phase.
+
+* Why this is decisive
+:PROPERTIES:
+:ID: org:01a2766b-f42c-7337-bbaa-648881cc275f
+:ADDED: [2026-12-14 Mon 14:18]
+:END:
+- A minimum logical Pauli of weight d gives a matching exponential scale. Rotate each factor by the same angle θ from 0 to π/2. No proper nonempty subproduct centralizes all checks, since it or its complement would give a shorter logical. Compression equals cos^d θ I + i^d sin^d θ P on the code. Minimum squared operator norm is 2^(1−d) for odd d and 2^(2−d) for even d.
+- Our current energy argument gives an upper bound exp(−Ω(B)) only for sufficiently large B, where B is the minimum peak violation count in one-qubit Pauli walks to any nonscalar logical Pauli. This leaves B=o(d) open. On the square torus B=2 but the above rotation is already optimal by an independent agreement test on parallel loops.
+- Seek a bound with arbitrary c>0 depending only on locality. No need for exact constants. A refutation needs fixed w,Δ, growing d and explicit paths whose minimum survival is exp(−o(d)) or larger. A low-energy Pauli walk alone is insufficient.
+
+* Suggested first split
+:PROPERTIES:
+:ID: org:01a2766b-f42c-7337-bbaa-6487440b7a98
+:ADDED: [2026-12-14 Mon 14:18]
+:END:
+1. In any family of check supports pairwise disjoint with no generator meeting two, the outcomes after product rotation are independent on every encoded input. Expand into Paulis. A term commuting with all checks commutes component by component. Each component has weight ≤w<d and hence acts as a scalar. Colouring gives boundedly many such families. Therefore a counterexample must keep the sum of expected check violations o(d) uniformly throughout the path. No union-size cutoff is needed.
+2. Test the simplest obstruction to upgrading this fact. A long partial Pauli string can have two defects yet have zero overlap with the code. Can high overlap and low violations together force a coherent error expansion concentrated near the same logical sector along the entire path? Account for stabilizer-equivalent terms interfering. A bound on a Pauli-twirled channel alone loses this issue.
+3. Try a connected-support expansion in the bounded-degree check interaction graph. A nontrivial logical Pauli has a connected component of size ≥d. Avoid n-dependent prefactors, especially for arbitrarily many tiny rotations. Remove invisible local symmetries before using any angle metric. Check weight-two constraints and frozen ancillas.
+4. Concrete test beyond parallel loops. Use the CSS hypergraph product of H with itself, where H is the vertex-edge incidence matrix of a connected bounded-degree graph of growing girth g with overlapping cycles. Over F₂ take check matrices [H⊗I_edges | I_vertices⊗Hᵀ] and [I_edges⊗H | Hᵀ⊗I_vertices]. Verify distance and identify the corresponding logical directions before relying on this example. A graph with bridges or short cuts may introduce extra geometry. Explain where repetitions of disjoint equivalent logicals run out.
+
+* Stop and report
+:PROPERTIES:
+:ID: org:01a2766b-f42c-7337-bbaa-6486ce7f431f
+:ADDED: [2026-12-14 Mon 14:18]
+:END:
+Return one of (i) proof with constants and all uniformities, (ii) explicit separating family with lower bound for every time, (iii) strongest new intermediate lemma with the exact failed implication and a finite test. In case (iii), prioritize a lemma controlling coherent sums across many errors with the same syndrome. Include a hostile check of operator norm, endpoint and path quantifiers, and every use of distance. Separate new deductions from imported facts. Do not assume novelty.
