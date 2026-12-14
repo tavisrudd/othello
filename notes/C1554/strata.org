@@ -1,0 +1,211 @@
+#+title: Testing Liu's two conditions on the first page · sym5-fano-selmer
+#+date: 2026-12-13
+
+Continue [[file:coordinate.org][the coordinate argument]] and [[file:review-passages.org][Passage 1]]. This directed audit
+concerns both coefficient primes. Sol checked degeneration and
+supports, Terra checked the eigenvalue exclusions. The following
+first-page version avoids identifying the integral filtration on
+the blow-up with the tensor filtration.
+
+* Input boundary
+:PROPERTIES:
+:ID: org:01a27284-54eb-74a3-bd02-8fdd4005a92c
+:ADDED: [2026-12-13 Sun 20:06]
+:END:
+
+Use the localized integral nearby cohomology of ranks six and
+seven, concentrated and free in degrees five and six respectively.
+Use LTXZZ 5.2.7, 5.6.2, 5.9.2–3, 5.11.2–3 and (5.27) for the
+geometric models and their maps. Require the good-prime unit
+conditions, in particular that p+1 is a unit. Write Φ for arithmetic
+Frobenius over the residue field of size $p^2$. A twist by −1
+multiplies its eigenvalues by $p^{-2}$.
+
+Both real base fields have degree two. The generic Shimura
+varieties are proper by LTXZZ 5.2.8. Apply the proof of Peng
+3.4.5, stopping at the proper case. The natural compact-to-ordinary
+map is an isomorphism on nearby cohomology by 5.2.7. The circle
+and intersection strata already have this comparison. In the
+cone of the map of filtered complexes only the bullet summand
+can remain, hence its comparison follows too. Künneth and the
+blow-up and projective bundle formulas transport this to Q as
+in Peng 3.7.6(5). This uses generic properness and the nearby
+comparison, without inferring properness of a model from its
+generic fibre. For Liu on this model retain the functorial
+comparison of cycle maps in LTXZZ 7.2.7 and footnote 29.
+
+* Odd factor and N1
+:PROPERTIES:
+:ID: org:01a27284-54eb-74a3-bd02-8fdcd8414742
+:ADDED: [2026-12-13 Sun 20:06]
+:END:
+
+Peng 3.5.1 removes degree five of the odd intersection via the
+negative Satake pair exclusion. This imports classification
+and local compatibility but uses residual semisimplification.
+All other odd degrees there vanish by 5.6.2. Restriction from
+the odd circle to the intersection is therefore split surjective
+in every degree. In even degrees through ten it is an isomorphism
+and above ten the target vanishes. The Gysin in the other
+direction is split injective by duality on these smooth proper
+strata (use the corresponding dual localization).
+
+In each row of the odd weight complex the outside arrows thus
+split as injection and surjection. Only the middle column survives
+on page two. Its cohomology is free by concentration and freeness
+of the abutment. Consequently the middle term on page one is
+free too, by the two split sequences. In odd rows the outside
+terms vanish, so the two vertex groups vanish separately. This
+recovers the needed part of LTXZZ 6.2.2 without a multiplicity
+claim for the odd packet. In particular all product Künneth Tor
+terms vanish already by freeness on this side.
+
+In the product the following splittings work over O, including
+after tensoring with an even module that has torsion.
+
+1. Project the arrow out of column −2 first to the edge
+   $Q^{\dagger,\circ}$. The triple on the bullet-circle
+   vertex contributes identity times the odd Gysin. The other
+   triple contributes zero. On the remaining triple project
+   to $Q^{\dagger,\dagger}$. The section Gysin splits by
+   integration along the projective line. This triangular map
+   is split injective. The restrictions onto column two split
+   surjectively by the same order of elimination, using bundle
+   pullback for the section and the split odd restriction.
+2. In odd rows the only possible edge is $Q^{\bullet,\dagger}$.
+   Indeed even-rank circle and intersection have only even
+   cohomology, as do all odd-rank strata. The map into the
+   bullet-circle vertex and the restriction back split as
+   above. Triple intersections have no odd cohomology.
+
+Thus $E_2^{\pm2,*}=E_2^{\pm1,\mathrm{odd}}=0$. The only possible
+second differential changes row parity between the two outside
+columns and higher differentials have no room. This proves N1.
+It does not prove freeness of all product graded pieces.
+
+* N2 directly on two first-page terms
+:PROPERTIES:
+:ID: org:01a27284-54eb-74a3-bd02-8fdbf5b30bcf
+:ADDED: [2026-12-13 Sun 20:06]
+:END:
+
+For this step retain the even freeness and spectrum inputs
+below. Normalize even cohomological degree 2i by twist i.
+Use the following residual supports, with inclusions sufficient.
+
+- On even-rank strata, normalized even degrees have only root
+  one. For the bullet use 6.3.1(1–2) in degrees four and six
+  with the torsion kernel removed, and 5.9.3 with concentration
+  in the other degrees. Odd degrees occur only on the bullet
+  in degree five. There, with twist three, 6.3.5(3) gives roots
+  $p\alpha$ with $\alpha$ an even Satake root distinct from
+  $p,p^{-1}$.
+- On odd-rank strata, normalized even degrees have roots in
+  the odd Satake set B including one. Indeed the outside terms
+  of each even-degree row of the rank-seven weight complex
+  have normalized root one by the circle and intersection
+  geometry. The middle cohomology contributes only in degree
+  six, with support in B by Peng 3.5.2(2) or the residual
+  containment input of [[file:odd-minimum.org][the weaker odd argument]].
+
+By (5.27) column −1 in row twelve is edge degree ten with
+twist five. Column zero in row eleven consists of vertex
+degree eleven with twist six and triple degree nine with twist
+five. The latter vanishes. The extra blow-up terms in vertex
+degree eleven likewise vanish by parity. Therefore after
+the additional twist −1 the only possible roots are
+
+| First-page term | Residual roots after twist | A root one would force |
+| $E_1^{-1,12}$ | $p^{-2}\beta$ | $\beta=p^2$ |
+| $E_1^{0,11}$ | $p^{-1}\alpha\beta$ | $\alpha\beta=p$ |
+
+Here $\beta\in B$. In the first row the even reciprocal root
+$p^{-1}$ paired with $p^2$ would give a second occurrence of p
+in the Satake tensor besides $(p,1)$, since $p^2\ne1$. In the
+second row the excluded even root p ensures that the pair would
+again be different. Both contradict simplicity of p in the
+tensor. Equivalently in the two fibres all nontrivial odd roots
+are outside the prime field and every even root is inside it.
+
+On each of these finite O-modules Φ−1 is invertible by reduction
+and Nakayama. This exclusion passes to every stable subquotient,
+since the inverse is polynomial in Φ. Lift a residual basis to
+a generating set, express Φ on it by an O-matrix, and use its
+characteristic polynomial. This annihilates the module and has
+unit value at one. Thus N2 holds by N1 and these two
+tests alone. Even without a product saturation theorem there
+is no passage from rational spectra to integral subquotients here.
+
+* The tame arrow and the missing root
+:PROPERTIES:
+:ID: org:01a27284-54eb-74a3-bd02-8fda955d9695
+:ADDED: [2026-12-13 Sun 20:06]
+:END:
+
+Here is a check of the particular spectral exclusion needed above,
+independent of the last identification in the proof of 6.3.5(3).
+Keep the raised matrix comparison in [[file:integral.org][integral.org]], freeness in
+6.3.5(1) and the mixed local deformation description. In the
+notation of LTXZZ §6.4, pp. 116–117, v and v′ have untwisted
+arithmetic roots $p^{-6}$ and $p^{-4}$ on the ramified branch.
+With column vectors the printed formula $(t-1)v'=xv$ is reversed.
+Indeed $X=t-1$ has square zero and
+\[
+ \Phi X\Phi^{-1}=p^2X.
+\]
+The matrix immediately after (3.21) in deformation Proposition
+3.5.2 is lower triangular with only the lower left entry
+potentially nonzero. Thus $Xv=xv'$ and the distinguished
+singular quotient is on the target $Rv'/xRv'$ after the combined
+twists. Its abstract identification with $R/(x)$ is unchanged.
+The same orientation applies to the conjugate representation
+using a conjugated local generator.
+
+After twist three the two roots are one and $p^2$. On the
+distinguished pair X goes from the former to the latter. The
+ramified ring R is finite flat over O and $R/(x)$ has finite
+O-length, so x is a unit after inverting ℓ. On all copies
+together X therefore surjects rationally onto the entire
+$p^2$ primary part (residual simplicity on each rank-six
+factor), and the kernel misses the source line in each copy.
+By 5.9.3(3–4) the middle quotient lies between image and kernel,
+in the sense that
+\[
+ \operatorname{im}X\subseteq F_{-1}H\subseteq F_0H
+ \subseteq\ker X,\qquad F_0H/F_{-1}H=H^5(M_6^\bullet,O(3))_m .
+\]
+On an invariant lattice in that rational quotient only the other four residual roots
+can occur. More precisely the complementary Frobenius factor
+has characteristic polynomial prime to both distinguished
+linear factors modulo ϖ. Freeness of the middle quotient now
+allows reduction of its characteristic polynomial. This final
+step would miss torsion without the earlier rank inequality.
+It proves precisely the exclusion needed in column zero.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27284-54eb-74a3-bd02-8fd932fc0096
+:ADDED: [2026-12-13 Sun 20:06]
+:END:
+
+The product comparison of filtrations can be omitted for N2.
+The full odd comparison on Tate classes and N3 can also be
+omitted for these tests. One free factor suffices for Künneth.
+N1 alone says nothing about torsion in the even bullet.
+
+The remaining cost is concentrated in even 6.3.5(1,3). In
+degree six the torsion kernel in 6.3.1(2) disappears by
+[[file:defect.org][the rank inequality]]. Degree five then follows by duality
+and universal coefficients as in 6.3.5(1). The excluded
+root $p^2$ in degree five is essential. Tame monodromy exhausts it after freeness.
+The fixed odd transport and actual global splitting used later
+in the coordinate remain separate. This is conditional on the
+factor inputs, not an unconditional verification of Peng.
+
+Partial primary reads with hashes in [[file:integral.org][integral.org]],
+[[file:split-test.org][split-test.org]] and [[file:coinvariants.org][coinvariants.org]].
+[[https://arxiv.org/abs/1511.08268v2][Liu v2]] 1196–1213. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 4809–4829, 6292–6306,
+8526–8701, 10445–10568, 12543–12582, 12665–12685, 12897–12972,
+13676–13723, 13796–13826, 13876–13891, 14037–14075 and 14377–14640. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 1419–1466,
+1628–1729, 1940–2011, 2286–2307 and 2364–2384.
+[[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]] 1158–1166 and 2531–2590, p. 28.
