@@ -1,0 +1,60 @@
+#+title: What Euclidean tensor prices see in the toric survival problem
+#+date: 2026-12-14
+
+* Question and source
+:PROPERTIES:
+:ID: org:01a27672-b8c4-712d-8a2f-a6d01b959c0f
+:ADDED: [2026-12-14 Mon 14:25]
+:END:
+Tavis asked about OpenAI's [[https://github.com/openai/math/blob/main/history.md][24 November 2026 family 379]]. Use [[https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md][Euclidean geometry in the asymptotic spectrum of tensors]], November 24 edition, [[https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex][introduction through Theorem 1.1]], partial primary read including the theorem statement, not verification of its proof. Zero complete papers read for this comparison. The price identities below are conditional on that theorem. The elementary row decomposition and invariance argument stand separately. No novelty determination. For related work on other partitions see [[https://doi.org/10.1103/dykp-lbtq][Akella, Iizuka and Miyata]], abstract only.
+
+A nonzero tensor and its image by invertible maps at each site have the same price, by applying monotonicity in both directions. Consequently U(t)V, U(t)ΠU(t)* and the conjugated agreement test all have constant prices at fixed placements respecting the product partition. Even a scalar rescaling by an arbitrarily small nonzero number has no effect. Leakage measures position relative to a fixed subspace, with a norm. The [[file:distance.org][distance proof]] uses neither spectral prices nor tensor asymptotics.
+
+There is a direct link at the level of the *test*. Group the parallel rows used in [[file:../C1593/geometry.org][the agreement bound]] into parties. The agreement projector is the sum of the tensor products of their plus and minus projectors. These are two independent local vectors in the operator space on each row. By local linear maps in both directions it is precisely the shared-bit tensor. Its price is the normalized mean width W of the row placements. Below is a stronger calculation for the whole code.
+
+* Simultaneous decomposition of every codeword
+:PROPERTIES:
+:ID: org:01a27672-b8c4-712d-8a2f-a6cfafc980c5
+:ADDED: [2026-12-14 Mon 14:25]
+:END:
+Take a periodic square lattice with m rows and n columns, both ≥3. Group all outgoing horizontal and upward vertical edges of row j at a distinct point \(s_j\). Work in the computational basis. Write \(h_j,v_j\) for the corresponding binary words. Put \((\partial x)_i=x_i+x_{i+1}\) over the binary field. Z plaquettes impose
+\[
+           h_j+h_{j+1}=\partial v_j.
+\]
+Thus the row parity a is common. Fix a word u of odd parity. Decode a row locally and reversibly by
+\[
+       h_j=\partial x_j+a_j u,\quad
+       v_j=x_j+y_j+b_j{\bf1},\qquad (x_j)_0=(y_j)_0=0 .
+\]
+This is a bijection on every row since the image of ∂ is the even words and its kernel the constant words. The plaquette condition is exactly \(a_j=a,\ y_j=x_{j+1}\). The vertical parity at column zero is \(b=\sum_j b_j\).
+
+The X star group acts by adding vertex gradients. It preserves a,b and is transitive for each pair. Indeed the difference of two flat configurations with the same a,b has horizontal words \(\partial z_j\) and vertical words \(z_j+z_{j+1}+c_j{\bf1}\) with \(\sum c_j=0\). Choose constants \(t_j+t_{j+1}=c_j\). The gradient of \(z_j+t_j{\bf1}\) is exactly this difference. Thus a code basis is the normalized uniform sum over each pair a,b.
+
+In the new variables, summing the independent \(x_j\) produces n−1 Bell pairs on each cyclic link \(j-1,j\). The remaining row registers hold a repeated bit a and a uniform superposition of strings of parity b. Fourier transform the logical b label into c, then Hadamard every local \(b_j\) register. For the resulting logical basis \(z=(a,c)\) the same row unitaries for all inputs give
+\[
+              V|z\rangle \longmapsto
+         \Big(\bigotimes_{j=1}^m |\Phi_2\rangle_{j,j+1}^{\otimes(n-1)}\Big)
+         \otimes |z\rangle^{\otimes m}.
+\]
+The two labels are classical in this displayed basis. There is no claim of copying an unknown state. The row operations are a change of coordinates for a tensor calculation, outside the permitted one-qubit gate model.
+
+* Price at fixed row placements
+:PROPERTIES:
+:ID: org:01a27672-b8c4-712d-8a2f-a6ce3553cf8f
+:ADDED: [2026-12-14 Mon 14:25]
+:END:
+Let \(S=\{s_j\},\ P=\sum_j\|s_j-s_{j+1}\|\). Group input and output indices of an operator at the same row. In the displayed basis a logical vector with k nonzero entries is a shared label of size k times the Bell links. An encoded operator with h nonzero matrix entries is a shared label of size h times the link projectors. Indeed the local matrix units for distinct ordered pairs are independent and all nonzero coefficients can be absorbed at one row. A Bell projector contributes two wires. Thus the cited pricing theorem gives
+\[
+ H(Vx)=(n-1)P+W(S)\log_2 k,\qquad
+ H(V M V^*)=2(n-1)P+W(S)\log_2 h .
+\]
+In particular \(H(\Pi)=2(n-1)P+2W(S)\). This is a necessary wire-price budget for exact construction by local linear maps from a tensor network of binary wires placed in the same space. No optimal network, runtime or physical recovery lower bound follows automatically.
+
+For a direct check, take the straight X string crossing the horizontal rows once each at a fixed column. It toggles a and preserves b, so its logical action swaps a and preserves c. The physical operator \(\Pi U(\theta)\Pi\) has logical matrix \(\cos^m\theta\, I+i^m\sin^m\theta\,\bar X\). It has h=4 at the endpoints and h=8 throughout the open interval, even at the even-m midpoint where its rank drops. Its price rises by exactly one W and is then constant while survival can fall exponentially. In particular pricing the *projected* operator still misses the depth and parity of the survival minimum.
+
+* Editorial decision
+:PROPERTIES:
+:ID: org:01a27672-b8c4-712d-8a2f-a6cdde0b43ac
+:ADDED: [2026-12-14 Mon 14:25]
+:END:
+Keep this separate from the general distance proof. For a resource comparison, first note the price formula here also equals the Gaussian average of log flattening ranks across threshold cuts with the same segment normalization. Each separated wire contributes one bit and the repeated label contributes once on every nontrivial cut. Integrating the threshold length and averaging gives the segment lengths and W respectively. Thus the present example needs no stronger lower-bound machinery than cuts. The useful lead is a partition where the encoded tensor no longer splits into links and shared labels. A proof of added strength would have to beat the cut calculation there.
