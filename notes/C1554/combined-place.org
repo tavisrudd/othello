@@ -6,6 +6,8 @@ before [[https://arxiv.org/abs/2509.18615v1][Peng v1]] Lemma A.1.3 asks about su
 Here the forbidden set can be arbitrary at a fixed local field
 in the range below. This is a proposed result, with no priority
 claim. The application in rank six needs much less.
+See [[file:local-avoidance.org][the converse and all-rank extension]] and the
+[[file:avoidance-literature.org][separate signs on parameters and GL representations]].
 
 * Local assertion
 :PROPERTIES:
@@ -207,8 +209,9 @@ assertion. No modular semisimplicity of the whole image is used.
 The bound 2n dividing Q²−1 is the range
 of this involution argument. When n divides Q²−1 but the
 extra factor two fails, every involution of this form has
-a fixed index. No impossibility result for other constructions
-follows. For the first fibre 13 already has all four properties.
+a fixed index. The argument here alone does not rule out other
+constructions. The [[file:local-avoidance.org][orbit argument]] now proves necessity for
+arbitrary ratio sets. For the first fibre 13 already has all four properties.
 For the second, distinctness on the arithmetic lift itself
 is unnecessary. The fixed reference tower and extra split
 test are independent of this reduction.

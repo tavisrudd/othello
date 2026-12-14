@@ -1,0 +1,151 @@
+#+title: Local avoidance · source scope and sign check
+#+date: 2026-12-13
+
+0 sources read in full for this comparison. Four PDF witnesses
+read in part, representing three works. This is a source check
+for [[file:local-avoidance.org][the local proof]], with no priority or absence claim.
+
+* What the two signs mean
+:PROPERTIES:
+:ID: org:01a272e4-01a8-7496-921e-42e308a9af59
+:ADDED: [2026-12-13 Sun 21:51]
+:END:
+
+In Peng v1 the second bullet of A.1.2 is written on the GL
+representation. The proof of A.1.3 constructs a positive
+conjugate pairing on the Weil side. Check the two statements
+separately. The coset pairing in the local proof gives the Weil
+sign with its square-of-lift correction. Local Langlands for GL
+takes an irreducible Weil representation to a supercuspidal and
+commutes with conjugation and taking duals. Thus the GL
+representation is conjugate self-dual.
+
+For the field involution on GL_n(K₁) the *representation* sign
+is positive by Takanashi 4.3(i). Here is the short argument in
+the case at hand, also using the newform input cited by Mieda.
+A supercuspidal is generic and has a one-dimensional fixed space
+at its newform subgroup K₁(c) defined by the last row congruence.
+That subgroup is stable under the field involution. A perfect
+invariant twisted bilinear form stays nondegenerate on this
+line by averaging over the subgroup. Hence it is symmetric there.
+Transposition acts by a scalar on the full form by Schur, so the
+scalar is +1. Equivalently the map from the conjugated dual
+to the representation satisfies the symmetry in A.1.2. This
+argument does not recover the Weil sign from the GL sign.
+Takanashi 5.2 illustrates the distinction for the split matrix
+algebra by taking s=0. For necessity in our criterion only
+conjugate self-duality is used.
+
+* How close the adjacent construction comes
+:PROPERTIES:
+:ID: org:01a272e4-01a8-7496-921e-42e21f8de515
+:ADDED: [2026-12-13 Sun 21:51]
+:END:
+
+Peng A.2.2 treats ordinary orthogonality over K. Its inducing
+field E is the compositum of a ramified quadratic and an
+unramified extension of degree r. If r is odd then E and K₁ are
+disjoint. The following deduction is ours. Take the construction
+there with the set of square roots of B and an arithmetic lift
+F. The parameter restricted to W_{K₁} is still irreducible.
+Indeed W_{K₁} remains transitive on its inducing lines, and the
+distinct conjugates of the p-power character remain distinct on
+W_{EK₁}. A quotient trivial there would have order dividing
+both 2 and a power of p. Reduction preserves this separation.
+For its ordinary symmetric form b and parameter σ the form
+\[
+                 (v,w)\mapsto b(v,σ(F)^{-1}w)
+\]
+has the conjugate sign +1, by invariance of b. Squaring the
+eigenvalues gives entry avoidance. In using this deduction take
+the ordinary logarithm with values in E and vary only on deep
+units, as below. The arithmetic lift should project to the
+residue Frobenius and fix the ramified quadratic subfield.
+
+Thus for n=6 in the source's prime range the basic existence
+question is already very close to Appendix A.2. This shortcut
+does not remove ratios internal to the r-cycles. In particular
+it does not supply arbitrary ratio avoidance in rank six.
+The [[file:combined-place.org][one-unit construction]] and the [[file:local-avoidance.org][criterion]]
+address that stronger question.
+
+* Textual checks for C1556
+:PROPERTIES:
+:ID: org:01a272e4-01a8-7496-921e-42e1e15794c4
+:ADDED: [2026-12-13 Sun 21:51]
+:END:
+
+Both checked copies give ϕ=τc for the pairing and then make
+F₀ lift ϕ while calling tF₀ a lift of c for t in I_E. See the
+[[file:source-repairs.org][two-lift correction]]. Both retain the printed dimension formula
+in 4.4.4. Both display the summand (−x)^{k+1}/k for the logarithm
+on pp. 50, 52, 54. Use (−1)^{k+1}x^k/k instead. On all principal
+units log takes values in the field and need not land in the
+maximal ideal. For p=3, K=Q₃(√3), R=K(3^{1/4}), E=RK₁ as in
+A.1.3, take x=3^{1/4}. With v_E(x)=1 the k-th term has valuation
+k−4v₃(k). Its unique minimum is −1 at k=3, since 3^j−4j≥1
+for j≥2 and is increasing there. Thus log(1+x) is nonintegral.
+The correction leaves finite p-power image for the inducing
+character by compactness. On sufficiently deep units log maps
+onto the corresponding ideal. For A.2.2 variation one needs
+only that the trace functional with nonzero coefficient
+Tr_{E/R}(α) is nonzero, hence maps a fixed deep lattice onto a
+nonzero fractional ideal of K before the varying scaling. The
+resulting character orders tend to infinity. No surjectivity
+on shallow units or particular order formula is needed.
+
+* Sources and coverage
+:PROPERTIES:
+:ID: org:01a272e4-01a8-7496-921e-42e042ed5eb2
+:ADDED: [2026-12-13 Sun 21:51]
+:END:
+
+All PDF witnesses are in the shared literature cache. Read depth
+is for this comparison, independent of earlier C1554 audits.
+
+- partial · [[https://arxiv.org/pdf/2509.18615v1][Peng, arXiv:2509.18615v1]], key arXiv:2509.18615.
+  4.4.4 dimension line, Appendix A.1 setup, A.1.1 sign and logarithm, A.1.2,
+  A.1.3 statement, character and Frobenius passages, A.2.1,
+  A.2.2 construction and final Frobenius calculation. SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+- partial · [[https://math.mit.edu/~hao_peng/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf][Peng, author-hosted PDF]], key PENG:polarized-mit.
+  Inspected 4.4.4, the question preceding A.1.3, the pairing and
+  Frobenius lifts there and logarithm displays pp. 50, 52, 54.
+  Identity pinned by bytes, with no assertion of version order.
+  =ec254afc37a7afdec05c164961aca7f9ef3849d3e7c5ad97cb8015c20399aa8f=.
+- partial · [[https://arxiv.org/pdf/2204.08830v2][Takanashi, arXiv:2204.08830v2]], key arXiv:2204.08830.
+  Pairing and Definition 1.9, Lemmas 4.1 and 4.3(i), Theorem
+  5.2 statement and split case. SHA-256
+  =e9e781612e8ee3e9de935b9fcdc023288e010893a8276ffc70db8fade0000554=.
+- partial · [[https://arxiv.org/pdf/1603.04691v1][Mieda, arXiv:1603.04691v1]], key arXiv:1603.04691.
+  §3 newform paragraph at cached lines 1365–1375. The newform
+  theorem cited there as JPSS81 §5 is secondary only through
+  this paragraph. SHA-256 for Mieda
+  =2e797c55550de323105c8e153ccf131f5899127b03a44c3f7df058d31a6fcdb1=.
+
+** Search record
+:PROPERTIES:
+:ID: org:01a272e4-01a8-7496-921e-42dfd64819c7
+:ADDED: [2026-12-13 Sun 21:51]
+:END:
+
+Web search on 13 December 2026. Counts are returned result
+segments before deduplication. Screened headings and selected
+snippets for the source question, conjugate parity on GL and
+prescribing residual Frobenius spectra. Only the sources above
+were used in the local comparison. No citation graph, MathSciNet,
+zbMATH or Scholar audit. A page request for the MIT author
+homepage returned oversized nontext output. It was discarded
+without using it. The linked PDF was checked directly. Subsequent
+queries filter text and truncate each field before display.
+
+- 6 · ="avoiding good representations" supercuspidal Peng polarized motives=
+- 8 · ="2509.18615" Peng Bloch-Kato local supercuspidal "avoiding"=
+- 15 · ="conjugate-orthogonal" "supercuspidal" representations wild inertia prescribed Frobenius eigenvalues=
+- 17 · ="supercuspidal" "Frobenius eigenvalues" level raising unitary groups avoiding representations Peng=
+- 1 · ="B-avoiding" "supercuspidal" polarized motives unitary groups Peng=
+- 15 · ="conjugate self-dual" "Frobenius" "supercuspidal" admissible pairs distinction tame unitary groups=
+- 12 · ="regular" "Frobenius eigenvalues" "irreducible Weil representations" tame inertia character local field=
+- 12 · ="local Galois representations" "avoiding" "Beilinson" Hao Peng 2026 polarized primes=
+- 25 · =twisted signs generic GL(n) p-adic involution Galois contragredient sign 1 conjugate self-dual invariant pairing distinguished Prasad Matringe=
+- 25 · =Mieda parity conjugate self-dual representations inner forms GLn parity always 1 split group Prasad Whittaker=

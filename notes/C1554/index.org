@@ -51,6 +51,7 @@ Start with [[file:two-routes.org][the two conditional deductions]] and the [[fil
 Read [[file:assembly.org][the assembled direct implication]] and [[file:auxiliary.org][the auxiliary period audit]].
 See [[file:cold-assembly.org][the independent CLI review and response map]].
 - [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]]
+- [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]]
 - [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
 - [[file:adjoint-check.org][Polarized tangent and split descent]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
