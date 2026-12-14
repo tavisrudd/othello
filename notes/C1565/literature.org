@@ -1,0 +1,235 @@
+#+title: What spectral containment recovers · focused literature comparison
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27554-bb39-7266-bbbe-2a548b2a7a33
+:ADDED: [2026-12-14 Mon 09:13]
+:END:
+
+Fold the lemma into the proof that needs it. Of seven individually
+assessed sources, one internal note was read in full and six external
+preprints in part. This is a comparison of positive overlaps. It
+supports no priority verdict, exclusion of predecessors or change
+to a novelty ledger.
+
+The useful distinction is where the hypotheses fall. We know
+regular Hodge–Tate weights on the cohomology space \(W\). We
+control the residual image of the transfer \(D\). The comparison
+supplies only inclusion of eigenvalue sets. Under the hypotheses
+in [A], these three inputs suffice to identify the actual actions.
+This would make a good statement before the arithmetic application.
+Publishing the regular-element trick separately would split it
+from the reason it matters.
+
+* Which steps have close analogues?
+:PROPERTIES:
+:ID: org:01a27554-bb39-7266-bbbe-2a532923b108
+:ADDED: [2026-12-14 Mon 09:13]
+:END:
+
+These comparisons and deductions are mine. The section numbers
+refer only to the versions listed below.
+
+- *What is discarded?* In [B, Definition 4.6] and [C, Definition 2.3],
+  weak divisibility uses characteristic polynomials with multiplicities.
+  At equal dimensions divisibility already gives polynomial equality.
+  The question in [A] is how to reach that point. For example, abstract
+  diagonal representations \(1\oplus1\oplus\chi\) and
+  \(1\oplus\chi\oplus\chi\) have identical spectral sets on every
+  element but different characters for nontrivial \(\chi\). At the
+  level of a closure argument, set containment is exactly
+  \(P_W\mid P_D^n\) for monic characteristic polynomials in dimension
+  \(n\). Thus the polynomial test in [C, Proposition 2.4] applies
+  to \(W\) and \(D^{\oplus n}\) given semisimple actions that are
+  unramified almost everywhere and density-one Frobenius data.
+  This supplies closure.
+  It gives no multiplicity bound stronger than the one put in.
+
+- *The closest geometric precedent.* [D, Proposition 3.1] obtains
+  divisibility of the square-free parts of Frobenius polynomials
+  from a divisibility of radicals of finite point counts, with
+  connected joint monodromy and density assumptions. This is the
+  same set relation. In [D, Lemma 4.3] a common weight of two
+  irreducible constituents gives the same orbit of weights, each
+  once, by the minuscule property. This yields equality of characters.
+  Theorem 4.1 gives coprimality at almost all places for nonisogenous
+  simple varieties under connectedness. Section 5.1 recovers
+  simple factors, with multiplicities still free. In [A] no
+  minuscule hypothesis is supplied. For instance the fifth symmetric
+  power of the standard rank-two module in characteristic zero has
+  weights \(5,3,1,-1,-3,-5\), three orbits under sign change.
+
+- *The regular element.* [E, Theorem 3.1] puts the relevant
+  operator in the scalar extension of the Lie algebra of the
+  inertia image. My deduction in the perfect residue field case
+  uses the usual identification of the operator's eigenvalues on
+  the chosen coefficient embedding with Hodge–Tate weights up to
+  sign. Restrict scalars first and project back to that embedding.
+  If the weights are distinct, the discriminant polynomial on the
+  projected Lie algebra is nonzero. A polynomial nonzero after
+  scalar extension cannot vanish on all rational points of the
+  original vector space over an infinite field. Exponentiating a
+  sufficiently small nonzero multiple of a witness in the inertia
+  Lie algebra gives a simple-spectrum element arbitrarily close to
+  the identity. This uses the local exponential chart and its
+  injectivity on small scalars. It is an alternative route to this
+  step. The direct virtual-character proof of [A] avoids the Lie
+  algebra comparison entirely. I did not independently audit the
+  operator/weight identification here.
+
+- *Restriction and a single coset.* The proof of [B, Corollary 4.4]
+  uses distinct weights on the irreducible representation itself to
+  obtain multiplicity-free restriction. [B, Lemma 4.3] explains the
+  ensuing finite permutation action. In [A] the weights are on
+  \(W\) alone. A regular element of \(W\) in each open normal
+  subgroup forces one for \(D\) there, so the same multiplicity
+  obstruction works. A prime-to-\(\ell\) index argument then
+  excludes permutation of constituents. [F, Theorems 1.1–1.3]
+  allows a positive upper density of comparisons of conjugate powers
+  or fixed-power traces, assuming connected monodromy of the first
+  representation and semisimple actions with controlled ramification.
+  In its absolutely irreducible case one obtains potential equivalence
+  and a character twist. In fact, the regular coset of [A] gives
+  equal traces on a nonempty conjugacy-stable open set after taking
+  its conjugates. Under the extra arithmetic assumptions this feeds
+  the trace version with power one. The direct matrix-span argument
+  in [A] works from the coset itself and does not assume that \(W\)
+  is semisimple.
+
+- *Detecting the twist.* [D, Lemma 5.4] is particularly close.
+  The proof represents a component discrepancy by a finite-order
+  commuting matrix and uses a Frobenius spectrum generating a
+  torsion-free multiplicative group to expose a missing root.
+  The direction of the discrepancy can be inverted for this test.
+  The argument there uses connectedness on one side. In [A] a
+  finite character value stabilizing a root set has order at most
+  \(n<\ell\). Its order survives reduction. The residual image
+  gives a matrix with trivial spectral stabilizer in each determinant
+  class, by a scalar or a proper consecutive interval of powers in
+  a nonsplit torus. This targets the exact missing information in
+  this application.
+
+- *Why a fixed prime matters.* [G, Theorem 1.4] gives irreducibility
+  for almost all coefficient primes of specified automorphic systems
+  of dimension at most six, and residual irreducibility for almost
+  all such primes under the additional rational base-field condition.
+  Those quantifiers leave a particular prime undecided. Its
+  coefficient-descent discussion concerns regular compatible systems.
+  Neither cited passage supplies the fixed residual comparison of [A].
+
+* Evidence register
+:PROPERTIES:
+:ID: org:01a27554-bb39-7266-bbbe-2a52716543e7
+:ADDED: [2026-12-14 Mon 09:13]
+:END:
+
+Every key in [B]–[G] denotes the PDF in the shared literature cache.
+I queried each key before retrieval, then added the PDF fetched at
+the linked address and consulted the cached text extraction. Digests
+below are SHA-256 of the PDFs. All six are preprints. No published
+edition is assessed. The scope of each partial read is listed.
+
+- [A] [[file:../C1554/discriminant.org][Recover multiplicities from the discriminant]].
+  Read depth =full text=. Internal Org source, lines 1–220,
+  revision =9dec69944cf8a322e58bbcc9eb6b38a1f3928364=, read directly
+  from the workspace. Reconstruction lemma and raised-level use.
+  SHA-256 =9cbcfdab6e3d942abbcef99f37de8b277b5dded3b7157acdae6dd4b9cbf4b91a=.
+- [B] Calegari and Gee, [[https://arxiv.org/pdf/1104.4827][Irreducibility of automorphic Galois representations of GL(n), n at most 5]].
+  Read depth =partial=. =arXiv:1104.4827= v2. Section 4,
+  Definition 4.2, Lemma 4.3 statement and start of proof, Corollary
+  4.4 statement and opening proof through the induction reduction,
+  Definition 4.6 with example, Theorem 4.7 statement and opening proof.
+  SHA-256 =277c106250d32e297d01c735af4821c13cadd254daaba98dcfd77ebc2ab0ac8c=.
+- [C] Böckle and Hui, [[https://arxiv.org/pdf/2404.08954][Weak abelian direct summands and irreducibility of Galois representations]].
+  Read depth =partial=. =arXiv:2404.08954= v2. Section 1.1 through
+  Theorem 1.1, §2.6 Definition 2.3 and Proposition 2.4 including
+  the minors argument, opening statement of Lemma 2.8, Proposition
+  2.9 statement through the maximal abelian summand criterion.
+  SHA-256 =0b95e1dcaacdea7de7eb0248205a6531d669eb4ecddf9a362be7bf975a737e20=.
+- [D] Theodore Hui, [[https://arxiv.org/pdf/1708.07899][A Radical Characterization of Abelian Varieties]].
+  Read depth =partial=. =arXiv:1708.07899= v1. Theorem 1.1,
+  §3 assumptions and Proposition 3.1, §3.5 final root comparison,
+  §4 assumptions and Theorem 4.1, Lemma 4.3 and its proof, §5
+  Propositions 5.1–5.2, §5.1 final factor comparison, §5.2 Lemma
+  5.4 and proof plus the subsequent reduction to a finite field.
+  SHA-256 =d9f476f84ecbd8b9d40bb534d8a874abb7d87f7b2a2621d093ca292e1ba88eb0=.
+- [E] Shun Ohkubo, [[https://arxiv.org/pdf/1307.8107][On Lie algebras arising from p-adic representations in the imperfect residue field case]].
+  Read depth =partial=. =arXiv:1307.8107= v2. Abstract and opening
+  motivation, last perfect-residue-field identification in §2 and
+  §3 through the statement of Theorem 3.1.
+  SHA-256 =d95c116d554823df777a4dc8367cab4dd9dd03002d63064c9572792e3ca02e78=.
+- [F] Patankar and Rajan, [[https://arxiv.org/pdf/1901.03820][On the structure of locally potentially equivalent Galois representations]].
+  Read depth =partial=. =arXiv:1901.03820= v4. Section 1,
+  Theorem 1.1 through its hypotheses and decomposition, Theorem
+  1.2 statement and opening of Remark 1.3, Theorem 1.3 statement
+  and ensuing character observation.
+  SHA-256 =4a792956bb6406208f22acee48802ceb479728464fa653f403d205fdf58a8266=.
+- [G] Chun Yin Hui, [[https://arxiv.org/pdf/2208.04002][Monodromy of subrepresentations and irreducibility of low degree automorphic Galois representations]].
+  Read depth =partial=. =arXiv:2208.04002= v2. Abstract,
+  Theorems 1.2 and 1.4 and Corollary 1.3 statements,
+  §2.4.4(G) on coefficient descent.
+  SHA-256 =3dc65028062c625d4687cad370207435d4fd5db3bcbaaac23e084f9be7601377=.
+
+* Search and limits
+:PROPERTIES:
+:ID: org:01a27554-bb39-7266-bbbe-2a51684dfe06
+:ADDED: [2026-12-14 Mon 09:13]
+:END:
+
+On 2026-12-14 I used individual web search queries with medium
+response length. The log gives query number, screened/returned
+header lines, and exact query. The mechanical cut was
+=split('\n').filter(x=>x.includes(' (http')).slice(0,10)=.
+I inspected the initial title or snippet-heading and URL fragment
+(first 118 characters, 110 for query 1), following promising hits
+to the preprints and inspecting selected result snippets. The
+178 screened of 288 header occurrences include duplicates and
+multiple pages of a work. The manual discriminator was whether
+a hit could compare weak divisibility, root or weight support,
+regularity in the image, character twists or a fixed-prime test.
+The promoted preprint hits are [B] Q15, [C] Q3, [D] Q7, [E] Q22,
+[F] Q9 and [G] Q13. All six were accessible. The zero rows were
+explicit empty-result responses, with no inference of absence.
+
+MathSciNet NOT COVERED (institutional access unavailable).
+Google Scholar NOT COVERED (automated access restrictions).
+zbMATH Open, citation graphs and a systematic search for
+representation-ring identities were outside this bounded pass.
+The search for a literal virtual discriminant construction is
+especially inconclusive. There is no exhaustive screen, forward
+citation claim or priority clearance here. An independent
+application or a broader theorem with materially weaker inputs
+would be reasons to revisit the standalone decision.
+
+#+begin_example
+Q1 10/23 Galois representations containment eigenvalues Frobenius weak divisibility characteristic polynomial Larsen Pink potential equivalence
+Q2 10/16 "weakly divides" Galois representations Frobenius factor "weak divisibility"
+Q3 1/1 site:arxiv.org "weak abelian direct summands" Galois representations
+Q4 7/7 site:arxiv.org "potential equivalence" Rajan trace Galois representations strong multiplicity one
+Q5 0/0 site:arxiv.org Rajan "positive density" "potentially equivalent" algebraic monodromy Galois representations
+Q6 10/10 site:arxiv.org Frobenius "eigenvalues" set of roots isogeny abelian varieties radical support isogeny theorem Zywina
+Q7 10/25 Zywina abelian varieties prime divisors radical theorem isogeny arXiv
+Q8 10/20 Rajan "potential equivalence" Galois representations traces Frobenius connected monodromy multiplicity
+Q9 1/1 site:arxiv.org "On the structure of locally potentially equivalent Galois representations"
+Q10 0/0 site:arxiv.org Galois representations "discriminant" "distinct Hodge-Tate weights" regular semisimple element Frobenius eigenvalues
+Q11 10/18 Galois representations Sen "regular semisimple" Frobenius "Hodge–Tate" distinct weights Zariski closure
+Q12 10/18 Galois Frobenius eigenvalues "discriminant" Hodge Tate weights "virtual representation" exterior powers
+Q13 2/2 site:arxiv.org "Monodromy of subrepresentations" automorphic low degree
+Q14 0/0 site:arxiv.org "Galois representations" "Frobenius eigenvalues" "multiplicities" Serre conjecture containment
+Q15 8/8 site:arxiv.org "Irreducibility of automorphic Galois representations" GL Calegari Gee n 5
+Q16 10/19 representations of finite groups "same set of eigenvalues" characters support Gassmann elementwise conjugate
+Q17 10/23 Galois representations "eigenvalues" "without multiplicities" Frobenius representation comparison Galois supports isogenous
+Q18 10/18 Galois representations "characteristic polynomials" divide weak direct summands "eigenvalues" divisibility automorphic representation
+Q19 10/18 Galois representations "irreducible" "positive density" "strong multiplicity one" Rajan twist Chebotarev traces open subgroup compact l-adic
+Q20 10/10 site:arxiv.org Hodge Tate cocharacter Galois representation regular weights formal character Lie algebra Sen monodromy irreducibility
+Q21 0/0 site:arxiv.org "Sen operator" "regular semisimple" Hodge Tate weights monodromy algebraic group
+Q22 9/9 site:arxiv.org "Sen" "Lie algebra" Hodge-Tate operator image Lie algebra smallest algebraic Galois representations
+Q23 0/0 site:arxiv.org "Hodge-Tate cocharacter" "algebraic monodromy" group view regular representation
+Q24 10/12 Galois representation "virtual character" "Hodge-Tate weights" discriminant elementary symmetric polynomial monodromy Frobenius distinct eigenvalues
+Q25 10/18 representation rings "discriminant" "virtual character" exterior powers characteristic polynomial eigenvalues lambda ring Vandermonde
+Q26 0/0 site:arxiv.org "Weyl denominator" "exterior powers" "adjoint" alternating sum virtual character discriminant
+Q27 0/0 site:arxiv.org "Weyl denominator" "virtual character" character ring square Vandermonde representation Grothendieck Weyl group
+Q28 10/12 Galois representations "weakly contained" "characteristic polynomial" Satake parameters representations containment divisibility
+Q29 0/0 site:arxiv.org "weak divisibility" "Galois representations" Frobenius direct summand characteristic polynomials
+#+end_example
