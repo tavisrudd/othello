@@ -1,0 +1,96 @@
+#+title: Isolated local referee report and disposition
+#+date: 2026-12-13
+
+[[file:astra-avoidance.md][Astra's report]] recommends revision with a favorable assessment
+of the local argument. The [[file:combined-place.org][revised construction]] implements
+the four major comments. No external review or priority search.
+
+* What was reviewed
+:PROPERTIES:
+:ID: org:01a272e8-e2bd-7367-bf79-c4d584b9c963
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+Fresh gpt-6.3-astra xhigh via codex exec, ephemeral read-only
+session, no user configuration, memory or web search. A separate
+mount namespace exposed only the closed packet as /work and
+the execution tools. No prior drafting or review conversation.
+CLI exit 0 in =/tmp/c1554-sc.Ly15SqjM=. SHA-256 of original output
+=9d04be79f0a875fdacf71aad5cf3b14cf699d6888f56896cd37b4690648b2cc0=.
+Two trailing spaces on line 3 and one on line 477 removed for Git.
+Archived SHA-256
+=e785219e217298e0fb9bf47aa60bfe2a8daecfea1d6fdf940f162e0b4ff5d006=.
+
+Target revision =098a2bd4b825e0420b384d4265f9acf34bd202f5=.
+Packet included combined-place.org, the first argument from
+source-repairs.org and the Peng v1 PDF and text. Packet hash
+=43d0a9fe3d26b51c792fabed0c01dac144fa02ce6d80ce1c52c2176ae32e8f92=
+is SHA-256 of the sorted list of SHA-256, two spaces, packet-relative
+path and newline, ordered by path. No ledger, so the original
+remark on ℓ dividing n was withheld. Astra derived it independently.
+The [[file:local-avoidance.org][finite ratio classification]] was developed separately and
+was absent. The prompt's mention of supplementary statements
+refers in the supplied text to the examples only.
+
+| Packet lines | combined-place.org at target |
+|--------------+------------------------------|
+| 4–22 | 15–33 |
+| 23–55 | 38–70 |
+| 56–96 | 75–115 |
+| 97–148 | 120–171 |
+| 149–162 | 176–189 |
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a272e8-e2bd-7367-bf79-c4d4a81139e8
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+1. The smooth sign needs a separate argument. The newform line
+   proves it. See [[file:avoidance-literature.org][Takanashi and Mieda, and the PDF checks]].
+2. Fixed local representation before coefficient primes and
+   embeddings is now explicit for bounded sets. Only the lift
+   varies. This concerns the local clause of Peng 3.8.2.
+3. The square in the norm condition was lost in text extraction.
+   [[file:two-routes.org][Both original two-place templates]] meet it. The proposed combined
+   alternatives fail it and are kept separate. Restored size
+   conditions and the distinction of Weil groups.
+4. The two local examples now include the normalized spectra,
+   wild witnesses, the kernel count and fields. They retain
+   the cited elliptic, packet and global hypotheses. The local
+   referee did not review those inputs.
+
+The review's radical-field counterexample is strengthened to
+all normal γ at q=5 in the source check. [[file:../C1556/contact.org][C1556]] retains the
+proposed repair unsent. The exponent and norm errors have
+different origins. The logarithm display is in both PDFs.
+The mistaken reading of the auxiliary congruence was ours.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272e8-e2bd-7367-bf79-c4d30d02b356
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+The inverse-pair construction of §6.1 gives exact spectral
+prescription in the elementary tower. It needs distinct entries
+to use that particular proof of irreducibility. The same
+referee independently obtained both endpoints of the more
+general theorem in §§6.3–6.4. What lies between them is now
+specified by H_f. The new necessity proof, realizability for
+arbitrary ratio restrictions and optimal number of advance
+choices remain to be read together independently.
+
+* Exact prompt
+:PROPERTIES:
+:ID: org:01a272e8-e2bd-7367-bf79-c4d269d29148
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+#+begin_example
+Write an independent, hostile, journal-style mathematical referee report on the proposed proof in combined-place.org. Treat the authors as anonymous. Start first with the inferred reader, question, result, mechanism and boundaries. Then include summary and contribution, significance and scope, correctness, exposition and organization, major and minor comments, and a reasoned editorial recommendation. Separate mathematical validity from writing quality. Be skeptical but fair. Seek the strongest objection you can actually substantiate, and try to refute your own objection. Do not presume there is an error. Do not fill in missing mathematics by assuming the desired implication.
+
+Read the local assertion and proof first, including its supplementary statements at the end. Referee the proposed local theorem independently down to the level of signs, quantifiers and congruences. Also assess how closely it reaches the target indicated in the supplied paper, and whether a stronger or simpler conclusion follows. Separate the local theorem from the optional arithmetic examples. For the latter check the local tests only. No review of other global arguments or priority search is requested. The source-repairs.org excerpt supplies the pairing convention.
+
+Check dependencies at their actual use sites, including quantifiers, categories and normalizations. For every serious concern give exact file and line or theorem references, the inference at issue, whether it breaks the claimed conditional conclusion, and a minimal repair or precise outstanding test where possible. Distinguish a counterexample, an invalid inference, a missing proof, and an unchecked citation. State explicitly what you verified independently and which material you did not check. Use the included primary source texts and PDFs in sources/ named by arXiv number, checking mangled formulas against PDFs where necessary. Use bounded local reads. This is a closed-packet review. Do not look up the authors, reach out, access anything outside /work except standard tools, or delegate. Do not edit files. Return the full self-contained report as your final answer.
+#+end_example

@@ -75,6 +75,38 @@ address that stronger question.
 :ADDED: [2026-12-13 Sun 21:51]
 :END:
 
+The [[file:astra-avoidance.md][independent local review, §5.2]] identifies a separate
+problem in A.1.1. Both copies on p. 50 take a normal residue
+element γ and the radical of γπ_K. Already at q=5 and n=6
+*no* such γ works. Indeed if the residue involution extends
+to E, the ratio of the transformed radical to itself has
+sixth power γ⁴. Reducing in the same residue field F₂₅
+shows that γ⁴ lies in both the sixth powers (order 4)
+and the fourth powers (order 6). Their intersection has
+order 2. Thus γ⁵=±γ, contradicting normality.
+
+Here is a first-unit repair of the full A.1.1 range, even
+when the extra factor two for ratio avoidance fails. Write
+n=2r dividing q²−1. Use u^n=π_K, with s fixing K and sending
+u to −u and acting by q on residue coefficients. This is an
+involution. Kill u, the Teichmüller units and the second unit
+group. On 1+ux use a primitive p-th root raised to the absolute
+residue trace of x. Then s inverts the character. Its n tame
+conjugates have distinct trace coefficients ζ^j, hence distinct
+restrictions by nondegeneracy of finite-field trace, even after
+reduction at ℓ≠p. The [[file:combined-place.org][coset pairing and transitive line argument]]
+give both conclusions of A.1.1. The induction factors through
+the core of the inducing kernel, with diagonal subgroup a
+p-group. There is no need for that kernel to be normal in
+the larger Weil group. No assertion here about avoiding entries
+on any particular lift.
+
+The PDF of v1 on p. 41 and the author PDF on p. 42 both have
+2rℓ dividing the *squared* norm minus one at the second
+auxiliary place. This was our transcription error, not an
+error in the source. The first place has a separate size
+requirement. See [[file:../C1555/field.org][the correction at 89]].
+
 Both checked copies give ϕ=τc for the pairing and then make
 F₀ lift ϕ while calling tF₀ a lift of c for t in I_E. See the
 [[file:source-repairs.org][two-lift correction]]. Both retain the printed dimension formula
@@ -104,12 +136,15 @@ All PDF witnesses are in the shared literature cache. Read depth
 is for this comparison, independent of earlier C1554 audits.
 
 - partial · [[https://arxiv.org/pdf/2509.18615v1][Peng, arXiv:2509.18615v1]], key arXiv:2509.18615.
-  4.4.4 dimension line, Appendix A.1 setup, A.1.1 sign and logarithm, A.1.2,
+  3.8.2 hypothesis, 4.4.4 dimension line, 5.1.8 p. 41,
+  Appendix A.1 setup, A.1.1 sign, field, logarithm and final
+  kernel paragraph, A.1.2,
   A.1.3 statement, character and Frobenius passages, A.2.1,
   A.2.2 construction and final Frobenius calculation. SHA-256
   =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
 - partial · [[https://math.mit.edu/~hao_peng/On%20the%20Beilinson-Bloch-Kato%20conjecture%20for%20polarized%20motives.pdf][Peng, author-hosted PDF]], key PENG:polarized-mit.
-  Inspected 4.4.4, the question preceding A.1.3, the pairing and
+  Inspected 4.4.4, 5.1.8 pp. 41–42 at the place choices,
+  the A.1.1 radical and lift, the question preceding A.1.3, the pairing and
   Frobenius lifts there and logarithm displays pp. 50, 52, 54.
   Identity pinned by bytes, with no assertion of version order.
   =ec254afc37a7afdec05c164961aca7f9ef3849d3e7c5ad97cb8015c20399aa8f=.

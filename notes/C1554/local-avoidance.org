@@ -295,6 +295,34 @@ R(h), already allowed since h divides H_f. For example
 p^{N-c}>2|B|+(2+4n)|C| suffices. One inertia element realizes
 all the surviving choices simultaneously. This proves sufficiency.
 
+* How many local representations must be fixed in advance?
+:PROPERTIES:
+:ID: org:01a272e8-e2d3-7754-b359-37c2489a235c
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+Keep just the distinct divisibility-minimal H_f. For any fixed
+bound on |B| and |C|, prepare one complex induction for each
+of these integers. Use the displayed bound for N. The diagonal
+p-power variations survive for every ℓ≠p and every embedding,
+and the same counting bound is uniform. After the exclusions
+are supplied, choose an induction and a lift. This works for
+every C passing the criterion and every B within the bounds,
+since h dividing H implies R(h) contained in R(H).
+
+This number of inductions is optimal for sufficiently large
+finite bounds. Even allowing arbitrary irreducibles, specialize
+to a single ℓ larger than 2n and all H_f. For each minimal H
+use the obstructing B and prohibit a primitive H'-th root for
+each *other* minimal H'. These roots lie outside R(H) by
+incomparability. Any solution's inertia orbit count g gives
+an H_f divisible by a minimal member, necessarily H. The same
+representation cannot serve two such tests, since g is intrinsic
+and every minimal divisor of its H_f would have to equal the
+tested H. If 1 is minimal there is only one choice to begin with.
+At rank ten and q=3 two fixed representations really are needed
+to handle all admissible finite tests of sufficiently bounded size.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a272e4-019b-746b-9032-8a0717f82ecd
@@ -309,7 +337,12 @@ all the surviving choices simultaneously. This proves sufficiency.
   the coset permutation group cause no semisimplicity assumption.
 - The only remaining choice in the criterion is how much of
   the odd tame degree to put into the unramified extension.
-  Different choices need not dominate one another.
+  Different choices need not dominate one another. The uniform
+  version above extends the quantifier observation in the
+  [[file:astra-avoidance.md][independent earlier-tower review, §6.2]]. That review also
+  derived entry avoidance and the unrestricted ratio threshold
+  independently. It did not see the H_f criterion or this
+  minimum count.
 - Sol checked the wild compositum, uniformizer and diagonal
   argument. Terra independently obtained the orbit obstruction
   and the same least common multiples and suggested the gcd

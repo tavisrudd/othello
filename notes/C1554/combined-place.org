@@ -16,7 +16,9 @@ See [[file:local-avoidance.org][the converse and all-rank extension]] and the
 :END:
 
 Let K be a finite extension of Q_p with p odd, residue size Q,
-K₁/K unramified quadratic, ℓ≠p. Let n be even, ℓ prime to n,
+K₁/K unramified quadratic, ℓ≠p a rational prime. Fix an
+identification of C with an algebraic closure of Q_ℓ.
+Let n be positive and even,
 and assume
 \[
                         2n\mid Q^2-1 .
@@ -26,10 +28,11 @@ finite-image conjugate-orthogonal irreducible Weil parameter
 of rank n over K₁, still absolutely irreducible on reduction,
 and an arithmetic Frobenius F of K such that the n residual
 eigenvalues at F² are distinct and outside B. They and all
-ratios of distinct entries can also avoid any prescribed finite
-set. Thus the corresponding supercuspidal satisfies Definition
-A.1.2 and the additional ratio condition of A.1.3 under the same
-local Langlands sign convention used there. For n=6 the local
+ratios αᵢ/αⱼ for i≠j can also avoid any prescribed finite
+set. The [[file:avoidance-literature.org][separate newform argument]] proves the smooth symmetry
+of Definition A.1.2 from conjugate self-duality. Include Q²
+among the exclusions to obtain the extra condition of A.1.3.
+For n=6 the local
 size hypothesis holds at every residue characteristic above 3.
 
 ** Two lifts
@@ -39,7 +42,9 @@ size hypothesis holds at every residue characteristic above 3.
 :END:
 
 Write τ(u)=ζu for a primitive n-th root ζ in K₁ and
-M=K₁(u), u^n a uniformizer of K. Let c fix u and act by
+M=K₁(u), u^n a uniformizer of K. This is Eisenstein and the
+n-th roots of unity lift from the residue field by Teichmüller.
+Let c fix u and act by
 the nonidentity automorphism on K₁. The extension M/K is
 Galois, with τ of order n and cτc=τ^Q. Choose an integer a
 with
@@ -56,7 +61,10 @@ is the condition which will prevent trivial eigenvalues.
 Write U for the principal units of M and project M× onto U
 by killing u and Teichmüller units. The projection commutes
 with the Galois action since τ multiplies u by a root of
-unity of order prime to p. Use local reciprocity throughout.
+unity of order prime to p. Take the component after abelianization
+and inverse local reciprocity, with uniformizers mapping to
+geometric Frobenius. F below is arithmetic over K and F² is
+arithmetic over K₁. There is no second squaring over K₁.
 Choose F₀ an arithmetic Frobenius acting as c on M. Its square
 in W_M has principal-unit component v fixed by c. Multiplying
 F₀ on the left by an element of I_M with component w changes
@@ -66,8 +74,9 @@ Inertia realizes w by local reciprocity. Choose
 \[
  x=1+u^d,\qquad d\equiv1\pmod n
 \]
-deep enough for the principal units at depth d to be torsion
-free. Fix the resulting F once, independently of B.
+with d>v_M(p)/(p−1) for v_M(u)=1. The logarithm identifies
+these deep units with an additive ideal. Fix the resulting F
+once, independently of B.
 
 ** One unit separates all the characters
 :PROPERTIES:
@@ -75,13 +84,14 @@ free. Fix the resulting F once, independently of B.
 :ADDED: [2026-12-13 Sun 21:36]
 :END:
 
-For a finite character ψ of U put ξ(y)=ψ(y/s(y)) on U,
+For a continuous finite-order character ψ of U put ξ(y)=ψ(y/s(y)) on U,
 extended by the projection above. Then ξ^s=ξ⁻¹. The values
 of the conjugates ξ∘τ^j on F² are ψ(z_j), where
 \[
  z_j=\frac{1+ζ^j u^d}{1+ζ^{a+Qj}u^d},\qquad 0≤j<n .
 \]
-These are nontrivial and distinct. As functions of X=u^d
+For J(j)=a+Qj we have z_{J(j)}=z_j^{-1}. These units are
+nontrivial and distinct. As functions of X=u^d
 the fractions have distinct zeros and no cancellation.
 There is even no exceptional d to exclude. A cross-product
 difference is X times a polynomial of degree at most one
@@ -103,7 +113,9 @@ of the characters fail one of the tests. For m sufficiently
 large this is less than one. Choose any surviving ψ.
 This is existence by counting, with no independence premise.
 
-Induce ξ from W_M to W_{K₁}. F² belongs to W_M and separates
+Induce ξ from W_M to W_{K₁}. The coset basis spans a
+stable integral lattice since every nonzero matrix entry is
+a root of unity. The monomial image is finite. F² belongs to W_M and separates
 the n coordinate lines even after reduction. The quotient
 of order n permutes them transitively. Any stable subspace
 is a sum of lines and hence zero or the whole space.
@@ -111,8 +123,26 @@ For a lift of s its square lies in W_M and ξ on that square
 is fixed by inversion, hence 1 by odd order. The coset
 pairing in [[file:source-repairs.org][the two-dimensional calculation]] now works verbatim
 on n cosets, since conjugation by the lift permutes them.
-This gives the required positive sign. The inducing character
-has p-power order and the induced image is finite.
+This gives the required positive Weil sign.
+
+** Uniformity over coefficient primes
+:PROPERTIES:
+:ID: org:01a272e8-e2e6-7103-af52-a4cbe0c9ef7a
+:ADDED: [2026-12-13 Sun 21:56]
+:END:
+
+For the avoidance clause of Peng 3.8.2 fix a bound L for the
+size of the union of the forbidden sets including 1. Choose
+N=L|S|+1. Apply the counting argument over C to exclude
+all p-power roots of order at most N for every z in S.
+This fixes a single complex induction. For any ℓ≠p and any
+embedding, the Frobenius squares with unit components x^i
+for 1≤i≤N are attainable. For each z the N test values
+ψ(z)^i remain distinct on reduction. At most L choices
+fail per z, so a single lift passes all tests. The parameter
+is fixed before ℓ, the embedding and the bounded sets. Only
+the lift varies. See [[file:astra-avoidance.md][Astra §6.2]]. This proves the local
+clause alone. The fixed-29 application needs only one ℓ.
 
 * Direct specialization at 13
 :PROPERTIES:
@@ -120,8 +150,8 @@ has p-power order and the induced image is finite.
 :ADDED: [2026-12-13 Sun 21:36]
 :END:
 
-For 176c2 with ℓ=29 the following separate, explicit construction
-requires no increase of conductor. Use both places over 13 in
+For 176c2 over k=Q(√3), F=k(√−11), with ℓ=29, use the same
+first-unit depth as at 349. Use both places over 13 in
 place of the two over 349. Use the first of them as the avoiding
 place as well. The split auxiliary type at t remains separate.
 
@@ -130,20 +160,33 @@ place as well. The split auxiliary type at t remains separate.
    input of §6b has residual roots 5,20, trace −4 modulo 29
    and determinant 13. Hasse forces actual trace −4. Thus
    both even packets have the required ordinary shape.
+   At the square of arithmetic Frobenius on Sym⁵H¹(3),
+   invert the Tate-module roots and multiply by 13⁶.
+   The resulting roots are 13·4^e, e=1,−1,3,−3,5,−5,
+   since 20/5=4. In that order they are 23,25,20,7,1,24
+   modulo 29. The roots before the factor 13 include
+   13 and its inverse once each. The normalized roots
+   exclude −13, with 1 simple and 13²=24.
 2. Take n=6, u⁶=13, s=τ³c. Use the first-unit character
    of [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::29][§6b]] with 13 in place of 349, using conjugate local
-   identifications at both places. Its six conjugates have
+   identifications at both places. Explicitly kill u, residue
+   roots of unity and second units. On 1+ux use a primitive
+   thirteenth root raised to the residue trace of x. The
+   action x↦−x¹³ inverts it. Its six conjugates have
    exponents Tr(ζ^j x) on 1+ux. The square of the adjusted
    Frobenius can have first-unit coordinate x=1 by the norm
    argument above. These exponents are then 2ζ^j since the
    sixth roots are in F₁₃. They are distinct and nonzero.
    Every eigenvalue and every ratio of distinct eigenvalues
    has order 13, which does not divide 28. Thus the entire
-   prime field is avoided. The pairing still uses s. A
+   prime field is avoided. Adjoining 1 gives a simple fixed
+   line also in the product with the normalized even spectrum.
+   The pairing still uses s. A
    separate wild inertia element with the same first-unit
-   coordinate gives the joint regular test with cyclotomic
-   residue one. The two elements have different roles.
-3. The residue-unit quotient has order 14. Its character of
+   coordinate gives the two odd regular tests with cyclotomic
+   residue one. With ζ=4 the exponents are 2,8,6,11,5,7.
+   The even representation is trivial on wild inertia.
+3. The quotient F₁₆₉×/F₁₃× has order 14. Its character of
    order seven, trivial on the uniformizer, is inverted by
    conjugation, hence equals one on F². Twisting preserves
    all preceding tests and the sign. A pro-seven inertia
@@ -151,6 +194,8 @@ place as well. The split auxiliary type at t remains separate.
    block since its original image has order dividing 6·13⁶.
    The wild orbit has size six and 13>6 suffices for the
    character-kernel argument in [[file:packet-check.org][the odd reduction]].
+   Indeed each of six proper kernels covers at most 1/13
+   of the elementary abelian group.
 4. Prescribe each inert local type exactly once. At the first
    place the original even avoiding spectrum and the new
    odd spectrum occur on the same lift. The split tests use
@@ -161,14 +206,17 @@ place as well. The split auxiliary type at t remains separate.
    large. All level choices, the coefficient extension, the
    period and the four valuation constants are made afresh.
 
-The size and norm hypotheses on the two auxiliary primes
-in Peng's construction were sufficient means of producing
-local parameters. This replacement is only for the direct
-argument. It neither asserts 6·29 divides 12 nor modifies a
-hypothesis of the packaged theorem. For a large-place variant
-impose the Frobenius class at 13 also on the compositum with
-Q(μ₄₂). Then Q≡13 mod 42 and Q≡13 mod 29, and the same
-argument applies with an arbitrarily large rational prime Q.
+Peng v1 p. 41 uses a first prime above max(ℓ,2r+1) and
+a separate prime with 2rℓ dividing the squared norm minus one.
+13 fails both tests, since 174 does not divide 168. This
+is an alternative for the direct argument only. Keep the
+[[file:theta-repair.org][local theta]], Bessel, compact induction and global inputs
+at the chosen places. For a large-place variant prescribe
+the actual class of 13 on the compositum of F, Q(E[29])
+and Q(μ₄₂), all unramified at 13. Chebotarev gives arbitrarily
+large Q≡13 mod 42 and Q≡13 mod 29 with the same residual
+elliptic class. This addresses size only. Keeping 349 as
+the separate second prime satisfies the printed norm condition.
 
 * The other residue class in rank six
 :PROPERTIES:
@@ -176,16 +224,23 @@ argument applies with an arbitrarily large rational prime Q.
 :ADDED: [2026-12-13 Sun 21:36]
 :END:
 
-For the proposed second fibre use [[file:../C1555/field.org][the field argument]] with
+For the proposed second fibre over Q(√6,√−3) use [[file:../C1555/field.org][the field argument]] with
 q≡−1 mod 168 but elliptic Frobenius diag(2,1) modulo 89,
 instead of I. The same disjointness proof applies. The trace
 is 3 modulo 89, giving ordinary reduction for large q.
-Now q≡2 mod 89. For s=τ³c the first-unit construction with
+Now q≡2 mod 89. The same even calculation gives
+2·2^e=4,1,16,67,64,39 in the preceding order, with −2
+excluded. The combined variant fails 89 dividing q²−1.
+For the separate second prime the identity elliptic class
+in field.org meets the printed norm condition.
+For s=τ³c the first-unit construction with
 F² coordinate one yields exponents 2,1,−1,−2,−1,1 in cyclic
 order. They are nonzero, hence avoid the prime field for
 large q. Ratios from repeated entries equal 1, allowed since
-q²≡4 mod 89. Use the separate wild test in field.org for
-distinctness. The order-seven twist again leaves F² unchanged.
+q²≡4 mod 89. For the separate wild test take a primitive
+sixth root ζ, θ=ζ−ζ⁻¹ and x=1+2θ. Since θ²=−3 and θ^q=−θ,
+the traces are 2,−5,−7,−2,5,7, distinct and nonzero for q>14.
+The order-seven twist again leaves F² unchanged.
 This is a local simplification, subject to the remaining
 second-fibre inputs. It needs no change to that card's evidence.
 
@@ -219,8 +274,9 @@ test are independent of this reduction.
 Terra proposed combining the places and checked the two
 arithmetic specializations. Sol proposed the finite character
 argument. The general fixed-point condition and the single
-unit formula above extend those checks. Independent review
-of the resulting theorem is outstanding. Source scope is
+unit formula above extend those checks. The [[file:astra-avoidance.md][isolated review]]
+accepted the local argument and requested revisions, including
+the sign and source comparisons now supplied. Source scope is
 Peng v1 Definition 3.3.3, 5.1.5, proof of 5.1.8, Appendix
 A.1, cached lines 1154–1165, 3964–3988, 4144–4176,
 4350–4375, 4978–5069 and [[file:source-repairs.org][the source correction]].

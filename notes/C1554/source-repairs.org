@@ -44,8 +44,8 @@ Changing representatives cancels the two factors. Right
 translation by u and sus⁻¹ respectively permutes the summands.
 The pairing is perfect by the two coset coordinates. Substituting
 x↦sxs⁻¹ and using ξ(s²)=1 gives B(g,f)=B(f,ρ(s²)g).
-This is precisely the sign test (A.2). Use the same local
-Langlands sign compatibility as Peng.
+This is precisely the Weil sign test (A.2). For the smooth GL
+symmetry use [[file:avoidance-literature.org][the newform line argument]] on each summand.
 
 Choose an arithmetic Frobenius F₀ fixing R, possible by
 adjusting by inertia over K. For t in I_E, F=tF₀ satisfies
