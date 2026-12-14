@@ -86,7 +86,8 @@ cohomology is asserted.
 :ADDED: [2026-12-14 Mon 09:30]
 :END:
 
-For every finite local specialization \(D\to A\), the associated
+For every continuous local specialization \(D\to A\) to a
+local \(\mathcal O\)-algebra of finite cardinality, the associated
 representation satisfies the same coefficient-place test.
 Indeed its kernel contains an intersection of the kernels of
 \(D\to Q/\varpi^k Q\) and \(D\to A_k\) for some \(k\), by
@@ -130,8 +131,7 @@ a fixed finite semidirect product. Its kernel cuts out an
 extension of bounded degree unramified outside the fixed
 support. Hermite–Minkowski gives finiteness, using the bounded
 local discriminants in bounded degree at the fixed places.
-Thus at \(j=1\) the number of generators of \(L_D\) is uniformly
-bounded. This step is the reason for killing the moving inertia
+This finiteness is the reason for killing the moving inertia
 *before* taking the cotangent space.
 
 If there were no common exponent, for arbitrarily large \(j\)
@@ -179,9 +179,15 @@ Newton–Thorne 5.2 makes the descended class zero. A rational
 coboundary has zero trace variation identically by cyclicity
 of trace, contradicting the surviving residual variation.
 This avoids any claim of injectivity for integral cohomology
-after inverting 29. We conclude that the \(L_D\) have both
-uniformly bounded exponent and uniformly bounded number of
-generators, hence uniformly bounded length.
+after inverting 29. We conclude that some common \(\varpi^e\)
+with \(e\ge1\) annihilates every \(L_D\). The elementary
+divisors and the injection detected by trace variation give
+\[
+ |\kappa|^{\operatorname{length}_{\mathcal O} L_D}
+ =|\operatorname{Hom}_{\mathcal O}(L_D,A_e)|
+ \le |Z^1(G,M/\varpi^eM)|.
+\]
+The right side is fixed and finite, proving the length bound.
 
 * Turn length into the scalar needed by the period
 :PROPERTIES:
@@ -215,7 +221,33 @@ The conclusion is \(\varpi^Lsd=0\) and torsion-freeness of
 \(\varpi^LsC\). Do not import the older claim that the
 determinant vanishes on all of \(Q\), or that \(\varpi^L\)
 kills \(sC\). After the quotient the same exponent
-\(m-a'-h_0\) survives.
+\(m-a'-h_0\) survives. For the [[file:direct-coordinate.org][direct quotient at m]]
+one only uses the consequence \(sJC=0\) here.
+
+* Directed review and disposition
+:PROPERTIES:
+:ID: org:01a27569-d716-7016-87dd-cfaca63c3523
+:ADDED: [2026-12-14 Mon 09:36]
+:END:
+
+The isolated Astra xhigh check of =eab731c56= and
+[[file:fixed-inputs.org][the fixed arithmetic]] passed under the stated inputs. It
+identified the finite-cardinality qualification and suggested
+the counting argument above. Both are incorporated. The
+reviewer independently found the intersection calculation
+used in [[file:direct-coordinate.org][the direct quotient]], with the scalar \(b-qa\)
+in place of \(Z\). On \(S/(x)\), trace symmetry pairs the two
+simple roots by \(ab=q\), so \(b-qa=(1+a)(b-q)\) there.
+This alternative requires only the one-entry support and
+tame conjugation. We retain \(Z\) because the geometric proof
+already gives exact roots and the target valuation directly.
+The review packet preceded the direct quotient. It did not
+review the final choice of that map or independently certify
+the cited literature. This is a directed model check.
+
+SHA-256 of packet manifest, prompt and original report.
+
+| [[file:uniform-directed.md][uniform-directed]] | =b4601228f1bd20369fafa5583e56c75cf638c29e5ce1c9d25d9a54c91c5d7825= | =17df64057a76126cf87312aded489adbceedb7429e534f310126101e971663a5= | =29a5a20fd1ac6ac1c5bc7af8822c35abd3054aee395c83a32f3fd869e5b8c915= |
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
