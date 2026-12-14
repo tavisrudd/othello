@@ -1,8 +1,9 @@
 #+title: A conditional proof of central vanishing · sym5-fano-selmer
 #+date: 2026-12-13
 
-Directed internal synthesis for C1554. Read this first for the
-direct route. The linked arguments supply the individual steps.
+Directed internal synthesis for C1554. Start with the later
+[[file:hypotheses.org][input audit]] for the current direct route. It supersedes
+the split orientation, odd projector and global reversal below.
 The [[file:two-routes.org][fixed-prime application of Peng]] is separate. The present
 argument uses neither the conclusion of his 5.1.8 nor a blanket
 cohomology comparison. It retains specific geometric, packet

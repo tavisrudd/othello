@@ -12,11 +12,12 @@ rank-seven test applies only to the proposed argument.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-Concentrate on (D). The principal remaining risks are the scope
-of the classification chain, the period construction and the
-passage from split spectral containment to the actual
-cohomology at the moving level. These are precise problems
-of matching theorems and proving intervening steps. The
+Concentrate on (D). For the current comparison use the
+[[file:split-orientation.org][split sign correction]], [[file:discriminant.org][rank-six reconstruction]] and
+[[file:packet-forcing.org][definite transfer and odd line]]. The principal remaining
+risks are the upstream classification chain, the analytic
+inputs to the period, and local monodromy and integral
+specialization on the raised even space. The
 classification and cohomology results include substantial recent
 preprints. I expect the local reductions to be dischargeable.
 I would not promise an unconditional theorem from this review.
@@ -138,21 +139,22 @@ theorem in a preprint does not certify its proof.
    the coefficients constant and the level can shrink away
    from the split test place to an acceptable one. Keep the
    local half twist and both split factors. Transporting scalar
-   conventions through the determinant datum, computing the
-   Hodge multiplicities and proving rigidity from containment
-   are arguments of §6.7, not corollaries of 5.5.10. See
-   [[file:packet-crosscheck.org][the packet checks]]. A semisimplification alone cannot give
-   the integral lattice or the ramified monodromy operator.
+   conventions through the determinant datum requires the
+   inverse action on character functions. Replace the printed
+   rank-one inference by the [[file:split-orientation.org][determinant twist test]]. The
+   [[file:discriminant.org][discriminant proof]] gets actual equality on every raised
+   even contributor under the Hodge and residual inputs.
+   It does not give an integral lattice comparison or establish
+   ramified monodromy from semisimple local data.
 8. Quantifiers in the contraction route. The rank-six comparison
    is needed on every raised contributor. In rank seven its
-   characteristic-zero Galois conclusion is needed only on
-   the *exact* odd away character. Indeed an exact Hecke
-   functional vanishes on all other rational eigenspaces.
-   On each remaining one the argument with the order-seven
-   element must show that the part outside the trivial
-   summand has no Frobenius eigenvalue one. A list of possible
-   eigenvalues that includes one for the whole space would
-   not prove global invariance.
+   Galois conclusion is needed only on the lift of the
+   definite test. Keep its full finite isotype and the
+   prime-to-\(p\) equivariance on the separate tower. Then
+   [[file:packet-forcing.org][the six-block sign]] forces the middle line and a
+   commutator with the scalar test proves global invariance.
+   The integral pairing proves survival. With only a spherical
+   character one must retain the [[file:packet-check.org][complementary-block test]].
 
 ** Local transfer and the even row, §§6.7–6.8
 :PROPERTIES:
@@ -160,21 +162,16 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-9. Make the following additional scope sentence explicit for
-   (D)(b). Require compatibility of local base change at the
-   moving inert place also for the *definite rank-six*
-   representations in the primitive contribution (5.13)
-   at the *exact* away system \(\phi_0\). The comparison
-   on the two indefinite cohomologies alone would not suffice.
-   The transfer is the given cuspidal \(\Pi_0\) by strong
-   multiplicity one. It meets LTXZZ Definition 1.1.3, including
-   the infinity type. Their Definition 3.2.3 requires agreement
-   almost everywhere, and Proposition C.3.1(2) upgrades it
-   at the specified place for standard definite spaces too.
-   Its proof imports generic classification. Together with
-   C.2.1–2 this is the relevant input to the rational span
-   bound in Lemma 6.12. This looks dischargeable with the
-   same generic packet hypotheses.
+9. Include in (D)(b) the generic packet theorem on the
+   *definite* space for \(\Pi_0\). At the exact split
+   character in (5.13), remove long Arthur strings and
+   apply Ramakrishnan A over \(F/F^+\). Ordinary strong
+   multiplicity one alone would miss the inert primes.
+   The [[file:packet-forcing.org][three reciprocal pairs]] force the original spherical
+   member at the moving place. LTXZZ C.2.1(2) now suffices
+   for the primitive multiplicity bound. This uses neither
+   a moving exceptional-set bound nor the local statement
+   about the raised group in the next item.
 10. For the raised indefinite rank-six contributors,
     [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] p. 168, Lemma C.2.4, uses the actual
     lattice \(\Lambda'\subset(\Lambda')^\vee\) with quotient
@@ -256,15 +253,14 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Match the pure-inner packet labels, split Satake twist and
-   definite rank-six local transfer in one convention. Keep
-   the special-maximal support calculation separate from
-   generic global transfer.
-2. Check the reconstruction on all raised rank-six contributors
-   and the exact rank-seven ones. Freeze the list of accepted
-   classification and cohomology sources only after that check.
-   A specialist should see the [[file:one-factor-review.org][precise local questions]] and the
-   new fixed-lift option separately from the published proof.
+1. Check LTXZZ C.2.4 on the actual raised special maximal
+   lattice, through the full local Galois comparison and
+   the integral tame arrow on each Hecke branch. Verify the
+   fixed-denominator argument on the resulting quotient.
+2. Review the reduced list of classification and cohomology
+   imports with the new sign convention. A specialist should
+   see the [[file:one-factor-review.org][precise local questions]], the fixed-lift option and
+   the [[file:packet-forcing.org][new integral pairing]] separately from the published proof.
 
 * Evidence and limits
 :PROPERTIES:
@@ -308,7 +304,8 @@ audit, with no claim of nonexistence. The
 The search for an unintended hypothesis exposed two distinct
 uses of definite transfer. The odd primitive use is replaced by
 an integral Frobenius correction. The even exact-away use
-survives and belongs explicitly in the hypothesis list. The
+survives for just one simple parameter. The original test
+fixes the local member. The
 Frobenius correction relies on descent of the actual Hermitian
 form and is not a consequence of the geometric fibre type.
 The major unsettled items are the external classification chain
