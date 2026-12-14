@@ -48,7 +48,8 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
-Check the raised congruence action in the [[file:truncated.org][rank bypass]] after the [[file:filtered-check.org][filtered cycle and incidence audit]].
+Check the polarized tangent and split Hecke action in [[file:trace-action.org][the adjoint alternative]].
+- [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle and incidence audit]]
 
 - [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
 - [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
