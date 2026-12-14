@@ -1,8 +1,8 @@
 #+title: frobenius-avoidance · private review and release checks
 #+date: 2026-12-13
 
-See [[file:brief.org][the proposed brief]] and [[file:../editorial/checklist.md][the editorial rules]].
-Pending. Supply the revision and locator for each completed check
+See [[file:brief.org][the brief]] and [[file:../editorial/checklist.md][the editorial rules]].
+Supply the revision and locator for each completed check
 and give the reason for each inapplicable item. Record issues by
 stable ID with severity, evidence, owner, disposition and retest
 per [[file:../editorial/review-workflow.md][the review workflow]]. No assembled paper has been reviewed.
@@ -13,21 +13,25 @@ per [[file:../editorial/review-workflow.md][the review workflow]]. No assembled 
 :ADDED: [2026-12-13 Sun 22:15]
 :END:
 
-- [ ] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use =editorial-charter-template.md= and =editorial-identity-guide.md= in this directory.
-- [ ] Choose one primary community and venue class. Explain its question, why the
+- [X] Choose one primary community and venue class. Explain its question, why the
   answer matters, assumed background, terminology and conventions. Identify the
   adjacent reader and the one transition that reader needs explained.
-- [ ] Locate the principal theorem by stable label. State the mechanism, hardest
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
-- [ ] Assign results to the opening, proof, supporting sections and verification
+- [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+The [[file:brief.org][charter]] cites the two frozen inputs and records the December 13
+decision, title direction, audience and evidence. The new paper has no
+previous PDF. Calibration and scope use the [[file:../C1560/audit.org][partial source comparisons]].
 
 * Review and revision
 :PROPERTIES:

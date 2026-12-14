@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1561
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a plan for a quiet DOI before the global Bloch–Kato review finishes. Private planning only until charter approval.
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -13,6 +13,9 @@
 :END:
 :LOGBOOK:
 - DEPENDS_ON (none) → C1559 C1560 [2026-12-13 Sun 22:10]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state TODO → STARTED [2026-12-13 Sun 22:28]
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -27,7 +30,7 @@
 :END:
 
 Proposed local paper from [[file:../C1554/index.org][C1554]]. Start with [[file:plan.org][the release decision]]
-and [[file:brief.org][the proposed editorial brief]].
+and [[file:brief.org][the editorial brief]].
 
 * Scope and gate
 :PROPERTIES:
@@ -35,8 +38,8 @@ and [[file:brief.org][the proposed editorial brief]].
 :ADDED: [2026-12-13 Sun 22:10]
 :END:
 
-Private planning in notes/C1561. Reconcile [[file:../C1559/index.org][proof]] and [[file:../C1560/index.org][priority]]
-before bringing the scope to Tavis. Approval to draft is pending.
+Use [[file:../C1559/disposition.org][proof disposition]] and [[file:../C1560/audit.org][comparison]]. Prepare papers/frobenius-avoidance,
+its release metadata and authorized local export. Keep reviews private.
 
 * TODO frobenius-avoidance — prepare the independent working preprint for local export
 :PROPERTIES:
@@ -44,6 +47,6 @@ before bringing the scope to Tavis. Approval to draft is pending.
 :ADDED: [2026-12-13 Sun 22:10]
 :END:
 
-After approval, assemble, review and validate one standalone paper.
+Assemble, review and validate one standalone paper.
 Record the [[file:checklist.org][review disposition and release checks]] before local export.
 Tavis controls publication. Keep [[file:../C1554/index.org][sym5-fano-selmer]] separate.

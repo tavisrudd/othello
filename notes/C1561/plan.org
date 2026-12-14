@@ -10,8 +10,8 @@
 Propose one standalone working preprint on the local theorem.
 A reader should be able to verify and use it without any of the
 symmetric-fifth papers. No new version of [[file:../C1554/index.org][sym5-fano-selmer]]
-is needed to release it. Tavis has requested planning. The
-[[file:brief.org][charter]] and public release are undecided.
+is needed to release it. Tavis requested local preparation under the
+[[file:brief.org][charter]]. Publication stays with him.
 
 * Shortest defensible sequence
 :PROPERTIES:

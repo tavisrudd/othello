@@ -1,10 +1,10 @@
-#+title: Proposed editorial charter · frobenius-avoidance
+#+title: Editorial charter · frobenius-avoidance
 #+date: 2026-12-13
 
-Tavis Rudd · [[file:index.org][C1561]] · Proposed alias =frobenius-avoidance=.
-Working title “Which Frobenius eigenvalue ratios are forced in
-conjugate-orthogonal Weil representations?” No manuscript or
-baseline PDF yet. Drafting, title and scope await author approval.
+Tavis Rudd · [[file:index.org][C1561]] · Alias =frobenius-avoidance=.
+Working title “Forced Frobenius Ratios in Conjugate-Orthogonal
+Weil Representations”. New paper, no baseline PDF. The principal
+statement will be =thm:criterion= in the introduction.
 
 * Question and contribution
 :PROPERTIES:
@@ -98,9 +98,13 @@ full reads here. Peng A.1.2 and 3.8.2 motivate contrasting the
 orders of quantifiers. Takanashi 4.1 and 4.3 motivate stating
 the sign on each object explicitly. Mieda's newform paragraph
 at cached lines 1365–75 motivates giving the fixed-line argument
-at its use. [[file:../C1560/plan.org][C1560]] should complete calibration, including
-introductions and theorem framing, and the independent priority
-comparison. These observations carry no priority judgment.
+at its use. Use [[file:../C1560/audit.org::*Four calibration passages for the brief][four further calibration passages]] and [[file:../C1560/audit.org::*Source register][their sources]].
+Peng 2509.18615 A.2.2, Bushnell–Henniart 1103.5316 §1.4
+and Sécherre 1807.07482 Lemma 5.15 and Proposition 9.8
+guide the transition from data to classification and the two
+distinct oddness arguments. Partial checks only. No priority
+judgment. Credit the entire odd-r restriction deduction from
+Peng before distinguishing joint obstructions.
 
 * Decision
 :PROPERTIES:
@@ -108,8 +112,16 @@ comparison. These observations carry no priority judgment.
 :ADDED: [2026-12-13 Sun 22:15]
 :END:
 
-[[file:../C1559/plan.org][C1559]] owns the mathematical objections. [[file:plan.org][The release plan]]
-sets the options after both checks. Record Tavis's decision here
-before drafting. The [[file:checklist.org][private review record]] will hold the
-cold reader's inferred identity, differences, verification and
-release disposition. Earlier local reviews covered narrower texts.
+After the local-first proposal Tavis directed “get the papers
+ready and then continue on the main target till midnight” on
+December 13. Proceed locally under this charter. No publication,
+submission or external contact. Keep the general classification,
+the two forms of bounded advance choice, the single-ratio gcd
+and prescribed sums. State the main quantifiers first, separate
+the GL application, and preserve every mandatory block verbatim.
+
+Use [[file:../C1559/disposition.org][the mathematical disposition]] at =812318938= and the
+[[file:../C1560/audit.org][bounded literature audit]] at =7fa43cf8a=. Both support the
+proposed scope. The [[file:plan.org][release plan]] and [[file:checklist.org][review record]] govern
+the assembled manuscript. A change to the principal theorem,
+audience or split calls for renewed author direction.
