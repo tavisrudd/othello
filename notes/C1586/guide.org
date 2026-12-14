@@ -41,3 +41,29 @@ which retunings are impossible. No arbitrary hardware noise claim.
   What remains true for imperfect endpoints?
 - 06. Resolve an average calibration and join two short arcs or complete
   a forbidden path. Corollaries 7.3 and 8.3. State the practical limits.
+
+* Sign-off
+:PROPERTIES:
+:ID: org:01a2762a-9792-7776-8310-7b99fef6e952
+:ADDED: [2026-12-14 Mon 13:07]
+:END:
+- The seven A4 sheets implement the plan. The cover double mark at
+  (2,1) maps to 01. The matching step is a visual proof conditional
+  on the imported probability bound. Plate 03 separates concentration
+  from the shift contradiction. Plate 06 states the unknown logical
+  action limitation and the fixed-code product-path restriction.
+- Fresh Astra reader recovered both the phase contradiction and the
+  argument attaching arcs. Reversed horizontal subdivisions corrected
+  on 02. Verified all three dots in separate rows and columns in both
+  grids. Replaced the raw squares on 04 with compressed diagonal entries
+  and made m≥3 explicit before the identity. Rechecked all panels.
+- Colour and grayscale review of cover and all six plates, including
+  the threshold chord and both path graphs. Checked byline, subject,
+  language, date, numbering and seven borderless live landing links.
+  Twelve interior labels pass the house checker. Final metadata epoch
+  set to 14 December. All seven image hashes unchanged by date fix.
+- Firefox 159.0.1 on local responsive Markdown, 390×844 and 1440×1000,
+  six jumps with the fold closed and six open, twelve returns at each
+  width. Checked screenshots. No live GitHub rendering tested.
+  Accordion checker and isolated byte rebuild pass. Companion SHA-256
+  428068006a694975a9ddbca8c14f93c6b65e108e9e5f7581a90911238a9d0781.

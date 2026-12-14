@@ -34,7 +34,7 @@ ame_lu — upgrade robust conversion and AME path leakage, review and export
 :ADDED: [2026-12-14 Mon 12:41]
 :END:
 
-Scope covers =papers/ame_lu=, portfolio summary, local mirrors and [[file:release.org][brief, review and release checks]]. Keep [[file:../C1581/index.org][prime-dimensional CSS]] separate.
+Scope covers =papers/ame_lu=, portfolio summary, local mirrors and [[file:release.org][brief, review and release checks]]. See [[file:guide.org][plate plan and checks]], [[file:math.org][mathematical review]], [[file:literary.org][literary review]] and [[file:bridges.org][portfolio bridges]]. Keep [[file:../C1581/index.org][prime-dimensional CSS]] separate. The independent output-only test probe is [[file:../C1587/index.org][C1587]].
 
 * TODO ame_lu — upgrade robust conversion and AME path leakage, review and export
 :PROPERTIES:

@@ -97,31 +97,101 @@ The version-specific passage register and access depths are in
 - [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
   0f5b6f292, author instruction recorded above.
-- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+- [X] Freeze the exact review revision. Follow `review-workflow.md` and use the
   context envelope and role prompts in `prompts/`. Use independent local subagents
   by default. Do not upload private materials. Only prepare external packets when
   requested, with the entire prompt inside.
-- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+- [X] Use fresh Astra or Fable for cold reads. Request a journal-style report from
   the outset covering summary and contribution, significance and scope, correctness,
   exposition and organization, major and minor comments, and a reasoned editorial
   recommendation. Add this requirement to the role prompt. Keep mathematical
   and literary judgments distinct. Withhold the brief, reviews and author intent.
   Record inferred reader, question, result, mechanism and boundaries first.
-- [ ] Reveal the approved brief and calibration in a separate second pass.
+- [X] Reveal the approved brief and calibration in a separate second pass.
   Compare actual and intended readings. Record the smallest sufficient remedy,
   owner and verification for each distinct issue in the private ledger.
-- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+- [X] Check the revised title, abstract, opening, README, diagrams and main proof
   against the brief and evidence. Protect successful explanations. Record reasons
   for net prose growth over 5% using the same scope. This is a diagnostic.
-- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+- [X] For a visual companion, use `notes/visual-proof-design.md` for the plate
   plan, voice, figures, layout and final sign-off. Record the rendered checks
   and review decisions in the private ledger.
-- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+- [X] Resolve correctness blockers. Verify affected claims and the reader's route
   through the rendered version. Record outstanding preferences or accepted limits.
   Stop once the brief is met and no substantive unresolved issue remains.
-- [ ] Record the disposition of the checklist on the owning card. A first release
+- [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* Referee and reading disposition
+:PROPERTIES:
+:ID: org:01a2762a-97a0-7773-b89f-94daceac7691
+:ADDED: [2026-12-14 Mon 13:07]
+:END:
+- Frozen b5575615a went to two fresh Astra readers separately, without
+  the brief. Both recommended minor revisions. Their independent and
+  then calibrated assessments are in [[file:math.org][mathematics]] and [[file:literary.org][exposition]].
+  These are internal AI reviews. No external refereeing is implied.
+- Author-side repairs at 232fe9927. M1 uses the adjoint to transport
+  the form from one base even over extensions. M2 removes the spurious
+  field restriction by shortening the length-six code. M3 distinguishes
+  arbitrary lifts from the forced Pauli at the actual radius. M4 fixes
+  the stabilizer and m≥2 caption. M5 allows zero in the estimate.
+  M6 distinguishes rounded rays. The mathematical reader rechecked
+  all six and the target phases and product-path qualifiers.
+- Repaired collisions on pp. 7, 10 and 24 and shortened the directions
+  for reading the paper. Literary reader verified the source revisions.
+  Rendered checks passed. Two further blind comparisons with 0f5b6f292
+  favoured 232fe9927 with high confidence, specialist A and adjacent
+  coding reader B. Retain the translated distributions in prose by
+  (7.3) and the defined Frobenius and HS conventions. Both optional
+  preferences leave the proofs legible.
+- The same prose diagnostic on numbered section sources, excluding
+  appendices, math delimiters, comments, commands and reference keys,
+  rose from about 12477 to 14563 alphabetic words (+17%). The extra
+  eight pages prove uniform transport, the chart, operational tests
+  and the independent path theorem. The opening now prioritizes the
+  general theorem. At b43a1b414 clarified what the gap is uniform in
+  and replaced the loose converse language with the actual path
+  assertion. Kept the aggregate error bound and existing formal title.
+- Tavis subsequently requested the [[file:guide.org][visual guide]]. That supersedes the
+  initial exclusion. The proof guide finishes with the decisions
+  a calibration permits. Scope of mathematics unchanged.
+
+* Acceptance before export
+:PROPERTIES:
+:ID: org:01a2762a-97a0-7773-b89f-94d9f48db970
+:ADDED: [2026-12-14 Mon 13:07]
+:END:
+Pinned authority 3b2366c3390a008a1b77914774fa5616591f7d23. Main PDF
+086f1d783cb5e89e36cdae533993ea3a3eaf0fe80264eb4bc2109a1399ff117f.
+Clean archive replay passed including byte-identical 55-page PDF,
+guide and images. Authority =make release-check LATEXMK=latexmk=,
+=make software-check=, =make guide-check=, manifest and summary checks
+passed. 41 public files hashed and 84 unchanged formal artifacts
+checked at source. No Lean build or new formal coverage. Protected
+author, citation, licence and disclosure unchanged. Standard formal
+disclosure variant diff empty. Checked comparison register and kept
+priority history private. Both original DOI links retained. Plan and
+audit report 48 files and zero findings.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2762a-97a0-7773-b89f-94d8424442f0
+:ADDED: [2026-12-14 Mon 13:07]
+:END:
+- Settled. Low leakage at two endpoints alone leaves their connection
+  undecided. Corollary 8.3 attaches short arcs and shows that precisely
+  equality of the rounded physical rays decides the question. A logical
+  comparison would miss distinct physical lifts.
+- Settled. Output tests can avoid access to the reference in the
+  stabilizer setting. The stronger universal optimum and minimum number
+  of settings in [[file:bridges.org][Astra's portfolio review]] require [[file:../C1587/index.org][C1587]].
+- Open. The optimized exponential base is optimal within the survival
+  estimate only. No matching extremal path is known here. Keep the
+  actual optimum open as in §8. The crossing-time and parallel-code
+  ideas in the directed review remain private. All were sought during
+  this assignment. No incidental discovery to append.
