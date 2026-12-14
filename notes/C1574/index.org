@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1574
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked to continue both C1571 and C1572 in parallel. Verify the strengthened proof before any manuscript decision.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275cc-420d-7401-91ed-4e60465def53
+:ADDED: [2026-12-14 Mon 11:24]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 11:24]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1574 — ame_lu — independently stress-test the sharp radius and two-state correction in C1571
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275cc-420d-7401-91ed-4e5f3d506c0f
+:ADDED: [2026-12-14 Mon 11:24]
+:END:
+
+ame_lu — independently stress-test the sharp radius and two-state correction in C1571
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275cc-420d-7401-91ed-4e5e26edc150
+:ADDED: [2026-12-14 Mon 11:24]
+:END:
+
+Only notes/C1574/ and C1574 lifecycle entries in notes/ame-lu/. Independently
+prove each asserted bound, or identify the first failed step and a safe repair.
+Check imported facts against papers/ame_lu. Private review only.
+
+* TODO ame_lu — independently stress-test the sharp radius and two-state correction in C1571
+:PROPERTIES:
+:ID: org:01a275cc-420c-7789-851d-dfcfe301ef18
+:ADDED: [2026-12-14 Mon 11:24]
+:END:
+
+Check the Pauli projector argument, phase choices, two-state overlap at
+m=2, distance and leakage thresholds, and optimality in the C1571 proof.
