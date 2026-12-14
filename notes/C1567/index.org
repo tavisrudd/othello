@@ -34,7 +34,8 @@
 :END:
 
 Use [[file:../C1554/reading-order.org][C1554’s proof order]], [[file:../C1554/hypotheses.org][the hypothesis audit]] and [[file:../C1565/assessment.org][the decision to keep reconstruction in the paper]].
-Start from [[file:../C1562/index.org][the conditional revision]] and [[file:brief.org][the revision brief]]. See [[file:visual.org][the visual guide plan]].
+Start from [[file:../C1562/index.org][the conditional revision]] and [[file:brief.org][the revision brief]]. See [[file:visual.org][the visual guide plan]],
+[[file:review.org][the review and disposition]] and [[file:checklist.org][the export checklist]].
 The companion citation is tracked in [[file:../C1568/index.org][C1568 · sym5-fano-heights]].
 
 * Scope and gate

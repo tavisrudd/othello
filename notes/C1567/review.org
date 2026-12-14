@@ -1,0 +1,129 @@
+#+title: sym5-fano-selmer · editorial and mathematical review
+#+date: 2026-12-14
+
+The [[file:brief.org][approved revision]] keeps the integral Selmer basis for 176c2
+independent of the central zero. The even functional equation
+and positive second derivative allow orders zero and two. Only
+the implication under (P) or (D) excludes zero. The [[file:../C1554/hypotheses.org][applicability
+audit]] remains with C1554. Local packaging leaves specialist
+review open. See [[file:checklist.org][export checks]] and [[file:visual.org][plate plan]].
+
+* Review copies and remit
+:PROPERTIES:
+:ID: org:01a27596-e3b4-7071-b89f-075c143d2adb
+:ADDED: [2026-12-14 Mon 10:25]
+:END:
+
+The two isolated Astra readers received the whole manuscript,
+including the abstract and README, without earlier reviews,
+author discussion or charter. The mathematical reader also had
+supplementary evidence. Each returned a journal report. Separate
+passes then received the brief and calibration. These are model
+reviews. Their checks establish neither the imported results nor
+a full replay of the computational proof.
+
+- Manuscript =003fbd078345a9aeb169b9221916424d34d95866=,
+  PDF =96c4945c94fc505e73decbfc69c1c671a2ffa12a249e5bb928ab181d40e7a04f=.
+- Independent guide-only read, PDF
+  =9339d5ddf6b4272b312f150e8e82f521c6bb384e7f99c1c1009a7a535b7631d6=.
+- The hashes below identify the input manifest, full prompt and
+  response before trailing whitespace cleanup. All reads used
+  ephemeral read-only Astra xhigh instances without the web.
+
+| Read | Manifest SHA-256 | Prompt SHA-256 | Reply SHA-256 |
+|------+------------------+----------------+---------------|
+| [[file:math-cold.md][math-cold]] | =45d0e012b55391dc2d1e301e5cb54eed40191793f5a6718450155e57d73d8942= | =381d0350fafd3029bd31f987a554c0aac02f6d59e9b852449b2bc832306ae79c= | =2c6bd1f702a5c22f69429d9deecc5504fc597d523ec0f9044d23f112dcc7ad04= |
+| [[file:literary-cold.md][literary-cold]] | =8d7ccefa795f1f83a079220ca5c9fb128c8df1cbb291e8b2109c260b12bb1c31= | =3b16933dfcead03b528c546c6536c6e2df0ef758dc0f64549d2c08056a16ee57= | =599217bb0d76af63d382861df8e823b0f856e9bf8ec3f86c524edcf0ffefcaaa= |
+| [[file:math-calibrated.md][math-calibrated]] | =960a1b9a8e6a6c258a1267a5de745fc152a70cc28df4af9aa891b33147bff4c1= | =abbd1ffa33d86331131c076f9f1953de6288dd9d407326b4bfa621adef13e5f4= | =875a2d2e9bcd0cbdfe43f18e55412a9958d2ae07e70915434078c3d410628452= |
+| [[file:literary-calibrated.md][literary-calibrated]] | =ccfb737fb1c309e24234b0076d3b6a06e2a8bf0cd0ed80730d6e1d6d1d6755d8= | =65c88efb5c966663379b170c764648de804873001d680777cd24bb29bb1ea070= | =2420253cb15ba2f3620d3126653ae116b7762af954ffed006a1d7733a66df39b= |
+| [[file:guide-cold.md][guide-cold]] | =99f2d962b19442336d10ff0a563956792567f7b1ff54933273af399f896fc42e= | =c7bbaccbeeef21e82f5a64fe91c07c4f8471544a39e319dd166dbc3bc655002c= | =2dd3e56c261bd6008cdbbc90f3be2d95e04f908a0fe64aad332edc164349ffad= |
+| [[file:math-comparison.md][math-comparison]] | =6afec86b5891ce73a309730dc28f04b21b44da6a33c530df2eb92ec34ae6085f= | =35987e2be5e65a5ba32401bfdad31ee668f9ff9e8a3db054124493ad0894132b= | =397a3eec82c67b88cf1ce878cea51f26e791e9de45ac41fdee6daa1f099d77a1= |
+| [[file:literary-comparison.md][literary-comparison]] | =8e86ca41b388098af24eaf1f38afb34bb5bb8295a9b50d1059a5236a9a7274eb= | =a2c424062f857baf62a8384cdf43a425dd6cca40c5882d6c977f6115f31c24d2= | =141e9ecfe37359695547f3942af2a953ab6dd189008520a071fdcb8af4aff95b= |
+
+Two fresh readers compared =eb3927c8f36bd4418fa1ad7dbde051e3f1f5da99=
+without the referee dialogue. The mathematical comparison used
+the cold copy and the supplied height passages. The literary
+comparison used the v0.7.0 baseline. Both preferred the new
+account of the proof. The arithmetic check recovered the field
+discriminant, the strict separation from one and the scale of
+the height determinant. It tested the specialization argument
+independently of the external automorphic inputs.
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27596-e3b4-7071-b89f-075b9aa4f437
+:ADDED: [2026-12-14 Mon 10:25]
+:END:
+
+The cold readers recovered the intended question and community.
+They located the meeting of the two bounds at seven and saw
+why one cycle reappears at 29. They distinguished the certified
+estimates from the central vanishing implication. Both calibrated
+reads recommended a limited revision. The revising editor checked
+the following changes against the primary text and artifacts.
+
+1. M1. In §4.3 direct the reader to the discriminant calculation
+   in =selmer_relative_regulator.py=, lines 122–128. The field
+   script establishes the degree and signature.
+2. M2. In §7.1 specify the two nonunit controls and the basis
+   change at 65731. Check against =selmer_descent_rows.py=,
+   lines 223–249. Keep the separate rescaling test K2 distinct.
+   The earlier wording implied a check on unit rows.
+3. L1. In §§6.10 and 8 and the README identify the determinant
+   computed in =sym5-fano-heights=. Checked its normalization,
+   common cycles and enclosures in the opening, =green.tex=
+   and =analytic-enclosure.tex=. Exact agreement with the
+   proposed rational factor remains open. The companion's use
+   of analytic order needs separate qualification in [[file:../C1568/index.org][C1568]].
+4. L2–L5. Name the assumed comparison in the abstract, including
+   its portfolio copy. Explain separation from the integer one
+   in the introduction and the remark in §4. State the field of
+   definition in §6.4 and trim the repeated transition in §5.
+   Keep the locally defined lattice letters and the audit detail
+   in §7. Neither optional change would alter the reader's route.
+5. The guide reader checked the three kernel lines, unit matrix,
+   denominator separation, precision loss and analytic orders.
+   On plate 2 include projection to the seven-primary part. On
+   plate 3 state that the four negatives form a basis and that
+   both conditions are necessary. On plate 6 specify compatibility,
+   Frobenius invariance and existence of the Mayer–Vietoris lift.
+   On plate 7 use the multiplied class throughout, charge its cost
+   to c, write M z_v = 0, and explain local orthogonality above 29.
+   The bound holds for every L ≥ m. No claim about attainability
+   of arbitrary L is required.
+
+6. Comparison pass. Keep the visual companion near the opening
+   per the series convention. The introductory question already
+   precedes Selmer notation. Relabel the contextual paragraph on
+   Frobenius ratios and geometric classes. Restore explicit
+   dependency on the integral source and mixed and diagonal
+   frames in §6.10 and the README. Checked the three identifications
+   in =sym5-fano-heights/sections/green.tex=, lines 20–60, and the
+   statement of the marked source specialization. Add the
+   discriminant of M to the regulator row in Table 7 after
+   checking the exact identity in the script. Inspected the
+   new pages 74 and 76 after rebuilding.
+
+* Final comparison and visual inspection
+:PROPERTIES:
+:ID: org:01a27596-e3b4-7071-b89f-075aa7ae6316
+:ADDED: [2026-12-14 Mon 10:25]
+:END:
+
+The revised paper has 85 pages against 87 in v0.7.0. Approximate
+same-scope English word counts are 35,115 in the baseline, 34,098
+in the cold copy and 34,139 in the revision. Expand the main TeX
+inputs and stop at the disclosure. Remove comments, math, tables,
+figures, commands and reference keys, then count words of letters
+with internal apostrophes or hyphens. No general cut target.
+
+Reviewed the rendered manuscript and revisited the affected pages
+after correction. Checked all nine guide pages in colour and
+grayscale. A4 landscape, English metadata, author, title, numbers,
+running heads, nine borderless repository links and all 16 panel
+labels passed. The README has a cover and eight linked thumbnails.
+All eight jumps and returns worked in a local Firefox rendering at
+1260 and 390 pixels. The guide has nine matching full-size images
+with individual alt text, regenerated at 180 dpi. The related
+papers section distinguishes independent context, methods reused
+in other settings and conclusions with separate assumptions.
