@@ -106,7 +106,9 @@ why this extra condition can be imposed simultaneously.
   First use [[file:source-repairs.org][the tempered split spectra]] to exclude longer
   Arthur strings on both definite outputs. Apply [[file:auxiliary.org][the degree-one comparison]]
   only to the resulting isobaric transfers. Keep the local packet conditions at the inert
-  places. At ℓ the spherical Rankin integral preserves a
+  places. At ℓ first identify the two unramified local members
+  and compatible hyperspecial subgroups. The spherical Rankin
+  integral then preserves a
   nonzero period. The finite type at t has done its job.
   The definite period vector need only be fixed by suitable
   open subgroups there.
@@ -206,6 +208,11 @@ Let D(M)=H¹(I_w,M) with its tame twist. Let y be the inertia
 restriction of the localized Abel–Jacobi class of the diagonal
 in D(A⊗B). It is Frobenius fixed.
 
+Use [[file:cone-compatibility.org][the supported cone lemma]] at finite coefficients and take
+limits. In particular first apply a finite multiplier killing
+the generic degree-twelve class. Form the cones for its finite
+union of supports before localizing the ambient terms. D is
+inertia cohomology. No invariant functor enters this descent.
 The two nearby-cycle triangles in [[file:filtered-check.org][the filtered argument]] and
 [[file:truncated.org][the edge test]] give an away-stable submodule Y containing
 y. They give a linear functional on Y to A_L by lifting to
@@ -235,9 +242,34 @@ condition.
 On the even side [[file:integral.org][matrix units]] give a rank-six representation
 r_S^c(3) with the selected split embedding of [[file:normalization.org][the Satake dictionary]]
 over the reduced split Hecke image S tensored with a finite
-multiplicity module U. The oriented tame calculation makes
-the relevant coinvariants copies of U/xU, with x the tame
-entry. The unramified quotient S/(x) receives a map from R, as shown in
+multiplicity module U. Use only the matrix-units step of
+integral.org, with S
+as in [[file:trace-action.org][the split trace argument]]. In particular there is no
+appeal to integral.org steps 1–2 for existence or freeness.
+
+For each characteristic-zero component the local support at
+the nonsplit special maximal level is the unramified pairs
+plus the untwisted Steinberg pair by the proof of LTXZZ
+deformation Corollary 2.3.7. Use the simple generic RACSDC
+transfer and Proposition 2.3.3(2a) here. In the untwisted
+arithmetic convention the pair is p⁻⁶,p⁻⁴. These are simple
+modulo 29, so the two lines split over S. On the remaining
+block inertia acts trivially, first rationally and then by
+reducedness. For a tame generator let X=T−1. On the pair
+X²=0 and ΦXΦ⁻¹=p²X. Thus X goes from p⁻⁶ to p⁻⁴ since
+p⁴ is not 1 modulo 29. In bases of the lines write x for
+this entry. This is the orientation in [[file:strata.org][the tame calculation]],
+using only that identity and no ramified freeness assumption.
+Conjugation transports the generator and lattice. Twisting
+by three makes the two roots 1 and p². Taking coinvariants
+then twisting by −1 leaves U/xU on the residual-one part,
+tensored with the trivial odd image. Changing line bases or
+the tame generator only multiplies x by a unit. The proof uses
+the local support of Corollary 2.3.7. In Weil–Deligne notation
+the nilpotent operator is the logarithm of the unipotent
+matrix, not the unipotent matrix itself.
+
+The unramified quotient S/(x) receives a map from R, as shown in
 [[file:adjoint-check.org][the descent argument]]. The distinguished root evaluation
 vanishes there and has valuation L at θ. Multiplication by
 u₀ therefore kills every even split character difference and
@@ -316,10 +348,12 @@ odd image first and the fixed adjoint ring. It supersedes
 earlier formulas with an extra b, a full raised quotient of
 length m, or the old valuation of the unmodified period.
 
-Highest remaining proof risk is compatibility across the
-geometric and Hecke steps. Check the integral identification
-of the actual localized cycle with y, the stability and
-character action on Y, and the precise oriented tame entry
-on every raised contributor in one set of conventions.
+The [[file:cold-assembly.org][first independent read]] concerns the previous revision.
+The supported cone lemma fixes the comparison before taking
+invariants. The corrected orientation follows on the reduced
+Hecke image. The new proofs require independent review,
+especially the supported fundamental class and integral tower
+compatibility. For every sufficiently large m the place may
+change. The constants and reference module stay fixed.
 The source dependencies in the opening list remain explicit.
 No external referee has reviewed this assembly.

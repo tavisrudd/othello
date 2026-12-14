@@ -25,7 +25,7 @@ and unramified outside Σ (LTXZZ deformation 3.1.6–7). Absolute
 irreducibility on $G_F$ gives representability. This uses no
 patching, minimal local conditions or freeness theorem.
 
-For every map from P to a finite local O-algebra keep the map
+For every map from P to a finite-length local O-algebra keep the map
 if, at each coefficient place on F, the underlying finite
 representation is a subquotient of a lattice in a crystalline
 representation with the chosen weights. Put R equal to P modulo

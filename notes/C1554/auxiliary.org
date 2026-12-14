@@ -299,6 +299,9 @@ The vector selection, central order and singleton now have
 specific reductions. The unitary-tuple restriction disappears
 by calibration of two fixed characters. The global comparison
 needs the degree-one theorem or another density argument.
+For the definite outputs apply [[file:source-repairs.org][the split spectrum argument]]
+before the degree-one theorem. At inert places use
+[[file:theta-repair.org][the tempered big-lift argument]].
 The extra split type forces genericity under the indicated
 classification input. The q-component then forces simplicity.
 See [[file:assembly.org][the assembled implication]] for the type projection and level

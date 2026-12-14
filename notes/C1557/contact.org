@@ -15,4 +15,14 @@ give exactly (1−(−q)^d) times that product as the coefficient
 in (q+1)R°. The distinction affects the rank-six raising
 relation. Is there a correction or a preferred version to cite?
 
+Two smaller points may be worth checking in the same version.
+
+- In 5.11.3(5), p. 98, is the class f the relative hyperplane
+  class of the trivial projective-line bundle, represented by
+  a section?
+- On p. 117, with v and v′ ordered as on p. 116 and arithmetic
+  Frobenius, should the inertia formula read (t−1)v=xv′?
+  The relation Φ(t−1)Φ⁻¹=p²(t−1) on this square-zero block
+  sends the p^{−2r} line to the p^{−2r+2} line.
+
 Thank you for your help.

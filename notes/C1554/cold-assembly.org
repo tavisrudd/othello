@@ -37,7 +37,21 @@ Upstream follow-up belongs to [[file:../C1556/index.org][C1556 · Peng]] and
 The 13 December arXiv version checks found [[https://arxiv.org/abs/2509.18615][Peng v1]] and
 [[https://arxiv.org/abs/1912.11942][LTXZZ v3]]. Check journal versions before correspondence.
 
-The following is the coordinator's triage. The source objections
+The [[file:assembly.org][revised assembly]] answers the first report as follows.
+
+| Referee | Argument to review in the revision |
+|---------+------------------------------------|
+| 6.1, 6.4 | [[file:source-repairs.org][Different lifts, one residue character and the two incidence derivations]] |
+| 6.2 | [[file:theta-repair.org][Tempered big lift and odd quotient]] |
+| 6.3 | [[file:source-repairs.org][Tempered split spectra before degree-one comparison]] |
+| 6.5 | [[file:cone-compatibility.org][Compatible cones before localization and passage to limits]] |
+| 6.6 | [[file:odd-reference.org][Fixed odd reference tower and integral translations]] |
+| 6.7 | [[file:source-repairs.org][Concentration, limit and adjoint inputs]] and [[file:normalization.org][classification status]] |
+
+These are proposed repairs. Sol checked the cone construction
+and Terra checked the two source corrections. A new independent
+review of the combined argument remains outstanding.
+The following is the coordinator's original triage. The source objections
 are the reviewer's findings. Keep the reviewed revision fixed.
 C1554 owns all seven checks. Each remains open until replayed.
 Astra found the split type, packet reduction, adjoint isolation
@@ -80,7 +94,7 @@ in odd rank could provide a single integral reference tower.
 The unresolved point is transport of the fixed Hecke action at
 the selected levels, beyond isomorphism of abstract groups.
 The two apparent source errors have proposed local repairs.
-Neither proposed repair has yet been incorporated. No verdict
+The revised argument incorporates both proposed repairs. No verdict
 on the original release or the second fibre follows from this
 limited review.
 

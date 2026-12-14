@@ -59,6 +59,12 @@ arithmetic lift still acts as prescribed on the unramified
 elliptic, cyclotomic and quadratic data. Use that same lift
 in the joint image before taking its prime-to-ℓ part.
 
+The bound P>ℓ is convenient. As Terra observed, this particular
+construction only needs P>2r, P≠ℓ and P not dividing ℓ−1.
+The first condition is sharp for r distinct inverse pairs on
+one cyclic group of order P. The last condition is forced for
+avoidance of the entire prime field by characters of order P.
+
 This proof covers the required moving choice of a sufficiently
 large fixed avoiding place. It makes no assertion for arbitrary
 forbidden sets at a prespecified small local field. The six
@@ -201,7 +207,7 @@ Partial primary reads in the cached extracts. Peng v1
 19119–19257 and PDF p. 157. Hashes respectively
 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
 and 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
-LTXZZ deformation v1 394–429, SHA-256
+LTXZZ deformation v1 394–429, 473–489, 2429–2446, SHA-256
 fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
 [[https://arxiv.org/abs/2505.04329v2][Yang–Zhu v2]] 93–112 and 133–142,
 16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea.
