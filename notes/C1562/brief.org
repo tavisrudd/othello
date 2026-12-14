@@ -79,3 +79,18 @@ mandatory blocks and independent algebraic sections intact. The
 Reconcile the revised text with the evidence before any release.
 A fresh independent reader must see the assembled paper before
 recommendation. No external correspondence is authorized.
+
+* Working source and review boundary
+:PROPERTIES:
+:ID: org:01a27312-0f8c-7480-b278-d4866276f461
+:ADDED: [2026-12-13 Sun 22:41]
+:END:
+
+Use the linked monorepo worktree =~/.cache/othello/c1562-revision=,
+branch =private/c1562-sym5-fano-selmer=, solely for
+=papers/sym5-fano-selmer=. Its =a7410686b= base has the identical
+paper tree and PDF to the baseline above. Keep the main branch and
+the standalone release at the old text. Put the private compiled
+reading copy and review record on this card. Incorporation into
+the principal paper and any later downstream export are separate
+decisions after reviewing the mathematics.
