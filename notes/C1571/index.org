@@ -1,0 +1,55 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1571
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested a sub to pursue C1569’s first-ranked lead. Independently check the compatibility input and proof before any paper revision.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275c3-d204-71d9-8026-84622bb68947
+:ADDED: [2026-12-14 Mon 11:14]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 11:15]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1571 — ame_lu — verify the uniform character correction, sharp radius and leakage bound
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275c3-d204-71d9-8026-8461dd9a0aac
+:ADDED: [2026-12-14 Mon 11:14]
+:END:
+
+First lead in [[file:../C1569/ev.org][C1569]]. Check the input in ame_lu before reading
+the proposed improvements in C1569.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275c3-d204-71d9-8026-8460fe3a4f87
+:ADDED: [2026-12-14 Mon 11:14]
+:END:
+
+Write only notes/C1571/ and the associated ame-lu card lifecycle records.
+Deliver a private dated Org proof check with explicit hypotheses and constants.
+No manuscript, Lean, release, novelty or outreach work.
+
+* STARTED ame_lu — verify the uniform character correction, sharp radius and leakage bound
+:PROPERTIES:
+:ID: org:01a275c3-d204-71d9-8026-845feb641a6b
+:ADDED: [2026-12-14 Mon 11:14]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 11:15] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Independently rederive (6.5), cleaning and transition compatibility. Then
+stress test the proposed character, collective, chart and leakage estimates
+in C1569/checks.org and C1569/brainstorm.org part A. Stop with a proof or
+precise gap, the next decisive check, and an ej + tt mystery ledger.
