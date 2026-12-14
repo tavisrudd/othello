@@ -1,0 +1,81 @@
+#+title: sym5-fano-selmer · exact replay for the analytic implication
+#+date: 2026-12-13
+
+All ten comparisons succeeded. From the repository root, with
+Nix providing SageMath 10.9, Arb as shipped with it, and PARI/GP
+2.17.3, use
+
+#+begin_src sh
+set -euo pipefail
+bash notes/C1554/replay.sh | cmp - notes/C1554/replay.json
+#+end_src
+
+The [[file:replay.sh][runner]] extracts the tracked verification directory at
+=a7410686b181cbf5a26902fcacd3b7d35401ea75= into a clean temporary
+directory and checks all 112 manifest entries before and after.
+The directory's Git tree is =ccd31ce93faff2ead8b4a5fa0207692ea014efe6=.
+The [[file:replay.json][certificate]] records the ten matching files, two smoothness
+checks, versions and byte lengths for all entries of the
+[[file:../../papers/sym5-fano-selmer/verification/SHA256SUMS][SHA-256 manifest]]. The manifest is 9838 bytes, SHA-256
+=8348af02b3d532f61b4fbf84b14228b65eb32aab10f0f205c988d9630f7e4f2f=.
+The runner is 2324 bytes, SHA-256
+=1d61dfabfa94109800bce395981b0758f8600b5ffa2ee748fb30ce1295c23853=.
+The certificate is 4481 bytes, SHA-256
+=a0b3f84dd42332dab15296f18bf25401c26f53b2b9f01b0adba07f6824db43aa=.
+
+* Scope and result
+:PROPERTIES:
+:ID: org:01a27314-443e-73ab-b472-fd0cd46f7b9f
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+The target is the existing released evidence, so this replay needs
+the actual Sage and GP programs. Ergodis and Evolve cannot replay
+their Sage elliptic-curve and Arb interval semantics byte for byte.
+No search, stochastic sampling, new numerical algorithm or change
+to the producers. All parameters are in the pinned programs.
+
+1. [[file:class29-audit.org][Class at 29]]. In addition to the reciprocal-pair and Frobenius
+   intersection comparisons, both markings 29 and 42 pass the cubic
+   smoothness check over the field of 71 elements. The two-trace
+   recount and both incidence evaluations agree, in the prescribed
+   order, on 6027 and 4116 lines and logs 81 and 63. The GP
+   contraction and elliptic transport and the Sage record agree
+   with the reported point (20,32) of order 29. The arithmetic
+   record for 29 matches as well. The two counts share the marked
+   edge maps. The independent inputs are different enumerations
+   and the signed tensor and global torsion checks. Neither the GP
+   log inputs nor the rational global injection is certified by
+   the GP calculation alone.
+2. [[file:../../papers/sym5-fano-selmer/verification/central_derivative.py][Central derivative]]. With conductor 659664896, cutoff 320000,
+   96-bit balls, mesh 1/7 and 210 steps per side, the replay
+   matches 40.146611 < L″(3) < 40.146971. The central enclosure
+   contains zero. It gives no proof of exact vanishing.
+3. [[file:../../papers/sym5-fano-selmer/verification/cm_transfer.py][Rational twist exclusions]]. The inequalities below are strict.
+   The producer recomputes the balls using the twisted minimal
+   models and asserts containment before printing rational endpoints.
+
+| d | conductor | cutoff | lower | upper |
+|---+-----------+--------+-------+-------|
+| 3 | 1878498864 | 400000 | 0.945 | 0.947 |
+| −11 | 7256313856 | 800000 | 5.389 | 5.392 |
+| −33 | 20663487504 | 1400000 | 0.383 | 0.386 |
+
+The analytic replay shares the original coefficient library and
+integration code. Correctness of the local data, signs, Mellin
+inversion and error bounds requires the separate [[file:analytic-inputs.org][mathematical audit]]. This check does not rerun the rank upper bound at seven,
+verify the Shimura-variety comparison or invoke an automorphic
+vanishing theorem.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27314-443e-73ab-b472-fd0b12ccb61b
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+The torsion detector is local at 71 but its injectivity after
+rationalization is global, via Frobenius at 5. This accounts for
+the simultaneous vanishing of rational local cohomology at 71.
+The three strict intervals exclude every auxiliary factor.
+The unresolved implication is exact central vanishing over the
+biquadratic field. Narrower numerical enclosures could not settle it.

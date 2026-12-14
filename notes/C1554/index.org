@@ -48,6 +48,8 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:reviews-2.org][the current conditions and second referee report]].
+The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
+See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][private revision]].
 Compare [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
 Read [[file:assembly.org][the assembled direct implication]] and [[file:auxiliary.org][the auxiliary period audit]].
 See [[file:automorphic-inputs.org][classification, block twists and local compatibility]].
