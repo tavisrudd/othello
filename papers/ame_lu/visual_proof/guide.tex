@@ -1,0 +1,471 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Close Is Close Enough?},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Robust Local-Unitary Rigidity of Stabilizer AME States}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/ame-lu}{\mono{github.com/tavisrudd/ame-lu}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\newcommand{\gap}{\par\vspace{7pt}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\halfgrid}[1]{
+ \foreach \i in {0,...,2} {
+ \node[blue] at (\i,0.8) {$\i$};
+ \node[blue] at (-.8,-\i) {$\i$};
+ \foreach \j in {0,...,2}{
+  \pgfmathtruncatemacro{\u}{mod(\i+\j,3)}
+  \pgfmathtruncatemacro{\v}{mod(\i+2*\j,3)}
+  \ifnum\u=0 \fill[blue!9] (\j-.48,-\i-.48) rectangle ++(.96,.96);\fi
+  \ifnum\v=1 \draw[red,line width=1.1pt] (\j,-\i) circle (.39);\fi
+  \node at (\j,-\i) {\large$\textcolor{blue}{\u}\,\textcolor{red}{\v}$};
+ }}
+ \node at (-.85,.8) {$x\backslash y$};
+ \foreach \k in {-.5,.5,1.5,2.5}{\draw[secondary] (\k,.5)--(\k,-2.5) (-.5,-\k)--(2.5,-\k);}
+}
+\mono{VISUAL GUIDE / QUANTUM ERROR CORRECTION}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How close is\\close enough?\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the proof and its uses\par}
+\vspace{28pt}
+{\sizeat{13}{16}Robust Local-Unitary Rigidity of\\Stabilizer AME States\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\vspace{30pt}
+
+{\sizeat{12}{15}Change the basis at each site of a quantum state. You
+almost reach the target. Can you correct the last bit of error, or
+could the target lie just out of reach?\par}
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}
+\hfill\argumentlabel{exact example}\par
+\centering
+\begin{tikzpicture}[x=2.05cm,y=2.05cm]
+\halfgrid{}
+\node at (1,-3.04) {\large $\textcolor{blue}{x+y}\qquad\textcolor{red}{x+2y}\pmod 3$};
+\end{tikzpicture}\par\vspace{10pt}\raggedright
+\captionline{Read the shaded squares, then the circled ones. The first digit is zero on one set, the second is one on the other. Only one square carries both marks. Every pair of digits has its own square.}
+\end{minipage}
+\vfill\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{PERFECT TENSORS}{Hide any two digits. Can you recover them?}
+{Give the nine strings $(x,y,x+y,x+2y)$ equal amplitudes $1/3$. All arithmetic on the four sites is modulo three.}
+\begin{panel}
+\sub{Read across the cut}{exact example}
+Take the first two digits as an address and the last two as its
+image. Match each address on the left with its image on the right.
+\begin{fig}
+\foreach \x/\a/\b in {1/00/00,2/01/12,3/02/21,4/10/11,5/11/20,6/12/02,7/20/22,8/21/01,9/22/10}{
+ \pgfmathsetmacro{\y}{5.45-.54*\x}
+ \node at (2,\y){$\a$}; \node at (10,\y){$\a$};
+ \pgfmathtruncatemacro{\n}{3*mod(floor((\x-1)/3)+mod(\x-1,3),3)+mod(floor((\x-1)/3)+2*mod(\x-1,3),3)}
+ \draw[blue!73,line width=.8pt] (2.55,\y)--(9.45,{4.91-.54*\n});
+}
+\draw[white,line width=4pt] (2.55,1.13)--(9.45,4.37);
+\draw[highlight] (2.55,1.13)--(9.45,4.37);
+\fill[red] (2.55,1.13) circle (2pt) (9.45,4.37) circle (2pt);
+\end{fig}
+\captionline{The cover's double mark is the string $21\,01$. Each digit pair occurs exactly once on each side.}
+\gap
+Any two of the four linear forms are independent. So this picture
+is a permutation whichever two sites we hide. Tracing out the hidden
+pair kills every off-diagonal term. The visible pair has density
+matrix $I/9$.
+\gap
+This state is a stabilizer state. For example, adding the string
+$1011$ simply replaces $x$ by $x+1$, permuting the nine terms.
+The third digit must equal the sum of the first two. This gives a phase check on the
+first three sites. Section 4.1 gives the four checks that single out
+the state.
+\end{panel}\hfill
+\begin{panel}
+\sub{Leave just two sites in common}{local argument}
+An absolutely maximally entangled (AME) state on $2m$ sites looks
+maximally mixed on any $m$. For $m\ge2$ we can compare two
+states using only two sites.
+\begin{fig}
+\foreach \i in {1,2,3,4}{
+ \node at (2.5*\i,4.9) {site $\i$};
+ \draw[secondary!40,dotted] (2.5*\i,4.45)--(2.5*\i,.38);}
+\draw[blue,line width=2pt] (2.5,3.78)--(7.5,3.78);
+\draw[other] (5,2.38)--(10,2.38);
+\foreach \i in {1,2,3}\fill[blue] (2.5*\i,3.78) circle (4pt);
+\foreach \i in {2,3,4}\draw[gold,thick,fill=white] (2.5*\i-.14,2.24) rectangle ++(.28,.28);
+\foreach \i in {2,3}\draw[highlight,->] (2.5*\i,1.95)--(2.5*\i,1);
+\node[left,blue] at (1.3,3.78) {$P$};
+\node[left,gold] at (1.3,2.38) {$Q$};
+\node[left] at (1.65,.58) {$PQP^\dagger Q^\dagger$};
+\foreach \i/\v in {1/I,2/C_2,3/C_3,4/I}\node at (2.5*\i,.58) {$\v$};
+\end{fig}
+\captionline{Supports for $m=2$. Outside the intersection a factor meets its own inverse. The surviving factors need not be scalar.}
+\gap
+Take a product symmetry $P$ of the proposed state and one $Q$ of
+the target. With these supports the target expectation of their
+commutator is exactly
+\[
+       \frac{\tr C_2}{3}\,\frac{\tr C_3}{3}.
+\]
+In general take two sets of $m+1$ sites meeting in two. Replace
+each $3$ in the denominators by the local dimension $q$.
+\end{panel}
+\takeaway{Two sites suffice to compare symmetries, however many sites the state has.}
+
+\plate{2}{LOCAL BASES}{The most likely labels must match}
+{Fix two additive stabilizer AME states on $2m$ sites, $m\ge2$, $q$ a prime power. Keep the site labels fixed.}
+\begin{panel}
+\sub{Turn the two traces into a test}{from the paper}
+Write $U=\bigotimes U_i$ for the proposed basis change. The local Weyl operators (shifts and phases) form an orthonormal
+basis for the normalized trace inner product. A Clifford permutes
+their lines. An arbitrary change of basis can spread a Weyl operator
+over many lines.
+\begin{fig}
+\foreach \i/\a/\b in {1/0.125/0.0625,2/0.75/0.0625,3/0.0625/0.8125,4/0.0625/0.0625}{
+ \pgfmathsetmacro{\y}{5.5-1.12*\i}
+ \fill[blue!80] (3,\y-.16) rectangle ++({-2.6*\a},.32);
+ \fill[blue!80] (9,\y-.16) rectangle ++({2.6*\b},.32);
+ \node at (3.68,\y) {$u_{\i}$}; \node at (8.32,\y) {$v_{\i}$};}
+\foreach \i/\j in {1/2,3/1,4/4}\draw[secondary] (4.2,{5.5-1.12*\i})--(7.8,{5.5-1.12*\j});
+\draw[highlight] (4.2,3.26)--(7.8,2.14);
+\node at (1.8,5.13) {$\mu$};\node at (10.2,5.13) {$\nu$};
+\node at (6,.28) {allowed pairs};
+\end{fig}
+\captionline{\argumentlabel{illustration} --- Four bins show the matching rule only. The bar lengths are schematic and do not represent the threshold.}
+\gap
+Expand the two shared factors of $P$ in this basis. Squared coefficient magnitudes give independent
+draws $u,v$. Here $P$ is a source stabilizer conjugated by $U$. The target stabilizers on the first support pair each
+$u$ with just one $v=M(u)$ and conversely. Averaging over target
+stabilizers on the other support tests this match. For state error
+$\varepsilon$ (vector distance up to phase), equation (7.1) gives
+\[
+ \Pr[v=M(u)]\ge(1-2\varepsilon^2)^2\ge49/64\quad
+ (\varepsilon\le1/4).
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Follow the largest row and column}{visual proof}
+For any independent draws with match probability above $3/4$, put
+the largest row first and the largest column first. Size each cell
+by its probability.
+\begin{fig}
+\begin{scope}[shift={(.8,.25)}]
+\fill[blue!9] (0,4.3) rectangle (3.87,.43);
+\foreach \x in {0,3.87,4.085,4.3}{
+ \draw[secondary] (\x,0)--(\x,4.3);
+ \draw[secondary] (0,{4.3-\x})--(4.3,{4.3-\x});}
+\foreach \x/\y in {1.72/2.58,3.9775/.3225,4.1925/.1075}\fill[blue] (\x,\y) circle (2.35pt);
+\draw[blue,very thick] (1.72,2.58) circle (.23);\node at (1.72,1.65) {$>9/16$};
+\node at (2.15,4.8) {match};
+\end{scope}
+\begin{scope}[shift={(6.9,.25)}]
+\fill[red!10] (0,4.3) rectangle (3.87,.43);
+\foreach \x in {0,3.87,4.085,4.3}{
+ \draw[secondary] (\x,0)--(\x,4.3);
+ \draw[secondary] (0,{4.3-\x})--(4.3,{4.3-\x});}
+\foreach \x/\y in {1.72/.3225,3.9775/2.58,4.1925/.1075}\fill[blue] (\x,\y) circle (2.35pt);
+\draw[highlight] (1.5,2.36)--(1.94,2.8) (1.94,2.36)--(1.5,2.8);
+\node at (1.72,1.65) {miss $>9/16$};
+\node at (2.15,4.8) {impossible};
+\end{scope}
+\end{fig}
+\captionline{Dots mark the chosen bijection. The example has weights $(0.9,0.05,0.05)$ on each axis. The argument works for any number of labels.}
+\gap
+A match has probability $\sum_u\mu(u)\nu(Mu)$, a weighted
+average of column masses. It cannot beat the largest column.
+Exchange the axes. Both maxima exceed $3/4$.
+\gap
+Their intersection alone has mass above $9/16$. Missing it would
+spend more than the entire allowed miss probability of $1/4$.
+So the two most likely labels must match.
+\end{panel}
+\takeaway{Each input Weyl line now has a unique favourite, and the favourites agree across every pair.}
+
+\plate{3}{THE PHASE AMBIGUITY}{Getting the labels right is only half the problem}
+{Theorem 7.1 builds local Cliffords $K_i$ from the favourites. By Theorem 1.4 the labels now agree. The phases might still differ.}
+\begin{panel}
+\sub{A shift would move too much mass}{local argument}
+Cut the sites into equal halves $A,B$. A wrong set of phases
+would shift the Weyl labels on $A$ by a nonzero vector $v$.
+Look at a coordinate where $v_i\ne0$.
+\begin{fig}
+\node[anchor=west] at (.2,5) {minimum masses required in the same row};
+\draw[secondary] (.5,3.6) rectangle (11.5,4.32);
+\fill[blue!65] (.5,3.6) rectangle (6.99,4.32);
+\node at (3.74,3.02) {at $0$ \quad $>0.59$};
+\draw[secondary] (.5,1.52) rectangle (11.5,2.24);
+\fill[red!55] (5.45,1.52) rectangle (11.5,2.24);
+\node at (8.47,.94) {at $v_i$ \quad $>0.55$};
+\draw[densely dashed] (5.45,1.45)--(5.45,4.45) (6.99,1.45)--(6.99,4.45);
+\draw[<->,thick] (5.45,2.63)--(6.99,2.63);
+\node[anchor=west] at (7.12,2.63) {excess $0.14$};
+\end{fig}
+\captionline{Each bar has capacity one. Distinct labels are disjoint events, so their minimum masses must fit side by side.}
+\gap
+Write the residual $K_j^\dagger U_j$ in the Weyl basis. Let $p_j$
+be its squared mass off the identity. On $B$ draw those labels
+independently and transport them to $A$ by the stabilizer correspondence.
+\gap
+Equation (7.3) leaves more than $0.59$ at zero after the shift.
+The row estimate in \S7 gives $\sum_{j\in B}p_j<0.45$. Hence with
+probability above $0.55$ all draws are zero and the shift leaves
+$v_i$. The two labels must coincide. Thus $K=\bigotimes K_i$ converts
+the states exactly up to phase.
+\end{panel}\hfill
+\begin{panel}
+\sub{Add all the errors before estimating}{local argument}
+Exchange the halves to get $D=\sum_j p_j<0.9$. The collective
+estimate of \S7 uses the absence of low-weight stabilizers to give
+\[
+ f(D)=D(1-D/4-\sqrt{D/2})\le\varepsilon^2\le1/16 .
+\]
+\begin{fig}
+\begin{scope}[shift={(1.45,.8)},x=10.75cm,y=22cm]
+\fill[red!7] (.085,0) rectangle (.9,.182);
+\draw[axis] (0,0)--(.95,0) node[right] {$D$};
+\draw[axis] (0,0)--(0,.19) node[above] {$f$};
+\draw[other] (0,.0625) node[left,ink] {$1/16$}--(.91,.0625);
+\draw[solidline,domain=0:.9,samples=91] plot (\x,{\x*(1-\x/4-sqrt(\x/2))});
+\draw[red,dashed,thick] (.085,{.085*(1-.085/4-sqrt(.085/2))})--(.9,{.9*(1-.9/4-sqrt(.9/2))});
+\foreach \x in {.085,.9}{
+ \draw[dotted] (\x,0) node[below] {$\x$}--(\x,{\x*(1-\x/4-sqrt(\x/2))});
+ \fill[red] (\x,{\x*(1-\x/4-sqrt(\x/2))}) circle (2pt);}
+\node at (.5,.031) {excluded};
+\end{scope}
+\end{fig}
+\captionline{The chord joins two values above $1/16$. Concavity puts the curve above the chord. The horizontal scale counts total error mass.}
+\gap
+So $D<0.085$. On that interval $f(D)\ge0.772D$. The
+Frobenius distances from $U_j$ to $K_j$, squared and divided by $q$ after phase alignment, sum to
+\[
+ \sum_j \frac{2p_j}{1+\sqrt{1-p_j}}\le1.023D\le\tfrac43\varepsilon^2.
+\]
+\end{panel}
+\takeaway{Within distance $1/4$ an exact Clifford conversion always exists. At zero error every local factor is Clifford.}
+
+\plate{4}{ENCODERS}{Can an average hide a bad input?}
+{Keep one site as a reference. The other $N=2m-1$ sites encode a logical input of dimension $q$.}
+\begin{panel}
+\sub{Use the reference to align the inputs}{local argument}
+Let $V,W$ encode into two codes with stabilizer AME Choi states.
+The Choi vector of $V$ is $q^{-1/2}\sum_b |b\rangle\otimes V|b\rangle$.
+Apply a product unitary $T$ to the outputs.
+\begin{fig}
+\draw[axis] (1.5,.55)--(6.25,.55) node[right] {$s$};
+\draw[axis] (1.5,.55)--(1.5,5.28);
+\draw[solidline] (1.5,.55)--(5.9,4.95);
+\draw[highlight,domain=0:1,samples=51] plot ({1.5+4.4*\x},{.55+4.4*\x*\x});
+\draw[dotted] (1.5,4.95) node[left] {$1$}--(5.9,4.95)--(5.9,.55) node[below] {$1$};
+\node[below] at (1.5,.55) {$0$};
+\draw[<->] (3.7,1.65)--(3.7,2.75);
+\node[blue] at (3.15,3.04) {$s$};
+\node[red] at (4.9,2.42) {$s^2$};
+\node[align=left,text width=4.5cm] at (9.63,3.05) {Each singular value $s$ of $W^\dagger TV$ lies in $[0,1]$.\par\smallskip Survival averages $s^2$.\par\smallskip After alignment the Choi overlap averages $s$.};
+\end{fig}
+\captionline{The upper curve is always at least as high as the lower one. Both axes use the same scale.}
+\gap
+Average leakage $\ell$ is the probability that the maximally mixed
+encoded input misses the target code after $T$. For the unitary polar
+factor $Q$ of $W^\dagger TV$, apply $\overline Q$ on the reference.
+Then
+\[
+ \varepsilon^2=2(1-\operatorname{mean}s)
+ \le 2(1-\operatorname{mean}s^2)=2\ell .
+\]
+At $\ell\le1/32$ the Choi states are within the $1/4$ radius.
+\end{panel}\hfill
+\begin{panel}
+\sub{Watch the cross terms vanish}{local argument}
+Rounding gives physical and logical Cliffords $K,G$ with $KV=WG$.
+Up to phase, $T=K e^{iH}$ for a sum $H=\sum_j h_j$ of traceless
+one-site generators (Corollary 7.3).
+\begin{fig}
+\foreach \i in {1,...,5}{
+ \node at ({1.1+.83*\i},4.98) {$\i$};
+ \node at (1.1,{4.98-.83*\i}) {$\i$};
+ \foreach \j in {1,...,5}{
+  \ifnum\i=\j
+   \fill[blue!14] ({.7+.83*\j},{4.58-.83*\i}) rectangle ++(.8,.8);
+   \node[blue] at ({1.1+.83*\j},{4.98-.83*\i}) {$a_{\i}I$};
+  \else
+   \node[secondary] at ({1.1+.83*\j},{4.98-.83*\i}) {$0$};
+  \fi}}
+\node[align=left,text width=5cm] at (9.1,2.9) {Expand $H^2$ for five outputs. Compress each term by $V^\dagger(\cdot)V$.\par\medskip The reference and any two outputs are maximally mixed when $m\ge3$.};
+\end{fig}
+\captionline{Here $a_j=\tr(h_j^2)/q$. For $i\ne j$ the factor $\tr(h_i)\tr(h_j)$ vanishes.}
+\gap
+For $m\ge3$ the compressed square is scalar. For every unit input $x$,
+\[
+ \|(e^{iH}-I)Vx\|^2\le\|HVx\|^2
+ =q^{-1}\sum_j\|h_j\|_F^2\le 2\pi^2\ell/3.
+\]
+The last bound uses the logarithm estimate of Theorem 7.1.
+For $m=2$ there are three outputs. Bounding the squared norm
+of their sum by three times the sum of squares gives $2\pi^2\ell$.
+\end{panel}
+\takeaway{One exact conversion approximates the proposed gate on every encoded input, with a single choice of phase.}
+
+\plate{5}{CONTINUOUS PATHS}{Where must a product path lose the code?}
+{Fix one code with any AME Choi state. Move continuously between code-preserving product gates distinct up to phase.}
+\begin{panel}
+\sub{Mark a point the path must cross}{from the paper}
+Translate the path by the inverse of its initial gate. For the resulting
+product $U=\bigotimes_{i=1}^N U_i$, measure the average squared mass
+away from the scalar line,
+\[
+ a(U)=\frac1N\sum_i(1-|\tr(U_i)/q|^2).
+\]
+\begin{fig}
+\draw[axis] (1,.92)--(11.4,.92) node[right] {$t$};
+\draw[axis] (1,.92)--(1,5.18) node[above] {$a$};
+\draw[other] (1,3.42) node[left,ink] {$1/2$}--(11,3.42);
+\draw[red,dashed] (1,1.92) node[left,ink] {$1/5$}--(11,1.92);
+\draw[solidline] (1,.92) ..controls (2.6,.92) and (2.4,1.92)..(3.8,1.92)
+ ..controls (5,1.92) and (5.2,3.3)..(6.6,2.59)
+ ..controls (8,1.88) and (9.8,4.25)..(11,4.25);
+\fill[red] (3.8,1.92) circle (2.35pt);
+\fill[blue] (1,.92) circle (2.6pt) (11,4.25) circle (2.6pt);
+\node[above left] at (11,4.25) {$a(1)\ge m/N$};
+\node[below] at (1,.92) {$0$}; \node[below] at (11,.92) {$1$};
+\node[below] at (3.8,1.87) {crossing};
+\end{fig}
+\captionline{\argumentlabel{illustration} --- The trace defect is schematic. Only continuity and the endpoint bounds matter. No monotonicity is assumed.}
+\gap
+Proposition 8.2 puts the far endpoint above $1/2$ because the
+physical gates differ by more than a phase. The two gates may
+even act identically on the code. Translation preserves leakage.
+\end{panel}\hfill
+\begin{panel}
+\sub{Balance the two rates}{local argument}
+The balanced-cut estimate (8.2) bounds survival by two terms.
+With its radius set to $2$, the exponential bases are the squares
+of the two lines below.
+\begin{fig}
+\begin{scope}[shift={(1.15,.65)},x=19cm,y=4.9cm]
+\draw[axis] (0,0)--(.55,0) node[right] {$a$};
+\draw[axis] (0,0)--(0,.92);
+\draw[solidline] (0,.55)--(.5,.05);
+\draw[highlight] (0,.05)--(.5,.8);
+\draw[dotted] (.2,0) node[below] {$1/5$}--(.2,.35)--(0,.35) node[left] {$4/5$};
+\foreach \a/\b in {0/0.45,.05/0.5,.55/1,.8/1.25}{\draw (0,\a)--(-.006,\a);}
+\node[left] at (0,.55) {$1$};\node[left] at (0,.05) {$1/2$};
+\fill[ink] (.2,.35) circle (2.6pt);
+\node[blue] at (.39,.09) {$1-a$};
+\node[red] at (.29,.72) {$(1+3a)/2$};
+\node[below] at (.5,0) {$1/2$};
+\end{scope}
+\end{fig}
+\captionline{Vertical scale starts at $0.45$. At $a=1/5$ both rates use $(4/5)^2=16/25$.}
+\gap
+Substitute $N=2m-1$ and $a=1/5$ into (8.2). Then
+\[
+ 1-\ell\le\left(\tfrac53+\tfrac58\right)(16/25)^m .
+\]
+For $m\ge3$ this is below $3/4$. For $m=2$, \S8 uses the
+crossing $a=1/(3+\sqrt3)$ with radius $1+\sqrt3$ to obtain
+$1-\ell\le3/4$.
+\end{panel}
+\takeaway{Even without stabilizers, peak leakage is at least $1/4$. The guaranteed peak tends to one exponentially in $m$.}
+
+\plate{6}{DECISIONS}{What can a calibration certify?}
+{Consider product gates between two fixed stabilizer AME encoders. Hold the codes fixed throughout. Allow no recovery or extra systems.}
+\begin{panel}
+\sub{Is one bad input hiding in the average?}{from the paper}
+Suppose your calibration establishes average leakage $\ell\le1/32$.
+You want a single exact conversion that works for an unknown input,
+including a superposition.
+\begin{fig}
+\begin{scope}[shift={(1.5,.62)},x=1cm,y=5.2cm]
+\draw[axis] (0,0)--(9.6,0) node[right] {$\ell$};
+\draw[axis] (0,0)--(0,.84);
+\foreach \i/\v in {0/0,4.5/{1/64},9/{1/32}}\draw (\i,0)--(\i,-.017) node[below] {$\v$};
+\foreach \i in {.2,.4,.6,.8}\draw (0,\i)--(-.09,\i) node[left] {$\i$};
+\draw[solidline,domain=0:1,samples=50] plot ({9*\x*\x},{pi*sqrt(1/48)*\x});
+\draw[red,thick,dashed,domain=0:1,samples=50] plot ({9*\x*\x},{pi/4*\x});
+\node[red] at (4.25,.68) {$m=2$};
+\node[blue] at (6.7,.25) {$m\ge3$};
+\node[anchor=west] at (.3,.8) {error bound};
+\end{scope}
+\end{fig}
+\captionline{Corollary 7.3. The curves plot upper bounds on vector error, with one common phase. They do not predict the observed error.}
+\gap
+Some exact physical product Clifford $K$ and logical Clifford $G$
+satisfy $KV=WG$. The worst error over all unit inputs, after fixing
+the phase of $K$, is at most
+\[
+ \pi\sqrt{2\ell}\quad(m=2),\qquad
+ \pi\sqrt{2\ell/3}\quad(m\ge3).
+\]
+This guarantees proximity to \emph{some} logical Clifford. A test for a
+particular intended logical action needs more information.
+\end{panel}\hfill
+\begin{panel}
+\sub{Can you retune without a large excursion?}{local argument}
+Two settings $S,T$ each leak at most $1/32$. Round each to an exact
+physical conversion. Compare the results up to a global phase.
+\begin{fig}
+\foreach \x/\lab in {0/{same ray},6.4/{different rays}}{
+ \node at (\x+2.8,5.1) {\lab};
+ \draw[secondary] (\x+.3,.8)--(\x+5.3,.8);
+ \draw[red,dashed] (\x+.3,2.97)--(\x+5.3,2.97);
+ \node[above,red] at (\x+.9,2.99) {$1/4$};}
+\draw[solidline] (.7,1.05) .. controls (1.7,2.57) and (2.2,.8)..(2.8,.8)
+ ..controls (3.4,.8) and (4.5,2.3)..(4.9,1.05);
+\draw[solidline] (6.8,.8) ..controls (7.25,.8) and (7.6,1.68)..(8,1.05)
+ (10.4,1.05) ..controls (10.8,1.68) and (11.1,.8)..(11.6,.8);
+\draw[highlight] (8,1.05) ..controls (8.6,5.46) and (9.8,5.46)..(10.4,1.05);
+\foreach \x/\lab in {.7/S,4.9/T,8/S,10.4/T}{
+ \fill[ink] (\x,1.05) circle (2pt);\node[below] at (\x,.76){$\lab$};}
+\foreach \x/\lab in {2.8/K,6.8/K_S,11.6/K_T}{
+ \draw[blue,thick,fill=white] (\x,.8) circle (2.5pt);\node[below] at (\x,.76){$\lab$};}
+\end{fig}
+\captionline{\argumentlabel{illustration} --- Leakage along a path, with exact gates at height zero. Only the order of the marked settings and the threshold crossing are shown.}
+\gap
+Corollary 8.3 supplies a short arc from each setting to its exact
+gate with leakage at most $\pi^2/48<1/4$. If the rays coincide,
+join the arcs, varying the phase as needed.
+\gap
+Otherwise append the arcs to any proposed path. The exact endpoints
+force a peak of at least $1/4$ by plate 5, after translating back
+to the source code. Neither short arc can contain that peak.
+\end{panel}
+\takeaway{You can stay below $1/4$ exactly when both settings round to the same physical gate up to phase.}
+\end{document}

@@ -4,7 +4,7 @@
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](ame-lu.pdf)
+[**Open the paper (PDF) →**](ame-lu.pdf) · [Visual guide (PDF)](visual_proof/guide.pdf) · [Browse the plates](#visual-companion)
 
 Tavis Rudd · December 2026
 
@@ -24,6 +24,56 @@ Choi state, even a nonstabilizer state. Every continuous path of product
 unitaries between two code-preserving gates distinct up to phase incurs
 average leakage of at least 1/4 somewhere. The guaranteed peak
 approaches one exponentially in m.
+
+## Visual companion
+
+**How close is close enough?** Two settings of a transversal gate pass
+the same average leakage test. Can you tune one into the other without
+leaving the code with high probability? [The six plates](visual_proof/guide.pdf)
+start with four qutrits and show how a matching forces a choice of local
+basis. The final plate explains what a calibration can certify for
+stabilizer AME encoders and why it still matters which gate you intended.
+
+[![Cover. Two modular linear forms on a three by three grid have just one square with first value zero and second value one.](visual_proof/pages/page-1.png)](visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="#user-content-proof-plate-1"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="#user-content-proof-plate-2"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="#user-content-proof-plate-3"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="#user-content-proof-plate-4"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="#user-content-proof-plate-5"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="#user-content-proof-plate-6"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. Any two of the four qutrits determine the others. Only two sites survive the product commutator.](visual_proof/pages/page-2.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. A matching of probability above three quarters under independent draws must include the heaviest row and column together.](visual_proof/pages/page-3.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. A nonzero shift would demand more probability than a row holds. A chord rules out a large collective correction.](visual_proof/pages/page-4.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. Squaring singular values reduces overlap. For at least five outputs the mixed terms vanish after compression to the code.](visual_proof/pages/page-5.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. Every continuous product path between distinct exact physical rays crosses the point where the two exponential rates agree.](visual_proof/pages/page-6.png)](visual_proof/guide.pdf)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. For stabilizer AME encoders, two product gates of leakage at most one thirty-second can stay below one quarter along a path exactly when their physical Clifford rays agree.](visual_proof/pages/page-7.png)](visual_proof/guide.pdf)
+
+</details>
 
 ## Correcting a proposed conversion
 
@@ -195,6 +245,7 @@ From this directory:
 ```text
 make check
 make software-check
+make guide-check
 python3 release/verify_release.py
 ```
 
@@ -206,6 +257,11 @@ source/output hashes. The release verifier checks the recorded public-source,
 software and PDF hashes. In a
 paper-only checkout it reports that the formal companion is absent; it does
 not claim to have checked those recorded formal artifacts.
+
+With Python 3, pdfLaTeX (TeX Live 2025 with STIX Two and IBM Plex Mono)
+and Poppler 26.09.0 on the path, `make guide` rebuilds the guide PDF and
+seven page images at 180 dpi. `make guide-check` rebuilds in a temporary
+directory and compares the file set and bytes without changing the originals.
 
 ## Companion implementation
 

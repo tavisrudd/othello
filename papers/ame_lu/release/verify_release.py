@@ -39,6 +39,10 @@ PAPER_FILES = (
     "software/prime-recognition/example.json",
     "software/prime-recognition/bundle.py",
     "software/prime-recognition/SHA256SUMS.json",
+    "visual_proof/build.py",
+    "visual_proof/guide.tex",
+    "visual_proof/guide.pdf",
+    *(f"visual_proof/pages/page-{page}.png" for page in range(1, 8)),
 )
 
 def digest(path: Path) -> tuple[int, str]:
