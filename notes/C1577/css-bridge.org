@@ -35,8 +35,9 @@ space of labels at i of stabilizers supported on L.
 
 The conclusions concern the given map in (1)–(2) and the existence of
 a map in (3). A single theorem with these two conclusions avoids a
-false strengthening even for binary CSS states. It does not address the
-complexity of finding a conversion without U.
+false strengthening even for binary CSS states. For (3) the component
+criterion below gives a deterministic construction from the two
+labelled CSS descriptions in O(n³) field operations, without U.
 
 * The site test
 :PROPERTIES:
@@ -87,8 +88,9 @@ Conjugation by U gives U ⊗ conjugate(U) on this vectorization. If a
 product Clifford takes one normalized vectorization to the other,
 its first half takes the original code to the target by tracing the
 second half, since the reduced states are the normalized projectors.
-The halves need not be complex conjugates. This is the reduction of W,
-§III, written for arbitrary p. It remains to compare two pure states
+The halves need not be complex conjugates. This argument preserves the
+code space and leaves the induced logical action unspecified. This is
+the reduction of W, §III, written for arbitrary p. It remains to compare two pure states
 |C⟩ and |C'⟩, the uniform superpositions on linear spaces over F_p.
 Their stabilizer labels are C × C^⊥ and C' × C'^⊥ respectively.
 
@@ -206,6 +208,12 @@ vector. The target argument follows by surjectivity. Undoing the
 Fouriers shows the original states split over F and R. The original
 U_F is already a Clifford conversion on the F factor. If desired
 the scaling α alone sends |H⟩ to |H'⟩. Empty blocks cause no problem.
+The centering Pauli is dispensable here because every original target
+conditional is now known to lie on the same ray. For vectorized
+projectors, tracing out the second half of a product across F and R
+leaves a product across their first-half intersections. Thus retaining
+the given operation on F retains its physical first-half restriction,
+after undoing the Pauli normalizations. No other sites are pinned.
 
 * Replacing the monomial part
 :PROPERTIES:
@@ -300,6 +308,58 @@ other linear space is diagonally equivalent to C or C^⊥. The converse
 is immediate. All criteria here keep labels fixed. A permitted
 permutation can be applied before comparing the pairs.
 
+** Decision and construction without a proposed LU
+:PROPERTIES:
+:ID: org:01a275e7-d241-70d3-b8be-b818bb9d8b6c
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+
+Take as input independent X and Z generator rows with their characters
+for each of two valid CSS codes on n labelled prime-dimensional sites.
+Count field operations in F_p, including inversion, and output the
+local operations by their parameters.
+
+Put each row space in systematic form. Its basis row with pivot i
+restricts to the i-th unit vector on the pivot set. Join i to every
+other coordinate j where that row has a nonzero entry. A mask preserves
+the space exactly when it is constant across every edge. Indeed, the
+pivot values force a masked row in the space to be the original row or
+zero. Conversely either choice preserves membership. The union of the
+graphs for D and E gives the common blocks as connected components,
+including isolated sites. Reject if the target partition differs.
+
+In each block separately try both choices (D,E) and (E,D) as the
+ordered source pair. Call their systematic entries \(a_{ij}\) and
+\(b_{ij}\), with i a pivot for the corresponding space. Reject the
+trial if dimensions differ from their target counterparts or if either
+pivot set fails to be an information set for the corresponding target
+space. Write the target systematic entries on those same pivot sets
+as \(a'_{ij},b'_{ij}\). Reject different zero patterns. Impose
+\[
+   \frac{a'_{ij}}{a_{ij}}=\frac{\lambda_j}{\lambda_i},
+   \qquad
+   \frac{b'_{ij}}{b_{ij}}=\frac{\lambda_i}{\lambda_j}
+\]
+on the nonzero entries of the first and second spaces respectively.
+These identities are necessary and sufficient. Scaling column j by
+\(\lambda_j\) in the first space requires dividing row i by
+\(\lambda_i\) to restore its pivot. The inverse scaling in the
+second space reverses this ratio.
+
+Set one root value to 1 in the block, propagate nonzero ratios along
+a spanning tree and check every equation. Any solution can be
+normalized at the root, and propagation then determines every entry.
+Reject if both trials fail on any block. Otherwise use one successful
+trial per block, apply the indicated Fourier exchanges and scalings,
+and solve the two linear character-extension problems to restore signs
+by Paulis. Empty row spaces give no constraints.
+
+Row reduction, changes of pivot sets and character solves cost O(n³)
+field operations in total, since the sum of cubes of block sizes is
+at most n³ and only two trials per block are needed. Graph work takes
+O(n²). This count excludes searching over permutations. The input
+restriction to two CSS codes is essential to this argument.
+
 * Limits and checks
 :PROPERTIES:
 :ID: org:01a275e5-96eb-7121-8acb-ddadc4ddbe25
@@ -327,8 +387,11 @@ permutation can be applied before comparing the pairs.
   functions on F₂³, extended by scalars to F₄. The binary generators
   are the constant and the three coordinates. Pairwise inner products
   vanish by the even counts 8, 4, 2, and rank four gives self-duality.
-  Nonzero nonconstant affine words have weight four. Scalar extension
-  makes the uniform state a product of two binary copies in the slot
+  Nonconstant binary affine words have weight four. After extension
+  each nonzero word still has weight at least four, since its support
+  contains the support of a nonzero binary component. For instance
+  \(x_1+\omega x_2\) with \(\omega\) in F₄ outside F₂ has weight six.
+  Scalar extension makes the uniform state a product of two binary copies in the slot
   representation, so applying that Hadamard at every site Fourier
   transforms one self-dual copy to itself. There is no isolated singleton
   or Bell factor. This defeats the invertible-block inference, leaving
@@ -337,6 +400,23 @@ permutation can be applied before comparing the pairs.
   factorization and the vanishing of the two phases on each intersection
   were essential. No general LU-to-LC assertion for uncovered arbitrary
   stabilizers follows. No quantitative assertion is made.
+
+** Directed check · 2026-12-14
+:PROPERTIES:
+:ID: org:01a275e7-d241-70d3-b8be-b8171c292eab
+:ADDED: [2026-12-14 Mon 11:54]
+:END:
+
+Sol checked the prime-field proof at =caeabff33= with access to the
+derivation. The projector reduction, exceptional block split, removal
+of phases and final diagonal replacement passed this directed check.
+In particular the four mask summands have disjoint coordinate supports,
+so the permutations preserve sums of vectors from different summands.
+Those pair sums determine every cross coefficient. No division by two
+or linearity of a general alphabet permutation is needed. The check
+also identified the binary weight qualification corrected above.
+The algorithm is a subsequent deduction by the checker. This was
+neither a cold review nor a priority assessment.
 
 * Evidence and scope
 :PROPERTIES:
