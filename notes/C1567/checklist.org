@@ -66,7 +66,7 @@ of applicability remains open.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -95,3 +95,26 @@ Authority =2a371843955f97b1cd14c3be4e12f3a61966ac6a=.
 - =visual_accordion.py= and =check_summary.py= pass. The row
   already separates the two conclusions. Update the abstract
   and guide index. Preserve the existing first-release link.
+
+* Local mirrors
+:PROPERTIES:
+:ID: org:01a27598-6fa8-72b1-accd-c4876fed3ce4
+:ADDED: [2026-12-14 Mon 10:27]
+:END:
+
+- =sym5-fano-selmer= at =cff6239bb4346e672a6f9f7b03f0f8a0ba53d534=.
+  Lightweight tag =v0.8.0= resolves to that commit.
+  Prior tag =v0.7.0= remains at =510a3fe97ede3e17c7ebbde13b79ce170a9bddfe=.
+  Applied the exporter with the authority above. Compared the
+  34 changed payload files, plus inspected the exporter file list
+  with its two generated metadata files. The first verification
+  correctly flagged the twelve untracked visual files before
+  staging. With the exact path list staged, verification passed
+  before and after the standalone build and after the commit.
+  Content digest =5a31d7506f28ebb0e45b6fe8d868715ce202ee0c5f9cfc019a61cc2a3f900b17=.
+  Standalone =make check visual= reproduced the paper, guide
+  and nine PNGs. The supplement hashes passed there too.
+- =math-papers-summary= at =969c7fc79a8a888fec9f75b4a12feb7e89b0513c=.
+  Compared =README.md=, =ABSTRACTS.md= and =GUIDES.md= with the
+  authority. The index has 38 guides, 31 distinct linked papers
+  and 66 manuscripts. Both mirrors clean. No network publication.

@@ -127,3 +127,40 @@ All eight jumps and returns worked in a local Firefox rendering at
 with individual alt text, regenerated at 180 dpi. The related
 papers section distinguishes independent context, methods reused
 in other settings and conclusions with separate assumptions.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27598-6fb4-717c-aaa4-746026a0a862
+:ADDED: [2026-12-14 Mon 10:27]
+:END:
+
+- Settled locally. Why is there no second moving precision cost?
+  In §6.8.5 test annihilation at m itself. On C = U/xU, an element
+  in C[Z] ∩ ZC lifts to Zv with Z²v in xU. Then xZ = 0 gives
+  Z³v = 0. Scalar action on the field factors and torsion-freeness
+  of U force Zv = 0. This argument does not assume C torsion-free.
+  Multiplication by the fixed separator and the excess precision
+  L − m gives k + L − m + h₀ ≥ L − a. Cancel L. Plate 7
+  makes this cancellation visible, including the last loss c.
+- Settled under the stated geometric inputs. The odd lift is fixed
+  uniquely because the ambiguity has Frobenius root −p in degree
+  five after twisting, and p + 1 is a unit at 29. This resolves
+  the local choice. The full away type supplies global invariance.
+- Open. Does the fixed-prime argument independently confirm the
+  direct route? Given the surviving class, the assumed implication
+  is already close to the desired zero. A second formulation gives
+  no independent verification until the external comparison is
+  established at this datum. The [[file:../C1554/hypotheses.org][C1554 audit]] owns the packet,
+  level, period and integral comparison questions for (D), and
+  Peng’s comparison for (P). The shorter argument replaces the
+  former supported-product check in [[file:../C1562/review.org][the prior review]]. Expert
+  scrutiny of the replacement and external inputs remains open.
+- Distinguish the two near equalities. Plate 4 has a proved
+  denominator bound and comparison with one. The height ratio
+  in §6.10 has no such rationality or denominator theorem.
+  Numerical agreement alone cannot answer Problem 8.1.
+  [[file:../C1568/index.org][C1568]] concerns the use of the leading term only.
+
+Checked the lane discovery track at handoff. The comparison
+and qualification above answer the assigned questions. No new
+incidental mathematical observation requires a separate entry.
