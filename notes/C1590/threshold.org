@@ -86,6 +86,9 @@ The other coset reverses signs. Along exp(iθS) from zero to
 least 1−2/(n+1), and off-diagonal entries vanish. At θ* the
 logical phases are exp(∓iθ*). The endpoint is exact and projectively
 nontrivial, while worst leakage over the whole path tends to zero.
+The same modulus bound holds for every θ. Continuing to π/2,
+an integer multiple of θ*, therefore gives logical Z up to phase
+with the same vanishing leakage bound.
 
 * Distance four with distinct logical endpoints
 :PROPERTIES:
@@ -104,7 +107,7 @@ fourth moments. Extra encoded qubits remove unwanted coherences.
 :ADDED: [2026-12-14 Mon 13:49]
 :END:
 
-Take even M≥12 and n=3M+1. For L in {2,3} let T take values
+Take M≥12 divisible by four and n=3M+1. For L in {2,3} let T take values
 −1,0,1,L. Put
 \[
  r=1/M,\qquad b=(n+1)/M^2,\qquad
@@ -171,10 +174,13 @@ At the endpoint the congruences give exact logical phases exp(±iθ*).
 For every angle the compression is diagonal. In each entry at least
 1−b of the mass has one phase, so its modulus is at least 1−2b.
 For every input at every time survival is at least (1−2b)². Also
-the endpoint defect n sin²(2π/M) tends to zero. Thus even requiring
-different projective logical actions permits arbitrarily small
-maximum leakage. The logical separation itself tends to zero.
-These examples do not address a fixed positive logical separation.
+the first exact endpoint defect n sin²(2π/M) tends to zero.
+
+Continue to π/2=(M/4)θ*. The residues modulo four are now enough
+to give logical phases i and −i. The same bound holds for this
+entire extended path. Thus even an endpoint carrying the logical
+plus state to its orthogonal minus state permits arbitrarily small
+maximum leakage. This longer path needs no intermediate recovery.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -182,10 +188,10 @@ These examples do not address a fixed positive logical separation.
 :ADDED: [2026-12-14 Mon 13:49]
 :END:
 
-The low-order question for general pure codes with distinct exact
-endpoints is settled here. Distance five is the first universal
-positive simultaneous barrier under these quantifiers. The fourth
-moment test rules out a possible degeneracy issue at distance four.
-The examples impose no claim about a fixed logical separation or
-the stabilizer subclass at distance four. The optimal asymptotic
-rate remains open as in extensions.org.
+Both small physical defect and fixed logical separation are settled
+for general pure codes by stopping the same path at different times.
+In particular distance five is the first universal positive
+simultaneous barrier even for a logical Z endpoint. The fourth moment
+test rules out a possible degeneracy issue at distance four. The
+distance-four construction makes no stabilizer claim. The optimal
+asymptotic rate remains open as in extensions.org.
