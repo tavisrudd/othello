@@ -8,6 +8,22 @@
 :ADDED: [2026-12-13 Sun 18:04]
 :END:
 
+While quota is limited, verify the four private results in this order.
+Start with the braid result because a short argument could settle the question in Brendle–Margalit’s correction.
+
+1. [[file:../C1578/index.org][C1578 · braid containment]] — verify the level-16 claim for two point pushes. Check priority for the graph theorem.
+2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
+3. [[file:../C1577/angle-bridge.org][Quantum leakage · C1577 analysis]] — check priority for the quantitative angle bound and decide [[file:../C1577/decision.org][what belongs in ame_lu]].
+4. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
+
+Keep [[file:../C1579/index.org][author follow-up]] with Tavis.
+
+* Flagship programme
+:PROPERTIES:
+:ID: org:01a275f2-f089-763e-b852-ffa8657dc379
+:ADDED: [2026-12-14 Mon 12:06]
+:END:
+
 Prioritize rank-two Bloch–Kato and verification of the shared global argument.
 Prefer a proof that travels across curves to another numerical example.
 
@@ -15,7 +31,6 @@ Prefer a proof that travels across curves to another numerical example.
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
-While quota is limited, check [[file:../C1578/index.org][C1578 · braid containment]] against the corrected question, then stress-test [[file:../C1581/index.org][C1581 · prime CSS conversion]]. Decide scope separately for [[file:../C1573/index.org][projective-nine-signs]] and [[file:../C1577/decision.org][ame_lu]].
 For a joint project, start with =sunset-order= and =weighted-sphere-moments=.
 
 * Algorithms after flagship verification
