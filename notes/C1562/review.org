@@ -58,7 +58,8 @@ clarification or replacement. No contact or publication occurred.
   disclosure, author line, README through its protected ending,
   license and verification tree were compared with baseline
   for their protected content. Verification hashes passed.
-  The private PDF was copied from the branch. No mirror change.
+  The review PDF was copied from this branch. The subsequent
+  [[file:checklist.org][local export]] uses the same bytes.
 - Same-scope approximate English word counts were 26,904 in
   the public version, 33,822 in the cold copy and 35,119 now.
   Recursively expand inputs, stop before the disclosure,

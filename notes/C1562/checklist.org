@@ -72,7 +72,7 @@ a distinct report.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -100,3 +100,20 @@ Compared the abstract with the TeX after mathematical typography
 normalization. Checked the highlight, catalogue, seven-primary
 statement, rendered diagram and unchanged links. The portfolio
 checker passed with the same 66 manuscripts and 62 repositories.
+
+The local =sym5-fano-selmer= commit and lightweight tag =v0.7.0=
+resolve to =510a3fe97ede3e17c7ebbde13b79ce170a9bddfe=.
+The earlier =v0.6.0= is unchanged. The standalone manifest
+verified all 148 tracked files with content SHA-256
+=3480e544b3ea28eeb0a913521523baf2d8969139a17eed44d03921aec5a608b5=.
+All supplement hashes passed. The clean standalone =make check=
+recreated the 87-page PDF byte for byte, SHA-256
+=7de09a1541a722a838d09429cc4e69271e89051d012f7b234cc88073d751303b=.
+No new numerical run was needed for the unchanged supplement.
+The [[file:../C1554/replay.org][prior analytic replay]] is distinct from the hash checks.
+
+The local =math-papers-summary= commit is
+=d72e1ce60ae77d8db2d276777956f443e56b1fbe=.
+README and abstracts match the authority. The guide list and all
+existing DOI links are unchanged. No push or public release.
+The unresolved R1 review remains with [[file:../C1554/index.org][C1554]].

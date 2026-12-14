@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1562
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested preparation of the papers before continuing the main target. Revise the existing paper, keep the release frozen during C1554.
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 22:25]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 07:33]
+  Note: Conditional revision and summary updated locally. R1 remains with C1554.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,13 +39,19 @@ Use [[file:../C1554/reviews-2.org][the independent proof audit]] and [[file:brie
 :ADDED: [2026-12-13 Sun 22:25]
 :END:
 
-Update both local mirrors from the monorepo. Keep the [[file:checklist.org][review record]]
-private and preserve the existing published release.
+Both local mirrors are updated. The [[file:checklist.org][export checks]] cover
+the conditional revision and its portfolio summary. Publication
+remains with Tavis.
 
-* TODO sym5-fano-selmer — prepare a consolidated private revision of the fixed-prime argument
+* DONE sym5-fano-selmer — prepare a consolidated private revision of the fixed-prime argument
 :PROPERTIES:
 :ID: org:01a27303-1501-7323-98fb-b90cc7e3815b
 :ADDED: [2026-12-13 Sun 22:25]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 07:33] \\
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Assemble a readable replacement for the central implication.

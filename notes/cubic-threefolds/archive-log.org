@@ -118,6 +118,7 @@
 - [2026-12-13 Sun 02:28] [[file:../C1498/index.org][C1498]] — Digit bounds and nine-state control verified separately from the positive quadrature rate and guide. C1480 retains author and release decisions.
 - [2026-12-13 Sun 02:46] [[file:../C1494/index.org][C1494]] — Private inverse and forward results, streaming cost and seven-token guide verified. C1480 retains publication decisions. Ergodis C1693 owns feasibility.
 - [2026-12-13 Sun 03:30] [[file:../C1500/index.org][C1500]] — Private finite minimax and adaptive precision proofs, comparisons and both guides checked. C1480 retains approval. C1684 owns feasibility.
+- [2026-12-14 Mon 07:33] [[file:../C1562/index.org][C1562]] — Conditional revision and summary updated locally. R1 remains with C1554.
 * COMMENT meta
 :PROPERTIES:
 :LANE: cubic-threefolds
