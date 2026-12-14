@@ -6,14 +6,14 @@
 :ID: org:01a2765c-beed-715e-8955-935783a6ead1
 :ADDED: [2026-12-14 Mon 14:01]
 :END:
-Take an n-qubit stabilizer code encoding at least one qubit. Its
+Take an n-qubit stabilizer code with encoding isometry V and at least one logical qubit. Its
 commuting Pauli generators have weight ≤w and incidence ≤Δ. Permit
 redundancy. Fix a partition into sites of at most q qubits, with
 q,w,Δ bounded. A step multiplies by any Pauli on one site. The
 ordinary Pauli barrier is the minimum over step paths from I to
 any nonscalar logical Pauli of the maximum number of violated
 checks. Call it B. If B is sufficiently large depending only on
-q,w,Δ, then every continuous path of products over these same
+q,w,Δ, then every continuous path of product unitaries over these same
 sites between exact gates with projectively different logical
 actions has a time with
 \[
@@ -28,7 +28,7 @@ We give an independent route to the result in [[file:proof.org][the supplied pro
 It avoids polar factors, propagation along long syndrome paths
 and sums over coherent errors. See [[file:barrier.org][the lifting proof]] for a
 second argument in the linear regime. This is a private candidate
-pending a fresh hostile proof check.
+checked independently in a directed read at fc5f47e5d. No external review.
 
 * Local energy and its exact metric property
 :PROPERTIES:
@@ -64,7 +64,7 @@ Writing \(X_i\) for the restriction to the entire block \(A_i\),
 \]
 It follows that \(e(X^*)=e(X)\), exact products have zero energy,
 and \(\sqrt{e(XY)}\le\sqrt{e(X)}+\sqrt{e(Y)}\) by the triangle
-inequality. As in [[file:proof.org][separated independence]], use C colours of
+inequality. As in [[file:proof.org][separated independence]], use \(C\le1+[w(D-1)]^2\) colours of
 the squared overlap graph for these enlarged blocks. The full
 colour classes still factorize. This gives
 \[
@@ -167,10 +167,10 @@ This argument avoids a factor proportional to the number of checks.
 :ADDED: [2026-12-14 Mon 14:01]
 :END:
 Translate the path to start at I. Colour sites sharing a check
-differently, using a constant r colours. Every colour is correctable
+differently, using \(r\le1+D(w-1)\) colours. Every colour is correctable
 by the component argument in [[file:proof.org][the descent proof]]. At each level
 choose any logical Hermitian Pauli and a physical representative P
-cleaned off that level's colour. Pass from K to \(J=[K,P]\).
+cleaned off that level's colour. Pass from K to \(J=KPK^*P^*\). Brackets below denote additive commutators.
 These are product paths starting at I. Every path at depth r is
 scalar by the support intersection. At depth j its energy is at
 most \(4^j e(U)\) by the metric property.
@@ -178,7 +178,7 @@ most \(4^j e(U)\) by the metric property.
 Suppose \(e(U)\le\epsilon\mathcal B\) throughout. Choose thresholds
 \(a_r=\kappa R/2,\ a_j=\kappa a_{j+1}\) for \(0\le j<r\).
 Choose fixed ε so small that \(4^r\epsilon\mathcal B\le a_0\)
-for large \(\mathcal B\). We claim at each depth j and for all Q
+for large \(\mathcal B\). We claim at each depth j and for every Hermitian logical Pauli Q
 \[
                   \|[K,\widehat Q]P_{a_j}\|\le e^{-c_j R}.
 \]
@@ -228,11 +228,19 @@ have \(e(U)>\epsilon\mathcal B\), proving the assertion.
 :END:
 For the completed local projectors the least possible maximum
 expectation along such paths is between \(c'\mathcal B\) and
-\(\mathcal B+D\) for large barrier. For the upper bound interpolate
-each Pauli step continuously on its site. Only incident tests
-can change. The lower bound is exactly the contradiction argument.
+\(\mathcal B\) for large barrier. To see the upper bound choose a
+minimizing path and realize each Hermitian Pauli step \(E\to PE\)
+by \(\exp(i\theta P)E\) for \(0\le\theta\le\pi/2\), up to phase.
+Different syndrome sectors give the convex combination of their
+energies with weights \(\cos^2\theta,\sin^2\theta\). Equal sectors
+give constant energy. The lower bound is the contradiction argument,
+since exact left multiplication preserves e by the triangle inequality.
 The ordinary list need not measure the same local energy as the
-completed list. No converse for the survival probability is claimed.
+completed list. Under the supplied soundness hypothesis, however,
+\(f(s)\le\Delta r(s)\le(\Delta/\alpha)|s|\) for single-qubit sites
+since a failed support must meet a minimum correction. Thus the
+two expectations and the two Pauli barriers compare up to constants
+there. No converse for the survival probability is claimed.
 
 If distance is linear and soundness holds, a step path from I to a
 logical Pauli must cross a syndrome of correction radius at least

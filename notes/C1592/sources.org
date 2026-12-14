@@ -1,0 +1,88 @@
+#+title: Applicability of the four supplied references
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a2765e-26d7-7128-b9c8-76d93aba49e6
+:ADDED: [2026-12-14 Mon 14:03]
+:END:
+Zero external works read in full. Four preprints read partially,
+one reference via a secondary source. Direct checks against shared
+litcache PDF extractions on 14 December. These are hypotheses and
+attribution checks. No priority verdict or comprehensive literature
+audit. Claims about later journal versions are outside this check.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a2765e-26d7-7128-b9c8-76d8cf93dabc
+:ADDED: [2026-12-14 Mon 14:03]
+:END:
+- Aharonov and Eldar, [[https://arxiv.org/abs/1310.5664v1][Quantum Locally Testable Codes]], read depth
+  =partial=, abstract opening and Definition 15 through start of
+  §3.2.1. Cache =arXiv:1310.5664= v1, SHA-256
+  =a98a7625f6e0740ea8c798de5877e509b1ad79f32e904beecaa75dd52700c528=.
+  Correct the author pairing in the supplied list. Definition 15
+  tests Pauli distance modulo the centralizer using rejection by a
+  uniformly sampled generator. A general soundness function is not
+  automatically a linear lower bound.
+- Pastawski and Yoshida, [[https://arxiv.org/abs/1408.1720v1][Fault-tolerant logical gates in quantum
+  error-correcting codes]], read depth =partial=, cleaning lemma
+  statement, extraction lines 1913–17. Cache =arXiv:1408.1720= v1,
+  SHA-256 =6eba050d7f767067ff16d7f4b22e9868bb91c6dc49844b1fec935c6dc24052bb=.
+  They attribute cleaning to Bravyi and Terhal, read depth
+  =secondary only= via that passage and reference [9]. The subspace
+  orthogonal-complement proof is in [[file:proof.org][the reconstruction]].
+- Gay and Granha Jeronimo, [[https://arxiv.org/abs/2609.20780v2][Asymptotically Good Quantum Locally
+  Testable Codes]], read depth =partial=, introduction and main
+  theorem in §1.1, (3.1) through Definition 3.1, cache
+  =arXiv:2609.20780= v2, SHA-256
+  =161bc65912324bf2f85733fcf1ff4f6a3601d055d8b9a8cf405d1395018fc05a=.
+  The main statement includes bounded incidence and linear distance.
+  Its averaged Hamiltonian is at least σ times the distance operator
+  divided by N. The span of errors of weight ≤a applied to the code
+  is precisely the direct sum of sectors with r≤a, since a single
+  Pauli realizing a syndrome identifies the entire sector. Thus
+  \(|s|/M\ge\sigma r(s)/N\). Every qubit must be touched at
+  distance greater than one, giving \(M\ge N/w\). Hence the
+  supplied α can be σ/w. This is our conversion, conditional on
+  the stated construction. No verification of the construction.
+- Li, Li, Han and Liu, [[https://arxiv.org/abs/2609.26691v3][Parallelizable and addressable transversal
+  non-Clifford gates on good quantum LDPC codes]], read depth
+  =partial=, Theorem 1.1, discussion around (1.2), Definition 2.3
+  and subsequent normalization, discussion of disjointness at
+  extraction lines 791–798 and 4528–4531. Cache =arXiv:2609.26691=
+  v3, SHA-256
+  =25250ad3cc0b0a37dee1cb16931418ce3bb42cc9eee4526eae7729cc4688848a=.
+  The supplied link has this title. Theorem 1.1 includes a locally
+  testable family. Gates across code blocks need not be products
+  over single qubits. A fixed disjoint bounded-size gate layer is
+  covered by [[file:transfer.org][the grouped theorem]] with the gate supports as sites,
+  adjoining unused qubits as singleton sites. The path must remain
+  a product for that same partition. For a fixed number of comparable
+  size blocks the direct product inherits the minimum distance and
+  the minimum soundness in unnormalized units, by summing correction
+  weights and violations. Require the claimed distance, incidence
+  and tester bounds on the encoding actually used. The passage
+  about implementing a layer after a repetition encoding is not
+  a verification of those bounds. No assertion about an arbitrary
+  bounded-depth circuit or about all addressed gates sharing a
+  partition.
+
+* Next comparison
+:PROPERTIES:
+:ID: org:01a2765e-26d7-7128-b9c8-76d791a52859
+:ADDED: [2026-12-14 Mon 14:03]
+:END:
+Search specifically for a transfer from discrete Pauli energy to
+continuous product-unitary energy or leakage. Compare the energy
+normalization, endpoint logic, site model and path class, including
+older memory and fault-tolerant gate literature. Keep the expectation
+comparison separate from the probability of zero violations.
+Initial web probes were for orientation only, with no inference of
+absence. No citation graph counts or completeness claims.
+
+#+begin_example
+"energy barrier" "transversal gates" quantum stabilizer code paths energy barrier continuous product unitaries quantum memory
+"energy barrier" "Pauli" "unitary paths" quantum codes general stabilizer energy barrier continuous low energy non Pauli circuit paths
+"quantum codes" "energy barrier" "transversal" product unitary non-Pauli path stabilizer logical gate qLTC 2026 continuous
+#+end_example
