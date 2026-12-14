@@ -7,7 +7,7 @@
 :ADDED: [2026-12-14 Mon 12:34]
 :END:
 
-Zero additional sources read in full. Three additional partial PDF
+Zero additional sources read in full. Four additional partial PDF
 reads. This supplements [[file:../C1578/audit.org][the single claim ledger]] and its source registers,
 including the earlier full read of L, partial B and original M65
 check. The claims and limits of comparison are in B4–B8 there.
@@ -67,13 +67,17 @@ strand[- ]deletion|brunnian|[Tt]heorem 5\.1|normal closure|subnormal|heisenberg|
 - C84f (21, 20) "normal closure" transvection principal congruence subgroup sp symplectic transvections relative elementary group integers form ideals 2
 - C84g (19, 11) "four strands" Brunnian braids Burau minus one symplectic image "index" folding pure deletion Heisenberg
 
+Direct lookup by web query ="The subnormal structure of classical-like groups over commutative rings" arxiv Preusser=.
+Selected the arXiv author/title match 2009.03057 without drawing
+an inference from the other results.
+
 * Additional source register
 :PROPERTIES:
 :ID: org:01a2760c-eaf0-72a5-b780-affc77c7a769
 :ADDED: [2026-12-14 Mon 12:34]
 :END:
 
-All three preprints by Byoungwoo Lee, Zenodo v1.0. Read from shared
+The first three preprints are by Byoungwoo Lee, Zenodo v1.0. Read from shared
 litcache PDF text, version DOI as key. Checksums below are for the
 PDFs. Page-layout extraction can scramble displayed formulae. Use
 the PDF itself before quoting any formula in a manuscript.
@@ -97,11 +101,14 @@ the PDF itself before quoting any formula in a manuscript.
 - [[https://doi.org/10.1515/jgth-2020-0136][The subnormal structure of classical-like groups over commutative rings]]
   (W3083562393) and [[https://doi.org/10.1090/s1061-0022-04-00820-9][Overgroups of elementary symplectic groups]]
   (W1527128942). Read depth abstract/metadata only via OpenAlex.
-  The former abstract is truncated in the returned record. Treat
-  the relative elementary subgroup bounds as a lead requiring a
-  theorem-level check before promoting the general normal-closure
-  statement. The latter asks for overgroups of the elementary
-  symplectic group.
+  The former abstract is truncated in the returned record. The
+  latter asks for overgroups of the elementary symplectic group.
+- P, Raimund Preusser, [[https://arxiv.org/abs/2009.03057v1][The subnormal structure of classical-like groups over commutative rings]],
+  4 September 2020, partial. Shared cache arXiv:2009.03057, PDF v1
+  text, SHA-256 5de9b930949952af9e115fccea199520b49e9dc0e2bfa074df1ae1462b499031.
+  Abstract, introduction on the classical cases and result (2),
+  §5 Theorem 42 including proof and §6 Theorems 47 (statement),
+  48 (statement and proof reference). No journal-version comparison.
 
 * My comparison of the objects
 :PROPERTIES:
@@ -122,3 +129,12 @@ quantity in LP Theorem 7.2. See [[file:carry.org][the algebraic comparison]].
 The [[file:span.org][span theorem]] requires independent access to each transvection
 square and its conjugates. Applying it to a collision product would
 enlarge the group without justification.
+
+P Theorems 42 and 48 bound a subgroup normalized by a relative
+elementary group between two groups using its upper level and the
+normalizing ideal. The lower bounds use powers 12 in rank three
+and 10 in higher ranks. Even where the setup specializes to a
+symplectic group, these bounds do not identify the group from
+a binary span and one mixed congruence per outside coordinate.
+We use no specialization of their hypotheses in our proof.
+The broader literature on normal structure remains open.
