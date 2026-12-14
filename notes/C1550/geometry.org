@@ -1,0 +1,134 @@
+#+title: C1550 · Critical exponent and the geometric stability step
+#+date: 2026-12-13
+
+One full text, an incomplete five-page draft only. Two partial
+primary PDFs. One published article checked by abstract and review,
+three earlier results through secondary statements. [[file:search.org][Search record]].
+The draft and published article have different author lists.
+Statements about the latter are never inferred from the former.
+
+* Sources and gaps
+:PROPERTIES:
+:ID: org:01a271dc-8792-7290-95ea-83095ed60cf4
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+- G1 · Thomas Britz and Keisuke Shiromoto, [[https://arxiv.org/abs/1504.02357v1][On the covering dimension of a linear code]].
+  Depth =partial=. Preprint v1, abstract, generator and critical
+  exponent discussion through Lemma 3, Theorem 4, Lemma 5 and
+  Proposition 6 (extraction lines 114–168). Shared cache
+  =arXiv:1504.02357=, SHA-256
+  =e92838989cb0785ea328bdff14cea04c4ac8c8aaef5f86732c20b1aa4e7a69de=.
+  Proposition 6 gives the equivalence used below. The cited bound
+  in Theorem 4 is expressed in code dimension and dual distance.
+  Publication version not checked.
+- G2 · M. L. Aggarwal, A. Klein and L. Storme, [[https://backoffice.biblio.ugent.be/download/2140226/2140246][The characterisation of the smallest two fold blocking sets in PG(n,2)]].
+  Depth =partial=. Ghent author text dated 4 July 2011, title,
+  abstract, §1 definitions through Theorems 1–4 and transition
+  to twofold blocking (lines 1–71), references 3 and 4.
+  Shared key =10.1007/s10623-011-9541-x=, SHA-256
+  =59419132f296bc5d85a14e7d0b004894b63d1dbaafa844ad26959cb3958c0631=.
+  [[https://digitalcommons.memphis.edu/facpubs/5840/][Memphis record]] for the published version, depth =abstract/metadata only=.
+  Here only the single-blocking background matters.
+- G3 · Patrick Govaerts, [[https://sztaki.hun-ren.hu/sites/default/files/2016/page/media/Patrick-Govaert-PS-publication%20Jan-2004%20a%20blockingsetsPGn2.pdf][Nontrivial blocking sets in PG(n,2), draft]].
+  Depth =full text=. 28 January 2004, five pages via cached
+  extraction. Used §1 Theorems 1.2–1.4 and checked §§2–3 for
+  proof status. Several proofs in §3.2 are placeholders. §3.3
+  is empty. Do not treat this as a complete proof. Cache key
+  =10.1016/j.jcta.2005.11.002= is the related article identifier
+  used for retrieval. The bytes are the solo draft, labelled as
+  such in the cache, not the two-author version. SHA-256
+  =5c4a9dc1782eeb74eecd6d975f91047af4ed66bbd3d1a5320c7e23df69e6cb68=.
+- G4 · Patrick Govaerts and Leo Storme, [[https://doi.org/10.1016/j.jcta.2005.11.002][The classification of the smallest nontrivial blocking sets in PG(n,2)]].
+  Published version depth =abstract/metadata only= via publisher
+  and [[https://biblio.ugent.be/publication/368066][Ghent metadata]]. Additional depth =review only= via
+  [[https://zbmath.org/1117.51011][zbMATH 1117.51011]], Massimo Giuletti's review confirms the
+  dimensions and tetrahedron construction. Numerical theorem
+  depth =secondary only= via G2 Theorem 4. Direct ScienceDirect
+  PDF request returned HTTP 403. Use G2 for the precise statement.
+- G5 · A. Beutelspacher, [[https://doi.org/10.1007/BF00181559][Blocking sets and partial spreads in finite projective spaces]].
+  Result depth =secondary only= via G2 Theorem 2 and G3 Theorem
+  1.2 with the joint attribution there. Metadata via zbMATH
+  0377.50007. Springer PDF endpoint returned an HTML landing page.
+- G6 · U. Heim, [[https://zbmath.org/0859.51005][Blockierende Mengen in endlichen projektiven Räumen]].
+  Result depth =secondary only= via G2 Theorem 2 and G3 Theorem
+  1.2. Also =review only= via J. W. P. Hirschfeld at zbMATH
+  0859.51005, which describes scope but gives no formula.
+  No original copy located. The Giessen title match is a
+  different dissertation. Retain both G5 and G6 as credited by
+  G2 rather than inferring the division of credit from a review.
+- G7 · Bose and Burton's minimum blocking set result, depth
+  =secondary only= via G2 Theorem 1 and G3 Theorem 1.1. No
+  original text checked. Used for the baseline alone.
+
+* Translation into the notation of surviving-block-loss
+:PROPERTIES:
+:ID: org:01a271dc-8792-7290-95ea-83080aa4af79
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+These are audit deductions. Take one column for every distinct
+projective point of the union of the dual blocks. The column
+matrix over the field spans the dual space. A map is injective
+on every block iff it kills none of these columns. Hence by G1
+Proposition 6, $\tau$ is exactly the critical exponent of this
+simple represented matroid and the covering dimension of the
+row code. A single vector per original block would be wrong
+unless all blocks have dimension one. The quantity to minimize
+in our rank problem is the *sum of dimensions with overlaps
+retained minus the dimension of their span*. Passing to simple
+points forgets those costs and their allocation to shared
+purchases. G1 alone cannot supply that objective.
+
+For a critical restriction of dimension $h=t+c$ requiring
+$t$ coordinates, let $D$ be its point union. In projective
+dimension $n=h-1$ it meets every projective $c$-space, since
+otherwise a kernel of vector dimension $c+1$ would suffice.
+For $c=0$ this is the full space. If $c>0$ and $D$ contains
+a projective $(t-1)$-space, restriction to that vector $t$-space
+still needs $t$ coordinates, contradicting minimality of $h$.
+Thus $D$ is nontrivial in the sense of G2. For $t\ge3$ the
+hypothesis $1\le c\le n-2$ in G2 Theorem 4 holds. With
+$N_t=(q^t-1)/(q-1)$ their lower bounds become
+\[
+ |D|-N_t\ \ge\ g_q(t)=
+ \begin{cases}
+  2^{t-2}+2^{t-3},&q=2,\\
+  r(q)q^{t-2},&q>2 ,
+ \end{cases}
+\]
+where $q+1+r(q)$ is the least nontrivial plane blocking size.
+Here $r(q)\ge1$ by integrality and G2 Theorem 1. In the binary
+case one can check the exponents by extending ten base points
+over a vertex of vector dimension $t-3$. This gives
+$N_{t-3}+10\cdot2^{t-3}$ points. No twofold blocking assumption.
+
+* A shorter and stronger gate
+:PROPERTIES:
+:ID: org:01a271dc-8792-7290-95ea-83073f1f480c
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+Write $\rho=2b/(2N_b-1)$ and $\delta=r+t-\rho N_t$ as in
+[[file:../C1514/stability.org::*Stronger quantitative stability · a forest instead of moments][the forest proof]]. The forest credit gives
+$c\le(2b-1)\lfloor\delta\rfloor+2b-2$. The weight budget gives
+$\rho(|D|-N_t)\le\delta+c$. Consequently
+\[
+ \boxed{\delta+(2b-1)\lfloor\delta\rfloor+2b-2
+                   <\rho g_q(t)\quad\Longrightarrow\quad h=t.}
+\]
+This is our deduction from the imported gap and the cost argument.
+It bypasses both the cubic moment estimate and the clean-plane
+argument. Use strict inequality. This gate suffices for the
+eventual reduction because the construction bounds $\delta$
+uniformly. It does not locate the final decrease along the
+residue classes. Carry the matching repair, lift and period
+argument unchanged. The self-contained route remains a check.
+
+For binary two-spaces at width five, the rank-21 construction
+has $\delta=26-4\cdot31/5=6/5$. The left side is $31/5$,
+the right side $48/5$. Hence even at that rank the critical
+restriction has dimension five. This illustrates the strength
+of using the existing geometric result. It does not by itself
+rule out rank twenty. That exclusion uses the lost unit in
+[[file:../C1514/binary.org][the integer argument]].

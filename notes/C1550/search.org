@@ -1,0 +1,93 @@
+#+title: C1550 · Coordinator search record
+#+date: 2026-12-13
+
+* Web queries
+:PROPERTIES:
+:ID: org:01a271dc-87a2-7094-bee0-1470d1674e15
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+On 13 December web.run search_query, one literal query per call,
+medium response. I screened these leading result counts, 111
+entries with repeated pages counted separately. Use the title
+or extracted heading and URL as rendered, sometimes truncated
+to their final 185 characters. The initial block1 pass used the
+first 208 characters per result and a second heading check.
+In block1 I also located returned snippets containing Heim,
+non-trivial or nontrivial. Inspected additional snippet text
+for block2 entries 1–4, block3 entry 1, block4 entry 2, heim
+entry 2, heim2 and heimdoi entry 1, govaerts entries 1–2 and
+flow and pack entry 1. For flow through pattern I rechecked
+the heading prefixes up to 85 characters. This is a screen of
+the displayed entries, not a count of unique works. The two
+other team screens are in [[file:algorithms.org][algorithms]] and [[file:designs.org][designs]].
+
+Promote statements identifying critical number with an avoiding
+kernel, quantitative gaps for nontrivial blocking sets, or the
+same one-loss cost and parameter regime. Also follow theorem
+attribution and author/title matches to resolve editions.
+Exclude broad conference listings, generic optimization and
+different incidence requirements at title or snippet level.
+An uninformative heading does not rule out related content.
+
+- block1 (9) · finite geometry stability Bose Burton smallest nontrivial blocking sets subspaces PG(n,q) Beutelspacher Heim lower bound
+- block2 (6) · "Heim" "smallest" "non-trivial" blocking sets cones q=2 PG(n,q) Beutelspacher binary
+- block3 (5) · "Heim" "blocking sets" characterization smallest nontrivial blocking sets 1996 DOI cones geometriae dedicata
+- block4 (4) · "The characterisation of the smallest two fold blocking sets" DOI binary blocking set PG( n,2) Storme
+- govaerts (5) · "The classification of the smallest nontrivial blocking sets" pdf PG(n,2) Govaerts Storme
+- heim (4) · "Heim" "Blocking sets" "smallest" "Beutelspacher" 1996 Theorem finite projective spaces small blocking sets q>2 arxiv
+- heim2 (3) · "Blockierende Mengen in endlichen projektiven Räumen" Heim 226 PDF Beutelspacher blocking sets partial spreads
+- heimdoi (4) · site:jlupub.ub.uni-giessen.de "Blockierende Mengen in endlichen projektiven Räumen" DOI Heim URN
+- flow (4) · "critical exponent" matroid nowhere zero flow cogirth size Kung Jamison projective geometry bound q critical problem
+- flow2 (4) · "nowhere-zero" "matroids" flow bound logarithmic projective geometry critical exponent cographic rank cocircuits simple matroids q flows
+- ft (4) · "fault-tolerant matroid" "weighted" single exponential rank algorithm resilient basis matroid representation parameterized 2026
+- ft2 (4) · matroid minimum weight 2-connected spanning restriction bridgeless submatroid fixed parameter tractable rank minimum cycle cover matroid basis single failure
+- crit (5) · "critical exponent" "critical problem" matroids "size" projective geometry Bose Burton lower bound Kung Crapo Rota critical number
+- crit2 (5) · "critical exponent" "dimension" codes covering dimension higher support weights Britz Shiromoto minimum size critical problem Griesmer
+- crit3 (5) · "critical exponent" "subspace arrangements" Crapo Rota polymatroids representable finite field critical theorem q-polymatroids
+- null (4) · "critical exponent" matroid "nullity" critical number q matroid "size" Jamison critical exponent log bound covering dimension present
+- null2 (4) · "covering dimension" "critical exponent" "length" linear codes bound logarithmic critical number blocking set dimension Griesmer
+- pack (4) · "blocking sets" "subspaces" projective space "cost" cover points intersecting subspaces vector space partition excess minimal size packing q analog
+- grp (4) · "fault-tolerant" matroids "scenarios" failure groups matroid bases weighted bulk robust optimization parameterized rank arxiv
+- cycl (3) · "matroid" "minimum" "cyclic spanning" weight matroid bridgeless spanning set matroid 2-edge connected submatroid representation algorithm
+- geometry (3) · "critical exponent" size "critical number" rank lower bound affine blocking sets "matroid" Bose Burton nontrivial PG(q) matroid sharp
+- pattern (3) · asymptotic decomposition finite projective spaces copies prescribed point configuration tilings projective geometry Singer set partition homothetic copies
+- dis1 (5) · matroid robust basis "disjoint" failure scenarios matroid fault tolerant basis partition failures algorithm parameterized rank
+- dis2 (5) · "Bulk-robust" "disjoint" matroid optimization failure groups shared risk scenarios spanning tree parameterized algorithms
+- dis3 (5) · "fault-tolerant" "matroid" "safe" vulnerable basis fixed parameter rank single exponential algorithm rank finite fields weighted 2026
+
+* zbMATH Open
+:PROPERTIES:
+:ID: org:01a271dc-87a2-7094-bee0-146f4e1bd980
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+GET https://api.zbmath.org/v1/document/_search with
+results_per_page=10 and search_string below. Counts are the
+lengths of the returned JSON result arrays. Screened 23 titles
+including shortened display fields. Used the same discriminator
+and checked the available editorial fields for the relevant
+blocking and critical entries. An empty reviews array or a
+license conflict supplies no theorem evidence.
+
+- 2 · ti:"blocking sets" & au:heim
+- 1 · ti:"blocking sets" & au:govaerts & au:storme
+- 9 · ti:"blocking sets" & au:beutelspacher
+- 1 · ti:"critical exponent" & ti:matroid*
+- 1 · ti:"fault-tolerant" & ti:matroid*
+- 5 · ti:"subspace partition*" & ti:minimum
+- 3 · ti:"critical problem" & ti:matroid*
+- 1 · ti:"covering dimension" & ti:code*
+
+* Coverage
+:PROPERTIES:
+:ID: org:01a271dc-87a2-7094-bee0-146ead5ffb62
+:ADDED: [2026-12-13 Sun 17:03]
+:END:
+
+MathSciNet NOT COVERED. The publications search returned
+the institutional location prompt. Google Scholar NOT COVERED.
+The quoted fault-tolerant matroid bases query returned HTTP 403.
+No forward-citation enumeration or absence conclusion from
+citation graphs. No claim of exhaustive coverage of unindexed
+literature. See [[file:geometry.org][source-specific access and versions]].
