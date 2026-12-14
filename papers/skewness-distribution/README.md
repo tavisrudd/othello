@@ -73,7 +73,7 @@ For moments, go from Sections 2–3 to Section 8. Only the lower bound on coeffi
 
 For minimal orders, start with Theorem 1.2. Sections 5–7 explain why parity matters and how a single interval determines the lower bounds. Section 8 treats moments and the characteristic function. Section 9 gives the integral monodromy group at six observations.
 
-Sections 10–11 explain how the density at zero determines a second integral and how the lattice of periods compares with that of the K3 surface. The absolute evaluation of the density at zero is in [A K3 Period for the Density of Sample Skewness at Zero](https://doi.org/10.5281/zenodo.25111166).
+Sections 10–11 explain how the density at zero determines a second integral and how the lattice of periods compares with that of the K3 surface. The absolute evaluation of the density at zero is in [A K3 Period for the Density of Sample Skewness at Zero](https://github.com/tavisrudd/skewness-k3).
 
 Section 12 determines every congruence image. A single cyclic quotient of order ten accounts for both exceptional primes. The obstruction to splitting at the third cusp selects a cyclic isogeny of degree four.
 

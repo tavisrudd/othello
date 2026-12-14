@@ -10,7 +10,7 @@ Keep the masses of a sunset graph fixed and move the squared momentum around its
 
 For $n\ge3$ positive masses with distinct subset sums, the resulting group has finite index in the integral isometry group of the closed period system. The [first note](sunset-monodromy.pdf) proves this and gives weaker sufficient conditions that allow some repeated masses and threshold collisions. For every positive mass list the complex Zariski closure is the full symplectic or orthogonal group, according to parity.
 
-The [second note](sunset-congruence.pdf) gives an exact membership test for odd $n\ge3$ with distinct subset sums. Both notes concern closed periods. For the order of the equations and the distinction between closed cycles and the uncut integral, see [The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil, v0.2.0](https://doi.org/10.5281/zenodo.25130889).
+The [second note](sunset-congruence.pdf) gives an exact membership test for odd $n\ge3$ with distinct subset sums. Both notes concern closed periods. For the order of the equations and the distinction between closed cycles and the uncut integral, see [The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil, v0.2.0](https://github.com/tavisrudd/sunset-order).
 
 ## Five edges and three different measurements
 

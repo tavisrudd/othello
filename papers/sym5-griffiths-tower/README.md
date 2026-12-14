@@ -14,7 +14,7 @@ The copy of $`U_n`$ is spanned by the conjugates of one codimension-three cycle,
 
 ## Arithmetic verification
 
-The checks below give different assurances. Imported inputs come from *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, cited at version v0.6.0 (Git tag `v0.6.0`, commit `0fb7435d5fd4ec66cf192887230657c020f235b7`, version DOI [10.5281/zenodo.24851864](https://doi.org/10.5281/zenodo.24851864); concept DOI for all versions [10.5281/zenodo.24802771](https://doi.org/10.5281/zenodo.24802771)); the dependency table of the manuscript lists them.
+The checks below give different assurances. Imported inputs come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*](https://github.com/tavisrudd/sym5-fano-selmer), cited at version v0.6.0 (Git tag `v0.6.0`, commit `0fb7435d5fd4ec66cf192887230657c020f235b7`, version DOI `10.5281/zenodo.24851864`; concept DOI for all versions `10.5281/zenodo.24802771`); the dependency table of the manuscript lists them.
 
 | Claim                                                                                   | Status                                                                  | How to check                        |
 |-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------|-------------------------------------|

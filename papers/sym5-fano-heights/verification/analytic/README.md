@@ -63,11 +63,11 @@ regenerate the Green inputs separately, use the Green replay guide.
 The [manuscript proof](../../sections/analytic-enclosure.tex) gives the
 residue identity and the four explicit error bounds. The computation
 imports §6 of [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer
-Group for the Symmetric Fifth Power of an Elliptic Curve*](https://doi.org/10.5281/zenodo.24802771) for the local
+Group for the Symmetric Fifth Power of an Elliptic Curve*](https://github.com/tavisrudd/sym5-fano-selmer) for the local
 factors, entire continuation, strip boundedness and functional
 equation. The first row retains the completed constant term
 $`2L(3)`$. The second row assumes $`L(3)=0`$, which follows under
-either (P) or (D) of Section 6.5 by [Theorem 1.2 of v0.7.0](https://doi.org/10.5281/zenodo.25197861). The normalization uses the minimal model
+either (P) or (D) of Section 6.5 by [Theorem 1.2 of v0.7.0](https://github.com/tavisrudd/sym5-fano-selmer). The normalization uses the minimal model
 $`y^2=x^3-x^2-77x+289`$ with discriminant $`-2^8 11^3`$ and Néron
 differential $`dx/(2y)`$. The quintic conductor is $`2^{12}11^5`$, the
 root number is $`+1`$, and the bad Euler factors at 2 and 11 are

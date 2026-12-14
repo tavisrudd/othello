@@ -48,11 +48,11 @@ by $j$ itself.
 
 ## Mathematical inputs
 
-The [certificate theorem](https://doi.org/10.5281/zenodo.24909205)
+The [certificate theorem](https://github.com/tavisrudd/sym5-griffiths-density)
 turns one successful reduction into cycle classes. The
-[cofinite theorem over ℚ](https://doi.org/10.5281/zenodo.24942644)
+[cofinite theorem over ℚ](https://github.com/tavisrudd/sym5-griffiths-exceptional)
 supplies the sheet cover, its inertia and the geometric inputs for the
-affine action. The [level-three exceptional curves](https://doi.org/10.5281/zenodo.24955034)
+affine action. The [level-three exceptional curves](https://github.com/tavisrudd/sym5-griffiths-level3)
 concern the finer question of individual rational exceptions.
 
 ## Build

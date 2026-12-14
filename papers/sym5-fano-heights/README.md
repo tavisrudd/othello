@@ -20,7 +20,7 @@ The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; th
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
-The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.7.0](https://doi.org/10.5281/zenodo.25197861). Its Theorem 1.2 gives central vanishing under either (P) or (D) of Section 6.5. The basis at seven holds independently of these assumptions.
+The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://github.com/tavisrudd/sym5-griffiths-density) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.7.0](https://github.com/tavisrudd/sym5-fano-selmer). Its Theorem 1.2 gives central vanishing under either (P) or (D) of Section 6.5. The basis at seven holds independently of these assumptions.
 
 ## What is proved, assumed and open
 

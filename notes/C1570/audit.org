@@ -1,0 +1,77 @@
+#+title: C1570 audit — cross-paper README links
+#+date: 2026-12-14
+
+* Scope and method
+:PROPERTIES:
+:ID: org:01a275b9-d566-7217-96ab-33c3bfc4e54b
+:ADDED: [2026-12-14 Mon 11:04]
+:END:
+
+Audited the 149 files returned by =rg --files papers -g README.md= in sorted
+order, split into paths 1–75 and 76–149. The scan classified DOI URLs by role:
+paper navigation, the README's own DOI/version citation, external bibliography,
+or software/release provenance. Repository roots for navigation targets were
+checked against the corresponding local mirror's configured GitHub origin.
+
+* Changes
+:PROPERTIES:
+:ID: org:01a275b9-d566-7217-96ab-33c2139f6fa2
+:ADDED: [2026-12-14 Mon 11:04]
+:END:
+
+Replaced 12 DOI navigation URLs with GitHub repository roots in these README
+files:
+
+| Source README | DOI destination | GitHub root |
+|---------------+-----------------+-------------|
+| =papers/skewness-distribution/README.md= | =10.5281/zenodo.25111166= | =https://github.com/tavisrudd/skewness-k3= |
+| =papers/sunset-monodromy/README.md= | =10.5281/zenodo.25130889= | =https://github.com/tavisrudd/sunset-order= |
+| =papers/sym5-fano-family/README.md= | =10.5281/zenodo.24802771= | =https://github.com/tavisrudd/sym5-fano-selmer= |
+| =papers/sym5-fano-second-fibre/README.md= | =10.5281/zenodo.24852205= | =https://github.com/tavisrudd/sym5-fano-heights= |
+| =papers/sym5-fano-second-fibre/README.md= | =10.5281/zenodo.24882643= | =https://github.com/tavisrudd/sym5-fano-family= |
+| =papers/sym5-fano-heights/README.md= | =10.5281/zenodo.24887030= | =https://github.com/tavisrudd/sym5-griffiths-density= |
+| =papers/sym5-fano-heights/README.md= | =10.5281/zenodo.25197861= | =https://github.com/tavisrudd/sym5-fano-selmer= |
+| =papers/sym5-fano-heights/verification/analytic/README.md= | =10.5281/zenodo.24802771= and =10.5281/zenodo.25197861= | =https://github.com/tavisrudd/sym5-fano-selmer= |
+| =papers/sym5-griffiths-certificates/README.md= | =10.5281/zenodo.24909205= | =https://github.com/tavisrudd/sym5-griffiths-density= |
+| =papers/sym5-griffiths-certificates/README.md= | =10.5281/zenodo.24942644= | =https://github.com/tavisrudd/sym5-griffiths-exceptional= |
+| =papers/sym5-griffiths-certificates/README.md= | =10.5281/zenodo.24955034= | =https://github.com/tavisrudd/sym5-griffiths-level3= |
+
+Also linked the title in =papers/sym5-griffiths-tower/README.md= to
+=sym5-fano-selmer=. Its version DOI =10.5281/zenodo.24851864= and concept DOI
+=10.5281/zenodo.24802771= remain verbatim as inline identifiers beside the
+v0.6.0 tag and commit, preserving exact citation provenance.
+
+Version labels in other links (including v0.8.0, v0.7.0 and v0.2.0) remain
+unchanged. The two dependent manifests for the edited analytic README were
+refreshed: =papers/sym5-fano-heights/verification/analytic/SHA256SUMS= and
+=papers/sym5-fano-heights/verification/SHA256SUMS=.
+
+* Retained and excluded
+:PROPERTIES:
+:ID: org:01a275b9-d566-7217-96ab-33c12ac22ce6
+:ADDED: [2026-12-14 Mon 11:04]
+:END:
+
+The first 75 README paths had no internal paper-navigation DOI. The archived
+=finitegeom= software-release DOI in
+=papers/arcs_complete_outside_conic/README.md= was retained. The q13 software
+release DOI and own-paper DOI/citation links were also retained. The scan found
+DOI-backed portfolio entries in =papers/summary/README.md=; it was left
+unchanged under the explicit C1570 scope restriction. No snapshot, C1569, or
+sequence files were edited.
+
+* Validation
+:PROPERTIES:
+:ID: org:01a275b9-d566-7217-96ab-33c0f3418ed9
+:ADDED: [2026-12-14 Mon 11:04]
+:END:
+
+- All 149 README paths were classified; the 75/74 partition covered the full
+  sorted inventory.
+- Local mirror origins confirmed every destination repository root.
+- =git diff --check= passed for all edited README and checksum files.
+- Targeted =sha256sum -c= checks passed for the analytic README and its parent
+  manifest (=README.md: OK=; =analytic/SHA256SUMS: OK=).
+- Exact target DOI scans show no remaining navigation URL for the audited
+  cross-paper links. Remaining matching DOI URLs in edited files are the
+  =sym5-fano-heights= and =sym5-fano-family= README's own DOI/version entries.

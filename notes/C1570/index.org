@@ -1,0 +1,64 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1570
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked Luna to find and fix cross-paper DOI navigation across all paper READMEs, including sym5-fano-heights.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275b0-846d-7703-b229-411f0ccb3a4c
+:ADDED: [2026-12-14 Mon 10:53]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 10:54]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1570 — Link portfolio papers from paper READMEs through their GitHub repository roots
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275b0-846d-7703-b229-411edb86942e
+:ADDED: [2026-12-14 Mon 10:53]
+:END:
+
+Link portfolio papers from paper READMEs through their GitHub repository roots
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275b0-846d-7703-b229-411d22477f80
+:ADDED: [2026-12-14 Mon 10:53]
+:END:
+
+Allowed paths: =papers/**/README.md= and =notes/C1570/**=, limited to README
+navigation URLs and this task's audit report, plus the dependent
+=papers/sym5-fano-heights/verification/analytic/SHA256SUMS= and
+=papers/sym5-fano-heights/verification/SHA256SUMS=. Do not edit mandatory
+blocks, paper badges/own DOI/citation, external bibliography, other non-README
+files, snapshots, C1569, summaries, or sequences. Standalone mirror writes are
+held for a separate scope split.
+
+Acceptance: inventory every README under =papers/=; identify DOI or version DOI
+links used for internal cross-paper navigation; verify each target's repository
+root and replace only those navigation URLs with
+=https://github.com/tavisrudd/<paper-repo-root>=. Record all hits, replacements,
+exclusions, exact scope, and bounded validation in the linked audit report.
+
+* STARTED Route internal paper README links through verified GitHub repository roots
+:PROPERTIES:
+:ID: org:01a275b0-846d-7703-b229-411c1cf2ad9a
+:ADDED: [2026-12-14 Mon 10:53]
+:END:
+
+1. Inventory and classify DOI URLs across all =papers/**/README.md= files.
+2. Verify the destination repository root from local paper metadata/source; retain
+   DOI/version links for the README's own publication and external references.
+3. Replace internal cross-paper navigation links in the monorepo authority.
+4. Add a concise report under =notes/C1570/= and link it here.
+5. Validate with a scoped scan and diff review, then commit only the allowed paths.
+6. Stop before any standalone mirror write pending an explicit scope split.
+
+Audit report: [[file:audit.org][C1570 README link audit and validation]].
