@@ -52,3 +52,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:adjunction.org][A1 and A2 · Dual period and regulator coefficients]].
 
 [[file:reconstruction.org][Packet reconstruction and fixed levels]] · [[file:lee.org][Frobenius comparison hold]].
+
+[[file:containment.org][Independent containment via Igusa stacks II, Theorem 5.5.10]].

@@ -1,0 +1,141 @@
+#+title: C1554 · An independent input for spectral containment
+#+date: 2026-12-13
+
+Use [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]] Theorem 5.5.10.
+This bypasses the point multiplicity issue in [[file:lee.org][the Lee audit]]
+for [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::339][sym5-fano-selmer §6b]]. It assumes the cited preprint's
+theorem. No claim of having refereed its proof. The required
+conclusion is set containment, not a multiplicity assertion.
+
+* Match the local theorem
+:PROPERTIES:
+:ID: org:01a27232-c696-716d-810e-c343d80fc1b2
+:ADDED: [2026-12-13 Sun 18:37]
+:END:
+
+Fix one contributing finite part and a degree-one place of F
+outside the omissions, over p distinct from 29. Then p splits
+completely as F is Galois. The reflex completion is the rational
+local field. The proper unitary datum is of abelian type as in
+[[file:lee.org][the datum check]], and the group at p is a product of two split
+GL_N. Its center is connected. Use hyperspecial K_p, constant
+coefficients, and the integers of a finite extension of the
+29-adic field containing a chosen square root of p. These
+coefficients are standard. Shrink away from p to an acceptable
+neat level using Definition 5.3.3 and Lemma 5.3.4. Old vectors
+remain fixed. The tower multiplicity space W is unchanged.
+
+In characteristic zero the Hecke module is semisimple by
+Matsushima, as in II §6.1.1. At finite level the spherical
+center acts on the chosen summand by χ. Tensoring over that
+center by χ therefore retains a copy of W using any nonzero
+invariant vector. The first part of the proof of II Corollary
+6.1.2 makes this same inclusion. Stop there. The corollary's
+extra multiplicity-free hypothesis is unavailable and unnecessary.
+
+For d=N−1, Theorem 5.5.10 puts every irreducible local Weil
+subquotient of $W(d/2)$ among those of $r_\mu\circ\phi^{FS}_\chi$.
+Here the twist is local, using the chosen square root. No global
+half Tate character is required. Use the corrected twist in II
+§5.5.9 and footnote 16. By Fargues–Scholze I.9.6(vi),(viii),(ix)
+and the following sentence, on the two general linear factors
+the parameter is the usual semisimple one. In particular it
+is unramified. Alternatively the spherical representation is
+a constituent of normalized induction from the split torus.
+No local correspondence for a nonsplit unitary group is needed.
+
+By I Proposition 9.1 the dual representation has highest weight
+μ and trivial Weil action on its highest line. The group is
+split, so the action of Weil on the representation factor
+itself is trivial by Schur. On the compact component the
+cocharacter is zero. At the distinguished embedding it is a
+single signed coordinate. Thus the only nontrivial factor is
+standard or dual according to the split identification. Evaluating
+at geometric Frobenius and undoing the twist multiplies the
+normalized roots by $p^{d/2}$. One-dimensional Weil constituents
+give containment of eigenvalues even if W has extensions.
+This avoids switching arithmetic and geometric Frobenius inside
+the polynomial in II §5.6.5.
+
+* Fix the orientation
+:PROPERTIES:
+:ID: org:01a27232-c696-716d-810e-c342924b3370
+:ADDED: [2026-12-13 Sun 18:37]
+:END:
+
+Fix the place and use one set of conventions for all finite
+parts at this prime. At the distinguished factor the two
+candidate spectra are the normalized Satake roots or their
+inverses, each scaled by $p^{d/2}$. The determinant of the
+unitary Shimura datum is the rank-one datum, including the
+trivial compact entry. For a finite-order determinant character
+unramified at p, multiplication by its function carries the
+finite part to its twist. On cohomology this operation multiplies
+Frobenius by the scalar given by rank-one reciprocity, the
+N=1 case of LTXZZ Proposition 3.2.11. This selects the conjugate
+base-change orientation. On normalized Satake parameters the
+other orientation would apply the inverse scalar. This statement
+compares conventions at the same fixed place, before applying
+any Chebotarev argument.
+
+More explicitly, the local norm-one uniformizer has arbitrarily
+large order in finite ray quotients as the auxiliary level shrinks.
+For a fixed exponent, a global witness would have prescribed
+opposite nonzero valuations at the two places over the split
+real-field prime and zero elsewhere. Any two witnesses differ by
+a norm-one unit, of which there are finitely many by the CM unit
+theorem. None is one. A deep enough congruence at another prime
+excludes them all. The finite quotients have characters detecting
+the full order of an element. Choose a scalar whose square has
+order above N and apply containment to every power of the twist.
+The wrong orientation would force more than N distinct multiples
+of one nonzero eigenvalue into one fixed N-element multiset.
+The argument uses Theorem 5.5.10 for the twists themselves,
+regardless of whether they remain in the original localization.
+
+Consequently the spectrum lies in that of $D_\pi^c$ at these
+places. The union of their Frobenius classes is dense by
+Chebotarev over F since higher-degree places have density zero.
+Divisibility of the characteristic polynomial of W by a monic
+polynomial is closed in the coefficients. Specifically require
+$\det(X-D_\pi^c)^{\dim W}$ to be divisible by $\det(X-W)$.
+This extends containment to every element, then to the joint
+algebraic closure. Apply [[file:reconstruction.org][the reconstruction argument]].
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27232-c696-716d-810e-c34116143848
+:ADDED: [2026-12-13 Sun 18:37]
+:END:
+
+The abelian-type theorem removes any need for partial operators,
+ordinary point counts, a passage to a different reflex field or
+a local simple-spectrum assertion. It is strictly the subquotient
+step that the global proof needs. The cited theorem is a new
+preprint input. The Lee proof question remains separate.
+This does not settle globalization, the pre-generic transfer,
+integral level raising or the reciprocity boundary.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a27232-c696-716d-810e-c340bb460dbe
+:ADDED: [2026-12-13 Sun 18:37]
+:END:
+
+Zero full external reads. Partial primary preprints, 2026-12-13.
+
+- [[https://arxiv.org/abs/2603.24921v1][Daniels, van Hoften, Kim, Zhang II v1]], cache arXiv:2603.24921,
+  SHA-256 e0d858bff8aaabdc42ce1124dac841e92362612a5d22a10230a9af4c8411985d.
+  Extract 1–10, 327–348, 417–471, 3184–3192, 3478–3487,
+  3646–3655, 4017–4060, 4117–4135, 4145–4272, 4422–4507.
+  Theorem 5.5.10 precedes the applications of global results
+  in §6. No dependence here on their strong comparison.
+- [[https://arxiv.org/abs/2408.01348v3][Same authors I v3]], cache arXiv:2408.01348, SHA-256
+  f9ddf51687e618ad9ce00f9e170cda8b4a301e0751e135afbbe339205bd3e84a.
+  Extract 6913–6940, 7033–7054, Proposition 9.1.
+- [[https://arxiv.org/abs/2102.13459v4][Fargues–Scholze v4]], cache arXiv:2102.13459, SHA-256
+  1f8040751d3424f59ae56651d990d7b2d5030e6b7cae58bc2fc683358dfc2027.
+  Extract 1956–1978, 21834–21870. Corollary IX.7.3 includes
+  the normalizing adjustment for unnormalized induction.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], extract 1913–1938, hash in reconstruction.org.
+  Only the rank-one canonical model statement is used.
