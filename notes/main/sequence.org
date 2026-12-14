@@ -8,13 +8,14 @@
 :ADDED: [2026-12-13 Sun 18:04]
 :END:
 
-Prioritize rank-two Bloch–Kato. Check the arguments that several
-papers depend on first. Prefer a proof that travels across curves
-to another numerical example.
+Prioritize rank-two Bloch–Kato. Give the independent local theorem
+the first release slot while the shared global argument is checked.
+Prefer a proof that travels across curves to another numerical example.
 
-1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — independently verify central vanishing for 176c2. Resolve any gap before relying on it.
-2. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — vary the coefficient prime across [[file:../C1357/index.org][sym5-fano-family]]. Seek vanishing over the biquadratic field first, then matching ranks over the rationals.
-3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
+1. [[file:../C1561/index.org][C1561 · frobenius-avoidance]] — standalone preprint after parallel [[file:../C1559/index.org][proof]] and [[file:../C1560/index.org][priority]] checks.
+2. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — verify central vanishing for 176c2 before revising the existing paper.
+3. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — second fibre, then varying primes across [[file:../C1357/index.org][sym5-fano-family]]. Seek base-changed vanishing first.
+4. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
 * Algorithms after flagship verification
 :PROPERTIES:

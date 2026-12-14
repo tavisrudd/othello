@@ -53,7 +53,7 @@ Read [[file:assembly.org][the assembled direct implication]] and [[file:auxiliar
 See [[file:automorphic-inputs.org][classification, block twists and local compatibility]].
 See [[file:cold-assembly.org][the independent CLI review and response map]].
 - [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]] · [[file:cold-avoidance.org][Local referee and response]]
-- [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]]
+- [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]] · [[file:../C1561/index.org][Standalone preprint plan]]
 - [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
 - [[file:adjoint-check.org][Polarized tangent and split descent]]
 - [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]

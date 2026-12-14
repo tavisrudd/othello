@@ -31,7 +31,8 @@ fourfolds are required, and both quotient orders can be arbitrarily
 large. The [[file:../C1311/report--octet-triangles.org::#theorem][sharp two-fourfold bound]] covers every sufficiently deep
 common shift on eight distinct fixed rays. The [[file:../C1320/report--dyadic-octet.org][integral octet theorem]] settles codimension four on every elliptic product and all degrees through nine factors. The first unrestricted block has ten singleton slots in one non-CM isogeny class. The [[file:../C1320/report--paired-arm-decets.org][repeated-hub theorem]] covers some of these in codimension five.
 
-The primary arithmetic task is the [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]].
+For the current arithmetic priorities follow [[file:sequence.org][the lane sequence]].
+The [[file:findings.org::#mirror][mirror-field calculation at the Fricke seed]] is a separate branch.
 Its two marked residues at 349 and the local test at seven remain open.
 The [[file:../C1308/index.org][C1308 work card]] also tracks a second rational cycle on the
 minus-nineteen twist of 324c2.
@@ -42,7 +43,7 @@ minus-nineteen twist of 324c2.
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
 
-[[file:../main/sequence.org][Cross-lane paper sequence]] · =c --lane main next=
+[[file:sequence.org][Arithmetic sequence]] · [[file:../main/sequence.org][Cross-lane paper sequence]] · =c --lane main next=
 
 For skewness, weighted recovery, sunset periods and the uncut Feynman
 integral, start with the [[file:findings.org::#period-routes][period outline and disclosure boundaries]].
