@@ -99,7 +99,7 @@ power and simultaneous path leakage before a paper decision.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
-See [[file:brief.org][proposed paper and review gate]], [[file:classical-audit.org][product comparisons]] and [[file:quantum-audit.org][quantum comparisons]].
+See [[file:brief.org][approved paper and review scope]], [[file:classical-audit.org][product comparisons]] and [[file:quantum-audit.org][quantum comparisons]].
 See also [[file:boundary.org][the minimax interval and approximate-marginal counterexample]] and [[file:../C1592/index.org][C1592 · the stabilizer extension]].
 The proofs of [[file:stability.org][stability]], [[file:uniform.org][uniform sharpness]] and [[file:threshold.org][the distance threshold]]
 share one argument. Keep the AME-specific refinement with =ame_lu=.
@@ -110,3 +110,4 @@ share one argument. Keep the AME-specific refinement with =ame_lu=.
 :ADDED: [2026-12-14 Mon 14:58]
 :END:
 Tavis approved the [[file:brief.org][combined note and review scope]]. Include the paper, registration, portfolio entry and local export.
+[[file:release.org][Referee reports, revisions, checklist disposition and export evidence]].

@@ -1,0 +1,49 @@
+#+title: limited-independence-leakage · first working note
+#+date: 2026-12-14
+
+* Scope and evidence
+:PROPERTIES:
+:ID: org:01a27697-ef6a-701b-8a22-703ff94b8962
+:ADDED: [2026-12-14 Mon 15:06]
+:END:
+Tavis approved the [[file:brief.org][combined scope]] and prioritized the DOI. The first deposit contains the classical and quantum results sharing the support argument. Theorem 1.1 fixes total variance exactly in the two-sided range. Theorem 1.2 transfers the bound and sharpness to subspaces. Theorem 1.3 gives a common survival dip for all inputs and the distance-four obstruction even on qubits. Section 5 keeps the finite-alphabet penalty explicit. No statement on optimal constants, degenerate codes, measured dynamics, a seed-length gain or priority by absence.
+
+The proofs are analytic and self-contained. No formal, computational, guide or diagram claim. See the [[file:classical-audit.org][classical]] and [[file:quantum-audit.org][quantum]] source records for locators and reading limits. The comparison in §1.3 distinguishes the order of independence supplied from the target error exponent in GKM and GY. The AME and bounded-check results have different quantifiers. The reviews below do not independently establish priority. Tavis retains author checks and public release.
+
+* Two separate referee reads
+:PROPERTIES:
+:ID: org:01a27697-ef6a-701b-8a22-703eff1d5e04
+:ADDED: [2026-12-14 Mon 15:06]
+:END:
+Frozen assembly 154c3a907. Two fresh Astra journal reads with no brief at first, then separate calibration against the brief and source records. These are model reviews.
+
+- Mathematical referee read all TeX inputs, README and twelve rendered pages. Inferred the probability and pseudorandomness question, adjacent code audience, sharp power up to constants in the base, round trip and common threshold. Verified the raising estimate, beta integral, Gram correction, both logarithm constructions, reflected interpolation weights, derivative sign and tail, padding, flags, distance constants, exact four-site witness and punctured Reed--Muller subsequence. No major objection. Minor revision for zero factors, parameters and conditional sampling. No external citation or build audit by this referee.
+- Literary referee read all TeX, README and PDF sequence, focusing on rendered pp. 1–2 and 6–7. Identified the same question, mechanism, audiences and scope independently. The least independence budget and the exact counterexample warrant the combined paper. Structure, spine, elegance, surprise and economy 9/10, clarity, precision and rhythm 8/10. No structural objection. Minor revision for the overview, reader orientation, cancellation and parameters. Assumed mathematical correctness for this read.
+- Both calibrated reports retained minor revision. Their cold readings matched the brief. Both saw the optional placement difference for the distance-31 refinement. Keep the two inequalities together in Theorem 1.3 so no reader must reconstruct which minimum they bound. Neither number enters the abstract. No substantive reorganization.
+
+* Revision ledger and verification
+:PROPERTIES:
+:ID: org:01a27697-ef6a-701b-8a22-703d0a49d306
+:ADDED: [2026-12-14 Mon 15:06]
+:END:
+Release editor owns all resolutions below. Registration bb3de9232. Revised source a28218153e146dea14d9308463edcaeb3671f6b7. Read both rendered versions, twelve pages each. TeX whitespace words across the same seven files rose from 5109 to 5181.
+
+1. Abstract and README now name the outward and return steps and define survival through remaining in the code. Preserve the two headlines and physical endpoint quantifier. The title, common-sign obstruction, precise supremum and independence budget remain on page 1.
+2. Why pairs on page 2 now uses the two-exponential average before taking a sum, including for zero. Checked against Lemma 2.2. Keep the adjoint explanation, density argument for singular laws and operator interpretation.
+3. At (6) on page 7 identify cancellation before using divided differences. Keep the sign calculation, grid and tail constants unchanged.
+4. Proposition 4.1 on page 10 samples uniformly among strings with the given sum. The conditional mean need not be zero. Preserve the residue argument and the common-input conclusion. Proposition 5.1 on page 11 states positive integral h and positive alpha explicitly. The existing bound is unchanged.
+5. No remaining review blocker. Retain the approximate question. Guide deferred. No change to protected text. Final disclosure, README disclosure, license and citation form checked against surviving-multiple-losses. Title, abstract, Zenodo plain text, README, bibliography, relative links and portfolio agree. Portfolio checker passes with 68 manuscripts, 64 repositories, nine areas and seven quantum/recovery entries. Summary mirror 8856083c5bbffb2abae1ca5dcd7420c320dd6ed5.
+
+* Build and export
+:PROPERTIES:
+:ID: org:01a27697-ef6a-701b-8a22-703c19d88263
+:ADDED: [2026-12-14 Mon 15:06]
+:END:
+=make -C papers/limited-independence-leakage update= and =make -C papers/limited-independence-leakage check= passed including byte comparison. Nix warned about future deprecation of the pinned TeX scheme. Export plan and audit on the exact revision above gave 14 files, no excluded symlinks and zero findings. PDF SHA-256 =06335b1f63416f57fc5895b55a2a177346d71556a06b45fc65f0cc0d19ba8087=.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27697-ef6a-701b-8a22-703bfa958a1b
+:ADDED: [2026-12-14 Mon 15:06]
+:END:
+The ej and tt pass checked the plateau, the two crossing levels and the first failure below the threshold. A round trip costs two independent coordinates per power. Reflection matches one more odd moment, closing the plateau on the lower side. The two crossing levels need only bound the same attained minimum. The fourth moment distinguishes the logical laws while the residues force a full logical Pauli, so the obstruction survives fixed local dimension and physical endpoint equivalence is unnecessary for the counterexample. The sharp minimax constant at distance five and a smaller approximate penalty remain open. See [[file:boundary.org][boundary examples]] for what a proposed improvement must beat. Neither affects this deposit. No separate incidental lead.
