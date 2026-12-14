@@ -2,6 +2,10 @@
 #+date: 2026-12-14
 
 * Finding for the comparison guide
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a7d7325a60
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 Zero sources read at full text. I inspected passages from all 12 public
 versions of =ame_lu=, passages from 11 other preprints, and five other
@@ -33,6 +37,10 @@ factors under its minimal-support condition, as the July introduction
 explicitly acknowledges.
 
 * Public record by content
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a687985764
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 The times below refer to public GitHub releases in UTC. Zenodo publication
 dates occasionally differ by a day. The concept DOI 10.5281/zenodo.21681856
@@ -56,6 +64,10 @@ tracks the latest file and cannot by itself date a particular theorem.
   on local commit dates or claiming a full version diff.
 
 ** Source register for ame_lu
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a50ea68501
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 =Read depth= for the following metadata endpoints is =abstract/metadata only=.
 Zenodo GET https://zenodo.org/api/records/21681857/versions supplied all
@@ -86,6 +98,10 @@ Hashes identify the tagged PDFs. I did not compare the Zenodo ZIP bytes.
 | v0.11.1 | 2026-12-09T21:54:49Z | 2026-12-09 | 8fe061ea95 | 10.5281/zenodo.25025314 | partial | abstract, Thm 1.2, Cor 6.11 opening | 53ae2075b9ed1f683725e181574769ee48eaa0463fea7fbb23072a7c9c66f0cd |
 
 * Comparison sources
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a44407c0ae
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 Each row covers an arXiv preprint accessed through the shared PDF cache
 and its text extraction. Dates identify the versions read. The Atom
@@ -126,8 +142,16 @@ do not advertise an all-additive factorwise theorem or quantitative
 rounding. A hidden theorem remains possible in the unread sections.
 
 * Search and stop rule, 2026-12-14
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a3dc1b49c0
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 ** Search sets
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a2832ea50e
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 The following are the literal =search_query= values at
 https://export.arxiv.org/api/query, prefixed by retrieved record counts.
@@ -164,6 +188,10 @@ requests with =py:2026 & = prepended and no explicit page returned HTTP
 404. I excluded those failures and used the unrestricted sets above.
 
 ** Screen and follow-up
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a1de3c7f21
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 Within-service deduplication by returned ID, retaining arXiv version.
 Python =re.search= with =re.I= on title plus abstract (zbMATH title plus
@@ -216,6 +244,10 @@ revised after the cutoff can all conceal relevant work. A publication
 date or absence of a citation cannot establish independence.
 
 * Ledger and public surfaces
+:PROPERTIES:
+:ID: org:01a275ee-d804-72ce-a0a0-12a0a57c4da1
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
 
 The owning rows in =papers/ame_lu/claim-proof-novelty-ledger.md= are
 “Stabilizer-AME support counting and complete Weyl-basis rigidity”,

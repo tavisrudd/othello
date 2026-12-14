@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1581
+:LANE:     ame-lu
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   C1577 pj on the December CSS comparison. Validate the implication for arbitrary local unitaries, outside the original ame_lu scope.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275ed-e4b3-74b2-abba-cb614e6bc4ed
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 12:01]
+  Note: Verify the prime-field extension and recognition algorithm independently.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1581 — Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275ed-e4b3-74b2-abba-cb60c04e7249
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275ed-e4b3-74b2-abba-cb5fc53cd772
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Private validation in =notes/C1581/=. See [[file:../C1577/css-bridge.org][proof and algorithm]] and [[file:../C1577/css-search.org][claim boundaries]].
+
+* TODO Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
+:PROPERTIES:
+:ID: org:01a275ed-e4b3-74b2-abba-cb5e44a502ff
+:ADDED: [2026-12-14 Mon 12:00]
+:END:
+
+Check LU necessity independently, including one-dimensional components, tilted blocks and odd primes. Verify the two block trials, reciprocal ratios, phase correction and field-operation count. Keep free permutations and unrestricted prime powers separate. Give a proof disposition and brief for author approval before drafting.

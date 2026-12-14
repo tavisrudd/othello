@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1577
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requests the literature conventions, comparison against independent headlines since deposits, attribution cleanup and tt/ej2.
@@ -14,6 +14,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 11:38]
   Note: Check dated deposits and headline overlap separately from the private AME extensions.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 12:02]
+  Note: Bounded audit and private chronology complete. CSS validation moves to C1581. See decision.org for the two generalizations and review.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -38,7 +42,7 @@ ame_lu — audit original and new claims, dated priority and path leakage litera
 Private reports and ledger under =notes/C1577/=. Check exact deposits and
 private extensions separately. Record any required public corrections.
 
-* STARTED ame_lu — audit original and new claims, dated priority and path leakage literature
+* DONE ame_lu — audit original and new claims, dated priority and path leakage literature
 :PROPERTIES:
 :ID: org:01a275d9-3c71-738c-bc18-cd34474b37aa
 :ADDED: [2026-12-14 Mon 11:38]
@@ -47,8 +51,14 @@ private extensions separately. Record any required public corrections.
 - State "STARTED"       from "TODO" [2026-12-14 Mon 11:39] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 12:02] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Compare the working dates and content of releases with external claims.
 Check the scope of [[file:../C1574/index.org][the quarter threshold]] and [[file:../C1575/index.org][the path barrier]]. Distinguish
 an earlier special case from independent and overlapping work.
+
+[[file:decision.org][Disposition and review]] · [[file:timeline.org][dated comparison]] · [[file:path-audit.org][leakage audit]] · [[file:angle-bridge.org][quantitative extension]].
+[[file:css-bridge.org][CSS proof]] · [[file:css-search.org][CSS audit]] · [[file:../C1581/index.org][C1581 validation]].

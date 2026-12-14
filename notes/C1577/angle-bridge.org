@@ -249,7 +249,7 @@ At the exact endpoint, full rank and physical distinctness give
 :ADDED: [2026-12-14 Mon 11:51]
 :END:
 
-When only physical pairs are maximally mixed and one-site operators
+When all one-site and two-site physical marginals are maximally mixed and one-site operators
 are detectable, use the lifts in turns from A. For \(0<L<1\),
 concavity of sine gives
 \[
@@ -271,6 +271,8 @@ of the spectrum. A nonscalar exact endpoint therefore requires
 :ADDED: [2026-12-14 Mon 11:51]
 :END:
 
+Assume m≥2, q≥2. For the path conclusion use a continuous product path
+with exact endpoints distinct as physical operations modulo phase.
 For an AME Choi state with \(2m\) parties including the reference,
 \(K=q,\ N=2m-1\). In the same spectral representation set
 \(u_j(x_j)\) equal to the physical eigenvalues and
@@ -323,7 +325,7 @@ estimate (B) alone implies this exponential conclusion.
    collapses to one phase. Estimate (B) handles this with only four
    marginal orders. The pair-only variant trades the uniform constant
    for a dimension-dependent one.
-3. Independent checks remain necessary for A and B. There is no
+3. A directed check passed A and B. External review remains open. There is no
    claim of optimal constants or of an attainable minimizer for the
    physical problem. The exact finite linear program applies only to
    the relaxation. A useful check would compare its certificates with

@@ -1,0 +1,96 @@
+#+title: C1577 · ame_lu · disposition and review
+#+date: 2026-12-14
+
+* Dated comparison
+:PROPERTIES:
+:ID: org:01a275ee-d7f6-7295-ad86-84144193326e
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
+
+Use [[file:timeline.org][the release timeline]] for the public claims and its final section
+for the owning published ledger. No public priority guide triggered.
+Leave the manuscript, citations, README, portfolio summary, snapshot
+and release history unchanged. The private extensions have their own
+ledger rows. Any future treatment should name W at the CSS conversion
+statement, H at the logical-angle theorem, and the prior minimal-support
+results before stating the coverage criterion.
+
+* Which generalizations survived
+:PROPERTIES:
+:ID: org:01a275ee-d7f6-7295-ad86-8413daba5c02
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
+
+1. [[file:css-search.org][CSS-P]] and [[file:css-bridge.org][its proof]]. The classification question changes
+   from forcing the given factors to finding a conversion. The binary
+   implication in W Theorem II.1 is recovered at p=2. The argument
+   covers arbitrary prime p. A local site test still constrains the
+   actual gates when minimal supports cover the necessary axes. Two
+   directed checks passed the proof including the exceptional block and
+   permutation replacement. The example over four elements exposes a
+   limitation of the proof. It does not disprove the extension. The
+   fixed-label algorithm is under [[file:../C1581/index.org][C1581]]. W Theorem II.2 is a
+   separate bit-complexity result.
+2. [[file:angle-bridge.org][Angle and leakage]]. At zero leakage, Part A recovers H Theorem 3,
+   including the odd-distance correction. Below its threshold the
+   proof gives a positive lower bound for leakage in terms of phase
+   separation. Part B detects physical departure even when the logical
+   phases coincide. A separate directed check passed A and B. Part C
+   retains m≥2, q≥2 and the physical endpoint hypothesis. The proof
+   of C1575 supplies the stronger AME estimate. No external review.
+3. [[file:path-audit.org][P0–P6]]. Keep the improved separation candidate distinct from
+   quantitative rounding. The chart upper bound is one-sided outside
+   the stabilizer setting. P5 and P6 still need independent checks.
+
+* Private ledger addendum for the quantitative extensions
+:PROPERTIES:
+:ID: org:01a275ee-d7f6-7295-ad86-8412f783d0d9
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
+
+Read depths, hashes and search limits as in the [[file:path-audit.org][source register]]
+and Part A's H entry. No additional external works invoked here.
+
+- Q1. Part A generalizes H Theorem 3 to nonzero leakage using
+  approximate concentration on phase cosets. Credit the exact angle
+  threshold and band count to H. No claim on their lattice theorem.
+  No separate priority verdict on this quantitative inequality.
+- Q2. Part B uses four-site product marginals of the maximally mixed
+  code and detectability to bound the maximum leakage on a product
+  path by 1/12 from below, or 1/6 with two-site detection. It
+  requires no AME hypothesis. No separate novelty claim for these
+  constants or the coupling identity.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275ee-d7f6-7295-ad86-84115c550824
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
+
+The two quantifiers explain the apparent CSS overlap. The spectral
+measure explains two different kinds of leakage bound. The logical
+test alone cannot detect a scalar endpoint. Open cases are the
+extension-field obstruction, independent algorithm verification
+(C1581), and the sharp physical constants in Part B. No incidental
+lead outside the requested comparison.
+
+* Supplementary search record
+:PROPERTIES:
+:ID: org:01a275ee-d7f6-7295-ad86-841026409cba
+:ADDED: [2026-12-14 Mon 12:01]
+:END:
+
+Additional discovery only. Promoted arXiv:2609.11796v2, abstract
+and the partial read registered in the timeline. No independent
+negative relies on these results.
+
+Web search, 2026-12-14. Counts are returned entries and filter hits,
+including duplicates. Applied to title, URL and returned text together.
+Case-insensitive expression, verbatim
+#+begin_example
+2609\.11796|hontarenko|rigidity|local clifford
+#+end_example
+A hit is a lead only. Individual reads are listed separately.
+
+- A1 (18, 11) "absolutely maximally entangled" stabilizer "local Clifford" 2026 LU equivalence rigidity local unitaries AME
+- A2 (18, 1) "stabilizer AME" "LU" 2026 local unitary Clifford equivalence equivalences November transversal gates arxiv December
