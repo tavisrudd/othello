@@ -4,11 +4,10 @@
 Private replacement for the moving-place input in (D), §6.8.5
 of v0.7.0. Use the separate odd contraction and write \(A\)
 for the localized rank-six tower in degree five and twist
-three. The new argument does not have to identify the local
-representation of *any varying transfer* at the raised prime.
-It does need to exclude one *fixed* parameter on the wrong
-inner form. This is already the parameter of
-[[file:packet-forcing.org][the definite comparison]].
+three. The exponent estimate uses the possible support of
+inertia and a quotient that preserves torsion. It requires
+no local classification on the raised inner form. The
+[[file:packet-forcing.org][definite comparison]] has its own packet requirements.
 
 * Inputs and the output
 :PROPERTIES:
@@ -16,8 +15,12 @@ inner form. This is already the parameter of
 :ADDED: [2026-12-14 Mon 09:12]
 :END:
 
-Let \(w^+\) have norm \(p\equiv13\bmod29\), inert in
-\(F/F^+\), \(w\) the place above and \(q=p^2\).
+Use the chosen joint class in =06c-integral-reciprocity.tex=,
+lines 60–71 and 103–127, including the squared residual roots
+and the unramified quadratic reflex completion (PI3). The
+congruence on \(p\) alone would not prescribe those roots.
+Thus \(w^+\) has norm \(p\equiv13\bmod29\), inert in
+\(F/F^+\), with \(w\) the place above and \(q=p^2\).
 Take \(\Phi\) arithmetic Frobenius over \(F_w\). Retain the
 following inputs to the private direct argument.
 
@@ -37,22 +40,16 @@ following inputs to the private direct argument.
   needed in [[file:adjoint-check.org][the fixed annihilator lemma]]. In particular
   the other place over \(p\) has the original hyperspecial
   level and smooth proper reduction by LTXZZ 5.2.8.
-- Keep the generic parameter and local packet assertions
-  for the fixed \(\Pi_0\), including membership on the
-  raised space if an exact contributor exists. Keep the
-  global weak transfer and the generic multiplicity inputs
-  already used in reconstructing the varying cohomology.
+- Keep the global weak transfer and generic multiplicity inputs
+  used in reconstructing the varying cohomology. The lattice
+  \(A\) is free over \(\mathcal O\), hence so is its matrix
+  summand \(U\). We use that torsion-freeness explicitly.
 
 There is one possible entry \(x\in\mathfrak m_S\) of tame
 inertia minus identity in the two indicated lines of \(V\).
-On each characteristic-zero branch one of the following holds.
-
-1. If \(x\ne0\), the two Frobenius roots are exactly \(1,q\).
-2. If \(x=0\), the fixed annihilator acts by zero there.
-
-Both suffice for the original loss \(h_0\). Neither the
-nonvanishing of \(x\) on every branch nor an assumption about
-freeness over \(S\) enters the proof.
+On branches with \(x\ne0\) the two roots are exactly \(1,q\).
+Allow arbitrary unramified branches. The quotient below gives
+the original loss \(h_0\) without freeness of \(U\) over \(S\).
 
 * The first page confines inertia to one entry
 :PROPERTIES:
@@ -60,13 +57,7 @@ freeness over \(S\) enters the proof.
 :ADDED: [2026-12-14 Mon 09:12]
 :END:
 
-The lattice in LTXZZ 5.2.6 satisfies
-\(\Lambda'\subset(\Lambda')^\vee\) with quotient of length
-one. Its determinant has odd valuation by elementary divisors,
-whereas three hyperbolic planes have determinant of valuation
-zero modulo two. This is the nonsplit form. Its stabilizer is
-exactly the special maximal group of C.2.4. There is no scaling
-of the form. For projectivity use Theorem 5.2.5(1) together
+For projectivity use Theorem 5.2.5(1) together
 with 5.2.8 and quasi-projectivity on the generic fibre.
 
 Pass to characteristic zero. By LTXZZ 5.2.7, 5.9.1 and
@@ -80,19 +71,73 @@ on the six-dimensional Hermitian space are
 (1,4) & H^4(X_\dagger)(3) & q .
 \end{array}
 \]
-The outside terms use exactly Lemma 5.6.2(3) for even rank,
-over the prescribed residue field \(\mathbf F_{p^2}\).
+The outside roots are the eigenvalue assertion of Lemma
+5.6.2(3) for even rank, over the prescribed residue field
+\(\mathbf F_{p^2}\). We verify it for these fibres below.
 The middle assertion is smooth proper purity, since the
 untwisted geometric roots have modulus \(p^5\) and arithmetic
 twist three contributes \(p^6\). With an auxiliary index
 first take a power returning all indices, over that finite
 extension of the residue field. The absolute values descend
-by taking the corresponding root. The outside *exact*
-eigenvalues use the cited Galois assertion on the invariant
-family itself. The filtration shows the roots on \(A\)
+by taking the corresponding root. The filtration shows the roots on \(A\)
 belong to this list. No degeneracy, weight-monodromy
 isomorphism, semisimplicity of Frobenius or integral splitting
 of the first page is needed.
+
+** Why the outside roots are exact
+:PROPERTIES:
+:ID: org:01a2755b-74a3-7444-b7be-e0c62cb124ce
+:ADDED: [2026-12-14 Mon 09:20]
+:END:
+
+There is a [[file:../C1566/example.org][field-of-definition issue]] in the general appendix
+statement A.1.4(4) of LTXZZ v3. Geometric identification with
+a Fermat hypersurface alone would permit a twist. Apply the
+[[file:fermat-lift.org][relative frame construction]] in rank six. The self-dual lattice
+at the start of §5.2 belongs to the definite circle space in
+both parities. The length-one dual quotient in 5.2.6 belongs
+to the different raised space. Definition 5.3.1 still uses
+signature \(6\Phi_{\rm CM}\) and a polarization principal at
+\(p\) on the circle base.
+
+For every definite label take \(A^\circ=A_0\otimes L_g\)
+in the prime-to-\(p\) isogeny category, using \(A_0^6\) in a
+\(p\)-local basis. Construction 5.3.6 fixes the labels after
+torsor return. The frame of 5.6.1 sends \(v\) to the map
+\(a\mapsto a\otimes g_{\mathfrak p}v\). The simultaneous
+change \((\varphi_0,\varphi_0\otimes1)\) respects this frame,
+Frobenius transports it to the same frame at the conjugate
+index, and torsor translation changes only the auxiliary
+away level. The line factor in de Rham homology scales the
+equation. Thus the hyperplanes in 5.3.4 have the ordinary
+descent of the Hermitian equation in this frame. Diagonalize
+the inverse form over \(k=\mathbf F_{p^2}\) and normalize by
+the surjective norm. The fibre is
+\(\sum_{i=1}^{6}z_i^{p+1}=0\) in \(\mathbf P^5_k\).
+
+For a nontrivial additive character of \(\mathbf F_p\) the
+sum over the norms from \(k\) is \(1-(p+1)=-p\).
+Orthogonality gives \((p^{12}+(p-1)p^6)/p\) affine zeros.
+Removing the origin and dividing by \(p^2-1\) gives
+\[
+  \#X(k)=\sum_{i=0}^4 p^{2i}+p^4\,\frac{p^6+p}{p+1}.
+\]
+The last fraction is the primitive fourth Betti number by
+weak Lefschetz and the hypersurface Euler characteristic
+(integrate the degree-four term of
+\((1+H)^6/(1+(p+1)H)\)). By the trace formula and purity
+the primitive trace attains its upper bound. Every geometric
+middle root is \(p^4\). Thus every arithmetic root after
+twist two is 1. This is sufficient even without a claim
+about Jordan blocks. In contrast, the order of \(q\) modulo
+29 alone would still permit \(24\mapsto25\) and
+\(7\mapsto23\) on the residual spectrum.
+
+** The sole possible entry
+:PROPERTIES:
+:ID: org:01a2755b-74a2-7732-82eb-9b16459732d3
+:ADDED: [2026-12-14 Mon 09:20]
+:END:
 
 The reduction of \(V\) at \(w\) is unramified with arithmetic
 roots \(1,24,7,25,23,20\) in \(\mathbf F_{29}\). The first
@@ -137,7 +182,7 @@ fixed vectors. On its complement \(\Phi-1\) is invertible
 by reduction. Thus the detected fixed class \(d\) lies in
 \(C\), which is all the argument needs.
 
-* What kills the unramified branches
+* Only torsion has to survive
 :PROPERTIES:
 :ID: org:01a27553-51cd-733d-9716-090a88a52181
 :ADDED: [2026-12-14 Mon 09:12]
@@ -146,54 +191,59 @@ by reduction. Thus the detected fixed class \(d\) lies in
 Use the fixed ring \(R\), map \(\theta:R\to\mathcal O\),
 annihilator \(u_0\) with \(\theta(u_0)=\varpi^{h_0}\), and
 \(\psi:R\to S/(x)\) of the fixed annihilator lemma. Select
-one integral split operator with joint values
-\(\psi(u_0)\) modulo \(x\) and \(\varpi^{h_0}\) at the
-period. Denote its actual value in \(S\) by \(s\).
-One does not lift \(\psi\) to \(S\).
+one integral split operator with joint values \(\psi(u_0)\)
+modulo \(x\) and \(\varpi^{h_0}\) at the period. Denote its
+value in \(S\) by \(s\). It acts on \(C\) through \(\psi(u_0)\).
+There is no need to lift \(\psi\) to \(S\).
 
-On any characteristic-zero factor with \(x=0\) the map
-from \(S\) factors through \(S/(x)\). If \(s\ne0\) there,
-then the relations
-\((T-\phi_0(T))\psi(u_0)=0\) force the exact period
-character on every split operator outside the omissions.
-A contributing finite part exists on this factor by
-faithfulness. Its transfer is \(\Pi_0\) by the split
-argument in [[file:packet-forcing.org][the definite audit]], including Ramakrishnan A
-after exclusion of long strings. At \(w^+\) the *fixed*
-parameter is a sum of three non-self-dual reciprocal pairs.
-Its component group is trivial and the spherical definite
-member is on the quasi-split form. By the packet formula and
-local correspondence it cannot occur on the nonsplit form
-above. This proves \(s=0\) on that factor. It is essential
-here that the exclusion is an exact-character statement.
+Put
+\[
+ Z_S=\det(q-V(\Phi)),\qquad
+ Z_R=\det(q-p^6r_R(\Phi)).
+\]
+Three facts suffice.
 
-Now put \(z_S=\det(1-V(\Phi))\) in \(S\). The two cases
-give
-\[
-             s\,z_S=0 \quad\text{in }S .
-\]
-Indeed \(z_S=0\) wherever \(x\ne0\) and \(s=0\) wherever
-\(x=0\). This uses the injection of \(S\) into the product
-of its rational factors. **Never** make this inference
-inside \(S/(x)\), which may be nonreduced.
+1. \(xZ_S=0\) in \(S\), since \(b-q\) kills \(x\).
+   Also \(Z_Sd=0\), since \((b-q)d=0\) on the fixed class.
+2. Modulo \(x\) we have \(Z_S=\psi(Z_R)\). The twist three
+   contributes \(p^6\). In the conjugate orientation, the
+   conjugate lift at the inert place agrees up to conjugacy
+   and inertia, harmless in the unramified specialization.
+3. The target arithmetic roots are \(p\alpha_i^{\pm1}\),
+   so
+   \[
+      \theta(Z_R)=p^6\prod_{i=1}^3
+        (p-\alpha_i)(p-\alpha_i^{-1})=\phi_0(g)
+   \]
+   has valuation \(L\), for the fixed inert Satake value
+   of §6.8.5. Each paired product here equals
+   \((1-p\alpha_i)(1-p\alpha_i^{-1})\).
 
-Modulo \(x\), \(z_S=\psi(z_R)\) for
-\(z_R=\det(1-p^6 r_R(\Phi))\). Conjugating the local lift
-changes neither the characteristic polynomial nor the
-unramified specialization. The target arithmetic roots in
-the twist are \(p\alpha_i^{\pm1}\) and
+By \(u_0\ker\theta=0\), the action of \(Z_S\) on \(sC\)
+is the scalar \(\theta(Z_R)\). In particular
 \[
-        \theta(z_R)=\prod_{i=1}^3(1-p\alpha_i)(1-p\alpha_i^{-1})
-                       =p^{-6}\phi_0(g).
+       \varpi^Lsd=0,\qquad
+       \varpi^LsC=Z_SsC\subseteq\operatorname{im}(U[x]\to C),
+       \qquad U[x]=\ker(x:U\to U).
 \]
-This is the determinant of §6.8.5 multiplied by \(p^{36}\).
-In particular its valuation is \(L\). From
-\(u_0 z_R=\theta(z_R)u_0\) and \(s z_S=0\) we obtain
+The last inclusion follows by lifting a class to \(U\)
+and multiplying by \(Z_S\). The displayed image is torsion-free.
+Indeed \(U[x]\cap xU=0\) on each field factor after inverting
+\(\varpi\), since there \(x\) is either zero or a unit.
+It is therefore zero integrally by torsion-freeness of \(U\).
+This argument uses the reduced generic fibre of \(S\) only.
+It would be invalid to assume that \(S/(x)\) is reduced.
+
+Consequently
 \[
-                 \varpi^L\psi(u_0)=0\quad\text{in }S/(x).
+                  W=sC/\varpi^LsC
 \]
-The argument proves a product identity. It needs no
-assertion \(z_R\in\ker\psi\).
+retains the exact order of \(sd\). The kernel is torsion-free
+and the entire cyclic module being tested is torsion. Keeping
+the image \(sC\) before taking this quotient is essential.
+Quotienting an arbitrary larger module by \(\varpi^L\) could
+lose divisibility. The argument allows \(sC\) itself to have
+a free part.
 
 * Detection and global specialization
 :PROPERTIES:
@@ -206,8 +256,8 @@ Use \(d=\operatorname{res}_{I_w}b_0\) from the
 \(a'\le a\). The test applies to any split operator acting
 on the extending class. Thus \(\varpi^k s d=0\) implies
 \(k+h_0+a'\ge L\) by evaluation of the chosen joint operator.
-Set \(W=sC\). It is killed by \(\varpi^L\) and \(\ker\theta\).
-Taking \(U\to W,\ y\mapsto s\bar y\) gives a global map
+The quotient \(W\) is killed by \(\varpi^L\) and \(\ker\theta\).
+Taking \(U\to W,\ y\mapsto [s\bar y]\) gives a global map
 \[
  A\longrightarrow V\otimes_S W
  \simeq r_R^{e_6}(3)\otimes_R W
@@ -216,7 +266,7 @@ Taking \(U\to W,\ y\mapsto s\bar y\) gives a global map
 The identification uses \(xW=0\), then the action via
 \(\theta\) and the fixed target from \(\mathbf Q\). In the
 chosen \(L_q\) basis the inertia map on \(C\) is exactly
-multiplication by \(s\) into \(W\). The target is unramified.
+multiplication by \(s\) followed by the quotient. The target is unramified.
 The cyclic-coordinate argument of [[file:vertical-support.org][the image proof]] and final
 reduction to \(m\le L\) give exponent at least \(m-a'-h_0\).
 No loss for zero-monodromy branches enters this estimate.
@@ -227,12 +277,12 @@ No loss for zero-monodromy branches enters this estimate.
 :ADDED: [2026-12-14 Mon 09:12]
 :END:
 
-Compare LTXZZ C.2.4, pp. 168–169, and the proof of
-LTXZZ deformation 2.3.7. With full WD comparison they give
-the earlier stronger nonvanishing of every branch. Here
-the moving calculation uses neither assertion. Generic
-classification is still used globally, and for the fixed
-wrong-form exclusion. The fixed-point tangent argument and
+The stronger argument at commit =5c86b7f71= excludes the
+fixed transfer on the nonsplit group, proving a product
+identity in \(S\). Neither that exclusion nor the full
+Weil–Deligne description at the moving place is needed
+for this exponent. Generic classification is still used
+globally. The fixed-point tangent argument and
 the selection of the period retain their separate inputs.
 The optional torsion improvement in [[file:even-defect.org][the defect note]] used
 \(x\ne0\) on every branch. Do not import that improvement
@@ -240,11 +290,31 @@ from this reduced argument.
 
 Partial primary checks, cache SHA-256.
 
-- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 5.2.5–8, 5.6.2, 5.9.1, 5.9.3(1),
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] opening of §5.2, 5.2.5–8, 5.3.1, 5.3.4,
+  5.3.6, 5.6.1–2, 5.9.1, 5.9.3(1), A.1.1–4,
   C.2.4 and the exact packet references in [[file:packet-forcing.org][the previous note]].
   =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
 - [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation]] 2.3.3, 2.3.6–7.
   =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+
+* Directed review and disposition
+:PROPERTIES:
+:ID: org:01a2755b-74a2-7732-82eb-9b155c032b4c
+:ADDED: [2026-12-14 Mon 09:20]
+:END:
+
+An isolated Astra xhigh directed audit checked the argument at
+=5c86b7f71= under explicit inputs. It supplied the determinant at
+\(q\) and the torsion-free kernel above. I checked those steps
+against the fixed annihilator lemma and adopted them, retained
+the precise place class, and added the geometric descent proof.
+Terra separately checked the rank-six frame against §§5.2–5.6.
+The directed review used the statement of 5.6.2(3). It did
+not review the new descent proof. These are model reviews.
+
+SHA-256 for packet manifest, prompt and original report, respectively.
+
+| [[file:raised-directed.md][raised-directed]] | =364a8f721e6e68ece406871704d78a4c608a6e60b2618ac1afa14eee1a87ba62= | =5fac84829b1f25ce6d718054fe596b073c48d5fe0414b86b1792db9a031fd9a2= | =872abbbda394841af8a1aac293356603895427955090d5da3050fab1220bd80b= |
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -252,10 +322,10 @@ Partial primary checks, cache SHA-256.
 :ADDED: [2026-12-14 Mon 09:12]
 :END:
 
-- Settled under the stated inputs. Weight bounds force the
-  support of inertia without computing the varying local
-  transfer. The fixed annihilator kills any exceptional
-  zero-arrow branch before passing to a torsion quotient.
+- Settled under the stated inputs. Weights with the actual
+  descent force the support of inertia. The unramified
+  branches can contribute to the kernel of the final quotient,
+  but that kernel cannot meet the detected torsion.
 - A scalar test on a fixed class does not require all the
   primary summand to be fixed. The stronger equality in the
   manuscript should only be invoked with its stronger inputs.

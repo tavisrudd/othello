@@ -14,9 +14,9 @@ rank-seven test applies only to the proposed argument.
 
 Concentrate on (D). For the current comparison use the
 [[file:split-orientation.org][split sign correction]], [[file:discriminant.org][rank-six reconstruction]] and
-[[file:packet-forcing.org][definite transfer and odd line]]. The principal remaining
+[[file:packet-forcing.org][definite transfer and odd line]], then [[file:raised-support.org][the torsion quotient]]. The principal remaining
 risks are the upstream classification chain, the analytic
-inputs to the period, and local monodromy and integral
+inputs to the period, and integral comparison and
 specialization on the raised even space. The
 classification and cohomology results include substantial recent
 preprints. I expect the local reductions to be dischargeable.
@@ -172,22 +172,18 @@ theorem in a preprint does not certify its proof.
    for the primitive multiplicity bound. This uses neither
    a moving exceptional-set bound nor the local statement
    about the raised group in the next item.
-10. For the raised indefinite rank-six contributors,
-    [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] p. 168, Lemma C.2.4, uses the actual
-    lattice \(\Lambda'\subset(\Lambda')^\vee\) with quotient
-    the residue field. Its stabilizer is special maximal.
-    For \(2r=6\) the local base change is the Langlands
-    quotient induced from two inverse characters, a
-    Steinberg pair and the two characters. Temperedness
-    forces the character parameters to have modulus one.
-    The resulting Weil–Deligne parameter has one length-two
-    block. Use [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation]] 2.3.3(1),(2) for
-    temperedness, full Frobenius-semisimplified compatibility
-    and crystallinity in the specified cases. The nilpotent
-    is essential. This avoids a change of lattice convention
-    and reading monodromy off a semisimple spectrum. If using
-    Chen–Zou for the generic global input, state that choice
-    throughout. The older appendices cite KMSW.
+10. At the raised prime use [[file:raised-support.org][weight support and the torsion quotient]].
+    The two outside terms of the first page have exact roots
+    \(1,q\) by descent in the definite circle frame. Check this
+    directly in view of [[file:../C1566/example.org][the issue with A.1.4(4) in v3]].
+    Inertia has just one possible entry \(x\). The exponent
+    survives in \(s(U/xU)/\varpi^L s(U/xU)\) even when \(x\)
+    vanishes on some rational factors. The raised estimate can
+    drop the varying local transfer, the proof of nonzero
+    monodromy on every branch and the fixed wrong-form exclusion.
+    Retain the global transfer and classification, reconstruction
+    with integral comparison, fixed polarized annihilator and
+    the separate definite calculation of item 9.
 11. The integral even incidence identity still needs its
     unit-denominator proof, including the corrected spherical
     coefficients and excess index. It cannot be taken as an
@@ -232,7 +228,7 @@ theorem in a preprint does not certify its proof.
     split lift of the even annihilator. This uses the adjoint
     Selmer theorem for a different representation. No Selmer
     vanishing for the symmetric fifth is being used. The
-    [[file:vertical-support.org][global image construction]] requires neither flatness of
+    [[file:raised-support.org][revised global image construction]] requires neither flatness of
     \(U\) nor extension of the test through a nonsaturated
     submodule. Keep the fixed cost \(h_0\). Vanishing of the
     [[file:even-defect.org][remaining specialization defect]] is an optional gain only.
