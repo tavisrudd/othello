@@ -1,0 +1,90 @@
+#+title: C1592 polynomial and projector mechanism: focused source comparison
+#+date: 2026-12-14
+
+* Scope and outcome
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f515c5407fb
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+This is a focused positive-attribution comparison for =distance.org=, not a
+priority verdict or an absence claim. Three sources are discussed; zero were
+read in full. Each was read partially at the sections identified below. The
+comparisons do not independently verify the C1592 proof.
+
+* Primary sources and comparison
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f505f04372a
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+
+** Polynomial ground-space filters
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f4fcda9961c
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Itai Arad, Alexei Kitaev, Zeph Landau and Umesh Vazirani, /An area law and
+sub-exponential algorithm for 1D systems/, arXiv:1301.1162v1 (2013),
+https://doi.org/10.48550/arXiv.1301.1162. Read depth: partial, arXiv HTML
+v1 §§1–4, in particular the overview's Chebyshev filter and §4. Cached PDF
+key =arXiv:1301.1162=, SHA-256
+=59132c7ff051247485efa73489401cd5aa942ed9dc8a032de3929119323e3e24=.
+The paper applies a Chebyshev polynomial to a local Hamiltonian to obtain an
+approximate ground-space projection, controlling suppression on its full
+excited spectrum. This is a sound citation for polynomial AGSP background.
+Our comparison: C1592 uses an integer-spectrum interpolation polynomial whose
+norm can be large globally, with error controlled only on the low-energy
+subspace encountered in a right-to-left product replacement; the displayed
+AGSP construction is not itself that sequential replacement estimate.
+
+** AGSP and error-correcting codes
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f4e3d694674
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Anurag Anshu and Chinmay Nirkhe, /Circuit Lower Bounds for Low-Energy States
+of Quantum Code Hamiltonians/, Theory of Computing 21 (2025), article 12,
+pp. 1–42, https://doi.org/10.4086/toc.2025.v021a012. Read depth: partial,
+published version, abstract, §§3.1 and 4 and Appendix B, via publisher PDF
+and arXiv:2011.02044v5 HTML for navigation. Cache key
+=10.4086/toc.2025.v021a012=, SHA-256
+=79f7bde0a57546b1147a32135d5fe8315236c3e15c9b2cc786c9daa41a3704eb=.
+The paper combines AGSP and quantum-code local indistinguishability in circuit
+complexity bounds; its stabilizer-code results also treat low-energy states.
+Our comparison: its displayed objectives concern state preparation and circuit
+depth, while C1592 concerns norm survival along a path of physical products
+and products of conjugated code projections. These are differences in the
+statements inspected, not a claim about every consequence of the paper.
+
+** Moving-projector products and holonomy
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f4dd259db9e
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Anirudh Lanka, Juan Garcia-Nila and Todd A. Brun, /Continuous measurement-based
+holonomic quantum computation/, arXiv:2510.06725v2 (7 July 2026),
+https://doi.org/10.48550/arXiv.2510.06725. Read depth: partial, arXiv HTML
+v2 abstract and §§II–III. Cache key =arXiv:2510.06725=, SHA-256
+=da5038e18855a5647b157d1278767d782b229a2a946f6feebdf2ca89599e6e5f=.
+The paper derives logical holonomies from sequences of measurements of moving
+stabilizer/code projections, including discrete and continuous paths. This is
+relevant positive context for projector products and possible holonomy. Our
+comparison: its measurement-assisted Zeno process and C1592's compression of a
+single unmeasured product unitary are distinct protocols; the latter's finite
+closed-word insertions are proof devices, not a continuous measurement path.
+
+* Search and limits
+:PROPERTIES:
+:ID: org:01a27679-cb29-708f-90d3-9f4ce0d7e7d3
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Web searches on 2026-12-14: =quantum code approximate ground state projector
+polynomial commuting projectors low degree Chebyshev detectability lemma AGSP=;
+=AGSP approximation polynomial Hamiltonian Chebyshev Arad Landau Vazirani
+Vidick area law 2013=; =quantum code low energy state circuit lower bounds
+projector polynomial approximate ground space local indistinguishability=;
+=quantum Zeno holonomy error correcting code projections gates holonomic
+computation transversal=. Results were followed selectively, not exhaustively;
+no forward-citation closure, novelty judgment, or inference from absence is
+claimed. The published Anshu–Nirkhe DOI is verified at the publisher; the two
+arXiv DOI identifiers refer to preprints. This report cannot establish whether
+a closer predecessor exists or whether the candidate proof is correct.
