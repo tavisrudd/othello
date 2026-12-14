@@ -1,0 +1,69 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1596
+:LANE:     priority
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Split from C1445 closeout (2026-12-14): skewness-k3 v0.1.3, skewness-distribution v0.8.4, and skewness-peaks v0.1.1 are published/pushed; item 1 (broader priority/literature audit and verification of imported discriminant/lattice statements) remained open.
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a276a9-47a1-760c-bd92-dac1cba9c941
+:ADDED: [2026-12-14 Mon 15:25]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 15:26]
+  Note: Dispatched to subagent for independent literature and import audit of skewness-k3.
+  User: tavis
+:END:
+#+title: C1596 — Audit priority and imported statements for skewness-k3 (ordinate, integral, period normalization)
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a276a9-47a1-760c-bd92-dac0388a28ab
+:ADDED: [2026-12-14 Mon 15:25]
+:END:
+
+Split from [[file:../C1445/index.org][C1445]] closeout (2026-12-14). The paper =skewness-k3=
+(*A K3 Period for the Density of Sample Skewness at Zero*, Zenodo concept DOI
+=10.5281/zenodo.25111166=, first release =10.5281/zenodo.25111167=) is published
+and pushed at =v0.1.3= (=d5dd269=) with no priority claim; item 1 of C1445
+(broader priority audit and verification of original imported statements)
+remained open.
+
+Existing context under =notes/C1445/= (=editorial-evidence.md=,
+=2026-12-11-first-preprint.md=, =audit-geary.md=, =audit-mulholland.md=,
+=audit-geometric-antecedents.md=, =audit-modern-statistics.md=) and
+=papers/skewness-k3/= supplies the baseline statements and imports.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a276a9-47a1-760c-bd92-dabf3f8a5cf9
+:ADDED: [2026-12-14 Mon 15:25]
+:END:
+
+Allowed paths: =notes/C1596/= only. Follow =notes/literature-audit-conventions.md=
+strictly (unconditional read depth on every named source, opening-summary
+full-text count, independent OpenAlex/Crossref/Semantic Scholar citing counts
+for enumerated seeds, pinned identifiers, verbatim queries, coverage statement,
+litcache keys and SHA-256 hashes). No edits to =papers/skewness-k3/= or mirrors
+on this card; route any recommended manuscript update to the owning lane.
+
+* TODO Audit priority and imported statements for skewness-k3 (ordinate, integral, period normalization)
+:PROPERTIES:
+:ID: org:01a276a9-47a0-70fc-9d48-854f711ed7e8
+:ADDED: [2026-12-14 Mon 15:25]
+:END:
+
+1. Audit priority separately for: (a) the exact central ordinate at zero of
+   uncorrected sample skewness for six iid normal observations, (b) the
+   equivalent projective/link integral, and (c) the exact K3 period
+   normalization and lattice/discriminant identification.
+2. Verify every imported mathematical statement used in =papers/skewness-k3/=
+   against its original primary source (including discriminant and lattice sign
+   conventions, Hashimoto/Dolgachev/Shioda–Inose/Shimada/Mulholland/Geary/etc.
+   as actually cited in =papers/skewness-k3/=).
+3. Record the complete dated audit report in =notes/C1596/audit.org= with
+   explicit disposition (citation opportunity, overlap, competing claim, or
+   verified clean) and affected-surfaces checklist.

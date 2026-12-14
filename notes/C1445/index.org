@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1445
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a standalone short paper card and an audience-calibrated editorial brief from C1439 using 01-editorial-guidance-workflow.zip. Include a visual explanation.
 :CREATED_BY: gpt-6.3-astra-high
@@ -14,6 +14,9 @@
 - Card state TODO → STARTED [2026-12-11 Fri 20:21]
   Agent: gpt-6.3-astra-high
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state STARTED → DONE [2026-12-14 Mon 15:26]
+  Note: Closed per Tavis (2026-12-14): skewness-k3 (v0.1.3, d5dd269), skewness-distribution (v0.8.4, 968ab21), and skewness-peaks (v0.1.1, e7679ac) are all published and pushed; open item 1 (skewness-k3 priority & import audit) split to C1596.
+  User: tavis
 :END:
 #+title: C1445 — skewness-k3 — short paper on the exact density at zero for six normal observations
 #+date: 2026-12-11
@@ -83,13 +86,17 @@ Scope covers =notes/C1445/=, =papers/skewness-k3/=, the two exporter registry en
 
 The result to verify is the exact central ordinate of the continuous density of uncorrected skewness for six iid normal observations. The normalization of the real period and the elimination of the last scalar must both survive. The switching rate in =conference-noise-metastability= is reserved for a later revision. Exclude any claim to the entire distribution.
 
-* TODO skewness-k3 — short paper on the exact density at zero for six normal observations
+* DONE skewness-k3 — short paper on the exact density at zero for six normal observations
 :PROPERTIES:
 :ID: org:01a2682d-4680-75ac-a561-b82b3957104f
 :ADDED: [2026-12-11 Fri 19:55]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:26] \\
+  User: tavis
+:END:
 
-Published v0.1.0. The Zenodo versions API confirmed one release and the two identifiers above. The paper and portfolio carry the DOI metadata in =d6d67ea73=. Items 2 and 3 are complete. Item 4 has two cold reports and an adjudicated revision. The broader literature audit remains open. No priority claim.
+Published v0.1.0. The Zenodo versions API confirmed one release and the two identifiers above. The paper and portfolio carry the DOI metadata in =d6d67ea73=. Items 2 and 3 are complete. Item 4 has two cold reports and an adjudicated revision. All three papers built here are now published and pushed: =skewness-k3= at =v0.1.3= (=d5dd269=), =skewness-distribution= at =v0.8.4= (=968ab21=), and =skewness-peaks= at =v0.1.1= (=e7679ac=). The remaining open item 1 (broader priority audit and verification of imported statements for =skewness-k3=) is split to [[file:../C1596/index.org][C1596]] (2026-12-14).
 
 1. Audit priority separately for the ordinate, the equivalent integral and the exact period normalization. Record search coverage and source depth under the repository literature conventions. Verify the original imported statements, including the discriminant and lattice convention.
 2. Obtain an independent end-to-end mathematical read of the pinned chain without the prior reviews. Trace every factor from the coarea formula through the two integral models to the analytic intervals. Replay the certificate and check correspondence with its estimates. Record unresolved issues with exact locations.

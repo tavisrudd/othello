@@ -103,6 +103,7 @@
 - [2026-12-12 Sat 08:55] [[file:../C1460/index.org][C1460]] — Private audit completed, including full original referee read and targeted checks of polynomial forcing, joint independence and finite-index translations. See 2026-12-12-uncut-audit.md. Priority open.
 - [2026-12-12 Sat 09:16] [[file:../C1461/index.org][C1461]] — Exact shifts at three and five edges, quartic cover and uniform odd-edge test. Private proofs and referee response in 2026-12-12-translation-closeout.md.
 - [2026-12-12 Sat 09:36] [[file:../C1462/index.org][C1462]] — Prepared sunset-order v0.2.0 at 1145db7 and summary at c6237c6. Local only, inspected and verified. See 2026-12-12-sunset-order-v0.2.0.md.
+- [2026-12-12 Sat 10:52] [[file:../C1463/index.org][C1463]] — Local sunset-monodromy v0.1.0 ready at 048266e. See 2026-12-12-sunset-monodromy-v0.1.0.md for checks and scope. Tavis owns publication.
 - [2026-12-12 Sat 23:38] [[file:../C1479/index.org][C1479]] — Three provisional briefs, eight screen studies and the split comparison are linked on C1479. C1480 owns release decisions.
 - [2026-12-13 Sun 00:07] [[file:../C1481/index.org][C1481]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
 - [2026-12-13 Sun 00:07] [[file:../C1482/index.org][C1482]] — Private manuscript, reviewed proof, guide and demo notes complete. Blind validation in C1480. Tavis owns publication.
@@ -118,17 +119,10 @@
 - [2026-12-13 Sun 02:28] [[file:../C1498/index.org][C1498]] — Digit bounds and nine-state control verified separately from the positive quadrature rate and guide. C1480 retains author and release decisions.
 - [2026-12-13 Sun 02:46] [[file:../C1494/index.org][C1494]] — Private inverse and forward results, streaming cost and seven-token guide verified. C1480 retains publication decisions. Ergodis C1693 owns feasibility.
 - [2026-12-13 Sun 03:30] [[file:../C1500/index.org][C1500]] — Private finite minimax and adaptive precision proofs, comparisons and both guides checked. C1480 retains approval. C1684 owns feasibility.
-- [2026-12-14 Mon 07:33] [[file:../C1562/index.org][C1562]] — Conditional revision and summary updated locally. R1 remains with C1554.
-* COMMENT meta
-:PROPERTIES:
-:LANE: cubic-threefolds
-:KIND: lane-archive
-:ID: org:01a21a11-363b-72dc-ae88-f14e1103de29
-:ADDED: [2026-11-26 Thu 15:54]
-:END:
 - [2026-12-13 Sun 22:28] [[file:../C1559/index.org][C1559]] — Astra minor revision. Criterion and common lift stand. Distinguish uniform and fixed-prime optima in C1561.
 - [2026-12-13 Sun 22:28] [[file:../C1560/index.org][C1560]] — Compared the simultaneous criterion with Peng and related classifications. Partial reads and incomplete citation coverage. No priority claim.
 - [2026-12-13 Sun 23:10] [[file:../C1561/index.org][C1561]] — Local preprint and summary verified. See checklist.org and review.org. Public release remains with Tavis.
+- [2026-12-14 Mon 07:33] [[file:../C1562/index.org][C1562]] — Conditional revision and summary updated locally. R1 remains with C1554.
 - [2026-12-14 Mon 09:15] [[file:../C1565/index.org][C1565]] — Keep one reconstruction proof with sym5-fano-selmer. See assessment.org.
 - [2026-12-14 Mon 10:27] [[file:../C1567/index.org][C1567]] — Local v0.8.0 and portfolio verified. See checklist.org and review.org. C1554 retains the external input audit.
 - [2026-12-14 Mon 10:41] [[file:../C1568/index.org][C1568]] — Qualified analytic hypotheses. Local v0.21.0 and summary verified. See review.org and checklist.org.
@@ -137,3 +131,11 @@
 - [2026-12-14 Mon 12:21] [[file:../C1578/index.org][C1578]] — Lupini Theorem 1.1 pre-empts the original question. Bounded extraction complete. C1583 and C1584 own the rank-one exception and exact classification.
 - [2026-12-14 Mon 13:23] [[file:../C1583/index.org][C1583]] — Four-strand projective images and exact integral lifts proved and reviewed in strand-deletion-images, section 5. See C1584.
 - [2026-12-14 Mon 13:23] [[file:../C1584/index.org][C1584]] — Drafted and reviewed strand-deletion-images with all sharp levels, entry tests and successive quotients. Local draft 34cc9572f. Publication undecided.
+- [2026-12-14 Mon 15:26] [[file:../C1445/index.org][C1445]] — Closed per Tavis (2026-12-14): skewness-k3 (v0.1.3, d5dd269), skewness-distribution (v0.8.4, 968ab21), and skewness-peaks (v0.1.1, e7679ac) are all published and pushed; open item 1 (skewness-k3 priority & import audit) split to C1596.
+* COMMENT meta
+:PROPERTIES:
+:LANE: cubic-threefolds
+:KIND: lane-archive
+:ID: org:01a21a11-363b-72dc-ae88-f14e1103de29
+:ADDED: [2026-11-26 Thu 15:54]
+:END:
