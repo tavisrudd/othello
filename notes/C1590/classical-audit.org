@@ -1,0 +1,177 @@
+#+title: C1590 · Exact independence order for products on the complex disk
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27653-b8e2-71fc-89ca-fe26a07bc8f7
+:ADDED: [2026-12-14 Mon 13:52]
+:END:
+Zero full-text readings. Three works read in part, plus metadata for
+other versions specified below. Together with [[file:quantum-audit.org][the quantum register]]
+this is a bounded audit. No change to existing published wording.
+
+The change in parameter is substantive. To get a power d of the
+standard deviation, the concrete previous estimates allow a large
+multiple of d independent coordinates. For even d the support proof
+uses d, and one fewer is insufficient for arbitrarily small variance.
+For odd d the corresponding sharp requirement is d+1. This is the
+minimum budget for a uniform bound with a positive finite prefactor
+depending on d, in the unrestricted disk model with n variable.
+
+* Claim, proof and comparison ledger
+:PROPERTIES:
+:ID: org:01a27653-b8e2-71fc-89ca-fe258a67c67f
+:ADDED: [2026-12-14 Mon 13:52]
+:END:
+The implications below are deductions from the named statements and
+the private proofs. They are not claims by the cited authors.
+
+- P1. [[file:extensions.org][Exact upper bound]]. For k≥2 and h=floor(k/2), the disk
+  estimate has error at most \(2(49e\,v/h)^h\), with
+  \(v=\sum\mathrm{Var}(Y_i)\). This gives GKM Lemma 4.1 in its
+  asymptotic regime and its displayed (3) at even target order
+  without increasing independence. Use a bound of two if the
+  variance is large. The real interval specialization gives GY
+  Theorem 4.1 with the appropriate even rounding and trivial
+  large-variance case. For GY Theorem 1.1 take k≥2. The literal
+  k=1 exception is tracked on [[file:../C1591/check.org][C1591]].
+- P2. [[file:uniform.org][Matching lower bound]]. The factor v/k raised to
+  floor(k/2) is necessary up to absolute constants inside the
+  power simultaneously over k≥2 and 0<v≤k, already for unit phases.
+  This comparison does not assert an optimal constant or a lower
+  bound restricted to real-valued variables. One-wise independence
+  alone has no positive-power conclusion. The flag construction
+  realizes the same obstruction for distance to the best scalar
+  compression. The small-defect result does not optimize the
+  exponential rate along transversal paths.
+- P3. [[file:stability.org][Near independence]]. The estimate with a Gram error
+  recovers LV Lemmas 2.1 and 4.1 in their finite-alphabet setting.
+  At even d it needs d tested coordinates for their variance power,
+  at odd d it needs d+1. Their stated sufficient budget is 16d.
+  The ε penalty is explicit. The lower bound concerns ε=0 and
+  gives no sharpness for this penalty. LV Claim 1.12 illustrates
+  the importance of the separate near-independence parameter.
+- P4. None of the compared statements contains the combination
+  of exact order, uniform matching construction and operator
+  transfer above. No directly matching result located in the
+  screened records at the depth below. Independent priority is
+  open, especially for the lower bound under other terminology.
+  Do not claim the product-fooling principle itself, novelty of
+  individual interpolation identities, or a PRG improvement.
+  No firstness statement or outside publication update.
+
+* Source register
+:PROPERTIES:
+:ID: org:01a27653-b8e2-71fc-89ca-fe240cb6d322
+:ADDED: [2026-12-14 Mon 13:52]
+:END:
+- GKM. Gopalan, Kane and Meka, [[https://arxiv.org/abs/1506.04350v2][Pseudorandomness via the discrete
+  Fourier transform]]. Read depth =partial=, v2, disk convention,
+  variance, Lemma 4.1 through Eq. (3). Cached Poppler text,
+  =arXiv:1506.04350= SHA-256
+  =8f4d7b939ff28ddfb0a359472da7a3f84cc559a75b8ceb79d8286e4ac8582ae2=.
+  Eq. (3) requires C times the even target order, with sufficiently
+  large C. It would be inaccurate to read the target order as the
+  input independence there. [[https://doi.org/10.1137/16M1062132][SIAM]] and [[https://doi.org/10.1109/FOCS.2015.60][FOCS]] versions read depth
+  =abstract/metadata only= from Crossref and OpenAlex DOI records
+  and GY reference [8]. Direct SIAM PDF returned HTTP 403. The
+  version-specific theorem comparison is with the preprint only.
+- GY. Gopalan and Yehudayoff, [[https://theoryofcomputing.org/articles/v016a017/][Concentration for Limited Independence
+  via Inequalities for the Elementary Symmetric Polynomials]].
+  Read depth =partial=, published, p. 2 Theorem 1.1 and discussion,
+  §1.4 opening and note 3, §4 opening through Theorem 4.1,
+  references [8] and [10]. Cached Poppler text,
+  =10.4086/toc.2020.v016a017= SHA-256
+  =2a57ae3cd3e6d02ecf94c0200e8102ea3fc0fa1964b009bdafaa13bc85d5839d=.
+  Theorem 4.1 uses Ck independence for standard deviation power k.
+  Its comparison with GKM does not give the symmetric polynomial
+  inequalities as consequences of a product bound. The preliminary
+  record =arXiv:1402.3543= read depth =abstract/metadata only=
+  via OpenAlex and Semantic Scholar. No version-equivalence inference.
+- LV. Lee and Viola, [[https://theoryofcomputing.org/articles/v016a007/][More on Bounded Independence Plus Noise:
+  Pseudorandom Generators for Read-Once Polynomials]]. Read depth
+  =partial=, published, Definitions 1.8–9, Claim 1.12 and comment,
+  §1.2 low variance discussion, Lemma 2.1 opening, Lemma 4.1 and
+  opening commentary. Cached Poppler text,
+  =10.4086/toc.2020.v016a007= SHA-256
+  =da9b3b48a2b9fed8d1333b731c4fac6079814371c0830974b694b0aee3db0132=.
+  We use the displayed hypothesis in Lemma 4.1 and distinguish
+  d from 16d. Their noise and generator conclusions do not follow
+  from our comparison of isolated inequalities.
+
+* Forward screen on 14 December 2026
+:PROPERTIES:
+:ID: org:01a27653-b8e2-71fc-89ca-fe2336d3e6cf
+:ADDED: [2026-12-14 Mon 13:52]
+:END:
+Counts are per pinned seed, including database duplicates. OA is
+OpenAlex (metadata count, then returned citing rows), CR Crossref
+is-referenced-by-count, SS Semantic Scholar (metadata or returned
+terminal page). A missing identifier, refusal or throttling is not
+a zero. A titleless GY DOI record in OA matched authors and DOI.
+The CR title for it was empty. The two SS lists of 54 have exactly
+the same paper IDs.
+
+| Seed | OA | CR | SS | retained OA / SS |
+|------+----+----+----+------------------|
+| 10.1137/16M1062132 | 31 / 30 | 13 | 404 | 12 / – |
+| 10.1109/FOCS.2015.60 | 34 / 34 | 8 | 54 | 13 / 26 |
+| 10.4086/toc.2020.v016a017 | 6 / 6 | 4 | 10 | 4 / 5 |
+| 10.48550/arXiv.1506.04350 | 31 / 30 | 404 | 54 | 12 / 26 |
+| 10.48550/arXiv.1402.3543 | 7 / 6 | 404 | 10 | 6 / 9 |
+
+Both available OA and SS sets screened, including the largest
+retrievable set per seed. The two OA metadata/list mismatches remain
+unresolved, one count per affected work. No inference about missing
+rows. No citing-set claim for LV. Use these exact GET templates,
+substituting D from the table and W, S below.
+
+#+begin_example
+https://api.openalex.org/works/https://doi.org/D
+https://api.openalex.org/works?filter=cites:W&per_page=200&select=id,title,doi,abstract_inverted_index
+https://api.crossref.org/works/D
+https://api.semanticscholar.org/graph/v1/paper/S?fields=title,citationCount
+https://api.semanticscholar.org/graph/v1/paper/S/citations?fields=title,abstract,externalIds&limit=500
+https://api.semanticscholar.org/graph/v1/paper/S?fields=citationCount,title,externalIds
+#+end_example
+
+W in order W2904894749, W1840740425, W3117043408, W2904894749,
+W2341536123. S first three =DOI:= followed by D, lowercase DOI
+for citation calls, also uppercase journal suffix tried. Last two
+=ARXIV:1506.04350= and =ARXIV:1402.3543=. Some SS metadata calls
+returned 429. For the former the citations call returned 54 with no
+next page. For the latter retry metadata via the last template and
+use its ID b89a95f839b78622a6b5bea7e964d07b007fa7ad in the citations
+call after 429. Counts require parsed success with fields present.
+OA citing counts from meta.count agreed with the returned rows.
+SS success required data and no next token.
+
+For each record keep a missing title or either case-insensitive
+regular expression, on title then available abstract respectively.
+OA inverted indices reconstructed by position. Missing abstracts
+in the four distinct OA sets numbered 3, 1, 1, 0. In SS for FOCS,
+GY journal, GY preprint they numbered 20, 1, 1 respectively.
+
+#+begin_example
+independen|symmetric polynomial|fooling|fourier shape|product (test|of|distribution)|pseudorandom|higher moment|concentration
+limited independence|bounded independence|k.wise|symmetric polynomial|fourier shape|fooling products|product of (bounded|random)|low.variance|variance of (the |their )?sum
+#+end_example
+
+For title triage collapse by lowercasing and removing nonword
+characters, giving 36 keys. Separately resolve the empty-title
+bucket by DOI (GY and LV). Examine for a variance-sensitive
+inequality on products of bounded variables, as opposed to seed
+length, a noisy input, disjoint Boolean blocks, or hashing alone.
+LV promoted for direct inspection. This is not a full-text screen.
+The forward search cannot exclude stronger auxiliary lemmas.
+MathSciNet, Google Scholar and zbMATH not covered. Additional web
+lookups for identification only, with no graph counts inferred:
+
+#+begin_example
+"Pseudorandomness via the discrete Fourier transform" conference DOI Kane Meka
+"Concentration for Limited Independence" "erratum" Gopalan Yehudayoff product k-wise correction
+"low-variance" "product tests" limited independence exact fooling product Chernoff optimal Lee Viola Gopalan 2026
+#+end_example
+
+The second query returned an explicit empty result. This does not
+settle whether the authors have already clarified that boundary.

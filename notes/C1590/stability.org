@@ -1,0 +1,137 @@
+#+title: Stability of the support proof under approximate independence
+#+date: 2026-12-14
+
+* A comparison using an approximate isometry
+:PROPERTIES:
+:ID: org:01a27651-fca3-75f2-bd93-4210f5e0e8de
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+Use [[file:review.org][the support decomposition]] and [[file:extensions.org][the dissipative form]] with k=2h.
+Let L be the reference sum of bounded single-site logarithms on
+the independent product space, tensored with an arbitrary logical
+space. Let A be its actual counterpart on a possibly different
+space. Both are dissipative. Write W for the reference constant
+embedding, V for the actual encoding, both isometric. Let Q project
+onto levels below h. Suppose a linear map J on levels through h has
+\[
+ JW=V,\qquad AJQ=JLQ,\qquad A^*JQ=JL^*Q,\qquad
+ \|J^*J-I\|\le\delta .
+\]
+No smallness of δ or inverse of J is required. Let σ² be the sum
+of the reference log variances and put
+\[
+ R=\sigma^h/\sqrt{h!},\qquad B=\sigma^{2h}h!/(2h)! .
+\]
+Then
+\[
+ \|V^*e^AV-W^*e^LW\|\le 2B+\delta(1+R+B).
+\]
+
+** Proof
+:PROPERTIES:
+:ID: org:01a27651-fca3-75f2-bd93-420f7587061c
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+Set \(q(t)=e^{tQLQ}W\) and \(r(t)=(1-Q)Lq(t)\).
+The cut evolution is contractive. The exit r has just level h,
+and the raising and tail bounds in the review give
+\[
+ \|r(t)\|\le \sqrt h\,\sigma
+          (\sigma t)^{h-1}/\sqrt{(h-1)!}=hRt^{h-1}.
+\]
+The difference \(e^{tA}V-Jq(t)\) starts at zero and has forcing
+\(Jr(t)\) under A. Its norm is at most
+\(\sqrt{1+\delta}\,Rt^h\), also for the adjoint pair with
+\(q_*(t)=e^{tQL^*Q}W\). At time one compare
+\(V^*e^AV\) with \(W^*q(1)\). The difference in the cut term
+\(V^*Jq(1)\) costs δ. In the remaining integral
+\[
+ \int_0^1 (e^{(1-t)A^*}V)^*Jr(t)\,dt
+\]
+replace the left evolution by \(Jq_*(1-t)\). The error is bounded by
+\[
+ (1+\delta)hR^2\int_0^1 (1-t)^h t^{h-1}\,dt=(1+\delta)B .
+\]
+The retained inner product costs at most δR after integration
+because the two reference vectors are orthogonal. This proves the
+comparison after adding B for the reference cut. In particular
+the actual evolution need not admit orthogonal support levels.
+At δ=0 this also shortens the exact proof.
+
+* Consequence for complex products
+:PROPERTIES:
+:ID: org:01a27651-fca3-75f2-bd93-420e0442b39c
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+Take independent reference disk variables \(X_1,\ldots,X_n\)
+on finite alphabets with every positive atom at least α. Let
+the corresponding Y law be within total variation ε of the
+reference on each set of at most 2h coordinates. Put
+\(v=\sum_i\operatorname{Var}X_i\) and
+\(M=\sum_{s=0}^h\binom ns\). Then
+\[
+ \left|E\prod_iY_i-\prod_i EX_i\right|
+ \le 2(98e\,v/(2h))^h+
+ 2\epsilon\left[n+(2+2^h)\alpha^{-h}M\right].
+\]
+First move every unsupported Y value to a fixed supported value
+at its own site. This changes the product expectation by at most
+\(2n\epsilon\) by the union bound. Marginal total variation cannot
+increase under these maps.
+
+Use the reference alphabets themselves as the sample spaces for
+the two-choice lift in [[file:extensions.org][the disk proof]], with each pair of logarithms
+chosen using its reference mean. For fixed signs, J evaluates
+reference functions on the actual tuple. Multiplication and
+conjugate multiplication intertwine exactly on Q. To bound the
+Gram error write \(f=\sum_{|S|\le h} f_S\) with orthogonal exact
+supports. Since
+\(\|f_S\|_\infty\le\alpha^{-h/2}\|f_S\|_2\), each pair S,T
+contributes at most
+\(2\epsilon\alpha^{-h}\|f_S\|_2\|f_T\|_2\) to the difference
+in squared norms. Summing and using Cauchy gives
+\(\delta\le2\epsilon\alpha^{-h}M\).
+As before \(\sigma^2\le196v\). When \(B\le1\),
+\(R^2=B\binom{2h}h\le4^h\). Otherwise the stated bound already
+exceeds two. Average the fixed-sign inequalities to finish.
+
+In the notation of [[file:classical-audit.org][the comparison with Lee and Viola]],
+take \(h=\lceil d/2\rceil\), \(\alpha=2^{-\ell}\).
+This needs at most d+1 sites instead of 16d. For \(v/d\le1\)
+the first term is \(2^{O(d)}(v/d)^{d/2}\) or smaller, and for
+larger v the trivial bound suffices. Since \(M\le(n+1)^h\),
+the second term is \((n2^\ell)^{O(d)}\epsilon\) for positive
+integer ℓ. A constant one-point alphabet can instead be handled
+directly by the union bound. This recovers the isolated product
+lemma in its parameter regime. It gives no improvement to a
+generator without a separate check of the downstream argument.
+
+* Quantum interpretation and boundary
+:PROPERTIES:
+:ID: org:01a27651-fca3-75f2-bd93-420d92c7f785
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+The approximate isometry hypothesis can be checked on an operator
+matrix of compressed correlations for any translated product gate
+along the path. For uniform maximally mixed reference marginals
+choose an orthonormal local basis of functions of the measurement
+outcomes, including the constant. The blocks of \(J^*J\) are
+\(V^\dagger f_S^* f_T V\). This identifies exactly which aggregate
+error suffices. The bound also holds with full-support nonuniform
+reference laws using their orthonormal bases. With deficient support
+one must ensure the evaluation and intertwining are well defined.
+Small local-marginal errors alone need not make the Gram error small
+uniformly in n. A time at a chosen defect is still necessary. An
+additive error alone gives no separation at arbitrarily small defect.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27651-fca3-75f2-bd93-420c1f0e0c00
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+The two-sided comparison only needs the residual of the reference
+cut and its adjoint. Astra checked the argument and corrected the
+intermediate factorial in the pointwise exit bound. The approximate
+quantum endpoint problem and atom-free stability at equally good
+parameters remain open. The exact product case already allows
+continuous variables.
