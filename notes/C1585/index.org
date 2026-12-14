@@ -1,0 +1,134 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1585
+:LANE:     priority
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis request 2026-12-14 after the Ergodis C1672 literature check found the phasor moment factorization classical and the fast route an instance of Bostan, Flajolet, Salvy and Schost (2006)
+:CREATED_BY: opus-5.5-medium
+:SESSION_ID: 0f3470e5-9786-4f6e-b1e4-154d5b347fa1
+:ID: org:01a275f8-38ad-743a-9e88-48cfbc6697eb
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+#+title: C1585 — Credit the classical walk moments and fast power-sum methods in three released papers
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275f8-38ad-743a-9e88-48ce4ad9b43b
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+
+A short literature check during Ergodis C1672 (2026-12-14) found two
+things the released papers below do not credit.
+
+- *The walk moment factorization is classical.* For steps of fixed
+  lengths $b_i$ and independent uniform directions,
+  $\mathbb E|\sum_i b_i e^{i\theta_i}|^{2k}/(k!)^2$ is the coefficient of
+  $u^k$ in $\prod_i\sum_j b_i^{2j}u^j/(j!)^2$. Borwein, Straub, Wan and
+  Zudilin, /Densities of short uniform random walks/ (Canad. J. Math.
+  2012, [[https://arxiv.org/abs/1103.2995][arXiv:1103.2995]]), give the
+  multinomial form for unit steps, note that it extends to unequal lengths
+  and record the two-step case after Sonine. Their work and Broadhurst's
+  connect walk moments with Bessel moments and sunset integrals, and give
+  moment recurrences for equal steps. The setting is Pearson's random walk
+  (Pearson, Kluyver, Rayleigh).
+- *The fast route is the power-sum method.* Converting a polynomial to the
+  generating series of its root power sums, combining series and returning
+  by a fast exponential is the method of Bostan, Flajolet, Salvy and
+  Schost, /Fast computation of special resultants/ (J. Symbolic Comput.
+  41 (2006) 1--29,
+  [[https://cs.uwaterloo.ca/~eschost/publications/BoFlSaSc05.pdf][preprint]]),
+  with Schönhage's fast Newton identities for the inverse.
+
+No theorem is known to be wrong. The defects are missing credit and novelty
+statements that a reviewer would read as claiming classical material.
+The planned =phasor-moments= paper (Ergodis C1669) will share the same
+related-work basis and cite the sunset paper for the recurrence-width
+contrast instead of proving it again.
+
+Affected released papers (each README carries a Zenodo badge):
+
+| Paper                     | What needs credit                                                                                               |
+|---------------------------+-----------------------------------------------------------------------------------------------------------------|
+| =sunset-order=            | Section 2 (=sec:bessel=) states the Bessel product factorization without citation; the abstract's planar walk recurrence interpretation cites none of the walk literature. |
+| =radial-moment-inversion= | Pearson's walk is the subject, yet none of Pearson, Kluyver, Rayleigh or Borwein and coauthors is cited for the setting or the moment formula. |
+| =weighted-sphere-moments= | The quasi-linear moment and recovery claim cites Bostan and Schost (2005) but not the 2006 power-sum method it applies. |
+
+=skewness-distribution= is unaffected.
+
+The priority lane tracks attribution; Tavis asked (2026-12-14) for one card
+covering the manuscript fixes as well, so the edits are made here rather
+than split across the papers' own lanes. New Zenodo versions are Tavis's
+decision and release.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275f8-38ad-743a-9e88-48cd5e64281d
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+
+Allowed paths: =papers/sunset-order/=, =papers/radial-moment-inversion/=,
+=papers/weighted-sphere-moments/= and this card's folder. Follow
+=papers/style-guide.md= and =notes/editorial/checklist.md=. Citations and
+wording only: no theorem, proof or result changes unless the literature
+check shows a result is already published, in which case stop and record
+it here for Tavis before editing. Close when each paper credits the sources
+above, its novelty statements claim only what is new, each builds, and a
+revision note for the next Zenodo version is recorded. No release or
+deposit on this card.
+
+* TODO Check whether the walk results in the three papers are already published
+:PROPERTIES:
+:ID: org:01a275f8-89d9-76ca-a8c3-0959b5b55e37
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+Before editing, search for prior statements of:
+- the least recurrence order or coefficient degree for planar walk moments
+  with distinct step lengths (the sunset paper's walk interpretation);
+- moment-count identifiability for Pearson's walk, with or without additive
+  Gaussian noise (the radial paper);
+- quasi-linear computation of moments of the weighted skewness sphere or of
+  weighted walk moments (the weighted sphere paper).
+Start from Borwein–Straub–Wan–Zudilin and its citing works, Broadhurst on
+Bessel moments, Verrill and Vanhove on sunset and banana recurrences, and
+Bostan–Flajolet–Salvy–Schost and its citing works. Record each finding as a
+citation opportunity, an overlap or a competing claim, with the exact
+statement and version. Stop when each question has a dated answer.
+
+* TODO Credit the classical sources in the sunset Picard--Fuchs paper
+:PROPERTIES:
+:ID: org:01a275f8-89d9-76ca-a8c3-09581daa776d
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+Cite the Bessel product factorization in =sec:bessel= and the walk and
+Bessel moment literature where the abstract and introduction interpret the
+order as a walk recurrence degree. Reword any sentence that presents the
+factorization as new.
+
+* TODO Credit Pearson's walk and its moment formula in the radial moment inversion paper
+:PROPERTIES:
+:ID: org:01a275f8-89d9-76ca-a8c3-095732551bff
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+Name the setting as Pearson's random walk with its classical references and
+cite the moment formula. Situate the identifiability results against the
+literature check.
+
+* TODO Credit the power-sum method in the weighted skewness singularities paper
+:PROPERTIES:
+:ID: org:01a275f8-89d9-76ca-a8c3-09569d7fe9f4
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+Cite Bostan, Flajolet, Salvy and Schost (2006) for the fast route and
+present the quasi-linear moment and recovery result as its application to
+the weighted sphere.
+
+* TODO Record a revision note for each paper's next Zenodo version
+:PROPERTIES:
+:ID: org:01a275f8-89d9-76ca-a8c3-0955a49ef55a
+:ADDED: [2026-12-14 Mon 12:12]
+:END:
+For each paper list the changed sections and the reason, ready for Tavis to
+release.
