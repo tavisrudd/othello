@@ -234,15 +234,17 @@ vector fixed by the entire j-th column above the diagonal would
 be fixed by the radical of the parabolic (j−1,7−j), since all
 later column characters vanish on its other entries. Cuspidality
 excludes this. Hence one can choose the character using (j−1,j)
-at each step. This gives a ψ-vector. The induction to P is
-irreducible by the same recursion, since P is the semidirect
-product of GL₅ with the column group and the chosen character
-has stabilizer the smaller mirabolic in GL₅. Equivalently apply
-Clifford theory starting with the trivial group in rank one.
-Now N intersects H trivially. The function supported on NH
-with value ψ(n) at nh is a nonzero H-fixed vector in the
-induction. Finite Frobenius reciprocity proves the assertion,
-also for the dual type.
+at each step. This gives a nonzero ψ-vector v.
+
+Sol's simplification uses an invariant Hermitian form on D.
+For 1≠h in H take the last row i differing from the identity.
+Then h=diag(hᵢ,I_{6−i}). It normalizes the group in column
+i+1 and moves its character, since the last row of hᵢ⁻¹ is
+not the last row of the identity. Thus v and hv are orthogonal.
+The sum of hv over H has inner product ‖v‖² with v. This gives
+an H-fixed vector, hence occurrence by finite reciprocity.
+The same proof applies to the dual. In particular the H-orbit
+of v spans a regular H-module, more than is needed here.
 
 ** What the type forces
 :PROPERTIES:
@@ -270,15 +272,15 @@ unramified twist enters.
 Apply the quasi-split packet argument used in Chen–Zou, proof
 of Lemma 6.14, Case U. Their globalization is different. We
 use only the implication from a split supercuspidal component
-to genericity under Mok's classification. At a split place any
-multiple block or longer Arthur string would give proper
-parabolic support on GL₆. Thus the parameter is simple generic.
-Chen–Zou §2.3 and Theorem 2.6 now put each component in
-the local L-packet of that parameter, including at q. By
-disjointness of L-packets the prescribed local parameter at q
-identifies the localization there. This uses the full local
-L-packet assertion, so there is no preliminary purity test at q. In particular the argument never
-infers the q-localization from weak base change alone.
+to genericity under Mok's classification. Follow their order. First infer genericity
+from t. Chen–Zou §2.3 and Theorem 2.6 now put each component
+in the local L-packet of the global parameter, including at q.
+Disjointness of L-packets identifies its localization at q
+with the prescribed one. Its irreducible six-dimensional Weil
+representation forces simplicity, since a global sum would
+give a local direct sum. This uses the full local L-packet
+assertion and never infers the q-localization from weak base
+change alone.
 
 The extra t is fixed before choosing a moving raising place.
 Include it in the omitted set and the initial scaling above.
@@ -297,10 +299,10 @@ The vector selection, central order and singleton now have
 specific reductions. The unitary-tuple restriction disappears
 by calibration of two fixed characters. The global comparison
 needs the degree-one theorem or another density argument.
-The extra split type forces simplicity under the indicated
-classification input. The generic packet formula then identifies
-the component at q. Next check the added level and type
-projection against the full proof. Retain the import of Yamana via
+The extra split type forces genericity under the indicated
+classification input. The q-component then forces simplicity.
+See [[file:assembly.org][the assembled implication]] for the type projection and level
+checks, including the order for fixing denominators. Retain the import of Yamana via
 Li–Liu and have the phase calculation checked in the assembled
 argument. No unconditional upgrade.
 

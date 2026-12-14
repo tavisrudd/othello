@@ -1,0 +1,307 @@
+#+title: A conditional proof of central vanishing · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed internal synthesis for C1554. Read this first for the
+direct route. The linked arguments supply the individual steps.
+The [[file:two-routes.org][fixed-prime application of Peng]] is separate. The present
+argument uses neither the conclusion of his 5.1.8 nor a blanket
+cohomology comparison. It retains specific geometric, packet
+and regulator inputs. This is a proposed proof under those inputs,
+pending full review. The release is frozen.
+
+* Assertion and inputs
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b7b1df369e
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+Use E=176c2, F=Q(√3,√−11), k=Q(√3), ℓ=29 and the weight
+−1 lattice T of [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex][§6c]]. Write Π₀ for the unitary normalized
+base change of the symmetric fifth. Assume the nonzero rational
+finite class z over Q supplied by [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][§6a]]. Restriction to F is
+injective rationally by corestriction. We will derive
+\[
+                   L(1/2,Π₀)=0.
+\]
+In addition to the curve and image facts of §§6a–c, retain
+the following imports wherever used below.
+
+1. Generic unitary classification, its local packet and theta
+   inputs, the equal-rank doubling criterion and the local
+   unit assertion in [[file:auxiliary.org][the period audit]]. The upstream twisted
+   classification dependency is recorded in [[file:normalization.org][the normalization check]].
+2. Transfer and local compatibility for the contributing
+   automorphic representations, concentration and integral
+   freeness over the coefficient DVR at the indicated levels,
+   and the Shimura datum, Hodge and spectral inputs of
+   [[file:packet-check.org][the reduced packet argument]]. No freeness over a Hecke
+   algebra is required.
+3. The local models, ambient nearby-cycle comparison, cycle
+   specialization and incidence identities specified in
+   [[file:filtered-check.org][the filtered comparison]], the even tame shape in [[file:strata.org][the strata audit]],
+   the fixed polarized adjoint vanishing and crystalline limit
+   in [[file:adjoint-check.org][the tangent argument]], and the regulator comparison and
+   local duality used in [[file:review-passages.org][Passage 2]].
+
+* First fix a period
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b689856325
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+Suppose the displayed value is nonzero. Choose the prescribed
+avoiding place and inert auxiliary places of [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][§6b]], including
+the two places above 349. Use the globally split skew space
+of rank six and the specified holomorphic components. Outside
+the bad places the doubled and base-change products agree.
+The omitted factors are units at the center by the argument
+in [[file:auxiliary.org][the equal-rank check]]. Thus the doubling value is nonzero.
+Li's dichotomy makes the local targets coherent and the real
+choices make the target definite. The equal-rank lift supplies
+π₀. Keep the reverse lift of its conjugate in the seesaw.
+
+Choose one more good place t split in F/k away from ℓ, with
+spherical σ₀,t and unramified splitting data. Prescribe the
+dual of an inflated finite cuspidal GL₆ type on the maximal
+compact at t by [[file:auxiliary.org][the flag argument]]. The following checks explain
+why this extra condition can be imposed simultaneously.
+
+- On the inert compact inducing subgroups take the prescribed
+  dual types. Use the lowest real types and the hyperspecial
+  products above ℓ as in §6b. Include t in the set of places
+  for the separated evaluation. The type vector may be a finite
+  sum of tensors. The automorphic evaluations with varying
+  outside translates separate its first finite span by weak
+  approximation. The lattice sums on the other span separate
+  by shrinking an outside coset through a chosen rational
+  point and using Schwartz domination. These two choices are
+  independent. Hence the product map is nonzero on the chosen
+  vector. See [[file:split-test.org][the evaluation check]] and §6b lines 166–206.
+- The product map intertwines all these actions. At t its
+  surviving image contains the prescribed compact type. At
+  an inert compact induction place the nonzero local map out
+  of the irreducible compact induction generates a supercuspidal
+  copy. A proper constant term factors through its unipotent
+  coinvariants after translating, hence vanishes. The product
+  is rapidly decreasing. Project to a nonzero cuspidal summand
+  and pair with the contragredient σ₁. Equivariance retains
+  the types, with the dual on the pairing side. Some term of
+  the finite sum has nonzero Fourier–Jacobi period.
+- The compact type excludes every proper parabolic induction
+  at t, regardless of the central uniformizer. Follow Chen–Zou
+  Lemma 6.14 to obtain genericity, then their §2.3 and 2.6
+  to identify the local labels. Irreducibility at q above 349
+  forces the global parameter to be simple. This establishes
+  the six-block and the avoiding label before using them.
+- Apply the seesaw to a term of the reverse lift with the
+  nonzero period. The definite odd lift is nonzero and the
+  split calculation gives the transfer with six-block
+  BC(conjugate σ₁) twisted by μ inverse and singleton 1.
+  Use [[file:auxiliary.org][the degree-one comparison]] for the corresponding isobaric
+  transfers. Keep the local packet conditions at the inert
+  places. At ℓ the spherical Rankin integral preserves a
+  nonzero period. The finite type at t has done its job.
+  The definite period vector need only be fixed by suitable
+  open subgroups there.
+
+* Choose the constants before the raising prime
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b579bdbaff
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+Take compatible neat levels supporting the period, with K₆
+inside the inverse image of K₇ under the embedding. Put t
+and the entire fixed exceptional support into the omissions,
+including both places above t for the deformation problem.
+Keep hyperspecial levels above ℓ. Fix the coefficient DVR O
+after choosing the representations. All finite type projections
+above were in characteristic zero. No index at t has been
+inverted on an integral localized cohomology group.
+
+Write ϖ for a uniformizer, K for the fraction field and
+Aᵢ=O/(ϖⁱ). Fix the following nonnegative valuations.
+
+| Symbol | What is measured |
+|--------+------------------|
+| a | Value on the definite diagonal δ of the integral left eigenfunctional λ of [[file:adjunction.org][the adjunction check]] |
+| h₁ | Denominator cleared in the fixed odd Hecke idempotent u₁=ϖ^{h₁}e₁ |
+| h₀ | Value at the even target of the integral annihilator u₀ of [[file:adjoint-check.org][the fixed polarized ring argument]] |
+| c | Nonzero projected affine cocycle value below, after scaling z |
+
+For λ take the algebraic conjugate of the period vector in
+the counting pairing before embedding and clearing denominators.
+The transpose is the inverse double coset. Thus λT=φᵢ(T)λ
+for the original characters. Use a for λ(δ), which need not
+have the old period valuation.
+
+For h₀ use the ring R of polarized lifts with the fixed
+crystalline interval. The rational tangent at θ vanishes by
+Tong Liu's limit theorem and Newton–Thorne 5.2. At t the target
+is unramified tempered, so the Frobenius ratios on End have
+absolute value one and exclude the local Tate obstruction.
+Writing I=ker θ, choose h with ϖ^h I contained in I². On a
+column of generators of I express multiplication by ϖ^h by a
+matrix M with entries in I. Then u₀=det(ϖ^h Id−M) annihilates
+I by the adjugate identity and θ(u₀)=ϖ^{h₀}, where h₀ is h
+times the number of generators. For I=0 take u₀=1. Split traces outside
+any fixed omissions generate R topologically. Reserve finitely
+many generators and a support for u₁ away from the moving
+prime. Form the odd idempotent on the joint image of the
+fixed odd module and its target character. Thus its value
+on the period is prescribed even before showing that the
+cohomological eigenspace occurs. A representative of u₀ on
+a finite image can vary.
+
+Scale z to vanish integrally at the fixed bad places away
+from ℓ. At added good places purity and local duality give
+rational local H¹ zero. In the resulting joint linear image
+use the prime-to-ℓ part of the avoiding Frobenius. Its square
+has a simple fixed line in T with positive unsquared sign.
+The restriction of z to the kernel of the joint linear action
+spans the rational representation by the central scalar and
+irreducibility argument in §6c lines 166–192. Translate the
+lift so the projection at its square has finite valuation c.
+This uses the actual auxiliary system after choosing t.
+
+Now choose
+\[
+                    m>a+h₀+h₁+c.
+\]
+Chebotarev realizes the linear and affine conditions at the
+required precision, outside the full fixed support. Denote the
+rational prime by p and the inert place upstairs by w. Use the
+place checks of §6c and [[file:split-test.org][the genericity check]]. At the even
+definite relation g=(p+1)R°−I° put L=v_ϖ(φ₀(g)). The place
+conditions and temperedness give m≤L<∞. Do not require L=m.
+
+* Test one boundary before passing to a quotient
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b4b1dd62a3
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+Write A for the raised even lattice and B for the odd lattice,
+in the cohomological twists. Use the two special levels at the
+raising place and [[file:odd-minimum.org][the unit intertwiner]] to transport B to
+fixed level. The full localized odd module is unramified there.
+Let D(M)=H¹(I_w,M) with its tame twist. Let y be the inertia
+restriction of the localized Abel–Jacobi class of the diagonal
+in D(A⊗B). It is Frobenius fixed.
+
+The two nearby-cycle triangles in [[file:filtered-check.org][the filtered argument]] and
+[[file:truncated.org][the edge test]] give an away-stable submodule Y containing
+y. They give a linear functional on Y to A_L by lifting to
+the edge, taking the vertex part of its differential, then
+applying incidence and λ. The triple ambiguity dies by the
+square-zero differential and the tame denominator by the
+connecting sequence. The four vertex cases give divisibility
+by φ₀(g). For the degree-four term only the rational character
+seen by the integral test is needed. The actual cone lift gives
+the specialized diagonal. Its remaining prefactors are units,
+so the value has valuation a. This step supplies nonzero raised
+cohomology when L>a. It uses no surjectivity onto D and no
+comparison on the open complement.
+
+Embed A_L in K/O using ϖ^{-L}. Extend the functional to an
+O-linear f on D(A⊗B) by divisibility. Put B*=u₁B and factor
+u₁=iv through its image with v surjective and i the inclusion.
+On D(A⊗B*) let P be the residual-one primary projector for
+Frobenius. The fixed odd argument in [[file:packet-check.org][the packet check]] uses
+the scalar of order seven and the transitive wild orbit of
+six. Each finite part has either trivial Galois action or the
+six-dimensional complement. The average over the seven powers
+is therefore an integral global projector to a free trivial
+module. Only that summand contributes to P by the avoiding
+condition.
+
+On the even side [[file:integral.org][matrix units]] give a rank-six representation
+over the reduced split Hecke image S tensored with a finite
+multiplicity module U. The oriented tame calculation makes
+the relevant coinvariants copies of U/xU, with x the tame
+entry. The unramified quotient S/(x) receives a map from R, as shown in
+[[file:adjoint-check.org][the descent argument]]. The distinguished root evaluation
+vanishes there and has valuation L at θ. Multiplication by
+u₀ therefore kills every even split character difference and
+ϖ^L kills its image on P. Use a common integral split operator
+representing u₀ on S/(x) and at θ. The functional
+\[
+            d\longmapsto f\big(D(1⊗i)u₀Pd\big)
+\]
+lands in A_L and transforms by the even target character.
+At d=D(1⊗v)y the projector is identity because y is
+Frobenius fixed. Commuting the even representative with the
+odd maps gives iv=u₁ on the odd side, so the argument of
+f is u₀u₁y in Y. Its valuation is a+h₀+h₁ because the
+original scalar on Y transforms by both characters. In
+particular the surviving odd image cannot be zero. This
+requires neither Hecke equivariance of the extension nor
+saturation of B*. Only now reduce to A_m.
+
+* Produce a global coordinate and contradict reciprocity
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b3a4cf93d1
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+Let J be generated on S by ϖ^m and the differences between
+abstract split operators and their target values. In particular
+φ₀ need not descend to S. For each such difference choose
+the common normalized Frobenius polynomial in R. Its value
+at θ is zero, so u₀ kills it on the primary summand. Tame
+coinvariants are right exact. The preceding scalar factors
+through the even specialization and forces exponent at least
+m−a−h₀−h₁ on the specialized boundary, measured in powers
+of ϖ. The ring S/J=A_j can have j<m. Detection implies
+j≥m−a−h₀−h₁. Split trace equality and residual absolute
+irreducibility identify the rank-six factor with T_j^D.
+
+Use the global odd average after v. On the complementary
+summand Frobenius minus one is invertible on the singular
+module by the same residual exclusion. Choose a basis
+coordinate on the trivial summand retaining the exponent.
+Decompose U/JU into cyclic O-modules and embed each A_i
+into A_m by multiplication by ϖ^{m−i}. The multiplicity
+action is trivial, T_m^D is free and the final modules are
+unramified. Taking twisted Frobenius invariants preserves
+injections, so one global even coordinate retains the same
+exponent. See [[file:coordinate.org][the coordinate argument]]. The local scalar
+itself never needs to be a global map.
+
+Apply the integral odd coordinate before the finite even
+pushout. At ℓ use the rational degree-twelve killer,
+regulator comparison, purity and crystalline pushout in
+[[file:review-passages.org][Passage 2]]. The local cup is zero by testing every
+additive character of A_m. At fixed bad places the scaled
+class vanishes. At the other good places, including the
+other place over p, both classes are unramified. At w the
+paired rank-one lines give a cup of exponent at least
+m−a−h₀−h₁−c>0. Global reciprocity is impossible.
+
+This proves the displayed implication under the listed inputs.
+The three twist exclusions, sign and second derivative in
+[[file:two-routes.org][the analytic deduction]] are separate. No Selmer upper bound
+or second-fibre comparison is being proved here.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272b5-bbf4-71de-823c-68b281fd3362
+:ADDED: [2026-12-13 Sun 21:00]
+:END:
+
+The extra split condition survived directed checks by Sol
+(finite type) and Terra (levels). The stabilizer orbit is
+orthogonal, so the simple averaging proof suffices. The
+resulting order of inference avoids deducing a ramified local
+label from a weak transfer. The scalar calculation uses the
+odd image first and the fixed adjoint ring. It supersedes
+earlier formulas with an extra b, a full raised quotient of
+length m, or the old valuation of the unmodified period.
+
+Highest remaining proof risk is compatibility across the
+geometric and Hecke steps. Check the integral identification
+of the actual localized cycle with y, the stability and
+character action on Y, and the precise oriented tame entry
+on every raised contributor in one set of conventions.
+The source dependencies in the opening list remain explicit.
+No external referee has reviewed this assembly.
