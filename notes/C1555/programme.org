@@ -1,0 +1,45 @@
+#+title: Beyond 176c2 · Rank-two Bloch–Kato
+#+date: 2026-12-13
+
+* First decision
+:PROPERTIES:
+:ID: org:01a27213-f981-75f9-91ef-a10e1f5e22ce
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+Use [[file:../C1554/index.org][the independent audit]] to determine which hypotheses of
+[[file:../../papers/sym5-fano-selmer/README.md][sym5-fano-selmer]] can travel. Repair or bypass any failed
+inference first. Test the result at u = 3/2 in
+[[file:../../papers/sym5-fano-second-fibre/README.md][sym5-fano-second-fibre]]. Its certified second derivative makes
+exact central vanishing decisive for the analytic order.
+A small enclosure around zero alone cannot settle vanishing.
+
+Compare two approaches on the same requirements. Can a moving
+coefficient prime support both detection of a nonzero class and
+the requisite comparison? Can rational vanishing be deduced
+directly, avoiding simultaneous nonvanishing of the three twists?
+Record the exact hypotheses, quantifiers and first failed step
+for each. Check the seed and the second fibre in separate columns.
+The [[file:../C1359/report.org][C1359 obstruction]] excludes the fixed-29 argument as written
+on a whole progression. It does not exclude infinite thin sets.
+
+* Longer horizon
+:PROPERTIES:
+:ID: org:01a27213-f981-75f9-91ef-a10d1716f9da
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+1. Prove rational central vanishing for infinitely many distinct
+   non-CM j-invariants of positive sign. Require a common set
+   where detection, comparison and descent all work.
+2. For exact analytic order two also prove nonvanishing of the
+   second derivative on that set. Even sign and a central zero
+   alone give order at least two.
+3. Independently seek a Selmer upper bound of two at seven on
+   the same fibres as the [[file:../../papers/sym5-fano-family/README.md][sym5-fano-family]] lower bound.
+   Density one need not meet a chosen thin subfamily. Check
+   specialization of both classes there. Distinguish equality
+   of ranks from an integral basis or a leading-term formula.
+4. Only then assess which inputs persist for higher odd powers.
+   Revisit [[file:../C1332/index.org][C1332 descent]] for the algebraic side and
+   [[file:../C1369/index.org][C1369 parity]] for the limits of sign arguments.

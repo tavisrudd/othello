@@ -5,30 +5,49 @@
 :PROPERTIES:
 :CUSTOM_ID: programme-order
 :ID: org:01a270d0-0634-7007-829b-1b69032c395b
+:ADDED: [2026-12-13 Sun 18:04]
 :END:
 
-Pair general results with the next Ergodis release. Lead with AI
-examples where a visual proof explains the advantage and a fair
-comparison at real scale shows when it matters.
+Prioritize rank-two Bloch–Kato. Check the arguments that several
+papers depend on first. Prefer a proof that travels across curves
+to another numerical example.
 
-Rank by expected value across the programme. Prefer quick tests
-that can change a decision across several papers or demos. Weigh
-the likely benefit and chance of a solid proof against the cost
-of checking it. Re-rank when evidence changes or a blocker clears.
+1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — independently verify central vanishing for 176c2. Resolve any gap before relying on it.
+2. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — test a second fibre, then seek an infinite family with matching analytic and Selmer ranks. [[file:../C1357/index.org][sym5-fano-family]] supplies the lower-bound target.
+3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
-1. [[file:../C1554/index.org][C1554 sym5-fano-selmer]] → cubic-stabilization-m1 → cubic-stabilization-irrationality. Verify the central arguments before extending the families.
-2. Resume [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
-3. Conditional · [[file:../C1546/index.org][C1546 certified coverage]] · [[file:../C1541/index.org][C1541 stochastic gate]] · [[file:../C1513/index.org][C1513 aggregate access]] · [[file:../C1519/index.org][C1519 independent teacher]].
+* Algorithms after flagship verification
+:PROPERTIES:
+:ID: org:01a27213-f98c-7088-a01f-d539296c0f68
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+1. Resume [[file:../C1531/index.org][C1531 switching]] → [[file:../C1542/index.org][C1542 observation time]] → [[file:../C1548/index.org][C1548 sampling]]. Check feasibility first.
+2. Conditional · [[file:../C1546/index.org][C1546 certified coverage]] · [[file:../C1541/index.org][C1541 stochastic gate]] · [[file:../C1513/index.org][C1513 aggregate access]] · [[file:../C1519/index.org][C1519 independent teacher]].
 
 * Coordinate the next Ergodis release
+:PROPERTIES:
+:ID: org:01a27213-f98c-7088-a01f-d538b36dbc88
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+Lead with applied AI examples, visual proofs and fair comparisons at real scale.
 
 [[file:../C1480/index.org][C1480]] · All held algorithms and mathematics, including statistics. [[file:../C1480/algorithm-work.org::*Release comparisons][Briefs and demo gates]].
 Lead with [[file:../C1509/index.org][C1509 · attention-subset-cost]] → [[file:../C1510/index.org][C1510 · ordered-reconstruction and private-multisampling]]. Include [[file:../C1511/index.org][C1511 · radial-moment-inversion]] for RF.
 
 * Independent research in order
+:PROPERTIES:
+:ID: org:01a27213-f98c-7088-a01f-d537c4f1cc39
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
 
 [[file:2026-12-12-sunset-d-comparison.md][sunset-monodromy · physical shifts]] → [[file:../C880/index.org][C880 · clebsch-passages · fixed-test bound]].
 
 * Editorial triage
+:PROPERTIES:
+:ID: org:01a27213-f98c-7088-a01f-d536d0ec0236
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
 
 [[file:../C1465/index.org][C1465 individual assessments]] → [[file:../C1466/index.org][C1466 portfolio plan]].

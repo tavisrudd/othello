@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1554
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis agreed to prioritize flagship verification after the multiple-loss release cycle. Check the analytic bridge before extending the family.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a2720d-3a85-71cd-9ad0-121880699888
 :ADDED: [2026-12-13 Sun 17:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 18:02]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1554 — sym5-fano-selmer — independently verify the central vanishing proof for 176c2
 #+date: 2026-12-13
@@ -41,3 +46,5 @@ local pairings and reciprocity against the precise source hypotheses.
 Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
+
+[[file:audit.org][Frozen target and dependency checks]] · [[file:../C1555/index.org][C1555 transfer]].

@@ -1,0 +1,37 @@
+#+title: sym5-fano-selmer · Independent verification
+#+date: 2026-12-13
+
+* Frozen target
+:PROPERTIES:
+:ID: org:01a27213-f976-7750-8a00-4d4f435dc507
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+[[https://github.com/tavisrudd/sym5-fano-selmer/releases/tag/v0.6.0][v0.6.0]] resolves on GitHub and locally to
+0fb7435d5fd4ec66cf192887230657c020f235b7.
+The [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][PDF]] at 8d1defb11 and the tag have SHA-256
+da72c9349bcf3d384d31c640d3704c764ef7527a1a9ad28e0ba917da816a2803.
+Read the released claims independently of the earlier conditional
+outline. The following is an audit plan, not a correctness verdict.
+
+* Dependency checks
+:PROPERTIES:
+:ID: org:01a27213-f976-7750-8a00-4d4e1d9ec862
+:ADDED: [2026-12-13 Sun 18:04]
+:END:
+
+1. [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][thm:fano-class-29]] · Nonzero detection at 71, local conditions,
+   and restriction to the biquadratic field. The basis at seven
+   cannot substitute for the class at 29.
+2. [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][thm:actual-packet-comparison]] · Under the nonvanishing assumption
+   at the start of the subsection, check ranks six and seven,
+   localization, integral freeness, multiplicities and uniformity
+   as the omitted places change.
+3. [[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex][prop:integral-reciprocity]] · Track the dependence of every
+   denominator on m and on the chosen raising place. The exponent
+   lower bound m-a-b-c must exceed the common upper bound d.
+4. [[file:../../papers/sym5-fano-selmer/sections/06-analytic-order.tex][thm:analytic-order]] · Verify factorization, independent strict
+   twist bounds for 3, −11 and −33, even sign and second derivative.
+   Track what survives if any earlier step fails.
+
+[[file:../C1555/programme.org][C1555]] owns transfer beyond the seed.
