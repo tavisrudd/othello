@@ -47,28 +47,7 @@ Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
-Start with [[file:../C1562/review.org][the consolidated revision and outstanding specialist questions]] and [[file:reviews-2.org][the two routes]].
-For the proposed direct proof read [[file:hypotheses.org][the scope audit]], [[file:odd-contraction.org][the integral odd coordinate]], [[file:fermat-lift.org][the fixed lift]] and [[file:one-factor-review.org][the specialist questions]].
-See [[file:period-crosscheck.org][the period check]], [[file:yamana.org][the direct doubling integral]], [[file:labels-audit.org][the labels]] and [[file:packet-crosscheck.org][the odd packet check]].
-The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
-See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][conditional revision]].
-Compare [[file:two-routes.org][the two conditional deductions]], [[file:transfer-89.org][the direct test at 89]] and the [[file:../C1555/specialist.org][question at 89]].
-See [[file:finite-odd.org][moving the detecting line with only residual odd data]].
-Read [[file:assembly.org][the assembled direct implication]], [[file:direct-period.org][the period without global reversal]] and [[file:auxiliary.org][the auxiliary period audit]].
-See [[file:automorphic-inputs.org][classification, block twists and local compatibility]].
-See [[file:cold-assembly.org][the independent CLI review and response map]].
-- [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]] · [[file:cold-avoidance.org][Local referee and response]]
-- [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]] · [[file:../C1561/index.org][Standalone preprint plan]]
-- [[file:packet-forcing.org][Definite transfer and the middle line]] · [[file:split-orientation.org][Split sign correction]] · [[file:discriminant.org][Rank-six reconstruction]]
-- [[file:raised-support.org][Raised inertia and the torsion quotient]] · [[file:../C1566/example.org][Ground-field test]] · [[file:../C1565/assessment.org][Reconstruction scope]]
-- [[file:adjoint-check.org][Polarized tangent and split descent]] · [[file:even-stress.org][Fixed deformation and the transfer at 89]]
-- [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]
-- [[file:trace-action.org][Trace action and adjoint alternative]]
-- [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle]] · [[file:target-incidence.org][Single-character row]]
-
-- [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
-- [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
-- [[file:levels.org][Levels]] · [[file:rescale.org][Rescaling]] · [[file:integral.org][Matrix units]] · [[file:defect.org][Torsion and ranks]]
-- [[file:odd-minimum.org][Minimal odd input and transport]] · [[file:adjunction.org][Dual period and regulator]]
-- [[file:coinvariants.org][Scalar boundary audit]] · [[file:review-passages.org][Two passages for directed review]]
-- [[file:coordinate.org][Global coordinate and geometric descent]] · [[file:strata.org][N1, N2 and tame inertia]]
+For the private revision use [[file:reading-order.org][the proof order and evidence map]]
+and [[file:hypotheses.org][the remaining hypotheses]]. Next check the integral even
+incidence row on all split translates in [[file:odd-contraction.org][the contracted graph]].
+Keep the [[file:one-factor-review.org][specialist questions]] and [[file:../C1562/review.org][released review]] separate.

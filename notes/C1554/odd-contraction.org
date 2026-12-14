@@ -281,17 +281,16 @@ eigenvector. This proves the claim.
 :ADDED: [2026-12-14 Mon 07:55]
 :END:
 
-In particular \(d\ne0\), so the raised even module is nonzero.
-Retain the two-line calculation of §6.8.5 with only \(A\).
-Now \(d\in D(A)^{\Phi=1}=U/xU\) in the chosen tame basis.
-The unit and root exclusions there are unchanged. Apply the
-test with \(T=\varpi^k u_0\). It gives
-\(k\ge L-a-h_0\) whenever \(\varpi^k u_0 d=0\).
-Use \(W=\psi(u_0)(U/xU)\) and the
-[[file:vertical-support.org][global map through its image]] on \(b_0\).
-Take one cyclic coordinate at \(L\), then reduce to \(m\).
-The odd map was integral before this operation, as required
-for the local conditions. No auxiliary joint quotient is used.
+In particular \(d\ne0\) for \(L>a\), so the raised even
+module is nonzero. By [[file:raised-support.org][weight support]] the fixed vector \(d\)
+lies in the residual-one primary summand \(C=U/xU\).
+The entire summand need not be fixed. Use the
+[[file:uniform-traces.org][uniform denominator]] and the [[file:direct-coordinate.org][direct quotient at precision m]].
+If \(\varpi^k d\) dies there, the determinant intersection
+gives \(\varpi^{k+L-m}sd=0\). Apply the test to the actual
+split representative of this multiple. It gives
+\(k\ge m-a'-h_0\). The odd map was integral before this
+operation, as required for the local conditions.
 
 * Input register
 :PROPERTIES:
@@ -319,9 +318,10 @@ for the local conditions. No auxiliary joint quotient is used.
 
 The structural check asked which precision losses survive after
 contracting the graph. The odd loss is absent because the
-functional descends to the projected lattice. The even loss is
-controlled by [[file:even-defect.org][a specialization kernel]] supported on a single
-torsion group. Its vanishing in this geometry remains open.
+functional descends to the projected lattice. The even loss
+has a uniform bound. Under the stronger moving monodromy
+assumption, [[file:even-defect.org][a specialization kernel]] can sharpen that bound.
+Its vanishing in this geometry remains open.
 The support argument at the coefficient places has a separate
 [[file:open-complement.org][de Rham check]]. None of these changes verifies the common
 automorphic inputs.

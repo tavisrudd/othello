@@ -52,10 +52,12 @@ blowup, the filtered supported boundary and one fixed loss.
    \((0,m_\bullet^*\kappa_\bullet)\). Its test is \(u\)
    times LTXZZ 5.11.5(3). Only the even row on vertical
    classes is needed, by vanishing of intersection degree three.
-5. Finally check the [[file:vertical-support.org][map through the image on multiplicities]].
-   Apply it directly to the even class. Does this give the
-   bound \(m-a-h_0\) before pairing, with the required integral
-   factorization at 29?
+5. Finally check the [[file:direct-coordinate.org][direct quotient at the requested precision]].
+   Use [[file:raised-support.org][the one possible inertia entry]] and the
+   [[file:uniform-traces.org][finite trace algebra]] with the [[file:fixed-inputs.org][fixed adjoint]]. Does the
+   determinant intersection give the bound \(m-a-h_0\)
+   before pairing, with the required integral factorization
+   at 29? This question allows unramified raised branches.
 
 If the first failure is at Frobenius descent, the second
 version in the proposal retains the earlier unramifiedness

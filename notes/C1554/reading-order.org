@@ -1,0 +1,91 @@
+#+title: C1554 · Reading order for sym5-fano-selmer
+#+date: 2026-12-14
+
+* Proposed direct proof for 176c2
+:PROPERTIES:
+:ID: org:01a27567-e6a1-74f7-ab78-1df4a9c29eb3
+:ADDED: [2026-12-14 Mon 09:34]
+:END:
+
+Read [[file:hypotheses.org][the scope audit]] before applying any shorter argument.
+The analytic conclusion remains conditional. The released
+v0.7.0, the Peng implication and this private revision have
+different dependencies.
+
+1. Check [[file:class29-audit.org][the class at 29]], the [[file:combined-place.org][joint place]], the
+   [[file:period-crosscheck.org][period]] and the [[file:yamana.org][doubling identity]].
+2. For the cohomology comparison use [[file:split-orientation.org][the split orientation]],
+   [[file:discriminant.org][reconstruction]], [[file:coefficient-descent.org][the matrix units]] and
+   [[file:packet-forcing.org][the definite comparison and odd line]].
+3. Use [[file:fermat-lift.org][the Hermitian frame]] and [[file:odd-contraction.org][contract the graph]].
+   The even row of [[file:filtered-check.org][the incidence calculation]] must annihilate
+   all vertical classes at the stated precision. Its scalar
+   is needed on every integral split translate.
+4. Use [[file:raised-support.org][the first page and the sole possible entry of inertia]].
+   Only the detected class must be Frobenius fixed. The
+   [[file:../C1566/example.org][field-of-definition objection]] concerns the general
+   appendix claim. Check descent on the actual fibres.
+5. For the fixed cost use [[file:fixed-inputs.org][the adjoint]] and [[file:uniform-traces.org][finite trace algebras]].
+   Then use [[file:direct-coordinate.org][the direct quotient]] on the even class.
+   The [[file:adjoint-check.org][universal ring]] is an alternative for the denominator.
+   Its older last step assumes stronger local information.
+   Do not assume that the determinant vanishes on all
+   moving branches or that the whole primary summand is fixed.
+6. Finish with [[file:open-complement.org][the finite local condition]], the local
+   pairings and global reciprocity. The [[file:replay.org][three twist values and derivative]] are independent checks. The direct proof
+   does not settle the imported comparison and classification
+   statements by itself.
+
+* Reference map
+:PROPERTIES:
+:ID: org:01a27567-e6a1-74f7-ab78-1df36db032e1
+:ADDED: [2026-12-14 Mon 09:34]
+:END:
+
+Earlier calculations can have stronger assumptions than the proof
+above. The [[file:one-factor-review.org][specialist questions]] identify the current interfaces.
+
+** Released argument, comparisons and supporting checks
+:PROPERTIES:
+:ID: org:01a27567-e6a1-74f7-ab78-1df29df5b738
+:ADDED: [2026-12-14 Mon 09:34]
+:END:
+
+- [[file:../C1562/review.org][the consolidated revision and outstanding specialist questions]] · [[file:reviews-2.org][the two routes]]
+- [[file:hypotheses.org][the scope audit]] · [[file:odd-contraction.org][the integral odd coordinate]] · [[file:fermat-lift.org][the fixed lift]] · [[file:one-factor-review.org][the specialist questions]]
+- [[file:period-crosscheck.org][the period check]] · [[file:yamana.org][the direct doubling integral]] · [[file:labels-audit.org][the labels]] · [[file:packet-crosscheck.org][the odd packet check]]
+- [[file:replay.org][numerical replay]] · [[file:class29-audit.org][class at 29]] · [[file:analytic-inputs.org][analytic inputs]]
+- [[file:saito-audit.org][supported specialization]] · [[file:period-sources.org][period sources]] · [[file:../C1562/index.org][conditional revision]]
+- [[file:two-routes.org][the two conditional deductions]] · [[file:transfer-89.org][the direct test at 89]] · [[file:../C1555/specialist.org][question at 89]]
+- [[file:finite-odd.org][moving the detecting line with only residual odd data]]
+- [[file:assembly.org][the assembled direct implication]] · [[file:direct-period.org][the period without global reversal]] · [[file:auxiliary.org][the auxiliary period audit]]
+- [[file:automorphic-inputs.org][classification, block twists and local compatibility]]
+- [[file:cold-assembly.org][the independent CLI review and response map]]
+
+** Local choices and private replacements
+:PROPERTIES:
+:ID: org:01a27567-e6a1-74f7-ab78-1df145975b94
+:ADDED: [2026-12-14 Mon 09:34]
+:END:
+
+- [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]] · [[file:cold-avoidance.org][Local referee and response]]
+- [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]] · [[file:../C1561/index.org][Standalone preprint plan]]
+- [[file:packet-forcing.org][Definite transfer and the middle line]] · [[file:split-orientation.org][Split sign correction]] · [[file:discriminant.org][Rank-six reconstruction]]
+- [[file:raised-support.org][Raised inertia and the torsion quotient]] · [[file:../C1566/example.org][Ground-field test]] · [[file:../C1565/assessment.org][Reconstruction scope]]
+- [[file:adjoint-check.org][Polarized tangent and split descent]] · [[file:even-stress.org][Fixed deformation and the transfer at 89]]
+- [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]
+- [[file:trace-action.org][Trace action and adjoint alternative]]
+- [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle]] · [[file:target-incidence.org][Single-character row]]
+
+** Earlier tests and alternatives
+:PROPERTIES:
+:ID: org:01a27567-e6a1-74f7-ab78-1df07ed97120
+:ADDED: [2026-12-14 Mon 09:34]
+:END:
+
+- [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
+- [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
+- [[file:levels.org][Levels]] · [[file:rescale.org][Rescaling]] · [[file:integral.org][Matrix units]] · [[file:defect.org][Torsion and ranks]]
+- [[file:odd-minimum.org][Minimal odd input and transport]] · [[file:adjunction.org][Dual period and regulator]]
+- [[file:coinvariants.org][Scalar boundary audit]] · [[file:review-passages.org][Two passages for directed review]]
+- [[file:coordinate.org][Global coordinate and geometric descent]] · [[file:strata.org][N1, N2 and tame inertia]]

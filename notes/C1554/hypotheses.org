@@ -14,7 +14,8 @@ rank-seven test applies only to the proposed argument.
 
 Concentrate on (D). For the current comparison use the
 [[file:split-orientation.org][split sign correction]], [[file:discriminant.org][rank-six reconstruction]] and
-[[file:packet-forcing.org][definite transfer and odd line]], then [[file:raised-support.org][the torsion quotient]]. The principal remaining
+[[file:packet-forcing.org][definite transfer and odd line]], then [[file:raised-support.org][weight support]] and the
+[[file:direct-coordinate.org][direct quotient at precision m]]. The principal remaining
 risks are the upstream classification chain, the analytic
 inputs to the period, and integral comparison and
 specialization on the raised even space. The
@@ -221,17 +222,16 @@ theorem in a preprint does not certify its proof.
     the rational projector itself is integral. The old
     special-level comparison and product monodromy calculation
     are unnecessary on this route.
-14. Retain the [[file:adjoint-check.org][polarized deformation argument]], including
-    Newton–Thorne 5.2 with its enormous-image test on the
-    *fixed* rank-six system, the integral specialization and
-    crystallinity requirements at 29, and the simultaneous
-    split lift of the even annihilator. This uses the adjoint
-    Selmer theorem for a different representation. No Selmer
-    vanishing for the symmetric fifth is being used. The
-    [[file:raised-support.org][revised global image construction]] requires neither flatness of
-    \(U\) nor extension of the test through a nonsaturated
-    submodule. Keep the fixed cost \(h_0\). Vanishing of the
-    [[file:even-defect.org][remaining specialization defect]] is an optional gain only.
+14. The [[file:fixed-inputs.org][fixed adjoint check]] verifies Newton–Thorne 5.2 using
+    the residual elliptic image. This uses no vanishing of
+    the symmetric-fifth Selmer group. Use [[file:uniform-traces.org][the finite trace proof]]
+    or the [[file:adjoint-check.org][polarized deformation proof]] for the uniform cost
+    \(h_0\). Both require integral specialization, the
+    crystalline interval at 29 and the same simultaneous
+    split operator. Then use the [[file:direct-coordinate.org][direct quotient at precision m]].
+    It requires neither flatness of \(U\) nor an extension of
+    the test through a nonsaturated submodule. The optional
+    [[file:even-defect.org][geometric refinement]] uses stronger hypotheses.
 15. For finiteness at 29 use the [[file:open-complement.org][open comparison]] or the
     existing rational projector. The former replaces the
     regulator comparison by de Rham cohomology of smooth opens.
@@ -249,10 +249,11 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Check LTXZZ C.2.4 on the actual raised special maximal
-   lattice, through the full local Galois comparison and
-   the integral tame arrow on each Hecke branch. Verify the
-   fixed-denominator argument on the resulting quotient.
+1. Check the even incidence row and the test on all split
+   translates of the integral contraction. In particular,
+   check its unit factors against the explicit correspondences
+   and the corrected local product. The weaker raised argument
+   does not require the local classification in C.2.4.
 2. Review the reduced list of classification and cohomology
    imports with the new sign convention. A specialist should
    see the [[file:one-factor-review.org][precise local questions]], the fixed-lift option and
