@@ -64,3 +64,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:levels.org][Deformation levels and the two freeness statements]].
 
 [[file:rescale.org][Simultaneous self-dual levels by scalar rescaling]].
+
+[[file:defect.org][The torsion identity and one-point rank comparison]].
