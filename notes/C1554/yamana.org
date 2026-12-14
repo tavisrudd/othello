@@ -1,0 +1,266 @@
+#+title: C1554 · Equal rank by the unnormalized doubling integral
+#+date: 2026-12-13
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d075270f3853
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+For the rank-six period in =papers/sym5-fano-selmer=, replace the
+comparison of completed doubling factors at
+=private/c1562-sym5-fano-selmer= revision =e7c922d86=, lines 75–141
+of =sections/06b-period.tex=. The replacement below uses the
+partial Euler product and the convergent Siegel–Weil identity.
+It avoids the ramified doubling L-factors, their comparison to
+base change, the local gcd theorem, and the global epsilon sign
+of the completed doubling function. It still imports the classical
+doubling unfolding, the spherical calculation, the decomposition
+of the degenerate principal series and the behavior of the
+Siegel Eisenstein series at zero.
+
+I obtained and read the relevant part of Yamana's original 2011
+Siegel–Weil paper, including its exact equal-rank statement. I
+could not obtain the 2014 Inventiones article on local factors.
+These are different sources. The 2014 article remains a secondary
+citation in [[file:period-sources.org][the earlier route]]. The new route has no use for the
+good-section theorem. It makes no claim to prove that theorem.
+
+* A direct test of the global integral
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d0746f99472f
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Let \(G=U(W)\), \(\dim W=6\), split skew-Hermitian. Write
+\(G^\square=U(W\oplus(-W))\) and P for the stabilizer of the
+diagonal isotropic plane. Use normalized Siegel induction
+\(I(s)=\operatorname{Ind}_P^{G^\square}|\det|^s\) and the trivial
+splitting characters. The Levi character including half modulus
+is \(|\det|^{s+3}\). The field and adelic absolute values here are
+those upstairs, including the product norm at split places.
+Let f be a factorizable cusp form in the specified σ₀ with lowest
+real vectors. For a standard factorizable section Φ use
+\[
+ \int_{[G]^2}
+      \overline{f(g_1)}f(g_2)
+      E((g_1,g_2),s,\Phi)\,dg_1\,dg_2.
+\]
+Brackets denote the rational quotient. Unfold at large real part,
+then continue. With inner products linear in the first variable,
+the first local coefficient is the conjugate of the one for f.
+The standard L-function is the base change of the conjugate input
+at the unramified places. Here the corresponding central value is
+nonzero under the initial assumption, also if the dual notation is
+reversed. For a large exceptional set S including all infinite places,
+the result up to a fixed nonzero scalar is
+\[
+  \frac{L^S(s+1/2,\Pi_0)}
+       {\prod_{i=1}^6 L^S(2s+i,\eta^{6-i})}
+    \ \prod_{v\in S} Z_v(s).
+\]
+In the numerator omit the places over S. This expression uses
+the unramified formula only. At zero the ratio is a unit, since
+the omitted GL factors are regular and nonzero by temperedness
+and the first global denominator is \(L(1,\eta)\) with η nontrivial.
+Meromorphic continuation, rather than convergence of the global
+Euler product at the center, is essential. For the integral on
+the left use ordinary meromorphic continuation of Eisenstein
+series in automorphic forms of moderate growth against rapidly
+decreasing cusp forms. GQT Proposition 6.1 gives regularity at zero.
+
+** Finite exceptional places
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d073367ffa72
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Take a sufficiently small compact open subgroup J fixing the unit
+vector and with \((J,1)\) in the compact subgroup for the section.
+The map \(g\mapsto P(g,1)\) identifies G with the open graph
+chart on the doubled isotropic Grassmannian, also for the split
+algebra. Trivialize there by these representatives and prescribe
+the indicator of J. Its compact open support in the chart is closed
+in the Grassmannian. Extension by zero at s=0 followed by the
+standard compact-picture extension has the same values on the
+chart for all s. Outside J the Iwasawa power multiplies zero.
+On J it is one. Thus \(Z_v(s)=\mathrm{vol}(J)\) for these choices.
+No convergence result for general ramified local sections enters.
+
+** Infinite places
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d0724476d21c
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Take the definite rank-six local target and its Fock vacuum φ.
+It belongs to the compact-target trivial isotypic part, giving
+σ₀ by compact Howe duality as checked in [[file:period-crosscheck.org][the period audit]].
+Take the doubled Schwartz function corresponding to
+\(\phi\otimes\bar\phi\) via GQT §11.3. It is the doubled vacuum
+up to scalar in compatible Fock models. The section at zero,
+evaluated at \((g,1)\), is the matrix coefficient of φ. Matched
+unit lowest vectors have identical coefficients by unitarity.
+The product with the conjugate coefficient in the integral is
+therefore a nonzero constant times a squared absolute value.
+A change of the doubled polarization can contribute a Weil
+constant, immaterial for nonvanishing. The sign of the input
+matters here.
+
+The squared coefficient is integrable by discrete series, as
+the center is compact. For positive real s approaching zero the
+standard extension multiplies by \(|\det a((g,1))|^s\), bounded
+independently for \(0\le s\le1\). Indeed the exterior norm of
+the image of the diagonal top wedge under \((g,1)^{-1}\) bounds
+the inverse determinant above and below up to fixed constants by
+Iwasawa decomposition. Projection to the second copy gives a
+fixed nonzero wedge, hence a positive lower bound on the norm.
+This bounds the determinant above. On any compact subset of
+\(\Re s>0\) the same domination proves holomorphy. Dominated
+convergence gives a nonzero limiting integral. Thus the global
+pairing at zero is nonzero. This argument needs no analytic
+continuation of an individual normalized archimedean zeta factor.
+
+* Why this detects a coherent definite space
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d071002058db
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Now decompose the section *at zero*. At a finite nonsplit place
+GQT §§5.3–5.5, Proposition 5.2(ii) gives the entire degenerate
+principal series as the sum of the Siegel–Weil images of the
+two local six-spaces. At a split place m=n is specifically
+excluded from the reducibility table in Proposition 5.1. The
+unique local map is nonzero by evaluation at the identity and
+hence onto. No decomposition at nonzero s is asserted. At almost
+all finite places the normalized spherical vector is the image
+of the unramified lattice function. Keep the definite real images
+fixed. This yields a finite sum indexed by collections of local
+spaces. Holomorphy of E makes evaluation at zero linear in the
+section at zero independently of the chosen extension.
+
+GQT §§6.3 and 6.5, Lemma 6.3(ii) and the functional equation
+annihilate every incoherent summand. Hence one coherent summand
+still pairs nontrivially. Its global target has definite signatures,
+so the quotient is compact. Apply the ordinary convergent
+Siegel–Weil theorem to that summand. Under the doubled Schwartz
+identification the functions are finite sums of products at
+finite places, with the vacuum pair at infinity. The theta kernel
+then factors on the two copies of G, by the rational partial Fourier
+transform and Poisson summation. Integrating in the displayed
+order gives a sum of Petersson pairings of ordinary lifts of f.
+The target is compact and the source cusp forms rapidly decreasing,
+justifying the interchange. At least one lift is nonzero.
+
+** Independent sign check for the incoherent term
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d0702fa9bff5
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+A reader concerned about the list of references to GQT Proposition
+6.2 can restrict the proof of Lemma 6.3(ii) to the present case.
+The global intertwiner at zero is a scalar on each constituent
+by multiplicity freeness. On a coherent constituent with fixed
+positive signatures the scalar is +1. Indeed the convergent
+Siegel–Weil formula gives a nonzero value of E for some data,
+using positive Gaussian and finite lattice indicators at the
+identity, and the functional equation then fixes the scalar.
+For an incoherent collection change the local space at one inert
+finite place. The determinant product condition makes the changed
+collection coherent. The normalized local intertwiner has opposite
+eigenvalues on the two local summands by GQT Lemma 5.4(ii).
+Factorization changes the global sign by exactly −1. This proves
+the required vanishing using only the relative local eigenvalues.
+No root-number normalization for σ₀ enters.
+
+** Equal-rank constants and scope
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d06fd7fd7706
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Yamana 2011 Case 2 has \(\rho=n\) in his dimension notation,
+\(m=n=6\), \(s_0=(m-n)/2=0\), \(\chi=1\) permitted since m
+is even, and right compact-finite standard sections of exponent
+\(s+\rho/2\). For anisotropic targets the quotient measure in
+§1.3 has volume one. Theorem 2.2(i) and Proposition 5.8(i) give
+\(E(0)=2I\). His proof cites Ichino 2004 Theorem 4.2 in the unitary
+case, whose totally real hypothesis holds. GQT Theorem 7.1 gives
+the same nonzero proportionality. Li's §2.3 uses Tamagawa measures.
+Only nonzero proportionality is needed. Match the moment-matrix
+convention with the chosen oscillator. An extra factor 1/2 in a
+Hermitian Gram form is a positive rational scaling and preserves
+the rank-six Hermitian isometry class, since \(2^6=N(2^3)\)
+and real signatures are unchanged. This scaling is relevant only
+to the comparison of conventions, never to a change of the
+prescribed odd extension line.
+
+* Access and source depth
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d06eca4e7724
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+Cache-first checks on December 13, 2026. All full-text accesses
+below were directed partial reads. SHA-256 values checked on the
+shared PDF files. No claim about priority or absence of literature.
+
+- [[https://doi.org/10.1112/S0010437X11005379][S. Yamana, On the Siegel–Weil formula: The case of singular forms]],
+  Compositio Math. 147 (2011), 1003–1021, publisher PDF added under
+  DOI =10.1112/S0010437X11005379=. Case 2, §§1–2 pp. 1005–08,
+  Proposition 5.8(i) and first paragraph of its proof, p. 1015.
+  Cached lines 161–246, 246–297, 296–354, 355–483, 615–657,
+  1053–1133. The underlying Ichino 2004 proof was not reread.
+  =59d5496453f28ebb6b4239bea445bd92b11cf02ec71c7b7afe624b0f49e017d4=
+- [[https://arxiv.org/abs/1207.4709v3][Gan–Qiu–Takeda v3]], cached lines 1896–2055, 2054–2079,
+  2085–2127, 2128–2159, 2170–2310, 2587–2607, 4393–4448,
+  4460–4542, 4565–4646. §§5–6 give the local decomposition,
+  the functional equation and the incoherent sign. Theorem 7.1
+  is the anisotropic formula. Use §§11.3 and 11.5–6 for the
+  doubling identification and the unnormalized unfolding only.
+  Their later second-term-range global formula is inapplicable.
+  =cde6b7ad22b974d4159f8cedd1e14a00bf4b05ec977ab750b54fdceb067adac5=
+- [[https://arxiv.org/abs/2402.12159v2][Li v2]], §§2.3–2.5, cached lines 247–309 and 305–462.
+  The doubled pairing and spherical formula are on p. 6.
+  =7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=
+- [[https://arxiv.org/abs/2008.06174v2][Ichino v2]], §7.1 Proposition 7.1 and Remark 7.2,
+  cached lines 2054–2119. For the vacuum see also the readings
+  of §4.1 and Lemma 7.10 in [[file:period-crosscheck.org][the preceding check]].
+  =73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e=
+- [[https://arxiv.org/abs/2006.06139v5][Li–Liu v5]], Remark 3.5 and proof of 3.6, real scalar
+  in the proof of 3.7, lines 1183–1246, 1274–1339. The phase
+  in that model is a warning against asserting literal positivity
+  independent of representative.
+  =b3705e15817c142a2319660f12b07bf3871e13389d6d5557397c776809cec289=
+- [[https://doi.org/10.1007/s00222-013-0476-x][S. Yamana, L-functions and theta correspondence for classical groups]]
+  (2014). DOI cache lookup missed. Crossref supplied Springer
+  endpoints. Both the full-text and extensionless PDF endpoints
+  returned a subscription preview. OpenAlex and Semantic Scholar
+  reported no open PDF. Searches by title, author, good sections,
+  errata, local factor comparison, unitary equal rank and later
+  theta nonvanishing yielded no accessible original or correction
+  resolving that question in this bounded pass. I did not rely
+  on snippets, talks, or local results for different groups.
+
+* ej + tt and Mystery ledger
+:PROPERTIES:
+:ID: org:01a27332-4450-7612-9350-d06d0c6d8b77
+:ADDED: [2026-12-13 Sun 23:16]
+:END:
+
+- Settled. The defect in a direct comparison of completed central
+  orders can only come from the omitted places. The unnormalized
+  graph tests replace every missing finite factor with a volume.
+- Settled. No need to predict the local theta targets at all bad
+  places before proving coherence. Decompose the special value of
+  the single global section after testing its pairing.
+- Settled. Real nonvanishing only needs a one-sided limit of an
+  integrable squared coefficient. A possible Weil phase cannot
+  affect the conclusion.
+- Open for the alternative route only. The original 2014
+  good-section result remains unchecked. The proposed argument
+  imports the separate Siegel–Weil, spherical and Eisenstein
+  assertions above. A directed reader should check the doubled
+  convention and global unfolding in the assembled revision.

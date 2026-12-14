@@ -1,0 +1,407 @@
+#+title: sym5-fano-selmer · directed check of the two packet uses · 2026-12-13
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b1b5411fae8
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+Private branch =private/c1562-sym5-fano-selmer=, commit
+=e7c922d86623d41f2c0209a6dd8889990112a0b8=. P below denotes
+=papers/sym5-fano-selmer/sections/06b-packets.tex=, read in full,
+SHA-256 =95cceabc6a278ed3dde55fe8b9e35bde9cac4f762e61b452d7f85befed0d4f65=.
+Read with the local construction in =06b-period.tex=, comparison
+in =06c-odd.tex= and the use in =06c-coordinate.tex=, especially
+79–125. This is a directed check, independent of the numerical
+calculations. No computation, new prime choice or release assessment.
+
+I find no contradiction in the two spectral deductions under the
+stated comparison inputs. The most useful changes are to remove
+the separate Galois realization for non-conjugate-self-dual twists
+(P:202–214), supply the precise semisimple induction theorem
+(P:244–267), and use cyclic wild inertia directly (P:399–405).
+The full Archimedean packet formula and the global classification,
+cohomological comparisons, period construction, integral transport
+and arithmetic conclusion remain separate issues.
+
+* What the odd assertion requires
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b1a6f56335b
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+** Before projecting
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b1931008798
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+For both special levels we need integral concentration and freeness,
+then local compatibility of the generic transfer with the unramified
+principal series support of the contributing representation. We need
+the congruence of the transfer's full seven-root polynomial with the
+target mod 29 at the moving place. No comparison between its Galois
+system and its cohomological multiplicity space enters that argument.
+
+Use weak classification at almost all places first. At completely split
+test primes P≡1 mod 29 a longer Arthur string gives coinciding reduced
+positions, since the ratio is P or its inverse. The full monic polynomial
+has integral coefficients and unit constant term, so all roots are units.
+The prime can be chosen off each contributor's exceptional set. Then
+use the generic formula and local labels at the places of interest.
+Chen–Zou 2.1 alone would not give these. The Yang–Zhu genericity test
+uses distinct positions in each of the two split factors. Primes with
+cyclotomic residue one and distinct roots suffice for both purposes.
+The additional even numerical test at 23 is dispensable here.
+
+** After projecting
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b18cc8ed020
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+On the actual image \(B_*=u_1B\), work one occurring finite part at
+a time over an algebraic closure of the coefficient field. In weight
+zero put \(D=1\oplus R\) with \(R\) the fixed six-block. It suffices
+to know the following about its multiplicity space \(U\).
+
+1. The spectrum of \(U(g)\) lies in that of \(D(g)\) for all \(g\).
+   A relation on characteristic polynomials with multiplicities is
+   unnecessary. The assertion with the dual six-block throughout
+   works equally well for this odd argument.
+2. \(\dim U\le6\), and the trivial representation occurs at most
+   once in \(U^{ss}\). For the latter it suffices that Hodge–Tate
+   weight zero occur at most once, by exactness. There is no need
+   to identify which of the six Hodge lines carries a given root.
+3. In the local image at \(q_1\) we have \(R(h)=\zeta I\) with
+   \(\zeta\) of order seven and the cyclic wild test below. At the
+   moving place every root of \(R\) reduces outside the prime field.
+   The second place \(q_2\) over 13 supplies the other factor for
+   simultaneous split tests. It need not provide a second projector.
+
+Atobe A.4 assigns character values on the coordinates of a regular
+real parameter. Moving the unique negative coordinate changes exactly
+the two affected signs. A common change of normalization cancels.
+With Chen–Zou 2.6 the global singleton generator at slot four therefore
+distinguishes one label from the other six, for a fixed finite part
+and the fixed compact label. This gives the dimension bound and the
+simple Hodge degrees used in P. For a simple rank-six parameter the
+global generator sees the constant product of all six signs.
+KMSW 1.6.1(5) takes a union over real inner twists. One must impose
+the signature before counting labels. No opposite finite partner
+is needed. These uses retain the normalized packet inputs.
+
+** Direct wild test and actual extensions
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b174a8d07de
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+Let \(H\) be the joint Zariski closure on \(U^{ss}\oplus D\).
+It is reductive. Every element of the kernel of projection to \(D\)
+acts unipotently by spectral containment, which extends by divisibility
+of the characteristic polynomial by a sufficiently high power in
+the direction \(\det(X-U)\mid\det(X-D)^{\dim U}\).
+Thus this normal kernel is trivial, also in the disconnected case
+since a finite unipotent group in characteristic zero is trivial.
+In particular \(h\) acts centrally on \(U^{ss}\).
+On its fixed part an eigenvalue \(b\ne1\) of \(g\) would put
+all seven \(b\zeta^{-j}\) in the six roots of \(R(g)\) by testing
+\(gh^j\). Therefore the fixed part is trivial. On the other part
+choose \(j\) with \(b\zeta^j\ne1\). Then \(b\) must occur on \(R(g)\).
+
+In =06b-period.tex= the sixth roots of unity reduce into \(\F_{13}\)
+itself. Write \(\epsilon\) for a primitive sixth root in that field.
+For \(1+ux\) the six exponents of the inducing character are
+\[
+ \operatorname{Tr}(\epsilon^j\bar x)
+     =\epsilon^j\operatorname{Tr}(\bar x),\qquad 0\le j<6.
+\]
+The trace is onto and wild inertia surjects onto the first unit
+quotient. The tame twist, the change of normalization and any Tate
+twist are trivial on this wild group. Thus its image on \(R\) is
+cyclic of order 13. The conjugate or dual convention merely permutes
+the nonzero exponents. The same reasoning works on reduction since
+29 is prime to 13. A single wild generator now determines every
+character on the nonfixed part by spectral containment for that
+generator, since the action already factors through this cyclic image.
+Tame conjugation cycles the six possibilities. This removes the
+proper-kernel covering argument in P.
+
+A nonzero such part takes all six dimensions and is irreducible,
+since every stable subspace is a sum of the distinct character lines.
+Otherwise the trivial part has dimension at most one. Consequently
+no extension question survives on \(U\), and the polynomial
+\(\frac17\sum_{j=0}^6 h^j\) splits the full rational sum before
+restriction to the free image lattice. The polynomial preserves
+that lattice, so the identities descend integrally. This gives
+a global trivial summand, possibly zero, and the required residual
+exclusion on its complement. A local Frobenius eigenspace alone
+would not produce the global coordinate in =06c-coordinate.tex=.
+Dropping the dimension bound without another input would allow
+a mixed extension on seven dimensions. Containment does not
+control extensions.
+
+* A uniform conjugate-self-dual realization
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b16b38c664c
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+P:202–214 uses Varma's general algebraic realization. The displayed
+half shift \((b-N)/2\) there is consistent with the further
+\((1-b)/2\). One can instead use just the same realization theorem
+as for the even system and the splitting character already chosen
+in =06b-period.tex=.
+
+For a cuspidal block \(\Pi_b\) of any generic rank \(N\) parameter
+put \(d=N-b\) locally in this paragraph. In the angular exponents
+of P:189–201 the entries are distinct and congruent to \(N-1\)
+modulo two. The character \(\mu\) has infinite components
+\(z/|z|\) or its inverse and \(\mu^c=\mu^{-1}\). Hence
+\(\Xi=\Pi_b\otimes\mu^d\) is cuspidal, conjugate self-dual,
+and its exponents are distinct of parity \(b-1\). This verifies
+regular algebraicity in LTXZZ deformation Definition 2.3.2.
+Apply Proposition 2.3.3 to \(\Xi\). Tensor its Galois system by
+the class field character attached to
+\[
+             \left(\mu^{-1}|\cdot|_F^{-1/2}\right)^d .
+\]
+This is algebraic, since the complex absolute value in the norm
+is squared and the infinite components become \(z^{-d}\) or
+\(\bar z^{-d}\). Away from 29, in the geometric reciprocity
+convention, the normalized local product has twist
+\[
+  \mu^d|\cdot|^{(1-b)/2}\,\mu^{-d}|\cdot|^{-d/2}
+                 =|\cdot|^{(1-N)/2}.
+\]
+All factors here are on determinants. The finite ramification of
+\(\mu\) cancels as well. This applies before deducing the possible
+residual block sizes, includes \(b=1\), and gives even full
+Frobenius-semisimplified Weil–Deligne compatibility away from 29.
+It does not require a Galois character for a bare half Tate twist.
+Keep the angular exponent calculation before applying this argument.
+The narrower relevant cuspidal hypothesis of LTXZZ rank-zero 1.1.3
+would not suffice for a nonconsecutive block.
+
+* Iwahori compatibility on the actual odd levels
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b157ffec5a5
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+At the inert moving place the odd unitary group is quasi-split and
+unramified. Both special maximals contain Iwahori subgroups. Here
+is a reduction to ordinary Iwahori–Hecke facts followed by a precise
+induction theorem. Arguments in this paragraph take place in
+characteristic zero.
+
+For an Iwahori \(I\) adapted to a Borel \(TN\), write \(U=I\cap N\).
+Choose a strictly contracting torus translation \(a\) with
+\(N=\bigcup_{j\ge0}a^{-j}Ua^j\). If an \(I\)-fixed vector \(x\)
+dies in the Jacquet module, averaging over some \(a^{-j}Ua^j\)
+kills it. Translating by \(a^j\) gives, up to a nonzero scalar,
+\[
+             \sum_{u\in U/a^jUa^{-j}} u a^j x=0 .
+\]
+By the Iwahori decomposition this is the double coset of \(a^j\)
+on \(x\). It is invertible by the affine Hecke quadratic relations
+and reduced products, including length-zero units. Hence \(x=0\).
+The normalized Jacquet module of a contributor thus has nonzero
+\(T^0\)-invariants. Since the torus is commutative, compact averaging
+and finite length give an unramified character quotient. Normalized
+reciprocity embeds the contributor in its principal series.
+
+Dat–Helm–Kurinczuk–Moss Proposition 7.9 applies to each irreducible
+subquotient. Their §6.7 semisimplification forgets the nilpotent
+and keeps the entire Weil representation, with the absolute-value
+shifts from the Deligne group. The Levi here is three copies of
+the multiplicative group upstairs and the compact norm-one torus.
+The latter character is trivial by unramifiedness. Restricting
+the Levi parameter upstairs gives the three unramified characters,
+their conjugate inverses and the singleton one. Thus the Satake
+multiset in P:244–267 is justified. The proposition applies also
+to the rank-six quasi-split group without the singleton. The
+statement used is in characteristic zero and requires no banality
+of 29.
+
+The Frobenius polynomial on the full Weil space survives the
+unipotent correction by the filtration by kernels of powers of
+monodromy. With the Galois normalization above the odd Tate twist
+by three cancels the \(p^{-6}\) at an inert place. The target
+residual exclusions therefore imply both special-level exclusions
+in =06c-odd.tex=. Compact invariants are exact rationally and each
+of the two principal-series spaces is a line. LTXZZ B.4.3(1)
+makes the composite a unit. Its nonzero action on the constituent
+with the hyperspecial line forces that same constituent to have
+the other line. This is the rank-equality step, needed before
+passing from the integral split injection to an isomorphism.
+No mod-29 exactness of the compact functor or Satake calculation
+on the kernel of monodromy is involved.
+
+* Rank six, Frobenius and sign
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b149671ddcc
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+P:12–76 passes with the indicated simple Hodge degrees. The
+cocharacter of the tensor grading does preserve the Chevalley
+line: one may work over a finite coefficient extension since
+the joint closure is obtained by base change and the tensor
+construction and line use finitely many algebraic coordinates.
+Exactness for Hodge–Tate representations at the chosen embedding
+puts the grading torus in the projected group. Only a positive
+multiple has to lift. On a maximal torus each of the six distinct
+weights of \(W\) then agrees with some weight of \(D\), since
+a finite collection of proper closed subsets cannot cover a
+torus. This forces multiplicity one and equal restrictions to
+the connected group. On the kernel of the permutation action
+the residual image still contains \(\Sym^5\SL_2(\F_{29})\)
+by generation by elements of order 29 and index dividing \(6!\).
+Reduction of any proper stable subspace after intersection with
+a lattice would contradict absolute irreducibility. Thus the
+connected restriction is irreducible. On a component representative
+normalizing a Borel and its torus the highest line is preserved,
+since the positive system and the irreducible module are preserved.
+The unique grading maximum excludes every cycle except that
+singleton in the spectral identity on the torus translate. This
+kills the possible scalar character component by component. No
+connectedness assumption on the original Galois closure is needed.
+
+For P:269–332, Daniels–van Hoften–Kim–Zhang II 5.5.10 gives
+subquotient containment, not the multiplicity-free conclusion
+of their Corollary 6.1.2. Their 5.5.9 includes the local \(d/2\)
+twist, \(d=N-1\). Use acceptable level, constant coefficients
+and connected center. Precomposition by the center on compact
+induction acts by its natural scalar on the target by naturality.
+For the two split factors Fargues–Scholze I.9.6(vi,viii,ix) gives
+the ordinary semisimple parameters. I Proposition 9.1 describes
+the geometric Satake representation used in II 5.5.1. Though
+I §9 starts with a Hodge-type datum, the statement about this
+representation is a Satake calculation. It is used via the same
+construction in II for abelian type. In particular there is no
+additional Weil scalar at the split place. The shared square root
+is essential: changing it changes every normalized root by
+\((-1)^{N-1}\) from the half modulus and the local half twist
+by the same sign.
+
+A shorter alternative to comparing many twists in P:299–315
+uses the determinant datum on its own. The rank-one Hodge
+cocharacter is the determinant of the rank-\(N\) cocharacter.
+On the dual determinant torus the representation of highest
+weight \(\mu_G\) acts by the scalar of weight
+\(\det\circ\mu_G\), because all weights differ by roots.
+The Weil action at a split place is trivial for both Satake
+representations. Apply II 5.5.10 directly to the rank-one
+torus and a finite order character unramified at the test place.
+The datum is of CM type, the center connected and the dimension
+zero. Rank-one reciprocity in LTXZZ 3.2.11 fixes the conjugate
+orientation. A single such character with value of order greater
+than two on the chosen split uniformizer distinguishes the signs.
+For example exclude a global witness to the square lying in the
+level times rational points by taking a deep congruence elsewhere.
+The possible witnesses have fixed opposite valuations at the
+split pair and differ by finitely many norm-one units. No witness
+is one. A character of the resulting finite torus quotient detects
+the nontrivial square. Thus the sign can be checked without
+multiplying higher-rank cohomology by character functions.
+The existing powers argument also works with its stated level
+changes. The resulting roots are \(P^{d/2}\alpha^{-1}\)
+geometrically and \(P^{-d/2}\alpha\) arithmetically. At an inert
+place use \(P=p^2\) upstairs, giving \(p\alpha\) and \(\alpha\)
+after the twist in ranks six and seven. No pointwise choice
+between two orientations in a density argument is justified.
+
+* Sources and scope
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b1328e9596e
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+Zero complete external reads. All items here are partial readings,
+with line numbers referring to the shared cache extracts and
+SHA-256 to the PDF bytes, checked on disk. The new primary input
+is [[https://arxiv.org/abs/2406.09283v2][Dat–Helm–Kurinczuk–Moss v2]]. The others were reused. No
+claim about the corresponding journal versions.
+
+- Dat, Helm, Kurinczuk and Moss, Local Langlands in families:
+  the banal case, 2406.09283v2. §6.7 including Conjecture 6.13
+  (1912–1953), Definition 7.1 and §§7.2–7.3 (2195–2233),
+  unitary scope in the Plancherel argument (2399–2419), §7.6
+  Proposition 7.9 statement and proof (2485–2558). The proof
+  uses Plancherel multiplicativity, gamma factors and a semisimple
+  converse theorem. Its LLC and intertwining imports remain.
+  =da2fd7835759f30b3fa0cbbbba27358170f9bd917ded7d695d0491ec00a65379=
+- Chen–Zou 2103.07956v3, Theorem 2.1, §2.3 and Theorem 2.6,
+  Remark 6.1 (433–468, 542–595, 1632–1648), statement depth.
+  =e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5=
+- KMSW 1409.3731v3, scope preceding Theorem 1.6.1 and
+  clauses (5)–(6), 5450–5457,5492–5509. Generic case only.
+  =a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc=
+- Atobe 1610.07794v1, real character formulas and Theorem A.4,
+  4870–4934, including the two Whittaker reference conventions.
+  =09bb653c235e1cb3824ec6cea116e716b1e91c7227bcf21d03156dd8667d09a9=
+- LTXZZ deformation 2108.06998v1, Definition 2.3.2 and
+  Proposition 2.3.3, 394–428, assumptions and statement.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- Varma 1411.2520v1, introduction and Theorem (1ss), 19–48.
+  The original route uses the semisimplified Weil assertion.
+  =24076dfcc6ca9b9e3168efb0150e75d5200f66e64085625b3e52895cfd1e56ef=
+- LTXZZ rank-zero 1912.11942v3, Definition 1.1.3, §3.2
+  datum, Proposition 3.2.4, Hypothesis 3.2.10, Proposition
+  3.2.11 rank one and footnote 10 (201–214,1783–1815,1834–1856,
+  1913–1937,1979–1981), proof of Lemma 8.1.7 (15704–15857),
+  B.4.3(1) and start of C.1 (19609–19625,20356–20426).
+  The dependence of 3.2.11 on a future work in higher rank
+  is bypassed by using only its rank-one case.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+- Yang–Zhu 2505.04329v2, Example 1.3, Conjecture 1.4 and
+  Theorem 1.5, 91–112,133–142. Statement and genericity test.
+  =16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea=
+- Daniels–van Hoften–Kim–Zhang II 2603.24921v1, §§1.7,4.2.2,
+  5.3.3–4,5.5.1,5.5.7–10 and opening of 6.1.2 proof,
+  631–663,2298–2320,3648–3661,4023–4055,4130–4184,4444–4486.
+  =e0d858bff8aaabdc42ce1124dac841e92362612a5d22a10230a9af4c8411985d=
+- Same authors I 2408.01348v3, conventions 630–654,
+  §9.1 and Proposition 9.1, 6902–6940, statement depth.
+  =f9ddf51687e618ad9ce00f9e170cda8b4a301e0751e135afbbe339205bd3e84a=
+- Fargues–Scholze 2102.13459v4, Theorem I.9.6, 1956–1978,
+  statement including compatibility with products and induction.
+  =1f8040751d3424f59ae56651d990d7b2d5030e6b7cae58bc2fc683358dfc2027=
+- [[https://people.math.harvard.edu/~kisin/dvifiles/lr.pdf#page=18][Kisin author copy]], §1.3.1, printed p.18, browser text
+  only. Cache query by 10.1090/jams/867 missed and direct PDF
+  retrieval returned 403. No local bytes or hash. The extract
+  did not show the first map's formula clearly enough to use
+  it to decide the sign. The determinant comparison above
+  uses functoriality and the rank-one canonical model instead.
+- Search leads on Iwahori vectors, including Borel's 1976 paper
+  (10.1007/BF01390139), were metadata/snippet only. No theorem
+  from an inaccessible paper was used. The elementary Jacquet
+  proof assumes the Iwahori decomposition, affine Hecke relations,
+  finite length of the Jacquet module and Frobenius reciprocity.
+  Other standard background retained includes class field theory
+  for algebraic characters, the Hodge–Tate tensor grading and
+  reductive-group representation theory.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2732f-5d97-72f8-ae9a-7b1231084f21
+:ADDED: [2026-12-13 Sun 23:13]
+:END:
+
+- Settled. Wild inertia appears to require separating characters
+  on a higher-rank vector space. The trace and all its sixth-root
+  multiples have the very same kernel at 13.
+- Settled. The half-power normalization can be realized with one
+  available conjugate-self-dual character and an algebraic Hecke
+  twist. The broader non-self-dual realization is dispensable.
+- Settled under stated inputs. The induction theorem identifies
+  the semisimple support before taking any kernel of monodromy.
+  The comparison at the moving place still needs the actual
+  local and global packet match. The determinant torus checks the
+  orientation independently of multiplicity in higher rank.
+- Open boundary. These reductions do not prove the upstream
+  classification, theta inputs, geometric Satake comparison,
+  integral nearby-cycle identities or global reciprocity. No
+  additional unexplained packet incompatibility found on this pass.
