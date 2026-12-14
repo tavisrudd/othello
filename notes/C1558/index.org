@@ -1,0 +1,40 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1558
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested upstream-contact cards. C1554 isolated referee check and ANT 10 (2016), pp. 1778–1779, show different geometric degrees in the statement and proof.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a272ec-8352-7055-9ca7-91f7ef3641e9
+:ADDED: [2026-12-13 Sun 22:00]
+:END:
+#+title: C1558 — Contact Wiesława Nizioł about the geometric degree in Theorem 5.9
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a272ec-8352-7055-9ca7-91f67a31d13d
+:ADDED: [2026-12-13 Sun 22:00]
+:END:
+
+From [[file:../C1554/review-passages.org][C1554, regulator passage]] for sym5-fano-selmer.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a272ec-8352-7055-9ca7-91f5ee655a88
+:ADDED: [2026-12-13 Sun 22:00]
+:END:
+
+Private correspondence in notes/C1558. Tavis owns sending.
+
+* TODO Contact Wiesława Nizioł about the geometric degree in Theorem 5.9
+:PROPERTIES:
+:ID: org:01a272ec-8352-7055-9ca7-91f466e5cfe0
+:ADDED: [2026-12-13 Sun 22:00]
+:END:
+
+Check for author corrections before sending [[file:contact.org][the question and version checks]].
+Record any response and consequences for C1554. No message sent.

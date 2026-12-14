@@ -1,0 +1,45 @@
+#+title: Geometric degree in Theorem 5.9 · private draft, unsent
+#+date: 2026-12-13
+
+* Draft
+:PROPERTIES:
+:ID: org:01a272ec-fe7a-7028-adca-c86f92ce5be9
+:ADDED: [2026-12-13 Sun 22:01]
+:END:
+
+Dear Professor Nizioł,
+
+In your paper with Jan Nekovář on syntomic cohomology and
+p-adic regulators, should both occurrences of geometric
+H^{i+1} in the statement of Theorem 5.9 read H^i?
+
+I’m using the case r=6, i=11. The definition at the end of
+p. 1778 takes the étale regulator from K₀(X)₀ to H¹ of
+geometric H¹¹(6). The final diagram on p. 1779 and Remark
+5.10 also seem to give that degree. The statement on p. 1779
+would give geometric H¹²(6).
+
+Is the first reading correct, and is there a preferred reference
+for the indexing?
+
+Thank you for your help.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a272ec-fe7a-7028-adca-c86e3a7eab38
+:ADDED: [2026-12-13 Sun 22:01]
+:END:
+
+Zero full reads. Both PDFs checked in part. The total degree
+of the class before the Hochschild–Serre edge remains i+1.
+Only its geometric target after that edge is at issue. This is
+an indexing discrepancy, with the proof giving the degree used
+in [[file:../C1554/review-passages.org][the regulator passage]]. No claim about errata coverage.
+
+- partial · [[https://doi.org/10.2140/ant.2016.10.1695][Algebra & Number Theory 10 (2016)]], cache
+  10.2140/ant.2016.10.1695, pp. 1778–79, definition,
+  Theorem 5.9, final diagram and Remark 5.10. SHA-256
+  =f14f7b7f929c7d79d299b215bcbccfbe4a5b1fdfae61dd8587f3aefbdcf6415b=.
+- partial · [[https://arxiv.org/pdf/1309.7620v5][arXiv:1309.7620v5]], same passages on
+  p. 59, cache arXiv:1309.7620. SHA-256
+  =97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0=.

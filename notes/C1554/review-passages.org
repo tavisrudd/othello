@@ -130,8 +130,12 @@ rationally combined cycle with zero geometric cohomology
 class. No idempotence on Chow groups or injectivity of a
 cycle class map is required. Functoriality of the edge map
 recovers the original localized rational class. Apply
-Nekovář–Nizioł §5B, proof of Theorem 5.9 and Remark 5.10,
-with $r=6,i=11$. In $K_0$ use the structure sheaves of
+Nekovář–Nizioł, final proof diagram of Theorem 5.9 and
+Remark 5.10 with $r=6,i=11$ (published pp. 1778–79,
+arXiv v5 §5.2 p. 59). The total degree is twelve and
+the geometric degree after the edge is eleven. The theorem
+display repeats the total degree in the geometric slot.
+See [[file:../C1558/contact.org][C1558, both versions]]. In $K_0$ use the structure sheaves of
 the codimension-six cycles. The leading Chern character
 is the cycle class, and the sixth Chern class differs by
 $-5!$. The rational extension is de Rham, as is its
