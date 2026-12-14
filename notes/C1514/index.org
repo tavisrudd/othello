@@ -58,6 +58,7 @@ Which minimum-cost family still spans after losing a whole purchased subspace?
 [[file:algorithm.org][Optimizer audit]] · [[file:equality.org][Equality cases]] · [[file:visual.org][Plate checks]] · [[file:controls.org][Rack swap and direct controls for Opus]].
 [[file:binary.org][Post-export binary theorem]] · [[file:binary.org::*Opus handoff · What changes in the search][Opus controls and caps]].
 [[file:frontier.org][Boundary algorithm and demo]] · [[file:coordinates.org][Preprocessing]] · [[file:stability.org][Periodic thresholds]] · [[file:tiles.org][Constructions]].
+[[file:../C1550/ledger.org][C1550 · Priority and proposed split]] · [[file:../C1550/extension.org][Safe blocks and disjoint failures]].
 Opus owns implementation and timings. Tavis owns release.
 
 [[file:../C1480/algorithm-work.org][Algorithm, paper and demo review]] · Charge shared purchases once and include the optimizer cost. Compare the rank witness with exhaustive search on small inputs.

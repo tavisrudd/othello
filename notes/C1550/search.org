@@ -91,3 +91,26 @@ The quoted fault-tolerant matroid bases query returned HTTP 403.
 No forward-citation enumeration or absence conclusion from
 citation graphs. No claim of exhaustive coverage of unindexed
 literature. See [[file:geometry.org][source-specific access and versions]].
+
+* Additional targeted pass
+:PROPERTIES:
+:ID: org:01a271e0-cf43-732a-b9ec-e97614abc5d8
+:ADDED: [2026-12-13 Sun 17:08]
+:END:
+
+Same service and settings. Twenty-six more heading and URL
+entries, including the snippets for period3 entries 1 and 3.
+Select exact periodic defect, paired line partition or a direct
+proof of the binary gap via complementary matroids. The aes
+query returned an explicit empty search response. The follow-up
+resolved the author preprint. No negative drawn from the empty
+query. Unrelated word-sequence exponents and index pages are
+unhelpful for periodicity.
+
+- period1 (5) · "eventually periodic" "critical exponent" matroid finite projective geometry blocking set critical number minimum size
+- period2 (5) · "eventual periodicity" minimum "subspace partitions" finite vector space q covering designs excess divisibility
+- period3 (3) · "critical number" "blocking sets" minimum size matroid "rank" extremal binary matroids codimension subspaces blocking
+- period4 (5) · "partition" finite projective space "pairs of lines" intersecting line pairs binary PG(n,2) paired lines point decomposition
+- aes (0) · site:arxiv.org "A geometric version" Geelen "Govaerts" critical number AES 11
+- aes2 (4) · site:arxiv.org "Govaerts" "critical number" Geelen Nelson binary matroids andrasfai
+- aes3 (4) · "Geometric" "Geelen" "Govaerts" error correction proof critical number 11 binary theorem 3.2

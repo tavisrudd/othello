@@ -1,0 +1,250 @@
+#+title: C1550 · Claim, proof and priority decisions for surviving-block-loss
+#+date: 2026-12-13
+
+Two full texts, the G8 preprint and incomplete G3 draft. No complete read of
+a journal version. Eleven distinct primary PDFs partially read
+(four [[file:algorithms.org][algorithm sources]], four [[file:designs.org][design sources]], two [[file:geometry.org][geometry sources]]
+and the oracle preprint below). An additional indexed
+excerpt and the weaker forms of access are identified in those
+reports. The repeated weighted preprint in [[file:extension.org][the extension]] counts
+once. No unrestricted priority claim. This ledger owns the
+provisional verdicts for the private follow-up to [[file:../C1514/index.org][C1514]].
+
+Recommendation · Separate the optimization result and the extremal
+result. Lead with the algorithm. Its proof can be made independent
+of the extremal article. The two new scopes require author approval
+and new editorial review. The local release remains unchanged.
+
+* Claim ledger
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e0c2abbeac2
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+These rows are my inferences. Use the named source records for
+versions, page ranges and limitations. A surviving claim means
+the comparisons below did not establish that exact conclusion.
+It never means first, best possible, or independently published.
+
+** A1 · The optimization problem and parameter dependence
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e0b75a04685
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Established · Weighted fault-tolerant spanning with safe
+  elements already has rank-and-failure algorithms. See
+  [[file:algorithms.org][the weighted comparison]] and the additional source checks in
+  [[file:extension.org][the safe extension]]. The general weighted and scenario questions
+  in the earlier oracle article cannot be presented as untouched.
+- Surviving target · Deterministic minimum price under one
+  vulnerable purchase loss at fixed finite field, bounded vulnerable
+  dimension and rank factor $2^{O(r\log(r+1))}$. The shared
+  singleton domain now includes arbitrary safe elements by the
+  proof in extension.org. The cited fixed-field Corollary 1 gives
+  $2^{O(r^2)}$ at one failure. Compare displayed upper bounds
+  only. The other work treats multiple failures and broader fields.
+- Scope · The bounded-rank disjoint scenario menu has one price per
+  chosen row and arbitrarily many groups. The shared price version
+  has one price for the whole offer. Do not conflate them. No
+  result for arbitrary overlapping scenarios. No arbitrary-field
+  improvement. The unmodified release contains the all-vulnerable
+  version only. Evidence level for a global first claim is insufficient.
+
+** A2 · Boundary algorithm
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e0a8d7afebb
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Established · [[file:algorithms.org][Endpoint normal form, signatures and weighted
+  representative families]] each have direct sources. The enhanced
+  tree argument there already permits a generic weighted sweep
+  for bounded field, boundary and block size on a supplied tree.
+  The reduction is ours. It is not a weighted theorem quoted from
+  the logic paper. Retire mere fixed-width tractability, local span
+  coordinates and the isolated exterior step as candidate headlines.
+- Surviving target · The simultaneous subspace $U$ witnessing
+  redundancy, deterministic rank update $A$ and price-preserving
+  compression of $A/U$ inside $F/U$, with the explicit label
+  bound $\sum_{u\le\min(d,k)}{d\brack u}_q2^{d-u}$. See
+  [[file:../C1514/frontier.org][proof, tree and comparator]] and [[file:../C1514/coordinates.org][setup]]. Retain operation
+  counts, including preprocessing and separated price arithmetic.
+  We did not establish a matching lower bound or a separation
+  from every possible formulation. The $2^{64}$ versus eleven
+  example is an internal algorithm comparison with a simpler
+  direct optimum. It says nothing about a competitor's runtime.
+
+** G1 · Critical dimension and near-extremal structure
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e0960c99ce8
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Established · [[file:geometry.org][G1–G7 and the translation]] identify the dimension
+  with the critical exponent of the union of projective points.
+  The large gap for nontrivial point blocking sets is already
+  available and stronger than the self-contained gap needed here.
+  Retire a new point invariant and point-only stability as headlines.
+- Surviving target · The original cost includes overlaps and
+  charges dimensions. Use the forest to fund a small codimension,
+  the classical gap to obtain a covered space, and the matching
+  to repair lost intersections within the excess budget. Use
+  the sharper boxed test in geometry.org with the precise
+  hypotheses of G2 and direct G8 check, retaining the self-contained proof as fallback.
+  The primary classification proofs have access gaps. Do not
+  imply they were independently checked. The end result is
+  [[file:../C1514/stability.org][an exact transfer to minimum shared-cover cost]] at large width.
+
+** G2 · Designs and eventual period
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e085ed14d9e
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Established · [[file:designs.org][The shift prescription]] is already a theorem and
+  successive use is already demonstrated. The multiplicative
+  action also has precedents. The extension to an arbitrary fixed
+  projective point pattern in that report shows why the pair case
+  should be presented as an application. The ordinary subspace
+  design theorem checked there does not directly yield the paired
+  partition. No priority claim for the general pattern deduction.
+- Surviving target · At fixed $q,b\ge2$, set $m=2N_b-1$ and
+  $\rho=2b/m$. For the minimum rank of a minimal robust list
+  requiring width at least $t$, the correction to $\rho N_t-t$
+  eventually repeats with least period $\operatorname{ord}_{m(q-1)}q$.
+  The same conclusion holds for a bad order and forcing all
+  orders. Sharp cost, its equality characterization, [[file:../C1514/tiles.org][the lift]],
+  and G1 above are all needed. A partition alone does not give
+  the nonzero residue classes. Keep the unknown onset and offsets
+  explicit. Include [[file:../C1514/binary.org][the exact binary two-dimensional case]]
+  as a worked classification, with the rank-four order exception.
+  This audit found no direct implication of the entire rank law
+  in the consulted passages. Only a short supplemental screen of
+  all binary classifications or eventual periodicity literature.
+
+* Bounded extraction and editorial order
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e077d394610
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+The two principal targets survive provisionally. One bounded
+pass on three displaced component claims used the primary
+passages in the linked reports, the additional conclusion
+passages below and targeted related-work queries. No assertion
+about all forward citations. No failed independent paper card.
+
+1. The cost of safe elements is the most useful comparison test.
+   Passed by taking the kernel on original vulnerable blocks
+   modulo the purchased safe span. A naive lift can omit directions
+   in the intersection with that span. The small counterexample
+   and proof are in extension.org.
+2. The existing nontrivial-blocking gap gives a stronger finite
+   threshold. Passed by the projective index substitution, forest
+   inequality and width-five check in geometry.org.
+3. Disjoint scenario menus also passed with the full-offer
+   viability test. Keep the arbitrary-pattern deduction as a
+   supporting lemma. Defer arbitrary-field compression, which
+   does not follow from enumeration over finite fields.
+
+** Proposed algorithm brief · surviving-block-loss
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e06d16f0f71
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+Parameterized algorithms audience. Ask how cheaply to retain full
+rank when the loss removes an entire vulnerable purchase. State
+the general rank and boundary bounds, then give the local
+certificate and the explicit compression. Use the immune variant
+to compare exactly at failure budget one. Include the disjoint
+menu only after explaining its different pricing model. For the
+guide keep the rack swap, then show how the two boundary spaces
+change with an actual prefix. Avoid selling an internal state
+count as a measured speedup. Use the direct controls from C1514.
+
+For independence from the extremal proof, two greedy spanning
+lists suffice. The first spans all selected blocks, the second
+spans all blocks outside the first. Losing a first-list block
+leaves the same span as in the full selection after its loss.
+Losing another leaves the first list. Thus a minimal feasible
+selection has at most $2r$ blocks. Its vulnerable dual union
+contains at most $2rN_b$ points. A random linear map to $k$
+coordinates kills each fixed point with probability $q^{-k}$.
+Choose $k$ with $q^k>2rN_b$. A simultaneous injection on the
+blocks exists by a union bound. The deterministic search only
+uses that cap and never needs the random map. This proves the
+logarithmic cap for the headline independently. Retain the
+sharper reviewed bound wherever exact dimensions are promised.
+
+** Proposed geometry brief · no new alias allocated
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e0561372b1d
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+Finite geometry, coding and matroid readers. Ask how much rank
+is required to force a given critical dimension when each
+indispensable purchase must share a direction. Lead with exact
+eventual period, quantitative transfer and equality structure.
+Define the cost before passing to points so the classical
+blocking problem is visibly distinct. Use the forest and
+matching reductions, cite the blocking gap and shift theorem
+with attribution, and finish with binary thresholds. A short
+self-contained transport proof is needed for a stand-alone
+width result. Keep the explicit construction at ternary width
+six as a check. Decide overlap with the existing extremal section
+before drafting. No second release of the same theorem as new.
+
+* Extra access and coverage
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e044d09546b
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Matthias Bentert, Fedor V. Fomin, Petr A. Golovach and Laure
+  Morelle, [[https://arxiv.org/abs/2506.22010v1][Fault-Tolerant Matroid Bases]], depth =partial=.
+  Preprint v1. Shared cache =arXiv:2506.22010=, SHA-256
+  =c880cffe8600e42c40fbbaa9ac589f1a0036ae9be0ba72f5fc99ef48cecb0455=.
+  Read §1 contribution through the start of the proof overview
+  (lines 90–104) and closing questions 913–934. Confirmed
+  Theorem 1 exponent on PDF page 2. The theorem uses an oracle
+  and the questions distinguish weighting, safe elements and
+  explicit scenarios. Published text not substituted.
+- Additional partial reads under the exact versions, keys and
+  hashes in the companion records. The logic paper's §7
+  (1947–1969) asks about grammar and boundary generalization.
+  The shift source's concluding remarks (1076–1090) discuss
+  other design constructions. The weighted preprint's conclusion
+  addresses arbitrary fields. Checked Corollary 1 on PDF page 3.
+- [[file:search.org][Coordinator screen]] plus the separate query records in
+  algorithms.org and designs.org. Counts are per screen with
+  duplicates. No citation closure. MathSciNet and Google Scholar
+  NOT COVERED. No unqualified absence statement.
+
+* Mystery ledger and surfaces · ej and tt
+:PROPERTIES:
+:ID: org:01a271df-c009-7186-a04e-0e03c630a79b
+:ADDED: [2026-12-13 Sun 17:06]
+:END:
+
+- Settled · The algorithm need not import any sharp threshold.
+  A linear bound on the number of purchases and a union bound
+  suffice. The two proposed articles have separate logical cores.
+- Settled · The two extensions and finite gate passed a directed
+  Astra check. Changed an overstatement about representative
+  columns. One per block can work coincidentally and gives no
+  general guarantee.
+- Open · Exact stabilization, nonzero offsets and comparative
+  runtime still require evidence. The original blocking and
+  cyclotomic source gaps stay visible in the source records.
+  No unrelated observations on reviewing the main discovery track.
+- Surface check · The new rows are private. Reviewed the
+  manuscript related-work paragraph, README, C1514 claim ledger,
+  C1503 comparison, C1480 algorithm index and summary entries in
+  README, ABSTRACTS and GUIDES. No public priority sentence needs
+  retraction. No standalone snapshot or claim ledger in the
+  release tree. C1514 links here. The article, summary and
+  standalone repositories are unchanged. The proposed scopes
+  have not been approved or exported.
