@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1555
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants sustained progress toward Bloch–Kato. Conditional follow-up to independent verification of the seed.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a27213-61c6-7759-b4eb-99b09ea21acb
 :ADDED: [2026-12-13 Sun 18:03]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 18:12]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1555 — Rank-two Bloch–Kato beyond 176c2 — test a transferable vanishing criterion
 #+date: 2026-12-13

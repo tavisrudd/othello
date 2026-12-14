@@ -48,3 +48,5 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 [[file:audit.org][Frozen target and dependency checks]] · [[file:../C1555/index.org][C1555 transfer]].
+
+[[file:adjunction.org][A1 and A2 · Dual period and regulator coefficients]].

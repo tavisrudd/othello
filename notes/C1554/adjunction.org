@@ -1,0 +1,184 @@
+#+title: C1554 · A fixed dual period functional
+#+date: 2026-12-13
+
+For [[file:audit.org][the frozen release]]. Private repair of A1 and clarification
+of A2. Zero external full texts. Partial sources below. This
+does not verify the packet comparison or the whole potential map.
+
+* A1 · Use a left eigenfunctional
+:PROPERTIES:
+:ID: org:01a2721c-bbb3-7391-a19d-220a739dc2e9
+:ADDED: [2026-12-13 Sun 18:13]
+:END:
+
+Use the full fixed definite function module D before localization,
+with the integral counting pairing B on the product of neat
+Shimura sets. Write δ for the pushforward of the diagonal counting
+function. Then P(f)=B(δ,f). Fix the same spherical actions as on
+automorphic forms. For a double coset T at fixed level the transpose
+in B is the inverse double coset T*. Indeed interchange the two
+projections of its finite correspondence in the sum over the
+intermediate set. Neatness makes the counting weights uniform.
+Extend * linearly, without conjugating local coefficients.
+
+In the tower convention use right translation pulled back on
+functions and cohomology. Incidence is natural away from p
+(LTXZZ Construction 5.11.7 and Remark 5.11.8). To pass from
+covariant traces to this convention, at a principal normal
+sublevel take the sum of translates defining the double coset.
+For an isomorphism trace is inverse pullback, so the inverse
+translation on both towers gives the same pullback convention.
+For the level projection, pullback followed by trace multiplies
+by the degree. For the target D the comparison can first be made
+in characteristic zero, cancelling this degree, since D is free.
+Equivalently check pullback compatibility of the incidence maps
+by finite étale base change. Use the same convention on both
+sides of ∇, never invert the character on the Galois side alone.
+
+Take an algebraic simultaneous eigenvector f with nonzero P
+for the specified definite characters at all good spherical
+places. Existence over C here is the earlier period input.
+Algebraicity follows by solving finitely many linear equations:
+the matrices are rational, the eigenvalues algebraic and the
+module finite dimensional. A finite subsystem cuts out exactly
+the same subspace. The rational functional P is nonzero there.
+Work over a number field containing the entries and conjugates.
+
+For an integral double coset T in either factor,
+$T^* f=\phi(T^*) f$ and
+$\phi(T^*)=\overline{\phi(T)}$ by the positive Hermitian
+inner product over C. Therefore
+\[
+ T^*\bar f=\phi(T)\bar f,\qquad
+ B(Ty,\bar f)=\phi(T)B(y,\bar f).
+\]
+Take the conjugate in C first. Embed the resulting algebraic
+entries at the chosen place over 29 and scale by one fixed
+nonzero scalar to an integral vector g. No involution on the
+29-adic completion is required. One can avoid enlarging the
+local field: solve for a linear functional λ on D over the
+given fraction field with λT=φ(T)λ and λ(δ)=1. The preceding
+construction gives a solution over an extension. Linear system
+consistency descends across fields. Clear denominators once.
+The functional is integral on D, even if the eigenspace is not
+an integral direct summand.
+
+Use $a=v_\varpi(\lambda(\delta))$ for the integral functional.
+It is finite and fixed before p and m. Do not identify it with
+the old valuation of P(f). If g is used, λ=B(-,g). Since every
+operator outside the residual ideal acts through a unit on λ,
+it extends over that localization. Modulo $\varpi^m$ the composite
+$\lambda\nabla$ kills every $(T-\phi_i(T))x$ for T away from p
+and kills multiples of $\varpi^m$. This is the descent through J.
+The finite-support argument in 06c lines 304–314 retains all
+fixed spherical characters when p is omitted. The functional
+construction itself takes place before any such omission.
+
+** Raising place
+:PROPERTIES:
+:ID: org:01a2721c-bbb3-7391-a19d-22096f1eb2ed
+:ADDED: [2026-12-13 Sun 18:13]
+:END:
+
+At the inert raising place the hyperspecial cosets in B.2.1
+are invariant under inversion by reversing hyperbolic pairs.
+In particular I is a product of mutually transposed incidence
+operators, and the odd T in B.4.3(2) is a linear combination
+of these inversion-invariant cosets. Thus g can be used in
+the geometric identity 5.11.5(3), which takes arbitrary test
+functions. Equivalently transfer those two operators onto δ
+and apply λ. With the existing diagonal specialization and
+prefactor conventions this gives
+\[
+ (p+1)\phi_0(I)\phi_1(T)\lambda(\delta).
+\]
+Only the valuation is needed. The congruence $(p+1)R-I$ on
+the even side acts by its ORIGINAL eigenvalue on λ. Thus no
+conjugation of the level-raising congruence, no change to the
+target Galois module and no new loss growing with m are needed.
+Keep the right eigenvector for constructing the period, and use
+the left eigenfunctional for testing the quotient.
+
+This solves the adjoint issue for a common tower action. It
+does not identify the two characters at split places. It also
+does not prove that ∇ kills the potential relations modulo the
+eigenideal. In particular LTXZZ 7.2.8(1) uses 7.2.5(1), 6.3.1(4),
+5.11.3(3), 5.9.2(3) and a separate argument for (1d). Verify
+their replacements on the actual reducible odd localization.
+Avoid importing the whole of 7.2.8 under changed hypotheses.
+
+* A2 · Projecting the cycle
+:PROPERTIES:
+:ID: org:01a2721c-bbb3-7391-a19d-2208deb375c6
+:ADDED: [2026-12-13 Sun 18:13]
+:END:
+
+At a fixed level form the finite commutative O-algebra image
+of the away Hecke operators on geometric cohomology in degrees
+11 and 12 together. Completeness splits its residual local
+factors by idempotents. Lift the desired idempotent to a finite
+O-linear combination of correspondences. Only its action in
+those two degrees matters. It need not be an idempotent on Chow
+groups. Concentration, if verified, kills the degree 12
+geometric class and the operator acts identically on the
+localized degree 11 target of the edge map.
+
+For the finitely many translates of the cycle, take their
+geometric Betti classes in one rational space using a common
+complex embedding. Comparison identifies their scalar extensions
+with the geometric étale classes. Flatness expresses a relation
+over the local coefficient field as a linear combination of
+rational relations. Apply the regulator comparison to each
+homologically trivial rational combination before extending
+scalars. In the K-theory version use structure sheaves in
+codimension six, where the leading Chern character is the cycle
+and the sixth Chern class differs by the nonzero factor −5!.
+The final proof diagram and Remark 5.10 give the H^11 target
+at i=11, r=6 despite the indexing discrepancy in the displayed
+theorem. Project the edge class by equivariance. This addresses
+rational de Rhamness. The integral Fontaine–Laffaille passage
+still requires its own check.
+
+* Sources and limits
+:PROPERTIES:
+:ID: org:01a2721c-bbb3-7391-a19d-2207c6c7374b
+:ADDED: [2026-12-13 Sun 18:13]
+:END:
+
+All preprint keys refer to the shared PDF cache, numbers below
+to extracted lines. No claim about unexamined published versions.
+
+- Liu, Tian, Xiao, Zhang and Zhu, [[https://arxiv.org/abs/1912.11942v3][Rankin–Selberg motives]],
+  =partial=, arXiv:1912.11942 v3, SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+  Notation 502–503, 551–555, 1724–1788, 1816–1829, 1869–1891,
+  11394–11497 (also PDF p.102), 11934–12066, 12197–12215,
+  12897–12928, 14269–14298, 14377–14408, 14663–14735,
+  14855–15026, 15890–15955, 16028–16058, 17963–18010,
+  19119–19143, 19609–19657. Sol checked p.124 directly.
+  Theorem 7.2.8(3) writes the same ideals on both sides.
+  Its inner product shorthand is insufficient to infer that
+  each split double coset is self-adjoint.
+- Peng, [[https://arxiv.org/abs/2509.18615v1][polarized motives]], =partial=, arXiv:2509.18615 v1,
+  SHA-256 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+  951–1035, 2510–2601, 2909–2933, 2999–3041, 3065–3098,
+  3220–3263. Proposition 3.7.8 and (3.7) compare exponents.
+  This repair does not need equality of the two period valuations.
+- Nekovář and Nizioł, =partial=, Terra checked [[https://msp.org/ant/2016/10-8/ant-v10-n8-p04-p.pdf#page=87][published §5B]]
+  pp.1778–79, lines 7915–8048, cache 10.2140/ant.2016.10.1695,
+  SHA-256 f14f7b7f929c7d79d299b215bcbccfbe4a5b1fdfae61dd8587f3aefbdcf6415b.
+  Also =partial=, [[https://arxiv.org/abs/1309.7620v5][preprint]] arXiv:1309.7620 v5, lines 7730–7799,
+  7879–7894, SHA-256 97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2721c-bbb3-7391-a19d-22065ea71c78
+:ADDED: [2026-12-13 Sun 18:13]
+:END:
+
+The key is a left functional whose value on the diagonal is
+nonzero. The precise old period valuation is dispensable.
+The two potential sources of a denominator, dualization and
+coefficient extension, require only a fixed linear system or
+a rational de Rham argument. Neither removes the outstanding
+integral comparison and packet checks in [[file:audit.org][the audit]].
