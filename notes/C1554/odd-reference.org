@@ -1,0 +1,223 @@
+#+title: A single integral odd tower for sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed response to [[file:astra-cold-assembly.md][Astra §6]], for [[file:assembly.org][the direct argument]].
+Fix one fibre and its coefficient ring O. Write F/k for the CM
+extension with k real quadratic. All maps below concern the odd
+factor. No simultaneous identification of the varying even
+spaces or of the diagonal cycles is asserted.
+
+* Choose the reference before the precision
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b4254aa282f
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Let A be the definite odd space and M the varying indefinite
+odd enlargement in LTXZZ 5.10.1. Choose once a rank-seven
+space B of the required signatures, with the same distinguished
+real place and CM embedding as M. Diagonal entries with the
+required signs suffice. At every finite v choose an F-linear
+similarity
+\[
+ d_v:A_v\longrightarrow B_v .
+\]
+Take isometries of self-dual lattices almost everywhere, including at the split coefficient places. Indeed
+outside finitely many places the extension splits or is unramified
+of odd residue characteristic, and unimodular Hermitian forms of
+fixed rank there are isometric. In the inert case diagonalize by
+splitting off unit vectors modulo the uniformizer and lifting,
+then use surjectivity of the norm on units. The split case is
+duality of two free lattices.
+
+For the remaining finite places and also globally from M to B
+use the following argument. For forms h and h' take
+$b=\det(h')/\det(h)$ in chosen bases. The determinant ratio of
+h' and bh is a norm since $b^{-6}=N(b^{-3})$. Globally b is
+totally positive. These forms are isometric. Here is a reduction
+to ordinary quadratic forms, including at dyadic places. In rank
+r at least two the difference of their underlying quadratic forms
+on the direct sum has dimension 4r. It is isotropic at each
+nonarchimedean completion by the local quadratic form bound four,
+and at the real places by equal signatures. Use Hasse–Minkowski
+globally. The common represented value is nonzero since both
+global forms are definite at the second real place. Locally over
+a field extension, if a common value zero arises from a nonzero
+isotropic vector, that Hermitian space contains a hyperbolic
+plane and represents every scalar. Thus a common nonzero value
+exists there too. Split off a common line and repeat. The
+determinant classes remain equal and rank one is the norm
+criterion. Split local algebras are immediate.
+
+Transport the fixed definite level to B by conjugation by the
+$d_v$, using the [[file:auxiliary.org][fixed refinements]] at the exceptional places.
+Call the result K. This is a neat open compact. At good places
+fix the transported self-dual lattice. Include all exceptional
+rational primes in the fixed omissions before choosing a moving
+prime. The $d_v$ define only the level and the away Hecke labels.
+They do not identify definite functions with indefinite cohomology.
+
+* Move the varying group to B
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b41ad3b5f53
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Choose a global similarity $j:M\to B$ by the preceding proof.
+Conjugation gives an isomorphism of Shimura data over the same
+reflex field F. At infinity it carries the negative line to a
+negative line and preserves the prescribed complex orientation.
+At finite v away from the moving rational prime p, compare j
+composed with the given identification $A_v\to M_v$ with $d_v$.
+At other places over p use a local lattice isometry in that
+identification. All these identifications are as in LTXZZ
+5.2.6 and 5.10.1. At those other places the self-dual lattices
+have the same rank and p is good.
+
+The discrepancy is a self-similitude g of B with multiplier c.
+Since $N(\det g)=c^7$, the scalar $\det(g)/c^3$ has norm c.
+Dividing by it makes g unitary with unchanged conjugation.
+These corrections are adelic because all maps are integral with
+unit multiplier almost everywhere. Thus translations on the
+reference tower align the levels and every away double coset
+with the original labels, including at fixed exceptional places.
+All similarities are F-linear, so no split place is interchanged
+with its conjugate.
+
+At the distinguished inert place write P for its uniformizer
+and q for the size of the residue field of k. Let Λ be the
+moving lattice, with $\Lambda^\vee/\Lambda$ of length one.
+The multiplier of j has odd valuation here, by determinants
+relative to Λ and the fixed self-dual lattice of B. Rescale j
+locally by a scalar to valuation −1 of the multiplier, leaving
+its conjugation unchanged. For $L=j\Lambda$ this gives
+\[
+ PL\subset L^\vee=Pj\Lambda^\vee\subset L,
+ \qquad \operatorname{length}(L^\vee/PL)=1.
+\]
+The form P times the reference form induces a nondegenerate
+Hermitian space of dimension six on $L/L^\vee$. Lift a maximal
+isotropic three-plane to a lattice between $L^\vee$ and L.
+Its dual is itself by the orthogonal-complement description.
+A unitary translation carries this self-dual lattice to the
+fixed one. The translated L now has precisely the relative
+position in LTXZZ p.134, (8.1)–(8.2). Only its stabilizer at
+this place differs from K. No reference modification prime is
+needed.
+
+By functoriality of canonical models, the global datum isomorphism
+and changes by finite adelic translation give actual isomorphisms
+over F at the matched levels. On the complex quotient the latter
+send $[x,g]\mapsto[x,gu]$ with target level $u^{-1}Ku$ for
+source K. They conjugate Hecke correspondences with their
+pullback and trace directions intact. Consequently étale
+cohomology with constant integral coefficients is identified
+as a global Galois module with its away action, including any
+common Tate twist. This uses no denominators. Apply it to the
+generic fibre after the nearby comparison of LTXZZ 5.2.7.
+The local scalar used at P does not change the global datum map.
+
+* Make the omission harmless before localizing
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b40af775a65
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+On the reference variety use the joint image of the spherical
+Hecke algebra outside the fixed omissions acting on the whole
+degree-six O-module and on the period character. It is finite
+over O since the cohomology is finite over O. Choose O-module
+generators and finite-support representatives once. Exclude
+every rational prime below their supports from the moving
+choices. Dropping all places over p now leaves the same joint
+image. In particular localization at the residual character
+and the character quotient are unchanged. Including the
+character matters even when its occurrence is not yet known.
+One can include every degree with residue coefficients in
+the same argument if needed. This order avoids assuming that
+a varying localization was fixed.
+
+On the localized reference lattice the rational joint image is
+semisimple by the proper automorphic decomposition. The target
+idempotent cleared by $\varpi^{h_1}$ therefore has one fixed
+integral representative away from the moving prime. The quotient
+by character differences, its torsion exponent and the free
+quotient are fixed globally. This is the input to
+[[file:truncated.org][the scalar extension]] and [[file:coordinate.org][the global coordinate]].
+
+* The local maps preserve the integral structure
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b3f87902065
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Use the two unnormalized double cosets of LTXZZ 5.8.1 between K
+and the translated special level. Pullback and trace through
+the intersection are defined over F and commute with every away
+operator. Localize both at the common away residual character.
+Use concentration and the residual exclusion from
+[[file:odd-minimum.org][the odd transport check]] on both levels. For each contributing
+unramified principal series the two invariant spaces are lines.
+The composite on the hyperspecial line has scalar
+\[
+ q^{12}\prod_{i=1}^3(\alpha_i+\alpha_i^{-1}+q+q^{-1})
+\]
+by B.4.3(1), a unit by exclusion of $-q,-q^{-1}$ after reduction.
+By exactness of compact invariants in characteristic zero the
+unique constituent with a hyperspecial line must have the other
+line too, since the composite is nonzero on that constituent.
+It exhausts both dimensions. Thus the rational maps are inverse
+up to automorphisms on all contributing summands. The composite
+has unit determinant on the free reference lattice. The forward
+map is a split injection with complement free of rank zero by
+concentration and rational rank equality. Its inverse is integral
+and commutes with the same global Galois and away actions. All
+character quotients inherit the isomorphism. At the moving place
+the reference module is unramified by good reduction, LTXZZ
+4.2.4. This passes to the other lattice and its quotients.
+
+* Sources and scope
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b3ef4f4a921
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Partial primary checks only. Zero full external reads. The
+local argument uses the hypotheses verified separately in
+[[file:odd-minimum.org][odd-minimum.org]], including principal-series support and
+compatibility at the moving prime. It does not import the
+irreducibility hypothesis of the original rank-zero theorem.
+
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+  Cached extracts 1724–1763, 1782–1816, 2714–2733, 4762–4781, 4794–4805,
+  7447–7466, 9030–9049, 15704–15723, 15740–15857 and
+  19609–19628, including PDF p.159 with layout retained. The argument above adds the global change of
+  odd space before the local proof of Lemma 8.1.7.
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]] SHA-256
+  795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+  Lemma 3.4.7, cached proof excerpt 1596–1623, for comparison.
+- Standard inputs used as such are Hasse–Minkowski, the local
+  quadratic form bound over finite extensions of the p-adics,
+  finite-field Hermitian classification, and functoriality of
+  canonical Shimura models including the tower action. No new
+  primary verification of these general results in this pass.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272ce-7189-7721-bead-1b3d91ade057
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+- Settled the apparent dependence on a reference raising prime.
+  Arbitrary initial signatures and local similarities suffice.
+  The determinant gives the scalar correction even at dyadic
+  or ramified places.
+- Settled the integral issue at the moving place. The odd
+  determinant discrepancy is precisely what puts the length-one
+  lattice in the required relative position. An isomorphism of
+  abstract local groups alone would not prove this.
+- No further uniformity issue remains under the indicated
+  concentration and local spectral inputs. The result identifies
+  the odd coefficient module. The cycle and its boundary still
+  live at the actual paired level until functorial pushout.
