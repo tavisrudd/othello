@@ -8,9 +8,10 @@ Tavis Rudd · December 2026
 
 Can the distance from the origin determine both the steps of a
 random walk and the noise added to its endpoint?
-We consider at most $n$ planar steps with fixed unknown lengths,
-independent uniform directions and independent centered Gaussian
-noise of unknown covariance. For $2\le n\le 7$ the first $n+3$
+We consider Pearson's planar random walk with at most $n$ steps of fixed
+unknown lengths and independent uniform directions, perturbed by
+independent centered Gaussian noise of unknown covariance. For
+$2\le n\le 7$ the first $n+3$
 moments of squared distance determine the squared lengths and
 covariance eigenvalues, including zeros and repetitions. One fewer
 moment leaves two regular solutions on an open set. On bounded

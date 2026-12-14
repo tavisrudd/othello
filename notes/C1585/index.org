@@ -2,13 +2,21 @@
 :PROPERTIES:
 :CARD_ID:  C1585
 :LANE:     priority
-:TODO_STATE: TODO
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis request 2026-12-14 after the Ergodis C1672 literature check found the phasor moment factorization classical and the fast route an instance of Bostan, Flajolet, Salvy and Schost (2006)
 :CREATED_BY: opus-5.5-medium
 :SESSION_ID: 0f3470e5-9786-4f6e-b1e4-154d5b347fa1
 :ID: org:01a275f8-38ad-743a-9e88-48cfbc6697eb
 :ADDED: [2026-12-14 Mon 12:12]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 15:01]
+  Note: Starting literature overlap check and citation audit for sunset-order, radial-moment-inversion, and weighted-sphere-moments.
+  User: tavis
+- Card state STARTED → DONE [2026-12-14 Mon 15:13]
+  Note: Completed literature audit (no pre-emption; citation opportunities across all three papers), added verified citations and wording updates to sunset-order, radial-moment-inversion, and weighted-sphere-moments, verified clean Nix builds and byte-reproducible checks, and recorded Zenodo revision notes in notes/C1585/revision-notes.org.
+  User: tavis
 :END:
 #+title: C1585 — Credit the classical walk moments and fast power-sum methods in three released papers
 #+date: 2026-12-14
@@ -79,10 +87,14 @@ above, its novelty statements claim only what is new, each builds, and a
 revision note for the next Zenodo version is recorded. No release or
 deposit on this card.
 
-* TODO Check whether the walk results in the three papers are already published
+* DONE Check whether the walk results in the three papers are already published
 :PROPERTIES:
 :ID: org:01a275f8-89d9-76ca-a8c3-0959b5b55e37
 :ADDED: [2026-12-14 Mon 12:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:09] \\
+  User: tavis
 :END:
 Before editing, search for prior statements of:
 - the least recurrence order or coefficient degree for planar walk moments
@@ -97,38 +109,56 @@ Bostan–Flajolet–Salvy–Schost and its citing works. Record each finding as 
 citation opportunity, an overlap or a competing claim, with the exact
 statement and version. Stop when each question has a dated answer.
 
-* TODO Credit the classical sources in the sunset Picard--Fuchs paper
+* DONE Credit the classical sources in the sunset Picard--Fuchs paper
 :PROPERTIES:
 :ID: org:01a275f8-89d9-76ca-a8c3-09581daa776d
 :ADDED: [2026-12-14 Mon 12:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:13] \\
+  User: tavis
 :END:
 Cite the Bessel product factorization in =sec:bessel= and the walk and
 Bessel moment literature where the abstract and introduction interpret the
 order as a walk recurrence degree. Reword any sentence that presents the
 factorization as new.
 
-* TODO Credit Pearson's walk and its moment formula in the radial moment inversion paper
+* DONE Credit Pearson's walk and its moment formula in the radial moment inversion paper
 :PROPERTIES:
 :ID: org:01a275f8-89d9-76ca-a8c3-095732551bff
 :ADDED: [2026-12-14 Mon 12:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:13] \\
+  User: tavis
 :END:
 Name the setting as Pearson's random walk with its classical references and
 cite the moment formula. Situate the identifiability results against the
 literature check.
 
-* TODO Credit the power-sum method in the weighted skewness singularities paper
+* DONE Credit the power-sum method in the weighted skewness singularities paper
 :PROPERTIES:
 :ID: org:01a275f8-89d9-76ca-a8c3-09569d7fe9f4
 :ADDED: [2026-12-14 Mon 12:12]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:13] \\
+  User: tavis
 :END:
 Cite Bostan, Flajolet, Salvy and Schost (2006) for the fast route and
 present the quasi-linear moment and recovery result as its application to
 the weighted sphere.
 
-* TODO Record a revision note for each paper's next Zenodo version
+* DONE Record a revision note for each paper's next Zenodo version
 :PROPERTIES:
 :ID: org:01a275f8-89d9-76ca-a8c3-0955a49ef55a
 :ADDED: [2026-12-14 Mon 12:12]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:13] \\
+  User: tavis
+:END:
 For each paper list the changed sections and the reason, ready for Tavis to
 release.
+
+Recorded in [[file:literature-audit.org][literature-audit.org]] and [[file:revision-notes.org][revision-notes.org]].

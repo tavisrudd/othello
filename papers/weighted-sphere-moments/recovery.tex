@@ -88,14 +88,16 @@ We count exact field operations in characteristic zero. Assume
 Balanced product trees cost \(O(\mathsf M(k)\log(2k))\) on \(k\)
 linear factors. Series inversion uses Newton doubling
 \(g\mapsto g(2-fg)\), logarithms use the integral of \(f'/f\), and
-exponentials use \(g\mapsto g(1+f-\log g)\) for \(f(0)=0\).
-Each doubles precision at multiplication cost. These bounds concern
-arithmetic. Coefficient sizes and numerical conditioning enter
-separately.
+exponentials use \(g\mapsto g(1+f-\log g)\) for \(f(0)=0\), each
+doubling precision at multiplication cost~\cite{Br76,BFSS}. These
+bounds concern arithmetic. Coefficient sizes and numerical
+conditioning enter separately.
 
 \paragraph{Raw moments.}
-Form \(Q(u)=\prod_i(1-u/w_i)\) and write \(q_j^*=\sum_i w_i^{-j}\).
-Then
+We apply the power-sum generating-series method of Bostan, Flajolet,
+Salvy and Schost~\cite[\S\S2--3]{BFSS}, using Sch\"onhage's fast
+monomial-to-power-sum conversion~\cite{Sch82}. Form
+\(Q(u)=\prod_i(1-u/w_i)\) and write \(q_j^*=\sum_i w_i^{-j}\). Then
 \[
  -uQ'/Q=\sum_{j\ge1}q_j^*u^j,\qquad
  [x^{-j}]\log G=q_j^*[u^j]\log A \quad(j\ge1).
@@ -149,8 +151,11 @@ of connected pairings divided by \(216^j(2j)!\). A cycle through
 the vertices and a matching of the remaining half-edges supply one
 such pairing, using two parallel edges for a two-vertex cycle.
 
-Compute \(Q(u)=\exp(-\sum_{j\ge1} q_j^*u^j/j)\) through degree
-\(n-1\). The reciprocal weights have elementary symmetric functions
+Recovering \(Q(u)=\exp(-\sum_{j\ge1} q_j^*u^j/j)\) through degree
+\(n-1\) from its power sums \(q_j^*\) uses the characteristic-zero
+inverse Newton conversion of Sch\"onhage~\cite{Sch82} and
+Brent~\cite{Br76} as formulated in~\cite[\S2.2.1, Prop.~2(1)]{BFSS},
+in \(O(\mathsf M(n))\) operations. The reciprocal weights have elementary symmetric functions
 satisfying \(e_{n-1}=e_n\sum_i w_i=e_n\). Thus the last coefficient
 is the negative of the preceding one. Dividing by that last coefficient
 gives the desired monic polynomial, completing the proof of

@@ -1,0 +1,150 @@
+#+title: C1585 — Literature Audit for Walk Moments, Radial Inversion, and Fast Power-Sum Methods
+#+date: 2026-12-14
+
+* Opening summary
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1ec1d1f0edc
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Date:* 2026-12-14
+- *Scope:* Pre-editing priority and overlap audit for the three released papers covered by C1585: =sunset-order=, =radial-moment-inversion=, and =weighted-sphere-moments=.
+- *Full-text count:* 0 external sources read at =full text=; 16 primary external sources read at =partial= (covering every relevant theorem, equation, and reference section from cached PDFs with verified SHA-256); 5 external sources inspected at =abstract/metadata only=; 9 historical/foundational works recorded as =secondary only= (via the cited primary sources and Crossref metadata).
+- *Overall verdict:* *No pre-emption or competing claim* was found for the main theorems of any of the three papers within the searched corpus (with MathSciNet and Google Scholar NOT COVERED; keep "to our knowledge" where relevant). All three papers have concrete *citation opportunities* and wording fixes where classical constructions (Pearson's planar random walk, Bessel moment factorization, Verrill's weighted multinomial-square recurrences, and the Bostan–Flajolet–Salvy–Schost power-sum method with Schönhage's fast Newton identities) were used without credit. Per C1585's gate, manuscript edits may proceed (citations and wording only; no theorem or proof changes).
+
+* Dated answers to the three audit questions
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1ebfe7ae5b6
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+** Q1 — Least recurrence order or coefficient degree for planar walk moments with distinct step lengths (=sunset-order=)
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1eaece39de3
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Verdict (2026-12-14):* *Citation opportunity; no overlap or competing claim on Theorem =th:main= or Corollary =cor:moment-degree=.*
+- *What is classical / published:*
+  - Pearson's planar random walk and its Bessel-integral radial density (including unequal step lengths) are classical: Pearson (1905a, 1905b, 1906), Rayleigh (1905, 1919), Kluyver (1905), and Watson (1944, pp. 411, 414; recorded in BSWZ 2012, Remark 2.1).
+  - For unit steps, the even-moment multinomial-square formula $W_n(2k) = \sum \binom{k}{r_1,\ldots,r_n}^2$ and its Bessel generating-series factorization $\sum_{k\ge0} W_n(2k) u^k/(k!)^2 = I_0(2\sqrt u)^n = (\sum_{j\ge0} u^j/(j!)^2)^n$ appear in Bailey–Borwein–Broadhurst–Glasser (2008, =arXiv:0801.0891=), Almkvist (2008, =arXiv:0808.1480=), Borwein–Nuyens–Straub–Wan (2011, =10.1007/s11139-011-9325-y=, Prop. 1 and eq. (14)), and Borwein–Straub–Wan–Zudilin (2012, =10.4153/CJM-2011-079-2=, §2 eq. (2.4)). For unequal step lengths, dividing $M_k$ by $(k!)^2$ factors into $\prod_{j=1}^l f_{a_j}(u)^{n_j}$ by the same classical Bessel product / characteristic-function identity.
+  - Equal-mass Bessel moment recurrences were proved by Borwein–Salvy (2008, =arXiv:0706.1409=, Thm. 1) and connected to sunset/Calabi–Yau periods by Bailey–Borwein–Broadhurst–Glasser (2008), Almkvist (2008), and Broadhurst (2016, =arXiv:1604.03057=). Equal-step walk moment recurrences of order $\lceil n/2\rceil$ and coefficient degree $n-1$ were given explicitly by Verrill (2004, =arXiv:math/0407327=, Thm. 1 and eq. (12)) and used in BNSW (2011, Thms. 1–2) and BSWZ (2012, Thms. 2.4, 2.6).
+  - For unequal weights $\alpha_i = m_i^2$, Verrill (2004, =arXiv:math/0407327=, §3, Cor. 6) proved that $a_n^{\alpha_1,\ldots,\alpha_N} = \sum (\prod \alpha_i^{p_i})\binom{n}{p_1,\ldots,p_N}^2$ satisfies a polynomial recurrence with at most $2^{N-1}+1$ terms, derived explicit recurrences for $N=2$ (Thm. 8) and $N=3$ (Thm. 13), and explicitly left the polynomial coefficient degree bound open (Remark 7).
+  - Lairez–Vanhove (2023, =arXiv:2209.10962=, §4, Conjecture 4.0.1, eq. (4.6)) conjectured the generic-mass sunset Picard–Fuchs order $2^n - \binom{n+1}{\lfloor(n+1)/2\rfloor}$ (already cited in =sunset-order=). Subsequent position-space and D-module works — Mishnyakov–Morozov–Suprun (=arXiv:2303.08851=), Mishnyakov–Morozov–Reva–Suprun (=arXiv:2404.03069=, §§1, 5.2–5.3), Flieger (=arXiv:2508.04309=), and Brunello–Flieger–Goto–Matsubara-Heo–Takayama (=arXiv:2611.27546=, Thm. 1.1) — either treat the generic PF order as still conjectured or study the multivariable D-module in dimensional regularization (holonomic rank $2^n-1$ for generic complex parameters $\alpha$), not the minimal $s$-derivative Picard–Fuchs order $d = D-b-c$ in $D=2$ with unit propagator powers or the minimal polynomial coefficient degree of unequal-step walk moment recurrences.
+- *Required credit in =sunset-order=:* Cite Pearson (1905a), Kluyver (1905), Rayleigh (1905), BBBG (2008), Borwein–Salvy (2008), Verrill (2004), BNSW (2011), and BSWZ (2012) for the planar walk interpretation, the Bessel product factorization in =sec:bessel=, and prior equal-step / unequal-weight moment recurrences; ensure no wording presents the Bessel factorization or the walk-moment identification as new.
+
+** Q2 — Moment-count identifiability for Pearson's walk, with or without additive Gaussian noise (=radial-moment-inversion=)
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e912508696
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Verdict (2026-12-14):* *Citation opportunity; no overlap or competing claim on Theorems =thm:main=, =thm:fold=, =thm:settings=, or =thm:risk=.*
+- *What is classical / published:*
+  - The step-sum setting $H = \|\sum_{i=1}^n \sqrt{x_i}\,U_i\|^2$ is Pearson's planar random walk (Pearson 1905a, 1905b, 1906; Rayleigh 1905, 1919; Kluyver 1905), whose even radial moments and Bessel generating series are classical (BSWZ 2012, §2; BNSW 2011, Prop. 1 and eq. (14)). Without additive Gaussian noise, $L(u) = \sum_i \log f(x_i u)$ immediately recovers the power sums $P_1,\ldots,P_n$ from $m_1,\ldots,m_n$ and hence the squared lengths via Newton's identities.
+  - In wireless fading (multi-wave with diffuse power), Chun (2018, =arXiv:1810.05258=, Eq. (17)) gives the forward squared-binomial recursion for $N$ specular waves plus diffuse scatter; Romero-Jerez–López-Martínez–Peña-Martín (2022, =10.1109/tvt.2022.3141949=) characterize the forward $N$-wave distribution; López-Fernández–Moreno-Pozas–López-Martínez (2016, =10.3390/s16071014=) and Njemcevic–Kaljic–Maric (2022, =10.3390/s22030774=, already cited) treat moment-based estimation for $n=2$ with isotropic Gaussian noise using $m_1,m_2,m_3$.
+  - No prior work in the screened citing sets or direct searches establishes sharp deterministic moment counts ($n+3$ for $2\le n\le 7$, fold at $n+2$ for all $n\ge 2$, $n+O(\log n)$ in general), sharp uniform Hölder stability $1/(n+3)$, adaptive Stieltjes/moment lower bounds, or minimax rate $N^{-1/(2(n+3))}$ for Pearson's walk with unknown anisotropic Gaussian noise.
+- *Required credit in =radial-moment-inversion=:* Name the step sum explicitly as Pearson's random walk with Pearson (1905a), Rayleigh (1905, 1919), and Kluyver (1905); cite BNSW (2011) and BSWZ (2012) for the Bessel moment generating function and multinomial-square moment formula at eq. =eq:projection= and in Section =Comparison with forward and inverse results=; note the noiseless $n$-moment baseline cleanly alongside the unknown-noise identifiability results.
+
+** Q3 — Quasi-linear computation of moments of the weighted skewness sphere or of weighted walk moments (=weighted-sphere-moments=)
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e88265e3e4
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Verdict (2026-12-14):* *Citation opportunity; no overlap or competing claim on Theorem =thm:recovery=.*
+- *What is classical / published:*
+  - The power-sum generating-series route — converting a polynomial to its Newton power-sum series $\mathrm{rev}(D-1,h')/\mathrm{rev}(D,h)$ via fast series inversion, combining series in power-sum space, and returning to coefficients by fast power-series exponentiation $\exp(\int (D-\mathrm{Newton}(h))/T)$ — is the method of Bostan, Flajolet, Salvy, and Schost (2006, *Fast computation of special resultants*, J. Symbolic Comput. 41, 1–29, DOI =10.1016/j.jsc.2005.07.001=), using the fast Newton-identity conversions of Schönhage (1982) and Brent (1976) in characteristic zero (and Schönhage 1993 / Pan 2000 in positive characteristic).
+  - Newton-basis conversion in reversed coordinates is Bostan and Schost (2005, =10.1016/j.jco.2004.09.009=, §3.1), already cited as =\cite{BS}=.
+  - Screening all 71 OpenAlex citing works of BFSS (2006) (out of OA=77, CR=52, S2=64) plus direct OpenAlex and zbMATH Open queries found zero prior applications of the power-sum method to computing or inverting moments of weighted sample skewness or weighted planar random walks.
+- *Required credit in =weighted-sphere-moments=:* Cite Bostan–Flajolet–Salvy–Schost (2006) and Schönhage (1982) (with Brent 1976 for fast series exponential) in =main.tex= (Related work) and =recovery.tex= (Section =sec:recovery=), presenting Theorem =thm:recovery= explicitly as an application of the BFSS power-sum method and Schönhage's fast Newton identities (combined with the mean-removal operator $\mathcal T$ and Newton-basis conversion of Bostan–Schost 2005) to the weighted skewness sphere.
+
+* Citation-graph enumeration and screened sets
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e706be08b8
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+All seeds were pinned by DOI or arXiv ID. Independent citing counts were collected on 2026-12-14 from OpenAlex (=api.openalex.org/works/...=), Crossref (=api.crossref.org/works/...=), and Semantic Scholar (=api.semanticscholar.org/graph/v1/paper/...=). HTTP 200 with count 0 was distinguished from HTTP 404 (not indexed by Crossref for preprint-only arXiv records) and HTTP 429 (rate limit on Semantic Scholar).
+
+| Seed | Pinned ID | OpenAlex ID | OA count | CR count | S2 count | OA fetched |
+|------+-----------+-------------+----------+----------+----------+------------|
+| BSWZ (2012) | =10.4153/CJM-2011-079-2= | =W2122811962= | 88 | 47 | 80 | 79 |
+| BNSW (2011) | =10.1007/s11139-011-9325-y= | =W1967500365= | 59 | 33 | 59 | 55 |
+| BFSS (2006) | =10.1016/j.jsc.2005.07.001= | =W2153077274= | 77 | 52 | 64 | 71 |
+| BBBG (2008) | =10.1088/1751-8113/41/20/205203= | =W2949221862= | 172 | 83 | 155 | 169 |
+| Verrill (2004) | =arXiv:math/0407327= | =W1523465430= | 28 | 404 (preprint) | 25 | 27 |
+| Broadhurst (2016) | =arXiv:1604.03057= | =W2339229821= | 60 | 404 (preprint) | 429 (rate-limit) | 60 |
+| Lairez–Vanhove (2023) | =10.1007/s11005-023-01661-3= | =W4296767028= | 69 | 39 | 53 | 68 |
+| Vanhove (2026) | =arXiv:2603.03183= (=10.1007/s00023-026-01734-8=) | =W7169773500= | 6 | 404 (arXiv query) | 2 | 6 |
+| Chun (2018) | =arXiv:1810.05258= | =W2896176582= | 10 | 404 (preprint) | 429 (rate-limit) | 10 |
+| Njemcevic et al. (2022) | =10.3390/s22030774= | =W4206455007= | 7 | 5 | 7 | 7 |
+
+Note: Discrepancies between OpenAlex =cited_by_count= and rows returned by =filter=cites:<WID>= (e.g., 88 vs 79 for BSWZ, 77 vs 71 for BFSS) reflect OpenAlex's own metadata-vs-index count lag.
+
+** Mechanical screening discriminators
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e66b587a75
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Walk/sunset/fading pool (BSWZ, BNSW, BBBG, Verrill 2004, Broadhurst 2016, LV 2023, Vanhove 2026, Chun 2018, TWDP 2022):* 481 OpenAlex citing records (plus 55 for BNSW 2011) screened over =title || abstract= with case-insensitive regular expressions:
+  - Q1: =(unequal|distinct|different|weighted|non[- ]?uniform).{0,50}(step|mass|walk|recurrence|picard|order|degree)|picard.?fuchs.{0,40}(order|minimal|sunset|banana)|recurrence.{0,40}(order|degree|minimal).{0,40}(walk|bessel|sunset|banana|multinomial)= (20 hits; promoted candidates checked below).
+  - Q2: =(identif|recover|invers|estimat|reconstruct|unique).{0,50}(walk|step length|radial moment|pearson|specular|fading|phasor|amplitude)|(pearson|planar|short).{0,40}walk.{0,50}(moment|noise|gaussian|identif|recover|estimat)= (3 hits; all unrelated to step-length moment identifiability).
+- *BFSS (2006) citing pool (=W2153077274=, 71 OpenAlex records):* Screened over =title || abstract= with case-insensitive broad regex =(skewness|weighted sphere|random walk|walk moment|bessel moment|phasor|characteristic function|moment|cumulant|identif|recover|gaussian|pearson)= (3 hits: =arXiv:2609.27268=, =10.1016/j.jalgebra.2025.01.010=, =10.4171/jems/861=; zero hits on skewness, walks, or Bessel moments).
+- *Direct OpenAlex topic searches (=api.openalex.org/works?search=...=):* 12 queries covering planar walk moment recurrences, unequal-mass sunset Picard–Fuchs order, Pearson walk moment identifiability, random phasor sums, non-Gaussian light scattering, NWDP/TWDP moment estimation, and fast weighted skewness / walk moment computation.
+- *zbMATH Open (=api.zbmath.org/v1/document/_search?search_string=...=):*
+  - =Picard-Fuchs sunset order=: HTTP 200, 3 hits (=Zbl 1319.81044=, =Zbl 1509.14020= Lairez–Vanhove 2023, =Zbl 1541.14014=).
+  - =random walk moment recurrence unequal=, =Pearson random walk identifiability=, =power sums skewness algorithm=: HTTP 404 (zbMATH Open v1 zero-result response).
+
+* Source register and read depths
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e51bf49137
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+| Source | Version & Access | Cache key & SHA-256 | Read depth & sections |
+|--------+------------------+---------------------+-----------------------|
+| Borwein–Straub–Wan–Zudilin (2012), *Densities of Short Uniform Random Walks*, Canad. J. Math. 64(5), 961–990 | Published PDF via MPIM/litcache | =10.4153/CJM-2011-079-2=, =5249380590211e1e61f3ce02aade99755922e062b7641ea438d2a1284664033c= | =partial= (pp. 961–966: Abstract, §§1–2.1, Remark 2.1, Thms. 2.2–2.7; pp. 987–990: Appendix end, References) |
+| Borwein–Nuyens–Straub–Wan (2011), *Some arithmetic properties of short random walk integrals*, Ramanujan J. 26(1), 109–132 | Preprint dated 2011-06-01 via litcache; published DOI verified in Crossref | =10.1007/s11139-011-9325-y=, =ef5f22ea2d98df9cf30be1ceba4c8e67fb2a820ca9a46e52a729fcfb99f90bca= | =partial= (pp. 1–8: Abstract, §§1–2, Prop. 1, eq. (14), Thms. 1–2) |
+| Bostan–Flajolet–Salvy–Schost (2006), *Fast computation of special resultants*, J. Symbolic Comput. 41(1), 1–29 | Preprint =BoFlSaSc05.pdf= dated 2005-06-27 via litcache; published vol./pp. verified via Crossref | =10.1016/j.jsc.2005.07.001=, =19db312c68f997949db342a050df568a009a340dd5026e4584e2c4fa59fcc375= | =partial= (pp. 1–13: Abstract, §1 Thm. 1, §2 Props. 1–2, Lemmas 1–2, Cor. 1, §§3.1–3.2; pp. 29–35: §5 end, References) |
+| Bailey–Borwein–Broadhurst–Glasser (2008), *Elliptic integral evaluations of Bessel moments*, J. Phys. A 41(20), 205203 | Preprint =arXiv:0801.0891v2= via litcache; published DOI verified via Crossref | =arXiv:0801.0891=, =6bdc9c1b09c8c3ad8741e182542aee77c26645248672a2e684a9d1a3859350c6= | =partial= (pp. 1–3: Abstract, §1 eqs. (1)–(13), §2 eqs. (14)–(18)) |
+| Borwein–Salvy (2008), *A proof of a recursion for Bessel moments* | Preprint =arXiv:0706.1409v2= via litcache | =arXiv:0706.1409=, =c2e329cd6b5da211a2e14ae7a16ad06579b2f7df15316c8ce49de0d08beecfcf= | =partial= (pp. 1–6: Abstract, §1 Thm. 1, §2 Prop. 1 & Lemma 1, §3 Lemmas 2–3) |
+| Almkvist (2008), *Apéry, Bessel, Calabi–Yau and Verrill* | Preprint =arXiv:0808.1480v1= via litcache | =arXiv:0808.1480=, =d2f1d187ffde18fe9015bb9bf57d872e38f788583554d140eb2f24f9f00630bb= | =partial= (pp. 1–5: Intro Main Theorem, §I four/five/six Bessel functions) |
+| Broadhurst (2016), *Feynman integrals, L-series and Kloosterman moments* | Preprint =arXiv:1604.03057v1= via litcache | =arXiv:1604.03057=, =3193dac5e7c8247aa60e338d7055a17d5e48998705328453e287b98c67cb3105= | =partial= (pp. 1–6: Abstract, §1 & §§1.1–1.4) |
+| Verrill (2004), *Sums of squares of binomial coefficients, with applications to Picard–Fuchs equations* | Preprint =arXiv:math/0407327v1= via litcache | =arXiv:math/0407327=, =49539681097bfb8f6fc5272402d6bbdd0db8fec865516a529eba310c6185cc9d= | =partial= (pp. 1–3: Abstract, §1; pp. 7–11: §3 Lemma 4, Cors. 5–6, Remark 7, §4.1 Thm. 8) |
+| Lairez–Vanhove (2023), *Algorithms for minimal Picard–Fuchs operators of Feynman integrals*, Lett. Math. Phys. 113 | Preprint =arXiv:2209.10962= via litcache; published DOI verified via Crossref | =arXiv:2209.10962=, =503738f9aee64b767ba5e93bcd1ff9ea0eff763a40d177564c14fc78df00f717= | =partial= (§4 pp. 20–22, Conjecture 4.0.1, eqs. (4.2)–(4.10)) |
+| Vanhove (2014), *The physics and the mixed Hodge structure of Feynman integrals*, Proc. Symp. Pure Math. 88 | Preprint =arXiv:1401.6438= via litcache | =arXiv:1401.6438=, =d1097b68e17edc87401039e2b0cd048d99f638051a3683d1fdc551e16cd246a2= | =partial= (Contents & targeted search of §§9.2, 10.2) |
+| Vanhove (2026), *The multiloop sunset to all orders*, Ann. Henri Poincaré | Preprint =arXiv:2603.03183v2= via litcache | =arXiv:2603.03183=, =c0d096179ad2dfe8d82cf7d44290a033ad16c8538eb8fa63900d73b974b8915b= | =partial= (pp. 1–4: Abstract, §1; pp. 6–9: §2 end, §3 Prop. 3.1) |
+| Mishnyakov–Morozov–Suprun (2023), *Position space equations for Banana Feynman diagrams* | Preprint =arXiv:2303.08851v1= via litcache | =arXiv:2303.08851=, =ea4df43b85e761d43d580e5a97943f166b41f77545b29cf4b5c96c11374c51a6= | =partial= (pp. 1–4: Abstract, §1, §§2.1.1–2.1.2) |
+| Mishnyakov–Morozov–Reva–Suprun (2024/2025), *From equations in coordinate space to Picard–Fuchs and back*, Int. J. Mod. Phys. A 40(07) | Preprint =arXiv:2404.03069v1= via litcache | =arXiv:2404.03069=, =c35e9209bd255d64d385af00410cf44dd265de7a082ad78dbc15e4526712ed61= | =partial= (pp. 1–4: Abstract, §1; pp. 32–35: §§5.2–5.3) |
+| Flieger (2025), *D-ideal of generic mass banana integrals in dimensional regularization* | Preprint =arXiv:2508.04309v1= via litcache | =arXiv:2508.04309=, =dbcc39b766f0095d2e97ce1704322a3bbbea1ce006b5fdfe7141374421598452= | =partial= (pp. 1–4: Abstract, §1, §§2.1–2.2) |
+| Brunello–Flieger–Goto–Matsubara-Heo–Takayama (2026), *Banana D-modules* | Preprint =arXiv:2611.27546v1= via litcache | =arXiv:2611.27546=, =7ec6a8f3cd18a6c898f677aef31f3df5af3b2a265382f4ae0487362b6fbd9a6b= | =partial= (pp. 1–5: Abstract, §1 Thms. 1.1, 6.1, 8.2, §2 Def. 2.1) |
+| Chun (2018), *A generalized fading model with multiple specular components* | Preprint =arXiv:1810.05258v1= via litcache | =arXiv:1810.05258=, =f0735a2934fdc7ff99cad9f5a988f7bd68a4ea6ab0df42120b9d709dd33c6420= | =partial= (pp. 1–6: Abstract, §§I–II; §III eqs. (16)–(18)) |
+| Pearson (1905a, =10.1038/072294b0=; 1905b, =10.1038/072342a0=; 1906), Rayleigh (1905, =10.1038/072318a0=; 1919, =10.1080/14786440408635894=), Kluyver (1905) | Bibliographic data verified via Crossref & BSWZ (2012) / BNSW (2011) | Not cached (Zenodo PDFs returned HTTP 403) | =secondary only= (via BSWZ 2012 §§1–2 and BNSW 2011 §1, both =partial=) |
+| Schönhage (1982, 1993), Brent (1976), Sieveking (1972), Kung (1974), Pan (2000) | Bibliographic data verified via BFSS (2006) References | Not cached | =secondary only= (via BFSS 2006 §§1–2, =partial=) |
+| Joyce (2019, =10.1088/1751-8121/ab0339=), Lee–Pomeransky (2019, =10.1007/jhep08(2019)027=), Kreimer (2023, =10.1007/s11005-023-01660-4=), Romero-Jerez–López-Martínez–Peña-Martín (2022, =10.1109/tvt.2022.3141949=), López-Fernández–Moreno-Pozas–López-Martínez (2016, =10.3390/s16071014=) | OpenAlex metadata & abstract | Not cached | =abstract/metadata only= |
+
+* Coverage statement and open gaps
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e496f94c20
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+- *Covered:* OpenAlex, Crossref, Semantic Scholar (with rate-limit 429 on Broadhurst 2016 and Chun 2018; OpenAlex supplied the larger citing sets for both), zbMATH Open, and shared local litcache PDFs.
+- *NOT COVERED:* MathSciNet (requires institutional authentication), Google Scholar (blocks automated access). Accordingly, absence-of-prior-work verdicts remain qualified by "to our knowledge" and do not claim exhaustive coverage of non-indexed proceedings or monographs.
+- *Historical PDFs:* Zenodo copies of Rayleigh (1905, 1919) returned HTTP 403; Pearson (1905a,b), Rayleigh (1905, 1919), Kluyver (1905), and Schönhage (1982) are verified at bibliographic level via Crossref and at content level via BSWZ (2012), BNSW (2011), and BFSS (2006) (=secondary only=).
+
+* Affected surfaces checklist
+:PROPERTIES:
+:ID: org:01a2769a-dfef-7492-ba6b-a1e376d3fbe7
+:ADDED: [2026-12-14 Mon 15:09]
+:END:
+
+Per =notes/literature-audit-conventions.md= (§ "Novelty text has one home"), surfaces carrying wording for these three papers:
+
+1. =papers/sunset-order/sunset-order.tex= and =papers/sunset-order/README.md= — *updated on C1585*.
+2. =papers/radial-moment-inversion/main.tex=, =coordinates.tex=, =radial-refs.tex=, =README.md= — *updated on C1585*.
+3. =papers/weighted-sphere-moments/main.tex=, =recovery.tex=, =README.md= — *updated on C1585*.
+4. =papers/summary/= (=ABSTRACTS.md=, =README.md=, =docs/data.js=, =atlas/atlas.pdf=) — *out of C1585 allowed paths; flagged in revision notes for Tavis's next release/sync pass*.
+5. Standalone mirrors under =~/src/math-papers/= — *out of C1585 allowed paths (no release or deposit on this card); flagged in revision notes*.

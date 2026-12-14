@@ -1,0 +1,79 @@
+#+title: C1585 — Zenodo Revision Notes for Attribution and Wording Updates
+#+date: 2026-12-14
+
+* Summary
+:PROPERTIES:
+:ID: org:01a2769d-c88c-716e-8e2c-d140f05ece3e
+:ADDED: [2026-12-14 Mon 15:13]
+:END:
+
+All three papers below received citation and wording updates only. No theorem
+statement, proof argument, computational artifact, visual companion, DOI badge,
+or mandatory block (AI assistance disclosure, author line, license) was altered.
+Each paper carries forward its existing editorial brief and review record
+(=notes/editorial/checklist.md= metadata/attribution revision rule). Full
+literature-audit evidence and read depths live in [[file:literature-audit.org][literature-audit.org]].
+No Zenodo deposit or standalone mirror push was performed on this card.
+
+* =sunset-order= (*The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil*)
+:PROPERTIES:
+:ID: org:01a2769d-c88c-716e-8e2c-d13f4d31cce9
+:ADDED: [2026-12-14 Mon 15:13]
+:END:
+
+- *Concept DOI:* =10.5281/zenodo.25128649= (original v1: =10.5281/zenodo.25128650=, 2026-12-12).
+- *Rebuilt PDF:* =papers/sunset-order/sunset-order.pdf= (17 pages, SHA-256 =d5a983a0fb2fbbf9daba840952efccdb431c691ecc3c3fa8f3bebbe01f52774b=). Visual companion =visual_proof/sunset-guide.pdf= and all 8 PNGs are byte-identical.
+- *Build gate:* =make -C papers/sunset-order update && make -C papers/sunset-order check= passed (=Reproduced 10 files=, zero warnings/overfulls, zero undefined references).
+- *Changed sections and reason:*
+  1. *Abstract and =README.md= lede:* Identified the planar walk explicitly as Pearson's planar random walk with unequal step lengths and phrased $d$ as the least coefficient degree in a polynomial recurrence for its even moments.
+  2. *Section 1 (=Context=, =The torus period=, =The closed order=):* Added classical walk and Bessel-moment references (Pearson 1905, Rayleigh 1905, Kluyver 1905, Verrill 2004, Bailey–Borwein–Broadhurst–Glasser 2008, Borwein–Salvy 2008, Borwein–Nuyens–Straub–Wan 2011, Borwein–Straub–Wan–Zudilin 2012, Broadhurst 2016); credited Verrill (2004) for the weighted multinomial-square sequence and its $2^{n-1}+1$-term recurrence bound; reworded the Bessel generating-series sentence so the factorization is credited as classical rather than presented as new.
+  3. *Section 2 (=sec:bessel=):* Identified $f_a(u)=I_0(2a\sqrt u)$ and cited BNSW (2011), BSWZ (2012), and BBBG (2008) for the classical Bessel product factorization.
+  4. *Section 11 (=sec:moments=):* Noted that $d=n-1$ recovers the coefficient degree of the explicit equal-step recurrences (Verrill 2004, BNSW 2011, BSWZ 2012) while fixing the minimal degree left open by Verrill (2004, Cor. 6, Rem. 7) for unequal steps.
+  5. *References:* Added the nine verified bibliography entries (=BBBG=, =BNSW=, =BSal=, =BSWZ=, =Bro16=, =Klu=, =Pea=, =Ray=, =Ver04=).
+- *Suggested Zenodo release note:*
+  "Added classical citations and attribution for Pearson's planar random walk, the Bessel product generating-series factorization (Section 2), Bessel-moment recurrences, and Verrill's weighted multinomial-square recurrences (Sections 1 and 11). No changes to theorems or proofs."
+
+* =radial-moment-inversion= (*Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise*)
+:PROPERTIES:
+:ID: org:01a2769d-c88c-716e-8e2c-d13eec1787a9
+:ADDED: [2026-12-14 Mon 15:13]
+:END:
+
+- *Concept DOI:* =10.5281/zenodo.25167016= (original v1: =10.5281/zenodo.25167017=, 2026-12-13).
+- *Rebuilt PDF:* =papers/radial-moment-inversion/main.pdf= (20 pages, SHA-256 =f59ade968e26e0c6e90b10b4b175614483353e88c4692c19dced57a21b57cce3=). Visual companion untouched.
+- *Build gate:* =make -C papers/radial-moment-inversion update && make -C papers/radial-moment-inversion check= passed (zero warnings/overfulls, zero undefined references).
+- *Changed sections and reason:*
+  1. *Abstract and =README.md= lede:* Named the unperturbed step sum as Pearson's planar random walk.
+  2. *Section 1 (=main.tex=):* Identified $\sum_{i=1}^n \sqrt{x_i}\,U_i$ as Pearson's planar random walk with classical references (Pearson 1905, Rayleigh 1905 and 1919, Kluyver 1905).
+  3. *Section 2 (=coordinates.tex=):* Identified $f(u)=I_0(2\sqrt u)$ and cited Kluyver (1905), BNSW (2011), and BSWZ (2012) for the classical Bessel generating-series factorization of the even walk moments at eq. =eq:projection=; recorded the noiseless baseline ($G=0$, $n$ moments via Newton's identities) before the unknown-noise coupling.
+  4. *Section 2.2 (=Comparison with forward and inverse results=):* Situated Theorems =thm:main=–=thm:risk= explicitly against both the forward planar-walk literature (Pearson, Rayleigh, Kluyver, BNSW, BSWZ) and the fading/specular-wave literature (Chun, Njemcevic–Kaljic–Maric, Romero-Jerez–Lopez-Martinez), using a qualified "to our knowledge" statement matching the literature-audit coverage boundary.
+  5. *References (=radial-refs.tex=):* Added six verified bibliography entries (=bnsw=, =bswz=, =kluyver=, =pearson=, =rayleigh05=, =rayleigh19=).
+- *Suggested Zenodo release note:*
+  "Named the setting as Pearson's planar random walk with classical references (Pearson, Rayleigh, Kluyver), cited Borwein–Nuyens–Straub–Wan (2011) and Borwein–Straub–Wan–Zudilin (2012) for the Bessel moment factorization, and situated the identifiability theorems against the random-walk and fading literature. No changes to theorems or proofs."
+
+* =weighted-sphere-moments= (*Survival of Singularities in Weighted Sample Skewness*)
+:PROPERTIES:
+:ID: org:01a2769d-c88c-716e-8e2c-d13db41ef48c
+:ADDED: [2026-12-14 Mon 15:13]
+:END:
+
+- *Concept DOI:* =10.5281/zenodo.25156703= (original v1: =10.5281/zenodo.25156704=, 2026-12-13).
+- *Rebuilt PDF:* =papers/weighted-sphere-moments/main.pdf= (15 pages, SHA-256 =88ecaf1cbcb4f24861ff3ea5807e6028c1ff9b458f5249a67f71a4d589dafef2=). Visual companion =visual_proof/survival.pdf= and all 8 PNGs verified byte-identical.
+- *Build gate:* =make -C papers/weighted-sphere-moments update && make -C papers/weighted-sphere-moments check= passed (zero warnings/overfulls, zero undefined references).
+- *Changed sections and reason:*
+  1. *Abstract and =README.md= lede:* Presented the quasi-linear forward and inverse bounds as an application of the power-sum generating-series method and fast Newton-basis conversion.
+  2. *Section 1 (=Related work= in =main.tex=):* Credited Bostan, Flajolet, Salvy, and Schost (2006) for the power-sum generating-series method and Schönhage (1982) and Brent (1976) for fast characteristic-zero Newton-identity conversions, alongside Bostan and Schost (2005) for fast Newton-basis conversion.
+  3. *Section 5 (=recovery.tex=, =Cost in either direction=, =Raw moments=, =The inverse=):* Cited BFSS (2006), Schönhage (1982), and Brent (1976) directly at the fast series arithmetic, monomial-to-power-sum conversion, and exponential polynomial-recovery steps, presenting Theorem =thm:recovery= explicitly as an application of those methods to the weighted skewness sphere.
+  4. *References (=main.tex=):* Added three verified bibliography entries (=BFSS=, =Br76=, =Sch82=).
+- *Suggested Zenodo release note:*
+  "Added citations to Bostan–Flajolet–Salvy–Schost (2006), Schönhage (1982), and Brent (1976) for the power-sum generating-series method and fast Newton-identity conversions, presenting Theorem 1.3 explicitly as their application (together with the mean-removal operator and Bostan–Schost 2005) to the weighted skewness sphere. No changes to theorems or proofs."
+
+* Pre-release checklist for Tavis (out of C1585 scope)
+:PROPERTIES:
+:ID: org:01a2769d-c88c-716e-8e2c-d13c4b601513
+:ADDED: [2026-12-14 Mon 15:13]
+:END:
+
+1. Sync each updated manuscript to its standalone local Git mirror under =~/src/math-papers/<paper-alias>= (follow =notes/export-and-mirror-conventions.md=).
+2. Refresh =papers/summary/= (=ABSTRACTS.md=, =README.md=, =docs/data.js=, =atlas/atlas.pdf=) if the revised lede sentences should be propagated there.
+3. Publish new Zenodo versions under the existing concept DOIs above when ready.

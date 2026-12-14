@@ -19,7 +19,12 @@ $\phi$. Averaging in $\phi$ now gives
 The identity holds near zero. Before taking logs it also holds
 on the negative real axis by the same projection with imaginary
 argument. The power series converge there since $H$ has a positive
-exponential moment.
+exponential moment. Here $f(u)=I_0(2\sqrt u)$ is the modified Bessel
+series; for $G=0$, the identity
+$\sum_{j\ge0}m_j u^j/(j!)^2=\prod_i f(x_i u)$ is the classical Bessel
+generating-series factorization of the even moments of Pearson's walk
+(cf.~\cite{kluyver}, \cite[Prop.~1, (14)]{bnsw},
+\cite[\S2, Rem.~2.1]{bswz}).
 
 Dividing $(u\partial_u)^2 f=uf$ by $f$ gives $a_1=1$ and
 $j a_j=\sum_{i=1}^{j-1}a_i a_{j-i}$ for $j\ge2$.
@@ -29,6 +34,10 @@ In particular all $a_j$ are positive. Thus we may use coordinates
  Y_1=s+P_1,\qquad Y_j=P_j/j+c_j(t)\quad(j\ge2),
  \qquad c_{2r}(t)=\frac{b_r t^r}{2r b_{2r}},\quad c_{2r+1}=0 .
 \]
+Without additive noise ($G=0$), we have $Y_j=P_j/j$ for every $j\ge1$,
+so the first $n$ moments immediately determine the squared step lengths
+by Newton's identities. Unknown Gaussian noise couples $P_1$ with $s$
+and shifts every even power sum $P_{2r}$ by $c_{2r}(t)$.
 For each prefix the two changes of coordinates are triangular
 polynomials with nonzero constant diagonals. They preserve
 regularity and openness, and distort distances on bounded sets
@@ -92,15 +101,25 @@ walks and the signal can become arbitrarily small. Without a shortlist
 we must rule out every other fit.
 
 \subsection{Comparison with forward and inverse results}
-In a two-wave model with isotropic noise, Njemcevic, Kaljic
-and Maric~\cite{twdp} use the second, fourth and sixth moments
-of the envelope, our $m_1,m_2,m_3$. The unknown eigenvalue
-difference here changes that problem. Chun~\cite[Eq.~(17)]{chun}
+In the planar random-walk literature following Pearson~\cite{pearson},
+Rayleigh~\cite{rayleigh05,rayleigh19} and Kluyver~\cite{kluyver},
+Borwein, Nuyens, Straub and Wan~\cite{bnsw} and Borwein, Straub, Wan
+and Zudilin~\cite{bswz} study closed forms, recurrences and densities
+for fixed (primarily unit) step lengths rather than inverse recovery of
+unknown lengths from radial moments. In a two-wave model with isotropic
+noise, Njemcevic, Kaljic and Maric~\cite{twdp} use the second, fourth
+and sixth moments of the envelope, our $m_1,m_2,m_3$. The unknown
+eigenvalue difference here changes that problem. Chun~\cite[Eq.~(17)]{chun}
 gives a forward recursion with squared binomial coefficients.
 Division by $(j!)^2$ turns that convolution into multiplication
-for independent isotropic components. The Gaussian alone with
-unequal positive variances gives the squared Hoyt model
-of Romero-Jerez and Lopez-Martinez~\cite{hoyt}.
+for independent isotropic components, recovering the classical Bessel
+product~\cite[(14)]{bnsw}, \cite[\S2]{bswz} with an added diffuse
+factor. The Gaussian alone with unequal positive variances gives the
+squared Hoyt model of Romero-Jerez and Lopez-Martinez~\cite{hoyt}.
+To our knowledge, Theorems~\ref{thm:main}--\ref{thm:risk} give the
+first sharp deterministic moment counts, fold obstructions, uniform
+H\"older exponents and minimax rates for Pearson's walk perturbed by
+unknown anisotropic Gaussian noise.
 
 There is also a useful generic comparison for bounded readings.
 In the tradition of Sontag's experiment count~\cite{sontag},

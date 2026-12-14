@@ -8,6 +8,7 @@
 
 =c set <ID> done --note ...= appends a dated receipt here.
 
+- [2026-12-14 Mon 15:13] [[file:../C1585/index.org][C1585]] — Completed literature audit (no pre-emption; citation opportunities across all three papers), added verified citations and wording updates to sunset-order, radial-moment-inversion, and weighted-sphere-moments, verified clean Nix builds and byte-reproducible checks, and recorded Zenodo revision notes in notes/C1585/revision-notes.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: priority

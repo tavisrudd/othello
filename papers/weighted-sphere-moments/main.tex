@@ -35,10 +35,11 @@ at one height can cancel for any prescribed positive odd number of
 orders. Separating Airy oscillations on three rays gives multiplicities
 that determine the least differential order of the characteristic
 function and the least recurrence width of the even moments.
-The width is generically exponential. Yet for known \(n\ge3\) we
-compute the first \(n-1\) nonconstant even moments in quasi-linear
-arithmetic time. From these exact moments we recover, in the same
-time bound, the monic polynomial whose roots are the normalized weights.
+The width is generically exponential. Yet for known \(n\ge3\),
+applying the power-sum generating-series method and fast Newton-basis
+conversion computes the first \(n-1\) nonconstant even moments in
+quasi-linear arithmetic time, and recovers from them, in the same time
+bound, the monic polynomial whose roots are the normalized weights.
 \end{abstract}
 
 \section{A missing term}\label{sec:question}
@@ -161,8 +162,12 @@ dilations, allowing all additive relations among them. To pass from
 these products to exact orders on the centered sphere, we use both
 a local comparison at each critical point and an exact Fourier
 transform that retains the endpoint at radius zero.
-Section~\ref{sec:recovery} gives a separate proof of
-Theorem~\ref{thm:recovery} by removing the Gaussian mean in formal series.
+Section~\ref{sec:recovery} proves Theorem~\ref{thm:recovery} by
+removing the Gaussian mean in formal series via a lowering operator
+and applying to the weighted sphere the power-sum generating-series
+method of Bostan, Flajolet, Salvy and Schost~\cite{BFSS}, using fast
+Newton-identity conversions~\cite{Sch82,Br76} together with the fast
+Newton-basis conversion of Bostan and Schost~\cite[\S3.1]{BS}.
 
 \input{oscillations}
 \input{collisions}
@@ -170,11 +175,20 @@ Theorem~\ref{thm:recovery} by removing the Gaussian mean in formal series.
 \input{recovery}
 \clearpage
 \input{disclosure}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{BFSS}
+A.~Bostan, P.~Flajolet, B.~Salvy and \'E.~Schost,
+\emph{Fast computation of special resultants},
+\href{https://doi.org/10.1016/j.jsc.2005.07.001}{J. Symbolic Comput. \textbf{41} (2006), 1--29}.
 \bibitem{BS}
-A.~Bostan and É.~Schost,
+A.~Bostan and \'E.~Schost,
 \emph{Polynomial evaluation and interpolation on special sets of points},
 \href{https://doi.org/10.1016/j.jco.2004.09.009}{J. Complexity \textbf{21} (2005), 420--446}.
+\bibitem{Br76}
+R.~P.~Brent,
+\emph{Multiple-precision zero-finding methods and the complexity of
+elementary function evaluation}, in \emph{Analytic Computational
+Complexity} (Pittsburgh, 1975), Academic Press (1976), 151--176.
 \bibitem{KSS}
 M.~Kastner, O.~Schnetz and S.~Schreiber,
 \emph{Nonanalyticities of the entropy induced by saddle points of the
@@ -196,5 +210,9 @@ Y.~Qin, \emph{Hodge numbers of motives attached to Kloosterman and Airy moments}
 T.~Rudd, \emph{Reconstructing the Distribution of Sample Skewness at Fixed
 Sample Size}, \href{https://doi.org/10.5281/zenodo.25115445}{Zenodo,
 version 0.6.0} (2026).
+\bibitem{Sch82}
+A.~Sch\"onhage,
+\emph{The fundamental theorem of algebra in terms of computational
+complexity}, Technical Report, Universit\"at T\"ubingen (1982).
 \end{thebibliography}
 \end{document}

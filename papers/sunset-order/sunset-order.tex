@@ -56,8 +56,9 @@ and their derivatives require order at least $d$. The extra solution
 comes from one more power of the logarithm at large momentum.
 We prove joint algebraic independence up to order $d-1$ for each integral
 when the mass multisets differ and each has distinct subset sums. We also
-interpret $d$ as the optimal coefficient degree in a recurrence for
-planar walk moments.
+interpret $d$ as the least coefficient degree in a polynomial recurrence
+for the even moments of Pearson's planar random walk with unequal step
+lengths.
 \end{abstract}
 
 \section{One period and a projective question}
@@ -199,6 +200,21 @@ each fixed positive mass list. Its coefficients can depend on the
 masses. The lower bound concerns even nonlinear equations over
 the closed period field.
 
+On the random-walk side, the squared-distance moments $M_k$ belong to the
+classical planar walk of Pearson \cite{Pea}, Rayleigh \cite{Ray} and
+Kluyver \cite{Klu}. For unit steps, their multinomial-square formula,
+Bessel generating series and explicit polynomial recurrences of degree
+$n-1$ appear in Verrill \cite[Thm.~1]{Ver04}, Borwein, Nuyens, Straub
+and Wan \cite[Prop.~1, (14), Thm.~1]{BNSW} and Borwein, Straub, Wan and
+Zudilin \cite[\S2]{BSWZ}; see also Bailey, Borwein, Broadhurst and
+Glasser \cite{BBBG}, Borwein and Salvy \cite{BSal} and Broadhurst
+\cite{Bro16} for the parallel Bessel moment recurrences and their
+connection to sunset periods. For arbitrary weights $m_i^2$, Verrill
+\cite[\S3, Cor.~6]{Ver04} showed that $M_k$ satisfies a polynomial
+recurrence with at most $2^{n-1}+1$ terms and left the coefficient degree
+open \cite[Rem.~7]{Ver04}. Corollary~\ref{cor:moment-degree} fixes the
+minimal coefficient degree $d=D-b-c$ for every fixed positive mass list.
+
 \paragraph{The torus period.}
 On setting $x_i=e^{\ii\theta_i}/m_i$ and fixing a common rotation,
 $\omega_s$ becomes a constant times the product angle measure divided
@@ -210,13 +226,16 @@ fixed nonzero factor its period is
  \binom{k}{r_1,\ldots,r_n}^{\!2}\prod_i m_i^{2r_i}.
 \end{equation}
 Expanding a power and its conjugate proves the formula, as only matching
-exponents survive integration. This is the weighted series of Vanhove
-\cite[(32), (36)]{V}. Any operator in \eqref{eq:cert} kills it.
+exponents survive integration. This is the weighted multinomial-square
+sequence of Verrill \cite[(1)]{Ver04} and Vanhove \cite[(32), (36)]{V},
+extending the unit-step planar walk moments \cite[Prop.~1]{BNSW},
+\cite[(2.4)]{BSWZ}. Any operator in \eqref{eq:cert} kills it.
 
 \paragraph{The closed order.}
-First divide the coefficients $M_k$ by $(k!)^2$. The new series factors
-into Bessel functions. We prove that every nonzero rational row of
-their tensor system is cyclic, even when signed sums of masses coincide.
+Dividing the coefficients $M_k$ by $(k!)^2$ yields the classical Bessel
+product generating series \cite[(14)]{BNSW}, \cite[\S2]{BSWZ}. We prove
+that every nonzero rational row of its tensor system is cyclic, even when
+signed sums of masses coincide.
 Each rank loss on page~\pageref{th:main} is the dimension of a kernel at the lower limit of a Laplace
 integral. Second, we show that analytic continuations of the torus
 functional detect the whole subsystem containing the form. This gives
@@ -226,8 +245,10 @@ Section~\ref{sec:twice} to Section~\ref{sec:moments}.
 
 \section{How to separate coincident frequencies}\label{sec:bessel}
 
-Set $\vartheta=u\partial_u$ and $f_a(u)=\sum_{k\ge0}a^{2k}u^k/(k!)^2$.
-Then $\vartheta^2f_a=a^2u f_a$ and \eqref{eq:series} gives
+Set $\vartheta=u\partial_u$ and $f_a(u)=\sum_{k\ge0}a^{2k}u^k/(k!)^2=I_0(2a\sqrt u)$.
+Then $\vartheta^2f_a=a^2u f_a$, and \eqref{eq:series} gives the classical
+Bessel product factorization (cf.~\cite[Prop.~1, (14)]{BNSW},
+\cite[\S2, Rem.~2.1]{BSWZ}, \cite{BBBG}):
 \[
  F(u)=\sum_{k\ge0}\frac{M_k u^k}{(k!)^2}
      =\prod_{j=1}^l f_{a_j}(u)^{n_j}.
@@ -1177,6 +1198,11 @@ Reindexing the least shift to zero gives a recurrence of degree at
 most $d$.
 \end{proof}
 
+For equal step lengths, $d=n-1$ recovers the coefficient degree of the
+explicit recurrences in \cite[Thm.~1]{Ver04}, \cite[Thm.~1]{BNSW} and
+\cite[Thm.~2.6]{BSWZ}; for unequal step lengths it gives the minimal
+coefficient degree left open in \cite[Cor.~6, Rem.~7]{Ver04}.
+
 For example six edges with three mass values allow three different
 orders. The table follows by multiplying the three factors in
 \eqref{eq:counts}.
@@ -1207,12 +1233,28 @@ AI-assisted material, and assumes responsibility for all content.
 \small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
+\bibitem{BBBG} D. H. Bailey, J. M. Borwein, D. Broadhurst and M. L. Glasser,
+\emph{Elliptic integral evaluations of Bessel moments and applications},
+\href{https://doi.org/10.1088/1751-8113/41/20/205203}{J. Phys. A \textbf{41} (2008), 205203}.
 \bibitem{BD} K. B\"onisch, C. Duhr, F. Fischbach, A. Klemm and C. Nega,
 \emph{Feynman integrals in dimensional regularization and extensions
 of Calabi--Yau motives}, \href{https://arxiv.org/abs/2108.05310v1}{arXiv:2108.05310v1}.
 \bibitem{BF} K. B\"onisch, F. Fischbach, A. Klemm, C. Nega and R. Safari,
 \emph{Analytic structure of all loop banana amplitudes},
 \href{https://arxiv.org/abs/2008.10574v3}{arXiv:2008.10574v3}.
+\bibitem{BNSW} J. M. Borwein, D. Nuyens, A. Straub and J. Wan,
+\emph{Some arithmetic properties of short random walk integrals},
+\href{https://doi.org/10.1007/s11139-011-9325-y}{Ramanujan J. \textbf{26} (2011), 109--132}.
+\bibitem{BSal} J. M. Borwein and B. Salvy,
+\emph{A proof of a recursion for Bessel moments},
+\href{https://arxiv.org/abs/0706.1409v2}{arXiv:0706.1409v2}.
+\bibitem{BSWZ} J. M. Borwein, A. Straub, J. Wan and W. Zudilin
+(with an appendix by D. Zagier),
+\emph{Densities of short uniform random walks},
+\href{https://doi.org/10.4153/CJM-2011-079-2}{Canad. J. Math. \textbf{64} (2012), 961--990}.
+\bibitem{Bro16} D. Broadhurst,
+\emph{Feynman integrals, $L$-series and Kloosterman moments},
+\href{https://arxiv.org/abs/1604.03057v1}{arXiv:1604.03057v1}.
 \bibitem{Del} P. Deligne, \emph{Th\'eorie de Hodge II},
 \href{https://doi.org/10.1007/BF02684692}{Publ. Math. IH\'ES \textbf{40} (1971), 5--57}.
 \bibitem{Reg}
@@ -1226,14 +1268,23 @@ aux diff\'erences},
 \bibitem{HV} K. Hulek and H. Verrill, \emph{On modularity of rigid and
 nonrigid Calabi--Yau varieties associated to the root lattice $A_4$},
 \href{https://arxiv.org/abs/math/0304169v5}{arXiv:math/0304169v5}.
+\bibitem{Klu} J. C. Kluyver, \emph{A local probability problem},
+Proc. K. Ned. Akad. Wet. \textbf{8} (1905), 341--350.
 \bibitem{Ko} S. Kotlewski, \emph{Flux Compactifications and Feynman
 Integrals -- Calabi--Yau Geometries in Physics}, Mainz dissertation,
 \href{https://doi.org/10.25358/openscience-10735}{doi:10.25358/openscience-10735}.
 \bibitem{LV} P. Lairez and P. Vanhove, \emph{Algorithms for minimal
 Picard--Fuchs operators of Feynman integrals},
 \href{https://arxiv.org/abs/2209.10962v2}{arXiv:2209.10962v2}.
+\bibitem{Pea} K. Pearson, \emph{The problem of the random walk},
+\href{https://doi.org/10.1038/072294b0}{Nature \textbf{72} (1905), 294}.
+\bibitem{Ray} Lord Rayleigh, \emph{The problem of the random walk},
+\href{https://doi.org/10.1038/072318a0}{Nature \textbf{72} (1905), 318}.
 \bibitem{V} P. Vanhove, \emph{The multiloop sunset to all orders},
 \href{https://arxiv.org/abs/2603.03183v2}{arXiv:2603.03183v2}.
+\bibitem{Ver04} H. A. Verrill, \emph{Sums of squares of binomial
+coefficients, with applications to Picard--Fuchs equations},
+\href{https://arxiv.org/abs/math/0407327v1}{arXiv:math/0407327v1}.
 \end{thebibliography}
 \section*{License}
 \raggedright
