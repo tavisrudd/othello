@@ -1,0 +1,64 @@
+#+title: sym5-fano-selmer · questions for a specialist
+#+date: 2026-12-13
+
+Private reading plan. No message sent. Page numbers refer to
+[[file:sym5_fano_selmer.pdf][the 87-page revision]] at =f0bf76a63=. See Theorem 1.2 on
+page 3 and Theorem 6.4 on page 41 for the common input.
+The two routes are alternatives. A gap specific to one does
+not invalidate the other.
+
+* First priority · the integral supported boundary
+:PROPERTIES:
+:ID: org:01a27359-6062-7156-9e76-eaf1c26cf152
+:ADDED: [2026-12-13 Sun 23:59]
+:END:
+
+Read Lemma 6.13 on pages 68–71 and the preceding incidence
+calculation. Grant the arithmetic and automorphic inputs.
+The desired conclusion is a scalar of valuation a on the
+inertia restriction of the projected cycle. The odd residual
+representation can be reducible.
+
+1. At the specified neat levels, do the graph closure,
+   common refinement and two matching vertices give the
+   asserted supported class before localizing the ambient
+   groups? Is the trace at the chosen base index integral?
+2. In the diagram on page 70, is the specialization of the
+   supported complex equivariant in a model in which the
+   cocycle map $D_C$ is defined? After forgetting the action,
+   does factoring through the constant sheaf establish
+   $Nb_1j=uD_C$ with the stated cone conventions?
+3. Do the chosen projections, signs and reduction maps give
+   the same vertex class at every finite level? Do the vertex
+   and triple relations kill precisely the ambiguities needed
+   for the scalar? A full potential comparison would exceed
+   what is required.
+4. If the answer is yes, check the last passage on pages
+   71–74. Does reduction before imposing the eigencharacter
+   preserve the lower bound through the shorter quotient and
+   the eventual global coordinate?
+
+For any negative answer identify the first arrow or lattice
+requiring an additional assumption. A bounded integral loss
+independent of the moving prime may suffice. A loss depending
+on that prime needs a separate argument.
+
+* Independent questions on the imports
+:PROPERTIES:
+:ID: org:01a27359-6062-7156-9e76-eaf0279315fe
+:ADDED: [2026-12-13 Sun 23:59]
+:END:
+
+- Route (P), §6.5. With the fixed representation and field,
+  does Peng 5.1.8 apply at 29 under the stated comparison
+  assumption? Is a published result available for exactly
+  this use of Hypothesis 3.2.3, including the odd packet?
+- Route (D), §§6.5–6.7. Which listed inputs have the required
+  scope for the definite contributors and the actual levels?
+  In particular check the arbitrary-section doubling identity,
+  local transfer at the moving place and the use of spectral
+  containment plus multiplicities in Theorem 6.8, page 53.
+- The seven-adic basis theorem and numerical enclosures are
+  logically independent of these questions. A favorable
+  answer about the boundary alone would not discharge the
+  automorphic assumptions.
