@@ -76,7 +76,7 @@
       "python3 verification/analytic/replay.py",
       "bash verification/analytic/replay.sh"
     ],
-    "replay_scope": "Full replay recomputes both precision runs; the portable replay checks retained analytic balls, the periods and exact rational endpoint division."
+    "replay_scope": "Full replay recomputes both precision runs; the portable replay checks retained analytic balls, the periods and exact rational endpoint division. Only the narrower comparison assumes central vanishing. The replay cannot establish this assumption."
   },
   "arith-saturation": {
     "role": "Residual and local computations for the divisibility bounds at two, three and five",

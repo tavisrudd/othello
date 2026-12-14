@@ -573,7 +573,7 @@ so the computation leaves \(k_2\) undetermined.
 
 \subsection{The conditional equality}
 
-The criterion below uses five hypotheses. Write \(M\) for the
+The criterion below uses five arithmetic hypotheses. Write \(M\) for the
 rational motivic finite group of the motive with \(\ell\)-adic
 realization \(V_\ell\), and
 \(M'\) for that of its dual.
@@ -602,7 +602,7 @@ Proposition~\ref{prop:green-heights} gives (H3). Hypotheses (H4) and
 \begin{proposition}\label{prop:leading-term-criterion}
 \coverage{absent}\imports{Rudd,BlochKato,BurnsFlach,DW}
 \uses{prop:fano-saturation,prop:local-leading-factors,thm:five-dual-index}
-Assume (H1)--(H5). Use the primitive
+Assume (H1)--(H5) and \(L(3)=0\). Use the primitive
 period \(\Omega=u_+^6|u_-|^3/(2\pi)^3\), where \(u_+,u_-\)
 are the primitive real and imaginary periods of \(dx/(2y)\).
 For \(R=|\det(h(i,j))|\) in the named cycle frame, put
@@ -620,6 +620,10 @@ equivalent to
 \end{proposition}
 
 \begin{proof}
+The completed function is even about \(3\), its completing factor
+is regular and nonzero there, and \(L''(3)>0\)
+by \cite[Theorem~1.2]{Rudd}. Thus \(L(3)=0\) makes \(L''(3)/2\)
+the leading coefficient of the uncompleted function.
 Use the determinant-line normalization of
 \cite[\S5.11--5.15]{BlochKato} and
 \cite[Conjecture 1, (16)--(17), and Conjecture 4]{BurnsFlach}.
@@ -643,7 +647,7 @@ The resulting scalar is
 
 At seven the cup pairing is integral and unimodular in the monomial
 basis, and the Selmer basis and discrete vanishing of
-\cite[Theorems 1.1 and 6.12, \S6.8, (25)]{Rudd} give
+\cite[Theorems~1.1 and~6.14]{Rudd} give
 \(I_7=J_7=1\) and \(\ShaBK_7=0\). Thus every factor of the arithmetic
 quantity has seven-adic valuation zero. Substituting \(q_0\) into
 \eqref{eq:candidate} gives a factor \(5^{j_5-1}\) after writing

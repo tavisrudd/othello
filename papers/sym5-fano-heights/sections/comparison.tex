@@ -1,4 +1,4 @@
-\section{Testing the leading coefficient}\label{sec:comparison}
+\section{Testing the quadratic coefficient}\label{sec:comparison}
 
 Let \(q=\kappa/R\) in the normalization of Section~\ref{sec:analytic-enclosure}.
 \paragraph{The independent numerical check.}
@@ -10,7 +10,7 @@ corrections to the transported real entries in the order \(AA,AB,BB\):
   0,\qquad 144\log 11,\qquad
   (4423680\log3-2678784\log11)/7680 .
 \]
-The height calculation takes no analytic leading coefficient as input.
+The height calculation uses no value of \(L''(3)\).
 
 The coefficient \(496/45\) of Theorem~\ref{thm:finite-matrix} does
 not affect \(R\). The family frame \(F_B\) has mean valuation
@@ -79,9 +79,9 @@ and~\ref{prop:certified-kappa} give
 The signed discrepancy interval contains zero. No denominator bound
 is known that would turn this enclosure into exact equality.
 
-The exact arithmetic criterion in
-Proposition~\ref{prop:leading-term-criterion} has its separate
-realization, index and finiteness hypotheses.
+This comparison retains the constant term in the completed function.
+The leading-term criterion in Proposition~\ref{prop:leading-term-criterion}
+assumes both \(L(3)=0\) and (H1)--(H5).
 
 \begin{problem}[Arithmetic identification of the regulator]\label{prob:archimedean}
 \coverage{absent}\uses{prop:green-heights}
@@ -95,7 +95,7 @@ of Section~\ref{sec:arithmetic} assigned covolume one, compute
 Determine also the remaining cycle and dyadic dual indices in the arithmetic
 criterion.
 \end{problem}
-Under the realization, rank, index and finiteness hypotheses of
+Under all the hypotheses of
 Proposition~\ref{prop:leading-term-criterion}, put \(N=I/180\).
 At \(q=q_0\), the remaining equalities are \(2v_\ell(N)=v_\ell(s)\) for every
 odd \(\ell\) and \(2v_2(N)-v_2(s)=10+k_2+j_2\).
@@ -108,7 +108,7 @@ The persistent record is
 \href{https://doi.org/10.5281/zenodo.24852205}{doi:10.5281/zenodo.24852205}.
 For this version, match the SHA-256 of \path{verification/SHA256SUMS}:
 \begin{verbatim}
-e5f5a8745322af4d7dcffaf4c87eb0910cee41418f84d9c61182c236b8ff03b3
+94b95a7d26afd5c0e1736159cbb7625b31241cd2d1a5c403687d5fa85d38a0e6
 \end{verbatim}
 It identifies the exact evidence independently of the version shown on the
 repository landing page.

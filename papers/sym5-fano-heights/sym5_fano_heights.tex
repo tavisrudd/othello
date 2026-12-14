@@ -22,35 +22,36 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove, by a computer-assisted interval calculation, that for the
-elliptic curve \(176\mathrm{c}2\) the ratio
-\(q=L''(\Sym^5 E,3)/(2\Omega R)\) agrees with \(q_0=1/(2^{13}11^3)\)
-to relative error less than \(5.08\cdot10^{-45}\). Here \(\Omega\) is the
-primitive period and \(R\) is the Beilinson--Bloch height determinant of
-two explicit Fano cycles on \(E^5\). We compute the heights independently
-of the \(L\)-value by combining local intersections with continuation of
-the cycles' normal functions. The number \(q_0\) is read off from the
-computed value; it is the only rational number with denominator at most
-\(10^{44}\) in the enclosure. A rational rescaling of either cycle or of
-the pairing multiplies \(q\) by a rational number, so the agreement does
-not test such normalizations. The Tamagawa factor
-\(c_{11}=1620/1331\) accounts for the \(11^3\) in \(q_0\); the factor
-\(2^{13}\) is unexplained. If \(H^1_f(\Q,V_5)\) has dimension two, the
-dual Selmer lattice at the prime five has index five in the primal
-lattice. Under the realization and finiteness hypotheses, the exact
-leading-term formula at \(q=q_0\) still requires equalities between
-cycle indices and group orders at odd primes as well as a volume and
-index relation at two. Rationality of \(q\) and its exact equality with
-\(q_0\) remain open.
+For the elliptic curve \(176\mathrm{c}2\), we prove by interval
+arithmetic that the ratio \(q=L''(\Sym^5 E,3)/(2\Omega R)\) agrees with
+\(q_0=1/(2^{13}11^3)\) to relative error below \(5.08\cdot10^{-45}\).
+Here \(\Omega\) is the primitive period and \(R\) the Beilinson--Bloch
+height determinant of two explicit Fano cycles on \(E^5\).
+We compute the heights independently of the \(L\)-value by local
+intersection and continuation of normal functions. The bound requires
+no central vanishing. The quadratic term is leading
+precisely when \(L(\Sym^5 E,3)=0\).
+We read \(q_0\) from the enclosure, which contains no other rational
+of denominator at most \(10^{44}\). The comparison cannot detect rational rescalings of
+the cycles or pairing. The Tamagawa factor \(c_{11}=1620/1331\)
+accounts for \(11^3\), while \(2^{13}\) remains unexplained.
+If \(H^1_f(\Q,V_5)\) has dimension two, the dual Selmer lattice at
+five has index five in the primal lattice. Assuming central vanishing
+and the stated arithmetic hypotheses, the leading-term formula at
+\(q=q_0\) requires index and group order equalities at odd primes
+and a volume and index relation at two. Rationality and exact
+equality remain open.
 \end{abstract}
 
 \section{The finite height matrix}\label{sec:introduction}
 Let \(E/\Q\) be \(y^2=x^3-x^2-77x+289\), and put \(X=E^5\).
-The cycles \(A,B\in\CH^3(X)_{\rm hom}\otimes\Q\) of \emph{Fano Surfaces
-of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth
-Power of an Elliptic Curve}~\cite{Rudd} come from two Fano surfaces,
-each mapped to \(X\) using five elliptic quotients. Their absolute arithmetic
-intersection pairing \(h\) includes all places. We use Künnemann's
+The cycles \(A,B\in\CH^3(X)_{\rm hom}\otimes\Q\) come from two Fano
+surfaces, each mapped to \(X\) by five elliptic quotients
+\cite[Definition~2.10]{Rudd}. Can we compute their height determinant
+and the central second derivative of \(L(\Sym^5 E,s)\) independently?
+We begin with the finite part of the height pairing \(h\).
+
+The full pairing includes all places. We use Künnemann's
 pairing with its arithmetic degree divided by the degree of the field of
 definition~\cite[\S1]{Kunnemann}. The product polarization on \(X\)
 is the exterior tensor product of \(\mathcal O_E([0])\), rigidified at zero
@@ -104,9 +105,16 @@ same means that Theorem~\ref{thm:finite-matrix} adds. The coefficient
 \(496/45\) therefore cancels from \(H\), and the numerical comparison
 in Section~\ref{sec:comparison} does not test it.
 
-For the primitive, uncompleted \(L(s)=L(\Sym^5 E,s)\), the central order
-is two, \(A,B\) form a basis of the integral Selmer lattice at seven and
-\(\ShaBK_7=0\) for the discrete image local conditions~\cite{Rudd}.
+For the primitive, uncompleted \(L(s)=L(\Sym^5 E,s)\), the sign
+is positive and \(L''(3)>0\)~\cite[Theorem~1.2]{Rudd}. Thus the
+central order is zero or two. We compute the quadratic coefficient
+in either case. It is the leading coefficient precisely when \(L(3)=0\).
+Either hypothesis (P) or (D) of \cite[\S6.5]{Rudd} implies this
+vanishing by the same theorem.
+
+Independently of central vanishing, \(A,B\) form a basis of the
+integral Selmer lattice at seven and \(\ShaBK_7=0\) for the discrete
+image local conditions~\cite[Theorems~1.1 and~6.14]{Rudd}.
 The last assertion uses propagation of those conditions to residual cohomology.
 In the same convention conjugation exchanges three pairs of integral quintic
 Betti monomials, giving \(c_\infty=1\). These results supply the
@@ -143,10 +151,6 @@ A'Campo, Bekki and Horawa (at \(s=1\) for genus-two curves) and of
 Golyshev and Kerr use higher Chow regulators at non-central
 points~\cite{ACampoBekkiHorawa,GolyshevKerrRegulators}.
 
-An identity relating a derivative to a height leaves a separate
-numerical question: can one evaluate each side for the named cycles
-without using the value of the other?
-
 \begin{table}[htbp]
 \centering\small
 \caption{Inputs and conclusions of the global comparison.}\label{tab:height-status}
@@ -171,8 +175,8 @@ Analytic side &
 Using the continuation and functional equation of \cite{Rudd} and the
 primitive period of \cite[Proposition 3.3(2)]{DW}, the independent
 quadrature and period certificates enclose \(L''(3)/(2\Omega)\)
-(Proposition~\ref{prop:certified-kappa}). Its narrower interval also
-uses the central vanishing in \cite{Rudd}.\\
+(Proposition~\ref{prop:certified-kappa}). The refinement assumes
+\(L(3)=0\).\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -12,26 +12,28 @@ Tavis Rudd · December 2026
 q=\frac{L''(\mathrm{Sym}^5 E,3)}{2\Omega R},\qquad \left|\frac{q}{q_0}-1\right|<5.08\times10^{-45},\qquad q_0=\frac{1}{2^{13}\,11^{3}} .
 ```
 
-The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; the factor 2¹³ is unexplained. If $`H^1_f(\mathbf Q,V_5)`$ has dimension two, the dual Selmer lattice at the prime five has index five in the primal lattice. Under the realization and finiteness hypotheses, the exact formula at the candidate still requires equalities between cycle indices and group orders at odd primes as well as a volume and index relation at two. Rationality and exact equality remain open.
+This estimate holds whether or not the central value vanishes. The functional equation and the positive second derivative leave two possibilities for the order at the centre, zero and two. The quadratic Taylor coefficient $`L''(3)/2`$ is the leading coefficient exactly when $`L(3)=0`$.
+
+The Tamagawa factor at 11 accounts for the 11³ in the candidate denominator; the factor 2¹³ is unexplained. If $`H^1_f(\mathbf Q,V_5)`$ has dimension two, the dual Selmer lattice at the prime five has index five in the primal lattice. Assuming central vanishing and the arithmetic hypotheses below, the exact formula at the candidate still requires equalities between cycle indices and group orders at odd primes as well as a volume and index relation at two. Rationality and exact equality remain open.
 
 > To our knowledge, this is the first numerical test of the Beilinson–Bloch leading-term prediction for a motive whose rational Hodge realization is simple and has level greater than one, in which the predicted complex central leading coefficient and the global height pairing on explicitly constructed homologically trivial cycles of codimension greater than one are evaluated independently.
 >
 > To our knowledge, no earlier numerical comparison of a central second derivative with a 2×2 Beilinson–Bloch height determinant of algebraic cycles has been published.
 
-The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.6.0](https://doi.org/10.5281/zenodo.24851864).
+The preprint [*Selmer Rank in a Symmetric Fifth-Power Family*, v0.8.0](https://doi.org/10.5281/zenodo.24887030) extends the independence of the two classes to an arithmetic progression and a density-one set of rational parameters. The marked maps and the Selmer basis on 176c2 come from [*Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*, v0.7.0](https://doi.org/10.5281/zenodo.25197861). Its Theorem 1.2 gives central vanishing under either (P) or (D) of Section 6.5. The basis at seven holds independently of these assumptions.
 
 ## What is proved, assumed and open
 
 - **Proved.** The split between finite and real heights depends on the rational frames. In the target frames, the finite matrix is zero except for the second diagonal entry, $`(496/45)\log 11`$. This coefficient cancels from $`R`$: the scalar converting the diagonal family frame to the target frame contains the same wall mean, so the numerical comparison does not test it. The comparison does test the frame corrections $`144\log 11`$, $`576\log 3`$ and $`(82080/243)\log 11`$ and the vanishing of the mixed wall mean. Adding the finite and real matrices gives the global determinant $`R=128422088.586074980635\ldots`$. The local Tamagawa factor $`c_{11}=1620/1331`$ accounts for the $`11^3`$ in the candidate denominator. The factor $`2^{13}`$ remains unexplained.
 - **Proved for the named cycles.** Their rational Abel–Jacobi classes satisfy the Bloch–Kato finite conditions at coefficient primes two, three and five. At five, elliptic descent bounds the image of the dual lattice modulo five times the primal lattice by one dimension. Specialization at 181 detects the first cycle on this line. If $`H^1_f(\mathbf Q,V_5)`$ has dimension two, the dual lattice has index five in the primal lattice, independently of the real comparison.
 - **Proved assuming finiteness.** If the primal and dual five-primary Bloch–Kato quotients are finite, five times the cup polarization gives a perfect alternating pairing on the primal quotient, so its order is a square.
-- **Assumed for the exact criterion.** The arithmetic equivalence below uses five numbered hypotheses: a rank-two motivic basis, the realization isomorphisms at every prime, nondegeneracy of the height pairing, finiteness of the index products, and finiteness of the Bloch–Kato groups. At seven the Bloch–Kato group vanishes; the hypotheses are otherwise open.
-- **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ using the companion paper's theorem $`L(3)=0`$.
+- **Assumed for the exact criterion.** In addition to central vanishing, the criterion uses five arithmetic hypotheses (H1)–(H5). They concern a rank-two motivic basis, realization isomorphisms at every prime, nondegeneracy of the height pairing, finiteness of the index products and finiteness of the Bloch–Kato groups. The discrete Bloch–Kato quotient at seven vanishes unconditionally.
+- **Independent of the heights.** The enclosure of $`L''(3)/(2\Omega)`$ has relative radius below $`5.08\times10^{-45}`$, and below $`3.21\times10^{-49}`$ if we also assume $`L(3)=0`$. This assumption sets the constant term of the completed function to zero, removing one source of uncertainty in the derivative.
 - **Open.** The absolute dyadic volume, the dyadic dual index, the remaining cycle indices and group orders, and rationality of $`q`$ and its exact equality with $`q_0`$.
 
 ## The exact leading-term criterion and the dyadic prediction
 
-Under the realization and finiteness hypotheses, the normalized leading-term formula holds exactly when
+Assuming (H1)–(H5) and $`L(3)=0`$, the normalized leading-term formula holds exactly when
 
 ```math
 q\,I^2=\frac{810}{1331}\,2^{k_2}\,J\,s,

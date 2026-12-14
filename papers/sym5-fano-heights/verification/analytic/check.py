@@ -28,10 +28,11 @@ def read(directory, mode, settings):
             f"{mode} derivative magnitude")
     require((upper - lower) * 10**37 < upper + lower,
             f"{mode} relative radius")
-    # The companion paper bounds the second derivative before proving central vanishing.
+    # The companion paper bounds the second derivative independently of vanishing.
     require(200733055 * denominator < lower * 10**7
             and upper * 10**7 < 200734855 * denominator, f"{mode} companion paper derivative")
-    # It gives a sharper enclosure for the Taylor coefficient after vanishing.
+    # The full interval also fits the range the companion derives assuming L(3)=0.
+    # This containment tests consistency and cannot establish vanishing.
     require(200733950 * denominator < lower * 10**7
             and upper * 10**7 < 200733965 * denominator, f"{mode} companion paper leading term")
     return lower, upper

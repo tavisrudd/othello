@@ -1,13 +1,18 @@
 {
   "Rudd": {
     "citation": "Rudd",
-    "pinpoint": "Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, and the seven-primary leading-term section; §6 for the local factors, continuation, functional equation and exact central order",
-    "used": "Marked edge maps, specialization and basis of the integral seven-adic lattice",
+    "pinpoint": "v0.7.0, Lemma 2.2, Definition 2.3, Propositions 2.4 and 2.6, Definition 2.10, Lemma 3.3, proof of Theorem 3.2, Theorems 1.1 and 6.14, §6.10, Lemmas 6.1–6.3 and Theorem 1.2 with §6.5",
+    "used": "Marked maps and specialization, integral basis and discrete quotient at seven, local factors, continuation, functional equation and positive second derivative. Conditional central vanishing.",
     "conventions": [
       {
         "aspect": "cycle normalization",
         "requirement": "both traced markings",
         "matched": "The notation V is the full based trace before projection."
+      },
+      {
+        "aspect": "analytic order",
+        "requirement": "Theorem 1.2 gives order zero or two for the uncompleted fifth symmetric power of 176c2 at s=3. Its conclusion of order two assumes (P) or (D).",
+        "matched": "The first comparison retains the completed constant term. The second comparison and the leading-term criterion explicitly assume L(3)=0. Either (P) or (D) suffices for this extra hypothesis."
       }
     ]
   },

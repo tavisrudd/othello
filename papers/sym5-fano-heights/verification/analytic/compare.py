@@ -79,7 +79,7 @@ def main(primary, control):
     center, radius = map(Fraction, match.groups())
     ratio = divide(kappa, (center - radius, center + radius))
     discrepancy = tuple(v / Q0 - 1 for v in ratio)
-    # The sharpening uses central vanishing from the companion paper.
+    # Only the narrower comparison assumes L(3)=0.
     a, b = derivative(control, use_central_vanishing=True)
     narrow = divide((max(a, half_derivative[0]), min(b, half_derivative[1])), omega)
     narrow_ratio = divide(narrow, (center - radius, center + radius))
