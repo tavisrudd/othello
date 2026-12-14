@@ -1,0 +1,166 @@
+#+title: C1555 · Local data of the second fibre and its three twists
+#+date: 2026-12-13
+
+* Result and boundary
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-560a974bfac1
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+Let $E:y^2=x^3-3024x-26136$ and let $E_d$ denote the quadratic
+twist by d. For $d=1,24,-3,-8$ the Galois symmetric fifth has
+the following conductor exponents, inverse local polynomials
+($X=p^{-s}$, centre 3) and local root numbers. The conductor
+at 29 has exponent five in every row.
+
+| d | a₂ | a₃ | P₂ | P₃ | P₂₉ | w₂ | w₃ | w₂₉ | w∞ |
+|---+----+----+----+----+-----+----+----+-----+----|
+| 1 | 18 | 10 | 1 | 1 | 1−X | + | − | − | + |
+| 24 | 12 | 8 | 1 | 1+243X² | 1−X | − | + | − | + |
+| −3 | 18 | 8 | 1 | 1+243X² | 1+X | + | + | + | + |
+| −8 | 12 | 10 | 1 | 1 | 1+X | − | − | + | + |
+
+In particular all four global signs are positive. This is a local
+derivation independent of the PARI output in [[file:twists/report.org][the twist screen]].
+It addresses the numerical local inputs in
+[[file:../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::307][sym5-fano-second-fibre]].
+Identifying the automorphic local factors at bad primes with
+these Weil–Deligne factors still requires local–global compatibility.
+No statement about a central value follows from a positive sign alone.
+
+* The common calculation
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-5609ca43b4f8
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+At each prime p in {2,3} we exhibit a reference twist R with
+good reduction over a totally ramified cubic whose Galois closure
+has group $S_3$ and unramified quadratic subfield. For the
+elliptic representation take auxiliary characteristic different
+from p, extend scalars to complex numbers on the Weil side and
+normalize to determinant one by dividing geometric Frobenius
+eigenvalues by $\sqrt p$. Call this two-dimensional representation U.
+Monodromy is zero. By the good reduction criterion inertia acts
+through the cyclic subgroup of order three. Its action is nontrivial
+because $v_p(\Delta_R)=4$ excludes good reduction over the base
+(discriminant valuations change by multiples of twelve).
+The inertia characters are $\zeta,\zeta^{-1}$ for a primitive
+order-three character, and Frobenius interchanges their lines.
+Thus Frobenius squares to $-1$ on U by the determinant condition.
+
+In a basis x,y of these lines, pair the monomials
+$x^{5-j}y^j,x^j y^{5-j}$ for $j=0,1,2$. The outer two pairs
+have the same two inertia characters as U, up to exchange.
+Frobenius swaps their lines and squares to $-1$, so each is
+isomorphic to U by rescaling a basis vector. The middle pair
+is unramified, also with Frobenius square $-1$ and determinant
+one. In particular for a quadratic character χ, possibly trivial,
+\[
+ \operatorname{Sym}^5(U\otimes\chi)
+  \simeq (U\otimes\chi)^{\oplus2}
+      \oplus (\nu\chi)\oplus(\nu^{-1}\chi),
+ \qquad \nu(\mathrm{Frob})=i
+\]
+with ν unramified. There are no invariants in either copy of
+$U\otimes\chi$, since no quadratic character cancels order three.
+The middle pair contributes 1 if χ ramifies and $1+p^5X^2$
+otherwise, after undoing the normalization.
+
+For local signs use multiplicativity and the epsilon duality
+identity $w(D)w(D^\vee)=\det D(-1)$. The two copies of
+$U\otimes\chi$ contribute one since each is self-dual of
+determinant one. The last two characters are dual and contribute
+$\chi(-1)$. This avoids calculating any wild Gauss sum.
+Positive real unramified rescaling does not affect the signs.
+
+* At three
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-5608d4a870ec
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+Take $R=E_{24}:y^2=x^3-84x-121$, obtained by twisting by six
+and dividing the new coordinates by $6^2,6^3$. At $x=1+t$
+the right side becomes
+\[
+                t^3+3t^2-81t-204.
+\]
+It is Eisenstein at 3. Its polynomial discriminant is
+$3^4 29^3$, a nonsquare with even valuation. The cubic field
+has this discriminant locally since the Eisenstein root t
+generates the ring of integers. The quadratic resolvent is
+unramified and the Galois closure has group $S_3$.
+
+Set $r=1+t$ and change $x=r+t^2 X$, $y=t^3Y$. The result is
+\[
+          Y^2=X^3+(3r/t^2)X^2+3(r^2-28)X/t^4 .
+\]
+For $v(t)=1$ we have $v(3)=3$ and $v(r^2-28)=1$. The new
+equation is integral with unit discriminant, as required.
+
+The two-dimensional summand of the permutation representation
+on the three roots has conductor four by the local conductor–
+discriminant formula. Its restriction to inertia agrees with
+that of U, so U has conductor four, of which two is Swan.
+For twists χ by $d/6$, χ is unramified for $24,-3$ and tamely
+ramified for $1,-8$. Tame twisting leaves Swan unchanged
+and the codimension of inertia invariants stays two. Hence the
+total exponent is $8+2a(\chi)$, with $a(\chi)=0$ or 1.
+In the latter case χ restricts on units to the quadratic
+character modulo three and takes value $-1$ at $-1$.
+
+* At two
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-5607099f4efb
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+Take the opposite twist $R=E_{-24}:y^2=x^3-84x+121$.
+Over $t^3=2$ put $x=t^2 X$, $y=11+t^3Y$. Then
+\[
+                Y^2+11Y=X^3-21t^2 X .
+\]
+The reduction is smooth, and the Galois closure is obtained by
+adjoining the unramified cube roots of unity. In particular U
+is tame. The four ratios $d/(-6)$ have square classes
+$-6,-1,2,3$, respectively. The corresponding quadratic
+characters have conductor exponents $3,2,3,2$ by the quadratic
+discriminant formula. Each acts nontrivially on wild inertia,
+where U is trivial. Thus $a(U\otimes\chi)=2a(\chi)$ by the
+ramification-group formula, and the total exponent is
+$6a(\chi)$. For square class $2^k b$ with b odd, the Hilbert
+symbol $(2^k b,-1)_2=(-1)^{(b-1)/2}$ gives the signs in the table.
+
+* Other places
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-5606cb36cd11
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+The original discriminant is $2^{10}3^{10}29^3$ and no twist
+introduces any other prime. At 29 the reduced cubic has a double
+root 15, and the tangent slopes square to $45\equiv16$, so the
+reduction is split multiplicative. The characters of the four
+twists at 29 are respectively $+,+,-,-$ by the quadratic residue
+test. The symmetric fifth of the special parameter is a single
+six-dimensional special block with the same unramified quadratic
+character. Its monodromy kernel gives the indicated inverse factor,
+the codimension gives five, and the sign is the negative of that
+character's Frobenius value. At infinity the three induced pairs
+of weights 1,3,5 give $i^{2+4+6}=1$. The other primes are good.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2724f-c2aa-70df-877b-56054ffe7397
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+- Settled. The fall in conductor and the extra Euler polynomial
+  at three come from a single inertia-trivial monomial pair.
+- Settled. At two a sign change in the reference twist exposes
+  tame good reduction. The entire wild contribution then comes
+  from a scalar character.
+- Open outside this local calculation. Check the precise
+  automorphic local–global input and the separate nonvanishing
+  and packet arguments before drawing analytic conclusions.
