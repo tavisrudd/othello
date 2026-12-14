@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1565
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis approved parallel assessment before a separate DOI. Compare C1554/discriminant.org with both earlier sym5-fano-selmer versions and the literature, test generalizations and recommend a disposition.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2754f-02bc-77ba-8e1d-deefe7a671c8
+:ADDED: [2026-12-14 Mon 09:07]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 09:07]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1565 — Spectral containment by a virtual discriminant — assess novelty and standalone scope
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2754f-02bc-77ba-8e1d-deee76e7a649
+:ADDED: [2026-12-14 Mon 09:07]
+:END:
+
+[[file:../C1554/discriminant.org][The virtual discriminant argument]] competes with the earlier
+reconstruction lemmas in =sym5-fano-selmer=.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2754f-02bc-77ba-8e1d-deed4d9045a5
+:ADDED: [2026-12-14 Mon 09:07]
+:END:
+
+Private reports in =notes/C1565/= only. Record read depth,
+overlap, independent utility and the strongest surviving claim.
+No paper, mirror or public change.
+
+* TODO Spectral containment by a virtual discriminant — assess novelty and standalone scope
+:PROPERTIES:
+:ID: org:01a2754f-02bc-77ba-8e1d-deec2a19810e
+:ADDED: [2026-12-14 Mon 09:07]
+:END:
+
+Decide whether to develop a separate paper or fold the argument
+into the next revision. Link the evidence and proof comparison.
