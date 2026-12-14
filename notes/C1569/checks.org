@@ -1,0 +1,143 @@
+#+title: Portfolio review · independent checks and follow-up tests
+#+date: 2026-12-14
+
+* First test the character argument in ame_lu
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c93e8262d2
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+The [[file:../../papers/ame_lu/sections/07-conclusion.tex][last paragraph]] separates two questions. A local Clifford
+rounding preserves the stabilizer labels. Does it also fix the phase
+character of the state? Getting that wrong puts the state on an
+orthogonal line. Astra's key step was to cut the tensor into equal
+halves. The following is a second derivation of the concentration
+bound and a strengthening for the original logarithm chart.
+
+** Claim to referee
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c8d4746ee3
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+Take a stabilizer \(\mathrm{AME}(2m,q)\) state \(\psi\), with \(m\ge2\)
+and \(q=p^e\), and a product unitary of phase-minimized state defect
+\(\varepsilon<\sqrt2/68\). Use the choices of local Cliffords \(K_i\)
+supplied by [[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex][ame_lu, robust compatibility of the transition maps]].
+Assuming that proposition, the candidate says \(K=\bigotimes K_i\)
+already fixes the line of \(\psi\). After local phases, it gives
+\[
+ \sum_i \|U_i-K_i\|_F^2 \le 4q\varepsilon^2 .
+\]
+For the exact definition in the radius sandwich remark this would give
+\[
+ \min\{\sqrt2/68,q^{-1/2}\}\le R_{\rm opt}(\psi)
+ \le \sqrt{6/q}\quad\text{for }q>6(\pi+1)^2/(2-\sqrt2).
+\]
+The lower bound makes sense at all prime powers. The upper bound is
+already in the paper. The constants are absolute, including for any
+existing family with unbounded \(m/q\). Existence of such a family is a
+separate issue. This is a private candidate proof pending a cold check.
+
+** Why one output coordinate sees every input
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c7286297cc
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+Let \(V_i=K_i^\dagger U_i\), \(\phi=K^\dagger\psi\). After a scalar
+choice, \(\|V_A\psi-V_B^\dagger\phi\|=\varepsilon\) for any balanced
+cut \(A,B\). Write \(L\) for the additive stabilizer labels. The
+transition result says that \(\phi\) is a Weyl translate of \(\psi\).
+The two half-supported Weyl orbits, based respectively at \(\psi\) on
+\(A\) and \(\phi\) on \(B\), are orthonormal bases by maximal mixing.
+Their lines are indexed by the same quotient by \(L\). Each half
+maps bijectively to that quotient since no nonzero stabilizer has
+weight at most \(m\). In \(A\)-coordinates the second basis therefore
+has labels \(v+Ty\) for an additive bijection \(T\), up to phases.
+If a block \(T_{ij}\) killed a nonzero one-site input, the input and
+its linear image together would support a nonzero element of \(L\)
+on at most \(1+(m-1)\) sites. Thus every block permutes the local
+alphabet as an additive group. This only needs prime-field linearity.
+
+** Fourier check of the character
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c6ef8c10f1
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+Squared Weyl coefficients of either product on its own half are
+product probabilities \(P_i\) by orthogonality. Put
+\(p_i=1-P_i(0)=1-|\operatorname{tr}(V_i)/q|^2\).
+Adjoints preserve \(p_i\). By (6.5), \(p_i\le64\varepsilon^2\).
+For a fixed output site \(i\in A\), project the two vectors onto
+nonzero labels there. The triangle inequality bounds the probability
+of a nonzero value of \(v_i+\sum_{j\in B}T_{ij}Y_j\) by
+\(t=81\varepsilon^2\), for independent \(Y_j\) of laws \(P_j\).
+
+Every additive character of this marginal has expectation of modulus
+at least \(1-2t>0\). Independence makes this modulus a product.
+Take minus logarithms of squared moduli, use \(1-u\le-\log u\),
+and average over all characters. Since every block is invertible,
+Parseval on the group of one-site Weyl labels gives
+\[
+  2(1-64\varepsilon^2)s_B
+  \le\sum_{j\in B}\left(1-\sum_y P_j(y)^2\right)
+  \le -2\log(1-2t),\qquad s_B=\sum_{j\in B}p_j.
+\]
+Here the first inequality counts zero versus nonzero draws in either
+order. At the limiting radius, \(2t\le81/1156\) and
+\(64\varepsilon^2\le 8/289\). Even \(-\log(1-x)\le x/(1-x)\)
+gives \(s_B<0.08\). All inputs vanish with probability at least
+\(1-s_B\). Hence \(v_i=0\), as otherwise the nonzero probability
+exceeds \(t\). Apply this to every \(i\) and interchange the halves.
+Thus \(v=0\), \(\phi\) lies on the original line and both sums are
+below \(0.1\). Phases of individual Weyl coefficients never enter.
+
+** Sharp enough for the original chart
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c52c369134
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+Order the halves so \(s_A\ge s_B\). Project onto output weight one.
+On the first vector the projected norm is at least
+\(\sqrt{(1-s_A)s_A}\) by counting exactly one error. Under the
+bijection, any such label requires every input site to be nonzero
+by the stabilizer distance. On the second vector the norm is at most
+\(\prod_{j\in B}\sqrt{p_j}\le(s_B/m)^{m/2}\le s_A/2\).
+Consequently \(\varepsilon\ge(\sqrt{0.9}-\sqrt{0.1}/2)\sqrt{s_A}\)
+and \(\sum_i p_i\le(16/5)\varepsilon^2\). The phase-minimized
+one-site squared chord divided by \(q\) is
+\(2p_i/(1+\sqrt{1-p_i})\le 1.03p_i\), giving the stated bound.
+
+Principal angles obey \(|\theta|\le(\pi/2)|e^{i\theta}-1|\).
+Subtracting the mean at each site can only lower squared norm and
+changes the product by a scalar. This gives the original collective
+logarithm bound \(\pi\sqrt q\,\varepsilon\) throughout the transition
+radius. For \(\varepsilon<q^{-1/2}\) the collective squared chord is
+strictly below four. If two principal angles differ by at least \(\pi\),
+their midpoint has absolute value at most \(\pi/2\), while the cosine
+of their half-difference is nonpositive. Hence their two squared chords
+sum to at least four, a contradiction. Centering preserves spread.
+
+The physical compression proof in ame_lu, lines 723–777, needs only
+tracelessness and the collective bound. Thus average leakage below
+\(1/68^2\) suffices for the same implementation error
+\(\pi\varepsilon\) for \(m\ge3\) and \(\sqrt3\pi\varepsilon\) for
+\(m=2\). No dimension-free spectral-spread assertion is involved.
+
+** What could still break it
+:PROPERTIES:
+:ID: org:01a275b6-2e99-7420-a710-53c46dfb9a87
+:ADDED: [2026-12-14 Mon 11:00]
+:END:
+
+Send a fresh reader (6.5), the compatibility proposition and the
+original radius definition. Ask them to reconstruct the quotient map
+including the offset for characteristic two, track the scalar choices,
+and check weight one when \(m=2\). The two derivations share that map
+and the published input. They do not provide independent verification
+of either. General nonstabilizer perfect tensors lack the common Weyl
+lines. A generic code with a small-weight stabilizer can lose the block
+bijections. Neither generalization follows here.
