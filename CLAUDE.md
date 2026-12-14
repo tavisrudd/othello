@@ -12,6 +12,7 @@ work is dormant unless explicitly resumed.
   `dof` what degrees of freedom are unexplained which we might be able to lock down
   `aa` alt-attacks: unstick a stuck proof, same I/O different method, or same objective diff I/O shapes
   `tt` terence-tao: what would Tao see or ask which we missed (*opportunities*, defects, other methods). This is more than just his expert profile mentioned later.
+  `pj` priority judo: first try to explain and generalize close prior results so they become corollaries. Otherwise look for a way around the priority ceiling. See [the method and examples](notes/priority-judo.org).
   `ev` what is your choice for the highest EV next move in this C task or in the lane if we're done this task
 - **Lane routing:** `go <alias>` / bare alias select lane · `go` / `next?` next step, else ask
 - **Startup context:** `go C<id>` select task + lane

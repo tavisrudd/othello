@@ -1,0 +1,73 @@
+#+title: Priority judo (pj)
+#+date: 2026-12-14
+
+* What to try
+:PROPERTIES:
+:ID: org:01a275e4-399d-778c-951a-f619568d2053
+:ADDED: [2026-12-14 Mon 11:50]
+:END:
+
+When close prior work limits a claim, keep the credit intact and ask what
+the comparison teaches us. Try the stronger form first.
+
+1. *Explain and generalize.* Find the mechanism that forces their result
+   and ours. Prove a single statement from which the earlier theorem
+   follows, with its original hypotheses, constants and quantifiers.
+   Exhibit the specialization and a case it does not cover.
+2. *Sidestep the ceiling.* If that fails, find a valuable independent
+   question where the precedent leaves room. Use their theorem as an
+   input, solve its converse or an open case, identify a sharp obstruction,
+   change what the algorithm returns, or recover the same guarantee with
+   genuinely weaker access to the input. Explain why the difference matters.
+
+A shared vocabulary, a renamed parameter or a restriction to our examples
+earns neither claim. A new proof can matter if it explains a hidden
+constraint or opens a route the old proof could not take. Specify which.
+
+* How to run a pass
+:PROPERTIES:
+:ID: org:01a275e4-399d-778c-951a-f61809712343
+:ADDED: [2026-12-14 Mon 11:50]
+:END:
+
+- Pin the closest statement and version. Write the two implications side
+  by side. Compare input model, regime, dependencies, conclusion and cost.
+  Check especially “there exists” versus “every given witness”.
+- Ask what their proof throws away. Try keeping the discarded term, varying
+  the extremizer, or isolating the one invariant that controls both proofs.
+  Test a boundary case and the smallest example outside the old domain.
+- Write the reduction in both directions where possible. If the old result
+  is an input, say precisely which part is imported. Do not claim to
+  rederive it. If an extra hypothesis survives, name the restricted overlap.
+- For a sidestep, state the old barrier, the changed question and a witness
+  that separates them. Check that someone has not already taken that step.
+  If neither route works, retire the displaced claim.
+- Record the argument, failed test, attribution and next check in the
+  owning card report. Keep priority wording in one ledger row per claim
+  under [[file:literature-audit-conventions.md][the literature audit conventions]]. If the headline is pre-empted,
+  run this inside [[file:novelty-extraction-conventions.md][the one bounded extraction pass]] and close the failed task.
+  A new direction still needs its own scope decision.
+
+* Worked examples
+:PROPERTIES:
+:ID: org:01a275e4-399d-778c-951a-f61764738d5f
+:ADDED: [2026-12-14 Mon 11:50]
+:END:
+
+- *A common mechanism.* In [[file:C1578/index.org][C1578]], choose a graph of allowed pairs
+  of punctures. The edges of a star span the even subspace. A single
+  edge spans just one line. The same calculation should explain why
+  pushing one puncture supplies level four while requiring deletion of
+  either of two punctures loses it. The test is whether the proof can
+  recover the star case without assuming the one-point theorem.
+  This is a private proof target.
+- *Use the prior theorem as a tool.* [[file:C1524/index.org][C1524]] starts from the sharp spectrum
+  credited in [[file:C1523/index.org][C1523]]. It asks what a fitting algorithm can now do with
+  marginal evaluations and a fixed step. The contribution to check is
+  the algorithm and its guarantee. The spectral estimate remains imported.
+- *Change the question.* [[file:C1506/2026-12-13-decision.org][C1506]] retired the generic weighted upper
+  bound. Requiring a single summary to survive two possible appends lets
+  subtraction recover the denominator, then the numerator. That is an
+  information requirement for a specified interface. It leaves the
+  adaptive reweighting lower bound open. [[file:C1522/entropy.org][C1522]] separately asks how
+  many bits arbitrary messages need.
