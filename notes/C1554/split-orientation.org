@@ -1,0 +1,211 @@
+#+title: Split Frobenius on a character function · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private correction to the sign argument in [[file:normalization.org][normalization]],
+[[file:containment.org][containment]] and =sections/06b-packets.tex=. This concerns
+the direct proof (D), not the invocation of Peng in (P).
+Use geometric reciprocity, the distinguished embedding
+\(\tau_\infty:F\hookrightarrow\mathbf C\), and pullback
+\(R(t)f(x)=f(xt)\) on functions. Choose \(\iota_P\) inducing
+\(w\) on this copy of \(F\), and use the \(w\)-projection
+to identify the distinguished split group with \({\rm GL}_N\).
+Let \(\alpha_i\) be the normalized roots on this projection
+in the convention \(R(t)\), so the rank-one coset represented
+by \(t=(P,P^{-1})\) has eigenvalue \(\alpha\).
+The inverse projection would name these roots differently.
+
+* The two inversions
+:PROPERTIES:
+:ID: org:01a27537-f555-7368-9510-715b352ed37e
+:ADDED: [2026-12-14 Mon 08:42]
+:END:
+
+The sign in a point translation must be reversed on functions.
+Take \(T=\operatorname{Res}_{F^+/\mathbf Q}U(1)\). The determinant
+of the Deligne map of LTXZZ §3.2 is \(\bar z/z\) on the
+distinguished coordinate and one at the other real place.
+With \(\mu_h(z)=h_{\mathbf C}(z,1)\) this gives weight \(-1\)
+at the distinguished embedding, \(+1\) at its conjugate, and
+zero elsewhere. The reflex field is \(F\). In the reflex norm
+of a split idèle supported at \(w\) the corresponding factor
+is therefore \(t^{-1}\), with components one at the other
+pair. The geometric Artin element of this idèle is geometric
+Frobenius there. Apply Milne (51)–(54), or the point formula
+of DHKZ II §3.3.2 with this cocharacter.
+
+For a finite-order torus character \(f(x)=\chi(x)\) unramified
+above \(P\), let \(b=\chi(t)\). On points \(\sigma=\mathrm{Frob}^{\rm geom}_w\)
+sends \(x\) to \(xt^{-1}\). On the geometric degree-zero
+cohomology with constant coefficients one has
+\[
+   (\sigma f)(x)=f(\sigma^{-1}x)=f(xt)=b f(x).
+\]
+These are values of functions on the geometric components.
+No coefficient conjugation occurs. The factor \(b^{-1}\)
+in the previous argument would apply to the other naming of
+the Hecke character in this point convention. In particular
+citing LTXZZ Proposition 3.2.11 in rank one and footnote 10
+without transporting both actions does not prove that factor.
+This is a correction to our deduction. No error in the source's
+own convention is asserted.
+
+* Pin the roots one prime at a time
+:PROPERTIES:
+:ID: org:01a27537-f555-7368-9510-715a8d7468d0
+:ADDED: [2026-12-14 Mon 08:42]
+:END:
+
+Use the level and center argument of [[file:containment.org][containment]] through
+the two possible orientations. Apply DHKZ II 5.5.7 and
+5.5.9–10 with the constant sheaf at a hyperspecial completely
+split \(P\ne29\) and an acceptable level away from \(P\).
+The ordinary center on the smooth tower specializes on a
+finite part with invariants, as in the start of II 6.1.2.
+For the opposite action, inverting translations exchanges
+the spherical roots with their inverses. Precomposition
+by a central element on compact induction alone introduces
+no additional dual. The split group is a product of two
+general linear groups. Fargues–Scholze I.9.6 and DHKZ I
+Proposition 9.1 give a single signed standard weight on the
+distinguished factor, zero on the other, with trivial Weil
+action on the highest line. This excludes an extra Weil scalar.
+The local twist \(d/2\), \(d=N-1\), in II 5.5.9 is undone
+by multiplying the geometric roots by \(P^{d/2}\). Changing
+the square root changes both normalized induction and this
+factor by \((-1)^d\).
+
+For a geometric Frobenius eigenvalue \(\lambda\) allow initially
+even the union of the two bounds
+\[
+ \lambda\in s\{\alpha_i\}\ \cup\ s\{\alpha_i^{-1}\},
+ \qquad s=P^{d/2}.
+\]
+Choose \(\chi\) with \({\rm ord}(b^2)>N\). To see existence,
+the ray order of \(t\) can be made larger than \(2N\).
+For each \(1\le k\le2N\) a rational norm-one witness to
+\(t^k\) being trivial would have prescribed nonzero opposite
+valuations at the pair, zero elsewhere. With the level inside
+the bounded subgroups at all other places there are finitely
+many such witnesses up to equality, since their ratios are
+norm-one CM units. None equals one. A deep congruence at one
+other prime excludes the finite union. Keep the full torus
+level at \(P\). The quotient is finite abelian and a character
+of the cyclic subgroup of the indicated order extends to it.
+
+At a common deeper level away from \(P\), multiply the
+eigenvector by \(f^j\circ\det\) for \(0\le j\le N\).
+This pullback of a degree-zero class is invertible under
+cup product and changes the geometric eigenvalue to
+\(\lambda b^j\). Pullback to a deeper neat level is injective
+over the field by trace. Since the character is unramified at
+\(P\), the distinguished normalized roots become \(b^j\alpha_i\)
+by translation. The other factor is irrelevant. Apply the
+same local theorem to each twisted vector on the full tower.
+If \(\lambda\notin s\{\alpha_i\}\), the direct bound fails for
+*every* twist. Thus
+\[
+       \lambda b^{2j}\in s\{\alpha_i^{-1}\},
+             \qquad 0\le j\le N ,
+\]
+which is impossible. No uniform choice of sign in the initial
+bound is needed. No claim that the twists preserve the
+localization or the level away from \(P\) is needed either.
+
+In these conventions the bounding roots are
+\(P^{d/2}\alpha_i\) on geometric and
+\(P^{-d/2}\alpha_i^{-1}\) on arithmetic Frobenius.
+By LTXZZ 3.1.8(2) and 3.2.4(2) this gives the bound of
+\(r_\pi\) with the indicated split naming. Extend by
+Chebotarev using divisibility by the characteristic polynomial
+of \(W\) of the \(\dim W\)-th power of that of \(r_\pi\).
+This is spectral containment only. One may consistently
+use the opposite projection instead by exchanging the two
+names throughout.
+
+* Why the conclusion survives either convention
+:PROPERTIES:
+:ID: org:01a27537-f555-7368-9510-71594e1727e1
+:ADDED: [2026-12-14 Mon 08:42]
+:END:
+
+There is also a sign-independent formulation. At each rank
+fix one convention for the tower and its split transfer,
+independent of level, contributor and test prime. The
+signed distinguished coordinate comes from the one global
+Deligne homomorphism. Both choices of projection are indexed
+by \(w,w^c\) everywhere and the two translation conventions
+are related by inversion everywhere. Write \(e_N=1\) for the
+direct convention above and \(e_N=c\) for the conjugate one,
+using the original transfer names. Only the following
+substitutions are needed.
+
+1. In the reconstruction take \(D=r_\pi^{e_N}\). The real
+   ranks and the set of Hodge degrees in rank six are unchanged.
+   The fixed even target \(\rho\) extends from \(\mathbf Q\),
+   so \(\rho^c\simeq\rho\) integrally, including the residual
+   image. This equality is not being assumed on raised branches.
+2. In =06c-deformation.tex= keep \(r_S\) defined by the
+   original normalized split traces on the reported transfer.
+   Use \(V=r_S^{e_6}(3)\) in the matrix unit lemma and in
+   =06c-coordinate.tex=. Equivalently untwist the lattice
+   and precompose by \(e_6\) to apply trace descent and then
+   undo both. Both split projections are among the generators.
+   The permutation \(w\leftrightarrow w^c\) preserves the
+   degree-one set and its Chebotarev density. The elementary
+   symmetric coefficient factor \(P^{i(i-1)/2}\) is unchanged.
+   Keep the polarization \(r_S^c\simeq r_S^\vee\varepsilon^{-5}\)
+   regardless of \(e_6\). In particular do not erase its \(c\).
+3. At an inert place an outside lift of \(c\) can be chosen
+   in the decomposition group over \(F^+\), up to an inner
+   automorphism of \(G_F\). It preserves the upstairs
+   arithmetic Frobenius modulo inertia and transports a
+   tame generator by a unit. For the raised rank-one tame
+   arrow \(X^2=0\), replacing \(\tau\) by \(\tau^a\)
+   multiplies \(X\) by \(a\in\mathbf Z_{29}^\times\).
+   Its entry ideal \((x)\), the two unramified line roots,
+   the quotient \(U/xU\) and the value of the determinant
+   at the fixed transfer are unchanged. Reindexing places
+   above 29 preserves the full crystalline interval. Modulo
+   the split differences the target still has twist
+   \(\rho(3)\simeq T^D\).
+4. In rank seven take the six-block in this same convention
+   on the relevant representation or its contragredient.
+   The singleton in twist three remains trivial. The places
+   \(q_1,q_2,w^+\) are inert, so the scalar of order seven,
+   the wild commutator and the residual exclusions in
+   [[file:packet-forcing.org][the packet proof]] survive, transporting the chosen
+   elements or taking inverses of the scalar as appropriate.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27537-f555-7368-9510-71589ac0163a
+:ADDED: [2026-12-14 Mon 08:42]
+:END:
+
+The scale is fixed. A torus point and its character function
+account for the apparent disagreement in the direct calculation.
+The two candidate sets can be separated even without a sign
+assumption across twists. The exact conversion to the individual
+authors' Hecke-module conventions merits specialist confirmation
+before rewriting the public comparison statement. The conditional
+vanishing argument only needs the invariant version. It does
+not follow that \(r_\pi^c\simeq r_\pi\) on a raised branch.
+
+* Primary checks
+:PROPERTIES:
+:ID: org:01a27537-f555-7368-9510-7157afcf946c
+:ADDED: [2026-12-14 Mon 08:42]
+:END:
+
+- [[https://www.claymath.org/library/proceedings/cmip04.pdf#page=356][Milne, Introduction to Shimura Varieties]], geometric Artin
+  convention (51), cocharacter before 12.2, 12.4(b), (52)–(54).
+  Partial check of the Clay volume, SHA-256
+  88ba9a23fa62e2f62f14af7a5a2a8ffb062be29fc4590bf39c60c173add0a8a7.
+- [[https://people.math.harvard.edu/~kisin/dvifiles/lr.pdf#page=18][Kisin 1.3.1]], as cited by DHKZ II §1.7, cache 10.1090/jams/867,
+  SHA-256 d3c19cddc9e8b073428de559a7215aae4f793490227b6c71d87477ccdb5d994a.
+  The coordinate choice above is explicit in Milne.
+- [[https://arxiv.org/abs/2603.24921v1][DHKZ II]] §§1.7, 3.3.1–2, 4.2.2, 5.3.8, 5.5.4–10 and
+  the beginning of 6.1.2. [[https://arxiv.org/abs/2408.01348v3][DHKZ I]] 9.1. [[https://arxiv.org/abs/2102.13459v4][Fargues–Scholze]] I.9.6.
+  Hashes in [[file:containment.org][containment]]. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] p. 9, 3.1.8,
+  3.2.1, 3.2.4, 3.2.10–11 and footnote 10, hash in
+  [[file:packet-forcing.org][the packet audit]]. Partial reads throughout.

@@ -1,0 +1,302 @@
+#+title: What the definite period forces on the two packets · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private C1554 argument for (D) at 29, with the
+[[file:direct-period.org][definite period]], [[file:odd-contraction.org][separate contraction]] and
+[[file:fermat-lift.org][unique fixed lift]]. The old spherical argument remains available.
+Assume weak transfer, the generic packet theorem on the actual
+forms, and its local correspondence as specified below. These
+are substantive inputs. An occurrence at almost all places
+alone says nothing about the member at a prescribed omitted place.
+
+* From the split algebra to the exact parameter
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a584104bf4de
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+At the even vertices \(\phi_0\) as defined in
+=sections/06c-deformation.tex= need only be a character of the
+*split* operators. This matters in =06c-incidence.tex=. Start
+with any definite contributor, including one in LTXZZ (5.13),
+whose characteristic-zero away character is \(\phi_0\).
+Use complex realizations via the same coefficient identification.
+In (5.13) the group away from the rational prime \(p\) is
+that of the original definite space, with a fixed level at
+the other place over \(p\). The finite type at \(w^+\) is
+\(\Omega_6\) or its dual according to the function convention.
+The argument works for either. The definite set uses automorphic
+functions with the trivial archimedean type. The group is
+anisotropic at infinity, so these occur discretely.
+
+1. Use Chen–Zou 2.1 and (2.4). At almost every split place
+   of \(F^+\) the transfer agrees with \(\Pi_0\) on both
+   projections, by spherical Satake and conjugate duality.
+   A nontrivial Arthur string would give a ratio equal to the
+   residue cardinality at such a place. Every root of \(\Pi_0\)
+   there has complex absolute value one by good reduction
+   and the elliptic Weil bound. Hence all strings have length
+   one and the transfer is isobaric with unitary cuspidal blocks.
+2. Every relative degree-one prime of \(F/F^+\) outside the
+   finite ramified set lies over a split place. Apply
+   [[https://arxiv.org/pdf/1806.08429v1#page=1][Ramakrishnan A]] with \(K=F\) and base \(F^+\), just as for
+   the definite outputs of the period construction. This
+   quadratic extension is normal. The resulting transfer is
+   \(\Pi_0\), hence simple and generic. Ordinary strong
+   multiplicity one would require more places if used directly.
+3. Apply Chen–Zou 2.6 and §2.3 to that parameter. They give
+   packet membership at \(w^+\) for this contributor and
+   for the original definite representation. Thus only one
+   instance of the generic classification on this definite
+   space is needed, for the fixed parameter. No bound on a
+   varying exceptional set is being inferred from 2.1.
+
+The same reasoning identifies the exact odd transfer when the
+input is a split rather than full spherical type. The odd target
+is the unitary isobaric six-block plus the trivial character
+from the period calculation, tempered at almost every split
+place as used there. Contragredients throughout give the
+contragredient transfer.
+
+* The three pairs force the even member
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a5831331b23c
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+At the unramified inert moving place the exact even parameter
+has zero monodromy. Its normalized roots reduce, up to inversion,
+to \(4^e\) for \(e=\pm1,\pm3,\pm5\) modulo 29, by the
+Frobenius class in =06c-integral-reciprocity.tex=. Indeed the
+squared arithmetic roots on the twist by three are \(p\,4^e\),
+with \(p\equiv13\). Since \(4^7=-1\) and \(4^2\ne1\),
+these are six distinct roots away from \(1,-1\) after removal
+of \(p\). The characteristic-zero parameter is therefore a
+sum of three pairs of distinct unramified reciprocal characters.
+Conjugation fixes an unramified character. Only the pair as
+a whole is conjugate self-dual.
+
+Each pair contributes a connected centralizer
+\(\{(t,t^{-1})\}\), so the component group is trivial.
+By Chen–Zou, local §2.2 and Theorem 2.5.1, there is just one
+member across the two pure inner forms. The original definite
+period supplies a member with invariants under the chosen
+hyperspecial \(K\) before \(w^+\) is chosen. Every contributor
+in the previous section must have that same local representation.
+In particular all the spherical values \(I,R,T,G\) used on
+the circle are the original values. No inference about
+hyperspecial vectors on the raised indefinite space is intended.
+
+For the multiplicity bound, a spherical irreducible is a
+subquotient of an unramified principal series. Restriction
+of that series to \(K\) is induction from the integral Borel
+by Iwasawa decomposition. For the inflated type \(\Omega_6\)
+the integral Borel acts through the residue Borel. Compact
+reciprocity and LTXZZ C.2.1(2) give multiplicity one there,
+also for the dual. Exactness for compact types in characteristic
+zero gives at most one in the subquotient. The spherical line
+has dimension one. Multiplying both counts by the very same
+global multiplicity and away invariant dimension and summing
+proves the upper bound in [[file:target-incidence.org][the even row]]. Together with the
+invertibility of the two incidence tests there, it forces
+equality of the bound and the span. This replaces the appeal
+to C.2.2(1) for this fibre. It uses neither the full local
+Jacquet–Langlands correspondence nor any integral projector.
+
+The argument treats (2.3) of the global paper in the sense
+of §3.4 and the authors' local §2.2. See [[file:../C1564/contact.org][the wording query]].
+The local packet assertion is needed in addition to weak transfer.
+
+* The odd period selects the middle line
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a582888dc168
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+Here use the *full* definite finite part, not just its good
+spherical eigenvalues. First keep the test vector inside the
+chosen definite product isotype. The finite Hecke images on
+the two sets are rational semisimple algebras by the counting
+adjoint. At fixed level their simple factors separate the
+finite parts after scalar extension. This follows by compact
+induction and the equivalence for simple representations with
+level invariants, or by generating from the invariant vectors.
+Thus one can take an algebraic vector there with nonzero
+period. Apply the conjugation in =06c-odd.tex= to both factors.
+The odd factor is now of definite type \(\pi_1^\vee\).
+Intersect the rational isotypes with the two integral function
+modules over a sufficiently large DVR. Both intersections
+are saturated and hence direct summands as modules. Their
+tensor intersection is the tensor of the intersections by
+splitting both. The pure-test argument of [[file:odd-contraction.org][the contraction]]
+therefore works inside these isotypes for the cost of the
+chosen test. Fix it before choosing \(p\). There is no claim
+about preserving the cost of an arbitrary test in a bigger space.
+
+** Equivariance required here
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a581e694eb02
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+Work on the separate odd tower over \(K(V^\circ)^p\), not
+on a varying paired graph. For fixed \(p\) the map
+\[
+ f\longmapsto (0,\kappa_\bullet(f))
+   \longmapsto \kappa_{\rm fix}(f)
+   \longmapsto \kappa_{\bar\eta}(f)\in H^6(3)
+\]
+intertwines the full prime-to-\(p\) Hecke algebra, rationally.
+The category in LTXZZ 3.1.11(2) allows all prime-to-\(p\)
+translations. The isometry of 5.2.6 transports that category.
+Use the uniformizations 5.3.6, 5.4.6 and the natural maps in
+5.8.3. The two changes of level at \(w^+\) commute with these
+translations. For a double coset take the common intersection
+level of its two maps. Both are finite étale changes of the
+prime-to-\(p\) structure. Pullback commutes with the incidence
+Gysins by étale base change, and trace commutes by proper
+pushforward and the projection formula. Equivalently pass to
+a common normal sublevel for the finite sums of translates.
+Exchange inverse translations for traces of isomorphisms on
+both sides as in [[file:adjunction.org][the adjunction check]]. Frobenius commutes
+with these maps. The unique fixed lift thus commutes with them
+by uniqueness. Use proper specialization and (5.2), 5.2.7
+for the last arrow. This includes omitted primes such as
+\(q_i,t\) and the places above 29, since \(p\ne29\). Only
+the rational assertion is required for isotype separation.
+The integral lift was constructed *before* this step. No
+independent odd action on the diagonal map is being used.
+
+** Compare only the six-block generator
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a58005d79243
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+A nonzero full finite part in this image has the same local
+representations as \(\pi_1^\vee\) off the rational prime
+\(p\). Indeed a nonzero Hecke map from the simple away module
+has isomorphic image. Use the generic packet description
+for the resulting exact parameter on both spaces. At the other
+place above \(p\) both members are hyperspecial for matching
+self-dual lattices, and are the same by unramified Satake.
+At \(w^+\) the six roots of the odd block reduce outside
+\(\mathbf F_{29}\) and occur in reciprocal pairs. Hence no
+character there is self-dual, and the six-block generator maps
+to the identity in the local component group. The singleton
+does not change this. This comparison is valid on the two
+different forms at \(w^+\). It requires no identification of
+their special maximal subgroups.
+
+Use one global quasi-split reference and Whittaker datum for
+both Hermitian spaces. The identifications off \(p\) are
+isometries. In odd rank even a switch of the finite reference
+by scaling twists the label on a block by its determinant sign
+(Chen–Zou Remark 2.3(2)), which is \(+1\) on the six-block.
+In fact the parity of the dimension selected in the component
+group equals the block dimension modulo two. Paired terms
+and the opposite-parity terms with even multiplicity contribute
+even dimension. At split places the group is trivial.
+
+At the real places use Atobe A.4 on the union of signatures.
+In decreasing order \(3,2,1,0,-1,-2,-3\) the singleton
+has index 4. On the compact member the six-block label is
+\[
+    \prod_{i\ne4}\epsilon(-1)^{i-1}=(-1)^{21-3}=1 .
+\]
+On signature \((6,1)\) change the sign at the negative
+coordinate \(j\). The same product is \(+1\) for \(j=4\)
+and \(-1\) otherwise. Both choices of real reference give
+the same test. The product over all places on the six-block
+must agree for the two occurring representations by Chen–Zou
+2.6. Thus only \(j=4\) can occur in this image. The other
+generator need not be checked to deduce necessity. There is
+no assertion of existence for a preselected indefinite tuple.
+
+By multiplicity one and the cochain calculation in
+[[file:labels-audit.org][the real packet audit]], each such full finite part has
+a single multiplicity line of bidegree \((3,3)\). This is
+a statement about multiplicity spaces. The level-invariant
+factor may have dimension greater than one.
+
+** Force the character on the line
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a57fcb63cc50
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+Let \(\chi\) be the Galois character of this twisted line.
+Use split spectral containment on the *adjoint* transfer with
+the uniform convention of [[file:split-orientation.org][the split audit]]. Its bound is
+\(\operatorname{Spec} R(g)\cup\{1\}\) for each \(g\in G_F\),
+where \(R\) is the appropriately oriented six-block in twist
+three. At \(q_1\) retain only the following data from §6.6.
+There is \(h\) acting on \(R\) by \(\zeta I\) of order seven
+and a commutator \(x\) with \(1\notin\operatorname{Spec} R(x)\).
+For the latter take a wild element with the six primitive
+thirteenth roots and commute it with the tame generator.
+The six characters are cyclically permuted and their values
+on that element are distinct, so each ratio differs from one.
+The same assertions hold for the dual or conjugate parameter,
+transporting the elements. The place is inert.
+
+Since \(\chi(x)=1\), a value \(\chi(h)=\zeta\) would give
+\(\chi(hx)=\zeta\) outside the permitted spectrum. Thus
+\(\chi(h)=1\). Now if \(\chi(g)\ne1\), testing \(gh^i\) for
+\(0\le i<7\) puts all seven distinct values
+\(\chi(g)\zeta^{-i}\) among six roots of \(R(g)\).
+Consequently the line is globally trivial. This uses no
+global semisimplicity theorem for the cohomology.
+
+All components of the lifted class are therefore globally
+fixed. Pair with the original lattice by cup and trace as
+in [[file:odd-contraction.org][the integral argument]]. Equality of the resulting functionals
+over the field descends to the DVR, since the target is free.
+No projector needs to preserve the lattice. The complement
+and the averaging projector on the full spherical character
+space are unnecessary for this particular contraction.
+
+* Limits and source checks
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a57edd6f8e58
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+- [[https://doi.org/10.4171/JEMS/1564][Chen–Zou, JEMS 27]] (2.3) and §3.4, compared with
+  [[https://arxiv.org/abs/2103.07956v3][v3]] lines 342–462, 470–597. Local §2.2,
+  Theorem 2.5.1 and hashes in [[file:../C1564/contact.org][the version check]].
+  Ramakrishnan v1, pp. 1–2, SHA-256
+  0f060fb77aefe19622c07dad86e4bf73f17b1906b8463357e4b441caca50c9d1.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 3.1.11, 3.2.1–4, 5.2.6–7, 5.3.6,
+  5.4.6, 5.6.4, 5.8.3, C.2.1–2 and C.3.1. SHA-256
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+- [[https://arxiv.org/abs/1610.07794v1][Atobe v1]] A.4, extracted lines 4875–4936. SHA-256
+  09bb653c235e1cb3824ec6cea116e716b1e91c7227bcf21d03156dd8667d09a9.
+  Only these passages and the linked prior checks were used.
+  Global genericity alone does not give local boundedness.
+  For a varying raised rank-six transfer use the full local
+  description first and the real exponent argument in
+  [[file:labels-audit.org][the label audit]] before the discrete label calculation.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27535-7386-7125-815a-a57d54b5578e
+:ADDED: [2026-12-14 Mon 08:39]
+:END:
+
+- Settled under generic classification. The definite even
+  comparison uses a fixed local packet with connected centralizer.
+  Its original spherical member determines every term in (5.13)
+  at the exact split character. This does not apply at residual
+  level or to the raised transfer.
+- The one-versus-six ambiguity disappears on the prime-to-\(p\)
+  image of the definite test. It remains real if one retains
+  only the spherical operators. The decisive distinction is
+  that the lift is linear and equivariant before contraction
+  with the graph. A specialist should check this equivariance
+  and the common packet normalization across the two forms.
+- The order-seven element has a second use. A single commutator
+  rules out the nontrivial value on it. The argument works on a
+  line without a reductive closure calculation. It still uses
+  spectral containment, the prescribed local representation and
+  a genuine definite period.

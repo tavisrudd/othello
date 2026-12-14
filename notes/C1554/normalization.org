@@ -1,6 +1,10 @@
 #+title: Which Frobenius and how many Hodge lines · sym5-fano-selmer
 #+date: 2026-12-13
 
+The [[file:split-orientation.org][14 December calculation on functions]] supersedes
+the orientation and sign verdict below. See also
+[[file:packet-forcing.org][the period-specific improvement to the packet counts]].
+
 Directed audit for [[file:packet-check.org][the reduced packet argument]]. Terra checked
 the local conventions and Sol the inner-form scope. Both
 fibres use the same calculation with ℓ equal to 29 or 89.

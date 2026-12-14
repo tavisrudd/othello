@@ -1,6 +1,9 @@
 #+title: C1554 · An independent input for spectral containment
 #+date: 2026-12-13
 
+The [[file:split-orientation.org][14 December calculation]] supersedes the choice of
+conjugate roots below. It keeps the level and scale checks.
+
 Use [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]] Theorem 5.5.10.
 This bypasses the point multiplicity issue in [[file:lee.org][the Lee audit]]
 for [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::339][sym5-fano-selmer §6b]]. It assumes the cited preprint's

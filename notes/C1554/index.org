@@ -59,7 +59,7 @@ See [[file:automorphic-inputs.org][classification, block twists and local compat
 See [[file:cold-assembly.org][the independent CLI review and response map]].
 - [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]] · [[file:cold-avoidance.org][Local referee and response]]
 - [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]] · [[file:../C1561/index.org][Standalone preprint plan]]
-- [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
+- [[file:packet-forcing.org][Definite transfer and the middle line]] · [[file:split-orientation.org][Split sign correction]] · [[file:packet-check.org][Reduced comparison]]
 - [[file:adjoint-check.org][Polarized tangent and split descent]] · [[file:even-stress.org][Fixed deformation and the transfer at 89]]
 - [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
