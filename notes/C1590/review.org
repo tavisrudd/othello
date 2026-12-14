@@ -1,0 +1,357 @@
+#+title: C1590 · Simultaneous leakage for product paths beyond ame_lu
+#+date: 2026-12-14
+
+* Verdict and evidence boundary
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326d18019932
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Astra directed review of Tavis's supplied ChatGPT follow-up. The
+stated theorem and proof pass. The numerical percentages require an
+approximation label. I recommend a separate paper centred on operator
+compression because the following alternative argument gives a sharp
+small-defect power, a simultaneous barrier from distance five, and
+examples settling the order in distance. All upgrades below are private
+proof candidates for independent review. No priority verdict or paper edit.
+
+Zero external sources read at full text. Direct checks on 2026-12-14
+
+- =ame_lu=, [[file:../../papers/ame_lu/sections/06-paths.tex][§8]] at 232fe9927, read depth partial for the
+  paper, whole section read from local source. The section already
+  permits nonstabilizers and identical logical endpoint actions.
+  [[file:../C1577/angle-bridge.org][C1577]] read depth partial, opening through the diagonal measure
+  and start of part A. Its compressed spectral measure is useful here.
+- Gopalan, Kane and Meka, [[https://arxiv.org/abs/1506.04350][Pseudorandomness via the discrete Fourier transform]],
+  read depth partial. Preprint arXiv:1506.04350v2, 18 Nov 2015, unit
+  disk convention before Definition 1, variance definition, Lemma 4.1
+  and Eq. (3) via cached PDF text. Key arXiv:1506.04350 SHA-256
+  =8f4d7b939ff28ddfb0a359472da7a3f84cc559a75b8ceb79d8286e4ac8582ae2=.
+  Their disk-valued estimate has unspecified exponential constants
+  and power proportional to independence order. Eq. (3) uses a
+  constant multiple of the displayed order in its hypothesis.
+  For unit phases, applying their lemma to each logical vector and
+  using the numerical-radius inequality already yields a qualitative
+  barrier for large k by the same crossing argument. The power k/2
+  below uses exactly k degrees of independence and unit phases.
+  The general disk case remains separate. No other literature claim in
+  the feedback has been verified in this review. No forward or
+  priority search is claimed.
+
+* Check of the submitted proof
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326cf8818b64
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Use the explicit product-marginal identity in the question throughout.
+For pure distance d this is the condition on supports below d,
+including off-diagonal logical matrix elements by polarization.
+Put \(c_j=|\mathrm{tr}(\rho_j U_j)|,\ p_j=1-c_j^2,\ P=\sum p_j\)
+and \(a=\prod\mathrm{tr}(\rho_jU_j)\). For purity take
+\(\rho_j=I/q_j\). Rephase locally to positive or zero expectation.
+The independent eigenangles \(\Theta_j\) have probabilities given
+by the local spectral projectors against \(\rho_j\). Each monomial
+in the first k powers of the centered sum H uses at most k sites,
+so compression matches the independent moment times the identity.
+For even k the Taylor remainder factors on both sides through
+\(|H|^{k/2}\), yielding twice the independent kth moment divided by
+\(k!\) after also bounding the scalar remainder. This controls coherent
+transitions directly.
+
+The uncentered principal angles satisfy
+\(E\Theta_j^2\le(\pi^2/2)(1-c_j)\le(\pi^2/2)p_j\).
+Apply \(\log x\le x-1\) before subtracting the mean in the logarithm
+of the moment generating function. The submitted cosh estimate follows
+for either sign. A centered angle could exceed π. The submitted proof
+avoids assuming otherwise. The constant
+\((e^{3\pi/2}-1-3\pi/2)/2<53\) holds, for example using
+\(4.712<3\pi/2<4.713,\ e^{4.713}<111.5\).
+The monotone quotient test works and
+\(2e^{-4.125}<0.0375\) proves the final comparison from k=30.
+The row headings should say approximate percentages from
+\(100[1-(e^{-k/400}+2e^{-.14k})^2]\).
+All seven agree to the displayed rounding. In particular the first
+is about 8.27 percent. Rounding it up to 8.3 as an exact guaranteed
+minimum does not follow from that expression. The stronger estimates
+below supersede those numbers.
+
+A product decomposition need not vary continuously. The squared
+modulus of the one-site expectation is the squared normalized
+Hilbert--Schmidt norm on the remaining sites of the local partial
+expectation of U against \(\rho_j\). Thus P is continuous. Exactness
+at the starting gate permits left division without changing any
+survival norm. P vanishes precisely when each local unitary acts
+as a phase on the support of its density matrix, by equality in the
+unit-vector triangle inequality in a spectral decomposition of the
+density matrix. Use \(P(T(0)^\dagger T(1))>0\) as the endpoint
+condition, equivalent to a nonscalar relative gate at full rank.
+Appending a fixed pure ancilla and rotating its orthogonal complement
+gives the stated counterexample to the unrestricted endpoint claim.
+
+* Stronger estimate by counting sites
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326b3d2ef55a
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Take k=2h. Write \(\sigma^2=\sum_j\mathrm{Var}(\Theta_j)\).
+For any product unitary under the same hypothesis,
+\[
+ \|V^\dagger UV-aI\|\le
+  2(\sigma^2)^h\frac{h!}{(2h)!}
+ \le 2\left(\frac{e\pi^2P}{4k}\right)^{k/2}.                 \tag{1}
+\]
+Only independence of the local spectral measurements compressed as
+operators is needed for this particular U. The argument also works
+for ordinary k-wise independent unit phases, using multiplication
+operators on their joint probability space and the constant vector.
+
+** The first h levels
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326a9b188f34
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+In the independent product \(L^2\) space of the local spectra,
+decompose each factor into constants and mean-zero functions.
+Level s consists of summands with exactly s nonconstant factors.
+Tensor this space with the logical input space. Up to level h send
+\(f\otimes x\) to \(f(\Theta_{\rm phys})Vx\) using the commuting
+physical angle operators. This is an isometry. Inner products involve
+two functions each on at most h sites, hence at most k sites in their
+union. Zero-probability modes make zero vectors by the same identity.
+The constant embedding is V. On levels below h multiplication by
+the angle sum agrees exactly with the physical sum H under this
+identification, including transitions into level h. Centering only
+changes the scalar phase. Use uncentered sums for the evolution.
+
+Multiplication by the sum connects levels differing by at most one.
+The map from s−1 to s has norm at most \(\sqrt{s}\sigma\). In each
+target subset of size s sum its s possible incoming vectors and use
+Cauchy--Schwarz. For an incoming subset B the squared creation norms
+summed over new sites are at most
+\(\sum_{j\notin B}\mathrm{Var}(\Theta_j)\) times the squared input
+norm. Summing proves the bound. This calculation applies up to s=h
+also on the physical space. Everything orthogonal to the identified
+levels is included in the tail.
+
+** Leaving and returning
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326922337624
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Let Q project onto levels below h, and first consider either the full
+sum H or its cut QHQ, in either model. From the constant embedding W,
+the norm reaching levels at least s at time t is at most
+\((\sigma |t|)^s/\sqrt{s!}\) for \(0\le s\le h\).
+Indeed the projected evolution has self-adjoint internal generator
+and is driven only by level s−1 with coupling at most
+\(\sqrt{s}\sigma\). Integrate the preceding bound starting from
+zero tail, with 1 at level zero. This proof holds for both signs of
+time and the cut can only remove the last coupling.
+
+The cut compression at time 1 agrees in both models. In the difference
+of full and cut evolutions, Duhamel gives integrand
+\[
+ iW^\dagger e^{i(1-t)H}(1-Q)HQ e^{itQHQ}W .
+\]
+The middle factor acts from level h−1 into h. The left and right
+tails give an integrated norm at most
+\[
+ \int_0^1
+ \frac{(\sigma(1-t))^h}{\sqrt{h!}}\sqrt h\,\sigma
+ \frac{(\sigma t)^{h-1}}{\sqrt{(h-1)!}}\,dt
+ =(\sigma^2)^h\frac{h!}{(2h)!}.
+\]
+Compare both full compressions through the common cut to prove (1).
+For the last inequality use
+\(\sum_{j=h+1}^{2h}\log j\ge\int_h^{2h}\log u\,du\)
+and the earlier angle bound. This proof uses the tensor structure,
+which the scalar Taylor moment bound discards.
+
+** Finite distance and endpoint separation
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326849b74982
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Write \(B(P)=e^{-P/2}+2(6.8P/k)^{k/2}\), using \(e\pi^2/4<6.8\).
+If \(B(P_*)<1\), convexity and \(B(0)=1\) exclude any exact
+endpoint with \(0<P\le P_*\). Every path as above therefore reaches
+a common point with survival at most \(B(P_*)^2\) for every input.
+
+- For k≥4 take \(P_*=k/100\). Then \(B(P_*)<e^{-k/400}\)
+  since \(2(.068)^{k/2}e^{k/200}<e^{k/400}-1\) holds at 4
+  and the left side decreases. Survival is below \(e^{-k/200}\).
+- For k≥20 take \(P_*=k/10\). Then
+  \(B(P_*)\le e^{-k/20}+2e^{-.19k}<e^{-k/24}\)
+  since \(2e^{-.14k}<e^{k/120}-1\) from k=20.
+  Survival is below \(e^{-k/12}\). At distance 31 the displayed
+  two-term amplitude is below .23, so leakage exceeds 94 percent
+  simultaneously.
+
+For a distance-d pure code take \(k=2\lfloor(d-1)/2\rfloor\).
+No assumption about recovering during the path is permitted.
+
+* Sharpness checks
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-3267e4aa3f0b
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+** The small-error power is optimal for each fixed even k
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326698d0e5f0
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Fix \(k=2h\). For \(n=2^b-1\) large, let C consist of the binary
+words obtained by applying a binary linear functional to the columns
+\((u,u^3,\ldots,u^{2h-1})\) for all nonzero \(u\in\mathbb F_{2^b}\).
+Any ≤2h columns are binary independent. Otherwise their nonempty
+subset sum vanishes, and repeated squaring gives zero power sums
+through degree 2h. The first as many powers as subset elements give
+an invertible Vandermonde matrix times a nonsingular diagonal.
+Thus a uniform word has k-wise independent bits. Its zero atom has
+mass at least \((n+1)^{-h}\).
+
+Every word comes from a Boolean polynomial of degree at most
+\(r=1+\lfloor\log_2(2h-1)\rfloor\), since Frobenius powers are
+binary linear. A nonzero multilinear polynomial of degree at most r
+on b bits has weight at least \(2^{b-r}\). Induct by splitting on
+the last bit. A nonzero difference of the two restrictions has
+degree at most r−1 and its weight lower bounds the sum of their
+weights. Identical restrictions double the smaller-dimensional
+weight. Constant polynomials start the induction. All evaluations
+here vanish at zero, so puncturing there preserves those weights.
+Consequently C has distance greater than k for large b.
+
+Use the uniform superposition on C and on a coset \(v+C\) at
+distance greater than k from C. The union has minimum distance
+greater than k, so every reduced density on ≤k sites is diagonal
+and cross reductions vanish. Uniform marginals follow from the
+column independence. This gives a two-dimensional k-uniform subspace.
+
+Apply \(\bigotimes_j e^{i Z_j/n}\) and consider the real compression.
+It is diagonal with entries the coset averages of \(\cos S\), where
+\(S=n^{-1}\sum_j(-1)^{x_j}\). The Taylor polynomial through degree
+2h has identical expectation in both cosets. The remainder has
+constant sign on \([-1,1]\) and absolute value comparable to
+\(|S|^{2h+2}\) with constants depending on h, by the alternating
+series. On C the zero atom alone gives \(\Omega_h(n^{-h})\).
+Averaging over cosets gives \(O_h(n^{-h-1})\), since independent
+signs contribute only tuples with repeated indices to this even
+moment. The fraction of v within distance k of C is at most
+\((n+1)^h\sum_{j=0}^k\binom nj/2^n=o(1)\).
+Choose a far coset with at most twice the average absolute remainder.
+The two real entries thus differ by \(\Omega_h(n^{-h})\).
+Since \(P=n\sin^2(1/n)\sim1/n\), even approximation by the best
+complex scalar incurs error \(\Omega_h(P^{k/2})\).
+This settles the power for fixed k. Constants uniform in k remain open.
+
+** The order of the distance exponent
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-3265ecc58a90
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+For \(t\ge2\), evaluate all binary polynomials of degree ≤t on
+\(2t+1\) bits. The code is self-dual. Products have degree below
+the number of variables and sum to zero modulo two, and binomial
+symmetry gives half dimension. Its minimum weight \(2^{t+1}\)
+follows from the preceding induction and a degree-t monomial.
+Shortening at zero gives C and puncturing gives \(D=C^\perp\)
+by orthogonality and dimensions, with \(\dim D=\dim C+1\).
+The word given by \(\prod_{j=1}^t(1+x_j)\) punctures to
+\(w\in D\setminus C\) of weight \(d=2^{t+1}-1\), the minimum
+in D. Use uniform superpositions on C and \(w+C\).
+As above, union distance d and dual distance d give purity through
+d−1. The Pauli \(Z^w\) acts as logical Z by orthogonality and odd
+weight, so distance equals d. Along
+\(\prod_{j\in\mathrm{supp}(w)}e^{i\theta Z_j}\),
+\(0\le\theta\le\pi/2\), all proper nonempty terms compress to zero.
+The compression is
+\(\cos^d\theta I+i^d\sin^d\theta Z_L\).
+Every input has minimum survival \(2^{1-d}\) at \(\pi/4\).
+This excludes superexponential universal suppression and leaves
+the optimal exponential constant open.
+
+* Matching the ame_lu exponent for every input
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326483a30ec1
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Let N=2m−1 and \(h'=m-1\). The reference together with any
+\(h'\) outputs is maximally mixed, so the encoder is \(h'\)-uniform.
+Use the exact separation proposition of =ame_lu= §8 to cross
+\(P=N/5\). Leave one physical factor with largest p untouched,
+and partition the remaining sites into two sets of size \(h'\).
+Interpolate those factors by
+\(D_j(z)=c_j I+z(U_j-c_j I)\) after rephasing.
+For logical unit vectors x,y use the matrix element F(z) between
+Vx and Vy of the full product, retaining the untouched unitary.
+Then \(|F(0)|\le(4/5)^{N/2}\).
+Terms of degrees 1 through \(h'-1\) vanish by uniformity including
+the untouched site. On \(|z|=2\), Cauchy--Schwarz across the two
+halves, with the untouched factor acting unitarily, yields
+\[
+ |F(z)|\le\prod_{j\ne j_{\max}}\sqrt{1+3p_j}
+ \le(8/5)^{h'}=:M.
+\]
+Indeed each half norm is exact even on a specified encoded input.
+Apply the disk automorphism taking \(F(0)/M\) to zero to \(F(2z)/M\).
+Schwarz's lemma with multiplicity \(h'\) at zero gives
+\(|F(1)|\le |F(0)|+M2^{-h'}\), also valid for constant F.
+Taking the supremum over x,y gives all-input survival at most
+\[
+ (\sqrt{4/5}+1)^2(16/25)^{m-1}.
+\]
+This is nontrivial from m=4 and has the same exponential base as
+the average bound without a factor q. Keep the existing average
+bound for its smaller prefactor and small cases. In the stabilizer
+case the same simultaneous conclusion extends to the imperfect
+endpoints of the section's closing corollary whenever this survival
+bound is below \(1-\pi^2/48\), since the adjoining rounding paths
+have average leakage at most \(\pi^2/48\).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-326396ab3a65
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+- Settled here subject to independent checking. Why does the submitted
+  exponent lose so much? A Taylor bound charges repeated hits on a
+  site, while a discrepancy must cross an entire support boundary
+  and return. The lower examples separate fixed-k small P from
+  large-distance behaviour. Leaving one unitary untouched removes
+  the AME cut obstruction.
+- Open. Determine the optimal exponential rate, the low orders k=2,3
+  and whether disk-valued contractions retain the sharp power with
+  their own total variance. The last question loses the unitary
+  evolution used in (1). No claim that the small-P lower examples
+  optimize a path barrier.
+- The ancilla counterexample excludes universal physical separation
+  for degenerate codes. Spectral independence along a specified path
+  suffices. Low-weight stabilizers invisible in the measured eigenbases
+  are harmless. For approximate matching let
+  \(\delta_r=\|V^\dagger H^rV-E[S^r]I\|\) for the submitted centered
+  sum and independent comparison. The same Taylor proof adds exactly
+  the allowance \(\sum_{r=1}^k\delta_r/r!\) to its amplitude bound,
+  including the kth compressed remainder. A crossing follows if the
+  endpoint defect already clears the threshold, or if the penalty is
+  smaller than the exclusion gap for every positive defect up to it.
+  A fixed additive allowance cannot certify the punctured interval.
+
+* EV and placement
+:PROPERTIES:
+:ID: org:01a2764a-1f2a-74b3-b1fd-32625d9ba4d2
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+1. Independent attack on the support argument and both lower bounds,
+   then a focused literature audit on sharp bounded-independence
+   product estimates, quantum code compression and path barriers.
+   Test the circle versus disk distinction explicitly. No novelty
+   wording until the comparison has a ledger.
+2. Keep =ame_lu= centred on rigidity. The untouched-site improvement
+   fits its existing §8 if approved. The general theorem now has a
+   different audience, mechanism and sharpness examples. I favour a
+   separate paper on uniform compression and simultaneous leakage,
+   contingent on review and literature. Avoid duplicate publication
+   of the same AME argument.
+3. Next pursue approximate support-level embeddings and paths for
+   degenerate codes with spectral independence. Defer multicopy
+   cancellation to an independent algebraic investigation. The
+   supplied programme does not yet justify four papers.
