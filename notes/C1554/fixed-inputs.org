@@ -1,0 +1,164 @@
+#+title: The fixed adjoint at 29 · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private audit of the arithmetic input to the fixed denominator,
+v0.7.0 §6.8.5. The application of Newton–Thorne 5.2 checks out.
+Here is a verification using the same residual image as the
+reconstruction. Sol independently found the projector proof
+and the good/Tate argument. Terra checked the coefficient place
+and the crystalline limit. These are directed internal checks.
+
+* The adjoint and the exact theorem
+:PROPERTIES:
+:ID: org:01a27563-7fa4-735a-9860-dad5db793a82
+:ADDED: [2026-12-14 Mon 09:29]
+:END:
+
+Keep \(F^+=\mathbf Q(\sqrt3)\), \(F=F^+(\sqrt{-11})\) and
+\(T=\operatorname{Sym}^5 H^1_{\mathrm{et}}(E_{\overline{\mathbf Q}},
+\mathbf Z_{29})\otimes\mathcal O\) for 176c2. Write \(\rho\)
+for its untwisted representation on \(G_F\),
+\(\chi=\varepsilon_{29}^{-5}\). Import the fixed regular
+algebraic cuspidal conjugate self-dual transfer \(\Pi_0\)
+with this realization from =06b-packet-comparison.tex=.
+We are checking the use of this input here, not proving
+automorphy. Newton–Thorne (NT) §1 has automorphic polarizing
+character \(\delta_{F/F^+}^6=1\) and Galois multiplier
+\(\varepsilon_{29}^{1-6}\). They must be distinguished.
+
+Let \(C\) be complex conjugation on the rational extension
+and \(J\) the alternating form on \(T\) from the elliptic
+pairing. It is perfect since \(5!\) is a unit. From
+\(C^2=1\) and \(C^t JC=-J\) we get
+\[
+ P=JC=P^t,\qquad B=P^{-1}=CJ^{-1},\qquad
+ \rho(g)^tP\rho(g^c)=\chi(g)P .
+\]
+Thus on the full endomorphism module \(M=\operatorname{End}_{\mathcal O}(T)\)
+the extension to \(G_{F^+}\) acts by conjugation on \(G_F\)
+and by \(X\mapsto-BX^tB^{-1}\) at \(c\). In particular the
+scalar line has sign minus. With this action NT 5.2 gives
+\(H^1_f(F^+,M[1/29])=0\) once enormousness is checked.
+The theorem imposes no residual largeness or split-support
+hypothesis. The auxiliary field splitting the bad places
+appears inside its proof. The vanishing concerns the adjoint
+alone. It is compatible with the nonzero symmetric-fifth class.
+
+* One residual conjugacy class detects all 36 directions
+:PROPERTIES:
+:ID: org:01a27563-7fa4-735a-9860-dad454fbbdac
+:ADDED: [2026-12-14 Mon 09:29]
+:END:
+
+Use the proved residual elliptic image in =06b-packets.tex=,
+lines 135–143. The quotient cut out by \(F(\mu_{29^\infty})\)
+is abelian over \(\mathbf Q\). Hence the perfect group
+\(\operatorname{SL}_2(\mathbf F_{29})\) still occurs on the
+cyclotomic kernel, also on dualizing. Choose a primitive
+\(t\in\mathbf F_{29}^\times\) and lift the action of
+\(\operatorname{diag}(t,t^{-1})\) there. The six powers of
+\(t\) with exponents \(5,3,1,-1,-3,-5\) are distinct modulo
+order 28. On \(T\) the eigenvalues lift in \(\mathcal O\) by
+Hensel, and their differences are units. The projector for
+the lift of \(t^5\) is integral.
+
+Its conjugates reduce to projectors
+\[
+             v^5\otimes f^5/f(v)^5,\qquad f(v)\ne0 ,
+\]
+where \(v\) runs through nonzero binary vectors and \(f\)
+through linear forms over \(\mathbf F_{29}\). Here \(f^5\)
+evaluates \(u^5\) as \(f(u)^5\). Indeed choose the two lines
+\(\langle v\rangle,\ker f\), scaling the basis to determinant
+one. For each fixed \(v\), choose six distinct projective
+forms avoiding its annihilator. Their fifth powers form a
+basis of the dual by Vandermonde in the chart \(f(v)=1\).
+Choose six distinct lines \(v\) as well. Their fifth powers
+form a basis by the same calculation, since the binomial
+coefficients are units. The 36 projectors therefore span
+\(M\) by reduction and Nakayama. Any nonzero matrix is detected
+by the trace pairing with one of them. This is stronger than
+the test on each simple submodule in NT Definition 2.27.
+It uses neither the classification in Example 2.35 nor a
+choice of coefficient field splitting every group element.
+
+The same proof works in degree \(d\) over a prime field
+when the residual image contains \(\operatorname{Sym}^d
+\operatorname{SL}_2(\mathbf F_\ell)\) on the subgroup under
+test and \(2d<\ell-1\). The inequality guarantees distinct
+split-torus weights. It is a sufficient condition only.
+The argument also works at 89 with the corresponding residual
+input. No conclusion about a second central value follows.
+
+* Local conditions on a rational self-extension
+:PROPERTIES:
+:ID: org:01a27563-7fa4-735a-9860-dad3115f1ea6
+:ADDED: [2026-12-14 Mon 09:29]
+:END:
+
+At \(29\), \(3\) is a nonsquare since \(29\equiv5\bmod12\).
+The completion of \(F^+\) is unramified quadratic. Every
+rational 29-adic unit acquires a square root there by residue
+field extension and Hensel. Thus \(-11\) is a square and
+the place splits in \(F\). No local descent is needed.
+
+The untwisted interval is \([0,5]\) in the convention
+\(\mathrm{HT}(\mathbf Q_{29}(1))=-1\). For the contributing
+systems use LTXZZ deformation 2.3.1 and 2.3.3(2b,c) with
+\(\xi=0\), retaining the hypothesis that the transfers are
+unramified at 29. On the fixed system use good reduction.
+For a rank-twelve \(\mathcal O\)-lattice in a self-extension,
+suppose each reduction modulo \(29^j\), after forgetting
+coefficients, is a quotient of stable lattices in a crystalline
+representation of this interval. Breuil Proposition 6 applies
+over this unramified field, \(5\le29-2\). The lattices may
+vary with \(j\). A common Tate shift aligns weight conventions
+if necessary. The rational extension is crystalline. Exactness
+of crystalline periods on this extension gives a splitting
+after scalar extension to \(B_{\rm cris}\), hence the adjoint
+class is finite. For a general weight interval or ramified
+base retain the separate [[file:adjoint-check.org][Liu argument]] with its hypotheses.
+
+At a finite place of \(F\) away from 29 pass to a finite
+extension with good or split multiplicative reduction. In
+the good case \(M(1)[1/29]\) has no fixed vector by purity.
+In the Tate case the inertia logarithm \(N\) on \(T[1/29]\)
+has one Jordan block of size six. The invariant endomorphisms
+are spanned by \(1,N,\ldots,N^5\). Arithmetic Frobenius
+conjugates \(N\) to \(qN\) for residue cardinality \(q\).
+After twisting by one the six eigenvalues are \(q,\ldots,q^6\),
+so there is again no fixed vector. The vanishing descends to
+the original place. By trace self-duality, local duality and
+the local Euler characteristic formula, the dimension of
+\(H^1\) equals that of \(H^0\) on \(M[1/29]\). The unramified
+subgroup has that same dimension by the kernel and cokernel
+of Frobenius minus identity on inertia invariants. This gives
+\(H^1=H_f^1\) directly. Restriction detects the unramified
+condition downstairs by restriction and corestriction on
+inertia in characteristic zero.
+
+* Source boundary and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27563-7fa3-7563-a686-3fb53e8287bb
+:ADDED: [2026-12-14 Mon 09:29]
+:END:
+
+Partial primary checks. The exact input is NT 5.2. The
+symmetric-power special case 5.6 is another route if the
+elliptic base change and cuspidality of its symmetric square
+are supplied. There is no need for this extra input here.
+
+- [[https://arxiv.org/pdf/1912.11265v2#page=40][Newton–Thorne v2]], pp. 1–2, 5–6, Definition 2.27, Lemma 2.33,
+  Examples 2.34–35 and Theorems 5.2 and 5.6. Cache =arXiv:1912.11265=,
+  SHA-256 =8a495edca1791edcbdf94783e799616b837d6f88c77847f3ab93f8bf541d53c5=.
+- [[https://arxiv.org/pdf/2108.06998v1#page=7][LTXZZ deformation v1]], 2.3.1 and 2.3.3. Cache =arXiv:2108.06998=,
+  SHA-256 =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
+- [[https://www.numdam.org/item/10.24033/bsmf.2357.pdf#page=8][Breuil 1999]], pp. 461, 465, §2 setting and Proposition 6
+  with proof. Cache =10.24033/bsmf.2357=,
+  SHA-256 =ccc0c9fd501377f07217ff149ff3bddda817c9df6f76f825c5ec48c01f67cfdd=.
+
+The adjoint sign, full cyclotomic restriction and the local
+conditions are resolved under the specified inputs. The
+projectors even span integrally. This alone says nothing
+about vanishing of the residual adjoint Selmer group or
+a zero denominator cost. Keep the integral bound separate.
