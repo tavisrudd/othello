@@ -13,8 +13,8 @@ refer to [[https://arxiv.org/abs/2509.18615v1][Hao Peng, arXiv:2509.18615v1]], u
 Does Theorem B (5.1.8, with r=3) give the following implication
 at the specific place 89, assuming Hypothesis 3.2.3 for N=6,7
 and the unitary classification inputs used in its proof?
-In particular, is the auxiliary-prime replacement below sufficient
-when the CM field contains the cube roots of unity?
+In particular, do the explicit local choices below meet all
+the hypotheses used in the proof?
 
 Let
 \[
@@ -112,14 +112,15 @@ quantifiers in Λ6.
 :END:
 
 The proof of 5.1.8 chooses an inert place with
-$6\ell\mid q-1$. Here every inert place away from 3 has
+$6\ell\mid q^2-1$ (v1 PDF p. 41). Here every inert place away from 3 has
 $q=-1\pmod3$. Lemma A.1.1 itself needs $6\mid q^2-1$.
 We propose taking a sufficiently large rational prime
 $q=-1\pmod{168}$ with elliptic Frobenius identity modulo 89.
 The maximal abelian subextension of the residual field is
 cyclotomic of conductor 89. Thus Chebotarev permits this choice.
 It gives two degree-one places of the real field inert in F,
-$q=1\pmod{89}$ and $7\mid q+1$.
+$q=1\pmod{89}$ and $7\mid q+1$. Thus $6\mid q+1$ and
+$89\mid q-1$, as required.
 
 Over the unramified quadratic L of $\mathbf Q_q$, take
 $M=L(u)$, $u^6=q$. Extend conjugation by $u\mapsto-u$.
@@ -134,9 +135,12 @@ the uniformizer preserves this sign. Avoiding the kernels of
 the six trace forms and their fifteen differences at each of
 the two places gives a common wild element with seven distinct
 roots after adjoining the trivial line. This is the odd
-genericity test. The separate avoiding place uses the Λ4
-element above. Does any later step require the stronger
-congruence at q, including after prescribing the local types?
+genericity test. At the separate avoiding place use the Λ4
+element above and a large underlying prime P>89. In A.1.3
+use a lift of τc for the pairing and an arithmetic lift of c
+fixing the ramified quadratic for F. The former would force
+ξᵢ(F²)=1 if used for both purposes. Does this separation of
+lifts suffice for (L4-2) and (L6) with the indicated types?
 
 A related reading question concerns Theorem 3.6.2, second
 bullet. We understand freeness over the ramified deformation

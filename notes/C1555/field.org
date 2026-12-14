@@ -27,7 +27,7 @@ These entries import the comparisons and regulator arguments
 in [[file:transfer.org][the transfer report]]. The local tests and the global
 automorphic theorem have different proof burdens.
 
-* A necessary change at the auxiliary prime
+* The auxiliary prime meets the printed norm condition
 :PROPERTIES:
 :ID: org:01a27246-16fb-73c2-aa90-5b71b700f03d
 :ADDED: [2026-12-13 Sun 18:58]
@@ -36,10 +36,12 @@ automorphic theorem have different proof burdens.
 Here every inert good rational degree-one place of the real
 field has $q=-1\bmod3$, since F contains the third roots of
 unity. In fact no good inert place has residue size one modulo
-three. One cannot repeat the choice $6\ell\mid q-1$ from
-Peng's proof of Theorem 5.1.8. The local statement of Lemma
-A.1.1 requires only $6\mid q^2-1$. We supply the parameter
-directly, including both extra inertia tests.
+three. This causes no obstruction. The proof of Peng 5.1.8
+requires $6\ell\mid q^2-1$ at the second prime and Lemma
+A.1.1 requires only $6\mid q^2-1$. The earlier reading lost
+the superscript in the text extraction. See v1 PDF p. 41
+and the author PDF p. 42, hashes in [[file:../C1554/avoidance-literature.org][the source check]].
+We supply the parameter directly, including both extra inertia tests.
 
 Take an arbitrarily large good rational prime $q=-1\bmod168$
 with elliptic Frobenius I modulo 89. The abelianization of
@@ -47,7 +49,8 @@ the full residual image is the determinant, and the 89th
 cyclotomic field is disjoint from the 168th. Chebotarev
 therefore realizes these simultaneous conditions. Then q
 splits in the real field, is inert in the imaginary field,
-$q=1\bmod89$ and $7\mid q+1$. Trace 2 modulo 89 and Hasse
+$q=1\bmod89$ and $7\mid q+1$. Thus 6 divides q+1 and
+89 divides q−1, giving the required product. Trace 2 modulo 89 and Hasse
 give ordinary reduction. The even normalized roots are three
 distinct non-self-dual inverse pairs as in transfer.org.
 
@@ -127,11 +130,11 @@ character for the induced CM type used in the local proposal.
 :ADDED: [2026-12-13 Sun 18:58]
 :END:
 
-The apparent obstruction from the third roots of unity is
-resolved at the level of the explicit local parameter. The
-stronger congruence in the proof of Theorem 5.1.8 is impossible
-here. Verify its downstream uses independently before claiming
-that proof travels verbatim. In particular check globalization,
+The apparent obstruction from the third roots of unity was a
+misreading. Keep this two-place choice distinct from the
+[[file:../C1554/combined-place.org][optional combined choice]] with q=2 modulo 89, which
+does not satisfy the second prime's norm condition.
+Remaining checks include globalization,
 the period and the integral reciprocity choices with this CM
 type. The single-prime theorem as stated and a fully verified
 replacement proof remain distinct routes.
@@ -160,8 +163,8 @@ choice of the auxiliary block, the uses of q in the proof
 of Theorem 5.1.8 concern local theta partners, prescribed
 components and residual irreducibility (L3). The tests
 (L4-2) and (L6) there use the separate avoiding prime.
-No later need for the stronger congruence was found in those
-passages. This does not check every imported theorem.
+The second prime already satisfies the printed condition.
+This does not check every imported theorem.
 
 Same Peng v1 as above, partial, including Definition 3.8.1
 opening, extracts 1154–1165, 3964–3988, 4037–4061,

@@ -34,7 +34,7 @@ proof of 5.1.9. The two applications differ in these inputs.
 | Λ4 | −I and inert Frobenius at 13 | −I and inert diag(2,1) |
 | Λ5 | Residue sizes 4,3,11 of orders 14,28,28 | Orders at least 11 at 2,3 and 44 at 29 |
 | Λ6 | Split class of 23 | Split class of diag(2,3) |
-| Auxiliary q | 349 satisfies the stronger congruence | [[file:../C1555/field.org][Weaker local congruence needed]] |
+| Auxiliary q in the proof, 6ℓ dividing q²−1 | 349 works | [[file:../C1555/field.org][6 divides q+1 and 89 divides q−1]] |
 | Finite class | [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex::117][At 71, residue 8]] | [[file:../C1555/graph/report.org][At 257, residue 35]] |
 
 For 176c2 the square at 13 has roots 24,7,25,23,20,1.
@@ -92,8 +92,9 @@ is certified by this note.
 
 The existing coefficient already separates the adjunction
 issue from the conditional analytic result on 176c2. The first
-external question is the second field's inert congruence and
-the fixed-place application, independent of the proposed
+external question is the fixed-place application with the
+corrected local lifts. The second field satisfies the auxiliary
+congruence as printed in the v1 PDF on p. 41, independently of the proposed
 reconstruction. The next internal question is the exact
 level and quotient dependence of Proposition 3.6.3.
 

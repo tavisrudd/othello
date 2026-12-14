@@ -120,6 +120,8 @@ fixed progression still supplies order $L/\log L$ candidates.
    of the full image is determinant and the cyclotomic fields
    are disjoint. Thus q splits in the real field, is inert in
    the imaginary one, $6\ell\mid q-1$ and $7\mid q+1$.
+   This sufficient choice implies the printed $6\ell\mid q^2-1$
+   of Peng v1 p. 41. See [[file:field.org][the other residue class]] at 89.
    Trace is 2 modulo ℓ. At both places the ordinary elliptic
    roots have unequal valuations by Hasse and q large.
    The six normalized even roots form distinct non-self-dual
@@ -138,7 +140,8 @@ fixed progression still supplies order $L/\log L$ candidates.
    the unsquared exponents of 2 run from −2 to 3. The simple
    fixed line has sign +1, essential when squaring a cocycle.
    In Lemma A.1.3 take the forbidden set to be the whole
-   prime field. Use its specified Weil lift. Taking the
+   prime field. Use the [[file:../C1554/source-repairs.org][corrected arithmetic lift]] fixing
+   the ramified quadratic, keeping τc for the pairing. Taking the
    prime-to-ℓ part in the joint image preserves residual
    eigenvalues, including those outside the prime field.
    At each subsequent raising prime p, $p=2\bmod\ell$.
