@@ -1,0 +1,225 @@
+#+title: C1584 · Independent referee report on pure braid meridians and strand deletion
+#+date: 2026-12-14
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27604-c9b2-72d1-9dde-d8c41bf074cc
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The dossier studies the integral Burau representation at −1. For at
+least five strands it computes the successive congruence images of
+the normal closure of a graph of pair meridians. Connectivity and the
+presence of an odd cycle decide the least principal level. For the
+intersection of k single-strand deletion kernels, the authors go
+further. They determine the layers, index and least level, then give
+a finite subgroup whose full inverse image is the desired group.
+For k≥2 the least level is \(2^{k+1}\) when k=n and \(2^{k+2}\)
+otherwise. Four strands admit an exact description through a free
+projective quotient and an integral Heisenberg kernel.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27604-c9b2-72d1-9dde-d8c32f44f2b7
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The deletion result is the strongest contribution. Knowing the first
+nonzero congruence layer leaves open how far one must go to find a
+whole principal subgroup. The table answers that question even for
+the exceptional small weights. The triangle calculation explains why
+a parity restriction disappears one step earlier for four selected
+fan letters than for three. The four-strand formula gives a useful
+boundary to any proposed finite-index theorem. Even the projective
+image together with the radical lattice would fail to specify the
+last row without the map \(\Psi\).
+
+I reviewed the five supplied proof files as a mathematical argument.
+I took as inputs the stated integral Burau model, its arc classes,
+the pure image theorem and ordinary symplectic generation in genus
+at least two (Brendle–Margalit as cited), together with the standard
+configuration-space fibration. The explicit rank-one matrices fix the
+low-rank convention. I did not check original sources, theorem numbering
+or priority independently. I found no need to assume the contested
+multiple-deletion containment, a finite-index theorem for these images,
+or congruence generation in genus one.
+
+* Correctness
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c23c58577014
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+** Integral generation and the graph calculation
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c23b0c942f79
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The full lattice matters. The action on \(e^\perp/\mathbf Ze\)
+determines the symplectic factor. Pairing with the image of f
+determines the translation on the complementary summand. The
+independent generator \(T_e^m\) and the three commuting factors for
+the horizontal translation in parabolic.org, lines 66–79, give the
+entire congruence kernel of this projection. This avoids a factor
+of two in the center.
+
+The initial powers 16 on U and 128 on P in graph.org, lines 84–100,
+are consistent with the factor eight from the sum of the two shifted
+squares. At level 256 the mixed products leave a multiple of
+\(256^2 Q_z\), already available. Thus the later bit corrections have
+an integral stopping point. In the calculation modulo 32 the cross
+product of the two shifted directions contributes
+\(16\langle v,w\rangle Q_v\), removable by the edge power.
+Successive squaring then gives all missing layers back to 256.
+
+The projection of the second-order equation onto the quotient in
+one tensor factor is valid after using even total exponent on each
+edge. The coloring detects precisely the missing diagonal directions
+in the bipartite case. Conversely, around an odd cycle the sum of the
+edge lifts is even, so its divided mixed term contributes an alternating
+tensor and the common shift supplies the claimed diagonal. Testing
+against all of L sees even the radical direction. For a single edge
+the three codimensions add to \(2D-2\), as claimed.
+
+** The deletion table
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c23a6066e6b4
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+Collection works because each retained bracket satisfies every
+required deletion individually. It can be removed before passing
+to the next quotient. This also justifies the finite membership
+rule. The initial discrete inclusion comes from taking commutators
+of actual lifts. Starting at exponent 4 for two strands, each added
+strand increases the exponent by three through the star subgroup.
+There is no interchange of the image and an intersection.
+
+The diagonal cancellation in layers.org, lines 102–125, has the
+needed hypotheses. The prescribed interior letters occur just once,
+so no product of two nonconstant terms contributes to the inverse.
+Adjacent repetitions cannot occur in the target pattern. The only
+unpaired case, \(iji\), is handled by counting on both sides of j
+and using the vanishing depth-two coordinate. For three selected
+letters the independent leading values detect both multilinear
+brackets modulo two. Their squares and the weight-four brackets
+all have zero contraction.
+
+I checked the critical carry in lines 184–222. The shortened bracket
+still has at least three letters, including at the endpoint s=4.
+Its divided matrix is symmetric modulo four with zero diagonal there.
+The two odd off-diagonal terms each enter its quadratic evaluation
+twice, so the evaluation is zero modulo four. In the lifted upper
+sum each of the three unordered triangle edges contributes one after
+division by two. Thus the odd direction survives. The calculation
+uses only oddness of the fan pairings.
+
+The diagonal constructions use the next bit of a commutator after
+its first bit has been canceled. For s=2 the commutator with i has
+zero leading value already, avoiding a square at the problematic
+depth \(2s=s+2\). For s≥3 the square error is beyond the target
+bit. The outside version has the required extra bit of divisibility.
+When \(q=0\) the last obstruction at depth \(s+2\) disappears. When
+s=3 an extra deletion is always available since \(r\ge4\). These
+checks give the stated index and minimality, including at n=5.
+
+** The rank-one boundary
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c239bbdea3c1
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The sign in \(xyz=-I\) disappears for k≥2 by the Z exponent sum.
+The two displayed Brunnian words in rank-one.org map to the two
+commutators forcing \([x,y]\) central, giving the full third lower
+central subgroup. The retraction in radical.org, lines 138–144,
+justifies the commutator description before passing to images.
+The center residues for two and three deletions follow from the
+factor two in the Heisenberg commutator.
+
+For four deletions the affine brackets and the degree-three free
+expansion agree on all three possible outer letters. For the lift
+of \([X,[Y,Z]]\), the linear part is identity modulo 16 since the
+inner linear bracket is scalar modulo two. With \(j=2v\) the center
+term \(-\langle j,Bj\rangle\) is divisible by 64 and the remaining
+term is 32 modulo 64. Squaring a lift of half the unwanted horizontal
+preserves that residue. This gives the central generator needed for
+the converse and confirms the three finite multipliers 128, 512
+and 2048 in the projective preimages.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c23871e9fe9e
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+Lead with the deletion theorem and a definition of its subgroup.
+Then isolate the graph theorem and integral starting level, followed
+by collection, the carry and the last two layers. The exact rank-one
+description merits a separate section. The earlier qualitative
+finite-index argument for its radical becomes optional once the
+exact lattice calculation is included.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c237caa2d1df
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+I found no mathematical obstruction to acceptance under the intended
+hypotheses. Two scope clarifications are necessary for a standalone
+statement.
+
+1. State \(b\ge1\) explicitly in graph.org, line 37. Under a convention
+   allowing a graph with vertices and no edges to count as nonempty,
+   that graph has trivial normal closure and cannot contain \(\Gamma[16]\).
+2. Define \(K_{n,k}=\bigcap_{i=1}^k\ker(d_i:PB_n\to PB_{n-1})\)
+   at the start of layers.org. Individual vanishing is essential for
+   the support restriction. For example, a meridian of strands 1 and
+   3 dies on forgetting 1 and 2 together but survives deletion of 2.
+
+* Minor comments
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c2369d966024
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+1. The cross-reference in graph.org, line 11, ends mid-sentence.
+   Name \(N/\Gamma[4]\) as the rank \(n-1\) quotient at line 197.
+2. In radical.org, lines 334–336, specify vanishing under each of
+   the remaining two single deletions for the derived subgroup.
+3. The k=1 endpoint for n=3,4 also has least level four. In the
+   \((u,v)\) basis the two free generators reduce modulo four to
+   off-diagonal shears with diagonal entries one. The negative coset
+   has diagonal entries three. Hence level four lies in the positive
+   section on W, and for n=4 its radical coordinates lie in \(R_1\).
+   The proper indices exclude level two. This is an optional corollary.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c235d28c3e54
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+Minor revision. I recommend accepting the mathematical argument once
+the edge hypothesis and deletion convention are explicit. The evidence
+for the exceptional layers, discrete containment and rank-one fibers
+is sufficient. A publication decision would also require assessment
+of the finished exposition and its attribution to prior work.
+
+* Reviewed copies
+:PROPERTIES:
+:ID: org:01a27604-c9b1-75e2-8979-c234ee6fd317
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The line references above refer to these supplied copies, identified
+by SHA-256.
+
+| File | SHA-256 |
+| graph.org | 395a3e3a7a3d1ca0c42f1e741d1b21ceda47a44bf109f45a36fcec8f998a87f4 |
+| parabolic.org | 00ca27325d6360fce56e416a3565aa1d971f23c8aba7583e77e0a16d28158c19 |
+| layers.org | c814662e14715ef3adbfe506cd3e3670db8de18e409385e322bcc9d3c5be6ace |
+| rank-one.org | c87848fb7f38d716bbc7dc76da7ea0ac75ba745210c7bdf0e08ac1d9e27ced6d |
+| radical.org | 5dcdf1e623def29fe5357002d2294370cca4ef59fc54b10a31052dfe34f50b1b |
