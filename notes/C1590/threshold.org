@@ -1,0 +1,191 @@
+#+title: C1590 · The distance-five threshold for simultaneous leakage
+#+date: 2026-12-14
+
+* Directed check and hypotheses
+:PROPERTIES:
+:ID: org:01a27650-fdad-7731-b258-240a73fbf0bf
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Terra, private mathematical check. No priority assessment or external
+reading. I use [[file:review.org][the review]] and [[file:extensions.org][its extensions]]. A pure distance-d encoder V has
+scalar compression given by normalized trace on fewer than d sites,
+and some weight-d operator has nonscalar compression. Survival at U
+on a unit logical input x means the squared norm of V†UVx.
+
+I recover the following upper bound under product marginal matching
+through k=2h sites, h positive. For unitary factors let p_j be one
+minus the squared modulus of the local expectation, P their sum and a
+the product of the expectations. Then
+\[
+ \|V^\dagger UV-aI\|\le 2(\pi^2P/3)^h h!/(2h)!.
+\]
+Indeed each inner product through level h tests at most 2h sites.
+Multiplication on levels below h agrees including its exit into h.
+The rest of the physical space can be arbitrary. Cauchy--Schwarz at
+each target support of size s gives raising norm at most √s times σ,
+the square root of summed angle variances. The projected tail has
+unitary internal evolution and forcing from the preceding level only.
+Integration gives the tail bound (σt)^s/√(s!) also for negative time
+with |t|. The exit at h costs √h σ. Multiplying by tails of orders
+h−1 and h and integrating gives σ^{2h}h!/(2h)! per model. Averaging
+the wrapped square against the stated cosine density gives π²/3−2c.
+For c≤1/2 this is at most π²(1−c²)/3. The principal bound handles
+the rest. No continuous branch choice enters.
+
+Both endpoints must preserve the code. Apply matching to the
+translated path T(0)†T(t), including when only spectral matching is
+assumed. The relative defect must be positive, automatic for a
+physically nonscalar relative gate and full-rank local states. The
+partial expectation formula makes P continuous even without a
+continuous factorization. Convexity of the amplitude majorant
+excludes all positive endpoint defects up to any successful crossing
+threshold. The same time then works for every input.
+
+I checked the two finite regimes in extensions.org. At k=4 the
+amplitude at k/30 is below 1−1/32 by the quadratic exponential upper
+bound and π²<9.87. At k=6 the scaled error 2(.15)^3 exp(1/10) is
+below .008 and the available linear gap exceeds .05. At k=30 the
+scaled error 2(.75)^15 exp(5/2) is below .33 and the gap exceeds
+.35. Both scaled errors decrease thereafter. At P=5, h=15 the
+factorial term is below .0175 by clearing denominators with
+5π²/3<329/20. Adding 1/12.18 still gives amplitude below .1.
+
+The review's two lower examples pass. The omitted powers in the
+binary column test follow by Frobenius. The zero atom has the
+required mass, and Markov's inequality leaves a far coset with small
+absolute remainder. For the shortened Reed--Muller example the
+punctured odd word witnesses distance and the imaginary coefficient
+kills the cross term in survival. For the =ame_lu= application I
+take the §8 separation and rounding statements as inputs. Keeping
+the largest defect leaves mean defect at most 1/5 on the other
+sites. Each half has exact squared norm given by the trace product
+even for a specified input. The untouched unitary costs one site
+in the vanishing range, giving multiplicity m−1. Schwarz's lemma
+then gives the stated simultaneous prefactor and the rounding
+argument works under its strict survival hypothesis.
+
+* Distance three with distinct logical endpoints
+:PROPERTIES:
+:ID: org:01a27650-fdad-7731-b258-240972a30f2e
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Let n=2^b−1, b≥4. Use uniform superpositions on the binary simplex
+code C of linear evaluations on all nonzero b-bit points and its
+complement coset 1+C. Any two columns are independent. The union
+has minimum distance at least (n−1)/2, since nonzero linear forms
+have weight (n+1)/2. Thus the code is pure through two sites.
+Three columns u,v,u+v with distinct nonzero u,v give a Z product
+acting by opposite signs. The distance is exactly three.
+
+For S the sum of the n Pauli Z operators, its distribution on C
+has values n and −1 with probabilities 1/(n+1) and n/(n+1).
+The other coset reverses signs. Along exp(iθS) from zero to
+θ*=2π/(n+1), both diagonal compression entries have modulus at
+least 1−2/(n+1), and off-diagonal entries vanish. At θ* the
+logical phases are exp(∓iθ*). The endpoint is exact and projectively
+nontrivial, while worst leakage over the whole path tends to zero.
+
+* Distance four with distinct logical endpoints
+:PROPERTIES:
+:ID: org:01a27650-fdad-7731-b258-24086c3a483d
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+The following construction uses general pure codes. It makes no
+stabilizer claim. The idea is to keep the sign sum in one congruence
+class per input, match its first three moments, and separate its
+fourth moments. Extra encoded qubits remove unwanted coherences.
+
+** Two laws on sign strings
+:PROPERTIES:
+:ID: org:01a27650-fdac-75c3-a406-06a75a2f65e0
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Take even M≥12 and n=3M+1. For L in {2,3} let T take values
+−1,0,1,L. Put
+\[
+ r=1/M,\qquad b=(n+1)/M^2,\qquad
+ D=r-(3n+1)/M^3,\qquad c=D/(L^3-L).
+\]
+Use masses
+\[
+ p_L=c,\quad p_1=(b-r-(L^2+L)c)/2,\quad
+ p_{-1}=(b+r-(L^2-L)c)/2,\quad p_0=1-p_L-p_1-p_{-1}.
+\]
+Indeed 0<D<r, b>3r and (L²+L)c=D/(L−1)≤r.
+The nonzero mass is b−(L²−1)c≤b<1.
+Consequently ET=−r, ET²=b and ET³=−r+D. For R=1+MT,
+\[
+ ER=ER^3=0,\qquad ER^2=n.
+\]
+These are the first three moments of n independent fair signs
+summed together. The fourth moments of R differ between the two
+laws because E(T⁴−T²)=LD and the lower moments agree.
+
+Use the law of R for L=2 and the law of −R for L=3. Conditional
+on the chosen sum, choose a uniform sign string with that sum.
+All sums are odd and lie in [−n,n]. The supports are disjoint
+since the residues are 1 and −1 modulo M. Both laws are three-wise
+uniform. Indeed any specified pattern of s≤3 signs has conditional
+probability polynomial of degree at most s in the sum, by sampling
+without replacement from the two sign counts. Moment matching
+therefore gives the independent probability 2^{−s}.
+
+** A pure quantum realization
+:PROPERTIES:
+:ID: org:01a27650-fdac-75c3-a406-06a61fb9ec24
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Identify sign strings with computational basis strings by the
+Z eigenvalues. Let W be the 31-qubit one-logical-qubit encoder
+from the review's shortened Reed--Muller construction at t=2.
+It is pure through six sites. Write F=W^{⊗n}. For the two laws
+q_0,q_1 above use logical basis vectors
+\[
+ |\psi_i\rangle=\sum_x\sqrt{q_i(x)}\,|x\rangle\otimes F|x\rangle .
+\]
+They are orthonormal by disjointness. Any Pauli on at most three
+flag qubits compresses under F to its normalized trace times the
+identity, by applying the property blockwise. Testing a Pauli of
+total weight at most three on these vectors thus enforces equal
+strings in bra and ket. The cross terms vanish by disjointness.
+The diagonal terms give normalized trace by three-wise uniformity
+on the first n sites. This proves purity. The fourth power of the
+first n sites' Z sum S has different diagonal expectations by the
+fourth moment test. Its expansion involves at most four sites per
+term, so a weight-four term acts nonscalarly on compression.
+The code has distance exactly four.
+
+** Path and quantifiers
+:PROPERTIES:
+:ID: org:01a27650-fdac-75c3-a406-06a5397ec422
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+Act only on the first n qubits by exp(iθS), from zero to θ*=2π/M.
+At the endpoint the congruences give exact logical phases exp(±iθ*).
+For every angle the compression is diagonal. In each entry at least
+1−b of the mass has one phase, so its modulus is at least 1−2b.
+For every input at every time survival is at least (1−2b)². Also
+the endpoint defect n sin²(2π/M) tends to zero. Thus even requiring
+different projective logical actions permits arbitrarily small
+maximum leakage. The logical separation itself tends to zero.
+These examples do not address a fixed positive logical separation.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27650-fdac-75c3-a406-06a48eec60cc
+:ADDED: [2026-12-14 Mon 13:49]
+:END:
+
+The low-order question for general pure codes with distinct exact
+endpoints is settled here. Distance five is the first universal
+positive simultaneous barrier under these quantifiers. The fourth
+moment test rules out a possible degeneracy issue at distance four.
+The examples impose no claim about a fixed logical separation or
+the stabilizer subclass at distance four. The optimal asymptotic
+rate remains open as in extensions.org.
