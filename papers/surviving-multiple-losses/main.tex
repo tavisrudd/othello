@@ -1,0 +1,295 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Minimum-Cost Spanning Families under Multiple Subspace Failures}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A purchase supplies a subspace of a finite vector space. We prove
+that a cheapest spanning family surviving any $k$ vulnerable purchase
+failures can be found deterministically in
+$m\,2^{O(kr\log(r+1))}$ operations for $m$ purchases in rank $r$,
+at fixed field size and bounded vulnerable dimension, after input
+reduction. Safe purchases may have arbitrary dimension.
+One polynomial evaluation encodes the relations needed to replace
+every permitted set of losses. At most $r$ column coefficients
+need to be stored individually.
+\end{abstract}
+
+\section{Choosing what may fail}
+
+Suppose two purchases supply the same nonzero vector. Each can
+replace the other, yet losing both leaves nothing. With several
+failures, a certificate must allow simultaneous replacement.
+How much information about earlier purchases must an algorithm
+keep to check every such demand?
+
+Let $V=\mathbb F_q^r$. Each of $m$ indexed purchases supplies
+a subspace with a given basis, has a nonnegative integer price,
+and is either safe or vulnerable. We pay once per selected index.
+A failure removes its entire subspace from the list. Equal
+subspaces at different indices may fail separately.
+A selection is \emph{resilient} if it spans $V$ after deletion
+of any set of at most $k$ selected vulnerable indices, including
+the empty set. Let $1\le b\le r$ bound the dimension of each
+vulnerable purchase.
+
+\begin{theorem}\label{thm:selection}
+For $m,r,k\ge1$, a deterministic algorithm returns a minimum-price
+resilient selection or reports infeasibility using
+\[
+             m\,2^{O(kr(\log(r+1)+b\log q))}
+\]
+field and indexing operations after basis reduction, with at most
+as many price additions and comparisons. Safe dimensions may reach $r$.
+\end{theorem}
+
+We count operations on base-field entries and indices into the
+working tables. We assume a standard finite-field representation
+with arithmetic polynomial in $\log q$. Reading raw generators,
+reducing each list to a basis, and the bit cost of price arithmetic
+are separate. Zero purchases can be discarded. In rank zero the
+empty selection suffices. With no purchases and positive rank the
+instance is infeasible.
+
+The algorithm guesses one element $x$ of an extension field.
+Each vulnerable column has a position $j$ among the selected
+vulnerable columns. Its coefficient is normally $x^j$.
+At most $r$ positions carry exceptions. The reason is that once
+we choose a basis of the purchased span, we can use its columns
+to balance every other column in a relation. The difficulty is
+to balance them while allowing \emph{every} permitted set of lost
+coefficients to vary freely. We do this with a polynomial relation,
+then specialize it once. The coordinates of the resulting extension
+elements give several relations over the original field.
+
+\paragraph{Comparison.}
+Bentert, Fomin, Golovach and Morelle~\cite[Theorem~1]{bentert}
+treat minimum cardinality under element failures with an
+independence oracle. Kundu, Nandi and Saurabh~\cite[Theorem~2
+and Corollary~1]{kundu} allow prices and safe elements. Their
+represented algorithm works over arbitrary fields. For single
+columns over a fixed finite field and fixed positive $k$, their
+corollary gives a $2^{O(r^2)}$ factor times a polynomial in the
+input size. On this common domain Theorem~\ref{thm:selection}
+gives $2^{O(r\log(r+1))}$ times the number of purchases after
+reduction. Our field dependence leaves their question about
+compression over arbitrary fields open.
+
+For one failure with all purchases vulnerable,
+\emph{Minimum-Cost Spanning Families Resilient to One Subspace
+Loss}~\cite{one} obtains the latter rank dependence for bounded
+blocks by tracking sums of relations. Here the extra information
+needed for joint losses is a list of block lengths and a short
+list of exceptions. We use the weighted representative family
+method of Fomin, Lokshtanov, Panolan and Saurabh~\cite[Theorem~3]{fomin}
+for the separate test of ordinary spanning.
+
+\section{A small description of simultaneous replacements}
+
+First limit the number of purchases to
+$N=(k+1)r$. We use the successive spanning sets argument
+of~\cite{kundu} at the level of whole purchases. From a
+resilient family take at most $r$ purchases spanning its sum,
+by taking the owners of basis columns. Remove this batch and
+repeat on the remainder until exhausted or until $k+1$ batches
+have been taken. In the latter case at least one batch survives
+intact. It spans all omitted purchases, so the retained survivors
+still span. Prices are nonnegative, hence a feasible instance
+has an optimum of size at most $N$.
+
+Fix such a spanning list for the moment. Write $W_i$ for the
+matrix of basis columns of purchase $i$ and $W$ for their
+concatenation. A vector in $\ker W$ is a relation. If $F$ is
+a permitted loss, let $\pi_F$ retain just the coordinates
+belonging to $F$.
+
+\begin{lemma}\label{lem:projection}
+The list is resilient if and only if $\pi_F$ maps $\ker W$
+onto the full coordinate space of $F$ for every permitted $F$.
+\end{lemma}
+\begin{proof}
+A prescribed combination of lost columns can be cancelled by
+survivors precisely when its coefficient vector extends to a
+relation. All such combinations can be cancelled precisely when
+the survivors span the original sum.
+\end{proof}
+
+Put $L=Nb$ and let $h$ be the least positive integer satisfying
+\begin{equation}\label{eq:roots}
+                   q^h>L\binom Nk q^{kb}.
+\end{equation}
+Fix a basis of $K=\mathbb F_{q^h}$ over $\mathbb F_q$.
+An element of $K$ on each column of $W$ gives a matrix $G$
+with $h$ columns by writing each element as a row of coordinates.
+Thus $WG=0$ says that each column of $G$ is a relation.
+By Lemma~\ref{lem:projection}, it suffices that the rows of $G$
+on each permitted $F$ be independent over $\mathbb F_q$.
+We call this the joint rank test.
+
+\begin{lemma}\label{lem:seed}
+Every resilient list of length at most $N$ admits such a matrix
+$G$ with $WG=0$ passing the joint rank test. Number the vulnerable
+columns consecutively from zero, in list order and then in the
+given basis order. For some $x\in K$, all but at most $r$ of
+their rows represent $x^j$ at position $j$, with $x^0=1$.
+\end{lemma}
+\begin{proof}
+Choose a basis of the safe span $S$ from safe columns and
+extend it to a basis of $V$ with vulnerable columns. Call these
+basis positions pivots. Give nonpivot safe columns coefficient
+zero and each nonpivot vulnerable column $j$ coefficient $X^j$.
+Solve for the pivot coefficients in the chosen basis to make
+the sum zero. This gives a polynomial vector $g(X)$ with
+$Wg(X)=0$ and degree below $L$ in every coordinate.
+
+Consider a nonzero base-field linear form $\lambda$ on the
+coordinates of a permitted loss $F$. We claim that
+\[
+                     \lambda(\pi_F g(X))\ne0
+\]
+as a polynomial. To see why, first replace the monomials by
+independent variables. The vulnerable parts of relations are
+exactly the dependencies among the vulnerable columns modulo $S$.
+The vulnerable pivots form a basis of $V/S$, so the other
+vulnerable coefficients parametrize all these dependencies
+freely. The safe pivots alone can cancel the residual sum in
+$S$. Thus fixing the other safe coefficients at zero has lost
+no possible vulnerable projection. By Lemma~\ref{lem:projection}
+the form gives a nonzero linear combination of the free variables.
+Substituting distinct monomials preserves that fact.
+
+If $v$ purchases are vulnerable, it suffices to test losses
+of size $\min(k,v)$, since independence passes to subsets.
+There are at most $\binom Nk$ such losses, including when $v<k$,
+and fewer than $q^{kb}$ nonzero forms per loss. Each polynomial
+excludes fewer than $L$ elements of $K$. By~\eqref{eq:roots}
+one $x$ avoids all their roots. At this value the entries on
+each loss have no nonzero linear dependence over $\mathbb F_q$.
+Expanding in the fixed basis gives the required rows.
+Only vulnerable pivots may depart from the power rule.
+\end{proof}
+
+For example, take three copies of the sole basis vector in
+rank one over $\mathbb F_2$ and allow two failures. Taking the first
+column as pivot gives the relation $(X+X^2,X,X^2)$. At any $x$ outside $\mathbb F_2$
+the last two entries are independent over $\mathbb F_2$,
+and so is every pair. All three entries belong to the same
+extension field. It is their base-field coordinates that carry
+the simultaneous replacements.
+
+\section{Searching without storing the selected columns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+For each $x\in K$ scan the purchases in input order.
+Along with the purchases, choose coefficient rows and mark
+some purchased columns as an independent set. These marks
+witness ordinary rank. They need bear no relation to the
+pivots in Lemma~\ref{lem:seed}.
+
+\paragraph{State.}
+At a cut after an input prefix, group partial choices by
+\begin{enumerate}
+\item the number of purchases selected and the ordered list of
+dimensions of the vulnerable ones,
+\item at most $r$ exceptional vulnerable positions and their
+rows in $\mathbb F_q^h$,
+\item the matrix $D=\sum_i W_iG_i$ in $\mathbb F_q^{r\times h}$,
+where $G_i$ consists of the rows for purchase $i$, and
+\item the number $p$ of marked columns.
+\end{enumerate}
+The first two entries and $x$ reconstruct every vulnerable row
+and its block boundaries. Safe rows affect the future only
+through $D$. Within a state we retain several choices of marked
+columns, each with its price and a predecessor for recovery.
+Initially there is just the empty choice with $D=0$ and price zero.
+
+\paragraph{Updates.}
+Skip the next purchase or select it if the count stays at most
+$N$. For a vulnerable purchase append its dimension. Try each
+subset of its new positions as exceptions within the remaining
+allowance, and all values on them. Generate the other rows by
+the power rule. For a safe purchase try all coefficient matrices.
+Add $W_iG_i$ to $D$ and pay the price once. In either kind of
+purchase try each subset of its columns as new marks, including
+the empty subset. Discard any choice making the marks dependent.
+
+\paragraph{Compression within a state.}
+Represent the marks by their exterior product in
+$\bigwedge^p V$, in selection order, using $1$ for no marks.
+Process the candidates for each state by increasing total
+price, keeping a vector exactly when it enlarges the span of
+those already kept. At most $\binom rp$ remain.
+
+Suppose a discarded choice extends to a successful selection.
+Use the same suffix purchases, rows and marks on each earlier
+kept choice in its linear expression. These updates have the
+same positions and the same matrix sums. In particular the
+final joint rank test sees exactly the same rows grouped in
+exactly the same way, even if the purchases before the cut
+differ. It remains to show that one replacement permits the
+suffix marks. Exterior multiplication by their product is
+linear and takes the discarded vector to a nonzero vector.
+It therefore takes at least one of the no-dearer kept vectors
+to a nonzero vector. Its marks stay independent at every
+intermediate cut as well. This proves the replacement property
+at one layer and hence, by induction, throughout the scan.
+
+\paragraph{Termination.}
+Require $p=r$, $D=0$ and the joint rank test. A surviving
+choice spans by its marks and is resilient by
+Lemma~\ref{lem:projection}. Conversely, order a short optimum
+by input index. Lemma~\ref{lem:seed} supplies one of the tried
+values of $x$ and admissible rows. Mark any basis among its
+columns. Compression preserves a successful choice of at most
+that price. Return the cheapest success across all scans by
+following its predecessors, or report infeasibility if none
+exists.
+
+\paragraph{Operation count.}
+Since $\binom Nk\le(eN/k)^k\le(2er)^k$ and $b\le r$,
+\eqref{eq:roots} gives
+\[
+ h=O\bigl(k(b+\log_q(r+1))\bigr).
+\]
+To construct $K$ deterministically, enumerate monic polynomials
+of degree $h$ and test for monic divisors of degrees one through
+$\lfloor h/2\rfloor$. Existence of an irreducible of each positive
+degree over a finite field gives termination in $q^{O(h)}$
+base-field operations. Powers through position $L-1$ can be
+tabulated once per scan.
+
+For fixed $x$ a layer after compression has at most
+\[
+        (N+1)(b+1)^N (1+Lq^h)^r q^{rh} 2^r
+\]
+records. The factors count lengths and padded dimension lists,
+exception lists, sums, and the total exterior dimensions over
+all $p$. A record generates at most $1+2^{2r}q^{rh}$ updates,
+including the skip. Computing exterior coordinates by minors
+and eliminating within each state takes polynomial time in the
+layer and update bounds and in $r,h,N$. This also covers sorting
+by state and price and writing predecessor indices. The last
+test uses at most $\binom Nk$ ordinary rank computations per
+record on matrices with at most $kb$ rows and $h$ columns.
+All these bounds, including the $q^h$ scans, fit
+$2^{O(kr(\log(r+1)+b\log q))}$ per input purchase.
+\end{proof}
+
+For fixed $q$ and $b$, the failure budget enters linearly in
+the exponent. The list of vulnerable dimensions grows with
+the budget, but the number of individually stored coefficients
+is bounded by the ambient rank alone.
+
+\input{disclosure}
+\input{references}
+\end{document}
