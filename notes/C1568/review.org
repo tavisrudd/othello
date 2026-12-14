@@ -88,3 +88,30 @@ conditional interpretation. Both supported the correction.
    final PDF, TeX and Green target. Accepted within scope. No
    blocking issue remains in this correction. Unchanged geometry
    and external theorems were outside the review.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a275a5-8af3-77e7-97a1-d81a018802b1
+:ADDED: [2026-12-14 Mon 10:41]
+:END:
+
+- Settled. Test the argument in the alternative case L(3) ≠ 0.
+  Evenness of the completion alone then gives no vanishing.
+  The retained correction still gives the wider bound. Neither
+  the analytic enclosure nor the seven-adic calculation assumes
+  that the quadratic term leads. Checking that the broad
+  calculation also fits an interval derived under vanishing
+  cannot prove its hypothesis.
+- Settled. The apparent circularity of the two papers disappears
+  when one follows individual inputs. The independent derivative
+  estimate and seven-adic basis enter before the companion
+  discusses this height calculation. No determinant estimate
+  supplies a premise for central vanishing.
+- Open. The denominator cutoff in §7 isolates a candidate among
+  rationals of bounded denominator. There is no proved such bound
+  on q, or even rationality. The arithmetic identification is
+  Problem 7.1. [[file:../C1554/index.org][C1554]] retains the separate verification of the
+  hypotheses giving central vanishing.
+
+Reviewed the lane discovery track. The dependency checks above
+were the questions assigned. No incidental lead emerged.

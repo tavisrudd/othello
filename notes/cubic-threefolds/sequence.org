@@ -9,8 +9,7 @@
 Keep the local classification independent of the global vanishing proof.
 
 1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — check the packet, level, period and integral comparison inputs in the [[file:../C1567/review.org][revised proof]]. Keep Peng’s comparison separate.
-2. [[file:../C1568/index.org][C1568 · sym5-fano-heights]] — distinguish the second derivative estimate from using it as a leading term.
-3. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set, audit the general parity lemma and test the conditional family argument over the original field.
+2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set, audit the general parity lemma and test the conditional family argument over the original field.
 
 Keep author questions separate · [[file:../C1556/index.org][C1556]] · [[file:../C1557/index.org][C1557]] · [[file:../C1558/index.org][C1558]] · [[file:../C1563/index.org][C1563]].
 See [[file:../main/sequence.org][the programme order]] for the independent stabilization reviews.

@@ -11,7 +11,7 @@
 Prioritize rank-two Bloch–Kato and verification of the shared global argument.
 Prefer a proof that travels across curves to another numerical example.
 
-1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — verify the external inputs for central vanishing. Keep the unconditional basis distinct from conditional analytic order, including in [[file:../C1568/index.org][C1568 · sym5-fano-heights]].
+1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — verify the external inputs for central vanishing. Keep the unconditional basis distinct from conditional analytic order.
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 

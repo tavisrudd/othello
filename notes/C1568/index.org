@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1568
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1567 related-paper check found a dependency on the earlier analytic claim. Separate the derivative-only estimate from claims using (P) or (D).
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 10:30]
   Note: Tavis approved the sym5-fano-heights correction. Check central vanishing, the sharp comparison and all downstream uses.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 10:41]
+  Note: Qualified analytic hypotheses. Local v0.21.0 and summary verified. See review.org and checklist.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -42,10 +46,15 @@ entries as required and this card. Check its formal annotations before
 touching any dependent claim. Keep the evidence and public version
 history intact.
 
-* TODO sym5-fano-heights — qualify the use of central vanishing for 176c2
+* DONE sym5-fano-heights — qualify the use of central vanishing for 176c2
 :PROPERTIES:
 :ID: org:01a2758b-fdb3-75a7-8b99-45c056b9ba8c
 :ADDED: [2026-12-14 Mon 10:13]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 10:41] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Trace each use of central vanishing. Preserve the unconditional

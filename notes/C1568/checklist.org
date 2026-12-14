@@ -67,7 +67,7 @@ afresh. No new priority or literature assessment.
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -98,3 +98,24 @@ Authority =7fd0883fc94a155acbdc55f31cb2c6372b6f2299=.
 - Export plan and audit report zero findings. All 15 changed
   payload files already exist in the mirror. No private ledger
   or review files enter the export.
+
+* Local export
+:PROPERTIES:
+:ID: org:01a275a5-8aff-713b-878d-b19f52658830
+:ADDED: [2026-12-14 Mon 10:41]
+:END:
+
+- =sym5-fano-heights= commit =a9726f42d8e70033436b9b0cadb70993929427c1=,
+  lightweight tag =v0.21.0=. The revised proposition warrants a
+  content release. The exporter flagged replacement of the old
+  companion DOI. Compared all README URLs. Only the citation
+  of v0.6.0 changed to v0.7.0. Explicitly acknowledged that
+  replacement on sync. Deposit metadata is byte-identical.
+- Verified 365 tracked files, content digest
+  =f8971ccadc23a84bd73d32df6734bc62c4867752c75a040111e37163ffb40d24=.
+  Clean standalone =make release-check= reproduced the PDF,
+  manuscript checks and period and comparison replay. All 15
+  changed payload files matched the authority after rebuilding.
+  Both mirrors clean. No push or release.
+- =math-papers-summary= commit =336c5ae702ce6b4f5353abf98e5b5968871438c3=.
+  Compared =README.md= and =ABSTRACTS.md= with the authority.
