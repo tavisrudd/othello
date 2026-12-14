@@ -1,0 +1,41 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1557
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   User requested upstream contact cards for discrepancies found in C1554. Verify versions and prepare correspondence for Tavis.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a272cc-a8d0-75ce-be0c-d7a41b6952d2
+:ADDED: [2026-12-13 Sun 21:25]
+:END:
+#+title: C1557 — Contact Liu, Tian, Xiao, Zhang and Zhu about the incidence product in rank six
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a272cc-a8d0-75ce-be0c-d7a3d87d6056
+:ADDED: [2026-12-13 Sun 21:25]
+:END:
+
+From [[file:../C1554/cold-assembly.org][C1554 central vanishing review]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a272cc-a8d0-75ce-be0c-d7a2a08b08ac
+:ADDED: [2026-12-13 Sun 21:25]
+:END:
+
+Keep correspondence in notes/C1557/. Tavis owns sending.
+
+* TODO Contact Liu, Tian, Xiao, Zhang and Zhu about the incidence product in rank six
+:PROPERTIES:
+:ID: org:01a272cc-a8d0-75ce-be0c-d7a172c24994
+:ADDED: [2026-12-13 Sun 21:25]
+:END:
+
+Confirm the cited version and check for corrections before sending.
+Use [[file:contact.org][the private draft]]. Record the version, response or erratum
+and any implications for [[file:../C1554/index.org][C1554]]. No message sent.

@@ -1,0 +1,18 @@
+#+title: Draft for the authors of LTXZZ · unsent
+#+date: 2026-12-13
+
+Dear Professors Liu, Tian, Xiao, Zhang and Zhu,
+
+In arXiv:1912.11942v3, Proposition 5.8.8 on pp. 82–83
+and Proposition B.3.5(2) and Lemma B.3.6 on p. 157, the
+second factor of the product for the incidence operator
+is printed as p+3 or q+3. Should the product for d=r−δ
+read ∏_{i=1}^d (q^{2i−1}+1), with second factor q³+1?
+
+This is the count in Theorem 5.7.8. Independently, subtracting
+the Satake expansions in Lemmas B.2.4 and B.3.2 appears to
+give exactly (1−(−q)^d) times that product as the coefficient
+in (q+1)R°. The distinction affects the rank-six raising
+relation. Is there a correction or a preferred version to cite?
+
+Thank you for your help.

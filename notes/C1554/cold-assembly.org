@@ -32,6 +32,11 @@ ledgers were withheld. The packet uses its own line numbers.
 :ADDED: [2026-12-13 Sun 21:23]
 :END:
 
+Upstream follow-up belongs to [[file:../C1556/index.org][C1556 · Peng]] and
+[[file:../C1557/index.org][C1557 · Liu, Tian, Xiao, Zhang and Zhu]]. Both drafts are unsent.
+The 13 December arXiv version checks found [[https://arxiv.org/abs/2509.18615][Peng v1]] and
+[[https://arxiv.org/abs/1912.11942][LTXZZ v3]]. Check journal versions before correspondence.
+
 The following is the coordinator's triage. The source objections
 are the reviewer's findings. Keep the reviewed revision fixed.
 C1554 owns all seven checks. Each remains open until replayed.
