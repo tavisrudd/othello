@@ -2,13 +2,18 @@
 :PROPERTIES:
 :CARD_ID:  C1552
 :LANE:     main
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1551 extends the claims beyond C1550. Check priority before proposing the paper split.
 :CREATED_BY: gpt-6.3-astra-medium
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a271f9-dcb7-75be-ba4d-a40055e34ed6
 :ADDED: [2026-12-13 Sun 17:35]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 17:47]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1552 — Audit the extended resilient selection algorithms and exact cover thresholds
 #+date: 2026-12-13
