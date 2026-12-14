@@ -518,3 +518,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator.** Compare the orthogonal condition on the alternating eight-cycle with one independent quadratic character attached to each of two distinct splitting fields.
 **Evidence.** REASONED by transposing the incidence map. Arithmetic realization in that setting remains open.
 **Status.** Open lead.
+
+### 2026-12-14 — When does a trace algebra supply crystalline lattices?
+
+**Provenance.** C1554, checking the hypotheses of Breuil 1999, Proposition 6. See the introductory discussion on p. 461 of DOI 10.24033/bsmf.2357 and the local test in notes/C1554/uniform-traces.org at eab731c56.
+**Was I looking for this?** No. I was verifying a limit criterion for the fixed rank-six tangent.
+**Observed.** Breuil points out a difficulty extending his degree-two explicit pseudorepresentation argument to higher degrees. In our setting a common absolutely irreducible reduction makes a column of the matrix algebra over the joint trace image available as an actual lattice, including over finite quotients with nilpotents.
+**Gem signal.** The distinction worth testing in other congruence problems is the full matrix algebra on reduction. Degree alone may conceal it.
+**Cheapest discriminator.** Compare the column construction for irreducible and multiplicity-free reducible reductions in a single congruence of higher-rank systems. Check where the local stable-subquotient assertion ceases to follow.
+**Evidence.** REASONED for the trace construction under absolute irreducibility. No assessment of the separate Hilbert modular forms application or later literature.
+**Status.** Open lead.
