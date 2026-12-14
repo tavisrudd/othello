@@ -323,6 +323,75 @@ tested H. If 1 is minimal there is only one choice to begin with.
 At rank ten and q=3 two fixed representations really are needed
 to handle all admissible finite tests of sufficiently bounded size.
 
+* How many irreducible summands are necessary?
+:PROPERTIES:
+:ID: org:01a272ea-3d70-7419-b5a6-d311d80d2618
+:ADDED: [2026-12-13 Sun 21:58]
+:END:
+
+This is a different minimization. Now one representation, possibly
+a sum, must work on a *single* lift for all its summands. Fix C
+and a partition of n. For every B, there is a sum of distinct
+irreducible conjugate-orthogonal parameters of the given degrees,
+each residually absolutely irreducible, passing both tests if and
+only if each part is even and passes the criterion for C in its
+own degree. Here the sum can be chosen after B.
+
+Necessity follows by using the same obstructing B for all parts.
+In odd degree T has reciprocal spectrum of odd size, hence an
+entry ±1. For sufficiency the point is to satisfy all Frobenius
+conditions simultaneously. The uniformizers in the tame
+constructions are independent choices.
+
+Choose the cyclic p-extensions nested inside the largest one
+needed, using the same quotient of the principal units. Take
+D the least common multiple of the d's. Fix an arithmetic lift
+F acting trivially on that largest cyclic field and fixing a
+D-th root of π. This is possible in the product with the tame
+splitting field, after adjoining the needed unramified roots
+of unity. For each part let y be the induced d-th root of π.
+Take a root of unity δ of order prime to p in an unramified
+extension satisfying
+\[
+                 δ^{q-1}=ζ_d^b .
+\]
+Then δ^d belongs to K, so z=δy has d-th power a uniformizer
+of K. Moreover Fz=ζ_d^b z. In the tower for this part, whose
+φ fixes this z, the projection of F is just τ^b φ. The sign
+lift s is defined separately in each tower. No common sign
+lift is required, since replacing the outside lift preserves
+the sign. For S'=hS take B'(v,w)=B(v,ρ(h^{-1})w).
+Indeed B'(w,v)=B(v,ρ(ShS)w)=B'(v,ρ((S')²)w).
+
+Construct the summands successively. In the inertia variation
+for each one restrict x to inertia of the compositum of all
+the towers and to the kernels of all earlier summands. This
+is open in inertia of the current X. Its image in inertia
+abelianized inside W_X has finite index in the unit group by
+local reciprocity, so contains a sufficiently deep principal
+unit subgroup. The trace argument goes through with a new
+fixed c before choosing N. Thus variation of the lift changes
+no earlier spectrum or tower projection. Include among the
+forbidden entries for the new summand each earlier root and
+its products and quotients with members of C. This excludes
+both directions of cross ratios, and disjoint residual spectra
+ensure distinctness. There is no additional obstruction from
+using a common lift.
+
+Consequently the minimum number of summands is the minimum
+length of a partition into allowed degrees. Degree two always
+works. For *one* forbidden ratio, at most two summands suffice,
+and this bound is sharp. In fact if n fails, let h be the
+order of that ratio, using ℓ instead when the ratio is 1.
+Then h>1 divides H_m=2^t m. If h has an odd prime factor,
+that prime divides n and cannot divide n−2. Otherwise t>0,
+so 8 divides n and n−2 has 2-adic valuation one. In either
+case h cannot divide the corresponding H_m in degree n−2.
+Take the degrees 2 and n−2. The example n=8, q=3, ℓ=5
+shows that for the extra q² exclusion in A.1.3 one block
+does not always suffice. Two always do, including when
+ℓ divides n. For n=6 one always suffices.
+
 * Mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a272e4-019b-746b-9032-8a0717f82ecd
@@ -335,6 +404,11 @@ to handle all admissible finite tests of sufficiently bounded size.
 - The p-part of n costs no forced ratios. It can live in a
   totally ramified cyclic factor. Primes dividing the size of
   the coset permutation group cause no semisimplicity assumption.
+- A common Frobenius imposes no additional condition on sums.
+  Vary the radicand by an unramified unit before varying the
+  lift. Terra checked the simultaneous construction, including
+  the need to nest the wild extensions. Even for the q² test
+  the worst case takes exactly two summands, independently of n.
 - The only remaining choice in the criterion is how much of
   the odd tame degree to put into the unramified extension.
   Different choices need not dominate one another. The uniform
