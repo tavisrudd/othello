@@ -508,3 +508,13 @@ with the ordinary atom. [Version record and theorem](https://arxiv.org/abs/2603.
 **Cheapest discriminator.** Include the degree-zero summand and check the projection of a putative inhomogeneous polynomial identity to each joint Casimir eigenspace.
 **Evidence.** REASONED extension, no external comparison.
 **Status.** Open lead.
+
+### 2026-12-13 — Restricted edge labels in simultaneous parity problems
+
+**Provenance.** C1555, `notes/C1555/sign-vectors.org`, “Adjust the ratios at the individual vertices”, and `notes/C1555/finite-grid.org`, “A prescribed list of twists”, 7a7dd6920.
+**Was I looking for this?** No. Both quadratic forms in the question split over the same field, independent of all the chosen twisting characters.
+**Observed.** If other forms have different splitting fields meeting the twisting field, the labels available from a fresh split prime on an edge e may span only a subspace V_e of the bit vectors. The orthogonal obstruction to the proposed edge corrections consists of vertex covectors whose difference across each edge annihilates V_e.
+**Gem signal.** Connectivity alone can then miss a local constraint on simultaneous sign patterns even when the total vector is zero.
+**Cheapest discriminator.** Compare the orthogonal condition on the alternating eight-cycle with one independent quadratic character attached to each of two distinct splitting fields.
+**Evidence.** REASONED by transposing the incidence map. Arithmetic realization in that setting remains open.
+**Status.** Open lead.

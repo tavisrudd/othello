@@ -57,7 +57,9 @@ is $\mathbf Z/t$. On principal fractional ideals prime to t take
        (b)\longmapsto \left(\frac{b\bmod\sqrt{-t}}{t}\right)
                                \frac b{|b|},
 \]
-using the Jacobi symbol on units. Since $t\equiv3\bmod4$
+using the Jacobi symbol on units and ordinary complex modulus.
+With uniformizers mapped to ideal values the infinite component
+is $(z/|z|)^{-1}$. Since $t\equiv3\bmod4$
 the two factors cancel on $-1$. These are all the units to
 check. Extend along the finite ideal class group by taking
 roots in the circle. This defines an ideal character of the
@@ -118,6 +120,35 @@ Every counted zero has order at least two. This is positive
 lower density even in the ambient interval. The constant in
 the second case may depend on the first successful d. No
 uniform or effective search bound for it is asserted.
+
+* Sharp limits of the grid
+:PROPERTIES:
+:ID: org:01a27357-6b45-753b-9af0-0dc019db93e3
+:ADDED: [2026-12-13 Sun 23:57]
+:END:
+
+The directed audit gives an instructive countermodel. Fix a
+finite set S of primes with $A=\sum_{p\in S}1/p$ arbitrarily
+large. Put $L_1\ne0$. Declare the other even twists nonzero
+exactly when the number of distinct S-primes dividing the
+discriminant lies between $3A/4$ and $5A/4$. If d and t
+both pass, their product fails by additivity for coprime
+integers. Thus every product identity still holds. In the
+ambient integers the count has mean A and variance at most A
+by CRT, so the upper density of the exceptional integers is
+at most $16/A$ by Chebyshev. This is an abstract assignment
+of zeros. It precludes inferring any uniform positive constant
+solely from this coprime grid.
+
+In contrast, the [[file:descent.org][prime version]] gives $\gg X/\log X$ zeros
+with at most two prime factors. It tolerates any additional
+finite prime exclusions, so these zeros include an infinite
+pairwise coprime sequence by induction. The order for the
+two-factor restriction is sharp on this grid. Declaring only
+the prime and the at-least-four-factor twists zero satisfies
+all the identities. If neither d nor t is prime, their product
+has at least four factors. Declaring only the negative composite
+twists zero shows that even one prime zero is not forced.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:

@@ -13,8 +13,8 @@ the first release slot while the shared global argument is checked.
 Prefer a proof that travels across curves to another numerical example.
 
 1. [[file:../C1561/index.org][C1561 · frobenius-avoidance]] — independent first release at Tavis's discretion.
-2. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — resolve the central-vanishing assumptions in [[file:../C1562/index.org][the private revision]].
-3. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — second fibre, then varying primes across [[file:../C1357/index.org][sym5-fano-family]]. Seek base-changed vanishing first.
+2. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — specialist review of the supported boundary and global inputs in [[file:../C1562/index.org][the private revision]].
+3. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 4. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
 * Algorithms after flagship verification

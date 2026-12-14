@@ -1,0 +1,132 @@
+#+title: Beyond 176c2 · claims, evidence and remaining implications
+#+date: 2026-12-13
+
+Private theorem candidates for [[file:index.org][C1555]]. Start here. The
+[[file:../C1562/review.org][revised sym5-fano-selmer]] identifies the two routes (P) and (D).
+No assertion below removes the external hypotheses of (D).
+No new manuscript or priority assertion.
+
+* What to prove first
+:PROPERTIES:
+:ID: org:01a27357-6b2b-71c9-a028-4257e2be0e21
+:ADDED: [2026-12-13 Sun 23:57]
+:END:
+
+1. *Independent arithmetic.* For the reciprocal family,
+   outside a finite set of rational parameters the two explicit
+   cycle classes at seven generate a saturated rank-two
+   submodule of the Selmer lattice. The [[file:cofinite.org][four-puncture proof]]
+   replaces the earlier density-one estimate. It is ineffective.
+   The same holds for each sufficiently large fixed coefficient
+   of good reduction, with exceptions depending on that prime.
+   Infinitely many single coefficients are good at every fibre.
+   This does not exchange the two quantifiers.
+2. *Independent signs.* Both signs occur with positive lower
+   density by rational height in every local box. In the seed
+   neighborhoods at 2, 3 and 11 all eight compatible vectors
+   for $\mathbf Q(\sqrt3,\sqrt{-11})$ do too, including all
+   four positive. Read [[file:sign-progressions.org][local root numbers and the eight maps]],
+   [[file:fixed-sign-field.org][the elementary quadratic sieve]] and [[file:sign-vectors.org][the original-field proof]].
+   The latter supersedes choosing a new field after the fact.
+3. *Conditional analytic family.* Assume (D) for the individual
+   data in [[file:minimal-bypass.org][the transfer]]. Over the same original field the
+   product vanishes outside a finite set by one sufficiently
+   large coefficient $\ell\equiv7\bmod60$. In the seed box
+   one can instead use the explicit class at 29, detected at
+   71 with the test at 5. There is a positive proportion with
+   all four signs positive and a zero of order at least two
+   in at least one factor. This does not locate that factor.
+   Under (P) residual minimality remains an obstacle. The
+   [[file:window.org][moving window]] retains a quantitative use on that route.
+4. *Conditional rational alternative.* For a qualifying fixed
+   fibre and the stated family of fields, either the rational
+   value vanishes or a [[file:linear-descent.org][positive proportion of even twists]] do.
+   No nonvanishing theorem or uniform fraction follows.
+   The [[file:finite-grid.org][finite variant]] gives a sharp companion test for a
+   preassigned multiquadratic field. Its proof is a subsequent
+   deduction and has not had a separate referee.
+5. *Individual curves.* Only certified nonzero companions
+   isolate the rational zero in the two examples so far.
+   See [[file:../C1554/two-routes.org][the conditional statements]] and [[file:../C1554/transfer-89.org][the test at 89]].
+   The curve in =sym5-fano-second-fibre= lacks a Selmer upper
+   bound. The class at 89 and the basis at seven on 176c2 are
+   different results. The two examples have much stronger
+   numerical information than the varying family.
+
+The first result is a natural improvement to =sym5-fano-family=.
+Treat the general two-form parity lemma as a separate potential
+contribution pending a literature audit. Keep the family application
+visible without restricting a general statement to it. Prioritize
+an independent check of the complete (D) input list and especially
+the integral comparison before drafting the conditional synthesis.
+
+* Directed checks
+:PROPERTIES:
+:ID: org:01a27357-6b2b-71c9-a028-4256c460a930
+:ADDED: [2026-12-13 Sun 23:57]
+:END:
+
+Isolated local Astra xhigh CLI audits of supplied packets.
+These are technical checks with stipulated inputs. They do not
+constitute journal reports, human endorsements or an independent
+verification of the entire source chain. The replies below precede
+the listed amendments. Hashes cover each packet's file manifest,
+prompt and raw reply before trimming trailing whitespace.
+
+| Audit | Manifest | Prompt | Reply |
+|-------+----------+--------+-------|
+| [[file:cofinite-directed.md][cofinite-directed]] | =02d7b538e217631821e4edb1ff96c75072865cded6b77948052e91711f3b4922= | =15da51a4708ee871d1faac8a9cc5dae6940eeb76ccaeabe480adc0be37bd56f8= | =4596a7bcae6a4aa329842cca6c2ceb189950c4e6efccd5f182082ef62fe65136= |
+| [[file:sign-directed.md][sign-directed]] | =01da2cb99a673b2a19825b814133cbcf78ec12f6d37dd34aa4ded46be34929ae= | =dccba09de5b0bfe9596e7c22f42f9d4ed72716ba443a2b8970185f931404d0b1= | =ad3f950ca7773cd440fd0d55fe3f396a5598346cb27d86272d589bf1428f4877= |
+| [[file:field-directed.md][field-directed]] | =49edfc4591cf2af70f34d64f1878371c9908a8fcee5a9472ca61644d462e0afd= | =fe44f4392203a4503899ba2155a943b1090f823d05c92a8b1d7dd0fd725c0abe= | =c1a51b953a3c117c05c3dfda17e059d42d6ab938aa7d08dd69cef335efaa4f77= |
+| [[file:vectors-directed.md][vectors-directed]] | =a5622bd8dccaa62f1c91352b582a86c19f79c1fd2199a74a866934b13b0fb971= | =05e5ee73f25a84513470615c2adc13bd3e67c9f0890b0e91b523949f1722c179= | =4b04ed88770fd1577026d68736320e5063e4e6acb9efd4ebcbc1d01e63346676= |
+| [[file:bypass-directed.md][bypass-directed]] | =19db537db813de3bb22a7d6854ede30bed0e696f0f6b655848ecbce4c5d6559b= | =958f3e1cd2defd7c7562bec6f1910e64fa68aeb8f8c0a907b63262c643f074e1= | =39e812231a989c592b1cce39637355bf43c4d3250a963620c37954081c8fba19= |
+| [[file:linear-directed.md][linear-directed]] | =3c635be2e3e5a8860f902302d43c0816742bf54e66c95992a78a9af46d18b81d= | =180f702038811f396a01d92bf5abe7aeea247d56c54d326493e75c542ecdb03b= | =52a6fffe8f7bbe62ac20c75b0b59207dec78f3ad47697f5a18d4261031d37b32= |
+
+1. A1 · passed on the stated family inputs. Clarified the
+   completion and general-coefficient source, and separated
+   the short argument from the determinant at seven. Use the
+   elliptic discriminant with the conventional factor $-16$.
+2. A2 · passed conditional on the local formulas and family
+   identification. Corrected the unpaired-hit description.
+   The optional elementary proof supplies split primes for the
+   scalar parity lemma. Specified character labels use CRT and
+   Dirichlet as before.
+3. A3 · passed. Keep the actual product on the original box
+   when enlarging S for the sieve. Added the union bound.
+4. A4 · passed. Specified near-identity conditions and common
+   divisors from normalization. Only one sieve is needed. Added
+   the one-parameter alternative suggested by the reader.
+5. D1 · passed conditionally. Definite contributors are included
+   in the local hypothesis. Use Frobenius comparison also at
+   inert places of the next base change. New discriminants in
+   the linear count avoid 2, 3, 7, 11, the conductor and the
+   coefficient. This avoids the reader's real discriminant 21
+   counterexample. A negative Jacobi symbol is essential.
+6. D2 · passed as a field-by-field implication. Added the
+   countermodel to uniformity, prime-factor refinement and
+   the infinity convention. These restrict what the product
+   identities alone can do. The grid with shared factors in
+   the finite variant uses a separate choice of congruences.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27357-6b2b-71c9-a028-42557fb129b1
+:ADDED: [2026-12-13 Sun 23:57]
+:END:
+
+- Four order-$\ell$ inertia groups already force genus greater
+  than one. This explains why a growing prime parameter is
+  dispensable for the qualitative arithmetic conclusion.
+- The product relation is the only constraint on signs in
+  the original seed boxes. Pairing divisibilities and changing
+  valuation two on a chosen edge perform different jobs. Their
+  combination gives independent control of twist ratios.
+- The external comparisons and the identity of a vanishing
+  rational factor are genuinely different problems. An
+  $o(X)$ bound on even twist zeros would suffice in the
+  linear alternative. The countermodels explain why further
+  counting of the same coprime identities cannot replace it.
+- No general Selmer upper bound, effective exceptional set,
+  sign equidistribution, or proof of exact analytic order in
+  the varying family. The arithmetic and sign results can be
+  assessed independently of these remaining questions.
