@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1590
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27645-becf-742e-ad79-59995345ac1b
+:ADDED: [2026-12-14 Mon 13:36]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 13:36]
+  Note: Astra directed review of the supplied argument and extensions. No manuscript edits.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1590 — Review the simultaneous leakage barrier for pure quantum codes beyond ame_lu
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27645-becf-742e-ad79-5998df17bb50
+:ADDED: [2026-12-14 Mon 13:36]
+:END:
+
+Tavis supplied a ChatGPT follow-up on =ame_lu= §8. Test its extension from average to simultaneous leakage by operator moment matching.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27645-becf-742e-ad79-599716e39328
+:ADDED: [2026-12-14 Mon 13:36]
+:END:
+
+Private directed review under =notes/C1590/= only. Separate proof checks, priority gaps and editorial advice.
+
+* STARTED Review the simultaneous leakage barrier for pure quantum codes beyond ame_lu
+:PROPERTIES:
+:ID: org:01a27645-becf-742e-ad79-5996fd7f3b9b
+:ADDED: [2026-12-14 Mon 13:36]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 13:37] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Reconstruct the bound, check constants, endpoint assumptions and claimed extensions, then rank follow-ups. See [[file:review.org][Astra’s report]].
