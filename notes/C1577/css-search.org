@@ -1,0 +1,231 @@
+#+title: C1577 — Prime-dimensional CSS conversion and recognition audit
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce78a4e0c2f
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+Zero complete texts read. Fourteen partial primary reads and one abstract
+cover 15 versions of 14 works. The private ledger below distinguishes the
+arbitrary-LU claim from the Clifford restriction and its decision procedure.
+The source register covers every comparison, including exclusions. All
+results are limited to the search and passages recorded here.
+
+* Private claim–proof–novelty ledger for the extension
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce685c1926f
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+These rows apply only to =notes/C1577/css-bridge.org=. They do not change
+the published =ame_lu= ledger. They are candidates for author review if
+the extension advances. The comparison judgments are mine.
+
+** CSS-P — Arbitrary LU between two CSS projectors in prime dimension
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce5d0dd5bab
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+- Claim. With labels fixed, any LU equivalence of two prime-dimensional
+  CSS codes admits a local Clifford witness. The given LU may contain
+  non-Clifford gates. Both endpoints must be CSS.
+- Proof record. =css-bridge.org=, projector vectorization through
+  monomial replacement. The argument adapts W’s projector reduction.
+  The prime-field work concerns the conditional CSS states, the block
+  mixing both coordinate axes, and the constraints on phases after
+  choosing bases. BD is a classical antecedent for linearizing alphabet
+  permutations. The proof here needs compatibility with the two phase
+  forms and does not quote BD to supply it.
+- Literature boundary. W, Theorem II.1, already gives the entire binary
+  implication, including codes of arbitrary dimension. SR has different
+  endpoint restrictions and special families. In this screen I found
+  no statement establishing the arbitrary-LU implication for both
+  endpoints CSS over every odd prime. The evidence supports presenting
+  an extension of the binary statement, subject to proof review and
+  without a firstness claim. Neither arbitrary stabilizers nor composite
+  local dimensions are covered by this ledger row.
+
+** CSS-L — Componentwise reciprocal rescaling and exchange
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce409b17c60
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+- Claim. On each common indecomposable block of the X and Z spaces the
+  ordered pair is preserved up to reciprocal coordinate scalings and a
+  possible whole-block interchange. For arbitrary LU in prime dimension
+  use CSS-P and the corollary in =css-bridge.org=.
+- Literature boundary. Treat the Clifford-only statement as a short
+  consequence of established methods. P has the more general block
+  formulation of the Clifford problem. WK’s projector pullback and
+  indecomposable-block argument are particularly close. A1 and A2
+  already have splitting for a partial Hadamard preserving a binary
+  code. G treats splitting in the addressability setting. Z has the
+  constructive Fourier/dual direction for the stated orthogonal arrays.
+  None of these comparisons establishes necessity for arbitrary LU over
+  odd primes. Do not assign separate priority to the Clifford corollary,
+  the decomposition principle, or the Fourier/dual construction.
+- Check independent of the LU proof. Over a field, assume a coordinatewise
+  linear symplectic equivalence with diagonal blocks a,b,c,d acts on
+  labels (x,z) by (ax+bz,cx+dz). Pulling the target X projection back
+  gives diagonal blocks ad and −bc. Thus ad preserves the source X space
+  and −bc preserves the Z space. Since ad−bc=1, ad preserves both.
+  Polynomial interpolation in ad gives common coordinate masks for all
+  its level sets. Every whole-site mask commutes with the equivalence,
+  so the source and target share their finest decomposition. On a block
+  ad is constant. If nonzero then a,d are invertible there, and their
+  images of the source spaces lie in the corresponding target spaces.
+  Total dimension gives equality for both images and d is a scalar
+  times a⁻¹. Otherwise bc=−1 gives the swapped statement. This argument
+  applies to field-linear local blocks only. General additive Cliffords
+  over an extension field need not have this form.
+
+** CSS-R — Recognition and witnesses from labelled CSS checks
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce3bef0dec1
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+- Claim and proof. See the component criterion and algorithm in
+  =css-bridge.org= for the deterministic O(n³) field-operation bound.
+  The fixed-label scaling equations couple the two classical spaces
+  through the same scale vector with reciprocal action. A party
+  permutation search is outside that cost.
+- Literature boundary. W already decides binary LU and constructs
+  witnesses. WK decides the distinct binary LC-to-CSS problem. BG and
+  BA supply earlier nonbinary graph LC methods. BW illustrates the
+  classical forest normalization for row and column scaling. The
+  precise odd-prime CSS LU input and componentwise criterion were not
+  located together in this screen. No priority claim for polynomial
+  recognition, diagonal scaling, propagation on a forest or complexity
+  optimality. The scope justification for arbitrary LU depends on CSS-P.
+
+* Read register
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce2a4c22699
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+All entries refer to arXiv manuscript versions accessed as PDFs via
+the shared litcache text extractions. No published-version inference.
+Each key was looked up and its PDF hash checked against the manifest.
+
+| Ref | Cache key | Version | Read depth | Passages | Scope observed | PDF SHA-256 |
+|-----+-----------+---------+------------+----------+----------------+-------------|
+| W | arXiv:2612.11944 | v1 | partial | II.1–2 and III proof of II.1 | LU implies LC for labelled qubit CSS codes via bipartite graph pivots and purification. General recognition is also binary. | babb2c71caf9be856204ffef5b07597691f8376b491f58d54f56e00eeb32ac54 |
+| WK | arXiv:2610.28737 | v1 | partial | Thm 1, Lemma 2, Prop 3 and proof through (15) | LC-to-CSS via rank-one projections. A scalar diagonal endomorphism cannot split an indecomposable binary block. | 132b9c767d8e6c49d63d45e79a5e2818a962d7512881ec7dbd15ef07a3a5d4d9 |
+| A1 | arXiv:2608.05688 | v1 | partial | subset Hadamard discussion pp. 6–7 and common parameters discussion | Binary code-preserving partial duality forces a split. | 4d8d1f2f22c483ee7c7cf1983b63d42fa2dbb6df27f135354c565445392a9728 |
+| A2 | arXiv:2608.05688v2 | v2 | partial | subset Hadamard discussion, Prop E.5 through (E23) | Both binary classical spaces split across a proper subset whose Hadamard preserves the code. | 32baae538fee305e75ddd1f27bc905b90cfda6d20791f7bbf7afe07e012742c5 |
+| G | arXiv:2502.13889 | v4 | partial | abstract opening, definition of splitting before Prop 3 | Binary CSS addressability and splitting language. | 449d3f418dc50d84e4a40b8665853eed898736570a93a8ca9cf37da582ad4589 |
+| P | arXiv:1807.09107 | v1 | partial | §5 Thm 5.8 and proof opening | SL₂ block monomial equivalence encodes Clifford equivalence with permutations in the paper’s ring model. These blocks may mix X and Z. | 21b0c3eef22fff2567be277bc1544edcb16dc53b4aec712c498a6840e6cb8742 |
+| BG | arXiv:quant-ph/0610267 | v2 | partial | Thm 5 opening | Prime-labelled graph states admit a graphical LC criterion. | c3f8ae13be712936fd823c96d070d0afddf48b1f18ddf879441a8c4512f0b4db |
+| BA | arXiv:cs/0702057 | v2 | partial | abstract and Thm 2.1 | Efficient graph equivalence in odd q using the associated isotropic systems. | 7f48672c93b4330383fe44ac5d801e16d9332cb0119a898e7dcb89998e649d0d |
+| Z | arXiv:2609.19811 | v1 | partial | abstract and Thm 4.4 with proof | Prime linear orthogonal arrays satisfying the stated LUF hypotheses have dual Fourier partners. | acf36b49bbfa7d8427b0aec2f11d94324f26a335e26d873833264a1ab4fdd3d7 |
+| BD | arXiv:2107.07912 | v1 | partial | abstract and Thm 1 statement | States a classical semilinear equivalence result under alphabet permutations. No reliance on the extension-field claim or its proof. | 2192eba07ad4e1fc408069c5c9f22be2b9abe9f6cb48cccb1370709bdef55c38 |
+| BW | arXiv:1804.05264 | v1 | partial | Lemma 5.11 and Def 5.12 | Row and column scaling along a spanning forest for matroid slack matrices. | f6fff70f22c117dc1dea837a5d5d44a452d54621ecea431bd3cf8a98bf8ffec2 |
+| SR | arXiv:0911.1571 | v2 | partial | abstract and Thm 6 hypotheses | Special surface or cluster states, and a construction with only one input constrained to be CSS. | fbe5fd15bfe56cbef472bec7263695003b6d491eacdfad7b006e347e23d34637 |
+| DB | arXiv:2507.10519 | v1 | partial | §4 opening through Thm 4.1 opening | The algebra classification here uses identical one-qubit Cliffords across sites. | da95db6671622a7356666212017749eb42da3e5ab545c3acb7e4a5013bc8452f |
+| NC | arXiv:2511.22271 | v2 | partial | thesis, chapter 2 n-qubit stabilizer definition and §2.5.2 opening | Binary graph framework. No inference about later chapters. | 5f20d0b75f4f183cc5dfdcd1f17286ea97012f9e686da4d53ad1a3a92aab78e0 |
+| Y | arXiv:2608.16995 | v1 | abstract/metadata only | abstract | Embedding and measurement framework for non-CSS codes. | edf37c92df0c5a6b9369d624d256130f5f05b22cfc2683a5197338bcb9a03585 |
+
+* Bounded search record
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce180abc77b
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+Search date 2026-12-14. No date lower bound. The target was a labelled
+CSS-to-CSS arbitrary-unitary implication, a projective or symplectic
+classification forcing one global swap per component, or an algorithm
+deciding that orbit by diagonal rescaling. Also retained antecedents
+for the individual proof steps. Stopped after the following sets, direct
+checks of the public binary results, their nearby splitting references
+and the selected passages above. This is a topical screen with no claim
+based on enumeration of a citation graph.
+
+** arXiv
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0ce0fb5e506c
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+GET https://export.arxiv.org/api/query with max_results 100, literal
+search_query values below prefixed by hit counts. All 37 returned
+titles inspected (33 distinct version IDs). The final title lookup
+used max_results 3. A metadata lookup with id_list=2511.22271,quant-ph/0510096
+resolved two preprint records by ID and title.
+
+#+begin_example
+15 (all:"CSS" AND (all:"local Clifford" OR all:"local unitary" OR all:"LU-LC"))
+7 ((all:"bipartite graph states" OR all:"weighted graph states" OR all:"orthogonal arrays") AND (all:"local Clifford" OR all:"local unitary" OR all:"local equivalence"))
+15 ((all:"stabilizer codes" OR all:"stabiliser codes") AND (all:"monomial equivalence" OR all:"local equivalence" OR all:"local Clifford equivalence" OR all:"symplectic isometry"))
+1 ti:"The slack realization space of a matroid"
+#+end_example
+
+** OpenAlex and zbMATH
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0cdf772dd937
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+GET https://api.openalex.org/works with per_page=100 and
+select=id,title,doi,publication_date,abstract_inverted_index. Counts
+and literal search values follow. Deduplication by the ID, DOI and
+title triplet gave 64 records. Case-insensitive ripgrep on titles with
+the last pattern below retained 23, all inspected by title.
+
+#+begin_example
+52 "CSS codes" AND ("local Clifford equivalence" OR "local unitary equivalence")
+10 "CSS codes" AND "monomial equivalence"
+3 "qudit" AND "bipartite graph states" AND "local Clifford"
+clifford|CSS|local unitary|bipartite|equivalence|qudit|stabilizer code
+#+end_example
+
+GET https://api.zbmath.org/v1/document/_search with page=0,
+results_per_page=100. Inspected all three returned titles.
+
+#+begin_example
+1 "CSS codes" & "equivalence"
+2 "local Clifford equivalence"
+#+end_example
+
+** Supplementary web discovery
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0cdec0e78d8d
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+Returned title counts include repeated pages. Inspected the displayed
+titles for the target above, opening selected primary texts by identifier.
+Web summaries do not substitute for the comparison sources.
+
+#+begin_example
+21 "CSS codes" "local Clifford" equivalence indecomposable qudit prime dimensions diagonal
+18 "CSS codes" "LU equivalence" local unitary nonbinary prime qudits
+14 "CSS codes" "monomial equivalence" local Clifford Hadamard dual codes equivalence
+23 qudit bipartite graph states weighted pivot "local Clifford" equivalence prime field
+18 "local unitary equivalence" "linear codes" orthogonal arrays prime dimension equivalence dual
+12 "CSS codes" "local Clifford" "indecomposable" qubit codes dual pair components
+13 "stabilizer codes" "bipartite graphs" pivot matroids "prime" local equivalence
+12 "diagonal equivalence" "linear codes" systematic matrices support graph field projective equivalence algorithm
+18 "projective equivalence" "matrices" matroid representations spanning tree scaling rows columns standard form field
+#+end_example
+
+** Gaps and surfaces
+:PROPERTIES:
+:ID: org:01a275eb-0bfc-7204-b805-0cdd45f10b78
+:ADDED: [2026-12-14 Mon 11:57]
+:END:
+
+MathSciNet NOT COVERED (institutional authentication). Google Scholar
+NOT COVERED (automated-access restrictions). Unread sections, articles
+indexed under other vocabulary and non-indexed work remain open. In
+particular this search does not rule out an equivalent classification
+in matroid or graph language. No external publication claim is proposed.
+
+These are private extension rows only. The =ame_lu= manuscript, published
+ledger, theorem map, README, portfolio snapshot and public summaries
+are unchanged. No earlier ledger verdict was revised.
