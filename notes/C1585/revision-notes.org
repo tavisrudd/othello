@@ -13,7 +13,7 @@ or mandatory block (AI assistance disclosure, author line, license) was altered.
 Each paper carries forward its existing editorial brief and review record
 (=notes/editorial/checklist.md= metadata/attribution revision rule). Full
 literature-audit evidence and read depths live in [[file:literature-audit.org][literature-audit.org]].
-No Zenodo deposit or standalone mirror push was performed on this card.
+Standalone local mirrors were synced and tagged locally (see below); no =git push=, GitHub release, or Zenodo deposit was performed.
 
 * =sunset-order= (*The Picard–Fuchs Order of the Two-Dimensional Sunset Pencil*)
 :PROPERTIES:
@@ -68,12 +68,25 @@ No Zenodo deposit or standalone mirror push was performed on this card.
 - *Suggested Zenodo release note:*
   "Added citations to Bostan–Flajolet–Salvy–Schost (2006), Schönhage (1982), and Brent (1976) for the power-sum generating-series method and fast Newton-identity conversions, presenting Theorem 1.3 explicitly as their application (together with the mean-removal operator and Bostan–Schost 2005) to the weighted skewness sphere. No changes to theorems or proofs."
 
-* Pre-release checklist for Tavis (out of C1585 scope)
+* Standalone local mirror exports (2026-12-14)
 :PROPERTIES:
 :ID: org:01a2769d-c88c-716e-8e2c-d13c4b601513
 :ADDED: [2026-12-14 Mon 15:13]
 :END:
 
-1. Sync each updated manuscript to its standalone local Git mirror under =~/src/math-papers/<paper-alias>= (follow =notes/export-and-mirror-conventions.md=).
-2. Refresh =papers/summary/= (=ABSTRACTS.md=, =README.md=, =docs/data.js=, =atlas/atlas.pdf=) if the revised lede sentences should be propagated there.
-3. Publish new Zenodo versions under the existing concept DOIs above when ready.
+Exported from authority commit =994240e03= (papers) and =3afc6f36c= (=papers/summary/ABSTRACTS.md=).
+Pre-export gates: verbatim AI assistance disclosure match against =papers/sym5-griffiths-density/README.md=
+(README and TeX), =export-paper-repos.py audit --source-ref HEAD= (=findings=0= on all three),
+post-commit =export-paper-repos.py verify=, byte-identical PDFs, clean worktrees, and in-mirror
+=make check= passing on all three repositories. No =git push=, GitHub release, or Zenodo deposit was performed.
+
+| Mirror under =~/src/math-papers/= | Local commit | Local tag | =content_sha256= | In-mirror verification |
+|---|---|---|---|---|
+| =sunset-order= | =48003a5= | =v0.2.4= | =a4dbaf18509a04d2b5483b982c2d3675719a8a7ca5f21edc55779ceaf7180de1= | =verify= PASS (22 files), =make check= PASS (=Reproduced 10 files=) |
+| =radial-moment-inversion= | =69f1371= | =v0.1.2= | =dc89f958ddfd2b17bb11a5db613198c2c5a81c493cb0191f32182ceb83891aef= | =verify= PASS (37 files), =make check= PASS (20 pp.) |
+| =weighted-sphere-moments= | =a0270b2= | =v0.1.3= | =118b734c7dee6840142089b453920e58e03cae896428d4628ad9f0ee3ea45c35= | =verify= PASS (26 files), =make check= PASS (15 pp.) |
+| =math-papers-summary= | =0f36b5e= | — | — | =check_summary.py= PASS, exact parity with =papers/summary/= |
+
+Remaining release steps for Tavis:
+1. Push =main= and tags (=v0.2.4=, =v0.1.2=, =v0.1.3=) on the three paper mirrors and =main= on =math-papers-summary=.
+2. Publish new Zenodo versions under the existing concept DOIs above using the suggested release notes.
