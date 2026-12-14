@@ -1,0 +1,163 @@
+#+title: Placement and comparison for strand-deletion-images
+#+date: 2026-12-14
+
+* Recommendation for Tavis
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59cbbd8e6102
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+One integrated paper. Keep the exact image theorem and rank boundary
+in [[file:../C1584/manuscript.org][the reviewed draft]]. Present the question as what the image remembers
+about the possible sets of deletions. Add two applications after the
+entry theorem. One computes arbitrary intersections. The other proves
+hardness for choosing the labels, even from ordinary words. Keep the
+full proof of the word construction. The paired-strand example explains
+both the parity constraint and its limited algorithmic force.
+
+This is a scope proposal. Author approval and a fresh review of the
+expanded paper still precede export. None of the following changes
+has been made to the reviewed draft.
+
+** Editorial brief
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59cac4369626
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+- Audience first. Geometric group theorists and low-dimensional
+  topologists should see the exact subgroup and the difference between
+  one common lift and many lifts before the complexity result. Include
+  one sentence defining parsimonious counting for readers in topology.
+- Possible title, /Strand deletion in the integral Burau image/.
+  Headline for the abstract. We determine which sets of strands admit
+  a common representative that becomes trivial after deleting any one
+  of them. Prescribing the set gives a congruence test. Choosing a set of
+  given size is NP-complete even for commuting images supplied as braid
+  words. State \(n\ge5\), the specialization and variable k explicitly.
+- First application. Derive [[file:selection.org][the pivot-free rule]], then explain
+  [[file:intersection.org][the quadratic form]] and [[file:families.org][the two cycle ranks]]. Move the small-size
+  cases to the proof. Fold the old fixed-size index calculation into
+  a specialization or retain it as a cross-check. Carry the rank
+  four obstruction separately.
+- Second application. Use only the circuit conflict graph, doubling
+  and [[file:words.org][the explicit word]]. Omit the five forced vertices unless needed
+  for an independent realization statement. Avoid a standalone
+  complexity paper on this evidence.
+- Visual opportunity. Draw two adjacent strand pairs as four labels.
+  A mixed tensor gives exactly the four cross edges. Selecting one
+  strand in each pair misses the other two endpoints. Selecting both
+  in a pair covers all four edges. This makes the counting argument
+  visible. No visual companion commissioned here.
+
+* Claim, proof and comparison ledger
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59c94102a2d1
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+Zero of the two additional external works below read in full.
+One partial, one abstract/metadata only. The [[file:braid-sources.org][separate braid register]]
+covers nine works with one full reading. The following private rows
+extend S1–S4 in that register, with the same source labels and depths.
+
+- S5. [[file:families.org][Two sizes determine the full index]]. S4 concerned only the
+  kernel of the leading graph. Its image supplies exactly the cycle
+  space on the common labels hitting all requests one size down, with
+  the stated parity correction. This recovers M's one-label intersection
+  calculation in its domain and all our individual index formulas.
+  A request 12345 together with 1236 actually uses the extra term.
+  L's containment and finite-index conclusions for the higher ranks
+  follow from the entry and index theorems. This argument uses L's
+  fan setup and does not replace L's explicit braid witness or B's
+  ambient surjectivity. The classical congruence subgroup and the
+  quadratic-form language receive credit as in S3–S4.
+- S6. [[file:selection.org][Choosing labels]] is NP-complete, with parsimonious
+  #P-completeness for counting. The conflict graph is the complement
+  version of F's consistency construction. Include one test per wire
+  to recover each input uniquely. The lower bound on cover size is
+  essential to prevent partial twin pairs from adding spurious counts.
+  Treat these graph techniques as background. The question concerns
+  a variable set of labels in an image, distinct from R's minimization
+  over diagrams representing the same braid.
+- S7. [[file:words.org][Ordinary pure words]] implement this reduction inside a
+  square-zero abelian family of images. The construction supplies an
+  explicit sufficient length bound. There is no claim to a new general
+  word-shortening method, to an optimal length, or to a solution of R.
+  It removes a possible encoding artefact in S6.
+- S5–S7. No matching statement identified in the bounded comparisons
+  here and in S1–S4. Independent priority remains open. No firstness
+  language recommended. Existing manuscript, README, earlier ledger,
+  work-summary snapshot and papers/summary retain their earlier scope.
+  No public priority verdict changes.
+
+* Additional sources
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59c8635d92ab
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+- F. Feige, Goldwasser, Lovász, Safra and Szegedy, [[https://doi.org/10.1145/226643.226652][Interactive
+  Proofs and the Hardness of Approximating Cliques]]. Read depth
+  =partial=. Journal version via [[https://www.cs.tau.ac.il/~safra/PapersAndTalks/FGLSS.pdf][author PDF]], §3 consistency condition,
+  Definition 3.4 and Lemma 3.5 statement and proof through construction
+  of the partial function from a clique. Poppler text, cache
+  =10.1145/226643.226652=, SHA-256
+  =2487561bd327ba18ec5496508d32fe05191b6e326906ae6aac417834d4a537fb=.
+  The graph of accepting transcripts joins consistent pairs. The
+  wire-completion and counting application above are our deduction.
+- R. Paterson and Razborov, [[https://doi.org/10.1016/0196-6774(91)90011-M][The Set of Minimal Braids Is Co-NP-complete]].
+  Read depth =abstract/metadata only=. Web search returned the printed
+  journal p. 393 title and abstract from the [[https://people.cs.uchicago.edu/~razborov/files/braids.pdf][author copy]] and DOI
+  metadata. Direct PDF fetch failed TLS issuer validation and web open
+  failed. No PDF cached. Use only to distinguish the stated problem.
+
+* Search boundary
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59c7d2e87c43
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+14 December 2026. Web search, medium result sets. Counts below are
+records as displayed, including duplicates. Filter each title, URL and
+returned snippet together, case insensitive, requiring all three groups.
+
+#+begin_example
+burau|brunnian
+delet|forget|strand selection|vertex cover|independent set
+NP.complete|NP.hard|#P\b|hardness|complexity|vertex cover|independent set
+#+end_example
+
+Returned / retained, verbatim queries.
+
+#+begin_example
+12 / 1  "Burau" "vertex cover" Brunnian braid deletion NP-complete
+18 / 0  "braid" "strand deletion" NP-complete Brunnian braid computational complexity
+18 / 0  "Burau representation" "NP-complete" braid decision matrix subgroup selection
+18 / 0  "Burau" "Brunnian" image braids complexity finding subsets strands deletion
+ 2 / 2  "Burau" "strand deletion" "NP-hard" braid subgroups counting complexity
+19 / 0  "braid groups" "Brunnian" NP-hard choose strands deletion subgroup decision problem
+#+end_example
+
+The three hits were aggregate pages with unrelated terms in different
+excerpts. None stated the selection problem. Source lookups for
+positive attribution, with no inference from the remaining hits:
+
+#+begin_example
+"Interactive proofs and the hardness of approximating cliques" pdf FGLSS Feige 10.1145
+"Braid" "Razborov" Paterson 1991 DOI shortest braid 10.1016
+#+end_example
+
+No citing-set inference. No MathSciNet, Google Scholar or zbMATH
+coverage in this slice. Search cannot exclude results buried inside
+papers, terminology changes or unindexed deposits. R's full text was
+unavailable. The reduction and lengths have direct proofs independent
+of the comparison.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27649-58cd-7324-8999-59c687017600
+:ADDED: [2026-12-14 Mon 13:40]
+:END:
+The previous unknowns about the missing diagonal, choice of pivot,
+family count and word encoding are resolved in the linked proofs.
+An arbitrary index can be easy even when an existential choice is hard.
+The first problem is simultaneous linear conditions on bits of a
+variable matrix. The second fixes the matrix and varies the sites on
+which those conditions must hold. The remaining gate is a fresh
+referee check if Tavis approves the expanded scope.

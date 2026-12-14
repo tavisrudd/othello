@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1589
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
 :CREATED_BY: gpt-6.3-astra-high
@@ -23,6 +23,10 @@
   Note: Check braid and complexity precedents, derive the family index and recommend placement.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → WAITING [2026-12-14 Mon 13:41]
+  Note: Scope decision for Tavis. Recommend integrating the mixed-family index and ordinary-word hardness in strand-deletion-images before fresh review. See placement.org.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1589 — strand-deletion-images — recognize all feasible strand sets and test selection complexity
 #+date: 2026-12-14
@@ -34,7 +38,9 @@
 :ADDED: [2026-12-14 Mon 13:26]
 :END:
 
-[[file:../C1584/manuscript.org][Reviewed strand-deletion-images]] · [[file:intersection.org][marked graph quotient and family index]] · [[file:selection.org][all-set test and reductions]].
+[[file:../C1584/manuscript.org][Reviewed strand-deletion-images]] · [[file:placement.org][scope decision and complexity audit]] · [[file:braid-sources.org][braid precedents]].
+
+[[file:families.org][Arbitrary intersections]] · [[file:intersection.org][marked graphs]] · [[file:selection.org][selection]] · [[file:words.org][ordinary braid words]].
 
 * Scope and gate
 :PROPERTIES:
@@ -62,7 +68,7 @@ Prove the graph rule, its converse, and the binary-matrix selection and
 counting results with explicit input sizes. Verify both adjacent sizes.
 Separate the proof from the literature and publication decisions.
 
-* STARTED Check priority and decide placement
+* DONE Check priority and decide placement
 :PROPERTIES:
 :ID: org:01a27640-d0b0-7042-9e1b-55b5697741a4
 :ADDED: [2026-12-14 Mon 13:31]
@@ -71,8 +77,18 @@ Separate the proof from the literature and publication decisions.
 - State "STARTED"       from "TODO" [2026-12-14 Mon 13:33] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 13:41] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 Compare the exact marked graph quotient, family-index formula and
 complexity of selecting a subset with the closest predecessors.
 Check the last family count independently. Recommend a compact
 addition to =strand-deletion-images= if the comparison holds.
+
+* WAITING Decide whether to expand strand-deletion-images before export
+:PROPERTIES:
+:ID: org:01a27649-e4fa-73be-8a7d-fd58c6c02885
+:ADDED: [2026-12-14 Mon 13:41]
+:END:
+Tavis to approve the [[file:placement.org][combined scope]] or retain the reviewed paper. Fresh review required for expansion.
