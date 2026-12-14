@@ -48,6 +48,6 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 For the private revision use [[file:reading-order.org][the proof order and evidence map]]
-and [[file:hypotheses.org][the remaining hypotheses]]. Next check the integral even
-incidence row on all split translates in [[file:odd-contraction.org][the contracted graph]].
+and [[file:hypotheses.org][the remaining hypotheses]]. Next check the arithmetic edge of
+[[file:odd-contraction.org][the contracted graph]] and the local conditions for [[file:direct-coordinate.org][the quotient at m]].
 Keep the [[file:one-factor-review.org][specialist questions]] and [[file:../C1562/review.org][released review]] separate.

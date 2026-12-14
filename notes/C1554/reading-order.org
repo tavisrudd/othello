@@ -18,9 +18,9 @@ different dependencies.
    [[file:discriminant.org][reconstruction]], [[file:coefficient-descent.org][the matrix units]] and
    [[file:packet-forcing.org][the definite comparison and odd line]].
 3. Use [[file:fermat-lift.org][the Hermitian frame]] and [[file:odd-contraction.org][contract the graph]].
-   The even row of [[file:filtered-check.org][the incidence calculation]] must annihilate
-   all vertical classes at the stated precision. Its scalar
-   is needed on every integral split translate.
+   The [[file:translated-row.org][even test on all integral split translates]] uses
+   the [[file:target-incidence.org][two-column calculation]] to annihilate vertical classes
+   at the stated precision.
 4. Use [[file:raised-support.org][the first page and the sole possible entry of inertia]].
    Only the detected class must be Frobenius fixed. The
    [[file:../C1566/example.org][field-of-definition objection]] concerns the general

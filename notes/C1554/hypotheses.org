@@ -189,7 +189,7 @@ theorem in a preprint does not certify its proof.
     unit-denominator proof, including the corrected spherical
     coefficients and excess index. It cannot be taken as an
     unqualified printed identity with those misprints. See
-    [[file:filtered-check.org][the even calculation]] and Lemma 6.12 itself. The earlier
+    [[file:translated-row.org][the translate calculation]] and Lemma 6.12 itself. The earlier
     equality of two deformation ranks and the assertion of
     zero bullet torsion are both unnecessary.
 
@@ -249,11 +249,11 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Check the even incidence row and the test on all split
-   translates of the integral contraction. In particular,
-   check its unit factors against the explicit correspondences
-   and the corrected local product. The weaker raised argument
-   does not require the local classification in C.2.4.
+1. Check the arithmetic edge of the contraction and the final
+   local conditions together with the quotient at precision
+   \(m\). Test the change of coefficients before invoking
+   reciprocity. The [[file:translated-row.org][translate test]] assumes the extension
+   produced by that arithmetic edge calculation.
 2. Review the reduced list of classification and cohomology
    imports with the new sign convention. A specialist should
    see the [[file:one-factor-review.org][precise local questions]], the fixed-lift option and

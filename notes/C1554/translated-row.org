@@ -1,0 +1,185 @@
+#+title: Testing every split translate of the contracted graph · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private check of the interface between [[file:odd-contraction.org][the graph contraction]]
+and [[file:direct-coordinate.org][specialization directly at m]]. The test is on the actual
+even model. The period character is defined on the abstract
+split operators. Confusing these two domains would beg the
+question about the survival of a congruence.
+
+* Which operator acts where?
+:PROPERTIES:
+:ID: org:01a2756b-54d9-7502-bb9a-4d1fe1f9818f
+:ADDED: [2026-12-14 Mon 09:38]
+:END:
+
+Denote the integral pure adjoint eigenvectors by \(g_0,f_1\),
+the inertia class by \(d\), and the extension on the even
+model over the strict henselization by \(\eta\), in degree
+six and twist three. Grant the arithmetic edge comparison of
+[[file:odd-contraction.org][the contraction]]. It identifies its generic restriction
+with \(d\) in the localized group. Use the fixed levels and
+the whole auxiliary family before descent.
+
+For an abstract split operator \(H\) outside the omissions,
+apply the pullback and trace to \(\eta\) on this model.
+The intermediate away level is neat and the maps are finite
+étale. They commute with restriction to both vertices, proper
+Gysin and the incidence correspondences at the distinct
+moving place. In the auxiliary family the trace is the sum
+over the sheets before evaluating at one torsor index. This
+is the naturality used in [[file:vertical-support.org][the support argument]]. Compositions
+and integral linear combinations preserve these identities.
+The calculation needs no action of an independent even Hecke
+correspondence on a graph at an incompatible paired level.
+
+If \(H_Sd=0\), then \(H\eta\) is vertical, by localization
+and the same arithmetic edge comparison. Closed-support
+Mayer–Vietoris in degree six has no obstruction from the
+intersection since \(H^3(X_{0,\dagger})=0\) by 5.6.2(1).
+The vertex pair is a signed restriction followed by Gysin
+of integral degree-four classes, by the principal divisor
+relation. All these arguments are on the even factor.
+
+* Divisibility of the vertex row
+:PROPERTIES:
+:ID: org:01a2756b-54d9-7502-bb9a-4d1e1956bf6a
+:ADDED: [2026-12-14 Mon 09:38]
+:END:
+
+Use \(u=p+1\), \(I,R,T,G,D\) as in [[file:target-incidence.org][the scalar calculation]],
+with \(G=uR-I\) and \(D=G+u(R+uT)\). Use the
+[[file:source-repairs.org][corrected products]] and the excess degree \(d_{\rm geom}-1\)
+when one Lie class is integrated on a component of dimension
+\(d_{\rm geom}\). Keep the exact split-character argument of
+[[file:packet-forcing.org][the definite comparison]] in place of an appeal to ordinary
+strong multiplicity one at only the split primes.
+
+Write \(\lambda(v)=\langle v,g_0\rangle\) on the circle
+module. The row of 5.9.3(7) with coefficients
+\((I^\circ,0,uT^{\circ\bullet})\) vanishes on the circle
+and dagger columns. Indeed in the first column one gets
+\(uI-uI\), in the second \(u^2I-u^2I\). On the last
+column precomposed with \(T^{\bullet\circ}\), the result
+is \(-I^2+uIR=IG\), using the spherical intertwining.
+Both edge signs reverse together. The two restrictions after
+cup product with the line class of p. 111 have matrix
+\[
+ M_0=\begin{pmatrix}u^3&-uI\\-uI&I(2R+uT)\end{pmatrix},
+ \quad (I,u^2)M_0=(0,uID),\quad \det M_0=u^2ID.
+\]
+Thus the bullet row on \(v\) is
+\[
+             \frac{G}{uD}\big(I\,\lambda(L_1v)+u^2\lambda(L_2v)\big).
+\]
+This is an identity of integral-valued functionals once \(uD\)
+is a unit. To justify testing on the two columns rationally,
+use concentration in degree four and degeneration 5.9.3(2)
+to embed the bullet into intersection cohomology. A boundary
+supported only on the bullet is zero because the circle
+Gysin multiplies by \(u\) on the relevant generators. In
+(5.13) the fixed definite parameter has at most one primitive
+copy per circle copy by the hyperspecial and compact-type
+argument of [[file:packet-forcing.org][the packet check]]. The determinant then fills
+the possible dimension. All other rational characters are
+killed by equivariance. Equality descends to integral values
+because the output DVR is torsion-free. This uses the
+characteristic-zero definite comparison and integral matrix
+identities, without requiring an integral Hecke projector.
+
+* The two unit tests are tied together at 29
+:PROPERTIES:
+:ID: org:01a2756b-54d9-7502-bb9a-4d1dbdd3529e
+:ADDED: [2026-12-14 Mon 09:38]
+:END:
+
+The following is our symbolic check of the sign and normalization
+of the derivative. Work in the residue field and write \(z=-p\).
+In the selected class \(p\equiv13\) and \(z\) has order seven.
+By [[file:packet-forcing.org][the explicit pairs]], the six normalized roots are precisely
+\(-z^j\) for \(1\le j\le6\), the primitive fourteenth roots.
+Inverting all roots leaves this set unchanged. Put
+\(\mu_i=-(z^i+z^{-i})\) for \(1\le i\le3\), \(F(Y)=
+\prod_i(Y-\mu_i)\), \(s=p+p^{-1}=\mu_1\). Then
+\[
+ \prod_i(\mu_i+2)=\prod_{j=1}^6(1-z^j)=7,\qquad
+ F(-(X+X^{-1}))=-X^{-3}\frac{X^7-1}{X-1}.
+\]
+The second identity follows by grouping pairs. Differentiate
+at \(X=z\) to obtain
+\[
+ F'(s)=\frac{7z^{-2}}{(z-1)^2(z+1)}.
+\]
+The derivative sum \(\sum_j\prod_{i\ne j}(\mu_i-s)\) equals
+\(F'(s)\) since two factors remain. The corrected Satake
+identities of B.3.4–5 now give
+\[
+ I=7p^9,\quad G=0,\quad
+ D=-(1-z)(p^{10}-p^8)F'(s)=7p^8z^{-2},\qquad
+ \frac D I=-z^{-3}.
+\]
+Thus \(u,I,D\) are units together. The last ratio checks
+the sign of the derivative as well as its nonvanishing.
+These equalities hold in the residue field. Over the DVR
+\(G\ne0\) and \(v_\varpi(G)=L\).
+The calculation tests the consequences of the corrected
+matrix and Satake identities. It does not independently prove
+the geometric excess-intersection formula.
+
+* Return to the period
+:PROPERTIES:
+:ID: org:01a2756b-54d9-7502-bb9a-4d1c7ea40819
+:ADDED: [2026-12-14 Mon 09:38]
+:END:
+
+For the untranslated extension the two vertex values are zero
+on the circle and the pullback of the odd bullet class on
+the bullet. By projection formula the even row gives the
+two terms of LTXZZ 5.11.5(3) on \(g_0\otimes f_1\), with
+the factor \(u\) outside. The relative coefficient of the
+second term is \(u^2\). Hence the scalar is
+\[
+             uI\,\phi_1(T^\circ)
+                     \langle\delta,g_0\otimes f_1\rangle .
+\]
+The rank-seven factor is a unit by B.4.3(2) and simplicity
+of the central root 1. It is independent of the rank-seven
+exclusion of the negative pair. The valuation is \(a'\le a\).
+
+Adjunction with \(g_0\) multiplies this scalar by
+\(\phi_0(H)\) for the translated extension. The vertical
+row is divisible by \(G\). Consequently
+\[
+     H_Sd=0\quad\Longrightarrow\quad
+        \phi_0(H)\in\varpi^{L-a'}\mathcal O .
+\]
+This includes the particular split representative of
+\(\varpi^{k+L-m}s_{\rm op}\) chosen in [[file:direct-coordinate.org][the coordinate proof]],
+where \(s_{\rm op}\) denotes the isolating operator. We never
+transport an identity on the generic cohomology image to the
+period by fiat. If two representatives give the same action
+on \(d\), their period values agree modulo the displayed
+power by applying the result to their difference.
+
+* Scope and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2756b-54d9-7502-bb9a-4d1b67b38d12
+:ADDED: [2026-12-14 Mon 09:38]
+:END:
+
+Partial primary read of [[https://arxiv.org/pdf/1912.11942v3#page=102][LTXZZ v3]], 5.6.4, 5.9.3(7),
+5.11.5(3), §6.3 pp. 111–114, B.3.4–5 and C.2.1(2).
+Cache =arXiv:1912.11942=, SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+For the other readings see [[file:target-incidence.org][the matrix source register]].
+
+- Resolved under the identified inputs. Only the unshifted
+  graph needs a paired level. The operator is applied to the
+  even extension after contraction.
+- The derivative and spherical unit are linked by the
+  seventh roots. The odd factor uses a different simplicity
+  test. Nothing here makes the fixed definite packet theorem
+  or the integral correspondence formulas dispensable.
+- An external check of the corrected incidence products and
+  the excess index is still desirable. [[file:../C1557/index.org][C1557]] tracks the
+  version check and prospective author query.
