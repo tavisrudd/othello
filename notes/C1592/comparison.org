@@ -6,7 +6,7 @@
 :ID: org:01a2766c-9f2c-726c-8b7e-be329a92124a
 :ADDED: [2026-12-14 Mon 14:19]
 :END:
-Propose one paper for quantum information theorists working on quantum memories, error correction and logical gates. Working title /Exponential leakage along transversal paths in stabilizer LDPC codes/. Proposed alias =transversal-survival=. Pending author approval. Private notes only.
+Propose one paper for quantum information theorists working on quantum memories, error correction and logical gates. Working title /Exponential leakage along transversal paths in stabilizer LDPC codes/. Proposed alias =transversal-survival=. See the [[file:brief.org][approved working note scope]] for the release decision.
 
 Can a transversal logical gate be implemented continuously while at least one input stays protected at every instant? Lead with [[file:distance.org][the distance theorem]]. With bounded local parameters the best possible minimum survival decays exponentially in distance. Even a changing choice of input cannot evade the common time. Explain why local error detection controls a product of conjugated projectors although the path can be arbitrarily long. See [[file:distance-review.org][the review and scope]].
 

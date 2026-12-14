@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1592
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
 :CREATED_BY: gpt-6.3-astra-high
@@ -37,6 +37,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → NEXT [2026-12-14 Mon 14:27]
   Note: Distance proof passes internal review. Targeted priority check next.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 14:33]
+  Note: Tavis directed DOI preparation for the proposed distance paper. Include the exact toric benchmark.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -92,10 +96,15 @@ Check separated checks, dressed logical factorization, coherent propagation, con
 See [[file:decision.org][the decision and review record]], [[file:transfer.org][the general theorem]] and [[file:sources.org][the applicability check]].
 Keep the [[file:proof.org][submitted argument]] and [[file:barrier.org][linear barrier alternative]] as supporting proof records.
 
-* WAITING Decide the combined paper scope
+* DONE Decide the combined paper scope
 :PROPERTIES:
 :ID: org:01a2766d-7d91-7160-ad8e-905d21ceb411
 :ADDED: [2026-12-14 Mon 14:20]
+:END:
+:LOGBOOK:
+- State "DONE"       from "WAITING" [2026-12-14 Mon 14:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:comparison.org][proposed scope, comparisons and remaining source checks]] with [[file:../C1593/index.org][C1593]]. Lead with the distance theorem subject to priority review.
 
@@ -111,9 +120,21 @@ See [[file:comparison.org][proposed scope, comparisons and remaining source chec
 :END:
 [[file:distance.org][Distance proof]], [[file:distance-review.org][review and remaining questions]], [[file:euclidean.org][Euclidean tensor comparison]].
 
-* NEXT Check priority for the distance theorem
+* STARTED Check priority for the distance theorem
 :PROPERTIES:
 :ID: org:01a27673-a8e2-735b-966e-0742c8822369
 :ADDED: [2026-12-14 Mon 14:27]
 :END:
+:LOGBOOK:
+- State "STARTED"       from "NEXT" [2026-12-14 Mon 14:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 Follow the [[file:distance-review.org][search leads]]. Compare the independent [[file:../C1594/index.org][C1594]] result when available.
+
+* STARTED Prepare transversal-survival for local export
+:PROPERTIES:
+:ID: org:01a2767a-0aad-7684-ad8b-5fcecbb485ab
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+See [[file:brief.org][working note brief and checklist]]. Tavis requested DOI preparation, including a working note if appropriate.

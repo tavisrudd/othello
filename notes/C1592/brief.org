@@ -1,0 +1,95 @@
+#+title: Editorial brief · transversal-survival
+#+date: 2026-12-14
+
+* Decision and scope
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa2b62c7fd69
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Tavis Rudd, 14 December 2026. New working note, no baseline PDF. Approval by instruction in this session to proceed with DOI preparation after the distance theorem and combined scope were presented, explicitly allowing a working note for later redistribution. Authority papers/transversal-survival. Source eea6af2e0. Title /Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes/. This is authorization for drafting, review and local export. Public actions and final author checks remain with Tavis.
+
+Primary readers are quantum error correction theorists in a quantum information journal. They know Pauli stabilizers and cleaning. They want to know how far a continuous implementation of an exact gate must leave the code. For adjacent quantum memory readers distinguish the best surviving input at a common time from an expected number of violations. Use squared operator norm, fixed disjoint bounded sites and logical actions modulo phase.
+
+* Proof, evidence and placement
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa2a70fc6005
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+- Open with thm:distance and the matching exponential scale, including degeneracy and changes of protected input. Explain how to use a physical identity while intermediate operations leak. No measurements or recovery.
+- [[file:distance.org][General proof]] and [[file:distance-review.org][independent check]]. High survival bounds local violations. Bounded prefix energies control an exponential moment. Replace successive projectors from the right. A growing degree budget makes the replacement accurate without dependence on the number of qubits. Detection forces approximate scalar relations. Cleaned commutators and continuity finish. Expand the suffix estimate and certify all constants. State the relation lemma in its natural generality.
+- [[file:../C1593/geometry.org][Exact result]] and [[file:../C1593/rigidity.org][benchmark]]. Use thm:array for disjoint representatives, then cubical tori including the square and its parity effect. Keep energy comparison, tensor prices, further rigidity, pure codes and computational claims out. All headline proofs in the text. No Lean or numerical evidence. No timing or firstness claims.
+- Preserve standard author, disclosure, citation form and license from surviving-multiple-losses. No additional programme materials.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa292309a348
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+Partial primary readings with locators in [[file:gates-audit.org][gate register]] and [[file:../C1593/audit.org][array register]]. These inform exposition without importing proof steps.
+1. Pastawski and Yoshida, Fault-tolerant logical gates in quantum error-correcting codes (2014 preprint, arXiv:1408.1720v1), Lemma 5 induction, introduce cleanable sets before iterating commutators.
+2. Jochym-O’Connor, Kubica and Yoder, The disjointness of stabilizer codes and limitations on fault-tolerant logical gates (2017 preprint, arXiv:1710.07256v1), (22) and Theorem 5, distinguish physical support shrinkage from the logical action.
+3. Yoshioka et al., Theory and Architecture of Syndrome-Resolved Logical Gates (2026 revision, arXiv:2510.08290v2), §II B (4) and Theorem 1. Give an explicit branch calculation early. State exactly when interference changes the answer.
+4. Sarvepalli and Raussendorf, On Local Equivalence, Surface Code States and Matroids (2010 revision, arXiv:0911.1571v2), Theorem 13 proof. Give the axis argument beside the toric criterion rather than rely on classification.
+** Before drafting or substantial revision
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa2878f03eb8
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa27de6c14de
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a2767a-0a9e-7072-b9b5-fa265f5b47a2
+:ADDED: [2026-12-14 Mon 14:33]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
