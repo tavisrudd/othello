@@ -1,0 +1,81 @@
+#+title: sym5-fano-selmer · editorial charter for the fixed-prime revision
+#+date: 2026-12-13
+
+Tavis Rudd · [[file:index.org][C1562]] · [[file:checklist.org][disposition and checks]].
+In response to the plan to put the repairs in the existing paper,
+Tavis instructed “get the papers ready and then continue on the
+main target till midnight”. Approval for local preparation within
+that scope, December 13. Keep the title, example, audience and
+division of results. No approval of a release, venue or change of
+theorem. Treat the conditional text as a private working version
+pending the independent audit, including any necessary qualifiers
+in the opening. Leave the published files alone.
+
+Baseline [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][sym5-fano-selmer]] at monorepo =82607096615884ebc5f593d1f3298d14b17e7bff=,
+PDF SHA-256 =da72c9349bcf3d384d31c640d3704c764ef7527a1a9ad28e0ba917da816a2803=.
+Use the [[file:../C1554/reviews-2.org][second report and disposition]] and [[file:../C1554/assembly.org][consolidated argument]].
+Neither is a review of the proposed revision.
+
+* Reader and result
+:PROPERTIES:
+:ID: org:01a27304-ae84-74a1-bea3-0d3c19b1a6cb
+:ADDED: [2026-12-13 Sun 22:26]
+:END:
+
+Write for arithmetic geometers studying Bloch–Kato, at specialist
+journal level. The question is how an explicit rational cycle can
+force a central zero when the sign allows a nonzero value. Assume
+étale cohomology, Selmer conditions, local duality and automorphy.
+An adjacent reader familiar with the cycles needs the translation
+from a localized Hecke class to a single Galois coordinate, including
+what survives reduction. Keep arithmetic s=3 and unitary s=1/2
+distinct. Use the existing weight −1 convention.
+
+The target of this revision is =prop:integral-reciprocity= in
+[[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex][§6c]] and its use after =thm:actual-packet-comparison= in
+[[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][§6b]]. State the direct implication with each external input
+at the relevant level. The single fibre 176c2 is part of the
+theorem. Do not enlarge it into a family. The algebraic rank-two
+result at seven has separate evidence. No implication from the
+second example or from a numerical enclosure containing zero.
+
+1. Start with the class in =thm:fano-class-29=, [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][§6a]].
+2. Under central nonvanishing produce an auxiliary period with
+   the required local properties. State the classification and
+   local assumptions at the places where they enter.
+3. Separate the rational packet calculation from the integral
+   lattice and the odd evaluation. Use the actual level.
+4. Explain how the supported diagonal reaches singular cohomology.
+   This is the delicate step. Give the exact diagrams and the
+   denominator argument needed for a lower bound.
+5. Extract the detected coordinate, prove the finite conditions
+   and apply global duality. A one-sided exponent bound suffices.
+6. Return to the three nonzero twists and the derivative. Keep
+   these exclusions and the base-changed zero logically separate.
+
+* Calibration and scope
+:PROPERTIES:
+:ID: org:01a27304-ae84-74a1-bea3-0d3b9b2cf329
+:ADDED: [2026-12-13 Sun 22:26]
+:END:
+
+Provisional, based on the precise passages in the linked audits.
+
+- Peng, [[https://arxiv.org/abs/2509.18615v1][arXiv 2509.18615]], Hypothesis 3.2.3 and Theorem 5.1.8.
+  Follow the separation between a fixed-prime hypothesis and an
+  almost-all-primes statement in [[file:../C1554/two-routes.org][the two routes]]. Never exchange them.
+- Liu, Tian, Xiao, Zhang and Zhu, §7.2, especially 7.2.8.
+  [[file:../C1554/filtered-check.org][The filtered check]] motivates separate statements for the
+  odd localized cohomology and the product. Explain the maps
+  on strata at the exceptional divisor before taking a quotient.
+- Liu, Theorems 2.16 and 2.18, as applied in [[file:../C1554/review-passages.org][the comparison]].
+  Identify the subquotient before its Galois invariants and
+  distinguish a bound on the image from an isomorphism.
+
+Keep the opening short, expand the inference through the filtered
+map, cut redundant isomorphism assertions and leave evidence files,
+mandatory blocks and independent algebraic sections intact. The
+[[file:../C1554/index.org][C1554]] audit owns the hypotheses and the computational reviews.
+Reconcile the revised text with the evidence before any release.
+A fresh independent reader must see the assembled paper before
+recommendation. No external correspondence is authorized.
