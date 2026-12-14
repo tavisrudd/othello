@@ -8,7 +8,7 @@
 
 Keep the local classification independent of the global vanishing proof.
 
-1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — specialist check of the supported lifts and the hypotheses of each route in [[file:../C1562/index.org][C1562 · private revision]]. Preserve the release.
+1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — specialist check of the supported lifts and the hypotheses of each route in [[file:../C1562/index.org][C1562 · conditional revision]].
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set, audit the general parity lemma and test the conditional family argument over the original field.
 
 Keep author questions separate · [[file:../C1556/index.org][C1556]] · [[file:../C1557/index.org][C1557]] · [[file:../C1558/index.org][C1558]] · [[file:../C1563/index.org][C1563]].

@@ -3,8 +3,9 @@
 
 See [[file:brief.org][the charter]] and [[file:../editorial/checklist.md][the editorial rules]].
 See [[file:review.org][the review and issue ledger]] for revisions, locators and checks
-under [[file:../editorial/review-workflow.md][the review workflow]]. The private revision is ready for
-specialist review. R1 remains open. No export or visual companion.
+under [[file:../editorial/review-workflow.md][the review workflow]]. The manuscript is ready for
+specialist review. R1 remains open. The December 14 local update
+uses the same manuscript. No visual companion.
 
 * Before drafting or substantial revision
 :PROPERTIES:
@@ -74,3 +75,28 @@ a distinct report.
 - [ ] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
+
+* December 14 · local update
+:PROPERTIES:
+:ID: org:01a274f7-d541-714a-a671-454e28661474
+:ADDED: [2026-12-14 Mon 07:32]
+:END:
+
+At Tavis's request use the conditional manuscript for both
+local updates. The approval and review scope in [[file:brief.org][the brief]]
+and [[file:review.org][the disposition]] carry forward. No new proof material
+from the subsequent family or translation arguments is included.
+
+Authority =b92da2b90027c464b4e860b8521ca04bf6167352= is identical
+for this paper to =f0bf76a63=, including the original protected
+blocks. The PDF built by =make check= matched the frozen review
+copy. All 112 files in the supplement manifest are tracked and
+passed hash verification. The 145 public files include the new
+proof sections and bibliography sources. The proof and literature
+ledgers stay private. The exporter reported zero reference findings.
+
+Portfolio authority =1cd22affb1d8571aa15e211dc975cc27356a3c61=.
+Compared the abstract with the TeX after mathematical typography
+normalization. Checked the highlight, catalogue, seven-primary
+statement, rendered diagram and unchanged links. The portfolio
+checker passed with the same 66 manuscripts and 62 repositories.

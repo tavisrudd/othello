@@ -11,6 +11,11 @@ theorem. Treat the conditional text as a private working version
 pending the independent audit, including any necessary qualifiers
 in the opening. Leave the published files alone.
 
+On December 14 Tavis requested updates to both =sym5-fano-selmer=
+and =papers/summary/=, including their local mirrors. Use the
+conditional revision at =f0bf76a63= unchanged. Retain the
+specialist questions and leave publication to Tavis.
+
 Baseline [[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][sym5-fano-selmer]] at monorepo =82607096615884ebc5f593d1f3298d14b17e7bff=,
 PDF SHA-256 =da72c9349bcf3d384d31c640d3704c764ef7527a1a9ad28e0ba917da816a2803=.
 Use the [[file:../C1554/reviews-2.org][second report and disposition]] and [[file:../C1554/assembly.org][consolidated argument]].

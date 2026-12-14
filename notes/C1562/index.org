@@ -27,7 +27,7 @@
 
 Use [[file:../C1554/reviews-2.org][the independent proof audit]] and [[file:brief.org][editorial charter]].
 
-[[file:sym5_fano_selmer.pdf][Private PDF]] · [[file:review.org][Reviews and corrections]] · [[file:revision.patch.gz][Source patch]]. Hold for [[file:specialist.org][specialist review of R1]].
+[[file:../../papers/sym5-fano-selmer/sym5_fano_selmer.pdf][Revised manuscript]] · [[file:review.org][Reviews and corrections]] · [[file:specialist.org][Open specialist questions]].
 
 * Scope and gate
 :PROPERTIES:
@@ -35,8 +35,8 @@ Use [[file:../C1554/reviews-2.org][the independent proof audit]] and [[file:brie
 :ADDED: [2026-12-13 Sun 22:25]
 :END:
 
-Keep the private revision and [[file:checklist.org][review record]] under notes/C1562.
-Base all proposed changes on the monorepo. Preserve the release.
+Update both local mirrors from the monorepo. Keep the [[file:checklist.org][review record]]
+private and preserve the existing published release.
 
 * TODO sym5-fano-selmer — prepare a consolidated private revision of the fixed-prime argument
 :PROPERTIES:
@@ -47,4 +47,4 @@ Base all proposed changes on the monorepo. Preserve the release.
 Assemble a readable replacement for the central implication.
 Keep its assumptions explicit. Check references and the full rendered
 context, record what remains open and link the review disposition.
-No release change while [[file:../C1554/index.org][C1554]] remains under review.
+[[file:../C1554/index.org][C1554]] retains the external verification questions.

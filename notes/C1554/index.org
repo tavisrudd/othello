@@ -50,7 +50,7 @@ analytic input and identify the first unresolved inference, if any.
 Start with [[file:../C1562/review.org][the consolidated revision and outstanding specialist questions]] and [[file:reviews-2.org][the two routes]].
 See [[file:period-crosscheck.org][the period check]], [[file:yamana.org][the direct doubling integral]], [[file:labels-audit.org][the labels]] and [[file:packet-crosscheck.org][the odd packet check]].
 The [[file:replay.org][numerical replay]], [[file:class29-audit.org][class at 29]] and [[file:analytic-inputs.org][analytic inputs]] are separate checks.
-See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][private revision]].
+See [[file:saito-audit.org][supported specialization]], [[file:period-sources.org][period sources]] and the [[file:../C1562/index.org][conditional revision]].
 Compare [[file:two-routes.org][the two conditional deductions]], [[file:transfer-89.org][the direct test at 89]] and the [[file:../C1555/specialist.org][question at 89]].
 See [[file:finite-odd.org][moving the detecting line with only residual odd data]].
 Read [[file:assembly.org][the assembled direct implication]] and [[file:auxiliary.org][the auxiliary period audit]].

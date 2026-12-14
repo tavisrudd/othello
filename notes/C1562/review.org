@@ -3,13 +3,15 @@
 
 [[file:sym5_fano_selmer.pdf][Read the revised paper]] · [[file:revision.patch.gz][Source changes]] · [[file:brief.org][Brief]] · [[file:checklist.org][Checklist]] · [[file:../C1554/index.org][Proof audits]]
 
-* Decision
+* Review disposition
 :PROPERTIES:
 :ID: org:01a27351-8837-75e1-a6fb-bfd85c0ca1df
 :ADDED: [2026-12-13 Sun 23:50]
 :END:
 
-Ready for specialist review. Hold the release. Keep the arithmetic
+Tavis requested the December 14 local update of the paper and
+the portfolio. The release recommendation remains to wait for
+specialist review. Keep the arithmetic
 basis theorem at seven independent. With the verified numerical
 inputs the central order at 176c2 is zero or two. To conclude
 two, the revision uses either the fixed-prime theorem with its
