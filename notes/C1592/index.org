@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1592
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27657-9cd0-7557-af0e-5cce39d8230d
+:ADDED: [2026-12-14 Mon 13:56]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 13:56]
+  Note: Independent attacks on the supplied argument and its hypotheses.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1592 — Stress-test exponential transversal leakage for degenerate stabilizer qLTCs
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27657-9cd0-7557-af0e-5ccdf8cbe1c1
+:ADDED: [2026-12-14 Mon 13:56]
+:END:
+
+Extension of [[file:../C1590/index.org][C1590]] to stabilizer codes without the uniform marginal hypothesis. Tavis supplied the full argument in §3 on 14 December.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27657-9cd0-7557-af0e-5ccce1cccd3b
+:ADDED: [2026-12-14 Mon 13:56]
+:END:
+
+Private analysis under =notes/C1592/= only. Distinguish proof verification, examples and priority.
+
+* STARTED Stress-test exponential transversal leakage for degenerate stabilizer qLTCs
+:PROPERTIES:
+:ID: org:01a27657-9ccf-74f6-a6ee-9c7496695c3e
+:ADDED: [2026-12-14 Mon 13:56]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 13:56] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Check separated checks, dressed logical factorization, coherent propagation, continuity and the endpoint gap. Identify unnecessary assumptions and implications for scope.
