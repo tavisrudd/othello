@@ -1,5 +1,7 @@
 # Two-Batch Recovery of Projective Line Records at the Unique Decoding Radius
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171184-blue.svg)](https://doi.org/10.5281/zenodo.25171184) · Originally published 2026-12-14 ([10.5281/zenodo.25171185](https://doi.org/10.5281/zenodo.25171185))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/access.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)

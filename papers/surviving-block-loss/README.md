@@ -1,5 +1,7 @@
 # Minimum-Cost Spanning Families Resilient to One Subspace Loss
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171262-blue.svg)](https://doi.org/10.5281/zenodo.25171262) · Originally published 2026-12-14 ([10.5281/zenodo.25171263](https://doi.org/10.5281/zenodo.25171263))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [Visual guide (PDF)](visual_proof/width.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
