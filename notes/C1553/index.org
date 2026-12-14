@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1553
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis approved the standalone finite-field algorithm charter on 13 December. One focused paper cycle before flagship verification.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 17:49]
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 17:56]
+  Note: Independent reviews resolved. Clean local export at v0.1.0 with portfolio synchronized.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@
 
 Own notes/C1553 and papers/surviving-multiple-losses. Review, validate and export locally.
 
-* TODO surviving-multiple-losses — finite-field optimization under simultaneous failures
+* DONE surviving-multiple-losses — finite-field optimization under simultaneous failures
 :PROPERTIES:
 :ID: org:01a27206-2cee-77b5-ada2-6e3c87a350a1
 :ADDED: [2026-12-13 Sun 17:48]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 17:56] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Return a standalone, reviewed proof and a release-ready local mirror.

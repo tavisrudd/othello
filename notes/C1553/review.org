@@ -101,3 +101,18 @@ is established. No unrestricted-field consequence follows.
 Independent revision check · A third fresh Astra reader preferred
 74daae051 to 967d989e2 and accepted all changed passages. Revision
 labels visible. Citation locators checked separately above.
+
+* Local release
+:PROPERTIES:
+:ID: org:01a2720d-37e4-74db-ae96-90591017d950
+:ADDED: [2026-12-13 Sun 17:56]
+:END:
+
+Source 74daae051, [[file:~/src/math-papers/surviving-multiple-losses/README.md][standalone paper]] commit and unsigned v0.1.0
+3968390d10acd51be3adcaa0280642706aeb6cbd. Verified all ten
+sources bytewise and all thirteen exported paths before and
+after clean make check. Export content SHA-256
+b8b8d9abcaafce8e67fe358a6ff6810122085c5dc026a9cd3b8a0d96d2ad1d55.
+Summary mirror 8161cbc matches the authority outside Git.
+No push. Check public links and add concept and initial-version
+DOIs after release.
