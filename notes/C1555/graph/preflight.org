@@ -1,0 +1,44 @@
+#+title: C1555 · Decision before the two traces
+#+date: 2026-12-13
+
+* Integral admissibility supplement
+:PROPERTIES:
+:ID: org:01a2723e-a492-701f-9de1-392b9ea5ebbe
+:ADDED: [2026-12-13 Sun 18:50]
+:END:
+
+Read with [[file:../screen/report.org][the local screen]] and [[file:../transfer.org][the admissibility table]].
+
+| Gate | At 89 |
+|------+-------|
+| Projectors | The origin and diagonal correspondences are integral. The signed average divides by 5!=120, the marking trace by two, the alternating group average by 60. All are units. |
+| Geometry | The degree-three isogeny has dual composite [3], hence is invertible on 89-adic coefficients. Both graph contraction degree factors are units. The model scale 96 and reciprocal scale 1/58 are units at 257 and 89. |
+| Lattice | The fifth symmetric summand is a direct summand over the 89-adic integers. Torsion in degree one is excluded by Λ3 as below. |
+| Detection | The contraction scalar at 257 is a unit. One nonzero mod-89 half-trace suffices, and multiplying by two to the full trace preserves detection. |
+
+For $T=\mathrm{Sym}^5T_{89}(E)(-2)$ over Q or the tested
+biquadratic fields, residual absolute irreducibility and dimension
+six imply $H^0(T/89)=0$. The cohomology sequence of multiplication
+by 89 makes multiplication by 89 injective on $H^1(T)$. The
+kernel on passage to rational coefficients is torsion, so a
+class with nonzero residual localization survives rationally.
+Use the good-reduction regulator and the away-place argument
+separately for finiteness. This is not a statement about
+torsion in an arbitrary Hecke quotient.
+
+* Stop and fallback
+:PROPERTIES:
+:ID: org:01a2723e-a492-701f-9de1-392aa8c9b6a4
+:ADDED: [2026-12-13 Sun 18:50]
+:END:
+
+Sum both signed markings in the same root coordinates for A.
+If zero, try B at this same pair with the reciprocal markings
+and its own transport. If both are zero, retain 89 and look
+for the smaller general-detector rows in the screen before
+p=8713. If unavailable try a fresh coefficient after redoing
+local admissibility. A zero row has no global negative force.
+A failed chart or domain check is an invalid measurement,
+not a zero. A nonzero row triggers independent validation of
+the tensor and geometry before use. Freeze the twist choice
+only after checking the actual local data of the new field.
