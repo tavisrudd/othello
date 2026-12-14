@@ -198,3 +198,50 @@ in \eqref{eq:path-survival}.  For fixed \(r>1\) one base decreases
 and the other increases with \(a\).  They agree at
 \(a=(r-1)/(r^2+r-1)\), whose maximum is \(1/5\) at \(r=2\).
 The optimal lower bound on peak leakage remains open.
+
+\subsection{Which low-leakage gates can be joined?}
+
+For stabilizer AME encoders, rounding and the path bound together
+give a criterion even when the endpoints are imperfect.  Fix \(V,W\)
+as in Corollary~\ref{cor:uniform-encoder} and write
+\(\ell_{V,W}(T)=1-q^{-1}\|W^\dagger TV\|_F^2\).
+
+\begin{corollary}[Components at low leakage]\label{cor:leakage-components}
+Each path component of the physical product unitaries satisfying
+\(\ell_{V,W}<1/4\) that meets \(\ell_{V,W}\leq1/32\) contains
+exactly one ray of exact physical conversions from \(V\) to \(W\).
+Conversely every such ray occurs.  Two gates with leakage at most
+\(1/32\) can be joined below \(1/4\) precisely when they round to the
+same physical ray.  If their rounded rays differ, any continuous product
+path joining them reaches the full bound of
+Theorem~\ref{thm:path-barrier}.
+\end{corollary}
+
+\begin{proof}
+For \(T\) of leakage \(\ell\leq1/32\) use the decomposition
+\(T=zK e^{iH}\) in the proof of Corollary~\ref{cor:uniform-encoder}.
+Set \(T_t=zK e^{itH}\), \(0\leq t\leq1\).  This is a product path
+because \(H\) is a sum of one-site terms.  Since \(KV=WG\),
+\[
+ \begin{aligned}
+ \ell_{V,W}(T_t)
+ &=q^{-1}\|(I-WW^\dagger)T_tV\|_F^2\\
+ &\leq q^{-1}\|(e^{itH}-I)V\|_F^2
+ \leq t^2q^{-1}\Tr(V^\dagger H^2V)\\
+ &=t^2q^{-1}\sum_j\|h_j\|_F^2
+ \leq \tfrac{2\pi^2}{3}t^2\ell\leq\pi^2/48<1/4 .
+ \end{aligned}
+\]
+The trace identity uses only the two-output marginals of the Choi
+state, so it holds even when \(m=2\).  The mixed terms vanish by
+tracelessness.
+
+For any exact product conversion \(K_0\) one has
+\(\ell_{V,W}(T)=\ell_{V,V}(K_0^\dagger T)\).
+Thus a path between distinct exact rays obeys
+Theorem~\ref{thm:path-barrier}.  Appending the two rounding paths to
+a path between imperfect gates forces the same peak on the original
+path whenever their rounded rays differ.  This also proves uniqueness
+of the rounded ray.  When the rays agree, the two rounding paths can
+be joined by a scalar phase rotation at zero leakage.
+\end{proof}

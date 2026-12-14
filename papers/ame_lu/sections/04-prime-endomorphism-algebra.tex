@@ -34,8 +34,7 @@ Evaluation at party \(b\) is an algebra isomorphism
        \{Q_{ij}:i\ne b,\ j\ne c\}.                    \tag{5.2}
 \]
 Under this isomorphism, the compatible local symplectic automorphisms are
-the units whose propagated components preserve the symplectic form at every
-party.  If \(q=p\), this condition is simply
+the elements whose component at \(b\) preserves its symplectic form.  If \(q=p\), this condition is simply
 \[
  \operatorname{Aut}_{\mathrm{tr}}(\psi)
  \cong\{T\in\mathcal E_L:\det T_b=1\}.               \tag{5.3}
@@ -61,12 +60,12 @@ The remaining equations are precisely \(AQ_{ij}=Q_{ij}A\).  Evaluation
 at \(b\) is therefore bijective onto the common centralizer, and
 \((5.5)\) shows that it respects addition and multiplication.
 
-An automorphism is compatible exactly when every propagated component in
-\((5.5)\) is symplectic.  For \(q=p\), all components are conjugate
-\(2\times2\) matrices and \(\operatorname{Sp}_2(q)=\operatorname{SL}_2(q)\),
-so this is equivalent to \(\det T_b=1\).  For \(e>1\), one must retain all
-transported symplectic-form conditions; a single determinant condition is
-not sufficient.  Finally, the definition in \((5.1)\) is independent of
+As in Corollary~\ref{cor:finite-recognition}, the symplectic adjoint
+of \(T\) preserves \(L=L^\perp\).  If \(T_b\) is symplectic,
+\(T^*T\) evaluates to the identity at \(b\), hence is the identity.
+For \(q=p\) this single test reduces to \(\det T_b=1\) since
+\(\operatorname{Sp}_2(q)=\operatorname{SL}_2(q)\).  For \(e>1\)
+determinant one alone does not characterize symplectic matrices.  Finally, the definition in \((5.1)\) is independent of
 the systematic presentation.
 \end{proof}
 
@@ -168,9 +167,9 @@ Let \(q=p\).  The following conclusions hold for stabilizer AME states:
 \]
 \end{enumerate}
 In both cases all fundamental four-cycle holonomies commute, so the scalar
-row of Table~\ref{tab:endomorphism-types} cannot occur.  If \(q\geq5\),
-the state consequently has a noncentral compatible local symplectic
-automorphism.
+row of Table~\ref{tab:endomorphism-types} cannot occur.  In each case
+there is a compatible local symplectic automorphism whose action at
+a site lies outside the center of the ambient \(\mathrm{SL}_2(q)\).
 \end{theorem}
 
 \begin{proof}
@@ -240,11 +239,15 @@ the normalization \((5.7)\), the fundamental holonomies are their inverses,
 so they commute as well.  The common centralizer is therefore at least
 two-dimensional.
 
-For \(q\geq5\), every determinant-one group attached to a nonscalar row of
-Table~\ref{tab:endomorphism-types} has order strictly larger than
-\(d=\gcd(2,q-1)\), which proves the final assertion.  At \(q=3\), for
-example, the split norm-one group can coincide with the center; this is why
-the qualification is necessary.
+The determinant-one groups in the nonscalar rows of
+Table~\ref{tab:endomorphism-types} have order greater than the center
+order \(\gcd(2,q-1)\), except possibly in the split row for
+\(q=2,3\).  Four parties give the full matrix algebra.  For six
+parties, a split algebra would supply a classical \([6,3,4]_q\)
+MDS code by Appendix~\ref{app:endomorphism-code-structures}.
+Shortening at one coordinate gives a \([5,2,4]_q\) MDS code.
+Its five generator columns represent distinct points of
+\(\mathbb P^1(\F_q)\), impossible for \(q=2,3\).
 \end{proof}
 
 Thus extra label-space linearity is forced through six parties, without an

@@ -630,7 +630,7 @@ The exact transition-map theorem gives \(FL=L\), and
 Lemma~\ref{lem:pauli-phase-correction} supplies \(W_v\).
 \end{proof}
 
-The uncontrolled Pauli correction does not obstruct the logical action of a
+A Pauli correction does not obstruct the logical action of a
 chosen encoder.
 
 \begin{corollary}[Logical Clifford rounding]
@@ -660,19 +660,17 @@ transpose--inverse transform of \(U_i\), up to phase, so (6.5) proves the
 displayed bound.
 \end{proof}
 
-The Pauli correction in the proposition is essential.  All localized
-commutators are unchanged when a recovered \(K_i\) is multiplied by a
-local Weyl: that multiplication changes conjugation phases, and the
-commutator cancels them.  Equivalently, the transition maps see \(L\)
-but not its stabilizer character.  The correction \(v\) can therefore be
-nonzero modulo \(L\), in which case \(W_vK\) need not be locally close to
-\(U\).  Its unique half-supported normal form localizes the ambiguity but
-does not bound its distance from the identity.  Exact affine compatibility
-cannot be obtained from these commutator tests, and
-Proposition~\ref{prop:robust-linear-atlas} alone
-does not improve (6.3).  Controlling the character discrepancy is the
-step supplied by the balanced-cut argument in
-Section~\ref{sec:uniform-rounding}.
+The localized commutators alone cannot distinguish \(K_i\)
+from a Weyl translate.  Both induce the same linear maps, but an
+arbitrary choice of lifts can give a different stabilizer character.
+For the particular factors satisfying (6.5), the distance information
+resolves this ambiguity.  Indeed Theorem~\ref{thm:uniform-transport}
+gives an exact symmetry with factors within \(\varepsilon(U)\) of
+the same \(U_i\).  Thus the two Clifford choices have local distance
+at most \(9\varepsilon(U)<\sqrt{2-\sqrt2}\).  Applied to their
+normalized Choi states, Lemma~\ref{lem:stabilizer-overlap-gap}
+makes the choices equal up to phase.  In particular the correction
+can be taken to be zero for these factors.
 
 Average leakage can also serve as the only input to rounding.  For a unitary
 on an encoded subspace, the leakage rate of Wood--Gambetta

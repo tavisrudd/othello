@@ -75,12 +75,7 @@ Projection onto the Weyl-label space \(\F_q^2\) of any retained party
 is bijective; this space has dimension \(2e\) over \(\F_p\).  Consequently the reduced operator contains every local Weyl
 axis exactly once in a matched diagonal decomposition.  The uniqueness of
 that decomposition forces each local unitary to permute the Weyl axes and
-hence to be Clifford.  In ordinary language,
-\[
- \text{AME support counting}\ \Longrightarrow\
- \text{all local Weyl axes appear}\ \Longrightarrow\
- \text{every local factor is Clifford}.                 \tag{1.1}
-\]
+hence to be Clifford.
 
 \subsection*{Where the uniform bound comes from}
 
@@ -133,7 +128,11 @@ distinct up to phase must reach leakage at least
 The endpoint gates may even agree on the code.  The proof uses
 maximal mixing across balanced cuts to bound the compression of a
 product operator at an intermediate distance from the identity
-(Theorem~\ref{thm:path-barrier}).  The code is fixed throughout
+(Theorem~\ref{thm:path-barrier}).  For stabilizer AME encoders this also decides when imperfect gates
+can be joined.  Two product gates of leakage at most \(1/32\) admit a
+continuous product path below \(1/4\) precisely when their rounded
+physical conversions agree up to phase
+(Corollary~\ref{cor:leakage-components}).  The code is fixed throughout
 and there is no intervening recovery.  Approximate Eastin--Knill
 bounds instead allow imperfect error correction \cite{Alexander2025}.
 
@@ -207,22 +206,13 @@ minimum-support subgroups can span it
 (Proposition~\ref{prop:half-set-direct-sum}).  Fixed-label recognition then
 enumerates one base symplectic frame and checks each candidate by finite
 linear algebra.  Over a prime field it reduces to homogeneous linear
-equations in four entries and one determinant equation.  Solving its
-quadratic restriction gives deterministic decision and exact randomized
-witnesses in \(O(m^3+\log q)\) field operations, with the latter bound
-in expectation (Corollary~\ref{cor:fast-prime-recognition}).  Corollary~\ref{cor:finite-recognition} gives the explicit
-candidate count and the separate cost of unknown party relabelling.
-The input is promised stabilizer-AME check matrices with fixed party labels;
-the output is a compact symplectic witness, upgraded to a Clifford--Pauli
-conversion when stabilizer phases are supplied.  These data also determine
-an intrinsic endomorphism algebra in prime dimension
-(Section~\ref{sec:endomorphism-algebra}), certify the state from \(m\)
-minimum-support marginals, and decide stochastic local conversion
-(Sections~\ref{subsec:marginal-certification} and~\ref{subsec:stochastic-conversion}).  Complementary marginal tests also give a fidelity certificate with gap
-\((m+1)/(2m)\), supplying an observable sufficient condition for robust
-rigidity when the preparation is promised to be a product-unitary image
-(Section~\ref{subsec:optimal-marginal-verification}).  These consequences
-follow from the same support geometry.
+equations in four entries and one determinant equation.  See
+Corollaries~\ref{cor:finite-recognition} and~\ref{cor:fast-prime-recognition}
+for the costs of decision, constructing a witness and searching over
+relabellings.  The same data determine an intrinsic endomorphism
+algebra (Section~\ref{sec:endomorphism-algebra}).  With the target
+stabilizer phases, complementary marginal tests give a fidelity certificate
+(Section~\ref{subsec:optimal-marginal-verification}).
 
 The cleaning argument in Section~\ref{sec:quantitative} illustrates
 why the character matters.  For defect below \(\sqrt2/68\) the
@@ -267,11 +257,7 @@ reduced verification to modular linear equations
 \cite{ClaudetPerdrix2024,ClaudetPerdrix2025Algorithm,
 BurchardtDeJongVandre2024}.  The general qubit problem is now sharply
 separated from the AME case: LU and LC agree through 26 qubits but already
-differ at 27 \cite{Claudet2026Minimal}.  The present support argument
-instead uses the AME condition to extend the axis-recovery mechanism to
-arbitrary additive prime-power stabilizers.  Because every minimum support
-contains the full local Weyl basis, no additional minimum-support
-hypothesis is required.
+differ at 27 \cite{Claudet2026Minimal}.
 
 Tan proves the general AME--quantum-MDS orbit and
 symmetry--transversal correspondences \cite[Theorems~3.5 and~3.6]{Tan2026}
@@ -324,10 +310,12 @@ holographic codes \cite[Eq.~(2.3) and Section~5.7]{PastawskiYoshidaHarlowPreskil
 For exact rigidity read Sections~\ref{sec:dictionary}
 and~\ref{sec:rigidity}.  The example in
 Section~\ref{subsec:four-qutrit-example} exhibits the frames and
-character repair.  For uniform rounding use the transition maps of
-Section~\ref{sec:atlas} and the two-site comparison in
-Proposition~\ref{prop:robust-linear-atlas}, then go to
-Section~\ref{sec:uniform-rounding}.  The independent path argument
+character repair.  For uniform rounding, read the systematic map, transition equations
+and phase correction at the start of Section~\ref{sec:atlas}, then
+go directly to Section~\ref{sec:uniform-rounding}.  Its proof recalls
+the balanced-cut estimate where it is used.  The cleaning argument in
+Section~\ref{sec:quantitative} gives a separate route for approximate
+symmetries.  The independent path argument
 in Section~\ref{sec:paths} requires only the AME and encoder
 definitions.  The prime-field refinement in
 Section~\ref{sec:endomorphism-algebra} and the appendices can be
