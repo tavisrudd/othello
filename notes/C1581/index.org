@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1581
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1577 pj on the December CSS comparison. Validate the implication for arbitrary local unitaries, outside the original ame_lu scope.
 :CREATED_BY: gpt-6.3-astra-high
@@ -15,6 +15,11 @@
   Note: Verify the prime-field extension and recognition algorithm independently.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 16:04]
+  User: tavis
+- Card state STARTED → DONE [2026-12-14 Mon 16:12]
+  Note: PASS: verified prime-dimensional LU->LC proof, tilted blocks, 1D components, O(n^3) algorithm + canonical form; report & brief in notes/C1581/report.org
+  User: tavis
 :END:
 #+title: C1581 — Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
 #+date: 2026-12-14
@@ -35,11 +40,16 @@ Prime-dimensional CSS conversion — stress-test the proof and fixed-label recog
 :END:
 
 Private validation in =notes/C1581/=. See [[file:../C1577/css-bridge.org][proof and algorithm]] and [[file:../C1577/css-search.org][claim boundaries]].
+Verification report and author brief: [[file:report.org][report.org]] (script: [[file:verify_css_conversion.py][verify_css_conversion.py]]).
 
-* TODO Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
+* DONE Prime-dimensional CSS conversion — stress-test the proof and fixed-label recognition algorithm
 :PROPERTIES:
 :ID: org:01a275ed-e4b3-74b2-abba-cb5e44a502ff
 :ADDED: [2026-12-14 Mon 12:00]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 16:12] \\
+  User: tavis
 :END:
 
 Check LU necessity independently, including one-dimensional components, tilted blocks and odd primes. Verify the two block trials, reciprocal ratios, phase correction and field-operation count. Keep free permutations and unrestricted prime powers separate. Give a proof disposition and brief for author approval before drafting.
