@@ -7,7 +7,9 @@
 :ADDED: [2026-12-14 Mon 11:53]
 :END:
 
-Private derivation for [[file:index.org][C1578]]. Source pins and claim ledger in
+Private derivation for [[file:index.org][C1578]]. Credit Lupini Theorem 1.1 for the
+level-four obstruction and finite index. See [[file:../C1584/layers.org][C1584]] for the reverse
+inclusion and exact indices for every deletion count. Source pins and claim ledger in
 [[file:audit.org][the audit]]. Sol checked the obstruction and contributed the level
 sixteen calculation for one edge and the positive commutator bound.
 A separate directed check passed the graph proof conditional on the cited
@@ -238,6 +240,6 @@ For k=2 they are not subgroups of Γ[4].
   and a three-edge tree plus isolated vertices separate these mechanisms.
 - Settled by ej2. A coarse integral starting level avoids assuming the
   one-point result or passing from density to integral equality.
-- Open. Sharp levels for k≥3 require more than the single-edge reduction.
+- The [[file:../C1584/layers.org][higher layers]] require more than the single-edge reduction.
   No assertion for n=3,4. Check the graph argument independently before
   releasing it or sending [[file:../C1579/index.org][the proposed correspondence]].

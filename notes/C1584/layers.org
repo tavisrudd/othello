@@ -1,0 +1,329 @@
+#+title: Exact indices and principal levels for strand-deletion subgroups
+#+date: 2026-12-14
+
+* Two different levels
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3f1ab3acd3b
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+Private proof for [[file:index.org][C1584]]. The starting point is Martino Lupini,
+[[https://doi.org/10.5281/zenodo.25124246][The level-four containment question for strand-deletion subgroups]],
+Theorem 1.1 and §§2–3. See [[file:../C1578/audit.org][the source ledger]] for scope.
+His theorem gives the first nonzero level and finite index.
+We calculate each layer through the first *contained* principal
+subgroup. All containments are for discrete integral images.
+
+Use the notation of [[file:../C1578/2026-12-14-graph.org][the graph proof]]. Let n≥5, \(2\le k\le n\),
+\(s=k-1,\ r=n-1,\ D=\binom{r+1}2\), and \(N=\rho(K_{n,k})\).
+Write \(G_j=\Gamma_n[2^j]\). For the deletion of any k specified
+strands, conjugate to the first k. Take the first as the moving point.
+Number its r fan meridians from 1 to r, so the first s must disappear
+individually. Write U for the selected indices and \(q=r-s\).
+Each layer is the image of \(N\cap G_j\) in \(G_j/G_{j+1}\).
+In the table \(E_{ij}\) is the symmetric pair and \(Q_i\) a diagonal
+in the fan basis. An even sum means an even number of pair terms.
+
+For s≥2 the layers below s are zero. The remaining ones are as follows.
+
+| depth | layer | dimension |
+| s | pairs inside U, even sum if s≥3 | \(\binom{s}2-[s\ge3]\) |
+| s+1 | pairs touching U, even sum only if s=3 | \(\binom r2-\binom q2-[s=3]\) |
+| s+2 | all pairs and the diagonals in U | \(D-q\) |
+| s+3 and up | full | D |
+
+Consequently
+\[
+ \log_2[G_1:N]=(s-1)D+
+ (D-\tbinom{s}2+[s\ge3])+
+ (r+\tbinom q2+[s=3])+q .
+\]
+The least positive m with \(\Gamma_n[m]\subseteq N\) is
+\(2^{s+2}\) if k=n, \(2^{s+3}\) otherwise. For s=1 the
+[[file:../C1578/2026-12-14-graph.org][one-edge theorem]] instead gives index \(2^{2D-2}\)
+and least level 16, again \(2^{s+3}\). The one-point case k=1
+has level four by the star case, the corrected Brendle–Margalit
+theorem. The [[file:../C1583/rank-one.org][four-strand quotient]] explains the rank boundary.
+
+* Coordinates and integral starting point
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3f01ea55db0
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+Use the symplectic lattice L of the graph proof and its primitive
+sublattice R, all of L in odd degree and the perpendicular of the
+fixed vector in even degree. Identify a tensor \(a\otimes b\) with
+\(x\mapsto\langle x,b\rangle a\). Set \(Q_a=a\otimes a\) and
+\(E(a,b)=a\otimes b+b\otimes a\). The matrices of the meridians
+are \(I+2Q_i\), choosing orientations of generators as needed.
+The arc vectors \(v_i\) reduce to the edges from one vertex to the
+others, a basis of \(V=R/2R\) with all distinct pairings one.
+They are a basis over the 2-adics. Use this basis for tensor
+coordinates, writing i for \(v_i\) in calculations over the binary
+field. In particular the radical in even degree is retained.
+An increment \(g-I\) for g fixing the boundary vector lies in
+\(R\otimes R\) by its image and kernel conditions. Divisibility in
+these coordinates is tested on the full unimodular lattice L.
+
+Normality in the pure group and Brendle–Margalit Theorem 3.3 give
+normality in \(G_1\). We can use \(T_z^2\) for every z in R in
+commutators. The graph proof, via its shear commutators starting at
+the one-edge result, gives the coarse integral inclusion
+\(G_{3k-2}\subseteq N\). This is the only reason filling layers
+down to a particular depth proves a discrete inclusion. See the
+[[file:../C1578/parabolic.org][parabolic reduction]] for the generation input. Each ambient layer
+has dimension D. Squaring copies every direction from any depth ≥2
+into the next. The layers can be read as symmetric matrices modulo
+two, including in even degree.
+
+* The upper restrictions
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3ef1d510d78
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+As in Lupini §3, expand a word on the r meridians by sending each
+letter to \(1+X_i\) with noncommuting variables. Setting any
+selected variable to zero gives 1. Thus every nonconstant term
+contains U. Under \(X_i\mapsto2Q_i\) a degree d term has depth at
+least d. Its tensor indices are the first and last letters and
+its scalar, apart from \(2^d\), is the signed product of successive
+pairings. At depth s only pairs within U occur. At s+1 no term can
+have both endpoints outside U. This also controls lower degrees
+whose coefficients carry to the next bit.
+
+** Why there are no premature diagonals
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3eefb7730fc
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+For an inside diagonal at depth s+1 one must use its letter twice,
+at the two ends, with every other required letter once in between.
+For an outside diagonal at depth s+2 one must put the outside
+letter at the two ends and all s required letters once in between.
+There are no shorter contributions to either diagonal.
+
+For either pattern, if there are at least two interior letters,
+reversal pairs distinct monomials with equal coefficients modulo two.
+Indeed on formal series the inverse of a group word is obtained by
+reversing products and sending each variable to
+\(-X_i+X_i^2-\cdots\). No adjacent letters here coincide, so only
+linear substitutions contribute. On the other hand if the original
+series is 1+P, the inverse has coefficient that of −P for this
+pattern, since a required interior letter occurs only once and every
+term of P requires it. Reversed products have the same scalar mod two.
+This proves both cancellations.
+
+For s=2 and an inside diagonal i, let j be the other letter. In
+the original word count at every occurrence of j the occurrences
+of i before and after it, ignoring signs modulo two. The two counts
+are equal modulo two by zero total exponent. Their product therefore
+has the parity of the first count. Summing shows that the coefficient
+of iji has the parity of that of ij. The latter is even if the image
+starts at depth three, by the ij tensor coordinate at depth two.
+
+** A collection fact and the leading space
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3ed6d2ab108
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+In the free group F on the fan meridians, modulo \(\gamma_{d+1}F\)
+each element of \(\gamma_d F\) is a product of left-normed brackets
+of length d in the generators. This follows by commutator expansion
+and induction, since conjugation is trivial on this quotient.
+If the element dies under each selected deletion, apply the commuting
+operators \(1-\delta_i\) on that abelian layer for all i in U, where
+\(\delta_i\) sets letter i to the identity. The element is unchanged,
+and only brackets containing all selected letters remain. Each retained
+bracket itself dies on all required deletions. Removing them therefore
+leaves a word with the same deletion property one step deeper. Starting
+at d=1 proves the word belongs to \(\gamma_s F\) and gives a finite
+collection procedure to any depth.
+
+Write \(\lambda\) for the sum of entries above the diagonal on
+alternating matrices over the binary field. Thus
+\(\lambda(E(x,y))=\langle x,y\rangle\) in this basis.
+In depth s only brackets on s distinct letters contribute. The first
+two yield \(E_{ij}\). As in Lupini §3, each subsequent fresh letter
+l gives \(E(l,i+j)\), since the first two pairings both equal one
+and all further pairings with their sum vanish. For s≥3 these span
+the even pair sums inside U. Indeed pairs sharing a vertex give all
+differences along the connected line graph of the complete graph.
+This proves the first row, including attainment.
+
+For s=3 the two independent multilinear simple brackets modulo
+\(\gamma_4\) suffice by antisymmetry and Jacobi. Their leading
+values are independent modulo two. Hence a word starting at depth
+four uses both with even exponents. Their squares retain zero λ.
+Length-four brackets also have zero λ, since bracketing any alternating
+A with \(Q_z\) gives \(E(Az,z)\) and \(\langle Az,z\rangle=0\).
+This proves the extra restriction in the second row.
+
+* Attaining the second row
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3ec52cc89b3
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+Inside U the first row persists. For t outside and i,j distinct
+inside, bracket a leading \(E_{ij}+E_{jl}\) with \(Q_{i+t}\)
+where l is a third inside index. The result is \(E_{ij}+E_{jt}\).
+For s=2 use \(E_{ij}\) alone with the same result. Thus we have
+at least the even subspace of all touching pairs, and every touching
+pair if s=2. We next supply the odd bit for s≥4.
+
+** A triangle with one carry
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3ebe400aa18
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+Choose three selected vertices a,b,c. For each t among them call
+the other two i,j and fix a fourth vertex l in U outside the triangle.
+On \(U\setminus\{t\}\) take a length s−1 bracket beginning with
+i,j and ending in l. Its image is \(g_t=I+2^{s-1}A_t\) with
+\(\bar A_t=E(l,i+j)\). Then \(\bar A_t t=i+j\).
+The tensors \(A_t\) are symmetric modulo four by the symplectic
+identity since s−1≥3. Their diagonal coefficients vanish modulo
+four by the preceding reversal proof for s−1 letters. All tensor
+entries involving t vanish integrally.
+
+For any \(g=I+2^d A\) with d≥2 and h=Az, expand
+\[
+ [g,T_z^2]=T_{gz}^2T_z^{-2}
+ \equiv I+2^{d+1}E(h,z)-2^{d+2}E(h,z)Q_z
+             \pmod {2^{d+3}} .
+\]
+The discarded square term has depth 2d+1≥d+3. If \(\bar A\)
+is alternating then \(E(h,z)Q_z\) is even. The formula thus leaves
+only the first increment modulo \(2^{d+3}\).
+
+Use this for the product of the three brackets \([g_t,T_t^2]\).
+They meet every deletion. After division by \(2^s\), their increments
+add modulo four and reduce to the three two-edge paths around the
+triangle. Each edge appears twice, so the product starts at s+1.
+To compute its λ there, lift λ on symmetric tensors to the integral
+functional summing upper entries ij weighted by \(\langle v_i,v_j\rangle\)
+for i<j. Write \(h_t=A_tv_t\). On \(E(h_t,v_t)\) the lift equals
+\[
+ \langle h_t,v_t\rangle-
+  2\sum_{p>t}(h_t)_p\langle v_p,v_t\rangle .
+\]
+The first term vanishes modulo four. Indeed evaluation of the
+symmetric tensor \(A_t\) on the pairing covector of t has zero
+diagonal modulo four and twice the sum of two odd entries modulo
+four, since both endpoints and l pair oddly with t.
+After dividing by two the remaining parity is the number of other
+triangle vertices above t. Summing gives three, hence an odd value.
+This proves the missing direction. This step uses an integral lift
+of λ only on the cancelling sum, never a division in the binary field.
+
+* The remaining two steps
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3ea297945ab
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+At s+2 all touching pairs are present by squaring, except possibly
+the odd direction for s=3. In that case impose one more deletion.
+It exists since r≥4, and the s=4 second row just proved supplies an
+odd pair inside the original U at depth five. For two outside indices
+a,b, commute a depth s+1 element of leading term \(E_{ia}+E_{ij}\)
+with \(T_{i+b}^2\), choosing distinct i,j inside. The result is
+\(E_{ia}+E_{ab}+E_{ij}+E_{jb}\). This gives all alternating tensors.
+
+For the diagonal step use the same commutator expansion. With leading
+alternating A at depth d and z a single basis vector, its depth d+1
+value is \(E(Az,z)\), and its diagonal at the next bit is zero
+except at z, where it is the z-coordinate of Az. This follows since
+the diagonal in the symmetric tensor \(E(h,z)\) has a factor two.
+Here Az denotes the reduced value.
+
+- For i inside and s=2 use \(A=E_{ij}\) at d=s. Then Ai=i, so
+  the depth s+1 value vanishes and the next diagonal is i.
+- For i inside and s≥3 take \(A=E_{ij}+E_{jl}\) at d=s with the
+  three indices distinct inside. Then Ai=i+j+l. Cancel the preceding
+  value \(E_{ij}+E_{il}\) with the inverse square of an element of
+  depth s with that leading term. This square has zero diagonal at
+  s+2 since the original element has no diagonals through s+1,
+  and the quadratic term starts at 2s≥s+3. Thus the i diagonal
+  survives, and the known alternating tensors remove any other entry.
+- For t outside take \(A=E_{ti}+E_{ij}\) at d=s+1, for distinct
+  i,j inside. Then At=t+i+j. Cancel \(E_{ti}+E_{tj}\) by the
+  inverse square of another depth s+1 lift. This contributes no
+  outside diagonal at s+3 since outside diagonals vanish through
+  s+2 and \(2s+2\ge s+4\). The t diagonal survives. All inside
+  diagonals and alternating tensors at this depth are already
+  available by squaring.
+
+This proves the table. The index follows by adding codimensions.
+If the first full layer occurs at depth m, successive squaring
+and the coarse integral inclusion imply \(G_m\subseteq N\).
+The preceding layer is deficient. If a principal group at any other
+integer level b is contained, transvection powers at b and \(2^m\)
+give the powers at their gcd. Generation, or just the missing
+direction at the preceding layer, forces \(2^m\mid b\).
+
+* Exact membership rather than dimensions alone
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3e943c8c905
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+Let m be this least depth. Modulo \(2^m\) generate a finite subgroup
+by the images of left-normed fan commutators of lengths s through
+m−1 meeting every required letter. Include the meridian itself for
+length one. Then N is the full inverse image of this finite subgroup
+in \(G_1\). Indeed the collection argument removes these successive
+weights and \(\gamma_m F\) dies at this modulus. Conversely every
+listed generator meets the deletions, and the whole congruence
+kernel is present. Layer dimensions alone would not prove this
+membership rule. No assertion of computational efficiency is needed.
+
+For s=1 one can also use the graph description. For each edge v
+take \(T_{v+2z}^2\bmod16\) for z ranging over R modulo four.
+Bit correction in the graph proof attains all such directions, and
+every pure conjugate has that form. The group they generate has
+the stated full preimage.
+
+* How the earlier statements follow
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3e897f43ae4
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+For k≥3 the first nonzero layer is s and the last obstruction lies
+at most two layers later. For k=2 the preceding one-edge calculation
+gives the level-four exclusion. In every case k≥2 the fourth power
+of the half twist on strands 2 and 3 is excluded by nesting and
+the one-edge test. The finite index in level four of the intersection
+with that level follows in either parity. Thus all assertions of
+Lupini Theorem 1.1 follow, with an explicit index and finite
+membership rule. Its §3 supplies the deletion viewpoint and the
+first nested bracket. The index here is in \(G_1\). For k≥3 divide
+it by \(2^D\) to measure index in \(G_2\), and for k=2 the intersection
+has index \(2^{D-1}\) there.
+
+* Mystery ledger · pj, tt and ej2
+:PROPERTIES:
+:ID: org:01a275fd-9537-77aa-bc84-c3e7ff181f91
+:ADDED: [2026-12-14 Mon 12:18]
+:END:
+
+- The gap between first visible and first contained level is three
+  steps for a proper selection and two for all strands. An outside
+  letter must occur twice before it can contribute a diagonal and
+  reversal cancels the earliest possibility.
+- Four deletions are exceptional. The multilinear brackets give just
+  two independent directions. A fourth *required letter in the free
+  group*, hence five deleted strands, permits a cancelling triangle
+  and releases the extra parity bit.
+- The unipotent kernel in even degree causes no extra layer since
+  the argument tests tensors on the full lattice. The case n=4
+  fails at the integral starting point. See C1583.
+- A directed check passed the triangle, reversals, diagonal steps and
+  codimension sum conditional on generation and the pure image.
+  A cold read and a wider priority check remain open.

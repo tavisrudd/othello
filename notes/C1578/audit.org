@@ -7,8 +7,9 @@
 :ADDED: [2026-12-14 Mon 11:53]
 :END:
 
-Two complete author-hosted versions of one correction, one partial
-paper. PDF via shared litcache and its Poppler text. No assumption
+Read [[file:extraction.org][the follow-up source register]] and [[file:braid-followup.org][the keyword search]] with this ledger.
+The initial comparison covered two author-hosted versions of one correction and one partial
+paper. The lead follow-up included the full text of L. PDF via shared litcache and its Poppler text. No assumption
 that the typeset correction is identical. MathSciNet NOT COVERED
 (institutional access). No Scholar or full-text forward closure.
 No access claim about later private work.
@@ -17,7 +18,8 @@ No access claim about later private work.
   Cache arXiv:1410.7416v3 (21 April 2021), SHA-256
   dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f.
   Abstract, §2.2 final identification, §3 transvections and Theorem 3.3
-  statement with proof opening, §5 definitions, Theorems 5.1–2,
+  statement and proof text, opening symplectic Lie algebra paragraph
+  (p. 8 verified with layout extraction), §5 definitions, Theorems 5.1–2,
   proof of 5.1 (odd construction and mod-four argument, even reduction
   and g=1 paragraph), appended erratum pp. 1–2 on containment and
   quotient. The revised Theorem 5.1 has k=1 only.
@@ -47,9 +49,11 @@ All comparisons below are mine. See [[file:2026-12-14-graph.org][the proof]].
 
 | ID | Claim | Evidence and credit | Comparison |
 | B1 | Star gives level four, quotient rank n−1 | B Theorem 5.1 and graph specialization | Prior, both parities. Do not claim the star. |
-| B2 | Two deletions give least level 16, finite index, and exclude level four for every k≥2 | One-edge case and nested intersections | M and G pose containment explicitly and expect failure. No solution identified in the bounded screen below. Priority open. |
-| B3 | Explicit principal subgroup for all k and n≥5 | Commutator of shears, B Theorem 5.2 | Opposite to the infinite-index expectation in M and G. No assessment of earlier general commutator bounds. |
-| B4 | Three layers for arbitrary meridian graphs | Integral starting level, polarization and odd-cycle test | Private generalization. A classification search on normal closures in symplectic groups is still needed. |
+| B2 | Negative answer for n≥5, same fourth-power witness | L Theorem 1.1, §2 and B's fan basis | Pre-empted by Lupini on 12 December. The shorter vector test gives the same obstruction. Retire the priority claim. |
+| B3 | Finite index in both parities and first nonzero depth k−1 | L Theorem 1.1, §§3–4 | Both are prior. Our shear argument gives constructive containment in the opposite direction. Do not claim the original index dichotomy above rank one. |
+| B4 | Three layers for arbitrary graphs of pair meridians | [[file:2026-12-14-graph.org][Graph proof]], M65 §10 and [[file:parabolic.org][parabolic reduction]] | L does not determine the subgroup or index. M65 allows full symplectic conjugation. No direct match in the passages checked. Broader subnormal and relative congruence theory remains a gap. |
+| B5 | Four strands, infinite index, exact projective and integral images | [[file:../C1583/rank-one.org][Free quotient]] and [[file:../C1583/radical.org][radical]] | L p. 3 leaves the rank-one question open. The projection itself is prior (CF (3.2) and Remark 3.1). The infinite-index step follows quickly from that map and L §2. Exact deletion images and integral lifts are the stronger candidate. |
+| B6 | All higher-rank indices, least contained principal levels and finite membership rule | [[file:../C1584/layers.org][Congruence layers]] | L §3 supplies the first-depth method. L p. 3 expressly leaves index and subgroup uncomputed. Our candidate recovers L Theorem 1.1 and adds the complete layers. Independent priority for those layers remains open. |
 
 There is no public paper, README, abstract, snapshot entry, or summary
 for this candidate to correct. [[file:../C1579/index.org][Author follow-up]] belongs to Tavis.

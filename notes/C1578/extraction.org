@@ -1,0 +1,163 @@
+#+title: C1578 · Prior answer and two bounded follow-ups
+#+date: 2026-12-14
+
+* Stop the original claim
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-0884d4a60106
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+Use [[file:audit.org][B2–B6]] for priority language. The December 12 Zenodo preprint L
+supplies the exact question, witness and finite-index answer, and
+determines the depth of the largest power of two whose principal
+subgroup contains the image. Retire the original priority target.
+The previous direct web and citation searches missed a fresh preprint
+with a different title. [[file:braid-followup.org][The OpenAlex keyword check]] caught it.
+Start future comparisons with the author and version DOI.
+
+* Single bounded extraction
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-08839217b67c
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+L p. 3 explicitly identifies the rank-one question and says the
+actual subgroup and index have not been computed there. Its references
+point back to B, its correction and the one-point problem. Only two
+candidates were tested. The card allocator and highest numbered
+working card both gave 1582 immediately before allocation.
+
+1. [[file:../C1583/index.org][C1583]]. Project the four-strand image to the quotient of the
+   fixed vector's perpendicular by its line. The meridians map to
+   a free pair and the inverse of their product projectively.
+   Killing the first leaves an infinite cyclic quotient. This answers
+   the index question without deciding the radical. Retain the full
+   radical computation as a check of what the projection loses.
+2. [[file:../C1584/index.org][C1584]]. For two deletions the single-edge calculation gives
+   the reverse inclusion at 16 and a finite index formula. For all
+   deletion counts, test whether a few subsequent congruence layers
+   suffice. Use the collection and commutator calculations in L §3
+   as the point of departure. Keep its direction of containment
+   explicit. Both tests passed the allocation gate.
+
+No other successor or recursive sweep. No incidental lead apart from
+the question already logged on the lane discovery track.
+
+* Primary reads and versions
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-088220f02498
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+One new full paper read, two new partial primary reads and one
+abstract-only comparison. These are the lead auditor's reads, distinct
+from [[file:braid-followup.org][the directed search report]]. Cache via litcache and Poppler.
+
+- L. Martino Lupini, The level-four containment question for
+  strand-deletion subgroups. Read depth: full text, deposited version
+  dated 12 December 2026, all seven pages. In particular Theorem 1.1,
+  p. 3 scope, §2 fan group and modulo eight, §3 Magnus expansion
+  and simple brackets, §4 normal subgroup argument and radical.
+  https://doi.org/10.5281/zenodo.25124246
+  Cache 10.5281/zenodo.25124246, SHA-256
+  7f043f4fc2e74dfb28ed55a7db211ca0af7f715628707c9b6899cf0e422a2b2e.
+  Concept record 10.5281/zenodo.25124245, DataCite metadata only.
+- M65. J. Mennicke, Zur Theorie der Siegelschen Modulgruppe.
+  Read depth: partial. Published scan, pp. 115–116 introduction,
+  §2 form (2.1) and generators, pp. 128–129 end of §8, §§9–10
+  theorem, corollaries and note. Checked against printed pages
+  rendered from Göttingen's scan, PDF pages 2, 3, 15 and 16.
+  Cache 10.1007/bf01360285, SHA-256
+  1292e69c186ff859af280a6992d2b58a235374eecff003a46d95c365a8c01d59.
+  https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0159/LOG_0028.pdf
+  Publisher URL gave HTML, DigiZeitschriften 404. Göttingen succeeded.
+  DOI metadata via Crossref title/author query and OpenAlex by DOI.
+- CF. D. C. Cohen, M. Falk and R. Randell, Pure braid groups are not
+  residually free. Read depth: partial. Preprint arXiv:1106.4602v1,
+  §3 (3.2), opening and end of Remark 3.1 including the braid folding
+  map, statement of Proposition 3.2, end of the nonresidual-freeness
+  proof and Remark 4.3. Cache arXiv:1106.4602, SHA-256
+  be9ab3e1f3c53a1476ba812c99f54dde0c3bc234a02e2e8a7b5a6133021d642f.
+  Credit the map from four strands to a free pair directly. Its
+  values on the fan are the ones in the C1583 projection. Their
+  example in Remark 4.3 concerns one Brunnian word.
+- T. S. Tazhetdinov, The structure of subnormal subgroups of
+  symplectic groups over local rings, DOI 10.1007/s11202-006-0066-x.
+  Read depth: abstract/metadata only, English abstract of the
+  Russian paper on MathNet, https://www.mathnet.ru/eng/smj885 via
+  its indexed archive page. The subnormal classification described
+  there assumes invertible 2. It cannot be directly invoked over
+  the dyadic quotients. No verdict on the full paper.
+
+* Check of the discrete input
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-0881c8ba9d16
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+M65 §10 identifies the normal closure of \(I+me_{12}\) in the
+full symplectic group of genus >1 with the principal group of
+level m. In form (2.1) this matrix is a power of a first basis
+transvection up to inversion. The symplectic group is transitive
+on primitive vectors by choosing a partner pairing to one and
+splitting off their plane. Thus the normal generators are exactly
+the stated primitive transvection powers. This verifies the
+ordinary input of B Theorem 5.2(1), with [[file:parabolic.org][the parabolic argument]]
+giving (2) without a loss at two. The separate use of B Theorem 3.3
+is a direct citation to its statement. M65 concerns conjugation
+by the full symplectic group. Our graph problem restricts conjugation
+to its level-two subgroup.
+
+* Forward and keyword sets
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-0880128f64f6
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+For both L identifiers used the three GET templates of [[file:audit.org][the B audit]],
+substituting D=10.5281/zenodo.25124245 and D=10.5281/zenodo.25124246.
+Both resolved in OpenAlex to W7250731391 with the correct title,
+cited_by_count 0 and meta.count 0 for the citing list. Crossref
+returned HTTP 404 on both. Semantic Scholar reported paper ID not
+found for each. Those are indexing gaps, not zeros. No priority
+inference from citation counts. Metadata lookup for M65 used
+https://api.crossref.org/works?query.title=Zur%20Theorie%20der%20Siegelschen%20Modulgruppe&query.author=Mennicke&rows=2
+(two titles checked for author, title and pages) and the OpenAlex
+DOI template with 10.1007/BF01360285. The antecedent was found
+through B's cited §10. MathSciNet NOT COVERED (authentication).
+Scholar not covered. No claim of closure for normal subgroups over rings.
+
+Web search 2026-12-14. Entries with URL, then hits, duplicates
+retained. Case-insensitive match on title, URL and returned excerpt.
+B5 was explicitly empty. Discovery only, with promoted reads above.
+
+#+begin_example
+Mennicke|Tazhetdinov|strand.deletion|four.strand|Brunnian|level (16|sixteen)|1106\.4602
+#+end_example
+
+- B1 (23, 15) Mennicke Zur Theorie der Siegelschen Modulgruppe 1965 Satz symplectic principal congruence generated powers transvections PDF
+- B2 (18, 16) "Mennicke" "transvections" symplectic integral congruence subgroup powers level proof 2024 2025 elementary arxiv
+- B3 (28, 2) symplectic group subgroup normalized by congruence subgroup form ideal relative transvection normal closure subnormal subgroups dyadic exact bounds symplectic rings
+- B4 (4, 1) "normal closure" symplectic integral group level 2 transvection "level 16" graph rank congruence transvections subgroup normalizer
+- B5 (0, 0) site:arxiv.org "Mennicke" "symplectic" "powers" congruence subgroup transvections Mennicke theorem level generators braid
+- B6 (18, 14) "Mennicke" "symplectic transvections" principal congruence subgroup Sp normal generation powers in Sp(2g,Z) congruence
+- B7 (18, 4) "subnormal" "symplectic" normalized by congruence subgroups 2 not invertible form rings sandwich relative subgroups Bak Vavilov
+- B8 (18, 18) "Brunnian" "B4" symplectic representation P4 lower central series SL2 four strands deletion Burau representation -1 infinite index Lupini
+- B9 (8, 0) "strand-deletion" "Lupini" symplectic four strands braid Burau level-four open problem pure braids level 16
+- B10 (21, 20) "Brunnian" four strand pure braid group free group quotient projective congruence level two lower central series four punctured sphere PSL2
+- B11 (7, 2) site:arxiv.org "pure braid groups are not residually free" Cohen Falk Randell P4 F2
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275ff-68be-72f3-962b-087fa6e36a5a
+:ADDED: [2026-12-14 Mon 12:20]
+:END:
+
+- Resolved by pj. The earlier theorem identifies the first nonzero
+  layer. The reverse inclusion and actual index are different questions.
+  The two-deletion witness is the same mechanism in both proofs.
+- Resolved by tt. The rank-one free quotient gives the opposite index
+  behaviour without contradicting the higher-rank proof.
+- Open. Full classification checks and the comparison with results
+  under other names belong to C1583 and C1584. No new public wording
+  follows from this audit.

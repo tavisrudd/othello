@@ -51,3 +51,5 @@ Private proof and priority check in =notes/C1584/=. Start with the [[file:../C15
 :END:
 
 Determine the exact image for two deletions and the least contained principal level. Distinguish Lupini’s opposite containment in [[file:../C1578/audit.org][the comparison]]. Test what can be recovered for more deletions. See [[file:../C1583/index.org][four strands]].
+
+[[file:layers.org][All layers, exact index and least contained level]] · [[file:../C1578/audit.org][comparison B4–B6]].

@@ -50,5 +50,5 @@ Private proof and comparison in =notes/C1578/=. Test both parities and distingui
 Answer the corrected question, check sharpness for two points and test whether a single statement recovers the known one-point case. Route correspondence to [[file:../C1579/index.org][C1579]].
 
 [[file:2026-12-14-graph.org][Graph theorem and proof]] · [[file:audit.org][sources and ledger]].
-Directed review passed conditional on the stated inputs. Check the
-normal-closure literature before making any priority claim.
+[[file:extraction.org][Bounded extraction]] · [[file:braid-followup.org][Lupini comparison]] · [[file:parabolic.org][generation input]].
+Continue with [[file:../C1583/index.org][C1583 · four strands]] and [[file:../C1584/index.org][C1584 · exact indices]].
