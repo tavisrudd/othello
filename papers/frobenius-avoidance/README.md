@@ -14,18 +14,20 @@ any finite set. Arbitrary simultaneous exclusions of eigenvalues and
 ratios are possible exactly when twice the prime-to-$p$ part of
 $n$ divides $q^2-1$, where $q$ is the residue cardinality of
 the ground field. For a given ratio set, the obstruction comes from
-one cycle of Frobenius on the constituents over wild inertia.
+one Frobenius cycle on the blocks obtained by decomposing each
+inertia constituent over wild inertia.
 We realize the permitted cycle lengths by induction and vary the
 products around paired cycles by changing the Frobenius lift.
-For a single forbidden ratio, two irreducible summands always suffice
+For a single forbidden ratio, at most two irreducible summands suffice
 on a common lift, and sometimes both are necessary.
 
 ## Why simultaneous exclusions matter
 
 Take dimension ten, residue cardinality three and coefficient prime
-seven. One can exclude −1 as a ratio. One can also exclude a primitive
-fifth root. Requiring both exclusions can force failure for every
-irreducible choice. The difference is visible in a single Frobenius
+seven. Forbid as eigenvalues all roots of $X^{2j}=1$ for $1\le j\le10$.
+One can exclude −1 as a ratio. One can also exclude a primitive
+fifth root. Requiring both exclusions rules out every irreducible
+choice. The difference is visible in a single Frobenius
 cycle, whose roots have ratios that survive changing its scalar.
 
 The [obstruction](obstruction.tex) applies to either conjugate sign.

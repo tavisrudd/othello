@@ -40,10 +40,11 @@ any finite set. Arbitrary simultaneous exclusions of eigenvalues and
 ratios are possible exactly when twice the prime-to-\(p\) part of
 \(n\) divides \(q^2-1\), where \(q\) is the residue cardinality of
 the ground field. For a given ratio set, the obstruction comes from
-one cycle of Frobenius on the constituents over wild inertia.
+one Frobenius cycle on the blocks obtained by decomposing each
+inertia constituent over wild inertia.
 We realize the permitted cycle lengths by induction and vary the
 products around paired cycles by changing the Frobenius lift.
-For a single forbidden ratio, two irreducible summands always suffice
+For a single forbidden ratio, at most two irreducible summands suffice
 on a common lift, and sometimes both are necessary.
 \end{abstract}
 
@@ -148,6 +149,13 @@ obstructs every choice. Equality \(H_f=1\) requires and suffices
 that \(f=1\), \(t=0\) and \(m\mid q^2-1\).
 \end{proof}
 
+Consider dimension ten with \(q=3\), \(\ell=7\) and \(B=B_*\).
+Here \(H_1=2\) and \(H_5=5\). The construction for \(f=5\)
+can avoid \(-1\) but forces all nonidentity fifth roots as ratios.
+The construction for \(f=1\) can avoid those roots but forces \(-1\).
+Thus we can forbid either \(-1\) or a primitive fifth root,
+but cannot forbid both.
+
 \paragraph{Relation to earlier work.}
 Peng asks immediately before Lemma~A.1.3 of~\cite{Peng} for
 a supercuspidal representation satisfying the entry exclusions
@@ -159,14 +167,7 @@ Corollary~\ref{cor:peng} gives the supercuspidal answer.
 For \(n=2r\) with \(r\) odd and \(\ell\nmid 2pr\), restriction
 of the construction in~\cite[Lemma~A.2.2]{Peng} already suffices
 whenever \(C\) misses \(R_\ell(r)\), as we show in
-Section~\ref{sec:application}.
-
-Consider dimension ten with \(q=3\), \(\ell=7\) and \(B=B_*\).
-Here \(H_1=2\) and \(H_5=5\). The restriction just described avoids
-\(-1\) but forces all nonidentity fifth roots as ratios.
-The other choice avoids those roots but forces \(-1\).
-Thus we can forbid either \(-1\) or a primitive fifth root,
-but cannot forbid both.
+Section~\ref{sec:application}. This includes \(f=5\) in the example.
 
 Bushnell and Henniart~\cite[\S\S1.4, 6.3]{BH} describe Weil representations
 by induction from a tame parameter field. On the representation
