@@ -1,0 +1,88 @@
+\subsection{The first three changes of image}
+On five strands Theorem~\ref{thm:deletion-image} gives index
+exponents \(34\) and \(39\) for four and five deletions.
+The five characters from
+Corollary~\ref{cor:one-more-deletion} can be read off explicitly.
+With the fan tensor \(B=(g-I)/8\), on \(N_{5,4}\) take
+\[
+ B_{12},\quad B_{13},\quad B_{11}/4,\quad B_{22}/4,\quad B_{33}/4
+ \pmod2 .
+\]
+These are additive since the normalized tensors add modulo eight.
+When the first two vanish the third inside pair is even by parity,
+and \(\Lambda(B)\equiv2B_{13}\equiv0\bmod4\).
+The last three tests now say exactly that the inside diagonals of
+\(B/2\) vanish modulo four. The fourth diagonal already satisfies
+this condition. Hence the common kernel is \(N_{5,5}\), and the
+index proves independence.
+
+Why does the elementary abelian rule start at \(k=4\)? Write
+\(C_b\) for a cyclic group of order \(b\) and put \(P=\binom r2\).
+The earlier quotients still have elements of order eight.
+
+\begin{corollary}\label{cor:early-quotients}
+For \(n\ge5\) put \(A_k=N_{n,k}/N_{n,k+1}\).
+The group \(A_1\) has generators \(X_2,\dots,X_r\) with defining
+relations that their eighth powers are trivial and their pair
+commutators are central of order dividing two. Moreover
+\[
+ A_2\simeq C_8\times C_4^{\,r-2}\times C_2^{\,\binom{r-2}2},
+ \qquad
+ A_3\simeq C_8\times C_2^{\,P-1}.
+\]
+\end{corollary}
+\begin{proof}
+For \(A_1\), \(X_1\) disappears and \(G_4\) lies in \(N_{n,2}\).
+The pair commutators have alternating leading tensors in depth two.
+Their squares and their commutators with the generators have
+alternating tensors in depth three, hence belong to \(N_{n,2}\).
+The relations give at most \(8^{r-1}2^{\binom{r-1}2}\) words after
+collection. This equals the index by Theorem~\ref{thm:deletion-image}
+and the one-point formula.
+
+For \(s=1,2\) consider \(A_{s+1}\).
+The first layer of \(N_{n,s+1}\) is cyclic, so it is generated
+modulo \(N_{n,s+1}\cap G_{s+1}\) by one element.
+For \(s=1\) this generator is \(X_1\).
+Its commutator with an element of \(N_{n,2}\cap G_2\) starts at
+depth four, since \(Q_1\) commutes modulo two with \(Q_1,E_{1j}\).
+The outside diagonals vanish modulo \(32\). Indeed, conjugating
+\(X_1\) by the element in \(G_2\) gives \(T_{v_1+4z}^2\), and
+multiplying by \(X_1^{-1}\) changes only column one.
+Commutators within \(G_2\) have alternating tensors at depth four,
+since the bracket of symmetric tensors has zero diagonal modulo two.
+Thus both kinds of commutator belong to \(N_{n,3}\) by the entry test.
+For \(s=2\), commutators with \(N_{n,3}\cap G_3\) have alternating
+tensors at depth five, hence lie in \(N_{n,4}\).
+Both quotients are therefore abelian.
+
+For \(g\in N_{n,2}\) put \(B=(g-I)/2\). The map
+\[
+ g\longmapsto (B_{11}\bmod4,\ (B_{1j}/2\bmod2)_{3\le j\le r})
+\]
+is a homomorphism onto \(C_4\times C_2^{r-2}\).
+Indeed \(B\circ C\) is even for any two such tensors since
+\(Q_1^2=0\), and \(X_1\) and the lifts of \(E_{1j}\)
+in depth two give surjectivity.
+Its kernel consists exactly of \(g\) with \(g^2\in N_{n,3}\).
+To see this, the tensor of the square at depth two is \(B+B^2\)
+with composition understood. An odd \(B_{11}\) already fails the
+leading test. Otherwise \(B\) is even, so \(B^2\) vanishes modulo
+four and its diagonal vanishes modulo eight, since \(B/2\) is
+symmetric modulo two. The inside test now requires
+\(B_{11}=0\bmod4\), and \eqref{eq:edge} gives precisely the other
+conditions.
+
+For \(g\in N_{n,3}\) instead take \(B=(g-I)/4\).
+The map \(\Lambda(B)\bmod4\) is additive and onto by the leading
+pair \(E_{12}\). Again its kernel consists of elements whose squares
+lie in the next image. The tensor at depth three is \(B+2B^2\).
+If \(B\) has odd leading pair, parity fails. Otherwise \(B\) is
+even, the quadratic correction vanishes modulo eight and the
+diagonal and support tests follow from those for \(N_{n,3}\).
+The remaining equation is \(\Lambda(B)=2B_{13}=0\bmod4\).
+
+Thus the subgroups of squares are \(C_4\times C_2^{r-2}\) and
+\(C_4\), respectively. Both quotients have order \(2^{P+2}\) by
+Theorem~\ref{thm:deletion-image}, giving the stated decompositions.
+\end{proof}
