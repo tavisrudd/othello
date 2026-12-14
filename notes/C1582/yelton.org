@@ -7,19 +7,12 @@
 :ADDED: [2026-12-14 Mon 12:04]
 :END:
 
-Minor notation only. Unsent. [[file:../C1573/audit.org][S8]] records the read and SHA.
-In arXiv:1703.10917v5, p. 2, the first assertion of Theorem 1.2(a)
-uses \(G_\ell\subset\mathrm{GSp}(T_2(J))\) while varying ℓ.
-The next assertion specializes to two. Compare Theorem 1.1(a)
-and Theorem 4.1(a), which use \(T_\ell(J)\) for the general prime.
-Verified against a second layout-preserving extraction. No effect
-on the group argument in §3.
-
-Journal DOI 10.1002/mana.201800244, read depth: abstract/metadata only.
-Wiley landing page by DOI, no matching theorem text available. Publisher
-PDF HTTP 403. Do not infer that the same slip remains in print.
-Only worth mentioning alongside the [[file:../C1573/paths.org][weighted-path comparison]]
-if Tavis chooses to discuss it.
+Minor notation typo only; zero mathematical impact. Unsent. [[file:../C1573/audit.org][S8]] records the prior read and SHA.
+- *Preprint checked (=partial=):* Jeffrey Yelton, /Boundedness results for 2-adic Galois images associated to hyperelliptic Jacobians/, =arXiv:1703.10917v5= (updated 2021-10-21; confirmed latest arXiv version via arXiv API on 2026-12-14). Cache key =arXiv:1703.10917=, SHA-256 =2d0b44452dbcb7064dd1dc0e979454a146b5cd62e65fdf20b9e7a487812b988e=.
+  - On p. 2, the first sentence of Theorem 1.2(a) prints \(G_\ell\subset\mathrm{GSp}(T_2(J))\) while quantifying over all primes \(\ell\) different from the residue characteristics of \(\mathfrak{p}\) and \(\mathfrak{p}'\). The next sentence specializes to \(\ell=2\). Compare Theorem 1.1(a) (p. 2) and Theorem 4.1(a) (p. 11), which both use \(T_\ell(J)\) for the general prime \(\ell\). (The opening sentence of Theorem 4.1 and its proof line "c_i \in T_2(J)" have similar harmless \(\ell\)/2 slips.)
+  - Verified against layout-preserving extraction; no effect on the group argument in §3–§4.
+- *Published version check (=abstract/metadata only=):* *Math. Nachr.* *294*, No. 8 (Aug. 2021), 1629–1643, DOI =10.1002/mana.201800244=, =Zbl 1521.14058=, OpenAlex =W2604582342=. Wiley PDF returns HTTP 403 and no other OA publisher copy exists (OpenAlex green OA points solely to =arXiv:1703.10917=). However, Yelton's own =arXiv:1703.10917v5= comment (posted 2021-10-21, two months after publication) explicitly states: *"Only a few typos have been corrected in this update, which is the exact version of the paper that has now been published in Mathematische Nachrichten."* Thus the slip very likely appears in print as well, though the Wiley typeset PDF itself was not directly inspected.
+- *Recommendation:* Not worth a standalone email; only worth mentioning as a one-line postscript alongside the [[file:../C1573/paths.org][weighted-path comparison]] if Tavis writes to Yelton (see [[file:../C1579/index.org][C1579]]).
 
 * Optional line for Tavis
 :PROPERTIES:
@@ -28,5 +21,5 @@ if Tavis chooses to discuss it.
 :END:
 
 In the first sentence of Theorem 1.2(a) of arXiv:1703.10917v5, am I
-right that the ambient group should use \(T_\ell(J)\), as it does in
-Theorem 4.1(a)? I have not seen the journal version.
+right that the ambient group should use \(T_\ell(J)\), as in
+Theorem 1.1(a) and Theorem 4.1(a)? (I have not checked the Wiley typeset PDF.)

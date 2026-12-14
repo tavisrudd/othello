@@ -2,13 +2,21 @@
 :PROPERTIES:
 :CARD_ID:  C1582
 :LANE:     priority
-:TODO_STATE: TODO
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   C1573 pj follow-up on the transvection criterion. Tavis asked to card author follow-ups on mistakes. Verify the published text before flagging a preprint typo.
 :CREATED_BY: gpt-6.3-astra-high
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a275ef-935c-760f-a8a8-1556c261cfcd
 :ADDED: [2026-12-14 Mon 12:02]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 15:44]
+  Note: Checking arXiv:1703.10917 latest version, full theorem text, zbMATH/OA metadata, and any OA published copy of 10.1002/mana.201800244.
+  User: tavis
+- Card state STARTED → WAITING [2026-12-14 Mon 15:45]
+  Note: Confirmed arXiv:1703.10917v5 (2021-10-21) is latest and author-attested to match Math. Nachr. 294(8):1629-1643 (2021); Wiley PDF HTTP 403, no other OA copy. Minor T_2 vs T_l typo in Thm 1.2(a) with zero mathematical impact. Waiting on Tavis.
+  User: tavis
 :END:
 #+title: C1582 — Check the Tate-module subscript in Yelton Theorem 1.2(a)
 #+date: 2026-12-14
@@ -30,10 +38,18 @@ Check the Tate-module subscript in Yelton Theorem 1.2(a)
 
 Private correspondence note in =notes/C1582/=. Tavis owns sending.
 
-* TODO Check the Tate-module subscript in Yelton Theorem 1.2(a)
+* WAITING Check the Tate-module subscript in Yelton Theorem 1.2(a)
 :PROPERTIES:
 :ID: org:01a275ef-935c-760f-a8a8-155335fe4430
 :ADDED: [2026-12-14 Mon 12:02]
 :END:
 
-Check the [[file:yelton.org][preprint and published versions]] before any contact. See [[file:../C1579/index.org][author follow-up]].
+Agent verification complete (2026-12-14, see [[file:yelton.org][yelton.org]]):
+- Confirmed =arXiv:1703.10917v5= (2021-10-21) is the latest version; Yelton's own
+  post-publication arXiv comment states it is the exact version published in
+  *Math. Nachr.* *294* (8), 2021, 1629–1643 (=10.1002/mana.201800244=,
+  =Zbl 1521.14058=). Wiley PDF returns HTTP 403 and no other OA publisher copy exists.
+- Confirmed Theorem 1.2(a) prints \(G_\ell \subset \mathrm{GSp}(T_2(J))\) vs.
+  \(T_\ell(J)\) in Theorems 1.1(a) and 4.1(a) — purely a minor typo with zero
+  mathematical impact.
+- Waiting on Tavis: optional postscript if contacting Yelton under [[file:../C1579/index.org][C1579]], or close without sending.
