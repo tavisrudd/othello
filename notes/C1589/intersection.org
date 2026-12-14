@@ -1,0 +1,166 @@
+#+title: The obstruction to adding a strand is a marked graph
+#+date: 2026-12-14
+
+* Intrinsic form
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f12da085a4c
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Use [[file:selection.org][the fan test and strand covectors]] and let \(n\ge5\). Define
+\[
+ I_j=\bigcap_{|S|=j}N_S,\qquad
+ N_S=\rho\left(\bigcap_{i\in S}\ker d_i\right).
+\]
+Thus \(I_j\) allows the representative braid to depend on S. Within
+a given S one representative has to work for every strand in S.
+
+For \(2\le j\le n-2\),
+\[
+ I_j=\{g\in G_{j+1}:(g-I)/2^{j+1}\text{ is alternating modulo two}\}.
+\]
+Indeed fix a pivot and apply the entry test for all S containing it.
+First omit each other label in turn. Its row vanishes modulo two.
+Although the integral fans vary, their reductions after relabelling
+are the same. Thus the normalized tensor is even intrinsically.
+Its entries are now independent modulo four of the dual lifts.
+Given any two other labels we can omit them both. This forces every
+entry of \((g-I)/2^{j-1}\) to vanish modulo four. The outside
+diagonal test then forces every diagonal to vanish modulo eight,
+including j=2 since twice any mixed entry is now zero modulo eight.
+Conversely congruence and alternation hold in every transported
+basis. They make each of the four entry tests automatic, including
+the exceptional equations for \(s=1,2,3\).
+
+* The simultaneous obstruction
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f11cd6fcbc5
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Take \(3\le k\le n-2\). Let \(\mathcal M_n\) consist of simple graphs
+J on the n labelled vertices with every degree even, together with
+a subset D of marked vertices satisfying
+\[
+                     |D|\equiv |E(J)|\pmod2.
+\]
+Use symmetric difference on both components. Then there is an
+isomorphism of binary permutation-equivariant vector spaces
+\[
+                  I_{k-1}/I_k\ \simeq\ \mathcal M_n .
+\]
+For g in the numerator, the k-sets S for which \(g\in N_S\)
+are the size-k vertex covers of J containing D, with one exception.
+At \(k=4\) impose one additional global test, namely that J have
+even edge count. In particular there is a distinct coset for every admissible marked
+graph. Feasible families at fixed k may still agree for different
+graphs.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f10ddba2a75
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Write \(g=I+2^k A\). Then A is alternating modulo two and symmetric
+modulo four. Use the n strand covectors \(f_i\) from the graph test.
+Take
+\[
+ J_{ij}=A(f_i,f_j)\bmod2\quad(i\ne j),\qquad
+ d_i=A(f_i,f_i)/2\bmod2,\quad D=\{i:d_i=1\}.
+\]
+Changing a lift by twice a covector affects the diagonal by a
+multiple of four, so the data commute with relabelling by any braid.
+The action of pure braids on the data is trivial. The formulas are
+additive under multiplication since the product correction in A
+is divisible by \(2^k\).
+
+The sum of the covectors is zero modulo two, giving the degree rule.
+Evaluate A on that sum twice. It gives zero modulo four, so after
+division by two the sum of marks equals the parity of the edges.
+Conversely fix a pivot p. For nonpivot labels prescribe in the fan
+\[
+ A\equiv\sum_{ij\in E(J),\ i,j\ne p} E_{ij}
+          +2\sum_{i\in D,\ i\ne p}Q_i\pmod4.
+\]
+Lift by the integral transvection construction at depth k. The
+nonpivot entries give the required data. The degree rule supplies
+all edges at p and the parity rule supplies its mark.
+Vanishing of the data is precisely A even with \(A/2\) alternating
+modulo two. This characterizes \(I_k\) by the previous calculation.
+Finally \(B=2A\) in the k-set test. It forces D, and requires every
+edge between unmarked vertices to meet the selection. Edges already
+meeting D impose no further condition. For \(k=3\) the two-letter tie is automatic since
+B is even with diagonals divisible by four. For \(k=4\),
+\(\Lambda(B)=2B_{13}\bmod4\) says exactly that the nonpivot edge
+count is even. The pivot degree is even. This gives the stated
+exception.
+
+** Consequences
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f0f7c1e6883
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+The binary dimension is \(\binom{n-1}{2}+n-1=\binom n2\). Thus
+the obstruction has the dimension of a whole ambient congruence
+layer, even though its two types of data come from different bits.
+For k other than four and a fixed k-set S the additionally imposed conditions read only
+the marks and internal edges of its complement. They are independent.
+Choose p in S in the prescription above, so each such bit is free.
+Writing \(q=n-k\), one gets
+\[
+                 [I_{k-1}:I_{k-1}\cap N_S]=2^{\binom{q+1}{2}}.
+\]
+More generally if a collection of k-sets shares a pivot, use that
+pivot. The binary codimension is the number of distinct singletons
+and unordered pairs omitted together by at least one test. In
+particular multiple tests need not impose independent conditions.
+
+The [[file:selection.org][counting reduction]] lies in the unmarked part. It shows why
+knowledge of every smaller intersection does not suffice to tell
+whether even one more strand can be accommodated at the next size.
+The marked graph gives all answers at once with quadratic storage.
+
+** Any family of selections, without a common pivot
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f0e7d5c5dcd
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Let \(\mathcal S\) be a nonempty family of k-sets. Put
+\(W=\bigcap_{S\in\mathcal S}S,\ w=|W|\).
+Let P be the graph of pairs meeting *every* member of the family.
+Write \(b=|E(P)|-n+c(P)\), counting isolated vertices among the
+components. Put \(\eta=1\) if P has an odd cycle, zero otherwise.
+
+The dimension over the binary field of
+\[
+ \left(I_{k-1}\cap\bigcap_{S\in\mathcal S}N_S\right)/I_k
+\]
+is
+\[
+ \begin{cases}
+ b+w-[w>0\text{ or }\eta=1] & k\ne4,\\
+ b+w-[w>0]-\eta & k=4.
+ \end{cases}
+\]
+Indeed the allowed J are precisely the binary cycle space of P
+before parity, since every vertex has even degree. Its dimension
+is b by choosing the edges off a spanning forest freely and solving
+on the forest from the leaves. Marks must lie in W. For \(k\ne4\)
+the equality of the edge and mark parities costs one dimension if
+either functional is nonzero. On the cycle space parity is nonzero
+exactly when an odd cycle exists. For \(k=4\) the two parities must
+vanish separately. In particular a single four-set costs one extra
+bit beyond the usual omitted singletons and pairs since P contains
+a triangle. This calculation concerns the indicated intersection
+inside \(I_{k-1}\), with no claim about removing that hypothesis.
+
+* Checks and boundaries
+:PROPERTIES:
+:ID: org:01a27640-ae87-710b-a2e3-6f0d38245a19
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Sol independently verified both constructions in [[file:selection.org][the selection proof]],
+including the minimum-cover bound for the counting reduction. Astra
+checked that proof and the simultaneous quotient and pointed out the
+extension to k=3,4. The family dimension calculation follows here
+from the quotient and has not received a separate referee reading.
+All checks are internal. The source comparison for the new claims
+and editorial disposition remain open.

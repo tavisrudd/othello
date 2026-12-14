@@ -220,6 +220,9 @@ braid equivalence is involved.
 :ID: org:01a2763f-13b7-7442-868b-43ad24352797
 :ADDED: [2026-12-14 Mon 13:29]
 :END:
+- The [[file:intersection.org][simultaneous obstruction]] identifies an entire quotient as a
+  marked graph. A common pivot is unnecessary even for computing
+  the index for a family of tests inside the previous intersection.
 - The parity in the ordered fan for \(k\ge5\) is the omitted
   strand's diagonal. This removes the distinguished pivot completely.
 - The apparent restriction to even-degree, even-size graphs in the

@@ -9,7 +9,7 @@
 :END:
 
 While quota is limited, verify the strongest extensions before drafting more.
-The publication decision for [[file:../C1584/manuscript.org][strand-deletion-images]] stays with Tavis.
+Before the [[file:../C1584/manuscript.org][strand-deletion-images]] release decision, check [[file:../C1589/index.org][C1589 · marked graphs and selection hardness]] for priority and placement.
 
 1. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
 2. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.

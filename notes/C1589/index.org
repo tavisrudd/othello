@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1589
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 13:26]
   Note: Derive and stress-test the all-subsets interpretation of the three-bit criterion.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → NEXT [2026-12-14 Mon 13:31]
+  Note: Selection and counting proofs checked internally. Next compare prior work and settle placement before changing the reviewed manuscript.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -26,7 +30,7 @@
 :ADDED: [2026-12-14 Mon 13:26]
 :END:
 
-[[file:../C1584/manuscript.org][Reviewed strand-deletion-images]] · [[file:selection.org][all-set test and reductions]].
+[[file:../C1584/manuscript.org][Reviewed strand-deletion-images]] · [[file:intersection.org][marked graph quotient and family index]] · [[file:selection.org][all-set test and reductions]].
 
 * Scope and gate
 :PROPERTIES:
@@ -36,7 +40,7 @@
 
 Private proof under =notes/C1589/=. Use the full lattice test at 34cc9572f. Keep the reviewed draft unchanged until the scope decision.
 
-* STARTED strand-deletion-images — recognize all feasible strand sets and test selection complexity
+* DONE strand-deletion-images — recognize all feasible strand sets and test selection complexity
 :PROPERTIES:
 :ID: org:01a2763b-dbec-752c-afcc-7537a132b64a
 :ADDED: [2026-12-14 Mon 13:26]
@@ -45,8 +49,21 @@ Private proof under =notes/C1589/=. Use the full lattice test at 34cc9572f. Keep
 - State "STARTED"       from "TODO" [2026-12-14 Mon 13:28] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 13:31] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Prove the graph rule, its converse, and the binary-matrix selection and
 counting results with explicit input sizes. Verify both adjacent sizes.
 Separate the proof from the literature and publication decisions.
+
+* TODO Check priority and decide placement
+:PROPERTIES:
+:ID: org:01a27640-d0b0-7042-9e1b-55b5697741a4
+:ADDED: [2026-12-14 Mon 13:31]
+:END:
+Compare the exact marked graph quotient, family-index formula and
+complexity of selecting a subset with the closest predecessors.
+Check the last family count independently. Recommend a compact
+addition to =strand-deletion-images= if the comparison holds.

@@ -66,3 +66,5 @@ Determine the exact image for two deletions and the least contained principal le
 [[file:opening.org][Opening of strand-deletion-images]] · [[file:decision.org][Approved brief and review gates]] · [[file:cold-referee.org][cold report]] · [[file:replay.org][finite replay]].
 
 [[file:../C1584/manuscript.org][Assembled strand-deletion-images and review disposition]] · [[file:../C1584/sources.org][proof citations]].
+
+[[file:../C1589/index.org][C1589 · choosing strands and simultaneous obstructions]] is a private extension.
