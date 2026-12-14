@@ -37,6 +37,12 @@ different dependencies.
    does not settle the imported comparison and classification
    statements by itself.
 
+The [[file:integrated-directed.md][integrated directed read]] examined steps 3–6 under the
+stated inputs. See [[file:edge-to-reciprocity.org][the disposition]] for the limits. The
+[[file:pullback.org][alternative via a finite diagram]] defines the class directly
+on the two varieties. Its de Rham comparison is a separate
+question. No use of this alternative is required in steps 3–6.
+
 * Reference map
 :PROPERTIES:
 :ID: org:01a27567-e6a1-74f7-ab78-1df36db032e1

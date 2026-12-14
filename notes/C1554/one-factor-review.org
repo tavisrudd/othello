@@ -98,8 +98,9 @@ Shimura morphism. In total degree six the even localization
 has just the term \((1,5)\). Cup product and trace applied to
 the graph give the same identity over \(F\) as locally. The
 higher filtration pieces of the even target vanish by
-concentration. Retain the graph description for the
-[[file:open-complement.org][de Rham check]]. This construction makes no assertion that
+concentration. For the de Rham check compare the
+[[file:open-complement.org][graph argument]] and [[file:pullback.org][the finite diagram of pullbacks]].
+This construction makes no assertion that
 the fixed geometric class is a global algebraic cycle.
 
 ** Precision before and after specialization

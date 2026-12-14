@@ -213,9 +213,8 @@ theorem in a preprint does not certify its proof.
     transfer for *all* relevant definite odd primitive
     contributors if it uses residual vanishing.
 13. An exact eigenfunctional kills the unwanted rational
-    eigenspaces. Its restriction to the projected lattice is
-    integral by definition of that image. Equivalently check
-    global invariance over the fraction field and descend
+    eigenspaces. Check global invariance over the fraction
+    field and descend
     equality to the original integral functional by torsion
     freeness of the codomain. This proves that \(h_1\) can be
     omitted in the new estimate. There is no assumption that
@@ -241,7 +240,10 @@ theorem in a preprint does not certify its proof.
     No closure of de Rham representations under arbitrary
     extensions is assumed. At the moving prime retain the
     test on the two paired lines, the fixed cost \(c\) and
-    the local conditions at every other place.
+    the local conditions at every other place. A further
+    alternative is the [[file:pullback.org][arithmetic pullback and finite diagram]].
+    It requires the actual global odd class and the functorial
+    de Rham comparison on that diagram.
 
 * What to verify next
 :PROPERTIES:
@@ -249,11 +251,10 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Review the [[file:edge-to-reciprocity.org][arithmetic edge and local conditions]] as part of
-   the [[file:reading-order.org][reduced direct proof]]. The [[file:translated-row.org][translate test]] uses the
-   extension identified on the strict trait. The earlier
-   product proof and the fixed universal ring should not be
-   silently imported as assumptions.
+1. Match the definite period and actual local packet inputs
+   with the exact finite levels in [[file:reading-order.org][the shorter direct proof]].
+   The [[file:edge-to-reciprocity.org][integrated check]] granted these. Keep the reviewed
+   graph proof while the finite-diagram alternative is tested.
 2. Review the reduced list of classification and cohomology
    imports with the new sign convention. A specialist should
    see the [[file:one-factor-review.org][precise local questions]], the fixed-lift option and

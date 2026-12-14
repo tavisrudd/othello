@@ -146,26 +146,27 @@ defined over this field. The vertex data, hence their unique
 lift, are fixed. The trace pairing uses total twist six.
 
 Use the fixed-character statement of the packet comparison
-on the actual rank-seven level. Let \(e_1\) be the rational
-idempotent for the exact away character in the semisimple
-joint image on \(B_K\) and the character, and put
-\(B'=e_1 B\subset B_K\), where \(K=\operatorname{Frac}\mathcal O\).
-This is a free stable lattice in the exact character space. It
-need not be contained in \(B\). The map \(v:B\to B'\) is onto.
-Since \(\ell_K=\ell_K e_1\), the formula
-\(\ell'(e_1 b')=\ell(b')\) for \(b'\in B\) is well-defined
-and integral. It is invariant under local Galois at \(w\).
-The packet comparison gives the global idempotent
-\(e=7^{-1}\sum_{j=0}^6 h^j\) on \(B'\). Its image is trivial.
-On its complement the Frobenius roots reduce outside
-\(\mathbf F_{29}\), so \(\Phi-1\) is invertible. Consequently
-\(\ell'=\ell'e\), proving \(\ell=\ell'ev\) globally equivariant.
-The original odd denominator arose from mapping the image back
-inside \(B\). The scalar is already integral on the image.
+on the actual rank-seven level. Over \(K\) the functional
+kills every other exact character by semisimplicity and its
+eigenrelations. On the exact part the global idempotent
+\(e=7^{-1}\sum_{j=0}^6 h^j\) has trivial image as a Galois
+representation, by the [[file:packet-forcing.org][middle-line calculation]]. On its
+complement the Frobenius roots reduce outside
+\(\mathbf F_{29}\), so \(\Phi-1\) is invertible. Frobenius
+invariance kills this complement. Hence \(\ell_K\) is
+globally invariant. The original \(\ell\) already takes
+values in \(\mathcal O\), so the same equality holds
+integrally. This gives \(h_1=0\) without mapping a projected
+lattice back into \(B\).
 
 For a check independent of Frobenius descent of the incidence
 classes one can dispense with Frobenius invariance of the lift.
-Use the global functional \(\ell'ev\). The class
+For this alternative only, let \(v:B\to B'\) be projection
+onto the image lattice of the rational exact-character
+idempotent. Put \(\ell'(vb)=\ell(b)\), well-defined by
+the rational eigenrelations. The order-seven averaging
+operator preserves this image lattice. Use the global
+functional \(\ell'ev\). The class
 \(D(1\otimes v)y\) is Frobenius fixed. Put
 \(N=A\otimes(1-e)B'\). On \(N(-1)\) all roots miss one
 residually since the even roots with the tame twist reduce in
@@ -318,7 +319,7 @@ operation, as required for the local conditions.
 
 The structural check asked which precision losses survive after
 contracting the graph. The odd loss is absent because the
-functional descends to the projected lattice. The even loss
+functional is integral before proving global invariance. The even loss
 has a uniform bound. Under the stronger moving monodromy
 assumption, [[file:even-defect.org][a specialization kernel]] can sharpen that bound.
 Its vanishing in this geometry remains open.

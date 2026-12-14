@@ -66,10 +66,12 @@ Retain the even projection. No unprojected graph edge is used.
 Compute the same operation twice.
 
 1. The ordinary graph identity gives the even projection
-   of \(m_\eta^*\kappa_\eta\). It extends by \(m^*\kappa\)
-   with the even localization on the proper model. One may
-   localize the whole restriction diagram, without asking
-   a generic-fibre idempotent to act on the model. The
+   of \(m_\eta^*\kappa_\eta\). Pull back the actual fixed
+   integral lift on the odd model by the morphism of models.
+   Only then project \(m^*\kappa\) using the simultaneous
+   finite away image on the *even* restriction diagram.
+   There is no independent Hecke equivariance assumption
+   on \(m\) and no extension of a generic projector. The
    vertex values are zero on the circle and the pullback
    of the bullet class on the bullet.
 2. The doubly localized graph is in filtration one.
@@ -112,12 +114,10 @@ on the class. Once chosen it is one global map at every place.
 - Away from 29 and the fixed bad set, except at \(w\), the
   even lattice is unramified of weight \(-1\). This includes
   the other place over the rational prime \(p\), where the
-  even model has smooth proper reduction. Purity excludes
-  rational invariants of the representation and its dual
-  twist. Local duality and the Euler characteristic formula
-  give vanishing of rational \(H^1\). The integral inertia
-  image is therefore torsion in the free module \(A(-1)\),
-  hence zero. This applies to \(b_0\) even if no corresponding
+  even model has smooth proper reduction. The inertia
+  restriction lies in \(A(-1)^{\Phi=1}\), which vanishes
+  by purity and torsion-freeness. This applies to \(b_0\)
+  even if no corresponding
   assertion is available for the odd factor. Pushout preserves
   unramifiedness. Two unramified classes pair trivially.
 - At fixed bad places away from 29 the multiplied global
@@ -184,6 +184,31 @@ localization of valuation \(c\) leaves exponent at least
 \(m-a'-h_0-c>0\). Apply an additive character detecting this
 element and ordinary global reciprocity. All other summands
 vanish, a contradiction. The base field is CM.
+
+* Integrated review and disposition
+:PROPERTIES:
+:ID: org:01a27574-bbff-745d-9fbb-ff68d41eca81
+:ADDED: [2026-12-14 Mon 09:48]
+:END:
+
+The isolated Astra xhigh [[file:integrated-directed.md][directed read]] at =e5d949b45=
+passed the combined implication under its stipulated inputs.
+The reviewer checked the fixed lift, translation test, direct
+quotient and finite pushout together. I clarified the order
+of pullback and localization, shortened global invariance
+by working rationally on the original functional, and used
+purity directly on inertia at the other good places.
+
+This model check assumes the geometric and packet inputs,
+the incidence matrices, fixed period and deep-place data,
+the uniform denominator and the open comparison. It is
+separate from the [[file:uniform-traces.org][check of the denominator]]. It did not cover
+the subsequent [[file:pullback.org][finite-diagram alternative]]. The packet omitted
+prior review dispositions from the two technical inputs.
+
+SHA-256 of the packet manifest, prompt and original response.
+
+| [[file:integrated-directed.md][integrated-directed]] | =31fe695385c4cab250c4a3654e7df287b4893c718aae411d491b26fdec4879f6= | =b52c6dfc7581e6acad167c5424a4a99eedb54c2e5971efa323e4cdd49206d04a= | =ebb73e3a72feb749a3f70fab80bbf0a86f5a6f1c0b70a64fc4e19909c20d399b= |
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
