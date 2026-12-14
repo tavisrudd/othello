@@ -1,0 +1,192 @@
+#+title: C1592 · Distance-dependent transversal survival · focused literature comparison
+#+date: 2026-12-14
+
+* Release positioning
+:PROPERTIES:
+:ID: org:01a2767b-53d7-77f2-9ae8-3f4a61aedf3a
+:ADDED: [2026-12-14 Mon 14:35]
+:END:
+
+This is a bounded comparison of the theorem in [[file:distance.org][distance.org]].
+Read depth: 0 full-text reads, 8 partial primary-text reads. The exact
+commutator support argument and the two-term compression of a minimum
+logical string both have direct precedents. The distance theorem concerns
+the common time at which the uncorrected survival of even the best
+logical input is exponentially small, along every fixed-partition product
+path with projectively distinct exact logical endpoints. The compressed-word
+estimate is the point to distinguish from exact logical commutator proofs.
+This report supplies citation and scope checks without a priority verdict.
+
+For the proof, cite D1–D2 at the physical support and cleaning step, and D3
+at the minimum-weight Pauli path. In related work, D4 is the closest
+syndrome-conditioned comparison. D5–D6 offer quantitative exact endpoint
+comparisons. D7 gives examples where the path theorem can address a product
+implementation of an exact non-Clifford endpoint when the implemented
+partition and check bounds are uniform. D8 is an exact gate classification
+comparison if the introduction discusses stabilizer-to-CSS reduction.
+
+* Primary passage comparisons
+:PROPERTIES:
+:ID: org:01a2767b-53d7-77f2-9ae8-3f49f67c2c00
+:ADDED: [2026-12-14 Mon 14:35]
+:END:
+
+Each entry uses the shared cache's arXiv preprint PDF text extraction.
+The extraction versions and SHA-256 hashes identify the bytes consulted.
+Statements about the relationship to C1592 are the auditor's comparisons.
+
+- D1. Pastawski and Yoshida, [[https://arxiv.org/abs/1408.1720][arXiv:1408.1720]] v1.
+  Read depth partial, Lemma 5 and induction (extraction lines 1964–2005),
+  and Theorem 5 statement and tube argument as noted in
+  [[file:gates-audit.org][earlier gate comparison]]. Lemma 5 assumes a
+  dressed logical unitary, uses cleanable regions and nested physical
+  commutators, and bounds the logical Clifford hierarchy level. The
+  cleaner specialized to subspace stabilizer codes is the direct
+  precedent for the path proof's region elimination. The theorem's
+  macroscopic energy barrier is a hypothesis on certain geometric
+  Hamiltonians used to establish a restriction on exact endpoint gates.
+  C1592 instead derives a survival bottleneck from bounded-degree
+  checks and distance, and inserts the projector between letters of
+  words with non-code-preserving factors.
+  SHA-256 =6eba050d7f767067ff16d7f4b22e9868bb91c6dc49844b1fec935c6dc24052bb=.
+
+- D2. Jochym-O’Connor, Kubica and Yoder,
+  [[https://arxiv.org/abs/1710.07256][arXiv:1710.07256]] v1.
+  Read depth partial, Theorem 5 and proof around Eq. (22), extraction
+  lines 477–484 and 546–566. Equation (22) is exactly the support-intersection
+  step for products on a fixed partition; it holds whether or not the
+  factors preserve the code. Their recursion interprets commutators of
+  exact transversal logical operators and chooses representatives to
+  shrink supports by disjointness. C1592 instead colours the check
+  incidence graph, uses distance to clean the colour classes, and must
+  separately control the compressions of the intermediate factors.
+  SHA-256 =a4adba8c4e92f8369bbb67a3134add9ff3418d7f3bd0839d2ed2fbdf73002933=.
+
+- D3. Choi, Chong, Englund and Ding,
+  [[https://arxiv.org/abs/2303.17380][arXiv:2303.17380]] v1.
+  Read depth partial, §II Eqs. (3)–(5), extraction lines 111–171.
+  Their rotation on the \(d\) physical factors representing a logical Z
+  yields the two amplitudes \(\cos^d(\theta/2)I_L\) and
+  \(i^d\sin^d(\theta/2)Z_L\) after zero-syndrome projection and before
+  normalization. The odd-\(d\) normalization is suited to their
+  postselected state preparation. Credit the construction and amplitude
+  formula. The comparison in C1592 interprets an entire interpolation
+  as a path between exact endpoints, treats the best-input squared norm
+  for either parity, and uses a minimum nonscalar centralizer Pauli so
+  a proper stabilizer subproduct could be removed to contradict
+  minimality. The existence of such a benchmark supplies the other
+  direction in the exponential-order minimax comparison.
+  SHA-256 =10ffb27f15aa1cfd0d170aca9646d1abe2730c61ae623d2042fe21c02b2a5727=.
+
+- D4. Huang, Rozon, Dua, Gopalakrishnan and Gullans,
+  [[https://arxiv.org/abs/2510.01319][arXiv:2510.01319]] v2.
+  Read depth partial, introduction, Fig. 1 and Eq. (1), discussion of
+  Fig. 2(c) and the start of the adaptive protocol. For their chosen
+  coherent rotation of the odd-distance surface code, Eq. (1) is
+  \(\Pi_0 C_s U_\theta\Pi_0=\sqrt{p(s)}\Pi_0 e^{i\phi_s(\theta)\bar Z}\).
+  The trivial branch \(s=0\), with the identity correction, is the
+  same compression measured in C1592, specialized to this family.
+  The reported approximately 50% trivial-syndrome probability at
+  the sufficiently small target angle in Fig. 2(c) is a
+  branch-specific performance point. The robust-phase exponent is
+  about relative logical dephasing, and the adaptive protocol uses
+  syndrome measurement and decoder-assisted correction as resources.
+  The benchmark and the arbitrary path quantifier are separate questions.
+  SHA-256 =179e0303553d46dd87eac22adbe1129dadab9e0945c5d51a1d6a19e013db87aa=.
+
+- D5. Ehara and Haruna, [[https://arxiv.org/abs/2612.16341][arXiv:2612.16341]]
+  v1 (10 December 2026). Read depth partial, introduction, Theorem 1
+  statement, Corollary 1 and Theorem 3 with Eq. (13). Corollary 1
+  gives the necessary and sufficient finiteness criterion for logical
+  actions of exact transversal gates. Theorem 3 lower bounds the total
+  arc widths of an exact diagonal gate by \(d_{\rm diag}/2\) for even
+  diagonal distance and by \((d_{\rm diag}-1)/2+\|\delta\|\) for odd
+  diagonal distance, with logical phase difference \(\delta\).
+  This is quantitatively distance-dependent and applies to more general
+  codes in its model. Its quantity is a sum of endpoint rotation arc
+  widths. An endpoint angle bound supplies no intermediate compression
+  bound on an arbitrary product path.
+  SHA-256 =9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af=.
+
+- D6. Cedillo Vayson de Pradenne, Kannan, Putterman and Cotler,
+  [[https://arxiv.org/abs/2607.27342][arXiv:2607.27342]] v1.
+  Read depth partial, Theorems 1 and 3 and proof (S89)–(S91),
+  extraction lines 218–234, 256–286, 2172–2203, also in
+  [[file:gates-audit.org][earlier gate comparison]]. Genuine hierarchy
+  level imposes a lower bound on minimax stabilizer generator weight.
+  Their common-angle Pauli rotation estimate also relates an exact
+  endpoint's separation from scalars to its physical angle and
+  generator weight. The bounds concern exact gates and constrain
+  different parameters from the squared survival studied in C1592.
+  SHA-256 =a0efc1f91595a10ae6f7a8984ae3b35a0ddfafeded6eb76785d48c72fd74136c=.
+
+- D7. Li, Li and Liu,
+  [[https://arxiv.org/abs/2604.01874][arXiv:2604.01874]] v2.
+  Read depth partial, abstract and §1 main results including Theorem
+  1.1. They construct almost-good qLDPC and quantum locally testable
+  codes with exact transversal multi-controlled-Z actions. This is
+  endpoint existence compatible with the path obstruction. Apply the
+  fixed partition to the blocks in the gate and use bounded check
+  weight and incidence when invoking the path theorem.
+  SHA-256 =0f426a9e693c4303f0dfb9ee91d0c31bcb6f1533fc12c4d76d8599e2ece29c32=.
+
+- D8. Kuehnke and Eisert,
+  [[https://arxiv.org/abs/2612.16818][arXiv:2612.16818]] v1 (10 December
+  2026). Read depth partial, abstract, introduction, Theorem 6 and
+  outline pointing to Theorem 22 and Corollary 23. Their full-logical-action
+  hypothesis and diagonal-Clifford equivalence provide a CSS counterpart
+  preserving the exact transversal logical action and code distance or
+  improving it. The comparison is on exact groups and code parameters.
+  SHA-256 =12edb82bb536611e30ca8eddf9970dbbf435bde5e1ab98eab2844d147fb39bdc=.
+
+* Search trace and stop condition
+:PROPERTIES:
+:ID: org:01a2767b-53d7-77f2-9ae8-3f48d72f5987
+:ADDED: [2026-12-14 Mon 14:35]
+:END:
+
+OpenAI web search on 2026-12-14, short ranked responses; counts are
+distinct returned reference IDs within each query, including duplicate
+works at different URLs:
+
+#+begin_example
+17  quantum LDPC transversal logical gates continuous paths codespace leakage exponential code distance stabilizer projection
+21  2026 transversal gates quantum LDPC stabilizer codes path leakage codespace overlap continuous approximate
+ 9  "transversal" "codespace" "leakage barrier" stabilizer code
+15  "transversal" "postselection" "distance" logical rotations stabilizer "continuous" Huang analog quantum error detection
+21  transversal gates survival probability no-syndrome postselection logical rotations code distance Huang Choi 2026 stabilizer
+18  "Transversal" "codespace" "overlap" path barrier stabilizer quantum code quantum logical gates
+#+end_example
+
+Titles and snippets were screened for uncorrected overlap along product
+paths, a quantitative distance-dependent restriction on transversal
+gates, or a postselected rotation identity on a representative logical
+string. D4–D5 and D7–D8 were examined from the ranked hits, D3 via
+D4's reference [30], and D1–D2 and D6 from the earlier gate audit.
+The pass stopped after the six ranked queries, the indicated primary
+passages, and the single backward link. It used neither citation-graph
+closure nor an exhaustive title corpus. zbMATH Open, MathSciNet and
+Google Scholar were outside this pass. The ranked search is evidence
+about the displayed hits only. Sources outside the examined passages,
+including journal versions and later revisions, remain unverified.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2767b-53d7-77f2-9ae8-3f470dc1f0a0
+:ADDED: [2026-12-14 Mon 14:35]
+:END:
+
+- The familiar minimum-string mechanism accounts for the benchmark
+  construction. The defensible comparison is the arbitrary-path upper
+  bound paired with that benchmark. Exact parity behavior is an
+  operator-norm distinction and is relevant whenever the benchmark
+  is presented without fixing the logical input.
+- Exact endpoint restrictions and zero-syndrome protocol points can
+  coexist with exponential leakage somewhere along a path. At a
+  typical intermediate point there is no logical action to which the
+  exact cleanable-region theorem applies. The inserted projectors
+  are the mathematical gap that the distance proof must bridge.
+- Scope of the remaining evidence gap: the audit does not establish
+  priority. An exhaustive forward-citation investigation and
+  verification of subsequently revised sources remain outside release
+  wording derived from this report.
