@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1584
 :LANE:     cubic-threefolds
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1578 bounded extraction. Lupini settles noncontainment and finite index, leaving subgroup and exact index. The graph calculation gives an exact one-edge answer and constructive inner levels.
 :CREATED_BY: gpt-6.3-astra-high
@@ -12,6 +12,10 @@
 :END:
 :LOGBOOK:
 - Card state TODO → NEXT [2026-12-14 Mon 12:10]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 12:13]
+  Note: Use pj to recover the prior outer depth and compute the leading space and exact inverse image from commutators.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -35,10 +39,15 @@ Classify pure braid meridian graphs and sharp congruence levels after strand del
 
 Private proof and priority check in =notes/C1584/=. Start with the [[file:../C1578/2026-12-14-graph.org][graph calculation]] and [[file:../C1578/parabolic.org][even-strand reduction]].
 
-* TODO Classify pure braid meridian graphs and sharp congruence levels after strand deletion
+* STARTED Classify pure braid meridian graphs and sharp congruence levels after strand deletion
 :PROPERTIES:
 :ID: org:01a275f6-55f4-774d-8979-06fc449c93f0
 :ADDED: [2026-12-14 Mon 12:10]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 12:14] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Determine the exact image for two deletions and the least contained principal level. Distinguish Lupini’s opposite containment in [[file:../C1578/audit.org][the comparison]]. Test what can be recovered for more deletions. See [[file:../C1583/index.org][four strands]].

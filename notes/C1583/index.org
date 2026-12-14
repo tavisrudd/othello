@@ -47,3 +47,5 @@ Private proof in =notes/C1583/=. Work with the full four-strand lattice before p
 :END:
 
 Resolve the open index case in [[file:../C1578/audit.org][Lupini’s theorem discussion]]. Check the free group quotient for all k and isolate any remaining radical contribution. Link [[file:../C1584/index.org][higher rank]].
+
+[[file:rank-one.org][Projective images and index obstruction]] · [[file:radical.org][full integral images]].
