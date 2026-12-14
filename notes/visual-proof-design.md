@@ -17,6 +17,13 @@ at the figure. The pages together should explain why the argument works.
   Use examples to illuminate that argument. An interesting visual subset
   can have a separate, clearly labelled secondary guide. It never counts
   toward the main guide's coverage.
+- [ ] Give the intended reader a reason to care. In the private plan name
+  a question they could not settle before and what the result lets them
+  decide, rule out or recognize. Where the payoff needs the argument,
+  give it a short section at the end. Use a heading specific to the
+  result. A concrete example can show the stakes. Say which hypotheses
+  make the conclusion travel beyond that example and where it stops.
+  A mathematical consequence is enough when applications are speculative.
 - [ ] Pin the public source revision. Read the paper's private editorial brief.
   Write down the primary reader, their question, the one inference worth
   remembering and the strongest conclusion the guide may draw.
