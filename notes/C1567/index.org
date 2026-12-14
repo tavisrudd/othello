@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1567
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :CARD_PRIORITY: A
 :MODE:     CONTRACT
 :ORIGIN:   Tavis wants an in-place revision after C1554 verification, preserving the distinction between the Selmer basis and conditional analytic order.
@@ -20,6 +20,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state TODO → STARTED [2026-12-14 Mon 09:52]
   Note: Tavis requested export preparation now. C1554 completed the conditional argument audit. Verification of external inputs continues independently.
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 10:27]
+  Note: Local v0.8.0 and portfolio verified. See checklist.org and review.org. C1554 retains the external input audit.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -49,10 +53,15 @@ unconditional and state each unresolved analytic hypothesis.
 Verification can establish a conditional implication. It need
 not discharge every external hypothesis before revision.
 
-* TODO sym5-fano-selmer — integrate the verified shorter proof into the existing paper
+* DONE sym5-fano-selmer — integrate the verified shorter proof into the existing paper
 :PROPERTIES:
 :ID: org:01a27577-2a2a-70e2-8e64-b9f36bf8ea82
 :ADDED: [2026-12-14 Mon 09:51]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 10:27] \\
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Integrate one reviewed proof of reconstruction and the verified

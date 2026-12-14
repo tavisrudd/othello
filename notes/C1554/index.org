@@ -47,7 +47,7 @@ Check the three twists and derivative separately. Return a dependency
 map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
-For the private revision use [[file:reading-order.org][the proof order and evidence map]]
+For the [[file:../C1567/review.org][revised argument]] use [[file:reading-order.org][the proof order and evidence map]]
 and [[file:hypotheses.org][the remaining hypotheses]]. Next match the exact packet, level
 and period inputs granted in [[file:edge-to-reciprocity.org][the shorter reciprocity review]].
 Keep the [[file:one-factor-review.org][specialist questions]] and [[file:../C1562/review.org][released review]] separate.
