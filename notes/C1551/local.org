@@ -1,0 +1,336 @@
+#+title: Two identified block failures by local linear equations
+#+date: 2026-12-13
+
+Private hand proof for [[file:index.org][C1551]]. Use the supplied order or binary tree.
+The one-loss comparison is [[file:../C1514/frontier.org][the common-span search]] at d159267be,
+with the [[file:../C1514/coordinates.org][coordinate preparation]]. No priority or timing claim.
+
+* What crosses a cut
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0d4b3d48743
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+Let $V=\mathbb F_q^r$, $r>0$. Each of $m$ indexed offers supplies a
+known nonzero subspace $W$ of dimension at most $b$ for a nonnegative
+integer price. Choose a minimum-price family spanning $V$ before
+and after losing any one or two of its vulnerable offers. Safe
+offers can be purchased but never lost. Losses are identified.
+Equal offers at different indices are separate purchases.
+
+For a cut between two parts of the input let $P,S$ be the spans
+of all offers inside and outside. First require $P+S=V$. Put
+$F=P\cap S$, $d=\dim F$ and let $p$ be the largest $d$ used.
+For purchased inside span $X$ keep the viability condition
+$X+S=V$ and write $A=X\cap S$.
+
+Use a space $U\subseteq A$ for sums carried to the outside.
+The extra information for two losses is a subset Z of the
+projective points of $U^*$. A point is marked when the value of
+some nonzero functional on one vulnerable purchase can already
+be read from the carried sum alone. If another purchase on the
+other side fixes the same value up to scale, those two purchases
+cannot be assigned freely together.
+
+The algorithm keeps $(U,A,Z)$ and a price. It never stores the
+space of all assignments used in the proof. The tests below use
+only small linear maps and projective sets.
+
+* Why the extra record is necessary for this test
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0d301c351e7
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+Let three offers be copies of the same binary plane $V$, all
+vulnerable and each costing one. At the boundary before the third, compare buying just
+the first with buying both of the first two. Take $U=A=V$ in
+both cases. The array of three planes can span after any two
+losses. The cheaper purchase of two planes in total cannot.
+
+With one plane the carried sum is its entry. All three points
+of the dual are marked. With two planes let their entries vary
+freely, carrying their sum. Either entry can be changed while
+keeping the sum fixed by adjusting the other. No point is marked.
+Both prefixes pass the tests for assignments to any at most two
+vulnerable entries within the prefix. Closing with the third
+plane requires the negative of the carried sum as its entry.
+That conflicts exactly with the marked points of the first
+prefix. Ordinary rank and the one-loss cut alone give the same
+answer for these two prefixes even though their continuations
+differ.
+
+* Relations and a uniform bound
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0d2aae755bf
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+For a fixed purchase with full span, let R be the kernel of addition
+from the external direct sum of its blocks to V. For a set I of
+vulnerable blocks, deletion preserves span exactly when the projection
+\[
+                      R\longrightarrow\bigoplus_{i\in I}W_i
+\]
+is onto. Prescribed entries can then be cancelled by the other blocks,
+and conversely any such projection permits each missing vector to be
+so replaced. Use the test for singletons and pairs. No joint condition
+is required on safe coordinates.
+
+An optimum with at most $n=3r$ purchases exists whenever feasible.
+Choose the suppliers of a basis of the purchased span. Set these
+suppliers aside. Repeat twice on the span of the remaining purchases,
+allowing an empty basis. Any two losses miss one of the three
+disjoint batches. That entire batch spans every discarded purchase,
+so after those losses the retained survivors span all original
+survivors. Nonnegative costs justify the shortening.
+
+For this optimum define
+\[
+                 h=2b+\left\lceil\log_q\binom{n}{2}\right\rceil.
+\]
+There exist $h$ relations whose span projects onto each required
+single block and pair. For at least two vulnerable purchases it
+suffices to cover all pairs. For just one, test it alone. For none
+there is no test. Each dimension-$s$ target of a required projection
+receives $h$ independent uniform draws when the relations are drawn
+independently and uniformly from R. The chance that the images fail
+to span is at most
+\[
+                   \frac{q^s-1}{q-1}q^{-h}<q^{2b-h}
+\]
+by counting the possible annihilating projective points. There are
+at most $\binom{n}{2}$ tests. Thus some choice works. This argument
+bounds the search. The algorithm itself is deterministic.
+
+At each boundary let U be the image of the sum over the inside
+blocks of the span of these relations. It lies in both purchased
+spans because the total sum is zero. Hence $\dim U\le\min(d,h)$.
+The same reasoning works simultaneously at every node of a tree.
+Alternatively one may use all of R and simply cap by $d$.
+
+* A linear gluing fact
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0d1b9708332
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+Let $s:L\to U$ and $a:E\to U$ be onto. Form
+\[
+             M=\{(\ell,e)\in L\oplus E:s(\ell)=a(e)\}.
+\]
+Both projections from M are onto, so old surjectivities survive.
+The images of $L^*,E^*$ in $M^*$ meet precisely in their common
+copy of $U^*$. Indeed if $f(\ell)=g(e)$ on M, then $f$ vanishes
+on $\ker s$ and $g$ on $\ker a$ by setting the other variable to
+zero. Their induced forms on U agree by surjectivity. The converse
+is immediate.
+
+For any two surjections to blocks, joint surjectivity is equivalent
+to the two dual images meeting only at zero. This follows by dualizing
+the map to the direct sum. Thus gluing can introduce a new pair
+obstruction only through a shared nonzero functional on U.
+
+For a space D let $\mathcal P(D)$ denote its projective points,
+with $\mathcal P(0)=\varnothing$. When a dual map below acts on
+points it is injective. Its inverse image means inverse image of
+sets of points.
+
+* Updating a list
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0d0436d778e
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+For the proof, each current path stands for a space L of assignments
+to its purchased entries. Each entry lies in its block. The map
+$s:L\to U$ sums the entries and is onto. Write $f_i:L\to W_i$ for
+the individual assignments. All vulnerable singleton and pair maps
+are onto. Define
+\[
+ Z=\{[\lambda]\in\mathcal P(U^*):
+       s^*\lambda\in f_i^*(W_i^*)\text{ for some vulnerable } i\}.
+\]
+Initially $L=U=A=0$, Z is empty and price is zero. A skip keeps
+the assignment data unchanged.
+
+For a purchase W guess the next cut T and use the full space
+\[
+ E=\{(u,w,t)\in U\oplus W\oplus T:u+w=t\}.
+\]
+Let $a,c,z$ be the respective projections. Require $a,z$ onto,
+equivalently $U+W=T+W$. If W is vulnerable also require $c$
+onto, equivalently with the first two tests $U+T=U+W$. Define
+\[
+  J=
+  \begin{cases}
+     c^*\mathcal P(W^*)&\text{if W is vulnerable},\\
+     \varnothing&\text{if W is safe}.
+  \end{cases}
+\]
+Reject if $a^* Z$ meets J. Otherwise put
+\[
+                 Z'=(z^*)^{-1}(a^*Z\ \cup\ J).
+\]
+Charge the block once regardless of its dimension.
+
+Indeed the next assignment space is precisely M in the gluing
+fact. The test excludes all old versus new vulnerable conflicts.
+For a form at T to be represented by an old vulnerable coordinate,
+its image under $z^*$ must belong to the common dual image of U
+and come from a marked point. For a new vulnerable coordinate it
+must belong to J. This proves the update including both directions.
+The union contains individual images. Replacing the union by their
+linear span would reject pairs on the basis of sums of several
+unrelated coordinates.
+
+Let $S=W+S'$ for the new outside span $S'$. For a skip require
+$A+S'=S$ and update $A'=A\cap S'$, $T=U$. For a purchase take
+$A'=(A+W)\cap S'$. Require $T\subseteq A'$ in both cases and
+enforce the cut cap. These are exactly the rank tests from the
+one-loss search. In particular a safe block need not be redundant.
+At the last boundary $U=A=0$ is mandatory and viability gives full
+rank. The assignment space there consists of relations and hence
+certifies survival by the preceding projection criterion.
+
+For completeness, take the bounded family of relations above.
+Its actual partial sums supply every U. Project those assignments
+to the chosen prefixes. By induction they lie in the successive
+assignment spaces, since every step imposes only its sum equation
+and membership in the chosen cut spaces. Each local projection
+required to be onto is therefore onto. A rejected pair would give
+a nonzero linear constraint also on these actual relations. That
+contradicts their joint projections. In particular no method of
+constructing L numerically is needed.
+
+* A fork and its leaves
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0cf76cfca2e
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+Use a rooted binary tree with one offer per leaf. The root cut
+is zero. At a purchased vulnerable leaf take $U=W=A$ and
+$Z=\mathcal P(W^*)$, requiring $W\subseteq S$. At a purchased
+safe leaf take $A=W\cap S$, any $U\subseteq A$ within the cap,
+and empty Z. Its assignment is an arbitrary vector of U. A
+skipped leaf has zero spaces and empty Z and requires $W\subseteq S$.
+A vulnerable leaf failing this last containment makes the entire
+instance infeasible.
+
+At a fork with child cuts $U_1,U_2$ guess parent cut T and form
+\[
+ E=\{(u_1,u_2,t): u_i\in U_i,\ t\in T,\ u_1+u_2=t\}.
+\]
+Require all three projections $a_1,a_2,z$ onto, equivalently all
+three pairwise sums equal. Reject if $a_1^*Z_1$ meets $a_2^*Z_2$.
+The new mark set is
+\[
+              (z^*)^{-1}(a_1^*Z_1\cup a_2^*Z_2).
+\]
+Glue the first child to E over $U_1$, then glue the second over
+$U_2$. The first gluing preserves the second projection onto $U_2$.
+Its common-dual criterion says that an old mark visible in E must
+come from $a_1^*Z_1$. The second gluing therefore gives exactly
+the displayed rejection and update. Completeness uses the images
+of subtree sums of the same relations as before.
+
+For all-offer boundaries $F_1,F_2,F$ of the children and parent,
+require $F_1+F_2=A_1+A_2+F$ and use $A=(A_1+A_2)\cap F$.
+Require $T\subseteq A$. To see the rank test, write $S$ for the
+span outside the parent. Child viability gives $P_i=X_i+F_i$,
+so the equality implies parent viability. Conversely decompose
+any $f\in F_1$ as $x_1+x_2+s$ by parent viability. Each $x_i$
+lies in the corresponding child exterior span, hence in $A_i$,
+and $s\in F$. The other child is symmetric and $F\subseteq F_1+F_2$
+by decomposing each vector of F in $P_1+P_2$. The same decomposition
+of a purchased sum in S shows the asserted formula for A.
+
+* Prices and finite bounds
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0cef26d7ddc
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+For fixed $(U,Z)$ and $j=\dim(A/U)$ apply the one-loss price
+compression in $F/U$. For a completing exterior span Y we have
+$Y+P=V$ and $U\subseteq Y$. Hence $X+Y=V$ exactly when
+\[
+                     A+(Y\cap P)=F.
+\]
+Indeed $X+S=V$ reduces completion to $A+Y=S$, and $Y+P=V$
+then reduces it to the displayed equality. A completing Y supplies
+a complement to $A/U$ inside $(Y\cap P)/U$. Wedging by its basis
+is nonzero on the product for $A/U$. If that product is discarded
+in increasing price order, the same test succeeds for an earlier
+independent product of no larger price. All outer cut and mark
+tests depend only on the unchanged $(U,Z)$ and exterior choices.
+Full rank ensures every intermediate viability test and every
+containment of the cut in the new A by the sum equations.
+Recomputing the intermediate A therefore preserves a completion.
+At a fork replace one child at a time. This proves the minimum-price
+rule including ties. A replay can check legal predecessors, prices
+and price-filtered product containment within each such state.
+
+Put $N_j=(q^j-1)/(q-1)$ and $\kappa=\min(p,h)$. At a node from
+the shortened witness, at most $nN_b$ points are marked since
+each vulnerable block contributes at most $N_b$. Discard larger
+sets. The proof of completeness still holds and a replacement
+with identical Z does not affect this cap. There is no need to
+bound the number of purchases of retained paths. Define
+\[
+ B_u=\sum_{i=0}^{\min(N_u,nN_b)}\binom{N_u}{i},\qquad
+ L=\sum_{u=0}^{\kappa}{p\brack u}_q B_u\,2^{p-u}.
+\]
+Here the bracket counts subspaces. There are at most L labels
+per boundary, since for each U and Z at most $\binom{d-u}{j}$
+products survive at degree j. Pivot storage per boundary is at
+most $\sum_u {p\brack u}_q B_u\binom{2(p-u)}{p-u}$ field entries
+apart from state keys, input and certificates. Store the marked
+points by normalized coordinates.
+
+For a list, per label enumerate a skip and at most
+$D=(b+1)q^{b^2+\kappa b}$ purchase trials. Indeed choose a complement
+of $U\cap W$ in U. Modulo $T\cap W$ the new cut is the graph over
+this complement of a map into $W/(T\cap W)$. Enumerating the
+intersection by spanning tuples and all maps gives the bound.
+Check the remaining equalities and the new cap. For a tree, at
+most $L^2$ child pairs and at most L possible T per pair suffice.
+Leaf enumeration is covered by the same bound.
+
+Writing $M_0=1+N_\kappa+N_b$, the two sweeps after coordinate
+setup use respectively at most
+\[
+ m L(1+D)4^p\,\mathrm{poly}(M_0,p+b,\log q),\qquad
+ m L^3 4^p\,\mathrm{poly}(M_0,p+b,\log q)
+\]
+field and indexing operations. This allows explicit enumeration
+of projection tests, sorting, local solves, minors and dense
+elimination. Compute the inverse image of a marked set by testing
+membership for each normalized point. Use common coordinates at
+a fork in $F_1+F_2$ of dimension at most $2p$ and the local
+coordinates on a list of dimension at most $p+b$. Integer prices
+need separate additions and comparisons with bit length bounded
+by that of one plus their total. Witness pointers and any materialized
+candidate lists are extra storage. Setup may depend on ambient
+rank. For manual replay on a line, a row interval internal to a
+vulnerable offer precludes survival, whereas one internal to a
+safe offer forces that purchase. The one-loss rank test alone is
+insufficient for the two-loss decision.
+
+For fixed field and bounded b the logarithm of $B_u$ is bounded
+both by $O(q^p)$ and by $O(r\log(r+1))$ since $N_\kappa=O(r^2)$
+and $nN_b=O(r)$. The logarithm of the subspace count is
+$O(p\kappa)$ by spanning tuples. Thus either sweep has at most
+\[
+                 m\,2^{O(\min\{q^p,\ r\log(r+1)\})}
+\]
+operations of the stated kinds. This is a uniform upper bound.
+It does not estimate the practical cost of the projective sets.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a271ef-e98f-7250-8e2f-f0cda525ec4c
+:ADDED: [2026-12-13 Sun 17:24]
+:END:
+The ej and tt check asked whether closures on opposite sides
+could interact through a linear combination of two marked points.
+For a pair crossing the boundary, there is just one vulnerable
+entry on each side. Equality of individual pulled-back functionals
+is the exact obstruction. The common-dual argument settles this.
+For three losses one side may contribute two entries together,
+so the same proof does not establish a one-set rule. No higher
+budget, timing or priority assertion is made here.
