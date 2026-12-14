@@ -1,0 +1,501 @@
+#+title: C1555 · Why the direct argument survives new bad primes
+#+date: 2026-12-13
+
+* Verdict and exact claim
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-932cea5dd62a
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+Directed dependency audit of =papers/sym5-fano-selmer=, private
+revision =e8e51eab8=, §§6a–6c, including the subsequent changes
+in the private checkout through =3eeb8d171=. Assume the inputs of route (D) for
+each indicated datum, in particular the classification, period,
+cohomological, model and correspondence inputs. This is a conditional
+extension of the argument. I did not independently reprove those
+inputs or certify the full manuscript.
+
+Route (D) removes the minimal-ramification obstruction.
+It remains valid for route (P). No uniformity of ramification, level,
+or denominator over a family is required. The following statements
+give the scope.
+
+1. For the fixed field $F=\mathbf Q(\sqrt3,\sqrt{-11})$, every smooth
+   rational parameter in [[file:../C1359/report.org][C1359 §2]] with seed residues at 5 and 71
+   and good reduction at 29 gives, under (D),
+   \[
+             L(\operatorname{Sym}^5 E_u/F,3)=0.
+   \]
+   This includes the full integer progression $7+5\cdot71\cdot29\,\mathbf Z$
+   on the smooth open. It needs no extra conditions at 11, 13 or 349.
+   One can intersect with $7+11155\,\mathbf Z$ to retain the earlier
+   independent classes at 7. We use only the 29-class here.
+2. More generally let $E/\mathbf Q$ be non-CM, $\ell\ge17$ prime of
+   good reduction with full residual elliptic image. Take a biquadratic
+   CM field as specified below. Under (D),
+   \[
+   L(\operatorname{Sym}^5 E/F,3)\ne0
+   \ \Longrightarrow\
+   H^1_f(F,\operatorname{Sym}^5 V_\ell(E)(-2))=0.
+   \]
+   One can take the original field when the places above $\ell$ in
+   the real subfield split in the CM extension. For every such $\ell$
+   there are suitable fields. The result does not manufacture a
+   nonzero class at any new coefficient prime.
+3. A zero of the base change means at least one of four rational
+   factors vanishes. It says neither which one nor its exact order.
+   The old zero-density result for the subset satisfying Peng's
+   minimality condition is unchanged. There is no sign-density claim.
+
+* The original two local witnesses already give the full image
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-932b3b33c565
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+By [[file:../C1359/report.org][C1359 §§2–3]], [[file:../C1358/report.org][the integral family model]] and the revised
+§6a, the two reductions at 5 and 71 are those of the seed. At 71
+the same two simple marked reductions give the same direct trace,
+degree-three pushforward and projected graph. It suffices to reduce
+the edge at finite coefficients and apply the Frobenius graphs on
+the special fibre. The seed Kummer value has order 29 in a group
+of order 87. The rational survival test at 5 and good-reduction
+regulator argument at 29 are unchanged. This imports the seed
+certificate and the specialization argument, with no new numerical run.
+
+There is a useful strengthening of the image argument. At 5 the
+elliptic Frobenius discriminant is $-11$ modulo 29, nonsquare,
+and the trace is nonzero. This element is nonsplit of projective
+order greater than two. At 71 the roots are $1,13$ modulo 29,
+split of projective order greater than five since $13^2$ has order
+seven. Thus the image has no common rational line.
+
+Suppose the projective image $G$ of order $n$ had order prime to 29.
+Every nonidentity element fixes exactly two points on the projective
+line over the algebraic closure. Point stabilizers are cyclic since
+their multipliers on the tangent line are faithful in tame order.
+Count pairs of a nonidentity element and one of its fixed points.
+For the orbits with nontrivial stabilizer orders $e_i$ this gives
+\[
+                    \sum_i(1-1/e_i)=2-2/n.
+\]
+There are two or three such orbits. Two force both stabilizers to
+be the whole group. With three, some $e_i>5$, so ordering the three
+forces $(2,2,r)$, $n=2r$. The orbit of size two is then preserved,
+and every element of order greater than two fixes it pointwise
+(an element exchanging the two points has projective order two).
+In both cases our two Frobenius elements have the same eigenlines,
+impossible for a split and a nonsplit element. Thus 29 divides
+the image order. An element of order 29 in the linear image is a
+transvection. Irreducibility supplies a conjugate with different fixed
+line. Their powers give both elementary subgroups in a basis of those
+lines. The determinant is cyclotomic, giving the full general linear
+group. This also excludes CM, as is clear from the Lie argument below.
+
+For integers there are 25 good affine residues at 29 by C1359 §3.
+The resulting set of parameters has natural density
+$25/(5\cdot71\cdot29)$ before any sign restriction. Removing the
+finite complement of the smooth open preserves that density.
+The nonconstant rational $j$-map has finite fibres. In particular the
+conclusion concerns infinitely many distinct elliptic curves.
+
+* Replacement inputs for a general coefficient
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-932a230086eb
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+** Fields and the two auxiliary places
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-9329d6b15198
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+Keep $k=\mathbf Q(\sqrt{-11})$ and $F^+=\mathbf Q(\sqrt3)$ when
+the coefficient splitting just stated holds. Alternatively take
+$k=\mathbf Q(\sqrt{-D})$ with $D>11$ prime congruent to 3 modulo 4,
+and/or $F^+=\mathbf Q(\sqrt d)$ with $d>11$ prime congruent to 1
+modulo 4. Use distinct defining primes away from $\ell$ and put
+$F=F^+k$. Choosing $d$ nonsquare modulo $\ell$ suffices for
+splitting upstairs, since an unramified quadratic extension splits
+over the unramified quadratic completion. Both coefficient places
+are then unramified over $\mathbf Q_\ell$. If $\ell$ already splits
+in $k$, either splitting behaviour of $F^+$ works. When there are
+two real-field places over $\ell$, put both into the spherical
+construction and apply the local test successively.
+
+The splitting character works without class number one for these
+$k$. On principal ideals prime to $D$ use
+\[
+ (b)\longmapsto
+ \left(\frac{b\bmod\sqrt{-D}}D\right)b/|b|.
+\]
+Here $D=11$ is allowed. The units are $\pm1$ and cancel. Extend to
+all ideals prime to $D$ using divisibility of the circle group, or
+choose roots along cyclic factors of the ideal class group. Its
+restriction to positive rational integers is the quadratic character
+by reciprocity. Including the infinite component and taking the
+inverse if necessary gives the required type. For ideals coprime to
+$D$, the product with the conjugate evaluates on a norm and equals
+one. Pull back by the norm to $F$. This character is unramified at
+the coefficient and auxiliary places.
+
+Let $a$ generate $\mathbf F_\ell^\times$. Choose an arbitrarily large
+good prime $q>\ell$ with elliptic Frobenius conjugate modulo $\ell$
+to $\operatorname{diag}(a,1)$ and
+\[
+ q\equiv1\bmod 6,\qquad q\equiv-1\bmod7,\qquad
+ q\text{ split in }F^+,\quad q\text{ inert in }k.
+\]
+For the original field use $q\equiv13\bmod924$. For a replacement
+real field use $q\equiv1\bmod d$, and for a replacement imaginary
+field use a nonsquare modulo $D$. These extra conditions can also
+be imposed with the original congruence. The auxiliary cyclotomic
+modulus is prime to $\ell$. Its field intersects the elliptic
+division field trivially since the entire abelianized elliptic image
+is the determinant and $\mathbf Q(\mu_\ell)$ is totally ramified at
+$\ell$. Chebotarev gives the joint class, with $q\equiv a\bmod\ell$.
+The nonzero trace modulo $\ell$ and the Hasse bound give ordinary
+reduction for large $q$.
+
+Use the two places of $F^+$ above this one $q$ with conjugately
+identified data. In =06b-period.tex= replace 13 by $q$, 169 by
+$q^2$ and the cyclic residue quotient order 14 by $q+1$. The sixth
+roots already lie in $\mathbf Q_q$. The induced wild character,
+positive sign from $\tau^3c_0$, and order-seven twist work verbatim.
+The monomial image before twisting has order dividing $6q^6$.
+The Frobenius-square first-unit coordinate can be made one by the
+trace correction. Its exponents $2\zeta^j$ and their nonzero
+differences yield roots of order $q$, outside $\mathbf F_\ell$
+because $q>\ell$. The common wild generator supplies simultaneous
+distinct eigenvalues for the two odd split tests. The order-seven
+scalar projector remains integral. In particular one need not
+preserve any specific auxiliary prime in the family.
+
+On the twisted covariant even representation the unsquared eigenvalues
+are $a^j$ for $-2\le j\le3$. Squaring preserves distinctness since
+$(\ell-1)/2>6$. The fixed line has positive unsquared sign. The
+squared list contains simple $1,a^2$ and omits $-1,-a$:
+the exponents $2j$ and $2j-1$ have absolute value at most six,
+whereas $(\ell-1)/2\ge8$. These checks replace every use of
+the numerical 13-spectrum. The ordinary characteristic-zero ratio
+of elliptic roots has nonzero valuation, so the singleton argument
+at both auxiliary places is unchanged.
+
+** No Steinberg witness is necessary
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-93283e663849
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+The image of $G_{F(\mu_{\ell^\infty})}$ on elliptic torsion contains
+$\mathrm{SL}_2(\mathbf F_\ell)$ since the extension of $\mathbf Q$
+is abelian. This also gives absolute irreducibility of the symmetric
+fifth after restriction. In characteristic zero the Lie algebra of
+that image on the elliptic Tate module contains $\mathfrak{sl}_2$.
+Indeed lift $1+N$, $N=e_{12}$, to $U=1+N+\ell A$ there. Modulo
+$\ell^2$ the terms with exactly one $A$ in $U^\ell$ contain the sum
+\[
+        \sum_{i=0}^{\ell-1}(1+iN)A(1+(\ell-1-i)N).
+\]
+This vanishes modulo $\ell$ by summing polynomials of degree at most
+two. Thus $\ell^{-1}\log(U^\ell)$ reduces to $N$. Conjugates
+span the three traceless directions on reduction, so their logs span
+the traceless Lie algebra. This rules out CM and gives the Lie
+irreducibility used in the affine argument. The determinant on the
+twisted fifth is cyclotomic cubed and has open image.
+
+For Newton–Thorne Lemma 2.33(2), enlarge coefficients to contain
+the finitely many quadratic extensions of $\mathbf Q_\ell$.
+Every elliptic matrix and hence every fifth symmetric power has
+split characteristic polynomial there. The connected Zariski closure
+on the cyclotomic kernel contains the symmetric fifth of
+$\mathrm{SL}_2$, acts absolutely irreducibly and contains regular
+semisimple elements. This gives enormous image as required in
+Theorem 5.2. For cuspidality after solvable base change, a splitting
+at a quadratic step would give a quadratic self-twist before the
+step. By split Frobenius comparison and density this is also a
+Galois self-twist, impossible since restriction to the quadratic
+extension stays absolutely irreducible (the intertwiner would be
+scalar). Use the modularity and cyclic base-change inputs of Peng
+5.1.9 throughout. No Tate prime, including 11, is required.
+
+* Dependency stress test
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-9327903607e3
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+** Before the deformation argument
+:PROPERTIES:
+:ID: org:01a27346-613f-7464-83ff-9326ffe8ceb9
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+- =06b-packet-comparison.tex=. Keep the opening automorphy
+  identification and the explicit alternatives. The rigidity lemma,
+  admissibility table and invocation of Peng 5.1.8 lie on (P) alone.
+  On (D) one must restate the residual image proof independently,
+  as above. Peng 3.6.1 and 5.1.6(Λ5), LTXZZ deformation 4.1.1
+  and a uniform bound on exceptional coefficients are unnecessary.
+- =06b-period.tex=. At new bad places the equal-rank doubling
+  calculation removes Euler factors and uses compactly supported
+  sections on the open chart. Local factors of a tempered transfer
+  are finite and nonzero at the center. Neither the integral nor
+  the choice of the coherent definite space uses an integral
+  deformation condition. At the two prescribed places use the
+  singleton and the Fourier–Jacobi construction above. Choose the
+  extra split supercuspidal test place outside all bad primes. The
+  direct globalization allows arbitrary data outside its restricted
+  set. Keep spherical vectors at *all* coefficient places by the
+  split local calculation, and shrink levels at the other finitely
+  many places. No integrality of the nonzero period is required
+  before clearing denominators once for this fibre.
+- =06b-packets.tex=. At even split tests use elliptic
+  $\operatorname{diag}(a,a^{-1})$. The exponents $\pm1,\pm3,\pm5$
+  are distinct modulo $\ell-1$. At odd tests use the common wild
+  generator. Each test fixes $F$ with cyclotomic residue one.
+  Chebotarev supplies completely split primes beyond arbitrary
+  finite exclusions. Yang–Zhu tests ratios within each factor only.
+  Neatness away from the test is obtained at another split prime of
+  order $\ell-1$ modulo $\ell$, since $\ell-1>7$. The extra index
+  is prime to $\ell$ regardless of the old levels. Properness,
+  integral concentration, exclusion of Arthur strings and residual
+  comparison persist. The kernel of the permutation of at most
+  six weights in reconstruction still has index prime to $\ell$.
+  DHKZ containment is used at completely split good primes, after
+  shrinking away from those primes in characteristic zero. Component
+  group labels and the Hodge count are unchanged. The fixed odd
+  character is the only one requiring its full average argument.
+- =06c-odd.tex=. The reference space and the image of the odd
+  Hecke algebra are fixed *after* the bad levels have been chosen.
+  Finite support fixes the denominator $h_1$ even after omitting the
+  new moving prime. The lattice comparison repeats the local proof
+  of LTXZZ 8.1.7 using the two special maximal lines and the explicit
+  unit product, without invoking its Hypothesis 3.2.10. The excluded
+  odd roots are $-p^{\pm1}$, both in the prime field. The odd
+  comparison and inertia-triviality by 4.2.4 are at the moving
+  place alone. A slot labelled minimal in a setup for levels is
+  not a minimality test on the lifts.
+
+** The ring, moving prime and integral model
+:PROPERTIES:
+:ID: org:01a27346-613e-7638-9ca7-293fef8d9166
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+- =06c-deformation.tex=. Use [[file:../C1554/even-stress.org][the fixed-ring audit]]. Put every
+  finite bad prime, every prime of ramification of $F/F^+$, the
+  coefficient places and all fixed level exceptions in $\Sigma$.
+  Use unrestricted framed local problems there in the unframed
+  global problem. Impose only the crystalline lattice test at the
+  coefficient. At bad places away from $\ell$ the **rational target**
+  has generic Weil–Deligne parameter by cuspidality, hence
+  $H^1=H^1_f$ for its endomorphisms by Newton–Thorne 1.1. This is
+  precisely where unrestricted ramification could have enlarged
+  the tangent space. It costs nothing rationally. Torsion increases
+  in the conormal module affect only a finite $h_0$ on this fibre.
+  The moving quotient need satisfy no prescribed bad-place type.
+  Its characteristic-zero factors before quotienting are crystalline
+  in $[0,5]$ at the coefficient. Finite quotients remain tested.
+- =06c-integral-reciprocity.tex=. Fix the period, omissions, the
+  odd operator and the support of a set of split trace generators.
+  Clear localizations of the initial integral class at fixed
+  exceptions away from $\ell$. At every such place the rational
+  representation and its dual twist have no invariants. Pass to
+  good reduction or split multiplicative reduction and use weight
+  or the Tate line $\mathbf Q_\ell(3)$. Thus local $H^1$ is
+  rationally zero by local duality and Euler characteristic.
+  The finite list of integral localizations can be killed by one
+  multiplier, even when the residual Tate valuation is zero modulo
+  $\ell$ or the residue size is one modulo $\ell$. This kills
+  all their subsequent reductions simultaneously. It requires no
+  assertion about the ramification of the output there.
+- Use the prime-to-$\ell$ part of the chosen lift of auxiliary
+  Frobenius in the joint linear image. On the displayed residual
+  even and odd spectra the eigenvalues have order prime to $\ell$,
+  so the tests persist. On the even fixed line the unsquared sign
+  is positive. The Lie argument above supplies irreducibility and
+  the scalar direction for the affine cocycle argument. The
+  projected nonzero value has some finite valuation $c$ *after*
+  clearing the bad places. Choose $m>a_{\rm period}+h_0+h_1+c$
+  only now. The joint Chebotarev prime may avoid every fixed
+  exception. It splits in $F^+$ and is inert over it. The induced
+  CM type from $k$ gives the quadratic reflex completion. Thus
+  the five local tests (PI1–5) of Peng 3.7.2 hold and LTXZZ
+  3.3.4, 5.1 apply. In particular
+  $p\equiv a\bmod\ell$ and $\ell\nmid p(p^2-1)$. The central odd
+  root is exactly one. The even simple residual line is fixed to
+  the required precision. This also gives the simple tensor root.
+- =06c-incidence.tex=. Do not invoke Peng Setup 3.7.2 wholesale.
+  Its extra hyperspecial condition on the old even level need
+  not hold. LTXZZ 3.1.11(3) asks only for neatness and inclusion
+  at the paired away level. The universal quantifier in 5.2.5,
+  the generic model of 5.2.6–7 and the paired constructions
+  5.10.1, 5.10.13, 5.11.1 and 5.11.5 cover these levels directly.
+  This distinction is explicit in the later private revision.
+  One can also avoid importing Peng 3.5.1 as a
+  black box. LTXZZ 5.6.2 gives freeness and all odd vanishing
+  except possibly the odd intersection in degree five. This group
+  is primitive since the target in degree seven vanishes. By 5.6.4
+  a characteristic-zero occurrence completes to a definite
+  automorphic representation with the forbidden local pair
+  $-p,-p^{-1}$. Apply the same completely split test as for the
+  indefinite contributors to exclude any Arthur string. The
+  definite infinite type is trivial. Its generic transfer has
+  the same residual semisimplification by split comparison and
+  density. Local identification at the moving prime now contradicts
+  the odd exclusion, also for the dual localization. This uses
+  the local identification under (D) for **definite contributors**
+  as well as indefinite ones. Make that scope explicit. It needs
+  neither a bad-place comparison of lattices nor a strong global
+  coefficient field for a family of odd systems.
+- In the even degree-four dimension bound use only exact-character
+  local compatibility and the primitive type bounds of LTXZZ C.2.
+  The unit determinant test uses $p+1$, $p^{10}-p^8$, the absence
+  of normalized root $-1$ and the unique simple pair. All hold by
+  the spectrum above. The product and exceptional-source calculations
+  are local to the strictly semistable model at $p$. The fixed
+  bad-place indices are never inverted there. =06c-boundary.tex=
+  uses the supported graph on this model with $\mathbf Z/\ell^n$
+  coefficients, the split odd Gysin maps and the two indicated
+  filtration quotients. No integral isomorphism of potential maps
+  or torsion-free cokernel at every bad level is invoked.
+
+** Higher local conditions and the last quotient
+:PROPERTIES:
+:ID: org:01a27346-613e-7638-9ca7-293ed42f3432
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+- =06c-coordinate.tex=. At the moving prime the residual
+  representation is actually unramified by global residual
+  irreducibility. The orbit of any nontrivial tame eigenvalue
+  of $\ell$-power order has length at least
+  $\operatorname{ord}_\ell(a^2)>6$. The one monodromy arrow follows
+  from LTXZZ deformation 2.3.7 at the nonsplit special maximal
+  place. The squared spectrum excludes the negative choice of
+  source. Thus $S/(x)$ is unramified off the fixed support and
+  receives the fixed deformation map. The annihilator acts on
+  $U/xU$, without a saturation hypothesis. The determinant at the
+  target differs from the incidence scalar by $p^{-42}$, a unit.
+  No other prime enters the precision comparison. Reduction from
+  incidence length $L$ to $m$ precedes imposing the character.
+- At good places away from $\ell,p$, purity and unramifiedness of
+  the even lattice after the odd projection give rational vanishing
+  and torsion-free inertia cohomology, hence integral unramifiedness.
+  Include the other place above $p$ in this check. At fixed bad
+  primes the initial class already vanishes integrally.
+- At $\ell$ keep the rational homological projector and regulator
+  argument of (D) at each completion. The even realization is
+  crystalline of weights in $[-3,2]$. Purity gives the equality
+  of de Rham and finite local conditions on this realization.
+  LTXZZ 2.2.6 applies on the unramified completion. At every
+  coefficient precision the middle term after the even pushout
+  is a quotient of the old middle term plus target. The same
+  holds for postcomposition by each additive character. The
+  lattice test is closed under these operations. The dual twist
+  has the same weight interval and width $5\le(\ell-2)/2$.
+  Apply 2.2.7 over $\mathbf Z_\ell$ to avoid the coefficient
+  different. Thus no factor growing with $m$ is lost at the
+  coefficient. At $w$ the pairing is perfect on the simple line.
+  Reciprocity gives the contradiction.
+
+* Further consequences and limits · ej and tt
+:PROPERTIES:
+:ID: org:01a27346-613e-7638-9ca7-293dc941a781
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+The argument need not assume that the nonzero class over $F$
+came from the rational curve itself. Project to a nonzero character
+component for $\operatorname{Gal}(F/\mathbf Q)$. For its quadratic
+character $\delta$, possibly trivial, restriction identifies this
+component with rational cohomology for the twist by $\delta$.
+The finite conditions descend by restriction and corestriction on
+inertia or with crystalline periods. Since the symmetric exponent
+is odd, use $E^\delta$ instead of $E$. It has good reduction at
+$\ell$, the same representation over $F$, and full residual image:
+the commutator still contains $\mathrm{SL}_2$ and the determinant
+is unchanged. Clear denominators to obtain an integral class.
+This removes the possible negative unsquared sign of a class in
+another character component without changing the base-changed
+central value.
+
+For a curve with positive sign and nonsquare symmetric-fifth
+conductor $M$, the choice of fields can also preserve positive
+signs in all three companions. Take distinct primes $d,D$ as
+above, away from $M$, with
+$\chi_d(M)=1$, $\chi_{-D}(M)=-1$, and $d$ nonsquare modulo $\ell$.
+These conditions are compatible by CRT and Dirichlet, choosing a
+negative local value at one odd-exponent factor of $M$ for the
+second character and using residues modulo eight for the factor
+two when necessary. Good reduction gives $\ell\nmid M$.
+By [[file:signs.org][the coprime sign formula]] all four signs are then positive.
+Conditional on (D) a nonzero class forces total order at least
+two in that product. This gives no simultaneous nonvanishing of
+the companions. No claim about the density of positive signs in
+the parameter progression follows.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27346-613e-7638-9ca7-293c6fcdcb8b
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+- Settled. The obstruction in C1359 is a restriction on the
+  admissibility theorem. The replacement controls the rational
+  tangent and tolerates fibre-dependent integral exponents.
+- Settled. The two local reductions already used for detection
+  supply full residual image. The auxiliary places are replaceable.
+  There is no additional congruence cost at the seed bad primes.
+- Open. If $\ell$ is nonsplit over a prescribed real-field
+  coefficient place, the current local spherical period test
+  needs replacement. Varying the field fixes existence only.
+  Bad reduction at $\ell$ also lies outside this argument.
+- Open. Route (D) remains conditional on its stated inputs at
+  all required levels. An unconditional family result needs their
+  verification. Even with those inputs, identifying the rational
+  vanishing factor is a separate arithmetic problem.
+
+* Primary source depth and limits
+:PROPERTIES:
+:ID: org:01a27346-613e-7638-9ca7-293b85df0467
+:ADDED: [2026-12-13 Sun 23:38]
+:END:
+
+Partial reads only. Locators refer to the shared cache texts.
+The four PDF hashes and specific fixed-ring reads, including Tong
+Liu's limit theorem, are in [[file:../C1554/even-stress.org][even-stress.org]]. Additional reads
+for this check follow. The remaining named (D) inputs were tested
+for dependence on changing bad primes at their use sites in the
+revision. I did not audit them here from first principles.
+
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]], =arXiv:2509.18615=,
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+  Definitions 3.1.1–4, 3.3.2–3 and Setup 3.4.1 (870–914,
+  1147–1407), Lemma 3.5.1 and proof (1625–1651), Setup 3.7.2
+  (2011–2086, 2130–2165). Theorem 4.2.1(1), Propositions 4.3.1
+  and 4.4.1 (3513–3523, 3565–3573, 3746–3751), Lemma 5.1.4,
+  Proposition 5.1.5 hypotheses, Definition 5.1.6 and opening of
+  5.1.7 (3908–3923, 3964–3979, 4037–4090), Corollary 5.1.9
+  and proof (4383–4402). Only the automorphy part of this last
+  proof travels directly.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], =arXiv:1912.11942=,
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+  Definitions 3.1.11, 3.2.1, 3.3.4 (1724–1767, 1773–1795,
+  1965–1983), 4.2.4 (2714–2732), 5.1 and 5.2.5 (4492–4523,
+  4590–4600), 5.6.2–4 (6292–6370), scope of 5.9.2–3 and the
+  even degeneration statement (8192, 8305, 8526, 8627).
+  Paired level and graph quantifiers (9030–9065, 9994–10012,
+  10356–10386, 11394–11407), hypothesis of 8.1.7 (15704–15734),
+  C.2.1(2), C.2.2(1), C.3.1 (20493–20508, 20674–20682,
+  21331–21356).
+- [[https://arxiv.org/abs/1912.11265v2][Newton–Thorne v2]], =arXiv:1912.11265=,
+  =8a495edca1791edcbdf94783e799616b837d6f88c77847f3ab93f8bf541d53c5=.
+  Lemma 2.33 and Example 2.34 (1514–1557) in addition to
+  §1 and Theorem 5.2 in the fixed-ring audit.
+- [[https://arxiv.org/abs/2505.04329v2][Yang–Zhu v2]], =arXiv:2505.04329=,
+  =16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea=.
+  Unramified level convention and Definition 1.1 through
+  Theorem 1.5 (64–69, 80–151).

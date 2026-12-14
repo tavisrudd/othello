@@ -46,6 +46,8 @@ Seek base-changed vanishing first. Test rational descent separately on
 
 [[file:cofinite.org][Four transvections · all but finitely many parameters]] · [[file:../C1554/transfer-89.org][The direct test at 89]].
 
+[[file:minimal-bypass.org][Direct route without residual minimality]] · [[file:sign-progressions.org][Both signs in each local box]] · [[file:fixed-sign-field.org][One field with four positive signs]].
+
 [[file:window.org][Joint specialization in a growing window]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][The Peng route]].
 
 [[file:transfer.org][Admissibility and packet audit]] · [[file:generic.org][Generic concentration]] · [[file:signs.org][Choosing all four signs]] · [[file:descent.org][Rational descent dichotomy]].

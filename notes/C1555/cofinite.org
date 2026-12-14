@@ -106,8 +106,9 @@ No classification of subgroups of the projective group is needed.
 The two relative classes on the u-line are the transports of
 the direct classes from z and w by the isogeny and the
 isomorphism with factor $c=3u/z$. Use the relative construction
-in =sym5-fano-family=, Lemma =lem:family-class=, or
-=sym5-griffiths-exceptional=, Theorem =thm:family-class=.
+at seven in =sym5-fano-family=, Lemma =lem:family-class=.
+For general $\ell$ use =sym5-griffiths-exceptional=, Theorem
+=thm:family-class= and its construction in =torsor.tex=, lines 223–333.
 The projectors, traces and transports have denominators or
 degrees supported on 2, 3 and 5. Proper pushforward, the
 relative projector and specialization identify the fibre
@@ -124,6 +125,12 @@ over z. It fixes the first class and negates the second, by
 the change of sign of c and the calculation of
 =sym5-fano-family=, Proposition =prop:fricke-exchange=.
 They are therefore independent already geometrically.
+
+At seven there is a shorter argument. Independence at $u=7$
+with determinant $-3$ in =sym5-fano-family= (lines 691–707)
+implies independence on the arithmetic open. The same
+inflation–restriction injection proves geometric independence
+without the deck sign or any comparison across primes.
 
 For each of the $\ell+1$ scalar directions in
 $\mathbf P^1(\mathbf F_\ell)$ take the torsor of the corresponding
@@ -194,7 +201,7 @@ forms and 2, 3, 11, so every fibre has good reduction at
 this *single* coefficient prime. The real quadratic field
 $\mathbf Q(\sqrt3)$ is inert there, so either unramified
 quadratic imaginary field splits after base change to the
-real completion.
+completion of $\mathbf Q(\sqrt3)$ at the place above $\ell$.
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -212,6 +219,11 @@ real completion.
 - Settled. A single residue class of coefficient primes avoids
   all fibre discriminants. It is possible to demand this only
   because the family has these specific three binary forms.
+- Normalization. In =sym5-griffiths-exceptional=, =setting.tex=
+18–19 and =torsor.tex= 43–44 use $4A^3+27B^2$ for the root
+equation. Multiply by $-16$ for its elliptic discriminant
+$2^{12}3^{12}(t-5)^6t(t+27)^2$. This leaves the orders used
+here unchanged. Clarify the convention at the next revision.
 - Open. The exceptions vary with the chosen coefficient. This
   proof does not give a single finite set working for every
   coefficient or compute the exceptional u. The [[file:window.org][window argument]]

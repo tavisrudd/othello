@@ -1,0 +1,438 @@
+#+title: C1555 · Both signs in every rational parameter box
+#+date: 2026-12-13
+
+* Result
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-359a962c63a0
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+For each sign \(\epsilon=\pm1\), each nonempty box of finitely
+many open local conditions on the rational parameter u, and all
+large H, there are
+\[
+ \gg_{\rm box} H^2
+ \quad\text{reduced }u=a/b\in U(\mathbf Q),\quad
+ b>0,\quad \max(|a|,b)\le H,\quad
+ w(\operatorname{Sym}^5 E_u)=\epsilon
+\]
+in the box. Here \(E_u\) and U are those of =sym5-fano-family=.
+In particular impose the [[file:../C1359/report.org::*2. A nonzero class on a refinement (proved using imported seed data)][seed conditions]] at 5, 71 and 29,
+and any further fixed congruences compatible with the box.
+This includes \(u\equiv7\) in the local rings at 5, 23, 97, 29
+and 71, with refinements at 11, 13 or elsewhere as needed.
+A finite exceptional set or even \(o(H^2)\) exceptions can
+be discarded. The nonconstant rational j-map has bounded fibres.
+The lower bound therefore holds also for the number of distinct
+j-invariants represented by these parameters.
+
+Under the existing =sym5-fano-family= theorem
+=thm:family-selmer=, either sign in the three disks at 5, 23,
+97 thus occurs with two independent seven-adic classes. More
+generally, in either sign stratum of any fixed box the relative
+exceptional proportion for that theorem is \(O(H^{-1/2}\log H)\)
+by dividing its absolute exceptional bound by the new lower
+bound. This imports the seven-adic theorem at its stated scope.
+It gives no second class at coefficient 29.
+
+This is unconditional sign variation. It gives positive *lower*
+density by rational height. It gives neither an asymptotic
+half-and-half law nor an integer-parameter result. The deductions
+about central values still require the independent automorphic
+implication and isolation of the rational factor. Choosing
+companion twist signs as in [[file:signs.org][the CM-field argument]] does not establish
+the nonvanishing of those companions.
+
+The main point is the distinction between counting prime divisors
+and counting them with multiplicity. A closed walk of eight
+rational transformations pairs every prime away from finitely
+many determinants. At a single chosen prime the walk changes the
+number of unpaired divisibility tests that hold by one. This argument bypasses a
+cancellation estimate for a quartic and uses no squarefree sieve.
+
+* A standalone parity lemma
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-35992f0507ca
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+Let f,g be nonsingular integral binary quadratic forms with no
+common zero in \(\mathbf P^1(\overline{\mathbf Q})\). For a
+rational point x use a primitive integral vector \((a,b)\) and set
+\[
+ W(x)=\prod_{\substack{p\notin S\\p\mid f(a,b)g(a,b)}}(-1),
+ \qquad f(a,b)g(a,b)\ne0 ,
+\]
+where S is any fixed finite set of primes. For any nonempty
+product of finitely many local opens in \(\mathbf P^1\), possibly
+including a real interval, each value of W occurs on
+\(\gg H^2\) rational points in the product of height at most H.
+The assertion also holds after multiplying by a sign function
+constant on a smaller nonempty box inside every such box.
+
+Enlarge S to contain 2 and the primes of bad reduction of the
+forms or their resultant. The removed factors can be fixed on
+a smaller box by prescribing the projective reductions at those
+primes. On all other primes the two factors never vanish together
+on a primitive vector. Consequently the product defining W splits
+into the product for f times that for g. It suffices to treat
+this enlarged S and no additional sign function.
+
+** A relation in two groups of similarities
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-3598e3cdebed
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+Write \(f(X,Y)=lX^2+mXY+nY^2\) and put
+\[
+ U_f=\begin{pmatrix}-m&-2n\\2l&m\end{pmatrix}.
+\]
+Then \(U_f^2=(m^2-4ln)I\) and
+\(f((I+aU_f)x)=(1-a^2(m^2-4ln))f(x)\).
+The eigenlines of \(U_f\) are exactly the zeros of f, as seen
+from \(\det(x,U_f x)=2f(x)\). One may rescale \(U_f\)
+by any nonzero rational scalar, with its square adjusted accordingly.
+Write U,V for these matrices for f,g and
+\[
+ U^2=\alpha I,\qquad V^2=\beta I,\qquad UV+VU=\gamma I .
+\]
+The last equality follows by squaring the traceless matrix
+\(U+V\). Here \(\gamma=\operatorname{tr}(UV)\).
+
+For rational parameters a,b,c,d let
+\[
+ A=I+aU,\qquad B=I+bV,\qquad C=I+cU,\qquad D=I+dV .
+\]
+The letters a,b in this proof denote matrix parameters, independent
+of the primitive coordinates. Multiplying, the terms of odd
+degree cancel under reversal since \(U^2,V^2\) are scalars.
+The difference of degree-four terms is
+\(abcd((VU)^2-(UV)^2)=abcd\gamma(VU-UV)\). Thus
+\[
+ DCBA-ABCD=(cd+ad-bc+ab+\gamma abcd)(VU-UV).
+\]
+Choose
+\[
+                 d=\frac{b(c-a)}{c+a+\gamma abc}.
+\]
+For nonzero denominator this gives exact equality of the
+two products. Take all four matrices invertible over \(\mathbf Q\).
+The vertices, in cyclic order, are
+\[
+ x,\ Ax,\ BAx,\ CBAx,\ DCBAx=ABCDx,\ BCDx,\ CDx,\ Dx .
+\]
+Call them \(x_0,\ldots,x_7\). The edges from an even index
+to the next are given by \(A,C,A^{-1},C^{-1}\), respectively.
+The intervening edges use \(B,D,B^{-1},D^{-1}\).
+Thus the f-divisibilities are paired by the even edges and
+the g-divisibilities by the odd edges whenever the matrices
+are integral and invertible locally. In particular every such
+prime contributes \(+1\) to \(\prod_i W(x_i)\). This uses
+primitive reduction, which is preserved by a local integral
+matrix with unit determinant.
+
+** A prime where exactly one pair can change the sign
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-3597033b48b1
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+Choose a sufficiently large prime r outside S and all prescribed
+places where f splits with distinct roots. There are infinitely
+many. Take M divisible by all excluded and small primes. Any
+prime dividing \(|1-\operatorname{disc}(f)M^2|>1\) works.
+Also avoid denominators of the chosen matrices U,V, their
+scalar squares and their reductions' exceptional primes.
+Work modulo r in a basis in which
+\[
+ U=\operatorname{diag}(u,-u),\qquad
+ V=\begin{pmatrix}v&w\\t&-v\end{pmatrix},
+ \qquad u w t\ne0,\quad\gamma=2uv .
+\]
+Both off-diagonal entries must be nonzero because the two
+forms have no common root modulo r. Write \(Y=[1:0]\),
+\(X=[0:1]\) in this basis. Set \(a=1/u\), so A has image Y
+and kernel X. Put \(T=BCD\). Its entries satisfy
+\[
+ \frac{T_{12}}w=d(1+cu+2bcuv)+b(1-cu)=0,\qquad
+ \frac{T_{21}}t-\frac{T_{12}}w=2cu(b-d).
+\]
+Choose \(c\ne0,\pm1/u\). Avoid \(b=0\), the zero of
+\(1+cu+2bcuv\), the values making B or D singular, and the
+values making \(b=d\). These exclusions have bounded size.
+Indeed \(d=b(cu-1)/(1+cu+2bcuv)\) is a nonconstant
+fractional linear function fixing zero, and equality with b
+away from zero requires \(2+2bcuv=0\). Thus \(B,C,D\)
+are invertible and T fixes X and sends Y off both roots.
+
+There are now two open choices at r. Take the reduction of x
+to be Y, or take it to be a point outside
+\(\{X,Y,T^{-1}Y\}\). In both cases \(x_1=Ax\) and
+\(x_4=ATx\) reduce to Y, while \(x_5=Tx\) reduces off both
+roots. All these reductions are legitimate without dividing by
+the nonunit determinant of A. Use the displayed formula for
+each vertex, in particular \(x_5=Tx\). Both edges using C
+still pair f and every g-edge still pairs g. The unpaired
+f-tests at indices \(0,1,4,5\) give respectively three hits
+and two hits. Hence the two products of eight signs at r
+are opposite. The extra hit on the first edge counts once
+even if \(f(Ax)\) has acquired a further power of r.
+
+** Lifting the relation and counting
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-35964e4eaeed
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+Choose rational a,b,c with these residues at r, sufficiently
+close to zero at every prescribed place, including the real
+place if present. They can be chosen with \(c/a\) close to
+zero there by first choosing small nonzero local a and then
+much smaller c. The formula for d becomes
+\[
+ d=b\,\frac{c/a-1}{c/a+1+\gamma bc},
+\]
+so d is also small. Weak approximation gives the choices
+simultaneously, with all determinants nonzero over \(\mathbf Q\).
+One can include the real place with near-identity matrices
+to ensure this last condition. All vertices then belong to
+the desired box whenever x belongs to a sufficiently small
+box about the initially chosen local points.
+
+Fix the matrices once. At the finitely many other primes where
+some matrix fails to be integral invertible, prescribe the
+same nonempty small open for x in both choices. Every reduction
+of every vertex can be fixed there, since a rational projective
+automorphism is continuous over each local field. No squarefree
+condition or bound on the number of prime factors is needed.
+After removal of the finite preimages of excluded points,
+the two products \(\prod_i W(x_i)\) are constant and opposite
+on the two resulting boxes. On the box with product \(-1\)
+both signs occur among the eight vertices, since the number
+of negative signs is odd. Repeated vertices cause no difficulty.
+
+A fixed nonempty box contains \(\gg H^2\) rational points of
+height at most H. Choose a real sector of positive area in
+a bounded square and one primitive residue class modulo M
+at the finitely many prescribed primes. Counting primitive
+vectors by Möbius inversion gives main term the area times
+\[
+      H^2 M^{-2}\prod_{p\nmid M}(1-p^{-2})
+\]
+and error \(O_M(H\log H)\) for a polygonal sector. Restrict
+to the half-plane with positive second coordinate. Each of
+the eight fixed transformations maps height H to at most
+\(C_0H\) by clearing its rational denominators, and each is
+injective. A given output occurs from at most eight inputs.
+Counting one vertex of each sign for every input and replacing
+H by \(H/C_0\) proves the lemma.
+
+* Application to the reciprocal Fano family
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-359579406393
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+For \(u=a/b\) define
+\[
+ D=a^2-5b^2,\quad N=5a^2-729b^2,\quad P=a^2-27b^2,\quad
+ R=31a^2-243b^2,\quad S_0=N^2-486ND-19683D^2.
+\]
+Now D denotes the first form, not a matrix. The two forms D,N
+are nonsingular and have no common projective zero since
+\(N-5D=-704b^2\). For an explicit check take
+\[
+ U=\begin{pmatrix}0&5\\1&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}0&729\\5&0\end{pmatrix},\qquad \gamma=754.
+\]
+At 19 choose the matrix parameters \((a,b,c)=(-2,1,1)\).
+The denominator for d is 11 modulo 19 and \(d=2\).
+In the affine coordinate on the projective line the reduction
+of A has image 9 and kernel 10, the roots of D.
+The determinants of B,C and the fourth matrix reduce to
+\(4,-4,13\). To evaluate T apply the following maps in sequence
+\[
+ t\longmapsto\frac{t+14}{10t+1},\qquad
+ t\longmapsto\frac{t+5}{t+1},\qquad
+ t\longmapsto\frac{t+7}{5t+1}.
+\]
+Thus \(9\mapsto-1\mapsto\infty\mapsto4\) and
+\(0\mapsto14\mapsto0\mapsto7\). In particular the two choices
+0 and 9 for the initial residue give respectively two and
+three hits among indices \(0,1,4,5\). If 19 is already
+prescribed, use the general argument at another split prime.
+
+** Reduction of the root number to the lemma
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-359454fa5a52
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+The following calculation makes explicit why the fitted
+small-prime rules in [[file:../C1358/report.org][C1358]] play no part. Take
+\(S=\{2,3,5,11\}\). With \(z=N/D\) and \(d=z-5\), the
+short Weierstrass model in =sym5-fano-family= has discriminant
+\(2^{12}3^{12}d^6(z+27)^2z^3\), by the identity
+\[
+ (z^2-486z-19683)^2-(z+27)(z+243)^3=-1728z^3.
+\]
+Scaling by \(b/D\) as in [[file:../C1358/symbolic.gp][the model identities]] gives coefficients
+and discriminant
+\[
+ A_E=-27\cdot704^2\cdot256\,PR,\quad
+ B_E=-54\cdot704^3\cdot32\,P S_0,\quad
+ \Delta=2^{58}3^{12}11^6 N^3P^2D .
+\]
+At \(p\notin S\) the three forms D,N,P have disjoint zero sets
+modulo p, by their pairwise linear combinations eliminating
+\(a^2\). A zero requires b a unit.
+
+- At \(p\mid D\), \(R=-88b^2\), \(P=-22b^2\) and
+  \(S_0=N^2\bmod p\). At \(p\mid N\) one has
+  \(R=21384b^2/5\), \(P=594b^2/5\), \(S_0=-19683D^2\bmod p\).
+  In either case \(c_4\) is a unit. The unit \(-c_6=864 B_E\)
+  has square class 1 in the first case and 5 in the second,
+  by the displayed constants. In the second \(5a^2=729b^2\)
+  makes 5 a square. Thus reduction is split multiplicative
+  and the symmetric fifth contributes \(-1\) independently of
+  valuation by the special representation formula.
+- At \(p\mid P\) put \(k=v_p(P)\). Then \(S_0=-5832D^2\bmod p\),
+  so \(v_p(B_E)=k\) and \(v_p(A_E)\ge k\). Scaling by
+  \(p^{k/6}\) over a tame extension gives good reduction with
+  zero linear coefficient on the special fibre. Tame inertia
+  acts through the scaling automorphisms with order
+  \(e=6/\gcd(6,k)\), since the scaling factors on x and y
+  have exponents two and three. Its eigencharacters on the
+  unitary two-dimensional system are \(\chi,\chi^{-1}\) with
+  \(\chi\) of order e. The symmetric fifth has root number
+  \(\chi_4(p)^k\), where \(\chi_4(p)=(-1)^{(p-1)/2}\).
+- Elsewhere outside S reduction is good.
+
+For the middle assertion, when Frobenius preserves the two
+characters, decompose into inverse pairs with exponents 1,3,5.
+This includes scalar inertia after diagonalizing Frobenius.
+The product of the local signs for a pair \(\nu,\nu^{-1}\)
+is \(\nu(-1)\). The result is \(\chi(-1)^9=\chi(-1)\).
+For odd e this equals 1. For even e its 2-part has order two
+and gives \(\chi_4(p)\), as k is then odd. In the remaining
+case \(e=3,6\) and Frobenius interchanges the two characters.
+The first and fifth pairs are isomorphic determinant-one
+systems. Indeed Frobenius exchanges the two lines with square
+\(-1\) on each pair and \(\chi^5=\chi^{-1}\).
+Their signs multiply to 1. The middle pair has scalar inertia
+\(\chi^3\), trivial or quadratic respectively. Its Frobenius
+eigencharacters are inverse, giving the same answer by the
+pair formula. This proof uses standard local constant identities
+and no sign evaluation at a wild prime.
+
+Consequently the product of the contributions at primes
+dividing P outside S is
+\[
+             \chi_4\left(|P|\prod_{p\in S}p^{-v_p(P)}\right).
+\]
+It is locally constant on boxes avoiding the roots of P in
+the indicated completions. Use the real sign of P, the unit
+of P modulo four after removing its 2-power, and the valuations
+at the odd primes in S. Projective primitive representatives
+differ locally by units whose squares are 1 modulo four at 2.
+At each prime in S shrink to a neighborhood where the elliptic
+curve remains smooth and the Tate module for an auxiliary
+prime different from the residue characteristic is unchanged.
+This is the local constancy theorem recorded in Proposition 3.3
+of Dokchitser–Dokchitser. It fixes the symmetric fifth local
+root number, since its Weil–Deligne representation is fixed.
+The infinite place is fixed by the Hodge types. Thus on a
+smaller box the global sign equals a constant times the
+W of the lemma for D,N. This proves the result.
+
+For the seed congruences one may shrink directly around \(u=7\)
+at the indicated finite places. At 11 the exact Tate behaviour
+is locally fixed by further shrinking. At 29 the seed has good
+reduction. The two reductions at 5 and 71 used in C1359 §2
+are unchanged. In particular the local conditions required to
+retain the *specific* class do not conflict with the new
+variation. This conclusion concerns the sign on the original
+curve before any variation of the CM field.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-3593dde51106
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+Two external primary sources used, both =partial=, zero read
+cover to cover. Shared-cache PDF hashes were checked against
+the cited bytes. This is a proof investigation with no priority
+or forward-citation verdict.
+
+- Tim and Vladimir Dokchitser, [[https://arxiv.org/abs/0906.1815v1][Root numbers and parity of ranks of
+  elliptic curves]], =partial=, arXiv v1 (2009), Proposition 3.3
+  and proof p. 8, cache text 471–491. The cited result fixes a
+  chosen auxiliary Tate module in a small coefficient neighborhood.
+  It suffices after taking a symmetric power. Cache
+  =arXiv:0906.1815=, SHA-256
+  =b0c625d49e99cfd7af1ef95d8bd7ec729dc2eba4a762b4869838f6052b103707=.
+- Neil Dummigan, Phil Martin and Mark Watkins, [[https://doi.org/10.4310/PAMQ.2009.v5.n4.a5][Euler Factors and
+  Local Root Numbers for Symmetric Powers of Elliptic Curves]],
+  =partial=, publisher PDF (2009), §3 local identities (ε6′),(ε7),
+  Proposition 4.1(3), case of good reduction, Proposition 5.1(2)
+  and first lines of proof, Proposition 6.1(2) cyclic cases,
+  cache text 306–333, 413–442, 477–496, 510–542 and 645–689.
+  The argument above uses the multiplicative formula and inverse
+  pair identity, with the special cyclic computation given directly.
+  Cache =10.4310/PAMQ.2009.v5.n4.a5=, SHA-256
+  =2117e594cb278522034646bcde9eb533139eac3ba08e23d2fc40c6f40f059d13=.
+
+Local directed reads at monorepo =73a76e83d11b=, depth =partial=,
+were [[file:../C1358/report.org][C1358]] result, proportions and local computation,
+[[file:../C1358/symbolic.gp][the polynomial identities]], [[file:../C1359/report.org][C1359]] §2 and start of §4,
+[[file:signs.org][the twist argument]] local signs and source record,
+[[file:descent.org][the descent argument]] first dichotomy and sign evidence, and
+=papers/sym5-fano-family/sym5_fano_family.tex= lines 43–76
+for model and theorem statement. The local arithmetic and
+matrix identities above are by hand. No reliance on a sign
+census, a replay, or a fitted wild formula.
+
+The initial web screen for cancellation results used queries
+on “Chowla binary quartic forms product two irreducible binary
+quadratic parity Liouville”, “Frantzikinakis quadratic forms
+distinct discriminant multiplicative functions”, and “binary
+quadratic forms two Elliott conjecture”. Depth was snippets
+and =abstract/metadata only=. No inference from coverage or
+from a missing theorem is used. The query “local constancy
+root numbers elliptic curves close coefficients Weil
+representation Dokchitser” led to the first primary input above.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27345-7f38-7215-9a4e-35922bbc805b
+:ADDED: [2026-12-13 Sun 23:37]
+:END:
+
+- Settled. The two reciprocal symmetries of u preserve the sign.
+  The eight vertices need no sign-reversing involution. They
+  compare two factorizations of a linear transformation. The
+  resulting odd product forces both signs on one box.
+- Settled. The mechanism extends to arbitrary prescribed weights
+  \(\epsilon_p,\eta_p\in\{\pm1\}\) at the prime divisors of
+  f and g respectively. If \(\epsilon_r=-1\) at arbitrarily
+  large split primes of f, the same proof applies. Exchange f
+  and g for the other case. Every paired divisibility contributes
+  a square regardless of its weight. This allows arbitrary
+  behavior of the weights at the other primes.
+- Limit. With multiplicities the singular edge at r gains an
+  extra valuation when the input hits Y. Indeed
+  \(f(Ax)=\det(A)f(x)\) on local representatives and removing
+  common factors changes the valuation by an even number. Each
+  matrix occurs twice in the walk, so the parity of the sum of
+  valuations is then fixed. No cancellation theorem for the
+  Liouville function follows.
+- Open. A height lower bound on a rational box gives no such
+  bound in the thinner set of integers with the same congruences.
+  A fixed fractional linear map with nonconstant denominator
+  sends only finitely many integers to integers, by the determinant
+  divisibility test. Exact sign proportions and simultaneous
+  nonvanishing of the three companions also remain separate.
+  The immediate next gate is independent proof review of the
+  parity lemma and the local sign reduction.

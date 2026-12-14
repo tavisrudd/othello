@@ -1,0 +1,204 @@
+#+title: A fixed field with no sign-forced zero on a positive proportion of fibres
+#+date: 2026-12-13
+
+Private C1555 proof candidate. Combine the [[file:sign-progressions.org][eight transformations]],
+[[file:signs.org][the coprime-twist formula]], [[file:minimal-bypass.org][the direct implication]] and [[file:cofinite.org][four inertia groups]].
+The sign assertion is independent of either vanishing argument.
+There is no claim about the proportion among integers.
+
+* Conclusion and order of choices
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-323a45ad4c27
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+There exist a single biquadratic CM field
+$F=\mathbf Q(\sqrt d,\sqrt{-t})$, with d and t distinct positive
+primes, and a positive constant c with the following property.
+For all sufficiently large H, at least $cH^2$ rational parameters
+of height at most H on the reciprocal Fano open satisfy
+
+1. The four symmetric-fifth root numbers for the fundamental
+   discriminants $1,d,-t,-dt$ are *all positive*.
+2. The classes $A_u,B_u$ are independent at seven, the direct
+   class survives at 29, and the elliptic image at 29 is full.
+3. Under the direct inputs (D) for these systems at 29,
+   the product of their four central values is zero. At least
+   one of the four rational factors has order at least two.
+   This gives order at least two over F as well.
+
+There is no asserted identification of that factor. For one
+fixed discriminant among the four, at least the corresponding
+positive *upper* density follows by pigeonholing. The positive
+*lower* density in the statement concerns the same F for every H.
+We do not need the ineffective specialization theorem for this
+conclusion. It supplies a further improvement below.
+
+* Fix the transformations first
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-3239ee605515
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+Choose seed neighborhoods at 5, 23, 97, 29 and 71 as in
+=sym5-fano-family=, Theorem =thm:family-selmer=, and
+[[file:../C1359/report.org][C1359 §2]]. At 11 impose $u\equiv7\bmod11^3$.
+The forms $N=5a^2-729b^2$ and $D=a^2-5b^2$ have 11-adic
+valuations 2 and 1. Thus $z=N/D$ has valuation one and
+$j=(z+27)(z+243)^3/z^3$ has valuation $-3$.
+In the [[file:../C1358/report.org][integral model]], $P=a^2-27b^2$ and
+$R=31a^2-243b^2$ have valuation one, while
+$N^2-486ND-19683D^2$ has valuation two. Dividing the linear
+and constant coefficients by $11^4$ and $11^6$ gives an
+integral model with unit $c_4$, hence multiplicative reduction.
+Consequently the conductor exponent of the symmetric fifth
+at 11 is five. This also gives a transvection at 29 on elliptic
+torsion, since the Tate valuation is three. The nonsplit
+elliptic characteristic polynomial at 5 gives another fixed
+line by conjugation, so the determinant and the two root
+groups give the full image. This proof retains the 11-adic
+condition even though the two-place argument in
+[[file:minimal-bypass.org][the dependency audit]] removes it for full image alone.
+
+Use the walk in [[file:sign-progressions.org][the parity lemma]] in this box. Fix its eight
+rational transformations $g_i$ and the smaller input box on
+which all their outputs meet these seed conditions and the
+product of the eight rational root numbers is $-1$.
+Choose primitive integral matrices for the transformations.
+All are nonsingular over the rationals. Pick one rational
+input $x_*$ in this box away from all poles, zero sets of the
+three discriminant forms on all vertices, and excluded fibres.
+Use the integral quadratic forms $D_i=D\circ g_i,N_i=N\circ g_i$,
+and $P_i=P\circ g_i$, on homogeneous input pairs.
+
+Let S contain all primes through 37, all the prescribed places
+of the box, primes dividing any matrix determinant, and primes
+of bad reduction for the forms or for pairwise resultants
+*within each vertex*. Enlarge by the prime divisors of
+$D_i(x_*)N_i(x_*)P_i(x_*)$ for every i, using one fixed
+primitive input pair. Thus all sixteen nonzero D and N values
+at this sample are S-units. Preserve their S-valuations and
+their real signs by shrinking the input box about the sample.
+These are local conditions on primitive pairs, independent of
+multiplication by local units. No sign of a single vertex has
+to be preserved at this step.
+
+* Choose the field, then vary the input
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-3238cf147656
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+Choose primes $d,t$ outside S. Require $d\equiv1\bmod8$ and
+$-t\equiv1\bmod8$. At every odd prime of S other than 11
+and 29 require both discriminants to be nonzero squares.
+At 11 take d square and $-t$ nonsquare. At 29 take both
+nonsquare. We may also require d nonsquare at the single
+large coefficient chosen below by including it in S in
+advance and exempting it from the square prescription.
+That larger prime is good for every fibre. These choices
+exist by CRT and Dirichlet. Shrink the input at d and t to
+the projective residue of $x_*$. Thus both are good primes
+at every vertex.
+
+Retain only inputs for which each of the sixteen D and N
+values is squarefree outside S. No mutual coprimality
+across vertices is imposed. For a retained x and any one
+such value $Q(x)$ let
+\[
+ Q^{(S)}(x)=|Q(x)|\prod_{p\in S}p^{-v_p(Q(x))}.
+\]
+It is a square modulo both d and t. Indeed the valuations
+and signs are fixed and $Q^{(S)}(x_*)=1$. At either test
+prime the primitive vectors for x and $x_*$ differ by a
+unit scalar on reduction, contributing a square.
+
+Write $M_i$ for the symmetric-fifth conductor at vertex i.
+Outside S the matrix preserves local primitivity.
+At a prime dividing $D_iN_i$ there is multiplicative
+reduction, with conductor exponent five in rank six.
+At a prime dividing $P_i$ there is good or tame potentially
+good reduction. In the latter case tame inertia contributes
+inverse pairs, so its invariants have even dimension and
+the conductor exponent is even. This uses the local calculation
+in [[file:sign-progressions.org][the sign proof]]. Other primes outside S contribute zero.
+Consequently the square class of the prime-to-S conductor is
+exactly that of $D_i^{(S)}(x)N_i^{(S)}(x)$. At S the character
+conditions see only the odd exponent at 11. Therefore
+\[
+ \chi_d(M_i)=+1,\qquad \chi_{-t}(M_i)=-1.
+\]
+The [[file:signs.org][twist formula]] gives four equal signs at *every* vertex.
+Since an odd number of the eight original signs are negative,
+at least one vertex has all four positive. It is essential
+that the S valuations were held fixed only after choosing
+the sign-changing box. Forcing the values squarefree at the
+exceptional prime of the walk could destroy that argument.
+
+* Elementary simultaneous squarefree sieve
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-32378ab5de8d
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+For any prime $p\notin S$ at most 32 projective residue
+classes are roots of the sixteen forms. Since $p>37$ we
+can avoid every root. For any fixed Y impose the squarefree
+conditions for primes through Y by counting primitive vectors
+in the box. The limiting density is positive uniformly in Y.
+Indeed away from the fixed places and d,t each form has
+at most two simple projective roots and each lifts uniquely
+modulo $p^2$, so the conditional loss at p is at most
+$32/(p^2+p)$. The product converges to a positive value.
+Here finite congruence densities use primitive-pair counting
+by Möbius inversion as in the walk. At d,t the conditions
+are automatic in the chosen classes.
+
+For the tail take primitive vectors in a square of radius H.
+For a nonzero value divisible by $p^2$ one has $p\ll H$.
+On either affine chart modulo p there are at most two roots
+modulo $p^2$. Fixing the coordinate which is a unit gives
+$O(H^2/p^2+H)$ pairs per form. Summing over primes above Y
+up to $O(H)$ costs $O(H^2/Y+H^2/\log H)$ for the fixed list.
+Exclude zero values first. Take Y sufficiently large, then
+let H grow. This proves a positive lower density. Each output
+height is at most a fixed multiple of the input height and
+each output has at most eight preimages. Rescaling H proves
+the assertion.
+
+* Further consequence and limits · ej and tt
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-32362f7f9932
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+For any sufficiently large fixed $\ell\equiv7\bmod60$ as in
+[[file:cofinite.org][the four-puncture argument]], impose the extra condition at
+$\ell$ above. Under the direct inputs also at $\ell$ the
+same fixed field then has a base-changed zero for *all but
+finitely many* rational parameters. The positive-density
+subfamily just constructed is where this implication cannot
+be explained by any of the four signs. The two coefficient
+primes have separate uses. A single large prime and the
+cofinite theorem would suffice after deleting finitely many
+points from the box.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2734b-555a-70da-8389-3235c879ce98
+:ADDED: [2026-12-13 Sun 23:44]
+:END:
+
+- Settled. A fixed field is possible. Freezing one sample
+  makes the otherwise unbounded part of every conductor a
+  square at both new discriminant primes after a quadratic
+  squarefree sieve.
+- Settled. This sieve applies separately to each transform,
+  even if two transformed forms coincide up to a scalar.
+  Counting divisibility on each affine chart avoids a
+  theorem on squarefree values of high-degree polynomials.
+- Open. The identity of the vanishing factor can vary with
+  the fibre. The argument does not give order exactly two,
+  nonvanishing of any particular twist or exact Selmer rank.
+- Inputs. This is a proof deduction from the linked reports.
+  No numerical experiment or priority claim is involved.
