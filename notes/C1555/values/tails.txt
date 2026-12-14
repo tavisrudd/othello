@@ -1,0 +1,4 @@
+d=-3 t=1 normalized_tail_upper=0.00035717003174795536
+d=-3 t=1.125 normalized_tail_upper=0.0009014015822685906
+d=24 t=1 normalized_tail_upper=8.33249118841195e-5
+d=24 t=1.125 normalized_tail_upper=0.0002102998764712538

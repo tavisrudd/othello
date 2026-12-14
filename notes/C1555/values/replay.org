@@ -1,0 +1,86 @@
+#+title: C1555 · Two smoothings and complete prime checks
+#+date: 2026-12-13
+
+* Test and outcome
+:PROPERTIES:
+:ID: org:01a27256-1f90-7668-8250-81dc77f38c83
+:ADDED: [2026-12-13 Sun 19:16]
+:END:
+
+The two runs with the extra Euler quadratic at 3 now have a
+second full native summation. For each twist, the new traversal
+evaluated the central formula with t=1 and t=9/8 in one pass.
+The latter uses scales $(9/8)/\sqrt N$ and $(8/9)/\sqrt N$.
+The old single-arm sums, smooth sums, bins, term counts and
+large-prime digest were reproduced exactly in the first arm
+despite a different worker count and mesh range. Rounding
+radii can change with the mesh. See [[file:repeat.txt][the three arms]],
+[[file:tails.txt][normalized tail bounds]] and [[file:traces.txt][prime checks]].
+
+| d | t | Truncated interval | Upper bound on omitted tail | Outward enclosure |
+|---+---+--------------------+-----------------------------+-------------------|
+| −3 | 1 | 0.0080571304 ± 3.17e−11 | 0.000357171 | [0.00769995,0.00841431] |
+| −3 | 9/8 | 0.0080571304 ± 3.17e−11 | 0.000901402 | [0.00715572,0.00895854] |
+| 24 | 1 | 4.2016423535 ± 3.48e−11 | 0.000083325 | [4.20155902,4.20172568] |
+| 24 | 9/8 | 4.2016423535 ± 3.49e−11 | 0.000210300 | [4.20143205,4.20185266] |
+
+One printed Arb ball for the asymmetric −3 evaluation
+is centred at zero with radius 0.00896. It loses the lower
+endpoint in formatting. The separate truncated and tail
+bounds above suffice without reading hidden digits from that
+ball. At s=3 and sign +1 the reflection multiplier is one.
+Use the native arm plan, add both omitted tails and divide
+by the real gamma product at 3 as in evaluate.rs. For example
+$0.0080571304-3.17\cdot10^{-11}-0.000901402>0.00715572$.
+The two smoothings test consistency with the functional
+equation. Their agreement is not a proof of it.
+
+The separate point-order verifier proved all 127905887 good
+traces through 2640000000 for −3 and all 17785472 through
+330000000 for 24. Each skipped exactly 2,3,29. The good
+counts equal small plus large counts less the three bad primes.
+The ap text stream and AFE large-prime binary stream use
+different hash formats. No equality of those hashes is claimed.
+Both native producers call the same deterministic elliptic
+trace routine. The point-order check is independent of that
+routine. The original [[file:spot.py][coefficient controls]] further check the
+local expansions. Neither a separate implementation of the
+whole summation nor an independent proof of the error kernel
+is claimed. See [[file:../wild.org][local factors]] and [[file:../local-transfer.org][automorphic transfer]].
+
+* Replay from the repository root
+:PROPERTIES:
+:ID: org:01a27256-1f90-7668-8250-81db211551d5
+:ADDED: [2026-12-13 Sun 19:16]
+:END:
+
+Use the library and binary fingerprints of [[file:manifest.txt][the original run]].
+These commands require the native artifacts described in
+[[file:method.org][the method]]. No source in Ergodis changes. The card-local
+consumer retains the same quadratic root bound. No Evolve
+rewrite is needed. The final consumer adds a separate tails
+mode after the three-arm run. The trace filter drops timing.
+The new [[file:repeat.sha256][manifest]] hashes the old manifest too.
+
+#+begin_src bash
+set -eo pipefail
+cd notes/C1555/values
+sha256sum -c repeat.sha256
+bash manifest.sh | cmp - manifest.txt
+nix develop ~/src/ergodis/nix -c bash repeat.sh tails | cmp - tails.txt
+nix develop ~/src/ergodis/nix -c bash repeat.sh values | cmp - repeat.txt
+bash repeat.sh traces | cmp - traces.txt
+#+end_src
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27256-1f90-7668-8250-81daf55baa28
+:ADDED: [2026-12-13 Sun 19:16]
+:END:
+
+The small margin on −3 survives the asymmetric test even
+with the more expensive tail. The apparent zero in the
+rounded display is resolved by retaining the two error terms.
+The remaining trust in common summation and interval code
+is distinct from the automorphic question in [[file:../specialist.org][the review brief]].
+No new external source reads for this replay.

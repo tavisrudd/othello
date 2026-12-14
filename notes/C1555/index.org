@@ -59,3 +59,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 [[file:wild.org][Local factors and signs]] · [[file:local-transfer.org][Automorphic normalization]] · [[file:null/report.org][176c2 zero and positive controls]].
 
 [[file:specialist.org][Directed question on Peng at 89]] · [[file:../C1554/two-routes.org][Two routes for both fibres]].
+
+[[file:values/replay.org][Full trace checks and two smoothings]].
