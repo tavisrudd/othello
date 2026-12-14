@@ -1,0 +1,38 @@
+#+title: sym5-fano-heights · scope of the quadratic comparison
+#+date: 2026-12-14
+
+Tavis Rudd approved this focused correction on December 14
+(“let's fix heights”) following [[file:../C1567/review.org][the companion review]]. Preserve
+the existing paper, title, priority wording, conventions, evidence
+and reader. Authority =04cbcb34ef8db18ce0ed48d59e1136a25b0f3e7a=,
+PDF SHA-256 =bba90ad039aa0b0c146996e5bcdad5ef91564e737e1869d19ac403f17667288c=.
+Existing mirror =7f6ca5121a341ee2efd67b08f5704effe6945642=.
+
+* Revision brief
+:PROPERTIES:
+:ID: org:01a2759c-aee8-70a0-afc2-209a161e43b4
+:ADDED: [2026-12-14 Mon 10:32]
+:END:
+
+An arithmetic geometer studying the Bloch–Kato leading term and
+an adjacent reader reproducing the numerical comparison need
+to know what is measured without central vanishing. Keep the
+height calculation, primitive period and independent derivative
+estimate in the foreground. Explain why evenness of the completion
+and positivity of the second derivative suffice once the constant
+term vanishes. Display the extra input where the computation drops
+that term, and where the arithmetic criterion interprets the result.
+
+Use [[file:../../papers/sym5-fano-heights/sections/analytic-enclosure.tex][the two enclosures]] and [[file:../../papers/sym5-fano-heights/sections/arithmetic.tex][the arithmetic criterion]].
+Retain all five arithmetic assumptions. Separate L(3)=0, supplied
+by either (P) or (D) of =sym5-fano-selmer= v0.7.0, Theorem 1.2
+and §6.5. Use Theorems 1.1 and 6.14 there for the independent
+seven-primary data. Keep the period convention of Dummigan–Watkins
+Proposition 3.3(2) and the determinant convention of Bloch–Kato
+§§5.11–15. No new assessment of these external inputs or of priority.
+
+Review the claim map and supplement against the two calculations,
+rebuild statement and file pins for the reviewed changes only,
+check the rendered text, public summary and local standalone copy.
+The numerical witnesses and all protected blocks are fixed.
+No release or external communication.

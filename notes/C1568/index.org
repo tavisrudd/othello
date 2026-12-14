@@ -2,13 +2,19 @@
 :PROPERTIES:
 :CARD_ID:  C1568
 :LANE:     cubic-threefolds
-:TODO_STATE: TODO
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   C1567 related-paper check found a dependency on the earlier analytic claim. Separate the derivative-only estimate from claims using (P) or (D).
 :CREATED_BY: gpt-6.3-astra-xhigh
 :SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :ID: org:01a2758b-fdb4-7688-b0a6-d6ba1c5b6c78
 :ADDED: [2026-12-14 Mon 10:13]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 10:30]
+  Note: Tavis approved the sym5-fano-heights correction. Check central vanishing, the sharp comparison and all downstream uses.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 #+title: C1568 — sym5-fano-heights — qualify the use of central vanishing for 176c2
 #+date: 2026-12-14
@@ -30,7 +36,7 @@ conclusion without its hypotheses. The basis at seven stands separately.
 :ADDED: [2026-12-14 Mon 10:13]
 :END:
 
-Scope after approval is =papers/sym5-fano-heights/=, its summary
+The [[file:brief.org][approved correction]] covers =papers/sym5-fano-heights/=, its summary
 entries as required and this card. Check its formal annotations before
 touching any dependent claim. Keep the evidence and public version
 history intact.
