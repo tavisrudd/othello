@@ -8,8 +8,8 @@
 
 Keep the local classification independent of the global vanishing proof.
 
-1. [[file:../C1559/index.org][C1559 · full proof review]] and [[file:../C1560/index.org][C1560 · priority audit]] in parallel → [[file:../C1561/index.org][C1561 · frobenius-avoidance]].
-2. In parallel, [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — verify the supported diagonal, the class at 29 and the analytic bounds for [[file:../C1562/index.org][C1562 · private revision]].
+1. [[file:../C1561/index.org][C1561 · frobenius-avoidance]] — first public release at Tavis's discretion.
+2. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — test the two central-vanishing arguments in [[file:../C1562/index.org][C1562 · private revision]]. Keep the released text frozen during review.
 3. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — test the second fibre at 89, then the family theorem over the biquadratic field.
 
 Keep author questions separate · [[file:../C1556/index.org][C1556]] · [[file:../C1557/index.org][C1557]] · [[file:../C1558/index.org][C1558]].

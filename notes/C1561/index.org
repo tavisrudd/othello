@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1561
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested a plan for a quiet DOI before the global Bloch–Kato review finishes. Private planning only until charter approval.
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -16,6 +16,10 @@
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state TODO → STARTED [2026-12-13 Sun 22:28]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 23:10]
+  Note: Local preprint and summary verified. See checklist.org and review.org. Public release remains with Tavis.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -41,10 +45,15 @@ and [[file:brief.org][the editorial brief]]. See [[file:review.org][reviews and 
 Use [[file:../C1559/disposition.org][proof disposition]] and [[file:../C1560/audit.org][comparison]]. Prepare papers/frobenius-avoidance,
 its release metadata and authorized local export. Keep reviews private.
 
-* TODO frobenius-avoidance — prepare the independent working preprint for local export
+* DONE frobenius-avoidance — prepare the independent working preprint for local export
 :PROPERTIES:
 :ID: org:01a272f5-498e-7395-a5b6-79e3081e1bf6
 :ADDED: [2026-12-13 Sun 22:10]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 23:10] \\
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Assemble, review and validate one standalone paper.

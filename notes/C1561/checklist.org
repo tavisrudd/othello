@@ -71,7 +71,7 @@ previous PDF. Calibration and scope use the [[file:../C1560/audit.org][partial s
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -81,3 +81,43 @@ companion or Lean claim is in scope. The visual item is discharged
 as inapplicable. The last item records the downstream verification
 once a local repository exists. The review record and
 [[file:brief.org][approval]] stay private.
+
+* Local export
+:PROPERTIES:
+:ID: org:01a2732c-29a7-7702-b9ea-7a251b04f9f3
+:ADDED: [2026-12-13 Sun 23:10]
+:END:
+
+Immutable authority =06c2150a25f7b235665e498dbcab8a51138d2588=.
+Its manuscript is the [[file:review.org][reviewed final source]]. The repository
+registry and paper identity are active. The plan included all
+20 tracked files and the reference audit found zero issues.
+Both protected disclosures were compared verbatim immediately
+before materialization. There is no computational SHA256SUMS
+file for this proof. No release material was excluded.
+
+The new =~/src/math-papers/frobenius-avoidance= was absent.
+Created from that tree by =papers/scripts/export-paper-repos.py
+materialize=. The exporter verified all 23 files, including its
+three support files, before and after the first commit. The
+content SHA-256 is
+=52cf2408cc5a4351b4d7dd73ec543d0220ca100c1716b231582eea6d7e2c4986=.
+=make release-check= in the standalone repository reproduced
+=c47fac097ddb17e64438c88e51ccdbba2c3553b983635fa6fe33a7e6d950210c=.
+The local main tip and lightweight tag =v0.1.0= both resolve to
+=8a8077a5cdeda94d5b80d0c37c2fa25817bf91b9=. Origin is set to
+=git@github.com:tavisrudd/frobenius-avoidance.git=. No push.
+
+The catalogue, abstract, Mermaid node and guide totals passed
+=python3 papers/scripts/check_summary.py=. Read the rendered
+connection between the two arithmetic entries in a local
+Mermaid render. There are 66 manuscripts, 62 repositories,
+nine areas, 37 guides and 30 guided papers. Only the three changed
+summary files were copied, after byte comparison of the preceding
+versions. Local math-papers-summary tip
+=82770eaba39959f0a799ed0814fa046284f4bc9a= matches those files.
+
+No public deposit was requested or made. Concept and first-version
+links await an actual release by Tavis. The local summary links
+assume that GitHub repository name. No editorial blocker remained.
+The discovery-track check found only intended tests of this theorem.
