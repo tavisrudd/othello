@@ -49,6 +49,17 @@ without transporting both actions does not prove that factor.
 This is a correction to our deduction. No error in the source's
 own convention is asserted.
 
+This calculation uses the canonical model over \(F\).
+Milne 13.6 and Remark 13.8 give descent of the translations
+and the determinant morphism over the common reflex field.
+One can check the latter directly on components using (56).
+The derived group is a restriction of scalars of a special
+unitary group and is simply connected. The determinant is
+the abelian quotient, and the real norm-one torus is connected.
+The component formula translates the finite determinant by
+the same reflex norm. Thus the argument uses more than a
+complex identification of the two spaces.
+
 * Pin the roots one prime at a time
 :PROPERTIES:
 :ID: org:01a27537-f555-7368-9510-715a8d7468d0
@@ -65,7 +76,10 @@ For the opposite action, inverting translations exchanges
 the spherical roots with their inverses. Precomposition
 by a central element on compact induction alone introduces
 no additional dual. The split group is a product of two
-general linear groups. Fargues–Scholze I.9.6 and DHKZ I
+general linear groups. Use Fargues–Scholze IX.7.4 for
+the usual semisimple parameter. The cyclotomic correction
+in IX.7.3 is for unnormalized induction. With normalized
+induction the half modulus accounts for it. I.9.6 and DHKZ I
 Proposition 9.1 give a single signed standard weight on the
 distinguished factor, zero on the other, with trivial Weil
 action on the highest line. This excludes an extra Weil scalar.
@@ -80,9 +94,9 @@ even the union of the two bounds
  \lambda\in s\{\alpha_i\}\ \cup\ s\{\alpha_i^{-1}\},
  \qquad s=P^{d/2}.
 \]
-Choose \(\chi\) with \({\rm ord}(b^2)>N\). To see existence,
-the ray order of \(t\) can be made larger than \(2N\).
-For each \(1\le k\le2N\) a rational norm-one witness to
+Write \(A=\{\alpha_i\}\). Choose \(\chi\) with \(b^2\notin A/A\).
+Indeed the ray order of \(t\) can exceed any prescribed \(M\).
+For each \(1\le k\le M\) a rational norm-one witness to
 \(t^k\) being trivial would have prescribed nonzero opposite
 valuations at the pair, zero elsewhere. With the level inside
 the bounded subgroups at all other places there are finitely
@@ -91,31 +105,43 @@ norm-one CM units. None equals one. A deep congruence at one
 other prime excludes the finite union. Keep the full torus
 level at \(P\). The quotient is finite abelian and a character
 of the cyclic subgroup of the indicated order extends to it.
+Thus \(b^2\) has unbounded order and avoids any fixed finite
+set for a suitable choice.
 
 At a common deeper level away from \(P\), multiply the
-eigenvector by \(f^j\circ\det\) for \(0\le j\le N\).
+eigenvector by \(f\circ\det\).
 This pullback of a degree-zero class is invertible under
 cup product and changes the geometric eigenvalue to
-\(\lambda b^j\). Pullback to a deeper neat level is injective
+\(\lambda b\). Pullback to a deeper neat level is injective
 over the field by trace. Since the character is unramified at
-\(P\), the distinguished normalized roots become \(b^j\alpha_i\)
-by translation. The other factor is irrelevant. Apply the
-same local theorem to each twisted vector on the full tower.
-If \(\lambda\notin s\{\alpha_i\}\), the direct bound fails for
-*every* twist. Thus
+\(P\), the distinguished normalized roots become \(b\alpha_i\)
+by translation. Indeed the \(i\)-th minuscule operator
+acquires the factor \(b^i\). The other factor is irrelevant.
+Apply the same local theorem to the twisted vector on the full
+tower. If \(\lambda\notin sA\), the direct bound fails both
+before and after twisting. Thus
 \[
-       \lambda b^{2j}\in s\{\alpha_i^{-1}\},
-             \qquad 0\le j\le N ,
+       \lambda\in s A^{-1},\qquad
+       \lambda b\in s b^{-1} A^{-1},
+       \qquad b^2\in A/A ,
 \]
-which is impossible. No uniform choice of sign in the initial
-bound is needed. No claim that the twists preserve the
+contradicting the choice. No uniform choice of sign in the
+initial bound is needed. No claim that the twist preserves the
 localization or the level away from \(P\) is needed either.
 
 In these conventions the bounding roots are
 \(P^{d/2}\alpha_i\) on geometric and
 \(P^{-d/2}\alpha_i^{-1}\) on arithmetic Frobenius.
-By LTXZZ 3.1.8(2) and 3.2.4(2) this gives the bound of
-\(r_\pi\) with the indicated split naming. Extend by
+Use LTXZZ 3.1.8(2) for the split naming. Their 3.2.4(2)
+applies to a relevant cuspidal transfer. For the two-block
+odd transfer apply LTXZZ deformation 2.3.3 to the individual
+regular algebraic conjugate self-dual cuspidal twists
+\(\Pi_b\mu^{N-b}\) in =06b-packets.tex= and tensor with
+the character of \((\mu^{-1}|\cdot|^{-1/2})^{N-b}\).
+The scalar exponents add to \((1-N)/2\) and the \(\mu\)
+powers cancel. This gives the bound of \(r_\pi\) also in
+rank seven, including the singleton by class field theory.
+Extend by
 Chebotarev using divisibility by the characteristic polynomial
 of \(W\) of the \(\dim W\)-th power of that of \(r_\pi\).
 This is spectral containment only. One may consistently
@@ -198,14 +224,29 @@ not follow that \(r_\pi^c\simeq r_\pi\) on a raised branch.
 :END:
 
 - [[https://www.claymath.org/library/proceedings/cmip04.pdf#page=356][Milne, Introduction to Shimura Varieties]], geometric Artin
-  convention (51), cocharacter before 12.2, 12.4(b), (52)–(54).
+  convention (51), cocharacter before 12.2, 12.4(b), (52)–(54),
+  13.6–8 and the component formula (56).
   Partial check of the Clay volume, SHA-256
   88ba9a23fa62e2f62f14af7a5a2a8ffb062be29fc4590bf39c60c173add0a8a7.
 - [[https://people.math.harvard.edu/~kisin/dvifiles/lr.pdf#page=18][Kisin 1.3.1]], as cited by DHKZ II §1.7, cache 10.1090/jams/867,
   SHA-256 d3c19cddc9e8b073428de559a7215aae4f793490227b6c71d87477ccdb5d994a.
   The coordinate choice above is explicit in Milne.
 - [[https://arxiv.org/abs/2603.24921v1][DHKZ II]] §§1.7, 3.3.1–2, 4.2.2, 5.3.8, 5.5.4–10 and
-  the beginning of 6.1.2. [[https://arxiv.org/abs/2408.01348v3][DHKZ I]] 9.1. [[https://arxiv.org/abs/2102.13459v4][Fargues–Scholze]] I.9.6.
+  the beginning of 6.1.2. [[https://arxiv.org/abs/2408.01348v3][DHKZ I]] 9.1. [[https://arxiv.org/abs/2102.13459v4][Fargues–Scholze]] I.9.6,
+  IX.7.3–4.
   Hashes in [[file:containment.org][containment]]. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] p. 9, 3.1.8,
   3.2.1, 3.2.4, 3.2.10–11 and footnote 10, hash in
   [[file:packet-forcing.org][the packet audit]]. Partial reads throughout.
+- [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation]] 2.3.2–3, lines 394–431, SHA-256
+  fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
+
+Terra flagged the two inversions. An isolated Astra xhigh
+directed read accepted the point and function calculation
+and the orientation-independent descent with the named
+actions. The reader proposed the one-twist proof above
+in place of testing \(N+1\) powers. The component check
+and the blockwise citation repair followed that read.
+
+| Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
+|------+-------------------------+----------------+--------------------|
+| [[file:torus-directed.md][torus-directed]] | =0c059c69e814cd8469528d87e0ff214979df75c09228b836b9b8a4bd676d3667= | =3da2c17b3d97d51752ff8cbbb83b37206bf5efbc9e32546d97ae4e22e2a42737= | =69c4b31522736d5cf3137f50c13885bb54e35708fd34ed678bbad625f6d6bd93= |
