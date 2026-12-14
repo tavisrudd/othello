@@ -1,0 +1,80 @@
+#+title: C1555 · Isolating the rational factor on the second fibre
+#+date: 2026-12-13
+
+* Result
+:PROPERTIES:
+:ID: org:01a2724a-57ce-7438-917e-463f23ef0f3d
+:ADDED: [2026-12-13 Sun 19:03]
+:END:
+
+All three companion values for $F=\mathbf Q(\sqrt6,\sqrt{-3})$
+are separated from zero in the numerical enclosures below.
+This is conditional on the [[file:../twists/report.org][imported analytic data]], including
+the wild local inputs, and the [[file:method.org][kernel and error analysis]].
+The intervals include truncation error. The two smallest
+conductors do not by themselves suffice.
+
+| Discriminant | Terms | Uncompleted central interval | Record |
+|--------------+-------+------------------------------+--------|
+| 24 | 330000000 | [4.201559, 4.202441] | [[file:24.txt][native sums]] |
+| −8 | 990000000 | [0.504581, 0.505419] | [[file:-8.txt][summary]] and [[file:-8.cert][certificate]] |
+| −3 | 2640000000 | [0.007585, 0.008415] | [[file:-3.txt][native sums]] |
+
+These are the printed ball midpoints plus or minus their printed
+radii. For the small −3 value the lower endpoint is still
+strictly positive. The screen covered 308 discriminants for
+sign and conductor and ranked 193 all-positive fields.
+Only the cheapest field needed central evaluations. Since its
+three tests passed, stop here. No central values are inferred
+for the other fields.
+
+* Conditional deduction for u=3/2
+:PROPERTIES:
+:ID: org:01a2724a-57ce-7438-917e-463e618442b8
+:ADDED: [2026-12-13 Sun 19:03]
+:END:
+
+Take the [[file:../graph/report.org][direct graph class]] and [[file:../field.org][the coefficient-89 tests]].
+Assume its geometric and regulator comparison, the modular
+identifications and single-prime automorphic implication of
+[[file:../transfer.org][the transfer audit]] for this field. If the central value
+over F were nonzero, that implication would force the rational
+89-adic Selmer space over F to vanish. Restriction of the
+detected class contradicts this. Artin formalism gives
+\[
+ L(\mathrm{Sym}^5E/F,s)=L_1(s)L_{24}(s)L_{-8}(s)L_{-3}(s).
+\]
+Indeed induction of the trivial representation gives the four
+characters and the fifth symmetric power preserves quadratic
+twists. Use the actual inertia invariants, including at two
+and three. At a ramified prime one cannot just delete every
+coefficient divisible by that prime. With the analytic inputs
+for all four factors, holomorphy and the three bounds above
+give $L_1(3)=0$. The even functional equation of the completed
+untwisted function and the regular nonzero gamma factor give
+order at least two. The positive second derivative from
+[[file:../../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::77][sym5-fano-second-fibre]] then gives order exactly two under
+its analytic hypotheses. No height determinant is required for
+this deduction. This does not bound the Selmer dimension above.
+
+* Review and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2724a-57ce-7438-917e-463d6a05e724
+:ADDED: [2026-12-13 Sun 19:03]
+:END:
+
+The hard numerical question was whether the cheapest field
+could lose a nonvanishing factor, especially the small −3
+value. It passes the stated numerical test. The square-root
+conductor savings survive the higher precision that one
+factor needs. No further twist search is justified at this
+stage. Exact provenance and replay are in [[file:method.org][the method]] and
+[[file:manifest.txt][the hash and byte manifest]]. The independent coefficient
+controls passed. The −8 certificate replay was identical, with
+83 mesh checks and 50,364,706 traces proved.
+The two quadratic-factor runs have not
+had a second full replay. The cubic and line comparison,
+imported local inputs and the automorphic bridge require
+independent verification before unconditional use. See
+[[file:../../C1554/index.org][C1554]] for the parallel seed checks.
+Zero new external reads.

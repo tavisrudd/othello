@@ -1,0 +1,122 @@
+#+title: C1555 · Central values for the three ramified twists
+#+date: 2026-12-13
+
+* What is being checked
+:PROPERTIES:
+:ID: org:01a27247-2daa-74f5-8722-13fb7fa03330
+:ADDED: [2026-12-13 Sun 18:59]
+:END:
+
+For the [[file:../twists/report.org][first-ranked field]] use the three minimal short
+curves, their individual conductors and their own bad Euler
+polynomials. Evaluate the uncompleted symmetric fifth at
+arithmetic s=3. All three root numbers are +1 according to
+PARI. The real gamma shifts are −2,−1,−1,0,0,1. At 2 the
+inverse Euler factor is 1. At 29 it is 1−X for 24 and 1+X
+for −8 and −3. At 3 it is 1 for −8 and $1+243X^2$ for
+24 and −3. Here $X=p^{-s}$. These data are imported.
+A low-precision value means the enclosure including the
+coefficient tail, never the truncated midpoint alone.
+
+Use Ergodis C1621/C1624 in scalar mode, six workers per sum,
+one smoothing at 1, mesh bits 3. Cutoffs scale with the
+square root of the conductor, in the ratios 1/24,1/8,1/3
+relative to 7,920,000,000 terms. No use of the estimate of
+the untwisted central value. The evidence depends on the
+native trace and kernel algorithms, the stated numerical
+error bounds and the identification of the local data with
+the automorphic realization. As with the original derivative
+test, the imported wild factors need a separate local proof.
+
+* The extra local check for the two quadratic factors
+:PROPERTIES:
+:ID: org:01a27247-2daa-74f5-8722-13facb7c571f
+:ADDED: [2026-12-13 Sun 18:59]
+:END:
+
+For −8, [[file:run.sh][the stock CLI]] accepts the input. It writes a dense
+certificate. The cli input has the same numerical rows as
+[[file:../twists/d-8.local][d-8.local]] with a distinct provenance label reproduced
+by the runner. The other two inputs [[file:../twists/d24.local][d24.local]] and
+[[file:../twists/d-3.local][d-3.local]] are used verbatim. The CLI rejects degree two
+in its general root bound. [[file:local.rs][The private Othello caller]] handles
+only the exact polynomial $1+243X^2$ at 3 in degree five,
+whose two reciprocal roots are $\pm i\sqrt{243}$, both of
+modulus $3^{5/2}$. Degree two is below the allowed six.
+Thus the divisor bound used in coefficient_tail holds. All
+remaining primes go through the original root check.
+
+Only the auxiliary copy used for the linear-factor check
+omits the quadratic. The actual request includes it.
+The native routine Tables::new calls inverse_series on the
+entire supplied polynomial for every small bad prime. Here
+the local coefficients on odd powers of 3 are zero and on
+$3^{2j}$ are $(-243)^j$. Dropping or squaring the Euler
+factor in the sum would change the answer. The runner links
+the existing native libraries and references the unmodified
+evaluate.rs orchestration source in a temporary directory.
+No Ergodis source changes. The two outputs are separate
+research records with exact fixed-point sums, bin data and
+trace-stream digests. They are not stock CLI certificates.
+
+* Controls
+:PROPERTIES:
+:ID: org:01a27247-2daa-74f5-8722-13f9e450f633
+:ADDED: [2026-12-13 Sun 18:59]
+:END:
+
+[[file:spot.py][Prefix and scale checks]] regenerate each of the first 1,000
+Dirichlet coefficients using Ergodis traces with point-order
+verification, independent multiplication of the three
+reciprocal quadratic factors at good primes and the explicit
+bad series above. If αβ=p the three pairs are
+$p^{(5-k)/2}(\alpha^k,\beta^k)$ for k=1,3,5. Compare the
+entire prefix with PARI lfunan. At six more primes per twist
+near increasing decimal scales and the cutoff, compare
+verified native traces with ellap. [[file:spot.txt][Control output]] records
+digests and sampled traces. This checks input interpretation
+and arithmetic on the stated domain. It is not a second
+implementation of the full weighted sums or of the wild
+root-number computation.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27247-2daa-74f5-8722-13f8aac3bf75
+:ADDED: [2026-12-13 Sun 18:59]
+:END:
+
+From the Othello root, Python 3, PARI/GP 2.17.3, Rust 1.95.0,
+FLINT 3.6.0. Compatible C1624 release artifacts must be present
+with the dependent rlibs adjacent. The shell scripts specify
+the tested names and allow path overrides. The referenced
+evaluate.rs is from ergodis-private 54d6aaf3dad9efba2e243f41ff211de8ede296fa.
+Use [[file:manifest.sh][manifest.sh]] to compare exact versions before replay.
+No random inputs.
+
+#+begin_src sh
+set -eo pipefail
+d=notes/C1555/values
+bash "$d/manifest.sh" | cmp - "$d/manifest.txt"
+nix shell nixpkgs#pari -c python3 "$d/spot.py" | cmp - "$d/spot.txt"
+bash "$d/run.sh" -8 check
+nix develop ~/src/ergodis/nix -c bash "$d/local.sh" check
+#+end_src
+
+Replace check by generate for initial production. The first
+long replay checks the dense certificate with independent
+point-order verification. The second regenerates and compares
+the two native records byte for byte. Its result depends on
+the local consumer and native code. The short controls do
+not require regenerating the full records. The −8 transcript
+excludes elapsed time and temporary output path.
+
+* Source scope
+:PROPERTIES:
+:ID: org:01a27247-2daa-74f5-8722-13f7c93756b1
+:ADDED: [2026-12-13 Sun 18:59]
+:END:
+
+Zero external full texts. This is a computational report.
+The local-data procedure and conductor comparisons are in
+the twist screen. The comparisons with PARI reuse its local
+data. The analytic deduction is separate from the calculation.

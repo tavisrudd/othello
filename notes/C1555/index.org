@@ -53,3 +53,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 [[file:screen/report.org][Second fibre · test coefficient 89 at reduction prime 257]].
 
 [[file:graph/report.org][Measured direct half-trace]] · [[file:geometry/report.org][Geometry and tensor checks]] · [[file:twists/report.org][Twist field ranking]].
+
+[[file:field.org][Admissibility over the selected CM field]] · [[file:values/report.org][Companion values and conditional order two]].
