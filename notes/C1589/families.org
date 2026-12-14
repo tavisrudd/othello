@@ -1,0 +1,175 @@
+#+title: The index for any collection of strand requests
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a27647-9fe2-7281-8661-597bc16419c4
+:ADDED: [2026-12-14 Mon 13:38]
+:END:
+Take \(n\ge5\) and any nonempty family of nonempty subsets of the
+strand labels. Let \(H=\bigcap_S N_S\), with [[file:intersection.org][one representative per S]].
+Set \(k=\max |S|\), \(r=n-1\), \(D=\binom n2\).
+Let W be the intersection of the size-k requests and \(w=|W|\).
+Construct two simple graphs.
+
+- P on all labels has those pairs meeting every size-k request.
+- L on W has those pairs meeting every size-\((k-1)\) request.
+  With no such request L is complete on W.
+
+For a graph X put \(b(X)=|E|-|V|+\#\text{components}\), including
+isolated vertices. Let \(\eta(X)\) indicate the presence of an odd
+cycle. Both statistics vanish for the empty graph.
+
+For \(3\le k\le n\),
+\[
+ \log_2[G_1:H]= kD+r - m - a,
+\quad a=b(L)-[k\ge4]\eta(L),
+\]
+\[
+ m=b(P)+w-
+ \begin{cases}
+ [w>0]+\eta(P)& k=4,\\
+ [w>0\ \mathrm{or}\ \eta(P)=1]& k\ne4 .
+ \end{cases}
+\]
+For \(k=2\) use the same index expression with
+\[
+ m=b(P)+\max(w-1,0)+[w=2],\qquad
+ a=[w=2\ \mathrm{and\ every\ singleton\ lies\ in}\ W].
+\]
+For \(k=1\) the index logarithm is D minus the number of pairs
+meeting every singleton. In particular the last number is r, 1 or 0
+for one, two or more than two labels.
+
+Thus at most two adjacent sizes matter, even when differently sized
+requests have no inclusion relations. The input is an explicit list
+of requests. Cycle ranks and bipartiteness suffice for its index.
+
+* Common filtration
+:PROPERTIES:
+:ID: org:01a27647-9fe2-7281-8661-597a2d0be66d
+:ADDED: [2026-12-14 Mon 13:38]
+:END:
+Use the [[file:../../papers/strand-deletion-images/recognition.tex][entry theorem]] and the [[file:../../papers/strand-deletion-images/integral.tex][ambient layer calculation]] at 34cc9572f.
+Define \(T_j\) inside \(G_{j+1}\) by alternation of the normalized
+tensor modulo two. This definition works through j=n. We use
+\(T_j=I_j\) only in the range proved in [[file:intersection.org][the simultaneous calculation]].
+We have \(\log_2[G_1:T_k]=kD+r\). For \(k\ge2\), \(T_k\le H\)
+by the entry tests. Singletons contain \(G_2\), as verified below.
+
+For \(k\ge2\), \(T_{k-1}/T_k\) is the marked graph space of
+[[file:intersection.org][the two-bit calculation]]. Indeed \(g=I+2^k A\) has A symmetric mod
+four. The quadratic form \(q(x)=A(x,x)/2\bmod2\) on \((R/2R)^\vee\)
+has values \(d_i\) on the strand covectors and polar form J there.
+Every such form lifts using transvections at depth k. The group law
+is addition since \(2^k\) is divisible by four. This proof needs no
+assumption about the number of omitted labels. See [[file:braid-sources.org][S3–S4]] for
+the classical subgroups.
+
+* The two contributions when k is at least three
+:PROPERTIES:
+:ID: org:01a27647-9fe2-7281-8661-59790ddfb3f4
+:ADDED: [2026-12-14 Mon 13:38]
+:END:
+First suppose \(g\in H\) and write \(g=I+2^{k-1}B\). The leading
+tensor modulo two has zero diagonal, including for k=3 by the
+two-letter tie. It defines an even-degree graph E supported in W
+by the outside row tests. For \(k\ge4\) its edge count is even by
+the sum test in any selected fan, since the pivot has even degree.
+All strand diagonals of B vanish modulo four for these k, including
+the pivot by the same sum test. When \(E=0\) the k=3 tie also gives
+this divisibility. Thus the kernel of this leading map on H is
+\(H\cap T_{k-1}\).
+
+Within that kernel all smaller requests are automatic. At size k
+the marked graph test says J lies in the cycle space of P and
+the marks are in W. Their two parities agree, and for k=4 vanish
+separately. The edge parity on a cycle space has rank \(\eta\).
+This gives exactly m, including the endpoints \(k=n-1,n\).
+
+At size \(k-1\) the normalized tensor is \(2B\). For \(k\ge4\)
+the outside mixed test requires precisely that E lie in L. The
+outside diagonal follows from divisibility by four in B. For k=4
+the lower two-letter tie is automatic, and for k=5 the lower sum
+test is the even edge count already obtained. All still smaller
+tests are automatic since the normalized tensor is at least \(4B\)
+and B has even diagonal. This includes the one-letter tie.
+
+Conversely for \(k\ge5\), choose any even-degree, even-size E
+in L. If nonzero choose a pivot in W, and lift just its nonpivot
+edges as mixed tensors in B, modulo eight. They have even count,
+so the missing pivot diagonal vanishes mod four. At every vertex
+outside W the row and diagonal conditions hold even when changing
+pivots by [[file:selection.org][lift independence]]. All top requests therefore hold.
+
+For k=4 a nonzero E needs four vertices. Thus there is only one
+distinct top request. In its fan lift as above, changing one inside
+mixed entry by two if needed to make \(\Lambda(B)=2B_{13}\bmod4\).
+The change preserves the leading graph. For k=3 a nonzero E needs
+the unique top triangle. Every requested pair must meet all three
+edges by the outside mixed test on \(2B\), hence be contained in
+that triangle. Such requests follow from the top one. Lift the
+triangle by \(B_{12}=B_{21}=1,\ B_{11}=B_{22}=2\) modulo four,
+using only inside vectors in the transvection construction. All
+outside entries then vanish integrally. These lifts and the zero
+lift give precisely \(a\) independent leading bits. Multiplying the
+orders of image and kernel proves the formula.
+
+* Pairs and singletons
+:PROPERTIES:
+:ID: org:01a27647-9fe2-7281-8661-59782e51482a
+:ADDED: [2026-12-14 Mon 13:38]
+:END:
+At depth one the \(Q_{e_i+e_j}\) modulo two, one per unordered
+pair, form a basis. In a fixed fan the pivot pairs give the squares
+and the others supply each mixed term once. For one required label
+the image modulo four is the span of its incident pairs by the
+meridian generators. It contains \(G_2\). Indeed it contains
+\(G_4\) by imposing any further label and using the entry theorem.
+Meridian squares and pairwise commutators give all squares and
+mixed terms at depth two since the fan pairings are units.
+Squaring fills depth three, so correction gives the claim. This
+proves the k=1 assertion and the small-size input used above.
+
+At k=2 the only possible leading bit at depth one is the square for
+one common pair, and any singleton must be incident to it. The
+squared half twist on that pair realizes the bit whenever allowed.
+In \(H\cap G_2\) the diagonal of \(A=(g-I)/4\bmod2\) is supported
+on W by the outside test. Its entries sum to zero on the strand
+covectors by linearity. Thus there is one extra bit exactly for
+\(w=2\), realized by squaring that same pure meridian regardless of
+singletons. The remaining kernel is \(H\cap T_1\).
+
+In this kernel J belongs to the cycle space of P. For a request
+\(\{p,a\}\) and omitted vertex j, the tie reads
+\(d_j=J_{aj}=\deg_J(j)/2\bmod2\), because j has neighbours only
+among p,a and has even degree. Thus even different requests agree
+on every forced mark. Assigning half-degrees to all vertices has
+the required total parity by the handshake identity. Only even
+changes of marks in W are possible, giving \(\max(w-1,0)\)
+additional bits. This proves the pair formula.
+
+* Checks and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27647-9fe2-7281-8661-59772d541f8e
+:ADDED: [2026-12-14 Mon 13:38]
+:END:
+- For one k-set with \(k\ge3\), \(P\) is the complete graph missing
+  the clique on \(q=n-k\) omitted vertices. Hence
+  \(m=D-\binom{q+1}2-[k=4]\) and
+  \(a=\binom{k-1}2-[k\ge4]\). This gives exactly the single-set
+  theorem's index. A lone pair costs \(2D-2\) bits.
+- With every k-set requested and \(2\le k\le n-2\), P and W
+  have no edges or common labels. Both contributions vanish. For
+  \(k=n-1\), P is complete and W empty. The marked contribution is
+  \(\binom{n-1}2-1\). Extending the earlier equality \(I_k=T_k\)
+  indiscriminately would miss it.
+- Take \(n=6\), a top request 12345 and a smaller request 126.
+  The latter changes nothing. Replace it by 1236 and the leading
+  graph loses edge 45, decreasing a by one. For k=2 a singleton
+  outside the pair removes just its depth-one bit.
+- Terra independently checked the previous family count, mixed
+  extension and pair half-degree rule. The singleton exception and
+  derivation of \(G_2\) containment are the author's checks here.
+  No cold review yet. The parity exception at four comes from the
+  extra bit of the fan test. No unexplained count remains.

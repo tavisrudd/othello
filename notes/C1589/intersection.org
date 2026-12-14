@@ -160,7 +160,6 @@ inside \(I_{k-1}\), with no claim about removing that hypothesis.
 Sol independently verified both constructions in [[file:selection.org][the selection proof]],
 including the minimum-cover bound for the counting reduction. Astra
 checked that proof and the simultaneous quotient and pointed out the
-extension to k=3,4. The family dimension calculation follows here
-from the quotient and has not received a separate referee reading.
-All checks are internal. The source comparison for the new claims
-and editorial disposition remain open.
+extension to k=3,4. Terra checked the family count independently.
+See [[file:families.org][the unrestricted index for mixed requests]] and [[file:braid-sources.org][the source comparison]].
+These are internal checks.
