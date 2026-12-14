@@ -6,30 +6,69 @@
 :ID: org:01a27652-b759-76b2-ac73-ed33eaf475e6
 :ADDED: [2026-12-14 Mon 13:51]
 :END:
-Zero external works read in full. Gopalan and Yehudayoff,
-[[https://theoryofcomputing.org/articles/v016a017/][Concentration for Limited Independence via Inequalities for the Elementary Symmetric Polynomials]],
-read depth =partial=, published paper, p. 2 through Theorem 1.1
-and its discussion, §1.4 opening, §4 opening through Theorem 4.1.
-Cache =10.4086/toc.2020.v016a017=, SHA-256
-=2a57ae3cd3e6d02ecf94c0200e8102ea3fc0fa1964b009bdafaa13bc85d5839d=.
-Check for an overarching convention or a subsequent clarification before
-contact. This is about the literal quantifier in the introductory
-statement. The scaled independence budget in Theorem 4.1 is different.
-The counterexample does not touch that theorem or the applications.
+- *Full-text read count:* 1 external work read at =full text= (Gopalan & Yehudayoff 2020, published PDF, all 29 pages / 2076 extracted lines), plus 1 =partial= read (Gopalan, Kane & Meka 2015, =arXiv:1506.04350=, §1.2 & §2 Lemma 2.1) and 2 landing-page metadata checks (ToC =v016a017= and ECCC =TR14-019=, =abstract/metadata only=).
+- *Primary source verified:* Parikshit Gopalan and Amir Yehudayoff,
+  [[https://theoryofcomputing.org/articles/v016a017/][Concentration for Limited Independence via Inequalities for the Elementary Symmetric Polynomials]],
+  *Theory of Computing* 16 (17), 2020, pp. 1–29, DOI =10.4086/toc.2020.v016a017=.
+  Read depth: =full text= (published paper). Cache key =10.4086/toc.2020.v016a017=,
+  SHA-256 =2a57ae3cd3e6d02ecf94c0200e8102ea3fc0fa1964b009bdafaa13bc85d5839d=.
+- *Overarching convention check (complete 29-page scan):* *None exists.* Theorem 1.1
+  (p. 2, eq. (1.2)) quantifies over "any $k$-wise independent distribution $D$" with explicit
+  constants $c_1 > 1$ and $1 > c_2 > 0$ (no big-$\Omega$ in the bound $(c_1\sigma)^{c_2 k}$)
+  and no restriction $k \ge 2$ anywhere in the introduction, notation, footnotes, or Section 4.
+  Elsewhere the paper *does* write explicit cutoffs when required (Fact 1.4: $k > 0$;
+  §5.2 p. 20: $k_t = \max\{C\log(1/\delta')/\log(m_t), 2\}$; Lemma 5.3 p. 22: $k > 1$,
+  and its proof p. 23: "Since $k \ge 2$").
+- *Existing clarifications / errata check (2026-12-14):*
+  - Theory of Computing landing page (=https://theoryofcomputing.org/articles/v016a017/=):
+    no erratum or post-publication note (only "Revised: August 30, 2020"; Acknowledgments p. 26
+    thank a referee for fixing Theorem 1.6 in an earlier draft, not Theorem 1.1).
+  - ECCC =TR14-019= (=https://eccc.weizmann.ac.il/report/2014/019/=): no comments or revisions
+    posted since 15 Feb 2014.
+  - Citation graph for =10.4086/toc.2020.v016a017=: OpenAlex =W3117043408= (6 citing works,
+    all 6 titles inspected, zero errata), Crossref (4 citing works), Semantic Scholar
+    =82344fb57fd1e433690cfeaf391b46a68ea531ff= (metadata count 10; citing-list endpoint
+    returned HTTP 429). MathSciNet and Google Scholar NOT COVERED.
+- *Mathematical diagnosis — $k \ge 2$ is the exact sharp threshold for Theorem 1.1:*
+  - *Why $k=1$ fails:* Take a fair bit $B \in \{0,1\}$ and $X_i = 1 - B/n \in [0,1] \subset [-1,1]$
+    for $i = 1,\ldots,n$. This is 1-wise independent (marginals fixed), has
+    $\sigma^2 = \sum_{i=1}^n \mathrm{Var}(X_i) = 1/(4n) \to 0$, yet
+    \[
+      \mathbb{E}_D\!\left[\prod_{i=1}^n X_i\right] - \prod_{i=1}^n \mu_i
+      = \frac{1 + (1-1/n)^n}{2} - \left(1 - \frac{1}{2n}\right)^n
+      \longrightarrow \frac{1+e^{-1}}{2} - e^{-1/2} \approx 0.07740906 > 0,
+    \]
+    contradicting $(c_1\sigma)^{c_2 \cdot 1} \to 0$ for every $c_1 > 1, c_2 > 0$.
+  - *Why $k \ge 2$ DOES hold (sharp cutoff):* Under pairwise independence ($k=2$),
+    if any $|\mu_i| \le \sigma^{1/3}$ then $|\mathbb{E}[\prod X_j] - \prod \mu_j| \le (1+\sqrt{2})\sigma^{1/3}$.
+    Otherwise $|\mu_i| > \sigma^{1/3}$ for all $i$, so $Z_i = (X_i-\mu_i)/\mu_i$ are pairwise
+    independent mean-zero with $\bar\sigma^2 = \sum \mathrm{Var}(Z_i) \le \sigma^{4/3}$, giving
+    $\mathbb{E}[S_1(Z)^2 + E_2(Z)] = 2\bar\sigma^2 \le 2\sigma^{4/3}$. By Markov's inequality,
+    $\Pr(S_1(Z)^2 + E_2(Z) \ge \sigma) \le 2\sigma^{1/3}$, and on the complement the paper's own
+    Theorem 1.3 proof (p. 8) yields $|S_\ell(Z)| \le (4e\sigma^{1/2}/\sqrt{\ell})^\ell$ for all
+    $\ell \ge 1$, hence total error $O(\sigma^{1/3})$. Since $k$-wise independence implies $2$-wise
+    independence for $2 \le k < C$ and Theorem 4.1 (p. 17) proves $(C\sigma)^{k'}$ under $Ck'$-wise
+    independence for $k \ge C$, Theorem 1.1 holds verbatim for all integers $k \ge 2$.
+  - *Scope of impact:* Strictly a missing lower cutoff $k \ge 2$ in the introductory Theorem 1.1;
+    Theorem 4.1 (scaled $Ck$-wise independence) and Section 5 applications ($k_t \ge 2$, $k > 1$)
+    are completely unaffected.
+- *Disposition:* Verified genuine literal omission ($k \ge 2$ missing from Theorem 1.1, no erratum
+  or global convention found). Minor / low-urgency clarification; ready for Tavis to decide whether
+  to send the short note below or close without sending.
 
 * Suggested note for Tavis
 :PROPERTIES:
 :ID: org:01a27652-b759-76b2-ac73-ed3278e4dfab
 :ADDED: [2026-12-14 Mon 13:51]
 :END:
-In Theorem 1.1, is the intended range \(k\ge2\)? At \(k=1\)
-take a fair bit B and put \(X_i=1-B/n\) for all n coordinates.
-The sum of the individual variances is \(1/(4n)\), but the difference
-between the expected product and the product of expectations tends to
-\((1+e^{-1})/2-e^{-1/2}>0\). This seems to require a small-order
-qualification if one-wise independence just fixes the marginals.
-I see no issue from this example with the scaled order in Theorem 4.1.
-Have I missed a convention?
+In Theorem 1.1 of your *Theory of Computing* paper (2020), is the intended range \(k\ge2\)?
+At \(k=1\), taking a fair bit \(B\in\{0,1\}\) and putting \(X_i=1-B/n\) for all \(n\)
+coordinates gives a 1-wise independent distribution in \([0,1]\) with total variance
+\(\sigma^2=1/(4n)\to 0\), while
+\(\mathbb{E}[\prod_i X_i]-\prod_i\mu_i \to (1+e^{-1})/2-e^{-1/2}\approx 0.0774>0\).
+For \(k=2\), pairwise independence together with your Theorem 1.3 already gives an
+\(O(\sigma^{1/3})\) bound, and Theorem 4.1 handles larger \(k\), so \(k\ge 2\) looks like
+the exact cutoff and nothing in Theorem 4.1 or Section 5 is affected. Have I missed a convention?
 
 * Boundary
 :PROPERTIES:
