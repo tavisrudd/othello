@@ -1,0 +1,126 @@
+#+title: C1555 · Direct trace geometry at 257 with coefficients at 89
+#+date: 2026-12-13
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27241-7f1e-72fe-a596-c9b410e65100
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+Both markings pass. Use the same root curve and orientation at both
+signs. This checks the inputs to [[file:../graph/preflight.org][the direct half-trace]] for
+[[file:../../../papers/sym5-fano-family/sym5_fano_family.tex::1244][sym5-fano-family at u=3/2]]. The [[file:certificate.json][certificate]] contains the predicted
+counts, with no line enumeration or nonvanishing claim. Only the direct
+markings are tested. The reciprocal elliptic models enter as controls.
+
+* Marked surfaces and edge chart
+:PROPERTIES:
+:ID: org:01a27241-7f1e-72fe-a596-c9b30f67491a
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+At 257, z=261 reduces to 4. Both roots of s²=z are simple, giving
+integral lifts over the local field with residue field F₂₅₇. The four
+factors in (U1) of [[file:../../../papers/sym5-fano-family/sym5_fano_family.tex::334][sym5-fano-family]] are units. For (U2)–(U4) on these
+two markings, use [[file:../../../papers/sym5-fano-selmer/sections/02-fano-cycles.tex::140][sym5-fano-selmer §2]] and the following residues.
+Here t=6/(s−1), m=t²+3t+9, k=18(z+3)/(s−1). Coefficients of f are in
+ascending order.
+
+| s | t | m | k | f | disc f |
+|---+---+---+---+---+---|
+| 2 | 6 | 63 | 126 | 83,98,106,174 | 29 |
+| −2 | 255 | 7 | 215 | 24,183,111,233 | 89 |
+
+Each discriminant is a unit in the *reduction* field, even the integer
+89 in the last entry. Thus r²=f(v²) is smooth on completion. Leading
+and constant coefficients also survive. Both elliptic quotient cubics
+are separable. The two marked maps use their own k and land on the same
+root model with short coefficients (52,172).
+
+Singular gives cone dimension zero for the threefold Jacobian ideal,
+for the singular locus of the discriminant cubic C=P+(3a−tb)x², and
+for the locus where C and Q=L_y L_w−t²x² fail to meet transversally.
+Each projectivized bad locus is therefore empty over the algebraic
+closure. As a cross-check, Q is smooth since tm is a unit. Off the
+base line a singular point would require C=0 by Euler in (y,w). If
+the conic matrix is invertible then y=w=0, contradicting smoothness
+of C. Otherwise (y,w) lies in its kernel. At rank one the adjugate
+is a scalar times the kernel vector times its transpose. The remaining
+gradient equation would therefore make dC proportional to dQ, also
+excluded. On the base line independent dL_y,dL_w force y=w=0.
+
+For each sign, the base-line translates by zero-based image lists
+021435 and 031524 give incidence witnesses. Each projects away from
+the base line, with two conic intersections of discriminant 21 and
+no branch root. Chords give (226,196) and (226,61), respectively.
+Addition of the incidence points over the quadratic extension checks
+both answers. The chart meets the special fibre, so the smooth Fano
+scheme and Néron extension argument of [[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex::158][sym5-fano-selmer §3]] applies.
+A particular fixed line may still require a different incidence chart.
+
+* Two-trace identity
+:PROPERTIES:
+:ID: org:01a27241-7f1e-72fe-a596-c9b2d2b39f3d
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+The native trace is −9 on all five models, confirmed by direct point
+counts. The order 267=3·89 is odd, killing triangle constants. The
+Frobenius eigenvalues 1 and 257 modulo 89 are distinct. The latter
+has order 44, so precisely the monomial with two second slots survives
+the twist by −2. Its oriented contraction gives 21 modulo 89.
+
+The [[file:../../../papers/sym5-fano-selmer/sections/03-independence.tex::233][calibration]] gives degree 16 for every smooth characteristic-zero
+member subject to these curve conditions, by the family argument at
+lines 311–329. Smooth proper specialization preserves the pairing.
+The cup scale is 4, the determinant (6γ⁵)² with γ²=4 and the exterior
+cup index two are units at 89. So are the denominators 2, 6, 10, 60
+and 120. The based-star correction in [[file:../../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex::58][sym5-fano-selmer §6a]] uses only
+cohomological dimension one, the identical cross terms for four distinct
+indices and the vanishing of H¹(F₂₅₇,μ₈₉). Thus it carries over.
+
+The [[file:../../../papers/sym5-fano-selmer/verification/graph-two-traces-71.gp::26][seed tensor calculation]] works before coefficient reduction. The replay
+checks all 300 entries of the raw conjugation difference, the integral
+correction polynomial identity and all 100 oriented coordinates. At
+q=257 the factor 5q²+6q+5 vanishes modulo 89. The oriented tensor is
+−1 times the measured tensor. With the cup scale and inverse difference
+this gives −8 per marking, independent of the seed's logs.
+
+| h as images | edge | predicted number fixed by h Frobenius |
+|-------------+------+---------------------------------------|
+| 013254 | 25 | 69495 |
+| 120534 | 05 | 63552 |
+
+Use coordinate order (∞,0,1,4,2,3). Sum these two raw edge sums per
+marking. The primary projector on the rational group is [90]. Apply
+[−8] to the projected sum, use the same coordinates at both signs
+and take the mean. Transport by [9] after the normalized degree-three
+isogeny to the quotient (146,209), then divide coordinates by 96² and
+96³ to obtain the short model (60,78). All transport operations commute
+with the mean. This also distinguishes the mean from the full trace.
+
+* Replay and boundary
+:PROPERTIES:
+:ID: org:01a27241-7f1e-72fe-a596-c9b113faa991
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+From the Othello root use Python 3.13.18, PARI/GP 2.17.3 and Singular
+4.4.1. The Ergodis RPC executable used had SHA-256
+=3cabd84f545bce0eb4f48be3345f5cff1376704927c8ed22d88e539fe59875df=.
+
+#+begin_src sh
+d=notes/C1555/geometry
+sha256sum -c "$d/SHA256SUMS"
+nix shell nixpkgs#pari nixpkgs#singular -c python3 "$d/preflight.py" \
+  --rpc ~/.cache/ergodis/target/ergodis/release/ergodis-rpc --check
+#+end_src
+
+Omit --check and redirect stdout to certificate.json in this directory
+to regenerate. [[file:SHA256SUMS][Hashes]] cover [[file:preflight.py][the driver]] (3722 bytes), certificate (1933),
+C1349 check.py (6119), charts.gp (2834), C1331 trace.py (5437) and
+the seed GP source (5107). Only the tensor prefix before the recorded
+logs runs, substituting the new prime pair. No random search. The
+native Ergodis character census runs first. The existing C1349
+scheme-ideal and quadratic extension checks and symbolic seed tensor
+replay use Singular and GP because the census and Evolve rules do
+not implement those operations. No new numerical kernel. Trust includes
+the referenced geometric and Lefschetz formulas and the two algebra
+systems. Counts are predictions from the exterior-square trace formula,
+not independent observations of the fixed loci.

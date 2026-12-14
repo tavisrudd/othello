@@ -1,0 +1,136 @@
+{
+  "cancellation": 0,
+  "contraction": 21,
+  "curve_order": 267,
+  "ell": 89,
+  "expected_fixed": [
+    {
+      "count": 69495,
+      "permutation": [
+        0,
+        1,
+        3,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "count": 63552,
+      "permutation": [
+        1,
+        2,
+        0,
+        5,
+        3,
+        4
+      ]
+    }
+  ],
+  "markings": [
+    {
+      "bad_cone_dimensions": {
+        "discriminant_cubic": 0,
+        "nontransverse_intersection": 0,
+        "threefold": 0
+      },
+      "discriminant": 29,
+      "f_constant_first": [
+        83,
+        98,
+        106,
+        174
+      ],
+      "incidence": [
+        [
+          21,
+          [
+            226,
+            196
+          ]
+        ],
+        [
+          21,
+          [
+            226,
+            61
+          ]
+        ]
+      ],
+      "k": 126,
+      "m": 63,
+      "s": 2,
+      "t": 6
+    },
+    {
+      "bad_cone_dimensions": {
+        "discriminant_cubic": 0,
+        "nontransverse_intersection": 0,
+        "threefold": 0
+      },
+      "discriminant": 89,
+      "f_constant_first": [
+        24,
+        183,
+        111,
+        233
+      ],
+      "incidence": [
+        [
+          21,
+          [
+            226,
+            196
+          ]
+        ],
+        [
+          21,
+          [
+            226,
+            61
+          ]
+        ]
+      ],
+      "k": 215,
+      "m": 7,
+      "s": -2,
+      "t": 255
+    }
+  ],
+  "models": {
+    "short": [
+      60,
+      78
+    ],
+    "w_quotient": [
+      178,
+      245
+    ],
+    "w_root": [
+      44,
+      163
+    ],
+    "z_quotient": [
+      146,
+      209
+    ],
+    "z_root": [
+      52,
+      172
+    ]
+  },
+  "ord_ell_p": 44,
+  "p": 257,
+  "tensor": {
+    "graph_over_measurement": 88,
+    "root_multiplier": 81
+  },
+  "traces": {
+    "short": -9,
+    "w_quotient": -9,
+    "w_root": -9,
+    "z_quotient": -9,
+    "z_root": -9
+  },
+  "z": 261
+}
