@@ -1,0 +1,258 @@
+#+title: C1550 • Ordered and tree search for surviving-block-loss
+#+date: 2026-12-13
+
+* Comparison boundary
+:PROPERTIES:
+:ID: org:01a271d9-99ba-7244-8d4b-987476e20a90
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+Four external sources, zero read at full text, four partial. All
+four primary preprint PDFs were available. I checked selected
+statements, arguments and definitions. The inferences below compare
+[[file:../C1514/frontier.org][the frontier algorithm]] and [[file:../C1514/coordinates.org][the coordinate scans]] at d159267be.
+They are inputs to the [[file:index.org][owning audit]], with no priority verdict.
+
+The endpoint criterion, representation of a tree boundary and
+weighted exterior compression each have direct precedents. Even
+a linear sweep for fixed field and fixed boundary dimension on a
+supplied tree follows from a previous logical framework by the
+reduction below. For an algorithm article, compare the explicit
+loss certificate and the number of retained states and transitions.
+Keep the extremal question about cut dimensions separate.
+
+* Search and access record
+:PROPERTIES:
+:ID: org:01a271d9-99ba-7244-8d4b-9873c8683946
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+On 13 December 2026 I used eight individual web.run search_query
+calls at medium response length. No date, domain or citation filters
+apart from the literal query text. In each returned text I split
+at newline, at least twelve hyphens, newline, and inspected the
+first eight entries or all if fewer, first 158 characters per
+entry. Fields were title, URL and any visible start of the snippet.
+This is a prefix screen, with duplicates including repeated pages
+counted as entries. The screen sizes were 8, 8, 8, 8, 8, 1, 8, 8,
+in that order, 57 entries total. The fifth entry of search 8 also
+received a 510-character check for decomposition construction.
+The earlier C1503 bibliography supplied the two known algorithm
+seeds independently.
+
+1. =finite field matroid branch width dynamic programming boundary signature subspace spanning subset dependency pathwidth dynamic programming=
+2. ="matroid" branch width "signature" dependency finite field MSO terminal spanning subspace Strozecki=
+3. ="minimal span" generator matrix distinct starts ends linear code trellis minimal span Form Duursma=
+4. =matroid fault tolerant basis parameterized algorithms linear matroid rank Kundu Nandi Saurabh fault tolerant group=
+5. =arxiv weighted representative sets exterior product linear matroid dynamic programming Fomin rank compression basis=
+6. =site:arxiv.org matroids bounded branch-width logic Strozecki signature boundary finite field enhanced tree decomposition=
+7. =matroid branch width representative families rank-based approach representative sets subspace arrangement boundary partition spanning dynamic programming finite fields=
+8. =matroid "branch-width" "fault-tolerant" matroid bases treewidth robust group failures subset spanning cost bounded branchwidth=
+
+I selected one primary source per question. Search 3 supplied the
+minimal-span matrix criterion, 6 the dependence signatures at a
+branch boundary, 5 the weighted representative-family theorem,
+and 4 the weighted failure objective. I preferred a paper on using
+an existing decomposition over papers about finding one, and the
+general exterior construction over application-specific uses.
+The discriminator was manual. Search entries provided leads only.
+
+For each key below I called the shared litcache get before access.
+The first two were misses. I retrieved their PDFs from the recorded
+arXiv endpoints and added both to the shared cache. The last two
+were hits. I read the cited portions through the cache's pdftotext
+extractions and recomputed SHA-256 on all four PDFs. Line ranges
+refer to those extractions. The unchanged URL may resolve to a
+later file, so use the key, preprint revision and hash together.
+
+* Endpoint localization
+:PROPERTIES:
+:ID: org:01a271d9-99ba-7244-8d4b-9872d742220d
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+Iwan M. Duursma, /Matrix Theory for Minimal Trellises/.
+Depth =partial=. Preprint v1, 28 September 2015. Read opening
+title and abstract lines 1–10, conventional trellis conventions
+64–95, introduction 335–356, and section 2 through the opening of
+Lemma 2.3, lines 471–528. In particular Lemmas 2.1 and 2.2.
+Access https://arxiv.org/pdf/1509.08376 via =arXiv:1509.08376=.
+SHA-256 =19a39877d65699783f1ef09e80c83b39ca55a204acb28915a2a5f1c37110148c=.
+
+The paper records the equivalence between minimal total span and
+distinct starting and ending positions, and the invariance of the
+row intervals among minimal-span forms. It credits earlier work
+for both lemmas. These are direct matches to the form produced
+by the first two scans. Do not infer original attribution from
+this convenient source.
+
+My comparison. In a full-rank matrix with these pivots, each
+row combination starts at its earliest participating left pivot
+and ends at its latest participating right pivot. Thus the
+dimension of combinations supported in a prescribed interval
+equals the number of row spans inside it. This gives the exact
+loss-rank test immediately by nullity. Prefix and suffix ranks
+count pivot positions. Their sum minus total rank counts crossing
+rows. Treat these as consequences of the known form. The
+application-specific details to compare are the block birth and
+death masks, the marked-coordinate kernel for updating a purchased
+span and the setup versus local sweep accounting.
+
+* Tree signatures and a generic baseline
+:PROPERTIES:
+:ID: org:01a271d9-99ba-7244-8d4b-9871cbdc4fdf
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+Yann Strozecki, /Monadic second-order model-checking on decomposable
+matroids/. Depth =partial=. Preprint v2, 29 January 2011.
+Read lines 1–9, boundary definition and Remark 2 at 328–342,
+section 3 construction and Definition 3 at 395–430, intersection
+computation at 587–600, section 4.1 Definitions 4–6 and Lemma 1
+through its opening proof at 601–684, Lemma 2 and proof portion
+738–761, Theorem 3 and proof opening 811–820, Theorem 5 and
+Corollary 1 through the colored extension in section 5.1,
+988–1032. Access https://arxiv.org/pdf/0908.4499 via =arXiv:0908.4499=.
+SHA-256 =b10599ba4792e4f8caf44e2a69fda1e4f7c91c6a32f15946de7c1bcfd2d64ed8=.
+
+The source represents the intersection of inside and outside
+spans by a boundary basis. A small matrix at a fork preserves
+the dependencies between both child bases and the parent basis.
+A signature encodes a boundary vector obtained from selected
+columns, with a distinction between the empty contribution and
+a nontrivial representation of zero. The local rule adds child
+vectors to get the parent vector. Theorem 3 tests dependence.
+Theorem 5 translates matroid logic on a given representation to
+tree logic, including free variables. The source distinguishes
+linear model checking on the enhanced tree from cubic preparation
+in its stated matroid model.
+
+My comparison. Include zero and forget how zero was obtained.
+The resulting set of admitted vectors is exactly
+$A=X\cap F=X\cap S$, where $X$ is the selected inside span,
+$P$ the full inside span, $S$ the full outside span and $F=P\cap S$.
+Lemmas 1 and 2 give $A=(A_1+A_2)\cap F$ in these coordinates.
+This is a direct overlap with the purchased-span update. The
+rank viability check and simultaneous replacement condition in
+C1514 play additional roles. The child addition equation alone
+does not require every direction at a purchased leaf to occur.
+
+Here is my reduction giving a stronger comparison than the
+dependence predicate by itself. It is an inference from the
+translation, not a weighted block theorem attributed to the source.
+
+1. Check full input rank first. Expand each nonzero block leaf of a supplied rooted binary tree
+   into a subtree of independent scalar columns forming its basis.
+   Mark that subtree root even if it is a single leaf. Old boundaries
+   have unchanged spans. A new boundary within the block has
+   dimension at most $b$, the largest block dimension. The expanded
+   width is bounded in terms of $\max(p,b)$, with $p$ the maximum
+   old intersection dimension. The expanded tree has order
+   $\sum_i b_i$ leaves.
+2. Mark selected block roots by one free set variable on the tree.
+   Descendancy is definable by membership in every child-closed
+   set containing the ancestor. Thus the set of selected scalar
+   leaves is definable, and so is the survivor set after excluding
+   the descendants of one specified purchased root. Use the
+   translated independence predicate for scalar leaves. A set
+   spans iff it contains an independent subset maximal for the
+   whole ground set. Require this initially and for every choice
+   of the one lost root. The formula has fixed size independent
+   of the number of offers. Marking subtree roots uses a finite
+   alphabet on the expanded tree, with no separate color per offer.
+3. Use the finite tree automaton of the resulting formula. At each
+   node and automaton state keep the least cost of a run on the
+   subtree. Minimize over consistent child states and allowed
+   selection bits, adding the node's price just once if it is a
+   chosen block root. This is valid by induction because outside
+   transitions depend only on the state. A least-cost accepting
+   root gives an optimum, or there is no accepting run.
+
+Consequently a generic fixed-field, fixed-width and fixed-block-size
+linear sweep after tree preparation is already available by this
+reasoning, counting price arithmetic separately. A line order
+admits the corresponding binary tree with prefix cuts and leaf
+cuts. This comparison allows an unspecified automaton-size factor.
+Compare C1514 quantitatively via its simultaneous cut $U$, cap
+on relations, price compression in $F/U$ and explicit transition
+counts. Decomposition construction time is a separate question.
+
+* Price compression
+:PROPERTIES:
+:ID: org:01a271d9-99ba-7244-8d4b-98706859de49
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+Fedor V. Fomin, Daniel Lokshtanov, Fahad Panolan and Saket Saurabh,
+/Efficient Computation of Representative Sets with Applications
+in Parameterized and Exact Algorithms/. Depth =partial=. Preprint
+v4, 22 February 2016. Read title and version lines 1–14, Theorem 3
+and its exterior-vector construction 809–874, and the opening
+of Claim 3.1 and exchange proof 1031–1047.
+Access https://arxiv.org/pdf/1304.4626 via =arXiv:1304.4626=.
+SHA-256 =e062f769765620e8512b60479e5363c69bd3b2c500d0f4c7de9e8f0241efe520=.
+
+Theorem 3 constructs a minimum-weight representative family for
+independent sets in a represented matroid. The proof takes vectors
+of minors and a minimum-weight column basis. Its exchange argument
+bounds the weights of representatives that contribute to a discarded
+vector. This is the same compression step once a common quotient
+and completion test are supplied.
+
+My comparison. For a fixed cut $U$ of dimension $u$ put bases
+of the competing $j$-spaces $A/U$ in the same $d-u$ coordinates.
+Use distinct labels for the occurrences if necessary and include
+potential complement vectors in the represented ground set.
+A suffix supplying a complement witnesses completion in the sense
+of that theorem. Thus the bound $\binom{d-u}{j}$ and price
+dominance are direct applications. The additional argument is
+why keeping the same cut preserves the suffix's loss certificate,
+and why full-span feasibility reduces precisely to an independent
+completion in this quotient. Summing the standard bound over $j$
+and the allowed cuts gives the explicit layer count.
+
+* Weighted failure model
+:PROPERTIES:
+:ID: org:01a271d9-99b9-7473-923d-ff6fb05a0fb5
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+Madhumita Kundu, Soumi Nandi and Saket Saurabh, /When Elements
+Fail: Weighted Fault-Tolerant Matroid Bases/. Depth =partial=.
+Preprint v1, 12 November 2026. Read the abstract opening 1–20,
+problem definition 84–92, Theorem 2 and Corollary 1 at 124–148,
+common-completion overview 240–271, Theorem 5 and reduction
+opening 1959–1977, and section 5 scenario definitions 2094–2113.
+Access https://arxiv.org/pdf/2611.16333 via =arXiv:2611.16333=.
+SHA-256 =8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea=.
+
+The weighted problem permits safe and vulnerable elements and
+several failures. Its all-vulnerable one-loss case is the scalar
+selection objective. Theorem 2 gives a deterministic represented
+algorithm, and Corollary 1 gives $2^{O(r^2)}n^{O(1)}$ for fixed
+field and failure budget. Theorem 5 keeps a cheapest safe copy
+and up to the failure budget plus one vulnerable copies of each
+direction. Two cheapest copies in the vulnerable singleton case
+therefore coincide exactly. The common-completion argument uses
+one polynomial certificate testing all relevant failures and
+price-ordered linear independence. The separate scenario problem
+allows a prescribed set of elements to disappear together.
+
+My comparison. Listing each purchased block's constituent rows
+as a failure scenario captures the simultaneous deletion pattern.
+The stated ground-set prices still charge chosen elements separately.
+For a two-row offer of positive cost $c$, charging $c$ to either
+nonempty singleton choice forces cost $2c$ on their union under
+additive pricing. Thus straightforward expansion fails to implement
+the purchase rule. This does not exclude a gadget reduction.
+The C1514 rank and width factors must be compared on the common
+failure model. A comparison of displayed upper bounds is neither
+a speed measurement nor an algorithmic lower bound.
+
+* Limits
+:PROPERTIES:
+:ID: org:01a271d9-99b9-7473-923d-ff6e68a2a089
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+No citation graph or citing set was enumerated. No negative about
+the literature is drawn. MathSciNet, zbMATH Open, Google Scholar
+and independent bibliographic graph searches were NOT COVERED.
+The audit stops after these four accessible PDFs. It leaves earlier
+attribution for minimal spans, possible sharper tree-automaton
+bounds, alternative block-price reductions and further preprint or
+published versions unassessed. The coordinator owns any decision
+on the ledger and article split. No public text or verdict changed.
