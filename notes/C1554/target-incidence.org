@@ -1,0 +1,139 @@
+#+title: sym5-fano-selmer · a scalar test on the even vertices
+#+date: 2026-12-13
+
+Supersedes the all-character splitting in
+[[file:filtered-check.org][the filtered check]], section “A smaller even input”.
+Applied in the private [[file:../C1562/index.org][C1562 revision]] at =29b5a489d=,
+=sections/06c-incidence.tex=. This retains the direct route's
+classification, models, correspondences and concentration.
+It uses no integral comparison from LTXZZ Proposition 6.3.1.
+The [[file:../C1557/contact.org][questions about the source]] remain unsent.
+
+* Which denominator does the period see?
+:PROPERTIES:
+:ID: org:01a2733a-ef70-7024-bc14-a1526e1be3aa
+:ADDED: [2026-12-13 Sun 23:26]
+:END:
+
+Fix one odd output b. The functional
+$\lambda_b(d)=\lambda(d\otimes b)$ takes values in the DVR.
+The target of the even restriction followed by Gysin and the
+even test is a definite circle module. Write t for its evaluation
+by $\lambda_b$ on the degree-four bullet V. All these maps are
+equivariant outside the omissions. To prove equality of integral
+rows transforming by the exact away character, it suffices to
+test them there rationally if V is rationally semisimple.
+
+Let $u=p+1$. At the exact character let $I,R,T,G$ be the
+values of the operators in Proposition B.3.5, with $G=uR-I$.
+Use the two incidences j from a pair of circle modules and
+the two tests $L_1,L_2$ after cup product, as on p. 111.
+They remain integral. The two input identities are
+\[
+ \binom{L_1}{L_2}j=M=
+ \begin{pmatrix}u^3&-uI\\-uI&I(2R+uT)\end{pmatrix},
+ \qquad tj=(0,IG\lambda_b).
+\]
+The second identity multiplies Lemma 5.9.3(7) on the left
+by $(I^\circ,0,uT^{\circ\bullet})$ and precomposes its third
+column by $T^{\bullet\circ}$. Both the circle and dagger
+columns vanish. Reversing both incidence signs leaves this
+product unchanged. Set $D=G+u(R+uT)$. Direct multiplication gives
+\[
+ (I,u^2)M=(0,uID),\qquad \det M=u^2ID.
+\]
+Thus the only possible row on the target, once j spans, is
+\[
+ t(v)=\frac{G}{uD}
+       \left(I\lambda_b(L_1v)+u^2\lambda_b(L_2v)\right).
+\]
+Since D is a unit, this formula exhibits the whole valuation
+of G. No denominator for a projector onto the exact Hecke
+character occurs. The simple residual root gives a nonzero
+derivative $R+uT=-(p^{10}-p^8)\sum_j\prod_{i\ne j}x_i$.
+Here $x_i=\alpha_i+\alpha_i^{-1}-p-p^{-1}$, only one
+is zero in the residue field, and $G=-p^9\prod x_i$.
+The argument needs this derivative only at the target.
+
+* Why j spans
+:PROPERTIES:
+:ID: org:01a2733a-ef70-7024-bc14-a151ce98128f
+:ADDED: [2026-12-13 Sun 23:26]
+:END:
+
+In the three-column complex of Lemma 5.9.3 the middle term
+in total degree four dies by concentration and degeneration.
+A boundary supported on the bullet alone is zero, since the
+circle Gysin on degree two multiplies the hyperplane generator
+by the degree u of the Fermat hypersurface. Thus V embeds in
+intersection degree four. In characteristic zero the latter
+is a sum of definite automorphic spaces. At the exact character
+there is one copy of the circle module and the primitive part.
+
+For each primitive contributor the away transfer is the specified
+simple cuspidal representation by strong multiplicity one.
+Identifying the local base change at the omitted place is a
+separate input, the generic classification assertion as in
+Proposition C.3.1(2). Lemma C.2.2(1) then supplies a hyperspecial
+vector whenever the primitive type occurs, since the exact
+pairs $p,p^{-1}$ and $-1,-1$ are excluded. Proposition C.2.1(2)
+bounds the Borel fixed dimension of the primitive type by one.
+Compact restriction of an unramified principal series and
+Frobenius reciprocity give type multiplicity at most one.
+Counting with the same global multiplicity and away invariants
+in (5.13) bounds the primitive part by one more copy. The
+matrix has nonzero determinant since $u,I,D$ are units.
+The upper and lower dimensions coincide. This proves the span
+and the claimed scalar formula.
+
+* Separate signs and dimensions
+:PROPERTIES:
+:ID: org:01a2733a-ef70-7024-bc14-a150e95c7f44
+:ADDED: [2026-12-13 Sun 23:26]
+:END:
+
+- The diagonal uses $I^\circ$ in rank six and $T^\circ$ in
+  rank seven. For odd pairs $\beta_i,\beta_i^{-1}$ the
+  latter is $p^{12}\prod_i(\beta_i-1)^2/\beta_i$.
+  Its unit condition is simplicity of the central one. Excluding
+  $-p^{\pm1}$ belongs to the odd level change, using
+  $I^\circ$ in rank seven. Both the cold mathematical referee
+  and a separate directed check identified the slip in the
+  working revision.
+- With $d=r-j$, Lemma 5.7.4 makes the component in (5.20)
+  d-dimensional. The Lie line accounts for degree one.
+  The relevant excess class therefore has index $d-1$.
+  Apply A.2.4(2) at dimension parameter d. Read with the
+  [[file:source-repairs.org][product correction]] $p^3+1$ in the divisor term. The final
+  Lie coefficient is unchanged. No input relies on a response
+  from the authors.
+
+Partial primary read of [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]],
+pp. 74, 78–83, 85–86, 111–114, 146, 157, 159, 170 and
+the linked prior source checks. SHA-256
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+The independent directed reader also checked pp. 72, 98,
+102, 104–105, 125–126, 164–165. See the C1562 review record
+for the separate scopes. No computational assertion is needed.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2733a-ef70-7024-bc14-a14f0dad4835
+:ADDED: [2026-12-13 Sun 23:26]
+:END:
+
+- Settled. Why is the expected denominator absent? The row
+  $(I,u^2)$ cancels the first column and leaves only a unit
+  multiple of the derivative modulo the prime on the second.
+  Projecting first would ask for an irrelevant statement about
+  congruences.
+- Settled. The unit I cancels from the row but is still needed
+  at the diagonal. The simple odd one and the odd negative-pair
+  exclusions serve different purposes.
+- Bounded. Rational concentration at the target suffices
+  for this span. Integral control of the strata remains useful
+  in the subsequent filtered argument.
+- Open. The fixed-level and raised-level applications of the
+  generic local identification are still imported under (D).
+  The transfer to the second curve must check its own simple
+  root and the two odd exclusions.

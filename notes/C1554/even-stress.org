@@ -1,0 +1,184 @@
+#+title: C1554 · Fixed even deformation and the coordinate at 89
+#+date: 2026-12-13
+
+* Directed verdict
+:PROPERTIES:
+:ID: org:01a27339-ebea-736a-b618-bc38febb8694
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+I checked =papers/sym5-fano-selmer= at private =e8e51eab8=,
+=sections/06c-deformation.tex= and =sections/06c-coordinate.tex=,
+with the adjoining definitions of the moving place, levels and test
+functional. I found no further obstruction to this implication.
+Inputs still include the actual rank-six packet decomposition with
+its integral lattice, the residual comparison, the odd projection
+and the tested boundary. This check assumes those inputs. It does
+not audit the regulator or redo the global packet argument.
+
+* The fixed denominator
+:PROPERTIES:
+:ID: org:01a27339-ebea-736a-b618-bc3703d58bff
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+1. The symmetric pairing for Newton–Thorne has matrix
+   $B^{-1}$ where $B=CJ_{\rm alt}^{-1}$. Indeed
+   $\rho(g)^tB^{-1}\rho^c(g)=\chi(g)B^{-1}$. The disconnected
+   element acts on the full endomorphisms by $X\mapsto-BX^tB^{-1}$.
+   Thus the tangent has exactly the required action, including the
+   scalar line. On the moving algebra, after aligning residual bases,
+   equality of traces identifies the two restrictions. The centralizer
+   is scalar over the whole local ring because the group matrices
+   span the matrix algebra. Hence $B=\lambda B^t$, $\lambda^2=1$,
+   and the residual sign forces $\lambda=1$. With $\gamma^2=1$ and
+   $\chi(\gamma)=-1$, LTXZZ deformation 2.1.3(2) uses $\mu_B=-1$.
+
+2. Use 3.1.7 with empty framing set and unrestricted local conditions
+   at the fixed support. No split-support condition occurs there.
+   The subsequent intersection of kernels is legitimate without
+   proving that a new local condition is representable. A finite
+   specialization factors through the image in finitely many test
+   rings by compactness and the product topology. Its module over
+   that image embeds in the sum of the test modules because it is
+   free there. To extend to a larger finite target, multiply by
+   finitely many target generators to get a surjection from a sum
+   of copies. All maps here are equivariant. The stability of the
+   lattice test under subquotients follows by inverse images. For
+   $S/(x)$ use this test at each finite stage, even if $(x)$ is
+   unsaturated. No characteristic-zero lift of this quotient enters.
+
+3. At the residual tangent point, a strictly conjugate restriction
+   leaves just a scalar on the disconnected element, removable by a
+   square in $1+\mathfrak m$. Split degree-one Frobenius classes
+   suffice by density after any fixed finite omissions. Thus split
+   traces generate the relative cotangent space, hence topologically
+   generate the complete ring. At the target, a scaled integral
+   derivation gives a free rank-twelve extension over the coefficient
+   integers. Its reductions modulo the *rational* prime powers pass
+   the test with one weight interval. Tong Liu applies after forgetting
+   coefficients and a uniform twist. The rational extension splits
+   over crystalline periods, giving the finite adjoint condition.
+   Away from the coefficient prime generic local compatibility gives
+   $H^1=H_f^1$ for the endomorphisms. Restriction detects these
+   conditions downstairs since the relevant index is at most two.
+
+4. Newton–Thorne 5.2 directly asks for CM, regular algebraic cuspidal
+   polarized transfer, and enormous image over the full cyclotomic
+   tower. Their Example 2.35 supplies the last hypothesis from a
+   single Steinberg twist. The symmetric fifth of a Tate parameter
+   has one length-six block also after finite base change. The
+   auxiliary split and Iwahori conditions in their proof are obtained
+   internally. No corresponding condition on our fixed support follows.
+   Vanishing kills rational trace derivatives. Finite generation of
+   $I/I^2$ over the coefficient integers then permits the determinant
+   argument, with no generic reducedness assumption on $R$.
+
+* Integral stress points
+:PROPERTIES:
+:ID: org:01a27339-ebea-736a-b618-bc362f20fcb2
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+- On the raised side scale the form by $p^{-1}$, giving dual
+  $p\Lambda^\vee$ as required in 4.4.1. The even determinant valuation
+  remains odd. Corollary 2.3.7 applies to the nonsplit special maximal
+  level. Use only its rank-one conclusion. Residual unramifiedness
+  means inertia itself reduces to one on every branch, since the
+  global residual semisimplification is irreducible. Thus the image
+  is pro-$\ell$. The orbit bound excludes nontrivial eigenvalues.
+  The sum of Frobenius eigenspaces outside the two simple roots need
+  not be split integrally. The two lines and their common complement
+  suffice by Hensel factorization. The identities descend by
+  reducedness of $S$, before tensoring by $U$.
+- On arithmetic Frobenius, the image line has eigenvalue $p^2$
+  times that of the source quotient. Conjugation preserves each
+  eigenvalue and duality switches them, giving product $p^{-10}$.
+  Excluding the negative choice uses the missing residual root
+  $-1$ after twisting. The coinvariant eigenvalue one comes from
+  the *image* line after the additional inertia twist. Its module
+  is $U/xU$, even for nonflat $U$. At the target each reciprocal
+  pair contributes $-p x_i$ to the determinant after extracting
+  $p^{-36}$, so the factor relative to $\phi_0(g)$ is $p^{-42}$.
+- The joint realization of $u_0$ only in $S/(x)\times\mathcal O$
+  is sufficient. Its first value acts after the primary projection.
+  Its second tests the original class inside $Y$. The map to
+  $A_m$ is reduction of the value in $A_L$, before taking $J$.
+  Coprime primary factors split even on torsion. A coordinate of
+  maximal exponent after the global projection remains detectable
+  because inertia is trivial on the final coefficient modules.
+  Exactness of Frobenius invariants on quotients is never required.
+
+* Transfer to 89
+:PROPERTIES:
+:ID: org:01a27339-ebea-736a-b618-bc35917eb89c
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+For [[file:../C1555/field.org][the proposed CM field]] the fixed argument needs neither the
+presence nor absence of cube roots of unity, nor splitting at 89.
+It needs absolute residual irreducibility over the CM field, the
+stated polarized cuspidal transfers with crystalline coefficient
+realizations and the fixed finite support. The cited integral
+orthogonality theorem additionally uses unramified completions over
+$\mathbf Q_{89}$, satisfied since the quadratic fields ramify only
+at 2 and 3. Its width bound is $5\le(89-2)/2$. Other components
+of the construction can impose stronger local conditions.
+
+Use [[file:../C1555/wild.org][the split multiplicative prime 29]] in place of 11. For
+[[file:combined-place.org][the combined choice]] with elliptic class $\operatorname{diag}(2,1)$,
+the unsquared roots on $T$ are $2^j$ for $-2\le j\le3$.
+Since 2 has order 11 modulo 89, squaring preserves distinctness,
+the fixed line has positive sign, $1,4$ are simple, and neither
+$-1$ nor $-2$ occurs after squaring. The orbit length 11 exceeds
+six. This verifies the even numerical conditions for that choice.
+The odd exclusion still requires the separate odd construction.
+The prime with elliptic identity used in another test cannot replace
+this one.
+
+* Partial primary reads
+:PROPERTIES:
+:ID: org:01a27339-ebea-736a-b618-bc3446167a30
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+Locators are lines of the shared cache text. Each digest is SHA-256
+of the source PDF. Scope is the cited passages only.
+
+- [[https://arxiv.org/abs/1912.11265v2][Newton–Thorne v2]], =arXiv:1912.11265=, 215–240, 320–335,
+  1558–1566, 2925–2948. Definition 1.1, adjoint convention,
+  Example 2.35, Theorem 5.2 and its reduction.
+  =8a495edca1791edcbdf94783e799616b837d6f88c77847f3ab93f8bf541d53c5=
+- [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], =arXiv:2108.06998=, 221–246,
+  370–384, 410–426, 473–490, 498–525, 579–630. Lemma 2.1.3,
+  Notation 2.3.1, Proposition 2.3.3, Corollary 2.3.7,
+  3.1.1–2 and 3.1.6–7.
+  =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=
+- [[https://www.numdam.org/item/10.1016/j.ansens.2007.05.002.pdf][Tong Liu 2007]], =10.1016/j.ansens.2007.05.002=, 23–42,
+  p. 633, Conjecture 1.0.1 and explicit assertion of its proof.
+  =ecc6310bf65dc53ee043878631a450403d8e78631dbf40d3f79ec1ad27f2218a=
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], =arXiv:1912.11942=, 878–931, 3302–3328,
+  3544–3552, 4762–4788. Unramified convention and 2.2.4–7,
+  4.4.1, Remark 4.4.8, 5.2.6.
+  =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27339-ebe9-74a5-b175-8eb3d4e47fcd
+:ADDED: [2026-12-13 Sun 23:25]
+:END:
+
+- Settled. One could avoid Tong Liu on these unramified completions.
+  Choose exactly $[0,5]$. Tensor the tested self-extension modulo
+  $\ell^n$ over $\mathbf Z_\ell$ by the dual target lattice and
+  pull back along $1\mapsto\mathrm{id}$. The finite middle term is
+  a submodule of a tested tensor product, hence crystalline in
+  $[-5,5]$. Apply 2.2.6 to the integral endomorphism extension
+  over $\mathbf Z_\ell$, then project rationally to coefficient-linear
+  endomorphisms by separability. The direct Tong Liu citation is
+  shorter and also covers ramified completions for the fixed ring.
+- Settled. The only denominator on this side is the fixed one.
+  Neither uniform control of $x$ nor a bound for a congruence ideal
+  at the varying level is needed. No unexplained local sign remains.
+  Transfer of the full proof still depends on the other packet,
+  period and geometric inputs outside this directed check.

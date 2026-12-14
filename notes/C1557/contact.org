@@ -53,4 +53,4 @@ of the indicated matrix. Partial read of the corollary and
 proof, text lines 473–489. SHA-256
 =fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a=.
 See [[file:../C1554/filtered-check.org][the normal bundle and signed edge check]] for the
-rank-zero paper. Both questions above concern that paper.
+rank-zero paper and [[file:../C1554/target-incidence.org][the target calculation]] for (5.20).

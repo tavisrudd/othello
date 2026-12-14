@@ -58,10 +58,10 @@ See [[file:cold-assembly.org][the independent CLI review and response map]].
 - [[file:combined-place.org][Supercuspidal avoidance and the specialization at 13]] · [[file:cold-avoidance.org][Local referee and response]]
 - [[file:local-avoidance.org][Forced ratios in every even rank]] · [[file:avoidance-literature.org][Sources and the two signs]] · [[file:../C1561/index.org][Standalone preprint plan]]
 - [[file:packet-check.org][Reduced comparison]] · [[file:normalization.org][Packet counts]]
-- [[file:adjoint-check.org][Polarized tangent and split descent]]
+- [[file:adjoint-check.org][Polarized tangent and split descent]] · [[file:even-stress.org][Fixed deformation and the transfer at 89]]
 - [[file:coefficient-descent.org][Trace algebra and finite global coordinate]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
-- [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle and incidence audit]]
+- [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle]] · [[file:target-incidence.org][Single-character row]]
 
 - [[file:audit.org][Frozen target]] · [[file:../C1555/index.org][C1555 transfer]] · [[file:alternatives.org][Rank-six alternatives]]
 - [[file:split-test.org][Genericity and globalization]] · [[file:containment.org][Containment]] · [[file:lee.org][Comparison hold]] · [[file:reconstruction.org][Reconstruction]]
