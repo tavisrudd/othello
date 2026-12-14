@@ -4,7 +4,7 @@ The derivations in this directory establish the filtered source, the
 exceptional-line degree comparison at eleven, and the ordinary integral
 diagonal frame for the two marked Fano cycles. The cycle and elliptic
 quotient construction is supplied by §2 of
-[Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://doi.org/10.5281/zenodo.24802771).
+[Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve](https://github.com/tavisrudd/sym5-fano-selmer).
 The [Green replay](../green/README.md) starts from the resulting source,
 bounds and frame comparisons and verifies the interval and residue
 calculations.
