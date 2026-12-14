@@ -90,8 +90,9 @@ Keep the following distinctions.
   the two inert auxiliary places, with the local Fourier–Jacobi
   functionals. At infinity use signature (3,3) and lowest
   determinant exponents (4,−3) versus (3,−3). This uses the
-  local theta and packet inputs in Peng. The multiplicative
-  place for the sign adjustment is 11 or 29 respectively.
+  local theta and packet inputs in Peng. Use globally split W
+  and [[file:assembly.org][the conjugated lifts]] without a multiplicative-place
+  sign adjustment.
 - The split spherical condition at the coefficient prime is
   extra. Proposition 5.1.5(b) cannot be applied to it literally.
   Use [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::148][the finite-sum separation argument]].

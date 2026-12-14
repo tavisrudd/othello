@@ -26,10 +26,13 @@ injective rationally by corestriction. We will derive
 In addition to the curve and image facts of §§6a–c, retain
 the following imports wherever used below.
 
-1. Generic unitary classification, its local packet and theta
-   inputs, the equal-rank doubling criterion and the local
-   unit assertion in [[file:auxiliary.org][the period audit]]. The upstream twisted
-   classification dependency is recorded in [[file:normalization.org][the normalization check]].
+1. The [[file:automorphic-inputs.org][six steps of transfer and compatibility]], starting
+   with symmetric-power automorphy and base change. Include
+   weak transfer and the full quasi-split classification at t
+   before genericity. Retain local Bessel, theta and compact
+   induction results, the equal-rank doubling criterion and
+   the local unit assertion in [[file:auxiliary.org][the period audit]]. For twisted
+   classification see [[file:normalization.org][the normalization check]].
 2. Transfer and local compatibility for the contributing
    automorphic representations, concentration and integral
    freeness over the coefficient DVR at the indicated levels,
@@ -69,8 +72,16 @@ the bad places the doubled and base-change products agree.
 The omitted factors are units at the center by the argument
 in [[file:auxiliary.org][the equal-rank check]]. Thus the doubling value is nonzero.
 Li's dichotomy makes the local targets coherent and the real
-choices make the target definite. The equal-rank lift supplies
-π₀. Keep the reverse lift of its conjugate in the seesaw.
+choices make the target definite. Use split W₆ at both real
+places, of signature (3,3). In the theta integral convention
+of Peng pp. 36, 39, 42–43 the choices, including the eventual
+odd lift, are
+\[
+ π₀=\overline{θ_{W₆,V₆}(σ₀)},\qquad
+ σ₀=θ_{V₆,W₆}(\overline{π₀}),\qquad
+ π₁=θ_{W₆,V₇}(\overline{σ₁}).
+\]
+No sign adjustment at a multiplicative place enters this proof.
 
 Choose one more good place t split in F/k away from ℓ, with
 spherical σ₀,t and unramified splitting data. Prescribe the
@@ -361,12 +372,13 @@ odd image first and the fixed adjoint ring. It supersedes
 earlier formulas with an extra b, a full raised quotient of
 length m, or the old valuation of the unmodified period.
 
-The [[file:cold-assembly.org][first independent read]] concerns the previous revision.
+The [[file:cold-assembly.org][first independent read]] concerns an earlier revision.
 The supported cone lemma fixes the comparison before taking
 invariants. The corrected orientation follows on the reduced
-Hecke image. The new proofs require independent review,
-especially the supported fundamental class and integral tower
-compatibility. For every sufficiently large m the place may
+Hecke image. The [[file:reviews-2.org][second independent read]] supports the
+conditional logic, subject to the explicit external inputs.
+The signed exceptional calculation, trace descent and transfer
+specification above postdate that review. For every sufficiently large m the place may
 change. The constants and reference module stay fixed.
 The source dependencies in the opening list remain explicit.
 No external referee has reviewed this assembly.

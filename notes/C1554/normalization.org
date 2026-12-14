@@ -123,7 +123,7 @@ degrees follow separately from the noncompact root counts,
 Matsushima and the Hecke idempotent in [[file:reconstruction.org][reconstruction.org]].
 The count gives exactly the bounds used in packet-check.org.
 
-* Upstream status and mystery ledger · ej and tt
+* Upstream classification status
 :PROPERTIES:
 :ID: org:01a2729f-08f1-71ff-9db7-f4a75fceeaf1
 :ADDED: [2026-12-13 Sun 20:35]
@@ -140,6 +140,12 @@ group lemma, and enlarges the finite bad set in global
 stabilization. Thus the large residue characteristic bound
 there does not require raising 29 or 89. This is a dependency
 update from a recent preprint, not an independent proof audit.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272f3-49a4-7480-940b-6239c51fdf3d
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
 
 The right-action ambiguity, square-root sign and central
 label counts are settled under the cited inputs. This narrows

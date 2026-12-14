@@ -7,6 +7,12 @@ supports, Terra checked the eigenvalue exclusions. The following
 first-page version avoids identifying the integral filtration on
 the blow-up with the tensor filtration.
 
+The [[file:assembly.org][current direct proof]] uses the two first-page split
+injections in [[file:filtered-check.org][the truncated calculation]] and the tame arrow.
+N2 and the additional freeness assumptions used to prove it
+below are independent checks. Neither full N1 nor N2 is
+a hypothesis of the supported scalar argument.
+
 * Input boundary
 :PROPERTIES:
 :ID: org:01a27284-54eb-74a3-bd02-8fdd4005a92c

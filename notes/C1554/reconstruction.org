@@ -7,6 +7,12 @@ the stipulated global packets. The disconnected-group proof and
 the rank-seven cuspidal interpolation pass. Neither implies
 containment. This report supplies no proof of global existence.
 
+For the current direct implication the initial nongeneric
+realization and the swapped odd finite part below are superseded.
+Use [[file:automorphic-inputs.org][weak transfer first]], then [[file:packet-check.org][the single finite-part argument]].
+Only the indicated Hodge and representation arguments remain
+in use. The original stronger route is retained for comparison.
+
 * Start with the near-equivalence class
 :PROPERTIES:
 :ID: org:01a2722f-7017-76c1-bd05-e65cd34407e0

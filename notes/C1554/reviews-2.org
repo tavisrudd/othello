@@ -1,0 +1,159 @@
+#+title: Second isolated review and current conditions · sym5-fano-selmer
+#+date: 2026-12-13
+
+[[file:astra-assembly-2.md][Verbatim Astra report]] · Major revision. The referee found
+substantial support for the direct conditional implication and
+requested specialist review of the consolidated geometry. The
+[[file:assembly.org][current proof]] incorporates later changes listed below.
+The [[file:cold-avoidance.org][local review]] had a separate packet and question.
+Neither is a cold read of a revised paper or a human endorsement.
+
+* What is conditional?
+:PROPERTIES:
+:ID: org:01a272f3-497d-778e-9563-9763f2462fd5
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+For 176c2 take V=Sym⁵ T₂₉(E)(−2) tensored with Q₂₉.
+The implication under review starts with a nonzero element of
+H¹_f(Q,V) and concludes L(Sym⁵ E/F,3)=0 for F=Q(√3,√−11).
+Here f means the Bloch–Kato local conditions, including at 29.
+The initial class was stipulated. The direct proof does not
+assume Peng 3.2.3, his fixed-prime vanishing theorem, a
+Selmer upper bound or nonvanishing of any other central value.
+
+| Dependency | Exact role and remaining check |
+|------------+--------------------------------|
+| Initial Fano class | Audit [[file:../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex][§6a]] independently, including detection at 71, integral survival and finiteness. Residue 8 is the reported input. |
+| Classification and transfer | [[file:automorphic-inputs.org][Weak transfer, classification at t, generic labels, block realizations and monodromy]]. The upstream classification including the twisted weighted fundamental lemma remains an import. |
+| Period | [[file:auxiliary.org][Doubling and local units]], [[file:theta-repair.org][tempered theta]], Bessel and compact induction at the prescribed places. Verify the original compact-induction and local doubling references, especially before preferring the combined 13 choice. |
+| Actual cohomology | The [[file:packet-check.org][packet deduction]] uses the spectral subquotient theorem for this Shimura datum, Hodge comparison, label multiplicities and integral concentration at the actual levels. It derives the raised even comparison and the fixed odd average. |
+| Geometry | The [[file:cone-compatibility.org][supported cone argument]] imports the filtered morphism for tame monodromy, specialization through M₀ and the compatible supported fundamental class at finite coefficients. Require pullback and trace naturality, the ambient comparison and stratum descriptions with [[file:filtered-check.org][the corrections]]. |
+| Deformation | [[file:adjoint-check.org][Fixed polarized adjoint Selmer vanishing, generic local conditions and crystalline limit]]. Trace descent and isolation of the target point are derived. |
+| Reciprocity | [[file:review-passages.org][Regulator, purity, finite crystalline pushouts and duality]]. The theorem display on geometric degree needs the [[file:../C1558/contact.org][proof-diagram reading]]. |
+
+Treat these as distinct audit obligations. Some are named
+theorems used in their established range, some are applications
+whose precise hypotheses require checking, and the initial
+class is a separate claim of the paper. The review does not
+identify a new conjectural vanishing assumption on the direct
+route. It does not establish every listed application either.
+
+For the shorter [[file:two-routes.org][application of Peng 5.1.8]] one must instead
+accept the preprint implication at 29, its admissibility tests
+and its own automorphic assumptions including 3.2.3 in ranks
+six and seven. That route has no need of our integral reciprocity
+construction. The second example at 89 has a separate
+[[file:../C1555/specialist.org][fixed-prime question]] and was not part of this review.
+
+To pass from the base-changed zero to the rational zero one
+also uses the three certified twist exclusions for 3, −11 and
+−33. The positive sign and nonzero second derivative then give
+order exactly two. Those calculations were not independently
+replayed in this review. Rank equality needs the separate
+algebraic argument at 7.
+
+* Disposition of the six major comments
+:PROPERTIES:
+:ID: org:01a272f3-497d-778e-9563-9762880928a3
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+1. The fibre degree and projective bundle triviality assertions
+   in LTXZZ 5.11.3 are unsafe. We rederived the normal lines
+   and signed outputs of both exceptional sources with Sol.
+   The [[file:filtered-check.org][edge computation]] and [[file:strata.org][integral splittings]] use
+   sections and fibre integration on the actual bundle.
+   [[file:../C1557/contact.org][C1557]] now includes the ruled surface test.
+2. With Terra, separated [[file:automorphic-inputs.org][the classification inputs]], put
+   the shift (d−N)/2 before the Galois normalization and
+   distinguished unramifiedness, semisimplification and
+   full monodromy. The upstream status was omitted from
+   the packet by the ledger cutoff. It now has a separate
+   heading in [[file:normalization.org][the normalization record]].
+3. The referee accepts the formal [[file:cone-compatibility.org][constant-sheaf cone lemma]]
+   and [[file:filtered-check.org][two denominator arguments]] conditional on the
+   stated sheaf maps. The primary filtered construction and
+   its supported naturality merit directed specialist review.
+4. Use [[file:source-repairs.org][the incidence product corrections]] and the explicit
+   determinant in [[file:filtered-check.org][the degree-four splitting]]. Integrality
+   uses every contributor. The primitive multiplicity count
+   uses only the rational target character.
+5. The [[file:coefficient-descent.org][detection proposition]] separates the tested scalar
+   extended into K/O from the global map to T_m^D. A shorter
+   raised quotient causes no second loss.
+6. The [[file:coefficient-descent.org][trace algebra proof]] works over the reduced local
+   split image, including congruent branches. It records the
+   multiplier, residual sign and Artinian category.
+
+The current notes give the three conjugated lifts, the two
+normalization tables, the correction to the old loss formula
+and the redundant earlier steps. A single journal manuscript,
+bibliography and appropriate specialist review remain separate
+work. The public release and its mandatory blocks are untouched.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272f3-497d-778e-9563-9761f0a84ab8
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+- The false product-bundle assertion is stronger than needed.
+  The negative section self-intersection actually supplies
+  the missing sign. The two exceptional sources agree even
+  before the odd functional kills them.
+- The earlier apparent need for flatness and exact length
+  disappears in the detected cyclic coordinate. The only
+  inequality left here is m>a+h₀+h₁+c. No loss for the
+  coefficient different survives the additive-character test.
+- The largest remaining geometric question is whether the
+  filtered sheaf construction gives the stated finite-level
+  supported square with all naturalities in this model.
+  Check that against the primary source before another broad
+  paper revision. The remaining independent work is the
+  initial class, exact external hypotheses and final analytic
+  certificates above. No external message has been sent.
+
+* Provenance
+:PROPERTIES:
+:ID: org:01a272f3-497d-778e-9563-976066dca33c
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+Target =098a2bd4b825e0420b384d4265f9acf34bd202f5=.
+Fresh gpt-6.3-astra xhigh via codex exec in
+=/tmp/c1554-r2.uhz6DbLP=, ephemeral read-only session with
+memory, user configuration and web search disabled. The
+temporary mount namespace exposed the closed packet as /work
+and the execution tools. No author dialogue, prior reports
+or drafting history. CLI exit 0. The output SHA-256 is
+=782cd62badac4e560341ee6809ab6a123e308c391f041b426e78995dbe4fa87d=.
+
+The packet included 27 Org arguments, the five §6 TeX files,
+refs.bib and 25 source PDFs with text. Metadata, review comments,
+closeout ledgers and unrelated alternatives were removed.
+SHA-256 of the manifest, in the [[file:cold-avoidance.org][local review format]],
+=951b89c17c0cbcb9d72761262f970fe16ea9423d17e71b433ad070a72a3f4104=.
+The CLI report cites packet line numbers.
+
+| Packet assembly.org | Original at target |
+|---------------------+--------------------|
+| 4–33 | 17–46 |
+| 34–108 | 51–125 |
+| 109–185 | 130–206 |
+| 186–275 | 211–300 |
+| 276–315 | 305–344 |
+
+* Exact prompt
+:PROPERTIES:
+:ID: org:01a272f3-497d-778e-9563-975fcea0c0b8
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+#+begin_example
+Write an independent, hostile, journal-style mathematical referee report on the proposed proof in notes/C1554/assembly.org. Treat the authors as anonymous. Start first with the inferred reader, question, result, mechanism and boundaries. Then include summary and contribution, significance and scope, correctness, exposition and organization, major and minor comments, and a reasoned editorial recommendation. Separate mathematical validity from writing quality. Be skeptical but fair. Seek the strongest objection you can actually substantiate, and try to refute your own objection. Do not presume there is an error. Do not fill in missing mathematics by assuming the desired implication.
+
+Read the entire assembly first, then follow its mathematical dependencies in the accompanying notes. It governs where earlier variants conflict. The target is the proposed direct central vanishing implication for 176c2, including the justifications offered for its inputs. Distinguish genuinely stipulated assumptions from intermediate assertions that the argument needs to establish. Treat the existence of the stated initial rational finite class as given. Evaluate what follows even conditional on the named external results. No evaluation of a second example, alternative proof, final numerical deductions or publication priority is requested. Include the concrete alternative at 13 as a separate check, but do not referee the arbitrary forbidden-set extension. Files for unrelated branches including two-routes.org are omitted. The sections and bibliography under papers supply mathematical context and conventions for steps invoked by the assembly. Do not treat the old proof as evidence for a replacement step.
+
+Check dependencies at their actual use sites, including quantifiers, categories and normalizations. For every serious concern give exact file and line or theorem references, the inference at issue, whether it breaks the claimed conditional conclusion, and a minimal repair or precise outstanding test where possible. Distinguish a counterexample, an invalid inference, a missing proof, and an unchecked citation. State explicitly what you verified independently and which material you did not check. Use the included primary source texts and PDFs in sources/ named by arXiv number, checking mangled formulas against PDFs where necessary. Use bounded local reads. This is a closed-packet review. Do not look up the authors, reach out, access anything outside /work except standard tools, or delegate. Do not edit files. Return the full self-contained report as your final answer.
+#+end_example

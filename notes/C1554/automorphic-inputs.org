@@ -1,0 +1,150 @@
+#+title: Classification and Galois inputs by use · sym5-fano-selmer
+#+date: 2026-12-13
+
+Private proposition for [[file:assembly.org][the direct implication]]. The distinction
+between weak transfer, classification at a prescribed place and
+generic packet labels matters. This argument assumes the external
+theorems below with their stated scope. It does not assume a full
+description of cohomology or Peng's rank-zero implication.
+
+* Inputs in logical order
+:PROPERTIES:
+:ID: org:01a272f3-4988-75b8-989c-dcbdc6f46339
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+1. Import modularity of the non-CM curve, odd symmetric-power
+   functoriality and solvable base change giving the relevant
+   cuspidal Π₀ with strong coefficient field Q and Galois
+   system Sym⁵ H¹. This is the identification in the first
+   paragraph of the proof of Peng 5.1.9. We import its
+   automorphy and base-change inputs. Its claim about 3.2.3
+   and its cofinite-prime conclusion play no role.
+2. For the auxiliary σ₁ on the globally split skew space use
+   the full quasi-split unitary classification at the chosen
+   split place t, as in the Case U argument of Chen–Zou
+   Lemma 6.14. This is the Mok input. The prescribed compact
+   cuspidal type excludes proper parabolic induction there
+   by the [[file:auxiliary.org][finite flag calculation]]. A nontrivial Arthur string
+   in the split local realization would have proper parabolic
+   support. Thus the parameter is generic. Only now use the
+   generic packet description and disjointness locally at
+   an inert place with irreducible degree-six parameter
+   (one of the places above 349, or 13 in that variant).
+   A global sum would localize there as a sum. This proves
+   simplicity. Weak transfer alone says nothing about t.
+3. For each prospective contributor to either tower, first
+   import Chen–Zou 2.1, including the almost-everywhere
+   parameter identity. The [[file:split-test.org][split prime test]] excludes any
+   nontrivial string using distinct residual roots at a prime
+   congruent to one modulo 29. The prime may depend on the
+   contributor. For definite theta outputs use instead the
+   [[file:source-repairs.org][tempered split calculation]] before comparing transfers.
+   Neither step attaches Galois representations to nongeneric
+   blocks. Apply Chen–Zou 2.6 and local packet theory only
+   after genericity. Retain the inner form in the real label
+   count of [[file:normalization.org][the normalization check]]. Import the
+   archimedean local Langlands and infinitesimal character
+   comparison, Matsushima and Hodge comparison there.
+4. For a generic contributor of rank N, each cuspidal GL
+   block Π_d of degree d acquires the Galois realization of
+   \[
+                    Π_d|\det|^{(d-N)/2}.
+   \]
+   Indeed at each embedding the infinitesimal character for
+   trivial coefficients has entries (N−1)/2−j for 0≤j<N.
+   The d-block inherits a subset without repetition, and the
+   conjugate embedding has the corresponding negative subset.
+   Adding (d−N)/2 at both embeddings gives distinct entries
+   in (d−1)/2+Z, exactly the regular algebraic criterion.
+   Unitary conjugate self-duality of the original summand
+   need not survive this twist. Use the regular algebraic
+   cuspidal theorem in Varma's introduction and (1ss).
+   Its normalization contributes a further (1−d)/2, giving
+   (1−N)/2 in total, also when d=6 in rank seven.
+5. At split good places use the separate unramified assertion.
+   In any candidate block a stable lattice reduces to a
+   representation of the same dimension. The split polynomials
+   give the common residual semisimplification by Chebotarev
+   and Brauer–Nesbitt. Hence rank six is simple, and rank
+   seven is simple or 6+1. At the prescribed inert place a
+   degree-six irreducible Weil representation remains so in
+   the comparison after an unramified twist. A nonzero
+   nilpotent would have a proper stable kernel. Thus the
+   six-block there has zero monodromy and its inertia
+   representation is the prescribed one. For the odd
+   transport only the Satake exclusions on the semisimplified
+   Weil spectrum are needed from this comparison. Use the
+   separate principal-series support argument of [[file:odd-reference.org][the odd tower]].
+6. For a simple raised rank-six transfer require full
+   Frobenius-semisimplified Weil–Deligne compatibility, keeping
+   the nilpotent, and crystallinity at hyperspecial coefficient
+   places. Use LTXZZ deformation 2.3.3(2a,b) and the proof of
+   2.3.7. Semisimplification alone cannot identify the tame
+   arrow. For the comparison to actual cohomology retain the
+   subquotient, determinant calibration and Hodge counts in
+   [[file:packet-check.org][the reduced argument]], and the integral concentration
+   assumptions checked in [[file:source-repairs.org][the coefficient discussion]].
+
+* Normalizations
+:PROPERTIES:
+:ID: org:01a272f3-4988-75b8-989c-dcbcde55aa11
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+Let p denote the rational prime in each row, α a normalized
+local GL root in the orientation fixed by the determinant test,
+and use arithmetic Frobenius. At inert p the residue size over
+F is p². An unramified negative half twist of a degree-six
+block in rank seven has already been included in the N=7 rows.
+
+| Test | N | Normalized root | Untwisted Galois | After (3) |
+|------+---+-----------------+------------------+-----------|
+| Completely split | 6 | α | p^{−5/2}α | p^{1/2}α |
+| Completely split | 7 | α | p^{−3}α | α |
+| Inert, after squaring | 6 | α | p^{−5}α | pα |
+| Inert, after squaring | 7 | α | p^{−6}α | α |
+
+Use a common square root at split places. In particular the
+distinguished pair α=p⁻¹,p gives untwisted p⁻⁶,p⁻⁴ and then
+1,p². Tame coinvariants in H¹ of inertia introduce the final
+factor p⁻². The relation ΦXΦ⁻¹=p²X fixes the direction of X.
+
+* Evidence and remaining imports
+:PROPERTIES:
+:ID: org:01a272f3-4988-75b8-989c-dcbbce32bdbe
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+Zero full external reads here. Directed check with Terra.
+
+- partial · [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]], cached text 435–466, 583–592,
+  882–902, 2336–54. SHA-256
+  =e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5=.
+  Mok's quasi-split classification is secondary only through
+  the Case U proof. The current status of the twisted weighted
+  fundamental lemma is in [[file:normalization.org][the upstream status section]].
+- partial · [[https://arxiv.org/abs/1411.2520v1][Varma v1]], introduction and Theorem (1ss),
+  cached text 19–48, SHA-256
+  =24076dfcc6ca9b9e3168efb0150e75d5200f66e64085625b3e52895cfd1e56ef=.
+  Unramified realization is imported as stated there.
+- partial · [[https://arxiv.org/abs/2509.18615v1][Peng v1]], cached text 4380–4406, hash in
+  [[file:avoidance-literature.org][the local audit]]. Symmetric-power automorphy and base
+  change here are secondary only through 5.1.9. For the
+  different Newton–Thorne adjoint theorem see [[file:adjoint-check.org][the tangent audit]].
+- partial · [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation v1]], 2.3.3 and 2.3.7, hash and
+  line references in [[file:coefficient-descent.org][the coefficient proof]].
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272f3-4988-75b8-989c-dcba9b050745
+:ADDED: [2026-12-13 Sun 22:07]
+:END:
+
+The exceptional split place needs more than an almost-everywhere
+transfer. Its classification input is now explicit. The apparent
+need for nonsimple, nongeneric Galois realizations disappears by
+testing the full residual polynomial first. Neither simplification
+verifies the upstream classification itself. In particular this
+does not certify the compact induction references at 13 or the
+primary proof of the finite local doubling unit.
