@@ -1,0 +1,195 @@
+#+title: C1554 • Which real packet members contribute to one finite part?
+#+date: 2026-12-13
+
+* Verdict and scope
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9abb26401c7
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+The count in [[file:packet-check.org][packet-check]] survives, conditional on the generic classification
+inputs in [[file:normalization.org][normalization]]. I find no extra rank, signature or level
+exception. Supply two intermediate arguments in [[file:reconstruction.org][reconstruction]].
+First prove discreteness of the localized real parameter. Then count
+Hodge lines in the multiplicity space of a single occurring full finite
+part. The result is six lines for a simple rank-six transfer and either
+one or six for the fixed rank-seven transfer. It gives no prescribed
+choice between the latter two possibilities at a specified level.
+
+This checks the step after [[file:split-test.org][genericity]] and identification of the transfer
+as in [[file:automorphic-inputs.org][automorphic-inputs]]. Existence, congruences, identification by
+split tests and the étale spectral containment in [[file:assembly.org][assembly]] remain
+separate inputs. All projections below are in characteristic zero.
+
+* Scope of the multiplicity formula
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9aaf6f7249d
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Write the CM extension as F/F⁺, Chen–Zou's E/F. LTXZZ Definition 3.2.1
+gives the ordinary Hermitian groups of either signature (N,0) twice
+or (N−1,1) and (N,0) at the two real places, N in {6,7}. Both have
+a compact real factor, hence no global isotropic line. The Hodge count
+uses the second signature pair. The auxiliary skew-Hermitian group of
+signature (3,3) twice requires its own argument.
+
+Chen–Zou §§2.1–2.6, cases U0 and U1, treat these global Hermitian
+spaces as pure inner forms. Keep the datum of the actual space, including
+at a nonsplit raising place. Coherence follows from using a global space.
+The totally imaginary base restriction in the special discussion of
+Proposition 2.8 does not restrict Theorem 2.6. No assumption on
+parahoric or deeper invariants enters the global formula.
+
+Use Theorem 2.1 first for near equivalence. Given the generic global
+parameter, Theorem 2.6 admits precisely tuples of local packet members
+whose labels restrict in product to the trivial global character, each
+with multiplicity one. Fix a tuple already occurring in trivial-coefficient
+cohomology. Its full finite part fixes its near-equivalence class. At split
+places the packet is the GL singleton. Elsewhere keep *every* finite member
+unchanged. A change of pure-inner normalization can matter even for
+isomorphic odd groups (Remark 2.3(2)). Comparing replacements of infinity
+on one fixed form cancels this ambiguity. No transfer of a prescribed
+local sign to another form is involved.
+
+* Why the real parameter is discrete
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9a9872229d4
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Genericity here removes the Arthur SL₂. It does not itself imply local
+temperedness. For every complex-place character z^a zbar^b in the unitary
+normalization, Chen–Zou Remark 6.1 gives |Re(a+b)| < 1, since the
+exponent of |z|_C is Re(a+b)/2 and the global GL summands are unitary
+cuspidal. By real infinitesimal-character compatibility the a's form the
+trivial coefficient list ρ_N = ((N−1)/2,...,−(N−1)/2), up to the choice
+of complex embedding. Conjugate self-duality puts −b in that same list.
+Thus a+b is an integer of absolute value less than one. It vanishes.
+All characters are distinct with the discrete parameter parity
+2a ≡ N−1 mod 2. This argument applies at both real places and needs
+no general Ramanujan assertion.
+
+* Relative labels suffice
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9a89282b321
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+At the compact place only the trivial representation contributes. At the
+active place index the characters in decreasing order. Atobe A.4 and
+Ichino §§5.2–5.3.1 give one member for each choice j of the negative
+coordinate on U(N−1,1). With fixed Whittaker data, changing j to j'
+flips exactly the two corresponding coordinate signs if j differs from j'.
+This follows by comparing the alternating labels with a sign change
+at the negative slot. A common change of normalization cancels in
+the ratio.
+
+Each global summand generator acts by minus the identity on that
+summand, so it localizes to the product of its coordinate generators
+before central quotient. The product over all coordinates is constant.
+
+- For the simple rank-six parameter every j has the same restriction.
+  Starting with one occurrence gives all six, each once.
+- For the rank-seven parameter the trivial singleton occupies slot 4
+  of 3,2,1,0,−1,−2,−3. Its sign separates j = 4 from the other six.
+  The sign on the six-dimensional block then follows from the total.
+  Exactly the incumbent's side occurs. This uses the actual rank-seven
+  transfer with conjugate-orthogonal blocks. The simple rank-six
+  parameter has the opposite parity.
+
+Thus no argument constructing a partner at the auxiliary prime is needed.
+Neither the simple case of LTXZZ Appendix C nor a future comparison
+referenced there is a justification for this two-block assertion.
+
+* One Hodge line per member
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9a792dfdaed
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Use Matsushima's formula for the compact quotient with its usual
+bidegree decomposition via the holomorphic and antiholomorphic tangent
+spaces. Write λ for the member's Harish-Chandra parameter, choose
+positive roots making λ dominant and write ρ_c and ρ_n for the compact
+and noncompact positive half sums. Trivial infinitesimal character
+gives λ = ρ_c + ρ_n. The lowest K-type theorem gives highest weight
+λ + ρ_n − ρ_c = 2ρ_n once. Every other highest weight differs by a
+nonzero nonnegative sum of positive roots. One can apply the semisimple
+version on SU(N−1,1) with finite center since λ+ρ is integral and the
+connected central circle of U(N−1,1) acts trivially here.
+
+In the exterior algebra of the complexified tangent space every weight
+is a sum of distinct noncompact roots. Pairing with λ is maximal only
+on the wedge of all positive noncompact root spaces. This line has
+weight 2ρ_n, is K-highest by maximality, and has degree N−1. Thus
+Hom_K(∧^r p_C,π) is one-dimensional there and zero elsewhere. Both
+adjacent differentials vanish. The positive roots crossing the negative
+coordinate number j−1 in one direction and N−j in the other. These
+give the bidegree up to uniform reversal. The first Hodge degrees are
+therefore 0 through 5 once each in rank six, and {3} or
+{0,1,2,4,5,6} once each in rank seven.
+
+At an admissible smooth projective level a finite part contributes
+its whole invariant space tensored with those lines. To count W once,
+take a rank-one matrix idempotent in its block of the full Hecke image.
+Indeed K_f-invariants distinguish the occurring irreducibles with
+nonzero invariants, and semisimplicity and density give full matrix
+blocks on this finite list. The image on Betti cohomology splits over
+algebraic numbers. Use the same algebraic projection under comparison
+and compatible embeddings on de Rham and étale realizations. Hecke
+correspondences respect the Hodge filtration. Hodge–de Rham degeneration
+and smooth proper p-adic comparison give the asserted graded dimensions
+at the chosen embedding. This makes no integral idempotent assertion
+and gives no such small bound for an aggregate away-Hecke eigenspace.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9a6bd220b23
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+Directed partial reads, cached text lines and PDF SHA-256 below.
+Standard infinitesimal-character compatibility, Matsushima and smooth
+proper comparisons are imported. This audit does not reprove them.
+
+- [[https://arxiv.org/abs/2103.07956v3][Chen–Zou]] introduction, §2 pp. 4–7 and following discussion,
+  Remark 6.1 p. 22, lines 69–88, 194–638, 1632–1647.
+  e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5
+  The exponent estimate is read through their citation of Jacquet–Shalika
+  Corollary 2.5. The introduction's upstream local intertwining and
+  twisted weighted fundamental lemma dependencies remain as recorded
+  in [[file:normalization.org][normalization]]. This is no independent verification of those inputs.
+- [[https://arxiv.org/abs/1610.07794v1][Atobe]] Appendix A, especially Theorem A.4 pp. 45–46,
+  lines 3900–3927, 4050–4080, 4870–4936.
+  09bb653c235e1cb3824ec6cea116e716b1e91c7227bcf21d03156dd8667d09a9
+- [[https://arxiv.org/abs/2008.06174v2][Ichino]] §§3.3, 5.2–5.3.1, especially pp. 13–14,
+  lines 322–351, 1070–1185. Convention check using the same label result.
+  73608932ab6e72a7311985805dcfff2072e5a81d8ac88de1630fa6dd9a52721e
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ]] Definition 3.2.1, 3.2.11 and C.3.1,
+  lines 1772–1785, 1910–1937, 21326–21348.
+  84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86
+- [[https://arxiv.org/abs/1409.3731v3][KMSW]] Theorems *1.6.1(5) and *1.7.1 with surrounding restrictions,
+  lines 5470–5506, 6004–6035. Scope cross-check only.
+  a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc
+- [[https://arxiv.org/abs/2603.24921v1][DHKZ II]] §6.1.1 p. 65, lines 4444–4464, context for cohomology only.
+  e0d858bff8aaabdc42ce1124dac841e92362612a5d22a10230a9af4c8411985d
+- [[https://www.math.ru.nl/~hochs/Discrete_series.pdf][Hochs]] Theorem 5.2 p. 15, streamed PDF after cache miss,
+  secondary statement of Knapp Theorem 9.20. Original book unchecked.
+  89a78dca3ea589316d03747309d478320f1e0f74cc56150c84c2fad7beb6024d
+
+* ej + tt and Mystery ledger
+:PROPERTIES:
+:ID: org:01a27314-25b1-7750-94ca-b9a5a0a57de1
+:ADDED: [2026-12-13 Sun 22:43]
+:END:
+
+- Settled. The strict exponent bound plus integral spacing supplies
+  the missing local discreteness check. The extremal exterior weight
+  computes the Hodge line without a separate cohomological packet table.
+- Settled for this use. Absolute sign ambiguity and unknown level
+  multiplicities disappear by comparison with one occurring tuple
+  and projection onto one line of finite invariants.
+- Open upstream. Track the classification dependencies in
+  [[file:normalization.org][normalization]]. No additional signature or label mystery remains
+  for the conditional dimension bound.
