@@ -63,8 +63,8 @@ the manuscript.
 | B15 | `rem:conditional-order` (historical)                                                            | Earlier order-two strategy                                      | superseded by B14, B17–B20 | record of earlier review                       | n/a                    |
 | B16 | `cor:cycles-units`                                                                              | Reductions of the cycles span the unit kernel                    | proved in text (from B1) | K2: compatibility across three primes            | through B1             |
 | B17 | `thm:fano-class-29` | Cycle A has a nonzero rational 29-adic Selmer class over F | computer-assisted | graph and recount independently replayed | yes |
-| B18 | `thm:actual-packet-comparison` | Auxiliary period, two localized comparisons | conditional on (D) | revised proof pending review | local inputs |
-| B19 | `prop:integral-reciprocity`, `lem:test-boundary` | A single detected boundary and global pairing | conditional on (D) | revised proof pending review | through B17 and B18 |
+| B18 | `thm:actual-packet-comparison` | Auxiliary period, two localized comparisons | conditional on (D) | local read, imports open | local inputs |
+| B19 | `prop:integral-reciprocity`, `lem:test-boundary` | A single detected boundary and global pairing | conditional on (D) | local read, imports open | through B17 and B18 |
 | B20 | `subsec:rational-factor`, `lem:central-derivative` | Twist isolation and order two given the zero | computer-assisted | derivative and twist enclosures | yes |
 
 ## Rows
@@ -710,7 +710,7 @@ replaces that remark with the proof recorded in B17–B20.
 
 - **Claim.** For `D=V/T`, use the image of rational finite local cohomology at every place. The discrete Bloch–Kato Shafarevich–Tate quotient vanishes at seven. The archimedean component factor is 1 in the stated integral Betti lattice. The conjectural rational factor of the uncompleted leading coefficient is a seven-adic unit in the two named cycle bases.
 - **Proof.** The connecting map away from seven and the saturated ordinary quotient at seven place every class of order seven in the two-dimensional kernel already certified in B9–B13. The rational Selmer image is divisible of corank two, so the discrete quotient has no elements of order seven. Three integral swaps compute the real component quotient. At eleven the entire order-seven group is unramified. The integral self-duality at seven, the two primitive comparison bases, good crystalline reduction at seven and the local factors account for its predicted valuation.
-- **Imports and scope.** Bloch–Kato, §5, and Dummigan–Watkins, §§2–4, specify the conditions and factors. The rationality and unit assertion assumes the motivic comparison and nondegeneracy in the positive-rank leading-term conjecture. The discrete quotient and component factor are unconditional consequences in the conventions stated. The argument inherits the computational inputs of B1–B13. The height determinant remains unknown. No priority claim.
+- **Imports and scope.** Bloch–Kato, §5, and Dummigan–Watkins, §§2–4, specify the conditions and factors. The rationality and unit assertion assumes the motivic comparison and nondegeneracy in the positive-rank leading-term conjecture. The discrete quotient and component factor are unconditional consequences in the conventions stated. The argument inherits the computational inputs of B1–B13. The companion sym5-fano-heights encloses the determinant numerically. The exact leading-term identity remains open. No priority claim.
 
 ## Novelty
 
