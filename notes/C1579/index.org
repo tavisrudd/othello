@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1579
+:LANE:     priority
+:TODO_STATE: NEXT
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested c new for author contact on errors found during C1573 and C1577. C1578 concerns a previously corrected argument.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275e0-ae75-73ef-ba42-06a97cdd2958
+:ADDED: [2026-12-14 Mon 11:46]
+:END:
+:LOGBOOK:
+- Card state TODO → NEXT [2026-12-14 Mon 11:49]
+  Note: Prepare the precise version comparison for Tavis. No external messages.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1579 — Prepare author follow-up for checked literature errors and the Brendle–Margalit question
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275e0-ae75-73ef-ba42-06a854b983d0
+:ADDED: [2026-12-14 Mon 11:46]
+:END:
+
+Prepare author follow-up for checked literature errors and the Brendle–Margalit question
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275e0-ae75-73ef-ba42-06a7f07c562f
+:ADDED: [2026-12-14 Mon 11:46]
+:END:
+
+Tavis owns sending. Keep drafts and evidence under =notes/C1579/=. Never infer a mistake from missing access or a failure to reproduce.
+
+* TODO Prepare author follow-up for checked literature errors and the Brendle–Margalit question
+:PROPERTIES:
+:ID: org:01a275e0-ae75-73ef-ba42-06a6d0d07103
+:ADDED: [2026-12-14 Mon 11:46]
+:END:
+
+Start with [[file:../C1578/index.org][Brendle–Margalit]]. Check the exact version and any later correction. Separate possible errata from answers to questions. Add any verified cases from [[file:../C1573/index.org][C1573]] or [[file:../C1577/index.org][C1577]] with pinpoint, argument, impact and a short draft. Record dispositions here.
