@@ -17,11 +17,11 @@ two parity phenomena have different proofs and should not be conflated.
 - Working title. Symplectic images of strand-deletion subgroups of
   braid groups.
 - Readers. Geometric group theorists, braid theorists and arithmetic
-  group specialists. Start from the kernel of deleting any of k
-  specified strands. Explain the symplectic quotient and how an
+  group specialists. Start from the intersection of k individual
+  deletion kernels. Explain the symplectic quotient and how an
   intersection can lose congruence classes.
-- Lead. Determine the integral image through a finite membership
-  criterion, exact index and sharp inner and outer levels in higher
+- Lead. Read membership directly from at most three bits of each
+  normalized tensor entry. Give exact index and sharp inner and outer levels in higher
   rank. In rank one identify the free quotient images and their full
   lifts. The change at five strands belongs in the abstract.
 - Credit. Cite [[https://doi.org/10.5281/zenodo.25124246][Lupini Theorem 1.1]] in the introduction for the failure
@@ -56,16 +56,20 @@ requires information at levels eight and sixteen. In rank one the
 projective index is infinite even though each lift loses just a
 finite factor relative to its projective row's preimage.
 
-* Review still needed
+* Review disposition
 :PROPERTIES:
 :ID: org:01a27600-8adb-7758-9b89-fe973d7ac62a
 :ADDED: [2026-12-14 Mon 12:21]
 :END:
 
-The directed checks are recorded in the proof files. They are not a
-cold review. Give an independent reader the original definitions and
-both proofs. Target the integral tensor coordinates in even degree,
-the triangle carry, the class-three cancellation, the finite generation
-recipe, and the coupling to the radical for four strands. Recheck
-subsequent versions of L and independent work on exact congruence
-subgroups before a release decision. No priority or venue claim.
+The [[file:cold-referee.org][cold referee]] recommended minor revision on the five proof files.
+Both scope corrections are in place. A graph must have an edge and
+the k deletions act separately. The star quotient is named, the
+three-strand wording is fixed and the suggested k=1 endpoint is proved.
+The [[file:replay.org][independent matrix check]] agrees in all nine cases for five
+and six strands. It checks finite images under collection.
+
+Lead with [[file:recognition.org][direct recognition]] after the table and keep enumeration
+as a check. This upgrade received a directed check after the cold read.
+Include it in a fresh manuscript review if approved. No priority or
+venue claim. No external referee has reviewed these proofs.

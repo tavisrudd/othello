@@ -1,0 +1,157 @@
+#+title: Reading strand-deletion membership directly from a matrix
+#+date: 2026-12-14
+
+* Three bits after the initial division
+:PROPERTIES:
+:ID: org:01a27607-408d-7261-aa65-9b98e1a27d27
+:ADDED: [2026-12-14 Mon 12:28]
+:END:
+
+This is a consequence and strengthening of the finite membership
+recipe in [[file:layers.org][the layer calculation]]. Assume \(n\ge5,\ 2\le k\le n\).
+Conjugate the k required strands to the first k. Each must be
+deletable separately. Work on the full lattice in the ordered fan
+coordinates of that calculation, with \(r=n-1,\ s=k-1\),
+\(U=\{1,\ldots,s\}\) and \(O=\{s+1,\ldots,r\}\).
+
+For an ambient integral element g, first require \(g\in G_s\).
+Form B in *tensor* coordinates by
+\[
+ (g-I)x=2^s\sum_{i,j=1}^r B_{ij}\langle x,v_j\rangle v_i .
+\]
+Use the full ambient pairing even for even n. Reducing to the
+symplectic quotient loses information. Write
+\(\Lambda(B)=\sum_{i<j}\langle v_i,v_j\rangle B_{ij}\).
+Then \(g\in N=\rho(K_{n,k})\) if and only if it passes these tests.
+
+1. All entries outside \(U\times U\) are even. All entries of
+   \(O\times O\) are divisible by four.
+2. For \(j\in O\) require
+   \[
+   B_{jj}\equiv
+     \begin{cases}
+       2B_{1j}& s=1,\\
+       0& s\ge2
+     \end{cases}\pmod8 .
+   \]
+3. For \(i\in U\) the diagonal is unrestricted when s=1. Require
+   \(B_{ii}\equiv2B_{12}\pmod4\) when s=2 and
+   \(B_{ii}\equiv0\pmod4\) when s≥3.
+4. When s=3 require \(\Lambda(B)\equiv2B_{13}\pmod4\).
+   When s≥4 require \(\Lambda(B)\equiv0\pmod2\).
+
+In particular once the tensor entries are supplied the test needs
+only quadratically many small residue operations. No subgroup search
+or collection of words is needed. The reductions modulo eight are
+needed only for outside diagonals. If k=n the entire test after
+division uses residues modulo four.
+
+* Necessity
+:PROPERTIES:
+:ID: org:01a27607-408d-7261-aa65-9b97b3521292
+:ADDED: [2026-12-14 Mon 12:28]
+:END:
+
+For s=1 use the one-edge description in the [[file:../C1578/2026-12-14-graph.org][graph calculation]].
+Each signed conjugate contributes \(B=\pm Q_{v_1+2z}\), so that
+\(B_{jj}/4\equiv z_j^2\equiv z_j\equiv B_{1j}/2\pmod2\) for j outside.
+For two successive factors with increments B,C the normalized
+increment is \(B+C+2B\circ C\). The composition contracts the second
+tensor index of B with the first of C by the pairing. Every outside
+row and column is even. The correction is therefore zero modulo
+eight on the outside block and modulo four on the mixed entries.
+This proves the tests for products.
+
+For s≥2, support of the Magnus expansion gives test 1. Reversal
+gives the outside diagonal and all inside diagonal claims for s≥3.
+For s=2 the coefficient of iji has the parity of the coefficient
+of ij, as proved in the layer calculation by counting occurrences
+on either side of j. The pairings between distinct letters are odd,
+and the leading tensor is symmetric modulo two. Thus each of the
+two normalized diagonal entries equals twice \(B_{12}\) modulo four.
+The leading even-sum constraint gives test 4 modulo two for s≥3.
+
+** The extra bit for three required fan letters
+:PROPERTIES:
+:ID: org:01a27607-408d-7261-aa65-9b96537269f4
+:ADDED: [2026-12-14 Mon 12:28]
+:END:
+
+For s=3 the normalized increments are additive modulo four.
+For elements starting at depth four the second row of the layer
+table gives \(\Lambda(B)=0\bmod4\), and \(B_{13}\) is even.
+It suffices to check lifts of a basis of the leading layer.
+
+Write \(X_i=T_{v_i}^2\). For a permutation i,j,t of 1,2,3 put
+\([X_i,X_j]=I+4A\) and \(h=Av_t\). Then A is supported on i,j,
+is symmetric modulo four by symplecticity, and reduces to \(E_{ij}\).
+Both its diagonal entries there equal two modulo four by s=2.
+The commutator expansion of the layer proof with d=2 gives for
+\([[X_i,X_j],X_t]\)
+\[
+ B\equiv E(h,v_t)\pmod4,\qquad h\equiv v_i+v_j\pmod2 .
+\]
+Indeed \(E(h,v_t)Q_t\) vanishes modulo two. The weighted upper sum is
+\[
+ \Lambda(B)\equiv\langle h,v_t\rangle
+       -2\sum_{p>t}h_p\langle v_p,v_t\rangle\pmod4 .
+\]
+The first term is two modulo four. It is the negative of the quadratic
+evaluation of A on the pairing covector of t. The two diagonal terms
+cancel modulo four and the two off-diagonal terms add to two.
+Consequently \(\Lambda(B)/2\) has parity
+\(1+\#\{p\in\{i,j\}:p>t\}\). This is one exactly when t is an
+endpoint of the order 1,2,3, precisely the coefficient of \(E_{13}\)
+in \(E(v_i+v_j,v_t)\) modulo two. Taking t=2,3 gives a basis.
+This proves the asserted equation for any allowed fan lifts.
+
+* Sufficiency without a subgroup assumption
+:PROPERTIES:
+:ID: org:01a27607-408d-7261-aa65-9b95df9b128c
+:ADDED: [2026-12-14 Mon 12:28]
+:END:
+
+Work modulo \(G_{s+3}\), contained in N by the discrete theorem.
+The following argument also works when the first full layer is earlier.
+Let a matrix pass the tests and match it by an element of N modulo
+\(G_{s+a}\), starting with the identity at a=0. The difference of
+their normalized tensors is a multiple of \(2^a\). Divide the
+difference by \(2^a\) and reduce modulo two. This is the leading
+tensor of the quotient, since the matching element acts trivially
+modulo two. It is therefore symmetric. Subtracting the tests gives
+exactly the needed restrictions on this difference.
+
+| a | s=1 | s≥2 |
+| 0 | only \(Q_1\) | inside pairs, even sum if s≥3 |
+| 1 | \(Q_1\) and pairs meeting 1 | touching pairs, even sum if s=3 |
+| 2 | \(Q_1\) and all pairs | all pairs and inside diagonals |
+
+For example at a=2 and s=1 the mixed difference is already divisible
+by four, so twice that difference vanishes modulo eight. At a=1
+and s=3 the right side of the weighted equation vanishes modulo four.
+Every displayed correction is attained by \(N\cap G_{s+a}\).
+Correct successively at a=0,1,2 and absorb the remainder in \(G_{s+3}\).
+This proves equality without first proving closure of the test set.
+
+* Review and mystery ledger
+:PROPERTIES:
+:ID: org:01a27607-408d-7261-aa65-9b948f7adcf6
+:ADDED: [2026-12-14 Mon 12:28]
+:END:
+
+The [[file:cold-referee.org][cold read]] and [[file:replay.org][finite replay]] cover the underlying layers.
+This subsequent criterion received a separate directed algebraic
+check. Sol checked the exceptional equations, including a second
+calculation on the two standard triple brackets, and the bound on
+each fibre of lifts. The direct test has not had a cold read.
+
+The extra-juice and Tao checks asked whether the higher bits were
+free after fixing the leading tensor and whether this test could
+replace enumeration. All three exceptional equations tie a higher
+bit to a lower one. For s=3 the constant one in the triangle count
+comes from a single off-diagonal pair before the last bracket.
+For s≥4 that input has two pairs and zero diagonal modulo four,
+so the constant disappears. Summing the three lifted paths then
+supplies the missing odd direction instead of an equation. The
+change of parity and the sufficiency of the bit tests are settled.
+No unexplained parameter remains in this recognition problem.

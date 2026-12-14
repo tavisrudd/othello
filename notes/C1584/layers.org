@@ -287,7 +287,7 @@ in \(G_1\). Indeed the collection argument removes these successive
 weights and \(\gamma_m F\) dies at this modulus. Conversely every
 listed generator meets the deletions, and the whole congruence
 kernel is present. Layer dimensions alone would not prove this
-membership rule. No assertion of computational efficiency is needed.
+membership rule. The [[file:recognition.org][direct coordinate criterion]] eliminates this search.
 
 For s=1 one can also use the graph description. For each edge v
 take \(T_{v+2z}^2\bmod16\) for z ranging over R modulo four.
@@ -332,4 +332,4 @@ has index \(2^{D-1}\) there.
   fails at the integral starting point. See C1583.
 - A directed check passed the triangle, reversals, diagonal steps and
   codimension sum conditional on generation and the pure image.
-  A cold read and a wider priority check remain open.
+  See the [[file:cold-referee.org][cold report]] and [[file:decision.org][review disposition]] for subsequent checks.
