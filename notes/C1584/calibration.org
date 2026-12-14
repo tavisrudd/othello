@@ -1,0 +1,67 @@
+#+title: C1584 · Editorial calibration for symplectic images after strand deletion
+#+date: 2026-12-14
+
+Private companion to the [[file:decision.org][approved brief]] at =52dcfb550= for
+=strand-deletion-images=. The three
+PDF hashes match the pins in [[file:../C1578/audit.org][the claim ledger]] and [[file:../C1578/extraction.org][source register]].
+Page numbers refer to those versions. These are choices for this
+exposition. The ledger owns the mathematical comparison.
+
+* Introduce the subgroup through its endpoints
+:PROPERTIES:
+:ID: org:01a27610-f1d8-712b-bb8e-37c22169d846
+:ADDED: [2026-12-14 Mon 12:39]
+:END:
+
+Tara E. Brendle and Dan Margalit, [[https://arxiv.org/abs/1410.7416v3][The level four braid group]] (2021
+revision). §1, p. 1 gives the evaluation at −1 and the congruence
+kernel in the opening paragraph. §5, p. 13 displays the intersection
+of point pushes, then names its two endpoints immediately before
+Theorem 5.1. On p. 15 the proof first states which containment it
+will establish and reduces it to fourth powers of transvections.
+
+Open with the intersection defining \(K_{n,k}\). Say what happens
+when one specified strand is deleted, then require this separately
+for each of the first \(k\) strands. Name point pushing and Brunnian
+braids at the endpoints. Show how filling a puncture contracts the
+meridian around it. Introduce \(\rho\) and display both directions
+of containment with the image in the middle before naming the levels.
+
+* Put an index beside the membership test
+:PROPERTIES:
+:ID: org:01a27610-f1d8-712b-bb8e-37c1b75fb40b
+:ADDED: [2026-12-14 Mon 12:39]
+:END:
+
+Martino Lupini, [[https://doi.org/10.5281/zenodo.25124246][The level-four containment question for strand-deletion subgroups]]
+(2026). §1, pp. 1–3 moves from the branched cover to Theorem 1.1.
+The paragraph immediately following it explains why the level-four
+index uses an intersection when \(k=2\). Its final two sentences
+isolate the index, the subgroup itself and the four-strand question.
+In §4, pp. 5–6 the even case checks that the leading forms survive
+on the symplectic quotient.
+
+Credit all three conclusions of Theorem 1.1 at the first comparison.
+Use level two as the common ambient group for the index table. Follow
+it with the entry test and compare \((n,k)=(5,4),(5,5)\). The common
+inner level 64 conceals a factor of 32 in index. Explain which data
+survive projection before using them in the even case.
+
+* Identify the four-strand map before taking lifts
+:PROPERTIES:
+:ID: org:01a27610-f1d7-7118-be9d-9d088d425116
+:ADDED: [2026-12-14 Mon 12:39]
+:END:
+
+Daniel C. Cohen, Michael Falk and Richard Randell, [[https://arxiv.org/abs/1106.4602v1][Pure braid groups are not residually free]]
+(2011 preprint). §1, p. 1 includes the small ranks alongside the
+main result. §3, (3.2), p. 3 gives generator images. Remark 3.1,
+p. 4 ends by identifying the fold that sends both outer Artin
+generators to the first generator of \(B_3\). Proposition 3.2 then
+compares epimorphisms up to automorphisms.
+
+Flag the change at five strands in the abstract. In the rank-one
+argument cite the fold and match the fan generators in a fixed free
+basis. The reader needs that identification to follow the actual
+subgroup through the quotient. Give its projective image first, then
+specify exactly which elements of its preimage lift.
