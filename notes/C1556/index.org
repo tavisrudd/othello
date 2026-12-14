@@ -36,7 +36,8 @@ Keep correspondence in notes/C1556/. Tavis owns sending.
 :ADDED: [2026-12-13 Sun 21:25]
 :END:
 
-Confirm the cited version and check for corrections before sending.
+See [[file:../C1554/avoidance-literature.org][the two PDF checks and logarithm example]].
+Check for later corrections before sending.
 The [[file:../C1554/combined-place.org][proposed supercuspidal variant]] is private and separate
 from the correction. Use [[file:contact.org][the private draft]]. Record the version, response or erratum
 and any implications for [[file:../C1554/index.org][C1554]]. No message sent.

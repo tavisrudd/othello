@@ -21,4 +21,12 @@ rank-six to rank-seven lift, should the splittings be χ_W=1,
 χ_V=μ, giving the singleton 1 as on p. 43? The displayed
 singleton in Proposition 4.4.3 appears to give μ in rank six.
 
+One smaller point on pp. 50, 52 and 54 concerns the logarithm.
+I read the intended summand as (−1)^{k+1}x^k/k. Could one take
+the codomain to be E and use a sufficiently deep unit group for
+the trace variation? For example, in A.1.3 take K=Q₃(√3),
+R=K(3^{1/4}) and x=3^{1/4}. With v_E(x)=1 the k-th term
+has valuation k−4v₃(k), with unique minimum −1 at k=3.
+So log(1+x) need not be integral.
+
 Thank you for any clarification.
