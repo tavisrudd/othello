@@ -1,0 +1,135 @@
+#+title: C1551 · What survives the priority comparison
+#+date: 2026-12-13
+
+Private decision record for [[file:index.org][C1551]]. Keep the reviewed
+surviving-block-loss unchanged. Proposed sequence for a new
+author decision after a focused literature check.
+
+1. Lead with [[file:maps.org][the finite-field algorithm]]. A buyer pays once
+   for a whole subspace. Any k vulnerable purchases may disappear
+   together. For fixed field and bounded vulnerable dimension,
+   the exponent falls from quadratic to near-linear in rank
+   at fixed budget even on the scalar comparison problem.
+   Arbitrarily large safe blocks are allowed. The bound is
+   deterministic and counts operations after input reduction.
+2. Give the [[file:orbit.org][exact ternary thresholds]] their own geometry treatment
+   with the binary result. Both quantifiers on order give the
+   same threshold. The [[file:offsets.org][residue argument]], [[file:pencil.org][five-space pencil]]
+   and cyclic seven-space cover explain the corrections.
+3. Keep [[file:profiles.org][separator profiles]] and [[file:local.org][two-loss local methods]] distinct
+   from the global rank algorithm. A separator offers an exact
+   alternative when the ambient rank is large. The lower bound
+   concerns preserving individual completions. [[file:overlap.org][Listed simultaneous
+   failures]] have a different obstruction and a sparsity escape.
+   Hold this material for an independent scope decision.
+
+* Arbitrary fields, one failed purchase
+:PROPERTIES:
+:ID: org:01a271f9-5418-75bc-84fc-d4b26a0ca9e2
+:ADDED: [2026-12-13 Sun 17:34]
+:END:
+
+The scalar baseline deserves a sharper comparison. In Kundu,
+Nandi and Saurabh, [[https://arxiv.org/abs/2611.16333v1][When Elements Fail]], equation (19) already
+gives the coefficient dimension as a binomial. At k=1 both
+the variable count and total degree are $O(r^2)$. Bounding
+$\binom{N+D}N$ by $2^{N+D}$ removes a logarithm from the
+coarse coefficient estimate. Credit the scalar method there.
+
+Additional partial read on 13 December, same cached v1 and
+SHA-256 as [[file:../C1550/algorithms.org][C1550 algorithms]], extracted lines 240–270,
+1749–1770 and 1832–1898. No new absence search. The comparison
+is to that version alone.
+
+** A grouped extension without a bound on block dimension
+:PROPERTIES:
+:ID: org:01a271f9-5418-75bc-84fc-d4b17a9e0dfc
+:ADDED: [2026-12-13 Sun 17:34]
+:END:
+
+Over any field with exact arithmetic, a cheapest selection
+surviving one vulnerable block loss can be found in
+$m\,2^{O(r^2)}$ field and indexing operations after reduction,
+plus price operations. Prices are nonnegative. This concerns
+one loss only. No field size occurs in the exponent.
+
+Choose an ordinary basis from the fixed columns of a feasible
+selection. If a vulnerable purchase contributes $a$ basis
+columns, removing it leaves $r-a$ independent columns. Extend
+these to a basis with exactly $a$ other surviving columns.
+Do this separately for each vulnerable contributor. The union
+of the initial and repair columns has size at most $2r$, since
+the initial contributions sum to at most $r$. Failure of any
+noncontributor leaves the initial basis. Repeated columns
+from the same purchase need only be kept once. Paying for the
+represented purchases in full costs no more than before.
+Conversely restoring omitted columns of those purchases can
+only help after each allowed failure.
+
+Guess the ordered positive counts of retained columns per
+purchase, of sum at most $2r$, and their safe flags. There
+are $2^{O(r)}$ such guesses. Scan offers in input order, skip
+or fill the next slot with a subset of its fixed basis, at most
+$2^r$ choices. Each purchase occurs at most once. At a fixed
+scan cut and filled slot count, use common variables for every
+future column entry, at most $2r^2$ variables.
+
+For each deletion pattern including no deletion, form the tuple
+of all surviving maximal minors of order r, indexed by column
+positions. Discard a guess with too few survivors. Tensor these
+tuples across patterns. At an actual completion this tensor is
+nonzero exactly when every pattern spans. Each factor has at
+most $2^{2r}$ coordinates and there are at most $2r+1$ factors.
+Total degree is at most $r(2r+1)$. Concatenate the formal
+coefficients across coordinates and monomials. Their number is
+$2^{O(r^2)}$ by the same binomial bound. Expanding each minor
+by permutations and multiplying successive factors by ordinary
+polynomial convolution fits that bound, even including all
+coordinates. No polynomial identity test over a small field
+is needed.
+
+Keep a linear basis of these vectors greedily by total price.
+Evaluation at any common suffix is linear on coefficients.
+If a discarded prefix succeeds then some no-dearer retained
+prefix succeeds on exactly that suffix. The suffix uses only
+unscanned offers, so the substitution is legal. Induct over
+cuts and take the cheapest successful terminal candidate.
+Linear algebra on these vectors fits the claimed exponent.
+Rank zero returns the empty choice.
+
+* Mystery ledger after ej and tt
+:PROPERTIES:
+:ID: org:01a271f9-5418-75bc-84fc-d4b0b2b659cd
+:ADDED: [2026-12-13 Sun 17:34]
+:END:
+
+- Why does a block of arbitrary dimension fit the one-loss
+  field-independent argument? The sum of the separate repair
+  deficits is at most r. Overlapping multiple losses have
+  no such proof here. Do not extrapolate the two-basis budget.
+- Why the ternary irregularities? In the paired bound for
+  general q and minimal robust lists of block size at most two, put
+  $N_s=(2q+1)a+u$, $0\le u\le2q$, $s=\tau>2$.
+  Then $r+s\ge4a+f(u)$, where f is zero at zero, two on
+  $1,\ldots,q$, three at $q+1$, and four thereafter.
+  Indeed at $4a,4a+1,4a+2,4a+3$ the integer capacities above
+  $(2q+1)a$ are respectively 0, 1, q and $q+1$. Equality
+  at the second capacity is impossible by the unit-part
+  argument in [[file:orbit.org][the direct lower proof]], replacing $7/2$ by
+  $q+1/2$. Packing two units strictly improves weight for
+  every $q\ge2$. At q=2 this bounds $\tau$ directly, since
+  width two can coexist with $\tau=3$. This settles the rounding issue. Attainment
+  over larger fields still needs constructions.
+- Directed review passed the finite-field proof, sparse scenarios,
+  local profiles and ternary transfer. Both finite certificates
+  passed independent checkers. The arbitrary-field adaptation
+  and general rounding also passed directed review. No priority verdict for
+  the expanded claims. Audit grouped fault tolerance, bounded
+  overlap, separator equivalence and the exact cover parameters
+  before drafting. No hardware speedup follows from state counts.
+- Opus demo brief · Compare the same menu and same loss rule.
+  Show an actual failed purchase, the surviving basis and the
+  price of redundancy. Vary rank independently of separator
+  dimension. Count retained states and bytes moved alongside
+  time. For fixed small fields, test batched packed updates
+  against scalar updates before claiming a SIMD benefit.

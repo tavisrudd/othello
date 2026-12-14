@@ -52,3 +52,5 @@ Private audit under notes/C1550/. Link from C1514. No public edits.
 :END:
 
 [[file:ledger.org][Claim ledger and proposed split]] · [[file:extension.org][Safe blocks and scenario menus]] · [[file:search.org][Search record]].
+
+[[file:../C1551/review.org][C1551 · Multiple losses, arbitrary fields and exact ternary thresholds]].

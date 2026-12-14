@@ -60,6 +60,7 @@
 - [2026-12-13 Sun 16:22] [[file:../C1512/index.org][C1512]] — Two batches at all precisions. Paper and guide checked and exported locally at v0.1.0.
 - [2026-12-13 Sun 16:38] [[file:../C1514/index.org][C1514]] — Reviewed paper and visual guide verified in the local mirror. Release remains with Tavis.
 - [2026-12-13 Sun 17:08] [[file:../C1550/index.org][C1550]] — Bounded audit, scope comparisons and split recommendation complete. Original-source gaps recorded.
+- [2026-12-13 Sun 17:35] [[file:../C1551/index.org][C1551]] — Private proof checks passed. See review.org for the claims requiring a new priority audit.
 * COMMENT meta
 :PROPERTIES:
 :LANE: main

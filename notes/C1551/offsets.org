@@ -1,6 +1,8 @@
 #+title: C1551 · Ternary shared covers by lines and points
 #+date: 2026-12-13
 
+See [[file:orbit.org][the completed theorem]] for both missing classes and direct rank transfer.
+
 Private hand argument for [[file:index.org][C1551]]. Write \(N=(3^t-1)/2\) for the
 number of projective points of a vector t-space. A shared cover
 has cost two per line and one per point. Each block meets a
@@ -88,7 +90,7 @@ lift over each incident line. The complement is precisely the
 five-space \(B\oplus E\). Cover it with an optimal shared cover.
 Thus \(C(7)\le576+C(5)\le648\).
 
-* One sufficient packing for both open classes
+* An alternative sufficient packing for the last two classes
 :PROPERTIES:
 :ID: org:01a271f0-8a87-7578-9103-4b9911d66caf
 :ADDED: [2026-12-13 Sun 17:25]

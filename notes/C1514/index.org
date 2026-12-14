@@ -78,3 +78,5 @@ Opus owns implementation and timings. Tavis owns release.
 :END:
 
 Tavis approved the [[file:charter.org][general algorithm charter]] on 13 December.
+
+[[file:../C1551/review.org][C1551 · Multiple losses, arbitrary fields and exact ternary thresholds]].

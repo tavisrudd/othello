@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1551
 :LANE:     main
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested ej3 and priority judo after C1550. Verify algorithmic extensions and sharp targets privately.
 :CREATED_BY: gpt-6.3-astra-medium
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-13 Sun 17:22]
   Note: Test fixed failure budgets, arbitrary-field certificates and sharp geometry extensions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-13 Sun 17:35]
+  Note: Private proof checks passed. See review.org for the claims requiring a new priority audit.
   Agent: gpt-6.3-astra-medium
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,17 @@ Test higher failure budgets and priority ceilings for resilient selection
 
 Private proof checks in notes/C1551/. Follow [[file:../C1550/ledger.org][C1550 priority audit]]. No release changes.
 
-* TODO Test higher failure budgets and priority ceilings for resilient selection
+* DONE Test higher failure budgets and priority ceilings for resilient selection
 :PROPERTIES:
 :ID: org:01a271ed-86e3-7260-8200-f805b2742dc7
 :ADDED: [2026-12-13 Sun 17:22]
 :END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-13 Sun 17:35] \\
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 
 Separate proved advances from parameter limits and comparison gaps.
+
+[[file:review.org][Results, proof links and remaining priority checks]] · [[file:maps.org][Multiple losses]] · [[file:orbit.org][Exact ternary thresholds]].
