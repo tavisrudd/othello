@@ -1,0 +1,313 @@
+#+title: ame_lu · directed portfolio review and candidate consequences
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fbb5c2904cd
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+Keep the output test and the path consequence for approximate endpoints
+in this round if space allows. The best independent follow-up asks how
+many output settings attain the optimal gap. Below I get the unrestricted
+gap for arbitrary AME encoders and the exact minimum for two families of
+Reed–Solomon examples. These are private proofs for independent checking.
+No new priority, formal verification or numerical claim.
+
+Inputs were [[file:release.org][the brief]] and the linked C1571, C1574 and C1575 proofs,
+=papers/ame_lu/sections/= at the uniform proof b839f2b7f and the working
+05c-operational and 06-paths sections. The comparison used
+=notes/work-summary-results-snapshot.md=, =papers/summary/ABSTRACTS.md=
+and the named companions' READMEs. This directed pass covers neither
+the entire paper nor the release checks.
+
+* Release · connect the two main results
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fba90093f93
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+Let \(V,W\) encode a single \(q\)-level input into \(N=2m-1\) outputs.
+Write \(P=WW^\dagger\) and
+\(\ell(T)=1-q^{-1}\|W^\dagger TV\|_F^2\).
+
+1. The fixed-output test in =prop:output-tests= works. With one common
+   output and two groups of \(m-1\) others, any \(m-1\) listed
+   constraints span the target's physical stabilizer. A relation's
+   common partial sum has weight at most \(m\). This gives
+   \(r\ge m\ell/(2m-2)\) on the mixed encoded input. The two entries
+   coincide at \(m=2\). Under the stabilizer and product promises,
+   \(r\le1/64\) suffices for uniform conversion. This requires neither
+   a reference measurement nor a guess at the logical action.
+2. For stabilizer AME Choi vectors, every product of leakage at most
+   \(1/32\) is joined to its exact rounded product by a path of leakage
+   strictly below \(1/4\). In the notation of =cor:uniform-encoder=,
+   take \(zK\exp(itH)\). Since \(KV\) lands in the target,
+   \[
+     \ell(zK\exp(itH))\le t^2 q^{-1}\operatorname{tr}(V^\dagger H^2V)
+      = t^2\sum_i\|h_i\|_F^2/q
+      \le 2\pi^2\ell(T)/3 \le \pi^2/48 .
+   \]
+   Functional calculus gives the inequality. Only physical pairs enter
+   the average, so this includes \(m=2\). Given a path with two such
+   endpoints rounding to distinct physical rays, append these short
+   paths and translate by the first exact conversion's adjoint. Leakage
+   becomes fixed-code leakage. The full lower bound of =thm:path-barrier=
+   must occur on the original path. Consequently the path components of
+   \(\{\ell<1/4\}\) meeting \(\{\ell\le1/32\}\) correspond bijectively to
+   exact physical conversion rays. Phases are connected. This leaves open
+   the possibility of other components and says nothing about recovery.
+
+* Highest EV successor · optimal verification without the reference
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb941f9bf40
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+Assume only that the target Choi state is AME, \(q,m\ge2\) integers.
+Randomize over binary effects supported on at most \(m+1\) outputs,
+each perfectly complete on the code. The gap is the minimum rejection
+probability on its orthogonal complement. I obtain
+\[
+             \nu_{\max}=(m+1)/(2m-1).
+\]
+Uniform sampling of all supports of size \(m+1\), using marginal support
+projectors, attains it. A traceless one-site unitary error takes the code
+orthogonally off itself. Every test missing that site accepts the error,
+so averaging inclusion probabilities gives the upper bound. At \(m=2\)
+the whole output projector suffices. Take \(m\ge3\) below.
+
+** Error projections
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb8d5e637df
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+Set \(h=m-1\), so \(N=2h+1\). For any \(h\)-set \(J\), errors on
+\(J\) from a tensor product of orthonormal unitary bases, including
+identity, applied to the code give an orthogonal decomposition of the
+physical space. Indeed the reference together with \(J\) is maximally
+mixed, giving scalar error contractions, and \(q^{2h}q=q^N\).
+Write \(P_R\) for the projector onto errors with exact support \(R\)
+applied to the code. This is independent of the containing \(J\).
+Distinct \(P_R,P_S\) are orthogonal when \(|R\cup S|\le h\).
+
+Select a uniform \(J\) and a uniform \(j\in J\). Test the complement
+of \(J\setminus\{j\}\). This gives the required uniform support law.
+The test accepts precisely the span of errors supported in
+\(J\setminus\{j\}\). It fixes them by locality and its rank is
+\(q^{m-1}q^{m-2}=q^{2h-1}\), the dimension of that span. On \(P^\perp\)
+the conditional mean rejection operator is \(D_J/h\) with
+\[
+          D_J=\sum_{\varnothing\ne R\subseteq J}|R|P_R.
+\]
+It suffices to lower-bound \(\mathbb E D_J\) by
+\(\lambda I\) there, \(\lambda=(m^2-1)/(2m-1)<m/2+1/4\).
+
+** Projection count including the middle weight
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb75b2b08d8
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+Put \(b=\lfloor m/2\rfloor+1\). Call \(R\) small when
+\(1\le |R|<m/2\). These projectors are mutually orthogonal. For
+\(k=|R|\) set \(a_k=\binom hk/\binom Nk\). Expand \(D_J\) as the
+sum of spectral projectors on weights at least \(s\), \(1\le s\le h\).
+Through \(s=b\) the sum is
+\[
+       bI-\sum_{\varnothing\ne R\subseteq J,\ |R|<b}
+                               (b-|R|)P_R .
+\]
+For \(s>b\) the spectral projector dominates the sum of the small
+\(P_R\) with \(R\not\subseteq J\) and \(m-|R|\ge s\). Indeed they
+are orthogonal to every supported weight below \(s\) by the union
+bound on support size. This argument needs no simultaneous eigenbasis
+for different \(J\)'s.
+
+After averaging, on the small summands the resulting lower operator has
+coefficient
+\[
+       b-(b-k)a_k+(m-k-b)(1-a_k)=m-k-(m-2k)a_k .
+\]
+For \(k=1\) this equals \(\lambda\). For \(k\ge2\), \(a_k\le1/4\),
+so the coefficient is at least \(m/2+1/4\). On the remaining space
+the lower operator is \(bI\) for odd \(m\). For even \(m=2u\) it is
+\[
+                       bI-a_u\sum_{|R|=u}P_R .
+\]
+These middle projectors are orthogonal to all small ones. Those through
+any given site are pairwise orthogonal since their unions have size at
+most \(m-1\). Summing over sites bounds their sum by \(N I/u\).
+Moreover \(a_uN/u\le3/4\). For \(u=2\) it is \(1/2\), and for
+\(u\ge3\) use \(a_u\le2^{-u}\) and \(N/u<4\).
+This proves the lower bound in both parities.
+
+** How many settings are needed
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb640e97a01
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+For additive stabilizer targets and \(m\ge3\), the optimal gap using at
+most \(s\) settings is bounded above by
+\[
+       \min\{(m+1)/N,\ \max(0,1-(h-1)/s)\}.
+\]
+Each test fixes the range of the corresponding support projector.
+The \(h-1\) heaviest settings impose at most \(2e(h-1)\) independent
+conditions on a character of the physical stabilizer of dimension
+\(2eh\) over \(\mathbb F_p\). A nontrivial passing character exists,
+and every character occurs in the physical space by Weyl trace
+orthogonality. Smaller supports impose no constraints. For \(s<h\)
+take all settings. Uniform subsets of the fixed-output list attain this
+bound through \(s=2h=N-1\), by the direct sum argument. The first
+possible setting count for the unrestricted optimum is \(N\).
+
+Here is an explicit equality family at \(s=N\). Start with the equal-phase
+CSS state of an extended generalized Reed–Solomon code of length
+\(N+1=2m\) and dimension \(m\), reference at infinity. Let the outputs
+be the powers of \(\alpha\) of order \(N\) over \(\mathbb F_q\).
+Both shortened CSS summands consist of evaluations of polynomials of
+degree below \(h\) with fixed nonzero multipliers. Indeed the vanishing
+reference drops the top coefficient. For the dual, writing \(B(X)\)
+for the monic product of the finite evaluation factors, the dual finite
+multipliers are inverses of the original multipliers times \(1/B'(x)\)
+and the reference multiplier is the negative inverse. Lagrange
+interpolation of the product of two polynomials extracts its degree
+\(N-1\) coefficient, giving orthogonality and the dual by dimension.
+
+Omit \(h-1\) cyclically consecutive outputs, for each of the \(N\)
+starting points \(i\). Each summand supplies the line with polynomial
+\[
+        f_i(X)=\prod_{j=0}^{h-2}(X-\alpha^{i+j})
+              =\alpha^{i(h-1)}f_0(\alpha^{-i}X).
+\]
+Every coefficient of \(f_0\) is nonzero. For \(d=h-1\), its elementary
+symmetric coefficient of order \(k\) before the sign is
+\(\alpha^{k(k-1)/2}\prod_{j=0}^{k-1}(1-\alpha^{d-j})/(1-\alpha^{j+1})\),
+by adjoining one root at a time. All exponents in the factors lie
+between 1 and \(d<N\). Thus the coefficient rows are scaled Vandermonde
+rows and any \(h\) span, in both summands. An additive version works
+for \(N=p\) in characteristic \(p\) on \(\mathbb F_p\), using
+\(f_0(X-i)\) with consecutive roots. Coefficients in \(X^{d-k}\)
+are degree \(k\) in \(i\) with leading coefficient
+\((-1)^k\binom dk\ne0\). Consequently the bound is attained for
+every \(s\) in these two families.
+
+* Further bridges by expected value
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb518e37ee3
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+** High · sampling an unknown crossing time
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb413d43a44
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+On a continuous product path between distinct exact physical conversion
+rays, translate by the initial exact conversion. In =eq:path-survival=
+take \(r=2\). The resulting upper bound on survival is convex in \(a\).
+Throughout \([1/8,3/10]\) it is at most \(7/8\) for \(m=2\) and
+\(3/4\) for \(m\ge3\). Check the two endpoints using
+\[
+ \tfrac43(1-2^{-m-1})^2(1-a)^{2m-1}+4^{-m}(1+3a)^{2m-1}.
+\]
+Keep the first coefficient at \(m=2,3\). For \(m\ge4\) replace it
+by \(4/3\) and use that both terms decrease with \(m\) at either
+endpoint. The output test thus rejects with probability at least
+\(1/8\) throughout this interval, including the full projector at
+\(m=2\).
+
+Suppose each physical factor is absolutely continuous on \([0,1]\)
+with traceless generator of normalized Hilbert–Schmidt norm at most
+\(v\) almost everywhere. Then \(\sqrt a\) is \(v\)-Lipschitz.
+Indeed \(\sqrt{p_i}\) is the Frobenius distance of two unit matrix-ray
+projectors divided by \(\sqrt2\), whose speed is the stated centered
+norm, and \(\sqrt a\) takes their root mean square. The endpoints
+force a traversal from zero past \(\sqrt{3/10}\). At uniform random
+time the rejection probability is at least
+\((\sqrt{3/10}-\sqrt{1/8})/(8v)\). This requires independent fresh
+trials at reproducible times. Without speed control the crossing can
+be compressed into arbitrarily little time.
+
+** High · forbidden logical gates on parallel encoders
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb3b180b06b
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+For stabilizer AME encoders and a prescribed logical unitary \(G\),
+put \(\eta=q^{-1/2}\min_z\|TV-zWG\|_F\), minimizing over phases.
+This equals the Choi defect for \(\overline G\otimes T\).
+If \(\eta\le1/4\), uniform transport puts \(G\) within \(\eta\) of
+an exactly realizable logical Clifford. Distinct Clifford rays have
+distance at least \(\sqrt{2-2/\sqrt p}\) by the Choi overlap gap.
+
+- For =mds_css_transversal_groups= this excludes every forbidden
+  Clifford at error \(\le1/4\). An example is the Fourier transform
+  for the odd-prime, zero-conductor, fixed-coordinate branch. The
+  complementary Pluecker tensor criterion likewise gives the same
+  strict error floor between unequal Frobenius orbits of equal-phase
+  MDS–CSS states, with labels fixed.
+- For =clebsch-cubic-phase= take \(e\) copies of the same prime
+  stabilizer AME encoder, grouping corresponding sites into one
+  \(q=p^e\) register. The result is still stabilizer AME since every
+  half-marginal tensorizes. An arbitrary operation within each group
+  is allowed. Any third-level non-Clifford \(G\) conjugates some Weyl
+  to a non-Pauli Clifford. Since conjugation costs at most twice the
+  distance, \(G\) is at least \(\tfrac12\sqrt{2-2/\sqrt p}>1/4\)
+  from all Cliffords. Nonzero cubic logical phases in characteristic
+  \(p\ge5\) qualify by finite differences. Thus even coordinated
+  product gates across parallel AME blocks have error \(>1/4\)
+  for those logical targets. This does not address the distance-two
+  trade codes' own implementation or their resource-state costs.
+
+** Medium · procurement with unavailable tests
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb20eaa509f
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+For a stabilizer target, an allowed support supplies its supported
+stabilizer subspace. For uniform sampling of \(t\) settings the gap
+equals the fewest deletions destroying their span, divided by \(t\).
+Indeed a surviving nontrivial character is exactly an annihilator of
+the remaining span. Thus =surviving-block-loss= and
+=surviving-multiple-losses= apply to the cheapest list sustaining a
+positive gap after any \(k\) setting losses. The selected list has
+initial gap at least \((k+1)/t\). This models lost settings, not
+missing physical parties. At fixed \(p,e\), rank \(2eh\), block
+dimension \(2e\), the multiple-loss algorithm has the companion's
+rank dependence with linear dependence on the reduced candidate count.
+Paying unequal costs and then optimizing unequal sampling probabilities
+is a separate objective. Use the algorithm only for constrained menus
+where the explicit equal-cost lists are unavailable.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2761b-caa4-70ed-9ecf-9fb1a268a108
+:ADDED: [2026-12-14 Mon 12:51]
+:END:
+
+- Settled within the candidate proofs. The reference can be omitted.
+  The apparent loss from keeping one common output comes from the
+  restricted menu. Averaging over all supports attains the inclusion
+  upper bound even without commuting tests. The even middle weight
+  needs the additional count through each site.
+- Open. Does every additive stabilizer AME target admit \(N\) settings
+  attaining the optimum for \(m\ge3\)? A direct falsification probe at
+  \(m=4,N=7\) asks for seven omitted pairs forming a simple 2-regular
+  graph, with every three associated subgroups spanning. Indeed equal
+  weights are forced by equality at the heaviest-setting bound, then
+  every site must meet its inclusion bound. Test the 7-cycle and the
+  disjoint 3- and 4-cycles under relabelling. No enumeration performed.
+- Gate before adoption. Independently check the projection estimate,
+  both shortened summands and the operational access assumptions.
+  Compare quantum subspace verification, stabilizer test settings,
+  sparse balanced Reed–Solomon generators and the GM–MDS literature
+  before claiming priority. The apparatus optimization and Clifford
+  separation use established inputs. No absence-of-prior-work claim.
+  This directed review allocates no successor.
