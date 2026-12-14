@@ -1,0 +1,309 @@
+#+title: C1594 Report — Distance vs Exponential Transversal Leakage in Qubit Stabilizer LDPC Codes
+#+date: 2026-12-14
+
+* Executive Verdict (Case (iii))
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d25426fc4ebb
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+The full universal statement in [[file:neon.org][neon.org]] (arbitrary $(w, \Delta)$-LDPC qubit stabilizer codes, arbitrary $n$ relative to $d$, arbitrary continuous paths, arbitrary degeneracy and non-Clifford transversal endpoints) remains *open* in full generality, but we establish *two independent exponential-leakage theorems* that close almost the entire parameter space and resolve the main coherent-interference and parallel-loop obstructions:
+
+1. *Coherent-Sum Control & Bounded-Action Universal Theorem (Lemma 2 + Theorem A):* For *every* $(w, \Delta)$-LDPC qubit stabilizer code of distance $d > w$ (allowing arbitrary degeneracy, redundant checks, arbitrary rate, non-CSS checks, and arbitrary non-Clifford endpoints $U(1)$), low expected check violations $E(U) \le \varepsilon(w, \Delta) d$ force $V^\dagger U V$ to be exponentially close to a scalar multiple of a logical unitary ($\|A^\dagger A - c(U) I_L\|_{\rm op} \le K \cdot 2^{-d/w}$) and force $V^\dagger U^\dagger P_{\mathcal{C}} O U V$ to be exponentially close to a scalar for every operator $O$ of weight $s < d$. This controls coherent interference across all stabilizer-equivalent errors of the same syndrome without Pauli-twirling, equates operator norm with minimum singular value up to $O(2^{-d/w})$, and yields $\min_t \|V^\dagger U(t) V\|_{\rm op}^2 \le e^{-c(w, \Delta) d}$ for every piecewise-$C^1$ path with $\ell_1$-action $\mathcal{L}(U) \le \frac{1}{50}\,\mathrm{diam}(\mathrm{spec}(V^\dagger U(1) V)) \cdot 2^{d/(6w)}$ (covering all $\mathrm{poly}(d)$-size codes with $\mathrm{poly}(d)$-length paths regardless of energy barrier $B$).
+2. *Full $n$- and Path-Length-Independent Theorem for Locally Pauli-Rigid LDPC Codes (Lemma 3 + Theorem B):* Using a connected-support cluster expansion with a unitary-norm factorization of residual components (no $n$-dependent prefactor) and an exact $\mathrm{SO}(3)$ cofactor rounding bound, we prove the *full* uniform bound $\min_t \|V^\dagger U(t) V\|_{\rm op}^2 \le e^{-c(w, \Delta) d}$ (arbitrary $n$, arbitrary continuous path, arbitrary rate, arbitrary $B$) for every $(w, \Delta)$-LDPC code whose checks contain no proper nontrivial sub-stabilizers and cover every non-frozen qubit with at least two Pauli types. In particular, this *completely settles* the hypergraph product family $\mathrm{HGP}(H, H)$ of Item 4 in [[file:neon.org][neon.org]] for every connected 2-edge-connected bounded-degree graph $G$ of girth $g \ge 4$ (even when $|V| = 2^{2^g}$, with overlapping cycles, $B = 2$, and no disjoint weight-$g$ parallel loops).
+3. *Exact Failed Implications:* Two concrete obstructions remain between our theorems and universal Case (i):
+   - In Theorem A: eliminating the integrated $\ell_1$-action factor $\mathcal{L}(U)$ (for $n \gg 2^{d/(6w)}$ or super-exponentially wiggly continuous paths in $\Omega_c$) and establishing a universal lower bound on $\mathrm{diam}(\mathrm{spec}(V^\dagger U(1) V))$ for non-diagonal/non-CSS transversal gates (we prove $\mathrm{diam} \ge 2^{2-\Delta_X}$ for diagonal transversal gates on CSS codes).
+   - In Theorem B: extending local rounding + cluster expansion past non-Pauli local exact solutions (e.g., transversal $S$ on 2D color codes or $T$ on 3D color codes) and arbitrary 0-logical-qubit stabilizer appendages (which refute a naive global stability conjecture $U \approx U_{\rm exact} E D$).
+
+* Notation and Setup
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d253ecf8367d
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+- $\mathcal{C} = \mathrm{Im}(V) \subseteq (\mathbb{C}^2)^{\otimes n}$ is a qubit stabilizer code with stabilizer group $\mathcal{S} \subset \mathcal{P}_n$ ($-I \notin \mathcal{S}$), logical dimension $2^k \ge 2$, projector $P_{\mathcal{C}} = V V^\dagger$, and distance $d = \min \{ \mathrm{wt}(P) : P \in N(\mathcal{S}) \setminus \langle i \rangle \mathcal{S} \}$.
+- $\mathcal{G} = \{g_1, \dots, g_m\} \subseteq \mathcal{S}$ is a generating set of Hermitian Pauli checks ($\langle \mathcal{G} \rangle = \mathcal{S}$, $g_a^2 = I$, $g_a V = V$), with $\mathrm{wt}(g_a) \le w$ and every qubit in at most $\Delta$ checks.
+- For a product unitary $U = \bigotimes_{j=1}^n u_j \in \mathrm{U}(2)^{\otimes n}$, define:
+  - $A(U) := V^\dagger U V \in \mathrm{End}(\mathcal{H}_L)$,
+  - check violation probability $q_a(U) := \langle \psi | U^\dagger \frac{I - g_a}{2} U | \psi \rangle \in [0, 1]$ (independent of $|\psi\rangle \in \mathcal{C}$ whenever $d > w$ by Knill--Laflamme),
+  - expected violation count $E(U) := \sum_{a=1}^m q_a(U)$,
+  - syndrome weight operator $W := \sum_{a=1}^m \frac{I - g_a}{2}$ (Hermitian, spectrum in $\{0, 1, \dots, m\}$, $\Pi_{\{W = 0\}} = P_{\mathcal{C}}$ since $\langle \mathcal{G} \rangle = \mathcal{S}$).
+- Let $D_q := \Delta (w - 1)$ be the maximum degree of the qubit-check interaction graph $G_{\rm q}$ (two qubits adjacent iff they share a check in $\mathcal{G}$), and let
+  \[
+  K := w(\Delta - 1)\big(1 + (w - 1)(\Delta - 1)\big) + 1 \le w^2 \Delta^2 + 1
+  \]
+  be the greedy coloring bound on the distance-2 check-overlap graph $G^{(2)}_{\rm check}$ (two checks $a \ne b$ adjacent iff $\mathrm{supp}(g_a) \cap \mathrm{supp}(g_b) \ne \emptyset$ or some $g_c \in \mathcal{G}$ intersects both).
+
+* Separation of Imported Facts vs New Deductions
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d252583e4f08
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+- *Imported / standard facts:*
+  - Knill--Laflamme local indistinguishability for stabilizer codes: any operator $M$ supported on $< d$ qubits satisfies $V^\dagger M V = \lambda(M) I_L$ (holds with degeneracy, since stabilizers of weight $< d$ act as scalars $\pm I_L$).
+  - Cleaning Lemma for stabilizer codes: for any subset $S \subseteq [n]$ with $|S| < d$, every logical Pauli class in $N(\mathcal{S})/\langle i \rangle\mathcal{S}$ has a representative supported outside $S$.
+  - Multiplicative Chernoff bound for sums of independent Bernoulli random variables.
+  - Spanning-tree / lattice-animal count: a graph of maximum degree $D$ has at most $(4 D)^{\ell - 1}$ connected subsets of size $\ell$ containing a fixed root vertex (via $\le 4^{\ell-1}$ unlabeled rooted ordered trees and $\le D$ choices per edge).
+  - Tillich--Zémor Künneth parameters for $\mathrm{HGP}(H, H)$ (explicitly verified in finite cases).
+  - Independent-check coloring (Item 1 of [[file:neon.org][neon.org]], proved in full detail below as Lemma 1).
+- *New deductions in this report:*
+  - Lemma 2 (Polynomial-Moment + Chernoff Scalar-Unitarity and Local-Insensitivity controlling arbitrary coherent sums across same-syndrome errors).
+  - Theorem A (Bounded-Action Uniform Exponential Leakage for all $(w, \Delta)$-LDPC stabilizer codes).
+  - Lemma 3 (Connected-Support Cluster Expansion with exact unitary-norm factorization and zero $n$-dependence).
+  - Theorem B (Full $n$- and path-length-independent exponential leakage for No-Sub-Stabilizer Pauli-rigid codes via $\mathrm{SO}(3)$ cofactor rounding and syndrome-rooted cluster expansion, settling $\mathrm{HGP}(H, H)$ for all 2-edge-connected bounded-degree graphs of girth $\ge 4$).
+  - Proposition C (Inclusion-exclusion quantization of diagonal transversal logical phases to $\frac{2\pi}{2^{\Delta_X}}\mathbb{Z}$ and minimum support $\ge d$ of large angles on arbitrary $(w, \Delta)$-LDPC CSS codes, independent of $n$).
+  - Proposition D (Cut-Splitting Lemma and the 1D stabilizer-only appendage counterexample to naive global stability).
+
+* Main Lemmas and Theorems
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d2519475e32c
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+** Lemma 1 (Independent-Check Coloring and Survival Upper Bound)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d250a46ba8bf
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Assume $d > w$. Partition $[m] = \mathcal{F}_1 \sqcup \dots \sqcup \mathcal{F}_K$ into $K$ independent sets of $G^{(2)}_{\rm check}$. Then for every product unitary $U$, every $r \in \{1, \dots, K\}$, and every bitstring $b \in \{0, 1\}^{\mathcal{F}_r}$,
+\[
+V^\dagger U^\dagger \left( \prod_{a \in \mathcal{F}_r} \frac{I + (-1)^{b_a} g_a}{2} \right) U V = \left( \prod_{a \in \mathcal{F}_r} q_a(U)^{b_a} (1 - q_a(U))^{1 - b_a} \right) I_L.
+\]
+In particular, on every encoded state $U V |\psi\rangle$ ($\|\psi\| = 1$), the check-violation indicators $\{ \frac{I - g_a}{2} : a \in \mathcal{F}_r \}$ are mutually independent $\mathrm{Bernoulli}(q_a(U))$ random variables, and
+\[
+\|V^\dagger U V\|_{\rm op}^2 \le \min_{1 \le r \le K} \prod_{a \in \mathcal{F}_r} (1 - q_a(U)) \le \exp\left( - \frac{E(U)}{K} \right).
+\]
+
+/Proof./ Since $\mathrm{supp}(g_a)$ ($a \in \mathcal{F}_r$) are pairwise disjoint, $A_a^{(b_a)} := U^\dagger \frac{I + (-1)^{b_a} g_a}{2} U$ acts only on $\mathrm{supp}(g_a)$. Expanding $A_a^{(b_a)} = \sum_{P_a} c_a(P_a) P_a$ into Hermitian Paulis on $\mathrm{supp}(g_a)$, a product $P = \prod_{a \in \mathcal{F}_r} P_a$ commutes with every $g_c \in \mathcal{G}$ iff each $P_a$ does (because no $g_c$ meets two supports in $\mathcal{F}_r$). If some $P_{a_0} \notin N(\mathcal{S})$, some $g_c \in \mathcal{G}$ anticommutes with $P_{a_0}$ and commutes with all other $P_a$, so $V^\dagger P V = 0$. If every $P_a \in N(\mathcal{S})$, then $\mathrm{wt}(P_a) \le w < d$ forces $P_a \in \pm \mathcal{S}$, so $P_a V = \sigma(P_a) V$ with $\sigma(P_a) \in \{\pm 1\}$ and $V^\dagger P V = \prod_a (V^\dagger P_a V)$. Summing yields the factorization. Setting $b = 0$, using $P_{\mathcal{C}} \le \prod_{a \in \mathcal{F}_r} \frac{I + g_a}{2}$ and $1 - q \le e^{-q}$, and choosing $r$ maximizing $\sum_{a \in \mathcal{F}_r} q_a(U) \ge E(U)/K$ gives the survival bound. $\square$
+
+/Note on why Lemma 1 alone is insufficient:/ On a single row of length $L$ in the $L \times L$ toric code, the width-2 domain wall $\theta_1 = \theta_{k+1} = \pi/4$, $\theta_2 = \dots = \theta_k = \pi/2$, $\theta_{k+2} = \dots = \theta_L = 0$ has $E(U) = 2$ and $\max_v q_v(U) = 1/2$, so $\prod_{a \in \mathcal{F}_r} (1 - q_a) \ge 1/4$, yet $\|V^\dagger U V\|_{\rm op}^2 = 0$. Perturbing the interior to $\pi/2 - L^{-1/2}$ even makes the local bad-check product probability $p(g_{v_0} g_{v_1}) = \sin^2(L^{-1/2}) \approx 1/L$ while keeping $E(U) = O(1)$ and exact survival $e^{-\Omega(L \log L)}$ (verified in =verify_lemmas.py=).
+
+** Lemma 2 (Polynomial-Moment Scalar-Unitarity and Local-Insensitivity — Coherent-Sum Control)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24f40b327b3
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Assume $d > w$. Let $s \in \{0, 1, \dots, d - 1\}$ and $t := \lfloor (d - 1 - s) / w \rfloor$ (so $t w + s \le d - 1$ and $t + 1 \ge (d - s)/w$). Set
+\[
+\varepsilon_1 := \frac{1}{e w K \cdot 4^K}, \qquad \varepsilon_2 := \frac{1}{e w K \cdot 8^K}.
+\]
+1. *(Scalar-Unitarity, $s = 0$):* For every product unitary $U$ with $E(U) \le \varepsilon_1 d$, there exists $c(U) \in \mathbb{R}$ such that
+   \[
+   \left\| A(U)^\dagger A(U) - c(U) I_L \right\|_{\rm op} \le K \cdot 2^{-d/w}, \qquad
+   \left\| A(U) A(U)^\dagger - c(U) I_L \right\|_{\rm op} \le K \cdot 2^{-d/w}.
+   \]
+2. *(Local-Insensitivity, general $s < d$):* For every product unitary $U$ with $E(U) \le \varepsilon_2 (d - s)$ and every operator $O$ supported on at most $s$ qubits, there exists $\alpha(U, O) \in \mathbb{C}$ such that
+   \[
+   V^\dagger U^\dagger P_{\mathcal{C}} O U V = \alpha(U, O) I_L + R(U, O), \qquad \|R(U, O)\|_{\rm op} \le \sqrt{K/2} \cdot 2^{-(d - s)/(2w)} \|O\|_{\rm op}.
+   \]
+
+/Proof./ Define the degree-$t$ interpolating polynomial $p_t(x) := \prod_{j=1}^t (1 - x/j)$ ($p_0 \equiv 1$). On integers $k \ge 0$: $p_t(0) = 1$, $p_t(k) = 0$ for $1 \le k \le t$, and $|p_t(k)| = \binom{k-1}{t} \le 2^{k-1}$ for $k \ge t + 1$. Since $\mathrm{spec}(W) \subseteq \{0, 1, \dots, m\}$ and $\Pi_{\{W = 0\}} = P_{\mathcal{C}}$,
+\[
+p_t(W) - P_{\mathcal{C}} = \sum_{k = t + 1}^m p_t(k) \Pi_{\{W = k\}}.
+\]
+Every monomial in $p_t(W)$ is a product of at most $t$ check projectors $\frac{I - g_a}{2}$, hence supported on at most $t w$ qubits. Multiplying by $O$ (support $\le s$) and conjugating by the product unitary $U$ produces a linear combination of operators supported on at most $t w + s \le d - 1 < d$ qubits. By Knill--Laflamme, $V^\dagger U^\dagger p_t(W) O U V = \alpha(U, O) I_L$ is an *exact* scalar multiple of $I_L$ (real when $O = I$, denoted $c(U)$).
+
+To bound the tail $R(U, O) = - V^\dagger U^\dagger (p_t(W) - P_{\mathcal{C}}) O U V$, fix any unit $|\psi\rangle \in \mathcal{H}_L$ and let $\mu_\psi$ be the joint syndrome distribution of $U V |\psi\rangle$. Write $W = \sum_{r=1}^K W^{(r)}$ where $W^{(r)} = \sum_{a \in \mathcal{F}_r} \frac{I - g_a}{2}$. By Lemma 1, under $\mu_\psi$, each $W^{(r)}$ is a sum of independent $\mathrm{Bernoulli}(q_a(U))$ variables with mean $\mu^{(r)} \le E(U) \le \varepsilon (d - s)$. For $k \ge t + 1 \ge (d - s)/w$ and $x = k/K > \mu^{(r)}$ (guaranteed since $\varepsilon < 1/(wK)$), the multiplicative Chernoff bound $\mathbb{P}[W^{(r)} \ge x] \le (e \mu^{(r)} / x)^x$ and union bound over $r = 1, \dots, K$ give
+\[
+\mathbb{P}_{\mu_\psi}[W \ge k] \le K \left( \frac{e K \varepsilon (d - s)}{k} \right)^{k/K} \le K (e w K \varepsilon)^{k/K}.
+\]
+- For (1) ($s = 0$, $O = I$, $\varepsilon = \varepsilon_1$): $\mathbb{P}_{\mu_\psi}[W \ge k] \le K \cdot 4^{-k}$. Since $A^\dagger A - c(U) I_L = V^\dagger U^\dagger (P_{\mathcal{C}} - p_t(W)) U V$ is Hermitian,
+  \[
+  \|A^\dagger A - c(U) I_L\|_{\rm op} \le \max_{\|\psi\|=1} \sum_{k=t+1}^m 2^{k-1} \mathbb{P}_{\mu_\psi}[W = k] \le \frac{K}{2} \sum_{k=t+1}^m 2^{-k} < K \cdot 2^{-(t+1)} \le K \cdot 2^{-d/w}.
+  \]
+  Since $A(U)$ is a square $2^k \times 2^k$ matrix, $A A^\dagger$ has the same spectrum as $A^\dagger A$, giving the identical bound for $A A^\dagger$.
+- For (2) ($\varepsilon = \varepsilon_2$): $\mathbb{P}_{\mu_\psi}[W \ge k] \le K \cdot 8^{-k}$. For any unit $|\phi\rangle, |\psi\rangle \in \mathcal{H}_L$, Cauchy--Schwarz yields
+  \[
+  |\langle \phi | R(U, O) | \psi \rangle| \le \left( \sum_{k=t+1}^m \binom{k-1}{t}^2 \mathbb{P}_{\mu_\phi}[W = k] \right)^{1/2} \|O\|_{\rm op}
+  \le \left( \frac{K}{4} \sum_{k=t+1}^m 2^{-k} \right)^{1/2} \|O\|_{\rm op} \le \sqrt{K/2} \cdot 2^{-(d - s)/(2w)} \|O\|_{\rm op}. \quad \square
+  \]
+
+/Immediate Corollary (Hamming-Jump Rigidity):/ If $U, U' \in \mathrm{U}(2)^{\otimes n}$ differ on $s < d$ qubits and both satisfy $\|V^\dagger U V\|_{\rm op}^2, \|V^\dagger U' V\|_{\rm op}^2 > \max(e^{-(\varepsilon_2 / (2K)) d}, 4 K \cdot 2^{-d/w})$ (assuming $d - s \ge d/2$), then their polar unitaries $W(U), W(U') \in \mathrm{PU}(\mathcal{H}_L)$ agree up to $O(\sqrt{K} e^{(\varepsilon_2/(2K)) d} 2^{-(d-s)/(2w)})$.
+
+** Theorem A (Bounded-Action Uniform Exponential Leakage for All $(w, \Delta)$-LDPC Stabilizer Codes)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24ee41f58b7
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Let $c_A(w, \Delta) := \frac{\varepsilon_2}{2 K} = \frac{1}{2 e w K^2 \cdot 8^K}$ and $d_0(w, \Delta)$ be such that $e^{-c_A d} \ge 4 K \cdot 2^{-d/(3w)}$ and $d \ge \max(w + 1, 2)$ for all $d \ge d_0$. Let $U : [0, 1] \to \mathrm{U}(2)^{\otimes n}$ be any piecewise-$C^1$ path from $U(0) = I$ to a code-preserving $U(1)$ with nonscalar logical unitary $W_1 = V^\dagger U(1) V$. Define the $\ell_1$-action $\mathcal{L}(U) := \int_0^1 \sum_{j=1}^n \|\dot{u}_j(t)\|_{\rm op} \, dt$ and spectral diameter $\delta_1 := \mathrm{diam}(\mathrm{spec}(W_1)) > 0$. If
+\[
+\mathcal{L}(U) < \frac{\delta_1}{50} \cdot 2^{d/(6w)},
+\]
+then
+\[
+\min_{t \in [0, 1]} \|V^\dagger U(t) V\|_{\rm op}^2 \le e^{-c_A(w, \Delta) d}.
+\]
+(By uniform piecewise-geodesic approximation keeping endpoints fixed, the same holds for any continuous path of finite single-qubit total variation $\sum_{j=1}^n \mathrm{TV}(u_j) < \frac{\delta_1}{25\pi} 2^{d/(6w)}$.)
+
+/Proof./ Suppose for contradiction that $\sigma^2 := \min_t \|A(t)\|_{\rm op}^2 > e^{-c_A d} \ge 4 K \cdot 2^{-d/(3w)}$. By Lemma 1, for every $t \in [0, 1]$, $E(U(t)) \le K \ln(1/\sigma^2) \le K c_A d = \frac{\varepsilon_2}{2} d \le \varepsilon_2 (d - 1)$. Set $c_*(t) := 2^{-k} \mathrm{Tr}(A(t)^\dagger A(t))$. By Lemma 2(1), $\|A^\dagger A - c_* I_L\|_{\rm op} \le 2 \delta_0$ ($\delta_0 := K \cdot 2^{-d/w}$), so $c_* \ge \sigma^2 - 2\delta_0 \ge \sigma^2 / 2$ and $\|A\|_{\rm op} \le \sqrt{2 c_*}$.
+
+Write $\dot{U}(t) = i (\sum_{j=1}^n h_j(t)) U(t)$ with $h_j = -i \dot{u}_j u_j^\dagger$ Hermitian and $\|h_j\|_{\rm op} = \|\dot{u}_j\|_{\rm op}$. Applying Lemma 2(2) ($s = 1$) to each $h_j$:
+\[
+A^\dagger \dot{A} = i \sum_{j=1}^n V^\dagger U^\dagger P_{\mathcal{C}} h_j U V = i \alpha(t) I_L + R(t),
+\]
+with $\|R(t)\|_{\rm op} \le \delta_1' \sum_j \|h_j\|_{\rm op}$ ($\delta_1' := \sqrt{K/2}\, 2^{-(d-1)/(2w)}$) and $|\alpha(t)| \le (\|A\|_{\rm op} + \delta_1') \sum_j \|h_j\|_{\rm op} \le 2\sqrt{c_*} \sum_j \|h_j\|_{\rm op}$. Expanding $(A^\dagger)^{-1} = A (A^\dagger A)^{-1} = c_*^{-1} A + A E_{\rm inv}$ with $\|E_{\rm inv}\|_{\rm op} \le 4 \delta_0 / c_*^2$ gives
+\[
+\dot{A} = \gamma(t) A + \tilde{R}(t), \qquad \gamma(t) := \frac{i \alpha(t)}{c_*(t)}, \qquad \|\tilde{R}(t)\|_{\rm op} \le \left( \frac{8\sqrt{2}\,\delta_0}{c_*} + \frac{2\sqrt{2}\,\delta_1'}{\sqrt{c_*}} \right) \sum_{j=1}^n \|h_j(t)\|_{\rm op}.
+\]
+Pick two orthonormal eigenvectors $|0_L\rangle, |1_L\rangle$ of $W_1$ with eigenvalues $e^{i\phi_0}, e^{i\phi_1}$ realizing $|e^{i\phi_0} - e^{i\phi_1}| = \delta_1$, set $X := |0_L\rangle\langle 1_L| + |1_L\rangle\langle 0_L|$, and define $M(t) := A(t) X A(t)^\dagger / c_*(t)$. Since $\frac{d}{dt}(A X A^\dagger) = (\gamma + \gamma^*) A X A^\dagger + \tilde{R} X A^\dagger + A X \tilde{R}^\dagger$ and $\dot{c}_* = (\gamma + \gamma^*) c_* + 2^{-k} \mathrm{Tr}(\tilde{R} A^\dagger + A \tilde{R}^\dagger)$, the scalar $\gamma + \gamma^*$ term cancels identically in the quotient rule:
+\[
+\|\dot{M}(t)\|_{\rm op} \le \frac{6\sqrt{2}\,\|\tilde{R}(t)\|_{\rm op}}{\sqrt{c_*(t)}} \le \left( \frac{96\,\delta_0}{c_*^{3/2}} + \frac{24\,\delta_1'}{c_*} \right) \sum_{j=1}^n \|h_j(t)\|_{\rm op} \le 50 \cdot 2^{-d/(6w)} \sum_{j=1}^n \|h_j(t)\|_{\rm op},
+\]
+using $c_* \ge \sigma^2 / 2 \ge 2 K \cdot 2^{-d/(3w)}$. Integrating from $0$ to $1$ yields $\delta_1 = \|W_1 X W_1^\dagger - X\|_{\rm op} = \|M(1) - M(0)\|_{\rm op} \le 50 \cdot 2^{-d/(6w)} \mathcal{L}(U)$, contradiction. $\square$
+
+** Lemma 3 (Connected-Support Cluster Expansion — Zero $n$-Dependence)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24d76aeec34
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Let $U = \bigotimes_{j=1}^n u_j$ with $u_j = e^{i\phi_j}(\cos\theta_j I + i \sin\theta_j (\vec{n}_j \cdot \vec{\sigma}_j))$, $\theta_j \in [0, \pi/2]$. Let $x_j := \sqrt{3} \sin\theta_j$, $\eta := \frac{1}{100 D_q^2}$ (assuming $D_q = \Delta(w - 1) \ge 1$), and $S_{\rm big} := \{ j \in [n] : x_j > \eta \}$. Suppose:
+\[
+|S_{\rm big}| \le \frac{d}{2} \qquad \text{and} \qquad \sum_{j \notin S_{\rm big}} x_j^2 \le \frac{\eta^2}{2} d.
+\]
+(In particular, this holds whenever $\sum_{j=1}^n \sin^2 \theta_j \le \frac{\eta^2}{6} d$.) Then for all $d \ge 4$,
+\[
+\left\| V^\dagger U V - c_{\rm small}(U) I_L \right\|_{\rm op} \le 6 d \cdot (0.53)^d \le 6 d \cdot 2^{-0.9 d}
+\]
+for a scalar $c_{\rm small}(U) \in \mathbb{C}$.
+
+/Proof./ Drop global phases $e^{i\phi_j}$. Expand $U = \sum_{P \in \mathcal{P}_n} c_P P$. For any $P \in N(\mathcal{S})$, decompose $\mathrm{supp}(P)$ into connected components in $G_{\rm q}$. Since no check meets two distinct components, every component restriction $P_C$ lies in $N(\mathcal{S})$. If all components have size $< d$, each $P_C \in \langle i \rangle \mathcal{S}$ acts as a scalar on $\mathcal{C}$, so the sum over all such $P$ equals $c_{\rm small}(U) I_L$.
+
+Let $\mathcal{L}$ be the set of pairs $(C, P_C)$ with $C \subseteq [n]$ connected in $G_{\rm q}$, $|C| \ge d$, $\mathrm{supp}(P_C) = C$, and $P_C \in N(\mathcal{S})$. Call a finite subset $\Gamma = \{(C_1, P_1), \dots, (C_r, P_r)\} \subseteq \mathcal{L}$ *compatible* if the sets $C_i$ are pairwise disjoint and non-adjacent in $G_{\rm q}$. Let $R(\Gamma) := \bigcup_i C_i$ and $\partial R(\Gamma)$ be its external vertex boundary in $G_{\rm q}$. A Pauli $P \in N(\mathcal{S})$ has $\Gamma$ among its large components iff $P|_{R(\Gamma)} = \prod_i P_i$, $P|_{\partial R(\Gamma)} = I$, and $P_{\rm rest} := P|_{F(\Gamma)} \in N(\mathcal{S})$ where $F(\Gamma) := [n] \setminus (R(\Gamma) \cup \partial R(\Gamma))$. Because the sum of $c_{P_{\rm rest}} V^\dagger P_{\rm rest} V$ over all $P_{\rm rest} \in N(\mathcal{S})$ supported in $F(\Gamma)$ equals $V^\dagger (\bigotimes_{j \in F(\Gamma)} u_j) V$ (operator norm $\le 1$), inclusion-exclusion over nonempty compatible $\Gamma$ gives
+\[
+\left\| V^\dagger U V - c_{\rm small}(U) I_L \right\|_{\rm op} \le \sum_{r=1}^\infty \frac{Z^r}{r!} = e^Z - 1, \qquad Z := \sum_{(C, P_C) \in \mathcal{L}} |c_{P_C}|.
+\]
+For each connected $C$ of size $\ell \ge d$, summing over all $3^\ell$ Paulis on $C$ gives $\sum_{\mathrm{supp}(P_C) = C} |c_{P_C}| \le \prod_{j \in C} x_j$ (since $|n_x| + |n_y| + |n_z| \le \sqrt{3}$). Split by whether $C$ meets $S_{\rm big}$:
+- *Case 1 ($C \cap S_{\rm big} \ne \emptyset$):* Root a spanning tree of $C$ at some $v_0 \in C \cap S_{\rm big}$ ($\le d/2$ choices; $\le (4 D_q)^{\ell - 1}$ embedded trees). Since $|C \cap S_{\rm big}| \le d/2 \le \ell/2$, $\prod_{j \in C} x_j \le (\sqrt{3})^{\ell/2} \eta^{\ell/2}$, giving $\le \frac{d}{2} (4 D_q \cdot 3^{1/4} \sqrt{\eta})^\ell \le \frac{d}{2} (0.53)^\ell$.
+- *Case 2 ($C \cap S_{\rm big} = \emptyset$):* Fix an unlabeled rooted tree $T$ of size $\ell$ ($\le 4^{\ell - 1}$ shapes) and an edge $(r_1, r_2)$ of $T$. Iteratively pruning leaves (each leaf contributes $\le D_q \eta$) down to $(r_1, r_2)$ (which contributes $\sum_{u \sim v} x_u x_v \le D_q \sum_{j \notin S_{\rm big}} x_j^2 \le \frac{D_q \eta^2}{2} d$) gives $\le \frac{d}{2} (4 D_q)^{\ell} \eta^{\ell} \le \frac{d}{2} (0.53)^\ell$.
+Summing over $\ell \ge d$ yields $Z \le \frac{d}{0.47} (0.53)^d \le 3 d \cdot (0.53)^d$, and $e^Z - 1 \le 6 d \cdot (0.53)^d$ for $d \ge 4$. $\square$
+
+** Theorem B (Full Uniform Exponential Leakage for No-Sub-Stabilizer Pauli-Rigid LDPC Codes)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24c4c983dc4
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Suppose a $(w, \Delta)$-LDPC stabilizer code of distance $d > w$ satisfies:
+1. *(No-Sub-Stabilizer):* For every check $g_a \in \mathcal{G}$, the only stabilizers in $\mathcal{S}$ supported inside $\mathrm{supp}(g_a)$ are $I$ and $g_a$.
+2. *(Two-Type Coverage):* Every non-frozen qubit $j$ (not stabilized by a weight-1 element of $\pm \mathcal{S}$) appears with at least two distinct Pauli types among $\{X, Y, Z\}$ across the checks containing $j$.
+
+Then there exist explicit $c_B(w, \Delta) > 0$ and $d_0(w, \Delta)$ (completely independent of $n$, rate $k$, energy barrier $B$, and path length) such that for all $d \ge d_0$ and *every* continuous path $U : [0, 1] \to \mathrm{U}(2)^{\otimes n}$ from $I$ to a code-preserving $U(1)$ with nonscalar logical action,
+\[
+\min_{t \in [0, 1]} \|V^\dagger U(t) V\|_{\rm op}^2 \le e^{-c_B(w, \Delta) d}.
+\]
+In particular, this holds for every 2D/3D toric code of arbitrary aspect ratio and for $\mathrm{HGP}(H, H)$ of every connected 2-edge-connected graph $G$ of maximum degree $r$ and girth $g \ge 4$ (with $w = r + 2$, $\Delta = 2 r$, $d = g$, arbitrary $|V|$).
+
+/Proof./
+1. *Exact check-violation formula & $\mathrm{SO}(3)$ cofactor rounding:* Remove frozen-ancilla phase symmetries first: if $P_j \in \pm \mathcal{S}$ is a weight-1 stabilizer on qubit $j$, write $u_j = \tilde{u}_j e^{i\phi_j P_j}$ with $\tilde{u}_j$ orthogonal to $P_j$; dropping $e^{i\phi_j P_j}$ only shifts $V^\dagger U V$ by a global phase and leaves $q_a(U)$ unchanged, while $q_{P_j}(U) = \sin^2 \theta_j(\tilde{u}_j)$.
+   For every check $g_a = \bigotimes_{j \in \mathrm{supp}(g_a)} P_{a, j}$, let $R_j \in \mathrm{SO}(3)$ be the Bloch rotation of $u_j$. By No-Sub-Stabilizer, the only Pauli term in $U^\dagger g_a U$ commuting with $\mathcal{S}$ is $g_a$ itself, so
+   \[
+   1 - 2 q_a(U) = \prod_{j \in \mathrm{supp}(g_a)} R_{j, P_{a, j}, P_{a, j}}, \qquad
+   q_a(U) \ge \frac{1 - \prod_{j \in g_a} |R_{j, P_{a,j}, P_{a,j}}|}{2} \ge \frac{1}{2w} \sum_{j \in g_a} \big(1 - |R_{j, P_{a,j}, P_{a,j}}|\big).
+   \]
+   For each non-frozen qubit $j$ with covered types $\alpha \ne \beta \in \{X, Y, Z\}$, let $s_\alpha := \mathrm{sgn}(R_{j,\alpha,\alpha})$, $s_\beta := \mathrm{sgn}(R_{j,\beta,\beta})$, $s_\gamma := s_\alpha s_\beta$ (for the third axis $\gamma$), let $P_j \in \{I, X, Y, Z\}$ be the unique Pauli with Bloch matrix $D_{P_j} = \mathrm{diag}(s_X, s_Y, s_Z)$, and set $d_j := P_j^\dagger u_j \in \mathrm{SU}(2)$ with Bloch matrix $\tilde{R} = D_{P_j} R_j \in \mathrm{SO}(3)$. Setting $\epsilon_\alpha := 1 - |R_{j,\alpha,\alpha}|$ and $\epsilon_\beta := 1 - |R_{j,\beta,\beta}|$, the cofactor identity in $\mathrm{SO}(3)$ gives
+   \[
+   \tilde{R}_{\gamma\gamma} = \tilde{R}_{\alpha\alpha} \tilde{R}_{\beta\beta} - \tilde{R}_{\alpha\beta} \tilde{R}_{\beta\alpha} \ge (1 - \epsilon_\alpha)(1 - \epsilon_\beta) - \frac{\tilde{R}_{\alpha\beta}^2 + \tilde{R}_{\beta\alpha}^2}{2} \ge 1 - 2(\epsilon_\alpha + \epsilon_\beta),
+   \]
+   hence $\sin^2 \theta_j(d_j) = \frac{3 - \mathrm{Tr}(\tilde{R})}{4} \le \frac{3}{4}(\epsilon_\alpha + \epsilon_\beta)$ identically on $\mathrm{SU}(2)$. Setting $P_j = I$ on frozen ancillas and summing over all $j$ yields $U = P \cdot D$ with $P \in \mathcal{P}_n$,
+   \[
+   \sum_{j=1}^n \sin^2 \theta_j(d_j) \le \frac{3 w}{2} E(U), \qquad |\mathrm{syn}(P)| \le 2 E(U)
+   \]
+   (the latter because any check $g_a$ anticommuting with $P$ has $\prod_{j \in g_a} R_{j, P_{a,j}, P_{a,j}} \le 0$, hence $q_a(U) \ge 1/2$).
+
+2. *Static Discreteness on $\Omega_c$:* Choose $\eta' := \frac{1}{(64 D_q)^2}$ and $\varepsilon_B := \min\left( \frac{\eta'^2}{72 w}, \frac{1}{32 w} \right)$, and set $c_B := \min\left(\frac{\varepsilon_B}{K}, \frac{1}{2}\right)$. Suppose $U \in \mathrm{U}(2)^{\otimes n}$ satisfies $\|V^\dagger U V\|_{\rm op}^2 > e^{-c_B d}$, so $E(U) \le K c_B d \le \varepsilon_B d$. Let $S_{\rm big}(D) := \{j : \sqrt{3} \sin\theta_j(d_j) > \eta'\}$, so $|S_{\rm big}(D)| \le \frac{9 w}{2 \eta'^2} \varepsilon_B d \le \frac{d}{16}$.
+   - *Case A ($d_H(P, P_0) < d/4$ for some $P_0 \in N(\mathcal{S})$):* Write $P = P_0 E$ with $\mathrm{wt}(E) < d/4$, so $V^\dagger U V = (V^\dagger P_0 V) V^\dagger (E D) V$. For $\tilde{D} = E D$, $|S_{\rm big}(\tilde{D})| < \frac{d}{4} + \frac{d}{16} < \frac{d}{2}$ and $\sum_{j \notin S_{\rm big}(\tilde{D})} x_j(\tilde{D})^2 \le \frac{\eta'^2}{2} d$. By Lemma 3, $\|V^\dagger U V - c_{\rm small} (V^\dagger P_0 V)\|_{\rm op} \le 6 d \cdot 2^{-0.9 d}$. Since $\|V^\dagger U V\|_{\rm op} > e^{-d/4}$, the polar unitary $W(U)$ lies within projective distance $O(d \cdot 2^{-0.5 d})$ of the exact logical Pauli $[V^\dagger P_0 V]$.
+   - *Case B ($d_H(P, N(\mathcal{S})) \ge d/4$):* Let $S_P = \mathrm{syn}(P)$ and $W_P := \bigcup_{a \in S_P} \mathrm{supp}(g_a)$, so $|W_P| \le 2 w \varepsilon_B d \le d/16$. In $V^\dagger (P D) V = \sum_{\mathrm{syn}(Q) = \mathrm{syn}(P)} c_Q V^\dagger(P Q) V$, split $\mathrm{supp}(Q)$ into $C_{\rm syn}(Q)$ (the union of all connected components of $\mathrm{supp}(Q)$ in $G_{\rm q}$ intersecting $W_P$) and $C_{\rm free}(Q) := \mathrm{supp}(Q) \setminus C_{\rm syn}(Q)$. Then $\mathrm{syn}(Q|_{C_{\rm syn}}) = \mathrm{syn}(P)$ (forcing $|C_{\rm syn}| \ge d/4$) and $Q|_{C_{\rm free}} \in N(\mathcal{S})$. For fixed $(C_{\rm syn}, Q_{\rm syn})$, the sum over all valid $Q_{\rm free}$ (supported on $F := [n] \setminus (C_{\rm syn} \cup \partial C_{\rm syn} \cup W_P)$) equals $V^\dagger (\bigotimes_{j \in F} d_j) V$ of operator norm $\le 1$, with *no overcounting*. Counting root sets in $W_P$ ($\le 2^{|W_P|} \le 2^{d/16}$), compositions ($\le 2^\ell$), spanning trees ($\le (4 D_q)^\ell$), and weights ($\le (\sqrt{3})^{d/16} (\eta')^{\ell - d/16}$) gives
+     \[
+     \|V^\dagger U V\|_{\rm op} \le \sum_{\ell \ge d/4} 2^{\ell/4} \cdot (8 D_q)^\ell \cdot 3^{\ell/8} \cdot (64 D_q)^{-3\ell/2} \le \sum_{\ell \ge d/4} 32^{-\ell} \le 2 \cdot 2^{-5d/4} < e^{-c_B d/2},
+     \]
+     contradiction!
+
+3. *Connectedness:* Thus for every $t \in [0, 1]$, $[W(U(t))]$ lies in the disjoint union of $O(d \cdot 2^{-0.5 d})$-balls around the discrete set of projective logical Paulis (pairwise projective distance $\ge \sqrt{2}$). Since $[W(U(0))] = [I_L]$ and $t \mapsto [W(U(t))]$ is continuous, $[W(U(1))]$ lies in the ball around $[I_L]$. Moreover $E(U(1)) = 0$ forces $U(1) = P_0 \in N(\mathcal{S})$ exactly, so $[W(U(1))] = [I_L]$ (scalar), contradiction.
+
+4. *Verification of No-Sub-Stabilizer for $\mathrm{HGP}(H, H)$:* Let $G = (V, E)$ be connected, 2-edge-connected (no bridges), of girth $g \ge 4$ and maximum degree $r$. An $X$-check $g_{v,e}$ has support $(\delta v \times \{e\}) \sqcup (\{v\} \times \delta^T e)$.
+   - For any $X$-stabilizer $s = (H^T u, (I_V \otimes H) u)$ supported inside $\mathrm{supp}(g_{v,e})$: for $v' \ne v$, $u_{v', \cdot} \in \ker(H)$. Fix a vertex $v_0 \ne v$ and shift $u \mapsto u + \mathbf{1}_V \otimes u_{v_0, \cdot}$ (leaves $s$ unchanged since $H^T \mathbf{1}_V = 0$ and $H u_{v_0, \cdot} = 0$) so $u_{v_0, \cdot} = 0$. If $u_{v', e_2} = 1$ for some $v' \ne v$ and $e_2 \ne e$, then $S_{e_2} := \{w \in V : u_{w, e_2} = 1\}$ is a proper nonempty subset of $V$ ($v_0 \notin S_{e_2}, v' \in S_{e_2}$), so by connectivity of $G$ some edge $e_1$ crosses $(S_{e_2}, V \setminus S_{e_2})$, making $(H^T u)_{e_1, e_2} = 1$, contradicting $\mathrm{supp}(s) \cap (E \times E) \subseteq \delta v \times \{e\}$. Hence $\mathrm{supp}(u_{v', \cdot}) \subseteq \{e\}$; since $g \ge 4$, $u_{v', \cdot} \in \ker(H) \implies u_{v', \cdot} = 0$ for all $v' \ne v$. Then $(H^T u)_{e_1, e_2} = u_{v, e_2}$ for $e_1 \in \delta v$, forcing $\mathrm{supp}(u_{v, \cdot}) \subseteq \{e\}$, so $s \in \{0, g_{v,e}\}$.
+   - For any $Z$-stabilizer $s = ((I_E \otimes H^T) w, (H \otimes I_V) w)$ supported inside $\mathrm{supp}(g_{v,e})$: for $e_1 \notin \delta v$, $H^T w_{e_1, \cdot} = 0$; for $e_1 \in \delta v$, $\mathrm{supp}(H^T w_{e_1, \cdot}) \subseteq \{e\}$, and since $G$ has no bridges, no nonempty cut has size $1$, so again $H^T w_{e_1, \cdot} = 0$. Thus $w = c \otimes \mathbf{1}_V$ for some $c \in \mathbb{F}_2^E$, giving $(H \otimes I_V) w = (H c) \otimes \mathbf{1}_V$. Since $|V| \ge g > 2 = |\delta^T e|$, we must have $H c = 0$, so $s = 0$.
+   By symmetry the same holds for every $Z$-check $g_{e, v}$, and every qubit belongs to at least $2$ $X$-checks and $2$ $Z$-checks. $\square$
+
+* Auxiliary Structural Results
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24bbafc90c7
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+** Proposition C (Diagonal CSS Quantization and Minimum Large-Angle Support)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24a9cf607a3
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+Let $\mathcal{C}$ be any $(w, \Delta)$-LDPC CSS code of distance $d \ge 2$ (arbitrary $n$), with each qubit in at most $\Delta_X \le \Delta$ $X$-checks. Let $U = \bigotimes_{j=1}^n e^{i \pi \alpha_j Z_j}$ preserve $\mathcal{C}$.
+1. For every logical $X$ representative $r \in C_Z^\perp$, the logical phase $\phi_r - \phi_0 = -2\pi \sum_{j \in r} \alpha_j \pmod{2\pi}$ is an integer multiple of $\frac{2\pi}{2^{\Delta_X}}$. In particular, if $U$ has nonscalar logical action, $\mathrm{diam}(\mathrm{spec}(V^\dagger U V)) \ge |e^{2\pi i / 2^{\Delta_X}} - 1| \ge 2^{2 - \Delta_X}$.
+2. If $U$ has nonscalar logical action, at least $d$ qubits must satisfy $\mathrm{dist}(\alpha_j, \mathbb{Z}) \ge \frac{1}{2^{\Delta_X} w}$.
+
+/Proof./ Code preservation requires $2 \sum_{j=1}^n \alpha_j x_j r_j \in \mathbb{Z}$ for all $x \in C_X$ and $r \in C_Z^\perp$. Fix $r \in C_Z^\perp$ and set $\beta_j := \alpha_j r_j$ (replacing $\alpha_j$ by its representative in $(-1/2, 1/2]$). For any $k \in \{1, \dots, \Delta_X\}$ and $g_1, \dots, g_k \in \mathcal{G}_X$, the exact Boolean identity $2^{k-1} \prod_{i=1}^k g_i = \sum_{\emptyset \ne T \subseteq [k]} (-1)^{|T|-1} (\bigoplus_{i \in T} g_i)$ gives $2^k \beta \cdot (g_1 \wedge \dots \wedge g_k) \in \mathbb{Z}$, hence $2^{\Delta_X} \beta \cdot (g_1 \wedge \dots \wedge g_k) \in \mathbb{Z}$. Let $U_X := \bigcup_{g \in \mathcal{G}_X} \mathrm{supp}(g)$. Since every qubit in $U_X$ lies in $\in [1, \Delta_X]$ $X$-checks, inclusion-exclusion $\mathbf{1}_{U_X} = \sum_{k=1}^{\Delta_X} (-1)^{k-1} \sum_{\{g_1, \dots, g_k\}} (g_1 \wedge \dots \wedge g_k)$ gives $2^{\Delta_X} \sum_{j \in U_X} \beta_j \in \mathbb{Z}$. Any qubit $j \notin U_X$ has $Z_j \in N(\mathcal{S})$ of weight $1 < d$, hence $Z_j \in \pm \mathcal{S}_Z$, so $r_j = 0$ and $\beta_j = 0$, proving (1). For (2), if $S := \{j : |\alpha_j| \ge 2^{-\Delta_X} w^{-1}\}$ has $|S| < d$, the Cleaning Lemma gives a representative $r$ of every logical class disjoint from $S$. Then $|2^k \beta \cdot (g_1 \wedge \dots \wedge g_k)| < 2^k w \cdot 2^{-\Delta_X} w^{-1} \le 1$, forcing $\beta \cdot (g_1 \wedge \dots \wedge g_k) = 0$ for all $k$-tuples, hence $\sum_{j \in r} \alpha_j = 0$ for every logical class, contradicting nonscalarity. $\square$
+
+** Proposition D (Cut-Splitting Lemma and Failure of Naive Global Stability)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24940e0cc16
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+1. *(Cut-Splitting):* For any bipartition $[n] = A \sqcup B$ of a $(w, \Delta)$-LDPC stabilizer code of distance $d$, if the set $C_{\rm cut}$ of checks intersecting both $A$ and $B$ has $|C_{\rm cut}| < d / w$, then $|W_{\rm cut}| := |\bigcup_{a \in C_{\rm cut}} \mathrm{supp}(g_a)| < d$. By the Cleaning Lemma, every logical Pauli $L \in N(\mathcal{S})$ has an equivalent representative $L' = L'_A \otimes L'_B$ supported outside $W_{\rm cut}$ with both $L'_A \in N(\mathcal{S})$ and $L'_B \in N(\mathcal{S})$.
+2. *(Counterexample to Naive Global Stability):* Attach a large $0$-logical-qubit stabilizer-only 2D color-code (or 1D Steane-chain) appendage $A$ of size $M \gg d$ to a distance-$d$ 2D color code $B$ across a single straddling check $g_{\rm bridge}$ (violated with probability $1/2$ by $S^{\otimes A} \otimes I^{\otimes B}$). Then $U := S^{\otimes A} \otimes I^{\otimes B}$ has survival $\|V^\dagger U V\|_{\rm op}^2 = 1/2$ (constant, independent of $d$), yet $U$ is at Hamming distance $\ge \min(M, |B|) \gg d$ from every exact code-preserving transversal unitary ($I$ and $S^{\otimes (A \cup B)}$). (Its logical action $V^\dagger U V = \frac{1}{\sqrt{2}} I_L$ is still scalar, so it does *not* refute the main conjecture, but it proves that global rounding of $U \in \Omega_c$ to $U_{\rm exact} E D$ with $\mathrm{wt}(E) < d/4$ is false in general.)
+
+* Exact Failed Implications (What Separates This from Universal Case (i))
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d248df337c37
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+1. *Failed implication in Proof Path 1 (Theorem A $\not\Rightarrow$ Case (i)):*
+   - Theorem A integrates the local derivative bound $\|\dot{M}(t)\|_{\rm op} \le 50 \cdot 2^{-d/(6w)} \sum_{j=1}^n \|h_j(t)\|_{\rm op}$ over $t \in [0, 1]$, losing the factor $\mathcal{L}(U) / \delta_1$.
+   - *Where it fails:* (a) When $n \gg 2^{d/(6w)}$ and $U(1)$ is supported on $\Theta(n)$ qubits (e.g., transversal $S^{\otimes n}$ on a $d \times M$ 2D color code with $M = 2^{2^d}$), *every* path in $\mathrm{U}(2)^n$ from $I$ to $U(1)$ has $\mathcal{L}(U) = \Theta(n) \gg 2^{d/(6w)}$, so path-shortening cannot rescue Theorem A. (b) Even for small $n$, a labyrinthine path in $\Omega_c$ could have infinite or $> 2^{d/(6w)}$ total variation without a static topological separation of $\mathcal{W}(\Omega_c) \subset \mathrm{PU}(\mathcal{H}_L)$. (c) For non-diagonal / non-CSS endpoints $U(1)$, we do not yet have a universal $(w, \Delta)$-dependent lower bound on $\delta_1 = \mathrm{diam}(\mathrm{spec}(V^\dagger U(1) V))$ (path-powering $U(1)^m$ enforces $\delta_1 \ge 1$ at the cost of multiplying $\mathcal{L}(U)$ by $m$).
+
+2. *Failed implication in Proof Path 2 (Theorem B $\not\Rightarrow$ Case (i)):*
+   - Theorem B proves static discreteness of $\mathcal{W}(\Omega_c)$ (eliminating both $n$ and $\mathcal{L}(U)$ completely), but relies on rounding $U = P \cdot D$ to a *Pauli* $P$ whose syndrome is additive ($\mathrm{syn}(P Q) = \mathrm{syn}(P) \oplus \mathrm{syn}(Q)$).
+   - *Where it fails:* (a) On codes with non-Pauli exact local solutions (e.g., 2D color codes with $S^{\otimes n}$, 3D color codes with $T^{\otimes n}$), rounding $U$ produces a non-Pauli discrete operator $U_{\rm disc} = \bigotimes_j v_j$; expanding $D$ around $U_{\rm disc}$ loses Pauli syndrome additivity whenever $U_{\rm disc}$ has a boundary between two different non-Pauli phases (and Proposition D(2) shows such a boundary of size $O(1)$ can legitimately exist in $\Omega_c$ if it bounds a 0-logical-qubit appendage!). (b) When $\mathcal{S}$ has weight-2 stabilizers (which form non-frozen connected components of size $\le w$), one must quotient out continuous local symmetries before measuring $\mathrm{dist}(u_j, \mathcal{Z}_j)$.
+
+* Hostile Check of Quantifiers, Norms, and Uses of Distance
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d247ccaf82a2
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+- *Operator norm vs minimum singular value / single input:* Checked. Lemma 2(1) proves that whenever $\|V^\dagger U V\|_{\rm op}^2 > e^{-c d}$, all singular values of $V^\dagger U V$ agree within $\pm K \cdot 2^{-d/w}$, so the operator-norm version and the worst-input ($\sigma_{\min}$) version are equivalent up to $O(2^{-d/w})$. (The naive agreement test of Step 5 without Lemma 2 or pure-$Z$ diagonalization of $K_r$ fails for operator norm because a superposition of two $K_r$-eigenstates can keep $\max_\alpha$ equal to $1$.)
+- *Endpoint quantifier ("nonscalar logical action", not necessarily Pauli or Clifford):* Checked. Lemma 1, Lemma 2, and Theorem A make zero assumptions that $U(1)$ is Pauli, Clifford, or diagonal. Theorem B additionally proves that on No-Sub-Stabilizer Pauli-rigid codes, *every* exact code-preserving $U(1)$ is automatically a Pauli $P_0 \in N(\mathcal{S})$.
+- *Path quantifier ("continuous path", "arbitrary duration", "no recovery / site permutations"):* Checked. Theorem B handles *arbitrary* continuous paths (zero smoothness, zero duration/length bound). Theorem A requires finite $\ell_1$-action $\mathcal{L}(U) < \frac{\delta_1}{50} 2^{d/(6w)}$; we flagged this explicitly as a failed implication for Case (i).
+- *Arbitrary $n$ relative to $d$, arbitrary rate $k$, degeneracy, redundant checks:* Checked. Lemma 1, Lemma 2, Lemma 3, Proposition C, and Proposition D make zero assumptions on $n$, $k$, degeneracy, or check independence ($W = \sum_{a=1}^m \frac{I - g_a}{2}$ works verbatim with redundant checks because $\langle \mathcal{G} \rangle = \mathcal{S} \implies \Pi_{\{W=0\}} = P_{\mathcal{C}}$). In Theorem B, frozen ancillas are handled explicitly, while non-frozen weight-2 stabilizers are excluded by No-Sub-Stabilizer.
+- *Every use of distance $d$:*
+  - Lemma 1 uses $d > w$ (each single check support has weight $\le w < d$, so $P_a \in N(\mathcal{S}) \implies P_a \in \pm \mathcal{S}$).
+  - Lemma 2 uses $t w + s \le d - 1 < d$ (Knill--Laflamme on monomials of $p_t(W) O$) and $t + 1 \ge (d - s)/w$ (Chernoff tail exponent).
+  - Lemma 3 uses that every connected component of $\mathrm{supp}(P)$ of size $< d$ in $N(\mathcal{S})$ lies in $\langle i \rangle \mathcal{S}$.
+  - Theorem B uses $d_H(P, N(\mathcal{S})) \ge d/4$ in Case B and $\mathrm{wt}(E) < d/4$ in Case A, plus $d > w$ for Lemma 1.
+  - Proposition C & D use the Cleaning Lemma on regions of size $< d$.
+- *HGP(H, H) geometry check (Item 4 of [[file:neon.org][neon.org]]):* For 3-regular 2-edge-connected graphs of girth $g \ge 4$ (=K_{3,3}=, Petersen, Heawood), we verified $w = 5$, $\Delta = 6$, $k = (|E| - |V| + 1)^2 + 1$, and $d = g$ (exhaustive check of weights $\le 3$ and explicit weight-4 logical on =K_{3,3}=). Where repetitions of disjoint equivalent logicals run out: because $G$ has no 2-edge cuts (3-edge-connected), $c \otimes e_0$ has *no* two disjoint equivalent representatives of weight $g$; BFS edge-cuts in $G \setminus \{e_0\}$ still produce $g - 1$ pairwise disjoint representatives (of which $\lfloor (g-1)/2 \rfloor$ are check-separated), but their weights grow exponentially with radius (sizes $[2, 4, 8, 4, 2] \cdot g$ on Heawood) and their supports contain many other $Z$-logicals. Theorem B bypasses parallel loops entirely via No-Sub-Stabilizer Pauli rigidity.
+
+* Finite Verification Record
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d246b711ee06
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+- Script: [[file:verify_lemmas.py][verify_lemmas.py]] (SHA-256: =1aa802381f77022b1849c85d272d9248a4251d9ea07e7a13e12b2fe1b617dddc=; exact pure-Python3 verification, no external dependencies).
+- Replay command: =python3 notes/C1594/verify_lemmas.py=
+- Verified results:
+  1. =HGP(K_{3,3})=: $[[117, 17, 4]]$, $w = 5$, $\Delta = 6$, =sub_stab_violations = 0=, =has_2_edge_cut = False=, exhaustive distance $d = 4$ verified; =HGP(Petersen)=: $[[325, 37, 5]]$, =sub_stab_violations = 0=; =HGP(Heawood)=: $[[637, 65, 6]]$, =sub_stab_violations = 0=, BFS cut sizes =[2, 4, 8, 4, 2]=.
+  2. =[[9, 1, 3]]= Shor code invisible local symmetry $e^{i\cdot 0.7 (Z_0 - Z_1)}$: coherent sum $|c_0|^2 = 1.000000$ while Pauli-twirled weight $\sum_{u \in C_Z} |w(u)|^2 = 0.514444 < 1$.
+  3. =[[15, 1, 3]]= QRM code in the $X$-sector ($d_X = 7 > w_Z = 4$, $t = 1$): Lemma 2(1) exact scalar error $= 3.77 \times 10^{-15}$, Lemma 2(2) ($O = X_0$, $s = 1, t = 1$) exact scalar error $= 1.16 \times 10^{-16}$, and $\|A^\dagger A - c I_L\|_{\rm op} = 0.280732$ matches the exact tail $\sum_{k \ge 2} (k-1)\mathbb{P}[W_Z = k] = 0.280732$. Also confirmed on 5-qubit repetition code ($t = 2$, scalar error $< 10^{-12}$).
+  4. =[[15, 1, 3]]= QRM diagonal path to transversal $T$: at $\theta = \pi/16$, $|\lambda_0|^2 = |\lambda_1|^2 = 0.765625$ and $\arg(\lambda_1 / \lambda_0) = \pi/8$.
+  5. $L = 20$ toric-code row domain walls: width-2 wall gives $E(U) = 2.0$, $\max q_v = 0.5$, survival $= 3.66 \times 10^{-293}$; $L^{-1/2}$-perturbed wall gives $E(U) = 2.7481$, $p(g_{v_0} g_{v_1}) = 0.0492 \approx 1/L$, survival $= 4.20 \times 10^{-13}$.
+
+* Mystery Ledger (=ej= + =tt= Closeout Pass)
+:PROPERTIES:
+:ID: org:01a27683-d871-778e-8b88-d24510e68fe2
+:ADDED: [2026-12-14 Mon 14:44]
+:END:
+
+1. *HGP(H, H) gauge redundancy in No-Sub-Stabilizer proof (SETTLED in =tt= pass):* The initial argument overlooked $\mathbf{1}_V \otimes \ker(H) \subseteq \ker(H_X^T)$, which can cancel $(H^T u)$ across vertices. Fixing the gauge $u_{v_0, \cdot} = 0$ at one vertex $v_0 \ne v$ and applying connectivity of $G$ plus bridge-freeness closed the proof completely for all connected 2-edge-connected graphs of girth $\ge 4$ (and confirmed exhaustively on =K_{3,3}=, Petersen, Heawood).
+2. *Operator-norm vs minimum-singular-value gap (SETTLED by Lemma 2(1)):* A priori, $\|V^\dagger U V\|_{\rm op}$ could stay large by preserving a single codeword $|0_L\rangle$ while leaking $|1_L\rangle$. Lemma 2(1) proves this cannot happen whenever $E(U) \le \varepsilon_1 d$: all singular values lock together within $\pm K \cdot 2^{-d/w}$.
+3. *Why does the $n$-dependent factor $\mathcal{L}(U)$ survive in Theorem A when the $d \times M$ torus ($M = 2^{2^d}$) shows the actual logical drift *shrinks* as $M^{1 - d/2}$? (OPEN — main theoretical mystery):* In Theorem A, Cauchy--Schwarz bounds $\|R_j(t)\|_{\rm op}$ uniformly by $2^{-d/(2w)} \|h_j(t)\|_{\rm op}$ using the *global* Chernoff tail of $W$, ignoring that most of the $n$ qubits sit in regions with tiny local check violations $q_a \ll 1/n$. Closing this gap either requires (a) a *localized* polynomial-moment bound whose tail scales with the local energy near qubit $j$, or (b) a *static* logical-discreteness theorem for $\mathcal{W}(\Omega_c)$ that handles non-Pauli local phases and 0-logical-qubit appendages (Proposition D(2)) without requiring global rounding to $U_{\rm exact}$.
+4. *Universal lower bound on $\mathrm{diam}(\mathrm{spec}(V^\dagger U(1) V))$ for non-diagonal / non-CSS $(w, \Delta)$-LDPC codes (OPEN):* Proposition C proves $\mathrm{diam} \ge 2^{2-\Delta_X}$ for diagonal transversal gates on CSS codes (independent of $n$ and $d$). Whether every non-diagonal code-preserving product unitary on a $(w, \Delta)$-LDPC stabilizer code has a $(w, \Delta)$-uniform spectral-diameter lower bound (without $n$ or $d$ dependence) remains open; note that path-powering eliminates $\delta_1$ from any path-length-independent proof, so resolving Mystery #3 automatically resolves Mystery #4 as well.

@@ -24,6 +24,7 @@
 - [2026-12-14 Mon 13:08] [[file:../C1586/index.org][C1586]] — Reviewed, exported and verified ame_lu v0.12.0 with six-plate guide and updated summary. Tavis owns publication. C1587 tests the stronger output-only claim.
 - [2026-12-14 Mon 14:42] [[file:../C1593/index.org][C1593]] — Array criterion and exact tori in transversal-survival Section 4, source 677314951.
 - [2026-12-14 Mon 14:42] [[file:../C1592/index.org][C1592]] — transversal-survival reviewed and exported locally. Source 677314951. See release.org.
+- [2026-12-14 Mon 14:44] [[file:../C1594/index.org][C1594]] — Case (iii) report + verification in notes/C1594/report.org & verify_lemmas.py: Lemma 2 controls coherent sums & proves bounded-action uniform exp leakage (Thm A); Lemma 3 + SO(3) rounding proves full n/path-independent exp leakage for No-Sub-Stabilizer Pauli-rigid codes incl. HGP(H,H) (Thm B); exact remaining gaps isolated.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
