@@ -69,3 +69,5 @@ Link the proof, comparison and review here.
 
 [[file:audit.org][Comparison and ledger]] · [[file:incidence.org][incidence]] · [[file:overlap.org][division fields]] · [[file:decision.org][review and proposed brief]].
 Check J-D before drafting. [[file:../C1578/index.org][Braid application]] · [[file:../C1580/index.org][Mestre follow-up]].
+
+[[file:paths.org][Weighted paths and the transvection criterion]] · [[file:../C1582/index.org][notation question]].

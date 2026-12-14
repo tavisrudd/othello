@@ -1,0 +1,32 @@
+#+title: C1582 · Yelton, Theorem 1.2(a)
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a275f1-069b-721f-a5f6-66a3f6cee226
+:ADDED: [2026-12-14 Mon 12:04]
+:END:
+
+Minor notation only. Unsent. [[file:../C1573/audit.org][S8]] records the read and SHA.
+In arXiv:1703.10917v5, p. 2, the first assertion of Theorem 1.2(a)
+uses \(G_\ell\subset\mathrm{GSp}(T_2(J))\) while varying ℓ.
+The next assertion specializes to two. Compare Theorem 1.1(a)
+and Theorem 4.1(a), which use \(T_\ell(J)\) for the general prime.
+Verified against a second layout-preserving extraction. No effect
+on the group argument in §3.
+
+Journal DOI 10.1002/mana.201800244, read depth: abstract/metadata only.
+Wiley landing page by DOI, no matching theorem text available. Publisher
+PDF HTTP 403. Do not infer that the same slip remains in print.
+Only worth mentioning alongside the [[file:../C1573/paths.org][weighted-path comparison]]
+if Tavis chooses to discuss it.
+
+* Optional line for Tavis
+:PROPERTIES:
+:ID: org:01a275f1-069a-7508-b81c-fc0e7a2ab5cf
+:ADDED: [2026-12-14 Mon 12:04]
+:END:
+
+In the first sentence of Theorem 1.2(a) of arXiv:1703.10917v5, am I
+right that the ambient group should use \(T_\ell(J)\), as it does in
+Theorem 4.1(a)? I have not seen the journal version.

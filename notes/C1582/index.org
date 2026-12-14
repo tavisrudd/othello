@@ -1,0 +1,39 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1582
+:LANE:     priority
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1573 pj follow-up on the transvection criterion. Tavis asked to card author follow-ups on mistakes. Verify the published text before flagging a preprint typo.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275ef-935c-760f-a8a8-1556c261cfcd
+:ADDED: [2026-12-14 Mon 12:02]
+:END:
+#+title: C1582 — Check the Tate-module subscript in Yelton Theorem 1.2(a)
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275ef-935c-760f-a8a8-1555ea9e8327
+:ADDED: [2026-12-14 Mon 12:02]
+:END:
+
+Check the Tate-module subscript in Yelton Theorem 1.2(a)
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275ef-935c-760f-a8a8-1554e6ad3f10
+:ADDED: [2026-12-14 Mon 12:02]
+:END:
+
+Private correspondence note in =notes/C1582/=. Tavis owns sending.
+
+* TODO Check the Tate-module subscript in Yelton Theorem 1.2(a)
+:PROPERTIES:
+:ID: org:01a275ef-935c-760f-a8a8-155335fe4430
+:ADDED: [2026-12-14 Mon 12:02]
+:END:
+
+Check the [[file:yelton.org][preprint and published versions]] before any contact. See [[file:../C1579/index.org][author follow-up]].

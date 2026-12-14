@@ -1,0 +1,99 @@
+#+title: C1573 · A weighted path criterion for transvections
+#+date: 2026-12-14
+
+* Recover the complete case and test sharpness
+:PROPERTIES:
+:ID: org:01a275f1-0653-71be-9234-206fa07dd064
+:ADDED: [2026-12-14 Mon 12:04]
+:END:
+
+See [[file:audit.org][J-F, source S8]]. Work in a unimodular integral symplectic
+lattice of positive even rank. Suppose a finite collection of vectors
+\(v_i\) spans modulo two. Join i,j if their pairing is odd and assume
+the graph connected. Let H be topologically generated over the
+2-adics by \(T_{v_i}^{m_i}\), where all exponents are nonzero integers.
+Put \(s_i=\max(1,v_2(m_i))\). Count both endpoints in the cost of a
+path, adding the s's along it. Include singleton paths. Let D be
+the largest minimum cost between two vertices.
+
+Then H contains Γ(2^D). More precisely it suffices at depth D≥2 to
+span the symmetric tensors modulo two by the vertex squares and the
+mixed tensors of pairs with paths costing at most D, using only
+vertices affordable at that depth. For every prime ℓ the corresponding
+closed ℓ-adic subgroup is open.
+
+If the vectors form a basis modulo two, the powers are even and
+every nonedge pairing is *zero integrally*, D is the least exponent
+with this containment. For a complete graph the last condition is
+empty. Thus for an odd-pairing basis with even powers the answer is
+exactly the sum of the two largest valuations. This concerns the
+generated group. A larger Galois group could contain more.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a275f1-0653-71be-9234-206ea4b05f5f
+:ADDED: [2026-12-14 Mon 12:04]
+:END:
+
+Write \(Q_v x=\langle x,v\rangle v\). By taking powers one can
+realize \(I+2^j Q_{v_i}\) at any j≥s_i in the closure, since
+\(Q_{v_i}^2=0\) and the required multiplier is a 2-adic integer.
+At leading depth a commutator of positive-depth elements is the Lie
+bracket at the sum of depths, by expansion. An edge gives
+\(v_i\odot v_j\) in symmetric matrix coordinates via the pairing,
+with \(\odot\) denoting the sum of the two tensor orders.
+
+A minimum cost path has no chord because every vertex cost is positive.
+Along it, bracket on the right successively with the next vertex.
+Bracketing \(x\odot y\) by \(Q_z\) gives modulo two
+\(\langle y,z\rangle x\odot z+\langle x,z\rangle y\odot z\).
+Only the first term survives for each subsequent vertex. Thus each
+path supplies the mixed tensor of its endpoints. Increase the first
+exponent as needed to reach any desired larger depth. At D we obtain
+all symmetric tensors since the vertices span. As D≥2, squaring
+copies a leading term into the next layer. Closedness finishes the
+containment. For arbitrary ℓ the transvection directions belong to
+the rational Lie algebra by taking sufficiently high powers and
+logarithms. The same integral iterated brackets have full rank modulo
+two, hence over every ℚ_ℓ. Full Lie algebra gives openness.
+
+For sharpness, use the v's as a 2-adic basis and the pairing to write
+\(G-I\) in tensors \(v_i\otimes v_j\). Expand any word including
+inverses, which only negate the exponent. Each surviving term in the
+ij entry comes from a walk from i to j. Its scalar is the product of
+the chosen exponents and successive pairings, up to sign. A nonedge
+kills the term under the integral-zero assumption. Erasing loops
+only lowers cost. Therefore each ij entry is divisible by two to
+the minimum path cost, also in the closure. Choose a maximizing pair
+with distinct endpoints (every singleton has a costlier path to a
+neighbour). \(T_{v_i+v_j}^{2^{D-1}}\) violates that divisibility.
+This proves exactness.
+
+* Specializations and limits
+:PROPERTIES:
+:ID: org:01a275f1-0653-71be-9234-206dc4d60cc0
+:ADDED: [2026-12-14 Mon 12:04]
+:END:
+
+- S8 Proposition 3.1. The displayed residual vectors (3) pair oddly
+  in every distinct pair by the nested tails of a's and single b's.
+  Their Gram matrix is I plus the all-ones matrix in even dimension,
+  hence invertible. The two largest costs sum to at most
+  \(n+\max(n,n')\) under its hypotheses. This recovers both openness
+  and the stated inclusion. It proves sharpness for the generated
+  subgroup if the actual two largest valuations realize this bound
+  and every exponent is even. No arithmetic inertia theorem is
+  assumed or re-proved here.
+- A chain of 2g arc lifts pairs only consecutively, integrally by ±1.
+  Its alternating tridiagonal Gram determinant is one by the two-step
+  expansion. With all powers two the least exponent is 2g. This
+  supplies a case outside the complete graph.
+- In [[file:overlap.org][the constrained family]] the edge directions are redundant.
+  Inexpensive brackets with a third edge supply mixed tensors for
+  the two stars at cost two. For the joint image the word must also
+  vanish on a different support. This explains why the tensor span,
+  rather than graph diameter alone, matters.
+- Open. For a nonedge pairing even but nonzero, valuation may pay
+  for a shorter walk. The divisibility argument still works after
+  including the valuations of all nonzero pairings as edge tolls.
+  The matching construction is not proved in this setting.
