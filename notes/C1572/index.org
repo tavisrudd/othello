@@ -55,5 +55,5 @@ No full code, rational specialization, manuscript or outreach.
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
-Return a dated proof or first obstruction for each of the two tests.
-Link the report here. Advance [[file:../C1573/index.org][C1573]] only on two passes.
+Both checks pass. See [[file:2026-12-14-proof.org][the proof and the exact constraint modulo four]].
+Continue with [[file:../C1573/index.org][C1573]] for the comparison and general theorem.

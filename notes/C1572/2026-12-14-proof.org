@@ -1,0 +1,402 @@
+#+title: projective-nine-signs · two genus-four pairs with a common constraint modulo four
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb688318f0b6
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Both tests in [[file:probe.org][C1572]] pass on the ordered six-mark space. Each normalized
+four-sheeted curve has genus four. Incidence gives a polarized isogeny
+of degree 16 from the hyperelliptic Jacobian, with exactly the prescribed
+kernel. On rational first homology the joint geometric Zariski closure
+of the two sources is \(\mathrm{Sp}_8\times\mathrm{Sp}_8\).
+In fact the four common marks leave an explicit constraint at two,
+computed below. This is a private proof for this pair of supports.
+It makes no priority or arithmetic specialization claim.
+
+* Curves and conventions
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb67e242ba51
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Let \(K\) have characteristic zero. The marks \(a_1,\ldots,a_6\) are
+ordered, nonzero and have distinct cubes. Use
+\(S=\{1,2,3,4,5\}\), \(T=\{1,2,3,4,6\}\) and \(R=S\) or \(T\).
+The geometric statements use the whole complex open set of such tuples.
+Fix a primitive cube root \(\zeta\) over the algebraic closure. Write
+\(i^+,i^-\) for the points over \(\zeta a_i,\zeta^2a_i\), respectively,
+on the smooth completion
+\[
+ Y_R:\quad y^2=P_R(x)=\prod_{i\in R}(x^2+a_ix+a_i^2).
+\]
+There are ten simple branch points and two unramified points at infinity.
+Thus \(g(Y_R)=4\).
+
+For generic \(u=x^3\), choose a lift on \(Y_R\) at each of the three
+positions \(x,\zeta x,\zeta^2x\). Require
+\[
+ y_0 y_1 y_2=\prod_{i\in R}(u-a_i^3).
+\]
+The square of the right side is the product of the three radicands by
+\((x-a_i)(x^2+a_ix+a_i^2)=x^3-a_i^3\).
+The four choices define a finite étale scheme off the marked cubes,
+zero and infinity. The choices are indexed by the three positions
+intrinsically, so Galois can permute those positions. Equivalently
+impose the displayed norm on the restriction of scalars along the
+étale cubic. Take the smooth completion \(X_R\). The construction,
+including incidence, descends without adjoining \(\zeta\).
+
+* Test 1 · the polarized partner
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb66a1c1fef8
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+** All inertia on the four sheets
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb65fc30ae06
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Over a marked cube the three x positions have separate analytic
+branches. Two radicands vanish simply and the third stays a unit.
+A circuit reverses exactly those two signs, acting as (2,2). At zero,
+on the x-disc each radicand is a unit. Choose one local square root
+of \(P_R\) and use its translates at the three positions. Their product
+differs from the prescribed product by a constant sign. Thus the
+three-cycle on positions acts on the four sign assignments of one
+parity. It fixes the unique constant assignment of that parity and
+cycles the other three. At infinity replace \(y\) by \(y/x^5\) and x
+by \(1/x\) as local parameter. The new product is
+\(\prod_i(1-a_i^3/u)\), a unit. The same argument gives (3,1).
+There is no other branch divisor in the u-line.
+
+Over a regular u the even sign changes form a regular Klein four
+group. Conjugating a marked sign change by inertia at zero permutes
+its two changed positions cyclically, even if the chosen sheet labels
+include sign offsets. Hence all translations occur. Geometric
+connectedness follows, and
+\[
+ 2g(X_R)-2=-8+5\cdot2+2+2=6.
+\]
+The inertia calculation can equally be made with formal parameters
+over an algebraic closure. It holds on every allowed fibre.
+
+** Incidence and the kernel
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb6453169594
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Suppress R. Normalize the closure of the generic incidence of a
+chosen triple with one of its three members. Let \(p:I\to X\),
+\(q:I\to Y\) be the finite projections, of degrees three and two.
+Use sums over components if necessary. Set
+\(A=q_*p^*:JX\to JY\) and \(B=p_*q^*:JY\to JX\).
+These are adjoints for the canonical principal polarizations. Indeed
+on homology transfer and pushforward are adjoint for intersection,
+as one sees by moving the cycles off the branch loci and counting
+lifted intersections. This gives the polarization identity over
+the complex numbers and then over K by descent to a finitely generated
+field and base change.
+
+On the regular locus a triple z has three members. Each of the other
+three triples agrees with it at exactly one position. Thus on points
+\(BA(z)=2z+f^*f(z)\) with \(f:X\to\mathbf P^1_u\).
+On degree-zero classes the full fibre term disappears. Moving
+divisors off the exceptional fibres proves \(BA=[2]\) everywhere,
+as in [[file:../../papers/projective-nine-signs/geometry.tex::552][projective-nine-signs, the genus-one incidence argument]].
+Equal genera now give isogenies, hence \(AB=[2]\) too. Their degrees
+are equal by adjointness and multiply to \(2^8\). In particular
+\(B^*\lambda_X=2\lambda_Y\) in polarization notation and \(\deg B=16\).
+
+Here is the boundary check missing from a generic count. Near a marked
+cube take \(t=u-a_i^3\). Over the strict local disc, separate the
+three positions and absorb the two unit factors at the vanishing
+positions into local square roots. Those coordinates then satisfy
+\(z_1^2=z_2^2=t\). The sign of the third coordinate distinguishes
+the two relations \(z_2=\pm z_1\), up to a common relabeling by units.
+Thus X has two points above the cube. Each has parameter \(z_1\).
+Above each, the normalized incidence has one branch for each position.
+For either vanishing position the map to Y has ramification index one,
+since \(z_1\) or \(z_2\) is a parameter there. Consequently both
+\(B(i^+)\) and \(B(i^-)\), interpreted on divisors, are the sum of the
+same two points, each with multiplicity one.
+
+For clarity, in the even-subset model of \(JY[2]\) send a subset D of
+the ten branch points to \(\sum_{P\in D} P-(|D|/2)H\), where H is the
+two-point fibre at infinity. Each \(2P\sim H\). The full set maps to
+zero by the divisor of y. If a nonempty proper even subset mapped
+to zero, a function with that divisor would have poles bounded by
+\(4H\). A regular function on the affine curve has form \(b(x)+cy\)
+with \(c=c(x)\) polynomial. Taking the odd part under the involution
+shows \(c=0\), since y has pole order five at each infinity. A polynomial
+in x cannot have a simple zero at a branch point. This proves the
+model by counting dimensions. The five disjoint pairs therefore span
+dimension four with just their total sum as relation. Any four of
+the differences \(i^+-i^-\) generate \(\ker B\) by the degree count.
+They are isotropic for the Weil pairing, either by disjoint pairs in
+the intersection model below or the polarization identity. With
+K-rational marks even the individual classes are rational, since
+swapping the points negates a class killed by two.
+
+* Test 2 · the two symplectic factors
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb636d6492ac
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+** What moves in one circuit
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb6278a8883e
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Work on integral first homology with intersection form
+\(\langle\ ,\ \rangle\). Each meridian about a simple collision of
+two *ordered* branch points gives
+\(I\pm 2N_v\), \(N_v(w)=\langle w,v\rangle v\), where v is the
+lift of a joining arc transported to a fixed base fibre. Indeed after
+removing the local unit and shifting the midpoint the family has
+equation \(y^2=z^2-t^2\) up to rescaling the parameter. Its annulus
+has plumbing parameter \(t^2\), so the twist is squared. A twist adds
+one core per signed crossing. Compare [[https://arxiv.org/pdf/1410.7416v3][Brendle–Margalit, §3, p. 6]]
+for the twist convention. We use only the local twist action. The
+monic equation fixes the two points at infinity, with no sheet switch
+on the outside of a small collision disc. Simultaneous collisions
+in disjoint discs give commuting twists.
+
+Reduction modulo two sends v to the pair of endpoints in the
+even-subset model. One way to see this is to integrate from one branch
+point to the other on the lifted arc. The return on the opposite
+sheet doubles the Abel integral, giving the homology class of the
+closed lift modulo twice the lattice. Pairings are parities of common
+endpoints, since interior crossings lift twice while a common endpoint
+gives a single transverse intersection in the square-root parameter.
+All ten endpoints are labeled on the ordered parameter space, so
+transport paths preserve the mod-two descriptions.
+
+** A smaller generating set than the full collision graph
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb61ce8529a4
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+For S put \(r=5\). For T put \(r=6\). For \(i=1,\ldots,4\) use the
+following nine endpoint pairs, writing the same letters for their
+classes modulo two.
+\[
+ h=(r^+,r^-),\qquad A_i=(r^+,i^-),\qquad B_i=(r^-,i^+).
+\]
+The meridians at \(a_r=0,\ a_r=\zeta a_i,\ a_r=\zeta^2 a_i\)
+give exactly these pairs, respectively. In the second case the
+collision is at \(\zeta^2a_i\), and in the third at \(\zeta a_i\).
+No other branch points collide at a generic point of each divisor.
+The other support omits r, so its monodromy is the identity on
+every one of these meridians, including after transport.
+
+The eight \(A_i,B_i\) are a basis modulo two. Their intersection
+matrix consists of two four-by-four blocks with zero diagonal and
+ones off the diagonal, each squaring to the identity over \(\mathbf F_2\).
+The vector h meets all eight oddly. In particular the integral lifts
+span rationally and their graph of nonzero intersections is connected.
+Using only collisions with the other marks gives two separate stars
+modulo two. The allowed meridian around zero joins them.
+
+The Zariski closure contains each one-parameter transvection group
+by taking powers, since \(N_v^2=0\). Identify the symplectic Lie
+algebra in characteristic zero with symmetric tensors via the form.
+Bracketing \(N_v,N_w\) gives, up to sign, their pairing times
+\(v\odot w\), where the latter acts by
+\(x\mapsto\langle x,v\rangle w+\langle x,w\rangle v\).
+Hence all mixed terms with h occur. For two other vectors v,w with
+zero pairing, bracket \(v\odot h\) with \(N_w\). Only the term
+proportional to \(\langle h,w\rangle v\odot w\) survives. Thus all
+symmetric tensors on the eight basis lifts occur. This proves
+\(\mathfrak{sp}_8\) supported in one factor alone. Repeating with
+the other exclusive mark gives the product, already connected.
+No diagonal identification or classification of simple subgroups
+is needed.
+
+* Stronger test · exactly how much independence fails at two?
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb60d4bfb9c4
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Let \(G\) be the closure of the joint Betti monodromy in the product
+of the two integral 2-adic symplectic groups. In a single factor
+write \(\Gamma(2^k)\) for the kernel of reduction modulo \(2^k\).
+These are statements about the closure. No finite-index assertion for
+the discrete group is used.
+
+** Statement
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb5f0fe6d173
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+Each projection of G has image of binary dimension 30 modulo four.
+The joint image has dimension 42. Moreover
+\[
+ \Gamma(4)\times\Gamma(4)\subseteq G
+ \subseteq\Gamma(2)\times\Gamma(2).
+\]
+Thus G has index \(2^{18}\) in the product of its two projections.
+Every relation between the two 2-adic factors is already visible
+modulo four. This concerns the two source Jacobians. Transport through
+a degree-16 isogeny need not preserve the integral lattice.
+
+** First layer
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb5ea7a4c72e
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+All branch labels are fixed modulo two in the sense of the even-subset
+model. Write \(I+2M\mapsto M\bmod 2\) for the additive first layer.
+The complement of our parameter space in affine six-space is an
+arrangement of hyperplanes. Meridians normally generate its fundamental
+group, by spanning a loop by a disc in affine space and making that disc
+transverse away from intersections of the hyperplanes. Conjugation
+does not change this additive image.
+
+For each pair of branch labels p,q use the edge operator
+\(N_{e_p+e_q}\) on \(V=\mathbf1^\perp/\langle\mathbf1\rangle\)
+over \(\mathbf F_2\) with the dot product. The meridians give precisely
+the following generators, simultaneously on every support where defined.
+
+| Divisor | Edges with coefficient one |
+|---------+----------------------------|
+| \(a_i=0\) | the pair at i |
+| \(a_i=\zeta a_j\) | \(i^+,j^-\) |
+| \(a_i=\zeta^2 a_j\) | \(i^-,j^+\) |
+| \(a_i=a_j\) | the two like-sign edges together |
+
+The last row is the sum of the two first-layer operators because the
+collisions are disjoint. For one support the coefficient space thus
+has dimension \(5+3\binom52=35\). For both supports there are
+\(6+3(\binom62-1)=48\) coefficients since the pair 5,6 occurs in
+neither support. Coefficients on the four shared marks agree.
+
+Here is the kernel calculation. On the ten-dimensional permutation
+space a sum of the edge matrices
+\((e_p+e_q)(e_p+e_q)^t\) is symmetric with zero row sums. Its
+off-diagonal entries are the edge coefficients. It induces zero on V
+exactly when its form vanishes on
+\(\mathbf1^\perp\times\mathbf1^\perp\). In a basis adapted to this
+hyperplane such forms have entries only in the remaining row and
+column. In the original coordinates they are
+\[
+ b\mathbf1^t+\mathbf1 b^t+c\mathbf1\mathbf1^t,\qquad
+ \sum_p b_p=0,
+\]
+where the sum condition is the zero row sum. The freedom in b is
+addition of a constant vector. Equating the two like-sign entries
+forces \(b_{i^+}+b_{i^-}\) to be independent of i. There are five
+marks, so the sum condition forces this common value to vanish.
+Write \(b_i\) for the common entry in pair i. Then every within-mark
+coefficient is c and every between-mark coefficient is \(b_i+b_j+c\).
+
+This gives \(1+5-1=5\) kernel dimensions on one support. For the
+joint kernel the shared within-mark coefficients force the same c.
+The shared between-mark coefficients identify the four common b's
+up to a single additive constant. Set \(b_1=0\) on both supports.
+There are then five free mark values and one c. Hence the ranks
+are \(35-5=30\) and \(48-6=42\).
+
+** All higher layers
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb5d11234620
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+For \(k\ge2\), reduction of \((g-I)/2^k\) modulo two on
+\(\Gamma(2^k)\) embeds its next quotient in the symplectic Lie algebra.
+For elements with first-layer values M,N, squaring a squared
+transvection gives its same rank-one direction in the second layer,
+and a group commutator gives \(MN-NM\) there. At this layer use
+symmetric *matrices*, identifying the Lie algebra with forms by the
+symplectic pairing. Write \(v\odot w=vw^t+wv^t\) in the associated
+matrix coordinates. Do not divide by two.
+
+All nine meridians from the smaller generating set act in one
+factor alone. Squaring gives the eight diagonal directions on the
+\(A_i,B_i\) basis. Commutators give the six mixed terms within each
+star, and \(A_i\odot h\) for every i. For a mixed term across the
+two stars, take the shared edge
+\[
+ C_{ij}=(i^-,j^+)=A_i+B_j+h .
+\]
+When \(i=j\) this is the single meridian at \(a_i=0\). Otherwise
+it is a single cross-sign collision. Its pairing with \(A_i\) is one.
+Commuting its meridian with the exclusive \(A_i\) meridian kills
+the other factor and gives \(A_i\odot B_j+A_i\odot h\). Subtract
+the latter known term. Thus all sixteen cross terms occur.
+We have \(8+6+6+16=36\) independent directions, the entire
+second layer in one factor with the other factor identically trivial.
+Reverse the roles to get the other 36.
+
+For \(k\ge2\), squaring \(I+2^kM\) gives
+\(I+2^{k+1}M\bmod 2^{k+2}\). This lifts the spanning property
+to each higher layer. Successive approximation inside the closed
+group now gives the claimed containment. The index follows from
+\(30+30-42=18\).
+
+* Consequences and limits
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb5cc837ac4a
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+A homomorphism of the geometric generic Jacobians spreads over an
+open set after a finite cover. Removing a proper algebraic subset
+from the smooth complex base still surjects on the original
+fundamental group, by moving loops off that subset. A finite-index
+subgroup has the same connected Zariski closure. Such a homomorphism
+must therefore intertwine the two standard representations of the
+product. There are no cross homomorphisms and the commutant on each
+standard representation consists of scalars. Faithfulness on homology
+and preservation of the integral lattice give geometric generic
+endomorphism ring \(\mathbf Z\) on each source. In particular both
+are absolutely simple and mutually nonisogenous. This is not a statement
+about every specialization.
+
+Even within one pair the generic partners cannot be isomorphic
+as abelian varieties. Composing B with such an isomorphism would
+give a source endomorphism of degree 16, impossible for multiplication
+by an integer in dimension four, whose nonzero degree is an eighth
+power. Thus the construction really does change the curve.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a275d0-a67c-703b-898d-fb5bd9b0800e
+:ADDED: [2026-12-14 Mon 11:28]
+:END:
+
+- *Why independence despite eight common branch points?* An exclusive
+  mark alone supplies a spanning set, and its collision at zero connects
+  the two stars. The stronger check locates the surviving dependence
+  precisely at the first congruence layer.
+- *What used five?* Genus, kernel size and counts used five. Oddness
+  makes the two star blocks nonsingular and kills the common within-pair
+  difference in the kernel calculation. Four shared marks and one
+  exclusive mark on each side give the particular basis and simultaneous
+  count. Do not extrapolate the shortcut to even support sizes or
+  nested supports. The full collision graph in [[file:../C1569/brainstorm.org::*B. A family of paired Jacobians hidden in a binary code][C1569 B]] is an alternative
+  there. The binary sum of S and T has size two and was never included.
+- *What next?* [[file:../C1573/index.org][C1573]] should compare the precise simultaneous claim
+  with existing work before generalizing. The 2-adic index is an
+  additional comparison target even if the rational result is formal.
+  The arithmetic image, discrete arithmeticity and rational
+  specialization are open here and outside the gate.
+- *Evidence.* This is a proof on the moving family, without numerical
+  sampling. A fresh directed model check independently reconstructed
+  the 2-adic edge kernel, brackets and lifting from the proposed
+  argument. It did not referee the entire proof. The external
+  convention check was a partial web read of arXiv:1410.7416v3,
+  §3, the paragraph on symplectic transvections. No assertion about
+  first discovery or absence of prior work is made.
