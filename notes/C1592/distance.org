@@ -1,0 +1,122 @@
+#+title: Distance forces exponential leakage along transversal paths in stabilizer LDPC codes
+#+date: 2026-12-14
+
+* Private proof candidate
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9bbaf461f1e
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+This addresses [[file:../C1594/neon.org][the distance question]] independently of the parallel probe. It replaces the low-barrier component argument of [[file:transfer.org][the energy theorem]] for the survival question. It does not give an energy lower bound in distance.
+
+Let V encode at least one logical qubit in a qubit stabilizer code of distance d with commuting Pauli generators of weights ≤w, each qubit in ≤Δ checks. Fix a partition into sites of at most q qubits. For some \(c>0,d_0\) depending only on \(w,\Delta,q\), if \(d\ge d_0\) every continuous path of products of on-site unitaries between code-preserving products with projectively distinct logical actions satisfies
+\[
+              \min_t\|V^*U(t)V\|^2\le \exp(-cd).
+\]
+Norms are operator norms unless specified. The same time works for all inputs. No rate, soundness, energy barrier or length hypothesis. The partition is fixed. We can start at I by multiplying on the left by the adjoint of the initial gate, which acts on the compression by a logical unitary on the left.
+
+The proof uses short physical words whose product is scalar. The product of their logical compressions inserts projections at every step. Move these projections to the left. They become code projectors conjugated by successive prefixes. At low expected check violation one can replace the projectors, from right to left, by low-degree polynomials. Every resulting term is detectable. The replacements only need to be accurate on the states produced by the preceding replacements.
+
+* Local tests
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9ba531c0f68
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+Set \(D=q\Delta\), \(\ell=2^{qw}\), and assume \(d>qw\). Delete identity checks. Let \(A_i\) be the union of sites meeting generator i. It contains at most w sites. On \(A_i\) the code marginal is \(L_i/l_i\) for every logical input, where \(L_i\) projects onto the common +1 space of all stabilizers supported there, of rank \(l_i\le\ell\). Indeed detection makes the marginal input independent, and tracing the normalized code projector in its Pauli expansion gives this formula. Set
+\[
+ N_i=I-L_i,\qquad H=\sum_i N_i,\qquad \Pi=VV^*=1_{\{H=0\}} .
+\]
+These are commuting local tests. Each dominates the corresponding generator violation and annihilates the code. For a product X define
+\[
+ p_i(X)=\|N_i X_{A_i} L_i\|_{\rm HS}^2/l_i,\qquad e(X)=\sum_i p_i(X).
+\]
+This is the expected count on any transformed input. Since
+\(2l_i p_i(X)=\|X_{A_i}L_i X_{A_i}^*-L_i\|_{\rm HS}^2\),
+the square root of e is inverse invariant and subadditive under multiplication. Code-preserving products have energy zero.
+
+Colour the squared intersection graph of the \(A_i\) in \(C\le1+[w(D-1)]^2\) colours. Within a colour the supports are disjoint and no generator touches two. On a code input, products of observables on those blocks have factorized expectations. Expand in Paulis. A centralizing term must centralize component by component, each component then acts scalarly by distance, and a noncentralizing term has zero compression with at least one zero factor. Thus the simultaneous probability of passing all tests of one colour after X is the product of their individual probabilities. Taking a colour with largest sum yields
+\[
+              \|V^*XV\|^2\le \exp(-e(X)/C).
+\]
+No bound on the size of the union was used.
+
+* Interpolating one projector
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9b9bf8e9a5d
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+Write \(P_a=1_{\{H\le a\}}\), \(K=2(8^C-1)\). For any product X,
+\[
+ \|P_a X^*8^H X P_a\| \le \exp(K(a+\ell e(X))).
+\]
+Indeed, splitting a vector by \(N_i,L_i\) gives the form inequality
+\(X^*N_i X\le 2N_i+2\ell p_i(X)I\).
+Write \(H_b\) for a colour sum. By commuting functional calculus and convexity,
+\(8^H\le C^{-1}\sum_b 8^{C H_b}\).
+Within one colour tensor the positive inequalities for
+\(I+(8^C-1)X^*N_i X\) on disjoint supports. The resulting upper product is bounded by
+\(\exp(K(H_b+\ell\sum_{i\in b}p_i(X) I))\)
+using the commuting original tests. Compress to \(P_a\).
+
+For an integer k≥1 let
+\[
+       p_k^{\rm int}(h)=\sum_{j=0}^k(-1)^j {h\choose j}.
+\]
+On integers \(0\le h\le k\) it equals \(1_{h=0}\). For \(h>k\) it is \((-1)^k{h-1\choose k}\), by Pascal's identity. Its squared error is everywhere at most \(2^{-k}8^h\) on the nonnegative integers. Therefore
+\[
+ \big\|\big(X^*p_k^{\rm int}(H)X-X^*\Pi X\big)P_a\big\|^2
+           \le 2^{-k}\exp(K(a+\ell e(X))).
+\]
+In particular this is an operator bound on arbitrary coherent low-energy inputs. The polynomial need not have bounded norm on the full Hilbert space.
+
+* Closed words
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9b8a97def8d
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+For every fixed \(m\ge2\) there exist \(\epsilon,\gamma>0\) and a distance threshold depending only on m and the local bounds as follows. Suppose \(e(U)\le\epsilon d\). Take a word \(G_1\cdots G_s=\lambda I\), \(s\le m\), consisting of U, its adjoint and physical logical Paulis, allowing phases. Put \(A(G)=V^*GV\). Then
+\[
+              {\rm dist}\big(\prod_{j=1}^s A(G_j),\mathbb C I\big)
+                \le \exp(-\gamma d).
+\]
+Indeed set \(W_j=G_1\cdots G_j\), \(\Pi_j=W_j\Pi W_j^*\). Inserting and cancelling prefixes gives
+\[
+             \prod_{j=1}^s A(G_j)=\lambda V^*\Pi_1\cdots\Pi_{s-1}V .
+\]
+Every \(e(W_j^*)\le m^2\epsilon d\). Replace \(\Pi_j\) by \(F_j=W_j p_{k_j}^{\rm int}(H)W_j^*\) in decreasing order of j. Each \(F_j\) is a sum of terms on at most \(w k_j\) sites. The current suffix \(F_{j+1}\cdots F_{s-1}V\) lies in \(P_{a_j}\) for
+\(a_j=Dw\sum_{i>j} k_i\)
+with the sum over replaced factors. Indeed each local term on a site set can only violate tests touching it, at most D per site. Take the span over all terms.
+
+Choose an integer \(R>1\) with \(KDw/(R-1)\le(\log 2)/4\).
+Set \(b=1/(2qw\sum_{i=0}^{m-2}R^i)\) and \(k_j=R^{s-1-j}\lfloor bd\rfloor\) for \(1\le j<s\). Then \(qw\sum k_j\le d/2\), \(k_j\ge bd/2\) for large d. Take \(K\ell m^2\epsilon\le b(\log 2)/8\).
+Now \(K(a_j+\ell e(W_j^*))\le k_j(\log 2)/2\). The norm cost per replacement on that subspace is at most \(\rho=2^{-bd/8}\). Suffix norms grow by at most \(1+\rho\) per factor since the exact projector contracts. Unreplaced factors to the left are contractions. The total error is at most \((1+\rho)^{m-1}-1\le e^{-\gamma d}\) for large d and some \(\gamma>0\). The final compression is scalar by detection term by term. This proves the claim, including the trivial word of length one.
+
+* From closed words to a path obstruction
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9b704de9000
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+Colour the sites sharing any generator differently using \(r=1+D(w-1)\) colours, empty colours allowed. Each colour is correctable by the same component argument on single sites. In particular every logical Pauli has a physical representative cleaned off any one colour. To see this in binary symplectic coordinates, the orthogonal complement of the projection of the stabilizer space onto that colour consists of restrictions of centralizers supported there. These are stabilizers by correctability. Thus the restriction of every centralizer belongs to the projected stabilizer space, and multiplication by a stabilizer removes it.
+
+Use the word estimate with \(m=3\cdot2^r-2\). Suppose survival exceeds \(e^{-cd}\) throughout. Then \(e(U)\le Ccd\). Choose \(Cc\le\epsilon\) and \(mc/2<\gamma/2\). Write \(A=A(U), s_0=\|A\|\). By the word \(UU^*\), \(AA^*\) is within \(\eta=e^{-\gamma d}\) of a scalar. Its largest eigenvalue is \(s_0^2>e^{-cd}\), so all eigenvalues are at least \(s_0^2-2\eta>0\). The unitary polar factor L is continuous along the path, starts at I, and
+\[
+                     \|A/s_0-L\|\le 2\eta/s_0^2 .
+\]
+At an exact endpoint it is the actual logical action.
+
+Form nested group commutators starting at U, at level j taking the commutator \(Y P Y^* P^*\) with any Hermitian physical logical Pauli P cleaned off colour j. Each step intersects supports since factors act on fixed sites. After r levels the physical product is scalar. Its expanded word length is at most m, since the length evolves by \(h\mapsto 2h+2\) from 1. In the compressed word divide each U or adjoint letter by \(s_0\). The scalar approximation costs at most \(\eta e^{mcd/2}\). Replacing normalized letters by L and its adjoint costs at most \(2m\eta e^{cd}\) by telescoping contractions. Thus all corresponding depth-r logical commutators of L are exponentially close to scalars uniformly in the Pauli choices and time.
+
+Descend. For a logical parent Y and Hermitian logical Pauli P, the child \(Y P Y^* P\) has real normalized trace by cyclicity. If its distance to scalars is at most δ, its distance to that trace times I is at most 2δ. Unitarity gives trace modulus at least \(1-2\delta\). Its sign stays positive by continuity from I for δ<1/2. Thus the child is within 4δ of I. Averaging \(\|Y-PYP\|\le4\delta\) over the logical Pauli basis puts Y within 4δ of scalars. There are a fixed number of levels. In particular
+\[
+                {\rm dist}(A(U(t))/\|A(U(t))\|,\mathbb C I)
+                    \le e^{-\gamma' d}
+\]
+throughout for some \(\gamma'>0\).
+
+At an exact terminal gate the depth-r children are exactly scalar, since compression respects multiplication of code-preserving gates. Their positive real trace forces identity. Hence each parent commutes with all logical Paulis and is scalar. Repeat to the root, contradicting the nonscalar endpoint. This also proves the normalized statement for paths starting at I without a terminal exactness assumption whenever survival stays above the threshold.
+
+* Limits
+:PROPERTIES:
+:ID: org:01a27670-f95a-75ab-b811-c9b6bce92e63
+:ADDED: [2026-12-14 Mon 14:24]
+:END:
+The bound is independent of n but the displayed constants can be extremely small. The fixed partition, bounded checks and bounded incidence are used. The proof concerns the best surviving input at a common time, without intermediate correction. The simultaneous rotation in [[file:../C1593/rigidity.org][the sharp benchmark]] shows the exponential order in distance cannot be strengthened uniformly for one-qubit sites. The exact toric result still determines the sharp value and direction dependence.

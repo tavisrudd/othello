@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1592
 :LANE:     ame-lu
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
 :CREATED_BY: gpt-6.3-astra-high
@@ -25,6 +25,14 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → WAITING [2026-12-14 Mon 14:20]
   Note: Focused comparison complete. Combined paper scope awaits author decision.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-14 Mon 14:22]
+  Note: Resume private proof only.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 14:22]
+  Note: New proof route for the distance question. The publication decision remains pending.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -86,3 +94,10 @@ Keep the [[file:proof.org][submitted argument]] and [[file:barrier.org][linear b
 :ADDED: [2026-12-14 Mon 14:20]
 :END:
 See [[file:comparison.org][proposed scope, comparisons and remaining source checks]] with [[file:../C1593/index.org][C1593]]. The [[file:../C1594/neon.org][parallel distance probe]] can change the headline.
+
+* STARTED Test the distance theorem by products of conjugated code projectors
+:PROPERTIES:
+:ID: org:01a2766f-7bf6-71e8-b01f-933d860c00fa
+:ADDED: [2026-12-14 Mon 14:22]
+:END:
+[[file:distance.org][Distance proof]] and independent review in parallel with [[file:../C1594/index.org][C1594]]. Keep the scope decision separate.
