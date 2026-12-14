@@ -1,0 +1,141 @@
+#+title: A positive proportion of even twists if rational descent fails
+#+date: 2026-12-13
+
+Private C1555 implication. Fable proposed the fixed-discriminant
+argument. The change from [[file:composites.org][the logarithmic loss]] is to use the
+[[file:minimal-bypass.org][direct implication]] for each individual field. The fixed-level
+torsion costs can vary without any uniform bound. We spell out
+the needed implication so the counting step can be tested separately.
+
+* The field hypothesis
+:PROPERTIES:
+:ID: org:01a27353-053c-71ae-aaa7-b5a5e8937483
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+Let E be non-CM over the rationals, M the conductor of its
+symmetric fifth and P an odd prime with $v_P(M)$ odd. Suppose
+one good $\ell\ge17$ has full residual elliptic image and a
+nonzero rational finite class in $\operatorname{Sym}^5 V_\ell(E)(-2)$.
+For a fundamental discriminant m let $L_m$ be the symmetric-fifth
+central value twisted by m. Include $m=1$.
+
+Choose squarefree positive $d,t>11$, coprime to one another and
+to $2\cdot3\cdot7\cdot11\cdot\ell M$, with
+\[
+ d\equiv -t\equiv1\pmod 8,\qquad (d/\ell)=-1,\qquad
+ \chi_d(M)=1,\quad \chi_{-t}(M)=-1.
+\]
+Assume for each such pair the direct implication at $\ell$
+over $\mathbf Q(\sqrt d,\sqrt{-t})$. Restriction is injective
+by corestriction and preserves the finite conditions. Hence
+\[
+                 L_1 L_d L_{-t} L_{-dt}=0.
+\]
+It suffices to have these identities on the smaller grid
+of progressions constructed below. There is no inference here
+from an almost-all-primes theorem.
+
+* Composite discriminants and the direct route
+:PROPERTIES:
+:ID: org:01a27353-053c-71ae-aaa7-b5a45e25699f
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+Here are the changes from the prime-discriminant construction.
+The three quadratic discriminants are d, $-t$ and $-dt$.
+The CM extension splits at the coefficient places by inertness
+in the real subfield and unramifiedness in both. At the fixed
+bad places use the unrestricted local argument of the direct
+route. Its global classification, period, cohomology, integral
+model and correspondence assumptions remain in force at each
+new datum.
+
+In $k=\mathbf Q(\sqrt{-t})$, the ring modulo $(\sqrt{-t})$
+is $\mathbf Z/t$. On principal fractional ideals prime to t take
+\[
+       (b)\longmapsto \left(\frac{b\bmod\sqrt{-t}}{t}\right)
+                               \frac b{|b|},
+\]
+using the Jacobi symbol on units. Since $t\equiv3\bmod4$
+the two factors cancel on $-1$. These are all the units to
+check. Extend along the finite ideal class group by taking
+roots in the circle. This defines an ideal character of the
+indicated infinity type with finite conductor dividing the
+modulus. The corresponding Hecke character restricts to the
+quadratic character of k on the rationals by reciprocity on
+positive integers prime to t, hence on ideles by uniqueness.
+It is inverse to its conjugate since the norm of an ideal
+coprime to t has quadratic character one. Take the inverse if
+needed for the infinity convention and pull back by the norm
+to the CM field.
+
+Choose the auxiliary prime q as in [[file:minimal-bypass.org][the local construction]],
+with $q\equiv1\bmod d$, and with $(q/t)=-1$ *as a Jacobi
+symbol*. Prescribe a nonsquare at a single factor of t and
+squares at all the rest. The symbol condition is stronger
+than merely being a nonsquare modulo t. Since $-t\equiv1\bmod4$,
+this makes q inert in k. These requirements are compatible
+with $q\equiv1\bmod6$, $q\equiv-1\bmod7$ and the elliptic
+Frobenius test by CRT and the disjointness argument there.
+All primes of either discriminant can be put in the fixed
+finite set before choosing a moving prime. There is no
+primality or class-number-one hypothesis in this construction.
+
+* The count
+:PROPERTIES:
+:ID: org:01a27353-053c-71ae-aaa7-b5a3708657df
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+If $L_1\ne0$, its sign is positive. By the [[file:signs.org][local twist formula]]
+all four signs are then positive. Take d in one reduced
+residue class as above, a square at every odd prime of M
+and nonsquare at $\ell$. Take $-t$ in a reduced class which
+is a nonsquare at P and a square at all other odd primes of M.
+Use CRT to include any further coprimality restrictions and
+the prescribed residues at 2. The two classes separately
+have positive squarefree density. Indeed for a fixed reduced
+class modulo B the count through X is
+\[
+  \frac{X}{B}\prod_{p\nmid B}(1-p^{-2})+O_B(\sqrt X)
+\]
+by summing $\sum_{a^2\mid n}\mu(a)$.
+
+If every such positive d gives zero we have the conclusion.
+Otherwise fix one such d with $L_d\ne0$, once and for all.
+Add coprimality to this one d in the t count, for example
+by fixing $t\equiv1\bmod d$. For each $11<t\le X/d$
+at least one of $L_{-t},L_{-dt}$ vanishes. Either choice
+is injective as a function of t, even with arbitrary tie breaking.
+Divisibility by d distinguishes the two outputs. Thus
+\[
+ L_1=0\quad\text{or}\quad
+ \#\{m:\ |m|\le X,\ m\ \text{fundamental},\
+       (m,M)=1,\ w_m=+1,\ L_m=0\}\gg_{E,\ell} X .
+\]
+Every counted zero has order at least two. This is positive
+lower density even in the ambient interval. The constant in
+the second case may depend on the first successful d. No
+uniform or effective search bound for it is asserted.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27353-053c-71ae-aaa7-b5a2b31e82cc
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+- Settled conditionally. Arbitrary products of new ramified
+  primes remove the loss in the number of available twists.
+  The obstruction in the older argument was a residual
+  minimality condition at the new places. The direct proof
+  uses unrestricted old local problems. The counting proof
+  itself uses only the displayed product identities.
+- The seed box with multiplicative reduction at 11 in
+  [[file:fixed-sign-field.org][the field construction]] supplies P and the assumptions
+  on the class at 29. The count is for each fixed qualifying
+  curve. It is independent of the height count over parameters.
+- Open. An upper bound $o(X)$ for all even-sign twist zeros
+  would now suffice for rational vanishing under these inputs.
+  The dichotomy does not prove that upper bound. Neither the
+  sign-vector argument nor a single nonzero companion is enough.

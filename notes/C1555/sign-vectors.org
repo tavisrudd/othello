@@ -1,0 +1,166 @@
+#+title: Every compatible sign vector in the original field
+#+date: 2026-12-13
+
+Private C1555 proof candidate. This strengthens [[file:fixed-sign-field.org][choosing a field after the walk]].
+Use the original $F=\mathbf Q(\sqrt3,\sqrt{-11})$. At the
+places 2, 3 and 11 take the same local representations as
+$u=7$, by shrinking the corresponding open neighborhoods.
+In *every* such box, with arbitrary additional nonempty open
+conditions at finitely many other places, each of the eight
+sign vectors with product $+1$ occurs on $\gg H^2$ rational
+parameters of height at most H. In particular all four signs
+can be positive. The proof uses no Selmer or automorphic
+vanishing input.
+
+* Reduce to three bits
+:PROPERTIES:
+:ID: org:01a27353-0520-7316-ba0b-17c025c7d109
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+The four signs are those of the rational symmetric fifth
+and its twists by the quadratic characters $\chi,\psi,\chi\psi$
+of discriminants $12,-11,-132$. Use the local calculations in
+[[file:sign-progressions.org][the two-form parity proof]] and [[file:signs.org][the twist proof]]. At 2, 3, 11
+the four local inputs stay fixed, including the twists.
+Away from these primes twisting changes the sign by the
+character raised to the conductor exponent. Thus the product
+of all four signs is constant. It is positive at the seed
+by the local calculation and companion values in
+=sym5-fano-selmer=, §6 and [[file:../C1554/replay.org][the replay]]. No coprimality with
+the conductor at the three ramified primes is assumed.
+
+Write $f=D,g=N$ as in the parity proof. Encode a minus sign
+by 1 and put $h(p)=(\chi(p),\psi(p))$ in this bit notation.
+On a smaller box, outside a fixed finite set of places,
+the three bits
+\[
+       (\text{original sign},\ \text{first twist ratio},\
+          \text{second twist ratio})
+\]
+are a fixed vector plus the sum of $(1,h(p))$ over distinct
+prime divisors of $fg$ outside that set. Indeed the odd
+conductor exponents are exactly at those primes. The third
+quadratic form contributes the locally constant global
+factor of the parity proof and even conductor exponents.
+Include 5 and all prescribed places in the initial set.
+Both f and g split at every prime split in $\mathbf Q(\sqrt5)$
+away from the fixed exceptional primes. Among these primes
+each h occurs infinitely often, by independence of the three
+square classes $5,3,-11$ and Dirichlet's theorem.
+
+* Adjust the sum on the walk
+:PROPERTIES:
+:ID: org:01a27353-0520-7316-ba0b-17bf3ab56a38
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+Use the eight vertices and matrices in [[file:sign-progressions.org][the parity proof]].
+Simultaneously prescribe its singular A construction at three
+large distinct primes with h equal to $(0,0),(1,0),(0,1)$.
+Require near-identity matrices at every prescribed place,
+including infinity, as in the parity proof. Weak approximation
+on the three free parameters allows all three prescriptions
+simultaneously with these open conditions. At each prime the two choices of input
+residue toggle the sum of the eight vectors by $(1,h(p))$.
+The three toggles span the entire three-bit space.
+
+Choose the matrices generically subject to these open conditions.
+We require that the eight unordered pairs of roots pulled back
+to the input line, one pair for the form tested along each
+edge, be pairwise disjoint. Here and below the two endpoints
+of an edge give the same two roots for its own form. To check
+genericity use $a=\epsilon,b=\epsilon,c=2\epsilon$ in the
+matrix notation of the walk, so $d=\epsilon/3+O(\epsilon^3)$.
+For f the four pullbacks use $I,BA,BCD,D$ and their first
+order motions at either f-root are proportional to
+$0,1,4/3,1/3$. Indeed the vector field of U vanishes there
+and that of V is nonzero. For g the matrices are $I,A,CBA,CD$
+with motions proportional to $0,1,3,2$. The original two root
+sets are disjoint. These finitely many noncoincidences thus cut
+out a nonempty Zariski open, compatible with the local choices.
+
+Include in S the initial places, all primes through 37, the
+three toggle primes, primes of noninvertibility of the integral
+matrix representatives, and bad primes for the forms and the
+distinct pairs of roots. At each additional prime fix any
+small input box avoiding actual zeros. At the three toggle
+primes choose the residues last. Outside S each contribution
+is paired along its edge. Inside S the choices of the three
+residues therefore allow the sum of all eight actual vectors
+to be set to $(1,0,0)$. Shrink all boxes so all S-valuations of
+the sixteen evaluated forms, signs at infinity and valuations
+of the common divisors removed in primitive normalization
+remain fixed. The common divisor divides the integral
+matrix determinant by the adjugate identity. Retain the chosen
+original congruences at 2, 3 and 11 to sufficient precision,
+also on the input. This fixes all S contributions individually.
+
+* Adjust the ratios at the individual vertices
+:PROPERTIES:
+:ID: org:01a27353-0520-7316-ba0b-17be242661e9
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+Use integral representatives for the vertex matrices and
+primitive input pairs. For each of the sixteen quadratic values Q
+the positive prime-to-S part of $|Q|$ has *fixed* character
+values at $\chi,\psi$. Its sign and S-valuations are fixed and
+its unit part at 2, 3 and 11 is fixed modulo the respective
+character conductors, up to squares from primitive scaling.
+This statement counts prime factors with multiplicity.
+
+Compute the baseline ratio bits formally using multiplicities
+outside S and the actual contributions at S. Their vector sum
+is zero since even multiplicities also pair along each edge.
+We can change the ratio bits at both
+ends of any one edge by any one h, leaving the other vertices
+unchanged. At a fresh large prime split in $\mathbf Q(\sqrt5)$
+with the desired h prescribe valuation *exactly two* for the
+root of the edge form. The root is simple, so lift modulo the
+square and avoid its unique lift modulo the cube. Both endpoint
+values have the same valuation by the similarity identity.
+Every other test is a unit by root disjointness. Use a different
+prime for each adjustment. Require squarefreeness at all other
+primes outside S. This still gives positive lower density by
+the [[file:fixed-sign-field.org][simultaneous quadratic sieve]] with those finitely many local
+choices removed from its tail.
+
+In fact counting the selected prime with multiplicity gives zero
+bits, while counting it once gives h. The character of the entire
+prime-to-S part is unchanged. This comparison does not assert
+knowledge of any one vertex's original sign.
+
+The incidence vectors of the edges of a connected cycle span
+the vectors of even sum over $\mathbf F_2$. Concretely propagate
+the desired changes along a spanning path and the last vertex
+then has the correct value automatically. Thus we can make both
+ratio bits the same prescribed pair at every vertex. The sum of
+the eight original sign bits is still one, so *both* original
+signs occur. Height distortion and multiplicity at most eight
+give the stated lower bound for each compatible sign vector.
+The proof makes no claim of equidistribution.
+
+* Consequence and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27353-051f-728f-b023-b008b7227e17
+:ADDED: [2026-12-13 Sun 23:52]
+:END:
+
+- The two independent quadratic characters can be fixed in
+  advance, even when ramified at old bad primes. For the original
+  field the only relation among the four signs in the seed
+  neighborhoods is their product. Outside these neighborhoods
+  the same argument applies with the corresponding fixed product.
+- In the neighborhoods of the seed at 5, 23, 97, 29 and 71 we
+  retain the explicit classes and the two image tests. Under the
+  hypotheses of [[file:minimal-bypass.org][the direct implication]] at 29 this gives a zero
+  of order at least two over the *original* F on a positive
+  proportion of fibres with all four signs positive. With the
+  good large prime in [[file:cofinite.org][the cofinite argument]] the same conditional
+  base-change vanishing holds outside a finite set for this F.
+- Open. The producing vertex need not have any prescribed index.
+  Neither the vanishing rational factor nor the rank upper bound
+  is determined by these signs. The method exploits distinct
+  prime divisors, with no estimate for cancellation with multiplicity.
+  No priority claim.

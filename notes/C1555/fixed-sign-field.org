@@ -149,7 +149,8 @@ in the box. The limiting density is positive uniformly in Y.
 Indeed away from the fixed places and d,t each form has
 at most two simple projective roots and each lifts uniquely
 modulo $p^2$, so the conditional loss at p is at most
-$32/(p^2+p)$. The product converges to a positive value.
+$32/(p^2+p)$. Even the union bound costs at most
+$32\sum_{n\ge38}1/(n(n+1))=32/38<1$.
 Here finite congruence densities use primitive-pair counting
 by Möbius inversion as in the walk. At d,t the conditions
 are automatic in the chosen classes.

@@ -16,7 +16,7 @@ extension of the argument. I did not independently reprove those
 inputs or certify the full manuscript.
 
 Route (D) removes the minimal-ramification obstruction.
-It remains valid for route (P). No uniformity of ramification, level,
+Route (P) retains that obstruction. No uniformity of ramification, level,
 or denominator over a family is required. The following statements
 give the scope.
 
@@ -214,8 +214,10 @@ $\mathrm{SL}_2$, acts absolutely irreducibly and contains regular
 semisimple elements. This gives enormous image as required in
 Theorem 5.2. For cuspidality after solvable base change, a splitting
 at a quadratic step would give a quadratic self-twist before the
-step. By split Frobenius comparison and density this is also a
-Galois self-twist, impossible since restriction to the quadratic
+step. Compare Frobenius polynomials at every unramified
+place of the preceding field, including those inert in the
+next quadratic step. By density this is also a Galois
+self-twist, impossible since restriction to the quadratic
 extension stays absolutely irreducible (the intertwiner would be
 scalar). Use the modularity and cyclic base-change inputs of Peng
 5.1.9 throughout. No Tate prime, including 11, is required.
@@ -267,7 +269,9 @@ scalar). Use the modularity and cyclic base-change inputs of Peng
   shrinking away from those primes in characteristic zero. Component
   group labels and the Hodge count are unchanged. The fixed odd
   character is the only one requiring its full average argument.
-- =06c-odd.tex=. The reference space and the image of the odd
+- =06c-odd.tex=. Include the definite contributors in the
+  local identifications required for LTXZZ Proposition 5.6.4.
+  The reference space and the image of the odd
   Hecke algebra are fixed *after* the bad levels have been chosen.
   Finite support fixes the denominator $h_1$ even after omitting the
   new moving prime. The lattice comparison repeats the local proof
