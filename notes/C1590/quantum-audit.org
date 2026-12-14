@@ -1,0 +1,181 @@
+#+title: C1590 · Product paths and logical compression · quantum literature
+#+date: 2026-12-14
+
+* Scope and decision
+:PROPERTIES:
+:ID: org:01a27652-8eb4-7385-8dd1-bd27d0cd5992
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+Zero of eight external works read at full text. All eight read in part
+from pinned preprints. This is a bounded comparison of operator estimates
+and the order of quantifiers in a path theorem. It does not settle the
+classical product estimate or priority. No approved verdict changes.
+
+The closest matches concern the inputs to the estimate. Cite G and H for
+the subspace and operator identities, D and T for diagonal moments and
+endpoint angles. The issue left to distinguish is quantitative control of
+the part of a product that exceeds the detection radius. A simultaneous
+barrier follows once that control is strong enough on one defect level.
+
+* Private comparison ledger
+:PROPERTIES:
+:ID: org:01a27652-8eb4-7385-8dd1-bd260dc5b067
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+These are my inferences from the passages below. V is a fixed encoder.
+Write M = V†UV for a product U and a for the product of the one-site
+means against the specified local densities. With k = 2h, all supports
+through k have the prescribed product marginals for every encoded input.
+
+- Q1. For pure codes of distance d use k ≤ d−1. H explicitly gives the
+  uniform marginals and polarization for equal dimensions. G already
+  makes the error action on a fixed small subsystem an isometry after
+  normalization. The inner products across different supports of size
+  ≤ h in review.org follow by applying the same identity to the union.
+  Count this as an application of established identities. For density
+  matrices other than maximally mixed, retain the product hypothesis.
+  Scalar compression of each detectable operator alone need not give
+  factorization across its sites.
+- Q2. D and T compare moments between logical sectors. An unknown common
+  law can satisfy those constraints. C1590 compares to the independent
+  law, even for a product gate that does not preserve the code. The
+  quantitative step in review.org (1) bounds ‖M−aI‖ by
+  2(Σ Var Θ_j)^h h!/(2h)! using the two passages through level h.
+  I located no such estimate in G, H, D or T in the passages checked.
+  A scalar estimate for each input already implies an operator bound
+  with a factor two by numerical radius. Separate the constant and
+  support argument from the mere change to operator language.
+- Q3. With defect P the sum of one minus squared local mean moduli,
+  extensions.org uses a bound ‖M‖ ≤ B_h(P). Convexity and exact
+  endpoints with positive relative defect force a crossing of the same
+  P* for all inputs if B_h(P*) < 1. Exactness at the start preserves
+  all survival norms under left division. At that time the largest
+  survival is ‖M‖². Neither the distinct logical actions in T nor a
+  group representation, specified logical evolution or recovery is
+  required. I found no such common-time estimate in E, T, L, Z or A
+  at the depths recorded. A prescribed logical target can be missed
+  while the code is preserved perfectly. Thus even a strong lower bound
+  on mismatch alone gives no lower bound on leakage.
+- Q4. The direct internal comparison is =ame_lu= §8. It already allows
+  identical logical actions and arbitrary continuous product paths
+  between projectively distinct physical exact endpoints. Its survival
+  quantity is ‖M‖_F²/q. Conversion by ‖M‖² ≤ ‖M‖_F² costs q, and
+  rank one saturates this matrix inequality. This observation makes
+  no claim about realizability by a code. The untouched-site argument
+  in review.org instead bounds matrix elements and retains the AME
+  exponential base uniformly in q. No independent sharpness claim.
+
+* External register
+:PROPERTIES:
+:ID: org:01a27652-8eb4-7385-8dd1-bd25b3299313
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+All reads used shared litcache PDF text extractions. Each unversioned
+arXiv identifier below is the cache key, v denotes the PDF version,
+and the following digest is its SHA-256, rechecked on disk. Direct PDF
+links have form https://arxiv.org/pdf/0704.0251v2 with the indicated
+identifier and version. No judgment about other versions.
+
+- G. Gour and Wallach, arXiv:0704.0251 v2, read depth partial.
+  Proposition 5 statement and opening proof, Proposition 8 statement
+  and proof fragment on orthogonality (extraction 493–505, 1029–1058).
+  The former gives the scaled operator isometry for a maximally
+  entangled subspace across one cut. The latter uses qubits and
+  2k-total entanglement for orthogonal correction of k errors.
+  =9cb7343ae61aaa571060cebcd1011e0cd2ac31acbfae5fe4b14edf8d75997795=
+- H. Huber and Grassl, arXiv:1907.07733 v2, read depth partial.
+  Eqs. (4)–(6) through Observation 1 (196–256). They give the
+  pure-code equivalence to (d−1)-uniform subspaces and the passage
+  between scalar expectations and matrix elements.
+  =c4e5dfba9f8ccbb3f496c956c96cc83cc9bb2c117f23e0a05be639153d444e94=
+- D. He, Zhang, Huang and Zeng, arXiv:2610.29955 v1, read depth partial.
+  Eqs. (23)–(24) and discussion of higher rank (475–513, 521–527).
+  Distinct diagonal sectors have matching low-degree bit moments.
+  The authors flag the limitations of averages for higher multiplicity.
+  =ab1198b8c555b30a2b56c65fd8a17e49279913f071fa4d5eb07223bcec5c7b57=
+- T. Ehara and Haruna, arXiv:2612.16341 v1, read depth partial.
+  Definition of width, Theorem 3 and interpolation/ordering argument
+  (374–419, 436–472), ref. [27]. A nonzero logical phase difference
+  forces a lower bound on the sum of shortest arc widths. For a local
+  reflection with one negative eigenvalue the width stays half a turn
+  while the trace defect 4(q−1)/q² tends to zero. This is a metric
+  comparison only. Their proof explicitly points to D for moments.
+  =9f100dd69fd6fadf72afac54cdec03af37a830e561e8620f3c02ee478e7218af=
+- E. Eastin and Knill, arXiv:0811.4262 v2, read depth partial.
+  Theorem 1 and opening and closing proof passages (175–195, 243–264).
+  The exact product group acts projectively through finitely many
+  components. Use compactness of the discrete quotient itself as in
+  the C1577 audit.
+  =7b08440c2cbda17452eb4eac8b6e786379b498eec3de361331a04aaff71e3ef6=
+- L. Liu and Zhou, arXiv:2111.06355 v4, read depth partial.
+  Eq. (10) and Corollary 5 through the start of the explanation
+  (215–227, 479–495). They compare physical and logical actions and
+  bound the denominator of rotations with integer-spectrum generators.
+  =b035939c69cfa0d874191f7465487f6339b74a154f112e7be8e5e8b274280d6b=
+- Z. Zhou, Liu and Jiang, arXiv:2005.11918 v3, read depth partial.
+  Eqs. (5)–(6) and Theorem 1 opening (126–143, 349–376). The infidelity
+  optimizes over recovery. The theorem assumes covariance and a
+  generator in the span of pairwise Kraus products.
+  =e6fc3fea50b2d2382feca2eb4040ef72effa9614afa81b6e68b861fca5353155=
+- A. Alexander, arXiv:2505.00427 v2, read depth partial.
+  Theorem 1 Eq. (26) and Corollary 1 opening (609–628, 798–804).
+  The conditional min-entropy criterion concerns correctability under
+  covariant noise with a covariant encoder. The corollary addresses
+  full unitary transversality and erasure.
+  =fc5e816564d7e51ad6779f5cae3f4cbcad1bafb91104ce3353b01e33917d0e85=
+
+* Search and coverage
+:PROPERTIES:
+:ID: org:01a27652-8eb4-7385-8dd1-bd246f27eba5
+:ADDED: [2026-12-14 Mon 13:50]
+:END:
+
+Web search_query on 2026-12-14, short budget, one response per row.
+137 returned entries, including duplicate pages and mirrors. Query 1
+uses the repeated response after a parsing error. Query 5 returned the
+explicit message “Empty search results”. For each result take the
+heading before “ (http” on the line before its search marker. Apply
+this JavaScript regex to that heading (40 hits before deduplication).
+
+#+begin_example
+/angle bound|covarian|symmetries and quantum|approximate eastin|[Ee]ntanglement of subspaces|maximal distance|product unitar|leakage|codespace|code space|transversal diagonal|transversal gate|[Mm]oment/i
+#+end_example
+
+Inspect matching titles, first six heading/URL entries per query and
+selected snippets for mathematical comparisons on product gates,
+uniformity, diagonal moments or approximate covariance. Follow these
+works to the preprints above, including G via H and D via T. E was
+also targeted from the prior audit. Stop at these queries and passages.
+
+| Query | Entries | Hits | Verbatim query |
+|-------+---------+------+----------------|
+| 1 | 18 | 0 | "transversal" "leakage" product unitaries quantum codes path Eastin Knill |
+| 2 | 18 | 9 | "Ehara" "Haruna" Eastin Knill approximate quantum codes arxiv |
+| 3 | 19 | 12 | "Liu" "Zhou" approximate covariance quantum error correction Eastin Knill arxiv |
+| 4 | 15 | 4 | "Huber" "Grassl" pure quantum code MDS k uniform arxiv |
+| 5 | 0 | 0 | "transversal" "leakage" "codespace" "path" product logical unitaries quantum codes angle bounds site:arxiv.org |
+| 6 | 12 | 1 | "pure quantum codes" "product unitaries" distance transversal gates operator norm compression code space |
+| 7 | 6 | 0 | "approximate transversal" gate leakage unitary path distance logical gates bounds code space site:arxiv.org |
+| 8 | 18 | 7 | "Entanglement of subspaces" "error-correcting codes" Gour Wallach arXiv |
+| 9 | 18 | 7 | quantum error correcting code "transversal" "moment" diagonal gates distance physical angles bound quantum code preservation |
+| 10 | 13 | 0 | "quantum codes" "product unitaries" "leakage" codespace approximate transversal gates minimum distance leakage barrier |
+
+All eight targeted preprints accessible. Cache lookups preceded
+downloads. G, D and Z added to the shared cache. Search metadata alone
+did not stand in for a paper. No citing set enumerated. MathSciNet,
+Google Scholar and zbMATH Open NOT COVERED in this web pass. No
+priority clearance. A wider search could target work framed as
+postselection or coherent-error amplitudes with no path in its title.
+
+Local Git inputs, each read depth partial
+- notes/C1577/path-audit.org @63a359309, lines 1–170, especially P1–P2
+  and the external source register. Its earlier search is separate.
+- papers/ame_lu/sections/06-paths.tex @232fe9927, lines 1–63.
+- notes/C1590/review.org @7da978545, opening, hypotheses, support
+  estimate, crossing and AME comparison (1–87, 93–164, 168–192,
+  272–309, 339–357).
+- notes/C1590/extensions.org @8b9d04b8c, opening and branch estimate
+  through the numerical bound (1–77).
