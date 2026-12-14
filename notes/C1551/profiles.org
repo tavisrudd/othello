@@ -1,0 +1,161 @@
+#+title: C1551 · A sharp budget exponent for preserving every exterior completion
+#+date: 2026-12-13
+
+Private hand proof for [[file:index.org][C1551]]. This method uses the whole
+boundary of the supplied decomposition. The [[file:maps.org][rank algorithm]] can
+bypass its state count. No unrestricted time or memory lower
+bound is claimed. No literature comparison is made here.
+
+* The cheapest loss that destroys rank
+:PROPERTIES:
+:ID: org:01a271f1-db07-73ee-9049-c32262a903c1
+:ADDED: [2026-12-13 Sun 17:26]
+:END:
+
+Use the finite-field purchase model with nonnegative additive
+prices and a full ground span $V$. In addition give each block
+a positive integer removal cost, possibly infinite for a safe
+block. A loss is permitted when total removal cost is at most
+$k$. Unit removal cost is the usual cardinality budget. A
+selection survives if and only if for every nonzero linear form
+$f$ on $V$ the sum of removal costs of its chosen blocks on
+which $f$ is nonzero exceeds $k$. Indeed exactly those blocks
+must be removed to force the survivors into its kernel.
+This also tests the original rank via the empty loss.
+
+At a node let $P$ be the span of all offers below, $S$ the
+span of all other offers and $F=P\cap S$. For a fixed selection
+below, define the weight of a form on $P$ by the preceding
+sum on these purchases alone. Saturate all weights at $k+1$.
+Reject the selection if a nonzero form on $P$ vanishing on
+$F$ has weight at most $k$. It would extend by zero on $S$
+to a global violation, regardless of any future decision.
+
+Otherwise for each projective point of $F^*$ retain the minimum
+weight of a form extending a representative to $P$. This is
+independent of the chosen representative by scaling. Give zero
+the value zero. With $d=\dim F$ and $N_d=(q^d-1)/(q-1)$
+there are at most
+\[
+                            (k+2)^{N_d}
+\]
+different profiles. Keep only the cheapest selection per profile.
+
+* Exact tree update
+:PROPERTIES:
+:ID: org:01a271f1-db07-73ee-9049-c3216a430fb1
+:ADDED: [2026-12-13 Sun 17:26]
+:END:
+
+At a leaf a nonzero form costs zero on a skip and the saturated
+removal cost on a purchase. Every nonzero boundary form extends.
+A hidden nonzero form exists exactly when $F$ is proper in $P$.
+Apply the rejection rule, including when $F=0$.
+
+At a fork let $F_1,F_2$ be the child boundaries and
+$C=F_1+F_2$. We have $F\subseteq C$ by decomposing any vector
+of $F$ in the two child spans $P_1,P_2$. For each form $g$ on
+$C$ sum the child values at its restrictions to $F_1,F_2$,
+saturating as above. This is exactly the minimum weight on $P$
+among extensions of $g$. Indeed $P_1\cap P_2\subseteq F_1\cap F_2$,
+so minimizing child forms agree on the whole intersection and
+glue to a form on their sum. Conversely all extensions restrict
+to admissible child forms. Costs add because purchases belong to
+one child.
+
+Reject the pair if any nonzero $g$ with $g|_F=0$ has combined
+weight at most $k$. A nonzero form on $P$ restricting to zero
+on $C$ is already protected by the child rejection test on a
+child where it is nonzero. Group the remaining sums by restriction
+to the parent and minimize. Thus the profile update is exact.
+All future completions see only this profile and the price.
+The root has zero boundary. Its cheapest surviving record solves
+the problem, with an empty table certifying infeasibility.
+
+On a tree of $m$ leaves and maximum boundary dimension $p$,
+after computing local embeddings, try at most $(k+2)^{2N_p}$
+profile pairs per fork, using at most $q^{2p}$ forms per pair.
+Add polynomial factors for coordinates, table lookup, profile
+operations and arithmetic precision. For a prescribed linear
+order only two choices enter at the new offer. Even a large
+single block can be handled with the one-boundary exponent.
+At this step $P_1=P_{\rm old}$, $P_2=W$. The leaf boundary
+satisfies $F_2=W\cap(P_{\rm old}+S')\subseteq F_1+F$ by the
+identity in [[file:../C1550/extension.org][the safe-block comparison]]. Thus $\dim C\le2p$
+for $p$ the largest prefix boundary. Compute its two leaf
+profiles on demand. The path bound is
+\[
+              m(k+2)^{N_p}q^{O(p)}
+\]
+up to polynomial coordinate, lookup and arithmetic factors.
+For fixed $p,q$ the dependence on the removal budget is
+pseudopolynomial with binary removal costs. Traceback records
+and setup are additional. Componentwise larger values at no
+higher purchase price dominate smaller ones.
+
+* A matching lower bound for common completions
+:PROPERTIES:
+:ID: org:01a271f1-db07-73ee-9049-c320f2c04d9a
+:ADDED: [2026-12-13 Sun 17:26]
+:END:
+
+Fix $p\ge1$ and the field. Let $V$ have dimension $p$ and
+$N=N_p$. Index columns by its projective points and rows by
+the points of $V^*$. Write $M_{fx}=1$ if $f(x)\ne0$, zero
+otherwise. Every row and column sums to $D=q^{p-1}$. This
+square matrix is nonsingular over the reals. For $p\ge2$
+the off-diagonal inner products are $(q-1)q^{p-2}$ by counting
+simultaneously nonzero values of independent forms. The diagonal
+is $D$, strictly larger, so $MM^\top$ is positive definite.
+The case $p=1$ is immediate.
+
+Offer $L$ indexed copies of each point in the prefix and $L$
+more of each in the suffix, all unit price and unit removal
+cost. Take $k=LD-1$. The middle boundary is all of $V$, and
+no boundary is larger. For each vector of multiplicities
+$x\in\{0,\ldots,L\}^N$ choose a prefix realizing it. Complete
+it by a fixed choice of suffix copies of multiplicities
+$L\mathbf1-x$. The resulting weights are $LD$ everywhere.
+A different prefix $y$ of no greater total price succeeds with
+that same suffix only if
+\[
+                        M(y-x)\ge0.
+\]
+The column sums and price inequality force equality in every
+row. Nonsingularity gives $y=x$. Hence any family of actual
+prefix witnesses preserving every feasible completion at no
+greater prefix price needs at least
+\[
+               (L+1)^N=\bigl(1+(k+1)/D\bigr)^N
+\]
+members at this layer. This is one input, not a union over possible
+input suffixes. In particular the upper bound has the correct
+degree in $k$ for fixed field and boundary dimension along an
+infinite sequence of budgets.
+
+The same comparison yields a triangular feasibility matrix with
+ones on the diagonal when rows and their complementary columns
+are ordered by nondecreasing prefix price, ties broken consistently.
+Its rank is full over every field. Even a linear factorization
+that only realizes the feasible versus infeasible zero pattern
+needs this many dimensions, since that triangular argument uses
+only zeros and a nonzero diagonal. A deterministic summary for
+each individual prefix deciding all suffix queries also needs
+this many distinct values. This last statement only forces the
+logarithm in bits for a single encoded value.
+
+* Why the lower bound does not contradict the rank algorithm
+:PROPERTIES:
+:ID: org:01a271f1-db07-73ee-9049-c31f996221ab
+:ADDED: [2026-12-13 Sun 17:26]
+:END:
+
+The menu of summaries of actual prefixes is constrained by a
+quantifier over *each fixed suffix selection*. A solver seeking
+only one optimum can exploit the structure of the entire input.
+Here the uniform multiplicities solve the example immediately
+by summing all form inequalities. Even the general rank bound
+is exponential in $k$ with fixed rank. Along this family $p$
+is fixed, $m=2LN$ grows with $k$, and the statement is about
+the size of a family at a single cut. It is not a lower bound
+on the rank algorithm, on all exact solvers, or on elapsed time.

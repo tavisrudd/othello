@@ -307,7 +307,7 @@ need separate additions and comparisons with bit length bounded
 by that of one plus their total. Witness pointers and any materialized
 candidate lists are extra storage. Setup may depend on ambient
 rank. For manual replay on a line, a row interval internal to a
-vulnerable offer precludes survival, whereas one internal to a
+vulnerable offer in the distinct endpoint form of coordinates.org precludes survival, whereas one internal to a
 safe offer forces that purchase. The one-loss rank test alone is
 insufficient for the two-loss decision.
 
