@@ -56,4 +56,4 @@ Determine the exact image for two deletions and the least contained principal le
 
 [[file:span.org][General normal closures]] · [[file:verification.org][later source comparison]] · [[file:carry.org][Lee and the binary code formula]].
 
-[[file:decision.org][Joint scope and review gates]] · [[file:cold-referee.org][cold report]] · [[file:replay.org][finite replay]].
+[[file:opening.org][Opening of strand-deletion-images]] · [[file:decision.org][Approved brief and review gates]] · [[file:cold-referee.org][cold report]] · [[file:replay.org][finite replay]].

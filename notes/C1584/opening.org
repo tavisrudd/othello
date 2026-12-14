@@ -1,0 +1,125 @@
+#+title: Symplectic Images of Strand-Deletion Subgroups of Braid Groups
+#+date: December 2026
+
+* Abstract
+:PROPERTIES:
+:ID: org:01a27612-6db0-71a2-b511-b004b8801b7b
+:ADDED: [2026-12-14 Mon 12:40]
+:END:
+
+A pure braid may become trivial whenever any one of several specified
+strands is removed. We determine the images of these subgroups under
+the integral Burau representation at \(-1\). For at least five strands
+we give the exact index and the least principal congruence level
+contained in the image. We prove that membership can be read from
+at most three bits of each matrix entry in suitable coordinates after
+division of the increment by the initial power of two. The proof
+determines which congruence classes lift through successive levels by
+tracking the first and last letters of meridian words. On four strands
+two or more deletion conditions give infinite index. We describe the
+image there by its projection to a free group and the integral lifts
+of each element.
+
+* Introduction
+:PROPERTIES:
+:ID: org:01a27612-6db0-71a2-b511-b0031cbd7baf
+:ADDED: [2026-12-14 Mon 12:40]
+:END:
+
+Let \(d_i:PB_n\to PB_{n-1}\) forget the ith strand of a pure braid.
+For \(1\le k\le n\) put
+\[
+ K_{n,k}=\bigcap_{i=1}^k\ker d_i .
+\]
+The first group in this descending sequence consists of the braids
+obtained by moving one point around the others. The last is the
+Brunnian subgroup. Each deletion is a separate test on the original
+braid.
+
+Let \(\rho\) be the integral Burau representation at \(-1\) and
+write \(N_{n,k}=\rho(K_{n,k})\). A matrix can have a different
+braid representative passing each test. When does a single
+representative pass them all?
+
+Write \(\Gamma_n[2]=\rho(PB_n)\). For odd n this is the principal
+level-two subgroup of the integral symplectic group in dimension
+\(n-1\). For even n we use the level-two subgroup of the stabilizer
+of the fixed primitive vector in the symplectic lattice of rank n
+[Brendle–Margalit, Theorem 3.3]. We write \(\Gamma_n[a]\) for the
+principal subgroup of level a in the corresponding ambient group.
+In even degree we retain the action on the full lattice.
+
+On five strands the fourth and fifth deletion conditions illustrate
+what a level can miss. Both images contain \(\Gamma_5[64]\) and
+neither contains a principal subgroup of smaller positive level.
+Yet among matrices passing the first four tests simultaneously,
+exactly one coset out of 32 passes the fifth. The discrepancy is
+measured by five independent binary characters.
+
+** Theorem (thm:deletion-image)
+:PROPERTIES:
+:ID: org:01a27612-6db0-71a2-b511-b002386f650f
+:ADDED: [2026-12-14 Mon 12:40]
+:END:
+
+Suppose \(n\ge5\) and \(2\le k\le n\). Put \(s=k-1,\ r=n-1\),
+\(q=r-s\) and \(D=r(r+1)/2\). Then
+\[
+ \Gamma_n[2^{s+2+[k<n]}]\ \subseteq\ N_{n,k}\
+     \subseteq\ \Gamma_n[2^s].
+\]
+Here brackets denote indicators. The left level is the least
+positive level whose principal subgroup is contained in the image.
+The right exponent is the largest possible. For \(s=1\) the index
+in \(\Gamma_n[2]\) is \(2^{2D-2}\). For \(s\ge2\) it is given by
+\[
+ \log_2[\Gamma_n[2]:N_{n,k}]
+ =sD-\binom{s}{2}+[s\ge3]+r+\binom{q}{2}+[s=3]+q .
+\]
+
+Lupini [Theorem 1.1] proved that level four fails to lie in the
+image, that the intersection with level four has finite index there
+and that the right exponent is sharp for \(k\ge3\). The opposite
+containment requires control of the next few binary digits. The
+entry criterion below gives the image itself.
+
+To see where these digits come from, move the first point around
+the remaining punctures. Filling one puncture kills its meridian.
+Every surviving nonconstant monomial in the expansion of a word
+passing all the tests must therefore contain each required letter.
+Its two ends determine the matrix entry it can affect. To reach a
+diagonal belonging to an unrequired letter, the word must use that
+letter twice in addition to all the required ones. Reversal cancels
+the first possible contribution. A separate parity restriction on
+pairs persists for one extra step when exactly three letters are
+required. These two effects decide which entries can be prescribed
+independently.
+
+** Corollary (cor:one-more-deletion)
+:PROPERTIES:
+:ID: org:01a27612-6db0-71a2-b511-b0015830b7b7
+:ADDED: [2026-12-14 Mon 12:40]
+:END:
+
+For \(4\le k<n\) the quotient \(N_{n,k}/N_{n,k+1}\) is an elementary
+abelian group of rank
+\[
+ \binom{n-1}{2}-[k=4].
+\]
+
+Proof. Normality holds because each intersection is normal in
+\(PB_n\). Subtracting the index exponents gives the stated rank
+once we know that every square lies in the next image.
+
+In the coordinates of the entry criterion (thm:entry-test) write
+\(g=I+2^sB\) for \(g\in N_{n,k}\). The normalized increment of
+\(g^2\) at depth \(s+1\) is \(B+2^{s-1}B^2\), where the square
+denotes composition. Since \(s\ge3\), every entry is unchanged
+modulo four. The set of outside indices shrinks when a letter is
+added. Each remaining outside diagonal is unchanged even modulo
+eight, since the corresponding row and column of B are even and
+composition contracts them by the pairing. All inside diagonals
+are zero modulo four, including the newly admitted one. The only
+required pair equation at \(s+1\ge4\) is even parity, which already
+holds. Thus \(g^2\in N_{n,k+1}\). A group of exponent dividing two
+is abelian, proving the claim.
