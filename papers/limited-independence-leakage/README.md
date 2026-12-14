@@ -1,5 +1,7 @@
 # Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213743-blue.svg)](https://doi.org/10.5281/zenodo.25213743) · Originally published 2026-12-14 ([10.5281/zenodo.25213744](https://doi.org/10.5281/zenodo.25213744))
+
 Tavis Rudd · December 2026
 
 [Working note (PDF)](main.pdf) · [TeX source](main.tex)
