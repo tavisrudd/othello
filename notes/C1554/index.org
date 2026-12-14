@@ -66,3 +66,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:rescale.org][Simultaneous self-dual levels by scalar rescaling]].
 
 [[file:defect.org][The torsion identity and one-point rank comparison]].
+
+[[file:odd-minimum.org][One-prime odd reconstruction and integral level transport]].

@@ -1,0 +1,178 @@
+#+title: C1554 · One Frobenius line instead of irreducibility at a second prime
+#+date: 2026-12-13
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d70cccce51c2
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+This weakens the target for the direct reciprocity proof of
+[[file:../../papers/sym5-fano-selmer/sections/06c-integral-reciprocity.tex::215][sym5-fano-selmer §6c]] and its proposed transfer to
+[[file:../C1555/field.org][the second fibre]]. It does not prove the full tower assertion
+of Peng 3.2.3. Keep that separate as in [[file:two-routes.org][the two routes]].
+The simplification removes the use of Patrikis–Taylor D,
+transport of a putative line to a second prime and the
+degree-six determinant argument for odd cuspidal systems.
+
+| Contributor | Data needed |
+|-------------+-------------|
+| Even, including raised level | Actual Galois comparison for [[file:integral.org][matrix units]] |
+| Odd, varying congruent finite parts | Characteristic polynomial at the raising place on each tower multiplicity space |
+| Odd, fixed auxiliary eigencharacter | Actual decomposition after inverting the coefficient prime |
+| Odd, transport between special levels | Unit local intertwiner on each contributor and integral freeness |
+
+* A dichotomy at just one coefficient prime
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d70b91e9181c
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+Work in characteristic zero at 29 or 89. Assume the
+[[file:split-test.org][generic transfer]], local compatibility and residual
+congruences, [[file:containment.org][spectral containment]], and the simple Hodge
+weights and packet counts in [[file:reconstruction.org][the reconstruction argument]].
+Let D be the semisimple seven-dimensional Galois system for
+a cuspidal transfer. Its residual semisimplification is a
+six-dimensional irreducible plus a line. Thus either D is
+irreducible, or D is $R\oplus\chi$ with R irreducible of
+dimension six. Indeed intersect with a stable lattice and
+reduce each summand. There is no claim the latter case occurs.
+
+In the latter case χ reduces to the distinguished line. On
+the chosen pro-seven inertia element h the target has
+eigenvalues $\zeta$ six times and 1 once, with ζ primitive
+of order seven. A continuous pro-seven image in a stable
+ℓ-adic lattice is finite since the congruence kernel is
+pro-ℓ. Eigenvalues lift uniquely among seven-power roots of
+unity. Hence $R(h)=\zeta I$ and $\chi(h)=1$ in the normalized
+coordinates. The same argument applies with a common scalar
+and to the conjugate place.
+
+Both alternatives are therefore covered by the *same*
+spectral reconstruction lemma. For the cuspidal parameter
+there is one finite part with all seven weights. It follows
+that $W^{ss}=D$ in the chosen orientation. No assertion
+about the extension class of W is needed. For an actual
+two-block automorphic parameter apply the lemma to the
+paired spaces of dimensions one and six. Their individual
+semisimplifications must be the irreducible blocks by dimension.
+Here the actual representations follow. The distinction
+between a cuspidal transfer with possibly reducible Galois
+system and an actual two-block automorphic parameter matters.
+
+* What forces the line
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d70a47e41b4e
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+At the moving inert raising prime p, impose the prescribed
+avoiding condition. On the odd system in weight zero the
+residual root 1 is simple. All six other roots lie outside
+the prime field. After transport to hyperspecial level, the
+rank-seven unramified normalized base-change parameter has
+three reciprocal pairs and a singleton +1. Thus the root
+reducing to 1 is exactly +1. This uses local unramified
+compatibility and the odd unitary Satake formula. The odd
+cuspidal tower space has the same characteristic polynomial
+by the preceding argument. In particular its generalized
+1-space is fixed even if W is a nonsplit extension. For a
+two-block parameter the same assertion holds separately,
+allowing a zero-dimensional 1-space.
+
+At finite level, take the rational direct sum over finite
+parts with their own multiplicities. The residual-one
+primary factor can now have arbitrarily high multiplicity.
+It still acts by the identity because this was proved on
+each summand before taking copies. For a free integral
+lattice the coprime factorization modulo the maximal ideal
+lifts to a Bézout projector. Equality to the identity descends
+by torsion freeness. On the complement $\Phi-1$ has an
+integral polynomial inverse. Both properties survive stable
+subquotients. This gives the odd Frobenius input for weak
+semisimplicity in §6c, not an isomorphism of the full
+integral tower. Simple residual multiplicity *without*
+the forced characteristic-zero +1 would be insufficient.
+
+* Why transport uses no odd irreducibility
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d7090a94637d
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+Use the local argument of LTXZZ 8.1.7, as adapted in Peng
+3.4.7. By concentration the two localized lattices are free.
+For a contributor on either side use the unramified principal
+series containing its local representation as a subquotient.
+Both special maximal invariant spaces of that principal
+series have dimension one by Iwasawa decomposition. The
+composite on the hyperspecial line is a unit, by B.4.3(1)
+and exclusion of $-p,-p^{-1}$ in the residual spectrum.
+Indeed each scalar factor is
+$(\alpha+p)(\alpha+p^{-1})/\alpha$ up to a unit.
+The residual congruence is of semisimplifications and
+suffices for this test. It uses Frobenius compatibility for
+the semisimplified local parameter, even if monodromy was
+initially possible.
+
+In characteristic zero compact invariants are exact. In
+a composition series precisely one constituent has a
+hyperspecial line. The nonzero composite on it forces the
+other line on the same constituent. Hence every contributing
+constituent has both lines and both maps are isomorphisms.
+This proves rational equality of ranks without assuming it
+from a split injection. On the free integral lattice the
+composite determinant is a unit, so the first map is a split
+injection with free complement of rank zero. Its inverse
+commutes with Galois and the away Hecke algebra. It survives
+all eigenquotients, with no flatness assumption.
+
+* Where the stronger assertion is still needed
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d7083a314815
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+After the fixed odd eigenquotient use strong multiplicity
+one for the GL transfer. It is the actual auxiliary
+six-block plus the trivial character in weight zero.
+There the preceding two-block argument gives an actual
+rational direct sum. Pass to the torsion-free quotient
+and apply the integral pro-seven projector of integral.org.
+The six-block contributes zero to the singular group after
+even specialization by the avoidance condition. Therefore
+a surviving boundary forces a nonzero trivial summand.
+No equality of its multiplicity with the six-block
+multiplicity is required.
+
+The scalar period proof uses the incidence relations of
+LTXZZ 7.2.8(1) and the direct cycle evaluation in (3),
+with [[file:adjunction.org][dual adjunction]]. It does not seek the entire
+isomorphism in Peng 3.7.8(1) or 3.5.2(4). Retain the
+integral potential comparison and [[file:defect.org][even torsion check]].
+The replacements concern the indicated steps. Do not
+invoke a theorem wholesale after weakening its hypotheses.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27262-759b-751b-9624-d707be7edbdb
+:ADDED: [2026-12-13 Sun 19:29]
+:END:
+
+The scalar inertia witness does three jobs. It handles
+possible reducibility in the one-prime reconstruction,
+separates the two-block line, and gives the integral
+projector at fixed level. The distinct wild witness, used
+for split tests, has a different role. The exact +1 comes
+from the unramified odd parameter, not from purity.
+Still check the full product-stratum and regulator passages
+under these weaker inputs. Keep the stronger irreducibility
+argument available for the full packet statement.
+
+Partial reads, PDF hashes in [[file:integral.org][integral.org]] and [[file:split-test.org][split-test.org]].
+LTXZZ rank-zero v3 extracts 710–716, 759–805, 12639–12678
+(locators), 12790–12842, 14868–14949, 15704–15885,
+19609–19652. Peng v1 1574–1652, 1656–1689, 1728–1805,
+2286–2330, 2483–2512, 2532–2567. This is a directed
+dependency reduction, not an external referee check.
