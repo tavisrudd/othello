@@ -1,0 +1,156 @@
+#+title: C1555 · A coefficient and reduction pair for the second fibre
+#+date: 2026-12-13
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a2723b-0dec-7262-8eb5-8856b9f40455
+:ADDED: [2026-12-13 Sun 18:46]
+:END:
+
+Try the direct half-trace at reduction prime 257 and coefficient
+prime 89 on u=3/2. This is a local screen. No nonzero graph sum
+or central vanishing is claimed. See [[file:../transfer.org][the packet transfer]] and
+[[file:../descent.org][the separate rational descent problem]].
+
+[[file:../../../papers/sym5-fano-family/sym5_fano_family.tex::1244][sym5-fano-family]] measures at 167 and 223 on the model
+$y^2=x^3-3024x-26136$. The group orders 168 and 231 have
+no prime divisor above 13. Those two graph targets cannot
+detect a coefficient meeting Λ1. At 29 the curve is split
+multiplicative, so Λ5 fails for coefficient 29.
+
+At 257 the markings of z=261 reduce to ±2. The group order
+is 267=3·89 and the order of 257 modulo 89 is 44. Thus the
+elliptic eigenvalues are 1 and p and the only fixed monomial
+of the twisted fifth has two p slots. The graph contraction
+factor $(p-1)^2/10$ is a unit. Moreover $5p^2+6p+5=0\bmod89$,
+precisely the extra tensor cancellation in
+[[file:../../../papers/sym5-fano-selmer/sections/06a-fano-class-29.tex::90][sym5-fano-selmer §6a]]. The root curve has the same point count
+via the degree-three isogeny. The odd order removes the
+two-torsion ambiguity. Check the geometric hypotheses, tensor
+normalization and both signed markings before using that
+identity. Compute the two fixed-line classes per marking,
+identify the same 89-primary generator, sum, transport by
+the isogeny with the two additional degree factors and take
+the half-trace. One nonzero row suffices. The full trace in
+sym5-fano-second-fibre differs by a unit. Do not reuse the
+mod-seven constants in [[file:../../C1349/graphs/measure/marked_sums.py::73][the old measurement]] or the old
+single-byte coordinate encoding at p=257.
+
+The cheaper two-trace candidate p=179, ℓ=61 has an obstacle.
+At 29 in the original biquadratic field the residue size is
+$29^2$, of order six mod 61. The sufficient rigidity test
+fails. No impossibility assertion about another test or field.
+
+* Coefficient 89
+:PROPERTIES:
+:ID: org:01a2723b-0dec-7262-8eb5-8855ec4881fe
+:ADDED: [2026-12-13 Sun 18:46]
+:END:
+
+Check both the original field and the comparison field
+$F'=\mathbf Q(\sqrt5,\sqrt{-11})$. At 7 the trace is −1,
+so the discriminant −27 is nonsquare modulo 89. At 29 the
+minimal discriminant has valuation three by [[file:../../C1349/control/lead-screen.txt][C1349]].
+Thus Tate inertia gives a transvection and irreducibility
+gives its conjugate with distinct fixed line. Their powers
+generate SL₂. The determinant is cyclotomic, and restriction
+to either biquadratic field preserves GL₂ by disjointness of
+the determinant field and abelianity. This gives Λ3, Λ4-1
+and cyclotomic irreducibility. In Λ4-2 the squared roots for
+diag(2,1) are 39,67,1,4,16,64, distinct and avoiding −2.
+For Λ6 the positive powers of 2/3 through five are
+60,40,86,87,58. None is 1,6 or 15 (inverse of 6). Six has
+order 88, so the [[file:../generic.org][neat refinement]] also works.
+
+For Λ5, 89 is good and unramified. Residue degrees in either
+field are one or two. The orders of p and its square modulo
+89 are respectively (11,11), (88,44), (44,22), (22,11) and
+(88,44) for p=2,3,5,11,29. At 29 the Tate valuation remains
+three. At 5 and 11 the good elliptic root ratios pass all
+the tests in [[file:../rigidity.org][the first-layer proof]]. Indeed for root ratio z,
+$z+1/z=a_p^2/p-2$. The recurrence in filter.py checks both
+orientations through the fifth power after each residue degree.
+
+At 2 and 3 the displayed short model gives discriminant
+$2^{10}3^{10}29^3$ and $c_4=2^8 3^4 7$. Hence j has positive
+valuations 14 and 2. Good reduction after extension is
+supersingular in both characteristics since j reduces to zero.
+As in sym5-fano-selmer §6c take a totally ramified extension
+killing inertia. The finite inertia image embeds into SL₂ at
+auxiliary residue 3 or 5 respectively, of orders 24 and 120,
+prime to 89. A lift of residue Frobenius splits the quotient
+by the inertia kernel, so one may keep the residue field.
+Over residue size 2,4,3 or 9 the supersingular trace is
+divisible by the residue characteristic. Hasse leaves root
+ratios of orders at most six (for size 2 the extra traces
+±2 give order four, for 3 the extra traces ±3 give order six).
+None of their powers equals the residue size modulo 89.
+These local checks supply the sufficient exclusions of
+rigidity.org without its coarse lower bound 480.
+
+* Field choice
+:PROPERTIES:
+:ID: org:01a2723b-0dec-7262-8eb5-88543a434202
+:ADDED: [2026-12-13 Sun 18:46]
+:END:
+
+Using the imported conductor and sign of
+[[file:../../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::309][sym5-fano-second-fibre]], the conductor square class is 29.
+For F' both generators are coprime to the conductor and have
+symbols +1 and −1 at 29. Hence all four signs are positive
+by [[file:../signs.org][the twist formula]]. Also 29 splits in the real field and
+is inert in the CM extension, giving a place for the packet
+sign adjustment. Both generators split at 89, so impose the
+spherical conditions at both real-field places above 89.
+The splitting character from the imaginary quadratic field
+is still available. This field is a theoretical control.
+The −55 twist would be expensive. Screen smaller wild twists
+and their signs before choosing any numerical descent field.
+For the original field, 29 is inert in the real subfield,
+so the seed's sign adjustment cannot simply be placed there.
+No numerical nonvanishing of any companion is asserted.
+
+* Evidence and replay
+:PROPERTIES:
+:ID: org:01a2723b-0dec-7262-8eb5-8853d9d3cb5e
+:ADDED: [2026-12-13 Sun 18:46]
+:END:
+
+From the Othello root run
+#+begin_src sh
+nix develop ~/src/ergodis/nix -c bash notes/C1555/screen/check.sh
+#+end_src
+Use the optional argument generate only to regenerate rows.tsv.
+Rust 1.95.0, Python 3 with modular inverse and enabled assertions.
+The default prebuilt Ergodis rlib SHA-256 is
+0a59c0255d6fee547aadbfa9e1bd543d305e306552985c17a91ae63d56096959.
+ERGODIS_RLIB may point to an API-compatible build with adjacent
+dependencies. Native Ergodis quadratic-character census first,
+independently checked on every trace by counting square roots
+over the prime field. No custom elliptic kernel or randomness.
+Trial division, residues, orders and matrix-free ratio checks
+are elementary postprocessing. [[file:SHA256SUMS][Hashes]] cover [[file:trace.rs][trace.rs]] (621 bytes),
+[[file:filter.py][filter.py]] (1964), [[file:check.sh][check.sh]] (628) and [[file:rows.tsv][rows.tsv]] (13389).
+
+Enumerate every prime 5 through 10000 except 29 for traces.
+For the 509 graph candidates restrict to p at least 13,
+z a nonzero square, z and w outside 0,1,5,−27. Require
+prime ℓ at least 17 different from p and 29 dividing the
+group order exactly once and p of order above three mod ℓ.
+The last two columns flag the tensor cancellation and odd
+order. Final comment rows record local witnesses. No formal
+geometric validation or independent replay of the packet
+theorem. Zero new full external reads.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2723b-0dec-7262-8eb5-8852170d7e13
+:ADDED: [2026-12-13 Sun 18:46]
+:END:
+
+The same prime 89 passes the local screen and admits the
+short two-trace expression. This resolves the choice of a
+first measurement, not its value. The marked sums could
+cancel. The second measurement at p=8713 for 89 would be
+much larger. Prefer a smaller general graph detector if needed.
+Do not infer an exact zero from the central interval.

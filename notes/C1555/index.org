@@ -49,3 +49,5 @@ Seek base-changed vanishing first. Test rational descent separately on
 [[file:transfer.org][Admissibility and packet audit]] · [[file:generic.org][Generic concentration]] · [[file:signs.org][Choosing all four signs]] · [[file:descent.org][Rational descent dichotomy]].
 
 [[file:composites.org][Composite discriminants and numerical triage]].
+
+[[file:screen/report.org][Second fibre · test coefficient 89 at reduction prime 257]].
