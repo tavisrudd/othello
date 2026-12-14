@@ -1,0 +1,120 @@
+#+title: C1592 · Which paths does a Pauli barrier obstruct?
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27669-69b3-76f8-b58d-7131863514d7
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+Zero of five additional works read in full. All five partial from the
+shared cache, via PDF text. This is the path and endpoint slice of the
+[[file:comparison.org][comparison ledger]], alongside the [[file:memory-audit.org][memory]] and [[file:gates-audit.org][gate]] screens.
+The claims concern the versions inspected. No public wording changed.
+
+The key distinction is between a product at each time with one fixed
+partition and a sequence in which the next gate can overlap earlier
+supports. In the latter model ground states can be connected with
+arbitrarily low energy. In the former model the transfer proof even
+controls one attempted transition to an orthogonal codeword.
+See [[file:connectivity.org][precise quantifiers and the elementary control argument]].
+Do not claim a general obstruction to all paths of local gates.
+
+* Statements and versions
+:PROPERTIES:
+:ID: org:01a27669-69b3-76f8-b58d-7130e4d1f499
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+- BT. Bravyi and Terhal, [[https://arxiv.org/abs/0810.1983v2][A no-go theorem for a two-dimensional
+  self-correcting quantum memory based on stabilizer codes]], read
+  depth partial, v2, pp. 3–4 energy normalization, walks and
+  minimization, (4) onward. Cache =arXiv:0810.1983= SHA-256
+  =43feac62dfd946576653be0dc29a9ca8b1d50bb9e8e27428556e29eee7fb59cf=.
+  Their Pauli cost is twice the violation count under their
+  Hamiltonian convention. Match their specified list and ordinary
+  stabilizer setting before comparing. Do not silently replace it
+  by the completed local projectors.
+- BH. Bravyi and Haah, [[https://arxiv.org/abs/1105.4159v1][On the energy landscape of 3D spin
+  Hamiltonians with topological order]], read depth partial, v1,
+  introduction on path length and pp. 3–4 error path definition
+  through Theorem 1. Cache =arXiv:1105.4159= SHA-256
+  =29bff318321ff65aad7efc61c0e0e425caa3235fd6fd4e612a2ccca8265fad48=.
+  The definition makes each step a single-qubit Pauli. In their
+  no-strings and topological-order regime with a growing logarithmic
+  lower bound for all logical Paulis, transfer gives inverse-polynomial
+  survival in linear size at a common time for bounded-degree families.
+  This implication is ours, conditional on the hypotheses there.
+- GS. Gharibian and Sikora, [[https://arxiv.org/abs/1409.3182v3][Ground state connectivity of local
+  Hamiltonians]], read depth partial, v3, introductory stabilizer
+  question, Lemma 4.2 statement and start of proof. Cache
+  =arXiv:1409.3182= SHA-256
+  =034635972aff6ff8a4640bd6dcc7b1a30020fb4ba6c35957e3fd705031cebda6=.
+  Their traversal lemma forces some mass outside two k-orthogonal
+  subspaces with a lower bound scaling inversely as squared length.
+  The present result uses far stronger geometry and gives a common
+  time with exponentially small survival, independently of length.
+  It does not solve their complexity question.
+- GMV. Gosset, Mehta and Vidick, [[https://arxiv.org/abs/1610.03582v2][QCMA hardness of ground space
+  connectivity for commuting Hamiltonians]], read depth partial,
+  v2, motivation before Lemma 9 and its statement. Cache
+  =arXiv:1610.03582= SHA-256
+  =28b07d3a994b26b8b7c9a3f350a7aa5fe656b3fdcd18511cfdb7a42bf1dcf168=.
+  Their modified traversal trades a constraint on proximity to another
+  pair of subspaces against a lower bound on intermediate mass.
+  This also retains explicit sequence length.
+- GR. Gharibian and Rudolph, [[https://doi.org/10.4230/LIPIcs.ITCS.2023.53][Quantum Space, Ground Space Traversal,
+  and How to Embed Multi-Prover Interactive Proofs into Unentanglement]],
+  read depth partial, ITCS version, Lemma 7, Theorem 8 and codeword
+  discussion on pp. 53:6–7. Cache =10.4230/LIPIcs.ITCS.2023.53=
+  SHA-256 =9999a1c77d1dc6df599b25db75dbea661e8d9e988026d05f556ff43485739a17=.
+  Lemma 7 simulates a state trajectory with two-local gates.
+  Theorem 8 connects low-energy states approximately with controlled
+  sequence length. Their application to codes makes the danger of
+  allowing overlapping pair gates explicit. Our control argument
+  supplies exact logical endpoints and uniform intermediate bounds
+  on every input, with no length estimate. No priority assertion
+  for that control observation.
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27669-69b3-76f8-b58d-712f1691c24d
+:ADDED: [2026-12-14 Mon 14:15]
+:END:
+Web search on 14 December 2026. Returned blocks / filter hits, no
+deduplication. Parse by splitting the returned text at
+=(?<=[^\n])\n(?=[^\n]* \(https?:[^\n]+\)\n\uE200cite)=, so adjacent
+entries can be grouped. In particular the sixth query had 23 citation
+markers in 22 blocks. Filter on displayed heading, URL and snippet,
+requiring both regular expressions case-insensitively.
+
+#+begin_example
+barrier|connectivity|traversal|syndrome|protection
+product unitar|continuous path|transversal path|operator.norm|one.site gate|1.local unitary|survival probab|transversal leakage
+#+end_example
+
+#+begin_example
+16 / 0  "energy barrier" "non-Pauli" quantum codes paths stabilizer circuit error barrier general non-Pauli errors
+18 / 1  "energy barrier" "continuous" quantum codes Pauli path unitary stabilizer logical ground space connectivity product unitary
+8 / 0  "ground space connectivity" "energy barrier" stabilizer codes quantum codes low energy path Pauli qLTC 2026
+20 / 0  "energy barrier" quantum LDPC codes "arbitrary" logical operators non-Pauli circuit energy barrier 2026 unitaries
+19 / 0  "transversal" "energy barrier" leakage barrier logical paths product states quantum codes gates continuous 2026
+22 / 0  quantum ground state connectivity all states low energy trivial path Gharibian Huang GSCON no energy barriers local circuits 2026
+22 / 0  "energy barrier" "quantum" path continuous logical operator arbitrary unitary sequence self correction stabilizer code Pauli energy barrier ground-state connectivity trivial
+6 / 0  "NLTM" "energy barrier" stabilizer codes low energy paths 2026 quantum LDPC local testability
+13 / 0  "GSCON" "any two" ground states connected universal path lemma quantum complexity local unitaries "energy" exponential
+17 / 0  "GSCON" "1-local" paths stabilizer energy unitary Gharibian reconfiguration stabilizer code barrier
+18 / 2  "GSCON" universal quantum path following universal traversal lemma two-qubit gates all ground states close 2025 2026
+6 / 3  "universal quantum path following lemma" arxiv Gharibian Rudolph 2-local quantum paths
+25 / 0  "noiseless subsystems" maximal dimension multiplicity greatest common divisor interaction algebra Kribs Holbrook quantum full Hilbert space
+19 / 0  "energy barrier" "subsystem code" low energy logical factor syndrome graph Pauli walks stabilizer holonomy largest protected subsystem
+21 / 0  "syndrome graph" "logical" closed loops stabilizer codes logical qubits dimension syndrome sectors low energy subsystem algebra quantum codes
+#+end_example
+
+The six retained blocks concerned bit flips (one) or GR (five).
+GS, GMV, BH and BT promoted independently from title or direct
+reference. The last three discovery queries also informed the
+positive source lookup for [[file:loops.org][the multiplicity calculation]].
+No negative conclusion about that calculation from this screen.
+No intended PDF inaccessible. No citing sets counted, no MathSciNet,
+Google Scholar or zbMATH coverage. Screened fields can miss a result
+inside a paper. Separate literature on quantum control and algebraic
+error correction remains outside the priority boundary.

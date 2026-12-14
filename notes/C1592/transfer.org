@@ -105,6 +105,8 @@ number of such reductions of scale. We never count syndrome sectors.
 :ID: org:01a2765c-beed-715e-8955-935499d8e23b
 :ADDED: [2026-12-14 Mon 14:01]
 :END:
+Credit Wei, Han, Li and Liu for the component construction and scalar-loop argument in their qutrit setting. See [[file:comparison.org][the comparison]] and [[file:loops.org][the factor theorem]].
+
 Use \(R=\lfloor\mathcal B/3\rfloor\). Join syndromes by one-site
 Pauli steps and restrict the graph to f≤R. For each component choose
 a root u and any Pauli realizing u. From there choose paths in the

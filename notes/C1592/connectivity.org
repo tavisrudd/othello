@@ -1,0 +1,148 @@
+#+title: A single codeword test and the boundary between one-site and overlapping gates
+#+date: 2026-12-14
+
+* A stronger form of the endpoint statement
+:PROPERTIES:
+:ID: org:01a27665-7eb9-7033-ac32-8d5e68205cc0
+:ADDED: [2026-12-14 Mon 14:11]
+:END:
+Take [[file:transfer.org][the transfer theorem]] with a fixed partition of the physical
+qubits into bounded-size sites. Write B for the minimum ordinary
+Pauli barrier, large compared with constants depending on the
+local parameters. Start a continuous path of product unitaries at I.
+No terminal exactness condition is needed for this alternative.
+
+1. At some time the survival of every logical input is at most
+   \(\exp(-cB)\), or
+2. at every time, for some complex scalar z depending on the time,
+   \[
+     \|V^*U(t)V-zI\|\le \exp(-cB).
+   \]
+
+The alternatives need not be exclusive. In particular, a transition
+amplitude larger than the second bound between *one pair of orthogonal
+codewords* forces the first alternative somewhere on the same path.
+Only this amplitude is needed, even if the rest of the code is
+uncontrolled at the endpoint.
+
+** Proof
+:PROPERTIES:
+:ID: org:01a27665-7eb9-7033-ac32-8d5d0c8da559
+:ADDED: [2026-12-14 Mon 14:11]
+:END:
+If the completed energy ever exceeds the small constant times
+\(\mathcal B\) of the transfer proof, its separated-check estimate
+gives the first conclusion. Otherwise apply the commutator descent
+through the root. That descent needs the initial identity and low
+energy. Exactness at the other end is used only after the root estimate.
+At the root we therefore have, for every Hermitian logical Pauli Q,
+\[
+ \|U(t)VQ-\widehat Q U(t)V\|\le\exp(-c'\mathcal B).
+\]
+Multiplying by \(V^*\) and averaging conjugations by Q proves the
+second assertion with z the normalized trace. Equivalently, before
+compression the same average of \(\widehat Q U(t)VQ\) has the form
+\(D(\eta(t)\otimes I)\) in the fixed syndrome frame. This follows
+by twirling the logical block in each syndrome *inside a single
+operator average*. No sum of errors over syndromes occurs.
+Its isometry defect is exponentially small, so η can be normalized
+at a cost of at most twice the original error. The argument thus
+gives logical preservation even after decoding in this frame.
+
+For normalized orthogonal logical vectors x,y, a terminal distance
+\(\|U(1)Vx-Vy\|\le\epsilon<1\), allowing a choice of phase, gives
+amplitude at least \(1-\epsilon^2/2\). More generally if
+\(s=\|(I-xx^*)y\|>0\), the amplitude into the normalized orthogonal
+component is at least \(s-\epsilon\). These tests use a specified
+input only at the terminal point. Exact nonscalar logical endpoints
+without a uniform separation still use the final sign step in the
+original transfer theorem.
+
+** Arbitrary length, discrete gates
+:PROPERTIES:
+:ID: org:01a27665-7eb9-7033-ac32-8d5cc9566001
+:ADDED: [2026-12-14 Mon 14:11]
+:END:
+The same alternatives hold at the discrete prefixes of any finite
+sequence of gates, each acting on a single site of the *same*
+partition. One may take a smaller c. Interpolate each step on that
+site. At most D completed tests can change, each by at most one.
+If all prefix energies are below half the low-path budget and
+\(\mathcal B\) is sufficiently large, the interpolation is eligible
+for descent. Otherwise a prefix already has exponentially small
+survival. There is no bound on the number of steps.
+
+* Why the one-site restriction matters
+:PROPERTIES:
+:ID: org:01a27665-7eb9-7033-ac32-8d5bae67e795
+:ADDED: [2026-12-14 Mon 14:11]
+:END:
+Compare [[file:path-audit.org][the two-local path-following result, GR]]. Gates acting on
+overlapping pairs of qubits need not remain products for any fixed
+bounded-size partition. The following direct control argument gives
+an exact endpoint version without an efficiency bound. Treat the
+controllability argument as background, with no priority claim.
+
+Fix n and a code of logical dimension at least two. Pick any logical
+unitary and extend it to a determinant-one physical unitary preserving
+the code, adjusting a global phase if needed. Choose a continuous
+path to it inside the code-preserving subgroup of SU. For example
+diagonalize on the code and complement and choose eigenangles with
+sum zero, shifting one by an integer multiple of \(2\pi\).
+For every η>0 there is a finite implementation with this exact
+endpoint by gates on at most two qubits, all intermediate prefixes
+within η in operator norm of code-preserving unitaries. The frame
+may vary from prefix to prefix. In particular every input has
+leakage at most \(\eta^2\) throughout. If desired choose η also
+small relative to the number of checks to make unnormalized energy
+arbitrarily small.
+
+To see this, fix a radius \(0<r<\min(1,\eta/10)\). Use as directions
+all skew Hermitian multiples iP of nonidentity Paulis on at most two
+qubits. They generate the full special unitary Lie algebra. A longer
+Pauli string is a commutator up to nonzero scalar: split off one
+site, retain a shared second site with two different axes whose
+product gives its required axis, and use induction. Hence the
+linear span of \(g(iP)g^*\), with g any finite sequence of allowed
+rotations whose every prefix lies within r of I, is the whole Lie
+algebra. Indeed this span is closed, and mixed derivatives at zero
+of conjugations by finite products of small rotations give all
+nested brackets. Every prefix stays in the ball for sufficiently
+small parameters at each finite differentiation.
+
+Choose finitely many such conjugates forming a basis. The product
+of their exponentials, one parameter per basis vector, has an
+invertible differential at zero and reaches a neighbourhood of I.
+Shrink the parameter box so that the sums of the absolute rotation
+angles are below r. Realize each conjugate by performing the inverse
+word, a small rotation, and the forward word. Prefixes of an
+inverse word are within 2r of I by comparison with the corresponding
+prefix and endpoint of the forward word. The complete conjugated
+rotation is within its rotation angle of I. By the triangle inequality
+all intermediate operations in the chart are within 5r of I.
+If continuous implementations are wanted, the small words used for
+the basis may be restricted from the outset to those that stay
+within r during every rotation. The derivative argument is unchanged.
+
+Finally subdivide the code-preserving path finely enough that
+each increment belongs to this neighbourhood. Implement increments
+by their chart words. At every subdivision point the partial product
+is exactly the desired code-preserving unitary. Within each increment
+it is within η of the preceding point, uniformly on all inputs.
+There is no estimate on length uniform in n or the chosen precision.
+
+* Matched example and limits
+:PROPERTIES:
+:ID: org:01a27665-7eb9-7033-ac32-8d5a7e0ea3ff
+:ADDED: [2026-12-14 Mon 14:11]
+:END:
+Take two orthogonal codewords exchanged by a logical Pauli and
+work in a family with growing B. Both models can reach the *same*
+endpoint, since that Pauli is a tensor product. With single-qubit
+gates the first result forces a prefix of simultaneous exponentially
+small survival. With arbitrary overlapping pairs the second gives
+arbitrarily small leakage throughout. Merely bounding each gate's
+size cannot replace the fixed partition. The second model allows
+arbitrarily many steps. This does not settle a bounded-depth problem
+or a path whose partitions change but whose cumulative unitaries
+remain products at every time.

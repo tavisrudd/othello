@@ -1,0 +1,54 @@
+#+title: C1593 · Sharpness among stabilizer codes and equality at the crossing
+#+date: 2026-12-14
+
+* Benchmark
+:PROPERTIES:
+:ID: org:01a2766d-1263-73a0-83d5-541e3c94aabe
+:ADDED: [2026-12-14 Mon 14:19]
+:END:
+Use the [[file:geometry.org][operator norm minimax convention]]. Write S for the supremum also over projectively different logical endpoints. For every qubit stabilizer code encoding at least one qubit, of distance d,
+\[
+             S\ge f(d),\qquad f(m)=2^{1-r(m)},\quad
+             r(m)=\text{largest odd integer at most }m.
+\]
+Choose a minimum-weight nonscalar logical Pauli. If a proper nonempty subproduct centralizes the checks, either it acts nonscalarly or its complement does, contradicting minimality. Rotate the d one-qubit Paulis simultaneously from angle 0 to π/2. Only the empty and full products survive compression, giving
+\(\cos^d\theta I+i^d\sin^d\theta\,\bar P\).
+The two eigenvalues of the logical Pauli are ±1. For odd d the squared norm is \(\cos^{2d}\theta+\sin^{2d}\theta\), for even d it is \((\cos^d\theta+\sin^d\theta)^2\). Convexity in \(\cos^2\theta\) gives the bound in both cases. At even d the midpoint kills one eigenspace. Nothing here asserts matching survival for every input on the attaining path.
+
+Thus the square torus is extremal among *all* qubit stabilizer codes at distance L≥3. It minimizes the best achievable minimum survival. Its usual one-qubit Pauli barrier equals two. Every first nonidentity step violates at least two checks and a growing open straight string has only two ends. The [[file:../C1592/transfer.org][transfer theorem]] needs a sufficiently large barrier, so it does not itself supply a constant bound here.
+
+* Prescribing the physical endpoints
+:PROPERTIES:
+:ID: org:01a2766d-1263-73a0-83d5-541d28127bc6
+:ADDED: [2026-12-14 Mon 14:19]
+:END:
+On the square torus even a prescribed pair of exact physical products inducing different logical actions attains f(L). Translate to start at I. Each endpoint is projectively a physical centralizer Pauli by the singleton tests in both orientations. See [[file:audit.org][prior endpoint work]]. Use the attaining concatenation of straight logical strings and then correct the remaining stabilizer by rotating one star or plaquette at a time. Each has no proper nonempty subproduct of zero syndrome, since its four edges form a simple cycle on the appropriate lattice. Each compression is \((\cos^4\theta+\sin^4\theta)I\) with minimum squared norm 1/4, at least f(L). Previously completed factors preserve the code and phases can be adjusted continuously. The argument works on rectangular two-tori with both sides ≥3, with the directional value in [[file:geometry.org][the array theorem]].
+
+* A simultaneous zero forced by optimality
+:PROPERTIES:
+:ID: org:01a2766d-1263-73a0-83d5-541c56c9c77d
+:ADDED: [2026-12-14 Mon 14:19]
+:END:
+Use a flipped family of m≥3 representatives giving the sharp directional value f(m), with continuous coefficients \(a_j\) from +1 to −1. Suppose minimum survival is at least \((1-\epsilon) f(m)\), \(0\le\epsilon<1\). Put \(K=-4\log(1-\epsilon)\). On any odd subfamily of size r(m) whose coefficients sum to zero, the sum of their squares is at most K. Indeed
+\(\log(1+x)\le x-x^2/4\) for \(-1\le x\le1\)
+by differentiation and a limit at −1. Apply it to both products in the agreement bound. For odd m the full sum crosses zero.
+
+For even m≥4 take the second smallest of the m continuous leave-one-out sums \(S_i=\sum_{j\ne i}a_j\). This order statistic is continuous, starts positive and ends negative. At a zero choose i with that ordered value. The retained squares sum to at most K. Among the other sums \(S_j=a_i-a_j\) there is one nonpositive and one nonnegative, including ties. Thus \(|a_i|\le\max_{j\ne i}|a_j|\), bounding all squares together by 2K. In particular every optimal path has all m coefficients zero simultaneously for this family.
+
+* Even two-dimensional tori at equality
+:PROPERTIES:
+:ID: org:01a2766d-1263-73a0-83d5-541bd01c5ee8
+:ADDED: [2026-12-14 Mon 14:19]
+:END:
+At that crossing all proper nonempty moments vanish. On an input attaining the operator norm, agreement on all m representatives has probability
+\(2^{1-m}(1+\langle B\rangle)\), where \(B=\prod_j U^\dagger R_j U\).
+Survival is bounded above by this probability and below by \(2^{2-m}\), forcing \(BVx=Vx\) for the maximizing input x.
+
+Take horizontal Z rows. B acts on all horizontal edges by traceless Hermitian unitaries \(B_e\). For a plaquette check g, \(BgBg\) fixes Vx and is supported on just its two horizontal edges. No nonidentity Pauli on these edges can commute with all checks, by the two cycle conditions. Its expectation therefore equals its normalized trace. Hence the two factors \(\operatorname{Tr}(B_e Z B_e Z)/2\) multiply to one. They are equal signs, constant down each column. Star checks similarly force each \(B_e\) to preserve the X axis up to sign. Thus each \(B_e\) is a signed Pauli. Since the row coefficients vanish, at least one whole column anticommutes with Z. This concerns the conjugated observable, without classifying U itself.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2766d-1263-73a0-83d5-541abacea8e3
+:ADDED: [2026-12-14 Mon 14:19]
+:END:
+The supplied ChatGPT proof survived independent checks by Astra and Terra. The [[file:geometry.org][array proof]] records the extension, the even equality argument uses Astra's local test. The missing representative at even m is recoverable by the order statistic. The exact optimum forces simultaneous vanishing even though the original upper bound discarded one row. Open questions are [[file:../C1594/index.org][the general distance scale]] and the [[file:audit.org][priority gaps]]. Proposed placement in [[file:../C1592/comparison.org][C1592]] keeps the physical endpoint refinement and equality analysis subordinate to the general theorems.
