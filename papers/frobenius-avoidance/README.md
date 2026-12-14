@@ -1,5 +1,7 @@
 # Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25196853-blue.svg)](https://doi.org/10.5281/zenodo.25196853) · Originally published 2026-12-14 ([10.5281/zenodo.25196854](https://doi.org/10.5281/zenodo.25196854))
+
 Tavis Rudd · December 2026
 
 [Read the paper](frobenius_avoidance.pdf) · [Source](frobenius_avoidance.tex) · [Verification](verification/README.md)

@@ -198,6 +198,12 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 - *Boundary:* exact analytic order two is only a conditional remark; the mirror-field descent, the Fricke-seed family and the Heegner-point computations are not in the paper. Novelty wording lives only in the paper's claim–proof–novelty ledger.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/sym5-fano-selmer) · [DOI](https://doi.org/10.5281/zenodo.24802771).
 
+**frobenius-avoidance** — *Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations*
+
+- [Manuscript and verification](frobenius-avoidance/README.md). A divisor test determines which finite sets of Frobenius ratios can be avoided alongside any prescribed finite set of eigenvalues.
+- *Scope:* irreducible conjugate-orthogonal Weil representations of even dimension over an unramified quadratic extension of a local field of odd residue characteristic.
+- *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/frobenius-avoidance) · [DOI](https://doi.org/10.5281/zenodo.25196853).
+
 **sym5-fano-heights** — *Finite Height Contributions of Two Fano Cycles on the Fifth Power of an Elliptic Curve*
 - [Manuscript and verification](sym5-fano-heights/README.md). For the two Fano cycles of 176c2, the finite part of the real Beilinson–Bloch height matrix is `(496/45) log 11` in the second diagonal entry and zero elsewhere. A one-variable transport gives the height determinant `R` conditionally on three named geometric identifications, and an independent certified enclosure gives `|κ/(R·q₀) − 1| < 5.08·10⁻⁴⁵` for `κ = L''(Sym⁵E,3)/(2Ω)`, `q₀ = 1/(2¹³·11³)`. The saturation index is divisible by 180; the Tamagawa factor at 11 is 1620/1331.
 - *Scope:* draft v0.2; the archimedean values are conditional on stated geometric identifications and exact monodromy compatibility; the agreement is numerical evidence; the dyadic volume, rationality of the ratio and exact equality are open.
