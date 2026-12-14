@@ -1,0 +1,49 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1583
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   C1578 bounded extraction. Lupini Theorem 1.1 leaves n=4 open. A single meridian normally generates the two-deletion group and dies under a character on the rank-one quotient.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275f6-5562-715b-b1ef-0d92b84255f2
+:ADDED: [2026-12-14 Mon 12:10]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 12:10]
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1583 — Four-strand deletion — compute the projective symplectic image and settle the rank-one index
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275f6-5562-715b-b1ef-0d91f50024d5
+:ADDED: [2026-12-14 Mon 12:10]
+:END:
+
+Four-strand deletion — compute the projective symplectic image and settle the rank-one index
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275f6-5562-715b-b1ef-0d9019458846
+:ADDED: [2026-12-14 Mon 12:10]
+:END:
+
+Private proof in =notes/C1583/=. Work with the full four-strand lattice before projecting.
+
+* STARTED Four-strand deletion — compute the projective symplectic image and settle the rank-one index
+:PROPERTIES:
+:ID: org:01a275f6-5562-715b-b1ef-0d8fc34ea8da
+:ADDED: [2026-12-14 Mon 12:10]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 12:11] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Resolve the open index case in [[file:../C1578/audit.org][Lupini’s theorem discussion]]. Check the free group quotient for all k and isolate any remaining radical contribution. Link [[file:../C1584/index.org][higher rank]].
