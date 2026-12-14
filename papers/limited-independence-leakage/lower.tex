@@ -62,7 +62,10 @@ the product expectation difference is real and equals
  =\frac{p}{D}\sum_{r=0}^{D-1}\left(f(n)-\sum_{j=0}^{m-1}a_{rj}f(x_{rj})\right).
 \end{equation}
 
-Each parenthesis is $\prod_j(n-x_{rj})$ times the divided difference
+The mass at $n$ alone cannot give the bound, since the compensating
+masses might cancel its contribution. We show that the errors in
+\eqref{eq:lower-product-error} have a common sign and a uniform lower
+bound in magnitude. Each parenthesis is $\prod_j(n-x_{rj})$ times the divided difference
 of $f$ at the $m$ grid nodes and $n$. This divided difference equals
 $1/m!$ times the expected $m$th derivative at a uniform convex
 combination of the $m+1$ nodes. To obtain the formula, integrate the
