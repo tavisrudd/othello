@@ -1,4 +1,4 @@
-#+title: Proposed charter · Sharp product bounds under limited independence and leakage in quantum codes
+#+title: Approved charter · Sharp product bounds under limited independence and leakage in quantum codes
 #+date: 2026-12-14
 
 * Recommendation
@@ -6,11 +6,11 @@
 :ID: org:01a27655-5222-741f-a467-182eea14fa62
 :ADDED: [2026-12-14 Mon 13:53]
 :END:
-One new paper, separate from =ame_lu=. Proposed alias
+One new paper, separate from =ame_lu=. Alias
 =limited-independence-leakage=. Tavis Rudd, 14 December 2026.
 Research baseline fe35045fb with the supplemental source check in
-[[file:classical-audit.org][P2]]. No manuscript or baseline PDF yet. Tavis agreed to prioritize the
-review. The title, audience and combined scope below await his decision.
+[[file:classical-audit.org][P2]]. No baseline PDF. Tavis authorized the
+combined scope and DOI preparation on 14 December after the recommendation to proceed with C1590. Local release only.
 
 * Mathematical identity
 :PROPERTIES:
@@ -147,7 +147,7 @@ to carry both audiences.
 :ID: org:01a27655-5222-741f-a467-1828d811e9d4
 :ADDED: [2026-12-14 Mon 13:53]
 :END:
-The first three checks refer to Recommendation, Mathematical identity and Readers above. The placement check refers to Placement. Full calibration, approval and all draft checks remain pending.
+The first three checks refer to Recommendation, Mathematical identity and Readers above. The placement check refers to Placement. Passage calibration above is provisional as marked. Author approval recorded above. Use thm:product and thm:threshold.
 
 - [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
   Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
@@ -157,12 +157,12 @@ The first three checks refer to Recommendation, Mathematical identity and Reader
 - [X] Locate the principal theorem by stable label. State the mechanism, hardest
   inference, four to six causal steps, example, memorable consequence, hypotheses,
   exclusions, open cases and the evidence for each claim.
-- [ ] Calibrate against three to five representative works. Record actual passages
+- [X] Calibrate against three to five representative works. Record actual passages
   and the writing choice each informs. Label incomplete checks provisional.
   Keep priority evidence in the owning ledger.
 - [X] Assign results to the opening, proof, supporting sections and verification
   material. Name distractions, proposed cuts, protected passages and dependencies.
-- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
   scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
 
 ** Review and revision

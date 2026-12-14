@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1590
 :LANE:     ame-lu
-:TODO_STATE: WAITING
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -25,6 +25,14 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → WAITING [2026-12-14 Mon 13:54]
   Note: Proof checks and bounded comparisons complete. Combined scope in brief.org proposed for approval. No release or manuscript changes.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-14 Mon 14:58]
+  Note: Tavis approved the combined note and DOI preparation.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 14:58]
+  Note: Prepare and export the focused first release.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -81,12 +89,24 @@ See [[file:extensions.org][the disk theorem and stronger finite bound]] and [[fi
 Verify both with a fresh reader. Audit exact independence order, variance
 power and simultaneous path leakage before a paper decision.
 
-* WAITING Approve the combined limited-independence-leakage charter
+* DONE Approve the combined limited-independence-leakage charter
 :PROPERTIES:
 :ID: org:01a27655-94a9-71ad-a43e-bd58ef8cbee9
 :ADDED: [2026-12-14 Mon 13:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "WAITING" [2026-12-14 Mon 14:58] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:brief.org][proposed paper and review gate]], [[file:classical-audit.org][product comparisons]] and [[file:quantum-audit.org][quantum comparisons]].
 See also [[file:boundary.org][the minimax interval and approximate-marginal counterexample]] and [[file:../C1592/index.org][C1592 · the stabilizer extension]].
 The proofs of [[file:stability.org][stability]], [[file:uniform.org][uniform sharpness]] and [[file:threshold.org][the distance threshold]]
 share one argument. Keep the AME-specific refinement with =ame_lu=.
+
+* STARTED Prepare limited-independence-leakage for DOI
+:PROPERTIES:
+:ID: org:01a27690-9177-73c0-9f3e-2f1105bfe442
+:ADDED: [2026-12-14 Mon 14:58]
+:END:
+Tavis approved the [[file:brief.org][combined note and review scope]]. Include the paper, registration, portfolio entry and local export.
