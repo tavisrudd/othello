@@ -1,0 +1,129 @@
+#+title: C1554 · Exclude Arthur strings before attaching Galois representations
+#+date: 2026-12-13
+
+* The order of the argument
+:PROPERTIES:
+:ID: org:01a2724f-9f67-751c-95fe-15104f11b988
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+This replaces the first reduction in [[file:reconstruction.org][packet reconstruction]].
+Terra suggested testing the weak transfer directly. It works
+for the two fixed fibres and needs only one place per contributor.
+Keep the [[file:integral.org][integral comparison]] as a separate question.
+
+Suppose an automorphic contributor to the localized tower
+has the same residual spherical Hecke polynomials as the target
+outside a finite set at completely split rational primes. Use
+the normalization in which those polynomials are characteristic
+polynomials of the target residual Galois representation. Suppose
+there are infinitely many such primes p with
+
+- $p=1\pmod\ell$, and
+- distinct residual roots at a place above p.
+
+Then its elliptic Arthur parameter is generic. Indeed apply
+Chen–Zou Theorem 2.1 first. Outside its finite exceptional set
+the split parameter is given by (2.4). A factor with Arthur
+dimension at least two gives adjacent roots $a,pa$ in the full
+multiset, counting positions, possibly in reverse order. Passing
+to arithmetic normalization multiplies all roots by one scalar
+or inverts them all and rescales. The ratio test survives.
+The monic Hecke polynomial is integral with unit constant
+term by localization at the target system. Every root is an
+integral unit, irrespective of whether the separate blocks
+have integral models. Hence these positions coincide after
+reduction, a contradiction. This argument needs no purity,
+regularity or Galois realization for a non-generic contributor.
+
+* Test elements
+:PROPERTIES:
+:ID: org:01a2724f-9f67-751c-95fe-150fb7f86d10
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+1. Even rank. Over F the elliptic image contains SL₂ at 29
+   for 176c2 and at 89 for [[file:../C1555/field.org][the second fibre]]. Lift
+   $\mathrm{diag}(g,g^{-1})$ with g a generator of the residue
+   prime field's multiplicative group. Its determinant is one.
+   The six exponents $5,3,1,-1,-3,-5$ are pairwise distinct
+   modulo both 28 and 88. Tate twist, dual and the target
+   normalization preserve distinctness.
+2. Odd rank. Use the wild inertia element from
+   [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::52][sym5-fano-selmer §6b]] or the [[file:../C1555/field.org][two-dimensional trace test]].
+   Its six distinct nontrivial wild characters and the trivial
+   line give seven distinct values. The tame twist is trivial
+   here. Cyclotomic value is one since the residue characteristic
+   differs from the coefficient prime. This uses local compatibility
+   for the already constructed target, never for the contributor.
+
+In each case take a finite normal extension of Q containing F,
+the target residual field's normal closure and the cyclotomic
+field of order ℓ. Chebotarev for the image of the chosen element
+of $G_F$ gives infinitely many rational primes split completely
+in F. Select a prime above each realizing that element itself.
+This suffices even if the other primes give different spectra.
+No simultaneous or uniform choice across contributors is needed.
+
+Now apply Chen–Zou Theorem 2.6. With the cohomological infinity
+type and generic packets, import regular algebraic block
+realizations with the twists in reconstruction.org. Equality
+at the split places gives equality of residual semisimplifications
+by the same normal-closure argument for every conjugacy class
+in the joint finite image over F. Thus rank six is simple and
+rank seven is simple or 6+1. The later local and multiplicity
+arguments still need their stated classification inputs.
+
+* Auxiliary globalization
+:PROPERTIES:
+:ID: org:01a2724f-9f67-751c-95fe-150ecd6f5428
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+Sol checked Peng 5.1.5 against the construction. For the
+conditional application of 5.1.8, Definition 5.1.6 tests only
+the even representation. For a proof using the reconstructed
+comparison one must also check the auxiliary construction.
+Keep the following distinctions.
+
+- Prescribe the compact inductions at the avoiding place and
+  the two inert auxiliary places, with the local Fourier–Jacobi
+  functionals. At infinity use signature (3,3) and lowest
+  determinant exponents (4,−3) versus (3,−3). This uses the
+  local theta and packet inputs in Peng. The multiplicative
+  place for the sign adjustment is 11 or 29 respectively.
+- The split spherical condition at the coefficient prime is
+  extra. Proposition 5.1.5(b) cannot be applied to it literally.
+  Use [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::148][the finite-sum separation argument]].
+  The evaluations span both duals separately, by weak approximation
+  and lattice summability. Multiplication is equivariant, so a
+  surviving tensor keeps the types. The supercuspidal factor
+  kills proper constant terms. Projection to a cuspidal summand
+  preserves hyperspecial invariance. This needs the local spherical
+  oscillator vector and the field-specific splitting character.
+- Before Peng 5.1.4 explicitly use the reverse lift
+  $\sigma_0=\theta_{V_6,W_6}(\overline{\pi_0})$ as in the proof
+  of 5.1.8. Expand a period vector as a finite sum of lifts in
+  the smooth algebraic model, or use continuity on its dense span.
+  Some term has nonzero period. Seesaw then applies to that term.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2724f-9f67-751c-95fe-150df3c0330d
+:ADDED: [2026-12-13 Sun 19:09]
+:END:
+
+The possible circle in proving genericity is removed by the
+adjacent-root test. Even the stronger cohomological genericity
+criterion is unnecessary for this one step. It is still required
+for concentration. No conclusion here about integral packet
+comparison, deformation levels, singular quotients or reciprocity.
+For the second field the impossible auxiliary congruence in
+Peng's proof must be disclosed with the proposed replacement.
+
+Partial primary reads, cached PDF hashes. [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]]
+e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5,
+extract 388–466 and 548–590. [[https://arxiv.org/abs/2509.18615v1][Peng v1]]
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664,
+1003–1045, 3907–3919, 3964–3988, 4037–4081, 4127–4176,
+4310–4321. Directed agent checks are internal.

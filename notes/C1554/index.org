@@ -56,3 +56,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:containment.org][Independent containment via Igusa stacks II, Theorem 5.5.10]].
 
 [[file:integral.org][Small images, integral matrix action and remaining hypotheses]].
+
+[[file:split-test.org][Genericity before Galois realization and the auxiliary period]].
