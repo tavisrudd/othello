@@ -1,0 +1,101 @@
+#+title: strand-deletion-images · assembled draft and review disposition
+#+date: 2026-12-14
+
+* Delivery
+:PROPERTIES:
+:ID: org:01a27639-be54-7093-9073-b27b43820437
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+- [[file:../../papers/strand-deletion-images/strand_deletion_images.pdf][Fourteen-page draft]] · [[file:../../papers/strand-deletion-images/README.md][reader route and build]] · [[file:decision.org][approved scope]] · [[file:sources.org][source checks]].
+  The proof is discrete throughout. No computation supplies a lemma.
+- 34cc9572f, PDF SHA-256
+  bb69c1e3b0e09f6630593feb15d2303356861da2255ba377df2777f72e727806.
+  The assignment was drafting and review. Submission and public release
+  are undecided. No export, public catalogue change or DOI claim.
+- C1583 is the rank-one section. C1584 covers the integral starting
+  level, higher-rank layers, index, direct test and successive quotients.
+  The broader [[file:../C1578/2026-12-14-graph.org][graph calculation]] remains private. The one-point theorem
+  and a shear commutator give the simpler starting depth 3k−1. The proof
+  only needs an integral bound. The sharp depth then follows by lifting.
+- Brendle and Margalit supply the pure image, generation and one-point
+  inputs. The text specifies the rank and uses the revised theorem for
+  the even case. Lupini's obstruction, index finiteness and sharp outer
+  exponent are credited up front and recovered from the layers.
+  Cohen, Falk and Randell supply the prior fold. See [[file:../C1578/audit.org][B1–B8]].
+  No new first-priority assertion for the successive quotients.
+
+* Review and revisions
+:PROPERTIES:
+:ID: org:01a27639-be54-7093-9073-b27ae83186fd
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+Frozen copy b95aa3321 (only trailing blank after disclosure omitted from
+Git). The seven-source and PDF hash list had SHA-256
+e2c4914ddd670c04b0177e7eabd789b1b6dbefbae7a684e90bdcb546e79c540c.
+Initial PDF 1553f496a11be24d1e277bb4f1cdbdad7eb965d055b2e36992c9e34f3c33f474.
+The fresh internal Astra [[file:manuscript-math.org][mathematical]] and [[file:manuscript-literary.org][literary]] referees received
+only the assembled paper first. They identified the common representative
+question and both ranks, recommended minor revisions, then calibrated
+against the brief. Neither is an external referee. Separate cold
+reading of the earlier proof notes did not substitute for these.
+
+Editor disposition for that revision. Preserve the theorem order,
+the common representative question, the integral starting level and
+the full lattice convention. Apply local repairs, then the consequences
+of the same entry test. No change to the hypotheses or headline.
+- M1, minor. The introduction referred small ranks indirectly to the
+  lattice section. Accepted. Point straight to the rank-one section and
+  attach the range n≥5 to the pure image citation. Checked on page one.
+- L1, minor. The example promised five characters but supplied only
+  their rank. Accepted. In §4.1 use the normalized fan tensor at depth
+  three and exhibit the five characters. Verify their common kernel
+  by dividing once more. Independence follows from the exact index.
+- L2, minor. The reference to the third row could point to the bracket
+  table. Accepted. Name k=3 and the permutation of strand labels in
+  the last part of thm:four-lifts. Checked in the final rendering.
+- L3, preference. Keep the local commutator convention for readers
+  entering at the low ranks. The explicit example now follows the
+  matrix test, while the abstract and opening retain the general claim.
+- Additional result cor:early-quotients. Sol independently derived the
+  groups. After the cold read the mathematical referee checked the
+  new proof including both square kernels and the five characters.
+  The literary reader assessed placement. This is a consequence of
+  the same two theorems. No graph or new comparison claim was added.
+- Blind choices. Specialist chose B and arithmetic reader chose A,
+  both the revised PDF 47d24a59037d5f806a720b3a21846c732b734fce04a8be78cc4e78c139cb0a1e.
+  Both valued the explicit characters and the explanation of k=4.
+  Both local wording suggestions accepted, naming n≥5 again and fan
+  tensor in the worked example. No other changes to their proof text.
+- Prose diagnostic 4716 to 5184 (+9.9%). Approximate alphabetic words
+  from abstract through proofs, excluding math, commands, reference
+  keys, disclosure and bibliography. Growth is the example and proof
+  of all three early quotients. Thirteen to fourteen pages.
+- Clean =make check= with TeX Live 2025 passed and matched the PDF
+  byte-for-byte. No missing references, font or box warnings. Checked
+  the opening, residue table, new proof and final page. All 24 labels
+  unique, references resolved, five cited sources, README links checked.
+  AI text in paper and README agrees with the standard version, author
+  and license preserved. No formal claims or visual companion in scope.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27639-be54-7093-9073-b2797566e5ac
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+- Settled the asymmetry in the additional deletion rule. A single
+  inside letter leaves a nonabelian class-two quotient. The next two
+  steps are abelian but detect elements of order eight. The square
+  images are respectively C4 × C2^(r−2) and C4, which determine all
+  cyclic factors together with the index. From k=4 only binary
+  characters remain. Identical indices in the two earlier steps can
+  conceal different groups.
+- Settled the small-rank discrepancy. The projective image detects
+  infinite index but still leaves a finite lift problem. On the final
+  row a cubic coefficient determines a horizontal residue, so the
+  lifts cannot be read from a fixed kernel lattice alone.
+- The odd direction in the second layer needs a fourth required
+  letter. Three letters instead leave an explicit equation modulo
+  four. No further unexplained case in the stated classification.
+  The general normal-closure and code questions are outside this
+  paper, as in the brief. These deductions were sought. The original
+  incidental lead is already recorded under C1578.

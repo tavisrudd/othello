@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1584
 :LANE:     cubic-threefolds
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   C1578 bounded extraction. Lupini settles noncontainment and finite index, leaving subgroup and exact index. The graph calculation gives an exact one-edge answer and constructive inner levels.
 :CREATED_BY: gpt-6.3-astra-high
@@ -16,6 +16,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 12:13]
   Note: Use pj to recover the prior outer depth and compute the leading space and exact inverse image from commutators.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 13:23]
+  Note: Drafted and reviewed strand-deletion-images with all sharp levels, entry tests and successive quotients. Local draft 34cc9572f. Publication undecided.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -39,13 +43,16 @@ Classify pure braid meridian graphs and sharp congruence levels after strand del
 
 Private proof and priority check in =notes/C1584/=. Start with the [[file:../C1578/2026-12-14-graph.org][graph calculation]] and [[file:../C1578/parabolic.org][even-strand reduction]].
 
-* STARTED Classify pure braid meridian graphs and sharp congruence levels after strand deletion
+* DONE Classify pure braid meridian graphs and sharp congruence levels after strand deletion
 :PROPERTIES:
 :ID: org:01a275f6-55f4-774d-8979-06fc449c93f0
 :ADDED: [2026-12-14 Mon 12:10]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "TODO" [2026-12-14 Mon 12:14] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 13:23] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -57,3 +64,5 @@ Determine the exact image for two deletions and the least contained principal le
 [[file:span.org][General normal closures]] · [[file:verification.org][later source comparison]] · [[file:carry.org][Lee and the binary code formula]].
 
 [[file:opening.org][Opening of strand-deletion-images]] · [[file:decision.org][Approved brief and review gates]] · [[file:cold-referee.org][cold report]] · [[file:replay.org][finite replay]].
+
+[[file:../C1584/manuscript.org][Assembled strand-deletion-images and review disposition]] · [[file:../C1584/sources.org][proof citations]].

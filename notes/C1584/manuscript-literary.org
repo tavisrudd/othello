@@ -1,0 +1,116 @@
+#+TITLE: Literary referee report on Symplectic Images of Strand-Deletion Subgroups of Braid Groups
+* Cold inference recorded from pp. 1–2 before the close reading
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d43e51bfdad
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+A matrix has a pure braid representative passing each single deletion test. When can the same braid pass all of them? A braid or mapping class group reader who knows the integral Burau action and congruence subgroups will expect an exact subgroup description, sharp principal levels and indices in the correct ambient lattice. For n at least five, at most three residual bits per entry suffice after factoring off the forced power of two. I expect the proof to turn deleting punctures into required letters in words, then use endpoints and reversal to see obstructions to lifting and explain the extra parity condition at three required letters. The answer on four strands instead involves a projective free group and restrictions on integral lifts. The clean memory aid is one coset in 32 for the fifth deletion even though the least principal level stays 64. I want to know why there are five characters and why the fourth-to-fifth step is exceptional. Essential limits include pure braids, separate tests on the original braid, the full even lattice, k at least two for Theorem 1.1, and the distinction between an enclosing level and a contained one.
+
+* Source and coverage
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d42e6e849bd
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+Fresh Astra literary read, frozen manifest SHA-256 e2c4914ddd670c04b0177e7eabd789b1b6dbefbae7a684e90bdcb546e79c540c. All eight checksums match. I read the entire rendered PDF (13 pages), including the tables, the short argument for Corollary 1.2, the reversals, triangle and lift calculations and the ending. I checked selected source passages in strand_deletion_images.tex, layers.tex, recognition.tex and rank-one.tex. No brief, comparison papers or previous feedback informed the cold assessment. I assume mathematical correctness provisionally. I did not conduct a priority audit or verify cited results independently.
+
+* Summary and contribution
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d41be03f013
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+The problem is that different lifts may witness different deletion conditions. The paper determines the actual image of the intersection. Starting with an integral containment, it calculates successive binary layers and locates both optimal congruence bounds and the index. The part that goes beyond counting is the recovery of membership from a few entries' worth of precision across the matrix, including coupled bits that a table of dimensions would lose. In low rank the projective word retains information about its allowed integral lift.
+
+* Significance and scope
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d40c3690547
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+The specific gain over the results attributed to Brendle and Margalit and Lupini is visible on pp. 1–2. Even knowledge of both optimal levels would not tell a reader which of the 32 cosets survives. The free quotient in four strands gives an obstruction, and the final lift computation answers a question that quotient alone cannot answer. The paper earns both parts of its title. The conclusions concern the integral specialization at −1 and these deletion subgroups. I see no suggestion of a result for arbitrary specializations.
+
+* Correctness as presented
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3f951fd7fc
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+No apparent contradiction requiring mathematical referral. I could follow the separate roles of the full lattice, the finite starting containment in Lemma 2.1 and the matching argument in Theorem 4.1. Retain those explanations. Without the starting containment a reader could reasonably wonder whether successive correction computes only a closure. The distinction between a projective image, a free section and its admissible translations is equally essential in §5.
+
+* Exposition and organization
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3e497f5d71
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+The most effective shift of viewpoint occurs in §3.2. A condition on a whole word becomes a constraint on the two ends of a monomial. The real surprise is on pp. 6–7. Each edge is counted twice and disappears at the first precision, yet the count of three survives one digit later. The fourth vertex explains why three letters need separate treatment. Theorem 4.1 then gives a reason to revisit that same calculation. A second fine moment is the agreement of the two columns on p. 12, where cubic words recover a translation residue. These are mathematical explanations worth protecting.
+
+Scores on the supplied scale (7 good specialist writing, 9 exceptional, 10 rare benchmark).
+- Structure 8. The layer table on p. 4 sets up the proof, and the table on p. 8 earns its recurrence by running the argument backwards for recognition.
+- Spine 8. The question about a common representative works throughout. The numerical example ends a little early.
+- Clarity 8. Endpoints and reversal are concrete. Identifying which table supplies a kernel on p. 13 takes a backward search.
+- Elegance 9. The triangle and the two computations of a cubic residue explain exceptional cases economically.
+- Precision of expression 8. Especially good on the full even lattice. A local reference on p. 13 is ambiguous.
+- Surprise and delight 9. The same level and 32 cosets, followed by a parity obstruction surviving one extra digit, give clear reasons to read on.
+- Rhythm 7. Theorem 1.1 breaks after the inclusions and the index appears before the geometric motivation on p. 2. The short subsections and the four cases in §5.2 restore direction.
+- Economy 8. The hardest proofs are dense but rarely repetitive. The explicit commutator convention appears twice.
+
+* Major comments
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3d4bad2d2c
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+No structural revision needed. Keep the manuscript in this order. The presentation of three and four strands as a second argument is justified by the change of mathematical object.
+
+* Minor comments in priority order
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3ca99797a3
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+1. Minor, high value. Pages 1–2 and 9, after the proof of Corollary 1.2. The opening promises five independent characters. At present the reader sees the rank and must extract the characters unaided. Consider replacing the early repetition of the exponents 34 and 39 with a return to the example after recognition. For author verification, with the k=4 normalization on five strands the natural candidates are the parities of B12, B13 and of B11/4, B22/4, B33/4. The remaining inside pair is fixed modulo two by parity, and the sum condition then supplies the required divisibility for the next test. The product correction is divisible by eight. The risk is a change of normalization between k=4 and k=5. State explicitly which tensor is used. This is an optional illustration of the existing tests.
+2. Minor, local ambiguity. Page 13, rank-one.tex lines 307–309. “By permuting the third row” first sent me to the third bracket in the table immediately above. Identify the k=3 case of Theorem 5.2 and the permutation of strand labels. No mathematical risk.
+3. Optional economy. Page 10, proof of Theorem 5.1. The commutator convention was fixed on p. 4. Keep the second occurrence only if §5 is intended for separate consultation. Cutting it saves little and may inconvenience that reader.
+
+* Opening architecture
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3b0cc9bae7
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+Keep the definition and the moving-point and Brunnian extremes. In a single motivating paragraph put the question about common representatives beside the five-strand example. Let the lattice convention lead straight into the theorem. Keep the endpoint explanation and its payoff in the quotient, and reserve the explicit five characters for the point at which a reader knows the coordinates. No additional list of results is needed.
+
+* Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3a3e9c0591
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+Accept with minor editorial changes, subject to mathematical review. The common-representative question, the two exceptional mechanisms and the exact tests make this an effective specialist paper. The one local reference merits clarification. I would welcome the return to the opening example, and see no reason to delay publication for a larger rewrite.
+
+* Calibration after the cold report
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d3964613d95
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+Reviewed the approved brief and drafting record in decision.org, the three passage comparisons in calibration.org, and the full style guide. The comparisons below rely on the recorded exemplar passages. I have not rechecked those PDFs. The cold recommendation and scores stand.
+
+** Audience and alignment
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d38d2bfdffd
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+The title identifies the braid subgroups and the image problem immediately. The opening recovered the intended readership, both bounds, the exact test, the two parity mechanisms, the five-strand threshold and the separate role of low rank. The index takes visual precedence over recognition in Theorem 1.1, but the abstract, the common-representative question and the pointer to Theorem 4.1 keep the exact test in view. The proof order earns that choice. No change of title or theorem order is warranted.
+
+- Brendle–Margalit §5. The displayed intersection and the two endpoints follow the recorded example. Name “point-pushing” once beside the moving-point description on p. 1 if desired. Specialists can recognize the standard subgroup immediately and arithmetic readers can still use the gloss.
+- Lupini §1 and §4. The comparison on p. 2 credits all three stated conclusions. The explicit common denominator for the indices and the explanation of what the quotient loses serve the intended reader. Keep the numerical exponents somewhere if the character example replaces their current occurrence. In §3.2 one could name the Magnus expansion at the existing attribution for readers searching for it.
+- Cohen–Falk–Randell §3. The outer-generator fold, the fixed free basis and the projective theorem before the full lifts follow the recorded choices. Retain the four-strand section in the same paper.
+
+** Explanatory needs
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d37580a2ecc
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+The integral starting level, the full lattice and the convention for the free section are essential to the mathematical claims. The separate tests on the original braid and the distinction between lifting a class and counting its layer are essential to the intended reading. The puncture and meridian explanation and the example of the transvection invisible on the smaller lattice help arithmetic readers without slowing down specialists. Standard group notation, normal closures and the use of transvections require no tutorial. I find no significant redundant defense. A longer digression on the ambient group or graph language beyond the edge calculation would dilute the explanation.
+
+** Proposed earlier transitions
+:PROPERTIES:
+:ID: org:01a27639-be6e-7137-89eb-8d365ce6fe8e
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+I have seen the description of this additional result, not a manuscript statement or proof. Subject to verification and scope approval, I favor a single short corollary at the end of §4 after the proof of Corollary 1.2. A geometric group theorist who has just learned that the successive quotients are elementary abelian for k at least four will naturally ask where that behavior begins. Noncommutativity, then abelian quotients still admitting order eight, then elementary abelian quotients give an answer the indices cannot carry. This also gives the special low values of s in the entry test a memorable group-theoretic consequence.
+
+Keep Corollary 1.2 as the clean statement in the introduction. At most add one qualitative sentence there about the earlier steps. In §4 use one statement or short table with the source k and n at least five explicit. Preserve the distinction between describing a nilpotency class and determining an isomorphism type. Let the proof show which term in multiplication or powering obstructs the next deletion in each case. Avoid a second derivation of the entry tests. If space is tight, prioritize this consequence over the optional list of five characters. The managing editor should verify the exact ranges, witnesses and factor counts against the index differences before inclusion and recheck §5's opening after reflow. The proposed addition has no bearing on the editorial acceptability of the frozen version.

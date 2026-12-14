@@ -8,13 +8,13 @@
 :ADDED: [2026-12-13 Sun 18:04]
 :END:
 
-While quota is limited, finish the approved manuscript first, then verify the strongest extensions before drafting more.
+While quota is limited, verify the strongest extensions before drafting more.
+The publication decision for [[file:../C1584/manuscript.org][strand-deletion-images]] stays with Tavis.
 
-1. [[file:../C1584/index.org][C1584 · matrix recognition and exact indices]] + [[file:../C1583/index.org][C1583 · four strands]] — draft [[file:../C1584/decision.org][strand-deletion-images]] and cold-read the assembled proof.
-2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
-3. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.
-4. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
-5. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
+1. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
+2. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.
+3. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
+4. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
 
 Keep [[file:../C1579/index.org][author follow-up]] with Tavis.
 

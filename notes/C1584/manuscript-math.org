@@ -1,0 +1,273 @@
+#+TITLE: Mathematical referee report on Symplectic Images of Strand-Deletion Subgroups of Braid Groups
+
+* First reading before proof checks
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23d0484e0a2f
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+The abstract and first two introduction paragraphs ask which integral Burau matrices at −1 admit a single pure representative killed by each prescribed deletion. Theorem 1.1 states sharp upper and lower congruence bounds and the exact index inside the pure image for n≥5, k≥2. The five-strand example and Corollary 1.2 single out the surviving binary characters. The abstract and the paragraph on moving the first point suggest that meridian words constrain matrix entries via their two ends. Reversal symmetry and one parity condition explain delays in reaching full congruence layers. The last paragraph identifies the exceptional four-strand projection to a rank-two free group and a separate integral lifting problem.
+
+The intended readers appear to be braid and mapping class group specialists interested in congruence images, with an explicit membership problem for arithmetic group readers. The introduction distinguishes even n by retaining the whole stabilizer representation. It credits the pure and one-strand images to Brendle–Margalit and prior finite index and depth results to Lupini. I expect an integral proof, including passage from graded information to actual containment, and no dependence on machine certification. The claims concern images, not reconstruction of all braid representatives.
+
+* Cold report
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23cfd5bbc487
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+** Source and coverage
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23ce598d2668
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+I checked the frozen PDF and seven TeX files against manifest SHA-256
+e2c4914ddd670c04b0177e7eabd789b1b6dbefbae7a684e90bdcb546e79c540c.
+I read the complete manuscript through its TeX sources, including the references,
+and checked the PDF text for section locations, statements and cross-references.
+This is a mathematical review. I did not perform a visual production audit.
+No other review or project record informed this reading.
+
+** Summary, contribution and significance
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23cd7a165cf3
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+The interesting distinction is between separately lifting a matrix for each
+deletion and lifting it once for all of them. The paper determines exactly
+which matrices lift, with sharp principal levels and indices in higher rank.
+Theorem 4.1 adds value even after Proposition 3.1. For instance, at s=3
+the second bit of the sum over pairs is determined by the first bit at
+position 13. Dimensions alone cannot specify that relation.
+On four strands Theorems 5.1 and 5.2 identify the free quotient and the
+actual fibres. The degree-three dependence of the translations on the free
+word is a particularly useful part of the answer.
+
+These are substantial refinements of the finite-index and exclusion statements
+ascribed to Lupini. The results fit a specialist topology or group theory
+journal, particularly for readers interested in the difference between
+integral images and local obstructions. I found the literature claims measured
+against what the paper says it imports. I have no independent priority verdict.
+
+** Correctness and scope of evidence
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23cc351c5612
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+1. In Section 2 the chain pairing yields the stated block and fan signs.
+   In even degree the final plane pairs −e_n with e to +1. Primitivity of
+   R and unimodularity of L justify division in the tensor basis. The
+   transpose relation follows with a minus sign in the adjoint. In the
+   even stabilizer the displayed product translates f by bu+te and adds
+   b〈z,u〉e to z. In the commutator calculation the products of the two
+   E operators are 〈z,u〉Q_w and its negative. A complementary plane
+   exists already at n=5 and 6, including when the projection of w is zero.
+   Starting at 2 and adding 3 per commutator gives 3k−1. This is the
+   essential integral step. Once it is granted, squaring from depth ≥2
+   and finite correction suffice to recover actual containment.
+2. For s=1 the affine hyperplane spans even with a radical, since v pairs
+   oddly with v_2. The product law preserves the mixed and diagonal
+   congruences. The mixed term in h(z) is −8〈v,z〉Q_v modulo 16.
+   In the opposite-direction product the two directions pair to ±4〈v,z〉,
+   giving precisely the extra 16Q_v term with the indicated coefficient
+   modulo 32. This supplies the last outside diagonals.
+3. For s≥2 the first diagonal monomials have lengths s+1 inside and s+2
+   outside. A repeated required interior letter excludes a contribution
+   from a product of two increments. With the one-letter interior at s=2
+   the parity of the preceding count equals that of the following count,
+   giving the claimed exceptional term. The lower central projections
+   apply on each abelian quotient and the retained brackets themselves
+   pass the deletions. For s=3 the two independent leading tensors force
+   even exponents before passage to the next layer. For s≥4 the two odd
+   pairs in each auxiliary bracket give zero in the quadratic evaluation
+   modulo four. Summing the remaining upper-triangle terms counts three
+   ordered comparisons, producing the missing odd class. The rescue of
+   s=3 at depth five needs four fan letters, available at n=5.
+4. In the last two layers the inverse squares used for cancellation
+   contribute no forbidden diagonal. The inside cancellation uses s≥3,
+   and at s=2 the unwanted leading term is already zero. For the outside
+   cancellation 2s+2≥s+4 is enough, with equality allowed. If q=0 or 1,
+   the outside pair construction is vacuous. For q=0 the first full layer
+   is already s+2. Bézout uses only transvection powers and works with an
+   arbitrary positive competing level. I recover the index sums, including
+   34 and 39 on five strands. At k=2 subtracting the first-layer deficit
+   leaves D−1 inside level four.
+5. In Theorem 4.1 the quadratic evaluation for s=3 now has just one odd
+   pair, giving 2 modulo four. For final letters 1,2,3 the half sums have
+   parities 1,0,1. Subtracting matched tensors removes the coupled bits
+   exactly as required, since right multiplication by the inverse leaves
+   the leading difference unchanged modulo two. In Corollary 1.2 the
+   square correction has two additional factors of two on an outside
+   diagonal. The index difference is D−r−[s=3], giving the stated rank.
+6. In Section 5 direct multiplication gives xyz=−I. The even Euclidean
+   step cannot tie by parity, and the two strict slope regions give the
+   required free section. With z projectively equal to (xy)^{-1}, the two
+   conjugated pair brackets reduce to d and d^{-1} with the indicated
+   orientations. The Z-exponent removes the linear sign for k≥2.
+   The surviving y² has infinite order modulo L_x even at level four.
+   For n=3 the two remaining letters give precisely the indicated zero
+   exponent tests. For n=2 the stabilizer is the integral shear group.
+7. The four-strand multiplication law uses 〈j,h〉 in that order. The fourth
+   power of the chain product moves f by +2e. The element J squares to
+   U(0,4), and the second kernel has t≡−8p²≡8p modulo 16. The retraction
+   in the proof of the third kernel fixes all the Z-conjugates of Y.
+   The commutator of the two lifts in 4W gives the needed pure centre 32.
+   For the fourth kernel I obtain u,v,u+v in the three multilinear cases,
+   respectively. Since [A_v,A_b]=I in characteristic two, the linear part
+   of κ is trivial modulo 16. With j=2v its commutator has centre
+   32〈v,u〉≡32 modulo 64, and cancelling the horizontal by a square does
+   preserve that residue. The horizontal and central indices multiply to
+   8,64,256,1024 before the linear sign factor, so all four reported
+   indices follow. The level-four sign test uses the basis u,v as stated.
+
+The proof is analytic and algebraic throughout. No finite search, software
+certificate or formal verification is essential. I checked the local
+deductions above. For n≥5 I take as imports the pure image, the one-point
+containment, ordinary symplectic generation and the standard meridian
+identification. The ranks used for generation are at least four. The
+Mennicke and Brendle–Margalit statements and the historical comparisons
+to the corrigendum, Cohen–Falk–Randell and Lupini were not independently
+source-checked in this manuscript-only phase. The positive mathematical
+assessment assumes those imports in the forms stated.
+
+** Exposition and organization
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23cb979448d1
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+The five-strand comparison gives a concrete reason to continue from sharp
+levels to membership. The distinction between the full lattice and its
+degenerate sublattice is introduced before any tensor reduction. The
+separate proof of integral containment and the final horizontal cancellation
+in rank one both forestall plausible logical gaps. The tables are effective
+at keeping the exceptional values visible.
+
+** Major comments
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23cab333c0fd
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+I found no blocking or substantive mathematical issue in the deductions
+from the stated imports.
+
+** Minor comments
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23c9ee37fe3f
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+M1 (minor), introduction p. 1 immediately after the pure image assertion.
+The text directs the reader to Section 2 for both conventions and small
+cases. Section 2 in turn directs the reader to Section 5, where the small
+cases are proved. This matters when checking which ranks the cited result
+covers. Refer directly to Sections 2 and 5 respectively.
+
+** Editorial recommendation
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23c8154799f0
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+Minor revision. The sharp bounds, entry tests and integral fibres form
+a coherent contribution, with the necessary discrete and low-rank steps
+present. The only correction I request is the local navigation fix M1.
+This assessment does not independently certify attribution or priority.
+
+* Calibrated second reading
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23c7bdf4ede0
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+I compared the cold report with the approved brief and drafting record
+in decision.org, calibration.org, sources.org, the editorial checklist and
+the paper style guide. The reader, question, high-rank and rank-one
+division, mechanism and illustrative example agree. The full stabilizer
+and the effect of filling a puncture are explained where ambiguity would
+otherwise affect the argument. The five-strand consequence was checked
+independently in the cold pass. The proofs correctly distinguish the
+two parity mechanisms. The calculation with one distinguished pair
+earns its place. There is no need to add the separate graph results.
+
+I also checked the statements of Brendle–Margalit, corrected v3, Theorems
+3.3, 5.1 and 5.2, and Lupini Theorem 1.1 and the meridian passage of §2
+against the cached texts. Both PDF hashes agree with sources.org (dba0aea4
+and 7f043f4f prefixes). The domains, even stabilizer, primitive-vector
+hypothesis, one-strand exponent 2g+1 in even degree and the three claims
+credited to Lupini match. The dimensions follow directly from the fan
+calculation. I relied on the source record for the other historical
+comparisons. This is a pinpoint check of imports, with no priority search.
+M1 remains a minor reference correction in the frozen copy.
+
+* Directed supplementary check after the cold read
+:PROPERTIES:
+:ID: org:01a27639-be62-73ea-89ad-23c6165ff746
+:ADDED: [2026-12-14 Mon 13:23]
+:END:
+
+I reviewed steps.tex, SHA-256
+238134ac9f0b4253081de9b65628b7b4c75364083cc4e997336fd6cf5338ba93,
+as a continuation of recognition.tex. This check concerns the proposed
+addition only.
+
+1. Five characters. In N_{5,4}, all mixed entries are even, B_{44}
+   is divisible by eight, and the inside diagonals are multiples of four.
+   The product correction to B is divisible by eight, so each residue
+   displayed is additive. Killing the first two pair residues forces the
+   third to vanish and makes Λ(B) divisible by four. Thus B/2 is integral
+   and satisfies the required even pair sum. The three remaining residues
+   impose exactly the missing diagonal conditions. The converse follows
+   by doubling the normalized tensor for N_{5,5}. Index 32 proves the
+   characters independent.
+2. For A_1, each eighth power has depth four. The commutator squares and
+   generator commutators have alternating tensors at depth three, where
+   N_{n,2} already supplies all such tensors and contains G_4. Collection
+   bounds the binary order exponent by 3(r−1)+binom(r−1,2)=D+r−2, exactly
+   the index difference. Thus the stated relations are defining.
+3. Abelianity. The first-layer generator and the subgroup one level
+   deeper suffice in each case. In the s=1 calculation the commuting
+   tensors modulo two force depth four. Conjugating X_1 by a depth-two
+   element leaves the outside diagonal increments divisible by 32,
+   since 2(4z_i)^2 is a multiple of 32. Right multiplication by X_1^{-1}
+   affects only column one. This suffices at depth four for N_{n,3}.
+   The symmetric-tensor commutator has zero diagonal modulo two by
+   transposition, giving the other case within G_2. At s=2, depth-five
+   alternating tensors suffice for N_{n,4} since the normalized tensor
+   is divisible by four and the outside diagonals are divisible by eight.
+4. Square kernels. In N_{n,2} the leading tensor is a multiple of Q_1
+   whose square is zero. Thus the product correction is zero modulo four,
+   which proves additivity. X_1 and the depth-two mixed pairs give the
+   stated surjection. Once B_{11} is even, B is even and B/2 symmetric
+   modulo two, so the diagonal of B² is divisible by eight. The second
+   inside diagonal is already divisible by four, B_{12} is even, and all
+   required outside-block divisibilities hold. The remaining tests are
+   B_{11}=0 modulo four and B_{1j}=0 modulo four for j≥3 by the edge
+   equation. In N_{n,3} the mixed terms at the third letter are already
+   even. If the leading E_{12} is present, parity fails upon squaring.
+   Otherwise B is even, 2B² vanishes modulo eight and 2B_{13} vanishes
+   modulo four. The former outside diagonal at index 3 is divisible by
+   eight, so becoming an inside diagonal causes no obstruction. Exactly
+   Λ(B)=0 modulo four remains. An odd value on a leading lift proves
+   surjectivity.
+5. Both index differences are P+2 in binary logarithms, including r=4.
+   The abelian square images determine all cyclic factors of order at
+   least four. The remaining numbers of order-two factors are
+   P+2−3−2(r−2)=binom(r−2,2) and P+2−3=P−1. At r=4 the two groups have
+   order 256, with one and five order-two factors respectively.
+
+Disposition. Every mathematical assertion of the supplementary example
+and cor:early-quotients follows under the existing hypotheses. The
+addition exhibits the five characters and accounts for the restriction
+k≥4 in cor:one-more-deletion. No further mathematical change requested.
+
+I rechecked the revised steps.tex at
+67da07c747919520fd6952d71d43a25f4188b282e23ea6a2d054d7b5b43f90f7.
+The added exponents 34,39, the named generators for the residue map and
+the order-eight statement agree with the proof. For A_1 send one
+generator to a generator of C_8 and the others to the identity in its
+presentation. The disposition is unchanged.

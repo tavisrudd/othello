@@ -135,3 +135,5 @@
 - [2026-12-14 Mon 11:28] [[file:../C1572/index.org][C1572]] — Two genus-four tests pass. Degree 16, joint Sp₈ × Sp₈, 2-adic index 2^18 in the product of projections. See 2026-12-14-proof.org.
 - [2026-12-14 Mon 11:37] [[file:../C1576/index.org][C1576]] — The common 2-power field is the shared curve’s four-division field plus one radical absent at all its 2-power levels. See 2026-12-14-field.org.
 - [2026-12-14 Mon 12:21] [[file:../C1578/index.org][C1578]] — Lupini Theorem 1.1 pre-empts the original question. Bounded extraction complete. C1583 and C1584 own the rank-one exception and exact classification.
+- [2026-12-14 Mon 13:23] [[file:../C1583/index.org][C1583]] — Four-strand projective images and exact integral lifts proved and reviewed in strand-deletion-images, section 5. See C1584.
+- [2026-12-14 Mon 13:23] [[file:../C1584/index.org][C1584]] — Drafted and reviewed strand-deletion-images with all sharp levels, entry tests and successive quotients. Local draft 34cc9572f. Publication undecided.
