@@ -15,8 +15,12 @@ give exactly (1−(−q)^d) times that product as the coefficient
 in (q+1)R°. The distinction affects the rank-six raising
 relation. Is there a correction or a preferred version to cite?
 
-I also had two questions about the same version.
+I also had three questions about the same version.
 
+- In (5.20) on p. 83, should the first Chern class index
+  be r−j−1 in place of r−1? Lemma 5.7.4 gives dimension
+  r−j, and the Lie line accounts for one degree. This seems
+  to agree with Proposition A.2.4(2) at parameter r−j.
 - In 5.11.3(2), does “trivial” mean locally trivial? In the
   circle-circle blow-up, restricting the exceptional bundle
   to a line in the first Fermat hypersurface times a point
