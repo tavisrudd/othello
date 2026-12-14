@@ -1,0 +1,59 @@
+#+title: C1551 · A sharp ternary cover from seven rotating lines
+#+date: 2026-12-13
+
+* Statement and direct proof
+:PROPERTIES:
+:ID: org:01a271f5-61b2-72af-b606-bfcc19e763f6
+:ADDED: [2026-12-13 Sun 17:30]
+:END:
+
+The [[file:pencil.txt][seven rows]] each list the four projective points of a line
+by homogeneous ternary coordinates. Apply all five cyclic
+coordinate rotations. Each line is the closure of its first two
+points under projective sums and differences. The first orbit
+forms a five-line pencil through 11111. The other six rows come
+in pairs with common first point. Their seven-point unions
+meet seven distinct point orbits each, disjoint from the three
+noncentral orbits on the pencil and from one another. The
+noncentral points have orbit length five since a scalar with
+fifth power one over this field equals one. This accounts for
+one plus five times twenty-four points, the entire space.
+Every line shares a point and the cost is 70. By the lower
+bound and six-step lift in [[file:offsets.org][the residue analysis]], the defect
+7C−4N is exactly six for every dimension five modulo six.
+No claim of a packing by seventeen disjoint pairs.
+
+* Reproduction
+:PROPERTIES:
+:ID: org:01a271f5-61b2-72af-b606-bfcbb4036059
+:ADDED: [2026-12-13 Sun 17:30]
+:END:
+
+From notes/C1551 run each command in order.
+
+#+begin_src sh
+sha256sum -c pencil.sha256
+python3 check_pencil.py
+python3 pencil.py
+#+end_src
+
+The [[file:check_pencil.py][independent checker]] needs only Python 3 and the table.
+It verifies scalar normalization, sum closure for every distinct
+pair, distinctness of all lines, full coverage against the complete
+vector cube minus zero, and existence of a mate per line.
+The mathematical conclusion needs no solver trust. The
+[[file:pencil.py][discovery replay]] uses native Ergodis SMT 0.1.0 via the public
+release binary at ~/src/ergodis-public/target/release/ergodis
+or ERGODIS. Binary SHA-256
+4fd61fc532cf3c17d40dd2a25587ec51909f49b6626b167590279e89f661e242.
+Python 3.13.18. Deterministic, no seed. The compiler fixes
+the first line and cyclic action, enumerates legal line-pair
+supports, tries the first support in sorted order and asks
+for exact cover of the remaining fourteen orbits. It stops on
+a verified model. Timeout ten seconds per SMT call, unknown
+is an error. A different solver tie choice may yield another
+witness. Use --write only for intentional regeneration.
+No Evolve step needed since the native Boolean constraints
+suffice. Evidence is positive only. No exhaustive negative or
+timing. [[file:pencil.sha256][SHA-256 manifest]]. Bytes for pencil.py, pencil.txt
+and check_pencil.py respectively 2831, 168 and 929.
