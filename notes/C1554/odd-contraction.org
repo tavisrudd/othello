@@ -304,11 +304,12 @@ for the local conditions. No auxiliary joint quotient is used.
   5.9.2, equations (5.21)–(5.23), and Theorem 5.11.5(3).
   The relevant geometry is on the two proper models, with
   incidence evaluated on a smooth product of special strata.
-- Retain the negative Satake pair exclusion on the dual odd
-  intersection, the Galois comparison on the exact odd space,
-  the integral even computation, the deformation comparison and
-  all other standing inputs of (D). This is a directed replacement
-  argument, with no change to the released conditional statement.
+- Use the [[file:fermat-lift.org][fixed lift]] in the proposed proof. Degree-five
+  vanishing and definite odd primitive transfer apply only to
+  the alternative proof of uniqueness above. Retain the
+  comparison on the exact odd space, the integral even
+  computation and the other inputs in [[file:hypotheses.org][the scope audit]].
+  There is no change to the released conditional statement.
 
 * Mystery ledger
 :PROPERTIES:

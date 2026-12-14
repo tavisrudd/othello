@@ -1,0 +1,322 @@
+#+title: Which hypotheses does the central zero really use?
+#+date: 2026-12-14
+
+Private audit of =sym5-fano-selmer= v0.7.0, §6.5 (p. 43)
+and the proposed revision in [[file:odd-contraction.org][the single-factor argument]].
+Read this before using the shorter proof. The change in the
+rank-seven test applies only to the proposed argument.
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f6b2bdd3a4
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+Concentrate on (D). The principal remaining risks are the scope
+of the classification chain, the period construction and the
+passage from split spectral containment to the actual
+cohomology at the moving level. These are precise problems
+of matching theorems and proving intervening steps. The
+classification and cohomology results include substantial recent
+preprints. I expect the local reductions to be dischargeable.
+I would not promise an unconditional theorem from this review.
+
+Keep (P) as a conditional comparison. For this curve the class
+over \(F\) is already nonzero. Consequently *assuming* the
+fixed-prime implication in (P) is already very close to assuming
+the desired central zero. Its independent mathematical content
+must come from validating the external theorem. It provides no
+independent confirmation of the direct proof.
+
+Neither route is used to prove the seven-adic Selmer basis or
+the second derivative enclosure. The paper still needs the
+three nonvanishing twists when passing from the central zero
+over \(F\) to the rational factor. The sign and a narrow
+enclosure containing zero cannot substitute for that inference.
+
+* Scope of the external results
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f512eff052
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+The verdicts below concern applicability. A reference to a
+theorem in a preprint does not certify its proof.
+
+** Common starting point and (P)
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f48e946896
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+1. The relevant rank-six representation is the normalized
+   symmetric fifth of the modular non-CM curve, restricted by
+   solvable base change to the biquadratic field. The Steinberg
+   block at 11 remains indecomposable on restriction. The
+   normalization of the twist, the strong coefficient field
+   and cuspidality are required, independently of any statement
+   about Selmer groups. The [[file:automorphic-inputs.org][import ledger]] records the source
+   depth, including what was checked only through Peng.
+2. [[https://arxiv.org/abs/2509.18615v1][Peng v1]], 3.2.3–4, 3.9.2, Theorem B and 5.1.8.
+   The required prime is 29. The [[file:two-routes.org][admissibility table]] cannot
+   discharge comparison for the auxiliary almost-cuspidal
+   rank-seven representation or its integral uses. The proof
+   of 3.2.4 refers to a future sequel for the applicable ranks.
+   The cached [[https://yhzhumath.github.io/KSZ.pdf][Kisin–Shin–Zhu introduction]], p. 7, likewise puts
+   the cohomological consequences in future work. No verified
+   replacement covering all of Peng's uses was identified in
+   this check. Do not count an announcement, a trace formula,
+   or containment at split primes as that isomorphism. There is
+   no short, reliable discharge of this route in hand.
+
+** Classification used by (D)
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f398434b6e
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+3. Separate the three operations. Use full quasi-split
+   localization for the auxiliary representation at the chosen
+   split supercuspidal place. Use almost-everywhere weak transfer
+   to exclude nontrivial Arthur strings for contributors by
+   varying split generic primes. Only then invoke the generic
+   packet description at specified places and the real
+   multiplicity formula. [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]] 2.1 is insufficient for
+   the first or third operation by itself. Keep the Mok input
+   for the first and 2.6 with its local hypotheses for the third.
+4. Upstream, [[https://arxiv.org/abs/2410.13504v3][Atobe et al. v3]] and [[https://arxiv.org/abs/2611.26750v1][Halleck-Dubé v1]] §1.14
+   give a plausible route through the local intertwining and
+   twisted weighted fundamental lemma issues. In the latter's
+   argument the restriction on residue characteristics is
+   absorbed by the finite excluded set in global stabilization.
+   This does not prove a local identity at a fixed bad place.
+   The [[file:normalization.org][normalization audit]] records the dependency. Retain the
+   classification assertions explicitly until the chain and
+   pure-inner conventions are checked together.
+
+** The period, §6.6
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f2bc151943
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+5. Under the temporary nonvanishing assumption one must obtain
+   a nonzero definite period with the correct almost-cuspidal
+   transfer. The analytic inputs are not a theorem that this
+   period is nonzero for a preselected target. Use the local
+   compact types, theta and Bessel identities, unfolding,
+   continuation, spherical calculation, Siegel–Weil and global
+   period steps of [[file:auxiliary.org][the auxiliary audit]] and [[file:yamana.org][the doubling audit]].
+   In particular GQT §§11.5–6 concern holomorphic sections.
+   Check their range with the auxiliary \(m=8,n=6\), Witt index
+   zero and trivial auxiliary character. The actual equal-rank
+   value at \(m=6\) uses the separate convergent argument.
+   Importing a formula from one range unchanged into the other,
+   or assuming nonvanishing of the desired theta lift at the
+   outset, would leave a gap. Real conjugation conventions,
+   evaluation under continuation and the fixed hyperspecial
+   vector are proofs to check in the paper. They are credible
+   specialist questions and remain an independent risk.
+
+** Cohomology, §6.7
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f1dffa3369
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+6. [[https://arxiv.org/abs/2505.04329v2][Yang–Zhu v2]] Example 1.3 and Theorem 1.5 give the two
+   generic degree bounds. Apply at a split, hyperspecial,
+   unramified test prime \(P>2\), with both split factors generic,
+   neatness away from \(P\), and \(29>7\). Properness and the
+   coefficient sequence give integral concentration and
+   freeness. This is needed on the *whole* residual localization
+   in ranks six and seven, and by duality on the adjoint one.
+   The test prime may vary with the finite level. The distinct
+   roots and the prime-to-29 index of the extra refinement
+   are checked in §6.7. This is a good fit to the stated scope
+   of a recent theorem.
+7. [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]] 5.5.9–10 supplies only
+   local Weil *subquotient containment*. The center is connected,
+   the coefficients constant and the level can shrink away
+   from the split test place to an acceptable one. Keep the
+   local half twist and both split factors. Transporting scalar
+   conventions through the determinant datum, computing the
+   Hodge multiplicities and proving rigidity from containment
+   are arguments of §6.7, not corollaries of 5.5.10. See
+   [[file:packet-crosscheck.org][the packet checks]]. A semisimplification alone cannot give
+   the integral lattice or the ramified monodromy operator.
+8. Quantifiers in the contraction route. The rank-six comparison
+   is needed on every raised contributor. In rank seven its
+   characteristic-zero Galois conclusion is needed only on
+   the *exact* odd away character. Indeed an exact Hecke
+   functional vanishes on all other rational eigenspaces.
+   On each remaining one the argument with the order-seven
+   element must show that the part outside the trivial
+   summand has no Frobenius eigenvalue one. A list of possible
+   eigenvalues that includes one for the whole space would
+   not prove global invariance.
+
+** Local transfer and the even row, §§6.7–6.8
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2f00404480a
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+9. Make the following additional scope sentence explicit for
+   (D)(b). Require compatibility of local base change at the
+   moving inert place also for the *definite rank-six*
+   representations in the primitive contribution (5.13)
+   at the *exact* away system \(\phi_0\). The comparison
+   on the two indefinite cohomologies alone would not suffice.
+   The transfer is the given cuspidal \(\Pi_0\) by strong
+   multiplicity one. It meets LTXZZ Definition 1.1.3, including
+   the infinity type. Their Definition 3.2.3 requires agreement
+   almost everywhere, and Proposition C.3.1(2) upgrades it
+   at the specified place for standard definite spaces too.
+   Its proof imports generic classification. Together with
+   C.2.1–2 this is the relevant input to the rational span
+   bound in Lemma 6.12. This looks dischargeable with the
+   same generic packet hypotheses.
+10. For the raised indefinite rank-six contributors,
+    [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] p. 168, Lemma C.2.4, uses the actual
+    lattice \(\Lambda'\subset(\Lambda')^\vee\) with quotient
+    the residue field. Its stabilizer is special maximal.
+    For \(2r=6\) the local base change is the Langlands
+    quotient induced from two inverse characters, a
+    Steinberg pair and the two characters. Temperedness
+    forces the character parameters to have modulus one.
+    The resulting Weil–Deligne parameter has one length-two
+    block. Use [[https://arxiv.org/abs/2108.06998v1][LTXZZ deformation]] 2.3.3(1),(2) for
+    temperedness, full Frobenius-semisimplified compatibility
+    and crystallinity in the specified cases. The nilpotent
+    is essential. This avoids a change of lattice convention
+    and reading monodromy off a semisimple spectrum. If using
+    Chen–Zou for the generic global input, state that choice
+    throughout. The older appendices cite KMSW.
+11. The integral even incidence identity still needs its
+    unit-denominator proof, including the corrected spherical
+    coefficients and excess index. It cannot be taken as an
+    unqualified printed identity with those misprints. See
+    [[file:filtered-check.org][the even calculation]] and Lemma 6.12 itself. The earlier
+    equality of two deformation ranks and the assertion of
+    zero bullet torsion are both unnecessary.
+
+** Degeneration, detection and local conditions
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2ef98bd561b
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+12. Use only the proper regular models of the two factors,
+    ordinary specialization, the actual map at a paired level
+    and the integral stratum correspondences. The
+    [[file:fermat-lift.org][fixed lift]] replaces the rank-seven primitive transfer
+    requirement of the [[file:odd-contraction.org][first contraction proof]] for the
+    odd intersection. Frobenius on its middle group after
+    twist three has only the eigenvalue \(-p\). This requires
+    the explicit return of the level frame, the trace formula
+    and purity. It does not follow just from trivial action
+    on the set of labels. No cohomology vanishing in that
+    degree is claimed. The previous alternative must retain
+    transfer for *all* relevant definite odd primitive
+    contributors if it uses residual vanishing.
+13. An exact eigenfunctional kills the unwanted rational
+    eigenspaces. Its restriction to the projected lattice is
+    integral by definition of that image. Equivalently check
+    global invariance over the fraction field and descend
+    equality to the original integral functional by torsion
+    freeness of the codomain. This proves that \(h_1\) can be
+    omitted in the new estimate. There is no assumption that
+    the rational projector itself is integral. The old
+    special-level comparison and product monodromy calculation
+    are unnecessary on this route.
+14. Retain the [[file:adjoint-check.org][polarized deformation argument]], including
+    Newton–Thorne 5.2 with its enormous-image test on the
+    *fixed* rank-six system, the integral specialization and
+    crystallinity requirements at 29, and the simultaneous
+    split lift of the even annihilator. This uses the adjoint
+    Selmer theorem for a different representation. No Selmer
+    vanishing for the symmetric fifth is being used. The
+    [[file:vertical-support.org][global image construction]] requires neither flatness of
+    \(U\) nor extension of the test through a nonsaturated
+    submodule. Keep the fixed cost \(h_0\). Vanishing of the
+    [[file:even-defect.org][remaining specialization defect]] is an optional gain only.
+15. For finiteness at 29 use the [[file:open-complement.org][open comparison]] or the
+    existing rational projector. The former replaces the
+    regulator comparison by de Rham cohomology of smooth opens.
+    It still needs geometric semipurity, the crystalline
+    weight argument, passage to the finite Fontaine–Laffaille
+    condition and local duality for the final global map.
+    No closure of de Rham representations under arbitrary
+    extensions is assumed. At the moving prime retain the
+    test on the two paired lines, the fixed cost \(c\) and
+    the local conditions at every other place.
+
+* What to verify next
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2eeac8d1d78
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+1. Audit the definite period at the actual levels, beginning
+   with the real and rational normalizations of the doubling
+   calculation. A nonzero value somewhere in a tower is not
+   enough without the fixed vector and nonzero diagonal test.
+2. Match the pure-inner packet labels, split Satake twist and
+   definite rank-six local transfer in one convention. Keep
+   the special-maximal support calculation separate from
+   generic global transfer.
+3. Check the reconstruction on all raised rank-six contributors
+   and the exact rank-seven ones. Freeze the list of accepted
+   classification and cohomology sources only after that check.
+   A specialist should see the [[file:one-factor-review.org][precise local questions]] and the
+   new fixed-lift option separately from the published proof.
+
+* Evidence and limits
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2edd7058383
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+Directed checks by Sol, Terra and the parent, with two isolated
+read-only Astra xhigh checks. Neither model review was a
+referee report on the full paper or an independent proof of
+the imported classification. The [[file:one-factor-review.org][first review]] granted the
+packet, period and even matrix steps. The second tested the
+fixed-lift argument at =3011bdd6b=. It required a clarification
+in the prime-to-\(p\) quasi-isogeny category, now made using
+a semilocal basis. The review below preceded that repair.
+
+| Read | Packet manifest SHA-256 | Prompt SHA-256 | Raw report SHA-256 |
+|------+-------------------------+----------------+--------------------|
+| [[file:fermat-directed.md][fermat-directed]] | =fff79e67ab9e84ca417ee712b489c5b3c1d562d3aa25236d819c4f724eea0dcd= | =04b14c70f9532761a6a8294df884cbb0285f39c58c76054a52bb8d2f3a895804= | =a3de1eadf2ab46148418ca4a85fccce646fc3dbc4340a3ac6e0f35d7baf19c7e= |
+
+The additional source checks were partial. LTXZZ v3 Definitions
+1.1.3, 3.2.3, 3.4.2, 4.2.2, 5.3.1, the tensor construction of
+4.4.4, Theorem 5.3.4, Constructions 5.3.6, 5.6.1, 5.8.3, the
+odd Gysin and graph formulas, Appendix A.1 and Appendix C.2–3.
+Also LTXZZ deformation 2.3.3, Peng v1 3.2.4, Yang–Zhu v2
+Theorem 1.5, DHKZ II 5.5.10 and Halleck-Dubé v1 §1.14.
+The cached KSZ PDF has SHA-256
+=a4e2bc7d54d339075556b75dda02a13aaf1b76706a8496367c64e0dd4393612b=.
+A targeted search on the sequel and unitary cohomology did
+not establish the missing comparison. This is a limit of the
+audit, with no claim of nonexistence. The
+[[file:packet-crosscheck.org][packet ledger]], [[file:normalization.org][classification ledger]] and
+[[file:yamana.org][period ledger]] specify the other directed readings.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a2751c-699c-71e3-a83f-b2ec63b91adf
+:ADDED: [2026-12-14 Mon 08:12]
+:END:
+
+The search for an unintended hypothesis exposed two distinct
+uses of definite transfer. The odd primitive use is replaced by
+an integral Frobenius correction. The even exact-away use
+survives and belongs explicitly in the hypothesis list. The
+Frobenius correction relies on descent of the actual Hermitian
+form and is not a consequence of the geometric fibre type.
+The major unsettled items are the external classification chain
+and the identified internal comparisons. The review does not
+license promotion of the conditional central zero.

@@ -16,7 +16,8 @@ no claim that degree five vanishes. The point is to invert
 Use the rank-seven colour \(\circ\) of
 [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], Definitions 3.5.4, 4.2.2, 5.3.1, Theorem 5.3.4,
 Construction 5.3.6. The field of the special fibre in this
-application is \(k=\mathbf F_{p^2}\) by (PI3). The group acting
+application is \(k=\mathbf F_{p^2}\) by (PI3). We use \(p\ne29\)
+and \(29\nmid p+1\) separately. The group acting
 on the auxiliary torsor changes only the level of \(A_0\).
 After evaluation at one torsor index, arithmetic Frobenius is
 followed by translation back to that index. A geometric
@@ -36,10 +37,17 @@ rational away levels. For an auxiliary point \(t=(A_0,\lambda_0,
  \eta^{p,\circ}(v):a\mapsto a\otimes g^p v
 \]
 where the latter formula is on prime-to-\(p\) rational Tate
-modules. The tensor is the Serre construction, defined by a
-projective summand of a finite power of \(A_0\). Use the
-polarization pairing given by \(\lambda_0\) and the Hermitian
-form on \(L_g\). This gives a quasi-polarization by definiteness,
+modules. Interpret the tensor in the prime-to-\(p\) quasi-isogeny
+category. Definition 3.4.2 only gives the action in
+\(\operatorname{End}(A_0)\otimes\mathbf Z_{(p)}\).
+Choose a basis of \(L_g\otimes\mathbf Z_{(p)}\) over the
+semilocal ring \(\mathcal O_F\otimes\mathbf Z_{(p)}\), where
+this projective module of constant rank is free. Take \(A_0^7\)
+with diagonal action, and the pairing given by \(\lambda_0\)
+and the Hermitian matrix in that basis. Both this matrix and
+its inverse are integral at every place over \(p\). A basis
+change induces a prime-to-\(p\) quasi-isogeny with the same
+level identification. This gives a quasi-polarization by definiteness,
 principal at \(p\) by self-duality. Equivalently diagonalize the
 positive Hermitian form rationally and use the product
 polarization with the resulting totally positive factors.
@@ -81,6 +89,11 @@ the line generator scales the entire equation. The projective
 identification, and the incidence of a hyperplane with its
 orthogonal line in Theorem 5.3.4(1), are therefore independent
 of that generator and compatible with both descent maps.
+More explicitly, for pairing \(c\,x^{(p)t}By\) and hyperplane
+\(\ker z^t\), the right orthogonal line is spanned by
+\(B^{-1}z^{(p)}\). Containment is \(z^tB^{-1}z^{(p)}=0\).
+This respects the hyperplane assignment by functoriality of
+the de Rham map under simultaneous quasi-isogenies.
 Diagonalize the nondegenerate Hermitian form over \(k\) and
 use surjectivity of the norm to normalize its entries. On
 hyperplanes, or dually lines, the equation is the Hermitian
@@ -161,7 +174,13 @@ of the degree-five connecting map. Thus
 \[
          z_{\rm fix}=z-((\Phi-1)|_J)^{-1}((\Phi-1)z)
 \]
-is the unique fixed lift. This procedure commutes with
+is the unique fixed lift. Equivalently take
+\[
+      z_{\rm fix}=\left(\frac{\Phi+p}{1+p}\right)^{b_5}z.
+\]
+The polynomial kills \(J\) by Cayley–Hamilton on each
+returned fibre. It is one at \(1\), and \((\Phi-1)z\in J\).
+This procedure commutes with
 the away action. In particular adjoint eigenrelations hold
 exactly, even on an integral lattice. Use this lift in the
 arithmetic contraction and the global odd packet argument.
@@ -180,7 +199,7 @@ The relevant question was why a nonzero middle group should
 cost any precision. The residue class of its Frobenius spectrum
 makes the correction integral. The substantive geometric check
 is the absence of a unitary twist in the returned fibre. The
-tensor argument above addresses precisely that issue. It is a
-new argument to review separately from the earlier Astra read.
-Keep the alternative using the explicit definite transfer input
-until this descent has had independent scrutiny.
+tensor argument above addresses precisely that issue. The
+[[file:fermat-directed.md][separate directed review]] identified the coefficient category
+of Definition 3.4.2. The semilocal basis above corrects that point.
+The remaining inputs are tracked in [[file:hypotheses.org][the scope audit]].

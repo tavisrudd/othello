@@ -4,6 +4,10 @@
 Private specialist reading plan for =sym5-fano-selmer= v0.7.0,
 §§6.8.2–6. No change to the released argument. No message sent.
 
+Use the [[file:fermat-lift.org][fixed lift]] first for question 2. The earlier
+vanishing argument is an alternative. See the [[file:hypotheses.org][scope audit]]
+for the precise remaining inputs and the second directed review.
+
 * The point to test
 :PROPERTIES:
 :ID: org:01a27515-1ce8-753f-bc0b-9c3555f05c90
