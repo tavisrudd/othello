@@ -1,0 +1,295 @@
+#+title: A global integral odd coordinate from the incidence class
+#+date: 2026-12-14
+
+Private proof proposal for =sym5-fano-selmer= v0.7.0, under (D),
+revision =b92da2b90=. It uses the even row of §6.8.3 and the
+[[file:vertical-support.org][arithmetic edge and global image argument]]. It gives a shorter
+route to the bound, independent of the product model.
+
+* Claim
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160f7b543753
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+The rank-seven incidence test lifts to a global
+\(G_F\)-map \(\ell:B\to\mathcal O\). For the graph class \(b\)
+of §6.8.4 put \(b_0=(1\otimes\ell)_* b\) and
+\(d=\operatorname{res}_{I_w}b_0\in D(A)\). For every abstract
+even split Hecke operator \(T\) away from the omissions,
+\[
+          T d=0\quad\Longrightarrow\quad
+          \phi_0(T)\in\varpi^{L-a}\mathcal O .
+\]
+Consequently the exponent in §6.8.5 is at least \(m-a-h_0\),
+and after the local pairing at least \(m-a-h_0-c\). One can set
+\(h_1=0\) in the reciprocity bound. This does not claim the
+old odd projector on the whole lattice is integral.
+
+* Fix a test before varying the prime
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160e315e6f7f
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+Write \(D_0,D_1\) for the free definite circle modules.
+Use the adjoint conventions of §6.8.2. Take a test
+\(g\otimes f\in D_0^\vee\otimes D_1^\vee\) with
+\(T^*g=\phi_0(T)g\), \(T^*f=\phi_1(T)f\) in the respective
+factors and with nonzero definite period on \(\delta\). Identify
+the duals by the counting pairing. This can be done without
+increasing \(a\). Indeed the simultaneous eigenlattices are
+saturated as intersections of kernels into free modules and
+hence are direct summands over \(\mathcal O\). The original
+test lies in their tensor product by splitting both inclusions.
+Some integral pure term of an expansion has value of valuation
+at most \(a\) on \(\delta\). Take such a term and denote its
+valuation by \(a'\). This works for the fixed original omissions,
+before dropping the moving places. The operators at \(w^+\)
+in the definite calculation are among the original operators.
+
+Use the actual moving levels of §§6.7–6.8. Write
+\(\mathscr X_0,\mathscr X_1\) for the regular proper models of
+relative dimensions five and six over the strict henselian trait,
+with strata \(X_{j,\circ},X_{j,\bullet},X_{j,\dagger}\).
+Use the auxiliary torsor and trace conventions of the
+[[file:vertical-support.org][model argument]]. In particular one representative of each
+torsor orbit computes the trace, by LTXZZ Definition 3.5.8.
+Use the actual morphism \(m:\mathscr X_0\to\mathscr X_1\)
+of LTXZZ (5.21) for the fixed paired level. Its restrictions
+are \(m_\circ,m_\bullet,m_\dagger\) by (5.22), and (5.23)
+gives the generic Shimura morphism. No independent Hecke
+operator is asserted to commute with \(m\).
+
+* A lift on the odd variety
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160d630da803
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+Write \(u=p+1\). On the odd bullet put
+\[
+ K_1=I_1^\circ\operatorname{Inc}_{1,\dagger}^*
+       +u^2 T_1^{\circ\bullet}\operatorname{Inc}_{1,\bullet}^*,
+ \quad
+ \kappa_\bullet(f)=
+ \operatorname{Inc}_{1,\dagger!}(I_1^\circ f)
+   +u^2\operatorname{Inc}_{1,\bullet!}(T_1^{\bullet\circ}f)
+ \in H^6(X_{1,\bullet},\mathcal O(3)).
+\]
+These are adjoint by construction, including inverse double
+cosets. By LTXZZ Lemma 5.9.2(3), multiplied on the left by
+\(T_1^{\circ\bullet}\), \(K_1\) kills the Gysin of every
+degree-four class from the odd intersection. Both incidence
+restrictions here use the bullet. Equivalently the two terms
+on the intersection generator in the proof of that lemma give
+\(-u^2 I_1^\circ+u^2T_1^{\circ\bullet}T_1^{\bullet\circ}=0\).
+The intersection has perfect integral pairings in complementary
+degrees four and six by freeness in Lemma 5.6.2(2) and duality.
+Thus restriction of \(\kappa_\bullet(f)\) to it is zero.
+
+Localize in the adjoint odd system. The degree-five group of
+the odd intersection vanishes here. Indeed the vanishing in the
+original localization in Lemma 6.12 implies this by integral
+middle duality on the smooth proper fivefold and freeness in
+LTXZZ Lemma 5.6.2(2). For the original vanishing one can use
+LTXZZ Proposition 5.6.4(2) directly with the transfer inputs of
+(D). A surviving rational constituent in degree five is primitive
+since the circle has zero degree seven by Lemma 5.6.2(1).
+Its definite completion has normalized base-change roots
+\(-p,-p^{-1}\). Apply the split residual comparison and
+moving-place normalization of =06b-packets.tex= to this definite
+contributor, with the same weak transfer and local compatibility.
+Genericity follows by the same split test excluding Arthur strings.
+After twisting by three the pair contradicts the target residual
+spectrum, whose only prime-field root is one and \(p\ne-1\bmod29\).
+Freeness gives integral vanishing. This isolates the role of the
+negative-pair test without using a rank-zero theorem.
+
+Ordinary Mayer–Vietoris and proper base change now lift
+\((0,\kappa_\bullet(f))\) uniquely to
+\(\kappa(f)\in H^6(\mathscr X_1,\mathcal O(3))_{\mathfrak m_1^*}\).
+Take limits in the exact finite-level sequences before using
+the integral vanishing. No choice of a splitting is involved.
+The vertex test is in this localization and satisfies the
+adjoint eigenrelations by the equivariance of incidence.
+Uniqueness gives the same relations on the lift.
+
+* Why this local construction gives a global map
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160cca8b20cd
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+Pair the geometric generic restriction of \(\kappa(f)\) with
+\(B\) by cup product and trace. This gives an integral functional
+\(\ell\) with \(\ell T=\phi_1(T)\ell\). It is inertia invariant
+by arithmetic extension. It is also Frobenius invariant.
+Indeed LTXZZ Constructions 5.3.6 and 5.4.6 give trivial action
+on the two definite sets after the torsor convention. The
+residue field of the reflex completion is \(\mathbf F_{p^2}\)
+by (PI3). The incidence maps of Construction 5.8.3 with their
+indicated Tate twists and the two level correspondences are
+defined over this field. The vertex data, hence their unique
+lift, are fixed. The trace pairing uses total twist six.
+
+Use the fixed-character statement of the packet comparison
+on the actual rank-seven level. Let \(e_1\) be the rational
+idempotent for the exact away character in the semisimple
+joint image on \(B_K\) and the character, and put
+\(B'=e_1 B\subset B_K\), where \(K=\operatorname{Frac}\mathcal O\).
+This is a free stable lattice in the exact character space. It
+need not be contained in \(B\). The map \(v:B\to B'\) is onto.
+Since \(\ell_K=\ell_K e_1\), the formula
+\(\ell'(e_1 b')=\ell(b')\) for \(b'\in B\) is well-defined
+and integral. It is invariant under local Galois at \(w\).
+The packet comparison gives the global idempotent
+\(e=7^{-1}\sum_{j=0}^6 h^j\) on \(B'\). Its image is trivial.
+On its complement the Frobenius roots reduce outside
+\(\mathbf F_{29}\), so \(\Phi-1\) is invertible. Consequently
+\(\ell'=\ell'e\), proving \(\ell=\ell'ev\) globally equivariant.
+The original odd denominator arose from mapping the image back
+inside \(B\). The scalar is already integral on the image.
+
+For a direct check retaining the old local unramifiedness input,
+one can even dispense with Frobenius invariance of the lift.
+Use the global functional \(\ell'ev\). The class
+\(D(1\otimes v)y\) is Frobenius fixed. The odd lattice \(B'\)
+is unramified at \(w\) by the old level comparison, and the even
+roots after the tame twist reduce in \(\mathbf F_{29}\).
+Thus there are no fixed vectors on
+\(D(A)\otimes (1-e)B'\), including on torsion. Consequently
+\(D(1\otimes\ell)y=D(1\otimes\ell'ev)y\) integrally.
+This latter version needs only the local inertia invariance of
+the lift and proves the same bound.
+
+The stronger formulation need not assume unramifiedness of all
+of \(B\). The proof of the odd average in =06b-packets.tex=
+gives spectral containment on the complementary block for
+every \(g\in G_F\), by testing \(gh^j\). Use it on a Frobenius
+lift at \(w\). The prescribed \(R\) is unramified there.
+Only the exclusion of \(1\) on this complementary block is
+needed at this step.
+
+* Contract on the arithmetic generic fibre
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160b9c2c2259
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+Use \(b\) defined by the arithmetic Hochschild–Serre edge.
+Over the maximal unramified field take the absolute class of
+the graph on the smooth generic product. Contract against the
+arithmetic restriction \(\kappa_\eta\) by
+\[
+  z\longmapsto
+  \operatorname{pr}_{0!}(z\cup\operatorname{pr}_1^*\kappa_\eta).
+\]
+The odd relative dimension is six, so degree twelve and twist
+six go to degree six and twist three. By adjunction the odd
+projector on the graph can be omitted in this operation because
+\(\kappa_\eta\) is already in the adjoint localization. The
+even localization passes through the operation. Apply the graph
+projection formula to the ordinary arithmetic class. The result
+is the even localization of \(m_\eta^*\kappa_\eta\).
+
+On the other hand the doubly localized graph lies in filtration
+one by concentration. Cup product and trace respect the
+Hochschild–Serre filtration. Over this field filtration two
+vanishes by \(\operatorname{cd}_{29} I_w=1\). Consequently the
+same operation on its edge is just contraction by the geometric
+functional \(\ell\). No filtration-one part of the odd lift can
+contribute. This identifies \(d\) with the arithmetic generic
+restriction of the even localization of \(m^*\kappa\), up to
+the harmless common edge sign. Its two vertex values are
+\((0,m_\bullet^*\kappa_\bullet(f))\), with the even localization
+understood. This argument uses adjunction before removing the
+odd projector. It would be unsafe to discard the geometric
+part of the unlocalized graph in an edge calculation.
+
+* The even calculation
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-160a192419a5
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+On the even vertices of degree six and twist three use the test
+\[
+ J_g(z_\circ,z_\bullet)=
+ \langle I_0^\circ\operatorname{inc}_{0,\circ}^*z_\circ
+       +uT_0^{\circ\bullet}\operatorname{inc}_{0,\bullet}^*z_\bullet,
+         g\rangle .
+\]
+Use the circle and bullet incidence restrictions of §6.8.3,
+the first and last entries of its three-row computation. For
+\(T d=0\) the even translate of the extension is vertical. Its
+support group in degree six is generated by the two vertex
+degree-four groups. Indeed the next term in closed-support
+Mayer–Vietoris is degree three on \(X_{0,\dagger}\), zero by
+LTXZZ Lemma 5.6.2(1) with \(N=6\) and \(p+1\) a unit. Thus
+its vertex values belong to
+\(-\partial_{0!}\partial_0 V_0^4(2)\) by the principal-divisor
+calculation in [[file:vertical-support.org][the vertical proof]].
+The even row in §6.8.3 kills this image modulo \(\varpi^L\).
+That calculation only uses the exact even eigenrelation on the
+test, linearity and integrality, so it applies to \(g\) itself.
+This is where the even matrix and its unit denominator are
+still needed.
+
+It remains to evaluate the test. By the adjunction of incidence
+and the projection formula on the smooth bullet graph the value
+before applying \(T\) is
+\[
+ u\int^T_{X_{0,\bullet}}
+ \operatorname{inc}_{0,\bullet!}(T_0^{\bullet\circ}g)
+      \cup m_\bullet^*\!
+ \left(\operatorname{Inc}_{1,\dagger!}(I_1^\circ f)
+       +u^2\operatorname{Inc}_{1,\bullet!}
+                     (T_1^{\bullet\circ}f)\right).
+\]
+Here the superscript on the integral denotes the torsor trace.
+This is exactly \(u\) times LTXZZ Theorem 5.11.5(3), p. 102,
+on \(g\otimes f\). The result is
+\[
+ u\,\phi_0(I_0^\circ)\phi_1(T_1^\circ)
+                     \langle\delta,g\otimes f\rangle.
+\]
+The two spherical factors are units by the original root tests
+of Lemma 6.12. Its valuation is \(a'\le a\). Applying \(T\)
+multiplies it by \(\phi_0(T)\) since \(g\) is an adjoint
+eigenvector. This proves the claim.
+
+* Closing the estimate
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-1609752c81c0
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+In particular \(d\ne0\), so the raised even module is nonzero.
+Retain the two-line calculation of §6.8.5 with only \(A\).
+Now \(d\in D(A)^{\Phi=1}=U/xU\) in the chosen tame basis.
+The unit and root exclusions there are unchanged. Apply the
+test with \(T=\varpi^k u_0\). It gives
+\(k\ge L-a-h_0\) whenever \(\varpi^k u_0 d=0\).
+Use \(W=\psi(u_0)(U/xU)\) and the
+[[file:vertical-support.org][global map through its image]] on \(b_0\).
+Take one cyclic coordinate at \(L\), then reduce to \(m\).
+The odd map was integral before this operation, as required
+for the local conditions. No auxiliary joint quotient is used.
+
+* Input register
+:PROPERTIES:
+:ID: org:01a2750d-8c4c-7628-9e68-1608df9e7c64
+:ADDED: [2026-12-14 Mon 07:55]
+:END:
+
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], directed checks of Definition 3.5.8,
+  Constructions 5.3.6, 5.4.6 and 5.8.3, Lemmas 5.6.2,
+  5.9.2, equations (5.21)–(5.23), and Theorem 5.11.5(3).
+  The relevant geometry is on the two proper models, with
+  incidence evaluated on a smooth product of special strata.
+- Retain the negative Satake pair exclusion on the dual odd
+  intersection, the Galois comparison on the exact odd space,
+  the integral even computation, the deformation comparison and
+  all other standing inputs of (D). This is a directed replacement
+  argument, with no change to the released conditional statement.
