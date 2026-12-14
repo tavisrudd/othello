@@ -1,0 +1,49 @@
+#+title: transversal-survival · working note release
+#+date: 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a27680-ba73-76ab-aec8-9cbdcbe6e1c8
+:ADDED: [2026-12-14 Mon 14:41]
+:END:
+Tavis requested DOI preparation with permission to use a working note and redistribute later. [[file:brief.org][Brief and checklist]]. Manuscript bd3ba189a, registration abdca98b9, corrected release source and summary 677314951. Nine pages. Private proof checks in [[file:distance-review.org][the proof report]] preceded the two manuscript reads. The following reports concern the full first release. No pending mathematical blockers identified in these reviews. They are internal model reviews. The author's checks and public actions remain his.
+
+* Claim, evidence and attribution
+:PROPERTIES:
+:ID: org:01a27680-ba73-76ab-aec8-9cbc24abb75e
+:ADDED: [2026-12-14 Mon 14:41]
+:END:
+- thm:distance and cor:attempt. Unconditional proofs within the fixed-partition stabilizer model. Sections 2–3. The statements allow arbitrary degeneracy under the bounded incidence and weight hypotheses. [[file:distance-audit.org][Eight partial sources, no full reads]], [[file:gates-audit.org][additional exact-gate comparisons]]. Credit Pastawski–Yoshida and Jochym-O’Connor–Kubica–Yoder for exact commutators and support. Cedillo Vayson de Pradenne et al. and Ehara–Haruna address endpoint restrictions. Huang et al. Eq. (1) includes the zero syndrome. The common-time conclusion ranges over paths with arbitrary intermediate leakage.
+- lem:words and lem:interpolation. Self-contained. [[file:polynomial-audit.org][Three partial sources, no full reads]]. Credit Arad et al. and Anshu–Nirkhe for the related polynomial and local-indistinguishability methods. The suffix estimate only needs accuracy on the subspace produced by the previous replacements.
+- prop:benchmark. Give Choi et al. (3)–(5) and Yoshioka et al. Theorem 1 the rotation and projected amplitudes in their settings. Both parities and minimax interpretation derived here.
+- thm:array and cor:tori. [[file:../C1593/audit.org][Seven partial sources, no full reads]]. Theorem 13 proof of Sarvepalli–Raussendorf covers the square endpoint argument. Distinguish the agreement upper bound from endpoint classification. [[file:../C1593/geometry.org][Geometry proof]] and [[file:../C1593/rigidity.org][benchmark]]. The initial square argument came from the author-supplied ChatGPT packet.
+- Supplemental web triage only, 14 December. Queries ="transversal paths" "stabilizer" code gates leakage survival continuous path exponential quantum code leakage bound toric= and =site:arxiv.org "continuous transversal" leakage distance survival probability stabilizer codes correction Huang=. First eight returned title lines inspected, no new import or absence inference. The named registers are the evidence for attributions. No assertion of firstness or citation-graph closure. No claim depends on numerical, formal or experimental evidence. No imported theorem is needed to complete the proofs.
+
+* Independent cold reads and calibrated pass
+:PROPERTIES:
+:ID: org:01a27680-ba73-76ab-aec8-9cbb573df8cb
+:ADDED: [2026-12-14 Mon 14:41]
+:END:
+Astra mathematical and separate Astra literary readers inspected bd3ba189a TeX, inputs, PDF and README. Both first inferred the intended quantum error correction audience, best-input quantifier, bounded sites, right-to-left interpolation and exact toric calculation. Calibration then disclosed the brief and proof evidence. Both recommended minor revision. No major findings.
+- Mathematical read. The moment bound, colour factorization, degree schedule, dimension-free polar and trace descent, exact endpoints, odd-subset agreement, kernel conditions and homology count checked. Referee assessed the attributions via the evidence registers without independently checking priority.
+- Literary read. Structure 9, proof spine 9, clarity 8, elegance 9, precision 7, surprise 9, rhythm 8, economy 9 out of ten before fixes. Preserve the operational maximum, reason for the degree order, odd agreement argument and string versus membrane ending.
+- M1/L1. Abstract and README scope potentially ambiguous. A side-four torus allows grouping a minimum string into two pairs and rotating both pair Paulis with minimum survival one, exceeding the single-qubit value 1/4. Authoring agent restricted the exact claim to single-qubit gates.
+- M2/L2. Restated the continuous paths at S(P) and inherited conditions in cor:attempt. M3. Restricted d>qw to the two relevant sections and defined the logical Pauli frame through V. L3. Near-scalar products and termwise support replace ambiguous approximate identities and polynomial support.
+- All adopted, checked at 677314951 against the source diff and both rendered versions. Local precision edits only. No new theorem, dependency or restructuring. No substantial reorganization requiring a second blind comparison. No diagram or guide in this round.
+
+* Style and validation
+:PROPERTIES:
+:ID: org:01a27680-ba73-76ab-aec8-9cba86451aef
+:ADDED: [2026-12-14 Mon 14:41]
+:END:
+Editorial identity and model, reader and terminology, opening and abstract, theorem structure, literature, voice and ending checked against the brief. Statement labels and display references stable. One paper, no programme banner. Page one gives the probability, endpoint conditions and theorem. Proof transition at the projector replacement, model example in prop:benchmark and final torus contrast retained. No nonstandard public provenance text or process language outside the mandatory disclosure. No formal or computation section, figures or tables needed. No venue submission claimed.
+- =make update= and =make check= in papers/transversal-survival passed with the pinned Nix toolchain. No TeX warnings. Nix emits a package deprecation notice. Nine pages reviewed before and after, matching page breaks and legible equations. PDF SHA-256 =ea1689aca93b8254204c950d63f04de2ab0dea2504c412a223ec3760331046b9=.
+- Exact disclosure and license copies from surviving-multiple-losses, README disclosure compared verbatim, title, citation, byline, relative links and abstract in README, TeX, summary and Zenodo checked. Summary checker passed with 67 manuscripts, 63 repositories and nine areas. Catalogue, abstract, highlight, map and guide count updated.
+- Export plan and audit on 677314951 passed with 12 input files and zero findings. Allowlist: Zenodo metadata, license, Makefile, flake and lock, README, five TeX files, one PDF. Exporter adds gitignore, provenance and manifest. No external publication or DOI creation.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27680-ba72-75b0-be62-1c79ccde4252
+:ADDED: [2026-12-14 Mon 14:41]
+:END:
+The [[file:distance-review.org][closed-word consequence]] and [[file:../C1593/rigidity.org][toric equality constraints]] are preserved privately. Restricting the exact optimum to one-qubit sites is essential even for fixed pairs as M1 illustrates. Sharp general constants remain open. The [[file:euclidean.org][price comparison]] stays separate. The parallel [[file:../C1594/index.org][distance probe]] was independent and is not needed as a premise.

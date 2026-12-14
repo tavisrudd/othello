@@ -120,13 +120,16 @@ See [[file:comparison.org][proposed scope, comparisons and remaining source chec
 :END:
 [[file:distance.org][Distance proof]], [[file:distance-review.org][review and remaining questions]], [[file:euclidean.org][Euclidean tensor comparison]].
 
-* STARTED Check priority for the distance theorem
+* DONE Check priority for the distance theorem
 :PROPERTIES:
 :ID: org:01a27673-a8e2-735b-966e-0742c8822369
 :ADDED: [2026-12-14 Mon 14:27]
 :END:
 :LOGBOOK:
 - State "STARTED"       from "NEXT" [2026-12-14 Mon 14:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 14:41] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -138,3 +141,5 @@ Follow the [[file:distance-review.org][search leads]]. Compare the independent [
 :ADDED: [2026-12-14 Mon 14:33]
 :END:
 See [[file:brief.org][working note brief and checklist]]. Tavis requested DOI preparation, including a working note if appropriate.
+
+[[file:release.org][Assembled referee reads, source checks and release disposition]].
