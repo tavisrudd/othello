@@ -122,7 +122,7 @@ The version-specific passage register and access depths are in
 - [X] Record the disposition of the checklist on the owning card. A first release
   requires a cold read of the assembled manuscript. Never count a technical
   subquestion or a read of an earlier research extract as that review.
-- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+- [X] Complete the repository style, attribution, evidence, build, protected-text,
   disclosure, and mirror checks. Record the exact source, local mirror commit
   and local tag. Tavis controls all publication.
 
@@ -195,3 +195,21 @@ audit report 48 files and zero findings.
   actual optimum open as in §8. The crossing-time and parallel-code
   ideas in the directed review remain private. All were sought during
   this assignment. No incidental discovery to append.
+
+* Local delivery
+:PROPERTIES:
+:ID: org:01a2762b-9dcd-71c8-9509-d804d478c13b
+:ADDED: [2026-12-14 Mon 13:08]
+:END:
+- Existing =ame-lu= mirror advanced from 8fe061e to
+  4f67ebe6ec5f751ba449ed65be47c33a9d27405d. Lightweight =v0.12.0=
+  resolves to that commit. Verifier accepted 51 tracked files and digest
+  125853fc604ca1b8d201d4b80368be4e04f2fd277547006e81745ca7a988c4df.
+- Clean standalone replay ran make check with installed latexmk, software
+  tests, guide-check and release verifier. Public hash at both roots
+  fb517bfcce5a12318865f1ae623ec4dfa9b9775b897a6fa444e19cf55cbdb2c7.
+  Compared both tracked PDFs, manifest, README and main source byte
+  for byte. No formal companion in the standalone tree, as intended.
+- =math-papers-summary= cf8ecc7 mirrors README, abstract and guide
+  index. Summary checker passed with 66 manuscripts and 39 guides.
+  Both trees clean. No remote publication.

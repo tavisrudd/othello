@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1586
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis prioritised upgrading ame_lu after the tier assessment. Include uniform two-state rounding, sharp chart and AME path barrier. Keep CSS algorithm separate.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 12:41]
   Note: Author requested the uniform rounding, sharp chart and path upgrade first, with review and local export.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 13:08]
+  Note: Reviewed, exported and verified ame_lu v0.12.0 with six-plate guide and updated summary. Tavis owns publication. C1587 tests the stronger output-only claim.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,10 +40,15 @@ ame_lu — upgrade robust conversion and AME path leakage, review and export
 
 Scope covers =papers/ame_lu=, portfolio summary, local mirrors and [[file:release.org][brief, review and release checks]]. See [[file:guide.org][plate plan and checks]], [[file:math.org][mathematical review]], [[file:literary.org][literary review]] and [[file:bridges.org][portfolio bridges]]. Keep [[file:../C1581/index.org][prime-dimensional CSS]] separate. The independent output-only test probe is [[file:../C1587/index.org][C1587]].
 
-* TODO ame_lu — upgrade robust conversion and AME path leakage, review and export
+* DONE ame_lu — upgrade robust conversion and AME path leakage, review and export
 :PROPERTIES:
 :ID: org:01a27613-323b-73bb-ae38-a99951145914
 :ADDED: [2026-12-14 Mon 12:41]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 13:08] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Verify the new statements and the rendered paper. Export the clean authority and verify the tagged mirror against it.

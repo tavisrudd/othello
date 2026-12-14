@@ -21,6 +21,7 @@
 - [2026-12-14 Mon 11:27] [[file:../C1574/index.org][C1574]] — Independent review passed the C1571 two-state correction, sharp chart for q ≥ 144 and leakage. The separate 1/4 argument awaits a fresh check.
 - [2026-12-14 Mon 11:35] [[file:../C1575/index.org][C1575]] — Private AME-only path barrier and sharp separation. See 2026-12-14-barrier.org for the new endpoint argument and review limits.
 - [2026-12-14 Mon 12:02] [[file:../C1577/index.org][C1577]] — Bounded audit and private chronology complete. CSS validation moves to C1581. See decision.org for the two generalizations and review.
+- [2026-12-14 Mon 13:08] [[file:../C1586/index.org][C1586]] — Reviewed, exported and verified ame_lu v0.12.0 with six-plate guide and updated summary. Tavis owns publication. C1587 tests the stronger output-only claim.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
