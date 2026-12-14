@@ -1,0 +1,308 @@
+#+title: A linear logical Pauli energy barrier forces simultaneous transversal leakage
+#+date: 2026-12-14
+
+* Claim and scope
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b48ac03946d5
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Private proof candidate by Terra, extending the supplied §3. Use the
+stabilizer conventions and elementary estimates of [[file:proof.org][the base proof]].
+No literature or priority assessment. The only geometric assumption
+is a barrier, defined for the entire stabilizer code.
+
+Let commuting nonidentity Pauli generators on n qubits have weight
+at most w and qubit degree at most Δ, both bounded. Redundancy is
+allowed. For a Pauli E let s(E) be its syndrome and |s(E)| the
+number of violated generators. Suppose there is a constant κ>0
+such that every sequence of single-qubit Pauli multiplications
+from I to a zero-syndrome Pauli with nonscalar logical action
+visits a syndrome of weight at least κn. Overall phases are immaterial.
+
+Then for all sufficiently large n, every continuous product-unitary
+path between code-preserving endpoints with projectively distinct
+logical actions has a time when the survival probability of *every*
+logical input is at most exp(−cn), with c>0 depending only on
+κ,w,Δ. No logical rate hypothesis. We may assume there is a logical
+qubit, as otherwise the endpoint condition fails. Constructing a
+minimum-weight logical Pauli one qubit at a time proves
+\(d\ge\kappa n/\Delta\).
+
+This hypothesis follows from the linear-distance qLTC assumptions.
+Indeed, let r(s) be minimum correction weight. Along a Pauli path it
+changes by at most one. If every visited syndrome has r≤b where
+2b+1<d, then for fixed minimum representatives E_s with E_0=I,
+each step F from s to t gives a zero-syndrome Pauli
+\(E_t^\dagger F E_s\) of weight below d. It acts by a phase
+on the code. A return to zero must therefore have scalar logical
+action. Every nontrivial logical path must cross any fixed
+correction radius below (d−1)/2. It suffices that at one such radius
+the syndrome weight is bounded below by a positive multiple of n.
+Pointwise control of more distant syndromes is unnecessary.
+
+* Local completion and the energy comparison
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b489a6d56248
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+For each original support A include all nonidentity stabilizers
+supported inside A among the checks. Retain the original checks
+and discard duplications if desired, keeping any original
+multiplicity. There are at most \(4^w\) additions per original
+check. The augmented degree is at most \(D=\Delta(1+4^w)\).
+The ground space is unchanged. The lower bound κn on the barrier
+persists. Hereafter all syndromes, their weights, the check count M,
+and the energy H use this augmented list. Every stabilizer supported
+inside an augmented check support occurs in the list.
+
+For an isometry V onto the code, a product gate U and a Pauli E
+write \(\mathcal E(U E)\) for the expected number of violations
+on UEVx for any unit x. Each summand has support at most w<d
+before compression and is independent of x. We have
+\[
+ \mathcal E(UE)\le \mathcal E(U)+D|s(E)|.
+\]
+Indeed, on the support of a check the initial code marginal is
+unchanged by E unless some stabilizer supported there is violated
+by E. Expand in local Paulis and use detection and the stabilizer
+centralizer criterion. A violated nonidentity stabilizer in the
+augmented list has a qubit belonging to every check containing its
+support, hence witnesses at most D changed check marginals. Local
+product conjugation preserves equality of unchanged marginals.
+The union bound gives the inequality. This is the reason for
+completing the list before measuring any energy.
+
+We use two consequences of separated-check independence from the
+base proof, both for arbitrary product gates Y, including Y=UE.
+
+1. For any fixed ε>0, \(\mathcal E(Y)\ge\varepsilon n\)
+   implies \(\|V^\dagger YV\|^2\le e^{-c_\varepsilon n}\).
+2. For any fixed λ>0 and A>0 there is a constant η(λ,A)>0 such that
+   \(\mathcal E(Y)\le\eta(\lambda,A)n\) implies
+   \(\|P_{|s|\ge\lambda n}YV\|\le e^{-An}\).
+   Here P is the sum of the indicated syndrome projections. This
+   conclusion precedes any appeal to soundness. With C check colours
+   one colour must have at least \(h=\lfloor\lambda n/C\rfloor\)
+   violations. Choose m a small fixed fraction of n with wm<d
+   and m≤h/2. Its factorial moment bounds the probability by
+   \((\eta n/(h-m+1))^m\) for a given colour. Take the union
+   over C, then take η small enough and square roots.
+
+* The component of zero and its logical coordinate
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b488b1a577ac
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+In the graph of realizable syndromes connect two vertices when
+a single-qubit Pauli moves one to the other. Each edge changes
+syndrome weight by at most D. Let \(S(u)\) be the component of
+zero in the subgraph \(|s|\le un\). Write P(u) for its physical
+projection and \(p(u)\) for the corresponding syndrome-space
+projection. Fix \(0<u_{\rm top}<\kappa\).
+
+For every s in \(S(u_{\rm top})\) choose a Pauli representative
+E_s along a path from zero entirely in this component. Take E_0=I.
+Two such paths to the same s act identically on the code up to a
+phase, since following one and reversing the other gives a loop
+below the barrier. Choose arbitrary representatives elsewhere.
+The spaces E_sV have orthogonal ranges and exhaust the physical
+space by simultaneous syndrome decomposition. Thus
+\(\mathcal D(|s\rangle\otimes x)=E_sVx\) is unitary. The
+number of realizable syndromes is at most \(2^n\).
+
+If \(u<u_{\rm top}\) with \(un+wD\le u_{\rm top}n\),
+any Pauli F on at most w sites acts on an input s in S(u) as
+\[
+ F E_s V= z_{F,s} E_{s+s(F)}V,\qquad |z_{F,s}|=1.
+\]
+Append its single-qubit factors to a path to s inside S(u).
+All new vertices remain below the top cutoff, and path independence
+applies. Consequently each operator F on at most w sites acts on
+this subspace as a syndrome map times logical identity by linearity.
+The output is in \(S(u+wD/n)\). In particular F commutes on P(u)
+with each dressed logical operator
+\(\widehat B=\mathcal D(I\otimes B)\mathcal D^\dagger\).
+For a unitary F the syndrome map on this domain is isometric and
+can be extended by zero on its orthogonal complement as a contraction.
+No bound on the physical weight of E_s itself is used.
+
+* A low-energy path cannot switch components
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b48799e106e3
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Let U(t) be a continuous product path from I. Let E be any fixed
+Pauli with s(E) in S(u), where u is a fixed positive level below
+the top cutoff. Suppose \(W(t)=U(t)EV\) obeys
+\[
+ \|P_{|s|\ge un/2}W(t)\|\le\tau
+\]
+at every t. Then for sufficiently large n and \(4M\tau^2<1/4\)
+one has
+\[
+ \|(I-P(u))W(t)\|\le\sqrt{8M}\,\tau .
+\]
+Indeed \(R=WW^\dagger\) is the joint ground projection of
+\(Q'_a=U E Q_a E^\dagger U^\dagger\), with Q_a the original
+violation projectors of the augmented list. The signs from E are
+essential. These checks commute, have support size ≤w and satisfy
+\(I-R\le\sum Q'_a\).
+
+Put P=P(u). For any operator supported on ≤w qubits, a matrix
+element between syndrome sectors can be nonzero only when their
+vertices are connected by a path of ≤w edges. If either vertex
+has weight below \(un-wD\), the whole path stays below un and
+the two vertices lie on the same side of P. For large n this shows
+\([Q'_a,P]\) annihilates the entire subspace of weights below
+un/2, including vertices outside S(u). Hence
+\(\|Q'_a P W\|\le2\tau\). For \(X=W^\dagger P W\),
+\[
+ 0\le X-X^2=W^\dagger P(I-R)PW\le4M\tau^2 I.
+\]
+Its spectrum cannot cross 1/2. Since X(0)=I, all eigenvalues
+remain at least 1/2 and \(I-X\le8M\tau^2I\). This proves the
+claim even if other components have very low energy.
+
+* Fixed thresholds and propagation
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b486fa015f57
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Translate by the initial exact endpoint and write U(t) for the
+result, so U(0)=I. Fix a constant r allowing a partition of all
+sites into r sets of size below d. Let \(L=2^r\ge2\).
+Choose A=4 and an increasing finite sequence
+\[
+ 0<u_0<u_1<\cdots<u_L<u_{\rm top}.
+\]
+Choose u_L first. Proceed backwards with
+\(D u_{j-1}<\eta(u_j/2,A)/2\) for 1≤j≤L.
+Choose a constant ε smaller than every \(\eta(u_j/2,A)/2\),
+including j=0. The number of parameters may be huge, but all are
+fixed independently of n and of the path.
+
+Suppose throughout that both U and its inverse have energy below
+εn. Write Y(t) for either path. With
+\(\tau=e^{-An}\) and \(\nu=\sqrt{8M}\tau\) the preceding
+results give, uniformly in t,
+\[
+ \|(I-P(u_0))YV\|\le\nu,\qquad
+ \|(I-P(u_j))YEV\|\le\nu
+ \quad(s(E)\in S(u_{j-1}),\ 1\le j\le L).
+\]
+Indeed the local energy comparison makes the second path eligible
+for the tail estimate at \(u_j/2\), and its initial syndrome is
+in S(u_j). This works for every Pauli representative of the indicated
+syndrome. There is no probabilistic union over times or representatives.
+
+The twirling and polar argument of [[file:proof.org][the base proof]] uses only this
+first estimate and commutation of dressed operators with the
+transformed checks on P(u_0). Thus
+\[
+ \|YV-\mathcal D(\eta_Y\otimes G_Y)\|\le\xi,
+ \qquad \xi=O(\sqrt M\,\nu),
+\]
+with unit η_Y in S(u_0) and logical unitary G_Y, projectively
+continuous and equal to the logical action at exact endpoints.
+
+** Following a Pauli path
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b4853d111c98
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Fix j≥1 and s in \(S(u_{j-1})\). Choose a simple path of length
+q≤2^n to s in that component, and write F_i for its single-site
+steps and \(E^{(i)}=F_i\cdots F_1\). The final Pauli acts on
+the code as E_s up to a phase. In decoded coordinates write
+\(Z_i=\mathcal D^\dagger Y E^{(i)}V\). Each Z_i has norm at
+most ν outside S(u_j). The step
+\(Y F_i Y^\dagger\) is a single-site unitary. On S(u_j) its
+decoded action equals \(K_i\otimes I\) with K_i a contraction
+extended by zero as above. Therefore
+\[
+ \|Z_i-(K_i\otimes I)Z_{i-1}\|\le\nu.
+\]
+Apply these contractions to η_Y, correct for the final phase and
+project the resulting vector onto S(u_j). Calling it η_s gives
+\[
+ \|\mathcal D^\dagger Y E_s V-\eta_s\otimes G_Y\|
+       \le \xi+(2^n+1)\nu .
+\]
+This step controls transport along exponentially long paths inside
+the component even when minimum Pauli corrections are long.
+
+** Coherent words
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b4841cab15a9
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Set \(L_{Y,j}|s\rangle=\eta_s\) on S(u_{j-1}). The triangle
+inequality and Cauchy--Schwarz over syndrome columns give
+\[
+ \|(\mathcal D^\dagger Y\mathcal D-L_{Y,j}\otimes G_Y)
+       (p(u_{j-1})\otimes I)\|
+ \le e_n=2^{n/2}(\xi+(2^n+1)\nu).
+\]
+In particular \(\|L_{Y,j}\|\le1+e_n\) on this domain and
+\(e_n=e^{-\Omega(n)}\) since \(4>3\log(2)/2\).
+
+A physical logical Pauli acts as a diagonal sign map on syndromes
+times its logical Pauli, exactly. Read any word with at most L
+occurrences of U or its adjoint from right to left on the zero
+syndrome. Use level j for occurrence j. Error is at most
+\((1+e_n)^L-1\), by telescoping with exact unitary evolution to
+the left of each difference. Normalize the final syndrome vector,
+doubling this error at worst. For \(U^\dagger U=I\), projection
+onto the zero syndrome gives \(G_{U^\dagger}G_U\) within
+\(O(e_n)\) of a phase. Thus one may use \(G_U^\dagger\) for
+the inverse in every word, absorbing scalar phases into syndrome
+vectors. The uniform error remains \(O_L(e_n)\).
+
+* End of proof
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b483e2b7d380
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+Use Hermitian logical Paulis induced on the logical space by
+physical normalizer Paulis. They twirl to scalars even if the
+encoder uses a nonstandard logical basis. At each of r successive
+commutators, clean the chosen Pauli off the corresponding part
+of the partition. The physical product commutator loses that
+part of its support and never regains earlier parts. The final
+physical word is scalar. The coherent estimate and projection onto
+the zero syndrome make the corresponding depth-r logical word
+within \(O_L(e_n)\) of a phase, uniformly over all choices.
+
+Apply [[file:proof.org][continuous commutator descent]] downwards. For every word F
+at the preceding level and every Hermitian logical Pauli B this
+places \(FBF^\dagger\) near +B throughout, since at the start
+it equals B. Pauli averaging makes F close to scalar. Moreover at
+the exact final endpoint the deepest words are exactly scalar.
+Induct back there as well. If \([F,B]\) is scalar, Hermiticity
+gives \(FBF^\dagger=\pm B\), and the continuous bound forces
++B. Hence F commutes with all Paulis and is exactly scalar at the
+endpoint. This contradicts its prescribed projectively distinct
+action at depth zero. No separate hierarchy-gap theorem is needed.
+
+Thus U or its inverse has energy ≥εn somewhere. The extensive
+energy estimate gives the promised common time since adjunction
+and left translation by an exact gate preserve the compressed norm.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2765a-b74c-762e-b183-b4824f3cef91
+:ADDED: [2026-12-14 Mon 13:59]
+:END:
+- Correctable Hamming balls can be replaced by a flat logical
+  coordinate on a component of low-energy syndromes. The exact
+  obstruction is holonomy along a Pauli loop. The spectral gap of
+  the transported checks prevents a continuous low-energy arc from
+  switching components.
+- Completing the local list fixes the otherwise uncontrolled effect
+  of a low-syndrome Pauli on a rotated check. Column propagation
+  uses a simple path bound and then a distinct coherent summation
+  cost. Both are absorbed by the tunable tail.
+- No converse to the energy-barrier criterion is proved here. The
+  present constants degenerate for sublinear barriers. Whether
+  the same leakage conclusion holds for broader families requires
+  further argument. This extension needs independent review.
