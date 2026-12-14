@@ -87,5 +87,6 @@ power and simultaneous path leakage before a paper decision.
 :ADDED: [2026-12-14 Mon 13:54]
 :END:
 See [[file:brief.org][proposed paper and review gate]], [[file:classical-audit.org][product comparisons]] and [[file:quantum-audit.org][quantum comparisons]].
+See also [[file:boundary.org][the minimax interval and approximate-marginal counterexample]] and [[file:../C1592/index.org][C1592 · the stabilizer extension]].
 The proofs of [[file:stability.org][stability]], [[file:uniform.org][uniform sharpness]] and [[file:threshold.org][the distance threshold]]
 share one argument. Keep the AME-specific refinement with =ame_lu=.

@@ -1,0 +1,159 @@
+#+title: Why five, an upper bound at five and a limit on approximate correction
+#+date: 2026-12-14
+
+* What the threshold says
+:PROPERTIES:
+:ID: org:01a2765f-28c7-7377-ba0f-eed75e6e24f7
+:ADDED: [2026-12-14 Mon 14:04]
+:END:
+For definiteness let B(d) be the infimum over pure qubit codes of
+distance at least d encoding one or more logical qubits, and continuous
+product paths with projectively distinct physical exact endpoints,
+of the maximum over time of the minimum leakage over logical inputs.
+The upper examples below work even if one asks for a full logical Z.
+The lower bound applies to arbitrary finite local dimensions. No
+intermediate correction is allowed.
+
+The scalar contribution loses order P near zero defect. The first
+possible coherent return costs order \(P^{\lfloor(d-1)/2\rfloor}\).
+At d=5 that is quadratic, so an interval of positive defects excludes
+exact gates. At d=4 it is linear. The [[file:threshold.org][distance-four family]]
+shows that this obstruction to the proof is real, even for qubits.
+Thus B(d)=0 through four. In particular this says nothing about the
+optimal barrier for a *fixed* code, or for its stabilizer subclass.
+
+* An explicit interval at five
+:PROPERTIES:
+:ID: org:01a2765f-28c7-7377-ba0f-eed6cb4d3fa8
+:ADDED: [2026-12-14 Mon 14:04]
+:END:
+The upper compression estimate at h=2 and P=2/15 gives
+\[
+ 0.06<1-\left(e^{-1/15}+2\pi^4/6075\right)^2
+                  \le B(5)\le 8/9 .
+\]
+Use \(e^{-1/15}\le1-1/15+1/450\) and \(\pi^2<9.87\)
+for the strict numerical comparison. The upper bound is a limiting
+construction. It is not a minimax solution.
+
+** Upper construction
+:PROPERTIES:
+:ID: org:01a2765f-28c7-7377-ba0f-eed59a8c31dd
+:ADDED: [2026-12-14 Mon 14:04]
+:END:
+Fix \(0<\delta<1\). Use an odd number n of sign sites. On
+the lattice of odd sums congruent to 1 modulo four choose five
+values whose ratios to \(\sqrt n\) approach
+\[
+                0,\quad \pm\sqrt{3-\delta},\quad
+                       \pm\sqrt{3+\delta}.
+\]
+For example take nearest values in that congruence class, with
+central value 1. They are distinct and attainable for large n.
+Require their scaled moments of orders zero through four to be
+\((1,0,1,0,3-2/n)\), exactly those of a normalized sum of n fair
+independent signs. The coefficient matrix tends to an invertible
+Vandermonde matrix. Its limiting solution has mass
+\(1/(2(3-\delta))\) on the first pair and
+\(1/(2(3+\delta))\) on the second, split evenly within each pair.
+The remaining mass
+\[
+                   p_0=1-3/(9-\delta^2)
+\]
+is at zero. All weights are positive, so the finite system also
+gives a law with strictly positive weights for sufficiently large n.
+
+To guarantee exact distance five, add a sixth node tending after
+scaling to 3, in the same residue class. Assign it an arbitrarily
+small positive weight tending to zero and adjust the first five
+weights to preserve the five moment conditions. One can make the
+fifth moment nonzero. Its derivative with respect to the sixth
+weight is the product of the five differences of the scaled sixth
+node from the original five, by interpolation of the monic fifth
+power. Avoid the single possible zero. The limiting masses persist.
+
+Use this law and its reflection for logical inputs zero and one.
+Conditionally on each sum choose a uniform sign string in that
+slice. Matching four moments implies four-wise uniformity by
+sampling without replacement. The supports are disjoint. Apply
+[[file:uniform.org][encoded flags]] of distance greater than five to kill all local
+coherences. This is a qubit code pure through four sites. Distinct
+fifth moments of the two sums give a nonscalar compression of a
+weight-five term in the fifth power of the sign sum.
+
+Rotate the sign sites by \(\exp(i\theta\sum_j Z_j)\) through π/2.
+The residues ±1 give logical phases ±i. At every angle the central
+atom in either diagonal amplitude has mass \(p_0+o(1)\). Therefore
+survival of every input is at least \((2p_0-1-o(1))^2\).
+First take n large and then δ small. The lower bound on survival
+approaches 1/9. This proves the asserted upper bound on B(5).
+No extremizer classification follows.
+
+* Local errors alone do not preserve the threshold
+:PROPERTIES:
+:ID: org:01a2765f-28c7-7377-ba0f-eed44135c230
+:ADDED: [2026-12-14 Mon 14:04]
+:END:
+Fix any integer k≥4 and take the distance-four construction in
+[[file:threshold.org][the threshold proof]]. Use flag blocks of pure distance greater
+than k, increasing the parameter of the shortened Reed–Muller
+example if necessary. All physical sites are still qubits.
+
+For a marginal on at most k sites let u of them be sign sites.
+The flag identity kills every logical cross term, and the retained
+flag sites are exactly maximally mixed. On each logical basis input,
+except for mass ≤\(b=(n+1)/M^2\), the sign sum is +1 or −1,
+with \(n=3M+1\). Given that sum, u signs are a sample without
+replacement. Compare to sampling with replacement by coupling
+until a repeated site. This costs at most \(\binom u2/n\) in
+total variation. The one-site bias costs at most \(u/(2n)\)
+more by a coordinatewise coupling. The distance from uniform is
+therefore at most \(b+u^2/(2n)\).
+
+Even with a logical reference the trace-norm error of the
+reduced channel from a maximally mixed replacer is at most
+\(2b+k^2/n\). Indeed it measures the logical basis and prepares
+the corresponding marginal. The reference blocks are positive
+with traces adding to one. Thus every fixed-size marginal
+approaches the ideal channel uniformly, while the physical
+path to logical Z has vanishing maximum leakage for every input.
+This rules out any positive universal barrier inferred just from
+sufficiently small worst error on each fixed-size marginal.
+It does not rule out [[file:stability.org][aggregate Gram control]] or a global norm
+bound on perturbing the encoding. Approximate uniformity here
+does not increase the actual distance beyond four.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2765f-28c6-7467-980f-9bd37e69e384
+:ADDED: [2026-12-14 Mon 14:04]
+:END:
+The flags systematically transfer laws with uniform k-site marginals
+to k-uniform quantum subspaces. Matching distance also requires a
+first distinguishing moment or another witness. The distance-five
+upper construction supplies one. Optimizing arbitrary path geometry,
+including logical transitions beyond diagonal flags, is open.
+Terra independently checked the five-moment construction and
+the coupling bound including an arbitrary reference. The entropy
+refinement below is a further internal deduction.
+
+* Growing test sizes
+:PROPERTIES:
+:ID: org:01a2765f-c751-778d-811c-34e11e1e2b90
+:ADDED: [2026-12-14 Mon 14:05]
+:END:
+The coupling bound already permits \(k=o(\sqrt n)\). In fact the
+conclusion holds for \(k=o(n)\) with n the number of sign sites,
+not the larger number of physical qubits after encoding the flags.
+Choose flag blocks with distance exceeding k.
+
+Conditional on the central sum \(s=\pm1\), reveal the u sampled
+signs in order. If their first i have sum \(S_i\), the next mean
+is \((s-S_i)/(n-i)\). Relative entropy in nats of a sign of mean
+m from a fair sign is at most \(m^2\) by \(\log x\le x-1\).
+Now \(ES_i=is/n\) and \(\operatorname{Var}S_i\le i\) because
+the fixed-sum signs have nonpositive pair covariance. Thus the
+chain rule bounds the relative entropy from uniform by
+\(u(u+1)/(2(n-u)^2)\). Pinsker's inequality and the previous
+reference argument bound the trace-norm error by
+\(2b+\sqrt{k(k+1)}/(n-k)\). This still tends to zero.
