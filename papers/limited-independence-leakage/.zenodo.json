@@ -1,0 +1,23 @@
+{
+  "title": "Sharp Product Bounds under Limited Independence and a Distance-Five Threshold for Quantum Codes",
+  "description": "How many coordinates must be independent to control the expectation of a product? We prove that for k-wise independent complex variables in the unit disk, the optimal power of the total variance in the factorization error is floor(k/2). Matching examples on the unit circle give the sharp dependence on the variance and the independence order up to absolute constants inside the power. The same estimate controls product unitaries on subspaces with uniform local marginals. For pure quantum codes of distance at least five, every continuous path of product unitaries between projectively distinct exact physical gates has a common time when every input has exponentially small survival in the distance. At distance four, a product path can implement a logical Pauli with arbitrarily little leakage on every input throughout.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "limited independence",
+    "product tests",
+    "variance",
+    "quantum error correction",
+    "transversal gates"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

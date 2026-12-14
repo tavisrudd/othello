@@ -1,0 +1,181 @@
+\section{Leaving and returning to the constants}\label{sec:support}
+We prove both upper bounds by comparing evolutions on two Hilbert
+spaces. Only the independent space needs a decomposition by support.
+Keeping track of a possible error in its inner products will also
+give the approximate version.
+
+\subsection{Levels of the independent product}
+Take independent coordinates and let \(L\) be multiplication by
+\(\sum_j L_j\) on their product \(L^2\) space, where \(L_j\)
+is a bounded function of coordinate \(j\) with nonpositive real part.
+We allow an additional Hilbert space on which these operators act
+trivially. Let \(W\) embed that space as the constants, and put
+\[
+ \sigma^2=\sum_j\Var L_j,\qquad
+ R=\frac{\sigma^h}{\sqrt{h!}},\qquad B=\frac{\sigma^{2h}h!}{(2h)!}.
+\]
+Split each coordinate space into constants and their orthogonal
+complement. The tensor expansion gives orthogonal subspaces indexed
+by the set \(S\) of coordinates using the complement.
+Write \(P_s\) for the projection onto the sum with \(|S|=s\),
+and \(Q=\sum_{s<h}P_s\).
+
+Multiplication by \(L\) changes the level by at most one. In fact
+\begin{equation}\label{eq:raise}
+                     \norm{P_s L P_{s-1}}\le\sqrt{s}\,\sigma .
+\end{equation}
+For an input with components \(f_S\) on level \(s-1\), the component
+at a fixed set \(T\) of size \(s\) is
+\(\sum_{j\in T}(L_j-\E L_j)f_{T\setminus\{j\}}\).
+Its squared norm is at most \(s\) times the sum of the squared
+norms of these terms. By independence each summand in the latter
+sum is \(\Var(L_j)\norm{f_{T\setminus\{j\}}}^2\).
+Sum over \(T\) and then over the incoming sets to obtain
+\eqref{eq:raise}. The same proof applies to \(L^*\).
+
+\begin{lemma}[Comparison on low levels]\label{lem:comparison}
+Let \(G\) be a bounded operator on another Hilbert space with
+\(\operatorname{Re}\langle Gx,x\rangle\le0\) for every \(x\).
+Let \(J\) map the reference levels through \(h\) into this space,
+and suppose \(V=JW\) is isometric. Assume
+\[
+ GJQ=JLQ,\qquad G^*JQ=JL^*Q,\qquad \norm{J^*J-I}\le\delta .
+\]
+Then
+\[
+             \norm{V^*e^GV-W^*e^LW}\le 2B+\delta(1+R+B).
+\]
+\end{lemma}
+
+\begin{proof}
+Every orthogonal compression of \(L,G\) or their adjoints generates
+a contraction for positive time, by differentiation of squared norms.
+Let
+\[
+ q(t)=e^{tQLQ}W,\qquad r(t)=(I-Q)Lq(t).
+\]
+For \(0\le s<h\) the part of \(q(t)\) on levels \(s,\ldots,h-1\)
+has norm at most \((t\sigma)^s/\sqrt{s!}\). At \(s=0\) this is
+contractivity. For \(s>0\) that part starts at zero. Its internal
+evolution is contractive and its only forcing comes from level
+\(s-1\). Integrating the preceding bound multiplied by
+\(\sqrt{s}\sigma\) proves the induction. In particular \(r(t)\)
+is on level \(h\) and
+\[
+        \norm{r(t)}\le\sqrt h\,\sigma
+        \frac{(t\sigma)^{h-1}}{\sqrt{(h-1)!}}=hRt^{h-1}.
+\]
+
+The error \(e^{tG}V-Jq(t)\) starts at zero and satisfies the
+inhomogeneous equation with generator \(G\) and forcing \(Jr(t)\).
+Its norm is at most \(\sqrt{1+\delta}\,Rt^h\). The same estimate
+holds for the adjoint pair with \(q_*(t)=e^{tQL^*Q}W\).
+At time one,
+\[
+ V^*e^G V=V^*Jq(1)+
+             \int_0^1 (e^{(1-t)G^*}V)^*Jr(t)\,dt .
+\]
+The first term differs from \(W^*q(1)\) by at most \(\delta\).
+Replace the left evolution in the integral by \(Jq_*(1-t)\).
+The return from level \(h\) now supplies the second power of \(R\).
+The replacement costs at most
+\[
+ (1+\delta)hR^2\int_0^1(1-t)^h t^{h-1}\,dt=(1+\delta)B .
+\]
+The remaining integral has norm at most \(\delta R\), since
+\(q_*(1-t)\) and \(r(t)\) are orthogonal before applying \(J\).
+Taking the reference space itself with \(J=I,\delta=0\) bounds
+\(\norm{W^*e^LW-W^*q(1)}\) by \(B\). Adding proves the lemma.
+\end{proof}
+
+\subsection{Two realizations of the same low levels}
+For \(k\)-wise independent variables with bounded local logarithms,
+use the independent product of their marginals as the reference.
+On finite sums of bounded elementary tensors through level \(h\),
+let \(J\) evaluate the same functions on the actual tuple. This is
+an isometry because each inner product uses at most \(2h\le k\)
+sites. It therefore extends by density, even if the full joint law
+is singular relative to the product law. Multiplication by the actual
+sum of logarithms and by its conjugate intertwines on levels below
+\(h\), since either operation can introduce at most one new coordinate.
+The comparison lemma gives error at most \(2B\).
+
+For a product unitary take independent, uniformly sampled eigenbasis
+indices of the factors \(U_j\). For a function \(f\) of the indices,
+write \(f_{\rm diag}\) for the corresponding diagonal operator in
+the product eigenbasis. On elementary vectors put
+\[
+                     J(f\otimes x)=f_{\rm diag}Vx .
+\]
+For \(f,g\) on at most \(h\) sites each,
+\(V^* f_{\rm diag}^*g_{\rm diag}V=\E(\bar f g) I\) by uniformity.
+Thus \(J\) is again isometric on the indicated levels. Take
+\(G\) diagonal with entries the sums of the local imaginary
+logarithms. Both intertwining identities hold by multiplication.
+Since \(e^G=U\) and \(W^*e^LW=aI\), the bound \(2B\) holds
+in operator norm, independently of the logical dimension.
+
+\subsection{Choosing the logarithms}
+For a unit phase \(Y\), rotate its mean to \(b=|\E Y|\).
+There is a real argument \(\Theta\) with
+\begin{equation}\label{eq:angle}
+                   \Var\Theta\le\frac{\pi^2}{3}(1-b^2).
+\end{equation}
+For \(b\ge1/2\) take the principal argument and use
+\(\theta^2\le\pi^2(1-\cos\theta)/2\) on \([-\pi,\pi]\).
+For \(b<1/2\), let \(u(\theta-\phi)\) be the principal representative
+modulo \(2\pi\). Two integrations by parts give
+\[
+ \int_{-\pi}^{\pi} u(\theta-\phi)^2(1+\cos\phi)\frac{d\phi}{2\pi}
+                        =\frac{\pi^2}{3}-2\cos\theta .
+\]
+Some centre \(\phi\) therefore gives an argument in the interval
+of length \(2\pi\) about it with second moment about that centre at
+most \(\pi^2/3-2b\le(\pi^2/3)(1-b^2)\). Undo the rotation.
+This proves \eqref{eq:angle} and hence \eqref{eq:phase}.
+
+For disk variables a lift to phases can increase variance even when
+the original variable is constant. Instead we average two logarithmic
+representations, estimating the variance before averaging.
+
+\begin{lemma}\label{lem:disk}
+If \(|Y|\le1\), there are bounded functions \(L_\pm\) of \(Y\)
+with nonpositive real parts such that
+\[
+        Y=(e^{L_+}+e^{L_-})/2,\qquad
+        \Var L_\pm\le196\Var Y .
+\]
+\end{lemma}
+\begin{proof}
+Rotate so that \(\mu=\E Y\ge0\). For a possible value \(y\), define
+\[
+ z_\pm(y)=
+ \begin{cases}
+   y & |y-\mu|\le1/4,\ \mu\ge1/2,\\
+   y\pm i/2 & |y-\mu|\le1/4,\ \mu<1/2,\\
+   y & |y-\mu|>1/4,\ |y|\ge1/4,\\
+   y\pm1/2 & |y-\mu|>1/4,\ |y|<1/4 .
+ \end{cases}
+\]
+All moduli lie in \([1/4,1]\). In the second case the centre
+\(\mu\pm i/2\) has modulus between \(1/2\) and \(1/\sqrt2\).
+Choose the logarithm with argument within \(\pi\) of the argument
+at \(z_\pm(\mu)\), breaking ties measurably. In the first two
+cases the segment from the centre stays at radius at least \(1/4\),
+so the log difference is at most \(4|y-\mu|\). Otherwise it is
+at most \(\sqrt{(\log 4)^2+\pi^2}<7/2\le14|y-\mu|\).
+Taking mean squares about this fixed log value gives the claimed
+variance. Undo the initial rotation by an imaginary translation.
+\end{proof}
+
+Apply the comparison to each fixed choice of signs, then average
+over independent fair signs. Both the joint product and the product
+of expectations average to the desired quantities. Thus
+\begin{equation}\label{eq:disk}
+                D(Y)\le 2(196v)^h\frac{h!}{(2h)!}
+                    \le 2(49e\,v/h)^h.
+\end{equation}
+The last inequality follows by bounding
+\(\sum_{j=h+1}^{2h}\log j\) below by \(\int_h^{2h}\log x\,dx\).
+Since \(k\le3h\), this proves the upper bound of
+Theorem~\ref{thm:product}.

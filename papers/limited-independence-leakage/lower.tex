@@ -1,0 +1,194 @@
+\section{Lower bounds by moment matching}\label{sec:lower}
+
+We change the law of the number of plus signs in an independent sign string.
+Lagrange interpolation lets us add an endpoint atom while preserving the low
+moments, and reflection supplies one more moment. To measure the resulting
+product error, we estimate the full interpolation remainder for a cosine.
+
+\subsection{The classical lower bound}
+
+Set $m=2h+1$ and first suppose $0<v\le m/4096$. Take the smallest even
+integer $n\ge m^2/(256v)$ and set $\theta=\arcsin\sqrt{v/n}$. Then
+$n\ge16m$ and
+\begin{equation}\label{eq:lower-frequency}
+ \frac{1}{16}\le\frac{\theta n}{m}\le\frac{1}{8}.
+\end{equation}
+Indeed $n\le(1+2/(16m))m^2/(256v)$ and $x\le\arcsin x\le \pi x/2$
+for $0\le x\le1$. For $D=\lfloor\sqrt{n/m}\rfloor$ and each integer
+$0\le r<D$, form the grid of $m$ nodes
+\[
+ x_{rj}=n/2+r+(j-h)D,\qquad 0\le j<m.
+\]
+The grids are disjoint by their residues after subtracting $n/2$, and
+each node is within $\sqrt{mn}\le n/4$ of $n/2$.
+
+Let $B\sim\operatorname{Bin}(n,1/2)$. Its central atom is maximal and has
+mass at least $1/(4\sqrt n)$ since Chebyshev's inequality puts at least
+$3/4$ of the law within $\sqrt n$ of the center. At integer displacement
+$t\le n/4$, the ratio to the central mass is at least
+\[
+ \left(\frac{n/2-t}{n/2+t}\right)^t\ge e^{-8t^2/n}.
+\]
+The first inequality for the ratio comes from multiplying successive
+binomial ratios. For the displayed bound, the logarithm of the fraction is
+at least $-8t/n$, by integrating $1/(1+x)$ from $-2t/n$ to $2t/n$.
+Thus every grid node has mass at least $e^{-8m}/(4\sqrt n)$.
+
+Write $a_{rj}$ for the Lagrange coefficient of node $x_{rj}$ in evaluation
+at $n$. Since $D\ge\frac12\sqrt{n/m}$ and
+$j!(m-1-j)!\ge((m-1)/(2e))^{m-1}$, we have
+\[
+ |a_{rj}|\le\frac{(n/D)^{m-1}}{j!(m-1-j)!}
+ \le(1024n/m)^h.
+\]
+Add mass $p=(e^{-32}m/(1024n))^h$ at $n$ and subtract $pa_{rj}/D$ at
+each node $x_{rj}$. This gives a probability law. Lagrange interpolation
+preserves all moments through degree $m-1$, including total mass, and
+the mass removed at a node is at most
+$2\sqrt{m/n}\,e^{-32h}\le e^{-8m}/(4\sqrt n)$ for $h\ge1$.
+
+Average the new law with its reflection about $n/2$ and draw $W$ from it.
+The $m$th centered moment of both $W$ and $B$ is zero, so their moments
+agree through degree $m$. Given $W$, choose a uniform sign string
+$(X_1,\ldots,X_n)$ with $W$ plus signs. The conditional probability of a
+specified pattern on $\ell$ sites, with $a$ plus signs, is
+$(W)_a(n-W)_{\ell-a}/(n)_\ell$, where $(z)_b$ is the falling factorial.
+For $\ell\le m$ its expectation agrees with that under $B$, giving $m$-wise
+independent fair signs. The variables $Y_j=e^{i\theta X_j}$ have total
+variance $n\sin^2\theta=v$. Put $f(x)=\cos(2\theta(x-n/2))$. By symmetry,
+the product expectation difference is real and equals
+\begin{equation}\label{eq:lower-product-error}
+ \E\prod_{j=1}^nY_j-\prod_{j=1}^n\E Y_j
+ =\frac{p}{D}\sum_{r=0}^{D-1}\left(f(n)-\sum_{j=0}^{m-1}a_{rj}f(x_{rj})\right).
+\end{equation}
+
+Each parenthesis is $\prod_j(n-x_{rj})$ times the divided difference
+of $f$ at the $m$ grid nodes and $n$. This divided difference equals
+$1/m!$ times the expected $m$th derivative at a uniform convex
+combination of the $m+1$ nodes. To obtain the formula, integrate the
+$m$th derivative over the simplex in the $m$ free coordinates. Holding
+the interior weights fixed, integrate first along the split of the
+remaining weight between the two extreme nodes. The fundamental theorem
+of calculus gives the difference of the two face integrals divided by
+the extreme gap, the divided-difference recursion.
+
+The weight $s$ on $n$ has density $m(1-s)^{m-1}$. Conditional on $s$,
+the normalized weights on the grid are uniform on their simplex. They
+have the law of the spacings of $m-1$ independent uniform points on
+$[0,1]$ by the constant joint density of the ordered points. Because the
+grid is equally spaced, the weighted grid average is the last node minus
+$D$ times the sum of the ordered points. Hence it has the law of
+\[
+ n/2+r+D\sum_{j=1}^{m-1}(T_j-1/2),
+\]
+where the $T_j$ are independent uniforms on $[0,1]$. Taking their
+characteristic functions, we obtain the divided difference as
+$(-1)^{h+1}(2\theta)^m/m!$ times
+\begin{equation}\label{eq:lower-sinc}
+ \int_0^1 m(1-s)^{m-1}
+ \operatorname{sinc}(\theta D(1-s))^{m-1}
+ \sin(\theta ns+2\theta r(1-s))\,ds,
+\end{equation}
+where $\operatorname{sinc} x=\sin x/x$ with value $1$ at zero.
+
+Let $a=\theta D\le1/32$ by \eqref{eq:lower-frequency} and $n\ge16m$, and
+let $R=\operatorname{sinc}(a)^{m-1}$. On $[0,1/32]$ the sinc function
+is decreasing and at least $1/2$, and its logarithmic derivative has
+absolute value at most $1$, as seen from
+$\operatorname{sinc} x=\int_0^1\cos(tx)\,dt$. Thus the sinc power in
+\eqref{eq:lower-sinc} lies between $R$ and $R e^{ms/32}$. By
+\eqref{eq:lower-frequency}, the sine is nonnegative up to
+$s=\min(16/m,1)$, where its argument is at most $2+1/16$. On
+$[1/(2m),1/m]$ the argument lies in $[1/32,3/16]$, the sine is at least
+$1/64$, and the density is at least $m/e$. This part contributes at least
+$R/(128e)$. The integral of any negative part has magnitude at most
+\[
+ R\int_{16/m}^\infty m e^{-ms/2}\,ds=2R e^{-8},
+\]
+using $(1-s)^{m-1}e^{ms/32}\le e^{-ms/2}$ for $m\ge3$. Hence
+\eqref{eq:lower-sinc} is at least $R/1000$.
+
+All remainders in \eqref{eq:lower-product-error} have the same sign.
+Their magnitudes are at least
+\[
+ (n/4)^m\frac{(2\theta)^m R}{1000m!}\ge \frac{64^{-m}}{1000},
+\]
+by \eqref{eq:lower-frequency}, $m!\le m^m$, and $R\ge2^{-(m-1)}$.
+The upper bound on $n$ gives $m/n\ge 128 v/m\ge v/k$. Since $m\le3h$,
+multiplication by $p$ proves the classical lower bound in
+Theorem~\ref{thm:product} for $v\le m/4096$.
+
+For $m/4096<v\le k$, begin with $v_0=m/4096$ and append $2k$ independent
+phases, also independent of the original signs. Each takes the conjugate
+values $\sqrt{1-u}\pm i\sqrt u$ with equal probability, where
+$u=(v-v_0)/(2k)\le1/2$. The product expectation difference is multiplied
+by $(1-u)^k\ge2^{-k}$. Since $v_0/v\ge1/4096$ and $k\le3h$, reducing
+the absolute constant in the lower bound covers this range as well.
+
+\subsection{The quantum lower bound}
+
+An encoded record of the sign string allows each logical basis state to
+use its own law. Erasing all but a small set of sites removes the
+off-diagonal terms, and the surviving marginals are uniform.
+
+\begin{lemma}[Encoded flags]\label{lem:flags}
+Let $p_0,p_1$ be laws of $k$-wise independent fair signs on $N$ sites.
+There is a two-dimensional $k$-uniform qubit subspace with an encoding
+isometry $V$ for which every diagonal data-site product has compression
+\begin{equation}\label{eq:flag-compression}
+ V^*\left(\bigotimes_{j=1}^N D_j\otimes I\right)V
+ =\operatorname{diag}\left(\E_{p_0}\prod_{j=1}^N d_j(X_j),
+                            \E_{p_1}\prod_{j=1}^N d_j(X_j)\right),
+\end{equation}
+where $D_j|x_j\rangle=d_j(x_j)|x_j\rangle$ in the basis labeled by signs.
+The remaining sites carry the identity in this product.
+\end{lemma}
+
+\begin{proof}
+We first construct an auxiliary two-dimensional $k$-uniform subspace.
+For even $L$, let $C$ be a uniformly random $L/2$-dimensional subspace
+of $\F_2^L$. The probability that a fixed nonzero vector belongs to $C$
+is $(2^{L/2}-1)/(2^L-1)<2^{-L/2}$, and the same holds for its orthogonal
+complement $C^\perp$. For $L$ large enough that
+$2\sum_{j=0}^k\binom Lj<2^{L/2}$, a union bound gives a $C$ for which
+neither subspace has a nonzero word of weight at most $k$. Also there is
+a shift $a$ so that $a+C$ contains no word of weight at most $k$, since
+the Hamming balls of radius $k$ around $C$ cover at most
+$2^{L/2}\sum_{j=0}^k\binom Lj<2^L$ words.
+
+For $b=0,1$, take $|g_b\rangle=|C|^{-1/2}\sum_{x\in ba+C}|x\rangle$.
+Distinct words in the union of the two cosets have Hamming distance
+greater than $k$, so the reduction to a set $T$ of at most $k$ sites
+kills every off-diagonal word operator. The projection of $C$ onto $T$
+is surjective, since a nonzero functional annihilating its image would
+give a word of $C^\perp$ supported on $T$. Each coset therefore projects
+uniformly onto $T$. The reduction of $|g_b\rangle\langle g_{b'}|$ to $T$
+is $\delta_{bb'}I_T/2^{|T|}$.
+
+Use $N+1$ copies of this auxiliary subspace to encode orthonormal flags
+$|F_{b,x}\rangle$ indexed by a bit $b$ and a sign string $x$. For any
+set $T$ of at most $k$ flag sites, the reductions of the flag matrix
+units are $\delta_{bb'}\delta_{xx'}I_T/2^{|T|}$ by the tensor product
+of the block identities, including blocks disjoint from $T$. The two
+encoded logical basis states are
+\[
+ V|b\rangle=\sum_x\sqrt{p_b(x)}\,|x\rangle|F_{b,x}\rangle.
+\]
+For any set of at most $k$ sites, let $S$ and $T$ denote its data and
+flag portions. The flag reduction removes terms with differing flag
+labels, while the $p_b$ marginal on $S$ is uniform. The reduction of
+$V|b\rangle\langle b'|V^*$ is consequently
+$\delta_{bb'}I_{S\cup T}/2^{|S|+|T|}$, which gives the normalized trace
+identity for every operator supported there. Full flag orthogonality
+gives \eqref{eq:flag-compression}.
+\end{proof}
+
+Apply Lemma~\ref{lem:flags} to the constructed sign law and the independent
+fair sign law, including the signs of any appended phases. Take $D_j$ to
+be the single-qubit phase of the corresponding sign variable. Its
+normalized trace is the phase mean. The flag gates are identities, so
+the total trace defect is $v$. The two diagonal entries in
+\eqref{eq:flag-compression} differ by the classical product error, and
+the distance of this diagonal matrix from the best complex scalar is
+half their separation. Decreasing the absolute constant once more proves
+the lower bound in Theorem~\ref{thm:compression}.

@@ -1,0 +1,46 @@
+\section{Approximate independence}\label{sec:approx}
+The comparison lemma separates the error due to dependence from
+the cost of reaching level \(h\). Here is one finite-alphabet version.
+We use total variation equal to half the \(\ell^1\) distance.
+
+\begin{proposition}\label{prop:approximate}
+Let \(X_j\) be independent finite-valued variables in the unit disk,
+with every positive marginal mass at least \(\alpha\).
+Let \(Y_j\) take values in the disk and suppose that on each set
+of at most \(2h\) coordinates their joint law is within total
+variation \(\epsilon\) of the corresponding \(X\) law.
+Put \(v=\sum_j\Var X_j\) and \(M=\sum_{s=0}^h\binom ns\).
+Then
+\[
+ \left|\E\prod_jY_j-\prod_j\E X_j\right|
+ \le 2(49e\,v/h)^h+
+ 2\epsilon\big[n+(2+2^h)\alpha^{-h}M\big] .
+\]
+\end{proposition}
+\begin{proof}
+Map unsupported values to a fixed supported value at each site.
+This costs at most \(2n\epsilon\) by the union bound and does not
+increase the marginal discrepancies. For a fixed sign choice
+in Lemma~\ref{lem:disk} use the reference means for both laws.
+On the original reference alphabets the evaluation map \(J\)
+still intertwines multiplication by the logs and their conjugates
+on levels below \(h\).
+
+For \(f=\sum_{|S|\le h}f_S\) decomposed by exact support,
+\(\norm{f_S}_\infty\le\alpha^{-h/2}\norm{f_S}_2\).
+The difference of the two inner products on \(f_S,f_T\) is at most
+\(2\epsilon\alpha^{-h}\norm{f_S}_2\norm{f_T}_2\).
+Sum and apply Cauchy--Schwarz to get
+\(\norm{J^*J-I}\le2\epsilon\alpha^{-h}M\).
+If \(B>1\) the proposed bound already exceeds two.
+Otherwise \(R^2=B\binom{2h}h\le4^h\) in
+Lemma~\ref{lem:comparison}. Apply that lemma and average over signs.
+\end{proof}
+
+For the power \(v^{r/2}\), take \(h=\lceil r/2\rceil\).
+In the finite-alphabet setting of Lee and Viola
+\cite[Lemma~4.1]{lv}, with \(\alpha=2^{-\ell}\), their hypothesis
+tests \(16r\) coordinates. Here \(2\lceil r/2\rceil\) suffice
+with the displayed penalty. The exact lower bound already prevents
+using fewer coordinates in general. It leaves open how much the
+penalty for approximate marginals can be reduced.
