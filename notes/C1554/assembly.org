@@ -51,7 +51,10 @@ the following imports wherever used below.
 
 Suppose the displayed value is nonzero. Choose the prescribed
 avoiding place and inert auxiliary places of [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex][§6b]], including
-the two places above 349. Use the globally split skew space
+the two places above 349. At the avoiding place use the
+[[file:source-repairs.org][residue-character construction]] with the pairing lift and
+arithmetic lift distinct. The inertia adjustment changes no
+unramified even datum. Use the globally split skew space
 of rank six and the specified holomorphic components. Outside
 the bad places the doubled and base-change products agree.
 The omitted factors are units at the center by the argument
@@ -67,7 +70,10 @@ compact at t by [[file:auxiliary.org][the flag argument]]. The following checks 
 why this extra condition can be imposed simultaneously.
 
 - On the inert compact inducing subgroups take the prescribed
-  dual types. Use the lowest real types and the hyperspecial
+  dual types. The [[file:theta-repair.org][local seesaw proof]] uses Gan–Ichino
+  4.1(v) on the tempered even input. The odd lift supplies
+  a quotient. Retain the compact induction input separately.
+  Use the lowest real types and the hyperspecial
   products above ℓ as in §6b. Include t in the set of places
   for the separated evaluation. The type vector may be a finite
   sum of tensors. The automorphic evaluations with varying
@@ -95,10 +101,11 @@ why this extra condition can be imposed simultaneously.
   the six-block and the avoiding label before using them.
 - Apply the seesaw to a term of the reverse lift with the
   nonzero period. The definite odd lift is nonzero and the
-  split calculation gives the transfer with six-block
+  split calculation gives the unramified parameters with six-block
   BC(conjugate σ₁) twisted by μ inverse and singleton 1.
-  Use [[file:auxiliary.org][the degree-one comparison]] for the corresponding isobaric
-  transfers. Keep the local packet conditions at the inert
+  First use [[file:source-repairs.org][the tempered split spectra]] to exclude longer
+  Arthur strings on both definite outputs. Apply [[file:auxiliary.org][the degree-one comparison]]
+  only to the resulting isobaric transfers. Keep the local packet conditions at the inert
   places. At ℓ the spherical Rankin integral preserves a
   nonzero period. The finite type at t has done its job.
   The definite period vector need only be fixed by suitable
@@ -135,8 +142,17 @@ The transpose is the inverse double coset. Thus λT=φᵢ(T)λ
 for the original characters. Use a for λ(δ), which need not
 have the old period valuation.
 
+For h₁ choose [[file:odd-reference.org][one reference odd tower]] before localization.
+Odd rank identifies the moving spaces up to global similarity.
+Finite adelic translations match the levels away from the
+raising place. At that place match the adjacent hyperspecial
+lattice before applying the integral intertwiner. Take the joint
+odd image with the character at this fixed level.
+
 For h₀ use the ring R of polarized lifts with the fixed
-crystalline interval. The rational tangent at θ vanishes by
+crystalline interval, using finite-length local test algebras.
+Use [[file:source-repairs.org][the distinct concentration, limit and adjoint citations]].
+The rational tangent at θ vanishes by
 Tong Liu's limit theorem and Newton–Thorne 5.2. At t the target
 is unramified tempered, so the Frobenius ratios on End have
 absolute value one and exclude the local Tate obstruction.
@@ -172,7 +188,8 @@ Chebotarev realizes the linear and affine conditions at the
 required precision, outside the full fixed support. Denote the
 rational prime by p and the inert place upstairs by w. Use the
 place checks of §6c and [[file:split-test.org][the genericity check]]. At the even
-definite relation g=(p+1)R°−I° put L=v_ϖ(φ₀(g)). The place
+definite relation g=(p+1)R°−I° use the [[file:source-repairs.org][derived incidence
+products]] with second factor p³+1 for both colors. Put L=v_ϖ(φ₀(g)). The place
 conditions and temperedness give m≤L<∞. Do not require L=m.
 
 * Test one boundary before passing to a quotient
@@ -216,6 +233,7 @@ module. Only that summand contributes to P by the avoiding
 condition.
 
 On the even side [[file:integral.org][matrix units]] give a rank-six representation
+r_S^c(3) with the selected split embedding of [[file:normalization.org][the Satake dictionary]]
 over the reduced split Hecke image S tensored with a finite
 multiplicity module U. The oriented tame calculation makes
 the relevant coinvariants copies of U/xU, with x the tame

@@ -1,0 +1,209 @@
+#+title: Source corrections and transfer order · sym5-fano-selmer
+#+date: 2026-12-13
+
+Responses to [[file:astra-cold-assembly.md][referee §§6.1, 6.3, 6.4 and 6.7]] for the
+[[file:assembly.org][direct implication]]. These are local deductions conditional on
+the indicated correspondences and external theorems. Upstream
+questions are tracked by [[file:../C1556/index.org][C1556]] and [[file:../C1557/index.org][C1557]].
+
+* A single residue character suffices for avoidance
+:PROPERTIES:
+:ID: org:01a272ce-b68a-745a-b501-e63165742115
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+In Peng A.1.3 use the notation of pp. 52–53. An element F over
+τc conjugates each ξ to its inverse. Since F commutes with F²,
+ξ(F²)²=1 and the odd order forces ξ(F²)=1. Multiplying F on
+the left by inertia of E preserves its restriction to E. Keep
+this lift for the pairing only.
+
+For the actual use of Definition A.1.2 take a sufficiently
+large degree-one avoiding prime of norm P>ℓ, P>2r, r=3,
+in the prescribed residual class. Write K=Q_P, K₁/K unramified
+quadratic, R=K(π) with π²=P, and E=RK₁. Write c for the
+involution fixing R and τ for the one fixing K₁. Fix a primitive
+P-th root ζ. On E× kill π, Teichmüller units and 1+π²O_E,
+and put
+\[
+ ξ(1+πa)=ζ^{\operatorname{Tr}_{\mathbf F_{P^2}/\mathbf F_P}(\bar a)}.
+\]
+This is a character by multiplication modulo π². It is
+c-invariant and τ-anti-invariant, also on π since −1 is
+killed. Transport by local class field theory. For i=1,…,r
+induce ξ^i from W_E to W_{K₁}. The τ-orbits {i,−i} are
+disjoint of size two, so the induced Weil representations
+are irreducible and distinct, with finite image.
+
+For s above τc the pairing on each induction in the
+right-translation model is
+\[
+ B(f,g)=\sum_{W_E\backslash W_{K₁}}f(x)g(sxs^{-1}).
+\]
+Changing representatives cancels the two factors. Right
+translation by u and sus⁻¹ respectively permutes the summands.
+The pairing is perfect by the two coset coordinates. Substituting
+x↦sxs⁻¹ and using ξ(s²)=1 gives B(g,f)=B(f,ρ(s²)g).
+This is precisely the sign test (A.2). Use the same local
+Langlands sign compatibility as Peng.
+
+Choose an arithmetic Frobenius F₀ fixing R, possible by
+adjusting by inertia over K. For t in I_E, F=tF₀ satisfies
+ξ(F²)=ξ(F₀²)ξ(t)². The restriction of ξ to inertia is onto
+the P-th roots, and squaring permutes them. Choose t giving
+ξ(F²)=ζ. The eigenvalues are ζ^{±i}. Reduction at ℓ preserves
+their orders. Each eigenvalue and each ratio of distinct
+eigenvalues has order P, hence lies outside the prime field.
+This gives the full exclusion including P² modulo ℓ. The
+arithmetic lift still acts as prescribed on the unramified
+elliptic, cyclotomic and quadratic data. Use that same lift
+in the joint image before taking its prime-to-ℓ part.
+
+This proof covers the required moving choice of a sufficiently
+large fixed avoiding place. It makes no assertion for arbitrary
+forbidden sets at a prespecified small local field. The six
+roots vary together by one cyclic parameter. The separate
+inert place q for the transitive wild orbit remains necessary
+in the present argument.
+
+* Compare the transfers only after testing their split spectra
+:PROPERTIES:
+:ID: org:01a272ce-b68a-745a-b501-e630f59e583e
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Use the split type and q-label argument of [[file:auxiliary.org][the auxiliary proof]].
+The skew auxiliary transfer is now simple, cuspidal and
+conjugate self-dual. Its archimedean exponents for the
+holomorphic dual are twice
+(7/2,5/2,3/2,−1/2,−3/2,−5/2), up to ordering and duality.
+They are distinct odd integers, exactly the parity in LTXZZ
+deformation Definition 2.3.2 for rank six. At the conjugate
+embedding use the negative reverse list. Thus Proposition
+2.3.3(1) gives temperedness before twisting. The opposite
+dual is tempered too. The splitting character is unitary.
+The even source has the same temperedness input.
+
+Apply the weak classification to the definite outputs first.
+At almost every split place the equal-rank rule and Ichino
+8.4 give parameters with all eigenvalues of absolute value
+one. For rank seven the extra character is 1. Any Arthur
+string of length at least two contributes two entries with
+ratio the residue cardinality or its inverse by Chen–Zou
+(2.4). One good split place outside both exceptional sets
+already excludes all such strings. Thus each output has
+an isobaric transfer with unitary cuspidal constituents.
+Only now use Ramakrishnan Theorem A over the quadratic
+extension, as in auxiliary.org. In particular the support
+interpolation for nonunitary tuples in that note is optional.
+For equal rank keep the first-projection and trivial splitting
+calculation. This order avoids a purity assertion about an
+unidentified definite transfer.
+
+* Derive the incidence operator on both sides
+:PROPERTIES:
+:ID: org:01a272ce-b68a-745a-b501-e62f5b129e2d
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Use q for the local residue size in this section. Write
+d=r−δ, A₀=1, A_d=∏_{i=1}^d(q^{2i−1}+1), and define
+\[
+ R^\epsilon=\sum_{d=1}^r
+ \frac{1-(-q)^d}{q+1}A_d T^\epsilon_{N;r-d},
+ \qquad \epsilon\in\{\circ,\bullet\}.
+\]
+The quotient is a polynomial. Use q³+1 as second factor
+in A_d for d≥2 throughout. The q+3 on p. 157 and p+3 on
+pp. 82–83 of LTXZZ v3 fail both checks below.
+
+- Geometric incidence. Theorem 5.7.8 gives A_d components.
+  In the excess computation of 5.8.8 the degree per component
+  is the alternating sum 1−q+⋯+(−q)^{d−1}. Indeed the
+  hyperplane kernel sequence pulled back by Frobenius has
+  Chern classes (−qH)^j, and tensoring by O(1) gives the
+  displayed sum times H^{d−1} in top degree. For rank six
+  the three degrees are 1, 1−q and 1−q+q². This gives the
+  bullet operator without invoking the printed product.
+- Spherical evaluation. Lemma B.2.4 expands I° with
+  coefficients A_d, including d=0. Lemma B.3.2 expands
+  q^{r²}∏(μ_i−q−q⁻¹) with coefficients (−q)^d A_d,
+  where μ_i=α_i+α_i⁻¹. Subtraction cancels d=0 and gives
+  (q+1)R°−I° equal under Satake to the negative of that
+  product. The last line of the proof of B.3.6 intertwines
+  each T separately, hence also these corrected combinations.
+
+For the derivative check substitute Notation 1.3.1 into
+R°+(q+1)T°. Its coefficient at r−d becomes
+\[
+ \frac{1-(-q)^d}{q+1}A_d + d_{d,q}
+       +\frac{(-q)^{d+1}-1}{q+1}A_d
+   = d_{d,q}-(-q)^d A_d .
+\]
+This is exactly the negative coefficient in Lemma B.3.4.
+Thus the simple-root derivative used for the splitting
+and the raising relation use a single normalization.
+At the selected prime q=p, L is finite by temperedness,
+and L≥m by the chosen congruence. No equality L=m or
+inversion of an incidence determinant globally is needed.
+
+* The coefficient and concentration inputs
+:PROPERTIES:
+:ID: org:01a272ce-b68a-745a-b501-e62edd481c81
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+Yang–Zhu v2 Example 1.3, Conjecture 1.4 and Theorem 1.5
+use a hyperspecial test prime >2, abelian type and mod-ℓ
+coefficients with ℓ larger than the simple Coxeter numbers.
+The numbers here are 6 and 7. Use [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::484][§6b lines 484–505]]
+for both split factors, realizing the joint classes outside
+the finite exclusions at each level. No ratio for distinct
+positions equals the cyclotomic value. This includes a
+cyclotomic value of one with pairwise distinct roots.
+Properness combines the two bounds in degree N−1.
+Extend residue fields faithfully to the algebraic closure
+for the test. Localize further at the full character.
+The coefficient exact sequence and Nakayama give integral
+concentration and freeness over O.
+
+In [[file:adjoint-check.org][the tangent test]] use finite-length local O-algebras.
+Tong Liu 2007, Conjecture 1.0.1 proved there, permits a
+different pair of lattices for every reduction modulo ℓⁿ
+in the same shifted weight interval. The adjoint citation
+is Newton–Thorne, Adjoint Selmer groups of automorphic
+Galois representations of unitary type, Theorem 5.2 with
+the enormous-image check of Example 2.35. The existing
+NewtonThorne key in the frozen bibliography serves the
+distinct symmetric-power functoriality input.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272ce-b68a-745a-b501-e62def5f81a4
+:ADDED: [2026-12-13 Sun 21:27]
+:END:
+
+The Frobenius discrepancy is forced by the two different
+extensions of the same residue action. The corrected lift
+only needs the first principal-unit layer. No logarithm,
+large conductor, or independent eigenvalue choices survive.
+The incidence coefficient is independently forced by the
+point count and the Satake expansion. The derivative identity
+removes a further apparent choice. Tempered inputs eliminate
+the nonunitary interpolation step. Classification including
+the upstream status in [[file:normalization.org][normalization.org]] and geometric
+comparison remain imports. The two upstream drafts concern
+specific versions and have not been sent.
+
+Partial primary reads in the cached extracts. Peng v1
+5046–5231 and PDF p. 53. LTXZZ rank-zero v3 556–611,
+7343–7356, 8013–8097, 18014–18053, 18576–18603, 18887–18937,
+19119–19257 and PDF p. 157. Hashes respectively
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664
+and 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
+LTXZZ deformation v1 394–429, SHA-256
+fce1c9ae227dc1fcbc2fa712ae0034f7454b77595f63b927a7bdc7237f81292a.
+[[https://arxiv.org/abs/2505.04329v2][Yang–Zhu v2]] 93–112 and 133–142,
+16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea.
+Tong Liu pp. 633–634 and Newton–Thorne v2 2925–2937,
+see [[file:adjoint-check.org][the tangent source record]].
