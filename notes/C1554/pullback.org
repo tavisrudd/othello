@@ -1,0 +1,189 @@
+#+title: An arithmetic pullback on two individual varieties · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private alternative under [[file:hypotheses.org][the direct inputs]]. The generic
+product and the regulator can be omitted even at 29 by using
+the de Rham comparison of a finite diagram. The intersection
+number on the special product in LTXZZ 5.11.5(3) remains.
+Keep the [[file:edge-to-reciprocity.org][graph construction]] as a check.
+
+* The global class
+:PROPERTIES:
+:ID: org:01a27573-6319-74d8-8fb3-f85eae995f73
+:ADDED: [2026-12-14 Mon 09:47]
+:END:
+
+Use the two generic varieties \(X_0,X_1\) over \(F\), with
+twist three. Equations (5.21)–(5.23) of LTXZZ v3 identify
+the Shimura morphism \(m:X_0\to X_1\) times the identity
+on the auxiliary torsor with the generic restriction of the
+morphism of models. Keep all indices for descent.
+
+Use the [[file:fermat-lift.org][fixed lift]] and [[file:odd-contraction.org][global invariance of the odd functional]].
+Perfect duality in middle degree with total twist six gives
+global invariance of the geometric class \(\bar\kappa\).
+This requires the Frobenius-fixed version. Agreement on a
+single inertia class would be insufficient.
+
+Write subscripts \(1,0\) for the adjoint odd and original
+even localizations. By concentration and Hochschild–Serre,
+\[
+ H^6(X_1,\mathcal O(3))_1 =
+ H^6(\bar X_1,\mathcal O(3))_1^{G_F},\qquad
+ H^6(X_0,\mathcal O(3))_0=H^1(F,A).
+\]
+Only geometric degrees six and five respectively survive.
+Use finite coefficients first. Freeness in the surviving
+degree gives concentration by the coefficient sequence.
+An ideal annihilating the finite geometric Hecke image kills
+each graded piece of the arithmetic filtration, hence a
+bounded power kills the abutment. The residual idempotents
+persist through this nilpotent thickening.
+
+Let \(\kappa_F\) be the unique odd lift, taken in the indicated
+summand of full arithmetic cohomology. Define
+\[
+                     b_0=[m^*\kappa_F]_0.
+\]
+Over the maximal unramified field at \(w\), the arithmetic
+restriction of the model class agrees with the restriction
+of \(\kappa_F\) by the same uniqueness. Pull back the actual
+integral model lift by the actual morphism, then localize the
+even restriction diagram. This gives the extension for
+[[file:translated-row.org][the translated test]] without any equivariance assumption on
+\(m\) for independent Hecke actions.
+
+In degree five the localized arithmetic groups are zero on
+the odd side and finite invariants on the even side. Thus
+passing to limits introduces no derived-limit ambiguity.
+Continuous \(H^1\) with inverse-limit coefficients equals the
+limit of \(H^1\) here. Each finite-level class has a finite
+set of cocycle representatives since coboundaries are finite.
+For compatible classes any finite list of compatibility
+requirements can be met by going to the largest index.
+Compactness gives compatible representatives. The same
+argument with cobounding vectors proves injectivity.
+No finiteness of global \(H^1\) is assumed.
+
+* At 29 replace transfers by pullbacks
+:PROPERTIES:
+:ID: org:01a27573-6319-74d8-8fb3-f85dac5af652
+:ADDED: [2026-12-14 Mon 09:47]
+:END:
+
+Work over the local field \(k\) with coefficient field \(K\).
+Take finite integral combinations of Hecke correspondences
+representing the localized idempotents on all integral
+geometric cohomology groups, by lifting in the finite image
+over the complete DVR. Use their squares as \(e_i\). Indeed
+on every unselected component the original operator kills
+both ends of
+\[
+ 0\to H^j(\mathcal O)/29^n\to H^j(\mathcal O/29^n)
+       \to H^{j+1}(\mathcal O)[29^n]\to0 ,
+\]
+so its square kills the extension. On the selected degrees
+freeness gives the identity. We do not need idempotents on
+complexes.
+
+Put \(f=e_0m^*e_1\). All geometric cohomology maps vanish
+since the selected degrees differ. On \(\kappa_F\) the
+operator \(e_1\) acts as identity by the single-term edge.
+The projection to \(A\) of the filtration-one edge of
+\(f\kappa_F\) gives \(b_0\) at this place, since \(e_0\)
+acts as identity on the selected term.
+
+Finite étale base change expresses \(f\) as a sum with
+coefficients of \((b_i)_*a_i^*\), with \(b_i:Y_i\to X_0\)
+finite étale and \(a_i:Y_i\to X_1\). Take a common finite
+étale cover \(q:Y\to X_0\) ordering the sheets of every
+\(b_i\), componentwise if necessary. The map \(h=q^*f\)
+is a linear combination of ordinary pullbacks by morphisms
+\(Y\to X_1\), since trace for a split covering adds the
+maps from the sheets. These identities hold integrally on
+geometric and arithmetic cohomology. Use the trace divided
+by the degree of \(q\) only at the end over \(K\).
+
+* The extension seen by the diagram
+:PROPERTIES:
+:ID: org:01a27573-6319-74d8-8fb3-f85c5125c83b
+:ADDED: [2026-12-14 Mon 09:47]
+:END:
+
+Use the geometric cone of \(h\) on étale complexes, with
+\(d(e,a)=(de+ha,-da)\). Its degree-five cohomology gives
+\[
+ 0\to H^5(\bar Y)\to H^5(\operatorname{Cone}h)
+                       \to H^6(\bar X_1)\to0 ,
+\]
+since the geometric maps in degrees five and six vanish.
+Pull back along \(1\mapsto\bar\kappa\). The connecting class
+is the edge of \(h\kappa_F\). To see the sign, write the
+first two terms of the arithmetic lift as \(a_0,a_1\)
+with \(da_0=0,\ \delta a_0=da_1\), using total differential
+\(\delta+(-1)^i d\) in Galois degree \(i\).
+Choose \(t\) with \(dt=h a_0\). The edge is
+\(h a_1-\delta t\). In the cone \((-t,a_0)\) lifts the
+geometric class and
+\[
+     \delta(-t,a_0)+d_{\rm cone}(0,a_1)=(h a_1-\delta t,0).
+\]
+These are identities in the finite-coefficient sequences.
+Take the same finite diagram of pullbacks on the coefficient
+tower. Geometric cohomology including that of the cone is
+finite at each stage, so cohomology of its derived limit
+is the ordinary limit. Rationalize. Pushing the resulting
+extension out by the normalized étale trace on \(H^5(\bar Y)\)
+and the even projection gives exactly the local \(b_0\).
+
+Now apply the comparison to the two objects with the finitely
+many parallel morphisms **as a diagram**, before taking the
+linear combination and the cone. Nekovář–Nizioł, Theorem 4.3
+and Remark 4.12, give the functorial de Rham comparison in
+this form. Both spaces are smooth proper. With the common
+twist first suppressed, this identifies the cone cohomology
+over \(B_{\rm dR}\) equivariantly with that of the analogous
+de Rham cone over \(k\otimes_{\mathbf Q_{29}}K\) extended to
+the period ring. Indeed a diagram comparison respects finite
+sums, scalar coefficients and the cofiber defining the cone.
+Flat extension commutes with its cohomology. Restore the
+common Tate twist. The middle representation is therefore
+de Rham. This uses the natural comparison on complexes of a
+finite diagram. Equivariance on the two separate lists of
+cohomology groups would be insufficient.
+
+The pullback of the extension lies in a direct sum of de Rham
+representations and the pushout is a quotient of such a sum.
+Thus \(b_0\) satisfies \(H^1_g\) without assuming closure
+under arbitrary extensions. This proof compares no Hecke
+trace on the de Rham side. Finish with the [[file:direct-coordinate.org][quotient at m]]
+and [[file:edge-to-reciprocity.org][crystalline purity, the torsion pushout and local duality]].
+
+* Source boundary and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27573-6319-74d8-8fb3-f85b3f23fee8
+:ADDED: [2026-12-14 Mon 09:47]
+:END:
+
+Partial primary checks of [[https://arxiv.org/pdf/1912.11942v3#page=88][LTXZZ v3]], pp. 88–89,
+(5.21)–(5.23), and [[https://arxiv.org/pdf/1309.7620v5#page=44][Nekovář–Nizioł v5]], notation on p. 8,
+Proposition 3.14(1), construction before 4.3, Theorem 4.3
+and Remark 4.12 on p. 53. Cached PDF SHA-256 values for
+=arXiv:1912.11942= and =arXiv:1309.7620= respectively are
+=84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=
+and =97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0=.
+
+- The possible Bockstein ambiguity disappears on squaring
+  the chosen geometric operators. The cover removes all
+  transfer comparisons. Any denominator from its degree
+  appears only in the rational local test.
+- Sol and Terra independently suggested the common cover and
+  checked the cone sign. Terra located Remark 4.12. These are
+  directed model checks. The earlier isolated review of the
+  graph route did not cover this alternative.
+- The precise specialist question is compatibility of the
+  comparison with the cofiber of the finite linear combination
+  of pullbacks, including descent to the stated local field.
+  The [[file:open-complement.org][open-complement proof]] only needs ordinary cohomological
+  comparison and remains a fallback. The global arithmetic
+  pullback makes no assertion of algebraicity for \(\bar\kappa\).
