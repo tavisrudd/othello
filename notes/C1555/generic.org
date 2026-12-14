@@ -1,0 +1,133 @@
+#+title: C1555 · A uniform split-prime test for Λ6
+#+date: 2026-12-13
+
+Zero full external reads. Two partial primary preprint reads listed
+below. This checks the Λ6 step of [[file:bridge.org][the moving-prime argument]]
+directly in rank six. Assume the even automorphic realization,
+local compatibility outside the omitted places and full residual
+elliptic image on $G_F$ as in that argument.
+
+* Verdict and quantifiers
+:PROPERTIES:
+:ID: org:01a27222-8f47-7656-a4f1-be15e6adb691
+:ADDED: [2026-12-13 Sun 18:19]
+:END:
+
+For every sufficiently large surviving coefficient prime ℓ the
+proposed diagonal class suffices. It is enough to have one
+generic spherical character at one auxiliary rational prime
+for each proposed level and finite enlargement of the omitted
+set. The auxiliary prime may change with these choices.
+
+Fix $F=\mathbf Q(\sqrt3,\sqrt{-11})$, its real quadratic
+subfield $F^+$, a standard indefinite Hermitian space of dimension
+six, a finite enlargement of the omitted places and a neat level
+as in P, Definition 3.2.5. The group is the restriction of
+scalars of its unitary group. The signature is (5,1) at one
+real place and definite at the other, so the variety has
+dimension five. A rational isotropic line would stay isotropic
+at the definite place. Thus there are no proper rational
+parabolics and the variety is proper by the compactness
+criterion. Its datum is of abelian type. The unitary PEL datum
+with common rational similitude has entries
+$\mathrm{diag}(z,\ldots,z,\bar z)$ and $zI$, both with multiplier
+$z\bar z$. It has the same derived group and adjoint datum.
+See also [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::339][sym5-fano-selmer, 06b]] for this argument.
+The absolute simple factors of the adjoint group have type
+$A_5$, hence Coxeter number six.
+
+* Two test primes
+:PROPERTIES:
+:ID: org:01a27222-8f47-7656-a4f1-be144eaa58db
+:ADDED: [2026-12-13 Sun 18:19]
+:END:
+
+Choose distinct odd rational primes p and t,
+different from ℓ, avoiding every rational prime below the
+enlarged omitted set and all bad primes. Require splitting
+completely in F and arithmetic Frobenius conjugate to
+$\mathrm{diag}(2,3)$ on the elliptic ℓ-torsion. This is possible
+by the full image over F and Chebotarev in the compositum over
+the rationals. Both p and t are six modulo ℓ by the determinant.
+In particular, the local group at each prime is a product of
+two copies of $\mathrm{GL}_6$ with hyperspecial level.
+
+At p the Satake roots in each factor are, up to common scalar
+and orientation, $2^i3^{5-i}$ for $0\le i\le5$. This follows
+from local compatibility. Rationality of the elliptic curve
+over the base field $\mathbf Q$ makes the same test valid in
+both factors. Common normalization and Tate twists cancel.
+All ordered off-diagonal ratios are $(2/3)^j$ for
+$1\le |j|\le5$. None equals 1, 6 or its inverse over the
+rationals, by valuations at two and three. Exclude coefficient
+primes dividing the nonzero numerators or denominators of the
+corresponding differences. This finite list is independent of
+the fibre. In YZ, Definition 1.1 and Example 1.3, genericity
+excludes the cyclotomic ratio. Strong genericity additionally
+excludes one. Both hold here. There are no roots between
+different factors, since the adjoint quotient of Lie algebras
+by the torus is a direct sum. No cross-factor separation is
+needed.
+
+For precision about neatness away from p, use t to refine the
+level if necessary. Impose first principal congruence at t on
+both factors. This forces neatness away from p since all
+eigenvalues there are in $1+t\overline{\mathbf Z}_t$,
+which is torsion free for odd t. The index is
+$|\mathrm{GL}_6(\mathbf F_t)|^2$ and prime to ℓ after excluding
+the fixed divisors of $\prod_{i=1}^6(6^i-1)$. The level map
+between neat Shimura varieties is finite étale. Here rational
+central units in a compact level form a finite group by the
+CM norm-one condition and are trivial by neatness. Pullback
+is injective modulo ℓ by trace, compatibly with the p-Hecke
+action. Thus it suffices to work at the refined level.
+
+* Concentration and limits
+:PROPERTIES:
+:ID: org:01a27222-8f47-7656-a4f1-be1359c00c28
+:ADDED: [2026-12-13 Sun 18:19]
+:END:
+
+YZ, Theorem 1.5, applies at p with coefficients in the algebraic
+closure of the residual field, since $\ell>6$. After localization
+at the specified spherical character it gives ordinary degrees
+5 through 10 and compactly supported degrees 0 through 5.
+Properness identifies the two. The same vanishing outside
+degree five holds at the original level by the injection.
+Further localization at the full away-from-omitted character
+preserves vanishing, since the p-algebra is among those factors.
+Equivalently a simultaneous eigenspace with that character
+in another degree would survive the p-localization. Extension
+of the residue field is faithful. This is P, Definition 3.2.5
+with all its level quantifiers, as required in Definition 5.1.6.
+
+The hypothesis about tower multiplicities is a separate
+input. This proof imports the generic vanishing theorem as
+stated. It does not audit its proof, prove residual surjectivity,
+or transfer a statement about a single test prime to levels
+where that prime itself has been omitted.
+
+* Sources and mystery ledger
+:PROPERTIES:
+:ID: org:01a27222-8f47-7656-a4f1-be12011eecb3
+:ADDED: [2026-12-13 Sun 18:19]
+:END:
+
+- YZ · Xiangqian Yang and Xinwen Zhu, [[https://arxiv.org/abs/2505.04329v2][On the generic part of the
+  cohomology of Shimura varieties of abelian type]], depth =partial=,
+  shared cache =arXiv:2505.04329= v2, SHA-256
+  =16020a25c17633ba2b8e880b9c8bd8d7fffe090755a5095d585fcdabf023e5ea=.
+  Extract lines 1–13, 62–143 and 8896–8925. Definition 1.1,
+  Example 1.3, Conjecture 1.4 and Theorems 1.5 and 4.61.
+- P · Hao Peng, [[https://arxiv.org/abs/2509.18615v1][On the Beilinson–Bloch–Kato conjecture for
+  polarized motives]], depth =partial=, shared cache
+  =arXiv:2509.18615= v1, SHA-256
+  =795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664=.
+  Extract lines 960–1019, 1023–1111, 2695–2714, 4037–4060,
+  4092–4110 and 5709–5710. Definitions 3.1.9, 3.2.1,
+  3.2.5, 5.1.6, Proposition 3.2.2 and proofs of Lemmas 3.8.2
+  and 5.1.7.
+- ej and tt · Two primes with the same test class ensure an
+  explicit neat refinement prime to ℓ while preserving the
+  test at p. The uniformity concern in Λ6 is resolved under
+  the stated inputs. No uniform size bound on p or t is needed.
