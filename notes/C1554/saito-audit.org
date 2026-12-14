@@ -1,0 +1,282 @@
+#+title: Finite coefficients in the supported monodromy calculation
+#+date: 2026-12-13
+
+* Verdict for the second review
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-370e4ca5011c
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+The geometric question in [[file:reviews-2.org][the second disposition]] has a short
+answer for the two real quadratic bases. Saito gives the filtration
+and the monodromy arrow already over Λ = Z/ℓᵐ. The constant-sheaf
+factorization and its vertex map follow from his kernel filtration.
+The supported arrow is supplied by functorial specialization applied
+to the support counit. Its cycle normalization can be checked on the
+fine graph before taking finite étale traces. No separate conjecture
+about a supported filtered lift is needed.
+
+Use the [[file:cone-compatibility.org][constant-sheaf cone proof]] to identify *which* lift and
+[[file:filtered-check.org][the two exact sequences]] for the integral denominators. Neither
+Saito's spectral sequence alone nor Liu's nice-coefficient theorem
+does that work here. Retain the geometric models of LTXZZ, with the
+projective bundle correction, ordinary étale six operations, and
+the definition of the étale Abel–Jacobi boundary as external inputs.
+This check concerns the local comparison only.
+
+* The precise properness input
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-370d115e9686
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+Work over the trait of LTXZZ v3 §5, first on each geometric
+component of the auxiliary finite étale torsor. At both ranks
+the real field is different from Q. Remark 5.2.8, *first sentence*,
+gives generic properness. Its later smooth reduction assertion
+concerns other places and is unnecessary. The isomorphism (5.2)
+and quasi-projectivity imply generic projectivity. The last
+sentence of Theorem 5.2.5(1), p. 57, asserts the equivalence of
+projectivity of (5.1) and of its generic fibre for these models.
+This extra theorem is essential to this shortcut. Its proof calls
+the projectivity assertion well known. We import it explicitly.
+
+Thus the two factors are projective over the common torsor, as
+are their fibre product P and the blowup Q in 5.11.1(3). The
+torsor is finite over the base. By 5.11.3 the model Q is strictly
+semistable of relative dimension 11. Work with its actual
+components after unramified splitting. In particular proper base
+change compares generic cohomology with sections of nearby cycles
+also for the generic supported complex. It does not identify that
+complex with restriction of the closure support to the special
+fibre. This distinction matters even with properness.
+
+* Where the required maps come from
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-370cd8d45ba7
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+Saito's numbering here is that of the author PDF linked below.
+Let R = RΨΛ, ν = T−1, with t_ℓ(T) a generator of Z_ℓ(1). Omit
+the common twist six. Use the abelian category of perverse sheaves
+shifted by −11 on the geometric special fibre. Kernels and images
+in this paragraph are taken there.
+
+1. Lemma 2.2.1 and Corollary 2.2.2(1,2), pp. 18–20, identify
+   F_i = ker ν^{i+1} with ordinary truncation τ_{≤i}R and use
+   G^j = im ν^j. Lemma 2.1.3 gives
+   \[
+    M_r=\sum_{i-j=r}(F_i\cap G^j),\qquad
+    \nu M_r\subset M_{r-2}.
+   \]
+   In particular the map R/M₀ → R/M_{−2} is induced by the
+   actual operator ν. No logarithm, factorial or rational
+   splitting occurs.
+2. The unit Λ → R is the inclusion F₀ → R. Indeed it induces
+   the canonical identification on ordinary degree zero, and
+   Λ lies in ordinary degrees ≤0. Since G⁰ = R the term
+   F₀ ∩ G⁰ lies in M₀. Corollary 2.2.2(4) resolves F₀ by the
+   alternating complex of closed strata, starting at a₀*Λ.
+   Its first quotient is the map Λ → a₀*Λ given by restriction
+   to all vertices. By the convolution description (Corollary
+   2.1.4 and Proposition 2.2.3) this is exactly the composite
+   to gr₀ᴹ. There is no triple-stratum component of this map.
+3. Proposition 2.2.3, p. 21, gives terms
+   a_{i+j,*}Λ(−i)[−i−j] in grade i−j. They have ordinary
+   degrees ≥0, as required in the cone proof. Corollary
+   2.2.2(5) identifies the induced arrow from (i,j) to
+   (i−1,j+1) for i>0 with the tame generator on twists,
+   zero at the end. This is the unit on the triple component
+   used in the denominator argument once the tame basis is fixed.
+4. Apply Corollary 2.2.4 and Proposition 2.2.6, pp. 21–25.
+   The first differential is the sum of alternating restriction
+   and Gysin. Use one order throughout, e.g. circle-circle,
+   circle-bullet, bullet-bullet, bullet-circle as in LTXZZ
+   p. 105. Saito pp. 25–26 explains the sign change on transposing
+   the double complex. Do not insert that change into only one map.
+
+If the projectivity assertion is set aside, steps 1–3 are local
+and unchanged. In step 4 the properness hypothesis occurs in
+the stated abutment and the proposition as printed. For sections
+of R the same first differential follows from the proof. Apply
+sections to the two adjacent filtration extensions on pp. 23–24.
+For restriction use the two-term stratum complex in the proof of
+(2.2.6.2). For Gysin reduce to j=0 by ν on the graded terms,
+which commutes with boundaries by filtered functoriality. The
+dual two-term extension on p. 25 and Lemma 1.1.5(2) identify the
+boundary, including its sign, before any generic comparison.
+Use 5.11.2 only on the ambient complex in this variant and the
+semipurity comparison of [[file:filtered-check.org][the supported argument]].
+
+* The graph and its supported class
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-370b92ce1533
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+At a compatible fine level let Γ be the graph of (5.21) and use
+(5.22) on the special fibre. The strict transform is isomorphic
+to Γ. Indeed take local equations x,y for the two source divisors
+and X,Y for the target, with xy = XY = π, absorbing units and
+using a unit equation for a missing divisor. The first equation
+in each pair cuts out the circle component. By (5.22), on the
+graph X = ax and Y = by. As π is a nonzerodivisor, ab = 1.
+The blowup ideal (x,X) pulls back to (x). The resulting lift
+of Γ is a closed immersion since it is a section of the separated
+base change over Γ. The generic graph is dense in this lift.
+
+In the blowup chart with X/x invertible one has X = ax and
+y = aY. Only the two matching vertices meet the lifted graph.
+Their restrictions are precisely its circle and bullet fibres
+with multiplicity one. The same computation works on the smooth
+locus with just one component. Thus the fine closure is itself
+strictly semistable of relative dimension five, regular, and
+its intersections with the matching vertices are smooth of
+codimension six in those vertices.
+
+For the immersion i of this lifted graph in Q, transitivity of
+exceptional pullback and Saito Proposition 1.1.1(2), p. 6, applied
+to the structural maps of Γ and Q give
+\[
+ Ri^!\Lambda_Q\simeq\Lambda_\Gamma(-6)[-12].
+\]
+The isomorphisms used here are normalized by the trace. The
+supported class is the section 1 after twisting and shifting.
+It restricts on the generic fibre to the graph's ordinary
+fundamental class by smooth purity. On each matching vertex,
+restriction still has support on the indicated smooth graph.
+By smooth purity its supported degree-twelve group with twist
+six is H⁰ of that graph. The value on each component is determined
+on its dense open away from the other vertex. There both schemes
+are smooth over the trait and the graph is a transverse section
+in smooth local coordinates. Equivalently its local class is the
+product of the six parameter classes, which restrict to the
+same parameter classes on the fibre. Thus the value is 1.
+This verifies the vertex assertion used in 7.2.8(3), without
+a regularity assumption on an image at a coarser level.
+
+For a closed support Z write A_Z for the total-space complex
+i_{Z*}Ri_Z^!Λ. With k the geometric special inclusion and η the
+geometric generic fibre, the square
+\[
+\begin{array}{ccc}
+ k^* A_Z &\longrightarrow& \Lambda\\
+ \downarrow && \downarrow\\
+ R\Psi((A_Z)_\eta)&\longrightarrow&R\Psi\Lambda
+\end{array}
+\]
+is the naturality square of specialization for the counit.
+Open restriction to the generic fibre and separable base change
+give the generic support complex in the lower left. Equivalently
+one can construct the square with the fibre of the map to the
+open complement. Apply the square to the same supported class
+on the trait. The two images coincide by the unit of adjunction.
+This proves the comparison used in Liu (2.19) without equating
+the left objects. Taking cones functorially and applying ν after
+restriction to the chosen generator now gives exactly the setup
+of [[file:cone-compatibility.org][the factorization lemma]]. It is the top arrow followed by
+Λ → F₀ → M₀ that supplies the triangle to the filtered quotient.
+
+* Traces and coefficients
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-370a8d315f27
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+For the finite away-level correspondences use neat levels and
+refine to compatible levels before taking a graph. In Definition
+5.2.1 a level refinement replaces the prime-to-p orbit by the
+finite set of finer orbits, a locally constant finite étale
+choice since the prime-to-p Tate modules are lisse. Translation
+identifies conjugate levels. The two strata are defined by the
+same de Rham conditions before and after refinement. The product
+and blowup therefore commute with these level changes by flat
+base change. At the level of 7.2.7 use the finite pushforward of
+the fine graph with its multiplicities, as on p. 123.
+
+Pullback and trace for these finite étale arrows commute with
+the square and with the filtrations. Indeed étale base change
+identifies nearby cycles, and on a splitting cover the maps
+are diagonal and summation, including for the complexes with
+supports. These are the natural unit and trace maps, so the
+identities descend. On pushing forward, enlarge supports to
+their finite union using the natural maps of support functors.
+No division by the degree and no smoothness of that union are
+required. For the auxiliary torsor use permuted components as
+in [[file:cone-compatibility.org][the cone argument]]. These checks concern the specified
+level changes, not arbitrary ramified correspondences.
+
+For each transition Λ_{m+1} → Λ_m view the two objects over
+Λ_{m+1} by restriction of scalars. This is exact for the perverse
+hearts by the stalk and costalk conditions. Nearby cycles with
+these coefficients give a ν-equivariant morphism. Kernels,
+images, intersections and sums give maps of filtrations by
+functoriality. In the graded formulas these are the usual
+coefficient maps, since Saito's identifications use Kummer
+classes, their products and the alternating component maps.
+The graph classes are also compatible, as checked on smooth
+dense opens with the trace normalization. No tensor product
+is asserted to preserve a kernel.
+
+Take limits of the cohomology diagrams. The groups at finite
+level are finite by constructibility and the finite-type
+geometric fibres. This also applies to the cones, kernels
+and images. Mittag-Leffler therefore gives compatible lifts
+onto the supported kernels and no derived-limit error. Only
+then use the integral strata vanishings and extend scalars to
+the finite free coefficient ring. In particular no assertion
+that a localized torsion spectral sequence is nice is needed.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-3709f98097ed
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+- Settled. The constant term in the kernel filtration supplies
+  both specialization and its normalization on the vertices.
+  The filtration is available at every finite coefficient level.
+- Settled. The actual blowup preserves the fine graph because
+  the two local scale factors are reciprocal. Computing before
+  trace avoids a singular-image purity assumption.
+- Remaining scope. Projectivity is quoted from 5.2.5(1), whose
+  proof does not expand this assertion. The section-level route
+  above avoids dependence on it given the ambient comparison.
+  No additional unresolved supported comparison was found for
+  the fine graph and the specified away-level operations. This
+  says nothing about the separate concentration, incidence
+  eigenvalues, regulator or initial cycle gates.
+
+* Primary sources and depth
+:PROPERTIES:
+:ID: org:01a27307-a591-77ad-b4c5-37089f3f315b
+:ADDED: [2026-12-13 Sun 22:30]
+:END:
+
+Directed partial reads. Page numbers in the first item refer
+to the author's version. The journal numbering in Liu differs.
+
+- [[https://www.ms.u-tokyo.ac.jp/~t-saito/pp/wmr2r.pdf][Takeshi Saito, Weight spectral sequences and independence of ℓ]],
+  9 June 2003 author PDF, cache key [[https://doi.org/10.1017/S1474748003000173][10.1017/S1474748003000173]].
+  Setup pp. 5–6, Proposition 1.1.1, Lemma 1.1.5 statement,
+  pp. 18–22 Lemmas 2.1.3, 2.2.1, Corollary 2.2.2 and
+  Proposition 2.2.3, Corollary 2.2.4, pp. 23–26 Proposition
+  2.2.6 and its boundary diagrams, §§2.3.1 and 2.3.3 statements.
+  SHA-256 =a4d564c3e632458e7856ac0133430412e40abc9d26a8cdc39e88747473aa3109=.
+- [[https://arxiv.org/abs/1511.08268v2][Liu, arXiv:1511.08268v2]], §2 opening, (2.2), Theorem 2.18
+  pp. 14–16, Steps 2, 4–7 including (2.19)–(2.20),
+  Proposition 2.19 p. 17. The latter's singular-locus
+  condition motivates the calculation at fine level.
+  SHA-256 =1fa785a5836280044133bc015982102503194d25219908ddab270c31eada2436=.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ, arXiv:1912.11942v3]], coefficient conventions p. 9,
+  §§3.5.4–7, 5.2.1–5, (5.1)–(5.2), 5.2.7–8 pp. 56–59,
+  (5.21)–(5.22) p. 88, 5.11.1–3 and (5.27) pp. 97–99,
+  signed maps p. 105, cycle before 7.2.7 p. 123 and proof
+  of 7.2.8(3) p. 126. No use of the asserted triviality
+  of the exceptional projective bundle.
+  SHA-256 =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+- Liu cites [[https://doi.org/10.2969/aspm/03610153][Fujiwara]] for purity. Metadata only in this audit,
+  original PDF unavailable from the publisher endpoint.
+  The graph calculation uses Saito 1.1.1(2) and smooth
+  purity instead.
