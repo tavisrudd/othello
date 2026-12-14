@@ -4,9 +4,10 @@ Tavis Rudd · December 2026
 
 [Read the paper](frobenius_avoidance.pdf) · [Source](frobenius_avoidance.tex) · [Verification](verification/README.md)
 
-**We prove a criterion for avoiding a prescribed finite set of ratios
-between residual Frobenius eigenvalues in an irreducible
-conjugate-orthogonal Weil representation.** We fix an unramified
+**We determine which finite sets of residual Frobenius ratios can
+be avoided for every finite list of forbidden eigenvalues in
+an irreducible conjugate-orthogonal Weil representation.**
+We fix an unramified
 quadratic extension of a $p$-adic field, with $p$ odd, and an
 even dimension $n$. The eigenvalues themselves can always avoid
 any finite set. Arbitrary simultaneous exclusions of eigenvalues and

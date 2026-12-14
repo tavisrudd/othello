@@ -30,9 +30,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove a criterion for avoiding a prescribed finite set of ratios
-between residual Frobenius eigenvalues in an irreducible
-conjugate-orthogonal Weil representation. We fix an unramified
+We determine which finite sets of residual Frobenius ratios can
+be avoided for every finite list of forbidden eigenvalues in
+an irreducible conjugate-orthogonal Weil representation.
+We fix an unramified
 quadratic extension of a \(p\)-adic field, with \(p\) odd, and an
 even dimension \(n\). The eigenvalues themselves can always avoid
 any finite set. Arbitrary simultaneous exclusions of eigenvalues and
@@ -54,7 +55,8 @@ Let \(K/\Q_p\) be finite, with \(p\) odd and residue cardinality
 Frobenius of \(E\). We wish to choose a representation \(\rho\)
 of \(W_E\) and a lift \(F\) so that the eigenvalues of
 \(\rho(F^2)\) avoid a finite list after reduction modulo \(\ell\).
-What changes if we also prescribe a list of forbidden ratios?
+Which ratios can we forbid while retaining this freedom for
+every finite list of eigenvalues?
 
 One cycle explains the difference. If Frobenius permutes \(h\)
 lines cyclically, its characteristic polynomial on them is \(X^h-a\).
@@ -123,12 +125,13 @@ on the reduction.
 The divisor \(f\) records the prime-to-\(p\) part of the number
 of inertia constituents. Inside each such constituent tame inertia
 permutes the wild constituents cyclically. Conjugation followed by
-duality gives a square root of the Frobenius permutation. The
-exclusion of \(B_*\) forces its cycles to be even. From its affine
-action on the tame indices we find a single Frobenius cycle whose
+duality gives a permutation \(A\) of the resulting blocks.
+Avoiding \(B_*\) forces the cycles of \(A\) to be even.
+Frobenius acts by \(A^2\). From the affine return of \(A\)
+to one inertia space we find a single Frobenius cycle whose
 length is divisible by \(H_f\). Conversely we construct an induction
 in which every Frobenius cycle has length dividing \(H_f\).
-A normal basis lets us vary the scalar products along the cycles
+A normal basis lets us vary the products of the scalars along the cycles
 in reciprocal pairs, even after reduction.
 
 \begin{corollary}\label{cor:arbitrary}\coverage{absent}\uses{thm:criterion}
@@ -145,30 +148,33 @@ obstructs every choice. Equality \(H_f=1\) requires and suffices
 that \(f=1\), \(t=0\) and \(m\mid q^2-1\).
 \end{proof}
 
-For example, in dimension ten over a field with \(q=3\),
-the two values are \(H_1=2\) and \(H_5=5\). In characteristic
-seven we can avoid either \(-1\) or a primitive fifth root.
-To avoid \(-1\) we must allow the fifth roots when \(B=B_*\).
-To avoid the fifth roots we must allow \(-1\). No irreducible
-parameter passes both tests together.
-
 \paragraph{Relation to earlier work.}
 Peng asks immediately before Lemma~A.1.3 of~\cite{Peng} for
 a supercuspidal representation satisfying the entry exclusions
 of Definition~A.1.2. The lemma allows a sum of two-dimensional
 parameters and also excludes \(q^2\) from the entries and ratios,
 under a restriction on \(\ell\). Corollary~\ref{cor:arbitrary}
-answers the entry question. Section~\ref{sec:application} treats
-the two signs involved and the additional ratio. The ordinary
-orthogonal construction of~\cite[Lemma~A.2.2]{Peng} already gives
-a useful case by restriction. We spell out that deduction there.
+answers the entry question for Weil parameters.
+Corollary~\ref{cor:peng} gives the supercuspidal answer.
+For \(n=2r\) with \(r\) odd and \(\ell\nmid 2pr\), restriction
+of the construction in~\cite[Lemma~A.2.2]{Peng} already suffices
+whenever \(C\) misses \(R_\ell(r)\), as we show in
+Section~\ref{sec:application}.
 
-Bushnell and Henniart~\cite[\S1.4]{BH} describe Weil representations
+Consider dimension ten with \(q=3\), \(\ell=7\) and \(B=B_*\).
+Here \(H_1=2\) and \(H_5=5\). The restriction just described avoids
+\(-1\) but forces all nonidentity fifth roots as ratios.
+The other choice avoids those roots but forces \(-1\).
+Thus we can forbid either \(-1\) or a primitive fifth root,
+but cannot forbid both.
+
+Bushnell and Henniart~\cite[\S\S1.4, 6.3]{BH} describe Weil representations
 by induction from a tame parameter field. On the representation
-side, S\'echerre~\cite[Lemma~5.15 and Proposition~9.8]{Secherre}
-proves oddness results for the residue degree of a tame parameter
-field and the relative degree of a conjugate self-dual type under
-the respective unramified hypotheses. We work directly with
+side, S\'echerre~\cite[Lemma~5.15(2) and Proposition~9.8(1)]{Secherre}
+proves in his notation that the residue degree of \(T/F\) is odd
+when \(F/F_0\) is unramified, and that the relative degree of a
+conjugate self-dual supercuspidal representation is odd when
+\(T/T_0\) is unramified. We work directly with
 the permutation in the Weil representation. Its order alone could
 combine prime powers from several cycles. The ratio test requires
 those prime powers on one cycle.
