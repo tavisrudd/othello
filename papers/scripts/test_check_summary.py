@@ -18,7 +18,7 @@ class PortfolioTest(unittest.TestCase):
         for name in ("one", "two"):
             (root / (name + ".pdf")).touch()
         nav = "[Area](#area)\n\n## Area\n"
-        self.readme = f"""2 manuscripts including companions · 1 areas
+        self.readme = f"""2 preprints including companions · 1 areas
 {nav}
 | **One** | [PDF]({repo}/blob/main/one.pdf) [companion]({repo}/blob/main/two.pdf) [repo]({repo}) {doi} [abstract](ABSTRACTS.md#one) |
 ```mermaid
@@ -41,7 +41,7 @@ flowchart LR
 
     def test_refresh_does_not_redate_historical_citations(self):
         history = "[independent proof](https://doi.org/10.5281/zenodo.98)"
-        readme = self.readme.replace("2 manuscripts", "42 manuscripts") + history
+        readme = self.readme.replace("2 preprints", "42 preprints") + history
         abstracts = self.abstracts.replace("first release", "Originally published")
         updated = refresh(readme.replace("zenodo.12", "zenodo.99"),
                           abstracts.replace("2026-01-01", "2025-12-31"), self.sources)
@@ -63,7 +63,8 @@ flowchart LR
 
     def test_drift(self):
         for old, new, diagnostic in [
-            ("2 manuscripts", "1 manuscripts", "header"),
+            ("2 preprints", "1 preprints", "header"),
+            ("2 preprints", "2 manuscripts", "header"),
             ("#area", "#absent", "navigation"),
             ("#one", "#two", "abstract link"),
             ("two.pdf", "one.pdf", "duplicate PDF"),

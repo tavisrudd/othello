@@ -54,13 +54,13 @@ def refresh(readme, abstracts, sources):
 
     areas = abstracts.count("\n## ")
     total = abstracts.count("\n> **Abstract.**")
-    readme = re.sub(r"\d+ manuscripts including companions · \d+ areas",
-                    f"{total} manuscripts including companions · {areas} areas", readme, count=1)
+    readme = re.sub(r"\d+ preprints including companions · \d+ areas",
+                    f"{total} preprints including companions · {areas} areas", readme, count=1)
     return tuple("".join(map(update, body.splitlines(keepends=True))) for body in (readme, abstracts))
 
 
 GUIDE_HEADER = re.compile(
-    r"(?m)^\*\d+ visual guides · \d+ distinct papers linked · \d+ manuscripts in the portfolio\*$"
+    r"(?m)^\*\d+ visual guides · \d+ distinct papers linked · \d+ preprints in the portfolio\*$"
 )
 
 
@@ -70,7 +70,7 @@ def guide_header(index, total):
     guides = re.findall(r"\]\(([^) ]*visual_proof/[^) ]+\.pdf)\)", "\n".join(entries))
     papers = set(re.findall(r"\[(?:Paper|Working notes)\]\(([^) ]+\.pdf)\)", "\n".join(entries)))
     return (f"*{len(guides)} visual guides · {len(papers)} distinct papers linked · "
-            f"{total} manuscripts in the portfolio*")
+            f"{total} preprints in the portfolio*")
 
 
 def guide_errors(index, summary, sources):
@@ -174,7 +174,7 @@ def audit(readme, abstracts, sources):
         for file, body in [("README", readme), ("ABSTRACTS", abstracts)]:
             front = body.split("\n## " + areas[0] + "\n", 1)[0]
             check(f"](#{anchor(name)})" in front, f"{file} navigation {name}")
-    header = f"{len(papers)} manuscripts including companions · {len(areas)} areas"
+    header = f"{len(papers)} preprints including companions · {len(areas)} areas"
     check(header in readme.split("\n## ", 1)[0], f"header should say {header}")
     check(len(areas) > 0 and len(papers) > 0, "empty portfolio")
 
@@ -235,7 +235,7 @@ def main():
             if new != old:
                 path.write_text(new)
                 print(f"Updated {path.name}")
-    print(f"{sum(counts.values())} manuscripts · {repos} repositories · {len(counts)} areas")
+    print(f"{sum(counts.values())} preprints · {repos} repositories · {len(counts)} areas")
     for area, count in counts.items():
         print(f"  {count:2}  {area}")
     for error in errors[:10]:
