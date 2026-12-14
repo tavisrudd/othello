@@ -1,0 +1,148 @@
+#+title: C1554 — Independent mathematical audit of the Dec 14 Route (D) joints and recommendations
+#+date: 2026-12-14
+
+* Executive verdict
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f9019bf4a898
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+Scope: Private, math-focused independent audit of the four previously unrefereed internal joints of the Dec 14 shorter direct proof =(D)= for =sym5-fano-selmer= (176c2), plus the end-to-end level and packet seam flagged in [[file:hypotheses.org][hypotheses.org]] (§What to verify next, item 1). No manuscript files were modified.
+
+*Verdict:*
+1. *Internal Dec 14 mathematics (including all post-review patches): PASS (sound under the stated external theorems).* Every previously unrefereed internal module — =period-inputs.org=, post-review =direct-period.org=, rank-6/7 Fermat tensor-frame descent in =fermat-lift.org= and =raised-support.org=, the integral retraction \(J^*J = u^2 I T^\circ\) in =packet-forcing.org=, the =uniform-traces.org=/=direct-coordinate.org= seam, =open-complement.org=, and the paired neat-level seam across all places — survived line-by-line verification with only one minor wording slip (=open-complement.org:28=, "diagonal" for "graph \(\Gamma_m\)").
+2. *Status of \(L(\operatorname{Sym}^5 E, 3) = 0\): STILL STRICTLY CONDITIONAL.* The remaining walls are external (unitary endoscopic classification + unrefereed cohomological preprints Yang--Zhu v2 and DHKZ II v1) plus one geometric source-erratum dependency (LTXZZ v3 5.8.8 / B.3.5--6 / (5.20) excess-intersection coefficients for \(N=6\)).
+3. *Route (P) remains non-independent:* Peng v1 Prop 3.2.4 defers Hypothesis 3.2.3 to an unwritten sequel, and assuming the fixed-prime implication is nearly circular given the already-proved nonzero class \(z \in H^1_f(\mathbf Q, T_{29})\).
+
+* Joint-by-joint mathematical audit
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f900d5706133
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+** Joint 1 — Equal-rank doubling, Bernstein--Lapid growth, and local FJ at 13
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8ff2a69a278
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+Files audited: [[file:period-inputs.org][period-inputs.org]], [[file:direct-period.org][direct-period.org]] (post-review repairs). *Verdict: PASS.*
+
+1. *Archimedean discrete-series integrability (=period-inputs.org:136–148=):*
+   - The 6-vacuum in the oscillator representation of \(U(3,3)\times U(6,0)\) has lowest \(K = U(3)\times U(3)\) type \(\det_1^3\det_2^{-3}\). With \(\rho_c = (1,0,-1; 1,0,-1)\) and \(\rho_n = (\tfrac32,\tfrac32,\tfrac32; -\tfrac32,-\tfrac32,-\tfrac32)\), its Harish-Chandra parameter is
+     \[
+       \lambda = \bigl(\tfrac52,\tfrac32,\tfrac12;\,-\tfrac12,-\tfrac32,-\tfrac52\bigr) = \rho,
+     \]
+     which is strictly regular (\(\lambda_3 > \lambda_4\)). Thus \(\sigma_{0,\infty}\) is a *genuine holomorphic discrete series* (not a limit of discrete series), so its matrix coefficient \(f(g) = \langle \sigma_{0,\infty}(g)u_\infty, u_\infty\rangle\) lies in \(L^2(U(3,3))\), hence \(|f|^2 \in L^1(U(3,3))\).
+   - On the Siegel parabolic \(P \subset U(6,6)\) stabilizing \(W^\Delta = \{(w,w)\}\), the Gram determinant of \(\{(g^{-1}e_i, e_i)\}\) for the \(K^\square\)-invariant Hermitian metric is \(\det(I_6 + (g^{-1})^\dagger g^{-1}) = \prod_{j=1}^3 (2 + \sigma_j^2 + \sigma_j^{-2}) \ge 2^6\), giving
+     \[
+       |\det a(g,1)|_{\mathbf C} = \frac{2^6}{\det(I_6 + (g^{-1})^\dagger g^{-1})} \le 1
+     \]
+     everywhere on \(U(3,3)\). By dominated convergence, \(\int_{U(3,3)} |\det a(g,1)|_{\mathbf C}^s |f(g)|^2\,dg\) converges absolutely for all \(\Re s \ge 0\), is holomorphic on \(\Re s > 0\), continuous to \(s = 0\), and equals \(\|u_\infty\|^4 / d(\sigma_{0,\infty}) > 0\) at \(s = 0\).
+2. *Exceptional finite places and Siegel--Weil (=period-inputs.org:130–135, 156–184=):*
+   - For \(J \subset K_v \cap G(F_v^+)\) fixing \(u_v\), the image of \((J,1)\) in the open graph chart of \(P\backslash G^\square\) is compact open, hence closed in the flag variety; extending \(\mathbf 1_{P(J,1)}\) by zero yields a smooth \(K^\square\)-finite standard section whose local zeta integral is identically \(\operatorname{vol}(J) > 0\) (constant in \(s\)).
+   - Holomorphy at \(s=0\) (GQT Prop 6.1) makes \(E(\cdot,0;\Phi)\) factor through \(I_6(0,1)\), killing incoherent summands via the functional equation \(M(0)|_{R(\mathcal C)} = \prod_v \epsilon(V_v)\). Since our real section lies in \(R(V_{6,0})\) at both real places, any surviving coherent summand has signature \((6,0)\) at both real places (globally anisotropic), so convergent Siegel--Weil (GQT Thm 7.1) applies without regularization.
+3. *Local Fourier--Jacobi epsilon factor at 13 (=period-inputs.org:202–262=):*
+   - For \(\phi^\diamond = \bigoplus_{i=1}^3 (\rho_i \oplus \rho_i^{c\vee})\), \(\phi^\heartsuit = B\otimes\mu\), and splitting character \(\chi = \mu\), the distinguished character evaluates \(\epsilon(1/2, \phi^\diamond \otimes B, \psi^{D_1})\) with \((\psi^{D_1})^c = (\psi^{D_1})^{-1}\). Since \(B^c \cong B^\vee\), setting \(\tau_i = \rho_i \otimes B\) gives \(\tau_i^{c\vee} \cong \rho_i^{c\vee} \otimes B\). Conjugation invariance and the local functional equation give
+     \[
+       \epsilon(1/2, \tau_i, \psi^{D_1})\,\epsilon(1/2, \tau_i^{c\vee}, \psi^{D_1})
+       = \epsilon(1/2, \tau_i, \psi^{D_1})\,\epsilon(1/2, \tau_i^\vee, (\psi^{D_1})^{-1}) = 1
+     \]
+     for each of the three pairs (no determinant sign needed).
+4. *Post-review evaluation at \(g_0\) and cuspidality (=direct-period.org:127–183=):*
+   - Expanding \(b = \sum r_i \otimes y_i\) in a basis of \(\operatorname{span}\{y_i\}\) finds \(g_0\) with \(\sum r_i(g_0)y_i \neq 0\); weak approximation on \(L\) + shrinking one finite coset outside \(S\) (dominated by rapid real Schwartz decay on a single fractional lattice) forces \(F_b(g_0) \neq 0\).
+   - Writing each summand via the 7-kernel identity against the compact-target invariant 7-vacuum \(\varphi_{7,\infty}\) shows \(F_b\) lies in the image of the irreducible discrete-series \((\mathfrak g_\infty, K_\infty)\)-module of lowest type \(\det_1^4\det_2^{-3}\) (compact Howe duality for \((U(3,3),U(7))\)), supplying both \(K_\infty\)-finiteness and \(Z(\mathfrak g_\infty)\)-finiteness alongside vanishing constant terms from the supercuspidal type \(D_J\) at \(q_1\).
+
+** Joint 2 — Ground-field Fermat tensor-frame descent (ranks 6 and 7)
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8fe6388b24c
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+Files audited: [[file:../C1566/example.org][C1566/example.org]], [[file:fermat-lift.org][fermat-lift.org]], [[file:raised-support.org][raised-support.org]] (post-review rank-6 descent). *Verdict: PASS.*
+
+1. *Why LTXZZ v3 A.1.4(4) fails and why the tensor frame bypasses it:*
+   - =C1566/example.org= exhibits a valid counterexample in every even rank \(N = 2r\) using \(A = \operatorname{diag}(1,\dots,1,a)\) with \(a \in \mathbf F_{p^2}\setminus \mathbf F_p\) (geometrically admissible over \(\bar k\), but *not* Hermitian over \(k = \mathbf F_{p^2}\) since \(a^p \neq a\)).
+   - On the actual circle fibres, \(L_g \otimes \mathbf Z_{(p)}\) is free of rank \(N \in \{6,7\}\) over the semilocal ring \(\mathcal O_F \otimes \mathbf Z_{(p)}\), with positive definite Hermitian Gram matrix \(H_g \in \operatorname{GL}_N(\mathcal O_F \otimes \mathbf Z_{(p)})\). Its reduction \(B = H_g \bmod \mathfrak p\) satisfies \(B^{(p)t} = B\) (genuine nondegenerate Hermitian over \(k = \mathbf F_{p^2}\)), hence is \(\operatorname{GL}_N(\mathbf F_{p^2})\)-congruent to \(I_N\) by norm surjectivity.
+2. *Torsor return fixes every label \(g\) and induces untwisted \(\mathbf F_{p^2}\)-Frobenius:*
+   - Under the simultaneous quasi-isogeny \((\varphi_0, \varphi_0 \otimes 1)\) returning \(A_0^{(p^2)}\) to \(A_0\), the prime-to-\(p\) Hom-level structure \(\eta^p : V^p \xrightarrow{\sim} \operatorname{Hom}_{\mathcal O_F}(V^p(A_0), V^p(A_0 \otimes L_g))\) is fixed *identically* (\(a' \mapsto (\varphi_0\otimes 1)(\varphi_0^{-1}(a')\otimes g^p v) = a'\otimes g^p v\)), and the \(p\)-local lattice \(L_g \otimes \mathbf Z_p\) is unchanged. The torsor translation shifts only the auxiliary level \(\eta_0^p\) on \(M_0\).
+   - On \(H^{\rm dR}_1(A^\circ)_{\tau^c} = H^{\rm dR}_1(A_0)_{\tau^c} \otimes (L_g \otimes_{\mathcal O_F,\tau^c} \bar k)\), \(\varphi_0\) acts as a nonzero scalar on the 1-dimensional first factor, which acts trivially on \(\mathbf P^{N-1}\). Thus the returned Frobenius is pure untwisted \(\mathbf F_{p^2}\)-Frobenius on \(\sum_{i=1}^N z_i^{p+1} = 0\).
+3. *Point counts and purity eigenvalues (independently re-derived):*
+   - Rank 7: \(\#Z_7(\mathbf F_{p^2}) = (p^7+1)(p^6-1)/(p^2-1)\), \(\operatorname{tr}(\operatorname{Frob}_{\rm geom}|H^5) = -b_5 p^5\) with \(b_5 = (p^7-p)/(p+1)\); purity forces all geometric eigenvalues \(= -p^5\), hence arithmetic twist-3 eigenvalues \(= (-p^5)^{-1}p^6 = -p\). Since \(29 \nmid p+1\), \(\Phi - 1\) is integrally invertible on every stable subquotient (including torsion) via Cayley--Hamilton.
+   - Rank 6: \(\#Z_6(\mathbf F_{p^2}) = \sum_{i=0}^4 p^{2i} + p^4 (p^6+p)/(p+1)\); purity forces all geometric eigenvalues on \(H^4\) to equal \(+p^4\), hence arithmetic eigenvalues on \(H^4(2)\) are all \(1\) and on \(H^4(3)\) are all \(q\).
+
+** Joint 3 — Odd integral retraction \(J^*J = u^2 I T^\circ\) and the finite-trace / direct-quotient seam
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8fdf247def5
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+Files audited: [[file:packet-forcing.org][packet-forcing.org]], [[file:odd-contraction.org][odd-contraction.org]], [[file:uniform-traces.org][uniform-traces.org]], [[file:direct-coordinate.org][direct-coordinate.org]], [[file:fixed-inputs.org][fixed-inputs.org]]. *Verdict: PASS.*
+
+1. *Odd integral retraction (=packet-forcing.org:174–248=):*
+   - Because \(\dim Y_\dagger = 5\), \(H^{12}(Y_\circ \cup Y_\bullet)(6) \xrightarrow{\sim} H^{12}(Y_\circ)(6) \oplus H^{12}(Y_\bullet)(6)\); lifting smooth points off \(Y_\dagger\) to sections gives \(\operatorname{tr}_\eta = \operatorname{tr}_{Y_\circ} + \operatorname{tr}_{Y_\bullet}\).
+   - Using \(I = CA = A^t A\) (so \(I^t = I\)), LTXZZ 5.8.6 and B.4.4 give
+     \[
+       (I, u^2 C) \begin{pmatrix} -u^2 & C \\ A & T^\bullet \end{pmatrix} \binom{I}{u^2 A}
+       = (I, u^2 C) \binom{0}{A T^\circ} = u^2 I T^\circ.
+     \]
+   - Hensel factorization of \(\chi_H(t) \bmod \varpi\) into \(t^r \cdot \bar g(t)\) (\(\bar g(0) \neq 0\)) + Bézout yields an integral idempotent \(e \in \mathcal O[H]\) and left inverse \((H|_{eD_1})^{-1} e J^*\) holding integrally and mod \(\varpi^m\). Because \(u\), \(I\), and \(T^\circ\) act by units on the odd type \(\pi_1^\vee\) (roots avoid \(-p^{\pm1}, 1 \bmod 29\)), the period eigenvector \(f\) lies in \(eD_1\).
+2. *Seam between =uniform-traces.org=, =direct-coordinate.org=, and =fixed-inputs.org=:*
+   - Over \(S/J\) (even if non-reduced), the 36 matrix units of =fixed-inputs.org= have unit trace Gram determinant by Nakayama, so equal Frobenius traces force strict \(\operatorname{GL}_6(S/J)\)-conjugacy to \(\rho \otimes_{\mathcal O} S/J\), proving \(x \in J\).
+   - The relation \(uI = 0\) in \(D \subset Q\times \mathcal O\) (with \(u = (s\bmod x, \varpi^{h_0})\)) implies both \(sJC = 0\) and \(\varpi^L sC = Z sC\) on \(C = U/xU\). Combined with \(C[Z]\cap ZC = 0\) (from \(xZ = 0\), \(S[1/\varpi]\) reduced, and \(U\) torsion-free), \(\varpi^k d \in JC + \varpi^m C\) forces \(\varpi^{k+L-m} sd = 0\), hence \(k \ge m - a' - h_0\).
+   - Verified exact polarized adjoint sign \(c \cdot X = -B X^t B^{-1}\) (with \(P = JC = P^t\), \(B = P^{-1}\), scalar line sign minus, matching Newton--Thorne v2 Thm 5.2) and Tate local identity \(\Phi N \Phi^{-1} = q N\) (pure tame-group relation), giving eigenvalues \(q,\dots,q^6\) on \(M(1)^{I_v}\) and \(H^1 = H^1_f\) at all finite places away from \(29\).
+
+** Joint 4 — Local \(H^1_g\) at 29 (=open-complement.org= vs =pullback.org=) and the paired-level seam
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8fccc474575
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+Files audited: [[file:open-complement.org][open-complement.org]], [[file:pullback.org][pullback.org]], [[file:edge-to-reciprocity.org][edge-to-reciprocity.org]], [[file:hypotheses.org][hypotheses.org]]. *Verdict: PASS (=open-complement.org= preferred).*
+
+1. *=open-complement.org= vs =pullback.org=:*
+   - =open-complement.org= is clean and self-contained: finite étale correspondences \(T_j = (p_{2,j})_* p_{1,j}^*\) map the graph \(\Gamma_m \subset X_0 \times X_1\) (codimension 6 in the 11-fold \(X = X_0 \times X_1\)) to a closed union \(Z\) of codimension 6, so semipurity gives \(H^{11}_Z(\bar X) = 0\). Because \(\operatorname{cd}(F_v) = 2\), \(E_2^{1,11} = E_\infty^{1,11}\) unconditionally, so the Jannsen boundary of the exact sequence on \(U = X \setminus Z\) matches the Hochschild--Serre edge up to sign, and pushing out to the selected degree-11 summand kills \(\operatorname{Fil}^2\) (since \(H^{10}_{\rm sel} = 0\)). It invokes only Nekovář--Nizioł v5 Thm 4.3 (\(\rho_{\rm dR}\) on a single smooth open \(U\)).
+   - *Minor wording defect:* =open-complement.org:28= says "Applying it to the diagonal"; it should say "Applying it to the graph \(\Gamma_m \subset X_0 \times X_1\)" (since \(X_0\) and \(X_1\) have different dimensions 5 and 6).
+   - =pullback.org= is algebraically consistent (the squaring trick kills Bockstein torsion cleanly), but adds an unrefereed dependency on functoriality of Nekovář--Nizioł's comparison across a finite diagram of parallel pullbacks and its cofiber (Remark 4.12). =open-complement.org= avoids that entirely and should stay the primary proof.
+2. *End-to-end level and packet seam (=hypotheses.org:254–257=):*
+   - *At \(v \mid 29\):* Splits in \(F/F^+\); \(\Pi_{0,v}\) and \(\Pi_{0,v}^\vee \boxplus 1\) are both unramified tempered generic, so AGRS Thm 1 + Matringe (4) (=period-inputs.org:264–291=) guarantee the nonzero period survives on hyperspecial spherical vectors at \(29\) (matching Yang--Zhu v2 Thm 1.5 and LTXZZ deformation 2.3.3).
+   - *At \(w^+, w_2^+ \mid p\):* Chosen after fixing all bad levels and the integral pure test \(g\otimes f\); hyperspecial on both definite spaces (with \(w_2^+\) remaining hyperspecial on the raised model by LTXZZ 5.2.8).
+   - *At bad finite places \(u \in \Sigma_0\) (including \(q_1, q_2, t\) and primes above \(2,3,11\)):* Since \(H_6(F^+_u) \subset H_7(F^+_u)\) carries the subspace topology, any compact open \(K'_{6,u}\) fixing \(a \in \overline{\pi_0}\) equals \(U \cap H_6(F^+_u)\) for an open subgroup \(U \subset H_7(F^+_u)\). Setting \(K_{7,u} = K'_{7,u} \cap U\) (shrunk to be neat) and \(K_{6,u} = K_{7,u} \cap H_6(F^+_u)\) yields *exact equality* \(K_6 = K_7 \cap H_6\) (stronger than the inclusion needed for LTXZZ (5.21)), preserves neatness, preserves the exact nonzero diagonal period, and preserves \(H^1 = H^1_f\) on \(M[1/29]\) at every finite place \(u \nmid 29\).
+
+* Remaining hard walls (what still keeps the central zero conditional)
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8fbd5a460f0
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+1. *Wall 1 — External classification & unrefereed cohomological preprints:*
+   - Unitary endoscopic classification & generic packet theorem (Mok, KMSW, Chen--Zou v3/JEMS 27, Atobe et al. v3, Halleck-Dubé v1 §1.14 for TWFL/LIR).
+   - Unrefereed cohomological preprints: Yang--Zhu v2 (=2505.04329v2= Thm 1.5) for integral concentration/freeness on full localization, and DHKZ II v1 (=2603.24921v1= 5.5.9--10) for split Weil subquotient containment (plus specialist check of the double-inversion sign convention in [[file:split-orientation.org][split-orientation.org]]).
+2. *Wall 2 — LTXZZ v3 excess-intersection / incidence errata (=translated-row.org=, =C1557=):*
+   - The even unit-denominator proof cannot cite LTXZZ v3 5.8.8 / B.3.5--6 / (5.20) as an unqualified black box while arXiv v3 has \(p+3\)/\(q+3\) instead of \(q^3+1\) and excess index \(r-1\) instead of \(r-j-1\). Either verify the published *Inventiones* text or supply a short self-contained \(N=6\) geometric calculation. (By contrast, LTXZZ v3 A.1.4(4) is now *fully bypassed* by Joint 2.)
+3. *Wall 3 — Route (P) structural hold:*
+   - Peng v1 Prop 3.2.4 defers Hypothesis 3.2.3 to a sequel; keep =(P)= strictly separate and never claim it confirms =(D)=.
+
+* Concrete recommendations for =sym5-fano-selmer= (no manuscript edits made)
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8fa386891d1
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+1. *Adopt the Dec 14 streamlined Route (D) blueprint in any future revision:*
+   - =period-inputs.org= + =direct-period.org= (replaces Yamana 2014 & Peng 4.4.1);
+   - bespoke Fermat tensor-frame descent in =fermat-lift.org= + =raised-support.org= (permanently replaces black-box citation of LTXZZ A.1.4(4));
+   - =uniform-traces.org= + =direct-coordinate.org= (replaces universal polarized deformation ring & \(S\)-flatness of \(U\));
+   - =open-complement.org= (with "diagonal" \(\to\) "graph \(\Gamma_m\)") as primary \(H^1_g\) proof at 29, keeping =pullback.org= archived as an optional note;
+   - =packet-forcing.org= + =odd-contraction.org= + =edge-to-reciprocity.org= (with exact pullback-before-localization order and explicit \(K_6 = K_7 \cap H_6\) paired-level paragraph).
+2. *Highest-EV next internal math task:* write a short self-contained geometric verification of the \(N=6\) excess-intersection and incidence coefficients (\(q^3+1\) and \(r-j-1\) in LTXZZ 5.8.8 / B.3.5--6 / (5.20)) so =translated-row.org= does not depend on waiting for the *Inventiones* erratum check (=C1557=).
+3. *Single combined cold read before any manuscript integration:* assemble the finalized Dec 14 Route (D) modules (without =pullback.org= or superseded alternatives) into one clean read-only packet for a fresh cold Astra/Fable referee read — closing the gap where individual Dec 14 slices were audited separately or edited post-review.
+4. *Keep public claims strictly segregated:* keep the unconditional 7-adic Selmer basis and the unconditional analytic-order dichotomy \(\{0,2\}\) sharply separated from the conditional central zero under Walls 1--2.
+5. *Targeted external/specialist checks (in priority order):* (a) LTXZZ *Inventiones* text for 5.8.8, B.3.5--6, (5.20), A.1.4(4) (=C1557=/=C1566=); (b) DHKZ II / =split-orientation.org= Hecke-module sign convention; (c) Chen--Zou (2.3) wording for non-self-dual conjugate-dual pairs (=C1564=).
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a276d8-a680-76de-9980-f8f9709e557e
+:ADDED: [2026-12-14 Mon 16:17]
+:END:
+- *Settled in this audit:*
+  - Archimedean discrete-series integrability at \(s=0\) in =period-inputs.org= (\(\lambda = \rho\) strictly regular on \(U(3,3)\), \(|\det a(g,1)|_{\mathbf C} \le 1\)).
+  - Exact triviality of the torsor-return action on \(\eta^p\) and circle labels \(g\) in the Fermat tensor-frame descent (ranks 6 and 7), and why \(B = H_g \bmod \mathfrak p\) is genuinely \(\mathbf F_{p^2}\)-Hermitian.
+  - Exact paired-level matching \(K_6 = K_7 \cap H_6\) across \(29\), \(w^+/w_2^+\), and all bad places \(\Sigma_0\) without losing the period, neatness, or \(H^1 = H^1_f\) away from \(29\).
+  - Choice between =open-complement.org= and =pullback.org=: =open-complement.org= is strictly weaker in external comparison hypotheses (Thm 4.3 vs Remark 4.12 diagram cofiber) and passes cleanly once "diagonal" \(\to\) "graph \(\Gamma_m\)" is fixed.
+- *Still genuinely open (gated by Walls 1--2 above):*
+  - Self-contained geometric check of the \(N=6\) excess-intersection formula (\(q^3+1\) and excess index \(r-j-1\)) vs published LTXZZ *Inventiones* text (=C1557=).
+  - External verification/publication status of Yang--Zhu v2, DHKZ II v1, and the unitary classification chain (Mok + Chen--Zou + Atobe et al. + Halleck-Dubé §1.14).
+  - Combined end-to-end cold read of the full Dec 14 Route (D) stack.
