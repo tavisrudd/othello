@@ -1,0 +1,163 @@
+#+title: C1593 • Exact toric survival along product paths • focused comparison, 2026-12-14
+
+* Decision
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf6ebb3adc8
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+Seven arXiv preprints examined, zero read at full text and seven partial.
+This is a bounded comparison for [[file:index.org][C1593]]. It changes no priority verdict
+and authorizes no firstness sentence.
+
+Give prior work explicit credit for endpoint rigidity, disjoint logical
+representatives, the odd-string amplitudes and parity interference.
+The question to test against further sources is whether *every* path
+between projectively different exact logical actions must dip to the sharp
+survival level. None of the passages checked here establishes that upper
+bound. A matching path on its own goes in the opposite direction.
+
+The proposed upper bound uses the agreement projector on the largest
+odd number r of parallel representatives. Only proper even subsets enter.
+One needs the toric normalizer calculation on each of those subsets,
+then continuity and AM–GM give 2^(1−r). This is an upper bound on the
+best surviving logical input at one point. The straight string realizes
+the minimax value. A bounded number of defects along a discrete Pauli
+path does not imply any positive survival along a continuous product path.
+
+* Source record
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf527988867
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+All readings use the shared cache's arXiv PDFs via Poppler text extracts.
+Numbers below are extraction lines. Versions are those printed in the PDFs.
+No inference about published revisions. The cache was queried by key before
+any PDF download. Hashes are for the PDF bytes.
+
+** Sarvepalli and Raussendorf [[https://arxiv.org/abs/0911.1571v2][0911.1571v2]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf462863803
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:0911.1571=.
+  SHA-256 =fbe5fd15bfe56cbef472bec7263695003b6d491eacdfad7b006e347e23d34637=.
+- Source. Theorem 13, statement and proof excerpts at lines 1267–76 and 1307–25. The graph hypothesis excludes cycles and cocycles of length at most two. The statement excludes non-Clifford transversals. The proof gives each one-qubit conjugation of X and Z proportional to itself.
+- Audit inference. For the square torus with L at least three the hypothesis holds. Hermiticity fixes each proportionality to a sign. Matching both signs by a Pauli leaves an operator commuting with X and Z, hence scalar. This even gives sitewise physical Pauli rigidity. Cite the proof.
+
+** Jochym-O’Connor, Kubica and Yoder [[https://arxiv.org/abs/1710.07256v1][1710.07256v1]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf3dfcd974f
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:1710.07256=.
+  SHA-256 =a4adba8c4e92f8369bbb67a3134add9ff3418d7f3bd0839d2ed2fbdf73002933=.
+- Source. Toric discussion at lines 90–102 and Theorem 5 statement at 477–99. They use many nonoverlapping representatives of toric logical Paulis. Their disjointness criterion restricts exact transversal logical gates to a Clifford hierarchy level.
+- Audit inference. Disjointness motivates the choice of loops. The extra input needed here is control of the terms in a product of rotated loops on each proper subfamily. Counting representatives alone does not supply that calculation.
+
+** Yoshioka et al. [[https://arxiv.org/abs/2510.08290v2][2510.08290v2]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf28a07a785
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:2510.08290=.
+  SHA-256 =8d5b551ba17b19fcf630f5a35f8f14cb13c13c877f574096f4d32ef55f4fb4a2=.
+- Source. Section II B, Theorem 1 and proof sketch excerpts at 257–91 and 328–75, especially (4) and the syndrome projection following it. Odd Z distance, a minimum-weight logical Z in a CSS block, and equal local rotations give two complementary terms in each syndrome branch.
+- Audit inference. Take the zero syndrome and weight zero correction. On the odd torus this recovers the matching path amplitudes cos(θ)^L and (i sin θ)^L after interchanging X and Z if needed. At π/4 the branch probability is 2^(1−L). Credit this calculation separately from the universal upper bound. Even L requires retaining interference. The cached v2 title is Theory and Architecture of Syndrome-Resolved Logical Gates. Use the PDF title over the earlier search label in the cache metadata.
+
+** Dai et al. [[https://arxiv.org/abs/2611.13098v1][2611.13098v1]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf1fad72e2e
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:2611.13098=.
+  SHA-256 =6b0ba6daafdd4812bec6312c56e723e6c1ea28e66a15e3a763453b2ca4f4799b=.
+- Source. Conditional Kraus calculation lines 540–80, decoding fidelity at 594–605, parity discussion at 793–97 and 903–09, Ising representation opening at 1355–62. The two sector amplitudes yield imaginary relative ratio at odd distance and real ratio at even distance in the stated surface-code setting.
+- Audit inference. Credit the parity mechanism. In the toric string calculation the even case can have unequal survival across logical inputs. The optimal squared operator norm refers to the most protected input. An averaged recovery fidelity would address a different question.
+
+** Huang et al. [[https://arxiv.org/abs/2510.01319v2][2510.01319v2]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cf0d8c4af97
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:2510.01319=.
+  SHA-256 =179e0303553d46dd87eac22adbe1129dadab9e0945c5d51a1d6a19e013db87aa=.
+- Source. Logical coherent rotation and dephasing, lines 101–19 and 215–31. They measure a syndrome and apply decoder correction following transversal rotations. They discuss the trivial-syndrome success probability at a prescribed target angle.
+- Audit inference. This overlaps in the zero-syndrome observable. The target-angle prescription and adaptive recovery leave the optimization over paths untreated in these excerpts.
+
+** Liu and Chen [[https://arxiv.org/abs/2506.00650v3][2506.00650v3]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cefd5afe546
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:2506.00650=.
+  SHA-256 =4af886961fe3f821fb358cf6d59e223bb44eb398ce07802760a3b5358b1d0253=.
+- Source. Abstract excerpt at 9–23 and toric model lines 1658–70. Their toric ensemble uses two sublayers of sampled plaquette Clifford gates, with averaging over realizations.
+- Audit inference. These are random four-qubit operations. The present optimization ranges over deterministic paths of single-qubit products.
+
+** Suchara, Cross and Gambetta [[https://arxiv.org/abs/1410.8562v1][1410.8562v1]]
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0cee7f37262a
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+- Read depth =partial=. Cache key =arXiv:1410.8562=.
+  SHA-256 =5e57e2f35b401b81666169c7b649647dcc91676680ae72e53ea0a568f53b2a8a=.
+- Source. Abstract opening lines 11–14. Leakage faults populate levels outside the physical qubit computational space.
+- Audit inference. Terminology collision. Here the state remains in the qubit Hilbert space and can leave the stabilizer subspace.
+
+* Search record and gaps
+:PROPERTIES:
+:ID: org:01a2766a-ca6e-73f9-b589-0ced9aaf6ae5
+:ADDED: [2026-12-14 Mon 14:17]
+:END:
+
+Web search on 2026-12-14, one query per call, medium result length.
+The columns give query number, count screened, and literal query.
+Screened the first 93 displayed hits in aggregate across these windows,
+counting repeated hits. The windows were up to six hits for 1–6 and five
+for 7–19. Used the displayed title or heading fragment and URL prefix
+(first 84 and 58 characters respectively). Manual selection for direct
+relevance to exact transversal restrictions, agreement or survival along
+paths, postselected strings, statistical models and leakage terminology.
+The disjointness preprint was also supplied directly as a seed.
+Query 18 returned the explicit empty-results message. Other searches
+returned hits. No access error is counted as an empty result.
+
+#+begin_example
+1  6  "toric code" "transversal" "only Pauli" logical gates automorphism surface code
+2  6  "toric code" "transversal" logical gates single block classification no non-Pauli transversal gate stabilizer automorphisms
+3  6  "toric code" "coherent" "survival probability" logical string rotation trivial syndrome toric code Ising
+4  6  "toric code" "leakage" "transversal" gates continuous paths code space minimax disjointness
+5  6  "toric code" "local unitary" automorphism group stabilizer codes local support Wirthmuller transversal gate
+6  6  "surface codes" coherent error postselection logical rotations amplitudes exact formula Hamming weight code distance parity string
+7  5  site:arxiv.org "toric code" "transversal gates" classification "Pauli" no symmetries logical gates local unitary
+8  5  site:arxiv.org "toric code" transversal gates classification surface codes local automorphism stabilizer symmetries group Paulis
+9  5  site:arxiv.org "toric code" "coherent" errors Ising toric code statistical mechanics coherent errors syndrome
+10  5  site:arxiv.org "transversal" logical gate quantum code rotation string postselection injection small angle rotations cos sin surface codes
+11  5  site:arxiv.org "leakage suppression in the toric code" code leakage
+12  5  site:arxiv.org "transversal" "leakage" path gates product code space barrier survival
+13  5  site:arxiv.org "surface codes" "transversal gates" minimal support local unitary Clifford toric single block non-Clifford
+14  5  site:arxiv.org stabilizer "toric code" "local symmetries" transversal logical Pauli automorphism groups Wirthmüller
+15  2  site:arxiv.org "toric code" "only transversal" Pauli gates surface single-qubit product logical operators
+16  5  site:arxiv.org logical rotation postselected syndrome cos sin small angle STAR surface code circuits rotation logical Z probability
+17  5  site:arxiv.org "toric code" "energy barrier" transversal path local coherent gate energy logical crossing minimax
+18  0  site:arxiv.org "code space" survival probability "transversal" quantum stabilizer "continuous path" logical gate obstruction
+19  5  site:arxiv.org "surface code" "parallel" "disjoint" logical representations transversal gates postselection leakage agreement
+#+end_example
+
+No citing sets enumerated. MathSciNet NOT COVERED (institutional access),
+Google Scholar NOT COVERED (automated access restrictions). No separate
+zbMATH, citation graph or journal-version pass in this focused web screen.
+Before making a priority claim, widen the screen to string postselection,
+optimal trivial-syndrome probabilities and logical measurement agreement,
+and check original and published versions of the closest papers. Any
+novelty wording belongs in the owning paper's claim–proof–novelty ledger
+after review. No manuscript, ledger, snapshot or public summary changed.
