@@ -125,3 +125,4 @@
 :ID: org:01a21a11-363b-72dc-ae88-f14e1103de29
 :ADDED: [2026-11-26 Thu 15:54]
 :END:
+- [2026-12-13 Sun 22:28] [[file:../C1559/index.org][C1559]] — Astra minor revision. Criterion and common lift stand. Distinguish uniform and fixed-prime optima in C1561.

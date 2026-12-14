@@ -1,0 +1,125 @@
+#+title: frobenius-avoidance · mathematical decision after the isolated read
+#+date: 2026-12-13
+
+Take the [[file:review.org][frozen packet]] with the clarifications below as input to
+[[file:../C1561/brief.org][C1561]]. The [[file:astra-report.md][verbatim report]] returned minor revision, exit 0.
+SHA-256 =421e5a82ca6702361bc82cc97e71c9c6110fa29a0e4a7c5b1f06e72b4220c25a=.
+No dependence on the reader's exploratory enumeration. The
+claims stand on the algebra. This read covers the main theorem,
+closed gcd, choice of a list and prescribed sums. It does not
+cover the assembled paper, priority, or any global implication.
+
+* Disposition and directed recheck
+:PROPERTIES:
+:ID: org:01a27306-0250-7548-b233-161002e0182c
+:ADDED: [2026-12-13 Sun 22:28]
+:END:
+
+1. A1, substantive. Separate the quantifiers. The principal theorem
+   fixes ℓ,C and asks for every finite B for some ρ,F, both allowed
+   to vary. Bounded advance choice asks for a finite list of ρ
+   before the tests, allowing choice of F later. No fixed finite
+   list works for all unbounded B since its possible spectra form
+   a finite set. A direct sum instead uses one F at every index.
+2. A2, substantive. Use divisibility-minimal distinct H for the
+   uniform minimum over all primes and embeddings. At fixed ℓ
+   use inclusion-minimal distinct Rℓ(H). The referee's rank-50
+   distinction is correct. For q=3, ord₂₅(9)=10 since 9⁵=−1
+   modulo 25, with 9²≠1. The three H are 10,10,25. The gcd
+   is 5, so in characteristic five 1 alone is unavoidable.
+   There R(25)={1} is properly contained in R(10)={1,−1}.
+   To isolate a minimal set S forbid one member of S′ outside S
+   for each other minimal S′. Any solution for the obstructing B
+   has an intrinsic f from its inertia orbit. Every minimal subset
+   contained in its R(H_f) must equal S. This proves the lower
+   bound, including for either sign under the standing hypotheses.
+   A single large ℓ recovers the divisibility order and the
+   uniform lower bound. These arguments use no single-ratio test.
+3. A3, minor. For the pair Xʰ−az, Xʰ−b/z the two directions
+   of ratio c give z²=cʰb/a or c⁻ʰb/a. On the available odd-order
+   group each equation has at most one solution, also at ℓ=2.
+   Earlier roots give at most four constraints each. Keep the
+   baseline units a,b. First choose the depth, then exclude
+   finitely many values with those actual units.
+4. A4, omitted inference. The twisted perfect pairing gives
+   ρ(x)=1 ⇒ ρ(FxF⁻¹)=1, hence ρ((xF)²)=ρ(F²) for every earlier
+   summand. Intersecting the previous kernels with inertia of
+   the compositum costs a fixed finite index before choosing N.
+   A compact finite-index subgroup of the units is open. Cross
+   exclusions use λ, cλ and λ/c for each earlier root λ. Disjoint
+   residual spectra imply inequivalence.
+5. A5, application. Use smooth complex local Langlands, usual
+   untwisted normalization and normalized induction for the sum.
+   State the compatibilities with conjugation and dual explicitly.
+   For the split GL sign use Takanashi 4.3(i) directly. The
+   independent positive Weil sign is the induced coset pairing
+   with the square of the outside lift. Keep the two objects
+   separate. The smooth contragredient is the relevant dual.
+   C1561 owns any new imports beyond the checked passages.
+
+The minor comments in §7 of the report are accepted. Use E and U_i
+for the two unramified notations, L for a degree, the explicit
+transport convention g·τ(x)=τ(g⁻¹xg), least positive return r,
+the exponential only on a deep ideal, and the right-translation
+functions supported on inverse cosets. Choose the lattice over
+a finite coefficient field. Test irreducibility of each summand.
+
+* Stress cases and scope
+:PROPERTIES:
+:ID: org:01a27306-0250-7548-b233-160fdd370ab2
+:ADDED: [2026-12-13 Sun 22:28]
+:END:
+
+- Retain the parent in each wild label. Tame types inside an
+  inertia parent have multiplicity one by cyclicity, and the same
+  holds one level up by taking a multiplicity eigenline. The
+  transported dual permutation squares to T. An odd cycle forces
+  a reciprocal spectrum on an odd-dimensional return block. The
+  obstructing B catches ±1 for that return. At q=3,n=30,g=3
+  the hypothetical ten-child orbit has f=1,d=10. The return
+  multiplier on the odd part after squaring is 27²=−1 modulo 5.
+  Choose a nonfixed residue, giving even return r. The full length
+  3r retains H₁=2, as required. Existence of these particular
+  inertia data was never assumed. In general CRT puts all the
+  odd local tests on a single cycle. Reduction of Xʰ−a retains
+  multiplicity, giving 1 precisely for ℓ dividing h.
+- The wild cyclic field is totally ramified of p-power degree,
+  hence disjoint from the tame Galois field. Bézout gives a
+  sign-fixed uniformizer. Disjoint positive normal-basis supports
+  give independent trace functionals, hence a finite-index
+  diagonal lattice without division by a group order. The
+  diagonal p-group separates lines in characteristic ℓ even for
+  ℓ dividing n. At q=3,n=8, H₁=2 forces ratio 1 at ℓ=2
+  and −1 at ℓ=5. At q=3,n=10,ℓ=7 the possibilities 2,5
+  exclude one of the two forbidden ratios in each case. To pass
+  the two separate singleton tests one must switch the inertia
+  count for the obstructing B. Their union cannot be avoided.
+- At q=5 and degrees 2,4,10,10 the tame degrees 2 and 4
+  would require respectively odd b and b=2 modulo 4, inconsistent
+  on one untwisted radical. With F fixing a fourth root of π,
+  multiply each induced root by δ satisfying δ⁴=ζ_d^b. Then
+  δ^d belongs to K as required, and the same F works. Use the
+  same wild degree-five field twice and increase the second
+  depth after restricting inertia. Thus the sums criterion and
+  sharp two-summand bound survive. If one ratio fails in degree n,
+  its effective order divides 2^t m. Any odd divisor prime is lost
+  in n−2. With a pure two-power obstruction, 8 divides n and
+  the new t is zero.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27306-0250-7548-b233-160e7c62587e
+:ADDED: [2026-12-13 Sun 22:28]
+:END:
+
+- Settled. The cardinality optimum depends on whether reduction
+  identifies two powers of ℓ. Inclusion after reduction explains
+  exactly the apparent rank-50 exception. Keep both minima.
+- Settled. The offset obstruction is a constraint from using the
+  same uniformizer, removed by a root of unity. The old lift
+  spectra survive because the kernels are conjugation-stable.
+- No further unexplained defect in the tested local theorem.
+  Small prescribed B, optimal conductors and residual
+  characteristic p are outside its scope. The upstream lift
+  question already has [[file:../C1556/index.org][C1556]]. All findings above were sought in
+  [[file:plan.org][the directed checks]], so no incidental lead was promoted.
