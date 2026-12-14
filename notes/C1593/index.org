@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1593
 :LANE:     ame-lu
-:TODO_STATE: WAITING
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the full toric argument from ChatGPT alongside C1592. Test proof, endpoints, parity, generality, priority and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -17,6 +17,14 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → WAITING [2026-12-14 Mon 14:20]
   Note: Toric proof and focused comparison complete. Placement pending C1592 scope.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state WAITING → NEXT [2026-12-14 Mon 14:42]
+  Note: Placement resolved in the reviewed working note.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → DONE [2026-12-14 Mon 14:42]
+  Note: Array criterion and exact tori in transversal-survival Section 4, source 677314951.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -58,9 +66,16 @@ Test the proper-subset argument in both orientations, endpoint classification, o
 
 See [[file:geometry.org][the array theorem]], [[file:rigidity.org][extremality and equality]] and [[file:audit.org][the source comparison]].
 
-* WAITING Decide placement with C1592
+* DONE Decide placement with C1592
 :PROPERTIES:
 :ID: org:01a2766d-7d9e-75d9-8dd8-8e3a9edacac9
 :ADDED: [2026-12-14 Mon 14:20]
 :END:
+:LOGBOOK:
+- State "DONE"       from "WAITING" [2026-12-14 Mon 14:42] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
 See [[file:../C1592/comparison.org][combined proposal]] and [[file:../C1594/index.org][distance probe]].
+
+The array criterion and cubical tori appear in [[file:../C1592/release.org][transversal-survival, Section 4]].

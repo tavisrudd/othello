@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1592
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
 :CREATED_BY: gpt-6.3-astra-high
@@ -41,6 +41,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 14:33]
   Note: Tavis directed DOI preparation for the proposed distance paper. Include the exact toric benchmark.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 14:42]
+  Note: transversal-survival reviewed and exported locally. Source 677314951. See release.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -135,10 +139,15 @@ See [[file:comparison.org][proposed scope, comparisons and remaining source chec
 :END:
 Follow the [[file:distance-review.org][search leads]]. Compare the independent [[file:../C1594/index.org][C1594]] result when available.
 
-* STARTED Prepare transversal-survival for local export
+* DONE Prepare transversal-survival for local export
 :PROPERTIES:
 :ID: org:01a2767a-0aad-7684-ad8b-5fcecbb485ab
 :ADDED: [2026-12-14 Mon 14:33]
+:END:
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-14 Mon 14:42] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:brief.org][working note brief and checklist]]. Tavis requested DOI preparation, including a working note if appropriate.
 

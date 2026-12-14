@@ -11,7 +11,7 @@
 While quota is limited, verify the strongest extensions before drafting more.
 Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], integrate [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]] and repeat referee review.
 
-1. [[file:../C1592/comparison.org][C1592 · exponential leakage in distance]] with [[file:../C1593/geometry.org][C1593 · sharp logical bounds]] — check priority for the distance theorem, compare [[file:../C1594/index.org][C1594 · independent agy/neon probe]] and decide joint scope.
+1. [[file:../C1594/index.org][C1594 · independent agy/neon probe]] — compare against [[file:../C1592/release.org][transversal-survival]] when available. Check for weaker assumptions, a simpler proof or counterexamples before expanding the note.
 2. [[file:../C1590/brief.org][C1590 · limited-independence-leakage]] — decide the combined paper scope, then draft and independently referee the sharp product bound and distance-five threshold.
 3. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
 4. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.

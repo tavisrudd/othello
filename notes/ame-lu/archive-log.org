@@ -22,6 +22,8 @@
 - [2026-12-14 Mon 11:35] [[file:../C1575/index.org][C1575]] — Private AME-only path barrier and sharp separation. See 2026-12-14-barrier.org for the new endpoint argument and review limits.
 - [2026-12-14 Mon 12:02] [[file:../C1577/index.org][C1577]] — Bounded audit and private chronology complete. CSS validation moves to C1581. See decision.org for the two generalizations and review.
 - [2026-12-14 Mon 13:08] [[file:../C1586/index.org][C1586]] — Reviewed, exported and verified ame_lu v0.12.0 with six-plate guide and updated summary. Tavis owns publication. C1587 tests the stronger output-only claim.
+- [2026-12-14 Mon 14:42] [[file:../C1593/index.org][C1593]] — Array criterion and exact tori in transversal-survival Section 4, source 677314951.
+- [2026-12-14 Mon 14:42] [[file:../C1592/index.org][C1592]] — transversal-survival reviewed and exported locally. Source 677314951. See release.org.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu

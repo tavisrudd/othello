@@ -308,3 +308,10 @@ counterexample lives in a rank-`q^{2(m-k)}` joint eigenspace.
 **Evidence:** none computed.  A four-party (`m = 2`) check over `q = 2, 3`
 would settle the first question at that size in minutes.
 **Status:** OPEN, not allocated.
+
+### 2026-12-14 — Can a fixed partition change the sharp toric exponent?
+
+**Provenance** C1592 mathematical referee M1 at bd3ba189a, recorded in notes/C1592/release.org.
+Grouping the four edges of a minimum string into two pairs permits pair rotations with best-input survival one throughout, while single-qubit products give 1/4. More generally a partition into h nonempty pieces of a minimum string allows the same two-amplitude lower bound f(h) by rotating each piece as a unit. This uses detection for every proper nonempty subproduct.
+**Question** When is that bound sharp for a given partition? Conjugating a row observable can now bring other rows into its support. A proof would have to control the enlarged supports.
+**Evidence** Elementary lower bound only. Open, unallocated.

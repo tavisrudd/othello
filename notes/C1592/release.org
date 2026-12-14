@@ -47,3 +47,10 @@ Editorial identity and model, reader and terminology, opening and abstract, theo
 :ADDED: [2026-12-14 Mon 14:41]
 :END:
 The [[file:distance-review.org][closed-word consequence]] and [[file:../C1593/rigidity.org][toric equality constraints]] are preserved privately. Restricting the exact optimum to one-qubit sites is essential even for fixed pairs as M1 illustrates. Sharp general constants remain open. The [[file:euclidean.org][price comparison]] stays separate. The parallel [[file:../C1594/index.org][distance probe]] was independent and is not needed as a premise.
+
+* Local release identity
+:PROPERTIES:
+:ID: org:01a27681-c03a-74e2-a893-7a4550445333
+:ADDED: [2026-12-14 Mon 14:42]
+:END:
+Source 67731495147a841e3151fb57b47100c768ef3a66. The guarded materialization and verification agree on 15 files and content SHA-256 =42b2933ad7972c430faceb051f64ae56930161a7049645a6399a22be09ddca20=. All 12 source payloads compared byte for byte. Standalone =~/src/math-papers/transversal-survival=, commit =bb7a2faab12678855d2d84bfc3b80e6b6822c8af= on main, lightweight tag =v0.1.0= at that commit, SSH-form origin configured locally. Clean-tree =make check= and exporter verification passed after commit, PDF identical and tree clean. Summary =~/src/math-papers/math-papers-summary= at =e3a51e7fda708e40c1328a54232d847288b091c8= with matching README, abstracts and guide index. After Tavis publishes, retrieve concept and initial DOIs by repository name and refresh the paper and summary.
