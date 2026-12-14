@@ -1,0 +1,189 @@
+#+title: A leakage barrier for continuous product paths on arbitrary AME encoders
+#+date: 2026-12-14
+
+* Private theorem candidate
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b8c266a6c0
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+Let \(V:\mathbf C^q\to(\mathbf C^q)^{\otimes N}\) be an isometry,
+\(N=2m-1,\ m\ge2,\ q\ge2\). Assume the normalized Choi state
+\(\psi=q^{-1/2}\sum_b |b\rangle\otimes V|b\rangle\) is absolutely
+maximally entangled, meaning all marginals on at most m sites are
+maximally mixed. No prime-power or stabilizer assumption is required.
+
+Take a continuous path of physical product unitaries T. Both endpoints
+preserve the code space exactly and differ as physical operators up
+to phase. Then somewhere along the path
+\[
+ \ell(T)=1-q^{-1}\|V^\dagger T V\|_F^2
+ \ \ge\ \max\left\{\frac14,\ 1-\frac{55}{24}
+                           \left(\frac{16}{25}\right)^m\right\}.
+\]
+This is the probability of leaving the code for the maximally mixed
+logical input. Endpoints implementing different logical gates up to
+phase qualify. The statement also covers distinct physical realizations
+of the same logical gate. It assumes a fixed code and a path entirely
+in the product group. It says nothing about paths with intervening
+recovery, ancillary systems or entangling gates.
+
+The starting question was whether the local rounding in
+[[file:../C1574/2026-12-14-endpoint.org][C1574]] forces a barrier between exact gates. The proof below
+does not use that rounding theorem. It uses a scalar polynomial and
+one balanced cut at a time.
+
+* Exact endpoints are separated
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b7733cb86d
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+Replace T by \(U=T(0)^\dagger T\). This preserves leakage since the
+initial unitary commutes with the code projector. For physical factors
+write
+\[
+ p_i=1-|\operatorname{tr}U_i/q|^2,\qquad
+ a=N^{-1}\sum_{i=1}^{N}p_i .
+\]
+These are continuous, independent of local phase conventions. Even
+if only the product path is given, each \(1-p_i\) is the squared
+weight of the identity line in the i-th reduced normalized operator
+vector. We claim every nonscalar exact product satisfies
+\[
+                      \sum_{i=1}^N p_i\ge m .
+\]
+
+At such an endpoint let \(L=V^\dagger U V\). On the reference add
+\(U_0=\overline L\), so \((U_0\otimes U)\psi=\psi\). Define \(p_0\)
+as on the other sites. For any balanced cut A,B we have
+\(U_A\psi=U_B^\dagger\psi\). Overlap with \(\psi\) gives equal
+products of normalized trace moduli on A and B. If a trace is zero
+then at least \(m+1\) traces vanish. Otherwise one could put all
+zero traces on a single half with nonzero product on the other.
+So at least m physical traces vanish in this case.
+
+If all traces are nonzero, exchanging one site on each side forces
+all moduli equal. Write \(p_i=p>0\). The following balanced-cut
+inequality will also prove the path claim.
+
+** Polynomial inequality
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b6bb573786
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+For any \(2m\) local matrices \(D_i\) of normalized Hilbert–Schmidt
+norm one put \(c_i=\operatorname{tr}(D_i)/q\),
+\(p_i=1-|c_i|^2\), and \(D_i(z)=c_i I+z(D_i-c_i I)\). Write
+\[
+ F(z)=\langle\psi|\bigotimes_i D_i(z)|\psi\rangle,\qquad
+ c=\prod_i c_i .
+\]
+All nonconstant terms through degree m vanish by maximal mixing.
+On \(|z|=r>1\) define
+\(P_A=\prod_{i\in A}(1-p_i+r^2p_i)\) and \(b_A=\prod_{i\in A}(1-p_i)\),
+and similarly on B. The squared norm of
+\((D_A(z)-\prod_{i\in A}c_i\,I)\psi\) is \(P_A-b_A\) by maximal
+mixing, also for the adjoint of the centered operator. Centering both
+halves and applying Cauchy–Schwarz gives
+\[
+ |F(z)-c|\le\sqrt{(P_A-b_A)(P_B-b_B)}
+ \le\sqrt{P_AP_B}-|c|.
+\]
+The last inequality is planar Cauchy–Schwarz on the two nonnegative
+square-root coordinates. Apply the maximum modulus principle to
+\((F(z)-c)/z^{m+1}\) at 1. Hence
+\[
+ |F(1)|\le(1-r^{-m-1})|c|+r^{-m-1}\sqrt{P_AP_B}. \tag{1}
+\]
+
+** Endpoint conclusion and sharpness
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b5f19d440f
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+Apply (1) to the exact product including its reference factor, with
+all \(p_i=p\). Its left side is one. Multiply by \(r^{m+1}\), and
+take the right derivative at \(r=1\), where equality holds. This gives
+\[
+                    2mp\ge(m+1)(1-(1-p)^m).
+\]
+The ratio \((1-(1-p)^m)/p=\sum_{j=0}^{m-1}(1-p)^j\) decreases
+strictly. At \(p_*=m/(2m-1)\) the right side is at least the left
+side, equivalently
+\(((m-1)/(2m-1))^{m-1}\le 1/(m+1)\).
+For m=2 this is equality. For \(m\ge3\) use \(2^{m-1}\ge m+1\).
+Thus \(p\ge p_*\), proving the claim in both cases.
+
+Whenever a stabilizer AME exists, choose a stabilizer supported on
+the reference and m physical sites. Projection of its label group
+onto any m sites is bijective by maximal mixing and cardinality.
+Prescribe zero off the chosen support and a nonzero reference label.
+The resulting element uses every allowed site by minimum weight.
+Its physical factors preserve the code and give exactly m traceless
+Weyls. This attains the endpoint bound. Equality of this distance
+bound does not establish sharpness of the leakage barrier.
+
+* Survival on an intermediate shell
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b44ef6eaf9
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+The dual norm formula on normalized matrix space gives
+\[
+ \sqrt{1-\ell(U)}=
+ \max_{q^{-1}\operatorname{tr}R^\dagger R=1}
+ |\langle\psi|R\otimes U|\psi\rangle|.
+\]
+Indeed the scalar is \(q^{-1}\operatorname{tr}(R^t V^\dagger U V)\).
+Allowing nonunitary R here is essential. Put \(t=|\operatorname{tr}R/q|\)
+and use (1). Arithmetic-geometric mean on the physical factors gives
+\[
+ |F(1)|\le (1-r^{-m-1})(1-a)^{N/2} t
+ + r^{-m}(1-a+r^2a)^{N/2}\sqrt{1-(1-r^{-2})t^2}.
+\]
+The coordinates \(\sqrt{1-r^{-2}}\,t\) and the last square root
+form a unit vector. Maximizing by Cauchy–Schwarz yields
+\[
+ 1-\ell(U)\le
+ \frac{(1-r^{-m-1})^2}{1-r^{-2}}(1-a)^N+
+ r^{-2m}(1-a+r^2a)^N. \tag{2}
+\]
+The path starts at \(a=0\) and ends at \(a\ge m/N>1/2\), so it
+crosses either shell below.
+
+- At \(a=1/5,\ r=2\), drop the numerator factor in the first term.
+  The two coefficients of \((16/25)^m\) are \(5/3\) and \(5/8\).
+  This proves the exponential bound and gives leakage above \(1/4\)
+  already at \(m=3\).
+- At \(m=2\) use \(a=1/(r+2)\) and keep the numerator. The right
+  side of (2) simplifies to \(((r^2+r+1)/(r(r+2)))^2\).
+  At \(r=1+\sqrt3\) it equals \(3/4\). Thus the four-party case
+  gives the uniform quarter bound.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a275d6-6648-75f1-b3bc-97b32c541da5
+:ADDED: [2026-12-14 Mon 11:35]
+:END:
+
+- The passage beyond stabilizers is explained by centering each half
+  and using the zero of order at least \(m+1\). No Weyl orbit basis
+  or chosen continuous logical polar factor is needed.
+- A directed independent model check validated the weaker uncentered
+  inequality and identified the centering refinement and four-party
+  radius. The sharp endpoint distance via a derivative is a subsequent
+  argument. Both deserve a fresh review together.
+- The coefficient \(16/25\) comes from balancing the exponential
+  factors at \(r=2\). It is optimal for the larger of the two
+  exponential bases in (2). Indeed for fixed r the bases
+  \((1-a)^2\) and \(((1-a+r^2a)/r)^2\) are equal at
+  \(a=(r-1)/(r^2+r-1)\), maximized at r=2. No matching path
+  construction has been proved. Actual barrier sharpness remains open.
+- Next compare with quantitative Eastin–Knill and approximate
+  transversality results. Distinguish a continuous physical
+  interpolation with exact endpoints from approximate covariance
+  throughout a code family. No novelty or release claim.

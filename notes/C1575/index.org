@@ -1,0 +1,58 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1575
+:LANE:     ame-lu
+:TODO_STATE: DONE
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for extra consequences of C1574. Test the balanced-cut polynomial argument without any stabilizer hypothesis.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275d4-71a0-7073-a923-91956bb6f44b
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 11:33]
+  Note: Bounded consequence of the completed probe. Proof and scope checks only.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 11:35]
+  Note: Private AME-only path barrier and sharp separation. See 2026-12-14-barrier.org for the new endpoint argument and review limits.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1575 — ame_lu — leakage along product paths for arbitrary AME encoders
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275d4-71a0-7073-a923-9194240011ca
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+
+Does [[file:../C1574/index.org][local rounding]] force a barrier between exact product gates?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275d4-71a0-7073-a923-91938b3255e1
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+
+Private proof under =notes/C1575/= only. No manuscript or generalization.
+
+* DONE ame_lu — leakage along product paths for arbitrary AME encoders
+:PROPERTIES:
+:ID: org:01a275d4-71a0-7073-a923-9192c01ae707
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 11:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 11:35] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+See [[file:2026-12-14-barrier.org][the path inequality and sharp endpoint distance]]. Check the AME-only hypotheses and small cut before using the result.
