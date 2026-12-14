@@ -1,0 +1,231 @@
+#+title: C1550 · Which part of the projective partition comes from design theory?
+#+date: 2026-12-13
+
+* Decision for the parent audit
+:PROPERTIES:
+:ID: org:01a271da-281d-7028-b3c7-9004a4c57af4
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+
+Zero full-text reads. Four partial primary PDF reads. One earlier
+article has only secondary support for the mathematical result,
+with metadata and an indexed excerpt checked separately. No
+independent priority verdict, citation-graph conclusion or claim
+of absence. This is the geometry comparison for [[file:index.org][C1550]].
+
+The simultaneous shift step of [[file:../C1514/tiles.org][the partition construction]] is
+already a stated theorem in [1, Theorem 3.4]. The same paper
+applies it sequentially. Use that input directly for existence
+or credit the method before giving an elementary character-sum
+reduction with a chosen explicit threshold. The orbit argument is
+also standard in the design constructions [2,3]. In particular
+the paired partition is a short application of these tools.
+The general subspace existence theorem [4] has a different block
+condition. For positioning, put the rank obstruction, equality
+criterion and the transfer from covers to widths ahead of the
+large-dimension partition considered alone.
+
+* Exact overlap and the extra deduction
+:PROPERTIES:
+:ID: org:01a271da-281d-7028-b3c7-900365f3b4a1
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+
+Fix a prime power q. Write \(N_t=(q^t-1)/(q-1)\),
+\(Q=q^t\) and \(m=2N_b-1\) for two b-spaces meeting in one
+projective point. Assume \(m\mid N_t\). The group
+\(\mathbb F_Q^\times/\mathbb F_q^\times\) acts regularly on
+the points of the t-space, as in [2, §2]. Its subgroup of index
+m has m orbits. A set meeting each orbit once partitions the
+points under translation by the subgroup.
+
+- In [1, Theorem 3.4] use ambient field size Q, class index m
+  and shift set \(-A\), where A is the current a-dimensional
+  subspace. The number of shifts is \(q^a\). The hypothesis on
+  Q modulo m follows since \(m\mid N_t\). Each shift can receive
+  any class. Assign distinct unused classes to \(x+v\) for
+  \(v\in A\). These are all the new projective points obtained
+  by adjoining x to A. Membership in a multiplicative coset
+  excludes zero, so x is outside A. The classes descend to
+  projective points since \(\mathbb F_q^\times\) is contained
+  in the m-th powers. Take Q above the finitely many thresholds
+  in [1, (1.1)] for the required shift counts. No genericity
+  hypothesis on the old shifts is needed.
+- Start two spaces at the same point. Growing each to dimension
+  b uses every class once across the union, including their
+  common point. This is the choice of projective representatives
+  particular to this argument. In [2, Theorem 5.10] the developed
+  representatives come from a multiset of edge differences. The
+  action here is on the points themselves. In [3, Proposition 1.4]
+  scalar translates preserve subspaces in a cyclic binary design.
+  Here scalar multiplication preserves the pair and its intersection.
+- In [4, Theorem 1.2] put the dimension of the objects being
+  covered equal to one. Multiplicity one gives a partition into
+  whole subspaces. A union of two proper intersecting b-spaces
+  is not a subspace. It has size strictly between \(N_b\) and
+  \(N_{b+1}\) since \(N_b-1<q^b\). Applying [4] with another
+  multiplicity still prescribes uniform coverage. The individual
+  constituents in the paired partition cover their shared point
+  twice and every other point once.
+
+** A check on how special the pair is
+:PROPERTIES:
+:ID: org:01a271da-281d-7028-b3c7-9002834f2fd6
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+
+The following argument is my deduction from [1] and the group
+action above. It is not a theorem attributed to those sources.
+
+Take any fixed set P of m distinct projective points spanning
+a d-space over \(\mathbb F_q\). For all sufficiently large t
+with \(m\mid N_t\), the t-space admits a partition of its points
+into images of P by linear embeddings. The singleton case is
+immediate. For \(m>1\), assign the m multiplicative cosets
+bijectively to the points of P.
+
+Fix an ordered basis and suppose the span of the first j vectors
+already embeds by f. To choose the next image x, write A for
+this j-dimensional domain. The points added in the domain have
+representatives \(e_{j+1}+v\) with \(v\in A\). For each such
+representative prescribe the coset of \(x+f(v)\) to be its assigned
+one when its point belongs to P. Prescribe an arbitrary coset
+otherwise, allowing repetitions. The shifts are distinct by
+injectivity. By [1] the conditions can be met for large Q, even
+at j=0 where there is only one shift. All sums must be nonzero,
+so the map extends injectively. After d steps the image of P is
+a transversal. Translation gives the partition.
+
+This deduction uses as many as \(q^{d-1}\) shifts at a step.
+For the pair, \(d=2b-1\) and the separate extensions need at most
+\(q^{b-1}\). This explains a reason to retain the specialized
+proof when drawing explicit sufficient thresholds. Neither
+argument determines the smallest admissible dimension that works.
+The six-dimensional ternary example in the linked note is a
+separate finite construction.
+
+* Source records
+:PROPERTIES:
+:ID: org:01a271da-281d-7028-b3c7-90019983b170
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+
+For [1] through [4], the access route was an arXiv PDF download
+after an exact shared-cache miss. SHA-256 below refers to the
+cached PDF. The scope is the stated passages of the listed versions.
+
+1. Simone Costa, Tao Feng and Xiaomiao Wang,
+   [[https://arxiv.org/abs/1702.07500v2][New 2-designs from strong difference families]].
+   Depth =partial=. Preprint v2, 11 August 2017. Read equation
+   (1.1) defining the field-size threshold on p. 2, the §2
+   opening coset definition, p. 8 Theorem 3.4 and attribution
+   paragraph, the successive choices immediately after the
+   constraint table on p. 10, and reference 17 on p. 18.
+   Theorem 3.4 is a stated imported result. The authors give a
+   concrete sequential application on p. 10. Use the theorem
+   number for the shift prescription, without crediting them
+   with its first proof.
+   =arXiv:1702.07500=
+   =8d69dde108cdd2e6995ccb40e31afb2407f7e398af8af2a7d5c844983b72fc91=
+2. Marco Buratti, Anamari Nakić and Alfred Wassermann,
+   [[https://arxiv.org/abs/1907.03194v2][Graph decompositions in projective geometries]].
+   Depth =partial=. Preprint v2, 25 November 2020. Read the
+   abstract opening, §2 Singer group and graph conventions on
+   pp. 3–4, Definitions 4.1–4.2 on p. 6, Theorem 5.10 with its
+   orbit proof and following finite-field illustration on p. 12.
+   The graph decompositions partition edge multiplicities and
+   require each vertex set to be a projective subspace. The
+   orbit proof explains how to develop evenly distributed
+   differences under a semiregular group.
+   =arXiv:1907.03194=
+   =74e617b11ae952fea2b5ce296b7793ef3fcea213b09cf065073c18e9a423669d=
+3. Marco Buratti and Anamari Nakić,
+   [[https://arxiv.org/abs/1808.06657v2][Designs over finite fields by difference methods]].
+   Depth =partial=. Preprint marked v2, 26 February 2019,
+   with a separate title-page date of 27 November 2024. Read
+   abstract, p. 4 Definition 1.3 and Proposition 1.4 with proof,
+   p. 7 opening through Theorem 2.1. Their multiplicative
+   development produces designs covering pairs of points.
+   Theorem 2.1 concerns cyclic binary designs with multiplicity
+   seven for odd dimensions. The coverage question differs from
+   covering individual points once.
+   =arXiv:1808.06657=
+   =69ea9259e8876f8d4a1e2c7cca6c14ac7315d255c596189e04401fa4e8d1a154=
+4. Peter Keevash, Ashwin Sah and Mehtaab Sawhney,
+   [[https://arxiv.org/abs/2212.00870v2][The existence of subspace designs]].
+   Depth =partial=. Preprint v2, 14 February 2023. Read the
+   opening definition on p. 1 and p. 2 Theorem 1.2, adjacent
+   remark and Theorem 1.4. The first theorem gives existence
+   for sufficiently large admissible dimensions at multiplicity
+   one. The latter handles fixed multiplicity. The intervening
+   remark discusses changing the collection of objects to cover.
+   It does not state an arbitrary point-pattern block theorem.
+   =arXiv:2212.00870=
+   =8f306faf78a55cf6b704f902a7ab2a38f730c4506501b881e03a968f31c2b818=
+5. Marco Buratti and Anita Pasotti, [[https://doi.org/10.1016/j.ffa.2008.12.007][Combinatorial designs and the theorem of Weil on multiplicative character sums]].
+   Mathematical attribution depth =secondary only= through [1],
+   p. 8 paragraph after Theorem 3.4 and reference 17, which
+   credits the 2009 article among the earlier generalizations.
+   Checked title and DOI in Crossref. Direct depth =partial=
+   only for an indexed ScienceDirect PDF p. 3 excerpt in the
+   second g query below, covering the graph-labeling motivation
+   and opening cyclotomic-class notation. No original theorem
+   or proof verified. Cache miss =10.1016/j.ffa.2008.12.007=.
+   Direct publisher PDF returned HTTP 403 HTML. Browser text
+   lookup on the PDF was inaccessible. [[https://iris.unibs.it/handle/11379/43406][Brescia's entry]]
+   marks its PDF locked and [[https://iris.uniroma1.it/handle/11573/1654599][Rome's entry]] lists no attached file.
+   No PDF bytes available to cache. Treat the original locator
+   and hypotheses as an access gap.
+
+* Bounded search record
+:PROPERTIES:
+:ID: org:01a271da-281d-7028-b3c7-9000d3511231
+:ADDED: [2026-12-13 Sun 17:00]
+:END:
+
+Web search, 13 December 2026. Screened 103 displayed entries
+including repeats and page-level duplicates, up to five heading
+and URL pairs per query. Numbers are the counts screened. Used
+titles, URL targets and displayed snippets to select treatments
+of projective decompositions, point actions, finite-field cyclic
+designs and simultaneous shifted class prescriptions. Favored
+readable theorem statements. No mechanical body-text filter.
+The four PDF targets and one earlier-source lead above delimit
+the pass. Search snippets alone were not used to assert theorems.
+
+For [5] the additional lookups were the top title match in
+Crossref, fields DOI, title and author, and the locations of
+that single DOI in OpenAlex. Inspected the three landing URLs
+and PDF fields for accessible copies. A browser find for
+=Theorem= on the publisher PDF failed with a URL access error.
+These are access checks, not citing-list queries. Other sources
+cited inside the comparison papers were outside this bounded pass.
+MathSciNet, zbMATH Open and Google Scholar not covered. No
+exhaustive screen of unpublished work or subsequent versions.
+
+- =https://api.crossref.org/works?query.title=Combinatorial%20designs%20and%20the%20theorem%20of%20Weil%20on%20multiplicative%20character%20sums&rows=1&select=DOI,title,author=
+- =https://api.openalex.org/works/https://doi.org/10.1016/j.ffa.2008.12.007=
+- =https://www.sciencedirect.com/science/article/pii/S1071579708000816/pdf=
+
+- 5 · =partition projective spaces into copies configuration point sets q analog design decomposition subspace patterns divisibility site:arxiv.org=
+- 5 · =site:arxiv.org decomposition projective geometries into copies matroid designs finite field subspace designs Keevash=
+- 5 · =site:arxiv.org partition finite vector space into copies fixed configuration linear tiling finite field disjoint projective copies=
+- 5 · =site:arxiv.org tiling finite fields cyclotomic vector space partitions additive multiplicative copies finite field q designs Buratti=
+- 5 · ="partition" "projective spaces" "copies" subgeometries tiling finite field Singer group point partition pattern configurations matroids=
+- 5 · ="partition" "projective space" into "copies" finite geometry arxiv H decomposition spreading arbitrary geometry q-point design=
+- 5 · =field "tilings" "cyclotomic" Weil copies finite field multiplicative sets graph decomposition Buratti evenly distributed differences=
+- 5 · =site:arxiv.org arbitrary pattern subspace design decomposition linear configurations finite fields Keevash q-designs parts "decomposition"=
+- 5 · =site:arxiv.org "cyclotomic" "Weil" Buratti strong difference families shifted cosets finite field lemma=
+- 5 · =site:arxiv.org "projective" "tiling" point sets configurations linear copies finite field exact cover matroids partition geometries vector space q Steiner spread=
+- 5 · ="partition" "linear copies" vector spaces projective space subspace finite tilings matroid q asymptotic=
+- 5 · ="subspace designs" extension "decomposition" arbitrary configurations q analog Keevash projective geometric designs 2026=
+- g1 · 5 · ="strong difference families" "Weil" cyclotomic numbers conditions Buratti finite fields arxiv Yu Wang=
+- g2 · 5 · ="cyclotomic classes" "Weil" Buratti Pasotti existence theorem cyclotomy arxiv designs evenly distributed difference sets=
+- g3 · 5 · ="projective geometries" "partitions" "point sets" projective equivalence spread packing matroid divisibility orders multiplicative group Singer cycle tiling=
+- 5 · ="Combinatorial designs and the theorem of Weil on multiplicative character sums" Buratti pdf cyclotomy "Theorem 1" cyclotomic classes prescribed simultaneous shifts pdf=
+- 2 · ="Buratti" "Pasotti" cyclotomic classes "theorem" "Weil" strong difference families site:arxiv.org/pdf Buratti=
+- 5 · ="cyclotomic conditions" "strong difference" arxiv Buratti "Theorem" F_q cyclotomic classes design pdf arxiv=
+- 1 · =site:arxiv.org "strong difference families" cyclotomic Marco Buratti difference family existence Cao Wang=
+- 5 · ="partition" "projective spaces" "Singer" "copies" configurations evenly distributed projective space cyclotomic finite geometry=
+- 5 · ="finite geometries" "decomposition" "copies" "matroids" projective spaces Steiner systems finite fields design arbitrary fixed matroid rank linear copies=
+- 5 · ="partition" points "pairs of intersecting lines" finite projective space partition spreads PG lines projective group=
