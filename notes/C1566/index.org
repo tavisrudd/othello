@@ -1,0 +1,41 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1566
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1554 found a rank-two counterexample over the stated ground field in LTXZZ v3. Tavis requested an outreach card for upstream issues. Coordinate with C1557.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27558-0e69-728f-8d8e-e4a169f741ef
+:ADDED: [2026-12-14 Mon 09:17]
+:END:
+#+title: C1566 — Contact Liu, Tian, Xiao, Zhang and Zhu about field of definition in Lemma A.1.4(4)
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27558-0e69-728f-8d8e-e4a0302c0812
+:ADDED: [2026-12-14 Mon 09:17]
+:END:
+
+[[file:example.org][Two-dimensional test and proposed clarification]] · [[file:../C1554/raised-support.org][Use at rank six]] · [[file:../C1557/index.org][Coordinate the two questions]]
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27558-0e69-728f-8d8e-e49f429a6711
+:ADDED: [2026-12-14 Mon 09:17]
+:END:
+
+Private verification under =notes/C1566/=. Tavis owns sending.
+
+* TODO Contact Liu, Tian, Xiao, Zhang and Zhu about field of definition in Lemma A.1.4(4)
+:PROPERTIES:
+:ID: org:01a27558-0e69-728f-8d8e-e49e5688798e
+:ADDED: [2026-12-14 Mon 09:17]
+:END:
+
+Check the journal text and any corrections. If still relevant, ask
+whether the Hermitian frame is meant to descend to the ground field.
+Keep the general statement separate from Lemma 5.6.2(3).

@@ -1,0 +1,62 @@
+#+title: Ground-field action in LTXZZ A.1.4(4)
+#+date: 2026-12-14
+
+* Scope
+:PROPERTIES:
+:ID: org:01a27559-761a-715a-9829-d19ee0b18fad
+:ADDED: [2026-12-14 Mon 09:18]
+:END:
+
+Private query for Tavis, to coordinate with [[file:../C1557/index.org][the incidence question]].
+One source, partial read. Checked [[https://arxiv.org/pdf/1912.11942v3#page=142][Liu, Tian, Xiao, Zhang and Zhu, arXiv v3]],
+pp. 142–144, Definitions A.1.1–2, Proposition A.1.3 and
+Lemma A.1.4 including the proof of (4), and §§5.3, 5.6 at
+the points cited in [[file:../C1554/raised-support.org][the application]]. Cached =arXiv:1912.11942=,
+SHA-256 =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+The bar over the field in A.1.1 was checked visually in the
+PDF. The [[https://doi.org/10.1007/s00222-021-01088-4][journal version]] is unverified. The publisher page was
+inaccessible on this pass. No inference about corrections.
+
+* The test
+:PROPERTIES:
+:ID: org:01a27559-761a-715a-9829-d19da869ecec
+:ADDED: [2026-12-14 Mon 09:18]
+:END:
+
+Our calculation. Let \(k=\mathbf F_{p^2}\) and choose
+\(a\in k\setminus\mathbf F_p\). On \(k^2\) use the
+nondegenerate pairing
+\[
+ B(x,y)=x_1^p y_1+a x_2^p y_2.
+\]
+It is semilinear in the prescribed variable. Even geometric
+admissibility holds. Choose \(0\ne c\in k\) with \(c^p=-c\).
+Over \(\bar k\) scale the two basis vectors by respective
+\((p+1)\)-st roots of \(c,c/a\). On the \(k\)-span of the
+new basis the form has matrix \(cI\) and is skew Hermitian.
+Definition A.1.1 places that span over the algebraic closure.
+
+For \(N=2\), a line contains its right orthogonal exactly when
+it is isotropic. Thus A.1.2 gives \(z^{p+1}=-a\), with no
+point at infinity. There are \(p+1\) distinct geometric points
+and none rational over \(k\), since a norm lies in \(\mathbf F_p\).
+Frobenius permutes them without a fixed point. Its action on
+\(H^0\) with \(\mathbf Q_\ell\) coefficients, \(\ell\ne p\),
+is nontrivial. The twist in A.1.4(4) is zero. The coefficient
+condition on \(p+1\) is satisfied.
+
+* Question to check before sending
+:PROPERTIES:
+:ID: org:01a27559-761a-715a-9829-d19c117ff87d
+:ADDED: [2026-12-14 Mon 09:18]
+:END:
+
+Would (4) hold as intended with the skew-Hermitian basis
+defined over the ground field, or after a finite field extension
+over which it is defined? The geometric basis in A.1.1 alone
+seems insufficient. Is the additional descent in 5.6.2(3)
+implicit in the relative frame of 5.6.1?
+
+This concerns the scope of the appendix lemma. The actual
+circle fibre has extra data and the rank-six proof can check
+its descent directly. Nothing here disproves the application.
