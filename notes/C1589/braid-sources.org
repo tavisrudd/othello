@@ -1,0 +1,176 @@
+#+title: Strand selection and intersections of braid images — source comparison
+#+date: 2026-12-14
+
+One of nine external works read at full text, seven partial and one
+secondary only. The comparison is with [[file:selection.org][selection]] and [[file:intersection.org][intersection]]
+at 5e3b61178, both read in full. The input is the statement of
+=thm:entry-test= and the fan and symmetry paragraphs in
+=strand-deletion-images= at 34cc9572f (partial). This check covers
+the braid and group statements. Complexity belongs to the separate
+comparison. The earlier [[file:../C1578/audit.org][braid ledger]], [[file:../C1578/braid-followup.org][follow-up]], [[file:../C1584/sources.org][proof citations]] and
+[[file:../C1584/verification.org][screen]] supplied the starting papers. No new citing-set inference.
+
+* Claim, proof and comparison ledger
+:PROPERTIES:
+:ID: org:01a27646-0e32-76b3-8e9a-993c84c5a05e
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+
+- S1. One representative per selection. B and W give the
+  one-deletion image. M already distinguishes the image of an
+  intersection from the intersection of images. In our notation
+  its latter group is \(\bigcap_{i\in S}N_{\{i\}}\). Taking all
+  labels gives \(I_1=G_2\) directly from M. L proves strictness for
+  every fixed set of size at least two in the stated higher ranks.
+  By relabelling, L gives the same bounds for each S. Finite index
+  of every finite intersection follows immediately. None of these
+  statements requires the all-sets test.
+- S2. Given the entry theorem, one can already decide each prescribed
+  S and enumerate them all. The step in selection is that the missing
+  pivot diagonal absorbs the parity check, and the surviving residues
+  are lift-independent. One compulsory set and one graph then encode
+  every answer at that size. The realization and exact characterization
+  when no vertices are compulsory use the full lattice. LI gives a
+  related binary basis on a branch-label quotient and LP recovers a
+  quadratic correction from incidence for its packets. Those passages
+  concern different generators and relations. Y gives local openness
+  for prescribed transvections. These are precedents for the tools.
+- S3. For \(2\le j\le n-2\) the group identified as \(I_j\) is
+  classical. Put \(d=2^{j+1}\). In S's notation it is
+  \(\Gamma_g[d,2d]\) in odd degree and
+  \(\Gamma_{g+1}[d,2d]\cap\operatorname{Stab}(e)\) in even
+  degree. Indeed, in a symplectic basis the tensor of the normalized
+  operator is obtained by exchanging its two block columns up to sign.
+  Alternation modulo two is exactly vanishing of the diagonals of
+  S's two off-diagonal blocks. In even degree use primitivity to
+  test alternation on the full lattice. For odd j, S Proposition 2.1
+  identifies this ambient subgroup with the derived group of the
+  principal subgroup of level \(2^{(j+1)/2}\). In even degree take
+  the stabilizer intersection *after* the derived group. The
+  proposition does not compute the derived group of the stabilizer.
+  What requires the braid calculation is identifying this familiar
+  subgroup by simultaneous deletion tests.
+- S4. The marked graph of intersection is the coordinate description
+  of an ordinary binary quadratic form on \((R/2R)^\vee\),
+  \(x\mapsto A(x,x)/2\bmod2\). The marks are its values at the
+  strand covectors, the edges its polar form there. Their one linear
+  dependence gives the parity rule. This is elementary once S3
+  identifies the two consecutive groups. The specific content is
+  which deletion tests read those bits, including the four-strand-set
+  exception. The family dimension inside \(I_{k-1}/I_k\) then follows
+  from the cycle space of the graph of pairs hitting every selection,
+  with one joint parity constraint or two separate ones. It does not
+  calculate the unrestricted index of an arbitrary intersection.
+
+No matching simultaneous selection rule, identification by j-set
+intersections for \(j\ge2\), or family index was located in the
+passages and title screen below. This is a bounded comparison.
+Independent priority remains open. No public novelty claim proposed.
+
+* Sources and versions
+:PROPERTIES:
+:ID: org:01a27646-0e32-76b3-8e9a-993b2d38c6b3
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+
+Shared litcache PDFs via Poppler, with SHA-256 checked. Depth here
+refers to these checks. In particular the earlier full reading of
+L is not counted again.
+
+- B. Brendle and Margalit, The level four braid group. Read depth
+  =partial=. Corrected v3 (21 April 2021), cache =arXiv:1410.7416=,
+  SHA-256 =dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f=.
+  §5 p. 13 definition and Theorem 5.1, \(g\ge2\), both parities.
+- M. Same authors, Corrigendum to The level four braid group.
+  Read depth =full text=, pp. 1–2 including references,
+  [[https://margalit.droppages.net/papers/bncong_corrigendum.pdf][author PDF]], cache =10.1515/crelle-2023-0093=, SHA-256
+  =ca5ca1bd65e1ede8f86ae843291639cf71a0644102ab6ebe0ac8c4912a20e185=.
+  Use p. 1 for the distinction and p. 2 for the intersection
+  modulo four when at least two labels are required. For one label
+  in even degree use B Theorem 5.1(2).
+- W. T. E. Brendle, Congruence subgroups of braid groups. Read depth
+  =partial=. Published lecture notes, vol. 5 (2018), course III,
+  §7 pp. 22–23, Theorem 7.2 and remarks on Brunnian braids.
+  [[https://numdam.org/item/10.5802/wbln.23.pdf][Numdam PDF]], cache =10.5802/wbln.23=, SHA-256
+  =582b6c3d4d460bc53f1404168d938aee2a6cbd2c6cf7bcc54192da9065c2731e=.
+- L. M. Lupini, The level-four containment question for strand-deletion
+  subgroups. Read depth =partial=. 12 December 2026 deposit,
+  cache =10.5281/zenodo.25124246=, SHA-256
+  =7f043f4fc2e74dfb28ed55a7db211ca0af7f715628707c9b6899cf0e422a2b2e=.
+  Theorem 1.1 and following paragraphs, p. 3, §2 opening, pp. 3–4.
+  Explicitly leaves the subgroup and index uncomputed.
+- S. M. Sato, The abelianization of the level 2 mapping class group.
+  Read depth =partial=. [[https://arxiv.org/abs/0804.4789v1][v1]], 30 April 2008, cache =arXiv:0804.4789=,
+  SHA-256 =83186cff9bde0898035620773e72924fbbd59e4499d0df5c492c92441abe758b=.
+  §2 p. 4, definition before Proposition 2.1 and its statement,
+  reference [8]. For genus at least two and even m the proposition
+  gives \([\Gamma_g[m],\Gamma_g[m]]=\Gamma_g[m^2,2m^2]\).
+  Identification with the deletion subgroup above is our deduction.
+- J. Igusa, On the Graded Ring of Theta-Constants. Read depth
+  =secondary only= via S (partial as above), §2 p. 4 citing
+  [8, Lemma 1(i)] for normality. No use of the original proof.
+- LI. B. Lee, Integral Symplectic Monodromy Across Hyperelliptic
+  Collision Walls. Read depth =partial=. Zenodo v1.0 (17 November
+  2026), abstract opening and Lemma 2.3 with basis construction.
+  Cache =10.5281/zenodo.24294573=, SHA-256
+  =ce0c1dfe616ffa2be25a1acf819a5e1d64106231c537f0e6a872c56932b595be=.
+- LP. B. Lee, Packet Parity, Quadratic Defects, and Nonadditive
+  Integral Monodromy Across Hyperelliptic Collision Walls. Read
+  depth =partial=. Zenodo v1.0 (26 November 2026), Theorem 3.2
+  opening and Theorem 7.2 with start of proof. Cache
+  =10.5281/zenodo.24556679=, SHA-256
+  =cb6592e938275dc89146cce420ff33e788ce6b544b7a85d99720818a8ed96044=.
+- Y. J. Yelton, Boundedness results for 2-adic Galois images
+  associated to hyperelliptic Jacobians. Read depth =partial=.
+  Preprint v5 (21 October 2021), Proposition 3.1 statement.
+  Cache =arXiv:1703.10917=, SHA-256
+  =2d0b44452dbcb7064dd1dc0e979454a146b5cd62e65fdf20b9e7a487812b988e=.
+
+* Bounded search register
+:PROPERTIES:
+:ID: org:01a27646-0e32-76b3-8e9a-993ab4491b21
+:ADDED: [2026-12-14 Mon 13:37]
+:END:
+
+14 December 2026. Numbers give returned titles and filter hits,
+without deduplication. Case-insensitive filter for all three
+services on title only, with displayed heading for web results.
+Manually screened the hits for strand-forgetting images or the
+diagonal symplectic congruence subgroup. Kept B, M, W, L and S.
+The other comparisons came from the earlier source registers.
+
+#+begin_example
+level.four|abelianization of the level|strand.deletion|brunnian|vertex cover|congruence subgroups of braid groups
+#+end_example
+
+OpenAlex GET =https://api.openalex.org/works= with =search= as below,
+=per_page=100= and =select=id,title,doi,abstract_inverted_index=.
+HTTP success with parsed results and total count, all fit one page.
+
+- 3 / 1 "strand deletion" AND ("Burau" OR "symplectic representation")
+- 10 / 4 "Brunnian" AND "Burau" AND ("congruence" OR "point pushing")
+- 0 / 0 "Burau" AND "vertex cover" AND "braid"
+
+Zenodo GET =https://zenodo.org/api/records= with =q= as below.
+=size=100= returned HTTP 400 for each, retried =size=20= successfully,
+parsed hits and totals on one page per query.
+
+- 1 / 1 "strand-deletion" AND "Burau"
+- 1 / 1 "Brunnian" AND ("congruence" OR "symplectic")
+- 1 / 0 "Burau" AND ("vertex cover" OR "quadratic form")
+
+Web search, short response, one query each. Count the displayed
+result headings, including duplicates. The zero was an explicit
+empty result, and missed L found via Zenodo.
+
+- 15 / 0 "strand-deletion" "Burau" intersection subgroup vertex cover braid images selection
+- 16 / 5 "Brunnian" "symplectic" "Burau" point-pushing intersection subgroups graph braid images
+- 17 / 1 "symplectic" "Igusa" "abelianization" congruence subgroup Sp(2g) level (L,2L) theta
+- 0 / 0 "strand-deletion" "symplectic" "point-pushing" "Brendle" Lupini braid images site:zenodo.org
+- 4 / 1 "level four braid group" "Brunnian" "intersection" congruence images strand-deletion graph
+- 2 / 0 "Burau" "quadratic forms" "congruence" "strand deletion" braid group
+
+No intended PDF retrieval failed. MathSciNet, zbMATH, Google Scholar,
+forward citations and a dedicated search through the literature on
+theta subgroups were not covered. Titles can miss results stated
+only in the body, and recent work can be absent from an index.
