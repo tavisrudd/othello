@@ -1,0 +1,217 @@
+#+title: C1554 · Reconstructing the tower representation
+#+date: 2026-12-13
+
+Directed audit of [[file:../../papers/sym5-fano-selmer/sections/06b-packet-comparison.tex::231][sym5-fano-selmer §6b, lines 231–505]] for the
+[[file:audit.org][frozen release]]. Verdict conditional on spectral containment and
+the stipulated global packets. The disconnected-group proof and
+the rank-seven cuspidal interpolation pass. Neither implies
+containment. This report supplies no proof of global existence.
+
+* Start with the near-equivalence class
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e65cd34407e0
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+The logical order matters. Use Chen–Zou Theorem 2.1 for weak
+transfer. The compact real factor forces global Witt index zero,
+so Remark 7.4 applies. The full decomposition is Theorem 7.7
+and Remark 7.8, following Corollary 7.6. That corollary alone
+is a theta identity. Do not invoke the generic packet formula
+to establish genericity.
+
+For a contributor with trivial-coefficient cohomology import
+the Galois realization for a standard pair from Peng Proposition
+3.2.2, then Lemma 3.4.6. One needs only the unramified
+characteristic polynomials for this stage. Properness gives the
+cohomological realization. Equality away from a finite set gives
+equal residual semisimplifications. In rank six there is a
+single six-dimensional residual factor. In rank seven there
+are factors of dimensions six and one. An Arthur string of
+length at least two would contribute at least two equal-sized
+positive-dimensional pieces up to twists, impossible even
+after reduction. The only non-simple possibility is 6+1.
+The standard-pair Galois realization for initially non-generic
+contributors remains an imported input. The generic theorem
+alone cited inside Peng's proof would not establish it.
+
+* Count the Hodge lines
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e65bcb404cc7
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+Now Chen–Zou Theorem 2.6 supplies multiplicity one with the
+product of local labels prescribed. The stars in KMSW are
+material. The text preceding 1.6.1 covers bounded parameters
+and the text after 1.7.1 covers generic pure-inner cases.
+Use only these ranges. A simple parameter has trivial global
+component quotient, so all N labels occur. In the two-block
+case irreducibility of the local residual six-block at 349
+forces irreducibility of the lift there. A stable proper
+subspace would reduce by intersection with a stable lattice
+to a proper nonzero submodule. Semisimplified local compatibility
+suffices since the six-block is irreducible and has no monodromy.
+In applying a regular algebraic GL6 theorem to a constituent
+in rank seven, insert the half-power twist $|\det|^{-1/2}$
+so its rank-six normalization gives $|\det|^{-3}$. This
+adjustment has no effect on inertia.
+
+The two component signs at this inert place have fixed product
+on the chosen inner form. KMSW 1.6.1(5) realizes both choices.
+Swapping reverses the singleton block sign. In decreasing
+archimedean order, Atobe A.4 puts the singleton coordinate k
+on one side exactly when the negative coordinate j equals k.
+Changing Whittaker convention multiplies both signs by the
+same character. Thus each of the two finite parts occurs,
+and together they realize precisely the N labels once.
+The rank-one and rank-six allocation can be left unordered.
+
+By the discrete-series cohomology formula the two noncompact
+root counts for j are j−1 and N−j. Under either orientation the
+sum has one line in each Hodge degree from 0 to N−1. At finite
+level use a rank-one matrix idempotent on each finite-part
+invariant space, after choosing a level seeing both parts.
+The factor exists since the characteristic-zero action on the
+finite semisimple Hecke module is a product of full matrix
+algebras over an algebraic closure. Hecke correspondences
+preserve the filtration. Use compatible embeddings for Betti,
+de Rham and étale realizations. The idempotent cuts a single
+copy, independent of the dimensions of the two invariant
+spaces. This uses Hodge comparison and Matsushima as inputs.
+
+* A shorter reconstruction criterion
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e65a8baf53fe
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+Only W needs simple Hodge–Tate weights. Assume equal dimensions,
+spectral containment on every element, and the irreducibility
+or scalar-separation alternative of the lemma. Replace W by
+its semisimplification. Its Hodge–Tate weights are unchanged
+by exactness. Write H for the joint algebraic image and J for
+its projection to GL(W). Both are reductive since the faithful
+modules are semisimple. Work over the completed algebraic closure.
+
+The Hodge–Tate grading acts through J. Indeed by Chevalley's
+stabilizer theorem J is the stabilizer of a line in a rational
+GL(W)-module built from tensor constructions and duals. Work
+over a finite coefficient extension defining the line. It is
+Galois stable, hence a Hodge–Tate subobject at the chosen
+embedding. Functoriality and tensor compatibility preserve
+that line. The grading torus therefore lies in the identity
+component of J. A maximal torus there containing it is the
+image of a maximal torus S of the identity component of H,
+by surjectivity and conjugacy of maximal tori. The S-weights
+of W are consequently distinct. No grading on D is needed.
+
+For each weight of W the product of its differences from the
+weights of D vanishes identically on S. The coordinate ring
+is a domain. Equal dimension forces identical torus characters
+including multiplicities. This replaces a separate comparison
+of Hodge–Tate conventions on D in this inference only.
+
+For the disconnected part, the finite normalizer quotient
+preserves an averaged Euclidean metric. Highest weights of the
+connected summands of R form one orbit under based component
+representatives because R is irreducible. All weights of R
+lie in the closed ball of this common radius by the weight
+polytope theorem. A highest weight λ on the sphere cannot be
+the average of any other weights in the ball. Radius zero
+is immediate. On a component stabilizing its summand choose
+g preserving the torus and Borel. On gs a weight cycle C
+gives a factor with constant coefficient a nonzero constant
+times the product of its weights at s. The W highest-line
+eigenvalue must kill one such factor identically by integrality.
+The possible extra character has a different weight. Thus the
+cycle average is λ and C is its singleton. Agreement on that
+line determines the intertwiner by Schur. Transport from the
+stabilizer gives the R-part on the whole group.
+
+For the remaining line divide by χ. The scalar element h
+commutes on D with S, so in testing hs every R eigenvalue
+varies by a nontrivial torus weight. This forces the remaining
+character to equal one on h. If nontrivial on g it would
+have to occur on the R-part of every $gh^j$, requiring more
+than six distinct eigenvalues of R(g). This proves equality.
+
+* Odd cuspidal contributors
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e659e0d8e562
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+A reducible seven-dimensional semisimple lift must have a
+character ξ by the residual dimensions. Import the algebraic
+Hecke realization of a de Rham character unramified almost
+everywhere. Choose the second prime by Patrikis–Taylor D away
+from 7,29,349, transporting ξ and the cuspidal representation
+with consistent embeddings. The equality of a characteristic
+polynomial evaluated at the character to zero transfers at
+unramified places, hence everywhere by continuity and density.
+This only transfers an eigenvalue identity.
+
+On pro-seven inertia the congruence kernel at 29 is pro-29.
+The character line has trivial reduction on h and thus trivial
+value. The six other eigenvalues lift to the same primitive
+seventh root. Varma's semisimplified compatibility preserves
+this spectrum at the second prime, up to the common embedding.
+The monodromy correction is trivial there on pro-seven inertia.
+Write A for the second realization divided by transported ξ.
+Then $A(h)=\mathrm{diag}(\zeta I_6,1)$. The determinant of
+$I-A(g)\mathrm{diag}(t I_6,1)$ has degree at most six and
+vanishes at all seven powers of ζ. Evaluating at zero gives
+$e_7^* A(g)e_7=1$. Thus the last coordinate is an invariant
+functional on the span of the orbit of the last vector, which
+is the whole irreducible module. Contradiction.
+
+* Fixed level and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e6588082ceca
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+Once containment holds, the preceding steps identify the
+semisimplifications. Each individual tower multiplicity space
+is irreducible because its semisimplification is, using the
+dimensions 1 and 6 in the swapped case. Thus these are actual
+representations. Taking level invariants contributes each
+with its own multiplicity, possibly zero. The [[file:../C1555/transfer.org][odd projection]]
+requires no equality of these multiplicities.
+
+The one-sided grading criterion removes one comparison from
+the reconstruction. What remains is independent justification
+of containment, the pre-generic realization and the local and
+global construction of the prescribed odd auxiliary system.
+LTXZZ v3 Theorem 1.1.5 states its result for admissible primes
+with real field different from Q. Hypothesis 3.2.10 covers
+irreducible systems. Proposition 3.2.11 refers the higher-rank
+case to future work. Only its rank-one case is needed for
+orientation. It does not establish Peng's two-block assertion.
+
+* Sources
+:PROPERTIES:
+:ID: org:01a2722f-7017-76c1-bd05-e657da2b4adc
+:ADDED: [2026-12-13 Sun 18:34]
+:END:
+
+Zero full external reads. Partial primary preprints, cached
+extract lines, 2026-12-13. Sol independently checked the
+abstract argument and interpolation, sharing possible model
+blind spots. No priority verdict.
+
+- [[https://arxiv.org/abs/2103.07956v3][Chen–Zou v3]], 108–130, 428–462, 548–596, 3253–3266,
+  3556–3605. SHA-256 e7499385e839dd17d3d60fa9cc16e3db0898c078e8fdb74ba1cb6865e5ac7fe5.
+- [[https://arxiv.org/abs/1409.3731v3][KMSW v3]], 5436–5470, 5491–5506, 6000–6035.
+  SHA-256 a8458c8eb2147e96514c9fa04be42c1af52f7fd043c8e50f6187ccaee6ad1fbc.
+- [[https://arxiv.org/abs/1610.07794v1][Atobe v1]], 4869–4934. SHA-256
+  09bb653c235e1cb3824ec6cea116e716b1e91c7227bcf21d03156dd8667d09a9.
+- [[https://arxiv.org/abs/1307.1640v1][Patrikis–Taylor v1]], 101–115. SHA-256
+  518b7b1c5dd353eceb645066d9749f25aa638536537ea776d94876501ead1f0a.
+- [[https://arxiv.org/abs/1411.2520v1][Varma v1]], 1–56, Theorem (1ss), preprint only. SHA-256
+  24076dfcc6ca9b9e3168efb0150e75d5200f66e64085625b3e52895cfd1e56ef.
+- [[https://arxiv.org/abs/2509.18615v1][Peng v1]], 150–169, 614–689, 1009–1047, 1524–1573.
+  SHA-256 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+- [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], 217–230, 1829–1877, 1913–1938.
+  SHA-256 84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86.
