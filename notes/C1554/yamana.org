@@ -197,6 +197,9 @@ and real signatures are unchanged. This scaling is relevant only
 to the comparison of conventions, never to a change of the
 prescribed odd extension line.
 
+The [[file:../C1563/contact.org][question about Li §2.4]] concerns the subsequent normalized
+display. The calculation uses the raw integral throughout.
+
 * Access and source depth
 :PROPERTIES:
 :ID: org:01a27332-4450-7612-9350-d06eca4e7724

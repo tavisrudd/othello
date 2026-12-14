@@ -1,0 +1,47 @@
+#+title: Local doubling normalization · draft for Chao Li · unsent
+#+date: 2026-12-13
+
+* Draft
+:PROPERTIES:
+:ID: org:01a2733c-3ea0-70f9-a9f7-f959438d7bc4
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+
+Dear Professor Li,
+
+May I check one normalization in §2.4, p. 6 of your IHÉS notes
+on geometric and arithmetic theta correspondences
+(arXiv:2402.12159v2)?
+
+Using the displayed evaluation of δ at zero, I get the integral
+of the two matrix coefficients for the raw local integral
+$Z_v(s_0)$. For the normalized $Z_v^\natural(s_0)$ I would
+therefore expect that integral multiplied by
+$b_{2n,v}(s_0)/L(s_0+1/2,\pi_v\times\chi_v)$, as in the
+preceding definition. Is this factor implicit in the local
+pairing or measure in the next display?
+
+Thank you for clarifying.
+
+* Scope and version check
+:PROPERTIES:
+:ID: org:01a2733c-3ea0-70f9-a9f7-f95882b796fc
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+
+Local to [[file:../C1554/yamana.org][the direct period calculation]] for
+=sym5-fano-selmer=. Only the unramified formula for the raw
+integral is used. The spherical normalization makes
+$Z_v^\natural=1$ for normalized unramified data. The raw
+integral depends on the Satake parameters. A measure or pairing
+that absorbs the ratio would explain the two displays.
+Ask about conventions before treating this as an erratum.
+
+Directed partial checks, 2026-12-13. [[https://arxiv.org/abs/2402.12159][arXiv version history]]
+through v2, March 8, 2025. [[https://arxiv.org/pdf/2402.12159v2#page=6][Cached v2]], §2.4 pp. 5–6,
+text lines 300–375 and p. 6 layout. SHA-256
+=7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2=.
+The [[https://www.math.columbia.edu/~chaoli/IHES.pdf#page=6][author's hosted notes]] also have the normalization followed
+by the matrix coefficient integral. The web check concerned
+these two copies only. No claim concerning later print editions.
+Check for an updated edition before sending.

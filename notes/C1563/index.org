@@ -1,0 +1,41 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1563
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested contact cards for upstream discrepancies. C1554 found a possible missing scalar on p. 6 of arXiv:2402.12159v2.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2733b-d04f-74c2-af1d-36475dd90412
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+#+title: C1563 — Contact Chao Li about the normalized local doubling integral in §2.4
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2733b-d04f-74c2-af1d-364676a72303
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+
+From [[file:../C1554/yamana.org][C1554 · unnormalized doubling]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2733b-d04f-74c2-af1d-3645dcd23c66
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+
+Private draft in notes/C1563. Tavis owns correspondence.
+
+* TODO Contact Chao Li about the normalized local doubling integral in §2.4
+:PROPERTIES:
+:ID: org:01a2733b-d04f-74c2-af1d-3644e77b60cb
+:ADDED: [2026-12-13 Sun 23:27]
+:END:
+
+Check for a revised edition before sending [[file:contact.org][the question]].
+Record the convention, any response, and consequences for C1554.
+No message sent.
