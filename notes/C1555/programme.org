@@ -7,6 +7,8 @@
 :ADDED: [2026-12-13 Sun 18:04]
 :END:
 
+First pursue [[file:window.org][moving primes]] and [[file:bridge.org][base-changed vanishing]] without imposing twist nonvanishing.
+
 Use [[file:../C1554/index.org][the independent audit]] to determine which hypotheses of
 [[file:../../papers/sym5-fano-selmer/README.md][sym5-fano-selmer]] can travel. Repair or bypass any failed
 inference first. Test the result at u = 3/2 in

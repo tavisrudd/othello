@@ -13,7 +13,7 @@ papers depend on first. Prefer a proof that travels across curves
 to another numerical example.
 
 1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — independently verify central vanishing for 176c2. Resolve any gap before relying on it.
-2. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — test a second fibre, then seek an infinite family with matching analytic and Selmer ranks. [[file:../C1357/index.org][sym5-fano-family]] supplies the lower-bound target.
+2. [[file:../C1555/index.org][C1555 · Beyond 176c2]] — vary the coefficient prime across [[file:../C1357/index.org][sym5-fano-family]]. Seek vanishing over the biquadratic field first, then matching ranks over the rationals.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
 * Algorithms after flagship verification

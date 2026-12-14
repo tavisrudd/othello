@@ -1,0 +1,252 @@
+#+title: C1555 · A window of coefficient primes for two cycle classes
+#+date: 2026-12-13
+
+Private proof candidate. The immediate analytic target is the
+central value over $F=\mathbf Q(\sqrt3,\sqrt{-11})$.
+No assertion of rational central vanishing or exact order.
+The steps below expose the inputs still requiring source audit.
+
+* Quantifiers and proposed result
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9ba8dc96a20
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Theorem thm:almost-all-primes in [[file:../../papers/sym5-griffiths-exceptional/integral.tex][sym5-griffiths-exceptional]]
+concerns a class on the geometric base. Its [[file:../../papers/sym5-griffiths-exceptional/gonality.tex][cor:bounded-degree]]
+leaves finitely many exceptional specializations for each good
+coefficient prime. This cannot by itself reverse the quantifiers.
+A triangular array with entry 1 exactly for column j below row i
+has cofinite columns and finite rows.
+
+Instead let H grow and set $L=(\log H)^2$. For all but $o(H^2)$
+reduced rational parameters $u=a/b$ of height at most H on the
+open of [[file:../../papers/sym5-fano-family/sym5_fano_family.tex][sym5-fano-family]], aim for the following simultaneous statement.
+
+- Every prime $\ell\in[L,2L]$ gives full specialized joint affine
+  image and independence of both residual cycle classes.
+- Outside at most $O(\log H/\log\log H)$ primes in that interval
+  per remaining fibre, the even local rigidity tests also pass.
+  There are $\asymp L/\log L$ primes available.
+- Under the admissibility and automorphic inputs in [[file:bridge.org][the bridge]],
+  the two classes give Selmer rank at least two at these primes,
+  and the base-changed central value vanishes. The first bullet
+  does not depend on Peng. One class already suffices for the last
+  implication. Nothing here proves infinitely many primes on a
+  prescribed fibre.
+
+* Two geometric classes for all sufficiently large coefficients
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b93cc8e9b2
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Take a fixed rational open U in the u-line supporting both
+relative cycles A,B and containing 7. One can shrink further
+after proving independence. The direct curve $R_z$ in
+[[file:../../papers/sym5-griffiths-exceptional/setting.tex][the root model]] is three-isogenous to $E_u$,
+$z=(5u^2-729)/(u^2-5)$. The geometric linear image on elliptic
+torsion is $SL_2(\mathbf F_\ell)$ for $\ell\ge7$ by
+[[file:../../papers/sym5-griffiths-exceptional/torsor.tex][lem:linear-monodromy]]. Indeed after removing branch values
+the double cover restricts the image to index at most two,
+and the group is perfect. Removing more points preserves
+surjectivity. Write $M=\mathrm{Sym}^5 E[\ell](-2)$, dimension six.
+
+The following short route uses just one geometric class.
+Use thm:almost-all-primes on the z-line and pull back along
+both $z$ and $w=729/z$. Each map has degree two. Remove the
+branch locus and finitely many further points equivariantly.
+Restriction to a smaller open preserves nonvanishing by
+surjectivity of fundamental groups. Pullback along either
+étale double cover is injective on H^1 by corestriction since
+two is a unit. Transport the two nonzero classes by the
+three-isogeny and the isomorphism in sym5-fano-family, lines
+310–317. These identify coefficient systems modulo every
+$\ell>5$. The deck transformation $u\mapsto-u$ acts on the
+same target family (the equation depends only on z).
+The first transport is unchanged, the second changes by
+$[-1]$ because $c=3u/z$ changes sign. This is the relative
+calculation in prop:fricke-exchange, lines 887–893, applied
+to the maps defining the classes before specialization.
+The two geometric H^1 classes therefore have opposite signs
+and are independent. Their specializations are the reductions
+of the indicated cycles by thm:family-class on each root
+model and functoriality. This argument requires no independent
+two-class Betti transport.
+
+** Alternative check by the integral family
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b8f8411238
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+At seven the relative classes are independent on the arithmetic
+base, by specializing at the seed and using the two graph rows
+of sym5-fano-family (lem:family-class and the proof immediately
+following it). Their restrictions to the geometric base remain
+independent by inflation–restriction since $M^{SL_2}=0$.
+
+Here is the integral step for the pair. Over $\mathbf Z[1/30]$
+apply the same relative projector as for those cycles to the
+Betti classes of the two algebraic cycles on the fifth power.
+Use the half-traces, proper transports and signed permutation
+average of sym5-fano-family. The projector kills every fibre
+degree other than five and selects the symmetric fifth there.
+Leray therefore places both classes in $H^1(U(\mathbf C),T)$
+for the projected Betti local system T with twist three.
+Compatibility with reduction and comparison follows by the
+same proper cycle maps as in sym5-griffiths-exceptional,
+prop:comparison. Equivalently apply its direct class to the
+two parameter maps z and 729/z and the indicated isogeny
+and isomorphism on the common open. The marking covers $s^2=z$ and $t^2=729/z$ coincide
+via $t=27/s$ and are connected by the simple zeros of z.
+For each cycle the two signed maps have the same smooth
+connected source. The trace comparison unit multiplies the
+whole half-difference. The units can differ between cycles.
+Both transports are invertible on coefficients at all primes
+in question.
+
+The open complex line retracts to a finite graph. Its H^1 is
+a finitely generated cokernel and commutes with reduction.
+There is no 7-torsion there because H^0 modulo 7 vanishes
+by the geometric image. Thus the two classes are rationally
+independent (reduce a primitive relation at 7 after localizing
+there). A nonzero two-row minor in the free quotient now gives
+independence modulo every sufficiently large prime. No effective
+threshold is needed.
+
+** Joint image
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b76abf5cfd
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+The geometric affine image is consequently
+$G=M^2\rtimes SL_2(\mathbf F_\ell)$, of order $d<\ell^{15}$.
+Indeed its translation kernel is a submodule of two copies of
+an absolutely simple module. A proper submodule is killed by
+a nonzero scalar pair. That linear combination of the cocycles
+then factors through $SL_2$, whose H^1 with values in M vanishes
+by the central element −I. This contradicts independence.
+The arithmetic image is $A=M^2\rtimes GL_2(\mathbf F_\ell)$
+by the cyclotomic determinant. Work with the elliptic action
+itself in the joint representation. There is no faithfulness
+assumption about a putative quotient of the affine action.
+
+* Many test residues with controlled constants
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b6d3c1da91
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Take $X=H^{1/4}$. Use primes $p\in[X,2X]$ congruent to 1 modulo
+$\ell$. There are $\gg X/(\ell\log X)$ by Siegel–Walfisz
+with a fixed logarithmic modulus exponent, say four. Only
+sufficiently large H is considered. In particular $p>\ell+1$.
+
+The fixed smooth open and the elliptic scheme, the two relative
+cycles and the maps defining them spread out over $\mathbf Z[1/D]$
+for a single fixed D. After shrinking U take smooth proper
+sources, with the boundary finite étale. For $\ell p$ prime
+to D and $p\ne\ell$, the projected finite étale cohomology
+classes over the model at p are obtained by the same relative
+cycle class and Leray argument with $\mathbf F_\ell$ coefficients.
+Here $\ell p$ denotes the product of two primes. In particular
+the joint finite étale torsor and elliptic frame cover spread
+without an uncontrolled exceptional set depending on $\ell$.
+The prime-to-p geometric image is unchanged by tame
+specialization. See the alternate check below. Since $p=1$
+modulo $\ell$, the determinant at p is trivial and we may use
+a geometrically connected G-cover over $\mathbf F_p$ by fixing
+the determinant. All ramification is tame with at most a fixed
+number s of geometric punctures. Riemann–Hurwitz gives genus
+$O_s(d)$ for the compactified cover.
+
+For each $g\in G$, twist its geometric fibre cover by g
+(choose inverse according to the Frobenius convention). The
+twist has the same geometric genus. Its rational points on the
+open count lifts y satisfying $\mathrm{Frob}(y)=y g$.
+The Weil bound gives at least $p+1-O_s(d\sqrt p)-sd\ge p/2$
+such points for large H. Each base point supports at most d
+lifts. Thus at least $p/(2d)$ residues realize the G-conjugacy
+class of g. Changing the determinant trivialization may conjugate
+by A. Use the full A-conjugacy class as the local event.
+
+* A second moment suffices
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b5e35a0482
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Choose (a,b) uniformly in the integer box $|a|\le H,1\le b\le H$
+before imposing coprimality. For each test prime require $p\nmid b$
+and $a/b$ in the open with Frobenius in the indicated A-class.
+Its uniform residue density is at least $1/(4d)$. Real box
+probabilities differ by $O(p/H)$ by counting residue classes
+on each axis. For two different primes the covariance is
+$O(X^2/H)$ by the same estimate modulo their product and CRT.
+With n test primes, the count of successes has mean at least
+$n/(5d)$ and variance $O(n+n^2X^2/H)$. For such residues the parameter gives an integral section over
+$\mathbf Z_p$ of the open. The specialized cover is unramified
+at p and that same A-class occurs in the global image.
+The fraction missing
+the class is therefore
+\[
+ O\bigl(d^2(1/n+X^2/H)\bigr).
+\]
+Sum over at most d classes and at most 2L coefficient primes.
+The result is $O(H^{-1/4}(\log H)^{C})$ with C=95 since the two terms are
+$O(L^{47}\log H/X+L^{46}X^2/H)$.
+Coprime pairs have positive density so the exceptional fraction
+remains o(1). Fixed excluded parameters are negligible.
+
+Let B be the specialized image in A. It surjects on determinant
+over the rationals. Hence G acts transitively on A/B. If B
+were proper, some element of G would have no fixed point there:
+the average number of fixed points is one and the identity fixes
+more than one. But B meets the A-class of every element of G,
+forcing a fixed point for each. Thus B=A. The argument uses
+A-conjugacy throughout, so no choice of path between different
+finite-field fibres is needed. Restriction to translations
+now detects both specialized classes independently, as every
+coboundary is zero on translations.
+
+* Alternate good reduction check and evidence limits
+:PROPERTIES:
+:ID: org:01a2721f-f0a7-76a1-94ee-a9b44ac053c9
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Terra's independent check uses [[https://arxiv.org/abs/math/0206203v2][SGA 1]], partial,
+arXiv:math/0206203 v2, SHA-256
+8e64218d356456c534eebf996940f0f957e43b54f1a080241debe12cbaf60d3c.
+Exposé XIII 2.9–2.10, lines 14182–14277, also 2.3(b), 5.2,
+5.6 at 13747–13786, 15686–15713, 15885–15912. Zero full reads.
+Over the strict henselian base use base change of H^1 for
+the constant prime-to-p group G. The geometric G-torsor extends.
+It stays connected by testing proper subgroups, whose torsors
+also obey base change. The given arithmetic action on the
+strict generic fibre agrees with that extension after conjugacy:
+both have trivial determinant there, agree on the geometric
+group, and their pointwise ratio centralizes G. Its center is
+trivial since translations force trivial linear action and −I
+fixes no translation. Étale descent of the normalization gives
+the arithmetic cover. Only fibrewise compactification over
+finite fields is needed for the numerical genus bound.
+
+Standard prime distribution and Weil estimates used here are
+theoretical inputs. No computer search or quantitative threshold
+claim. Audit exact versions before a manuscript. No novelty claim.
+
+* Directed check
+:PROPERTIES:
+:ID: org:01a27220-40d1-7649-b9c8-916b236ec47b
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Astra checked the joint Betti argument, specialization, counting
+and quantifiers. The sign shortcut and the automorphic bridge
+were outside that check. The estimate is asymptotic, ineffective
+as stated, and applies to the height box before removing repeats
+in j. Nonconstant j of bounded degree still gives infinitely many
+distinct j. No result here settles the published single-fibre audit.

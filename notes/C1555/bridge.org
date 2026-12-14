@@ -1,0 +1,127 @@
+#+title: C1555 · From moving primes to a base-changed central zero
+#+date: 2026-12-13
+
+* Conditional conclusion and scope
+:PROPERTIES:
+:ID: org:01a2721f-f0b5-727f-bdbd-7921d0ad3fc9
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Combine [[file:window.org][the simultaneous specialization argument]] and
+[[file:rigidity.org][the local exclusions]]. For height-density one of rational
+parameters, there is a prime in the window for which both
+residual cycle classes are independent and all even admissibility
+tests below pass, subject to the stated comparison inputs.
+The proposed consequence is
+\[
+ L(\mathrm{Sym}^5 E_u/F,3)=0,\quad F=\mathbf Q(\sqrt3,\sqrt{-11}).
+\]
+The central zero is conditional on the application of Peng's
+admissible-prime theorem, especially the packet input below.
+Do not infer an exact order, an upper bound for any Selmer
+group or a zero of a specified rational factor.
+
+* Matching the hypotheses on the same fibre and prime
+:PROPERTIES:
+:ID: org:01a2721f-f0b5-727f-bdbd-79206366e945
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Use the modular and local compatibility inputs of
+[[file:../C1359/report.org][C1359 §1]]. Full mod-ℓ elliptic image rules out CM for
+large ℓ (the geometric endomorphisms would commute with an
+index-at-most-two subgroup containing SL₂). The image on
+restriction to F remains GL₂: the quotient lost is abelian,
+so SL₂ remains, and the determinant is full by disjointness
+from the cyclotomic field outside the fixed ramification set.
+Over $F(\mu_\ell)$ the image is SL₂. Apply the following tests
+for every sufficiently large surviving prime, with the Tate
+module normalization $T=\mathrm{Sym}^5 T_\ell(E_u)(-2)$.
+
+- Λ1–3 and Λ4-1. The prime is large, unramified and good.
+  The residual fifth is absolutely irreducible on SL₂, the
+  symmetric Weil pairing is perfect (5! invertible), and
+  minus identity acts by minus identity.
+- Λ4-2. The reflexive closure is F. In the nonidentity CM
+  coset over the real quadratic field choose elliptic image
+  diag(2,1) by full image on the subgroup fixing F. The
+  cyclotomic value is 2. The polarized square on T has
+  eigenvalues $2^{-4},2^{-2},1,2^2,2^4,2^6$. For large ℓ
+  they are distinct, exclude −2, and the square has order
+  prime to ℓ, hence so does the element (the other scalar
+  component also has prime-to-ℓ order). This checks the
+  rank-one condition with $P(X)=X^2-1$.
+- Λ5. The local proof excludes only $O(\log H/\log\log H)$
+  candidates per fibre. Irreducibility on the cyclotomic
+  restriction was checked above.
+- Λ6. In the split coset choose elliptic image diag(2,3).
+  Its determinant is six, and no $(2/3)^i$ for $-5\le i\le5$
+  equals six over the rationals, hence also after excluding
+  finitely many primes. Chebotarev supplies completely split
+  test primes outside each finite omission set. Since E comes
+  from the rationals, the same test works at all conjugate
+  places. Use the generic concentration implication as in
+  sym5-fano-selmer, 06b lines 487–505. Verify that import
+  independently before claiming unconditional admissibility.
+
+Independence mod ℓ survives rationalization: residual invariants
+are zero, hence the integral H^1 has no ℓ-torsion. Clear
+denominators in any rational relation, divide to a primitive
+one and reduce. At good ℓ use the finite regulator input in
+[[file:../C1359/report.org][C1359 §2]], away from ℓ its purity and local duality
+argument. Restriction to F preserves these conditions and is
+injective by corestriction. Consequently the rational Selmer
+space over F is nonzero at this same ℓ. The contrapositive of
+Theorem 5.1.8 now gives the proposed consequence if the
+theorem applies. Its cofinite Corollary 5.1.9 alone does not.
+
+* Why this is a separate target
+:PROPERTIES:
+:ID: org:01a2721f-f0b5-727f-bdbd-791f36425088
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Over the biquadratic field the four rational factors have
+twists 1, 3, −11, −33. A single negative sign among them
+already forces a zero. Before pitching a new analytic vanishing
+theorem, isolate infinitely many parameters where all four
+signs are positive or give another genuine gain over parity.
+The density argument applies within any positive-lower-density
+subset, but says nothing by itself on a particular thin set.
+No assumption that the three companion values are nonzero.
+The more modest unconditional target is simultaneous detection
+of two independent classes for a growing set of primes.
+
+At 176c2 the published proof uses its own localized comparison
+at 29, under [[file:../C1554/audit.org][separate review]]. At u=3/2 the fixed 29 fails
+crystallinity. Neither individual parameter is covered by an
+asymptotic exceptional-set argument. For a prescribed fibre
+one still needs explicit detection at an admissible prime.
+The three auxiliary nonvanishing checks are deferred.
+
+* Evidence limits and mystery ledger
+:PROPERTIES:
+:ID: org:01a2721f-f0b5-727f-bdbd-791ee146f77c
+:ADDED: [2026-12-13 Sun 18:17]
+:END:
+
+Zero external full texts. Partial preprint checks on top of
+the source records in [[file:../C1554/adjunction.org][the adjunction audit]] and rigidity.org.
+Peng v1, arXiv:2509.18615, SHA-256
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664,
+lines 835–855, 1065–1106, 1151–1164, 2654–2713, 4037–4153,
+4383–4408. LTXZZ v3 arXiv:1912.11942, SHA-256
+84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86,
+Notation 2.6.2, 1205–1210. These are private derivations.
+No source or priority closure. The application of the generic
+concentration theorem is secondary only via the cited subsection
+and Peng's proof of Lemma 3.8.2.
+
+The decisive open check is Peng Proposition 3.2.4, whose proof
+for this case points to a sequel. Verify the exact packet
+comparison required by Theorem 5.1.8 or supply the localized
+substitute uniformly in the new application. No claim about
+whether the sequel exists. Audit the regulator, specialization,
+prime distribution and local minimality inputs separately.
+The moving window avoids interchanging quantifiers. The deck
+involution explains how one geometric class can supply two.

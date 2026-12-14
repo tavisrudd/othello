@@ -41,5 +41,6 @@ Private reports in notes/C1555. No manuscript changes or heavy computation.
 :ADDED: [2026-12-13 Sun 18:03]
 :END:
 
-Return a sufficient criterion for a rational central zero, tested on
+Seek base-changed vanishing first. Test rational descent separately on
 176c2 and the second fibre, or isolate a precise missing input.
+\n[[file:window.org][Joint specialization]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][Conditional base-changed vanishing]].\n
