@@ -20,10 +20,12 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a transversal gate be implemented continuously while some encoded input stays well protected at every instant? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed, and only the endpoints must preserve the code. The proof turns short identities among physical gates into approximate identities among their compressed actions by interpolating a product of code projectors. We show that the exponential scale is optimal and determine the exact optimum for each logical Pauli on cubical tori.
+Can a continuous transversal implementation keep some encoded input close to the code at each instant, even if the input may change? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed. We approximate products of rotated code projectors to show that short physical identities still give nearly scalar products after compression. The exponential scale is optimal. For products of single-qubit gates we determine the exact optimum for each logical Pauli on cubical tori.
 \end{abstract}
 
 \section{How much of the code survives?}
+A low-density parity-check (LDPC) code admits checks of bounded
+weight with a bounded number of checks incident to each qubit.
 Let \(V\) be an isometry onto the full joint \(+1\) eigenspace of a
 set of commuting Pauli checks on \(n\) qubits, encoding at least one
 qubit. Write \(\Pi=VV^*\). For a physical unitary \(U\), put
@@ -40,6 +42,8 @@ Fix a partition into sites of at most \(q\) qubits. A transversal
 unitary is a product over these sites. Call a unitary exact if it
 preserves the code. Two exact gates have distinct logical actions
 if their compressions differ by more than a scalar phase.
+Logical Paulis are the actions induced through \(V\) by physical
+Paulis commuting with all checks.
 
 \begin{theorem}[Distance bound]\label{thm:distance}
 Suppose each check has weight at most \(w\) and each qubit belongs to
@@ -64,8 +68,8 @@ rotated code. We show that if survival is appreciable, this product
 is almost scalar. The same holds for any bounded number of factors
 whose physical product is scalar. Moving the intermediate projections
 to the left gives a product of rotated code projectors. Replacing
-them by polynomials of total support below the distance makes their
-compression exactly scalar.
+them by polynomials gives a sum in which each term acts on fewer than
+\(d\) qubits. Its compression is therefore exactly scalar.
 
 The difficulty is that the polynomials can be enormous far from the
 code. We work from the right. The factors already replaced produce

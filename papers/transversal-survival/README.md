@@ -4,7 +4,7 @@ Tavis Rudd · December 2026
 
 [Working note (PDF)](transversal_survival.pdf) · [TeX source](transversal_survival.tex)
 
-Can a transversal gate be implemented continuously while some encoded input stays well protected at every instant? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed, and only the endpoints must preserve the code. The proof turns short identities among physical gates into approximate identities among their compressed actions by interpolating a product of code projectors. We show that the exponential scale is optimal and determine the exact optimum for each logical Pauli on cubical tori.
+Can a continuous transversal implementation keep some encoded input close to the code at each instant, even if the input may change? We prove that for qubit stabilizer codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions has a common time when the survival probability of every input is exponentially small in the code distance. The partition into bounded-size sites is fixed. We approximate products of rotated code projectors to show that short physical identities still give nearly scalar products after compression. The exponential scale is optimal. For products of single-qubit gates we determine the exact optimum for each logical Pauli on cubical tori.
 
 ## What survives?
 

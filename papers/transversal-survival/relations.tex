@@ -1,5 +1,5 @@
 \section{Local tests and rotated projections}\label{sec:tests}
-We take \(d>qw\). Recall that a Pauli anticommuting with a check
+In this section and Section~\ref{sec:words} we take \(d>qw\). Recall that a Pauli anticommuting with a check
 has zero compression. By the definition of distance, one commuting
 with all checks and supported on fewer than \(d\) qubits is a
 stabilizer up to phase. By linearity every operator on fewer than
@@ -239,7 +239,10 @@ commutes with every logical Pauli and is scalar. Repeating gives a
 scalar endpoint at the root, a contradiction. \hfill\(\square\)
 
 \begin{corollary}\label{cor:attempt}
-For a path starting at \(I\), with no terminal condition, either
+Under the local bounds of Theorem~\ref{thm:distance}, for sufficiently
+large \(d\), every continuous transversal path starting at \(I\)
+satisfies one of the following bounds, with no condition on its endpoint.
+Either
 \(\min_t s(U(t))\le e^{-cd}\) or, for some \(c'>0\) depending
 only on the same local bounds,
 \[
