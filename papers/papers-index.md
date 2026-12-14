@@ -195,7 +195,7 @@ Gates: The Clebsch Cubic-Phase Codes and Their Magic*
 **sym5-fano-selmer** — *Fano Surfaces of Cubic Threefolds and a Rank-Two Selmer Group for the Symmetric Fifth Power of an Elliptic Curve*
 - [Manuscript and verification](sym5-fano-selmer/README.md). For the curve 176c2, two cycles from the Fano surfaces of two icosahedral cubic threefolds give a `Z_7`-basis of the integral Bloch–Kato Selmer lattice of `Sym⁵T_7(E)(−2)`, of rank two; the central order of `L(Sym⁵E, s)` is zero or two.
 - *Scope:* computer-assisted; no Riemann hypothesis. Lower bound from graph-of-Frobenius functionals at 23, 97, 653; upper bound from a seven-descent in a field of degree 48 closed by a certified octic Hecke `L`-value. Four controls give second routes to the decisive numbers.
-- *Boundary:* exact analytic order two is only a conditional remark; the mirror-field descent, the Fricke-seed family and the Heegner-point computations are not in the paper. Novelty wording lives only in the paper's claim–proof–novelty ledger.
+- *Boundary:* the basis theorem at seven is independent of central vanishing. The paper proves exact analytic order two under either Peng’s fixed-prime theorem with its comparison hypothesis (P) or explicit hypotheses on unitary transfer, periods and Shimura varieties (D). Both arguments use a nonzero class at 29.
 - *Status:* released by the author. [Standalone paper](https://github.com/tavisrudd/sym5-fano-selmer) · [DOI](https://doi.org/10.5281/zenodo.24802771).
 
 **frobenius-avoidance** — *Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations*
