@@ -1,0 +1,145 @@
+#+title: C1555 · The second fibre over Q(√6,√−3)
+#+date: 2026-12-13
+
+* Which conditions travel
+:PROPERTIES:
+:ID: org:01a27246-16fb-73c2-aa90-5b721017de1b
+:ADDED: [2026-12-13 Sun 18:58]
+:END:
+
+Set $F^+=\mathbf Q(\sqrt6)$ and $F=F^+(\sqrt{-3})$.
+The [[file:twists/report.org][cost screen]] identifies this field. The [[file:graph/report.org][nonzero graph]]
+is over Q before restriction. Neither 89 nor 257 ramifies.
+The only ramified rational primes are 2 and 3. The new field
+therefore introduces no new bad places in the [[file:screen/report.org][local tests]].
+
+| Test | Input for this field |
+|------+----------------------|
+| Λ1–2 | 89 ≥ 14, good and unramified |
+| Λ3 | Tate valuation three at 29 and irreducible Frobenius at 7. SL₂ survives restriction. The determinant stays full. |
+| Integral survival | $H^0(F,T/89)=0$ by absolute irreducibility, hence $H^1(F,T)$ has no 89-torsion. See [[file:graph/preflight.org][preflight]]. |
+| Λ4 | −I and diag(2,1) in their prescribed cosets. F Galois, so the reflexive closure is F. |
+| Λ5 | At 2 and 3 the residue degrees are at most two. At 29 the residue size is $29^2$ of order 44 mod 89. The [[file:screen/report.org][Tate and supersingular arguments]] apply to the untwisted system. |
+| Λ6 | The two split tests use full residual image over F. The order of six is 88. |
+| Period places | 29 splits in the real field and is inert in F over both places. At 89 there is one real-field place split in F. |
+
+These entries import the comparisons and regulator arguments
+in [[file:transfer.org][the transfer report]]. The local tests and the global
+automorphic theorem have different proof burdens.
+
+* A necessary change at the auxiliary prime
+:PROPERTIES:
+:ID: org:01a27246-16fb-73c2-aa90-5b71b700f03d
+:ADDED: [2026-12-13 Sun 18:58]
+:END:
+
+Here every inert good rational degree-one place of the real
+field has $q=-1\bmod3$, since F contains the third roots of
+unity. In fact no good inert place has residue size one modulo
+three. One cannot repeat the choice $6\ell\mid q-1$ from
+Peng's proof of Theorem 5.1.8. The local statement of Lemma
+A.1.1 requires only $6\mid q^2-1$. We supply the parameter
+directly, including both extra inertia tests.
+
+Take an arbitrarily large good rational prime $q=-1\bmod168$
+with elliptic Frobenius I modulo 89. The abelianization of
+the full residual image is the determinant, and the 89th
+cyclotomic field is disjoint from the 168th. Chebotarev
+therefore realizes these simultaneous conditions. Then q
+splits in the real field, is inert in the imaginary field,
+$q=1\bmod89$ and $7\mid q+1$. Trace 2 modulo 89 and Hasse
+give ordinary reduction. The even normalized roots are three
+distinct non-self-dual inverse pairs as in transfer.org.
+
+Write K for the rational completion at q, L for its unramified
+quadratic extension, and $M=L(u)$ with $u^6=q$. All sixth
+roots of unity belong to L. The extension M/L is cyclic tame
+of degree six. The involution on L extends by $u\mapsto-u$,
+since the defining constant is rational. It acts by inversion
+on the sixth roots. On first units take the additive character
+\[
+ 1+ux\longmapsto
+ \exp(2\pi i\,\mathrm{Tr}_{\mathbf F_{q^2}/\mathbf F_q}
+             (\bar x)/q).
+\]
+Extend trivially over u and Teichmüller units. Its six
+conjugates are distinct by nondegeneracy of the trace pairing.
+The involution inverts the character. For a Weil lift s its
+square has character value fixed by inversion, hence one
+since the order is odd. The coset pairing of Peng (A.1)
+thus makes the induced representation conjugate-orthogonal.
+Restriction to wild inertia has six distinct characters
+permuted transitively by tame inertia. The same holds modulo
+89 since q differs from 89. This proves absolute irreducibility.
+Twist by the order-seven character of the residue multiplicative
+group modulo the base residue units, trivial on the uniformizer.
+It is conjugate-orthogonal by the same odd-order square test.
+The original image has order dividing six times a q-power.
+The twist therefore supplies a primitive order-seven scalar
+on pro-seven inertia, also after reduction.
+
+There is no longer one common trace direction as at 349.
+Choose a wild element giving six distinct nonzero exponents.
+The six trace forms are nonzero and pairwise distinct on the
+two-dimensional residue space. Exclude their six kernels and
+the fifteen kernels of differences. Even for two sets of
+forms at the two places, at most 42 lines cannot cover this
+space for large q. Use the same local field identifications and
+conjugate data at both places. The rational wild inertia group
+maps onto the first-unit quotient by local reciprocity since
+M/K is tame. The chosen element supplies simultaneous regular
+residual spectra including the seventh trivial line. Its
+cyclotomic value is one. This is the odd split genericity
+test. The avoiding place is independent and uses diag(2,1)
+as before.
+
+* Splitting character
+:PROPERTIES:
+:ID: org:01a27246-16fb-73c2-aa90-5b70e2478c2f
+:ADDED: [2026-12-13 Sun 18:58]
+:END:
+
+The imaginary quadratic subfield $k=\mathbf Q(\sqrt{-3})$
+has six units. Copying the seed Legendre formula would leave
+a generator ambiguity. Instead reduction identifies its units
+with $(\mathcal O_k/3)^\times$. Both have order six and the
+six distinct roots stay distinct modulo the square of the
+ramified prime (a nontrivial cube root differs from one by
+valuation one). Let ω(a) be the unique unit lifting a residue
+unit. By the Euclidean property, for ideals prime to three set
+\[
+                 \psi((a))=\omega(a)^{-1}a/|a|.
+\]
+This is multiplicative and generator independent. Its finite
+conductor divides (3). On positive rational integers prime
+to three it is the quadratic character modulo three. Complex
+conjugation inverts ψ. With the unitary infinity component
+this gives the quadratic restriction by class field theory.
+Choose the inverse if required by the infinity convention
+and pull back along the norm from F to k. The restriction
+to the real field is the character of F over that field by
+base change. It is unramified at 89. This supplies the
+character for the induced CM type used in the local proposal.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27246-16fb-73c2-aa90-5b6fa2bf7fca
+:ADDED: [2026-12-13 Sun 18:58]
+:END:
+
+The apparent obstruction from the third roots of unity is
+resolved at the level of the explicit local parameter. The
+stronger congruence in the proof of Theorem 5.1.8 is impossible
+here. Verify its downstream uses independently before claiming
+that proof travels verbatim. In particular check globalization,
+the period and the integral reciprocity choices with this CM
+type. The single-prime theorem as stated and a fully verified
+replacement proof remain distinct routes.
+
+Zero full external reads. [[https://arxiv.org/abs/2509.18615v1][Peng v1]], partial primary preprint,
+cache arXiv:2509.18615, SHA-256
+795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+Extract 4171–4220, 4356–4358, 4911–4978 and 4995–5047.
+The explicit extension uses a rational radicand, so no
+compatibility of a nonrational radicand with the involution
+is assumed. Other inputs and checks in the linked reports.
