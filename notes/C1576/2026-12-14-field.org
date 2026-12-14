@@ -1,0 +1,191 @@
+#+title: projective-nine-signs · the common field is one quadratic step beyond the shared curve
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b1582249fc4c
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+Use the moving family of [[file:../C1572/2026-12-14-proof.org][C1572]], with
+\(K=\mathbf C(a_1,\ldots,a_6)\), \(D=\{1,2,3,4\}\),
+\(S=D\cup\{5\}\), \(T=D\cup\{6\}\), and \(\zeta\) a primitive
+cube root of unity. For each of these three sets R take
+\[
+ Y_R:\quad y^2=\prod_{i\in R}(x^2+a_i x+a_i^2),\qquad
+ K_R(n)=K(\operatorname{Jac}(Y_R)[2^n]).
+\]
+Write \(K_R(\infty)\) for the union of these fields. Then for
+\(2\le n,k\le\infty\) in one algebraic closure,
+\[
+ \boxed{K_S(n)\cap K_T(k)=
+ K_D(2)\big(\sqrt{(a_1-a_2)(a_1-\zeta a_2)}\big).}
+\]
+The outer extension has degree two. The field on the right has
+degree \(2^{18}\) over K and elementary abelian Galois group.
+Its intersection with \(K_D(\infty)\) is exactly \(K_D(2)\).
+Here \(K_D(2)\) means the *four*-division field of the genus-three
+curve. The result is geometric over the rational function field.
+It does not claim the same intersection over a number field at
+particular marks.
+
+* Why nothing new enters above level four
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b1575ef5461f
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+Use the smooth family over the ordered open mark space. Its finite
+torsion covers are étale. Analytically, torsion is the period lattice
+divided by the order, modulo the lattice. Thus the field actions are
+the reductions of the Betti actions on integral first homology. The
+finite covering comparison over the complex numbers identifies these
+monodromy quotients with the Galois groups of the generic splitting
+fields. Equivalently trivialize the finite torsion local system by
+the cover of its ordered bases and take a connected component.
+See [[https://arxiv.org/pdf/1410.2668v1][Yelton, pp. 3–4]] for the comparison framework in an odd-degree
+family. Here the degree is even and the branch points constrained.
+We use the comparison only, never the size of the image in that paper.
+
+By C1572, the closed joint image contains
+\(\Gamma_S(4)\times\Gamma_T(4)\), where each factor is the
+full level-four congruence kernel. A common subfield is fixed by
+each subgroup acting in one factor alone. Its action on each tower
+therefore factors through reduction modulo four. This proves
+\[
+ K_S(\infty)\cap K_T(\infty)=K_S(2)\cap K_T(2).
+\]
+The same identity follows at all indicated finite or mixed levels by
+inclusion. The two single ranks 30 and joint rank 42 give intersection
+rank \(30+30-42=18\) by the Galois degree formula.
+
+* Identify the eighteen quadratic characters
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b156dacc734c
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+For the four common marks use the 22 distinct linear forms
+\[
+ a_i,\qquad d_{ij}^{e}=a_i-\zeta^e a_j
+ \quad(1\le i<j\le4,\ e=0,1,2).
+\]
+Their classes modulo squares are independent by valuation at their
+individual hyperplanes. The square root of a product has meridian
+character equal to its exponent vector modulo two. The corresponding
+forms on six marks account for all the meridians. These normally
+generate by the transverse disc argument of C1572, so equality on
+these loops is enough to identify characters. Equivalently, no
+unseen constant quadratic extension exists over the complex numbers.
+
+A first-layer character is a linear functional on the meridian
+coefficient space that kills the kernel of the edge map in C1572.
+Its extension by zero outside D must work on both S and T. Conversely
+every common character is supported on D since a meridian involving
+an exclusive mark acts trivially on the other factor. The restricted
+kernels from S and T are identical. On D they are the patterns
+\[
+  a_i\longmapsto c,\qquad
+  d_{ij}^e\longmapsto b_i+b_j+c
+\]
+with the same value for all three e and with the b's defined up to a
+common shift. Every such pattern extends by choosing a fifth b.
+Their dimension is four, leaving \(22-4=18\) characters.
+
+In concrete terms choose a subset of forms, counting parallel
+edges with their multiplicities. There must be an even total number
+of chosen forms and the chosen between-mark edges must have even
+degree at every vertex. The first rule kills c and the second kills
+each b. For example a basis of square classes is supplied by
+
+- three \(a_i a_4\), for \(1\le i\le3\),
+- twelve \(d_{ij}^0 d_{ij}^e\), for all six pairs and \(e=1,2\),
+- three \(a_4 d_{ij}^0 d_{i4}^0 d_{j4}^0\), for \(1\le i<j\le3\).
+
+The nonzero e entries first distinguish the twelve paired edges.
+The three edges inside \(\{1,2,3\}\) then distinguish the triangles,
+and the remaining three singleton coordinates distinguish the first
+group. This also directly verifies independence of the proposed basis.
+
+* Why the four-mark curve misses one
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b15547e433c4
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+Repeat the even-subset calculation of C1572 for the eight branch
+points of \(Y_D\). The model uses the same proof with pole bound
+three instead of four. A sum of edge operators acts trivially on
+even subsets modulo the full set precisely when its off-diagonal
+entries have the form \(b_p+b_q+c\) on *branch points*, with
+\(\sum_p b_p=0\). Indeed its symmetric matrix has zero row sums
+and must vanish as a form on the even subspace. The equal weights on
+the two like-sign edges force \(b_{i^+}+b_{i^-}=\nu\) independent of i.
+For five marks the sum condition forces \(\nu=0\). For four it allows
+both values. Taking \(b_{i^+}=0\), \(b_{i^-}=1\) and \(c=0\) gives
+one extra kernel vector. Its entries are one at the four singletons
+and the twelve cross-sign edges, zero on the six like-sign coefficients.
+
+Hence \(K_D(2)\) has rank 17 and is contained in the common field
+by annihilator inclusion. Its characters satisfy one more parity
+condition. The class \(d_{12}^0 d_{12}^1\) satisfies both common
+rules but pairs to one with the extra kernel vector. Adjoining its
+square root therefore gives precisely the missing extension.
+Every mixed pair \(d_{ij}^0 d_{ij}^e\), \(e=1,2\), would do.
+
+* The missing radical never enters the shared 2-power tower
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b15400c6615a
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+Let H be the closed 2-adic monodromy of the shared curve and J the
+closed subgroup generated by its squares and commutators. Since H is
+trivial modulo two, \(J\subseteq\Gamma_D(4)\). In fact equality holds.
+
+Reduce \((g-I)/4\) modulo two for \(g\in J\). Every edge joining a
+plus to a minus branch point has an individual meridian, including
+the pairs at the same mark. Squaring that meridian gives its rank-one
+direction in this layer. For two such edges v,w sharing one endpoint,
+the commutator gives the mixed term \(vw^t+wv^t\) in symplectic
+matrix coordinates. Adding the two rank-one terms gives
+\((v+w)(v+w)^t\). The outer endpoints of a two-edge path have the
+same sign. Thus every edge of the complete graph on eight points
+has its rank-one direction in this layer.
+
+To see spanning, take the seven edges from a fixed point. They span
+the even subspace before quotienting and have just the full-set
+relation afterwards. Any six give a basis. The sum of any two is
+again an edge, so all six diagonals and all fifteen symmetric mixed
+terms are present. This is the full 21-dimensional layer. Squaring
+through the higher layers and using closedness, as in C1572, gives
+\(J=\Gamma_D(4)\).
+
+Every continuous quadratic character of H therefore factors through
+level four. The common field of S and T is elementary abelian, so
+its intersection with the shared curve's whole 2-power tower is
+already in the four-division field. The reverse inclusion was proved
+above. In particular the displayed radical never enters that tower.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a275d8-05d2-7199-a70f-b153e01445a8
+:ADDED: [2026-12-14 Mon 11:37]
+:END:
+
+- The index in C1572 becomes an explicit intersection of division
+  towers, although the two geometric generic Jacobians have no common
+  isogeny factor. All shared information already occurs at four.
+- Computing the field in two ways, via the congruence kernel and via
+  square classes, explains the residual degree two. The change from
+  odd to even mark count removes one parity equation on the branch
+  labels. The squares and commutators calculation rules out recovering
+  the extra bit at any higher 2-power level. Nothing is inferred about
+  odd primes or the full adelic field.
+- For [[file:../C1573/index.org][C1573]], compare this exact intersection with existing results
+  before scaling to more supports. Distinguish the common field
+  from a common quotient abelian variety. The calculation uses
+  C1572 as an input and awaits independent scrutiny. No priority
+  verdict. Source check on 2026-12-14 was a partial web read of
+  arXiv:1410.2668v1, in particular the paragraph invoking Riemann
+  existence on p. 4.

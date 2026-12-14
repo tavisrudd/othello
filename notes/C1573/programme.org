@@ -16,7 +16,8 @@ over the distinct sources. Deduce geometric generic simplicity and
 nonisogeny across supports with the required endomorphism argument.
 Partners within a pair are isogenous by construction.
 
-Start the comparison with the [[file:../C1572/2026-12-14-proof.org][C1572 result at two]]. Four shared
+Start with [[file:../C1576/2026-12-14-field.org][C1576 · the common field beyond the shared curve]]
+and the [[file:../C1572/2026-12-14-proof.org][C1572 result at two]]. Four shared
 marks give exactly 18 independent joint constraints modulo four
 and none further in the 2-adic closure. Test whether this calculation
 is already implicit in the pure braid image for constrained branch

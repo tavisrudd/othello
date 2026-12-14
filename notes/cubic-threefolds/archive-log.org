@@ -133,3 +133,4 @@
 - [2026-12-14 Mon 10:27] [[file:../C1567/index.org][C1567]] — Local v0.8.0 and portfolio verified. See checklist.org and review.org. C1554 retains the external input audit.
 - [2026-12-14 Mon 10:41] [[file:../C1568/index.org][C1568]] — Qualified analytic hypotheses. Local v0.21.0 and summary verified. See review.org and checklist.org.
 - [2026-12-14 Mon 11:28] [[file:../C1572/index.org][C1572]] — Two genus-four tests pass. Degree 16, joint Sp₈ × Sp₈, 2-adic index 2^18 in the product of projections. See 2026-12-14-proof.org.
+- [2026-12-14 Mon 11:37] [[file:../C1576/index.org][C1576]] — The common 2-power field is the shared curve’s four-division field plus one radical absent at all its 2-power levels. See 2026-12-14-field.org.
