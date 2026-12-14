@@ -1,0 +1,74 @@
+#+title: C1592 · Proof decision and next gate
+#+date: 2026-12-14
+
+* Disposition
+:PROPERTIES:
+:ID: org:01a27660-33af-7454-9e64-804648abde98
+:ADDED: [2026-12-14 Mon 14:05]
+:END:
+The complete §3 argument supplied by Tavis survived internal directed
+review. [[file:proof.org][Reconstruction and local clarifications]] at fc5f47e5d.
+Astra checked the twirl and continuity, Terra the inverse and descent,
+Sol the separated laws and tails. The induced logical Pauli frame
+matters for arbitrary encoders. Use at least two occurrences in the
+provisional word lemma and take real parts in the sign proof.
+
+Prefer the [[file:transfer.org][direct transfer theorem]] at 7320a67b6 for further work.
+A fresh Astra read of fc5f47e5d found no substantive gap and improved
+the upper energy comparison to the discrete barrier itself. The
+subsequent edits clarify notation and include that improvement.
+[[file:barrier.org][The second proof]] controls words in the linear case. The direct
+route gives exponential suppression in a growing Pauli barrier
+without a linear-distance assumption. All three proofs are internal.
+No priority, publication or venue decision yet.
+
+* Why the result matters
+:PROPERTIES:
+:ID: org:01a27660-33af-7454-9e64-80459dcddf32
+:ADDED: [2026-12-14 Mon 14:05]
+:END:
+The discrete barrier looks only at paths of Pauli errors. An
+intermediate physical rotation can be a coherent superposition of an
+enormous number of such errors. The theorem says coherence cannot
+keep even one input protected at every point of a product path
+implementing a different logical gate when this discrete barrier
+grows. It also compares discrete and continuous *energy* barriers
+for the completed local tests. Energy and survival are different
+quantities. The implication for survival is one-way.
+
+For a stabilizer qLTC with linear distance, this proves the requested
+exponential-in-length conclusion. For a family with a smaller growing
+barrier the exponent is in that barrier. The [[file:sources.org][hypothesis check]] explains
+how genuinely disjoint multiqubit gates can be handled. Product paths
+must respect a single bounded-size partition. No arbitrary switching
+of partitions, recovery or time-dependent code.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27660-33af-7454-9e64-8044e6ce467e
+:ADDED: [2026-12-14 Mon 14:05]
+:END:
+- The apparent cost of exponentially many syndromes disappears by
+  controlling a whole low-energy subspace in operator norm. Averaging
+  over stabilizers removes off-diagonal blocks. The average costs
+  energy on one narrow band, independent of the number of checks.
+- No long transport estimate is needed. A closed walk anywhere below
+  one third of the barrier translates to a walk from zero below two
+  thirds. This supplies a consistent logical frame on each component.
+  Pauli characters and continuity fix every sign within that frame.
+- Why the logical endpoint condition? A one-qubit rotation on a fixed
+  ancillary state can have zero leakage while changing the physical
+  ray. Unlike [[file:../C1590/brief.org][C1590]], this argument permits degenerate codes.
+- The common structural question is when low survival loss can persist
+  along a connected path. C1590 controls scalar contraction by a
+  return through support levels. C1592 excludes nontrivial logical
+  action on a low-energy component. Neither gives a necessary and
+  sufficient criterion on correlations. In particular low Pauli
+  energy paths may still have zero code overlap. Do not claim a
+  general classification.
+- Keep this independent of =ame_lu= and the proposed
+  =limited-independence-leakage=. The next gate is a targeted priority
+  audit covering discrete versus continuous barriers, protected
+  logical operations, dressed observables, energy confinement and
+  transversal circuits. Then choose a paper scope with Tavis and
+  arrange a fresh referee read of any assembled paper.
