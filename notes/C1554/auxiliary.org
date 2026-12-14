@@ -1,0 +1,107 @@
+#+title: Auxiliary period and levels · sym5-fano-selmer
+#+date: 2026-12-13
+
+Partial directed audit. Sol checked the theta inputs and Terra
+the fixed levels. This records a candidate repair and the two
+outstanding source checks. No change to the public manuscript.
+
+* What cannot be cited verbatim
+:PROPERTIES:
+:ID: org:01a272a6-dceb-74cb-b181-f1adc265eebd
+:ADDED: [2026-12-13 Sun 20:44]
+:END:
+
+Peng v1 §4 starts with an extension field. Theorem 4.4.4
+prints a dimension condition giving dim W = dim V − 1 in
+the unitary case. This does not cover the equal-rank application
+in 5.1.8. In addition the splitting exponents on p. 36 and
+the singleton in 4.4.3 disagree with the parity in §4.3 and
+the application on p. 43. Use the splitting restrictions of
+§4.3 explicitly. For W of rank six take χ_W=1. Take χ_V=1
+in rank six and μ in rank seven. Then 4.3.3(2) adds the
+trivial character and twists the main block by μ inverse.
+The theta integral on p. 36 conjugates its input. The seesaw
+in 5.1.4 uses the reverse lift of the conjugate of π₀ and
+the odd lift of the conjugate of σ₁. Keep those bars.
+
+* Split W and fixed levels
+:PROPERTIES:
+:ID: org:01a272a6-dceb-74cb-b181-f1acdf712994
+:ADDED: [2026-12-13 Sun 20:44]
+:END:
+
+Use globally split W of rank six, signature (3,3) twice.
+At the avoiding place and both auxiliary places the even
+dual parameters have singleton packets on the quasi-split
+group by the distinct non-self-dual inverse pairs. Thus the
+skew spaces selected locally agree with split W. Use the
+simple generic formula with the prescribed real members and
+choose spherical members almost everywhere. No special
+minimal-place sign adjustment is needed on this route.
+
+Li §§2.4–2.5 state the split-W equal-rank Rallis criterion,
+coherence by the sign and the local nonvanishing test.
+The prescribed local real lifts select a definite target V,
+so once coherent it is anisotropic and the convergence
+condition holds. The comparison of orders of the doubling
+and base-change functions at the center still uses the
+tempered local assertion cited in Peng's proof (Yamana 7.2).
+No independent reading of that assertion yet. For the odd
+base change retain an explicit check of the split-place
+normalization as well. Peng 4.3.3 alone is a field case.
+Chen–Zou (4.2) displays the unramified pattern in another
+range. Check the boundary rank and splitting twists before
+using it here. The odd avoiding GL parameter is a sum of
+three two-dimensional blocks. The unitary compact induction
+and the GL supercuspidal at q have different roles.
+
+Use [[file:split-test.org][the separated evaluations]] at the split coefficient
+place with the character in §6b or [[file:../C1555/field.org][the Eisenstein-unit correction]].
+For the already nonzero global period, freeze a pure tensor
+outside the coefficient place giving a nonzero local functional.
+At that place the pair is GL₇ and GL₆. The Whittaker integral
+has determinant exponent s−1/2 and is invariant at the center.
+On normalized spherical vectors its value is the local Rankin
+factor, finite and nonzero by temperedness. Apply local
+multiplicity one. This avoids assuming the antecedent of
+Peng 3.9.1 for this choice of vectors.
+
+Under [[file:adjoint-check.org][the adjoint alternative]] put all finite exceptional
+places outside the coefficient places in one fixed omitted
+set, including defects of integral embeddings, levels and
+neatness. Take K₇ fixing the vector and K₆ inside both the
+even stabilizer and the inverse image of K₇. Take special
+cycle level K₆. Use compatible self-dual levels elsewhere
+including above ℓ. The moving prime avoids this fixed set.
+This uses LTXZZ 3.1.11(3) and the individual geometric maps,
+not the packaged 7.2 theorem with extra transfer conditions.
+It removes hyperspecial repairs away from ℓ. Enlarge the
+initial scaling of z to kill its localizations at every added
+place before choosing the precision. At added good places
+rational local H¹ vanishes by weight −1 and duality, so
+this costs a fixed scalar. Enlarge the support in the fixed
+deformation ring too.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272a6-dceb-74cb-b181-f1abf95f5dd2
+:ADDED: [2026-12-13 Sun 20:44]
+:END:
+
+The split coefficient test and fixed refinements resolve the
+vector-selection issue under the stated local inputs. Check
+the doubling-factor comparison and split local theta character
+conventions independently before relying on this route.
+The alternative proof is still conditional.
+
+Partial reads. [[https://arxiv.org/abs/2509.18615v1][Peng v1]] 2732–2865, 3352–3369, 3513–3599,
+3671–3823, 3908–3946, 4139–4375, PDF pp. 36–39,43, hash in
+[[file:split-test.org][split-test.org]]. [[https://arxiv.org/abs/2402.12159v2][Chao Li v2]] 91–108, 345–365, 396–463,
+SHA-256 7cded393f810e3c9fe290a5e2097f96e3faf9464fabcf67090a92940da6bafd2.
+[[https://arxiv.org/abs/1201.5506v5][Matringe v5]] 430–447, 545–577,
+SHA-256 b22aa2d427a89ebc233daa4a0c87a0740bdae92663d5edf6213f61c3f473f49a.
+LTXZZ v3 1729–1757 and Chen–Zou v3 660–704,1107–1130,1708–1724,
+hashes in [[file:reconstruction.org][reconstruction.org]]. [[https://arxiv.org/abs/2312.12031v1][Moss–Trias v1]]
+338–402, SHA-256 1daf7e375fb98f0837bdb04e5aa1fb73627ecdb56a2a5cf963b30f5f35933d5e,
+type-II locator only. Springer and ScienceDirect did not
+supply the Yamana and Xue PDFs in this pass.
