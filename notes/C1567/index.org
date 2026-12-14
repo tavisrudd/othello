@@ -1,0 +1,54 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1567
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:CARD_PRIORITY: A
+:MODE:     CONTRACT
+:ORIGIN:   Tavis wants an in-place revision after C1554 verification, preserving the distinction between the Selmer basis and conditional analytic order.
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27577-2a2a-70e2-8e64-b9f60fb9b7cf
+:ADDED: [2026-12-14 Mon 09:51]
+:DEPENDS_ON: C1554
+:END:
+:LOGBOOK:
+- DEPENDS_ON (none) → C1554 [2026-12-14 Mon 09:51]
+  Agent: gpt-6.3-astra-xhigh
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1567 — sym5-fano-selmer — integrate the verified shorter proof into the existing paper
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27577-2a2a-70e2-8e64-b9f5daf9ecd3
+:ADDED: [2026-12-14 Mon 09:51]
+:END:
+
+Use [[file:../C1554/reading-order.org][C1554’s proof order]], [[file:../C1554/hypotheses.org][the hypothesis audit]] and [[file:../C1565/assessment.org][the decision to keep reconstruction in the paper]].
+Start from [[file:../C1562/index.org][the conditional revision]] and its [[file:../C1562/brief.org][editorial brief]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27577-2a2a-70e2-8e64-b9f4d985d291
+:ADDED: [2026-12-14 Mon 09:51]
+:END:
+
+Revise =papers/sym5-fano-selmer/= in place. Keep the Selmer basis
+unconditional and state each unresolved analytic hypothesis.
+Verification can establish a conditional implication. It need
+not discharge every external hypothesis before revision.
+
+* TODO sym5-fano-selmer — integrate the verified shorter proof into the existing paper
+:PROPERTIES:
+:ID: org:01a27577-2a2a-70e2-8e64-b9f36bf8ea82
+:ADDED: [2026-12-14 Mon 09:51]
+:END:
+
+Integrate one reviewed proof of reconstruction and the verified
+reciprocity simplifications. Reconcile the theorem statements,
+abstract, README and =papers/summary/=. Record the editorial
+and independent review dispositions here before local export.
+Tavis handles publication.

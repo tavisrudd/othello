@@ -11,7 +11,7 @@
 Prioritize rank-two Bloch–Kato and verification of the shared global argument.
 Prefer a proof that travels across curves to another numerical example.
 
-1. [[file:../C1554/index.org][C1554 · sym5-fano-selmer]] — specialist review of the supported boundary and global inputs in [[file:../C1562/index.org][the conditional revision]].
+1. =sym5-fano-selmer= — [[file:../C1554/index.org][C1554 · verify the shorter proof]] → [[file:../C1567/index.org][C1567 · revise the existing paper]]. Keep the unconditional Selmer basis distinct from conditional analytic order.
 2. [[file:../C1555/index.org][C1555 · sym5-fano-family]] — verify the finite exceptional set and simultaneous signs independently. Keep conditional base-change vanishing separate from rational descent.
 3. Independent verification track · [[file:../../papers/cubic-stabilization-m1/README.md][cubic-stabilization-m1]] → [[file:../../papers/cubic-stabilization-irrationality/REVIEWER_GUIDE.md][cubic-stabilization-irrationality]].
 
