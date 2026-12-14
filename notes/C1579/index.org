@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1579
 :LANE:     priority
-:TODO_STATE: NEXT
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested c new for author contact on errors found during C1573 and C1577. C1578 concerns a previously corrected argument.
 :CREATED_BY: gpt-6.3-astra-high
@@ -15,6 +15,12 @@
   Note: Prepare the precise version comparison for Tavis. No external messages.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 15:26]
+  Note: Auditing Brendle-Margalit, C1573, C1577, C1580, and C1582 author follow-up items for Tavis.
+  User: tavis
+- Card state STARTED → WAITING [2026-12-14 Mon 15:28]
+  Note: Umbrella audit complete (notes/C1579/disposition.org): re-verified Brendle-Margalit arXiv:1410.7416v3 and both author correction PDFs (Crelle 2018/2024 paywalled), updated draft in brendle-margalit.org, linked C1580 (Mestre JAG 2013 found) and C1582 (Yelton optional), confirmed zero upstream errors from C1577. Awaiting Tavis's send decisions.
+  User: tavis
 :END:
 #+title: C1579 — Prepare author follow-up for checked literature errors and the Brendle–Margalit question
 #+date: 2026-12-14
@@ -43,6 +49,8 @@ Tavis owns sending. Keep drafts and evidence under =notes/C1579/=. Never infer a
 :END:
 
 Start with [[file:../C1578/index.org][Brendle–Margalit]]. Check the exact version and any later correction. Separate possible errata from answers to questions. Add any verified cases from [[file:../C1573/index.org][C1573]] or [[file:../C1577/index.org][C1577]] with pinpoint, argument, impact and a short draft. Record dispositions here.
+
+[[file:disposition.org][Umbrella disposition (2026-12-14) covering C1573, C1577, C1578, C1580, and C1582]].
 
 [[file:brendle-margalit.org][Brendle and Margalit · preprint notation and correction rank]].
 

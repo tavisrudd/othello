@@ -9,9 +9,16 @@
 
 Unsent. See [[file:../C1578/audit.org][B1–B6]] and [[file:../C1578/extraction.org][the follow-up source pins]]. Lupini already
 answers the original question. Do not offer that answer as ours.
-The preprint notation below was checked against layout-preserving
-extractions. The journal correction was inaccessible. Check it before
-attributing any of these observations to the printed text.
+All three notation observations below were re-verified directly on
+2026-12-14 against =arXiv:1410.7416v3= (21 April 2021, still the latest
+arXiv version; p. 8, Theorem 5.1(2), index remark below Theorem 5.1, and
+end of Theorem 5.1 proof on p. 16) and both author-hosted correction PDFs
+(=bncong_corrigendum.pdf= cached under =10.1515/crelle-2023-0093= and
+=bncong_erratum.pdf= cached under =Brendle-Margalit-erratum-Glasgow=, p. 2).
+The published Crelle paper (=10.1515/crelle-2015-0032=, 2018) and
+published Crelle erratum (=10.1515/crelle-2023-0093=, 2024) were not
+accessed (paywalled). Do not attribute any of these observations to the
+printed journal text without checking it.
 
 The projected four-strand answer and the index formulas are private.
 Keep the mathematical discussion separate from typographical details
@@ -27,18 +34,21 @@ Dear Professors Brendle and Margalit,
 
 I am reading your correction to The level four braid group alongside
 Martino Lupini’s December 12 note (doi:10.5281/zenodo.25124246).
-I wanted to check the following notation in the online copies.
+I wanted to check the following notation in the online copies
+(arXiv:1410.7416v3 and the author-hosted corrigendum/erratum PDFs; I have
+not seen the published Crelle versions).
 
-In the paragraph computing the image modulo level four I see rank
-2g for k=1. Should that be n−1, hence 2g+1 for even n? The incident
-meridians give n−1 independent coordinates. Relatedly, in the even
-case of Theorem 5.1(2) and at the end of its proof in arXiv:1410.7416v3
-I read the ambient symplectic rank as 2g+2, as in Theorem 3.3(2).
+In the paragraph computing the image modulo level four in the correction
+PDFs I see rank 2g for k=1. Should that be n−1, hence 2g+1 for even n?
+The incident meridians give n−1 independent coordinates. Relatedly, in
+the even case of Theorem 5.1(2), the index remark immediately below it,
+and the end of its proof in arXiv:1410.7416v3, I read the ambient
+symplectic rank as 2g+2, as in Theorem 3.3(2) and Theorem 5.2(2).
 
-I also noticed that the opening paragraph on the symplectic Lie
-algebra on p. 8 prints (MJ=JM^t) for the integral group. I take
-the group identity to be (MJM^t=J). The following mod-two Lie
-algebra identity is unaffected.
+I also noticed that the opening paragraph on the symplectic Lie algebra
+on p. 8 of arXiv:1410.7416v3 prints MJ=JM^T for the integral group. I
+take the group identity to be MJM^T=J. The following mod-two Lie algebra
+identity is unaffected.
 
 Best wishes,
 Tavis

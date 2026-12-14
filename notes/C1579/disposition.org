@@ -1,0 +1,30 @@
+#+title: C1579 · Umbrella disposition for checked literature errors (C1573, C1577, C1578)
+#+date: 2026-12-14
+
+* Summary
+:PROPERTIES:
+:ID: org:01a276ab-eb54-7761-8cd1-a6f666e76afc
+:ADDED: [2026-12-14 Mon 15:28]
+:END:
+
+Audit of =C1573=, =C1577=, and =C1578= completed on 2026-12-14. No external
+messages sent (Tavis owns all correspondence). Every verified candidate from
+these three cards is accounted for below; =C1577= (=ame_lu=) produced *zero*
+upstream literature errors requiring author follow-up.
+
+| Author / Source | Card | Category | Impact | Published-version status | Readiness |
+|-----------------+------+----------+--------+--------------------------+-----------|
+| J.-F. Mestre (=arXiv:0902.3470v1= / JAG 2013) | [[file:../C1580/index.org][C1580]] | Substantive field-of-definition discrepancy (twist factor $A$ in §§2.1–2.2 vs. untwisted p. 1 theorem; $g\ge1$ vs. $g\ge2$ dimension clause) | High for citing a descent statement over $K$; geometric claim survives | Published as *Une généralisation d'une construction de Richelot*, J. Algebr. Geom. 22 (2013), 575–580 (=10.1090/S1056-3911-2012-00589-X=, AMS PDF HTTP 403) | *WAITING on Tavis* — updated draft in [[file:../C1580/mestre.org][C1580/mestre.org]] |
+| T. E. Brendle & D. Margalit (=arXiv:1410.7416v3= & author correction PDFs) | [[file:brendle-margalit.org][C1579]] | Preprint/erratum notation slips ($2g$ vs. $n-1$ at $k=1$; $\mathrm{Sp}_{2g}$ vs. $\mathrm{Sp}_{2g+2}$ in Thm. 5.1(2) & proof; $MJ=JM^T$ on p. 8) | Low (notation only; math question already answered by Lupini =10.5281/zenodo.25124246=; private C1583/C1584 results withheld) | Published Crelle paper (=10.1515/crelle-2015-0032=, 2018) and erratum (=10.1515/crelle-2023-0093=, 2024) paywalled | *WAITING on Tavis* — verified draft in [[file:brendle-margalit.org][brendle-margalit.org]] |
+| J. Yelton (=arXiv:1703.10917v5= Thm. 1.2(a)) | [[file:../C1582/index.org][C1582]] | Minor preprint subscript typo ($T_2(J)$ vs. $T_\ell(J)$) | Negligible (zero effect on §3 proofs; optional side line only) | Published =10.1002/mana.201800244= (Wiley PDF HTTP 403) | *Optional* — note in [[file:../C1582/yelton.org][C1582/yelton.org]] |
+| =C1577= (=ame_lu= audit) | [[file:../C1577/index.org][C1577]] | None | None — no verified upstream errors found | N/A | Closed |
+
+* Verification notes (2026-12-14)
+:PROPERTIES:
+:ID: org:01a276ab-eb54-7761-8cd1-a6f53fd4c7d3
+:ADDED: [2026-12-14 Mon 15:28]
+:END:
+
+- Checked =arXiv:1410.7416= via arXiv API: =v3= (2021-04-21) remains the latest version. Re-verified all three passages in cached =arXiv:1410.7416v3= (=partial=: pp. 8–9, 13–16, SHA-256 =dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f=) and both author correction PDFs (=full text=, pp. 1–2 each: =10.1515/crelle-2023-0093= SHA-256 =ca5ca1bd65e1ede8f86ae843291639cf71a0644102ab6ebe0ac8c4912a20e185= and =Brendle-Margalit-erratum-Glasgow= SHA-256 =45835c84f2c0f081ca5e7efd42573c7abd34c030367e5c9dc483dee711157364=).
+- Verified Crossref metadata for =10.1515/crelle-2015-0032= (2018, pp. 249–264) and =10.1515/crelle-2023-0093= (2024).
+- Scanned =notes/C1573/= and =notes/C1577/= (including =notes/C1577/decision.org=): confirmed no other verified literature errors were missed.
