@@ -62,3 +62,5 @@ analytic input and identify the first unresolved inference, if any.
 [[file:two-routes.org][Fixed-prime deduction for both fibres and scope of the bypass]].
 
 [[file:levels.org][Deformation levels and the two freeness statements]].
+
+[[file:rescale.org][Simultaneous self-dual levels by scalar rescaling]].
