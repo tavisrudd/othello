@@ -1,0 +1,119 @@
+#+title: C1555 · Three inexpensive positive-sign twists at u = 3/2
+#+date: 2026-12-13
+
+* Choice for the first central-value test
+:PROPERTIES:
+:ID: org:01a27241-2d0d-742b-bf4e-c999efed7205
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+
+Use $F=\mathbf Q(\sqrt6,\sqrt{-3})$. Its three quadratic
+discriminants are 24, −3 and −8. Each symmetric-fifth twist has
+sign +1 according to PARI. Their combined square-root conductor
+is exactly half that of the original symmetric fifth. This is a
+cost estimate for sums at fixed relative length. Certification
+tails, target precision and run times may scale differently.
+
+The base is $E:y^2=x^3-3024x-26136$ from
+[[file:../../../papers/sym5-fano-second-fibre/sym5_fano_second_fibre.tex::219][sym5-fano-second-fibre]],
+with $N_5=317499070821433344$ and sign +1. For each row the model
+is $y^2=x^3+a_4 x+a_6$. The last three columns give inverse
+Euler factors in $X=p^{-s}$, centre 3. Coefficients in the
+linked C1621 input files are in ascending order.
+
+| d | a4 | a6 | conductor | relative length | 2 | 3 | 29 |
+|---+----+----+-----------+-----------------+---+---+----|
+| [[file:d24.local][24]] | −84 | −121 | 551213664620544 | 1/24 | 1 | 1+243X² | 1−X |
+| [[file:d-3.local][−3]] | −336 | 968 | 35277674535714816 | 1/3 | 1 | 1+243X² | 1+X |
+| [[file:d-8.local][−8]] | −756 | 3267 | 4960922981584896 | 1/8 | 1 | 1 | 1+X |
+
+At 29 the real field splits and both imaginary fields are inert,
+so both real-field places are inert in F. At 89 the real field
+and the −3 field are inert while −8 splits. Thus the single
+real-field place above 89 splits in F. All ramification is over
+2 and 3, already bad for E. See [[file:../screen/report.org][the local screen]] for the
+coefficient-prime tests. The residue degree checks there cover
+these possibilities. The full packet argument remains separate.
+
+* Bounded ranking
+:PROPERTIES:
+:ID: org:01a27241-2d0d-742b-bf4e-c99822924c06
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+
+[[file:twists.csv][Twist data]] cover all 308 nontrivial fundamental discriminants
+with $|d|\le512$ and $89\nmid d$, including 148 coprime to
+$N_5$. Every biquadratic CM field has exactly two imaginary
+quadratic subfields. Enumerate unordered pairs of negative
+discriminants and take the fundamental discriminant of their
+product for the real field. Keep all three within the domain
+and require all three signs +1.
+
+[[file:fields.csv][The 193 surviving fields]] have both worst and total ranks. The
+worst key is the maximum conductor, the total key the sum of
+square roots. Each key breaks ties by the other and then by
+the ordered discriminants. Integer floors after scaling square
+roots by $10^{12}$ give total errors below three scaled units.
+The script verifies pairwise separation beyond this error or
+identical conductor multisets. Ratio columns are approximate
+in units of the original square-root conductor. Columns ending
+in 29 or 89 give the corresponding Kronecker symbol for each
+subfield, with zero indicating ramification.
+
+Every survivor splits at 29 in its real field. Seven have
+ramification at 29 in the imaginary fields, including rank 2
+with discriminants 24, [[file:d-87.local][−87]] and [[file:d-232.local][−232]]. These lose the inert
+places used above. Both ramified twists have trivial local Euler
+factor at 29. If complete splitting at 89 matters, rank 8
+(168, −8, −84) wins on both keys among those fields. Its total
+relative length exceeds 115. No claim beyond the search box.
+
+* Evidence and replay
+:PROPERTIES:
+:ID: org:01a27241-2d0d-742b-bf4e-c9970c544e5f
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+
+Ergodis and Evolve cannot infer the conductor, local Euler
+factors and root number here. The symmetric-power kernel
+requires imported local inputs, as recorded in
+[[file:../../C1358/report.org::172][C1358]]. PARI/GP 2.17.3 supplies the minimal twists,
+=lfunsympow= and =lfuneuler=. Odd symmetric powers commute with
+quadratic twisting because the fifth power of the character
+is itself. Python 3.13.18 handles enumeration and serialization.
+No randomness or central-value sums enter.
+
+From the Othello root, verify hashes, byte counts and replay.
+
+#+begin_src sh
+cd notes/C1555/twists
+export LC_ALL=C
+sha256sum -c SHA256SUMS
+wc -c rank.py screen.gp twists.csv fields.csv d*.local | cmp - BYTES
+nix shell nixpkgs#pari --command python3 rank.py --check
+#+end_src
+
+Replace =--check= by =--write= to regenerate. [[file:screen.gp][The local calculation]]
+checks the base and tests the coprime conductor $N_5 d^6$ and
+sign $\chi_d(-N_5)$ against [[file:../signs.org][the twist formula]]. [[file:rank.py][The driver]]
+independently enumerates fundamental discriminants by square
+divisibility, checks both symbols by Euler's criterion and
+checks the inverse factor at 29 against split multiplicative
+twisting (ramified twists have no inertia invariants). Wild
+local factors and signs at 2 and 3 rely on PARI, without a
+second implementation. The generated files do not certify
+nonvanishing or an analytic order.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27241-2d0d-742b-bf4e-c996a4792f42
+:ADDED: [2026-12-13 Sun 18:53]
+:END:
+
+- ej settled within this box. Allowing twists ramified at the
+  old bad primes reduces all three conductors at once.
+- tt settled the local tradeoff. Complete splitting at 89 is
+  more expensive here than splitting above an inert real place.
+- Open in C1555. Positive signs still allow central zeros.
+  Each twist needs a certified interval excluding zero before
+  using the corresponding [[file:../descent.org][descent implication]].
