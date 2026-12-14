@@ -1,0 +1,299 @@
+\section{Uniform rounding between two states}\label{sec:uniform-rounding}
+
+The two-site commutator of Proposition~\ref{prop:robust-linear-atlas}
+can compare a source stabilizer with a target stabilizer.  Averaging over
+the target subgroup measures how much of the conjugated source lies on
+the target transition graph.  This determines the local Clifford axes.
+The remaining question concerns phases.  On a balanced cut a discrepancy
+of stabilizer characters translates a probability distribution, and the
+concentration of that distribution forces the translation to vanish.
+
+Write
+\[
+ \delta(X,Y)=q^{-1/2}\min_{|z|=1}\lVert X-zY\rVert_{\mathrm{HS}}
+ \qquad (X,Y\in U(q)).
+\]
+
+\begin{theorem}[Uniform rounding between stabilizer AME states]
+\label{thm:uniform-transport}
+Let \(\psi,\phi\) be stabilizer \(\AME(2m,q)\) states with \(m\geq2\)
+and \(q=p^e\).  Let \(U=\bigotimes_i U_i\) be a product unitary with
+\(\varepsilon=\min_{|z|=1}\lVert U\psi-z\phi\rVert\leq1/4\).
+There is a product Clifford \(K=\bigotimes_i K_i\) such that
+\[
+ K\psi\in\mathbb C\phi,\qquad
+ \max_i\delta(U_i,K_i)\leq\varepsilon,\qquad
+ \sum_i\delta(U_i,K_i)^2\leq\tfrac43\varepsilon^2 .
+\]
+Up to phase, \(U=K\bigotimes_i e^{ih_i}\) with traceless Hermitian
+\(h_i\) satisfying
+\[
+ \left(\sum_i\lVert h_i\rVert_F^2\right)^{1/2}
+ \leq\pi\sqrt{q/3}\,\varepsilon .
+\]
+\end{theorem}
+
+In particular, for any fixed pair in distinct product-Clifford orbits
+the minimum product-unitary defect is strictly greater than \(1/4\),
+since the product-unitary group is compact.
+
+\begin{proof}
+Put \(x=\varepsilon^2=2-2|\langle\phi|U|\psi\rangle|\).  On one site
+use the inner product \(\langle X,Y\rangle_q=q^{-1}\Tr(X^\dagger Y)\).
+For each input label \(a\) the operator \(A_i(a)=U_iW_aU_i^\dagger\)
+gives a probability law on output labels,
+\[
+ \mu_{i,a}(u)=|\langle W_u,A_i(a)\rangle_q|^2 .
+\]
+
+\medskip\noindent\emph{Mass on a transition graph.}
+Take distinct \(i,j\) in an \((m+1)\)-set \(D\) and put
+\(E=D^c\cup\{i,j\}\).  Fix \(\ell\in L_\psi(D)\), let
+\(P=U\widetilde W^\psi_\ell U^\dagger\), and average the lifts
+\(Q_r=\widetilde W^\phi_r\) over \(r\in L_\phi(E)\) to obtain an
+orthogonal projector \(\Pi\) fixing \(\phi\).  Since \(P\) fixes
+\(U\psi\), we have \(\lVert(P-I)\phi\rVert\leq2\varepsilon\).
+Consequently
+\begin{equation}\label{eq:transition-mass}
+ \mathbb E_r\langle\phi|[P,Q_r]|\phi\rangle
+ =\lVert\Pi P^\dagger\phi\rVert^2
+ \geq|\langle\phi|P|\phi\rangle|^2
+ \geq(1-2x)^2\geq49/64 .
+\end{equation}
+Here the real part of the last matrix element is at least \(1-2x\).
+
+The commutator is supported on \(\{i,j\}\), so its expectation is
+the product of the two normalized traces by maximal mixing.  At site
+\(s\) the trace of \([A_s(\ell_s),W_{r_s}]\), divided by \(q\), is
+the mean Weyl commutator phase with \(r_s\) under \(\mu_{s,\ell_s}\),
+by Weyl orthogonality.  Averaging over \(r\) therefore gives the
+probability that independent draws from \(\mu_{i,\ell_i}\) and
+\(\mu_{j,\ell_j}\) annihilate the projection of \(L_\phi(E)\) on
+the pair.  This annihilator is the projection of \(L_\phi(D)\).
+Indeed isotropy gives inclusion, and both projections have order
+\(q^2\) by bijective evaluation at either site.  Thus the event is
+membership in the graph of \(M_D^\phi(i,j)\).
+
+As the graph is a bijection, its probability is at most the largest
+atom of either marginal.  Every site and input occurs, so each law
+has a unique mode \(F_i(a)\) of mass \(1-t_i(a)>3/4\).  The two
+modes lie on the graph, since their joint probability exceeds \(9/16\)
+and the mass off the graph is below \(1/4\).  This proves
+\eqref{eq:atlas-frame-compatibility}.  Writing \(t_s=t_s(\ell_s)\)
+for the pair, we also have
+\[
+ \tfrac34<(1-t_i)(1-t_j)+t_i t_j ,
+\]
+since a match uses either both modes or neither.  Hence
+\((1-2t_i)(1-2t_j)>1/2\).  Taking the arithmetic mean and then
+averaging over \(\ell\), which is uniform at each site, gives
+\begin{equation}\label{eq:paired-mode-loss}
+ b_i+b_j<1-1/\sqrt2,\qquad b_i=\mathbb E_a t_i(a)
+ \quad(i\ne j).
+\end{equation}
+
+\medskip\noindent\emph{Choosing the local Clifford.}
+Fix a site and suppress its index.  The angle
+\(\arccos|\langle X,Y\rangle_q|\) between unitary rays is the
+minimum spherical distance over phases, hence satisfies the triangle
+inequality.  The angle from \(A(a)\) to \(W_{F(a)}\) is below
+\(\pi/6\).  As \(A(a)A(c)\) is proportional to \(A(a+c)\), unitary
+invariance puts \(W_{F(a)+F(c)}\) and \(W_{F(a+c)}\) at angle below
+\(\pi/2\).  Orthogonality forces \(F\) to be additive.
+
+On the matrix space the unitaries \(D_a(X)=W_{F(a)}^\dagger X W_a\)
+now multiply up to phase according to addition of labels.  Average
+the orthogonal projectors onto the lines \(\mathbb C D_a(U)\), where
+\(U\) here denotes the local factor.  The resulting operator has trace
+one and Rayleigh quotient at \(U\) equal to
+\(\mathbb E_a|\langle U,D_a(U)\rangle_q|^2=1-b>3/4\).
+Its largest eigenvalue is simple, and every \(D_a\) preserves the
+corresponding line since it permutes the projectors by conjugation.
+For a unit vector \(K\) on that line, \(KW_a\) is proportional to
+\(W_{F(a)}K\) by a phase.  Thus \(K^\dagger K\) commutes with every
+Weyl and is scalar, hence \(I\) by normalization.  So \(K\) is a
+Clifford inducing \(F\).
+
+In the orthonormal basis \(KW_v\), each \(D_a\) acts by the phase
+on \(K\) times the commutation character of \(v\) evaluated at \(a\).
+These characters are distinct by nondegeneracy.  Thus averaging the
+projectors deletes every off-diagonal entry, leaving eigenvalues
+\[
+ \nu(v)=|\langle W_v,K^\dagger U\rangle_q|^2 .
+\]
+The largest is \(\nu(0)\), and the Rayleigh quotient is
+\(\sum_v\nu(v)^2\).  Restoring indices, put \(V_i=K_i^\dagger U_i\)
+and \(p_i=1-\nu_i(0)\).  We have
+\[
+ p_i\leq b_i=1-\sum_v\nu_i(v)^2<1/4,\qquad
+ b_i\geq2p_i(1-p_i).
+\]
+In particular \(p_i<0.147\) for all \(i\).  In every pair some
+\(b_i<(1-1/\sqrt2)/2\) by \eqref{eq:paired-mode-loss}, so that
+\(p_i<0.08\) at that site.
+
+\medskip\noindent\emph{Eliminating the character discrepancy.}
+By \eqref{eq:atlas-frame-compatibility} and
+Theorem~\ref{thm:atlas-classification}, the label map of
+\(K=\bigotimes_i K_i\) sends \(L_\psi\) onto \(L_\phi\).
+For a balanced cut \(A,B\), Lemma~\ref{lem:pauli-phase-correction}
+therefore gives a label \(v\) on \(A\) with
+\(K^\dagger\phi\in\mathbb C W_v\psi\).  We show that \(v=0\).
+
+Write \(V_C=\bigotimes_{i\in C}V_i\), acting trivially elsewhere.
+The vectors \(V_A\psi\) and \(V_B^\dagger W_v\psi\) have distance
+\(\varepsilon\) up to phase.  The translates \(W_u\psi\) for labels
+\(u\) on \(A\) form an orthonormal basis by maximal mixing.  In this
+basis the squared coefficients of the first vector have product law
+\(\bigotimes_{i\in A}\nu_i\).  Those of the second have the law of
+\(v+K_A Y\), where \(K_A\) is the systematic map of
+Proposition~\ref{prop:half-set-direct-sum} for \(L_\psi\), and the
+\(Y_j\), \(j\in B\), are independent with laws \(\nu_j\).
+Indeed the adjoint changes \(Y\) to \(-Y\), and the stabilizer label
+\((K_A Y,Y)\) identifies the translate by \(-Y\) on \(B\) with that
+by \(K_A Y\) on \(A\) up to phase.  Bijectivity excludes interference.
+Projecting onto labels nonzero at \(i\in A\) gives
+\begin{equation}\label{eq:translated-row}
+ \Pr\{(v+K_A Y)_i\ne0\}
+ \leq(\sqrt{p_i}+\varepsilon)^2<0.41 .
+\end{equation}
+
+Each row of \(K_A Y\) is a sum of independent increments with
+nonzero probabilities \(p_j\), since every block of \(K_A\) is
+invertible.  If a law has largest atom \(M\), addition of an
+independent increment of nonzero probability \(p<1/2\) multiplies
+\(\max(2M-1,0)\) by a factor at most \(1-2p\).
+Indeed the maximum cannot increase.  For \(M>1/2\) the new mass at
+the old maximizer is at most \((1-p)M+p(1-M)\), and elsewhere it is
+at most \((1-p)(1-M)+pM\), which is smaller.
+Writing \(s_C=\sum_{i\in C}p_i\), the largest atom in any translated
+row is thus at most
+\[
+ \tfrac12\left(1+\prod_{j\in B}(1-2p_j)\right)
+ \leq\tfrac12(1+e^{-2s_B}).
+\]
+Since \(m\geq2\), some \(i\in A\) has \(p_i<0.08\), so
+\eqref{eq:translated-row} puts mass greater than
+\(1-(\sqrt{0.08}+1/4)^2>0.71\) at zero in that row.
+Thus \(s_B<0.45\).  Now \(Y=0\) has probability at least
+\(1-s_B>0.55\), forcing \(v=0\) by \eqref{eq:translated-row} at
+every site.  This proves \(K\psi\in\mathbb C\phi\).  Interchanging
+the halves also gives \(s_A<0.45\).
+
+\medskip\noindent\emph{Collective error.}
+Put \(H=s_A+s_B<0.9\).  In the absolute Weyl expansion of
+\(|\langle\psi|K^\dagger U|\psi\rangle|=1-x/2\) the identity term
+is \(\prod_i\sqrt{1-p_i}\leq e^{-H/2}\).  For any subset of
+\(L_\psi\), Cauchy--Schwarz bounds its contribution by the geometric
+mean of the probabilities of its two projections under the respective
+product laws, since each projection is injective
+(Lemma~\ref{lem:balanced-cut-comparison}).
+
+The nonzero labels contribute at most \(H^{3/2}/\sqrt8\).
+Indeed for \(m=2\) each has full weight on at least one half and
+positive weight on the other.  Full weight on \(C\) has probability
+at most \(s_C^2/4\), giving the bound
+\[
+ \tfrac12(s_A\sqrt{s_B}+s_B\sqrt{s_A})\leq H^{3/2}/\sqrt8 .
+\]
+For \(m\geq3\) a label of weight one on either half has full weight
+on the other.  Full weight on \(C\) has probability at most
+\((s_C/m)^m\leq(s_C/3)^3\), and weight at least two has probability
+at most \(s_C^2/2\) by summing over pairs.  Separating the two
+weight-one cases from labels of weight at least two on both halves
+gives at most
+\[
+ \frac{H\sqrt{s_A s_B}}{\sqrt{27}}+\frac{s_A s_B}{2}
+ \leq\frac{H^2}{2\sqrt{27}}+\frac{H^2}{8}
+ \leq H^{3/2}/\sqrt8 .
+\]
+
+Using \(e^{-H/2}\leq1-H/2+H^2/8\) gives
+\[
+ x\geq f(H)=H(1-H/4-\sqrt{H/2}).
+\]
+This concave function exceeds \(1/16\) at both \(0.085\) and \(0.9\).
+Thus \(H<0.085\) and \(x\geq0.772H\).  Consequently
+\[
+ \sum_i\delta(U_i,K_i)^2
+ =\sum_i\frac{2p_i}{1+\sqrt{1-p_i}}
+ \leq1.023H\leq\tfrac43 x .
+\]
+
+\medskip\noindent\emph{Single-site error.}
+For \(i\in A\) set \(r=H-p_i\).  The identity term falls short of
+\(\sqrt{1-p_i}\) by at least \((1-H)^{3/2}r/2\).  Indeed exactly
+one nonzero label outside \(i\) has probability at least
+\((1-H)r\), and \(1-\sqrt{1-t}\geq t/2\).
+For stabilizer labels of weight at least two on \(B\), the projection
+bound gives at most \(\sqrt H\,s_B/\sqrt2\).  For weight one on
+\(B\), full weight on \(A\) requires a nonzero label at \(i\) and
+at another site of \(A\), giving at most
+\(\sqrt{s_B p_i(s_A-p_i)}\).  Together these terms cost at most
+\[
+ (1/\sqrt2+1/2)\sqrt H\,r\leq(1-H)^{3/2}r/2
+\]
+since \(H<0.085\).  Hence \(1-x/2\leq\sqrt{1-p_i}\), or
+\(\delta(U_i,K_i)\leq\varepsilon\), as desired for every site.
+
+Finally, remove a minimizing scalar phase from each \(V_i\), take
+principal eigenangles in \((-\pi,\pi]\), and subtract their mean
+at that site to form \(h_i\).  Centering decreases the squared norm,
+and \(|\theta|\leq(\pi/2)|e^{i\theta}-1|\) throughout this interval.
+Thus \(\sum_i\lVert h_i\rVert_F^2\leq(\pi^2 q/4)
+\sum_i\delta(U_i,K_i)^2\), proving the logarithm bound.
+\end{proof}
+
+\subsection{The radius of the spectral chart}
+
+\begin{theorem}[Sharp spectral chart in large dimension]
+\label{thm:sharp-chart}
+For every stabilizer \(\AME(2m,q)\) state \(\psi\), \(m\geq2\),
+\(q=p^e\), the radius of Remark~\ref{rem:radius-sandwich} satisfies
+\[
+ R_{\mathrm{opt}}(\psi)\geq\min\{1/4,2/\sqrt q\},\qquad
+ R_{\mathrm{opt}}(\psi)=2/\sqrt q\quad(q\geq64).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:uniform-transport} with \(\phi=\psi\) below
+the stated minimum.  At each site the sum of squared chord lengths
+of the principal eigenangles used there is
+\(q\delta(U_i,K_i)^2\leq q\varepsilon^2<4\).
+Two principal angles \(\alpha,\beta\) differing by at least \(\pi\)
+would alone contribute
+\[
+ 4-4\cos((\alpha+\beta)/2)\cos((\alpha-\beta)/2)\geq4 ,
+\]
+since their mean lies in \([-\pi/2,\pi/2]\).  Centering preserves
+spread, proving the lower bound.
+
+For the converse take \(q\geq64\) and perturb one site by a diagonal
+unitary with \(q-2\) entries \(1\) and two entries
+\(e^{\pm i(\pi/2+\alpha)}\), \(0<\alpha<\pi/2\).  Its three circular
+gaps are all less than \(\pi\), so no rotation puts the spectrum in
+a closed semicircle.  Maximal mixing gives
+\(\varepsilon(U)^2=4(1+\sin\alpha)/q\).
+If a decomposition in Remark~\ref{rem:radius-sandwich} existed with
+exact symmetry \(g\), the triangle inequality would give
+\[
+ \left(\sum_i\delta(g_i,I)^2\right)^{1/2}
+ \leq\varepsilon(U)+q^{-1/2}
+       \left(\sum_i\lVert h_i\rVert_F^2\right)^{1/2}
+ \leq(1+\pi)\varepsilon(U).
+\]
+Here only the perturbed site contributes to the distance from \(U\)
+to the identity.  Every \(g_i\) is Clifford by exact rigidity.
+Each nonscalar factor has distance at least \(\sqrt{2-\sqrt2}\)
+from the identity by Lemma~\ref{lem:stabilizer-overlap-gap} applied
+to the normalized Choi states.  There cannot be just one such factor,
+since the state has full Schmidt rank at each site.  But
+\[
+ \lim_{\alpha\downarrow0}(1+\pi)\varepsilon(U)
+ \leq(1+\pi)/4<\sqrt{2(2-\sqrt2)} .
+\]
+Thus for all sufficiently small positive \(\alpha\) every factor
+would be scalar, contradicting the semicircle obstruction.  These
+defects approach \(2/\sqrt q\) from above.
+\end{proof}
