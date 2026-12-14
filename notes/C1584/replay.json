@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "k": 2,
+      "modulus": 32,
+      "n": 5,
+      "surviving_fan_words": [
+        1,
+        6,
+        30,
+        60
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        1,
+        5,
+        8,
+        10
+      ],
+      "k": 3,
+      "modulus": 64,
+      "n": 5,
+      "surviving_fan_words": [
+        0,
+        2,
+        16,
+        76,
+        168
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        0,
+        2,
+        5,
+        9,
+        10
+      ],
+      "k": 4,
+      "modulus": 128,
+      "n": 5,
+      "surviving_fan_words": [
+        0,
+        0,
+        6,
+        54,
+        216,
+        504
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        0,
+        0,
+        5,
+        6,
+        10
+      ],
+      "k": 5,
+      "modulus": 128,
+      "n": 5,
+      "surviving_fan_words": [
+        0,
+        0,
+        0,
+        24,
+        168,
+        456
+      ]
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        11,
+        15
+      ],
+      "k": 2,
+      "modulus": 32,
+      "n": 6,
+      "surviving_fan_words": [
+        1,
+        8,
+        52,
+        168
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        1,
+        7,
+        12,
+        15
+      ],
+      "k": 3,
+      "modulus": 64,
+      "n": 6,
+      "surviving_fan_words": [
+        0,
+        2,
+        22,
+        148,
+        552
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        0,
+        2,
+        8,
+        13,
+        15
+      ],
+      "k": 4,
+      "modulus": 128,
+      "n": 6,
+      "surviving_fan_words": [
+        0,
+        0,
+        6,
+        78,
+        504,
+        2040
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        0,
+        0,
+        5,
+        10,
+        14,
+        15
+      ],
+      "k": 5,
+      "modulus": 256,
+      "n": 6,
+      "surviving_fan_words": [
+        0,
+        0,
+        0,
+        24,
+        312,
+        2016,
+        8160
+      ]
+    },
+    {
+      "dimensions": [
+        0,
+        0,
+        0,
+        0,
+        9,
+        10,
+        15
+      ],
+      "k": 6,
+      "modulus": 256,
+      "n": 6,
+      "surviving_fan_words": [
+        0,
+        0,
+        0,
+        0,
+        120,
+        1320,
+        6600
+      ]
+    }
+  ],
+  "schema": 1
+}

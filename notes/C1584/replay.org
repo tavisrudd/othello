@@ -1,0 +1,102 @@
+#+title: Direct finite replay of the strand-deletion layers for five and six strands
+#+date: 2026-12-14
+
+* Results and scope
+:PROPERTIES:
+:ID: org:01a27604-a2cb-76ab-a8c5-5278c8c53d09
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The standard unreduced Burau matrices at (t=-1) give every predicted
+layer for (n=5,6) and every (2le kle n), including the first full
+layer. The modulus is twice the predicted least contained principal
+level.
+
+| n | k | modulus | dimensions in increasing depth |
+|---+---+---------+--------------------------------|
+| 5 | 2 |      32 | 1, 4, 7, 10                    |
+| 5 | 3 |      64 | 0, 1, 5, 8, 10                 |
+| 5 | 4 |     128 | 0, 0, 2, 5, 9, 10              |
+| 5 | 5 |     128 | 0, 0, 0, 5, 6, 10              |
+| 6 | 2 |      32 | 1, 5, 11, 15                   |
+| 6 | 3 |      64 | 0, 1, 7, 12, 15                |
+| 6 | 4 |     128 | 0, 0, 2, 8, 13, 15             |
+| 6 | 5 |     256 | 0, 0, 0, 5, 10, 14, 15         |
+| 6 | 6 |     256 | 0, 0, 0, 0, 9, 10, 15          |
+
+This is a private directed verification of [[file:layers.org][the layer predictions]].
+It uses the free fan description of the deletion kernels and the
+weight bound below. The finite calculations give neither a discrete
+containment at the tested moduli nor a result in arbitrary rank.
+
+* Exact finite subgroup computation
+:PROPERTIES:
+:ID: org:01a27604-a2cb-76ab-a8c5-52772b582c99
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+The adjacent half twist is identity except for its (2	imes 2) block
+(left(egin{smallmatrix}2&-1\1&0end{smallmatrix}ight)).
+The meridian for strands (1,j) is (sigma_1^2) conjugated by
+(sigma_{j-1}cdotssigma_2). The code uses their displayed integral
+inverses and checks the neighboring braid relations. The unreduced
+matrices retain the boundary direction. In odd rank the invariant
+covector with alternating signs has value one on the fixed all-ones
+vector, so its kernel is an integral direct summand and the discarded
+line would contribute no layer.
+
+The free group on the meridians describes the first-strand deletion
+kernel. Deleting any additional selected strand kills its corresponding
+free generator. For elements dying under these free projections, take
+their lowest lower-central-series weight (d). On its abelian quotient,
+project to the all-selected-letter part by multiplying the commuting
+operators (1-delta_i) where (delta_i) deletes letter (i). Each
+weight-(d) left-normed commutator containing every selected letter lies
+in the same deletion kernel as a word. Removing these lifts puts the
+element in weight (d+1) and preserves every deletion. The images of
+weight (M) vanish modulo (2^M), because the meridians are identity
+modulo 2. The finite generator list therefore stops at length (M-1).
+The program prunes a prefix if its image is trivial or there are too
+few remaining slots to hit all required letters. The certificate counts
+the surviving nontrivial listed words by weight.
+
+For a subgroup of the matrices congruent to identity modulo 2, order
+the bits of (g-I) by depth then matrix position. Keeping every
+preceding bit zero defines a nested filtration with factors of order at
+most two. Each commutator moves strictly deeper than both operands.
+Sifting cancels a pivot by multiplying on the right by a stored
+inverse, and any new pivot keeps its originating subgroup membership.
+Closing under each basis element's square and every pair's commutator
+suffices by descending induction through the pivots. In a tail that
+already forms a group, the preceding representative normalizes that
+tail: each commutator with a tail representative sifts entirely inside
+the tail. Its square also sifts in the tail. Thus adjoining it doubles
+the tail group. The product size is exactly two raised to the number
+of stored pivots, and the per-depth pivot counts are the dimensions.
+
+* Replay
+:PROPERTIES:
+:ID: org:01a27604-a2cb-76ab-a8c5-527687987aa3
+:ADDED: [2026-12-14 Mon 12:25]
+:END:
+
+From the repository root run
+
+#+begin_src sh
+python3 notes/C1584/replay.py --check
+sha256sum -c notes/C1584/replay.sha256
+#+end_src
+
+Regenerate with =python3 notes/C1584/replay.py > notes/C1584/replay.json=.
+The input ranks, moduli, half twists, and deleted strands are built
+into the deterministic script. This run used Python 3.13.18 and the
+standard library. Ergodis native and Evolve do not supply the required
+filtered matrix subgroup closure and free commutator evaluation, so the
+card-local checker uses exact integer arithmetic. Every case also runs
+with reversed fan order, independently choosing and closing a set of
+sift representatives. Both runs must give the same counts. The replay
+depends on the generator formula, the free-group collection argument,
+and the sift closure argument above.
+
+The checker is 6,216 bytes and the JSON certificate is 2,372 bytes.
+The adjacent manifest records their SHA-256 digests.
