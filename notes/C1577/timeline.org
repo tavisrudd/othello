@@ -1,0 +1,231 @@
+#+title: C1577 — ame_lu deposit chronology and later overlap screen
+#+date: 2026-12-14
+
+* Finding for the comparison guide
+
+Zero sources read at full text. I inspected passages from all 12 public
+versions of =ame_lu=, passages from 11 other preprints, and five other
+abstracts or metadata records individually. The tables below give the
+depth for each. This bounded screen found no later independent statement
+of either rigidity headline. The evidence does not establish priority or
+independence. No comparison guide is triggered by the retrieved statements.
+
+The nearest apparent collision is arXiv:2612.11944, Theorem II.1. Its
+conclusion has a different quantifier. For two LU-equivalent CSS codes on
+labelled qubits it supplies *some* Clifford conversion. In the July 29
+deposit, Theorem 1.1 constrains *each given* product conversion between
+additive stabilizer AME(2m,q) states, q any prime power, m ≥ 2, even with
+relabeling. Corollary 1.2 applies to the logical gate too.
+
+The proofs explain the difference. In §III the later paper turns pure
+CSS states into bipartite graphs, identifies equal cut ranks via Schmidt
+ranks, and uses pivots to construct a Clifford map. A purification and
+partial trace yield the codespace conclusion. That construction can
+replace the original map. In the July proof the actual factors conjugate
+each (m+1)-party marginal. The supported labels project bijectively onto
+the q² local Weyl labels. The diagonal tensor on at least three parties
+fixes the axes, so the conjugations themselves normalize the Weyl system.
+Theorem 1.3 then uses generation by the supported subgroups and a Pauli
+correction to turn compatible transition maps into an equivalence.
+This distinction is my comparison, with the two source rows below.
+The qubit precedent in arXiv:quant-ph/0411115 already constrains given
+factors under its minimal-support condition, as the July introduction
+explicitly acknowledges.
+
+* Public record by content
+
+The times below refer to public GitHub releases in UTC. Zenodo publication
+dates occasionally differ by a day. The concept DOI 10.5281/zenodo.21681856
+tracks the latest file and cannot by itself date a particular theorem.
+
+- July 29, v0.1.0. Thms 1.1 and 1.3 and Cor 1.2 already give the exact
+  statement, complete invariant and encoder consequence.
+- August 3, v0.2.0. Thm 5.28 already gives global cleaning-based rounding
+  for m ≥ 2. Thm 5.25 has the narrower m ≥ 3 hypothesis. The four-term
+  radius in (5.16) persists in the displayed headline through v0.8.0.
+- September 11, v0.8.0. §§4–5 carry finite recognition, marginal
+  certification, stochastic conversion and endomorphism results. In
+  v0.9.0 Thm 1.2 gives the two-term radius
+  min{1/(4√(2q)),1/(8π√n)}. Prop 4.6 and Appendix C now cover the
+  complementary marginal tests. In v0.10.0 Cor 4.5 gives deterministic
+  O(m³+log q) prime-field decision and expected-cost exact witnesses.
+- December 4, v0.11.0. Cor 6.11 uses average leakage to obtain worst-case
+  Clifford rounding on encoded inputs. The December 9 version retains it.
+  No private extension inherits these timestamps. The entries give
+  documented upper bounds on first public appearance, without relying
+  on local commit dates or claiming a full version diff.
+
+** Source register for ame_lu
+
+=Read depth= for the following metadata endpoints is =abstract/metadata only=.
+Zenodo GET https://zenodo.org/api/records/21681857/versions supplied all
+12 version IDs, dates, titles and descriptions. The concept and v1 checks
+used https://api.datacite.org/dois/10.5281/zenodo.21681856 and
+https://zenodo.org/records/21681857. GitHub GET
+https://api.github.com/repos/tavisrudd/ame-lu/releases and
+https://api.github.com/repos/tavisrudd/ame-lu/tags supplied release
+timestamps and commit IDs. I matched the public tag commits to the local
+=~/src/math-papers/ame-lu= mirror and read =ame-lu.pdf= at those tags via
+the shared litcache text extractions. The earlier cached v0.10.0 PDF
+compared equal byte for byte. Each DOI doubles as the PDF cache key.
+Hashes identify the tagged PDFs. I did not compare the Zenodo ZIP bytes.
+
+| Tag | GitHub UTC | Zenodo date | Commit | DOI / key | Read depth | Passages | PDF SHA-256 |
+|-----+------------+-------------+--------+-----------+------------+----------+-------------|
+| v0.1.0 | 2026-07-29T15:40:22Z | 2026-07-29 | 57725cc4c7 | 10.5281/zenodo.21681857 | partial | Thms 1.1, 1.3 and proofs, Cor 1.2, Lemma 3.1, Prop 3.2 | 8537b1a2abc74f1cafc90c68aa89081b6fcc4b511b3d9d83c874043b96d93b23 |
+| v0.2.0 | 2026-08-03T18:05:54Z | 2026-08-03 | a52d7ea7b0 | 10.5281/zenodo.21778604 | partial | abstract, Thms 5.25, 5.28 | bb18d768a1e5df7c0128d8b945e3af4b60e93c1aa6be642380821668fc42389c |
+| v0.3.0 | 2026-08-05T22:06:20Z | 2026-08-06 | 7fc60c548f | 10.5281/zenodo.21814700 | partial | abstract, Thm 1.2 | 02583bb7c4cf8ff7a8fd2681c7ca17a66a0ba373e0b955a140205d55816c7625 |
+| v0.4.0 | 2026-08-06T21:57:26Z | 2026-08-06 | 6a868fe0f1 | 10.5281/zenodo.21829848 | partial | abstract, Thm 1.2 | 45f707bd0119ce8cb9ae9aa5610252f731e5d27dc29bf653e9b9810d203d34d6 |
+| v0.5.0 | 2026-08-08T20:43:23Z | 2026-08-08 | d6ca9e564d | 10.5281/zenodo.21854865 | partial | abstract, Thm 1.2 | 239d97a02d617354c07fd3ee4675916329ea1fc86a9ec26afab08fd432a353aa |
+| v0.6.0 | 2026-08-12T22:29:55Z | 2026-08-13 | 67602af130 | 10.5281/zenodo.21910126 | partial | abstract, Thm 1.2 | ee2dd00773af2d1184e779b78b09d4cbdb71c6ebb03623fc81e5f577f67681a9 |
+| v0.7.0 | 2026-08-16T23:53:31Z | 2026-08-17 | fc8f8aa564 | 10.5281/zenodo.21971117 | partial | abstract, Thm 1.2 | d7654488e065014be4e76eb97db8b3ae35d09805f4123ef92097f8d6ad305b8a |
+| v0.8.0 | 2026-09-11T01:54:09Z | 2026-09-11 | f5eb6b2feb | 10.5281/zenodo.22699747 | partial | abstract, Thm 1.3, §§4–5 statement headings | bb25c09631f13fa1d0a3ad7155ad372b54e8ee8bf3410dafdecb1b78cad1f825 |
+| v0.9.0 | 2026-09-11T05:12:37Z | 2026-09-11 | ae3e7ba115 | 10.5281/zenodo.22701518 | partial | abstract, Thm 1.2, Props 4.6, C.1–2 opening lines | 6b61d2cdb5d47fd094d078f94192fc7cedfc8297fdebb55240c9b517ec6672d1 |
+| v0.10.0 | 2026-09-11T05:42:40Z | 2026-09-11 | fda31f67b9 | 10.5281/zenodo.22702205 | partial | abstract, Thm 1.2, Cor 4.5 opening | e7789e3b2c847e51edcf05f8e81ea924604f4b024a3a1cacfbb7a8af6369d55c |
+| v0.11.0 | 2026-12-04T02:38:58Z | 2026-12-04 | 1a0078791f | 10.5281/zenodo.24809915 | partial | abstract, Thm 1.2, Cor 6.11 opening | eb9e891f7449d8777129f52f634ec438944f1363b7a56edb17bdcdc98e4348e9 |
+| v0.11.1 | 2026-12-09T21:54:49Z | 2026-12-09 | 8fe061ea95 | 10.5281/zenodo.25025314 | partial | abstract, Thm 1.2, Cor 6.11 opening | 53ae2075b9ed1f683725e181574769ee48eaa0463fea7fbb23072a7c9c66f0cd |
+
+* Comparison sources
+
+Each row covers an arXiv preprint accessed through the shared PDF cache
+and its text extraction. Dates identify the versions read. The Atom
+=published= field dates the first submissions for arXiv:2609.11796,
+2610.00527 and 2610.27098 respectively to Sep 10, Sep 30 and Oct 19
+2026. I did not compare their v1 texts or infer journal wording from them.
+The last substantive column records the scope relevant to this check.
+
+| Cache key | Version and date | Read depth | Passages | Comparison | PDF SHA-256 |
+|-----------+------------------+------------+----------+------------+-------------|
+| arXiv:quant-ph/9704043 | v1 1997-04-24 | partial | Thm 13 and proof opening | Rains recovers Clifford automorphisms from binary distance-two code projections. | ad906a12c2a5ac65e6efa575d72b94b7dd65bcb7d435145284ea8eb26dad3a4c |
+| arXiv:quant-ph/0411115 | v2 2005-11-23 | partial | Thm 1 and proof opening | Van den Nest–Dehaene–De Moor require all three local Pauli axes in the minimal subgroup on each qubit. The proof fixes an arbitrary LU. | c0f8e192552369d5af9304ebf08995f59b6917e243a570f37ff1b29f3b4cb735 |
+| arXiv:2003.13639 | v2 2020-04-02 | partial | Cor 1 | Burchardt–Raissi identify SLOCC and LU orbits for critical states, including k-uniform states. | 7b38bd6a5bd8fb8299863e5ca3c7f64dfadd51a12f1b865edbbcbc3d4847a9e3 |
+| arXiv:2411.04096 | v1 2024-11-06 | partial | Thm 1 and Cor 1 | Ramadas–Lakshminarayan give an orthogonal-array condition yielding infinitely many LU classes. Their hypotheses allow nonstabilizer states. | a73e8c2c48c2d55f07b1e34bc75ba0d18c7115ec4e65d412605f52bf7430c647 |
+| arXiv:2601.19677 | v2 2026-05-06 | partial | Thms 3.5, 5.1, Cor 5.2 | Tan gives the even AME/code LU orbit bijection and the particular four-qutrit symmetry group. | 460f398f1fe63aa347f2457e44c0fe12d1164bdc33a25ee3f44ce3805d4f48e6 |
+| arXiv:2607.26214 | v1 2026-07-28 | partial | abstract and Thm 1.1 (i)–(ii) | Mahmoud constructs weight-preserving label bijections without monomial extension between LU-inequivalent codes. | c0b755ae689f03844ad850200aa0e12473b6b56bde1aca19a87b44d58f4cbc81 |
+| arXiv:2609.11796 | v2 2026-11-13 | partial | Thm 1 and §S7 graph-state and entropy passages | Hontarenko–Życzkowski construct stabilizer AME states for odd prime powers, 2 ≤ N ≤ 2q. The existence claim does not classify all their intertwiners. | fee72c52d409f9f4e6a7d6e1549f31095fdd5e1f7eb1a785ff170b2d5f2f3063 |
+| arXiv:2610.00527 | v2 2026-10-04 | partial | abstract and Thm 1.1 | Zhang decides labelled graph-state LU equivalence and constructs single-qubit witnesses. | 1b43e93f1f5acf455e68ae63225db80a47b62ebef6c0db03e4ffd85af14d714e |
+| arXiv:2610.27098 | v2 2026-10-21 | abstract/metadata only | abstract | The replica-group computation concerns multi-invariants of particular graph states. | d95a4f78b6b8d828cb1b910f980204dd53f612d5b4cda5f8614b95387c6e7ee6 |
+| arXiv:2610.28737 | v1 2026-10-20 | partial | abstract and Thm 1 | Wang–Krastanov recognize a CSS representative by local Clifford conversion of binary stabilizer data. | 132b9c767d8e6c49d63d45e79a5e2818a962d7512881ec7dbd15ef07a3a5d4d9 |
+| arXiv:2611.29430 | v1 2026-11-22 | partial | abstract and Thms 1–2 | Zhan–Ye–Deng obstruct full logical Clifford action by restricted Clifford gadgets when k ≥ 2. The one-input encoder has k = 1. | ce6ed6243a064dde717d717ef1d57263eb80575d9d2ba4873b2811a7cb041ce5 |
+| arXiv:2612.11944 | v1 2026-12-07 | partial | abstract, Thms II.1–2, proof of II.1 in §III | Wang proves LC existence between LU-equivalent CSS codes and gives a general qubit LU recognition algorithm. | babb2c71caf9be856204ffef5b07597691f8376b491f58d54f56e00eeb32ac54 |
+
+The next four comparisons rely on OpenAlex titles and reconstructed
+abstracts for the indicated DOI records, accessed 2026-12-14. The
+database date is a lead. It does not establish the first posting date.
+No PDF from these four records was used.
+
+| OpenAlex ID | DOI | Database date | Read depth | Scope visible in abstract |
+|-------------+-----+---------------+------------+---------------------------|
+| W7203440638 | 10.1088/1367-2630/ae99fa | 2026-08-01 | abstract/metadata only | Constructions of LU-equivalent orthogonal arrays |
+| W7213675621 | 10.48550/arXiv.2609.19811 | 2026-09-17 | abstract/metadata only | Fourier partners of linear arrays and dual codes |
+| W7225778155 | 10.3390/e28111245 | 2026-11-11 | abstract/metadata only | Difference-matrix families and a conditional converse |
+| W7247685636 | 10.5281/zenodo.24914837 | 2026-12-07 | abstract/metadata only | Four-copy spectral separation for a four-party family |
+
+These abstracts concern particular constructions or discriminants. They
+do not advertise an all-additive factorwise theorem or quantitative
+rounding. A hidden theorem remains possible in the unread sections.
+
+* Search and stop rule, 2026-12-14
+
+** Search sets
+
+The following are the literal =search_query= values at
+https://export.arxiv.org/api/query, prefixed by retrieved record counts.
+Used max_results 100 for the first, 200 otherwise, and start 200 for the
+second page of the 326-hit set. That page used the API-normalized query
+printed separately. Totals refer to records before deduplication.
+
+#+begin_example
+17 all:"absolutely maximally entangled" AND submittedDate:[202607290000 TO 202612142359]
+21 (all:"LU-LC" OR all:"LU LC" OR (all:"local unitary" AND (all:"stabilizer" OR all:"graph state" OR all:"perfect tensor"))) AND submittedDate:[202607290000 TO 202612142359]
+326 ((all:"transversal" OR all:"automorphism") AND (all:"quantum MDS" OR all:"QMDS" OR all:"Reed Solomon" OR all:"Clifford" OR all:"stabilizer")) AND submittedDate:[202607290000 TO 202612142359]
+page 2 ( (all:"transversal" OR all:"automorphism") AND (all:"quantum MDS" OR all:"QMDS" OR all:"Reed Solomon" OR all:"Clifford" OR all:"stabilizer") ) AND submittedDate:[202607290000 TO 202612142359]
+30 ((all:"verification" OR all:"marginal" OR all:"symmetry" OR all:"equivalence") AND (all:"stabilizer states" OR all:"perfect tensors" OR all:"AME states" OR all:"quantum MDS")) AND submittedDate:[202607290000 TO 202612142359]
+28 ((all:"local Clifford" OR all:"local unitary" OR all:"SLOCC" OR all:"symmetries") AND (all:"absolutely maximally entangled" OR all:"quantum MDS" OR all:"minimal support condition"))
+15 ((all:"local Clifford" OR all:"LU-LC" OR all:"local unitary equivalence") AND (all:"qudit" OR all:"nonbinary" OR all:"prime power"))
+81 ((all:"equivalence" OR all:"symmetries" OR all:"rigidity" OR all:"transversal") AND (all:"qudit" OR all:"nonbinary" OR all:"graph states" OR all:"stabilizer codes")) AND submittedDate:[202607290000 TO 202612142359]
+#+end_example
+
+OpenAlex GET https://api.openalex.org/works, all returned pages,
+=per_page=100=, =filter=from_publication_date:2026-07-29,to_publication_date:2026-12-14=,
+=select=id,title,doi,publication_date,abstract_inverted_index=.
+Counts and =search= strings follow.
+
+#+begin_example
+133 "absolutely maximally entangled"
+287 "local unitary" AND stabilizer AND (Clifford OR "graph state")
+8 "quantum MDS" AND transversal
+#+end_example
+
+zbMATH GET https://api.zbmath.org/v1/document/_search, page 0,
+results_per_page 100. The =search_string= values ="absolutely maximally
+entangled"= and ="local Clifford"= returned 38 and 32 records. Earlier
+requests with =py:2026 & = prepended and no explicit page returned HTTP
+404. I excluded those failures and used the unrestricted sets above.
+
+** Screen and follow-up
+
+Within-service deduplication by returned ID, retaining arXiv version.
+Python =re.search= with =re.I= on title plus abstract (zbMATH title plus
+keywords), retaining (A and B) or (C and D). The second screen used
+case-insensitive ripgrep E on ID plus title. Exact patterns follow.
+
+#+begin_example
+A absolutely maximally entangled|\bame\b|perfect tensor|\bqmds|quantum mds|quantum maximum.distance.separable
+B clifford|rigidity|transversal|verification|local.unitar|marginal|symmetr|equivalen|stabilizer
+C local.unitar|local.clifford|lu.lc|transversal.*clifford|minimal.support
+D graph state|stabili[sz]er|clifford|equivalen
+E rigidity|equivalence|local.clifford|local.unitary|LU.LC|transversal.{0,28}clifford|quantum mds|qudit stabilizer|multi.invariant
+#+end_example
+
+| Service | Distinct IDs | Missing abstract or keywords | First pass | Title pass |
+|---------+--------------+------------------------------+------------+------------|
+| arXiv | 465 | 0 | 122 | 27 |
+| OpenAlex | 400 | 5 | 98 | 11 |
+| zbMATH | 69 | 28 | 11 | 7 |
+
+I inspected the 45 resulting titles, added selected other leads from the
+AME and LU results and the declared predecessors, and promoted the closest
+scope comparisons above. The discriminator was a candidate constraining
+the actual local factors of arbitrary additive stabilizer AME conversions,
+the transition invariant, or a quantitative near-symmetry theorem. I
+also checked likely false positives involving qubit recognition, selected
+orthogonal arrays and encoder restrictions. The search stopped at the
+listed records and passages. It does not independently close the entire
+marginal, verification or leakage literature.
+
+Supplementary web discovery used returned titles to look for LU/LC
+constraints, AME constructions and transversal obstructions. Numbers are
+displayed entries, including duplicates. The first exploratory string
+was a deposit lookup with six results, of which only the leading snippet
+was used for orientation. The direct metadata above supersedes it.
+
+#+begin_example
+6 "Rudd" "stabilizer AME" "local-unitary" Zenodo 21681857
+18 "stabilizer AME" "Clifford" "local" equivalence after:2026-07-29
+18 "absolutely maximally entangled" "local Clifford" 2026 stabilizer LU-LC
+18 "LU-LC" stabilizer qudit prime dimensions after:2026-07-29
+29 "transversal gates" quantum MDS "Clifford" after:2026-07-29
+#+end_example
+
+MathSciNet NOT COVERED (institutional authentication). Google Scholar
+NOT COVERED (automated-access restrictions). No forward citation
+enumeration underlies this search. Index lag, records with missing fields,
+unread proofs, language and terminology variation, and old submissions
+revised after the cutoff can all conceal relevant work. A publication
+date or absence of a citation cannot establish independence.
+
+* Ledger and public surfaces
+
+The owning rows in =papers/ame_lu/claim-proof-novelty-ledger.md= are
+“Stabilizer-AME support counting and complete Weyl-basis rigidity”,
+“Classification by minimum-support transition maps”, “Encoder factorwise
+Clifford rigidity” and “Cleaning-based global rounding”. For the later
+dates see the marginal, stochastic, endomorphism and average-leakage
+rows, the C1137 verification section and C1139 recognition row. This
+check leaves their qualified scope intact. No novelty verdict change.
+
+- Manuscript, ledger, theorem map, README and tagged releases unchanged.
+- No separate snapshot or public summary file named as such under
+  =papers/ame_lu=. Portfolio and standalone public summaries unchanged.
+- No public comparison or attribution claim follows from this screen.
