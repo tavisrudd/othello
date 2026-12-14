@@ -15,17 +15,17 @@
 \maketitle
 \begin{abstract}
 A purchase supplies a subspace of a finite vector space. We prove
-that a cheapest spanning family surviving any $k$ vulnerable purchase
+that a cheapest spanning family surviving up to $k$ vulnerable purchase
 failures can be found deterministically in
 $m\,2^{O(kr\log(r+1))}$ operations for $m$ purchases in rank $r$,
 at fixed field size and bounded vulnerable dimension, after input
 reduction. Safe purchases may have arbitrary dimension.
-One polynomial evaluation encodes the relations needed to replace
-every permitted set of losses. At most $r$ column coefficients
+A single polynomial evaluation per certificate encodes relations
+for all permitted losses. At most $r$ column coefficients
 need to be stored individually.
 \end{abstract}
 
-\section{Choosing what may fail}
+\section{Choosing a resilient family}
 
 Suppose two purchases supply the same nonzero vector. Each can
 replace the other, yet losing both leaves nothing. With several
@@ -57,11 +57,12 @@ We count operations on base-field entries and indices into the
 working tables. We assume a standard finite-field representation
 with arithmetic polynomial in $\log q$. Reading raw generators,
 reducing each list to a basis, and the bit cost of price arithmetic
-are separate. Zero purchases can be discarded. In rank zero the
+are separate. Purchases supplying the zero subspace can be discarded. In rank zero the
 empty selection suffices. With no purchases and positive rank the
 instance is infeasible.
 
-The algorithm guesses one element $x$ of an extension field.
+The algorithm tries every element $x$ of an extension field.
+One value will suffice for an optimal witness whenever one exists.
 Each vulnerable column has a position $j$ among the selected
 vulnerable columns. Its coefficient is normally $x^j$.
 At most $r$ positions carry exceptions. The reason is that once
@@ -98,7 +99,7 @@ for the separate test of ordinary spanning.
 
 First limit the number of purchases to
 $N=(k+1)r$. We use the successive spanning sets argument
-of~\cite{kundu} at the level of whole purchases. From a
+of~\cite[Proposition~3]{bentert} and~\cite[Lemma~1]{kundu} at the level of whole purchases. From a
 resilient family take at most $r$ purchases spanning its sum,
 by taking the owners of basis columns. Remove this batch and
 repeat on the remainder until exhausted or until $k+1$ batches
@@ -288,7 +289,8 @@ $2^{O(kr(\log(r+1)+b\log q))}$ per input purchase.
 For fixed $q$ and $b$, the failure budget enters linearly in
 the exponent. The list of vulnerable dimensions grows with
 the budget, but the number of individually stored coefficients
-is bounded by the ambient rank alone.
+is bounded by the ambient rank alone. When the field varies, the bound includes
+a factor $q^{O(krb)}$.
 
 \input{disclosure}
 \input{references}
