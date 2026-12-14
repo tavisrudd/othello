@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1592
 :LANE:     ame-lu
-:TODO_STATE: NEXT
+:TODO_STATE: STARTED
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
 :CREATED_BY: gpt-6.3-astra-high
@@ -17,6 +17,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state STARTED → NEXT [2026-12-14 Mon 14:05]
   Note: Supplied proof passes directed checks. Stronger transfer theorem needs a focused literature audit before charter.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state NEXT → STARTED [2026-12-14 Mon 14:08]
+  Note: Tavis asked to proceed in priority order. Audit the general theorem, record attribution and test the closest precedents.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -56,10 +60,15 @@ Private analysis under =notes/C1592/= only. Distinguish proof verification, exam
 
 Check separated checks, dressed logical factorization, coherent propagation, continuity and the endpoint gap. Identify unnecessary assumptions and implications for scope.
 
-* NEXT Compare the Pauli barrier transfer theorem against prior work
+* STARTED Compare the Pauli barrier transfer theorem against prior work
 :PROPERTIES:
 :ID: org:01a27660-35da-7392-a75a-a22373e1c23f
 :ADDED: [2026-12-14 Mon 14:05]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "NEXT" [2026-12-14 Mon 14:08] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:decision.org][the decision and review record]], [[file:transfer.org][the general theorem]] and [[file:sources.org][the applicability check]].
 Keep the [[file:proof.org][submitted argument]] and [[file:barrier.org][linear barrier alternative]] as supporting proof records.
