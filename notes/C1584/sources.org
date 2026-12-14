@@ -1,0 +1,90 @@
+#+title: Proof citations for strand-deletion-images, 14 December 2026
+
+One of five mathematical sources checked at full text in this pass.
+These are pinpoint checks for the approved [[file:decision.org][paper]]. For the comparison
+ledger see [[file:../C1578/audit.org][B1–B6]], [[file:../C1578/extraction.org][extraction]] and [[file:verification.org][follow-up]]. No new priority search.
+All five PDF hashes were recomputed in the shared litcache. Read via
+Poppler text except for the printed pages specified below.
+
+* Brendle and Margalit
+:PROPERTIES:
+:ID: org:01a27632-08be-757b-99c8-ed7be427959a
+:ADDED: [2026-12-14 Mon 13:15]
+:END:
+
+- BM, The level four braid group. Read depth =partial=. Corrected
+  [[https://arxiv.org/abs/1410.7416v3][v3]], 21 April 2021, cache key =arXiv:1410.7416= (version on first
+  page), SHA-256
+  =dba0aea4b7b0c34eebe9c80adef2659c53b997acca2db05f6a16c041b66a5f3f=.
+  §2.1 pp. 3–5, defining block and target at Figure 2, and opening of
+  §2.2. The odd case discards a fixed summand. In even degree the
+  target fixes a vector on the full lattice. Theorem 3.3 p. 8 gives
+  surjectivity onto level two in these targets for \(g\ge2\). The
+  paragraph just before the proof of Proposition 4.1, §4 p. 12,
+  gives the split Birman exact sequence for pure braids.
+  §5 p. 13, definition and Theorem 5.1, applies to one deletion
+  for \(g\ge2\). In both parities the rank modulo four is \(n-1\).
+  Theorem 5.2 p. 14 states integral generation for \(g,m\ge2\),
+  with primitive vectors perpendicular to the fixed vector in (2).
+  The separate paragraph on p. 16 treats genus one at level four
+  and identifies the three-strand one-deletion image with a subgroup
+  of index two in \(\mathrm{SL}_2(\mathbf Z)[2]\).
+- BMcorr. Read depth =full text=, pp. 1–2 including bibliography,
+  [[https://margalit.droppages.net/papers/bncong_corrigendum.pdf][author corrigendum]], cache =10.1515/crelle-2023-0093=, SHA-256
+  =ca5ca1bd65e1ede8f86ae843291639cf71a0644102ab6ebe0ac8c4912a20e185=.
+  The original proof gave level four in the intersection of the
+  images. The authors pose the containment question for multiple
+  deletions and prove infinite index for the three-strand Brunnian
+  image. Page 2 gives the images modulo four for two and for more
+  deletions. For one deletion in even degree use revised BM Theorem
+  5.1(2), which gives \(2g+1\), despite \(2g\) in this summary.
+
+* Other proof inputs
+:PROPERTIES:
+:ID: org:01a27632-08be-757b-99c8-ed7ae4017f83
+:ADDED: [2026-12-14 Mon 13:15]
+:END:
+
+- Lupini, The level-four containment question for strand-deletion
+  subgroups. Read depth =partial=. Deposit dated 12 December 2026,
+  cache =10.5281/zenodo.25124246=, SHA-256
+  =7f043f4fc2e74dfb28ed55a7db211ca0af7f715628707c9b6899cf0e422a2b2e=.
+  Abstract, Theorem 1.1 and following discussion p. 3. For \(n\ge5\)
+  and \(2\le k\le n\) the fourth power of the second generator
+  witnesses failure of containment, and the intersection has
+  finite index in level four. The sharp outer exponent \(k-1\) is
+  stated for \(k\ge3\). Section 2 p. 4 gives unreduced matrices,
+  the odd splitting, the free meridian basis, filling and the normal
+  closure argument. Section 3 pp. 4–5 through the leading matrix
+  for a meridian gives the support argument by Magnus expansion and
+  the iterated commutator words.
+- M65, Mennicke, Zur Theorie der Siegelschen Modulgruppe. Read depth
+  =partial=. Göttingen published scan, cache =10.1007/bf01360285=,
+  SHA-256 =1292e69c186ff859af280a6992d2b58a235374eecff003a46d95c365a8c01d59=.
+  Printed pp. 116, 128–129 checked on rendered images. With the
+  alternating form (2.1) the matrix \(I+m e_{12}\) is a transvection
+  power up to inversion. The Satz in §10 p. 128 identifies its normal
+  closure in the full symplectic group with the principal subgroup
+  for genus greater than one. Transitivity on primitive vectors
+  gives BM Theorem 5.2(1). For (2) see the [[file:../C1578/parabolic.org][integral reduction]].
+- CF, Cohen, Falk and Randell, Pure braid groups are not residually
+  free. Read depth =partial=. Preprint v1 of 23 June 2011,
+  cache =arXiv:1106.4602=, SHA-256
+  =be9ab3e1f3c53a1476ba812c99f54dde0c3bc234a02e2e8a7b5a6133021d642f=.
+  Section 3 (3.2) p. 3 and the end of Remark 3.1 p. 4 identify the
+  four-point epimorphism to the free pair and the fold of the two
+  outer generators. Credit this map before computing deletion images.
+
+* Publication metadata
+:PROPERTIES:
+:ID: org:01a27632-08be-757b-99c8-ed79ac52710d
+:ADDED: [2026-12-14 Mon 13:15]
+:END:
+
+Read depth =abstract/metadata only= for journal records via Crossref
+GET =https://api.crossref.org/works/= followed by =10.1515/crelle-2015-0032=,
+=10.1515/crelle-2023-0093= or =10.1007/BF01360285=. The correction
+record gives the title “Erratum to The level four braid group” and
+online publication 2 January 2024. BM journal volume, year and pages
+follow BMcorr reference [2]. The manuscript uses the revised preprint
+for theorem numbers.
