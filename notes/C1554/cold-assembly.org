@@ -1,6 +1,9 @@
 #+title: Independent CLI review of the assembled implication · sym5-fano-selmer
 #+date: 2026-12-13
 
+[[file:astra-cold-assembly.md][Verbatim referee report]] · Major revision. CLI exited successfully.
+SHA-256 7d92f86281ffb345e28d49a29df5b18ef2138687ebd78f7ec4c4077eaedc5118.
+
 Target [[file:assembly.org][the direct argument]] at 2a323a667261ee2ba2f240ebf075e82790d4f6b6.
 Fresh codex exec, gpt-6.3-astra at xhigh, ephemeral, read-only,
 no user config or previous session, web search disabled. The
@@ -22,6 +25,59 @@ ledgers were withheld. The packet uses its own line numbers.
 | 91–157 | 112–178 |
 | 158–216 | 183–241 |
 | 217–256 | 246–285 |
+
+* Disposition and verification order
+:PROPERTIES:
+:ID: org:01a272ca-6002-7666-b9ba-637ed392328c
+:ADDED: [2026-12-13 Sun 21:23]
+:END:
+
+The following is the coordinator's triage. The source objections
+are the reviewer's findings. Keep the reviewed revision fixed.
+C1554 owns all seven checks. Each remains open until replayed.
+Astra found the split type, packet reduction, adjoint isolation
+and exponent argument persuasive. The report withholds acceptance
+even at the conditional level. No counterexample to the proposed
+vanishing implication was furnished.
+
+1. Report §6.2. Establish that the local Fourier–Jacobi map
+   factors through the small theta lift at each inert input.
+   Check Li–Liu 3.6(3) against the actual small and big lift
+   conventions. Preserve the duals and both splitting characters.
+2. §6.1. Check the two lifts in Peng A.1.3 separately. Derive
+   the avoidance eigenvalues with the arithmetic lift fixing
+   the ramified extension and repeat the joint-image test.
+3. §6.4. Reconcile the incidence products by point counts and
+   Satake expansion. Verify the raising relation after replacing
+   the printed middle factor q+3 by q³+1 wherever appropriate.
+4. §6.6. Produce the fixed odd tower by global similarity with
+   level, Hecke, Galois and integral lattice compatibility before
+   fixing the denominator h₁.
+5. §6.3. Prove genericity for the two definite outputs before
+   applying the degree-one comparison. Check temperedness and
+   the normalization of the six-block before the splitting twist.
+6. §6.5. Write the compatible filtered morphisms and supported
+   cycle square at finite coefficient level, then justify limits.
+   Require the actual boundary evaluation on the diagonal.
+7. §6.7 and §7. Separate stated imports from checked results.
+   The packet lacked several source texts including Yang–Zhu
+   and Tong Liu. Verify the Newton–Thorne reference, coefficient
+   category, twists, special levels and quantifier order.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a272ca-6002-7666-b9ba-637d371101b3
+:ADDED: [2026-12-13 Sun 21:23]
+:END:
+
+The largest potential simplification is that global similarity
+in odd rank could provide a single integral reference tower.
+The unresolved point is transport of the fixed Hecke action at
+the selected levels, beyond isomorphism of abstract groups.
+The two apparent source errors have proposed local repairs.
+Neither proposed repair has yet been incorporated. No verdict
+on the original release or the second fibre follows from this
+limited review.
 
 * Exact prompt
 :PROPERTIES:
