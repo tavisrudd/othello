@@ -54,3 +54,13 @@ The [[file:distance-review.org][closed-word consequence]] and [[file:../C1593/ri
 :ADDED: [2026-12-14 Mon 14:42]
 :END:
 Source 67731495147a841e3151fb57b47100c768ef3a66. The guarded materialization and verification agree on 15 files and content SHA-256 =42b2933ad7972c430faceb051f64ae56930161a7049645a6399a22be09ddca20=. All 12 source payloads compared byte for byte. Standalone =~/src/math-papers/transversal-survival=, commit =bb7a2faab12678855d2d84bfc3b80e6b6822c8af= on main, lightweight tag =v0.1.0= at that commit, SSH-form origin configured locally. Clean-tree =make check= and exporter verification passed after commit, PDF identical and tree clean. Summary =~/src/math-papers/math-papers-summary= at =e3a51e7fda708e40c1328a54232d847288b091c8= with matching README, abstracts and guide index. After Tavis publishes, retrieve concept and initial DOIs by repository name and refresh the paper and summary.
+
+* First deposit metadata · 14 December 2026
+:PROPERTIES:
+:ID: org:01a2768d-ae40-72cc-9e92-5049093be75a
+:ADDED: [2026-12-14 Mon 14:55]
+:END:
+Tavis confirmed publication and requested badges. Authority 8041038a8. GitHub release v0.1.0 points to bb7a2fa. Zenodo record [[https://zenodo.org/records/25213165][25213165]] reports done, issued 2026-12-14, concept DOI 10.5281/zenodo.25213164. Its versions endpoint with size 25 returned exactly one item, v0.1.0, DOI 10.5281/zenodo.25213165. DataCite version registration links to that concept and the exact GitHub release. At preparation time the version resolved and the concept was still returning 404. Use the concept link from the authoritative record.
+Only README deposit references and the two portfolio references changed. Scope and manuscript review carry over. Both disclosures unchanged, summary check and abstract checks passed, no PDF change. Keep the original tag and use v0.1.1 for the metadata update.
+
+Local sync: =e3475f41eed4241208a2af6c56267280c23ccd7f= tagged v0.1.1, original tag unchanged. Guarded plan, audit, sync, verify passed. Only README and exporter provenance changed. Content SHA-256 =ca7bf91cdbee412f1ae74597ea61f1c3a9afc36976304fd713563fa6a0979a7f=. Standalone clean build and PDF comparison passed. Summary =bc19e40c845458bc90d3d7037ef7f2682a46f1e6= agrees byte for byte and catalogue check passed. Version DOI redirected to Zenodo. Concept resolver still returned 404 at handoff. No new release or push by the agent.
