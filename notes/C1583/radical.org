@@ -353,10 +353,21 @@ the first two arc vectors span the kernel of the alternating sum on
 three coordinates. The moving group is free on X,Y with images x,y
 generating the free section in the linear level-two group. Deleting
 the second point gives the normal closure of x in that section,
-and deleting either of the two remaining points gives its derived
-subgroup, by the two-letter exponent sums. Thus k=1 has index two
+and requiring vanishing under each of the two remaining single
+deletions gives its derived subgroup, by the two-letter exponent
+sums. Thus k=1 has index two
 and both other images have infinite index. This recovers the old
 three-strand obstruction without a claim of novelty.
+
+For n=3 and n=4 the least principal level for k=1 is four.
+Indeed in the basis \(u,v\) each of x,y is a shear by ±2.
+Products in the free section therefore have diagonal entries one
+modulo four, whereas the opposite sign gives three. A level-four
+matrix belongs to the positive section on W and, when n=4, its
+coordinates h,t are multiples of four by evaluation on f. These
+are exactly the restrictions needed above. The proper indices
+exclude level two, and an odd power of the first transvection
+excludes each odd level.
 
 * Review disposition and mystery ledger
 :PROPERTIES:
@@ -372,5 +383,6 @@ multipliers 128, 512 and 2048 are indices in the preimages of the
 projective rows. In the full level-two group each of these subgroups
 has infinite index. The four-deletion horizontal constraint records
 the degree-three word even when its two-dimensional matrix has lost
-the corresponding leading term. The only remaining gates here are
-broader comparison and a cold proof check.
+the corresponding leading term. The [[file:../C1584/cold-referee.org][independent referee]]
+accepted the radical computation and suggested the endpoint argument
+above. Broader comparison remains a release check.

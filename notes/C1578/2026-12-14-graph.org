@@ -9,8 +9,8 @@
 
 Private derivation for [[file:index.org][C1578]]. Credit Lupini Theorem 1.1 for the
 level-four obstruction and finite index. See [[file:../C1584/layers.org][C1584]] for the reverse
-inclusion and exact indices for every deletion count. Source pins and claim ledger in
-[[file:audit.org][the audit]]. Sol checked the obstruction and contributed the level
+inclusion and exact indices for every deletion count. The [[file:audit.org][audit]]
+records sources and claims. Sol checked the obstruction and contributed the level
 sixteen calculation for one edge and the positive commutator bound.
 A separate directed check passed the graph proof conditional on the cited
 inputs. External review remains open. All groups below are discrete.
@@ -38,9 +38,9 @@ Theorems 3.3 and 5.2, independently of Theorem 5.1.
   since every nonzero class has a primitive lift. Write \(D=r(r+1)/2\),
   \(r=n-1\), for its dimension.
 
-For a nonempty simple graph A on these n vertices let N be the image
+For a simple graph A on these n vertices with \(b\ge1\) edges let N be the image
 of the normal closure in the pure braid group of the indicated pair
-meridians. Put b=number of edges, W=span of their vectors, t=dim W
+meridians. Put W=span of their vectors, t=dim W
 (so t=n minus the number of components, counting isolated vertices).
 Put \(\epsilon=1\) if A is bipartite and 0 otherwise.
 
@@ -198,7 +198,7 @@ remaining points in disjoint discs). Its base is aspherical by induction
 from the punctured-disc fibres. Hence \(P_i\) is the free group on
 meridians of the other points. Its image is the star case, since the
 kernel is normal. This recovers both parts of the corrected Theorem 5.1
-for k=1, with quotient rank n−1.
+for k=1, with \(N/\Gamma_n[4]\) of binary rank n−1.
 
 On \(P_1\) deletion of 2 fills the puncture 2. Its kernel is normally
 generated there by the meridian 12. The intersection is normal in

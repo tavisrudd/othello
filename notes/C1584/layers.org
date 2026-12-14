@@ -14,7 +14,13 @@ His theorem gives the first nonzero level and finite index.
 We calculate each layer through the first *contained* principal
 subgroup. All containments are for discrete integral images.
 
-Use the notation of [[file:../C1578/2026-12-14-graph.org][the graph proof]]. Let n≥5, \(2\le k\le n\),
+Use the notation of [[file:../C1578/2026-12-14-graph.org][the graph proof]]. For the map \(d_i\) forgetting
+strand i set
+\[
+ K_{n,k}=\bigcap_{i=1}^k\ker(d_i:PB_n\longrightarrow PB_{n-1}).
+\]
+Each single deletion must separately give the trivial braid.
+Let n≥5, \(2\le k\le n\),
 \(s=k-1,\ r=n-1,\ D=\binom{r+1}2\), and \(N=\rho(K_{n,k})\).
 Write \(G_j=\Gamma_n[2^j]\). For the deletion of any k specified
 strands, conjugate to the first k. Take the first as the moving point.
