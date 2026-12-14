@@ -1,4 +1,4 @@
-#+title: Moving the detecting line costs at most one coefficient prime
+#+title: The auxiliary wild type preserves the full detecting lattice
 #+date: 2026-12-13
 
 Private compression of =sym5-fano-selmer= at =f0bf76a63=,
@@ -6,7 +6,10 @@ Private compression of =sym5-fano-selmer= at =f0bf76a63=,
 The [[file:../C1555/minimal-bypass.org][family transfer]] prompted the question. Its directed reader
 suggested retaining only the residual odd system. Here is an
 integral version with an explicit loss. This is a proposed
-replacement, separate from the preserved review copy.
+replacement, separate from the preserved review copy. With
+the existing wild inertia test there is *no loss* in any of
+the three applications. The one-power bound applies even
+without such a test.
 
 * Keep the even precision and only the odd residue
 :PROPERTIES:
@@ -19,7 +22,8 @@ residual elliptic image over the biquadratic F contains
 $\mathrm{SL}_2(\mathbf F_\ell)$, $\ell\ge17$. Let z be a
 rational cocycle with coefficients T whose residual class is
 nonzero. More generally divide out its largest possible
-$\ell$-power first. In the application rational means defined
+$\ell$-power in cohomology first, and choose a representative
+of the primitive class. In the application rational means defined
 over $\mathbf Q$. Restriction to F is injective on residual
 cohomology by corestriction.
 
@@ -38,8 +42,9 @@ image is compact, hence a closed $\mathbf Z_\ell$-submodule.
 Nakayama gives the assertion. The same reasoning with rational
 coefficients would give a full lattice with no index estimate.
 
-Intersect K with the kernel of the residual rank-seven odd
-action and call the result H. Then
+Intersect K with the kernels of the residual rank-seven odd
+action and its conjugate under the other coset over $F^+$.
+Call the result H. Then
 \[
                          \ell T\subseteq z(H)\subseteq T.
 \]
@@ -53,6 +58,64 @@ also retained, the multiplier on K is trivial by the elliptic
 determinant. The quadratic quotient is already trivial on K.
 Direct products of residual matrices of ranks at most $\ell$
 cost the same single factor.
+
+* The wild test removes even this loss
+:PROPERTIES:
+:ID: org:01a27358-b05f-72cf-a42d-9b4fe5004c2e
+:ADDED: [2026-12-13 Sun 23:58]
+:END:
+
+Write $\rho$ for the product of these two residual actions.
+Suppose at one auxiliary place over $q>7$, $q\ne\ell$, E
+has good reduction and wild inertia has seven distinct
+character lines in each odd factor over the algebraic closure.
+Then
+\[
+                            z(H)=T .
+\]
+
+Indeed put $K_0=\ker(z\bmod\ell|_K)$, $N=\rho(K)$ and
+$N_0=\rho(K_0)$. Then $N_0$ is normal in N and $N/N_0$
+is a quotient of the additive group $T/\ell$. Wild inertia
+lies in K by good reduction. It even lies in $K_0$ since a
+pro-q group has no nontrivial continuous homomorphism to
+$T/\ell$. Take a Sylow q-subgroup S of $N_0$ containing
+its image.
+
+Each projection of S acts through a diagonal group in a
+basis of the seven wild lines. In fact a finite q-group in
+characteristic different from q acts semisimply and its
+irreducible dimensions are powers of q. For the dimension
+bound alone, restrict an irreducible constituent of dimension
+less than q to an index-q normal subgroup. By induction the
+weights there are linear, and the cyclic quotient cannot
+permute fewer than q weights nontrivially. There is just one
+weight by irreducibility, so the subgroup acts by scalars
+and one more generator diagonalizes the whole action.
+The seven distinct wild weights force the resulting lines
+to be exactly the specified ones.
+
+The normalizer of S in N therefore permutes seven lines
+in each factor. Its kernel in the product of permutation
+groups is diagonal, of order prime to $\ell$, as are the
+permutation groups because $\ell>7$. But $N=N_0 N_N(S)$
+by conjugacy of Sylow subgroups in $N_0$. Thus the normalizer
+surjects onto the $\ell$-group $N/N_0$, forcing $N=N_0$.
+Equivalently $K=K_0H$, giving $z(H)\bmod\ell=T/\ell$
+and the asserted equality by closedness and Nakayama.
+
+At the inert auxiliary place choose the coset representative
+inside the decomposition group. It preserves wild inertia,
+so the conjugate test is automatic. A different representative
+changes the conjugate representation by inner conjugation.
+For 176c2 use =06b-period.tex= lines 265–280 at 13. For
+[[file:transfer-89.org][the second fibre]] use the six trace forms in its first
+unit layer. They are distinct as characters even though the
+chosen Frobenius square has repeated eigenvalues. In the
+[[file:../C1555/minimal-bypass.org][general construction]] take the six first-unit characters
+at the good $q>\ell$. In each case the seventh line is
+trivial on wild inertia. This uses the same local compatibility
+as the split concentration test.
 
 * Choosing the translate
 :PROPERTIES:
@@ -77,7 +140,11 @@ If that multiplier is b and the original class was primitive,
 \[
                   c\le v_\varpi(b)+v_\varpi(\ell).
 \]
-For an initial class divisible by $\ell^s$ add $s v_\varpi(\ell)$.
+With the wild test one can prescribe the projected coordinate
+to be a unit before clearing, so $c=v_\varpi(b)$ for primitive
+input. For a class of exact divisibility $\ell^s$ add
+$s v_\varpi(\ell)$. If b is a scalar in the enlarged ring
+apply the argument before multiplication and rescale at the end.
 The fixed line and valuations here use the original integral
 elliptic lattice before extending scalars. Changes by coboundaries
 make no difference after projection.
@@ -89,11 +156,7 @@ take the kernel's normal core over $F^+$ to form the finite
 quotient and choose a representative of the prescribed conjugacy
 class. Although g need not act on that representation, for
 $kg$ the square has the same residual odd image as for g provided
-k and $gkg^{-1}$ are killed. Accordingly intersect K also with
-the kernel of the conjugate residual action when necessary.
-This is a product of two rank-seven tests and the exponent
-estimate above is unchanged. One can always take this intersection
-from the start.
+k and $gkg^{-1}$ are killed. This is why both kernels enter H.
 
 * Why the odd precision does not grow
 :PROPERTIES:
@@ -106,14 +169,38 @@ simple residual root one and the six roots outside the prime
 field. The target at the good inert prime has an actual central
 root one in the stated twist by the rank-seven unitary Satake
 normalization. This is an equality for each such prime,
-independent of any chosen lift at the auxiliary place. The
-projection in =06c-coordinate.tex= uses precisely this equality
-on the fixed target and the residual separation on its
-complement. The other local tests are exclusions modulo
+independent of any chosen lift at the auxiliary place. Separately,
+the global trivial summand of $B_*$ and the integral projector
+onto it come from the fixed odd comparison in =06b-packets.tex=
+and =06c-odd.tex=, lines 201–221. A local root alone could not
+supply this. The projection in =06c-coordinate.tex= uses that
+global splitting and residual separation on its complement.
+The other local tests are exclusions modulo
 $\ell$, except the high-precision even line which is unchanged.
 The odd annihilator comes from fixed characteristic-zero
 levels and finite support away from the moving prime. No
 odd congruence to the auxiliary lift at precision m enters.
+
+* Directed check
+:PROPERTIES:
+:ID: org:01a27358-b05f-72cf-a42d-9b4eea034952
+:ADDED: [2026-12-13 Sun 23:58]
+:END:
+
+The [[file:finite-odd-directed.md][isolated Astra xhigh check]] received the one-power argument
+at =7a7dd6920= and the private paper sections. The reader
+verified the downstream uses of residual odd precision and
+found the zero-cost Sylow proof at 29 using the 28th power
+of the auxiliary lift. Its elliptic image is trivial and its
+odd spectrum retains the seven distinct roots. The version
+above replaces that element by the whole wild subgroup.
+This last extension and the transfer to 89 and varying q
+are subsequent deductions, not referee conclusions. Clarified
+primitive division, the conjugate kernel and the global summand.
+
+| Audit | Manifest SHA-256 | Prompt SHA-256 | Raw reply SHA-256 |
+|-------+------------------+----------------+-------------------|
+| [[file:finite-odd-directed.md][finite-odd-directed]] | =7e50750951dbb140cf493688607554bfeb95bef23e9452a7c0c3629d3c1305d2= | =e04ade053255c15257ae3cbcd4b63b7caa5df6bd75373b28684390905c414826= | =3409eecac910020674a3a93c790c5407f9ecfafa924b232b51f8510f7f23ea18= |
 
 * Mystery ledger · ej and tt
 :PROPERTIES:
@@ -128,7 +215,8 @@ odd congruence to the auxiliary lift at precision m enters.
 - For 176c2 at 29 use the residual value at 71 and the
   [[file:../C1555/minimal-bypass.org][two-place proof of the image]]. In a general transfer the
   Newton–Thorne argument still needs its separate image input.
-- Open. Cost zero would follow if z remained primitive on H.
-  No such uniform claim is needed since the later precision
-  is free. The specialist gate on the filtered geometry and
-  the external inputs of (D) are unchanged.
+- Settled by the Sylow argument. The residual odd test preserves
+  primitivity. The argument applies in any rank smaller than
+  both primes with multiplicity-free wild action and does not
+  require one element separating the weights. The specialist
+  gate on the filtered geometry and external inputs is unchanged.
