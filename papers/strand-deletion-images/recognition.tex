@@ -1,0 +1,112 @@
+\section{Reading membership from the matrix}\label{sec:recognition}
+The dimensions in Proposition~\ref{prop:layers} do not specify
+how one layer lifts to the next. Three small values of \(s\) require
+equations relating different bits.
+
+\begin{theorem}\label{thm:entry-test}
+Let \(n\ge5\), \(2\le k\le n\), and let \(g\) belong to the ambient
+integral group. First require \(g\in G_s\). Form the tensor \(B\)
+in the ordered fan basis, so that
+\[
+ (g-I)x=2^s\sum_{i,j=1}^r B_{ij}\pair{x}{v_j}v_i,\qquad
+ \Lambda(B)=\sum_{i<j}B_{ij}.
+\]
+Then \(g\in N_{n,k}\) if and only if all the following tests hold.
+\begin{enumerate}
+\item Entries off \(U\times U\) are even. Entries on \(O\times O\)
+are divisible by four.
+\item For \(j\in O\),
+\[
+ B_{jj}\equiv
+ \begin{cases}2B_{1j}&s=1,\\0&s\ge2\end{cases}\pmod8 .
+\]
+\item For \(i\in U\) the diagonal is unrestricted when \(s=1\).
+For \(s=2\) require \(B_{ii}\equiv2B_{12}\bmod4\), and for
+\(s\ge3\) require \(B_{ii}\equiv0\bmod4\).
+\item For \(s=3\) require \(\Lambda(B)\equiv2B_{13}\bmod4\).
+For \(s\ge4\) require \(\Lambda(B)\equiv0\bmod2\).
+\end{enumerate}
+\end{theorem}
+
+Only the outside diagonals need a third bit. When \(k=n\), two
+bits per entry suffice after the initial division. In either case
+the number of small residue operations is quadratic in \(n\) once
+the tensor coordinates are given.
+
+\begin{proof}
+The first three tests follow from \eqref{eq:edge}, the endpoint
+restrictions in the word expansion and Lemma~\ref{lem:reversal}.
+The leading layer gives the fourth test modulo two. We determine
+the extra bit for \(s=3\).
+
+Here normalized increments add modulo four. For words whose images
+start at depth four the second row of Proposition~\ref{prop:layers}
+gives \(\Lambda(B)=0\bmod4\) and \(B_{13}\) is even. It remains
+to check lifts of a basis of the first row. For a permutation
+\(i,j,t\) of \(1,2,3\) put \([X_i,X_j]=I+4A\), \(h=Av_t\).
+The tensor \(A\) is supported on \(i,j\), symmetric modulo four,
+and reduces to \(E_{ij}\). Its two diagonal entries are both two
+modulo four by the two-letter calculation of
+Lemma~\ref{lem:reversal}. Equation~\eqref{eq:bracket} gives for
+\([[X_i,X_j],X_t]\)
+\[
+ B\equiv E(h,v_t)\pmod4,\qquad h\equiv v_i+v_j\pmod2 .
+\]
+Now \(\pair h{v_t}\) is two modulo four. In the quadratic evaluation
+of \(A\) the diagonal terms cancel and the single off-diagonal pair
+contributes twice an odd number. Thus \eqref{eq:upper-sum} gives
+\[
+ \tfrac12\Lambda(B)\equiv1+\#\{p\in\{i,j\}:p>t\}\pmod2 .
+\]
+This is one exactly when \(t=1\) or \(3\), precisely the cases in
+which the leading pair sum contains \(E_{13}\). The brackets with
+\(t=2,3\) give independent leading tensors. This proves necessity.
+
+For sufficiency suppose \(g\) passes the tests. Starting with the
+identity, match it by \(h\in N\) modulo \(G_{s+a}\), for
+\(a=0,1,2\) in turn. If \(C\) is the normalized tensor of \(h\),
+then \((B-C)/2^a\bmod2\) is the leading tensor of \(gh^{-1}\)
+at depth \(s+a\), since \(h^{-1}\equiv I\bmod2\).
+In particular it is symmetric. Subtracting the tests for \(B,C\)
+restricts this tensor as follows.
+\[
+\begin{array}{cll}
+\toprule
+a & s=1 & s\ge2\\
+\midrule
+0 & Q_1 &\text{inside pairs, even if }s\ge3\\
+1 & Q_1\text{ and touching pairs}
+  &\text{touching pairs, even if }s=3\\
+2 & Q_1\text{ and all pairs}&\text{all pairs and inside diagonals}\\
+\bottomrule
+\end{array}
+\]
+Indeed for \(s=1,\ a=2\) twice the mixed difference vanishes
+modulo eight. For \(s=2,\ a=1\) twice the inside difference
+vanishes modulo four, as does twice the \(13\) difference for
+\(s=3,\ a=1\). Every allowed correction is available by
+Proposition~\ref{prop:layers}. Multiply \(h\) on the left by the
+corresponding element of \(N\cap G_{s+a}\) to improve the match
+by one bit. The remaining quotient lies in \(G_{s+3}\subseteq N\).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:one-more-deletion}]
+Normality follows from normality in \(\PB_n\) and surjectivity
+onto \(G_1\). For \(g\in N_{n,k}\) the normalized tensor of \(g^2\)
+at depth \(s+1\) is
+\[
+                         B+2^{s-1}B\circ B.
+\]
+Since \(s\ge3\), this agrees with \(B\) modulo four. On the
+remaining outside diagonals it agrees even modulo eight because
+the corresponding row and column are even. The outside set shrinks.
+The newly admitted inside diagonal vanishes modulo four, as do the
+old ones, and the sole pair equation at \(s+1\ge4\) is even parity.
+Thus \(g^2\in N_{n,k+1}\) by Theorem~\ref{thm:entry-test}.
+A group of exponent dividing two is abelian. Subtracting the index
+exponents gives
+\[
+ D-s-(q-1)-1-[s=3]=\binom{n-1}{2}-[k=4],
+\]
+as claimed.
+\end{proof}

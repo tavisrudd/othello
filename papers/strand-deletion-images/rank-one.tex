@@ -1,0 +1,351 @@
+\section{The rank-one quotient and its integral lifts}\label{sec:rank-one}
+
+On four strands the action on \(W=e^\perp/\Z e\) already detects
+infinite index. Its projectivization is the free quotient of Cohen,
+Falk and Randell \cite[(3.2) and Remark~3.1]{CF}. We first determine
+which free words occur. For a word in the four-deletion image, its
+terms of degree three will also determine a residue of the lift to
+the full lattice.
+
+\subsection{The free quotient}
+
+Put \(a=e_1+e_2,\ b=e_2+e_3,\ c=e_3+e_4\), so \(e=a+c\).
+Put \(f=-e_4\). The pairs \((a,b)\) and \((f,e)\) give two orthogonal
+symplectic planes and together form an integral basis. We identify
+\(W\) with the first plane. In the basis \(a,b\) the half twists
+\(T_a,T_b,T_c\) act on \(W\) by \(S,R_0,S\), where
+\[
+ S=\begin{pmatrix}1&-1\\0&1\end{pmatrix},\qquad
+ R_0=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Thus the two outer Artin generators have the same action, giving
+the fold to three strands. Write the fan generators as
+\[
+ X=\sigma_1^2,\qquad Y=\sigma_2 X\sigma_2^{-1},\qquad
+ Z=\sigma_3 Y\sigma_3^{-1}.
+\]
+Set \(u=a,\ v=a+b\). On \(W\) the three generators act by
+\[
+ x=T_u^2=S^2,\qquad
+ y=T_v^2=\begin{pmatrix}3&-2\\2&-1\end{pmatrix},\qquad
+ z=T_b^2=R_0^2,\qquad xyz=-I.
+\]
+
+The group \(\SL(W)[2]\) is the direct product of \(\{\pm I\}\)
+and the free group \(F=\langle x,y\rangle\).
+Indeed, \(x,z\) generate projectively by even Euclidean division
+on the first column. Subtract the nearest even multiple of the
+smaller entry in absolute value from the larger. The two entries
+have opposite parity, so the absolute value of the remainder is
+strictly smaller than that of the divisor. The primitive column
+ends at \((\pm1,0)^t\), leaving a power of \(x\) up to sign.
+On real projective slopes \(p/q\), nonzero powers of \(x\) take
+\(|p|<|q|\) into \(|p|>|q|\), and nonzero powers of \(z\) take
+the second region into the first. A reduced word beginning and
+ending in the same factor therefore acts nontrivially. Any other
+nonempty reduced word can be conjugated into this form by a power
+of its first factor chosen to avoid cancellation. This proves
+projective freeness. Replacing \(z\) by \(y=x^{-1}z^{-1}\)
+projectively gives another free basis, so the indicated linear
+lifts generate a free section.
+
+Let \(\pi\colon H=\Gamma_4[2]\to F\) be the projective action under
+this identification. Write \(L_x\) for the normal closure of \(x\)
+in \(F\), and \(\gamma_i\) for the lower central series starting
+at \(\gamma_1(F)=F\).
+
+For three strands Brendle and Margalit give the index-two image
+for one deletion \cite[\S5, p.~16]{BM} and the infinite-index
+obstruction for all three \cite[pp.~1--2]{BMcorr}.
+
+\begin{theorem}\label{thm:rank-one}
+The projective images on four strands are
+\[
+\begin{array}{c|cccc}
+ k & 1&2&3&4\\ \hline
+ \pi(N_{4,k}) & F& L_x& F'& \gamma_3(F).
+\end{array}
+\]
+For \(k\ge2\) the linear action on \(W\) is exactly the indicated
+subgroup of the free section. On three strands the full images
+\(N_{3,k}\) are the first three entries of the same row in the
+free section. In both cases \(k\ge2\) gives infinite index, even
+after intersection with level four and comparison inside that level.
+\end{theorem}
+
+\begin{proof}
+The fan group \(\langle X,Y,Z\rangle\) maps onto \(F\).
+Filling the second puncture kills \(X\), so the kernel maps onto
+\(L_x\). The quotient \(F/L_x\) is infinite cyclic, and the image
+of \(\rho(Y^2)\) in it is twice a generator. This matrix belongs
+to level four. Requiring deletion of the third strand as well
+forces all exponent sums to vanish. Conversely, the image is
+normal in \(F\) and contains \(d=[x,y]\), which normally generates
+\(F'\). Here \([g,h]=ghg^{-1}h^{-1}\).
+
+With all four deletions required, collect a fan word modulo
+\(\gamma_3\) as powers of the letters followed by powers of the
+three central pair commutators. Each single-letter deletion leaves
+one pair and forces its commutator exponent to vanish. Indeed, that
+commutator has infinite order in the class-two quotient, as seen
+by mapping the pair to \(I+E_{12},I+E_{23}\) in the integral
+unitriangular group of degree three. Thus every such word lies in
+\(\gamma_3\) of the fan group. Conversely, in the projective action
+\(z=(xy)^{-1}\), so
+\[
+ [y,z]=(xy)^{-1}d(xy),\qquad [x,z]=y^{-1}d^{-1}y.
+\]
+The words
+\[
+ [X,(XY)[Y,Z](XY)^{-1}],\qquad [Y,Y[X,Z]^{-1}Y^{-1}]
+\]
+die on deleting any letter and map to \([x,d],[y,d]\). Killing
+these two elements makes \(d\) central, so their normal closure
+is \(\gamma_3(F)\).
+
+The linear substitution \(z=-(xy)^{-1}\) introduces no sign for
+\(k\ge2\), since killing \(X\) forces the \(Z\)-exponent sum to
+vanish. On three strands \(a,b\) already span the symplectic
+lattice, and \(X,Y\) freely generate the moving group with images
+\(x,y\). The second deletion gives \(L_x\), and the two separate
+letter deletions together impose precisely zero exponent sums.
+\end{proof}
+
+\subsection{The full four-strand image}
+
+For \(B\in\SL(W)\) let \(\widehat B\) act by \(B\) on \(W\) and
+fix \(e,f\). Define
+\[
+ U(h,t)f=f+h+te,\qquad U(h,t)w=w+\langle w,h\rangle e
+ \quad(w\in W),\qquad U(h,t)e=e.
+\]
+Every element of \(H\) is uniquely \(U(h,t)\widehat B\), with
+\(h\in2W,\ t\in2\Z,\ B\in\SL(W)[2]\). Indeed, its value on \(f\)
+determines \(h,t\), and pairing with this value determines the
+\(e\)-component of the image of each \(w\). Conversely these
+formulas preserve the pairing. Write \(U\) for the kernel on
+\(W\), consisting of the \(U(h,t)\). For a subgroup of \(\SL(W)\)
+a hat denotes its image under \(B\mapsto\widehat B\).
+
+We can now verify the pure image assertion in rank one.
+On three strands the matrices \(x,y,z\) are the images of
+\(X,Y,\sigma_2^2\), so the pure image contains \(F\) and
+\(-I=xyz\). On four strands the same braids give
+\(\widehat x,\widehat y,\widehat z\), since their transvection
+vectors lie in \(W\). They give the full lifted linear factor.
+For the kernel, \(T_aT_bT_c\) sends \(a,b,f\) respectively to
+\(b,e-a,f+e-b\), so its fourth power is \(T_e^2=U(0,2)\).
+The corresponding braid is pure. Also
+\(T_c^2T_a^{-2}=U(-2u,2)\), whose conjugate by \(T_b\) is
+\(U(-2v,2)\). Both belong to the pure image by normality.
+These elements give the whole horizontal lattice and centre by
+the multiplication law \eqref{eq:four-product} below. This proves
+\(\rho(\PB_n)=\Gamma_n[2]\) for \(n=3,4\), since every pure
+braid acts trivially modulo two.
+
+We need one homomorphism
+\(\Psi\colon\gamma_3(F)\to W/2W\). Substitute \(1+A,1+C\)
+for \(x,y\) in the free associative algebra over \(\F_2\)
+truncated after degree three. Take the coefficient of \(A^2C\)
+times \(u\) plus that of \(C^2A\) times \(v\), modulo two.
+Commutators of units starting in positive degrees \(i,j\) have
+first possible term in degree \(i+j\), the bracket of those terms.
+Hence \(\Psi\) is additive on \(\gamma_3(F)\), kills
+\(\gamma_4(F)\), and sends \([x,d],[y,d]\) respectively to
+\(u,v\), where \(d=[x,y]\).
+
+\begin{theorem}\label{thm:four-lifts}
+Let \(D_k=N_{4,k}\cap U\). The following conditions on \(U(h,t)\)
+describe \(D_k\), with \(p,q\in\Z\). The last column gives the index
+of \(N_{4,k}\) in \(\pi^{-1}(\pi(N_{4,k}))\).
+\[
+\begin{array}{c|l l|r}
+ k & h & t & \text{index}\\ \hline
+ 1 & 4W & 4\Z & 8\\
+ 2 & 4pu+8qv & 8p+16\Z & 128\\
+ 3 & 8W & 32\Z & 512\\
+ 4 & 16W & 32\Z & 2048
+\end{array}
+\]
+Put \(J=U(2b,2)\widehat{-I}\). The first three images are
+\[
+ N_{4,1}=D_1\widehat F\ \cup\ D_1 J\widehat F,\qquad
+ N_{4,2}=D_2\widehat L_x,\qquad N_{4,3}=D_3\widehat{F'}.
+\]
+Finally \(U(h,t)\widehat B\) belongs to \(N_{4,4}\) exactly when
+\[
+ B\in\gamma_3(F),\qquad t\in32\Z,\qquad h\in8W,\qquad
+ h/8\bmod 2W=\Psi(B).
+\]
+\end{theorem}
+
+\begin{proof}
+We write \(h\) for the horizontal coordinate and \(t\) for the
+central coordinate. The identities we use are
+\begin{equation}\label{eq:four-product}
+\begin{aligned}
+ U(h,t)U(j,r)&=U(h+j,t+r+\langle j,h\rangle),\\
+ \widehat B U(j,r)\widehat B^{-1}&=U(Bj,r),\\
+ [U(h,t),U(j,r)]&=U(0,2\langle j,h\rangle),\\
+ [\widehat B,U(j,r)]&=U((B-I)j,-\langle j,Bj\rangle).
+\end{aligned}
+\end{equation}
+They follow by evaluating on \(f\) and on \(W\). Since
+\(T_ba=v\) and \(T_cv=b+e\), the fan acts by
+\[
+ \rho(X)=\widehat x,\qquad \rho(Y)=\widehat y,\qquad
+ \rho(Z)=T_{b+e}^2=U(2b,2)\widehat z.
+\]
+
+\smallskip\noindent\emph{One deletion.}
+We have \(J=\rho(ZXY)\), so \(N_{4,1}\) is generated by
+\(\widehat x,\widehat y,J\). Modulo four the two coordinates
+\(h,t\) add under multiplication, since \(B\) fixes every even
+vector modulo four and even vectors pair to multiples of four.
+Thus the coordinates of a word modulo four are its \(J\)-exponent
+sum times \((2b,2)\). That sum is even for a word in \(U\), since
+\(-I\notin F\). Conversely \(J^2=U(0,4)\), and commuting
+\(\widehat x,\widehat y\) with \(J\) gives horizontals
+\(-4u,-4v\). This proves the first kernel formula. The two signs
+of the linear action give the stated union.
+
+\smallskip\noindent\emph{Two deletions.}
+Write \(P_i=\ker d_i\) in \(\PB_4\) and
+\(M_{ij}=\rho(P_i\cap P_j)\). The normal closure of
+\(\widehat x\) in \(H\) is \(M_{12}\). Indeed \(P_1\cap P_2\)
+is normally generated by \(X\) inside \(P_1\) and normal in all
+of \(\PB_4\). Similarly \(\widehat y\) normally generates \(M_{13}\).
+
+Denote the proposed second kernel by \(D_x\). The pairing on its
+horizontal lattice takes values in \(32\Z\), so \(D_x\) is a
+subgroup. It is normal in \(H\) since level two preserves that
+lattice and \(p\bmod2\), and conjugation by \(U\) changes \(t\)
+by a multiple of 16. For \(j\in2W\) put
+\(\langle j,u\rangle=2p\). Then
+\[
+ [\widehat x,U(j,r)]=U(4pu,-8p^2)\in D_x
+\]
+by \(-8p^2\equiv8p\pmod{16}\). Hence modulo \(D_x\), conjugating
+\(\widehat x\) by \(H\) gives only its conjugates by \(\widehat F\),
+as the linear sign commutes with \(\widehat x\).
+This gives \(M_{12}\subseteq D_x\widehat L_x\).
+Conversely \(M_{12}\) contains \(\widehat L_x\) and a kernel
+element with horizontal \(4u\) by the displayed formula. Commuting
+this element with \(\widehat y\) and with \(U(2v,0)\) gives,
+up to signs, horizontal \(8v\) and pure centre 16 respectively.
+These elements exhaust \(D_x\). Interchanging \(u,v\) gives
+\(M_{13}=D_y\widehat L_y\) with the corresponding definitions.
+The reversed pairing changes no divisibility condition.
+
+\smallskip\noindent\emph{Three deletions.}
+Let \(A_X,A_Y\) be the normal closures of \(X,Y\) in the fan group.
+Then \(A_X\cap A_Y=[A_X,A_Y]\). In the quotient by this commutator
+subgroup, the image of \(A_Y\) is generated by \(Z^iYZ^{-i}\),
+\(i\in\Z\). Indeed their subgroup is stable under conjugation by
+\(Z\), contains \(Y\), and commutes with \(X\). The retraction
+killing \(X\) descends to this quotient and fixes that subgroup
+pointwise, so its intersection with the image of \(A_X\) is
+trivial. Thus \(N_{4,3}=[M_{12},M_{13}]\).
+
+The proposed third kernel \(U(8W,32\Z)\) is normal in \(H\)
+by \eqref{eq:four-product}. Modulo this subgroup, \(D_x,D_y\)
+commute, since twice the pairing on \(4W\) is divisible by 32.
+Every lifted squared transvection \(\widehat{T_w^2}\) on \(W\)
+also commutes with both subgroups modulo it. For \(j\in4W\)
+the commutator has coordinates
+\((2\langle j,w\rangle w,-2\langle j,w\rangle^2)\).
+This applies to every conjugate generator of \(L_x,L_y\), so
+only the commutators of the linear factors remain. They belong
+to \(\widehat{F'}\). Conversely \(N_{4,3}\) contains
+\(\widehat d=[\widehat x,\widehat y]\) and hence \(\widehat{F'}\)
+by normality. Commuting \(\widehat x\) with a lift of \(4v\) in
+\(D_y\), and \(\widehat y\) with a lift of \(4u\) in \(D_x\),
+gives horizontals \(\pm8u,\pm8v\). Commuting the two original
+lifts gives pure centre \(\pm32\), proving the third row.
+
+\smallskip\noindent\emph{Four deletions.}
+The preceding row gives \(t\in32\Z\) and \(h\in8W\).
+To determine \(h\) modulo \(16W\), pass to the quotient lattice
+by \(\Z e\), where \(U(h,t)\widehat B\) acts by the block matrix
+\(\bigl(\begin{smallmatrix}B&h\\0&1\end{smallmatrix}\bigr)\).
+For \(G=I+2^iD,\ H_0=I+2^jE\) with \(i,j>0\), the identity
+\[
+ [G,H_0]-I=(GH_0-H_0G)G^{-1}H_0^{-1}
+\]
+gives leading term \(2^{i+j}(DE-ED)\) modulo \(2^{i+j+1}\).
+Thus \(h/8\bmod2W\) is additive on \(\gamma_3\) of the fan group
+and vanishes on \(\gamma_4\), just as \(\Psi\) does after projection.
+
+Every four-deletion word lies in this \(\gamma_3\) by the proof of
+Theorem~\ref{thm:rank-one}. Modulo \(\gamma_4\) its class is a sum
+of triple commutators involving all three letters. Indeed, the
+layer is generated by brackets of three letters by multilinearity
+of commutators on the successive lower central quotients. If
+\(\delta_Q\) kills the letter \(Q\) and fixes the others, then
+\((1-\delta_X)(1-\delta_Y)(1-\delta_Z)\) fixes the class in question
+and kills every bracket missing a letter.
+
+Write \(A_w(s)=\langle s,w\rangle w\) modulo two.
+The degree-one block data of \(X,Y,Z\) after division of the
+increment by two are
+\((A_u,0),(A_v,0),(A_b,b)\), with \(b=u+v\) modulo two.
+The bracket of \((D,p),(E,q)\) is \((DE-ED,Dq-Ep)\).
+In the polynomial substitution for \(\Psi\), the linear term of
+the projective image of \(Z\) is \(A+C\). Thus the two maps agree
+on all required brackets, since \([A_u,A_v]=I\) over \(\F_2\)
+and reversing the inner bracket has no effect modulo two.
+\[
+\begin{array}{c|c|c}
+ \text{word}& h/8\bmod2W & \Psi\text{ of projective image}\\ \hline
+ {}[X,[Y,Z]] & A_u A_v b=u & u\\
+ {}[Y,[X,Z]] & A_v A_u b=v & v\\
+ {}[Z,[X,Y]] & [A_u,A_v]b=u+v & u+v
+\end{array}
+\]
+In particular \(D_4\subseteq U(16W,32\Z)\).
+
+We now realize the whole kernel in this bound. By permuting the
+third row, \(\rho(P_1\cap P_3\cap P_4)\cap U\) has horizontal
+image \(8W\), as does \(\rho(P_1\cap P_2\cap P_4)\cap U\).
+Conjugation by a braid permuting the labels fixes \(e\) and acts
+on the horizontal quotient by its integral automorphism of \(W\).
+Commuting the first family with \(\widehat x\) and the second
+with \(\widehat y\) gives elements of \(D_4\) with horizontals
+\(\pm16u,\pm16v\). Each deletion kills at least one of the two
+braid inputs. Commuting a lift of \(16u\) with \(U(2v,0)\)
+now gives pure centre \(\pm64\) by normality.
+
+To reach the missing residue 32, take
+\(\kappa=\rho([X,[Y,Z]])=U(h,t)\widehat B\).
+The table gives \(h\equiv8u\pmod{16W}\), while
+\(B\equiv I\pmod{16}\) because \([A_v,A_b]=I\) and hence
+\([A_u,[A_v,A_b]]=0\). For \(j=2v\) we have
+\[
+ [\kappa,U(j,0)]
+ =U((B-I)j,\,2\langle Bj,h\rangle-\langle j,Bj\rangle)\in D_4.
+\]
+Since \(Bj\equiv j\pmod{32W}\), the horizontal is in \(32W\)
+and the central coordinate is 32 modulo 64. Remove the horizontal
+by the inverse square of a lift in \(D_4\) of half that horizontal.
+The square has centre divisible by 64 by the upper bound, and
+opposite horizontals pair to zero. Together with pure centre 64
+this gives all of \(32\Z\).
+
+Every \(B\in\gamma_3(F)\) occurs by Theorem~\ref{thm:rank-one}.
+Multiplying any one lift by \(D_4\) realizes all allowed changes
+of \(h,t\), since \(16W\) pairs with \(8W\) into \(32\Z\).
+Finally \([U:D_k]\) is the product of the horizontal and central
+indices. These products are \(4\cdot2,\ 8\cdot8,\ 16\cdot16,\ 64\cdot16\).
+The projective kernel adds a factor of two exactly for \(k\ge2\),
+when the negative linear sign is absent.
+\end{proof}
+
+For \(n=3,4\) the least principal level contained in \(N_{n,1}\)
+is four. In the basis \(u,v\), \(x,y\) are shears by \(\pm2\).
+Thus the diagonal entries of every matrix in \(F\) are one modulo
+four, whereas those of its negative are three. Level four therefore
+uses the free section, and on four strands its \(h,t\) are multiples
+of four by evaluation on \(f\). The indices two and eight exclude
+level two, and \(T_a^m\) excludes every odd level \(m\).
+For two strands both deletions are trivial maps and the image in
+each case is \(\langle T_{e_1+e_2}^2\rangle=\Gamma_2[2]\).

@@ -1,0 +1,129 @@
+\section{The fan and the full lattice}\label{sec:fan}
+In the unreduced representation each Artin generator acts on
+successive coordinates by
+\(\left(\begin{smallmatrix}2&-1\\1&0\end{smallmatrix}\right)\).
+We use the fan of \cite[\S2]{Lupini}. Write \(e_i\) for the coordinate
+vectors, \(a_i=e_i+e_{i+1}\) for \(1\le i\le r=n-1\), and put
+\[
+ R=\sum_i\Z a_i,\qquad v_i=a_1+\cdots+a_i .
+\]
+Thus \(R\) is the kernel of the alternating sum of the coordinates.
+Both lists are integral bases of \(R\). The alternating form with
+\(\pair{e_i}{e_j}=(-1)^{j-i+1}\) for \(i<j\) gives
+\(\pair{x}{a_i}=x_i-x_{i+1}\). Hence \(\rho(\sigma_i)=T_{a_i}\),
+where \(T_v x=x+\pair{x}{v}v\). In the chain \(a_i\) the only
+nonzero pairings above the diagonal are the adjacent ones, equal to
+one. In the fan we obtain
+\begin{equation}\label{eq:fan}
+                   \pair{v_i}{v_j}=1\qquad(i<j).
+\end{equation}
+
+For odd \(n\) take \(L=R\). The chain matrix of even size has
+determinant one by expansion along its first row and column. For
+even \(n\) take \(L=\Z^n\) and \(e=\sum_i e_i\). Then
+\(R=e^\perp\). The first \(n-2\) chain vectors span a unimodular
+summand, and adjoining \(e\) and \(-e_n\) gives a basis with
+\(\pair{-e_n}{e}=1\). Thus \(L\) is unimodular in both cases.
+In even degree the transvection \(T_e\) acts trivially on \(R\)
+but moves \(-e_n\). This is why we test congruences on \(L\).
+
+The kernel of \(d_1\) is free on the \(r\) meridians
+\(x_1=\sigma_1^2\), \(x_i=\sigma_i x_{i-1}\sigma_i^{-1}\) for \(i>1\).
+Indeed, forgetting the first point is a configuration space fibration
+with fibre a punctured disc. The base is aspherical by induction using
+the same fibration. The fan arcs give the usual free loops around the
+punctures, and filling puncture \(i+1\) kills \(x_i\) and retains a
+free basis on the other letters \cite[\S2]{Lupini}. Since
+\(T_{a_i}v_{i-1}=v_i\), we have
+\[
+                         X_i=\rho(x_i)=T_{v_i}^2 .
+\]
+Write \(\delta_i\) for the endomorphism of the free group setting
+\(x_i=1\) and fixing the other generators. Membership in \(K_{n,k}\)
+inside this group means \(\delta_i(w)=1\) for each \(i\le s\).
+
+\subsection{The ambient layers}
+Put \(G_j=\Gamma_n[2^j]\) for \(j\ge1\). We have
+\(\rho(\PB_n)=G_1\) by \cite[Theorem~3.3]{BM} for \(n\ge5\).
+Section~\ref{sec:rank-one} gives the small cases. In particular all
+\(N_{n,k}\) are normal in \(G_1\).
+
+Identify a tensor \(a\otimes b\) with the map \(x\mapsto\pair{x}{b}a\)
+on \(L\), and set
+\[
+ Q_a=a\otimes a,\quad E(a,b)=a\otimes b+b\otimes a,\quad
+ Q_i=Q_{v_i},\quad E_{ij}=E(v_i,v_j).
+\]
+For \(g\in G_j\) the tensor \(A=(g-I)/2^j\) belongs to
+\(R\otimes R\). In even degree its image lies in \(e^\perp\)
+and it kills \(e\), and \(R\) is primitive. In particular we can
+divide every tensor coefficient before reduction. Symplecticity
+gives
+\begin{equation}\label{eq:symmetry}
+                       A\equiv A^{\mathsf T}\pmod {2^j},
+\end{equation}
+where the transpose interchanges the tensor factors. Indeed, the
+symplectic adjoint of \(A\) is \(-A^{\mathsf T}\), and
+\(g^\ast g=I\).
+
+Reduction of \(A\) modulo two therefore embeds \(G_j/G_{j+1}\) into
+the symmetric tensors on \(R/2R\). The powers \(T_z^{2^j}\) for
+\(z\in R\) supply every \(Q_z\), and
+\(Q_{a+b}-Q_a-Q_b=E(a,b)\). Thus the layer has basis \(Q_i,E_{ij}\)
+with \(i<j\) for the latter, and dimension \(D\). We call the span
+of the \(E_{ij}\) the alternating tensors. All assertions refer to
+the full ambient form, even when the form on \(R/2R\) has a radical.
+
+For a subgroup \(N\le G_1\) write \(L_j(N)\) for the image of
+\(N\cap G_j\) in this layer. For \(j\ge2\) squaring gives
+\(L_j(N)\subseteq L_{j+1}(N)\). If \(N\) contains some \(G_b\)
+with \(b\ge j\), a full layer at \(j\ge2\) gives \(G_j\subseteq N\)
+by successive correction down from \(b\).
+
+\subsection{An integral starting level}\label{sec:integral}
+We first establish such a containment. This step ensures that the
+layer calculation determines the discrete subgroup.
+
+\begin{lemma}\label{lem:level-start}
+For \(n\ge5\), \(N_{n,k}\) contains \(G_{3k-1}\).
+\end{lemma}
+\begin{proof}
+We use the generation of \(\Gamma_n[b]\), \(b\ge2\), by \(T_w^b\)
+for primitive \(w\in R\) \cite[\S10]{M65}, \cite[Theorem~5.2]{BM}.
+To see explicitly why the same level suffices for even \(n\), split
+\(L=W\perp\langle f,e\rangle\) with \(\pair f e=1\). The action
+on \(R/\Z e\) is accounted for by ordinary symplectic generation on
+\(W\). After removing it the matrix has the form
+\[
+ f\longmapsto f+bu+te,\qquad
+ z\longmapsto z+b\pair z u e\quad(z\in W),\qquad e\longmapsto e
+\]
+for \(u\in W,\ t\in b\Z\), by pairing with the image of \(f\).
+It equals \(T_e^t T_{e+u}^b T_e^{-b}T_u^{-b}\) by orthogonality.
+Divisible vectors cause no problem since \(T_{du}=T_u^{d^2}\).
+
+Given \(w\in R\), choose a hyperbolic pair \(u,z\) in \(R\)
+perpendicular to \(w\). In the unimodular part, whose rank is at
+least four, split off a plane containing the primitive part of the
+projection of \(w\) if it is nonzero. A complementary plane supplies
+the pair. Since \(I+aE(w,u)=T_{w+u}^a T_w^{-a}T_u^{-a}\), the identity
+\[
+ [I+aE(w,u),I+bE(w,z)]=T_w^{\pm 2ab}
+\]
+gives \([\Gamma_n[a],\Gamma_n[b]]\supseteq\Gamma_n[2ab]\)
+for \(a,b\ge2\). Here \([x,y]=xyx^{-1}y^{-1}\). In the product of
+the two nilpotent parts only a multiple of \(Q_w\) survives, with
+opposite signs in the two orders, and all triple products vanish.
+
+Brendle and Margalit's one-point theorem
+\cite[Theorem~5.1]{BM} gives \(G_2\subseteq\rho(\ker d_i)\) for
+each \(i\), using the full stabilizer in even degree.
+A commutator of a lift in \(K_{n,k}\) and a lift in \(\ker d_{k+1}\)
+belongs to both normal subgroups. Applying the preceding inclusion
+with \(b=4\) raises the depth by three at each step.
+\end{proof}
+
+For \(k=1\) the fan squares give just the \(r\) independent
+diagonals modulo \(G_2\). Thus \(N_{n,1}\) is their full inverse
+image and has index \(2^{D-r}\) in \(G_1\), as in
+\cite[Theorem~5.1]{BM}.
