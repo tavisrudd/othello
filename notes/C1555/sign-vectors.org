@@ -141,6 +141,51 @@ signs occur. Height distortion and multiplicity at most eight
 give the stated lower bound for each compatible sign vector.
 The proof makes no claim of equidistribution.
 
+* Compression to a single parameter
+:PROPERTIES:
+:ID: org:01a27355-ad25-760a-999c-368053e86e1f
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+The directed reader observed that the same deformation can
+do the entire job. Throughout take
+\[
+ a=b=s,\qquad c=2s,\qquad d=s/(3+1508s^2).
+\]
+At any required singular prime take $s=1/u$ with $u^2=5$.
+Then $cu=2$, $d=5s/1523$ and the three nonsingular
+determinants are $1-729,-3,1-729(5/1523)^2$. These and
+$b-d$ are nonzero outside a fixed finite set. Thus the
+three prescriptions already work with this one parameter,
+arbitrarily small at every originally specified place.
+The first-order separation above removes just finitely many
+further rational parameter values.
+
+Even one singular prescription with $h=0$ suffices. Write
+$s=m/n$ in lowest terms. Outside a fixed finite set the four
+determinants after clearing denominators are
+\[
+ n^2-5m^2,\quad n^2-3645m^2,\quad n^2-20m^2,\quad
+ (3n^2+1508m^2)^2-3645m^2n^2 .
+\]
+No two have a common projective root. In the fourth form
+substitute $n^2/m^2=5,3645,20$ respectively. The three
+differences $(3x+1508)^2-3645x$ are strictly positive there.
+Put all the resultant and bad small primes into the initial
+box before choosing s. At the chosen prime take the three-hit
+input. At each other new singular prime exactly one matrix
+is singular. Consider the two paths from x, applying in order
+A,B,C,D on one and D,C,B,A on the other. Both incoming
+vertices at that matrix are invertible functions of x modulo
+the prime. Avoid the two roots of its form at both inputs,
+excluding at most four points. Each outgoing vertex is then
+the image root. There are exactly two unpaired hits and
+all other tests pair, even for the other form. No division
+by the singular determinant occurs. Thus the total remains
+$(1,0,0)$. This version works for the longer vectors of
+[[file:finite-grid.org][the finite grid]] as well. The multiple-prescription proof
+avoids this determinant argument.
+
 * Consequence and mystery ledger · ej and tt
 :PROPERTIES:
 :ID: org:01a27353-051f-728f-b023-b008b7227e17

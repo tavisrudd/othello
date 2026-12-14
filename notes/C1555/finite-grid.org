@@ -1,0 +1,127 @@
+#+title: A sharp finite test for rational descent
+#+date: 2026-12-13
+
+Private consequence of [[file:sign-vectors.org][the sign-vector proof]] and the conditional
+[[file:minimal-bypass.org][direct implication]]. This concerns any fixed finite number of
+quadratic characters. No uniform density as that number grows
+is asserted. The combinatorial inequality itself is unconditional.
+
+* A prescribed list of twists
+:PROPERTIES:
+:ID: org:01a27355-ad14-7554-bdb7-bf4f51d68e1d
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+Fix $r\ge1$. Let $d_1,\ldots,d_r$ be distinct primes congruent
+to one modulo eight and let t be another prime with
+$-t\equiv1\bmod8$. Take them all outside the prescribed seed
+places, larger than 97, with every discriminant a square at 29.
+Let A be the elementary abelian character group they generate
+together with the character of $-t$. Its order is $2n$ with
+$n=2^r$. The real characters form H of order n and the imaginary
+ones its other coset I. Use additive notation, including 0 for
+the trivial character. On the family retain the seed tests at
+5, 23, 29, 71, 97 and a small neighborhood of 7 at 11.
+Require good reduction at every new discriminant prime.
+This is possible by taking the seed residues there too.
+
+On a positive lower density of rational parameters all $2n$
+signs are positive simultaneously. Indeed away from the new
+discriminants the twist ratios are unramified, and by the
+coprime formula they give the character
+\[
+                   a\longmapsto\chi_a(-M)
+\]
+of A, M being the symmetric-fifth conductor. It suffices to
+adjust the $r+1$ basis ratios to zero in bit notation. Apply
+the sign-vector proof with $h(p)$ of length $r+1$.
+The discriminant classes together with 5 are independent
+in $\mathbf Q^\times/\mathbf Q^{\times2}$. Thus on primes
+splitting in $\mathbf Q(\sqrt5)$ all
+bit vectors occur. Prescribe one singular prime with zero
+vector and one with each basis vector, all distinct. The
+resulting columns $(1,h)$ are independent. The same eight
+vertices and the same sixteen forms suffice. Use one fresh
+prime per nonzero adjustment on the seven edges of the
+spanning path, since each requested vector occurs. The
+squarefree sieve has unchanged tail and a different fixed
+local box. This proves the claim for each fixed r and list.
+It does not require finding a parameter with known signs.
+
+* All pairs of imaginary characters
+:PROPERTIES:
+:ID: org:01a27355-ad14-7554-bdb7-bf4ea053e7fa
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+Write $L_a$ for the corresponding central value at one such
+parameter. Each distinct pair $x,y\in I$ gives a biquadratic
+CM field with real character $x+y$ and imaginary character x.
+Assume the imported (D) inputs for each such field at 29.
+Then
+\[
+                         L_0 L_x L_y L_{x+y}=0 .
+\]
+In particular one needs (D) only for biquadratic fields, never
+for the compositum of all the fields.
+
+Here the real and imaginary defining discriminants can have
+common factors. The imaginary class has squarefree discriminant
+$-t$ times a product of the $d_i$, so the Jacobi character of
+[[file:linear-descent.org][the composite argument]] applies without an extra unit.
+At 29 all the characters split. Keep the spherical test at
+both real-field places, hence all four CM completions. At each
+newly ramified place use the unrestricted old-place argument.
+For q require a square modulo every $d_i$ and a nonsquare
+modulo t. This is consistent with the tests modulo six and
+seven and the elliptic Frobenius at 29. It gives the required
+real splitting and imaginary inertness for *every* pair.
+These conditions justify the two uses of the discriminants
+where the simpler coprime choice could otherwise matter.
+The constant in the precision estimate may vary by field.
+
+* A lower bound with an equality case
+:PROPERTIES:
+:ID: org:01a27355-ad14-7554-bdb7-bf4d3cc12b28
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+If $L_0\ne0$, at least $n-1$ of the other $2n-1$ values vanish.
+Each contributes order at least two. Indeed set
+\[
+ B=\{x\in I:L_x\ne0\},\qquad
+ Z=\{h\in H:L_h=0\}.
+\]
+If B is empty there are at least n zeros. Otherwise
+$(B+B)\setminus\{0\}\subseteq Z$. A translate of B lies in
+$B+B$, hence
+\[
+ \#\{\text{zeros}\}=n-|B|+|Z|\ \ge\ n-1 .
+\]
+Equality requires B to be a coset of a subgroup J of H and
+$Z=J\setminus\{0\}$. In fact for any $b\in B$, equality
+gives $B+B=B+b$. Thus $B+b$ contains zero and is closed under
+addition. Conversely any such coset with those real zeros
+attains equality and satisfies every product condition.
+This is sharp for the implications alone. No existence of
+such analytic behavior is claimed.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27355-ad14-7554-bdb7-bf4c20672273
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+- A finite numerical criterion follows. Certify nonvanishing
+  of any $n+1$ of the $2n-1$ companions. Then $L_0=0$. With
+  exactly n nonzero companions the coset description can
+  still rule out $L_0\ne0$. A single complete triple
+  $x,y,x+y$ already suffices and will often be cheaper.
+- If rational descent fails, the sum of the orders among
+  these companions is at least $2n-2$. This is a finite list
+  chosen before varying the fibre. The [[file:linear-descent.org][linear alternative]]
+  instead fixes the fibre first and counts by discriminant.
+- The product relations become automatic when $L_0=0$.
+  No rank growth beyond that one zero follows in this branch.
+  No claim of simultaneous nonvanishing or uniform control of
+  the heights of the first qualifying fibres follows.

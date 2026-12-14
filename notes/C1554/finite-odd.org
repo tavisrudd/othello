@@ -1,0 +1,134 @@
+#+title: Moving the detecting line costs at most one coefficient prime
+#+date: 2026-12-13
+
+Private compression of =sym5-fano-selmer= at =f0bf76a63=,
+=06c-integral-reciprocity.tex=, the paragraph “A common place”.
+The [[file:../C1555/minimal-bypass.org][family transfer]] prompted the question. Its directed reader
+suggested retaining only the residual odd system. Here is an
+integral version with an explicit loss. This is a proposed
+replacement, separate from the preserved review copy.
+
+* Keep the even precision and only the odd residue
+:PROPERTIES:
+:ID: org:01a27355-ad37-7443-b972-9f1c89f3bc2f
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+Put $T=\operatorname{Sym}^5 T_\ell(E)(-2)$ and suppose the
+residual elliptic image over the biquadratic F contains
+$\mathrm{SL}_2(\mathbf F_\ell)$, $\ell\ge17$. Let z be a
+rational cocycle with coefficients T whose residual class is
+nonzero. More generally divide out its largest possible
+$\ell$-power first. In the application rational means defined
+over $\mathbf Q$. Restriction to F is injective on residual
+cohomology by corestriction.
+
+Let K be the kernel of the full elliptic Tate-module action
+on $G_F$. The restriction $z(K)$ equals T. Indeed the elliptic
+image contains $-I$ integrally. Lift its reduction and take
+the prime-to-$\ell$ part in the procyclic closure. Reduction
+has pro-$\ell$ kernel, so the result is an involution reducing
+to $-I$ and is itself $-I$ since its difference from I is
+invertible. This central element acts by $-1$ on $T/\ell$,
+so the cocycle identity kills first cohomology of the image
+on $T/\ell$. Inflation–restriction therefore detects z on K.
+The nonzero image modulo $\ell$ is the whole module by
+irreducibility. The restriction is a homomorphism and its
+image is compact, hence a closed $\mathbf Z_\ell$-submodule.
+Nakayama gives the assertion. The same reasoning with rational
+coefficients would give a full lattice with no index estimate.
+
+Intersect K with the kernel of the residual rank-seven odd
+action and call the result H. Then
+\[
+                         \ell T\subseteq z(H)\subseteq T.
+\]
+Indeed the exponent of any finite subgroup of
+$\mathrm{GL}_7(\overline{\mathbf F}_\ell)$ has $\ell$-part
+at most $\ell$. The unipotent part of every element has
+seventh nilpotent power zero after subtracting the identity.
+Raise all elements of K to the exponent of its finite odd
+image and use additivity. If the polarized coordinates are
+also retained, the multiplier on K is trivial by the elliptic
+determinant. The quadratic quotient is already trivial on K.
+Direct products of residual matrices of ranks at most $\ell$
+cost the same single factor.
+
+* Choosing the translate
+:PROPERTIES:
+:ID: org:01a27355-ad37-7443-b972-9f1b451ec9c3
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+Use the original avoiding lift g with prime-to-$\ell$ image
+in the elliptic, residual odd and quadratic systems. On T the
+simple fixed line of its square has unsquared sign +1.
+Write P for its integral averaging projector. For $k\in H$,
+\[
+               Pz((kg)^2)=2P(z(g)+z(k)).
+\]
+The action of k on T is trivial. Choose $k=1$ if the projected
+value is a unit. Otherwise the available translations contain
+$\ell PT$, so we may arrange valuation at most one. In fact
+if the original value already has valuation one, take $k=1$,
+and if it has larger valuation, add $\ell$ times a generator.
+This bound is before any fixed bad-place clearing multiplier.
+If that multiplier is b and the original class was primitive,
+\[
+                  c\le v_\varpi(b)+v_\varpi(\ell).
+\]
+For an initial class divisible by $\ell^s$ add $s v_\varpi(\ell)$.
+The fixed line and valuations here use the original integral
+elliptic lattice before extending scalars. Changes by coboundaries
+make no difference after projection.
+
+Only after fixing this one translate choose m. At each precision
+apply Chebotarev to the even affine data, the quadratic quotient
+and the residual odd data. For a representation of $G_F$ alone
+take the kernel's normal core over $F^+$ to form the finite
+quotient and choose a representative of the prescribed conjugacy
+class. Although g need not act on that representation, for
+$kg$ the square has the same residual odd image as for g provided
+k and $gkg^{-1}$ are killed. Accordingly intersect K also with
+the kernel of the conjugate residual action when necessary.
+This is a product of two rank-seven tests and the exponent
+estimate above is unchanged. One can always take this intersection
+from the start.
+
+* Why the odd precision does not grow
+:PROPERTIES:
+:ID: org:01a27355-ad37-7443-b972-9f1ac74280cf
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+The moving-level statement of =06c-odd.tex= needs only the
+simple residual root one and the six roots outside the prime
+field. The target at the good inert prime has an actual central
+root one in the stated twist by the rank-seven unitary Satake
+normalization. This is an equality for each such prime,
+independent of any chosen lift at the auxiliary place. The
+projection in =06c-coordinate.tex= uses precisely this equality
+on the fixed target and the residual separation on its
+complement. The other local tests are exclusions modulo
+$\ell$, except the high-precision even line which is unchanged.
+The odd annihilator comes from fixed characteristic-zero
+levels and finite support away from the moving prime. No
+odd congruence to the auxiliary lift at precision m enters.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27355-ad37-7443-b972-9f19f13fed7f
+:ADDED: [2026-12-13 Sun 23:55]
+:END:
+
+- Settled. Full odd Lie monodromy is unnecessary for this step.
+  The possible finite entanglement has exponent cost at most
+  one power of $\ell$ regardless of the residue field degree.
+  No disjointness of the two linear systems is required.
+- For 176c2 at 29 use the residual value at 71 and the
+  [[file:../C1555/minimal-bypass.org][two-place proof of the image]]. In a general transfer the
+  Newton–Thorne argument still needs its separate image input.
+- Open. Cost zero would follow if z remained primitive on H.
+  No such uniform claim is needed since the later precision
+  is free. The specialist gate on the filtered geometry and
+  the external inputs of (D) are unchanged.

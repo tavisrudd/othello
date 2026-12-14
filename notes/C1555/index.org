@@ -48,7 +48,7 @@ Seek base-changed vanishing first. Test rational descent separately on
 
 [[file:minimal-bypass.org][Direct route without residual minimality]] · [[file:sign-vectors.org][All compatible signs over the original field]] · [[file:linear-descent.org][Positive proportion of twists in the alternative]].
 
-[[file:sign-progressions.org][Both signs in each local box]] · [[file:fixed-sign-field.org][Choose a field and sieve the quadratic forms]].
+[[file:sign-progressions.org][Both signs in each local box]] · [[file:fixed-sign-field.org][Choose a field and sieve the quadratic forms]] · [[file:finite-grid.org][A sharp finite descent test]].
 
 [[file:window.org][Joint specialization in a growing window]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][The Peng route]].
 
