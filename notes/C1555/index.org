@@ -43,4 +43,5 @@ Private reports in notes/C1555. No manuscript changes or heavy computation.
 
 Seek base-changed vanishing first. Test rational descent separately on
 176c2 and the second fibre, or isolate a precise missing input.
-\n[[file:window.org][Joint specialization]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][Conditional base-changed vanishing]].\n
+
+[[file:window.org][Joint specialization]] · [[file:rigidity.org][Local exclusions]] · [[file:bridge.org][Conditional base-changed vanishing]].
