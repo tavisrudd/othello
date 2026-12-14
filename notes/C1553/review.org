@@ -130,3 +130,7 @@ Only the README header changes in the paper. Retain charter,
 reviews and source checks at 74daae051. Disclosure and remaining
 README text unchanged. Portfolio count check rejected stale
 guide totals, refreshed them and passed again without rewriting.
+
+Authority 5bb3c287f, summary e475d31, paper 4bcfe74 at unsigned
+v0.1.1. Zero audit findings. All 13 paths verified, clean rebuild
+and PDF byte comparison passed. No push.
