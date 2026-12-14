@@ -60,13 +60,13 @@
         "id": "sym5_fano_selmer",
         "label": "Two cycles",
         "side": "below",
-        "text": "For the elliptic curve 176c2, the symmetric fifth power L-function has a double zero at the centre. Look at the lines on two cubic threefolds. They supply two cycles on the fifth power of the curve, a basis for a rank-two 7-adic Selmer lattice."
+        "text": "For the elliptic curve 176c2, the lines on two cubic threefolds give two cycles on E⁵ forming a basis for the rank-two 7-adic Selmer lattice. Under either hypothesis set (P) or (D), the symmetric fifth L-function has a central double zero."
       },
       {
         "id": "sym5_fano_heights",
         "label": "First term",
         "side": "right",
-        "text": "Can we see the size of the first nonzero term too? A draft compares it with the heights of those same cycles. After normalization the ratio agrees with 1/(2¹³ × 11³) to 44 digits. The power of two remains unexplained."
+        "text": "Can we see the size of the second central derivative too? Without assuming central vanishing, a draft compares it with the heights of those cycles. After normalization the ratio agrees with 1/(2¹³ × 11³) to 44 digits. The power of two remains unexplained."
       }
     ]
   },
@@ -291,6 +291,102 @@
         "label": "Ergodis",
         "side": "below",
         "text": "Now join the tables. Ergodis uses the paper’s composition laws to combine costs across layers of a code. Tracing back the choices that attain the minimum gives a cheapest repair of the whole code."
+      }
+    ]
+  },
+  {
+    "area": "RW",
+    "title": "Steps and noise",
+    "question": "Can the distance from the origin reveal both a planar walk’s step lengths and unknown Gaussian noise?",
+    "refs": [
+      "phasor_moments",
+      "radial_moment_inversion"
+    ],
+    "window": [
+      545,
+      530,
+      355
+    ],
+    "legs": [
+      [
+        682,
+        628,
+        668,
+        648
+      ],
+      [
+        692,
+        692,
+        728,
+        694
+      ]
+    ],
+    "stops": [
+      {
+        "id": "phasor_moments",
+        "label": "Exact moments",
+        "side": "above",
+        "text": "Without noise, the first n moments of squared length and the total length B determine the squared step lengths with multiplicity. A formal logarithm also computes the first M moments and their gradients in nearly linear time."
+      },
+      {
+        "id": "radial_moment_inversion",
+        "label": "Adding noise",
+        "side": "left",
+        "text": "Add centered Gaussian noise of unknown covariance. For two through seven steps, the first n + 3 moments of squared distance identify both the squared step lengths and the noise eigenvalues. One fewer moment leaves two regular fits on an open set."
+      },
+      {
+        "id": "phasor_recurrences",
+        "label": "Recurrence width",
+        "side": "right",
+        "text": "How compact is the recurrence satisfied by those moments? Group equal lengths and count reversal choices leaving a positive signed sum. That count gives the exact minimum polynomial recurrence width, even when distinct choices share a sum."
+      }
+    ]
+  },
+  {
+    "area": "AS",
+    "title": "One law for all",
+    "question": "Which single distribution best approximates an ordered family, and what changes under privacy or streaming?",
+    "refs": [
+      "ordered_reconstruction",
+      "private_multisampling"
+    ],
+    "window": [
+      0,
+      52,
+      265
+    ],
+    "legs": [
+      [
+        80,
+        172,
+        104,
+        174
+      ],
+      [
+        128,
+        160,
+        108,
+        136
+      ]
+    ],
+    "stops": [
+      {
+        "id": "ordered_reconstruction",
+        "label": "Zero privacy",
+        "side": "below",
+        "text": "For an ordered unimodal family on a finite space, an increasing path of settings certifies the minimax total-variation error. For binomial laws a count partition attains worst-case overlap growing like the square root of log m over m."
+      },
+      {
+        "id": "private_multisampling",
+        "label": "Private release",
+        "side": "right",
+        "text": "Now require a private simulation of a product law learned from an observed sample. A density bound acts before Gaussian sampling error smooths the release, turning the optimal local support from a single ball at ratio one into infinitely many radial shells."
+      },
+      {
+        "id": "attention_subset_cost",
+        "label": "Unknown ending",
+        "side": "above",
+        "text": "A related support gap appears in softmax attention. Keeping original key–value pairs eligible through an irreversible stream costs one extra block of moments over offline approximation, because a heavy final arrival can expose the normalizing sum."
       }
     ]
   }

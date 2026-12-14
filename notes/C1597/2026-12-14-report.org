@@ -1,0 +1,106 @@
+#+title: C1597 · Portfolio Atlas Update and Maintenance Architecture
+#+date: 2026-12-14
+
+* Summary
+:PROPERTIES:
+:ID: org:01a276b7-9df7-74a4-a7a8-02fc44b163e6
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+Updated =Our map of mathematics= (=papers/summary/atlas/= and =papers/summary/docs/=)
+from 53 papers / 8 regions (2026-12-12, =6edb63c26=) to all **68 papers + Ergodis
+across 10 regions** (36 landscape A4 PDF pages, 30 interactive web views), and
+refactored the generator under =notes/main/visual-guide-sources/summary/atlas/= so
+routine paper additions take a single command (=make sync=).
+
+* What changed on the map
+:PROPERTIES:
+:ID: org:01a276b7-9df7-74a4-a7a8-02fb130918cf
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+1. **Two new regions (preserving all 54 existing site coordinates):**
+   - =RW= **Random walks** (=Random Walks and Exact Moments=, sites 55–57:
+     =phasor_moments=, =phasor_recurrences=, =radial_moment_inversion=) on the
+     western half of the SE island beside Mathematical Physics (sunset integrals)
+     and directly south of Statistics, with a stepped stone bridge-beacon icon.
+   - =AS= **Approximation & simulation** (=Approximation and Simulation=, sites
+     58–60: =attention_subset_cost=, =ordered_reconstruction=,
+     =private_multisampling=) on a new NW island (compass rose moved to open NE
+     sea), with a colonnaded dome rotunda icon.
+2. **Nine new papers in existing regions (append-only sites 54, 61–68):**
+   - =AR=: 54 =frobenius_avoidance= (region now 15 papers, paginated 5+5+5).
+   - =ST=: 61 =skewness_k3_five=, 62 =weighted_sphere_moments= (region now 5).
+   - =FG=: 63 =projective_block_recovery=, 64 =balanced_trace_decoding= (region now 12, paginated 6+6).
+   - =QI=: 65 =limited_independence_leakage=, 66 =transversal_survival=,
+     67 =surviving_block_loss=, 68 =surviving_multiple_losses= (region now 7, paginated 4+3).
+3. **Three existing papers refreshed after abstract/qualification updates:**
+   - =sym5_fano_selmer= (12): headline and =q1= now explicitly qualify the central
+     double zero as conditional on hypotheses (P) or (D) (per C1562).
+   - =sym5_fano_heights= (13): headline, =r4=, and =q1= state the 44-digit ratio
+     comparison holds without assuming central vanishing (per C1568).
+   - =ame_lu= (49): headline reflects the 1/4 Clifford rounding gap and continuous
+     path leakage barrier.
+4. **New journeys and questions (preserving existing fragment IDs =r0=–=r5=, =q0=–=q7=):**
+   - Questions: =q8= (=RW=, "Steps and noise"), =q9= (=AS=, "One law for all").
+   - Objects: =r6= ("K3 periods of skewness"), =r7= ("Paths, leakage and survival"),
+     =r8= ("Cheapest resilient repair").
+5. **Bug fixed:** =SUBJECTS= in =atlas.py= was previously keyed by site number
+   ("29"–"37") and had shifted by one when =skewness_peaks= became site 29.
+   Keying =SUBJECTS= and =headlines.json= by stable =node_id= fixes this permanently.
+
+* How to keep the atlas up to date easily
+:PROPERTIES:
+:ID: org:01a276b7-9df7-74a4-a7a8-02fae5e05cb4
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+**Root causes of the 15-paper drift:**
+1. =papers/scripts/check_summary.py= passed without checking the atlas.
+2. Adding a paper previously required manual edits across 5+ places (=sites.txt=
+   coords, number-keyed =headlines.json=, =atlas.py= =placement=, =roads=,
+   =groups=, =region= secondary prompts, plus =atlas.js=/=atlas.css= for new areas).
+
+**Implemented automation (=notes/main/visual-guide-sources/summary/atlas/=):**
+- =areas.json=: declarative area metadata (single place for new areas).
+- Area membership derived automatically from =ABSTRACTS.md=.
+- Dotted roads derived automatically from =README.md='s Mermaid intra-area edges.
+- Collision-avoiding label auto-placement (replacing the 54-entry =placement= dict;
+  optional =@l=/=@r= pin in =sites.txt=).
+- General pagination (=ceil(n/6)= balanced pages) and crash-free secondary questions.
+- Dynamic Map Key spacing and web sprite metrics (=keySprite= in =data.js= consumed
+  by =atlas.js= / =atlas.css=).
+- =make -C notes/main/visual-guide-sources/summary/atlas sync=: one command that
+  finds unmapped papers in =ABSTRACTS.md=, assigns append-only numbers, auto-places
+  inland non-overlapping =(x, y)= near Mermaid neighbors, seeds headlines from
+  =README.md=, updates =sync_state.json= (abstract hashes to flag revised papers),
+  and rebuilds + verifies all PDF/PNG/web outputs.
+- =make -C notes/main/visual-guide-sources/summary/atlas drift=: <0.1s pure-Python
+  check (no Nix/PDF needed) catching missing papers, area mismatches, stale
+  =docs/data.js=, and modified abstracts.
+- Maintenance guide at =notes/main/visual-guide-sources/summary/atlas/README.md=.
+
+* Verification
+:PROPERTIES:
+:ID: org:01a276b7-9df7-74a4-a7a8-02f931d22c04
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- =uv run --no-project --python '>=3.11' python -B -m unittest discover -s notes/main/visual-guide-sources/summary/atlas -p 'test_*.py' -v= — 4/4 PASS (including =auto_place_site= across all 9 paper areas and web PNG/data.js parity).
+- =make -C notes/main/visual-guide-sources/summary/atlas check= — PASS (reproducible PDF + PNG + =data.js= diff clean).
+- =make -C notes/main/visual-guide-sources/summary/atlas drift= — PASS (68 papers + Ergodis across 10 regions).
+- =uv run --no-project --python '>=3.11' python -B papers/scripts/check_summary.py= — PASS (68 preprints · 64 repositories · 9 areas).
+- =uv run --no-project --python '>=3.11' python -B papers/scripts/visual_accordion.py papers/summary/README.md= — PASS.
+- Visual inspection of =papers/summary/atlas/map.png=, =docs/art/key.png=, grayscale page 1, and all new/updated regional and journey pages (=06=, =07=, =08=, =09=, =10=, =14=, =15=, =16=, =24=, =25=, =26=, =28=, =35=, =36=).
+- SHA-256:
+  - =papers/summary/atlas/atlas.pdf=: =067b60352b37c2ae4491bae75b4b0c19ccfa65e506b223607de6ec86a9a9de6f=
+  - =papers/summary/atlas/map.png=: =16777e56f0458e101f978451e1fc168fb0520777a42e76590510831dcc517508=
+
+* Open decisions for Tavis
+:PROPERTIES:
+:ID: org:01a276b7-9df7-74a4-a7a8-02f8d17b7590
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+1. **Validation gate:** wire =atlas.py --check-drift= into =papers/scripts/check_summary.py= as a hard =FAIL= (recommended so future paper additions cannot forget the atlas) or as an advisory warning?
+2. **Mirror sync:** propagate these =papers/summary/= changes to =~/src/math-papers/math-papers-summary= now?

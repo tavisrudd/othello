@@ -255,7 +255,7 @@
         "id": "sym5_fano_heights",
         "label": "Heights",
         "side": "above",
-        "text": "How large are those cycles? A draft compares their heights with the second derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. Why the factor 2¹³?",
+        "text": "How large are those cycles? Without assuming central vanishing, a draft compares their heights with the second central derivative of the L-function. The normalized ratio agrees with 1/(2¹³ × 11³) to 44 digits. Why the factor 2¹³?",
         "offset": [
           68,
           0
@@ -350,6 +350,175 @@
         679,
         913,
         697
+      ]
+    ]
+  },
+  {
+    "title": "K3 periods of skewness",
+    "intro": "Start with independent draws from a bell curve. At zero skewness, K3 surfaces fix the exact density height for five and six draws, and critical values persist even when precisions differ.",
+    "stops": [
+      {
+        "id": "skewness_k3_five",
+        "label": "Five draws",
+        "side": "above",
+        "text": "For five normal observations, marking two conjugate elliptic surfaces and bounding denominators fixes the scale of a K3 period. The density of unadjusted skewness at zero is an explicit quotient of Gamma products."
+      },
+      {
+        "id": "skewness_k3",
+        "label": "Six draws",
+        "side": "left",
+        "text": "With six observations, parametrizing the Segre cubic turns the zero-skewness density into another K3 period, giving the exact height of the sharp corner at zero, about 0.68910."
+      },
+      {
+        "id": "skewness_distribution",
+        "label": "Differential law",
+        "side": "below",
+        "text": "Working notes. Across sample sizes n > 2, the skewness density satisfies a linear homogeneous equation of order n − 2 whose singularities track the critical values on the centered unit sphere."
+      },
+      {
+        "id": "weighted_sphere_moments",
+        "label": "Unequal weights",
+        "side": "above",
+        "text": "Give the readings unequal known precisions. Every critical value still produces a singularity of the density even when leading contributions cancel, and the first n − 1 nonconstant even moments recover all weights."
+      }
+    ],
+    "window": [
+      635,
+      335,
+      430
+    ],
+    "legs": [
+      [
+        806,
+        430,
+        786,
+        430
+      ],
+      [
+        778,
+        472,
+        808,
+        486
+      ],
+      [
+        878,
+        486,
+        916,
+        470
+      ]
+    ]
+  },
+  {
+    "title": "Paths, leakage and survival",
+    "intro": "Try to turn one local quantum gate into another along a continuous product path. Rigidity, limited independence and bounded check weight force the state to leak out of the code.",
+    "stops": [
+      {
+        "id": "mds_css_transversal_groups",
+        "label": "Discrete gates",
+        "side": "left",
+        "text": "Start with discrete transversal gates on half-rate MDS–CSS codes over odd prime fields. The Schur square of the classical code fixes which logical operations separate local unitaries can realize."
+      },
+      {
+        "id": "ame_lu",
+        "label": "Rigidity gap",
+        "side": "below",
+        "offset": [
+          0,
+          36
+        ],
+        "text": "On stabilizer AME states, product unitaries within vector distance 1/4 round to Cliffords. For any AME encoder, every continuous product path between distinct code-preserving gates leaks at least 1/4 on average."
+      },
+      {
+        "id": "limited_independence_leakage",
+        "label": "Distance five",
+        "side": "right",
+        "text": "To control a product under k-wise independence, each extra power of total variance costs two independent coordinates. For quantum codes this sharp product bound triggers a simultaneous leakage barrier at distance five."
+      },
+      {
+        "id": "transversal_survival",
+        "label": "LDPC survival",
+        "side": "above",
+        "text": "On qubit stabilizer LDPC codes with bounded check weight and incidence, every continuous transversal path between distinct exact logical actions hits one common time where every input survives with exponentially small probability."
+      }
+    ],
+    "window": [
+      250,
+      520,
+      465
+    ],
+    "legs": [
+      [
+        444,
+        670,
+        476,
+        664
+      ],
+      [
+        522,
+        658,
+        536,
+        664
+      ],
+      [
+        536,
+        620,
+        492,
+        610
+      ]
+    ]
+  },
+  {
+    "title": "Cheapest resilient repair",
+    "intro": "Buying storage blocks that span a space is easy until blocks can fail. Follow the exact algorithms from single and multiple subspace losses into Ergodis’s compositional solver.",
+    "stops": [
+      {
+        "id": "surviving_block_loss",
+        "label": "One failure",
+        "side": "right",
+        "text": "Each purchase supplies a subspace of a finite vector space. After input reduction, a deterministic algorithm finds a cheapest spanning family resilient to any single loss in linear time in the number of candidates."
+      },
+      {
+        "id": "surviving_multiple_losses",
+        "label": "k failures",
+        "side": "below",
+        "text": "Allow up to k vulnerable purchases to fail simultaneously while safe purchases may have arbitrary dimension. At fixed field size and bounded vulnerable dimension, exact minimum-cost selection stays deterministic and linear in candidates."
+      },
+      {
+        "id": "compositional_recovery",
+        "label": "Composition laws",
+        "side": "above",
+        "text": "Across layers of a code, small tables indexed by helper counts and recoverable linear combinations retain every locally suboptimal choice that may be needed globally."
+      },
+      {
+        "id": "ERG",
+        "label": "Ergodis",
+        "side": "below",
+        "text": "Ergodis implements those composition laws to combine costs across layers and trace back an exact cheapest repair for the entire code."
+      }
+    ],
+    "window": [
+      45,
+      535,
+      445
+    ],
+    "legs": [
+      [
+        330,
+        686,
+        310,
+        686
+      ],
+      [
+        296,
+        646,
+        310,
+        632
+      ],
+      [
+        270,
+        636,
+        205,
+        678
       ]
     ]
   }

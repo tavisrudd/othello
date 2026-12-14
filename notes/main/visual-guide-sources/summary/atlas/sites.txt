@@ -25,7 +25,7 @@ AR 23 906 312 Selmer fields | optimal_selmer_fields
 FI 24 824 620 Sunset order | sunset_order
 FI 25 874 663 Monodromy | sunset_monodromy__sunset_monodromy
 FI 26 932 698 Level 48 | sunset_monodromy__sunset_congruence
-ST 27 839 487 Skewness | skewness_distribution
+ST 27 839 487 Skewness @l | skewness_distribution
 ST 28 767 443 K3 period | skewness_k3
 ST 29 908 474 Rare peaks | skewness_peaks
 CL 30 349 398 Clebsch code | clebsch_rigidity__clebsch_rigidity
@@ -52,4 +52,19 @@ QI 50 406 666 Transversal gates | mds_css_transversal_groups
 QI 51 329 623 Repair costs | compositional_recovery
 AR 52 868 272 Certificates | sym5_griffiths_certificates
 AR 53 957 202 Eight signs | projective_nine_signs
+AR 54 628 222 Frobenius ratios | frobenius_avoidance
+RW 55 708 622 Phasor moments | phasor_moments
+RW 56 756 676 Recurrence width | phasor_recurrences
+RW 57 664 672 Radial inversion | radial_moment_inversion
+AS 58 80 124 Softmax support | attention_subset_cost
+AS 59 58 186 Ordered laws | ordered_reconstruction
+AS 60 122 196 Private sampling | private_multisampling
+ST 61 824 442 Five observations | skewness_k3_five
+ST 62 948 446 Weighted skewness | weighted_sphere_moments
+FG 63 130 532 Line records @l | projective_block_recovery
+FG 64 224 566 Fourth traces | balanced_trace_decoding
+QI 65 546 662 Limited independence | limited_independence_leakage
+QI 66 452 618 Transversal survival | transversal_survival
+QI 67 352 678 One subspace loss | surviving_block_loss
+QI 68 302 676 Multiple losses | surviving_multiple_losses
 E 00 150 712 Ergodis | ERG

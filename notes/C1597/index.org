@@ -1,0 +1,77 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1597
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested updating the map of math in papers/summary/ with all new work since last update (Dec 12) and figuring out how to keep it up to date easily.
+:CREATED_BY: human:tavis
+:USER: tavis
+:ID: org:01a276aa-d9dc-7196-bebd-5865ae136151
+:ADDED: [2026-12-14 Mon 15:27]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 15:27]
+  User: tavis
+:END:
+#+title: C1597 — Update papers/summary/ map of math (atlas) with new work and design low-friction maintenance workflow
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a276aa-d9dc-7196-bebd-586400a5f175
+:ADDED: [2026-12-14 Mon 15:27]
+:END:
+
+Since the atlas was last updated on 2026-12-12 (=6edb63c26=, 53 papers across
+7 areas + Ergodis), 15 new papers and 2 new areas (=Random Walks and Exact
+Moments=, =Approximation and Simulation=) entered =papers/summary/ABSTRACTS.md=
+(68 papers across 9 areas), and 3 existing papers (=sym5_fano_selmer=,
+=sym5_fano_heights=, =ame_lu=) had substantive abstract/qualification updates.
+
+Report: [[file:2026-12-14-report.org][C1597 · Atlas update and low-friction maintenance workflow]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a276aa-d9dc-7196-bebd-5863b502a5cd
+:ADDED: [2026-12-14 Mon 15:27]
+:END:
+
+Owned paths: =notes/C1597/=, =notes/main/visual-guide-sources/summary/atlas/=,
+=papers/summary/atlas/=, =papers/summary/docs/=, and the Portfolio Map lines
+of =papers/summary/README.md=.
+
+Validation-gate changes (=papers/scripts/check_summary.py=) and standalone
+mirror synchronization (=~/src/math-papers/math-papers-summary=) remain
+pending Tavis's approval.
+
+* DONE Update atlas to all 68 papers / 10 regions and refactor generator for one-command sync
+:PROPERTIES:
+:ID: org:01a276aa-d9dc-7196-bebd-58621edd5ab6
+:ADDED: [2026-12-14 Mon 15:27]
+:END:
+
+- Added all 15 new papers (append-only sites 54–68), 2 new regions (=RW= Random
+  walks, =AS= Approximation & simulation) with distinct icons and regional
+  questions, 3 new Object journeys (=r6=–=r8=), and refreshed headlines/journeys
+  for =sym5_fano_selmer=, =sym5_fano_heights=, and =ame_lu=.
+- Refactored =atlas.py= to eliminate per-paper boilerplate: declarative
+  =areas.json=, stable =node_id=-keyed =headlines.json= and =SUBJECTS= (fixing
+  an off-by-one shift bug on Clebsch subjects), Mermaid-driven dotted roads,
+  automatic collision-avoiding label placement, arbitrary-size pagination
+  (<= 6 per page), dynamic Map Key sprite metrics (=keySprite=), =--sync=
+  auto-placement/seeding, and =--check-drift= + =sync_state.json=.
+- Validated with =test_atlas.py=, =make check=, =make drift=, =check_summary.py=,
+  =visual_accordion.py=, and visual inspection in colour and grayscale.
+
+* TODO Gate and mirror follow-up (pending Tavis)
+:PROPERTIES:
+:ID: org:01a276b7-9dea-70e1-afb9-eaaa94ab13ad
+:ADDED: [2026-12-14 Mon 15:41]
+:END:
+
+- Decide whether =papers/scripts/check_summary.py= should hard-fail or warn on
+  atlas drift (and whether to add a reminder to =notes/C1469/editorial-brief.org=).
+- Sync the validated =papers/summary/= updates to =~/src/math-papers/math-papers-summary=
+  when ready.

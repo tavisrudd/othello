@@ -1,0 +1,148 @@
+[
+  {
+    "code": "AG",
+    "heading": "Algebraic Geometry and Hodge Theory",
+    "label": "Algebraic geometry",
+    "map_label": "ALGEBRAIC GEOMETRY",
+    "subtitle": "Cubics and Hodge theory",
+    "color": "#254C87",
+    "label_pos": [364, 233],
+    "lettering": [21, 8, 1],
+    "window": [131, 5, 465],
+    "island": "continent",
+    "bounds": [175, 55, 555, 315],
+    "secondary": {
+      "cubic_gluing_resolvent": "Why do five ways of gluing fall into a group of three and a group of two?"
+    }
+  },
+  {
+    "code": "AR",
+    "heading": "Arithmetic Geometry: Cycles, Selmer Groups, and L-Functions",
+    "label": "Arithmetic geometry",
+    "map_label": "ARITHMETIC GEOMETRY",
+    "subtitle": "Elliptic curves and division fields",
+    "color": "#865032",
+    "label_pos": [774, 183],
+    "lettering": [20, -7, 2],
+    "window": [558, 14, 460],
+    "island": "continent",
+    "bounds": [600, 70, 985, 345],
+    "secondary": {
+      "optimal_selmer_fields": "How small can a field extension be if we want it to fix r independent vectors?",
+      "frobenius_avoidance": "Which residual Frobenius ratios can be avoided alongside any finite list of eigenvalues?"
+    }
+  },
+  {
+    "code": "FI",
+    "heading": "Feynman Integrals and Monodromy",
+    "label": "Mathematical physics",
+    "map_label": "MATHEMATICAL PHYSICS",
+    "subtitle": "Sunset integrals",
+    "color": "#395D83",
+    "label_pos": [890, 756],
+    "lettering": [16.5, -6, -3],
+    "window": [678, 534, 405],
+    "island": "physics",
+    "bounds": [805, 585, 1020, 775]
+  },
+  {
+    "code": "RW",
+    "heading": "Random Walks and Exact Moments",
+    "label": "Random walks",
+    "map_label": "RANDOM WALKS",
+    "subtitle": "Planar phasors and radial moments",
+    "color": "#3B6B52",
+    "label_pos": [722, 718],
+    "lettering": [15.5, 4, 2],
+    "window": [575, 520, 355],
+    "island": "physics",
+    "bounds": [635, 585, 795, 745]
+  },
+  {
+    "code": "AS",
+    "heading": "Approximation and Simulation",
+    "label": "Approximation & simulation",
+    "map_label": "APPROXIMATION",
+    "subtitle": "Attention, minimax laws and privacy",
+    "color": "#576432",
+    "label_pos": [89, 234],
+    "lettering": [13.5, 4, -2],
+    "window": [0, 42, 315],
+    "island": "approx",
+    "bounds": [28, 95, 152, 248]
+  },
+  {
+    "code": "ST",
+    "heading": "Exact Sampling Distributions",
+    "label": "Statistics",
+    "map_label": "STATISTICS",
+    "subtitle": "Sample skewness and K3 periods",
+    "color": "#805C18",
+    "label_pos": [864, 404],
+    "lettering": [20, 6, -5],
+    "window": [654, 307, 404],
+    "island": "continent",
+    "bounds": [735, 390, 975, 528]
+  },
+  {
+    "code": "CL",
+    "heading": "The Clebsch and Conference-Matrix Series",
+    "label": "Algebraic combinatorics",
+    "map_label": "ALGEBRAIC COMBINATORICS",
+    "subtitle": "Clebsch and conference matrices",
+    "color": "#AD3D28",
+    "label_pos": [491, 435],
+    "lettering": [18, -6, 5],
+    "window": [237, 254, 497],
+    "island": "continent",
+    "bounds": [310, 340, 685, 565],
+    "secondary": {
+      "clebsch_rigidity__clebsch_rigidity": "Can we recognize six points from the places their fifteen chords miss?"
+    }
+  },
+  {
+    "code": "FG",
+    "heading": "Finite Geometry, Arcs, and Reed–Solomon Codes",
+    "label": "Finite geometry",
+    "map_label": "FINITE GEOMETRY",
+    "subtitle": "Arcs, graphs, codes and recovery",
+    "color": "#296769",
+    "label_pos": [185, 493],
+    "lettering": [19, 6, -3],
+    "window": [0, 248, 445],
+    "island": "continent",
+    "bounds": [50, 325, 285, 590],
+    "secondary": {
+      "continuation_graph_rigidity": "If we only know which pairs of points cannot extend a frame together, can we recover the field?"
+    }
+  },
+  {
+    "code": "QI",
+    "heading": "Quantum Information and Linear Recovery",
+    "label": "Quantum information",
+    "map_label": "QUANTUM INFORMATION",
+    "subtitle": "Gates, leakage and resilient repair",
+    "color": "#654F77",
+    "label_pos": [422, 725],
+    "lettering": [17.5, 7, 0],
+    "window": [226, 511, 423],
+    "island": "continent",
+    "bounds": [270, 595, 585, 745],
+    "secondary": {
+      "surviving_multiple_losses": "How cheaply can a family of subspaces stay spanning even after several blocks fail?"
+    }
+  },
+  {
+    "code": "E",
+    "heading": null,
+    "label": "Optimization",
+    "map_label": "OPTIMIZATION",
+    "subtitle": "Ergodis, our exact solver",
+    "color": "#296769",
+    "label_pos": [167, 766],
+    "lettering": [19, -5, 6],
+    "window": [10, 574, 335],
+    "island": "ergodis",
+    "bounds": [75, 655, 240, 790]
+  }
+]
