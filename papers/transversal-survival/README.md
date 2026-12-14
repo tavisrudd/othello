@@ -1,5 +1,7 @@
 # Exponential Survival Bounds for Transversal Paths in Stabilizer LDPC Codes
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25213164-blue.svg)](https://doi.org/10.5281/zenodo.25213164) · Originally published 2026-12-14 ([10.5281/zenodo.25213165](https://doi.org/10.5281/zenodo.25213165))
+
 Tavis Rudd · December 2026
 
 [Working note (PDF)](transversal_survival.pdf) · [TeX source](transversal_survival.tex)
