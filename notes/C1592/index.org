@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1592
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: NEXT
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied the complete ChatGPT Section 3 proof following C1590. Independently attack all five joints before judging scope or novelty.
 :CREATED_BY: gpt-6.3-astra-high
@@ -33,6 +33,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 14:22]
   Note: New proof route for the distance question. The publication decision remains pending.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → NEXT [2026-12-14 Mon 14:27]
+  Note: Distance proof passes internal review. Targeted priority check next.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -93,11 +97,23 @@ Keep the [[file:proof.org][submitted argument]] and [[file:barrier.org][linear b
 :ID: org:01a2766d-7d91-7160-ad8e-905d21ceb411
 :ADDED: [2026-12-14 Mon 14:20]
 :END:
-See [[file:comparison.org][proposed scope, comparisons and remaining source checks]] with [[file:../C1593/index.org][C1593]]. The [[file:../C1594/neon.org][parallel distance probe]] can change the headline.
+See [[file:comparison.org][proposed scope, comparisons and remaining source checks]] with [[file:../C1593/index.org][C1593]]. Lead with the distance theorem subject to priority review.
 
-* STARTED Test the distance theorem by products of conjugated code projectors
+* DONE Test the distance theorem by products of conjugated code projectors
 :PROPERTIES:
 :ID: org:01a2766f-7bf6-71e8-b01f-933d860c00fa
 :ADDED: [2026-12-14 Mon 14:22]
 :END:
-[[file:distance.org][Distance proof]] and independent review in parallel with [[file:../C1594/index.org][C1594]]. Keep the scope decision separate.
+:LOGBOOK:
+- State "DONE"       from "STARTED" [2026-12-14 Mon 14:27] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+[[file:distance.org][Distance proof]], [[file:distance-review.org][review and remaining questions]], [[file:euclidean.org][Euclidean tensor comparison]].
+
+* NEXT Check priority for the distance theorem
+:PROPERTIES:
+:ID: org:01a27673-a8e2-735b-966e-0742c8822369
+:ADDED: [2026-12-14 Mon 14:27]
+:END:
+Follow the [[file:distance-review.org][search leads]]. Compare the independent [[file:../C1594/index.org][C1594]] result when available.

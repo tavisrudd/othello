@@ -1,0 +1,23 @@
+#+title: Distance theorem · independent proof review and scope
+#+date: 2026-12-14
+
+* Evidence and disposition
+:PROPERTIES:
+:ID: org:01a27673-5be5-728d-a9dd-a71a007b6fa5
+:ADDED: [2026-12-14 Mon 14:26]
+:END:
+Private directed checks and one cold model referee read. No human referee, formal verification, or novelty verdict. The question is [[file:../C1594/neon.org][C1594]], the proof is [[file:distance.org][here]]. No result from the separate agy/neon investigation was used.
+
+- Sol checked the inclusion–exclusion replacement on a whole low-energy spectral subspace, with the squared residual bounded by \(2^{-k}8^h\). Terra checked reverse-order replacements and the sign descent independently. Neither found a size-dependent loss.
+- Fresh Astra referee, independent context, 9d0ab313f. Summary: growing distance forces a common low-survival time through successive approximations of prefix projectors. The hypotheses allow degeneracy, arbitrary rate and paths of unbounded length. Strength is conditional on fixed partition and bounded local parameters. Correctness: factorization in each colour, the coherent moment bound, geometric replacement degrees and dimension-free descent checked. Exposition: explain why the degree schedule grows to the left. Major comments: none. Minor comments: make full joint-eigenspace encoding explicit and include the elementary rotation benchmark. Recommendation: accept the proof note with minor clarifications. No priority assessment. All three clarifications incorporated in the local version.
+- Any paper still needs a cold manuscript referee. The [[file:comparison.org][existing screens]] concern the older theorem and the toric question. Extend the search to polynomial approximations of ground-space projectors, approximate error detection for products of projections, logical holonomy and transversal path obstructions that use distance directly.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27673-5be5-728d-a9dd-a7198f70b8e6
+:ADDED: [2026-12-14 Mon 14:26]
+:END:
+1. Settled internally. Distance can replace the energy barrier for survival. The coherent sum over exponentially many small syndromes never occurs. Approximating a projector on the full space could cost a degree depending on n. The suffix of replacements has controlled energy support, and every local term in its expansion has bounded weight.
+2. The proof gives more than an endpoint obstruction. Above the threshold every normalized compression is exponentially close to the scalar line. In particular a single matrix element between orthogonal codewords of size above this latter exponential bound forces low survival somewhere. For the unnormalized claim use \(\|A\|\le1\). There is no requirement of exactness at the attempted transition.
+3. The closed-word estimate extends to any fixed number of different high-survival products on the same partition. The prefix bound uses only subadditivity and the maximum individual energy. Apply the two-letter argument to each gate and normalize. Thus every fixed-length exact physical relation survives projectively, up to exponentially small error, on the polar factors. For example when X,Y,XY all exceed the threshold, the polar factor for XY agrees up to phase and exponentially small norm error with the product for X and Y. Use the word \(XY(XY)^*\) in three letters. This is a partial multiplication statement. There is no closure assertion for high survival.
+4. Still open. The constants are far from the exact toric answer. No claim for unbounded-degree checks, arbitrary changes of the partition, recovery or general degenerate codes. The [[file:euclidean.org][tensor price computation]] sees the contraction network but loses amplitude. The older energy theorem still compares two energy barriers, a question the new proof leaves untouched.

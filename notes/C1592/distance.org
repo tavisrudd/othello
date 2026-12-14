@@ -8,7 +8,7 @@
 :END:
 This addresses [[file:../C1594/neon.org][the distance question]] independently of the parallel probe. It replaces the low-barrier component argument of [[file:transfer.org][the energy theorem]] for the survival question. It does not give an energy lower bound in distance.
 
-Let V encode at least one logical qubit in a qubit stabilizer code of distance d with commuting Pauli generators of weights ≤w, each qubit in ≤Δ checks. Fix a partition into sites of at most q qubits. For some \(c>0,d_0\) depending only on \(w,\Delta,q\), if \(d\ge d_0\) every continuous path of products of on-site unitaries between code-preserving products with projectively distinct logical actions satisfies
+Let V be an isometry onto the full joint +1 eigenspace, encoding at least one logical qubit in a qubit stabilizer code of distance d with commuting Pauli generators of weights ≤w, each qubit in ≤Δ checks. Fix a partition into sites of at most q qubits. For some \(c>0,d_0\) depending only on \(w,\Delta,q\), if \(d\ge d_0\) every continuous path of products of on-site unitaries between code-preserving products with projectively distinct logical actions satisfies
 \[
               \min_t\|V^*U(t)V\|^2\le \exp(-cd).
 \]
@@ -86,7 +86,7 @@ Every \(e(W_j^*)\le m^2\epsilon d\). Replace \(\Pi_j\) by \(F_j=W_j p_{k_j}^{\rm
 \(a_j=Dw\sum_{i>j} k_i\)
 with the sum over replaced factors. Indeed each local term on a site set can only violate tests touching it, at most D per site. Take the span over all terms.
 
-Choose an integer \(R>1\) with \(KDw/(R-1)\le(\log 2)/4\).
+Degrees grow to the left so that each new degree dominates the total support already introduced to its right. Choose an integer \(R>1\) with \(KDw/(R-1)\le(\log 2)/4\).
 Set \(b=1/(2qw\sum_{i=0}^{m-2}R^i)\) and \(k_j=R^{s-1-j}\lfloor bd\rfloor\) for \(1\le j<s\). Then \(qw\sum k_j\le d/2\), \(k_j\ge bd/2\) for large d. Take \(K\ell m^2\epsilon\le b(\log 2)/8\).
 Now \(K(a_j+\ell e(W_j^*))\le k_j(\log 2)/2\). The norm cost per replacement on that subspace is at most \(\rho=2^{-bd/8}\). Suffix norms grow by at most \(1+\rho\) per factor since the exact projector contracts. Unreplaced factors to the left are contractions. The total error is at most \((1+\rho)^{m-1}-1\le e^{-\gamma d}\) for large d and some \(\gamma>0\). The final compression is scalar by detection term by term. This proves the claim, including the trivial word of length one.
 
@@ -119,4 +119,4 @@ At an exact terminal gate the depth-r children are exactly scalar, since compres
 :ID: org:01a27670-f95a-75ab-b811-c9b6bce92e63
 :ADDED: [2026-12-14 Mon 14:24]
 :END:
-The bound is independent of n but the displayed constants can be extremely small. The fixed partition, bounded checks and bounded incidence are used. The proof concerns the best surviving input at a common time, without intermediate correction. The simultaneous rotation in [[file:../C1593/rigidity.org][the sharp benchmark]] shows the exponential order in distance cannot be strengthened uniformly for one-qubit sites. The exact toric result still determines the sharp value and direction dependence.
+The bound is independent of n but the displayed constants can be extremely small. The fixed partition, bounded checks and bounded incidence are used. The proof concerns the best surviving input at a common time, without intermediate correction. For a matching exponential scale take a minimum-weight nonscalar logical Pauli. A proper nonempty subproduct centralizing the checks would be a stabilizer up to phase by distance, so deleting it would shorten the logical. Rotating each factor by the same angle θ from 0 to π/2 therefore has compression \(\cos^d\theta\, I+i^d\sin^d\theta\,\bar P\). Its squared norm is at least \(\cos^{2d}\theta+\sin^{2d}\theta\ge2^{1-d}\) by averaging the two logical eigenvalues in squared modulus. See [[file:../C1593/rigidity.org][the sharp benchmark]]. The exact toric result still determines the sharp value and direction dependence.
