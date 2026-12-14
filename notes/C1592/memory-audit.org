@@ -1,0 +1,187 @@
+#+title: C1592 • Memory, thermal barriers and the low-energy logical factor
+#+date: 2026-12-14
+
+* Result and scope
+:PROPERTIES:
+:ID: org:01a27666-99f2-7343-9662-bedd38d6cc0e
+:ADDED: [2026-12-14 Mon 14:12]
+:END:
+Full text reads 0 of 11. All eleven are partial reads of primary
+preprints. The closest match is Wei et al., Lemma 20. The choice
+of a logical basis across *every* component and the closed-walk
+argument in transfer.org have a direct qutrit precedent. The
+soundness consequence also has a direct Pauli-path precedent in
+Campbell. Credit both steps even if derived independently.
+
+In the passages below I did not find the implication from a growing
+Pauli barrier B to exp(−Ω(B)) maximum survival at a common time
+along every continuous path of products over a fixed partition with
+projectively distinct exact logical endpoints. Here survival means
+the maximum over encoded inputs. A missing step even given the
+subsystem theorem is control of a product unitary on coherent
+low-energy inputs. A product can have support on every site.
+Compression of each local operator separately cannot be multiplied
+to obtain compression of the product, since the intermediate
+projections change it. This is my reading of the comparison, limited
+to the memory side. It grants no paper-level priority clearance.
+
+* Primary passages
+:PROPERTIES:
+:ID: org:01a27666-99f2-7343-9662-bedcf9ce42fd
+:ADDED: [2026-12-14 Mon 14:12]
+:END:
+For each item the key is arXiv followed by the unversioned identifier
+in the shared cache. Access was via https://arxiv.org/pdf/<id>,
+cached PDF and pdftotext extraction. Versions come from the PDF stamps.
+SHA-256 below identifies those bytes. Statements concern only the
+indicated portions, with comparisons to C1592 my own. No inference
+to separate journal versions.
+
+** Logical factors and dressed observables
+:PROPERTIES:
+:ID: org:01a27666-99f2-7343-9662-bedb0bf2aada
+:ADDED: [2026-12-14 Mon 14:12]
+:END:
+- Wei, Han, Li and Liu, arXiv:2609.40220v1 — partial.
+  Appendix C.1 Definition 13 and Theorem 15 statement, C.3 opening,
+  Theorem 19 statement and Lemma 20 with proof, (151)–(161), plus
+  the four memory references immediately before Theorem 19.
+  In Lemma 20, q counts sites of an operator. For ternary stabilizers
+  with possibly redundant checks and incidence Δ, B > 2t + ⌊q/2⌋Δ
+  gives a single tensor factor on the entire energy ≤ t subspace.
+  Every q-local operator compresses to identity on the logical factor
+  tensored with an auxiliary operator. They label edges by Paulis,
+  choose a reference syndrome and Pauli for each component and
+  translate closed paths back to the vacuum. They even give the
+  two-endpoint bound for decomposing a q-site edge. Theorem 19 treats
+  a specific embedding into qubit pairs including illegal sectors.
+  Theorem 15 uses linear barrier to lower-bound magic complexity.
+  For transfer.org the binary alphabet, the subadditive completed
+  energy and the one-site graph with a boundary strip change details.
+  The logical frame itself is already there in substance.
+  SHA-256 902a183536a0f26de1bcf5e1c29ecfe250f8a058099073043a919c824ca7792f
+- Chesi et al., arXiv:0907.2807v2 — partial.
+  Good-syndrome definition (59), discussion immediately following
+  and Lemma 1 through (62). If successive decoder corrections joined
+  by an elementary error differ only by gauge, the corrected observable
+  commutes with that error on the good input sector. This supplies
+  the interior commutation principle conditional on a decoder.
+  SHA-256 585605cfd604c9691930e40913bf5ebe40648978249bf9d0ff40415f47c003a1
+- Bombin et al., arXiv:0907.5228v2 — partial.
+  Dressed observables and critical syndromes (11), (13)–(16),
+  transversal gates discussion (17)–(19) and the following cleaning
+  argument, critical-syndrome decay bound (46), (48)–(49).
+  Correction-conjugated observables carry signs along Pauli
+  transitions. Their thermal decay estimate has a factor n times
+  critical probability. Their exact transversal argument already
+  uses cleaning to preserve syndrome-free regions. The thermal
+  estimate is averaged, and exact preservation assumes a gate
+  carrying the code into itself.
+  SHA-256 fb4d289a44466370af2e4112267665d1b200637dba812f255fd24a70e876fc58
+- Placke et al., arXiv:2412.13248v1 — partial.
+  pp. 8–9, Fig. 3 discussion from the choice of a typical bottleneck
+  subspace through the warning about arbitrary subspaces. They match
+  coherent error coefficients across logical partners of a reference
+  state to build a code. This is a precursor for aligned logical
+  sectors. The construction there uses a chosen bottleneck and
+  partners, whereas Lemma 20 above handles all components together.
+  SHA-256 ced628d0d9fefaac4836f5bf9d4aaa518c4dee691b4483acc6b778bf83c8370c
+
+** Pauli walks, correction and thermal estimates
+:PROPERTIES:
+:ID: org:01a27666-99f2-7343-9662-beda45868848
+:ADDED: [2026-12-14 Mon 14:12]
+:END:
+- Campbell, arXiv:1805.09271v6 — partial.
+  §IV opening, Lemma 3 and proof through (24). The bound from
+  soundness is f⁻¹(min((t−1)/C,(d_Q−1)/2)). The proof follows a
+  walk of single-qubit Paulis and finds the half-distance crossing
+  via minimum representatives modulo zero syndrome. This directly
+  anticipates the last soundness paragraph of transfer.org.
+  SHA-256 310b57e1fb978791a3fc7a7c2aafa7de3c85ca929ca4526b78d1ff744bbc14e6
+- Roberts and Bartlett, arXiv:1805.01474v3 — partial.
+  Local decomposition definition in the energy barrier discussion
+  and symmetric decomposition through (9). The intermediate operators
+  in this definition are Paulis. The extra symmetry restricts the
+  admissible walks.
+  SHA-256 5e9978d8776ddad2f91578ce50a67f5a6e18587c041910782f818deb4d7c8929
+- Bravyi and Haah, arXiv:1112.3252v1 — partial.
+  §V.B cutoff discussion and Lemma 1, (10). Assuming correction of
+  low-barrier Pauli errors, decoded trace error under the specified
+  Lindblad dynamics is bounded by a time and size prefactor times
+  an unnormalized thermal tail. Such a tail does not estimate
+  amplitudes along a chosen deterministic continuous path.
+  SHA-256 7838f985c0b5bf93e1cc08d292f84246594c9c49fa8ddc474c20e82aebe5d9b2
+- Gu et al., arXiv:2510.06659v2 — partial.
+  Appendix C, paragraph introducing Lemma C.4 and its statement.
+  This gives a concatenated decoder for errors of barrier at most
+  cL in the specified layer codes with Tanner input.
+  SHA-256 d31d84c7463550abd07d11c49f25be16b20ffae1cde7cf044b51260c6087251d
+- Hong, Guo and Lucas, arXiv:2403.10599v3 — partial.
+  Discussion following Fig. 2 from the quantum Gibbs sampler to
+  the comparison with classical self-correction. The hitting time
+  concerns syndrome measurement and stochastic Pauli updates for
+  hypergraph products. I did not check the appendix proof.
+  SHA-256 9f79d73bcaf226ccbc3653feb1992214ffab4cd74c53acaae5e61b8ee8c36eb6
+- Guo et al., arXiv:2507.21396v1 — partial.
+  Appendix C, free energy and confinement discussion before
+  Conjecture C.5 and its statement. The target is a free energy
+  barrier for a sequence of codes under random dynamics, conjectural
+  for the family in C.5.
+  SHA-256 ad71bc183e904fd454dcf0d796c8a7a44c1f740e04920aaf4cf670faaf232593
+- Yin et al., arXiv:2612.17294v1 — partial.
+  Theorem 7.3 statement (7.17)–(7.19) and §11 opening. The
+  conclusion is a bottleneck for the Gibbs state under additional
+  hypotheses including volume control for syndrome removal, used
+  for slow mixing. I did not check the imported hypotheses of
+  Theorem 6.7 or the proof.
+  SHA-256 f8db3c81522486bea1f5129d7eb6b16cf17cdcf605cd8647dea6cfe5298701b7
+
+* Search record
+:PROPERTIES:
+:ID: org:01a27666-99f2-7343-9662-bed9ae796a8a
+:ADDED: [2026-12-14 Mon 14:12]
+:END:
+On 14 December 2026 via web.run, W denotes search_query and L
+literature_search_query, one query per response, medium length.
+Parentheses give the leading result records screened in order,
+including repeated entries. Zero records means an explicit empty
+search response. W1 was repeated after an output parsing error.
+I inspected the title or header, URL and opening snippet through
+character 240 of W records. L used titles up to 110 characters,
+plus identifiers and snippet leads for selected hits. Human screen
+for direct logical-factor protection, thermal or Pauli barriers
+with a decoder, or extension to coherent paths. W7, W17 and W18
+were reference lookups. I followed the four memory pointers before
+Theorem 19, including the Chesi paper via an independent arXiv ID
+lookup confirmed against its PDF title. I stopped at the listed
+windows, those references and the selected passages. No recursive
+citation walk. Search snippets alone supply no theorem claims.
+
+- W1 (5)  "energy barrier" "dressed" logical observable quantum self correcting quantum memory syndrome local errors autocorrelation stabilizer good syndromes
+- W2 (6)  site:arxiv.org "energy barrier" stabilizer "logical" "Pauli" low-energy subspace autocorrelation quantum memory dressed observables
+- W3 (0)  site:arxiv.org "energy barriers" "Pauli" "unitary paths" quantum memory codes stabilizer quantum generalization circuit
+- W4 (0)  site:arxiv.org "energy barrier" "logical sectors" stabilizer memory low energy paths Hamiltonian 2026
+- W5 (0)  site:arxiv.org "dressed" "critical syndromes" self correcting quantum computers quantum memory local errors
+- W6 (4)  site:arxiv.org "energy barrier" low-energy "Pauli" circuits logical gates sequence arbitrary unitary operations memory 2026
+- W7 (1)  site:arxiv.org "self-correcting quantum computers" Bombin Pastawski
+- W8 (5)  site:arxiv.org quantum LDPC "logical" "energy barrier" local operators subspaces bottleneck quantum memories Pauli 2026
+- W9 (5)  site:arxiv.org "logical" "energy barrier" "paths" quantum memory coherent local unitaries quantum LDPC energy barriers 2026
+- W10 (2)  site:arxiv.org "energy barrier" "local unitaries" quantum memory stabilizer codes logical gates transversal ground space barriers 2026
+- W11 (4)  site:arxiv.org quantum memory "bottleneck" low energy states quantum LDPC passive operators logical arbitrary local dynamics
+- W12 (4)  site:arxiv.org low-energy stabilizer subspaces "logical" self correction quantum LDPC arbitrary perturbations lifetime 2026
+- W13 (0)  site:arxiv.org "energy barrier" memory "non-Pauli" logical stabilizer local quantum gates barriers paths
+- L14 (8)  quantum memory logical operators energy barriers quantum paths low energy stabilizer LDPC
+- L15 (8)  quantum memory quantum bottleneck low energy sectors local errors thermalization LDPC syndrome codeword
+- L16 (8)  energy barrier low energy quantum circuit paths non-Pauli logical gates quantum memory stabilizer code
+- W17 (1)  site:arxiv.org "Layer Codes as Partially Self-Correcting Quantum Memories" Gu
+- W18 (6)  site:arxiv.org "Thermodynamic stability criteria" Chesi
+- L19 (8)  subsystem code from energy barrier logical factor throughout low energy sector Pauli syndrome components quantum LDPC path
+- L20 (8)  energy barriers stabilizer logical gates continuous product unitaries Pauli paths transversal leakage
+
+All eleven targeted PDFs were accessible. No citation graph was
+enumerated. MathSciNet (institutional access), Google Scholar and
+zbMATH Open were NOT COVERED. No claim about unexamined sections,
+unselected results or the separate circuit connectivity and gate
+screens. This is a private comparison with no existing ledger verdict
+or public surface changed.
