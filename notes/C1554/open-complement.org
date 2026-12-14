@@ -1,0 +1,111 @@
+#+title: The finite condition via the complement of the graphs
+#+date: 2026-12-14
+
+Independent replacement for the de Rham paragraph of
+=sym5-fano-selmer= v0.7.0 §6.8.6, under the existing inputs.
+It uses the graph before [[file:odd-contraction.org][odd contraction]]. The rational
+Hecke projector and regulator passage in the release remain
+a separate option.
+
+* Put the extension inside geometric cohomology
+:PROPERTIES:
+:ID: org:01a27511-e445-70f3-9584-6cd58235912c
+:ADDED: [2026-12-14 Mon 08:00]
+:END:
+
+At a completion \(F_v\) above 29 let \(X\) be the smooth
+generic product of relative dimension eleven, and use the
+coefficient field \(K=\operatorname{Frac}\mathcal O\).
+Write geometric cohomology with twist six throughout.
+
+In the joint finite-dimensional commutative away image on
+geometric degrees eleven and twelve choose an operator equal
+to one on the selected degree-eleven summand and killing all
+of degree twelve. Such an operator exists by concentration
+and the Artin product decomposition. Take a representative
+as a finite \(K\)-linear combination of algebraic Hecke
+correspondences over the ground field. Applying it to the
+diagonal gives a class with support on a finite union \(Z\)
+of images of graphs at common refinements. Each has codimension
+at least six since the level projections are finite. The
+geometric supported class \(\zeta\) is Galois fixed and its
+ambient image vanishes. The only property of the coefficients
+used here is linearity in étale cohomology.
+
+Put \(U=X\setminus Z\). Semipurity gives
+\(H_Z^{11}(\bar X)=0\), for instance by stratification into
+smooth locally closed strata and purity. Thus
+\[
+ 0\to H^{11}(\bar X)\to H^{11}(\bar U)
+   \xrightarrow{\partial}
+   \ker(H_Z^{12}(\bar X)\to H^{12}(\bar X))\to0 .
+\]
+Pull back by the equivariant map \(K\to\ker\) sending \(1\)
+to \(\zeta\). The middle term is the subrepresentation
+\[
+          \{(w,t)\in H^{11}(\bar U)\oplus K:
+                                      \partial w=t\zeta\}.
+\]
+This formula also handles \(\zeta=0\).
+
+The boundary of the fixed supported class represents the
+Abel–Jacobi extension up to sign. Indeed in a compatible
+support, ambient and complement complex, represent the
+absolute supported class in the first two Galois columns by
+\((a,h)\) with \(da=0\), \(d h=\delta_G a\). Pick an ambient
+primitive \(r\) with \(dr=a\). The arithmetic edge is
+\(h-\delta_G r\). In the complement \(r\) lifts \(\zeta\),
+and its Galois coboundary comes from \(\delta_G r-h\) in
+ambient cohomology. The injection in the displayed sequence
+identifies the classes up to this sign. Higher columns do
+not affect the first edge. This computation may equally be
+made at finite coefficients after clearing denominators and
+then rationalizing, or by naturality of the localization and
+Hochschild–Serre boundaries. The injective arrow on the left
+uses semipurity, without a claim about injectivity of a
+cycle class map.
+
+Push out along the localized geometric projection and then
+the global integral odd coordinate after scalar extension.
+The resulting extension represents the original projected
+class up to sign since the chosen operator acts there as one.
+Subsequent pushouts are quotients of direct sums with the
+target representation.
+
+* Comparison and remaining inputs
+:PROPERTIES:
+:ID: org:01a27511-e445-70f3-9584-6cd4e50e21b6
+:ADDED: [2026-12-14 Mon 08:00]
+:END:
+
+Theorem 4.3 of [[https://arxiv.org/pdf/1309.7620v5#page=44][Nekovář–Nizioł v5]], third displayed comparison
+\(\rho_{\rm dR}\), gives de Rham cohomology representations
+for varieties over the local field. Their §2 definition of
+variety includes the smooth open \(U\). The comparison is
+Galois compatible. The third display is on p. 44 of the PDF,
+SHA-256 =97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0=.
+This is a directed read of the definition and comparison.
+Sol separately checked this input.
+
+The pullback extension is therefore de Rham by closure under
+subrepresentations and finite sums. Its indicated pushouts
+are de Rham by closure under quotients, since the geometric
+targets are themselves de Rham. No closure under arbitrary
+extensions is asserted. This proves the \(H^1_g\) condition.
+Retain §6.8.6 from the crystalline weight argument onwards,
+including \(H^1_g=H^1_f\), the Fontaine–Laffaille comparison
+and the torsion pushout. The proof does not invoke Theorem
+5.9's displayed indexing or the calculation of the sixth
+Chern class. The [[file:../C1558/contact.org][source question]] remains independent.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27511-e445-70f3-9584-6cd3556cde23
+:ADDED: [2026-12-14 Mon 08:00]
+:END:
+
+The apparent need for a rationally defined homologically trivial
+cycle comes from passing through a regulator on cycle groups.
+At the level of the extension, geometric vanishing and the open
+comparison suffice. This settles the coefficient-field issue
+for this step. There is no additional mystery in this reduction.

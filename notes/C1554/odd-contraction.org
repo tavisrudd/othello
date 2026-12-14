@@ -293,3 +293,18 @@ for the local conditions. No auxiliary joint quotient is used.
   the integral even computation, the deformation comparison and
   all other standing inputs of (D). This is a directed replacement
   argument, with no change to the released conditional statement.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27511-e21e-7427-90de-483d2af11e0b
+:ADDED: [2026-12-14 Mon 08:00]
+:END:
+
+The structural check asked which precision losses survive after
+contracting the graph. The odd loss is absent because the
+functional descends to the projected lattice. The even loss is
+controlled by [[file:even-defect.org][a specialization kernel]] supported on a single
+torsion group. Its vanishing in this geometry remains open.
+The support argument at the coefficient places has a separate
+[[file:open-complement.org][de Rham check]]. None of these changes verifies the common
+automorphic inputs.
