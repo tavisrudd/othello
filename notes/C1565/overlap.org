@@ -1,0 +1,248 @@
+#+title: C1565 · What changes in the spectral reconstruction argument?
+#+date: 2026-12-14
+
+* Decision
+
+I read one of the three internal sources in full and two in part.
+Fold the proof into the next revision of =sym5-fano-selmer= if it
+improves readability. A separate paper centred on the virtual
+discriminant would give the same arithmetic conclusion again.
+
+There is a sharper question about a reducible target. How can one
+character escape detection when all eigenvalue sets are known?
+Below I get a prime-power obstruction and a family with an exact
+criterion. The actual six-dimensional block already has a scalar
+of order seven, so the refinement saves no hypothesis there.
+This is an internal comparison. It makes no literature or priority
+claim.
+
+* What follows from what
+
+- [A] is an algebraic group statement. There is a common cocharacter
+  with matching, distinct weights. The target is irreducible, or
+  irreducible plus a character with a separating scalar of sufficiently
+  large order.
+- [B] works in dimension six at 29. Only the source needs a regular
+  Hodge–Tate grading. The target residual image need only contain
+  the indicated symmetric-power subgroup. Its proof builds a common
+  cocharacter before using the component argument.
+- [C] allows varying ranks and primes. It asks for the whole residual
+  representation to be a twisted symmetric power of a two-dimensional
+  representation with large image. At six and 29 this implies [B]'s
+  subgroup condition by restriction to commutators. The converse is
+  not a group-theoretic implication. For instance the full general
+  linear group contains the prescribed subgroup but its projective
+  image is much larger than a projective two-dimensional image over
+  the same residue field. This comparison asserts no Galois realization
+  of that example. [B] as stated has no variable-rank conclusion.
+
+The first case of [A] already implies the reconstruction in both
+[B] and [C] once one supplies a regular element. The only role
+of their residual hypotheses here is absolute irreducibility.
+Conversely, the abstract-group result below gives the first case
+of [A] by evaluating its cocharacter at 2. The reducible case
+requires the extra argument below. The literal Galois statements
+in [B] and [C] do not subsume [A]'s algebraic scope.
+
+* A single element suffices
+
+Here and below the deductions and examples are my own. Work over
+an algebraically closed field of characteristic zero. Let an arbitrary
+group \(\Gamma\) act on spaces \(W,D\) of the same finite dimension
+\(n\). Assume set containment
+\(\operatorname{Spec}W(g)\subseteq\operatorname{Spec}D(g)\) for
+every \(g\). Suppose there is an element \(h\) on which \(W\) has
+\(n\) eigenvalues with no ratio between distinct positions a root
+of unity. If \(D\) is irreducible, then \(W\simeq D\).
+
+** How [C] produces the element
+
+Take the open subgroup on which a stable lattice in \(W\) is fixed
+modulo \(\ell^2\). If no element there has simple spectrum, the
+discriminant polynomial in the exterior powers represents zero in
+the representation ring, by equality of the traces of its positive
+and negative parts. Restrict to a decomposition group over the
+chosen embedding. Exactness and tensor compatibility on de Rham
+representations take this class to
+\(\prod_{i<j}(t^{a_i}-t^{a_j})^2\), which is nonzero. Thus there is
+a regular \(h\). Its eigenvalues lie in
+\(1+\ell^2\mathcal O_{\overline{\mathbf Q}_\ell}\), a torsion-free
+group by the logarithm. This works also at two. The target needs
+no Hodge theory.
+
+** Immediate deduction from [A]
+
+Pass to semisimplifications. The eigenvalues \(\lambda_i\) of \(h\)
+are the same on both spaces by the dimension hypothesis. Replace
+\(h\) by a positive power killing the torsion of their finitely
+generated multiplicative group. No two eigenvalues coalesce.
+Write \(L\) for the resulting free abelian group of eigenvalues
+and choose \(b:L\to\mathbf Z\) separating the \(\lambda_i\).
+Such maps avoid finitely many proper hyperplanes.
+
+In corresponding eigenbases the joint closure contains the
+cocharacter acting by \(t^{b(\lambda_i)}\) on both copies.
+Indeed any polynomial relation on the powers of \(h\) is a sum
+of terms \(c_\alpha\alpha^m\) with \(\alpha\in L\). Group equal
+bases and use a Vandermonde matrix to see each coefficient is zero.
+Substitution \(\alpha\mapsto t^{b(\alpha)}\) preserves the relation.
+The same reasoning handles inverse determinants. The joint closure
+is reductive by faithfulness and semisimplicity, and the cocharacter
+lands in its identity component. Spectral containment is closed
+since it is the monic divisibility \(P_W\mid P_D^n\) for the
+characteristic polynomials. Apply [A]. An irreducible
+semisimplification leaves no extension ambiguity.
+
+** Direct proof without algebraic groups or interpolation
+
+Continue with the same eigenbases and replace \(W\) provisionally
+by its semisimplification. Let \(J\) be the normal subgroup generated
+by \(h\). For any fixed \(t_1,\ldots,t_k\) form
+\[
+ x=h^{m_0}\prod_{j=1}^k t_j h^{m_j}t_j^{-1}.
+\]
+All matrix entries are finite sums of exponentials in the integer
+variables \(m_j\). Their bases lie in \(L^{k+1}\). The group algebra
+is a Laurent polynomial domain and evaluation as functions of the
+\(m_j\) is injective by applying Vandermonde in each variable.
+The function
+\[
+   \operatorname{disc} W(x)
+   \big(\operatorname{tr} W(x)-\operatorname{tr} D(x)\big)
+\]
+vanishes, since simple spectrum forces equality with multiplicities.
+Its first factor is nonzero at \((1,0,\ldots,0)\). Therefore traces
+agree everywhere on \(J\).
+
+Restrictions of semisimple representations to \(J\) are semisimple.
+In each simple global summand the translates of one simple
+\(J\)-submodule span and are simple by normality. Thus trace equality
+identifies the restrictions. The spectrum of \(h\) makes them
+multiplicity-free. Identify the two actions on \(J\) and use a
+common eigenbasis for \(h\).
+
+Choose the index \(i\) minimizing \(b(\lambda_i)\). For arbitrary
+\(g\), scale both matrices at \(h^m g\) by \(\lambda_i^{-m}\).
+Row \(j\) of the matrix at \(g\) has now been scaled by
+\((\lambda_j/\lambda_i)^m\). The coefficients of the remainder in
+the monic divisibility test are polynomials in these row multipliers.
+Every nonempty product of multipliers with \(j\ne i\) has a base
+of strictly positive \(b\)-degree, so cannot have base 1.
+Vandermonde in \(m\) forces the constant terms to vanish.
+Consequently divisibility still holds on setting all rows except
+row \(i\) to zero. The characteristic polynomial on either side
+before taking powers is then \(X^{n-1}(X-Y(g)_{ii})\), for \(Y=W,D\).
+In particular
+\[
+         W(g)_{ii}\ne0\quad\Longrightarrow\quad W(g)_{ii}=D(g)_{ii}.
+\]
+
+Both actions permute the simple \(J\)-summands in the same way,
+since conjugation determines their isomorphism classes. On the
+stabilizer of the summand containing line \(i\), their operators
+on that summand differ by a scalar. For each stabilizing \(g\)
+choose \(k\in J\) with \(D(gk)_{ii}\ne0\). The orbit of the basis
+vector spans its simple summand, so such a \(k\) exists. The same
+scalar relates the operators at \(gk\), and the displayed implication
+forces it to be 1. Transport the identity intertwiner around the
+orbit. It is well-defined by the stabilizer calculation. For
+irreducible \(D\) this orbit exhausts the space.
+
+This proof also determines any constituent orbit that contains a
+line minimizing some separating degree map. The other orbits are
+where loss of multiplicity information can matter.
+
+* A boundary for one additional character
+
+Let \(W\) be semisimple and \(D=R\oplus\chi\) with \(R\) irreducible
+of dimension \(r\ge2\). Keep the spectral and regular-element
+hypotheses. Twist both spaces by \(\chi^{-1}\), writing \(R\) for
+the twisted block. The regular eigenvalue of the character is now 1.
+Choose the sign of the degree map so that a nontrivial eigenvalue
+is minimal. The direct proof recovers the entire \(R\)-orbit.
+The remaining line is a character \(\theta\) trivial on \(J\).
+
+Suppose \(s\) acts on \(R\) by \(\zeta I\) of finite order \(d>1\).
+Testing \(sh^m\) gives \(\theta(s)=1\), since no eigenvalue of
+\(R(h)\) is torsion and only finitely many \(m\) could give an
+accidental match. If \(\theta(g)^k\ne1\), testing \(g^k s^j\)
+for every \(j\) forces
+\[
+   \mu_d\ \subseteq\ \operatorname{Spec}
+                 ((\theta(g)^{-1}R(g))^k).
+\]
+Thus \(d>r\) suffices for uniqueness, as in [A]. More generally
+for each prime \(q\mid d\) put \(k=q^u\) with \(u\) large. The
+torsion eigenvalues of the matrix on the right then have orders
+prime to \(q\), while nontorsion eigenvalues stay nontorsion.
+Hence \(\theta(g)^{q^u}=1\). Two distinct prime divisors of \(d\)
+force \(\theta=1\), including when \(d\le r\).
+
+If \(d=p^s\) and \(\theta(g)\) has order \(p^a>1\), the same
+test gives \(r\ge d+(a-1)\varphi(d)\). At \(k=1\) it needs all
+\(d\) roots. For \(k=p^j\), \(1\le j<a\), it needs at least
+\(\varphi(d)\) further eigenvalues of exact order \(p^{s+j}\)
+before powering, one for each primitive root of order \(d\).
+
+** Exact test on a cyclic family
+
+Let a cyclic group of order \(r\) permute the \(r\) coordinates of
+the determinant-one diagonal torus in a single cycle. Form the
+semidirect product, and let \(R\) be its natural monomial
+representation. Its distinct torus lines form one orbit, giving
+irreducibility. The torus contains the scalar group \(\mu_r\)
+and a cocharacter of weights \(1,2,\ldots,r-1,-r(r-1)/2\).
+
+Among semisimple representations with the regular-element
+hypothesis, the spectral sets of \(R\oplus1\) determine it
+uniquely exactly when \(r\) has at least two different prime
+divisors. The forward recovery follows above with \(d=r\).
+For \(r=p^s\), take \(\theta\) trivial on the torus and of order
+\(p\) on the cyclic quotient. Every element outside its kernel
+permutes coordinates in one cycle. Its matrix on \(R\) has
+characteristic polynomial \(X^r-1\), since the product of its
+torus entries is 1. Both 1 and \(\theta(g)\) already occur.
+Thus \(R\oplus\theta\) has the same eigenvalue sets, even though
+its character differs. The common cocharacter also verifies
+regularity directly.
+
+* Mystery ledger · ej and tt
+
+- Settled. The regular-element argument removes the residual shape
+  and interpolation from the abstract proof. For the old rank-six
+  use the application still needs absolute irreducibility on each
+  branch, just as before.
+- Settled. An additional line can hide even with regular weights.
+  Two distinct prime factors in a scalar order rule this out.
+  The cyclic family distinguishes \(r=6\) from \(r=4,5,7,8\).
+- Open scope. The bound for higher \(p\)-power discrepancies is a
+  necessary condition only. The example realizes \(a=1\). I have
+  no second arithmetic use that needs the refinement. A broader
+  application or a general classification could change the
+  standalone decision. No such inference follows from this comparison.
+
+* Access and read depth
+
+All three requested items were accessible. The comparison used
+local files and tagged source blobs only. The hashes are SHA-256
+of the exact files, with no normalization. No public mirror,
+ledger or publication surface was changed.
+
+- [A] =sym5-fano-selmer= v0.6.0. Read depth =partial=.
+  Local mirror =~/src/math-papers/sym5-fano-selmer=, read by
+  =git show= at commit =0fb7435d5fd4ec66cf192887230657c020f235b7=.
+  =sections/06b-packet-comparison.tex= lines 231–293 and 453–481,
+  the reconstruction lemma, proof and application excerpt.
+  SHA-256 =befe7d35bd1266600efa90aa501995a52dde8a5991f28caffa69f136dc91cace=.
+- [B] =sym5-fano-selmer= v0.7.0. Read depth =partial=.
+  Same local mirror, read by =git show= at commit
+  =510a3fe97ede3e17c7ebbde13b79ce170a9bddfe=.
+  =sections/06b-packets.tex= lines 1–76 and 425–434, the
+  reconstruction lemma and proof, and the end of the rank-six
+  application with the opening of the odd comparison.
+  SHA-256 =dcf84a95c4254c776c399db776470c1ca5c8b4844d9241e5476e955df41e2bea=.
+- [C] [[file:../C1554/discriminant.org][Recover multiplicities from the discriminant]].
+  Read depth =full text=. Direct read of the entire internal
+  note dated 2026-12-14, lines 1–200, at repository commit
+  =9dec69944cf8a322e58bbcc9eb6b38a1f3928364=.
+  SHA-256 =9cbcfdab6e3d942abbcef99f37de8b277b5dded3b7157acdae6dd4b9cbf4b91a=.
