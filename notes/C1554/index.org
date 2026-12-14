@@ -48,7 +48,8 @@ map distinguishing the unconditional algebraic results from each
 analytic input and identify the first unresolved inference, if any.
 
 Start with [[file:two-routes.org][the two conditional deductions]] and the [[file:../C1555/specialist.org][question at 89]].
-Check rational raised and fixed odd packet reconstruction after [[file:adjoint-check.org][the adjoint audit]].
+Check the Hecke normalization and generic inner-form packet counts in [[file:packet-check.org][the reduced comparison]].
+- [[file:adjoint-check.org][Polarized tangent and split descent]]
 - [[file:trace-action.org][Trace action and adjoint alternative]]
 - [[file:truncated.org][Rank bypass]] · [[file:filtered-check.org][Filtered cycle and incidence audit]]
 

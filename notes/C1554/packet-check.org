@@ -1,0 +1,223 @@
+#+title: What the two packet comparisons must detect · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed audit after [[file:adjoint-check.org][the split descent]]. Terra checked the even
+reconstruction and normalization. Sol suggested separating the
+odd block with tame and wild inertia. The last section uses the
+image lattice before applying the even operator. This changes
+which packet information is needed for the direct argument.
+It does not establish Peng's full cohomology hypothesis.
+
+* Common input
+:PROPERTIES:
+:ID: org:01a27299-fbd5-743f-ba9c-1a162b73145a
+:ADDED: [2026-12-13 Sun 20:30]
+:END:
+
+Use [[file:split-test.org][the split genericity test]], the generic packet count and
+Hodge lines in [[file:reconstruction.org][reconstruction.org]], and [[file:containment.org][spectral containment]].
+Keep the distinction between the multiplicity space W of one
+finite part and its copies at a chosen level. At a completely
+split prime different from ℓ, take the same square root of p
+under the chosen complex and ℓ-adic identifications for
+normalized induction, Satake and the local half twist. The
+definition immediately before Daniels–van Hoften–Kim–Zhang II
+5.5.10 includes the twist d/2, as does I v3 Theorem 9.7.
+The determinant-character argument distinguishes inversion.
+It cannot repair inconsistent choices of square root.
+Use the subquotient assertion only, with the datum and level
+conditions of containment.org. Continue by density to
+\[
+ \mathrm{Spec}(W(g))\subseteq\mathrm{Spec}(D(g))
+ \quad(g\in G_F)
+\]
+as sets, in the matched orientation and with the same twists.
+Here D is the semisimple system for the transfer. Equalities
+of multiplicities require an argument.
+
+* Raised rank six
+:PROPERTIES:
+:ID: org:01a27299-fbd5-743f-ba9c-1a15a05232d4
+:ADDED: [2026-12-13 Sun 20:30]
+:END:
+
+Use the given absolutely irreducible residual symmetric fifth
+power. The six simple Hodge degrees of W are supplied by the
+simple generic parameter and multiplicity one. Apply the
+Hodge grading to the joint reductive closure H of the actions
+on the semisimplification of W and on D. As in reconstruction.org
+lift the grading torus through a maximal torus of the identity
+component. A positive multiple of the grading cocharacter
+lifts, which suffices. The six distinct torus weights of W
+must all occur on D by spectral containment on the torus
+and irreducibility of the torus as a variety. Hence the two
+restrictions to the identity component have the same character.
+
+Here is a shorter check of the disconnected step on these
+fibres. D is irreducible by its reduction. Its connected
+restriction is multiplicity free by the distinct torus weights.
+The finite permutation group on its irreducible summands has
+order dividing 6!. The kernel in the Galois group therefore
+still has residual image containing the given image of
+$\mathrm{SL}_2(\mathbf F_\ell)$ in the fifth symmetric power.
+Indeed the residual image modulo that kernel's image has order
+prime to ℓ, and the elementary unipotents generating this
+subgroup have order ℓ. Restriction to the kernel remains
+irreducible by intersecting with the stable lattice and
+reducing. Each connected summand is stable under the kernel,
+so there is just one. The connected restriction of W is
+therefore irreducible too.
+
+After identification on the connected group the two actions
+differ by a scalar character of the component group by Schur.
+Choose the Borel for which the unique maximal grading weight
+is highest. In every component choose g normalizing that Borel
+and torus. Its action fixes the highest weight line since
+the connected representation is irreducible and preserved.
+For s in the torus the W-eigenvalue on that line is a constant
+times its highest character evaluated at s. By containment
+on gs it must satisfy identically one cycle factor of D on
+the permuted torus lines. For a cycle of length d this
+requires the sum of its weights to be d times the highest
+weight. Pair with the grading. The strict maximum forces the
+singleton highest line itself. Thus the scalar character is
+one on every component. This gives actual equality, since
+an irreducible semisimplification leaves no extension.
+No assumption about large characteristic-zero monodromy of
+a raised form enters this step.
+
+* Fixed odd character only
+:PROPERTIES:
+:ID: org:01a27299-fbd5-743f-ba9c-1a149bd1eaf0
+:ADDED: [2026-12-13 Sun 20:30]
+:END:
+
+Normalize to weight zero, so $D=R_6\oplus1$. Keep the fixed
+auxiliary transfer by strong multiplicity one. The following
+uses its actual local data at 349 or the replacement q of
+[[file:../C1555/field.org][the second fibre]]. Inertia has an element h acting by
+$\mathrm{diag}(\zeta I_6,1)$ with ζ of order seven. The
+six wild characters of order q are distinct and form one
+tame orbit. These assertions use the prescribed induced local
+parameter. Its local irreducibility rules out a nilpotent
+operator on that block, and the singleton has distinct inertia.
+
+For each occurring finite part, the archimedean sign of the
+character block is fixed by the remaining labels. Atobe A.4
+and the generic multiplicity formula leave only the singleton
+negative-coordinate label or its six-label complement. Hence
+$\dim W\le6$ with distinct Hodge degrees. No existence of
+a second finite part at the auxiliary place is required.
+
+1. In the joint reductive closure on $W^{ss}$ and D the
+   kernel of the projection to D acts unipotently by spectral
+   containment. It is a normal unipotent subgroup, hence
+   trivial in characteristic zero. Thus h acts centrally
+   on $W^{ss}$ because it does so on D. Its only possible
+   eigenvalues are one and ζ.
+2. For any eigenvalue a of g on the h-fixed part, test
+   $gh^j$ for all seven j. If a differs from one, seven
+   distinct values would have to lie in the six roots of
+   $R_6(g)$. Thus the fixed part is trivial by semisimplicity.
+   For an eigenvalue on the ζ-part, choose j with
+   $a\zeta^j\ne1$. It follows that a occurs on $R_6(g)$.
+3. On wild inertia this last part factors through the finite
+   elementary abelian q-group seen by $R_6$. Indeed the
+   kernel already acts trivially by step 1. Every character
+   on the ζ-part equals one of the six prescribed characters.
+   Otherwise the kernels of six nontrivial character ratios
+   cover the group, impossible since $q>6$. Tame conjugation
+   forces all six to occur together. Thus a nonempty ζ-part
+   uses the entire dimension allowance.
+4. If the ζ-part is absent, the semisimplification is trivial
+   and distinct Hodge degrees allow at most one copy. The
+   actual W is then trivial. Otherwise the wild orbit already
+   forces irreducibility since each line occurs once and
+   tame inertia permutes them transitively. In particular no
+   mixed extension is possible in either case. On this latter
+   W all moving Frobenius roots lie among those of the six-block,
+   so reduce outside the prime field by the avoiding condition.
+
+Consequently the average of the first seven powers of h
+on the fixed odd lattice is globally equivariant, with
+trivial image. This follows on each rational W first and
+then integrally by torsion freeness. The argument needs no
+global identification of the six-dimensional complement.
+
+* Apply the odd operator first
+:PROPERTIES:
+:ID: org:01a27299-fbd5-743f-ba9c-1a1329a02b57
+:ADDED: [2026-12-13 Sun 20:30]
+:END:
+
+Let B be the transported odd lattice, A the raised even lattice,
+and $u_1=\varpi^{h_1}e_1$ the fixed integral Hecke operator of
+[[file:truncated.org][the scalar construction]]. Define $B_*=u_1B$ inside B.
+It is free over O even if the inclusion i is not saturated.
+Write $v:B\twoheadrightarrow B_*$ for this operator with
+restricted codomain, so $iv=u_1$. Its rational image is
+contained in the fixed eigenspace just checked. The transport
+argument in [[file:odd-minimum.org][odd-minimum.org]] still requires concentration,
+local compatibility and a unit intertwiner on all contributors.
+It makes B unramified at w. No comparison of the global
+Galois multiplicity spaces of other odd characters is used.
+
+Write $D(V)=H^1(I_w,V)$ here. Put $D_*=D(A\otimes B_*)$,
+and let P project to its residual-one Frobenius summand.
+By the preceding exclusion and the even tame computation,
+$PD_*$ is supported on the distinguished target line of
+the even quotient tensored with the trivial odd summand.
+Thus the even annihilator and character identities of
+adjoint-check.org hold on $PD_*$ alone. There is no need
+to assert them on all of $D(A\otimes B)$.
+
+Extend the tested scalar on Y to an O-linear f on the whole
+$D(A\otimes B)$ with values in K/O as before. On $D_*$
+take the functional
+\[
+ d\longmapsto f\big(D(1\otimes i)\,u_0 P d\big).
+\]
+It has values killed by $\varpi^L$, and has the even
+eigencharacter. On the original boundary y take
+$d=D(1\otimes v)y$. This is Φ-fixed so $Pd=d$.
+The argument of f is exactly $u_0u_1y$ in Y for the chosen
+away representative of $u_0$. No injectivity of $D(1\otimes i)$
+is asserted. The scalar valuation in $A_L$ is
+$a+h_0+h_1$. Reduce to m and use right exact tame
+coinvariants for the even specialization. The global odd
+coordinate is v followed by the h-average and a basis
+coordinate on its free trivial image. The complement has
+zero singular cohomology by the residual exclusion. The
+finite even coordinate is unchanged.
+
+This removes the separate odd quotient torsion loss b.
+There is no odd eigenideal quotient left to clear. One
+sufficient inequality is now
+\[
+ m>a+h_0+h_1+c.
+\]
+The cost of the integral odd projector remains in $h_1$.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27299-fbd5-743f-ba9c-1a12677e2bae
+:ADDED: [2026-12-13 Sun 20:30]
+:END:
+
+The disconnected rank-six step passes under the simple
+Hodge count and spectral input. The fixed odd step needs
+only the sign bound, the inertia orbit and the same
+containment. Applying the odd operator first avoids the
+global odd comparison off the fixed character. It does
+not remove the local transfer conditions for transport.
+The remaining review priority is the common input itself,
+especially the normalization of the cohomological Hecke
+action and the applicability of the global generic packet
+count to the actual inner forms. No unconditional verdict
+or public revision follows from this directed audit.
+
+Partial primary reads with hashes in [[file:containment.org][containment.org]]
+and [[file:reconstruction.org][reconstruction.org]]. [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]]
+4145–4184, [[https://arxiv.org/abs/2408.01348v3][I v3]] 7213–7229,
+[[https://arxiv.org/abs/1610.07794v1][Atobe]] 4870–4934, [[https://arxiv.org/abs/2103.07956v3][Chen–Zou]] 549–590.
+Local data in sym5-fano-selmer §6b and C1555 field.org.
