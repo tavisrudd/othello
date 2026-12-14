@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1551
+:LANE:     main
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis requested ej3 and priority judo after C1550. Verify algorithmic extensions and sharp targets privately.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a271ed-86e3-7260-8200-f80871498ca1
+:ADDED: [2026-12-13 Sun 17:22]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-13 Sun 17:22]
+  Note: Test fixed failure budgets, arbitrary-field certificates and sharp geometry extensions.
+  Agent: gpt-6.3-astra-medium
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1551 — Test higher failure budgets and priority ceilings for resilient selection
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a271ed-86e3-7260-8200-f80735ac6f80
+:ADDED: [2026-12-13 Sun 17:22]
+:END:
+
+Test higher failure budgets and priority ceilings for resilient selection
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a271ed-86e3-7260-8200-f806b1e0eb48
+:ADDED: [2026-12-13 Sun 17:22]
+:END:
+
+Private proof checks in notes/C1551/. Follow [[file:../C1550/ledger.org][C1550 priority audit]]. No release changes.
+
+* TODO Test higher failure budgets and priority ceilings for resilient selection
+:PROPERTIES:
+:ID: org:01a271ed-86e3-7260-8200-f805b2742dc7
+:ADDED: [2026-12-13 Sun 17:22]
+:END:
+
+Separate proved advances from parameter limits and comparison gaps.
