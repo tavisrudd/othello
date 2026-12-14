@@ -1,0 +1,48 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1568
+:LANE:     cubic-threefolds
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1567 related-paper check found a dependency on the earlier analytic claim. Separate the derivative-only estimate from claims using (P) or (D).
+:CREATED_BY: gpt-6.3-astra-xhigh
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2758b-fdb4-7688-b0a6-d6ba1c5b6c78
+:ADDED: [2026-12-14 Mon 10:13]
+:END:
+#+title: C1568 — sym5-fano-heights — qualify the use of central vanishing for 176c2
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2758b-fdb4-7688-b0a6-d6b9f84c3fa4
+:ADDED: [2026-12-14 Mon 10:13]
+:END:
+
+[[file:../C1567/index.org][C1567]] and [[file:../C1554/hypotheses.org][C1554]] retain assumptions (P) or (D) for analytic
+order two. The opening of [[file:../../papers/sym5-fano-heights/sym5_fano_heights.tex][sym5-fano-heights]] still cites that
+conclusion without its hypotheses. The basis at seven stands separately.
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2758b-fdb4-7688-b0a6-d6b86765f009
+:ADDED: [2026-12-14 Mon 10:13]
+:END:
+
+Scope after approval is =papers/sym5-fano-heights/=, its summary
+entries as required and this card. Check its formal annotations before
+touching any dependent claim. Keep the evidence and public version
+history intact.
+
+* TODO sym5-fano-heights — qualify the use of central vanishing for 176c2
+:PROPERTIES:
+:ID: org:01a2758b-fdb3-75a7-8b99-45c056b9ba8c
+:ADDED: [2026-12-14 Mon 10:13]
+:END:
+
+Trace each use of central vanishing. Preserve the unconditional
+second-derivative enclosure in [[file:../../papers/sym5-fano-heights/sections/analytic-enclosure.tex][the comparison]]. Require (P) or (D)
+where identifying the leading term or invoking the sharper bound.
+Check the README, abstract, theorem statements and proof dependencies.
+Record the disposition, scoped checks and standalone replay here.
