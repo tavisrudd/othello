@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations},
+ pdfauthor={Tavis Rudd}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\FF}{\overline{\mathbf F}_{\ell}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ind}{Ind}
+\newcommand{\coverage}[1]{}
+\newcommand{\uses}[1]{}
+\newcommand{\proves}[1]{}
+\newcommand{\imports}[1]{}
+\newcommand{\evidence}[1]{}
+\title{Forced Frobenius Ratios in\\Conjugate-Orthogonal Weil Representations}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a criterion for avoiding a prescribed finite set of ratios
+between residual Frobenius eigenvalues in an irreducible
+conjugate-orthogonal Weil representation. We fix an unramified
+quadratic extension of a \(p\)-adic field, with \(p\) odd, and an
+even dimension \(n\). The eigenvalues themselves can always avoid
+any finite set. Arbitrary simultaneous exclusions of eigenvalues and
+ratios are possible exactly when twice the prime-to-\(p\) part of
+\(n\) divides \(q^2-1\), where \(q\) is the residue cardinality of
+the ground field. For a given ratio set, the obstruction comes from
+one cycle of Frobenius on the constituents over wild inertia.
+We realize the permitted cycle lengths by induction and vary the
+products around paired cycles by changing the Frobenius lift.
+For a single forbidden ratio, two irreducible summands always suffice
+on a common lift, and sometimes both are necessary.
+\end{abstract}
+
+\section{The ratio criterion}\label{sec:criterion}
+
+Let \(K/\Q_p\) be finite, with \(p\) odd and residue cardinality
+\(q\), and let \(E/K\) be unramified quadratic. For a lift
+\(F\in W_K\) of arithmetic Frobenius, \(F^2\) is an arithmetic
+Frobenius of \(E\). We wish to choose a representation \(\rho\)
+of \(W_E\) and a lift \(F\) so that the eigenvalues of
+\(\rho(F^2)\) avoid a finite list after reduction modulo \(\ell\).
+What changes if we also prescribe a list of forbidden ratios?
+
+One cycle explains the difference. If Frobenius permutes \(h\)
+lines cyclically, its characteristic polynomial on them is \(X^h-a\).
+Changing \(a\) moves the roots but leaves their ratios unchanged.
+The same constraint holds for cycles of higher-dimensional spaces.
+The problem is to decide which cycles are forced by conjugate duality
+and which ones we can arrange.
+
+Fix a prime \(\ell\ne p\) and a positive even integer \(n\).
+Use smooth representations over \(\overline{\Q}_\ell\). We call
+\(\rho\) \emph{conjugate-orthogonal} if for some \(S\in W_K\setminus W_E\)
+there is a nondegenerate bilinear form \(D\) satisfying
+\begin{equation}\label{eq:sign}
+\begin{split}
+ D(\rho(x)v,\rho(SxS^{-1})w)&=D(v,w)\qquad (x\in W_E),\\
+ D(w,v)&=D(v,\rho(S^2)w).
+\end{split}
+\end{equation}
+The first condition alone expresses conjugate self-duality.
+For \(h\in W_E\) change \(S\) to \(S'=hS\) and set
+\(D'(v,w)=D(v,\rho(h^{-1})w)\). The first identity persists
+by substitution, and the second gives
+\[
+ D'(w,v)=D(v,\rho(ShS)w)=D'(v,\rho((S')^2)w).
+\]
+Thus the lift used in the pairing can be chosen independently of \(F\).
+
+For finite \(B\subset\FF\) and \(C\subset\FF^\times\) we require
+the residual eigenvalues of \(\rho(F^2)\), indexed with multiplicity,
+to satisfy
+\begin{equation}\label{eq:tests}
+ \lambda_i\notin B,\qquad
+ \lambda_i/\lambda_j\notin C\quad(i\ne j).
+\end{equation}
+In particular \(1\in C\) requires distinct residual eigenvalues.
+Write \(R_\ell(h)\) for the nonidentity \(h\)-th roots of unity in
+\(\FF\), with \(1\) adjoined if \(\ell\mid h\).
+These are precisely the ratios with different indices among the
+roots of \(X^h-a\) for any \(a\in\FF^\times\).
+
+Write \(n=p^a2^k m\) with \((m,2p)=1\). Define
+\begin{equation}\label{eq:indices}
+ t=\max\{0,k+1-v_2(q^2-1)\},\qquad
+ H_f=\lcm\big(2^tf,\ord_{m/f}(q^2)\big)\quad(f\mid m),
+\end{equation}
+where \(\ord_b\) is multiplicative order modulo \(b\) and
+\(\ord_1(q^2)=1\).
+
+\begin{theorem}\label{thm:criterion}\coverage{absent}\uses{prop:obstruction,prop:attainment}
+Fix a finite \(C\subset\FF^\times\). The following are equivalent.
+\begin{enumerate}
+\item For every finite \(B\subset\FF\) there exist a finite-image
+irreducible conjugate-orthogonal representation \(\rho\) of \(W_E\)
+of dimension \(n\), with absolutely irreducible reduction, and an
+arithmetic lift \(F\) over \(K\) satisfying \eqref{eq:tests}.
+\item For at least one divisor \(f\) of \(m\),
+\(C\cap R_\ell(H_f)=\varnothing\).
+\end{enumerate}
+For necessity it suffices to solve the test for
+\(B_*=\bigcup_{1\le j\le n}\{\lambda\in\FF:\lambda^{2j}=1\}\).
+Here one may allow either sign of conjugate self-duality, finite
+inertia image and unit Frobenius eigenvalues, with no hypothesis
+on the reduction.
+\end{theorem}
+
+The divisor \(f\) records the prime-to-\(p\) part of the number
+of inertia constituents. Inside each such constituent tame inertia
+permutes the wild constituents cyclically. Conjugation followed by
+duality gives a square root of the Frobenius permutation. The
+exclusion of \(B_*\) forces its cycles to be even. From its affine
+action on the tame indices we find a single Frobenius cycle whose
+length is divisible by \(H_f\). Conversely we construct an induction
+in which every Frobenius cycle has length dividing \(H_f\).
+A normal basis lets us vary the scalar products along the cycles
+in reciprocal pairs, even after reduction.
+
+\begin{corollary}\label{cor:arbitrary}\coverage{absent}\uses{thm:criterion}
+Every finite entry set \(B\) can be avoided. Every pair of finite
+sets \(B,C\) can be avoided if and only if
+\[
+                    2n_{p'}\mid q^2-1,\qquad n_{p'}=2^k m .
+\]
+\end{corollary}
+\begin{proof}
+Take \(C=\varnothing\) for the first assertion. For the second,
+if no \(H_f\) equals \(1\), the union of all \(R_\ell(H_f)\)
+obstructs every choice. Equality \(H_f=1\) requires and suffices
+that \(f=1\), \(t=0\) and \(m\mid q^2-1\).
+\end{proof}
+
+For example, in dimension ten over a field with \(q=3\),
+the two values are \(H_1=2\) and \(H_5=5\). In characteristic
+seven we can avoid either \(-1\) or a primitive fifth root.
+To avoid \(-1\) we must allow the fifth roots when \(B=B_*\).
+To avoid the fifth roots we must allow \(-1\). No irreducible
+parameter passes both tests together.
+
+\paragraph{Relation to earlier work.}
+Peng asks immediately before Lemma~A.1.3 of~\cite{Peng} for
+a supercuspidal representation satisfying the entry exclusions
+of Definition~A.1.2. The lemma allows a sum of two-dimensional
+parameters and also excludes \(q^2\) from the entries and ratios,
+under a restriction on \(\ell\). Corollary~\ref{cor:arbitrary}
+answers the entry question. Section~\ref{sec:application} treats
+the two signs involved and the additional ratio. The ordinary
+orthogonal construction of~\cite[Lemma~A.2.2]{Peng} already gives
+a useful case by restriction. We spell out that deduction there.
+
+Bushnell and Henniart~\cite[\S1.4]{BH} describe Weil representations
+by induction from a tame parameter field. On the representation
+side, S\'echerre~\cite[Lemma~5.15 and Proposition~9.8]{Secherre}
+proves oddness results for the residue degree of a tame parameter
+field and the relative degree of a conjugate self-dual type under
+the respective unramified hypotheses. We work directly with
+the permutation in the Weil representation. Its order alone could
+combine prime powers from several cycles. The ratio test requires
+those prime powers on one cycle.
+
+\input{obstruction}
+\input{construction}
+\input{choices}
+\input{application}
+
+\section*{AI assistance disclosure}
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

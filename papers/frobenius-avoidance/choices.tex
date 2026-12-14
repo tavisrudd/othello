@@ -1,0 +1,183 @@
+\section{One ratio and two orders of choice}\label{sec:choices}
+
+\subsection{One forbidden ratio}
+
+For \(\gamma\in\FF^\times\) put
+\[
+           e_\ell(\gamma)=
+           \begin{cases}
+             \ord(\gamma)&\gamma\ne1,\\
+             \ell&\gamma=1 .
+           \end{cases}
+\]
+Then \(\gamma\in R_\ell(h)\) exactly when \(e_\ell(\gamma)\mid h\).
+Thus a single forbidden ratio depends only on a greatest common
+divisor. The dimension-ten example shows why this simplification
+fails for a list.
+
+\begin{corollary}\label{cor:gcd}\coverage{absent}\uses{thm:criterion}
+The ratio \(\gamma\) is forced for \(B_*\) precisely when
+\(e_\ell(\gamma)\) divides
+\[
+       \gcd_{f\mid m}H_f
+        =2^t\prod_{s^b\parallel m}
+                 s^{\lceil v_s(\ord_{s^b}(q^2))/2\rceil},
+\]
+where \(s\) runs over the prime divisors of \(m\).
+Otherwise \(\gamma\) can be avoided for every finite \(B\).
+\end{corollary}
+\begin{proof}
+The criterion gives the assertion with the gcd. Since
+\(H_m=2^t m\), only the displayed primes matter and the
+\(2\)-part is exact. Fix \(s^b\parallel m\), put
+\(c=v_s(\ord_{s^b}(q^2))\), and prescribe \(v_s(f)=i\).
+The \(s\)-valuation of \(\ord_{s^{b-i}}(q^2)\) is
+\(\max(0,c-i)\). Indeed, starting with the order modulo \(s\),
+each multiplication of the exponent by \(s\) raises the
+valuation of the difference from \(1\) by one, since \(s\)
+is odd. The formula includes \(i=b\). The least possible
+valuation of \(H_f\) at \(s\) is therefore \(\max(i,c-i)\),
+attained by putting every other prime power of \(m\) into \(f\).
+Minimizing over \(i\) gives \(\lceil c/2\rceil\).
+\end{proof}
+
+\subsection{Representations chosen before the exclusions}
+
+A fixed finite list of finite-image representations cannot
+serve unbounded entry sets. We could include every eigenvalue
+of every element of every image in \(B\). Now impose bounds
+\(|B|\le b_0\) and \(|C|\le c_0\), and ask for a list of
+representations from which \emph{one} can be chosen, along
+with a lift, after the tests are known. Require success on all
+tests for which Theorem~\ref{thm:criterion} gives existence.
+
+Let \(\HH\) consist of the distinct divisibility-minimal
+integers among the \(H_f\). Let \(\mathcal R_\ell\) consist
+of the distinct inclusion-minimal sets among the \(R_\ell(H_f)\).
+
+\begin{theorem}\label{thm:advance}\coverage{absent}\uses{prop:obstruction,prop:attainment}
+At fixed \(\ell\), a list of \(|\mathcal R_\ell|\) representations
+as in Theorem~\ref{thm:criterion} suffices. A list of \(|\HH|\)
+complex finite-image conjugate-orthogonal representations suffices
+simultaneously for all \(\ell\ne p\) and every embedding of their
+fields of definition into \(\overline{\Q}_\ell\), with absolutely
+irreducible reductions. Both sizes are optimal if
+\(b_0\ge n(n+1)\) and \(c_0\ge|\HH|-1\).
+\end{theorem}
+
+\begin{proof}
+Choose one \(f\) for each minimal object in the relevant order.
+Take \(N\) in \eqref{eq:size} using \(b_0,c_0\).
+The inducing characters take values in roots of unity of
+\(p\)-power order, so the same construction can be made over
+a cyclotomic field and the diagonal variation survives every
+indicated embedding and reduction. At a fixed \(\ell\), every
+admissible \(C\) misses some minimal set. For the uniform version
+use \(h\mid H\Rightarrow R_\ell(h)\subseteq R_\ell(H)\).
+Proposition~\ref{prop:attainment} supplies the lift in both cases.
+
+For the lower bound take \(B=B_*\), of size at most
+\(\sum_{j=1}^n2j=n(n+1)\). For each \(S\in\mathcal R_\ell\)
+choose one element of \(S'\setminus S\) for every other
+\(S'\in\mathcal R_\ell\), and let these elements form \(C_S\).
+There are at most \(|\HH|-1\) of them. This test is possible
+through \(S\). Any representation passing it has an intrinsic
+number \(g\) of inertia constituents. By
+Proposition~\ref{prop:obstruction}, every minimal set contained
+in \(R_\ell(H_{g_{p'}})\) must equal \(S\). The representation
+cannot pass a second such test, even with a different lift.
+
+Finally take one \(\ell\ne p\) larger than all the \(H_f\).
+Then inclusion between the sets \(R_\ell(H_f)\) is exactly
+divisibility of the indices, by testing primitive roots.
+The fixed-prime lower bound gives the uniform one.
+\end{proof}
+
+For \(q=3\) and \(n=50\), the values of \(H_1,H_5,H_{25}\)
+are \(10,10,25\). Indeed \(9^5\equiv-1\pmod{25}\) and
+\(9^2\not\equiv1\pmod{25}\). Two choices are needed uniformly
+for large bounds. In characteristic five,
+\(R_5(25)=\{1\}\subsetneq R_5(10)=\{1,-1\}\), so one suffices.
+
+\subsection{Prescribed summands on a common lift}
+
+Return to a fixed \(\ell,C\), and allow the representation to
+depend on \(B\). This time we use \emph{all} the summands of
+a prescribed partition of \(n\). The same lift must work on
+every summand, and the test includes ratios across summands.
+
+\begin{theorem}\label{thm:sums}\coverage{absent}\uses{thm:criterion,lem:tower,lem:diagonal,prop:attainment}
+Fix \(n=n_1+\cdots+n_j\) with positive parts. For every finite
+\(B\) there exists a sum of pairwise inequivalent finite-image
+irreducible conjugate-orthogonal representations of \(W_E\)
+of degrees \(n_i\), each with absolutely irreducible reduction,
+passing \eqref{eq:tests} on a common arithmetic lift if and only if
+each \(n_i\) is even and satisfies the divisor condition of
+Theorem~\ref{thm:criterion} in its own degree for \(C\).
+\end{theorem}
+
+\begin{proof}
+Take \(B_*\) in degree \(n\). In odd degree the reciprocal
+spectrum of \(F^2\) contains \(1\) or \(-1\). For even parts
+the obstructing set in that degree is contained in \(B_*\),
+so necessity follows summand by summand.
+
+For sufficiency, choose an allowed divisor for each part.
+We first arrange the projections of a single \(F\) in the
+fields of Section~\ref{sec:construction}. A common uniformizer
+could impose incompatible translations on nested tame radicals.
+Instead we choose the uniformizer separately in each tower.
+
+Nest the cyclic \(p\)-extensions inside the largest one, and let
+\(D_1\) be the least common multiple of the tame degrees \(d\).
+Choose \(F\) fixing the largest cyclic field and a \(D_1\)-th
+root of a uniformizer \(\pi\) of \(K\). As in
+Lemma~\ref{lem:tower}, the product with a tame splitting field
+allows this choice with arithmetic action on the residue field.
+For one part, let \(y\) be the induced \(d\)-th root of \(\pi\)
+and choose a root of unity \(\delta\) of order prime to \(p\)
+such that
+\[
+                        \delta^{q-1}=\zeta_d^b
+\]
+for the \(b\) in that lemma. Then \(\delta^d\in K\) since it is
+fixed by arithmetic Frobenius. Thus \(z=\delta y\) has \(d\)-th
+power a uniformizer of \(K\), and \(Fz=\zeta_d^b z\).
+With \(\phi\) fixing this \(z\), the projection of \(F\) is
+exactly \(\tau^b\phi\). Each pairing can use its own lift \(S\).
+
+Now construct the representations successively. For each
+new part restrict \(x\) in Proposition~\ref{prop:attainment}
+to inertia of the compositum of all the towers \(X\), intersected
+with the kernels of the earlier summands. This is open in the
+current \(I_X\) since the earlier images are finite. Choose
+the depth \(N\) \emph{after} this restriction. The change
+\(F\mapsto xF\) preserves every prescribed projection.
+For each earlier summand \(\rho_i\), conjugate duality gives
+\[
+ \rho_i(x)=1\ \Longrightarrow\ \rho_i(FxF^{-1})=1
+       \ \Longrightarrow\ \rho_i((xF)^2)=\rho_i(F^2).
+\]
+The first implication uses nondegeneracy in \eqref{eq:sign}
+with \(S=F\). Thus earlier spectra stay fixed.
+
+For each earlier residual root \(\lambda\), add \(\lambda\)
+to the new entry exclusions, together with \(c\lambda\)
+and \(\lambda/c\) for all \(c\in C\). This finite enlargement
+rules out both directions of every cross ratio and gives
+disjoint residual spectra. The latter ensure inequivalence.
+\end{proof}
+
+\begin{corollary}\label{cor:two}\coverage{absent}\uses{thm:sums,cor:gcd,cor:arbitrary}
+For one forbidden ratio, at most two summands suffice.
+If one fails, the partition \(2+(n-2)\) works.
+\end{corollary}
+\begin{proof}
+Degree two always works. If a ratio \(\gamma\) obstructs
+degree \(n\), then \(e_\ell(\gamma)>1\) divides \(H_m=2^t m\).
+If it has an odd prime divisor, that prime divides \(n\)
+and cannot divide \(n-2\). Otherwise \(t>0\), so \(8\mid n\)
+and \(v_2(n-2)=1\). In either case \(e_\ell(\gamma)\)
+fails to divide the corresponding \(H_m\) in degree \(n-2\).
+Apply Theorem~\ref{thm:sums}.
+\end{proof}

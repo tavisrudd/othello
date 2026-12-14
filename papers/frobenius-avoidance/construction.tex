@@ -1,0 +1,225 @@
+\section{Realizing the bound}\label{sec:construction}
+
+Fix \(f\mid m\), and put \(d=2^k m/f\) and \(w=p^a\).
+We build the permutation before choosing the inducing character.
+The unramified degree \(f\) controls the return to an inertia
+space. A totally ramified cyclic extension accounts for the
+entire \(p\)-part of the dimension without lengthening the
+Frobenius cycles.
+
+\subsection{The fields and the two lifts}
+
+Let \(U_i/K\) be unramified of degree \(i\), so \(E=U_2\).
+Take a cyclic totally ramified extension \(P/K\) of degree \(w\).
+For \(w>1\), local class field theory gives one by taking a
+surjection from the principal units to \(\Z/p^a\Z\) and killing
+a uniformizer and the Teichm\"uller units. Indeed the principal
+units are finitely generated over \(\Z_p\) with positive free
+rank by the logarithm on deep units. Take \(P=K\) if \(w=1\).
+
+For a uniformizer \(\pi\) of \(K\), choose \(z^d=\pi\). Let
+\(L\) be a multiple of \(2f\) and of the order of \(q\) modulo
+\(d\). Set
+\[
+                   M=P U_{2f}(z),\qquad X=P U_L(z).
+\]
+The tame Galois extension \(U_L(z)/K\) is disjoint from \(P\),
+since their intersection is tame and totally ramified of \(p\)-power
+degree. In \(G=\Gal(X/K)\) write \(\tau\) for the automorphism
+fixing \(P U_L\) and multiplying \(z\) by a primitive \(d\)-th
+root \(\zeta_d\), and \(\phi\) for arithmetic Frobenius on \(U_L\)
+fixing \(P(z)\). They commute with the \(P\)-factor, and
+\(\phi\tau\phi^{-1}=\tau^q\). Put
+\[
+ H=\Gal(X/E),\qquad J=\Gal(X/M)=\langle\phi^{2f}\rangle,\qquad
+ s=\phi^f.
+\]
+Then \([H:J]=wdf=n\), \(s\notin H\), \(s\) normalizes \(J\)
+and \(s^2\in J\). A uniformizer of \(M\) fixed by \(s\) is
+\(z^x\pi_P^y\), where \(\pi_P\) is a uniformizer of \(P\) and
+\(xw+yd=1\). A lift \(S\) of \(s\) will give the pairing.
+
+\begin{lemma}\label{lem:tower}\coverage{absent}
+There is an arithmetic lift \(F\) over \(K\) with image \(D_0\)
+in \(G\) such that the permutation
+\[
+              A(gJ)=D_0 g s^{-1}J\qquad(gJ\in H/J)
+\]
+has only even cycles. Its square acts by left multiplication
+by \(D_0^2\), and every cycle of this square has length dividing
+\(H_f\).
+\end{lemma}
+
+\begin{proof}
+Choose \(D_0=\tau^b\phi\), where \(m/f\mid b\) and
+\(v_2(b)=\min(k,u)-1\) with \(u=v_2(q-1)\).
+This has the required action on the maximal unramified subfield
+of \(X\), so an arithmetic lift exists. Write cosets as
+\(\tau^i\phi^{2j}\sigma J\) with \(i\bmod d\), \(j\bmod f\)
+and \(\sigma\in\Gal(P/K)\). In these coordinates \(A\) is
+\[
+             (i,j,\sigma)\longmapsto
+             (b+qi,\,j+(1-f)/2,\,\sigma).
+\]
+Modulo \(2^{v_2(b)+1}\) the first coordinate changes by exactly
+\(2^{v_2(b)}\). Thus all cycles are even.
+
+Since \(s^2\in J\), the square acts as asserted. It translates
+\(j\) by \(1\) modulo \(f\) and multiplies \(i\) by \(q^2\)
+modulo \(m/f\). On the \(2\)-part, the displacement after
+\(r\) steps of the square is
+\[
+         ((q-1)i+b)(q+1)(1+q^2+\cdots+q^{2(r-1)}).
+\]
+Its valuation is at least \(\min(k,u)-1+v_2(q+1)+v_2(r)\),
+which is at least \(k\) for \(2^t\mid r\).
+Taking \(r=H_f\) returns every coset.
+\end{proof}
+
+\subsection{Independent variation on inertia}
+
+Changing \(F\) inside its fibre over \(G\) must give enough
+freedom to move all the cycles at once. We prove a little more
+than we need for one representation. The same freedom persists
+if the changes are confined to any prescribed open subgroup of
+the inertia \(I_X\) of \(X\).
+
+\begin{lemma}\label{lem:diagonal}\coverage{absent}
+Fix an open subgroup \(V\subset I_X\). There is an integer
+\(c\ge0\) such that for every \(N>c\) a finite \(p\)-power
+character \(\xi_N\) of \(W_M\) gives an induction
+\(\rho_N=\Ind_{W_M}^{W_E}\xi_N\) with the following properties.
+It is finite-image and conjugate-orthogonal. In the monomial
+basis indexed by \(H/J\), the image of \(V\) contains the full
+diagonal group \(\mu_{p^{N-c}}^n\). The representation and its
+reduction are absolutely irreducible.
+\end{lemma}
+
+\begin{proof}
+Choose a normal basis generator \(\alpha\) of \(X/K\). Set
+\[
+                 \beta=\sum_{j\in J}j\alpha-\sum_{j\in J}js\alpha.
+\]
+Then \(\beta\in M\) and \(s\beta=-\beta\). The \(n\) elements
+\(g\beta\), indexed by \(gJ\in H/J\), are linearly independent
+over \(K\). In the normal basis their positive supports are
+disjoint cosets in \(H\), and their negative supports lie
+outside \(H\).
+
+Fix an additive character \(\psi\) of \(\Q_p\) with kernel
+\(\Z_p\) and values in \(p\)-power roots of unity. On principal
+units of \(M\) set
+\[
+      \xi_N(y)=\psi\big(p^{-N}\Tr_{M/\Q_p}(\beta\log y)\big).
+\]
+The logarithm takes values in \(M\). Extend by \(1\) on
+Teichm\"uller units and on the chosen \(s\)-fixed uniformizer
+of \(M\). This is a character of finite \(p\)-power order
+by compactness of the units. Use local reciprocity to regard
+it as a character of \(W_M\). Conjugation by \(S\) inverts
+it, so \(\xi_N(S^2)=1\) by odd order.
+
+In the right-translation model, functions satisfy
+\(a(yx)=\xi_N(y)a(x)\) for \(y\in W_M\). The form
+\[
+              D(a,b)=\sum_{x\in W_M\backslash W_E}a(x)b(SxS^{-1})
+\]
+is independent of representatives and nondegenerate, since
+conjugation by \(S\) permutes the cosets. Simultaneous
+translation by \(y\) and \(SyS^{-1}\) preserves it. In
+\(D(b,a)\), put \(x=S y S^{-1}\). Then
+\(a(SxS^{-1})=a(S^2yS^{-2})=a(yS^{-2})\).
+Translating the index on the right by \(S^2\) now gives
+\(D(b,a)=D(a,\rho_N(S^2)b)\). This proves \eqref{eq:sign}.
+
+Choose Weil lifts for coset representatives \(g\). The basis
+function indexed by \(gJ\) has support \(W_M g^{-1}\) and
+value \(1\) at \(g^{-1}\). Thus \(W_E\) permutes the lines by
+left multiplication on \(H/J\), and \(W_X\) acts by
+\(\chi_{gJ}(x)=\xi_N(g^{-1}xg)\). The matrices are monomial
+with entries in a finite group of roots of unity, giving finite
+image and a stable lattice over a finite coefficient extension.
+
+The image of \(V\) in \(W_X^{\rm ab}\) has finite index in
+the image of \(I_X\). Under reciprocity it is a closed subgroup
+of finite index in \(\OO_X^\times\), hence contains
+\(\exp(\mathfrak a)\) for a sufficiently deep ideal
+\(\mathfrak a\) of \(\OO_X\).
+For \(y\in\mathfrak a\) take \(x\in V\) representing \(\exp(y)\).
+Norm compatibility of reciprocity and the logarithm of the norm
+give
+\begin{equation}\label{eq:traces}
+      \chi_{gJ}(x)=
+      \psi\big(p^{-N}\Tr_{X/\Q_p}((g\beta)y)\big).
+\end{equation}
+By nondegeneracy of the trace pairing the \(n\) trace functionals
+are independent over \(\Q_p\). The image of \(\mathfrak a\)
+under their joint map is therefore a full lattice containing
+\(p^c\Z_p^n\) for some \(c\ge0\) independent of \(N\).
+Equation~\eqref{eq:traces} gives the entire diagonal group in
+the statement.
+
+This group distinguishes all the coordinate lines, also after
+reduction because \(\ell\ne p\). In either characteristic its
+order is invertible, so each stable subspace is a sum of
+coordinate lines. Transitivity forces the sum to be zero or
+the whole space.
+\end{proof}
+
+\subsection{Choosing the cycle products}
+
+\begin{proposition}\label{prop:attainment}\coverage{absent}\uses{lem:tower,lem:diagonal}
+Suppose \(C\cap R_\ell(H_f)=\varnothing\). Start with the
+lift \(F\) of Lemma~\ref{lem:tower} and fix \(V\) as in
+Lemma~\ref{lem:diagonal}. Whenever
+\begin{equation}\label{eq:size}
+             p^{N-c}>2|B|+(2+4n)|C|,\qquad N>c ,
+\end{equation}
+the representation \(\rho_N\) passes \eqref{eq:tests} for
+some lift \(xF\) with \(x\in V\).
+\end{proposition}
+
+\begin{proof}
+Index the lines by \(i\in H/J\). For \(x\in W_X\),
+\[
+             \chi_{Ai}(FxF^{-1})=\chi_i(x)^{-1}.
+\]
+Indeed we may lift \(Ai\) by \(FgS^{-1}\) when \(g\) lifts \(i\),
+and conjugation by \(S\) inverts \(\xi_N\). Put \(d_i=\chi_i(x)\).
+Replacing \(F\) by \(xF\) multiplies \(\rho_N(F^2)\) on the left
+by the diagonal with entries \(d_i/d_{A^{-1}i}\).
+
+Each even cycle of \(A\) splits into two \(A^2\)-cycles \(O,AO\)
+of the same length \(h\). Their polynomials after reduction
+therefore take the form
+\[
+                         X^h-az,\qquad X^h-b/z ,
+\]
+where \(a,b\) are the original nonzero cycle products and
+\(z=\prod_{i\in O}d_i/\prod_{i\in AO}d_i\) after reduction.
+One coordinate in \(O\) suffices to vary \(z\). By
+Lemma~\ref{lem:diagonal} the choices in \(\mu_{p^{N-c}}\)
+are independent for the different pairs.
+
+Choose \(z\) one pair at a time. Within each cycle the ratios
+lie in \(R_\ell(h)\subseteq R_\ell(H_f)\).
+Each forbidden entry costs at most two choices of \(z\).
+A forbidden ratio \(c_0\) across the pair requires
+\[
+                z^2=c_0^h b/a\quad\text{or}\quad z^2=c_0^{-h}b/a .
+\]
+Squaring is injective on the available odd-order group.
+For an earlier root \(\lambda\), a new root giving the ratio in
+either direction must equal \(c_0\lambda\) or \(\lambda/c_0\).
+Together these exclude at most four choices across the two
+polynomials. Thus \eqref{eq:size} leaves an allowed value at
+every step. One element \(x\in V\) realizes all these choices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Proposition~\ref{prop:obstruction} gives necessity for \(B_*\).
+For sufficiency choose an allowed \(f\), take \(V=I_X\) and
+choose \(N\) by \eqref{eq:size}. Proposition~\ref{prop:attainment}
+gives the lift for the induction of Lemma~\ref{lem:diagonal}.
+\proves{thm:criterion}
+\end{proof}

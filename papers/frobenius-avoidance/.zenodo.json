@@ -1,0 +1,20 @@
+{
+  "title": "Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "description": "An exact criterion for simultaneous exclusions of residual eigenvalues and ratios at the square of an arithmetic Frobenius lift. For an unramified quadratic extension of a p-adic field of odd residue characteristic, an affine action on the constituents over wild inertia gives the obstruction. Explicit induced Weil representations attain the bound. The criterion also determines the admissible degrees of summands on a common lift.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Weil group",
+    "Frobenius eigenvalues",
+    "local Langlands correspondence",
+    "conjugate self-duality",
+    "supercuspidal representations",
+    "wild inertia"
+  ]
+}

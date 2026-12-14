@@ -1,0 +1,41 @@
+{
+  "llc": {
+    "citation": "Scholze",
+    "pinpoint": "Theorem 1.2(b–d), Definitions 2.1–2.2 and Theorems 2.6–2.7",
+    "used": "The complex correspondence on supercuspidals, duality, and semisimple parameters of normalized parabolic induction. Field transport follows from the trace characterization as explained in the text.",
+    "conventions": [
+      {
+        "aspect": "normalization",
+        "requirement": "Use the correspondence denoted by sigma in the source, including its norm correction to rec.",
+        "matched": "The application uses sigma with no further twist. The lift for the spectral test is arithmetic, independent of the geometric trace characterization."
+      },
+      {
+        "aspect": "domain",
+        "requirement": "A p-adic field, complex smooth irreducibles and the semisimple parameter.",
+        "matched": "E is p-adic. The irreducibles are unitary supercuspidals from finite-image Weil representations, combined by tempered isobaric sum."
+      },
+      {
+        "aspect": "transport",
+        "requirement": "Conjugation transports the deformation problem, test functions and normalized orbital integrals.",
+        "matched": "A uniformizer in K is fixed by the involution and the transported action preserves the residue Frobenius and volume normalization."
+      }
+    ]
+  },
+  "split-sign": {
+    "citation": "Takanashi",
+    "pinpoint": "Lemma 4.3(i) and Construction 2.10, split matrix algebra",
+    "used": "The representation-side twisted form is symmetric for an irreducible conjugate self-dual representation.",
+    "conventions": [
+      {
+        "aspect": "domain",
+        "requirement": "A quadratic extension of p-adic fields, with conjugating pair attached to the split matrix algebra over the larger field inside the split matrix algebra over the smaller one.",
+        "matched": "GL over E acts by restriction of scalars and the involution is coordinate conjugation."
+      },
+      {
+        "aspect": "sign",
+        "requirement": "The sign uses the square of the conjugating element.",
+        "matched": "The coordinate involution squares to one. The Weil sign is proved separately with the square of its outside lift."
+      }
+    ]
+  }
+}

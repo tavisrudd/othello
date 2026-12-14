@@ -1,0 +1,37 @@
+digraph statements {
+  rankdir=LR;
+  "cor:arbitrary" [shape=box];
+  "cor:arbitrary" -> "thm:criterion" [style=dashed];
+  "cor:gcd" [shape=box];
+  "cor:gcd" -> "thm:criterion" [style=dashed];
+  "cor:peng" [shape=box];
+  "cor:peng" -> "cor:arbitrary" [style=dashed];
+  "cor:peng" -> "cor:gcd" [style=dashed];
+  "cor:peng" -> "cor:two" [style=dashed];
+  "cor:peng" -> "thm:sums" [style=dashed];
+  "cor:peng" -> "llc" [style=dotted];
+  "cor:peng" -> "split-sign" [style=dotted];
+  "cor:two" [shape=box];
+  "cor:two" -> "thm:sums" [style=dashed];
+  "cor:two" -> "cor:gcd" [style=dashed];
+  "cor:two" -> "cor:arbitrary" [style=dashed];
+  "lem:diagonal" [shape=box];
+  "lem:permutation" [shape=box];
+  "lem:tower" [shape=box];
+  "prop:attainment" [shape=box];
+  "prop:attainment" -> "lem:tower" [style=dashed];
+  "prop:attainment" -> "lem:diagonal" [style=dashed];
+  "prop:obstruction" [shape=box];
+  "prop:obstruction" -> "lem:permutation" [style=dashed];
+  "thm:advance" [shape=box];
+  "thm:advance" -> "prop:obstruction" [style=dashed];
+  "thm:advance" -> "prop:attainment" [style=dashed];
+  "thm:criterion" [shape=box];
+  "thm:criterion" -> "prop:obstruction" [style=dashed];
+  "thm:criterion" -> "prop:attainment" [style=dashed];
+  "thm:sums" [shape=box];
+  "thm:sums" -> "thm:criterion" [style=dashed];
+  "thm:sums" -> "lem:tower" [style=dashed];
+  "thm:sums" -> "lem:diagonal" [style=dashed];
+  "thm:sums" -> "prop:attainment" [style=dashed];
+}

@@ -1,0 +1,111 @@
+\section{The supercuspidal question}\label{sec:application}
+
+We relate the criterion to Peng's Definition~A.1.2 and
+Lemma~A.1.3~\cite{Peng}. First we describe the part already
+accessible from his ordinary orthogonal construction. This
+also illustrates the role of the wild degree.
+
+\subsection{Restriction of the ordinary construction}
+
+Write \(n=2r\) with \(r\) odd, and suppose \(\ell\nmid 2pr\).
+In the proof of~\cite[Lemma~A.2.2]{Peng}, the ordinary
+orthogonal parameter of \(W_K\) is induced from a \(p\)-power
+character over \(U_r R\), where \(R/K\) is ramified quadratic.
+Its Frobenius polynomial has the form
+\[
+                  (X^r-a)(X^r-a^{-1}).
+\]
+The following deduction uses the inducing data and the polynomial
+in that proof. The field \(U_r R\) is disjoint from \(E\), so
+restriction to \(W_E\) stays transitive on the inducing lines.
+The distinct conjugate characters remain distinct on \(W_{U_r R E}\).
+A quotient that became trivial would have order dividing both two
+and a power of \(p\). They remain distinct on reduction for the
+same prime-to-\(\ell\) reason. Thus restriction preserves both
+irreducibilities. An invariant symmetric form \(b\) for the
+original representation \(\sigma\) gives the form
+\(D(v,w)=b(v,\sigma(F)^{-1}w)\) in \eqref{eq:sign}.
+
+On squaring Frobenius the two polynomials become
+\(X^r-a^2\) and \(X^r-a^{-2}\), since \(r\) is odd.
+Inside each group of roots the ratios are exactly \(R_\ell(r)\).
+Across the groups their \(r\)-th powers are \(a^4\) or \(a^{-4}\).
+Thus if \(C\) misses \(R_\ell(r)\), it suffices in the original
+construction to forbid all square roots of \(B\) and all \(x\)
+satisfying
+\[
+                    x^{4r}\in\{c^r,c^{-r}:c\in C\}.
+\]
+Here the equations are over the residue field's algebraic closure.
+Every original root has \(4r\)-th power \(a^4\) or \(a^{-4}\).
+This recovers the choice \(f=m\) when \(p\nmid r\). When
+\(p\mid r\), using a totally ramified \(p\)-extension in
+Section~\ref{sec:construction} replaces \(r\) in this internal
+ratio test by \(r_{p'}\). For even \(r\) the quadratic unramified
+field already lies in \(U_r\) and this restriction splits.
+
+\subsection{The two signs}
+
+Fix an isomorphism \(\mathbf C\simeq\overline{\Q}_\ell\).
+Use the ordinary complex local Langlands correspondence for
+\(\GL_n(E)\), with no additional Tate twist. In the notation
+of Scholze~\cite[Theorem~1.2]{Scholze} this is \(\sigma(\Pi)\).
+It takes supercuspidals to irreducible Weil representations,
+commutes with duality, and takes a tempered isobaric sum of
+unitary supercuspidals to the direct sum of their parameters.
+
+We recall why the correspondence commutes with the field
+involution here. Choose a uniformizer in \(K\). Transport by the
+involution takes the relative Dieudonn\'e matrix \(\beta\)
+in~\cite[\S2]{Scholze} to its conjugate and carries its deformation
+problem, including the level structures, to the conjugate problem.
+The uniformizer is fixed and residue Frobenius commutes with
+transport. Thus the trace defining \(\phi_{\tau,h}\) transports
+with the Weil element \(\tau\) and the test function \(h\).
+The matching orbital integrals transport as well, since the norm
+and the volume-one normalization are preserved. Uniqueness in
+\cite[Theorem~2.7(a)]{Scholze} gives equivariance, and the
+normalizing norm twist is unchanged.
+
+Consequently the supercuspidals attached to our inductions are
+conjugate self-dual. The field involution on \(\GL_n(E)\) has
+square one. In the split matrix algebra it is realized by
+conjugating coordinates on \(E^n\) as a \(K\)-space.
+Takanashi~\cite[Lemma~4.3(i)]{Takanashi} gives a symmetric
+invariant twisted form, equivalently the symmetric isomorphism
+with the conjugated smooth contragredient in Peng's definition.
+On the Weil group the square of the outside lift acts in
+\eqref{eq:sign}. Lemma~\ref{lem:diagonal} proves that sign
+separately.
+
+\begin{corollary}\label{cor:peng}\coverage{absent}\uses{cor:arbitrary,cor:gcd,cor:two,thm:sums}\imports{llc,split-sign}
+In every positive even degree a supercuspidal \(B\)-avoiding good
+representation in the sense of~\cite[Definition~A.1.2]{Peng}
+exists for every finite \(B\). If \(q^2\) must also be avoided
+as an entry and a ratio, at most two distinct supercuspidal
+summands suffice. One suffices for every \(B\) precisely when
+\(e_\ell(\overline{q}^2)\nmid\gcd_{f\mid m} H_f\).
+The constructed parameters of the individual summands have
+absolutely irreducible reduction.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary~\ref{cor:arbitrary} to the entry exclusions.
+For the extra test adjoin \(\overline q^2\) to \(B\) and use
+Corollaries~\ref{cor:gcd} and~\ref{cor:two}. The finite-image
+parameters give unitary supercuspidals, so the direct sums of
+Theorem~\ref{thm:sums} give the required isobaric sums.
+Conversely a supercuspidal satisfying the definition has an
+irreducible conjugate self-dual parameter with finite inertia
+image and unit eigenvalues at the chosen lift. The necessity
+argument applies regardless of its Weil sign.
+\end{proof}
+
+In degree six the divisibility of Corollary~\ref{cor:arbitrary}
+always holds. For \(p=3\) it requires \(4\mid q^2-1\), and for
+\(p\ne3\) it requires \(12\mid q^2-1\). In degree eight with
+\(q=3\) we have \(H_1=2\). At \(\ell=5\) the ratio
+\(\overline q^2=-1\) is forced for \(B_*\), so both summands
+are necessary. At \(\ell=2\) the same cycle forces a collision.
+In either case the degrees \(2\) and \(6\) remove the obstruction
+on a single lift.

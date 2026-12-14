@@ -1,0 +1,64 @@
+# Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations
+
+Tavis Rudd · December 2026
+
+[Read the paper](frobenius_avoidance.pdf) · [Source](frobenius_avoidance.tex) · [Verification](verification/README.md)
+
+**We prove a criterion for avoiding a prescribed finite set of ratios
+between residual Frobenius eigenvalues in an irreducible
+conjugate-orthogonal Weil representation.** We fix an unramified
+quadratic extension of a $p$-adic field, with $p$ odd, and an
+even dimension $n$. The eigenvalues themselves can always avoid
+any finite set. Arbitrary simultaneous exclusions of eigenvalues and
+ratios are possible exactly when twice the prime-to-$p$ part of
+$n$ divides $q^2-1$, where $q$ is the residue cardinality of
+the ground field. For a given ratio set, the obstruction comes from
+one cycle of Frobenius on the constituents over wild inertia.
+We realize the permitted cycle lengths by induction and vary the
+products around paired cycles by changing the Frobenius lift.
+For a single forbidden ratio, two irreducible summands always suffice
+on a common lift, and sometimes both are necessary.
+
+## Why simultaneous exclusions matter
+
+Take dimension ten, residue cardinality three and coefficient prime
+seven. One can exclude −1 as a ratio. One can also exclude a primitive
+fifth root. Requiring both exclusions can force failure for every
+irreducible choice. The difference is visible in a single Frobenius
+cycle, whose roots have ratios that survive changing its scalar.
+
+The [obstruction](obstruction.tex) applies to either conjugate sign.
+The [construction](construction.tex) has positive Weil sign, finite
+image and absolutely irreducible reduction for every coefficient
+prime different from $p$. The [choice theorems](choices.tex)
+distinguish preparing several representations to choose from and
+using several summands at once. The [application](application.tex)
+treats the supercuspidal question in Peng's Appendix A.
+
+## Checking the paper
+
+All proofs are in the text. The commands below use the pinned Nix
+environment. The source checks compare statements, imports and
+metadata. The release check also rebuilds the PDF byte for byte.
+
+```sh
+make check
+make release-check
+```
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Forced Frobenius Ratios in Conjugate-Orthogonal Weil Representations*, December 2026.
+
+## License
+
+Creative Commons Attribution 4.0 International. [License text](LICENSE)

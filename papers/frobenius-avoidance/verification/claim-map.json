@@ -1,0 +1,142 @@
+{
+  "cor:arbitrary": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "98f517e0522489a9404ab332c0aff3a14a29d9cee7c9a969a12ade32c3fccba1",
+    "uses": [
+      "thm:criterion"
+    ]
+  },
+  "cor:gcd": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "aa848b19bd80e86598d84631f7117ccbbef2f60cf668bcc6e76cf68832fa06a2",
+    "uses": [
+      "thm:criterion"
+    ]
+  },
+  "cor:peng": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [
+      "llc",
+      "split-sign"
+    ],
+    "kind": "corollary",
+    "statement_sha256": "252bc4789e6dbd77edfbed648752e9082c1803df4e40c336b885616f4f23270d",
+    "uses": [
+      "cor:arbitrary",
+      "cor:gcd",
+      "cor:two",
+      "thm:sums"
+    ]
+  },
+  "cor:two": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "corollary",
+    "statement_sha256": "86b236d993c465c9071312e656ae2f707032f73bbd738ddffbc678b8f30f9c7d",
+    "uses": [
+      "thm:sums",
+      "cor:gcd",
+      "cor:arbitrary"
+    ]
+  },
+  "lem:diagonal": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "e26c1d44b4c04e8719828255b06a07decb824bd231dc0ece4005778a61fc8a97",
+    "uses": []
+  },
+  "lem:permutation": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "c68285c3a36a191c63bd17d55a7aa43355e5a64bd4292da8730728110b0caaec",
+    "uses": []
+  },
+  "lem:tower": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "lemma",
+    "statement_sha256": "57e3c9fd1cd2b3e48dccee6aeeaa6ac31bd5d5d5ac9d9588cc67c0bc74552cc8",
+    "uses": []
+  },
+  "prop:attainment": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "2fe49de039cc43bcb8e1aedc9631f63cb4289c8cfa742e5649465d604f2d6427",
+    "uses": [
+      "lem:tower",
+      "lem:diagonal"
+    ]
+  },
+  "prop:obstruction": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "proposition",
+    "statement_sha256": "8a9777c2cab4fd40b3a9547f3dac284d499a08840375975490c74a804d3c0693",
+    "uses": [
+      "lem:permutation"
+    ]
+  },
+  "thm:advance": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "25ca205ef75c789b17f2b74842391ce14da0e6932fe477e8a113363bb111a4da",
+    "uses": [
+      "prop:obstruction",
+      "prop:attainment"
+    ]
+  },
+  "thm:criterion": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "801a02e75538b272089776048abcd0d0350ad654f4e4d1497579c4bd9145554e",
+    "uses": [
+      "prop:obstruction",
+      "prop:attainment"
+    ]
+  },
+  "thm:sums": {
+    "coverage": "absent",
+    "declarations": [],
+    "evidence": [],
+    "imports": [],
+    "kind": "theorem",
+    "statement_sha256": "513df3e94ce1af275f5f2c4aaf0a4a2f7d9dec3db26485199307dccb83203d81",
+    "uses": [
+      "thm:criterion",
+      "lem:tower",
+      "lem:diagonal",
+      "prop:attainment"
+    ]
+  }
+}

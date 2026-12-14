@@ -1,0 +1,117 @@
+\section{One forced cycle}\label{sec:obstruction}
+
+Write \(I\) for inertia and \(P_0\) for wild inertia, common to
+\(E\) and \(K\). In this section \(\rho\) is any irreducible
+conjugate self-dual representation in the wider class of
+Theorem~\ref{thm:criterion}. Put \(T=\rho(F^2)\).
+First decompose into \(I\)-isotypic spaces, then decompose
+\emph{each} of these into \(P_0\)-isotypic spaces. Call the latter
+spaces blocks. Equal wild types in different inertia spaces give
+different blocks.
+
+\begin{lemma}\label{lem:permutation}\coverage{absent}
+There are \(g\) inertia spaces, each with \(d\) blocks of dimension
+\(p^b\), where \(p\nmid d\). The form for \(F\) pairs blocks
+according to a permutation \(A\) whose square is the permutation
+of \(T\). On the inertia spaces \(A\) is a cycle of odd length \(g\).
+Within one inertia space the blocks can be indexed by \(\Z/d\Z\)
+so that \(A^g\) acts by
+\[
+                        L(i)=q^g i+b_0 .
+\]
+If the residual spectrum misses \(B_*\), every cycle of \(A\)
+on blocks has even length.
+\end{lemma}
+
+\begin{proof}
+The inertia types form one orbit under \(T\) by irreducibility.
+Each occurs with multiplicity one. Indeed \(F^{2g}\) generates
+the stabilizer modulo \(I\). On one isotypic space its action
+is an intertwiner on the type tensored with an automorphism on
+the multiplicity space. If the latter has dimension greater than
+one, an eigenline gives a proper subspace stable under the
+stabilizer. The sum of its translates contradicts irreducibility.
+The same argument inside the finite inertia image works for
+the normal subgroup given by wild inertia, since the quotient
+is cyclic. Thus the distinct wild types within an inertia space
+form a regular orbit for a cyclic quotient of tame inertia of
+order \(d\) prime to \(p\). The dimension of an irreducible
+representation of a finite \(p\)-group divides its order, so
+\(n=gdp^b\).
+
+For a type \(\tau\) put \({}^y\tau(x)=\tau(y^{-1}xy)\).
+By the first identity in \eqref{eq:sign} with \(S=F\), the
+partner of \(\tau\) is \({}^F(\tau^\vee)\).
+This rule applies first to the inertia type and then to the
+wild type within the partner space. The pairing between the
+corresponding blocks is nondegenerate. Applying the rule twice
+gives transport by \(F^2\). On inertia spaces \(A\) commutes
+with the \(g\)-cycle of \(T\), so it is a power of that cycle.
+Its square generates the cycle, forcing \(g\) odd and \(A\)
+transitive there. Number the blocks in one space by transport
+under a tame generator. The \(g\)-th power of \(F\) acts on tame
+inertia by the \(q^g\)-power map. Duality commutes with transport,
+giving the asserted affine formula.
+
+Suppose a block lies on an \(A\)-cycle of odd length \(j\).
+The operator \(T^j\) stabilizes each block on it. Since the form
+is invariant under \(T\) in both variables, the spectra of \(T^j\)
+on successive blocks are reciprocal. After \(j\) steps the
+initial spectrum is its own reciprocal. Its odd cardinality
+forces an eigenvalue \(1\) or \(-1\). Some eigenvalue of \(T\)
+then has \(2j\)-th power \(1\). Since \(j\le n\), this contradicts
+avoidance of \(B_*\).
+\end{proof}
+
+\begin{proposition}\label{prop:obstruction}\coverage{absent}\uses{lem:permutation}
+Suppose the residual spectrum misses \(B_*\). Let \(f=g_{p'}\).
+Then \(f\mid m\), and one \(T\)-cycle on blocks has length
+divisible by \(H_f\). In particular all of \(R_\ell(H_f)\)
+occur as ratios between different indices.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:permutation}, \(d=2^k m/f\).
+The return of \(T\) after \(g\) steps acts by \(L^2\). We seek
+one index whose least positive return time \(r\) under \(L^2\)
+makes \(gr\) a multiple of \(H_f\). For any return we have
+\begin{equation}\label{eq:return}
+ L^{2r}(i)-i=\big((q^g-1)i+b_0\big)
+                         \frac{q^{2gr}-1}{q^g-1}
+                      \equiv 0\pmod d .
+\end{equation}
+
+Write \(u=v_2(q-1)\) and \(v=v_2(q+1)\). First suppose \(t>0\),
+so \(k\ge u+v\). If \(2^u\mid b_0\), then \(L\) has a fixed
+point modulo \(2^k\), since \(v_2(q^g-1)=u\). Above it is an
+invariant set of odd size \(m/f\), hence an odd cycle of \(L\).
+This contradicts the even cycles of \(A\), since \(g\) is odd.
+Thus \(v_2(b_0)<u\). The first factor in \eqref{eq:return}
+has valuation \(v_2(b_0)\) for every \(i\). The second has
+valuation \(v+v_2(r)\), by factoring the difference of powers
+and using \(q^2\equiv1\pmod8\). Consequently
+\(v_2(r)\ge k-(u-1)-v=t\). When \(t=0\) the divisibility
+\(2^t\mid r\) is automatic.
+
+For each odd prime \(s\mid d\), choose \(i\) so that
+\[
+ v_s((q^g-1)i+b_0)\le v_s(q^g-1).
+\]
+One of \(0,1\) works because the two values differ by \(q^g-1\).
+Impose each choice modulo the full \(s\)-part of \(d\), using
+those integer representatives in the formula. If \(v_s(q^g-1)\)
+is at least \(v_s(d)\), the desired divisibility at \(s\) already
+holds. Otherwise the inequality persists on the chosen residue
+class. The Chinese remainder theorem gives one index for all
+these tests. Its return in \eqref{eq:return} forces
+\(m/f\mid q^{2gr}-1\). Since \(f\mid g\) and \(g\) is odd,
+we have \(H_f\mid gr\).
+
+A cycle of length \(h=gr\) contributes a factor \(X^h-a\)
+for each eigenvalue \(a\) of its return on one block. Indeed,
+transport a basis around the cycle so that only the last arrow
+has a nonidentity matrix, then triangularize this return.
+Each \(a\) is a unit. Reduction forces \(R_\ell(h)\), which
+contains \(R_\ell(H_f)\), with repetitions counted even when
+\(\ell\mid h\).
+\end{proof}
