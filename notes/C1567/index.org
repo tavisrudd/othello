@@ -34,7 +34,7 @@
 :END:
 
 Use [[file:../C1554/reading-order.org][C1554’s proof order]], [[file:../C1554/hypotheses.org][the hypothesis audit]] and [[file:../C1565/assessment.org][the decision to keep reconstruction in the paper]].
-Start from [[file:../C1562/index.org][the conditional revision]] and [[file:brief.org][the revision brief]].
+Start from [[file:../C1562/index.org][the conditional revision]] and [[file:brief.org][the revision brief]]. See [[file:visual.org][the visual guide plan]].
 
 * Scope and gate
 :PROPERTIES:

@@ -1,0 +1,71 @@
+#+title: sym5-fano-selmer · visual guide and companion links
+#+date: 2026-12-14
+
+Tavis explicitly requested the visual proof guide and the related
+papers section during export preparation on December 14. Same claims,
+scope and approval as the [[file:brief.org][revision charter]]. The reference text
+is =003fbd078345a9aeb169b9221916424d34d95866=, PDF SHA-256
+=96c4945c94fc505e73decbfc69c1c671a2ffa12a249e5bb928ab181d40e7a04f=.
+The [[https://github.com/tavisrudd/sym5-fano-selmer][repository landing page]] resolves to the exact manuscript title.
+Use Tavis Rudd, December 2026. Follow the printed reference in
+[[file:../visual-proof-design.md][White Atlas]], the Clebsch cover, the short moves of the noise guide
+and the skewness typography. No manuscript status change.
+
+* Which moves make the proof visible?
+:PROPERTIES:
+:ID: org:01a27585-979d-749e-9eb1-91f50c7233e2
+:ADDED: [2026-12-14 Mon 10:06]
+:END:
+
+An arithmetic geometer or adjacent number theorist should see
+why two explicit cycles generate an integral lattice and why the
+analytic conclusion takes another hypothesis. The memorable step
+is to read two kernels in a plane at seven, then trap a rational
+number in a gap to rule out an extra class-group contribution.
+Show every imported computation as such. The guide does not
+reproduce the descent, the analytic estimates or the packet
+arguments. Keep the paper's central normalization throughout.
+
+- Cover. A point is a pair of coefficients modulo seven.
+  Three sets of invisible combinations meet only at the origin
+  (=prop:independence=). What do the tests measure?
+- 01. The star of marked edges gives five maps. Pair the two
+  permutation signs to see which tensor survives, and use the
+  two conjugate half-traces. What detects a homologically trivial
+  cycle? §2, =def:projector=, =prop:reciprocal-pair=.
+- 02. Contract the two graph pairs and keep the last point.
+  Use the three certified rows and the common origin to rule out
+  a relation. Could more classes exist? §3, =thm:graph-functional=,
+  =prop:independence=. Distinguish slots from star labels.
+- 03. Partition the 48 nonzero vectors by the eight lines and
+  follow the two independent rows on the four unit directions.
+  What can come from ideal classes? §§4.2–4.4, =prop:induced=,
+  =cor:kummer= and =prop:unit-kernel=. Signs refer to the
+  negative unit representatives only.
+- 04. Show the certified interval strictly inside the rational
+  exclusion gap about one, then use the index identity and
+  the unit determinant to pass to the integral basis. §§4–5,
+  =cor:delta-zero=, =thm:upper-bound=, =rem:why-integral=.
+  The remaining question concerns vanishing at the centre.
+- 05. At 71 cancel the extra tensor, take the two trace logs
+  and use the determinant at five. Compare the Selmer witness
+  to the consequence of nonvanishing under (P). What can the
+  direct argument use? §§6.4–6.5, =thm:fano-class-29=.
+- 06. Under (D) move the odd test to the even graph. Use the
+  arithmetic weights to eliminate all but one inertia entry.
+  Does detection survive the quotient? §§6.6–6.8, particularly
+  =thm:actual-packet-comparison= and =lem:test-boundary=.
+- 07. Compare the two precisions and cancel the common length,
+  then count the nonzero terms in the reciprocity sum. Which
+  rational factor vanishes? =subsubsec:coordinate=,
+  =subsubsec:local-conditions= and =prop:integral-reciprocity=.
+- 08. Cross out three factors by their certified positive intervals.
+  Apply reflection to the completed function and the second
+  derivative bound to decide the remaining orders. §6.9,
+  =lem:central-derivative= and =thm:analytic-order=. End on
+  rank two unconditionally and order two under (P) or (D).
+
+The README distinguishes the earlier local avoidance technique,
+downstream uses of the cycles and related height comparisons.
+The guide and links need rendered and mathematical checks in the
+review record before synchronization.
