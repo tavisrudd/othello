@@ -14,13 +14,13 @@ conclusion is set containment, not a multiplicity assertion.
 :END:
 
 Fix one contributing finite part and a degree-one place of F
-outside the omissions, over p distinct from 29. Then p splits
+outside the omissions, over p distinct from ℓ. Then p splits
 completely as F is Galois. The reflex completion is the rational
 local field. The proper unitary datum is of abelian type as in
 [[file:lee.org][the datum check]], and the group at p is a product of two split
 GL_N. Its center is connected. Use hyperspecial K_p, constant
 coefficients, and the integers of a finite extension of the
-29-adic field containing a chosen square root of p. These
+ℓ-adic field containing a chosen square root of p. These
 coefficients are standard. Shrink away from p to an acceptable
 neat level using Definition 5.3.3 and Lemma 5.3.4. Old vectors
 remain fixed. The tower multiplicity space W is unchanged.

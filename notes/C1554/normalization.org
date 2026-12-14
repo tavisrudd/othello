@@ -1,0 +1,162 @@
+#+title: Which Frobenius and how many Hodge lines · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed audit for [[file:packet-check.org][the reduced packet argument]]. Terra checked
+the local conventions and Sol the inner-form scope. Both
+fibres use the same calculation with ℓ equal to 29 or 89.
+
+* Read the center before choosing double cosets
+:PROPERTIES:
+:ID: org:01a2729f-08f1-71ff-9db7-f4a983e89a77
+:ADDED: [2026-12-13 Sun 20:35]
+:END:
+
+Take a completely split rational test prime p away from ℓ
+and the omitted set. Write $d=N-1$, choose a place w over
+the distinguished embedding, and let $\alpha_i$ be the
+normalized Satake roots of the GL transfer there in the
+conventions of LTXZZ 3.1 and 3.2.4. Use the same complex
+and ℓ-adic identifications throughout.
+
+There are two actions to distinguish. Pullback on the tower
+and translation on automorphic functions must be matched
+as in [[file:adjunction.org][the period audit]]. For the local spectral theorem put
+$P=\operatorname{c-ind}_K^G 1$ and let V be the smooth tower
+cohomology with a consistent left representation convention.
+Then $V^K=\operatorname{Hom}_G(P,V)$ has a right action
+by precomposition. A Bernstein-center element z satisfies
+$f z_P=z_V f$. Thus its scalar on the summand belonging to
+π is the scalar on π. Right action in II 5.5.9 does not by
+itself turn π into its dual. This uses the factorization in
+II 5.5.7 and the inclusion in the proof of II 6.1.2, before
+that proof uses multiplicity freeness.
+
+On the split group the two factors are general linear.
+Fargues–Scholze I.9.6 gives the usual semisimple parameter.
+The datum of LTXZZ §3.2 has one nonconstant coordinate
+$\bar z/z$ and trivial compact factor. Thus the dual group
+representation is standard or dual on the distinguished
+factor, trivial on the other. The normalized highest line
+has trivial Weil action by I Proposition 9.1. This excludes
+a separate unramified scalar. Use the twist d/2 of II 5.5.9
+and I v3 Theorem 9.7. Choosing the same square root of p
+in normalized induction and the half twist is essential.
+Changing it flips the i-th normalized coordinate by
+$(-1)^{N+1-2i}=(-1)^d$ from the half modulus. Inversion
+does not affect this sign. Undoing the twist contributes
+the same sign, so their product is unchanged.
+
+The determinant map lands in the rank-one Shimura datum
+with the same reflex field. Pull back a finite-order
+character function and multiply at a common deeper level
+away from p. The inverse function gives the inverse map.
+Under right translation on functions the twist is by the
+determinant character, while Galois acts by the rank-one
+scalar of LTXZZ 3.2.11, whose rank-one proof uses the
+canonical model. Their footnote 10 specifies the conjugate
+orientation. In the notation of [[file:containment.org][the ray-character test]], a
+wrong inversion gives more than N distinct multiples of one
+nonzero eigenvalue by taking powers at this same p. This
+calibration uses the spectral theorem on the twisted tower
+too. It is independent of which twists remain localized.
+
+| Operator | Candidate roots containing the W spectrum |
+| Geometric Frobenius at w | $p^{d/2}\alpha_i^{-1}$ |
+| Arithmetic Frobenius at w | $p^{-d/2}\alpha_i$ |
+
+These are the roots for $D_\pi^c$ before the later integral
+Tate twist. This is containment only. Do not substitute the
+arithmetic Frobenius formula at a nonsplit raising place
+without changing the residue size and local parameter.
+
+* Count labels on the given form
+:PROPERTIES:
+:ID: org:01a2729f-08f1-71ff-9db7-f4a893eaec66
+:ADDED: [2026-12-13 Sun 20:35]
+:END:
+
+The even and odd Hermitian groups are Chen–Zou U0 and U1.
+The definite forms and the forms with signatures
+$(N-1,1),(N,0)$ have global Witt index zero because of
+the compact place. Use 2.1 for weak transfer first. Apply
+[[file:split-test.org][the split test]] to exclude a nontrivial Arthur string before
+using the generic formula 2.6. No full nongeneric multiplicity
+formula is needed for this order of proof. If one does use
+the anisotropic description, cite 7.7 and Remark 7.8 with
+7.2 and Remark 7.4. Corollary 7.6 alone concerns theta.
+The balanced auxiliary skew-Hermitian space with two
+signatures (3,3) has no such Witt-index argument. After
+scaling by a trace-zero element one may use 2.6 on a
+given generic parameter there. This observation alone
+does not construct that parameter or the required period.
+
+Chen–Zou keep one component generator per block before taking
+any central quotient. Fix an occurring finite part. The
+coefficient-compatible compact label is unique. At the
+distinguished real place index the discrete series by the
+negative coordinate j in decreasing order. The normalized
+labels of Atobe A.4 evaluate on coordinate i by
+$\epsilon(-1)^{i-1}$ except for $i=j$, where the sign is
+reversed. Only comparisons for a fixed reference datum
+are used. For odd N the two references correspond to the
+two quasi-split signatures, each with its unique Whittaker
+datum. The product over all coordinates is independent of j.
+
+- For a simple rank-six parameter the lone global generator
+  restricts to this product. Since one j occurs, all six
+  satisfy the same product condition, each once by 2.6.
+- For the fixed rank-seven transfer the singleton is at
+  k=4 for the trivial coefficient system in decreasing
+  order. Its generator tests j=k against the six remaining
+  labels. The six-block generator is determined by the
+  central product and that sign. Thus an occurring finite
+  part gets either one or six labels. Existence of a partner
+  with the opposite assignment is unnecessary.
+
+Here the generic parameter sign of the six-block in rank
+seven is conjugate-orthogonal, unlike the simple rank-six
+parameter. The real labels are taken on the specified form,
+not by invoking the archimedean packet bijection on a
+single form. KMSW 1.6.1(5) takes a union there. The
+multiplicities count discrete-series labels. The Hodge
+degrees follow separately from the noncompact root counts,
+Matsushima and the Hecke idempotent in [[file:reconstruction.org][reconstruction.org]].
+The count gives exactly the bounds used in packet-check.org.
+
+* Upstream status and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2729f-08f1-71ff-9db7-f4a75fceeaf1
+:ADDED: [2026-12-13 Sun 20:35]
+:END:
+
+Chen–Zou's introduction flags the twisted weighted fundamental
+lemma and local intertwining relations in the upstream
+classification. Atobe et al. v3 identify the former as the
+remaining condition for the quasi-split classification.
+Halleck-Dubé §1.14 now claims that condition is supplied.
+The stated argument transfers the two Lie algebra lemmas
+to mixed characteristic, invokes Waldspurger for the twisted
+group lemma, and enlarges the finite bad set in global
+stabilization. Thus the large residue characteristic bound
+there does not require raising 29 or 89. This is a dependency
+update from a recent preprint, not an independent proof audit.
+
+The right-action ambiguity, square-root sign and central
+label counts are settled under the cited inputs. This narrows
+the remaining work to checking that the actual construction
+supplies the global auxiliary pair and integral levels used
+by the reduced argument, then reviewing the assembled proof.
+It does not establish the full Peng hypothesis.
+
+Partial reads, hashes in [[file:containment.org][containment.org]] and
+[[file:reconstruction.org][reconstruction.org]] unless supplied below.
+LTXZZ v3 1775–1875, 1913–1938, 1979–1981. Daniels–van
+Hoften–Kim–Zhang II v1 2298–2320, 4118–4164 and 4444–4508.
+Fargues–Scholze v4 1956–1978 and 21599–21607. Chen–Zou v3
+75–86, 195–213, 343–359, 420–465, 548–597, 955–983,
+3253–3266 and 3582–3606. KMSW v3 5450–5467 and 5494–5509.
+Atobe v1 4057–4074 and 4870–4938.
+[[https://arxiv.org/abs/2410.13504v3][Atobe et al. v3]] 278–303, SHA-256
+7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23.
+[[https://arxiv.org/abs/2611.26750v1][Halleck-Dubé v1]] 1–18 and 990–1030, SHA-256
+c02813f2fa918d3256c7032d4e903f56e5612eaf16266b742e95334bff4b4aed.
