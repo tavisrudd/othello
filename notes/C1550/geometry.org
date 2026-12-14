@@ -73,8 +73,8 @@ matrix over the field spans the dual space. A map is injective
 on every block iff it kills none of these columns. Hence by G1
 Proposition 6, $\tau$ is exactly the critical exponent of this
 simple represented matroid and the covering dimension of the
-row code. A single vector per original block would be wrong
-unless all blocks have dimension one. The quantity to minimize
+row code. One column per original block does not in general
+suffice. The quantity to minimize
 in our rank problem is the *sum of dimensions with overlaps
 retained minus the dimension of their span*. Passing to simple
 points forgets those costs and their allocation to shared

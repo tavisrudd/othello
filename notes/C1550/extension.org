@@ -1,0 +1,168 @@
+#+title: C1550 · Immune purchases and disjoint failure scenarios
+#+date: 2026-12-13
+
+Private deductions for [[file:../C1514/index.org][surviving-block-loss]]. One external source,
+zero full reads. Kundu, Nandi and Saurabh, [[https://arxiv.org/abs/2611.16333v1][When Elements Fail:
+Weighted Fault-Tolerant Matroid Bases]], depth =partial=, preprint
+v1. Use [[file:algorithms.org][the source record]] and cache =arXiv:2611.16333=,
+SHA-256 =8c09c91b59d5a046876d3982ed5c1197f3e9e829603de5345aacc69c74af29ea=.
+Additional passages checked at extraction lines 82–99, 125–148,
+1962–1971, 2015–2033, 2094–2143 and 2458–2486. Compare their
+Theorem 5 for fixed fields and Theorem 6 for arbitrary scenarios.
+The conclusion asks about arbitrary fields. No solution of that
+broader question is implied.
+
+* A shared one-failure model
+:PROPERTIES:
+:ID: org:01a271dd-44bf-741f-817d-b0648b731413
+:ADDED: [2026-12-13 Sun 17:04]
+:END:
+
+Allow arbitrary safe purchases which never fail. An adversary can
+delete any one selected vulnerable purchase. Keep nonnegative
+integer prices and the full rank target. Let $b$ be a positive upper bound on vulnerable
+dimension only. For fixed field and fixed $b$ the deterministic
+$m\,2^{O(r\log(r+1))}$ operation bound after input reduction still
+holds, including safe purchases of unbounded dimension. Here $m$
+counts offers. Price arithmetic stays separate. For $b=1$ with
+all purchases scalar, this treats the full safe/vulnerable
+partition at failure budget one in the cited model. It improves
+the displayed rank factor of their fixed-field upper bound on
+that slice. No measured comparison or lower bound.
+
+** Certificate
+:PROPERTIES:
+:ID: org:01a271dd-44bf-741f-817d-b0630797164f
+:ADDED: [2026-12-13 Sun 17:04]
+:END:
+
+At a vulnerable purchase $W$ keep the three equal sums of the
+paper on incoming and outgoing cuts $U,T$. At a safe one require
+only $U+W=T+W$. This still gives the forward and backward span
+inclusions. Only the vulnerable block needs $W\subseteq U+T$.
+Together with full purchased rank these checks suffice. An
+indispensable safe direction can be absent from both cuts.
+
+For completeness fix a feasible purchase list. In this proof
+alone let $B$ be its bought safe span. Do not guess $B$ in the
+search. Define
+\[
+ R_0=\ker\left(\bigoplus_{i\ {\rm vulnerable}} W_i
+                           \longrightarrow V/B\right)
+\]
+by summing modulo $B$. The sum map is onto. Projection onto
+each *original* $W_i$ is onto, since after loss of $i$ the
+remaining purchases can cancel every vector of $W_i$. Its dual
+coordinate images span $R_0^*$, have dimensions $\dim W_i$,
+and have excess $r-\dim B$. The support and dimension proof in
+[[file:../../papers/surviving-block-loss/paths.tex][thm:width]] uses only these facts. Thus one simultaneous
+relation space of dimension at most
+\[
+               b+\lfloor\log_q(1+(r-\dim B)/b)\rfloor
+\]
+suffices when there are vulnerable blocks. Without any, use zero.
+The sum of each tuple lies in $B$. Use a fixed linear right
+inverse of addition of the selected safe blocks to cancel this
+sum. Images of successive partial sums now give the required
+cuts. Safe entries may span proper subspaces of their offers.
+Truncate the universal cap computed with $r$ by ambient rank or
+the available boundary. For no vulnerable candidates take cap zero.
+
+One cannot truncate the relation dimension at $r-\dim B$. Take
+independent $x,y,z$, a safe plane $\langle y,z\rangle$ and
+vulnerable planes $\langle x,y\rangle,\langle x,z\rangle$.
+All are indispensable. The quotient has rank one. Surjectivity
+onto either vulnerable plane needs two relations, and matching
+the $x$ components and using the same free coefficient for $y,z$
+suffices. In an inclusion-minimal optimum every vulnerable block
+has a vulnerable mate by the same double-deletion argument as in
+the paper. The shared-point bound therefore also applies to
+$R_0$ with the smaller excess.
+
+** Search and boundary
+:PROPERTIES:
+:ID: org:01a271dd-44bf-741f-817d-b062870259fd
+:ADDED: [2026-12-13 Sun 17:04]
+:END:
+
+At a safe buy enumerate $T$ as in [[file:../../papers/surviving-block-loss/selection.tex][the graph construction]],
+dropping the final $T+U=U+W$ test. For any block of dimension
+$w$ the intersection $J=T\cap W$ has dimension at most $k$,
+the cut cap. At most $(k+1)q^{kw}$ tuples of length at most
+$k$ generate these intersections. At most $q^{kw}$ graph maps
+per intersection suffice. With $w\le r$ and logarithmic $k$ this
+preserves the rank factor. Use the deterministic bought-span
+updates and quotient compression of [[file:../C1514/frontier.org][the boundary proof]].
+There is no enumeration of basis subsets needed.
+
+For a supplied tree a safe leaf with exterior span $S$ may be
+bought with $A=W\cap S$ and any $U\subseteq A$ within the cap.
+The skip needs $W\subseteq S$. Internal equalities are unchanged,
+since the selected safe relation entry need not cover the leaf.
+In the coordinate scans a direction private to a safe block forces
+purchase. Only a private vulnerable direction proves infeasibility.
+
+Even for large safe blocks all path updates after preprocessing
+can be confined to two boundaries. With $P$ the full preceding
+span, $S'$ the remaining span after this offer, put
+\[
+ F=P\cap(W+S'),\quad F'=(P+W)\cap S',\quad
+ W_0=W\cap(F+F')=W\cap(P+S').
+\]
+For the last identity split $w=p+s'$ and observe $p\in F$ and
+$s'\in F'$. The converse follows by inclusion. Both cuts lie in
+$F+F'$, so intersecting the safe equality with that sum replaces
+$W$ by $W_0$. Conversely add $W$ back. The purchased boundary
+becomes $(A+W_0)\cap F'$. Skip requires $W=W_0$ and
+$W_0\subseteq A+F'$ in addition to survival of the unchanged
+cut. Thus a private part affects the decision, but need not
+inflate the local state after setup.
+
+* Separate row prices inside disjoint scenarios
+:PROPERTIES:
+:ID: org:01a271dd-44bf-741f-817d-b061f3c8c2e6
+:ADDED: [2026-12-13 Sun 17:04]
+:END:
+
+Now the input consists of individually priced elements of an
+explicit finite-field representation. At most one listed scenario
+can disappear. Drop duplicate and contained scenarios when given
+an inclusion hierarchy, since spanning is monotone. Assume the
+remaining distinct scenarios are pairwise disjoint and each has
+rank at most $b$. The number of scenarios and their cardinalities
+are unrestricted. Outside elements are safe singleton offers.
+
+For each scenario with full row span $W$, enumerate subspaces
+$C\le W$. Among original rows lying in $C$ take a cheapest
+basis by increasing price and rank tests. If they do not span
+$C$, discard this option. Greedy is exact because any basis
+missing the next greedy row can exchange a row outside the
+already fixed prefix for it at no extra cost. Include the free
+empty option. Any purchase in this scenario can be reduced to
+one such option without cost increase. The contribution to every
+rank test was its span or zero, and remains so. Conversely retain
+row IDs to realize each option. Keep all priced rows for this
+step, even when the boundary setup uses just a basis.
+
+Process one mutually exclusive option per scenario. A nonempty
+choice uses the vulnerable rule on $C$. With full suffix
+$S=W+S'$ the correct rank test and new boundary are
+\[
+                 A+C+S'=S,\qquad A'=(A+C)\cap S'.
+\]
+The test is necessary even for a positive purchase since the
+offer's unchosen directions disappear from future opportunities.
+For example, if $A=S'=0$ and $C$ is a proper nonzero subspace
+of $W$, it fails. In a tree the bought vulnerable leaf has
+$U=A=C$ and needs $C\subseteq S_{\rm outside}$ and
+$C+S_{\rm outside}=V$. Rank tests use the full ground
+representation. The common-completion proof is unchanged.
+
+At most $(b+1)q^{b^2}$ subspace trials per scenario suffice.
+Price sorting and membership scans for menu construction are
+separate preprocessing. For fixed $q,b$ the search has the
+same rank factor and linear dependence on the number of these
+groups plus safe elements. The edge scenarios in the cited
+hardness reduction may overlap and its uniform matroids are
+not assumed represented over a fixed field. The result does
+not resolve arbitrary scenarios or multiple simultaneous losses.
