@@ -646,33 +646,38 @@ replaces that remark with the proof recorded in B17–B20.
   prescriptions at the two places above 13 and the extra split type.
   The local construction is explicit. No general avoidance theorem is
   required. Concentration and freeness are over the coefficient DVR.
-- `lem:spectral-reconstruction` concerns the rank-six localization.
-  The odd conclusion only gives a trivial projection and excludes
-  residual prime-field roots on its complement at the required places.
-  The argument does not import an integral packet isomorphism.
-  The earlier C1331 reports predate this proof.
+- In `lem:spectral-reconstruction` the Hodge–Tate discriminant
+  forces a simple spectrum inside each open subgroup. The residual
+  image and a coset test give the even representation in the split
+  orientation fixed by the determinant torus. For the odd comparison
+  the full prime-to-p isotype of the adjoint period test singles out
+  a trivial twisted multiplicity line. The definite rank-six comparison
+  at the exact split character is separate. See
+  `notes/C1554/reading-order.org` for source checks and limits.
 
 ### B19 `prop:integral-reciprocity`
 
-- Under (D) use the left eigenfunctional, `subsec:fixed-odd-lattice`,
-  `lem:trace-lattice` and `lem:fixed-annihilator`. The constants a,
-  h₀, h₁ and c precede the raising prime. At that place the
-  precision L of `eq:incidence-value` is at least m.
-- `lem:vertex-scalar` uses the geometric incidence maps on both
-  factors, the actual sections of the projective line bundle and
-  the integral even splitting. `lem:test-boundary` constructs a
-  scalar on a submodule containing the inertia restriction of the
-  diagonal. The Saito maps and supported graph enter before
-  specialization. No full potential isomorphism is used.
-- `subsubsec:coordinate` uses the rank-one tame calculation and
-  the annihilator to detect the exponent after specialization.
-  The global coefficient map need only preserve this exponent.
-  The local pairing at the chosen prime has exponent at least
-  m−a−h₀−h₁−c. Every other local invariant vanishes, including
-  at the coefficient places by the rational cycle projection and
-  the finite-condition argument in `subsubsec:local-conditions`.
-  These steps are mathematical arguments independent of the
-  programs. Their current form postdates the earlier reviews.
+- Under (D) fix the pure period test, the even bound from
+  `lem:trace-lattice` and `lem:fixed-annihilator`, and the projected
+  cocycle valuation before choosing the prime. These cost a, h₀
+  and c. The incidence scalar has valuation L ≥ m.
+- In `subsubsec:boundary` the rank-seven intersection has arithmetic
+  root −p in degree five with twist three. This gives a unique
+  Frobenius-fixed lift. Its full away type gives global invariance.
+  Contract the graph and apply `lem:vertex-scalar` on the even
+  variety. By `lem:test-boundary` an integral split operator killing
+  the inertia class has period value divisible by ϖ^(L−a).
+- In `subsubsec:coordinate` the weight spectral sequence allows only
+  one inertia entry x. The determinant Z satisfies xZ = 0 and
+  C[Z] ∩ ZC = 0 on C = U/xU. Specialize by the character directly
+  at precision m. The separating operator witnesses survival with
+  exponent at least m−a−h₀. One cyclic coordinate suffices globally.
+  The pairing has exponent at least m−a−h₀−c at the chosen place.
+  At 29 use the graph complement and the finite-condition pushout
+  of `subsubsec:local-conditions`.
+- These deductions are separate from the numerical certificates.
+  For the scope of the independent checks see `notes/C1567/review.org`.
+  They leave the named external inputs conditional.
 
 ### B20 `subsec:rational-factor`, `lem:central-derivative` (D)
 

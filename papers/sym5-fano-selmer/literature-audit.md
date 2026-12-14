@@ -12,11 +12,14 @@ the proofs.
 
 ## Opening summary
 
-The order-two addendum records inherited theorem-level reads for the
-current proof, with no additional priority verdict. No external source was
-read cover to cover in those inherited reads. The old conditional strategy
-and earlier access limits below record the state of the dated draft.
-The strongest relevant reading for the current proof is listed in records
+The revision of 14 December 2026 replaces part of the conditional
+argument in B18–B19. The new checks below are partial, with zero
+additional full-text reads and no change to any priority verdict.
+The older numbered records describe the earlier version, including
+the potential map and rational regulator which the new proof omits.
+For the additions see the dated source checks below.
+
+The reading for the preceding order-two addendum is listed in records
 45–56. In particular, JPSS §§5.1–5.2 supplies the local factor comparison,
 and the primary Yang–Zhu read applies to generic-fibre concentration.
 
@@ -410,7 +413,7 @@ verdict for the exact order-two theorem.
     specialization). Primary reading in the C1331 nearby-cycle and
     filtered-product reports supersedes the secondary reading through
     LTXZZ Proposition 7.2.7 in the earlier integral-boundary report.
-    The shared cache lookup returned absent. The manuscript verifies
+    The shared cache lookup returned absent. That earlier argument checked
     the three local conditions on its actual localized product.
 55. **Nekovář–Nizioł**, `partial`, published PDF from Algebra &
     Number Theory, the regulator map and diagram immediately before
@@ -432,6 +435,52 @@ verdict for the exact order-two theorem.
     the standard shift, including at ramified places. The manuscript
     uses this identity with Goldfeld–Jacquet Theorem 9.1 (record 35)
     for boundedness in strips.
+
+## 14 December 2026 · B18 and B19
+
+Directed source checks for the in-place conditional proof. Each
+entry is **partial**. No priority search or change to a priority
+claim. The deductions involving the determinant, frame, integral
+lift, denominator and ordinary quotient are the manuscript's own.
+The records under `notes/C1554/` include the comparison arguments
+and limits of the source checks.
+
+- **Milne**, *Introduction to Shimura varieties*, Clay volume 4,
+  (51)–(54), (56), 12.2, 12.4(b), 13.6–8. Geometric Artin
+  convention and functoriality. See `split-orientation.org`,
+  [Clay PDF](https://www.claymath.org/library/proceedings/cmip04.pdf),
+  SHA-256 `88ba9a23fa62e2f62f14af7a5a2a8ffb062be29fc4590bf39c60c173add0a8a7`.
+- **Chen–Zou**, local §2.2, Theorem 2.5.1, arXiv:2008.01771v2,
+  SHA-256 `540624007ac68bd7bbd036bc01ed36c41b25408749d69d02867cad96cbd98274`.
+  Compare global (2.3) and §3.4 as recorded in
+  `notes/C1564/contact.org`, including the version-specific wording
+  and hashes. Use the component group of the indicated sign.
+  **Ramakrishnan**, arXiv:1806.08429v1, pp. 1–2, Theorem A,
+  SHA-256 `0f060fb77aefe19622c07dad86e4bf73f17b1906b8463357e4b441caca50c9d1`.
+  See `packet-forcing.org` for the argument from split places
+  and the distinction between the two definite types.
+- **Liu–Tian–Xiao–Zhang–Zhu**, record 52, v3. In addition
+  see `fermat-lift.org`, `packet-forcing.org` and
+  `translated-row.org` for §§3.1, 3.5, 4.4, 5.2–5.4, 5.6,
+  5.8–5.11 and C.2 at the specific locators recorded there.
+  The ordinary intersection calculation only uses the stated
+  geometry. The exact Frobenius eigenvalues use descent in the
+  returned frame. Record 53, v1, Notation 2.3.1 and Proposition
+  2.3.3(2b,c) supply the crystalline and trace conditions.
+- **Newton–Thorne**, arXiv:1912.11265v2, introduction, §1,
+  Definition 2.27 and Theorem 5.2, SHA-256
+  `8a495edca1791edcbdf94783e799616b837d6f88c77847f3ab93f8bf541d53c5`.
+  **Breuil**, Bull. Soc. Math. France 127 (1999), pp. 461, 465,
+  §2 and Proposition 6, DOI 10.24033/bsmf.2357, SHA-256
+  `ccc0c9fd501377f07217ff149ff3bddda817c9df6f76f825c5ec48c01f67cfdd`.
+  See `fixed-inputs.org` and `uniform-traces.org` for the
+  adjoint and the limit of crystalline lattice quotients.
+- **Nekovář–Nizioł**, arXiv:1309.7620v5, §2 definition of
+  variety and Theorem 4.3, third comparison on PDF p. 44,
+  SHA-256 `97f319e286aa4cf5be1b9c8d100efd1ac779e985d91d8cd6b70e2a3d0870ebd0`.
+  See `open-complement.org` for the smooth open. Use record 52
+  §2.2, Definitions 2.2.4–5, Lemmas 2.2.6–7 for the integral
+  condition and final pushout, as in `edge-to-reciprocity.org`.
 
 ## Citation verification
 
