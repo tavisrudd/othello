@@ -1,0 +1,211 @@
+#+title: A boundary functional without the old-form rank comparison · sym5-fano-selmer
+#+date: 2026-12-13
+
+Directed alternative to [[file:review-passages.org][Passage 1]]. Sol proposed restricting
+Liu's calculation to the actual boundary and extending its
+scalar by divisibility. Keep [[file:strata.org][the N2 proof]] as a cross-check.
+This is a proposed conditional proof for review. The critical
+source interface is the filtered cycle diagram below.
+
+* Why a local proof of the rank bound stalls
+:PROPERTIES:
+:ID: org:01a27289-3c6b-777d-bcc3-35425393d576
+:ADDED: [2026-12-13 Sun 20:12]
+:END:
+
+In the notation of [[file:defect.org][the two defects]] take $x=\varpi^{2h}$ with
+$h>0$, $C=O/(x)$, two pairs of free lines $u_i,v_i$ with
+$\Phi=(1,p^2)$ on each pair and $Xu_i=xv_i$, $Xv_i=0$.
+Here $X=t-1$. Give the pairs their standard alternating form
+with multiplier $p^2$. Set
+\[
+ F_{-1}=Ov_1+\varpi^hOv_2,\qquad F_0=Ov_1+Ov_2.
+\]
+The singular module is $C^2$ and $F_{-1}/XH=C\oplus\varpi^hC$
+maps onto C. Both the kernel and $F_0/F_{-1}$ have length h,
+the latter fixed after twisting by −1. This satisfies the
+rank-defect identity with ranks two and one, rational
+monodromy and perfect duality on H. It demonstrates the
+limitation of these local data alone. It is not a geometric
+counterexample. Instead keep a functional on the part of
+the singular module actually reached by cycles.
+
+* Read only the cycle in Liu 2.18
+:PROPERTIES:
+:ID: org:01a27289-3c6a-77a5-8bbe-98ae704717d2
+:ADDED: [2026-12-13 Sun 20:12]
+:END:
+
+Use geometric cohomology at the joint residual ideal. Suppress
+the common twist six, trivialize the tame twist consistently
+and write R for nearby cycles, M for the increasing filtration
+on the complex, $R'=R/M_{-2}$ and $R''=R/M_0$. Use Liu's
+filtered monodromy and triangles, with the support comparison
+and Hecke equivariance as in [[file:strata.org][the strata check]]. We need neither
+the invariant-space isomorphism in Step 5 nor injectivity in
+(2.21). We cannot simply cite Theorem 2.18 without N2.
+
+1. In $H^{11}(R'')$ the only columns are −2 and −1.
+   The first contributes zero in total degree eleven by
+   $H^9(Q^{(2)})=0$. Thus this group is
+   $E_1^{-1,12}/d_1 E_1^{-2,12}$. In $H^{11}(R')$ the
+   last filtration submodule is
+   $U=E_1^{1,10}/d_1 E_1^{0,10}$. Indeed there is no
+   outgoing arrow, the only further possible incoming arrow
+   starts at $E_2^{-1,11}=0$ by the split odd-row calculation,
+   and column −2 cannot reach it from total degree ten since
+   $E_2^{-2,12}=0$ by the split triple injection. These
+   arguments apply to the truncated pages themselves.
+2. The filtered map $X:R''\to R'$ lowers M by two. Its
+   degree-eleven image is in U with representative $\mu y$
+   for an edge representative $y\in E_1^{-1,12}$. Here
+   $\mu:E_1^{-1,12}\to E_1^{1,10}(-1)$ is the identity on
+   the common edge cohomology in the tame convention.
+   Thus $XH^{11}(R')$ lies in U. For a lift from $H^{11}(R')$
+   its y satisfies $d_1y=0$ by the connecting morphism to
+   degree twelve of $\mathrm{gr}_0$. Changing y by a boundary
+   also leaves $d_1 y$ unchanged.
+3. Let g be the even definite relation $(p+1)R^\circ-I^\circ$,
+   using R here only for the Hecke operator. Write
+   $L=v_\varpi(\phi_0(g))$. It is finite by temperedness
+   and B.3.5(2), and at least the requested precision m.
+   Define on U the scalar
+   \[
+    \mu y\longmapsto
+    \lambda\nabla\,\mathrm{pr}_{\rm vertices}d_1 y
+         \pmod {\varpi^L}.
+   \]
+   The vertex part of $d_1 E_1^{0,10}$ in the denominator
+   gives the potential relation of [[file:coordinate.org][the four geometric cases]].
+   Its image under the test is zero modulo $\phi_0(g)$.
+   The extra triple summand in $E_1^{0,10}$ maps by edge
+   Gysin, namely $\mu d_1 E_1^{-2,12}$ up to sign, so gives
+   zero by $d_1^2=0$. Step 2 kills the remaining denominator
+   $XH^{11}(R')$. No division by a monodromy index occurs.
+4. Pull this scalar back to the preimage Y of $U/XH^{11}(R')$
+   under $D=H^{11}(R)/XH^{11}(R)\to H^{11}(R')/XH^{11}(R')$.
+   It is linear for the two away Hecke characters. Liu Steps
+   1–4 identify the actual boundary with X applied to the
+   cone lift. Diagram (2.20) places its image in U via the
+   class of the cone lift in $H^{11}(R'')$. The last square
+   of Step 7 identifies $d_1y$ with the specialization in
+   degree twelve of $\mathrm{gr}_0$ by the connecting map
+   $R''\to\mathrm{gr}_0[1]$. This is exactly the input of
+   the vertex projection. Thus the boundary lies in Y with
+   value of valuation a by [[file:adjunction.org][the diagonal evaluation]], for L>a.
+   Localizing an auxiliary cycle multiplier outside the
+   maximal ideal changes the value only by a unit.
+
+For (1a) retain 6.3.1(1) and the image calculation of
+5.9.3(8), 6.1.9 and B.3.6 in the proof of 6.3.1(4).
+The containment in g times the definite module occurs before
+the proof of (6.2). The computation uses only degree-four
+generation there. The product diagrams require Künneth, which
+holds with one free factor. None of this imports 6.3.5(1).
+On vertex input the first arrow is restriction and the vertex
+projection of the second is Gysin, giving precisely the composite
+in LTXZZ p. 105. An independent check of the diagram on the
+possible torsion summands is still appropriate before manuscript use.
+
+There is an order-of-proof benefit. For $m>a$ the calculation
+on Y already forces D nonzero. Nearby Künneth with the free
+odd factor forces nonzero raised even cohomology before applying
+raised R=T. This does not remove the input to 6.3.1(1) from
+6.3.2. In its Case 3 the comparison is on contributing rational
+finite parts, without assuming global nonvanishing or freeness
+over the raised ring.
+
+* Extending a scalar while controlling the precision
+:PROPERTIES:
+:ID: org:01a27289-3c6a-77a5-8bbe-98ad6f04bb0f
+:ADDED: [2026-12-13 Sun 20:12]
+:END:
+
+Let $D_1$ be the residual-one primary summand for Φ on D
+with the tame twist restored. It contains the boundary.
+Under [[file:integral.org][raised matrix comparison]] the even tame coinvariants
+on the distinguished target line are copies of
+$R_{\rm ram}/(x)=C$, as in [[file:strata.org][the oriented tame calculation]].
+All other even roots after twist are in the prime field
+and distinct from one. The odd module B is unramified with
+all residual roots other than one outside that field. Thus
+$D_1$ is the tensor of those copies of C with the odd
+residual-one summand. This uses no assertion that integral
+fixed vectors commute with specialization. The common away
+Hecke action on C factors through the fixed even definite
+algebra modulo g by LTXZZ §6.4. The odd action factors
+through the fixed hyperspecial image by [[file:odd-minimum.org][integral transport]].
+
+For each fixed Hecke image include its period character and
+choose an integral multiple $u_i=\varpi^{h_i}e_i$ of the
+rational character idempotent. The spherical images are
+commutative and semisimple rationally. Choose finite supports
+once and omit them from the moving primes, as in §6c.
+These are genuine away operators. For the even image use
+the definite module, not the varying raised lattice. On
+$D_1$ we have $(T-\phi_i(T))u_i=0$. In particular
+$\phi_0(g)u_0D_1=0$ since g acts by zero through C.
+Here g can be represented in the fixed image away from p
+by the finite-support argument including the character.
+
+Embed $A_L$ into $K/O$ by division by $\varpi^L$, where
+$K=\mathrm{Frac}(O)$. Extend the scalar on $Y\cap D_1$
+to an O-linear functional f on $D_1$ with values in this
+divisible module. No equivariance of f is assumed. Now
+\[
+ d\longmapsto f(u_0u_1 d)
+\]
+has values in $(K/O)[\varpi^L]=A_L$ and transforms by
+both period characters. On the boundary it is exactly the
+original value multiplied by $\varpi^{h_0+h_1}$ because
+Y is stable under both operators. The primary projector is
+Hecke equivariant, so extend by zero on the complement of
+$D_1$. Reduce the resulting $A_L$-valued map modulo
+$\varpi^m$ only now. This gives a scalar on $D/JD$ with
+valuation $a+h_0+h_1$ when m exceeds that number. No choice
+of a prime with L exactly m is needed. Starting instead with
+a scalar modulo m and dividing by $\varpi^m$ in this
+construction would risk an uncontrolled loss L−m.
+
+Apply [[file:coordinate.org][the global coordinate argument]] unchanged. It suffices
+to take $m>a+h_0+h_1+b+c$. All losses are fixed before
+choosing the moving prime. The detectability argument need
+not identify Y with D, extend through fixed vectors, or
+choose an equivariant splitting of Y.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27289-3c6a-77a5-8bbe-98ac3c0c1c05
+:ADDED: [2026-12-13 Sun 20:12]
+:END:
+
+This route would bypass 6.4.1, its old-form trace comparison,
+even bullet freeness in degrees five and six, and N2 and N3.
+It retains the two Hecke comparisons with the common
+congruence quotient, the local shape of raised inertia,
+concentration, geometric incidence and the odd transport.
+The two exposed checks are the truncated filtered cycle
+diagram and integral descent of (1a) without even freeness.
+Keep the previous route live until both are checked.
+
+Do not conflate characteristic polynomial matching with
+spectral containment. Terra's check gives a useful weaker
+input for raised comparison. If an entire characteristic-zero
+Hecke fibre has the characteristic polynomials of copies
+of the irreducible six-dimensional system, Brauer–Nesbitt
+gives its semisimplification. The automorphic decomposition
+as a product-group module splits off each finite-part
+multiplicity space via a fixed vector. Each has dimension
+six by the independent simple-packet count, hence has length
+one. Thus no self-extension survives. Without this dimension
+argument tensoring the system with a nontrivial unipotent
+two-dimensional extension of the trivial character would
+give the same traces as two copies. See [[file:reconstruction.org][reconstruction]]
+for the additional work when given only containment.
+
+Partial primary reads with hashes as in [[file:coinvariants.org][coinvariants.org]]
+and [[file:containment.org][containment.org]]. [[https://arxiv.org/abs/1511.08268v2][Liu v2]] 1341–1736, especially
+(2.18), (2.20) and the final square. [[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]] 8730–8829,
+12081–12170, 12955–13158, 13285–13438, 13445–13557, 13796–13891 and
+13903–13964. [[https://arxiv.org/abs/2603.24921v1][Daniels–van Hoften–Kim–Zhang II]] §6.1.1
+4444–4460 (Terra's directed check).
