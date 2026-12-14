@@ -19,7 +19,10 @@ Two smaller points may be worth checking in the same version.
 
 - In 5.11.3(5), p. 98, is the class f the relative hyperplane
   class of the trivial projective-line bundle, represented by
-  a section?
+  a section? In ranks six and seven the base has dimension
+  nine, so an orbit of fibres appears to give degree eighteen
+  in cohomology. Either section from (2) has degree two and
+  its Gysin map splits by integration along the line.
 - On p. 117, with v and v′ ordered as on p. 116 and arithmetic
   Frobenius, should the inertia formula read (t−1)v=xv′?
   The relation Φ(t−1)Φ⁻¹=p²(t−1) on this square-zero block

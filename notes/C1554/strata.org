@@ -63,6 +63,22 @@ terms vanish already by freeness on this side.
 In the product the following splittings work over O, including
 after tensoring with an even module that has torsion.
 
+For the exceptional edge use LTXZZ v3 Lemma 5.11.3(2)
+(PDF p. 98) and the projective bundle formula directly.
+Write π for the projection of the edge onto the product
+of the two intersection strata and i for either section from
+a triple stratum. Then πi=id gives π_*i_*=id and i^*π^*=id
+with the usual Gysin shifts. Also π_*π^*=0 by the projection
+formula in relative dimension one. Equivalently i_*1 has
+degree one on each projective line, so cup product with it
+splits off the shifted copy of the base. All three formulas
+are integral and respect the auxiliary action on the diagram.
+One need not identify the two section classes. In part (5)
+the printed fibre class cannot literally supply the generator.
+Here the base has dimension 4+5=9. A finite orbit of fibres
+has codimension nine, whereas a section has codimension one.
+See [[file:../C1557/contact.org][C1557]] and the [[file:filtered-check.org][integral incidence test]].
+
 1. Project the arrow out of column −2 first to the edge
    $Q^{\dagger,\circ}$. The triple on the bullet-circle
    vertex contributes identity times the odd Gysin. The other
