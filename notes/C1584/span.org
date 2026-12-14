@@ -1,0 +1,122 @@
+#+title: Normal closures of transvection squares are determined at level four
+#+date: 2026-12-14
+
+* A stronger form of the graph calculation
+:PROPERTIES:
+:ID: org:01a27609-ee90-7134-94d6-2daa539be239
+:ADDED: [2026-12-14 Mon 12:31]
+:END:
+
+Use the lattice and generation input of the [[file:../C1578/2026-12-14-graph.org][graph calculation]],
+including the rank restriction g≥2 and the full lattice in the
+stabilizer case. Take a nonempty finite family of vectors v in R,
+each admitting a partner in R pairing to one. Let N be the normal
+closure of their \(T_v^2\) in \(\Gamma[2]\). On \(V=R/2R\) put
+\[
+ S=\operatorname{span}\{Q_{\bar v}\}\subset V\otimes V,\qquad
+ W=\operatorname{span}\{\bar v\},\quad b=\dim S,\quad t=\dim W .
+\]
+No independence of the displayed squares is required.
+
+*The entire integral normal closure is determined by S*, its image
+modulo four. In fact inclusion of two such normal closures is equivalent
+to inclusion of the corresponding binary spaces S. This is a statement
+about normal closures of individual squares. It would be wrong to
+apply it directly to the deletion images for k≥3 or to a group given
+only by products of meridians.
+
+Here is the test. For \(g_0\in\Gamma[2]\), use tensor coordinates
+\(B=(g_0-I)/2\) in a 2-adic basis adapted modulo two to W, inside
+indices first. Determine whether a functional \(c:W\to\mathbf F_2\)
+takes the value one on every \(\bar v\). If it does it is unique.
+Require the following conditions.
+
+1. \(B\bmod2\in S\).
+2. The outside block (both indices outside) vanishes modulo four.
+3. When c exists, for every outside j require
+   \(B_{jj}/4\equiv\sum_{i\text{ inside}}c_i B_{ij}/2\pmod2\).
+
+These conditions are necessary and sufficient. The three dimensions
+and the index are given by the graph table with b,t as here and
+\(\epsilon=1\) exactly when c exists. In particular there is no
+dependence on a choice of integral lifts among the allowed vectors.
+
+* Proof
+:PROPERTIES:
+:ID: org:01a27609-ee90-7134-94d6-2da943e321f3
+:ADDED: [2026-12-14 Mon 12:31]
+:END:
+
+Taking the diagonal of a symmetric tensor over the binary field
+is the linear map sending \(Q_w\) to w. Intrinsically its evaluation
+at a covector is evaluation of the tensor twice at that covector.
+Thus \(W=\operatorname{diag}S\), and the equations
+\(A c=\operatorname{diag}A\) for every \(A\in S\), where A maps
+\(W^*\) to W, characterize c. Indeed on a generator they say
+\(\bar v\,c(\bar v)=\bar v\).
+
+Every signed conjugate is \(I\pm2Q_w\) with \(w\bmod2=\bar v\).
+For an outside j write \(w_j=2z_j\). The third equation becomes
+\(z_j^2=c(\bar v)z_j\) modulo two. For products the correction
+\(2B\circ C\) to the normalized sum contracts one index in each
+tensor. It vanishes modulo four on mixed entries and modulo eight on
+the outside block since each outside row and column is even. Thus all
+conditions hold on N.
+
+For the converse the integral descent to \(\Gamma[16]\) in the graph
+proof needs just one direction with an integral partner. The same bit
+corrections are available for each chosen v. The three successive
+homogeneous spaces allowed by the tests are
+
+- S at depth one,
+- inside diagonals and all symmetric pairs touching the inside at
+  depth two,
+- all symmetric pairs and at least the inside diagonals at depth
+  three, with the outside diagonals allowed exactly when c fails.
+
+These follow by subtracting two allowed tensors with equal preceding
+bits, as in [[file:recognition.org][direct recognition]]. In the third test, once the
+mixed terms agree modulo four, the right hand sides already agree.
+
+The chosen squares attain S. Their fourth powers give t independent
+diagonals after projection by the diagonal map, and the shifted
+differences \(h_v(z)\) of the graph proof give every \(E(W,V)\)
+at depth two. Thus this entire layer is attained. Their squares
+and the three-factor differences
+\(h_v(z)h_v(u)h_v(z+u)^{-1}\) give the inside diagonals and all
+alternating tensors at depth three. If c fails there is an odd
+linear dependence of the \(\bar v\)'s, by consistency of linear
+equations. Multiply \(h_v(z)\) over that dependence for the same z.
+The degree-two terms sum to \(4E(\sum v,z)\), which after division
+by eight is alternating modulo two. The degree-three terms contribute
+one \(Q_z\) modulo the inside diagonals and alternating tensors.
+Indeed each supplies \(Q_z\) plus a multiple of \(Q_{\bar v}\).
+This supplies every missing diagonal. Successive correction and
+the integral level sixteen give equality.
+
+Finally, if \(S_1\subset S_2\), every generating square of the first
+group satisfies the second test system. Its residue w lies in \(W_2\)
+by the diagonal map, and if \(c_2\) exists then
+\(Q_w c_2=w\), hence \(c_2(w)=1\) as w is nonzero. Normality
+gives inclusion. The converse follows by reduction modulo four.
+
+* Consequences and mystery ledger
+:PROPERTIES:
+:ID: org:01a27609-ee90-7134-94d6-2da85937a1db
+:ADDED: [2026-12-14 Mon 12:31]
+:END:
+
+For graph edges the squares are independent and the existence of c is
+precisely bipartiteness. A two-colouring gives c by restriction, and
+extending c to the label space gives a two-colouring. The graph
+theorem follows, including its one-edge test. The structural reason
+for the odd-cycle phenomenon is an odd dependency in a binary vector
+configuration. The same first-layer determination fails outside this
+class. For example the four- and five-deletion groups on five strands
+both have zero image modulo four and have different indices.
+
+A directed algebra check passed the dependent-square case, the mixed
+term and the c test. This extension came after the [[file:cold-referee.org][cold report]].
+For an editorial decision use [[file:decision.org][the combined brief]]. Literature scope
+is in [[file:../C1578/audit.org][the source ledger]]. No remaining mathematical ambiguity in
+the test is known. No claim here concerns arbitrary normal subgroups.
