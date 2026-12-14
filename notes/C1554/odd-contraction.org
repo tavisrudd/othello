@@ -89,6 +89,11 @@ The intersection has perfect integral pairings in complementary
 degrees four and six by freeness in Lemma 5.6.2(2) and duality.
 Thus restriction of \(\kappa_\bullet(f)\) to it is zero.
 
+There are two ways to obtain the needed exact eigenlift. The
+[[file:fermat-lift.org][geometric argument]] gives a unique Frobenius-fixed lift and
+does not use degree-five vanishing. The alternative checked in
+the [[file:one-factor-review.org][directed review]] is as follows.
+
 Localize in the adjoint odd system. The degree-five group of
 the odd intersection vanishes here. Indeed the vanishing in the
 original localization in Lemma 6.12 implies this by integral

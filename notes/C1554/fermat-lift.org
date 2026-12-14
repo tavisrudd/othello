@@ -1,0 +1,186 @@
+#+title: A Frobenius-fixed odd lift without definite primitive transfer
+#+date: 2026-12-14
+
+Private replacement for the degree-five vanishing step of
+[[file:odd-contraction.org][the single-factor proof]] for =sym5-fano-selmer=. This proposal
+uses only the circle geometry at the odd intersection. It makes
+no claim that degree five vanishes. The point is to invert
+\(\Phi-1\) on the ambiguity of the lift, with integral coefficients.
+
+* Descent has to be checked before counting
+:PROPERTIES:
+:ID: org:01a27517-8d04-7745-b6a7-8fe52cdb3e16
+:ADDED: [2026-12-14 Mon 08:06]
+:END:
+
+Use the rank-seven colour \(\circ\) of
+[[https://arxiv.org/abs/1912.11942v3][LTXZZ v3]], Definitions 3.5.4, 4.2.2, 5.3.1, Theorem 5.3.4,
+Construction 5.3.6. The field of the special fibre in this
+application is \(k=\mathbf F_{p^2}\) by (PI3). The group acting
+on the auxiliary torsor changes only the level of \(A_0\).
+After evaluation at one torsor index, arithmetic Frobenius is
+followed by translation back to that index. A geometric
+identification of the intersection with a Fermat hypersurface
+would by itself say nothing about the resulting twist.
+
+Fix a representative \(g\) of *each* definite circle double
+coset of 5.3.6. In the definite Hermitian space take a projective
+\(\mathcal O_F\)-lattice \(L_g\) with localizations
+\(g_q\Lambda_q^\circ\) at all \(q\mid p\). These are self-dual.
+Take any lattice away from \(p\), changing it at only finitely
+many places from a fixed global lattice. The levels there are
+rational away levels. For an auxiliary point \(t=(A_0,\lambda_0,
+\eta_0^p)\) use the circle representative
+\[
+ A^\circ=A_0\otimes_{\mathcal O_F} L_g,\qquad
+ \eta^{p,\circ}(v):a\mapsto a\otimes g^p v
+\]
+where the latter formula is on prime-to-\(p\) rational Tate
+modules. The tensor is the Serre construction, defined by a
+projective summand of a finite power of \(A_0\). Use the
+polarization pairing given by \(\lambda_0\) and the Hermitian
+form on \(L_g\). This gives a quasi-polarization by definiteness,
+principal at \(p\) by self-duality. Equivalently diagonalize the
+positive Hermitian form rationally and use the product
+polarization with the resulting totally positive factors.
+The signature is \(7\Phi_{\rm CM}\), as required for the circle
+base. This is the tensor construction in the proof of LTXZZ
+Proposition 4.4.4 applied to Definition 5.3.1 with its self-dual
+lattices and unscaled Hom form. In particular the rational Hom
+identification gives \(g^p\) away from \(p\) and the specified
+lattices at \(p\), hence exactly the desired point by (5.4).
+
+At the distinguished prime \(\mathfrak p\) the frame on the
+relative Hom space in Construction 5.6.1 is induced by
+\(x\mapsto(a\mapsto a\otimes g_{\mathfrak p}x)\). It respects
+the reduced Hermitian form by construction. Under a change
+\(\varphi_0\) of the auxiliary representative its companion
+is \(\varphi_0\otimes1\). These maps carry the same
+similitude and preserve this relative frame. Under the torsor
+action only \(\eta_0^p\) changes. Frobenius takes the tensor
+representative over \(t\) to the same construction over
+\(\Phi t\). Thus the combined Frobenius and return translation
+act with no projective change of frame from the lattice factor.
+No choice of a rational point of the auxiliary torsor is needed.
+
+One can see the descent without any claim about the full Hom
+scheme. In the de Rham description immediately preceding
+LTXZZ Theorem 5.3.4 the vector space is
+\[
+ H^{\rm dR}_1(A_0)_{\tau^c}
+    \otimes (L_g\otimes_{\mathcal O_F,\tau^c}\bar k).
+\]
+The first factor is a line. Verschiebung on the tensor comes
+from \(A_0\). In a local basis of the lattice the pairing
+\(\langle V^{-1}x,y\rangle_{\lambda^\circ}\) is a nonzero
+scalar times the reduced Hermitian pairing, semilinear by
+\(p\)-power in the first variable. Indeed on the first factor
+one pairs two one-dimensional spaces, while the second factors
+are paired by the reduction of the Hermitian matrix. Changing
+the line generator scales the entire equation. The projective
+identification, and the incidence of a hyperplane with its
+orthogonal line in Theorem 5.3.4(1), are therefore independent
+of that generator and compatible with both descent maps.
+Diagonalize the nondegenerate Hermitian form over \(k\) and
+use surjectivity of the norm to normalize its entries. On
+hyperplanes, or dually lines, the equation is the Hermitian
+equation with the inverse form, again equivalent over \(k\)
+to
+\[
+                 Z:\quad \sum_{i=0}^{6} x_i^{p+1}=0
+                      \quad\text{in }\mathbf P^6_k .
+\]
+The combined descent acts as the ordinary \(k\)-descent on
+this model for each definite index. As a check on descent,
+the Frobenius return at a fixed label acts on the rational
+Hom space by a unitary transformation, since both
+quasi-isogenies in Definition 4.2.2 have the same multiplier.
+It preserves the prime-to-\(p\) level orbit and the lattices
+at \(p\). The rational stabilizer is finite by definiteness
+and compactness, hence trivial by neatness. This independently
+rules out introducing a rational isometry in passing between
+representatives. An arbitrary form of a
+geometric Fermat hypersurface need not have this action.
+
+* What Frobenius forces
+:PROPERTIES:
+:ID: org:01a27517-8d04-7745-b6a7-8fe4d108a82f
+:ADDED: [2026-12-14 Mon 08:06]
+:END:
+
+Here is an independent calculation of the needed eigenvalues.
+All terms are symbolic. For a nontrivial additive character of
+\(\mathbf F_p\), the sum of its values on the norm of a field
+element in \(k\) is \(1-(p+1)=-p\). Orthogonality counts
+\((p^{14}+(p-1)(-p)^7)/p\) affine zeros including zero.
+Thus
+\[
+ \#Z(k)=\frac{(p^7+1)(p^6-1)}{p^2-1}.
+\]
+The variety is smooth. Weak Lefschetz and duality give the
+cohomology of projective five-space away from the middle.
+The normal sequence gives
+\[
+ 6-b_5=(p+1)[t^5]\frac{(1+t)^7}{1+(p+1)t},
+                   \qquad b_5=\frac{p^7-p}{p+1}.
+\]
+For this Euler characteristic one can lift the same smooth
+hypersurface to characteristic zero and use smooth proper
+base change, comparison and complex Gauss–Bonnet.
+The trace formula gives geometric Frobenius trace
+\[
+            \sum_{i=0}^5 p^{2i}-\#Z(k)=-b_5 p^5
+\]
+on \(H^5\). By purity for smooth proper varieties every
+eigenvalue has complex absolute value \(p^5\). Equality in
+the triangle inequality forces all of them to be \(-p^5\).
+Arithmetic Frobenius after twist three has eigenvalues
+\((-p^5)^{-1}p^6=-p\). No semisimplicity is needed.
+
+The integral intersection cohomology is free by LTXZZ
+Lemma 5.6.2(2). Since \(p+1\) is a unit at 29, \(\Phi-1\)
+has a polynomial inverse on its degree five with twist three.
+This is true before localization, and remains true on every
+stable subquotient by Cayley–Hamilton. In particular it holds
+on the image of the degree-five connecting map in ordinary
+Mayer–Vietoris, including any torsion there.
+
+* Apply the fixed lift
+:PROPERTIES:
+:ID: org:01a27517-8d04-7745-b6a7-8fe3409abfdf
+:ADDED: [2026-12-14 Mon 08:06]
+:END:
+
+Use the two odd vertex values \((0,\kappa_\bullet(f))\)
+of [[file:odd-contraction.org][the contraction]]. They agree on the intersection by the
+integral Gysin identity, and are Frobenius fixed by the twisted
+incidence construction over \(k\). Ordinary Mayer–Vietoris
+gives an integral lift \(z\) in degree six and twist three.
+The difference \((\Phi-1)z\) belongs to the image \(J\)
+of the degree-five connecting map. Thus
+\[
+         z_{\rm fix}=z-((\Phi-1)|_J)^{-1}((\Phi-1)z)
+\]
+is the unique fixed lift. This procedure commutes with
+the away action. In particular adjoint eigenrelations hold
+exactly, even on an integral lattice. Use this lift in the
+arithmetic contraction and the global odd packet argument.
+The definite odd primitive completion, its local comparison
+and the original negative-pair exclusion for *this step*
+are unnecessary. The even primitive calculation and the
+generic odd *exact-character* packet comparison remain.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a27517-8d04-7745-b6a7-8fe2b81f80ad
+:ADDED: [2026-12-14 Mon 08:06]
+:END:
+
+The relevant question was why a nonzero middle group should
+cost any precision. The residue class of its Frobenius spectrum
+makes the correction integral. The substantive geometric check
+is the absence of a unitary twist in the returned fibre. The
+tensor argument above addresses precisely that issue. It is a
+new argument to review separately from the earlier Astra read.
+Keep the alternative using the explicit definite transfer input
+until this descent has had independent scrutiny.
