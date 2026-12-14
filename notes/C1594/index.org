@@ -56,3 +56,5 @@ Return a uniform distance theorem, an explicit separating family, or the exact o
 Deliverables:
 - Report (Case (iii): Lemma 1--3, Theorem A, Theorem B settling =HGP(H, H)=, Prop C--D, failed implications, hostile check, mystery ledger): [[file:report.org][report.org]]
 - Finite verification script: [[file:verify_lemmas.py][verify_lemmas.py]]
+
+For the comparison with [[file:../C1592/release.org][transversal-survival]], the endpoint spectral gap and the jump theorem see [[file:../C1595/distance.org][C1595]]. The open verdict above is specific to this approach.

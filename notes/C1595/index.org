@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1595
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Compare C1594 with C1592 and C1593. Test residual-distance scaling and exact jump optimum; keep separate from release.
 :CREATED_BY: gpt-6.3-astra-high
@@ -13,6 +13,10 @@
 :LOGBOOK:
 - Card state TODO → STARTED [2026-12-14 Mon 14:51]
   Note: Check both proof routes and extract the static endpoint gap.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → DONE [2026-12-14 Mon 14:56]
+  Note: Private comparison, residual distance theorem, sharp finite-update formula and endpoint gap. See distance.org and arrays.org.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -36,12 +40,19 @@ Compare [[file:../C1594/report.org][neon’s two-factor estimate]] with [[file:.
 
 Private proof notes here only. Test the distance bound, exact minimax, attainment and endpoint separation. No change to the tagged note.
 
-* TODO Bound survival when transversal paths may jump on s qubits
+* DONE Bound survival when transversal paths may jump on s qubits
 :PROPERTIES:
 :ID: org:01a27688-df19-7243-aa38-bcd7526e09ea
 :ADDED: [2026-12-14 Mon 14:50]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 14:56] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 
 Test finite sequences of arbitrary length, with each update confined to s qubits. Verify the general argument and the sharp array bound independently.
 
 [[file:distance.org][Comparison, static separation, discrete upper bound and endpoint gap]].
+
+[[file:arrays.org][Exact jump formula, finite attainment and review]]. Both private results are independent of the published text.

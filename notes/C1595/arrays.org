@@ -1,0 +1,77 @@
+#+title: Exact array optimum when up to s one-qubit factors may change between tests
+#+date: 2026-12-14
+
+* Statement
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54d496774cb0
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+Use thm:array of [[file:../../papers/transversal-survival/arrays.tex][transversal-survival]]. For a prescribed nonscalar logical Pauli let h be the maximum assigned weight in its basis expansion. Consider finite sequences from I to an exact representative of the target. Each vertex is a product of one-qubit unitaries, consecutive vertices differ in at most s factors up to phase, and survival is evaluated separately at each vertex. For integer \(s\ge1\) the supremum of minimum best-input survival is
+\[
+     \max\{f(h),2^{-\max(h-s,0)}\},
+ \qquad f(h)=2^{1-r(h)},\qquad r(h)=\text{largest odd integer at most }h.
+\]
+The supremum is attained except when h is even and s=1. The proof below addresses the finite model only. No change to the public note.
+
+* Odd families and crossing
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54d3081a7890
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+Use the h representatives flipped by the target, exchanging X and Z if needed. Set \(p_j=(1+u_j)/2\) in the notation of eq:proper. Each runs from 1 to 0 and at most s coefficients change per step. For every odd subfamily J, its agreement upper bound on survival is
+\[
+              A_J+B_J=\prod_{j\in J}p_j+\prod_{j\in J}(1-p_j).
+\]
+This uses only proper even moments. For a family of odd size m, two lists differing in at most s≤m entries with opposite weak signs of \(A_J-B_J\) have smaller agreement at most \(2^{-(m-s)}\). To see this, reserve exactly s positions covering the changes. Let x,y be the two products on the common m−s entries, and assume x≥y by swapping outcomes. At the vertex favouring B write \(A_J=xC,B_J=yD\). We have \(xC\le yD,\ C+D\le1\), the latter because the reserved set is nonempty. If y=0 the answer is zero. Otherwise
+\[
+          xC+yD\le 2xy/(x+y)\le\sqrt{xy}\le 2^{-(m-s)}.
+\]
+The first inequality maximizes a linear form over the triangle cut by \(xC\le yD\). Equality at the last bound forces every common entry to be 1/2. For odd h a crossing exists by the endpoint signs. This proves the upper bound for odd h.
+
+* Even h and at least two changes allowed
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54d290aa45e6
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+Assume \(2\le s<h\). Use the signs of the two products on all h rows for locating a crossing only. No formula for full agreement is assumed. With x,y,C,D as above at the selected vertex, omit the reserved position of largest odds \(p_j/(1-p_j)\). If the common y or reserved C is zero, retain a reserved zero of p whenever needed by omitting a different position. In detail, if x=0 both common products vanish. For x>0 and y=0 the inequality forces C=0. If C=0 with y>0, keeping such a zero gives only the bound y, so in this case we use \(C'/D'=0\) when \(D'>0\) or both products zero, as below.
+
+Write \(C',D'\) for the reserved products after this omission. In the positive case \(C>0\) forces \(D>0\), and
+\[
+      C'/D'\le (C/D)^{(s-1)/s}
+        \le (y/x)^{(s-1)/s}\le\sqrt{y/x}.
+\]
+The omitted odds were at least their geometric mean. At least one reserved position remains, so \(C'+D'\le1\). Hence the odd-family agreement after omission satisfies
+\[
+        xC'+yD'\le\frac{x\sqrt{y/x}+y}{1+\sqrt{y/x}}
+                   =\sqrt{xy}\le2^{-(h-s)}.
+\]
+This also holds in the zero cases just described. For \(s\ge h\) the trivial bound one suffices.
+
+* Even h and one change
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54d1cc7a50bf
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+Put \(F=2^{2-h}\). At each vertex take all h odd subfamilies obtained by omitting one position. Two such lists share h−2 entries. If their signs oppose weakly, at least one has agreement ≤F by the odd-family calculation with s=1. If survival exceeds F everywhere, all omissions thus have one strict sign per vertex, and consecutive vertices share an identical omission. This cannot connect the endpoint signs.
+
+To prove nonattainment suppose survival ≥F throughout. Some vertex must have two omissions with opposing weak signs, allowing zero. Their common h−2 entries are all 1/2 by equality above. The remaining p,q lie on opposite weak sides of 1/2. If both differ from 1/2, omitting a common entry gives agreement
+\(2^{-(h-3)}[pq+(1-p)(1-q)]<F\).
+Thus at most one coefficient u differs from zero.
+
+Whenever all but one u are zero, the compressed joint measurement operators for the full family have form
+\(2^{-h}(I\pm u\bar Z\pm M)\)
+where M is the compressed full product. Both signs may be chosen independently since the parity and the exceptional outcome can be prescribed separately. All proper nonempty moments except the one singleton vanish. The agreement operator is \(2^{1-h}(I+M)\). Positivity of \(I\pm u\bar Z-M\) gives \(M\le I\), and survival ≥F forces an eigenvector of M of eigenvalue one. Both positive operators must annihilate that vector, so \(u=0\) since \(\bar Z\) is invertible. At the first all-midpoint vertex the preceding vertex differs in only one position and must itself be all-midpoint. This contradiction rules out finite attainment.
+
+* Constructions
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54d0245feff1
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+For a generator of weight m≤s jump directly. Otherwise reserve s of its m factors, rotate the remaining m−s factors individually to π/4, jump the reserved factors to their Pauli endpoints and finish the others individually. Proper subproducts have zero compression, so the two sides have minimum \(2^{s-m}\) as in [[file:distance.org][the distance construction]]. Independently one can approach f(m) arbitrarily closely by approximating simultaneous rotation with a staircase, rotating one factor at a time on a common angular mesh. Uniform continuity for fixed m suffices. Concatenate at exact endpoints and use that the formula is nonincreasing in m. For s≥2 the jump construction always attains the larger bound. For s=1 and odd h, lower even weights m<h contribute \(2^{1-m}>2^{1-h}\) already with the jump construction.
+
+* Review and mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2768c-f277-71f6-b021-54cf95f1e0a9
+:ADDED: [2026-12-14 Mon 14:54]
+:END:
+Terra checked the mixed-overlap argument and endpoint commutator gap. Sol checked the array crossing and nonattainment. A putative bound on the missing full even moment from positivity of symmetrized odd atoms alone was unjustified. Omitting the largest odds and using a connected family of omissions avoids that inference. The exceptional even single-update supremum is explained by the forced all-midpoint vertex. The spectral-angle refinement and small residual-distance case are additional local deductions. All proofs remain private, with no priority audit or publication claim. No validation of neon’s separate numerical examples is implied. The fixed-site entangling model for sharp bounds remains a separate question, as recorded on the ame-lu discovery track. No further incidental item.
