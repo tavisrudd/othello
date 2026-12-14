@@ -116,3 +116,17 @@ b8b8d9abcaafce8e67fe358a6ff6810122085c5dc026a9cd3b8a0d96d2ad1d55.
 Summary mirror 8161cbc matches the authority outside Git.
 No push. Check public links and add concept and initial-version
 DOIs after release.
+
+* First deposit and metadata refresh
+:PROPERTIES:
+:ID: org:01a27211-77ae-76ef-a30f-23a0e6c4539d
+:ADDED: [2026-12-13 Sun 18:01]
+:END:
+
+Zenodo on 14 December UTC. Exact GitHub tree v0.1.0 and archive
+name matched. Version history had one entry. Concept 25171746
+and first version 25171747 both resolved to that record.
+Only the README header changes in the paper. Retain charter,
+reviews and source checks at 74daae051. Disclosure and remaining
+README text unchanged. Portfolio count check rejected stale
+guide totals, refreshed them and passed again without rewriting.

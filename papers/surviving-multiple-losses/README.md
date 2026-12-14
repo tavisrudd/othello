@@ -1,5 +1,7 @@
 # Minimum-Cost Spanning Families under Multiple Subspace Failures
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25171746-blue.svg)](https://doi.org/10.5281/zenodo.25171746) · Originally published 2026-12-14 ([10.5281/zenodo.25171747](https://doi.org/10.5281/zenodo.25171747))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex)

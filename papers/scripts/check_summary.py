@@ -2,7 +2,7 @@
 """Audit the portfolio locally with Python 3.11+.
 
 Run python3 papers/scripts/check_summary.py from the repository root.
-Add --refresh to update the header and existing deposit references from
+Add --refresh to update the portfolio and guide counts and existing deposit references from
 the inventory and repository READMEs. Historical citations stay pinned.
 Every abstract with a distinct repository PDF counts, including nested
 companions. Visual guides and alternate editions are not separate entries.
@@ -57,6 +57,20 @@ def refresh(readme, abstracts, sources):
     readme = re.sub(r"\d+ manuscripts including companions · \d+ areas",
                     f"{total} manuscripts including companions · {areas} areas", readme, count=1)
     return tuple("".join(map(update, body.splitlines(keepends=True))) for body in (readme, abstracts))
+
+
+GUIDE_HEADER = re.compile(
+    r"(?m)^\*\d+ visual guides · \d+ distinct papers linked · \d+ manuscripts in the portfolio\*$"
+)
+
+
+def guide_header(index, total):
+    """Count guides separately from their linked papers and the whole catalogue."""
+    entries = [line for line in index.splitlines() if "visual_proof/" in line]
+    guides = re.findall(r"\]\(([^) ]*visual_proof/[^) ]+\.pdf)\)", "\n".join(entries))
+    papers = set(re.findall(r"\[(?:Paper|Working notes)\]\(([^) ]+\.pdf)\)", "\n".join(entries)))
+    return (f"*{len(guides)} visual guides · {len(papers)} distinct papers linked · "
+            f"{total} manuscripts in the portfolio*")
 
 
 def guide_errors(index, summary, sources):
@@ -206,7 +220,16 @@ def main():
     original = tuple(path.read_text() for path in paths)
     bodies = refresh(*original, sources) if args.refresh else original
     errors, counts, repos = audit(*bodies, sources)
-    errors.extend(guide_errors((summary / "GUIDES.md").read_text(), summary, sources))
+    guide_path = summary / "GUIDES.md"
+    old_index = guide_path.read_text()
+    expected = guide_header(old_index, sum(counts.values()))
+    index = GUIDE_HEADER.sub(expected, old_index, count=1) if args.refresh else old_index
+    if GUIDE_HEADER.findall(index) != [expected] or expected not in index.split("\n## ", 1)[0]:
+        errors.append(f"GUIDES.md header should say {expected}")
+    errors.extend(guide_errors(index, summary, sources))
+    paths += (guide_path,)
+    original += (old_index,)
+    bodies += (index,)
     if not errors and args.refresh:
         for path, old, new in zip(paths, original, bodies):
             if new != old:
