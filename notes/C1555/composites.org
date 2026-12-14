@@ -1,0 +1,155 @@
+#+title: C1555 · Almost a positive proportion in the twist alternative
+#+date: 2026-12-13
+
+Private extension of [[file:descent.org][the prime-grid dichotomy]], prompted by Fable.
+Same hypotheses throughout, including the single-prime automorphic
+implication over each field. No new computational claims.
+
+* Claim and order of quantifiers
+:PROPERTIES:
+:ID: org:01a27230-a068-72af-a87a-f5b3e7f9d8d6
+:ADDED: [2026-12-13 Sun 18:35]
+:END:
+
+Fix a qualifying fibre with a detected good coefficient ℓ large
+enough for the following estimates. If the rational central
+value is nonzero, then for every $\eta>440/\ell$ the number of
+coprime-to-conductor even-sign fundamental twists with $|d|\le X$
+and vanishing central value is
+\[
+                    \gg_{E,\ell,\eta} X/(\log X)^\eta.
+\]
+Here coprime refers to the original conductor. Thus for any
+fixed small η the proposed moving-window argument eventually
+supplies a sufficiently large ℓ on its density-one set.
+The asymptotic in X is per fibre. There is no uniform onset,
+and no taking η to zero on one fibre with a single fixed ℓ.
+
+* Which primes can be used
+:PROPERTIES:
+:ID: org:01a27230-a068-72af-a87a-f5b2afc8c5a8
+:ADDED: [2026-12-13 Sun 18:35]
+:END:
+
+Use the bad product B, the distinguished odd multiplicative
+prime P and the residue A of [[file:signs.org][the sign construction]]. Keep the
+same exclusions at the original bad places, for all local
+quadratic pairs. Write $M=8B\ell$. Call a prime outside M
+usable when its residual elliptic Frobenius has determinant y
+with $y^j\ne1$ for $1\le j\le12$, and eigenvalue ratio z
+over the algebraic closure satisfying
+\[
+             z^{if}\ne y^f\quad (1\le |i|\le5,\ f=1,2).
+\]
+This checks the sufficient local conditions for a new ramified
+prime. At such a prime the elliptic curve already has good
+reduction. Use its actual local field in the first-layer test.
+The maximum residue degree is two. Repeated eigenvalues create
+no issue since a first congruence layer needs the indicated
+eigenvalue even for a nonsemisimple operator.
+
+The usable primes have density $\delta\ge1-440/\ell$ for
+sufficiently large ℓ. Indeed the determinant is uniform.
+At most 78 of its values fail the power test. At fixed y
+the ratio equations exclude at most 180 possible z. Since
+$\mathrm{tr}^2=y(z+2+z^{-1})$, at most 360 traces are excluded.
+Each trace and nonzero determinant gives at most $\ell^2+\ell$
+matrices. Choose the upper left entry a, fixing the other
+diagonal entry. The product of off-diagonal entries is then
+prescribed and zero for at most two a. Count $\ell-1$ choices
+for a nonzero product and $2\ell-1$ otherwise. Each determinant
+fibre has $\ell(\ell^2-1)$ matrices. Thus the total bad fraction
+is at most $438/(\ell-1)$. Apply Chebotarev to the full image.
+
+* Count with one correcting prime
+:PROPERTIES:
+:ID: org:01a27230-a068-72af-a87a-f5b1de9c6ce5
+:ADDED: [2026-12-13 Sun 18:35]
+:END:
+
+Demand either positive $d\equiv1\bmod8B$ or negative
+$d\equiv A\bmod8B$. Allow a nonzero residue for the signed d
+modulo ℓ with the inertness requirement in signs.org.
+We can omit any fixed finite set of extra primes. Count
+$|d|=m q$ with m squarefree supported on usable primes,
+$m\le X^{1/4}$, and q prime in $(X/(2m),X/m]$.
+Restrict m further so that q can have large order modulo ℓ.
+In detail, some residue b modulo M carries at least the average
+reciprocal mass of these m. Choose the signed target residue
+modulo ℓ *after* selecting b. Among nonsquares avoid the at
+most 78 choices making the resulting q have order at most 12.
+The target at 8B stays unchanged. This selection may vary with X
+among finitely many possibilities. In the resulting class for q
+we may prescribe a split matrix with the required determinant
+and suitable ratio, by the 180-element test of signs.org.
+Compatibility follows from the cyclotomic intersection there.
+Chebotarev gives $\gg_{E,\ell}X/(m\log X)$ choices, uniformly
+over these finitely many classes. The largest prime determines
+q uniquely. The same argument works after omitting any fixed
+finite list, allowing the implicit constant to depend on it.
+
+For clarity, the needed reciprocal mass follows from a truncated
+Euler product. For usable primes up to $Y=X^{1/32}$ put probability
+proportional to $1/m$ on the squarefree products. The total
+unnormalized mass is
+$\prod(1+1/p)=(\log Y)^{\delta+o(1)}$ by partial summation of
+Chebotarev. The expectation of $\log m$ is at most
+$\sum_{p\le Y}(\log p)/p\sim\log Y$ by the prime number theorem.
+Markov leaves at least half the mass below $X^{1/4}$. Splitting
+by the finitely many reduced residue classes costs a constant.
+This proves the claimed order for either discriminant set.
+Every signed d is squarefree and one modulo four.
+
+If all these positive twists vanish, the count is immediate.
+Otherwise fix one successful nonvanishing positive d₁ from the
+union of the admissible sets. Omit its prime divisors in the
+negative count and use $X/d_1$ there. All local tests still
+hold for every pair. The two possible outputs d₂ and d₁d₂ are
+fundamental and distinguishable by divisibility by d₁. Thus
+the count survives unchanged in order. No simultaneous
+nonvanishing input enters.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27230-a068-72af-a87a-f5b0ba7dba54
+:ADDED: [2026-12-13 Sun 18:35]
+:END:
+
+The loss in the prime-only argument can be made arbitrarily
+small in the stated quantifier order. The present fixed-ℓ
+sufficient conditions exclude every prime $1\bmod\ell$.
+Their reciprocal sum diverges, so integers avoiding them have
+density zero by finite sieving. A finite union of such fixed
+tests also has density zero. This limits the method, without
+proving these exclusions necessary. Peng Definition 3.1.1
+includes primes of field ramification even when the elliptic
+curve is good. One cannot drop them by imposing congruences
+only at the original conductor. An unbounded supply of detected
+primes per individual fibre would change the argument.
+
+The conditional dichotomy is a worthwhile theorem target.
+Keep the fixed-field and varying-field versions distinct.
+An absolute $o(H^2)$ exceptional set does not imply a relative
+statement on the positive-sign stratum until its size is known.
+
+* Checks and numerical triage
+:PROPERTIES:
+:ID: org:01a27230-a068-72af-a87a-f5af4efe8f1f
+:ADDED: [2026-12-13 Sun 18:35]
+:END:
+
+Zero new full external reads. [[https://arxiv.org/abs/2509.18615v1][Peng v1]], partial extract
+869–887, SHA-256 795c10380efbcf926b6e421ad49dfd02b0af91d744dca9c4b8f8cadabe64c664.
+Other inputs as in signs.org and descent.org.
+
+[[file:../C1349/report--second-fibre-feasibility.org][C1349 lines 42–65]] already ranks the 38,030 Fricke orbits
+meeting the height-256 positive box. Only the two odd-sign
+controls cost less than u=3/2 after removing the seed.
+[[file:../C1349/index.org][C1349 lines 115–132]] records the 20-billion-term central
+interval conditional on imported local data. Earlier estimates
+fell outside it. [[file:../C1349/analytic/costs.txt][PARI work estimates]] for u=3 and 5 are
+about 109 billion and 2.83 trillion terms respectively.
+These are planning estimates, not certified cutoffs. No new
+numerical run. A nonzero value on an individual fibre would
+require checking membership in the detected set before invoking
+the dichotomy. A numerical zero does not certify vanishing.
