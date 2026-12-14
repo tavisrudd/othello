@@ -1,0 +1,42 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1552
+:LANE:     main
+:TODO_STATE: TODO
+:MODE:     CONTRACT
+:ORIGIN:   C1551 extends the claims beyond C1550. Check priority before proposing the paper split.
+:CREATED_BY: gpt-6.3-astra-medium
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a271f9-dcb7-75be-ba4d-a40055e34ed6
+:ADDED: [2026-12-13 Sun 17:35]
+:END:
+#+title: C1552 — Audit the extended resilient selection algorithms and exact cover thresholds
+#+date: 2026-12-13
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a271f9-dcb7-75be-ba4d-a3ff4162e2c9
+:ADDED: [2026-12-13 Sun 17:35]
+:END:
+
+Start with [[file:../C1551/review.org][C1551 proofs]] and [[file:../C1550/ledger.org][the earlier audit]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a271f9-dcb7-75be-ba4d-a3feba43fda5
+:ADDED: [2026-12-13 Sun 17:35]
+:END:
+
+Private reports under notes/C1552/ per [[file:../literature-audit-conventions.md][audit conventions]]. No manuscript edits.
+
+* TODO Audit the extended resilient selection algorithms and exact cover thresholds
+:PROPERTIES:
+:ID: org:01a271f9-dcb7-75be-ba4d-a3fd0d2f14e3
+:ADDED: [2026-12-13 Sun 17:35]
+:END:
+
+Compare multiple losses and arbitrary-field repairs first, then
+separator profiles, sparse failure menus and ternary thresholds.
+Return a claim ledger and recommended paper scopes with open
+source gaps explicit. Apply bounded extraction on pre-emption.
