@@ -1,23 +1,28 @@
 #+title: One classification of symplectic images after strand deletion
 #+date: 2026-12-14
 
-* Editorial recommendation for approval
+* Approved editorial brief
 :PROPERTIES:
 :ID: org:01a27600-8adb-7758-9b89-fe999f88fb61
 :ADDED: [2026-12-14 Mon 12:21]
 :END:
 
-One paper across [[file:../C1583/index.org][C1583]] and [[file:index.org][C1584]] if the comparison and cold review
-hold. No separate announcement for the four-strand corollary, the
-one-edge computation, or the graph lemma. Keep drafting private until
-the scope is approved. The graph material earns space if it simplifies
+Tavis approved one paper across [[file:../C1583/index.org][C1583]] and [[file:index.org][C1584]] on 14 December 2026,
+against ebda62012. Owner Tavis Rudd. Working alias =strand-deletion-images=.
+First manuscript, no baseline PDF. The approval covers drafting.
+Venue, submission and release are undecided. Keep the four-strand
+classification and one-edge computation in this paper.
+The graph material earns space if it simplifies
 the integral starting point or explains the parity constraint. The
 two parity phenomena have different proofs and should not be conflated.
 
 - Working title. Symplectic images of strand-deletion subgroups of
   braid groups.
-- Readers. Geometric group theorists, braid theorists and arithmetic
-  group specialists. Start from the intersection of k individual
+- Readers. Braid and geometric group theorists familiar with pure braids,
+  transvections and congruence kernels. For the adjacent arithmetic
+  reader explain how forgetting a puncture kills a free generator and
+  why the even case uses a stabilizer on the full lattice.
+  Start from the intersection of k individual
   deletion kernels. Explain the symplectic quotient and how an
   intersection can lose congruence classes.
 - Lead. Read membership directly from at most three bits of each
@@ -40,6 +45,27 @@ two parity phenomena have different proofs and should not be conflated.
   and requiring all five both give least contained level 64, yet the
   two images have indices \(2^{34}\) and \(2^{39}\) in level two.
   These are substitutions in the formula, not machine measurements.
+
+* Venue assessment
+:PROPERTIES:
+:ID: org:01a27610-8f01-7491-abe4-0f3e3b1bde95
+:ADDED: [2026-12-14 Mon 12:38]
+:END:
+
+Strong specialist paper. Algebraic & Geometric Topology is the
+natural audience. Geometry & Topology is an ambitious first try.
+The case for the latter rests on classifying the actual integral
+images at every rank and explaining the change of behaviour. A
+realistic alternative is the Journal of Algebra.
+
+Two venue comparisons, both abstract/metadata only for placement.
+Brendle and Margalit, [[https://eprints.gla.ac.uk/100981/][The level four braid group]], Glasgow record,
+Crelle (2018), is a precedent for the problem's audience. Their
+principal theorem has a different scope. Banerjee and Huxford,
+[[https://doi.org/10.1016/j.jalgebra.2025.10.053][Generators for the level m congruence subgroups of braid groups]],
+Journal of Algebra (2026), publisher abstract, give a uniform
+generation theorem for the same representation. Neither determines
+a submission decision. See the [[file:../C1578/audit.org][claim ledger]] for priority.
 
 * Why the priority change matters
 :PROPERTIES:
@@ -92,5 +118,4 @@ and six strands. It checks finite images under collection.
 Lead with [[file:recognition.org][direct recognition]] after the table and keep enumeration
 as a check. This upgrade received a directed check after the cold read.
 Include it and any use of the normal-closure lemma in a fresh
-manuscript review if approved. No priority or
-venue claim. No external referee has reviewed these proofs.
+manuscript review. No external referee has reviewed these proofs.
