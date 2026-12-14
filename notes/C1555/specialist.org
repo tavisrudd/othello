@@ -1,0 +1,155 @@
+#+title: Fixed-prime vanishing for the symmetric fifth over a biquadratic CM field
+#+date: 2026-12-13
+
+Private question for directed review. All theorem numbers below
+refer to [[https://arxiv.org/abs/2509.18615v1][Hao Peng, arXiv:2509.18615v1]], unless otherwise indicated.
+
+* Question
+:PROPERTIES:
+:ID: org:01a27252-e9a0-7221-9244-42f57948f0e2
+:ADDED: [2026-12-13 Sun 19:12]
+:END:
+
+Does Theorem B (5.1.8, with r=3) give the following implication
+at the specific place 89, assuming Hypothesis 3.2.3 for N=6,7
+and the unitary classification inputs used in its proof?
+In particular, is the auxiliary-prime replacement below sufficient
+when the CM field contains the cube roots of unity?
+
+Let
+\[
+ E:y^2=x^3-3024x-26136,\qquad F^+=\mathbf Q(\sqrt6),
+ \qquad F=F^+(\sqrt{-3}).
+\]
+Write $T=\mathrm{Sym}^5T_{89}(E)(-2)$ and $V=T[1/89]$.
+The desired implication is
+\[
+ L(\mathrm{Sym}^5 E/F,3)\ne0\quad\Longrightarrow\quad
+ H^1_f(F,V)=0.
+\]
+No uniformity in the coefficient prime is requested. The
+cofinite conclusion of Corollary 5.1.9 alone would not suffice.
+
+* Representation and admissibility
+:PROPERTIES:
+:ID: org:01a27252-e9a0-7221-9244-42f4e91b848f
+:ADDED: [2026-12-13 Sun 19:12]
+:END:
+
+Take the unitary base change Π of the symmetric fifth.
+E is modular and non-CM by multiplicative reduction at 29.
+Use Newton–Thorne II Theorem A and solvable base change as in
+Corollary 5.1.9. Cuspidality persists since the special parameter
+at 29 remains a single block under restriction, incompatible
+with a nontrivial isobaric sum. The representation is conjugate
+self-dual, with infinity exponents −5,−3,−1,1,3,5 on arg and
+strong coefficient field Q. Thus $\rho_{\Pi,89}=V(-3)$ and
+$s=1/2$ corresponds to arithmetic $s=3$. We read (n) in
+5.1.8 as (r), following B and 3.9.2.
+
+Proposed witnesses for Definition 5.1.6 follow. We would
+especially welcome corrections concerning Λ4-2, Λ5 and the
+quantifiers in Λ6.
+
+1. Λ1–2. $89\ge14$. The only possible bad rational primes
+   are 2,3,29. The field ramifies only at 2 and 3. The
+   place over 89 in the real field splits in F.
+2. Λ3. The discriminant has 29-valuation three, giving a Tate
+   transvection. Trace −1 at 7 gives discriminant −27, nonsquare
+   modulo 89. A conjugate transvection with a different fixed
+   line gives SL₂. The determinant is cyclotomic. Restriction
+   to F preserves GL₂ by abelianity and disjointness from the
+   89th cyclotomic field. The symmetric fifth is absolutely
+   irreducible even on SL₂. Its symmetrized alternating form B
+   is perfect since 5! is a unit. For complex conjugation c
+   use $B(cx,y)$ for the conjugate polarization of multiplier ε.
+3. Λ4. Minus identity acts as a nontrivial scalar. Since F is
+   Galois the real reflexive closure is $F^+$. In the nontrivial
+   coset over $F^+$ prescribe elliptic matrix diag(2,1), possible
+   by full image over F. Cyclotomic residue is 2. On T the
+   square has roots $2^{2i-4}$ for $0\le i\le5$, giving
+   39,67,1,4,16,64 modulo 89. Thus the polarized element has
+   prime-to-89 order, the fixed line is simple, −2 is absent
+   and $2^2-1$ is a unit (Lemma 2.3.4).
+4. Λ5. Use $T(-3)$, crystalline weights 0 through 5, and the
+   SL₂ image over $F(\mu_{89})$. At 29 the residue size has
+   order 44 modulo 89. The residual tame unipotent is one
+   block of size six. In any lift the pro-89 generator is
+   conjugate to its residue-size power. On the elementary
+   symmetric functions of its roots minus one this power map
+   has triangular linearization with diagonal $q^i$, $1\le i\le6$.
+   Thus all six functions vanish by successive reduction.
+   A residual cyclic vector lifts, preserving the block.
+   Over Q₂ and Q₃ the elliptic projective inertia has order three,
+   Frobenius acts by inversion, and scalar twists have order
+   at most two. One sees this at 2 on the twist by −6 using
+   $t^3=2$, and at 3 on the twist by 6 using a root of
+   $t^3+3t^2-81t-204$. Each gives good reduction over the cubic
+   with unramified quadratic resolvent. Over F the residue sizes
+   are 4 and 3 respectively. At 2 Frobenius now centralizes
+   projective inertia. At 3 it inverts it. Kill inertia without
+   changing the residue field. Frobenius ratios then have orders
+   at most three whereas the residue size has order at least
+   eleven. The first nonzero congruence layer of new inertia
+   would give a tame map to End with eigenvalue q, impossible.
+   Hence any lift retains finite prime-to-89 inertia.
+5. Λ6. After any finite enlargement choose two completely split
+   primes with elliptic matrix diag(2,3) modulo 89. In both
+   split factors the five positive powers of 2/3 are
+   60,40,86,87,58. They avoid 1,6 and 1/6. Use Yang–Zhu
+   (arXiv:2505.04329v2, Theorem 1.5) for abelian type at the
+   first prime. All standard indefinite spaces are anisotropic
+   by the definite real place. Ordinary and compactly supported
+   ranges meet only in degree five by properness. If needed
+   refine at the second prime by principal congruence to enforce
+   neatness away from the first. Its index is prime to 89 since
+   6 has order 88. Pullback is injective by trace.
+
+* The auxiliary place in the proof
+:PROPERTIES:
+:ID: org:01a27252-e9a0-7221-9244-42f33aa5a6ea
+:ADDED: [2026-12-13 Sun 19:12]
+:END:
+
+The proof of 5.1.8 chooses an inert place with
+$6\ell\mid q-1$. Here every inert place away from 3 has
+$q=-1\pmod3$. Lemma A.1.1 itself needs $6\mid q^2-1$.
+We propose taking a sufficiently large rational prime
+$q=-1\pmod{168}$ with elliptic Frobenius identity modulo 89.
+The maximal abelian subextension of the residual field is
+cyclotomic of conductor 89. Thus Chebotarev permits this choice.
+It gives two degree-one places of the real field inert in F,
+$q=1\pmod{89}$ and $7\mid q+1$.
+
+Over the unramified quadratic L of $\mathbf Q_q$, take
+$M=L(u)$, $u^6=q$. Extend conjugation by $u\mapsto-u$.
+On first units modulo second units take the additive character
+given by the residue trace to the prime field, trivial on u
+and Teichmüller units. Its six tame conjugates are distinct
+even after reduction at 89. Conjugation inverts the character
+and its value on the square of a Weil lift is one by odd
+order. Induction gives the conjugate-orthogonal sign by (A.1).
+An optional tame order-seven twist trivial on base units and
+the uniformizer preserves this sign. Avoiding the kernels of
+the six trace forms and their fifteen differences at each of
+the two places gives a common wild element with seven distinct
+roots after adjoining the trivial line. This is the odd
+genericity test. The separate avoiding place uses the Λ4
+element above. Does any later step require the stronger
+congruence at q, including after prescribing the local types?
+
+* Scope of the question
+:PROPERTIES:
+:ID: org:01a27252-e9a0-7221-9244-42f2d82e3959
+:ADDED: [2026-12-13 Sun 19:12]
+:END:
+
+Assume separately a nonzero finite class over Q at 89. It
+survives restriction by corestriction. The implication then
+forces a zero over F. With the three nonzero companion
+values for discriminants 24, −8, −3, Artin formalism forces
+the rational zero. The positive sign and nonzero second
+derivative would give analytic order exactly two. This gives
+a Selmer lower bound of one at 89. No second independent
+class or upper bound is assumed or deduced. The cycle
+calculation and the numerical bounds are outside this request.
