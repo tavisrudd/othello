@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1590
 :LANE:     ame-lu
-:TODO_STATE: STARTED
+:TODO_STATE: WAITING
 :MODE:     CONTRACT
 :ORIGIN:   Tavis supplied ChatGPT directed follow-up on ame_lu Section 8. Astra to reconstruct compression, check constants, limits, literature leads and placement.
 :CREATED_BY: gpt-6.3-astra-high
@@ -21,6 +21,10 @@
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 - Card state NEXT → STARTED [2026-12-14 Mon 13:46]
   Note: Tavis agreed to priority. Independent proof checks and comparative audit of the two claims.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- Card state STARTED → WAITING [2026-12-14 Mon 13:54]
+  Note: Proof checks and bounded comparisons complete. Combined scope in brief.org proposed for approval. No release or manuscript changes.
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
@@ -60,7 +64,7 @@ Private directed review under =notes/C1590/= only. Separate proof checks, priori
 
 Reconstruct the bound, check constants, endpoint assumptions and claimed extensions, then rank follow-ups. See [[file:review.org][Astra’s report]].
 
-* STARTED Check the sharp product estimate and the quantum barrier against prior work
+* DONE Check the sharp product estimate and the quantum barrier against prior work
 :PROPERTIES:
 :ID: org:01a2764d-0ac6-7209-b633-9bdd44e89033
 :ADDED: [2026-12-14 Mon 13:44]
@@ -69,7 +73,19 @@ Reconstruct the bound, check constants, endpoint assumptions and claimed extensi
 - State "STARTED"       from "NEXT" [2026-12-14 Mon 13:46] \\
   Agent: gpt-6.3-astra-high
   Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+- State "DONE"       from "STARTED" [2026-12-14 Mon 13:54] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
 :END:
 See [[file:extensions.org][the disk theorem and stronger finite bound]] and [[file:review.org][the support proof and lower examples]].
 Verify both with a fresh reader. Audit exact independence order, variance
 power and simultaneous path leakage before a paper decision.
+
+* WAITING Approve the combined limited-independence-leakage charter
+:PROPERTIES:
+:ID: org:01a27655-94a9-71ad-a43e-bd58ef8cbee9
+:ADDED: [2026-12-14 Mon 13:54]
+:END:
+See [[file:brief.org][proposed paper and review gate]], [[file:classical-audit.org][product comparisons]] and [[file:quantum-audit.org][quantum comparisons]].
+The proofs of [[file:stability.org][stability]], [[file:uniform.org][uniform sharpness]] and [[file:threshold.org][the distance threshold]]
+share one argument. Keep the AME-specific refinement with =ame_lu=.

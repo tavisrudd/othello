@@ -1,0 +1,214 @@
+#+title: Proposed charter · Sharp product bounds under limited independence and leakage in quantum codes
+#+date: 2026-12-14
+
+* Recommendation
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-182eea14fa62
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+One new paper, separate from =ame_lu=. Proposed alias
+=limited-independence-leakage=. Tavis Rudd, 14 December 2026.
+Research baseline fe35045fb with the supplemental source check in
+[[file:classical-audit.org][P2]]. No manuscript or baseline PDF yet. Tavis agreed to prioritize the
+review. The title, audience and combined scope below await his decision.
+
+* Mathematical identity
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-182d559fcc5d
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+How accurately do local measurements determine a global product?
+Fix k and total variance v. For unit-disk variables the worst
+absolute error in factoring the expectation lies between
+\((cv/k)^{\lfloor k/2\rfloor}\) and
+\((Cv/k)^{\lfloor k/2\rfloor}\) for \(k\ge2,\ 0<v\le k\),
+with absolute constants. The same scale governs the coherent
+error of product gates on k-uniform quantum subspaces with trace
+defect v, even after optimizing the scalar. This is sharpness of
+the power and parameter scale. The optimal bases remain unknown.
+
+1. Decompose the independent product space by the number of sites
+   with a mean-zero factor. The low levels have exactly the same
+   inner products in the actual system.
+2. Each step changes support by at most one. A discrepancy seen
+   from the constants must both leave and return. Integrating these
+   two passages gives the factorial bound in [[file:stability.org][the cut proof]].
+3. For arbitrary disk variables use [[file:extensions.org][the two logarithms]]. A direct
+   unit-phase dilation loses the variance in the theorem.
+4. [[file:uniform.org][Move binomial mass]]. Interpolation preserves low moments.
+   The hard part is controlling cancellation at the chosen
+   frequency. Encoded flags give the same obstruction for two
+   logical inputs, with an independent reference as the second.
+5. An exact product endpoint cannot lie in the punctured region
+   of strict contraction. Every path between distinct exact
+   physical rays crosses one level of small survival for all inputs.
+6. [[file:threshold.org][At distance four]] even a full logical Z can be reached with
+   vanishing worst leakage. From distance five a positive barrier
+   is uniform. Its decay in distance is exponential in order by
+   [[file:review.org][the shortened Reed–Muller path]]. Distinguish this lower example
+   from sharpness for small variance.
+
+* Readers and choices
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-182c684847e1
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+Primary audience in probabilistic combinatorics and theoretical
+computer science, especially limited independence and product tests.
+Use a broad combinatorics or theoretical computer science journal as
+the editorial model. Venue confidence moderate until a referee reads
+the combined result. Introduce v as the sum of variances and reserve
+k for actual independence, d for code distance. Assume probability
+on product spaces and finite-dimensional operator norms. Explain the
+code isometry as the matrix form of the same low-order identities.
+Give quantum information readers the threshold statement before the
+proofs so that they can see what forces the crossover.
+
+Provisional calibration from [[file:classical-audit.org][the source register]] and
+[[file:quantum-audit.org][the quantum audit]], using the titles, versions and depths there.
+
+- GY §1 and §4. Put the factorization question first. State the
+  actual independence budget once and preserve it in the proof.
+- GKM §4, (3) and transition to Lemma 4.4. State the disk domain
+  up front. Isolate the reduction avoiding zero in its own lemma.
+- LV §§1, 2 and 4. State the approximate variant separately,
+  giving the marginal metric and alphabet dependence there.
+- P2 lower precedent, §2. Explain the moment constraint before
+  introducing interpolation. Show why an endpoint mass alone
+  does not evaluate the trigonometric test.
+- [[https://arxiv.org/abs/1907.07733v2][Huber and Grassl, Quantum Codes of Maximal Distance and Highly
+  Entangled Subspaces]], partial as in H, (4)–(6) and Observation 1.
+  Give the matrix identity for the subspace before using it.
+
+* Placement
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-182b9fbe9e03
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+- Title and abstract should name limited independence, sharp
+  product error and the distance-five threshold. Give the quantifiers
+  in words. Keep the distance-31 figure for the examples.
+- Introduce the one-wise common-bit obstruction in one paragraph.
+  Prove the shared bound once, then the lower theorem and transfer,
+  then the path theorem with distance-four and large-distance examples.
+  The Gram stability application can occupy a short final section.
+- Keep AME-specific interpolation in the =ame_lu= lane for a possible
+  §8 improvement. Omit the original Taylor approach, duplicate
+  fixed-order constructions and speculative degenerate-code or
+  multicopy programmes from the main argument.
+- Essential scope. Fixed code, continuous product paths, exact
+  endpoints, no intermediate recovery. The low-distance counterexample
+  is for general pure codes. The uniform upper result needs matched
+  product marginals. Pure codes satisfy this. Arbitrary degenerate
+  codes need additional hypotheses.
+- All current evidence consists of analytic arguments and directed
+  internal checks. No computational or formal certificate is claimed.
+  No protected text yet. Use the standard mandatory blocks unchanged.
+
+* Review and gate
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-182ae10dac0f
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+The [[file:review.org][initial directed review]], [[file:threshold.org][independent quantum check]] and
+[[file:uniform.org][uniform lower proof]] are research evidence. A new reader still
+needs to check the assembled argument, especially the interpolation
+integral, stability lemma and exact distance-four family. The
+[[file:classical-audit.org][classical]] and [[file:quantum-audit.org][quantum]] ledgers delimit the priority claims.
+No public wording changed. No claim of independent priority.
+Freeze a draft for fresh mathematical and literary review after
+scope approval. Revisit the split only if the shared proof fails
+to carry both audiences.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-1829f8626605
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+- The apparent parity loss is forced by reflection of a moment-matched
+  law. One more odd moment costs no power. The endpoint atom alone
+  did not explain uniformity in k. The signed interpolation calculation
+  supplies the missing control.
+- Why five? The first exit-and-return estimate strictly smaller
+  than a linear defect uses two support levels. A three-wise law
+  can concentrate almost all its mass on one sign sum per sector
+  while a few remote sums restore the moments. Its fourth moment
+  distinguishes the sectors.
+- The sharp constants inside the power, the best exponential path
+  rate, distance four restricted to stabilizer codes and a general
+  degenerate-code criterion remain open. The approximate proof
+  controls a given defect level. A fixed tolerance does not force
+  an endpoint out of a punctured neighbourhood.
+- All discoveries here arose from the requested scope and explicit
+  sharpness checks. The author-contact exception is [[file:../C1591/index.org][C1591]].
+
+* Preparation checklist
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-1828d811e9d4
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+The first three checks refer to Recommendation, Mathematical identity and Readers above. The placement check refers to Placement. Full calibration, approval and all draft checks remain pending.
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+- [ ] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+- [ ] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+
+** Review and revision
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-1827646fa8d6
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+
+** Before export
+:PROPERTIES:
+:ID: org:01a27655-5222-741f-a467-18264f5d3177
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
+
+The workflow, template and five role files come from Tavis's
+`01-editorial-guidance-workflow.zip` (SHA-256
+`62870ee259524e91ae54ed6cc2a1692912834836543d9dd4ccb66aa457d76ab5`).
+Their editorial stages complement `papers/style-guide.md`. Existing mandatory
+blocks and mathematical, evidence and release requirements remain in force.

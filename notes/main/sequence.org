@@ -11,13 +11,13 @@
 While quota is limited, verify the strongest extensions before drafting more.
 Before releasing [[file:../C1584/manuscript.org][strand-deletion-images]], integrate [[file:../C1589/placement.org][C1589 · family indices and hardness for braid words]] and repeat referee review.
 
-1. [[file:../C1590/index.org][C1590 · leakage beyond ame_lu]] — test the all-input bound and sharpness examples against prior work before choosing scope.
+1. [[file:../C1590/brief.org][C1590 · limited-independence-leakage]] — decide the combined paper scope, then draft and independently referee the sharp product bound and distance-five threshold.
 2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.
 3. [[file:../C1587/index.org][C1587 · output-only verification]] — test the optimal gap for arbitrary AME encoders and the fewest settings that achieve it.
 4. [[file:../C1577/angle-bridge.org][C1577 · quantum leakage]] — check priority for the separate logical-angle bound against the [[file:../C1577/decision.org][exact result]].
 5. [[file:../C1573/index.org][C1573 · projective-nine-signs]] — verify the weighted path bound and check the division-field intersection claim against prior work before deciding the [[file:../C1573/decision.org][paper scope]].
 
-Keep [[file:../C1579/index.org][author follow-up]] with Tavis.
+Keep author follow-up with Tavis ([[file:../C1579/index.org][C1579]], [[file:../C1591/index.org][C1591]]).
 
 * Flagship programme
 :PROPERTIES:

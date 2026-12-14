@@ -175,3 +175,40 @@ lookups for identification only, with no graph counts inferred:
 
 The second query returned an explicit empty result. This does not
 settle whether the authors have already clarified that boundary.
+
+* Lower-bound precedent
+:PROPERTIES:
+:ID: org:01a27654-bd9d-7283-9d21-6ebe8298823a
+:ADDED: [2026-12-14 Mon 13:53]
+:END:
+Two more sources, zero read in full. Search for a positive precedent
+on 14 December 2026, without a negative inference from the results.
+
+#+begin_example
+k-wise independence matching moments binomial distribution optimal point mass linear programming Peled Yadin Yehudayoff arxiv probability all ones
+#+end_example
+
+- Peled, Yadin and Yehudayoff, [[https://arxiv.org/abs/0801.0059v3][The Maximal Probability that k-wise
+  Independent Bits are All 1]]. Read depth =partial=, v3, abstract,
+  Theorem 1.1 through its lower bound, exchangeability discussion
+  at (2.3)–(2.4) through Lemma 2.1, reference BGP. Poppler cache
+  =arXiv:0801.0059= SHA-256
+  =b7060e8a46c8c70d8a7068fb61f4ab835253ef2f88afc93d09cef9ba3ae5b7c0=.
+- Benjamini, Gurel-Gurevich and Peled, Independence Sensitivity of
+  Boolean Functions, read depth =secondary only= via the preceding
+  preprint (partial), Lemma 2.1 and its BGP reference listed as
+  in preparation. Verify the eventual primary version before making
+  a historical attribution to it.
+
+P2 clarification. Reduce exchangeable bits to matching binomial
+moments with explicit credit. Their endpoint-atom problem has the
+same moment constraints. Even a large atom leaves the sign and
+magnitude of the other contributions to the characteristic function
+uncontrolled. Our finite-frequency step uses the location of every
+compensating weight. This is a difference in objectives and evidence,
+not an assertion that the all-ones bound cannot be used by other
+means. No priority claim for the exchangeability reduction.
+
+For editorial calibration only, additionally checked GKM transition
+from (3) to Lemma 4.4 and GY §4 first split by small means. Same
+depth and cache versions as above.
