@@ -138,6 +138,13 @@ genericity test. The separate avoiding place uses the Λ4
 element above. Does any later step require the stronger
 congruence at q, including after prescribing the local types?
 
+A related reading question concerns Theorem 3.6.2, second
+bullet. We understand freeness over the ramified deformation
+ring to concern the localized raised middle cohomology used
+to define the Hecke image, as in Liu–Tian–Xiao–Zhang–Zhu
+(arXiv:1912.11942v3, §6.4, p.117). The displayed conclusion
+repeats the definite module. Is this reading intended?
+
 * Scope of the question
 :PROPERTIES:
 :ID: org:01a27252-e9a0-7221-9244-42f2d82e3959
