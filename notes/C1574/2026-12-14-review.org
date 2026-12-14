@@ -1,0 +1,260 @@
+#+title: C1574 · Independent check of the ame_lu two-state correction and chart
+#+date: 2026-12-14
+
+* Verdict
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a9b29c2818
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+Pass for [[file:../C1571/2026-12-14-proof.org][C1571]] at e07438a93. I checked the definitions and inputs in
+[[file:../../papers/ame_lu/sections/05-quantitative-rounding.tex][ame_lu §6]], especially (6.4), lem:stabilizer-overlap-gap,
+prop:robust-linear-atlas, rem:radius-sandwich and
+cor:average-leakage-rounding. The proof below needs no prior exact
+intertwiner. All bounds are analytic. This private check concerns
+correctness only. The last section before the ledger gives a further
+strengthening pending independent review.
+
+For stabilizer AME rays ψ, φ on 2m parties, m ≥ 2 and q a prime
+power, let U be product unitary, x = ε² = 2 − 2|⟨φ,Uψ⟩|. Use normalized
+Hilbert–Schmidt distance d minimized over phases. For ε < 1/6 there is
+a product Clifford K taking ψ to φ up to phase with d(U_i,K_i) ≤ ε
+and ∑ d(U_i,K_i)² ≤ 3x/2. This separates distinct product-Clifford
+orbits at distance at least 1/6. In the same-state problem the original
+chart radius is at least min(1/6,2/√q), with equality for q ≥ 144.
+Average leakage below 1/72 suffices for the stated operator bounds.
+
+* Reconstructing the projection
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a842a3af52
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+Work with additive Weyl labels over the prime field, the nondegenerate
+trace symplectic pairing, and the unitary commutator P Q P† Q†.
+For either state the stabilizer label space L has size q^(2m).
+Maximal mixing excludes nonzero stabilizers of weight ≤ m, so projection
+onto any m sites is bijective. On m+1 sites D the supported subspace
+L(D) evaluates bijectively at each site by specifying zeros off D.
+These spaces span L by lifting single-site inputs on a fixed half.
+
+Fix i,j in D and let E be the complement of D with i,j adjoined.
+The two-site projections of the target spaces Lφ(D), Lφ(E) are
+mutual annihilators by commutation and their sizes q². Both are
+graphs of bijections, including when m = 2. Take a in Lψ(D),
+P = U Sψ(a) U†, Q = Sφ(b) for b in Lφ(E). Here S denotes the
+unique stabilizer lift fixing its state, so the average Π of Q is an
+orthogonal projector. P fixes the rephased Uψ. Thus
+\[
+ \mathbb E_b\langle\phi,[P,Q]\phi\rangle
+ = \|\Pi P^\dagger\phi\|^2
+ = 1-\|(I-\Pi)(P^\dagger-I)\phi\|^2\ge1-4x .
+\]
+Only i,j survive in the commutator. Their joint target marginal is
+maximally mixed. Expanding each normalized trace in the orthonormal
+Weyl basis leaves squared coefficients of U_s W(a_s) U_s† times
+commutation characters. Orthogonality in b therefore measures exactly
+the target D-graph mass for the product of those two coefficient laws.
+The choice of pairing sign leaves this event unchanged.
+
+Each marginal mode has probability ≥ 1−4x since the graph is bijective.
+Unpaired modes would restrict its mass to ≤ 8x. All inputs occur and
+the paired modes define compatible maps F_i, preserving every transition.
+Each axis has error ≤ η = √(2−2√(1−4x)) < √2/4. Multiplication gives
+additivity by 3η < √2, the distance between different Weyl rays.
+Commutator telescoping gives pairing phase error ≤ 4η < √2. A nonzero
+discrepancy on a pair would give mean squared phase error 2 over
+prime-field multiples of the first label. Thus F_i is symplectic.
+Sending prime-field Weyl generators to their images rephased to order p
+preserves the matrix algebra relations and basis, hence is implemented
+by a Clifford C_i. This also handles p = 2. The spanning argument
+gives F Lψ = Lφ.
+
+For R = C_i† U_i the normalized traces of R W(a) R† W(a)† have
+squared moduli ≥ 1−4x. These traces Fourier transform the squared
+Weyl coefficients of R. Their mean squared modulus is the collision
+probability, bounded by the largest coefficient probability. Absorb
+that Weyl on the right of C_i to obtain K_i. Thus V_i = K_i† U_i
+has nonidentity probability p_i = 1−|tr(V_i)/q|² ≤ 4x.
+
+* Correcting the character and bounding the collective error
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a70a3af943
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+The lift ratio of K†φ and ψ on Lψ is a character since their cocycles
+cancel. The pairing identifies its dual with labels modulo Lψ. Thus
+K†φ is a Weyl translate of ψ, with a unique representative v on half A
+of any balanced cut A,B. In particular, a correction after K has label
+class F[v] modulo Lφ. Let T represent B-label classes on A. Every block
+of T and its inverse is invertible since a nonzero single-site input
+and an output missing a site would differ by a stabilizer of weight ≤ m.
+
+After a phase choice the vectors V_A ψ and V_B† K†φ are ε apart.
+The half-Weyl translates of ψ give an orthonormal basis by maximal mixing
+and dimension. Squared coefficients in the A basis have laws X and
+v+TY, with independent entries on each half and nonzero probabilities
+p_i. Adjoint negates the B labels. Commutation and reindexing introduce
+only phases since the label-class map is bijective. Projecting onto
+a nonzero i-th coordinate gives Pr((v+TY)_i ≠ 0) ≤ (√p_i+ε)² ≤ 9x.
+
+Put s_B = ∑_B p_j. If s_B ≥ 1/2, take a first prefix reaching 1/2,
+of sum t < 3/4. In any row a single error in that prefix gives a
+nonzero sum. Its probability is ≥ t(1−t)+∑ p_j² ≥ 1/4 by the last
+increment ≥ t−1/2. Any specified nonzero atom has probability ≤ t.
+Convolution and translation cannot raise the largest atom above 3/4,
+contradicting 1−9x > 3/4. Therefore s_B < 1/2 and Y = 0 has probability
+above 1/2, forcing v = 0. Interchange the halves to get s_A < 1/2.
+
+Here is a shorter collective estimate. Set H = s_A+s_B < 1. In the
+absolute Weyl expansion of |⟨ψ,Vψ⟩| the identity term is ≤ exp(−H/2).
+The remaining sum is ≤ H^(3/2)/√8. Indeed for any subset of stabilizer
+labels, Cauchy–Schwarz bounds its contribution by the geometric mean
+of its two projected probabilities, since projection to either half
+is injective. For m = 2 split by which half has weight two, counting
+ties at most twice. The bound is
+\[
+ (s_A\sqrt{s_B}+s_B\sqrt{s_A})/2 \le H^{3/2}/\sqrt8 .
+\]
+For m ≥ 3 split by weights (1,m), (m,1), and both ≥ 2.
+Full weight on a half of sum s has probability ≤ (s/3)^3 by AM–GM
+when s ≤ 1. Weight ≥ 2 costs at most s²/2 by a pair union bound.
+This gives ≤ H²/(2√27)+H²/8 ≤ H^(3/2)/√8. Consequently
+\[
+ x\ge f(H)=H(1-H/4-\sqrt{H/2})
+\]
+by the quadratic upper bound on the exponential. Concavity and the
+values at 1/25 and 1 (both > 1/36) force H < 1/25.
+Now ∑d_i² ≤ 2H/(1+√(1−H)) < 3x/2 for H > 0, with zero trivial.
+The original disjoint-projection argument also works. At m = 2 a
+weight-one label on one half has weight two on the other, so even
+there the two weight-one sectors never coincide.
+
+* Single-site margin, chart and leakage
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a6d095f936
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+For i in A write r = H−p_i. The identity term falls short of √(1−p_i)
+by at least (1−H)^(3/2) r/2, using the probability of exactly one
+error outside i and 1−√(1−t) ≥ t/2. For nonzero labels with B weight
+≥ 2 the preceding projection bound gives √H s_B/√2. For B weight one,
+all of A must be nonzero, giving √(s_B p_i (s_A−p_i)), valid also at
+m = 2. The sum is ≤ (1/√2+1/2) √H r. This fits the margin even for
+H ≤ 9/100, since the coefficients are respectively below .363 and
+above .433. Hence |⟨ψ,Vψ⟩| ≤ √(1−p_i), giving d_i ≤ ε. A one-party
+perturbation attains equality.
+
+Minimize phases separately, take principal eigenangles and subtract
+their site means. Chord comparison and orthogonal projection bound the
+collective Frobenius norm by π√(3q/8) ε. If ε < 2/√q each site's
+chord-square sum is < 4. Principal angles separated by ≥ π have mean
+in [−π/2,π/2] and half-gap in [π/2,π], costing ≥ 4 by cosine addition.
+This gives the required spread, unchanged by centering.
+
+Conversely perturb a single site by phases 0 (q−2 times), ±(π/2+α)
+for small positive α. The maximal circular gap is < π, excluding every
+rephasing of a spread-π logarithm. Maximal mixing gives x = 4(1+sin α)/q
+for q ≥ 144. Any exact product symmetry g in (6.4) is factorwise
+Clifford by ε = 0 above. Its factors satisfy d(g_i,I) ≤ (1+π)ε.
+Distinct Clifford rays have distance ≥ √(2−√2) by applying the
+stabilizer overlap gap to normalized Choi vectors. Indeed common labels
+contribute their fraction if lifts agree, zero by character cancellation
+otherwise, and a proper intersection costs a factor ≥ p. For q ≥ 144
+the bound on d(g_i,I) is strictly smaller for small α. Scalar factors
+cannot fix the circular gap. Let α decrease to zero.
+
+For an isometry V₀ with such Choi state, physical product T and unitary
+polar extension Q of V₀† T V₀, the defect of conjugate(Q) ⊗ T has
+x = 2 avg(1−s) for the compression singular values s. Hence
+ℓ = avg(1−s²) ≤ x ≤ 2ℓ. If ℓ < 1/72 the exact physical factors of K
+implement the logical Clifford conjugate(K_reference) up to phase,
+by vectorization. For the sum J of centered physical generators,
+functional calculus bounds implementation error by ‖J V₀‖_op. When
+m ≥ 3, maximal mixing on reference plus any pair gives scalar
+compression of J² equal to the physical squared Frobenius sum divided
+by q. Tracelessness kills cross terms. When m = 2 apply the single-site
+formula to each of three terms and Cauchy–Schwarz. The bounds are
+π√(3/8) ε and √3 times that respectively, without a spread hypothesis.
+
+* Bounded ej + tt pass · pending independent check
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a5594ab654
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+Can the graph constrain two sites at once? The following argument
+would give ε ≤ 1/4, ∑d_i² ≤ 4x/3, ℓ ≤ 1/32 and the same sharp radius
+2/√q for q ≥ 64. These improvements are separate from the verdict.
+
+For x ≤ 1/16 the graph mass is strictly above 3/4. Indeed Π contains
+φ, and the real part of ⟨φ,P†φ⟩ is at least 1−2x by the displacement
+bound, giving mass ≥ (1−2x)². Thus modes are unique and paired.
+The angles arccos of absolute normalized overlaps to the corresponding
+Weyls are < π/6. Angles satisfy the triangle inequality by projecting
+off the intermediate ray and applying Cauchy–Schwarz. Bi-invariance
+under multiplication gives additivity since three such angles total
+< π/2. Different inputs have orthogonal conjugated Weyls and therefore
+different modes.
+
+On one site's normalized matrix Hilbert space act by the unitaries
+D_a(X) = W(F_i a)† X W(a). Additivity makes this a projective
+representation. Average the ray projectors of D_a(U_i) over a.
+The resulting density operator commutes with all D_a and has Rayleigh
+quotient > 3/4 at U_i. Its largest eigenvalue is simple, so all D_a
+preserve its eigenline. Their scalar commutator must act trivially
+there, forcing equality of pairings. This proves symplecticity without
+a four-term angle bound.
+
+Let t_i(a) be one minus the mode probability and b_i its uniform mean.
+As before, b_i is one minus the collision probability after undoing the
+lift. Thus p_i ≤ b_i < 1/4 and b_i ≥ 2p_i(1−p_i) by counting cross
+pairs of zero and nonzero labels. In particular p_i < .147. For any
+two sites and paired inputs the graph mass is at most
+(1−t_i)(1−t_j)+t_i t_j. Thus (1−2t_i)(1−2t_j) > 1/2, and AM–GM gives
+t_i+t_j < 1−1/√2. Averaging along the source bijection gives the
+same bound for b_i+b_j. Every half therefore has a row i with
+b_i < (1−1/√2)/2, hence p_i < .08.
+
+In this row the target zero mass exceeds 1−(√.08+1/4)² > .71.
+A row sum of independent increments with zero probabilities 1−p_j
+has largest atom ≤ (1+∏(1−2p_j))/2 ≤ (1+exp(−2s_B))/2.
+Indeed if the previous maximum is M ≥ 1/2, at a maximizing atom
+convolution gives at most (1−p_j)M+p_j(1−M). At any other atom the
+bound with M and 1−M exchanged is smaller. For M ≤ 1/2 the claim
+persists by contraction. All blocks are invertible and translation
+does not affect maxima. Hence s_B < .45 since exp(−.9) < .42.
+All rows have nonzero mass ≤ (√.147+1/4)² < .41 so v = 0 as before.
+Swapping halves gives H < .9.
+
+Both f(.085) and f(.9) exceed 1/16. Thus H < .085 by concavity.
+Here f(H) ≥ .772 H and ∑d_i² ≤ 1.023 H ≤ 4x/3. The single-site
+margin above applies unchanged. The lower chart and leakage bounds
+follow with the new thresholds.
+
+For the upper bound use the Euclidean norm of the local distances
+d(g_i,I), at most (1+π)ε by (6.4) and the one-party perturbation.
+A nonscalar symmetry has at least two nonscalar factors since one-site
+compression is maximally mixed. Thus that norm is ≥ √2 √(2−√2).
+But (1+π)·2/√64 is strictly smaller, excluding nonscalar symmetries
+for small positive α at every q ≥ 64.
+
+* Mystery ledger
+:PROPERTIES:
+:ID: org:01a275cf-6e0a-7798-917b-93a4beb20148
+:ADDED: [2026-12-14 Mon 11:27]
+:END:
+
+- Settled in the independent review. The target projector requires
+  no comparison of source and target phases. The weight-one sectors
+  stay disjoint at m = 2. The one-party obstruction tests the exact
+  budget of (6.4).
+- Settled algebraically in the bounded pass, pending independent check.
+  The 1/6 cutoff comes from the particular pairing and concentration
+  estimates. The twirl and the two-site failure budget avoid both losses.
+- Open. No optimal two-state threshold or all-q chart formula follows.
+  Before relying on the stronger numbers, independently check the
+  projective action, atom recursion and collective obstruction. No
+  incidental observation outside this task required a discovery entry.

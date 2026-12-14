@@ -18,6 +18,7 @@
 - [2026-12-03 Thu 20:39] [[file:../C1337/index.org][C1337]] — Cold referee accepted. Local finitegeom 1e74fc4 verified all 155 terminal axiom sets. Standalone paper fd04c8b replayed all nine bundles and matched the source PDF.
 - [2026-12-03 Thu 21:08] [[file:../C1338/index.org][C1338]] — Five guarded Lean modules, all 159 audited declarations, both local exports and both nine-bundle replays verified. Report in notes/C1338.
 - [2026-12-14 Mon 11:19] [[file:../C1571/index.org][C1571]] — Verified C1569 and upstream rounding. Proved two-state threshold 1/6, leakage below 1/72 and exact chart radius 2/√q for q ≥ 144. See notes/C1571/2026-12-14-proof.org.
+- [2026-12-14 Mon 11:27] [[file:../C1574/index.org][C1574]] — Independent review passed the C1571 two-state correction, sharp chart for q ≥ 144 and leakage. The separate 1/4 argument awaits a fresh check.
 * COMMENT meta
 :PROPERTIES:
 :LANE: ame-lu
