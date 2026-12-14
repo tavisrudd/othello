@@ -1,0 +1,45 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1586
+:LANE:     ame-lu
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis prioritised upgrading ame_lu after the tier assessment. Include uniform two-state rounding, sharp chart and AME path barrier. Keep CSS algorithm separate.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a27613-323b-73bb-ae38-a99cf33c844c
+:ADDED: [2026-12-14 Mon 12:41]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 12:41]
+  Note: Author requested the uniform rounding, sharp chart and path upgrade first, with review and local export.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1586 — ame_lu — upgrade robust conversion and AME path leakage, review and export
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a27613-323b-73bb-ae38-a99b40392b20
+:ADDED: [2026-12-14 Mon 12:41]
+:END:
+
+ame_lu — upgrade robust conversion and AME path leakage, review and export
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a27613-323b-73bb-ae38-a99af389bab4
+:ADDED: [2026-12-14 Mon 12:41]
+:END:
+
+Scope covers =papers/ame_lu=, portfolio summary, local mirrors and [[file:release.org][brief, review and release checks]]. Keep [[file:../C1581/index.org][prime-dimensional CSS]] separate.
+
+* TODO ame_lu — upgrade robust conversion and AME path leakage, review and export
+:PROPERTIES:
+:ID: org:01a27613-323b-73bb-ae38-a99951145914
+:ADDED: [2026-12-14 Mon 12:41]
+:END:
+
+Verify the new statements and the rendered paper. Export the clean authority and verify the tagged mirror against it.

@@ -9,7 +9,7 @@
 :END:
 
 While quota is limited, verify the four private results in this order.
-Start with the braid classification. Build on [[file:../C1578/audit.org][Lupini’s theorem]] to explain which matrices actually occur.
+First finish [[file:../C1586/index.org][C1586 · ame_lu]] for its uniform rigidity and path bounds. Review and export before resuming the queue.
 
 1. [[file:../C1584/index.org][C1584 · matrix recognition and exact indices]] + [[file:../C1583/index.org][C1583 · four strands]] — draft [[file:../C1584/decision.org][strand-deletion-images]] and cold-read the assembled proof.
 2. [[file:../C1581/index.org][C1581 · prime-dimensional CSS conversion]] — independently test the proof and the cubic-time recognition algorithm for fixed labels.

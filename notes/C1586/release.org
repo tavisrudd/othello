@@ -1,0 +1,127 @@
+#+title: ame_lu · uniform transport and paths · editorial and release record
+#+date: 2026-12-14
+
+* Approved scope
+:PROPERTIES:
+:ID: org:01a27614-f53c-765e-b777-e500dae6f840
+:ADDED: [2026-12-14 Mon 12:43]
+:END:
+
+Tavis Rudd, 14 December, requested finishing, reviewing and exporting
+the upgraded =ame_lu= first after the three-result comparison.
+Baseline 0f5b6f292, =papers/ame_lu/ame-lu.pdf=, SHA-256
+53ae2075b9ed1f683725e181574769ee48eaa0463fea7fbb23072a7c9c66f0cd.
+Retain the title, audience and one paper. Work only on the uniform
+conversion, chart, encoded corollaries and AME path theorem. No
+prime-field CSS generalization, general code leakage, unreviewed
+separation improvement, new formal claims or new visual companion.
+No submission decision. Local refresh only. Leave release to Tavis.
+
+Quantum information readers want to know whether small physical error
+can mask inequivalent entanglement resources or a distant transversal
+gate. Assume familiarity with stabilizers, code distance and matrix
+norms. For the adjacent coding theorist distinguish the reference
+factor in normalized Choi space from a physical implementation.
+Emphasize the uniform threshold first, then what leaving the code
+costs on a continuous path. Aim for a specialist quantum information
+journal such as Quantum, with PRX Quantum a reach.
+
+- =thm:uniform-transport=, [[file:../C1571/2026-12-14-proof.org][transport proof]] and [[file:../C1574/2026-12-14-endpoint.org][endpoint check]].
+  Paired cuts concentrate conjugated axes. Consistency determines
+  symplectic frames. Recover the stabilizer character, then average
+  along the exact rays for a collective bound. The character step
+  prevents a local reconstruction with an uncontrolled product Pauli.
+  The quarter threshold suffices for two states of arbitrary existing
+  length and prime-power dimension, with m≥2. No optimality assertion.
+- =thm:sharp-chart=, same-state logarithms with the original collective
+  budget. Three eigenphases on one site obstruct a larger chart. Use
+  only for q≥64. Keep the distinction between a chord and a logarithm.
+- =cor:uniform-encoder=, direct polar reduction of the encoded
+  conversion and the sum of squared chords. Give an operational
+  consequence without a q-dependent small-error hypothesis.
+- =prop:endpoint-separation= and =thm:path-barrier=, [[file:../C1575/2026-12-14-barrier.org][path proof]].
+  Balanced cuts force endpoint separation, then a polynomial controls
+  intermediate overlap. Distinct physical rays suffice, even for the
+  same logical action. Arbitrary AME encoders, a fixed code, product
+  path, maximally mixed input, no recovery.
+- Keep the exact invariant, recognition algorithm, original cleaning
+  estimates and existing evidence boundaries. Cut superseded open
+  questions. Protect author, citation, licence and disclosure verbatim.
+  The [[file:../C1577/path-audit.org][comparison register]] P1–P4 and [[file:../C1577/timeline.org][deposit timeline]] delimit credit.
+
+* Calibration
+:PROPERTIES:
+:ID: org:01a27614-f53c-765e-b777-e4ff5dc0bb64
+:ADDED: [2026-12-14 Mon 12:43]
+:END:
+
+The version-specific passage register and access depths are in
+[[file:../C1577/path-audit.org][the path audit]]. These are editorial choices, not historical claims.
+
+- Eastin and Knill 2009, [[https://arxiv.org/abs/0811.4262v2][Lemma 2 and Theorem 1]]. Separate
+  actions on physical sites from the induced logical group before
+  claiming separation. Give the fixed-code assumption at first use.
+- Tan 2026, [[https://arxiv.org/abs/2601.19677v2][Theorems 3.5 and 3.6]]. Name the reference site and
+  specify the transpose convention as soon as the encoder is used.
+- Ehara and Haruna 2026, [[https://arxiv.org/abs/2612.16341v1][Theorem 3, Eq. (13), Fig. 1]].
+  State the local metric before comparing a physical path with the
+  phase difference of exact logical eigenvalues.
+- Liu and Zhou 2023, [[https://arxiv.org/abs/2111.06355v4][Corollary 5 and Eq. (27)]]. Define
+  the error functional explicitly and state which group actions
+  the interpolation problem prescribes.
+
+* Preparation checklist
+:PROPERTIES:
+:ID: org:01a27614-f53c-765e-b777-e4fed72455d5
+:ADDED: [2026-12-14 Mon 12:43]
+:END:
+
+- [X] Record the alias, owner, source revision, baseline PDF, status and evidence links.
+  Use `editorial-charter-template.md` and `editorial-identity-guide.md` in this directory.
+  0f5b6f292, approved scope, baseline.
+- [X] Choose one primary community and venue class. Explain its question, why the
+  answer matters, assumed background, terminology and conventions. Identify the
+  adjacent reader and the one transition that reader needs explained.
+  0f5b6f292, approved scope, audience.
+- [X] Locate the principal theorem by stable label. State the mechanism, hardest
+  inference, four to six causal steps, example, memorable consequence, hypotheses,
+  exclusions, open cases and the evidence for each claim.
+  0f5b6f292, approved scope, linked proof notes.
+- [X] Calibrate against three to five representative works. Record actual passages
+  and the writing choice each informs. Label incomplete checks provisional.
+  Keep priority evidence in the owning ledger.
+  0f5b6f292, calibration above.
+- [X] Assign results to the opening, proof, supporting sections and verification
+  material. Name distractions, proposed cuts, protected passages and dependencies.
+  0f5b6f292, approved scope, placement and exclusions.
+- [X] Record Tavis's approval of the charter and any changes to audience, claims,
+  scope or split. Keep pending choices explicit. Reuse prior decisions within scope.
+  0f5b6f292, author instruction recorded above.
+- [ ] Freeze the exact review revision. Follow `review-workflow.md` and use the
+  context envelope and role prompts in `prompts/`. Use independent local subagents
+  by default. Do not upload private materials. Only prepare external packets when
+  requested, with the entire prompt inside.
+- [ ] Use fresh Astra or Fable for cold reads. Request a journal-style report from
+  the outset covering summary and contribution, significance and scope, correctness,
+  exposition and organization, major and minor comments, and a reasoned editorial
+  recommendation. Add this requirement to the role prompt. Keep mathematical
+  and literary judgments distinct. Withhold the brief, reviews and author intent.
+  Record inferred reader, question, result, mechanism and boundaries first.
+- [ ] Reveal the approved brief and calibration in a separate second pass.
+  Compare actual and intended readings. Record the smallest sufficient remedy,
+  owner and verification for each distinct issue in the private ledger.
+- [ ] Check the revised title, abstract, opening, README, diagrams and main proof
+  against the brief and evidence. Protect successful explanations. Record reasons
+  for net prose growth over 5% using the same scope. This is a diagnostic.
+- [ ] For a visual companion, use `notes/visual-proof-design.md` for the plate
+  plan, voice, figures, layout and final sign-off. Record the rendered checks
+  and review decisions in the private ledger.
+- [ ] Resolve correctness blockers. Verify affected claims and the reader's route
+  through the rendered version. Record outstanding preferences or accepted limits.
+  Stop once the brief is met and no substantive unresolved issue remains.
+- [ ] Record the disposition of the checklist on the owning card. A first release
+  requires a cold read of the assembled manuscript. Never count a technical
+  subquestion or a read of an earlier research extract as that review.
+- [ ] Complete the repository style, attribution, evidence, build, protected-text,
+  disclosure, and mirror checks. Record the exact source, local mirror commit
+  and local tag. Tavis controls all publication.
