@@ -42,3 +42,5 @@ Own notes/C1553 and papers/surviving-multiple-losses. Review, validate and expor
 :END:
 
 Return a standalone, reviewed proof and a release-ready local mirror.
+
+[[file:review.org][Review decisions and release checks]] · [[file:../../papers/surviving-multiple-losses/main.pdf][Paper]].

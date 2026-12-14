@@ -1,0 +1,103 @@
+#+title: surviving-multiple-losses · Review, validation and release
+#+date: 2026-12-13
+
+[[file:charter.org][Approved scope]] · [[file:../C1552/algorithm.org][M1 and M2 comparison]] ·
+[[file:../../papers/surviving-multiple-losses/main.tex][Article]] · [[file:../../papers/surviving-multiple-losses/main.pdf][PDF]].
+
+* Independent reads and decisions
+:PROPERTIES:
+:ID: org:01a2720c-a277-7091-9e7e-8e4c8e7eec6e
+:ADDED: [2026-12-13 Sun 17:56]
+:END:
+
+Cold assembly 967d989e2, PDF SHA-256
+11945c68d06cd7bad537ca7b810cde57feec1615b80122ee6f247999bb9a3b9f.
+Separate fresh Astra mathematical and literary journal reads,
+then separate calibration against the brief and comparison.
+Both inferred the intended parameterized algorithms reader,
+the minimum price question, the deterministic rank bound and
+the simultaneous projection mechanism before calibration.
+Both recommended minor revision. No major issue. These are
+model reviews, not external peer review.
+
+Mathematical reader checked the whole argument including v below
+k, the empty vulnerable set, safe quotient, specialization,
+exchange under changed prefix owners, and extension construction.
+Retain the distinction between pivots and marked columns.
+The literary reader traced the complete proof from duplicate
+columns through the three-copy example and the suffix proof,
+with correctness provisional. Preserve that order and leave the
+operation model beside the theorem. Calibration found no scope
+conflict. No experimental or formal evidence involved.
+
+Changes by the editor, all minor, on 74daae051.
+
+- M1/L1 · Opening. A zero price cannot justify deletion. Specified
+  the zero subspace. Confirmed that free safe purchases remain.
+- M2/L2 · Abstract and README. Exactly k could be vacuous.
+  Changed both to up to k and updated metadata.
+- L3 · Opening. Clarified deterministic enumeration and the
+  per-certificate quantifier. Heading now concerns selection,
+  since failure status is input. Kept the operation paragraph
+  in place to retain the price qualification.
+- M3/L4 · Closing. Made the field factor explicit. Multiplying
+  out the exponent of thm:selection verifies it immediately.
+- Attribution · Added Proposition 3 and Lemma 1 at the batch
+  argument. Additional partial reads, same keys, versions and
+  hashes as [[file:../C1552/algorithm.org][C1552]] entries 1 and 2, extracted lines
+  224–240 and 571–601 respectively. The generalization to
+  whole purchases is proved locally. Companion DOI pins v1.
+
+* Style and release gates
+:PROPERTIES:
+:ID: org:01a2720c-a277-7091-9e7e-8e4b3488bc97
+:ADDED: [2026-12-13 Sun 17:56]
+:END:
+
+- [X] Identity, opening, programme and layering. Standalone
+  title, scope on page one, explicit model and example. No
+  programme banner, diagram or separate visual companion.
+- [X] Claim map. thm:selection uses lem:projection and lem:seed
+  plus the proved batch, exchange and counting arguments.
+  Ordinary finite-field existence and exterior linearity are
+  background. No software result, timing, certificate, Lean
+  claim or verification manifest. M1 and M2 are the only
+  positioning rows. No absence claim.
+- [X] Theorem architecture, notation, evidence and conclusion.
+  Stable labels, fixed and variable fields separated. Read
+  openings and proof transitions. No new hypothesis in revision.
+  No figures or data. Growth under five percent. No substantial
+  reorganization requiring paired audience tests.
+- [X] README and abstract match after whitespace normalization.
+  Normalized disclosure in both matches sym5-fano-selmer.
+  Process scan only matched the mandatory disclosure. Byline,
+  date, license and citation checked. No deposit yet.
+- [X] Pinned clean update and byte replay, five pages inspected
+  before and after. No TeX warnings at the gate. Nix reports
+  an upstream TeX package deprecation. Final PDF SHA-256
+  c4d8fa69f20f8d8b203c310bffb372e695638d5a44c814fbcd6e5620e8101426.
+- [X] Summary check 65 manuscripts in 61 repositories. Map
+  rendered in Firefox, 66 nodes including software, nine areas.
+  New node legible beside the single-loss result. No guide
+  entry due. Public destinations depend on author publication.
+- [X] Plan and audit zero findings for 74daae051. Allow only
+  main.tex, references.tex, disclosure.tex, main.pdf, README.md,
+  LICENSE, .zenodo.json, Makefile and both flake files.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2720c-a277-7091-9e7e-8e4a5c536f15
+:ADDED: [2026-12-13 Sun 17:56]
+:END:
+
+The same seed need only work for one short optimum. The search
+tries all seeds and the projection proof avoids any assumption
+of a universal one. The safe quotient and the rank cap explain
+why the exception count is independent of the failure budget.
+The remaining logarithm in rank pays for avoiding the joint
+tests. No matching lower bound or smaller deterministic family
+is established. No unrestricted-field consequence follows.
+
+Independent revision check · A third fresh Astra reader preferred
+74daae051 to 967d989e2 and accepted all changed passages. Revision
+labels visible. Citation locators checked separately above.
