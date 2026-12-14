@@ -68,9 +68,9 @@ avoidance of the entire prime field by characters of order P.
 This proof covers the required moving choice of a sufficiently
 large fixed avoiding place. It makes no assertion for arbitrary
 forbidden sets at a prespecified small local field. The six
-roots vary together by one cyclic parameter. The separate
-inert place q for the transitive wild orbit remains necessary
-in the present argument.
+roots vary together by one cyclic parameter. For this sum of three
+inductions the transitive orbit must come from another place.
+The [[file:combined-place.org][single induction]] removes that requirement.
 
 * Compare the transfers only after testing their split spectra
 :PROPERTIES:

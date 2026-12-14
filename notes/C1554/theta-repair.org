@@ -96,6 +96,9 @@ agree because both splitting characters are trivial.
 At the avoiding place B is a sum of three irreducible
 two-dimensional blocks. At both places over 349 it is
 irreducible of dimension six. Neither case contains 1.
+In the [[file:combined-place.org][version at 13]] use the irreducible six-dimensional
+case twice. The simultaneous avoiding condition has no
+further role in the local Hom calculation.
 The same tests apply to the proposed replacements in
 [[file:../C1555/transfer.org][the moving-prime construction]] and [[file:../C1555/field.org][the second fibre]].
 At all these places the assumed ordinary good even input gives

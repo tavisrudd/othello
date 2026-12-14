@@ -37,5 +37,6 @@ Keep correspondence in notes/C1556/. Tavis owns sending.
 :END:
 
 Confirm the cited version and check for corrections before sending.
-Use [[file:contact.org][the private draft]]. Record the version, response or erratum
+The [[file:../C1554/combined-place.org][proposed supercuspidal variant]] is private and separate
+from the correction. Use [[file:contact.org][the private draft]]. Record the version, response or erratum
 and any implications for [[file:../C1554/index.org][C1554]]. No message sent.

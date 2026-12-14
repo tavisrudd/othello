@@ -54,7 +54,16 @@ avoiding place and inert auxiliary places of [[file:../../papers/sym5-fano-selme
 the two places above 349. At the avoiding place use the
 [[file:source-repairs.org][residue-character construction]] with the pairing lift and
 arithmetic lift distinct. The inertia adjustment changes no
-unramified even datum. Use the globally split skew space
+unramified even datum. Alternatively take [[file:combined-place.org][both places above 13]]
+with the first also serving for avoidance. In this version
+read q as the first place above 13, prescribe it only once,
+and replace 349 by 13 in the inertia tests and omissions
+throughout. Use the six-dimensional local block on both
+places. A single fixed choice is made for the entire argument.
+Only the explicit first-unit construction is needed. The
+general finite-set theorem is logically separate.
+
+Use the globally split skew space
 of rank six and the specified holomorphic components. Outside
 the bad places the doubled and base-change products agree.
 The omitted factors are units at the center by the argument
@@ -96,7 +105,7 @@ why this extra condition can be imposed simultaneously.
 - The compact type excludes every proper parabolic induction
   at t, regardless of the central uniformizer. Follow Chen–Zou
   Lemma 6.14 to obtain genericity, then their §2.3 and 2.6
-  to identify the local labels. Irreducibility at q above 349
+  to identify the local labels. Irreducibility at q
   forces the global parameter to be simple. This establishes
   the six-block and the avoiding label before using them.
 - Apply the seesaw to a term of the reverse lift with the
