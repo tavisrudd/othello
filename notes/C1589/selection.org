@@ -1,0 +1,237 @@
+#+title: Which strands can one delete? A graph on the undetermined labels
+#+date: 2026-12-14
+
+* Main consequence
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43b494fed909
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+Private consequence of [[file:../../papers/strand-deletion-images/recognition.tex][thm:entry-test]] at 34cc9572f.
+Use the full lattice and ordered chain of [[file:../../papers/strand-deletion-images/integral.tex][the integral setup]].
+For a strand set S let
+\[
+ N_S=\rho\left(\bigcap_{i\in S}\ker d_i\right).
+\]
+A feasible S means that *one* pure braid representing the given
+matrix passes all the single-deletion tests in S. Different feasible
+sets may use different representatives.
+
+For fixed \(k\ge5\) one graph describes all feasible k-sets for a
+given matrix. After global checks there are compulsory vertices and
+the other vertices left out of S must form an independent set.
+Prescribing S is easy. Selecting S is NP-complete for variable k
+and counting the feasible sets is #P-complete under parsimonious
+reductions. In fact this holds on a family where
+
+- every set of k−1 strands works,
+- no set of k+1 strands works,
+- no individual label is compulsory in the graph test, and
+- n and k are even, and \(g\in G_k\setminus G_{k+1}\).
+
+Consequently the exact maximum is hard even when only two adjacent
+answers remain possible. The input consists of the full integral
+matrix of signed integers encoded in binary, and k. Counting is of labelled sets, without witnesses or
+permutation quotients. No assertion about complexity for a word in
+Artin generators written out letter by letter.
+
+* A test on all n labels
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43b3f70e095f
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+Let \(n\ge k\ge5,\ s=k-1\). Check \(g\in G_s\) first. Work with the
+tensor \(B=(g-I)/2^s\in R\otimes R\), symmetric modulo eight by
+the symplectic identity. Evaluate B on pairs of covectors in
+\(R^\vee\). The restrictions of the n coordinate covectors to R give
+classes \(f_i\) modulo two. They sum to zero modulo two, and omitting
+any one leaves a basis. Indeed \(R/2R\) is the even subspace on n
+symbols. Write \(b_{ij}=B(f_i,f_j)\) using any integral lifts.
+The following instructions use residues independent of these lifts.
+
+1. Require \(b_{ii}=0\bmod4\) for every i.
+2. Make i compulsory if its row is nonzero modulo two. Among the
+   remaining vertices make i compulsory if \(b_{ii}=4\bmod8\).
+   Denote the compulsory set by F.
+3. On the remaining vertices put an edge ij when \(b_{ij}=2\bmod4\).
+   Write H for this simple graph.
+
+Then for every S of size k,
+\[
+       g\in N_S\quad\Longleftrightarrow\quad
+       F\subseteq S\quad\hbox{and}\quad S\setminus F
+       \text{ is a vertex cover of }H .
+\]
+If the level or step 1 fails there is no feasible S. Thus one can
+return all feasible choices in quadratic space in n using only
+the residues at this depth.
+
+** Why these bits are intrinsic
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43b2f664a059
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+For a covector x, replacing it by \(x+2u\) changes \(B(x,x)\) by
+\(4(B(x,u)+B(u,u))\) modulo eight. This preserves step 1.
+Once that step passes, B is alternating mod two, so at a zero row
+the change vanishes mod eight. Between two zero rows changing both
+lifts preserves the mixed entry mod four. Symmetry at this precision
+makes the edges undirected.
+
+Take any pivot p in S. Braid conjugation can put these strands first
+with p as the moving strand. Modulo two the braid acts by the
+permutation of sites, as the adjacent Burau blocks are swaps.
+The fan vectors reduce to the pairs joining p to each other site.
+The dual fan basis therefore consists of lifts of the \(f_i\)
+for \(i\ne p\). Thus the preceding invariances allow us to perform
+the tests using this fan. In particular we have not equated an
+arbitrary lift of a permutation with an integral permutation matrix.
+
+The fan test asks that all nonpivot diagonals vanish mod four
+and that the sum of upper entries be even. For the omitted pivot
+\[
+ b_{pp}\equiv \sum_{i\ne p} b_{ii}
+       +2\sum_{i<j,\ i,j\ne p} b_{ij}\pmod4 .
+\]
+So its extra parity equation is exactly the last diagonal test in
+step 1. A row at a nonpivot index vanishes modulo two on all n
+covectors iff it vanishes on the fan basis. Test 1 of thm:entry-test
+therefore says each omitted vertex has zero row modulo two, and
+each pair of omitted vertices has mixed entry zero modulo four.
+The remaining outside diagonal condition excludes the second kind
+of compulsory vertex. This proves both implications. In even degree
+the full lattice is essential to tensor evaluation.
+
+* Realization
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43b17d3d47e8
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+Use the standard fan with pivot p first, and \(E_{ij}=v_i\otimes v_j+
+v_j\otimes v_i,\ Q_i=v_i\otimes v_i\). Any proposed symmetric
+normalized tensor below can be realized modulo eight by an integral
+pure image. Add \(cQ_v\) with \(T_v^{c2^s}\), and use
+\(E_{ij}=Q_{v_i+v_j}-Q_i-Q_j\). Cross products are divisible
+by \(2^s\) after division and disappear modulo eight. All factors
+lie in the required full stabilizer. Surjectivity of the pure image
+gives actual representatives. There are \(O(n^2)\) factors with
+entries of \(O(k+\log n)\) bits. Multiplication adds at most the sum
+of these lengths plus \(O(\log n)\) per factor, so the output and
+its computation have polynomial size.
+
+** Exactly which unforced graphs occur
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43b0ea45e7fa
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+When \(F=\varnothing\), B is even. Set \(A=B/2\). It is symmetric
+mod four and all \(A(f_i,f_i)\) vanish mod four. The adjacency matrix
+is \(A(f_i,f_j)\bmod2\), so every degree is even. Evaluate A on the
+sum of all the lifts in both slots. This sum is twice a covector,
+so the result vanishes mod four. Removing the diagonal terms shows
+that the number of edges is even too.
+
+Conversely take any even-degree graph with even edge count. Choose
+any p as pivot and prescribe
+\[
+                  B\equiv2\sum_{ij\in E(H),\ p\notin\{i,j\}}
+                                  E_{ij}\pmod8.
+\]
+Use the sum of the nonpivot dual covectors as pivot lift.
+The omitted edges are reconstructed by the even-degree rule.
+The pivot diagonal is four times the number of nonpivot edges,
+zero mod eight because both total size and pivot degree are even.
+All other diagonals vanish. Thus \(F=\varnothing\), and we recover H
+exactly. The graph is intrinsic to the congruence data. A size-k
+slice of its vertex covers need not determine H uniquely.
+
+** An arbitrary graph with prescribed maximum depth
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43af941282f3
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+Given any simple H and \(0\le t\le |V(H)|\), adjoin five vertices
+\(p,a,b,c,d\), take \(k=t+5\) and prescribe, in the fan at p,
+\[
+ B=E_{ab}+E_{bc}+4Q_d+2\sum_{ij\in E(H)}E_{ij}\pmod8 .
+\]
+On all n coordinates the leading form is the four-cycle
+\(p,a,b,c,p\). Its rows force precisely those four vertices, and
+the next diagonal test forces d. Step 1 holds including the pivot.
+The feasible k-sets correspond bijectively to covers of size t.
+The matrix has depth exactly \(k-1\), so no larger set works.
+For one fewer deletion take \(p,a,b,c\) and any t other labels.
+The normalized tensor is \(2B\), which passes. If \(t=0\) the
+exceptional three-letter equation is also satisfied, since
+\(\Lambda(2B)=4+4|E(H)|=0\bmod4\) and twice the 13 entry vanishes
+mod four. This version preserves exact counts for arbitrary H.
+
+* Hardness even when every smaller set works
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43ae24202171
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+We give a parsimonious reduction to show that even the unforced
+case is hard. Start with a Boolean circuit over gates of fan-in
+at most two. Count inputs for which the output is true. This
+problem captures #P by unrolling a polynomial-time witness verifier
+into a circuit on its fixed-length witness bits, with deterministic
+internal wires. Ignoring counts gives the corresponding NP problem.
+
+Form a graph J with one clique per wire (two possible values), one
+per gate (the satisfying assignments to its distinct incident wires), and
+one for the condition output = true. Between cliques join any two
+incompatible assignments. A size-b independent set, where b is
+the number of cliques, must select one vertex per clique. These
+choices correspond bijectively to accepting inputs. Thus
+\(t=|V(J)|-b\) is a lower bound on the size of a cover of J, and
+the number attaining it is the number of accepting inputs.
+Use ordinary AND, OR and NOT gates with no free constants. Constants
+if needed can be imposed by unary constraints, each linked to a
+wire clique. No vertex is isolated, since every local assignment
+conflicts with some wire value and the wire cliques have size two.
+Append deterministic gates on the output to ensure \(t\ge3\)
+without changing the count.
+
+Replace every vertex of J by two independent twins, and each edge by
+a complete bipartite graph on the two pairs. The resulting H has even
+degree everywhere, no isolates and \(4|E(J)|\) edges. In any cover
+of H the completely selected twin pairs cover J, since omitting a
+twin at each endpoint would miss their edge. A cover of size
+\(k=2t\) therefore uses exactly t complete pairs and no partial
+pairs. This is why the counting reduction needs the lower bound t.
+It is false for general prescribed nonminimum sizes.
+
+Use the unforced construction with \(n=2|V(J)|\), \(k=2t\ge6\).
+Now \(g\) has depth exactly k since \(B/2\bmod2\) is the nonzero
+graph tensor. For k−1 the normalized tensor \(2B\) has all entries
+divisible by four and all diagonals divisible by eight, so every
+such set works. For k+1 the new tensor \(B/2\) has nonzero row at
+every vertex. Since \(n-k=2b\ge2\) this is impossible. The promise
+and the exact count follow. For membership in #P guess only the
+bit vector of S and run the deterministic test. For a total language
+one can reject malformed inputs and restrict to \(n\ge k\ge5\).
+For a polynomially checkable hard subclass require even n and k,
+\(6\le k\le n-2\), exact depth k, empty F and no isolated vertices in H.
+The two adjacent-size promises follow automatically. No oracle for
+braid equivalence is involved.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2763f-13b7-7442-868b-43ad24352797
+:ADDED: [2026-12-14 Mon 13:29]
+:END:
+- The parity in the ordered fan for \(k\ge5\) is the omitted
+  strand's diagonal. This removes the distinguished pivot completely.
+- The apparent restriction to even-degree, even-size graphs in the
+  unforced case is sharp. The doubling construction keeps the problem
+  hard inside this class. The polynomial-time versus NP-complete distinction
+  is between testing a fixed set and selecting the set, with k variable.
+- The exact-depth construction has five compulsory labels. The
+  unforced version is one level deeper and all smaller sets work.
+  These hypotheses cannot simply be combined. At exact depth k−1
+  the leading nonzero tensor forces at least one row.
+- The response to the earlier quotient question and this graph
+  calculation were sought, so neither is incidental. No implementation,
+  word-length hardness or first-priority claim. The next gate is a
+  targeted source comparison on deletion set selection and an
+  independent read of the graph proof before proposing a paper change.

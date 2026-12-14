@@ -1,0 +1,52 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1589
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis ej after C1584. Extract the unlabelled selection problem from the entry test. Check for a full graph characterization and a polynomial-size converse.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a2763b-dbed-7292-9c04-856ccdf13259
+:ADDED: [2026-12-14 Mon 13:26]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 13:26]
+  Note: Derive and stress-test the all-subsets interpretation of the three-bit criterion.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1589 — strand-deletion-images — recognize all feasible strand sets and test selection complexity
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a2763b-dbed-7292-9c04-856b53a13951
+:ADDED: [2026-12-14 Mon 13:26]
+:END:
+
+[[file:../C1584/manuscript.org][Reviewed strand-deletion-images]] · [[file:selection.org][all-set test and reductions]].
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a2763b-dbec-752c-afcc-7538d9bc7789
+:ADDED: [2026-12-14 Mon 13:26]
+:END:
+
+Private proof under =notes/C1589/=. Use the full lattice test at 34cc9572f. Keep the reviewed draft unchanged until the scope decision.
+
+* STARTED strand-deletion-images — recognize all feasible strand sets and test selection complexity
+:PROPERTIES:
+:ID: org:01a2763b-dbec-752c-afcc-7537a132b64a
+:ADDED: [2026-12-14 Mon 13:26]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 13:28] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Prove the graph rule, its converse, and the binary-matrix selection and
+counting results with explicit input sizes. Verify both adjacent sizes.
+Separate the proof from the literature and publication decisions.
