@@ -7,8 +7,8 @@
 :ADDED: [2026-12-14 Mon 12:25]
 :END:
 
-The standard unreduced Burau matrices at (t=-1) give every predicted
-layer for (n=5,6) and every (2le kle n), including the first full
+The standard unreduced Burau matrices at \(t=-1\) give every predicted
+layer for \(n=5,6\) and every \(2\le k\le n\), including the first full
 layer. The modulus is twice the predicted least contained principal
 level.
 
@@ -35,10 +35,10 @@ containment at the tested moduli nor a result in arbitrary rank.
 :ADDED: [2026-12-14 Mon 12:25]
 :END:
 
-The adjacent half twist is identity except for its (2	imes 2) block
-(left(egin{smallmatrix}2&-1\1&0end{smallmatrix}ight)).
-The meridian for strands (1,j) is (sigma_1^2) conjugated by
-(sigma_{j-1}cdotssigma_2). The code uses their displayed integral
+The adjacent half twist is identity except for its \(2\times2\) block
+\(\left(\begin{smallmatrix}2&-1\\1&0\end{smallmatrix}\right)\).
+The meridian for strands \(1,j\) is \(\sigma_1^2\) conjugated by
+\(\sigma_{j-1}\cdots\sigma_2\). The code uses their exact integral
 inverses and checks the neighboring braid relations. The unreduced
 matrices retain the boundary direction. In odd rank the invariant
 covector with alternating signs has value one on the fixed all-ones
@@ -48,20 +48,20 @@ line would contribute no layer.
 The free group on the meridians describes the first-strand deletion
 kernel. Deleting any additional selected strand kills its corresponding
 free generator. For elements dying under these free projections, take
-their lowest lower-central-series weight (d). On its abelian quotient,
+their lowest lower-central-series weight \(d\). On its abelian quotient,
 project to the all-selected-letter part by multiplying the commuting
-operators (1-delta_i) where (delta_i) deletes letter (i). Each
-weight-(d) left-normed commutator containing every selected letter lies
+operators \(1-\delta_i\) where \(\delta_i\) deletes letter \(i\). Each
+weight-\(d\) left-normed commutator containing every selected letter lies
 in the same deletion kernel as a word. Removing these lifts puts the
-element in weight (d+1) and preserves every deletion. The images of
-weight (M) vanish modulo (2^M), because the meridians are identity
-modulo 2. The finite generator list therefore stops at length (M-1).
+element in weight \(d+1\) and preserves every deletion. The images of
+weight \(M\) vanish modulo \(2^M\), because the meridians are identity
+modulo 2. The finite generator list therefore stops at length \(M-1\).
 The program prunes a prefix if its image is trivial or there are too
 few remaining slots to hit all required letters. The certificate counts
 the surviving nontrivial listed words by weight.
 
 For a subgroup of the matrices congruent to identity modulo 2, order
-the bits of (g-I) by depth then matrix position. Keeping every
+the bits of \(g-I\) by depth then matrix position. Keeping every
 preceding bit zero defines a nested filtration with factors of order at
 most two. Each commutator moves strictly deeper than both operands.
 Sifting cancels a pivot by multiplying on the right by a stored
