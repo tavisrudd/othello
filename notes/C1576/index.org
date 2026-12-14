@@ -1,0 +1,50 @@
+* COMMENT meta
+:PROPERTIES:
+:CARD_ID:  C1576
+:LANE:     cubic-threefolds
+:TODO_STATE: STARTED
+:MODE:     CONTRACT
+:ORIGIN:   Tavis asked for extra consequences. Interpret C1572 at the same two supports without starting the full C1573 generalization.
+:CREATED_BY: gpt-6.3-astra-high
+:SESSION_ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:ID: org:01a275d4-7236-7162-a8a6-85629022ce8d
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+:LOGBOOK:
+- Card state TODO → STARTED [2026-12-14 Mon 11:33]
+  Note: Bounded consequence of the completed probe. Proof and scope checks only.
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+#+title: C1576 — projective-nine-signs — identify the common division field of the two genus-four sources
+#+date: 2026-12-14
+#+TODO: TODO NEXT STARTED WAITING | DONE CANCELLED
+
+* Context
+:PROPERTIES:
+:ID: org:01a275d4-7236-7162-a8a6-856164db9706
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+
+Which geometric division field accounts for the [[file:../C1572/2026-12-14-proof.org][18 joint constraints]]?
+
+* Scope and gate
+:PROPERTIES:
+:ID: org:01a275d4-7236-7162-a8a6-8560d7fca629
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+
+Private proof under =notes/C1576/= only. No manuscript or generalization.
+
+* STARTED projective-nine-signs — identify the common division field of the two genus-four sources
+:PROPERTIES:
+:ID: org:01a275d4-7236-7162-a8a6-855fdf3bcd40
+:ADDED: [2026-12-14 Mon 11:33]
+:END:
+:LOGBOOK:
+- State "STARTED"       from "TODO" [2026-12-14 Mon 11:33] \\
+  Agent: gpt-6.3-astra-high
+  Session-ID: 01a26dec-627f-7b40-b7b8-016b3e4cdd42
+:END:
+
+Compute the intersection at every 2-power level and compare with the shared four-mark curve. Feed the result to [[file:../C1573/index.org][C1573]].
