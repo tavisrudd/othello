@@ -9,21 +9,21 @@
 Tavis Rudd · December 2026
 
 Can two inequivalent stabilizer perfect tensors become arbitrarily close
-under independent changes of local basis? We prove a uniform gap. Let ψ, φ
-be additive stabilizer AME(2m,q) states, where m ≥ 2 and q is a prime power.
-If a product unitary takes ψ within vector distance ε ≤ 1/4 of the ray of φ,
-a product Clifford takes it there exactly. The sum of squared local errors
-in phase-optimized normalized Hilbert–Schmidt distance is at most 4ε²/3. In
-particular, every exact conversion is factorwise Clifford. The proof
-recovers the local Weyl axes from paired stabilizer supports and uses
-balanced cuts to recover their phases.
+under independent changes of local basis? We prove a gap independent of
+both the number of parties and the local dimension. Let ψ, φ be additive
+stabilizer AME(2m,q) states with m ≥ 2 and q a prime power. If a product
+unitary takes ψ within vector distance ε ≤ 1/4 of the ray of φ, a
+product Clifford takes it there exactly. After adjusting local phases,
+the squared normalized Hilbert–Schmidt errors sum to at most 4ε²/3. The
+proof recovers local Weyl axes from paired stabilizer supports and their
+phases from balanced cuts.
 
-For encoders this gives a worst-case conversion bound from average leakage
-alone. We also prove a converse constraint on continuous paths for any
-encoder with an AME(2m,q) Choi state, without assuming a stabilizer. Between
-exact physical product gates distinct up to phase, every continuous product
-path has average leakage at least 1/4 somewhere, with a lower bound tending
-to one exponentially in m.
+For encoders with these Choi states, small average leakage controls the
+conversion error on every input. Now fix any encoder with an AME(2m,q)
+Choi state, even a nonstabilizer state. Every continuous path of product
+unitaries between two code-preserving gates distinct up to phase incurs
+average leakage of at least 1/4 somewhere. The guaranteed peak
+approaches one exponentially in m.
 
 ## Correcting a proposed conversion
 

@@ -11,9 +11,9 @@
         "sha256": "a240f0c0f8426c27f4f5f31f3887a464fa0c5af3a5784ed5c332934ef69e9d53"
       },
       {
-        "bytes": 403299,
+        "bytes": 403346,
         "path": "ame-lu.pdf",
-        "sha256": "a56e7e07bed5f3ffebc2ea3cdddcd2eaaeaf4684126699d827fa016b42b44642"
+        "sha256": "086f1d783cb5e89e36cdae533993ea3a3eaf0fe80264eb4bc2109a1399ff117f"
       },
       {
         "bytes": 2682,
@@ -36,9 +36,9 @@
         "sha256": "187e03eb0106383ebcd2aebcd0c728bb0a265591ca1ceffda277c90302044723"
       },
       {
-        "bytes": 4671,
+        "bytes": 4625,
         "path": "main.tex",
-        "sha256": "5004ef54ca152771f6597b7a98ed7447aff1bf819bf36ee625b8977fa9d1f501"
+        "sha256": "ca6a1ba96769b6af42de1d2bcdf1ffff66a76d88320afd87be3261f27d6563b8"
       },
       {
         "bytes": 32329,
@@ -161,7 +161,7 @@
         "sha256": "463b2b3e9e674f69c5449ade4f0d3fc99a42c1a39ba9760fbb71ad7a78c881ce"
       }
     ],
-    "tree_sha256": "c3266ad991c017cee7f81c34ffe7f18b5e67bb898e918aa8b37024193487e1ac"
+    "tree_sha256": "75c7b589f48d4bb329f0adc4ce867e676a2bcc73259a4e98a6a2142a5897d75e"
   },
   "formal_companion": {
     "artifacts": [
