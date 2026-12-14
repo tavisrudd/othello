@@ -2,7 +2,7 @@
 :PROPERTIES:
 :CARD_ID:  C1441
 :LANE:     priority
-:TODO_STATE: NEXT
+:TODO_STATE: DONE
 :MODE:     CONTRACT
 :ORIGIN:   Tavis requested priority tracking after C1439 identified the exact Segre construction, Hashimoto quartic and clebsch-passages connection.
 :CREATED_BY: gpt-6.3-astra-xhigh
@@ -15,6 +15,12 @@
   Note: Ready for the conference-noise-metastability attribution decision from C1439.
   Agent: gpt-6.3-astra-xhigh
   Session-ID: 01a25be5-8ad8-7e70-b25c-a80621e6ec29
+- Card state NEXT → STARTED [2026-12-14 Mon 15:13]
+  Note: Starting passage-by-passage attribution triage for conference-noise-metastability against C1439 and C1407.
+  User: tavis
+- Card state STARTED → DONE [2026-12-14 Mon 15:14]
+  Note: Recorded triage disposition in notes/C1441/disposition.org: historical citation opportunity only (no overstated claim or proof error); defer two brief credit sentences at eq:simplex and eq:quartic plus claim-ledger clauses to the next conference-networks revision (C1395/C1412).
+  User: tavis
 :END:
 #+title: C1441 — Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
 #+date: 2026-12-11
@@ -52,10 +58,14 @@ Allowed paths under =notes/C1441/= only. Record a decision for the
 published wording, with the precise passages and recommended credit.
 Route any manuscript change to =conference-networks=.
 
-* TODO Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
+* DONE Triage the 10/6 and Hashimoto quartic attribution in conference-noise-metastability
 :PROPERTIES:
 :ID: org:01a267be-b90e-70df-b9d1-385377db79b3
 :ADDED: [2026-12-11 Fri 17:54]
+:END:
+:LOGBOOK:
+- State "DONE"       from "TODO" [2026-12-14 Mon 15:14] \\
+  User: tavis
 :END:
 
 Compare the simplex and quartic passages in =conference-noise-metastability=
@@ -64,3 +74,5 @@ Decide whether to add historical credit at the next revision or leave
 the text as is. Distinguish the old algebraic configuration from its
 dynamical use and check if any stronger claim actually needs correction.
 Record the disposition and any linked follow-up, then close the card.
+
+Disposition recorded in [[file:disposition.org][disposition.org]] (2026-12-14): historical citation opportunity only, no error or overstated claim; defer two brief credit sentences + claim-ledger clauses to the next =conference-networks= revision (=C1395=/=C1412=).

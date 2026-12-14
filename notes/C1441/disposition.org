@@ -1,0 +1,82 @@
+#+title: C1441 — Attribution Triage for conference-noise-metastability (10/6 Simplex and Hashimoto Quartic)
+#+date: 2026-12-14
+
+* Decision summary
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a4901c42cbb
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+- *Classification:* *Historical citation opportunity only* — no theorem error, no overstated priority claim, and no urgent patch release warranted.
+- *Disposition:* *Defer to the next scheduled revision* of =conference-noise-metastability= (routed to the =conference-networks= lane, alongside its open revision/release cards =C1395= / =C1412=). At that revision, add two brief historical-credit sentences (at =eq:simplex= and =eq:quartic= in =body.tex=) and one-line clarifications in =claim-ledger.md=. Leave abstract, README lede, theorems, proofs, visual companion, and mandatory blocks unchanged.
+- *Boundary:* Keep the unpublished C1439 measure/skewness-density identity for $m_\star$ separate; do not pull it into a routine attribution edit.
+
+* Comparison against published text and C1407
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a4827ac2662
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+Reviewed =papers/conference-noise-metastability/body.tex=, =main.tex=, =claim-ledger.md=, and =README.md= (post-C1407 state, corresponding to concept DOI =10.5281/zenodo.24986561=, original release =10.5281/zenodo.24986562=) against =notes/C1439/2026-12-11-c1439-conference-segre.md= (§§1–6) and =notes/C1407/source-check.md=.
+
+** Passage 1 — Balanced 10×6 simplex matrix (=body.tex= §2, lines 88–93, =eq:simplex=, =thm:graph=)
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a475811d4c7
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+- *Published wording:* Derives $B^\top B = 12I_6 - 2J_6$, $P_+ = BB^\top/12$, $C = \frac12 BB^\top - 3I_{10}$; notes that the rows of $B$ are the ten balanced $3+3$ sign partitions of six labels, that $S_6$ preserves $C$ up to signed permutation, and that switching gives the six Petersen graphs in the switching class of the regular two-graph on ten points.
+- *Claim ledger (=claim-ledger.md=, row =thm:graph=):* "Specific conference-network ground-state classification; spectral defect method is classical."
+- *Algebraic vs. dynamical boundary:* The ten balanced sign vectors, their $S_6$ outer action, and their projective realization as the ten nodes of the Segre cubic primal $\sum_{i=1}^6 y_i = \sum_{i=1}^6 y_i^3 = 0$ are classical (Howard–Millson–Snowden–Vakil 2008, §§1.1–1.2, 1.6; Dolgachev =arXiv:1501.06432=, §2; also noted as classical in =clebsch-passages=, DOI =10.5281/zenodo.21682515=). Those geometric sources do not treat the Kuramoto phase-torus ground-state locus $\mathcal M$ (fifteen quadrature circles, thirty geodesic arcs, $E=-15$).
+- *Correction needed?* No claim is overstated. Adding a short parenthetical historical reference at the next revision is clean scholarly hygiene, not an error fix.
+
+** Passage 2 — Junction quartic (=body.tex= §4, lines 159–173, =eq:quartic=, =lem:comparison=)
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a4624dee748
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+- *Published wording:* Derives $U_{\rm eff}(Mu) = \mathcal Q(u) + O(\|u\|^6)$ with $\mathcal Q(u) = \frac{13(\sum u_a^2)^2 - 20\sum u_a^4}{8} = -\frac52(p_4 - \frac{13}{20}p_2^2)$ on $\{p_1=0\}$, and states (line 172): "The ratio $13/20$ is forced by symmetry and the five null lines. The $S_5$-invariant quartics on $\{\sum u_a=0\}$ are spanned by $p_2^2$ and $p_4$, and $\max p_4/p_2^2 = 13/20$ is attained precisely on the $S_5$-orbit of $(4,-1,-1,-1,-1)$, so $\mathcal Q$ is, up to positive scale, the unique nonnegative $S_5$-invariant quartic vanishing on these five lines; the overall factor $1/8$ is set by the energy expansion."
+- *Claim ledger (=claim-ledger.md=, row =lem:comparison=):* Credits order-by-disorder to Villain (1980), Henley (1989), and Moessner–Chalker (1998); claims "the sharp uniform quartic comparison and exact $\varepsilon^{7/2}$ Laplace/Gamma law for the order-10 conference network."
+- *Algebraic vs. dynamical boundary:* Projectively, the zero locus $p_4 - \frac{13}{20}p_2^2 = 0$ in $\{p_1=0\}\subset\mathbb P^4$ is the exact five-nodal singular member $t_4=(20:-13)$ (nodes at the $S_5$-orbit of $(1:1:1:1:-4)$) of the $S_5$-invariant Hashimoto quartic K3 pencil (Hashimoto =arXiv:0904.0072v1=, Prop. 3.1 and Thm. 4.15; Dolgachev =arXiv:1604.02567v3=, §3, Prop. 3, Ex. 4, and Thm. 1, where Ex. 4 realizes it as the preimage of the quadric section $\sum y_i^2 = 0$ on the Segre cubic primal via quadrics through five points). Neither source treats Kuramoto energy expansions, the uniform quartic comparison =lem:comparison=, the finite real integral $m_\star$ (=eq:K=), weak-noise Gibbs selection (=thm:mass=), or barrierless switching (=thm:cap=, =thm:time=, =thm:markov=).
+- *Correction needed?* No claim is overstated: the published sentence already presents $\mathcal Q$ as forced by $S_5$-symmetry and the five null lines rather than claiming the projective quartic is new. Adding a one-sentence citation to Hashimoto and Dolgachev at line 172 avoids any possible impression that the classical $13/20$ quartic went unrecognized.
+
+** Contrast with the C1407 attribution pass
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a45176bcebf
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+C1407 (=notes/C1407/source-check.md=, exported as =v0.8.1=/=v0.9.0=) addressed dynamical and statistical-mechanics precedents (Moessner–Chalker Eq. (4.3) threshold, Holmes-Cerfon–Gortler–Brenner Eqs. (28)–(29) reciprocal-weight network rule, Hsu narrow-tube metastability, Kuwae–Shioya/Post–Simmer resolvent convergence, Marvel–Strogatz–Kleinberg Paley states) where omission created implied priority risk on core theorems. Here, no dynamical or analytic result is affected; the overlap is purely the classical projective geometry of the auxiliary 10/6 sign configuration and $S_5$-invariant quartic.
+
+* Recommended credit for the next =conference-networks= revision
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a443406360e
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+Route to =conference-networks= (attach to the next revision pass of =conference-noise-metastability=, e.g., under =C1395= / =C1412=):
+
+1. *=body.tex= §2, line 92 (=eq:simplex=):* Add a brief parenthetical noting that the ten balanced $3+3$ sign vectors and the $S_6$ outer action realize the classical Segre-node / mystic-pentagon configuration (Howard–Millson–Snowden–Vakil~\cite[\S\S1.1--1.2, 1.6]{hmsv}; Dolgachev~\cite[\S2]{dolgachevsegre}).
+2. *=body.tex= §4, line 172 (=eq:quartic=):* After "the overall factor $1/8$ is set by the energy expansion", add one sentence: "Projectively, the zero locus $p_4-\frac{13}{20}p_2^2=0$ on $\{p_1=0\}\subset\mathbb P^4$ is the classical five-nodal member $t_4=(20:-13)$ of the $S_5$-invariant Hashimoto quartic K3 pencil~\cite[Prop.~3.1, Thm.~4.15]{hashimoto}, which arises via quadrics through five points from the Segre cubic primal~\cite[\S3, Prop.~3, Ex.~4]{dolgachevicosa}; here only its real positivity and transverse Hessian near the five lines enter the local energy comparison."
+3. *=claim-ledger.md=:* Add one clause in the novelty column of =thm:graph= (classical 10/6 Segre-node / $S_6$ configuration) and =lem:comparison= (the projective $13/20$ quartic is the classical five-nodal Hashimoto quartic; novelty lies in the uniform energy comparison and $\varepsilon^{7/2}$ Laplace/Gamma law).
+4. *Bibliography additions (verified metadata):*
+   - =hmsv=: B. Howard, J. Millson, A. Snowden, R. Vakil, *A description of the outer automorphism of $S_6$, and the invariants of six points in projective space*, J. Combin. Theory Ser. A 115 (2008), no. 7, 1296–1303, DOI =10.1016/j.jcta.2008.01.004=.
+   - =hashimoto=: K. Hashimoto, *Period map of a certain K3 family with an $S_5$-action*, =arXiv:0904.0072v1= (2009).
+   - =dolgachevicosa=: I. V. Dolgachev, *Quartic surfaces with icosahedral symmetry*, =arXiv:1604.02567v3= (2017).
+   - =dolgachevsegre= (optional): I. V. Dolgachev, *Corrado Segre and nodal cubic threefolds*, =arXiv:1501.06432v1= (2015).
+
+* Source verification record
+:PROPERTIES:
+:ID: org:01a2769f-8d23-73a4-bf27-0a43d9360e07
+:ADDED: [2026-12-14 Mon 15:14]
+:END:
+
+0 external sources read at =full text= on this card; 3 external sources verified directly at =partial= from shared litcache PDFs (plus 1 carried from C1439):
+
+| Source | Cache key & SHA-256 | Read depth & verified passages |
+|--------+---------------------+--------------------------------|
+| Hashimoto (2009), *Period map of a certain K3 family with an $S_5$-action* | =arXiv:0904.0072=, =8c31ee0b1eb968f0c5a30d5baf69054164922638df8976d3c6f0ac0d4f807c90= | =partial= (v1: Abstract, §3.1 Prop. 3.1 table eq. (3.2) giving $t_4=(20:-13)$, node $(1:1:1:1:-4)$, 5 $A_1$-nodes; §4 Thm. 4.15 located) |
+| Dolgachev (2017), *Quartic surfaces with icosahedral symmetry* | =arXiv:1604.02567=, =0bc06f72c3b3f09be0911078b6c65d4350b5ea6e59ad59bb60a1145d5a85ffc9= | =partial= (v3: Abstract, §1, §3 eq. (3.2), Prop. 3 giving $t=13/20$ with 5 nodes, Ex. 4 Segre cubic primal five-point map $f^{-1}(S)$, Thm. 1 located) |
+| Howard–Millson–Snowden–Vakil (2008), J. Combin. Theory Ser. A 115(7), 1296–1303 | =10.1016/j.jcta.2008.01.004=, =a875f0bccccc42db97703e9cadf52648a3f4e41b429abd0b05ef84bf6725043c= | =partial= (Author copy dated 2008-01-23; published vol./pp. verified via OpenAlex: Abstract, §§1.1–1.2 mystic pentagons and labeled triangles) |
+| Dolgachev (2015), *Corrado Segre and nodal cubic threefolds* | =arXiv:1501.06432=, =98a898303e06a395bad95888a826e677a955d4b8fc88914c6ede54e31406601e= | Carried from C1439 (=partial=, §2) |
