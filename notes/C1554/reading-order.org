@@ -31,8 +31,9 @@ different dependencies.
    Its older last step assumes stronger local information.
    Do not assume that the determinant vanishes on all
    moving branches or that the whole primary summand is fixed.
-6. Finish with [[file:open-complement.org][the finite local condition]], the local
-   pairings and global reciprocity. The [[file:replay.org][three twist values and derivative]] are independent checks. The direct proof
+6. Check [[file:edge-to-reciprocity.org][the arithmetic edge, local pairings and reciprocity]]
+   with [[file:open-complement.org][the finite local condition]]. The [[file:replay.org][three twist values and derivative]]
+   are independent checks. The direct proof
    does not settle the imported comparison and classification
    statements by itself.
 

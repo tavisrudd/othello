@@ -249,11 +249,11 @@ theorem in a preprint does not certify its proof.
 :ADDED: [2026-12-14 Mon 08:12]
 :END:
 
-1. Check the arithmetic edge of the contraction and the final
-   local conditions together with the quotient at precision
-   \(m\). Test the change of coefficients before invoking
-   reciprocity. The [[file:translated-row.org][translate test]] assumes the extension
-   produced by that arithmetic edge calculation.
+1. Review the [[file:edge-to-reciprocity.org][arithmetic edge and local conditions]] as part of
+   the [[file:reading-order.org][reduced direct proof]]. The [[file:translated-row.org][translate test]] uses the
+   extension identified on the strict trait. The earlier
+   product proof and the fixed universal ring should not be
+   silently imported as assumptions.
 2. Review the reduced list of classification and cohomology
    imports with the new sign convention. A specialist should
    see the [[file:one-factor-review.org][precise local questions]], the fixed-lift option and

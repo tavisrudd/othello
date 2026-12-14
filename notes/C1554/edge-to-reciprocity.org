@@ -1,0 +1,214 @@
+#+title: From the contracted edge to the final pairing · sym5-fano-selmer
+#+date: 2026-12-14
+
+Private check of the change in the last three steps of §6.8.
+This is a conditional implication. Keep [[file:hypotheses.org][the scope audit]] for
+the period, actual packets, models, integral localization,
+incidence formulas, fixed adjoint and the common place.
+In particular the odd coordinate must be globally equivariant.
+A functional defined only on local inertia cohomology would
+not give this argument.
+
+* The two restrictions of a single class
+:PROPERTIES:
+:ID: org:01a2756d-4497-765a-b79b-2b1063ffaa86
+:ADDED: [2026-12-14 Mon 09:40]
+:END:
+
+Write \(X_0,X_1\) for the geometric generic factors, and
+\(A,B\) for their localized middle lattices with twist three.
+Use the same relative product over the auxiliary torsor.
+By integral concentration and freeness, the localized
+geometric product with twist six has cohomology only in
+degree eleven, where it is \(A\otimes B\).
+Let \(b\in H^1(F,A\otimes B)\) be the arithmetic graph edge.
+Put \(b_0=(1\otimes\ell)_*b\in H^1(F,A)\), using the
+[[file:odd-contraction.org][integral odd map]] and its [[file:fermat-lift.org][Frobenius-fixed lift]].
+This is the class to use at every place.
+
+At \(w\), work over the fraction field of the strict
+henselization. Use finite coefficients first. Inertia has
+29-cohomological dimension one, so the arithmetic edge is
+the filtration-one inclusion in the natural sequence
+\[
+ 0\to H^1(I,H^{r-1}_{\rm geom})\to H^r_{\rm arith}
+     \to (H^r_{\rm geom})^I\to0 .
+\]
+Use \(\mathcal O/29^n\), or the corresponding finite
+uniformizer powers. Concentration on free middle lattices
+reduces by the coefficient exact sequence. Localization is
+exact on the finite away images. Passing to limits is exact
+here since the cohomology groups at each stage are finite.
+For the inertia groups this follows by taking invariants
+under the kernel of the pro-29 tame quotient and then using
+the procyclic complex. Thus no interchange of reduction with
+taking invariants on a lattice is needed.
+
+Let \(\kappa_\eta\) be the arithmetic generic restriction
+of the odd class on the model. The operation
+\[
+    z\longmapsto\operatorname{pr}_{0!}
+                 (z\cup\operatorname{pr}_1^*\kappa_\eta)
+\]
+sends degree twelve with twist six to degree six with twist
+three. The relative trace lowers degree by twelve and twist
+by six. By adjunction the odd projection of the graph may
+be omitted in this operation because the odd class is in
+the adjoint localization. Concretely, take a simultaneous
+finite Hecke image on the groups in this identity, including
+adjoints on the second factor. The idempotent acting on the
+graph moves across the cup product and trace by the projection
+formula. Its adjoint acts as identity on \(\kappa_\eta\).
+These identities use the inverse double coset and finite
+étale pullback and trace. They hold on arithmetic cohomology.
+Retain the even projection. No unprojected graph edge is used.
+
+Compute the same operation twice.
+
+1. The ordinary graph identity gives the even projection
+   of \(m_\eta^*\kappa_\eta\). It extends by \(m^*\kappa\)
+   with the even localization on the proper model. One may
+   localize the whole restriction diagram, without asking
+   a generic-fibre idempotent to act on the model. The
+   vertex values are zero on the circle and the pullback
+   of the bullet class on the bullet.
+2. The doubly localized graph is in filtration one.
+   Multiplicativity and the relative trace on the arithmetic
+   filtration show its edge pairs only with the geometric
+   part of \(\kappa_\eta\). Any filtration-one correction
+   would land in filtration two, zero on this trait. Thus the
+   result is \(\operatorname{res}_I b_0=d\) up to the common
+   sign convention.
+
+The even localized \(H^6_{\rm geom}\) vanishes, so this
+equality on the edge is an equality in arithmetic degree
+six. This licenses the support argument for [[file:translated-row.org][all split translates]].
+The relative dimension, field and order of the projections
+are essential here. The argument does not assert that
+filtration two vanishes over \(F\).
+
+* Specialize after contraction
+:PROPERTIES:
+:ID: org:01a2756d-4497-765a-b79b-2b0f136e649e
+:ADDED: [2026-12-14 Mon 09:40]
+:END:
+
+Choose the fixed pure period test, the fixed cost bound
+\(h_0\) of [[file:uniform-traces.org][the trace calculation]], and the fixed multiplier
+on \(z\) killing its bad localizations before choosing \(m,w\).
+Use the [[file:combined-place.org][joint class]] with fixed unramified valuation \(c\).
+For \(m>a'+h_0+c\), \(L\ge m\), the [[file:direct-coordinate.org][ordinary quotient at m]]
+and one cyclic coordinate give an integral Galois map
+\(A\to T_m^D\). Its pushout \(c_m\) of \(b_0\) has singular
+exponent at least \(m-a'-h_0\). The scalar coordinate depends
+on the class. Once chosen it is one global map at every place.
+
+* Local conditions with this map
+:PROPERTIES:
+:ID: org:01a2756d-4497-765a-b79b-2b0e8bf1b8d7
+:ADDED: [2026-12-14 Mon 09:40]
+:END:
+
+- Away from 29 and the fixed bad set, except at \(w\), the
+  even lattice is unramified of weight \(-1\). This includes
+  the other place over the rational prime \(p\), where the
+  even model has smooth proper reduction. Purity excludes
+  rational invariants of the representation and its dual
+  twist. Local duality and the Euler characteristic formula
+  give vanishing of rational \(H^1\). The integral inertia
+  image is therefore torsion in the free module \(A(-1)\),
+  hence zero. This applies to \(b_0\) even if no corresponding
+  assertion is available for the odd factor. Pushout preserves
+  unramifiedness. Two unramified classes pair trivially.
+- At fixed bad places away from 29 the multiplied global
+  class \(z\) already has zero localization. This uses the
+  potential good or Tate calculation in the common-place
+  paragraph of =06c-integral-reciprocity.tex=.
+- At 29 use [[file:open-complement.org][the open-complement comparison]] on the graph
+  before contraction. It gives the rational de Rham condition
+  on \(b_0\) by a pushout of a geometric extension. The
+  untwisted weights \([0,5]\) of [[file:fixed-inputs.org][the coefficient check]] become
+  \([-3,2]\). Keep crystalline compatibility for the raised
+  systems and purity of their crystalline Frobenius. The
+  dual twist still has weight \(-1\), so its crystalline
+  Frobenius has no fixed vector. The Bloch–Kato dimension
+  formula gives \(H^1_g=H^1_f\). LTXZZ 2.2.6 therefore puts
+  the integral extension for \(b_0\) in the finite condition.
+  Apply the same lemma to the original Selmer class \(z\)
+  on its lattice. The fixed coefficient-place field is
+  unramified.
+
+Here is the pushout check in detail. Work over \(\mathbf Z_{29}\)
+after forgetting the coefficient ring. For an extension
+\(0\to A\to Y\to\mathbf Z_{29}\to0\) representing \(b_0\)
+and a map \(f:A\to T_m^D\), the new middle term is
+\[
+   (Y\oplus T_m^D)/\{(a,-f(a)):a\in A\}.
+\]
+Modulo \(29^n\) it is a quotient of the direct sum of the
+two reductions, for every \(n\). Both are subquotients of
+crystalline lattices in the indicated interval. The same is
+true of the quotient. Thus 2.2.4–5 apply without lifting \(f\).
+The identical argument reduces \(z\) to \(T_m\).
+
+For each additive character \(u:A_m\to\mathbf Q_{29}/\mathbf Z_{29}\)
+compose evaluation with \(u\) to push the dual class to the
+ordinary Pontryagin dual twist of \(T_m\). This target is
+again a crystalline lattice subquotient in \([-3,2]\), by
+dualizing the defining lattice quotient and twisting. Apply
+2.2.7 with coefficient ring \(\mathbf Z_{29}\), whose different
+is trivial, and \(5\le(29-2)/2\). This kills every such
+evaluation of the local invariant. The characters separate
+\(A_m\), so the invariant itself is zero. No factor from a
+different of \(\mathcal O\) enters.
+
+* The one nonzero summand
+:PROPERTIES:
+:ID: org:01a2756d-4497-765a-b79b-2b0d335d37f7
+:ADDED: [2026-12-14 Mon 09:40]
+:END:
+
+The target at \(w\) is unramified. Its simple residual-one
+line splits by Hensel and has Frobenius exactly one modulo
+\(\varpi^m\) by the joint class. The complementary difference
+from one is invertible. On the dual singular group the tame
+twist cancels the Tate twist, giving
+\[
+ H^1_{\rm ur}(F_w,T_m)= (T_m)_\Phi,\qquad
+ H^1_s(F_w,T_m^D)=\operatorname{Hom}_{A_m}((T_m)_\Phi,A_m).
+\]
+These are free rank-one modules. The cup product evaluates
+the second on the first up to a unit by the inertia and
+unramified procyclic generators. Thus pairing with the
+localization of valuation \(c\) leaves exponent at least
+\(m-a'-h_0-c>0\). Apply an additive character detecting this
+element and ordinary global reciprocity. All other summands
+vanish, a contradiction. The base field is CM.
+
+* Mystery ledger · ej and tt
+:PROPERTIES:
+:ID: org:01a2756d-4497-765a-b79b-2b0c9e0818fd
+:ADDED: [2026-12-14 Mon 09:40]
+:END:
+
+- The arithmetic pullback is identified on the strict trait,
+  which has just two filtration columns. The global class
+  comes from the odd Galois map. The fixed lift itself need
+  not extend over the global number field.
+- The odd map must be integral on the lattice. The final
+  even map needs only the finite coefficient pushout. This
+  distinction removes any need to lift the selected cyclic
+  coordinate to characteristic zero.
+- No additional compatibility of the moving operators across
+  levels emerged. The remaining gate is the chain of geometric
+  and automorphic input identifications in [[file:hypotheses.org][the scope audit]],
+  especially the actual level, exact packet and period data.
+  This check does not promote the released conditional result.
+
+Partial primary check of [[https://arxiv.org/pdf/1912.11942v3#page=13][LTXZZ v3]], §2.2, (2.2),
+Definitions 2.2.4–5 and Lemmas 2.2.6–7 including the stated
+width, trace and different. Cache =arXiv:1912.11942=,
+SHA-256 =84dc7c8369298314bd4e7ece5a45e5e096f39bd376f08c4c489950873c46fe86=.
+Other inputs and their limits are recorded in the linked
+audits. The open comparison and the fixed place construction
+are used here as inputs.
